@@ -113,28 +113,28 @@ variable {A : Type u} {B : Type v} [TopologicalSpace A] [TopologicalSpace B]
 /-- A homeomorphism between two subsets extends to maps of the whole spaces, which are continuous
 on those subsets and are inverse to each other there. -/
 theorem exists_extensions [Nonempty A] [Nonempty B] {Δ : Set A} {Δ' : Set B} (e : Δ ≃ₜ Δ') :
-    ∃ (f : A → B) (f' : B → A), (∀ x : Δ, f x.1 = (e x).1) ∧ ContinuousOn f Δ ∧
+    ∃ (f : A → B) (f' : B → A), (∀ x : Δ, f x.val = (e x).val) ∧ ContinuousOn f Δ ∧
       ContinuousOn f' Δ' ∧ f '' Δ = Δ' ∧ LeftInvOn f' f Δ := by
   classical
-  let f : A → B := fun x => if h : x ∈ Δ then (e ⟨x, h⟩).1 else Classical.arbitrary B
-  let f' : B → A := fun y => if h : y ∈ Δ' then (e.symm ⟨y, h⟩).1 else Classical.arbitrary A
-  have hf : ∀ x : Δ, f x.1 = (e x).1 := fun x => by simp [f]
-  have hf' : ∀ y : Δ', f' y.1 = (e.symm y).1 := fun y => by simp [f']
+  let f : A → B := fun x => if h : x ∈ Δ then (e ⟨x, h⟩).val else Classical.arbitrary B
+  let f' : B → A := fun y => if h : y ∈ Δ' then (e.symm ⟨y, h⟩).val else Classical.arbitrary A
+  have hf : ∀ x : Δ, f x.val = (e x).val := fun x => by simp [f]
+  have hf' : ∀ y : Δ', f' y.val = (e.symm y).val := fun y => by simp [f']
   refine ⟨f, f', hf, ?_, ?_, ?_, ?_⟩
   · refine continuousOn_iff_continuous_domRestrict.mpr ?_
-    have hc : Continuous fun x : Δ => (e x).1 := continuous_subtype_val.comp e.continuous
+    have hc : Continuous fun x : Δ => (e x).val := continuous_subtypeVal.comp e.continuous
     exact hc.congr fun x => (hf x).symm
   · refine continuousOn_iff_continuous_domRestrict.mpr ?_
-    have hc : Continuous fun y : Δ' => (e.symm y).1 :=
-      continuous_subtype_val.comp e.symm.continuous
+    have hc : Continuous fun y : Δ' => (e.symm y).val :=
+      continuous_subtypeVal.comp e.symm.continuous
     exact hc.congr fun y => (hf' y).symm
   · ext y
     constructor
     · rintro ⟨x, hx, rfl⟩
       rw [hf ⟨x, hx⟩]
-      exact (e ⟨x, hx⟩).2
+      exact (e ⟨x, hx⟩).property
     · intro hy
-      refine ⟨(e.symm ⟨y, hy⟩).1, (e.symm ⟨y, hy⟩).2, ?_⟩
+      refine ⟨(e.symm ⟨y, hy⟩).val, (e.symm ⟨y, hy⟩).property, ?_⟩
       rw [hf (e.symm ⟨y, hy⟩)]
       simp
   · intro x hx
@@ -459,17 +459,17 @@ theorem inter_closure_sdiff_eq_discBd {X Δ : Set EuclideanPlane} (hX : IsClosed
         by_contra hn
         exact hi ⟨hsub hxX, hn⟩
       obtain ⟨φ⟩ := hΔ.isOArc_discBd
-      let g : Circle → EuclideanPlane := fun z => (φ z).1
-      have hg : Continuous g := continuous_subtype_val.comp φ.continuous
+      let g : Circle → EuclideanPlane := fun z => (φ z).val
+      have hg : Continuous g := continuous_subtypeVal.comp φ.continuous
       have hginj : Function.Injective g := fun a b hab => φ.injective (Subtype.ext hab)
       have hF : {z | g z ∈ X}.Finite :=
-        (hfin.preimage hginj.injOn).subset fun z hz => ⟨hz, (φ z).2⟩
+        (hfin.preimage hginj.injOn).subset fun z hz => ⟨hz, (φ z).property⟩
       have hn : Nontrivial Circle := ⟨1, Circle.exp Real.pi, fun h => by
         have h' := congrArg (fun z : Circle => (z : ℂ)) h
         norm_num [Circle.coe_exp, Complex.exp_pi_mul_I] at h'⟩
       have hd : Dense (univ \ {z | g z ∈ X}) := dense_univ.sdiff_finite hF
       have hc := map_mem_closure (t := Δ \ X) hg (hd (φ.symm ⟨x, hxb⟩))
-        (fun z hz => ⟨discBd_subset _ (φ z).2, hz.2⟩)
+        (fun z hz => ⟨discBd_subset _ (φ z).property, hz.2⟩)
       have hz : g (φ.symm ⟨x, hxb⟩) = x := by simp [g]
       rwa [hz] at hc
 
@@ -612,7 +612,7 @@ theorem exists_surface_arrangement {D : Type w} [TopologicalSpace D] [T2Space D]
   have : Nonempty D := ⟨h.symm (Classical.arbitrary _)⟩
   obtain ⟨f, f', hfe, hf, hf', him, hl⟩ :=
     exists_extensions (ψ.trans (Homeomorph.Set.univ D).symm)
-  have hfe' : ∀ x : Δ, f x.1 = ψ x := hfe
+  have hfe' : ∀ x : Δ, f x.val = ψ x := hfe
   have hfinj : InjOn f Δ := hl.injOn
   have hΔc : IsCompact Δ := ha.isClosedDisc_Δ.isCompact
   have hbdD : bd D = f '' subBd Δ := by

@@ -36,15 +36,15 @@ def jointUnitCutoffTest (a : EuclideanSpace ℝ (Fin 3)) : SpatialTestFunction :
   ⟨jointUnitBump a, (jointUnitBump a).contDiff, (jointUnitBump a).hasCompactSupport⟩
 
 theorem jointUnitCutoffTest_eq_one (a x : EuclideanSpace ℝ (Fin 3))
-    (hx : x ∈ closedBall a 1) : (jointUnitCutoffTest a).1 x = 1 :=
+    (hx : x ∈ closedBall a 1) : (jointUnitCutoffTest a).val x = 1 :=
   (jointUnitBump a).one_of_mem_closedBall hx
 
 theorem tsupport_jointUnitCutoffTest (a : EuclideanSpace ℝ (Fin 3)) :
-    tsupport (jointUnitCutoffTest a).1 = closedBall a 2 :=
+    tsupport (jointUnitCutoffTest a).val = closedBall a 2 :=
   (jointUnitBump a).tsupport_eq
 
 theorem jointUnitCutoffTest_translate (a x : EuclideanSpace ℝ (Fin 3)) :
-    (jointUnitCutoffTest a).1 x = (jointUnitCutoffTest 0).1 (x - a) := by
+    (jointUnitCutoffTest a).val x = (jointUnitCutoffTest 0).val (x - a) := by
   simp only [jointUnitCutoffTest, ContDiffBump.apply, jointUnitBump, sub_zero]
 
 /-- Joint smooth cutoff obtained from `jointSpatialTestProduct`. -/
@@ -54,7 +54,7 @@ def jointSmoothCutoff (a b : EuclideanSpace ℝ (Fin 3)) : SchwartzMap JointKern
 @[simp] theorem jointSmoothCutoff_apply (a b : EuclideanSpace ℝ (Fin 3))
     (x : JointKernelSpace) :
     jointSmoothCutoff a b x =
-      ((jointUnitCutoffTest a).1 x.fst : ℂ) * ((jointUnitCutoffTest b).1 x.snd : ℂ) := rfl
+      ((jointUnitCutoffTest a).val x.fst : ℂ) * ((jointUnitCutoffTest b).val x.snd : ℂ) := rfl
 
 theorem jointSmoothCutoff_eq_one (a b : EuclideanSpace ℝ (Fin 3))
     (x : JointKernelSpace) (hx : x.fst ∈ closedBall a 1) (hy : x.snd ∈ closedBall b 1) :
@@ -78,10 +78,12 @@ theorem tsupport_jointSmoothCutoff_subset (a b : EuclideanSpace ℝ (Fin 3)) :
     tsupport (jointSmoothCutoff a b) ⊆ jointKernelBox a b 2 := by
   apply closure_minimal ?_ (isClosed_jointKernelBox a b 2)
   intro x hx
-  have hh : ((jointUnitCutoffTest a).1 x.fst : ℂ) ≠ 0 ∧
-      ((jointUnitCutoffTest b).1 x.snd : ℂ) ≠ 0 := mul_ne_zero_iff.mp hx
-  have ha : x.fst ∈ tsupport (jointUnitCutoffTest a).1 := subset_tsupport _ (by exact_mod_cast hh.1)
-  have hb : x.snd ∈ tsupport (jointUnitCutoffTest b).1 := subset_tsupport _ (by exact_mod_cast hh.2)
+  have hh : ((jointUnitCutoffTest a).val x.fst : ℂ) ≠ 0 ∧
+      ((jointUnitCutoffTest b).val x.snd : ℂ) ≠ 0 := mul_ne_zero_iff.mp hx
+  have ha : x.fst ∈ tsupport (jointUnitCutoffTest a).val :=
+      subset_tsupport _ (by exact_mod_cast hh.1)
+  have hb : x.snd ∈ tsupport (jointUnitCutoffTest b).val :=
+      subset_tsupport _ (by exact_mod_cast hh.2)
   exact ⟨by rwa [tsupport_jointUnitCutoffTest] at ha,
     by rwa [tsupport_jointUnitCutoffTest] at hb⟩
 

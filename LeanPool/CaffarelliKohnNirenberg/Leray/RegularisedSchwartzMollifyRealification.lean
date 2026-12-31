@@ -45,7 +45,7 @@ theorem regularisedSchwartzMollify_complexifyReal_apply
     exact ((ConvolutionExists.of_memLp_memLp
       (L := (ContinuousLinearMap.lsmul ℝ ℝ))
       (regMollifierKernel_memLp_two ρ ε hε)
-      (φ.memLp (p := 2))) x).integrable
+      (φ.memLp 2 (by norm_num) volume)) x).integrable
   rw [show complexifyValue (regMollifyVector ρ ε hε φ x) =
     complexifyValue (∫ y : L2Vec3,
       (ContinuousLinearMap.lsmul ℝ ℝ)
@@ -83,7 +83,7 @@ private theorem regularisedSchwartzMollify_toLp_eq
     (φ : 𝓢(L2Vec3, L2Vec3)) :
     regMollifyVector ρ ε hε (φ.toLp 2) =
       regMollifyVector ρ ε hε φ := by
-  have hφ : (φ.toLp 2 : RealVectorL2) =ᵐ[volume] φ := φ.coeFn_toLp 2 volume
+  have hφ : (φ.toLp 2 : RealVectorL2) =ᵐ[volume] φ := φ.coeFn_toLp (p := 2) (by norm_num) volume
   unfold regMollifyVector
   exact MeasureTheory.convolution_congr (L := _)
     (Filter.Eventually.of_forall fun _ => rfl) hφ
@@ -95,13 +95,13 @@ private theorem regularisedSchwartzTensor_complexifyReal_ae_raw
         (complexifyRealSchwartz φ)).toLp 2 : ComplexTensorL2) =ᵐ[volume]
       fun x => complexifyTensorValue
         (regularizedMildTensorField ρ ε hε (φ.toLp 2) x) := by
-  have hφ : (φ.toLp 2 : RealVectorL2) =ᵐ[volume] φ := φ.coeFn_toLp 2 volume
+  have hφ : (φ.toLp 2 : RealVectorL2) =ᵐ[volume] φ := φ.coeFn_toLp (p := 2) (by norm_num) volume
   have hconv : regMollifyVector ρ ε hε (φ.toLp 2) =
       regMollifyVector ρ ε hε φ :=
     regularisedSchwartzMollify_toLp_eq ρ ε hε φ
   have hleft :=
     (regularisedSchwartzTensor ρ ε hε
-      (complexifyRealSchwartz φ)).coeFn_toLp 2 volume
+      (complexifyRealSchwartz φ)).coeFn_toLp (p := 2) (by norm_num) volume
   filter_upwards [hleft, hφ] with x hl hφx
   rw [hl, regularisedSchwartzTensor_complexifyReal_apply]
   simp only [regularizedMildTensorField, hconv, hφx]

@@ -275,7 +275,7 @@ theorem bdry_rep (c : M) (h : ¬AllRep c) (hc : (c : ℂ) ∉ Par) : LCAt c :=
     exact mem_M_of_attr itf.riem C' h3
   · refine
       (cik_iff c).1
-        (cik_irr c.2 C h1 fun k hk e => hc ⟨p * k, w, Nat.mul_pos C.pos hk, ?_, ?_⟩)
+        (cik_irr c.property C h1 fun k hk e => hc ⟨p * k, w, Nat.mul_pos C.pos hk, ?_, ?_⟩)
     · rw [Function.iterate_mul]; exact Function.iterate_fixed C.fix k
     · rw [RootP.mult_pow C.fix, C.mult, e]
 
@@ -338,7 +338,7 @@ theorem off_countable : ∃ E : Set M, E.Countable ∧ ∀ c ∉ E, (c : ℂ) �
     ⟨Subtype.val ⁻¹' (Par ∪ {c | Mis c}),
       (par_countable.union mis_countable).preimage Subtype.val_injective, fun c hc h => ?_⟩
   by_cases hr : AllRep c
-  · exact absurd (Or.inr (mis_of_not c.2 h hr)) hc
+  · exact absurd (Or.inr (mis_of_not c.property h hr)) hc
   · exact bdry_rep c hr fun h' => hc (Or.inl h')
 
 end MLC.Bd

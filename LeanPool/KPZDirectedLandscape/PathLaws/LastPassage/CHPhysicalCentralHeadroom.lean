@@ -19,7 +19,7 @@ namespace PathLaws.DL
 
 private def shiftTime {a b c d : ℝ} (e : ℝ) (ha : e + a = c) (hb : e + b = d) :
     C(Icc a b, Icc c d) :=
-  ⟨fun u => ⟨e + u.1, ha ▸ add_le_add le_rfl u.2.1, hb ▸ add_le_add le_rfl u.2.2⟩,
+  ⟨fun u => ⟨e + u.val, ha ▸ add_le_add le_rfl u.property.1, hb ▸ add_le_add le_rfl u.property.2⟩,
     Continuous.subtype_mk (by fun_prop) _⟩
 
 private def shiftPath {a b c d : ℝ} (e : ℝ) (ha : e + a = c) (hb : e + b = d)
@@ -48,7 +48,7 @@ private theorem map_shiftPath {a b c d : ℝ} (hab : a < b) (hcd : c < d)
     ext u
     have hu : affineIntervalTime 1 e u = shiftTime e ha hb u := by
       apply Subtype.ext
-      change e + (1 : NNReal) * u.1 = e + u.1
+      change e + (1 : NNReal) * u.val = e + u.val
       rw [NNReal.coe_one, one_mul]
     simp only [affineBridgeRescale, ContinuousMap.coe_mk, NNReal.coe_one, Real.sqrt_one,
       inv_one, one_mul, zero_mul, add_zero, shiftPath]
@@ -90,21 +90,23 @@ theorem ch_physical_central_bridge_headroom (n : ℕ) (K : NNReal) (U d h : ℝ)
   let F : Icc (0 : ℝ) (D : ℝ) → ℝ := fun t => f (s t)
   have hL : ∀ t, F t ≤ x 0 - h + K * (t : ℝ) := by
     intro t
-    have ht : (s t : ℝ) ∈ Icc 0 T := by change 0 ≤ 1 + t.1 ∧ 1 + t.1 ≤ T; constructor <;> linarith
-      [t.2.1, t.2.2, hDe]
+    have ht : (s t : ℝ) ∈ Icc 0 T := by change 0 ≤ 1 + t.val ∧ 1 + t.val ≤ T; constructor <;>
+                                          linarith
+      [t.property.1, t.property.2, hDe]
     have he := (ch_leastConcaveMajorant_endpoint_bound (by linarith : (0 : ℝ) < T) f g hg hfg hleast
       K hLip _ ht).trans (min_le_left _ _)
-    change f (1 + t.1) ≤ _ at he
+    change f (1 + t.val) ≤ _ at he
     dsimp [s, shiftTime] at he
     dsimp [F, s, shiftTime]
     nlinarith
   have hR : ∀ t, F t ≤ y 0 - h + K * ((D : ℝ) - t) := by
     intro t
-    have ht : (s t : ℝ) ∈ Icc 0 T := by change 0 ≤ 1 + t.1 ∧ 1 + t.1 ≤ T; constructor <;> linarith
-      [t.2.1, t.2.2, hDe]
+    have ht : (s t : ℝ) ∈ Icc 0 T := by change 0 ≤ 1 + t.val ∧ 1 + t.val ≤ T; constructor <;>
+                                          linarith
+      [t.property.1, t.property.2, hDe]
     have he := (ch_leastConcaveMajorant_endpoint_bound (by linarith : (0 : ℝ) < T) f g hg hfg hleast
       K hLip _ ht).trans (min_le_right _ _)
-    change f (1 + t.1) ≤ _ at he
+    change f (1 + t.val) ≤ _ at he
     dsimp [s, shiftTime] at he
     dsimp [F, s, shiftTime]
     nlinarith [congrArg (fun z : ℝ => (K : ℝ) * z) hDe]
@@ -153,9 +155,11 @@ theorem ch_physical_central_bridge_headroom (n : ℕ) (K : NNReal) (U d h : ℝ)
     constructor
     · rintro ⟨ho, hw⟩
       constructor <;> intro t
-      · let u : Icc (0 : ℝ) (D : ℝ) := ⟨t-1, by linarith [t.2.1], by rw [hDe]; linarith [t.2.2]⟩
+      · let u : Icc (0 : ℝ) (D : ℝ) := ⟨t-1, by linarith [t.property.1],
+            by rw [hDe]; linarith [t.property.2]⟩
         simpa [e, sh, shiftPath, shiftTime, u] using ho u
-      · let u : Icc (0 : ℝ) (D : ℝ) := ⟨t-1, by linarith [t.2.1], by rw [hDe]; linarith [t.2.2]⟩
+      · let u : Icc (0 : ℝ) (D : ℝ) := ⟨t-1, by linarith [t.property.1],
+            by rw [hDe]; linarith [t.property.2]⟩
         simpa [e, sh, shiftPath, shiftTime, F, s, u] using hw u
     · rintro ⟨ho, hw⟩
       exact ⟨fun t => ho (s t), fun t => hw (s t)⟩

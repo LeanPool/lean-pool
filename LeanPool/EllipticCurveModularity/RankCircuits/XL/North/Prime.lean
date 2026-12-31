@@ -13,6 +13,6 @@ public import Mathlib.Data.Nat.Prime.Defs
 public section
 namespace OAI.NumberTheory.RankCircuits.XL
 
-scoped instance primeFact (p : Nat.Primes) : Fact (Nat.Prime (p : ℕ)) := ⟨p.2⟩
+scoped instance primeFact (p : Nat.Primes) : Fact (Nat.Prime (p : ℕ)) := ⟨p.property⟩
 
 end OAI.NumberTheory.RankCircuits.XL

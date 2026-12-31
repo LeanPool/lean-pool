@@ -112,8 +112,8 @@ private theorem symbol_split (hc : c.IsEquivariantProblem) (u : p.TraceSpace) (h
       exact ⟨⟨(ξ, η), hη.symm⟩, LiePullback.dLie_fstG ..⟩
     · rintro ⟨η, rfl⟩
       rw [InteriorProblem.dLie_gi]
-      have hη : c.gaugeTrace.dLie η.1.1 = w.traceHom.dLie η.1.2 := η.2
-      exact ⟨η.1.2, hη.symm⟩
+      have hη : c.gaugeTrace.dLie η.val.1 = w.traceHom.dLie η.val.2 := η.property
+      exact ⟨η.val.2, hη.symm⟩
   refine ⟨?_, h, surj.comp hc.surjective⟩
   apply left_inverse _ ((c.gi w).injective_dLie s.gi_injective)
   rw [show range _ = {ξ | s.symbol c u ξ = 0} from Set.ext fun ξ => (h ξ).symm]

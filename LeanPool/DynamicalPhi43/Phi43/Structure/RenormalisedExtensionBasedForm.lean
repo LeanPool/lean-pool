@@ -55,8 +55,8 @@ theorem renormalisedExtensionPi_basis_form (N : ℕ) (κ : Kappa) (noise : Canon
     (hairerCanonicalData (κ := κ) N noise).renormalisedExtensionPi c x (basis τ) =
       (hairerCanonicalData (κ := κ) N noise).renormalisedBasedBasis c x τ := by
   let D := hairerCanonicalData (κ := κ) N noise
-  have hk : κ.1 < (1 / 16 : ℝ) := κ.2.2
-  have hp : 0 < κ.1 := κ.2.1
+  have hk : κ.val < (1 / 16 : ℝ) := κ.property.2
+  have hp : 0 < κ.val := κ.property.1
   have hI : 0 < homogeneity κ .iPsiCube := by simp only [homogeneity]; linarith
   have hI' : ¬ 1 < homogeneity κ .iPsiCube := by simp only [homogeneity]; linarith
   have hS : 0 < homogeneity κ .iPsiSq := by simp only [homogeneity]; linarith

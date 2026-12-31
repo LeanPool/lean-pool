@@ -81,7 +81,7 @@ def fieldLocalizedError (M : ABKModel d) (n : ℤ) (y : Vec d)
     (A : ellipticCube M.nu y n) : ℝ≥0∞ :=
   ⨆ g : Vec d → Vec d, ⨆ _ : NormalizedForceAt y n g,
   ⨆ u : H1Function (cubeSetAt y n),
-  ⨆ _ : IsDirichletSolutionAt (extendCoeff y n A.1) y n u g,
+  ⨆ _ : IsDirichletSolutionAt (extendCoeff y n A.val) y n u g,
   ⨆ v : H1Function (cubeSetAt y n),
   ⨆ _ : IsDirichletSolutionAt (fun _ => (Annealed.sigmaBar M n : ℝ) • (1 : Mat d)) y n v g,
     ENNReal.ofReal ((Annealed.sigmaBar M n : ℝ) * Real.rpow 3 (-(n : ℝ))) *
@@ -93,7 +93,7 @@ def fieldLocalizedRegularity (M : ABKModel d) (n : ℤ) (y : Vec d)
     (A : ellipticCube M.nu y n) : ℝ≥0∞ :=
   ⨆ g : Vec d → Vec d, ⨆ _ : NormalizedForceAt y n g,
   ⨆ u : H1Function (cubeSetAt y n),
-  ⨆ _ : IsDirichletSolutionAt (extendCoeff y n A.1) y n u g,
+  ⨆ _ : IsDirichletSolutionAt (extendCoeff y n A.val) y n u g,
   ⨅ uRep : Vec d → ℝ, ⨅ _ : IsCubeRepresentative y n u uRep,
     ENNReal.ofReal ((Annealed.sigmaBar M n : ℝ) * Real.rpow 3 (-(n : ℝ) / 2)) *
       holderSeminormOn (cubeSetAt y n) (1 / 2) uRep
@@ -188,7 +188,7 @@ theorem fieldLocalizedRegularity_eq_iSup (M : ABKModel d) (n : ℤ) (y : Vec d)
   have hcX : ENNReal.ofReal ((Annealed.sigmaBar M n : ℝ) * Real.rpow 3 (-(n : ℝ) / 2)) ≠ 0 := by
     rw [Ne, ENNReal.ofReal_eq_zero, not_le]
     exact mul_pos hsig hKn
-  obtain ⟨Lam, hEll⟩ := exists_isEllipticFieldOn_extendCoeff M.nu_pos y n A.2
+  obtain ⟨Lam, hEll⟩ := exists_isEllipticFieldOn_extendCoeff M.nu_pos y n A.property
   refine iSup_congr fun g => iSup_congr fun hg => ?_
   refine le_antisymm (iSup_le fun u => iSup_le fun hu => ?_) ?_
   · rw [iInf_isCubeRepresentative_eq_ballAverageHolderOn hD u hcX]
@@ -215,7 +215,7 @@ theorem fieldLocalizedError_eq_iSup (M : ABKModel d) (n : ℤ) (y : Vec d)
             (fun x => (solutionOfField M y n (rpow_three_neg_half_nonneg n) hg A).toFun x -
               v.toFun x) := by
   have : NeZero d := Provider.Orlicz.neZero_of_model M
-  obtain ⟨Lam, hEll⟩ := exists_isEllipticFieldOn_extendCoeff M.nu_pos y n A.2
+  obtain ⟨Lam, hEll⟩ := exists_isEllipticFieldOn_extendCoeff M.nu_pos y n A.property
   refine iSup_congr fun g => iSup_congr fun hg => ?_
   refine le_antisymm (iSup_le fun u => iSup_le fun hu => iSup_le fun v => iSup_le fun hv => ?_) ?_
   · rw [eLpNorm_top_sub_eq_ballAverageSupNormOn hD u v]

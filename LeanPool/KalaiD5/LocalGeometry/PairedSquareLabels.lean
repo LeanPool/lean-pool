@@ -84,7 +84,7 @@ theorem PolytopeSet.exists_pairedSquare_labels (hX : PolytopeSet X)
   -- the vertices
   have hev : Function.Bijective fun u : Fin 7 ↦ (⟨σ u, hσX u⟩ : extremePoints ℝ X) :=
     ⟨fun u u' h ↦ hσ (congrArg Subtype.val h), fun v ↦ by
-      obtain ⟨u, hu⟩ : (v : E) ∈ range σ := by rw [hr]; exact v.2
+      obtain ⟨u, hu⟩ : (v : E) ∈ range σ := by rw [hr]; exact v.property
       exact ⟨u, Subtype.ext hu⟩⟩
   -- the facets, labelled by their vertex sets
   have hfac : ∀ k, ∃ G : Face X, G.rank = 4 ∧

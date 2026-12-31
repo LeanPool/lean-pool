@@ -243,7 +243,7 @@ theorem lemma_2_19 (h : IsPrimeRing R) (e f : R)
   have hxy : x * y = (e_corner : R) := by
     rw [Subtype.ext_iff] at hy
     exact hy
-  have hc : ∃ (c : R), y = e * c * e := x_in_corner_x_eq_e_y_e y.2
+  have hc : ∃ (c : R), y = e * c * e := x_in_corner_x_eq_e_y_e y.property
   obtain ⟨c, hc⟩ := hc
   have y_val_eq : y.val = e * c * e := hc
   let v := f * (b * e * c) * e
@@ -459,7 +459,7 @@ def ringIsoToCornerIso (R' : Type*) [Ring R'] (φ : R ≃+* R') (e : R)
     invFun := fun y => ⟨φ.symm y.val, by
       have h : y = φ e * y * φ e := by
         apply (corner_ring_set_mem ?idem_e).mp
-        exact y.2
+        exact y.property
       rw [h]
       have h' : φ.symm (φ e * ↑y * φ e) = e * φ.symm ↑y * e := by
         rw [RingEquiv.map_mul, RingEquiv.map_mul]

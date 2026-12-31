@@ -635,14 +635,14 @@ private theorem p15_leftActionList_of_nodup {α : Type*} [Inhabited α] {ul vl :
     (hset : (vl.toFinset : Set α) = (ul.toFinset : Set α)) :
     ∃ p : Equiv.Perm ℕ, (∀ j : ℕ, ul.length ≤ j → p j = j) ∧
       permutes p {j : ℕ | j < ul.length} ∧ vl = leftActionList p ul := by
-  have hex : ∀ i : Fin ul.length, ∃ j : Fin ul.length, vl[j.1]'(by omega) = ul[i.1] := by
+  have hex : ∀ i : Fin ul.length, ∃ j : Fin ul.length, vl[j.val]'(by omega) = ul[i.val] := by
     intro i
-    have hmem : ul[i.1] ∈ vl := by
-      have : ul[i.1] ∈ (vl.toFinset : Set α) :=
-        hset ▸ Finset.mem_coe.mpr (List.mem_toFinset.mpr (List.getElem_mem i.2))
+    have hmem : ul[i.val] ∈ vl := by
+      have : ul[i.val] ∈ (vl.toFinset : Set α) :=
+        hset ▸ Finset.mem_coe.mpr (List.mem_toFinset.mpr (List.getElem_mem i.isLt))
       simpa using this
     obtain ⟨j, hj⟩ := List.mem_iff_get.mp hmem
-    exact ⟨⟨j.1, by omega⟩, hj⟩
+    exact ⟨⟨j.val, by omega⟩, hj⟩
   choose g hg using hex
   have hg_inj : Function.Injective g := fun i j hij =>
     Fin.ext <| hul.getElem_inj_iff.mp <| (hg i).symm.trans <| by rw [hij]; exact hg j
@@ -654,7 +654,7 @@ private theorem p15_leftActionList_of_nodup {α : Type*} [Inhabited α] {ul vl :
   have hnu : n < ul.length := hlen ▸ hnv
   rw [← List.getD_eq_getElem (leftActionList p ul) default hnl, p15_leftActionList_getD p ul hnu,
     p15_natPerm_symm_apply_lt σ ⟨n, hnu⟩,
-    List.getD_eq_getElem ul default (σ.symm ⟨n, hnu⟩).2, ← hg (σ.symm ⟨n, hnu⟩)]
+    List.getD_eq_getElem ul default (σ.symm ⟨n, hnu⟩).isLt, ← hg (σ.symm ⟨n, hnu⟩)]
   congr 1
   exact congrArg Fin.val (Equiv.apply_symm_apply σ ⟨n, hnu⟩).symm
 
@@ -864,9 +864,9 @@ private theorem p15_cellParamsD_exists_of_VX (V X : Set V3) (u v : V3)
     exact huv (hi.symm.trans (hij ▸ hj))
   have get_idx : ∀ w ∈ truncateSimplex (k - 1) ul, ∃ i < k, elV ul i = w := fun w hw => by
     obtain ⟨i, hi⟩ := List.mem_iff_get.mp hw
-    refine ⟨i.1, by have := i.2; omega, ?_⟩
-    rw [← EL_TRUNCATE_SIMPLEX ul (k - 1) i.1 (by have := hcp.1; have := hcp.2.1.1; omega)
-      (by have := i.2; omega)]
+    refine ⟨i.val, by have := i.isLt; omega, ?_⟩
+    rw [← EL_TRUNCATE_SIMPLEX ul (k - 1) i.val (by have := hcp.1; have := hcp.2.1.1; omega)
+      (by have := i.isLt; omega)]
     rw [elV, List.getD_eq_get (truncateSimplex (k - 1) ul) (0 : V3) i, hi]
   obtain ⟨iu, hiu_lt, hiu_eq⟩ := get_idx u hu'
   obtain ⟨iv, hiv_lt, hiv_eq⟩ := get_idx v hv'

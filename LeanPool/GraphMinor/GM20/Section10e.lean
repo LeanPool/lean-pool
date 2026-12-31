@@ -62,13 +62,13 @@ theorem tilde_subset_nodes (Γ : GM17.Painting S) {c : Set S} (hc : c ∈ Γ.C) 
   have hbdy := disc_boundary (closure c) φ
   have hcU : c ⊆ Γ.U \ Γ.N := hc.2.1
   have hclU : closure c ⊆ Γ.U := closure_minimal (hcU.trans sdiff_subset) Γ.isClosed_U
-  let Z : Set EuclideanPlane := {z | ∃ hz : z ∈ ClosedUnitDisc, (φ ⟨z, hz⟩).1 ∈ insert x c}
+  let Z : Set EuclideanPlane := {z | ∃ hz : z ∈ ClosedUnitDisc, (φ ⟨z, hz⟩).val ∈ insert x c}
   have hZ : IsPathConnected Z := by
     refine isPathConnected_of_ball_subset (fun z hz ↦ ?_) fun z hz ↦ hz.1
     have hzc : z ∈ ClosedUnitDisc := Metric.ball_subset_closedBall hz
     refine ⟨hzc, Or.inr ?_⟩
     by_contra hnc
-    have hmem : (φ ⟨z, hzc⟩).1 ∈ tilde c := ⟨(φ ⟨z, hzc⟩).2, hnc⟩
+    have hmem : (φ ⟨z, hzc⟩).val ∈ tilde c := ⟨(φ ⟨z, hzc⟩).property, hnc⟩
     have hm₂ := hsub hmem
     rw [hbdy] at hm₂
     obtain ⟨w, hw, hwe⟩ := hm₂
@@ -82,7 +82,7 @@ theorem tilde_subset_nodes (Γ : GM17.Painting S) {c : Set S} (hc : c ∈ Γ.C) 
     rw [IsInducing.subtypeVal.isPathConnected_iff]
     have hZsub : Z ⊆ ClosedUnitDisc := fun _ hz ↦ hz.1
     rwa [Subtype.image_preimage_coe, inter_eq_right.mpr hZsub]
-  have hY : (fun z ↦ (φ z).1) '' (Subtype.val ⁻¹' Z : Set ClosedUnitDisc) = insert x c := by
+  have hY : (fun z ↦ (φ z).val) '' (Subtype.val ⁻¹' Z : Set ClosedUnitDisc) = insert x c := by
     ext y
     constructor
     · rintro ⟨z, ⟨_, hz⟩, rfl⟩
@@ -92,11 +92,11 @@ theorem tilde_subset_nodes (Γ : GM17.Painting S) {c : Set S} (hc : c ∈ Γ.C) 
         rcases hy with rfl | hy
         · exact hx.1
         · exact subset_closure hy
-      refine ⟨φ.symm ⟨y, hyc⟩, ⟨(φ.symm ⟨y, hyc⟩).2, ?_⟩, by simp⟩
+      refine ⟨φ.symm ⟨y, hyc⟩, ⟨(φ.symm ⟨y, hyc⟩).property, ?_⟩, by simp⟩
       simpa using hy
   have hpath : IsPathConnected (insert x c) := by
     rw [← hY]
-    exact hZ'.image (continuous_subtype_val.comp φ.continuous)
+    exact hZ'.image (continuous_subtypeVal.comp φ.continuous)
   have hsub₂ : insert x c ⊆ Γ.U \ Γ.N := by
     rintro y (rfl | hy)
     · exact ⟨hclU hx.1, hxN⟩

@@ -99,17 +99,17 @@ noncomputable def idealNormMulEquiv {m n : ℕ} (hm : 0 < m) (hn : 0 < n)
   let f : ({I : Ideal (𝓞 K) // absNorm I = m} ×
       {J : Ideal (𝓞 K) // absNorm J = n}) →
       {L : Ideal (𝓞 K) // absNorm L = m * n} :=
-    fun IJ => ⟨IJ.1.1 * IJ.2.1, by rw [map_mul, IJ.1.2, IJ.2.2]⟩
+    fun IJ => ⟨IJ.1.val * IJ.2.val, by rw [map_mul, IJ.1.property, IJ.2.property]⟩
   apply Equiv.ofBijective f
   constructor
   · intro IJ I'J' h
     have H := ideal_factorization_unique_of_coprime_norm
-      (IJ.1.2.trans I'J'.1.2.symm) (IJ.2.2.trans I'J'.2.2.symm)
-      (by simpa only [IJ.1.2, IJ.2.2] using hcop)
-      (show IJ.1.1 * IJ.2.1 = I'J'.1.1 * I'J'.2.1 from congrArg Subtype.val h)
+      (IJ.1.property.trans I'J'.1.property.symm) (IJ.2.property.trans I'J'.2.property.symm)
+      (by simpa only [IJ.1.property, IJ.2.property] using hcop)
+      (show IJ.1.val * IJ.2.val = I'J'.1.val * I'J'.2.val from congrArg Subtype.val h)
     exact Prod.ext (Subtype.ext H.1) (Subtype.ext H.2)
   · intro L
-    obtain ⟨A, B, hAB, hA, hB⟩ := exists_ideal_factors_of_coprime_norm hm hn hcop L.2
+    obtain ⟨A, B, hAB, hA, hB⟩ := exists_ideal_factors_of_coprime_norm hm hn hcop L.property
     exact ⟨(⟨A, hA⟩, ⟨B, hB⟩), Subtype.ext hAB⟩
 
 @[simp] theorem idealNormCount_one : idealNormCount K 1 = 1 := by

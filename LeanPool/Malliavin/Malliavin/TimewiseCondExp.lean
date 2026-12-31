@@ -144,7 +144,7 @@ theorem predictableProjection_eq_of_ae_timewiseCondExp
   have hg0 : (g : ℝ≥0 × W → ℝ) =ᵐ[
       nonnegativeLebesgueMeasure.prod P] 0 := by
     apply lpMeas.ae_eq_zero_of_forall_setIntegral_eq_zero
-      (predictable_le_prod 𝓕) g (by norm_num) (by norm_num)
+      (predictable_le_prod 𝓕) g (by norm_num)
     · intro s _hs hμs
       exact integrableOn_Lp_of_measure_ne_top
         (g : TimeProcessL2 P) one_le_two hμs.ne
@@ -268,20 +268,20 @@ theorem bestNaturalItoIntegrand_eq_predictableProjection_of_ae_timewiseCondExpKe
     (hnat : 𝓅 = Filtration.natural B hsm) (F : D12 P)
     (hTimewise : ∀ᵐ t ∂nonnegativeLebesgueMeasure,
       (fun w ↦
-        (bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.1) :
+        (bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.val) :
           ℝ≥0 × W → ℝ) (t, w)) =ᵐ[P]
         fun w ↦ ∫ w',
           (Malliavin.timeDerivative hB coordinate coordinate_apply generated
             (mderivD12 P F) : ℝ≥0 × W → ℝ) (t, w')
           ∂condExpKernel P (𝓅 t) w) :
-    bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.1) =
+    bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.val) =
       predictableProjection 𝓅
         (Malliavin.timeDerivative hB coordinate coordinate_apply generated
           (mderivD12 P F)) :=
   (predictableProjection_eq_of_ae_timewiseCondExpKernel 𝓅
     (Malliavin.timeDerivative hB coordinate coordinate_apply generated
       (mderivD12 P F))
-    (bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.1)) hTimewise).symm
+    (bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.val)) hTimewise).symm
 
 /-- Construct a `ClarkOconeFamily` from martingale representation and the textbook timewise
 conditional-kernel formula for every Malliavin derivative.
@@ -301,7 +301,7 @@ noncomputable def ClarkOconeFamily.ofNaturalItoTimewiseCondExpKernel
     (hTimewise : ∀ F : D12 P,
       ∀ᵐ t ∂nonnegativeLebesgueMeasure,
         (fun w ↦
-          (bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.1) :
+          (bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.val) :
             ℝ≥0 × W → ℝ) (t, w)) =ᵐ[P]
           fun w ↦ ∫ w',
             (Malliavin.timeDerivative hB coordinate coordinate_apply generated

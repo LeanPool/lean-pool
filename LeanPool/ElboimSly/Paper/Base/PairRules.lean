@@ -42,8 +42,8 @@ theorem ruleFn_none {w v dv : Fin d → ℤ} {Z Q' : Set (I × RingSpace d β)} 
 
 omit [MeasurableSpace I] [Fact (0 < β)] in
 theorem ruleFn_pair {w v l n dv : Fin d → ℤ} {Z Q' : Set (I × RingSpace d β)} {jmp : Prop}
-    (hQ : ∀ e : Edge d, (δ.copy, (e, θ)) ∈ Q' ↔ (l ≠ n ∧ e.1 = s(l, n)))
-    (hZ : ∀ e : Edge d, (δ.copy, (e, θ)) ∈ Z ↔ l ∈ e.1)
+    (hQ : ∀ e : Edge d, (δ.copy, (e, θ)) ∈ Q' ↔ (l ≠ n ∧ e.val = s(l, n)))
+    (hZ : ∀ e : Edge d, (δ.copy, (e, θ)) ∈ Z ↔ l ∈ e.val)
     (hln : l ≠ n → ∑ i, |l i - n i| = 1) (hdv : jmp → ∑ i, |dv i| = 1)
     (h1 : (l ≠ n ∧ (w = l ∨ w = n)) → v = (open Classical in if w = l then n else l))
     (h2 : ¬ (l ≠ n ∧ (w = l ∨ w = n)) → (jmp ∧ l ≠ w ∧ l ≠ w + dv) → v = w + dv)

@@ -288,7 +288,7 @@ theorem exp_monomials_liouville_lower {ι : Type*} [Fintype ι] [DecidableEq ι]
     exact one_le_mul_of_one_le_of_one_le h1 h2
   /- Step 4: Liouville's inequality for the `γ` with `D^L F(sy) = φK γ`. -/
   intro T S₁ p N s k L hT hN hp hne
-  have hS₁ : 1 ≤ S₁ := lt_of_le_of_lt (Nat.zero_le _) (s k₀).2
+  have hS₁ : 1 ≤ S₁ := lt_of_le_of_lt (Nat.zero_le _) (s k₀).isLt
   have hd₀T : 0 < d₀ * T → d₀ = 1 := by
     intro h
     rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hd₀ with h0 | h1

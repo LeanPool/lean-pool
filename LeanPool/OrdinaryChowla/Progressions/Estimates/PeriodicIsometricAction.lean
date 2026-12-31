@@ -37,7 +37,7 @@ theorem fejerAverage_eq_sum (N : ℕ) {f : Circle → ℂ} (hf : Continuous f) :
   · simp_rw [integral_const_mul]
   · intro h _
     exact circle_integrable_of_continuous
-      (continuous_const.mul ((fourier h).continuous.mul hf))
+      (continuous_const.mul ((AddCircle.fourier h).continuous.mul hf))
 
 variable {X : Type*} [TopologicalSpace X] [AddAction Circle X] [ContinuousVAdd Circle X]
 
@@ -120,7 +120,7 @@ theorem fejer_cutoff_bound {L δ p : ℝ} (hp : 0 ≤ p) (hL : 0 ≤ L)
       _ = (L + 1) ^ 3 * (δ⁻¹) ^ 3 := by rw [div_eq_mul_inv, inv_pow]
       _ ≤ (Real.exp (p + 1)) ^ 3 * (Real.exp p) ^ 3 := by gcongr
       _ = Real.exp (6 * p + 3) := by
-        rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add]; congr 1; ring
+        rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add]; congr 1; ring
   have hbase : 1 ≤ Real.exp (6 * p + 3) := Real.one_le_exp (by linarith)
   calc
     _ ≤ Real.exp (6 * p + 3) * Real.exp 2 := by nlinarith
@@ -201,7 +201,7 @@ theorem exists_controlled_circle_decomposition
   · apply (Nat.cast_le.mpr (card_fejerFrequencies_le N)).trans
     rw [Nat.cast_pow]
     apply (pow_le_pow_left₀ (Nat.cast_nonneg N) hNe 2).trans_eq
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     norm_num
   · intro h hh
     have hhN : (|h| : ℝ) < N := by exact_mod_cast abs_lt_of_mem_fejerFrequencies hh

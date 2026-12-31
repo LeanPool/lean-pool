@@ -254,8 +254,10 @@ lemma t8 (z : ℍ) :
     rw [Finset.mul_sum]
     congr
     ext d
-    let Z : ℍ := ⟨(d +1)* z, by simp only [mul_im, add_re, natCast_re, one_re, coe_im, add_im,
-      natCast_im, one_im, add_zero, coe_re, zero_mul]; exact mul_pos (by linarith only []) z.2⟩
+    let Z : ℍ := ⟨(d +1)* z, by
+      simp only [mul_im, add_re, natCast_re, one_re, coe_im, add_im,
+        natCast_im, one_im, add_zero, coe_re, zero_mul]
+      exact mul_pos (by linarith only []) z.coe_im_pos⟩
     have := q_exp_iden 2 (by norm_num) (z := Z)
     simp only [one_div, neg_mul, even_two, Even.neg_pow, Nat.add_one_sub_one,
       Nat.factorial_one, Nat.cast_one, div_one, pow_one, Z] at *

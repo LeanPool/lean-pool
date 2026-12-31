@@ -68,13 +68,13 @@ theorem int_nomeet_measure_lower_bad (F : Measure ℝ≥0) [IsProbabilityMeasure
       ∀ (D : Finset ℤ) (N : ℕ) (u : ℝ), 0 ≤ u →
       P {ω | ∃ i ∈ D, ∃ j : ℤ,
         (passageTime ω (vtx 0 i) (vtx N j) : ℝ) <
-          μ.1 (pt2 N ((j : ℝ) - i)) - ε * (N + |(j : ℝ) - i|) - B * (1 + u)} ≤
+          μ.val (pt2 N ((j : ℝ) - i)) - ε * (N + |(j : ℝ) - i|) - B * (1 + u)} ≤
         ENNReal.ofReal ((D.card : ℝ) * A * Real.exp (-(τ * u))) := by
   obtain ⟨B, A, τ, hB, hA, hτ, hp⟩ := pow_measure_exists_lower_failure F hW P hP μ hμ ε hε
   refine ⟨B, A, τ, hB, hA, hτ, fun D N u hu => ?_⟩
   let E (i : ℤ) := {ω : Config 1 | ∃ z : ℤ × ℤ,
     (passageTime ω (vtx 0 i) (vtx z.1 (i + z.2)) : ℝ) <
-      μ.1 (pt2 (z.1 : ℝ) (z.2 : ℝ)) - ε * (|(z.1 : ℝ)| + |(z.2 : ℝ)|) - B * (1 + u)}
+      μ.val (pt2 (z.1 : ℝ) (z.2 : ℝ)) - ε * (|(z.1 : ℝ)| + |(z.2 : ℝ)|) - B * (1 + u)}
   calc
     _ ≤ P (⋃ i ∈ D, E i) := by
       apply measure_mono
@@ -94,22 +94,22 @@ theorem int_nomeet_famMin_integrable_of_affine (F : Measure ℝ≥0) [IsProbabil
     (hW : AssumptionW 1 F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     {N : ℕ} (hN : 2 ≤ N) (D : Finset ℤ) (hD : D.Nonempty) (G H : ℤ → ℝ)
-    (b U : ℝ) (hb : |b| < μ.1 (pt2 0 1)) (hH : ∀ j : ℤ, -b * j - U ≤ H j) :
+    (b U : ℝ) (hb : |b| < μ.val (pt2 0 1)) (hH : ∀ j : ℤ, -b * j - U ≤ H j) :
     (∀ᵐ ω ∂P, ((famMin (N : ℤ) ω D G H).toReal : EReal) = famMin (N : ℤ) ω D G H) ∧
       Integrable (fun ω => (famMin (N : ℤ) ω D G H).toReal) P := by
-  let ε := (μ.1 (pt2 0 1) - |b|) / 2
+  let ε := (μ.val (pt2 0 1) - |b|) / 2
   have hε : 0 < ε := by dsimp [ε]; linarith
   obtain ⟨B, A, τ, hB, hA, hτ, hp⟩ := int_nomeet_measure_lower_bad F hW P hP μ hμ ε hε
-  let C := (μ.1 (pt2 1 0) + ε) * N + |U| +
+  let C := (μ.val (pt2 1 0) + ε) * N + |U| +
     ∑ i ∈ D, (|G i| + |b| * |(i : ℝ)|) + B
-  have hNorm : 0 ≤ μ.1 (pt2 1 0) := apply_nonneg _ _
+  have hNorm : 0 ≤ μ.val (pt2 1 0) := apply_nonneg _ _
   have hC : 0 ≤ C := by
     dsimp only [C]
     exact add_nonneg (add_nonneg (add_nonneg (mul_nonneg (add_nonneg hNorm hε.le)
       (Nat.cast_nonneg N)) (abs_nonneg U)) (Finset.sum_nonneg fun _ _ => by positivity)) hB.le
   let E (s : ℕ) := {ω : Config 1 | ∃ i ∈ D, ∃ j : ℤ,
     (passageTime ω (vtx 0 i) (vtx N j) : ℝ) <
-      μ.1 (pt2 N ((j : ℝ) - i)) - ε * (N + |(j : ℝ) - i|) - B * (1 + s)}
+      μ.val (pt2 N ((j : ℝ) - i)) - ε * (N + |(j : ℝ) - i|) - B * (1 + s)}
   have hmE (s : ℕ) : MeasurableSet (E s) := by
     dsimp only [E]
     simp_rw [Set.ofPred_exists]
@@ -118,7 +118,7 @@ theorem int_nomeet_famMin_integrable_of_affine (F : Measure ℝ≥0) [IsProbabil
     refine (MeasurableSet.const _).inter ?_
     have hh := MeasurableSet.iUnion fun j : ℤ =>
       measurableSet_lt (measurable_passageTime (vtx 0 i) (vtx N j)).coe_nnreal_real
-        (measurable_const (a := μ.1 (pt2 N ((j : ℝ) - i)) -
+        (measurable_const (a := μ.val (pt2 N ((j : ℝ) - i)) -
           ε * (N + |(j : ℝ) - i|) - B * (1 + s)))
     rwa [← Set.ofPred_exists] at hh
   have hE (s : ℕ) : P (E s) ≤ ENNReal.ofReal ((D.card : ℝ) * A * Real.exp (-τ * s)) := by
@@ -145,7 +145,7 @@ theorem int_nomeet_famMin_integrable_of_affine (F : Measure ℝ≥0) [IsProbabil
     have hsum : |G i| + |b| * |(i : ℝ)| ≤ ∑ a ∈ D, (|G a| + |b| * |(a : ℝ)|) :=
       Finset.single_le_sum (f := fun a => |G a| + |b| * |(a : ℝ)|) (fun _ _ => by positivity) hi
     have he := mul_nonneg hε.le (abs_nonneg ((j : ℝ) - i))
-    have heq : μ.1 (pt2 0 1) = |b| + 2 * ε := by dsimp [ε]; ring
+    have heq : μ.val (pt2 0 1) = |b| + 2 * ε := by dsimp [ε]; ring
     rw [heq] at hnorm
     dsimp [C]
     linarith only [hfree, hl, hnorm, hcost, hsum, he, neg_le_abs (G i), le_abs_self U, hH j]
@@ -220,7 +220,7 @@ theorem int_nomeet_minima_integrable
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (n : ℕ+) (t γ h ξ M : ℝ) (m : ℕ) (I J Y : Set ℝ)
     (hN : 2 ≤ intNomeetLength n h) (hM : 0 ≤ M)
-    (hb : |intNomeetTilt μ n t γ| < μ.1 (pt2 0 1)) :
+    (hb : |intNomeetTilt μ n t γ| < μ.val (pt2 0 1)) :
     let N := intNomeetLength n h
     let K := intNomeetCompetition μ n t γ h ξ M 0 I J Y
     let K' := intNomeetCompetition μ n t γ h ξ M m I J Y

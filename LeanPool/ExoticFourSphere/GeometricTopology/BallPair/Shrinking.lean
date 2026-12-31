@@ -25,7 +25,7 @@ variable {X : Type*} [TopologicalSpace X] [T2Space X]
 theorem subtype (d : BallPair n U V) : BallPair n (univ : Set (↥U)) (Subtype.val ⁻¹' V) := by
   let := isCompact_iff_compactSpace.mp d.compact
   let T := CompactGraph.ofInjection (isCompact_univ (X :=↥U)) Subtype.val
-    continuous_subtype_val.continuousOn
+    continuous_subtypeVal.continuousOn
     (by simp : Subtype.val '' (univ : Set (↥U)) = U) Subtype.val_injective.injOn
   refine d.copy (subset_univ _) T.symm (T.matchesSymm ?_)
   rintro x y k; obtain ⟨v, rfl⟩ := CompactGraph.ofInjection_iff.mp (show T.rel x y from k); rfl
@@ -69,8 +69,8 @@ theorem approximable_rel_of_decomposition (f : X → Y) (d : Surjective f) (c : 
       (by simpa using compl_subset_compl.mpr a)
     apply e
     have g : Subtype.val '' closure (nonsingletonFibers l) ∈ 𝓝 z.val := by
-      rw [← nhdsWithin_eq_nhds.mpr o, ← map_nhds_subtype_val]; exact image_mem_map k
-    exact mem_of_superset g ((image_closure_subset_closure_image continuous_subtype_val).trans
+      rw [← nhdsWithin_eq_nhds.mpr o, ← map_nhds_subtypeVal]; exact image_mem_map k
+    exact mem_of_superset g ((image_closure_subset_closure_image continuous_subtypeVal).trans
       (closure_mono j))
   let R' : Set A := Subtype.val ⁻¹' R
   have D : Disjoint (nonsingletonFibers l) R' := disjoint_left.mpr (fun x t i => disjoint_left.mp u
@@ -78,7 +78,7 @@ theorem approximable_rel_of_decomposition (f : X → Y) (d : Surjective f) (c : 
   let T' : QuotientWithNullFibers ((Subtype.val : s → X) ⁻¹' (f ⁻¹' B)) ((Subtype.val : A →
     Y) ⁻¹' B) := {
     q := l
-    cont := (c.comp continuous_subtype_val).subtype_mk _
+    cont := (c.comp continuous_subtypeVal).subtype_mk _
     surj := w
     boundary_preimage := rfl
     nowhereDense := J
@@ -89,10 +89,10 @@ theorem approximable_rel_of_decomposition (f : X → Y) (d : Surjective f) (c : 
       exact ⟨x.val, a.val, congrArg Subtype.val b, congrArg Subtype.val r, k⟩ }
   intro ε g
   obtain ⟨h, v, r⟩ := ball_to_ball x.subtype y.subtype T' (K := R') (H.preimage
-    continuous_subtype_val) D ε g
+    continuous_subtypeVal) D ε g
   let e : CompactGraph s A := CompactGraph.ofImages (isCompact_univ (X :=↥s)) Subtype.val
-    (Subtype.val ∘ h) continuous_subtype_val.continuousOn
-    (continuous_subtype_val.comp h.continuous).continuousOn (by simp)
+    (Subtype.val ∘ h) continuous_subtypeVal.continuousOn
+    (continuous_subtypeVal.comp h.continuous).continuousOn (by simp)
     (by rw [image_comp, image_univ, h.surjective.range_eq]; simp) (fun _ _ _ _ =>
       Subtype.val_injective.eq_iff.trans (Subtype.val_injective.comp h.injective).eq_iff.symm)
   let k := CompactGraph.ofInjection ((H.preimage c).isCompact) f c.continuousOn

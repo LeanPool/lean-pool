@@ -48,9 +48,9 @@ theorem exists_sqrt_path {b : 𝕀 → ℂ} (hc : Continuous b) (h0 : b 0 = 0) (
     (Subtype.ext hw)
   have hF' : ∀ t, Complex.exp (F t) = b (u t) := fun t ↦ congrArg Subtype.val (congrFun hF t)
   have hlog : ∀ s : 𝕀, s ≠ 0 → u (-Real.log s) = s := fun s hs ↦ by
-    have hs0 : (0 : ℝ) < s := lt_of_le_of_ne s.2.1 (fun h ↦ hs (Subtype.ext h.symm))
+    have hs0 : (0 : ℝ) < s := lt_of_le_of_ne s.property.1 (fun h ↦ hs (Subtype.ext h.symm))
     apply Subtype.ext
-    have h₁ : Real.log s ≤ 0 := Real.log_nonpos s.2.1 s.2.2
+    have h₁ : Real.log s ≤ 0 := Real.log_nonpos s.property.1 s.property.2
     simp only [u, abs_neg, abs_of_nonpos h₁, neg_neg, Real.exp_log hs0]
   let r : 𝕀 → ℂ := fun s ↦ if s = 0 then 0 else Complex.exp (F (-Real.log s) / 2)
   have hr2 : ∀ s, r s ^ 2 = b s := fun s ↦ by
@@ -59,7 +59,7 @@ theorem exists_sqrt_path {b : 𝕀 → ℂ} (hc : Continuous b) (h0 : b 0 = 0) (
     · simp only [r, hs, ite_false]
       have h := hF' (-Real.log s)
       rw [hlog s hs] at h
-      rw [← Complex.exp_nat_mul, ← h]
+      rw [← Complex.exp_natCast_mul, ← h]
       congr 1
       push_cast
       ring
@@ -81,7 +81,7 @@ theorem exists_sqrt_path {b : 𝕀 → ℂ} (hc : Continuous b) (h0 : b 0 = 0) (
   · have hs0 : (s : ℝ) ≠ 0 := fun h ↦ hs (Subtype.ext h)
     have hc₁ : ContinuousAt (fun x : 𝕀 ↦ Complex.exp (F (-Real.log x) / 2)) s := by
       have h₁ : ContinuousAt (fun x : 𝕀 ↦ Real.log x) s := (Real.continuousAt_log hs0).comp
-        continuous_subtype_val.continuousAt
+        continuous_subtypeVal.continuousAt
       have h₂ : ContinuousAt (fun x : 𝕀 ↦ F (-Real.log x)) s := F.continuous.continuousAt.comp
         h₁.neg
       exact Complex.continuous_exp.continuousAt.comp (h₂.div_const 2)
@@ -404,18 +404,18 @@ theorem exists_chord {a : 𝕀 → ℂ} (ha : IsArcMap a) (h0 : a 0 = 0) (h1 : �
     fun_prop
   have hconv := convex_closedBall (0 : ℂ) 1
   have hsegm : ∀ u, seg u ∈ closedBall (0 : ℂ) 1 := fun u ↦
-    hconv hPm hy₁m (by linarith [u.2.2]) u.2.1 (by ring)
+    hconv hPm hy₁m (by linarith [u.property.2]) u.property.1 (by ring)
   have hsegd : ∀ u, dist (seg u) (h₁ 0) < δ := fun u ↦ by
     have e : seg u - h₁ 0 = (u : ℝ) • (y₁ - h₁ 0) := by
       simp only [seg, smul_sub, sub_smul, one_smul]
       abel
-    rw [dist_eq_norm, e, norm_smul, Real.norm_eq_abs, abs_of_nonneg u.2.1]
-    have hu1 : (u : ℝ) ≤ 1 := u.2.2
+    rw [dist_eq_norm, e, norm_smul, Real.norm_eq_abs, abs_of_nonneg u.property.1]
+    have hu1 : (u : ℝ) ≤ 1 := u.property.2
     have hy' : ‖y₁ - h₁ 0‖ < δ := by simpa [dist_eq_norm] using hy₁
     nlinarith [norm_nonneg (y₁ - h₁ 0)]
   have hsegin : ∀ u : 𝕀, u ≠ 0 → u ≠ 1 → seg u ∈ ball (0 : ℂ) 1 := fun u hu0 hu1 ↦ by
-    have hu0' : (0 : ℝ) < u := lt_of_le_of_ne u.2.1 (fun h' ↦ hu0 (Subtype.ext h'.symm))
-    have hu1' : (u : ℝ) < 1 := lt_of_le_of_ne u.2.2 (fun h' ↦ hu1 (Subtype.ext h'))
+    have hu0' : (0 : ℝ) < u := lt_of_le_of_ne u.property.1 (fun h' ↦ hu0 (Subtype.ext h'.symm))
+    have hu1' : (u : ℝ) < 1 := lt_of_le_of_ne u.property.2 (fun h' ↦ hu1 (Subtype.ext h'))
     have := (strictConvex_closedBall ℝ (E := ℂ) 0 1) hPm hy₁m hne₁ (a := 1 - (u : ℝ)) (b := u)
       (by linarith) hu0' (by ring)
     rwa [interior_closedBall _ one_ne_zero] at this

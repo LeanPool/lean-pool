@@ -31,7 +31,7 @@ namespace PathLaws.DL
 private def prefixTuple {k : ℕ} (s h : ℝ≥0)
     (γ : jumpSimplex k (shortExitInterval 0 (s + h) zero_le)) :
     jumpSimplex k (shortExitInterval 0 s zero_le) :=
-  ⟨fun i => min (γ.val i) s, ⟨⟨fun i => le_min (γ.property.1.1 i) s.2,
+  ⟨fun i => min (γ.val i) s, ⟨⟨fun i => le_min (γ.property.1.1 i) s.val_nonneg,
     fun _ => min_le_right _ _⟩,
     fun _ _ hij => min_le_min_right _ (γ.property.2 hij)⟩⟩
 

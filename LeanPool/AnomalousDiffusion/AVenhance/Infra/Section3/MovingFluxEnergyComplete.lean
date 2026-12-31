@@ -37,7 +37,7 @@ def MovingFluxEnergyComplete.movingEnergyCoordinateActive (i : Fin 2) (k : ℤ) 
 /-- Cutoff-weighted contribution of an odd shear mode to the moving energy. -/
 def MovingFluxEnergyComplete.movingEnergyModeTerm {β : ℝ} (I : Ingredients β)
     (κ : ℝ) (m : ℕ) (t : ℝ) (k : {k : ℤ // Odd k}) : ℝ :=
-  I.xiMK m k.1 t ^ 2 * movingEnergyModeCoefficient I κ m k.1 t
+  I.xiMK m k.val t ^ 2 * movingEnergyModeCoefficient I κ m k.val t
 
 /-- Entrywise spatial average of one mode's gradient Gram matrix. -/
 def movingEnergyGramMean {β : ℝ} (I : Ingredients β)
@@ -165,7 +165,7 @@ theorem movingEnergyGramMean_vertical {β : ℝ} (I : Ingredients β)
 def movingCutoffEnergyCorrectionEntry {β : ℝ} (I : Ingredients β)
     (κ : ℝ) (m : ℕ) (t : ℝ) (i : Fin 2) : ℝ :=
   ∑' k : {k : ℤ // Odd k},
-    if MovingFluxEnergyComplete.movingEnergyCoordinateActive i k.1 then
+    if MovingFluxEnergyComplete.movingEnergyCoordinateActive i k.val then
       MovingFluxEnergyComplete.movingEnergyModeTerm I κ m t k else 0
 
 /-- The diagonal energy correction is exactly the sum of the spatially
@@ -177,23 +177,23 @@ theorem movingCutoffEnergyCorrectionEntry_eq_spatial_mode_sum {β : ℝ}
     (i : Fin 2) :
     movingCutoffEnergyCorrectionEntry I κ m t i =
       ∑' k : {k : ℤ // Odd k},
-        (I.xiMK m k.1 t ^ 2 * κ) *
-          movingEnergyGramMean I κ m k.1 t i i := by
+        (I.xiMK m k.val t ^ 2 * κ) *
+          movingEnergyGramMean I κ m k.val t i i := by
   unfold movingCutoffEnergyCorrectionEntry
   apply tsum_congr
   intro k
-  have hmod : k.1 % 4 = 1 ∨ k.1 % 4 = 3 := by
-    rcases k.2 with ⟨z, hz⟩
+  have hmod : k.val % 4 = 1 ∨ k.val % 4 = 3 := by
+    rcases k.property with ⟨z, hz⟩
     omega
   rcases hmod with h1 | h3
-  · rw [movingEnergyGramMean_horizontal I hm κ k.1 t h1]
+  · rw [movingEnergyGramMean_horizontal I hm κ k.val t h1]
     fin_cases i <;>
       simp [MovingFluxEnergyComplete.movingEnergyCoordinateActive,
           MovingFluxEnergyComplete.movingEnergyCoordinate,
         MovingFluxEnergyComplete.movingEnergyModeTerm, movingEnergyModeCoefficient, Matrix.single,
         Matrix.smul_apply, h1]
     ring
-  · rw [movingEnergyGramMean_vertical I hm κ k.1 t h3]
+  · rw [movingEnergyGramMean_vertical I hm κ k.val t h3]
     fin_cases i <;>
       simp [MovingFluxEnergyComplete.movingEnergyCoordinateActive,
           MovingFluxEnergyComplete.movingEnergyCoordinate,
@@ -217,8 +217,8 @@ theorem movingCutoffEnergyMatrix_eq_spatial_mode_sum {β : ℝ}
       κ • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
         Matrix.diagonal (fun i =>
           ∑' k : {k : ℤ // Odd k},
-            (I.xiMK m k.1 t ^ 2 * κ) *
-              movingEnergyGramMean I κ m k.1 t i i) := by
+            (I.xiMK m k.val t ^ 2 * κ) *
+              movingEnergyGramMean I κ m k.val t i i) := by
   rw [movingCutoffEnergyMatrix]
   congr 1
   ext i j
@@ -235,8 +235,8 @@ def movingEnergyReducedSourceMatrix {β : ℝ} (I : Ingredients β)
     Matrix (Fin 2) (Fin 2) ℝ :=
   κ • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
     Matrix.diagonal (fun i =>
-      ∑ k ∈ S, (I.xiMK m k.1 t ^ 2 * κ) *
-        movingEnergyGramMean I κ m k.1 t i i)
+      ∑ k ∈ S, (I.xiMK m k.val t ^ 2 * κ) *
+        movingEnergyGramMean I κ m k.val t i i)
 
 /-- For the actual finite cutoff support, the source's spatially averaged
 diagonal energy formula agrees with the mode-trace matrix used in the flux
@@ -249,16 +249,16 @@ theorem movingCutoffEnergyMatrix_eq_source_reduced {β : ℝ}
       movingEnergyReducedSourceMatrix I κ m t S := by
   let S := (xiMK_odd_support_finite I hm t).toFinset
   have hzero (k : {k : ℤ // Odd k}) (hk : k ∉ S) :
-      I.xiMK m k.1 t = 0 := by
+      I.xiMK m k.val t = 0 := by
     by_contra hne
     apply hk
     simpa [S] using hne
   have hsum (i : Fin 2) :
       (∑' k : {k : ℤ // Odd k},
-        (I.xiMK m k.1 t ^ 2 * κ) *
-          movingEnergyGramMean I κ m k.1 t i i) =
-        ∑ k ∈ S, (I.xiMK m k.1 t ^ 2 * κ) *
-          movingEnergyGramMean I κ m k.1 t i i := by
+        (I.xiMK m k.val t ^ 2 * κ) *
+          movingEnergyGramMean I κ m k.val t i i) =
+        ∑ k ∈ S, (I.xiMK m k.val t ^ 2 * κ) *
+          movingEnergyGramMean I κ m k.val t i i := by
     apply tsum_eq_sum (L := SummationFilter.unconditional
       {k : ℤ // Odd k}) (s := S)
     intro k hk
@@ -267,12 +267,12 @@ theorem movingCutoffEnergyMatrix_eq_source_reduced {β : ℝ}
   change κ • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
       Matrix.diagonal (fun i =>
         ∑' k : {k : ℤ // Odd k},
-          (I.xiMK m k.1 t ^ 2 * κ) *
-            movingEnergyGramMean I κ m k.1 t i i) =
+          (I.xiMK m k.val t ^ 2 * κ) *
+            movingEnergyGramMean I κ m k.val t i i) =
     κ • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
       Matrix.diagonal (fun i =>
-        ∑ k ∈ S, (I.xiMK m k.1 t ^ 2 * κ) *
-          movingEnergyGramMean I κ m k.1 t i i)
+        ∑ k ∈ S, (I.xiMK m k.val t ^ 2 * κ) *
+          movingEnergyGramMean I κ m k.val t i i)
   congr 1
   ext i j
   simp only [Matrix.diagonal_apply]
@@ -289,20 +289,20 @@ theorem MovingFluxEnergyComplete.movingEnergyModeTerm_summable {β : ℝ}
   apply (xiMK_odd_support_finite I hm t).subset
   intro k hk
   by_contra hξ
-  have hξ0 : I.xiMK m k.1 t = 0 := not_ne_iff.mp hξ
+  have hξ0 : I.xiMK m k.val t = 0 := not_ne_iff.mp hξ
   simp [MovingFluxEnergyComplete.movingEnergyModeTerm, hξ0] at hk
 
 theorem MovingFluxEnergyComplete.movingEnergyCorrectionEntry_summable {β : ℝ}
     (I : Ingredients β) {m : ℕ} (hm : 1 ≤ m)
     (κ : ℝ) (t : ℝ) (i : Fin 2) :
     Summable (fun k : {k : ℤ // Odd k} =>
-      if MovingFluxEnergyComplete.movingEnergyCoordinateActive i k.1 then
+      if MovingFluxEnergyComplete.movingEnergyCoordinateActive i k.val then
         MovingFluxEnergyComplete.movingEnergyModeTerm I κ m t k else 0) := by
   apply summable_of_hasFiniteSupport
   apply (xiMK_odd_support_finite I hm t).subset
   intro k hk
   by_contra hξ
-  have hξ0 : I.xiMK m k.1 t = 0 := not_ne_iff.mp hξ
+  have hξ0 : I.xiMK m k.val t = 0 := not_ne_iff.mp hξ
   simp [MovingFluxEnergyComplete.movingEnergyModeTerm, hξ0] at hk
 
 theorem MovingFluxEnergyComplete.movingCutoffEnergyTrace_eq_tsum_modeTerm {β : ℝ}
@@ -322,8 +322,8 @@ theorem MovingFluxEnergyComplete.movingEnergyModeTerm_nonneg {β : ℝ}
     (κ : ℝ) (hκ : 0 < κ) (t : ℝ)
     (k : {k : ℤ // Odd k}) :
     0 ≤ MovingFluxEnergyComplete.movingEnergyModeTerm I κ m t k := by
-  have hξ := xiMK_mem_Icc I hm k.1 t
-  have hξsq : 0 ≤ I.xiMK m k.1 t ^ 2 := sq_nonneg _
+  have hξ := xiMK_mem_Icc I hm k.val t
+  have hξsq : 0 ≤ I.xiMK m k.val t ^ 2 := sq_nonneg _
   unfold MovingFluxEnergyComplete.movingEnergyModeTerm movingEnergyModeCoefficient
   positivity
 
@@ -337,12 +337,12 @@ theorem movingCutoffEnergyCorrectionEntry_bounds {β : ℝ}
   have hmode := MovingFluxEnergyComplete.movingEnergyModeTerm_summable I hm κ t
   have hentry := MovingFluxEnergyComplete.movingEnergyCorrectionEntry_summable I hm κ t i
   have hpoint (k : {k : ℤ // Odd k}) :
-      0 ≤ (if MovingFluxEnergyComplete.movingEnergyCoordinateActive i k.1 then
+      0 ≤ (if MovingFluxEnergyComplete.movingEnergyCoordinateActive i k.val then
           MovingFluxEnergyComplete.movingEnergyModeTerm I κ m t k else 0) ∧
-        (if MovingFluxEnergyComplete.movingEnergyCoordinateActive i k.1 then
+        (if MovingFluxEnergyComplete.movingEnergyCoordinateActive i k.val then
           MovingFluxEnergyComplete.movingEnergyModeTerm I κ m t k else 0) ≤
             MovingFluxEnergyComplete.movingEnergyModeTerm I κ m t k := by
-    cases MovingFluxEnergyComplete.movingEnergyCoordinateActive i k.1 <;>
+    cases MovingFluxEnergyComplete.movingEnergyCoordinateActive i k.val <;>
       simp [MovingFluxEnergyComplete.movingEnergyModeTerm_nonneg I hm κ hκ t k]
   have hzeroSummable : Summable
       (fun _ : {k : ℤ // Odd k} => (0 : ℝ)) := by
@@ -384,14 +384,14 @@ theorem MovingFluxEnergyComplete.movingCutoffEnergyCorrectionEntry_active {β : 
   unfold movingCutoffEnergyCorrectionEntry
   let ksub : {k : ℤ // Odd k} := ⟨k, hodd⟩
   have htail (l : {l : ℤ // Odd l}) (hne : l ≠ ksub) :
-      (if MovingFluxEnergyComplete.movingEnergyCoordinateActive i l.1 then
+      (if MovingFluxEnergyComplete.movingEnergyCoordinateActive i l.val then
         MovingFluxEnergyComplete.movingEnergyModeTerm I κ m t l else 0) = 0 := by
-    have hkl : l.1 ≠ k := by
+    have hkl : l.val ≠ k := by
       intro heq
       apply hne
       exact Subtype.ext heq
     have hzero := xiMK_eq_zero_of_zetaMK_ne_zero_of_odd_ne
-      I hm hodd l.2 hkl t hzk
+      I hm hodd l.property hkl t hzk
     simp [MovingFluxEnergyComplete.movingEnergyCoordinateActive,
         MovingFluxEnergyComplete.movingEnergyCoordinate,
       MovingFluxEnergyComplete.movingEnergyModeTerm, hzero]
@@ -537,7 +537,7 @@ theorem movingFluxEnergy_matrix_error {β C₀ : ℝ}
         (a β I.Λ m ^ 2 * epsilon β I.Λ m ^ 4 / κ) *
           (epsilon β I.Λ m ^ 2 / (κ * tau β I.Λ m)) := by
   classical
-  by_cases hex : ∃ k : {k : ℤ // Odd k}, I.zetaMK m k.1 t ≠ 0
+  by_cases hex : ∃ k : {k : ℤ // Odd k}, I.zetaMK m k.val t ≠ 0
   · rcases hex with ⟨⟨k, hkodd⟩, hzk⟩
     have hmod : k % 4 = 1 ∨ k % 4 = 3 := by
       rcases hkodd with ⟨z, hz⟩
@@ -548,9 +548,9 @@ theorem movingFluxEnergy_matrix_error {β C₀ : ℝ}
       intro k hk
       by_contra hne
       exact hex ⟨⟨k, hk⟩, hne⟩
-    have hforce : ∀ k : {k : ℤ // Odd k}, I.zetaProd m k.1 t = 0 := by
+    have hforce : ∀ k : {k : ℤ // Odd k}, I.zetaProd m k.val t = 0 := by
       intro k
-      simp [Ingredients.zetaProd, hzero k.1 k.2]
+      simp [Ingredients.zetaProd, hzero k.val k.property]
     have htail := movingCutoffEnergyTrace_tail_bound_uniform I hCz hCh
       hm κ hκ t hforce hcondition
     have hflux := flux_eq_kappa_of_no_odd_active I hm κ t hzero

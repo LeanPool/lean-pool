@@ -207,18 +207,18 @@ lemma xPow_apply_gap (h : PartitionHyp d) {n : ℕ} (hn : 2 ≤ n) {i : ℕ}
     obtain ⟨hr1, hrn, hlo, hhi⟩ := id hB
     dsimp only at hr1 hrn hlo hhi
     rw [xPow_of_I h hB rfl]
-    simp only [Finsupp.add_apply, Finsupp.smul_apply, Finsupp.single_apply,
-      ite_eq_right (show ¬ j = i by omega), smul_zero, zero_add]
+    simp only [add_apply, smul_apply, Finsupp.single_apply,
+      ite_eq_right (show i ≠ j by omega), smul_zero, zero_add]
     obtain ⟨r', rfl⟩ : ∃ r', r = r' + 1 := ⟨r - 1, by omega⟩
     have hr' : (r' + 1) * seqA d n = r' * seqA d n + seqA d n := add_one_mul _ _
     rcases Nat.eq_zero_or_pos r' with rfl | hr'0
     · -- `j ∈ Iₙ,₁`: `j - aₙ ≤ vₙ₋₂ < i`.
       rw [show n - (0 + 1) - 1 = n - 2 by omega] at hhi
-      exact xPow_apply_eq_zero h (by omega)
+      exact xPow_apply_eq_zero h (show j - seqA d n < i by omega)
     · -- `j ∈ Iₙ,ᵣ` with `r ≥ 2`: `j - aₙ` is still in `(vₙ₋₁, (n - 1)aₙ]`.
       have hva := h.v_lt_a n (n - 1) (by omega)
       have hle : seqA d n ≤ r' * seqA d n := Nat.le_mul_of_pos_left _ hr'0
-      exact ih _ (by omega) (by omega) (by omega)
+      exact ih (j - seqA d n) (by omega) (by omega) (by omega)
   | L =>
     obtain ⟨-, -, hlo, -⟩ := hB
     dsimp only at hlo

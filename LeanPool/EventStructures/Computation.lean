@@ -6,7 +6,6 @@ Authors: Vikraman Choudhury
 module
 
 public import LeanPool.EventStructures.Path
-import Mathlib.Data.Finset.Attr
 
 /-!
 # Computations

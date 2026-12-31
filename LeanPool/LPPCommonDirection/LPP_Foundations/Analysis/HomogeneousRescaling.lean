@@ -37,12 +37,12 @@ theorem quadrantExtension_smul
     · change Real.toNNReal ((c : ℝ) * x.1) = c * Real.toNNReal x.1
       calc
         Real.toNNReal ((c : ℝ) * x.1) =
-            Real.toNNReal (c : ℝ) * Real.toNNReal x.1 := Real.toNNReal_mul c.2
+            Real.toNNReal (c : ℝ) * Real.toNNReal x.1 := Real.toNNReal_mul c.val_nonneg
         _ = c * Real.toNNReal x.1 := by rw [Real.toNNReal_coe]
     · change Real.toNNReal ((c : ℝ) * x.2) = c * Real.toNNReal x.2
       calc
         Real.toNNReal ((c : ℝ) * x.2) =
-            Real.toNNReal (c : ℝ) * Real.toNNReal x.2 := Real.toNNReal_mul c.2
+            Real.toNNReal (c : ℝ) * Real.toNNReal x.2 := Real.toNNReal_mul c.val_nonneg
         _ = c * Real.toNNReal x.2 := by rw [Real.toNNReal_coe]
   change g (toQuadrant (c • x)) = (c : ℝ) * g (toQuadrant x)
   rw [hcoords]
@@ -67,9 +67,8 @@ theorem differentiableAt_quadrantExtension_smul_iff
     have hscaled : DifferentiableAt ℝ (c • quadrantExtension g) x := by
       apply hcomp.congr_of_eventuallyEq
       exact Eventually.of_forall (fun y => (quadrantExtension_smul g hhom c y).symm)
-    exact
-      (@differentiableAt_smul_iff ℝ _ (ℝ × ℝ) _ _ ℝ _ _ (quadrantExtension g) x
-        ℝ≥0 _ _ _ _ c (invertibleOfNonzero hc.ne')).mp hscaled
+    let : Invertible c := invertibleOfNonzero hc.ne'
+    exact (differentiableAt_smul_iff (𝕜 := ℝ) (f := quadrantExtension g) (x := x) c).mp hscaled
   · intro hx
     have hscale : c⁻¹ • (c • x) = x := by
       rw [smul_smul, inv_mul_cancel₀ hc.ne', one_smul]
@@ -86,9 +85,9 @@ theorem differentiableAt_quadrantExtension_smul_iff
       apply hcomp.congr_of_eventuallyEq
       exact Eventually.of_forall
         (fun y => (quadrantExtension_smul g hhom c⁻¹ y).symm)
-    exact
-      (@differentiableAt_smul_iff ℝ _ (ℝ × ℝ) _ _ ℝ _ _ (quadrantExtension g) (c • x)
-        ℝ≥0 _ _ _ _ c⁻¹ (invertibleOfNonzero (inv_ne_zero hc.ne'))).mp hscaled
+    let : Invertible c⁻¹ := invertibleOfNonzero (inv_ne_zero hc.ne')
+    exact (differentiableAt_smul_iff (𝕜 := ℝ) (f := quadrantExtension g)
+      (x := c • x) c⁻¹).mp hscaled
 
 /-- At a point with positive coordinates, differentiability is equivalent to
 differentiability at its unit-sum normalization. -/

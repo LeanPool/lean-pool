@@ -189,9 +189,9 @@ private def rawTrajAppend (n : ℕ) :
 omit [StandardBorelSpace alpha] [Nonempty alpha] in
 private theorem rawTrajAppend_apply_cast (n : ℕ) (z) (i : ↑(Finset.Iic n)) :
     rawTrajAppend (Theta := Theta) (alpha := alpha) n z
-      ⟨i, Finset.mem_Iic.mpr ((Finset.mem_Iic.mp i.2).trans n.le_succ)⟩ = z.1 i := by
+      ⟨i, Finset.mem_Iic.mpr ((Finset.mem_Iic.mp i.property).trans n.le_succ)⟩ = z.1 i := by
   simp only [rawTrajAppend, Function.comp_apply, IicProdIoc_def]
-  rw [dite_eq_left (Finset.mem_Iic.mp i.2)]
+  rw [dite_eq_left (Finset.mem_Iic.mp i.property)]
   rfl
 
 omit [StandardBorelSpace alpha] [Nonempty alpha] in

@@ -86,8 +86,8 @@ structure TermResCtx {X : TermConstruction} (A : TermArgs X) (Kout sXT sZT Kw Lt
   tp : ℝ
   /-- The preparation map taking the weak-stage jet at its anchor to the higher terminal Sobolev
   order. -/
-  Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
-    (∀ v : CompIn Gw.comps, TorusHk (A.Khat Kout) (ScalarH v.1.root))
+  Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
+    (∀ v : CompIn Gw.comps, TorusHk (A.Khat Kout) (ScalarH v.val.root))
   /-- The birth law for the retained terminal successor. -/
   lawT : BirthLaw
   /-- The terminal successor. -/
@@ -103,19 +103,19 @@ structure TermResCtx {X : TermConstruction} (A : TermArgs X) (Kout sXT sZT Kw Lt
   /-- The scalar solution represented by the paired weak-stage family. -/
   θ : ℝ → Vec 2 → ℝ
   /-- The initial Sobolev family of the first weak-stage solution. -/
-  U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)
+  U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)
   /-- The lower-order time trajectory of the first weak-stage solution. -/
-  U : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root)
+  U : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root)
   /-- The paired solution. -/
-  V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root)
+  V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root)
   /-- The higher-order weak Sobolev carrier of the first weak-stage solution. -/
-  Uw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root)
+  Uw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root)
   /-- The higher-order weak Sobolev carrier of the paired weak-stage solution. -/
-  Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root)
+  Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root)
   /-- The regularized coupling-input trajectories for the first weak-stage solution. -/
-  Uk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + A.Dt - 1) (ScalarH u.1.root)
+  Uk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + A.Dt - 1) (ScalarH u.val.root)
   /-- The regularized coupling-input trajectories for the paired weak-stage solution. -/
-  Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + A.Dt - 1) (ScalarH u.1.root)
+  Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + A.Dt - 1) (ScalarH u.val.root)
   paired : IsWeakPaired PW A.φ₀ A.hφ₀ lawW M Kw Lt nW a A.T₀ A.σw A.χw cK CK f Gw aM U₀ U V Uw Vw
     Uk Vk
   readout : IsWeakReadout lawW M A.Jw A.Lw Kw (D.κ M) a A.τ A.T₀ X.s A.Pw cK Cread Cid f θ Gw Ww V
@@ -123,29 +123,29 @@ structure TermResCtx {X : TermConstruction} (A : TermArgs X) (Kout sXT sZT Kw Lt
     (le_trans (by omega : A.k₀ ≤ 2 * A.k₀ + 2) (le_trans (le_max_left _ _) (le_max_right Kout _)))
     cr cK CP A.QT f Gw aM tp Pterm V
   /-- The initial data for the retained coarse family at the quiet anchor. -/
-  Z₀ : ∀ v : CompIn (Gt'.retained M 1 A.RT).comps, TorusHk (A.Khat Kout) (ScalarH v.1.root)
+  Z₀ : ∀ v : CompIn (Gt'.retained M 1 A.RT).comps, TorusHk (A.Khat Kout) (ScalarH v.val.root)
   /-- The first coarse family. -/
-  Z : ∀ v : CompIn (Gt'.retained M 1 A.RT).comps, ℝ → TorusHk (A.Khat Kout) (ScalarH v.1.root)
+  Z : ∀ v : CompIn (Gt'.retained M 1 A.RT).comps, ℝ → TorusHk (A.Khat Kout) (ScalarH v.val.root)
   /-- The higher-order weak carrier of the retained coarse solution. -/
   Zw : ∀ v : CompIn (Gt'.retained M 1 A.RT).comps, ℝ →
-    TorusHk (A.Khat Kout + 1) (ScalarH v.1.root)
+    TorusHk (A.Khat Kout + 1) (ScalarH v.val.root)
   /-- The regularized coupling-input trajectories of the retained coarse solution. -/
   Zk : ∀ v u (_ : (Gt'.retained M 1 A.RT).fam.Γ v u), ℝ →
-    TorusHk (A.Khat Kout + A.Dt - 1) (ScalarH u.1.root)
+    TorusHk (A.Khat Kout + A.Dt - 1) (ScalarH u.val.root)
   trace : IsTerminalTrace Gw (Gt'.retained M 1 A.RT) (Pterm fun v => V v aM) Z₀
   sol : (Gt'.retained M 1 A.RT).IsRegSolution (A.Pt D Cw cr M) (A.Kw_ D M nW) (A.Kn_ D M cr)
     A.φ₀ A.hφ₀ (D.termB M) (streamVel (D.Φ (M - 1))) (A.Khat Kout) tp (a + A.T₀) Z₀
     (fun _ _ => 0) (fun _ _ => 0) Z Zw Zk
   /-- The lift coefficients. -/
-  CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root)
+  CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root)
   /-- The coarse family projected to the Sobolev order available to the terminal lift. -/
-  PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (A.Khat Kout - 2 * A.pT) (ScalarH v.1.root)
+  PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (A.Khat Kout - 2 * A.pT) (ScalarH v.val.root)
   /-- The classical representative of `P_pZ`. -/
-  aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root
+  aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root
   /-- The lifted field. -/
-  û : ∀ v : CompIn Gw.comps, ℝ → TorusHk A.k₀ (ScalarH v.1.root)
+  û : ∀ v : CompIn Gw.comps, ℝ → TorusHk A.k₀ (ScalarH v.val.root)
   /-- The higher-order trajectory whose almost-everywhere truncation is the lifted field. -/
-  wHat : ∀ v : CompIn Gw.comps, ℝ → TorusHk (A.k₀ + 1) (ScalarH v.1.root)
+  wHat : ∀ v : CompIn Gw.comps, ℝ → TorusHk (A.k₀ + 1) (ScalarH v.val.root)
   lift : IsTerminalLiftedField Gw (Gt'.retained M 1 A.RT) M A.pT (A.Khat Kout) A.NT A.dW sXT sZT
     A.η₀ tp (a + A.T₀) cr Z CcT PZ aRep û
   trunc : ∀ v, ∀ᵐ t ∂(volume.restrict (Set.Icc tp (a + A.T₀))),
@@ -162,9 +162,9 @@ structure TermResAux
     (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP CP cHP Cw Ce
       cker j₀ M) where
   /-- A classical representative of the readout `R_T Z`. -/
-  aZ : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.1.root
+  aZ : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.val.root
   /-- A classical representative of the retained solution `Z`. -/
-  aY : ℝ → Vec 2 → ∀ v : CompIn (c.Gt'.retained M 1 A.RT).comps, ScalarH v.1.root
+  aY : ℝ → Vec 2 → ∀ v : CompIn (c.Gt'.retained M 1 A.RT).comps, ScalarH v.val.root
   repZ : ∀ v : CompIn c.Gw.comps, ∀ t ∈ Set.Icc c.tp (c.a + A.T₀),
     IsClassicalRep (succReadout M (c.D.eps (M - 1)) A.η₀ (A.Khat Kout) (fun v' => c.Z v' t) v)
       (fun x => aZ t x v) (A.Khat Kout - 2)
@@ -317,21 +317,21 @@ kernel system of `û` with
 defect is `Ff`), and the difference with the paired solution `V` is the error. -/
 def TermResidualBoundAt (C cgap Cg : ℝ) : Prop :=
   ∃ (K : CompIn c.Gw.comps → ℕ) (hK : ∀ v, A.k₀ ≤ K v)
-    (uK : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (K v) (ScalarH v.1.root))
-    (wK : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (K v + 1) (ScalarH v.1.root))
+    (uK : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (K v) (ScalarH v.val.root))
+    (wK : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (K v + 1) (ScalarH v.val.root))
     (RK : ∀ v : CompIn c.Gw.comps, ℝ →
-      TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
-    (qK : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (K v) (ScalarH v.1.root))
+      TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
+    (qK : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (K v) (ScalarH v.val.root))
     (Ff : ∀ v : CompIn c.Gw.comps, ℝ →
-      TorusHk A.k₀ (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      TorusHk A.k₀ (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (Xr : ℝ),
     IsStageRecon c.Gw M A.k₀ (c.Gw.mass c.lawW) c.tp (c.a + A.T₀) (c.D.termRStar cK M)
       (menuLiftedRep (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.dW c.CcT c.aRep) Xr K hK uK wK RK qK ∧
-    IsFluxRealization (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) A.k₀
+    IsFluxRealization (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) A.k₀
       (Set.Icc c.tp (c.a + A.T₀))
       (fineFluxF c.PW (A.Kw_ c.D M nW) (A.Kw_ c.D M nW) A.φ₀ c.Gw
         (menuLiftedRep (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.dW c.CcT c.aRep)) Ff ∧
-    (∃ Yf : ℝ, FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root)
+    (∃ Yf : ℝ, FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root)
       (K := fun _ => A.k₀) (c.D.κ M) (c.D.termRStar cK M) (c.Gw.mass c.lawW)
       (Set.Icc c.tp (c.a + A.T₀)) Ff Yf) ∧
     ErrorResidualClause c.Gw M A.k₀ (c.Gw.mass c.lawW) c.tp (c.a + A.T₀) (c.D.termRStar cK M)

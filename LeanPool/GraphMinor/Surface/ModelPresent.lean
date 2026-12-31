@@ -164,7 +164,7 @@ noncomputable def retB (n : ℕ) (x : OnePoint EuclideanPlane) : modelBase n :=
   open Classical in if h : x ∈ modelBase n then ⟨x, h⟩ else ⟨∞, fun _i _ _u he => absurd he
     (OnePoint.infty_ne_coe _)⟩
 
-theorem retB_val {n : ℕ} {x : OnePoint EuclideanPlane} (h : x ∈ modelBase n) : (retB n x).1 = x
+theorem retB_val {n : ℕ} {x : OnePoint EuclideanPlane} (h : x ∈ modelBase n) : (retB n x).val = x
   := by
   simp [retB, h]
 
@@ -173,9 +173,9 @@ theorem continuousOn_retB (n : ℕ) : ContinuousOn (retB n) (modelBase n) := by
   refine continuous_induced_rng.mpr ?_
   have : (Subtype.val ∘ (modelBase n).domRestrict (retB n)) = Subtype.val := by
     funext x
-    exact retB_val x.2
+    exact retB_val x.property
   rw [this]
-  exact continuous_subtype_val
+  exact continuous_subtypeVal
 
 theorem mem_modelBase_coe {n : ℕ} {u : EuclideanPlane} :
     (u : OnePoint EuclideanPlane) ∈ modelBase n ↔ ∀ i < n, 1 ≤ dist u (modelCentre i) := by
@@ -396,7 +396,7 @@ variable (a b)
 
 /-- Two points of the sphere with holes that are glued in the model. -/
 def Gl (n : ℕ) (x y : OnePoint EuclideanPlane) : Prop :=
-  ∀ p q : modelBase n, p.1 = x → q.1 = y → Relation.EqvGen (ModelGlue a b n) p q
+  ∀ p q : modelBase n, p.val = x → q.val = y → Relation.EqvGen (ModelGlue a b n) p q
 
 variable {a b}
 
@@ -795,7 +795,7 @@ theorem Fv_anti (hΦ : IsPoly n Φ Φ') {k : ℕ} (hk : k < n) {t : ℝ} (ht : t
   exact_mod_cast this
 
 theorem holePair_of_glue (hΦ : IsPoly n Φ Φ') (hn : 2 * a + b ≤ n) {p q : modelBase n}
-    (h : ModelGlue a b n p q) : HolePair n a b Φ p.1 q.1 ∨ HolePair n a b Φ q.1 p.1 := by
+    (h : ModelGlue a b n p q) : HolePair n a b Φ p.val q.val ∨ HolePair n a b Φ q.val p.val := by
   cases h with
   | handle i hi u hu p q hp hq =>
     have k0 : 2 * i < n := by omega
@@ -861,7 +861,7 @@ theorem presents_of_isPoly (hΦ : IsPoly n Φ Φ') (hn : 2 * a + b ≤ n) :
     exact continuous_quot_mk.comp_continuousOn h1
   · refine eq_univ_of_forall fun q => ?_
     obtain ⟨p, rfl⟩ := Quot.exists_rep q
-    obtain ⟨x, hx, e⟩ := Fv_surj (a := a) (b := b) hΦ p.2
+    obtain ⟨x, hx, e⟩ := Fv_surj (a := a) (b := b) hΦ p.property
     refine ⟨x, hx, ?_⟩
     have : retB n (Fv n Φ x) = p := Subtype.ext (by rw [retB_val (hbase x hx), e])
     simp [toModel, this]
@@ -870,7 +870,8 @@ theorem presents_of_isPoly (hΦ : IsPoly n Φ Φ') (hn : 2 * a + b ≤ n) :
     · intro h
       have hq := Quot.eqvGen_exact h
       have key : ∀ p q, Relation.EqvGen (ModelGlue a b n) p q → ∀ x ∈ Dsk (modelW a b n),
-          ∀ y ∈ Dsk (modelW a b n), Fv n Φ x = p.1 → Fv n Φ y = q.1 → PRel (modelW a b n) x y := by
+          ∀ y ∈ Dsk (modelW a b n), Fv n Φ x = p.val → Fv n Φ y = q.val → PRel (modelW a b n) x y :=
+              by
         intro p q hpq
         induction hpq with
         | rel p q h =>
@@ -892,7 +893,7 @@ theorem presents_of_isPoly (hΦ : IsPoly n Φ Φ') (hn : 2 * a + b ≤ n) :
           exact (ih y hy x hx e2 e1).symm
         | trans p q r _ _ ih1 ih2 =>
           intro x hx y hy e1 e2
-          obtain ⟨w, hw, e⟩ := Fv_surj (a := a) (b := b) hΦ q.2
+          obtain ⟨w, hw, e⟩ := Fv_surj (a := a) (b := b) hΦ q.property
           exact (ih1 x hx w hw e1 e).trans _ _ _ (ih2 w hw y hy e e2)
       exact key _ _ hq x hx y hy (retB_val (hbase x hx)).symm (retB_val (hbase y hy)).symm
     · intro h

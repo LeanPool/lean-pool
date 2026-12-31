@@ -96,7 +96,7 @@ theorem integrableOn_pathLinearPairingDensity {U : Domain d} (a : CoeffOn U)
     (hXpot : MemVectorL2 (U : Set (Vec d)) X.potential)
     (hYpot : MemVectorL2 (U : Set (Vec d)) Y.potential)
     (hYflux : MemVectorL2 (U : Set (Vec d)) Y.flux) :
-    IntegrableOn (pathLinearPairingDensity a h.1 X Y) (U : Set (Vec d)) := by
+    IntegrableOn (pathLinearPairingDensity a h.val X Y) (U : Set (Vec d)) := by
   have hmul :=
     Algsuperdiff.Section24.memVectorL2_matVecMul_of_lInfMatrixFieldOn U h hXpot
   have hdot := integrableOn_vecDot_of_memVectorL2 hmul
@@ -153,15 +153,15 @@ controlled by the doubled energy density, with a free positive parameter. -/
 theorem abs_pathLinearPairingDensity_le {U : Domain d} (a : CoeffOn U)
     (h : LInfMatrixFieldOn U) (X Y : DoubledField d) {x : Vec d}
     (hx : IsEllipticMatrix a.lam a.Lam (a.toCoeffField x))
-    (hb : ∀ i j : Fin d, |h.1 x i j| ≤ lInfEntryBound h)
+    (hb : ∀ i j : Fin d, |h.val x i j| ≤ lInfEntryBound h)
     {η : ℝ} (hη : 0 < η) :
-    |pathLinearPairingDensity a h.1 X Y x| ≤
+    |pathLinearPairingDensity a h.val X Y x| ≤
       η * pathLinearConstL a h * blockEnergyDensityAt a (X.eval x) x
         + η⁻¹ * pathLinearConstR a * blockEnergyDensityAt a (Y.eval x) x := by
-  set u : Vec d := matVecMul (h.1 x) (X.potential x) with hu
+  set u : Vec d := matVecMul (h.val x) (X.potential x) with hu
   set v : Vec d :=
     (blockMatVecMul (blockMatrixOfCoeff (a.toCoeffField x)) (Y.eval x)).2 with hv
-  have hdensity : pathLinearPairingDensity a h.1 X Y x = -vecDot u v := rfl
+  have hdensity : pathLinearPairingDensity a h.val X Y x = -vecDot u v := rfl
   -- Young's inequality for the Euclidean pairing
   have hc : 0 < Real.sqrt η := Real.sqrt_pos.2 hη
   have hcsq : Real.sqrt η ^ 2 = η := Real.sq_sqrt hη.le
@@ -227,10 +227,10 @@ theorem abs_pathLinearPairingDensity_le {U : Domain d} (a : CoeffOn U)
 theorem pathQuadraticDensity_le {U : Domain d} (a : CoeffOn U)
     (h : LInfMatrixFieldOn U) (X : DoubledField d) {x : Vec d}
     (hx : IsEllipticMatrix a.lam a.Lam (a.toCoeffField x))
-    (hb : ∀ i j : Fin d, |h.1 x i j| ≤ lInfEntryBound h) :
-    pathQuadraticDensity a h.1 X x ≤
+    (hb : ∀ i j : Fin d, |h.val x i j| ≤ lInfEntryBound h) :
+    pathQuadraticDensity a h.val X x ≤
       pathQuadConst a h * blockEnergyDensityAt a (X.eval x) x := by
-  set u : Vec d := matVecMul (h.1 x) (X.potential x) with hu
+  set u : Vec d := matVecMul (h.val x) (X.potential x) with hu
   have hlam : 0 < a.lam := a.lam_pos
   have hsInv : vecDot u (matVecMul (symmPart (a.toCoeffField x))⁻¹ u) ≤
       a.lam⁻¹ * vecNormSq u :=
@@ -261,7 +261,7 @@ theorem pathQuadraticDensity_le {U : Domain d} (a : CoeffOn U)
           blockVecDot (X.eval x)
             (blockMatVecMul (blockMatrixOfCoeff (a.toCoeffField x)) (X.eval x)) := by
         ring
-  have hdensity : pathQuadraticDensity a h.1 X x =
+  have hdensity : pathQuadraticDensity a h.val X x =
       (1 / 2 : ℝ) * vecDot u (matVecMul (symmPart (a.toCoeffField x))⁻¹ u) := rfl
   have hE : blockEnergyDensityAt a (X.eval x) x =
       (1 / 2 : ℝ) * blockVecDot (X.eval x)
@@ -292,7 +292,7 @@ theorem abs_pathLinearPairing_le {U : Domain d} (a : CoeffOn U)
     (hYpot : MemVectorL2 (U : Set (Vec d)) Y.potential)
     (hYflux : MemVectorL2 (U : Set (Vec d)) Y.flux)
     {η : ℝ} (hη : 0 < η) :
-    |pathLinearPairing a h.1 X Y| ≤
+    |pathLinearPairing a h.val X Y| ≤
       η * pathLinearConstL a h * doubledMuValue U a X
         + η⁻¹ * pathLinearConstR a * doubledMuValue U a Y := by
   have hf := integrableOn_pathLinearPairingDensity a h hXpot hYpot hYflux
@@ -305,7 +305,7 @@ theorem abs_pathLinearPairing_le {U : Domain d} (a : CoeffOn U)
     (hEX.const_mul _).add (hEY.const_mul _)
   have hbound := abs_volumeAverage_le hf hg ?_
   · calc
-      |pathLinearPairing a h.1 X Y| ≤ volumeAverage (U : Set (Vec d))
+      |pathLinearPairing a h.val X Y| ≤ volumeAverage (U : Set (Vec d))
           (fun x => η * pathLinearConstL a h * blockEnergyDensityAt a (X.eval x) x
             + η⁻¹ * pathLinearConstR a * blockEnergyDensityAt a (Y.eval x) x) :=
         hbound
@@ -331,10 +331,10 @@ theorem pathQuadraticTerm_le {U : Domain d} (a : CoeffOn U)
     (h : LInfMatrixFieldOn U) {X : DoubledField d}
     (hXpot : MemVectorL2 (U : Set (Vec d)) X.potential)
     (hXflux : MemVectorL2 (U : Set (Vec d)) X.flux) :
-    pathQuadraticTerm a h.1 X ≤ pathQuadConst a h * doubledMuValue U a X := by
+    pathQuadraticTerm a h.val X ≤ pathQuadConst a h * doubledMuValue U a X := by
   have hf := integrableOn_pathQuadraticDensity a h hXpot
   have hEX := integrableOn_blockEnergyDensity a hXpot hXflux
-  have hmono : volumeAverage (U : Set (Vec d)) (pathQuadraticDensity a h.1 X) ≤
+  have hmono : volumeAverage (U : Set (Vec d)) (pathQuadraticDensity a h.val X) ≤
       volumeAverage (U : Set (Vec d))
         (fun x => pathQuadConst a h * blockEnergyDensityAt a (X.eval x) x) := by
     refine volumeAverage_mono_ae hf (hEX.const_mul _) ?_
@@ -356,7 +356,7 @@ theorem abs_pathLinearTerm_le {U : Domain d} (a : CoeffOn U)
     (h : LInfMatrixFieldOn U) {X : DoubledField d}
     (hXpot : MemVectorL2 (U : Set (Vec d)) X.potential)
     (hXflux : MemVectorL2 (U : Set (Vec d)) X.flux) :
-    |pathLinearTerm a h.1 X| ≤
+    |pathLinearTerm a h.val X| ≤
       (pathLinearConstL a h + pathLinearConstR a) * doubledMuValue U a X := by
   have h1 := abs_pathLinearPairing_le a h hXpot hXflux hXpot hXflux (η := 1)
     (by norm_num)

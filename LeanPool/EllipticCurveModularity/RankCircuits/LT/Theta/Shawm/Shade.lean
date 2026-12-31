@@ -67,7 +67,7 @@ lemma shade_mul (a b : v.Fˣ) : a * b ∈ (t.qU v).range ↔
 open scoped Classical in
 lemma hueSign_mul (a b : v.Fˣ) : t.hueSign v (a*b) = t.hueSign v a * t.hueSign v b := by
   by_cases h : a ∈ (t.qU v).range <;> by_cases k : b ∈ (t.qU v).range <;>
-    simp [-MonoidHom.mem_range,hueSign,shade_mul,h,k]
+    simp [-MonoidHom.mem_range',hueSign,shade_mul,h,k]
 
 open scoped Classical in
 /-- The product of `v.mass a` and `strike v a` for a unit `a`. -/
@@ -89,9 +89,9 @@ lemma overtone_opposite (d : v.Fˣ) (hd : d ∉ (t.qU v).range) :
   have fixed (u : v.Fˣ) :
       t.overtone v u + t.overtone v (d*u) = t.overtone v 1 + t.overtone v d := by
     by_cases h : u ∈ (t.qU v).range
-    · congr 1 <;> apply overtone_congr <;> simp [-MonoidHom.mem_range,shade_mul,h]
+    · congr 1 <;> apply overtone_congr <;> simp [-MonoidHom.mem_range',shade_mul,h]
     rw [add_comm]
-    congr 1 <;> apply overtone_congr <;> simp [-MonoidHom.mem_range,shade_mul,h,hd]
+    congr 1 <;> apply overtone_congr <;> simp [-MonoidHom.mem_range',shade_mul,h,hd]
   obtain ⟨A,k,o,h1,z,g⟩ := t.rim v ns
   obtain ⟨i,e⟩ := g _ one_ne_zero
   simp only [one_mul] at i e

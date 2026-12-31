@@ -210,13 +210,13 @@ theorem exists_orthogonalGroupCayleyChart (r : ℕ) :
         apply P.continuous.continuousAt.comp_continuousWithinAt
         have hunit : IsUnit (1 + Q.val) :=
           (Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr hQ)
-        exact ((hC Q.val hunit).comp continuous_subtype_val.continuousAt).continuousWithinAt
+        exact ((hC Q.val hunit).comp continuous_subtypeVal.continuousAt).continuousWithinAt
       continuousOn_invFun := by
         apply Continuous.continuousOn
         apply Continuous.subtype_mk
         apply continuous_iff_continuousAt.mpr
         intro A
-        exact (hC A.val (hskew_unit A)).comp continuous_subtype_val.continuousAt }
+        exact (hC A.val (hskew_unit A)).comp continuous_subtypeVal.continuousAt }
   refine ⟨e, rfl, rfl, ?_, ?_, fun _ ↦ rfl⟩
   · change (1 + (1 : M)).det ≠ 0
     have htwo : IsUnit ((2 : ℝ) • (1 : M)) := by

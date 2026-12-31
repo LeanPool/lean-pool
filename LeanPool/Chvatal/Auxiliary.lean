@@ -106,7 +106,7 @@ theorem linearIndependent_monomial [Finite ι] :
 omit [Fintype ι] in
 /-- Lemma 3.1(iii) for any specified subfamily of monomials. -/
 theorem linearIndependent_monomial_subfamily [Finite ι] (A : Set (Finset ι)) :
-    LinearIndependent ℝ (fun S : A => monomial S.1) :=
+    LinearIndependent ℝ (fun S : A => monomial S.val) :=
   linearIndependent_monomial.comp Subtype.val Subtype.val_injective
 
 omit [Fintype ι] in
@@ -317,27 +317,27 @@ theorem auxiliary_orthonormal_system (F G : Family ι)
       (∀ i, u i ∈ supportSubspace F Gᶜ) ∧
       (∀ i, v i ∈ supportSubspace F G) := by
   classical
-  have hmono : ∀ i : ↥(F \ G), monomial i.1 ∈ supportSubspace F Gᶜ := by
+  have hmono : ∀ i : ↥(F \ G), monomial i.val ∈ supportSubspace F Gᶜ := by
     intro i
     constructor
     · intro x hx
-      exact monomial_eq_zero_of_not_mem hF (Finset.mem_sdiff.mp i.2).1 hx
+      exact monomial_eq_zero_of_not_mem hF (Finset.mem_sdiff.mp i.property).1 hx
     · intro S hS
-      exact fourier_monomial_eq_zero_of_mem hG (Finset.mem_sdiff.mp i.2).2
+      exact fourier_monomial_eq_zero_of_mem hG (Finset.mem_sdiff.mp i.property).2
         (by simpa using hS)
-  have htwist : ∀ i : ↥(F \ G.dual), twistedMonomial i.1 ∈ supportSubspace F G := by
+  have htwist : ∀ i : ↥(F \ G.dual), twistedMonomial i.val ∈ supportSubspace F G := by
     intro i
     constructor
     · intro x hx
-      exact twistedMonomial_eq_zero_of_not_mem hF (Finset.mem_sdiff.mp i.2).1 hx
+      exact twistedMonomial_eq_zero_of_not_mem hF (Finset.mem_sdiff.mp i.property).1 hx
     · intro S hS
       apply fourier_twistedMonomial_eq_zero_of_not_mem hG _ hS
-      simpa only [Family.mem_dual, not_not] using (Finset.mem_sdiff.mp i.2).2
+      simpa only [Family.mem_dual, not_not] using (Finset.mem_sdiff.mp i.property).2
   obtain ⟨u, hu, humem⟩ := exists_uniformOrthonormal_in_submodule
-    (supportSubspace F Gᶜ) (fun i : ↥(F \ G) => monomial i.1)
+    (supportSubspace F Gᶜ) (fun i : ↥(F \ G) => monomial i.val)
       (linearIndependent_monomial.comp Subtype.val Subtype.val_injective) hmono
   obtain ⟨v, hv, hvmem⟩ := exists_uniformOrthonormal_in_submodule
-    (supportSubspace F G) (fun i : ↥(F \ G.dual) => twistedMonomial i.1)
+    (supportSubspace F G) (fun i : ↥(F \ G.dual) => twistedMonomial i.val)
       (linearIndependent_twistedMonomial.comp Subtype.val Subtype.val_injective) htwist
   have huv (i j) : uniformInner (u i) (v j) = 0 := by
     apply uniformInner_eq_zero_of_fourier_support G

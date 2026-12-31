@@ -38,14 +38,14 @@ open Set Topology Metric Complex
 
 /-- The points of an `O`-arc at parameter `θ` from the point at parameter `t`. -/
 noncomputable def arcPoint {F : Set ℂ} (φ : Circle ≃ₜ F) (t : Circle) (θ : ℝ) : ℂ :=
-  (φ (t * Circle.exp θ)).1
+  (φ (t * Circle.exp θ)).val
 
 theorem continuous_arcPoint {F : Set ℂ} (φ : Circle ≃ₜ F) :
     Continuous fun p : Circle × ℝ => arcPoint φ p.1 p.2 := by
   unfold arcPoint
   have : Continuous fun p : Circle × ℝ => p.1 * Circle.exp p.2 := by
     exact continuous_fst.mul (Circle.exp.continuous.comp continuous_snd)
-  exact continuous_subtype_val.comp (φ.continuous.comp this)
+  exact continuous_subtypeVal.comp (φ.continuous.comp this)
 
 /-- Every point of the circle is `t * exp θ` with `θ` in `[-η, 2π - η)`. -/
 theorem exists_angle_near (t s : Circle) (η : ℝ) (h0 : 0 ≤ η) (h1 : η ≤ Real.pi) :
@@ -69,8 +69,8 @@ theorem exists_arc_constants {F : Set ℂ} (φ : Circle ≃ₜ F) {ε : ℝ} (h�
     ∃ η ρ : ℝ, 0 < η ∧ η < Real.pi ∧ 0 < ρ ∧
       (∀ t θ, |θ| ≤ η → dist (arcPoint φ t θ) (arcPoint φ t 0) < ε) ∧
       (∀ t θ, θ ∈ Icc η (2 * Real.pi - η) → ρ ≤ dist (arcPoint φ t θ) (arcPoint φ t 0)) := by
-  have hunif : UniformContinuous fun s : Circle => (φ s).1 :=
-    CompactSpace.uniformContinuous_of_continuous (continuous_subtype_val.comp φ.continuous)
+  have hunif : UniformContinuous fun s : Circle => (φ s).val :=
+    CompactSpace.uniformContinuous_of_continuous (continuous_subtypeVal.comp φ.continuous)
   obtain ⟨η₀, hη₀, hη⟩ := Metric.uniformContinuous_iff.mp hunif ε hε
   set η := min (η₀ / 2) 1 with hηdef
   have hηpos : 0 < η := lt_min (by positivity) one_pos
@@ -160,7 +160,7 @@ theorem exists_small_connector {F : Set ℂ} (φ : Circle ≃ₜ F) {ε : ℝ} (
       by_cases hθ : θ ≤ η
       · exact Or.inl ⟨θ, ⟨h1, hθ⟩, hzθ⟩
       · exact Or.inr ⟨θ, ⟨(not_le.mp hθ).le, h2⟩, hzθ⟩
-    · rintro (⟨θ, -, rfl⟩ | ⟨θ, -, rfl⟩) <;> exact (φ _).2
+    · rintro (⟨θ, -, rfl⟩ | ⟨θ, -, rfl⟩) <;> exact (φ _).property
   have hAball : A ⊆ ball u (ε / 2) := by
     rintro _ ⟨θ, hθ, rfl⟩
     rw [mem_ball, ← hut]
@@ -321,15 +321,15 @@ theorem exists_path_of_tendsto {p : ℕ → 𝕀 → ℂ} (hp : ∀ n, Continuou
     intro t
     by_cases ht : (t : ℝ) < 1
     · have hev : ∀ᶠ u : 𝕀 in 𝓝 t, γ u = Γ ((u : ℝ) / (1 - u)) := by
-        have : IsOpen {u : 𝕀 | (u : ℝ) < 1} := isOpen_lt continuous_subtype_val continuous_const
+        have : IsOpen {u : 𝕀 | (u : ℝ) < 1} := isOpen_lt continuous_subtypeVal continuous_const
         filter_upwards [this.mem_nhds ht] with u hu using hγlt u hu
       refine ContinuousAt.congr ?_ (Filter.EventuallyEq.symm hev)
       have h1 : ContinuousAt (fun u : 𝕀 => (u : ℝ) / (1 - u)) t :=
-        continuous_subtype_val.continuousAt.div (continuous_const.sub
-          continuous_subtype_val).continuousAt
+        continuous_subtypeVal.continuousAt.div (continuous_const.sub
+          continuous_subtypeVal).continuousAt
           (by linarith)
       exact hΓ.continuousAt.comp h1
-    · have ht1 : t = 1 := Subtype.ext (le_antisymm t.2.2 (not_lt.mp ht))
+    · have ht1 : t = 1 := Subtype.ext (le_antisymm t.property.2 (not_lt.mp ht))
       subst ht1
       rw [Metric.continuousAt_iff]
       intro ε hε
@@ -350,13 +350,13 @@ theorem exists_path_of_tendsto {p : ℕ → 𝕀 → ℂ} (hp : ∀ n, Continuou
           nlinarith
         have hfl : N ≤ ⌊(u : ℝ) / (1 - u)⌋₊ := Nat.le_floor hs
         exact lt_of_le_of_lt (hΓclose _) (hN _ hfl)
-      · have hu' : u = 1 := Subtype.ext (le_antisymm u.2.2 (not_lt.mp hu1))
+      · have hu' : u = 1 := Subtype.ext (le_antisymm u.property.2 (not_lt.mp hu1))
         rw [hu', hγ1, dist_self]
         exact hε
   · rw [hγlt 0 (by simp)]
     simp only [Γ, Icc.coe_zero, zero_div, Nat.floor_zero, Nat.cast_zero, sub_zero, hp'0]
   · intro t ht
-    have ht1 : (t : ℝ) < 1 := lt_of_le_of_ne t.2.2 fun h => ht (Subtype.ext h)
+    have ht1 : (t : ℝ) < 1 := lt_of_le_of_ne t.property.2 fun h => ht (Subtype.ext h)
     exact ⟨_, _, hγlt t ht1⟩
 
 /-- Each point of an `O`-arc is a limit of points of each component of the complement. -/

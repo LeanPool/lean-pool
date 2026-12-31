@@ -386,9 +386,9 @@ lemma continuous_rankOneSA :
     Continuous fun u : EuclideanSpace 𝕜 (Fin k) => rankOneSA (𝕜 := 𝕜) u := by
   change Continuous fun u : EuclideanSpace 𝕜 (Fin k) => (innerSL 𝕜 u).smulRight u
   have h : Continuous fun u : EuclideanSpace 𝕜 (Fin k) =>
-      ContinuousLinearMap.smulRightL 𝕜 (EuclideanSpace 𝕜 (Fin k))
+      ContinuousLinearMap.smulRightL 𝕜 𝕜 𝕜 (EuclideanSpace 𝕜 (Fin k))
         (EuclideanSpace 𝕜 (Fin k)) (innerSL 𝕜 u) :=
-    (ContinuousLinearMap.smulRightL 𝕜 (EuclideanSpace 𝕜 (Fin k))
+    (ContinuousLinearMap.smulRightL 𝕜 𝕜 𝕜 (EuclideanSpace 𝕜 (Fin k))
       (EuclideanSpace 𝕜 (Fin k))).continuous.comp (innerSL 𝕜).continuous
   simpa using h.clm_apply continuous_id
 
@@ -1010,7 +1010,7 @@ theorem exists_projection {Y : Type u} [NormedAddCommGroup Y] [NormedSpace 𝕜 
       ContinuousLinearMap.smulRight_apply, smul_smul]
   have hPmem : ∀ y, P y ∈ V := fun y => by
     rw [hPapply]
-    exact V.sum_mem fun i _ => V.smul_mem _ (M (u i)).2
+    exact V.sum_mem fun i _ => V.smul_mem _ (M (u i)).property
   -- `P` is the identity on `V`.
   have hPV : ∀ w : V, P (w : Y) = (w : Y) := fun w => by
     rw [hPapply]

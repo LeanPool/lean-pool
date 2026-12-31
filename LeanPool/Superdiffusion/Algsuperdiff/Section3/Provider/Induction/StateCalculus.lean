@@ -86,7 +86,7 @@ theorem inductionState_mono_E {M : ABKModel d} {m0 : ℤ}
     (hEE : (E : ℝ) ≤ (E' : ℝ)) :
     Algsuperdiff.Frozen.Section3.inductionState M m0 E' := by
   have hgamma : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
-  have hE0 : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one E.2
+  have hE0 : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one E.property
   have hE'0 : (0 : ℝ) < (E' : ℝ) := lt_of_lt_of_le hE0 hEE
   have hinv : ((E' : ℝ))⁻¹ ≤ ((E : ℝ))⁻¹ := inv_anti₀ hE0 hEE
   have hcube : (((E' : ℝ))⁻¹) ^ 3 ≤ (((E : ℝ))⁻¹) ^ 3 :=

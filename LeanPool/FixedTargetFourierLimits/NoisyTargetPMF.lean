@@ -171,7 +171,7 @@ theorem noisyShiftLaw_fourier (D : ℝ) (hD : 0 ≤ D) (k : ℕ)
           congr 1
           ring_nf
     _ = (z * Complex.exp ((D : ℂ) * (z + z ^ (-1 : ℤ) - 2))) ^ k := by
-          rw [mul_pow, Complex.exp_nat_mul]
+          rw [mul_pow, Complex.exp_natCast_mul]
           simp
 
 

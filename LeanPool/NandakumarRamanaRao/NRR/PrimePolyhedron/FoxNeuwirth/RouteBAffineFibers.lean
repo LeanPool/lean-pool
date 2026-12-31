@@ -123,8 +123,8 @@ theorem assignment_replace_selected_apply
           κ.selectedParameter hp C := h
       have hval : localParameter hp C κ.cell i j = κ.selectedParameter hp C :=
         congrArg Subtype.val heq
-      have hmov : ¬ IsFrozenParameter hp C (κ.selectedParameter hp C).1 :=
-        (κ.selectedParameter hp C).2
+      have hmov : ¬ IsFrozenParameter hp C (κ.selectedParameter hp C).val :=
+        (κ.selectedParameter hp C).property
       simp [assignmentOfMovableParameters, replaceMovable, hval, hmov]
     · have hval : localParameter hp C κ.cell i j ≠ κ.selectedParameter hp C := by
         intro heq

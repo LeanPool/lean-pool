@@ -161,9 +161,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 omit [DecidableEq ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
@@ -227,9 +227,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 /-- **One step of the letter recursion.** -/
@@ -291,7 +291,7 @@ theorem cell_step
       (fun _ s ψ x => -(AVRegularity.coarseFluxAdjoint D b AD (covarianceMatrix Jm B t₀ s) p s
         (AVRegularity.covPolyQ (covarianceMatrix Jm B t₀ s) p ψ) x))
       (fun v u s ψ => AVRegularity.covPolyP (covarianceMatrix Jm B t₀ s) p (fun x =>
-        ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, AVRegularity.wordAdjoint (d.1 - 1)
+        ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, AVRegularity.wordAdjoint (d.val - 1)
           (fun y => ContinuousLinearMap.adjoint (CE r v u d s y)
             (AVRegularity.covPolyQ (covarianceMatrix Jm B t₀ s) p ψ y)) x))
       (fun v s hs => diagGAdj P (h v) hKc1 hs) (fun v u s hs => edgeGAdj P hKcN v u hs)
@@ -316,7 +316,7 @@ theorem cell_step
   have hcE : ∀ v u, 0 ≤ cellCgE ρ (cellKc k J H L p D i j) D H p t₀ t₁ CE v u := fun v u =>
     mul_nonneg (gfbE_nonneg _ _ _ _) (Finset.sum_nonneg fun r _ => Finset.sum_nonneg fun d _ =>
       div_nonneg (Finset.sum_nonneg fun l _ => mul_nonneg (by positivity)
-        (edgeSup_nonneg v u r d.1 l)) (by positivity))
+        (edgeSup_nonneg v u r d.val l)) (by positivity))
   -- the integrated letter bound
   have hΦ := flux_mass_integral_le π P.mass_pos i j
     (cellCgE ρ (cellKc k J H L p D i j) D H p t₀ t₁ CE) hcE
@@ -397,9 +397,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 /-- **The binomial word energy bound.** -/
@@ -416,7 +416,7 @@ theorem word_energy
     (hq₀ : q₀ = wordConst D H p J k *
       (a * B₀ * (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B
         + (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
-            (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹).toReal))
+            (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹).toReal))
     (hq₁ : q₁ = wordConst D H p J k * (∑ r ∈ Finset.Icc 1 H, (Cstar * Θ) ^ r))
     {i j : ℕ} (hi : i ≤ J) (hj : j ≤ H) :
     strongEnergy ρ B π t₀ t₁ (U i j) (Uw i j)
@@ -427,7 +427,7 @@ theorem word_energy
   have hC0 := wordConst_nonneg D H p J k
   have hY₀ : 0 ≤ a * B₀ * (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B
       + (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
-          (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹).toReal := by
+          (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹).toReal := by
     have := P.a_nonneg
     have : 0 ≤ B₀ := zero_le_one.trans P.B₀_ge
     exact add_nonneg (div_nonneg (by positivity) hB.le) ENNReal.toReal_nonneg

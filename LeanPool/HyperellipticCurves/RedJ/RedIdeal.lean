@@ -51,11 +51,11 @@ variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
 residue curve, the total multiplicity of `I` over its residue disk. -/
 noncomputable def redMult (I : Ideal (HypRing K (f.map (algebraMap O K))))
     (p : AffinePair (f.map (residue O))) : ℕ :=
-  fiberCount f I (.affine p.1.1 p.1.2 p.2)
+  fiberCount f I (.affine p.val.1 p.val.2 p.property)
 
 theorem redMult_apply (I : Ideal (HypRing K (f.map (algebraMap O K))))
     (p : AffinePair (f.map (residue O))) :
-    redMult f I p = fiberCount f I (.affine p.1.1 p.1.2 p.2) :=
+    redMult f I p = fiberCount f I (.affine p.val.1 p.val.2 p.property) :=
   rfl
 
 /-- The reduction of an ideal `I ⊆ A_K` to the residue curve: the ideal of the divisor
@@ -80,12 +80,12 @@ theorem finite_support_redMult {I : Ideal (HypRing K (f.map (algebraMap O K)))} 
   classical
   have key : ∀ p : AffinePair (f.map (residue O)), redMult f I p ≠ 0 →
       ∃ (x y : K) (h : y ^ 2 = (f.map (algebraMap O K)).eval x),
-        redPoint (.affine x y h) = .affine p.1.1 p.1.2 p.2 ∧
+        redPoint (.affine x y h) = .affine p.val.1 p.val.2 p.property ∧
         pointIdeal (f.map (algebraMap O K)) x y ∣ I := by
     intro p hp
     rw [redMult, fiberCount] at hp
-    have hex : ∃ P : ResidueDisk (K := K) (CurvePoint.affine p.1.1 p.1.2 p.2),
-        (emultiplicity (pointIdeal (f.map (algebraMap O K)) P.1.xCoord P.1.yCoord)
+    have hex : ∃ P : ResidueDisk (K := K) (CurvePoint.affine p.val.1 p.val.2 p.property),
+        (emultiplicity (pointIdeal (f.map (algebraMap O K)) P.val.xCoord P.val.yCoord)
           I).toNat ≠ 0 := by
       by_contra! hall
       exact hp (finsum_eq_zero_of_forall_eq_zero hall)
@@ -111,8 +111,8 @@ theorem finite_support_redMult {I : Ideal (HypRing K (f.map (algebraMap O K)))} 
     simp only [dite_eq_left hp', dite_eq_left hq'] at hpq
     obtain ⟨h1, h2⟩ := (pointIdeal_eq_pointIdeal_iff (χh p hp')).mp hpq
     have hpoint := CurvePoint.affine_congr h1 h2 (χh p hp') (χh q hq')
-    have heq : (CurvePoint.affine p.1.1 p.1.2 p.2 :
-        CurvePoint (ResidueField O) (f.map (residue O))) = .affine q.1.1 q.1.2 q.2 :=
+    have heq : (CurvePoint.affine p.val.1 p.val.2 p.property :
+        CurvePoint (ResidueField O) (f.map (residue O))) = .affine q.val.1 q.val.2 q.property :=
       (hred p hp').symm.trans ((congrArg redPoint hpoint).trans (hred q hq'))
     simp only [CurvePoint.affine.injEq] at heq
     exact Subtype.ext (Prod.ext heq.1 heq.2)
@@ -121,7 +121,7 @@ theorem finite_support_redMult {I : Ideal (HypRing K (f.map (algebraMap O K)))} 
 theorem redMult_mul {I J : Ideal (HypRing K (f.map (algebraMap O K)))} (hI : I ≠ 0)
     (hJ : J ≠ 0) (p : AffinePair (f.map (residue O))) :
     redMult f (I * J) p = redMult f I p + redMult f J p :=
-  fiberCount_mul p.2 hI hJ
+  fiberCount_mul p.property hI hJ
 
 /-- The reduction multiplicity of the maximal ideal of an integral point at its own
 reduction is `1`. -/
@@ -166,13 +166,13 @@ theorem redIdeal_pointIdeal_of_redPoint_eq_infinity {x y : K}
 /-- The reduction of the unit ideal is the unit ideal. -/
 theorem redIdeal_top :
     redIdeal f (⊤ : Ideal (HypRing K (f.map (algebraMap O K)))) = ⊤ :=
-  pointIdealProd_eq_top fun p ↦ fiberCount_top p.2
+  pointIdealProd_eq_top fun p ↦ fiberCount_top p.property
 
 /-- The reduction of `(x - a)` for non-integral `a` is the unit ideal. -/
 theorem redIdeal_span_X_sub_C_of_not_isIntegral {a : K} (ha : ¬IsIntegral O a) :
     redIdeal f (Ideal.span {algebraMap K[X] (HypRing K (f.map (algebraMap O K))) (X - C a)}) =
       ⊤ :=
-  pointIdealProd_eq_top fun p ↦ fiberCount_span_X_sub_C_of_not_isIntegral ha p.2
+  pointIdealProd_eq_top fun p ↦ fiberCount_span_X_sub_C_of_not_isIntegral ha p.property
 
 end RedIdeal
 
@@ -194,8 +194,8 @@ theorem redIdeal_span (hf : f.Monic) (hdeg : 0 < f.natDegree) (h2 : IsUnit (2 : 
     (hN : (P ^ 2 - f * Q ^ 2).map (residue O) ≠ 0)
     (hcop : IsCoprime (P.map (algebraMap O K)) (Q.map (algebraMap O K)))
     (hsq : ∀ (ω : O), f.eval ω = 0 → ∀ w : maximalIdeal O,
-      ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).eval (algebraMap O K (ω + w.1)) = 0 →
-        ∃ y ∈ maximalIdeal O, y ^ 2 = f.eval (ω + w.1))
+      ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).eval (algebraMap O K (ω + w.val)) = 0 →
+        ∃ y ∈ maximalIdeal O, y ^ 2 = f.eval (ω + w.val))
     (hsplit : ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).Splits) :
     redIdeal f (Ideal.span {(⟨P.map (algebraMap O K), Q.map (algebraMap O K)⟩ :
         HypRing K (f.map (algebraMap O K)))})
@@ -212,10 +212,10 @@ theorem redIdeal_span (hf : f.Monic) (hdeg : 0 < f.natDegree) (h2 : IsUnit (2 : 
   have hspan : redMult f (Ideal.span {(⟨P.map (algebraMap O K),
         Q.map (algebraMap O K)⟩ : HypRing K (f.map (algebraMap O K)))})
       = fun p : AffinePair (f.map (residue O)) ↦
-        (emultiplicity (pointIdeal (f.map (residue O)) p.1.1 p.1.2)
+        (emultiplicity (pointIdeal (f.map (residue O)) p.val.1 p.val.2)
           (Ideal.span {(⟨P.map (residue O), Q.map (residue O)⟩ :
             HypRing (ResidueField O) (f.map (residue O)))})).toNat :=
-    _root_.funext fun p ↦ fiberCount_span hf hdeg h2 hN hcop hsq hsplit p.2
+    _root_.funext fun p ↦ fiberCount_span hf hdeg h2 hN hcop hsq hsplit p.property
   rw [redIdeal, hspan, pointIdealProd_span hzbar]
 
 end Engine

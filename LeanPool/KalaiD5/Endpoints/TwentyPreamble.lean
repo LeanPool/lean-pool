@@ -50,7 +50,7 @@ private theorem facet_cap_of_twenty {X : Set E} (hX : PolytopeSet X)
     (F : Face X) (hF : F.rank = 5) :
     vertexSurplus (F : Set E) ≤ 5 ∧ 0 ≤ facetLoss (F : Set E) := by
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
   have hvs : finrank ℝ (vectorSpan ℝ X) = 5 := by
     rw [← direction_affineSpan, hfull, AffineSubspace.direction_top, finrank_top, h5]
   have hr := F.rank_eq_finrank_vectorSpan_add_one hFne
@@ -165,7 +165,7 @@ private theorem finsum_pairLift_facetLoss_nonneg {F : Type*} [AddCommGroup F] [M
   rw [finsum_eq_sum_of_fintype]
   refine Finset.sum_nonneg fun π _ ↦ ?_
   induction π using Quotient.inductionOn with
-  | h G => exact h G.1 G.2
+  | h G => exact h G.val G.property
 
 /-- **Twenty preamble (c)**: `Λ_P = 2 y - 26 - k`. -/
 theorem finsum_pairLift_facetLoss_twenty (hP : PolytopeSet P) (hfull : FullDim P)

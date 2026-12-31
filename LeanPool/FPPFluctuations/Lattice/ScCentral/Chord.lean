@@ -40,11 +40,11 @@ private theorem sc_central_round_slope (t : ℝ) (s : ℕ) (hs : 1 ≤ s) (ht : 
   linarith only [ha, hb, sc_tight_round_dist (t * s), hs₁]
 
 private theorem sc_central_round_centering (b : ScStripFrame) (μ : PtNorm 1)
-    (s : ℕ) (hs : 1 ≤ s) (hp : |b.secant μ| ≤ μ.1 (pt2 0 1)) :
+    (s : ℕ) (hs : 1 ≤ s) (hp : |b.secant μ| ≤ μ.val (pt2 0 1)) :
     (s : ℝ) * slopeCost μ ((⌊b.t * s⌋ : ℝ) / s) -
-      scLinear μ b.t (b.secant μ) (vtx s ⌊b.t * s⌋) ≤ 2 * μ.1 (pt2 0 1) := by
+      scLinear μ b.t (b.secant μ) (vtx s ⌊b.t * s⌋) ≤ 2 * μ.val (pt2 0 1) := by
   let k := (⌊b.t * s⌋ : ℝ)
-  let V := μ.1 (pt2 0 1)
+  let V := μ.val (pt2 0 1)
   have hs₀ : (0 : ℝ) < s := Nat.cast_pos.mpr (zero_lt_one.trans_le hs)
   have hV : 0 ≤ V := (abs_nonneg _).trans hp
   have hdist : |k - b.t * s| ≤ 1 := sc_tight_round_dist _
@@ -75,7 +75,7 @@ theorem sc_central_chord_quantile
     (hQ : ∀ j, (c j).Q = envelopeB μ ρ (A j * x j) (c j).n (c j).t)
     (hQtop : Tendsto (fun j => (c j).Q) atTop atTop)
     (hwtop : Tendsto (fun j => (c j).width μ) atTop atTop)
-    (hp : ∀ j, |(c j).secant μ| ≤ μ.1 (pt2 0 1)) :
+    (hp : ∀ j, |(c j).secant μ| ≤ μ.val (pt2 0 1)) :
     ∃ C : ℝ, 0 < C ∧ ∀ (s : ℕ → ℕ) (r : ℝ), 1 < r →
       Tendsto (fun j => (s j : ℝ) / (c j).n) atTop (𝓝 r) →
       ∀ᶠ j in atTop, P {ω | C * r ^ (1 - ρ / 2) <
@@ -109,10 +109,10 @@ theorem sc_central_chord_quantile
     Real.sqrt (|(⌊(c j).t * s j⌋ : ℝ) - (c j).t * s j| / (c j).width μ)
   have hW : Tendsto W atTop (𝓝 (r ^ γ)) := by
     simpa only [W, Function.comp_apply, mul_zero, add_zero] using hγ.add (hβ.mul hsqrt)
-  have hround : Tendsto (fun j => 2 * μ.1 (pt2 0 1) / (c j).Q) atTop (𝓝 0) := by
+  have hround : Tendsto (fun j => 2 * μ.val (pt2 0 1) / (c j).Q) atTop (𝓝 0) := by
     simpa only [div_eq_mul_inv, Function.comp_apply, mul_zero] using
-      (tendsto_inv_atTop_zero.comp hQtop).const_mul (2 * μ.1 (pt2 0 1))
-  have hsum : Tendsto (fun j => 9 * C * W j + 2 * μ.1 (pt2 0 1) / (c j).Q)
+      (tendsto_inv_atTop_zero.comp hQtop).const_mul (2 * μ.val (pt2 0 1))
+  have hsum : Tendsto (fun j => 9 * C * W j + 2 * μ.val (pt2 0 1) / (c j).Q)
       atTop (𝓝 (9 * C * r ^ γ)) := by
     simpa only [add_zero] using (hW.const_mul (9 * C)).add hround
   have hmargin : 9 * C * r ^ γ < 18 * C * r ^ γ := by
@@ -152,7 +152,7 @@ theorem sc_central_chord_quantile
   have hcost := (le_abs_self _).trans (le_of_not_gt hgood)
   have hcenter := sc_central_round_centering b μ (s j) hs₁ (hp j)
   have hcost' : b.reduced μ 0 (vtx (s j) k) (passageTime ω 0 (vtx (s j) k) : ℝ) ≤
-      9 * C * W j + 2 * μ.1 (pt2 0 1) / b.Q := by
+      9 * C * W j + 2 * μ.val (pt2 0 1) / b.Q := by
     rw [ScStripFrame.reduced, sub_zero, div_le_iff₀ b.hQ, add_mul, div_mul_cancel₀ _ b.hQ.ne']
     have hmul := mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hm hC.le) hw₀) b.hQ.le

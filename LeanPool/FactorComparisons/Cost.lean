@@ -62,7 +62,7 @@ private lemma sum_le_product (S : Finset ℕ) (large : ∀ q ∈ S, 2 ≤ q) :
     have hs : ∀ r ∈ S, 2 ≤ r := fun r hr => large r (mem_insert_of_mem hr)
     by_cases z : S = ∅
     · simp [z]
-    obtain ⟨r, hr⟩ := nonempty_iff_ne_empty.mpr z
+    obtain ⟨r, hr⟩ := ne_empty_iff_nonempty.mp z
     have lo : 2 ≤ ∑ x ∈ S, x :=
       (hs r hr).trans (single_le_sum (f := fun x : ℕ => x) (fun _ _ => Nat.zero_le _) hr)
     have bound := ih hs

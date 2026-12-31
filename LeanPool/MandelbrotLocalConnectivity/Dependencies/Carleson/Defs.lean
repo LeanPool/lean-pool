@@ -48,7 +48,7 @@ open scoped NNReal
 open Real in
 /-- The Nᵗʰ partial Fourier sum of `f : ℝ → ℂ` for `N : ℕ`. -/
 def partialFourierSum (N : ℕ) (f : ℝ → ℂ) (x : ℝ) : ℂ := ∑ n ∈ Finset.Icc (-(N : ℤ)) N,
-    fourierCoeffOn Real.two_pi_pos f n * fourier n (x : AddCircle (2 * π))
+    AddCircle.fourierCoeffOn Real.two_pi_pos f n * AddCircle.fourier n (x : AddCircle (2 * π))
 
 /- Basic definitions not specific to this project: they will be added to Mathlib soon -/
 section BasicDefinitions
@@ -149,7 +149,7 @@ end FunctionDistances
 
 /-- The real-valued distance function on `WithFunctionDistance x r`. -/
 notation3 "dist_{" x ", " r "}" => @dist (WithFunctionDistance x r) _
-/-- The `ℝ≥0∞`-valued distance function on `WithFunctionDistance x r`. Preferred over `nndist`. -/
+/-- The `ℝ≥0∞`-valued distance function on `WithFunctionDistance x r`. Preferred over `nnDist`. -/
 notation3 "edist_{" x ", " r "}" => @edist (WithFunctionDistance x r) _
 
 variable {𝕜 X : Type*} {A : ℕ} [_root_.RCLike 𝕜] [PseudoMetricSpace X]
@@ -283,7 +283,13 @@ It turns out that the proof is robust, and works for other values of `100`, givi
 in the end. We will formalize it using a parameter `𝕔` (that we fix equal to `100` to follow
 the blueprint) and having `D = 2 ^ (𝕔 * a ^ 2)`. We register two lemmas `seven_le_c` and
 `c_le_100` and will never unfold `𝕔` from this point on. -/
-irreducible_def 𝕔 : ℕ := 100
+@[no_expose] def 𝕔 : ℕ := 100
+
+theorem 𝕔_def : 𝕔 = 100 := by
+  unfold 𝕔
+  rfl
+
+attribute [irreducible] 𝕔
 
 /-- The constant used in `MetricSpaceCarleson` and `LinearizedMetricCarleson`.
 Has value `2 ^ (443 * a ^ 3) / (q - 1) ^ 6` in the blueprint. -/

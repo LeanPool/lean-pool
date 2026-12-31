@@ -45,7 +45,7 @@ theorem inv_rule (x : K) :
     (0 ≤ x⁻¹ ∨ x < 0) ∧ (x⁻¹ ≤ 0 ∨ 0 < x) ∧
     (0 < x⁻¹ ∨ x ≤ 0) ∧ (x⁻¹ < 0 ∨ 0 ≤ x) ∧
     (x = 0 ∨ x*x⁻¹ = 1) := by
-  rw [inv_nonneg, inv_nonpos, inv_pos, inv_neg'']
+  rw [inv_nonneg, inv_nonpos, inv_pos, inv_neg_iff]
   refine ⟨le_or_gt _ _, le_or_gt _ _, lt_or_ge _ _, lt_or_ge _ _, ?_⟩
   exact or_iff_not_imp_left.mpr fun hx => mul_inv_cancel₀ hx
 

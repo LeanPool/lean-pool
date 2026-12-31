@@ -107,7 +107,7 @@ theorem exists_extend
   obtain ⟨S, hPS, hbig, hhom⟩ := hd (max R ν)
   have hαR : R ≤ #S.α := (le_max_left R ν).trans hbig
   let color : {s : Finset S.α // s.card = n + 1} → C (n + 1) ⊕ ULift.{u} ℕ :=
-    fun s => Sum.inl (S.col (n + 1) s.1)
+    fun s => Sum.inl (S.col (n + 1) s.val)
   obtain ⟨H, hH, paint, hpaint⟩ := erdos_color hξ hν (Nat.succ_pos n) hαR rfl color
   have hHinf : H.Infinite := aleph0_le_mk_set.mp (hν.trans hH)
   obtain ⟨t0, ht0sub, ht0card⟩ := Set.Infinite.exists_subset_card_eq (s := H) hHinf (n + 1)
@@ -136,7 +136,7 @@ theorem exists_extend
             intro x hx
             obtain ⟨y, _, hy⟩ := Finset.mem_map.mp hx
             rw [← hy]
-            exact y.2
+            exact y.property
           have : color ⟨sα, hsα⟩ = Sum.inl c := hpaint sα hsα hsub
           simpa [color] using this
 
@@ -236,7 +236,7 @@ theorem coherent_colors_compat
   obtain ⟨s, hs⟩ : ∃ s : Finset S.α, s.card = m := by
     obtain ⟨t, ht⟩ := Cardinal.le_mk_iff_exists_set.mp hκ
     have hfin : t.Finite :=
-      Cardinal.lt_aleph0_iff_set_finite.mp (by rw [ht]; exact Cardinal.natCast_lt_aleph0)
+      Cardinal.mk_set_lt_aleph0_iff.mp (by rw [ht]; exact Cardinal.natCast_lt_aleph0)
     refine ⟨hfin.toFinset, ?_⟩
     have h1 : #(↥(hfin.toFinset : Set S.α)) = (hfin.toFinset.card : Cardinal) :=
       Cardinal.mk_coe_finset

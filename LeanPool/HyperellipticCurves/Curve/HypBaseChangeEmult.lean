@@ -162,7 +162,7 @@ theorem exists_prime_dvd_of_prime_dvd_map {I : Ideal (HypRing K f)}
   have : Algebra.IsIntegral (HypRing K f) (HypRing L g) :=
     ⟨fun z ↦ isIntegral_baseChangeTo hg z⟩
   have := hQp
-  refine ⟨Q.comap bc, Ideal.comap_isPrime bc Q, ?_, ?_, ?_⟩
+  refine ⟨Q.comap bc, Ideal.comap_isPrime Q bc, ?_, ?_, ?_⟩
   · have := Ideal.IsIntegral.under_ne_bot (HypRing K f) hQ0
     rwa [Ideal.under_def, halg] at this
   · exact Ideal.dvd_iff_le.mpr (Ideal.map_le_iff_le_comap.mp (Ideal.dvd_iff_le.mp hdvd))

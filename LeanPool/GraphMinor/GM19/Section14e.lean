@@ -127,13 +127,14 @@ structure SpokeSystem (D : TangleDatum cap χ) (W : Set Shat) (H : Drawing Shat)
   /-- The endpoint in the hub chosen for each boundary vertex. -/
   hEnd : bdVerts D W → Shat
   /-- The radial walk from each boundary vertex to its chosen endpoint. -/
-  K : ∀ v : bdVerts D W, GraphWalk D.rad.G.toGraph v.1 (hEnd v)
+  K : ∀ v : bdVerts D W, GraphWalk D.rad.G.toGraph v.val (hEnd v)
   spoke : ∀ v, D.IsSpokeWalk W H (K v)
 
 omit [T2Space S] in
 theorem exists_spokeSystem (hW : D.IsWheelHubOfRadius W H ρ) : Nonempty (SpokeSystem D W H) := by
-  have h : ∀ v : bdVerts D W, ∃ (h : Shat) (K : GraphWalk D.rad.G.toGraph v.1 h), D.IsSpokeWalk W H
-    K := fun v ↦ hW.exists_spoke v.2
+  have h : ∀ v : bdVerts D W, ∃ (h : Shat) (K : GraphWalk D.rad.G.toGraph v.val h), D.IsSpokeWalk W
+      H
+    K := fun v ↦ hW.exists_spoke v.property
   choose e K hK using h
   exact ⟨⟨e, K, hK⟩⟩
 
@@ -273,8 +274,8 @@ theorem SpokeSystem.nonSep (hW : D.IsWheelHubOfRadius W H ρ) (sp : SpokeSystem 
         (c.gh.mono hhub.2.1)).1 hsubB
   have hlineN : ∀ v, NonSep (h '' sp.U v) := by
     intro v
-    have hne : v.1 ≠ sp.hEnd v := fun e ↦ (hW.H_in_int (H.V_subset_U (sp.spoke v).2.h_mem)).2
-      (e ▸ v.2.2)
+    have hne : v.val ≠ sp.hEnd v := fun e ↦ (hW.H_in_int (H.V_subset_U (sp.spoke v).2.h_mem)).2
+      (e ▸ v.property.2)
     obtain ⟨φ, -⟩ := isLine_of_isPathBetween (walkDrawing_isPathBetween _ (sp.spoke v).1) hne
     obtain ⟨e, -⟩ := exists_homeomorph_image (Δ := sp.U v) (c.hc.mono (hUW v)) (c.gc.mono
       (image_subset_iff.mpr fun a ha ↦ c.hm (hUW v ha))) (c.gh.mono (hUW v))
@@ -331,7 +332,7 @@ structure SectorAt (sp : SpokeSystem D W H) (r : Shat) where
   /-- The second radial edge adjacent to the sector at its pole. -/
   f₂ : Set Shat
   /-- The radial boundary walk between the two boundary vertices. -/
-  Z : GraphWalk D.rad.G.toGraph v₁.1 v₂.1
+  Z : GraphWalk D.rad.G.toGraph v₁.val v₂.val
   /-- The closed disc of the sector. -/
   Δ : Set Shat
   /-- The complementary disc in the hub boundary. -/
@@ -383,7 +384,7 @@ theorem SectorAt.Z_subset_A (s : SectorAt sp r) (hW : D.IsWheelHubOfRadius W H �
   · exact .inl (hW.hubSet_facts.2.2.2 h')
 
 omit [T2Space S] in
-theorem SpokeSystem.start_mem_A (sp : SpokeSystem D W H) (v : bdVerts D W) : v.1 ∈ sp.A :=
+theorem SpokeSystem.start_mem_A (sp : SpokeSystem D W H) (v : bdVerts D W) : v.val ∈ sp.A :=
   .inr (mem_iUnion.mpr ⟨v, (mem_walkDrawing_U _ _).mpr (.inl (sp.K v).start_mem_support)⟩)
 
 /-- **The sectors cover `W`, apart from the hub and the spokes.** -/

@@ -32,15 +32,15 @@ theorem integral_eq_two_pi_mul_haar (f : 𝕋 → ℝ) :
 /-- Parseval for finite trigonometric sums: `∫ |∑ c(n) exp (i n x)|² dx = 2π ∑ |c(n)|²`; the measure
 of the circle is `2π`. -/
 theorem integral_norm_sq_sum (s : Finset ℤ) (c : ℤ → ℂ) :
-    ∫ x : 𝕋, ‖∑ n ∈ s, c n * fourier n x‖ ^ 2 = 2 * Real.pi * ∑ n ∈ s, ‖c n‖ ^ 2 := by
-  set f : C(𝕋, ℂ) := ∑ n ∈ s, c n • fourier n with hf
-  have hfx : ∀ x, ∑ n ∈ s, c n * fourier n x = f x := fun x => by
+    ∫ x : 𝕋, ‖∑ n ∈ s, c n * AddCircle.fourier n x‖ ^ 2 = 2 * Real.pi * ∑ n ∈ s, ‖c n‖ ^ 2 := by
+  set f : C(𝕋, ℂ) := ∑ n ∈ s, c n • AddCircle.fourier n with hf
+  have hfx : ∀ x, ∑ n ∈ s, c n * AddCircle.fourier n x = f x := fun x => by
     simp [hf]
   have h1 : ContinuousMap.toLp (E := ℂ) 2 AddCircle.haarAddCircle ℂ f =
-      ∑ n ∈ s, c n • fourierLp 2 n := by
+      ∑ n ∈ s, c n • AddCircle.fourierLp 2 n := by
     simp only [hf, map_sum, map_smul]
   have h2 := ContinuousMap.inner_toLp (𝕜 := ℂ) (AddCircle.haarAddCircle (T := 2 * Real.pi)) f f
-  rw [h1, orthonormal_fourier.inner_sum] at h2
+  rw [h1, AddCircle.orthonormal_fourier.inner_sum] at h2
   simp_rw [hfx]
   rw [integral_eq_two_pi_mul_haar]
   congr 1
@@ -80,7 +80,7 @@ theorem integral_le_of_ae_tendsto (F : ℕ → 𝕋 → ℝ) (f : 𝕋 → ℝ) 
 /-- The difference of two partial sums is a sum over the frequencies in between. -/
 theorem partialSum_sub_partialSum (c : ℤ → ℂ) {N K : ℕ} (hNK : N ≤ K) (x : 𝕋) :
     partialSum c K x - partialSum c N x =
-      ∑ n ∈ Finset.Icc (-(K : ℤ)) K \ Finset.Icc (-(N : ℤ)) N, c n * fourier n x := by
+      ∑ n ∈ Finset.Icc (-(K : ℤ)) K \ Finset.Icc (-(N : ℤ)) N, c n * AddCircle.fourier n x := by
   rw [partialSum_apply, partialSum_apply,
     ← Finset.sum_sdiff_eq_sub (Finset.Icc_subset_Icc (by omega) (by omega))]
 
@@ -132,7 +132,7 @@ theorem sq_integral_le_two_pi_mul {f : 𝕋 → ℝ} (hf : Continuous f) :
 /-- The test function `g = ∑_{n ∈ s} conj (T (-n)) exp (i n x)` of 6.5; it has
 `⟨g, T⟩ = ∑_{n ∈ s} |T (-n)|²`. -/
 theorem exists_conj_test_function (T : PF) (s : Finset ℤ) : ∃ g : Wiener,
-    (∀ x, ev g x = ∑ n ∈ s, (starRingEnd ℂ) (T (-n)) * fourier n x) ∧
+    (∀ x, ev g x = ∑ n ∈ s, (starRingEnd ℂ) (T (-n)) * AddCircle.fourier n x) ∧
       pair g T = ((∑ n ∈ s, ‖T (-n)‖ ^ 2 : ℝ) : ℂ) := by
   classical
   let a : ℤ → ℂ := fun n => if n ∈ s then (starRingEnd ℂ) (T (-n)) else 0

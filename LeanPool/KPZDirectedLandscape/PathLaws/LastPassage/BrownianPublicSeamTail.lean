@@ -93,13 +93,13 @@ theorem adjacent_cut_normalized_readout {Ω : Type*} (B : ℤ → Ω → C(ℝ, 
     (le_add_of_nonneg_right D.coe_nonneg) z ω
   -- Both nonnegative durations agree, including the two endpoints.
   have hp : (⟨z.val - A, sub_nonneg.mpr z.property.1⟩ : ℝ≥0) = D * v.toNNReal := by
-    apply Subtype.ext
+    apply NNReal.eq
     change A + (D : ℝ) * v - A = (D : ℝ) * (v.toNNReal : ℝ)
     rw [Real.coe_toNNReal _ hv.1]
     ring
   have hq : (⟨A + (D : ℝ) - z.val, sub_nonneg.mpr z.property.2⟩ : ℝ≥0) =
       D * (1 - v).toNNReal := by
-    apply Subtype.ext
+    apply NNReal.eq
     change A + (D : ℝ) - (A + (D : ℝ) * v) =
       (D : ℝ) * ((1 - v).toNNReal : ℝ)
     rw [Real.coe_toNNReal _ (sub_nonneg.mpr hv.2)]

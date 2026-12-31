@@ -28,15 +28,16 @@ replaced by e/πBar + z/(ππBar) (e last in X, z middle); for even s diag(1; a�
 ā). -/
 noncomputable def gradedLatticeBasis {R X' ι : Type*} {s} [CommRing R] [StarRing R] (e :
   (X' ⊕ Unit) ⊕ Fin s ≃ ι) (a π : Rˣ) (u : unitary R) := reindex e e (fromBlocks (ite (Odd s)
-  (diagonal (1 ⊕ᵥ fun _ ↦ (star π)⁻¹.1)) 1) 0 (of fun b ↦ 0 ⊕ᵥ fun _ ↦ ite (b = b.rev)
-  (u * (star π * π)⁻¹.1) 0) (diagonal fun b ↦ u * ite (Odd s) 1 (ite (2 * b < s) a⁻¹.1 (star a))))
+  (diagonal (1 ⊕ᵥ fun _ ↦ (star π)⁻¹.val)) 1) 0 (of fun b ↦ 0 ⊕ᵥ fun _ ↦ ite (b = b.rev)
+  (u * (star π * π)⁻¹.val) 0) (diagonal fun b ↦ u *
+  ite (Odd s) 1 (ite (2 * b < s) a⁻¹.val (star a))))
 
 variable {E X' ι : Type*} [Field E] [CMType E] (q : ℕ)
 
 /-- The condition that the finite frame x_f of V spans the same Ô-lattice as `gradedLatticeBasis`:
 x_f = gradedLatticeBasis·k for some k in GL(Ô). -/
 def Grading.SpansLattice [Fintype ι] {ε s N} {V : Space E ι ε} (Y : Grading V N (X' ⊕ _) s) a π u :=
-  ∃ k ∈ intGL ι (Ô E), V.xFin.1 = gradedLatticeBasis Y.indexEquiv a π u * k.1
+  ∃ k ∈ intGL ι (Ô E), V.xFin.val = gradedLatticeBasis Y.indexEquiv a π u * k.val
 
 /-- The subring of complex numbers whose image under every ring homomorphism ℂ → ℂ_l is
 integral, for every prime l coprime to n. -/
@@ -73,7 +74,7 @@ variable {E ι : Type*} [Field E] [NumberField E] (q : ℕ)
 /-- The group of finite adelic vectors x such that d_i x_i is integral at every place not
 dividing q, for each index i. -/
 def weightedTranslations (d : ι → 𝔸f E) : AddSubgroup (ι → 𝔸f E) :=
-  ⟨⟨⟨{x | ∀ i (w : FinPlace E), ↑q ∉ w.1 → Valued.v
+  ⟨⟨⟨{x | ∀ i (w : FinPlace E), ↑q ∉ w.asIdeal → Valued.v
   ((d i * x i) w) ≤ 1}, by simp_all [-map_mul, mul_add, Valued.v.map_add_le]⟩, by simp⟩, by simp⟩
 
 /-- The group of finite adelic vectors x indexed by ι such that d·x is integral at every place
@@ -84,7 +85,7 @@ end
 
 /-- N = π·πBar for the finite idele π, which is a uniformiser at the places of P and a unit
 elsewhere, and P is disjoint from its conjugate. -/
-def IsSplitSquarefree (P : Finset (FinPlace E)) (N : E) (π : (𝔸f E)ˣ) := ↑N = π * star π.1 ∧ ∀ w,
-  Valued.v (π.1 w) = ite (w ∈ P) (.exp (-1)) 1 ∧ (w ∈ P → star w ∉ P)
+def IsSplitSquarefree (P : Finset (FinPlace E)) (N : E) (π : (𝔸f E)ˣ) := ↑N = π * star π.val ∧ ∀ w,
+  Valued.v (π.val w) = ite (w ∈ P) (.exp (-1)) 1 ∧ (w ∈ P → star w ∉ P)
 
 end GRH

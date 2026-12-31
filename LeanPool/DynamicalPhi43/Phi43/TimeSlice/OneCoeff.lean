@@ -42,7 +42,7 @@ theorem singularWeight_timeZeroDist_rpow_of_mem_timeSlab {T : ℝ} (hT : T ≤ 1
 
 /-- **The `1`-coefficient of `𝒦 (U³)` at the `Φ⁴₃` window fixed point.** -/
 theorem phi43_one_coeff_fixedPoint_le (κ : Kappa) {η : ℝ} (hη₁ : -2 / 3 < η)
-    (hκη : κ.1 < -1 / 2 - η) {N : ℕ} (hN : 3 ≤ N) {h r : ParabolicSpace → ℝ}
+    (hκη : κ.val < -1 / 2 - η) {N : ℕ} (hN : 3 ≤ N) {h r : ParabolicSpace → ℝ}
     (hp : KernelPair h r N) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧
       ∀ (M : Model (phi43RegularityStructureF κ) parabolicSemigroup)
@@ -77,8 +77,8 @@ theorem phi43_one_coeff_fixedPoint_le (κ : Kappa) {η : ℝ} (hη₁ : -2 / 3 <
               C₀ * (((max 1 CGam * CPi + Fintype.card SymbolF * 1) * max 1 CΓ) *
                 ((phi43ProductF κ).truncMulConst ^ 2 * (1 + CΓ) ^ 4)) * (R₀ + 1) ^ 3 *
                 x.1 ^ ((3 * η + 2) / 2) := by
-  have h0 := κ.2.1
-  have h1 := κ.2.2
+  have h0 := κ.property.1
+  have h1 := κ.property.2
   obtain ⟨C₀, hC₀, hspec⟩ := exists_abs_kernel_cube_apply_le
     (𝒯 := phi43RegularityStructureF κ) (phi43ProductF κ) hp (phi43PolynomialSectorF κ)
     phi43XiFreeF (V := phi43SectorV) (W := phi43SectorW) (α := phi43Alpha κ) (γ₀ := gamma κ)

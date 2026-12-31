@@ -58,7 +58,7 @@ section NonUnital
 
 variable {A : Type*} [PartialOrder A] [NonUnitalRing A] [TopologicalSpace A] [StarRing A]
   [Module ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A] [StarOrderedRing A]
-  [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [NonnegSpectrumClass ℝ A]
+  [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
   [IsTopologicalRing A] [T2Space A]
 
 /-- **What commutes with the square of a nonnegative element commutes with the element.**

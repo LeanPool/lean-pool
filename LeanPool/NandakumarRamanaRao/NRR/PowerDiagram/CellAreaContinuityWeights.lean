@@ -87,8 +87,8 @@ theorem bodyCellSet_eq_finiteHalfspaceIntersection_offDiag
     (K : Geometry.ConvexBody Plane) (s : Fin n → Plane) (w : Fin n → ℝ) (i : Fin n) :
     bodyCellSet K s w i =
       finiteHalfspaceIntersection K
-        (fun j : {j : Fin n // j ≠ i} => sepNormal s i j.1)
-        (fun j : {j : Fin n // j ≠ i} => sepOffset s w i j.1) := by
+        (fun j : {j : Fin n // j ≠ i} => sepNormal s i j.val)
+        (fun j : {j : Fin n // j ≠ i} => sepOffset s w i j.val) := by
   convert Set.ext _;
   intro x; simp +decide only
       [bodyCellSet_def, Set.mem_inter_iff, mem_coe, mem_cell, finiteHalfspaceIntersection, ne_eq,
@@ -103,27 +103,27 @@ theorem continuous_bodyCellArea_weights
     (K : Geometry.ConvexBody Plane) (s : Fin n → Plane) (i : Fin n)
     (hs : ∀ j, j ≠ i → s j ≠ s i) :
     Continuous fun w : Fin n → ℝ => bodyCellArea K s w i := by
-  have hu : ∀ j : {j : Fin n // j ≠ i}, (fun j : {j : Fin n // j ≠ i} => sepNormal s i j.1) j ≠
+  have hu : ∀ j : {j : Fin n // j ≠ i}, (fun j : {j : Fin n // j ≠ i} => sepNormal s i j.val) j ≠
     0 := by
     intro j
     simp only [sepNormal]
-    have h : s j.1 - s i ≠ 0 := sub_ne_zero.mpr (hs j.1 j.2)
+    have h : s j.val - s i ≠ 0 := sub_ne_zero.mpr (hs j.val j.property)
     exact smul_ne_zero (by norm_num) h
-  have hc : Continuous fun w : Fin n → ℝ => fun j : {j : Fin n // j ≠ i} => sepOffset s w i j.1
+  have hc : Continuous fun w : Fin n → ℝ => fun j : {j : Fin n // j ≠ i} => sepOffset s w i j.val
     := by
     refine continuous_pi fun j => ?_
     unfold sepOffset
     fun_prop
   have key : (fun w : Fin n → ℝ => bodyCellArea K s w i) =
       fun w : Fin n → ℝ => finiteHalfspaceIntersectionArea K
-        (fun j : {j : Fin n // j ≠ i} => sepNormal s i j.1)
-        (fun j : {j : Fin n // j ≠ i} => sepOffset s w i j.1) := by
+        (fun j : {j : Fin n // j ≠ i} => sepNormal s i j.val)
+        (fun j : {j : Fin n // j ≠ i} => sepOffset s w i j.val) := by
     funext w
     rw [bodyCellArea, bodyCellSet_eq_finiteHalfspaceIntersection_offDiag,
       finiteHalfspaceIntersectionArea]
   rw [key]
   exact continuous_finiteHalfspaceIntersectionArea K
-    (fun j : {j : Fin n // j ≠ i} => sepNormal s i j.1) hu
-    (fun w j => sepOffset s w i j.1) hc
+    (fun j : {j : Fin n // j ≠ i} => sepNormal s i j.val) hu
+    (fun w j => sepOffset s w i j.val) hc
 
 end NRR.PowerDiagram

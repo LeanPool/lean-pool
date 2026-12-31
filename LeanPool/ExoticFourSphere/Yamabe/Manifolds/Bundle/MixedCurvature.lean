@@ -58,8 +58,9 @@ theorem curvatureWithin_mix_apply (v : Fin 2 → E) :
        diffWithin t s x (v 1) • (B x - A x) (v 0)) +
       (t x * (t x - 1)) • Lie.ad G ((B x - A x) (v 0)) ((B x - A x) (v 1)) := by
   rw [curvatureWithin_mix hx hs hP hA hB ht]
-  simp only [ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.smul_apply,
-    Alternating.scalarWedge_one_one, Alternating.wedge_one_one, Alternating.to1_of1]
+  simp only [_root_.add_apply (F := Alternating E (Lie G) 2),
+    _root_.smul_apply (F := Alternating E (Lie G) 2), Alternating.scalarWedge_one_one,
+    Alternating.wedge_one_one, Alternating.to1_of1]
   rw [Lie.ad_skew G ((B x - A x) (v 1))]
   module
 

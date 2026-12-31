@@ -6741,12 +6741,12 @@ def possibleWordRead (A : S.SharedRadii) {n : ℕ} [NeZero n] (w : ZMod n → Fi
 /-- An admissible base transcript witnessing that the menu's observation conditions are
 consistent. -/
 def possibleBaseTranscript (S : NativeMenu k p) : S.BaseTranscript := by
-  let A : S.SharedRadii := ⟨fun e => sourcePairMinimum S.H S.hHerm e.1.1 e.1.2 S.h,by
+  let A : S.SharedRadii := ⟨fun e => sourcePairMinimum S.H S.hHerm e.val.1 e.val.2 S.h,by
     intro e
     rw [sub_self,abs_zero]
     exact add_nonneg S.hη (mul_nonneg S.hh.le S.hβ)⟩
   exact ⟨A,fun i => possibleWordRead A (triWord i) (triWord_legal i),
-    fun e => possibleWordRead A (dotWord e.1.1 e.1.2) (dotWord_legal e.1.1 e.1.2)⟩
+    fun e => possibleWordRead A (dotWord e.val.1 e.val.2) (dotWord_legal e.val.1 e.val.2)⟩
 
 /-- The literal ordinary envelope at the actual recipe menu, not just a
     scalar surrogate with independent gain or noise assumptions. -/
@@ -6802,7 +6802,7 @@ structure OrdinaryCountAndAccuracy (R : S.BaseTranscript) (δ : ℝ) : Prop wher
   pairNorm : ‖pairController‖ = 1
   triangleNorm : ∀ i : NonanchorId k, ‖R.radii.calibratedWord (triWord i) (triWord_legal i)‖≤1
   dotNorm : ∀ e : UpperPair (NonanchorId k),
-    ‖R.radii.calibratedWord (dotWord e.1.1 e.1.2) (dotWord_legal e.1.1 e.1.2)‖≤1
+    ‖R.radii.calibratedWord (dotWord e.val.1 e.val.2) (dotWord_legal e.val.1 e.val.2)‖≤1
   branches :
     (R.exactOrdinarySelector R.rawObservation=none ∧ R.tailFlag R.exactOrdinarySelector=0 ∧
       R.AccuracyOnObservedGains (searchPositiveGains R.normalizedCandidate) δ) ∨

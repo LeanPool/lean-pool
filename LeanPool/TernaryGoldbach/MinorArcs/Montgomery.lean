@@ -40,7 +40,7 @@ theorem e_eq_one_iff (t : ℝ) : e t = 1 ↔ ∃ n : ℤ, t = n := by
   · rintro ⟨n, rfl⟩; exact ⟨n, by push_cast; ring⟩
 
 theorem e_nat_mul' (b : ℕ) (t : ℝ) : e (b * t) = e t ^ b := by
-  rw [e, e, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+  rw [e, e, ← Complex.exp_natCast_mul]; congr 1; push_cast; ring
 
 /-- `∑_{b < m} e(bn/m) = m` if `m ∣ n`, `0` otherwise. -/
 theorem sum_e_range (m n : ℕ) (hm : 1 ≤ m) :

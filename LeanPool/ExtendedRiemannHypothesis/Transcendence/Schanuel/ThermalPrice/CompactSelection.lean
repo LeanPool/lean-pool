@@ -94,12 +94,12 @@ def penalties (E : ScoreSystem A X) : AddSubmonoid (X → ℝ) where
 
 theorem saturate {f} (cf : Continuous f) (hf : E.ScoreApprox f) :
     ∃ x, 0 ≤ f x ∧ ∀ g ∈ E.penalties, g x = 0 := by
-  let t (p : E.penalties) : Set X := {x | 0 ≤ f x + p.1 x}
+  let t (p : E.penalties) : Set X := {x | 0 ≤ f x + p.val x}
   have htc (p) : IsClosed (t p) := isClosed_le continuous_const (cf.add p.property.2.1)
   have hd : Directed (· ⊇ ·) t := by
     intro p q
     refine ⟨p+q, ?_, ?_⟩ <;> intro x h <;>
-      change 0 ≤ f x + (p.1 x + q.1 x) at h <;> change 0 ≤ f x + _ <;>
+      change 0 ≤ f x + (p.val x + q.val x) at h <;> change 0 ≤ f x + _ <;>
       linarith [p.property.2.2 x, q.property.2.2 x]
   obtain ⟨x,hx⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed t hd
     (fun p => E.pick (cf.add p.property.2.1) (E.add hf p.property.1))

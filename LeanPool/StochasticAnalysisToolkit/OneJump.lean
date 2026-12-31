@@ -226,7 +226,7 @@ theorem isUniformlyIntegrableMartingale_indicator_le (hT : IsStoppingTime 𝓕 T
     have hadp := hT.stronglyAdapted_indicator_le hZm
     have hint (t : ℝ≥0) : Integrable ({ω | T ω ≤ (t : WithTop ℝ≥0)}.indicator Z) μ :=
       hZ.indicator (𝓕.le t _ (hT.measurableSet_le t))
-    refine ⟨hadp, fun s t hst ↦ ?_⟩
+    refine ⟨hadp, fun {s t} hst ↦ ?_⟩
     refine (ae_eq_condExp_of_forall_setIntegral_eq (𝓕.le s) (hint t)
       (fun _ _ _ ↦ (hint s).integrableOn) (fun A hA _ ↦ ?_) (hadp s).aestronglyMeasurable).symm
     -- `X_t = X_s + Z 1_D` with `D = {s < T ≤ t}`: `{T ≤ t}` is the disjoint union of `{T ≤ s}`

@@ -335,8 +335,9 @@ variable {m n r N M : ℕ} {A B : FreeGroup (Fin m)}
       otherSideCores otherSideCoreRoots otherCost otherInteracts otherAllowedLeft
           otherAllowedRight otherMinimum otherCorners otherChoice}
 
-include hRun hOtherRun in
-theorem rank_all_prefix_choices_eq_before_input_giant_at_retained_three_guards
+section
+
+variable
     (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (hr : 1 ≤ r)
     {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -387,7 +388,14 @@ theorem rank_all_prefix_choices_eq_before_input_giant_at_retained_three_guards
       IsMaximalRankOccurrence n (r + 1) (FreeGroup.mk (List.replicate Npow a.toWord).flatten) L u
           R ∧
       ∃ b : FreeGroup (Fin m), ∃ J : ℕ, b ^ n ∈ relators n (r + 1) ∧
-        u <+: (List.replicate J b.toWord).flatten ∧ 78 * b.toWord.length ≤ u.length)) : ∀ j : Fin
+        u <+: (List.replicate J b.toWord).flatten ∧ 78 * b.toWord.length ≤ u.length))
+
+include hRun hOtherRun hm hn hbound hr hprev i hKN hKM hNextM hCube S T hSubset hLater oldPrefix
+    newPrefix sourceTail inputTail before after corridor hInputWord hLeftSourceWord
+    hLeftInputWord hRetained hNewPrefix c hc hSourceGuard hInputGiant d e f hd he hf between₁
+    between₂ hThree hFinalBound hProcessedLong hNextEnd a ha hcan hnot P Q Npow hNpow hPower
+    hLeftRoom hRightRoom hSmall in
+theorem rank_all_prefix_choices_eq_before_input_giant_at_retained_three_guards : ∀ j : Fin
             (i.val + 1), choice j.val = otherChoice j.val := by
   classical
   let last : Fin (i.val + 1) := Fin.last i.val
@@ -399,25 +407,20 @@ theorem rank_all_prefix_choices_eq_before_input_giant_at_retained_three_guards
   have hCore : ∀ q, q ≤ (r + 1) - 1 → RankCoreHypotheses m n q triangles :=
     fun q hq => (hprev q (by omega)).toRankCoreHypotheses
   have hBaseBefore (k : Fin N) (hk : k ∈ base) : k ≤ i := by
-    obtain ⟨q, hq, rfl⟩ := Finset.mem_image.mp hk
-    change q.val ≤ i.val
-    have := q.isLt
-    omega
+    obtain ⟨q, _, rfl⟩ := Finset.mem_image.mp hk
+    exact Nat.le_of_lt_succ q.isLt
   have hOtherBaseBefore (k : Fin M) (hk : k ∈ otherBase) : k ≤ newI := by
-    obtain ⟨q, hq, rfl⟩ := Finset.mem_image.mp hk
-    change q.val ≤ i.val
-    have := q.isLt
-    omega
-  have hThreeLength := hThree.length_le
+    obtain ⟨q, _, rfl⟩ := Finset.mem_image.mp hk
+    exact Nat.le_of_lt_succ q.isLt
   have hdPositive : 0 < d.toWord.length := List.length_pos_iff.mpr (fun heq =>
     (root_properties_of_pow_mem_relators n (r + 1) (by omega) (by omega) d hd).1.ne_one
       (FreeGroup.toWord_eq_nil_iff.mp heq))
   have hCorridorPositive : 0 < corridor.length := by
+    have hThreeLength := hThree.length_le
     simp only [List.length_append, PowerRemainder.length_flatten_replicate] at hThreeLength
     omega
   have hInside : (signedOcc T i).1.length + (signedOcc T i).2.1.length < newPrefix.length := by
-    rw [hNewPrefix]
-    simp only [List.length_append]
+    simp only [hNewPrefix, List.length_append]
     omega
   have hLeftEq : (signedOcc T i).1 = (signedOcc base i).1 := by
     let value := fun U : Finset (Fin N) => (signedOcc U i).1
@@ -587,6 +590,8 @@ theorem rank_all_prefix_choices_eq_before_input_giant_at_retained_three_guards
       otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots otherCost otherInteracts
       otherAllowedLeft otherAllowedRight otherMinimum otherCorners choice otherChoice hRun hOtherRun
       hKN hKM hCube hNext hMarginal hClosedOther
+
+end
 
 include hRun hOtherRun in
 theorem rank_all_prefix_choices_eq_before_input_giant_from_actual_nearest_pair
@@ -1232,8 +1237,9 @@ variable {m n r Ns : ℕ} {C : FreeGroup (Fin m)}
       signedOcc signedRoots signedLeft signedRight sideCores sideCoreRoots
       cost interacts allowedLeft allowedRight minimum corners choice)
 
-include hRun in
-theorem rank_capped_post_owner_corridor_marker_count_le_four_of_changed_prefix
+section
+
+variable
     (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (hr : 1 ≤ r)
     {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -1266,7 +1272,435 @@ theorem rank_capped_post_owner_corridor_marker_count_le_four_of_changed_prefix
     (hBlock : block = (List.replicate 15 c.toWord).flatten ++ H)
     (M : ℕ)
     (hPower : (words T).toWord = phasePrefix ++ (List.replicate M block).flatten ++ phaseTail)
-    (hWindowEnd : phasePrefix.length + M * block.length ≤ testedEnd) :
+    (hWindowEnd : phasePrefix.length + M * block.length ≤ testedEnd)
+
+namespace rank_capped_post_owner_corridor_marker_count_le_four_of_changed_prefix
+
+include hRun hm hn hbound hr hprev Hinput oldPrefix newPrefix inputTail lostPrefix hInput T i
+    hActualBound hChanged a c ha hcan hnot hc block H phasePrefix phaseTail hRotate
+    hBlock M in
+private theorem corridor_count_of_input_alignment :
+    let marker : List (Fin m × Bool) := (List.replicate 15 c.toWord).flatten
+    let steps : ℕ := 4
+    ∀ (q : ℕ),
+    ∀ (_ : ℕ),
+    let phaseBefore : List (Fin m × Bool) := phasePrefix ++ (List.replicate q block).flatten
+    let span : List (Fin m × Bool) := (List.replicate steps block).flatten ++ marker
+    let phaseAfter : List (Fin m × Bool) := H ++ (List.replicate (M - q - steps - 1)
+      block).flatten ++ phaseTail
+    ∀ (_ : (words T).toWord = phaseBefore ++ span ++ phaseAfter),
+    ∀ (_ : phaseBefore.length + span.length ≤ newPrefix.length),
+    let ownHead : List (Fin m × Bool) := (signedOcc T i).1 ++ (signedOcc T i).2.1
+    ∀ (before : List (Fin m × Bool)),
+    ∀ (after : List (Fin m × Bool)),
+    ∀ (_ : ∀ q ≤ r + 1 - 1, RankCoreHypotheses m n q triangles),
+    ∀ (rest : List (Fin m × Bool)),
+    let oldOwn : List (Fin m × Bool) := (familyOcc ∅ i).1 ++ (familyOcc ∅ i).2.1
+    let lead : List (Fin m × Bool) := lostPrefix ++ rest ++ H
+    let corridor : List (Fin m × Bool) := before ++ marker ++ H ++ marker ++ H ++ marker
+    let tail : List (Fin m × Bool) := H ++ block ++ marker ++ after
+    let oldCut : List (Fin m × Bool) := oldOwn ++ lead ++ marker ++ H ++ marker
+    let newCut : List (Fin m × Bool) := ownHead ++ corridor
+    ∀ (_ : oldPrefix = oldCut ++ tail),
+    let base : Finset (Fin Ns) := {k ∈ T | k ≤ i}
+    ∀ (Minput : ℕ),
+    ∀ (ls : Fin Minput → ℕ),
+    ∀ (cs : Fin Minput → List (Fin m × Bool)),
+    ∀ (crs : Fin Minput → FreeGroup (Fin m)),
+    ∀ (ws : Finset (Fin Minput) → FreeGroup (Fin m)),
+    ∀ (fs : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool) × List (Fin m × Bool) ×
+      List (Fin m × Bool)),
+    ∀ (frs : Finset (Fin Minput) → Fin Minput → FreeGroup (Fin m)),
+    ∀ (fls : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool)),
+    ∀ (frrs : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool)),
+    ∀ (ss : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool) × List (Fin m × Bool) ×
+      List (Fin m × Bool)),
+    ∀ (srs : Finset (Fin Minput) → Fin Minput → FreeGroup (Fin m)),
+    ∀ (os : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool) × List (Fin m × Bool) ×
+      List (Fin m × Bool)),
+    ∀ (ors : Finset (Fin Minput) → Fin Minput → FreeGroup (Fin m)),
+    ∀ (ols : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool)),
+    ∀ (orrs : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool)),
+    ∀ (scs : Fin Minput → Bool → List (Fin m × Bool)),
+    ∀ (scrs : Fin Minput → Bool → FreeGroup (Fin m)),
+    ∀ (costs : Fin Minput → Bool → Bool → Bool → ℚ),
+    ∀ (edges : Fin Minput → Fin Minput → Prop),
+    ∀ (als : Fin Minput → Bool → Prop),
+    ∀ (ars : Fin Minput → Bool → Prop),
+    ∀ (mins : Fin Minput → Bool → Bool × Bool),
+    ∀ (cns : Fin Minput → Bool → Finset (Fin Minput)),
+    ∀ (bits : ℕ → Bool),
+    ∀ (_ : RankWinnerRunHypotheses m n (r + 1) Minput Hinput ls cs crs ws fs frs fls frrs ss
+      srs os ors ols orrs scs scrs costs
+      edges als ars mins cns bits),
+    ∀ (_ : ∀ (j : Fin Minput), bits (↑j : ℕ) = false),
+    ∀ (_ : ∀ (k : Fin Minput), (↑k : ℕ) = (↑i : ℕ) + 1 → oldPrefix.length ≤ (os ∅ k).1.length
+      + (os ∅ k).2.1.length),
+    ∀ (_ : Hinput.toWord = oldCut ++ (tail ++ inputTail)),
+    ∀ (hKN : (↑i : ℕ) + 1 ≤ Ns),
+    ∀ (hKM : (↑i : ℕ) + 1 ≤ Minput),
+    ∀ (_ : ∀ (U : Finset (Fin ((↑i : ℕ) + 1))) (k : Fin ((↑i : ℕ) + 1)),
+      (signedOcc (Finset.image (Fin.castLE hKN) U) (Fin.castLE hKN k)).1 =
+          (os (Finset.image (Fin.castLE hKM) U) (Fin.castLE hKM k)).1 ∧
+        (signedOcc (Finset.image (Fin.castLE hKN) U) (Fin.castLE hKN k)).2.1 =
+            (os (Finset.image (Fin.castLE hKM) U) (Fin.castLE hKM k)).2.1 ∧
+          signedRoots (Finset.image (Fin.castLE hKN) U) (Fin.castLE hKN k) =
+            ors (Finset.image (Fin.castLE hKM) U) (Fin.castLE hKM k)),
+    let last : Fin ((↑i : ℕ) + 1) := Fin.last (↑i : ℕ)
+    ∀ (_ : Fin.castLE hKN last = i),
+    let otherI : Fin Minput := Fin.castLE hKM last
+    let S : Finset (Fin ((↑i : ℕ) + 1)) := {k | Fin.castLE hKN k ∈ base}
+    let otherBase : Finset (Fin Minput) := Finset.image (Fin.castLE hKM) S
+    ∀ (_ : (ws otherBase).toWord = newCut ++ (tail ++ inputTail)),
+    ∀ (_ : ∀ k ∈ otherBase, k ≤ otherI),
+    ∀ (finalTail : List (Fin m × Bool)),
+    ∀ (_ : newCut ++ finalTail = (words T).toWord),
+    ∀ (_ : newCut = (os otherBase otherI).1 ++ (os otherBase otherI).2.1 ++ corridor),
+    ∀ (_ : oldCut = (os ∅ otherI).1 ++ (os ∅ otherI).2.1 ++ lead ++ marker ++ (H ++ marker)),
+    ∀ (_ : (os {otherI} otherI).2.1.length ≤ (n - 46) * (ors {otherI} otherI).toWord.length),
+    ∀ (_ : marker ++ H ++ marker ++ H ++ marker <:+: corridor),
+    ∀ (_ : ∀ (k : Fin Ns), i ⋖ k → newCut.length < (signedOcc T k).1.length),
+    False := by
+  classical
+  intro marker steps q l phaseBefore span phaseAfter hSpanWord hSpanEnd ownHead before after
+    hCore rest oldOwn lead corridor tail oldCut newCut hOldPrefix base Minput ls cs crs ws fs
+    frs fls frrs ss srs os ors ols orrs scs scrs costs edges als ars mins cns bits hComparison
+    hFalse hInputNextEnd hInputWord hKN hKM hCube last hIndex otherI S otherBase hLeftOther
+    hOtherBaseBefore finalTail hFinalTail hOtherCut hOriginalGuard hUpperOther hGuards hCStart
+  have hOtherStart (k : Fin Minput) (hk : k.val = i.val + 1) : oldCut.length <
+      (os ∅ k).1.length := by
+    by_contra hNot
+    have hWord := ((isMaximalRankOccurrence_iff n (r + 1) _ _ _ _).mp (hComparison.signed.side ∅
+        k).maximal).2.1
+    rw [hComparison.family.source] at hWord
+    have hSpanWord : Hinput.toWord = (oldCut ++ H) ++ (block ++ marker) ++ (after ++
+        inputTail) := by
+      simpa only [hOldPrefix, tail, List.append_assoc] using hInput
+    have hSpanEnd : (oldCut ++ H).length + (block ++ marker).length ≤
+        (os ∅ k).1.length + (os ∅ k).2.1.length := by
+      have h := hInputNextEnd k hk
+      have hLen := congrArg List.length hOldPrefix
+      simp only [tail, List.length_append] at hLen ⊢
+      omega
+    have hSpan : block ++ marker <:+: (os ∅ k).2.1 :=
+      isInfix_of_literal_interval_containment Hinput.toWord (oldCut ++ H)
+        (block ++ marker) (after ++ inputTail) (os ∅ k).1 (os ∅ k).2.1 (os ∅ k).2.2
+        hSpanWord hWord (by simp only [List.length_append]; omega) hSpanEnd
+    obtain ⟨J, hFraction⟩ := (hComparison.signed.side ∅ k).fractional
+    exact not_periodic_marker_span_in_relator_fraction m n hm hn hbound (r + 1) (by omega) hCore
+      a (ors ∅ k) c ha hcan hnot (hComparison.signed.side ∅ k).relator hc block H hRotate hBlock J
+        (hSpan.trans hFraction.isInfix)
+  have hClosed : ∀ k v : Fin Ns, k ⋖ v → k.val < i.val + 1 → i.val + 1 ≤ v.val → ¬interacts k
+      v := by
+    intro k v hkv hk hv
+    have hStep := Nat.covBy_iff_add_one_eq.mp (Fin.covBy_iff.mp hkv)
+    have hkEq : k = i := Fin.ext (by change k.val + 1 = v.val at hStep; omega)
+    have hiv : i ⋖ v := hkEq ▸ hkv
+    have hVWord := ((isMaximalRankOccurrence_iff n (r + 1) _ _ _ _).mp (hRun.signed.side T
+        v).maximal).2.1
+    obtain ⟨later, hLaterWord⟩ := List.prefix_of_prefix_length_le
+      (show newCut <+: (words T).toWord from ⟨finalTail, hFinalTail⟩)
+      (show (signedOcc T v).1 <+: (words T).toWord from
+        ⟨(signedOcc T v).2.1 ++ (signedOcc T v).2.2, by simpa only [List.append_assoc] using
+            hVWord.symm⟩)
+      (hCStart v hiv).le
+    let gap := corridor ++ later
+    have hGap : (signedOcc T v).1 = (signedOcc T i).1 ++ (signedOcc T i).2.1 ++ gap := by
+      simpa only [gap, newCut, ownHead, List.append_assoc] using hLaterWord.symm
+    have hNo := rank_no_essential_interaction_of_three_guards_at_bounded_base
+      hRun.family hRun.signed hm hn hbound (by omega) hCore rankCertificationSequence
+      interacts allowedLeft allowedRight hRun.policy T hActualBound i v hiv gap hGap c c c hc hc
+          hc H H
+      (hGuards.trans ⟨[], later, by simp only [gap, List.nil_append]⟩)
+    simpa only [hkEq] using hNo
+  have hClosedOther : ∀ k v : Fin Minput, k ⋖ v → k.val < i.val + 1 → i.val + 1 ≤ v.val → ¬edges k
+      v := by
+    intro k v hkv hk hv
+    have hStep := Nat.covBy_iff_add_one_eq.mp (Fin.covBy_iff.mp hkv)
+    have hkEq : k = otherI := Fin.ext (by
+      change k.val + 1 = v.val at hStep
+      change k.val = i.val
+      omega)
+    have hIv : otherI ⋖ v := hkEq ▸ hkv
+    have hvValue : v.val = i.val + 1 := by change k.val + 1 = v.val at hStep; omega
+    have hNo := no_interaction_after_retained_common_prefix
+      (hFamily := hComparison.family) (hSigned := hComparison.signed)
+      (hm := hm) (hn := hn) (hbound := hbound) (hs := by omega) (hprev := hCore)
+      (sequence := rankCertificationSequence) (interacts := edges)
+      (allowedLeft := als) (allowedRight := ars) (hPolicy := hComparison.policy)
+      otherBase otherI v hIv hOtherBaseBefore oldCut newCut (tail ++ inputTail) lead (H ++ marker)
+          corridor
+      hInputWord hLeftOther c hc hOriginalGuard (hOtherStart v hvValue).le hOtherCut
+      c c c hc hc hc H H hGuards hUpperOther
+    simpa only [hkEq] using hNo
+  have hAgreement := rank_winner_choices_eq_of_matching_closed_prefix m n hm hn hbound (r + 1)
+    (by omega) triangles hprev C Hinput Ns Minput lengths cores coreRoots words familyOcc
+        familyRoots
+    familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft signedRight
+    sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum corners
+    ls cs crs ws fs frs fls frrs ss srs os ors ols orrs scs scrs costs edges als ars mins cns
+        choice bits
+    hRun hComparison hKN hKM hCube hClosed hClosedOther
+  have hBad : true = false := hChanged.symm.trans ((hAgreement last).trans (hFalse otherI))
+  cases hBad
+
+private abbrev SourceDecisionCorridorConstraints : Prop :=
+    let marker : List (Fin m × Bool) := (List.replicate 15 c.toWord).flatten
+    let steps : ℕ := 4
+    ∀ (q : ℕ),
+    ∀ (_ : ℕ),
+    let phaseBefore : List (Fin m × Bool) := phasePrefix ++ (List.replicate q block).flatten
+    let span : List (Fin m × Bool) := (List.replicate steps block).flatten ++ marker
+    let phaseAfter : List (Fin m × Bool) := H ++ (List.replicate (M - q - steps - 1)
+      block).flatten ++ phaseTail
+    ∀ (_ : (words T).toWord = phaseBefore ++ span ++ phaseAfter),
+    ∀ (_ : phaseBefore.length + span.length ≤ newPrefix.length),
+    let ownHead : List (Fin m × Bool) := (signedOcc T i).1 ++ (signedOcc T i).2.1
+    ∀ (actualTail : List (Fin m × Bool)),
+    ∀ (_ : newPrefix ++ actualTail = (words T).toWord),
+    ∀ (before : List (Fin m × Bool)),
+    ∀ (after : List (Fin m × Bool)),
+    ∀ (_ : ∀ q ≤ r + 1 - 1, RankCoreHypotheses m n q triangles),
+    ∀ (_ : 0 < marker.length),
+    ∀ (rest : List (Fin m × Bool)),
+    let oldOwn : List (Fin m × Bool) := (familyOcc ∅ i).1 ++ (familyOcc ∅ i).2.1
+    let lead : List (Fin m × Bool) := lostPrefix ++ rest ++ H
+    let corridor : List (Fin m × Bool) := before ++ marker ++ H ++ marker ++ H ++ marker
+    let tail : List (Fin m × Bool) := H ++ block ++ marker ++ after
+    let oldCut : List (Fin m × Bool) := oldOwn ++ lead ++ marker ++ H ++ marker
+    let newCut : List (Fin m × Bool) := ownHead ++ corridor
+    ∀ (_ : oldPrefix = oldCut ++ tail),
+    ∀ (_ : newPrefix = newCut ++ tail),
+    ∀ (_ : newCut <+: (words T).toWord),
+    let base : Finset (Fin Ns) := {k ∈ T | k ≤ i}
+    ∀ (_ : ∀ k ∈ base, k ≤ i),
+    ∀ (_ : ∀ (k : Fin Ns),
+      i ⋖ k →
+        newCut.length + H.length + block.length + marker.length ≤ (signedOcc T k).1.length +
+      (signedOcc T k).2.1.length),
+    ∀ (Minput : ℕ),
+    ∀ (ls : Fin Minput → ℕ),
+    ∀ (cs : Fin Minput → List (Fin m × Bool)),
+    ∀ (crs : Fin Minput → FreeGroup (Fin m)),
+    ∀ (ws : Finset (Fin Minput) → FreeGroup (Fin m)),
+    ∀ (fs : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool) × List (Fin m × Bool) ×
+      List (Fin m × Bool)),
+    ∀ (frs : Finset (Fin Minput) → Fin Minput → FreeGroup (Fin m)),
+    ∀ (fls : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool)),
+    ∀ (frrs : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool)),
+    ∀ (ss : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool) × List (Fin m × Bool) ×
+      List (Fin m × Bool)),
+    ∀ (srs : Finset (Fin Minput) → Fin Minput → FreeGroup (Fin m)),
+    ∀ (os : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool) × List (Fin m × Bool) ×
+      List (Fin m × Bool)),
+    ∀ (ors : Finset (Fin Minput) → Fin Minput → FreeGroup (Fin m)),
+    ∀ (ols : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool)),
+    ∀ (orrs : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool)),
+    ∀ (scs : Fin Minput → Bool → List (Fin m × Bool)),
+    ∀ (scrs : Fin Minput → Bool → FreeGroup (Fin m)),
+    ∀ (costs : Fin Minput → Bool → Bool → Bool → ℚ),
+    ∀ (edges : Fin Minput → Fin Minput → Prop),
+    ∀ (als : Fin Minput → Bool → Prop),
+    ∀ (ars : Fin Minput → Bool → Prop),
+    ∀ (mins : Fin Minput → Bool → Bool × Bool),
+    ∀ (cns : Fin Minput → Bool → Finset (Fin Minput)),
+    ∀ (bits : ℕ → Bool),
+    ∀ (_ : RankWinnerRunHypotheses m n (r + 1) Minput Hinput ls cs crs ws fs frs fls frrs ss
+      srs os ors ols orrs scs scrs costs
+      edges als ars mins cns bits),
+    ∀ (_ : ∀ q ≤ r + 1 - 1, RankConstructionHypotheses m n q triangles),
+    False
+
+include hRun hm hn hbound hr hprev Hinput hCanonical oldPrefix newPrefix sourceTail inputTail
+    lostPrefix hSource hInput T i hLastWhole hLeftOnly hActualBound hChanged a c ha
+    hcan hnot hc block H phasePrefix phaseTail hRotate hBlock M in
+private theorem corridor_count_of_source_decisions :
+    SourceDecisionCorridorConstraints (n := n) (r := r) (words := words)
+      (familyOcc := familyOcc) (signedOcc := signedOcc) (triangles := triangles)
+      Hinput oldPrefix newPrefix lostPrefix T i c block H
+      phasePrefix phaseTail M := by
+  unfold SourceDecisionCorridorConstraints
+  classical
+  intro marker steps q l phaseBefore span phaseAfter hSpanWord hSpanEnd ownHead actualTail
+    hActualTail before after hCore hMarkerPos rest oldOwn lead corridor tail oldCut newCut
+    hOldPrefix hNewPrefix hNewCutRetained base hBaseBefore hCNextEnd Minput ls cs crs ws fs
+    frs fls frrs ss srs os ors ols orrs scs scrs costs edges als ars mins cns bits hComparison
+    hPrevious
+  have hFalse := rank_winner_run_choices_false_of_canonical_source m n hm hn hbound
+    (r + 1) (by omega) triangles hPrevious Hinput hCanonical Minput ls cs crs ws fs frs fls frrs
+        ss srs
+    os ors ols orrs scs scrs costs edges als ars mins cns bits hComparison
+  have hInputNextEnd (k : Fin Minput) (hk : k.val = i.val + 1) :
+      oldPrefix.length ≤ (os ∅ k).1.length + (os ∅ k).2.1.length := by
+    by_contra hNot
+    have hEmpty := ((hComparison.signed.side ∅ k).unprocessed (Finset.notMem_empty k)).1
+    have hInside : (fs ∅ k).1.length + (fs ∅ k).2.1.length < oldPrefix.length := by
+      simpa only [hEmpty] using lt_of_not_ge hNot
+    obtain ⟨v, _rest, hValue, _hCommon, _hRight, hMatch, _hRoot, _hPeriod⟩ :=
+      rank_original_label_value_in_common_prefix hComparison.family hRun.family hm hn hbound hCore
+        oldPrefix inputTail sourceTail hInput hSource k hInside
+    have hWholeV : (familyOcc ∅ v).1.length + (familyOcc ∅ v).2.1.length ≤ oldPrefix.length := by
+      simpa only [hMatch] using hInside.le
+    have hBeforeV := hLastWhole v hWholeV
+    change v.val ≤ i.val at hBeforeV
+    omega
+  have hSourceWord : C.toWord = oldCut ++ (tail ++ sourceTail) := by
+    simpa only [hOldPrefix, List.append_assoc] using hSource
+  have hInputWord : Hinput.toWord = oldCut ++ (tail ++ inputTail) := by
+    simpa only [hOldPrefix, List.append_assoc] using hInput
+  have hLeftWord : (words base).toWord = newCut ++ (tail ++ sourceTail) := by
+    simpa only [base, hNewPrefix, List.append_assoc] using hLeftOnly
+  have hSourceI := ((isMaximalRankOccurrence_iff n (r + 1) _ _ _ _).mp
+    (hRun.signed.side ∅ i).maximal).2.1
+  have hEmptyI := ((hRun.signed.side ∅ i).unprocessed (Finset.notMem_empty i)).1
+  rw [hRun.family.source, hEmptyI] at hSourceI
+  have hSourceTail : (familyOcc ∅ i).2.2 =
+      lead ++ marker ++ H ++ marker ++ (tail ++ sourceTail) := by
+    apply List.append_cancel_left (as := oldOwn)
+    simpa only [oldOwn, oldCut, List.append_assoc] using hSourceI.symm.trans hSourceWord
+  let cubeP := oldOwn ++ lead ++ marker ++ H
+  have hCubeSource : C.toWord = cubeP ++ marker ++ (tail ++ sourceTail) := by
+    simpa only [cubeP, oldCut, List.append_assoc] using hSourceWord
+  have hCubeOther : Hinput.toWord = cubeP ++ marker ++ (tail ++ inputTail) := by
+    simpa only [cubeP, oldCut, List.append_assoc] using hInputWord
+  obtain ⟨hKN, hKM, hFullCube⟩ :=
+      rank_signed_initial_prefix_cubes_of_two_guards_after_original_label
+    hRun.family hComparison.family hRun.signed hComparison.signed hm hn hbound (by omega) hCore
+      i c c hc hc cubeP (tail ++ sourceTail) (tail ++ inputTail) lead H
+      hCubeSource hCubeOther hSourceTail
+  have hCube (U : Finset (Fin (i.val + 1))) (k : Fin (i.val + 1)) :=
+    (hFullCube U).choose_spec.2.2.2 k
+  let last : Fin (i.val + 1) := Fin.last i.val
+  have hIndex : Fin.castLE hKN last = i := Fin.ext rfl
+  let otherI := Fin.castLE hKM last
+  let S := Finset.univ.filter (fun k : Fin (i.val + 1) => Fin.castLE hKN k ∈ base)
+  have hImage : S.image (Fin.castLE hKN) = base := by
+    ext k
+    constructor
+    · intro hk
+      obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp hk
+      exact (Finset.mem_filter.mp hv).2
+    · intro hk
+      let v : Fin (i.val + 1) := ⟨k.val, by
+        have := hBaseBefore k hk
+        change k.val ≤ i.val at this
+        omega⟩
+      have hCast : Fin.castLE hKN v = k := Fin.ext rfl
+      exact Finset.mem_image.mpr ⟨v, Finset.mem_filter.mpr ⟨Finset.mem_univ _, by
+        simpa only [hCast] using hk⟩, hCast⟩
+  let otherBase := S.image (Fin.castLE hKM)
+  obtain ⟨common, hCommonSource, hCommonOther, _hEnds, _hMatches⟩ := hFullCube S
+  rw [hImage] at hCommonSource
+  have hCommon : common = newCut := List.append_cancel_right (hCommonSource.symm.trans hLeftWord)
+  have hLeftOther : (ws otherBase).toWord = newCut ++ (tail ++ inputTail) := by
+    simpa only [otherBase, hCommon] using hCommonOther
+  have hOtherBaseBefore (k : Fin Minput) (hk : k ∈ otherBase) : k ≤ otherI := by
+    obtain ⟨v, _hv, rfl⟩ := Finset.mem_image.mp hk
+    change v.val ≤ i.val
+    omega
+  have hLeftEq : (signedOcc T i).1 = (signedOcc base i).1 := by
+    let value := fun U : Finset (Fin Ns) => (signedOcc U i).1
+    have hFace (U : Finset (Fin Ns)) (_hU : U ⊆ T) (k : Fin Ns)
+        (hk : k ∈ T \ U) (hNot : ¬k ≤ i) : value (insert k U) = value U :=
+      ((hRun.signed.face U k (Finset.mem_sdiff.mp hk).2 i
+        (ne_of_lt (lt_of_not_ge hNot))).before_context (lt_of_not_ge hNot)).1
+    have h := finite_subset_locality (fun k : Fin Ns => k ≤ i) T value hFace T (Finset.Subset.refl
+        _)
+    simpa only [base, value] using h
+  have hInside : (signedOcc T i).1.length + (signedOcc T i).2.1.length < newCut.length := by
+    simp only [newCut, ownHead, corridor, List.length_append]
+    omega
+  obtain ⟨finalTail, hFinalTail⟩ := hNewCutRetained
+  obtain ⟨transferredTail, _hRest, _hCut, _hOldTail, hTransferred⟩ :=
+    exists_maximalRankOccurrence_in_common_prefix m n hm hn hbound (r + 1) hCore
+      (words T) (words base) newCut finalTail (tail ++ sourceTail)
+      (signedOcc T i).1 (signedOcc T i).2.1 (signedOcc T i).2.2
+      hFinalTail.symm hLeftWord (hRun.signed.side T i).maximal hInside
+  have hSame := hTransferred.eq_of_same_start (words base)
+    (signedOcc T i).1 (signedOcc T i).2.1 (transferredTail ++ (tail ++ sourceTail))
+    (signedOcc base i).1 (signedOcc base i).2.1 (signedOcc base i).2.2
+    (hRun.signed.side base i).maximal (congrArg List.length hLeftEq)
+  have hCubeBase := hCube S last
+  rw [hImage, hIndex] at hCubeBase
+  have hOtherCut : newCut = (os otherBase otherI).1 ++ (os otherBase otherI).2.1 ++ corridor := by
+    simpa only [hLeftEq, hSame.2.1, hCubeBase.1, hCubeBase.2.1] using (show
+      newCut = (signedOcc T i).1 ++ (signedOcc T i).2.1 ++ corridor by rfl)
+  have hCubeEmpty := hCube ∅ last
+  simp only [Finset.image_empty, hIndex] at hCubeEmpty
+  have hOriginalGuard : oldCut = (os ∅ otherI).1 ++ (os ∅ otherI).2.1 ++ lead ++ marker ++
+      (H ++ marker) := by
+    have h : oldCut = (signedOcc ∅ i).1 ++ (signedOcc ∅ i).2.1 ++ lead ++ marker ++
+        (H ++ marker) := by
+      simp only [oldCut, oldOwn, hEmptyI, List.append_assoc]
+    simpa only [hCubeEmpty.1, hCubeEmpty.2.1] using h
+  have hCubeSingle := hCube {last} last
+  simp only [Finset.image_singleton, hIndex] at hCubeSingle
+  have hZero : ((signedOcc ∅ i).2.1.length : ℚ) / (lengths i : ℚ) = cost i false false false := by
+    simpa using rank_certification_measure_of_choice hRun.tables (fun _ => false) i
+  have hOriginalLong : 78 * lengths i ≤ (signedOcc ∅ i).2.1.length := by
+    simpa only [hEmptyI] using (hRun.family.original_bounds i).1
+  have hZeroLower : 78 ≤ cost i false false false := by
+    rw [← hZero]
+    apply (le_div_iff₀ (Nat.cast_pos.mpr (hRun.tables.period_pos i))).mpr
+    exact_mod_cast hOriginalLong
+  have hTrueRow := hRun.tables.represents i true ∅ false false (Finset.empty_subset _)
+    (by intro k hk; simp) (by intro k hk; simp)
+  change ((signedOcc {i} i).2.1.length : ℚ) / (lengths i : ℚ) =
+    cost i false true false at hTrueRow
+  have hBudget := (hRun.tables.complement_budget i false false).2
+  have hTrueUpper : cost i false true false < (n : ℚ) - 48 := by linarith only [hBudget,
+      hZeroLower]
+  rw [← hTrueRow] at hTrueUpper
+  have hNat : ((n - 48 : ℕ) : ℚ) = (n : ℚ) - 48 := by
+    rw [Nat.cast_sub (by omega : 48 ≤ n)]
+    norm_num
+  rw [← hNat] at hTrueUpper
+  have hMul := (div_lt_iff₀ (Nat.cast_pos.mpr (hRun.tables.period_pos i))).mp hTrueUpper
+  have hTrueLength : (signedOcc {i} i).2.1.length < (n - 48) * lengths i := by exact_mod_cast hMul
+  have hUpperSingle : (signedOcc {i} i).2.1.length ≤ (n - 46) * (signedRoots
+      {i} i).toWord.length := by
+    rw [(hRun.signed.side {i} i).period_length]
+    exact hTrueLength.le.trans (Nat.mul_le_mul_right _ (by omega))
+  have hUpperOther : (os {otherI} otherI).2.1.length ≤ (n - 46) * (ors
+      {otherI} otherI).toWord.length := by
+    simpa only [hCubeSingle.2.1, hCubeSingle.2.2] using hUpperSingle
+  have hGuards : marker ++ H ++ marker ++ H ++ marker <:+: corridor :=
+    ⟨before, [], by simp only [corridor, List.append_nil, List.append_assoc]⟩
+  have hCStart (k : Fin Ns) (hik : i ⋖ k) : newCut.length < (signedOcc T k).1.length := by
+    by_contra hNot
+    have hWord := ((isMaximalRankOccurrence_iff n (r + 1) _ _ _ _).mp (hRun.signed.side T
+        k).maximal).2.1
+    have hSpanWord : (words T).toWord = (newCut ++ H) ++ (block ++ marker) ++ (after ++
+        actualTail) := by
+      simpa only [hNewPrefix, tail, List.append_assoc] using hActualTail.symm
+    have hSpan : block ++ marker <:+: (signedOcc T k).2.1 :=
+      isInfix_of_literal_interval_containment (words T).toWord (newCut ++ H)
+        (block ++ marker) (after ++ actualTail) (signedOcc T k).1 (signedOcc T k).2.1
+        (signedOcc T k).2.2 hSpanWord hWord (by simp only [List.length_append]; omega)
+        (by have h := hCNextEnd k hik; simpa only [List.length_append, Nat.add_assoc] using h)
+    obtain ⟨J, hFraction⟩ := (hRun.signed.side T k).fractional
+    exact not_periodic_marker_span_in_relator_fraction m n hm hn hbound (r + 1) (by omega) hCore
+      a (signedRoots T k) c ha hcan hnot (hRun.signed.side T k).relator hc block H hRotate hBlock
+          J
+        (hSpan.trans hFraction.isInfix)
+  exact corridor_count_of_input_alignment
+    hRun hm hn hbound hr hprev Hinput oldPrefix newPrefix inputTail lostPrefix hInput T i
+    hActualBound hChanged a c ha hcan hnot hc block H phasePrefix phaseTail
+    hRotate hBlock M q l hSpanWord hSpanEnd before after hCore rest
+    hOldPrefix Minput ls cs crs ws fs frs fls frrs ss srs os ors ols orrs scs scrs costs edges
+    als ars mins cns bits hComparison hFalse hInputNextEnd hInputWord hKN hKM hCube hIndex
+    hLeftOther hOtherBaseBefore finalTail hFinalTail hOtherCut hOriginalGuard hUpperOther
+    hGuards hCStart
+
+end rank_capped_post_owner_corridor_marker_count_le_four_of_changed_prefix
+
+open rank_capped_post_owner_corridor_marker_count_le_four_of_changed_prefix
+
+include hRun hm hn hbound hr hprev Hinput hCanonical oldPrefix newPrefix sourceTail inputTail
+    lostPrefix cap leftTail hSource hInput T i j hNoInterior hSourceRight hLastWhole
+    hOriginalCut hActualCut hLeftOnly hRetained hActualBound hChanged testedEnd hHeldEnd a c ha
+    hcan hnot hc hAvoid block H phasePrefix phaseTail hRotate hBlock M hPower hWindowEnd in
+theorem rank_capped_post_owner_corridor_marker_count_le_four_of_changed_prefix :
     ((Finset.range M).filter (fun k =>
       (signedOcc T i).1.length + (signedOcc T i).2.1.length ≤ phasePrefix.length + k *
           block.length ∧
@@ -1428,410 +1862,16 @@ theorem rank_capped_post_owner_corridor_marker_count_le_four_of_changed_prefix
     (isRankWinnerOutput_iff n (r + 1) Hinput Hinput).mp hSelf
   have hPrevious : ∀ q, q ≤ (r + 1) - 1 → RankConstructionHypotheses m n q triangles :=
     fun q hq => hprev q (by omega)
-  exact corridor_count_of_source_decisions q l hSpanWord hSpanEnd actualTail hActualTail
+  exact corridor_count_of_source_decisions
+    hRun hm hn hbound hr hprev Hinput hCanonical oldPrefix newPrefix sourceTail inputTail
+    lostPrefix hSource hInput T i hLastWhole hLeftOnly hActualBound hChanged a c
+    ha hcan hnot hc block H phasePrefix phaseTail hRotate hBlock M q l hSpanWord hSpanEnd
+    actualTail hActualTail
     before after hCore hMarkerPos rest hOldPrefix hNewPrefix hNewCutRetained hBaseBefore
     hCNextEnd Minput ls cs crs ws fs frs fls frrs ss srs os ors ols orrs scs scrs costs edges
     als ars mins cns bits hComparison hPrevious
-where
-  corridor_count_of_input_alignment :
-      let marker : List (Fin m × Bool) := (List.replicate 15 c.toWord).flatten
-      let steps : ℕ := 4
-      ∀ (q : ℕ),
-      ∀ (_ : ℕ),
-      let phaseBefore : List (Fin m × Bool) := phasePrefix ++ (List.replicate q block).flatten
-      let span : List (Fin m × Bool) := (List.replicate steps block).flatten ++ marker
-      let phaseAfter : List (Fin m × Bool) := H ++ (List.replicate (M - q - steps - 1)
-        block).flatten ++ phaseTail
-      ∀ (_ : (words T).toWord = phaseBefore ++ span ++ phaseAfter),
-      ∀ (_ : phaseBefore.length + span.length ≤ newPrefix.length),
-      let ownHead : List (Fin m × Bool) := (signedOcc T i).1 ++ (signedOcc T i).2.1
-      ∀ (before : List (Fin m × Bool)),
-      ∀ (after : List (Fin m × Bool)),
-      ∀ (_ : ∀ q ≤ r + 1 - 1, RankCoreHypotheses m n q triangles),
-      ∀ (rest : List (Fin m × Bool)),
-      let oldOwn : List (Fin m × Bool) := (familyOcc ∅ i).1 ++ (familyOcc ∅ i).2.1
-      let lead : List (Fin m × Bool) := lostPrefix ++ rest ++ H
-      let corridor : List (Fin m × Bool) := before ++ marker ++ H ++ marker ++ H ++ marker
-      let tail : List (Fin m × Bool) := H ++ block ++ marker ++ after
-      let oldCut : List (Fin m × Bool) := oldOwn ++ lead ++ marker ++ H ++ marker
-      let newCut : List (Fin m × Bool) := ownHead ++ corridor
-      ∀ (_ : oldPrefix = oldCut ++ tail),
-      let base : Finset (Fin Ns) := {k ∈ T | k ≤ i}
-      ∀ (Minput : ℕ),
-      ∀ (ls : Fin Minput → ℕ),
-      ∀ (cs : Fin Minput → List (Fin m × Bool)),
-      ∀ (crs : Fin Minput → FreeGroup (Fin m)),
-      ∀ (ws : Finset (Fin Minput) → FreeGroup (Fin m)),
-      ∀ (fs : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool) × List (Fin m × Bool) ×
-        List (Fin m × Bool)),
-      ∀ (frs : Finset (Fin Minput) → Fin Minput → FreeGroup (Fin m)),
-      ∀ (fls : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool)),
-      ∀ (frrs : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool)),
-      ∀ (ss : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool) × List (Fin m × Bool) ×
-        List (Fin m × Bool)),
-      ∀ (srs : Finset (Fin Minput) → Fin Minput → FreeGroup (Fin m)),
-      ∀ (os : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool) × List (Fin m × Bool) ×
-        List (Fin m × Bool)),
-      ∀ (ors : Finset (Fin Minput) → Fin Minput → FreeGroup (Fin m)),
-      ∀ (ols : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool)),
-      ∀ (orrs : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool)),
-      ∀ (scs : Fin Minput → Bool → List (Fin m × Bool)),
-      ∀ (scrs : Fin Minput → Bool → FreeGroup (Fin m)),
-      ∀ (costs : Fin Minput → Bool → Bool → Bool → ℚ),
-      ∀ (edges : Fin Minput → Fin Minput → Prop),
-      ∀ (als : Fin Minput → Bool → Prop),
-      ∀ (ars : Fin Minput → Bool → Prop),
-      ∀ (mins : Fin Minput → Bool → Bool × Bool),
-      ∀ (cns : Fin Minput → Bool → Finset (Fin Minput)),
-      ∀ (bits : ℕ → Bool),
-      ∀ (_ : RankWinnerRunHypotheses m n (r + 1) Minput Hinput ls cs crs ws fs frs fls frrs ss
-        srs os ors ols orrs scs scrs costs
-        edges als ars mins cns bits),
-      ∀ (_ : ∀ (j : Fin Minput), bits (↑j : ℕ) = false),
-      ∀ (_ : ∀ (k : Fin Minput), (↑k : ℕ) = (↑i : ℕ) + 1 → oldPrefix.length ≤ (os ∅ k).1.length
-        + (os ∅ k).2.1.length),
-      ∀ (_ : Hinput.toWord = oldCut ++ (tail ++ inputTail)),
-      ∀ (hKN : (↑i : ℕ) + 1 ≤ Ns),
-      ∀ (hKM : (↑i : ℕ) + 1 ≤ Minput),
-      ∀ (_ : ∀ (U : Finset (Fin ((↑i : ℕ) + 1))) (k : Fin ((↑i : ℕ) + 1)),
-        (signedOcc (Finset.image (Fin.castLE hKN) U) (Fin.castLE hKN k)).1 =
-            (os (Finset.image (Fin.castLE hKM) U) (Fin.castLE hKM k)).1 ∧
-          (signedOcc (Finset.image (Fin.castLE hKN) U) (Fin.castLE hKN k)).2.1 =
-              (os (Finset.image (Fin.castLE hKM) U) (Fin.castLE hKM k)).2.1 ∧
-            signedRoots (Finset.image (Fin.castLE hKN) U) (Fin.castLE hKN k) =
-              ors (Finset.image (Fin.castLE hKM) U) (Fin.castLE hKM k)),
-      let last : Fin ((↑i : ℕ) + 1) := Fin.last (↑i : ℕ)
-      ∀ (_ : Fin.castLE hKN last = i),
-      let otherI : Fin Minput := Fin.castLE hKM last
-      let S : Finset (Fin ((↑i : ℕ) + 1)) := {k | Fin.castLE hKN k ∈ base}
-      let otherBase : Finset (Fin Minput) := Finset.image (Fin.castLE hKM) S
-      ∀ (_ : (ws otherBase).toWord = newCut ++ (tail ++ inputTail)),
-      ∀ (_ : ∀ k ∈ otherBase, k ≤ otherI),
-      ∀ (finalTail : List (Fin m × Bool)),
-      ∀ (_ : newCut ++ finalTail = (words T).toWord),
-      ∀ (_ : newCut = (os otherBase otherI).1 ++ (os otherBase otherI).2.1 ++ corridor),
-      ∀ (_ : oldCut = (os ∅ otherI).1 ++ (os ∅ otherI).2.1 ++ lead ++ marker ++ (H ++ marker)),
-      ∀ (_ : (os {otherI} otherI).2.1.length ≤ (n - 46) * (ors {otherI} otherI).toWord.length),
-      ∀ (_ : marker ++ H ++ marker ++ H ++ marker <:+: corridor),
-      ∀ (_ : ∀ (k : Fin Ns), i ⋖ k → newCut.length < (signedOcc T k).1.length),
-      False := by
-    classical
-    intro marker steps q l phaseBefore span phaseAfter hSpanWord hSpanEnd ownHead before after
-      hCore rest oldOwn lead corridor tail oldCut newCut hOldPrefix base Minput ls cs crs ws fs
-      frs fls frrs ss srs os ors ols orrs scs scrs costs edges als ars mins cns bits hComparison
-      hFalse hInputNextEnd hInputWord hKN hKM hCube last hIndex otherI S otherBase hLeftOther
-      hOtherBaseBefore finalTail hFinalTail hOtherCut hOriginalGuard hUpperOther hGuards hCStart
-    have hOtherStart (k : Fin Minput) (hk : k.val = i.val + 1) : oldCut.length <
-        (os ∅ k).1.length := by
-      by_contra hNot
-      have hWord := ((isMaximalRankOccurrence_iff n (r + 1) _ _ _ _).mp (hComparison.signed.side ∅
-          k).maximal).2.1
-      rw [hComparison.family.source] at hWord
-      have hSpanWord : Hinput.toWord = (oldCut ++ H) ++ (block ++ marker) ++ (after ++
-          inputTail) := by
-        simpa only [hOldPrefix, tail, List.append_assoc] using hInput
-      have hSpanEnd : (oldCut ++ H).length + (block ++ marker).length ≤
-          (os ∅ k).1.length + (os ∅ k).2.1.length := by
-        have h := hInputNextEnd k hk
-        have hLen := congrArg List.length hOldPrefix
-        simp only [tail, List.length_append] at hLen ⊢
-        omega
-      have hSpan : block ++ marker <:+: (os ∅ k).2.1 :=
-        isInfix_of_literal_interval_containment Hinput.toWord (oldCut ++ H)
-          (block ++ marker) (after ++ inputTail) (os ∅ k).1 (os ∅ k).2.1 (os ∅ k).2.2
-          hSpanWord hWord (by simp only [List.length_append]; omega) hSpanEnd
-      obtain ⟨J, hFraction⟩ := (hComparison.signed.side ∅ k).fractional
-      exact not_periodic_marker_span_in_relator_fraction m n hm hn hbound (r + 1) (by omega) hCore
-        a (ors ∅ k) c ha hcan hnot (hComparison.signed.side ∅ k).relator hc block H hRotate hBlock J
-          (hSpan.trans hFraction.isInfix)
-    have hClosed : ∀ k v : Fin Ns, k ⋖ v → k.val < i.val + 1 → i.val + 1 ≤ v.val → ¬interacts k
-        v := by
-      intro k v hkv hk hv
-      have hStep := Nat.covBy_iff_add_one_eq.mp (Fin.covBy_iff.mp hkv)
-      have hkEq : k = i := Fin.ext (by change k.val + 1 = v.val at hStep; omega)
-      have hiv : i ⋖ v := hkEq ▸ hkv
-      have hVWord := ((isMaximalRankOccurrence_iff n (r + 1) _ _ _ _).mp (hRun.signed.side T
-          v).maximal).2.1
-      obtain ⟨later, hLaterWord⟩ := List.prefix_of_prefix_length_le
-        (show newCut <+: (words T).toWord from ⟨finalTail, hFinalTail⟩)
-        (show (signedOcc T v).1 <+: (words T).toWord from
-          ⟨(signedOcc T v).2.1 ++ (signedOcc T v).2.2, by simpa only [List.append_assoc] using
-              hVWord.symm⟩)
-        (hCStart v hiv).le
-      let gap := corridor ++ later
-      have hGap : (signedOcc T v).1 = (signedOcc T i).1 ++ (signedOcc T i).2.1 ++ gap := by
-        simpa only [gap, newCut, ownHead, List.append_assoc] using hLaterWord.symm
-      have hNo := rank_no_essential_interaction_of_three_guards_at_bounded_base
-        hRun.family hRun.signed hm hn hbound (by omega) hCore rankCertificationSequence
-        interacts allowedLeft allowedRight hRun.policy T hActualBound i v hiv gap hGap c c c hc hc
-            hc H H
-        (hGuards.trans ⟨[], later, by simp only [gap, List.nil_append]⟩)
-      simpa only [hkEq] using hNo
-    have hClosedOther : ∀ k v : Fin Minput, k ⋖ v → k.val < i.val + 1 → i.val + 1 ≤ v.val → ¬edges k
-        v := by
-      intro k v hkv hk hv
-      have hStep := Nat.covBy_iff_add_one_eq.mp (Fin.covBy_iff.mp hkv)
-      have hkEq : k = otherI := Fin.ext (by
-        change k.val + 1 = v.val at hStep
-        change k.val = i.val
-        omega)
-      have hIv : otherI ⋖ v := hkEq ▸ hkv
-      have hvValue : v.val = i.val + 1 := by change k.val + 1 = v.val at hStep; omega
-      have hNo := no_interaction_after_retained_common_prefix
-        (hFamily := hComparison.family) (hSigned := hComparison.signed)
-        (hm := hm) (hn := hn) (hbound := hbound) (hs := by omega) (hprev := hCore)
-        (sequence := rankCertificationSequence) (interacts := edges)
-        (allowedLeft := als) (allowedRight := ars) (hPolicy := hComparison.policy)
-        otherBase otherI v hIv hOtherBaseBefore oldCut newCut (tail ++ inputTail) lead (H ++ marker)
-            corridor
-        hInputWord hLeftOther c hc hOriginalGuard (hOtherStart v hvValue).le hOtherCut
-        c c c hc hc hc H H hGuards hUpperOther
-      simpa only [hkEq] using hNo
-    have hAgreement := rank_winner_choices_eq_of_matching_closed_prefix m n hm hn hbound (r + 1)
-      (by omega) triangles hprev C Hinput Ns Minput lengths cores coreRoots words familyOcc
-          familyRoots
-      familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft signedRight
-      sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum corners
-      ls cs crs ws fs frs fls frrs ss srs os ors ols orrs scs scrs costs edges als ars mins cns
-          choice bits
-      hRun hComparison hKN hKM hCube hClosed hClosedOther
-    have hBad : true = false := hChanged.symm.trans ((hAgreement last).trans (hFalse otherI))
-    cases hBad
-  corridor_count_of_source_decisions :
-      let marker : List (Fin m × Bool) := (List.replicate 15 c.toWord).flatten
-      let steps : ℕ := 4
-      ∀ (q : ℕ),
-      ∀ (_ : ℕ),
-      let phaseBefore : List (Fin m × Bool) := phasePrefix ++ (List.replicate q block).flatten
-      let span : List (Fin m × Bool) := (List.replicate steps block).flatten ++ marker
-      let phaseAfter : List (Fin m × Bool) := H ++ (List.replicate (M - q - steps - 1)
-        block).flatten ++ phaseTail
-      ∀ (_ : (words T).toWord = phaseBefore ++ span ++ phaseAfter),
-      ∀ (_ : phaseBefore.length + span.length ≤ newPrefix.length),
-      let ownHead : List (Fin m × Bool) := (signedOcc T i).1 ++ (signedOcc T i).2.1
-      ∀ (actualTail : List (Fin m × Bool)),
-      ∀ (_ : newPrefix ++ actualTail = (words T).toWord),
-      ∀ (before : List (Fin m × Bool)),
-      ∀ (after : List (Fin m × Bool)),
-      ∀ (_ : ∀ q ≤ r + 1 - 1, RankCoreHypotheses m n q triangles),
-      ∀ (_ : 0 < marker.length),
-      ∀ (rest : List (Fin m × Bool)),
-      let oldOwn : List (Fin m × Bool) := (familyOcc ∅ i).1 ++ (familyOcc ∅ i).2.1
-      let lead : List (Fin m × Bool) := lostPrefix ++ rest ++ H
-      let corridor : List (Fin m × Bool) := before ++ marker ++ H ++ marker ++ H ++ marker
-      let tail : List (Fin m × Bool) := H ++ block ++ marker ++ after
-      let oldCut : List (Fin m × Bool) := oldOwn ++ lead ++ marker ++ H ++ marker
-      let newCut : List (Fin m × Bool) := ownHead ++ corridor
-      ∀ (_ : oldPrefix = oldCut ++ tail),
-      ∀ (_ : newPrefix = newCut ++ tail),
-      ∀ (_ : newCut <+: (words T).toWord),
-      let base : Finset (Fin Ns) := {k ∈ T | k ≤ i}
-      ∀ (_ : ∀ k ∈ base, k ≤ i),
-      ∀ (_ : ∀ (k : Fin Ns),
-        i ⋖ k →
-          newCut.length + H.length + block.length + marker.length ≤ (signedOcc T k).1.length +
-        (signedOcc T k).2.1.length),
-      ∀ (Minput : ℕ),
-      ∀ (ls : Fin Minput → ℕ),
-      ∀ (cs : Fin Minput → List (Fin m × Bool)),
-      ∀ (crs : Fin Minput → FreeGroup (Fin m)),
-      ∀ (ws : Finset (Fin Minput) → FreeGroup (Fin m)),
-      ∀ (fs : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool) × List (Fin m × Bool) ×
-        List (Fin m × Bool)),
-      ∀ (frs : Finset (Fin Minput) → Fin Minput → FreeGroup (Fin m)),
-      ∀ (fls : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool)),
-      ∀ (frrs : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool)),
-      ∀ (ss : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool) × List (Fin m × Bool) ×
-        List (Fin m × Bool)),
-      ∀ (srs : Finset (Fin Minput) → Fin Minput → FreeGroup (Fin m)),
-      ∀ (os : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool) × List (Fin m × Bool) ×
-        List (Fin m × Bool)),
-      ∀ (ors : Finset (Fin Minput) → Fin Minput → FreeGroup (Fin m)),
-      ∀ (ols : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool)),
-      ∀ (orrs : Finset (Fin Minput) → Fin Minput → List (Fin m × Bool)),
-      ∀ (scs : Fin Minput → Bool → List (Fin m × Bool)),
-      ∀ (scrs : Fin Minput → Bool → FreeGroup (Fin m)),
-      ∀ (costs : Fin Minput → Bool → Bool → Bool → ℚ),
-      ∀ (edges : Fin Minput → Fin Minput → Prop),
-      ∀ (als : Fin Minput → Bool → Prop),
-      ∀ (ars : Fin Minput → Bool → Prop),
-      ∀ (mins : Fin Minput → Bool → Bool × Bool),
-      ∀ (cns : Fin Minput → Bool → Finset (Fin Minput)),
-      ∀ (bits : ℕ → Bool),
-      ∀ (_ : RankWinnerRunHypotheses m n (r + 1) Minput Hinput ls cs crs ws fs frs fls frrs ss
-        srs os ors ols orrs scs scrs costs
-        edges als ars mins cns bits),
-      ∀ (_ : ∀ q ≤ r + 1 - 1, RankConstructionHypotheses m n q triangles),
-      False := by
-    classical
-    intro marker steps q l phaseBefore span phaseAfter hSpanWord hSpanEnd ownHead actualTail
-      hActualTail before after hCore hMarkerPos rest oldOwn lead corridor tail oldCut newCut
-      hOldPrefix hNewPrefix hNewCutRetained base hBaseBefore hCNextEnd Minput ls cs crs ws fs
-      frs fls frrs ss srs os ors ols orrs scs scrs costs edges als ars mins cns bits hComparison
-      hPrevious
-    have hFalse := rank_winner_run_choices_false_of_canonical_source m n hm hn hbound
-      (r + 1) (by omega) triangles hPrevious Hinput hCanonical Minput ls cs crs ws fs frs fls frrs
-          ss srs
-      os ors ols orrs scs scrs costs edges als ars mins cns bits hComparison
-    have hInputNextEnd (k : Fin Minput) (hk : k.val = i.val + 1) :
-        oldPrefix.length ≤ (os ∅ k).1.length + (os ∅ k).2.1.length := by
-      by_contra hNot
-      have hEmpty := ((hComparison.signed.side ∅ k).unprocessed (Finset.notMem_empty k)).1
-      have hInside : (fs ∅ k).1.length + (fs ∅ k).2.1.length < oldPrefix.length := by
-        simpa only [hEmpty] using lt_of_not_ge hNot
-      obtain ⟨v, _rest, hValue, _hCommon, _hRight, hMatch, _hRoot, _hPeriod⟩ :=
-        rank_original_label_value_in_common_prefix hComparison.family hRun.family hm hn hbound hCore
-          oldPrefix inputTail sourceTail hInput hSource k hInside
-      have hWholeV : (familyOcc ∅ v).1.length + (familyOcc ∅ v).2.1.length ≤ oldPrefix.length := by
-        simpa only [hMatch] using hInside.le
-      have hBeforeV := hLastWhole v hWholeV
-      change v.val ≤ i.val at hBeforeV
-      omega
-    have hSourceWord : C.toWord = oldCut ++ (tail ++ sourceTail) := by
-      simpa only [hOldPrefix, List.append_assoc] using hSource
-    have hInputWord : Hinput.toWord = oldCut ++ (tail ++ inputTail) := by
-      simpa only [hOldPrefix, List.append_assoc] using hInput
-    have hLeftWord : (words base).toWord = newCut ++ (tail ++ sourceTail) := by
-      simpa only [base, hNewPrefix, List.append_assoc] using hLeftOnly
-    have hSourceI := ((isMaximalRankOccurrence_iff n (r + 1) _ _ _ _).mp
-      (hRun.signed.side ∅ i).maximal).2.1
-    have hEmptyI := ((hRun.signed.side ∅ i).unprocessed (Finset.notMem_empty i)).1
-    rw [hRun.family.source, hEmptyI] at hSourceI
-    have hSourceTail : (familyOcc ∅ i).2.2 =
-        lead ++ marker ++ H ++ marker ++ (tail ++ sourceTail) := by
-      apply List.append_cancel_left (as := oldOwn)
-      simpa only [oldOwn, oldCut, List.append_assoc] using hSourceI.symm.trans hSourceWord
-    let cubeP := oldOwn ++ lead ++ marker ++ H
-    have hCubeSource : C.toWord = cubeP ++ marker ++ (tail ++ sourceTail) := by
-      simpa only [cubeP, oldCut, List.append_assoc] using hSourceWord
-    have hCubeOther : Hinput.toWord = cubeP ++ marker ++ (tail ++ inputTail) := by
-      simpa only [cubeP, oldCut, List.append_assoc] using hInputWord
-    obtain ⟨hKN, hKM, hFullCube⟩ :=
-        rank_signed_initial_prefix_cubes_of_two_guards_after_original_label
-      hRun.family hComparison.family hRun.signed hComparison.signed hm hn hbound (by omega) hCore
-        i c c hc hc cubeP (tail ++ sourceTail) (tail ++ inputTail) lead H
-        hCubeSource hCubeOther hSourceTail
-    have hCube (U : Finset (Fin (i.val + 1))) (k : Fin (i.val + 1)) :=
-      (hFullCube U).choose_spec.2.2.2 k
-    let last : Fin (i.val + 1) := Fin.last i.val
-    have hIndex : Fin.castLE hKN last = i := Fin.ext rfl
-    let otherI := Fin.castLE hKM last
-    let S := Finset.univ.filter (fun k : Fin (i.val + 1) => Fin.castLE hKN k ∈ base)
-    have hImage : S.image (Fin.castLE hKN) = base := by
-      ext k
-      constructor
-      · intro hk
-        obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp hk
-        exact (Finset.mem_filter.mp hv).2
-      · intro hk
-        let v : Fin (i.val + 1) := ⟨k.val, by
-          have := hBaseBefore k hk
-          change k.val ≤ i.val at this
-          omega⟩
-        have hCast : Fin.castLE hKN v = k := Fin.ext rfl
-        exact Finset.mem_image.mpr ⟨v, Finset.mem_filter.mpr ⟨Finset.mem_univ _, by
-          simpa only [hCast] using hk⟩, hCast⟩
-    let otherBase := S.image (Fin.castLE hKM)
-    obtain ⟨common, hCommonSource, hCommonOther, _hEnds, _hMatches⟩ := hFullCube S
-    rw [hImage] at hCommonSource
-    have hCommon : common = newCut := List.append_cancel_right (hCommonSource.symm.trans hLeftWord)
-    have hLeftOther : (ws otherBase).toWord = newCut ++ (tail ++ inputTail) := by
-      simpa only [otherBase, hCommon] using hCommonOther
-    have hOtherBaseBefore (k : Fin Minput) (hk : k ∈ otherBase) : k ≤ otherI := by
-      obtain ⟨v, _hv, rfl⟩ := Finset.mem_image.mp hk
-      change v.val ≤ i.val
-      omega
-    have hLeftEq : (signedOcc T i).1 = (signedOcc base i).1 := by
-      let value := fun U : Finset (Fin Ns) => (signedOcc U i).1
-      have hFace (U : Finset (Fin Ns)) (_hU : U ⊆ T) (k : Fin Ns)
-          (hk : k ∈ T \ U) (hNot : ¬k ≤ i) : value (insert k U) = value U :=
-        ((hRun.signed.face U k (Finset.mem_sdiff.mp hk).2 i
-          (ne_of_lt (lt_of_not_ge hNot))).before_context (lt_of_not_ge hNot)).1
-      have h := finite_subset_locality (fun k : Fin Ns => k ≤ i) T value hFace T (Finset.Subset.refl
-          _)
-      simpa only [base, value] using h
-    have hInside : (signedOcc T i).1.length + (signedOcc T i).2.1.length < newCut.length := by
-      simp only [newCut, ownHead, corridor, List.length_append]
-      omega
-    obtain ⟨finalTail, hFinalTail⟩ := hNewCutRetained
-    obtain ⟨transferredTail, _hRest, _hCut, _hOldTail, hTransferred⟩ :=
-      exists_maximalRankOccurrence_in_common_prefix m n hm hn hbound (r + 1) hCore
-        (words T) (words base) newCut finalTail (tail ++ sourceTail)
-        (signedOcc T i).1 (signedOcc T i).2.1 (signedOcc T i).2.2
-        hFinalTail.symm hLeftWord (hRun.signed.side T i).maximal hInside
-    have hSame := hTransferred.eq_of_same_start (words base)
-      (signedOcc T i).1 (signedOcc T i).2.1 (transferredTail ++ (tail ++ sourceTail))
-      (signedOcc base i).1 (signedOcc base i).2.1 (signedOcc base i).2.2
-      (hRun.signed.side base i).maximal (congrArg List.length hLeftEq)
-    have hCubeBase := hCube S last
-    rw [hImage, hIndex] at hCubeBase
-    have hOtherCut : newCut = (os otherBase otherI).1 ++ (os otherBase otherI).2.1 ++ corridor := by
-      simpa only [hLeftEq, hSame.2.1, hCubeBase.1, hCubeBase.2.1] using (show
-        newCut = (signedOcc T i).1 ++ (signedOcc T i).2.1 ++ corridor by rfl)
-    have hCubeEmpty := hCube ∅ last
-    simp only [Finset.image_empty, hIndex] at hCubeEmpty
-    have hOriginalGuard : oldCut = (os ∅ otherI).1 ++ (os ∅ otherI).2.1 ++ lead ++ marker ++
-        (H ++ marker) := by
-      have h : oldCut = (signedOcc ∅ i).1 ++ (signedOcc ∅ i).2.1 ++ lead ++ marker ++
-          (H ++ marker) := by
-        simp only [oldCut, oldOwn, hEmptyI, List.append_assoc]
-      simpa only [hCubeEmpty.1, hCubeEmpty.2.1] using h
-    have hCubeSingle := hCube {last} last
-    simp only [Finset.image_singleton, hIndex] at hCubeSingle
-    have hZero : ((signedOcc ∅ i).2.1.length : ℚ) / (lengths i : ℚ) = cost i false false false := by
-      simpa using rank_certification_measure_of_choice hRun.tables (fun _ => false) i
-    have hOriginalLong : 78 * lengths i ≤ (signedOcc ∅ i).2.1.length := by
-      simpa only [hEmptyI] using (hRun.family.original_bounds i).1
-    have hZeroLower : 78 ≤ cost i false false false := by
-      rw [← hZero]
-      apply (le_div_iff₀ (Nat.cast_pos.mpr (hRun.tables.period_pos i))).mpr
-      exact_mod_cast hOriginalLong
-    have hTrueRow := hRun.tables.represents i true ∅ false false (Finset.empty_subset _)
-      (by intro k hk; simp) (by intro k hk; simp)
-    change ((signedOcc {i} i).2.1.length : ℚ) / (lengths i : ℚ) =
-      cost i false true false at hTrueRow
-    have hBudget := (hRun.tables.complement_budget i false false).2
-    have hTrueUpper : cost i false true false < (n : ℚ) - 48 := by linarith only [hBudget,
-        hZeroLower]
-    rw [← hTrueRow] at hTrueUpper
-    have hNat : ((n - 48 : ℕ) : ℚ) = (n : ℚ) - 48 := by
-      rw [Nat.cast_sub (by omega : 48 ≤ n)]
-      norm_num
-    rw [← hNat] at hTrueUpper
-    have hMul := (div_lt_iff₀ (Nat.cast_pos.mpr (hRun.tables.period_pos i))).mp hTrueUpper
-    have hTrueLength : (signedOcc {i} i).2.1.length < (n - 48) * lengths i := by exact_mod_cast hMul
-    have hUpperSingle : (signedOcc {i} i).2.1.length ≤ (n - 46) * (signedRoots
-        {i} i).toWord.length := by
-      rw [(hRun.signed.side {i} i).period_length]
-      exact hTrueLength.le.trans (Nat.mul_le_mul_right _ (by omega))
-    have hUpperOther : (os {otherI} otherI).2.1.length ≤ (n - 46) * (ors
-        {otherI} otherI).toWord.length := by
-      simpa only [hCubeSingle.2.1, hCubeSingle.2.2] using hUpperSingle
-    have hGuards : marker ++ H ++ marker ++ H ++ marker <:+: corridor :=
-      ⟨before, [], by simp only [corridor, List.append_nil, List.append_assoc]⟩
-    have hCStart (k : Fin Ns) (hik : i ⋖ k) : newCut.length < (signedOcc T k).1.length := by
-      by_contra hNot
-      have hWord := ((isMaximalRankOccurrence_iff n (r + 1) _ _ _ _).mp (hRun.signed.side T
-          k).maximal).2.1
-      have hSpanWord : (words T).toWord = (newCut ++ H) ++ (block ++ marker) ++ (after ++
-          actualTail) := by
-        simpa only [hNewPrefix, tail, List.append_assoc] using hActualTail.symm
-      have hSpan : block ++ marker <:+: (signedOcc T k).2.1 :=
-        isInfix_of_literal_interval_containment (words T).toWord (newCut ++ H)
-          (block ++ marker) (after ++ actualTail) (signedOcc T k).1 (signedOcc T k).2.1
-          (signedOcc T k).2.2 hSpanWord hWord (by simp only [List.length_append]; omega)
-          (by have h := hCNextEnd k hik; simpa only [List.length_append, Nat.add_assoc] using h)
-      obtain ⟨J, hFraction⟩ := (hRun.signed.side T k).fractional
-      exact not_periodic_marker_span_in_relator_fraction m n hm hn hbound (r + 1) (by omega) hCore
-        a (signedRoots T k) c ha hcan hnot (hRun.signed.side T k).relator hc block H hRotate hBlock
-            J
-          (hSpan.trans hFraction.isInfix)
-    exact corridor_count_of_input_alignment q l hSpanWord hSpanEnd before after hCore rest
-      hOldPrefix Minput ls cs crs ws fs frs fls frrs ss srs os ors ols orrs scs scrs costs edges
-      als ars mins cns bits hComparison hFalse hInputNextEnd hInputWord hKN hKM hCube hIndex
-      hLeftOther hOtherBaseBefore finalTail hFinalTail hOtherCut hOriginalGuard hUpperOther
-      hGuards hCStart
 
+end
 end ActualPrefixStop
 
 end BurnsideX.Proof

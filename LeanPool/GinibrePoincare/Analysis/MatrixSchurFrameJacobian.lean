@@ -140,8 +140,8 @@ theorem matrixSchurFrame_entry_fderiv_abs_det {n : ℕ}
     apply LinearMap.ext
     intro p
     rw [LinearMap.comp_apply]
-    simp only [B, J, LinearMap.comp_apply, LinearEquiv.coe_coe, ContinuousLinearMap.coe_coe, hE,
-      hE2, hC]
+    simp only [B, J, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+      ContinuousLinearMap.coe_coe, hE, hE2, hC]
     rw [matrixSchurFrameChart_normalized_fderiv Q T x p.1 y p.2 D hQ hunit]
     rfl
   have he : |(matrixSchurFrameNormalizedDerivative Q T x y).det| = |J.det| := by

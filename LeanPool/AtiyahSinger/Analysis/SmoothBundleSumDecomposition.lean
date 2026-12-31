@@ -85,13 +85,13 @@ theorem isSmoothBundleMap_sumInverse
     have hL₁ : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, V₁ →L[ℂ] V) ∞
         L₁ (d₁.baseSet ∩ f.baseSet) := by
       have hsum : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, V₁ →L[ℂ] V) ∞
-          (fun y ↦ ∑ j : Fin r₁, ContinuousLinearMap.smulRightL ℂ V₁ V
+          (fun y ↦ ∑ j : Fin r₁, ContinuousLinearMap.smulRightL ℂ ℂ ℂ V₁ V
             (PiLp.proj 2 (fun _ : Fin r₁ ↦ ℂ) j)
             ((f ⟨y, e y (d₁.symmL ℂ y (EuclideanSpace.single j 1), 0)⟩).2))
           (d₁.baseSet ∩ f.baseSet) := by
         apply contMDiffOn_finsetSum
         intro j _
-        exact ((ContinuousLinearMap.smulRightL ℂ V₁ V
+        exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ V₁ V
           (PiLp.proj 2 (fun _ : Fin r₁ ↦ ℂ) j)).restrictScalars ℝ).contMDiff.comp_contMDiffOn
             (h₁ d₁ f j)
       apply hsum.congr
@@ -105,13 +105,13 @@ theorem isSmoothBundleMap_sumInverse
     have hL₂ : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, V₂ →L[ℂ] V) ∞
         L₂ (d₂.baseSet ∩ f.baseSet) := by
       have hsum : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, V₂ →L[ℂ] V) ∞
-          (fun y ↦ ∑ j : Fin r₂, ContinuousLinearMap.smulRightL ℂ V₂ V
+          (fun y ↦ ∑ j : Fin r₂, ContinuousLinearMap.smulRightL ℂ ℂ ℂ V₂ V
             (PiLp.proj 2 (fun _ : Fin r₂ ↦ ℂ) j)
             ((f ⟨y, e y (0, d₂.symmL ℂ y (EuclideanSpace.single j 1))⟩).2))
           (d₂.baseSet ∩ f.baseSet) := by
         apply contMDiffOn_finsetSum
         intro j _
-        exact ((ContinuousLinearMap.smulRightL ℂ V₂ V
+        exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ V₂ V
           (PiLp.proj 2 (fun _ : Fin r₂ ↦ ℂ) j)).restrictScalars ℝ).contMDiff.comp_contMDiffOn
             (h₂ d₂ f j)
       apply hsum.congr

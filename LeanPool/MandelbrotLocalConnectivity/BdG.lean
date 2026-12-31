@@ -270,7 +270,7 @@ theorem level₁ {R' : ℂ → ℝ → ℝ → ℂ} (A : CopyLit T 𝒦 R')
   obtain ⟨U, V, N, ψ, β, D⟩ :=
     Lev.dat_word A.tuning A.small S (fun i hi => NoSize.not_attached A.card hq hd [] hi) hq
       y hy w hw
-  refine D.renorm MilS.itf.riem ?_ (McL.beta (Near.schottky Uz.planeUnif) y y.2)
+  refine D.renorm MilS.itf.riem ?_ (McL.beta (Near.schottky Uz.planeUnif) y y.property)
   obtain ⟨i, v, rfl⟩ := List.exists_cons_of_ne_nil hw
   have h1 : T.wordPeriod (i :: v) = T.period i * T.wordPeriod v := by
     simp [TuningData.wordPeriod]
@@ -374,7 +374,7 @@ theorem sizes₁ {T : TuningData} {rot : T.P → ℝ} {𝒦 : List T.P → M →
   have h31 : Height.Theorem31 := theorem31_min E G B₀ hC
   have hLm := level_mem hq hLev
   have hFib : ∀ c l, T.Itin c l → (∀ c', T.Itin c' l → c' = c) → LCAt c := fun c l hl hu =>
-    Fib.lcAt_of_rfiber hΦ Btt.conn_M c.2 (Fbr.itin_fiber (cx₁ hAll A'' S hCop) c l hl hu)
+    Fib.lcAt_of_rfiber hΦ Btt.conn_M c.property (Fbr.itin_fiber (cx₁ hAll A'' S hCop) c l hl hu)
   have h3 := period_three hT S D F
   have hRC : HC.RenormCopy T := renormCopy P.small P.touch P.renorm
   have hCe : CenterFacts T Btt.Rb := BasinDisj.centerFacts E.schoenflies (KahnTree.basinJordan

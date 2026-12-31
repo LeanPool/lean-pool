@@ -194,7 +194,8 @@ theorem memLp_curveRep_prod {U : ℝ → RealVectorL2} (hUc : Continuous U) {u :
           rw [setLIntegral_const]
           exact ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg (by norm_num)
             ENNReal.ofReal_ne_top) (by simp [Real.volume_Ioo])
-  exact (ENNReal.rpow_lt_top_iff_of_pos (by norm_num)).1 hfin
+  exact (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
+    ((ENNReal.rpow_lt_top_iff_of_pos (by norm_num : 0 < (2 : ℝ))).1 hfin)
 
 /-- The pairing of a real `L²` field with a transferred coordinate field is
 the integral of the pointwise dot product of the representatives. -/
@@ -247,7 +248,8 @@ theorem forcedForce_work_eq {U : ℝ → RealVectorL2} (hUc : Continuous U) {u :
     exact (ENNReal.rpow_lt_top_of_nonneg (by norm_num) hF2.eLpNorm_ne_top).ne
   filter_upwards [ae_restrict_iff' measurableSet_Ioo |>.1 hfin] with s hs hsI
   have hs' : MemLp (fun x : Vec3 => F (x, s)) 2 volume :=
-    (ENNReal.rpow_lt_top_iff_of_pos (by norm_num)).1 (hs hsI)
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
+      ((ENNReal.rpow_lt_top_iff_of_pos (by norm_num : 0 < (2 : ℝ))).1 (hs hsI))
   have heq : forcedForceSlice F s = realVectorL2OfCoordinateFunction _ hs' := by
     unfold forcedForceSlice
     rw [dite_eq_left hs']

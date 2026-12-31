@@ -44,46 +44,46 @@ theorem negOneNorm_add_le_of_memVectorL2
   unfold negOneNorm
   apply iSup_le
   intro test
-  have htestL2 : MemVectorL2 V test.1 :=
-    memVectorL2_isLocalVecTest test.2.1
-  have hFint : IntegrableOn (fun x ↦ vecDot (F x) (test.1 x)) V volume :=
+  have htestL2 : MemVectorL2 V test.val :=
+    memVectorL2_isLocalVecTest test.property.1
+  have hFint : IntegrableOn (fun x ↦ vecDot (F x) (test.val x)) V volume :=
     integrableOn_vecDot_of_memVectorL2 hF htestL2
-  have hGint : IntegrableOn (fun x ↦ vecDot (G x) (test.1 x)) V volume :=
+  have hGint : IntegrableOn (fun x ↦ vecDot (G x) (test.val x)) V volume :=
     integrableOn_vecDot_of_memVectorL2 hG htestL2
   have hAddInt : IntegrableOn
-      (fun x ↦ vecDot (F x + G x) (test.1 x)) V volume := by
+      (fun x ↦ vecDot (F x + G x) (test.val x)) V volume := by
     simpa only [vecDot_add_left] using! hFint.add hGint
   calc
-    dualPairing V (fun x ↦ F x + G x) test.1 =
+    dualPairing V (fun x ↦ F x + G x) test.val =
         ENNReal.ofReal
           (volumeAverage V (fun x ↦
-            vecDot (F x + G x) (test.1 x))) :=
+            vecDot (F x + G x) (test.val x))) :=
       dualPairing_eq_ofReal V _ _ hAddInt
     _ = ENNReal.ofReal
-          (volumeAverage V (fun x ↦ vecDot (F x) (test.1 x)) +
-            volumeAverage V (fun x ↦ vecDot (G x) (test.1 x))) := by
+          (volumeAverage V (fun x ↦ vecDot (F x) (test.val x)) +
+            volumeAverage V (fun x ↦ vecDot (G x) (test.val x))) := by
       congr 1
       simpa only [vecDot_add_left] using! volumeAverage_add hFint hGint
     _ ≤ ENNReal.ofReal
-          (volumeAverage V (fun x ↦ vecDot (F x) (test.1 x))) +
+          (volumeAverage V (fun x ↦ vecDot (F x) (test.val x))) +
         ENNReal.ofReal
-          (volumeAverage V (fun x ↦ vecDot (G x) (test.1 x))) :=
+          (volumeAverage V (fun x ↦ vecDot (G x) (test.val x))) :=
       ENNReal.ofReal_add_le
-    _ = dualPairing V F test.1 + dualPairing V G test.1 := by
-      rw [dualPairing_eq_ofReal V F test.1 hFint,
-        dualPairing_eq_ofReal V G test.1 hGint]
+    _ = dualPairing V F test.val + dualPairing V G test.val := by
+      rw [dualPairing_eq_ofReal V F test.val hFint,
+        dualPairing_eq_ofReal V G test.val hGint]
     _ ≤ (⨆ psi : {psi : Vec d → Vec d //
           IsLocalVecTest V psi ∧ h1NormSq V psi ≤ 1},
-            dualPairing V F psi.1) +
+            dualPairing V F psi.val) +
         (⨆ psi : {psi : Vec d → Vec d //
           IsLocalVecTest V psi ∧ h1NormSq V psi ≤ 1},
-            dualPairing V G psi.1) :=
+            dualPairing V G psi.val) :=
       add_le_add (le_iSup (fun psi : {psi : Vec d → Vec d //
         IsLocalVecTest V psi ∧ h1NormSq V psi ≤ 1} ↦
-          dualPairing V F psi.1) test)
+          dualPairing V F psi.val) test)
         (le_iSup (fun psi : {psi : Vec d → Vec d //
           IsLocalVecTest V psi ∧ h1NormSq V psi ≤ 1} ↦
-          dualPairing V G psi.1) test)
+          dualPairing V G psi.val) test)
 
 /-- Subadditivity descends to the quotient-safe local Hilbert-vector class. -/
 theorem localNegOneNorm_add_le

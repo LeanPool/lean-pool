@@ -93,6 +93,108 @@ private theorem cor_erase_refill_time {k N : ℤ} {M : ℝ} {ω ξ : Config 1}
   rw [← corErase_dist_coe hk hN ξ hx hy, ← corErase_dist_coe hk hN ω hx hy, ← EReal.coe_add]
   exact EReal.coe_le_coe_iff.mpr (hreal x y hx hy)
 
+private theorem corErase_contact_of_refill_part1 {k N : ℤ} {μ : PtNorm 1} {ε C₀ a M : ℝ}
+    {K₀ K r W B : ℕ} (_A : ℕ) {L : ℕ} (hk : |k| ≤ 1) (hN : 2 ≤ N) (hr : 1 ≤ r) (_hK₀ : 2 ≤ K₀)
+    (_hW : 2 ≤ W) (hBW : W ≤ B) (hBL : B ≤ L) (_hε : 0 ≤ ε) (hεa : 2 * ε ≤ a / 2) (ha : 0 < a)
+    (_hC₀ : 0 ≤ C₀) (hM₀ : 0 ≤ M)
+    (haμ : ∀ (z : Vertex 1), a * (↑(corRadius k z) : ℝ) ≤ ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ)
+        (point z)) (_hWa : 1 < a / 2 * (↑W : ℝ)) (hBa : M + 1 + a * (↑W : ℝ) < a / 2 * (↑B : ℝ))
+    (_hM : 2 * C₀ * (↑(max 2 K) : ℝ) ≤ M) {S T : Finset ℤ} {G H f : ℤ → ℝ} {h c : ℝ}
+    (hhr : h ≤ (↑r : ℝ)) {p : Vertex 1} {ω ξ : Config 1} (_hp : corContact k N S T G H f h c ω p)
+    (_hreg : corRegularAbove μ k N ε C₀ K₀ ω p (2 * r))
+    (hgeo : ∀ (D : Set (Edge 1)) (u v : Vertex 1), corTimeIn D ω u v < ∞ → ∃ (γ : (latticeGraph
+        1).Walk u v), γ.IsPath ∧ corWalkIn D γ ∧ (↑(walkCost ω γ) : ℝ≥0∞) = corTimeIn D ω u v)
+    (hout : ∀ e ∉ corInternalEdges (corBox k p (K * r)), ω e = ξ e)
+    (hpbox : ∀ (s : ℕ), p ∈ corBox k p s) (hr' : 0 < (↑r : ℝ)) (hB : 2 ≤ B)
+    (hscale : ∀ {m : ℕ}, 2 ≤ m → 2 * r ≤ m * r)
+    (hbounds : ∀ {s : ℕ}, 2 * r ≤ s → ∀ {x y : Vertex 1}, x ∈ corBox k p s → y ∈ corBox k p s →
+        corInStrip k 0 N x → corInStrip k 0 N y → ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (point (y
+        - x)) - 2 * ε * (↑s : ℝ) ≤ corEraseDist k N ω x y ∧ corEraseDist k N ω x y ≤ 2 * C₀ * (↑s
+        : ℝ))
+    (holdU : ∀ (x y : Vertex 1), corInStrip k 0 N x → corInStrip k 0 N y → x ∈ corBox k p (K * r)
+        → y ∈ corBox k p (K * r) → corTime k 0 N ω x y ≤ ENNReal.ofReal (M * (↑r : ℝ)))
+    (hps : corInStrip k 0 N p) (x y : Vertex 1) (hxs : corInStrip k 0 N x)
+    (hys : corInStrip k 0 N y) (_hx : corEraseDist k N ω p x ≤ h) (_hy : corEraseDist k N ω p y ≤ h)
+    (hxstrict : corArrival k N (↑S : Set ℤ) G 0 ω x < corArrival k N (↑T : Set ℤ) H c ω x)
+    (hystrict : corArrival k N (↑T : Set ℤ) H c ω y < corArrival k N (↑S : Set ℤ) G 0 ω y)
+    (_hwit : ∀ (z : Vertex 1), corInStrip k 0 N z → corEraseDist k N ω p z ≤ h → z ∈ corBox k p (W
+        * r)) (hxW : x ∈ corBox k p (W * r)) (hyW : y ∈ corBox k p (W * r)) (hS : S.Nonempty)
+    (hT : T.Nonempty) (i : ℤ) (hi : i ∈ S)
+    (hix : corArrival k N (↑S : Set ℤ) G 0 ω x = (↑(G i + 0 + corEraseDist k N ω (corVtx k 0 i) x)
+        : EReal)) (j : ℤ) (hj : j ∈ T)
+    (hjy : corArrival k N (↑T : Set ℤ) H c ω y = (↑(H j + c + corEraseDist k N ω (corVtx k 0 j) y)
+        : EReal)) (u : ℤ)
+    (_hu : corArrival k N (↑S : Set ℤ) G 0 ω p = (↑(G u + 0 + corEraseDist k N ω (corVtx k 0 u) p)
+        : EReal)) (v : ℤ)
+    (_hv : corArrival k N (↑T : Set ℤ) H c ω p = (↑(H v + c + corEraseDist k N ω (corVtx k 0 v) p)
+        : EReal)) :
+    let d : ℝ := min (G u + 0 + corEraseDist k N ω (corVtx k 0 u) p) (H v + c + corEraseDist k N ω
+        (corVtx k 0 v) p)
+    ∀ (_hd : corArrivalMin k N (↑S : Set ℤ) (↑T : Set ℤ) G H c ω p = (↑d : EReal))
+      (_hDx : corArrival k N (↑S : Set ℤ) G 0 ω x ≤ (↑(d + h) : EReal))
+      (_hDy : corArrival k N (↑T : Set ℤ) H c ω y ≤ (↑(d + h) : EReal))
+      (_hfar : B * r ≤ corRadius k (corVtx k 0 i - p) ∧ B * r ≤ corRadius k (corVtx k 0 j - p)),
+    ∃ (z : Vertex 1) (t : Vertex 1), corInStrip k 0 N z ∧ corInStrip k 0 N t ∧ z ∈ corBox k p (L *
+        r) ∧ t ∈ corBox k p (L * r) ∧ corArrival k N (↑S : Set ℤ) G 0 ξ z < corArrival k N (↑T :
+        Set ℤ) H c ξ z ∧ corArrival k N (↑T : Set ℤ) H c ξ t < corArrival k N (↑S : Set ℤ) G 0 ξ t
+          := by
+  intro d hd hDx hDy hfar
+  let t := d - M * r
+  have hfirst (z : Vertex 1) (hz : z ∈ corBox k p (K * r)) (hzs : corInStrip k 0 N z) :
+      (t : EReal) ≤ corArrivalMin k N (↑S) (↑T) G H c ω z := by
+    have hh := corArrivalMin_le_add k N S T G H c ω z p
+    rw [hd] at hh
+    have hu := EReal.coe_ennreal_le_coe_ennreal_iff.mpr (holdU z p hzs hps hz (hpbox _))
+    rw [EReal.coe_ennreal_ofReal, max_eq_left (mul_nonneg hM₀ hr'.le)] at hu
+    have h := hh.trans (add_le_add_right hu _)
+    apply (EReal.sub_le_iff_le_add (Or.inl (EReal.coe_ne_bot _)) (Or.inl (EReal.coe_ne_top
+    _))).mpr at h
+    simpa only [t, EReal.coe_sub] using h
+  have hlate (w : Vertex 1) (hws : corInStrip k 0 N w) (hw : w ∈ corBox k p (W * r))
+      (z : Vertex 1) (hzs : corInStrip k 0 N z) (hz : corRadius k (z - p) = B * r) :
+      h + M * r < corEraseDist k N ω z w := by
+    have hWB := Nat.mul_le_mul_right r hBW
+    have hlow := (hbounds (hscale hB) (show z ∈ corBox k p (B * r) from hz.le)
+      (corCoarse_box_mono hWB hw) hzs hws).1
+    have hsep := corCoarse_radius_sub_le_add k p w z
+    rw [hz, corErase_radius_symm k z w] at hsep
+    have hsep' : (B : ℝ) * r ≤ corRadius k (w - z) + (W : ℝ) * r := by
+      exact_mod_cast hsep.trans (Nat.add_le_add_left (show corRadius k (w - p) ≤ W * r from hw) _)
+    have hh := mul_le_mul_of_nonneg_left hsep' ha.le
+    have he := mul_le_mul_of_nonneg_right hεa (show 0 ≤ (B : ℝ) * r by positivity)
+    have hb := mul_lt_mul_of_pos_right hBa hr'
+    push_cast at hlow
+    nlinarith only [hh, he, hb, hlow, haμ (w - z), hhr]
+  have hwalk (I : Finset ℤ) (F : ℤ → ℝ) (b : ℝ) (s : ℤ) (w : Vertex 1)
+      (hws : corInStrip k 0 N w)
+      (hw : corArrival k N (↑I) F b ω w =
+        ((F s + b + corEraseDist k N ω (corVtx k 0 s) w : ℝ) : EReal)) :
+      ∃ γ : (latticeGraph 1).Walk (corVtx k 0 s) w,
+        corWalkIn (corStripEdges k 0 N) γ ∧
+        ((F s + b + (walkCost ω γ : ℝ) : ℝ) : EReal) = corArrival k N (↑I) F b ω w := by
+    have hss := cor_contact_inStrip_left (k := k) (N := N) (by omega) s
+    obtain ⟨γ, _, hg, he⟩ := hgeo _ _ _ (corTime_lt_top hk (by simpa using hN) ω hss hws)
+    refine ⟨γ, hg, ?_⟩
+    change (walkCost ω γ : ℝ≥0∞) = corTime k 0 N ω (corVtx k 0 s) w at he
+    simp only [hw, EReal.coe_add, corErase_dist_coe hk hN ω hss hws, ← he,
+      EReal.coe_nnreal_eq_coe_real]
+  obtain ⟨γ, hγ, hγmin⟩ := hwalk S G 0 i x hxs hix
+  obtain ⟨η, hη, hηmin⟩ := hwalk T H c j y hys hjy
+  have hWB := Nat.mul_le_mul_right r hBW
+  have hBL' := Nat.mul_le_mul_right r hBL
+  obtain ⟨z, hzs, hz, hztype⟩ := corErase_prefix_survives hk hN hS hT G H 0 c t hi γ hγ hγmin
+    hxstrict (corCoarse_box_mono hWB hxW) hfar.1 hout hfirst
+    (fun q hqs hq => hDx.trans_lt (EReal.coe_lt_coe_iff.mpr (by
+      have hlate' := hlate x hxs hxW q hqs hq
+      linarith only [hlate'])))
+  obtain ⟨w, hws, hw, hwtype⟩ := corErase_prefix_survives hk hN hT hS H G c 0 t hj η hη hηmin
+    hystrict (corCoarse_box_mono hWB hyW) hfar.2 hout
+    (fun q hq hqs => by simpa only [corArrivalMin, min_comm] using hfirst q hq hqs)
+    (fun q hqs hq => hDy.trans_lt (EReal.coe_lt_coe_iff.mpr (by
+      have hlate' := hlate y hys hyW q hqs hq
+      linarith only [hlate'])))
+  exact ⟨z, w, hzs, hws, corCoarse_box_mono hBL' hz, corCoarse_box_mono hBL' hw, hztype, hwtype⟩
+
 /-- Uniform deterministic comparison of the old regular contact with a refill
 satisfying the internal upper bound. -/
 theorem corErase_contact_of_refill {k N : ℤ} {μ : PtNorm 1} {ε C₀ κ a V M C : ℝ}
@@ -101,8 +203,8 @@ theorem corErase_contact_of_refill {k N : ℤ} {μ : PtNorm 1} {ε C₀ κ a V M
     (hBL : B ≤ L) (hLA : 2 * A < L)
     (hε : 0 ≤ ε) (hεa : 2 * ε ≤ a / 2) (hεκ : 6 * ε ≤ κ / 2)
     (ha : 0 < a) (hκ : 0 < κ) (hC₀ : 0 ≤ C₀) (hM₀ : 0 ≤ M)
-    (haμ : ∀ z : Vertex 1, a * corRadius k z ≤ μ.1 (point z))
-    (hV : corVertical μ k ≤ V) (hV' : μ.1 (pt2 1 0) ≤ V)
+    (haμ : ∀ z : Vertex 1, a * corRadius k z ≤ μ.val (point z))
+    (hV : corVertical μ k ≤ V) (hV' : μ.val (pt2 1 0) ≤ V)
     (hWa : 1 < a / 2 * W) (hBa : M + 1 + a * W < a / 2 * B)
     (hM : 2 * C₀ * (max 2 K : ℕ) ≤ M) (hML : M < κ / 4 * L)
     (hA : 2 * C₀ * B + 1 + V * (B + 2 * W) + 2 * ε * (2 + B + W) ≤ κ / 2 * A)
@@ -193,61 +295,9 @@ theorem corErase_contact_of_refill {k N : ℤ} {μ : PtNorm 1} {ε C₀ κ a V M
     exact ⟨z, t, hzs, hts, hdist z hzs hz, hdist t hts ht, h₁, h₂⟩
   by_cases hfar : B * r ≤ corRadius k (corVtx k 0 i - p) ∧
       B * r ≤ corRadius k (corVtx k 0 j - p)
-  · let t := d - M * r
-    have hfirst (z : Vertex 1) (hz : z ∈ corBox k p (K * r)) (hzs : corInStrip k 0 N z) :
-        (t : EReal) ≤ corArrivalMin k N (↑S) (↑T) G H c ω z := by
-      have hh := corArrivalMin_le_add k N S T G H c ω z p
-      rw [hd] at hh
-      have hu := EReal.coe_ennreal_le_coe_ennreal_iff.mpr (holdU z p hzs hps hz (hpbox _))
-      rw [EReal.coe_ennreal_ofReal, max_eq_left (mul_nonneg hM₀ hr'.le)] at hu
-      have h := hh.trans (add_le_add_right hu _)
-      apply (EReal.sub_le_iff_le_add (Or.inl (EReal.coe_ne_bot _)) (Or.inl (EReal.coe_ne_top
-      _))).mpr at h
-      simpa only [t, EReal.coe_sub] using h
-    have hlate (w : Vertex 1) (hws : corInStrip k 0 N w) (hw : w ∈ corBox k p (W * r))
-        (z : Vertex 1) (hzs : corInStrip k 0 N z) (hz : corRadius k (z - p) = B * r) :
-        h + M * r < corEraseDist k N ω z w := by
-      have hWB := Nat.mul_le_mul_right r hBW
-      have hlow := (hbounds (hscale hB) (show z ∈ corBox k p (B * r) from hz.le)
-        (corCoarse_box_mono hWB hw) hzs hws).1
-      have hsep := corCoarse_radius_sub_le_add k p w z
-      rw [hz, corErase_radius_symm k z w] at hsep
-      have hsep' : (B : ℝ) * r ≤ corRadius k (w - z) + (W : ℝ) * r := by
-        exact_mod_cast hsep.trans (Nat.add_le_add_left (show corRadius k (w - p) ≤ W * r from hw) _)
-      have hh := mul_le_mul_of_nonneg_left hsep' ha.le
-      have he := mul_le_mul_of_nonneg_right hεa (show 0 ≤ (B : ℝ) * r by positivity)
-      have hb := mul_lt_mul_of_pos_right hBa hr'
-      push_cast at hlow
-      nlinarith only [hh, he, hb, hlow, haμ (w - z), hhr]
-    have hwalk (I : Finset ℤ) (F : ℤ → ℝ) (b : ℝ) (s : ℤ) (w : Vertex 1)
-        (hws : corInStrip k 0 N w)
-        (hw : corArrival k N (↑I) F b ω w =
-          ((F s + b + corEraseDist k N ω (corVtx k 0 s) w : ℝ) : EReal)) :
-        ∃ γ : (latticeGraph 1).Walk (corVtx k 0 s) w,
-          corWalkIn (corStripEdges k 0 N) γ ∧
-          ((F s + b + (walkCost ω γ : ℝ) : ℝ) : EReal) = corArrival k N (↑I) F b ω w := by
-      have hss := cor_contact_inStrip_left (k := k) (N := N) (by omega) s
-      obtain ⟨γ, _, hg, he⟩ := hgeo _ _ _ (corTime_lt_top hk (by simpa using hN) ω hss hws)
-      refine ⟨γ, hg, ?_⟩
-      change (walkCost ω γ : ℝ≥0∞) = corTime k 0 N ω (corVtx k 0 s) w at he
-      simp only [hw, EReal.coe_add, corErase_dist_coe hk hN ω hss hws, ← he,
-        EReal.coe_nnreal_eq_coe_real]
-    obtain ⟨γ, hγ, hγmin⟩ := hwalk S G 0 i x hxs hix
-    obtain ⟨η, hη, hηmin⟩ := hwalk T H c j y hys hjy
-    have hWB := Nat.mul_le_mul_right r hBW
-    have hBL' := Nat.mul_le_mul_right r hBL
-    obtain ⟨z, hzs, hz, hztype⟩ := corErase_prefix_survives hk hN hS hT G H 0 c t hi γ hγ hγmin
-      hxstrict (corCoarse_box_mono hWB hxW) hfar.1 hout hfirst
-      (fun q hqs hq => hDx.trans_lt (EReal.coe_lt_coe_iff.mpr (by
-        have hlate' := hlate x hxs hxW q hqs hq
-        linarith only [hlate'])))
-    obtain ⟨w, hws, hw, hwtype⟩ := corErase_prefix_survives hk hN hT hS H G c 0 t hj η hη hηmin
-      hystrict (corCoarse_box_mono hWB hyW) hfar.2 hout
-      (fun q hq hqs => by simpa only [corArrivalMin, min_comm] using hfirst q hq hqs)
-      (fun q hqs hq => hDy.trans_lt (EReal.coe_lt_coe_iff.mpr (by
-        have hlate' := hlate y hys hyW q hqs hq
-        linarith only [hlate'])))
-    exact ⟨z, w, hzs, hws, corCoarse_box_mono hBL' hz, corCoarse_box_mono hBL' hw, hztype, hwtype⟩
+  · exact corErase_contact_of_refill_part1 A hk hN hr hK₀ hW hBW hBL hε hεa ha hC₀ hM₀ haμ hWa hBa
+      hM hhr hp hreg hgeo hout hpbox hr' hB hscale hbounds holdU hps x y hxs hys hx hy hxstrict
+      hystrict hwit hxW hyW hS hT i hi hix j hj hjy u hu v hv hd hDx hDy hfar
   · have hnear : corVtx k 0 i ∈ corBox k p (B * r) ∨ corVtx k 0 j ∈ corBox k p (B * r) := by
       change corRadius k (corVtx k 0 i - p) ≤ _ ∨ corRadius k (corVtx k 0 j - p) ≤ _
       omega

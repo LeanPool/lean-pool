@@ -63,7 +63,7 @@ noncomputable def toInt (M : Rep k I) (U : Set (WithBot I)) [U.OrdConnected] (d 
     (hzero : ∀ s t (h : s ≤ t), s ∉ U → t ∈ U → ∀ m, smap M h m = 0) :
     M ⟶ intervalRep U where
   app t := ModuleCat.ofHom
-    { toFun := fun m x => μ (smap M (hUd t x.2) m)
+    { toFun := fun m x => μ (smap M (hUd t x.property) m)
       map_add' := fun m m' => by funext x; simp
       map_smul' := fun r m => by funext x; simp }
   naturality s t hst := by
@@ -71,13 +71,13 @@ noncomputable def toInt (M : Rep k I) (U : Set (WithBot I)) [U.OrdConnected] (d 
     apply LinearMap.ext
     intro m
     funext x
-    change μ (smap M (hUd t x.2) (smap M (leOfHom hst) m)) =
+    change μ (smap M (hUd t x.property) (smap M (leOfHom hst) m)) =
       ((intervalRep U).map (homOfLE (leOfHom hst))).hom
-        (fun y => μ (smap M (hUd s y.2) m)) x
+        (fun y => μ (smap M (hUd s y.property) m)) x
     refine Eq.trans ?_ (intervalRep_map_apply (k := k) (leOfHom hst) _ x).symm
     by_cases hs : s ∈ U
     · rw [dite_eq_left hs, smap_comp]
-    · rw [dite_eq_right hs, hzero s t (leOfHom hst) hs x.2, map_zero, map_zero]
+    · rw [dite_eq_right hs, hzero s t (leOfHom hst) hs x.property, map_zero, map_zero]
 
 open Classical in
 lemma fromVec_comp_toInt (M : Rep k I) (U : Set (WithBot I)) [U.OrdConnected] (a d : WithBot I)
@@ -92,9 +92,9 @@ lemma fromVec_comp_toInt (M : Rep k I) (U : Set (WithBot I)) [U.OrdConnected] (a
   apply LinearMap.ext
   intro f
   funext x
-  change μ (smap M (hUd t x.2)
+  change μ (smap M (hUd t x.property)
     (if ht : t ∈ U then f ⟨(), ht⟩ • smap M (hUa t ht) v else 0)) = f x
-  rw [dite_eq_left x.2, map_smul, smap_comp, map_smul, hμ, smul_eq_mul, mul_one]
+  rw [dite_eq_left x.property, map_smul, smap_comp, map_smul, hμ, smul_eq_mul, mul_one]
 
 /-! ### Splitting a retract -/
 

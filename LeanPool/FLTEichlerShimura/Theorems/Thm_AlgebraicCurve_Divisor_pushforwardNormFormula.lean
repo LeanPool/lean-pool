@@ -110,7 +110,7 @@ private theorem _root_.AlgebraicCurve.Place.mem_of_eval_monic_eq_zero {P : Polyn
     rw [show eval₂ (algebraMap w.toValuationSubring F) x Q = (Q.map _).eval x from
       (eval_map _ x).symm, hQmap, hx]
   obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp hint
-  exact hy ▸ y.2
+  exact hy ▸ y.property
 
 p2m_export "AlgebraicCurve.Place" "mem_of_eval_monic_eq_zero"
 
@@ -371,7 +371,7 @@ variable {v : Place K F} {w : Place K F'}
 omit [FiniteDimensional F F'] in
 theorem forall_mem_of_restrict_eq (hw : w.restrict F = v) (c : integralClosureAt F' v) :
     algebraMap (integralClosureAt F' v) F' c ∈ w.toValuationSubring := by
-  obtain ⟨Q, hQmonic, hQeval⟩ := c.2
+  obtain ⟨Q, hQmonic, hQeval⟩ := c.property
   have hOv : ∀ g : F, g ∈ v.toValuationSubring →
       algebraMap F F' g ∈ w.toValuationSubring := by
     intro g hg
@@ -381,7 +381,7 @@ theorem forall_mem_of_restrict_eq (hw : w.restrict F = v) (c : integralClosureAt
     (hQmonic.map _) (fun i => ?_) (by rw [Polynomial.eval_map]; exact hQeval)
   rw [Polynomial.coeff_map,
     IsScalarTower.algebraMap_apply v.toValuationSubring F F']
-  exact hOv _ (Q.coeff i).2
+  exact hOv _ (Q.coeff i).property
 
 variable (F' v) in
 def fiberCenter (hw : w.restrict F = v) : HeightOneSpectrum (integralClosureAt F' v) :=
@@ -541,7 +541,7 @@ theorem surjective_residueOfCenter (hw : w.restrict F = v) :
   obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective y
   have hx : (x : F') ∈ HeightOneSpectrum.valuationSubringAtPrime F' (fiberCenter F' v hw) := by
     rw [← toValuationSubring_eq_of_restrict_eq hw]
-    exact x.2
+    exact x.property
   obtain ⟨a, s, hs, hxas⟩ := hx
   have hsP : s ∉ (fiberCenter F' v hw).asIdeal := hs
   have hs0 : s ≠ 0 := fun h => hsP (h ▸ (fiberCenter F' v hw).asIdeal.zero_mem)
@@ -603,8 +603,8 @@ def residueFieldEquivQuotientCenter (hw : w.restrict F = v) :
 
 def placeCongrEquiv {u u' : Place K F} (h : u = u') :
     u.toValuationSubring ≃+* u'.toValuationSubring where
-  toFun x := ⟨x.1, h ▸ x.2⟩
-  invFun x := ⟨x.1, h.symm ▸ x.2⟩
+  toFun x := ⟨x.val, h ▸ x.property⟩
+  invFun x := ⟨x.val, h.symm ▸ x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl
@@ -828,15 +828,15 @@ theorem relNorm_span_singleton [HasPrincipalDivisors K F'] {c : integralClosureA
       congrArg HeightOneSpectrum.asIdeal (fiberCenter_placeOfPrime
         (⟨Q, inferInstance, hQbot⟩ : HeightOneSpectrum (integralClosureAt F' v)))⟩
   set T : Finset (Ideal (integralClosureAt F' v)) := (v.fiber F').attach.image
-    (fun w' => (fiberCenter F' v (mem_fiber.mp w'.2)).asIdeal) with hT
+    (fun w' => (fiberCenter F' v (mem_fiber.mp w'.property)).asIdeal) with hT
   have hsub : S.toFinset ⊆ T := by
     intro Q hQ
     obtain ⟨w', hw', rfl⟩ := hfactor Q hQ
     exact Finset.mem_image.mpr ⟨⟨w', mem_fiber.mpr hw'⟩, Finset.mem_attach _ _, rfl⟩
   have hinj : Set.InjOn (fun w' : {x // x ∈ v.fiber F'} =>
-      (fiberCenter F' v (mem_fiber.mp w'.2)).asIdeal) (v.fiber F').attach := by
+      (fiberCenter F' v (mem_fiber.mp w'.property)).asIdeal) (v.fiber F').attach := by
     intro w₁ _ w₂ _ h
-    exact Subtype.ext (eq_of_fiberCenter_eq (mem_fiber.mp w₁.2) (mem_fiber.mp w₂.2)
+    exact Subtype.ext (eq_of_fiberCenter_eq (mem_fiber.mp w₁.property) (mem_fiber.mp w₂.property)
       (HeightOneSpectrum.ext h))
   calc
     Ideal.relNorm v.toValuationSubring (Ideal.span {c})
@@ -869,15 +869,15 @@ theorem relNorm_span_singleton [HasPrincipalDivisors K F'] {c : integralClosureA
                   rw [Multiset.count_eq_zero_of_notMem
                     (fun h => hQ (Multiset.mem_toFinset.mpr h)), mul_zero]
             _ = ∑ w' ∈ (v.fiber F').attach,
-                  (fiberCenter F' v (mem_fiber.mp w'.2)).asIdeal.inertiaDeg
+                  (fiberCenter F' v (mem_fiber.mp w'.property)).asIdeal.inertiaDeg
                       v.toValuationSubring
-                    * S.count (fiberCenter F' v (mem_fiber.mp w'.2)).asIdeal := by
+                    * S.count (fiberCenter F' v (mem_fiber.mp w'.property)).asIdeal := by
                   rw [hT, Finset.sum_image hinj]
-            _ = ∑ w' ∈ (v.fiber F').attach, (w'.1.inertiaDeg F
-                  * (w'.1.ord (algebraMap (integralClosureAt F' v) F' c)).toNat) := by
+            _ = ∑ w' ∈ (v.fiber F').attach, (w'.val.inertiaDeg F
+                  * (w'.val.ord (algebraMap (integralClosureAt F' v) F' c)).toNat) := by
                   refine Finset.sum_congr rfl fun w' _ => ?_
-                  rw [← inertiaDeg_eq_inertiaDeg_fiberCenter (mem_fiber.mp w'.2),
-                    count_normalizedFactors_span_singleton (mem_fiber.mp w'.2) hc]
+                  rw [← inertiaDeg_eq_inertiaDeg_fiberCenter (mem_fiber.mp w'.property),
+                    count_normalizedFactors_span_singleton (mem_fiber.mp w'.property) hc]
             _ = ∑ w ∈ v.fiber F',
                   w.inertiaDeg F
                     * (w.ord (algebraMap (integralClosureAt F' v) F' c)).toNat :=

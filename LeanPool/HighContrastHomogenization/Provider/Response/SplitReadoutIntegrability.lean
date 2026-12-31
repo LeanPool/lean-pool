@@ -72,7 +72,7 @@ private theorem integrable_of_enorm_le_finite_mul_root
   have hlt : C * eLpNorm root 2 μ < ⊤ :=
     ENNReal.mul_lt_top (lt_top_iff_ne_top.mpr hC)
       (lt_top_iff_ne_top.mpr hroot)
-  have hmem : MemLp Z 2 μ := hnorm.trans_lt hlt
+  have hmem : MemLp Z 2 μ := memLp_iff_eLpNorm_of_isFiniteMeasure.2 (hnorm.trans_lt hlt)
   exact hmem.integrable (by norm_num)
 
 private theorem weakRoot_ne_top_of_quantity_ne_top {P : Measure (CoeffSpace d)}

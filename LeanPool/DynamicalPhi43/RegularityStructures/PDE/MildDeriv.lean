@@ -93,8 +93,8 @@ theorem exists_norm_le_of_continuous {X : Type*} [SeminormedAddCommGroup X] {f :
 
 theorem torusRep_mem_Icc (x : Torus3) : torusRep x ∈ Icc (0 : Fin 3 → ℝ) 1 := by
   refine ⟨fun i => ?_, fun i => ?_⟩
-  · exact (AddCircle.equivIco (1 : ℝ) 0 (x i)).2.1
-  · have := (AddCircle.equivIco (1 : ℝ) 0 (x i)).2.2
+  · exact (AddCircle.equivIco (1 : ℝ) 0 (x i)).property.1
+  · have := (AddCircle.equivIco (1 : ℝ) 0 (x i)).property.2
     simp only [zero_add] at this
     exact this.le
 
@@ -173,7 +173,7 @@ theorem norm_shift_nemytskii_sub_le {G : C(ℝ × Torus3 × E, E)}
       evalAt (E := E) k (nemytskii (E := Fin 3 → E) (linearisedNonlin DG u hu) s (w s))) x =
       (G (s, x + torusProj k, u s (x + torusProj k)) - G (s, x, u s x) -
         DG (s, x, u s x) (k, Δ)) + DG (s, x, u s x) (0, e x) := by
-    simp only [ContinuousMap.sub_apply, torusShift_apply, nemytskii_apply, evalAt_apply_apply,
+    simp only [sub_apply, torusShift_apply, nemytskii_apply, evalAt_apply_apply,
       hlin, hex]
     have : DG (s, x, u s x) (k, Δ) = DG (s, x, u s x) (k, ofPartials (w s x) k) +
         DG (s, x, u s x) (0, Δ - ofPartials (w s x) k) := by

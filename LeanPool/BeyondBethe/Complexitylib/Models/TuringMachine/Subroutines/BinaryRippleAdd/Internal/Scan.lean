@@ -386,11 +386,14 @@ private theorem binaryRippleAddScanTM_suffix_reachesIn {n : ℕ}
         hdistinct carry rhs emitted inp₀ work₀ out₀ hlhs hrhs hresult
         hresultStart hinput hother houtput
     | cons lhsBit lhsTail =>
+      have hlhsBit : decide ((work₀ lhsIdx).read = Γ.one) = lhsBit := by
+        rw [hlhs.read_cons]
+        cases lhsBit <;> rfl
+      have hlhsNotBlank : (work₀ lhsIdx).read ≠ Γ.blank := by
+        rw [hlhs.read_cons]
+        cases lhsBit <;> decide
       cases rhs with
       | nil =>
-          have hlhsBit : decide ((work₀ lhsIdx).read = Γ.one) = lhsBit := by
-            rw [hlhs.read_cons]
-            cases lhsBit <;> rfl
           have hrhsBit : decide ((work₀ rhsIdx).read = Γ.one) = false := by
             rw [hrhs.read_nil]
             decide
@@ -398,14 +401,6 @@ private theorem binaryRippleAddScanTM_suffix_reachesIn {n : ℕ}
           let nextCarry := BinaryRippleAdd.carryBit carry lhsBit false
           let work₁ := binaryRippleAddScanAdvanceWork lhsIdx rhsIdx resultIdx
             sum work₀
-          have hactive : ¬((work₀ lhsIdx).read = Γ.blank ∧
-              (work₀ rhsIdx).read = Γ.blank) := by
-            intro hblank
-            rw [hlhs.read_cons] at hblank
-            cases lhsBit <;> simp [Γ.ofBool] at hblank
-          have hlhsNotBlank : (work₀ lhsIdx).read ≠ Γ.blank := by
-            rw [hlhs.read_cons]
-            cases lhsBit <;> decide
           have hstep :
               (binaryRippleAddScanTM lhsIdx rhsIdx resultIdx).step
                 { state := .scan carry, input := inp₀, work := work₀,
@@ -417,7 +412,7 @@ private theorem binaryRippleAddScanTM_suffix_reachesIn {n : ℕ}
                     output := out₀ } := by
             simpa [hlhsBit, hrhsBit, sum, nextCarry, work₁] using
               binaryRippleAddScanTM_step_active lhsIdx rhsIdx resultIdx carry
-                inp₀ work₀ out₀ hactive hinput hlhs.read_ne_start
+                inp₀ work₀ out₀ (fun h ↦ hlhsNotBlank h.1) hinput hlhs.read_ne_start
                 hrhs.read_ne_start hother houtput
           have hlhs₁ : (work₁ lhsIdx).HasBinarySuffix lhsTail := by
             simpa [work₁, binaryRippleAddScanAdvanceWork,
@@ -467,9 +462,6 @@ private theorem binaryRippleAddScanTM_suffix_reachesIn {n : ℕ}
             rw [hfinalOther i hil hir hires]
             simp [work₁, binaryRippleAddScanAdvanceWork, hil, hir, hires]
       | cons rhsBit rhsTail =>
-          have hlhsBit : decide ((work₀ lhsIdx).read = Γ.one) = lhsBit := by
-            rw [hlhs.read_cons]
-            cases lhsBit <;> rfl
           have hrhsBit : decide ((work₀ rhsIdx).read = Γ.one) = rhsBit := by
             rw [hrhs.read_cons]
             cases rhsBit <;> rfl
@@ -477,14 +469,6 @@ private theorem binaryRippleAddScanTM_suffix_reachesIn {n : ℕ}
           let nextCarry := BinaryRippleAdd.carryBit carry lhsBit rhsBit
           let work₁ := binaryRippleAddScanAdvanceWork lhsIdx rhsIdx resultIdx
             sum work₀
-          have hactive : ¬((work₀ lhsIdx).read = Γ.blank ∧
-              (work₀ rhsIdx).read = Γ.blank) := by
-            intro hblank
-            rw [hlhs.read_cons] at hblank
-            cases lhsBit <;> simp [Γ.ofBool] at hblank
-          have hlhsNotBlank : (work₀ lhsIdx).read ≠ Γ.blank := by
-            rw [hlhs.read_cons]
-            cases lhsBit <;> decide
           have hrhsNotBlank : (work₀ rhsIdx).read ≠ Γ.blank := by
             rw [hrhs.read_cons]
             cases rhsBit <;> decide
@@ -499,7 +483,7 @@ private theorem binaryRippleAddScanTM_suffix_reachesIn {n : ℕ}
                     output := out₀ } := by
             simpa [hlhsBit, hrhsBit, sum, nextCarry, work₁] using
               binaryRippleAddScanTM_step_active lhsIdx rhsIdx resultIdx carry
-                inp₀ work₀ out₀ hactive hinput hlhs.read_ne_start
+                inp₀ work₀ out₀ (fun h ↦ hlhsNotBlank h.1) hinput hlhs.read_ne_start
                 hrhs.read_ne_start hother houtput
           have hlhs₁ : (work₁ lhsIdx).HasBinarySuffix lhsTail := by
             simpa [work₁, binaryRippleAddScanAdvanceWork,

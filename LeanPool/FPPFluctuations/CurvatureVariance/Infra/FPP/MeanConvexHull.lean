@@ -90,7 +90,7 @@ theorem skeleton_term_le {C c a μhi M r n Kr : ℝ} (q : ℕ) (hC : 0 ≤ C) (h
         (Real.sqrt (((m : ℝ) + 2) * M * (μhi + 5) / (c * a)) * meanRate r) ^ 2 / (Kr + 1)))) ≤
       (((2 + r) ^ (m + 2))⁻¹) ^ q := by
     refine (Real.exp_le_exp.2 (neg_le_neg hexp)).trans_eq ?_
-    rw [← mul_neg, Real.exp_nat_mul, Real.exp_neg, Real.exp_nat_mul, hL, Real.exp_log h2r]
+    rw [← mul_neg, Real.exp_natCast_mul, Real.exp_neg, Real.exp_natCast_mul, hL, Real.exp_log h2r]
   have h2Mr : 0 < 2 * (M * r) + 1 := by linarith only [mul_pos hM0 hr0]
   have hbase : (2 * (M * r) + 1) ^ (m + 1) / (2 + r) ^ (m + 2) ≤ (3 * M) ^ (m + 1) / (2 + r) := by
     rw [pow_succ (2 + r) (m + 1), ← div_div, ← div_pow]
@@ -201,7 +201,7 @@ theorem exists_short_path {ω : Config m} {X : Vertex m} {K : ℕ} {a W : ℝ}
       p.length = K ∧ (walkCost ω p : ℝ) ≤ a * K}) :
     ∃ π : (latticeGraph m).Walk 0 X, π.IsPath ∧ π.length ≤ K ∧ (walkCost ω π : ℝ) < W := by
   obtain ⟨p, hp⟩ := exists_walkCost_lt (ω := ω) (0 : Vertex m) X (ε := 1) one_pos
-  have hπ : (p.toPath : (latticeGraph m).Walk 0 X).IsPath := p.toPath.2
+  have hπ : (p.toPath : (latticeGraph m).Walk 0 X).IsPath := p.toPath.property
   have hcost : (walkCost ω (p.toPath : (latticeGraph m).Walk 0 X) : ℝ) < W := by
     have h1 : (walkCost ω (p.toPath : (latticeGraph m).Walk 0 X) : ℝ) ≤ walkCost ω p := by
       exact_mod_cast walkCost_toPath_le ω p
@@ -285,20 +285,20 @@ theorem exists_mem_convexHull_of_good [IsProbabilityMeasure P]
     (hI : ∀ u v : Vertex m, Integrable (fun ω => (passageTime ω u v : ℝ)) P)
     {μ : PtNorm m}
     (hμ : IsTimeConstant P μ)
-    {μlo μhi a K₀ C₂ : ℝ} (hlo0 : 0 < μlo) (hμhi : 0 < μhi) (hlo : ∀ x, μlo * ‖x‖ ≤ μ.1 x)
-    (hhi : ∀ x, μ.1 x ≤ μhi * ‖x‖) (hloK₀ : μlo * K₀ = 4 * (μhi + 2)) (hK₀0 : 0 < K₀)
+    {μlo μhi a K₀ C₂ : ℝ} (hlo0 : 0 < μlo) (hμhi : 0 < μhi) (hlo : ∀ x, μlo * ‖x‖ ≤ μ.val x)
+    (hhi : ∀ x, μ.val x ≤ μhi * ‖x‖) (hloK₀ : μlo * K₀ = 4 * (μhi + 2)) (hK₀0 : 0 < K₀)
     (hC₂0 : 0 ≤ C₂) {x : Pt m} (hr1 : 1 ≤ ‖x‖)
     (hDr : C₂ * meanRate ‖x‖ ≤ μlo * K₀ * ‖x‖ / 2)
     {n K : ℕ} (hn4 : (4 : ℝ) ≤ n) {X : Vertex m} (hpX : point X = (n : ℝ) • x) (hK1 : 1 ≤ K)
-    (hKa : (n : ℝ) * (μ.1 x + 1) + 1 ≤ a * K) {ω : Config m}
-    (hT1 : (passageTime ω 0 X : ℝ) ≤ n * (μ.1 x + 1))
+    (hKa : (n : ℝ) * (μ.val x + 1) + 1 ≤ a * K) {ω : Config m}
+    (hT1 : (passageTime ω 0 X : ℝ) ≤ n * (μ.val x + 1))
     (h₂ : ω ∉ {ω : Config m | ∃ (v : Vertex m) (p : (latticeGraph m).Walk 0 v), p.IsPath ∧
       p.length = K ∧ (walkCost ω p : ℝ) ≤ a * K})
     (h₃ : ω ∉ skeletonBadUnion P X ((K₀ + 1) * ‖x‖) K (C₂ * meanRate ‖x‖)) :
-    ∃ v : ℝ, v ≤ μ.1 x + (C₂ + 2) * meanRate ‖x‖ ∧
+    ∃ v : ℝ, v ≤ μ.val x + (C₂ + 2) * meanRate ‖x‖ ∧
       (x, v) ∈ convexHull ℝ (liftedPoints (meanTime P) ((K₀ + 1) * ‖x‖)) := by
   set r : ℝ := ‖x‖ with hr
-  set W : ℝ := (n : ℝ) * (μ.1 x + 1) + 1 with hWdef
+  set W : ℝ := (n : ℝ) * (μ.val x + 1) + 1 with hWdef
   set D : ℝ := C₂ * meanRate r with hD
   have hD0 : 0 ≤ D := mul_nonneg hC₂0 (meanRate_nonneg r)
   have hn0 : (0 : ℝ) < n := by linarith only [hn4]
@@ -329,7 +329,7 @@ theorem exists_mem_convexHull_of_good [IsProbabilityMeasure P]
     have hj' := hlong j hj
     calc μlo * K₀ * r = μlo * (K₀ * r) := by ring
       _ ≤ μlo * ‖point (d j)‖ := mul_le_mul_of_nonneg_left hj' hlo0.le
-      _ ≤ μ.1 (point (d j)) := hlo _
+      _ ≤ μ.val (point (d j)) := hlo _
       _ ≤ meanTime P (d j) := le_meanTime hT hI hμ _
   have hqn : q ≤ n := steps_le hn4 hr1 hμhi (hhi x) hloK₀ hDr hlow hS hcost
   have hmem := mem_convexHull_of_sum (h := meanTime P) meanTime_zero hqn (by exact_mod_cast hn0)
@@ -348,11 +348,11 @@ theorem convexHullApprox_meanTime [IsProbabilityMeasure P]
     (hE : ∀ e : Edge m, Integrable (fun ω : Config m => (ω e : ℝ)) P)
     {μ : PtNorm m}
     (hμ : IsTimeConstant P μ)
-    {μlo μhi : ℝ} (hlo0 : 0 < μlo) (hhi0 : 0 < μhi) (hlo : ∀ x, μlo * ‖x‖ ≤ μ.1 x)
-    (hhi : ∀ x, μ.1 x ≤ μhi * ‖x‖)
+    {μlo μhi : ℝ} (hlo0 : 0 < μlo) (hhi0 : 0 < μhi) (hlo : ∀ x, μlo * ‖x‖ ≤ μ.val x)
+    (hhi : ∀ x, μ.val x ≤ μhi * ‖x‖)
     {a c₀ : ℝ} (ha : 0 < a) (ha1 : a ≤ 1) (hc₀ : 0 < c₀) (hcheap : CheapPaths P a c₀)
     {C c : ℝ} (hC : 0 ≤ C) (hc : 0 < c) (hlow : MinCostLowerTail P C c) :
-    ∃ M C₁ r₀ : ℝ, 0 < M ∧ 0 ≤ C₁ ∧ 0 < r₀ ∧ ConvexHullApprox (meanTime P) μ.1 M C₁ r₀ := by
+    ∃ M C₁ r₀ : ℝ, 0 < M ∧ 0 ≤ C₁ ∧ 0 < r₀ ∧ ConvexHullApprox (meanTime P) μ.val M C₁ r₀ := by
   obtain ⟨K₀, hK₀⟩ : ∃ K₀ : ℝ, K₀ = 4 * (μhi + 2) / μlo := ⟨_, rfl⟩
   have hK₀0 : 0 < K₀ := by rw [hK₀]; positivity
   have hloK₀ : μlo * K₀ = 4 * (μhi + 2) := by rw [hK₀]; field_simp
@@ -375,9 +375,9 @@ theorem convexHullApprox_meanTime [IsProbabilityMeasure P]
   have hk0 : (0 : ℝ) < k := Nat.cast_pos.2 hk
   have hpz : point z = (k : ℝ) • x := by
     rw [hx, smul_smul, mul_inv_cancel₀ hk0.ne', one_smul]
-  have hμz : μ.1 (point z) = k * μ.1 x := by
+  have hμz : μ.val (point z) = k * μ.val x := by
     rw [hpz, map_smul_eq_mul, Real.norm_eq_abs, abs_of_pos hk0]
-  have hμx0 : 0 ≤ μ.1 x := apply_nonneg _ _
+  have hμx0 : 0 ≤ μ.val x := apply_nonneg _ _
   have hDr : C₂ * meanRate ‖x‖ ≤ μlo * K₀ * ‖x‖ / 2 := by
     have h := hr₂ ‖x‖ hr2
     calc C₂ * meanRate ‖x‖ ≤ (C₂ + 1) * meanRate ‖x‖ :=
@@ -399,7 +399,7 @@ theorem convexHullApprox_meanTime [IsProbabilityMeasure P]
   have hN4 : 4 ≤ N := hN ▸ (le_max_right _ _).trans (le_max_left _ _)
   have hN3 : 3 / c₀ ≤ (N : ℝ) :=
     (Nat.le_ceil _).trans (by exact_mod_cast (hN ▸ le_max_right _ _ : ⌈3 / c₀⌉₊ ≤ N))
-  have hB1 : P {ω | (N : ℝ) * (μ.1 (point z) + k) < passageTime ω 0 (N • z)} ≤
+  have hB1 : P {ω | (N : ℝ) * (μ.val (point z) + k) < passageTime ω 0 (N • z)} ≤
       ENNReal.ofReal (1 / 4) := (hN₁ N (hN ▸ (le_max_left _ _).trans (le_max_left _ _))).le
   obtain ⟨n, hndef⟩ : ∃ n : ℕ, n = N * k := ⟨_, rfl⟩
   have hn : (n : ℝ) = N * k := by rw [hndef]; push_cast; ring
@@ -425,7 +425,7 @@ theorem convexHullApprox_meanTime [IsProbabilityMeasure P]
     rw [hXn] at h
     exact (mul_pos hn0 hr0).ne' h
   -- the cheap-path length
-  obtain ⟨Y, hY⟩ : ∃ Y : ℝ, Y = ((n : ℝ) * (μ.1 x + 1) + 1) / a := ⟨_, rfl⟩
+  obtain ⟨Y, hY⟩ : ∃ Y : ℝ, Y = ((n : ℝ) * (μ.val x + 1) + 1) / a := ⟨_, rfl⟩
   have hY0 : 0 < Y := by
     rw [hY]
     exact div_pos (add_pos_of_nonneg_of_pos
@@ -436,21 +436,21 @@ theorem convexHullApprox_meanTime [IsProbabilityMeasure P]
   have hKY' : (K : ℝ) < Y + 2 := by
     rw [hK]; push_cast; linarith only [Nat.ceil_lt_add_one hY0.le]
   have hK1 : 1 ≤ K := by rw [hK]; omega
-  have hKa : (n : ℝ) * (μ.1 x + 1) + 1 ≤ a * K := by
-    have e : (n : ℝ) * (μ.1 x + 1) + 1 = a * Y := by rw [hY]; field_simp
+  have hKa : (n : ℝ) * (μ.val x + 1) + 1 ≤ a * K := by
+    have e : (n : ℝ) * (μ.val x + 1) + 1 = a * Y := by rw [hY]; field_simp
     rw [e]; exact mul_le_mul_of_nonneg_left (by linarith only [hKY]) ha.le
   have hKbound : a * ((K : ℝ) + 1) ≤ (μhi + 5) * n * ‖x‖ := by
     have h1 : a * ((K : ℝ) + 1) ≤ a * (Y + 3) :=
       mul_le_mul_of_nonneg_left (by linarith only [hKY']) ha.le
-    have h2 : a * (Y + 3) = (n : ℝ) * (μ.1 x + 1) + 1 + 3 * a := by rw [hY]; field_simp
-    have h3 : (n : ℝ) * μ.1 x ≤ n * (μhi * ‖x‖) := mul_le_mul_of_nonneg_left (hhi x) hn0.le
+    have h2 : a * (Y + 3) = (n : ℝ) * (μ.val x + 1) + 1 + 3 * a := by rw [hY]; field_simp
+    have h3 : (n : ℝ) * μ.val x ≤ n * (μhi * ‖x‖) := mul_le_mul_of_nonneg_left (hhi x) hn0.le
     have h4 : (n : ℝ) ≤ n * ‖x‖ := le_mul_of_one_le_right hn0.le hr1
     have h5 : (1 : ℝ) ≤ n * ‖x‖ := by
       calc (1 : ℝ) = 1 * 1 := by ring
         _ ≤ n * ‖x‖ := mul_le_mul (by linarith only [hn4]) hr1 zero_le_one hn0.le
     have e1 : (n : ℝ) * (μhi * ‖x‖) = μhi * n * ‖x‖ := by ring
     have e2 : (μhi + 5) * n * ‖x‖ = μhi * n * ‖x‖ + 5 * (n * ‖x‖) := by ring
-    have e3 : (n : ℝ) * (μ.1 x + 1) = n * μ.1 x + n := by ring
+    have e3 : (n : ℝ) * (μ.val x + 1) = n * μ.val x + n := by ring
     linarith only [h1, h2, h3, h4, h5, e1, e2, e3, ha1]
   have hB2 : P {ω | ∃ (v : Vertex m) (p : (latticeGraph m).Walk 0 v), p.IsPath ∧ p.length = K ∧
       (walkCost ω p : ℝ) ≤ a * K} ≤ ENNReal.ofReal (1 / 4) := by
@@ -458,7 +458,7 @@ theorem convexHullApprox_meanTime [IsProbabilityMeasure P]
     have hYn : (n : ℝ) ≤ Y := by
       rw [hY, le_div_iff₀ ha]
       have h1 : (n : ℝ) * a ≤ n := mul_le_of_le_one_right hn0.le ha1
-      have h2 : (n : ℝ) ≤ n * (μ.1 x + 1) :=
+      have h2 : (n : ℝ) ≤ n * (μ.val x + 1) :=
         le_mul_of_one_le_right hn0.le (by linarith only [hμx0])
       linarith only [h1, h2]
     have hcK : 3 ≤ c₀ * K := by
@@ -472,11 +472,11 @@ theorem convexHullApprox_meanTime [IsProbabilityMeasure P]
     hXn hKbound hρ
   rw [← hC₂] at hB3
   obtain ⟨ω, hω₁, hω₂, hω₃⟩ := exists_not_mem_of_measure_le hB1 hB2 hB3
-  have hT1 : (passageTime ω 0 (N • z) : ℝ) ≤ n * (μ.1 x + 1) := by
-    have h : ¬ ((N : ℝ) * (μ.1 (point z) + k) < passageTime ω 0 (N • z)) := hω₁
+  have hT1 : (passageTime ω 0 (N • z) : ℝ) ≤ n * (μ.val x + 1) := by
+    have h : ¬ ((N : ℝ) * (μ.val (point z) + k) < passageTime ω 0 (N • z)) := hω₁
     rw [not_lt, hμz] at h
-    calc (passageTime ω 0 (N • z) : ℝ) ≤ (N : ℝ) * (k * μ.1 x + k) := h
-      _ = n * (μ.1 x + 1) := by rw [hn]; ring
+    calc (passageTime ω 0 (N • z) : ℝ) ≤ (N : ℝ) * (k * μ.val x + k) := h
+      _ = n * (μ.val x + 1) := by rw [hn]; ring
   exact exists_mem_convexHull_of_good hT hI hμ hlo0 hhi0 hlo hhi hloK₀ hK₀0 hC₂0 hr1 hDr hn4 hpX
     hK1 hKa hT1 hω₂ hω₃
 

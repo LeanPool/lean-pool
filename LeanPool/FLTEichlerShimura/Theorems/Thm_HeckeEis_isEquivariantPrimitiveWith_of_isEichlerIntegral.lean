@@ -86,7 +86,7 @@ theorem SolMain.p1b
     IsEquivariantPrimitiveWith ((binaryFormRepSL ℂ n).comp Γ.subtype) F := by
   intro γ
   have hslash := hF.slash (γ : SL(2, ℤ))
-  rw [hf _ γ.2] at hslash
+  rw [hf _ γ.property] at hslash
   obtain ⟨v, hv⟩ := hslash.exists_sub_eq_const hF
   refine ⟨binaryFormRepSL ℂ n (γ : SL(2, ℤ)) v, fun τ => ?_⟩
   change F ((γ : SL(2, ℤ)) • τ) - binaryFormRepSL ℂ n (γ : SL(2, ℤ)) (F τ) = _

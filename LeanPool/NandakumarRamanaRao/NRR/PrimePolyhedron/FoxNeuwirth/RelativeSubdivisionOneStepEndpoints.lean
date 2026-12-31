@@ -286,7 +286,7 @@ theorem lowerOccurrence_exhaustive
   | succ n =>
     rcases o with ⟨⟨q, r⟩, j⟩
     have hlocal : ∀ i : Fin (n + 1),
-        (RelativeSubdivisionCylinderCombinatorics.vertex n r (j.succAbove i)).2.1 = 0 := by
+        (RelativeSubdivisionCylinderCombinatorics.vertex n r (j.succAbove i)).2.val = 0 := by
       intro i
       simpa [RelativeSubdivisionOneStepCells.cellSystem, RelativeAffineCellSystem.facetSignature,
         RelativeSubdivisionOneStepCells.vertex, RelativeSubdivisionOneStepCells.chart,
@@ -313,7 +313,7 @@ theorem upperOccurrence_exhaustive
   | succ n =>
     rcases o with ⟨⟨q, r⟩, j⟩
     have hlocal : ∀ i : Fin (n + 1),
-        (RelativeSubdivisionCylinderCombinatorics.vertex n r (j.succAbove i)).2.1 = 1 := by
+        (RelativeSubdivisionCylinderCombinatorics.vertex n r (j.succAbove i)).2.val = 1 := by
       intro i
       simpa [RelativeSubdivisionOneStepCells.cellSystem, RelativeAffineCellSystem.facetSignature,
         RelativeSubdivisionOneStepCells.vertex, RelativeSubdivisionOneStepCells.chart,

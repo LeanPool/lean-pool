@@ -450,15 +450,15 @@ theorem metric_order_coefficients_finite
       (planeDiagonalGradientCoefficient (h := h) K D (fun _ t z => G t z - 1) v u d) ≠ ⊤ := by
   by_cases huv : u = v
   · subst u
-    by_cases hd : d.1 = 2
+    by_cases hd : d.val = 2
     · have heq : planeDiagonalGradientCoefficient (h := h) K D (fun _ t z => G t z - 1) v v d =
-          fun t z => metricFlux (h := h) (G t z - 1) (d.1 - 1) (a := v) rfl (by omega) := by
+          fun t z => metricFlux (h := h) (G t z - 1) (d.val - 1) (a := v) rfl (by omega) := by
         funext t x
         exact planeDiagonalGradientCoefficient_self_eq_metricFlux K D (fun _ t z => G t z - 1) v d
           hd t x
       rw [heq]
       exact metricFlux_deviation_coefficientSeminorm_ne_top ρ (K v) a b G hG M hb
-        (d.1 - 1) rfl (by omega)
+        (d.val - 1) rfl (by omega)
     · have hz : planeDiagonalGradientCoefficient (h := h) K D (fun _ t z => G t z - 1) v v d = 0 :=
         by
         funext t x
@@ -479,10 +479,10 @@ theorem metric_order_coefficient_contDiff
       (planeDiagonalGradientCoefficient (h := h) K D (fun _ t z => G t z - 1) v u d t) := by
   by_cases huv : u = v
   · subst u
-    by_cases hd : d.1 = 2
+    by_cases hd : d.val = 2
     · have heq : planeDiagonalGradientCoefficient (h := h) K D
           (fun _ t z => G t z - 1) v v d t =
-          fun z => metricFlux (h := h) (G t z - 1) (d.1 - 1) (a := v) rfl (by omega) := by
+          fun z => metricFlux (h := h) (G t z - 1) (d.val - 1) (a := v) rfl (by omega) := by
         funext x
         exact planeDiagonalGradientCoefficient_self_eq_metricFlux K D
           (fun _ t z => G t z - 1) v d hd t x
@@ -700,7 +700,7 @@ theorem materialChartDrift_measurable_window {φ : ℝ → Vec 2 → ℝ}
     Measurable (fun p : Icc a b × Vec 2 =>
       chartVector hφ s (fun r x => v r x - streamVel φ r x) p.1 p.2) := by
   have hm : Measurable (fun p : Icc a b × Vec 2 => ((p.1 : ℝ), p.2)) :=
-    (measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd
+    (measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd
   have hg := (materialChartDrift_smooth hφ s v hv).continuous.measurable
   have hp := hg.comp hm
   exact hp
@@ -709,7 +709,7 @@ theorem viscousChartMetric_measurable_window {φ : ℝ → Vec 2 → ℝ}
     (hφ : IsAdmissibleStream φ) (s ν a b : ℝ) :
     Measurable (fun p : Icc a b × Vec 2 => ν • chartMetric hφ s p.1 p.2) := by
   have hm : Measurable (fun p : Icc a b × Vec 2 => ((p.1 : ℝ), p.2)) :=
-    (measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd
+    (measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd
   apply Measurable.of_eval_matrix
   intro i j
   have he : (fun p : ℝ × Vec 2 => (ν • chartMetric hφ s p.1 p.2) i j) =

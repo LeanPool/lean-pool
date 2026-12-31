@@ -59,13 +59,13 @@ end RayleighMap
 /-- Restrict a test family to a predicate without changing its numerical data. -/
 def restrict (F : TestFamily.{u}) (p : F.Test → Prop) : TestFamily.{u} where
   Test := {f : F.Test // p f}
-  variance f := F.variance f.1
-  energy f := F.energy f.1
+  variance f := F.variance f.val
+  energy f := F.energy f.val
 
 /-- Inclusion of a restricted test family into the original family. -/
 def restrictMap (F : TestFamily.{u}) (p : F.Test → Prop) :
     RayleighMap (F.restrict p) F where
-  toFun f := f.1
+  toFun f := f.val
   variance_le _ := le_rfl
   energy_le _ := le_rfl
 

@@ -38,7 +38,7 @@ theorem lintegral_incomingKernel_fused_le {n : ℕ} (α : CollisionPair n) {t : 
   apply ENNReal.ofReal_le_ofReal
   have he : 2 * Real.pi * (2 * t) = 4 * Real.pi * t := by ring
   simpa only [he] using heatKernel_le_at_zero (by positivity : 0 ≤ 2 * t)
-    (x α.1.2 - x α.1.1)
+    (x α.val.2 - x α.val.1)
 
 /-- Incoming trace bound from the full configuration space to the fused space. -/
 theorem incomingKernel_l2_sq_le {n : ℕ} (α : CollisionPair n) {t : ℝ}

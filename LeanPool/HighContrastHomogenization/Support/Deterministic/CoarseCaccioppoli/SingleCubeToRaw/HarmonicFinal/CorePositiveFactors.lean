@@ -175,45 +175,34 @@ constant `(Fintype.card (Fin d) : ℝ) * C`.
 
 This is the note-faithful bridge: it proves the local recurrence on the
 Chapter-3 radius sequence before the recurrence is summed. -/
-theorem
-    CoarseCaccioppoliBoundaryCanonicalHarmonicVectorNoteRawBridge.of_coefficientBounds
+theorem CoarseCaccioppoliBoundaryCanonicalHarmonicVectorNoteRawBridge.of_coefficientBounds
     {d : ℕ} [NeZero d] (Q : TriadicCube d) (a : CoeffField d)
     (s t C uL2Sq : ℝ) {lam Lam : ℝ}
     (baseEnergy : Vec d → ℝ)
     (w : ℝ → ℝ → AHarmonicFunction a (openCubeSet Q))
     (hC : 0 < C) (hs : 0 < s) (ht : 0 < t) (hst : s + t < 1)
-    (hbase_int :
-      MeasureTheory.IntegrableOn baseEnergy (cubeSet Q) MeasureTheory.volume)
-    (hinner_energy_le :
-      ∀ ⦃ρ₁ ρ₂ : ℝ⦄, (1 / 3 : ℝ) ≤ ρ₁ → ρ₁ < ρ₂ → ρ₂ ≤ 1 →
+    (hbase_int : MeasureTheory.IntegrableOn baseEnergy (cubeSet Q) MeasureTheory.volume)
+    (hinner_energy_le : ∀ ⦃ρ₁ ρ₂ : ℝ⦄, (1 / 3 : ℝ) ≤ ρ₁ → ρ₁ < ρ₂ → ρ₂ ≤ 1 →
         ∀ x ∈ scaledClosedCubeSet Q ρ₁,
           baseEnergy x ≤ scalarVariationEnergyIntegrand a (w ρ₁ ρ₂) x)
-    (henergyAvg :
-      ∀ ⦃ρ₁ ρ₂ : ℝ⦄, (1 / 3 : ℝ) ≤ ρ₁ → ρ₁ < ρ₂ → ρ₂ ≤ 1 →
+    (henergyAvg : ∀ ⦃ρ₁ ρ₂ : ℝ⦄, (1 / 3 : ℝ) ≤ ρ₁ → ρ₁ < ρ₂ → ρ₂ ≤ 1 →
         cubeAverage Q (fun x => scalarVariationEnergyIntegrand a (w ρ₁ ρ₂) x) =
           coarseCaccioppoliLocalizedEnergyRadiusProfile Q baseEnergy ρ₂)
-    (hfluxEnergy :
-      ∀ ⦃ρ₁ ρ₂ : ℝ⦄, (1 / 3 : ℝ) ≤ ρ₁ → ρ₁ < ρ₂ → ρ₂ ≤ 1 →
+    (hfluxEnergy : ∀ ⦃ρ₁ ρ₂ : ℝ⦄, (1 / 3 : ℝ) ≤ ρ₁ → ρ₁ < ρ₂ → ρ₂ ≤ 1 →
         CoarseCaccioppoliFluxEnergyControls Q a s
           (fun x => matVecMul (a x) ((w ρ₁ ρ₂).toH1.grad x))
           (fun x => scalarVariationEnergyIntegrand a (w ρ₁ ρ₂) x))
-    (hpositiveFactors :
-      CoarseCaccioppoliBoundaryCanonicalGradientPositiveFactors Q a w)
-    (hgrad :
-      ∀ ⦃ρ₁ ρ₂ : ℝ⦄, (1 / 3 : ℝ) ≤ ρ₁ → ρ₁ < ρ₂ → ρ₂ ≤ 1 →
+    (hpositiveFactors : CoarseCaccioppoliBoundaryCanonicalGradientPositiveFactors Q a w)
+    (hgrad : ∀ ⦃ρ₁ ρ₂ : ℝ⦄, (1 / 3 : ℝ) ≤ ρ₁ → ρ₁ < ρ₂ → ρ₂ ≤ 1 →
         CubeAverageGradientEnergyControl Q a (fun x => (w ρ₁ ρ₂).toH1.grad x)
           (fun x => scalarVariationEnergyIntegrand a (w ρ₁ ρ₂) x))
-    (hprojected :
-      CoarseCaccioppoliBoundaryCanonicalGradientProjectedPoincareVectorFamily Q a C w)
-    (hrawcoeff :
-      CoarseCaccioppoliBoundaryCanonicalHarmonicRawCoefficientBounds Q a s t
+    (hprojected : CoarseCaccioppoliBoundaryCanonicalGradientProjectedPoincareVectorFamily Q a C w)
+    (hrawcoeff : CoarseCaccioppoliBoundaryCanonicalHarmonicRawCoefficientBounds Q a s t
         ((Fintype.card (Fin d) : ℝ) * C) uL2Sq w)
     (hEll : IsEllipticFieldOn lam Lam (openCubeSet Q) a)
-    (hSigmaSum_t :
-      Summable (fun n : ℕ =>
+    (hSigmaSum_t : Summable (fun n : ℕ =>
         geometricWeight t 1 n *
-          Real.rpow (maxDescendantSigmaStarInvNormAtScale Q (Q.scale - (n : ℤ)) a)
-            (1 / 2 : ℝ))) :
+          Real.rpow (maxDescendantSigmaStarInvNormAtScale Q (Q.scale - (n : ℤ)) a) (1 / 2 : ℝ))) :
     CoarseCaccioppoliBoundaryCanonicalHarmonicVectorNoteRawBridge
       Q a s t C uL2Sq baseEnergy := by
   let Ceff : ℝ := (Fintype.card (Fin d) : ℝ) * C
@@ -240,9 +229,7 @@ theorem
   let U : ℝ → ℝ → ℝ := coarseCaccioppoliCanonicalHarmonicL2Profile Q a w
   let A1 : ℝ → ℝ → ℝ := coarseCaccioppoliCanonicalGradientAcircOne Q a
   let AS : ℝ → ℝ → ℝ := coarseCaccioppoliCanonicalGradientAcircOneSub Q a s
-  have hGcirc1 :
-      ∀ ⦃ρ₁ ρ₂ : ℝ⦄, (1 / 3 : ℝ) ≤ ρ₁ → ρ₁ < ρ₂ → ρ₂ ≤ 1 →
-        ∀ i : Fin d, ∀ N : ℕ,
+  have hGcirc1 : ∀ ⦃ρ₁ ρ₂ : ℝ⦄, (1 / 3 : ℝ) ≤ ρ₁ → ρ₁ < ρ₂ → ρ₂ ≤ 1 → ∀ i : Fin d, ∀ N : ℕ,
           cubeBesovCircPartialNorm Q 1 (2 : ℝ≥0∞) (1 : ℝ≥0∞) N
               (fun x => (w ρ₁ ρ₂).toH1.grad x i) ≤
             A1 ρ₁ ρ₂ *
@@ -253,9 +240,7 @@ theorem
       canonicalGradientComponentBoundFromEnergy Q a (r := 1) (by norm_num)
         (hfluxEnergy hρ₁ hlt hρ₂).1 (hfluxEnergy hρ₁ hlt hρ₂).2.1
         (hgrad hρ₁ hlt hρ₂) hSigmaSum_one i N
-  have hGcircS :
-      ∀ ⦃ρ₁ ρ₂ : ℝ⦄, (1 / 3 : ℝ) ≤ ρ₁ → ρ₁ < ρ₂ → ρ₂ ≤ 1 →
-        ∀ i : Fin d, ∀ N : ℕ,
+  have hGcircS : ∀ ⦃ρ₁ ρ₂ : ℝ⦄, (1 / 3 : ℝ) ≤ ρ₁ → ρ₁ < ρ₂ → ρ₂ ≤ 1 → ∀ i : Fin d, ∀ N : ℕ,
           cubeBesovCircPartialNorm Q (1 - s) (2 : ℝ≥0∞) (1 : ℝ≥0∞) N
               (fun x => (w ρ₁ ρ₂).toH1.grad x i) ≤
             AS ρ₁ ρ₂ *
@@ -278,9 +263,7 @@ theorem
     simpa [ρ₂] using (coarseCaccioppoliRadiusSequence_mem_Icc (n + 1)).2
   let ηρ : QuantitativeCubeCutoff Q ρ₁ ρ₂ :=
     coarseCaccioppoliCanonicalQuantitativeCutoff Q hρ₁ hlt
-  have hlowerρ :
-      coarseCaccioppoliLocalizedEnergyRadiusProfile Q baseEnergy ρ₁ ≤
-        cubeAverage Q
+  have hlowerρ : coarseCaccioppoliLocalizedEnergyRadiusProfile Q baseEnergy ρ₁ ≤ cubeAverage Q
           (fun x =>
             ηρ x * scalarVariationEnergyIntegrand a (w ρ₁ ρ₂) x) := by
     have hlowerCanon :

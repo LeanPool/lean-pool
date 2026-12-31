@@ -375,7 +375,7 @@ theorem symbolLift_zero [FiniteDimensional ℝ E] :
 
 /-- Bilinear repackaging of the symbol. -/
 def symbolBilinear (s : (E →L[ℝ] ℝ) → V → W) : (E →L[ℝ] ℝ) →L[ℝ] V →L[ℝ] W :=
-  compL ℝ V _ W (symbolLift s) ∘L smulRightL ℝ E V
+  compL ℝ V _ W (symbolLift s) ∘L StrongDual.smulRightL ℝ E V
 
 theorem symbolBilinear_apply_def (s : (E →L[ℝ] ℝ) → V → W) (ξ : E →L[ℝ] ℝ) (v : V) :
     symbolBilinear s ξ v = symbolLift s (ξ.smulRight v) := by rfl

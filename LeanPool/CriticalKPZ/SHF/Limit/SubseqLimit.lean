@@ -74,49 +74,49 @@ private noncomputable def polymerTensorTest
 Both are integrable by `RandomMeasure.integrable_vagueTest`. -/
 private theorem vaguePairing_polymerTensor_le_marginal
     (μ : RandomMeasure.PlanePairRadonMeasure) (ν : RandomMeasure.PlaneRadonMeasure)
-    (hmap : Measure.map Prod.fst (μ.1 : Measure (Plane × Plane)) = ν.1)
+    (hmap : Measure.map Prod.fst (μ.val : Measure (Plane × Plane)) = ν.val)
     (f g : C_c(Plane, ℝ)) (hf : ∀ x, 0 ≤ f x) (hg : ∀ y, g y ≤ 1) :
     RandomMeasure.vaguePairing μ (polymerTensorTest f g) ≤
       RandomMeasure.vaguePairing ν f := by
-  change (∫ p, f p.1 * g p.2 ∂μ.1) ≤ ∫ x, f x ∂ν.1
-  have hleft : Integrable (fun p : Plane × Plane => f p.1 * g p.2) μ.1 :=
+  change (∫ p, f p.1 * g p.2 ∂μ.val) ≤ ∫ x, f x ∂ν.val
+  have hleft : Integrable (fun p : Plane × Plane => f p.1 * g p.2) μ.val :=
     RandomMeasure.integrable_vagueTest μ (polymerTensorTest f g)
-  have hfν : Integrable f (Measure.map Prod.fst μ.1) := by
+  have hfν : Integrable f (Measure.map Prod.fst μ.val) := by
     simpa [hmap] using RandomMeasure.integrable_vagueTest ν f
-  have hfirst : Integrable (fun p : Plane × Plane => f p.1) μ.1 :=
+  have hfirst : Integrable (fun p : Plane × Plane => f p.1) μ.val :=
     (integrable_map_measure hfν.aestronglyMeasurable measurable_fst.aemeasurable).mp hfν
   have hpoint (p : Plane × Plane) : f p.1 * g p.2 ≤ f p.1 := by
     calc
       f p.1 * g p.2 ≤ f p.1 * 1 := mul_le_mul_of_nonneg_left (hg p.2) (hf p.1)
       _ = f p.1 := mul_one _
-  have hmapInt : ∫ x, f x ∂Measure.map Prod.fst μ.1 =
-      ∫ p, f p.1 ∂μ.1 :=
+  have hmapInt : ∫ x, f x ∂Measure.map Prod.fst μ.val =
+      ∫ p, f p.1 ∂μ.val :=
     integral_map measurable_fst.aemeasurable hfν.aestronglyMeasurable
   calc
-    ∫ p, f p.1 * g p.2 ∂μ.1 ≤ ∫ p, f p.1 ∂μ.1 := integral_mono hleft hfirst hpoint
-    _ = ∫ x, f x ∂ν.1 := by rw [← hmap]; exact hmapInt.symm
+    ∫ p, f p.1 * g p.2 ∂μ.val ≤ ∫ p, f p.1 ∂μ.val := integral_mono hleft hfirst hpoint
+    _ = ∫ x, f x ∂ν.val := by rw [← hmap]; exact hmapInt.symm
 
 private theorem vaguePairing_polymerTensor_error_le_tail
     (μ : RandomMeasure.PlanePairRadonMeasure) (ν : RandomMeasure.PlaneRadonMeasure)
-    (hmap : Measure.map Prod.fst (μ.1 : Measure (Plane × Plane)) = ν.1)
+    (hmap : Measure.map Prod.fst (μ.val : Measure (Plane × Plane)) = ν.val)
     (f g : C_c(Plane, ℝ)) (hf : ∀ x, 0 ≤ f x) (hf1 : ∀ x, f x ≤ 1)
     (hg : ∀ y, 0 ≤ g y) (hg1 : ∀ y, g y ≤ 1)
     (R : ℝ) (hgone : ∀ y, ‖y‖ ≤ R → g y = 1)
     (A T : Set Plane) (hA : MeasurableSet A) (hT : MeasurableSet T)
     (hsupport : tsupport (f : Plane → ℝ) ⊆ A)
     (hTdef : T = {y : Plane | R ≤ ‖y‖})
-    (hfinite : μ.1 (A ×ˢ T) < ∞) :
+    (hfinite : μ.val (A ×ˢ T) < ∞) :
     RandomMeasure.vaguePairing ν f -
         RandomMeasure.vaguePairing μ (polymerTensorTest f g) ≤
-      (μ.1 (A ×ˢ T)).toReal := by
-  have hfν : Integrable f (Measure.map Prod.fst μ.1) := by
+      (μ.val (A ×ˢ T)).toReal := by
+  have hfν : Integrable f (Measure.map Prod.fst μ.val) := by
     simpa [hmap] using RandomMeasure.integrable_vagueTest ν f
-  have hfirst : Integrable (fun p : Plane × Plane => f p.1) μ.1 :=
+  have hfirst : Integrable (fun p : Plane × Plane => f p.1) μ.val :=
     (integrable_map_measure hfν.aestronglyMeasurable measurable_fst.aemeasurable).mp hfν
-  have htest : Integrable (fun p : Plane × Plane => f p.1 * g p.2) μ.1 :=
+  have htest : Integrable (fun p : Plane × Plane => f p.1 * g p.2) μ.val :=
     RandomMeasure.integrable_vagueTest μ (polymerTensorTest f g)
   let e : Plane × Plane → ℝ := fun p => f p.1 * (1 - g p.2)
-  have hemeas : AEStronglyMeasurable e μ.1 := by
+  have hemeas : AEStronglyMeasurable e μ.val := by
     exact ((f.continuous.comp continuous_fst).mul
       (continuous_const.sub (g.continuous.comp continuous_snd))).aestronglyMeasurable
   have hebound (p : Plane × Plane) : ‖e p‖ ≤ ‖f p.1‖ := by
@@ -129,16 +129,16 @@ private theorem vaguePairing_polymerTensor_error_le_tail
         mul_le_mul_of_nonneg_left hgap1 (hf p.1)
       _ = f p.1 := mul_one _
       _ ≤ ‖f p.1‖ := le_abs_self _
-  have heint : Integrable e μ.1 :=
+  have heint : Integrable e μ.val :=
     hfirst.norm.mono' hemeas (Filter.Eventually.of_forall hebound)
   have hdiff :
       RandomMeasure.vaguePairing ν f -
-          RandomMeasure.vaguePairing μ (polymerTensorTest f g) = ∫ p, e p ∂μ.1 := by
-    change (∫ x, f x ∂ν.1) - ∫ p, f p.1 * g p.2 ∂μ.1 = _
-    have hmapInt : ∫ x, f x ∂Measure.map Prod.fst μ.1 =
-        ∫ p, f p.1 ∂μ.1 :=
+          RandomMeasure.vaguePairing μ (polymerTensorTest f g) = ∫ p, e p ∂μ.val := by
+    change (∫ x, f x ∂ν.val) - ∫ p, f p.1 * g p.2 ∂μ.val = _
+    have hmapInt : ∫ x, f x ∂Measure.map Prod.fst μ.val =
+        ∫ p, f p.1 ∂μ.val :=
       integral_map measurable_fst.aemeasurable hfν.aestronglyMeasurable
-    have hmapInt' : ∫ x, f x ∂ν.1 = ∫ p, f p.1 ∂μ.1 := by
+    have hmapInt' : ∫ x, f x ∂ν.val = ∫ p, f p.1 ∂μ.val := by
       rw [← hmap]
       exact hmapInt
     rw [hmapInt', ← integral_sub hfirst htest]
@@ -173,16 +173,16 @@ private theorem vaguePairing_polymerTensor_error_le_tail
         have hgone' : g p.2 = 1 := hgone p.2 (le_of_lt hyR)
         simp [e, hgone']
   have hindOn : IntegrableOn (fun _ : Plane × Plane => (1 : ℝ))
-      (A ×ˢ T) μ.1 := integrableOn_const hfinite.ne
-  have hind : Integrable ((A ×ˢ T).indicator (fun _ : Plane × Plane => (1 : ℝ))) μ.1 :=
+      (A ×ˢ T) μ.val := integrableOn_const hfinite.ne
+  have hind : Integrable ((A ×ˢ T).indicator (fun _ : Plane × Plane => (1 : ℝ))) μ.val :=
     hindOn.integrable_indicator (hA.prod hT)
   have hle := integral_mono heint hind herror_le_indicator
   calc
     RandomMeasure.vaguePairing ν f -
-        RandomMeasure.vaguePairing μ (polymerTensorTest f g) = ∫ p, e p ∂μ.1 := hdiff
-    _ ≤ ∫ p, (A ×ˢ T).indicator (fun _ => (1 : ℝ)) p ∂μ.1 := hle
-    _ = μ.1.real (A ×ˢ T) := integral_indicator_one (hA.prod hT)
-    _ = (μ.1 (A ×ˢ T)).toReal := rfl
+        RandomMeasure.vaguePairing μ (polymerTensorTest f g) = ∫ p, e p ∂μ.val := hdiff
+    _ ≤ ∫ p, (A ×ˢ T).indicator (fun _ => (1 : ℝ)) p ∂μ.val := hle
+    _ = μ.val.real (A ×ˢ T) := integral_indicator_one (hA.prod hT)
+    _ = (μ.val (A ×ˢ T)).toReal := rfl
 
 private def polymerCutoffPairing (f g : C_c(Plane, ℝ))
     (z : RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) : ℝ :=
@@ -207,13 +207,13 @@ private theorem polymerFinite_clip_error_le_tail
           polymerCutoffPairing f g (polymerPairMarginalRadonMeasure ϑ N s t ω)) ≤
       (polymerMeasure ϑ N s t ω (A ×ˢ T)).toReal := by
   let z := polymerPairMarginalRadonMeasure ϑ N s t ω
-  have hmap : Measure.map Prod.fst (z.1.1 : Measure (Plane × Plane)) = z.2.1 := by
+  have hmap : Measure.map Prod.fst (z.1.val : Measure (Plane × Plane)) = z.2.val := by
     simp [z, polymerPairMarginalRadonMeasure, polymerRadonMeasure,
       polymerMarginalRadonMeasure]
   have hupper := vaguePairing_polymerTensor_le_marginal z.1 z.2 hmap f g hf hg1
   have hdiff : 0 ≤ polymerFlatPairing f z - polymerCutoffPairing f g z := by
     exact sub_nonneg.mpr (by simpa [polymerFlatPairing, polymerCutoffPairing] using hupper)
-  have hfinite' : z.1.1 (A ×ˢ T) < ∞ := by
+  have hfinite' : z.1.val (A ×ˢ T) < ∞ := by
     change polymerMeasure ϑ N s t ω (A ×ˢ T) < ∞
     exact hfinite
   have herror := vaguePairing_polymerTensor_error_le_tail z.1 z.2 hmap f g hf hf1 hg hg1
@@ -228,7 +228,7 @@ private theorem polymerFinite_clip_error_le_tail
     boundedReadoutClip
         (polymerFlatPairing f z - polymerCutoffPairing f g z) ≤
       polymerFlatPairing f z - polymerCutoffPairing f g z := hclip
-    _ ≤ (z.1.1 (A ×ˢ T)).toReal := herror
+    _ ≤ (z.1.val (A ×ˢ T)).toReal := herror
     _ = (polymerMeasure ϑ N s t ω (A ×ˢ T)).toReal := rfl
 
 
@@ -548,8 +548,7 @@ private theorem exists_eventually_polymerPairMarginal_clip_tail
   · simpa [z] using hclipInt
   · simpa [E, A, S, z] using hmassBound
 
-private theorem ae_polymerPairMarginal_cutoff_tendsto
-    (ϑ : ℝ) (D : Set ℝ) (hD0 : ∀ s ∈ D, 0 ≤ s)
+private theorem ae_polymerPairMarginal_cutoff_tendsto (ϑ : ℝ) (D : Set ℝ) (hD0 : ∀ s ∈ D, 0 ≤ s)
     (i : PolymerPairIndex D) (ψ : ℕ → ℕ) (hψ : StrictMono ψ)
     (f : C_c(Plane, ℝ)) (hf : ∀ x, 0 ≤ f x) (hf1 : ∀ x, f x ≤ 1)
     (B : ℝ) (hB : 0 ≤ B)
@@ -564,11 +563,9 @@ private theorem ae_polymerPairMarginal_cutoff_tendsto
       ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.symm⟩
     letI : OpensMeasurableSpace RandomMeasure.PlanePairRadonMeasure :=
       ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.le⟩
-    letI : TopologicalSpace RandomMeasure.PlaneRadonMeasure :=
-      RandomMeasure.vagueTopology Plane
+    letI : TopologicalSpace RandomMeasure.PlaneRadonMeasure := RandomMeasure.vagueTopology Plane
     letI : PolishSpace RandomMeasure.PlaneRadonMeasure := RandomMeasure.vaguePolishSpace
-    letI : BorelSpace RandomMeasure.PlaneRadonMeasure :=
-      ⟨RandomMeasure.eval_eq_vague_borel⟩
+    letI : BorelSpace RandomMeasure.PlaneRadonMeasure := ⟨RandomMeasure.eval_eq_vague_borel⟩
     letI : OpensMeasurableSpace RandomMeasure.PlaneRadonMeasure :=
       ⟨RandomMeasure.eval_eq_vague_borel.symm.le⟩
     letI : PolishSpace
@@ -577,11 +574,8 @@ private theorem ae_polymerPairMarginal_cutoff_tendsto
       (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
     letI : OpensMeasurableSpace
       (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
-    Tendsto
-        (fun n => polymerPairMarginalCoordinateLaw ϑ (ψ n) D i)
-        atTop (𝓝 Q) →
-      ∀ᵐ z ∂(Q : Measure _),
-        Tendsto (fun k : ℕ => polymerCutoffPairing f
+    Tendsto (fun n => polymerPairMarginalCoordinateLaw ϑ (ψ n) D i) atTop (𝓝 Q) →
+      ∀ᵐ z ∂(Q : Measure _), Tendsto (fun k : ℕ => polymerCutoffPairing f
           (polymerTailCutoff (B + 8 + (k : ℝ)) (by
             have hk : (0 : ℝ) ≤ (k : ℝ) := by exact_mod_cast (Nat.zero_le k)
             linarith [hB, hk])) z)
@@ -594,11 +588,9 @@ private theorem ae_polymerPairMarginal_cutoff_tendsto
     ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.symm⟩
   let _ : OpensMeasurableSpace RandomMeasure.PlanePairRadonMeasure :=
     ⟨RandomMeasure.borel_positiveRadonMeasure_eq_comap.le⟩
-  let _ : TopologicalSpace RandomMeasure.PlaneRadonMeasure :=
-    RandomMeasure.vagueTopology Plane
+  let _ : TopologicalSpace RandomMeasure.PlaneRadonMeasure := RandomMeasure.vagueTopology Plane
   let _ : PolishSpace RandomMeasure.PlaneRadonMeasure := RandomMeasure.vaguePolishSpace
-  let _ : BorelSpace RandomMeasure.PlaneRadonMeasure :=
-    ⟨RandomMeasure.eval_eq_vague_borel⟩
+  let _ : BorelSpace RandomMeasure.PlaneRadonMeasure := ⟨RandomMeasure.eval_eq_vague_borel⟩
   let _ : OpensMeasurableSpace RandomMeasure.PlaneRadonMeasure :=
     ⟨RandomMeasure.eval_eq_vague_borel.symm.le⟩
   let _ : PolishSpace
@@ -623,8 +615,7 @@ private theorem ae_polymerPairMarginal_cutoff_tendsto
   have hAcont (k : ℕ) : Continuous (A k) := by
     exact (RandomMeasure.continuous_vaguePairing (polymerTensorTest f (cutoff k))).comp
       continuous_fst
-  have hBcont : Continuous Bfun :=
-    (RandomMeasure.continuous_vaguePairing f).comp continuous_snd
+  have hBcont : Continuous Bfun := (RandomMeasure.continuous_vaguePairing f).comp continuous_snd
   have hAmono (z : RandomMeasure.PlanePairRadonMeasure ×
       RandomMeasure.PlaneRadonMeasure) : Monotone (fun k => A k z) := by
     apply monotone_nat_of_le_succ
@@ -634,22 +625,19 @@ private theorem ae_polymerPairMarginal_cutoff_tendsto
       norm_num
     have hcutMono (y : Plane) : cutoff k y ≤ cutoff (k + 1) y := by
       exact polymerTailCutoff_mono (hradius k) (hradius (k + 1)) hradiusMono y
-    change (∫ p, f p.1 * cutoff k p.2 ∂z.1.1) ≤
-      ∫ p, f p.1 * cutoff (k + 1) p.2 ∂z.1.1
-    apply integral_mono
-      (RandomMeasure.integrable_vagueTest z.1 (polymerTensorTest f (cutoff k)))
+    change (∫ p, f p.1 * cutoff k p.2 ∂z.1.val) ≤ ∫ p, f p.1 * cutoff (k + 1) p.2 ∂z.1.val
+    apply integral_mono (RandomMeasure.integrable_vagueTest z.1 (polymerTensorTest f (cutoff k)))
       (RandomMeasure.integrable_vagueTest z.1 (polymerTensorTest f (cutoff (k + 1))))
     intro p
     exact mul_le_mul_of_nonneg_left (hcutMono p.2) (hf p.1)
   have hupper : ∀ n k, ∀ᵐ z ∂(Qn n : Measure _), A k z ≤ Bfun z := by
     intro n k
-    let F : Disorder →
-        (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) :=
+    let F : Disorder → (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) :=
       fun ω => polymerPairMarginalRadonMeasure ϑ (ψ n)
-        (i.1.1 : ℝ) (i.1.2 : ℝ) ω
+        (i.val.1 : ℝ) (i.val.2 : ℝ) ω
     have hFmeas : Measurable F :=
       measurable_polymerPairMarginalRadonMeasure ϑ (ψ n)
-        (i.1.1 : ℝ) (i.1.2 : ℝ)
+        (i.val.1 : ℝ) (i.val.2 : ℝ)
     have hQn : (Qn n : Measure _) = Measure.map F disorderLaw := by
       exact polymerPairMarginalCoordinateLaw_eq_map_disorder ϑ (ψ n) D i
     let E : Set (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) :=
@@ -660,16 +648,16 @@ private theorem ae_polymerPairMarginal_cutoff_tendsto
       exact Filter.Eventually.of_forall fun ω => by
         have hmap : Measure.map Prod.fst
             ((polymerPairMarginalRadonMeasure ϑ (ψ n)
-              (i.1.1 : ℝ) (i.1.2 : ℝ) ω).1.1) =
+              (i.val.1 : ℝ) (i.val.2 : ℝ) ω).1.val) =
             (polymerPairMarginalRadonMeasure ϑ (ψ n)
-              (i.1.1 : ℝ) (i.1.2 : ℝ) ω).2.1 := rfl
+              (i.val.1 : ℝ) (i.val.2 : ℝ) ω).2.val := rfl
         exact vaguePairing_polymerTensor_le_marginal _ _ hmap f (cutoff k) hf
           (fun y => polymerTailCutoff_le_one (radius k) (hradius k) y)
     rw [hQn]
     exact hAE
   obtain ⟨C, a, hC, ha, hclipTail⟩ :=
     exists_eventually_polymerPairMarginal_clip_tail ϑ
-      (hD0 (i.1.1 : ℝ) i.1.1.2) i.2 f hf hf1 B hB hbox
+      (hD0 (i.val.1 : ℝ) i.val.1.property) i.property f hf hf1 B hB hbox
   let ε (k : ℕ) : ℝ :=
     (ENNReal.ofReal (C * Real.exp (a * B ^ 2)) *
       ENNReal.ofReal ((4 * Real.pi / a) * Real.exp (-a * radius k ^ 2 / 4)) *
@@ -684,10 +672,10 @@ private theorem ae_polymerPairMarginal_cutoff_tendsto
     let F : Disorder →
         (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) :=
       fun ω => polymerPairMarginalRadonMeasure ϑ (ψ n)
-        (i.1.1 : ℝ) (i.1.2 : ℝ) ω
+        (i.val.1 : ℝ) (i.val.2 : ℝ) ω
     have hFmeas : Measurable F :=
       measurable_polymerPairMarginalRadonMeasure ϑ (ψ n)
-        (i.1.1 : ℝ) (i.1.2 : ℝ)
+        (i.val.1 : ℝ) (i.val.2 : ℝ)
     have hQn : (Qn n : Measure _) = Measure.map F disorderLaw := by
       exact polymerPairMarginalCoordinateLaw_eq_map_disorder ϑ (ψ n) D i
     have hsource : Integrable
@@ -769,9 +757,9 @@ private theorem polymerCutoffPairing_tendsto_map_fst
           linarith [hB, hk]))
         (μ, ν))
       atTop (𝓝 (polymerFlatPairing f (μ, ν)))) :
-    Integrable f (Measure.map Prod.fst (μ.1 : Measure (Plane × Plane))) ∧
+    Integrable f (Measure.map Prod.fst (μ.val : Measure (Plane × Plane))) ∧
       polymerFlatPairing f (μ, ν) =
-        ∫ x, f x ∂Measure.map Prod.fst (μ.1 : Measure (Plane × Plane)) := by
+        ∫ x, f x ∂Measure.map Prod.fst (μ.val : Measure (Plane × Plane)) := by
   let radius : ℕ → ℝ := fun k => B + 8 + (k : ℝ)
   have hradius (k : ℕ) : 0 ≤ radius k := by
     dsimp [radius]
@@ -780,7 +768,7 @@ private theorem polymerCutoffPairing_tendsto_map_fst
   let A (k : ℕ) : ℝ := polymerCutoffPairing f (cutoff k) (μ, ν)
   let Bval : ℝ := polymerFlatPairing f (μ, ν)
   have hAeq (k : ℕ) : A k =
-      ∫ p, f p.1 * cutoff k p.2 ∂μ.1 := by
+      ∫ p, f p.1 * cutoff k p.2 ∂μ.val := by
     rfl
   have hAmono : Monotone A := by
     apply monotone_nat_of_le_succ
@@ -807,7 +795,7 @@ private theorem polymerCutoffPairing_tendsto_map_fst
       exact ENNReal.ofReal_le_ofReal (hAmono hij)
     · exact ENNReal.continuous_ofReal.continuousAt.tendsto.comp hAtoB
   have hlintegral_each (k : ℕ) :
-      ∫⁻ p, ENNReal.ofReal (f p.1 * cutoff k p.2) ∂μ.1 =
+      ∫⁻ p, ENNReal.ofReal (f p.1 * cutoff k p.2) ∂μ.val =
         ENNReal.ofReal (A k) := by
     rw [hAeq]
     symm
@@ -845,8 +833,8 @@ private theorem polymerCutoffPairing_tendsto_map_fst
         _ ≤ ⨆ j, ENNReal.ofReal (f p.1 * cutoff j p.2) :=
           le_iSup (fun j => ENNReal.ofReal (f p.1 * cutoff j p.2)) k
   have hlintegral_sup :
-      (∫⁻ p, ENNReal.ofReal (f p.1) ∂μ.1) =
-        ⨆ k, ∫⁻ p, ENNReal.ofReal (f p.1 * cutoff k p.2) ∂μ.1 := by
+      (∫⁻ p, ENNReal.ofReal (f p.1) ∂μ.val) =
+        ⨆ k, ∫⁻ p, ENNReal.ofReal (f p.1 * cutoff k p.2) ∂μ.val := by
     let u : ℕ → Plane × Plane → ℝ≥0∞ := fun k p =>
       ENNReal.ofReal (f p.1 * cutoff k p.2)
     have hu (k : ℕ) : Measurable (u k) := by
@@ -855,43 +843,43 @@ private theorem polymerCutoffPairing_tendsto_map_fst
       exact ((f.continuous.comp continuous_fst).mul
         ((cutoff k).continuous.comp continuous_snd)).measurable.ennreal_ofReal
     calc
-      _ = ∫⁻ p, ⨆ k, u k p ∂μ.1 := by
+      _ = ∫⁻ p, ⨆ k, u k p ∂μ.val := by
         congr 1
         funext p
         exact (hpoint_sup p).symm
-      _ = ⨆ k, ∫⁻ p, u k p ∂μ.1 := lintegral_iSup hu hfun_mono
+      _ = ⨆ k, ∫⁻ p, u k p ∂μ.val := lintegral_iSup hu hfun_mono
   have hpair_to_marginal :
-      ∫⁻ p, ENNReal.ofReal (f p.1) ∂μ.1 =
-        ∫⁻ x, ENNReal.ofReal (f x) ∂ν.1 := by
+      ∫⁻ p, ENNReal.ofReal (f p.1) ∂μ.val =
+        ∫⁻ x, ENNReal.ofReal (f x) ∂ν.val := by
     calc
-      _ = ⨆ k, ∫⁻ p, ENNReal.ofReal (f p.1 * cutoff k p.2) ∂μ.1 := hlintegral_sup
+      _ = ⨆ k, ∫⁻ p, ENNReal.ofReal (f p.1 * cutoff k p.2) ∂μ.val := hlintegral_sup
       _ = ⨆ k, ENNReal.ofReal (A k) := by
         congr 1
         funext k
         exact hlintegral_each k
       _ = ENNReal.ofReal Bval := hsupA
-      _ = ∫⁻ x, ENNReal.ofReal (f x) ∂ν.1 := by
+      _ = ∫⁻ x, ENNReal.ofReal (f x) ∂ν.val := by
         simpa [Bval, polymerFlatPairing, RandomMeasure.vaguePairing] using
           (ofReal_integral_eq_lintegral_ofReal
           (RandomMeasure.integrable_vagueTest ν f)
           (Filter.Eventually.of_forall hf))
   have hmap_lintegral :
-      ∫⁻ x, ENNReal.ofReal (f x) ∂Measure.map Prod.fst μ.1 =
-        ∫⁻ p, ENNReal.ofReal (f p.1) ∂μ.1 := by
+      ∫⁻ x, ENNReal.ofReal (f x) ∂Measure.map Prod.fst μ.val =
+        ∫⁻ p, ENNReal.ofReal (f p.1) ∂μ.val := by
     exact lintegral_map (f.continuous.measurable.ennreal_ofReal) measurable_fst
   have hmap_lintegral_eq :
-      ∫⁻ x, ENNReal.ofReal (f x) ∂Measure.map Prod.fst μ.1 = ENNReal.ofReal Bval := by
+      ∫⁻ x, ENNReal.ofReal (f x) ∂Measure.map Prod.fst μ.val = ENNReal.ofReal Bval := by
     calc
-      _ = ∫⁻ p, ENNReal.ofReal (f p.1) ∂μ.1 := hmap_lintegral
-      _ = ∫⁻ x, ENNReal.ofReal (f x) ∂ν.1 := hpair_to_marginal
+      _ = ∫⁻ p, ENNReal.ofReal (f p.1) ∂μ.val := hmap_lintegral
+      _ = ∫⁻ x, ENNReal.ofReal (f x) ∂ν.val := hpair_to_marginal
       _ = ENNReal.ofReal Bval := by
         simpa [Bval, polymerFlatPairing, RandomMeasure.vaguePairing] using
           (ofReal_integral_eq_lintegral_ofReal
             (RandomMeasure.integrable_vagueTest ν f)
             (Filter.Eventually.of_forall hf)).symm
-  have hfmap_nonneg : 0 ≤ᵐ[Measure.map Prod.fst μ.1] f :=
+  have hfmap_nonneg : 0 ≤ᵐ[Measure.map Prod.fst μ.val] f :=
     Filter.Eventually.of_forall hf
-  have hmap_integrable : Integrable f (Measure.map Prod.fst μ.1) := by
+  have hmap_integrable : Integrable f (Measure.map Prod.fst μ.val) := by
     refine ⟨f.continuous.aestronglyMeasurable, ?_⟩
     rw [hasFiniteIntegral_iff_ofReal hfmap_nonneg, hmap_lintegral_eq]
     exact ENNReal.ofReal_lt_top
@@ -901,8 +889,8 @@ private theorem polymerCutoffPairing_tendsto_map_fst
       rw [ENNReal.toReal_ofReal]
       exact integral_nonneg_of_ae (Filter.Eventually.of_forall hf)
     _ = ENNReal.toReal (∫⁻ x, ENNReal.ofReal (f x)
-        ∂Measure.map Prod.fst μ.1) := congrArg ENNReal.toReal hmap_lintegral_eq.symm
-    _ = ∫ x, f x ∂Measure.map Prod.fst μ.1 := by
+        ∂Measure.map Prod.fst μ.val) := congrArg ENNReal.toReal hmap_lintegral_eq.symm
+    _ = ∫ x, f x ∂Measure.map Prod.fst μ.val := by
       symm
       exact integral_eq_lintegral_of_nonneg_ae hfmap_nonneg
         f.continuous.aestronglyMeasurable
@@ -938,9 +926,9 @@ private theorem ae_polymerPairMarginal_test_eq_projection
       (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure) := inferInstance
     Tendsto (fun n => polymerPairMarginalCoordinateLaw ϑ (ψ n) D i)
       atTop (𝓝 Q) → ∀ᵐ z ∂(Q : Measure _),
-        Integrable f (Measure.map Prod.fst (z.1.1 : Measure (Plane × Plane))) ∧
+        Integrable f (Measure.map Prod.fst (z.1.val : Measure (Plane × Plane))) ∧
           polymerFlatPairing f z =
-            ∫ x, f x ∂Measure.map Prod.fst (z.1.1 : Measure (Plane × Plane)) := by
+            ∫ x, f x ∂Measure.map Prod.fst (z.1.val : Measure (Plane × Plane)) := by
   let _ : TopologicalSpace RandomMeasure.PlanePairRadonMeasure :=
     RandomMeasure.vagueTopology (Plane × Plane)
   let _ : PolishSpace RandomMeasure.PlanePairRadonMeasure :=
@@ -1029,7 +1017,7 @@ theorem ae_polymerPairMarginal_projection_locallyFinite
     ∀ᵐ z : RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure
       ∂(Q : Measure (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)),
       IsLocallyFiniteMeasure
-      (Measure.map Prod.fst (z.1.1 : Measure (Plane × Plane))) := by
+      (Measure.map Prod.fst (z.1.val : Measure (Plane × Plane))) := by
   let _ : TopologicalSpace RandomMeasure.PlanePairRadonMeasure :=
     RandomMeasure.vagueTopology (Plane × Plane)
   let _ : PolishSpace RandomMeasure.PlanePairRadonMeasure :=
@@ -1056,13 +1044,13 @@ theorem ae_polymerPairMarginal_projection_locallyFinite
   have hfinite (n : ℕ) :
       ∀ᵐ z : RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure
         ∂(Q : Measure (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)),
-      Measure.map Prod.fst (z.1.1 : Measure (Plane × Plane)) (K n) < ∞ := by
+      Measure.map Prod.fst (z.1.val : Measure (Plane × Plane)) (K n) < ∞ := by
     obtain ⟨B, hB, hbox⟩ := exists_vagueMassTest_radius n
     let f : C_c(Plane, ℝ) := RandomMeasure.vagueMassTest K n
     have hspec := RandomMeasure.vagueMassTest_spec K n
     filter_upwards [ae_polymerPairMarginal_test_eq_projection ϑ D hD0 i ψ hψ
       f hspec.1 hspec.2.1 B hB hbox Q hweak] with z hz
-    let ρ : Measure Plane := Measure.map Prod.fst (z.1.1 : Measure (Plane × Plane))
+    let ρ : Measure Plane := Measure.map Prod.fst (z.1.val : Measure (Plane × Plane))
     have hρnonneg : 0 ≤ᵐ[ρ] f := Filter.Eventually.of_forall hspec.1
     have hlinfinite : ∫⁻ x, ENNReal.ofReal (f x) ∂ρ < ∞ := by
       rw [← hasFiniteIntegral_iff_ofReal hρnonneg]
@@ -1083,12 +1071,12 @@ theorem ae_polymerPairMarginal_projection_locallyFinite
       ∀ᵐ z : RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure
         ∂(Q : Measure (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)),
       ∀ n,
-      Measure.map Prod.fst (z.1.1 : Measure (Plane × Plane)) (K n) < ∞ := by
+      Measure.map Prod.fst (z.1.val : Measure (Plane × Plane)) (K n) < ∞ := by
     rw [ae_all_iff]
     exact hfinite
   filter_upwards [hfiniteAll] with z hz
   exact (RandomMeasure.locallyFinite_iff_finite_compactExhaustion K
-    (Measure.map Prod.fst (z.1.1 : Measure (Plane × Plane)))).2 hz
+    (Measure.map Prod.fst (z.1.val : Measure (Plane × Plane)))).2 hz
 
 /-- In a subsequential polymer limit, compact-test pairings of the marginal agree with the first
 projection almost surely. -/
@@ -1124,7 +1112,7 @@ theorem ae_polymerPairMarginal_pairing_eq_projection
     ∀ᵐ z : RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure
       ∂(Q : Measure (RandomMeasure.PlanePairRadonMeasure × RandomMeasure.PlaneRadonMeasure)),
       polymerFlatPairing f z =
-        ∫ x, f x ∂Measure.map Prod.fst (z.1.1 : Measure (Plane × Plane)) := by
+        ∫ x, f x ∂Measure.map Prod.fst (z.1.val : Measure (Plane × Plane)) := by
   let _ : TopologicalSpace RandomMeasure.PlanePairRadonMeasure :=
     RandomMeasure.vagueTopology (Plane × Plane)
   let _ : PolishSpace RandomMeasure.PlanePairRadonMeasure :=
@@ -1204,24 +1192,24 @@ theorem ae_polymerPairMarginal_pairing_eq_projection
   have hgoodh := ae_polymerPairMarginal_test_eq_projection ϑ D hD0 i ψ hψ
     h hspec.1 hspec.2.1 Bh hBh hboxh Q hweak
   filter_upwards [hgoodg, hgoodh] with z hzG hzH
-  let ρ : Measure Plane := Measure.map Prod.fst (z.1.1 : Measure (Plane × Plane))
+  let ρ : Measure Plane := Measure.map Prod.fst (z.1.val : Measure (Plane × Plane))
   have hfint : Integrable f ρ := by
     rw [hrepr]
     exact (hzG.1.const_mul C).sub (hzH.1.const_mul M)
-  have hgSourceInt : Integrable (C • g) z.2.1 :=
+  have hgSourceInt : Integrable (C • g) z.2.val :=
     (RandomMeasure.integrable_vagueTest z.2 g).const_mul C
-  have hhSourceInt : Integrable (M • h) z.2.1 :=
+  have hhSourceInt : Integrable (M • h) z.2.val :=
     (RandomMeasure.integrable_vagueTest z.2 h).const_mul M
-  have hgEq : ∫ x, g x ∂z.2.1 = ∫ x, g x ∂ρ := by
+  have hgEq : ∫ x, g x ∂z.2.val = ∫ x, g x ∂ρ := by
     simpa [polymerFlatPairing, RandomMeasure.vaguePairing] using hzG.2
-  have hhEq : ∫ x, h x ∂z.2.1 = ∫ x, h x ∂ρ := by
+  have hhEq : ∫ x, h x ∂z.2.val = ∫ x, h x ∂ρ := by
     simpa [polymerFlatPairing, RandomMeasure.vaguePairing] using hzH.2
   calc
-    polymerFlatPairing f z = ∫ x, f x ∂z.2.1 := rfl
-    _ = ∫ x, (C • g - M • h) x ∂z.2.1 := by rw [hrepr]
-    _ = (∫ x, C * g x ∂z.2.1) - ∫ x, M * h x ∂z.2.1 :=
+    polymerFlatPairing f z = ∫ x, f x ∂z.2.val := rfl
+    _ = ∫ x, (C • g - M • h) x ∂z.2.val := by rw [hrepr]
+    _ = (∫ x, C * g x ∂z.2.val) - ∫ x, M * h x ∂z.2.val :=
       integral_sub hgSourceInt hhSourceInt
-    _ = C * (∫ x, g x ∂z.2.1) - M * (∫ x, h x ∂z.2.1) := by
+    _ = C * (∫ x, g x ∂z.2.val) - M * (∫ x, h x ∂z.2.val) := by
       rw [integral_const_mul, integral_const_mul]
     _ = C * (∫ x, g x ∂ρ) - M * (∫ x, h x ∂ρ) := by rw [hgEq, hhEq]
     _ = ∫ x, f x ∂ρ := by

@@ -100,11 +100,11 @@ noncomputable def explicitDivisorConstantData :
   Classical.choice ⟨⟨(32 ^ 32) ^ (2 ^ 32), rfl⟩⟩
 
 /-- The closed factorization constant used by the explicit Markoff proof. -/
-noncomputable def explicitDivisorConstant : ℕ := explicitDivisorConstantData.1
+noncomputable def explicitDivisorConstant : ℕ := explicitDivisorConstantData.val
 
 theorem explicitDivisorConstant_eq :
     explicitDivisorConstant = (32 ^ 32) ^ (2 ^ 32) :=
-  explicitDivisorConstantData.2
+  explicitDivisorConstantData.property
 
 private theorem positive_of_eq_iterated_pow {n a b c : ℕ}
     (ha : 0 < a) (h : n = (a ^ b) ^ c) : 0 < n :=

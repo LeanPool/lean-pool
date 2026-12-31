@@ -265,14 +265,14 @@ theorem mapsL_inv {g : Perm (Fin N)} (hg : MapsL Lr g) :
 /-- The induced permutation of the domain. -/
 def indPerm (hnd : Lr.Nodup) {g : Perm (Fin N)} (hg : MapsL Lr g) :
     Perm (Fin (domSize N Lr)) where
-  toFun v := ⟨indFun N Lr g v, indFun_lt hg v.2⟩
-  invFun v := ⟨indFun N Lr g⁻¹ v, indFun_lt (mapsL_inv hg) v.2⟩
+  toFun v := ⟨indFun N Lr g v, indFun_lt hg v.isLt⟩
+  invFun v := ⟨indFun N Lr g⁻¹ v, indFun_lt (mapsL_inv hg) v.isLt⟩
   left_inv v := Fin.ext (by
     simp only
-    rw [indFun_mul hg v.2, inv_mul_cancel, indFun_one hnd v.2])
+    rw [indFun_mul hg v.isLt, inv_mul_cancel, indFun_one hnd v.isLt])
   right_inv v := Fin.ext (by
     simp only
-    rw [indFun_mul (mapsL_inv hg) v.2, mul_inv_cancel, indFun_one hnd v.2])
+    rw [indFun_mul (mapsL_inv hg) v.isLt, mul_inv_cancel, indFun_one hnd v.isLt])
 
 theorem act_indPerm (hnd : Lr.Nodup) {g : Perm (Fin N)} (hg : MapsL Lr g) {v : ℕ}
     (hv : v < domSize N Lr) : act (indPerm hnd hg) v = indFun N Lr g v := by

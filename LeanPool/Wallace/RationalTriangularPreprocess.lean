@@ -106,11 +106,11 @@ def rationalSequenceCodeEquiv : ContinuumIndex ≃ RationalInjectiveSequences :=
 
 /-- The injective rational sequence represented by the code `a`. -/
 def codedSequence (a : ContinuumIndex) : ℕ → ContinuumRationalGroup :=
-  (rationalSequenceCodeEquiv a).1
+  (rationalSequenceCodeEquiv a).val
 
 theorem codedSequence_injective (a : ContinuumIndex) :
     Function.Injective (codedSequence a) :=
-  (rationalSequenceCodeEquiv a).2
+  (rationalSequenceCodeEquiv a).property
 
 /-- The union of the finite supports of a rational sequence. -/
 def sequenceSupport (s : ℕ → ContinuumRationalGroup) : Set ContinuumIndex :=

@@ -63,7 +63,7 @@ theorem ginibreBrownian_center_local_zero_hitting_null
   obtain ⟨D, hD, hDb, hθ, hθT, hHit⟩ := ginibreBrownian_center_small_stopping_exists (by omega) α z
       hz B P hB R hR T 0
   let u := fun t ω => D-ginibreCenterSquared n (X t ω)
-  let θ := hittingBtwn u {x : ℝ | D ≤ ‖x‖} 0 T
+  let θ := fun ω => Function.hittingBtwn (u · ω) {x : ℝ | D ≤ ‖x‖} 0 T
   have hθ' : IsStoppingTime (ginibreBrownianAugmentedFiltration B P (fun i => (hB
       i).toIsPreBrownianReal))
       (fun ω => (θ ω : WithTop ℝ≥0)) := by simpa only [sub_zero] using hθ

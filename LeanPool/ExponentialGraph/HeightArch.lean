@@ -53,7 +53,7 @@ private theorem card_extending_embedding (ψ : K →+* ℂ) :
   · exact AlgHom.toRingHom_injective.injOn
   · intro φ hφ
     have hf := (Finset.mem_filter.mp hφ).2
-    refine ⟨⟨φ, fun z ↦ ?_⟩, Finset.mem_univ _, rfl⟩
+    refine ⟨{ φ with commutes' := fun z ↦ ?_ }, Finset.mem_univ _, rfl⟩
     exact RingHom.congr_fun hf z
 
 /-- Extension of the base field multiplies the archimedean height contribution

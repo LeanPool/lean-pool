@@ -15,7 +15,7 @@ public import Mathlib.MeasureTheory.Measure.WithDensity
 # Differentiation of measures, conditional on height differentiation (`lem:diff`)
 
 The conditional version `lem_diff_of_inputs` of `lem:diff`: for locally finite measures `m`, `ϖ` on
-an open set `Q ⊆ ℝⁿ`, (d1) if `ϖ ⟂ m`, the closed-ball ratio `ϖ(B̄_ρ(x) ∩ Q) / m(B̄_ρ(x) ∩ Q)` tends
+an open set `Q ⊆ ℝⁿ`, (d1) if `ϖ ⟂ m`, the closed-ball ratio `ϖ(B‾_ρ(x) ∩ Q) / m(B‾_ρ(x) ∩ Q)` tends
 to `0` for `m`-a.e. `x`; (d2) if `ϖ ≤ c m`, then `ϖ = f m` with a measurable `0 ≤ f ≤ c` and the
 ratio tends to `f(x)` for `m`-a.e. `x`. The ratio is the `PLaplace.Radon.closedBallRatio`, along the
 radii `ρ ↓ 0` that are good (`PLaplace.Radon.GoodClosedBallRadius`).

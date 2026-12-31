@@ -96,7 +96,7 @@ theorem lerayHopfLimit_regSlice_uniformBound
       _ = eLpNorm (regMollifyVector ρ ε hε (regUniformSpatialField a))
             2 volume ^ (2 : ℕ) := henergy
       _ ≤ eLpNorm (regUniformSpatialField a) 2 volume ^ (2 : ℕ) :=
-        pow_le_pow_left' hmoll 2
+        pow_le_pow_left hmoll 2
   have hsliceBound : eLpNorm (regUniformVelocitySlice U t) 2 volume ≤
       eLpNorm (regUniformSpatialField a) 2 volume :=
     (ENNReal.pow_le_pow_left_iff (by norm_num : (2 : ℕ) ≠ 0)).mp hsq

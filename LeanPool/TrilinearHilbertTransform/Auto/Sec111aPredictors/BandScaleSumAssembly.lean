@@ -804,7 +804,7 @@ theorem log_two_bsB1_le (hLh : 0 ≤ Lh) : Real.log (2 * bsB1 D m Lh) ≤ 3 * bs
     exact Real.log_le_log (by positivity) (by linarith)
   have h6 : Real.log 6 ≤ 2 := by
     rw [Real.log_le_iff_le_exp (by norm_num)]
-    have h2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+    have h2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
     have h4 : (2.7 : ℝ) ≤ Real.exp 1 := by have := Real.exp_one_gt_d9; linarith
     rw [h2]
     calc (6 : ℝ) ≤ 2.7 ^ 2 := by norm_num
@@ -831,7 +831,7 @@ theorem log_two_bsE_div_bsEps_le (hLh : 0 ≤ Lh) :
     have h1 : (128 : ℝ) * Real.pi ≤ 410 := by nlinarith [Real.pi_lt_d2]
     have h2 : (410 : ℝ) ≤ Real.exp 7 := by
       have := Real.add_one_le_exp (7 : ℝ)
-      have h3 : Real.exp 7 = Real.exp 1 ^ 7 := by rw [← Real.exp_nat_mul]; norm_num
+      have h3 : Real.exp 7 = Real.exp 1 ^ 7 := by rw [← Real.exp_natCast_mul]; norm_num
       have h4 : (2.7 : ℝ) ≤ Real.exp 1 := by
         have := Real.exp_one_gt_d9; linarith
       rw [h3]
@@ -893,7 +893,7 @@ theorem bsOmega_ge_d {d : ℕ} (hLh : 0 ≤ Lh) (hdL : (d : ℝ) ≤ Lh) :
 
 theorem log_le_two_of_le_six {x : ℝ} (hx0 : 0 < x) (hx : x ≤ 6) : Real.log x ≤ 2 := by
   rw [Real.log_le_iff_le_exp hx0]
-  have h2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+  have h2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
   have h4 : (2.7 : ℝ) ≤ Real.exp 1 := by have := Real.exp_one_gt_d9; linarith
   rw [h2]
   calc x ≤ 2.7 ^ 2 := by linarith
@@ -921,7 +921,7 @@ theorem bsCT_add_one_le (κ : LocalKernelClass) {d : ℕ} (hLh : 0 ≤ Lh) (hdL 
   set Ω := bsOmega D J1 m Lh
   have h24 : Real.log 24 ≤ 4 := by
     rw [Real.log_le_iff_le_exp (by norm_num)]
-    have h4 : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_nat_mul]; norm_num
+    have h4 : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_natCast_mul]; norm_num
     have h27 : (2.7 : ℝ) ≤ Real.exp 1 := by have := Real.exp_one_gt_d9; linarith
     rw [h4]
     calc (24 : ℝ) ≤ 2.7 ^ 4 := by norm_num
@@ -1004,7 +1004,7 @@ theorem bsCT_add_one_le (κ : LocalKernelClass) {d : ℕ} (hLh : 0 ≤ Lh) (hdL 
 theorem log_le_of_le_exp_one_pow {x : ℝ} {n : ℕ} (hx0 : 0 < x) (hx : x ≤ 2.7 ^ n) :
     Real.log x ≤ n := by
   rw [Real.log_le_iff_le_exp hx0]
-  have h1 : Real.exp (n : ℝ) = Real.exp 1 ^ n := by rw [← Real.exp_nat_mul]; norm_num
+  have h1 : Real.exp (n : ℝ) = Real.exp 1 ^ n := by rw [← Real.exp_natCast_mul]; norm_num
   have h27 : (2.7 : ℝ) ≤ Real.exp 1 := by have := Real.exp_one_gt_d9; linarith
   rw [h1]
   exact hx.trans (pow_le_pow_left₀ (by norm_num) h27 n)

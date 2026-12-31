@@ -358,7 +358,7 @@ theorem cay_cis (s : ℝ) : cis' (angT s) ≠ 1 ∧ cay (cis' (angT s)) = (s : �
     have e1 : cis' (angT s) = - (Complex.exp (φ * Complex.I)) ^ 2 := by
       simp only [cis', angT, ← hφ]
       push_cast
-      rw [← Complex.exp_nat_mul, add_mul, Complex.exp_add, Complex.exp_pi_mul_I]
+      rw [← Complex.exp_natCast_mul, add_mul, Complex.exp_add, Complex.exp_pi_mul_I]
       push_cast
       ring_nf
     have e2 : Complex.exp (φ * Complex.I) = Real.cos φ + Real.sin φ * Complex.I := by

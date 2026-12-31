@@ -209,7 +209,7 @@ def WhitneyPlanarUniquenessStatement : Prop :=
       IsSubdivisionOfSimpleThreeConnected J₁.toGraph →
       ∀ φ_iso : Iso J₁.toGraph J₂.toGraph,
         ∃ h : S ≃ₜ S,
-          (∀ v : V(J₁.toGraph), h v.1 = (φ_iso.vertexEquiv v).1) ∧
-          (∀ e : E(J₁.toGraph), h '' e.1 = (φ_iso.edgeEquiv e).1)
+          (∀ v : V(J₁.toGraph), h v.val = (φ_iso.vertexEquiv v).val) ∧
+          (∀ e : E(J₁.toGraph), h '' e.val = (φ_iso.edgeEquiv e).val)
 
 end GraphMinor.GM14

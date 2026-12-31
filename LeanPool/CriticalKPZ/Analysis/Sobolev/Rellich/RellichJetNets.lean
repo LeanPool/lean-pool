@@ -49,7 +49,7 @@ theorem exists_finite_vector_supNet {α F : Type*}
         refine Metric.equicontinuousAt_iff.mpr ?_
         intro η hη
         refine ⟨η / (C + 1), by positivity, fun y hy i => ?_⟩
-        have h1 := hlip i i.2 x y
+        have h1 := hlip i i.property x y
         have hden : (0 : ℝ) < C + 1 := by linarith
         have h2 : dist x y < η / (C + 1) := by rwa [dist_comm] at hy
         have h3 : C * (η / (C + 1)) < η := by
@@ -98,7 +98,7 @@ theorem exists_finite_simultaneous_jet_net {d : ℕ} {K : Set (Space d)}
         continuous_pi fun i =>
           ((hsm f.val f.property).continuous_iteratedFDeriv
             (ENat.natCast_le_of_coe_top_le_withTop le_rfl _)).comp
-            continuous_subtype_val⟩
+            continuous_subtypeVal⟩
   have hjetb : ∀ f ∈ Set.range jet, ∀ x, ‖f x‖ ≤ C := by
     rintro _ ⟨f, rfl⟩ x
     exact (pi_norm_le_iff_of_nonneg hC).2 fun i =>

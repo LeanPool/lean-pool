@@ -40,7 +40,7 @@ instance : Nonempty Coefficients := ⟨⟨0, 0, 0, 0, 0⟩⟩
 
 /-- `Spinor.omega` as a real bilinear form. -/
 def omegaR : Spinor →L[ℝ] Spinor →L[ℝ] ℂ :=
-  Spinor.omega.bilinearRestrictScalars ℝ
+  Spinor.omega.bilinearRestrictScalars ℝ ℝ
 
 theorem omegaR_apply (v u : Spinor) : omegaR v u = Spinor.omega v u := rfl
 

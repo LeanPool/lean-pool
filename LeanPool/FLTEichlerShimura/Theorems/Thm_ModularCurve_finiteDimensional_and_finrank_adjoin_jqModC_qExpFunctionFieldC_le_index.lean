@@ -169,7 +169,7 @@ private theorem inv_mem_of_finiteSubmodule
   by_cases ha0 : a = 0
   · rw [ha0, inv_zero]; exact zero_mem _
   let μ : S →ₗ[K] S :=
-    { toFun := fun s => ⟨a * s, hmul a s ha s.2⟩
+    { toFun := fun s => ⟨a * s, hmul a s ha s.property⟩
       map_add' := fun s t => by apply Subtype.ext; simp [mul_add]
       map_smul' := fun r s => by
         apply Subtype.ext
@@ -184,7 +184,7 @@ private theorem inv_mem_of_finiteSubmodule
   obtain ⟨t, ht⟩ := hμsurj ⟨1, hone⟩
   have ht' : a * (t : L) = 1 := congrArg Subtype.val ht
   have : a⁻¹ = t := by rw [inv_eq_of_mul_eq_one_right ht']
-  rw [this]; exact t.2
+  rw [this]; exact t.property
 
 private theorem finite_and_finrank_le_of_injective
     {K V W : Type*} [Field K] [AddCommGroup V] [AddCommGroup W]
@@ -214,7 +214,7 @@ theorem transfer (x : Fκ) (hx : (x : LaurentSeries κ) = jqModC κ)
   have hψ₀ : ∀ a : Lκ, ψ₀ a = Φ φ ((a : Fκ) : LaurentSeries κ) := fun a => rfl
   have hLκmap : ∀ a : Lκ, ((a : Fκ) : LaurentSeries κ) ∈
       adjoin κ ({(x : LaurentSeries κ)} : Set (LaurentSeries κ)) :=
-    fun a => coe_mem_adjoin_of_mem_adjoin (qExpFunctionFieldC κ Γ) x a.2
+    fun a => coe_mem_adjoin_of_mem_adjoin (qExpFunctionFieldC κ Γ) x a.property
   have hψ₀mem : ∀ a : Lκ, ψ₀ a ∈ K₁ := by
     intro a
     rw [hψ₀]
@@ -252,7 +252,7 @@ theorem transfer (x : Fκ) (hx : (x : LaurentSeries κ) = jqModC κ)
   have hww : ∀ i j, w i * w j ∈ S := by
     intro i j
     have h := hsub (((v i : Fκ) : LaurentSeries κ) * ((v j : Fκ) : LaurentSeries κ))
-      (mul_mem (v i).2 (v j).2)
+      (mul_mem (v i).property (v j).property)
     rwa [map_mul] at h
   have hmul : ∀ a b : LaurentSeries k, a ∈ S → b ∈ S → a * b ∈ S := by
     intro a b ha hb

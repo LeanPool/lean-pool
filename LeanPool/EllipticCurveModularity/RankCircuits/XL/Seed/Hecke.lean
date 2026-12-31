@@ -36,7 +36,7 @@ lemma Tight.mul_iff {t : Finset (V K)} {I J : D K} {x y : K}
     (hx : Tight t I x) : Tight t (I+J) (x*y) ↔ Tight t J y := by
   refine ⟨fun h v hv ↦ ?_,hx.mul⟩
   have := (h v hv).div (hx v hv)
-  rwa [mul_div_cancel_left₀ _ (hx v hv).1,Finsupp.add_apply,add_sub_cancel_left] at this
+  rwa [mul_div_cancel_left₀ _ (hx v hv).1,add_apply,add_sub_cancel_left] at this
 
 namespace Hecke
 
@@ -154,7 +154,7 @@ open scoped Classical in
 lemma paint_shift (J : D K) (a : Away H.F.bad I) (x : K) :
     H.paint (J-I) x = glow (H.χ I) * H.paint J x := by
   have : Tight H.F.bad (-I) 1 :=
-    fun v hv ↦ by rw [Finsupp.neg_apply,a v hv,neg_zero]; exact v.one_at
+    fun v hv ↦ by rw [neg_apply,a v hv,neg_zero]; exact v.one_at
   rw [sub_eq_add_neg,add_comm, ← one_mul x, H.paint_mul this,paint,ite_eq_left this,
     divisor_one,zero_sub,neg_neg,one_mul]
 

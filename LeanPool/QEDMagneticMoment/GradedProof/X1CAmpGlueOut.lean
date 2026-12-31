@@ -37,21 +37,21 @@ variable {N N₁ N₂ nA : ℕ} {F : Type} {κ : Fin N → Wick.VertexKind}
   (P : Params) (Φ : Lepton.Flavors F) (D : Counterterms F)
   (C₁ : Contraction 1 nA (leftKinds κ e)) (C₂ : Contraction 1 0 (rightKinds κ e))
   {a : Wick.FermionVertex (leftKinds κ e)} {c : Wick.FermionVertex (rightKinds κ e)}
-  (ha : C₁.1.1 (.inl 0) = .inr a) (hc : C₂.1.1 (.inr c) = .inl 0) (he : IsShuffle e)
+  (ha : C₁.val.1 (.inl 0) = .inr a) (hc : C₂.val.1 (.inr c) = .inl 0) (he : IsShuffle e)
 
 /-! ### The lines and momenta of `glueOut` -/
 
 theorem lineSplitOut_left_fermion (f : FermionLine C₁) :
     (lineSplitOut C₁ C₂ ha hc he).equiv (.inl (.inl f)) =
-      .inl ⟨fvSplit κ e (.inl f.1), (fermionLineOut C₁ C₂ ha hc (.inl f)).2⟩ := rfl
+      .inl ⟨fvSplit κ e (.inl f.val), (fermionLineOut C₁ C₂ ha hc (.inl f)).property⟩ := rfl
 
 theorem lineSplitOut_right_fermion (f : FermionLine C₂) :
     (lineSplitOut C₁ C₂ ha hc he).equiv (.inr (.inl (.inl f))) =
-      .inl ⟨fvSplit κ e (.inr f.1), (fermionLineOut C₁ C₂ ha hc (.inr (.inl f))).2⟩ := rfl
+      .inl ⟨fvSplit κ e (.inr f.val), (fermionLineOut C₁ C₂ ha hc (.inr (.inl f))).property⟩ := rfl
 
 theorem lineSplitOut_bridge :
     (lineSplitOut C₁ C₂ ha hc he).equiv (.inr (.inr ())) =
-      .inl ⟨fvSplit κ e (.inr c), (fermionLineOut C₁ C₂ ha hc (.inr (.inr ()))).2⟩ := rfl
+      .inl ⟨fvSplit κ e (.inr c), (fermionLineOut C₁ C₂ ha hc (.inr (.inr ()))).property⟩ := rfl
 
 theorem lineSplitOut_left_photon (g : PhotonLine C₁) :
     (lineSplitOut C₁ C₂ ha hc he).equiv (.inl (.inr g)) =
@@ -67,12 +67,12 @@ theorem psiMomentum₂_glueOut_left (pIn : Fin 1 → Fin 4 → ℝ)
     (s : Wick.FermionVertex (leftKinds κ e)) :
     psiMomentum₂ (glueOut e C₁ C₂) pIn ((lineSplitOut C₁ C₂ ha hc he).splitMom k₁ k₂ r')
         (fvSplit κ e (.inl s)) = psiMomentum₂ C₁ pIn k₁ s := by
-  rcases h : C₁.1.1 (.inr s) with i | s'
+  rcases h : C₁.val.1 (.inr s) with i | s'
   · rw [QED.TwoLoop.Relabel.psiMomentum₂_of_inl h,
-      QED.TwoLoop.Relabel.psiMomentum₂_of_inl (show (glueOut e C₁ C₂).1.1
+      QED.TwoLoop.Relabel.psiMomentum₂_of_inl (show (glueOut e C₁ C₂).val.1
         (.inr (fvSplit κ e (.inl s))) = .inl i by rw [glueOut_left, h]; rfl)]
-  · have hf : (C₁.1.1 (.inr s)).isRight := by rw [h]; rfl
-    have hG : ((glueOut e C₁ C₂).1.1 (.inr (fvSplit κ e (.inl s)))).isRight := by
+  · have hf : (C₁.val.1 (.inr s)).isRight := by rw [h]; rfl
+    have hG : ((glueOut e C₁ C₂).val.1 (.inr (fvSplit κ e (.inl s)))).isRight := by
       rw [glueOut_left' C₁ C₂ h]; rfl
     rw [QED.TwoLoop.Relabel.psiMomentum₂_of_isRight hf,
       QED.TwoLoop.Relabel.psiMomentum₂_of_isRight hG]
@@ -86,20 +86,20 @@ theorem psiMomentum₂_glueOut_right (pIn : Fin 1 → Fin 4 → ℝ)
         (fvSplit κ e (.inr s)) = psiMomentum₂ C₂ ![r'] k₂ s := by
   by_cases hs : s = c
   · subst hs
-    have hG : ((glueOut e C₁ C₂).1.1 (.inr (fvSplit κ e (.inr s)))).isRight := by
+    have hG : ((glueOut e C₁ C₂).val.1 (.inr (fvSplit κ e (.inr s)))).isRight := by
       rw [glueOut_bridge C₁ C₂ ha hc]; rfl
     rw [QED.TwoLoop.Relabel.psiMomentum₂_of_inl hc, QED.TwoLoop.Relabel.psiMomentum₂_of_isRight hG]
     have h := LineSplit.splitMom_bridge (lineSplitOut C₁ C₂ ha hc he) k₁ k₂ r'
     rw [lineSplitOut_bridge] at h
     exact h
-  · obtain ⟨s', hs'⟩ : ∃ s', C₂.1.1 (.inr s) = .inr s' := by
-      rcases h : C₂.1.1 (.inr s) with i | s'
+  · obtain ⟨s', hs'⟩ : ∃ s', C₂.val.1 (.inr s) = .inr s' := by
+      rcases h : C₂.val.1 (.inr s) with i | s'
       · refine absurd ?_ hs
         have := h.trans ((congrArg Sum.inl (Subsingleton.elim i 0)).trans hc.symm)
-        exact Sum.inr_injective (C₂.1.1.injective this)
+        exact Sum.inr_injective (C₂.val.1.injective this)
       · exact ⟨s', rfl⟩
-    have hf : (C₂.1.1 (.inr s)).isRight := by rw [hs']; rfl
-    have hG : ((glueOut e C₁ C₂).1.1 (.inr (fvSplit κ e (.inr s)))).isRight := by
+    have hf : (C₂.val.1 (.inr s)).isRight := by rw [hs']; rfl
+    have hG : ((glueOut e C₁ C₂).val.1 (.inr (fvSplit κ e (.inr s)))).isRight := by
       rw [glueOut_right' C₁ C₂ hs']; rfl
     rw [QED.TwoLoop.Relabel.psiMomentum₂_of_isRight hf,
       QED.TwoLoop.Relabel.psiMomentum₂_of_isRight hG]
@@ -198,8 +198,8 @@ open scoped Classical in
 /-- **The amplitude of `glueOut` factorizes** over the bridge indices `γ` (the incoming index of
 `C₂`) and `δ` (the outgoing index of `C₁`). -/
 theorem contractionAmplitude_glueOut {x : Wick.FermionVertex (rightKinds κ e)}
-    {y : Wick.FermionVertex (leftKinds κ e)} (hx : C₂.1.1 (.inl 0) = .inr x)
-    (hy : C₁.1.1 (.inr y) = .inl 0) (φ : Flavoring F κ) (g : Grading κ)
+    {y : Wick.FermionVertex (leftKinds κ e)} (hx : C₂.val.1 (.inl 0) = .inr x)
+    (hy : C₁.val.1 (.inr y) = .inl 0) (φ : Flavoring F κ) (g : Grading κ)
     (pIn : Fin 1 → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ) (αOut βIn : Fin 1 → Fin 4)
     (μ : Fin nA → Fin 4) :
     contractionAmplitude P Φ D (glueOut e C₁ C₂) φ g pIn kIn
@@ -215,7 +215,7 @@ theorem contractionAmplitude_glueOut {x : Wick.FermionVertex (rightKinds κ e)}
     simp only [Matrix.cons_val_fin_one, IsEmpty.forall_iff, and_true]
     tauto
   have hI₁ : ∀ δ (v : IdxAsg (leftKinds κ e)), IndOf C₁ ![δ] βIn μ v.1 v.2.1 v.2.2 ↔
-      v.1 a = δ ∧ (v.2.1 y = βIn 0 ∧ ∀ j s, C₁.1.2 (.inl j) = .inr s → v.2.2 s = μ j) := by
+      v.1 a = δ ∧ (v.2.1 y = βIn 0 ∧ ∀ j s, C₁.val.2 (.inl j) = .inr s → v.2.2 s = μ j) := by
     intro δ v
     unfold IndOf
     rw [extOut_iff ha, extIn_iff hy]
@@ -223,13 +223,13 @@ theorem contractionAmplitude_glueOut {x : Wick.FermionVertex (rightKinds κ e)}
   have hIG : ∀ v₁ v₂, IndOf (glueOut e C₁ C₂) αOut βIn μ (joinT κ e v₁ v₂).1
       (joinT κ e v₁ v₂).2.1 (joinT κ e v₁ v₂).2.2 ↔
         v₂.1 x = αOut 0 ∧
-          (v₁.2.1 y = βIn 0 ∧ ∀ j s, C₁.1.2 (.inl j) = .inr s → v₁.2.2 s = μ j) := by
+          (v₁.2.1 y = βIn 0 ∧ ∀ j s, C₁.val.2 (.inl j) = .inr s → v₁.2.2 s = μ j) := by
     intro v₁ v₂
     unfold IndOf
-    have hx' : (glueOut e C₁ C₂).1.1 (.inl 0) = .inr (fvSplit κ e (.inr x)) := by
+    have hx' : (glueOut e C₁ C₂).val.1 (.inl 0) = .inr (fvSplit κ e (.inr x)) := by
       have h := glueOut_right C₁ C₂ hx
       rwa [fR_inr_inl] at h
-    have hy' : (glueOut e C₁ C₂).1.1 (.inr (fvSplit κ e (.inl y))) = .inl 0 := by
+    have hy' : (glueOut e C₁ C₂).val.1 (.inr (fvSplit κ e (.inl y))) = .inl 0 := by
       rw [glueOut_left, hy, fL_inl_inl]
     rw [extOut_iff hx', extIn_iff hy']
     simp only [joinT, joinF_inl, joinF_inr]
@@ -239,7 +239,7 @@ theorem contractionAmplitude_glueOut {x : Wick.FermionVertex (rightKinds κ e)}
   refine glue_sum_algebra
     (fun v => (if v.1 x = αOut 0 then 1 else 0) *
       bodyOf P Φ D C₂ (flR κ e φ) (gradR κ e g) ![r'] ![] k₂ v.1 v.2.1 v.2.2)
-    (fun v => (if v.2.1 y = βIn 0 ∧ ∀ j s, C₁.1.2 (.inl j) = .inr s → v.2.2 s = μ j then 1
+    (fun v => (if v.2.1 y = βIn 0 ∧ ∀ j s, C₁.val.2 (.inl j) = .inr s → v.2.2 s = μ j then 1
         else 0) * bodyOf P Φ D C₁ (flL κ e φ) (gradL κ e g) pIn kIn k₁ v.1 v.2.1 v.2.2)
     (fun v => v.2.1 c) (fun v => v.1 a)
     (fun γ δ => (1 / I) * QED.OneLoop.electronPropagator (Φ.mass (flR κ e φ c)) P.ε r' γ δ)

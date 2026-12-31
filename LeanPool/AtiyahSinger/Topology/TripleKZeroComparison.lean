@@ -279,7 +279,7 @@ theorem tripleKZeroToRelative_surjective (A : Set X) (hA : IsClosed A) :
   have hS : IsClosed S := isClosed_singleton
   let := hS.isClosedEmbedding_subtypeVal.compactSpace
   let q : C(X, Z) := ⟨PointedQuotient.of A, PointedQuotient.continuous_of A⟩
-  let i : C(S, Z) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(S, Z) := ⟨Subtype.val, continuous_subtypeVal⟩
   intro c
   -- Represent the actual reduced quotient class by one image bundle minus a trivial bundle.
   obtain ⟨p, n, hp⟩ := exists_class_sub_trivial c.val

@@ -124,7 +124,7 @@ instance hasUncurryDipath {X α : Type*} [DirectedSpace X] {x y : α → X} :
 @[simp] lemma coe_range (γ : Dipath x y) : range γ = range γ.toPath := rfl
 lemma range_eq_image (γ : Dipath x y) : range γ = γ.extend '' I :=
   Set.ext (fun z =>
-    ⟨fun ⟨t, ht⟩ => ⟨t, t.2, by
+    ⟨fun ⟨t, ht⟩ => ⟨t, t.property, by
       simp only [Subtype.coe_prop, Path.extend_apply, Subtype.coe_eta]
       exact ht⟩,
     fun ⟨t, t_mem_I, ht⟩ => ⟨⟨t, t_mem_I⟩, by
@@ -133,7 +133,7 @@ lemma range_eq_image (γ : Dipath x y) : range γ = γ.extend '' I :=
 
 lemma range_eq_image_I (γ : Dipath x y) : range γ = γ '' Icc 0 1 :=
   Set.ext (fun _ =>
-    ⟨fun ⟨t, ht⟩ => ⟨t, t.2, ht⟩,
+    ⟨fun ⟨t, ht⟩ => ⟨t, t.property, ht⟩,
     fun ⟨t, t_mem_I, ht⟩ => ⟨⟨t, t_mem_I⟩, ht⟩⟩)
 
 lemma image_extend_eq_image (γ : Dipath x y) (a b : I) :
@@ -141,14 +141,14 @@ lemma image_extend_eq_image (γ : Dipath x y) (a b : I) :
   ext y
   constructor
   · rintro ⟨t, t_ab, ht⟩
-    have ht_mem : t ∈ I := ⟨le_trans a.2.1 t_ab.1, le_trans t_ab.2 b.2.2⟩
+    have ht_mem : t ∈ I := ⟨le_trans a.property.1 t_ab.1, le_trans t_ab.2 b.property.2⟩
     refine ⟨⟨t, ht_mem⟩, t_ab, ?_⟩
     rw [← ht, Path.extend_apply γ.toPath ht_mem]
     rfl
   · rintro ⟨t, t_ab, ht⟩
     refine ⟨t, t_ab, ?_⟩
     rw [← ht]
-    convert Path.extend_apply γ.toPath ⟨le_trans a.2.1 t_ab.1, le_trans t_ab.2 b.2.2⟩
+    convert Path.extend_apply γ.toPath ⟨le_trans a.property.1 t_ab.1, le_trans t_ab.2 b.property.2⟩
 
 /-! ### Reflexive dipaths -/
 
@@ -176,9 +176,9 @@ lemma refl_range {a : X} : range (Dipath.refl a) = {a} := Path.refl_range
 
 lemma trans_apply (γ : Dipath x y) (γ' : Dipath y z) (t : I) : (γ.trans γ') t =
   if h : (t : ℝ) ≤ 1/2 then
-    γ ⟨2 * t, (unitInterval.mul_pos_mem_iff two_pos).2 ⟨t.2.1, h⟩⟩
+    γ ⟨2 * t, (unitInterval.mul_pos_mem_iff two_pos).2 ⟨t.property.1, h⟩⟩
   else
-    γ' ⟨2 * t - 1, unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 h).le, t.2.2⟩⟩ :=
+    γ' ⟨2 * t - 1, unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 h).le, t.property.2⟩⟩ :=
 Path.trans_apply (γ.toPath) (γ'.toPath) t
 
 lemma trans_range (γ : Dipath x y) (γ' : Dipath y z) : range (γ.trans γ') = range γ ∪ range γ' :=

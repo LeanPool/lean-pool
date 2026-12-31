@@ -47,26 +47,26 @@ def sideVerts (P : Fin k → Drawing S) (m : Fin (k + 1)) : Set S :=
 
 /-- `DBar_m` lies on the far side of the chords before `m`, and on the near side of the others. -/
 theorem Pieces61.sub_X (hp : Pieces61 Γ F Δ a b P X Y A B E r) {m : Fin (k + 1)} {i : Fin k}
-    (hi : m.1 ≤ i.1) : E m ⊆ X i :=
+    (hi : m.val ≤ i.val) : E m ⊆ X i :=
   ((hp.disc m).subset_closure_discInt).trans
     (closure_minimal (hp.int_X m i hi) (hp.side i).discX.isClosed)
 
 theorem Pieces61.sub_Y (hp : Pieces61 Γ F Δ a b P X Y A B E r) {m : Fin (k + 1)} {i : Fin k}
-    (hi : i.1 < m.1) : E m ⊆ Y i :=
+    (hi : i.val < m.val) : E m ⊆ Y i :=
   ((hp.disc m).subset_closure_discInt).trans
     (closure_minimal (hp.int_Y m i hi) (hp.side i).discY.isClosed)
 
 /-- **Two discs `DBar_m` overlap only on the paths.** The inside of one misses the other. -/
 theorem Pieces61.discInt_disjoint (hp : Pieces61 Γ F Δ a b P X Y A B E r) {m m' : Fin (k + 1)}
     (hne : m ≠ m') : Disjoint (discInt (E m)) (E m') := by
-  have hval : m.1 ≠ m'.1 := fun e => hne (Fin.ext e)
+  have hval : m.val ≠ m'.val := fun e => hne (Fin.ext e)
   rcases Nat.lt_or_gt_of_ne hval with hlt | hlt
-  · let i : Fin k := ⟨m.1, by have := m'.2; omega⟩
+  · let i : Fin k := ⟨m.val, by have := m'.isLt; omega⟩
     refine disjoint_left.mpr fun y hy hy' => ?_
     have h1 : y ∈ X i ∩ Y i := ⟨hp.int_X m i le_rfl hy, hp.sub_Y (i := i) hlt hy'⟩
     rw [(hp.side i).inter] at h1
     exact disjoint_left.mp (hp.int_P m i) hy h1
-  · let i : Fin k := ⟨m'.1, by have := m.2; omega⟩
+  · let i : Fin k := ⟨m'.val, by have := m.isLt; omega⟩
     refine disjoint_left.mpr fun y hy hy' => ?_
     have h1 : y ∈ X i ∩ Y i := ⟨hp.sub_X (i := i) le_rfl hy', hp.int_Y m i hlt hy⟩
     rw [(hp.side i).inter] at h1

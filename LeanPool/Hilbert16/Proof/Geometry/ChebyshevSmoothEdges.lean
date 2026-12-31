@@ -68,6 +68,31 @@ private theorem graph_image_congr {f g : ℝ → ℝ} {a b : ℝ} (h : EqOn f g 
   · rintro ⟨hp, heq⟩
     exact ⟨hp, heq.trans (h (Ioo_subset_Icc_self hp)).symm⟩
 
+private theorem reversed_index_next {n i : ℕ} (hin : i < n) :
+    n - 1 - i = if (i + 1) % n = 0 then 0 else n - (i + 1) % n := by
+  by_cases hh : i + 1 = n
+  · rw [hh, Nat.mod_self]
+    simp only [ite_true]
+    omega
+  · rw [Nat.mod_eq_of_lt (by omega), ite_eq_right (by omega)]
+    omega
+
+private theorem bottom_edge_factors_negative (s : ℕ) (hs : 2 ≤ s) (c : AlgebraicCorners s)
+    {p : ℝ × ℝ} (hp : p.1 ∈ Ioo (-c.halfWidth) c.halfWidth) (hy : p.2 = bottomLevel)
+    (k : Fin 3) (hk : k ≠ 2) : ![A s, B s, C] k p < 0 := by
+  have hq : q s p.1 < 1 - H s bottomLevel := by
+    change p.1 ∈ {x | q s x < 1 - H s bottomLevel}
+    rw [c.sublevel]
+    exact hp
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hH, _⟩ :=
+    heightControl s hs
+  fin_cases k
+  · change q s p.1 + p.2 ^ 2 - 1 < 0
+    rw [hy]; linarith
+  · change q s p.1 + H s p.2 - 1 < 0
+    rw [hy]; linarith
+  · exact (hk rfl).elim
+
 /-- The bottom segment followed by smooth factor graphs in decreasing abscissa order.
 Source: §2.1, Lemma `lem:geom` (3)–(4), lines 186–193.
 
@@ -186,18 +211,8 @@ theorem exists_smoothEdgeCycle (s : ℕ) (hs : 2 ≤ s) (c : AlgebraicCorners s)
     dsimp [m, n] at *
     omega
   have hjbot (i : Fin n) (hi : i ≠ 0) : (j i hi).castSucc = z (next i) := by
-    have hiv : i.val ≠ 0 := fun h ↦ hi (Fin.ext h)
     apply Fin.ext
-    change m - i.val = if (i.val + 1) % n = 0 then 0 else n - ((i.val + 1) % n)
-    by_cases hh : i.val + 1 = n
-    · rw [hh, Nat.mod_self]
-      simp only [ite_true, Nat.sub_zero]
-      dsimp [m, n] at *
-      omega
-    · have hlt : i.val + 1 < n := by omega
-      rw [Nat.mod_eq_of_lt hlt, ite_eq_right (by omega)]
-      dsimp [m, n] at *
-      omega
+    exact reversed_index_next i.isLt
   have hjsurj (k : Fin m) : ∃ i : Fin n, ∃ hi : i ≠ 0, j i hi = k := by
     let i : Fin n := ⟨m - k.val, by dsimp [m, n] at *; omega⟩
     have hi : i ≠ 0 := by intro h; have hh := congrArg Fin.val h; dsimp [i] at hh; omega
@@ -253,11 +268,8 @@ theorem exists_smoothEdgeCycle (s : ℕ) (hs : 2 ≤ s) (c : AlgebraicCorners s)
   · intro i
     by_cases hi : i = 0
     · subst i
-      have hznext : z (next 0) = ⟨4 * s ^ 2 + 1, by omega⟩ := by
-        apply Fin.ext
-        dsimp [z, next, n]
-        rw [Nat.mod_eq_of_lt (by omega)]
-        simp
+      have hznext : z (next 0) = ⟨4 * s ^ 2 + 1, by omega⟩ :=
+        Fin.ext (reversed_index_next (Fin.isLt (0 : Fin n))).symm
       change e 0 1 = (x (z (next 0)), r (x (z (next 0))))
       rw [he0, hznext, hxu, hu]
       congr 1
@@ -296,19 +308,7 @@ theorem exists_smoothEdgeCycle (s : ℕ) (hs : 2 ≤ s) (c : AlgebraicCorners s)
     · subst i
       have hloc := (show e 0 t ∈ e 0 '' Ioo 0 1 from ⟨t, ht, rfl⟩)
       rw [hbotimage] at hloc
-      have hq : q s (e 0 t).1 < 1 - H s bottomLevel := by
-        change (e 0 t).1 ∈ {x | q s x < 1 - H s bottomLevel}
-        rw [c.sublevel]
-        exact hloc.1
-      obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hH, _⟩ :=
-        heightControl s hs
-      have hk' : k ≠ 2 := by simpa [active] using hk
-      fin_cases k
-      · change q s (e 0 t).1 + (e 0 t).2 ^ 2 - 1 < 0
-        rw [hloc.2]; linarith
-      · change q s (e 0 t).1 + H s (e 0 t).2 - 1 < 0
-        rw [hloc.2]; linarith
-      · exact (hk' rfl).elim
+      exact bottom_edge_factors_negative s hs c hloc.1 hloc.2 k (by simpa [active] using hk)
     · have hp : E (j i hi) t ∈ E (j i hi) '' Ioo 0 1 := ⟨t, ht, rfl⟩
       rw [(hE (j i hi)).2.2.2.2.2.2] at hp
       simp only [active, dite_eq_right hi] at hk

@@ -407,9 +407,9 @@ def IsQuasiRepOn {n : ℕ} (p : ℝ) [Fact (1 ≤ p)] (P : Problem)
     (w : SobolevSpace Ω p) (f : (Fin n → ℝ) → ℝ) : Prop :=
   IsQuasiContinuousOn p (P.carrier Ω) f ∧
     f =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] w.value ∧
-    ∀ (ŵ : SobolevSpace (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) p) (F : (Fin n → ℝ) → ℝ),
-      ŵ.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] w.value →
-      IsQuasiContinuousRep p ŵ F →
+    ∀ (wHat : SobolevSpace (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) p) (F : (Fin n → ℝ) → ℝ),
+      wHat.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] w.value →
+      IsQuasiContinuousRep p wHat F →
       QuasiEverywhereOn p (P.carrier Ω) (fun x => f x = F x)
 end IsQuasiRepOn
 section ProblemIsSmoothTest

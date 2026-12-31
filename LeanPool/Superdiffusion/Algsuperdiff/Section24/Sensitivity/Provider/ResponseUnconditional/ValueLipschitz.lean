@@ -82,15 +82,15 @@ theorem exists_lipschitz_ae_eq_value_gradientW1Infinity
     ∃ v : Vec d → ℝ,
       (∀ x y : Vec d, ‖v x - v y‖ ≤ (d : ℝ) * h.gradientW1Infinity * ‖x - y‖) ∧
         v =ᵐ[volumeMeasureOn ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d))]
-          fun x => h.toLInfSkewMatrixFieldOn.1.1 x i j :=
+          fun x => h.toLInfSkewMatrixFieldOn.val.val x i j :=
   exists_lipschitz_ae_eq_of_hasWeakPartialDeriv_bound
     (U := ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d)))
-    (u := fun x => h.toLInfSkewMatrixFieldOn.1.1 x i j)
+    (u := fun x => h.toLInfSkewMatrixFieldOn.val.val x i j)
     (g := fun k x => h.firstDeriv x (basisVec k) i j)
     (B := h.gradientW1Infinity)
     (cubeDomain (originCube d 0)).isDomain
     (gradientW1Infinity_nonneg h)
-    (h.toLInfSkewMatrixFieldOn.1.2 i j)
+    (h.toLInfSkewMatrixFieldOn.val.property i j)
     (fun k => h.firstDeriv_memLp k i j)
     (fun k => ae_abs_firstDeriv_le_gradientW1Infinity h k i j)
     (fun k => h.hasWeakPartialDeriv_value k i j)
@@ -110,7 +110,7 @@ theorem gradValueRep_lipschitz (h : UnitCubeSkewW2Infinity d) (i j : Fin d)
 theorem gradValueRep_ae_eq_carrier (h : UnitCubeSkewW2Infinity d) (i j : Fin d) :
     (fun x => gradValueRep h i j x)
       =ᵐ[volumeMeasureOn ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d))]
-      fun x => h.toLInfSkewMatrixFieldOn.1.1 x i j :=
+      fun x => h.toLInfSkewMatrixFieldOn.val.val x i j :=
   (exists_lipschitz_ae_eq_value_gradientW1Infinity h i j).choose_spec.2
 
 theorem gradValueRep_ae_eq_cube (h : UnitCubeSkewW2Infinity d) (R : TriadicCube d)
@@ -119,9 +119,9 @@ theorem gradValueRep_ae_eq_cube (h : UnitCubeSkewW2Infinity d) (R : TriadicCube 
     (i j : Fin d) :
     (fun x => gradValueRep h i j x)
       =ᵐ[normalizedCubeMeasure R]
-      fun x => h.toLInfSkewMatrixFieldOn.1.1 x i j :=
+      fun x => h.toLInfSkewMatrixFieldOn.val.val x i j :=
   ae_normalizedCubeMeasure_of_ae_cubeDomain (P := fun x =>
-      gradValueRep h i j x = h.toLInfSkewMatrixFieldOn.1.1 x i j) R
+      gradValueRep h i j x = h.toLInfSkewMatrixFieldOn.val.val x i j) R
     (ae_restrict_of_ae_restrict_of_subset hsub (gradValueRep_ae_eq_carrier h i j))
 
 /-- The Lipschitz representative of the Term A field, with the gradient
@@ -136,7 +136,7 @@ theorem gradTermARep_ae_eq_cube (h : UnitCubeSkewW2Infinity d) (p : Vec d)
     gradTermARep h p =ᵐ[normalizedCubeMeasure R] termAField h p := by
   classical
   have hall : ∀ᵐ x ∂ normalizedCubeMeasure R, ∀ i j : Fin d,
-      gradValueRep h i j x = h.toLInfSkewMatrixFieldOn.1.1 x i j := by
+      gradValueRep h i j x = h.toLInfSkewMatrixFieldOn.val.val x i j := by
     rw [MeasureTheory.ae_all_iff]
     intro i
     rw [MeasureTheory.ae_all_iff]
@@ -195,7 +195,7 @@ theorem ae_matrixNormField_le_carrier (h : UnitCubeSkewW2Infinity d) :
   classical
   have hall : ∀ᵐ x ∂ volumeMeasureOn
       ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d)),
-      ∀ i j : Fin d, |h.toLInfSkewMatrixFieldOn.1.1 x i j| ≤ h.w1Infinity := by
+      ∀ i j : Fin d, |h.toLInfSkewMatrixFieldOn.val.val x i j| ≤ h.w1Infinity := by
     rw [MeasureTheory.ae_all_iff]
     intro i
     rw [MeasureTheory.ae_all_iff]
@@ -203,8 +203,8 @@ theorem ae_matrixNormField_le_carrier (h : UnitCubeSkewW2Infinity d) :
     exact ae_abs_value_le_w1Infinity h i j
   filter_upwards [hall] with x hx
   calc matrixNormField h x
-      ≤ matNorm (h.toLInfSkewMatrixFieldOn.1.1 x) := Ch02.matrixNorm_le_matNorm _
-    _ ≤ ∑ i : Fin d, ∑ j : Fin d, |h.toLInfSkewMatrixFieldOn.1.1 x i j| :=
+      ≤ matNorm (h.toLInfSkewMatrixFieldOn.val.val x) := Ch02.matrixNorm_le_matNorm _
+    _ ≤ ∑ i : Fin d, ∑ j : Fin d, |h.toLInfSkewMatrixFieldOn.val.val x i j| :=
         Ch02.matNorm_le_sum_abs_entries _
     _ ≤ ∑ _i : Fin d, ∑ _j : Fin d, h.w1Infinity := by
         refine Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hx i j

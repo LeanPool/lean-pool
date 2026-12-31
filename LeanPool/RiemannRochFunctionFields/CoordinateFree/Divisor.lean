@@ -71,12 +71,11 @@ noncomputable def finiteValuationSubringAlgEquiv
       (IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime_eq_valuationSubring
         (K := K) (v := w)).trans (Place.ofChart_toValuationSubring k K (Sum.inl w)).symm
   exact
-    { __ := e
-      commutes' := fun c => by
+    AlgEquiv.ofCommutes e fun c => by
         apply Subtype.ext
         change algebraMap (ringOfIntegers k K) K
           (algebraMap k (ringOfIntegers k K) c) = algebraMap k K c
-        exact (IsScalarTower.algebraMap_apply k (ringOfIntegers k K) K c).symm }
+        exact (IsScalarTower.algebraMap_apply k (ringOfIntegers k K) K c).symm
 
 /-- The finite-chart residue field is the intrinsic residue field. -/
 noncomputable def finiteResidueAlgEquiv
@@ -128,12 +127,11 @@ noncomputable def infiniteValuationSubringAlgEquiv
       (IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime_eq_valuationSubring
         (K := K) (v := w)).trans (Place.ofChart_toValuationSubring k K (Sum.inr w)).symm
   exact
-    { __ := e
-      commutes' := fun c => by
+    AlgEquiv.ofCommutes e fun c => by
         apply Subtype.ext
         change algebraMap (infiniteIntegers k K) K
           (algebraMap k (infiniteIntegers k K) c) = algebraMap k K c
-        exact (IsScalarTower.algebraMap_apply k (infiniteIntegers k K) K c).symm }
+        exact (IsScalarTower.algebraMap_apply k (infiniteIntegers k K) K c).symm
 
 /-- The infinite-chart residue field is the intrinsic residue field. -/
 noncomputable def infiniteResidueAlgEquiv

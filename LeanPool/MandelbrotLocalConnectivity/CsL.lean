@@ -131,11 +131,11 @@ lemma meas_LiftL (C : CoversS R h P t₀) {u v : ℝ} (hu : 0 < u) (huv : u ≤ 
   have hsub : ({ x₁ } : Set ℝ) ×ˢ Icc u v ⊆ J := self_subset_thickening hε _
   have h3 : ((x₁, u) : ℝ × ℝ) ∈ J := hsub ⟨rfl, huI⟩
   obtain ⟨Φ, e1, e2, e3, e4⟩ :=
-    T.lift_P Y.1.1 hJc hJo (hg.comp_continuousOn (hγ.mono fun q hq => (hεN hq).1))
+    T.lift_P Y.val.1 hJc hJo (hg.comp_continuousOn (hγ.mono fun q hq => (hεN hq).1))
       (fun q hq => (hεN hq).2) h3 (hφ.mem u huI)
       (by rw [← C.g_Q Y _ (hφ.mem u huI), hφ.eq u huI]; rfl)
   have e5 : EqOn (fun y => Φ (x₁, y)) φ (Icc u v) :=
-    T.P_unique Y.1.1 isPreconnected_Icc (e1.comp (by fun_prop) fun y hy => hsub ⟨rfl, hy⟩)
+    T.P_unique Y.val.1 isPreconnected_Icc (e1.comp (by fun_prop) fun y hy => hsub ⟨rfl, hy⟩)
       hφ.cont (fun y hy => e2 _ (hsub ⟨rfl, hy⟩)) hφ.mem
       (fun y hy => by
         have hyJ : ((x₁, y) : ℝ × ℝ) ∈ J := hsub ⟨rfl, hy⟩
@@ -168,13 +168,13 @@ lemma meas_LiftL (C : CoversS R h P t₀) {u v : ℝ} (hu : 0 < u) (huv : u ≤ 
 
 omit [NeZero p] T H in
 /-- a lift that stays over the thin disks stays in one component -/
-lemma stay {Q : R.Disk → ℂ → ℂ} (hQ : ∀ Y, ∀ z ∈ S (h Y.1.1), ft F 0 n (Q Y z) = P Y.1.1 z)
+lemma stay {Q : R.Disk → ℂ → ℂ} (hQ : ∀ Y, ∀ z ∈ S (h Y.val.1), ft F 0 n (Q Y z) = P Y.val.1 z)
     {Y : R.Disk} {γ : ℝ → ℂ} {J : Set ℝ} {φ : ℝ → ℂ} (hφ : LiftOnS h Q Y γ J φ) {r s : ℝ}
     (hJ : Icc r s ⊆ J) (h1 : ∀ y ∈ Icc r s, ft F 0 n (γ y) ∈ ⋃ j, Vt (K 0) P (2 * t) j)
     {y y' : ℝ} (hy : y ∈ Icc r s) (hy' : y' ∈ Icc r s) :
-    φ y ∈ Pre h (K 0) P t Y.1.1 ∧ φ y' ∈ Cmp h (K 0) P t Y.1.1 (φ y) :=
+    φ y ∈ Pre h (K 0) P t Y.val.1 ∧ φ y' ∈ Cmp h (K 0) P t Y.val.1 (φ y) :=
   by
-  have h2 : ∀ y ∈ Icc r s, φ y ∈ Pre h (K 0) P t Y.1.1 := fun y hy => ⟨hφ.mem y (hJ hy), by
+  have h2 : ∀ y ∈ Icc r s, φ y ∈ Pre h (K 0) P t Y.val.1 := fun y hy => ⟨hφ.mem y (hJ hy), by
     have := h1 y hy;
       rw [← hφ.eq y (hJ hy), hQ Y _ (hφ.mem y (hJ hy))] at this; exact mem_iUnion.1 this⟩
   exact
@@ -193,7 +193,7 @@ lemma lifts_eq (C : CoversS R h P t₀) {γ : ℝ → ℂ} {Y Y' : R.Disk} {u v 
   by
   have huI : u ∈ Icc u v := ⟨le_rfl, huv⟩
   have h2t : 2 * t ≤ t₀ := by linarith [H.le_η, H.η_le, H.pos]
-  have hin : ∀ (Y : R.Disk) (z : ℂ), z ∈ S (2 * t) → C.Q Y z ∈ Y.1.2 := fun Y z hz =>
+  have hin : ∀ (Y : R.Disk) (z : ℂ), z ∈ S (2 * t) → C.Q Y z ∈ Y.val.2 := fun Y z hz =>
     by
     have h3 : C.Q Y z ∈ C.Q Y '' S (2 * t) := ⟨z, hz, rfl⟩
     rw [C.low Y (2 * t) (by linarith [H.pos]) h2t] at h3; exact h3.1.1
@@ -205,14 +205,14 @@ lemma lifts_eq (C : CoversS R h P t₀) {γ : ℝ → ℂ} {Y Y' : R.Disk} {u v 
   obtain ⟨m, hm⟩ :=
     C.k_min Y' _ (S_mono h2t h1) _ (S_mono h2t h2) ((hφ.eq u huI).trans (hψ.eq u huI).symm)
   refine ⟨rfl, m, fun y hy => ?_⟩
-  have hadd : ∀ z ∈ S (h Y'.1.1), z + C.k Y' * m ∈ S (h Y'.1.1) := fun z hz => by
+  have hadd : ∀ z ∈ S (h Y'.val.1), z + C.k Y' * m ∈ S (h Y'.val.1) := fun z hz => by
     have := add_S hz (C.k Y' * m); push_cast at this; exact this
   refine
-    T.P_unique Y'.1.1 isPreconnected_Icc hψ.cont (hφ.cont.add continuousOn_const) hψ.mem
+    T.P_unique Y'.val.1 isPreconnected_Icc hψ.cont (hφ.cont.add continuousOn_const) hψ.mem
       (fun y hy => hadd _ (hφ.mem y hy)) (fun y hy => ?_) huI hm hy
-  have h5 := T.P_int Y'.1.1 (hφ.mem y hy) (C.k Y' * m)
+  have h5 := T.P_int Y'.val.1 (hφ.mem y hy) (C.k Y' * m)
   push_cast at h5
-  change P Y'.1.1 (ψ y) = P Y'.1.1 (φ y + C.k Y' * m)
+  change P Y'.val.1 (ψ y) = P Y'.val.1 (φ y + C.k Y' * m)
   rw [h5, ← C.g_Q Y' _ (hψ.mem y hy), ← C.g_Q Y' _ (hφ.mem y hy), hψ.eq y hy, hφ.eq y hy]
 
 end
@@ -223,10 +223,10 @@ lemma countable_disk : Countable R.Disk :=
   have h1 : (univ : Set R.Disk).Countable :=
     by
     refine
-      Set.PairwiseDisjoint.countable_of_isOpen (s := fun Y : R.Disk => Y.1.2)
+      Set.PairwiseDisjoint.countable_of_isOpen (s := fun Y : R.Disk => Y.val.2)
         (fun Y _ Y' _ hne => disjoint_left.2 fun z h1 h2 => hne (disk_unique h1 h2))
         (fun Y _ => disk_open Y) fun Y _ => ?_
-    obtain ⟨z, hz, h2⟩ := Y.2; exact ⟨z, h2 ▸ mem_connectedComponentIn hz⟩
+    obtain ⟨z, hz, h2⟩ := Y.property; exact ⟨z, h2 ▸ mem_connectedComponentIn hz⟩
   exact countable_univ_iff.1 h1
 
 namespace EscData
@@ -356,7 +356,7 @@ omit T hi in
 /-- near its end it is in the component of the end, and the segment is not the last one -/
 lemma lift_top (hi : i < Z.N ℓ) {v s : ℝ} (hv : v ∈ Ioo (Z.c ℓ i) (Z.d ℓ i))
     (h1 : ℓ ∈ NearS F n P Γ t v s) :
-    i + 1 < Z.N ℓ ∧ Z.lift ℓ i v ∈ Cmp h (K 0) P t (Z.src ℓ i).1.1 (Z.lift ℓ i (Z.d ℓ i)) :=
+    i + 1 < Z.N ℓ ∧ Z.lift ℓ i v ∈ Cmp h (K 0) P t (Z.src ℓ i).val.1 (Z.lift ℓ i (Z.d ℓ i)) :=
   by
   obtain ⟨h0, ⟨y, hy, hyE⟩, h2⟩ := h1
   have h3 : Z.d ℓ i ≤ y :=
@@ -457,9 +457,9 @@ def NTs (r u : ℝ) : Set (Fin D.m × ℝ) :=
   Z.L ∩ {ℓ | Z.a ℓ < u} ∩ NearS F n P Γ t r u ∩
     ({ℓ | ∀ y ∈ Ico u (Γ.s ℓ), glS F n Γ ℓ y ∉ ⋃ j, Vc (K 0) P t j} ∪
       ⋃ q : { q : ℚ × ℚ // u < q.1 ∧ (q.1 : ℝ) < q.2 },
-        {ℓ | ∀ y ∈ Icc u q.1.1, glS F n Γ ℓ y ∉ ⋃ j, Vc (K 0) P t j} ∩
-            NearS F n P Γ t q.1.1 q.1.2 ∩
-          ⋃ Y : R.Disk, LiftL Z.Q h Γ t u q.1.1 Y {z | h Y.1.1 - η < z.im})
+        {ℓ | ∀ y ∈ Icc u q.val.1, glS F n Γ ℓ y ∉ ⋃ j, Vc (K 0) P t j} ∩
+            NearS F n P Γ t q.val.1 q.val.2 ∩
+          ⋃ Y : R.Disk, LiftL Z.Q h Γ t u q.val.1 Y {z | h Y.val.1 - η < z.im})
 
 /-- the leaves with no visit to the thin disks after `u` -/
 lemma meas_free {u : ℝ} (hu : 0 < u) :
@@ -471,8 +471,8 @@ lemma meas_free {u : ℝ} (hu : 0 < u) :
       Z.L \
         ⋃ s : { s : ℚ // (0 : ℝ) < s },
           {ℓ |
-            ℓ ∈ {ℓ | ℓ ∈ Lv D.XH ∧ (s.1 : ℝ) < Γ.s ℓ} ∧
-              ∃ y ∈ Icc u s.1, Γ.γ (ℓ, y) ∈ ft F 0 n ⁻¹' ⋃ j, Vc (K 0) P t j} :=
+            ℓ ∈ {ℓ | ℓ ∈ Lv D.XH ∧ (s.val : ℝ) < Γ.s ℓ} ∧
+              ∃ y ∈ Icc u s.val, Γ.γ (ℓ, y) ∈ ft F 0 n ⁻¹' ⋃ j, Vc (K 0) P t j} :=
     by
     ext ℓ; constructor
     · rintro ⟨h2, h3⟩
@@ -486,7 +486,7 @@ lemma meas_free {u : ℝ} (hu : 0 < u) :
         mem_iUnion.2
           ⟨⟨s, (hu.trans_le hy.1).trans h6⟩, ⟨Z.L_Lv h2, h7⟩, y, ⟨hy.1, h6.le⟩, h4⟩
   rw [h1]
-  exact Z.meas_L.diff (.iUnion fun s => Γ.meas_hit (closed_preVc T H) hu s.2)
+  exact Z.meas_L.diff (.iUnion fun s => Γ.meas_hit (closed_preVc T H) hu s.property)
 
 lemma meas_NTs {r u : ℝ} (hr : 0 < r) (hru : r < u) : MeasurableSet (Z.NTs r u) :=
   by
@@ -496,12 +496,12 @@ lemma meas_NTs {r u : ℝ} (hr : 0 < r) (hru : r < u) : MeasurableSet (Z.NTs r u
       Z.L ∩ {ℓ | Z.a ℓ < u} ∩ NearS F n P Γ t r u ∩
         ({ℓ | ℓ ∈ Z.L ∧ ∀ y ∈ Ico u (Γ.s ℓ), glS F n Γ ℓ y ∉ ⋃ j, Vc (K 0) P t j} ∪
           ⋃ q : { q : ℚ × ℚ // u < q.1 ∧ (q.1 : ℝ) < q.2 },
-            ({ℓ | ℓ ∈ Lv D.XH ∧ (q.1.1 : ℝ) < Γ.s ℓ} \
+            ({ℓ | ℓ ∈ Lv D.XH ∧ (q.val.1 : ℝ) < Γ.s ℓ} \
                   {ℓ |
-                    ℓ ∈ {ℓ | ℓ ∈ Lv D.XH ∧ (q.1.1 : ℝ) < Γ.s ℓ} ∧
-                      ∃ y ∈ Icc u q.1.1, Γ.γ (ℓ, y) ∈ ft F 0 n ⁻¹' ⋃ j, Vc (K 0) P t j}) ∩
-                NearS F n P Γ t q.1.1 q.1.2 ∩
-              ⋃ Y : R.Disk, LiftL Z.Q h Γ t u q.1.1 Y {z | h Y.1.1 - η < z.im}) :=
+                    ℓ ∈ {ℓ | ℓ ∈ Lv D.XH ∧ (q.val.1 : ℝ) < Γ.s ℓ} ∧
+                      ∃ y ∈ Icc u q.val.1, Γ.γ (ℓ, y) ∈ ft F 0 n ⁻¹' ⋃ j, Vc (K 0) P t j}) ∩
+                NearS F n P Γ t q.val.1 q.val.2 ∩
+              ⋃ Y : R.Disk, LiftL Z.Q h Γ t u q.val.1 Y {z | h Y.val.1 - η < z.im}) :=
     by
     ext ℓ; constructor
     · rintro ⟨h2, h3⟩
@@ -509,7 +509,7 @@ lemma meas_NTs {r u : ℝ} (hr : 0 < r) (hru : r < u) : MeasurableSet (Z.NTs r u
       obtain ⟨q, ⟨h6, h7⟩, h8⟩ := mem_iUnion.1 h4
       exact
         mem_iUnion.2
-          ⟨q, ⟨⟨⟨Z.L_Lv h2.1.1, q.2.2.trans h7.1.2⟩, fun ⟨_, y, hy, h9⟩ => h6 y hy h9⟩, h7⟩,
+          ⟨q, ⟨⟨⟨Z.L_Lv h2.1.1, q.property.2.trans h7.1.2⟩, fun ⟨_, y, hy, h9⟩ => h6 y hy h9⟩, h7⟩,
             h8⟩
     · rintro ⟨h2, h3⟩
       refine ⟨h2, h3.imp (fun h4 => h4.2) fun h4 => ?_⟩
@@ -522,11 +522,12 @@ lemma meas_NTs {r u : ℝ} (hr : 0 < r) (hru : r < u) : MeasurableSet (Z.NTs r u
           (meas_NearS T H hr hu0)).inter
       ((Z.meas_free T H hu0).union
         (.iUnion fun q =>
-          (((Γ.meas_lt (hu0.trans q.2.1)).diff
-                    (Γ.meas_hit (closed_preVc T H) hu0 (hu0.trans q.2.1))).inter
-                (meas_NearS T H (hu0.trans q.2.1) ((hu0.trans q.2.1).trans q.2.2))).inter
+          (((Γ.meas_lt (hu0.trans q.property.1)).diff
+                    (Γ.meas_hit (closed_preVc T H) hu0 (hu0.trans q.property.1))).inter
+                (meas_NearS T H (hu0.trans q.property.1)
+                    ((hu0.trans q.property.1).trans q.property.2))).inter
             (.iUnion fun Y =>
-              meas_LiftL T Z.toCoversS hu0 q.2.1.le Y
+              meas_LiftL T Z.toCoversS hu0 q.property.1.le Y
                 (isOpen_lt continuous_const continuous_im))))
 
 /-- `NTs` finds the segments -/
@@ -575,8 +576,8 @@ lemma NTs_spec {r u : ℝ} {ℓ : Fin D.m × ℝ} (h1 : ℓ ∈ Z.NTs r u) :
         hφu h9
     have h12 := h11 v ⟨hq1.le, le_rfl⟩
     have h13 : (ψ v).im = (φ v).im := by rw [h12]; simp
-    have h14 : h Y'.1.1 - η < (φ v).im := hφv
-    linarith [h10.2, H.le_η, H.η_le, H.pos, H.thin.lt Y'.1.1]
+    have h14 : h Y'.val.1 - η < (φ v).im := hφv
+    linarith [h10.2, H.le_η, H.η_le, H.pos, H.thin.lt Y'.val.1]
 
 /-- and it finds all of them -/
 lemma NTs_exists {ℓ : Fin D.m × ℝ} (hℓ : ℓ ∈ Z.L) {i : ℕ} (hi : i < Z.N ℓ) {q w : ℝ}
@@ -590,7 +591,7 @@ lemma NTs_exists {ℓ : Fin D.m × ℝ} (hℓ : ℓ ∈ Z.L) {i : ℕ} (hi : i <
   · right
     obtain ⟨v, s, e1, e2, e3, e4, e5, e6, e7⟩ :=
       Z.end_rat T H hℓ hi h9 h5 (isOpen_lt continuous_const continuous_im)
-        (show Z.lift ℓ i (Z.d ℓ i) ∈ {z : ℂ | h (Z.src ℓ i).1.1 - η < z.im} from
+        (show Z.lift ℓ i (Z.d ℓ i) ∈ {z : ℂ | h (Z.src ℓ i).val.1 - η < z.im} from
           Z.lift_end ℓ hℓ i h9)
     have hJ : Icc (u : ℝ) v ⊆ Z.J ℓ i := fun y hy =>
       (Z.J_sub ℓ hℓ i hi).1 ⟨h4.le.trans hy.1, hy.2.trans_lt e3⟩
@@ -624,7 +625,7 @@ theorem meas_c (i : ℕ) (w : ℝ) : MeasurableSet {ℓ | ℓ ∈ Z.L ∧ i < Z.
     have :
       {ℓ | ℓ ∈ Z.L ∧ i + 1 < Z.N ℓ ∧ Z.c ℓ (i + 1) < w} =
         ⋃ q : { q : ℚ × ℚ // (0 : ℝ) < q.1 ∧ (q.1 : ℝ) < q.2 ∧ (q.2 : ℝ) < w },
-          {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.c ℓ i < q.1.1} ∩ Z.NTs q.1.1 q.1.2 :=
+          {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.c ℓ i < q.val.1} ∩ Z.NTs q.val.1 q.val.2 :=
       by
       ext ℓ; constructor
       · rintro ⟨h1, h2, h3⟩
@@ -644,7 +645,7 @@ theorem meas_c (i : ℕ) (w : ℝ) : MeasurableSet {ℓ | ℓ ∈ Z.L ∧ i < Z.
         rcases (show i + 1 ≤ j from h7).lt_or_eq with h8 | h8
         · linarith [(Z.c_mono h1 h8 hj).2]
         · rw [h8]; linarith
-    rw [this]; exact .iUnion fun q => (ih _).inter (Z.meas_NTs T H q.2.1 q.2.2.1)
+    rw [this]; exact .iUnion fun q => (ih _).inter (Z.meas_NTs T H q.property.1 q.property.2.1)
 
 /-- **So is their number.** -/
 theorem meas_N (i : ℕ) : MeasurableSet {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ} :=
@@ -661,13 +662,13 @@ theorem meas_d (i : ℕ) (w : ℝ) : MeasurableSet {ℓ | ℓ ∈ Z.L ∧ i < Z.
   have :
     {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ w < Z.d ℓ i} =
       ⋃ v : { v : ℚ // w < v ∧ (0 : ℝ) < v },
-        (({ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.c ℓ i < v.1} ∩
-            {ℓ | ℓ ∈ Lv D.XH ∧ (v.1 : ℝ) < Γ.s ℓ}) \
+        (({ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.c ℓ i < v.val} ∩
+            {ℓ | ℓ ∈ Lv D.XH ∧ (v.val : ℝ) < Γ.s ℓ}) \
           ⋃ u : { u : ℚ // (0 : ℝ) < u },
-            {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.c ℓ i < u.1} ∩
+            {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.c ℓ i < u.val} ∩
               {ℓ |
-                ℓ ∈ {ℓ | ℓ ∈ Lv D.XH ∧ (v.1 : ℝ) < Γ.s ℓ} ∧
-                  ∃ y ∈ Icc (u.1 : ℝ) v.1,
+                ℓ ∈ {ℓ | ℓ ∈ Lv D.XH ∧ (v.val : ℝ) < Γ.s ℓ} ∧
+                  ∃ y ∈ Icc (u.val : ℝ) v.val,
                     Γ.γ (ℓ, y) ∈ ft F 0 n ⁻¹' ⋃ j, Vc (K 0) P t j}) :=
     by
     ext ℓ
@@ -700,9 +701,9 @@ theorem meas_d (i : ℕ) (w : ℝ) : MeasurableSet {ℓ | ℓ ∈ Z.L ∧ i < Z.
   rw [this]
   exact
     .iUnion fun v =>
-      ((Z.meas_c T H i _).inter (Γ.meas_lt v.2.2)).diff
+      ((Z.meas_c T H i _).inter (Γ.meas_lt v.property.2)).diff
         (.iUnion fun u =>
-          (Z.meas_c T H i _).inter (Γ.meas_hit (closed_preVc T H) u.2 v.2.2))
+          (Z.meas_c T H i _).inter (Γ.meas_hit (closed_preVc T H) u.property v.property.2))
 
 /-! ## The classes -/
 
@@ -755,7 +756,7 @@ lemma orb_eq {k : ℕ} {i : ZMod p} {z w : ℂ} (hw : w ∈ orb k (Cmp h (K 0) P
 
 lemma src_low {ℓ : Fin D.m × ℝ} (hℓ : ℓ ∈ Z.L) {i : ℕ} (hi : i < Z.N ℓ) {r u : ℝ}
     (hu : u ∈ Ioo (Z.c ℓ i) (Z.d ℓ i)) (h1 : ℓ ∈ NearS F n P Γ t r u) :
-    Γ.γ (ℓ, u) ∈ (Z.src ℓ i).1.2 :=
+    Γ.γ (ℓ, u) ∈ (Z.src ℓ i).val.2 :=
   by
   have h2 := (Z.lift_low T H hℓ hi hu h1).2
   have h3 : Z.Q (Z.src ℓ i) (Z.lift ℓ i u) ∈ Z.Q (Z.src ℓ i) '' S (2 * t) := ⟨_, h2, rfl⟩
@@ -766,16 +767,16 @@ lemma src_low {ℓ : Fin D.m × ℝ} (hℓ : ℓ ∈ Z.L) {i : ℕ} (hi : i < Z.
 lemma meas_src (i : ℕ) (Y : R.Disk) :
     MeasurableSet {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.src ℓ i = Y} :=
   by
-  have hY : IsOpen Y.1.2 := disk_open Y
+  have hY : IsOpen Y.val.2 := disk_open Y
   have :
     {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.src ℓ i = Y} =
       ⋃ q : { q : ℚ × ℚ // (0 : ℝ) < q.1 ∧ (0 : ℝ) < q.2 },
-        (({ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.c ℓ i < q.1.2} ∩
-              {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ (q.1.2 : ℝ) < Z.d ℓ i} ∩
-            NearS F n P Γ t q.1.1 q.1.2) \
+        (({ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.c ℓ i < q.val.2} ∩
+              {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ (q.val.2 : ℝ) < Z.d ℓ i} ∩
+            NearS F n P Γ t q.val.1 q.val.2) \
           {ℓ |
-            ℓ ∈ {ℓ | ℓ ∈ Lv D.XH ∧ (q.1.2 : ℝ) < Γ.s ℓ} ∧
-              ∃ y ∈ Icc (q.1.2 : ℝ) q.1.2, Γ.γ (ℓ, y) ∈ Y.1.2ᶜ}) :=
+            ℓ ∈ {ℓ | ℓ ∈ Lv D.XH ∧ (q.val.2 : ℝ) < Γ.s ℓ} ∧
+              ∃ y ∈ Icc (q.val.2 : ℝ) q.val.2, Γ.γ (ℓ, y) ∈ Y.val.2ᶜ}) :=
     by
     ext ℓ
     constructor
@@ -798,12 +799,12 @@ lemma meas_src (i : ℕ) (Y : R.Disk) :
   exact
     .iUnion fun q =>
       (((Z.meas_c T H i _).inter (Z.meas_d T H i _)).inter
-            (meas_NearS T H q.2.1 q.2.2)).diff
-        (Γ.meas_hit hY.isClosed_compl q.2.2 q.2.2)
+            (meas_NearS T H q.property.1 q.property.2)).diff
+        (Γ.meas_hit hY.isClosed_compl q.property.2 q.property.2)
 
 /-- the leaves with a given class, found by the lift between two rational heights -/
 lemma cls_mp {i : ℕ} {Y : R.Disk} {z : ℂ} {ℓ : Fin D.m × ℝ} (h1 : ℓ ∈ Z.L) (h2 : i < Z.N ℓ)
-    (h3 : Z.cls ℓ i = (Y, some (orb (Z.k Y) (Cmp h (K 0) P t Y.1.1 z)))) :
+    (h3 : Z.cls ℓ i = (Y, some (orb (Z.k Y) (Cmp h (K 0) P t Y.val.1 z)))) :
     ∃ r u v s : ℚ,
       (0 : ℝ) < r ∧
         (0 : ℝ) < u ∧
@@ -813,7 +814,7 @@ lemma cls_mp {i : ℕ} {Y : R.Disk} {z : ℂ} {ℓ : Fin D.m × ℝ} (h1 : ℓ �
                 (v : ℝ) < Z.d ℓ i ∧
                   ℓ ∈ NearS F n P Γ t r u ∧
                     ℓ ∈ NearS F n P Γ t v s ∧
-                      ℓ ∈ LiftL Z.Q h Γ t u v Y (orb (Z.k Y) (Cmp h (K 0) P t Y.1.1 z)) :=
+                      ℓ ∈ LiftL Z.Q h Γ t u v Y (orb (Z.k Y) (Cmp h (K 0) P t Y.val.1 z)) :=
   by
   have hY : Z.src ℓ i = Y := congrArg Prod.fst h3
   have h4 := congrArg Prod.snd h3
@@ -821,7 +822,7 @@ lemma cls_mp {i : ℕ} {Y : R.Disk} {z : ℂ} {ℓ : Fin D.m × ℝ} (h1 : ℓ �
   simp only [cls] at h4
   split_ifs at h4 with h5
   have h6 :
-    Z.lift ℓ i (Z.d ℓ i) ∈ orb (Z.k (Z.src ℓ i)) (Cmp h (K 0) P t (Z.src ℓ i).1.1 z) := by
+    Z.lift ℓ i (Z.d ℓ i) ∈ orb (Z.k (Z.src ℓ i)) (Cmp h (K 0) P t (Z.src ℓ i).val.1 z) := by
     rw [← Option.some.inj h4];
     exact ⟨0, by simpa using mem_connectedComponentIn (Z.end_Pre H h1 h5)⟩
   obtain ⟨r, u, -, e2, e3, e4, e5, -, e7, e8⟩ :=
@@ -840,7 +841,7 @@ lemma cls_mp {i : ℕ} {Y : R.Disk} {z : ℂ} {ℓ : Fin D.m × ℝ} (h1 : ℓ �
 lemma cls_mpr {i : ℕ} {Y : R.Disk} {z : ℂ} {ℓ : Fin D.m × ℝ} (h1 : ℓ ∈ Z.L) (h2 : i < Z.N ℓ)
     {r u v s : ℝ} (e3 : u < v) (h3 : Z.c ℓ i < u) (h4 : v < Z.d ℓ i) (h5 : ℓ ∈ NearS F n P Γ t r u)
     (h6 : ℓ ∈ NearS F n P Γ t v s) (h0 : ℓ ∈ LiftL Z.Q h Γ t u v Y (orb (Z.k Y) (Cmp h (K 0)
-        P t Y.1.1 z))) : Z.cls ℓ i = (Y, some (orb (Z.k Y) (Cmp h (K 0) P t Y.1.1 z))) := by
+        P t Y.val.1 z))) : Z.cls ℓ i = (Y, some (orb (Z.k Y) (Cmp h (K 0) P t Y.val.1 z))) := by
   obtain ⟨-, φ, hφ, h7, h8⟩ := h0
   have h9 := (Z.lift_low T H h1 h2 ⟨h3, e3.trans h4⟩ h5).2
   obtain ⟨h10, h11⟩ := Z.lift_top H h1 h2 ⟨h3.trans e3, h4⟩ h6
@@ -852,13 +853,13 @@ lemma cls_mpr {i : ℕ} {Y : R.Disk} {z : ℂ} {ℓ : Fin D.m × ℝ} (h1 : ℓ 
   have h14 := h13 v ⟨e3.le, le_rfl⟩
   subst h12
   -- both orbits contain the point over `v`
-  have h15 : Z.lift ℓ i v ∈ orb (Z.k (Z.src ℓ i)) (Cmp h (K 0) P t (Z.src ℓ i).1.1 z) := by
+  have h15 : Z.lift ℓ i v ∈ orb (Z.k (Z.src ℓ i)) (Cmp h (K 0) P t (Z.src ℓ i).val.1 z) := by
     obtain ⟨l, hl⟩ := h8
     refine ⟨l - m, ?_⟩
     have : Z.lift ℓ i v + Z.k (Z.src ℓ i) * ((l - m : ℤ) : ℂ) = φ v + Z.k (Z.src ℓ i) * l :=
         by rw [h14]; push_cast; ring
     rw [this]; exact hl
-  have h16 : Z.lift ℓ i v ∈ orb (Z.k (Z.src ℓ i)) (Cmp h (K 0) P t (Z.src ℓ i).1.1 (Z.lift ℓ i
+  have h16 : Z.lift ℓ i v ∈ orb (Z.k (Z.src ℓ i)) (Cmp h (K 0) P t (Z.src ℓ i).val.1 (Z.lift ℓ i
       (Z.d ℓ i))) := ⟨0, by simpa using h11⟩
   have h17 := (orb_eq T h15).2.symm.trans (orb_eq T h16).2
   rw [cls, ite_eq_left h10, h17]
@@ -867,20 +868,20 @@ lemma meas_cls_some (i : ℕ) (Y : R.Disk) (z : ℂ) :
     MeasurableSet
       {ℓ |
         ℓ ∈ Z.L ∧
-          i < Z.N ℓ ∧ Z.cls ℓ i = (Y, some (orb (Z.k Y) (Cmp h (K 0) P t Y.1.1 z)))} :=
+          i < Z.N ℓ ∧ Z.cls ℓ i = (Y, some (orb (Z.k Y) (Cmp h (K 0) P t Y.val.1 z)))} :=
   by
   have :
     {ℓ |
         ℓ ∈ Z.L ∧
-          i < Z.N ℓ ∧ Z.cls ℓ i = (Y, some (orb (Z.k Y) (Cmp h (K 0) P t Y.1.1 z)))} =
+          i < Z.N ℓ ∧ Z.cls ℓ i = (Y, some (orb (Z.k Y) (Cmp h (K 0) P t Y.val.1 z)))} =
       ⋃ q :
         { q : (ℚ × ℚ) × (ℚ × ℚ) //
           (0 : ℝ) < q.1.1 ∧ (0 : ℝ) < q.1.2 ∧ (q.1.2 : ℝ) < q.2.1 ∧ (q.2.1 : ℝ) < q.2.2 },
-        {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.c ℓ i < q.1.1.2} ∩
-                {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ (q.1.2.1 : ℝ) < Z.d ℓ i} ∩
-              NearS F n P Γ t q.1.1.1 q.1.1.2 ∩
-            NearS F n P Γ t q.1.2.1 q.1.2.2 ∩
-          LiftL Z.Q h Γ t q.1.1.2 q.1.2.1 Y (orb (Z.k Y) (Cmp h (K 0) P t Y.1.1 z)) :=
+        {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.c ℓ i < q.val.1.2} ∩
+                {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ (q.val.2.1 : ℝ) < Z.d ℓ i} ∩
+              NearS F n P Γ t q.val.1.1 q.val.1.2 ∩
+            NearS F n P Γ t q.val.2.1 q.val.2.2 ∩
+          LiftL Z.Q h Γ t q.val.1.2 q.val.2.1 Y (orb (Z.k Y) (Cmp h (K 0) P t Y.val.1 z)) :=
     by
     ext ℓ
     constructor
@@ -898,10 +899,10 @@ lemma meas_cls_some (i : ℕ) (Y : R.Disk) (z : ℂ) :
   exact
     .iUnion fun q =>
       ((((Z.meas_c T H i _).inter (Z.meas_d T H i _)).inter
-                (meas_NearS T H q.2.1 q.2.2.1)).inter
-            (meas_NearS T H (q.2.2.1.trans q.2.2.2.1)
-              ((q.2.2.1.trans q.2.2.2.1).trans q.2.2.2.2))).inter
-        (meas_LiftL T Z.toCoversS q.2.2.1 q.2.2.2.1.le Y (isOpen_orb T H _ _ _))
+                (meas_NearS T H q.property.1 q.property.2.1)).inter
+            (meas_NearS T H (q.property.2.1.trans q.property.2.2.1)
+              ((q.property.2.1.trans q.property.2.2.1).trans q.property.2.2.2))).inter
+        (meas_LiftL T Z.toCoversS q.property.2.1 q.property.2.2.1.le Y (isOpen_orb T H _ _ _))
 
 omit [NeZero p] in
 /-- there are countably many components -/
@@ -924,12 +925,12 @@ theorem meas_cls (i : ℕ) (A : Set (R.Disk × Option (Set ℂ))) :
   by
   classical
   have := countable_disk (R := R)
-  have hc := fun Y : R.Disk => (countable_comps T H Y.1.1).to_subtype
+  have hc := fun Y : R.Disk => (countable_comps T H Y.val.1).to_subtype
   let G :
     (Y : R.Disk) →
-      {C : Set ℂ | ∃ z ∈ Pre h (K 0) P t Y.1.1, C = Cmp h (K 0) P t Y.1.1 z} →
+      {C : Set ℂ | ∃ z ∈ Pre h (K 0) P t Y.val.1, C = Cmp h (K 0) P t Y.val.1 z} →
         Set (Fin D.m × ℝ) :=
-    fun Y C => {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.cls ℓ i = (Y, some (orb (Z.k Y) C.1))}
+    fun Y C => {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.cls ℓ i = (Y, some (orb (Z.k Y) C.val))}
   have hG : ∀ Y C, MeasurableSet (G Y C) := by
     rintro Y ⟨_, z, hz, rfl⟩; exact Z.meas_cls_some T H i Y z
   have hval :
@@ -937,8 +938,8 @@ theorem meas_cls (i : ℕ) (A : Set (R.Disk × Option (Set ℂ))) :
       i < Z.N ℓ →
         (∃ C :
             {C : Set ℂ |
-              ∃ z ∈ Pre h (K 0) P t (Z.src ℓ i).1.1, C = Cmp h (K 0) P t (Z.src ℓ i).1.1 z},
-            Z.cls ℓ i = (Z.src ℓ i, some (orb (Z.k (Z.src ℓ i)) C.1))) ∨
+              ∃ z ∈ Pre h (K 0) P t (Z.src ℓ i).val.1, C = Cmp h (K 0) P t (Z.src ℓ i).val.1 z},
+            Z.cls ℓ i = (Z.src ℓ i, some (orb (Z.k (Z.src ℓ i)) C.val))) ∨
           Z.cls ℓ i = (Z.src ℓ i, none) :=
     by
     intro ℓ h1 h2
@@ -949,9 +950,9 @@ theorem meas_cls (i : ℕ) (A : Set (R.Disk × Option (Set ℂ))) :
     {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.cls ℓ i ∈ A} =
       ⋃ Y : R.Disk,
         ((⋃ C :
-            { C : {C : Set ℂ | ∃ z ∈ Pre h (K 0) P t Y.1.1, C = Cmp h (K 0) P t Y.1.1 z} //
-              (Y, some (orb (Z.k Y) C.1)) ∈ A },
-            G Y C.1) ∪
+            { C : {C : Set ℂ | ∃ z ∈ Pre h (K 0) P t Y.val.1, C = Cmp h (K 0) P t Y.val.1 z} //
+              (Y, some (orb (Z.k Y) C.val)) ∈ A },
+            G Y C.val) ∪
           if (Y, none) ∈ A then {ℓ | ℓ ∈ Z.L ∧ i < Z.N ℓ ∧ Z.src ℓ i = Y} \ ⋃ C, G Y C
           else ∅) :=
     by

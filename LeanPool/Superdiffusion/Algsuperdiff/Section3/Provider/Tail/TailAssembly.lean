@@ -156,30 +156,30 @@ theorem coefficientCutoffFamily_aeeq (M : ABKModel d) (m : ℤ)
 theorem cutoffUpperEllipticityLiteral_eq (M : ABKModel d) (m : ℤ) {s : ℝ}
     (q : CoarseEllipticityExponent) (omega : Cutoff.CutoffSample d) :
     Observable.cutoffUpperEllipticityLiteral M m m s q omega =
-      Ch02.LambdaSq (originCube d m) s q.1
+      Ch02.LambdaSq (originCube d m) s q.val
         (Cutoff.coefficientCutoffTriadicCoeffFamily M m omega) := by
   let : NeZero d := neZero_of_model M
-  change Ch04.LambdaSqCoeffField (originCube d m) s q.1
+  change Ch04.LambdaSqCoeffField (originCube d m) s q.val
       (Cutoff.coefficientCutoff M.nu m omega) = _
   rw [Ch04.LambdaSqCoeffField]
   simp only [dite_eq_left (Cutoff.coefficientCutoff_aeLocallyUniformlyEllipticField M m omega)]
   exact (Ch02.LambdaSq_eq_ofAEEq (coefficientCutoffFamily_aeeq M m omega)
-    (originCube d m) s q.1).symm
+    (originCube d m) s q.val).symm
 
 /-- The literal inverse lower multiscale ellipticity observable, evaluated. -/
 theorem cutoffLowerEllipticityInvLiteral_eq (M : ABKModel d) (m : ℤ) {s : ℝ}
     (q : CoarseEllipticityExponent) (omega : Cutoff.CutoffSample d) :
     Observable.cutoffLowerEllipticityInvLiteral M m m s q omega =
-      (Ch02.lambdaSq (originCube d m) s q.1
+      (Ch02.lambdaSq (originCube d m) s q.val
         (Cutoff.coefficientCutoffTriadicCoeffFamily M m omega))⁻¹ := by
   let : NeZero d := neZero_of_model M
-  change (Ch04.lambdaSqCoeffField (originCube d m) s q.1
+  change (Ch04.lambdaSqCoeffField (originCube d m) s q.val
       (Cutoff.coefficientCutoff M.nu m omega))⁻¹ = _
   rw [Ch04.lambdaSqCoeffField]
   simp only [dite_eq_left (Cutoff.coefficientCutoff_aeLocallyUniformlyEllipticField M m omega)]
   exact congrArg Inv.inv
     (Ch02.lambdaSq_eq_ofAEEq (coefficientCutoffFamily_aeeq M m omega)
-      (originCube d m) s q.1).symm
+      (originCube d m) s q.val).symm
 
 /-- **`l.mathcal.E.to.Lambdas` on the Section 3 carriers, at `q = 2`.** -/
 theorem sq_cutoffHomogenizationError_le (M : ABKModel d) (m r : ℤ) {s : ℝ}
@@ -191,7 +191,7 @@ theorem sq_cutoffHomogenizationError_le (M : ABKModel d) (m r : ℤ) {s : ℝ}
           2 * (Observable.cutoffLowerEllipticityInv M m m s hs exponentTwo omega *
               (Annealed.sigmaBar M r : ℝ)) := by
   let : NeZero d := neZero_of_model M
-  have hsigma : (0 : ℝ) < (Annealed.sigmaBar M r : ℝ) := (Annealed.sigmaBar M r).2
+  have hsigma : (0 : ℝ) < (Annealed.sigmaBar M r : ℝ) := (Annealed.sigmaBar M r).property
   filter_upwards
     [Observable.cutoffHomogenizationErrorAtComparatorScale_ae_eq_homogenizationErrorOnCube
         M m r ⟨s, hs⟩,
@@ -200,7 +200,7 @@ theorem sq_cutoffHomogenizationError_le (M : ABKModel d) (m r : ℤ) {s : ℝ}
     with omega hE hU hL
   have hcomp : Observable.isotropicComparatorMatrix (Annealed.sigmaBar M r) =
       scalarMatrix (d := d) ((Annealed.sigmaBar M r : ℝ)) := rfl
-  have hq : (exponentTwo : CoarseEllipticityExponent).1 =
+  have hq : (exponentTwo : CoarseEllipticityExponent).val =
       (Ch02.MultiscaleExponent.finite 2) := rfl
   rw [hE, hcomp, hU, hL, cutoffUpperEllipticityLiteral_eq,
     cutoffLowerEllipticityInvLiteral_eq, hq]
@@ -361,7 +361,7 @@ theorem tailAmplitudeGate_heavy {Ccg Ctail X : ℝ} (hCcg : 0 < Ccg)
         rw [Real.exp_add, ← h324]
     _ ≤ Real.exp (-(2 * (Ctail⁻¹ * X))) := Real.exp_le_exp.2 hexp
     _ = (Real.exp (-(Ctail⁻¹ * X))) ^ 2 := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         congr 1
         push_cast
         ring
@@ -382,7 +382,7 @@ theorem tailWindowGate {Ccg Ctail E gamma s : ℝ} (hCcg : 0 < Ccg)
       have h := Real.add_one_le_exp (y / 2)
       linarith only [h]
     have hsq : Real.exp y = Real.exp (y / 2) ^ 2 := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       push_cast
       ring
@@ -456,66 +456,42 @@ theorem mergeConstant_quarter :
 /-! ## The provider -/
 
 /-- **`p.tail.bounds` from `p.cg.ellipticity.bounds`** (ABK26). -/
-theorem tail_bounds_of_coarse_ellipticity_bounds (d : ℕ)
-    (hcg : ∃ Ccg : ℝ, 0 < Ccg ∧
-      ∀ (M : ABKModel d) (m : ℤ)
-        (E : {E : ℝ // 1 ≤ E}),
+theorem tail_bounds_of_coarse_ellipticity_bounds (d : ℕ) (hcg : ∃ Ccg : ℝ, 0 < Ccg ∧
+      ∀ (M : ABKModel d) (m : ℤ) (E : {E : ℝ // 1 ≤ E}),
         Algsuperdiff.Frozen.Section3.inductionState M (m - 1) E →
         ∀ sigma : ℝ, sigma ∈ Set.Ioc 0 (1 / 2) →
           max (Real.exp (Ccg / sigma)) (Disorder.cstar M)⁻¹ ≤ (E : ℝ) →
           (E : ℝ) ≤ M.gamma ^ (-(1 / 5 : ℝ)) →
-          ∀ q : CoarseEllipticityExponent,
-            ∀ s : ℝ,
-              ∀ hsWindow : s ∈ Set.Icc
-                (M.gamma / 2 +
-                  Real.exp
-                    (-(Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) 1,
-              Probability.IsLowerIntegerFamilyOrlicz
-                  (Cutoff.cutoffSampleLaw M).toMeasure
-                  (HCPolySupport.IndependentSums.gammaSigma
-                    ((1 - sigma) / 2))
+          ∀ q : CoarseEllipticityExponent, ∀ s : ℝ, ∀ hsWindow : s ∈ Set.Icc (M.gamma / 2 +
+                  Real.exp (-(Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) 1,
+              Probability.IsLowerIntegerFamilyOrlicz (Cutoff.cutoffSampleLaw M).toMeasure
+                  (HCPolySupport.IndependentSums.gammaSigma ((1 - sigma) / 2))
                   (fun L : ℤ =>
                     fun omega =>
-                      Observable.cutoffLowerEllipticityInv
-                          M m L s
-                          (by
-                            exact
-                              (add_pos
-                                (div_pos M.shellPrefix.gamma_pos (by norm_num))
-                              (Real.exp_pos
-                                (-(Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 *
+                      Observable.cutoffLowerEllipticityInv M m L s (by
+                            exact (add_pos (div_pos M.shellPrefix.gamma_pos (by norm_num))
+                              (Real.exp_pos (-(Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 *
                                     M.gamma⁻¹)))).trans_le hsWindow.1)
                           q omega *
                         (Annealed.sigmaBar M (m - 1) : ℝ))
                   (m - 1)
                   (lowerEllipticityProfile Ccg M.gamma s q)
-                  (Real.exp
-                    (-(Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) ∧
+                  (Real.exp (-(Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) ∧
                 Probability.IsDeterministicShiftTwoTermOneSidedOrlicz
                   (Cutoff.cutoffSampleLaw M).toMeasure
                   (HCPolySupport.IndependentSums.gammaSigma 1)
-                  (HCPolySupport.IndependentSums.gammaSigma
-                    ((1 - sigma) / 3))
+                  (HCPolySupport.IndependentSums.gammaSigma ((1 - sigma) / 3))
                   (fun omega =>
-                    Observable.cutoffUpperEllipticity
-                        M m m s
-                        (by
-                          exact
-                            (add_pos
-                              (div_pos M.shellPrefix.gamma_pos (by norm_num))
-                            (Real.exp_pos
-                              (-(Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 *
+                    Observable.cutoffUpperEllipticity M m m s (by
+                          exact (add_pos (div_pos M.shellPrefix.gamma_pos (by norm_num))
+                            (Real.exp_pos (-(Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 *
                                   M.gamma⁻¹)))).trans_le hsWindow.1)
                         q omega *
                       (Annealed.sigmaBar M (m - 1) : ℝ)⁻¹)
                   Ccg
-                  (Ccg * (Disorder.cstar M)⁻¹ * s * M.gamma *
-                    (2 * s - M.gamma)⁻¹ ^ 3)
-                  (Real.exp
-                    (-(Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹)))) :
-    ∃ Ctail : ℝ, 0 < Ctail ∧
-      ∀ (M : ABKModel d) (m : ℤ)
-        (E : {E : ℝ // 1 ≤ E}),
+                  (Ccg * (Disorder.cstar M)⁻¹ * s * M.gamma * (2 * s - M.gamma)⁻¹ ^ 3)
+                  (Real.exp (-(Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹)))) :
+    ∃ Ctail : ℝ, 0 < Ctail ∧ ∀ (M : ABKModel d) (m : ℤ) (E : {E : ℝ // 1 ≤ E}),
         Algsuperdiff.Frozen.Section3.inductionState M (m - 1) E →
         ∀ s : ℝ, ∀ hsWindow : s ∈ Set.Icc (4 * M.gamma) 1,
           max Ctail (Disorder.cstar M)⁻¹ ≤ (E : ℝ) →
@@ -524,16 +500,12 @@ theorem tail_bounds_of_coarse_ellipticity_bounds (d : ℕ)
             (Cutoff.cutoffSampleLaw M).toMeasure
             (HCPolySupport.IndependentSums.gammaSigma 2)
             (HCPolySupport.IndependentSums.gammaSigma (1 / 2))
-            (Observable.cutoffHomogenizationErrorAtComparatorScale
-              M m (m - 1)
-                ⟨s,
+            (Observable.cutoffHomogenizationErrorAtComparatorScale M m (m - 1) ⟨s,
                   (mul_pos (by norm_num : (0 : ℝ) < 4)
                     M.shellPrefix.gamma_pos).trans_le hsWindow.1⟩)
             Ctail
-            (Ctail * (Real.sqrt (Disorder.cstar M))⁻¹ *
-              s⁻¹ * Real.sqrt M.gamma)
-            (Real.exp
-              (-(Ctail⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) := by
+            (Ctail * (Real.sqrt (Disorder.cstar M))⁻¹ * s⁻¹ * Real.sqrt M.gamma)
+            (Real.exp (-(Ctail⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) := by
   obtain ⟨Ccg, hCcgpos, hcg⟩ := hcg
   refine ⟨Real.exp (4 * Ccg) + 646 * Ccg + 2 * Ccg ^ 2 + 2, by positivity, ?_⟩
   set Ctail : ℝ := Real.exp (4 * Ccg) + 646 * Ccg + 2 * Ccg ^ 2 + 2 with hCtaildef
@@ -551,8 +523,7 @@ theorem tail_bounds_of_coarse_ellipticity_bounds (d : ℕ)
   have h4Ccg : 4 * Ccg ≤ Ctail := by linarith only [h646, hCcgpos]
   have hCtailsq : Ctail ≤ Ctail ^ 2 :=
     calc Ctail = 1 * Ctail := (one_mul Ctail).symm
-      _ ≤ Ctail * Ctail :=
-          mul_le_mul_of_nonneg_right (by linarith only [hCtail2]) hCtailpos.le
+      _ ≤ Ctail * Ctail := mul_le_mul_of_nonneg_right (by linarith only [hCtail2]) hCtailpos.le
       _ = Ctail ^ 2 := (pow_two Ctail).symm
   have hdetGate : 4 * Ccg ≤ Ctail ^ 2 := by linarith only [h4Ccg, hCtailsq]
   have hmidGate : 2 * Ccg ≤ Ctail ^ 2 := by linarith only [hdetGate, hCcgpos]
@@ -572,12 +543,11 @@ theorem tail_bounds_of_coarse_ellipticity_bounds (d : ℕ)
   have hCtailE : Ctail ≤ (E : ℝ) := le_trans (le_max_left _ _) hE1
   have hcstarE : (Disorder.cstar M)⁻¹ ≤ (E : ℝ) := le_trans (le_max_right _ _) hE1
   have hEpos : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le hCtailpos hCtailE
-  have h5 : (E : ℝ) ^ 5 ≤ M.gamma⁻¹ :=
-    pow_five_le_inv_of_le_rpow hEpos.le hgamma hE2
+  have h5 : (E : ℝ) ^ 5 ≤ M.gamma⁻¹ := pow_five_le_inv_of_le_rpow hEpos.le hgamma hE2
   have hXpos : (0 : ℝ) < ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹ := by positivity
   have hXbig : 646 * Ccg ≤ ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹ := by
     have hcube := cube_le_rate hEpos h5
-    have hEge1 : (1 : ℝ) ≤ (E : ℝ) := E.2
+    have hEge1 : (1 : ℝ) ≤ (E : ℝ) := E.property
     have hEsq : (E : ℝ) ≤ (E : ℝ) ^ 2 :=
       calc (E : ℝ) = 1 * (E : ℝ) := (one_mul _).symm
         _ ≤ (E : ℝ) * (E : ℝ) := mul_le_mul_of_nonneg_right hEge1 hEpos.le
@@ -590,8 +560,7 @@ theorem tail_bounds_of_coarse_ellipticity_bounds (d : ℕ)
         _ = (E : ℝ) ^ 3 := by ring
     linarith only [h646, h1, hcube]
   -- the coarse-ellipticity payload at `sigma = 1/4`, `q = 2`
-  have hwin : M.gamma / 2 +
-      Real.exp (-(Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹)) ≤ s :=
+  have hwin : M.gamma / 2 + Real.exp (-(Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹)) ≤ s :=
     tailWindowGate hCcgpos hCtailpos hgamma hCtailE h5 h2sq h4gs
   have hsWindowCg : s ∈ Set.Icc
       (M.gamma / 2 + Real.exp (-(Ccg⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹))) 1 :=
@@ -601,8 +570,7 @@ theorem tail_bounds_of_coarse_ellipticity_bounds (d : ℕ)
     rw [show Ccg / (1 / 4 : ℝ) = 4 * Ccg by ring]
     exact le_trans hexp4 hCtailE
   obtain ⟨hlower, hupper⟩ :=
-    hcg M m E hstate (1 / 4) ⟨by norm_num, by norm_num⟩ hElow hE2 exponentTwo s
-      hsWindowCg
+    hcg M m E hstate (1 / 4) ⟨by norm_num, by norm_num⟩ hElow hE2 exponentTwo s hsWindowCg
   obtain ⟨W, hWadm, hWpos, _hWmeasX, hWmeas, hWdom, hWtail⟩ := hlower
   obtain ⟨_hUmeas, Y, Z, _hΨ₁, _hΨ₂, hA₁pos, hA₂pos, _hUmeas', hYmeas, hZmeas,
     hUdom, hYtail, hZtail⟩ := hupper
@@ -611,11 +579,9 @@ theorem tail_bounds_of_coarse_ellipticity_bounds (d : ℕ)
   rw [show ((1 : ℝ) - 1 / 4) / 2 = 3 / 8 by norm_num] at hWtail
   rw [show ((1 : ℝ) - 1 / 4) / 3 = 1 / 4 by norm_num] at hZtail
   -- restate the two pointwise dominations at a single positivity proof
-  have hUdom' : ∀ omega,
-      Observable.cutoffUpperEllipticity M m m s hspos exponentTwo omega *
+  have hUdom' : ∀ omega, Observable.cutoffUpperEllipticity M m m s hspos exponentTwo omega *
           (Annealed.sigmaBar M (m - 1) : ℝ)⁻¹ - Ccg ≤ Y omega + Z omega := hUdom
-  have hWdom' : ∀ omega,
-      Observable.cutoffLowerEllipticityInv M m m s hspos exponentTwo omega *
+  have hWdom' : ∀ omega, Observable.cutoffLowerEllipticityInv M m m s hspos exponentTwo omega *
           (Annealed.sigmaBar M (m - 1) : ℝ) ≤
         lowerEllipticityProfile Ccg M.gamma s exponentTwo + W omega := by
     intro omega
@@ -645,10 +611,8 @@ theorem tail_bounds_of_coarse_ellipticity_bounds (d : ℕ)
   rw [hmergeAmp] at hmerge
   -- the almost-everywhere three-term bound on the square
   have hsq : ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,
-      Observable.cutoffHomogenizationErrorAtComparatorScale M m (m - 1) ⟨s, hspos⟩
-          omega ^ 2 ≤
-        (2 * Ccg + 2 * (Ccg * s * (2 * s - M.gamma)⁻¹)) + Y₀ omega +
-          (Z₀ omega + W₀ omega) := by
+      Observable.cutoffHomogenizationErrorAtComparatorScale M m (m - 1) ⟨s, hspos⟩ omega ^ 2 ≤
+        (2 * Ccg + 2 * (Ccg * s * (2 * s - M.gamma)⁻¹)) + Y₀ omega + (Z₀ omega + W₀ omega) := by
     filter_upwards [sq_cutoffHomogenizationError_le M m (m - 1) hspos] with omega hbridge
     have hU := hUdom' omega
     have hW' := hWdom' omega
@@ -670,11 +634,9 @@ theorem tail_bounds_of_coarse_ellipticity_bounds (d : ℕ)
     (B₁ := Ctail * (Real.sqrt (Disorder.cstar M))⁻¹ * s⁻¹ * Real.sqrt M.gamma)
     (B₂ := Real.exp (-(Ctail⁻¹ * ((E : ℝ)⁻¹) ^ 2 * M.gamma⁻¹)))
     (by norm_num) (by norm_num)
-    (Observable.measurable_cutoffHomogenizationErrorAtComparatorScale M m (m - 1)
-      ⟨s, hspos⟩)
+    (Observable.measurable_cutoffHomogenizationErrorAtComparatorScale M m (m - 1) ⟨s, hspos⟩)
     ((measurable_const.max hYmeas).const_mul 2)
-    (((measurable_const.max hZmeas).const_mul 2).add
-      ((measurable_const.max hWmeas).const_mul 2))
+    (((measurable_const.max hZmeas).const_mul 2).add ((measurable_const.max hWmeas).const_mul 2))
     (Observable.cutoffHomogenizationErrorAtComparatorScale_nonneg M m (m - 1)
       ⟨s, hspos⟩)
     (fun omega => by simp only [hY₀def]; positivity)

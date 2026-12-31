@@ -99,7 +99,7 @@ def TreeWidthLE (G : (⊤ : SimpleGraph V).Subgraph) (w : ℕ) : Prop :=
 (Graph Minors V, Section 1, page 93). Lean extends this to arbitrary `G` using `⊤` when no finite
 bound exists for a decomposition indexed by a finite tree. -/
 noncomputable def treeWidth (G : (⊤ : SimpleGraph V).Subgraph) : ℕ∞ :=
-  ⨅ w : {w : ℕ // TreeWidthLE G w}, (w.1 : ℕ∞)
+  ⨅ w : {w : ℕ // TreeWidthLE G w}, (w.val : ℕ∞)
 
 /-- Relabelling a tree-decomposition `(T, χ)` along an equivalence `e : ι ≃ ι'` gives a
 tree-decomposition `(T.map e.toEmbedding, χ ∘ e.symm)`. -/
@@ -146,7 +146,7 @@ theorem treeWidth_le_of_isTreeDecomposition [Fintype ι] {G : (⊤ : SimpleGraph
     {T : SimpleGraph ι} {χ : ι → Set V} {w : ℕ}
     (h : IsTreeDecomposition G T χ) (hw : WidthLE χ w) :
     treeWidth G ≤ (w : ℕ∞) :=
-  iInf_le (fun bound : {n : ℕ // TreeWidthLE G n} => (bound.1 : ℕ∞))
+  iInf_le (fun bound : {n : ℕ // TreeWidthLE G n} => (bound.val : ℕ∞))
     ⟨w, treeWidthLE_of_isTreeDecomposition h hw⟩
 
 /-- `(V₁, V₂)` is a separation of `G` (Graph Minors V, Section 1, page 94):

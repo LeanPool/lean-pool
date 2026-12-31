@@ -872,8 +872,8 @@ private theorem exactSourceJointEffect_quadratic
         (exactBobCoordinateFilter
           G n S D r.seed r.history r.bobAnswer y b) := by
   classical
-  simpa only [exactSourceJointEffect, exactSourceAliceRefinedPOVM, purificationAlicePOVM,
-    exactSourceBobRefinedPOVM] using
+  simpa only [exactSourceJointEffect, exactSourceAliceRefinedPOVM,
+    purificationAlicePOVM_effect, exactSourceBobRefinedPOVM] using
     (exactRefinedPOVM_quadratic
       G n S D r a₀ b₀ x y a b)
 
@@ -2153,6 +2153,15 @@ def dependentBlockPOVM
     · simp only [Matrix.sum_apply, blockDiagonal'_apply, same, ↓reduceDIte, sum_const_zero, ne_eq,
         Sigma.mk.injEq, false_and, not_false_eq_true, one_apply_ne]
 
+theorem dependentBlockPOVM_effect
+    {R C : Type*} [Fintype R] [DecidableEq R] [Fintype C]
+    {ι : R → Type*}
+    [∀ r, Fintype (ι r)] [∀ r, DecidableEq (ι r)]
+    (P : (r : R) → POVM C (ι r)) (c : C) :
+    (dependentBlockPOVM P).effect c =
+      Matrix.blockDiagonal' fun r => (P r).effect c :=
+  rfl
+
 /-- The positive operator-valued measurement implementing reindexed. -/
 def reindexedPOVM
     {C d e : Type*} [Fintype C]
@@ -2168,6 +2177,14 @@ def reindexedPOVM
       P.complete
     simpa only [Matrix.sum_apply, submatrix_apply, Matrix.one_apply,
       EmbeddingLike.apply_eq_iff_eq] using completed
+
+theorem reindexedPOVM_effect
+    {C d e : Type*} [Fintype C]
+    [Fintype d] [Fintype e] [DecidableEq d] [DecidableEq e]
+    (basis : d ≃ e) (P : POVM C d) (c : C) :
+    (reindexedPOVM basis P).effect c =
+      (P.effect c).submatrix basis.symm basis.symm :=
+  rfl
 
 /-- Combine two measurements as a direct-sum measurement on their local spaces. -/
 def twoBlockPOVM
@@ -2690,8 +2707,8 @@ variable [Fintype X] [Fintype Y] [Fintype A] [Fintype B]
       (finProdFinEquiv ((Fintype.equivFin d) j, l)) =
       P.effect c i j * (if k = l then 1 else 0) := by
   classical
-  simp only [reindexedPOVM, purificationAlicePOVM, submatrix_apply, Equiv.symm_apply_apply,
-    kroneckerMap_apply, Matrix.one_apply, mul_ite, mul_one, mul_zero]
+  simp only [reindexedPOVM_effect, purificationAlicePOVM_effect, submatrix_apply,
+    Equiv.symm_apply_apply, kroneckerMap_apply, Matrix.one_apply, mul_ite, mul_one, mul_zero]
 
 end
 
@@ -2721,9 +2738,9 @@ variable [Fintype X] [Fintype Y] [Fintype A] [Fintype B]
       (exactSourceGlobalBobPOVM G n S D b₀ y).effect b i j *
         (if k = l then 1 else 0) := by
   classical
-  simp only [exactSourceGlobalCatalystBobPOVM, reindexedPOVM, purificationAlicePOVM,
-    submatrix_apply, Equiv.symm_apply_apply, kroneckerMap_apply, Matrix.one_apply, mul_ite,
-    mul_one, mul_zero]
+  simp only [exactSourceGlobalCatalystBobPOVM, reindexedPOVM_effect,
+    purificationAlicePOVM_effect, submatrix_apply, Equiv.symm_apply_apply, kroneckerMap_apply,
+    Matrix.one_apply, mul_ite, mul_one, mul_zero]
 
 end
 

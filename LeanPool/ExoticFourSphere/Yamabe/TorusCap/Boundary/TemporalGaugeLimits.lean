@@ -122,7 +122,7 @@ private theorem continuousAt_size {θ : Param P → TorusAngles} {a : Param P}
   let V : Set (Param P) := {p | ∀ x ∈ slab side, R p x}
   have hV : V ∈ 𝓝 a := h
   let j : Param V → Param P := fun p => p.val.val
-  have hj : Continuous j := continuous_subtype_val.comp Param.continuous_val
+  have hj : Continuous j := continuous_subtypeVal.comp Param.continuous_val
   have h' : Continuous (fun p : V => size side (θ p) (z p)) := by
     refine (continuous_size (z := z ∘ j) (hθ.comp hj) ?_).comp Param.continuous_mk
     rintro ⟨p,x⟩ ⟨_,hx⟩

@@ -172,7 +172,7 @@ theorem exists_line_lineMomentum₂ {M nf' nA' : ℕ} {κ' : Fin M → Wick.Vert
     (C : Contraction nf' nA' κ') (pOut pIn : Fin nf' → Fin 4 → ℝ) (kIn : Fin nA' → Fin 4 → ℝ)
     (r : Fin (loopCount C)) :
     ∃ f : Line C, ∀ ℓ, lineMomentum₂ C pOut pIn kIn ℓ f = ℓ r := by
-  refine ⟨((chordEquiv (C := C)).symm (Fin.cast rfl r)).1, fun ℓ => ?_⟩
+  refine ⟨((chordEquiv (C := C)).symm (Fin.cast rfl r)).val, fun ℓ => ?_⟩
   exact congrFun (chordValues_lineMomentum₂ rfl pOut pIn kIn ℓ) r
 
 namespace LineSplit

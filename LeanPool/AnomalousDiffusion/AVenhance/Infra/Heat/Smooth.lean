@@ -66,7 +66,7 @@ lemma gaussianWeight_memLp (c : ℝ) (hc : 0 < c) :
   intro k
   rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.exp_nonneg _)]
   norm_num
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   congr 1
   ring
 
@@ -106,7 +106,8 @@ theorem heatFourierCoeff_summable {s : ℝ} (hs : 0 < s) (f : TorusL2 2) :
   intro k
   rw [mFourierCoeff_heatTorusL2 hs.le]
   rw [norm_mul]
-  simp only [a, b, UnitAddTorus.mFourierBasis_repr]
+  change ‖UnitAddTorus.mFourierBasis.repr f k‖ * ‖(Real.exp (-c * frequencySq k) : ℂ)‖ = _
+  rw [UnitAddTorus.mFourierBasis_repr]
   rw [Complex.norm_real, Complex.norm_real]
   rw [Real.norm_eq_abs, Real.norm_eq_abs]
   have hmulabs : |heatMultiplier s k| = Real.exp (-c * frequencySq k) := by

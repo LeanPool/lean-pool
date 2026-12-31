@@ -31,10 +31,10 @@ noncomputable def shiftedAdaptedSubmodule (w : σ → ℕ) (k : ℕ) :
   zero_mem' := by intro α; simp
   add_mem' hp hq := by
     intro α
-    simpa only [map_add, Finsupp.add_apply] using (F.layer _).add_mem (hp α) (hq α)
+    simpa only [map_add, add_apply] using (F.layer _).add_mem (hp α) (hq α)
   smul_mem' r p hp := by
     intro α
-    simpa only [map_smul, Finsupp.smul_apply] using (F.layer _).smul_mem r (hp α)
+    simpa only [map_smul, smul_apply] using (F.layer _).smul_mem r (hp α)
 
 theorem monomial_mem_shiftedAdaptedSubmodule (w : σ → ℕ) (k : ℕ)
     (α : σ →₀ ℕ) {a : L} (ha : a ∈ F.layer (Finsupp.weight w α + k)) :

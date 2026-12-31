@@ -53,12 +53,12 @@ private theorem shifted_false_of_deg_ge (hlt : (phi43RegularityStructure κ).deg
 
 /-- Every symbol off `Dπ` and below `γ` has a shifted single bound. -/
 theorem exists_piShiftSingleBound_of_lt (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 C2 Ci Cg)
-    (hq : 1 ≤ q) (hκb : κbar ≤ κ.1 / 2) (hB : 0 ≤ B)
+    (hq : 1 ≤ q) (hκb : κbar ≤ κ.val / 2) (hB : 0 ≤ B)
     (hsq : ∃ C : ℝ, 0 ≤ C ∧ PiShiftSingleBound.{u} N ρ κ κbar q Symbol.iPsiCubeSq B C)
     (hi : i ∉ piDeterministic) (hlt : (phi43RegularityStructure κ).deg i < gamma κ) :
     ∃ C : ℝ, 0 ≤ C ∧ PiShiftSingleBound.{u} N ρ κ κbar q i B C := by
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   obtain ⟨hC1, hC2, hCi, hCg⟩ := A.nonneg
   have hM0 := parabolicSemigroup.momentConst_nonneg 0
   have hM1 := parabolicSemigroup.momentConst_nonneg 1
@@ -86,7 +86,7 @@ theorem exists_piShiftSingleBound_of_lt (A : ShiftedPiAtoms.{u} N ρ κ κbar q 
 
 /-- One constant for all symbols. -/
 theorem exists_piShiftSingleBound_all (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1 C2 Ci Cg)
-    (hq : 1 ≤ q) (hκb : κbar ≤ κ.1 / 2) (hB : 0 ≤ B)
+    (hq : 1 ≤ q) (hκb : κbar ≤ κ.val / 2) (hB : 0 ≤ B)
     (hsq : ∃ C : ℝ, 0 ≤ C ∧ PiShiftSingleBound.{u} N ρ κ κbar q Symbol.iPsiCubeSq B C) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ i, i ∉ piDeterministic →
       (phi43RegularityStructure κ).deg i < gamma κ → PiShiftSingleBound.{u} N ρ κ κbar q i B C₀ :=
@@ -109,9 +109,9 @@ theorem exists_piShiftSingleBound_all (A : ShiftedPiAtoms.{u} N ρ κ κbar q C1
 on the bound for the row of `I(Ψ³)²`. -/
 theorem shiftedBphzInputs_pi_of (hmiss : BphzCauchyMoments.{u} N κ)
     (hsq : ∀ {ρ : ℝ × (Fin 3 → ℝ) → ℝ}, IsMollifier ρ → ∀ {κbar : ℝ}, 0 ≤ κbar →
-      κbar ≤ κ.1 / 2 → ∀ {q : ℕ}, 1 ≤ q → ∀ {B : ℝ}, 0 ≤ B →
+      κbar ≤ κ.val / 2 → ∀ {q : ℕ}, 1 ≤ q → ∀ {B : ℝ}, 0 ≤ B →
       ∃ C : ℝ, 0 ≤ C ∧ PiShiftSingleBound.{u} N ρ κ κbar q Symbol.iPsiCubeSq B C) :
-    ∀ {ρ : ℝ × (Fin 3 → ℝ) → ℝ}, IsMollifier ρ → ∀ {κbar : ℝ}, 0 ≤ κbar → κbar ≤ κ.1 / 2 →
+    ∀ {ρ : ℝ × (Fin 3 → ℝ) → ℝ}, IsMollifier ρ → ∀ {κbar : ℝ}, 0 ≤ κbar → κbar ≤ κ.val / 2 →
       ∀ {q : ℕ}, 1 ≤ q → ∀ {B : ℝ}, 0 ≤ B →
       ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ i, i ∉ piDeterministic →
         (phi43RegularityStructure κ).deg i < gamma κ → PiShiftSingleBound.{u} N ρ κ κbar q i B C₀

@@ -158,7 +158,7 @@ lemma markovPathMeasure_cylinder_zero (init : PMF ι) (P : ι → PMF ι)
     (path : ℕ → ι) :
     markovPathMeasure init P (pathCylinder path 0) = init (path 0) := by
   have hdef : ((default : Iic (0 : ℕ)) : ℕ) = 0 :=
-    Nat.le_zero.mp (mem_Iic.mp (default : Iic (0 : ℕ)).2)
+    Nat.le_zero.mp (mem_Iic.mp (default : Iic (0 : ℕ)).property)
   have hset : (MeasurableEquiv.piUnique (fun _ : Iic (0 : ℕ) ↦ ι)).symm ⁻¹'
       {fun i : Iic (0 : ℕ) ↦ path ↑i} = {path 0} := by
     rw [MeasurableEquiv.preimage_symm, Set.image_singleton]

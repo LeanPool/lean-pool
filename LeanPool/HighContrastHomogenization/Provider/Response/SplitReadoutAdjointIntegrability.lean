@@ -50,7 +50,8 @@ private theorem integrable_of_enorm_le_finite_mul_root
   have hlt : C * eLpNorm root 2 μ < ⊤ :=
     ENNReal.mul_lt_top (lt_top_iff_ne_top.mpr hC)
       (lt_top_iff_ne_top.mpr hroot)
-  exact (show MemLp Z 2 μ from hnorm.trans_lt hlt).integrable (by norm_num)
+  exact ((memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (hnorm.trans_lt hlt)).integrable
+    (by norm_num)
 
 /-- Every adjoint child mean and cutoff-oscillation readout required by the
 adapted five-term split is integrable under finiteness of the adjoint profile

@@ -46,7 +46,7 @@ theorem coeff_prod_X_add_C_pow (h : Fin 4 → ℝ) (k l : Fin 4 →₀ ℕ) :
         (∏ i, h i ^ (k i - p i) * ((k i).choose (p i) : ℝ)) := by
     intro p
     have hs : ∑ i, Finsupp.single i (p i) = Finsupp.equivFunOnFinite.symm p :=
-      Finsupp.ext fun j => by simp [Finsupp.finsetSum_apply, Finsupp.single_apply]
+      Finsupp.ext fun j => by simp [sum_apply, Finsupp.single_apply]
     rw [← monomial_sum_prod, hs]
   simp_rw [hterm, coeff_monomial]
   split_ifs with hl
@@ -55,7 +55,7 @@ theorem coeff_prod_X_add_C_pow (h : Fin 4 → ℝ) (k l : Fin 4 →₀ ℕ) :
     · intro p _ hp
       rw [ite_eq_right_iff]
       intro e
-      exact absurd (by simpa using congrArg (⇑) e) hp
+      exact absurd (by simpa using congrArg (⇑) e.symm) hp
     · intro hn
       exact absurd (Fintype.mem_piFinset.2 fun i =>
         Finset.mem_range.2 (Nat.lt_succ_of_le (hl i))) hn
@@ -66,7 +66,7 @@ theorem coeff_prod_X_add_C_pow (h : Fin 4 → ℝ) (k l : Fin 4 →₀ ℕ) :
     apply hl
     intro i
     have := Fintype.mem_piFinset.1 hp i
-    have e' : p i = l i := by simpa using congrFun (congrArg (⇑) e) i
+    have e' : p i = l i := by simpa using congrFun (congrArg (⇑) e.symm) i
     rw [← e']
     exact Nat.lt_succ_iff.1 (Finset.mem_range.1 this)
 

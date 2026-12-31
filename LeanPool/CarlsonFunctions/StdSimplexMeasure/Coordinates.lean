@@ -125,11 +125,11 @@ open scoped Classical in
 /-- Every point of the affine coordinate hyperplane is the affine combination of the standard
 vertices with weights given by its ambient coordinates. -/
 theorem affineCombination_stdSimplexAffineVertex (u : fintypeAffineCoords ι R) :
-    Finset.univ.affineCombination R (stdSimplexAffineVertex (ι := ι) (R := R)) u.1 = u := by
-  have hu : ∑ i, u.1 i = 1 := mem_fintypeAffineCoords_iff_sum.mp u.2
+    Finset.univ.affineCombination R (stdSimplexAffineVertex (ι := ι) (R := R)) u.val = u := by
+  have hu : ∑ i, u.val i = 1 := mem_fintypeAffineCoords_iff_sum.mp u.property
   apply Subtype.ext
   change (fintypeAffineCoords ι R).subtype
-    (Finset.univ.affineCombination R stdSimplexAffineVertex u.1) = u.1
+    (Finset.univ.affineCombination R stdSimplexAffineVertex u.val) = u.val
   rw [Finset.univ.map_affineCombination _ _ hu]
   rw [Finset.affineCombination_eq_linear_combination _ _ _ (by simpa using hu)]
   ext j
@@ -143,7 +143,7 @@ theorem affineSpan_stdSimplexAffineVertex :
       (Set.range (stdSimplexAffineVertex (ι := ι) (R := R))) = ⊤ := by
   apply le_antisymm le_top
   intro u _
-  have hu : ∑ i, u.1 i = 1 := mem_fintypeAffineCoords_iff_sum.mp u.2
+  have hu : ∑ i, u.val i = 1 := mem_fintypeAffineCoords_iff_sum.mp u.property
   rw [← affineCombination_stdSimplexAffineVertex u]
   exact affineCombination_mem_affineSpan_of_nonempty hu _
 
@@ -160,17 +160,17 @@ def stdSimplexAffineBasis : AffineBasis ι R (fintypeAffineCoords ι R) :=
 /-- Barycentric coordinates for the standard affine basis are the ordinary ambient
 coordinates. -/
 @[simp] theorem stdSimplexAffineBasis_coord (i : ι) (u : fintypeAffineCoords ι R) :
-    (stdSimplexAffineBasis (R := R)).coord i u = u.1 i := by
+    (stdSimplexAffineBasis (R := R)).coord i u = u.val i := by
   calc
     (stdSimplexAffineBasis (R := R)).coord i u =
         (stdSimplexAffineBasis (R := R)).coord i
-          (Finset.univ.affineCombination R stdSimplexAffineBasis u.1) := by
-      rw [show Finset.univ.affineCombination R stdSimplexAffineBasis u.1 = u by
-        change Finset.univ.affineCombination R stdSimplexAffineVertex u.1 = u
+          (Finset.univ.affineCombination R stdSimplexAffineBasis u.val) := by
+      rw [show Finset.univ.affineCombination R stdSimplexAffineBasis u.val = u by
+        change Finset.univ.affineCombination R stdSimplexAffineVertex u.val = u
         exact affineCombination_stdSimplexAffineVertex u]
-    _ = u.1 i := by
+    _ = u.val i := by
       exact (stdSimplexAffineBasis (R := R)).coord_apply_combination_of_mem
-        (Finset.mem_univ i) (mem_fintypeAffineCoords_iff_sum.mp u.2)
+        (Finset.mem_univ i) (mem_fintypeAffineCoords_iff_sum.mp u.property)
 
 end StandardAffineBasis
 
@@ -391,7 +391,7 @@ def stdSimplexCoordEquiv (i : ι) :
     ⟨stdSimplexCoordMap i x,
       mem_fintypeAffineCoords_iff_sum.mpr (sum_stdSimplexCoordMap i x)⟩
   invFun u :=
-    stdSimplexCoordProj i u.1
+    stdSimplexCoordProj i u.val
   left_inv x := by
     simp
   right_inv u := by
@@ -436,16 +436,16 @@ homeomorphism. -/
 def equivFreeCoords (i : ι) :
     stdSimplexFreeCoords (R := R) i ≃ StdSimplex R ι where
   toFun x :=
-    { weights := Finsupp.equivFunOnFinite.symm (stdSimplexCoordMap i x.1)
+    { weights := Finsupp.equivFunOnFinite.symm (stdSimplexCoordMap i x.val)
       nonneg := by
         intro j
-        change 0 ≤ stdSimplexCoordMap i x.1 j
+        change 0 ≤ stdSimplexCoordMap i x.val j
         by_cases hji : j = i
         · subst j
           rw [stdSimplexCoordMap_apply_self]
-          exact sub_nonneg.mpr x.2.2
+          exact sub_nonneg.mpr x.property.2
         · rw [stdSimplexCoordMap_apply_of_ne i j hji]
-          exact x.2.1 ⟨j, hji⟩
+          exact x.property.1 ⟨j, hji⟩
       total := by
         simp [Finsupp.sum_fintype, sum_stdSimplexCoordMap] }
   invFun s :=
@@ -457,7 +457,7 @@ def equivFreeCoords (i : ι) :
       exact le_add_of_nonneg_left (s.nonneg i)⟩
   left_inv x := by
     apply Subtype.ext
-    exact stdSimplexCoordProj_coordMap i x.1
+    exact stdSimplexCoordProj_coordMap i x.val
   right_inv s := by
     apply StdSimplex.ext
     apply Finsupp.ext
@@ -472,7 +472,7 @@ open scoped Classical in
 coordinates reconstructed by `stdSimplexCoordMap`. -/
 @[simp] theorem weights_equivFreeCoords_apply (i : ι)
     (x : stdSimplexFreeCoords (R := R) i) (j : ι) :
-    (equivFreeCoords i x).weights j = stdSimplexCoordMap i x.1 j :=
+    (equivFreeCoords i x).weights j = stdSimplexCoordMap i x.val j :=
   rfl
 
 open scoped Classical in
@@ -532,7 +532,7 @@ def stdSimplexCoordHomeomorph (i : ι) :
   continuous_toFun :=
     (continuous_stdSimplexCoordMap i).subtype_mk _
   continuous_invFun :=
-    (continuous_stdSimplexCoordProj i).comp continuous_subtype_val
+    (continuous_stdSimplexCoordProj i).comp continuous_subtypeVal
 
 /-- The real coordinate map gives a closed embedding. -/
 theorem isClosedEmbedding_stdSimplexCoordMap (i : ι) :

@@ -57,7 +57,7 @@ theorem overlapCount_overlapPrunedFamily_le
   by_cases hempty : F = ∅
   · simp only [hempty, Finset.card_empty, zero_le]
   obtain ⟨I, hI, hmin⟩ := F.exists_min_image RealInterval.length
-    (Finset.nonempty_iff_ne_empty.mpr hempty)
+    (Finset.ne_empty_iff_nonempty.mp hempty)
   have hi := Finset.mem_filter.mp hI
   obtain ⟨y, hyI, hycount⟩ := (Finset.mem_filter.mp hi.1).2
   have hsub (J : RealInterval) (hJ : J ∈ F) : I.carrier ⊆ J.carrier := by

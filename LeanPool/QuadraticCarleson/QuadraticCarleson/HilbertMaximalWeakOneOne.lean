@@ -131,16 +131,16 @@ theorem continuousAt_zeroHilbertTruncation_radius {ε : ℝ} (hε : 0 < ε)
 theorem continuous_zeroHilbertTruncation_positiveRadii
     {f : ℝ → ℂ} (hf : Integrable f) (x : ℝ) :
     Continuous (fun ε : {ε : ℝ // 0 < ε} ↦
-      quadraticHilbertTrunc 0 ε.1 f x) := by
+      quadraticHilbertTrunc 0 ε.val f x) := by
   rw [continuous_iff_continuousAt]
   intro ε
-  exact (continuousAt_zeroHilbertTruncation_radius ε.2 hf x).comp
-    continuousAt_subtype_val
+  exact (continuousAt_zeroHilbertTruncation_radius ε.property hf x).comp
+    continuousAt_subtypeVal
 
 theorem continuous_enorm_zeroHilbertTruncation_positiveRadii
     {f : ℝ → ℂ} (hf : Integrable f) (x : ℝ) :
     Continuous (fun ε : {ε : ℝ // 0 < ε} ↦
-      ‖quadraticHilbertTrunc 0 ε.1 f x‖ₑ) :=
+      ‖quadraticHilbertTrunc 0 ε.val f x‖ₑ) :=
   (continuous_zeroHilbertTruncation_positiveRadii hf x).eNorm
 
 /-- A fixed countable dense set of positive truncation radii. -/
@@ -155,7 +155,7 @@ theorem dense_densePositiveRadii : Dense densePositiveRadii :=
 
 /-- A countably indexed representative of the ordinary maximal truncation. -/
 def countableZeroHilbertMaximalTruncation (f : ℝ → ℂ) (x : ℝ) : ℝ≥0∞ :=
-  ⨆ ε : densePositiveRadii, ‖quadraticHilbertTrunc 0 ε.1.1 f x‖ₑ
+  ⨆ ε : densePositiveRadii, ‖quadraticHilbertTrunc 0 ε.val.val f x‖ₑ
 
 theorem countableZeroHilbertMaximalTruncation_eq
     {f : ℝ → ℂ} (hf : Integrable f) (x : ℝ) :
@@ -170,7 +170,7 @@ theorem measurable_countableZeroHilbertMaximalTruncation
   let _ := countable_densePositiveRadii.toEncodable
   apply Measurable.iSup
   intro ε
-  exact (measurable_quadraticHilbertTrunc_l0 0 ε.1.1 f).eNorm
+  exact (measurable_quadraticHilbertTrunc_l0 0 ε.val.val f).eNorm
 
 /-- Measurability of the genuine supremum over all positive real radii. -/
 theorem measurable_zeroHilbertMaximalTruncation (f : L0Infinity) :
@@ -577,19 +577,19 @@ theorem enorm_zeroHilbertTruncation_le_eight_maximal_of_interval_near
 
 /-- The length of a canonical stopping interval for `f`. -/
 def stoppingCellLength (f : ℝ → ℂ) (c : stoppingCell f) : ℝ :=
-  dyadicLength (rootLength f) c.1.depth
+  dyadicLength (rootLength f) c.val.depth
 
 /-- The midpoint of a canonical stopping interval for `f`. -/
 def stoppingCellCenter (f : ℝ → ℂ) (c : stoppingCell f) : ℝ :=
-  ((c.1.index : ℝ) + 1 / 2) * stoppingCellLength f c
+  ((c.val.index : ℝ) + 1 / 2) * stoppingCellLength f c
 
 theorem stoppingCellLength_pos (f : ℝ → ℂ) (c : stoppingCell f) :
     0 < stoppingCellLength f c :=
-  dyadicLength_pos rootLength_pos c.1.depth
+  dyadicLength_pos rootLength_pos c.val.depth
 
 theorem stoppingCell_interval_eq_centeredInterval (f : ℝ → ℂ)
     (c : stoppingCell f) :
-    c.1.interval (rootLength f) =
+    c.val.interval (rootLength f) =
       centeredInterval (stoppingCellCenter f c) (stoppingCellLength f c) := by
   unfold DyadicCell.interval dyadicInterval centeredInterval stoppingCellCenter
     stoppingCellLength
@@ -605,13 +605,13 @@ def stoppingTripleBadUnion (f : ℝ → ℂ) : Set ℝ :=
 These are the only cells for which the truncated atom is neither zero nor
 its complete (untruncated) ordinary-kernel integral. -/
 def stoppingBoundaryCells (f : ℝ → ℂ) (x ε : ℝ) : Set (stoppingCell f) :=
-  {c | IsTruncationBoundary x ε (c.1.interval (rootLength f))}
+  {c | IsTruncationBoundary x ε (c.val.interval (rootLength f))}
 
 /-- Pairwise disjointness implies that at most one stopping cell can contain
 a prescribed point. -/
 theorem stoppingCells_containing_subsingleton (f : ℝ → ℂ) (y : ℝ) :
     Set.Subsingleton
-      {c : stoppingCell f | y ∈ c.1.interval (rootLength f)} := by
+      {c : stoppingCell f | y ∈ c.val.interval (rootLength f)} := by
   intro c hc d hd
   by_contra hcd
   exact Set.disjoint_left.1 (stoppingCell_pairwiseDisjoint hcd) hc hd
@@ -621,8 +621,8 @@ truncation boundary contains one of the two boundary points. -/
 theorem stoppingBoundaryCells_subset_endpointCells (f : ℝ → ℂ) {x ε : ℝ}
     (hx : x ∉ stoppingTripleBadUnion f) :
     stoppingBoundaryCells f x ε ⊆
-      {c : stoppingCell f | x - ε ∈ c.1.interval (rootLength f)} ∪
-      {c : stoppingCell f | x + ε ∈ c.1.interval (rootLength f)} := by
+      {c : stoppingCell f | x - ε ∈ c.val.interval (rootLength f)} ∪
+      {c : stoppingCell f | x + ε ∈ c.val.interval (rootLength f)} := by
   intro c hc
   have hxc : x ∉ tripleCenteredInterval (stoppingCellCenter f c)
       (stoppingCellLength f c) := by
@@ -661,9 +661,9 @@ theorem stoppingBoundaryCells_finite_and_ncard_le_two (f : ℝ → ℂ) {x ε : 
     (stoppingBoundaryCells f x ε).Finite ∧
       (stoppingBoundaryCells f x ε).ncard ≤ 2 := by
   let leftCells : Set (stoppingCell f) :=
-    {c | x - ε ∈ c.1.interval (rootLength f)}
+    {c | x - ε ∈ c.val.interval (rootLength f)}
   let rightCells : Set (stoppingCell f) :=
-    {c | x + ε ∈ c.1.interval (rootLength f)}
+    {c | x + ε ∈ c.val.interval (rootLength f)}
   have hleftSub : leftCells.Subsingleton :=
     stoppingCells_containing_subsingleton f (x - ε)
   have hrightSub : rightCells.Subsingleton :=
@@ -691,7 +691,7 @@ theorem measurableSet_stoppingTripleBadUnion (f : ℝ → ℂ) :
 theorem volume_triple_stoppingCell (f : ℝ → ℂ) (c : stoppingCell f) :
     volume (tripleCenteredInterval (stoppingCellCenter f c)
       (stoppingCellLength f c)) =
-      3 * volume (c.1.interval (rootLength f)) := by
+      3 * volume (c.val.interval (rootLength f)) := by
   rw [tripleCenteredInterval, Real.volume_Icc]
   rw [show stoppingCellCenter f c + 3 * stoppingCellLength f c / 2 -
       (stoppingCellCenter f c - 3 * stoppingCellLength f c / 2) =
@@ -715,12 +715,12 @@ theorem volume_stoppingTripleBadUnion_le_lintegral_norm {f : ℝ → ℂ}
             (stoppingCellLength f c)) := by
       exact measure_iUnion_le _
     _ = ∑' c : stoppingCell f,
-        3 * volume (c.1.interval (rootLength f)) := by
+        3 * volume (c.val.interval (rootLength f)) := by
       congr 1
       funext c
       exact volume_triple_stoppingCell f c
     _ = 3 * ∑' c : stoppingCell f,
-        volume (c.1.interval (rootLength f)) := ENNReal.tsum_mul_left
+        volume (c.val.interval (rootLength f)) := ENNReal.tsum_mul_left
     _ ≤ 3 * ∫⁻ x, ENNReal.ofReal ‖f x‖ := by
       gcongr
       exact tsum_volume_stoppingCell_le_lintegral_norm hf
@@ -734,7 +734,7 @@ theorem volume_stoppingTripleBadUnion_lt_top {f : ℝ → ℂ}
 
 /-- The bad atom carried by one canonical half-open stopping cell. -/
 def stoppingHilbertBadAtom (f : ℝ → ℂ) (c : stoppingCell f) : ℝ → ℂ :=
-  (c.1.interval (rootLength f)).indicator
+  (c.val.interval (rootLength f)).indicator
     (fun x ↦ f x - stoppingCellAverage f c)
 
 /-- Pointwise sum of the norms of all canonical stopping atoms. Since their
@@ -860,8 +860,8 @@ theorem integrableOn_stoppingFullKernelAction_compl_triple {f : ℝ → ℂ}
 theorem integral_norm_stoppingHilbertBadAtom_le {f : ℝ → ℂ}
     (hf : Integrable f) (c : stoppingCell f) :
     (∫ x, ‖stoppingHilbertBadAtom f c x‖) ≤
-      2 * ∫ x in c.1.interval (rootLength f), ‖f x‖ := by
-  let I := c.1.interval (rootLength f)
+      2 * ∫ x in c.val.interval (rootLength f), ‖f x‖ := by
+  let I := c.val.interval (rootLength f)
   let a := stoppingCellAverage f c
   have hI : MeasurableSet I := measurableSet_stoppingCell_interval c
   have hIfin : volume I ≠ ∞ := (volume_stoppingCell_interval_lt_top c).ne
@@ -901,11 +901,11 @@ theorem measurable_stoppingHilbertBadAtomNormSum {f : ℝ → ℂ}
 theorem lintegral_enorm_stoppingHilbertBadAtom_le {f : ℝ → ℂ}
     (hf : Integrable f) (c : stoppingCell f) :
     (∫⁻ x, ‖stoppingHilbertBadAtom f c x‖ₑ) ≤
-      2 * ∫⁻ x in c.1.interval (rootLength f), ‖f x‖ₑ := by
+      2 * ∫⁻ x in c.val.interval (rootLength f), ‖f x‖ₑ := by
   have hb := integrable_stoppingHilbertBadAtom hf c
   have hI := measurableSet_stoppingCell_interval c
   have hfI : Integrable
-      ((c.1.interval (rootLength f)).indicator fun x ↦ ‖f x‖) :=
+      ((c.val.interval (rootLength f)).indicator fun x ↦ ‖f x‖) :=
     hf.norm.indicator hI
   have hleft : (∫⁻ x, ‖stoppingHilbertBadAtom f c x‖ₑ) =
       ENNReal.ofReal (∫ x, ‖stoppingHilbertBadAtom f c x‖) := by
@@ -913,15 +913,15 @@ theorem lintegral_enorm_stoppingHilbertBadAtom_le {f : ℝ → ℂ}
       (Filter.Eventually.of_forall fun x ↦ norm_nonneg
         (stoppingHilbertBadAtom f c x))]
     simp only [ofReal_norm]
-  have hright : (∫⁻ x in c.1.interval (rootLength f), ‖f x‖ₑ) =
-      ENNReal.ofReal (∫ x in c.1.interval (rootLength f), ‖f x‖) := by
+  have hright : (∫⁻ x in c.val.interval (rootLength f), ‖f x‖ₑ) =
+      ENNReal.ofReal (∫ x in c.val.interval (rootLength f), ‖f x‖) := by
     rw [← lintegral_indicator hI, ← integral_indicator hI]
     rw [ofReal_integral_eq_lintegral_ofReal hfI
       (Filter.Eventually.of_forall fun x ↦ by
-        by_cases hx : x ∈ c.1.interval (rootLength f) <;> simp [hx])]
+        by_cases hx : x ∈ c.val.interval (rootLength f) <;> simp [hx])]
     apply lintegral_congr
     intro x
-    by_cases hx : x ∈ c.1.interval (rootLength f) <;> simp [hx]
+    by_cases hx : x ∈ c.val.interval (rootLength f) <;> simp [hx]
   rw [hleft, hright, ← ENNReal.ofReal_ofNat, ← ENNReal.ofReal_mul (by norm_num)]
   exact ENNReal.ofReal_le_ofReal (integral_norm_stoppingHilbertBadAtom_le hf c)
 
@@ -939,10 +939,10 @@ theorem lintegral_stoppingHilbertBadAtomNormSum_le {f : ℝ → ℂ}
   calc
     (∑' c : stoppingCell f, ∫⁻ x, ‖stoppingHilbertBadAtom f c x‖ₑ) ≤
         ∑' c : stoppingCell f,
-          2 * ∫⁻ x in c.1.interval (rootLength f), ‖f x‖ₑ :=
+          2 * ∫⁻ x in c.val.interval (rootLength f), ‖f x‖ₑ :=
       tsum_le_tsum fun c ↦ lintegral_enorm_stoppingHilbertBadAtom_le hf c
     _ = 2 * ∑' c : stoppingCell f,
-          ∫⁻ x in c.1.interval (rootLength f), ‖f x‖ₑ :=
+          ∫⁻ x in c.val.interval (rootLength f), ‖f x‖ₑ :=
       ENNReal.tsum_mul_left
     _ = 2 * ∫⁻ x in stoppingBadUnion f, ‖f x‖ₑ := by
       rw [stoppingBadUnion, lintegral_iUnion
@@ -984,13 +984,13 @@ theorem tsum_stoppingHilbertBadAtom_eq_sub_stoppingGoodPart
       simp only [stoppingHilbertBadAtom, hxc, indicator_of_mem]
     · intro d hdc
       have hdis := stoppingCell_pairwiseDisjoint (f := f) hdc.symm
-      have hxd : x ∉ d.1.interval (rootLength f) :=
+      have hxd : x ∉ d.val.interval (rootLength f) :=
         fun hmem ↦ Set.disjoint_left.1 hdis hxc hmem
       simp only [stoppingHilbertBadAtom, hxd, not_false_eq_true, indicator_of_notMem]
   · rw [stoppingGoodPart_eq_of_notMem hx, sub_self]
     have hzero : (fun c : stoppingCell f ↦ stoppingHilbertBadAtom f c x) = 0 := by
       funext c
-      have hxc : x ∉ c.1.interval (rootLength f) :=
+      have hxc : x ∉ c.val.interval (rootLength f) :=
         fun hmem ↦ hx (mem_iUnion.mpr ⟨c, hmem⟩)
       simp only [stoppingHilbertBadAtom, hxc, not_false_eq_true, indicator_of_notMem, Pi.zero_apply]
     rw [hzero]
@@ -1118,13 +1118,13 @@ theorem norm_zeroHilbertTruncation_stoppingAtom_le
     {f : ℝ → ℂ} (hf : Integrable f) (c : stoppingCell f)
     {ε : ℝ} (hε : 0 < ε) (x : ℝ) :
     ‖quadraticHilbertTrunc 0 ε (stoppingHilbertBadAtom f c) x‖ ≤
-      (2 / ε) * ∫ y in c.1.interval (rootLength f), ‖f y‖ := by
+      (2 / ε) * ∫ y in c.val.interval (rootLength f), ‖f y‖ := by
   calc
     _ ≤ (1 / ε) * ∫ y, ‖stoppingHilbertBadAtom f c y‖ :=
       norm_zeroHilbertTruncation_le_inv_mul_integral_norm
         (integrable_stoppingHilbertBadAtom hf c) hε x
     _ ≤ (1 / ε) *
-        (2 * ∫ y in c.1.interval (rootLength f), ‖f y‖) := by
+        (2 * ∫ y in c.val.interval (rootLength f), ‖f y‖) := by
       apply mul_le_mul_of_nonneg_left
         (integral_norm_stoppingHilbertBadAtom_le hf c)
       exact one_div_nonneg.mpr hε.le
@@ -1135,7 +1135,7 @@ theorem enorm_zeroHilbertTruncation_stoppingAtom_le_eight_maximal
     {f : ℝ → ℂ} (hf : Integrable f) (c : stoppingCell f)
     {x ε y₀ : ℝ} (hε : 0 < ε)
     (hlen : stoppingCellLength f c ≤ ε)
-    (hy₀ : y₀ ∈ c.1.interval (rootLength f)) (hy₀x : |x - y₀| ≤ ε) :
+    (hy₀ : y₀ ∈ c.val.interval (rootLength f)) (hy₀x : |x - y₀| ≤ ε) :
     ‖quadraticHilbertTrunc 0 ε (stoppingHilbertBadAtom f c) x‖ₑ ≤
       8 * centeredHardyLittlewoodMaximal
         (fun y ↦ ‖stoppingHilbertBadAtom f c y‖ₑ) x := by
@@ -1337,7 +1337,7 @@ no larger than its own cell length. -/
 def stoppingAtomSmallRadiusMaximal (f : ℝ → ℂ) (c : stoppingCell f)
     (x : ℝ) : ℝ≥0∞ :=
   ⨆ ε : {ε : ℝ // 0 < ε ∧ ε ≤ stoppingCellLength f c},
-    ‖quadraticHilbertTrunc 0 ε.1 (stoppingHilbertBadAtom f c) x‖ₑ
+    ‖quadraticHilbertTrunc 0 ε.val (stoppingHilbertBadAtom f c) x‖ₑ
 
 /-- Off the tripled cell, the entire small-radius supremum is exactly one
 full-kernel value. In particular, no maximal-operator theorem is needed for
@@ -1357,12 +1357,12 @@ theorem stoppingAtomSmallRadiusMaximal_eq_of_notMem_triple
   · apply iSup_le
     intro ε
     rw [zeroHilbertTruncation_stoppingAtom_eq_of_le_length_of_notMem_triple
-      c hx ε.2.2]
+      c hx ε.property.2]
   · rw [← zeroHilbertTruncation_stoppingAtom_eq_of_le_length_of_notMem_triple
-      c hx ε₀.2.2]
+      c hx ε₀.property.2]
     unfold stoppingAtomSmallRadiusMaximal
     exact le_iSup (fun ε : {ε : ℝ // 0 < ε ∧ ε ≤ stoppingCellLength f c} ↦
-      ‖quadraticHilbertTrunc 0 ε.1 (stoppingHilbertBadAtom f c) x‖ₑ) ε₀
+      ‖quadraticHilbertTrunc 0 ε.val (stoppingHilbertBadAtom f c) x‖ₑ) ε₀
 
 /-- The canonical stopping atom satisfies the ordinary Hilbert off-support
 estimate with a completely explicit constant. -/
@@ -1372,7 +1372,7 @@ theorem integral_norm_ordinaryHilbertKernel_stoppingAtom_le
         (stoppingCellLength f c))ᶜ,
       ‖∫ y in centeredInterval (stoppingCellCenter f c) (stoppingCellLength f c),
         ordinaryHilbertKernel x y * stoppingHilbertBadAtom f c y‖ ≤
-      (32 / 3 : ℝ) * ∫ y in c.1.interval (rootLength f), ‖f y‖ := by
+      (32 / 3 : ℝ) * ∫ y in c.val.interval (rootLength f), ‖f y‖ := by
   have hcenter := stoppingCell_interval_eq_centeredInterval f c
   have hb := integrable_stoppingHilbertBadAtom hf c
   have hmeanGlobal := integral_stoppingHilbertBadAtom_eq_zero c
@@ -1392,11 +1392,11 @@ theorem integral_norm_ordinaryHilbertKernel_stoppingAtom_le
         (stoppingCellLength_pos f c) (hb.integrableOn)
         hb.1 hmean
     _ ≤ (8 * 2 / 3 : ℝ) *
-        (2 * ∫ y in c.1.interval (rootLength f), ‖f y‖) := by
+        (2 * ∫ y in c.val.interval (rootLength f), ‖f y‖) := by
       apply mul_le_mul_of_nonneg_left
       · rw [← hcenter]
         calc
-          (∫ y in c.1.interval (rootLength f), ‖stoppingHilbertBadAtom f c y‖) ≤
+          (∫ y in c.val.interval (rootLength f), ‖stoppingHilbertBadAtom f c y‖) ≤
               ∫ y, ‖stoppingHilbertBadAtom f c y‖ :=
             setIntegral_le_integral hb.norm (Filter.Eventually.of_forall fun _ ↦ norm_nonneg _)
           _ ≤ _ := integral_norm_stoppingHilbertBadAtom_le hf c
@@ -1413,7 +1413,7 @@ theorem lintegral_enorm_ordinaryHilbertKernel_stoppingAtom_le
       ‖∫ y in centeredInterval (stoppingCellCenter f c) (stoppingCellLength f c),
         ordinaryHilbertKernel x y * stoppingHilbertBadAtom f c y‖ₑ) ≤
       ENNReal.ofReal (32 / 3) *
-        ∫⁻ y in c.1.interval (rootLength f), ‖f y‖ₑ := by
+        ∫⁻ y in c.val.interval (rootLength f), ‖f y‖ₑ := by
   let E := (tripleCenteredInterval (stoppingCellCenter f c)
     (stoppingCellLength f c))ᶜ
   let G : ℝ → ℂ := fun x ↦ ∫ y in centeredInterval (stoppingCellCenter f c)
@@ -1428,16 +1428,16 @@ theorem lintegral_enorm_ordinaryHilbertKernel_stoppingAtom_le
       ofReal_integral_eq_lintegral_ofReal hG.norm
         (Filter.Eventually.of_forall fun x ↦ norm_nonneg (G x))
   have hI := measurableSet_stoppingCell_interval c
-  have hright : (∫⁻ y in c.1.interval (rootLength f), ‖f y‖ₑ) =
-      ENNReal.ofReal (∫ y in c.1.interval (rootLength f), ‖f y‖) := by
+  have hright : (∫⁻ y in c.val.interval (rootLength f), ‖f y‖ₑ) =
+      ENNReal.ofReal (∫ y in c.val.interval (rootLength f), ‖f y‖) := by
     rw [← lintegral_indicator hI, ← integral_indicator hI]
     rw [ofReal_integral_eq_lintegral_ofReal
       (hfi.norm.indicator hI)
       (Filter.Eventually.of_forall fun x ↦ by
-        by_cases hx : x ∈ c.1.interval (rootLength f) <;> simp [hx])]
+        by_cases hx : x ∈ c.val.interval (rootLength f) <;> simp [hx])]
     apply lintegral_congr
     intro x
-    by_cases hx : x ∈ c.1.interval (rootLength f) <;> simp [hx]
+    by_cases hx : x ∈ c.val.interval (rootLength f) <;> simp [hx]
   rw [hleft, hright, ← ENNReal.ofReal_mul (by norm_num)]
   exact ENNReal.ofReal_le_ofReal
     (integral_norm_ordinaryHilbertKernel_stoppingAtom_le hfi c)
@@ -1461,7 +1461,7 @@ theorem lintegral_stoppingFullKernelMajorant_compl_triple_le
   calc
     _ ≤ ∑' c : stoppingCell f,
         ENNReal.ofReal (32 / 3) *
-          ∫⁻ y in c.1.interval (rootLength f), ‖f y‖ₑ := by
+          ∫⁻ y in c.val.interval (rootLength f), ‖f y‖ₑ := by
       apply tsum_le_tsum
       intro c
       apply (lintegral_mono_set ?_).trans
@@ -1469,7 +1469,7 @@ theorem lintegral_stoppingFullKernelMajorant_compl_triple_le
       exact compl_subset_compl.mpr (Set.subset_iUnion (fun c : stoppingCell f ↦
         tripleCenteredInterval (stoppingCellCenter f c) (stoppingCellLength f c)) c)
     _ = ENNReal.ofReal (32 / 3) * ∑' c : stoppingCell f,
-          ∫⁻ y in c.1.interval (rootLength f), ‖f y‖ₑ := ENNReal.tsum_mul_left
+          ∫⁻ y in c.val.interval (rootLength f), ‖f y‖ₑ := ENNReal.tsum_mul_left
     _ = ENNReal.ofReal (32 / 3) *
         ∫⁻ y in stoppingBadUnion f, ‖f y‖ₑ := by
       rw [stoppingBadUnion, lintegral_iUnion
@@ -1518,7 +1518,7 @@ theorem quadraticHilbertMaximalTruncation_badPart_le
   apply iSup_le
   intro ε
   exact enorm_zeroHilbertTruncation_badPart_le_fullKernel_add_boundary
-    hf hfi ε.2 hx
+    hf hfi ε.property hx
 
 /-- The complete stopping bad part satisfies a genuine uniform weak
 `(1,1)` estimate outside the tripled stopping intervals. The threshold is
@@ -2338,7 +2338,7 @@ theorem quadraticHilbertMaximalTruncation_zero_add_le
   unfold quadraticHilbertMaximalTruncation
   apply iSup_le
   intro ε
-  rw [zeroHilbertTruncation_add hf hg ε.2]
+  rw [zeroHilbertTruncation_add hf hg ε.property]
   apply (eNorm_add_le _ _).trans
   exact add_le_add
     (le_iSup (fun r : {r : ℝ // 0 < r} ↦
@@ -2465,7 +2465,7 @@ theorem integral_toReal_stoppingAtomSmallRadiusMaximal_le
     ∫ x in (tripleCenteredInterval (stoppingCellCenter f c)
         (stoppingCellLength f c))ᶜ,
       (stoppingAtomSmallRadiusMaximal f c x).toReal ≤
-      (32 / 3 : ℝ) * ∫ y in c.1.interval (rootLength f), ‖f y‖ := by
+      (32 / 3 : ℝ) * ∫ y in c.val.interval (rootLength f), ‖f y‖ := by
   calc
     _ = ∫ x in (tripleCenteredInterval (stoppingCellCenter f c)
           (stoppingCellLength f c))ᶜ,
@@ -2482,7 +2482,7 @@ family. Their sum is at most the global `L¹` mass because the stopping
 cells are pairwise disjoint. -/
 theorem summable_stoppingCell_normMass {f : ℝ → ℂ} (hf : Integrable f) :
     Summable (fun c : stoppingCell f ↦
-      ∫ x in c.1.interval (rootLength f), ‖f x‖) := by
+      ∫ x in c.val.interval (rootLength f), ‖f x‖) := by
   exact (hasSum_integral_iUnion
     (fun c : stoppingCell f ↦ measurableSet_stoppingCell_interval c)
     stoppingCell_pairwiseDisjoint hf.norm.integrableOn).summable
@@ -2500,7 +2500,7 @@ theorem tsum_integral_norm_ordinaryHilbertKernel_stoppingAtom_le
           ordinaryHilbertKernel x y * stoppingHilbertBadAtom f c y‖) ≤
       (32 / 3 : ℝ) * ∫ x, ‖f x‖ := by
   let localMass : stoppingCell f → ℝ := fun c ↦
-    ∫ x in c.1.interval (rootLength f), ‖f x‖
+    ∫ x in c.val.interval (rootLength f), ‖f x‖
   let offMass : stoppingCell f → ℝ := fun c ↦
     ∫ x in (tripleCenteredInterval (stoppingCellCenter f c)
         (stoppingCellLength f c))ᶜ,

@@ -41,7 +41,7 @@ private theorem isPathConnected_oArc
     · intro hx
       exact ⟨e.symm ⟨x, hx⟩, congrArg Subtype.val (e.apply_symm_apply _)⟩
   rw [← heq]
-  exact isPathConnected_range (continuous_subtype_val.comp e.continuous)
+  exact isPathConnected_range (continuous_subtypeVal.comp e.continuous)
 
 /-- Any two allowed points in the punctured surface have a normal
 joining path there. The drawing may have arbitrary regions. -/

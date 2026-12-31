@@ -215,168 +215,95 @@ private abbrev assemblyComposedErrorWeighted_comparisonBounds5_statement : Prop 
         let e0 : ℝ := kappa * (CE * (1 / 2 : ℝ));
           let k0 : ℝ := (2 : ℝ) * (↑d : ℝ) * (e0 ^ (2 : ℕ) + (1 : ℝ));
             let b0 : ℝ := √k0 * e0 + (2 : ℝ) * k0;
-            ∀ (_ : (0 : ℝ) ≤ b0) (M : ABKModel d) (s : ℝ) (_ :
-              (0 : ℝ) < s)
-              (L m n : ℤ) (_ : m ≤ L) (_ : n + (3 : ℤ) ≤ m) (x z : Vec d)
-              (_ :
-                (fun (y : Vec d) => x + y) '' openCubeSet (originCube d n) ⊆
-                  (fun (y : Vec d) => z + y) '' openCubeSet (originCube d (n + (1 : ℤ))) ∩
-                    openCubeSet (originCube d m))
-              (_ : s ≤ (1 : ℝ)) (omega : Cutoff.CutoffSample d)
-              (_ :
-                omega ∈
-                    Frozen.Section4.goodEventAt M (cgEllipLowerConstant d) (n + (3 : ℤ)) z
-                      ⟨s / (8 : ℝ),
-                        (by positivity)⟩
-                      (1 / 2 : ℝ) →
-                  ∀ (L : ℤ),
-                    n + (3 : ℤ) ≤ L →
-                      fluxCorrectedErrorRepresentative M L (n + (3 : ℤ))
-                          ⟨s / (8 : ℝ),
-                            (by positivity)⟩
-                          (Cutoff.translateCutoffSample z omega) ≤
-                        CE * (1 / 2 : ℝ))
-              (_ :
-                omega ∈
-                    Frozen.Section4.goodEventAt M (cgEllipLowerConstant d) (n + (3 : ℤ)) z
-                      ⟨s / (8 : ℝ),
-                        (by positivity)⟩
-                      (1 / 2 : ℝ) →
-                  ∀ (u hdat : H1Function (openCubeSet (originCube d m))) (g : Vec d → Vec d) (S :
-                    ℝ),
-                    IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L omega).toCoeffField
-                      (originCube d m) u hdat g →
-                      MemLp g (2 : ENNReal) (normalizedVolumeMeasureOn (openCubeSet (originCube d
-                        m))) →
-                        MemLp (Gagliardo.gagliardoKernel s (2 : ENNReal) g) (2 : ENNReal)
-                            (normalizedGagliardoMeasureOn (openCubeSet (originCube d m))) →
-                          MemLp (Gagliardo.gagliardoKernel s (2 : ENNReal) hdat.grad) (2 : ENNReal)
-                              (normalizedGagliardoMeasureOn (openCubeSet (originCube d m))) →
-                            |volumeAverage
-                                    ((fun (y : Vec d) => wellPlacedCentre x m (n + (2 : ℤ)) + y) ''
-                                      openCubeSet (originCube d (n + (2 : ℤ))))
-                                    fun (y : Vec d) => u.toFun y - hdat.toFun y| ≤
-                                S →
-                              ∀ (hsubx : translateSet x (openCubeSet (originCube d n)) ⊆
-                                openCubeSet (originCube d m)),
-                                Ch03.h1EnergyNormOnCube (originCube d n) (parentRebasedFamily M L
-                                  (n + (3 : ℤ)) x z omega)
-                                    (H1Function.untranslate x (u.restrict
-                                      (isOpen_translateSet_openCubeSet x n) hsubx)) ≤
-                                  KE *
-                                    (√(↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ) *
-                                                Real.rpow (3 : ℝ) (-(↑(n + (2 : ℤ)) : ℝ)) *
-                                              (eLpNorm
-                                                  (fun (y : Vec d) =>
-                                                    u.toFun y -
-                                                      volumeAverage
-                                                        ((fun (y' : Vec d) => z + y') ''
-                                                            openCubeSet (originCube d (n + (3 :
-                                                              ℤ))) ∩
-                                                          openCubeSet (originCube d m))
-                                                        u.toFun)
+            ∀ (_ : (0 : ℝ) ≤ b0) (M : ABKModel d) (s : ℝ) (_ : (0 : ℝ) < s) (L m n : ℤ) (_ : m ≤
+              L) (_ : n + (3 : ℤ) ≤ m) (x z : Vec d) (_ : (fun (y : Vec d) => x + y) ''
+              openCubeSet (originCube d n) ⊆ (fun (y : Vec d) => z + y) '' openCubeSet (originCube
+              d (n + (1 : ℤ))) ∩ openCubeSet (originCube d m)) (_ : s ≤ (1 : ℝ)) (omega :
+              Cutoff.CutoffSample d) (_ : omega ∈ Frozen.Section4.goodEventAt M
+              (cgEllipLowerConstant d) (n + (3 : ℤ)) z ⟨s / (8 : ℝ), (by positivity)⟩ (1 / 2 : ℝ)
+              → ∀ (L : ℤ), n + (3 : ℤ) ≤ L → fluxCorrectedErrorRepresentative M L (n + (3 : ℤ)) ⟨s
+              / (8 : ℝ), (by positivity)⟩ (Cutoff.translateCutoffSample z omega) ≤ CE * (1 / 2 :
+              ℝ)) (_ : omega ∈ Frozen.Section4.goodEventAt M (cgEllipLowerConstant d) (n + (3 :
+              ℤ)) z ⟨s / (8 : ℝ), (by positivity)⟩ (1 / 2 : ℝ) → ∀ (u hdat : H1Function
+              (openCubeSet (originCube d m))) (g : Vec d → Vec d) (S : ℝ), IsDirichletSolutionOn
+              (Cutoff.coefficientCutoff M.nu L omega).toCoeffField (originCube d m) u hdat g →
+              MemLp g (2 : ENNReal) (normalizedVolumeMeasureOn (openCubeSet (originCube d m))) →
+              MemLp (Gagliardo.gagliardoKernel s (2 : ENNReal) g) (2 : ENNReal)
+              (normalizedGagliardoMeasureOn (openCubeSet (originCube d m))) → MemLp
+              (Gagliardo.gagliardoKernel s (2 : ENNReal) hdat.grad) (2 : ENNReal)
+              (normalizedGagliardoMeasureOn (openCubeSet (originCube d m))) →
+                            |volumeAverage ((fun (y : Vec d) => wellPlacedCentre x m (n + (2 : ℤ))
+                              + y) '' openCubeSet (originCube d (n + (2 : ℤ)))) fun (y : Vec d) =>
+                              u.toFun y - hdat.toFun y| ≤ S → ∀ (hsubx : translateSet x
+                              (openCubeSet (originCube d n)) ⊆ openCubeSet (originCube d m)),
+                              Ch03.h1EnergyNormOnCube (originCube d n) (parentRebasedFamily M L (n
+                              + (3 : ℤ)) x z omega) (H1Function.untranslate x (u.restrict
+                              (isOpen_translateSet_openCubeSet x n) hsubx)) ≤ KE *
+                              (√(↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ) * Real.rpow (3 : ℝ)
+                              (-(↑(n + (2 : ℤ)) : ℝ)) * (eLpNorm (fun (y : Vec d) =>
+                                                    u.toFun y - volumeAverage ((fun (y' : Vec d)
+                                                        => z + y') '' openCubeSet (originCube d (n
+                                                        + (3 : ℤ))) ∩ openCubeSet (originCube d
+                                                        m)) u.toFun)
                                                   (2 : ENNReal)
                                                   (normalizedVolumeMeasureOn
                                                     ((fun (y' : Vec d) => z + y') ''
                                                         openCubeSet (originCube d (n + (3 : ℤ))) ∩
                                                       openCubeSet (originCube d m)))).toReal +
                                             √(↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ) *
-                                                Real.rpow (3 : ℝ) (-(↑(n + (2 : ℤ)) : ℝ)) *
-                                              S +
+                                              Real.rpow (3 : ℝ) (-(↑(n + (2 : ℤ)) : ℝ)) * S +
                                           s.rpow (-3 : ℝ) * √(↑(Annealed.sigmaBar M (n + (3 : ℤ)))
-                                            : ℝ)⁻¹ *
-                                              Real.rpow (3 : ℝ) (s * (↑(n + (2 : ℤ)) : ℝ)) *
-                                            (normalizedGagliardoESeminormOn
-                                                ((fun (y' : Vec d) => z + y') '' openCubeSet
-                                                  (originCube d (n + (3 : ℤ))) ∩
-                                                  openCubeSet (originCube d m))
-                                                s g).toReal +
+                                            : ℝ)⁻¹ * Real.rpow (3 : ℝ) (s * (↑(n + (2 : ℤ)) : ℝ))
+                                            * (normalizedGagliardoESeminormOn ((fun (y' : Vec d)
+                                            => z + y') '' openCubeSet (originCube d (n + (3 : ℤ)))
+                                            ∩ openCubeSet (originCube d m)) s g).toReal +
                                         s.rpow (-2 : ℝ) * √(↑(Annealed.sigmaBar M (n + (3 : ℤ))) :
-                                          ℝ) *
-                                            Real.rpow (3 : ℝ) (s * (↑(n + (2 : ℤ)) : ℝ)) *
-                                          (normalizedGagliardoESeminormOn
-                                              ((fun (y' : Vec d) => z + y') '' openCubeSet
-                                                (originCube d (n + (3 : ℤ))) ∩
-                                                openCubeSet (originCube d m))
-                                              s hdat.grad).toReal +
+                                          ℝ) * Real.rpow (3 : ℝ) (s * (↑(n + (2 : ℤ)) : ℝ)) *
+                                          (normalizedGagliardoESeminormOn ((fun (y' : Vec d) => z
+                                          + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
+                                          openCubeSet (originCube d m)) s hdat.grad).toReal +
                                       s.rpow (-2 : ℝ) * √(↑(Annealed.sigmaBar M (n + (3 : ℤ))) :
-                                        ℝ) *
-                                        (eLpNorm hdat.grad (2 : ENNReal)
-                                            (normalizedVolumeMeasureOn
-                                              ((fun (y' : Vec d) => z + y') '' openCubeSet
-                                                (originCube d (n + (3 : ℤ))) ∩
-                                                openCubeSet (originCube d m)))).toReal))
-              (_ :
-                ∀ (x : Vec d) (m : ℤ),
-                  (fun (y : Vec d) => x + y) '' openCubeSet (originCube d n) ⊆
-                      (fun (y : Vec d) => z + y) '' openCubeSet (originCube d (n + (1 : ℤ))) ∩
-                        openCubeSet (originCube d m) →
-                    Ch03.coarseGrainingHomogenizationErrorAtDepth (originCube d n)
-                        (parentRebasedFamily M L (n + (3 : ℤ)) x z omega)
-                        (scalarComparator (Annealed.sigmaBar M (n + (3 : ℤ))).property) (s / (3 :
-                          ℝ)) (0 : ℕ) ≤
-                      √(offGridStabilityConst d (s / (6 : ℝ)) (s / (8 : ℝ))) *
-                        ((3 : ℝ) ^ ((3 : ℝ) * (s / (8 : ℝ))) *
-                          fluxCorrectedErrorRepresentative M L (n + (3 : ℤ))
-                            ⟨s / (8 : ℝ),
-                              (by positivity)⟩
-                            (Cutoff.translateCutoffSample z omega)))
-              (_ :
-                ∀ (x : Vec d) (m : ℤ),
-                  (fun (y : Vec d) => x + y) '' openCubeSet (originCube d n) ⊆
-                      (fun (y : Vec d) => z + y) '' openCubeSet (originCube d (n + (1 : ℤ))) ∩
-                        openCubeSet (originCube d m) →
-                    coarseGrainingForceBracket (originCube d n) (parentRebasedFamily M L (n + (3 :
-                      ℤ)) x z omega)
-                        (scalarComparator (Annealed.sigmaBar M (n + (3 : ℤ))).property) (s / (3 :
-                          ℝ)) ≤
-                      √((2 : ℝ) * (↑d : ℝ) *
-                              ((√(offGridStabilityConst d (s / (6 : ℝ)) (s / (8 : ℝ))) *
-                                    ((3 : ℝ) ^ ((3 : ℝ) * (s / (8 : ℝ))) *
-                                      fluxCorrectedErrorRepresentative M L (n + (3 : ℤ))
-                                        ⟨s / (8 : ℝ),
-                                          (by positivity)⟩
-                                        (Cutoff.translateCutoffSample z omega))) ^
-                                  (2 : ℕ) +
-                                (1 : ℝ))) *
-                          (√(offGridStabilityConst d (s / (6 : ℝ)) (s / (8 : ℝ))) *
-                            ((3 : ℝ) ^ ((3 : ℝ) * (s / (8 : ℝ))) *
-                              fluxCorrectedErrorRepresentative M L (n + (3 : ℤ))
-                                ⟨s / (8 : ℝ),
-                                  (by positivity)⟩
-                                (Cutoff.translateCutoffSample z omega))) +
-                        (2 : ℝ) *
-                          ((2 : ℝ) * (↑d : ℝ) *
-                            ((√(offGridStabilityConst d (s / (6 : ℝ)) (s / (8 : ℝ))) *
-                                  ((3 : ℝ) ^ ((3 : ℝ) * (s / (8 : ℝ))) *
-                                    fluxCorrectedErrorRepresentative M L (n + (3 : ℤ))
-                                      ⟨s / (8 : ℝ),
-                                        (by positivity)⟩
-                                      (Cutoff.translateCutoffSample z omega))) ^
-                                (2 : ℕ) +
-                              (1 : ℝ))))
-              (_ :
-                omega ∈
-                  Frozen.Section4.goodEventAt M (cgEllipLowerConstant d) (n + (3 : ℤ)) z
-                    ⟨s / (8 : ℝ),
-                      (by positivity)⟩
-                    (1 / 2 : ℝ))
+                                        ℝ) * (eLpNorm hdat.grad (2 : ENNReal)
+                                        (normalizedVolumeMeasureOn ((fun (y' : Vec d) => z + y')
+                                        '' openCubeSet (originCube d (n + (3 : ℤ))) ∩ openCubeSet
+                                        (originCube d m)))).toReal))
+              (_ : ∀ (x : Vec d) (m : ℤ), (fun (y : Vec d) => x + y) '' openCubeSet (originCube d
+                  n) ⊆ (fun (y : Vec d) => z + y) '' openCubeSet (originCube d (n + (1 : ℤ))) ∩
+                  openCubeSet (originCube d m) → Ch03.coarseGrainingHomogenizationErrorAtDepth
+                  (originCube d n) (parentRebasedFamily M L (n + (3 : ℤ)) x z omega)
+                  (scalarComparator (Annealed.sigmaBar M (n + (3 : ℤ))).property) (s / (3 : ℝ)) (0
+                  : ℕ) ≤ √(offGridStabilityConst d (s / (6 : ℝ)) (s / (8 : ℝ))) * ((3 : ℝ) ^ ((3 :
+                  ℝ) * (s / (8 : ℝ))) * fluxCorrectedErrorRepresentative M L (n + (3 : ℤ)) ⟨s / (8
+                  : ℝ), (by positivity)⟩ (Cutoff.translateCutoffSample z omega)))
+              (_ : ∀ (x : Vec d) (m : ℤ), (fun (y : Vec d) => x + y) '' openCubeSet (originCube d
+                  n) ⊆ (fun (y : Vec d) => z + y) '' openCubeSet (originCube d (n + (1 : ℤ))) ∩
+                  openCubeSet (originCube d m) → coarseGrainingForceBracket (originCube d n)
+                  (parentRebasedFamily M L (n + (3 : ℤ)) x z omega) (scalarComparator
+                  (Annealed.sigmaBar M (n + (3 : ℤ))).property) (s / (3 : ℝ)) ≤ √((2 : ℝ) * (↑d :
+                  ℝ) * ((√(offGridStabilityConst d (s / (6 : ℝ)) (s / (8 : ℝ))) * ((3 : ℝ) ^ ((3 :
+                  ℝ) * (s / (8 : ℝ))) * fluxCorrectedErrorRepresentative M L (n + (3 : ℤ)) ⟨s / (8
+                  : ℝ), (by positivity)⟩ (Cutoff.translateCutoffSample z omega))) ^ (2 : ℕ) + (1 :
+                  ℝ))) * (√(offGridStabilityConst d (s / (6 : ℝ)) (s / (8 : ℝ))) * ((3 : ℝ) ^ ((3
+                  : ℝ) * (s / (8 : ℝ))) * fluxCorrectedErrorRepresentative M L (n + (3 : ℤ)) ⟨s /
+                  (8 : ℝ), (by positivity)⟩ (Cutoff.translateCutoffSample z omega))) + (2 : ℝ) *
+                  ((2 : ℝ) * (↑d : ℝ) * ((√(offGridStabilityConst d (s / (6 : ℝ)) (s / (8 : ℝ))) *
+                  ((3 : ℝ) ^ ((3 : ℝ) * (s / (8 : ℝ))) * fluxCorrectedErrorRepresentative M L (n +
+                  (3 : ℤ)) ⟨s / (8 : ℝ), (by positivity)⟩ (Cutoff.translateCutoffSample z omega)))
+                  ^ (2 : ℕ) + (1 : ℝ))))
+              (_ : omega ∈ Frozen.Section4.goodEventAt M (cgEllipLowerConstant d) (n + (3 : ℤ)) z
+                    ⟨s / (8 : ℝ), (by positivity)⟩ (1 / 2 : ℝ))
               (u hdat : H1Function (openCubeSet (originCube d m))) (g : Vec d → Vec d) (S : ℝ)
               (_ : IsDirichletSolutionOn (Cutoff.coefficientCutoff M.nu L omega).toCoeffField
                 (originCube d m) u hdat g)
               (_ : MemLp g (2 : ENNReal) (normalizedVolumeMeasureOn (openCubeSet (originCube d m))))
-              (_ :
-                MemLp (Gagliardo.gagliardoKernel s (2 : ENNReal) g) (2 : ENNReal)
+              (_ : MemLp (Gagliardo.gagliardoKernel s (2 : ENNReal) g) (2 : ENNReal)
+                  (normalizedGagliardoMeasureOn (openCubeSet (originCube d m))))
+              (_ : MemLp (Gagliardo.gagliardoKernel s (2 : ENNReal) hdat.grad) (2 : ENNReal)
                   (normalizedGagliardoMeasureOn (openCubeSet (originCube d m))))
               (_ :
-                MemLp (Gagliardo.gagliardoKernel s (2 : ENNReal) hdat.grad) (2 : ENNReal)
-                  (normalizedGagliardoMeasureOn (openCubeSet (originCube d m))))
-              (_ :
-                |volumeAverage
-                      ((fun (y : Vec d) => wellPlacedCentre x m (n + (2 : ℤ)) + y) ''
-                        openCubeSet (originCube d (n + (2 : ℤ))))
-                      fun (y : Vec d) => u.toFun y - hdat.toFun y| ≤
-                  S)
+                |volumeAverage ((fun (y : Vec d) => wellPlacedCentre x m (n + (2 : ℤ)) + y) ''
+                  openCubeSet (originCube d (n + (2 : ℤ)))) fun (y : Vec d) => u.toFun y -
+                  hdat.toFun y| ≤ S)
               (v : H1Function ((fun (y : Vec d) => x + y) '' openCubeSet (originCube d n)))
               (w : H10Function ((fun (y : Vec d) => x + y) '' openCubeSet (originCube d n)))
               (_ : IsWeaklyHarmonicOn ((fun (y : Vec d) => x + y) '' openCubeSet (originCube d n))
@@ -384,69 +311,42 @@ private abbrev assemblyComposedErrorWeighted_comparisonBounds5_statement : Prop 
               (_ : ∀ (y : Vec d), v.toFun y = u.toFun y - w.toFun y)
               (_ : ∀ (y : Vec d), v.grad y = u.grad y - w.grad y),
               ∃ (hsubx : translateSet x (openCubeSet (originCube d n)) ⊆ openCubeSet (originCube d
-                m)) (_ :
-                fluxCorrectedErrorRepresentative M L (n + (3 : ℤ)) ⟨s / (8 : ℝ), (by positivity)⟩
-                    (Cutoff.translateCutoffSample z omega) ≤
-                  CE * (1 / 2 : ℝ))
-                (_ :
-                (0 : ℝ) ≤
-                  fluxCorrectedErrorRepresentative M L (n + (3 : ℤ)) ⟨s / (8 : ℝ), (by positivity)⟩
-                    (Cutoff.translateCutoffSample z omega))
-                (_ : (0 : ℝ) < (↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ)) (_ :
-                (↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ) *
-                    (cubeBesovScaleWeight (1 : ℝ) (originCube d n) *
-                      (eLpNorm (fun (y : Vec d) => u.toFun y - v.toFun y) (2 : ENNReal)
-                          (normalizedVolumeMeasureOn
-                            ((fun (y : Vec d) => x + y) '' openCubeSet (originCube d n)))).toReal) ≤
-                  (3 : ℝ) * negNormBaseConst d * coarseGrainingP2Const d *
-                      ((216 : ℝ) * s⁻¹ ^ (4 : ℕ) *
-                          coarseGrainingEnergyTerm (originCube d n) (parentRebasedFamily M L (n +
-                            (3 : ℤ)) x z omega)
-                            (scalarComparator (Annealed.sigmaBar M (n + (3 : ℤ))).property) (s /
-                              (3 : ℝ))
-                            (H1Function.untranslate x (u.restrict (isOpen_translateSet_openCubeSet
-                              x n) hsubx)) +
-                        (1944 : ℝ) * s⁻¹ ^ (6 : ℕ) *
-                          coarseGrainingForceTerm (originCube d n) (parentRebasedFamily M L (n +
-                            (3 : ℤ)) x z omega)
-                            (scalarComparator (Annealed.sigmaBar M (n + (3 : ℤ))).property) (s /
-                              (3 : ℝ)) s
-                            fun (y : Vec d) => -g (y + x)) +
-                    interiorCorrectionConst d * s.rpow (-(1 / 2 : ℝ)) * Real.rpow (3 : ℝ) (s * (↑n
-                      : ℝ)) *
-                      (normalizedGagliardoESeminormOn ((fun (y : Vec d) => x + y) '' openCubeSet
-                        (originCube d n)) s
-                          g).toReal)
-                        (_ :
-                (0 : ℝ) ≤
-                  (eLpNorm
-                      (fun (y : Vec d) =>
-                        u.toFun y -
-                          volumeAverage
-                            ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 :
-                              ℤ))) ∩
-                              openCubeSet (originCube d m))
-                            u.toFun)
+                m)) (_ : fluxCorrectedErrorRepresentative M L (n + (3 : ℤ)) ⟨s / (8 : ℝ), (by
+                positivity)⟩ (Cutoff.translateCutoffSample z omega) ≤ CE * (1 / 2 : ℝ)) (_ : (0 :
+                ℝ) ≤ fluxCorrectedErrorRepresentative M L (n + (3 : ℤ)) ⟨s / (8 : ℝ), (by
+                positivity)⟩ (Cutoff.translateCutoffSample z omega)) (_ : (0 : ℝ) <
+                (↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ)) (_ : (↑(Annealed.sigmaBar M (n + (3 :
+                ℤ))) : ℝ) * (cubeBesovScaleWeight (1 : ℝ) (originCube d n) * (eLpNorm (fun (y :
+                Vec d) => u.toFun y - v.toFun y) (2 : ENNReal) (normalizedVolumeMeasureOn ((fun (y
+                : Vec d) => x + y) '' openCubeSet (originCube d n)))).toReal) ≤ (3 : ℝ) *
+                negNormBaseConst d * coarseGrainingP2Const d * ((216 : ℝ) * s⁻¹ ^ (4 : ℕ) *
+                coarseGrainingEnergyTerm (originCube d n) (parentRebasedFamily M L (n + (3 : ℤ)) x
+                z omega) (scalarComparator (Annealed.sigmaBar M (n + (3 : ℤ))).property) (s / (3 :
+                ℝ)) (H1Function.untranslate x (u.restrict (isOpen_translateSet_openCubeSet x n)
+                hsubx)) + (1944 : ℝ) * s⁻¹ ^ (6 : ℕ) * coarseGrainingForceTerm (originCube d n)
+                (parentRebasedFamily M L (n + (3 : ℤ)) x z omega) (scalarComparator
+                (Annealed.sigmaBar M (n + (3 : ℤ))).property) (s / (3 : ℝ)) s fun (y : Vec d) =>
+                -g (y + x)) + interiorCorrectionConst d * s.rpow (-(1 / 2 : ℝ)) * Real.rpow (3 :
+                ℝ) (s * (↑n : ℝ)) * (normalizedGagliardoESeminormOn ((fun (y : Vec d) => x + y) ''
+                openCubeSet (originCube d n)) s g).toReal) (_ : (0 : ℝ) ≤ (eLpNorm (fun (y : Vec
+                d) =>
+                        u.toFun y - volumeAverage ((fun (y' : Vec d) => z + y') '' openCubeSet
+                            (originCube d (n + (3 : ℤ))) ∩ openCubeSet (originCube d m)) u.toFun)
                       (2 : ENNReal)
-                      (normalizedVolumeMeasureOn
-                        ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
-                          openCubeSet (originCube d m)))).toReal)
+                      (normalizedVolumeMeasureOn ((fun (y' : Vec d) => z + y') '' openCubeSet
+                        (originCube d (n + (3 : ℤ))) ∩ openCubeSet (originCube d m)))).toReal)
                 (_ :
-                (0 : ℝ) ≤
-                  (normalizedGagliardoESeminormOn
+                (0 : ℝ) ≤ (normalizedGagliardoESeminormOn
                       ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
                         openCubeSet (originCube d m))
                       s g).toReal)
                 (_ :
-                (0 : ℝ) ≤
-                  (normalizedGagliardoESeminormOn
+                (0 : ℝ) ≤ (normalizedGagliardoESeminormOn
                       ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
                         openCubeSet (originCube d m))
                       s hdat.grad).toReal)
                 (_ :
-                (0 : ℝ) ≤
-                  (eLpNorm hdat.grad (2 : ENNReal)
-                      (normalizedVolumeMeasureOn
+                (0 : ℝ) ≤ (eLpNorm hdat.grad (2 : ENNReal) (normalizedVolumeMeasureOn
                         ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
                           openCubeSet (originCube d m)))).toReal)
                 (_ : (0 : ℝ) ≤ S) (_ : (0 : ℝ) ≤ Real.rpow (3 : ℝ) (s * (↑(n + (2 : ℤ)) : ℝ))) (_ :
@@ -458,74 +358,52 @@ private abbrev assemblyComposedErrorWeighted_comparisonBounds5_statement : Prop 
                   (-2 : ℝ)) (_ :
                 (0 : ℝ) ≤ (↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ)⁻¹) (_ :
                 coarseGrainingEnergyTerm (originCube d n) (parentRebasedFamily M L (n + (3 : ℤ)) x
-                  z omega)
-                    (scalarComparator (Annealed.sigmaBar M (n + (3 : ℤ))).property) (s / (3 : ℝ))
-                    (H1Function.untranslate x (u.restrict (isOpen_translateSet_openCubeSet x n)
-                      hsubx)) ≤
-                  kappa * KE *
-                      fluxCorrectedErrorRepresentative M L (n + (3 : ℤ)) ⟨s / (8 : ℝ), (by
+                  z omega) (scalarComparator (Annealed.sigmaBar M (n + (3 : ℤ))).property) (s / (3
+                  : ℝ)) (H1Function.untranslate x (u.restrict (isOpen_translateSet_openCubeSet x
+                  n) hsubx)) ≤ kappa * KE * fluxCorrectedErrorRepresentative M L (n + (3 : ℤ)) ⟨s
+                  / (8 : ℝ), (by
                         positivity)⟩
                         (Cutoff.translateCutoffSample z omega) *
                     ((↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ) *
-                              (Real.rpow (3 : ℝ) (-(↑(n + (2 : ℤ)) : ℝ)) *
-                                (eLpNorm
+                              (Real.rpow (3 : ℝ) (-(↑(n + (2 : ℤ)) : ℝ)) * (eLpNorm
                                     (fun (y : Vec d) =>
-                                      u.toFun y -
-                                        volumeAverage
+                                      u.toFun y - volumeAverage
                                           ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube
-                                            d (n + (3 : ℤ))) ∩
-                                            openCubeSet (originCube d m))
+                                            d (n + (3 : ℤ))) ∩ openCubeSet (originCube d m))
                                           u.toFun)
                                     (2 : ENNReal)
                                     (normalizedVolumeMeasureOn
                                       ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d
-                                        (n + (3 : ℤ))) ∩
-                                        openCubeSet (originCube d m)))).toReal) +
+                                        (n + (3 : ℤ))) ∩ openCubeSet (originCube d m)))).toReal) +
                             (↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ) * (Real.rpow (3 : ℝ) (-(↑(n
                               + (2 : ℤ)) : ℝ)) * S) +
-                          s.rpow (-3 : ℝ) *
-                            (Real.rpow (3 : ℝ) (s * (↑(n + (2 : ℤ)) : ℝ)) *
+                          s.rpow (-3 : ℝ) * (Real.rpow (3 : ℝ) (s * (↑(n + (2 : ℤ)) : ℝ)) *
                               (normalizedGagliardoESeminormOn
                                   ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n +
-                                    (3 : ℤ))) ∩
-                                    openCubeSet (originCube d m))
+                                    (3 : ℤ))) ∩ openCubeSet (originCube d m))
                                   s g).toReal) +
-                        s.rpow (-2 : ℝ) *
-                          ((↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ) *
-                            (Real.rpow (3 : ℝ) (s * (↑(n + (2 : ℤ)) : ℝ)) *
-                              (normalizedGagliardoESeminormOn
-                                  ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n +
-                                    (3 : ℤ))) ∩
-                                    openCubeSet (originCube d m))
-                                  s hdat.grad).toReal)) +
-                      s.rpow (-2 : ℝ) *
-                        ((↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ) *
-                          (eLpNorm hdat.grad (2 : ENNReal)
-                              (normalizedVolumeMeasureOn
+                        s.rpow (-2 : ℝ) * ((↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ) * (Real.rpow
+                            (3 : ℝ) (s * (↑(n + (2 : ℤ)) : ℝ)) * (normalizedGagliardoESeminormOn
+                            ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 :
+                            ℤ))) ∩ openCubeSet (originCube d m)) s hdat.grad).toReal)) +
+                      s.rpow (-2 : ℝ) * ((↑(Annealed.sigmaBar M (n + (3 : ℤ))) : ℝ) *
+                          (eLpNorm hdat.grad (2 : ENNReal) (normalizedVolumeMeasureOn
                                 ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3
-                                  : ℤ))) ∩
-                                  openCubeSet (originCube d m)))).toReal)))
+                                  : ℤ))) ∩ openCubeSet (originCube d m)))).toReal)))
                 (_ :
                 (normalizedGagliardoESeminormOn ((fun (y : Vec d) => x + y) '' openCubeSet
-                  (originCube d n)) s g).toReal ≤
-                  gagliardoWindowConst d * windowMoveConst d *
-                    (normalizedGagliardoESeminormOn
-                        ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 : ℤ))) ∩
-                          openCubeSet (originCube d m))
-                        s g).toReal),
+                  (originCube d n)) s g).toReal ≤ gagliardoWindowConst d * windowMoveConst d *
+                  (normalizedGagliardoESeminormOn ((fun (y' : Vec d) => z + y') '' openCubeSet
+                  (originCube d (n + (3 : ℤ))) ∩ openCubeSet (originCube d m)) s g).toReal),
                 (coarseGrainingForceTerm (originCube d n) (parentRebasedFamily M L (n + (3 : ℤ)) x
                   z omega)
                     (scalarComparator (Annealed.sigmaBar M (n + (3 : ℤ))).property) (s / (3 : ℝ))
                       s fun (y : Vec d) =>
                     -g (y + x)) ≤
-                  b0 *
-                    (besovGagliardoConstant d * Real.rpow (3 : ℝ) (s * (↑n : ℝ)) *
+                  b0 * (besovGagliardoConstant d * Real.rpow (3 : ℝ) (s * (↑n : ℝ)) *
                       (gagliardoWindowConst d * windowMoveConst d *
-                        (normalizedGagliardoESeminormOn
-                            ((fun (y' : Vec d) => z + y') '' openCubeSet (originCube d (n + (3 :
-                              ℤ))) ∩
-                              openCubeSet (originCube d m))
-                            s g).toReal))
+                      (normalizedGagliardoESeminormOn ((fun (y' : Vec d) => z + y') '' openCubeSet
+                      (originCube d (n + (3 : ℤ))) ∩ openCubeSet (originCube d m)) s g).toReal))
 
 private theorem assemblyComposedErrorWeighted_comparisonBounds2 :
   assemblyComposedErrorWeighted_comparisonBounds2_statement := by
@@ -537,7 +415,7 @@ private theorem assemblyComposedErrorWeighted_comparisonBounds2 :
     := rfl
   have hbrkCap : coarseGrainingForceBracket (originCube d n)
       (parentRebasedFamily M L (n + 3) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) ≤ b0 := by
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) ≤ b0 := by
     refine (hbrk x m hgeom).trans ?_
     rw [hb0def]
     have h1 : Real.sqrt (2 * (d : ℝ) * (Eb ^ 2 + 1)) * Eb ≤ Real.sqrt k0 * e0 :=
@@ -552,7 +430,7 @@ private theorem assemblyComposedErrorWeighted_comparisonBounds2 :
     h1EnergyNormOnCube_nonneg _ _ _
   have hET : coarseGrainingEnergyTerm (originCube d n)
       (parentRebasedFamily M L (n + 3) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3)
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3)
       (H1Function.untranslate x
         (u.restrict (isOpen_translateSet_openCubeSet x n) hsubx)) ≤
       kappa * KE * Erep *
@@ -560,13 +438,13 @@ private theorem assemblyComposedErrorWeighted_comparisonBounds2 :
           Sm2 * (sig * (Q3s * Hs)) + Sm2 * (sig * Hn)) := by
     have hEcap : Ch03.coarseGrainingHomogenizationErrorAtDepth (originCube d n)
         (parentRebasedFamily M L (n + 3) x z omega)
-        (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) 0 ≤ kappa * Erep :=
+        (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) 0 ≤ kappa * Erep :=
       (herrD x m hgeom).trans hEbkappa
     rw [coarseGrainingEnergyTerm, constantCoeffMatrixNormHalf_scalarComparator_sqrt]
     have hstep : Real.sqrt sig *
         Ch03.coarseGrainingHomogenizationErrorAtDepth (originCube d n)
           (parentRebasedFamily M L (n + 3) x z omega)
-          (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) 0 *
+          (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) 0 *
         Ch03.h1EnergyNormOnCube (originCube d n)
           (parentRebasedFamily M L (n + 3) x z omega)
           (H1Function.untranslate x
@@ -771,7 +649,7 @@ private theorem assemblyComposedErrorWeighted_comparisonBounds5 :
     b0 = √k0 * e0 + (2 : ℝ) * k0
     := rfl
   have hsig : (0 : ℝ) < (Annealed.sigmaBar M (n + 3) : ℝ) :=
-    (Annealed.sigmaBar M (n + 3)).2
+    (Annealed.sigmaBar M (n + 3)).property
   have hsubx : translateSet x (openCubeSet (originCube d n)) ⊆
       openCubeSet (originCube d m) :=
     translateSet_openCubeSet_subset_of_anchorGeometry hgeom
@@ -785,7 +663,7 @@ private theorem assemblyComposedErrorWeighted_comparisonBounds5 :
     intro hzero
     have hmono := measure_mono (μ := (volume : Measure (Vec d)))
       (anchorWindowInner_subset_anchorWindow (d := d) n m z)
-    rw [hzero, le_zero_iff] at hmono
+    rw [hzero, nonpos_iff_eq_zero] at hmono
     exact hW20 hmono
   have hgL2W2 := memLp_normalizedVolumeMeasureOn_subset
     (Set.inter_subset_right
@@ -807,7 +685,7 @@ private theorem assemblyComposedErrorWeighted_comparisonBounds5 :
   -- the deterministic `x`-frame composition
   have hxf := eLpNorm_sub_weaklyHarmonic_le_coarseGraining_rebased_addThree (z := z) M L omega
     hs hs1 hsubx u hdat g hsol hgL2 hgW v w hharm hval hgrad
-    (Annealed.sigmaBar M (n + 3)).2
+    (Annealed.sigmaBar M (n + 3)).property
   -- the energy leg
   have hEn := hEnLeg hmem u hdat g S hsol hgL2 hgW hhW hmean hsubx
   set Erep : ℝ := Support.fluxCorrectedErrorRepresentative M L (n + 3)
@@ -862,10 +740,11 @@ private theorem assemblyComposedErrorWeighted_comparisonBounds5 :
   obtain ⟨hbrkCap, hET, hGbes, hGbes0, hYchild3⟩ :=
     (show (coarseGrainingForceBracket (originCube d n)
       (parentRebasedFamily M L (n + 3) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) ≤ b0) ∧ (coarseGrainingEnergyTerm
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) ≤
+          b0) ∧ (coarseGrainingEnergyTerm
         (originCube d n)
       (parentRebasedFamily M L (n + 3) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3)
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3)
       (H1Function.untranslate x
         (u.restrict (isOpen_translateSet_openCubeSet x n) hsubx)) ≤
       kappa * KE * Erep *
@@ -882,7 +761,7 @@ private theorem assemblyComposedErrorWeighted_comparisonBounds5 :
             (hEbkappa) (hEbe0) (hKble))
   have hFT : coarseGrainingForceTerm (originCube d n)
       (parentRebasedFamily M L (n + 3) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) s
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) s
       (fun y => -g (y + x)) ≤
       b0 * (besovGagliardoConstant d * Q3sn *
         (gagliardoWindowConst d * windowMoveConst d * Gs)) :=
@@ -1048,8 +927,7 @@ private theorem assemblyComposedErrorWeighted_comparisonBounds6 :
 The deterministic `x`-frame envelope with the boundary energy leg substituted:
 no frontier condition is used, so the display holds at every `z`. -/
 theorem exists_boundaryClauseComposed_honest_errorWeighted (d : ℕ) [NeZero d] :
-    ∃ C Cfin : ℝ, 0 < C ∧ 0 < Cfin ∧
-      ∀ (M : ABKModel d) (s : ℝ), s ∈ Set.Icc (64 * M.gamma) 1 →
+    ∃ C Cfin : ℝ, 0 < C ∧ 0 < Cfin ∧ ∀ (M : ABKModel d) (s : ℝ), s ∈ Set.Icc (64 * M.gamma) 1 →
         M.gamma ≤ C⁻¹ * Disorder.cstar M ^ (10 : ℕ) →
         M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
             Real.rpow (s / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * (1 / 2) →
@@ -1067,31 +945,24 @@ theorem exists_boundaryClauseComposed_honest_errorWeighted (d : ℕ) [NeZero d] 
                   Support.IsDirichletSolutionOn
                       (Cutoff.coefficientCutoff M.nu L omega).toCoeffField
                       (originCube d m) u hdat g →
-                  MemLp g 2 (Support.normalizedVolumeMeasureOn
-                    (openCubeSet (originCube d m))) →
-                  MemLp (Gagliardo.gagliardoKernel s 2 g) 2
-                    (Support.normalizedGagliardoMeasureOn
+                  MemLp g 2 (Support.normalizedVolumeMeasureOn (openCubeSet (originCube d m))) →
+                  MemLp (Gagliardo.gagliardoKernel s 2 g) 2 (Support.normalizedGagliardoMeasureOn
                       (openCubeSet (originCube d m))) →
                   MemLp (Gagliardo.gagliardoKernel s 2 hdat.grad) 2
-                    (Support.normalizedGagliardoMeasureOn
-                      (openCubeSet (originCube d m))) →
+                    (Support.normalizedGagliardoMeasureOn (openCubeSet (originCube d m))) →
                   |volumeAverage ((fun y => wellPlacedCentre x m (n + 2) + y) ''
                       openCubeSet (originCube d (n + 2)))
                       (fun y => u.toFun y - hdat.toFun y)| ≤ S →
-                  ∀ (v : H1Function
-                      ((fun y => x + y) '' openCubeSet (originCube d n)))
-                    (w : H10Function
-                      ((fun y => x + y) '' openCubeSet (originCube d n))),
+                  ∀ (v : H1Function ((fun y => x + y) '' openCubeSet (originCube d n)))
+                    (w : H10Function ((fun y => x + y) '' openCubeSet (originCube d n))),
                     Support.IsWeaklyHarmonicOn
                         ((fun y => x + y) '' openCubeSet (originCube d n)) v →
                     (∀ y, v.toFun y = u.toFun y - w.toH1Function.toFun y) →
                     (∀ y, v.grad y = u.grad y - w.toH1Function.grad y) →
                       (eLpNorm (fun y => u.toFun y - v.toFun y) 2
-                        (Support.normalizedVolumeMeasureOn
-                          ((fun y => x + y) ''
+                        (Support.normalizedVolumeMeasureOn ((fun y => x + y) ''
                             openCubeSet (originCube d n)))).toReal ≤
-                        Cfin *
-                          (Real.rpow s (-(4 : ℝ)) *
+                        Cfin * (Real.rpow s (-(4 : ℝ)) *
                               Support.fluxCorrectedErrorRepresentative M L (n + 3)
                                 ⟨s / 8, by linarith only [hs]⟩
                                 (Cutoff.translateCutoffSample z omega) *
@@ -1099,21 +970,16 @@ theorem exists_boundaryClauseComposed_honest_errorWeighted (d : ℕ) [NeZero d] 
                                   volumeAverage ((((fun y' => z + y') ''
                                       openCubeSet (originCube d (n + 3))) ∩
                                     openCubeSet (originCube d m))) u.toFun) 2
-                                (Support.normalizedVolumeMeasureOn
-                                  ((((fun y' => z + y') ''
+                                (Support.normalizedVolumeMeasureOn ((((fun y' => z + y') ''
                                       openCubeSet (originCube d (n + 3))) ∩
                                     openCubeSet (originCube d m))))).toReal +
-                            Real.rpow s (-(7 : ℝ)) *
-                              ((Annealed.sigmaBar M (n + 3) : ℝ))⁻¹ *
+                            Real.rpow s (-(7 : ℝ)) * ((Annealed.sigmaBar M (n + 3) : ℝ))⁻¹ *
                               Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
-                              (Support.normalizedGagliardoESeminormOn
-                                ((((fun y' => z + y') ''
+                              (Support.normalizedGagliardoESeminormOn ((((fun y' => z + y') ''
                                     openCubeSet (originCube d (n + 3))) ∩
                                   openCubeSet (originCube d m))) s g).toReal +
-                            Real.rpow s (-(6 : ℝ)) *
-                              Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
-                              (Support.normalizedGagliardoESeminormOn
-                                ((((fun y' => z + y') ''
+                            Real.rpow s (-(6 : ℝ)) * Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
+                              (Support.normalizedGagliardoESeminormOn ((((fun y' => z + y') ''
                                     openCubeSet (originCube d (n + 3))) ∩
                                   openCubeSet (originCube d m))) s hdat.grad).toReal +
                             Real.rpow s (-(6 : ℝ)) *
@@ -1121,10 +987,8 @@ theorem exists_boundaryClauseComposed_honest_errorWeighted (d : ℕ) [NeZero d] 
                                 ⟨s / 8, by linarith only [hs]⟩
                                 (Cutoff.translateCutoffSample z omega) *
                               Real.rpow (3 : ℝ) (n : ℝ) *
-                              (eLpNorm hdat.grad 2
-                                (Support.normalizedVolumeMeasureOn
-                                  ((((fun y' => z + y') ''
-                                      openCubeSet (originCube d (n + 3))) ∩
+                              (eLpNorm hdat.grad 2 (Support.normalizedVolumeMeasureOn
+                                  ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
                                     openCubeSet (originCube d m))))).toReal +
                             Real.rpow s (-(4 : ℝ)) *
                               Support.fluxCorrectedErrorRepresentative M L (n + 3)
@@ -1145,8 +1009,7 @@ theorem exists_boundaryClauseComposed_honest_errorWeighted (d : ℕ) [NeZero d] 
     with hA2def
   set A3 : ℝ := interiorCorrectionConst d * (gagliardoWindowConst d * windowMoveConst d)
     with hA3def
-  refine ⟨max CE CB,
-    A1 + 9 * (CE * (1 / 2)) * A1 + CE * (1 / 2) * A1 + A2 + A3 + 1,
+  refine ⟨max CE CB, A1 + 9 * (CE * (1 / 2)) * A1 + CE * (1 / 2) * A1 + A2 + A3 + 1,
     lt_of_lt_of_le hCEpos (le_max_left _ _),
     add_pos_of_nonneg_of_pos
       (add_nonneg (add_nonneg (add_nonneg (add_nonneg hA1 hCE2) hCE3) hA2) hA3)
@@ -1154,14 +1017,12 @@ theorem exists_boundaryClauseComposed_honest_errorWeighted (d : ℕ) [NeZero d] 
   intro M s hsrange hregime hsmall hs L m n hmL hnm x z hx hgeom
   have hs1 : s ≤ 1 := hsrange.2
   have hregimeCE : M.gamma ≤ CE⁻¹ * Disorder.cstar M ^ (10 : ℕ) := by
-    refine hregime.trans
-      (mul_le_mul_of_nonneg_right ?_ (Even.pow_nonneg (by exact ⟨5, rfl⟩) _))
+    refine hregime.trans (mul_le_mul_of_nonneg_right ?_ (Even.pow_nonneg (by exact ⟨5, rfl⟩) _))
     have h1 := one_div_le_one_div_of_le hCEpos (le_max_left CE CB)
     rw [one_div, one_div] at h1
     exact h1
   have hregimeCB : M.gamma ≤ CB⁻¹ * Disorder.cstar M ^ (10 : ℕ) := by
-    refine hregime.trans
-      (mul_le_mul_of_nonneg_right ?_ (Even.pow_nonneg (by exact ⟨5, rfl⟩) _))
+    refine hregime.trans (mul_le_mul_of_nonneg_right ?_ (Even.pow_nonneg (by exact ⟨5, rfl⟩) _))
     have h1 := one_div_le_one_div_of_le hCBpos (le_max_right CE CB)
     rw [one_div, one_div] at h1
     exact h1
@@ -1193,8 +1054,7 @@ theorem exists_boundaryClauseComposed_honest_errorWeighted (d : ℕ) [NeZero d] 
   set Hs : ℝ := (Support.normalizedGagliardoESeminormOn
       ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
         openCubeSet (originCube d m))) s hdat.grad).toReal with hHsdef
-  set Hn : ℝ := (eLpNorm hdat.grad 2
-      (Support.normalizedVolumeMeasureOn
+  set Hn : ℝ := (eLpNorm hdat.grad 2 (Support.normalizedVolumeMeasureOn
         ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
           openCubeSet (originCube d m))))).toReal with hHndef
   set Y2 : ℝ := (Support.normalizedGagliardoESeminormOn
@@ -1218,12 +1078,12 @@ theorem exists_boundaryClauseComposed_honest_errorWeighted (d : ℕ) [NeZero d] 
   -- (e) the frame division
   set ET : ℝ := coarseGrainingEnergyTerm (originCube d n)
       (parentRebasedFamily M L (n + 3) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3)
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3)
       (H1Function.untranslate x (u.restrict (isOpen_translateSet_openCubeSet x n) hsubx))
     with hETdef
   set FT : ℝ := coarseGrainingForceTerm (originCube d n)
       (parentRebasedFamily M L (n + 3) x z omega)
-      (scalarComparator (Annealed.sigmaBar M (n + 3)).2) (s / 3) s (fun y => -g (y + x))
+      (scalarComparator (Annealed.sigmaBar M (n + 3)).property) (s / 3) s (fun y => -g (y + x))
     with hFTdef
   have hW1 : cubeBesovScaleWeight (1 : ℝ) (originCube d n) =
       Real.rpow (3 : ℝ) (-(n : ℝ)) :=

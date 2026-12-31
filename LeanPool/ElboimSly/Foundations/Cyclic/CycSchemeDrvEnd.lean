@@ -53,7 +53,7 @@ omit [Countable I] [MeasurableSingletonClass I] in
 theorem atom_end_ne_zero (hj : ∀ k, Measurable (jx k)) (h : GAt P (drl P jx Ñ) k r ρ)
     (hg : DrvGood jx j0 P sc Ñ (ρ, false) o') {v : Dir d} (hs0 : 0 < 𝔰)
     (hat : AtomAt P jx Ñ k r v 𝔰)
-    (hfresh : CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).1.fn r) v) 𝔰 ∉
+    (hfresh : CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).val.fn r) v) 𝔰 ∉
       ρ.region β) : 𝒪.2 Set.univ ≠ 0 := by
   obtain ⟨hs, hsh, -, -⟩ := sStar_facts j0 hg
   have hR := probeR_qpt j0 h v hs0 hsh (sc := sc)
@@ -69,13 +69,13 @@ omit [Countable I] [MeasurableSingletonClass I] in
 theorem drv_hstep
     (hgood : ∀ j, relabel {x : Dir d × J | x.2 = j} Prod.fst Ñ ∈ goodSet d)
     (h : GAt P (drl P jx Ñ) k r ρ) (hg : DrvGood jx j0 P sc Ñ (ρ, false) o') :
-    ∀ t, r < t → t < r + 𝔰 → (gpth P (drl P jx Ñ) k).1.left t =
-      (gpth P (drl P jx Ñ) k).1.fn r → (gpth P (drl P jx Ñ) k).1.fn t =
-        (gpth P (drl P jx Ñ) k).1.left t := by
+    ∀ t, r < t → t < r + 𝔰 → (gpth P (drl P jx Ñ) k).val.left t =
+      (gpth P (drl P jx Ñ) k).val.fn r → (gpth P (drl P jx Ñ) k).val.fn t =
+        (gpth P (drl P jx Ñ) k).val.left t := by
   have hgo := hgood (gj P jx Ñ k)
   obtain ⟨hs, hsh, hsβ, hsFr⟩ := sStar_facts j0 hg
   set s := 𝔰 with hsdef
-  have hpos : (CycScheme.cur P (ρ, false)).pos = (gpth P (drl P jx Ñ) k).1.fn r := h.pos false
+  have hpos : (CycScheme.cur P (ρ, false)).pos = (gpth P (drl P jx Ñ) k).val.fn r := h.pos false
   intro t hrt hts hl
   obtain ⟨u, rfl⟩ : ∃ u, t = r + u := ⟨t - r, (add_tsub_cancel_of_le hrt.le).symm⟩
   have hu0 : 0 < u := by
@@ -84,14 +84,14 @@ theorem drv_hstep
     · exact h0
   have hus : u < s := lt_of_add_lt_add_left hts
   have hubβ : (u : ℝ) ≤ β := (by exact_mod_cast hus.le : (u : ℝ) ≤ s).trans hsβ
-  have hnr : NoRing P ρ ((gpth P (drl P jx Ñ) k).1.fn r) u := by
+  have hnr : NoRing P ρ ((gpth P (drl P jx Ñ) k).val.fn r) u := by
     intro e he hm
     have hle := CycScheme.hFr_le_of_front ρ (CycScheme.cur P (ρ, false))
       (e := e) (t := u) ⟨by exact_mod_cast hu0, hubβ⟩ (by rw [hpos]; exact he) hm
     have : ((u : ℝ≥0) : ℝ≥0∞) < ((s : ℝ≥0) : ℝ≥0∞) := by exact_mod_cast hus
     exact absurd (lt_of_le_of_lt hle (lt_of_lt_of_le this hsFr)) (lt_irrefl _)
   have hno : ∀ v : Dir d, AtomAt P jx Ñ k r v u →
-      CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).1.fn r) v) u ∈ ρ.region β :=
+      CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).val.fn r) v) u ∈ ρ.region β :=
     fun v hv => early_drv j0 h hg v hu0 (by rw [← hs]; exact_mod_cast hus) hv
   rw [hl]
   exact rule_stay_gAt hgo h hu0 hubβ hl hnr hno
@@ -101,26 +101,26 @@ theorem step_end (hj : ∀ k, Measurable (jx k))
     (hgood : ∀ j, relabel {x : Dir d × J | x.2 = j} Prod.fst Ñ ∈ goodSet d)
     (h : GAt P (drl P jx Ñ) k r ρ) (hg : DrvGood jx j0 P sc Ñ (ρ, false) o') :
     (((𝔰 : ℝ≥0) : ℝ≥0∞) = CycScheme.hFr β ρ (CycScheme.cur P (ρ, false)) ∧ 0 < 𝔰 ∧
-      ∃ e1 : Edge d, Edge.Mem ((gpth P (drl P jx Ñ) k).1.fn r) e1 ∧
-        CycScheme.newV P sc (ρ, false) 𝒪 = edgeOther ((gpth P (drl P jx Ñ) k).1.fn r) e1 ∧
-        (gpth P (drl P jx Ñ) k).1.fn (r + 𝔰) = edgeOther ((gpth P (drl P jx Ñ) k).1.fn r) e1) ∨
+      ∃ e1 : Edge d, Edge.Mem ((gpth P (drl P jx Ñ) k).val.fn r) e1 ∧
+        CycScheme.newV P sc (ρ, false) 𝒪 = edgeOther ((gpth P (drl P jx Ñ) k).val.fn r) e1 ∧
+        (gpth P (drl P jx Ñ) k).val.fn (r + 𝔰) = edgeOther ((gpth P (drl P jx Ñ) k).val.fn r) e1) ∨
     (((𝔰 : ℝ≥0) : ℝ≥0∞) ≠ CycScheme.hFr β ρ (CycScheme.cur P (ρ, false)) ∧
       𝒪.2 Set.univ ≠ 0 ∧ 0 < 𝔰 ∧ ∃ v : Dir d,
-        CycScheme.newV P sc (ρ, false) 𝒪 = (gpth P (drl P jx Ñ) k).1.fn r + v.vec ∧
-        (gpth P (drl P jx Ñ) k).1.fn (r + 𝔰) = (gpth P (drl P jx Ñ) k).1.fn r + v.vec) ∨
+        CycScheme.newV P sc (ρ, false) 𝒪 = (gpth P (drl P jx Ñ) k).val.fn r + v.vec ∧
+        (gpth P (drl P jx Ñ) k).val.fn (r + 𝔰) = (gpth P (drl P jx Ñ) k).val.fn r + v.vec) ∨
     (((𝔰 : ℝ≥0) : ℝ≥0∞) ≠ CycScheme.hFr β ρ (CycScheme.cur P (ρ, false)) ∧
       𝒪.2 Set.univ = 0 ∧
-      CycScheme.newV P sc (ρ, false) 𝒪 = (gpth P (drl P jx Ñ) k).1.fn r ∧
-      (gpth P (drl P jx Ñ) k).1.fn (r + 𝔰) = (gpth P (drl P jx Ñ) k).1.fn r) := by
+      CycScheme.newV P sc (ρ, false) 𝒪 = (gpth P (drl P jx Ñ) k).val.fn r ∧
+      (gpth P (drl P jx Ñ) k).val.fn (r + 𝔰) = (gpth P (drl P jx Ñ) k).val.fn r) := by
   classical
   have hgo := hgood (gj P jx Ñ k)
   obtain ⟨hs, hsh, hsβ, hsFr⟩ := sStar_facts j0 hg
   set o := 𝒪 with ho
   set s := 𝔰 with hsdef
-  have hpos : (CycScheme.cur P (ρ, false)).pos = (gpth P (drl P jx Ñ) k).1.fn r := h.pos false
+  have hpos : (CycScheme.cur P (ρ, false)).pos = (gpth P (drl P jx Ñ) k).val.fn r := h.pos false
   have hstep := drv_hstep j0 hgood h hg
-  have hleft : 0 < s → (gpth P (drl P jx Ñ) k).1.left (r + s) =
-      (gpth P (drl P jx Ñ) k).1.fn r := fun hs0 => left_eq_of_step hs0 hstep
+  have hleft : 0 < s → (gpth P (drl P jx Ñ) k).val.left (r + s) =
+      (gpth P (drl P jx Ñ) k).val.fn r := fun hs0 => left_eq_of_step hs0 hstep
   by_cases hF : ((s : ℝ≥0) : ℝ≥0∞) = CycScheme.hFr β ρ (CycScheme.cur P (ρ, false))
   · left
     have hs0 : 0 < s := by
@@ -135,7 +135,7 @@ theorem step_end (hj : ∀ k, Measurable (jx k))
         ((CycScheme.cur P (ρ, false)).data.copy, (e, (CycScheme.cur P (ρ, false)).data.clock β
           ((CycScheme.cur P (ρ, false)).time + s))) ∈ ρ.ringSet β) ⟨e0, he0, hring⟩
     obtain ⟨hQ, hmin⟩ := leastEdge_min hlq
-    have he1 : Edge.Mem ((gpth P (drl P jx Ñ) k).1.fn r) e1 := by rw [← hpos]; exact hQ.1
+    have he1 : Edge.Mem ((gpth P (drl P jx Ñ) k).val.fn r) e1 := by rw [← hpos]; exact hQ.1
     refine ⟨hF, hs0, e1, he1, ?_, ?_⟩
     · unfold CycScheme.newV
       rw [ite_eq_left hF]
@@ -152,7 +152,7 @@ theorem step_end (hj : ∀ k, Measurable (jx k))
       have hV0 : o.2 = 0 := Measure.measure_univ_eq_zero.1 hz
       have hfe : CycScheme.freshEdge P sc (ρ, false) o = none := by
         unfold CycScheme.freshEdge; rw [hV0, CycSchemeEnv.atomMap_zero]
-      have hnv : CycScheme.newV P sc (ρ, false) o = (gpth P (drl P jx Ñ) k).1.fn r := by
+      have hnv : CycScheme.newV P sc (ρ, false) o = (gpth P (drl P jx Ñ) k).val.fn r := by
         unfold CycScheme.newV
         rw [ite_eq_right hF]
         dsimp only
@@ -161,7 +161,7 @@ theorem step_end (hj : ∀ k, Measurable (jx k))
       refine ⟨hF, hz, hnv, ?_⟩
       rcases eq_zero_or_pos s with h0 | hs0
       · rw [h0, add_zero]
-      · have hnr : NoRing P ρ ((gpth P (drl P jx Ñ) k).1.fn r) s := by
+      · have hnr : NoRing P ρ ((gpth P (drl P jx Ñ) k).val.fn r) s := by
           intro e he hm
           have hle := CycScheme.hFr_le_of_front ρ (CycScheme.cur P (ρ, false))
             (e := e) (t := s) ⟨by exact_mod_cast hs0, hsβ⟩ (by rw [hpos]; exact he) hm
@@ -177,15 +177,15 @@ theorem step_end (hj : ∀ k, Measurable (jx k))
         exact_mod_cast this
       subst hst
       have hs0 := ht0
-      have hnr : NoRing P ρ ((gpth P (drl P jx Ñ) k).1.fn r) s := by
+      have hnr : NoRing P ρ ((gpth P (drl P jx Ñ) k).val.fn r) s := by
         intro e he hm
         have hle := CycScheme.hFr_le_of_front ρ (CycScheme.cur P (ρ, false))
           (e := e) (t := s) ⟨by exact_mod_cast hs0, hsβ⟩ (by rw [hpos]; exact he) hm
         exact absurd (lt_of_le_of_lt hle hsFr') (lt_irrefl _)
       have hnv : CycScheme.newV P sc (ρ, false) o =
-          (gpth P (drl P jx Ñ) k).1.fn r + v.vec := by
+          (gpth P (drl P jx Ñ) k).val.fn r + v.vec := by
         have hfe : CycScheme.freshEdge P sc (ρ, false) o =
-            some (stepEdge ((gpth P (drl P jx Ñ) k).1.fn r) v) := by
+            some (stepEdge ((gpth P (drl P jx Ñ) k).val.fn r) v) := by
           unfold CycScheme.freshEdge
           rw [hd, SepPartSeq.atomMap_dirac]
           have ho0 : 0 < o.1 := by

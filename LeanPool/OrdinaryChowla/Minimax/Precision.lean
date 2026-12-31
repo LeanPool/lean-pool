@@ -38,7 +38,7 @@ theorem testSize_bounds (q : ℝ) (hL : 0 ≤ L) :
 theorem sparseSize_exp (hq : 0 ≤ q) :
     (sparseSize (exp (-q)) : ℝ) ≤ 5 * exp (2 * q) := by
   have hs := sparseSize_upper (exp_pos (-q)) (exp_le_one_iff.mpr (by linarith))
-  rw [exp_neg, inv_pow, div_inv_eq_mul, ← exp_nat_mul, Nat.cast_ofNat] at hs
+  rw [exp_neg, inv_pow, div_inv_eq_mul, ← exp_natCast_mul, Nat.cast_ofNat] at hs
   rwa [exp_neg]
 
 theorem tolerance_pos (q : ℝ) (hκ : 0 < κ) (M : ℕ) : 0 < tolerance q κ M :=

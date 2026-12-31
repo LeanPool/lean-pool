@@ -161,7 +161,7 @@ theorem mk_occurrence_le {μ : Cardinal.{u}} (hμ : μ ∈ A.eligible) (X : A.Ob
   have hinf : ℵ₀ ≤ μ := A.eligible_infinite μ hμ
   have hV : ∀ v : S.Vertex, #((A.asSystem hμ X).obj v).carrier = μ :=
     fun v => A.vertex_card hμ X v
-  have hfin : #S.Vertex ≤ ℵ₀ := (@Cardinal.lt_aleph0_of_finite _ S.vertexFinite).le
+  have hfin : #S.Vertex ≤ ℵ₀ := (@Cardinal.mk_lt_aleph0 _ S.vertexFinite).le
   change #(Σ v : S.Vertex, ((A.asSystem hμ X).obj v).carrier) ≤ μ
   rw [Cardinal.mk_sigma, show (fun v : S.Vertex =>
     #((A.asSystem hμ X).obj v).carrier) = fun _ => μ from funext hV, Cardinal.sum_const']
@@ -186,7 +186,7 @@ theorem reverse {σ μ : Cardinal.{u}} {hμ : μ ∈ A.eligible} (hb : A.revBoun
     ∃ g : SystemArrow K S (A.asSystem hμ Y) (A.asSystem hμ X), A.permitted Y X g ∧
       ∀ a, g.occImage (f.occImage (xs a)) = xs a := by
   obtain ⟨g, hg, hgf⟩ := Classical.choose_spec (A.rev σ) hμ hb X Y f hf (Set.range xs)
-    (fun o => o.1) hw
+    (fun o => o.val) hw
   refine ⟨g, hg, fun a => ?_⟩
   have h := hgf ⟨xs a, a, rfl⟩
   exact congrArg (Sigma.mk (xs a).1) h
@@ -373,7 +373,7 @@ theorem Cmp.down {κ γ : Cardinal.{u}} {hκ : κ ∈ A.eligible} {hγ : γ ∈ 
   have hw' : #(Set.range xs') ≤ κ := by
     obtain rfl : xs = fun a => i.occImage (xs' a) := funext hx
     rwa [mk_range_comp_inj i.occImage_injective xs'] at hw
-  obtain ⟨X'', d, hd, hcov⟩ := A.down hγ hκ X' (Set.range xs') (fun o => o.1) hκγ hw'
+  obtain ⟨X'', d, hd, hcov⟩ := A.down hγ hκ X' (Set.range xs') (fun o => o.val) hκγ hw'
   choose pre hpre using hcov
   refine ⟨X'', X'', SystemArrow.comp d i, SystemArrow.comp d (SystemArrow.comp h j),
     SystemArrow.refl _, fun a => pre ⟨xs' a, a, rfl⟩, A.comp d i hd hi,

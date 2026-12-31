@@ -48,8 +48,10 @@ theorem isOArc_of_loop {X : Type u} [TopologicalSpace X] [T2Space X] {m : I → 
     (h01 : m 0 = m 1) (hinj : InjOn m (Ioo 0 1)) (hne : ∀ t ∈ Ioo (0 : I) 1, m t ≠ m 0) :
     IsOArc (range m) := by
   let h : I := ⟨1 / 2, by norm_num, by norm_num⟩
-  let a : I → X := fun t => m ⟨t.1 / 2, by have := t.2.1; positivity, by have := t.2.2; linarith⟩
-  let b : I → X := fun t => m ⟨1 - t.1 / 2, by have := t.2.2; linarith, by have := t.2.1; linarith⟩
+  let a : I → X := fun t => m ⟨t.val / 2, by have := t.property.1; positivity,
+      by have := t.property.2; linarith⟩
+  let b : I → X := fun t => m ⟨1 - t.val / 2, by have := t.property.2; linarith,
+      by have := t.property.1; linarith⟩
   have hac : Continuous a := hm.comp (by fun_prop)
   have hbc : Continuous b := hm.comp (by fun_prop)
   have hmi : ∀ {s t : I}, m s = m t → s = t ∨ s ∉ Ioo (0 : I) 1 ∧ t ∉ Ioo (0 : I) 1 := by
@@ -81,7 +83,7 @@ theorem isOArc_of_loop {X : Type u} [TopologicalSpace X] [T2Space X] {m : I → 
           · exact h01.symm
         exact hne t ht (hst.symm.trans hend)
       · exact Or.inr ⟨hs, ht⟩
-  have hnotIoo : ∀ {u : I}, u ∉ Ioo (0 : I) 1 → u.1 = 0 ∨ u.1 = 1 := by
+  have hnotIoo : ∀ {u : I}, u ∉ Ioo (0 : I) 1 → u.val = 0 ∨ u.val = 1 := by
     intro u hu
     by_contra hc
     push Not at hc
@@ -96,7 +98,7 @@ theorem isOArc_of_loop {X : Type u} [TopologicalSpace X] [T2Space X] {m : I → 
     · rcases hnotIoo h₁ with h₃ | h₃ <;> rcases hnotIoo h₂ with h₄ | h₄ <;>
         simp only at h₃ h₄ <;> first
           | exact Subtype.ext (by linarith)
-          | (exfalso; have := s.2.2; have := t.2.2; linarith)
+          | (exfalso; have := s.property.2; have := t.property.2; linarith)
   have hbi : Function.Injective b := by
     intro s t hst
     rcases hmi hst with h' | ⟨h₁, h₂⟩
@@ -106,7 +108,8 @@ theorem isOArc_of_loop {X : Type u} [TopologicalSpace X] [T2Space X] {m : I → 
     · rcases hnotIoo h₁ with h₃ | h₃ <;> rcases hnotIoo h₂ with h₄ | h₄ <;>
         simp only at h₃ h₄ <;> first
           | exact Subtype.ext (by linarith)
-          | (exfalso; have := s.2.2; have := t.2.2; have := s.2.1; have := t.2.1; linarith)
+          | (exfalso; have := s.property.2; have := t.property.2; have := s.property.1; have :=
+              t.property.1; linarith)
   have h0 : a 0 = b 0 := by
     have e₀ : a 0 = m 0 := congrArg m (Subtype.ext (by simp))
     have e₁ : b 0 = m 1 := congrArg m (Subtype.ext (by simp))
@@ -121,34 +124,34 @@ theorem isOArc_of_loop {X : Type u} [TopologicalSpace X] [T2Space X] {m : I → 
     · have := congrArg Subtype.val h'
       simp only at this
       right
-      have hs := s.2.2
-      have ht := t.2.1
-      have ht' := t.2.2
-      have hs' := s.2.1
-      exact ⟨Subtype.ext (show s.1 = 1 by linarith), Subtype.ext (show t.1 = 1 by linarith)⟩
+      have hs := s.property.2
+      have ht := t.property.1
+      have ht' := t.property.2
+      have hs' := s.property.1
+      exact ⟨Subtype.ext (show s.val = 1 by linarith), Subtype.ext (show t.val = 1 by linarith)⟩
     · rcases hnotIoo h₁ with h₃ | h₃ <;> rcases hnotIoo h₂ with h₄ | h₄ <;> simp only at h₃ h₄
       · exfalso
-        have := t.2.2
+        have := t.property.2
         linarith
-      · exact Or.inl ⟨Subtype.ext (show s.1 = 0 by linarith), Subtype.ext (show t.1
+      · exact Or.inl ⟨Subtype.ext (show s.val = 0 by linarith), Subtype.ext (show t.val
         = 0 by linarith)⟩
       · exfalso
-        have := s.2.2
+        have := s.property.2
         linarith
       · exfalso
-        have := s.2.2
+        have := s.property.2
         linarith
   obtain ⟨f⟩ := oArc_of_two_arcs (a := a) (b := b) ⟨hac, hai⟩ ⟨hbc, hbi⟩ h0 h1 hmeet
   have hr : range a ∪ range b = range m := by
     apply subset_antisymm
     · rintro _ (⟨t, rfl⟩ | ⟨t, rfl⟩) <;> exact mem_range_self _
     · rintro _ ⟨t, rfl⟩
-      by_cases ht : t.1 ≤ 1 / 2
-      · refine Or.inl ⟨⟨2 * t.1, by have := t.2.1; positivity, by linarith⟩, ?_⟩
+      by_cases ht : t.val ≤ 1 / 2
+      · refine Or.inl ⟨⟨2 * t.val, by have := t.property.1; positivity, by linarith⟩, ?_⟩
         refine congrArg m (Subtype.ext ?_)
         simp
       · push Not at ht
-        refine Or.inr ⟨⟨2 * (1 - t.1), by have := t.2.2; linarith, by linarith⟩, ?_⟩
+        refine Or.inr ⟨⟨2 * (1 - t.val), by have := t.property.2; linarith, by linarith⟩, ?_⟩
         refine congrArg m (Subtype.ext ?_)
         simp
   exact ⟨f.trans (Homeomorph.setCongr hr)⟩
@@ -173,7 +176,7 @@ theorem continuous_collapse [T2Space S] {A : Set S} (hA : IsOpen A) :
   refine continuous_def.mpr fun V hV => ?_
   rw [OnePoint.isOpen_def] at hV
   obtain ⟨h₁, h₂⟩ := hV
-  have hop : IsOpen (Subtype.val '' ((↑) ⁻¹' V : Set A)) := hA.isOpenMap_subtype_val _ h₂
+  have hop : IsOpen (Subtype.val '' ((↑) ⁻¹' V : Set A)) := hA.isOpenMap_subtypeVal _ h₂
   by_cases hinf : ∞ ∈ V
   · have hcomp := h₁ hinf
     have : (collapse A ⁻¹' V)ᶜ = Subtype.val '' ((↑) ⁻¹' V : Set A)ᶜ := by
@@ -188,9 +191,9 @@ theorem continuous_collapse [T2Space S] {A : Set S} (hA : IsOpen A) :
         · exact absurd (by simpa [collapse_of_notMem hxA] using hinf) hx
       · rintro ⟨a, ha, rfl⟩ h
         apply ha
-        simpa [collapse_of_mem a.2] using h
+        simpa [collapse_of_mem a.property] using h
     rw [← isClosed_compl_iff, this]
-    exact (hcomp.image continuous_subtype_val).isClosed
+    exact (hcomp.image continuous_subtypeVal).isClosed
   · have : collapse A ⁻¹' V = Subtype.val '' ((↑) ⁻¹' V : Set A) := by
       ext x
       constructor
@@ -200,7 +203,7 @@ theorem continuous_collapse [T2Space S] {A : Set S} (hA : IsOpen A) :
           simpa [mem_preimage, collapse_of_mem hxA] using hx
         · exact absurd (by simpa [mem_preimage, collapse_of_notMem hxA] using hx) hinf
       · rintro ⟨a, ha, rfl⟩
-        simpa [mem_preimage, collapse_of_mem a.2] using ha
+        simpa [mem_preimage, collapse_of_mem a.property] using ha
     rw [this]
     exact hop
 
@@ -214,14 +217,14 @@ theorem isSphere_onePoint {A : Set S} (hA : IsOpenDisc A) : IsSphere (OnePoint A
 noncomputable def uncollapse {A : Set S} (z : S) (x : OnePoint A) : S := x.elim z Subtype.val
 
 omit [TopologicalSpace S] in
-theorem uncollapse_coe {A : Set S} (z : S) (a : A) : uncollapse z (a : OnePoint A) = a.1 := rfl
+theorem uncollapse_coe {A : Set S} (z : S) (a : A) : uncollapse z (a : OnePoint A) = a.val := rfl
 
 theorem continuousAt_uncollapse {A : Set S} (z : S) (a : A) :
     ContinuousAt (uncollapse z) (a : OnePoint A) := by
   have h : uncollapse z ∘ ((↑) : A → OnePoint A) = Subtype.val := rfl
   have : ContinuousAt (uncollapse z ∘ ((↑) : A → OnePoint A)) a := by
     rw [h]
-    exact continuous_subtype_val.continuousAt
+    exact continuous_subtypeVal.continuousAt
   exact (OnePoint.isOpenEmbedding_coe.continuousAt_iff).mp this
 
 /-- A closed disc mapped by a continuous injective map into a Hausdorff space is a closed disc. -/
@@ -232,12 +235,12 @@ theorem isClosedDisc_image {X Y : Type*} [TopologicalSpace X] [TopologicalSpace 
   have hc : CompactSpace K := by
     have : CompactSpace ClosedUnitDisc := isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
     exact φ.compactSpace
-  let j : K → G '' K := fun x => ⟨G x.1, x.1, x.2, rfl⟩
+  let j : K → G '' K := fun x => ⟨G x.val, x.val, x.property, rfl⟩
   have hjc : Continuous j := Continuous.subtype_mk hG.domRestrict _
   have hjb : Function.Bijective j := by
     constructor
     · intro x y hxy
-      exact Subtype.ext (hi x.2 y.2 (congrArg Subtype.val hxy))
+      exact Subtype.ext (hi x.property y.property (congrArg Subtype.val hxy))
     · rintro ⟨_, x, hx, rfl⟩
       exact ⟨⟨x, hx⟩, rfl⟩
   have : T2Space (G '' K) := inferInstance
@@ -342,15 +345,11 @@ theorem rightPart_sphere {τ : ℝ} (_hτ : -1 < τ) (_hτ' : τ < 1) {η : ℝ}
       (abs_le.mpr hθ)
 
 private theorem exists_disc_off_on_other_side {A N C : Set S} [T2Space S]
-    {O Δ₁ Δ₂ : Set (OnePoint A)}
-    (hd₁ : IsClosedDisc Δ₁) (hd₂ : IsClosedDisc Δ₂)
-    (hb₁ : discBd Δ₁ = O) (hb₂ : discBd Δ₂ = O)
-    (hu : Δ₁ ∪ Δ₂ = univ) (hi : Δ₁ ∩ Δ₂ = O)
-    (hinfO : (∞ : OnePoint A) ∈ O)
-    (hκ : Continuous (collapse A)) (hκA : InjOn (collapse A) A)
+    {O Δ₁ Δ₂ : Set (OnePoint A)} (hd₁ : IsClosedDisc Δ₁) (hd₂ : IsClosedDisc Δ₂)
+    (hb₁ : discBd Δ₁ = O) (hb₂ : discBd Δ₂ = O) (hu : Δ₁ ∪ Δ₂ = univ) (hi : Δ₁ ∩ Δ₂ = O)
+    (hinfO : (∞ : OnePoint A) ∈ O) (hκ : Continuous (collapse A)) (hκA : InjOn (collapse A) A)
     (hbdO : ∀ {x : S}, x ∈ discBd N → collapse A x ∈ O)
-    (hObd : ∀ {x : S}, x ∈ A → collapse A x ∈ O → x ∈ discBd N)
-    (hTne : (discInt N ∩ A).Nonempty)
+    (hObd : ∀ {x : S}, x ∈ A → collapse A x ∈ O → x ∈ discBd N) (hTne : (discInt N ∩ A).Nonempty)
     (hC : IsCompact C) (hCA : C ⊆ A) (hCT : Disjoint C (discInt N)) (hCne : C.Nonempty) :
     let T' := collapse A '' (discInt N ∩ A)
     Disjoint T' O → IsOpen T' → closure T' ⊆ T' ∪ O → T' ⊆ Δ₁ →
@@ -397,11 +396,9 @@ private theorem exists_disc_off_on_other_side {A N C : Set S} [T2Space S]
   have hg1 : g (-1) = ∞ := by
     rw [← hh]
     exact c.gh (hO₂ hinfO)
-  have hOg : O = g '' sphere 0 1 := by
-    rw [← c.bd, hb₂, c.g_h (hO₂)]
+  have hOg : O = g '' sphere 0 1 := by rw [← c.bd, hb₂, c.g_h (hO₂)]
   -- A chord that keeps `C` on its right.
-  have hCc : IsCompact (h '' (collapse A '' C)) :=
-    ((hC.image hκ).image_of_continuousOn
+  have hCc : IsCompact (h '' (collapse A '' C)) := ((hC.image hκ).image_of_continuousOn
       (c.hc.mono (image_subset_iff.mpr fun x hx => hCΔ x hx)))
   obtain ⟨z₀, hz₀, hmin⟩ := hCc.exists_isMinOn (hCne.image _ |>.image _)
     Complex.continuous_re.continuousOn
@@ -456,12 +453,12 @@ private theorem exists_disc_off_on_other_side {A N C : Set S} [T2Space S]
     intro z hz
     have hne := hgne z hz
     obtain ⟨a, ha⟩ := OnePoint.ne_infty_iff_exists.mp hne
-    have hG : G z = a.1 := by
-      change uncollapse x₀ (g z) = a.1
+    have hG : G z = a.val := by
+      change uncollapse x₀ (g z) = a.val
       rw [← ha]
       rfl
     rw [hG]
-    exact ⟨a.2, by rw [collapse_of_mem a.2, ← ha]⟩
+    exact ⟨a.property, by rw [collapse_of_mem a.property, ← ha]⟩
   have hGc : ContinuousOn G (rightPart τ) := by
     intro z hz
     obtain ⟨a, ha⟩ := OnePoint.ne_infty_iff_exists.mp (hgne z hz)
@@ -632,9 +629,9 @@ theorem exists_disc_off (hS : IsClosedSurface S) {A N C : Set S} (hA : IsOpenDis
       · rintro ⟨x, hx, rfl⟩
         exact ⟨⟨x, hx.2⟩, hx, (collapse_of_mem hx.2).symm⟩
       · rintro ⟨a, ha, rfl⟩
-        exact ⟨a.1, ha, collapse_of_mem a.2⟩
+        exact ⟨a.val, ha, collapse_of_mem a.property⟩
     rw [this]
-    exact OnePoint.isOpenEmbedding_coe.isOpenMap _ (hop.preimage continuous_subtype_val)
+    exact OnePoint.isOpenEmbedding_coe.isOpenMap _ (hop.preimage continuous_subtypeVal)
   have hNc : IsCompact N := hN.isCompact
   have hκN : collapse A '' N ⊆ T' ∪ O := by
     rintro _ ⟨x, hx, rfl⟩

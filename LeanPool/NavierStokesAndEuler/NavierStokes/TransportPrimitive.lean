@@ -348,9 +348,8 @@ theorem parameterDerivative_contDiff {g : H × ℝ → G} (hg : ContDiff ℝ ∞
 theorem parameter_hasFDerivAt {g : H × ℝ → G} (hg : ContDiff ℝ ∞ g)
     (x : H) (u : ℝ) :
     HasFDerivAt (fun y => g (y, u)) (parameterDerivative g (x, u)) x := by
-  simpa only [Function.comp_def, parameterDerivative] using
-    ((hg.differentiable (by simp)) (x, u)).hasFDerivAt.comp x
-      ((hasFDerivAt_id x).prodMk (hasFDerivAt_const u x))
+  exact ((hg.differentiable (by simp)) (x, u)).hasFDerivAt.comp
+    (f := fun y : H => (y, u)) x (hasFDerivAt_prodMk_left (𝕜 := ℝ) x u)
 
 theorem parameterIntegral_hasFDerivAt {g : H × ℝ → G} (hg : ContDiff ℝ ∞ g)
     (a b : ℝ) (x : H) :

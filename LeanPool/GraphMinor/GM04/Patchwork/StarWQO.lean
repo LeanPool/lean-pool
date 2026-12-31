@@ -55,8 +55,8 @@ private structure HigmanIdx {κ : Type*} {Ω' : Type*} (X : ℕ → Finset κ) (
 open Classical in
 private instance {κ : Type*} {Ω' : Type*} [Preorder Ω'] (X : ℕ → Finset κ) (ℓ : ℕ → κ → Ω') :
     Preorder (ULift.{u₂} (HigmanIdx X ℓ)) where
-  le a b := ℓ a.down.i ((X a.down.i).equivFin.symm a.down.j).1 ≤
-    ℓ b.down.i ((X b.down.i).equivFin.symm b.down.j).1
+  le a b := ℓ a.down.i ((X a.down.i).equivFin.symm a.down.j).val ≤
+    ℓ b.down.i ((X b.down.i).equivFin.symm b.down.j).val
   le_refl _ := le_rfl
   le_trans _ _ _ hab hbc := le_trans hab hbc
 
@@ -66,7 +66,7 @@ private theorem higmanIdx_wqo {κ : Type*} {Ω' : Type*} [Preorder Ω']
     WellQuasiOrderedLE (ULift.{u₂} (HigmanIdx X ℓ)) := by
   refine ⟨fun f ↦ ?_⟩
   obtain ⟨m, n, hlt, hle⟩ :=
-    hΩ'.wqo fun k ↦ ℓ (f k).down.i ((X (f k).down.i).equivFin.symm (f k).down.j).1
+    hΩ'.wqo fun k ↦ ℓ (f k).down.i ((X (f k).down.i).equivFin.symm (f k).down.j).val
   exact ⟨m, n, hlt, hle⟩
 
 open Classical in
@@ -99,7 +99,7 @@ theorem higman83_universal (hH : Higman83Statement.{u₁, u₂})
     exact ⟨j', hEq.symm⟩
   let g (x : κ) : κ :=
     if hx : x ∈ (X i : Set κ) then
-      ((X i').equivFin.symm (hg₀_mem ⟨x, hx⟩).choose).1
+      ((X i').equivFin.symm (hg₀_mem ⟨x, hx⟩).choose).val
     else x
   refine ⟨g, ?_, ?_, ?_⟩
   · intro x₁ hx₁ x₂ hx₂ hEq
@@ -119,7 +119,7 @@ theorem higman83_universal (hH : Higman83Statement.{u₁, u₂})
   · intro x hx
     dsimp only [g]
     rw [dite_eq_left_of_eq_true (eq_true hx)]
-    exact ((X i').equivFin.symm (hg₀_mem ⟨x, hx⟩).choose).2
+    exact ((X i').equivFin.symm (hg₀_mem ⟨x, hx⟩).choose).property
   · intro x hx
     have hx' : x ∈ (X i : Set κ) := hx
     dsimp only [g]
@@ -127,9 +127,9 @@ theorem higman83_universal (hH : Higman83Statement.{u₁, u₂})
     have hle := hg₀_le (toIdx i ⟨x, hx⟩) (hmem_X₀ ⟨x, hx⟩)
     have hspec := (hg₀_mem ⟨x, hx⟩).choose_spec
     change ℓ (toIdx i ⟨x, hx⟩).down.i
-        ((X (toIdx i ⟨x, hx⟩).down.i).equivFin.symm (toIdx i ⟨x, hx⟩).down.j).1 ≤
+        ((X (toIdx i ⟨x, hx⟩).down.i).equivFin.symm (toIdx i ⟨x, hx⟩).down.j).val ≤
       ℓ (g₀ (toIdx i ⟨x, hx⟩)).down.i
-        ((X (g₀ (toIdx i ⟨x, hx⟩)).down.i).equivFin.symm (g₀ (toIdx i ⟨x, hx⟩)).down.j).1 at hle
+        ((X (g₀ (toIdx i ⟨x, hx⟩)).down.i).equivFin.symm (g₀ (toIdx i ⟨x, hx⟩)).down.j).val at hle
     rw [hspec] at hle
     simpa [toIdx] using hle
 
@@ -228,27 +228,27 @@ instance (m : ℕ) : Finite ((⊤ : SimpleGraph (Fin m)).Subgraph) :=
 
 open Classical in
 instance (m : ℕ) : Finite (MarchIn m) := by
-  refine Finite.of_injective (fun (ρ : MarchIn m) (i : Fin m) ↦ ρ.1[i.1]?) ?_
+  refine Finite.of_injective (fun (ρ : MarchIn m) (i : Fin m) ↦ ρ.val[i.val]?) ?_
   intro ρ₁ ρ₂ h
   apply Subtype.ext
   apply List.ext_getElem?
   intro i
   by_cases hi : i < m
   · exact congrFun h ⟨i, hi⟩
-  · have hlen : ∀ ρ : MarchIn m, ρ.1.length ≤ m := by
+  · have hlen : ∀ ρ : MarchIn m, ρ.val.length ≤ m := by
       intro ρ
-      rw [← List.toFinset_card_of_nodup ρ.2]
+      rw [← List.toFinset_card_of_nodup ρ.property]
       exact (Finset.card_le_univ _).trans_eq (Fintype.card_fin m)
-    have h₁ : ρ₁.1[i]? = none := List.getElem?_eq_none ((hlen ρ₁).trans (Nat.le_of_not_lt hi))
-    have h₂ : ρ₂.1[i]? = none := List.getElem?_eq_none ((hlen ρ₂).trans (Nat.le_of_not_lt hi))
+    have h₁ : ρ₁.val[i]? = none := List.getElem?_eq_none ((hlen ρ₁).trans (Nat.le_of_not_lt hi))
+    have h₂ : ρ₂.val[i]? = none := List.getElem?_eq_none ((hlen ρ₂).trans (Nat.le_of_not_lt hi))
     rw [h₁, h₂]
 
 open Classical in
 /-- The inclusion `Fin m → α` from an equivalence `c : Fin m ≃ V`. -/
-def toVal {V : Set α} {m : ℕ} (c : Fin m ≃ V) (x : Fin m) : α := (c x).1
+def toVal {V : Set α} {m : ℕ} (c : Fin m ≃ V) (x : Fin m) : α := (c x).val
 
 open Classical in
-theorem toVal_mem {V : Set α} {m : ℕ} (c : Fin m ≃ V) (x : Fin m) : toVal c x ∈ V := (c x).2
+theorem toVal_mem {V : Set α} {m : ℕ} (c : Fin m ≃ V) (x : Fin m) : toVal c x ∈ V := (c x).property
 
 open Classical in
 theorem toVal_injective {V : Set α} {m : ℕ} (c : Fin m ≃ V) : Function.Injective (toVal c) :=
@@ -258,14 +258,14 @@ open Classical in
 /-- The bijection `V → V'` induced by two coordinate equivalences `c : Fin m ≃ V` and
 `c' : Fin m ≃ V'`, extended by the identity outside `V`. -/
 noncomputable def coordMap {V V' : Set α} {m : ℕ} (c : Fin m ≃ V) (c' : Fin m ≃ V') (v : α) : α :=
-  if hv : v ∈ V then (c' (c.symm ⟨v, hv⟩)).1 else v
+  if hv : v ∈ V then (c' (c.symm ⟨v, hv⟩)).val else v
 
 open Classical in
 @[simp]
 theorem coordMap_toVal {V V' : Set α} {m : ℕ} (c : Fin m ≃ V) (c' : Fin m ≃ V') (x : Fin m) :
     coordMap c c' (toVal c x) = toVal c' x := by
-  have hx : (c x).1 ∈ V := (c x).2
-  change (if hv : (c x).1 ∈ V then (c' (c.symm ⟨(c x).1, hv⟩)).1 else (c x).1) = (c' x).1
+  have hx : (c x).val ∈ V := (c x).property
+  change (if hv : (c x).val ∈ V then (c' (c.symm ⟨(c x).val, hv⟩)).val else (c x).val) = (c' x).val
   rw [dite_eq_left_of_eq_true (eq_true hx)]
   simp
 
@@ -275,7 +275,7 @@ theorem coordMap_bijOn {V V' : Set α} {m : ℕ} (c : Fin m ≃ V) (c' : Fin m �
   refine ⟨fun v hv ↦ ?_, fun v₁ hv₁ v₂ hv₂ hEq ↦ ?_, fun v' hv' ↦ ?_⟩
   · dsimp only [coordMap]
     rw [dite_eq_left_of_eq_true (eq_true hv)]
-    exact (c' (c.symm ⟨v, hv⟩)).2
+    exact (c' (c.symm ⟨v, hv⟩)).property
   · dsimp only [coordMap] at hEq
     rw [dite_eq_left_of_eq_true (eq_true hv₁), dite_eq_left_of_eq_true (eq_true hv₂)] at hEq
     have hEq' : c.symm ⟨v₁, hv₁⟩ = c.symm ⟨v₂, hv₂⟩ := c'.injective (Subtype.ext hEq)
@@ -424,7 +424,7 @@ theorem lemma_8_4_claim_3 {m : ℕ} {P : ℕ → Patchwork Ω α β} {S : ℕ �
     (hm : ∀ i ∈ I₂, (σ i (S i).root).vertexSet.ncard = m) :
     ∃ (I₂' : Set ℕ) (π₀ : MarchIn m),
       I₂' ⊆ I₂ ∧ I₂'.Infinite ∧
-      ∀ i ∈ I₂', rootPullList S σ m i (P i).G.roots = π₀.1 := by
+      ∀ i ∈ I₂', rootPullList S σ m i (P i).G.roots = π₀.val := by
   have hroots_sub : ∀ i, ∀ v ∈ (P i).G.roots, v ∈ (σ i (S i).root).vertexSet := by
     intro i v hv
     rw [← (htd i).roots_root] at hv
@@ -591,9 +591,9 @@ theorem lemma_8_4_claim_4 (hH : Higman83Statement.{u₁, u₂}) (hΩ : WellQuasi
     ∃ I₃ ⊆ I₂', I₃.Infinite ∧
       ∀ (ρ : MarchIn m), ∀ i ∈ I₃, ∀ i' ∈ I₃, i < i' →
         ∃ α : β → β,
-          Set.InjOn α (domRootEdges S σ P m ρ.1 i) ∧
-          Set.MapsTo α (domRootEdges S σ P m ρ.1 i) (domRootEdges S σ P m ρ.1 i') ∧
-          ∀ e ∈ domRootEdges S σ P m ρ.1 i,
+          Set.InjOn α (domRootEdges S σ P m ρ.val i) ∧
+          Set.MapsTo α (domRootEdges S σ P m ρ.val i) (domRootEdges S σ P m ρ.val i') ∧
+          ∀ e ∈ domRootEdges S σ P m ρ.val i,
             (P i).φ e ≤ (P i').φ (α e) ∧
             ΔPull S σ P m i e = ΔPull S σ P m i' (α e) := by
   let Tag := MarchIn m × Set ((⊤ : SimpleGraph (Fin m)).Subgraph)
@@ -609,7 +609,7 @@ theorem lemma_8_4_claim_4 (hH : Higman83Statement.{u₁, u₂}) (hΩ : WellQuasi
     higman83_partitioned_finset hH hΩ hI₂' E_dom tag (fun i e ↦ (P i).φ e) A_Tag
   refine ⟨I₃, hI₃_sub, hI₃_inf, fun ρ i hi₃ i' hi₃' hlt ↦ ?_⟩
   have hset_eq : ∀ (j : ℕ) (D : Set ((⊤ : SimpleGraph (Fin m)).Subgraph)),
-      {e ∈ domRootEdges S σ P m ρ.1 j | ΔPull S σ P m j e = D} =
+      {e ∈ domRootEdges S σ P m ρ.val j | ΔPull S σ P m j e = D} =
         {e ∈ (E_dom j : Set β) | tag j e = (ρ, D)} := by
     intro j D
     ext e
@@ -617,7 +617,7 @@ theorem lemma_8_4_claim_4 (hH : Higman83Statement.{u₁, u₂}) (hΩ : WellQuasi
       Set.Finite.mem_toFinset]
     constructor
     · rintro ⟨⟨heE, hd, hμ⟩, hD⟩
-      have hnd : (μPull S σ P m j e).Nodup := hμ ▸ ρ.2
+      have hnd : (μPull S σ P m j e).Nodup := hμ ▸ ρ.property
       refine ⟨⟨heE, hd, hnd⟩, ?_⟩
       rw [dite_eq_left_of_eq_true (eq_true hnd)]
       exact Prod.ext (Subtype.ext hμ) hD
@@ -626,10 +626,10 @@ theorem lemma_8_4_claim_4 (hH : Higman83Statement.{u₁, u₂}) (hΩ : WellQuasi
       exact ⟨⟨heE, hd, congrArg Subtype.val (congrArg Prod.fst htag)⟩, congrArg Prod.snd htag⟩
   have hfib : ∀ D : Set ((⊤ : SimpleGraph (Fin m)).Subgraph),
       ∃ g : β → β,
-        Set.InjOn g {e ∈ domRootEdges S σ P m ρ.1 i | ΔPull S σ P m i e = D} ∧
-        Set.MapsTo g {e ∈ domRootEdges S σ P m ρ.1 i | ΔPull S σ P m i e = D}
-          {e ∈ domRootEdges S σ P m ρ.1 i' | ΔPull S σ P m i' e = D} ∧
-        ∀ e ∈ {e ∈ domRootEdges S σ P m ρ.1 i | ΔPull S σ P m i e = D},
+        Set.InjOn g {e ∈ domRootEdges S σ P m ρ.val i | ΔPull S σ P m i e = D} ∧
+        Set.MapsTo g {e ∈ domRootEdges S σ P m ρ.val i | ΔPull S σ P m i e = D}
+          {e ∈ domRootEdges S σ P m ρ.val i' | ΔPull S σ P m i' e = D} ∧
+        ∀ e ∈ {e ∈ domRootEdges S σ P m ρ.val i | ΔPull S σ P m i e = D},
           (P i).φ e ≤ (P i').φ (g e) := by
     intro D
     rw [hset_eq i D, hset_eq i' D]
@@ -694,9 +694,9 @@ theorem lemma_8_4_claim_6 {m : ℕ} {P : ℕ → Patchwork Ω α β} {S : ℕ �
     (hI₃_sub : I₃ ⊆ I₂) (hI₄_sub : I₄ ⊆ I₃)
     (h4 : ∀ (ρ : MarchIn m), ∀ i ∈ I₃, ∀ i' ∈ I₃, i < i' →
       ∃ α : β → β,
-        Set.InjOn α (domRootEdges S σ P m ρ.1 i) ∧
-        Set.MapsTo α (domRootEdges S σ P m ρ.1 i) (domRootEdges S σ P m ρ.1 i') ∧
-        ∀ e ∈ domRootEdges S σ P m ρ.1 i,
+        Set.InjOn α (domRootEdges S σ P m ρ.val i) ∧
+        Set.MapsTo α (domRootEdges S σ P m ρ.val i) (domRootEdges S σ P m ρ.val i') ∧
+        ∀ e ∈ domRootEdges S σ P m ρ.val i,
           (P i).φ e ≤ (P i').φ (α e) ∧
           ΔPull S σ P m i e = ΔPull S σ P m i' (α e))
     (h5 : ∀ (Y : Set (Fin m)), ∀ i ∈ I₄, ∀ i' ∈ I₄, i < i' →
@@ -918,9 +918,9 @@ theorem lemma_8_4_claim_7 (hH : Higman83Statement.{u₁, u₂})
     ∃ I₆ ⊆ I₄, I₆.Infinite ∧
       ∀ (ρ : MarchIn m), ∀ i ∈ I₆, ∀ i' ∈ I₆, i < i' →
         ∃ βf : ι → ι,
-          Set.InjOn βf (tipsWithMarch S σ m ρ.1 i) ∧
-          Set.MapsTo βf (tipsWithMarch S σ m ρ.1 i) (tipsWithMarch S σ m ρ.1 i') ∧
-          ∀ s ∈ tipsWithMarch S σ m ρ.1 i,
+          Set.InjOn βf (tipsWithMarch S σ m ρ.val i) ∧
+          Set.MapsTo βf (tipsWithMarch S σ m ρ.val i) (tipsWithMarch S σ m ρ.val i') ∧
+          ∀ s ∈ tipsWithMarch S σ m ρ.val i,
             Simulated ((P i).restrict (σ i s)) ((P i').restrict (σ i' (βf s))) := by
   let A_March : Finset (MarchIn m) := (Set.finite_univ : (Set.univ : Set
     (MarchIn m)).Finite).toFinset
@@ -936,13 +936,13 @@ theorem lemma_8_4_claim_7 (hH : Higman83Statement.{u₁, u₂})
     higman83_partitioned_finset hH hTipWQO hI₄ E_tips tag ℓ A_March
   refine ⟨I₆, hI₆_sub, hI₆_inf, fun ρ i hi₆ i' hi₆' hlt ↦ ?_⟩
   have hset_eq : ∀ j : ℕ,
-      tipsWithMarch S σ m ρ.1 j = {s ∈ (E_tips j : Set ι) | tag j s = ρ} := by
+      tipsWithMarch S σ m ρ.val j = {s ∈ (E_tips j : Set ι) | tag j s = ρ} := by
     intro j
     ext s
     simp only [tipsWithMarch, E_tips, tag, Finset.mem_coe, Finset.mem_filter]
     constructor
     · rintro ⟨hs, hEq⟩
-      have hnd : (tipRootsPull S σ m j s).Nodup := hEq ▸ ρ.2
+      have hnd : (tipRootsPull S σ m j s).Nodup := hEq ▸ ρ.property
       refine ⟨⟨hs, hnd⟩, ?_⟩
       rw [dite_eq_left_of_eq_true (eq_true hnd)]
       exact Subtype.ext hEq
@@ -967,9 +967,9 @@ theorem lemma_8_4_claim_8 {m : ℕ} {P : ℕ → Patchwork Ω α β} {S : ℕ �
     (hI₆_sub : I₆ ⊆ I₂)
     (h7 : ∀ (ρ : MarchIn m), ∀ i ∈ I₆, ∀ i' ∈ I₆, i < i' →
       ∃ βf : ι → ι,
-        Set.InjOn βf (tipsWithMarch S σ m ρ.1 i) ∧
-        Set.MapsTo βf (tipsWithMarch S σ m ρ.1 i) (tipsWithMarch S σ m ρ.1 i') ∧
-        ∀ s ∈ tipsWithMarch S σ m ρ.1 i,
+        Set.InjOn βf (tipsWithMarch S σ m ρ.val i) ∧
+        Set.MapsTo βf (tipsWithMarch S σ m ρ.val i) (tipsWithMarch S σ m ρ.val i') ∧
+        ∀ s ∈ tipsWithMarch S σ m ρ.val i,
           Simulated ((P i).restrict (σ i s)) ((P i').restrict (σ i' (βf s))))
     {i i' : ℕ} (hi₆ : i ∈ I₆) (hi₆' : i' ∈ I₆) (hlt : i < i') :
     let hmi := hm i (hI₆_sub hi₆)
@@ -988,7 +988,7 @@ theorem lemma_8_4_claim_8 {m : ℕ} {P : ℕ → Patchwork Ω α β} {S : ℕ �
       ⟨tipRootsPull S σ m j s, tipRootsPull_nodup hstar htd (hm j hj) hs⟩
     else ⟨[], List.nodup_nil⟩
   have hset_eq : ∀ (j : ℕ) (hj : j ∈ I₂) (ρ : MarchIn m),
-      {s ∈ ((S j).edges : Set ι) | tag j hj s = ρ} = tipsWithMarch S σ m ρ.1 j := by
+      {s ∈ ((S j).edges : Set ι) | tag j hj s = ρ} = tipsWithMarch S σ m ρ.val j := by
     intro j hj ρ
     ext s
     simp only [tipsWithMarch, Finset.mem_coe]

@@ -46,11 +46,11 @@ variable (β : σ → ι) (D : ι → ℕ)
 noncomputable def vN : ℕ := (S_finite β D).toFinset.card
 
 /-- The `k`-th monomial of block degree `≤ D`. -/
-noncomputable def vmon (k : Fin (vN β D)) : σ →₀ ℕ := ((S_finite β D).toFinset.equivFin.symm k).1
+noncomputable def vmon (k : Fin (vN β D)) : σ →₀ ℕ := ((S_finite β D).toFinset.equivFin.symm k).val
 
 omit [DecidableEq σ] in
 theorem vmon_mem (k : Fin (vN β D)) : vmon β D k ∈ S β D :=
-  (Set.Finite.mem_toFinset _).mp ((S_finite β D).toFinset.equivFin.symm k).2
+  (Set.Finite.mem_toFinset _).mp ((S_finite β D).toFinset.equivFin.symm k).property
 
 omit [DecidableEq σ] in
 theorem exists_vmon {m : σ →₀ ℕ} (hm : m ∈ S β D) : ∃ k, vmon β D k = m :=

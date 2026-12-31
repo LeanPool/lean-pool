@@ -109,78 +109,53 @@ theorem rpow_half_le_of_upper_cap {Lam sigma K : ℝ} (hLam : 0 ≤ Lam)
 theorem dirichletEnergyWithRHSRHS_coveringCube_le_anchorLegs_atWindow [NeZero d]
     {n m : ℤ} {x z c : Vec d} {s C₂ K sigma : ℝ} {g : Vec d → Vec d}
     {a : CoeffFamily d} (hcdef : c = wellPlacedCentre x m (n + 2))
-    (hcov : (fun y => wellPlacedCentre x m (n + 2) + y) ''
-        openCubeSet (originCube d (n + 2)) ⊆
-      (((fun y => z + y) '' openCubeSet (originCube d (n + 3))) ∩
-        openCubeSet (originCube d m)))
+    (hcov : (fun y => wellPlacedCentre x m (n + 2) + y) '' openCubeSet (originCube d (n + 2)) ⊆
+      (((fun y => z + y) '' openCubeSet (originCube d (n + 3))) ∩ openCubeSet (originCube d m)))
     (hs : 0 < s) (hs1 : s ≤ 1) (hC₂ : 0 ≤ C₂) (hsigma : 0 < sigma) (hK : 0 ≤ K)
     (hdat : H1Function (openCubeSet (originCube d m)))
-    (v : DirichletForcedCubeSolution (originCube d (n + 2)) a
-      (fun y => -g (y + c)))
-    (hvgrad : ∀ y, v.boundaryData.grad y =
-      hdat.grad (y + c))
-    (hlam : sigma *
-      (Ch02.lambdaSq (originCube d (n + 2)) (s / 4)
+    (v : DirichletForcedCubeSolution (originCube d (n + 2)) a (fun y => -g (y + c)))
+    (hvgrad : ∀ y, v.boundaryData.grad y = hdat.grad (y + c))
+    (hlam : sigma * (Ch02.lambdaSq (originCube d (n + 2)) (s / 4)
         (Ch02.MultiscaleExponent.finite 2) a)⁻¹ ≤ K)
-    (hLam : sigma⁻¹ *
-      Ch02.LambdaSq (originCube d (n + 2)) (s / 2)
+    (hLam : sigma⁻¹ * Ch02.LambdaSq (originCube d (n + 2)) (s / 2)
         (Ch02.MultiscaleExponent.finite 2) a ≤ K)
-    (hgreg : ForceBesovRegularity (originCube d (n + 2)) s
-      (fun y => -g (y + c)))
-    (hhreg : ForceBesovRegularity (originCube d (n + 2)) s
-      (fun y => hdat.grad (y + c)))
-    (hgL2cov : MemLp g 2
-      (Support.normalizedVolumeMeasureOn
-        ((fun y => c + y) ''
+    (hgreg : ForceBesovRegularity (originCube d (n + 2)) s (fun y => -g (y + c)))
+    (hhreg : ForceBesovRegularity (originCube d (n + 2)) s (fun y => hdat.grad (y + c)))
+    (hgL2cov : MemLp g 2 (Support.normalizedVolumeMeasureOn ((fun y => c + y) ''
           openCubeSet (originCube d (n + 2)))))
-    (hgWcov : MemLp (Gagliardo.gagliardoKernel s 2 g) 2
-      (Support.normalizedGagliardoMeasureOn
-        ((fun y => c + y) ''
-          openCubeSet (originCube d (n + 2)))))
-    (hgW : MemLp (Gagliardo.gagliardoKernel s 2 g) 2
-      (Support.normalizedGagliardoMeasureOn
+    (hgWcov : MemLp (Gagliardo.gagliardoKernel s 2 g) 2 (Support.normalizedGagliardoMeasureOn
+        ((fun y => c + y) '' openCubeSet (originCube d (n + 2)))))
+    (hgW : MemLp (Gagliardo.gagliardoKernel s 2 g) 2 (Support.normalizedGagliardoMeasureOn
         ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
           openCubeSet (originCube d m)))))
-    (hhL2cov : MemLp hdat.grad 2
-      (Support.normalizedVolumeMeasureOn
-        ((fun y => c + y) ''
+    (hhL2cov : MemLp hdat.grad 2 (Support.normalizedVolumeMeasureOn ((fun y => c + y) ''
           openCubeSet (originCube d (n + 2)))))
     (hhWcov : MemLp (Gagliardo.gagliardoKernel s 2 hdat.grad) 2
-      (Support.normalizedGagliardoMeasureOn
-        ((fun y => c + y) ''
+      (Support.normalizedGagliardoMeasureOn ((fun y => c + y) ''
           openCubeSet (originCube d (n + 2)))))
-    (hhW : MemLp (Gagliardo.gagliardoKernel s 2 hdat.grad) 2
-      (Support.normalizedGagliardoMeasureOn
+    (hhW : MemLp (Gagliardo.gagliardoKernel s 2 hdat.grad) 2 (Support.normalizedGagliardoMeasureOn
         ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
           openCubeSet (originCube d m)))))
-    (hhL2W : MemLp hdat.grad 2
-      (Support.normalizedVolumeMeasureOn
+    (hhL2W : MemLp hdat.grad 2 (Support.normalizedVolumeMeasureOn
         ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
           openCubeSet (originCube d m))))) :
-    dirichletEnergyWithRHSRHS C₂ (originCube d (n + 2)) a (s / 2)
-        (fun y => -g (y + c)) v ≤
-      C₂ * Real.rpow (s / 2) (-(3 / 2 : ℝ)) *
-          (Real.sqrt K * Real.sqrt sigma⁻¹) *
+    dirichletEnergyWithRHSRHS C₂ (originCube d (n + 2)) a (s / 2) (fun y => -g (y + c)) v ≤
+      C₂ * Real.rpow (s / 2) (-(3 / 2 : ℝ)) * (Real.sqrt K * Real.sqrt sigma⁻¹) *
           (besovGagliardoConstant d * Real.rpow (3 : ℝ) (s * ((n + 2 : ℤ) : ℝ)) *
-            (gagliardoWindowConst d *
-              (Support.normalizedGagliardoESeminormOn
+            (gagliardoWindowConst d * (Support.normalizedGagliardoESeminormOn
                 ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
                   openCubeSet (originCube d m))) s g).toReal)) +
-        C₂ * Real.rpow (s / 2) (-(1 / 2 : ℝ)) *
-          (Real.sqrt K * Real.sqrt sigma) *
-          (Real.sqrt (d : ℝ) * (3 : ℝ) ^ d *
-              (eLpNorm hdat.grad 2
+        C₂ * Real.rpow (s / 2) (-(1 / 2 : ℝ)) * (Real.sqrt K * Real.sqrt sigma) *
+          (Real.sqrt (d : ℝ) * (3 : ℝ) ^ d * (eLpNorm hdat.grad 2
                 (Support.normalizedVolumeMeasureOn
                   ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
                     openCubeSet (originCube d m))))).toReal +
             besovGagliardoConstant d * Real.rpow (3 : ℝ) (s * ((n + 2 : ℤ) : ℝ)) *
-              (gagliardoWindowConst d *
-                (Support.normalizedGagliardoESeminormOn
+              (gagliardoWindowConst d * (Support.normalizedGagliardoESeminormOn
                   ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
                     openCubeSet (originCube d m))) s hdat.grad).toReal)) := by
   classical
-  set W : Set (Vec d) :=
-    (((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
+  set W : Set (Vec d) := (((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
       openCubeSet (originCube d m)) with hW
   have hshalf : (0 : ℝ) < s / 2 := by linarith only [hs]
   -- the two ellipticity factors
@@ -209,8 +184,7 @@ theorem dirichletEnergyWithRHSRHS_coveringCube_le_anchorLegs_atWindow [NeZero d]
   have hgLeg : scaleNormalizedPositiveBesovVectorSeminormTwo (originCube d (n + 2)) (s / 2)
       (fun y => -g (y + c)) ≤
       besovGagliardoConstant d * Real.rpow (3 : ℝ) (s * ((n + 2 : ℤ) : ℝ)) *
-        (gagliardoWindowConst d *
-          (Support.normalizedGagliardoESeminormOn W s g).toReal) :=
+        (gagliardoWindowConst d * (Support.normalizedGagliardoESeminormOn W s g).toReal) :=
     hgIndex.trans hgTrans
   -- the boundary-gradient leg
   have hbg : dirichletBoundaryGradientField v = fun y => hdat.grad (y + c) := by
@@ -260,10 +234,8 @@ theorem dirichletEnergyWithRHSRHS_coveringCube_le_anchorLegs_atWindow [NeZero d]
       (Ch02.MultiscaleExponent.finite 2) := by
     rw [poincareUpperEllipticityFactor]
     exact Real.rpow_nonneg (Ch02.LambdaSq_nonneg (originCube d (n + 2)) a hshalf (by norm_num)) _
-  have hp32 : (0 : ℝ) ≤ Real.rpow (s / 2) (-(3 / 2 : ℝ)) :=
-    Real.rpow_nonneg hshalf.le _
-  have hp12 : (0 : ℝ) ≤ Real.rpow (s / 2) (-(1 / 2 : ℝ)) :=
-    Real.rpow_nonneg hshalf.le _
+  have hp32 : (0 : ℝ) ≤ Real.rpow (s / 2) (-(3 / 2 : ℝ)) := Real.rpow_nonneg hshalf.le _
+  have hp12 : (0 : ℝ) ≤ Real.rpow (s / 2) (-(1 / 2 : ℝ)) := Real.rpow_nonneg hshalf.le _
   rw [dirichletEnergyWithRHSRHS]
   refine add_le_add ?_ ?_
   · have hstep : poincareLowerEllipticityFactor (originCube d (n + 2)) a (s / 2 / 2)
@@ -272,10 +244,8 @@ theorem dirichletEnergyWithRHSRHS_coveringCube_le_anchorLegs_atWindow [NeZero d]
           (fun y => -g (y + c)) ≤
         (Real.sqrt K * Real.sqrt sigma⁻¹) *
           (besovGagliardoConstant d * Real.rpow (3 : ℝ) (s * ((n + 2 : ℤ) : ℝ)) *
-            (gagliardoWindowConst d *
-              (Support.normalizedGagliardoESeminormOn W s g).toReal)) :=
-      mul_le_mul hlamFactor hgLeg hgLeg0
-        (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
+            (gagliardoWindowConst d * (Support.normalizedGagliardoESeminormOn W s g).toReal)) :=
+      mul_le_mul hlamFactor hgLeg hgLeg0 (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
     calc C₂ * Real.rpow (s / 2) (-(3 / 2 : ℝ)) *
           poincareLowerEllipticityFactor (originCube d (n + 2)) a (s / 2 / 2)
             (Ch02.MultiscaleExponent.finite 2) *
@@ -286,15 +256,12 @@ theorem dirichletEnergyWithRHSRHS_coveringCube_le_anchorLegs_atWindow [NeZero d]
                 (Ch02.MultiscaleExponent.finite 2) *
               scaleNormalizedPositiveBesovVectorSeminormTwo (originCube d (n + 2)) (s / 2)
                 (fun y => -g (y + c))) := by ring
-      _ ≤ (C₂ * Real.rpow (s / 2) (-(3 / 2 : ℝ))) *
-            ((Real.sqrt K * Real.sqrt sigma⁻¹) *
-              (besovGagliardoConstant d *
-                Real.rpow (3 : ℝ) (s * ((n + 2 : ℤ) : ℝ)) *
+      _ ≤ (C₂ * Real.rpow (s / 2) (-(3 / 2 : ℝ))) * ((Real.sqrt K * Real.sqrt sigma⁻¹) *
+              (besovGagliardoConstant d * Real.rpow (3 : ℝ) (s * ((n + 2 : ℤ) : ℝ)) *
                 (gagliardoWindowConst d *
                   (Support.normalizedGagliardoESeminormOn W s g).toReal))) :=
           mul_le_mul_of_nonneg_left hstep (mul_nonneg hC₂ hp32)
-      _ = C₂ * Real.rpow (s / 2) (-(3 / 2 : ℝ)) *
-            (Real.sqrt K * Real.sqrt sigma⁻¹) *
+      _ = C₂ * Real.rpow (s / 2) (-(3 / 2 : ℝ)) * (Real.sqrt K * Real.sqrt sigma⁻¹) *
             (besovGagliardoConstant d * Real.rpow (3 : ℝ) (s * ((n + 2 : ℤ) : ℝ)) *
               (gagliardoWindowConst d *
                 (Support.normalizedGagliardoESeminormOn W s g).toReal)) := by ring
@@ -302,8 +269,7 @@ theorem dirichletEnergyWithRHSRHS_coveringCube_le_anchorLegs_atWindow [NeZero d]
           (Ch02.MultiscaleExponent.finite 2) *
         scaleNormalizedPositiveBesovVectorNormTwo (originCube d (n + 2)) (s / 2)
           (dirichletBoundaryGradientField v) ≤
-        (Real.sqrt K * Real.sqrt sigma) *
-          (Real.sqrt (d : ℝ) * (3 : ℝ) ^ d *
+        (Real.sqrt K * Real.sqrt sigma) * (Real.sqrt (d : ℝ) * (3 : ℝ) ^ d *
               (eLpNorm hdat.grad 2 (Support.normalizedVolumeMeasureOn W)).toReal +
             besovGagliardoConstant d * Real.rpow (3 : ℝ) (s * ((n + 2 : ℤ) : ℝ)) *
               (gagliardoWindowConst d *

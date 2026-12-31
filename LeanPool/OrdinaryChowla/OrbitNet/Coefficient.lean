@@ -236,7 +236,7 @@ theorem univariate_sum (p : VectorPolynomial Unit ℚ V)
   apply coefficients.injective
   rw [map_sum]
   ext α
-  simp only [coefficients_monomial, Finsupp.finsetSum_apply]
+  simp only [coefficients_monomial, sum_apply]
   have hne (j : Fin (s + 1)) (hj : j.val ≠ α ()) : Finsupp.single () j.val ≠ α := by
     intro h
     exact hj (by simpa using DFunLike.congr_fun h ())
@@ -267,9 +267,9 @@ theorem eval_coordinates (e : Module.Basis ι ℝ V) (p : VectorPolynomial Unit 
     (hp : DegreeLE (fun _ => 1) s p) (t : ℕ) (i : ι) :
     e.repr (eval (fun _ => ((t : ℤ) : ℚ)) p) i = trajectory (coeffArray s e p) t i := by
   conv_lhs => rw [univariate_sum p hp]
-  simp only [map_sum, Finsupp.finsetSum_apply, trajectory, coeffArray]
+  simp only [map_sum, sum_apply, trajectory, coeffArray]
   refine sum_congr rfl fun j _ => ?_
-  rw [eval_monomial, Finsupp.prod_single_index (by simp), map_rat_smul, Finsupp.smul_apply,
+  rw [eval_monomial, Finsupp.prod_single_index (by simp), map_rat_smul, smul_apply,
     Rat.smul_def, Rat.cast_pow, Rat.cast_intCast, Int.cast_natCast]
 
 /-- Sequence families represented by one polynomially Lipschitz

@@ -236,7 +236,7 @@ theorem phaseCoordinates_mul (d : ℕ) (g h : (nilmanifold d).RealGroup) :
     phaseCoordinates d (g * h) = phaseCoordinates d g + phaseCoordinates d h := by
   ext i
   simp only [phaseCoordinates, (nilmanifold d).filtration.realification.stepOne_coord_mul,
-    map_add, Finsupp.add_apply, AddCircle.coe_add, Pi.add_apply]
+    map_add, add_apply, AddCircle.coe_add, Pi.add_apply]
 
 theorem phaseCoordinates_inv (d : ℕ) (g : (nilmanifold d).RealGroup) :
     phaseCoordinates d g⁻¹ = -phaseCoordinates d g := by
@@ -810,7 +810,7 @@ theorem card_ratio_ge_exp_width (B : Set N) (hB1 : B.radius ≤ 1) {R : ℝ}
       _ ≤ _ := hwidth
   have hpower : Real.exp (-((B.rank : ℝ) * (R + 10))) ≤ (B.radius / 10) ^ B.rank := by
     calc
-      _ = Real.exp (-(R + 10)) ^ B.rank := by rw [← Real.exp_nat_mul]; congr 1; ring
+      _ = Real.exp (-(R + 10)) ^ B.rank := by rw [← Real.exp_natCast_mul]; congr 1; ring
       _ ≤ _ := pow_le_pow_left₀ (Real.exp_nonneg _) hbase _
   have hN : (0 : ℝ) < N := by exact_mod_cast NeZero.pos N
   apply (le_div_iff₀ hN).mpr

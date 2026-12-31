@@ -149,7 +149,7 @@ private lemma lintegral_mul_envelope_le {Ω : Set ℂ} {ρ σ Φ : ℂ → ℝ�
           lintegral_mono hsub_sq
       _ = (∫⁻ z in Ω, (Φ z) ^ 2) - ∫⁻ z in Ω, (max (ρ z) δ) ^ 2 :=
           lintegral_sub (hmmeas.pow_const 2) hmint
-            (Filter.Eventually.of_forall fun z => pow_le_pow_left' (hΦge z) 2)
+            (Filter.Eventually.of_forall fun z => pow_le_pow_left (hΦge z) 2)
       _ ≤ ((∫⁻ z in Ω, (max (ρ z) δ) ^ 2) + δ) -
             ∫⁻ z in Ω, (max (ρ z) δ) ^ 2 := tsub_le_tsub_right hΦE _
       _ = δ := ENNReal.add_sub_cancel_left hmint

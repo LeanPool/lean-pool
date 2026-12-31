@@ -145,8 +145,9 @@ theorem setDoubledResponseJ_le_tsum_maximalCubes
   have hcube : ∀ Q : maximalCubes (offGridCube w R),
       setDoubledResponseJ (openCubeSet (Q : TriadicCube d)) g Pv Qv ≤ B (Q : TriadicCube d) :=
     fun Q => le_trans
-      (setDoubledResponseJ_openCubeSet_le_normalizedBlockResponseMax A a0 hg hKsub hRK Q.2 e he)
-      (hB _ Q.2)
+      (setDoubledResponseJ_openCubeSet_le_normalizedBlockResponseMax A a0 hg hKsub hRK Q.property e
+          he)
+      (hB _ Q.property)
   have hvol : ∀ Q : maximalCubes (offGridCube w R), (0 : ℝ) ≤ cubeVolume (Q : TriadicCube d) :=
     fun Q => (cubeVolume_pos _).le
   -- summability of each scalar leg, by comparison with twice the majorant

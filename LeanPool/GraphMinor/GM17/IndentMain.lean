@@ -857,14 +857,10 @@ theorem indented_of_region [ConnectedSpace S] (hS : IsSurface S) (Γ : Painting 
       · exact ⟨hS₁.right_mem, .inr hS₂.left_mem⟩
   obtain ⟨G₁, Y₁, Y, hG₁, hG₁b, hG₁R, hY₁, hY, huY, hiY, hbY₁, hbY⟩ := split_disc hdR hS₁ hT₁
     hn01.symm hu₁ hi₁
-  have hRb : ∀ {x}, x ∈ S₁ ∨ x ∈ L₀ ∨ x ∈ S₂ → x ∈ discBd (closure r) := fun {x} h => by
-    rw [← hu₁]
-    rcases h with h | h | h
-    · exact .inl h
-    · exact .inr (.inl h)
-    · exact .inr (.inr h)
-  have hG₁e : ∀ {x}, x ∈ G₁ → x ∈ discBd (closure r) → x = n₁ ∨ x = n₀ := fun {x} h h'
-    => hG₁b.subset ⟨h, h'⟩
+  have hRb : ∀ {x}, x ∈ S₁ ∨ x ∈ L₀ ∨ x ∈ S₂ → x ∈ discBd (closure r) := fun h =>
+    hu₁.subset h
+  have hG₁e : ∀ {x}, x ∈ G₁ → x ∈ discBd (closure r) → x = n₁ ∨ x = n₀ :=
+    fun {x} h h' => hG₁b.subset ⟨h, h'⟩
   have hG₁L : G₁ ∩ L₀ = {n₁} := by
     refine Subset.antisymm (fun x hx => ?_) ?_
     · rcases hG₁e hx.1 (hRb (.inr (.inl hx.2))) with h | h
@@ -893,12 +889,7 @@ theorem indented_of_region [ConnectedSpace S] (hS : IsSurface S) (Γ : Painting 
   have hPY : P ⊆ Y := huP ▸ subset_union_right
   have hYR : Y ⊆ closure r := huY ▸ subset_union_right
   have hPR : P ⊆ closure r := hPY.trans hYR
-  have hYb : ∀ {x}, x ∈ S₂ ∨ x ∈ G₁ ∨ x ∈ L₀ → x ∈ discBd Y := fun {x} h => by
-    rw [← hbYu]
-    rcases h with h | h | h
-    · exact .inl h
-    · exact .inr (.inl h)
-    · exact .inr (.inr h)
+  have hYb : ∀ {x}, x ∈ S₂ ∨ x ∈ G₁ ∨ x ∈ L₀ → x ∈ discBd Y := fun h => hbYu.subset h
   have hG₂e : ∀ {x}, x ∈ G₂ → x ∈ discBd Y → x = n₀ ∨ x = n₂ := fun {x} h h' => hG₂b.subset ⟨h, h'⟩
   have hGG : G₁ ∩ G₂ = {n₀} := by
     refine Subset.antisymm (fun x hx => ?_) ?_

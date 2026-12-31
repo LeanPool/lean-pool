@@ -146,8 +146,7 @@ theorem projectiveSHFCommonProcess_pairings_tendsto (ϑ : ℝ)
     have hdist := hCommon.2 k s t (fun i =>
       ⟨(htimesD i).1, (htimesD i).2, (hTimes i).2⟩) φ χ
     refine ⟨θ ∘ ψ, ?_⟩
-    convert hdist.tendsto using 1
-    rfl
+    exact hdist.tendsto
   have hdistTendsto : Tendsto
       (fun N =>
         (⟨disorderLaw.map (sourceReadout N), inferInstance⟩ :

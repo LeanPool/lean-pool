@@ -38,7 +38,7 @@ open scoped Classical in
 private lemma minimal {D : Set (Price K S)} (h : IsCompact D) (hne : D.Nonempty) :
     ∃ p ∈ D, ∀ q ∈ D, (∀ x, q x ≤ p x) → q = p := by
   let : PartialOrder (Price K S) :=
-    PartialOrder.lift (fun p => OrderDual.toDual p.1) Subtype.val_injective
+    PartialOrder.lift (fun p => OrderDual.toDual p.val) Subtype.val_injective
   obtain ⟨p₀, hp₀⟩ := hne
   refine (zorn_le_nonempty₀ D ?_ p₀ hp₀).elim fun p ⟨_, m⟩ =>
     ⟨p, m.prop, fun _ g k => (m.eq_of_le g k).symm⟩
@@ -46,7 +46,7 @@ private lemma minimal {D : Set (Price K S)} (h : IsCompact D) (hne : D.Nonempty)
   have : Nonempty c := ⟨⟨y, hy⟩⟩
   have := hc'.directedOn.isDirectedOrder
   obtain ⟨p, hp, hp'⟩ := h.exists_mapClusterPt (f := atTop) (u := Subtype.val)
-    (le_principal_iff.mpr (mem_map.mpr <| Eventually.of_forall fun x : c => hc x.2))
+    (le_principal_iff.mpr (mem_map.mpr <| Eventually.of_forall fun x : c => hc x.property))
   refine ⟨p, hp, fun z hz x => ?_⟩
   refine (isClosed_le (Price.continuous_eval x)
     (continuous_const (y := z x))).mem_of_mapClusterPt hp' ?_

@@ -120,7 +120,7 @@ theorem coeff_toMv_of_not_le (c : LowIndDegPoly (F := F) (m := m) (d := d)) (s :
   intro h
   apply hs
   intro i
-  rw [← h, expo_apply]
+  rw [h, expo_apply]
   exact Nat.lt_succ_iff.mp (e i).isLt
 
 omit [Fintype F] [DecidableEq F] [NeZero m] in

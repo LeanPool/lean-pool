@@ -42,9 +42,10 @@ universe u
 private theorem localLerayHirsch_of_rootComparison (R : Type) [CommRing R]
     {Q T S P : Type u} [TopologicalSpace Q] [TopologicalSpace T]
     [TopologicalSpace S] [TopologicalSpace P] {ι : Type u} [Fintype ι] (d : ι → ℕ)
-    (J : C(T, Q)) (p : C(T, S)) (e : S × P ≃ₜ T) (hp : p.comp (e : C(S × P, T)) = ContinuousMap.fst)
+    (J : C(T, Q)) (p : C(T, S)) (e : S × P ≃ₜ T)
+    (hp : p.comp e.toContinuousMap = ContinuousMap.fst)
     (root : singularCohomology R Q 2) (root₀ : singularCohomology R P 2)
-    (hroot : singularCohomologyPullback R (J.comp e) 2 root =
+    (hroot : singularCohomologyPullback R (J.comp e.toContinuousMap) 2 root =
       singularCohomologyPullback R (ContinuousMap.snd : C(S × P, P)) 2 root₀)
     (c : ∀ i, singularCocycles R Q (2 * d i))
     (hc : ∀ i, singularCocycleClass R Q (2 * d i) (c i) =
@@ -59,7 +60,7 @@ private theorem localLerayHirsch_of_rootComparison (R : Type) [CommRing R]
     Function.Bijective (homologyMap
       (singularCohomologyLerayHirschMap R p (fun i ↦ 2 * d i)
         (fun i ↦ singularCocyclePullback R J (2 * d i) (c i))) n) := by
-  let f : C(S × P, T) := e
+  let f := e.toContinuousMap
   let cS i := singularCocyclePullback R J (2 * d i) (c i)
   let c₀ i := singularCocyclePullback R f (2 * d i) (cS i)
   have hc₀ (i : ι) : singularCocycleClass R (S × P) (2 * d i) (c₀ i) =
@@ -150,12 +151,12 @@ theorem homologyMap_hermitianProjectiveLerayHirsch_bijective_of_model
   let J₀ : C(p ⁻¹' (t (a 0)).baseSet, Q) :=
     ContinuousMap.subtypeVal (p ⁻¹' (t (a 0)).baseSet)
   let l : C(p ⁻¹' S, p ⁻¹' (t (a 0)).baseSet) :=
-    ⟨fun q ↦ ⟨q.val, hS q.property⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun q ↦ ⟨q.val, hS q.property⟩, continuous_subtypeVal.subtype_mk _⟩
   let fiber := hermitianProjectiveChartFiber r E h (t (a 0))
   let lift := mapLinearIsometryEquiv (LinearIsometryEquiv.ulift ℂ V).symm
   let H : (p ⁻¹' S) ≃ₜ S × P := ((t (a 0)).preimageHomeomorph hS).trans
     ((Homeomorph.refl S).prodCongr lift)
-  let f : C(S × P, p ⁻¹' S) := H.symm
+  let f := H.symm.toContinuousMap
   let g : C(S × P, Q) := J.comp f
   -- Both coordinates of the chart use the same original point and projector.
   have hbase (q : p ⁻¹' S) : (H q).1 = (p.restrictPreimage S) q := by

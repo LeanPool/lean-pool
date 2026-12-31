@@ -809,8 +809,8 @@ open Classical in
 /-- Independent supply bits serve the selected demands and their complement. -/
 def Rule.partition (G : E → Prop) [DecidablePred G]
     (D : E → S × S) {W : X → S × S} {U : Y → S × S}
-    (hf : Rule K (fun e : {i // G i} => D e.1) (fun _ : Unit => W))
-    (hg : Rule K (fun e : {i // ¬ G i} => D e.1) (fun _ : Unit => U)) :
+    (hf : Rule K (fun e : {i // G i} => D e.val) (fun _ : Unit => W))
+    (hg : Rule K (fun e : {i // ¬ G i} => D e.val) (fun _ : Unit => U)) :
     Rule K D (fun _ : Unit => Sum.elim W U) := by
   obtain ⟨f, lf, sf⟩ := hf
   obtain ⟨g, lg, sg⟩ := hg
@@ -820,9 +820,9 @@ def Rule.partition (G : E → Prop) [DecidablePred G]
     g () v (hi x) (hi y) (u ∘ Sum.inr), ?_, ?_⟩
   · intro _ v x y u x' y' u' hx hy hu
     refine congrArg₂ (· * ·) ?_ ?_
-    · exact lf _ _ _ _ _ _ _ _ (fun e h => hx e.1 h) (fun e h => hy e.1 h) (fun e h
+    · exact lf _ _ _ _ _ _ _ _ (fun e h => hx e.val h) (fun e h => hy e.val h) (fun e h
       => hu (.inl e) h)
-    · exact lg _ _ _ _ _ _ _ _ (fun e h => hx e.1 h) (fun e h => hy e.1 h) (fun e h
+    · exact lg _ _ _ _ _ _ _ _ (fun e h => hx e.val h) (fun e h => hy e.val h) (fun e h
       => hu (.inr e) h)
   · intro x y
     have eq : x = y ↔ lo x = lo y ∧ hi x = hi y := by
@@ -853,8 +853,8 @@ def Rule.partition (G : E → Prop) [DecidablePred G]
 open Classical in
 theorem partition (G : E → Prop) [DecidablePred G]
     (D : E → S × S) {W : X → S × S} {U : Y → S × S}
-    (hf : Packet K (fun e : {i // G i} => D e.1) (fun _ : Unit => W))
-    (hg : Packet K (fun e : {i // ¬ G i} => D e.1) (fun _ : Unit => U)) :
+    (hf : Packet K (fun e : {i // G i} => D e.val) (fun _ : Unit => W))
+    (hg : Packet K (fun e : {i // ¬ G i} => D e.val) (fun _ : Unit => U)) :
     Packet K D (fun _ : Unit => Sum.elim W U) :=
   (Rule.partition G D hf.rule hg.rule).packet
 

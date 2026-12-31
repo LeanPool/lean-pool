@@ -60,7 +60,7 @@ def PJTerm.fourierIdx (t : PJTerm) : ℤ := (t.nb : ℤ) - t.na + t.nu - t.nv
 
 theorem p11cPJE_pow (n : ℤ) (k : ℕ) (θ : ℝ) : p11cPJE n θ ^ k = p11cPJE (n * k) θ := by
   unfold p11cPJE
-  rw [← Complex.exp_nat_mul]; congr 1; push_cast; ring
+  rw [← Complex.exp_natCast_mul]; congr 1; push_cast; ring
 
 theorem p11cPJKa_eq (a : ℝ) (t : PJTerm) (l : Fin 2 → ℝ) :
     p11cPJKa t (p11cPJE (-1) (l 0)) (p11cPJE 1 (l 0)) (p11cPJE (-1) (l 1)) (p11cPJE 1 (l 1))

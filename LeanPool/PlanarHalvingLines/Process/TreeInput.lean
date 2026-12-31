@@ -89,7 +89,7 @@ private theorem nearest_eq {α : Type} [MetricSpace α] (f : M.Φ → α) (g : M
 open Classical in
 /-- The cell a given by `cF M σ l (nearest M (fun g => M.F.flagSlope g.1) s)`. -/
 def cellA (l : ℕ) (s : ℝ) : ℕ × ℤ :=
-  cF M σ l (nearest M (fun g => M.F.flagSlope g.1) s)
+  cF M σ l (nearest M (fun g => M.F.flagSlope g.val) s)
 
 open Classical in
 /-- The parent a given by `cF M σ l (nearest M (M.T.key c.1) c.2)`. -/
@@ -337,8 +337,8 @@ def IcA (c : ℕ × ℤ) : Set ℝ := Set.Ico (scA M c) (scA M c + wcA c)
 variable {M σ}
 
 open Classical in
-theorem cellA_flag (l : ℕ) (g : M.Φ) : cellA M σ l (M.F.flagSlope g.1) = cF M σ l g := by
-  exact congrArg (cF M σ l) (flagSlope_inj M.F (nearest_eq M (fun g => M.F.flagSlope g.1) g))
+theorem cellA_flag (l : ℕ) (g : M.Φ) : cellA M σ l (M.F.flagSlope g.val) = cF M σ l g := by
+  exact congrArg (cF M σ l) (flagSlope_inj M.F (nearest_eq M (fun g => M.F.flagSlope g.val) g))
 
 open Classical in
 theorem parentA_cF (l : ℕ) (g : M.Φ) : parentA M σ l (cF M σ (l + 1) g) = cF M σ l g := by
@@ -366,7 +366,7 @@ theorem mem_IcA_iff (c : ℕ × ℤ) (s : ℝ) : s ∈ IcA M c ↔ cidx M.θ c.1
   constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
 
 open Classical in
-theorem mem_IcA_cF (l : ℕ) (g : M.Φ) : M.F.flagSlope g.1 ∈ IcA M (cF M σ l g) :=
+theorem mem_IcA_cF (l : ℕ) (g : M.Φ) : M.F.flagSlope g.val ∈ IcA M (cF M σ l g) :=
   (mem_IcA_iff _ _).2 rfl
 
 open Classical in
@@ -375,7 +375,7 @@ theorem cF_eq_of_mem {l : ℕ} {g g' : M.Φ} (hd : dpt M σ l g ≤ dpt M σ l g
   rw [mem_IcA_iff] at hs hs'
   dsimp only [cF] at hs hs'
   have h1 : M.flagTree.key (dpt M σ l g) g' = M.flagTree.key (dpt M σ l g) g :=
-    (cidx_coarse M.θ s (M.F.flagSlope g'.1) hd hs').symm.trans hs
+    (cidx_coarse M.θ s (M.F.flagSlope g'.val) hd hs').symm.trans hs
   have h2 := dpt_congr h1 (le_refl (dpt M σ l g))
   simp only [cF]
   rw [h2]
@@ -383,9 +383,9 @@ theorem cF_eq_of_mem {l : ℕ} {g g' : M.Φ} (hd : dpt M σ l g ≤ dpt M σ l g
 
 open Classical in
 theorem cell_disj_A (l : ℕ) (g g' : M.Φ)
-    (h : cellA M σ l (M.F.flagSlope g.1) ≠ cellA M σ l (M.F.flagSlope g'.1)) :
-    Disjoint (IcA M (cellA M σ l (M.F.flagSlope g.1)))
-      (IcA M (cellA M σ l (M.F.flagSlope g'.1))) := by
+    (h : cellA M σ l (M.F.flagSlope g.val) ≠ cellA M σ l (M.F.flagSlope g'.val)) :
+    Disjoint (IcA M (cellA M σ l (M.F.flagSlope g.val)))
+      (IcA M (cellA M σ l (M.F.flagSlope g'.val))) := by
   rw [cellA_flag, cellA_flag] at h ⊢
   rw [Set.disjoint_left]
   intro s hs hs'
@@ -395,16 +395,17 @@ theorem cell_disj_A (l : ℕ) (g g' : M.Φ)
 
 open Classical in
 theorem cell_nest_A (l : ℕ) (g : M.Φ) :
-    IcA M (cellA M σ (l + 1) (M.F.flagSlope g.1)) ⊆ IcA M (cellA M σ l (M.F.flagSlope g.1)) := by
+    IcA M (cellA M σ (l + 1) (M.F.flagSlope g.val)) ⊆ IcA M (cellA M σ l
+        (M.F.flagSlope g.val)) := by
   rw [cellA_flag, cellA_flag]
   intro s hs
   rw [mem_IcA_iff] at hs ⊢
   dsimp only [cF] at hs ⊢
-  exact cidx_coarse M.θ s (M.F.flagSlope g.1) (dpt_mono (σ := σ) l g) hs
+  exact cidx_coarse M.θ s (M.F.flagSlope g.val) (dpt_mono (σ := σ) l g) hs
 
 open Classical in
 theorem selA_iff (l : ℕ) (g : M.Φ) :
-    selA M σ (l + 1) (M.pt g) (cellA M σ (l + 1) (M.F.flagSlope g.1)) = true ↔
+    selA M σ (l + 1) (M.pt g) (cellA M σ (l + 1) (M.F.flagSlope g.val)) = true ↔
       1 ≤ l ∧ (pth M σ g).Sel σ.K σ.B σ.g1 (nuOf σ.α σ.g1) σ.Lam (dpt M σ (l + 1) g) := by
   rw [cellA_flag, selA, decide_eq_true_iff]
   constructor
@@ -441,7 +442,7 @@ def treeInput : Input M.N M.Φ (ℕ × ℤ) where
   μ_pos := fun _ => one_div_pos.2 M.card_pos
   μ_sum := by rw [sum_const, card_univ, nsmul_eq_mul, mul_one_div_cancel M.card_pos.ne']
   P := M.pt
-  S := fun g => M.F.flagSlope g.1
+  S := fun g => M.F.flagSlope g.val
   cell := cellA M σ
   parent := parentA M σ
   cell_parent := cellA_parent
@@ -472,14 +473,14 @@ theorem hyp_A (hI : π.toInput = treeInput M σ) (hA : 1 ≤ π.A) : π.Hyp := b
       A_ge := hA
       wc_pos := fun c => wcA_pos c
       mem_cell := fun l g => by
-        change M.F.flagSlope g.1 ∈ IcA M (cellA M σ l (M.F.flagSlope g.1))
+        change M.F.flagSlope g.val ∈ IcA M (cellA M σ l (M.F.flagSlope g.val))
         rw [cellA_flag]; exact mem_IcA_cF l g
       cell_disj := fun l g g' h => cell_disj_A l g g' h
       cell_nest := fun l g => cell_nest_A l g }
 
 open Classical in
 theorem fields_A (hI : π.toInput = treeInput M σ) :
-    π.x = M.F.x ∧ π.y = M.F.y ∧ π.P = M.pt ∧ π.S = (fun f => M.F.flagSlope f.1) ∧
+    π.x = M.F.x ∧ π.y = M.F.y ∧ π.P = M.pt ∧ π.S = (fun f => M.F.flagSlope f.val) ∧
       π.μ = (fun _ => 1 / (Fintype.card M.Φ : ℝ)) ∧ π.sc = scA M ∧ π.wc = wcA := by
   rcases π with ⟨I0, Pa, θ⟩
   obtain rfl : I0 = treeInput M σ := hI
@@ -516,7 +517,7 @@ theorem R_eq5_2_A (hI : π.toInput = treeInput M σ) {d L E52 : ℝ}
       apply Finset.inter_eq_left.2
       intro f hf
       obtain ⟨g, -, rfl⟩ := Finset.mem_map.1 hf
-      exact g.2
+      exact g.property
     unfold FlagSetup.prob
     rw [hsub, Finset.card_map, sum_const, nsmul_eq_mul, M.card_Φ]
     push_cast
@@ -561,7 +562,7 @@ theorem exists_rdata_A {p q : ℝ} (hp : 1 ≤ p) (h4 : Prop_eq2_1 p) (hq : p < 
     rw [ocHull_eq hI]
     exact this
   · intro g I U hS hP
-    exact flag_r_pos M.F g.2 (subset_ocHull I hS) hP
+    exact flag_r_pos M.F g.property (subset_ocHull I hS) hP
   · intro s
     exact flag_r_le_one M.F _
 

@@ -62,11 +62,11 @@ instance instIsVLArchimedean : IsVLArchimedean (FVL α) := by
   intro f g hf hfg
   apply Subtype.ext
   funext x
-  exact IsVLArchimedean.eq_zero_of_nonneg_of_forall_nsmul_le (show 0 ≤ f.1 x from hf x)
-    fun n => show n • f.1 x ≤ g.1 x from hfg n x
+  exact IsVLArchimedean.eq_zero_of_nonneg_of_forall_nsmul_le (show 0 ≤ f.val x from hf x)
+    fun n => show n • f.val x ≤ g.val x from hfg n x
 
 instance instCoeFun : CoeFun (FVL α) (fun _ => (α → ℝ) → ℝ) where
-  coe f := f.1
+  coe f := f.val
 
 /-- The canonical map from the generating type to its free vector lattice. -/
 def of (a : α) : FVL α :=
@@ -96,12 +96,12 @@ theorem exists_eval_of_eq (f : FVL α) :
   classical
   have hf : (f : FunctionSpace α) ∈
       (VectorSublattice.generated (Set.range (coordinate : α → FunctionSpace α)) :
-        Set (FunctionSpace α)) := f.2
+        Set (FunctionSpace α)) := f.property
   rw [LLexpr.generated_eq_iUnion_combinations
     (Set.range (coordinate : α → FunctionSpace α))] at hf
   simp only [Set.mem_iUnion, LLexpr.combinations, Set.mem_range] at hf
   obtain ⟨n, z, e, he⟩ := hf
-  choose a ha using fun i : Fin n => (z i).2
+  choose a ha using fun i : Fin n => (z i).property
   refine ⟨n, a, e, ?_⟩
   apply Subtype.ext
   calc
@@ -610,11 +610,11 @@ theorem toGenerated_surjective (x : α → X) :
     Function.Surjective (toGenerated x) := by
   intro y
   classical
-  have hy : (y : X) ∈ (VectorSublattice.generated (Set.range x) : Set X) := y.2
+  have hy : (y : X) ∈ (VectorSublattice.generated (Set.range x) : Set X) := y.property
   rw [LLexpr.generated_eq_iUnion_combinations (Set.range x)] at hy
   simp only [Set.mem_iUnion, LLexpr.combinations, Set.mem_range] at hy
   obtain ⟨n, z, e, he⟩ := hy
-  choose a ha using fun i : Fin n => (z i).2
+  choose a ha using fun i : Fin n => (z i).property
   let f : FVL α := LLexpr.eval (fun i : Fin n => of (a i)) e
   refine ⟨f, ?_⟩
   apply Subtype.ext

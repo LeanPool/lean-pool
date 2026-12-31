@@ -60,7 +60,7 @@ theorem blowup_strong_Lthree_to_time_zero
       (Filter.Eventually.of_forall hBbound) hmeasure
       (fun k => (hf k).aestronglyMeasurable)
   have hGhigh : MemLp g (10 / 3 : ℝ≥0∞) μ := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     exact lt_of_le_of_lt hGbound hB
   have hpr : (3 : ℝ≥0∞) ≤ 10 / 3 := by
     apply (ENNReal.le_div_iff_mul_le (a := 3) (b := 3) (c := 10)

@@ -59,7 +59,7 @@ theorem pw_Z1 (hÑ : CycGood Ñ) (hP : PWPath β j u v w tstar (envPath Ñ ((0 :
   have hxeq : x = (δ.copy, (x.2.1, δ.clock β r')) := Prod.ext hx1 (Prod.ext rfl hx2)
   have hsw := (envPath_swap hgood hr'0).1 x.2.1 hxm (by rw [← hxeq, h1])
   obtain ⟨q, hq, hqB⟩ := hReg.out x hxR
-  have hq' : q ∈ s(Pt.1.left r', Pt.1.fn r') := by rw [← hsw]; exact hq
+  have hq' : q ∈ s(Pt.val.left r', Pt.val.fn r') := by rw [← hsw]; exact hq
   rcases Sym2.mem_iff.1 hq' with rfl | rfl
   · exact hqB hleft
   · exact hqB hfn
@@ -89,10 +89,10 @@ theorem pw_Z2 (hj : 1 ≤ j) (hν : CycGood ν) (hÑ : CycGood Ñ)
     have hβr : β ≤ (r' : ℝ) := by
       have := pw_circle_ge hcirc (by have : (0 : ℝ) < r' := hr'0; linarith)
       linarith
-    have hfn : Pt.1.fn r' = v := by
+    have hfn : Pt.val.fn r' = v := by
       by_contra hne
       have hswap := envPath_swap hgood hr'0
-      have hex : ∃ e' : Edge (k + 2), Edge.Mem (Pt.1.left r') e' ∧
+      have hex : ∃ e' : Edge (k + 2), Edge.Mem (Pt.val.left r') e' ∧
           1 ≤ Ñ {(δ.copy, (e', δ.clock β r'))} := by
         by_contra hno
         exact hne (by rw [hswap.2 hno, hzv])
@@ -109,11 +109,11 @@ theorem pw_Z2 (hj : 1 ≤ j) (hν : CycGood ν) (hÑ : CycGood Ñ)
           rw [← hÑR _ hx'R]; exact hat'
         have hne_e : x.2.1 ≠ e' := by
           intro heq
-          have h1 : x.2.1.1 = e'.1 := congrArg Subtype.val heq
+          have h1 : x.2.1.val = e'.val := congrArg Subtype.val heq
           rw [hxa, hsw', hzv] at h1
           have hvB : v ∈ escBlock j u :=
             blockMinus_subset_block hj (hzv ▸ hleft)
-          have hfB : Pt.1.fn r' ∈ escBlock j u :=
+          have hfB : Pt.val.fn r' ∈ escBlock j u :=
             blockMinus_subset_block hj (hP.mem r' hr't)
           rcases Sym2.eq_iff.1 h1 with ⟨h2, -⟩ | ⟨h2, -⟩
           · exact haB (h2 ▸ hvB)

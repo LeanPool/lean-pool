@@ -182,7 +182,7 @@ theorem def_DMOP.sobolev_consequence
     exact (hnorm (z i - z j)).trans_lt h
   obtain ⟨w, hw⟩ := cauchySeq_tendsto_of_complete hzC
   have hwS : Tendsto (fun j => (z j : SobolevSpace Ω s)) atTop (𝓝 (w : SobolevSpace Ω s)) :=
-    (continuous_subtype_val.tendsto w).comp hw
+    (continuous_subtypeVal.tendsto w).comp hw
   have hwgrad := (continuous_sobolev_grad.tendsto (w : SobolevSpace Ω s)).comp hwS
   have hweq : (w : SobolevSpace Ω s).grad = hg.toLp g := tendsto_nhds_unique hwgrad hgrad
   have hwg : (w : SobolevSpace Ω s).grad =ᵐ[μ[Ω]] g := hweq ▸ hg.coeFn_toLp
@@ -194,7 +194,7 @@ theorem def_DMOP.sobolev_consequence
     exact tendsto_nhds_unique hσx (tendsto_const_nhds.congr' (hσ.tendsto_atTop.eventually hx))
   have hwG : (fun x => WithLp.ofLp ((w : SobolevSpace Ω s).grad x)) =ᵐ[μ[Ω]] G :=
     hwg.mono fun x hx => congrArg (WithLp.ofLp (p := 2)) hx
-  refine ⟨w, hwv, hasWeakGradient_congr_ae (w : SobolevSpace Ω s).2 hwv hwG, ?_, ?_⟩
+  refine ⟨w, hwv, hasWeakGradient_congr_ae (w : SobolevSpace Ω s).property hwv hwG, ?_, ?_⟩
   · intro j hj
     obtain ⟨u, huv, hug⟩ := htrunc j hj
     refine ⟨u, ?_, ?_⟩

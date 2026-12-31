@@ -232,7 +232,7 @@ def candA2 {N q : ℕ} (C₁ : ℕ) (a b x : Fin N → Fin q) (M : Finset (Fin N
     (w : candWitType N C₁) : Finset (Fin N × Fin N) :=
   (M ×ˢ (disagreeSet x a ∪ disagreeSet x b)).filter
     (fun uv => ∃ r : Fin (cspKMax C₁),
-      r.1 < w.1.1 ∧ w.2.1 uv.1 = r.succ ∧ (uv.2 ∈ w.2.2.1 r ∨ (r, uv.2) ∈ w.2.2.2))
+      r.val < w.1.val ∧ w.2.1 uv.1 = r.succ ∧ (uv.2 ∈ w.2.2.1 r ∨ (r, uv.2) ∈ w.2.2.2))
 
 /-- Constraint query obtained by reading both endpoint colors from the candidate assignment. -/
 def candPhi1 {N q : ℕ} (x : Fin N → Fin q) (uv : Fin N × Fin N) :
@@ -258,7 +258,7 @@ def candMWit {N q : ℕ} (C₁ r_star : ℕ) (a b : Fin N → Fin q) (m : ℕ)
       if u ∈ M then Finset.univ else ({0} : Finset (Fin (K_max + 1)))) ×ˢ
       Fintype.piFinset (fun _ : Fin K_max => M.powerset))
   let s_hat := fun (k : Fin (K_max + 1)) (τ : Fin N → Fin (K_max + 1)) (r : Fin K_max) =>
-    if r.1 < k.1 then (M.filter (fun u => τ u = r.succ)).card - (11 * r_star) / 40 else 0
+    if r.val < k.val then (M.filter (fun u => τ u = r.succ)).card - (11 * r_star) / 40 else 0
   (base.biUnion (fun ktB =>
     (((Finset.univ : Finset (Fin K_max)) ×ˢ W_ab).powersetCard
       (∑ r : Fin K_max, s_hat ktB.1 ktB.2.1 r)).image
@@ -268,11 +268,11 @@ def candMWit {N q : ℕ} (C₁ r_star : ℕ) (a b : Fin N → Fin q) (m : ℕ)
       let τ := w.2.1
       let B_fut := w.2.2.1
       let U_out := w.2.2.2
-      (∀ u ∈ M, (τ u).1 ≤ k.1) ∧
+      (∀ u ∈ M, (τ u).val ≤ k.val) ∧
       2 * (M.filter (fun u => τ u = 0)).card ≤ r_star ∧
-      ∀ r : Fin K_max, r.1 < k.1 →
+      ∀ r : Fin K_max, r.val < k.val →
         let M_r := M.filter (fun u => τ u = r.succ)
-        let I_t := M.filter (fun u => τ u = 0 ∨ r.1 + 1 < (τ u).1)
+        let I_t := M.filter (fun u => τ u = 0 ∨ r.val + 1 < (τ u).val)
         let B_o := W_ab.filter (fun v => (r, v) ∈ U_out)
         B_fut r ⊆ I_t ∧
         80 * (I_t \ B_fut r).card ≤ r_star ∧

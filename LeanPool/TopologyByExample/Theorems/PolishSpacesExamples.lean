@@ -468,7 +468,7 @@ theorem unitInterval_dimAtMostOne : DimAtMostOneSpace I := by
   -- and every x ∈ [0, 1] lies in at most 2 of the J_k's!
   let J : Fin (N + 1) → Set I := fun k ↦
     Subtype.val ⁻¹' Ioo ((k.val : ℝ) * step - step / 4) (((k.val : ℝ) + 1) * step + step / 4)
-  have hJo : ∀ k, IsOpen (J k) := fun k ↦ isOpen_Ioo.preimage continuous_subtype_val
+  have hJo : ∀ k, IsOpen (J k) := fun k ↦ isOpen_Ioo.preimage continuous_subtypeVal
   have hJcov : ∀ x : I, ∃ k : Fin (N + 1), x ∈ J k := by
     intro x
     let k0 : ℕ := min N (Nat.floor ((x : ℝ) * ((N : ℝ) + 1)))
@@ -772,7 +772,7 @@ theorem halfOpenInterval_not_fixedPointProperty : ¬FixedPointProperty (Set.Ico 
   let f : Set.Ico (0 : ℝ) 1 → Set.Ico (0 : ℝ) 1 := fun x ↦
     ⟨(x.val + 1) / 2, by linarith [x.property.1], by linarith [x.property.2]⟩
   have hf : Continuous f :=
-    ((continuous_subtype_val.add continuous_const).div_const 2).subtype_mk _
+    ((continuous_subtypeVal.add continuous_const).div_const 2).subtype_mk _
   obtain ⟨x, hx⟩ := h f hf
   have hval : (x.val + 1) / 2 = x.val := congrArg Subtype.val hx
   linarith [x.property.2]

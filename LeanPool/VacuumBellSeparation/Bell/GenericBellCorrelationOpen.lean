@@ -84,34 +84,34 @@ theorem isOpen_jointBellCorrelation_gt_one {X : Type v} [TopologicalSpace X]
 theorem isOpen_bellCorrelatedVectors (A B : VonNeumannAlgebra H) :
     IsOpen (bellCorrelatedVectors A B) := by
   change IsOpen {Ω : UnitSphere H |
-    1 < jointBellCorrelation A B (vectorFunctional (jointAlgebra A B) Ω.1)}
+    1 < jointBellCorrelation A B (vectorFunctional (jointAlgebra A B) Ω.val)}
   apply isOpen_jointBellCorrelation_gt_one A B
-    (fun Ω : UnitSphere H => vectorFunctional (jointAlgebra A B) Ω.1)
+    (fun Ω : UnitSphere H => vectorFunctional (jointAlgebra A B) Ω.val)
   · intro Ω
     apply jointBellValues_bddAbove_of_bound A B _ 1 zero_le_one
     intro T
-    change ‖⟪Ω.1, (T : H →L[ℂ] H) Ω.1⟫_ℂ‖ ≤ 1 * ‖(T : H →L[ℂ] H)‖
-    have h := (norm_inner_le_norm (𝕜 := ℂ) Ω.1 ((T : H →L[ℂ] H) Ω.1)).trans
-      (mul_le_mul_of_nonneg_left ((T : H →L[ℂ] H).le_opNorm Ω.1)
-        (norm_nonneg Ω.1))
-    simpa only [Ω.2, one_mul, mul_one] using h
+    change ‖⟪Ω.val, (T : H →L[ℂ] H) Ω.val⟫_ℂ‖ ≤ 1 * ‖(T : H →L[ℂ] H)‖
+    have h := (norm_inner_le_norm (𝕜 := ℂ) Ω.val ((T : H →L[ℂ] H) Ω.val)).trans
+      (mul_le_mul_of_nonneg_left ((T : H →L[ℂ] H).le_opNorm Ω.val)
+        (norm_nonneg Ω.val))
+    simpa only [Ω.property, one_mul, mul_one] using h
   · intro T
-    change Continuous (fun Ω : UnitSphere H => ⟪Ω.1, (T : H →L[ℂ] H) Ω.1⟫_ℂ)
-    exact continuous_subtype_val.inner
-      ((T : H →L[ℂ] H).continuous.comp continuous_subtype_val)
+    change Continuous (fun Ω : UnitSphere H => ⟪Ω.val, (T : H →L[ℂ] H) Ω.val⟫_ℂ)
+    exact continuous_subtypeVal.inner
+      ((T : H →L[ℂ] H).continuous.comp continuous_subtypeVal)
 
 /-- The same open set in all joint states, with their inherited dual norm. -/
 theorem isOpen_bellCorrelatedStates (A B : VonNeumannAlgebra H) :
     IsOpen {φ : StateSpace (jointAlgebra A B) |
-      1 < jointBellCorrelation A B φ.1} := by
+      1 < jointBellCorrelation A B φ.val} := by
   apply isOpen_jointBellCorrelation_gt_one A B
-    (fun φ : StateSpace (jointAlgebra A B) => φ.1)
+    (fun φ : StateSpace (jointAlgebra A B) => φ.val)
   · intro φ
-    exact jointBellValues_bddAbove_of_bound A B φ.1 ‖φ.1‖ (norm_nonneg _)
-      (fun T => φ.1.le_opNorm T)
+    exact jointBellValues_bddAbove_of_bound A B φ.val ‖φ.val‖ (norm_nonneg _)
+      (fun T => φ.val.le_opNorm T)
   · intro T
-    exact (continuous_subtype_val : Continuous
-      (fun φ : StateSpace (jointAlgebra A B) => φ.1)).clm_apply continuous_const
+    exact (continuous_subtypeVal : Continuous
+      (fun φ : StateSpace (jointAlgebra A B) => φ.val)).clm_apply continuous_const
 
 /-- HC00 p.3 openness in ALL normal joint states, not just a vector-state image.
 The topology is inherited from the normed continuous dual, and normality is
@@ -119,14 +119,14 @@ retained as a defining predicate on this full state subtype. -/
 theorem isOpen_bellCorrelatedNormalStates (A B : VonNeumannAlgebra H) :
     IsOpen (bellCorrelatedNormalStates A B) := by
   change IsOpen {φ : NormalStateSpace (jointAlgebra A B) |
-    1 < jointBellCorrelation A B φ.1}
+    1 < jointBellCorrelation A B φ.val}
   apply isOpen_jointBellCorrelation_gt_one A B
-    (fun φ : NormalStateSpace (jointAlgebra A B) => φ.1)
+    (fun φ : NormalStateSpace (jointAlgebra A B) => φ.val)
   · intro φ
-    exact jointBellValues_bddAbove_of_bound A B φ.1 ‖φ.1‖ (norm_nonneg _)
-      (fun T => φ.1.le_opNorm T)
+    exact jointBellValues_bddAbove_of_bound A B φ.val ‖φ.val‖ (norm_nonneg _)
+      (fun T => φ.val.le_opNorm T)
   · intro T
-    exact (continuous_subtype_val : Continuous
-      (fun φ : NormalStateSpace (jointAlgebra A B) => φ.1)).clm_apply continuous_const
+    exact (continuous_subtypeVal : Continuous
+      (fun φ : NormalStateSpace (jointAlgebra A B) => φ.val)).clm_apply continuous_const
 
 end VacuumBellSeparation.Bipartite.HC00

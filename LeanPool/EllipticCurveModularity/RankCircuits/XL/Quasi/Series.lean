@@ -99,9 +99,8 @@ lemma series_unique (hf : Shows h s f) (ht : Shows h t f) (hh : 0 < h) : s = t :
   have hz : Shows h (s - t) 0 := by simpa using hf.sub ht
   have e {x : PowerSeries ℂ} (hx : Shows h x 0) : x = qExpansion h 0 := by
     ext n
-    exact qExpansion_coeff_unique (0 : ModularForm Γ(1) 0) (c := fun m => coeff m x) hh
-      (analyticAt_cuspFunction_zero (f := 0) hh (fun _ => rfl) (hx.holomorphic hh) (hx.bounded hh))
-          hx n
+    exact qExpansion_coeff_unique (c := fun m => coeff m x) hh
+      (analyticAt_cuspFunction_zero hh (fun _ => rfl) (hx.holomorphic hh) (hx.bounded hh)) hx n
   exact sub_eq_zero.mp ((e hz).trans (e (Shows.zero h)).symm)
 
 end Shows

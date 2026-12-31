@@ -266,7 +266,7 @@ noncomputable def cubeEuclideanNegativeWspSmoothDualENorm {d : ℕ}
     (F : CubeEuclideanLpField Q FiniteLpExponent.two) : ℝ≥0∞ :=
   ⨆ h : CubeEuclideanWspSmoothUnitTest Q s p.conjugate,
     ENNReal.ofReal
-      |cubeEuclideanNormalizedSmoothPairing F h.1|
+      |cubeEuclideanNormalizedSmoothPairing F h.val|
 
 /-- The normalized pairing is bounded by the conjugate full fractional
 Sobolev power norm on every globally smooth test field. -/
@@ -317,7 +317,7 @@ theorem cubeEuclideanNegativeWspSmoothDualENorm_lt_top_iff {d : ℕ}
         rw [show D = cubeEuclideanNegativeWspSmoothDualENorm Q s p F by rfl,
           cubeEuclideanNegativeWspSmoothDualENorm]
         exact le_iSup (fun u : CubeEuclideanWspSmoothUnitTest Q s p.conjugate =>
-          ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing F u.1|) u
+          ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing F u.val|) u
       have hpair : cubeEuclideanNormalizedSmoothPairing F hs =
           r * cubeEuclideanNormalizedSmoothPairing F h := by
         exact cubeEuclideanNormalizedSmoothPairing_smul_right F h r
@@ -343,9 +343,9 @@ theorem cubeEuclideanNegativeWspSmoothDualENorm_lt_top_iff {d : ℕ}
     rw [cubeEuclideanNegativeWspSmoothDualENorm]
     apply lt_of_le_of_lt (iSup_le fun h => ?_) hCtop
     calc
-      ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing F h.1| ≤
-          C * cubeEuclideanWspFullENorm Q s p.conjugate h.1.toField := hC h.1
-      _ ≤ C * 1 := mul_le_mul_right h.2 C
+      ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing F h.val| ≤
+          C * cubeEuclideanWspFullENorm Q s p.conjugate h.val.toField := hC h.val
+      _ ≤ C * 1 := mul_le_mul_right h.property C
       _ = C := mul_one C
 
 end

@@ -109,8 +109,8 @@ theorem two_mul_natCard_nontriangular_le [FiniteDimensional ℝ E] (hX : Polytop
       rw [← direction_affineSpan, hfull, AffineSubspace.direction_top, finrank_top, h5]
     exact F.coe_ne_of_rank_eq_finrank (hF.trans hd.symm) (by omega)
   -- the nontriangular squares of `F`, as faces of rank `3`
-  set N : Set {C : Face X // C.rank = 3} := {C | C.1 ≤ F ∧
-    (extremePoints ℝ (C.1 : Set E)).ncard = 4 ∧ facetMult X (C.1 : Set E) ≠ 3}
+  set N : Set {C : Face X // C.rank = 3} := {C | C.val ≤ F ∧
+    (extremePoints ℝ (C.val : Set E)).ncard = 4 ∧ facetMult X (C.val : Set E) ≠ 3}
   have hN : Nat.card {C : Face X // C.rank = 3 ∧ C ≤ F ∧
       (extremePoints ℝ (C : Set E)).ncard = 4 ∧ facetMult X (C : Set E) ≠ 3} = N.ncard :=
     (Nat.card_congr (Equiv.subtypeSubtypeEquivSubtypeInter _ _).symm).trans
@@ -121,8 +121,8 @@ theorem two_mul_natCard_nontriangular_le [FiniteDimensional ℝ E] (hX : Polytop
     intro C hC C' hC' h
     rcases Quotient.exact h with h' | h'
     · exact Subtype.ext (SetLike.coe_injective h'.symm)
-    · obtain ⟨x, hx⟩ := C.1.nonempty_of_rank_eq_add_one C.2
-      have hx' : -x ∈ (C'.1 : Set E) := by rw [h']; exact neg_mem_neg.2 hx
+    · obtain ⟨x, hx⟩ := C.val.nonempty_of_rank_eq_add_one C.property
+      have hx' : -x ∈ (C'.val : Set E) := by rw [h']; exact neg_mem_neg.2 hx
       exact absurd (hc.eq_of_mem_of_neg_mem F.isFaceOf (hC.1 hx) (hC'.1 hx')) hFX
   obtain ⟨-, hV⟩ := two_mul_finsum_le_polygonDefect hX hfull hc h5 (orb '' N)
     (by rintro _ ⟨C, hC, rfl⟩; exact ⟨C, rfl, hC.2.1⟩)
@@ -135,7 +135,7 @@ theorem two_mul_natCard_nontriangular_le [FiniteDimensional ℝ E] (hX : Polytop
     have := Finset.card_nsmul_le_sum N.toFinset
       (fun C ↦ ((orbitFacetMult (orb C) : ℤ) - 3)) 1 fun C hC ↦ by
         rw [mem_toFinset] at hC
-        have h3 := hX.three_le_natCard_facets_ge_twoFace h5 hcore C.1 C.2
+        have h3 := hX.three_le_natCard_facets_ge_twoFace h5 hcore C.val C.property
         rw [← facetMult_coe] at h3
         have := hC.2.2
         rw [orbitFacetMult_mk hc]

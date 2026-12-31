@@ -32,7 +32,7 @@ theorem reducedSquareDifference_basis_height (a : ReducedSquareBasisIndex s ω) 
   rcases a with ⟨a, ha⟩
   cases a with
   | inl j =>
-    rw [F.adaptedSquareBasis_inl, sub_self, map_zero, Finsupp.zero_apply]
+    rw [F.adaptedSquareBasis_inl, sub_self, map_zero, zero_apply]
     exact rationalHeightLE_zero le_rfl
   | inr j =>
     rw [F.adaptedSquareBasis_inr, sub_zero]
@@ -66,7 +66,7 @@ theorem reducedSquareCoefficientMap_basis_repr [DecidableEq σ]
   by_cases hai : a.val.1 = i.val.1
   · simp only [hai, Finsupp.single_eq_same, ite_true]
   · rw [Finsupp.single_eq_of_ne (Ne.symm hai), map_zero, map_zero,
-      Finsupp.zero_apply, ite_eq_right hai]
+      zero_apply, ite_eq_right hai]
 
 theorem reducedSquareCoefficientMap_basis_height
     (a : ReducedSquareSymbolIndex s w ω) (i : FirstCoefficientIndex w ω) :

@@ -453,7 +453,7 @@ abbrev OrderedParticlePair (n : ℕ) :=
 /-- Linear Vandermonde factor attached to an ordered pair. -/
 def orderedPairFactor {n : ℕ} (p : OrderedParticlePair n) :
     ConfigurationPolynomial n :=
-  MvPolynomial.X p.2.1 - MvPolynomial.X p.1
+  MvPolynomial.X p.2.val - MvPolynomial.X p.1
 
 theorem pairwise_isRelPrime_orderedPairFactor (n : ℕ) :
     Pairwise (fun p q : OrderedParticlePair n ↦
@@ -490,7 +490,7 @@ theorem polynomialVandermonde_dvd_of_alternating {n : ℕ}
   apply Fintype.prod_dvd_of_isRelPrime
     (pairwise_isRelPrime_orderedPairFactor n)
   intro p
-  have hp : p.1 < p.2.1 := Finset.mem_Ioi.mp p.2.2
+  have hp : p.1 < p.2.val := Finset.mem_Ioi.mp p.2.property
   exact X_sub_X_dvd_of_alternating hP hp.ne
 
 /-- Algebraic Vandermonde division for alternating polynomials, with a

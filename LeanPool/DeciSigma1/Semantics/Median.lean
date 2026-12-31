@@ -10,7 +10,9 @@ public import LeanPool.DeciSigma1.Constraints.Signed
 import Mathlib.Tactic.Bound.Init
 import Mathlib.Data.List.Induction
 import Mathlib.Order.MinMax
-import Mathlib.Data.Finset.Attr
+import Aesop.Frontend
+import Aesop.Frontend.Basic
+import Mathlib.Init
 import Mathlib.Tactic.SetLike
 
 /-! Ported to Lean Pool’s module system and pinned Lean and Mathlib.

@@ -57,7 +57,7 @@ theorem infra_11_10_zero_shrink (K : AbstractElementaryClass.{u}) {n : ℕ}
     refine (Cardinal.mk_iUnion_le
       (fun t : ULift.{u} (Finset (Fin n)) =>
         (Set.range (h0 t.down) ∪ Set.range (h1 t.down) : Set N.carrier))).trans ?_
-    have hfin : #(ULift.{u} (Finset (Fin n))) ≤ μ := (Cardinal.lt_aleph0_of_finite _).le.trans hω
+    have hfin : #(ULift.{u} (Finset (Fin n))) ≤ μ := (Cardinal.mk_lt_aleph0 _).le.trans hω
     have hsup : (⨆ t : ULift.{u} (Finset (Fin n)),
         #(↥(Set.range (h0 t.down) ∪ Set.range (h1 t.down)))) ≤ μ :=
       ciSup_le' fun t => (Cardinal.mk_union_le _ _).trans

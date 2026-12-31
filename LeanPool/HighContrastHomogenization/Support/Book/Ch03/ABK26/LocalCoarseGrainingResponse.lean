@@ -192,9 +192,9 @@ theorem parentTruncatedNormalizedBlockResponseScalarEMaxAtScale_eq_ofReal
   classical
   let S := descendantsAtScale Q k
   let F : {R // R ∈ S} → ℝ≥0∞ := fun R =>
-    Ch02.normalizedBlockResponseScalarEMaxOnCube R.1
+    Ch02.normalizedBlockResponseScalarEMaxOnCube R.val
       (a.restrictToSubcube
-        (openCubeSet_subset_of_mem_descendantsAtScale hk R.2)) sigma0 hsigma0
+        (openCubeSet_subset_of_mem_descendantsAtScale hk R.property)) sigma0 hsigma0
   let G : TriadicCube d → ℝ := fun R => Ch02.normalizedBlockResponseMax R
     (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)
   have hS_nonempty : S.Nonempty := by
@@ -203,22 +203,22 @@ theorem parentTruncatedNormalizedBlockResponseScalarEMaxAtScale_eq_ofReal
     (S.finite_toSet.image G).bddAbove
   have hF_top : ∀ R : {R // R ∈ S}, F R < ∞ := by
     intro R
-    exact Ch02.normalizedBlockResponseScalarEMaxOnCube_lt_top R.1
+    exact Ch02.normalizedBlockResponseScalarEMaxOnCube_lt_top R.val
       (a.restrictToSubcube
-        (openCubeSet_subset_of_mem_descendantsAtScale hk R.2)) sigma0 hsigma0
+        (openCubeSet_subset_of_mem_descendantsAtScale hk R.property)) sigma0 hsigma0
   have hsup_top : S.attach.sup F < ∞ := by
     exact (Finset.sup_lt_iff bot_lt_top).mpr fun R _ => hF_top R
   have hleft : S.attach.sup F ≤ ENNReal.ofReal (Ch02.finsetSupReal S G) := by
     apply Finset.sup_le
     intro R _
-    change Ch02.normalizedBlockResponseScalarEMaxOnCube R.1
+    change Ch02.normalizedBlockResponseScalarEMaxOnCube R.val
       (a.restrictToSubcube
-        (openCubeSet_subset_of_mem_descendantsAtScale hk R.2)) sigma0 hsigma0 ≤
+        (openCubeSet_subset_of_mem_descendantsAtScale hk R.property)) sigma0 hsigma0 ≤
         ENNReal.ofReal (Ch02.finsetSupReal S G)
     rw [normalizedBlockResponseScalarEMaxOnCube_eq_ofReal_rootPointwise
-      Q a sigma0 hsigma0 hk R.2]
+      Q a sigma0 hsigma0 hk R.property]
     apply ENNReal.ofReal_le_ofReal
-    exact le_csSup hG_bdd ⟨R.1, R.2, rfl⟩
+    exact le_csSup hG_bdd ⟨R.val, R.property, rfl⟩
   have hright : ENNReal.ofReal (Ch02.finsetSupReal S G) ≤ S.attach.sup F := by
     rw [← ENNReal.ofReal_toReal hsup_top.ne]
     apply ENNReal.ofReal_le_ofReal
@@ -244,18 +244,18 @@ theorem parentTruncatedNormalizedBlockResponseScalarEMaxAtScale_eq_ofReal
 private theorem summable_rootPointwise_infinity_one_terms {d : ℕ} [NeZero d]
     (Q : TriadicCube d) (n : ℤ) (hn : n ≤ Q.scale)
     (a : Ch02.CoeffOn (Ch02.cubeDomain Q)) (sigma0 : ℝ) (s : FractionalOrder) :
-    Summable (fun j : ℕ => Ch02.geometricWeight s.1 1 j *
+    Summable (fun j : ℕ => Ch02.geometricWeight s.val 1 j *
       Ch02.scaleResponseAtScale Q (n - (j : ℤ)) .infinity
         (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) := by
-  have hOld : Summable (fun j : ℕ => HCPolySupport.geometricWeight s.1 1 j *
+  have hOld : Summable (fun j : ℕ => HCPolySupport.geometricWeight s.val 1 j *
       Ch02.scaleResponseAtScale Q (n - (j : ℤ)) .infinity
         (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) := by
     refine HCPolySupport.summable_geometricWeight_mul_of_nonneg_of_le
-      (s := s.1) (q := 1)
+      (s := s.val) (q := 1)
       (C := Real.rpow
         (Ch02.normalizedBlockResponseUniformBound Q (rootPointwiseCoeffFamily Q a)
           (scalarMatrix (d := d) sigma0)) (1 / 2 : ℝ))
-      (by simpa using s.2.1) ?_ ?_
+      (by simpa using s.property.1) ?_ ?_
     · intro j
       exact Ch02.scaleResponseAtScale_infinity_nonneg Q
         ((sub_le_self n (by exact_mod_cast Nat.zero_le j)).trans hn)
@@ -273,7 +273,7 @@ theorem parentTruncatedHomogenizationErrorInfinityOneScalar_eq_ofReal
     (a : Ch02.CoeffOn (Ch02.cubeDomain Q)) (sigma0 : ℝ) (hsigma0 : 0 < sigma0)
     (s : FractionalOrder) :
     Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar Q n hn a sigma0 hsigma0 s =
-      ENNReal.ofReal (Ch02.HomogenizationErrorFinite Q n s.1 .infinity 1
+      ENNReal.ofReal (Ch02.HomogenizationErrorFinite Q n s.val .infinity 1
         (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) := by
   rw [Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar_eq_tsum,
     Ch02.homogenizationErrorFinite_infinity_one_eq_tsum,
@@ -288,25 +288,25 @@ theorem parentTruncatedHomogenizationErrorInfinityOneScalar_eq_ofReal
       parentTruncatedNormalizedBlockResponseScalarEMaxAtScale_eq_ofReal
         Q (n - (j : ℤ)) hjk a sigma0 hsigma0,
       ENNReal.ofReal_rpow_of_nonneg hmax_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2)]
-    have hdisc : 0 ≤ 1 - Real.rpow 3 (-s.1) := by
+    have hdisc : 0 ≤ 1 - Real.rpow 3 (-s.val) := by
       simpa [HCPolySupport.geometricDiscount] using
         (HCPolySupport.geometricDiscount_nonneg
-          (show 0 ≤ s.1 * (1 : ℝ) by nlinarith [s.2.1]))
-    have hweight : 0 ≤ (1 - Real.rpow 3 (-s.1)) *
-        Real.rpow 3 (-s.1 * (j : ℝ)) :=
+          (show 0 ≤ s.val * (1 : ℝ) by nlinarith [s.property.1]))
+    have hweight : 0 ≤ (1 - Real.rpow 3 (-s.val)) *
+        Real.rpow 3 (-s.val * (j : ℝ)) :=
       mul_nonneg hdisc (Real.rpow_nonneg (by norm_num) _)
     rw [← ENNReal.ofReal_mul hdisc, ← ENNReal.ofReal_mul hweight]
     simp only [Ch02.geometricWeight, Ch02.geometricDiscount]
     congr 1
-    change (1 - Real.rpow 3 (-s.1)) * Real.rpow 3 (-s.1 * (j : ℝ)) *
+    change (1 - Real.rpow 3 (-s.val)) * Real.rpow 3 (-s.val * (j : ℝ)) *
         (Ch02.maxDescendantNormalizedBlockResponseAtScale Q (n - (j : ℤ))
           (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0) ^ (1 / 2 : ℝ)) =
-      Ch02.geometricWeight s.1 1 j *
+      Ch02.geometricWeight s.val 1 j *
         Real.rpow
           (Ch02.maxDescendantNormalizedBlockResponseAtScale Q (n - (j : ℤ))
             (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0))
           (1 / 2 : ℝ)
-    change (1 - Real.rpow 3 (-s.1)) * Real.rpow 3 (-s.1 * (j : ℝ)) *
+    change (1 - Real.rpow 3 (-s.val)) * Real.rpow 3 (-s.val * (j : ℝ)) *
         Real.rpow
           (Ch02.maxDescendantNormalizedBlockResponseAtScale Q (n - (j : ℤ))
           (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0))
@@ -316,8 +316,8 @@ theorem parentTruncatedHomogenizationErrorInfinityOneScalar_eq_ofReal
   · intro j
     refine mul_nonneg ?_ ?_
     · simpa [Ch02.geometricWeight_eq_old] using
-        (HCPolySupport.geometricWeight_nonneg (s := s.1) (q := 1) j
-          (show 0 ≤ s.1 * (1 : ℝ) by nlinarith [s.2.1]))
+        (HCPolySupport.geometricWeight_nonneg (s := s.val) (q := 1) j
+          (show 0 ≤ s.val * (1 : ℝ) by nlinarith [s.property.1]))
     · exact Ch02.scaleResponseAtScale_infinity_nonneg Q
         ((sub_le_self n (by exact_mod_cast Nat.zero_le j)).trans hn)
         (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)
@@ -326,17 +326,17 @@ theorem parentTruncatedHomogenizationErrorInfinityOneScalar_eq_ofReal
 private theorem summable_rootPointwise_infinity_two_terms {d : ℕ} [NeZero d]
     (Q : TriadicCube d) (n : ℤ) (hn : n ≤ Q.scale)
     (a : Ch02.CoeffOn (Ch02.cubeDomain Q)) (sigma0 : ℝ) (s : FractionalOrder) :
-    Summable (fun j : ℕ => Ch02.geometricWeight s.1 2 j *
+    Summable (fun j : ℕ => Ch02.geometricWeight s.val 2 j *
       Ch02.maxDescendantNormalizedBlockResponseAtScale Q (n - (j : ℤ))
         (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) := by
-  have hOld : Summable (fun j : ℕ => HCPolySupport.geometricWeight s.1 2 j *
+  have hOld : Summable (fun j : ℕ => HCPolySupport.geometricWeight s.val 2 j *
       Ch02.maxDescendantNormalizedBlockResponseAtScale Q (n - (j : ℤ))
         (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) := by
     refine HCPolySupport.summable_geometricWeight_mul_of_nonneg_of_le
-      (s := s.1) (q := 2)
+      (s := s.val) (q := 2)
       (C := Ch02.normalizedBlockResponseUniformBound Q (rootPointwiseCoeffFamily Q a)
         (scalarMatrix (d := d) sigma0))
-      (by nlinarith [s.2.1]) ?_ ?_
+      (by nlinarith [s.property.1]) ?_ ?_
     · intro j
       exact Ch02.maxDescendantNormalizedBlockResponseAtScale_nonneg Q
         ((sub_le_self n (by exact_mod_cast Nat.zero_le j)).trans hn)
@@ -354,15 +354,15 @@ theorem parentTruncatedHomogenizationErrorInfinityTwoScalar_eq_ofReal
     (a : Ch02.CoeffOn (Ch02.cubeDomain Q)) (sigma0 : ℝ) (hsigma0 : 0 < sigma0)
     (s : FractionalOrder) :
     Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar Q n hn a sigma0 hsigma0 s =
-      ENNReal.ofReal (Ch02.HomogenizationErrorFinite Q n s.1 .infinity 2
+      ENNReal.ofReal (Ch02.HomogenizationErrorFinite Q n s.val .infinity 2
         (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) := by
   rw [Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar_eq_tsum]
   unfold Ch02.HomogenizationErrorFinite
   have hterm : (fun j : ℕ =>
-      Ch02.geometricWeight s.1 2 j *
+      Ch02.geometricWeight s.val 2 j *
         Real.rpow (Ch02.scaleResponseAtScale Q (n - (j : ℤ)) .infinity
           (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) 2) =
-      fun j : ℕ => Ch02.geometricWeight s.1 2 j *
+      fun j : ℕ => Ch02.geometricWeight s.val 2 j *
         Ch02.maxDescendantNormalizedBlockResponseAtScale Q (n - (j : ℤ))
           (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0) := by
     funext j
@@ -372,23 +372,23 @@ theorem parentTruncatedHomogenizationErrorInfinityTwoScalar_eq_ofReal
       (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)
   rw [hterm]
   have hsum_nonneg : 0 ≤ ∑' j : ℕ,
-      Ch02.geometricWeight s.1 2 j *
+      Ch02.geometricWeight s.val 2 j *
         Ch02.maxDescendantNormalizedBlockResponseAtScale Q (n - (j : ℤ))
           (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0) := by
     refine tsum_nonneg fun j => mul_nonneg ?_ ?_
     · simpa [Ch02.geometricWeight_eq_old] using
-        (HCPolySupport.geometricWeight_nonneg (s := s.1) (q := 2) j
-          (show 0 ≤ s.1 * (2 : ℝ) by nlinarith [s.2.1]))
+        (HCPolySupport.geometricWeight_nonneg (s := s.val) (q := 2) j
+          (show 0 ≤ s.val * (2 : ℝ) by nlinarith [s.property.1]))
     · exact Ch02.maxDescendantNormalizedBlockResponseAtScale_nonneg Q
           ((sub_le_self n (by exact_mod_cast Nat.zero_le j)).trans hn)
           (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)
   have hencode : ENNReal.ofReal
       (Real.rpow (∑' j : ℕ,
-        Ch02.geometricWeight s.1 2 j *
+        Ch02.geometricWeight s.val 2 j *
           Ch02.maxDescendantNormalizedBlockResponseAtScale Q (n - (j : ℤ))
             (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) (1 / 2 : ℝ)) =
       ENNReal.ofReal (∑' j : ℕ,
-        Ch02.geometricWeight s.1 2 j *
+        Ch02.geometricWeight s.val 2 j *
           Ch02.maxDescendantNormalizedBlockResponseAtScale Q (n - (j : ℤ))
             (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) ^
         (1 / 2 : ℝ) :=
@@ -402,20 +402,20 @@ theorem parentTruncatedHomogenizationErrorInfinityTwoScalar_eq_ofReal
       (sub_le_self n (by exact_mod_cast Nat.zero_le j)).trans hn
     rw [parentTruncatedNormalizedBlockResponseScalarEMaxAtScale_eq_ofReal
         Q (n - (j : ℤ)) hjk a sigma0 hsigma0]
-    have hdisc : 0 ≤ 1 - Real.rpow 3 (-s.1 * 2) := by
+    have hdisc : 0 ≤ 1 - Real.rpow 3 (-s.val * 2) := by
       simpa [HCPolySupport.geometricDiscount] using
         (HCPolySupport.geometricDiscount_nonneg
-          (show 0 ≤ s.1 * (2 : ℝ) by nlinarith [s.2.1]))
-    have hweight : 0 ≤ (1 - Real.rpow 3 (-s.1 * 2)) *
-        Real.rpow 3 (-s.1 * 2 * (j : ℝ)) :=
+          (show 0 ≤ s.val * (2 : ℝ) by nlinarith [s.property.1]))
+    have hweight : 0 ≤ (1 - Real.rpow 3 (-s.val * 2)) *
+        Real.rpow 3 (-s.val * 2 * (j : ℝ)) :=
       mul_nonneg hdisc (Real.rpow_nonneg (by norm_num) _)
     rw [← ENNReal.ofReal_mul hdisc, ← ENNReal.ofReal_mul hweight]
     simp only [Ch02.geometricWeight, Ch02.geometricDiscount]
   · intro j
     refine mul_nonneg ?_ ?_
     · simpa [Ch02.geometricWeight_eq_old] using
-        (HCPolySupport.geometricWeight_nonneg (s := s.1) (q := 2) j
-          (show 0 ≤ s.1 * (2 : ℝ) by nlinarith [s.2.1]))
+        (HCPolySupport.geometricWeight_nonneg (s := s.val) (q := 2) j
+          (show 0 ≤ s.val * (2 : ℝ) by nlinarith [s.property.1]))
     · exact Ch02.maxDescendantNormalizedBlockResponseAtScale_nonneg Q
           ((sub_le_self n (by exact_mod_cast Nat.zero_le j)).trans hn)
           (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)
@@ -452,16 +452,16 @@ theorem summable_rootPointwise_descendant_infinity_one_terms
     {d : ℕ} [NeZero d] (Q : TriadicCube d)
     (a : Ch02.CoeffOn (Ch02.cubeDomain Q)) {R : TriadicCube d} {k : ℤ}
     (_hR : R ∈ descendantsAtScale Q k) (sigma0 : ℝ) (s : FractionalOrder) :
-    Summable (fun j : ℕ => Ch02.geometricWeight s.1 1 j *
+    Summable (fun j : ℕ => Ch02.geometricWeight s.val 1 j *
       Ch02.scaleResponseAtScale R (R.scale - (j : ℤ)) .infinity
         (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) := by
   exact Ch02.summable_homogenizationErrorOnCube_infinity_one_terms R
-    (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0) s.2.1
+    (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0) s.property.1
 
 private theorem rootPointwise_weight_one_nonneg (s : FractionalOrder) (j : ℕ) :
-    0 ≤ Ch02.geometricWeight s.1 1 j := by
-  have h := HCPolySupport.geometricWeight_nonneg (s := s.1) (q := (1 : ℝ)) j
-    (show 0 ≤ s.1 * (1 : ℝ) by nlinarith [s.2.1])
+    0 ≤ Ch02.geometricWeight s.val 1 j := by
+  have h := HCPolySupport.geometricWeight_nonneg (s := s.val) (q := (1 : ℝ)) j
+    (show 0 ≤ s.val * (1 : ℝ) by nlinarith [s.property.1])
   simpa [Ch02.geometricWeight_eq_old] using h
 
 private theorem rootPointwise_descendant_infinity_one_le_parent_real
@@ -469,19 +469,19 @@ private theorem rootPointwise_descendant_infinity_one_le_parent_real
     (a : Ch02.CoeffOn (Ch02.cubeDomain Q)) (sigma0 : ℝ)
     {R : TriadicCube d} {k : ℤ} (hkn : k ≤ n) (hR : R ∈ descendantsAtScale Q k)
     (s : FractionalOrder) :
-    Ch02.HomogenizationErrorOnCube R s.1 .infinity (.finite 1)
+    Ch02.HomogenizationErrorOnCube R s.val .infinity (.finite 1)
       (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0) ≤
-      Real.rpow 3 (s.1 * (Int.toNat (n - k) : ℝ)) *
-        Ch02.HomogenizationErrorFinite Q n s.1 .infinity 1
+      Real.rpow 3 (s.val * (Int.toNat (n - k) : ℝ)) *
+        Ch02.HomogenizationErrorFinite Q n s.val .infinity 1
           (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0) := by
   let h : ℕ := Int.toNat (n - k)
-  let fQ : ℕ → ℝ := fun j => Ch02.geometricWeight s.1 1 j *
+  let fQ : ℕ → ℝ := fun j => Ch02.geometricWeight s.val 1 j *
     Ch02.scaleResponseAtScale Q (n - (j : ℤ)) .infinity
       (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)
-  let fR : ℕ → ℝ := fun j => Ch02.geometricWeight s.1 1 j *
+  let fR : ℕ → ℝ := fun j => Ch02.geometricWeight s.val 1 j *
     Ch02.scaleResponseAtScale R (R.scale - (j : ℤ)) .infinity
       (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)
-  let c : ℝ := Real.rpow 3 (s.1 * (h : ℝ))
+  let c : ℝ := Real.rpow 3 (s.val * (h : ℝ))
   have hsum : Summable fQ := by
     simpa [fQ] using summable_rootPointwise_infinity_one_terms Q n hn a sigma0 s
   have hq : ∀ j : ℕ, 0 ≤ fQ j := by
@@ -492,17 +492,17 @@ private theorem rootPointwise_descendant_infinity_one_le_parent_real
   have hc : 0 ≤ c := Real.rpow_nonneg (by norm_num) _
   have hterm : ∀ j : ℕ, fR j ≤ c * fQ (j + h) := by
     intro j
-    have hw : Ch02.geometricWeight s.1 1 j =
-        c * Ch02.geometricWeight s.1 1 (j + h) := by
+    have hw : Ch02.geometricWeight s.val 1 j =
+        c * Ch02.geometricWeight s.val 1 (j + h) := by
       simpa [c, h, Ch02.geometricWeight_eq_old] using
-        HCPolySupport.geometricWeight_one_shift (s := s.1) h j
+        HCPolySupport.geometricWeight_one_shift (s := s.val) h j
     have hresp := rootPointwise_scaleResponse_shift_le Q n hn a sigma0 hkn hR j
     calc
-      fR j = c * (Ch02.geometricWeight s.1 1 (j + h) *
+      fR j = c * (Ch02.geometricWeight s.val 1 (j + h) *
           Ch02.scaleResponseAtScale R (R.scale - (j : ℤ)) .infinity
             (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) := by
           dsimp [fR]; rw [hw]; ring
-      _ ≤ c * (Ch02.geometricWeight s.1 1 (j + h) *
+      _ ≤ c * (Ch02.geometricWeight s.val 1 (j + h) *
           Ch02.scaleResponseAtScale Q (n - ((j + h : ℕ) : ℤ)) .infinity
             (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) := by
           apply mul_le_mul_of_nonneg_left _ hc
@@ -523,13 +523,13 @@ private theorem rootPointwise_descendant_infinity_one_le_parent_real
       Finset.sum_nonneg fun i _ => hq i
     linarith
   calc
-    Ch02.HomogenizationErrorOnCube R s.1 .infinity (.finite 1)
+    Ch02.HomogenizationErrorOnCube R s.val .infinity (.finite 1)
         (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0) = ∑' j, fR j := by
       rw [Ch02.homogenizationErrorOnCube_infinity_one_eq_tsum]
     _ ≤ ∑' j, c * fQ (j + h) := hmain
     _ = c * ∑' j, fQ (j + h) := by simpa using Summable.tsum_mul_left c htail
     _ ≤ c * ∑' j, fQ j := mul_le_mul_of_nonneg_left htail_le hc
-    _ = c * Ch02.HomogenizationErrorFinite Q n s.1 .infinity 1
+    _ = c * Ch02.HomogenizationErrorFinite Q n s.val .infinity 1
         (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0) := by
       rw [Ch02.homogenizationErrorFinite_infinity_one_eq_tsum]
 
@@ -540,21 +540,21 @@ theorem rootPointwise_descendant_infinity_one_le_parent
     (a : Ch02.CoeffOn (Ch02.cubeDomain Q)) (sigma0 : ℝ) (hsigma0 : 0 < sigma0)
     {R : TriadicCube d} {k : ℤ} (hkn : k ≤ n) (hR : R ∈ descendantsAtScale Q k)
     (s : FractionalOrder) :
-    ENNReal.ofReal (Ch02.HomogenizationErrorOnCube R s.1 .infinity (.finite 1)
+    ENNReal.ofReal (Ch02.HomogenizationErrorOnCube R s.val .infinity (.finite 1)
       (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) ≤
-      ENNReal.ofReal (Real.rpow 3 (s.1 * (Int.toNat (n-k) : ℝ))) *
+      ENNReal.ofReal (Real.rpow 3 (s.val * (Int.toNat (n-k) : ℝ))) *
         Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar Q n hn a sigma0 hsigma0 s := by
   rw [parentTruncatedHomogenizationErrorInfinityOneScalar_eq_ofReal]
-  have hc : 0 ≤ Real.rpow 3 (s.1 * (Int.toNat (n-k) : ℝ)) :=
+  have hc : 0 ≤ Real.rpow 3 (s.val * (Int.toNat (n-k) : ℝ)) :=
     Real.rpow_nonneg (by norm_num) _
   rw [← ENNReal.ofReal_mul hc]
   exact ENNReal.ofReal_le_ofReal
     (rootPointwise_descendant_infinity_one_le_parent_real Q n hn a sigma0 hkn hR s)
 
 private theorem rootPointwise_weight_two_nonneg (s : FractionalOrder) (j : ℕ) :
-    0 ≤ Ch02.geometricWeight s.1 2 j := by
-  have h := HCPolySupport.geometricWeight_nonneg (s := s.1) (q := (2 : ℝ)) j
-    (show 0 ≤ s.1 * (2 : ℝ) by nlinarith [s.2.1])
+    0 ≤ Ch02.geometricWeight s.val 2 j := by
+  have h := HCPolySupport.geometricWeight_nonneg (s := s.val) (q := (2 : ℝ)) j
+    (show 0 ≤ s.val * (2 : ℝ) by nlinarith [s.property.1])
   simpa [Ch02.geometricWeight_eq_old] using h
 
 private theorem rootPointwise_descendant_infinity_two_sq_le_parent_sq
@@ -562,19 +562,19 @@ private theorem rootPointwise_descendant_infinity_two_sq_le_parent_sq
     (a : Ch02.CoeffOn (Ch02.cubeDomain Q)) (sigma0 : ℝ)
     {R : TriadicCube d} {k : ℤ} (hkn : k ≤ n) (hR : R ∈ descendantsAtScale Q k)
     (s : FractionalOrder) :
-    (Ch02.HomogenizationErrorOnCube R s.1 .infinity (.finite 2)
+    (Ch02.HomogenizationErrorOnCube R s.val .infinity (.finite 2)
       (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) ^ 2 ≤
-      Real.rpow 3 (2 * s.1 * (Int.toNat (n-k) : ℝ)) *
-        (Ch02.HomogenizationErrorFinite Q n s.1 .infinity 2
+      Real.rpow 3 (2 * s.val * (Int.toNat (n-k) : ℝ)) *
+        (Ch02.HomogenizationErrorFinite Q n s.val .infinity 2
           (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) ^ 2 := by
   let h := Int.toNat (n-k)
-  let fQ : ℕ → ℝ := fun j => Ch02.geometricWeight s.1 2 j *
+  let fQ : ℕ → ℝ := fun j => Ch02.geometricWeight s.val 2 j *
     Ch02.maxDescendantNormalizedBlockResponseAtScale Q (n-(j:ℤ))
       (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)
-  let fR : ℕ → ℝ := fun j => Ch02.geometricWeight s.1 2 j *
+  let fR : ℕ → ℝ := fun j => Ch02.geometricWeight s.val 2 j *
     Ch02.maxDescendantNormalizedBlockResponseAtScale R (R.scale-(j:ℤ))
       (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)
-  let c : ℝ := Real.rpow 3 (s.1 * 2 * (h:ℝ))
+  let c : ℝ := Real.rpow 3 (s.val * 2 * (h:ℝ))
   have hsum : Summable fQ := by simpa [fQ] using
     summable_rootPointwise_infinity_two_terms Q n hn a sigma0 s
   have hq : ∀ j : ℕ, 0 ≤ fQ j := by
@@ -584,9 +584,9 @@ private theorem rootPointwise_descendant_infinity_two_sq_le_parent_sq
   have hc : 0 ≤ c := Real.rpow_nonneg (by norm_num) _
   have hterm : ∀ j : ℕ, fR j ≤ c * fQ (j+h) := by
     intro j
-    have hw : Ch02.geometricWeight s.1 2 j = c * Ch02.geometricWeight s.1 2 (j+h) := by
+    have hw : Ch02.geometricWeight s.val 2 j = c * Ch02.geometricWeight s.val 2 (j+h) := by
       simpa [c, h, Ch02.geometricWeight_eq_old] using
-        HCPolySupport.geometricWeight_shift (s := s.1) (q := (2:ℝ)) h j
+        HCPolySupport.geometricWeight_shift (s := s.val) (q := (2:ℝ)) h j
     have hl : R.scale-(j:ℤ) ≤ R.scale := by omega
     have hresp := Ch02.maxDescendantNormalizedBlockResponseAtScale_le_of_mem_descendantsAtScale
       (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0) hR hl
@@ -595,11 +595,11 @@ private theorem rootPointwise_descendant_infinity_two_sq_le_parent_sq
       have hRscale : R.scale = k := descendant_scale_eq_of_mem_descendantsAtScale hR
       rw [hRscale, Nat.cast_add, hh]; ring
     calc
-      fR j = c * (Ch02.geometricWeight s.1 2 (j+h) *
+      fR j = c * (Ch02.geometricWeight s.val 2 (j+h) *
           Ch02.maxDescendantNormalizedBlockResponseAtScale R (R.scale-(j:ℤ))
             (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) := by
           dsimp [fR]; rw [hw]; ring
-      _ ≤ c * (Ch02.geometricWeight s.1 2 (j+h) *
+      _ ≤ c * (Ch02.geometricWeight s.val 2 (j+h) *
           Ch02.maxDescendantNormalizedBlockResponseAtScale Q (n-((j+h:ℕ):ℤ))
             (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) := by
           apply mul_le_mul_of_nonneg_left _ hc
@@ -618,9 +618,9 @@ private theorem rootPointwise_descendant_infinity_two_sq_le_parent_sq
     have hs := hsum.sum_add_tsum_nat_add h
     have hp : 0 ≤ ∑ i ∈ Finset.range h, fQ i := Finset.sum_nonneg fun i _ => hq i
     linarith
-  rw [Ch02.homogenizationErrorOnCube_infinity_two_sq_eq_tsum R s.2.1,
-    Ch02.homogenizationErrorFinite_infinity_two_sq_eq_tsum Q hn s.2.1]
-  have hceq : c = Real.rpow 3 (2 * s.1 * (Int.toNat (n-k) : ℝ)) := by
+  rw [Ch02.homogenizationErrorOnCube_infinity_two_sq_eq_tsum R s.property.1,
+    Ch02.homogenizationErrorFinite_infinity_two_sq_eq_tsum Q hn s.property.1]
+  have hceq : c = Real.rpow 3 (2 * s.val * (Int.toNat (n-k) : ℝ)) := by
     dsimp [c, h]
     congr 1
     ring
@@ -638,18 +638,18 @@ theorem rootPointwise_descendant_infinity_two_le_parent
     (a : Ch02.CoeffOn (Ch02.cubeDomain Q)) (sigma0 : ℝ) (hsigma0 : 0 < sigma0)
     {R : TriadicCube d} {k : ℤ} (hkn : k ≤ n) (hR : R ∈ descendantsAtScale Q k)
     (s : FractionalOrder) :
-    ENNReal.ofReal (Ch02.HomogenizationErrorOnCube R s.1 .infinity (.finite 2)
+    ENNReal.ofReal (Ch02.HomogenizationErrorOnCube R s.val .infinity (.finite 2)
       (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) ≤
-      ENNReal.ofReal (Real.rpow 3 (s.1 * (Int.toNat (n-k) : ℝ))) *
+      ENNReal.ofReal (Real.rpow 3 (s.val * (Int.toNat (n-k) : ℝ))) *
         Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar Q n hn a sigma0 hsigma0 s := by
   rw [parentTruncatedHomogenizationErrorInfinityTwoScalar_eq_ofReal]
   have hreal := rootPointwise_descendant_infinity_two_sq_le_parent_sq
     Q n hn a sigma0 hkn hR s
-  let x := Ch02.HomogenizationErrorOnCube R s.1 .infinity (.finite 2)
+  let x := Ch02.HomogenizationErrorOnCube R s.val .infinity (.finite 2)
     (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)
-  let y := Ch02.HomogenizationErrorFinite Q n s.1 .infinity 2
+  let y := Ch02.HomogenizationErrorFinite Q n s.val .infinity 2
     (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)
-  let c := Real.rpow 3 (s.1 * (Int.toNat (n-k) : ℝ))
+  let c := Real.rpow 3 (s.val * (Int.toNat (n-k) : ℝ))
   have hx : 0 ≤ x := by
     unfold x Ch02.HomogenizationErrorOnCube Ch02.HomogenizationError
       Ch02.HomogenizationErrorFinite
@@ -668,7 +668,7 @@ theorem rootPointwise_descendant_infinity_two_le_parent
         (Ch02.scaleResponseAtScale_infinity_nonneg Q (by omega)
           (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) _
   have hc : 0 ≤ c := Real.rpow_nonneg (by norm_num) _
-  have hcSq : c ^ 2 = Real.rpow 3 (2 * s.1 * (Int.toNat (n-k) : ℝ)) := by
+  have hcSq : c ^ 2 = Real.rpow 3 (2 * s.val * (Int.toNat (n-k) : ℝ)) := by
     rw [show c ^ 2 = Real.rpow c (2 : ℝ) by simp]
     dsimp [c]
     rw [← Real.rpow_mul (by norm_num : 0 ≤ (3:ℝ))]

@@ -60,21 +60,21 @@ theorem abs_lt_of_isMildSolution_cutoff {c K B L T T' : ℝ} (hK : 0 < K) {f : S
     (D := fun t x => -(torusLap (w2 t) x + cutoffNonlin c K hK hf (t, x, u t x)))
     (continuous_neg.comp hu)
     (fun x => by
-      simp only [ContinuousMap.neg_apply, hu0]
+      simp only [neg_apply, hu0]
       exact (neg_le_abs _).trans_lt (hu₀L x))
     (fun t ht => (hdw t (hIcc t ht)).neg) (fun t ht => (hdw2 t (hIcc t ht)).neg)
     (fun t ht x => by simpa using (hdt t (hIoc t ht) x).fun_neg)
     (fun t ht x hx => by
-      simp only [ContinuousMap.neg_apply] at hx
+      simp only [neg_apply] at hx
       have hux : u t x = -L := by linarith
-      rw [torusLap_neg, ContinuousMap.neg_apply, cutoffNonlin_apply, hux,
+      rw [torusLap_neg, neg_apply, cutoffNonlin_apply, hux,
         truncCubic_eq hK (by rw [abs_neg, abs_of_nonneg hL0]; exact hLK)]
       have := cubic_add_pos (c := c) (v := -L) (hB t (Ioc_subset_Icc_self ht) x) (by linarith)
       linarith)
   intro t ht x
   have h1 := hupper t ht x
   have h2 := hlower t ht x
-  simp only [ContinuousMap.neg_apply] at h2
+  simp only [neg_apply] at h2
   exact abs_lt.2 ⟨by linarith, h1⟩
 
 /-- Two truncated solutions agree as long as the second stays below both truncation levels. -/

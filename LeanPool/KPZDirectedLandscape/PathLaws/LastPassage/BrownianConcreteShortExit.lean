@@ -37,7 +37,7 @@ private theorem measurable_shortExitBulkValue_zero (n : ℕ+) (T : ℝ≥0) :
       ⟨Real.toNNReal, continuous_real_toNNReal⟩).comp (continuous_apply _)
   change Measurable (fun g => shortExitBulkValue n 0 T zero_le g)
   simp only [shortExitBulkValue_zero]
-  exact (measurable_lastPassage_profiles (horizontalInterval T T.2)).comp hc.measurable
+  exact (measurable_lastPassage_profiles (horizontalInterval T T.val_nonneg)).comp hc.measurable
 
 private theorem brownian_path_comp_measurePreserving
     {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']

@@ -30,8 +30,9 @@ private def candidate22Natural28PackedCoeff : CompactQuaternaryCoefficients :=
 private def candidate22Natural28PackedStep : List Bool :=
   [false, false, true, true, false, false, true, false, false, true]
 
-private def candidate22Natural28PackedB000 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate22Natural28PackedB000`. -/
+private def candidate22Natural28PackedB000Chunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
       0x3b7666788e429e4cfc3e7051d557b6680c95f39048e5ce88,
       0xb7ea1801ccfee3067a267a7ea008b4cd3e075a41eec68aa34330e3f3c30cd64c,
       0xcc41a368f1b1a7af1508afd064af0e93f5123cb8cc0000000669d01a84655969,
@@ -114,8 +115,11 @@ private def candidate22Natural28PackedB000 : BitPlane.InitialBatch :=
           freelyPackedNat%[
               0x40000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 1 of the table `candidate22Natural28PackedB000`. -/
+private def candidate22Natural28PackedB000Chunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x1400000408082040a45000a0000001282801af814000455,
           0x420089840000e30002020600800010001741a811528846910000000820002080,
           0x0f20400020400402411a12540971012882000d0400000000000018a0000400c1,
@@ -210,8 +214,11 @@ private def candidate22Natural28PackedB000 : BitPlane.InitialBatch :=
               0x0000000000000000000000000000000300080000000000000000000000000000,
               0x0000000000082200000000000000000000000000000000000000000000000000,
               0x000000000c280a20001880292140000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 2 of the table `candidate22Natural28PackedB000`. -/
+private def candidate22Natural28PackedB000Chunk2 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x400000000000000002000004000000004000,
           0x0000000000008400000000100000000040000000000002000000200040000000,
           0x0008000000000004000080200000000400000000000000000000008040000010,
@@ -255,7 +262,11 @@ private def candidate22Natural28PackedB000 : BitPlane.InitialBatch :=
           freelyPackedNat%[
               0x40000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000002006000
-            ]]⟩,
+            ]]⟩
+
+private def candidate22Natural28PackedB000 : BitPlane.InitialBatch :=
+  ⟨⟨candidate22Natural28PackedB000Chunk0, candidate22Natural28PackedB000Chunk1,
+    candidate22Natural28PackedB000Chunk2,
       ⟨[],
         [freelyPackedNat%[
             0x1fe00061fffffffc0fffffffffffffffffffffffffffffff,

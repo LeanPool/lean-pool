@@ -487,7 +487,7 @@ theorem weak_gluing_slot_lift_entrance_traces {N H U : ℕ} (P : WeakPositivePar
     ∀ {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : ℕ} (i : ℕ)
       (G : GenStage D ScalarH Dm bw j₀) (π : CompIn G.comps → ℝ) (slot : OddSlot)
       (W : WeakPositiveSlot P i G π slot) (s : ℝ),
-      s ∈ Set.Icc (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1) →
+      s ∈ Set.Icc (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) →
       ∀ K L : ℕ, K ≤ P.slowOrder → L ≤ P.fastOrder + 1 →
         HasQuietEntranceTrace π W.coeff s 1 N H K L (fun hh => CI * P.S ^ hh) := by
   classical
@@ -542,10 +542,10 @@ def WeakSlotLiftQuiet {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     (c : WeakPassageInstance plan R) (i : ℕ) {U : ℕ}
     {P : WeakPositiveParameters A.Nw (A.Jw * A.Rw) U}
     (slotLifts : ∀ slot : OddSlot, WeakPositiveSlot P i (c.stage i)
-      (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) slot) : Prop :=
+      (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) slot) : Prop :=
   ∀ (slot : OddSlot) (g d : ℝ), 0 < d →
-    c.D.cellScaleSq i * weakSlotLeft c.D i slot.1 ≤ g →
-    g + d ≤ c.D.cellScaleSq i * weakSlotRight c.D i slot.1 →
+    c.D.cellScaleSq i * weakSlotLeft c.D i slot.val ≤ g →
+    g + d ≤ c.D.cellScaleSq i * weakSlotRight c.D i slot.val →
     Set.Icc g (g + d) ⊆ ocTrimmedQuietTimes c.D.α c.D.q c.D.Λ c.D.ζ i →
     IsQuietOn (slotLifts slot).Q.edge
       (fun t z => Real.sqrt (slotLifts slot).Q.η • (slotLifts slot).Q.v t z)
@@ -564,7 +564,7 @@ def WeakSlotLiftQuietStatement (plan : WeakPassagePlan) : Prop :=
         ∀ i, c.M < i → i ≤ c.M + A.Jw →
           WeakPositiveGeometry P i (c.stage i) ∧
           ∃ slotLifts : ∀ slot : OddSlot, WeakPositiveSlot P i (c.stage i)
-            (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) slot,
+            (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) slot,
             WeakSlotLiftQuiet c i slotLifts
 
 /-- The energy order and the coefficient multiplying the coarse energy after summing transition
@@ -913,7 +913,7 @@ theorem weak_gluing_slot_lift_quiet_of_native {plan : WeakPassagePlan}
     (c : WeakPassageInstance plan R) {i : ℕ} (hi : c.M < i) (hiJ : i ≤ c.M + A.Jw)
     {U : ℕ} {P : WeakPositiveParameters A.Nw (A.Jw * A.Rw) U}
     (slotLifts : ∀ slot : OddSlot, WeakPositiveSlot P i (c.stage i)
-      (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) slot) :
+      (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) slot) :
     WeakSlotLiftQuiet c i slotLifts := by
   intro slot g d hd hg hgd htrim
   let cs := c.D.cellScaleSq i
@@ -927,7 +927,7 @@ theorem weak_gluing_slot_lift_quiet_of_native {plan : WeakPassagePlan}
     exact weakData_cellScaleSq_pos c.D hΛ hζ
       (by rw [c.alpha, c.q_eq, c.base_eq, c.profile_eq, c.terminal]; exact c.band) i
   let S := Set.Icc (g / cs) ((g + d) / cs)
-  have hS : S ⊆ Set.Icc (weakSlotLeft c.D i slot.1) (weakSlotRight c.D i slot.1) := by
+  have hS : S ⊆ Set.Icc (weakSlotLeft c.D i slot.val) (weakSlotRight c.D i slot.val) := by
     intro t ht
     exact ⟨((le_div_iff₀ hcs).mpr (by simpa only [cs, mul_comm] using hg)).trans ht.1,
       ht.2.trans ((div_le_iff₀ hcs).mpr (by simpa only [cs, mul_comm] using hgd))⟩
@@ -942,8 +942,8 @@ theorem weak_gluing_slot_lift_quiet_of_native {plan : WeakPassagePlan}
   intro t ht z
   rw [(slotLifts slot).drift_eq]
   change Real.sqrt (slotLifts slot).Q.η •
-    ocPulseCellDrift c.D.α c.D.q c.D.Λ c.D.ζ i (c.D.kap i) slot.1 t z = 0
-  rw [weakNativeQuietDrift hΛ hζ (slotLifts slot).setting.ν_pos slot.2
+    ocPulseCellDrift c.D.α c.D.q c.D.Λ c.D.ζ i (c.D.kap i) slot.val t z = 0
+  rw [weakNativeQuietDrift hΛ hζ (slotLifts slot).setting.ν_pos slot.property
     (QuietAtlas.ocTrimmedQuietTimes_subset hΛ c.D.ζ i (hphys t ht)) z, smul_zero]
 
 end AVRegularity.Providers.WeakGen.Residual
@@ -1002,8 +1002,8 @@ theorem weak_gluing_slot_lift_transition_on_window {N H J Lr Acl r : ℕ}
     ∀ χ χi : ℝ → Vec 2 → Vec 2, (∀ t, IsChart (χ t) (χi t)) →
       (∀ t, ContDiff ℝ (⊤ : ℕ∞) (χ t)) → (∀ t, ContDiff ℝ (⊤ : ℕ∞) (χi t)) →
     ∀ g d : ℝ, 0 < d →
-      (D.eps i / Real.sqrt (D.kap i)) ^ 2 * weakSlotLeft D i slot.1 ≤ g →
-      g + d ≤ (D.eps i / Real.sqrt (D.kap i)) ^ 2 * weakSlotRight D i slot.1 →
+      (D.eps i / Real.sqrt (D.kap i)) ^ 2 * weakSlotLeft D i slot.val ≤ g →
+      g + d ≤ (D.eps i / Real.sqrt (D.kap i)) ^ 2 * weakSlotRight D i slot.val →
       (∀ t ∈ Set.Icc g (g + d),
         JetBound (χ t) (4 * (N + P.capMax) + 2 * Acl + 16 + r + 2) Dχ (D.eps (i - 1)) ∧
         JetBound (χi t) (4 * (N + P.capMax) + 2 * Acl + 16 + r + 2) Dχ (D.eps (i - 1))) →
@@ -1046,7 +1046,7 @@ theorem weak_gluing_slot_lift_transition_on_window {N H J Lr Acl r : ℕ}
     div_pos W.setting.e_pos (Real.sqrt_pos.mpr W.setting.ν_pos)
   have hℓ2 : 0 < (D.eps i / Real.sqrt (D.kap i)) ^ 2 := sq_pos_of_pos hℓ
   have ht : g / (D.eps i / Real.sqrt (D.kap i)) ^ 2 ∈
-      Set.Icc (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1) := by
+      Set.Icc (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) := by
     constructor
     · exact (le_div_iff₀ hℓ2).mpr (by simpa only [mul_comm] using hg)
     · exact (div_le_iff₀ hℓ2).mpr ((by linarith only [hd] : g ≤ g + d).trans
@@ -1057,12 +1057,12 @@ theorem weak_gluing_slot_lift_transition_on_window {N H J Lr Acl r : ℕ}
   have hK : 4 * (N + W.cap) + 2 * Acl + 16 + r ≤
       4 * (N + P.capMax) + 2 * Acl + 16 + r := by have := W.cap_le; omega
   have hb := weak_gluing_transition_label_on_window (hgate W.cap) W.Q π
-    (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1)
+    (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val)
     (D.eps i) (D.kap i) (D.kap (i - 1)) (D.eps (i - 1)) rs (D.eps (i - 1))
     (D.eps i / Real.sqrt (D.kap i)) (ocDStar D.q D.Λ i (D.kap i) (D.kap (i - 1)))
     (D.eps i / D.eps (i - 1)) (D.eps (i - 1) / D.eps (i - 1)) (D.eps (i - 1))
-    (EntryWeakProofs.pulseParallel slot.1)
-    (EntryWeakProofs.pulseShearProfile D.α D.q D.Λ i D.ζ (D.kap i) slot.1)
+    (EntryWeakProofs.pulseParallel slot.val)
+    (EntryWeakProofs.pulseShearProfile D.α D.q D.Λ i D.ζ (D.kap i) slot.val)
     _ _ W.price P.S hrs hrse heρ le_rfl
     (by simpa only [Nat.zero_add] using hsetting) he W.coeff
     (by simpa only [Nat.zero_add] using hseq) χ χi hchart hχ hχi g d hd hg hgd

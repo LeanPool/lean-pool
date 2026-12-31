@@ -48,9 +48,9 @@ kernel. -/
 def functionFieldNormalClosureConstantToBase :
     FunctionFieldNormalClosureConstantField K L →ₐ[K]
       FunctionFieldNormalClosureConstantBase K L where
-  toFun c := ⟨c.1, by
+  toFun c := ⟨c.val, by
     apply (IntermediateField.mem_fixedField_iff
-      (H := (functionFieldNormalClosureConstantRestriction K L).ker) c.1).mpr
+      (H := (functionFieldNormalClosureConstantRestriction K L).ker) c.val).mpr
     intro g hg
     exact (mem_functionFieldNormalClosureConstantRestriction_ker_iff
       K L g).mp hg c⟩
@@ -105,6 +105,9 @@ noncomputable instance functionFieldNormalClosure_isGalois_over_constantBase :
   infer_instance
 
 section Extension
+
+-- Find the scalar action of the kernel fixed field through its algebra structure first.
+attribute [local instance high] Algebra.toSMul
 
 variable (S : Type*) [Field S]
   [Algebra (FunctionFieldNormalClosureConstantField K L) S]

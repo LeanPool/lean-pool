@@ -127,7 +127,7 @@ def pushCoeff (P : MvPolynomial (Fin 2) R) : MvPolynomial (Fin 2) R' :=
   classical
   rw [pushCoeff, coeff_sum]
   simp only [coeff_monomial]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with h
   · rfl
   · rw [notMem_support_iff.mp h, map_zero]
@@ -167,7 +167,7 @@ theorem pushCoeff_binarySubst (M : Matrix (Fin 2) (Fin 2) ℤ) (P : MvPolynomial
     rw [notMem_support_iff.mp hd', mul_zero]
 
 def pushForm (n : ℕ) (P : ↥(BinaryForm R n)) :
-    ↥(BinaryForm R' n) := ⟨pushCoeff f P, pushCoeff_mem f n P.2⟩
+    ↥(BinaryForm R' n) := ⟨pushCoeff f P, pushCoeff_mem f n P.property⟩
 
 @[scoped simp] theorem coe_pushForm (n : ℕ) (P : ↥(BinaryForm R n)) :
     ((pushForm f n P : ↥(BinaryForm R' n)) : MvPolynomial (Fin 2) R') = pushCoeff f P := rfl
@@ -244,7 +244,7 @@ theorem coeff_intModel (P : MvPolynomial (Fin 2) ℚ) (d : Fin 2 →₀ ℕ) :
   classical
   rw [intModel, coeff_sum]
   simp only [coeff_monomial]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with h
   · rfl
   · rw [notMem_support_iff.mp h, Rat.num_zero]
@@ -272,8 +272,10 @@ theorem exists_isInt_zsmul (P : MvPolynomial (Fin 2) ℚ) : ∃ D : ℤ, D ≠ 0
   refine ⟨D, hD, fun d => ?_⟩
   by_cases hd : d ∈ P.support
   · obtain ⟨m, hm⟩ := h _ (Finset.mem_image_of_mem _ hd)
-    exact ⟨m, by rw [← Int.cast_smul_eq_zsmul ℚ D, coeff_smul, smul_eq_mul, hm]⟩
-  · exact ⟨0, by rw [← Int.cast_smul_eq_zsmul ℚ D, coeff_smul, notMem_support_iff.mp hd,
+    exact ⟨m, by
+      rw [← Int.cast_smul_eq_zsmul ℚ D, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, hm]⟩
+  · exact ⟨0, by rw [← Int.cast_smul_eq_zsmul ℚ D, AddMonoidAlgebra.coeff_smul_apply,
+      notMem_support_iff.mp hd,
       smul_zero]; simp⟩
 
 abbrev ιZQ : ℤ →+ ℚ := (Int.castRingHom ℚ).toAddMonoidHom
@@ -296,7 +298,7 @@ theorem coe_pushForm_ι (n : ℕ) (P : ↥(BinaryForm ℤ n)) :
 theorem exists_eq_pushForm_of_isInt (n : ℕ) {Q : ↥(BinaryForm ℚ n)}
     (hQ : IsInt (Q : MvPolynomial (Fin 2) ℚ)) :
     ∃ P : ↥(BinaryForm ℤ n), pushForm ιZQ n P = Q := by
-  refine ⟨⟨intModel Q, intModel_mem n Q.2⟩, Subtype.ext ?_⟩
+  refine ⟨⟨intModel Q, intModel_mem n Q.property⟩, Subtype.ext ?_⟩
   rw [coe_pushForm_ι]
   exact map_intModel hQ
 

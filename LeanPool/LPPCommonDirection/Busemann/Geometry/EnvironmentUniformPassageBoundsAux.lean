@@ -132,7 +132,7 @@ theorem ae_uniform_interior_neighbor_bounds
   have hBmInt (h : SupportTilt g) (x y : Lattice) : Integrable (Bm h x y) P :=
     (hInt h x y).1
   have hBmMean (h : SupportTilt g) (j : Fin 2) :
-      (∫ s, Bm h 0 (finiteEdgeStep j) s ∂P) = -finiteTiltCoordinate h.1 j := by
+      (∫ s, Bm h 0 (finiteEdgeStep j) s ∂P) = -finiteTiltCoordinate h.val j := by
     fin_cases j
     · simpa [finiteEdgeStep, finiteTiltCoordinate] using (hMeans h 0).1
     · simpa [finiteEdgeStep, finiteTiltCoordinate] using (hMeans h 0).2.2.1
@@ -148,28 +148,28 @@ theorem ae_uniform_interior_neighbor_bounds
       let qL := interiorDirection (ε : ℝ) he0 (by linarith only [heHalf])
       let qR := interiorDirection (1 - (ε : ℝ)) (by linarith only [heHalf])
         (by linarith only [he0])
-      have hl0 : 0 < ((leftEndpoint qL).1.1 : ℝ) :=
-        NNReal.coe_pos.mpr (leftEndpoint qL).2.1
-      have hl1 : ((leftEndpoint qL).1.1 : ℝ) < 1 := by
-        have h2 : 0 < ((leftEndpoint qL).1.2 : ℝ) :=
-          NNReal.coe_pos.mpr (leftEndpoint qL).2.2.1
-        linarith only [(leftEndpoint qL).2.2.2, h2]
-      have hr0 : 0 < ((rightEndpoint qR).1.1 : ℝ) :=
-        NNReal.coe_pos.mpr (rightEndpoint qR).2.1
-      have hr1 : ((rightEndpoint qR).1.1 : ℝ) < 1 := by
-        have h2 : 0 < ((rightEndpoint qR).1.2 : ℝ) :=
-          NNReal.coe_pos.mpr (rightEndpoint qR).2.2.1
-        linarith only [(rightEndpoint qR).2.2.2, h2]
-      let tL := interiorDirection (((leftEndpoint qL).1.1 : ℝ) / 2)
+      have hl0 : 0 < ((leftEndpoint qL).val.1 : ℝ) :=
+        NNReal.coe_pos.mpr (leftEndpoint qL).property.1
+      have hl1 : ((leftEndpoint qL).val.1 : ℝ) < 1 := by
+        have h2 : 0 < ((leftEndpoint qL).val.2 : ℝ) :=
+          NNReal.coe_pos.mpr (leftEndpoint qL).property.2.1
+        linarith only [(leftEndpoint qL).property.2.2, h2]
+      have hr0 : 0 < ((rightEndpoint qR).val.1 : ℝ) :=
+        NNReal.coe_pos.mpr (rightEndpoint qR).property.1
+      have hr1 : ((rightEndpoint qR).val.1 : ℝ) < 1 := by
+        have h2 : 0 < ((rightEndpoint qR).val.2 : ℝ) :=
+          NNReal.coe_pos.mpr (rightEndpoint qR).property.2.1
+        linarith only [(rightEndpoint qR).property.2.2, h2]
+      let tL := interiorDirection (((leftEndpoint qL).val.1 : ℝ) / 2)
         (by positivity) (by linarith only [hl1])
-      let tR := interiorDirection ((((rightEndpoint qR).1.1 : ℝ) + 1) / 2)
+      let tR := interiorDirection ((((rightEndpoint qR).val.1 : ℝ) + 1) / 2)
         (by linarith only [hr0]) (by linarith only [hr1])
       have hLeftFace : ∀ ζ ∈ supportFace g (hL qL),
-          ((leftEndpoint qL).1.1 : ℝ) ≤ (ζ.1.1 : ℝ) := by
+          ((leftEndpoint qL).val.1 : ℝ) ≤ (ζ.val.1 : ℝ) := by
         intro ζ hζ
         exact_mod_cast ((hInterval qL ζ).mp (Or.inl hζ)).1
       have hRightFace : ∀ ζ ∈ supportFace g (hR qR),
-          (ζ.1.1 : ℝ) ≤ ((rightEndpoint qR).1.1 : ℝ) := by
+          (ζ.val.1 : ℝ) ≤ ((rightEndpoint qR).val.1 : ℝ) := by
         intro ζ hζ
         exact_mod_cast ((hInterval qR ζ).mp (Or.inr hζ)).2
       have hGapL := support_tilt_strict_axis_gaps_of_absolute_moment
@@ -181,17 +181,17 @@ theorem ae_uniform_interior_neighbor_bounds
           g hgcont hconc hhom qL (leftEndpoint qL) tL (hL qL) (hL tL)
           (hExtreme qL).1 (fun k hk => ((hExtreme qL).2.2 k hk).1)
           hLeftFace (hExtreme tL).1
-          (by change ((leftEndpoint qL).1.1 : ℝ) / 2 < _; linarith only [hl0])
+          (by change ((leftEndpoint qL).val.1 : ℝ) / 2 < _; linarith only [hl0])
           hGapL.1 hGapL.2
       obtain ⟨θR, hθR0, hθR1, hqθR, hθRface⟩ :=
         exists_strict_threshold_right_of_maximal_support_face
           g hgcont hconc hhom qR (rightEndpoint qR) tR (hR qR) (hR tR)
           (hExtreme qR).2.1 (fun k hk => ((hExtreme qR).2.2 k hk).2)
           hRightFace (hExtreme tR).2.1
-          (by change _ < (((rightEndpoint qR).1.1 : ℝ) + 1) / 2; linarith only [hr1])
+          (by change _ < (((rightEndpoint qR).val.1 : ℝ) + 1) / 2; linarith only [hr1])
           hGapR.1 hGapR.2
       have hθL0 : 0 < θL :=
-        lt_trans (NNReal.coe_pos.mpr tL.2.1) (hθLface tL (hExtreme tL).1)
+        lt_trans (NNReal.coe_pos.mpr tL.property.1) (hθLface tL (hExtreme tL).1)
       change θL < (ε : ℝ) at hθLq
       change 1 - (ε : ℝ) < θR at hqθR
       have hLeft := ae_native_uniform_passage_difference_bounds_right_of_support_face

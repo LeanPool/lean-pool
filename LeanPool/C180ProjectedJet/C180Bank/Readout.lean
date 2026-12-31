@@ -39,6 +39,7 @@ theorem line_power {ι : Type*} [Fintype ι] (k : Lattice ι) (c : ℂ) (k0 : k 
     classical
     change (single l a).coeff 0 = _
     rw [coeff_single, Finsupp.single_apply]
+    simp [eq_comm]
   rw [eq]
   simp only [map_add, st, ite_eq_right e, ite_eq_right f, ite_true, zero_add, add_zero,
     Complex.ofReal_mul,
@@ -47,8 +48,9 @@ theorem line_power {ι : Type*} [Fintype ι] (k : Lattice ι) (c : ℂ) (k0 : k 
 
 theorem reflected_mode {ι : Type*} [Fintype ι] (k : Lattice ι) (x : Torus ι) :
     monomial (-k) x = conj (monomial k x) := by
-  change (∏ i : ι, fourier (-(k i)) (x i)) = conj (∏ i : ι, fourier (k i) (x i))
-  simp only [map_prod, fourier_neg]
+  change (∏ i : ι, AddCircle.fourier (-(k i)) (x i)) =
+    conj (∏ i : ι, AddCircle.fourier (k i) (x i))
+  simp only [map_prod, AddCircle.fourier_neg]
 
 theorem actual_tone_real {ι : Type*} [Fintype ι] (k : Lattice ι) (c : ℂ) (x : Torus ι) :
     (physical (AddMonoidHom.id _) (tone k c) x).im = 0 := by

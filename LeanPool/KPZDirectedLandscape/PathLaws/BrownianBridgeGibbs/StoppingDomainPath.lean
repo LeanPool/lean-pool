@@ -56,16 +56,16 @@ theorem bridgePathFiltration_eq_comap_prefix {T c : ℝ≥0} (hc : c ≤ T) :
   apply le_antisymm
   · apply iSup_le
     intro t
-    apply le_iSup_of_le (⟨(t.1 : ℝ), t.1.coe_nonneg, t.2⟩ : Set.Icc (0 : ℝ) (c : ℝ))
-    have ht : min t.1 T = t.1 := min_eq_left (t.2.trans hc)
+    apply le_iSup_of_le (⟨(t.val : ℝ), t.val.coe_nonneg, t.property⟩ : Set.Icc (0 : ℝ) (c : ℝ))
+    have ht : min t.val T = t.val := min_eq_left (t.property.trans hc)
     simp only [MeasurableSpace.comap_comp, Function.comp_def, bridgePathExtension,
       ContinuousMap.coe_mk, ht, prefixPath]
     exact le_rfl
   · apply iSup_le
     intro u
-    apply le_iSup_of_le (⟨NNReal.mk u.1 u.2.1, u.2.2⟩ : Set.Iic c)
-    have ht : min (NNReal.mk u.1 u.2.1) T = NNReal.mk u.1 u.2.1 :=
-      min_eq_left (show NNReal.mk u.1 u.2.1 ≤ T from u.2.2.trans hc)
+    apply le_iSup_of_le (⟨NNReal.mk u.val u.property.1, u.property.2⟩ : Set.Iic c)
+    have ht : min (NNReal.mk u.val u.property.1) T = NNReal.mk u.val u.property.1 :=
+      min_eq_left (show NNReal.mk u.val u.property.1 ≤ T from u.property.2.trans hc)
     simp only [MeasurableSpace.comap_comp, Function.comp_def, bridgePathExtension,
       ContinuousMap.coe_mk, ht, prefixPath]
     rfl
@@ -74,8 +74,8 @@ theorem bridgePathFiltration_eq_comap_prefix {T c : ℝ≥0} (hc : c ≤ T) :
 Source: KM-OUTLINE-INT, §2, stopping domain in Rise. -/
 def movingSuffixData {T A : ℝ≥0} (hA : A < T) (y : ℝ) (q : Set.Iic A × 𝓟[T]) :
     {l : ℝ // 0 < l} × (ℝ × ℝ) :=
-  (⟨(T : ℝ) - q.1.1, sub_pos.mpr (show (q.1.1 : ℝ) < T from q.1.2.trans_lt hA)⟩,
-    (q.2 ⟨q.1.1, q.1.1.coe_nonneg, q.1.2.trans hA.le⟩, y))
+  (⟨(T : ℝ) - q.1.val, sub_pos.mpr (show (q.1.val : ℝ) < T from q.1.property.trans_lt hA)⟩,
+    (q.2 ⟨q.1.val, q.1.val.coe_nonneg, q.1.property.trans hA.le⟩, y))
 
 /-- Moving suffix data depend continuously on time and path.
 Source: KM-OUTLINE-INT, §2, stopping domain in Rise. -/
@@ -83,11 +83,12 @@ theorem continuous_movingSuffixData {T A : ℝ≥0} (hA : A < T) (y : ℝ) :
     Continuous (movingSuffixData hA y) := by
   apply Continuous.prodMk
   · apply Continuous.subtype_mk
-    change Continuous (fun q : Set.Iic A × 𝓟[T] => (T : ℝ) - q.1.1)
+    change Continuous (fun q : Set.Iic A × 𝓟[T] => (T : ℝ) - q.1.val)
     fun_prop
   · apply Continuous.prodMk _ continuous_const
     have ht : Continuous (fun q : Set.Iic A × 𝓟[T] =>
-        (⟨(q.1.1 : ℝ), q.1.1.coe_nonneg, q.1.2.trans hA.le⟩ : Set.Icc (0 : ℝ) (T : ℝ))) := by
+        (⟨(q.1.val : ℝ), q.1.val.coe_nonneg,
+            q.1.property.trans hA.le⟩ : Set.Icc (0 : ℝ) (T : ℝ))) := by
       apply Continuous.subtype_mk
       fun_prop
     exact Continuous.eval continuous_snd ht

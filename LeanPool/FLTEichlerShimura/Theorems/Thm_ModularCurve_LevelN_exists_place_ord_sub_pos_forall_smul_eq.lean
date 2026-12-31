@@ -193,14 +193,15 @@ def ordValuation (τ₀ : ℍ) : Valuation (ring N) (WithZero (Multiplicative �
     · rw [ordFun_zero' N τ₀ hG, ordFun_zero' N τ₀ (by simp [hG]), mul_zero]
     have hFG : ((F * G : ring N) : ℍ → ℂ) ≠ 0 := by
       intro h
-      rcases eq_zero_or_eq_zero_of_mul_eq_zero N F.2 G.2 (by simpa using h) with h' | h'
+      rcases eq_zero_or_eq_zero_of_mul_eq_zero N F.property G.property (by simpa using h) with h' |
+          h'
       · exact hF h'
       · exact hG h'
     rw [ordFun_of_ne_zero N τ₀ hF, ordFun_of_ne_zero N τ₀ hG, ordFun_of_ne_zero N τ₀ hFG,
       ← WithZero.exp_add]
     congr 1
     rw [show ((F * G : ring N) : ℍ → ℂ) = (F : ℍ → ℂ) * (G : ℍ → ℂ) from rfl,
-      ordAt_mul N F.2 G.2 hF hG]
+      ordAt_mul N F.property G.property hF hG]
     push_cast
     ring
   map_add_le_max' F G := by
@@ -219,7 +220,7 @@ def ordValuation (τ₀ : ℍ) : Valuation (ring N) (WithZero (Multiplicative �
       rw [this, ordFun_zero' N τ₀ hG]
       exact le_max_left _ _
     rw [ordFun_of_ne_zero N τ₀ hF, ordFun_of_ne_zero N τ₀ hG, ordFun_of_ne_zero N τ₀ hFG]
-    have hmin := min_ordAt_le_ordAt_add N F.2 G.2 hF hG (by simpa using hFG) τ₀
+    have hmin := min_ordAt_le_ordAt_add N F.property G.property hF hG (by simpa using hFG) τ₀
     rw [show ((F + G : ring N) : ℍ → ℂ) = (F : ℍ → ℂ) + (G : ℍ → ℂ) from rfl]
     rcases le_total (ordAt τ₀ (F : ℍ → ℂ)) (ordAt τ₀ (G : ℍ → ℂ)) with h | h
     · rw [min_eq_left h] at hmin
@@ -286,13 +287,13 @@ theorem jSub_ne_zero (τ₀ : ℍ) : (jSub N τ₀ : ring N) ≠ 0 := by
 
 theorem ordAt_jSub_pos (τ₀ : ℍ) : 0 < ordAt τ₀ ((jSub N τ₀ : ring N) : ℍ → ℂ) := by
   have hne : ((jSub N τ₀ : ring N) : ℍ → ℂ) ≠ 0 := fun h => jSub_ne_zero N τ₀ (Subtype.ext h)
-  have hcast := ordAt_cast N (jSub N τ₀).2 hne τ₀
+  have hcast := ordAt_cast N (jSub N τ₀).property hne τ₀
   by_contra h0
   push Not at h0
   have h0' : ordAt τ₀ ((jSub N τ₀ : ring N) : ℍ → ℂ) = 0 := Nat.le_zero.mp h0
   rw [h0', Nat.cast_zero, eq_comm, analyticOrderAt_eq_zero] at hcast
   rcases hcast with h | h
-  · exact h (analyticAt_ext N (jSub N τ₀).2 τ₀)
+  · exact h (analyticAt_ext N (jSub N τ₀).property τ₀)
   · apply h
     rw [ext_apply_coe, coe_jSub]
     simp
@@ -401,7 +402,7 @@ theorem moeb_denom_ne_zero (δ : SL(2, ℤ)) (τ : ℍ) :
   have hre := congrArg Complex.re h
   simp only [Complex.intCast_re, zero_mul, Complex.zero_re, hc', Int.cast_zero, zero_add] at hre
   have hd' : (δ 1 1 : ℤ) = 0 := by exact_mod_cast hre
-  have hdet := δ.2
+  have hdet := δ.property
   rw [Matrix.det_fin_two, hc', hd'] at hdet
   simp at hdet
 
@@ -424,7 +425,7 @@ theorem hasDerivAt_moeb (δ : SL(2, ℤ)) (τ : ℍ) :
   have h := hnum.div hden' hden
   have hdet : ((δ 0 0 : ℤ) : ℂ) * ((δ 1 1 : ℤ) : ℂ) - ((δ 0 1 : ℤ) : ℂ) * ((δ 1 0 : ℤ) : ℂ) = 1 :=
     by
-    have := δ.2
+    have := δ.property
     rw [Matrix.det_fin_two] at this
     exact_mod_cast this
   convert h using 1 <;> try rfl
@@ -505,8 +506,8 @@ theorem ordValuationK_algEquiv (τ₀ : ℍ) (δ : SL(2, ℤ)) (hδ : δ • τ�
     (x : K) : ordValuationK N K τ₀ (φ x) = ordValuationK N K τ₀ x := by
   obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := ring N) x
   rw [map_div₀, map_div₀, map_div₀]
-  have ha := hφ (a : ℍ → ℂ) a.2
-  have hb' := hφ (b : ℍ → ℂ) b.2
+  have ha := hφ (a : ℍ → ℂ) a.property
+  have hb' := hφ (b : ℍ → ℂ) b.property
   simp only [Subtype.coe_eta] at ha hb'
   rw [ha, hb', ordValuationK_algebraMap, ordValuationK_algebraMap, ordValuationK_algebraMap,
     ordValuationK_algebraMap, ordFun_comp_smul N τ₀ δ hδ a, ordFun_comp_smul N τ₀ δ hδ b]

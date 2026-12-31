@@ -616,7 +616,7 @@ theorem expandAliceRep_mem (X : Matrix α α S.aliceAlg) :
     exact ⟨(y, b), ((S.expandStrategyAux e he).F_pos y b).isSelfAdjoint.star_eq.symm⟩
   · rintro _ ⟨⟨y, b⟩, rfl⟩
     exact commute_toCLM_liftLeft_liftRight (X.map S.aliceAlg.subtype) (S.expandBobMat y b)
-      fun a a' b₁ b₂ => S.commute_expandBobMat_apply (X a a').2 y b b₁ b₂
+      fun a a' b₁ b₂ => S.commute_expandBobMat_apply (X a a').property y b b₁ b₂
 
 /-- **The first player's algebra of the strategy is the first player's algebra of the
 extension**: every operator commuting with the second player's operators is `X ⊗ 1_β` for a matrix
@@ -659,7 +659,7 @@ theorem expandAliceHom_bijective : Function.Bijective (S.expandAliceHom e he) :=
   refine ⟨fun X X' h => ?_, fun T => ?_⟩
   · exact Matrix.map_injective Subtype.val_injective
       (toCLM_liftLeft_injective (congrArg Subtype.val h))
-  · obtain ⟨X, hX⟩ := S.exists_expandAliceRep_eq e he T.2
+  · obtain ⟨X, hX⟩ := S.exists_expandAliceRep_eq e he T.property
     exact ⟨X, Subtype.ext hX⟩
 
 /-- **The first player's algebra of the strategy is the matrix algebra `M_α(𝒜)`** over the first
@@ -682,7 +682,7 @@ theorem expandBobRep_mem (Y : Matrix β β S.bobAlg) :
   refine mem_centralizer_of_forall_commute (fun g hg => star_mem hg) fun g hg => ?_
   obtain ⟨X, rfl⟩ := S.exists_expandAliceRep_eq e he hg
   exact (commute_toCLM_liftLeft_liftRight (X.map S.aliceAlg.subtype) (Y.map S.bobAlg.subtype)
-    fun a a' b b' => S.commute_of_mem (X a a').2 (Y b b').2).symm
+    fun a a' b b' => S.commute_of_mem (X a a').property (Y b b').property).symm
 
 /-- **The second player's algebra of the strategy is the second player's algebra of the
 extension**: every operator commuting with the first player's algebra of the strategy is `1_α ⊗ Y`
@@ -719,7 +719,7 @@ theorem expandBobHom_bijective : Function.Bijective (S.expandBobHom e he) := by
   refine ⟨fun Y Y' h => ?_, fun T => ?_⟩
   · exact Matrix.map_injective Subtype.val_injective
       (toCLM_liftRight_injective (congrArg Subtype.val h))
-  · obtain ⟨Y, hY⟩ := S.exists_expandBobRep_eq e he T.2
+  · obtain ⟨Y, hY⟩ := S.exists_expandBobRep_eq e he T.property
     exact ⟨Y, Subtype.ext hY⟩
 
 /-- **The second player's algebra of the strategy is the matrix algebra `M_β(ℬ)`** over the second

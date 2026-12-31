@@ -158,7 +158,7 @@ theorem exists_goodOpen_of_mem_V (hS : IsClosedSurface S) (G : Drawing S) {z : S
     · have hleaf : ∀ f ∈ G.E, f ≠ e → z ∉ closure f := by
         intro f hf hfe hzf
         obtain ⟨b', hb'⟩ := exists_end_eq hγ hf hzV hzf
-        have := congrArg (fun k : halfEdges G γ z => k.1.1)
+        have := congrArg (fun k : halfEdges G γ z => k.val.1)
           (hss.elim ⟨(f, b'), hf, hb'⟩ ⟨(e, b), he, hb⟩)
         exact hfe this
       have hzcl : z ∈ closure e := by
@@ -184,7 +184,7 @@ theorem exists_goodOpen_of_mem_V (hS : IsClosedSurface S) (G : Drawing S) {z : S
             have h₂ : z ∈ closure e ∩ G.V := ⟨hzcl, hzV⟩
             rw [hu] at h₁ h₂
             exact h₁.trans h₂.symm
-          have := congrArg (fun k : halfEdges G γ z => k.1.2)
+          have := congrArg (fun k : halfEdges G γ z => k.val.2)
             (hss.elim ⟨(e, true), he, hend true⟩ ⟨(e, false), he, hend false⟩)
           simp at this
       obtain ⟨u, huz, hcap, hL⟩ := hnot_loop
@@ -208,7 +208,7 @@ theorem pathsHomotopic_of_mem_disc {D : Set S} (hD : IsClosedDisc D) {a b : S}
   have hb : b ∈ D := by simpa using hp 1
   exact (hD.isSimplyConnectedSet.pathsHomotopic
     (pathCod p ha hb hp) (pathCod q ha hb hq)).map
-    (f := (⟨Subtype.val, continuous_subtype_val⟩ : C(D, S)))
+    (f := (⟨Subtype.val, continuous_subtypeVal⟩ : C(D, S)))
 
 theorem path_trans_mem {A : Set S} {a b c : S} {p : Path a b} {q : Path b c}
     (hp : ∀ u, p u ∈ A) (hq : ∀ u, q u ∈ A) (u : I) : (p.trans q) u ∈ A := by
@@ -398,13 +398,13 @@ theorem exists_homotopic_normal_path (hS : IsClosedSurface S) (G : Drawing S) {a
     ∃ q : Path a b, p.Homotopic q ∧ ∀ u, q u ∈ (G.U \ G.V)ᶜ := by
   have : T2Space S := hS.2.1
   let good : Set I → Prop := fun W => IsOpen W ∧ ∃ U : Set S, GoodOpen G U ∧ ∀ t ∈ W, p t ∈ U
-  have hcover : (univ : Set I) ⊆ ⋃ W : {W : Set I // good W}, W.1 := by
+  have hcover : (univ : Set I) ⊆ ⋃ W : {W : Set I // good W}, W.val := by
     intro t _
     obtain ⟨U, htU, hGU⟩ := exists_goodOpen hS G (p t)
     exact mem_iUnion.mpr ⟨⟨p ⁻¹' U, hGU.1.preimage p.continuous, U, hGU, fun _ hw => hw⟩, htU⟩
   obtain ⟨t, ht0, htmono, ⟨n₀, hn₀⟩, htW⟩ :=
     exists_monotone_Icc_subset_open_cover_unitInterval
-      (fun W : {W : Set I // good W} => W.2.1) hcover
+      (fun W : {W : Set I // good W} => W.property.1) hcover
   have key : ∀ n (U : Set S), GoodOpen G U → p (t n) ∈ U →
       ∃ (x : S) (α : Path (p (t n)) x) (q : Path (p 0) x),
         x ∈ U \ G.U ∧ (∀ u, α u ∈ U) ∧ (∀ u, q u ∈ (G.U \ G.V)ᶜ) ∧
@@ -547,8 +547,8 @@ theorem exists_homotopic_normal_curve [ConnectedSpace S] (hS : IsClosedSurface S
 /-- Every `O`-arc in a Hausdorff space is solid (`IsSolid`). -/
 theorem IsOArc.isSolid [T2Space S] {F : Set S} (hF : IsOArc F) : IsSolid F := by
   obtain ⟨φ⟩ := hF
-  let f : I → S := fun t => (φ (arcParam 1 t)).1
-  have hf : Continuous f := continuous_subtype_val.comp (φ.continuous.comp (arcParam 1).continuous)
+  let f : I → S := fun t => (φ (arcParam 1 t)).val
+  have hf : Continuous f := continuous_subtypeVal.comp (φ.continuous.comp (arcParam 1).continuous)
   have hrange : F = range f := by
     ext x
     constructor
@@ -556,7 +556,7 @@ theorem IsOArc.isSolid [T2Space S] {F : Set S} (hF : IsOArc F) : IsSolid F := by
       obtain ⟨t, ht⟩ := arcParam_surjective 1 (φ.symm ⟨x, hx⟩)
       exact ⟨t, by simp [f, ht]⟩
     · rintro ⟨t, rfl⟩
-      exact (φ (arcParam 1 t)).2
+      exact (φ (arcParam 1 t)).property
   rw [hrange]
   exact ⟨isLocallyArcConnected_of_locJoin fun x hx => locJoin_range hf hx,
     (isCompact_range hf).isClosed⟩
@@ -570,7 +570,7 @@ theorem gm07_alpha_exists_core : GraphMinor.GM19.GM07AlphaExistsStatement.{u} :=
   obtain ⟨F₀, hF₀_oarc, hF₀_not_null⟩ :=
     GraphMinor.GM19.exists_not_nullHomotopic hS hbd hsph
   obtain ⟨e₀⟩ := hF₀_oarc
-  let φ₀ : C(Circle, S) := ⟨fun z => (e₀ z).1, continuous_subtype_val.comp e₀.continuous⟩
+  let φ₀ : C(Circle, S) := ⟨fun z => (e₀ z).val, continuous_subtypeVal.comp e₀.continuous⟩
   have hφ₀_not_null : ¬ ClosedCurveIsNullHomotopicIn univ φ₀ := fun h => hF₀_not_null ⟨e₀, h⟩
   obtain ⟨ψ, hψ_norm, hhom⟩ := exists_homotopic_normal_curve hS_closed G φ₀
   have hψ_not_null : ¬ ClosedCurveIsNullHomotopicIn univ ψ := fun h =>
@@ -578,7 +578,7 @@ theorem gm07_alpha_exists_core : GraphMinor.GM19.GM07AlphaExistsStatement.{u} :=
   obtain ⟨F, hF_oarc, hF_sub, hF_not_null⟩ := theorem_11_2_proof hS ψ hψ_not_null
   have hF_ne : F.Nonempty := by
     obtain ⟨φF⟩ := hF_oarc
-    exact ⟨(φF 1).1, (φF 1).2⟩
+    exact ⟨(φF 1).val, (φF 1).property⟩
   refine ⟨F, IsOArc.isSolid hF_oarc,
     ⟨hF_ne, IsArcConnected.isPreconnected (IsOArc.isArcConnected hF_oarc)⟩,
     fun x ⟨hxF, hxU⟩ => by_contra fun hxV => hψ_norm (hF_sub hxF) ⟨hxU, hxV⟩, ?_⟩

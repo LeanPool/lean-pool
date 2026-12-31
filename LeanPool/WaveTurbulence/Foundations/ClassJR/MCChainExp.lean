@@ -206,27 +206,25 @@ abbrev ChainIdx : Type := Finset V × Finset V × (Σ _ : Finset ℕ, Finset ℕ
 /-- **A chain with a bottom coefficient has the expansion (maincoef3)** (DH21 Proposition 5.1,
 Case 2, L1121–L1150, (newexp4)). -/
 theorem MCExp.chain {θ a b A : ℝ} (hθ0 : 0 ≤ θ) (hθ1 : θ < 1) (ha : 0 < a) (hb : 0 ≤ b)
-    (hab1 : a + b < 1) (hab : a + b ≤ θ) (hA : A1 ≤ A)
-    {σ : ℕ → V} {ε : ℕ → ℤ} (hε : ∀ j, ε j = 1 ∨ ε j = -1) {ζ : V → ℤ} {c : LegalCode}
+    (hab1 : a + b < 1) (hab : a + b ≤ θ) (hA : A1 ≤ A) {σ : ℕ → V} {ε : ℕ → ℤ}
+    (hε : ∀ j, ε j = 1 ∨ ε j = -1) {ζ : V → ℤ} {c : LegalCode}
     (hζ : ∀ j ∈ Set.Ico 0 c.size, ζ (σ j) = ε j) (hc : c ≠ .nil)
-    (hinj : Set.InjOn σ (Set.Ico 0 c.size))
-    {S : ℕ → Finset V} {N : ℕ → ℝ} {F : ℕ → (V → ℝ) → ℝ → ℝ → ℂ}
-    (hF : ∀ j ∈ Set.Ico 0 c.size, MCExp θ a b A (N j) ζ (S j) (F j))
+    (hinj : Set.InjOn σ (Set.Ico 0 c.size)) {S : ℕ → Finset V} {N : ℕ → ℝ}
+    {F : ℕ → (V → ℝ) → ℝ → ℝ → ℂ} (hF : ∀ j ∈ Set.Ico 0 c.size, MCExp θ a b A (N j) ζ (S j) (F j))
     {Sb : Finset V} {Nb : ℝ} {G : (V → ℝ) → ℝ → ℝ → ℂ} (hG : MCExp θ a b A Nb ζ Sb G)
     (hSS : ∀ j ∈ Set.Ico 0 c.size, ∀ k ∈ Set.Ico 0 c.size, j ≠ k → Disjoint (S j) (S k))
     (hSb : ∀ j ∈ Set.Ico 0 c.size, Disjoint (S j) Sb)
     (hσS : ∀ j ∈ Set.Ico 0 c.size, ∀ k ∈ Set.Ico 0 c.size, σ k ∉ S j)
-    (hσb : ∀ k ∈ Set.Ico 0 c.size, σ k ∉ Sb) :
-    MCExp θ a b A (2 ^ (c.size + 1) * Nchain θ a b c N Nb) ζ
-      (unionS S 0 c.size ∪ Sb ∪ (Finset.Ico 0 c.size).image σ)
-      (fun α t s => chainT σ ε c 0 F α t (fun t' => G α t' s)) := by
+    (hσb : ∀ k ∈ Set.Ico 0 c.size, σ k ∉ Sb) : MCExp θ a b A
+    (2 ^ (c.size + 1) * Nchain θ a b c N Nb) ζ
+    (unionS S 0 c.size ∪ Sb ∪ (Finset.Ico 0 c.size).image σ)
+    (fun α t s => chainT σ ε c 0 F α t (fun t' => G α t' s)) := by
   classical
   have hA0 : 0 ≤ A := A1_nonneg.trans hA
   -- the expansions of the pairs and of the bottom
   have hFex : ∀ j, ∃ Gj : Finset V → (V → ℝ) → ℝ → ℝ → ℂ, j ∈ Set.Ico 0 c.size →
-      (∀ Z ⊆ S j, MCRep θ a b A (N j) (↑(S j \ Z)) (Gj Z)) ∧
-      ∀ α t s, t ∈ Icc (0 : ℝ) 1 → s ∈ Icc (0 : ℝ) 1 →
-        F j α t s = ∑ Z ∈ (S j).powerset, (∏ z ∈ Z, PhiZ ζ z (α z)) * Gj Z α t s := by
+      (∀ Z ⊆ S j, MCRep θ a b A (N j) (↑(S j \ Z)) (Gj Z)) ∧ ∀ α t s, t ∈ Icc (0 : ℝ) 1 → s ∈ Icc
+      (0 : ℝ) 1 → F j α t s = ∑ Z ∈ (S j).powerset, (∏ z ∈ Z, PhiZ ζ z (α z)) * Gj Z α t s := by
     intro j
     by_cases hj : j ∈ Set.Ico 0 c.size
     · obtain ⟨Gj, h1, h2⟩ := hF j hj
@@ -238,30 +236,25 @@ theorem MCExp.chain {θ a b A : ℝ} (hθ0 : 0 ≤ θ) (hθ1 : θ < 1) (ha : 0 <
     ((hGp j hj).1 ∅ (Finset.empty_subset _)).nonneg
   have hNb : 0 ≤ Nb := (hGb ∅ (Finset.empty_subset _)).nonneg
   -- the fixed-mask theorem for every pair of masks
-  have hT1 : ∀ p : Finset V × Finset V,
-      ∃ T : Finset ℕ → Finset ℕ → Bool → (V → ℝ) → ℝ → ℝ → ℂ,
-        (∀ Y ⊆ adjSet c 0, ∀ Y' ⊆ Y, ∀ pc, MCRep θ a b A (Nchain θ a b c N Nb)
-          ((⋃ j ∈ Set.Ico 0 c.size, (↑(S j \ (p.1 ∩ S j)) : Set V)) ∪ ↑(Sb \ (p.2 ∩ Sb)) ∪
-            σ '' (Set.Ico 0 c.size \ ↑Y')) (T Y Y' pc)) ∧
-        ∀ α t s, t ∈ Icc (0 : ℝ) 1 → s ∈ Icc (0 : ℝ) 1 →
-          chainT σ ε c 0 (fun j => Gp j (p.1 ∩ S j)) α t (fun t' => Gb (p.2 ∩ Sb) α t' s) =
-            ∑ Y ∈ (adjSet c 0).powerset, ∑ Y' ∈ Y.powerset,
-              (∏ j ∈ Y', PhiZ ζ (σ j) (α (σ j))) * (T Y Y' true α t s + T Y Y' false α t s) :=
-    fun p => MCRep.chainOne hθ0 hθ1 ha hb hab1 hab hA hε hζ hc hinj
-      (S := fun j => ↑(S j \ (p.1 ∩ S j))) (N := N) (R := fun j => Gp j (p.1 ∩ S j))
-      (fun j hj => (hGp j hj).1 _ Finset.inter_subset_right) (hGb _ Finset.inter_subset_right)
-      (fun j hj k hk hjk => Finset.disjoint_coe.2
-        ((hSS j hj k hk hjk).mono Finset.sdiff_subset Finset.sdiff_subset))
-      (fun j hj => Finset.disjoint_coe.2 ((hSb j hj).mono Finset.sdiff_subset
-        Finset.sdiff_subset))
-      (fun j hj k hk h => hσS j hj k hk (Finset.mem_sdiff.1 (Finset.mem_coe.1 h)).1)
-      (fun k hk h => hσb k hk (Finset.mem_sdiff.1 (Finset.mem_coe.1 h)).1)
+  have hT1 : ∀ p : Finset V × Finset V, ∃ T : Finset ℕ → Finset ℕ → Bool → (V → ℝ) → ℝ → ℝ → ℂ, (∀
+    Y ⊆ adjSet c 0, ∀ Y' ⊆ Y, ∀ pc, MCRep θ a b A (Nchain θ a b c N Nb)
+    ((⋃ j ∈ Set.Ico 0 c.size, (↑(S j \ (p.1 ∩ S j)) : Set V)) ∪ ↑(Sb \ (p.2 ∩ Sb)) ∪ σ ''
+    (Set.Ico 0 c.size \ ↑Y')) (T Y Y' pc)) ∧ ∀ α t s, t ∈ Icc (0 : ℝ) 1 → s ∈ Icc (0 : ℝ) 1 →
+    chainT σ ε c 0 (fun j => Gp j (p.1 ∩ S j)) α t (fun t' => Gb (p.2 ∩ Sb) α t' s) = ∑ Y ∈
+    (adjSet c 0).powerset, ∑ Y' ∈ Y.powerset, (∏ j ∈ Y', PhiZ ζ (σ j) (α (σ j))) *
+    (T Y Y' true α t s + T Y Y' false α t s) := fun p => MCRep.chainOne hθ0 hθ1 ha hb hab1 hab hA
+    hε hζ hc hinj (S := fun j => ↑(S j \ (p.1 ∩ S j))) (N := N) (R := fun j => Gp j (p.1 ∩ S j))
+    (fun j hj => (hGp j hj).1 _ Finset.inter_subset_right) (hGb _ Finset.inter_subset_right) (fun
+    j hj k hk hjk => Finset.disjoint_coe.2
+    ((hSS j hj k hk hjk).mono Finset.sdiff_subset Finset.sdiff_subset)) (fun j hj =>
+    Finset.disjoint_coe.2 ((hSb j hj).mono Finset.sdiff_subset Finset.sdiff_subset))
+    (fun j hj k hk h => hσS j hj k hk (Finset.mem_sdiff.1 (Finset.mem_coe.1 h)).1)
+    (fun k hk h => hσb k hk (Finset.mem_sdiff.1 (Finset.mem_coe.1 h)).1)
   choose T hTr hTe using hT1
   -- the index set
   set U := unionS S 0 c.size with hU
   set K : Finset (ChainIdx (V := V)) := U.powerset ×ˢ (Sb.powerset ×ˢ
-    (((adjSet c 0).powerset.sigma fun Y => Y.powerset) ×ˢ (Finset.univ : Finset Bool)))
-    with hK
+    (((adjSet c 0).powerset.sigma fun Y => Y.powerset) ×ˢ (Finset.univ : Finset Bool))) with hK
   have hmemK : ∀ k : ChainIdx (V := V), k ∈ K ↔ k.1 ⊆ U ∧ k.2.1 ⊆ Sb ∧
       k.2.2.1.1 ⊆ adjSet c 0 ∧ k.2.2.1.2 ⊆ k.2.2.1.1 := by
     intro k
@@ -330,9 +323,8 @@ theorem MCExp.chain {θ a b A : ℝ} (hθ0 : 0 ≤ θ) (hθ1 : θ < 1) (ha : 0 <
         exact ⟨Rj, hcj, fun _ _ => hej⟩
       · exact ⟨fun _ _ => 0, continuous_const, fun h1 h2 => absurd ⟨h1, h2⟩ h⟩
     choose Rc hRcc hRce using hRc
-    have hRb : ∀ Zb : Finset V, ∃ Rj : ℝ → ℝ → ℂ,
-        Continuous (fun p : ℝ × ℝ => Rj p.1 p.2) ∧ (Zb ⊆ Sb →
-          ∀ t s, t ∈ Icc (0 : ℝ) 1 → s ∈ Icc (0 : ℝ) 1 → Gb Zb α t s = Rj t s) := by
+    have hRb : ∀ Zb : Finset V, ∃ Rj : ℝ → ℝ → ℂ, Continuous (fun p : ℝ × ℝ => Rj p.1 p.2) ∧
+        (Zb ⊆ Sb → ∀ t s, t ∈ Icc (0 : ℝ) 1 → s ∈ Icc (0 : ℝ) 1 → Gb Zb α t s = Rj t s) := by
       intro Zb
       by_cases h : Zb ⊆ Sb
       · obtain ⟨Rj, hcj, hej⟩ := (hGb Zb h).exists_continuous α
@@ -342,10 +334,9 @@ theorem MCExp.chain {θ a b A : ℝ} (hθ0 : 0 ≤ θ) (hθ1 : θ < 1) (ha : 0 <
     have hRbs : ∀ Zb, Continuous fun t' => Rb Zb t' s := fun Zb =>
       (hRbc Zb).comp (continuous_id.prodMk continuous_const)
     -- step 1: the continuous representatives
-    have h1 : chainT σ ε c 0 F α t (fun t' => G α t' s) =
-        chainT σ ε c 0 (fun j (_ : V → ℝ) t s => ∑ Z ∈ (S j).powerset,
-          (∏ z ∈ Z, w z) * Rc j Z t s) α t
-          (fun t' => ∑ Zb ∈ Sb.powerset, (∏ z ∈ Zb, w z) * Rb Zb t' s) := by
+    have h1 : chainT σ ε c 0 F α t (fun t' => G α t' s) = chainT σ ε c 0
+        (fun j (_ : V → ℝ) t s => ∑ Z ∈ (S j).powerset, (∏ z ∈ Z, w z) * Rc j Z t s) α t
+        (fun t' => ∑ Zb ∈ Sb.powerset, (∏ z ∈ Zb, w z) * Rb Zb t' s) := by
       refine chainT_congr' c 0 α (fun j hj t s ht hs => ?_) (fun t' ht' => ?_) ht
       · have hj' : j ∈ Set.Ico 0 c.size := by simpa using hj
         rw [(hGp j hj').2 α t s ht hs]
@@ -370,8 +361,7 @@ theorem MCExp.chain {θ a b A : ℝ} (hθ0 : 0 ≤ θ) (hθ1 : θ < 1) (ha : 0 <
         (h := fun Zb t' => Rb Zb t' s) hRbs t
     -- step 4: back to the coefficients
     have h4 : ∀ Zp, ∀ Zb ∈ Sb.powerset,
-        chainT σ ε c 0 (fun j (_ : V → ℝ) t s => Rc j (Zp ∩ S j) t s) α t
-          (fun t' => Rb Zb t' s) =
+        chainT σ ε c 0 (fun j (_ : V → ℝ) t s => Rc j (Zp ∩ S j) t s) α t (fun t' => Rb Zb t' s) =
         chainT σ ε c 0 (fun j => Gp j (Zp ∩ S j)) α t (fun t' => Gb (Zb ∩ Sb) α t' s) := by
       intro Zp Zb hZb
       have hZb' := Finset.mem_powerset.1 hZb

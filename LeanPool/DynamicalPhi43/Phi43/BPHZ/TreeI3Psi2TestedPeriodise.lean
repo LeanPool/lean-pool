@@ -58,7 +58,8 @@ private theorem abs_rescale_sub_le {ρ : ℝ × (Fin 3 → ℝ) → ℝ} {L : NN
   rw [← mul_sub, abs_mul, abs_of_pos (zpow_pos hε _)]
   have h2 : ε ^ (-5 : ℤ) * |ρ (ε ^ (-2 : ℤ) * t', ε⁻¹ • y') - ρ (ε ^ (-2 : ℤ) * t, ε⁻¹ • y)| ≤
       ε ^ (-5 : ℤ) * (L * (δ / ε)) :=
-    mul_le_mul_of_nonneg_left (h1.trans (mul_le_mul_of_nonneg_left hd L.2)) (zpow_pos hε _).le
+    mul_le_mul_of_nonneg_left (h1.trans (mul_le_mul_of_nonneg_left hd L.val_nonneg))
+      (zpow_pos hε _).le
   refine h2.trans (le_of_eq ?_)
   rw [show (-6 : ℤ) = -5 + -1 by norm_num, zpow_add₀ hε.ne', zpow_neg_one]
   field_simp

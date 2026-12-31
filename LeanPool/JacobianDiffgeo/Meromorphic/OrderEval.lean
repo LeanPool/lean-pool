@@ -53,7 +53,7 @@ namespace MeroGermOn
 open scoped Classical in
 /-- Order of a germ class at a point; junk `0` unless `IsOpen U ∧ x ∈ U` (D3). -/
 noncomputable def ord (φ : MeroGermOn X U) (x : X) : WithTop ℤ :=
-  φ.1.liftOn (fun f => if IsOpen U ∧ x ∈ U then ordAtX f x else 0)
+  φ.val.liftOn (fun f => if IsOpen U ∧ x ∈ U then ordAtX f x else 0)
     (fun f g hfg => by
       change (if IsOpen U ∧ x ∈ U then ordAtX f x else 0) =
         (if IsOpen U ∧ x ∈ U then ordAtX g x else 0)
@@ -133,7 +133,7 @@ theorem ord_algebraMap (hU : IsOpen U) (hx : x ∈ U) (hc : c ≠ 0) :
 open scoped Classical in
 /-- Canonical value (D5): the limit along `𝓝[≠] x` when `0 ≤ ord`, junk `0` else. -/
 noncomputable def evalAt (φ : MeroGermOn X U) (x : X) : ℂ :=
-  φ.1.liftOn
+  φ.val.liftOn
     (fun f => if (IsOpen U ∧ x ∈ U) ∧ 0 ≤ ordAtX f x then Filter.limUnder (𝓝[≠] x) f else 0)
     (fun f g hfg => by
       change (if (IsOpen U ∧ x ∈ U) ∧ 0 ≤ ordAtX f x then Filter.limUnder (𝓝[≠] x) f else 0) =

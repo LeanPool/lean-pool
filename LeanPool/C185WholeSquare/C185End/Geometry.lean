@@ -26,7 +26,7 @@ abbrev Buf (k : ℕ) := {e : E k // e ≠ central k}
 def loc (s : ℝ) (x : I → ℝ) (e : E k) : Fin 3 :=
   C185Square.code s (min (x (p e.castSucc)) 1) (min (x (p e.succ)) 1)
 /-- The capped ternary word on the terminal segment with the omitted edge removed. -/
-def dataW (s : ℝ) (x : I → ℝ) (e : Buf k) := loc p s x e.1
+def dataW (s : ℝ) (x : I → ℝ) (e : Buf k) := loc p s x e.val
 /-- The twenty consecutive sites just beyond the left endpoint of the omitted edge. -/
 def bank : Fin 20 ↪ I := ⟨fun i => p ⟨k+1+i.val,by omega⟩,by
   intro i j eq; apply Fin.ext; have h := congrArg Fin.val (p.injective eq); dsimp at h; omega⟩

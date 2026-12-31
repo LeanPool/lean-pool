@@ -380,7 +380,7 @@ theorem Rct.hom {S bas rof : Set X} {a b : unitInterval → X}
   have hsm : ∀ (s x : unitInterval), x < 1 → pr ((1 - s) * (x : ℝ)) < 1 := fun s x hx =>
     by
     have hx' : (x : ℝ) < 1 := hx
-    have h2 : (1 - (s : ℝ)) * x ≤ x := by have := s.2.1; have := x.2.1; nlinarith
+    have h2 : (1 - (s : ℝ)) * x ≤ x := by have := s.property.1; have := x.property.1; nlinarith
     rw [← hpr' x] at hx ⊢
     exact (monotone_projIcc _ (by simpa [hpr'] using h2)).trans_lt hx
   have :=
@@ -407,7 +407,7 @@ lemma Rct.side_closure {S bas rof : Set X} {a b : unitInterval → X}
   rintro _ ⟨y, rfl⟩
   rw [← P.left]
   have h1 : ∀ x : unitInterval, x ∈ closure (Ioo (0 : unitInterval) 1) := fun x => by
-    rw [closure_Ioo (by exact zero_ne_one)]; exact ⟨x.2.1, x.2.2⟩
+    rw [closure_Ioo (by exact zero_ne_one)]; exact ⟨x.property.1, x.property.2⟩
   have h2 :
     ((0 : unitInterval), y) ∈
       closure (Ioo (0 : unitInterval) 1 ×ˢ Ioo (0 : unitInterval) 1) :=

@@ -155,12 +155,12 @@ variable {ρ : Representation K Γ V} {F : ℍ → V}
 /-- The group cocycle obtained by evaluating the constant equivariance defect at the base point
 `I`. -/
 def cocycle (_hF : IsEquivariantPrimitiveWith ρ F) (γ : Γ) : V :=
-  F ((γ : SL(2, ℤ)) • I) - ρ γ (F I)
+  F ((γ : SL(2, ℤ)) • UpperHalfPlane.I) - ρ γ (F UpperHalfPlane.I)
 
 theorem sub_eq_cocycle (hF : IsEquivariantPrimitiveWith ρ F) (γ : Γ) (τ : ℍ) :
     F ((γ : SL(2, ℤ)) • τ) - ρ γ (F τ) = hF.cocycle γ := by
   obtain ⟨c, hc⟩ := hF γ
-  rw [cocycle, hc τ, hc I]
+  rw [cocycle, hc τ, hc UpperHalfPlane.I]
 
 theorem apply_smul (hF : IsEquivariantPrimitiveWith ρ F) (γ : Γ) (τ : ℍ) :
     F ((γ : SL(2, ℤ)) • τ) = hF.cocycle γ + ρ γ (F τ) := by
@@ -169,10 +169,10 @@ theorem apply_smul (hF : IsEquivariantPrimitiveWith ρ F) (γ : Γ) (τ : ℍ) :
 theorem cocycle_mem_coeffCocycles (hF : IsEquivariantPrimitiveWith ρ F) :
     hF.cocycle ∈ coeffCocycles ρ := by
   intro γ δ
-  have h := hF.apply_smul (γ * δ) I
+  have h := hF.apply_smul (γ * δ) UpperHalfPlane.I
   rw [Subgroup.coe_mul, mul_smul, hF.apply_smul γ, hF.apply_smul δ, map_add, map_mul,
     mul_apply_eq_comp] at h
-  have := congrArg (fun v => v - ρ γ (ρ δ (F I))) h
+  have := congrArg (fun v => v - ρ γ (ρ δ (F UpperHalfPlane.I))) h
   simp only [add_sub_cancel_right] at this
   rw [← this]
   abel

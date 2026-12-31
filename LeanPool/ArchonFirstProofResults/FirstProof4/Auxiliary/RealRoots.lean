@@ -9,6 +9,7 @@ public import LeanPool.ArchonFirstProofResults.FirstProof4.Auxiliary.PhiN
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.Convex.Basic
 import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Complex.Convex
 import Mathlib.Analysis.Complex.Polynomial.GaussLucas
 import Mathlib.Analysis.Polynomial.Basic
@@ -453,7 +454,7 @@ lemma poly_rolle (p : ℝ[X]) (a b : ℝ) (hab : a < b)
     (ha : p.IsRoot a) (hb : p.IsRoot b) :
     ∃ c, a < c ∧ c < b ∧ p.derivative.IsRoot c := by
   obtain ⟨c, ⟨hac, hcb⟩, hc⟩ := exists_deriv_eq_zero hab p.continuousOn (ha.trans hb.symm)
-  exact ⟨c, hac, hcb, by rwa [IsRoot, ← p.deriv]⟩
+  exact ⟨c, hac, hcb, by simpa only [IsRoot, Polynomial.deriv] using hc⟩
 
 /-- For a polynomial with n distinct ordered real roots, the derivative has at least
     n-1 zeros, one between each consecutive pair of roots. -/

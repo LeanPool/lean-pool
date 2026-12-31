@@ -79,7 +79,7 @@ public theorem cut_ge_M_exact (G : SimpleGraph V) [DecidableRel G.Adj]
       intro e he
       rw [SimpleGraph.mem_edgeFinset] at he
       induction e using Sym2.inductionOn with
-      | hf a b =>
+      | mk a b =>
         have : a ≠ b := (show G.Adj a b from he).ne
         have h2 : 2 ≤ Fintype.card V :=
           Finset.one_lt_card.mpr ⟨a, Finset.mem_univ _, b, Finset.mem_univ _, this⟩
@@ -106,7 +106,7 @@ public theorem cut_ge_M_exact (G : SimpleGraph V) [DecidableRel G.Adj]
     rw [hinner]
     rw [SimpleGraph.mem_edgeFinset] at he_edge
     induction e using Sym2.inductionOn with
-    | hf u v =>
+    | mk u v =>
       have huv : G.Adj u v := he_edge
       have hk4 := k4count_cutB_ge G huv wΔ C
       have hnum := numK4_lower_delta G h δ hδ_deg huv
@@ -152,7 +152,7 @@ public theorem cut_ge_M_exact (G : SimpleGraph V) [DecidableRel G.Adj]
     rw [hinner]
     rw [SimpleGraph.mem_edgeFinset] at he'_edge
     induction e' using Sym2.inductionOn with
-    | hf u v =>
+    | mk u v =>
       have huv : G.Adj u v := he'_edge
       have hfilt : (cutA G wΔ C).filter (fun e => K4pair G e (s(u, v)))
           = (cutA G wΔ C).filter (fun e => K4pair G (s(u, v)) e) := by
@@ -192,14 +192,14 @@ public theorem cut_ge_M_exact (G : SimpleGraph V) [DecidableRel G.Adj]
     have he_edge := (Finset.mem_filter.mp he).1
     rw [SimpleGraph.mem_edgeFinset] at he_edge
     induction e using Sym2.inductionOn with
-    | hf u v => exact triThrough_bounds_delta G δ hδ_deg he_edge
+    | mk u v => exact triThrough_bounds_delta G δ hδ_deg he_edge
   have hTB : ∀ e ∈ cutB G wΔ C, (1 - 2 * δ) * (Fintype.card V : ℝ) ≤ (triThrough G e : ℝ)
       ∧ (triThrough G e : ℝ) ≤ (Fintype.card V : ℝ) := by
     intro e he
     have he_edge := (Finset.mem_filter.mp he).1
     rw [SimpleGraph.mem_edgeFinset] at he_edge
     induction e using Sym2.inductionOn with
-    | hf u v => exact triThrough_bounds_delta G δ hδ_deg he_edge
+    | mk u v => exact triThrough_bounds_delta G δ hδ_deg he_edge
   have hcard_m : ((cutA G wΔ C).card : ℝ) + ((cutB G wΔ C).card : ℝ)
       = (G.edgeFinset.card : ℝ) := by
     rw [cutA, cutB]

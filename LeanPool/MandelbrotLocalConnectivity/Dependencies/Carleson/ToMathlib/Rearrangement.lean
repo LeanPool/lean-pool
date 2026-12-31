@@ -527,7 +527,7 @@ lemma measure_enorm_mem_eq_volume_rearrangement_mem {ε} [TopologicalSpace ε]
   by_cases s_nonempty : s = ∅
   · rw [s_nonempty]
     simp
-  simp_rw [← Set.nonempty_iff_ne_empty] at s_nonempty
+  simp_rw [Set.ne_empty_iff_nonempty] at s_nonempty
   have s_bddBelow : BddBelow s := by simp
   rcases exists_seq_tendsto_sInf s_nonempty s_bddBelow with ⟨u, antitone_u, tendsto_u, hus⟩
   have hμ : {x | ‖f x‖ₑ ∈ s} = ⋃ n, {x | ‖(superlevelSet f (u n)).indicator f x‖ₑ ∈ s} :=

@@ -45,7 +45,7 @@ lemma card_le_of_subset_placesAboveG {T : Finset (FinPlace D.E)} (s : ↑T ⊆ p
 
 lemma exists_chosen_notMem_placesDividing :
     ∃ w i, D.IsChosen w ∧ w ∈ placesAboveG D \ placesDividing _ ℓ ∧ w.q = D.g i :=
-  (D.g_injective.exists_ne ℓ).elim fun i h ↦ ⟨_, i, (D.chosenEquiv i 1).2.imp_right fun b ↦
+  (D.g_injective.exists_ne ℓ).elim fun i h ↦ ⟨_, i, (D.chosenEquiv i 1).property.imp_right fun b ↦
   ⟨⟨⟨i, b⟩, h ∘ (FinPlace.charP_quotient _ b).eq _ ∘ FinPlace.charP_quotient _⟩, D.q_eq_g b⟩⟩
 
 variable {D ℓ} {n} [Fintype n] {O : CoeffRing ℓ} {R} {u : AbsGal D →* Matrix n n O} (h :
@@ -55,7 +55,7 @@ include h in
 /-- If u is a lattice in R over O, some injective O-algebra map F from matrices over O to
 matrices over ℚBar_ℓ sends u(g) to R(g) and preserves determinants and traces. -/
 lemma IsLatticeIn.exists_algHom : ∃ F : _ →ₐ[O] Matrix n n _, (⇑F).Injective ∧ (∀ g, F (u g) =
-  R g) ∧ ∀ A, (F A).det = A.det.1 ∧ (F A).trace = A.trace := h.elim fun (P : ConjAct _) h ↦
+  R g) ∧ ∀ A, (F A).det = A.det.val ∧ (F A).trace = A.trace := h.elim fun (P : ConjAct _) h ↦
   ⟨(MulSemiringAction.toAlgHom O _ P).comp (Algebra.ofId ..).mapMatrix, fun _ ↦ by
   simp [smul_left_cancel_iff, ← ext_iff], (eq_inv_smul_iff.1 <| h · |>.symm),
   fun A ↦ by erw [det_units_conj, trace_units_conj]; simp [Matrix.trace, det_apply]⟩
@@ -66,7 +66,7 @@ lemma IsLatticeIn.continuous (h : IsLatticeIn R u) (_ : Continuous R) : Continuo
 lemma IsLatticeIn.eq_one (h : IsLatticeIn R u) {g} (e : R g = 1) : u g = 1 :=
   h.exists_algHom.elim (by aesop)
 
-lemma IsLatticeIn.trace_eq (h : IsLatticeIn R u) g : (u g).trace.1 = (R g).1.trace :=
+lemma IsLatticeIn.trace_eq (h : IsLatticeIn R u) g : (u g).trace.val = (R g).val.trace :=
   h.exists_algHom.elim (by grind)
 
 variable {r} {n : Type} [Fintype r] [Fintype n] {O : AuxPair D.E r n} {c : (i : O.ChosenIndex) →

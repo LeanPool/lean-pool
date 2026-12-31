@@ -264,8 +264,7 @@ theorem smallSmoothCutoff
     · exact (hM (p, w) ⟨hp, by
         simpa only [Metric.mem_closedBall, dist_zero_right] using hw⟩).trans (le_max_right _ _)
     · have heq := ((hloczero p w (lt_of_not_ge hw)).iteratedFDeriv ℝ n).eq_of_nhds
-      rw [heq, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
-      exact le_max_left _ _
+      simpa only [heq, iteratedFDeriv_fun_zero, norm_zero] using (le_max_left (0 : ℝ) M)
   · intro p hp n
     have heq : (fun q ↦ R q 0) =ᶠ[𝓝 p] (fun _ ↦ 0) := by
       filter_upwards [hW.mem_nhds (hKW hp)] with q hq

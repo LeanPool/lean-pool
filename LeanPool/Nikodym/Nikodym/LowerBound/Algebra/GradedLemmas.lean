@@ -8,6 +8,7 @@ module
 
 public import LeanPool.Nikodym.Nikodym.LowerBound.Hilbert.Defs
 public import LeanPool.Nikodym.Nikodym.LowerBound.Jets.Defs
+public import Mathlib.Algebra.MvPolynomial.CommRing
 
 /-!
 # Graded lemmas for homogeneous ideals of polynomial rings
@@ -281,7 +282,8 @@ theorem eq_top_of_isHomogeneous_of_X_sub_C_mem {J : Ideal (MvPolynomial σ K)}
     (hJ : J.IsHomogeneous (homogeneousSubmodule σ K)) {i : σ} {c : K} (hc : c ≠ 0)
     (h : X i - C c ∈ J) : J = ⊤ := by
   have h0 := homogeneousComponent_mem_of_mem hJ h 0
-  rw [homogeneousComponent_zero, coeff_sub, coeff_zero_X, coeff_zero_C, zero_sub] at h0
+  rw [homogeneousComponent_zero, AddMonoidAlgebra.coeff_sub_apply, coeff_zero_X,
+    coeff_zero_C, zero_sub] at h0
   exact eq_top_of_C_mem (neg_ne_zero.mpr hc) h0
 
 /-- Blueprint A05: a homogeneous ideal containing `X i - 1` contains `1`. -/

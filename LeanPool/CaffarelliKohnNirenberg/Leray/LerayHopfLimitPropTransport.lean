@@ -191,7 +191,7 @@ theorem lerayHopfLimit_mollifiedInitial_component_sq_le
   have hGle : eLpNorm G 2 volume ≤ eLpNorm (regUniformSpatialField f) 2 volume :=
     regMollifyVector_eLpNorm_two_le ρ ε hε hF
   have hG : MemLp G 2 volume :=
-    memLp_iff.mpr (hGle.trans_lt hF.eLpNorm_lt_top)
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (hGle.trans_lt hF.eLpNorm_lt_top)
   have hcomp : MemLp (fun x : Vec3 => G (WithLp.toLp 2 x)) 2 volume :=
     hG.comp_measurePreserving vec3ToL2Vec3_measurePreserving
   have hcompNorm : eLpNorm (fun x : Vec3 => G (WithLp.toLp 2 x)) 2 volume =

@@ -29,7 +29,7 @@ theorem bridge_tent_clears_wall {T : ℝ} (hT : 0 < T) (x y : ℝ)
         wall t + ε ≤ x + (t.val / T) * (y - x) + H * min t.val (T - t.val) := by
   let a : Icc (0 : ℝ) T := ⟨0, le_rfl, hT.le⟩
   let b : Icc (0 : ℝ) T := ⟨T, hT.le, le_rfl⟩
-  have hcoord : Continuous (fun t : Icc (0 : ℝ) T => t.val) := continuous_subtype_val
+  have hcoord : Continuous (fun t : Icc (0 : ℝ) T => t.val) := continuous_subtypeVal
   let chord : C(Icc (0 : ℝ) T, ℝ) :=
     ⟨fun t => x + (t.val / T) * (y - x), by
       exact continuous_const.add ((hcoord.div_const T).mul_const (y - x))⟩
@@ -76,12 +76,12 @@ theorem bridge_tent_clears_wall {T : ℝ} (hT : 0 < T) (x y : ℝ)
       exact (not_le_of_gt hright) ht₀
     have htinterior : 0 < t₀.val ∧ t₀.val < T := by
       constructor
-      · apply lt_of_le_of_ne t₀.2.1
+      · apply lt_of_le_of_ne t₀.property.1
         intro h
         apply hne_a
         apply Subtype.ext
         exact h.symm
-      · apply lt_of_le_of_ne t₀.2.2
+      · apply lt_of_le_of_ne t₀.property.2
         intro h
         apply hne_b
         apply Subtype.ext
@@ -101,7 +101,7 @@ theorem bridge_tent_clears_wall {T : ℝ} (hT : 0 < T) (x y : ℝ)
     intro t
     have htent_nonneg : 0 ≤ tent t := by
       change 0 ≤ min t.val (T - t.val)
-      exact le_min t.2.1 (sub_nonneg.mpr t.2.2)
+      exact le_min t.property.1 (sub_nonneg.mpr t.property.2)
     by_cases ht : t ∈ bad
     · have hshort : eps - gap t ≤ max (eps - gap u) 0 :=
         (hmax ht).trans (le_max_left _ _)

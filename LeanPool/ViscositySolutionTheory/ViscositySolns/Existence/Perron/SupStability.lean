@@ -181,13 +181,13 @@ def PerronFamily (C boundary : Set (Point n)) (F : Operator n) (g : Point n -> R
 def PerronFamily.fun
     {C boundary : Set (Point n)} {F : Operator n} {g lower upper : Point n -> Real}
     (w : PerronFamily C boundary F g lower upper) : Point n -> Real :=
-  w.1
+  w.val
 
 theorem PerronFamily.mem
     {C boundary : Set (Point n)} {F : Operator n} {g lower upper : Point n -> Real}
     (w : PerronFamily C boundary F g lower upper) :
     PerronClass C boundary F g lower upper w.fun :=
-  w.2
+  w.property
 
 /-- The Perron family is nonempty because it contains the lower barrier. -/
 theorem DirichletBarrierPair.perronFamily_nonempty

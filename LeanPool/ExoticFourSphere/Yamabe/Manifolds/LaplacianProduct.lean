@@ -143,7 +143,7 @@ private theorem smoothSectionWithin_line {n : ℕ∞} {v : X → V} (hv : P.Smoo
     ((1 : VectorBundle X ℝ).hom P).SmoothSectionWithin n
       (fun y => (ContinuousLinearMap.id ℝ ℝ).smulRight (v y)) s x :=
   Bundle.smoothSectionWithin_of_coord
-    (hv.smoothWithin.clm (ContinuousLinearMap.smulRightL ℝ ℝ V (ContinuousLinearMap.id ℝ ℝ)))
+    (hv.smoothWithin.clm (StrongDual.smulRightL ℝ ℝ V (ContinuousLinearMap.id ℝ ℝ)))
     (fun y => ContinuousLinearMap.ext fun r => (P.frame x y).symm.map_smul r (v y))
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in

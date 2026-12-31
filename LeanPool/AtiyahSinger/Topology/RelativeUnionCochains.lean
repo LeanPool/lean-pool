@@ -71,9 +71,9 @@ def relativeUnionSingularChainsToRelative (A B : Set X) :
     relativeUnionSingularChains R A B ⟶ relativeSingularChains R (A ∪ B) := by
   -- Each original subspace inclusion factors through the same actual union inclusion.
   let iA : C(A, ↥(A ∪ B)) :=
-    ⟨fun x ↦ ⟨x.val, Or.inl x.property⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x ↦ ⟨x.val, Or.inl x.property⟩, continuous_subtypeVal.subtype_mk _⟩
   let iB : C(B, ↥(A ∪ B)) :=
-    ⟨fun x ↦ ⟨x.val, Or.inr x.property⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x ↦ ⟨x.val, Or.inr x.property⟩, continuous_subtypeVal.subtype_mk _⟩
   have hA : (singularChainsFunctor R).map (TopCat.ofHom iA) ≫
       singularSubspaceChains R (A ∪ B) = singularSubspaceChains R A := by
     simp only [singularSubspaceChains, ← Functor.map_comp]
@@ -128,9 +128,9 @@ theorem relativeUnionCohomologyComparison_bijective
       have hc : U = UA ∨ U = UB := by simpa using hU
       rcases hc with hU | hU
       · rw [hU]
-        exact hA.preimage continuous_subtype_val
+        exact hA.preimage continuous_subtypeVal
       · rw [hU]
-        exact hB.preimage continuous_subtype_val
+        exact hB.preimage continuous_subtypeVal
     have hCover : ⋃₀ ({UA, UB} : Set (Set Z)) = Set.univ := by
       rw [Set.sUnion_pair]
       ext x
@@ -141,15 +141,15 @@ theorem relativeUnionCohomologyComparison_bijective
         invFun := fun x ↦ ⟨x.val.val, x.property⟩
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl
-        continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
-        continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _ }
+        continuous_toFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
+        continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _ }
     let eB : B ≃ₜ UB :=
       { toFun := fun x ↦ ⟨⟨x.val, Or.inr x.property⟩, x.property⟩
         invFun := fun x ↦ ⟨x.val.val, x.property⟩
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl
-        continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
-        continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _ }
+        continuous_toFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
+        continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _ }
     let EA := (singularChainsFunctor R).mapIso
       (TopCat.isoOfHomeo (X := TopCat.of A) (Y := TopCat.of UA) eA)
     let EB := (singularChainsFunctor R).mapIso
@@ -178,13 +178,13 @@ theorem relativeUnionCohomologyComparison_bijective
     have h₀ : Homotopy (𝟙 (cokernel i₀)) 0 := by
       have H := (hSmall.compLeft e₀.inv).compRight e₀.hom
       simpa only [Category.comp_id, e₀.inv_hom_id, comp_zero, zero_comp] using H
-    let e₁ := cokernelEpiComp E.hom i₀
+    let e₁ := cokernelEpiComp i₀ E.hom
     have h₁ : Homotopy (𝟙 (cokernel i)) 0 := by
       have H := (h₀.compLeft e₁.hom).compRight e₁.inv
       simpa only [Category.comp_id, e₁.hom_inv_id, comp_zero, zero_comp] using H
     have hj (n : ℕ) : IsSplitMono (j.f n) :=
       isSplitMono_singularChainsMap_of_injective R
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(↥(A ∪ B), X)) Subtype.val_injective n
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(↥(A ∪ B), X)) Subtype.val_injective n
     obtain ⟨T, hT⟩ := homotopyEquivalences_cokernel_desc_of_contractible i j hj h₁
     let Q := cokernelIsoOfEq hfactor
     have hforward : Q.hom ≫ relativeUnionSingularChainsToRelative R A B = T.hom := by
@@ -264,7 +264,7 @@ theorem singularCochainCup_mem_relativeUnion (A B : Set X) (p q : ℕ)
   simplex whose image merely lies in A union B lies in either member. -/
   -- Vanishing of the left factor on A applies to the original front face.
   let f := TopCat.toSSet.map
-    (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)))
+    (TopCat.ofHom (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)))
   let P := (singularCochainDualFunctor R).map (singularSubspaceChains R A).op
   have heval (k : ℕ) (χ : (singularCochains R X).X k)
       (σ : (TopCat.toSSet.obj (TopCat.of A)).obj (op ⦋k⦌)) :

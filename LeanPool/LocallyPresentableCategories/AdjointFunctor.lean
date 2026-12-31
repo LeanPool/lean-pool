@@ -153,11 +153,13 @@ theorem solutionSetCondition_op [IsLocallyPresentable.{w} C] [LocallySmall.{w} D
     { pt := colimit K
       ι := { app u := colimit.ι K (e u)
              naturality u u' φ := by
-               have := colimit.w K (CostructuredArrow.homMk (f := e u) (f' := e u') φ.left
-                 (by simp [e, ← F.map_comp_assoc, CostructuredArrow.w φ]))
+               let ψ : e u ⟶ e u' := CostructuredArrow.homMk φ.left (by
+                 change F.map (ι.map φ.left) ≫ F.map u'.hom ≫ h.unop =
+                   F.map u.hom ≫ h.unop
+                 rw [← F.map_comp_assoc, CostructuredArrow.w φ])
                dsimp
                rw [Category.comp_id]
-               exact this } }
+               exact colimit.w K ψ } }
   refine ⟨PUnit.unit, g.op, Quiver.Hom.unop_inj ?_⟩
   refine (isColimitOfPreserves F hX).hom_ext fun u ↦ ?_
   have h₁ : u.hom ≫ g = colimit.ι K (e u) := by simpa using hX.fac _ u

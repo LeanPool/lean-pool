@@ -94,7 +94,7 @@ theorem primitiveAddChar_sq (x : K) :
     rwa [hcard] at this
   unfold primitiveAddChar AddChar.FiniteField.primitiveChar_to_Complex
     AddChar.FiniteField.primitiveChar
-  simp only [MonoidHom.compAddChar_apply, Function.comp_apply]
+  simp only [MonoidHom.coe_compAddChar, Function.comp_apply]
   exact congrArg _ (addChar_comp_congr _ _ h)
 
 /-! ### The algebraic MCM identity -/

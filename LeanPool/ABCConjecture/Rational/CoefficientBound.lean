@@ -63,7 +63,7 @@ private lemma prod_bound (hv : v 1 ≤ 1)
   induction s using Finset.induction_on with
   | empty => simpa using hv
   | @insert i s hi ih =>
-    rw [Finset.prod_insert hi, Finset.sum_insert hi, exp_add, exp_nat_mul]
+    rw [Finset.prod_insert hi, Finset.sum_insert hi, exp_add, exp_natCast_mul]
     refine (map_mul_le_mul v _ _).trans (mul_le_mul ?_ ih (apply_nonneg v _) (by positivity))
     by_cases hb : b i = 0
     · rwa [hb, pow_zero, pow_zero]
@@ -127,7 +127,7 @@ theorem coeff_bound [Fintype ι] (hv : v 1 ≤ 1)
   apply le_of_mul_le_mul_right _ (exp_pos (k.degree * -D))
   rw [← exp_add]
   have hrk : exp (k.degree * -D) = radiusWeight rad k := by
-    rw [radiusWeight_const, exp_nat_mul]
+    rw [radiusWeight_const, exp_natCast_mul]
     rfl
   rw [hrk]
   refine (coeff_weight_le_l1 ..).trans

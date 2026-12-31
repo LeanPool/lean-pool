@@ -44,7 +44,7 @@ theorem finiteExtensionClosedPlaceExtensionCount_eq_zero_of_not_dvd_index
   intro P _
   split_ifs with hdegree
   · exact False.elim (hn
-      ((finiteExtensionDivisorDegreeIndex_dvd_placeDegree K L P.1).trans
+      ((finiteExtensionDivisorDegreeIndex_dvd_placeDegree K L P.val).trans
         hdegree))
   · rfl
 

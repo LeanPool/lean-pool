@@ -580,7 +580,7 @@ private theorem fiveFamilyForbiddenComputedUnaryMinimumWord_valid
 /-- GapCVP reduction support. -/
 @[expose] def fiveFamilyForbiddenWindowSourceRank
     {T : ℕ} (window : Window T) : ℕ :=
-  fiveFamilyFlatSourceRowMajorIndex window.1.1 window.1.2
+  fiveFamilyFlatSourceRowMajorIndex window.val.1 window.val.2
 
 private def fiveFamilyForbiddenCurrentTimeUnary
     (grid : Polynomial ℕ) : List Bool → List Bool :=
@@ -684,7 +684,7 @@ private theorem fiveFamilyForbiddenCurrentTimeUnary_valid
         (List.replicate
           (fiveFamilyForbiddenWindowSourceRank window) true) ++
         lengthPrefixedWord original ++ suffix) =
-      List.replicate window.1.1.val true := by
+      List.replicate window.val.1.val true := by
   have hgrid :
       0 < (fiveFamilyFlatIndexedGridPolynomial
         bound machine).eval original.length := by simp only
@@ -695,7 +695,7 @@ private theorem fiveFamilyForbiddenCurrentTimeUnary_valid
   rw [fiveFamilyFlatIndexedOriginalQuotientUnary_valid
     (fiveFamilyFlatIndexedGridPolynomial bound machine)
     (fiveFamilyFlatSourceRowMajorIndex
-      window.1.1 window.1.2)
+      window.val.1 window.val.2)
     original suffix hgrid,
     fiveFamilyFlatIndexedGridPolynomial_eval,
     fiveFamilyFlatSourceRowMajorIndex_div]
@@ -712,7 +712,7 @@ private theorem fiveFamilyForbiddenCenterPositionUnary_valid
         (List.replicate
           (fiveFamilyForbiddenWindowSourceRank window) true) ++
         lengthPrefixedWord original ++ suffix) =
-      List.replicate window.1.2.val true := by
+      List.replicate window.val.2.val true := by
   have hgrid :
       0 < (fiveFamilyFlatIndexedGridPolynomial
         bound machine).eval original.length := by simp only
@@ -723,7 +723,7 @@ private theorem fiveFamilyForbiddenCenterPositionUnary_valid
   rw [fiveFamilyFlatIndexedOriginalRemainderUnary_valid
     (fiveFamilyFlatIndexedGridPolynomial bound machine)
     (fiveFamilyFlatSourceRowMajorIndex
-      window.1.1 window.1.2)
+      window.val.1 window.val.2)
     original suffix hgrid,
     fiveFamilyFlatIndexedGridPolynomial_eval,
     fiveFamilyFlatSourceRowMajorIndex_mod]
@@ -744,9 +744,9 @@ private theorem fiveFamilyForbiddenLeftPositionUnary_valid
   unfold fiveForbiddenLeftPositionUnary
   rw [fiveFamilyForbiddenCenterPositionUnary_valid
     bound machine original suffix window]
-  change (List.replicate window.1.2.val true).tail =
-    List.replicate (window.1.2.val - 1) true
-  cases window.1.2.val with
+  change (List.replicate window.val.2.val true).tail =
+    List.replicate (window.val.2.val - 1) true
+  cases window.val.2.val with
   | zero => rfl
   | succ position =>
       simp only [List.replicate_succ, List.tail_cons, add_tsub_cancel_right]
@@ -784,7 +784,7 @@ private theorem fiveFamilyForbiddenRightCandidateUnary_valid
         (List.replicate
           (fiveFamilyForbiddenWindowSourceRank window) true) ++
         lengthPrefixedWord original ++ suffix) =
-      List.replicate (window.1.2.val + 1) true := by
+      List.replicate (window.val.2.val + 1) true := by
   unfold fiveForbiddenRightCandidateUnary
     fiveForbiddenUnarySuccessorWord
   rw [fiveFamilyForbiddenCenterPositionUnary_valid
@@ -814,7 +814,7 @@ private theorem fiveFamilyForbiddenRightPositionUnary_valid
       (List.replicate
         (fiveFamilyForbiddenWindowSourceRank window) true) ++
       lengthPrefixedWord original ++ suffix)
-    (window.1.2.val + 1) (rowWidth bound machine original)
+    (window.val.2.val + 1) (rowWidth bound machine original)
     (fiveFamilyForbiddenRightCandidateUnary_valid
       bound machine original suffix window)
     (fiveFamilyForbiddenLastPositionUnary_valid
@@ -944,10 +944,10 @@ noncomputable def fiveFamilyForbiddenCoordinateSourceVariableCodeComputable
     (window : Window T)
     (symbols : WindowSymbols S) :
     FiveFamilyForbiddenWindowCoordinate → Variable T S
-  | .left => (window.1.1, leftPosition window, symbols.1)
-  | .center => (window.1.1, window.1.2, symbols.2.1)
-  | .right => (window.1.1, rightPosition window, symbols.2.2.1)
-  | .next => (nextTime window, window.1.2, symbols.2.2.2)
+  | .left => (window.val.1, leftPosition window, symbols.1)
+  | .center => (window.val.1, window.val.2, symbols.2.1)
+  | .right => (window.val.1, rightPosition window, symbols.2.2.1)
+  | .next => (nextTime window, window.val.2, symbols.2.2.2)
 
 /-- GapCVP reduction support. -/
 @[expose] def fiveFamilyForbiddenWindowSlotSymbol

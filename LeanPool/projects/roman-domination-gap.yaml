@@ -1,0 +1,51 @@
+slug: roman-domination-gap
+title: The first gap in Chen’s Roman domination bound
+summary: >-
+  An edge joining distinct degree classes forces the sum of the Roman
+  domination numbers of a finite graph and its degree complement to fall
+  at least two below Chen’s bound. The project characterizes deficit one
+  by within-class packing conditions. It also proves a partition version
+  of the equality criterion and lower bounds on deficit from matchings
+  of degree classes.
+branch: graph theory
+entry_module: LeanPool.RomanDominationGap
+authors:
+- Fierthraix
+source:
+  title: The first gap in Chen’s Roman domination bound
+  url: https://github.com/Fierthraix/roman-domination-gap/tree/a2f50bb49fa74532a0a67c141aeaf8f7899abbd1
+  github_repo: Fierthraix/roman-domination-gap
+  commit: a2f50bb49fa74532a0a67c141aeaf8f7899abbd1
+  announcement_url: https://github.com/Fierthraix/roman-domination-gap/releases/tag/v1.0.0
+  announcement_date: '2026-12-26T01:17:09Z'
+  provenance_url: https://github.com/Fierthraix/roman-domination-gap/blob/a2f50bb49fa74532a0a67c141aeaf8f7899abbd1/README.md
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: Fierthraix directed and released the work. The release credits OpenAI Codex with developing the mathematics and writing the Lean proofs.
+main_declarations:
+- Roman.chen_gap
+- Roman.chen_one_below
+- Roman.partition_equality
+- Roman.degree_matching
+main_results:
+- declaration: Roman.chen_gap
+  informal: An edge between distinct original degree classes forces deficit at least two in Chen’s Roman domination bound.
+  source_ref: Upstream note, Theorem A. The underlying bound is Chen, Mathematics 14(11), 1797, Theorem 3.
+- declaration: Roman.chen_one_below
+  informal: Deficit one occurs exactly when the degree classes are separated and exactly one satisfies the exceptional packing criterion while all others are tight.
+  source_ref: Upstream note, Theorem B, in its packing formulation.
+- declaration: Roman.partition_equality
+  informal: For any disjoint family of vertex sets flipped internally, equality holds exactly when all blocks meet the local equality condition and the cross-block edges are confined to a matching on singleton blocks.
+  source_ref: Upstream note, Theorem C. The degree-class equality case credits the earlier public equality argument.
+- declaration: Roman.degree_matching
+  informal: A matching of degree classes joined by crossing edges gives a deficit of at least its size, at least twice the number of pairs meeting a large class, and at least twice the number of other pairs minus one.
+  source_ref: Upstream note, Theorem D. A large class has size at least three.
+tags:
+- roman-domination
+- nordhaus-gaddum
+- degree-complement
+- extremal-graph-theory
+msc:
+- 05C69
+- 05C35

@@ -78,7 +78,7 @@ theorem gpt_rel2 (s : Fin ℓ → ℕ) (j : Fin d1) :
     map_prod, map_pow, (D _).hα, Prod.snd_sum, Prod.smul_snd, Finset.sum_apply, Pi.smul_apply,
     smul_eq_mul, Complex.exp_sum]
   refine Finset.prod_congr rfl fun i _ => ?_
-  rw [Complex.exp_nat_mul]
+  rw [Complex.exp_natCast_mul]
 
 theorem gpt_zero : gpt D 0 = GPt.zero := by
   simp [gpt, GPt.zero]
@@ -257,7 +257,7 @@ theorem exists_separated_grid {k0 k1 : ℕ} (η : Fin ℓ → E d0 d1)
     obtain ⟨a, -, rfl⟩ := Finset.mem_image.mp hg
     refine Finset.mem_image.mpr ⟨_, Fintype.mem_piFinset.mpr fun i => ?_, rfl⟩
     have := spread_le hinj (a := fun k => (a k : ℕ)) (S := S') (fun k => Nat.lt_succ_iff.mp (a
-      k).2) i
+      k).isLt) i
     simpa [Nat.lt_succ_iff] using this
   have hFin : ∀ g ∈ F, ∀ g' ∈ F, EquivMod h0 U g g' → g = g' := by
     intro g hg g' hg' he

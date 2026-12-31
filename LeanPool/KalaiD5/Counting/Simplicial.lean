@@ -59,7 +59,7 @@ private theorem ncard_extremePoints_facet (h5 : finrank ℝ (vectorSpan ℝ P) =
     (extremePoints ℝ (F : Set E)).ncard = finrank ℝ (vectorSpan ℝ (F : Set E)) + 1 ∧
       finrank ℝ (vectorSpan ℝ (F : Set E)) = 4 := by
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     omega
   have hrk := Face.rank_eq_finrank_vectorSpan_add_one F hFne
   have := hs F (by rw [hF, h5])
@@ -81,7 +81,7 @@ a facet, which is a simplex. -/
 private theorem ncard_extremePoints_face_of_rank_le (hP : PolytopeSet P)
     (h5 : finrank ℝ (vectorSpan ℝ P) = 5) (hs : IsSimplicial P) (G : Face P) (hG : G.rank ≤ 5) :
     (extremePoints ℝ (G : Set E)).ncard = G.rank := by
-  have hPne : P.Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hPne : P.Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     rw [h0, vectorSpan_empty, finrank_bot] at h5
     exact absurd h5 (by norm_num)
   let top : Face P := ⟨P, IsFaceOf.self hP.convex⟩
@@ -119,8 +119,9 @@ private theorem natCard_flag_one_eq (hP : PolytopeSet P) (h5 : finrank ℝ (vect
   rw [zero_add] at h
   rw [h, ← finsum_const_natCard hP]
   refine finsum_congr fun G ↦ ?_
-  exact (natCard_rank_eq_one (G.1.isFaceOf.polytopeSet hP)).trans
-    ((ncard_extremePoints_face_of_rank_le hP h5 hs G.1 (by have := G.2; omega)).trans G.2)
+  exact (natCard_rank_eq_one (G.val.isFaceOf.polytopeSet hP)).trans
+    ((ncard_extremePoints_face_of_rank_le hP h5 hs G.val (G.property.trans_le hk)).trans
+      G.property)
 
 /-- `f_{34} = 5 f_4 = 2 f_3` for a simplicial five-polytope. -/
 private theorem five_mul_natCard_rank_five (hP : PolytopeSet P)
@@ -133,7 +134,7 @@ private theorem five_mul_natCard_rank_five (hP : PolytopeSet P)
       = ∑ᶠ _G : {G : Face P // G.rank = 5}, 5 := (finsum_const_natCard hP 5 5).symm
     _ = ∑ᶠ G : {G : Face P // G.rank = 4 + 1},
         Nat.card {H : Face (G : Set E) // H.rank = 3 + 1} :=
-      finsum_congr fun G ↦ (natCard_rank_four_facet hP h5 hs G.2).symm
+      finsum_congr fun G ↦ (natCard_rank_four_facet hP h5 hs G.property).symm
     _ = _ := h1.symm.trans h2
 
 /-- The face numbers `f₂, f₃, f₄` of a simplicial five-polytope are determined by `f₀` and `f₁`:
@@ -185,8 +186,8 @@ theorem toricG2_eq_of_isSimplicial_five (hP : PolytopeSet P)
   have hΔ : ∑ᶠ C : {C : Face P // C.rank = 3},
       (((extremePoints ℝ (C : Set E)).ncard : ℤ) - 3) = 0 :=
     finsum_eq_zero_of_forall_eq_zero fun C ↦ by
-      have := C.2
-      rw [ncard_extremePoints_face_of_rank_le hP h5 hs C.1 (by omega), this]
+      have := C.property
+      rw [ncard_extremePoints_face_of_rank_le hP h5 hs C.val (by omega), this]
       norm_num
   rw [toricG2, hΔ, h5]
   have : (5 + 1).choose 2 = 15 := by decide

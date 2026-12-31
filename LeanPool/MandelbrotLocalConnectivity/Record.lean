@@ -45,8 +45,8 @@ theorem lt_of_component {N : Set ℂ} (hN : IsCompact N) (hconn : IsPreconnected
       have h2 : K = Subtype.val '' {x : N | u x ≤ ρ} := by
         ext c; constructor
         · rintro ⟨h1, h2⟩; exact ⟨⟨c, h1⟩, h2, rfl⟩
-        · rintro ⟨x, hx, rfl⟩; exact ⟨x.2, hx⟩
-      rw [h2]; exact h1.isCompact.image continuous_subtype_val
+        · rintro ⟨x, hx, rfl⟩; exact ⟨x.property, hx⟩
+      rw [h2]; exact h1.isCompact.image continuous_subtypeVal
     have : CompactSpace K := isCompact_iff_compactSpace.1 hK
     have haK : a ∈ K := ⟨ha, hau⟩
     have huK : Continuous fun x : K => u x :=
@@ -63,34 +63,35 @@ theorem lt_of_component {N : Set ℂ} (hN : IsCompact N) (hconn : IsPreconnected
         rw [connectedComponentIn_eq_image haK]
         exact mem_image_of_mem _ hxc
       obtain ⟨t, ht⟩ := hB.elim_finite_subfamily_closed
-        (fun s : {s : Set K // IsClopen s ∧ a' ∈ s} => (s : Set K)) (fun s => s.2.1.isClosed) hinter
-      refine ⟨⋂ s ∈ t, (s : Set K), isClopen_biInter_finset fun s _ => s.2.1,
-        mem_iInter₂.2 fun s _ => s.2.2, fun x hx hxB => ?_⟩
+        (fun s : {s : Set K // IsClopen s ∧ a' ∈ s} => (s : Set K)) (fun s => s.property.1.isClosed)
+            hinter
+      refine ⟨⋂ s ∈ t, (s : Set K), isClopen_biInter_finset fun s _ => s.property.1,
+        mem_iInter₂.2 fun s _ => s.property.2, fun x hx hxB => ?_⟩
       exact Set.disjoint_left.1 ht hxB hx
     -- it is clopen in `N`
     let G : Set N := {x | ∃ y ∈ F, (y : ℂ) = x}
     have hGc : IsClosed G := by
       have h1 : IsCompact (Subtype.val '' F : Set ℂ) :=
-        hF.isClosed.isCompact.image continuous_subtype_val
+        hF.isClosed.isCompact.image continuous_subtypeVal
       have h2 : G = Subtype.val ⁻¹' (Subtype.val '' F : Set ℂ) := by
         ext x; simp [G]
-      rw [h2]; exact h1.isClosed.preimage continuous_subtype_val
+      rw [h2]; exact h1.isClosed.preimage continuous_subtypeVal
     have hGo : IsOpen G := by
       obtain ⟨O, hO, hOF⟩ := isOpen_induced_iff.1 hF.isOpen
       have h2 : G = {x : N | (x : ℂ) ∈ O ∧ u x < ρ} := by
         ext x; constructor
         · rintro ⟨y, hy, hyx⟩
           have hy' : (y : ℂ) ∈ O := by rw [← hOF] at hy; exact hy
-          exact ⟨hyx ▸ hy', hyx ▸ lt_of_le_of_ne y.2.2 (hFB y hy)⟩
+          exact ⟨hyx ▸ hy', hyx ▸ lt_of_le_of_ne y.property.2 (hFB y hy)⟩
         · rintro ⟨h1, h2⟩
-          refine ⟨⟨x, x.2, h2.le⟩, ?_, rfl⟩
+          refine ⟨⟨x, x.property, h2.le⟩, ?_, rfl⟩
           rw [← hOF]; exact h1
       rw [h2]
-      exact (hO.preimage continuous_subtype_val).inter (isOpen_lt hu' continuous_const)
+      exact (hO.preimage continuous_subtypeVal).inter (isOpen_lt hu' continuous_const)
     have hGu : G = univ := IsClopen.eq_univ ⟨hGc, hGo⟩ ⟨⟨a, ha⟩, a', haF, rfl⟩
     intro c hc
     obtain ⟨y, hy, hyc⟩ : (⟨c, hc⟩ : N) ∈ G := hGu ▸ mem_univ _
-    have := lt_of_le_of_ne y.2.2 (hFB y hy)
+    have := lt_of_le_of_ne y.property.2 (hFB y hy)
     rwa [hyc] at this
   refine ⟨hlt, ?_⟩
   have e : {c ∈ N | u c ≤ ρ} = N := by

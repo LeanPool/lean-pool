@@ -33,7 +33,7 @@ theorem BandDescartesGapSubdivision
       (2 * (q 0).1 + 2 * (q 2).1 + 2 * (q 3).1 - (q 1).1,
         2 * (q 0).2 + 2 * (q 2).2 + 2 * (q 3).2 - (q 1).2)
     ∃ C₀ D₀ : BandCircle,
-      C₀.1.1 = q 0 ∧ D₀.1.1 = D ∧
+      C₀.val.val = q 0 ∧ D₀.val.val = D ∧
       dist (BandCircleEuclideanData C₀).center
           (BandCircleEuclideanData D₀).center =
         (BandCircleEuclideanData C₀).radius +
@@ -41,7 +41,7 @@ theorem BandDescartesGapSubdivision
       (BandCircleEuclideanData D₀).radius <
         (BandCircleEuclideanData C₀).radius ∧
       (∀ k : Fin 4, (k = 2 ∨ k = 3) → 0 < (q k).1 →
-        ∃ Cₖ : BandCircle, Cₖ.1.1 = q k ∧
+        ∃ Cₖ : BandCircle, Cₖ.val.val = q k ∧
           dist (BandCircleEuclideanData Cₖ).center
               (BandCircleEuclideanData D₀).center =
             (BandCircleEuclideanData Cₖ).radius +
@@ -52,7 +52,7 @@ theorem BandDescartesGapSubdivision
   dsimp
   have makeCircle : ∀ (r : Fin 4 → CircleCoordinates),
       SemiProperQuadruple r → ∀ i : Fin 4, 0 < (r i).1 →
-        ∃ C : BandCircle, C.1.1 = r i := by
+        ∃ C : BandCircle, C.val.val = r i := by
     intro r hr i hi
     refine ⟨⟨⟨r i, ?_⟩, hi⟩, rfl⟩
     exact ⟨Or.inl hi, ⟨r, hr, i, rfl⟩⟩

@@ -21,12 +21,12 @@ theorem leaf_child_not_external {w : ℕ} (G : Garden w) (a : Fin w × Path)
     ¬ ExternalAt G (addrExt a [j]) := by
   rintro ⟨ℓ,hbelow,_⟩
   obtain ⟨r,hr⟩ := hbelow.2
-  have hidx : ℓ.1.1 = a.1 := hbelow.1
-  have he : a.2 ++ (j :: r) = ℓ.1.2 := by
+  have hidx : ℓ.val.1 = a.1 := hbelow.1
+  have he : a.2 ++ (j :: r) = ℓ.val.2 := by
     simpa only [addrExt,List.append_assoc,List.singleton_append] using hr
   have hv : a.2 ++ (j :: r) ∈ (G.tree a.1).leaves := by
     rw [he,← hidx]
-    exact ℓ.2
+    exact ℓ.property
   have hh := (Comb.subtree_leaves_iff ha (j :: r)).mpr hv
   simp [TTree.leaves] at hh
 

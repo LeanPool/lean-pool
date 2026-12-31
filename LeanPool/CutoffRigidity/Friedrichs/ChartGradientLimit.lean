@@ -39,22 +39,20 @@ theorem memLp_chartGrad (a : testSub F M) :
     MemLp (chartGrad F x₀ (a : M → ℝ)) 2 (chartNu F V x₀) := by
   have hTm : MeasurableSet (chartAt F x₀).target := (chartAt F x₀).open_target.measurableSet
   have hasm : AEStronglyMeasurable (chartGrad F x₀ (a : M → ℝ)) (chartNu F V x₀) :=
-    ((continuousOn_chartGrad F x₀ a.2.1).aestronglyMeasurable hTm).mono_ac (chartNu_ac F x₀)
+    ((continuousOn_chartGrad F x₀ a.property.1).aestronglyMeasurable hTm).mono_ac (chartNu_ac F x₀)
   have h1 := eLpNorm_two_sq hasm
   have h2 := chartGrad_lintegral_le F hV hμ x₀ a
   have h3 : eLpNorm (chartGrad F x₀ (a : M → ℝ)) 2 (chartNu F V x₀) ^ 2 < ⊤ := by
     rw [h1]; exact lt_of_le_of_lt h2 ENNReal.ofReal_lt_top
-  change eLpNorm _ _ _ < ⊤
-  by_contra hcon
-  rw [not_lt, top_le_iff] at hcon
-  rw [hcon] at h3
-  simp at h3
+  have h3' := (ENNReal.pow_lt_top_iff.mp h3).resolve_right (by norm_num : (2 : ℕ) ≠ 0)
+  exact (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0)).2 h3'
 
 include hV hμ in
 omit [IsFiniteMeasure μ] in
 theorem memLp_chartPull {H : M → ℝ} (hH : Measurable H) (hmem : MemLp H 2 μ) :
     MemLp (fun z ↦ H ((chartAt F x₀).symm z)) 2 (chartNu F V x₀) := by
-  exact lt_of_le_of_lt (eLpNorm_chartNu_comp_le F hV hμ x₀ hH).2 hmem
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0)]
+  exact lt_of_le_of_lt (eLpNorm_chartNu_comp_le F hV hμ x₀ hH).2 hmem.eLpNorm_lt_top
 
 /-- The `L²(ν, F)`-element given by the coordinate gradient of a test function. -/
 noncomputable def gradLp (a : testSub F M) : Lp F 2 (chartNu F V x₀) :=
@@ -70,7 +68,7 @@ theorem norm_gradLp_sub_sq_le (a b : testSub F M) :
     have htarget := ae_restrict_mem (μ := (volume : Measure F))
       (chartAt F x₀).open_target.measurableSet
     filter_upwards [(chartNu_ac F x₀).ae_le htarget] with z hz
-    exact (chartGrad_sub F x₀ a.2.1 b.2.1 hz).symm
+    exact (chartGrad_sub F x₀ a.property.1 b.property.1 hz).symm
   rw [hsub, gradLp, Lp.norm_toLp, ← ENNReal.toReal_pow]
   have hnorm := eLpNorm_two_sq (memLp_chartGrad F hV hμ x₀ (a - b)).aestronglyMeasurable
   rw [hnorm]
@@ -95,7 +93,7 @@ theorem norm_pullLp_sub_le {H H' : M → ℝ} (hH : Measurable H) (hmem : MemLp 
     exact (MemLp.toLp_sub _ _).symm
   rw [e1, Lp.norm_toLp]
   have := (eLpNorm_chartNu_comp_le F hV hμ x₀ (hH.sub hH')).2
-  refine ENNReal.toReal_mono (hmem.sub hmem').ne ?_
+  refine ENNReal.toReal_mono (hmem.sub hmem').eLpNorm_ne_top ?_
   exact this
 
 end Limit
@@ -113,7 +111,7 @@ variable (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDime
 
 /-- The scalar transport of a test function as an element of `L²(ν)`. -/
 noncomputable def testPullLp (a : testSub F M) : Lp ℝ 2 (chartNu F V x₀) :=
-  pullLp F hV hμ x₀ a.2.1.continuous.measurable (testSub_memLp F a μ)
+  pullLp F hV hμ x₀ a.property.1.continuous.measurable (testSub_memLp F a μ)
 
 /-- The scalar transport of an `L²(μ)` class (via its strongly measurable representative). -/
 noncomputable def lpPullLp (u : M →₂[μ] ℝ) : Lp ℝ 2 (chartNu F V x₀) :=
@@ -150,7 +148,7 @@ theorem exists_gradient_limit {u : M →₂[μ] ℝ}
   choose f hf using hrange
   have hfconv : Tendsto (fun n ↦ (f n : S.K)) atTop (𝓝 x) := hlimit.congr (fun n ↦ (hf n).symm)
   have hcore (n : ℕ) : ∃ a : testSub F M, testToL2 F μ a = S.emb (f n) :=
-    (show S.D from f n).2
+    (show S.D from f n).property
   choose a ha using hcore
   let core (a : testSub F M) : S.Dom := ⟨testToL2 F μ a, a, rfl⟩
   have hcore_eq (n : ℕ) : core (a n) = f n := Subtype.ext (ha n)

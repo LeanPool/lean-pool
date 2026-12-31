@@ -89,7 +89,7 @@ theorem norm_carlsonAffineForm_confluentVariables_pow_le (n : ℕ) (z : ι → �
             gcongr
             simpa [add_comm] using Real.add_one_le_exp (C / n)
           _ = Real.exp C := by
-            rw [← Real.exp_nat_mul]
+            rw [← Real.exp_natCast_mul]
             congr 1
             field_simp
 

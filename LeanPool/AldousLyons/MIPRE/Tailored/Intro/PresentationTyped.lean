@@ -96,7 +96,7 @@ theorem hasPerfectZPC_presented_typed
       rw [← hq]
       exact hok
   · rintro ⟨w, x⟩ i
-    have hi := i.2
+    have hi := i.isLt
     change (i : ℕ) < (presented E (game E P Dt) D).len x at hi
     cases hd : decodeQuestion E x with
     | none =>
@@ -124,7 +124,7 @@ theorem hasPerfectZPC_presented_typed
       rw [← e] at h1
       exact h1
   · rintro ⟨w, x⟩ i hi
-    have hi' := i.2
+    have hi' := i.isLt
     change (i : ℕ) < (presented E (game E P Dt) D).len x at hi'
     change (i : ℕ) < (presented E (game E P Dt) D).lenR x at hi
     cases hd : decodeQuestion E x with

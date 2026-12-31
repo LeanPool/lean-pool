@@ -197,7 +197,7 @@ theorem formal_bracket_induction_step (hgraded : BasisHomogeneousBrackets b w) (
     have h := F.real_current_bracket_remainder b w hlayers V (j - 1)
       (coefficients P.coord α) (k t) (hkl t) (fun d hd => hlower d hd t α)
     rw [hstep] at h
-    simpa only [p, coefficients_lie_constant, map_sub, Finsupp.sub_apply, coefficients_map,
+    simpa only [p, coefficients_lie_constant, map_sub, sub_apply, coefficients_map,
       LinearMap.restrictScalars_apply] using h
   have hnorm := F.realification.polynomialFiltration.current_layer_normalization hs
     (coefficientLieSubalgebra U) (coefficientSubmodule Vq)
@@ -318,13 +318,13 @@ theorem bracket_arrays_match_lifts
   have hneg : ∀ t α, coefficients (-(R t - monomial 0 ((1 : ℝ) ⊗ₜ[ℚ] k t))) α ∈
       V.baseChange ℝ ⊔ (F.realLayer j).toSubmodule := by
     intro t α
-    rw [map_neg, Finsupp.neg_apply]
+    rw [map_neg, neg_apply]
     exact Submodule.neg_mem _ (hR t α)
   have hmatch := F.bracket_array_matching_remainder b w hlayers hV f k j _ B hneg hB
   intro t α
   have he : R t - monomial 0 ((1 : ℝ) ⊗ₜ[ℚ] k t) + ⁅B, monomial 0 ((1 : ℝ) ⊗ₜ[ℚ] k t)⁆ =
       -(-(R t - monomial 0 ((1 : ℝ) ⊗ₜ[ℚ] k t)) - ⁅B, monomial 0 ((1 : ℝ) ⊗ₜ[ℚ] k t)⁆) := by abel
-  rw [he, map_neg, Finsupp.neg_apply]
+  rw [he, map_neg, neg_apply]
   exact Submodule.neg_mem _ (hmatch t α)
 
 end Erdos3.NilpotentLieFiltration
@@ -382,7 +382,7 @@ theorem formal_current_bracket_equation (hgraded : BasisHomogeneousBrackets b w)
     have h := F.real_current_bracket_remainder b w hlayers V (j - 1)
       (coefficients P.coord β) (k t) (hk1 t) (fun d hd => hlower d hd t β)
     rw [hstep] at h
-    simpa only [p, coefficients_lie_constant, map_sub, Finsupp.sub_apply,
+    simpa only [p, coefficients_lie_constant, map_sub, sub_apply,
       coefficients_map, LinearMap.restrictScalars_apply] using h
   have hconst : monomial (R := ℚ) (0 : σ →₀ ℕ) (k t) ∈ F.realification.polynomialFiltration.layer
     1 :=
@@ -398,7 +398,7 @@ theorem formal_current_bracket_equation (hgraded : BasisHomogeneousBrackets b w)
     ((mem_coefficient_sup_polynomialLayer F.realification Vq (j + 1) _).mp h α)
   have hscalar : ⁅basisGradeProjection (b.baseChange ℝ) w (j - 1) (coefficients P.coord α), k t⁆ -
       (coefficients (S t) α - coefficients (R t) α) ∈ V ⊔ (F.realLayer (j + 1)).toSubmodule := by
-    simpa only [p, map_sub, Finsupp.sub_apply, coefficients_lie_constant,
+    simpa only [p, map_sub, sub_apply, coefficients_lie_constant,
       coefficients_map, LinearMap.restrictScalars_apply] using hc
   have hhom : basisGradeProjection (b.baseChange ℝ) w j
       ⁅basisGradeProjection (b.baseChange ℝ) w (j - 1) (coefficients P.coord α), k t⁆ =
@@ -447,7 +447,7 @@ theorem formal_current_bracket_equation_mod (hgraded : BasisHomogeneousBrackets 
     k hk hj P hPU S₀ R hS₀ hR hlower
   intro t α
   have he := hV j (coefficients (S t - S₀ t) α) (herror t α)
-  simp only [map_sub, Finsupp.sub_apply] at he
+  simp only [map_sub, sub_apply] at he
   have h := V.sub_mem (hcurrent t α) he
   convert h using 1
   abel
@@ -498,7 +498,7 @@ theorem formal_bracket_induction_step_mod (hgraded : BasisHomogeneousBrackets b 
         V ⊔ (F.realLayer (j + 1)).toSubmodule := by
     have h := (V ⊔ (F.realLayer (j + 1)).toSubmodule).sub_mem
       (hleft t α) (Submodule.mem_sup_left (herror t α))
-    simp only [map_sub, Finsupp.sub_apply] at h ⊢
+    simp only [map_sub, sub_apply] at h ⊢
     convert h using 1
     abel
   have hstep := F.formal_bracket_induction_step b w hlayers hgraded hs U V hUV hV k hk hj
@@ -515,7 +515,7 @@ theorem formal_bracket_induction_step_mod (hgraded : BasisHomogeneousBrackets b 
     rw [dualAdjoint_sub]
     abel
   change coefficients (dualAdjoint A⁻¹ (S t) - monomial 0 (k t)) α ∈ _
-  rw [heq, map_add, Finsupp.add_apply]
+  rw [heq, map_add, add_apply]
   exact Submodule.add_mem _ (Submodule.mem_sup_left (he α)) (hnext t α).1
 
 end Erdos3.NilpotentLieFiltration
@@ -626,7 +626,7 @@ theorem exists_controlled_formal_bracket_step
     intro α hα
     change coefficients (liftQuotientArray f (fun t => VectorPolynomial.map π
       (-(R t - monomial 0 ((1 : ℝ) ⊗ₜ[ℚ] k t))))) α = 0
-    rw [liftQuotientArray_map_neg, map_neg, Finsupp.neg_apply]
+    rw [liftQuotientArray_map_neg, map_neg, neg_apply]
     rw [projected_lift_array_homogeneous b w f k hj hk R hRgraded α hα, neg_zero]
   have hsbound (α : σ →₀ ℕ) : ‖coefficients small α‖ ≤ Real.exp p / monomialScale T α :=
     (projected_lift_array_bound b w f k hj hk hf T hTpos hM S hsmall α).trans
@@ -635,7 +635,7 @@ theorem exists_controlled_formal_bracket_step
       realDenominatorGrid (matrixDenominator (quotientCoordinateMatrix b f) * l) := by
     change coefficients (liftQuotientArray f (fun t => VectorPolynomial.map π
       (-(R t - monomial 0 ((1 : ℝ) ⊗ₜ[ℚ] k t))))) α ∈ _
-    rw [liftQuotientArray_map_neg, map_neg, Finsupp.neg_apply]
+    rw [liftQuotientArray_map_neg, map_neg, neg_apply]
     exact realDenominatorGrid_neg _ (projected_lift_array_grid b w f k hj hk l R hrational α)
   have h := F.exists_controlled_bracket_polynomial_step b w hlayers U e f k (hgraded.baseChange b w)
     (by omega : 0 < j - 1) hE hEU hH (Nat.mul_pos (matrixDenominator_pos _) hl)

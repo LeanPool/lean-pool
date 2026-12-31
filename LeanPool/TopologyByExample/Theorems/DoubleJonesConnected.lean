@@ -451,7 +451,7 @@ theorem isPathConnected_upperTail [PathConnectedSpace Y]
       obtain ⟨L, hL⟩ := (d.isOpen_iff.mp hU).2.2 hpos
       let K : ℕ := Int.toNat (L - M)
       have hopen : IsOpen {u : unitInterval | 1 - 1 / ((K : ℝ) + 2) < (u : ℝ)} :=
-        isOpen_lt continuous_const continuous_subtype_val
+        isOpen_lt continuous_const continuous_subtypeVal
       have htmem : t ∈ {u : unitInterval | 1 - 1 / ((K : ℝ) + 2) < (u : ℝ)} := by
         change 1 - 1 / ((K : ℝ) + 2) < (t : ℝ)
         rw [ht1]
@@ -477,11 +477,11 @@ theorem isPathConnected_upperTail [PathConnectedSpace Y]
         dsimp only [zig, seg]
         split_ifs <;> exact hL _ hge _
     · have hopen : IsOpen {u : unitInterval | (u : ℝ) < 1} :=
-        isOpen_lt continuous_subtype_val continuous_const
+        isOpen_lt continuous_subtypeVal continuous_const
       let f (u : unitInterval) : ℝ := (u : ℝ) / (1 - (u : ℝ))
       have hf : ContinuousAt f t :=
-        continuous_subtype_val.continuousAt.div
-          (continuous_const.sub continuous_subtype_val).continuousAt (sub_ne_zero.mpr ht1.ne')
+        continuous_subtypeVal.continuousAt.div
+          (continuous_const.sub continuous_subtypeVal).continuousAt (sub_ne_zero.mpr ht1.ne')
       have hf0 : ∀ u : unitInterval, (u : ℝ) < 1 → f u ∈ Ici (0 : ℝ) := fun u hu ↦
         div_nonneg (unitInterval.nonneg u) (sub_pos.mpr hu).le
       have hcomp : ContinuousAt (zig ∘ f) t :=
@@ -579,7 +579,7 @@ theorem isPathConnected_lowerTail [PathConnectedSpace Y]
       obtain ⟨L, hL⟩ := (d.isOpen_iff.mp hU).2.1 hneg
       let K : ℕ := Int.toNat (M - L)
       have hopen : IsOpen {u : unitInterval | 1 - 1 / ((K : ℝ) + 2) < (u : ℝ)} :=
-        isOpen_lt continuous_const continuous_subtype_val
+        isOpen_lt continuous_const continuous_subtypeVal
       have htmem : t ∈ {u : unitInterval | 1 - 1 / ((K : ℝ) + 2) < (u : ℝ)} := by
         change 1 - 1 / ((K : ℝ) + 2) < (t : ℝ)
         rw [ht1]
@@ -605,11 +605,11 @@ theorem isPathConnected_lowerTail [PathConnectedSpace Y]
         dsimp only [zig, seg]
         split_ifs <;> exact hL _ hle _
     · have hopen : IsOpen {u : unitInterval | (u : ℝ) < 1} :=
-        isOpen_lt continuous_subtype_val continuous_const
+        isOpen_lt continuous_subtypeVal continuous_const
       let f (u : unitInterval) : ℝ := (u : ℝ) / (1 - (u : ℝ))
       have hf : ContinuousAt f t :=
-        continuous_subtype_val.continuousAt.div
-          (continuous_const.sub continuous_subtype_val).continuousAt (sub_ne_zero.mpr ht1.ne')
+        continuous_subtypeVal.continuousAt.div
+          (continuous_const.sub continuous_subtypeVal).continuousAt (sub_ne_zero.mpr ht1.ne')
       have hf0 : ∀ u : unitInterval, (u : ℝ) < 1 → f u ∈ Ici (0 : ℝ) := fun u hu ↦
         div_nonneg (unitInterval.nonneg u) (sub_pos.mpr hu).le
       have hcomp : ContinuousAt (zig ∘ f) t :=
@@ -1088,7 +1088,7 @@ theorem locallyPathConnectedSpace (d : Data Y) [PathConnectedSpace Y] [LocallyPa
       (hO'.mem_nhds ⟨x, hxO, rfl⟩)
   have hVsub : V ⊆ ({Space.neg}ᶜ : Set (Space d)) :=
     hVO.trans (by rintro _ ⟨w, _, rfl⟩; exact w.property)
-  refine ⟨Subtype.val ⁻¹' V, continuous_subtype_val.continuousAt hVnhds, ?_, ?_⟩
+  refine ⟨Subtype.val ⁻¹' V, continuous_subtypeVal.continuousAt hVnhds, ?_, ?_⟩
   · obtain ⟨p, hpV, hpj⟩ := hVpc
     refine ⟨⟨p, hVsub hpV⟩, hpV, fun {q} hq ↦ ?_⟩
     obtain ⟨γ, hγ⟩ := hpj hq
@@ -1112,7 +1112,7 @@ theorem countablyMetacompactSpace (d : Data Y) [CountablyMetacompactSpace Y] :
         ext x; simp [pos, Subtype.ext_iff]
       change IsClosed ({pos d} : Set (DeletedSpace d))
       rw [h]
-      exact d.isClosed_singleton_pos.preimage continuous_subtype_val
+      exact d.isClosed_singleton_pos.preimage continuous_subtypeVal
     · exact (closedEmbedding_chart d _).isClosed_range
   · apply eq_univ_of_forall
     intro x
@@ -1403,7 +1403,7 @@ theorem not_completelyRegularSpace (d : Data Y) [T2Space (Space d)]
   obtain ⟨U, V, hu, hv, hU, hV, hd⟩ := t2_separation
     (show (Space.neg : Space d) ≠ .pos by intro h; cases h)
   obtain ⟨f, hf, hfp, hfo⟩ := h.completely_regular_isOpen (pos d)
-    (Subtype.val ⁻¹' V) (hv.preimage continuous_subtype_val) hV
+    (Subtype.val ⁻¹' V) (hv.preimage continuous_subtypeVal) hV
   let F (x : Space d) : unitInterval :=
     if hx : x ≠ .neg then f ⟨x, hx⟩ else 1
   have hF (x : DeletedSpace d) : F x.val = f x := by

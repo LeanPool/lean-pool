@@ -22,7 +22,7 @@ namespace PathLaws.Queues
 
 /-- The workload at `y`, given by the log integral divided by `β`. -/
 noncomputable def q (β : PositiveTemperature) (p : QueueInput β) (y : ℝ) : ℝ :=
-  β.1⁻¹ * Real.log (queueIntegral β p y)
+  β.val⁻¹ * Real.log (queueIntegral β p y)
 
 end PathLaws.Queues
 

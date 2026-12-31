@@ -257,12 +257,10 @@ private theorem compactSolenoidal_complexLp_eq
   have hmap := ContinuousLinearMap.coeFn_compLpL
     (L := complexifyValue) (p := 2) (μ := volume)
       (realVectorL2OfCoordinateFunction a ha)
-  have hschwartz := (solenoidalSchwartz a hsmooth hcompact).memLp 2 volume
+  have hschwartz := (solenoidalSchwartz a hsmooth hcompact).memLp 2 (by norm_num) volume
   have htoLp : (solenoidalSchwartz a hsmooth hcompact).toLp 2 volume =
       hschwartz.toLp (solenoidalSchwartz a hsmooth hcompact) := by
-    apply Lp.ext
-    filter_upwards [] with x
-    rfl
+    exact SchwartzMap.toLp_of_ne_zero _ (by norm_num)
   filter_upwards [hmap, hu, hschwartz.coeFn_toLp] with x hmapx hux hsx
   change complexifyValue.compLpL 2 volume
       (realVectorL2OfCoordinateFunction a ha) x = _
@@ -298,7 +296,7 @@ private theorem compactSolenoidal_transform_ae
           (complexifyVectorL2 (realVectorL2OfCoordinateFunction a ha)) ξ =
         𝓕 g ξ := by
     rw [hF]
-    exact (𝓕 g).memLp 2 volume |>.coeFn_toLp
+    exact SchwartzMap.coeFn_toLp (𝓕 g) (by norm_num) volume
   filter_upwards [hFae] with ξ hξ
   rw [hξ]
   exact compactSolenoidal_fourierOrthogonal a hsmooth hcompact hdiv ξ
@@ -411,7 +409,7 @@ theorem realVectorL2_fourierOrthogonal_of_isInJ
       exact SchwartzMap.toLp_fourier_eq gS
     have hFae : ∀ᵐ ξ ∂volume, F n ξ = 𝓕 gS ξ := by
       rw [hF]
-      exact (𝓕 gS).memLp 2 volume |>.coeFn_toLp
+      exact SchwartzMap.coeFn_toLp (𝓕 gS) (by norm_num) volume
     filter_upwards [hFae] with ξ hξ
     rw [hξ]
     exact compactSolenoidal_fourierOrthogonal (aSeq n) (hSmooth n)

@@ -81,17 +81,17 @@ theorem corFill_measure_badChain_le_of_tileMark (F : Measure ℝ≥0) [IsProbabi
     obtain ⟨inst, hcount⟩ := corFill_tile_walk_count t q
     let W := {p : Σ z, corFillTileGraph.Walk t z // p.2.length = q}
     let _ : Fintype W := inst
-    let H (w : W) := {ω | w.1.2.IsPath ∧ ∀ z ∈ w.1.2.support, ω ∈ M z}
+    let H (w : W) := {ω | w.val.2.IsPath ∧ ∀ z ∈ w.val.2.support, ω ∈ M z}
     have heq : E t = ⋃ w : W, H w := by
       ext ω
       rw [mem_iUnion]
       exact ⟨fun ⟨z, γ, hp, hl, hgood⟩ => ⟨⟨⟨z, γ⟩, hl⟩, hp, hgood⟩,
-        fun ⟨w, hp, hgood⟩ => ⟨w.1.1, w.1.2, hp, w.2, hgood⟩⟩
+        fun ⟨w, hp, hgood⟩ => ⟨w.val.1, w.val.2, hp, w.property, hgood⟩⟩
     rw [heq]
     refine (corFill_measure_iUnion_fintype_le P H (b := ENNReal.ofReal e) fun w => ?_).trans ?_
-    · by_cases hw : w.1.2.IsPath
-      · simpa only [H, hw, true_and, w.2] using
-          corFill_measure_tile_path_le F P hP μ hℓ hK hv hmark w.1.2 hw
+    · by_cases hw : w.val.2.IsPath
+      · simpa only [H, hw, true_and, w.property] using
+          corFill_measure_tile_path_le F P hP μ hℓ hK hv hmark w.val.2 hw
       · simp [H, hw]
     · refine mul_le_mul_left ?_ _
       exact_mod_cast hcount
@@ -126,7 +126,7 @@ theorem corFill_measure_badChain_le_of_tileMark (F : Measure ℝ≥0) [IsProbabi
   apply ENNReal.ofReal_le_ofReal
   dsimp only [e]
   change _ ≤ 361 * Real.exp ((q : ℝ) * Real.log 36 - _)
-  rw [sub_eq_add_neg, Real.exp_add, Real.exp_nat_mul, Real.exp_log (by norm_num : (0 : ℝ) < 36)]
+  rw [sub_eq_add_neg, Real.exp_add, Real.exp_natCast_mul, Real.exp_log (by norm_num : (0 : ℝ) < 36)]
   rw [show (36 : ℝ) = 4 * 9 by norm_num, mul_pow]
   exact le_of_eq (by ring)
 

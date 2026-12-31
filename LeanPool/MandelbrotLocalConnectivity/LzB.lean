@@ -144,9 +144,9 @@ theorem max_frontier {φ : M → ℂ} (hφ : Continuous φ) (hi : Function.Injec
   have : CompactSpace M := isCompact_iff_compactSpace.1 isCompact_M
   obtain ⟨m, -, hm⟩ := isCompact_univ.exists_isMaxOn ⟨y, mem_univ y⟩ hφ.norm.continuousOn
   have hm : ∀ y, ‖φ y‖ ≤ ‖φ m‖ := fun y => hm (mem_univ y)
-  refine (hm y).trans (hb m ⟨subset_closure m.2, fun hmi => ?_⟩)
+  refine (hm y).trans (hb m ⟨subset_closure m.property, fun hmi => ?_⟩)
   let ψ : ℂ → ℂ := fun z => if h : z ∈ M then φ ⟨z, h⟩ else 0
-  have hψ : ∀ x : M, ψ x = φ x := fun x => by simp only [ψ]; rw [dite_eq_left x.2]
+  have hψ : ∀ x : M, ψ x = φ x := fun x => by simp only [ψ]; rw [dite_eq_left x.property]
   have hc : ContinuousOn ψ (interior M) :=
     by
     have h1 : ContinuousOn ψ M :=
@@ -273,7 +273,7 @@ theorem hyperbolic_diameterB (I : SizeBase T Ω B L)
         max_frontier (φ := fun y => g (T.comp (w ++ [i]) y : M)) ?_ ?_ (fun x hx => ?_) y,
         hgr _ (hsub y)⟩
     · exact
-        hgd.continuousOn.comp_continuous (continuous_subtype_val.comp (T.continuous_comp _))
+        hgd.continuousOn.comp_continuous (continuous_subtypeVal.comp (T.continuous_comp _))
           hsub
     · intro a b e
       have h1 := congrArg ω e

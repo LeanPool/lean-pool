@@ -462,8 +462,10 @@ theorem integral_halfSpaceCutoff_smul_eq {w : V} {u g : V → ℂ}
   have hcH' : tsupport (fun y => (fderiv ℝ (halfSpaceCutoff e n) y w : ℂ)) ⊆ openHalfSpace e :=
     ((tsupport_comp_subset Complex.ofReal_zero _).trans (tsupport_fderiv_apply_subset ℝ w)).trans
       hηH
-  have i1 := φ.integrable_smul (locallyIntegrableOn_mul_of_tsupport_subset hmono.2 hc hcH)
-  have i2 := φ.integrable_smul (locallyIntegrableOn_mul_of_tsupport_subset hmono.1 hc' hcH')
+  have i1 := φ.integrable_smul
+    (locallyIntegrableOn_mul_of_tsupport_subset hmono.locallyIntegrableOn_deriv hc hcH)
+  have i2 := φ.integrable_smul
+    (locallyIntegrableOn_mul_of_tsupport_subset hmono.locallyIntegrableOn hc' hcH')
   have e1 : (fun y => φ y • ((halfSpaceCutoff e n y : ℂ) * g y +
       (fderiv ℝ (halfSpaceCutoff e n) y w : ℂ) * u y)) = fun y =>
         φ y • ((halfSpaceCutoff e n y : ℂ) * g y) +

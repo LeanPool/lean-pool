@@ -89,7 +89,7 @@ theorem intCell_chord_reduced_lower (μ : PtNorm 1) {n q w t V : ℝ}
     exact_mod_cast hm
   have hp : m • pt2 1 (k / m) = point d := by
     rw [apGeom_pt2_smul, mul_one, mul_div_cancel₀ _ hm₀.ne', sc_tight_loc_point_coords]
-  have hnrm : μ.1 (point d) = m * slopeCost μ (k / m) := by
+  have hnrm : μ.val (point d) = m * slopeCost μ (k / m) := by
     rw [← hp, map_smul_eq_mul, Real.norm_of_nonneg hm₀.le, slopeCost]
   rw [← scLargeLower_coordY_sub]
   have hshape := intCell_reduced_norm_lower μ hn hq hw heq d hm

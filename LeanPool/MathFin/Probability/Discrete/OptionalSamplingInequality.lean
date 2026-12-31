@@ -95,7 +95,7 @@ theorem submartingale_optional_sampling [SigmaFiniteFiltration μ ℱ]
   have hσ_le : ∀ ω, σ ω ≤ n := fun ω ↦ (hσ_le_τ ω).trans (hτ_le ω)
   -- the two halves of the Doob decomposition
   have hM : Martingale (martingalePart f ℱ μ) ℱ μ :=
-    martingale_martingalePart hf.1 hf.integrable
+    martingale_martingalePart hf.stronglyAdapted hf.integrable
   -- stopped values split exactly along the decomposition
   have h_split : ∀ ρ : Ω → ℕ∞, stoppedValue f ρ
       = stoppedValue (martingalePart f ℱ μ) ρ

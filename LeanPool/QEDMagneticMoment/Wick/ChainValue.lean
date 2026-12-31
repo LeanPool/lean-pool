@@ -216,9 +216,9 @@ private theorem fv_injective : Function.Injective fv := fun _ _ h => congrArg Su
 
 private theorem ps_injective : Function.Injective ps := fun _ _ h => congrArg Sigma.fst h
 
-private theorem fv_val_eq (x : FermionVertex gauge3) : fv x.1 = x := rfl
+private theorem fv_val_eq (x : FermionVertex gauge3) : fv x.val = x := rfl
 
-private theorem fv_val (t : Fin 3) : (fv t).1 = t := rfl
+private theorem fv_val (t : Fin 3) : (fv t).val = t := rfl
 
 private theorem ps_fst (t : Fin 3) : (ps t).1 = t := rfl
 
@@ -249,25 +249,25 @@ variable {C : Contraction gauge3} {a b c : Fin 3}
 private theorem ne_ab (hC : IsChain C a b c) : a ≠ b := hC.1
 private theorem ne_bc (hC : IsChain C a b c) : b ≠ c := hC.2.1
 private theorem ne_ac (hC : IsChain C a b c) : a ≠ c := hC.2.2.1
-private theorem psi_none (hC : IsChain C a b c) : C.1.1 none = some (fv a) := hC.2.2.2.1
-private theorem psi_a (hC : IsChain C a b c) : C.1.1 (some (fv a)) = some (fv b) :=
+private theorem psi_none (hC : IsChain C a b c) : C.val.1 none = some (fv a) := hC.2.2.2.1
+private theorem psi_a (hC : IsChain C a b c) : C.val.1 (some (fv a)) = some (fv b) :=
   hC.2.2.2.2.1
-private theorem psi_b (hC : IsChain C a b c) : C.1.1 (some (fv b)) = some (fv c) :=
+private theorem psi_b (hC : IsChain C a b c) : C.val.1 (some (fv b)) = some (fv c) :=
   hC.2.2.2.2.2.1
-private theorem psi_c (hC : IsChain C a b c) : C.1.1 (some (fv c)) = none :=
+private theorem psi_c (hC : IsChain C a b c) : C.val.1 (some (fv c)) = none :=
   hC.2.2.2.2.2.2.1
-private theorem photon_none (hC : IsChain C a b c) : C.1.2 none = some (ps b) :=
+private theorem photon_none (hC : IsChain C a b c) : C.val.2 none = some (ps b) :=
   hC.2.2.2.2.2.2.2.1
-private theorem photon_a (hC : IsChain C a b c) : C.1.2 (some (ps a)) = some (ps c) :=
+private theorem photon_a (hC : IsChain C a b c) : C.val.2 (some (ps a)) = some (ps c) :=
   hC.2.2.2.2.2.2.2.2
 
-private theorem photon_b (hC : IsChain C a b c) : C.1.2 (some (ps b)) = none := by
+private theorem photon_b (hC : IsChain C a b c) : C.val.2 (some (ps b)) = none := by
   rw [← hC.photon_none]
-  exact (C.2 none).1
+  exact (C.property none).1
 
-private theorem photon_c (hC : IsChain C a b c) : C.1.2 (some (ps c)) = some (ps a) := by
+private theorem photon_c (hC : IsChain C a b c) : C.val.2 (some (ps c)) = some (ps a) := by
   rw [← hC.photon_a]
-  exact (C.2 _).1
+  exact (C.property _).1
 
 private theorem eq_or_eq_or_eq (hC : IsChain C a b c) (t : Fin 3) : t = a ∨ t = b ∨ t = c := by
   have := hC.ne_ab
@@ -276,14 +276,14 @@ private theorem eq_or_eq_or_eq (hC : IsChain C a b c) (t : Fin 3) : t = a ∨ t 
   omega
 
 private theorem psi_some_eq_none_iff (hC : IsChain C a b c) (t : FermionVertex gauge3) :
-    C.1.1 (some t) = none ↔ t = fv c :=
-  ⟨fun h => Option.some_injective _ (C.1.1.injective (h.trans hC.psi_c.symm)),
+    C.val.1 (some t) = none ↔ t = fv c :=
+  ⟨fun h => Option.some_injective _ (C.val.1.injective (h.trans hC.psi_c.symm)),
     fun h => h ▸ hC.psi_c⟩
 
 private theorem externalMomentum_eq (hC : IsChain C a b c) (p' p : Fin 4 → ℝ) (v : Fin 3) :
     externalMomentum C p' p v =
       (if v = c then p else 0) + (if v = b then p' - p else 0) - (if v = a then p' else 0) := by
-  have h1 : (∃ t : FermionVertex gauge3, t.1 = v ∧ C.1.1 (some t) = none) ↔ v = c := by
+  have h1 : (∃ t : FermionVertex gauge3, t.val = v ∧ C.val.1 (some t) = none) ↔ v = c := by
     constructor
     · rintro ⟨t, ht, h⟩
       rw [hC.psi_some_eq_none_iff] at h
@@ -291,7 +291,7 @@ private theorem externalMomentum_eq (hC : IsChain C a b c) (p' p : Fin 4 → ℝ
       exact ht.symm
     · rintro rfl
       exact ⟨fv v, rfl, hC.psi_c⟩
-  have h2 : (∃ s : PhotonSlot gauge3, s.1 = v ∧ C.1.2 none = some s) ↔ v = b := by
+  have h2 : (∃ s : PhotonSlot gauge3, s.1 = v ∧ C.val.2 none = some s) ↔ v = b := by
     constructor
     · rintro ⟨s, hs, h⟩
       rw [hC.photon_none, Option.some_inj] at h
@@ -299,7 +299,7 @@ private theorem externalMomentum_eq (hC : IsChain C a b c) (p' p : Fin 4 → ℝ
       exact hs.symm
     · rintro rfl
       exact ⟨ps v, rfl, hC.photon_none⟩
-  have h3 : (∃ t : FermionVertex gauge3, t.1 = v ∧ C.1.1 none = some t) ↔ v = a := by
+  have h3 : (∃ t : FermionVertex gauge3, t.val = v ∧ C.val.1 none = some t) ↔ v = a := by
     constructor
     · rintro ⟨t, ht, h⟩
       rw [hC.psi_none, Option.some_inj] at h
@@ -328,11 +328,11 @@ private theorem lineA_ne_lineB (hC : IsChain C a b c) : hC.lineA ≠ hC.lineB :=
 
 /-- The photon line is the field of `a` contracted with that of `c` if `a < c`, and conversely. -/
 private theorem photonLine_cases (hC : IsChain C a b c) (g : PhotonLine C) :
-    (g.1 = ps a ∧ C.1.2 (some g.1) = some (ps c) ∧ a < c) ∨
-      (g.1 = ps c ∧ C.1.2 (some g.1) = some (ps a) ∧ c < a) := by
+    (g.val = ps a ∧ C.val.2 (some g.val) = some (ps c) ∧ a < c) ∨
+      (g.val = ps c ∧ C.val.2 (some g.val) = some (ps a) ∧ c < a) := by
   obtain ⟨s, s', hs', hkey⟩ := g
-  change (s = ps a ∧ C.1.2 (some s) = some (ps c) ∧ a < c) ∨
-    (s = ps c ∧ C.1.2 (some s) = some (ps a) ∧ c < a)
+  change (s = ps a ∧ C.val.2 (some s) = some (ps c) ∧ a < c) ∨
+    (s = ps c ∧ C.val.2 (some s) = some (ps a) ∧ c < a)
   have hs := (ps_fst_eq s).symm
   rcases hC.eq_or_eq_or_eq s.1 with h | h | h <;> rw [h] at hs <;> subst hs
   · rw [hC.photon_a, Option.some_inj] at hs'
@@ -374,7 +374,7 @@ private theorem ends_inr (hC : IsChain C a b c) (g : PhotonLine C) :
 private theorem eq_line (hC : IsChain C a b c) (g : Line C) :
     g = hC.lineA ∨ g = hC.lineB ∨ g = .inr hC.photonLine := by
   rcases g with ⟨t, ht⟩ | g
-  · rcases hC.eq_or_eq_or_eq t.1 with h | h | h
+  · rcases hC.eq_or_eq_or_eq t.val with h | h | h
     · exact Or.inl (congrArg Sum.inl (Subtype.ext ((fv_val_eq t).symm.trans (congrArg fv h))))
     · exact Or.inr (Or.inl
         (congrArg Sum.inl (Subtype.ext ((fv_val_eq t).symm.trans (congrArg fv h)))))
@@ -389,12 +389,12 @@ private theorem isLoopLine_iff_of_lt (hC : IsChain C a b c) (hab : a < b) (g : L
     rcases hC.eq_line g with rfl | rfl | rfl
     · rfl
     · exact absurd (show b.val ≤ a.val from hg hC.lineA) (by omega)
-    · exact absurd (show 3 + photonKey hC.photonLine.1 ≤ a.val from hg hC.lineA) (by omega)
+    · exact absurd (show 3 + photonKey hC.photonLine.val ≤ a.val from hg hC.lineA) (by omega)
   · rintro rfl g'
     rcases hC.eq_line g' with rfl | rfl | rfl
     · exact le_rfl
     · exact (show a.val ≤ b.val by omega)
-    · exact (show a.val ≤ 3 + photonKey hC.photonLine.1 by omega)
+    · exact (show a.val ≤ 3 + photonKey hC.photonLine.val by omega)
 
 private theorem isLoopLine_iff_of_gt (hC : IsChain C a b c) (hab : b < a) (g : Line C) :
     IsLoopLine g ↔ g = hC.lineB := by
@@ -403,12 +403,12 @@ private theorem isLoopLine_iff_of_gt (hC : IsChain C a b c) (hab : b < a) (g : L
     rcases hC.eq_line g with rfl | rfl | rfl
     · exact absurd (show a.val ≤ b.val from hg hC.lineB) (by omega)
     · rfl
-    · exact absurd (show 3 + photonKey hC.photonLine.1 ≤ b.val from hg hC.lineB) (by omega)
+    · exact absurd (show 3 + photonKey hC.photonLine.val ≤ b.val from hg hC.lineB) (by omega)
   · rintro rfl g'
     rcases hC.eq_line g' with rfl | rfl | rfl
     · exact (show b.val ≤ a.val by omega)
     · exact le_rfl
-    · exact (show b.val ≤ 3 + photonKey hC.photonLine.1 by omega)
+    · exact (show b.val ≤ 3 + photonKey hC.photonLine.val by omega)
 
 /-- The line from `b` to `a` carries `p' + ℓ'`, with `ℓ' = ℓ - p'` if it is the loop line
 (`a < b`) and `ℓ' = ℓ - p` otherwise. -/
@@ -489,7 +489,7 @@ private theorem lineMomentum_inr (hC : IsChain C a b c) (p' p ℓ : Fin 4 → �
 
 private theorem forall_fv (hC : IsChain C a b c) (x : FermionVertex gauge3) :
     x = fv a ∨ x = fv b ∨ x = fv c := by
-  rcases hC.eq_or_eq_or_eq x.1 with h | h | h
+  rcases hC.eq_or_eq_or_eq x.val with h | h | h
   · exact Or.inl ((fv_val_eq x).symm.trans (congrArg fv h))
   · exact Or.inr (Or.inl ((fv_val_eq x).symm.trans (congrArg fv h)))
   · exact Or.inr (Or.inr ((fv_val_eq x).symm.trans (congrArg fv h)))
@@ -516,20 +516,20 @@ private theorem prod_photonLine (hC : IsChain C a b c) (F : PhotonLine C → ℂ
   Fintype.prod_eq_single _ fun g hg => absurd (hC.photonLine_eq g _) hg
 
 private theorem lineMomentum_inl_a (hC : IsChain C a b c) (p' p ℓ : Fin 4 → ℝ)
-    (h : C.1.1 (some (fv a)) ≠ none) :
+    (h : C.val.1 (some (fv a)) ≠ none) :
     lineMomentum C p' p ℓ (.inl ⟨fv a, h⟩) = p' + (ℓ - if a < b then p' else p) :=
   hC.lineMomentum_lineA p' p ℓ
 
 private theorem lineMomentum_inl_b (hC : IsChain C a b c) (p' p ℓ : Fin 4 → ℝ)
-    (h : C.1.1 (some (fv b)) ≠ none) :
+    (h : C.val.1 (some (fv b)) ≠ none) :
     lineMomentum C p' p ℓ (.inl ⟨fv b, h⟩) = p + (ℓ - if a < b then p' else p) :=
   hC.lineMomentum_lineB p' p ℓ
 
 private theorem photonPropagator_lineMomentum (hC : IsChain C a b c) (mγ Λ ε : ℝ)
     (p' p ℓ : Fin 4 → ℝ) (lor : PhotonSlot gauge3 → Fin 4) (g : PhotonLine C)
-    (h : (C.1.2 (some g.1)).isSome) :
-    QED.OneLoop.photonPropagator mγ Λ ε (lineMomentum C p' p ℓ (.inr g)) (lor g.1)
-        (lor ((C.1.2 (some g.1)).get h)) =
+    (h : (C.val.2 (some g.val)).isSome) :
+    QED.OneLoop.photonPropagator mγ Λ ε (lineMomentum C p' p ℓ (.inr g)) (lor g.val)
+        (lor ((C.val.2 (some g.val)).get h)) =
       QED.OneLoop.photonPropagator mγ Λ ε (ℓ - if a < b then p' else p) (lor (ps c))
         (lor (ps a)) := by
   have hk : QED.OneLoop.photonPropagator mγ Λ ε (lineMomentum C p' p ℓ (.inr g)) =

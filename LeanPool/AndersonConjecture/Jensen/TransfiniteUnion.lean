@@ -51,7 +51,7 @@ structure NSubringChain (T : Type*) [CommRing T] [IsLocalRing T] [IsNoetherianRi
   mono : ∀ ⦃α β : ι⦄, α ≤ β → (ring α).carrier ≤ (ring β).carrier
   /-- Prime elements are preserved along the chain -/
   primes_preserved : ∀ ⦃α β : ι⦄ (h : α ≤ β) (r : (ring α).carrier),
-    Prime r → Prime (⟨r.1, mono h r.2⟩ : (ring β).carrier)
+    Prime r → Prime (⟨r.val, mono h r.property⟩ : (ring β).carrier)
 
 variable {ι : Type*} [LinearOrder ι]
 
@@ -87,7 +87,7 @@ theorem transfinite_union_primes_preserved
       (x : T) ∈ (chain.ring α).carrier)
     (α : ι)
     (p : (chain.ring α).carrier) (hp : Prime p) :
-    Prime (⟨(p : T), hS α p.2⟩ : S) := by
+    Prime (⟨(p : T), hS α p.property⟩ : S) := by
   refine ⟨?_, ?_, ?_⟩
   · intro h
     simp_all
@@ -120,7 +120,7 @@ theorem transfinite_union_primes_preserved
       le_trans (le_trans (le_max_right _ _) (le_max_right _ _))
         (le_max_right α _)
     set p' : (chain.ring δ).carrier :=
-      ⟨(p : T), chain.mono hαδ p.2⟩
+      ⟨(p : T), chain.mono hαδ p.property⟩
     set a' : (chain.ring δ).carrier :=
       ⟨(a : T), chain.mono haδ ha'⟩
     set b' : (chain.ring δ).carrier :=
@@ -133,12 +133,12 @@ theorem transfinite_union_primes_preserved
         from congrArg Subtype.val hc)
     rcases hp'.dvd_or_dvd ⟨c', hmul⟩ with ⟨d, hd⟩ | ⟨d, hd⟩
     · left
-      exact ⟨⟨(d : T), hS δ d.2⟩, Subtype.ext (by
+      exact ⟨⟨(d : T), hS δ d.property⟩, Subtype.ext (by
         have := congrArg Subtype.val hd
         simp only [a', Subring.coe_mul] at this
         exact this)⟩
     · right
-      exact ⟨⟨(d : T), hS δ d.2⟩, Subtype.ext (by
+      exact ⟨⟨(d : T), hS δ d.property⟩, Subtype.ext (by
         have := congrArg Subtype.val hd
         simp only [b', Subring.coe_mul] at this
         exact this)⟩
@@ -186,7 +186,7 @@ def NSubringChain.unionNSubring [Nonempty ι] (chain : NSubringChain T ι)
   set U := chain.unionSubring
   have hU_le : ∀ α, (chain.ring α).carrier ≤ U := chain.le_union
   have hU_mem : ∀ x : ↥U, ∃ α, (x : T) ∈ (chain.ring α).carrier :=
-    fun x => chain.mem_union_iff.mp x.2
+    fun x => chain.mem_union_iff.mp x.property
   have hU_local : IsLocalRing U := by
     apply IsLocalRing.of_isUnit_or_isUnit_one_sub_self
     intro a

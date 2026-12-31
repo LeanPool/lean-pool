@@ -89,7 +89,7 @@ lemma TwistingData.exists_le_weight_of_mem_deepForms [CharP K T.p] {n r τ F} (h
       Finset.sum_apply, Function.comp_apply, Function.eval, map_sum, coe_eval₂Hom,
       eval₂_monomial, RingHom.coe_comp, ite_pow, ← map_pow, pow_zero, map_one, ite_self,
       implies_true, prod_fintype, prod_ite, ← map_prod, MvPolynomial.mem_support_iff,
-      AddMonoidAlgebra.coeff_sum, coe_finsetSum, coeff_C_mul, coeff_prod_X_pow, mul_ite,
+      AddMonoidAlgebra.coeff_sum, FunLike.coe_sum, coeff_C_mul, coeff_prod_X_pow, mul_ite,
       mul_one, mul_zero, ne_eq, ι] at h
     obtain ⟨β, rfl, h, -⟩ := by simpa [x] using exists_ne_zero_of_sum_ne_zero h
     use β, h, H.trans (by simp only [deepIndicator, mul_ite, ite_mul, one_mul, zero_mul,
@@ -139,7 +139,7 @@ lemma TwistingData.exists_le_weight_of_mem_deepForms [CharP K T.p] {n r τ F} (h
   refine prod_mem_prod fun v _ ↦ pow_mem_pow ?_ _
   by_cases deep : T.isEven v.2 ↔ r ≤ v.1
   · simp only [deepIndicator, deep, ↓reduceIte]
-    have inverseMatrix : g⁻¹.1 = 1 + -A := rfl
+    have inverseMatrix : g⁻¹.val = 1 + -A := rfl
     have positionBounds (t : I) : ¬r ≤ ρ t ∧ r ≤ σ t :=
       ⟨(positions t).1.not_ge, (positions t).2⟩
     by_cases even : T.isEven v.2
@@ -149,7 +149,7 @@ lemma TwistingData.exists_le_weight_of_mem_deepForms [CharP K T.p] {n r τ F} (h
         deepIndicator, even, large, dotProduct, apply_ite (DFunLike.coe _), -coe_eval₂Hom,
         positionBounds, Prod.ext_iff]
     · have small : (v.1 : ℕ) < r := lt_of_not_ge fun large ↦ even (deep.2 large)
-      have matrix : g.1 = 1 + A := rfl
+      have matrix : g.val = 1 + A := rfl
       simp [polyAction_X, letterMatrix_apply, matrix, A, c, rootVar, ι, z, a, add_mul,
         univ.sum_mul, Matrix.sum_apply, Matrix.single, ite_and, @Finset.sum_comm I,
         deepIndicator, even, small, dotProduct, apply_ite (DFunLike.coe _), -coe_eval₂Hom,

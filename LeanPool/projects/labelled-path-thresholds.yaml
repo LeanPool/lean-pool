@@ -1,0 +1,46 @@
+slug: labelled-path-thresholds
+title: Fault thresholds for simple paths with prescribed values
+summary: >-
+  A directed traversal acts by a binary relation on a set of values.
+  Fullness means that simple paths between every ordered pair of distinct
+  vertices realize every output. Testing all transversals permits deletion
+  of every within-part traversal. The finite results give an exact test
+  under vertex faults and a sharp threshold for mixed failures of
+  vertices and names shared by traversals with common unordered endpoints.
+branch: combinatorics
+entry_module: LeanPool.LabelledPathThresholds
+authors:
+- Ran Baixin
+source:
+  title: Fault thresholds for simple paths with prescribed values
+  url: https://github.com/Ranbaixin/labelled-path-thresholds/tree/f32a93e0aa01b5bb36c91b95187157b51051a814
+  github_repo: Ranbaixin/labelled-path-thresholds
+  commit: f32a93e0aa01b5bb36c91b95187157b51051a814
+  provenance_url: https://github.com/Ranbaixin/labelled-path-thresholds/blob/f32a93e0aa01b5bb36c91b95187157b51051a814/AUTHORS.md
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Ran Baixin (Ranbaixin) directed and managed the research. OpenAI Codex
+  (GPT-6) and its native agents derived the proofs and wrote the Lean code.
+  No human peer review or determination of priority is claimed.
+main_declarations:
+- LabelTransversal.full_after_deleting_internal_arcs
+- LabelTransversal.full_on_partition
+- LabelAll.finite_threshold
+main_results:
+- declaration: LabelTransversal.full_after_deleting_internal_arcs
+  informal: "Each directed traversal carries a binary relation on a common value set. A vertex-simple path produces a value by composing these relations backwards from a fixed terminal value. Fullness requires every value for every ordered pair of distinct surviving vertices. For any partition into at least two nonempty parts, fullness on all transversals implies fullness after deleting all within-part traversals. The network may be infinite."
+  source_ref: https://github.com/Ranbaixin/labelled-path-thresholds/blob/f32a93e0aa01b5bb36c91b95187157b51051a814/LabelTransversal.lean#L240-L249
+- declaration: LabelTransversal.full_on_partition
+  informal: "In a network on n vertices with n at least f+2, suppose that every deletion of exactly f vertices leaves fullness. Any survivor set meeting at least n-f parts of a partition retains fullness using only traversals between parts."
+  source_ref: https://github.com/Ranbaixin/labelled-path-thresholds/blob/f32a93e0aa01b5bb36c91b95187157b51051a814/LabelFaults.lean#L211-L252
+- declaration: LabelAll.finite_threshold
+  informal: "For n at least two and a finite set of traversals, each failure name groups traversals with the same unordered endpoints. The least total number of vertices and names whose deletion destroys fullness equals min(v,n-2+mu). Here v is the least destructive vertex count or infinity and mu is the minimum number of distinct direct names realizing one query. A budget is safe exactly when it is smaller than this value."
+  source_ref: https://github.com/Ranbaixin/labelled-path-thresholds/blob/f32a93e0aa01b5bb36c91b95187157b51051a814/LabelAll.lean#L374-L391
+tags:
+- graph-theory
+- fault-tolerance
+msc:
+- 05C40
+- 05C20

@@ -87,7 +87,7 @@ lemma orbit_map_continuous (p : ℙ ℂ (EuclideanSpace ℂ ι)) :
   rw [h_eq]
   refine Projectivization.continuous_mk'.comp ?_
   refine Continuous.subtype_mk ?_ _
-  exact (toEuclideanLin_apply_continuous p.rep).comp continuous_subtype_val
+  exact (toEuclideanLin_apply_continuous p.rep).comp continuous_subtypeVal
 
 /-- The orbit map is measurable. -/
 lemma orbit_map_measurable (p : ℙ ℂ (EuclideanSpace ℂ ι)) :

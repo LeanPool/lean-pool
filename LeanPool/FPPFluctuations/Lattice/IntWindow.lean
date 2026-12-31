@@ -107,7 +107,7 @@ private theorem intWindow_rounding {m : ℕ} {t : ℝ} {z : ℤ}
     _ ≤ _ := by linarith only [h₁, h₂]
 
 private theorem intWindow_secant_bound (μ : PtNorm 1) {t u : ℝ} (hu : 0 < u) :
-    |symmSecant μ t u| ≤ μ.1 (pt2 0 1) := by
+    |symmSecant μ t u| ≤ μ.val (pt2 0 1) := by
   have hd := abs_slopeCost_sub_le μ (t + u) (t - u)
   have he : t + u - (t - u) = 2 * u := by ring
   have hp : 0 < 2 * u := by positivity
@@ -235,11 +235,11 @@ private theorem intWindow_lt_strip_bound {ω : Config 1} {x y : Vertex 1} {a m :
 
 private theorem intWindow_centered_charge (μ : PtNorm 1) {t u : ℝ} (hu : 0 < u)
     {m : ℕ} {z : ℤ} (hz : |(z : ℝ) - t * m| ≤ 3 / 2) :
-    (m : ℝ) * slopeCost μ t - μ.1 (pt2 0 1) * (3 / 2) ≤
+    (m : ℝ) * slopeCost μ t - μ.val (pt2 0 1) * (3 / 2) ≤
       scLinear μ t (symmSecant μ t u) (vtx m z - vtx 0 0) := by
   rw [intWindow_vtx_zero, sub_zero, scLinear]
   simp only [vtx, Int.cast_natCast]
-  have ha := mul_le_mul (intWindow_secant_bound μ (t := t) hu) hz (abs_nonneg _) (apply_nonneg μ.1
+  have ha := mul_le_mul (intWindow_secant_bound μ (t := t) hu) hz (abs_nonneg _) (apply_nonneg μ.val
     _)
   rw [← abs_mul] at ha
   have hb := (neg_abs_le (symmSecant μ t u * ((z : ℝ) - t * m))).trans' (neg_le_neg ha)
@@ -278,7 +278,7 @@ private theorem intWindow_exists_cheap_strip_walk (μ : PtNorm 1) {t q w n η : 
     (hcheap : (passageTime ω 0 (vtx m (round ((m : ℝ) * t))) : ℝ) <
       (m : ℝ) * slopeCost μ t - η * q)
     (hround : (walkCost ω p : ℝ) ≤ η * q / 8)
-    (hcharge : μ.1 (pt2 0 1) * (3 / 2) ≤ η * q / 8)
+    (hcharge : μ.val (pt2 0 1) * (3 / 2) ≤ η * q / 8)
     (L : ℝ) (hL : 0 ≤ L) (hLq : L ≤ η * q / 8)
     (hstrip : stripTime 0 m ω (vtx 0 0) (vtx m z) ≤
       (passageTime ω (vtx 0 0) (vtx m z) : ℝ≥0∞) + ENNReal.ofReal L) :
@@ -299,7 +299,7 @@ private theorem intWindow_exists_cheap_strip_walk (μ : PtNorm 1) {t q w n η : 
         (m : ℝ) * slopeCost μ t - η * q + η * q / 8 + η * q / 8 :=
       (add_le_add hfree (le_refl L)).trans_lt
         (add_lt_add_of_lt_of_le (add_lt_add_of_lt_of_le hcheap hround) hLq)
-    _ ≤ (m : ℝ) * slopeCost μ t - μ.1 (pt2 0 1) * (3 / 2) - (η / 4) * q := by
+    _ ≤ (m : ℝ) * slopeCost μ t - μ.val (pt2 0 1) * (3 / 2) - (η / 4) * q := by
       linarith only [hcharge, hsaving]
     _ ≤ _ := sub_le_sub_right ha _
 
@@ -310,7 +310,7 @@ private theorem intWindow_measure_centered (F : Measure ℝ≥0) [IsProbabilityM
     (q w : ℝ) (hqR : q = scaleR μ n t) (hq : 0 < q) (hw : 0 < w) (hw₁ : 3 / 2 ≤ w) (c H V : ℝ) (hc
       : 0 < c)
     (hmH : (intDuration h n : ℝ) ≤ H) (L : ℝ) (hL : 0 ≤ L)
-    (hLq : L ≤ η * q / 8) (hcharge : μ.1 (pt2 0 1) * (3 / 2) ≤ η * q / 8)
+    (hLq : L ≤ η * q / 8) (hcharge : μ.val (pt2 0 1) * (3 / 2) ≤ η * q / 8)
     (hforward : ∀ a i : ℤ,
       P {ω | ∃ x y : Vertex 1, x.1 = a ∧ 0 ≤ (y.1 - a : ℤ) ∧ (y.1 - a : ℝ) ≤ H ∧
         scCoordY t w x ∈ Icc (i : ℝ) (i + 1) ∧
@@ -464,7 +464,7 @@ theorem int_measure_windowed_cheap_crossing_of_inputs
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+      StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F), AssumptionW 1 F)
@@ -555,7 +555,7 @@ theorem int_measure_windowed_cheap_crossing_of_inputs
   have hlog := intWindow_eventually_log_bound hh hn hC
     (mul_pos hε (show 0 < k / 2 by positivity))
   have hbudget := (hqTendsto.const_mul_atTop hε).eventually_ge_atTop
-    (max (D + S) (μ.1 (pt2 0 1) * (3 / 2)))
+    (max (D + S) (μ.val (pt2 0 1) * (3 / 2)))
   refine ⟨V / c + 2, η / 2, ?_, half_pos hη, ?_⟩
   · have hV' := zero_lt_one.trans_le hV
     positivity
@@ -588,14 +588,14 @@ theorem int_measure_windowed_cheap_crossing_of_inputs
   have hLq : L ≤ η * q j / 8 := by
     change L ≤ (η / 8) * (k / 2) * (n j : ℝ) ^ (1 / 10 : ℝ) at hlog'
     nlinarith only [hlog', mul_le_mul_of_nonneg_left hfloor hε.le]
-  have hbud' : max (D + S) (μ.1 (pt2 0 1) * (3 / 2)) ≤ η * q j / 8 := by
+  have hbud' : max (D + S) (μ.val (pt2 0 1) * (3 / 2)) ≤ η * q j / 8 := by
     linarith only [hbud]
   have hvertical {x y : Vertex 1} (γ : (latticeGraph 1).Walk x y) (hγ : γ.IsTrail)
       (hγ₁ : γ.length ≤ 1) :
       P {ω | η * q j / 8 < (walkCost ω γ : ℝ)} ≤ ENNReal.ofReal (η / 8) := by
     have hlen : (γ.length : ℝ) ≤ 1 := by exact_mod_cast hγ₁
     have hcut : D * γ.length + S ≤ η * q j / 8 := by
-      have h := (le_max_left (D + S) (μ.1 (pt2 0 1) * (3 / 2))).trans hbud'
+      have h := (le_max_left (D + S) (μ.val (pt2 0 1) * (3 / 2))).trans hbud'
       linarith only [h, mul_le_mul_of_nonneg_left hlen hD.le]
     refine (measure_mono ?_).trans ((hwalk P hP γ hγ S (zero_le_one.trans hS)).trans
       (ENNReal.ofReal_le_ofReal ?_))

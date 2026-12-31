@@ -62,7 +62,7 @@ theorem tendsto_boundaryMean (hP : IsIIDWeights P F)
       2 * (g (⌈(L : ℝ)⌉₊ : ℝ≥0) / (⌈(L : ℝ)⌉₊ : ℝ))) atTop (𝓝 0) := by
     simpa only [g, Function.comp_apply, mul_zero] using (tendsto_boundaryMean_nat hP hMoment
       hμ).comp hceil |>.const_mul 2
-  apply squeeze_zero' (Eventually.of_forall fun L => div_nonneg (hg0 L) L.2) ?_ ht
+  apply squeeze_zero' (Eventually.of_forall fun L => div_nonneg (hg0 L) L.val_nonneg) ?_ ht
   filter_upwards [eventually_ge_atTop (1 : ℝ≥0)] with L hL
   have hLr : (1 : ℝ) ≤ L := hL
   have hLp : 0 < (L : ℝ) := zero_lt_one.trans_le hLr
@@ -70,7 +70,7 @@ theorem tendsto_boundaryMean (hP : IsIIDWeights P F)
   have hLN : (L : ℝ) ≤ (N : ℝ) := Nat.le_ceil _
   have hNp : 0 < (N : ℝ) := hLp.trans_le hLN
   have hN2 : (N : ℝ) ≤ 2 * L := by
-    have hn := Nat.ceil_lt_add_one L.2
+    have hn := Nat.ceil_lt_add_one L.val_nonneg
     change (N : ℝ) < (L : ℝ) + 1 at hn
     linarith only [hn, hLr]
   have hNN : L ≤ (N : ℝ≥0) := by exact_mod_cast hLN

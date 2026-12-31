@@ -93,7 +93,7 @@ variable (B : H →L[ℂ] H) (hB : B.IsSymmetric)
 def spectralGapSymbol (alpha delta : ℝ) : C(spectrum ℂ B, ℝ) :=
   ⟨fun w => spectralGapCutoff alpha delta (TauCeti.BorelCalculus.reCoord w),
     (continuous_spectralGapCutoff alpha delta).comp
-      (Complex.continuous_re.comp continuous_subtype_val)⟩
+      (Complex.continuous_re.comp continuous_subtypeVal)⟩
 
 omit [CompleteSpace H] in
 /-- Evaluating the gap symbol is evaluating the cutoff at the real part. -/
@@ -109,7 +109,7 @@ theorem reCoord_mem_realSpectrum (hB : B.IsSymmetric)
   have h := coe_reCoord B hB w
   change ((TauCeti.BorelCalculus.reCoord w : ℝ) : ℂ) ∈ spectrum ℂ B
   rw [h]
-  exact w.2
+  exact w.property
 
 /-- **With a gap, the spectral projection is a continuous functional
 calculus.**  The affine cutoff agrees with the indicator of `Iic alpha` at
@@ -166,9 +166,9 @@ theorem re_inner_le_of_mem_boundedSelfAdjointSpectralSubspace_Iic
     ⟨fun w => (alpha - TauCeti.BorelCalculus.reCoord w) *
         spectralGapCutoff alpha delta (TauCeti.BorelCalculus.reCoord w),
       ((continuous_const.sub
-        (Complex.continuous_re.comp continuous_subtype_val)).mul
+        (Complex.continuous_re.comp continuous_subtypeVal)).mul
         ((continuous_spectralGapCutoff alpha delta).comp
-          (Complex.continuous_re.comp continuous_subtype_val)))⟩ with hgdef
+          (Complex.continuous_re.comp continuous_subtypeVal)))⟩ with hgdef
   have hgnonneg : ∀ w : spectrum ℂ B, 0 ≤ g w := by
     intro w
     have hmem := hgap (reCoord_mem_realSpectrum B hB w)
@@ -195,7 +195,7 @@ theorem re_inner_le_of_mem_boundedSelfAdjointSpectralSubspace_Iic
         (alpha - TauCeti.BorelCalculus.reCoord v) *
           spectralGapCutoff alpha delta (TauCeti.BorelCalculus.reCoord v) := fun _ => rfl
     simp only [TauCeti.BorelCalculus.ofRealLM_apply, hgapp,
-      ContinuousMap.sub_apply, ContinuousMap.smul_apply, ContinuousMap.mul_apply,
+      _root_.sub_apply, _root_.smul_apply, _root_.mul_apply,
       ContinuousMap.restrict_apply, ContinuousMap.id_apply, smul_eq_mul,
       spectralGapSymbol_apply]
     rw [← hre]
@@ -237,11 +237,11 @@ theorem le_re_inner_of_mem_boundedSelfAdjointSpectralSubspace_Iic_orthogonal
   set g : C(spectrum ℂ B, ℝ) :=
     ⟨fun w => (TauCeti.BorelCalculus.reCoord w - (alpha + delta)) *
         (1 - spectralGapCutoff alpha delta (TauCeti.BorelCalculus.reCoord w)),
-      (((Complex.continuous_re.comp continuous_subtype_val).sub
+      (((Complex.continuous_re.comp continuous_subtypeVal).sub
         continuous_const).mul
         (continuous_const.sub
           ((continuous_spectralGapCutoff alpha delta).comp
-            (Complex.continuous_re.comp continuous_subtype_val))))⟩ with hgdef
+            (Complex.continuous_re.comp continuous_subtypeVal))))⟩ with hgdef
   have hgnonneg : ∀ w : spectrum ℂ B, 0 ≤ g w := by
     intro w
     have hmem := hgap (reCoord_mem_realSpectrum B hB w)
@@ -266,8 +266,8 @@ theorem le_re_inner_of_mem_boundedSelfAdjointSpectralSubspace_Iic_orthogonal
         (TauCeti.BorelCalculus.reCoord v - (alpha + delta)) *
           (1 - spectralGapCutoff alpha delta (TauCeti.BorelCalculus.reCoord v)) := fun _ => rfl
     simp only [TauCeti.BorelCalculus.ofRealLM_apply, hgapp,
-      ContinuousMap.sub_apply, ContinuousMap.smul_apply, ContinuousMap.mul_apply,
-      ContinuousMap.one_apply, ContinuousMap.restrict_apply,
+      _root_.sub_apply, _root_.smul_apply, _root_.mul_apply,
+      _root_.one_apply, ContinuousMap.restrict_apply,
       ContinuousMap.id_apply, smul_eq_mul, spectralGapSymbol_apply]
     rw [← hre]
     push_cast
@@ -396,7 +396,7 @@ theorem spectrumIn_Iic_of_re_inner_le
   intro r hr
   refine realSpectrum_subset_Iic_of_re_inner_le (T := T.restrict hU) ?_ hr
   intro z
-  exact hform (z : F) z.2
+  exact hform (z : F) z.property
 
 /-- `SpectrumIn` from a lower form bound on a reducing subspace. -/
 theorem spectrumIn_Ici_of_le_re_inner
@@ -411,7 +411,7 @@ theorem spectrumIn_Ici_of_le_re_inner
   intro r hr
   refine realSpectrum_subset_Ici_of_le_re_inner (T := T.restrict hU) ?_ hr
   intro z
-  exact hform (z : F) z.2
+  exact hform (z : F) z.property
 
 /-- A `SpectrumIn` upper half-line for a symmetric operator gives the
 quadratic-form upper bound on the branch, through the restriction-spectrum

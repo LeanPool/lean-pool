@@ -205,7 +205,7 @@ theorem not_weaklyLocallyCompactSpace : ¬WeaklyLocallyCompactSpace MetricFan :=
     exact inv_anti₀ (by positivity) (le_mul_of_one_le_right (by positivity) (by
       have : (0 : ℝ) ≤ n := n.cast_nonneg
       linarith))
-  have hc : IsClosed ((↑) '' K : Set (ℝ × ℝ)) := (hK.image continuous_subtype_val).isClosed
+  have hc : IsClosed ((↑) '' K : Set (ℝ × ℝ)) := (hK.image continuous_subtypeVal).isClosed
   have hlim : Tendsto (fun n ↦ fanPoint m n) atTop (𝓝 ((((m : ℝ) + 1)⁻¹, 0) : ℝ × ℝ)) := by
     refine tendsto_const_nhds.prodMk_nhds (tendsto_inv_atTop_zero.comp ?_)
     exact (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds).const_mul_atTop

@@ -172,7 +172,7 @@ lemma volume_le_externalCoveringNumber_mul (A : Set E) (hε : 0 < ε) :
   rw [← iInf_subtype'']
   have hX_nonempty : Nonempty X := ⟨A, by simp [X]⟩
   obtain ⟨C, hC⟩ := ENat.exists_eq_iInf (fun C : X ↦ (C : Set E).encard)
-  grw [← hC, volume_le_of_isCover C.2 hε]
+  grw [← hC, volume_le_of_isCover C.property hε]
 
 open scoped Pointwise in
 lemma le_volume_of_isSeparated_of_countable (hC_count : C.Countable)

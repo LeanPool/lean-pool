@@ -219,7 +219,7 @@ lemma Tm.lift {X : Type*} [TopologicalSpace X] [SimplyConnectedSpace X]
       (Subtype.ext h0)
   exact
     ⟨fun x => χ x, by fun_prop, congrArg Subtype.val c1, fun x =>
-      ⟨(χ x).2.1, congrArg Subtype.val (congrFun c2 x)⟩⟩
+      ⟨(χ x).property.1, congrArg Subtype.val (congrFun c2 x)⟩⟩
 
 omit [NeZero q] in
 lemma Tm.uniq {X : Type*} [TopologicalSpace X] {A : Set X} (hs : IsPreconnected A)
@@ -232,9 +232,10 @@ lemma Tm.uniq {X : Type*} [TopologicalSpace X] {A : Set X} (hs : IsPreconnected 
   have c1 := continuousOn_iff_continuous_domRestrict.1 h1
   have c2 := continuousOn_iff_continuous_domRestrict.1 h2
   have :=
-    hc.eq_of_comp_eq (g₁ := fun x : A => ⟨g x, m1 x.2, hC x x.2⟩) (g₂ := fun x : A =>
-      ⟨g' x, m2 x.2, fun h => hC x x.2 (by rw [he x x.2]; exact h)⟩) (c1.subtype_mk _)
-      (c2.subtype_mk _) (funext fun x => Subtype.ext (he x x.2)) ⟨x₀, hx⟩ (Subtype.ext h0)
+    hc.eq_of_comp_eq (g₁ := fun x : A => ⟨g x, m1 x.property, hC x x.property⟩) (g₂ := fun x : A =>
+      ⟨g' x, m2 x.property,
+          fun h => hC x x.property (by rw [he x x.property]; exact h)⟩) (c1.subtype_mk _)
+      (c2.subtype_mk _) (funext fun x => Subtype.ext (he x x.property)) ⟨x₀, hx⟩ (Subtype.ext h0)
   exact fun x hx => congrArg Subtype.val (congrFun this ⟨x, hx⟩)
 
 omit [NeZero q] in
@@ -247,7 +248,7 @@ lemma Tm.lift_strip (hA : ∀ j, Height.AnnularCover U (⋃ i, C i) (C j) (h j) 
   obtain ⟨χ, c1, c2, c3⟩ :=
     T.lift (φ := fun x : S (h j) => P j x)
       (continuousOn_iff_continuous_domRestrict.1 (hA j).holo.continuousOn)
-      (fun x => (hA j).cover.1 x.2) (x₀ := ⟨x₀, hx⟩) he h0
+      (fun x => (hA j).cover.1 x.property) (x₀ := ⟨x₀, hx⟩) he h0
   refine
     ⟨fun z => if hz : z ∈ S (h j) then χ ⟨z, hz⟩ else 0,
       ⟨?_, fun z hz => ?_, fun z hz => ?_⟩, ?_⟩
@@ -307,18 +308,18 @@ lemma lift_low {j : ZMod p} {β : ℝ → ℂ} (b1 : ContinuousOn β (Icc 0 1)) 
       (M.cont.comp (b1.mono Ioo_subset_Icc_self) fun v hv => (b3 v hv).1)
   obtain ⟨G, f1, f2, f3⟩ :=
     (strip_cvr M hA j).lift hc
-      (fun v hc => by obtain ⟨i, hi⟩ := mem_iUnion.1 hc; exact M.off (b3 v v.2) i hi) (a₀ :=
+      (fun v hc => by obtain ⟨i, hi⟩ := mem_iUnion.1 hc; exact M.off (b3 v v.property) i hi) (a₀ :=
       ⟨u / 2, h01⟩) (e₀ := ⟨z₀, half_sub hp z1⟩) (congrArg Θ z3)
   classical
   let g : ℝ → ℂ := fun v => if h : v ∈ Ioo (0 : ℝ) 1 then G ⟨v, h⟩ else 0
   have g1 : ContinuousOn g (Ioo 0 1) :=
     by
     rw [continuousOn_iff_continuous_domRestrict]
-    convert continuous_subtype_val.comp f1 using 1
-    funext w; exact dite_eq_left w.2
+    convert continuous_subtypeVal.comp f1 using 1
+    funext w; exact dite_eq_left w.property
   have g2 : ∀ v ∈ Ioo (0 : ℝ) 1, g v ∈ S (h j) ∧ P j (g v) = β v := fun v hv => by
     simp only [g, hv, dite_true];
-    exact ⟨(G _).2, M.inj (hU _ (G _).2) (b3 v hv).1 (f3 ⟨v, hv⟩)⟩
+    exact ⟨(G _).property, M.inj (hU _ (G _).property) (b3 v hv).1 (f3 ⟨v, hv⟩)⟩
   have g0 : g (u / 2) = z₀ := by simp only [g, h01, dite_true, f2]
   obtain ⟨h₀, P₀, Sy⟩ := exists_sys M hA
   have hin : ∀ v ∈ Ioc 0 (u / 2), v ∈ Ioo (0 : ℝ) 1 := fun v hv => (u2 (hsub hv)).1

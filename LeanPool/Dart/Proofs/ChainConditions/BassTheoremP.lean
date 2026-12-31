@@ -303,7 +303,7 @@ theorem jacobson_eq_jacobson_smul_top_of_projective (P : Type v) [AddCommGroup P
   obtain ⟨s, hs⟩ := Module.projective_def.mp ‹Module.Projective R P›
   intro p hp
   have hcoord : ∀ q : P, (s p) q ∈ Ring.jacobson R := fun q =>
-    Module.le_comap_jacobson ((Finsupp.lapply q).comp s) hp
+    Module.le_comap_jacobson ((FunLike.evalLinearMap R (P →₀ R) q).comp s) hp
   have hpc : ∑ q ∈ (s p).support, (s p) q • q = p := by
     simpa [Finsupp.linearCombination_apply, Finsupp.sum] using hs p
   rw [← hpc]
@@ -321,10 +321,11 @@ theorem jacobson_smul_top_ne_top_of_projective (P : Type v) [AddCommGroup P] [Mo
   obtain ⟨s, hs⟩ := Module.projective_def.mp ‹Module.Projective R P›
   -- Every coordinate of every element lies in `J(R)`, because `P = J(R) • P`.
   have key : ∀ q : P, Ring.jacobson R • (⊤ : Submodule R P) ≤
-      Submodule.comap ((Finsupp.lapply q).comp s) (Ring.jacobson R) := by
+      Submodule.comap ((FunLike.evalLinearMap R (P →₀ R) q).comp s) (Ring.jacobson R) := by
     intro q
     refine Submodule.smul_le.mpr fun b hb x _ => ?_
-    have : ((Finsupp.lapply q).comp s) (b • x) = b * ((Finsupp.lapply q).comp s) x := by
+    have : ((FunLike.evalLinearMap R (P →₀ R) q).comp s) (b • x) =
+        b * ((FunLike.evalLinearMap R (P →₀ R) q).comp s) x := by
       rw [map_smul]; rfl
     rw [Submodule.mem_comap, this]
     exact Ideal.mul_mem_right _ _ hb
@@ -335,8 +336,9 @@ theorem jacobson_smul_top_ne_top_of_projective (P : Type v) [AddCommGroup P] [Mo
     simpa [Finsupp.linearCombination_apply, Finsupp.sum] using hs p
   have hrel : ∀ j ∈ (s p).support, (s p) j = ∑ i ∈ (s p).support, (s p) i * (s i) j := by
     intro j _
-    have := congrArg (fun x => ((Finsupp.lapply j).comp s) x) hpc
-    simp only [map_sum, LinearMap.comp_apply, map_smul, Finsupp.lapply_apply, smul_eq_mul] at this
+    have := congrArg (fun x => ((FunLike.evalLinearMap R (P →₀ R) j).comp s) x) hpc
+    simp only [map_sum, LinearMap.comp_apply, map_smul, FunLike.evalLinearMap_apply,
+      smul_eq_mul] at this
     exact this.symm
   have hzero := eq_zero_of_eq_sum_mul_jacobson (s p).support (fun i => (s p) i)
     (fun i j => (s i) j) (fun i j => hcoord i j) hrel
@@ -645,13 +647,13 @@ noncomputable def bassRel (a : ℕ → R) (i : ℕ) : ℕ →₀ R :=
 theorem bassRel_apply (a : ℕ → R) (i k : ℕ) :
     bassRel a i k = (if i = k then 1 else 0) - (if i + 1 = k then a i else 0) := by
   classical
-  simp [bassRel, Finsupp.single_apply]
+  simp [bassRel, Finsupp.single_apply, eq_comm]
 
 theorem bassCombination_apply_zero (a : ℕ → R) (c : ℕ →₀ R) :
     (Finsupp.linearCombination R (bassRel a) c) 0 = c 0 := by
   classical
   rw [Finsupp.linearCombination_apply, Finsupp.sum_apply, Finsupp.sum]
-  simp only [Finsupp.smul_apply, bassRel_apply, smul_eq_mul, mul_ite, mul_one, mul_zero,
+  simp only [smul_apply, bassRel_apply, smul_eq_mul, mul_ite, mul_one, mul_zero,
     Nat.succ_ne_zero, ite_false, sub_zero]
   rw [Finset.sum_ite_eq' c.support (0 : ℕ) (fun i => c i)]
   by_cases h : (0 : ℕ) ∈ c.support
@@ -662,7 +664,7 @@ theorem bassCombination_apply_succ (a : ℕ → R) (c : ℕ →₀ R) (k : ℕ) 
     (Finsupp.linearCombination R (bassRel a) c) (k + 1) = c (k + 1) - c k * a k := by
   classical
   rw [Finsupp.linearCombination_apply, Finsupp.sum_apply, Finsupp.sum]
-  simp only [Finsupp.smul_apply, bassRel_apply, smul_eq_mul, mul_sub, mul_ite, mul_one, mul_zero,
+  simp only [smul_apply, bassRel_apply, smul_eq_mul, mul_sub, mul_ite, mul_one, mul_zero,
     Nat.succ_inj]
   rw [Finset.sum_sub_distrib, Finset.sum_ite_eq' c.support (k + 1) (fun i => c i),
     Finset.sum_ite_eq' c.support k (fun i => c i * a i)]
@@ -680,9 +682,9 @@ theorem bassRel_mem_bassKer (a : ℕ → R) (i : ℕ) : bassRel a i ∈ bassKer 
 theorem apply_mem_of_mem_jacobson_smul_top {J : Ideal R} [J.IsTwoSided] {x : ℕ →₀ R}
     (hx : x ∈ J • (⊤ : Submodule R (ℕ →₀ R))) (k : ℕ) : x k ∈ J := by
   refine Submodule.smul_induction_on hx (fun r hr y _ => ?_) (fun y z hy hz => ?_)
-  · rw [Finsupp.smul_apply, smul_eq_mul]
+  · rw [smul_apply, smul_eq_mul]
     exact Ideal.mul_mem_right _ _ hr
-  · rw [Finsupp.add_apply]
+  · rw [add_apply]
     exact add_mem hy hz
 
 /-- **`K ∩ J·F = J·K`** for Bass's relation submodule — the property that in Lam's proof of

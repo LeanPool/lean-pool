@@ -337,16 +337,16 @@ the fibre over the descended image `inducedOnRP f hf q`. This is the bundled
 form of `inducedOnRP_mapsTo_fiber`. -/
 def inducedOnRPFiberMap (n : ℕ) (f : C(Sphere n, Sphere n)) (hf : IsOddMap f)
     {q : RP n} (e : proj n ⁻¹' {q}) : proj n ⁻¹' {inducedOnRP f hf q} :=
-  ⟨f e.1, by
-    have he : proj n e.1 = q := e.2
-    change proj n (f e.1) = inducedOnRP f hf q
-    rw [← inducedOnRP_comm f hf e.1, he]⟩
+  ⟨f e.val, by
+    have he : proj n e.val = q := e.property
+    change proj n (f e.val) = inducedOnRP f hf q
+    rw [← inducedOnRP_comm f hf e.val, he]⟩
 
 /-- The underlying point of `inducedOnRPFiberMap` is `f` applied to the
 underlying point. -/
 @[simp] theorem inducedOnRPFiberMap_coe (n : ℕ) (f : C(Sphere n, Sphere n))
     (hf : IsOddMap f) {q : RP n} (e : proj n ⁻¹' {q}) :
-    (inducedOnRPFiberMap n f hf e : Sphere n) = f e.1 := rfl
+    (inducedOnRPFiberMap n f hf e : Sphere n) = f e.val := rfl
 
 /-
 **Monodromy naturality of the descended odd map.** The fibrewise map
@@ -372,20 +372,21 @@ theorem inducedOnRPFiberMap_projMonodromy (n : ℕ) (f : C(Sphere n, Sphere n))
     rcases e with ⟨p, hp⟩
     apply Subtype.ext
     dsimp [inducedOnRPFiberMap, projMonodromy, IsCoveringMap.monodromy]
-    have he : (γ_path : C(unitInterval, RP n)) 0 = proj n p := by
+    have he : γ_path.toContinuousMap 0 = proj n p := by
       change γ_path 0 = proj n p
       rw [γ_path.source, hp.symm]
-    have he_f : (γ_path.map (inducedOnRP f hf).continuous : C(unitInterval, RP n)) 0 = proj n (f
-      p) := by
+    have he_f : (γ_path.map (inducedOnRP f hf).continuous).toContinuousMap 0 =
+        proj n (f p) := by
       change inducedOnRP f hf (γ_path 0) = proj n (f p)
       rw [γ_path.source, ← hp, inducedOnRP_comm f hf]
-    have h_lift : f.comp (projLiftPath n γ_path p he) = projLiftPath n (γ_path.map (inducedOnRP
-      f hf).continuous) (f p) he_f := by
+    have h_lift : f.comp (projLiftPath n γ_path.toContinuousMap p he) =
+        projLiftPath n (γ_path.map (inducedOnRP f hf).continuous).toContinuousMap (f p) he_f := by
       apply eq_projLiftPath
       · ext t
-        have h_proj : proj n (projLiftPath n γ_path p he t) = γ_path t :=
-          congr_fun (projLiftPath_lifts n γ_path p he) t
-        change proj n (f (projLiftPath n γ_path p he t)) = inducedOnRP f hf (γ_path t)
+        have h_proj : proj n (projLiftPath n γ_path.toContinuousMap p he t) = γ_path t :=
+          congr_fun (projLiftPath_lifts n γ_path.toContinuousMap p he) t
+        change proj n (f (projLiftPath n γ_path.toContinuousMap p he t)) =
+            inducedOnRP f hf (γ_path t)
         rw [← inducedOnRP_comm f hf, h_proj]
       · simp [projLiftPath_zero]
     have h1 := congr_fun (congr_arg ContinuousMap.toFun h_lift) 1

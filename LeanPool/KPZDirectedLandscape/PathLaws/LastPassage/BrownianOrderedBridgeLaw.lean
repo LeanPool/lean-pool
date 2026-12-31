@@ -38,7 +38,7 @@ theorem brownianBridge_product_ordered_eq_zero_of_not_strictMono {n : ℕ}
     filter_upwards [ae_brownianBridge_product_endpoint T hT x y] with X hX hXA
     apply hy
     rw [← hX]
-    exact hXA ⟨T, T.2, le_rfl⟩
+    exact hXA ⟨T, T.val_nonneg, le_rfl⟩
   exact measure_eq_zero_iff_ae_notMem.mpr hz
 
 
@@ -70,16 +70,16 @@ noncomputable def orderedBrownianBridgeKernel {n : ℕ} (T : ℝ≥0)
     (hT : (0 : ℝ) < T) (x : Fin n → ℝ) :
     Kernel {y : Fin n → ℝ // StrictMono y}
       (Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ)) where
-  toFun y := ((orderedBridgeRestricted T hT x y.1) univ)⁻¹ •
-    orderedBridgeRestricted T hT x y.1
+  toFun y := ((orderedBridgeRestricted T hT x y.val) univ)⁻¹ •
+    orderedBridgeRestricted T hT x y.val
   measurable' := by
     -- Measurability follows from the restricted law and its total mass.
     apply Measure.measurable_of_measurable_coe
     intro s hs
     simp only [smul_apply, smul_eq_mul]
     have hm : Measurable (fun y : {y : Fin n → ℝ // StrictMono y} =>
-        orderedBridgeRestricted T hT x y.1) :=
-      (measurable_orderedBridgeRestricted T hT x).comp measurable_subtype_coe
+        orderedBridgeRestricted T hT x y.val) :=
+      (measurable_orderedBridgeRestricted T hT x).comp measurable_subtypeVal
     exact ((Measure.measurable_coe MeasurableSet.univ).comp hm).inv.mul
       ((Measure.measurable_coe hs).comp hm)
 
@@ -90,13 +90,13 @@ theorem orderedBrownianBridgeKernel_isMarkov {n : ℕ} (T : ℝ≥0)
     IsMarkovKernel (orderedBrownianBridgeKernel T hT x) := by
   constructor
   intro y
-  let μ := orderedBridgeRestricted T hT x y.1
+  let μ := orderedBridgeRestricted T hT x y.val
   have hp : 0 < μ univ := by
     simpa only [μ, orderedBridgeRestricted, Measure.restrict_apply_univ] using
-      ordered_bridge_paths_pos T hT x y.1 hx y.2
+      ordered_bridge_paths_pos T hT x y.val hx y.property
   have htop : μ univ ≠ ∞ := by
     exact ne_of_lt (lt_of_le_of_lt (by
-      change (Measure.pi fun i => (brownianBridgeLaw hT (x i) (y.1 i)
+      change (Measure.pi fun i => (brownianBridgeLaw hT (x i) (y.val i)
         standardWienerPathLaw : Measure C(Icc (0 : ℝ) (T : ℝ), ℝ))).restrict _ univ ≤ _
       exact Measure.restrict_le_self _ ) (measure_lt_top _ _))
   constructor
@@ -112,24 +112,24 @@ theorem ae_orderedBrownianBridgeKernel {n : ℕ} (T : ℝ≥0)
     (y : {y : Fin n → ℝ // StrictMono y}) :
     ∀ᵐ X ∂orderedBrownianBridgeKernel T hT x y,
       (∀ i, X i ⟨0, le_rfl, hT.le⟩ = x i) ∧
-      (∀ i, X i ⟨T, T.2, le_rfl⟩ = y.1 i) ∧
+      (∀ i, X i ⟨T, T.val_nonneg, le_rfl⟩ = y.val i) ∧
       (∀ u, StrictMono (fun i => X i u)) := by
-  let Q := Measure.pi fun i => (brownianBridgeLaw hT (x i) (y.1 i)
+  let Q := Measure.pi fun i => (brownianBridgeLaw hT (x i) (y.val i)
     standardWienerPathLaw : Measure C(Icc (0 : ℝ) (T : ℝ), ℝ))
   let A := {X : Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ) |
     ∀ u : Icc (0 : ℝ) (T : ℝ), StrictMono (fun i => X i u)}
   -- The coordinate bridge laws carry both endpoint conditions.
   have he : ∀ᵐ X ∂Q, ∀ i, X i ⟨0, le_rfl, hT.le⟩ = x i ∧
-      X i ⟨T, T.2, le_rfl⟩ = y.1 i := by
+      X i ⟨T, T.val_nonneg, le_rfl⟩ = y.val i := by
     apply Filter.eventually_all.mpr
     intro i
-    exact Measure.tendsto_eval_ae_ae (μ := fun j => (brownianBridgeLaw hT (x j) (y.1 j)
+    exact Measure.tendsto_eval_ae_ae (μ := fun j => (brownianBridgeLaw hT (x j) (y.val j)
       standardWienerPathLaw : Measure C(Icc (0 : ℝ) (T : ℝ), ℝ))) (i := i)
       (PathLaws.Provider.brownianBridgeLaw_endpoints_ae standardWienerPathLaw
-        standardWienerPathLaw_isBrownian hT (x i) (y.1 i))
+        standardWienerPathLaw_isBrownian hT (x i) (y.val i))
   -- Restriction enforces order, and scaling preserves both almost-sure claims.
   have hs : ∀ᵐ X ∂Q.restrict A, (∀ i, X i ⟨0, le_rfl, hT.le⟩ = x i) ∧
-      (∀ i, X i ⟨T, T.2, le_rfl⟩ = y.1 i) ∧ ∀ u, StrictMono (fun i => X i u) := by
+      (∀ i, X i ⟨T, T.val_nonneg, le_rfl⟩ = y.val i) ∧ ∀ u, StrictMono (fun i => X i u) := by
     filter_upwards [ae_restrict_of_ae (s := A) he,
       ae_restrict_mem (μ := Q) (measurableSet_ordered_paths : MeasurableSet A)] with X hX hA
     exact ⟨fun i => (hX i).1, fun i => (hX i).2, hA⟩
@@ -141,15 +141,15 @@ restricted bridge product, by `ordered_bridge_paths_pos`. -/
 theorem orderedBrownianBridgeKernel_smul {n : ℕ} (T : ℝ≥0)
     (hT : (0 : ℝ) < T) (x : Fin n → ℝ) (hx : StrictMono x)
     (y : {y : Fin n → ℝ // StrictMono y}) :
-    (orderedBridgeRestricted T hT x y.1 univ) •
-      orderedBrownianBridgeKernel T hT x y = orderedBridgeRestricted T hT x y.1 := by
-  let μ := orderedBridgeRestricted T hT x y.1
+    (orderedBridgeRestricted T hT x y.val univ) •
+      orderedBrownianBridgeKernel T hT x y = orderedBridgeRestricted T hT x y.val := by
+  let μ := orderedBridgeRestricted T hT x y.val
   have hp : 0 < μ univ := by
     simpa only [μ, orderedBridgeRestricted, Measure.restrict_apply_univ] using
-      ordered_bridge_paths_pos T hT x y.1 hx y.2
+      ordered_bridge_paths_pos T hT x y.val hx y.property
   have htop : μ univ ≠ ∞ := by
     exact ne_of_lt (lt_of_le_of_lt (by
-      change (Measure.pi fun i => (brownianBridgeLaw hT (x i) (y.1 i)
+      change (Measure.pi fun i => (brownianBridgeLaw hT (x i) (y.val i)
         standardWienerPathLaw : Measure C(Icc (0 : ℝ) (T : ℝ), ℝ))).restrict _ univ ≤ _
       exact Measure.restrict_le_self _) (measure_lt_top _ _))
   -- The survival mass is finite and positive, so normalization cancels.
@@ -164,13 +164,13 @@ theorem ae_brownian_chamber_killed_endpoint {n : ℕ} (T : ℝ≥0)
     ∀ᵐ y ∂(((Measure.pi fun i => (standardWienerPathLaw : Measure NonnegativePath).map
       (brownianChamberPath T (x i))).restrict
         {X | ∀ u : Icc (0 : ℝ) (T : ℝ), StrictMono (fun i => X i u)}).map
-          (fun X => fun i => X i ⟨T, T.2, le_rfl⟩)), StrictMono y := by
+          (fun X => fun i => X i ⟨T, T.val_nonneg, le_rfl⟩)), StrictMono y := by
   let A := {X : Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ) |
     ∀ u : Icc (0 : ℝ) (T : ℝ), StrictMono (fun i => X i u)}
   let Q := Measure.pi fun i => (standardWienerPathLaw : Measure NonnegativePath).map
     (brownianChamberPath T (x i))
   let e := fun X : Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ) =>
-    fun i => X i ⟨T, T.2, le_rfl⟩
+    fun i => X i ⟨T, T.val_nonneg, le_rfl⟩
   have he : Measurable e := measurable_pi_iff.mpr fun i =>
     (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
   have hc : MeasurableSet {y : Fin n → ℝ | StrictMono y} := by
@@ -182,7 +182,7 @@ theorem ae_brownian_chamber_killed_endpoint {n : ℕ} (T : ℝ≥0)
   apply (ae_map_iff he.aemeasurable hc).2
   filter_upwards [ae_restrict_mem (μ := Q) (measurableSet_ordered_paths : MeasurableSet A)] with X
     hX
-  exact hX ⟨T, T.2, le_rfl⟩
+  exact hX ⟨T, T.val_nonneg, le_rfl⟩
 
 
 /-- The killed compact Brownian path measure is the mixture of the ordered
@@ -197,7 +197,7 @@ theorem lintegral_orderedBrownianBridgeKernel {n : ℕ} (T : ℝ≥0)
       ∀ u : Icc (0 : ℝ) (T : ℝ), StrictMono (fun i => X i u)}
     let E := ((Measure.pi fun i => (standardWienerPathLaw : Measure NonnegativePath).map
       (brownianChamberPath T (x i))).restrict A).map
-        (fun X => fun i => X i ⟨T, T.2, le_rfl⟩)
+        (fun X => fun i => X i ⟨T, T.val_nonneg, le_rfl⟩)
     (∫⁻ w, A.indicator F (fun i => brownianChamberPath T (x i) (w i))
       ∂(brownianRowLaw n : Measure (Fin n → NonnegativePath))) =
     ∫⁻ y, Function.extend (Subtype.val : {y : Fin n → ℝ // StrictMono y} → Fin n → ℝ)
@@ -215,7 +215,7 @@ theorem lintegral_orderedBrownianBridgeKernel {n : ℕ} (T : ℝ≥0)
       MeasurableSet.iInter fun _ => measurableSet_lt (measurable_pi_apply i) (measurable_pi_apply j)
   have hg : Measurable g := (Measure.measurable_lintegral hF).comp
     (orderedBrownianBridgeKernel T hT x).measurable
-  have hG : Measurable G := (MeasurableEmbedding.subtype_coe hC).measurable_extend hg
+  have hG : Measurable G := (MeasurableEmbedding.subtypeVal hC).measurable_extend hg
     measurable_const
   have hp : Measurable p := (Measure.measurable_coe MeasurableSet.univ).comp
     (measurable_orderedBridgeRestricted T hT x)

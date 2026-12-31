@@ -318,7 +318,7 @@ enumeration `E` in the proof of **Graph Minors XVII, (4.3)** (page 170). -/
 def cuffPrefixUnion {α : Type u} {β : Type v} {G : Hypergraph α β}
     (π : Portrayal G) {Θ : Set π.S} {k : ℕ} (E : π.Γ.CuffEnumeration Θ k)
     (A : Hypergraph α β) (j : ℕ) : Hypergraph α β :=
-  A ∪ π.cellsUnion {c | ∃ i : Fin k, i.1 < j ∧ E.cell i = c}
+  A ∪ π.cellsUnion {c | ∃ i : Fin k, i.val < j ∧ E.cell i = c}
 
 theorem cuffPrefixUnion_zero {α : Type u} {β : Type v} {G : Hypergraph α β}
     (π : Portrayal G) {Θ : Set π.S} {k : ℕ} (E : π.Γ.CuffEnumeration Θ k)
@@ -407,7 +407,7 @@ theorem theorem_4_3_claim_2 {α : Type u} {β : Type v} {G : Hypergraph α β} {
     rintro v ⟨⟨hvX, e, ⟨heG, henotX⟩, hinc⟩, hvnotAttA⟩
     have henotA : e ∉ A.edgeSet := fun heA => henotX (Or.inl heA)
     have hvnotA : v ∉ A.vertexSet := fun hvA => hvnotAttA ⟨hvA, e, ⟨heG, henotA⟩, hinc⟩
-    have hvCells : v ∈ (π.cellsUnion {c | ∃ i : Fin k, i.1 < j ∧ E.cell i = c}).vertexSet :=
+    have hvCells : v ∈ (π.cellsUnion {c | ∃ i : Fin k, i.val < j ∧ E.cell i = c}).vertexSet :=
       hvX.resolve_left hvnotA
     simp only [Portrayal.cellsUnion, mem_iUnion, mem_inter_iff, mem_ofPred_eq] at hvCells
     rcases hvCells with ⟨_, ⟨⟨i, hi_lt, rfl⟩, hiC⟩, hvi⟩
@@ -440,14 +440,14 @@ theorem theorem_4_3_claim_2 {α : Type u} {β : Type v} {G : Hypergraph α β} {
     have hc_range : c ∈ Set.range E.cell := by
       rw [E.range_cell]; exact ⟨hcC, hcΘ⟩
     rcases hc_range with ⟨j', rfl⟩
-    have hj'_ge : j ≤ j'.1 := by
+    have hj'_ge : j ≤ j'.val := by
       by_contra hlt
       push Not at hlt
       apply henotX
       right
       simp only [Portrayal.cellsUnion, mem_iUnion, mem_inter_iff, mem_ofPred_eq]
       exact ⟨E.cell j', ⟨⟨j', hlt, rfl⟩, hcC⟩, hec⟩
-    have hj_lt_k : j < k := lt_of_le_of_lt hj'_ge j'.2
+    have hj_lt_k : j < k := lt_of_le_of_lt hj'_ge j'.isLt
     refine ⟨hj_lt_k, ?_⟩
     have hj'bd : (E.cell j' ∩ bd π.S).Nonempty := by
       rw [(π.Γ.border_cell_subset_cuff hcC E.cuff_mem hcΘ).2.1]; exact hcΘ
@@ -457,7 +457,7 @@ theorem theorem_4_3_claim_2 {α : Type u} {β : Type v} {G : Hypergraph α β} {
     rw [E.cell_tilde i] at hn_h_tilde
     rw [E.cell_tilde j'] at hn_h'_tilde
     let a : Fin k :=
-      if n_h = E.node i then i else ⟨(i.1 + 1) % k, Nat.mod_lt _ hk_pos⟩
+      if n_h = E.node i then i else ⟨(i.val + 1) % k, Nat.mod_lt _ hk_pos⟩
     have ha_eq : E.node a = n_h := by
       dsimp [a]
       split_ifs with h
@@ -465,7 +465,7 @@ theorem theorem_4_3_claim_2 {α : Type u} {β : Type v} {G : Hypergraph α β} {
       · rcases hn_h_tilde with h1 | h2
         · exact (h h1).elim
         · exact h2.symm
-    have ha_le : a.1 ≤ j := by
+    have ha_le : a.val ≤ j := by
       dsimp [a]
       split_ifs
       · omega
@@ -473,7 +473,7 @@ theorem theorem_4_3_claim_2 {α : Type u} {β : Type v} {G : Hypergraph α β} {
         rw [Nat.mod_eq_of_lt (by omega)]
         omega
     let b : Fin k :=
-      if n_h' = E.node j' then j' else ⟨(j'.1 + 1) % k, Nat.mod_lt _ hk_pos⟩
+      if n_h' = E.node j' then j' else ⟨(j'.val + 1) % k, Nat.mod_lt _ hk_pos⟩
     have hb_eq : E.node b = n_h' := by
       dsimp [b]
       split_ifs with h
@@ -481,32 +481,32 @@ theorem theorem_4_3_claim_2 {α : Type u} {β : Type v} {G : Hypergraph α β} {
       · rcases hn_h'_tilde with h1 | h2
         · exact (h h1).elim
         · exact h2.symm
-    have hb_range : j ≤ b.1 ∨ b.1 = 0 := by
+    have hb_range : j ≤ b.val ∨ b.val = 0 := by
       dsimp [b]
       split_ifs
       · exact Or.inl hj'_ge
       · dsimp
-        by_cases hsucc : j'.1 + 1 < k
+        by_cases hsucc : j'.val + 1 < k
         · rw [Nat.mod_eq_of_lt hsucc]
           exact Or.inl (by omega)
-        · have heq : j'.1 + 1 = k := by omega
+        · have heq : j'.val + 1 = k := by omega
           rw [heq, Nat.mod_self]
           exact Or.inr rfl
-    have hr₀_val : r₀.1 = 0 := rfl
-    have hr_j_val : r_j.1 = j := Nat.mod_eq_of_lt hj_lt_k
-    have hdist_ar : cyclicDist a r_j = j - a.1 := by
+    have hr₀_val : r₀.val = 0 := rfl
+    have hr_j_val : r_j.val = j := Nat.mod_eq_of_lt hj_lt_k
+    have hdist_ar : cyclicDist a r_j = j - a.val := by
       rw [cyclicDist_eq_ite, hr_j_val]
       simp only [ha_le, ↓reduceIte]
     have hdist_sum : cyclicDist a r_j + cyclicDist r_j b + cyclicDist b r₀ ≤ k := by
       rcases hb_range with hb_ge | hb_zero
-      · have h1 : cyclicDist r_j b = b.1 - j := by
+      · have h1 : cyclicDist r_j b = b.val - j := by
           rw [cyclicDist_eq_ite, hr_j_val]
           simp only [hb_ge, ↓reduceIte]
-        have h2 : cyclicDist b r₀ = k - b.1 := by
+        have h2 : cyclicDist b r₀ = k - b.val := by
           rw [cyclicDist_eq_ite, hr₀_val]
-          have hb_pos : 0 < b.1 := by omega
+          have hb_pos : 0 < b.val := by omega
           split_ifs <;> omega
-        have := b.2
+        have := b.isLt
         omega
       · have h1 : cyclicDist r_j b = k - j := by
           rw [cyclicDist_eq_ite, hr_j_val, hb_zero]
@@ -693,8 +693,8 @@ theorem theorem_4_3_proof {α : Type u} {β : Type v} {G : Hypergraph α β} {θ
     rw [E.range_cell]; exact ⟨hc₁, hc₁Θ⟩
   rcases hc₁_range with ⟨i, rfl⟩
   have hi_le_Xk : π.cellGraph (E.cell i) ≤ cuffPrefixUnion π E A k :=
-    (π.cellGraph_le_cellsUnion (I := {c | ∃ j : Fin k, j.1 < k ∧ E.cell j = c})
-      ⟨i, i.2, rfl⟩ hc₁).trans (le_union_right hA_le (π.cellsUnion_le _))
+    (π.cellGraph_le_cellsUnion (I := {c | ∃ j : Fin k, j.val < k ∧ E.cell j = c})
+      ⟨i, i.isLt, rfl⟩ hc₁).trans (le_union_right hA_le (π.cellsUnion_le _))
   rw [hXk_eq_A] at hi_le_Xk
   exact hnot_le_c₁ hi_le_Xk
 

@@ -279,7 +279,7 @@ lemma sqrt_on (hU : IsOpen U) (hs : IsSimplyConnected U) {g : ℂ → ℂ}
   by
   obtain ⟨L, hL, he⟩ := RayL.exists_log hU hs hg hne
   have h1 : ∀ c ∈ U, exp (L c / 2) ^ 2 = g c := fun c hc => by
-    rw [← Complex.exp_nat_mul, show ((2 : ℕ) : ℂ) * (L c / 2) = L c by push_cast; ring,
+    rw [← Complex.exp_natCast_mul, show ((2 : ℕ) : ℂ) * (L c / 2) = L c by push_cast; ring,
       he c hc]
   have hd : DifferentiableOn ℂ (fun c => exp (L c / 2)) U := (hL.div_const 2).cexp
   rcases sq_eq_sq_iff_eq_or_eq_neg.1 ((h1 c₀ h0).trans hz.symm) with h | h

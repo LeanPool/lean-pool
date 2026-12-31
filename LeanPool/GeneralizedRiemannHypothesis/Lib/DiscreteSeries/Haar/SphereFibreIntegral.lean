@@ -27,9 +27,9 @@ lemma lintegral_cayleyDensity_skewColumnEquiv {n} [Fintype n] (k₀ : n) η {a} 
   .ofReal (cayleyDensity 1 (skewColumnEquiv k₀ (θ, η)) / (sphereDensity (card n) 1 * a)) =
   .ofReal (cayleyDensity 1 η / a) := by
   obtain ⟨⟨k⟩⟩ := Nat.exists_eq_add_of_lt (@card_pos _ _ ⟨k₀⟩), det_cayleyDenom_one_ne_zero η
-  choose x e using (canLift.1 (star _) <| neg_eq_zero.2 <|
+  choose x e using (canLift.prf (star _) <| neg_eq_zero.2 <|
     IsHermitian.im_star_dotProduct_mulVec_self (skewAdjoint.negISMul ⟨_,
-    conjTranspose_skewOfReal η⟩).2 ·)
+    conjTranspose_skewOfReal η⟩).property ·)
   erw [lintegral_prod_symm, lintegral_eq_det_mul (ofReal 2 • _) (by simpa), lintegral_congr fun w ↦
     ?e, lintegral_mul_const, lintegral_inv_add_rpow one_pos,
     ← @doublingGamma_eq_Gamma (2 * k.succ - 1)]
@@ -47,7 +47,7 @@ lemma lintegral_cayleyDensity_skewColumnEquiv {n} [Fintype n] (k₀ : n) η {a} 
     convert det_updateCol_sum _ k₀ (val.extend w 1) ▸ twoBlockTriangular_det₀ _ (· = k₀)
       (Subtype.forall'.2 _)
     focus aesop
-  repeat (simp [*, toSquareBlockProp, entrywise, mk_eq_add_mul_I,
+  repeat (simp [*, entrywise, mk_eq_add_mul_I,
     sum_eq_add_sum_subtype_ne _ k₀, ← Finset.mul_sum, conj_mul', mul_assoc, mul_comm (w _),
     default, cayleyDenom, sub_mul, val_inj]; try grind [I_sq])
   simp (disch := positivity) [← ENNReal.ofReal_mul, doublingGamma, ← add_sub, rpow_add,

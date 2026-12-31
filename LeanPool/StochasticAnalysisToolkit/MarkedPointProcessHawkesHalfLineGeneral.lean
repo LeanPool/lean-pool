@@ -912,7 +912,7 @@ theorem sub_le_setLIntegral_hawkesFactor_window [SFinite ν] (hh : Measurable h)
     simp only [hedef]
     rw [lintegral_finsetSum _ hterm, mppLagSum, Finset.sum_range]
     refine Finset.sum_le_sum fun i _ => ?_
-    exact setLIntegral_ite_sub_le_hawkesWindowMass hh hA (hm (Nat.succ_le_of_lt i.2)) hTn _
+    exact setLIntegral_ite_sub_le_hawkesWindowMass hh hA (hm (Nat.succ_le_of_lt i.isLt)) hTn _
   have hvol : ν A ≤ (ennvolume.prod ν) W := by
     rw [hWdef, Measure.prod_prod]
     calc ν A = 1 * ν A := (one_mul _).symm
@@ -949,8 +949,8 @@ theorem tsum_setLIntegral_Ioc_prod_le {ω : ℕ → ℝ≥0∞ × E} (hω : ω �
     exact absurd (le_self_add.trans_lt h2.1) (not_lt.2 this)
   rw [← lintegral_iUnion (fun n : I => measurableSet_Ioc.prod hA) fun i j hij => by
     rcases Nat.lt_or_gt_of_ne (Subtype.coe_ne_coe.2 hij) with h | h
-    · exact hdisj i j i.2 h
-    · exact (hdisj j i j.2 h).symm]
+    · exact hdisj i j i.property h
+    · exact (hdisj j i j.property h).symm]
   refine lintegral_mono_set (iUnion_subset fun n => prod_mono (fun t ht => ?_) (subset_univ _))
   exact (hm (Nat.zero_le _)).trans_lt (le_self_add.trans_lt ht.1)
 
@@ -1110,8 +1110,8 @@ theorem ae_mppHellinger_hawkesFactor_eq_top_of_lt_one (z₀ : E) (hμ : Measurab
               ∂(ennvolume.prod ν) := by
             refine tsum_le_tsum fun n => ?_
             refine le_trans ?_ (sub_le_setLIntegral_hawkesFactor_window hh hA hδ hδ1
-              (fun z hz => hz) hω.1 hL' (hω.2.1 n) (hI n n.2))
-            exact tsub_le_tsub_left (mul_le_mul_right n.2.1 _) _
+              (fun z hz => hz) hω.1 hL' (hω.2.1 n) (hI n n.property))
+            exact tsub_le_tsub_left (mul_le_mul_right n.property.1 _) _
         _ ≤ mppHellinger ν (hawkesFactor μ h) ω := tsum_setLIntegral_Ioc_prod_le hω.1 hI hA _
     have hnot : P {ω | ¬ ∃ᶠ n in atTop, mppHist seqTime seqMark n ω ∈ Good n} ≤ C L / η := by
       refine measure_not_frequently_le (B := fun n => {ω | mppHist seqTime seqMark n ω ∈ Good n})

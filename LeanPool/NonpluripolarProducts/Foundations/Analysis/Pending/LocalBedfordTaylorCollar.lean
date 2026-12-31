@@ -21,7 +21,8 @@ public import LeanPool.NonpluripolarProducts.Foundations.Analysis.FirstPass.Clos
 On an open `U ⊆ ℂⁿ`, for the currents of `Pending.LocalProductCurrents` and the recursive
 product `B(u₀, …, u_{q-1}; T)` of `Pending.LocalBedfordTaylorProducts`, the stand-alone
 comparison treats two ordered tuples with a common collar. The collar argument comes from
-the proof of [Demailly, III.3.7](https://www-fourier.univ-grenoble-alpes.fr/~demailly/source_files/analgeom/agbook.pdf#page=148),
+the proof of [Demailly,
+III.3.7](https://www-fourier.univ-grenoble-alpes.fr/~demailly/source_files/analgeom/agbook.pdf#page=148),
 where it is used for weak convergence of decreasing approximations.
 
 * `btProduct_succ_eq_ddcMul` — **peeling the outermost potential**:
@@ -722,7 +723,7 @@ theorem smoothDDC_norm_sub_sq (z₀ z : E) :
       rw [e, realHessian_norm_sq]
   ext w
   rw [eq_vec_two w, smoothDDC_apply_eq_realHessian h2, hH, hH,
-    ContinuousAlternatingMap.smul_apply, standardHermitianTwoForm, Kahler.fundamentalFormAlt_apply]
+    smul_apply, standardHermitianTwoForm, Kahler.fundamentalFormAlt_apply]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Kahler.fundamentalForm]
   have hri : ∀ a b : E, inner ℝ a b = (inner ℂ a b).re := fun a b => by
     simp [PiLp.inner_apply, Complex.inner, Complex.re_sum, mul_comm]

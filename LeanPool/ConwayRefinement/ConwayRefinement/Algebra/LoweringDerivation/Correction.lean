@@ -508,13 +508,13 @@ theorem pow_mul_ne_zero [IsDomain R] [CharZero E] (h0 : GradeZeroScalars 𝒜) (
         rw [← mul_assoc, ← mul_assoc, ← pow_succ', hcontra, zero_mul]
       rw [h2, nsmul_zero, zero_add, ← mul_assoc, ← pow_succ'] at h1
       by_cases hB0 : 0 < B
-      · exact hii j hB0 b ((endpointSpace_le 𝒜 j β) b.2) h1
-      · exact (Submodule.mem_bot E).mp ((endpointSpace_of_eq_zero 𝒜 (by omega)).le b.2)
+      · exact hii j hB0 b ((endpointSpace_le 𝒜 j β) b.property) h1
+      · exact (Submodule.mem_bot E).mp ((endpointSpace_of_eq_zero 𝒜 (by omega)).le b.property)
     rw [hb, mul_zero, add_zero, smul_mul_assoc, nsmul_eq_zero_iff_of_charZero (E := E)] at hab
     have ha : (a : Fibre 𝒜) = 0 := by
       by_cases hA0 : 0 < A
-      · exact hi j hA0 a ((endpointSpace_le 𝒜 j α) a.2) hab
-      · exact (Submodule.mem_bot E).mp ((endpointSpace_of_eq_zero 𝒜 (by omega)).le a.2)
+      · exact hi j hA0 a ((endpointSpace_le 𝒜 j α) a.property) hab
+      · exact (Submodule.mem_bot E).mp ((endpointSpace_of_eq_zero 𝒜 (by omega)).le a.property)
     exact Prod.ext (Subtype.ext ha) (Subtype.ext hb)
   -- lifts
   obtain ⟨x, hx, hxρ⟩ := exists_mem_of_mem_fibreGrade 𝒜 hρ

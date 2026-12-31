@@ -209,44 +209,45 @@ theorem strong_six_core (hT1 : WaldschmidtTheorem1) (hm : 1 ≤ m)
       (Amb.d1f X0 : ℚ) / Amb.b X0 ≤ (Amb.d1f X' : ℚ) / Amb.b X' := by
     intro X' hC hb'
     -- `b X' ≠ 0` forces `φ(S) ≤ U`
-    have hT' : X'.1.2 = rtop 2 (m * 2) := hC.1.symm
-    have hle : ∀ s ∈ X'.1.1.sub, φ s ∈ U := by
+    have hT' : X'.val.2 = rtop 2 (m * 2) := hC.1.symm
+    have hle : ∀ s ∈ X'.val.1.sub, φ s ∈ U := by
       by_contra hcon
       push Not at hcon
       obtain ⟨s, hs, hsU⟩ := hcon
       apply hb'
-      have hsup : V ⊔ X'.1.1.sub = ⊤ := by
-        have hmap : (V ⊔ X'.1.1.sub).map φ = ⊤ := by
+      have hsup : V ⊔ X'.val.1.sub = ⊤ := by
+        have hmap : (V ⊔ X'.val.1.sub).map φ = ⊤ := by
           rw [Submodule.map_sup, Submodule.map_comap_eq_of_surjective hφs]
           apply Submodule.eq_top_of_finrank_eq
-          have hlt : U < U ⊔ X'.1.1.sub.map φ :=
+          have hlt : U < U ⊔ X'.val.1.sub.map φ :=
             lt_of_le_of_ne le_sup_left (fun h => hsU (h ▸ mem_sup_right (mem_map_of_mem hs)))
           have := Submodule.finrank_lt_finrank_of_lt hlt
-          have hle2 := Submodule.finrank_le (U ⊔ X'.1.1.sub.map φ)
+          have hle2 := Submodule.finrank_le (U ⊔ X'.val.1.sub.map φ)
           rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at hle2 ⊢
           omega
-        have := Submodule.comap_map_eq φ (V ⊔ X'.1.1.sub)
+        have := Submodule.comap_map_eq φ (V ⊔ X'.val.1.sub)
         rw [hmap, Submodule.comap_top, sup_assoc, sup_comm _ (LinearMap.ker φ), ← sup_assoc,
           sup_eq_left.mpr hWV] at this
         exact this.symm
-      have e1 : finrank ℂ ↥(V ⊔ X'.1.1.sub) + finrank ℂ ↥(V ⊓ X'.1.1.sub) =
-          finrank ℂ V + finrank ℂ X'.1.1.sub := Submodule.finrank_sup_add_finrank_inf_eq V _
+      have e1 : finrank ℂ ↥(V ⊔ X'.val.1.sub) + finrank ℂ ↥(V ⊓ X'.val.1.sub) =
+          finrank ℂ V + finrank ℂ X'.val.1.sub := Submodule.finrank_sup_add_finrank_inf_eq V _
       rw [hsup, finrank_top] at e1
-      have g1 : finrank ℂ X'.1.1.sub ≤ finrank ℂ (E 2 (m * 2)) := Submodule.finrank_le _
-      have g2 : finrank ℂ ↥(V ⊓ X'.1.1.sub) ≤ finrank ℂ V :=
+      have g1 : finrank ℂ X'.val.1.sub ≤ finrank ℂ (E 2 (m * 2)) := Submodule.finrank_le _
+      have g2 : finrank ℂ ↥(V ⊓ X'.val.1.sub) ≤ finrank ℂ V :=
         Submodule.finrank_mono inf_le_left
-      have hbX : Amb.b X' = (finrank ℂ X'.1.2.sub - finrank ℂ X'.1.1.sub) -
-          (finrank ℂ ↥(V ⊓ X'.1.2.sub) - finrank ℂ ↥(V ⊓ X'.1.1.sub)) := rfl
+      have hbX : Amb.b X' = (finrank ℂ X'.val.2.sub - finrank ℂ X'.val.1.sub) -
+          (finrank ℂ ↥(V ⊓ X'.val.2.sub) - finrank ℂ ↥(V ⊓ X'.val.1.sub)) := rfl
       rw [hbX, hT', rtop_sub, finrank_top, inf_top_eq]
-      have key : finrank ℂ (E 2 (m * 2)) - finrank ℂ X'.1.1.sub -
-          (finrank ℂ V - finrank ℂ ↥(V ⊓ X'.1.1.sub)) = 0 := by omega
+      have key : finrank ℂ (E 2 (m * 2)) - finrank ℂ X'.val.1.sub -
+          (finrank ℂ V - finrank ℂ ↥(V ⊓ X'.val.1.sub)) = 0 := by omega
       exact key
     -- hence `S = 0`
-    have h0 : X'.1.1.S0 = ⊥ := hS0 _ X'.1.1.h0 (fun u hu => by
-      have := hle (u, 0) ⟨hu, X'.1.1.S1.zero_mem⟩
+    have h0 : X'.val.1.S0 = ⊥ := hS0 _ X'.val.1.h0 (fun u hu => by
+      have := hle (u, 0) ⟨hu, X'.val.1.S1.zero_mem⟩
       rw [hφdef, show phiω ω (u, 0) = u by funext i; rw [phiω_apply]; simp] at this
       exact this)
-    have h1 : X'.1.1.S1 = ⊥ := hS1 _ X'.1.1.h1 (fun q hq => hle (0, q) ⟨X'.1.1.S0.zero_mem, hq⟩)
+    have h1 : X'.val.1.S1 = ⊥ := hS1 _ X'.val.1.h1 (fun q hq => hle (0, q) ⟨X'.val.1.S0.zero_mem,
+        hq⟩)
     have hX : X' = X0 := by
       apply Subtype.ext
       ext1
@@ -255,31 +256,31 @@ theorem strong_six_core (hT1 : WaldschmidtTheorem1) (hm : 1 ≤ m)
     rw [hX]
   have hnoker : ¬ ∃ Xs, M.sys.Ker Xs X0 ∧ Amb.d1f Xs = 0 ∧ Amb.b Xs = 0 ∧ Amb.r Xs ≠ 0 := by
     rintro ⟨Xs, hK, hd1s, hbs, hrs⟩
-    have hS : Xs.1.1 = rbot 2 (m * 2) := hK.1
-    have hT1z : Xs.1.2.S1 = ⊥ := by
-      have h : finrank ℂ Xs.1.2.S1 - finrank ℂ Xs.1.1.S1 = 0 := hd1s
+    have hS : Xs.val.1 = rbot 2 (m * 2) := hK.1
+    have hT1z : Xs.val.2.S1 = ⊥ := by
+      have h : finrank ℂ Xs.val.2.S1 - finrank ℂ Xs.val.1.S1 = 0 := hd1s
       rw [hS] at h
-      have h' : finrank ℂ Xs.1.2.S1 - finrank ℂ (⊥ : Submodule ℂ (Fin (m * 2) → ℂ)) = 0 := h
+      have h' : finrank ℂ Xs.val.2.S1 - finrank ℂ (⊥ : Submodule ℂ (Fin (m * 2) → ℂ)) = 0 := h
       rw [finrank_bot] at h'
       exact Submodule.finrank_eq_zero.mp (by omega)
-    have hTV : Xs.1.2.sub ≤ V := by
-      have h : (finrank ℂ Xs.1.2.sub - finrank ℂ Xs.1.1.sub) -
-          (finrank ℂ ↥(V ⊓ Xs.1.2.sub) - finrank ℂ ↥(V ⊓ Xs.1.1.sub)) = 0 := hbs
+    have hTV : Xs.val.2.sub ≤ V := by
+      have h : (finrank ℂ Xs.val.2.sub - finrank ℂ Xs.val.1.sub) -
+          (finrank ℂ ↥(V ⊓ Xs.val.2.sub) - finrank ℂ ↥(V ⊓ Xs.val.1.sub)) = 0 := hbs
       rw [hS, rbot_sub, finrank_bot, inf_bot_eq, finrank_bot, Nat.sub_zero, Nat.sub_zero] at h
-      have hle : finrank ℂ ↥(V ⊓ Xs.1.2.sub) ≤ finrank ℂ Xs.1.2.sub :=
+      have hle : finrank ℂ ↥(V ⊓ Xs.val.2.sub) ≤ finrank ℂ Xs.val.2.sub :=
         Submodule.finrank_mono inf_le_right
-      have heq : V ⊓ Xs.1.2.sub = Xs.1.2.sub :=
+      have heq : V ⊓ Xs.val.2.sub = Xs.val.2.sub :=
         Submodule.eq_of_le_of_finrank_le inf_le_right (Nat.sub_eq_zero_iff_le.mp h)
       exact heq ▸ inf_le_left
-    have hT0 : Xs.1.2.S0 = ⊥ := hS0 _ Xs.1.2.h0 (fun u hu => by
-      have := hTV (show ((u, 0) : E 2 (m * 2)) ∈ Xs.1.2.sub from ⟨hu, Xs.1.2.S1.zero_mem⟩)
+    have hT0 : Xs.val.2.S0 = ⊥ := hS0 _ Xs.val.2.h0 (fun u hu => by
+      have := hTV (show ((u, 0) : E 2 (m * 2)) ∈ Xs.val.2.sub from ⟨hu, Xs.val.2.S1.zero_mem⟩)
       change u ∈ U
       have e : phiω ω (u, 0) = u := by funext i; rw [phiω_apply]; simp
       rw [← e]; exact this)
     apply hrs
     unfold Amb.r
     rw [hS, rbot_sub, finrank_bot]
-    change finrank ℂ ↥(Xs.1.2.S0.prod Xs.1.2.S1) - 0 = 0
+    change finrank ℂ ↥(Xs.val.2.S0.prod Xs.val.2.S1) - 0 = 0
     rw [hT0, hT1z, Submodule.prod_bot, finrank_bot]
   -- apply Roy's Theorem 2bis
   have hineq := theorem2bis_identity (S := M.sys) Amb.hyp Amb.d1f_add

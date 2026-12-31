@@ -902,31 +902,26 @@ theorem program_measured_internal (gate : CircuitCode.RawGate) (wires : List Boo
     omega
   have hsecondRemaining : second UnaryDecode.remainingReg = wires.length :=
     hsecondResult.2.2.2
+  have hsecondHeader (index : ℕ) (hindex : UnaryDecode.inputBase ≤ index)
+      (hsaved : index ≠ savedInput0Reg) :
+      second index = headerStore gate wires index := by
+    rw [hsecondFrame index hindex, saveRestart_apply_of_ne _ _ hsaved]
+    · exact hfirstFrame index hindex
+    all_goals
+      simp only [UnaryDecode.inputBase] at hindex
+      simp only [UnaryDecode.verdictReg, UnaryDecode.valueReg, UnaryDecode.activeReg]
+      omega
   have hsecondOp : second headerOpReg = Input.bitValue gate.opBit := by
-    rw [hsecondFrame _ (by simp [headerOpReg, UnaryDecode.inputBase])]
-    rw [show saveRestartStore first headerOpReg = first headerOpReg by
-      apply saveRestart_apply_of_ne <;>
-        simp [headerOpReg, savedInput0Reg, UnaryDecode.verdictReg,
-          UnaryDecode.valueReg, UnaryDecode.activeReg, UnaryDecode.inputBase]]
-    rw [hfirstFrame _ (by simp [headerOpReg, UnaryDecode.inputBase])]
+    rw [hsecondHeader _ (by simp [headerOpReg, UnaryDecode.inputBase])
+      (by simp [headerOpReg, savedInput0Reg])]
     exact header_op gate wires
-  have hsecondNegated0 : second headerNegated0Reg =
-      Input.bitValue gate.negated₀ := by
-    rw [hsecondFrame _ (by simp [headerNegated0Reg, UnaryDecode.inputBase])]
-    rw [show saveRestartStore first headerNegated0Reg = first headerNegated0Reg by
-      apply saveRestart_apply_of_ne <;>
-        simp [headerNegated0Reg, savedInput0Reg, UnaryDecode.verdictReg,
-          UnaryDecode.valueReg, UnaryDecode.activeReg, UnaryDecode.inputBase]]
-    rw [hfirstFrame _ (by simp [headerNegated0Reg, UnaryDecode.inputBase])]
+  have hsecondNegated0 : second headerNegated0Reg = Input.bitValue gate.negated₀ := by
+    rw [hsecondHeader _ (by simp [headerNegated0Reg, UnaryDecode.inputBase])
+      (by simp [headerNegated0Reg, savedInput0Reg])]
     exact header_negated0 gate wires
-  have hsecondNegated1 : second headerNegated1Reg =
-      Input.bitValue gate.negated₁ := by
-    rw [hsecondFrame _ (by simp [headerNegated1Reg, UnaryDecode.inputBase])]
-    rw [show saveRestartStore first headerNegated1Reg = first headerNegated1Reg by
-      apply saveRestart_apply_of_ne <;>
-        simp [headerNegated1Reg, savedInput0Reg, UnaryDecode.verdictReg,
-          UnaryDecode.valueReg, UnaryDecode.activeReg, UnaryDecode.inputBase]]
-    rw [hfirstFrame _ (by simp [headerNegated1Reg, UnaryDecode.inputBase])]
+  have hsecondNegated1 : second headerNegated1Reg = Input.bitValue gate.negated₁ := by
+    rw [hsecondHeader _ (by simp [headerNegated1Reg, UnaryDecode.inputBase])
+      (by simp [headerNegated1Reg, savedInput0Reg])]
     exact header_negated1 gate wires
   have hsecondInput0 : second savedInput0Reg = gate.input₀ := by
     rw [hsecondFrame _ (by simp [savedInput0Reg, UnaryDecode.inputBase])]

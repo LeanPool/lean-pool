@@ -736,8 +736,7 @@ an untoggled end `ε₁` to a toggled end `ε₂` (an end of the anchor
 chord), the anti set of the anchored transported frame lies on the
 four re-paired ends and its cardinality is the toggled four-label
 indicator sum of `fourLabel_parity_nonsep`. -/
-private theorem nonsep_anti_card_mixed
-    [LinearOrder α] {W : Fragment α} {F : EdgeSubset W}
+private theorem nonsep_anti_card_mixed [LinearOrder α] {W : Fragment α} {F : EdgeSubset W}
     {κ : F.RelTransitionSystem} {a : W.Flag} {b : W.Flag} {c : W.Flag}
     {d : W.Flag} {v : W.Vertex} {S : Finset W.Flag} {p₁ : W.Flag}
     {p₂ : W.Flag} {iβ : α} {iγ : α}
@@ -753,75 +752,56 @@ private theorem nonsep_anti_card_mixed
     (hε₂ : ε₂ ∈ F.boundaryFlags)
     (hne : ε₁ ≠ ε₂) (hPne : κ.pathMatch ε₁ hε₁ ≠ ε₂)
     (hcross : (κ.repair a b c d v hsq).pathMatch ε₁ hε₁ = ε₂)
-    (hfar : (κ.repair a b c d v hsq).pathMatch
-        (κ.pathMatch ε₁ hε₁) (κ.pathMatch_mem hε₁) =
+    (hfar : (κ.repair a b c d v hsq).pathMatch (κ.pathMatch ε₁ hε₁) (κ.pathMatch_mem hε₁) =
       κ.pathMatch ε₂ hε₂)
-    (hout : ∀ (δ : W.Flag) (hδ : δ ∈ F.boundaryFlags),
-      δ ≠ ε₁ → δ ≠ ε₂ → δ ≠ κ.pathMatch ε₁ hε₁ →
+    (hout : ∀ (δ : W.Flag) (hδ : δ ∈ F.boundaryFlags), δ ≠ ε₁ → δ ≠ ε₂ → δ ≠ κ.pathMatch ε₁ hε₁ →
       δ ≠ κ.pathMatch ε₂ hε₂ →
-      (κ.repair a b c d v hsq).pathMatch δ hδ =
-        κ.pathMatch δ hδ)
+      (κ.repair a b c d v hsq).pathMatch δ hδ = κ.pathMatch δ hδ)
     (hT₁ : W.pairing ε₁ ∉ S) (hT₂ : W.pairing ε₂ ∈ S) :
     (antiLowSet (RelTransitionSystem.Orientation.transportRepair
         hsq (o.portFlip hpf) hflip)).card =
       (if (if F.boundaryLabel hε₁ < F.boundaryLabel hε₂ then
-            F.boundaryLabel (κ.pathMatch_mem hε₁) <
-              F.boundaryLabel hε₁
-          else ¬ F.boundaryLabel (κ.pathMatch_mem hε₂) <
-              F.boundaryLabel hε₂) then 1 else 0) +
-      (if (if F.boundaryLabel (κ.pathMatch_mem hε₁) <
-            F.boundaryLabel (κ.pathMatch_mem hε₂) then
-            F.boundaryLabel hε₁ <
-              F.boundaryLabel (κ.pathMatch_mem hε₁)
-          else ¬ F.boundaryLabel hε₂ <
-              F.boundaryLabel (κ.pathMatch_mem hε₂)) then 1
+            F.boundaryLabel (κ.pathMatch_mem hε₁) < F.boundaryLabel hε₁
+          else ¬ F.boundaryLabel (κ.pathMatch_mem hε₂) < F.boundaryLabel hε₂) then 1 else 0) +
+      (if (if F.boundaryLabel (κ.pathMatch_mem hε₁) < F.boundaryLabel (κ.pathMatch_mem hε₂) then
+            F.boundaryLabel hε₁ < F.boundaryLabel (κ.pathMatch_mem hε₁)
+          else ¬ F.boundaryLabel hε₂ < F.boundaryLabel (κ.pathMatch_mem hε₂)) then 1
         else 0) := by
   have hcross₂ : (κ.repair a b c d v hsq).pathMatch ε₂ hε₂ = ε₁ :=
     ((κ.repair a b c d v hsq).pathMatch_congr hcross.symm hε₂
       ((κ.repair a b c d v hsq).pathMatch_mem hε₁)).trans
       ((κ.repair a b c d v hsq).pathMatch_invol hε₁)
-  have hfar₂ : (κ.repair a b c d v hsq).pathMatch
-      (κ.pathMatch ε₂ hε₂) (κ.pathMatch_mem hε₂) =
+  have hfar₂ : (κ.repair a b c d v hsq).pathMatch (κ.pathMatch ε₂ hε₂) (κ.pathMatch_mem hε₂) =
       κ.pathMatch ε₁ hε₁ :=
-    ((κ.repair a b c d v hsq).pathMatch_congr hfar.symm
-      (κ.pathMatch_mem hε₂)
-      ((κ.repair a b c d v hsq).pathMatch_mem
-        (κ.pathMatch_mem hε₁))).trans
-      ((κ.repair a b c d v hsq).pathMatch_invol
-        (κ.pathMatch_mem hε₁))
+    ((κ.repair a b c d v hsq).pathMatch_congr hfar.symm (κ.pathMatch_mem hε₂)
+      ((κ.repair a b c d v hsq).pathMatch_mem (κ.pathMatch_mem hε₁))).trans
+      ((κ.repair a b c d v hsq).pathMatch_invol (κ.pathMatch_mem hε₁))
   have hPne' : ε₁ ≠ κ.pathMatch ε₂ hε₂ := fun h =>
-    hPne ((κ.pathMatch_congr h hε₁ (κ.pathMatch_mem hε₂)).trans
-      (κ.pathMatch_invol hε₂))
+    hPne ((κ.pathMatch_congr h hε₁ (κ.pathMatch_mem hε₂)).trans (κ.pathMatch_invol hε₂))
   have hPP : κ.pathMatch ε₁ hε₁ ≠ κ.pathMatch ε₂ hε₂ := by
     intro h
     apply hne
     calc ε₁ = κ.pathMatch (κ.pathMatch ε₁ hε₁)
           (κ.pathMatch_mem hε₁) := (κ.pathMatch_invol hε₁).symm
-      _ = κ.pathMatch (κ.pathMatch ε₂ hε₂)
-          (κ.pathMatch_mem hε₂) :=
-        κ.pathMatch_congr h (κ.pathMatch_mem hε₁)
-          (κ.pathMatch_mem hε₂)
+      _ = κ.pathMatch (κ.pathMatch ε₂ hε₂) (κ.pathMatch_mem hε₂) :=
+        κ.pathMatch_congr h (κ.pathMatch_mem hε₁) (κ.pathMatch_mem hε₂)
       _ = ε₂ := κ.pathMatch_invol hε₂
   have hint₁ : W.pairing ε₁ ∈ F.internalFlags :=
-    repartner_internal (κ := κ) (κ' := κ.repair a b c d v hsq)
-      hε₁ (by
+    repartner_internal (κ := κ) (κ' := κ.repair a b c d v hsq) hε₁ (by
         rw [hcross]
         exact fun h => hPne h.symm)
   have hint₂' : W.pairing ε₂ ∈ F.internalFlags :=
-    repartner_internal (κ := κ) (κ' := κ.repair a b c d v hsq)
-      hε₂ (by
+    repartner_internal (κ := κ) (κ' := κ.repair a b c d v hsq) hε₂ (by
         rw [hcross₂]
         exact hPne')
   have hintP₁ : W.pairing (κ.pathMatch ε₁ hε₁) ∈
       F.internalFlags :=
-    repartner_internal (κ := κ) (κ' := κ.repair a b c d v hsq)
-      (κ.pathMatch_mem hε₁) (by
+    repartner_internal (κ := κ) (κ' := κ.repair a b c d v hsq) (κ.pathMatch_mem hε₁) (by
         rw [hfar, κ.pathMatch_invol hε₁]
         exact fun h => hPne' h.symm)
   have hintP₂ : W.pairing (κ.pathMatch ε₂ hε₂) ∈
       F.internalFlags :=
-    repartner_internal (κ := κ) (κ' := κ.repair a b c d v hsq)
-      (κ.pathMatch_mem hε₂) (by
+    repartner_internal (κ := κ) (κ' := κ.repair a b c d v hsq) (κ.pathMatch_mem hε₂) (by
         rw [hfar₂, κ.pathMatch_invol hε₂]
         exact hPne)
   have hT₃ : W.pairing (κ.pathMatch ε₁ hε₁) ∉ S := fun hmem =>
@@ -945,15 +925,11 @@ private theorem nonsep_anti_card_mixed
     Finset.sum_insert (by simp [hPP]),
     Finset.sum_singleton] at hcards
   simp only [hm₁, hm₂, hm₃, hm₄] at hcards
-  rw [hcards,
-    ← two_indicator_if hLxy
-      (F.boundaryLabel (κ.pathMatch_mem hε₁) <
+  rw [hcards, ← two_indicator_if hLxy (F.boundaryLabel (κ.pathMatch_mem hε₁) <
         F.boundaryLabel hε₁)
       (¬ F.boundaryLabel (κ.pathMatch_mem hε₂) <
         F.boundaryLabel hε₂),
-    ← two_indicator_if hLxbyb
-      (F.boundaryLabel hε₁ <
-        F.boundaryLabel (κ.pathMatch_mem hε₁))
+    ← two_indicator_if hLxbyb (F.boundaryLabel hε₁ < F.boundaryLabel (κ.pathMatch_mem hε₁))
       (¬ F.boundaryLabel hε₂ <
         F.boundaryLabel (κ.pathMatch_mem hε₂))]
   omega
@@ -1011,8 +987,7 @@ the anchor chord, the anchor chord is untouched by the repair and
 contributes exactly its low end to the anti set of the anchored
 transported frame; the four re-paired ends contribute the plain
 separated indicators. -/
-private theorem nonsep_anti_card_untoggled
-    [LinearOrder α] {W : Fragment α} {F : EdgeSubset W}
+private theorem nonsep_anti_card_untoggled [LinearOrder α] {W : Fragment α} {F : EdgeSubset W}
     {κ : F.RelTransitionSystem} {a : W.Flag} {b : W.Flag} {c : W.Flag}
     {d : W.Flag} {v : W.Vertex} {S : Finset W.Flag} {p₁ : W.Flag}
     {p₂ : W.Flag} {iβ : α} {iγ : α}
@@ -1028,100 +1003,74 @@ private theorem nonsep_anti_card_untoggled
     (hε₂ : ε₂ ∈ F.boundaryFlags)
     (hne : ε₁ ≠ ε₂) (hPne : κ.pathMatch ε₁ hε₁ ≠ ε₂)
     (hcross : (κ.repair a b c d v hsq).pathMatch ε₁ hε₁ = ε₂)
-    (hfar : (κ.repair a b c d v hsq).pathMatch
-        (κ.pathMatch ε₁ hε₁) (κ.pathMatch_mem hε₁) =
+    (hfar : (κ.repair a b c d v hsq).pathMatch (κ.pathMatch ε₁ hε₁) (κ.pathMatch_mem hε₁) =
       κ.pathMatch ε₂ hε₂)
-    (hout : ∀ (δ : W.Flag) (hδ : δ ∈ F.boundaryFlags),
-      δ ≠ ε₁ → δ ≠ ε₂ → δ ≠ κ.pathMatch ε₁ hε₁ →
+    (hout : ∀ (δ : W.Flag) (hδ : δ ∈ F.boundaryFlags), δ ≠ ε₁ → δ ≠ ε₂ → δ ≠ κ.pathMatch ε₁ hε₁ →
       δ ≠ κ.pathMatch ε₂ hε₂ →
-      (κ.repair a b c d v hsq).pathMatch δ hδ =
-        κ.pathMatch δ hδ)
+      (κ.repair a b c d v hsq).pathMatch δ hδ = κ.pathMatch δ hδ)
     (hT₁ : W.pairing ε₁ ∉ S) (hT₂ : W.pairing ε₂ ∉ S) :
     (antiLowSet (RelTransitionSystem.Orientation.transportRepair
         hsq (o.portFlip hpf) hflip)).card =
       (if (if F.boundaryLabel hε₁ < F.boundaryLabel hε₂ then
-            F.boundaryLabel (κ.pathMatch_mem hε₁) <
-              F.boundaryLabel hε₁
-          else F.boundaryLabel (κ.pathMatch_mem hε₂) <
-              F.boundaryLabel hε₂) then 1 else 0) +
-      (if (if F.boundaryLabel (κ.pathMatch_mem hε₁) <
-            F.boundaryLabel (κ.pathMatch_mem hε₂) then
-            F.boundaryLabel hε₁ <
-              F.boundaryLabel (κ.pathMatch_mem hε₁)
-          else F.boundaryLabel hε₂ <
-              F.boundaryLabel (κ.pathMatch_mem hε₂)) then 1
+            F.boundaryLabel (κ.pathMatch_mem hε₁) < F.boundaryLabel hε₁
+          else F.boundaryLabel (κ.pathMatch_mem hε₂) < F.boundaryLabel hε₂) then 1 else 0) +
+      (if (if F.boundaryLabel (κ.pathMatch_mem hε₁) < F.boundaryLabel (κ.pathMatch_mem hε₂) then
+            F.boundaryLabel hε₁ < F.boundaryLabel (κ.pathMatch_mem hε₁)
+          else F.boundaryLabel hε₂ < F.boundaryLabel (κ.pathMatch_mem hε₂)) then 1
         else 0) + 1 := by
   have hcross₂ := repair_pathMatch_reverse hε₁ hε₂ hcross
-  have hfar₂ := repair_pathMatch_reverse (κ.pathMatch_mem hε₁)
-    (κ.pathMatch_mem hε₂) hfar
+  have hfar₂ := repair_pathMatch_reverse (κ.pathMatch_mem hε₁) (κ.pathMatch_mem hε₂) hfar
   have hPne' : ε₁ ≠ κ.pathMatch ε₂ hε₂ := fun h =>
-    hPne ((κ.pathMatch_congr h hε₁ (κ.pathMatch_mem hε₂)).trans
-      (κ.pathMatch_invol hε₂))
+    hPne ((κ.pathMatch_congr h hε₁ (κ.pathMatch_mem hε₂)).trans (κ.pathMatch_invol hε₂))
   have hPP : κ.pathMatch ε₁ hε₁ ≠ κ.pathMatch ε₂ hε₂ := by
     intro h
     apply hne
     calc ε₁ = κ.pathMatch (κ.pathMatch ε₁ hε₁)
           (κ.pathMatch_mem hε₁) := (κ.pathMatch_invol hε₁).symm
-      _ = κ.pathMatch (κ.pathMatch ε₂ hε₂)
-          (κ.pathMatch_mem hε₂) :=
-        κ.pathMatch_congr h (κ.pathMatch_mem hε₁)
-          (κ.pathMatch_mem hε₂)
+      _ = κ.pathMatch (κ.pathMatch ε₂ hε₂) (κ.pathMatch_mem hε₂) :=
+        κ.pathMatch_congr h (κ.pathMatch_mem hε₁) (κ.pathMatch_mem hε₂)
       _ = ε₂ := κ.pathMatch_invol hε₂
   have hint₁ : W.pairing ε₁ ∈ F.internalFlags :=
-    repartner_internal (κ := κ) (κ' := κ.repair a b c d v hsq)
-      hε₁ (by
+    repartner_internal (κ := κ) (κ' := κ.repair a b c d v hsq) hε₁ (by
         rw [hcross]
         exact fun h => hPne h.symm)
   have hint₂' : W.pairing ε₂ ∈ F.internalFlags :=
-    repartner_internal (κ := κ) (κ' := κ.repair a b c d v hsq)
-      hε₂ (by
+    repartner_internal (κ := κ) (κ' := κ.repair a b c d v hsq) hε₂ (by
         rw [hcross₂]
         exact hPne')
   have hintP₁ : W.pairing (κ.pathMatch ε₁ hε₁) ∈
       F.internalFlags :=
-    repartner_internal (κ := κ) (κ' := κ.repair a b c d v hsq)
-      (κ.pathMatch_mem hε₁) (by
+    repartner_internal (κ := κ) (κ' := κ.repair a b c d v hsq) (κ.pathMatch_mem hε₁) (by
         rw [hfar, κ.pathMatch_invol hε₁]
         exact fun h => hPne' h.symm)
   have hintP₂ : W.pairing (κ.pathMatch ε₂ hε₂) ∈
       F.internalFlags :=
-    repartner_internal (κ := κ) (κ' := κ.repair a b c d v hsq)
-      (κ.pathMatch_mem hε₂) (by
+    repartner_internal (κ := κ) (κ' := κ.repair a b c d v hsq) (κ.pathMatch_mem hε₂) (by
         rw [hfar₂, κ.pathMatch_invol hε₂]
         exact hPne)
   have hintPβ : W.pairing (κ.pathMatch β₂ hβ₂) ∈
       F.internalFlags := pathMatch_pairing_internal hβ₂ hintβ
   have hT₃ : W.pairing (κ.pathMatch ε₁ hε₁) ∉ S := fun hmem =>
-    hT₁ ((toggle_partner hpf hβ₂ hintβ honS hSon hε₁ hint₁).mp
-      hmem)
+    hT₁ ((toggle_partner hpf hβ₂ hintβ honS hSon hε₁ hint₁).mp hmem)
   have hT₄ : W.pairing (κ.pathMatch ε₂ hε₂) ∉ S := fun hmem =>
-    hT₂ ((toggle_partner hpf hβ₂ hintβ honS hSon hε₂ hint₂').mp
-      hmem)
-  have hTβ : W.pairing β₂ ∈ S :=
-    (pairing_mem_flipSet_iff hpf hβ₂ hintβ honS hSon hβ₂
+    hT₂ ((toggle_partner hpf hβ₂ hintβ honS hSon hε₂ hint₂').mp hmem)
+  have hTβ : W.pairing β₂ ∈ S := (pairing_mem_flipSet_iff hpf hβ₂ hintβ honS hSon hβ₂
       hintβ).mpr (Or.inl rfl)
   have hTγ : W.pairing (κ.pathMatch β₂ hβ₂) ∈ S :=
     (toggle_partner hpf hβ₂ hintβ honS hSon hβ₂ hintβ).mpr hTβ
   have hLxy : F.boundaryLabel hε₁ ≠ F.boundaryLabel hε₂ :=
     fun h => hne (boundaryLabel_inj hε₁ hε₂ h)
-  have hLxbyb : F.boundaryLabel (κ.pathMatch_mem hε₁) ≠
-      F.boundaryLabel (κ.pathMatch_mem hε₂) :=
-    fun h => hPP (boundaryLabel_inj (κ.pathMatch_mem hε₁)
-      (κ.pathMatch_mem hε₂) h)
-  have hLβγ : F.boundaryLabel hβ₂ ≠
-      F.boundaryLabel (κ.pathMatch_mem hβ₂) := fun h =>
-    κ.pathMatch_ne_self hβ₂
-      (boundaryLabel_inj hβ₂ (κ.pathMatch_mem hβ₂) h).symm
-  have hππ₁ : F.boundaryLabel
-      (κ.pathMatch_mem (κ.pathMatch_mem hε₁)) =
+  have hLxbyb : F.boundaryLabel (κ.pathMatch_mem hε₁) ≠ F.boundaryLabel (κ.pathMatch_mem hε₂) :=
+    fun h => hPP (boundaryLabel_inj (κ.pathMatch_mem hε₁) (κ.pathMatch_mem hε₂) h)
+  have hLβγ : F.boundaryLabel hβ₂ ≠ F.boundaryLabel (κ.pathMatch_mem hβ₂) := fun h =>
+    κ.pathMatch_ne_self hβ₂ (boundaryLabel_inj hβ₂ (κ.pathMatch_mem hβ₂) h).symm
+  have hππ₁ : F.boundaryLabel (κ.pathMatch_mem (κ.pathMatch_mem hε₁)) =
       F.boundaryLabel hε₁ :=
     boundaryLabel_congr _ hε₁ (κ.pathMatch_invol hε₁)
-  have hππ₂ : F.boundaryLabel
-      (κ.pathMatch_mem (κ.pathMatch_mem hε₂)) =
+  have hππ₂ : F.boundaryLabel (κ.pathMatch_mem (κ.pathMatch_mem hε₂)) =
       F.boundaryLabel hε₂ :=
     boundaryLabel_congr _ hε₂ (κ.pathMatch_invol hε₂)
-  have hππβ : F.boundaryLabel
-      (κ.pathMatch_mem (κ.pathMatch_mem hβ₂)) =
+  have hππβ : F.boundaryLabel (κ.pathMatch_mem (κ.pathMatch_mem hβ₂)) =
       F.boundaryLabel hβ₂ :=
     boundaryLabel_congr _ hβ₂ (κ.pathMatch_invol hβ₂)
   -- distinctness
@@ -1143,28 +1092,21 @@ private theorem nonsep_anti_card_untoggled
   have d56 : β₂ ≠ κ.pathMatch β₂ hβ₂ := fun h =>
     κ.pathMatch_ne_self hβ₂ h.symm
   -- membership formulas
-  have hm₁ : ε₁ ∈ antiLowSet
-      (RelTransitionSystem.Orientation.transportRepair hsq
+  have hm₁ : ε₁ ∈ antiLowSet (RelTransitionSystem.Orientation.transportRepair hsq
         (o.portFlip hpf) hflip) ↔
-      (F.boundaryLabel hε₁ < F.boundaryLabel hε₂ ∧
-        F.boundaryLabel (κ.pathMatch_mem hε₁) <
+      (F.boundaryLabel hε₁ < F.boundaryLabel hε₂ ∧ F.boundaryLabel (κ.pathMatch_mem hε₁) <
           F.boundaryLabel hε₁) := by
-    rw [mem_antiLowSet_transport_end hsq (o.portFlip hpf) hflip
-      hε₁ hε₂ hint₁ hcross]
+    rw [mem_antiLowSet_transport_end hsq (o.portFlip hpf) hflip hε₁ hε₂ hint₁ hcross]
     exact and_congr_right fun _ =>
       dir_portFlip_untoggled_iff hc hpf hε₁ hint₁ hT₁
-  have hm₂ : ε₂ ∈ antiLowSet
-      (RelTransitionSystem.Orientation.transportRepair hsq
+  have hm₂ : ε₂ ∈ antiLowSet (RelTransitionSystem.Orientation.transportRepair hsq
         (o.portFlip hpf) hflip) ↔
-      (F.boundaryLabel hε₂ < F.boundaryLabel hε₁ ∧
-        F.boundaryLabel (κ.pathMatch_mem hε₂) <
+      (F.boundaryLabel hε₂ < F.boundaryLabel hε₁ ∧ F.boundaryLabel (κ.pathMatch_mem hε₂) <
           F.boundaryLabel hε₂) := by
-    rw [mem_antiLowSet_transport_end hsq (o.portFlip hpf) hflip
-      hε₂ hε₁ hint₂' hcross₂]
+    rw [mem_antiLowSet_transport_end hsq (o.portFlip hpf) hflip hε₂ hε₁ hint₂' hcross₂]
     exact and_congr_right fun _ =>
       dir_portFlip_untoggled_iff hc hpf hε₂ hint₂' hT₂
-  have hm₃ : κ.pathMatch ε₁ hε₁ ∈ antiLowSet
-      (RelTransitionSystem.Orientation.transportRepair hsq
+  have hm₃ : κ.pathMatch ε₁ hε₁ ∈ antiLowSet (RelTransitionSystem.Orientation.transportRepair hsq
         (o.portFlip hpf) hflip) ↔
       (F.boundaryLabel (κ.pathMatch_mem hε₁) <
           F.boundaryLabel (κ.pathMatch_mem hε₂) ∧
@@ -1203,9 +1145,7 @@ private theorem nonsep_anti_card_untoggled
     · rintro ⟨hb, -, hlow, -⟩
       exact hlow
     · intro h
-      exact ⟨hβ₂, hintβ, h,
-        (dir_portFlip_toggled_iff hc hpf hβ₂ hintβ hTβ).mpr
-          (lt_asymm h)⟩
+      exact ⟨hβ₂, hintβ, h, (dir_portFlip_toggled_iff hc hpf hβ₂ hintβ hTβ).mpr (lt_asymm h)⟩
   have hm₆ : κ.pathMatch β₂ hβ₂ ∈ antiLowSet
       (RelTransitionSystem.Orientation.transportRepair hsq
         (o.portFlip hpf) hflip) ↔
@@ -1242,15 +1182,11 @@ private theorem nonsep_anti_card_untoggled
     Finset.sum_singleton] at hcards
   simp only [hm₁, hm₂, hm₃, hm₄, hm₅, hm₆] at hcards
   have e56 := indicator_pair_one hLβγ
-  rw [hcards,
-    ← two_indicator_if hLxy
-      (F.boundaryLabel (κ.pathMatch_mem hε₁) <
+  rw [hcards, ← two_indicator_if hLxy (F.boundaryLabel (κ.pathMatch_mem hε₁) <
         F.boundaryLabel hε₁)
       (F.boundaryLabel (κ.pathMatch_mem hε₂) <
         F.boundaryLabel hε₂),
-    ← two_indicator_if hLxbyb
-      (F.boundaryLabel hε₁ <
-        F.boundaryLabel (κ.pathMatch_mem hε₁))
+    ← two_indicator_if hLxbyb (F.boundaryLabel hε₁ < F.boundaryLabel (κ.pathMatch_mem hε₁))
       (F.boundaryLabel hε₂ <
         F.boundaryLabel (κ.pathMatch_mem hε₂))]
   omega
@@ -1264,8 +1200,7 @@ chords cannot lie on the anchor chord; a mixed configuration feeds
 `fourLabel_parity_nonsep`; the untoggled configuration leaves the
 anchor chord untouched, contributing the extra flip that feeds
 `fourLabel_parity_sep`. -/
-private theorem nonsep_count_parity
-    [LinearOrder α] {W : Fragment α} {F : EdgeSubset W}
+private theorem nonsep_count_parity [LinearOrder α] {W : Fragment α} {F : EdgeSubset W}
     {κ : F.RelTransitionSystem} {a : W.Flag} {b : W.Flag} {c : W.Flag}
     {d : W.Flag} {v : W.Vertex} {S : Finset W.Flag} {p₁ : W.Flag}
     {p₂ : W.Flag} {iβ : α} {iγ : α}
@@ -1281,27 +1216,21 @@ private theorem nonsep_count_parity
     (hε₂ : ε₂ ∈ F.boundaryFlags)
     (hne : ε₁ ≠ ε₂) (hPne : κ.pathMatch ε₁ hε₁ ≠ ε₂)
     (hcross : (κ.repair a b c d v hsq).pathMatch ε₁ hε₁ = ε₂)
-    (hfar : (κ.repair a b c d v hsq).pathMatch
-        (κ.pathMatch ε₁ hε₁) (κ.pathMatch_mem hε₁) =
+    (hfar : (κ.repair a b c d v hsq).pathMatch (κ.pathMatch ε₁ hε₁) (κ.pathMatch_mem hε₁) =
       κ.pathMatch ε₂ hε₂)
-    (hout : ∀ (δ : W.Flag) (hδ : δ ∈ F.boundaryFlags),
-      δ ≠ ε₁ → δ ≠ ε₂ → δ ≠ κ.pathMatch ε₁ hε₁ →
+    (hout : ∀ (δ : W.Flag) (hδ : δ ∈ F.boundaryFlags), δ ≠ ε₁ → δ ≠ ε₂ → δ ≠ κ.pathMatch ε₁ hε₁ →
       δ ≠ κ.pathMatch ε₂ hε₂ →
-      (κ.repair a b c d v hsq).pathMatch δ hδ =
-        κ.pathMatch δ hδ) :
+      (κ.repair a b c d v hsq).pathMatch δ hδ = κ.pathMatch δ hδ) :
     ((antiLowSet (RelTransitionSystem.Orientation.transportRepair
         hsq (o.portFlip hpf) hflip)).card +
-      (chordCrossingCount κ +
-        chordCrossingCount (κ.repair a b c d v hsq))) % 2 = 0 := by
+      (chordCrossingCount κ + chordCrossingCount (κ.repair a b c d v hsq))) % 2 = 0 := by
   have hcross₂ : (κ.repair a b c d v hsq).pathMatch ε₂ hε₂ = ε₁ :=
     ((κ.repair a b c d v hsq).pathMatch_congr hcross.symm hε₂
       ((κ.repair a b c d v hsq).pathMatch_mem hε₁)).trans
       ((κ.repair a b c d v hsq).pathMatch_invol hε₁)
-  have hfar₂ : (κ.repair a b c d v hsq).pathMatch
-      (κ.pathMatch ε₂ hε₂) (κ.pathMatch_mem hε₂) =
+  have hfar₂ : (κ.repair a b c d v hsq).pathMatch (κ.pathMatch ε₂ hε₂) (κ.pathMatch_mem hε₂) =
       κ.pathMatch ε₁ hε₁ :=
-    ((κ.repair a b c d v hsq).pathMatch_congr hfar.symm
-      (κ.pathMatch_mem hε₂)
+    ((κ.repair a b c d v hsq).pathMatch_congr hfar.symm (κ.pathMatch_mem hε₂)
       ((κ.repair a b c d v hsq).pathMatch_mem
         (κ.pathMatch_mem hε₁))).trans
       ((κ.repair a b c d v hsq).pathMatch_invol
@@ -1375,9 +1304,7 @@ private theorem nonsep_count_parity
       exact κ.pathMatch_congr h1 hε₁ hβ₂
     · apply hPne
       rw [h2]
-      calc κ.pathMatch ε₁ hε₁
-          = κ.pathMatch (κ.pathMatch β₂ hβ₂)
-            (κ.pathMatch_mem hβ₂) :=
+      calc κ.pathMatch ε₁ hε₁ = κ.pathMatch (κ.pathMatch β₂ hβ₂) (κ.pathMatch_mem hβ₂) :=
             κ.pathMatch_congr h1 hε₁ (κ.pathMatch_mem hβ₂)
         _ = β₂ := κ.pathMatch_invol hβ₂
     · exact hne (h1.trans h2.symm)
@@ -1408,9 +1335,7 @@ private theorem nonsep_count_parity
         (F.boundaryLabel hε₂, F.boundaryLabel (κ.pathMatch_mem hε₂))
         (F.boundaryLabel hε₁, F.boundaryLabel (κ.pathMatch_mem hε₁))
         then 1 else 0 : ℕ) =
-        if chordPairCrossSym
-          (F.boundaryLabel hε₁,
-            F.boundaryLabel (κ.pathMatch_mem hε₁))
+        if chordPairCrossSym (F.boundaryLabel hε₁, F.boundaryLabel (κ.pathMatch_mem hε₁))
           (F.boundaryLabel hε₂,
             F.boundaryLabel (κ.pathMatch_mem hε₂))
           then 1 else 0 :=
@@ -1505,60 +1430,44 @@ private theorem stepStatusLedger_nonseparated
       δ ≠ ε₁ → δ ≠ ε₂ → δ ≠ κ₁.pathMatch ε₁ hε₁ → δ ≠ κ₁.pathMatch ε₂ hε₂ →
       (κ₁.repair a b c d v hsq).pathMatch δ hδ = κ₁.pathMatch δ hδ)
     (hsame : o₁.isOut c = o₁.isOut a) :
-    ∃ (o₂ : κ₂.Orientation) (T : List (α × α)) (tp : ℕ),
-      PathCanonical o₂ ∧
-      (∀ p ∈ T, p.1 ≠ p.2) ∧
+    ∃ (o₂ : κ₂.Orientation) (T : List (α × α)) (tp : ℕ), PathCanonical o₂ ∧ (∀ p ∈ T, p.1 ≠ p.2) ∧
       pairFold T = statusDiff κ₁ κ₂ ∧
-      (tp + T.length + chordCrossingCount κ₁ +
-        chordCrossingCount κ₂) % 2 = 0 ∧
+      (tp + T.length + chordCrossingCount κ₁ + chordCrossingCount κ₂) % 2 = 0 ∧
       F.throughSummand hM (stateOddFlipSet st (pairFold T))
-          (genBoundarySubsetMatches_stateOddFlipSet hbnd
-            (pairFold T)) o₂ κ₂.openCircuitCount =
+          (genBoundarySubsetMatches_stateOddFlipSet hbnd (pairFold T)) o₂ κ₂.openCircuitCount =
         (((-1) ^ tp * flipSignProd g T : ℤ) : ℂ) *
           F.throughSummand hM st hbnd o₁ κ₁.openCircuitCount := by
-  have hccp := chordCrossingCount_repair_parity hε₁ hε₂ hne
-    hPne hcross hfar hout
-  have hcc₂ : chordCrossingCount κ₂ =
-      chordCrossingCount (κ₁.repair a b c d v hsq) :=
+  have hccp := chordCrossingCount_repair_parity hε₁ hε₂ hne hPne hcross hfar hout
+  have hcc₂ : chordCrossingCount κ₂ = chordCrossingCount (κ₁.repair a b c d v hsq) :=
     chordCrossingCount_matchEq heq
   -- The chain of `c` is flipped first, which moves the state at
   -- its two ends, and the flipped square is then separated.
-  obtain ⟨β₁, β₂, hβ₁, hβ₂, hca, hcc, h21, h2γ⟩ :=
-    twoChains_of_not_localized hsq hloc
-  obtain ⟨kc, hkle, hcont, hterm⟩ :=
-    chain_terminates_with_data κ₁ hβ₂
+  obtain ⟨β₁, β₂, hβ₁, hβ₂, hca, hcc, h21, h2γ⟩ := twoChains_of_not_localized hsq hloc
+  obtain ⟨kc, hkle, hcont, hterm⟩ := chain_terminates_with_data κ₁ hβ₂
   have hk : 1 ≤ kc := by
     by_contra hlt
     obtain rfl : kc = 0 := by omega
     obtain ⟨k', t, htk, hcont', hterm', hft⟩ := hcc
-    have hkk : k' = 0 :=
-      chain_exit_unique hcont' hterm' hcont hterm
+    have hkk : k' = 0 := chain_exit_unique hcont' hterm' hcont hterm
     subst hkk
     obtain rfl : t = 0 := by omega
     simp only [iterWalk_zero] at hterm
     rcases hft with hE | hE
     · rw [iterWalk_zero] at hE
-      exact Finset.disjoint_left.mp
-        F.internalFlags_disjoint_boundaryFlags (hE ▸ hsq.hc)
-        hβ₂
+      exact Finset.disjoint_left.mp F.internalFlags_disjoint_boundaryFlags (hE ▸ hsq.hc) hβ₂
     · rw [iterWalk_zero] at hE
-      exact Finset.disjoint_left.mp
-        F.internalFlags_disjoint_boundaryFlags (hE ▸ hsq.hc)
-        hterm
+      exact Finset.disjoint_left.mp F.internalFlags_disjoint_boundaryFlags (hE ▸ hsq.hc) hterm
   obtain ⟨iβ, hiβ⟩ := F.attach_boundary_of_mem hβ₂
   obtain ⟨iγ, hiγ⟩ := F.attach_boundary_of_mem hterm
-  obtain ⟨S, hpf, honS, hSon⟩ :=
-    exists_chainPortedFlipSet κ₁ hβ₂ hcont hterm hk hiβ hiγ
+  obtain ⟨S, hpf, honS, hSon⟩ := exists_chainPortedFlipSet κ₁ hβ₂ hcont hterm hk hiβ hiγ
   have hcS : c ∈ S := hSon c hsq.hc hcc
   have h1γ2 : β₁ ≠ κ₁.pathMatch β₂ hβ₂ := by
     intro he
     apply h2γ
-    have h3 := κ₁.pathMatch_congr he hβ₁
-      (κ₁.pathMatch_mem hβ₂)
+    have h3 := κ₁.pathMatch_congr he hβ₁ (κ₁.pathMatch_mem hβ₂)
     exact (h3.trans (κ₁.pathMatch_invol hβ₂)).symm
   have haS : a ∉ S := fun hmem =>
-    onBoundaryChain_disjoint hβ₂ hβ₁ (Ne.symm h21) h1γ2
-      (honS a hmem) hca
+    onBoundaryChain_disjoint hβ₂ hβ₁ (Ne.symm h21) h1γ2 (honS a hmem) hca
   have hbF₁ : W.boundaryFlag iβ ∈ F.flags := by
     rw [← W.eq_boundaryFlag iβ β₂ hiβ]
     exact mem_flags_of_boundaryFlags F hβ₂
@@ -1567,8 +1476,7 @@ private theorem stepStatusLedger_nonseparated
     exact mem_flags_of_boundaryFlags F hterm
   obtain ⟨c₁, hcol₁⟩ := (hbnd iβ).mp hbF₁
   obtain ⟨c₂, hcol₂⟩ := (hbnd iγ).mp hbF₂
-  have hbndS := genBoundarySubsetMatches_stateOddFlip hbnd
-    iβ iγ
+  have hbndS := genBoundarySubsetMatches_stateOddFlip hbnd iβ iγ
   have hcol₁' : stateOddFlip st iβ iγ iβ =
       Sum.inr (oddPartner ℓ c₁) := stateOddFlip_left_odd hcol₁
   have hcol₂' : stateOddFlip st iβ iγ iγ =
@@ -1577,8 +1485,7 @@ private theorem stepStatusLedger_nonseparated
   have htrans := twoPathNonSep_transform hM
     (stateOddFlip st iβ iγ) hbndS hsq o₁ hsame hloc hpf hcS
     haS hcol₁' hcol₂'
-  have hret := F.throughSummand_state_congr hM
-    (stateOddFlip_stateOddFlip (st := st) (i₁ := iβ)
+  have hret := F.throughSummand_state_congr hM (stateOddFlip_stateOddFlip (st := st) (i₁ := iβ)
       (i₂ := iγ))
     (genBoundarySubsetMatches_stateOddFlip hbndS iβ iγ) hbnd
     (κ := κ₁) o₁ κ₁.openCircuitCount
@@ -1586,20 +1493,17 @@ private theorem stepStatusLedger_nonseparated
   have hint₂ : W.pairing β₂ ∈ F.internalFlags := by
     have h0 := hcont 0 hk
     rwa [iterWalk_zero] at h0
-  have hpm₂ : κ₁.pathMatch β₂ hβ₂ =
-      W.pairing (iterWalk κ₁ β₂ kc) :=
+  have hpm₂ : κ₁.pathMatch β₂ hβ₂ = W.pairing (iterWalk κ₁ β₂ kc) :=
     κ₁.pathMatch_eq hβ₂ (traceChain_fuel_mono κ₁ (by omega)
       (traceChain_forward κ₁ β₂ hcont hterm))
-  have hlabβ : F.boundaryLabel hβ₂ = iβ :=
-    boundaryLabel_eq_of_attach hβ₂ hiβ
+  have hlabβ : F.boundaryLabel hβ₂ = iβ := boundaryLabel_eq_of_attach hβ₂ hiβ
   have hlabγ : F.boundaryLabel (κ₁.pathMatch_mem hβ₂) =
       iγ := by
     apply boundaryLabel_eq_of_attach
     rw [hpm₂]
     exact hiγ
   obtain ⟨o'', L, hcanon, hlen, hpw, hprov, hled⟩ :=
-    exists_recanonicalize_signed hM (stateOddFlip st iβ iγ)
-      hbndS
+    exists_recanonicalize_signed hM (stateOddFlip st iβ iγ) hbndS
       (RelTransitionSystem.Orientation.transportRepair hsq
         (o₁.portFlip hpf) hflip')
       (flipColours g (iβ, iγ)) (flipColours_matches hg iβ iγ)
@@ -1626,15 +1530,11 @@ private theorem stepStatusLedger_nonseparated
           κ₁.openCircuitCount := by
     have h1 := hled
       ((κ₁.repair a b c d v hsq).openCircuitCount)
-    have h3 : ((flipSignProd (flipColours g (iβ, iγ)) L :
-        ℤ) : ℂ) *
-        F.throughSummand hM
+    have h3 : ((flipSignProd (flipColours g (iβ, iγ)) L : ℤ) : ℂ) * F.throughSummand hM
           (stateOddFlipSet (stateOddFlip st iβ iγ)
             (pairFold L)) hb1 o''
           ((κ₁.repair a b c d v hsq).openCircuitCount) =
-        twoPathNonSepFactor ℓ (oddPartner ℓ c₁)
-            (oddPartner ℓ c₂) *
-          F.throughSummand hM st hbnd o₁
+        twoPathNonSepFactor ℓ (oddPartner ℓ c₁) (oddPartner ℓ c₂) * F.throughSummand hM st hbnd o₁
             κ₁.openCircuitCount :=
       h1.symm.trans htrans
     have hcongr := F.throughSummand_state_congr hM hstEq hb1
@@ -1658,29 +1558,21 @@ private theorem stepStatusLedger_nonseparated
         show g (iβ, iγ).2 = c₂ from hg _ c₂ hcol₂]
       push_cast
       ring
-    calc F.throughSummand hM
-          (stateOddFlipSet st (pairFold ((iβ, iγ) :: L)))
-          hb2 o''
+    calc F.throughSummand hM (stateOddFlipSet st (pairFold ((iβ, iγ) :: L))) hb2 o''
           ((κ₁.repair a b c d v hsq).openCircuitCount)
-        = F.throughSummand hM
-            (stateOddFlipSet (stateOddFlip st iβ iγ)
-              (pairFold L)) hb1 o''
+        = F.throughSummand hM (stateOddFlipSet (stateOddFlip st iβ iγ) (pairFold L)) hb1 o''
             ((κ₁.repair a b c d v hsq).openCircuitCount) :=
           hcongr.symm
       _ = (((flipSignProd (flipColours g (iβ, iγ)) L : ℤ) :
             ℂ) *
             ((flipSignProd (flipColours g (iβ, iγ)) L : ℤ) :
               ℂ)) *
-          F.throughSummand hM
-            (stateOddFlipSet (stateOddFlip st iβ iγ)
-              (pairFold L)) hb1 o''
+          F.throughSummand hM (stateOddFlipSet (stateOddFlip st iβ iγ) (pairFold L)) hb1 o''
             ((κ₁.repair a b c d v hsq).openCircuitCount) := by
           rw [hsq2, one_mul]
       _ = ((flipSignProd (flipColours g (iβ, iγ)) L : ℤ) :
             ℂ) *
-          (((flipSignProd (flipColours g (iβ, iγ)) L : ℤ) :
-            ℂ) *
-            F.throughSummand hM
+          (((flipSignProd (flipColours g (iβ, iγ)) L : ℤ) : ℂ) * F.throughSummand hM
               (stateOddFlipSet (stateOddFlip st iβ iγ)
                 (pairFold L)) hb1 o''
               ((κ₁.repair a b c d v hsq).openCircuitCount)) :=
@@ -1691,9 +1583,7 @@ private theorem stepStatusLedger_nonseparated
               (oddPartner ℓ c₂) *
             F.throughSummand hM st hbnd o₁
               κ₁.openCircuitCount) := by rw [h3]
-      _ = (((-1) ^ 1 * flipSignProd g ((iβ, iγ) :: L) : ℤ) :
-            ℂ) *
-          F.throughSummand hM st hbnd o₁
+      _ = (((-1) ^ 1 * flipSignProd g ((iβ, iγ) :: L) : ℤ) : ℂ) * F.throughSummand hM st hbnd o₁
             κ₁.openCircuitCount := by
           rw [hfac, hsign]
           ring

@@ -314,7 +314,7 @@ theorem firstCoordinateCoefficientEval_injective
     Function.Injective (firstCoordinateCoefficientEval f) := by
   let : IsDomain (PlaneCurveCoordinateRing f) := planeCurveCoordinateRing_isDomain hf
   let remaining := {i : Fin 2 // i ≠ 1}
-  have remaining_value_zero (i : remaining) : i.1 = 0 := by
+  have remaining_value_zero (i : remaining) : i.val = 0 := by
     omega
   let : Subsingleton remaining :=
     ⟨fun i j ↦ Subtype.ext ((remaining_value_zero i).trans (remaining_value_zero j).symm)⟩
@@ -484,7 +484,9 @@ theorem finiteDimensional_over_firstCoordinate
       (⊤ : IntermediateField (FirstCoordinateSubfield f) (PlaneCurveFunctionField f)) := by
     rw [← adjoin_secondCoordinate_over_first_eq_top f]
     infer_instance
-  exact IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+  have topLinearEquiv := (IntermediateField.topEquiv
+    (F := FirstCoordinateSubfield f) (E := PlaneCurveFunctionField f)).toLinearEquiv
+  exact topLinearEquiv.finiteDimensional
 
 /-- The extension degree over the first-coordinate field is at most the degree of the plane
 equation in the second coordinate. -/

@@ -76,7 +76,7 @@ lemma valuation_center {A : Type} [CommRing A] (f : A →+* R)
   rw [← eq]
   have hx' := (IsLocalization.AtPrime.to_map_mem_maximal_iff B p x).mpr hx
   apply (O.valuation_lt_one_iff ⟨_, h _⟩).mp
-  exact fun u => hx' (hlocal.1 _ u)
+  exact fun u => hx' (hlocal.map_nonunit _ u)
 
 section
 

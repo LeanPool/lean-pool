@@ -166,7 +166,7 @@ def absorbEqv : L ⊗[k] A ≃ₐ[L] L ⊗[K] (K ⊗[k] A) where
       simp only [map_add, hx, hy]
   map_mul' := map_mul _
   map_add' := map_add _
-  commutes' := release k K L A|>.commutes
+  map_smul' := map_smul (release k K L A)
 
 theorem absorbEqv_apply (l : L) (a : A) : absorbEqv k K L A (l ⊗ₜ a) = l ⊗ₜ[K] (1 ⊗ₜ a) :=
   rfl

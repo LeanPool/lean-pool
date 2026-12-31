@@ -255,10 +255,7 @@ theorem OneStepAveragingUnconditional.KhomScalar_one_step_error_small_uniform {�
   have hNpos : 1 ≤ N := by omega
   have hA : 0 ≤ A := by dsimp [A]; positivity
   have hB : 0 ≤ B := by dsimp [B]; positivity
-  have hCge : C ≥ 2 + (N : ℝ) * C₀ + A + B := by
-    change 2 + (N : ℝ) * C₀ + A + B ≥
-      2 + (N : ℝ) * C₀ + A + B
-    exact le_rfl
+  have hCge : C ≥ 2 + (N : ℝ) * C₀ + A + B := le_rfl
   have hC2 : 2 ≤ C := by
     have hNC : 0 ≤ (N : ℝ) * C₀ := mul_nonneg (by positivity) hCz0
     linarith [hCge, hNC, hA, hB]

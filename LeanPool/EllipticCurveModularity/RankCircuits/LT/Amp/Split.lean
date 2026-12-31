@@ -39,7 +39,7 @@ def localZone (i) : b.zone {i} ≃ₜ* X i where
   left_inv g := Subtype.ext (b.send_get g.property)
   right_inv := b.get_send i
   map_mul' _ _ := map_mul _ _ _
-  continuous_toFun := (b.continuous_get i).comp continuous_subtype_val
+  continuous_toFun := (b.continuous_get i).comp continuous_subtypeVal
   continuous_invFun := (b.continuous_send i).subtype_mk _
 
 variable [ContinuousMul G]

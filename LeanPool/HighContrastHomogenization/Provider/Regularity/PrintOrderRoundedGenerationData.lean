@@ -71,9 +71,9 @@ almost everywhere. -/
 theorem roundedCenteredCoeffSpaceAtGeneration_ae [NeZero d]
     (l : ℤ) (hl : (kZero d : ℤ) ≤ l) (abar : Mat d)
     (hS : (symmPart abar).PosDef) (a : CoeffSpace d) :
-    (⇑(roundedCenteredCoeffSpaceAtGeneration l hl abar hS a).1 :
+    (⇑(roundedCenteredCoeffSpaceAtGeneration l hl abar hS a).val :
         CoeffField d) =ᵐ[volume]
-      roundedCenteredCoefficientAtGeneration l hl abar hS (⇑a.1) := by
+      roundedCenteredCoefficientAtGeneration l hl abar hS (⇑a.val) := by
   let q : Mat d := roundedGrid l (symmPart abar)
   let hQ : IsUnit q.det :=
     (Matrix.isUnit_iff_isUnit_det q).mp (Recurrence.posDef_roundedGrid hl hS).isUnit
@@ -91,11 +91,11 @@ theorem exists_roundedCenteredCoeffFamilyAtGeneration [NeZero d]
     ∃ aRounded : Book.Ch03.CoeffFamily d,
       (∀ Q : TriadicCube d,
         (aRounded.coeffOn Q).toCoeffField =
-          (⇑(roundedCenteredCoeffSpaceAtGeneration l hl abar hS a).1 :
+          (⇑(roundedCenteredCoeffSpaceAtGeneration l hl abar hS a).val :
             CoeffField d)) ∧
       ∀ Q : TriadicCube d,
         (aRounded.coeffOn Q).toCoeffField =ᵐ[volume]
-          roundedCenteredCoefficientAtGeneration l hl abar hS (⇑a.1) := by
+          roundedCenteredCoefficientAtGeneration l hl abar hS (⇑a.val) := by
   obtain ⟨aRounded, hRounded⟩ :=
     exists_coeffFamily_of_coeffSpace
       (roundedCenteredCoeffSpaceAtGeneration l hl abar hS a)

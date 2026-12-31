@@ -82,7 +82,7 @@ theorem exists_biholomorphic_scalar_normalization {U : Set E} (hU : IsOpen U)
   let L := fderiv ℂ f a
   have hL : L.toLinearMap ≠ 0 := fun h => hn (by ext z; exact DFunLike.congr_fun h z)
   obtain ⟨R, hR⟩ := L.toLinearMap.exists_rightInverse_of_surjective
-    (LinearMap.range_eq_top.mpr (LinearMap.surjective hL))
+    (Module.Dual.range_eq_top_of_ne_zero hL)
   let B : ℂ →L[ℂ] E := R.toContinuousLinearMap
   have hLB (w : ℂ) : L (B w) = w := DFunLike.congr_fun hR w
   let g : E → E := fun z => z + B (f z - L z)
@@ -137,7 +137,7 @@ private theorem exists_injective_fderiv_aux (n : ℕ) :
         (hasFDerivAt_const (e a) z).add K.subtypeL.hasFDerivAt
     let V := κ ⁻¹' e.target
     have hV : IsOpen V := e.open_target.preimage
-      (continuous_const.add continuous_subtype_val)
+      (continuous_const.add continuous_subtypeVal)
     have hVne : V.Nonempty := ⟨0, by simpa [V, κ] using e.map_source hae⟩
     have hGK : DifferentiableOn ℂ (G ∘ κ) V :=
       hG.comp (fun z _ => (hκ z).differentiableAt.differentiableWithinAt) (fun _ hz => hz)

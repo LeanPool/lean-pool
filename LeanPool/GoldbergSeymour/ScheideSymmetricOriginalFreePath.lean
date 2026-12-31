@@ -155,13 +155,13 @@ theorem ScheideSymmetricOriginalFreePath {V E : Type*}
     (d : {delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T)})
     (_ : ScheideReplacementData G k e0 phi T C D d) :
     ∃ (beta : Fin k) (v z : V) (p :
-      (TwoColorIncidenceGraph G phi d.1 beta).Walk (Sum.inl v) (Sum.inl z)),
+      (TwoColorIncidenceGraph G phi d.val beta).Walk (Sum.inl v) (Sum.inl z)),
     v ∈
         TreeSequenceVertexSet T \
           {C.blockVertex (D.gammaIndex d) 0, C.blockVertex (D.gammaIndex d) 1} ∧
       beta ∈ MissingColors G phi v ∧
         beta ∈ TreeFreeColors phi T ∧
-          beta ≠ C.gamma (D.gammaIndex d) ∧ ScheideDefectiveChainPath T phi d.1 beta v z p := by
+          beta ≠ C.gamma (D.gammaIndex d) ∧ ScheideDefectiveChainPath T phi d.val beta v z p := by
   classical
   let := Classical.decEq V
   let X := TreeSequenceVertexSet T
@@ -338,7 +338,7 @@ theorem ScheideSymmetricOriginalFreePath {V E : Type*}
     intro h
     exact hbetaUnused (h ▸ hgammaUsed)
   obtain ⟨z, path, hpath⟩ := ScheideDefectiveChainPathExists
-    G k e0 phi T hglobal d.1 beta d.2 hbetaFree v hvX hbetaMissing
+    G k e0 phi T hglobal d.val beta d.property hbetaFree v hvX hbetaMissing
   refine ⟨beta, v, z, path, ?_, hbetaMissing, hbetaFree, ?_, hpath⟩
   · simpa [Z, X, U, u0, u1, r] using hvZ
   · simpa [r] using hbetaGamma

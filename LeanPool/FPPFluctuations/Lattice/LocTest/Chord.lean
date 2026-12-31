@@ -53,22 +53,22 @@ theorem locTest_chord_rounded_dist_le (x y : Vertex 1) {t u : ℝ} (htu : t ≤ 
   linarith only [locTest_chord_round_le c, locTest_chord_round_le d]
 
 theorem locTest_chord_rounded_cost_le {μ : PtNorm 1} {B : ℝ} (hB : 0 ≤ B)
-    (hμ : ∀ w : Pt 1, μ.1 w ≤ B * ‖w‖) (x y : Vertex 1) {t u : ℝ} (htu : t ≤ u) :
-    μ.1 (point (floorVertex (locTestChord x y u)) - point (floorVertex (locTestChord x y t))) ≤
-      (u - t) * μ.1 (point y - point x) + 4 * B := by
+    (hμ : ∀ w : Pt 1, μ.val w ≤ B * ‖w‖) (x y : Vertex 1) {t u : ℝ} (htu : t ≤ u) :
+    μ.val (point (floorVertex (locTestChord x y u)) - point (floorVertex (locTestChord x y t))) ≤
+      (u - t) * μ.val (point y - point x) + 4 * B := by
   let c := locTestChord x y u
   let d := locTestChord x y t
   have hc := (hμ (point (floorVertex c) - c)).trans
     (mul_le_mul_of_nonneg_left (locTest_chord_round_le c) hB)
-  have hd : μ.1 (d - point (floorVertex d)) ≤ B * 2 :=
+  have hd : μ.val (d - point (floorVertex d)) ≤ B * 2 :=
     (hμ (d - point (floorVertex d))).trans
       (mul_le_mul_of_nonneg_left (by rw [norm_sub_rev]; exact locTest_chord_round_le d) hB)
-  have hmid : μ.1 (c - d) = (u - t) * μ.1 (point y - point x) := by
+  have hmid : μ.val (c - d) = (u - t) * μ.val (point y - point x) := by
     dsimp [c, d]
     rw [locTest_chord_sub, map_smul_eq_mul, Real.norm_of_nonneg (sub_nonneg.mpr htu)]
   rw [locTest_sub_sub_sub _ _ c d]
-  refine (map_add_le_add μ.1 _ _).trans
-    ((add_le_add (map_add_le_add μ.1 _ _) (le_refl _)).trans ?_)
+  refine (map_add_le_add μ.val _ _).trans
+    ((add_le_add (map_add_le_add μ.val _ _) (le_refl _)).trans ?_)
   linarith only [hc, hd, hmid]
 
 theorem locTest_chord_rounded_ball_le {p x y : Vertex 1} {r t : ℝ}
@@ -101,14 +101,14 @@ theorem locTest_chord_rounded_fst (x y : Vertex 1) (t : ℝ) :
 /-- The uniform estimate on lattice displacements extends to the plane by resolving
 a vector along the two coordinate axes. -/
 theorem locTest_norm_le_of_lattice {μ : PtNorm 1} {B : ℝ} (hB : 0 ≤ B)
-    (h : ∀ x y : Vertex 1, μ.1 (point y - point x) ≤ B * ‖point y - point x‖)
-    (w : Pt 1) : μ.1 w ≤ (2 * B) * ‖w‖ := by
+    (h : ∀ x y : Vertex 1, μ.val (point y - point x) ≤ B * ‖point y - point x‖)
+    (w : Pt 1) : μ.val w ≤ (2 * B) * ‖w‖ := by
   let e : Vertex 1 := (1, 0)
   let f : Vertex 1 := (0, Pi.single 0 1)
-  have he : μ.1 (point e) ≤ B := by
+  have he : μ.val (point e) ≤ B := by
     simpa only [point_zero, sub_zero, show ‖point e‖ = 1 from norm_point_longitudinal, mul_one]
       using h 0 e
-  have hf : μ.1 (point f) ≤ B := by
+  have hf : μ.val (point f) ≤ B := by
     simpa only [point_zero, sub_zero, show ‖point f‖ = 1 from norm_point_transverse 0, mul_one]
       using h 0 f
   have hw : w = w.fst • point e + (w.snd 0) • point f := by
@@ -118,9 +118,9 @@ theorem locTest_norm_le_of_lattice {μ : PtNorm 1} {B : ℝ} (hB : 0 ≤ B)
       fin_cases j
       simp [e, f, point, transversePoint]
   calc
-    μ.1 w ≤ μ.1 (w.fst • point e) + μ.1 ((w.snd 0) • point f) := by
+    μ.val w ≤ μ.val (w.fst • point e) + μ.val ((w.snd 0) • point f) := by
       conv_lhs => rw [hw]
-      exact map_add_le_add μ.1 _ _
+      exact map_add_le_add μ.val _ _
     _ ≤ |w.fst| * B + |w.snd 0| * B := by
       rw [map_smul_eq_mul, map_smul_eq_mul, Real.norm_eq_abs, Real.norm_eq_abs]
       exact add_le_add (mul_le_mul_of_nonneg_left he (abs_nonneg _))

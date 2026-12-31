@@ -222,7 +222,7 @@ private theorem norm_sub_toLp_eq_iInf {η ζ : (Fin 2 → ℝ) → ℝ} (hη : L
   have hy₀ := toLp_mem_constraintSetL2 hζ.1
   have : Nonempty (constraintSetL2 K p) := ⟨⟨_, hy₀⟩⟩
   refine le_antisymm (le_ciInf fun v => ?_) (ciInf_le (bddBelow_norm_sub _) ⟨_, hy₀⟩)
-  obtain ⟨ξ', hξ', hv⟩ := v.2
+  obtain ⟨ξ', hξ', hv⟩ := v.property
   rw [← sq_le_sq₀ (norm_nonneg _) (norm_nonneg _), norm_sub_sq_eq hη (MemLp.coeFn_toLp _),
     norm_sub_sq_eq hη hv]
   exact hζ.2 ξ' hξ'
@@ -279,7 +279,7 @@ theorem lemma4_variationalInequality (hKcv : Convex ℝ K) {η ζ : (Fin 2 → �
   have hnorm : ‖(memLp_of_lipPer hη).toLp η - (memLp_of_lipPer hζ.1.1).toLp ζ‖ =
       ⨅ v : constraintSetL2 K p, ‖(memLp_of_lipPer hη).toLp η - v‖ := by
     refine le_antisymm (le_ciInf fun v => ?_) (ciInf_le (bddBelow_norm_sub _) ⟨_, hy₀⟩)
-    obtain ⟨ξ', hξ', hv⟩ := v.2
+    obtain ⟨ξ', hξ', hv⟩ := v.property
     rw [← sq_le_sq₀ (norm_nonneg _) (norm_nonneg _), norm_sub_sq_eq hη (MemLp.coeFn_toLp _),
       norm_sub_sq_eq hη hv]
     exact hζ.2 ξ' hξ'

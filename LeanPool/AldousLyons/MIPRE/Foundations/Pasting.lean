@@ -275,7 +275,7 @@ commuting positive elements. -/
 theorem sum_mul_self_le_one_of_sum_le_one {A : Type*} [Ring A] [PartialOrder A] [StarRing A]
     [StarOrderedRing A] [TopologicalSpace A] [Module ℝ A] [IsScalarTower ℝ A A]
     [SMulCommClass ℝ A A] [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
-    [NonnegSpectrumClass ℝ A] {C : Type*} [Fintype C] {P : C → A} (hP0 : ∀ c, 0 ≤ P c)
+    {C : Type*} [Fintype C] {P : C → A} (hP0 : ∀ c, 0 ≤ P c)
     (hPsum : ∑ c, P c ≤ 1) : ∑ c, P c * P c ≤ 1 := by
   classical
   have hsq : ∀ c, P c * P c ≤ P c := fun c => by

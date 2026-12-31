@@ -3917,8 +3917,9 @@ private theorem exists_matching_right_admissible_value_or_essential_scan_escape
     exact Or.inl ⟨pick, hPick, (hFlat l own pick).trans ((hFlat l own bit).symm.trans (hRow l own
         bit))⟩
 
-include hRun hOtherRun in
-private theorem exists_rank_two_essential_scan_escape_of_distinct_prefix_winner_values
+section
+
+variable
     (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n)
     {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -3940,7 +3941,11 @@ private theorem exists_rank_two_essential_scan_escape_of_distinct_prefix_winner_
     (hNewWord : (otherWords {Fin.castLE hKM j}).toWord = common ++ tailNew)
     (hInside : (signedOcc {Fin.castLE hKN j} (Fin.castLE hKN j)).1.length +
       (signedOcc {Fin.castLE hKN j} (Fin.castLE hKN j)).2.1.length < common.length)
-    (hDistinct : choice j.val ≠ otherChoice j.val) :
+    (hDistinct : choice j.val ≠ otherChoice j.val)
+
+include hRun hOtherRun hm hn hbound hprev hKN hKM hRows j hNext hLeft hBase common tailOld
+    tailNew hOldWord hNewWord hInside hDistinct in
+private theorem exists_rank_two_essential_scan_escape_of_distinct_prefix_winner_values :
     (∃ (own : Bool) (ha : j.val + 1 < N) (t : ℕ) (g : ℕ → Bool)
       (mask : Finset (Fin N)) (W : FreeGroup (Fin m)),
       ∃ hScan : RankCertificationScanWordHypotheses m n 2 N lengths words signedOcc signedRoots
@@ -4125,6 +4130,8 @@ private theorem exists_rank_two_essential_scan_escape_of_distinct_prefix_winner_
     (fun own => cost oldJ (minimum oldJ own).1 own (minimum oldJ own).2)
     (fun own => otherCost newJ (otherMinimum newJ own).1 own (otherMinimum newJ own).2)
     (choice j.val) (otherChoice j.val) hValue (hRun.winner oldJ) (hOtherRun.winner newJ) hTie)
+
+end
 
 include hRun hOtherRun in
 private theorem rank_two_prefix_winner_choices_eq_of_closed_boundary
@@ -5166,8 +5173,9 @@ private theorem exists_rank_two_prefix_perimeter_of_actual_final_chain
       · exact List.nil_infix
       · exact List.nil_infix
 
-include hRun hOtherRun in
-private theorem exists_rank_two_changed_prefix_final_chain_and_periodic_tail
+section
+
+variable
     (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n)
     {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -5175,7 +5183,463 @@ private theorem exists_rank_two_changed_prefix_final_chain_and_periodic_tail
     (hprev : ∀ k, k ≤ 1 → RankConstructionHypotheses m n k triangles)
     (hPrefix : A.toWord <+: B.toWord)
     (hOtherFalse : ∀ j : Fin M, otherChoice j.val = false)
-    (hTrue : ∃ i : Fin N, choice i.val = true) :
+    (hTrue : ∃ i : Fin N, choice i.val = true)
+
+namespace exists_rank_two_changed_prefix_final_chain_and_periodic_tail
+
+private abbrev PeriodicTailChain
+    (K : ℕ)
+    (words : Finset (Fin (K + 1)) → FreeGroup (Fin m))
+    (familyOcc : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool) × List (Fin m ×
+      Bool) × List (Fin m × Bool))
+    (familyRoots : Finset (Fin (K + 1)) → Fin (K + 1) → FreeGroup (Fin m))
+    (signedOcc : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool) × List (Fin m ×
+      Bool) × List (Fin m × Bool))
+    (signedRoots : Finset (Fin (K + 1)) → Fin (K + 1) → FreeGroup (Fin m))
+    (cost : Fin (K + 1) → Bool → Bool → Bool → ℚ)
+    (interacts : Fin (K + 1) → Fin (K + 1) → Prop) : Prop :=
+    let last : Fin (K + 1) := Fin.last K
+    ∀ (_ : ∀ (i : Fin (K + 1)), i ≤ last),
+    ∀ (_ : ∀ k ≤ 1, RankCoreHypotheses m n k triangles),
+    ∀ (hKM : K + 1 ≤ M),
+    ∀ (_ : ∀ (q : Fin K),
+      (otherFamilyOcc ∅ (Fin.castLE hKM q.castSucc)).1 = (familyOcc ∅ q.castSucc).1 ∧
+        (otherFamilyOcc ∅ (Fin.castLE hKM q.castSucc)).2.1 = (familyOcc ∅ q.castSucc).2.1 ∧
+          otherFamilyRoots ∅ (Fin.castLE hKM q.castSucc) = familyRoots ∅ q.castSucc),
+    ∀ (_ : ∀ (q : Fin K) (l own right : Bool),
+      otherCost (Fin.castLE hKM q.castSucc) l own right = cost (Fin.castLE (le_refl (K + 1))
+      q.castSucc) l own right),
+    ∀ (_ : ∀ (i : Fin (K + 1)), (↑i : ℕ) + 1 < K + 1 → ∀ (l own q : Bool), otherCost
+      (Fin.castLE hKM i) l own q = cost i l own q),
+    let f : Fin K → Fin (K + 1) := fun q => q.castSucc
+    let g : Fin K → Fin M := fun q => Fin.castLE hKM q.castSucc
+    ∀ (tailFalse : List (Fin m × Bool)),
+    ∀ (otherTailFalse : List (Fin m × Bool)),
+    ∀ (_ : ∀ (T : Finset (Fin K)),
+      ∃ Q,
+        (words (Finset.image f T)).toWord = Q ++ (List.replicate 15 (signedRoots ∅
+      last).toWord).flatten ++ tailFalse ∧
+          (otherWords (Finset.image g T)).toWord =
+              Q ++ (List.replicate 15 (signedRoots ∅ last).toWord).flatten ++ otherTailFalse ∧
+            (∀ (k : Fin K),
+                (signedOcc (Finset.image f T) (f k)).1.length + (signedOcc (Finset.image f T)
+      (f k)).2.1.length <
+                  (Q ++ (List.replicate 15 (signedRoots ∅ last).toWord).flatten).length) ∧
+              ∀ (k : Fin K),
+                (signedOcc (Finset.image f T) (f k)).1 = (otherSignedOcc (Finset.image g T) (g
+      k)).1 ∧
+                  (signedOcc (Finset.image f T) (f k)).2.1 = (otherSignedOcc (Finset.image g
+      T) (g k)).2.1 ∧
+                    signedRoots (Finset.image f T) (f k) = otherSignedRoots (Finset.image g T)
+      (g k)),
+    ∀ (_ : ∀ (i j : Fin K),
+      interacts (Fin.castLE (Nat.le_succ K) i) (Fin.castLE (Nat.le_succ K) j) ↔
+        otherInteracts (Fin.castLE (LE.le.trans (Nat.le_succ K) hKM) i) (Fin.castLE
+      (LE.le.trans (Nat.le_succ K) hKM) j)),
+    ∀ (_ : ∃ G w period J,
+      (signedOcc ∅ last).2.2 = G ++ w ∧
+        (∃ c, G = List.replicate G.length c) ∧ period ^ n ∈ relators n 2 ∧ w <:+:
+      (List.replicate J period.toWord).flatten),
+    ∃ last : Fin (K + 1), (∀ k : Fin (K + 1), k ≤ last) ∧
+      ∃ G w : List (Fin m × Bool), ∃ period : FreeGroup (Fin m), ∃ J : ℕ,
+        (signedOcc ∅ last).2.2 = G ++ w ∧
+        (∃ c : Fin m × Bool, G = List.replicate G.length c) ∧
+        period ^ n ∈ relators n 2 ∧ w <:+: (List.replicate J period.toWord).flatten ∧
+        ∀ i : Fin (K + 1), choice i.val = true →
+          (∀ j k : Fin (K + 1), j ⋖ k → i ≤ j → k ≤ last → interacts j k) ∧
+          ∀ k : Fin (K + 1), i < k → k < last → ∀ T : Finset (Fin (K + 1)),
+            78 * (signedRoots T k).toWord.length ≤ (signedOcc T k).2.1.length
+
+include otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc otherFamilyRoots
+    otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots otherSignedOcc otherSignedRoots
+    otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots otherCost otherInteracts
+    otherAllowedLeft otherAllowedRight otherMinimum otherCorners choice otherChoice hOtherRun hm
+    hn hbound hprev hOtherFalse in
+private theorem chain_of_periodic_tail
+    (K : ℕ) (lengths : Fin (K + 1) → ℕ) (cores : Fin (K + 1) → List (Fin m × Bool))
+    (coreRoots : Fin (K + 1) → FreeGroup (Fin m))
+    (words : Finset (Fin (K + 1)) → FreeGroup (Fin m))
+    (familyOcc : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool) × List (Fin m ×
+      Bool) × List (Fin m × Bool))
+    (familyRoots : Finset (Fin (K + 1)) → Fin (K + 1) → FreeGroup (Fin m))
+    (familyLeft : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool))
+    (familyRight : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool))
+    (sideOcc : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool) × List (Fin m × Bool)
+      × List (Fin m × Bool))
+    (sideRoots : Finset (Fin (K + 1)) → Fin (K + 1) → FreeGroup (Fin m))
+    (signedOcc : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool) × List (Fin m ×
+      Bool) × List (Fin m × Bool))
+    (signedRoots : Finset (Fin (K + 1)) → Fin (K + 1) → FreeGroup (Fin m))
+    (signedLeft : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool))
+    (signedRight : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool))
+    (sideCores : Fin (K + 1) → Bool → List (Fin m × Bool))
+    (sideCoreRoots : Fin (K + 1) → Bool → FreeGroup (Fin m))
+    (cost : Fin (K + 1) → Bool → Bool → Bool → ℚ)
+    (interacts : Fin (K + 1) → Fin (K + 1) → Prop) (allowedLeft : Fin (K + 1) → Bool → Prop)
+    (allowedRight : Fin (K + 1) → Bool → Prop)
+    (minimum : Fin (K + 1) → Bool → Bool × Bool)
+    (corners : Fin (K + 1) → Bool → Finset (Fin (K + 1)))
+    (hRun : RankWinnerRunHypotheses m n 2 (K + 1) A lengths cores coreRoots words familyOcc
+      familyRoots familyLeft familyRight
+      sideOcc sideRoots signedOcc signedRoots signedLeft signedRight sideCores sideCoreRoots
+      cost interacts allowedLeft
+      allowedRight minimum corners choice) :
+    PeriodicTailChain (m := m) (n := n) (M := M) (otherFamilyOcc := otherFamilyOcc)
+      (otherFamilyRoots := otherFamilyRoots) (otherWords := otherWords) (otherSignedOcc :=
+      otherSignedOcc) (otherSignedRoots := otherSignedRoots) (otherCost := otherCost)
+      (otherInteracts := otherInteracts) (choice := choice) (triangles := triangles) K words
+      familyOcc familyRoots signedOcc signedRoots cost interacts := by
+  unfold PeriodicTailChain
+  classical
+  intro last hLast hCore hKM hEarlierFamily hCostBefore hRows f g tailFalse otherTailFalse
+    hUnturnedCube hEdgesSmall hTail
+  obtain ⟨G, w, period, J, hRight, hConstant, hPeriod, hw⟩ := hTail
+  refine ⟨last, hLast, G, w, period, J, hRight, hConstant, hPeriod, hw, ?_⟩
+  intro i hiTrue
+  by_cases hiLast : i = last
+  · subst i
+    constructor
+    · intro j k hCover hij hkl
+      exact False.elim ((not_lt_of_ge (hkl.trans hij)) hCover.lt)
+    · intro k hik hki T
+      exact False.elim (lt_asymm hik hki)
+  · have hiVal : i.val < K := by
+      by_contra hNot
+      exact hiLast (Fin.ext (by change i.val = K; have := i.isLt; omega))
+    let q : Fin K := ⟨i.val, hiVal⟩
+    have hqCast : q.castSucc = i := Fin.ext rfl
+    have hLeft (bit : Bool) : allowedLeft i bit ↔ otherAllowedLeft (Fin.castLE hKM i) bit := by
+      constructor
+      · exact rank_left_allowed_of_matching_complete_prefix_at_any_label
+          hOtherRun.signed hRun.tables hOtherRun.tables hm hn hbound (by omega) hCore
+          hOtherRun.family rankCertificationSequence interacts otherInteracts allowedLeft
+              allowedRight
+          otherAllowedLeft otherAllowedRight hRun.policy hOtherRun.policy
+          (Nat.le_succ K) ((Nat.le_succ K).trans hKM)
+          (fun k _ l own right => hCostBefore k l own right) hEdgesSmall q bit
+      · exact rank_left_allowed_of_matching_complete_prefix_at_any_label
+          hRun.signed hOtherRun.tables hRun.tables hm hn hbound (by omega) hCore
+          hRun.family rankCertificationSequence otherInteracts interacts otherAllowedLeft
+              otherAllowedRight
+          allowedLeft allowedRight hOtherRun.policy hRun.policy
+          ((Nat.le_succ K).trans hKM) (Nat.le_succ K)
+          (fun k _ l own right => (hCostBefore k l own right).symm)
+          (fun j k => (hEdgesSmall j k).symm) q bit
+    have hBase : (familyOcc ∅ i).1 = (otherFamilyOcc ∅ (Fin.castLE hKM i)).1 ∧
+        (familyOcc ∅ i).2.1 = (otherFamilyOcc ∅ (Fin.castLE hKM i)).2.1 ∧
+        familyRoots ∅ i = otherFamilyRoots ∅ (Fin.castLE hKM i) := by
+      simpa only [hqCast] using
+        And.intro (hEarlierFamily q).1.symm
+          (And.intro (hEarlierFamily q).2.1.symm (hEarlierFamily q).2.2.symm)
+    obtain ⟨Q, hOldWord, hNewWord, hEnds, _hData⟩ := hUnturnedCube {q}
+    simp only [Finset.image_singleton, f, g, hqCast] at hOldWord hNewWord hEnds
+    have hInside := hEnds q
+    simp only [hqCast] at hInside
+    have hDistinct : choice i.val ≠ otherChoice i.val := by
+      have hFalse : otherChoice i.val = false := by
+        simpa only [Fin.val_castLE] using hOtherFalse (Fin.castLE hKM i)
+      rw [hiTrue, hFalse]
+      intro h
+      cases h
+    have hEscape := exists_rank_two_essential_scan_escape_of_distinct_prefix_winner_values
+      (hRun := hRun) (hOtherRun := hOtherRun) (hm := hm) (hn := hn) (hbound := hbound)
+      (hprev := hprev) (hKN := le_refl (K + 1)) (hKM := hKM) (hRows := hRows)
+      (j := i) (hNext := by omega) (hLeft := hLeft)
+      (hBase := hBase) (common := Q ++ (List.replicate 15 (signedRoots ∅ last).toWord).flatten)
+      (tailOld := tailFalse) (tailNew := otherTailFalse)
+      (hOldWord := by simpa only [Fin.castLE_refl, List.append_assoc] using hOldWord)
+      (hNewWord := by simpa only [List.append_assoc] using hNewWord)
+      (hInside := hInside) (hDistinct := hDistinct)
+    rcases hEscape with
+        ⟨own, ha, t, gScan, scanMask, scanW, hScan, hEssential, _hLow, hRange, _hOtherFirst,
+            hLarge⟩ |
+        ⟨own, ha, t, gScan, scanMask, scanW, hScan, _hEssential, _hLow, hRange, hFirst, _hLarge⟩
+    · have hEnd : i.val + t = K := by have := hScan.end_bound; omega
+      constructor
+      · intro j k hCover hij _hkl
+        exact hEssential j k hCover hij (by have := k.isLt; omega)
+      · intro k hik hkl T
+        let u := k.val - i.val
+        have hu : 1 ≤ u := by dsimp only [u]; change i.val < k.val at hik; omega
+        have hut : u < t := by
+          dsimp only [u]
+          change k.val < K at hkl
+          change i.val < k.val at hik
+          omega
+        have hIndex : (⟨i.val + u, by have := hScan.end_bound; omega⟩ : Fin (K + 1)) = k :=
+          Fin.ext (by dsimp only [u]; change i.val < k.val at hik; omega)
+        simpa only [hIndex] using hLarge u hu hut T
+    · have hIrrelevant (j k : Fin (K + 1)) (hCover : j ⋖ k) (hNot : ¬interacts j k)
+          (l own right : Bool) : cost j l own right = cost j l own false := by
+        apply (rank_winner_certified_irrelevant_rows hRun.signed hRun.tables hRun.policy).2 j
+        intro next hNext
+        have hEq : next = k := hNext.unique_right hCover
+        simpa only [hEq] using hNot
+      have hChain := rank_prefix_essential_edges_of_actual_ambient_scan
+        (hOtherTables := hOtherRun.tables) (cost := cost) (hNM := hKM) (anchor := i)
+        (hScan := hScan) (hRange := hRange) (hRows := fun k hk l own right => (hRows k hk l own
+            right).symm)
+        (interacts := interacts) (hIrrelevant := hIrrelevant) (hFirst := hFirst)
+      refine ⟨fun j k hCover hij _hkl => hChain j k hCover hij, ?_⟩
+      intro k hik hkl T
+      obtain ⟨l, right, hRow⟩ := hRun.tables.exists_row_at_corner T k
+      have hnQ : (491 : ℚ) ≤ n := Nat.cast_le.mpr hbound
+      have hHigh := rank_prefix_rows_ge_seventyeight_of_actual_ambient_scan
+        (hOtherTables := hOtherRun.tables) (cost := cost) (hNM := hKM) (anchor := i)
+        (hScan := hScan) (hRange := hRange) (hRows := fun k hk l own right => (hRows k hk l own
+            right).symm)
+        (hLow := fun u _ _ => (rank_certification_marginal_threshold_band
+          hbound (rankCertificationSequence u)).1)
+        (hHigh := fun u _ _ => (rank_certification_marginal_threshold_band
+          hbound (rankCertificationSequence u)).2)
+        k hik (by change k.val < K at hkl; omega) l (if k ∈ T then true else false) right
+      rw [← hRow] at hHigh
+      have hProduct := (le_div_iff₀ (Nat.cast_pos.mpr (hRun.tables.period_pos k) :
+        (0 : ℚ) < lengths k)).mp hHigh
+      have hNatural : 78 * lengths k ≤ (signedOcc T k).2.1.length := by exact_mod_cast hProduct
+      simpa only [(hRun.signed.side T k).period_length] using hNatural
+
+private abbrev MatchedPrefixPeriodicTailChain
+    (K : ℕ)
+    (words : Finset (Fin (K + 1)) → FreeGroup (Fin m))
+    (familyOcc : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool) × List (Fin m ×
+      Bool) × List (Fin m × Bool))
+    (familyRoots : Finset (Fin (K + 1)) → Fin (K + 1) → FreeGroup (Fin m))
+    (signedOcc : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool) × List (Fin m ×
+      Bool) × List (Fin m × Bool))
+    (signedRoots : Finset (Fin (K + 1)) → Fin (K + 1) → FreeGroup (Fin m))
+    (cost : Fin (K + 1) → Bool → Bool → Bool → ℚ)
+    (interacts : Fin (K + 1) → Fin (K + 1) → Prop) : Prop :=
+    let last : Fin (K + 1) := Fin.last K
+    ∀ (_ : ∀ (i : Fin (K + 1)), i ≤ last),
+    ∀ (_ : ∀ k ≤ 1, RankCoreHypotheses m n k triangles),
+    ∀ (hKM : K + 1 ≤ M),
+    ∀ (_ : ∀ (q : Fin K),
+      (otherFamilyOcc ∅ (Fin.castLE hKM q.castSucc)).1 = (familyOcc ∅ q.castSucc).1 ∧
+        (otherFamilyOcc ∅ (Fin.castLE hKM q.castSucc)).2.1 = (familyOcc ∅ q.castSucc).2.1 ∧
+          otherFamilyRoots ∅ (Fin.castLE hKM q.castSucc) = familyRoots ∅ q.castSucc),
+    ∀ (_ : (familyOcc ∅ (Fin.last K)).2.2 = [] ∨
+      (otherFamilyOcc ∅ (Fin.castLE hKM (Fin.last K))).2.1 = (familyOcc ∅ (Fin.last K)).2.1 ∧
+        ((∃ c J, c ^ n ∈ relators n 2 ∧ (familyOcc ∅ (Fin.last K)).2.2 <:+: (List.replicate J
+      c.toWord).flatten) ∨
+          ∃ G w newTail c J,
+            (familyOcc ∅ (Fin.last K)).2.2 = G ++ w ∧
+              (otherFamilyOcc ∅ (Fin.castLE hKM (Fin.last K))).2.2 = G ++ newTail ∧
+                c ^ n ∈ relators n 2 ∧
+                  w <:+: (List.replicate J c.toWord).flatten ∧
+                    ∀ (next : Fin M),
+                      Fin.castLE hKM (Fin.last K) ⋖ next →
+                        ∃ after,
+                          (otherFamilyOcc ∅ next).1 =
+                            (otherFamilyOcc ∅ (Fin.castLE hKM (Fin.last K))).1 ++
+                                  (otherFamilyOcc ∅ (Fin.castLE hKM (Fin.last K))).2.1 ++
+                                G ++
+                              after)),
+    let otherLast : Fin M := Fin.castLE hKM last
+    ∀ (_ : ∀ (i : Fin (K + 1)), signedOcc ∅ i = familyOcc ∅ i ∧ signedRoots ∅ i = familyRoots
+      ∅ i),
+    ∀ (_ : ∀ (i : Fin M), otherSignedOcc ∅ i = otherFamilyOcc ∅ i ∧ otherSignedRoots ∅ i =
+      otherFamilyRoots ∅ i),
+    ∀ (_ : ∀ (q : Fin K) (l own right : Bool),
+      otherCost (Fin.castLE hKM q.castSucc) l own right = cost (Fin.castLE (le_refl (K + 1))
+      q.castSucc) l own right),
+    ∀ (_ : ∀ (i : Fin (K + 1)), (↑i : ℕ) + 1 < K + 1 → ∀ (l own q : Bool), otherCost
+      (Fin.castLE hKM i) l own q = cost i l own q),
+    let f : Fin K → Fin (K + 1) := fun q => q.castSucc
+    let g : Fin K → Fin M := fun q => Fin.castLE hKM q.castSucc
+    ∀ (tailFalse : List (Fin m × Bool)),
+    ∀ (otherTailFalse : List (Fin m × Bool)),
+    ∀ (_ : ∀ (T : Finset (Fin K)),
+      ∃ Q,
+        (words (Finset.image f T)).toWord = Q ++ (List.replicate 15 (signedRoots ∅
+      last).toWord).flatten ++ tailFalse ∧
+          (otherWords (Finset.image g T)).toWord =
+              Q ++ (List.replicate 15 (signedRoots ∅ last).toWord).flatten ++ otherTailFalse ∧
+            (∀ (k : Fin K),
+                (signedOcc (Finset.image f T) (f k)).1.length + (signedOcc (Finset.image f T)
+      (f k)).2.1.length <
+                  (Q ++ (List.replicate 15 (signedRoots ∅ last).toWord).flatten).length) ∧
+              ∀ (k : Fin K),
+                (signedOcc (Finset.image f T) (f k)).1 = (otherSignedOcc (Finset.image g T) (g
+      k)).1 ∧
+                  (signedOcc (Finset.image f T) (f k)).2.1 = (otherSignedOcc (Finset.image g
+      T) (g k)).2.1 ∧
+                    signedRoots (Finset.image f T) (f k) = otherSignedRoots (Finset.image g T)
+      (g k)),
+    ∀ (_ : ∀ (i j : Fin K),
+      interacts (Fin.castLE (Nat.le_succ K) i) (Fin.castLE (Nat.le_succ K) j) ↔
+        otherInteracts (Fin.castLE (LE.le.trans (Nat.le_succ K) hKM) i) (Fin.castLE
+      (LE.le.trans (Nat.le_succ K) hKM) j)),
+    ∀ (_ : ∀ (T : Finset (Fin (K + 1))), ∀ i ∉ T, (familyOcc T i).2.1.length ≤ (n - 46) *
+      (familyRoots T i).toWord.length),
+    ∀ (_ : (otherFamilyOcc ∅ otherLast).2.1 = (familyOcc ∅ last).2.1 →
+      ∀ (i : Fin (K + 1)),
+        (signedOcc ∅ i).1 = (otherSignedOcc ∅ (Fin.castLE hKM i)).1 ∧
+          (signedOcc ∅ i).2.1 = (otherSignedOcc ∅ (Fin.castLE hKM i)).2.1 ∧
+            signedRoots ∅ i = otherSignedRoots ∅ (Fin.castLE hKM i)),
+    ∃ last : Fin (K + 1), (∀ k : Fin (K + 1), k ≤ last) ∧
+      ∃ G w : List (Fin m × Bool), ∃ period : FreeGroup (Fin m), ∃ J : ℕ,
+        (signedOcc ∅ last).2.2 = G ++ w ∧
+        (∃ c : Fin m × Bool, G = List.replicate G.length c) ∧
+        period ^ n ∈ relators n 2 ∧ w <:+: (List.replicate J period.toWord).flatten ∧
+        ∀ i : Fin (K + 1), choice i.val = true →
+          (∀ j k : Fin (K + 1), j ⋖ k → i ≤ j → k ≤ last → interacts j k) ∧
+          ∀ k : Fin (K + 1), i < k → k < last → ∀ T : Finset (Fin (K + 1)),
+            78 * (signedRoots T k).toWord.length ≤ (signedOcc T k).2.1.length
+
+include otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc otherFamilyRoots
+    otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots otherSignedOcc otherSignedRoots
+    otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots otherCost otherInteracts
+    otherAllowedLeft otherAllowedRight otherMinimum otherCorners choice otherChoice hOtherRun hm
+    hn hbound hprev hOtherFalse in
+private theorem periodic_tail_and_chain_of_matched_prefix
+    (K : ℕ) (lengths : Fin (K + 1) → ℕ) (cores : Fin (K + 1) → List (Fin m × Bool))
+    (coreRoots : Fin (K + 1) → FreeGroup (Fin m))
+    (words : Finset (Fin (K + 1)) → FreeGroup (Fin m))
+    (familyOcc : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool) × List (Fin m ×
+      Bool) × List (Fin m × Bool))
+    (familyRoots : Finset (Fin (K + 1)) → Fin (K + 1) → FreeGroup (Fin m))
+    (familyLeft : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool))
+    (familyRight : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool))
+    (sideOcc : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool) × List (Fin m × Bool)
+      × List (Fin m × Bool))
+    (sideRoots : Finset (Fin (K + 1)) → Fin (K + 1) → FreeGroup (Fin m))
+    (signedOcc : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool) × List (Fin m ×
+      Bool) × List (Fin m × Bool))
+    (signedRoots : Finset (Fin (K + 1)) → Fin (K + 1) → FreeGroup (Fin m))
+    (signedLeft : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool))
+    (signedRight : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool))
+    (sideCores : Fin (K + 1) → Bool → List (Fin m × Bool))
+    (sideCoreRoots : Fin (K + 1) → Bool → FreeGroup (Fin m))
+    (cost : Fin (K + 1) → Bool → Bool → Bool → ℚ)
+    (interacts : Fin (K + 1) → Fin (K + 1) → Prop) (allowedLeft : Fin (K + 1) → Bool → Prop)
+    (allowedRight : Fin (K + 1) → Bool → Prop)
+    (minimum : Fin (K + 1) → Bool → Bool × Bool)
+    (corners : Fin (K + 1) → Bool → Finset (Fin (K + 1)))
+    (hRun : RankWinnerRunHypotheses m n 2 (K + 1) A lengths cores coreRoots words familyOcc
+      familyRoots familyLeft familyRight
+      sideOcc sideRoots signedOcc signedRoots signedLeft signedRight sideCores sideCoreRoots
+      cost interacts allowedLeft
+      allowedRight minimum corners choice)
+    (hTrue : ∃ i : Fin (K + 1), choice i.val = true) :
+    MatchedPrefixPeriodicTailChain (m := m) (n := n) (M := M) (otherFamilyOcc := otherFamilyOcc)
+      (otherFamilyRoots := otherFamilyRoots) (otherWords := otherWords) (otherSignedOcc :=
+      otherSignedOcc) (otherSignedRoots := otherSignedRoots) (otherCost := otherCost)
+      (otherInteracts := otherInteracts) (choice := choice) (triangles := triangles) K words
+      familyOcc familyRoots signedOcc signedRoots cost interacts := by
+  unfold MatchedPrefixPeriodicTailChain
+  classical
+  intro last hLast hCore hKM hEarlierFamily hTailCases otherLast hOldOriginal hNewOriginal
+    hCostBefore hRows f g tailFalse otherTailFalse hUnturnedCube hEdgesSmall hUpper
+    hFullInitial
+  have hTail : ∃ G w : List (Fin m × Bool), ∃ period : FreeGroup (Fin m), ∃ J : ℕ,
+      (signedOcc ∅ last).2.2 = G ++ w ∧
+      (∃ c : Fin m × Bool, G = List.replicate G.length c) ∧
+      period ^ n ∈ relators n 2 ∧ w <:+: (List.replicate J period.toWord).flatten := by
+    rcases hTailCases with hEmpty | ⟨hBody, hCases⟩
+    · refine ⟨[], [], signedRoots ∅ last, 0, ?_, ?_, (hRun.signed.side ∅ last).relator,
+        List.nil_infix⟩
+      · simpa only [(hOldOriginal last).1, hEmpty, List.nil_append]
+      · exact ⟨(⟨0, by omega⟩, false), by simp⟩
+    · rcases hCases with ⟨period, J, hPeriod, hTailPeriod⟩ | ⟨G, w, newTail, period, J,
+          hOldRight, hNewRight, hPeriod, hw, hNextStarts⟩
+      · refine ⟨[], (signedOcc ∅ last).2.2, period, J, by rw [List.nil_append], ?_, hPeriod, ?_⟩
+        · exact ⟨(⟨0, by omega⟩, false), by simp⟩
+        · simpa only [(hOldOriginal last).1] using hTailPeriod
+      · have hOldRightSigned : (signedOcc ∅ last).2.2 = G ++ w := by
+          simpa only [(hOldOriginal last).1] using hOldRight
+        have hNewRightSigned : (otherSignedOcc ∅ otherLast).2.2 = G ++ newTail := by
+          simpa only [(hNewOriginal otherLast).1] using hNewRight
+        refine ⟨G, w, period, J, hOldRightSigned, ?_, hPeriod, hw⟩
+        by_contra hNot
+        have hCube := rank_two_signed_complete_prefix_cubes_with_last_end
+          hRun.signed hOtherRun.signed hUpper hm hn hbound hprev
+          (le_refl (K + 1)) hKM (hFullInitial hBody) G w newTail hNot hOldRightSigned
+              hNewRightSigned
+        have hBodyCube (T : Finset (Fin (K + 1))) (i : Fin (K + 1)) :
+            (signedOcc (T.image (Fin.castLE (le_refl (K + 1)))) i).2.1 =
+                (otherSignedOcc (T.image (Fin.castLE hKM)) (Fin.castLE hKM i)).2.1 ∧
+            signedRoots (T.image (Fin.castLE (le_refl (K + 1)))) i =
+                otherSignedRoots (T.image (Fin.castLE hKM)) (Fin.castLE hKM i) := by
+          obtain ⟨Q, _hWord, _hOtherWord, _hLastEnd, hData⟩ := hCube T
+          exact (hData i).2
+        have hFalseRows (i : Fin (K + 1)) (l own : Bool) :
+            otherCost (Fin.castLE hKM i) l own false = cost i l own false := by
+          exact ((rank_neighbor_rows_eq_of_signed_prefix_cube_with_original_right_bit
+            hRun.signed hOtherRun.signed hRun.tables hOtherRun.tables
+            (le_refl (K + 1)) hKM hBodyCube i).2 own l).2
+        have hEdges := rank_interactions_eq_of_signed_prefix_cube hRun.signed hOtherRun.signed
+          rankCertificationSequence interacts otherInteracts allowedLeft allowedRight
+              otherAllowedLeft
+          otherAllowedRight hRun.policy hOtherRun.policy (le_refl (K + 1)) hKM
+          (fun T i => (hBodyCube T i).1)
+        have hClosedOld (i k : Fin (K + 1)) (_hCover : i ⋖ k)
+            (_hi : i.val < K + 1) (hk : K + 1 ≤ k.val) : ¬interacts i k := by
+          have := k.isLt
+          omega
+        have hClosedNew (i k : Fin M) (hCover : i ⋖ k)
+            (hi : i.val < K + 1) (hk : K + 1 ≤ k.val) : ¬otherInteracts i k := by
+          intro hEssential
+          have hStep := Nat.covBy_iff_add_one_eq.mp (Fin.covBy_iff.mp hCover)
+          have hiLast : i = otherLast := Fin.ext (by change i.val = K; omega)
+          subst i
+          obtain ⟨after, hAfter⟩ := hNextStarts k hCover
+          have hGap : (otherSignedOcc ∅ k).1 = (otherSignedOcc ∅ otherLast).1 ++
+              (otherSignedOcc ∅ otherLast).2.1 ++ (G ++ after) := by
+            simpa only [(hNewOriginal k).1, (hNewOriginal otherLast).1, List.append_assoc] using
+                hAfter
+          obtain ⟨letter, hConstant, _hBalanced⟩ := rank_two_essential_gap_is_balanced_constant
+            hm hn hbound hprev hOtherRun.family hOtherRun.signed hOtherRun.policy
+            otherLast k hCover.lt hEssential (G ++ after) hGap
+          apply hNot
+          refine ⟨letter, eq_replicate_of_infix_constant_run (K := (G ++ after).length) ?_⟩
+          rw [← hConstant]
+          exact List.infix_append_left
+        obtain ⟨i, hiTrue⟩ := hTrue
+        obtain ⟨Q, hOldWord, hNewWord, hLastEnd, _hData⟩ := hCube {i}
+        simp only [Finset.image_singleton, Fin.castLE_refl] at hOldWord hNewWord hLastEnd
+        have hInside : (signedOcc {i} i).1.length + (signedOcc {i} i).2.1.length < Q.length := by
+          by_cases hi : i = last
+          · simpa only [hi] using hLastEnd
+          · have hiLt : i < last := lt_of_le_of_ne (hLast i) hi
+            exact ((show IsMaximalRankOccurrence _ _ _ _ _ _ from (hRun.signed.side
+                {i} i).maximal).end_lt_of_start_lt (words {i}) _ _ _ _ _ _
+              (hRun.signed.side {i} last).maximal (hRun.signed.ordered {i} hiLt)).trans hLastEnd
+        have hBase : (familyOcc ∅ i).1 = (otherFamilyOcc ∅ (Fin.castLE hKM i)).1 ∧
+            (familyOcc ∅ i).2.1 = (otherFamilyOcc ∅ (Fin.castLE hKM i)).2.1 ∧
+            familyRoots ∅ i = otherFamilyRoots ∅ (Fin.castLE hKM i) := by
+          simpa only [(hOldOriginal i).1, (hOldOriginal i).2,
+            (hNewOriginal (Fin.castLE hKM i)).1, (hNewOriginal (Fin.castLE hKM i)).2]
+            using hFullInitial hBody i
+        have hEqual := rank_two_prefix_winner_choices_eq_of_closed_boundary
+          (hRun := hRun) (hOtherRun := hOtherRun) (hm := hm) (hn := hn) (hbound := hbound)
+          (hprev := hprev) (hKN := le_refl (K + 1)) (hKM := hKM)
+          (hRows := hRows) (hFalseRows := hFalseRows) (hEdges := hEdges) (j := i) (hBase := hBase)
+          (common := Q) (tailOld := w) (tailNew := newTail) (hOldWord := hOldWord)
+          (hNewWord := hNewWord) (hInside := hInside) (hClosedOld := hClosedOld)
+              (hClosedNew := hClosedNew)
+        have hFalse : otherChoice i.val = false := by
+          simpa only [Fin.val_castLE] using hOtherFalse (Fin.castLE hKM i)
+        rw [hiTrue, hFalse] at hEqual
+        cases hEqual
+  exact chain_of_periodic_tail
+    otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc otherFamilyRoots
+    otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots otherSignedOcc
+    otherSignedRoots otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots
+    otherCost otherInteracts otherAllowedLeft otherAllowedRight otherMinimum otherCorners
+    choice otherChoice hOtherRun hm hn hbound hprev hOtherFalse K lengths cores coreRoots words
+      familyOcc familyRoots
+    familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft signedRight
+    sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum corners hRun
+    hLast hCore hKM hEarlierFamily hCostBefore hRows tailFalse otherTailFalse hUnturnedCube
+    hEdgesSmall hTail
+
+end exists_rank_two_changed_prefix_final_chain_and_periodic_tail
+
+open exists_rank_two_changed_prefix_final_chain_and_periodic_tail
+
+include hRun hOtherRun hm hn hbound hprev hPrefix hOtherFalse hTrue in
+private theorem exists_rank_two_changed_prefix_final_chain_and_periodic_tail :
     ∃ last : Fin N, (∀ k : Fin N, k ≤ last) ∧
       ∃ G w : List (Fin m × Bool), ∃ period : FreeGroup (Fin m), ∃ J : ℕ,
         (signedOcc ∅ last).2.2 = G ++ w ∧
@@ -5270,405 +5734,19 @@ private theorem exists_rank_two_changed_prefix_final_chain_and_periodic_tail
         let q : Fin K := ⟨i.val, hiVal⟩
         have hq : q.castSucc = i := Fin.ext rfl
         simpa only [hq] using hEarlier q
-    exact periodic_tail_and_chain_of_matched_prefix K lengths cores coreRoots words familyOcc
+    exact periodic_tail_and_chain_of_matched_prefix
+      otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc otherFamilyRoots
+      otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots otherSignedOcc
+      otherSignedRoots otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots
+      otherCost otherInteracts otherAllowedLeft otherAllowedRight otherMinimum otherCorners
+      choice otherChoice hOtherRun hm hn hbound hprev hOtherFalse K lengths cores coreRoots words
+      familyOcc
       familyRoots familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft
       signedRight sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum
       corners hRun hTrue hLast hCore hKM hEarlierFamily hTailCases hOldOriginal hNewOriginal
       hCostBefore hRows tailFalse otherTailFalse hUnturnedCube hEdgesSmall hUpper hFullInitial
-where
-  chain_of_periodic_tail
-      (K : ℕ) (lengths : Fin (K + 1) → ℕ) (cores : Fin (K + 1) → List (Fin m × Bool))
-      (coreRoots : Fin (K + 1) → FreeGroup (Fin m))
-      (words : Finset (Fin (K + 1)) → FreeGroup (Fin m))
-      (familyOcc : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool) × List (Fin m ×
-        Bool) × List (Fin m × Bool))
-      (familyRoots : Finset (Fin (K + 1)) → Fin (K + 1) → FreeGroup (Fin m))
-      (familyLeft : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool))
-      (familyRight : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool))
-      (sideOcc : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool) × List (Fin m × Bool)
-        × List (Fin m × Bool))
-      (sideRoots : Finset (Fin (K + 1)) → Fin (K + 1) → FreeGroup (Fin m))
-      (signedOcc : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool) × List (Fin m ×
-        Bool) × List (Fin m × Bool))
-      (signedRoots : Finset (Fin (K + 1)) → Fin (K + 1) → FreeGroup (Fin m))
-      (signedLeft : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool))
-      (signedRight : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool))
-      (sideCores : Fin (K + 1) → Bool → List (Fin m × Bool))
-      (sideCoreRoots : Fin (K + 1) → Bool → FreeGroup (Fin m))
-      (cost : Fin (K + 1) → Bool → Bool → Bool → ℚ)
-      (interacts : Fin (K + 1) → Fin (K + 1) → Prop) (allowedLeft : Fin (K + 1) → Bool → Prop)
-      (allowedRight : Fin (K + 1) → Bool → Prop)
-      (minimum : Fin (K + 1) → Bool → Bool × Bool)
-      (corners : Fin (K + 1) → Bool → Finset (Fin (K + 1)))
-      (hRun : RankWinnerRunHypotheses m n 2 (K + 1) A lengths cores coreRoots words familyOcc
-        familyRoots familyLeft familyRight
-        sideOcc sideRoots signedOcc signedRoots signedLeft signedRight sideCores sideCoreRoots
-        cost interacts allowedLeft
-        allowedRight minimum corners choice) :
-      let last : Fin (K + 1) := Fin.last K
-      ∀ (_ : ∀ (i : Fin (K + 1)), i ≤ last),
-      ∀ (_ : ∀ k ≤ 1, RankCoreHypotheses m n k triangles),
-      ∀ (hKM : K + 1 ≤ M),
-      ∀ (_ : ∀ (q : Fin K),
-        (otherFamilyOcc ∅ (Fin.castLE hKM q.castSucc)).1 = (familyOcc ∅ q.castSucc).1 ∧
-          (otherFamilyOcc ∅ (Fin.castLE hKM q.castSucc)).2.1 = (familyOcc ∅ q.castSucc).2.1 ∧
-            otherFamilyRoots ∅ (Fin.castLE hKM q.castSucc) = familyRoots ∅ q.castSucc),
-      ∀ (_ : ∀ (q : Fin K) (l own right : Bool),
-        otherCost (Fin.castLE hKM q.castSucc) l own right = cost (Fin.castLE (le_refl (K + 1))
-        q.castSucc) l own right),
-      ∀ (_ : ∀ (i : Fin (K + 1)), (↑i : ℕ) + 1 < K + 1 → ∀ (l own q : Bool), otherCost
-        (Fin.castLE hKM i) l own q = cost i l own q),
-      let f : Fin K → Fin (K + 1) := fun q => q.castSucc
-      let g : Fin K → Fin M := fun q => Fin.castLE hKM q.castSucc
-      ∀ (tailFalse : List (Fin m × Bool)),
-      ∀ (otherTailFalse : List (Fin m × Bool)),
-      ∀ (_ : ∀ (T : Finset (Fin K)),
-        ∃ Q,
-          (words (Finset.image f T)).toWord = Q ++ (List.replicate 15 (signedRoots ∅
-        last).toWord).flatten ++ tailFalse ∧
-            (otherWords (Finset.image g T)).toWord =
-                Q ++ (List.replicate 15 (signedRoots ∅ last).toWord).flatten ++ otherTailFalse ∧
-              (∀ (k : Fin K),
-                  (signedOcc (Finset.image f T) (f k)).1.length + (signedOcc (Finset.image f T)
-        (f k)).2.1.length <
-                    (Q ++ (List.replicate 15 (signedRoots ∅ last).toWord).flatten).length) ∧
-                ∀ (k : Fin K),
-                  (signedOcc (Finset.image f T) (f k)).1 = (otherSignedOcc (Finset.image g T) (g
-        k)).1 ∧
-                    (signedOcc (Finset.image f T) (f k)).2.1 = (otherSignedOcc (Finset.image g
-        T) (g k)).2.1 ∧
-                      signedRoots (Finset.image f T) (f k) = otherSignedRoots (Finset.image g T)
-        (g k)),
-      ∀ (_ : ∀ (i j : Fin K),
-        interacts (Fin.castLE (Nat.le_succ K) i) (Fin.castLE (Nat.le_succ K) j) ↔
-          otherInteracts (Fin.castLE (LE.le.trans (Nat.le_succ K) hKM) i) (Fin.castLE
-        (LE.le.trans (Nat.le_succ K) hKM) j)),
-      ∀ (_ : ∃ G w period J,
-        (signedOcc ∅ last).2.2 = G ++ w ∧
-          (∃ c, G = List.replicate G.length c) ∧ period ^ n ∈ relators n 2 ∧ w <:+:
-        (List.replicate J period.toWord).flatten),
-      ∃ last : Fin (K + 1), (∀ k : Fin (K + 1), k ≤ last) ∧
-        ∃ G w : List (Fin m × Bool), ∃ period : FreeGroup (Fin m), ∃ J : ℕ,
-          (signedOcc ∅ last).2.2 = G ++ w ∧
-          (∃ c : Fin m × Bool, G = List.replicate G.length c) ∧
-          period ^ n ∈ relators n 2 ∧ w <:+: (List.replicate J period.toWord).flatten ∧
-          ∀ i : Fin (K + 1), choice i.val = true →
-            (∀ j k : Fin (K + 1), j ⋖ k → i ≤ j → k ≤ last → interacts j k) ∧
-            ∀ k : Fin (K + 1), i < k → k < last → ∀ T : Finset (Fin (K + 1)),
-              78 * (signedRoots T k).toWord.length ≤ (signedOcc T k).2.1.length := by
-    classical
-    intro last hLast hCore hKM hEarlierFamily hCostBefore hRows f g tailFalse otherTailFalse
-      hUnturnedCube hEdgesSmall hTail
-    obtain ⟨G, w, period, J, hRight, hConstant, hPeriod, hw⟩ := hTail
-    refine ⟨last, hLast, G, w, period, J, hRight, hConstant, hPeriod, hw, ?_⟩
-    intro i hiTrue
-    by_cases hiLast : i = last
-    · subst i
-      constructor
-      · intro j k hCover hij hkl
-        exact False.elim ((not_lt_of_ge (hkl.trans hij)) hCover.lt)
-      · intro k hik hki T
-        exact False.elim (lt_asymm hik hki)
-    · have hiVal : i.val < K := by
-        by_contra hNot
-        exact hiLast (Fin.ext (by change i.val = K; have := i.isLt; omega))
-      let q : Fin K := ⟨i.val, hiVal⟩
-      have hqCast : q.castSucc = i := Fin.ext rfl
-      have hLeft (bit : Bool) : allowedLeft i bit ↔ otherAllowedLeft (Fin.castLE hKM i) bit := by
-        constructor
-        · exact rank_left_allowed_of_matching_complete_prefix_at_any_label
-            hOtherRun.signed hRun.tables hOtherRun.tables hm hn hbound (by omega) hCore
-            hOtherRun.family rankCertificationSequence interacts otherInteracts allowedLeft
-                allowedRight
-            otherAllowedLeft otherAllowedRight hRun.policy hOtherRun.policy
-            (Nat.le_succ K) ((Nat.le_succ K).trans hKM)
-            (fun k _ l own right => hCostBefore k l own right) hEdgesSmall q bit
-        · exact rank_left_allowed_of_matching_complete_prefix_at_any_label
-            hRun.signed hOtherRun.tables hRun.tables hm hn hbound (by omega) hCore
-            hRun.family rankCertificationSequence otherInteracts interacts otherAllowedLeft
-                otherAllowedRight
-            allowedLeft allowedRight hOtherRun.policy hRun.policy
-            ((Nat.le_succ K).trans hKM) (Nat.le_succ K)
-            (fun k _ l own right => (hCostBefore k l own right).symm)
-            (fun j k => (hEdgesSmall j k).symm) q bit
-      have hBase : (familyOcc ∅ i).1 = (otherFamilyOcc ∅ (Fin.castLE hKM i)).1 ∧
-          (familyOcc ∅ i).2.1 = (otherFamilyOcc ∅ (Fin.castLE hKM i)).2.1 ∧
-          familyRoots ∅ i = otherFamilyRoots ∅ (Fin.castLE hKM i) := by
-        simpa only [hqCast] using
-          And.intro (hEarlierFamily q).1.symm
-            (And.intro (hEarlierFamily q).2.1.symm (hEarlierFamily q).2.2.symm)
-      obtain ⟨Q, hOldWord, hNewWord, hEnds, _hData⟩ := hUnturnedCube {q}
-      simp only [Finset.image_singleton, f, g, hqCast] at hOldWord hNewWord hEnds
-      have hInside := hEnds q
-      simp only [hqCast] at hInside
-      have hDistinct : choice i.val ≠ otherChoice i.val := by
-        have hFalse : otherChoice i.val = false := by
-          simpa only [Fin.val_castLE] using hOtherFalse (Fin.castLE hKM i)
-        rw [hiTrue, hFalse]
-        intro h
-        cases h
-      have hEscape := exists_rank_two_essential_scan_escape_of_distinct_prefix_winner_values
-        (hRun := hRun) (hOtherRun := hOtherRun) (hm := hm) (hn := hn) (hbound := hbound)
-        (hprev := hprev) (hKN := le_refl (K + 1)) (hKM := hKM) (hRows := hRows)
-        (j := i) (hNext := by omega) (hLeft := hLeft)
-        (hBase := hBase) (common := Q ++ (List.replicate 15 (signedRoots ∅ last).toWord).flatten)
-        (tailOld := tailFalse) (tailNew := otherTailFalse)
-        (hOldWord := by simpa only [Fin.castLE_refl, List.append_assoc] using hOldWord)
-        (hNewWord := by simpa only [List.append_assoc] using hNewWord)
-        (hInside := hInside) (hDistinct := hDistinct)
-      rcases hEscape with
-          ⟨own, ha, t, gScan, scanMask, scanW, hScan, hEssential, _hLow, hRange, _hOtherFirst,
-              hLarge⟩ |
-          ⟨own, ha, t, gScan, scanMask, scanW, hScan, _hEssential, _hLow, hRange, hFirst, _hLarge⟩
-      · have hEnd : i.val + t = K := by have := hScan.end_bound; omega
-        constructor
-        · intro j k hCover hij _hkl
-          exact hEssential j k hCover hij (by have := k.isLt; omega)
-        · intro k hik hkl T
-          let u := k.val - i.val
-          have hu : 1 ≤ u := by dsimp only [u]; change i.val < k.val at hik; omega
-          have hut : u < t := by
-            dsimp only [u]
-            change k.val < K at hkl
-            change i.val < k.val at hik
-            omega
-          have hIndex : (⟨i.val + u, by have := hScan.end_bound; omega⟩ : Fin (K + 1)) = k :=
-            Fin.ext (by dsimp only [u]; change i.val < k.val at hik; omega)
-          simpa only [hIndex] using hLarge u hu hut T
-      · have hIrrelevant (j k : Fin (K + 1)) (hCover : j ⋖ k) (hNot : ¬interacts j k)
-            (l own right : Bool) : cost j l own right = cost j l own false := by
-          apply (rank_winner_certified_irrelevant_rows hRun.signed hRun.tables hRun.policy).2 j
-          intro next hNext
-          have hEq : next = k := hNext.unique_right hCover
-          simpa only [hEq] using hNot
-        have hChain := rank_prefix_essential_edges_of_actual_ambient_scan
-          (hOtherTables := hOtherRun.tables) (cost := cost) (hNM := hKM) (anchor := i)
-          (hScan := hScan) (hRange := hRange) (hRows := fun k hk l own right => (hRows k hk l own
-              right).symm)
-          (interacts := interacts) (hIrrelevant := hIrrelevant) (hFirst := hFirst)
-        refine ⟨fun j k hCover hij _hkl => hChain j k hCover hij, ?_⟩
-        intro k hik hkl T
-        obtain ⟨l, right, hRow⟩ := hRun.tables.exists_row_at_corner T k
-        have hnQ : (491 : ℚ) ≤ n := Nat.cast_le.mpr hbound
-        have hHigh := rank_prefix_rows_ge_seventyeight_of_actual_ambient_scan
-          (hOtherTables := hOtherRun.tables) (cost := cost) (hNM := hKM) (anchor := i)
-          (hScan := hScan) (hRange := hRange) (hRows := fun k hk l own right => (hRows k hk l own
-              right).symm)
-          (hLow := fun u _ _ => (rank_certification_marginal_threshold_band
-            hbound (rankCertificationSequence u)).1)
-          (hHigh := fun u _ _ => (rank_certification_marginal_threshold_band
-            hbound (rankCertificationSequence u)).2)
-          k hik (by change k.val < K at hkl; omega) l (if k ∈ T then true else false) right
-        rw [← hRow] at hHigh
-        have hProduct := (le_div_iff₀ (Nat.cast_pos.mpr (hRun.tables.period_pos k) :
-          (0 : ℚ) < lengths k)).mp hHigh
-        have hNatural : 78 * lengths k ≤ (signedOcc T k).2.1.length := by exact_mod_cast hProduct
-        simpa only [(hRun.signed.side T k).period_length] using hNatural
-  periodic_tail_and_chain_of_matched_prefix
-      (K : ℕ) (lengths : Fin (K + 1) → ℕ) (cores : Fin (K + 1) → List (Fin m × Bool))
-      (coreRoots : Fin (K + 1) → FreeGroup (Fin m))
-      (words : Finset (Fin (K + 1)) → FreeGroup (Fin m))
-      (familyOcc : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool) × List (Fin m ×
-        Bool) × List (Fin m × Bool))
-      (familyRoots : Finset (Fin (K + 1)) → Fin (K + 1) → FreeGroup (Fin m))
-      (familyLeft : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool))
-      (familyRight : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool))
-      (sideOcc : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool) × List (Fin m × Bool)
-        × List (Fin m × Bool))
-      (sideRoots : Finset (Fin (K + 1)) → Fin (K + 1) → FreeGroup (Fin m))
-      (signedOcc : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool) × List (Fin m ×
-        Bool) × List (Fin m × Bool))
-      (signedRoots : Finset (Fin (K + 1)) → Fin (K + 1) → FreeGroup (Fin m))
-      (signedLeft : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool))
-      (signedRight : Finset (Fin (K + 1)) → Fin (K + 1) → List (Fin m × Bool))
-      (sideCores : Fin (K + 1) → Bool → List (Fin m × Bool))
-      (sideCoreRoots : Fin (K + 1) → Bool → FreeGroup (Fin m))
-      (cost : Fin (K + 1) → Bool → Bool → Bool → ℚ)
-      (interacts : Fin (K + 1) → Fin (K + 1) → Prop) (allowedLeft : Fin (K + 1) → Bool → Prop)
-      (allowedRight : Fin (K + 1) → Bool → Prop)
-      (minimum : Fin (K + 1) → Bool → Bool × Bool)
-      (corners : Fin (K + 1) → Bool → Finset (Fin (K + 1)))
-      (hRun : RankWinnerRunHypotheses m n 2 (K + 1) A lengths cores coreRoots words familyOcc
-        familyRoots familyLeft familyRight
-        sideOcc sideRoots signedOcc signedRoots signedLeft signedRight sideCores sideCoreRoots
-        cost interacts allowedLeft
-        allowedRight minimum corners choice)
-      (hTrue : ∃ i : Fin (K + 1), choice i.val = true) :
-      let last : Fin (K + 1) := Fin.last K
-      ∀ (_ : ∀ (i : Fin (K + 1)), i ≤ last),
-      ∀ (_ : ∀ k ≤ 1, RankCoreHypotheses m n k triangles),
-      ∀ (hKM : K + 1 ≤ M),
-      ∀ (_ : ∀ (q : Fin K),
-        (otherFamilyOcc ∅ (Fin.castLE hKM q.castSucc)).1 = (familyOcc ∅ q.castSucc).1 ∧
-          (otherFamilyOcc ∅ (Fin.castLE hKM q.castSucc)).2.1 = (familyOcc ∅ q.castSucc).2.1 ∧
-            otherFamilyRoots ∅ (Fin.castLE hKM q.castSucc) = familyRoots ∅ q.castSucc),
-      ∀ (_ : (familyOcc ∅ (Fin.last K)).2.2 = [] ∨
-        (otherFamilyOcc ∅ (Fin.castLE hKM (Fin.last K))).2.1 = (familyOcc ∅ (Fin.last K)).2.1 ∧
-          ((∃ c J, c ^ n ∈ relators n 2 ∧ (familyOcc ∅ (Fin.last K)).2.2 <:+: (List.replicate J
-        c.toWord).flatten) ∨
-            ∃ G w newTail c J,
-              (familyOcc ∅ (Fin.last K)).2.2 = G ++ w ∧
-                (otherFamilyOcc ∅ (Fin.castLE hKM (Fin.last K))).2.2 = G ++ newTail ∧
-                  c ^ n ∈ relators n 2 ∧
-                    w <:+: (List.replicate J c.toWord).flatten ∧
-                      ∀ (next : Fin M),
-                        Fin.castLE hKM (Fin.last K) ⋖ next →
-                          ∃ after,
-                            (otherFamilyOcc ∅ next).1 =
-                              (otherFamilyOcc ∅ (Fin.castLE hKM (Fin.last K))).1 ++
-                                    (otherFamilyOcc ∅ (Fin.castLE hKM (Fin.last K))).2.1 ++
-                                  G ++
-                                after)),
-      let otherLast : Fin M := Fin.castLE hKM last
-      ∀ (_ : ∀ (i : Fin (K + 1)), signedOcc ∅ i = familyOcc ∅ i ∧ signedRoots ∅ i = familyRoots
-        ∅ i),
-      ∀ (_ : ∀ (i : Fin M), otherSignedOcc ∅ i = otherFamilyOcc ∅ i ∧ otherSignedRoots ∅ i =
-        otherFamilyRoots ∅ i),
-      ∀ (_ : ∀ (q : Fin K) (l own right : Bool),
-        otherCost (Fin.castLE hKM q.castSucc) l own right = cost (Fin.castLE (le_refl (K + 1))
-        q.castSucc) l own right),
-      ∀ (_ : ∀ (i : Fin (K + 1)), (↑i : ℕ) + 1 < K + 1 → ∀ (l own q : Bool), otherCost
-        (Fin.castLE hKM i) l own q = cost i l own q),
-      let f : Fin K → Fin (K + 1) := fun q => q.castSucc
-      let g : Fin K → Fin M := fun q => Fin.castLE hKM q.castSucc
-      ∀ (tailFalse : List (Fin m × Bool)),
-      ∀ (otherTailFalse : List (Fin m × Bool)),
-      ∀ (_ : ∀ (T : Finset (Fin K)),
-        ∃ Q,
-          (words (Finset.image f T)).toWord = Q ++ (List.replicate 15 (signedRoots ∅
-        last).toWord).flatten ++ tailFalse ∧
-            (otherWords (Finset.image g T)).toWord =
-                Q ++ (List.replicate 15 (signedRoots ∅ last).toWord).flatten ++ otherTailFalse ∧
-              (∀ (k : Fin K),
-                  (signedOcc (Finset.image f T) (f k)).1.length + (signedOcc (Finset.image f T)
-        (f k)).2.1.length <
-                    (Q ++ (List.replicate 15 (signedRoots ∅ last).toWord).flatten).length) ∧
-                ∀ (k : Fin K),
-                  (signedOcc (Finset.image f T) (f k)).1 = (otherSignedOcc (Finset.image g T) (g
-        k)).1 ∧
-                    (signedOcc (Finset.image f T) (f k)).2.1 = (otherSignedOcc (Finset.image g
-        T) (g k)).2.1 ∧
-                      signedRoots (Finset.image f T) (f k) = otherSignedRoots (Finset.image g T)
-        (g k)),
-      ∀ (_ : ∀ (i j : Fin K),
-        interacts (Fin.castLE (Nat.le_succ K) i) (Fin.castLE (Nat.le_succ K) j) ↔
-          otherInteracts (Fin.castLE (LE.le.trans (Nat.le_succ K) hKM) i) (Fin.castLE
-        (LE.le.trans (Nat.le_succ K) hKM) j)),
-      ∀ (_ : ∀ (T : Finset (Fin (K + 1))), ∀ i ∉ T, (familyOcc T i).2.1.length ≤ (n - 46) *
-        (familyRoots T i).toWord.length),
-      ∀ (_ : (otherFamilyOcc ∅ otherLast).2.1 = (familyOcc ∅ last).2.1 →
-        ∀ (i : Fin (K + 1)),
-          (signedOcc ∅ i).1 = (otherSignedOcc ∅ (Fin.castLE hKM i)).1 ∧
-            (signedOcc ∅ i).2.1 = (otherSignedOcc ∅ (Fin.castLE hKM i)).2.1 ∧
-              signedRoots ∅ i = otherSignedRoots ∅ (Fin.castLE hKM i)),
-      ∃ last : Fin (K + 1), (∀ k : Fin (K + 1), k ≤ last) ∧
-        ∃ G w : List (Fin m × Bool), ∃ period : FreeGroup (Fin m), ∃ J : ℕ,
-          (signedOcc ∅ last).2.2 = G ++ w ∧
-          (∃ c : Fin m × Bool, G = List.replicate G.length c) ∧
-          period ^ n ∈ relators n 2 ∧ w <:+: (List.replicate J period.toWord).flatten ∧
-          ∀ i : Fin (K + 1), choice i.val = true →
-            (∀ j k : Fin (K + 1), j ⋖ k → i ≤ j → k ≤ last → interacts j k) ∧
-            ∀ k : Fin (K + 1), i < k → k < last → ∀ T : Finset (Fin (K + 1)),
-              78 * (signedRoots T k).toWord.length ≤ (signedOcc T k).2.1.length := by
-    classical
-    intro last hLast hCore hKM hEarlierFamily hTailCases otherLast hOldOriginal hNewOriginal
-      hCostBefore hRows f g tailFalse otherTailFalse hUnturnedCube hEdgesSmall hUpper
-      hFullInitial
-    have hTail : ∃ G w : List (Fin m × Bool), ∃ period : FreeGroup (Fin m), ∃ J : ℕ,
-        (signedOcc ∅ last).2.2 = G ++ w ∧
-        (∃ c : Fin m × Bool, G = List.replicate G.length c) ∧
-        period ^ n ∈ relators n 2 ∧ w <:+: (List.replicate J period.toWord).flatten := by
-      rcases hTailCases with hEmpty | ⟨hBody, hCases⟩
-      · refine ⟨[], [], signedRoots ∅ last, 0, ?_, ?_, (hRun.signed.side ∅ last).relator,
-          List.nil_infix⟩
-        · simpa only [(hOldOriginal last).1, hEmpty, List.nil_append]
-        · exact ⟨(⟨0, by omega⟩, false), by simp⟩
-      · rcases hCases with ⟨period, J, hPeriod, hTailPeriod⟩ | ⟨G, w, newTail, period, J,
-            hOldRight, hNewRight, hPeriod, hw, hNextStarts⟩
-        · refine ⟨[], (signedOcc ∅ last).2.2, period, J, by rw [List.nil_append], ?_, hPeriod, ?_⟩
-          · exact ⟨(⟨0, by omega⟩, false), by simp⟩
-          · simpa only [(hOldOriginal last).1] using hTailPeriod
-        · have hOldRightSigned : (signedOcc ∅ last).2.2 = G ++ w := by
-            simpa only [(hOldOriginal last).1] using hOldRight
-          have hNewRightSigned : (otherSignedOcc ∅ otherLast).2.2 = G ++ newTail := by
-            simpa only [(hNewOriginal otherLast).1] using hNewRight
-          refine ⟨G, w, period, J, hOldRightSigned, ?_, hPeriod, hw⟩
-          by_contra hNot
-          have hCube := rank_two_signed_complete_prefix_cubes_with_last_end
-            hRun.signed hOtherRun.signed hUpper hm hn hbound hprev
-            (le_refl (K + 1)) hKM (hFullInitial hBody) G w newTail hNot hOldRightSigned
-                hNewRightSigned
-          have hBodyCube (T : Finset (Fin (K + 1))) (i : Fin (K + 1)) :
-              (signedOcc (T.image (Fin.castLE (le_refl (K + 1)))) i).2.1 =
-                  (otherSignedOcc (T.image (Fin.castLE hKM)) (Fin.castLE hKM i)).2.1 ∧
-              signedRoots (T.image (Fin.castLE (le_refl (K + 1)))) i =
-                  otherSignedRoots (T.image (Fin.castLE hKM)) (Fin.castLE hKM i) := by
-            obtain ⟨Q, _hWord, _hOtherWord, _hLastEnd, hData⟩ := hCube T
-            exact (hData i).2
-          have hFalseRows (i : Fin (K + 1)) (l own : Bool) :
-              otherCost (Fin.castLE hKM i) l own false = cost i l own false := by
-            exact ((rank_neighbor_rows_eq_of_signed_prefix_cube_with_original_right_bit
-              hRun.signed hOtherRun.signed hRun.tables hOtherRun.tables
-              (le_refl (K + 1)) hKM hBodyCube i).2 own l).2
-          have hEdges := rank_interactions_eq_of_signed_prefix_cube hRun.signed hOtherRun.signed
-            rankCertificationSequence interacts otherInteracts allowedLeft allowedRight
-                otherAllowedLeft
-            otherAllowedRight hRun.policy hOtherRun.policy (le_refl (K + 1)) hKM
-            (fun T i => (hBodyCube T i).1)
-          have hClosedOld (i k : Fin (K + 1)) (_hCover : i ⋖ k)
-              (_hi : i.val < K + 1) (hk : K + 1 ≤ k.val) : ¬interacts i k := by
-            have := k.isLt
-            omega
-          have hClosedNew (i k : Fin M) (hCover : i ⋖ k)
-              (hi : i.val < K + 1) (hk : K + 1 ≤ k.val) : ¬otherInteracts i k := by
-            intro hEssential
-            have hStep := Nat.covBy_iff_add_one_eq.mp (Fin.covBy_iff.mp hCover)
-            have hiLast : i = otherLast := Fin.ext (by change i.val = K; omega)
-            subst i
-            obtain ⟨after, hAfter⟩ := hNextStarts k hCover
-            have hGap : (otherSignedOcc ∅ k).1 = (otherSignedOcc ∅ otherLast).1 ++
-                (otherSignedOcc ∅ otherLast).2.1 ++ (G ++ after) := by
-              simpa only [(hNewOriginal k).1, (hNewOriginal otherLast).1, List.append_assoc] using
-                  hAfter
-            obtain ⟨letter, hConstant, _hBalanced⟩ := rank_two_essential_gap_is_balanced_constant
-              hm hn hbound hprev hOtherRun.family hOtherRun.signed hOtherRun.policy
-              otherLast k hCover.lt hEssential (G ++ after) hGap
-            apply hNot
-            refine ⟨letter, eq_replicate_of_infix_constant_run (K := (G ++ after).length) ?_⟩
-            rw [← hConstant]
-            exact List.infix_append_left
-          obtain ⟨i, hiTrue⟩ := hTrue
-          obtain ⟨Q, hOldWord, hNewWord, hLastEnd, _hData⟩ := hCube {i}
-          simp only [Finset.image_singleton, Fin.castLE_refl] at hOldWord hNewWord hLastEnd
-          have hInside : (signedOcc {i} i).1.length + (signedOcc {i} i).2.1.length < Q.length := by
-            by_cases hi : i = last
-            · simpa only [hi] using hLastEnd
-            · have hiLt : i < last := lt_of_le_of_ne (hLast i) hi
-              exact ((show IsMaximalRankOccurrence _ _ _ _ _ _ from (hRun.signed.side
-                  {i} i).maximal).end_lt_of_start_lt (words {i}) _ _ _ _ _ _
-                (hRun.signed.side {i} last).maximal (hRun.signed.ordered {i} hiLt)).trans hLastEnd
-          have hBase : (familyOcc ∅ i).1 = (otherFamilyOcc ∅ (Fin.castLE hKM i)).1 ∧
-              (familyOcc ∅ i).2.1 = (otherFamilyOcc ∅ (Fin.castLE hKM i)).2.1 ∧
-              familyRoots ∅ i = otherFamilyRoots ∅ (Fin.castLE hKM i) := by
-            simpa only [(hOldOriginal i).1, (hOldOriginal i).2,
-              (hNewOriginal (Fin.castLE hKM i)).1, (hNewOriginal (Fin.castLE hKM i)).2]
-              using hFullInitial hBody i
-          have hEqual := rank_two_prefix_winner_choices_eq_of_closed_boundary
-            (hRun := hRun) (hOtherRun := hOtherRun) (hm := hm) (hn := hn) (hbound := hbound)
-            (hprev := hprev) (hKN := le_refl (K + 1)) (hKM := hKM)
-            (hRows := hRows) (hFalseRows := hFalseRows) (hEdges := hEdges) (j := i) (hBase := hBase)
-            (common := Q) (tailOld := w) (tailNew := newTail) (hOldWord := hOldWord)
-            (hNewWord := hNewWord) (hInside := hInside) (hClosedOld := hClosedOld)
-                (hClosedNew := hClosedNew)
-          have hFalse : otherChoice i.val = false := by
-            simpa only [Fin.val_castLE] using hOtherFalse (Fin.castLE hKM i)
-          rw [hiTrue, hFalse] at hEqual
-          cases hEqual
-    exact chain_of_periodic_tail K lengths cores coreRoots words familyOcc familyRoots
-      familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft signedRight
-      sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum corners hRun
-      hLast hCore hKM hEarlierFamily hCostBefore hRows tailFalse otherTailFalse hUnturnedCube
-      hEdgesSmall hTail
+
+end
 variable {lengths cores coreRoots words familyOcc familyRoots familyLeft familyRight
   sideOcc sideRoots signedOcc signedRoots signedLeft signedRight sideCores sideCoreRoots
   cost interacts allowedLeft allowedRight minimum corners otherLengths otherCores otherCoreRoots

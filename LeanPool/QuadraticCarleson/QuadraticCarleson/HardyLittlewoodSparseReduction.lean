@@ -250,8 +250,8 @@ theorem sparseForm_one_le (f : ℝ → ℂ) (g : L0Infinity) (S : Set RealInterv
   apply tsum_le_tsum
   intro I
   apply ENNReal.ofReal_le_ofReal
-  exact mul_le_mul_of_nonneg_left (localAverage_one_le g I.1 hp)
-    (mul_nonneg I.1.length_pos.le (localAverage_nonneg 1 f I.1))
+  exact mul_le_mul_of_nonneg_left (localAverage_one_le g I.val hp)
+    (mul_nonneg I.val.length_pos.le (localAverage_nonneg 1 f I.val))
 
 /-- Exponent transfer costs no constant. -/
 theorem hasSparseOnePBound_of_one {C p : ℝ} {T : TestOperator}
@@ -265,9 +265,9 @@ theorem isSparse_empty : IsSparse (1 / 4) (∅ : Set RealInterval) := by
   · simp only [MeasurableSet.empty, implies_true]
   · simp only [empty_subset, implies_true]
   · intro I
-    exact I.2.elim
+    exact I.property.elim
   · intro I
-    exact I.2.elim
+    exact I.property.elim
 
 /-- A finite laminar stopping theorem transfers to the full centered
 operator. Three grids cost `3`, the radius enclosure costs `8`, and

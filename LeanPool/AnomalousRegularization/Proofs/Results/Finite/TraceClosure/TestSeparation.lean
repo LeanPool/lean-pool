@@ -199,7 +199,7 @@ theorem ae_eq_zero_of_smooth_periodic_tests {g : Vec 2 → ℝ}
     apply UnitAddTorus.mFourierBasis.repr.injective
     ext k
     have hur := (memLp_frozenCellTransfer hg).coeFn_toLp
-    simp only [UnitAddTorus.mFourierBasis_repr, map_zero, lp.coeFn_zero, Pi.zero_apply]
+    simp only [UnitAddTorus.mFourierBasis_repr, map_zero, FunLike.coe_zero, Pi.zero_apply]
     have : UnitAddTorus.mFourierCoeff u k =
         ∫ x in unitCell 2, torusCharacter k x * (g x : ℂ) := by
       rw [← integral_periodicToTorus_eq_unitCell

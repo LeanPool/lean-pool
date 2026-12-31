@@ -76,7 +76,7 @@ private theorem extremePoints_subset_of_le {R F : Face X} (h : R ≤ F) :
 private theorem four_le_ncard_extremePoints (hX : PolytopeSet X) (h5 : finrank ℝ E = 5)
     {R : Face X} (hR : R.rank + 1 = finrank ℝ E) : 4 ≤ (extremePoints ℝ (R : Set E)).ncard := by
   have hne : (R : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     omega
   have hdim := Face.rank_eq_finrank_vectorSpan_add_one R hne
   have hlow : finrank ℝ (vectorSpan ℝ (R : Set E)) + 1 ≤ (extremePoints ℝ (R : Set E)).ncard :=
@@ -186,7 +186,7 @@ theorem CentralAt.ne_neg_of_isEdge_polar {ψ ψ' : Module.Dual ℝ E} (hψ : IsE
   have h := ncard_add_ncard_le_add_ncard_inter (extremePoints_face_finite hX F) hsub hsub'
   obtain ⟨y, hyR, hyR'⟩ :
       (extremePoints ℝ (R : Set E) ∩ extremePoints ℝ (R' : Set E)).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro he
     rw [he, ncard_empty] at h
     omega

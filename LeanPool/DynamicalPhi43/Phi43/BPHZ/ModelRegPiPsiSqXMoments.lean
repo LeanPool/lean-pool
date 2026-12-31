@@ -46,7 +46,7 @@ open RegularityStructures RegularityStructures.Phi43
 /-- **`q`-th moment of the regularised `Ψ² Xᵢ`-coordinate of the random models.**  Uniform in
 `ε ∈ (0, 1]`, `t ∈ (0, 1]`, the base point `x`, the noise and the models. -/
 theorem regPi_psiSqX_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκbar : κbar ≤ κ.1) {q : ℕ} (hq : 1 ≤ q)
+    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκbar : κbar ≤ κ.val) {q : ℕ} (hq : 1 ≤ q)
     (i : Fin 3) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
@@ -82,13 +82,13 @@ theorem regPi_psiSqX_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → �
   have h : parabolicSemigroup.order = 4 := rfl
   rw [h, phi43RegularityStructure_deg]
   simp only [homogeneity]
-  have := κ.2.1
+  have := κ.property.1
   linarith
 
 /-- **Difference of the `q`-th moments of the regularised `Ψ² Xᵢ`-coordinate of two models.** -/
 theorem regPi_psiSqX_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}
     (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') (κ : Kappa) {κbar θ : ℝ} (hκbar : 0 ≤ κbar)
-    (hθ : 0 < θ) (hκθ : κbar + θ ≤ κ.1) {q : ℕ} (hq : 1 ≤ q) (i : Fin 3) :
+    (hθ : 0 < θ) (hκθ : κbar + θ ≤ κ.val) {q : ℕ} (hq : 1 ≤ q) (i : Fin 3) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ}
       (Z Z' : Ω → Model (phi43RegularityStructure κ) parabolicSemigroup),
@@ -106,8 +106,8 @@ theorem regPi_psiSqX_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 
           ENNReal.ofReal (C * (max ε ε') ^ θ *
             t ^ (((phi43RegularityStructure κ).deg (Symbol.psiSqX i) + κbar) /
               parabolicSemigroup.order)) ^ q := by
-  have hκ1 : κ.1 < 1 / 16 := κ.2.2
-  have hκ0 : 0 < κ.1 := κ.2.1
+  have hκ1 : κ.val < 1 / 16 := κ.property.2
+  have hκ0 : 0 < κ.val := κ.property.1
   obtain ⟨C₀, hC₀, h2⟩ := hairerPsiWickSquare_sub_semigroupPeriodisedX_second_moment_le.{u} N hρ hρ'
     hθ (by linarith) i
   obtain ⟨A, hA, hAm⟩ := hairerPsiWickSquare_sub_semigroupPeriodisedX_integrable_pow_le.{u} q hq

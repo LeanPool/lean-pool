@@ -141,8 +141,8 @@ def pullbackFamily (a : ℝ) (ha : 0 < a) (S : Set RealInterval) : Set RealInter
 def pullbackIndexEquiv (a : ℝ) (ha : 0 < a) (S : Set RealInterval) :
     {I : RealInterval // I ∈ pullbackFamily a ha S} ≃
       {I : RealInterval // I ∈ S} where
-  toFun I := ⟨I.1.dilate a ha, I.2⟩
-  invFun I := ⟨I.1.dilate a⁻¹ (inv_pos.mpr ha), by simp [pullbackFamily, I.2]⟩
+  toFun I := ⟨I.val.dilate a ha, I.property⟩
+  invFun I := ⟨I.val.dilate a⁻¹ (inv_pos.mpr ha), by simp [pullbackFamily, I.property]⟩
   left_inv I := by ext; simp
   right_inv I := by ext; simp
 
@@ -160,7 +160,7 @@ theorem isSparse_pullbackFamily (a : ℝ) (ha : 0 < a)
     exact (hEm (e I)).preimage (measurable_const.mul measurable_id)
   · intro I
     have hh := preimage_mono (f := fun x : ℝ ↦ a * x) (hEs (e I))
-    change F I ⊆ (fun x : ℝ ↦ a * x) ⁻¹' (I.1.dilate a ha).carrier at hh
+    change F I ⊆ (fun x : ℝ ↦ a * x) ⁻¹' (I.val.dilate a ha).carrier at hh
     simpa only [RealInterval.preimage_mul_dilate_carrier] using hh
   · intro I J hIJ
     exact (hEd (e.injective.ne hIJ)).preimage _
@@ -171,7 +171,7 @@ theorem isSparse_pullbackFamily (a : ℝ) (ha : 0 < a)
         ENNReal.toReal_ofReal (abs_nonneg _), abs_of_pos (inv_pos.mpr ha)]
     rw [hv]
     have hh := mul_le_mul_of_nonneg_left (hEv (e I)) (inv_nonneg.mpr ha.le)
-    change a⁻¹ * (η * (I.1.dilate a ha).length) ≤ _ at hh
+    change a⁻¹ * (η * (I.val.dilate a ha).length) ≤ _ at hh
     rw [RealInterval.dilate_length] at hh
     convert hh using 1
     field_simp
@@ -213,10 +213,10 @@ theorem sparseForm_pullbackFamily (p : ℝ) (a : ℝ) (ha : 0 < a)
   rw [← (pullbackIndexEquiv a ha S).tsum_eq, ← ENNReal.tsum_mul_left]
   congr 1
   funext I
-  change ENNReal.ofReal (I.1.length * localAverage 1 f I.1 * localAverage p g I.1) =
+  change ENNReal.ofReal (I.val.length * localAverage 1 f I.val * localAverage p g I.val) =
     ENNReal.ofReal a⁻¹ * ENNReal.ofReal
-      ((I.1.dilate a ha).length * localAverage 1 (fun x ↦ f (x / a))
-        (I.1.dilate a ha) * localAverage p (fun x ↦ g (x / a)) (I.1.dilate a ha))
+      ((I.val.dilate a ha).length * localAverage 1 (fun x ↦ f (x / a))
+        (I.val.dilate a ha) * localAverage p (fun x ↦ g (x / a)) (I.val.dilate a ha))
   rw [RealInterval.dilate_length, localAverage_dilate, localAverage_dilate,
     ← ENNReal.ofReal_mul (inv_nonneg.mpr ha.le)]
   congr 1
@@ -387,7 +387,7 @@ abbrev PositiveSmoothRadius := {ρ : ℝ // 0 < ρ}
 
 /-- Multiplication of a positive smoothing radius by a positive scale factor. -/
 def scaleRadius (a : ℝ) (ha : 0 < a) (ρ : PositiveSmoothRadius) : PositiveSmoothRadius :=
-  ⟨a * ρ.1, mul_pos ha ρ.2⟩
+  ⟨a * ρ.val, mul_pos ha ρ.property⟩
 
 /-- The image of a finite family of positive radii under dilation. -/
 def scaleRadii (a : ℝ) (ha : 0 < a) (s : Finset PositiveSmoothRadius) :
@@ -398,7 +398,7 @@ def scaleRadii (a : ℝ) (ha : 0 < a) (s : Finset PositiveSmoothRadius) :
 /-- The maximum of the nonnegative norms of smooth high-pass actions at finitely many radii. -/
 def finiteSmoothMaxNNNorm (lam : ℝ) (s : Finset PositiveSmoothRadius)
     (f : L0Infinity) (x : ℝ) : NNReal :=
-  s.sup fun ρ ↦ ‖smoothQuadraticHighPass lam ρ.1 f x‖₊
+  s.sup fun ρ ↦ ‖smoothQuadraticHighPass lam ρ.val f x‖₊
 
 /-- The finite-radius smooth maximal operator, with its real output embedded in ℂ. -/
 def finiteSmoothMaxOperator (lam : ℝ) (s : Finset PositiveSmoothRadius) : TestOperator :=
@@ -470,7 +470,7 @@ theorem hasSparseOnePBound_finiteSmoothMaxOperator_nonzero {C p : ℝ}
 def roundedRadii (s : Finset densePositiveRadii) : Finset PositiveSmoothRadius := by
   classical
   exact s.image fun ε ↦
-    ⟨dyadicCeilRadius ε.1.1 ε.1.2, dyadicCeilRadius_pos ε.1.1 ε.1.2⟩
+    ⟨dyadicCeilRadius ε.val.val ε.val.property, dyadicCeilRadius_pos ε.val.val ε.val.property⟩
 
 theorem finiteRadiusSmoothHighPassMaxTestOperator_eq_finiteSmoothMaxOperator
     (lam : ℝ) (s : Finset densePositiveRadii) :
@@ -497,12 +497,12 @@ theorem locallyIntegrable_finiteSmoothMaxOperator
     LocallyIntegrable (finiteSmoothMaxOperator lam s f) volume := by
   classical
   have hmeas (ρ : PositiveSmoothRadius) :
-      Measurable (fun x ↦ smoothQuadraticHighPass lam ρ.1 f x) := by
+      Measurable (fun x ↦ smoothQuadraticHighPass lam ρ.val f x) := by
     unfold smoothQuadraticHighPass
-    have hk := (measurable_smoothQuadraticHighPassKernel lam ρ.1).comp
+    have hk := (measurable_smoothQuadraticHighPassKernel lam ρ.val).comp
       (measurable_fst.sub measurable_snd)
     have hj : StronglyMeasurable (fun z : ℝ × ℝ ↦
-        smoothQuadraticHighPassKernel lam ρ.1 (z.1 - z.2) * f z.2) :=
+        smoothQuadraticHighPassKernel lam ρ.val (z.1 - z.2) * f z.2) :=
       (hk.mul (f.measurable_toFun.comp measurable_snd)).stronglyMeasurable
     exact hj.integral_prod_right'.measurable
   have hmax : Measurable (fun x ↦ (finiteSmoothMaxNNNorm lam s f x : ℝ)) := by
@@ -515,7 +515,7 @@ theorem locallyIntegrable_finiteSmoothMaxOperator
   rw [locallyIntegrable_iff]
   intro K hK
   change IntegrableOn (fun x ↦ ((finiteSmoothMaxNNNorm lam s f x : ℝ) : ℂ)) K volume
-  let C : ℝ := ∑ ρ ∈ s, (2 / ρ.1) * ∫ y, ‖f y‖
+  let C : ℝ := ∑ ρ ∈ s, (2 / ρ.val) * ∫ y, ‖f y‖
   refine IntegrableOn.of_bound hK.measure_lt_top
     ((Complex.measurable_ofReal.comp hmax).aestronglyMeasurable.restrict) C ?_
   filter_upwards with x
@@ -523,35 +523,35 @@ theorem locallyIntegrable_finiteSmoothMaxOperator
   rw [abs_of_nonneg (NNReal.coe_nonneg _)]
   unfold finiteSmoothMaxNNNorm
   calc
-    _ ≤ ∑ ρ ∈ s, ‖smoothQuadraticHighPass lam ρ.1 f x‖ := by
-      have hs : s.sup (fun ρ ↦ ‖smoothQuadraticHighPass lam ρ.1 f x‖₊) ≤
-          ∑ ρ ∈ s, ‖smoothQuadraticHighPass lam ρ.1 f x‖₊ := by
+    _ ≤ ∑ ρ ∈ s, ‖smoothQuadraticHighPass lam ρ.val f x‖ := by
+      have hs : s.sup (fun ρ ↦ ‖smoothQuadraticHighPass lam ρ.val f x‖₊) ≤
+          ∑ ρ ∈ s, ‖smoothQuadraticHighPass lam ρ.val f x‖₊ := by
         apply Finset.sup_le
         intro ρ hρ
         exact Finset.single_le_sum
-          (f := fun δ : PositiveSmoothRadius ↦ ‖smoothQuadraticHighPass lam δ.1 f x‖₊)
+          (f := fun δ : PositiveSmoothRadius ↦ ‖smoothQuadraticHighPass lam δ.val f x‖₊)
           (fun δ _ ↦ zero_le) hρ
       simpa only [NNReal.coe_sum, coe_nnNorm] using NNReal.coe_le_coe.mpr hs
     _ ≤ C := by
       apply Finset.sum_le_sum
       intro ρ hρ
       have hi : Integrable (fun y ↦
-          smoothQuadraticHighPassKernel lam ρ.1 (x - y) * f y) :=
+          smoothQuadraticHighPassKernel lam ρ.val (x - y) * f y) :=
         OscillatoryReduction.integrable_kernel_mul_l0 f x
           (measurable_smoothQuadraticHighPassKernel _ _)
-          (fun t ↦ smoothQuadraticHighPassKernel_norm_le lam ρ.2)
+          (fun t ↦ smoothQuadraticHighPassKernel_norm_le lam ρ.property)
       rw [smoothQuadraticHighPass]
       calc
-        ‖∫ y, smoothQuadraticHighPassKernel lam ρ.1 (x - y) * f y‖ ≤
-            ∫ y, ‖smoothQuadraticHighPassKernel lam ρ.1 (x - y) * f y‖ :=
+        ‖∫ y, smoothQuadraticHighPassKernel lam ρ.val (x - y) * f y‖ ≤
+            ∫ y, ‖smoothQuadraticHighPassKernel lam ρ.val (x - y) * f y‖ :=
           norm_integral_le_integral_norm _
-        _ ≤ ∫ y, (2 / ρ.1) * ‖f y‖ := by
+        _ ≤ ∫ y, (2 / ρ.val) * ‖f y‖ := by
           apply integral_mono hi.norm (f.integrable.norm.const_mul _)
           intro y
-          change ‖smoothQuadraticHighPassKernel lam ρ.1 (x - y) * f y‖ ≤ _
+          change ‖smoothQuadraticHighPassKernel lam ρ.val (x - y) * f y‖ ≤ _
           rw [norm_mul]
           exact mul_le_mul_of_nonneg_right
-            (smoothQuadraticHighPassKernel_norm_le lam ρ.2) (norm_nonneg _)
+            (smoothQuadraticHighPassKernel_norm_le lam ρ.property) (norm_nonneg _)
         _ = _ := integral_const_mul _ _
 
 /-- Exact unit-phase input with arbitrary finite positive smooth radii.

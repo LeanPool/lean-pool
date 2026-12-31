@@ -35,7 +35,7 @@ theorem score_at_stretch (hm : 0 < m) (z : ℍ) :
     funext n
     rw [Function.comp_apply, ite_eq_left (dvd_mul_right ..), Nat.mul_div_cancel_left _ hm,
       smul_V hm, pow_mul, Function.Periodic.qParam, Function.Periodic.qParam,
-      ← Complex.exp_nat_mul]
+      ← Complex.exp_natCast_mul]
     ring_nf
   · intro n hn
     rw [ite_eq_right, zero_mul]
@@ -93,7 +93,7 @@ theorem exp_sum (hm : 0 < m) (n : ℕ) :
       dsimp
       have hh := ZMod.stdAddChar_coe (N := m) (i.val * -(n : ℤ))
       push_cast at hh ⊢
-      rw [hi, hh, ← Complex.exp_nat_mul]
+      rw [hi, hh, ← Complex.exp_natCast_mul]
       ring_nf
     _ = _ := by
       rw [AddChar.sum_mulShift _ (ZMod.isPrimitive_stdAddChar m)]

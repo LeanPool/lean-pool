@@ -39,7 +39,7 @@ lemma collapse' : ∃ p : C(X, Z), (∀ x : s.interiorImage, p x.val = (H x).val
   intro S u
   let p (x : s.interiorImage) := f x.val
   have w : Continuous p :=
-    Eq.mpr (congrArg Continuous (funext h)) (continuous_subtype_val.comp H.continuous)
+    Eq.mpr (congrArg Continuous (funext h)) (continuous_subtypeVal.comp H.continuous)
   by_cases v : z ∈ S
   · let L : Set (puncturedSet z) := subtypePreimage Sᶜ (puncturedSet z)
     let g (x : L) : X := (H.symm x.val).val
@@ -74,7 +74,7 @@ lemma collapse' : ∃ p : C(X, Z), (∀ x : s.interiorImage, p x.val = (H x).val
       · rintro ⟨x, hx, rfl⟩
         exact hx
     rw [hpre]
-    exact s.isOpen_interior.isOpenMap_subtype_val L (u.preimage w)
+    exact s.isOpen_interior.isOpenMap_subtypeVal L (u.preimage w)
 
 include H
 omit [T2Space Z] in

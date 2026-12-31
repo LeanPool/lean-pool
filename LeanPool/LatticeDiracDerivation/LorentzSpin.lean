@@ -1268,25 +1268,20 @@ structure LorentzSpinHalfCertificate : Prop where
   nativePlaneSquare : ∀ axis amplitude,
     cubicalPlaneBivector axis (cubicalPlaneBivector axis amplitude) =
       fun corner => -amplitude corner
-  uniqueNonzeroSpinScale :
-    ∃! scale : ℝ, admissibleCubicalSpinScale scale
-  uniqueOperationalRotationScale :
-    ∃! scale : ℝ, cubicalOperationalRotationAtScale scale
+  uniqueNonzeroSpinScale : ∃! scale : ℝ, admissibleCubicalSpinScale scale
+  uniqueOperationalRotationScale : ∃! scale : ℝ, cubicalOperationalRotationAtScale scale
   nativeSpinMatchesOperationalRotation :
     cubicalOperationalRotationAtScale nativeCubicalSpinScale
   spinCommutators :
-    (∀ amplitude,
-      (fun corner =>
+    (∀ amplitude, (fun corner =>
         cubicalSpin 0 (cubicalSpin 1 amplitude) corner -
           cubicalSpin 1 (cubicalSpin 0 amplitude) corner) =
         fun corner => I * cubicalSpin 2 amplitude corner) ∧
-    (∀ amplitude,
-      (fun corner =>
+    (∀ amplitude, (fun corner =>
         cubicalSpin 1 (cubicalSpin 2 amplitude) corner -
           cubicalSpin 2 (cubicalSpin 1 amplitude) corner) =
         fun corner => I * cubicalSpin 0 amplitude corner) ∧
-    (∀ amplitude,
-      (fun corner =>
+    (∀ amplitude, (fun corner =>
         cubicalSpin 2 (cubicalSpin 0 amplitude) corner -
           cubicalSpin 0 (cubicalSpin 2 amplitude) corner) =
         fun corner => I * cubicalSpin 1 amplitude corner)
@@ -1333,19 +1328,15 @@ structure LorentzSpinHalfCertificate : Prop where
       standardCubicalContinuousTurn (-angle) axis
         (standardCubicalContinuousTurn angle axis z) = z)
   finiteRotationGenerator : ∀ axis z component,
-    HasDerivAt
-      (fun angle : ℝ =>
-        standardCubicalContinuousTurn angle axis z component)
+    HasDerivAt (fun angle : ℝ => standardCubicalContinuousTurn angle axis z component)
       (-I * standardCubicalSpin axis z component) 0
   finiteRotationBothCopies :
     (∀ angle axis z,
       cubicalContinuousTurn angle axis (cubicalDiracEmbedMinus z) =
-        cubicalDiracEmbedMinus
-          (standardCubicalContinuousTurn angle axis z)) ∧
+        cubicalDiracEmbedMinus (standardCubicalContinuousTurn angle axis z)) ∧
     (∀ angle axis z,
       cubicalContinuousTurn angle axis (cubicalDiracEmbedPlus z) =
-        cubicalDiracEmbedPlus
-          (standardCubicalContinuousTurn angle axis z))
+        cubicalDiracEmbedPlus (standardCubicalContinuousTurn angle axis z))
   boostBothCopies :
     (∀ axis z,
       cubicalBoost axis (cubicalDiracEmbedMinus z) =
@@ -1398,41 +1389,33 @@ structure LorentzSpinHalfCertificate : Prop where
   boostsTransformGammaFourVector :
     (∀ axis z, (fun component =>
       standardCubicalBoost axis (orientedCubicalGammaTime z) component -
-        orientedCubicalGammaTime
-          (standardCubicalBoost axis z) component) =
+        orientedCubicalGammaTime (standardCubicalBoost axis z) component) =
       fun component => -I * orientedCubicalGammaSpace axis z component) ∧
     (∀ axis z, (fun component =>
-      standardCubicalBoost axis
-          (orientedCubicalGammaSpace axis z) component -
-        orientedCubicalGammaSpace axis
-          (standardCubicalBoost axis z) component) =
+      standardCubicalBoost axis (orientedCubicalGammaSpace axis z) component -
+        orientedCubicalGammaSpace axis (standardCubicalBoost axis z) component) =
       fun component => -I * orientedCubicalGammaTime z component) ∧
     (∀ axis other, axis ≠ other → ∀ z,
       standardCubicalBoost axis (orientedCubicalGammaSpace other z) =
         orientedCubicalGammaSpace other (standardCubicalBoost axis z))
   fullDiracSymbolCovariance :
-    (∀ axis energy mass momentum z,
-      (fun component =>
+    (∀ axis energy mass momentum z, (fun component =>
         standardCubicalSpin axis
             (orientedCubicalDiracSymbol energy mass momentum z) component -
           orientedCubicalDiracSymbol energy mass momentum
             (standardCubicalSpin axis z) component) =
-        fun component => I *
-          orientedCubicalDiracSymbol 0 0
-            (cubicalMomentumRotation axis momentum) z component) ∧
-    (∀ axis energy mass momentum z,
-      (fun component =>
+        fun component => I * orientedCubicalDiracSymbol 0 0
+          (cubicalMomentumRotation axis momentum) z component) ∧
+    (∀ axis energy mass momentum z, (fun component =>
         standardCubicalBoost axis
             (orientedCubicalDiracSymbol energy mass momentum z) component -
           orientedCubicalDiracSymbol energy mass momentum
             (standardCubicalBoost axis z) component) =
-        fun component => I *
-          orientedCubicalDiracSymbol
-            (cubicalMomentumBoostEnergy axis momentum) 0
-            (cubicalMomentumBoostSpace axis energy) z component)
+        fun component => I * orientedCubicalDiracSymbol
+          (cubicalMomentumBoostEnergy axis momentum) 0
+          (cubicalMomentumBoostSpace axis energy) z component)
   pauliLubanskiBoostCovariance :
-    (∀ axis energy momentum z,
-      (fun component =>
+    (∀ axis energy momentum z, (fun component =>
         cubicalPauliLubanskiBoostVariationTime axis energy z component +
           I * (standardCubicalBoost axis
               (cubicalPauliLubanskiTime momentum z) component -
@@ -1440,10 +1423,8 @@ structure LorentzSpinHalfCertificate : Prop where
               (standardCubicalBoost axis z) component) -
           cubicalPauliLubanskiSpace energy momentum axis z component) =
         fun _ => 0) ∧
-    (∀ axis other energy momentum z,
-      (fun component =>
-        cubicalPauliLubanskiBoostVariationSpace
-            axis energy momentum other z component +
+    (∀ axis other energy momentum z, (fun component =>
+        cubicalPauliLubanskiBoostVariationSpace axis energy momentum other z component +
           I * (standardCubicalBoost axis
               (cubicalPauliLubanskiSpace energy momentum other z) component -
             cubicalPauliLubanskiSpace energy momentum other
@@ -1452,17 +1433,14 @@ structure LorentzSpinHalfCertificate : Prop where
             cubicalPauliLubanskiTime momentum z component
           else 0)) = fun _ => 0)
   pauliLubanskiRotationCovariance :
-    (∀ axis momentum z,
-      (fun component =>
-        cubicalPauliLubanskiTime
-            (cubicalMomentumRotation axis momentum) z component +
+    (∀ axis momentum z, (fun component =>
+        cubicalPauliLubanskiTime (cubicalMomentumRotation axis momentum) z component +
           I * (standardCubicalSpin axis
               (cubicalPauliLubanskiTime momentum z) component -
             cubicalPauliLubanskiTime momentum
               (standardCubicalSpin axis z) component)) =
         fun _ => 0) ∧
-    (∀ axis other energy momentum z,
-      (fun component =>
+    (∀ axis other energy momentum z, (fun component =>
         cubicalPauliLubanskiSpace 0
             (cubicalMomentumRotation axis momentum) other z component +
           I * (standardCubicalSpin axis
@@ -1470,8 +1448,7 @@ structure LorentzSpinHalfCertificate : Prop where
             cubicalPauliLubanskiSpace energy momentum other
               (standardCubicalSpin axis z) component) +
           -cubicalMomentumRotation axis
-            (fun spatial =>
-              cubicalPauliLubanskiSpace energy momentum spatial z component)
+            (fun spatial => cubicalPauliLubanskiSpace energy momentum spatial z component)
             other) = fun _ => 0)
   pauliLubanskiOrthogonal : ∀ energy momentum z,
     (fun component =>

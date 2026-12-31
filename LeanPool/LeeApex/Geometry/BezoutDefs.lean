@@ -63,7 +63,7 @@ theorem minimal_separator {R : Type*} [CommRing R] [IsNoetherianRing R]
     obtain ⟨p, hp, hps⟩ := hs.1.1.inf_le'.mp h
     obtain ⟨hne, hm⟩ := Finset.mem_erase.mp hp
     exact hne (le_antisymm hps (hs.2 (hF.mp hm).1 hps))
-  obtain ⟨b, hb, hbs⟩ := IsConcreteLE.not_le_iff_exists.mp hnot
+  obtain ⟨b, hb, hbs⟩ := not_le_iff_exists_mem_notMem.mp hnot
   refine ⟨b, hbs, fun p hp hne => ?_⟩
   exact (Finset.inf_le (f := id) (Finset.mem_erase.mpr ⟨hne, hF.mpr hp⟩)) hb
 

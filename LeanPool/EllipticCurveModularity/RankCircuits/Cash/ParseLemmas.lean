@@ -9,6 +9,7 @@ module
 
 public import LeanPool.EllipticCurveModularity.RankCircuits.Cash.Lemmas
 public import Mathlib.Algebra.Order.Field.Rat
+public import Mathlib.Algebra.Order.Ring.Cast
 
 /-! Lemmas supporting the parser/normalizer for the cash tactic. -/
 

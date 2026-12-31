@@ -104,7 +104,7 @@ private theorem bounded_mollification {n : ℕ} {Q : TopologicalSpace.Opens (Fin
     (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp' (X9_memLp_top (Lp.memLp
         z.grad))
   have hW : HasWeakGradient (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) a G :=
-    hasWeakGradient_congr_ae z.2 (X9_ae_eq_top' haz) (EventuallyEq.refl _ _)
+    hasWeakGradient_congr_ae z.property (X9_ae_eq_top' haz) (EventuallyEq.refl _ _)
   obtain ⟨δ, hδ, hδQ⟩ := hK.exists_cthickening_subset_open Q.isOpen hKQ
   let S := Metric.cthickening δ K
   have hr : Tendsto (fun j => (mollifierBumpAtLevel n j).rOut) atTop (𝓝 0) :=
@@ -262,6 +262,62 @@ private theorem memLp_of_integrable_length_power {n : ℕ} {μ : Measure (Fin n 
       rw [Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _)]
       exact Real.rpow_le_rpow (norm_nonneg _) (norm_le_len _) hp.le)
 
+private theorem memSobolevLoc_of_memSobolev {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}
+    {p : ℝ} {hp1 : 1 ≤ p} {a : (Fin n → ℝ) → ℝ} {Y : (Fin n → ℝ) → (Fin n → ℝ)}
+    (ha : MemSobolev Q p hp1 a Y) : MemSobolevLoc Q p hp1 a Y :=
+  ⟨fun _ _ hV => ha.1.mono_measure (Measure.restrict_mono (subset_closure.trans hV) le_rfl),
+    fun _ _ hV => ha.2.1.mono_measure (Measure.restrict_mono (subset_closure.trans hV) le_rfl),
+    ha.2.2⟩
+
+private theorem dot_indicator_eq {n : ℕ} {S : Set (Fin n → ℝ)} {F G : (Fin n → ℝ) → (Fin n → ℝ)}
+    (h : ∀ x ∉ S, G x = 0) :
+    (fun x => dot (S.indicator F x) (G x)) = fun x => dot (F x) (G x) := by
+  funext x
+  by_cases hxS : x ∈ S
+  · simp only [Set.indicator_of_mem hxS]
+  · simp [h x hxS, dot]
+
+/-- The product of a cutoff composition `f ∘ v` and a bounded Sobolev function `ψ`: the weak chain
+rule identifies the derivative, and the `Lᵖ` bound for the gradient of the truncation of `v`
+upgrades it to a local `Lᵖ` function. -/
+private theorem memSobolevLoc_cutoff_mul {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
+    (hp : 2 < p) (hpn : p < n) (hp1 : 1 ≤ p) {f : ℝ → ℝ} {C : NNReal} (hf : LipschitzWith C f)
+    {M k : ℝ} (hM : ∀ t, ‖f t‖ ≤ M) (hf'0 : ∀ {t : ℝ}, ¬ |t| < k → deriv f t = 0)
+    {v : (Fin n → ℝ) → ℝ} {H : (Fin n → ℝ) → (Fin n → ℝ)}
+    (hHkp : ∀ {T : Set (Fin n → ℝ)}, IsCompact T → T ⊆ Q →
+      MemLp (fun x => if |v x| < k then H x else 0) (ENNReal.ofReal p) (volume.restrict T))
+    (hfv1 : MemSobolevLoc Q 1 le_rfl (fun x => f (v x)) (fun x => deriv f (v x) • H x))
+    {ψ : (Fin n → ℝ) → ℝ} {Ψ : (Fin n → ℝ) → (Fin n → ℝ)} (hψ : MemSobolevLoc Q p hp1 ψ Ψ)
+    (hbounded : MemLp ψ ⊤ (volume.restrict (Q : Set _))) :
+    MemSobolevLoc Q p hp1 (fun x => f (v x) * ψ x)
+      (fun x => (deriv f (v x) * ψ x) • H x + f (v x) • Ψ x) := by
+  have hfv : MemSobolevLoc Q p hp1 (fun x => f (v x)) (fun x => deriv f (v x) • H x) := by
+    refine ⟨?_, ?_, hfv1.2.2⟩
+    · intro V hV hVQ
+      let : IsFiniteMeasure (volume.restrict (V : Set (Fin n → ℝ))) :=
+        isFiniteMeasure_restrict.2
+          ((measure_mono subset_closure).trans_lt hV.measure_lt_top).ne
+      exact MemLp.of_bound (hfv1.1 V hV hVQ).aestronglyMeasurable M
+        (Eventually.of_forall fun x => hM _)
+    · intro V hV hVQ
+      have hY := (hHkp hV hVQ).mono_measure (Measure.restrict_mono subset_closure le_rfl)
+      refine (hY.norm.const_mul (C : ℝ)).of_le (hfv1.2.1 V hV hVQ).aestronglyMeasurable
+        (Eventually.of_forall fun x => ?_)
+      by_cases hx : |v x| < k
+      · simp only [ite_eq_left hx, norm_smul, norm_mul, norm_norm,
+          Real.norm_of_nonneg C.coe_nonneg]
+        exact mul_le_mul_of_nonneg_right (norm_deriv_le_of_lipschitz hf) (norm_nonneg _)
+      · simp only [hf'0 hx, zero_smul, norm_zero]
+        exact norm_nonneg _
+  have h := (lem_chain Q p hp hpn).2.2.2.2 (fun x => f (v x)) ψ
+    (fun x => deriv f (v x) • H x) Ψ hfv hψ
+    (fun V hV hVQ => memLp_top_of_bound (hfv.1 V hV hVQ).aestronglyMeasurable M
+      (Eventually.of_forall fun x => hM _))
+    (fun _ _ hVQ => hbounded.mono_measure (Measure.restrict_mono (subset_closure.trans hVQ)
+        le_rfl))
+  exact memSobolevLoc_congr h.1 (fun _ _ => rfl) (Eventually.of_forall fun x => by
+    simp only [smul_smul, mul_comm, add_comm])
+
 /-- `lem:cv-local#sobolev-test`: the local renormalized identity for
 compact Lipschitz tests extends to bounded compact Sobolev tests. The gradient of the product
 is expressed by the compact-value chain and product formula. -/
@@ -316,13 +372,9 @@ theorem lem_cv_local.sobolev_test {n : ℕ} (Q : TopologicalSpace.Opens (Fin n �
       memLp_pi_iff.2 fun k => ?_, hasWeakGradient_of_contDiff (hψs j).1⟩
     exact (((hψs j).1.continuous_fderiv (by simp)).clm_apply continuous_const
       |>.memLp_of_hasCompactSupport (μ := volume) ((hc j).fderiv_apply (𝕜 := ℝ) _)).restrict _
-  have hloc {a : (Fin n → ℝ) → ℝ} {Y : (Fin n → ℝ) → (Fin n → ℝ)}
-      (ha : MemSobolev Q p hp1 a Y) : MemSobolevLoc Q p hp1 a Y :=
-    ⟨fun V _ hV => ha.1.mono_measure (Measure.restrict_mono (subset_closure.trans hV) le_rfl),
-      fun V _ hV => ha.2.1.mono_measure (Measure.restrict_mono (subset_closure.trans hV) le_rfl),
-      ha.2.2⟩
-  obtain ⟨τ, hτ, hq⟩ := (lem_qc p hp hpn).2.2.2.2.1 Q ψ Ψ ψs Gs (hloc hψ)
-    (fun j => hloc (hψGs j)) (fun V _ hV => by
+  obtain ⟨τ, hτ, hq⟩ := (lem_qc p hp hpn).2.2.2.2.1 Q ψ Ψ ψs Gs
+    (memSobolevLoc_of_memSobolev hψ)
+    (fun j => memSobolevLoc_of_memSobolev (hψGs j)) (fun V _ hV => by
       have hμ : volume.restrict (V : Set (Fin n → ℝ)) ≤ μ :=
         Measure.restrict_mono (subset_closure.trans hV) le_rfl
       exact ⟨tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hψLp
@@ -360,15 +412,15 @@ theorem lem_cv_local.sobolev_test {n : ℕ} (Q : TopologicalSpace.Opens (Fin n �
   have hDi : IntegrableOn D (Subtype.val ⁻¹' S : Set Q) md :=
     hχtest.2.2.1.integrableOn.congr_fun
       (fun x hx => by simp only [D, hχ1 x (hSU hx), mul_one])
-      (measurable_subtype_coe hS.measurableSet)
+      (measurable_subtypeVal hS.measurableSet)
   have hψs0 (j : ℕ) (x : Fin n → ℝ) (hx : x ∉ S) : ψs j x = 0 :=
     image_eq_zero_of_notMem_tsupport (fun h => hx ((hψs j).2 h))
   have ⟨hiA, hlA⟩ := weighted_sobolev_limit (μ := μ) hS.measurableSet hAi
     (fun j => (hψs (τ j)).1.continuous.aestronglyMeasurable)
     (fun j => hψs0 (τ j)) (fun j => hψsL (τ j))
     (hψlim.mono fun _ hx => hx.comp hτ.tendsto_atTop)
-  have ⟨hiD, hlD⟩ := weighted_sobolev_limit (measurable_subtype_coe hS.measurableSet) hDi
-    (fun j => ((hψs (τ j)).1.continuous.comp continuous_subtype_val).aestronglyMeasurable)
+  have ⟨hiD, hlD⟩ := weighted_sobolev_limit (measurable_subtypeVal hS.measurableSet) hDi
+    (fun j => ((hψs (τ j)).1.continuous.comp continuous_subtypeVal).aestronglyMeasurable)
     (fun j x hx => hψs0 (τ j) x hx) (fun j (x : Q) => hψsL (τ j) x) hqd
   -- On the values where the multiplier is nonzero, the flux is the flux of a truncation.
   have hsStar : 1 < sStar n p hp hpn := by
@@ -390,36 +442,8 @@ theorem lem_cv_local.sobolev_test {n : ℕ} (Q : TopologicalSpace.Opens (Fin n �
   -- The weak chain rule identifies the derivative, and the truncation estimate upgrades it
   -- to local Lᵖ on the support of the derivative of the multiplier.
   obtain ⟨M, hM⟩ := hf.continuous.bounded_above_of_compact_support hfc
-  have hfv1 := (((lem_chain Q p hp hpn).2.1 v H hv1).1 C f hf)
-  have hfv : MemSobolevLoc Q p hp1 (fun x => f (v x)) (fun x => deriv f (v x) • H x) := by
-    refine ⟨?_, ?_, hfv1.2.2⟩
-    · intro V hV hVQ
-      let : IsFiniteMeasure (volume.restrict (V : Set (Fin n → ℝ))) :=
-        isFiniteMeasure_restrict.2
-          ((measure_mono subset_closure).trans_lt hV.measure_lt_top).ne
-      exact MemLp.of_bound (hfv1.1 V hV hVQ).aestronglyMeasurable M
-        (Eventually.of_forall fun x => hM _)
-    · intro V hV hVQ
-      have hY := (hHkp hV hVQ).mono_measure (Measure.restrict_mono subset_closure le_rfl)
-      refine (hY.norm.const_mul (C : ℝ)).of_le (hfv1.2.1 V hV hVQ).aestronglyMeasurable
-        (Eventually.of_forall fun x => ?_)
-      by_cases hx : |v x| < k
-      · simp only [Hk, ite_eq_left hx, norm_smul, norm_mul, norm_norm,
-          Real.norm_of_nonneg C.coe_nonneg]
-        exact mul_le_mul_of_nonneg_right (norm_deriv_le_of_lipschitz hf) (norm_nonneg _)
-      · simp only [hf'0 hx, zero_smul, norm_zero]
-        exact norm_nonneg _
-  have hprod :
-      MemSobolevLoc Q p hp1 (fun x => f (v x) * ψ x)
-        (fun x => (deriv f (v x) * ψ x) • H x + f (v x) • Ψ x) := by
-    have h := (lem_chain Q p hp hpn).2.2.2.2 (fun x => f (v x)) ψ
-      (fun x => deriv f (v x) • H x) Ψ hfv (hloc hψ)
-      (fun V hV hVQ => memLp_top_of_bound (hfv.1 V hV hVQ).aestronglyMeasurable M
-        (Eventually.of_forall fun x => hM _))
-      (fun _ _ hVQ => hbounded.mono_measure (Measure.restrict_mono (subset_closure.trans hVQ)
-          le_rfl))
-    exact memSobolevLoc_congr h.1 (fun _ _ => rfl) (Eventually.of_forall fun x => by
-      simp only [smul_smul, mul_comm, add_comm])
+  have hprod := memSobolevLoc_cutoff_mul hp hpn hp1 hf hM hf'0 hHkp
+    (((lem_chain Q p hp hpn).2.1 v H hv1).1 C f hf) (memSobolevLoc_of_memSobolev hψ) hbounded
   let R := ENNReal.ofReal (p / (p - 1))
   have hFp : MemLp F R (volume.restrict S) := by
     obtain ⟨ν, Λ, hb⟩ := hL.1
@@ -431,7 +455,8 @@ theorem lem_cv_local.sobolev_test {n : ℕ} (Q : TopologicalSpace.Opens (Fin n �
         hSQ).aestronglyMeasurable
     have hM0 : 0 ≤ M := (norm_nonneg (f 0)).trans (hM 0)
     have hΛ0 : 0 ≤ Λ := zero_le_one.trans hb.2.2.2.1
-    have hpw := (memLp_len (hHkp hS hSQ)).norm_rpow_div (ENNReal.ofReal (p - 1))
+    have hpw := (memLp_len (hHkp hS hSQ)).norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rw [ENNReal.toReal_ofReal (show 0 ≤ p - 1 by linarith),
       ← ENNReal.ofReal_div_of_pos (show 0 < p - 1 by linarith)] at hpw
     refine (hpw.const_mul (M * Λ)).of_le (hmf.smul hmeas) ?_
@@ -462,15 +487,10 @@ theorem lem_cv_local.sobolev_test {n : ℕ} (Q : TopologicalSpace.Opens (Fin n �
     by_cases hxS : x ∈ S
     · simp only [Set.indicator_of_mem hxS]
     · simp [hx (fun hxK => hxS (hKS hxK)), dot]
-  have hFGs (j : ℕ) : (fun x => dot (S.indicator F x) (Gs j x)) = fun x => dot (F x) (Gs j x) := by
-    funext x
-    by_cases hxS : x ∈ S
-    · simp only [Set.indicator_of_mem hxS]
-    · have hzero : Gs j x = 0 := by
-        funext k
-        change fderiv ℝ (ψs j) x (Pi.single k 1) = 0
-        rw [fderiv_eq_zero_of_notMem (hψs j).2 hxS, zero_apply]
-      simp [hzero, dot]
+  have hFGs (j : ℕ) := dot_indicator_eq (F := F) (G := Gs j) (S := S) fun x hxS => by
+    funext k
+    change fderiv ℝ (ψs j) x (Pi.single k 1) = 0
+    rw [fderiv_eq_zero_of_notMem (hψs j).2 hxS, zero_apply]
   have hiF' := hiF.congr hFΨ
   have hlF' : Tendsto (fun j => ∫ x, dot (F x) (Gs (τ j) x) ∂μ) atTop
       (𝓝 (∫ x, dot (F x) (Ψ x) ∂μ)) := by

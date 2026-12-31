@@ -47,7 +47,7 @@ theorem RZLk_edge {k : ℕ} {i j : S.Vertex} (h : S.specified i j) ρ σ (hR : R
   rwa [he, h2 i ρ σ hR] at this
 
 theorem relJZ_of (I : Type u) [LinearOrder I] [Nonempty I] (v : S.Vertex) (u : OCol83.Idx I) ρ ρ'
-    (hR : RJZk Hc u.1.card.pred v ρ ρ') :
+    (hR : RJZk Hc u.val.card.pred v ρ ρ') :
     RelJZ Hc I v ((W.template.onOrder (chι Hc 0 I u)).onVertex v ρ)
       ((W.template.onOrder (chι Hc 1 I u)).onVertex v ρ') := by
   obtain ⟨l, g, hg, l', g', hg', rfl, rfl, he⟩ := hR
@@ -55,7 +55,8 @@ theorem relJZ_of (I : Type u) [LinearOrder I] [Nonempty I] (v : S.Vertex) (u : O
     (SL.fs.realize_map _ v ⟨l', g', hg'⟩).symm, he⟩
 
 theorem relJZ_to (I : Type u) [LinearOrder I] [Nonempty I] (v : S.Vertex) x y
-    (hR : RelJZ Hc I v x y) : ∃ (u : OCol83.Idx I) (ρ : _) (ρ' : _), RJZk Hc u.1.card.pred v ρ ρ' ∧
+    (hR : RelJZ Hc I v x y) : ∃ (u : OCol83.Idx I) (ρ : _) (ρ' : _),
+      RJZk Hc u.val.card.pred v ρ ρ' ∧
       (W.template.onOrder (chι Hc 0 I u)).onVertex v ρ = x ∧
       (W.template.onOrder (chι Hc 1 I u)).onVertex v ρ' = y := by
   obtain ⟨u, l, g, hg, l', g', hg', rfl, rfl, he⟩ := hR
@@ -63,7 +64,7 @@ theorem relJZ_to (I : Type u) [LinearOrder I] [Nonempty I] (v : S.Vertex) x y
     SL.fs.realize_map _ v ⟨l', g', hg'⟩⟩
 
 theorem relZL_of (I : Type u) [LinearOrder I] [Nonempty I] (v : S.Vertex) (u : OCol83.Idx I) ρ σ
-    (hR : RZLk Hc u.1.card.pred v ρ σ) :
+    (hR : RZLk Hc u.val.card.pred v ρ σ) :
     RelZL Hc I v ((W.template.onOrder (chι Hc 1 I u)).onVertex v ρ)
       ((W.template.onOrder (lexSumEmb83 (chι Hc 0 I u) (chι Hc 2 I u))).onVertex v σ) := by
   obtain ⟨l', g', hg', l'', q, hq, rfl, rfl, htag, hco⟩ := hR
@@ -71,7 +72,7 @@ theorem relZL_of (I : Type u) [LinearOrder I] [Nonempty I] (v : S.Vertex) (u : O
     (SL.fs.realize_map _ v ⟨l'', q, hq⟩).symm, htag, hco⟩
 
 theorem relZL_to (I : Type u) [LinearOrder I] [Nonempty I] (v : S.Vertex) y w
-    (hR : RelZL Hc I v y w) : ∃ (u : OCol83.Idx I) (ρ : _) (σ : _), RZLk Hc u.1.card.pred v ρ σ ∧
+    (hR : RelZL Hc I v y w) : ∃ (u : OCol83.Idx I) (ρ : _) (σ : _), RZLk Hc u.val.card.pred v ρ σ ∧
       (W.template.onOrder (chι Hc 1 I u)).onVertex v ρ = y ∧
       (W.template.onOrder (lexSumEmb83 (chι Hc 0 I u) (chι Hc 2 I u))).onVertex v σ = w := by
   obtain ⟨u, l', g', hg', l'', q, hq, rfl, rfl, htag, hco⟩ := hR

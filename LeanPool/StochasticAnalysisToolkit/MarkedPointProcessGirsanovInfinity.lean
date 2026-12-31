@@ -260,8 +260,9 @@ theorem trim_eq_withDensity_limitProcess_of_uniformIntegrable {ℱ : Filtration 
   have hmart := martingale_of_localDensity hm hnn hρ
   set g := ℱ.limitProcess Λ μ
   have hgint : Integrable g μ :=
-    (Filtration.memLp_limitProcess_of_eLpNorm_bdd hUI.aestronglyMeasurable
-      hUI.iSup_eLpNorm_lt).integrable le_rfl
+    memLp_one_iff_integrable.mp
+      (Filtration.memLp_limitProcess_of_eLpNorm_bdd (𝓕 := ℱ)
+        hUI.aestronglyMeasurable hUI.iSup_eLpNorm_lt (by simp))
   have hg0 : 0 ≤ᵐ[μ] g := by
     filter_upwards [hmart.submartingale.ae_tendsto_limitProcess hUI.iSup_eLpNorm_lt] with x hx
     exact ge_of_tendsto' hx fun n => hnn n x
@@ -528,7 +529,7 @@ theorem exists_martingale_mppGirsanovDensityAt_uniformIntegrable_iff
   obtain ⟨L, hL, hmart⟩ := exists_martingale_mppGirsanovDensityAt hy hG hexpl
   exact ⟨L, hL, hmart,
     uniformIntegrable_iff_girsanovKernel_absolutelyContinuous hy hG hexpl
-      (fun t => hmart.1 t) hL⟩
+      (fun t => hmart.stronglyAdapted t) hL⟩
 
 end Infinity
 

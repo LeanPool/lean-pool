@@ -159,7 +159,7 @@ theorem descent_step
         (Real.exp_le_exp.2 (by nlinarith))
     have h2 : c * L * M ≤ c * (L * N) := by
       rw [mul_assoc]; gcongr
-    rw [add_mul, Real.exp_add, hB, Real.exp_nat_mul]
+    rw [add_mul, Real.exp_add, hB, Real.exp_natCast_mul]
     exact mul_le_mul (pow_le_pow_left₀ (by positivity) h1 d) (Real.exp_le_exp.2 h2) (by positivity)
       (by positivity)
   have hkey : (2 : ℝ) ^ (N ^ l) ≤ Real.exp (C * (L * N)) := by
@@ -182,7 +182,7 @@ theorem descent_step
           exact (by linarith [Real.add_one_le_exp 1] : (2 : ℝ) ≤ Real.exp 1).trans
             (Real.exp_le_exp.2 hLN)
       _ = Real.exp (C * (L * N)) := by
-          rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add,
+          rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_add,
             ← Real.exp_add,
             hC, hk, hE]
           push_cast; ring_nf

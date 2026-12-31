@@ -153,7 +153,7 @@ theorem serrin_slice_relative_bound : ∃ K : ℝ, 0 ≤ K ∧
       have h2 := hw2.eLpNorm_ne_top
       have h3 := hDw2.eLpNorm_ne_top
       finiteness
-    exact lt_of_le_of_lt hinterp hfin.lt_top
+    exact (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 (lt_of_le_of_lt hinterp hfin.lt_top)
   have hprod : (∫ x : Vec3, ‖u x‖ * ‖w x‖ * ‖Dw x‖) ≤ U * N * D := by
     have H1 : ENNReal.HolderTriple (ENNReal.ofReal 5) (ENNReal.ofReal (10 / 3))
         (ENNReal.ofReal 2) := serrin_holder_ofReal3 (by norm_num) (by norm_num) (by norm_num)

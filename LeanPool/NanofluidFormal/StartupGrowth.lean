@@ -493,7 +493,7 @@ theorem prop4_growth (hF : Drift F F' δ) (hε : 0 < ε) {μ L : ℝ} (hL : 2 �
   beta_reduce at hev hcs
   rw [hev] at hcs
   have he : exp (ε * (μ - μL) * t) ^ 2 = exp (2 * (ε * (μ - μL)) * t) := by
-    rw [← exp_nat_mul]; ring_nf
+    rw [← exp_natCast_mul]; ring_nf
   rw [mul_pow, he, neg_sq] at hcs
   rw [div_mul_eq_mul_div, div_le_iff₀ hA]
   linarith

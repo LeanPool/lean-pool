@@ -44,10 +44,10 @@ private theorem found_sum_uniforms {α β : Type*} :
       Finset.mem_toLeft, Finset.mem_toRight]
     exact ⟨fun h => ⟨fun a => h (.inl a), fun b => h (.inr b)⟩,
       fun ⟨hl, hr⟩ i => Sum.rec (motive := fun i => i ∈ s → Sum.elim f g i ∈ t i) hl hr i⟩
-  rw [Measure.map_apply hm (MeasurableSet.pi s.countable_toSet (fun i _ => ht i)), hpre,
-    Measure.prod_prod, Measure.infinitePi_pi _ (fun i _ => ht (.inl i)),
-    Measure.infinitePi_pi _ (fun i _ => ht (.inr i)),
-      Finset.prod_sum_eq_prod_toLeft_mul_prod_toRight]
+  rw [Measure.map_apply hm (MeasurableSet.pi s.countable_toSet ht), hpre, Measure.prod_prod,
+    Measure.infinitePi_pi _ (s := s.toLeft) (fun i hi => ht (.inl i) (Finset.mem_toLeft.mp hi)),
+    Measure.infinitePi_pi _ (s := s.toRight) (fun i hi => ht (.inr i) (Finset.mem_toRight.mp hi)),
+    Finset.prod_sum_eq_prod_toLeft_mul_prod_toRight]
 
 private theorem found_split_uniforms {α β : Type*} (e : α ⊕ β ≃ ℕ) :
     MeasurePreserving
@@ -83,7 +83,7 @@ theorem measurePreserving_freshEven_freshOdd :
 private theorem found_measurePreserving_freshHead_freshTail :
     MeasurePreserving (fun u : Fresh => (u 0, freshTail u)) freshLaw
       ((volume : Measure unitInterval).prod freshLaw) := by
-  let e : PUnit.{1} ⊕ ℕ ≃ ℕ := (Equiv.sumComm PUnit ℕ).trans Equiv.natSumPUnitEquivNat
+  let e : PUnit.{1} ⊕ ℕ ≃ ℕ := (Equiv.sumComm PUnit ℕ).trans Equiv.natEquivNatSumPUnit.symm
   have h := found_split_uniforms e
   have hEval :=
     measurePreserving_eval_infinitePi (fun _ : PUnit.{1} => (volume : Measure unitInterval))
@@ -100,15 +100,15 @@ private theorem found_measurable_freshIndex (k : ℕ) [NeZero k] :
     Measurable (freshIndex k) := by
   let truncate (n : ℕ) : Fin k := ⟨min n (k - 1), by have := NeZero.pos k; omega⟩
   exact (measurable_of_countable truncate).comp
-    ((measurable_subtype_coe.mul_const (k : ℝ)).nat_floor)
+    ((measurable_subtypeVal.mul_const (k : ℝ)).nat_floor)
 
 private theorem found_freshIndex_eq_iff (k : ℕ) [NeZero k] (j : Fin k)
     (s : unitInterval) (hs : s ≠ 1) :
     freshIndex k s = j ↔ (j : ℝ) / k ≤ (s : ℝ) ∧ (s : ℝ) < ((j : ℝ) + 1) / k := by
   have hk : (0 : ℝ) < k := by exact_mod_cast NeZero.pos k
   have hs' : (s : ℝ) < 1 :=
-    lt_of_le_of_ne s.2.2 (fun h => hs (Subtype.ext h))
-  have hs0 : 0 ≤ (s : ℝ) * k := mul_nonneg s.2.1 hk.le
+    lt_of_le_of_ne s.property.2 (fun h => hs (Subtype.ext h))
+  have hs0 : 0 ≤ (s : ℝ) * k := mul_nonneg s.property.1 hk.le
   have hfloor : ⌊(s : ℝ) * k⌋₊ < k :=
     (Nat.floor_lt hs0).2 (by simpa only [one_mul] using mul_lt_mul_of_pos_right hs' hk)
   rw [← Fin.val_inj]

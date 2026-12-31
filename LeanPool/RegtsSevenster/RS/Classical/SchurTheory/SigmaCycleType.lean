@@ -28,7 +28,7 @@ variable {I : Type*}
 private def eComp {β : I → Type*}
     (i : I) : β i ≃ {x : Σ j, β j // x.1 = i} where
   toFun b := ⟨⟨i, b⟩, rfl⟩
-  invFun x := cast (congrArg β x.2) x.1.2
+  invFun x := cast (congrArg β x.property) x.val.2
   left_inv b := by simp
   right_inv := by
     rintro ⟨⟨j, b⟩, rfl : j = i⟩

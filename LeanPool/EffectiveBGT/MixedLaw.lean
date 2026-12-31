@@ -143,7 +143,7 @@ def flat (t : Alphabet T) : Choice T :=
 open Classical in
 /-- The equal-weight mixture of two choices on the same alphabet. -/
 def mix (P Q : Choice T) : Choice T :=
-  ⟨P.law.mix Q.law 1 one_pos, by rw [Law.mix_dom, P.dom, Q.dom, union_idempotent],
+  ⟨P.law.mix Q.law 1 one_pos, by rw [Law.mix_dom, P.dom, Q.dom, union_self],
     Law.mix_symm _ _ P.sym Q.sym _⟩
 
 open Classical in

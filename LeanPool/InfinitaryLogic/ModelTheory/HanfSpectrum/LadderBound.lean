@@ -52,20 +52,20 @@ private theorem mk_level_le_beth [Countable (Index α)] (h : IsLadderModel α (M
   by_cases hcov : ∃ i' : Index α, i' ⋖ i
   · obtain ⟨i', hi'⟩ := hcov
     have hinj : Function.Injective (fun x : {x : M // Level α i x} =>
-        {y : {y : M // Level α i' y} | Edge α y.1 x.1}) := by
+        {y : {y : M // Level α i' y} | Edge α y.val x.val}) := by
       intro x₁ x₂ h12
-      have h12' : {y : {y : M // Level α i' y} | Edge α y.1 x₁.1}
-          = {y : {y : M // Level α i' y} | Edge α y.1 x₂.1} := h12
-      refine Subtype.ext (h.ext x₁.1 x₂.1 fun y => ?_)
+      have h12' : {y : {y : M // Level α i' y} | Edge α y.val x₁.val}
+          = {y : {y : M // Level α i' y} | Edge α y.val x₂.val} := h12
+      refine Subtype.ext (h.ext x₁.val x₂.val fun y => ?_)
       constructor
       · intro hy
-        have hmem : (⟨y, h.pred_down hi' x₁.1 y x₁.2 hy⟩ : {y : M // Level α i' y}) ∈
-            {y : {y : M // Level α i' y} | Edge α y.1 x₁.1} := hy
+        have hmem : (⟨y, h.pred_down hi' x₁.val y x₁.property hy⟩ : {y : M // Level α i' y}) ∈
+            {y : {y : M // Level α i' y} | Edge α y.val x₁.val} := hy
         rw [h12'] at hmem
         exact hmem
       · intro hy
-        have hmem : (⟨y, h.pred_down hi' x₂.1 y x₂.2 hy⟩ : {y : M // Level α i' y}) ∈
-            {y : {y : M // Level α i' y} | Edge α y.1 x₂.1} := hy
+        have hmem : (⟨y, h.pred_down hi' x₂.val y x₂.property hy⟩ : {y : M // Level α i' y}) ∈
+            {y : {y : M // Level α i' y} | Edge α y.val x₂.val} := hy
         rw [← h12'] at hmem
         exact hmem
     calc Cardinal.mk {x : M // Level α i x}
@@ -83,15 +83,15 @@ private theorem mk_level_le_beth [Countable (Index α)] (h : IsLadderModel α (M
       · intro b hb
         exact hcov ⟨b, hb⟩
     have hsub : {x : M | Level α i x} ⊆
-        ⋃ i' : {i' : Index α // i' < i}, {x : M | Level α i'.1 x} := by
+        ⋃ i' : {i' : Index α // i' < i}, {x : M | Level α i'.val x} := by
       intro x hx
       obtain ⟨i', hi'lt, hi'x⟩ := h.limit_covered hlim x hx
       exact Set.mem_iUnion.mpr ⟨⟨i', hi'lt⟩, hi'x⟩
     refine le_trans (Cardinal.mk_le_mk_of_subset hsub) ?_
     refine FirstOrder.HanfLadder.mk_iUnion_le_of_countable (Cardinal.aleph0_le_beth _) ?_
     intro i'
-    exact le_trans (IH i'.1 i'.2)
-      (Cardinal.beth_le_beth.mpr (idxVal_lt_idxVal_iff.mpr i'.2).le)
+    exact le_trans (IH i'.val i'.property)
+      (Cardinal.beth_le_beth.mpr (idxVal_lt_idxVal_iff.mpr i'.property).le)
 
 /-- **The ladder upper bound**: every model of the six clauses has size at most `ℶ_{α+1}`. -/
 theorem mk_le_beth_of_isLadderModel [Countable (Index α)] (h : IsLadderModel α (M := M)) :

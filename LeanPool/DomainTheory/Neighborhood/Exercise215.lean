@@ -273,7 +273,7 @@ theorem openToMap_mapToOpen (f : ApproximableMap V O) :
 correspondence with the
 approximable mappings `𝒟 → 𝒪`, via `U ↦ openToMap U` and `f ↦ {x ∣ f(x) = ⊤}`. -/
 def openSetEquivMap : {U : Set V.Element // IsOpen U} ≃ ApproximableMap V O where
-  toFun U := openToMap V U.1 U.2
+  toFun U := openToMap V U.val U.property
   invFun f := ⟨mapToOpen V f, isOpen_mapToOpen V f⟩
   left_inv := by
     rintro ⟨U, hU⟩

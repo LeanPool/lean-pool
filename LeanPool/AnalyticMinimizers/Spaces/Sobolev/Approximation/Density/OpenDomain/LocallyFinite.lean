@@ -35,7 +35,7 @@ theorem contDiffOn_finsum_of_locallyFinite {n : ℕ} {ι F : Type*}
       (fun x : Ω ↦ ∑ᶠ i, f i x) := by
     apply contMDiff_finsum
     · intro i
-      exact (hf i).contMDiff.comp contMDiff_subtype_val
+      exact (hf i).contMDiff.comp contMDiff_subtypeVal
     · exact hfin
   intro x hx
   exact ((contMDiffAt_subtype_iff (U := Ω) (f := fun x : ℝ^n ↦ ∑ᶠ i, f i x)).mp

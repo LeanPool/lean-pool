@@ -304,7 +304,7 @@ theorem Li2circ_partes (θ : ℝ) :
   rw [Complex.ofReal_tsum, Complex.ofReal_tsum, ← tsum_mul_right, ← hA.tsum_add hB]
   congr 1
   funext n
-  rw [← Complex.exp_nat_mul, ← mul_assoc, ← Complex.ofReal_natCast, ← Complex.ofReal_mul,
+  rw [← Complex.exp_natCast_mul, ← mul_assoc, ← Complex.ofReal_natCast, ← Complex.ofReal_mul,
     Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
   push_cast
   ring

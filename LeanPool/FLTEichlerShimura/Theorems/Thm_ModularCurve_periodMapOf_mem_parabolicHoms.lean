@@ -132,7 +132,7 @@ theorem isParabolicHom_periodHom {Γ : Subgroup SL(2, ℤ)} {f : CuspForm Γ 2} 
   obtain ⟨ε, δ, n, hε, hγeq⟩ :=
     ModularGroup.exists_eq_conj_T_zpow_of_trace_sq_eq_four (γ : SL(2, ℤ)) hγ
   obtain ⟨L, hL⟩ := hF.2.2.2 δ
-  have hmem : ε * (δ * ModularGroup.T ^ n * δ⁻¹) ∈ Γ := by rw [← hγeq]; exact γ.2
+  have hmem : ε * (δ * ModularGroup.T ^ n * δ⁻¹) ∈ Γ := by rw [← hγeq]; exact γ.property
   have hγ' : γ = ⟨_, hmem⟩ := Subtype.ext hγeq
   rw [IsEquivariantPrimitive.periodHom_apply, hγ']
   exact period_eq_zero hF.2.2.1 δ hL n ε hε hmem

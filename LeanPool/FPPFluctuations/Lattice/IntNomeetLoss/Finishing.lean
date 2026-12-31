@@ -30,7 +30,7 @@ theorem int_nomeet_integrated_loss
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (n : ℕ+) (t γ h ξ M δ : ℝ) (m : ℕ) (I J Y : Set ℝ)
     (hN : 2 ≤ intNomeetLength n h) (hM : 0 ≤ M) (hδ : 0 ≤ δ)
-    (hb : |intNomeetTilt μ n t γ| < μ.1 (pt2 0 1))
+    (hb : |intNomeetTilt μ n t γ| < μ.val (pt2 0 1))
     (ℓ : ℝ → ℝ≥0∞) (hℓ : Measurable ℓ) (hfinite : (∫⁻ c, ℓ c) < ⊤) :
     let q := scaleR μ (n : ℕ) t
     let N := intNomeetLength n h

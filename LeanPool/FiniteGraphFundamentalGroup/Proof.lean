@@ -38,7 +38,7 @@ variable {V : Type u} [Quiver.{u} V]
 def totalEquiv (T : WideSubquiver V) :
     Quiver.Total T ≃ Σ a : V, Σ b : V, {e : a ⟶ b // e ∈ T a b} where
   toFun e := ⟨e.left, e.right, ⟨e.hom.val, e.hom.property⟩⟩
-  invFun e := ⟨e.1, e.2.1, ⟨e.2.2.1, e.2.2.2⟩⟩
+  invFun e := ⟨e.1, e.2.1, ⟨e.2.2.val, e.2.2.property⟩⟩
   left_inv e := by cases e; rfl
   right_inv e := by cases e; rfl
 
@@ -90,7 +90,7 @@ noncomputable instance symmetrifyHomFintype [∀ a b : V, Fintype (a ⟶ b)]
 def wideTotalEquiv {V : Type u} [Quiver.{u} V] (H : WideSubquiver V) :
     Quiver.Total H ≃ (wideSubquiverEquivSetTotal H : Set (Quiver.Total V)) where
   toFun e := ⟨⟨e.left, e.right, e.hom.val⟩, e.hom.property⟩
-  invFun e := ⟨e.1.left, e.1.right, ⟨e.1.hom, e.2⟩⟩
+  invFun e := ⟨e.val.left, e.val.right, ⟨e.val.hom, e.property⟩⟩
   left_inv e := by cases e; rfl
   right_inv e := by cases e; rfl
 
@@ -110,8 +110,8 @@ lemma exists_last_data (T : WideSubquiver V) [Arborescence T]
 /-- The penultimate vertex, prefix path, and last edge of the rooted path to a non-root vertex. -/
 noncomputable def lastData (T : WideSubquiver V) [Arborescence T]
     (b : {b : T // b ≠ root T}) :
-    Σ a : T, Path (root T) a × (a ⟶ b.1) :=
-  Classical.choice (exists_last_data T (b := b.1) b.2)
+    Σ a : T, Path (root T) a × (a ⟶ b.val) :=
+  Classical.choice (exists_last_data T (b := b.val) b.property)
 
 lemma default_path_length_root (T : WideSubquiver V) [Arborescence T]
     (b : T) (h : b = root T) : (default : Path (root T) b).length = 0 := by
@@ -133,7 +133,7 @@ noncomputable def treeEdgeEquiv (T : WideSubquiver V) [Arborescence T] :
   toFun e := ⟨e.right, target_ne_root T e⟩
   invFun b :=
     let d := lastData T b
-    ⟨d.1, b.1, d.2.2⟩
+    ⟨d.1, b.val, d.2.2⟩
   left_inv e := by
     let b : {b : T // b ≠ root T} := ⟨e.right, target_ne_root T e⟩
     let d := lastData T b

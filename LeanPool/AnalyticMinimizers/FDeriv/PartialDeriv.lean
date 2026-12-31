@@ -350,9 +350,7 @@ theorem partialDeriv_neg
     {i : Fin n} {f : ℝ^n → E}
     {x : ℝ^n} :
     (∂[i] (-f)) x = -(∂[i] f) x := by
-  simpa [partialDeriv] using
-    congrArg (fun L ↦ L (EuclideanSpace.single i (1 : ℝ)))
-      (fderiv_neg (𝕜 := ℝ) (f := f) (x := x))
+  simp [partialDeriv]
 
 /-- `partialDeriv_neg` for a function written as `fun y ↦ -f y`. -/
 theorem partialDeriv_fun_neg

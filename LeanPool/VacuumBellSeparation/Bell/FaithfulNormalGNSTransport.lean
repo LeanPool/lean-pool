@@ -44,7 +44,7 @@ def faithfulTransportEquivOfRange {A B : Type*}
   · intro a b hab
     exact hπ (congrArg (fun z : S => (z : B)) hab)
   · intro b
-    have hb : (b : B) ∈ π.range := by rw [← hS]; exact b.2
+    have hb : (b : B) ∈ π.range := by rw [← hS]; exact b.property
     obtain ⟨a, ha⟩ := hb
     exact ⟨a, Subtype.ext ha⟩
 

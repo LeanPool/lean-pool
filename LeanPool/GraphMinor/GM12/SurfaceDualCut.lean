@@ -126,8 +126,8 @@ theorem exists_crosscut_sides (hS : IsClosedSurface S) {p : Set S} (hp : IsOpenD
       induction y using OnePoint.rec with
       | infty => exact absurd hinfF (disjoint_left.mp (hsub hC) hy)
       | coe y =>
-        change collapse p y.1 ∈ C
-        rw [collapse_of_mem y.2]
+        change collapse p y.val ∈ C
+        rw [collapse_of_mem y.property]
         exact hy
   have hsconn : ∀ {C : Set (OnePoint p)}, C ∈ componentsIn (univ \ F) → IsPreconnected (side C)
     := by
@@ -184,7 +184,7 @@ theorem exists_crosscut_sides (hS : IsClosedSurface S) {p : Set S} (hp : IsOpenD
     refine ⟨Δ, ?_, hΔ, hb⟩
     obtain ⟨y, hy⟩ : G.Nonempty := by
       obtain ⟨φ⟩ := hG
-      exact ⟨_, (φ 1).2⟩
+      exact ⟨_, (φ 1).property⟩
     have hyΔ : y ∈ Δ := GraphMinor.Surface.discBd_subset Δ (hb.symm.subset hy)
     have hΔc : IsPreconnected Δ := by
       obtain ⟨h, g, c'⟩ := hΔ.exists_isChart
@@ -208,7 +208,7 @@ theorem exists_crosscut_sides (hS : IsClosedSurface S) {p : Set S} (hp : IsOpenD
       exact mem_closure_image (continuousAt_uncollapse z ⟨a t, hat⟩) hmem
     have hdense : (univ : Set I) ⊆ closure (Ioo (0 : I) 1) := by
       rw [closure_Ioo (by norm_num : (0 : I) ≠ 1)]
-      exact fun t _ => ⟨t.2.1, t.2.2⟩
+      exact fun t _ => ⟨t.property.1, t.property.2⟩
     rintro _ ⟨t, rfl⟩
     exact closure_minimal hIoo isClosed_closure (image_closure_subset_closure_image ha
       (mem_image_of_mem a (hdense (mem_univ t))))

@@ -37,17 +37,17 @@ theorem isPathConnected_image_Ioo {γ : I → S} (hγ : Continuous γ) {a b : I}
     IsPathConnected (γ '' Ioo a b) := by
   let g : ℝ → S := fun x => γ (projIcc 0 1 zero_le_one x)
   have hg : Continuous g := hγ.comp continuous_projIcc
-  have heq : γ '' Ioo a b = g '' Ioo a.1 b.1 := by
+  have heq : γ '' Ioo a b = g '' Ioo a.val b.val := by
     ext x
     constructor
     · rintro ⟨t, ht, rfl⟩
-      exact ⟨t.1, ⟨ht.1, ht.2⟩, by simp [g]⟩
+      exact ⟨t.val, ⟨ht.1, ht.2⟩, by simp [g]⟩
     · rintro ⟨t, ht, rfl⟩
-      have hm : t ∈ Icc (0 : ℝ) 1 := ⟨a.2.1.trans ht.1.le, ht.2.le.trans b.2.2⟩
+      have hm : t ∈ Icc (0 : ℝ) 1 := ⟨a.property.1.trans ht.1.le, ht.2.le.trans b.property.2⟩
       refine ⟨⟨t, hm⟩, ⟨ht.1, ht.2⟩, ?_⟩
       simp only [g, projIcc_of_mem zero_le_one hm]
   rw [heq]
-  exact ((convex_Ioo a.1 b.1).isPathConnected (nonempty_Ioo.mpr hab)).image hg
+  exact ((convex_Ioo a.val b.val).isPathConnected (nonempty_Ioo.mpr hab)).image hg
 
 /-- The closure of the piece of a curve over an open interval is the piece over the closed interval.
 -/

@@ -6,7 +6,7 @@ Authors: AbPh project (AI-generated Lean proofs)
 module
 
 public import LeanPool.C173.C173PastIncrement
-public import TauCeti.Probability.BrownianMotion.WeightedQuadraticVariation
+public import TauCeti.Probability.BrownianMotion.WeightedQuadraticVariation.Basic
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.Tactic
 

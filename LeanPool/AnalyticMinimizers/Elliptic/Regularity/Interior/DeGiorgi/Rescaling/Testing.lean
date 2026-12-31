@@ -32,7 +32,7 @@ theorem interiorVariableCoeffForm_testFunction_eq_integral
     (A : Fin n → Fin n → DerivLp n ∞ Ω) (u : H¹(Ω)) (φ : TestFunctionOn n Ω) :
     interiorVariableCoeffForm (multiplicationCoefficientOperator A) u (testFunctionToH10 φ) =
       ∑ i, ∑ j, ∫ x, A i j x * wkpCoordinateCLM (singleDerivIndex n j) u x *
-        (∂[i] φ.1.toFun) x ∂domainMeasure n Ω := by
+        (∂[i] φ.val.toFun) x ∂domainMeasure n Ω := by
   rw [interiorVariableCoeffForm_apply]
   apply Finset.sum_congr rfl
   intro i _
@@ -55,8 +55,8 @@ theorem isInteriorWeakDivergenceSolution_iff_testFunctions
     IsInteriorWeakDivergenceSolution A f u ↔
       ∀ φ : TestFunctionOn n Ω,
         (∑ i, ∑ j, ∫ x, A i j x * wkpCoordinateCLM (singleDerivIndex n j) u x *
-          (∂[i] φ.1.toFun) x ∂domainMeasure n Ω) =
-            ∫ x, f x * φ.1.toFun x ∂domainMeasure n Ω := by
+          (∂[i] φ.val.toFun) x ∂domainMeasure n Ω) =
+            ∫ x, f x * φ.val.toFun x ∂domainMeasure n Ω := by
   constructor
   · intro hu φ
     have h := hu.equation (testFunctionToH10 φ)
@@ -84,9 +84,9 @@ def scaledBallTestFunction (z : ℝ^n) {a : ℝ} (ha : 0 < a) (r : ℝ)
     (φ : TestFunctionOn n (ball (0 : ℝ^n) r)) : TestFunctionOn n (ball z (a * r)) :=
   ⟨TestFunction.precompProper (ballHomeomorph z ha).symm
       (contDiff_scaledBallChart_symm z ha r ⊤)
-      (ballHomeomorph z ha).symm.isProperMap φ.1, by
+      (ballHomeomorph z ha).symm.isProperMap φ.val, by
     intro x hx
-    have hφ := φ.2 (tsupport_comp_subset_preimage φ.1
+    have hφ := φ.property (tsupport_comp_subset_preimage φ.val
       (ballHomeomorph z ha).symm.continuous hx)
     have h := (image_ball_mul z ha r).subset ⟨(ballHomeomorph z ha).symm x, hφ, rfl⟩
     simpa only [Homeomorph.apply_symm_apply] using h⟩
@@ -94,24 +94,24 @@ def scaledBallTestFunction (z : ℝ^n) {a : ℝ} (ha : 0 < a) (r : ℝ)
 /-- The transported test recovers its original value after the affine map. -/
 theorem scaledBallTestFunction_apply (z : ℝ^n) {a : ℝ} (ha : 0 < a) (r : ℝ)
     (φ : TestFunctionOn n (ball (0 : ℝ^n) r)) (y : ℝ^n) :
-    (scaledBallTestFunction z ha r φ).1 (ballHomeomorph z ha y) = φ.1 y := by
-  change φ.1 ((ballHomeomorph z ha).symm (ballHomeomorph z ha y)) = _
+    (scaledBallTestFunction z ha r φ).val (ballHomeomorph z ha y) = φ.val y := by
+  change φ.val ((ballHomeomorph z ha).symm (ballHomeomorph z ha y)) = _
   rw [Homeomorph.symm_apply_apply]
 
 /-- Derivatives of the transported test carry the reciprocal spatial scale. -/
 theorem partialDeriv_scaledBallTestFunction (z : ℝ^n) {a : ℝ} (ha : 0 < a) (r : ℝ)
     (φ : TestFunctionOn n (ball (0 : ℝ^n) r)) (i : Fin n) (y : ℝ^n) :
-    (∂[i] (scaledBallTestFunction z ha r φ).1.toFun) (ballHomeomorph z ha y) =
-      a⁻¹ * (∂[i] φ.1.toFun) y := by
+    (∂[i] (scaledBallTestFunction z ha r φ).val.toFun) (ballHomeomorph z ha y) =
+      a⁻¹ * (∂[i] φ.val.toFun) y := by
   let T := ballHomeomorph z ha
   have hi : HasFDerivAt (fun x ↦ T.symm x)
       (a⁻¹ • ContinuousLinearMap.id ℝ (ℝ^n)) (T y) := by
     simp only [T, ballHomeomorph_symm_apply]
     exact ((hasFDerivAt_id (ballHomeomorph z ha y)).sub_const z).const_smul a⁻¹
-  have hφ := (φ.1.contDiff.differentiable (by simp)).differentiableAt
+  have hφ := (φ.val.contDiff.differentiable (by simp)).differentiableAt
     (x := T.symm (T y)) |>.hasFDerivAt
   have hc := hφ.comp (T y) hi
-  change fderiv ℝ (⇑φ.1 ∘ ⇑T.symm) (T y) (EuclideanSpace.single i 1) = _
+  change fderiv ℝ (⇑φ.val ∘ ⇑T.symm) (T y) (EuclideanSpace.single i 1) = _
   rw [hc.fderiv, ContinuousLinearMap.comp_apply, smul_apply,
     ContinuousLinearMap.id_apply, map_smul, smul_eq_mul]
   simp only [T, Homeomorph.symm_apply_apply, PDE.partialDeriv]

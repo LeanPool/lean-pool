@@ -23,8 +23,8 @@ open Links
 /-- On plain couples, the extra flower-label condition is void. -/
 def genDecorationEquivDecR {G : Garden 2} (hG : IsCouple G) (d : ℕ) :
     GenDecoration G d (fun _ => 0) 0 ≃ DecR G (Fin d → ℤ) 0 where
-  toFun κ := ⟨κ.1,κ.2.1,κ.2.2.1⟩
-  invFun κ := ⟨κ.1,κ.2.1,κ.2.2,fun ℓ hf => by
+  toFun κ := ⟨κ.val,κ.property.1,κ.property.2.1⟩
+  invFun κ := ⟨κ.val,κ.property.1,κ.property.2,fun ℓ hf => by
     have hn := hG.1 ℓ
     unfold Garden.IsFlower at hf
     rw [hn] at hf

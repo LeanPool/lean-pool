@@ -194,7 +194,7 @@ private lemma exists_frobAlgEquiv {L : Type*} [Field L] [IsAlgClosed L]
   have hbij : Function.Bijective (frobenius (ResidueField A) ℓ) := by
     rw [hcoe]
     exact pow_residueChar_bijective hℓ hA
-  refine ⟨AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective _ hbij)
+  refine ⟨AlgEquiv.ofCommutes (e := RingEquiv.ofBijective _ hbij)
     (fun c => ringHom_fix_zmod (frobenius (ResidueField A) ℓ) c), fun z => frobenius_def ℓ z⟩
 
 theorem solution

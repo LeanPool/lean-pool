@@ -47,7 +47,7 @@ private theorem exists_initial_interval_avoiding_closed
   apply hsub
   change dist s (0 : I) < ε
   change |(s : ℝ) - 0| < ε
-  rw [sub_zero, abs_of_nonneg s.2.1]
+  rw [sub_zero, abs_of_nonneg s.property.1]
   have hst' : (s : ℝ) ≤ min (ε / 2) (1 / 2) := hst
   have hsε : (s : ℝ) ≤ ε / 2 := hst'.trans (min_le_left _ _)
   linarith

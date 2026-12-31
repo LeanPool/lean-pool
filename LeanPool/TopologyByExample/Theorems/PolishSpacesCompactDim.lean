@@ -48,8 +48,8 @@ variable {X : Type u} [TopologicalSpace X]
 private theorem punctiform_subtype [PunctiformSpace X] (S : Set X) : PunctiformSpace S := by
   refine ⟨fun K hKcmp hKconn a ha b hb ↦ ?_⟩
   have hsub : (Subtype.val '' K).Subsingleton :=
-    PunctiformSpace.out _ (hKcmp.image continuous_subtype_val)
-      (hKconn.image Subtype.val continuous_subtype_val.continuousOn)
+    PunctiformSpace.out _ (hKcmp.image continuous_subtypeVal)
+      (hKconn.image Subtype.val continuous_subtypeVal.continuousOn)
   exact Subtype.ext (hsub ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩)
 
 /-- A closed subspace of a σ-compact space is σ-compact. -/
@@ -78,14 +78,14 @@ private theorem baireSpace_of_isOpen [BaireSpace X] {U : Set X} (hUo : IsOpen U)
   refine ⟨fun f hfo hfd ↦ ?_⟩
   let g : ℕ → Set X := fun n ↦ (Subtype.val '' f n) ∪ (closure U)ᶜ
   have hgo : ∀ n, IsOpen (g n) := fun n ↦
-    (hUo.isOpenMap_subtype_val _ (hfo n)).union isClosed_closure.isOpen_compl
+    (hUo.isOpenMap_subtypeVal _ (hfo n)).union isClosed_closure.isOpen_compl
   have hgd : ∀ n, Dense (g n) := fun n ↦ by
     rw [dense_iff_inter_open]
     intro W hWo hWne
     by_cases hWU : (W ∩ U).Nonempty
     · obtain ⟨x, hxW, hxU⟩ := hWU
       obtain ⟨y, hyW, hyf⟩ := (hfd n).inter_open_nonempty (Subtype.val ⁻¹' W)
-        (hWo.preimage continuous_subtype_val) ⟨⟨x, hxU⟩, hxW⟩
+        (hWo.preimage continuous_subtypeVal) ⟨⟨x, hxU⟩, hxW⟩
       exact ⟨y.val, hyW, Or.inl ⟨y, hyf, rfl⟩⟩
     · rw [not_nonempty_iff_eq_empty] at hWU
       obtain ⟨x, hxW⟩ := hWne
@@ -99,7 +99,7 @@ private theorem baireSpace_of_isOpen [BaireSpace X] {U : Set X} (hUo : IsOpen U)
   rw [dense_iff_inter_open]
   intro V hVo hVne
   obtain ⟨y₀, hy₀⟩ := hVne
-  have hV'o : IsOpen (Subtype.val '' V) := hUo.isOpenMap_subtype_val _ hVo
+  have hV'o : IsOpen (Subtype.val '' V) := hUo.isOpenMap_subtypeVal _ hVo
   obtain ⟨x, ⟨y, hyV, rfl⟩, hxint⟩ := hdense.inter_open_nonempty (Subtype.val '' V) hV'o
     ⟨y₀.val, y₀, hy₀, rfl⟩
   refine ⟨y, hyV, mem_iInter.2 fun n ↦ ?_⟩
@@ -127,7 +127,7 @@ theorem connected_t2_punctiform_not_nowhereLocallyCompact_subsingleton
   have _ : CompactSpace K := isCompact_iff_compactSpace.1 hKcmp
   have _ : RegularSpace K := inferInstance
   let xK : K := ⟨x, hVK hxV⟩
-  have hV'o : IsOpen (Subtype.val ⁻¹' V : Set K) := hVo.preimage continuous_subtype_val
+  have hV'o : IsOpen (Subtype.val ⁻¹' V : Set K) := hVo.preimage continuous_subtypeVal
   obtain ⟨F', hxF'nhds, hF'c, hF'V'⟩ :=
     exists_mem_nhds_isClosed_subset (hV'o.mem_nhds (show xK ∈ Subtype.val ⁻¹' V from hxV))
   let U' : Set K := interior F'
@@ -151,7 +151,7 @@ theorem connected_t2_punctiform_not_nowhereLocallyCompact_subsingleton
         exact hzG
     rw [hUV]
     exact hGo.inter hVo
-  have hFcmp : IsCompact F := hF'c.isCompact.image continuous_subtype_val
+  have hFcmp : IsCompact F := hF'c.isCompact.image continuous_subtypeVal
   have hFV : F ⊆ V := by
     rintro z ⟨w, hw, rfl⟩
     exact hF'V' hw
@@ -163,12 +163,12 @@ theorem connected_t2_punctiform_not_nowhereLocallyCompact_subsingleton
   have _ : PunctiformSpace F := punctiform_subtype F
   have _ : TotallyDisconnectedSpace F := compact_t2_punctiform_totallyDisconnected
   let xF : F := ⟨x, hxF⟩
-  have hU_Fo : IsOpen (Subtype.val ⁻¹' U : Set F) := hUo.preimage continuous_subtype_val
+  have hU_Fo : IsOpen (Subtype.val ⁻¹' U : Set F) := hUo.preimage continuous_subtypeVal
   obtain ⟨W', hW'cl, hxW', hW'U⟩ := exists_clopen_of_closed_subset_open (X := F)
     (isClosed_singleton (x := xF)) hU_Fo (singleton_subset_iff.2 hxU)
   let W : Set X := Subtype.val '' W'
   have hWc : IsClosed W :=
-    (hW'cl.isClosed.isCompact.image continuous_subtype_val).isClosed
+    (hW'cl.isClosed.isCompact.image continuous_subtypeVal).isClosed
   have hWo : IsOpen W := by
     obtain ⟨G, hGo, hGpre⟩ := isOpen_induced_iff.1 hW'cl.isOpen
     have hWU : W = G ∩ U := by
@@ -231,15 +231,15 @@ private theorem extend_closed_pair_punctiform [NormalSpace X] [T2Space X] [Punct
   have _ : PunctiformSpace D := punctiform_subtype D
   have _ : TotallyDisconnectedSpace D := compact_t2_punctiform_totallyDisconnected
   obtain ⟨C, hC, hAC, hCB⟩ := exists_clopen_of_closed_subset_open (X := D)
-    (p.closed_left.preimage continuous_subtype_val)
-    (p.closed_right.preimage continuous_subtype_val).isOpen_compl
+    (p.closed_left.preimage continuous_subtypeVal)
+    (p.closed_right.preimage continuous_subtypeVal).isOpen_compl
     (fun y hy hz ↦ p.disjoint.le_bot ⟨hy, hz⟩)
   let L : Set X := p.left ∪ (Subtype.val '' C)
   let R : Set X := p.right ∪ (Subtype.val '' Cᶜ)
   have hL : IsClosed L := p.closed_left.union
-    (hC.isClosed.isCompact.image continuous_subtype_val).isClosed
+    (hC.isClosed.isCompact.image continuous_subtypeVal).isClosed
   have hR : IsClosed R := p.closed_right.union
-    (hC.compl.isClosed.isCompact.image continuous_subtype_val).isClosed
+    (hC.compl.isClosed.isCompact.image continuous_subtypeVal).isClosed
   have hdis : Disjoint L R := by
     refine Set.disjoint_left.2 fun x hx hy ↦ ?_
     rcases hx with hx | hx <;> rcases hy with hy | hy
@@ -439,7 +439,7 @@ private theorem normal_open_disjoint_cover_of_closed_zd_lindelof [NormalSpace X]
     simp only [mem_iUnion, mem_preimage, mem_univ, iff_true]
     exact mem_iUnion.1 (hLU y.property)
   obtain ⟨C', hC'o, hC'sub, hC'cov, hC'ord⟩ := zeroDimensional_lindelof_coveringDimLe_zero (X := L)
-    m (fun i ↦ Subtype.val ⁻¹' U i) (fun i ↦ (hUo i).preimage continuous_subtype_val) hcovL
+    m (fun i ↦ Subtype.val ⁻¹' U i) (fun i ↦ (hUo i).preimage continuous_subtypeVal) hcovL
   have hC'disj : Pairwise (Disjoint on C') := by
     intro i₁ i₂ hne
     refine Set.disjoint_left.2 fun y hy₁ hy₂ ↦ ?_
@@ -546,7 +546,7 @@ theorem sigmaCompact_regular_t1_hasCountableDispersionSet_dimAtMostOne
       rintro _ ⟨y, _, rfl⟩
       exact hLall_sub_Dc y.property
     have hconn : IsPreconnected (Subtype.val '' s) :=
-      hs.image Subtype.val continuous_subtype_val.continuousOn
+      hs.image Subtype.val continuous_subtypeVal.continuousOn
     exact Subtype.ext (hDtd _ hsub hconn ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩)
   have _ : PunctiformSpace Lall := totallyDisconnected_punctiform
   have _ : ZeroDimensionalSpace Lall := sigmaCompact_regular_t1_punctiform_zeroDimensional
@@ -626,14 +626,14 @@ private theorem isClosed_of_homeomorph_invariant
       rw [mem_closure_iff]
       intro W hWo hzW
       obtain ⟨⟨w, hwU⟩, hwW, hwD₁⟩ := hD₁d.inter_open_nonempty (Subtype.val ⁻¹' W)
-        (hWo.preimage continuous_subtype_val) ⟨⟨z, hz⟩, hzW⟩
+        (hWo.preimage continuous_subtypeVal) ⟨⟨z, hz⟩, hzW⟩
       exact ⟨w, hwW, ⟨w, hwU⟩, hwD₁, rfl⟩
     have h2 : (closure U)ᶜ ⊆ closure (Subtype.val '' D₂) := by
       intro z hz
       rw [mem_closure_iff]
       intro W hWo hzW
       obtain ⟨⟨w, hwc⟩, hwW, hwD₂⟩ := hD₂d.inter_open_nonempty (Subtype.val ⁻¹' W)
-        (hWo.preimage continuous_subtype_val) ⟨⟨z, hz⟩, hzW⟩
+        (hWo.preimage continuous_subtypeVal) ⟨⟨z, hz⟩, hzW⟩
       exact ⟨w, hwW, ⟨w, hwc⟩, hwD₂, rfl⟩
     rw [closure_union]
     exact eq_univ_of_forall fun z ↦ by
@@ -689,9 +689,9 @@ theorem sigmaCompact_secondCountable_t2_baire_cdh_locallyCompact
   have _ : NowhereLocallyCompactSpace F := by
     rw [nowhereLocallyCompactSpace_iff_no_compact_nhds]
     rintro x ⟨K', hK'nhds, hK'cmp⟩
-    have hKcmp : IsCompact (Subtype.val '' K') := hK'cmp.image continuous_subtype_val
+    have hKcmp : IsCompact (Subtype.val '' K') := hK'cmp.image continuous_subtypeVal
     have hKnhds : Subtype.val '' K' ∈ 𝓝 x.val :=
-      hFo.isOpenMap_subtype_val.image_mem_nhds hK'nhds
+      hFo.isOpenMap_subtypeVal.image_mem_nhds hK'nhds
     exact x.property ⟨Subtype.val '' K', hKnhds, hKcmp⟩
   have hFemp : IsEmpty F := sigmaCompact_t2_baire_nowhereLocallyCompact_isEmpty
   have _ : WeaklyLocallyCompactSpace X := by

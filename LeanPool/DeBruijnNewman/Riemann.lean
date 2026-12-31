@@ -100,7 +100,7 @@ lemma hasDerivAt_gT₁ (n : ℕ) (u : ℝ) : HasDerivAt (gT₁ n) (gT₂ n u) u 
 lemma gT₂_sub_gT (n : ℕ) (u : ℝ) : gT₂ n u - gT n u = 8 * φterm u n := by
   unfold gT₂ gT φterm
   have h9 : Real.exp (9 * u) = Real.exp (4 * u) ^ 2 * Real.exp u := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]; push_cast; ring_nf
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]; push_cast; ring_nf
   have h5 : Real.exp (5 * u) = Real.exp (4 * u) * Real.exp u := by
     rw [← Real.exp_add]; ring_nf
   rw [h9, h5]
@@ -323,7 +323,7 @@ lemma abs_gT_all_le {u : ℝ} (hu : 0 ≤ u) (n : ℕ) :
     unfold gT
     exact mul_le_mul_of_nonneg_left hexp (Real.exp_pos u).le
   have hE2 : E ^ 2 * Real.exp u = Real.exp (9 * u) := by
-    rw [hE_def, ← Real.exp_nat_mul, ← Real.exp_add]
+    rw [hE_def, ← Real.exp_natCast_mul, ← Real.exp_add]
     push_cast
     ring_nf
   have hm2 : m ^ 2 = ((n : ℝ) + 1) ^ 4 := by rw [hm_def]; ring

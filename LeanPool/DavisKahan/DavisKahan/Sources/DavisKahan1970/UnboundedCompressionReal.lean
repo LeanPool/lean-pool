@@ -139,7 +139,7 @@ def complexifyUnboundedCompressionTrialData
       rw [mem_complexifySubmodule]
       exact ⟨hperp _, hperp _⟩
     rw [complexifySubmodule_orthogonal] at hmem
-    exact Submodule.inner_left_of_mem_orthogonal w'.2 hmem
+    exact Submodule.inner_left_of_mem_orthogonal w'.property hmem
 
 /-- The complexified residual, applied: the real residual complexified and read through the
 trial-subspace adapter. -/

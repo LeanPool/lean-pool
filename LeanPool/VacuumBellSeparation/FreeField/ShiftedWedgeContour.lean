@@ -63,8 +63,8 @@ theorem complexSourceWave_translate_edge_norm_sq (m ℓ θ : ℝ)
 maximal-domain membership, at every translated left wedge. -/
 theorem timeZero_shiftedWedge_contour_norm {m : ℝ} (hm : 0 < m) (ℓ : ℝ)
     (u : TimeZeroSource)
-    (hf : tsupport u.1.1 ⊆ leftWedgeTimeZero ℓ)
-    (hg : tsupport u.2.1 ⊆ leftWedgeTimeZero ℓ)
+    (hf : tsupport u.1.val ⊆ leftWedgeTimeZero ℓ)
+    (hg : tsupport u.2.val ⊆ leftWedgeTimeZero ℓ)
     {c : ℝ} (hc : 0 ≤ c) (hc2 : c ≤ 1 / 2) :
     ∃ χ : Lp ℂ 2 (oneParticleMeasure m),
       (timeZeroL2 hm u, χ) ∈ (shiftedWedgeExponential hm ℓ c).graph ∧
@@ -73,9 +73,9 @@ theorem timeZero_shiftedWedge_contour_norm {m : ℝ} (hm : 0 < m) (ℓ : ℝ)
           (complexShellBoost m (((2 * Real.pi * c : ℝ) : ℂ) * Complex.I) p)‖ ^ 2
         ∂oneParticleMeasure m := by
   let v := timeZeroTranslate (-(ℓ • e₁)) u
-  have hvf : tsupport v.1.1 ⊆ leftWedgeTimeZero 0 :=
+  have hvf : tsupport v.1.val ⊆ leftWedgeTimeZero 0 :=
     spatialTestTranslate_support_subset (leftWedgeTimeZero_sub_edge ℓ) u.1 hf
-  have hvg : tsupport v.2.1 ⊆ leftWedgeTimeZero 0 :=
+  have hvg : tsupport v.2.val ⊆ leftWedgeTimeZero 0 :=
     spatialTestTranslate_support_subset (leftWedgeTimeZero_sub_edge ℓ) u.2 hg
   obtain ⟨ψ, hψ, _, hnorm⟩ := timeZero_wedgePower_contour_norm hm v hvf hvg hc hc2
   refine ⟨oneParticleSpatialTranslation m (ℓ • e₁) ψ, ?_, ?_⟩
@@ -92,13 +92,13 @@ theorem shifted_complexSourceWave_contour_le_sourceWeight {m : ℝ} (hm : 0 < m)
     {U : Set (EuclideanSpace ℝ (Fin 3))} (hU : U ⊆ leftWedgeTimeZero ℓ)
     (u : SourceTestSpace hm U) {c : ℝ} (hc : 0 < c) (hc2 : c ≤ 1 / 2) :
     (∫ p, Real.exp (-2 * ℓ * dispersion m p * Real.sin (2 * Real.pi * c)) *
-      ‖complexSourceWave u.1
+      ‖complexSourceWave u.val
         (complexShellBoost m (((2 * Real.pi * c : ℝ) : ℂ) * Complex.I) p)‖ ^ 2
       ∂oneParticleMeasure m) ≤
       ‖sourceModularWeight hm U c
         (Gaussian.HilbertComplexification.ofReal (u : SourceHilbert hm U))‖ ^ 2 := by
-  obtain ⟨χ, hχ, hnorm⟩ := timeZero_shiftedWedge_contour_norm hm ℓ u.1
-    (u.2.1.trans hU) (u.2.2.trans hU) hc.le hc2
+  obtain ⟨χ, hχ, hnorm⟩ := timeZero_shiftedWedge_contour_norm hm ℓ u.val
+    (u.property.1.trans hU) (u.property.2.trans hU) hc.le hc2
   obtain ⟨ψ, hψ, hbound⟩ := shiftedWedgeExponential_containing_wedge hm ℓ hU hc hc2
     (Gaussian.HilbertComplexification.ofReal (u : SourceHilbert hm U))
   rw [complexSourceMap_ofReal_test] at hψ

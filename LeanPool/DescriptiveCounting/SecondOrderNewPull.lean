@@ -89,8 +89,8 @@ def canonSym : (newBlock Tag dim B).lang.Relations 1 :=
 /-- The pulled relation variable of the target's block selected by a tuple of
 tags. -/
 def newPullSym {k : ℕ} (r : B.lang.Relations k) (τ : Fin k → Tag ⊕ Unit) :
-    (newBlock Tag dim B).lang.Relations (B.arity r.1 * (dim + 1)) :=
-  ⟨Sum.inr ⟨r.1, fun j => τ (Fin.cast r.2 j)⟩, rfl⟩
+    (newBlock Tag dim B).lang.Relations (B.arity r.val * (dim + 1)) :=
+  ⟨Sum.inr ⟨r.val, fun j => τ (Fin.cast r.property j)⟩, rfl⟩
 
 end Block
 
@@ -160,7 +160,7 @@ abbrev canonHostSym : (newHost L₁ Tag dim B).Relations 1 :=
 
 /-- A pulled relation variable, as a symbol of the host vocabulary. -/
 abbrev blockHostSym {k : ℕ} (r : B.lang.Relations k) (τ : Fin k → Tag ⊕ Unit) :
-    (newHost L₁ Tag dim B).Relations (B.arity r.1 * (dim + 1)) :=
+    (newHost L₁ Tag dim B).Relations (B.arity r.val * (dim + 1)) :=
   Sum.inr (newPullSym Tag dim B r τ)
 
 /-- `old x`, as a formula over the host vocabulary. -/
@@ -203,7 +203,7 @@ noncomputable def newRelF (I : FOInterpretation L₁ L₂ Tag dim) :
       | .old, τ => if (τ 0).isLeft then ⊤ else ⊥
   | _, Sum.inr r, τ =>
       Relations.formula (blockHostSym L₁ Tag dim B r τ) fun mm =>
-        Term.var (Fin.cast r.2 (finProdFinEquiv.symm mm).1, (finProdFinEquiv.symm mm).2)
+        Term.var (Fin.cast r.property (finProdFinEquiv.symm mm).1, (finProdFinEquiv.symm mm).2)
 
 /-- **The interpretation of the target's extended universe in the source's**:
 tagged `(dim+1)`-tuples, an interpreted point per tag of the reduction and an
@@ -339,8 +339,8 @@ private theorem realize_newRelF_block {k : ℕ} (r : B.lang.Relations k) (τ : F
     (w : Fin k × Fin (dim + 1) → A ⊕ Fin n) :
     letI := hostStruc (L₁ := L₁) A n ρ
     (newRelF L₁ Tag dim B I (tgtBlockSym L₂ B r) τ).Realize w ↔
-      pullPart ρ ⟨r.1, fun j => τ (Fin.cast r.2 j)⟩
-        (fun mm => w (Fin.cast r.2 (finProdFinEquiv.symm mm).1,
+      pullPart ρ ⟨r.val, fun j => τ (Fin.cast r.property j)⟩
+        (fun mm => w (Fin.cast r.property (finProdFinEquiv.symm mm).1,
           (finProdFinEquiv.symm mm).2)) := by
   let := hostStruc (L₁ := L₁) A n ρ
   rw [newRelF, Formula.realize_rel]
@@ -486,7 +486,7 @@ private noncomputable def newTargetEquiv (I : FOInterpretation L₁ L₂ Tag dim
         (newInterp L₁ Tag dim B I).MapRel (A ⊕ Fin n)))
       ⟨fun x y h => newPoint_injective I c₀ (congrArg Subtype.val h),
         fun z => by
-          obtain ⟨x, hx⟩ := newPoint_surjective ρ hc z.1 z.2
+          obtain ⟨x, hx⟩ := newPoint_surjective ρ hc z.val z.property
           exact ⟨x, Subtype.ext hx⟩⟩
     map_fun' := fun f _ => isEmptyElim f
     map_rel' := fun {k} R x => by

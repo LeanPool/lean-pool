@@ -222,7 +222,7 @@ theorem EdgeSides.mate {L : Set ℕ} (s : EdgeSides W k i p j q e₁ e₂) (hk :
   cases e₁ <;> cases e₂ <;> cases τ <;> rfl
 
 theorem EdgeSides.mem (s : EdgeSides W k i p j q e₁ e₂) (hP : IsPaired W) (g : SE W) {e : Bool}
-    (hg : (W g.1.1)[g.1.2.1]? = some (k, e)) : ∃ τ, g = s.end₁ τ ∨ g = s.end₂ τ := by
+    (hg : (W g.val.1)[g.val.2.1]? = some (k, e)) : ∃ τ, g = s.end₁ τ ∨ g = s.end₂ τ := by
   obtain ⟨⟨i', p', b⟩, hb⟩ := g
   simp only at hg
   rcases hP.third s.one s.two hg s.ne with h1 | h1
@@ -302,7 +302,7 @@ theorem WordEdges.vertex_cut (h : WordEdges W f V E A lab) {D : Set (Set S)}
   have hfc' : f (spe W c') = v := h.f_end₂ heE s τ
   have hcc : prtL W ∅ c = c' := prtL_of_mate hP (s.mate (notMem_empty _) τ)
   have hne : c ≠ c' := fun he => s.ne (by
-    have := congrArg (fun x : SE W => (x.1.1, x.1.2.1)) he
+    have := congrArg (fun x : SE W => (x.val.1, x.val.2.1)) he
     exact this)
   have hL0 : lab e ∈ L := ⟨e, heD, rfl⟩
   have hc1 : prtL W L c = c := (prtL_eq_iff hP c s.one).mpr (.inl hL0)
@@ -314,14 +314,14 @@ theorem WordEdges.vertex_cut (h : WordEdges W f V E A lab) {D : Set (Set S)}
   have hvE : v ∈ ⋃₀ E := ⟨e, heE, h.extI_mem heE _⟩
   have hvV : v ∈ V := h.extI_mem_V heE τ
   /- The letter at an end of a side. -/
-  have hlet : ∀ g : SE W, ∃ k e', (W g.1.1)[g.1.2.1]? = some (k, e') := fun g =>
-    ⟨_, _, List.getElem?_eq_getElem g.2⟩
+  have hlet : ∀ g : SE W, ∃ k e', (W g.val.1)[g.val.2.1]? = some (k, e') := fun g =>
+    ⟨_, _, List.getElem?_eq_getElem g.property⟩
   have hτinj : ∀ a b : Bool, extI (A e) (eo a) = extI (A e) (eo b) → a = b := fun a b he'
     => h.eo_inj heE he'
   /- An end at `v` fixed by crossing is an end of an edge in `D` or an end of a free side. -/
   have hfixes : ∀ g : SE W, f (spe W g) = v → prtL W L g = g → (∃ e'' ∈ D, ∃ τ'', extI (A e'')
     (eo τ'') = v ∧
-      ∃ e', (W g.1.1)[g.1.2.1]? = some (lab e'', e')) ∨ prtL W ∅ g = g := by
+      ∃ e', (W g.val.1)[g.val.2.1]? = some (lab e'', e')) ∨ prtL W ∅ g = g := by
     intro g hg hfix
     obtain ⟨k', e', hk⟩ := hlet g
     rcases (prtL_eq_iff hP g hk).mp hfix with ⟨e'', he'', rfl⟩ | hfr
@@ -333,7 +333,7 @@ theorem WordEdges.vertex_cut (h : WordEdges W f V E A lab) {D : Set (Set S)}
       · rw [← h.f_end₂ (hD he'') s' τ'', ← h5, hg]
     · exact .inr ((prtL_eq_iff hP g hk).mpr (.inr hfr))
   /- An end at `v` with the label of `e` is one of the two ends `c`, `c'`. -/
-  have hone : ∀ g : SE W, f (spe W g) = v → ∀ e', (W g.1.1)[g.1.2.1]? = some (lab e, e') → g = c
+  have hone : ∀ g : SE W, f (spe W g) = v → ∀ e', (W g.val.1)[g.val.2.1]? = some (lab e, e') → g = c
     ∨ g = c' := by
     intro g hg e' hk
     obtain ⟨τ₃, h5⟩ := s.mem hP g hk
@@ -362,19 +362,19 @@ theorem WordEdges.vertex_cut (h : WordEdges W f V E A lab) {D : Set (Set S)}
     have hdd : prtL W ∅ d = d' := prtL_of_mate hP (s'.mate (notMem_empty _) τ')
     have hL1 : lab e' ∈ L := ⟨e', he'D, rfl⟩
     have hlabne : lab e' ≠ lab e := fun hl => hee (h.lab_inj he'E heE hl)
-    have hnesame : ∀ {x y : SE W} {ex ey : Bool}, (W x.1.1)[x.1.2.1]? = some (lab e', ex) →
-        (W y.1.1)[y.1.2.1]? = some (lab e, ey) → x ≠ y := by
+    have hnesame : ∀ {x y : SE W} {ex ey : Bool}, (W x.val.1)[x.val.2.1]? = some (lab e', ex) →
+        (W y.val.1)[y.val.2.1]? = some (lab e, ey) → x ≠ y := by
       intro x y ex ey hx hy he'
       rw [he', hy] at hx
       have := congrArg (Option.map Prod.fst) hx
       simp at this
       exact hlabne this.symm
     have hdne : d ≠ d' := fun he' => s'.ne (by
-      have := congrArg (fun x : SE W => (x.1.1, x.1.2.1)) he'
+      have := congrArg (fun x : SE W => (x.val.1, x.val.2.1)) he'
       exact this)
     have hτinj' : ∀ a b : Bool, extI (A e') (eo a) = extI (A e') (eo b) → a = b := fun a b he'
       => h.eo_inj he'E he'
-    have hone' : ∀ g : SE W, f (spe W g) = v → ∀ e₃, (W g.1.1)[g.1.2.1]? = some (lab e', e₃) → g
+    have hone' : ∀ g : SE W, f (spe W g) = v → ∀ e₃, (W g.val.1)[g.val.2.1]? = some (lab e', e₃) → g
       = d ∨ g = d' := by
       intro g hg e₃ hk
       obtain ⟨τ₃, h5⟩ := s'.mem hP g hk
@@ -409,7 +409,7 @@ theorem WordEdges.vertex_cut (h : WordEdges W f V E A lab) {D : Set (Set S)}
           · apply hvb
             change v ∈ bd S
             rw [h.bd_eq, ← hrelv g hg]
-            exact ⟨spe W g, ⟨_, _, _, g.2, h5, eo_mem _, rfl⟩, rfl⟩)
+            exact ⟨spe W g, ⟨_, _, _, g.property, h5, eo_mem _, rfl⟩, rfl⟩)
     exact ⟨h1, hwrap h2⟩
   · have hvb' : v ∈ bd S := hvb
     rw [h.bd_eq] at hvb'
@@ -465,7 +465,7 @@ theorem image_extI (a : 𝕀 → S) : extI a '' Icc 0 1 = range a := by
   · rintro ⟨t, -, rfl⟩
     exact ⟨_, rfl⟩
   · rintro ⟨t, rfl⟩
-    exact ⟨t, t.2, extI_coe a t⟩
+    exact ⟨t, t.property, extI_coe a t⟩
 
 theorem ofs_Ioo (e : Bool) {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) : ofs e t ∈ Ioo (0 : ℝ) 1 := by
   cases e <;> simp only [ofs, Bool.false_eq_true, ite_true, ite_false]
@@ -486,20 +486,20 @@ theorem exists_descend {Y T : Type*} [TopologicalSpace Y] [TopologicalSpace T] [
     (hr : ∀ a ∈ Dsk W', ∀ b ∈ Dsk W', PRel W' a b → f a = f b) :
     ∃ ψ : Y → T, Continuous ψ ∧ ∀ a ∈ Dsk W', ψ (g a) = f a := by
   have : CompactSpace (Dsk W') := isCompact_iff_compactSpace.mp (isCompact_Dsk hW)
-  let gr : Dsk W' → Y := fun a => g a.1
+  let gr : Dsk W' → Y := fun a => g a.val
   have hc : Continuous gr := continuousOn_iff_continuous_domRestrict.mp hg.1
   have hs : Function.Surjective gr := fun y => by
     obtain ⟨a, ha, rfl⟩ : y ∈ g '' Dsk W' := hg.2.1 ▸ mem_univ y
     exact ⟨⟨a, ha⟩, rfl⟩
   have hq : IsQuotientMap gr := hc.isClosedMap.isQuotientMap hc hs
-  let ψ : Y → T := fun y => f (Function.surjInv hs y).1
+  let ψ : Y → T := fun y => f (Function.surjInv hs y).val
   have hψ : ∀ a ∈ Dsk W', ψ (g a) = f a := fun a ha => by
     have h1 : gr (Function.surjInv hs (g a)) = g a := Function.surjInv_eq hs _
-    exact hr _ (Function.surjInv hs (g a)).2 _ ha ((hg.2.2 _ (Function.surjInv hs
-      (g a)).2 _ ha).mp h1)
+    exact hr _ (Function.surjInv hs (g a)).property _ ha ((hg.2.2 _ (Function.surjInv hs
+      (g a)).property _ ha).mp h1)
   refine ⟨ψ, ?_, hψ⟩
   rw [hq.continuous_iff]
-  have e : ψ ∘ gr = fun a : Dsk W' => f a.1 := funext fun a => hψ a.1 a.2
+  have e : ψ ∘ gr = fun a : Dsk W' => f a.val := funext fun a => hψ a.val a.property
   rw [e]
   exact continuousOn_iff_continuous_domRestrict.mp hf
 

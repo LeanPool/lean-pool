@@ -19,6 +19,16 @@ import LeanPool.AnomalousRegularization.KernelEnergy.TorusMultiplierCLM
 open MeasureTheory Homogenization AVRegularity.Sobolev
 namespace AVRegularity.KernelEnergy
 
+/-- A finite sum of L² classes has the sum of their almost-everywhere representatives. -/
+theorem coeFn_sum_ae_of_eventuallyEq {I X E : Type*} [Fintype I] [MeasurableSpace X]
+    [NormedAddCommGroup E] {μ : Measure X} {f : I → Lp E 2 μ} {g : I → X → E}
+    (h : ∀ i, f i =ᵐ[μ] g i) :
+    (∑ i, f i) =ᵐ[μ] fun x => ∑ i, g i x := by
+  classical
+  filter_upwards [Lp.coeFn_fun_finsetSum Finset.univ f, ae_all_iff.2 h] with x hsum hx
+  rw [hsum]
+  exact Finset.sum_congr rfl fun i _ => hx i
+
 /-- Cancel the adjacent positive mass ratios under the square roots. -/
 theorem mass_sqrt_ratio_mul (pii pij z : ℝ) (hpii : 0 < pii) (hpij : 0 < pij) :
     Real.sqrt (pij / pii) * Real.sqrt (pij⁻¹ * z) =
@@ -53,7 +63,7 @@ theorem kernel_flux_mass_schur_of_energy
     {μ : Measure (Vec 2)} (ρ ν θ : ℝ) (hν : 0 < ν) (k D : ℕ)
     (t₀ t₁ : ℝ) (π : ι → ℝ) (hπ : ∀ i, 0 < π i)
     (B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => E i)))
     (C : ∀ i j (α : Γ i j), E j →L[ℝ] G i j α)
     (c : ℕ → ℝ) (r : ∀ i j, Γ i j → ℝ) (hr : ∀ i j α, 0 < r i j α)
@@ -66,7 +76,7 @@ theorem kernel_flux_mass_schur_of_energy
     (hTerm : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)),
       Real.sqrt (factorialNormSq ρ (T i j α d)) ≤
         (coefficientSeminorm ρ k t₀ t₁ (B i j α d)).toReal *
-          (c (d.1 - 2) / r i j α ^ (d.1 - 2)) * ‖C i j α‖ *
+          (c (d.val - 2) / r i j α ^ (d.val - 2)) * ‖C i j α‖ *
             Real.sqrt (X j))
     (hschur : SchurBound θ (kernelSchurMatrix ν ρ π k D t₀ t₁ c r C B)) :
     massNormSq (E := fun i => PiLp 2 (fun _ : Fin 2 => E i)) (K := fun _ => k)
@@ -78,7 +88,7 @@ theorem kernel_flux_mass_schur_of_energy
   let σ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)) : ℝ :=
     (coefficientSeminorm ρ k t₀ t₁ (B i j α d)).toReal
   let q (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)) : ℝ :=
-    σ i j α d * c (d.1 - 2) / (ν * r i j α ^ (d.1 - 2))
+    σ i j α d * c (d.val - 2) / (ν * r i j α ^ (d.val - 2))
   have hschur' : SchurBound θ b := by simpa only [b] using hschur
   rcases hschur' with ⟨hrow, hcol⟩
   have hb (i j : ι) : 0 ≤ b i j := by
@@ -90,17 +100,17 @@ theorem kernel_flux_mass_schur_of_energy
     apply mul_nonneg (norm_nonneg _)
     apply Finset.sum_nonneg
     intro d _
-    have hd := Finset.mem_Icc.1 d.2
+    have hd := Finset.mem_Icc.1 d.property
     have hs : 0 ≤ σ i j α d := by dsimp [σ]; exact ENNReal.toReal_nonneg
-    have hc' : 0 ≤ c (d.1 - 2) := hc i j α (d.1 - 2) (by omega)
-    have hden : 0 < ν * r i j α ^ (d.1 - 2) :=
+    have hc' : 0 ≤ c (d.val - 2) := hc i j α (d.val - 2) (by omega)
+    have hden : 0 < ν * r i j α ^ (d.val - 2) :=
       mul_pos hν (pow_pos (hr i j α) _)
     exact div_nonneg (mul_nonneg hs hc') hden.le
   have hroot (i : ι) :
       Real.sqrt (factorialNormSq ρ (A i)) ≤
         ∑ j : ι, ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
           (coefficientSeminorm ρ k t₀ t₁ (B i j α d)).toReal *
-            (c (d.1 - 2) / r i j α ^ (d.1 - 2)) * ‖C i j α‖ *
+            (c (d.val - 2) / r i j α ^ (d.val - 2)) * ‖C i j α‖ *
               Real.sqrt (X j) := by
     calc
       _ = Real.sqrt (factorialNormSq ρ
@@ -125,7 +135,7 @@ theorem kernel_flux_mass_schur_of_energy
           (fun d => T i j α d)
       _ ≤ ∑ j : ι, ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
             (coefficientSeminorm ρ k t₀ t₁ (B i j α d)).toReal *
-              (c (d.1 - 2) / r i j α ^ (d.1 - 2)) * ‖C i j α‖ *
+              (c (d.val - 2) / r i j α ^ (d.val - 2)) * ‖C i j α‖ *
                 Real.sqrt (X j) := by
         apply Finset.sum_le_sum
         intro j _
@@ -136,24 +146,24 @@ theorem kernel_flux_mass_schur_of_energy
         exact hTerm i j α d
   have hscale (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)) :
       Real.sqrt ((π i)⁻¹) * σ i j α d *
-          (c (d.1 - 2) / r i j α ^ (d.1 - 2)) * ‖C i j α‖ *
+          (c (d.val - 2) / r i j α ^ (d.val - 2)) * ‖C i j α‖ *
           Real.sqrt (X j) =
         ν * (Real.sqrt (π j / π i) * ‖C i j α‖ * q i j α d) * x j := by
     dsimp only [x, σ, q]
     exact kernel_flux_sqrt_scale (π i) (π j) ν (coefficientSeminorm ρ k t₀ t₁
-      (B i j α d)).toReal (c (d.1 - 2)) (r i j α ^ (d.1 - 2))
+      (B i j α d)).toReal (c (d.val - 2)) (r i j α ^ (d.val - 2))
       ‖C i j α‖ (X j) (hπ i) (hπ j) hν
       (pow_pos (hr i j α) _)
   have hpair (i j : ι) :
       Real.sqrt ((π i)⁻¹) *
           (∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
             (coefficientSeminorm ρ k t₀ t₁ (B i j α d)).toReal *
-              (c (d.1 - 2) / r i j α ^ (d.1 - 2)) * ‖C i j α‖ *
+              (c (d.val - 2) / r i j α ^ (d.val - 2)) * ‖C i j α‖ *
                 Real.sqrt (X j)) = ν * b i j * x j := by
     calc
       _ = ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
             Real.sqrt ((π i)⁻¹) * σ i j α d *
-              (c (d.1 - 2) / r i j α ^ (d.1 - 2)) * ‖C i j α‖ *
+              (c (d.val - 2) / r i j α ^ (d.val - 2)) * ‖C i j α‖ *
               Real.sqrt (X j) := by
         simp_rw [Finset.mul_sum]
         dsimp only [σ]
@@ -204,7 +214,7 @@ theorem kernel_flux_mass_schur_of_energy
             Real.sqrt ((π i)⁻¹) *
               ∑ j : ι, ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
                 (coefficientSeminorm ρ k t₀ t₁ (B i j α d)).toReal *
-                  (c (d.1 - 2) / r i j α ^ (d.1 - 2)) * ‖C i j α‖ *
+                  (c (d.val - 2) / r i j α ^ (d.val - 2)) * ‖C i j α‖ *
                     Real.sqrt (X j) :=
           mul_le_mul_of_nonneg_left (hroot i) (Real.sqrt_nonneg _)
         _ = ∑ j : ι, ν * b i j * x j := by
@@ -247,7 +257,7 @@ theorem kernel_flux_mass_schur
     {μ : Measure (Vec 2)} (ρ ν θ : ℝ) (hν : 0 < ν) (k D : ℕ)
     (t₀ t₁ : ℝ) (π : ι → ℝ) (hπ : ∀ i, 0 < π i)
     (B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => E i)))
     (C : ∀ i j (α : Γ i j), E j →L[ℝ] G i j α)
     (c : ℕ → ℝ) (r : ∀ i j, Γ i j → ℝ) (hr : ∀ i j α, 0 < r i j α)
@@ -260,7 +270,7 @@ theorem kernel_flux_mass_schur
     (hTerm : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)),
       Real.sqrt (factorialNormSq ρ (T i j α d)) ≤
         (coefficientSeminorm ρ k t₀ t₁ (B i j α d)).toReal *
-          (c (d.1 - 2) / r i j α ^ (d.1 - 2)) * ‖C i j α‖ *
+          (c (d.val - 2) / r i j α ^ (d.val - 2)) * ‖C i j α‖ *
             Real.sqrt (gradFactorialNormSq ρ (V j)))
     (hschur : SchurBound θ (kernelSchurMatrix ν ρ π k D t₀ t₁ c r C B)) :
     massNormSq (E := fun i => PiLp 2 (fun _ : Fin 2 => E i)) (K := fun _ => k)

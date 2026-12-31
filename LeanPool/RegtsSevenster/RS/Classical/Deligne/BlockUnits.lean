@@ -157,7 +157,7 @@ theorem nPsi_eq_one_of_forall_eq {G : Type*} [Group G]
   apply Subtype.ext
   rw [show ((e • m : subCarrier S) : MonoidAlgebra ℂ G) =
     e * (m : MonoidAlgebra ℂ G) from rfl]
-  rw [he _ m.2]
+  rw [he _ m.property]
   rfl
 
 /-- The native action of a simple submodule of the regular module
@@ -180,7 +180,7 @@ theorem nPsi_surjective {G : Type*} [Group G] [Finite G]
         (stdEquiv S).symm.toLinearMap) (stdEquiv S m) :=
     LinearMap.congr_fun hy (stdEquiv S m)
   rw [mPsi_apply, (stdEquiv S).symm_apply_apply] at h2
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply] at h2
   exact (stdEquiv S).injective h2
 
@@ -266,7 +266,7 @@ theorem SchurPackage.exists_block_units (P : SchurPackage.{u})
     intro a b hab
     have hd : ψ (a - b) = 0 := by
       rw [map_sub, hab, sub_self]
-    obtain ⟨w, hw⟩ := (a - b).2
+    obtain ⟨w, hw⟩ := (a - b).property
     have h1 : nPsi S (P.e μ * w) = 0 := by
       rw [show P.e μ * w = ((a - b :
         LinearMap.range (LinearMap.mulLeft ℂ (P.e μ))) :

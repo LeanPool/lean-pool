@@ -358,7 +358,7 @@ theorem normSq_grad0_iter_sub_symField_le (hCpos : 0 < C)
     normSq (grad0 Tbar (iter Tbar f k) - symField q (grad0 Tbar (iter Tbar f k))) ≤
       4 * (q : ℝ) ^ 4 * max 1 β ^ q * C *
         ∑ j ∈ Finset.Ico (k + 1 - q) k, defect Tbar (iter Tbar f j) := by
-  have hC0 : (0 : ℝ) ≤ C := C.2
+  have hC0 : (0 : ℝ) ≤ C := C.coe_nonneg
   have hmax : (1 : ℝ) ≤ max 1 β := le_max_left _ _
   refine (normSq_sub_symField_le hqk _).trans ?_
   rw [← sum_filter_eq_sum_Ico hqk, mul_sum, mul_sum]

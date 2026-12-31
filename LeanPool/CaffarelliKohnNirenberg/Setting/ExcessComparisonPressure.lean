@@ -149,16 +149,15 @@ private lemma scalar_spatial_excess_lintegral_bound
       average (volume.restrict B) (fun y : Vec3 => p (y,w.2)))
       ((volume.restrict B).prod (volume.restrict T)) at hdiff
     exact hdiff
+  have hc : Continuous (fun a : ℝ => |a| ^ (3 / 2 : ℝ)) :=
+    (Real.continuous_rpow_const (by norm_num)).comp continuous_abs
+  have hrealmeas := hc.comp_aestronglyMeasurable hcoord
+  have hpow (a : ℝ) : ENNReal.ofReal (|a| ^ (3 / 2 : ℝ)) = ENNReal.ofReal |a| ^ (3 / 2 : ℝ) :=
+    (ENNReal.ofReal_rpow_of_nonneg (abs_nonneg a) (by norm_num : 0 ≤ (3 / 2 : ℝ))).symm
   have hmeas : AEMeasurable (fun w : Vec3 × ℝ => ENNReal.ofReal
       |p w - spatialAverage x r w.2 p| ^ (3 / 2 : ℝ))
       ((volume.restrict B).prod (volume.restrict T)) := by
-    have hc : Continuous (fun a : ℝ => |a| ^ (3 / 2 : ℝ)) := by
-      exact (Real.continuous_rpow_const (by norm_num)).comp continuous_abs
-    have hh := (hc.comp_aestronglyMeasurable hcoord).aemeasurable
-    have hbase := hh.ennreal_ofReal
-    have hbase' := hbase.congr (Filter.Eventually.of_forall fun w =>
-      (ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) (by norm_num)).symm)
-    simpa [spatialAverage, B] using hbase'
+    simpa only [hpow, spatialAverage, B] using hrealmeas.aemeasurable.ennreal_ofReal
   have hslice := hp'.prod_left_ae
   have hpslice := hpp'.prod_left_ae
   have hgood : ∀ᵐ s ∂volume.restrict T, (∫⁻ y in B,
@@ -246,12 +245,6 @@ private lemma scalar_spatial_excess_lintegral_bound
       |p w - spatialAverage x r w.2 p| ^ (3 / 2 : ℝ) ∂
         ((volume : Measure Vec3).prod (volume : Measure ℝ))) ≤ _
     exact hprod
-  have hrealmeas : AEStronglyMeasurable (fun w : Vec3 × ℝ =>
-      |p w - spatialAverage x r w.2 p| ^ (3 / 2 : ℝ))
-      ((volume.restrict B).prod (volume.restrict T)) := by
-    have hc : Continuous (fun a : ℝ => |a| ^ (3 / 2 : ℝ)) := by
-      exact (Real.continuous_rpow_const (by norm_num)).comp continuous_abs
-    exact hc.comp_aestronglyMeasurable hcoord
   have hbaseTop0 : (∫⁻ w in B ×ˢ T,
       ENNReal.ofReal (|p w| ^ (3 / 2 : ℝ)) ∂
         ((volume : Measure Vec3).prod (volume : Measure ℝ))) ≠ ⊤ := by
@@ -263,10 +256,7 @@ private lemma scalar_spatial_excess_lintegral_bound
   have hbaseTop : (∫⁻ w in B ×ˢ T,
       ENNReal.ofReal |p w| ^ (3 / 2 : ℝ) ∂
         ((volume : Measure Vec3).prod (volume : Measure ℝ))) ≠ ⊤ := by
-    convert hbaseTop0 using 1
-    apply lintegral_congr
-    intro w
-    rw [ENNReal.ofReal_rpow_of_nonneg (abs_nonneg (p w)) (by norm_num)]
+    simpa only [hpow] using hbaseTop0
   have hboundTop : (∫⁻ w in B ×ˢ T,
       ENNReal.ofReal |p w - spatialAverage x r w.2 p| ^ (3 / 2 : ℝ) ∂
         ((volume : Measure Vec3).prod (volume : Measure ℝ))) ≠ ⊤ := by
@@ -282,10 +272,7 @@ private lemma scalar_spatial_excess_lintegral_bound
   have hboundTop' : (∫⁻ w in B ×ˢ T,
       ENNReal.ofReal (|p w - spatialAverage x r w.2 p| ^ (3 / 2 : ℝ)) ∂
         ((volume : Measure Vec3).prod (volume : Measure ℝ))) ≠ ⊤ := by
-    convert hboundTop using 1
-    apply lintegral_congr
-    intro w
-    rw [ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) (by norm_num)]
+    simpa only [hpow] using hboundTop
   have hIntProd : Integrable (fun w : Vec3 × ℝ =>
       |p w - spatialAverage x r w.2 p| ^ (3 / 2 : ℝ))
       (((volume : Measure Vec3).prod (volume : Measure ℝ)).restrict (B ×ˢ T)) := by

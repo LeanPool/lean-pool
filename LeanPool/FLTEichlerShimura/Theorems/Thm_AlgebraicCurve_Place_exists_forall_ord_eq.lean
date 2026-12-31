@@ -123,9 +123,10 @@ theorem ord_coe_unit_eq_zero_of_le {v w : Place K F}
   have hui0 : (((u⁻¹ : v.toValuationSubringˣ) : v.toValuationSubring) : F) ≠ 0 := by
     simp [ne_eq, ZeroMemClass.coe_eq_zero]
   have h1 : 0 ≤ w.ord ((u : v.toValuationSubring) : F) :=
-    (w.mem_iff_ord_nonneg' hu0).mp (h (u : v.toValuationSubring).2)
+    (w.mem_iff_ord_nonneg' hu0).mp (h (u : v.toValuationSubring).property)
   have h2 : 0 ≤ w.ord (((u⁻¹ : v.toValuationSubringˣ) : v.toValuationSubring) : F) :=
-    (w.mem_iff_ord_nonneg' hui0).mp (h ((u⁻¹ : v.toValuationSubringˣ) : v.toValuationSubring).2)
+    (w.mem_iff_ord_nonneg' hui0).mp
+        (h ((u⁻¹ : v.toValuationSubringˣ) : v.toValuationSubring).property)
   have hprod : (((u⁻¹ : v.toValuationSubringˣ) : v.toValuationSubring) : F)
       * ((u : v.toValuationSubring) : F) = 1 := by
     rw [← MulMemClass.coe_mul, ← Units.val_mul, inv_mul_cancel, Units.val_one, OneMemClass.coe_one]
@@ -144,7 +145,7 @@ theorem exists_mem_and_not_mem {v w : Place K F} (hvw : v ≠ w) :
     intro h0
     rw [h0, ord_zero] at hπv
     exact zero_ne_one hπv
-  have hπw : (π : F) ∈ w.toValuationSubring := hle π.2
+  have hπw : (π : F) ∈ w.toValuationSubring := hle π.property
   have key : ∀ x : F, x ≠ 0 → w.ord x = v.ord x * w.ord (π : F) := by
     intro x hx
     obtain ⟨u, hux⟩ := v.exists_unit_mul_zpow hx hπ

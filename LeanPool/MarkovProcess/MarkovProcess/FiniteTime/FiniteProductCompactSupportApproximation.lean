@@ -32,9 +32,9 @@ theorem exists_coordinate_cutoffs_of_hasCompactSupport
     ∃ (φ : I → C₀(α, ℝ)) (B : Set (I → α)),
       IsCompact B ∧
       (∀ i x, 0 ≤ φ i x ∧ φ i x ≤ 1) ∧
-      Set.EqOn (∏ i, coordinate i ((φ i : C₀(α, ℝ)) : C(α, ℝ))) 1 (tsupport f) ∧
+      Set.EqOn (∏ i, coordinate i (φ i).toContinuousMap) 1 (tsupport f) ∧
       tsupport f ⊆ B ∧
-      Set.EqOn (∏ i, coordinate i ((φ i : C₀(α, ℝ)) : C(α, ℝ))) 0 Bᶜ := by
+      Set.EqOn (∏ i, coordinate i (φ i).toContinuousMap) 0 Bᶜ := by
   classical
   have hprojection (i : I) : IsCompact ((fun x : I → α ↦ x i) '' tsupport f) :=
     f.hasCompactSupport.image (continuous_apply i)
@@ -79,14 +79,14 @@ theorem exists_coordinateC0Subalgebra_near_compactlySupported [Finite I]
   classical
   obtain ⟨φ, B, hBcompact, hφrange, hcutoff_one, hsupport_subset, hcutoff_zero⟩ :=
     exists_coordinate_cutoffs_of_hasCompactSupport f
-  let q : C(I → α, ℝ) := ∏ i, coordinate i (((φ i : C₀(α, ℝ)) : C(α, ℝ)))
+  let q : C(I → α, ℝ) := ∏ i, coordinate i (φ i).toContinuousMap
   obtain ⟨g, hgmem, hgnear⟩ :=
     exists_coordinateC0Subalgebra_near_on_isCompact (f := f.toContinuousMap) hBcompact hepsilon
   refine ⟨q * g, ?_, fun x ↦ ?_⟩
   · have hqmem : q ∈ coordinateC0Subalgebra (I := I) (α := α) := by
       dsimp only [q]
       have hprod (s : Finset I) :
-          (∏ i ∈ s, coordinate i (((φ i : C₀(α, ℝ)) : C(α, ℝ)))) ∈
+          (∏ i ∈ s, coordinate i (φ i).toContinuousMap) ∈
             coordinateC0Subalgebra (I := I) (α := α) := by
         induction s using Finset.induction_on with
         | empty => exact (coordinateC0Subalgebra (I := I) (α := α)).one_mem
@@ -99,22 +99,22 @@ theorem exists_coordinateC0Subalgebra_near_compactlySupported [Finite I]
   · by_cases hxB : x ∈ B
     · have hq_nonneg : 0 ≤ q x := by
         dsimp only [q]
-        simp only [ContinuousMap.prod_apply, coordinate_apply]
+        simp only [prod_apply, coordinate_apply]
         exact Finset.prod_nonneg fun i _ ↦ (hφrange i (x i)).1
       have hq_le_one : q x ≤ 1 := by
         dsimp only [q]
-        simp only [ContinuousMap.prod_apply, coordinate_apply]
+        simp only [prod_apply, coordinate_apply]
         exact Finset.prod_le_one₀ (fun i _ ↦ (hφrange i (x i)).1)
           (fun i _ ↦ (hφrange i (x i)).2)
       have hqf : q x * f x = f x := by
         by_cases hxsupport : x ∈ tsupport f
         · have hqone : q x = 1 := by
             dsimp only [q]
-            simpa only [ContinuousMap.prod_apply, Finset.prod_apply, coordinate_apply,
+            simpa only [prod_apply, Finset.prod_apply, coordinate_apply,
               Pi.one_apply] using hcutoff_one hxsupport
           rw [hqone, one_mul]
         · rw [image_eq_zero_of_notMem_tsupport hxsupport, mul_zero]
-      rw [ContinuousMap.mul_apply, ← hqf, ← mul_sub]
+      rw [mul_apply, ← hqf, ← mul_sub]
       calc
         ‖q x * (g x - f x)‖ = ‖q x‖ * ‖g x - f x‖ := norm_mul _ _
         _ ≤ 1 * ‖g x - f x‖ := mul_le_mul_of_nonneg_right
@@ -124,11 +124,11 @@ theorem exists_coordinateC0Subalgebra_near_compactlySupported [Finite I]
         _ = epsilon := one_mul _
     · have hqzero : q x = 0 := by
         dsimp only [q]
-        simp only [ContinuousMap.prod_apply, coordinate_apply]
+        simp only [prod_apply, coordinate_apply]
         simpa only [Finset.prod_apply, coordinate_apply, Pi.zero_apply] using hcutoff_zero hxB
       have hxfzero : f x = 0 :=
         image_eq_zero_of_notMem_tsupport (fun hx ↦ hxB (hsupport_subset hx))
-      rw [ContinuousMap.mul_apply, hqzero, zero_mul, hxfzero, sub_zero, norm_zero]
+      rw [mul_apply, hqzero, zero_mul, hxfzero, sub_zero, norm_zero]
       exact hepsilon
 
 end MarkovProcess.PiContinuousMap

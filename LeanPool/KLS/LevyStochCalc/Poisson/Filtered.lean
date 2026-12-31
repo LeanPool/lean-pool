@@ -130,14 +130,14 @@ theorem IsPoissonFiltration.rightCont {N : PoissonRandomMeasure P ν}
         (iSup₂_le fun D hD => le_iSup (fun D : {D : Set (ℝ × E) |
             D ⊆ Set.Ioi s ×ˢ Set.univ ∧ MeasurableSet D} =>
           MeasurableSpace.comap (fun ω => N.N ω (D : Set (ℝ × E))) inferInstance) ⟨D, hD⟩)
-        (iSup_le fun D => le_iSup₂_of_le (D : Set (ℝ × E)) D.2 le_rfl)
+        (iSup_le fun D => le_iSup₂_of_le (D : Set (ℝ × E)) D.property le_rfl)
     rw [hsup]
     refine (Probability.indep_iSup_of_finset
       (fun D : {D : Set (ℝ × E) | D ⊆ Set.Ioi s ×ˢ Set.univ ∧ MeasurableSet D} =>
-        (N.measurable_eval D.2.2).comap_le) (ℱ.rightCont.le s) fun S => ?_).symm
+        (N.measurable_eval D.property.2).comap_le) (ℱ.rightCont.le s) fun S => ?_).symm
     exact indep_of_indep_of_le_left
-      (hfin S.card (fun i => ((S.equivFin.symm i).1 : Set (ℝ × E)))
-        (fun i => (S.equivFin.symm i).1.2)).symm
+      (hfin S.card (fun i => ((S.equivFin.symm i).val : Set (ℝ × E)))
+        (fun i => (S.equivFin.symm i).val.property)).symm
       (iSup₂_le fun D hD => le_iSup_of_le (S.equivFin ⟨D, hD⟩) (by simp))
 
 end LevyStochCalc.Poisson

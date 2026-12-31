@@ -64,10 +64,12 @@ private theorem bilinear_jet_at (L : E →L[ℝ] F →L[ℝ] G)
     (hbu : ∀ k ≤ m, ‖iteratedFDeriv ℝ k u x‖ ≤ A)
     (hbv : ∀ k ≤ m, ‖iteratedFDeriv ℝ k v x‖ ≤ B) :
     ‖iteratedFDeriv ℝ j (fun y => L (u y) (v y)) x‖ ≤ ‖L‖ * (2 : ℝ) ^ m * A * B := by
-  obtain ⟨U, hU, huU⟩ := hu.contDiffOn (finite_le_infty j) (by simp only [ENat.natCast_ne_coe_top,
-      WithTop.coe_ne_top, imp_self])
-  obtain ⟨V, hV, hvV⟩ := hv.contDiffOn (finite_le_infty j) (by simp only [ENat.natCast_ne_coe_top,
-      WithTop.coe_ne_top, imp_self])
+  obtain ⟨U, hU, huU⟩ := hu.contDiffOn (finite_le_infty j)
+    (by simp only [WithTop.natCast_eq_some_iff, ENat.natCast_ne_top, WithTop.coe_ne_top,
+      imp_self])
+  obtain ⟨V, hV, hvV⟩ := hv.contDiffOn (finite_le_infty j)
+    (by simp only [WithTop.natCast_eq_some_iff, ENat.natCast_ne_top, WithTop.coe_ne_top,
+      imp_self])
   obtain ⟨O, hOsub, hO, hxO⟩ := mem_nhds_iff.mp (inter_mem hU hV)
   have hle := JetBounds.norm_iteratedFDeriv_bilinear_le_on L hO
     (huU.mono (hOsub.trans inter_subset_left))
@@ -221,7 +223,7 @@ theorem zero (hw : ∀ n i x, x ∈ s.domain → 0 ≤ w n i x) :
     LocalClass s K w α (fun _ _ _ => (0 : E)) := by
   refine ⟨hw, fun _ _ _ _ _ => contDiffAt_const, fun m => ⟨0, le_rfl, 0, ?_⟩⟩
   intro n i x hx hi j hj
-  simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero, majorant, zero_mul, pow_zero,
+  simp only [iteratedFDeriv_fun_zero, norm_zero, majorant, zero_mul, pow_zero,
       mul_one, Std.le_refl]
 
 theorem fderiv (hf : LocalClass s K w α f) :
@@ -436,7 +438,7 @@ theorem compact_comp {f : ℕ → I → D → E} (hf : LocalUnweighted s K 0 f)
     simp only [majorant, Real.rpow_zero, mul_one] at hb
     exact hb.trans (mul_le_mul_of_nonneg_right hAB (pow_nonneg (s.growth_nonneg n x) p))
   obtain ⟨V, hV, hfV⟩ := (hf.smooth n i x hx hi).contDiffOn (finite_le_infty j) (by simp only [
-      ENat.natCast_ne_coe_top, WithTop.coe_ne_top, imp_self])
+      WithTop.natCast_eq_some_iff, ENat.natCast_ne_top, WithTop.coe_ne_top, imp_self])
   have hfu : ∀ᶠ y in 𝓝 x, f n i y ∈ U :=
     (hf.smooth n i x hx hi).continuousAt.eventually (hU.mem_nhds (hCU (hmap n i x hx hi)))
   obtain ⟨O, hOsub, hO, hxO⟩ := mem_nhds_iff.mp (inter_mem hV hfu)

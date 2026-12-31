@@ -73,7 +73,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
 theorem resolvent_generatedSemigroup (R : ContractiveResolvent E) (μ : PositiveShift) :
     R.generatedSemigroup.resolvent μ = R.operator μ := by
   ext y
-  apply R.generatedSemigroup.eq_of_smul_sub_generator_eq μ.2
+  apply R.generatedSemigroup.eq_of_smul_sub_generator_eq μ.property
     ⟨R.generatedSemigroup.resolvent μ y, R.generatedSemigroup.resolvent_mem_generatorDomain μ y⟩
     ⟨R.operator μ y, R.operator_mem_generatorDomain μ y⟩
   rw [R.generatedSemigroup.generator_resolvent μ y, R.generator_operator_apply μ y]

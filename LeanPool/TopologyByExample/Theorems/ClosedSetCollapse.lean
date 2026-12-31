@@ -85,7 +85,7 @@ theorem continuous [T2Space X] {F : Set X} (hF : IsClosed F) :
         (Subtype.val '' (((↑) : ↥(Fᶜ) → Space F) ⁻¹' Uᶜ))ᶜ := by
       rw [← preimage_of_not_mem hn, preimage_compl, compl_compl]
     rw [he]
-    exact (hcomp.2.image continuous_subtype_val).isClosed.isOpen_compl
+    exact (hcomp.2.image continuous_subtypeVal).isClosed.isOpen_compl
   · rw [preimage_of_not_mem hi]
     exact hF.isOpen_compl.isOpenEmbedding_subtypeVal.isOpenMap _
       (hU.preimage OnePoint.continuous_coe)

@@ -36,9 +36,9 @@ theorem P4458T1SmallPairRows
       ![(2 * (p 0).1 + 2 * (p 2).1 + 2 * (p 3).1 - (p 1).1,
           2 * (p 0).2 + 2 * (p 2).2 + 2 * (p 3).2 - (p 1).2),
         p 0, p 2, p 3])
-    (hB : F.slot = a + 1 → C.1.1.1 = 1 →
+    (hB : F.slot = a + 1 → C.val.val.1 = 1 →
       UnitOccurrenceOrientation p 1 orientation)
-    (hD : F.slot = a + 2 → C.1.1.1 = 1 →
+    (hD : F.slot = a + 2 → C.val.val.1 = 1 →
       UnitOccurrenceOrientation p 2 orientation)
     (selected : F.slot ≠ a)
     (small : ((p 2).1 = 0 ∨ (p 2).1 = 1) ∧
@@ -66,7 +66,7 @@ theorem P4458T1SmallPairRows
   rcases hslots with hslot | hslot
   · obtain ⟨G, _, _, houter, htile, hfunction⟩ :=
       P4536T1AFrameB F D a p hp hstep hslot (hB hslot) J hfamily hodo hcent
-    have hancestor : AncestorOdometer G.outer.1.1 F.outer.1.1
+    have hancestor : AncestorOdometer G.outer.val.val F.outer.val.val
         G.tile F.tile G.odometer F.odometer := by
       rw [houter, htile, hfunction]
       exact hancA
@@ -75,7 +75,7 @@ theorem P4458T1SmallPairRows
       .recursive G a houter hancestor⟩⟩
   · obtain ⟨G, _, _, houter, htile, hfunction⟩ :=
       P4536T1AFrameD F D a p hp hstep hslot (hD hslot) J hfamily hodo hcent
-    have hancestor : AncestorOdometer G.outer.1.1 F.outer.1.1
+    have hancestor : AncestorOdometer G.outer.val.val F.outer.val.val
         G.tile F.tile G.odometer F.odometer := by
       rw [houter, htile, hfunction]
       exact hancA

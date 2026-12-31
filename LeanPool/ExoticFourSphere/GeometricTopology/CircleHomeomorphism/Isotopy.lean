@@ -175,7 +175,7 @@ theorem extend_increasing_lift (p : AngleLift k f v) (a : StrictMonoOn v K) :
     · exact ⟨⟨0, t⟩, Subtype.ext z⟩
     exact ⟨⟨1, t⟩, Subtype.ext u⟩
  refine ⟨l, ⟨continuousOn_iff_continuous_domRestrict.mpr ?_, i, by rw[u, z, zero_add]⟩, z,?_⟩
- · exact continuous_subtype_val.comp
+ · exact continuous_subtypeVal.comp
     (StrictMono.orderIsoOfSurjective a (fun x y o => i x.prop y.prop o) surj).continuous
  intro t j
  rcases n j with l|rfl|rfl

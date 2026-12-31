@@ -25,7 +25,7 @@ namespace QED.Wick
 /-- (V₁₇) The momentum flowing into vertex `t` through its `Ψ` field. -/
 noncomputable def psiMomentum {N : ℕ} {κ : Fin N → VertexKind} (C : Contraction κ)
     (p' p ℓ : Fin 4 → ℝ) (t : FermionVertex κ) : Fin 4 → ℝ :=
-  if h : C.1.1 (some t) = none then p else lineMomentum C p' p ℓ (.inl ⟨t, h⟩)
+  if h : C.val.1 (some t) = none then p else lineMomentum C p' p ℓ (.inl ⟨t, h⟩)
 
 end QED.Wick
 

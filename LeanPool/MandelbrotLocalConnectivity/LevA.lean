@@ -34,7 +34,7 @@ lemma sc_img {S : Set ℂ} {s ψ : ℂ → ℂ} (hS : IsSimplyConnected S) (hs :
   let e : (s '' S : Set ℂ) ≃ₜ S :=
     { toFun := hm.restrict, invFun := (mapsTo_image s S).restrict
       left_inv := by rintro ⟨_, z, hz, rfl⟩; exact Subtype.ext (congrArg s (hl z hz))
-      right_inv := fun z => Subtype.ext (hl z z.2)
+      right_inv := fun z => Subtype.ext (hl z z.property)
       continuous_toFun := hψ.mapsToRestrict hm, continuous_invFun := hs.mapsToRestrict _ }
   have := hS.simplyConnectedSpace
   have h2 : SimplyConnectedSpace (s '' S : Set ℂ) := e.toHomotopyEquiv.simplyConnectedSpace

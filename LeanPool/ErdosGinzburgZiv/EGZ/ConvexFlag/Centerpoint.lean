@@ -174,7 +174,7 @@ theorem flagCenterpoint_family {F : ConvexFlag} (Ω : F.ProperPointSet)
     let A : K → Finset (Fin n) := fun S ↦
       Classical.choose (hGsub S.property)
     have hAset (S : K) :
-        S.1 = points '' (A S : Set (Fin n)) :=
+        S.val = points '' (A S : Set (Fin n)) :=
       (Classical.choose_spec (hGsub S.property)).1
     have hAlarge (S : K) :
         total - total / (H : ℝ) < ∑ i ∈ A S, weight i :=
@@ -191,7 +191,7 @@ theorem flagCenterpoint_family {F : ConvexFlag} (Ω : F.ProperPointSet)
     intro S hSG
     let s : K := ⟨S, hSG⟩
     apply subset_weakConvexHull F S
-    have his : points i ∈ (s.1 : Set F.Point) := by
+    have his : points i ∈ (s.val : Set F.Point) := by
       rw [hAset s]
       exact ⟨i, hi s (Finset.mem_univ s), rfl⟩
     exact his

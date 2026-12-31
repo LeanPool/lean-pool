@@ -111,7 +111,17 @@ private lemma card_filter_comp_eq (ψ : K →+* ℂ) :
     ext r
     simp [RingHom.algebraMap_toAlgebra]
   · simp only [Finset.coe_filter, Set.mem_ofPred_eq, mem_univ, true_and] at hφ
-    exact ⟨⟨φ, fun r ↦ by simp [RingHom.algebraMap_toAlgebra, ← hφ]⟩, mem_univ _, rfl⟩
+    refine ⟨⟨φ, ?_, ?_⟩, mem_univ _, rfl⟩
+    · intro r
+      simpa [RingHom.algebraMap_toAlgebra] using congrArg (fun h : K →+* ℂ => h r) hφ
+    · intro r x
+      simp only [Algebra.smul_def]
+      calc
+        φ (algebraMap K L r * x) = φ (algebraMap K L r) * φ x := map_mul φ _ _
+        _ = algebraMap K ℂ r * φ x := by
+          congr 1
+          simpa [RingHom.algebraMap_toAlgebra] using
+            congrArg (fun h : K →+* ℂ => h r) hφ
 
 open scoped Classical in
 /-- A product over the complex embeddings of `L` of a factor that reads an embedding only through

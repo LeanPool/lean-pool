@@ -42,7 +42,7 @@ theorem isIso_homologyMap_smallRelativeSingularChainsInclusion
   let 𝒱 := smallSingularSubspaceCover 𝒰 A
   have hVOpen : ∀ V ∈ 𝒱, IsOpen V := by
     rintro _ ⟨U, hU, rfl⟩
-    exact (hOpen U hU).preimage continuous_subtype_val
+    exact (hOpen U hU).preimage continuous_subtypeVal
   have hVCover : ⋃₀ 𝒱 = Set.univ := by
     apply Set.eq_univ_of_forall
     intro x

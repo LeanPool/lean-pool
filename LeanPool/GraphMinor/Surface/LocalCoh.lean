@@ -96,7 +96,7 @@ theorem CohRel.trans {φ φ' φ'' : X → X → A} (h : CohRel φ φ') (h' : Coh
 
 /-- The equivalence of local cocycles. -/
 def kSetoid (X : Type u) [TopologicalSpace X] (A : Type) [AddCommGroup A] : Setoid (KSet X A) :=
-  ⟨fun φ φ' => CohRel φ.1 φ'.1, ⟨fun φ => .refl φ.1, fun h => h.symm, fun h h' => h.trans h'⟩⟩
+  ⟨fun φ φ' => CohRel φ.val φ'.val, ⟨fun φ => .refl φ.val, fun h => h.symm, fun h h' => h.trans h'⟩⟩
 
 /-- The classes of local cocycles that vanish on the boundary. -/
 def KCl (X : Type u) [TopologicalSpace X] (A : Type) [AddCommGroup A] : Type u := Quotient
@@ -128,8 +128,8 @@ theorem pbk_rel (e : X ≃ₜ X') {φ φ' : X' → X' → A} (h : CohRel φ φ')
 /-- A homeomorphism gives a bijection of the classes. -/
 theorem card_kCl_congr (e : X ≃ₜ X') : Nat.card (KCl X A) = Nat.card (KCl X' A) := by
   let s : KSet X' A ≃ KSet X A :=
-    { toFun := fun φ => ⟨pbk e φ.1, pbk_mem e φ.2⟩
-      invFun := fun φ => ⟨pbk e.symm φ.1, pbk_mem e.symm φ.2⟩
+    { toFun := fun φ => ⟨pbk e φ.val, pbk_mem e φ.property⟩
+      invFun := fun φ => ⟨pbk e.symm φ.val, pbk_mem e.symm φ.property⟩
       left_inv := fun φ => Subtype.ext (by
         funext x y
         simp [pbk])
@@ -139,8 +139,8 @@ theorem card_kCl_congr (e : X ≃ₜ X') : Nat.card (KCl X A) = Nat.card (KCl X'
   have hs : ∀ a b : KSet X' A, (kSetoid X' A).r a b ↔ (kSetoid X A).r (s a) (s b) := by
     intro a b
     refine ⟨fun h => pbk_rel e h, fun h => ?_⟩
-    have h1 : CohRel (pbk e.symm (pbk e a.1)) (pbk e.symm (pbk e b.1)) := pbk_rel e.symm h
-    have h2 : ∀ φ : KSet X' A, pbk e.symm (pbk e φ.1) = φ.1 := fun φ => by
+    have h1 : CohRel (pbk e.symm (pbk e a.val)) (pbk e.symm (pbk e b.val)) := pbk_rel e.symm h
+    have h2 : ∀ φ : KSet X' A, pbk e.symm (pbk e φ.val) = φ.val := fun φ => by
       funext x y
       simp [pbk]
     rw [h2, h2] at h1
@@ -164,7 +164,8 @@ theorem exists_eps {F : ℂ → Y} {K : Set ℂ} (hK : IsCompact K) (hF : Contin
   have : CompactSpace K := isCompact_iff_compactSpace.mp hK
   let M : Set (K × K) := (fun p : K × K => (F p.1, F p.2)) ⁻¹' N
   have hc : Continuous fun p : K × K => (F p.1, F p.2) := by
-    have h1 : Continuous fun a : K => F a := hF.comp_continuous continuous_subtype_val fun a => a.2
+    have h1 : Continuous fun a : K => F a :=
+        hF.comp_continuous continuous_subtypeVal fun a => a.property
     exact (h1.comp continuous_fst).prodMk (h1.comp continuous_snd)
   have hM : M ∈ 𝓝ˢ (diagonal K) := by
     rw [mem_nhdsSet_iff_forall]

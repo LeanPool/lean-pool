@@ -53,7 +53,7 @@ variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℂ H]
 
 /-- The ordinary bounded resolvent condition for a graph-defined operator. -/
 abbrev HasBoundedGraphResolvent (L : H →ₗ.[ℂ] H) (zeta : ℂ) : Prop :=
-  zeta ∈ resolventSet L
+  zeta ∈ LinearPMap.continuousResolventSet L
 
 /-- A bounded resolvent exists exactly when a bounded map satisfies the two inverse
 identities on the graph. -/
@@ -62,8 +62,8 @@ theorem hasBoundedGraphResolvent_iff (L : H →ₗ.[ℂ] H) (zeta : ℂ) :
       ∃ R : H →L[ℂ] H,
         (∀ f, (R f, zeta • R f - f) ∈ L.graph) ∧
         (∀ u v, (u, v) ∈ L.graph → R (zeta • u - v) = u) := by
-  change zeta ∈ resolventSet L ↔ _
-  rw [mem_resolventSet_iff]
+  change zeta ∈ LinearPMap.continuousResolventSet L ↔ _
+  rw [mem_continuousResolventSet_iff]
   constructor
   · rintro ⟨R, hR⟩
     obtain ⟨hRight, hLeft⟩ := isResolventAt_iff_forall_mem_graph.mp hR

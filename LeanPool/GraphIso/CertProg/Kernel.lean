@@ -375,7 +375,7 @@ theorem basePosSet_finsetOf (al : List ℕ) :
   · rintro ⟨a, ha, rfl⟩
     exact ⟨a.val, ha, rfl⟩
   · rintro ⟨a, ha, hv⟩
-    exact ⟨⟨a, by have := v.2; omega⟩, ha, Fin.ext hv⟩
+    exact ⟨⟨a, by have := v.isLt; omega⟩, ha, Fin.ext hv⟩
 
 /-- **The kernel in milestone 13's terms**: the pointwise stabilizer of the positions of `A` in
 `H` gives `toStab φ A H ⊓ ker ψ_A`. -/

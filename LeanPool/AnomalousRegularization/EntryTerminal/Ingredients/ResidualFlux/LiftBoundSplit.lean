@@ -165,7 +165,7 @@ theorem termFineLiftAt_of_energy
     have hch : IsOCBandChain X.α X.q A.Λ X.ζ M c.D.κ := hchain
     exact AVRegularity.CycleReference.bandChain_pos (by omega) X.hζ hch le_rfl
   have hπ : ∀ v, 0 < c.Gw.mass c.lawW v := fun v =>
-    AVRegularity.Construction.Preservation.Buffer.birth_compMass_pos hqq hΛ c.lawW v.1
+    AVRegularity.Construction.Preservation.Buffer.birth_compMass_pos hqq hΛ c.lawW v.val
   have heps : 0 < c.D.eps M := by
     change 0 < ocEpsilon c.D.q c.D.Λ M
     rw [hq, hΛD]
@@ -176,7 +176,7 @@ theorem termFineLiftAt_of_energy
   obtain ⟨Û, WHat, hcl, htr, hmeas, hE⟩ := h
   have hCn : 0 ≤ C * c.normF := mul_nonneg hC (Real.sqrt_nonneg _)
   obtain ⟨hM, hI, hS⟩ := Construction.Residual.Presentation.Cascade.energy_forms
-    (E := fun v : CompIn c.Gw.comps => ScalarH v.1.root) (c.D.termRStar cK M) (c.D.κ M)
+    (E := fun v : CompIn c.Gw.comps => ScalarH v.val.root) (c.D.termRStar cK M) (c.D.κ M)
     (c.Gw.mass c.lawW) hπ hρ hκM c.tp (c.a + A.T₀) Û WHat htr hmeas (C * c.normF) hCn hE
   refine ⟨Û, ⟨hM, fun v t ht => ?_, fun v t ht => ?_⟩, hI, ?_⟩
   · exact Construction.Preservation.FullLift.classicalRep_value_ae _ _ (hcl v t ht)
@@ -244,8 +244,8 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 /-- **(a) Regularity of the lifted field at the orders `K_f + 1`, `K_f + 2`**. -/
 def TermLiftRegAt (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP
     CP cHP Cw Ce cker j₀ M) (_x : TermResAux c) : Prop :=
-  ∃ (Û : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1) (ScalarH v.1.root))
-    (WHat : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1 + 1) (ScalarH v.1.root)),
+  ∃ (Û : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1) (ScalarH v.val.root))
+    (WHat : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1 + 1) (ScalarH v.val.root)),
     (∀ v, ∀ t ∈ Set.Icc c.tp (c.a + A.T₀),
       IsClassicalRep (Û v t)
         (fun x => menuLiftedRep (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.dW c.CcT c.aRep t x v)
@@ -260,8 +260,8 @@ def TermLiftRegAt (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL 
 /-- **(b) The energy of the lifted field**. -/
 def TermLiftEnergyBoundAt (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid
     kW cP CP cHP Cw Ce cker j₀ M) (_x : TermResAux c) (C : ℝ) : Prop :=
-  ∀ (Û : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1) (ScalarH v.1.root))
-    (WHat : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1 + 1) (ScalarH v.1.root)),
+  ∀ (Û : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1) (ScalarH v.val.root))
+    (WHat : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1 + 1) (ScalarH v.val.root)),
     (∀ v, ∀ t ∈ Set.Icc c.tp (c.a + A.T₀),
       IsClassicalRep (Û v t)
         (fun x => menuLiftedRep (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.dW c.CcT c.aRep t x v)
@@ -692,9 +692,10 @@ theorem termLiftRegAt_of_slow
     (hK : A.NT + (fineOrder (A := A) + 1 + 1) + 2 * A.pT ≤ Kout) : TermLiftRegAt c x := by
   classical
   have hreg := liftField_regular c x hΛ hslow hX hZ hK
-  let F : ∀ v : CompIn c.Gw.comps, ℝ → Vec 2 → ScalarH v.1.root := fun v t y =>
+  let F : ∀ v : CompIn c.Gw.comps, ℝ → Vec 2 → ScalarH v.val.root := fun v t y =>
     menuLiftedRep (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.dW c.CcT c.aRep t y v
-  let WHat : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1 + 1) (ScalarH v.1.root) :=
+  let WHat : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1 + 1)
+    (ScalarH v.val.root) :=
     fun v t => if h : t ∈ Set.Icc c.tp (c.a + A.T₀) then
       classicalHilbertHk (fineOrder (A := A) + 1 + 1) (F v t) (hreg v t h).1 (hreg v t h).2
     else 0
@@ -772,7 +773,7 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 /-- **(b2) Measurability in time of the representative**. -/
 def TermLiftMeasAt (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP
     CP cHP Cw Ce cker j₀ M) (_x : TermResAux c) : Prop :=
-  ∀ (Û : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1) (ScalarH v.1.root)),
+  ∀ (Û : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1) (ScalarH v.val.root)),
     (∀ v, ∀ t ∈ Set.Icc c.tp (c.a + A.T₀),
       IsClassicalRep (Û v t)
         (fun x => menuLiftedRep (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.dW c.CcT c.aRep t x v)
@@ -782,8 +783,8 @@ def TermLiftMeasAt (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL
 /-- **(b1) The energy of the classical pair**. -/
 def TermLiftEnergyOnlyAt (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid
     kW cP CP cHP Cw Ce cker j₀ M) (_x : TermResAux c) (C : ℝ) : Prop :=
-  ∀ (Û : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1) (ScalarH v.1.root))
-    (WHat : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1 + 1) (ScalarH v.1.root)),
+  ∀ (Û : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1) (ScalarH v.val.root))
+    (WHat : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1 + 1) (ScalarH v.val.root)),
     (∀ v, ∀ t ∈ Set.Icc c.tp (c.a + A.T₀),
       IsClassicalRep (Û v t)
         (fun x => menuLiftedRep (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.dW c.CcT c.aRep t x v)

@@ -51,7 +51,7 @@ theorem cohomology_vanishing_of_finitelyGenerated_vanishing
     {K : TopCat.Presheaf AddCommGrpCat.{u} X} (hK : K.IsSheaf) (m : ℕ)
     (hfg : ∀ (S : Finset
         (TopCat.Presheaf.SectionIndex K))
-      [HasCoproduct fun σ : {σ // σ ∈ S} ↦ TopCat.Sheaf.zeroOutsideInt σ.1.1],
+      [HasCoproduct fun σ : {σ // σ ∈ S} ↦ TopCat.Sheaf.zeroOutsideInt σ.val.1],
       Subsingleton (Sheaf.H (TopCat.Presheaf.finsetGeneratedSheaf hK S) m)) :
     Subsingleton (Sheaf.H (TopCat.Presheaf.sheafOfIsSheaf hK) m) := by
   have hZeroDiagram : IsZero (finsetGenFunctor hK ⋙ sheafCohomologyFunctor X m) := by

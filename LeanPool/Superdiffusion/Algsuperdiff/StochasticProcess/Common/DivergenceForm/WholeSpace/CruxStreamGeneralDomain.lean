@@ -71,7 +71,7 @@ theorem iInf_toReal_analyticPenalizedResolvent_le_of_isRepresentative_of_error
   have hVU : V ⊆ wholeSpaceCube d (v + 1) :=
     hVcube.trans (wholeSpaceCube_subset_succ d v)
   let F : ScalarL2 (wholeSpaceCube d (v + 1)) :=
-    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe) (fun y => hfD y)
+    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal) (fun y => hfD y)
   have hF0 : ∀ᵐ y ∂volumeMeasureOn (wholeSpaceCube d (v + 1)), 0 ≤ F y := by
     filter_upwards [boundedMeasurableToScalarL2_wholeSpaceCube_ae_eq hf hfD
       (v + 1)] with y hy

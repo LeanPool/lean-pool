@@ -142,8 +142,8 @@ theorem konig_step [Fintype V] [Fintype C] [DecidableRel G.Adj]
   -- `x` is not in the `a/b` Kempe component of `y`
   have hxy : ¬ (c.kempeGraph a b).Reachable y x := by
     rintro ⟨q⟩
-    set p := q.toPath.1.reverse with hpdef
-    have hp : p.IsPath := q.toPath.2.reverse
+    set p := q.toPath.val.reverse with hpdef
+    have hp : p.IsPath := q.toPath.property.reverse
     have hpar := colour_walk (kempeGraph_le c a b) s p
     have hsx : s x ≠ s y := s.valid hadj
     have hodd : p.length % 2 = 1 := by
@@ -227,7 +227,7 @@ theorem maxDegree_le_lineGraph_chromaticNumber [Fintype V] (G : SimpleGraph V)
   · obtain ⟨v, hv⟩ := G.exists_maximal_degree_vertex
     rw [hv]
     refine le_chromaticNumber_of_pairwise_adj (ι := G.neighborSet v) ?_
-      (fun u => (⟨s(v, u), u.2⟩ : G.edgeSet)) ?_
+      (fun u => (⟨s(v, u), u.property⟩ : G.edgeSet)) ?_
     · rw [Nat.card_eq_fintype_card, card_neighborSet_eq_degree]
     · intro u u' huu
       rw [lineGraph_adj_iff_exists]
@@ -235,7 +235,7 @@ theorem maxDegree_le_lineGraph_chromaticNumber [Fintype V] (G : SimpleGraph V)
       have : (u : V) = u' ∨ v = u' ∧ (u : V) = v := by simpa using congrArg Subtype.val h
       rcases this with h' | ⟨-, h'⟩
       · exact h'
-      · exact absurd h' (G.ne_of_adj u.2).symm
+      · exact absurd h' (G.ne_of_adj u.property).symm
 
 /-- **Kőnig's edge-colouring theorem**, chromatic-number form: `χ'(G) = Δ(G)` for a finite
 bipartite graph. -/

@@ -119,9 +119,9 @@ theorem exists_endpoint_pullback_iso_preserving_trivialization
   have hbaseline : Continuous (fun z : D ↦
       (⟨p₁ z.proj, L₀ z.proj z.snd⟩ : TotalSpace Unit P.Fiber)) := hb₁.comp hb₀inv
   let W : Set D := {z | z.proj ∈ U}
-  let base : C(W, X) := ⟨fun z ↦ z.val.proj, continuous_proj.comp continuous_subtype_val⟩
+  let base : C(W, X) := ⟨fun z ↦ z.val.proj, continuous_proj.comp continuous_subtypeVal⟩
   let O : Set B := Prod.fst ⁻¹' U
-  let inc : C(O, B) := ⟨Subtype.val, continuous_subtype_val⟩
+  let inc : C(O, B) := ⟨Subtype.val, continuous_subtypeVal⟩
   let g₀ : C(W, O) :=
     ⟨fun z ↦ ⟨(z.val.proj, 0), z.property⟩,
       (base.continuous.prodMk continuous_const).subtype_mk _⟩
@@ -133,7 +133,7 @@ theorem exists_endpoint_pullback_iso_preserving_trivialization
       (⟨g₀ z, z.val.snd⟩ : TotalSpace Unit (Restrict P.Fiber O))) := by
     rw [(inducing_pullbackTotalSpaceEmbedding Unit P.Fiber inc).continuous_iff]
     exact g₀.continuous.prodMk
-      ((Pullback.continuous_lift Unit P.Fiber p₀).comp continuous_subtype_val)
+      ((Pullback.continuous_lift Unit P.Fiber p₀).comp continuous_subtypeVal)
   let coords (z : W) : Fin r → ℂ := triv.linearEquiv (g₀ z) z.val.snd
   have hcoords : Continuous coords := by
     have hscalar : Continuous (fun z : TotalSpace Unit (Bundle.Trivial B (Fin r → ℂ)) ↦
@@ -149,7 +149,7 @@ theorem exists_endpoint_pullback_iso_preserving_trivialization
       inc).continuous_iff]
     apply gχ.continuous.prodMk
     apply continuous_induced_rng.mpr
-    exact (continuous_subtype_val.comp gχ.continuous).prodMk hcoords
+    exact (continuous_subtypeVal.comp gχ.continuous).prodMk hcoords
   let q (z : W) : P.Fiber (z.val.proj, χ z.val.proj) :=
     (triv.linearEquiv (gχ z)).symm (coords z)
   have hq : Continuous (fun z : W ↦

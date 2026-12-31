@@ -50,7 +50,7 @@ theorem metricBlockNormSq_blockCellAverage_diagonalWeakState_le [NeZero d]
         blockSize (adaptedResponse q k w a) E *
           Book.Ch02.average (adaptedDomainAt hq k w) (fun x =>
             blockVecDot (diagonalWeakState hq t a p r x)
-              (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+              (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
                 (diagonalWeakState hq t a p r x))) := by
   obtain ⟨f, hae, hfamily⟩ :=
     CoeffSpace.exists_pointwise_coeffOn_family_aeeq a
@@ -102,7 +102,7 @@ theorem metricBlockNormSq_blockCellAverage_diagonalWeakState_le [NeZero d]
         (u.toH1.grad x)
     rw [hz, show ub.toH1.grad = u.toH1.grad from rfl, hcf]
     change matVecMul (f x) (u.toH1.grad x) =
-      matVecMul ((⇑a.1 : CoeffField d) x) (u.toH1.grad x)
+      matVecMul ((⇑a.val : CoeffField d) x) (u.toH1.grad x)
     rw [hx]
   have henergy :
       Book.Ch02.average (adaptedDomainAt hq k w) (fun x =>
@@ -110,7 +110,7 @@ theorem metricBlockNormSq_blockCellAverage_diagonalWeakState_le [NeZero d]
           (blockMatVecMul (blockMatrixField c x) (Y.eval x))) =
       Book.Ch02.average (adaptedDomainAt hq k w) (fun x =>
         blockVecDot (diagonalWeakState hq t a p r x)
-          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
             (diagonalWeakState hq t a p r x))) := by
     apply Book.Ch02.average_eq_of_ae_eq
     filter_upwards [ae_restrict_of_ae hae] with x hx
@@ -123,7 +123,7 @@ theorem metricBlockNormSq_blockCellAverage_diagonalWeakState_le [NeZero d]
         ((u.toH1.grad x, matVecMul (f x) (u.toH1.grad x)) : BlockVec d) := by
       change
         ((u.toH1.grad x,
-          matVecMul ((⇑a.1 : CoeffField d) x) (u.toH1.grad x)) : BlockVec d) = _
+          matVecMul ((⇑a.val : CoeffField d) x) (u.toH1.grad x)) : BlockVec d) = _
       rw [hx]
     rw [hstate, hx]
   have hmap := metricBlockNormSq_average_le_adaptedCellAt hq k w
@@ -139,7 +139,7 @@ theorem avsum_diagonalWeakState_energy_eq
     avsum (alignedIndex q k t) (fun w =>
         Book.Ch02.average (adaptedDomainAt hq k w) (fun x =>
           blockVecDot (diagonalWeakState hq t a p r x)
-            (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+            (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
               (diagonalWeakState hq t a p r x)))) =
       2 * diagonalWeakEnergy hq t a p r ^ 2 := by
   let F := diagonalWeakState hq t a p r
@@ -158,27 +158,27 @@ theorem avsum_diagonalWeakState_energy_eq
   have hintf : IntegrableOn (blockEnergyDensity f X) (adaptedCell q t) volume :=
     blockEnergyDensity_integrableOn_of_memBlockL2_of_isEllipticFieldOn hX hbEll
   have henergyAE : blockEnergyDensity f X =ᵐ[volumeMeasureOn (adaptedCell q t)]
-      blockEnergyDensity (⇑a.1 : CoeffField d) X := by
+      blockEnergyDensity (⇑a.val : CoeffField d) X := by
     filter_upwards [ae_restrict_of_ae hae] with x hx
     simp [blockEnergyDensity, blockCoeffField, hx]
-  have hinta : IntegrableOn (blockEnergyDensity (⇑a.1 : CoeffField d) X)
+  have hinta : IntegrableOn (blockEnergyDensity (⇑a.val : CoeffField d) X)
       (adaptedCell q t) volume := hintf.congr henergyAE
   have hG : IntegrableOn (fun x =>
       blockVecDot (F x)
-        (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x)) (F x)))
+        (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x)) (F x)))
       (adaptedCell q t) volume := by
     refine (hinta.const_mul 2).congr ?_
     filter_upwards with x
     change 2 * ((1 / 2 : ℝ) *
         blockVecDot (F x)
-          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x)) (F x))) = _
+          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x)) (F x))) = _
     ring
   have hpartition := avsum_volumeAverage_adaptedCellAt_eq hq hkt hG
   have hparent := average_block_energy_eq
     (a.coeffOn (adaptedDomain hq t)) (diagonalWeakOptimizer hq t a p r)
   have hparent' : Book.Ch02.average (adaptedDomain hq t) (fun x =>
       blockVecDot (F x)
-        (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x)) (F x))) =
+        (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x)) (F x))) =
       2 * variationEnergyValue (adaptedDomain hq t)
         (a.coeffOn (adaptedDomain hq t)) (diagonalWeakOptimizer hq t a p r) := by
     simpa only [F, diagonalWeakState,
@@ -186,11 +186,11 @@ theorem avsum_diagonalWeakState_energy_eq
   change avsum (alignedIndex q k t) (fun w =>
       volumeAverage (adaptedCellAt q k w) (fun x =>
         blockVecDot (F x)
-          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x)) (F x)))) = _
+          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x)) (F x)))) = _
   rw [hpartition]
   change Book.Ch02.average (adaptedDomain hq t) (fun x =>
       blockVecDot (F x)
-        (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x)) (F x))) = _
+        (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x)) (F x))) = _
   rw [hparent', ← sq_diagonalWeakEnergy]
 
 /-- Every child contribution in the canonical state-energy partition is
@@ -199,7 +199,7 @@ theorem diagonalWeakState_cellEnergy_nonneg {q : Mat d} (hq : q.PosDef)
     (k t : ℤ) (w : Fin d → ℤ) (a : CoeffSpace d) (p r : Vec d) :
     0 ≤ Book.Ch02.average (adaptedDomainAt hq k w) (fun x =>
       blockVecDot (diagonalWeakState hq t a p r x)
-        (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+        (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
           (diagonalWeakState hq t a p r x))) := by
   let F := diagonalWeakState hq t a p r
   obtain ⟨f, hae, hfamily⟩ :=
@@ -208,7 +208,7 @@ theorem diagonalWeakState_cellEnergy_nonneg {q : Mat d} (hq : q.PosDef)
     hfamily (adaptedDomainAt hq k w)
   have havg : Book.Ch02.average (adaptedDomainAt hq k w) (fun x =>
       blockVecDot (F x)
-        (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x)) (F x))) =
+        (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x)) (F x))) =
       Book.Ch02.average (adaptedDomainAt hq k w) (fun x =>
         blockVecDot (F x) (blockMatVecMul (blockMatrixOfCoeff (f x)) (F x))) := by
     apply Book.Ch02.average_eq_of_ae_eq
@@ -216,7 +216,7 @@ theorem diagonalWeakState_cellEnergy_nonneg {q : Mat d} (hq : q.PosDef)
     rw [hx]
   change 0 ≤ Book.Ch02.average (adaptedDomainAt hq k w) (fun x =>
       blockVecDot (F x)
-        (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x)) (F x)))
+        (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x)) (F x)))
   rw [havg]
   change 0 ≤ volumeAverage (adaptedCellAt q k w) (fun x =>
     blockVecDot (F x) (blockMatVecMul (blockMatrixOfCoeff (f x)) (F x)))

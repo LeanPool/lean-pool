@@ -52,15 +52,15 @@ private lemma Data.exists_row_heckeOperators :
         (∀ (ϑ : D.MFoldTwist) (i : ℕ), i < D.m →
           ∀ (x y : D.principalForms (D.spaceY 0)),
             (triangleOrder false ϑ 0 : ℂ) *
-              inner ℂ (D.triLift false ϑ i 0 (D.triNegEquiv false i x.1))
-                (D.triLift false ϑ i 0 (D.triNegEquiv false i y.1)) =
-              C i * inner ℂ x ((p ϑ i).1 (D.spaceY 0) y)) ∧
+              inner ℂ (D.triLift false ϑ i 0 (D.triNegEquiv false i x.val))
+                (D.triLift false ϑ i 0 (D.triNegEquiv false i y.val)) =
+              C i * inner ℂ x ((p ϑ i).val (D.spaceY 0) y)) ∧
         (∀ (ϑ : D.MFoldTwist) (i : ℕ), i < D.m →
           ∀ (x y : D.principalForms (D.spaceW (i + 1))),
           inner ℂ (D.auxLift (ϑ.pow (i + 1)) (i + 1) x)
             (D.auxLift (ϑ.pow (i + 1)) (i + 1) y) =
             A (i + 1) * (D.auxPair ϑ 1).gramFactor *
-              inner ℂ x ((p ϑ i).1 (D.spaceW (i + 1)) y)) := by
+              inner ℂ x ((p ϑ i).val (D.spaceW (i + 1)) y)) := by
   choose! A n H using (@auxLift_injective_and_hasSum_inner _ D ⟨·, ·⟩)
   choose! C _ g using D.hasSum_inner_triLift false
   choose! p e e' using fun (ϑ : D.MFoldTwist) i h ↦
@@ -78,7 +78,7 @@ lemma Data.volume_iota_eq_prod_liftVolume : ∃ c, D.CostsSquares (D.m * D.m) c 
   obtain ⟨A, n, C, p, e, e'⟩ := Data.exists_row_heckeOperators D
   choose _ k _ t K using (exists_isTriangle ..).choose_spec.inner_weightedChain_eq rfl (fun ϑ i ↦
     C i • D.heckeOnGood _ _)
-    (fun i h ϑ x ↦ (e ϑ i h x ·.1 |>.trans (inner_smul_right ..).symm)) _ _ (zero_add _)
+    (fun i h ϑ x ↦ (e ϑ i h x ·.val |>.trans (inner_smul_right ..).symm)) _ _ (zero_add _)
   refine D.stdLevelIndex_lastResLevel_eq.elim fun γ ⟨l, H⟩ ↦
     ⟨_, k.mul (.of_norm_sq_eq_mul_card_zpow (c := fun ϑ ↦ (∏ i : Fin D.m, C i /
     A i.succ) * Nat.card (WeylIndex (D.Y D.m) D.columnsY) * γ * Nat.card (D.𝔪 ϑ 0).ResRing ^ l) 0 _

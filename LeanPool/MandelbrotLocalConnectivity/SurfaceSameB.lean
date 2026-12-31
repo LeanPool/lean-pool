@@ -34,7 +34,7 @@ variable [NeZero p] {R : Frame F x₀ K n} {U : Set ℂ} {h : ZMod p → ℝ} {P
 
 /-- the open thin disk of height `r` in `Y` -/
 def Od (R : Frame F x₀ K n) (P : ZMod p → ℂ → ℂ) (r : ℝ) (Y : R.Disk) : Set ℂ :=
-  Y.1.2 ∩ F^[n] ⁻¹' Vt K P r Y.1.1
+  Y.val.2 ∩ F^[n] ⁻¹' Vt K P r Y.val.1
 
 /-- the affine map from `[L, L + 1]` to `[c, d]` -/
 def aff (L c d y : ℝ) : ℝ := c + (y - L) * (d - c)
@@ -65,14 +65,14 @@ lemma Od_cell (hDC : Pseudo.DiskChart) (Y : R.Disk) : Cell (Od R P (2 * t) Y) :=
   have hW : ∀ j, Vt K P (2 * t) j ⊆ R.W j := fun j =>
     ((Strips.Vt_mono h2 j).trans (H.thin.sub j)).trans inter_subset_left
   obtain ⟨⟨z₀, hz₀, hz₀'⟩, huniq⟩ := R.disk_indep N hW Y
-  have : Od R P (2 * t) Y = connectedComponentIn (F^[n] ⁻¹' Vt K P (2 * t) Y.1.1) z₀ :=
+  have : Od R P (2 * t) Y = connectedComponentIn (F^[n] ⁻¹' Vt K P (2 * t) Y.val.1) z₀ :=
     by
     ext y; constructor
     · rintro ⟨k1, k2⟩; rw [huniq z₀ hz₀ y k1 hz₀' k2]; exact mem_connectedComponentIn k2
     · intro k1
       refine ⟨?_, connectedComponentIn_subset _ _ k1⟩
       rw [disk_comp Y hz₀]; exact connectedComponentIn_mono _ (preimage_mono (hW _)) k1
-  rw [this]; exact (level R.dbl R.cyc N Y.1.1 n z₀ hz₀').1
+  rw [this]; exact (level R.dbl R.cyc N Y.val.1 n z₀ hz₀').1
 
 omit [NeZero p] T in
 lemma Od_U (Y : R.Disk) : Od R P (2 * t) Y ⊆ F^[n] ⁻¹' U := fun _ hz =>
@@ -85,7 +85,7 @@ lemma inDisk_Od {Y : R.Disk} {z : ℂ} (hz : InDisk R P t Y z) : z ∈ Od R P (2
 variable (C : Covers R h P t₀)
 
 omit [NeZero p] H in
-lemma Q_free (Y : R.Disk) {z : ℂ} (hz : z ∈ S (h Y.1.1)) : C.Q Y z ∈ F^[n] ⁻¹' U \ Tn F K n := by
+lemma Q_free (Y : R.Disk) {z : ℂ} (hz : z ∈ S (h Y.val.1)) : C.Q Y z ∈ F^[n] ⁻¹' U \ Tn F K n := by
   have h1 := T.maps _ hz
   rw [← C.g_Q Y z hz] at h1; exact h1
 
@@ -99,7 +99,7 @@ lemma Q_mem_Od {Y : R.Disk} {z : ℂ} (hz : z ∈ S (2 * t)) : C.Q Y z ∈ Od R 
   rw [Q_Od H C] at h1; exact h1.1
 
 omit [NeZero p] T H in
-lemma Q_add (Y : R.Disk) {z : ℂ} (hz : z ∈ S (h Y.1.1)) (m : ℤ) :
+lemma Q_add (Y : R.Disk) {z : ℂ} (hz : z ∈ S (h Y.val.1)) (m : ℤ) :
     C.Q Y (z + ((C.k Y * m : ℤ) : ℂ)) = C.Q Y z := by have := C.period Y m z hz; push_cast; exact
         this
 
@@ -118,11 +118,11 @@ lemma lift_low_path {β : ℝ → ℂ} (hβ : Continuous β)
   obtain ⟨w, hw, h5⟩ :=
     lift_Q T C (γ := β) convex_univ isOpen_univ hβ.continuousOn (fun s _ => (h1 s).1)
       (Y := Y) (mem_univ (0 : ℝ)) (S2_sub H _ hw₀) h4
-  have h6 : ∀ s, w s ∈ Pre h K P t Y.1.1 := fun s => ⟨hw.mem s (mem_univ _), by
+  have h6 : ∀ s, w s ∈ Pre h K P t Y.val.1 := fun s => ⟨hw.mem s (mem_univ _), by
     have := (h1 s).2;
       rw [← hw.eq s (mem_univ _), C.g_Q Y _ (hw.mem s (mem_univ _))] at this;
       exact mem_iUnion.1 this⟩
-  have h7 : range w ⊆ Cmp h K P t Y.1.1 w₀ :=
+  have h7 : range w ⊆ Cmp h K P t Y.val.1 w₀ :=
     by
     refine
       (isPreconnected_range (continuousOn_univ.1 hw.cont)).subset_connectedComponentIn
@@ -134,19 +134,19 @@ lemma lift_low_path {β : ℝ → ℂ} (hβ : Continuous β)
 
 omit [NeZero p] in
 /-- **The annular cover at `Y` goes to the hole of `Y` at its lower end.** -/
-lemma Q_low {O : Set ℂ} (hO : IsOpen O) {Y : R.Disk} (hY : Y.1.2 ∩ Tn F K n ⊆ O) :
+lemma Q_low {O : Set ℂ} (hO : IsOpen O) {Y : R.Disk} (hY : Y.val.2 ∩ Tn F K n ⊆ O) :
     ∃ ε > 0, ∀ z ∈ S (2 * t), z.im < ε → C.Q Y z ∈ O :=
   by
   classical
   have hg : Continuous F^[n] := R.dbl.cont.iterate n
   have ht := H.pos
-  have hcV := T.compact_Vc H.thin ht (by linarith [(two_t H).2.1]) Y.1.1
-  have hM : IsCompact ((Y.1.2 ∩ F^[n] ⁻¹' Vc K P t Y.1.1) \ O) :=
+  have hcV := T.compact_Vc H.thin ht (by linarith [(two_t H).2.1]) Y.val.1
+  have hM : IsCompact ((Y.val.2 ∩ F^[n] ⁻¹' Vc K P t Y.val.1) \ O) :=
     ((R.dbl.proper_iter n).isCompact_preimage hcV).of_isClosed_subset
       ((Strips.closed_part Y hcV ((H.Vc_sub _).trans inter_subset_left)).sdiff hO)
       fun _ hz => hz.1.2
   obtain ⟨ε, hε, h1⟩ :=
-    (T.cov Y.1.1).collar.low _ (hM.image hg).isClosed.isOpen_compl
+    (T.cov Y.val.1).collar.low _ (hM.image hg).isClosed.isOpen_compl
       (by rintro x hx ⟨y, hy, rfl⟩; exact hy.2 (hY ⟨hy.1.1, mem_iUnion.2 ⟨_, hx⟩⟩))
   refine ⟨min ε t, lt_min hε ht, fun z hz hd => ?_⟩
   have h2 : z ∈ S t := ⟨hz.1, hd.trans_le (min_le_right _ _)⟩
@@ -154,7 +154,7 @@ lemma Q_low {O : Set ℂ} (hO : IsOpen O) {Y : R.Disk} (hY : Y.1.2 ∩ Tn F K n 
   rw [C.low Y t ht (by linarith [(two_t H).2.1])] at h3
   by_contra h4
   have h5 :=
-    h1 z (S_mono (by linarith [H.thin.lt Y.1.1, (two_t H).2.1]) hz)
+    h1 z (S_mono (by linarith [H.thin.lt Y.val.1, (two_t H).2.1]) hz)
       (hd.trans_le (min_le_left _ _))
   exact h5 ⟨_, ⟨⟨h3.1.1, Strips.Vt_sub_Vc _ h3.1.2⟩, h4⟩, C.g_Q Y z (S2_sub H _ hz)⟩
 
@@ -191,7 +191,7 @@ theorem push_pass {γ : ℝ → ℂ} {u₀ v₀ : ℝ} (huv : u₀ ≤ v₀) (h�
       ∈ Od R P (2 * t) Y := fun y hy h2 => by
     have ho : IsOpen (Od R P (2 * t) Y) :=
       (disk_open Y).inter (((T.cov _).collar.nhd _ (two_t H).1
-        (by linarith [H.thin.lt Y.1.1, (two_t H).2.1])).preimage (R.dbl.cont.iterate n))
+        (by linarith [H.thin.lt Y.val.1, (two_t H).2.1])).preimage (R.dbl.cont.iterate n))
     obtain ⟨ε, h3, h4⟩ := Metric.mem_nhdsWithin_iff.1 ((hγ y hy).preimage_mem_nhdsWithin
         (ho.mem_nhds (inDisk_Od H h2)))
     exact ⟨ε, h3, fun z hz hd => h4 ⟨by rwa [mem_ball, Real.dist_eq], hz⟩⟩
@@ -200,7 +200,7 @@ theorem push_pass {γ : ℝ → ℂ} {u₀ v₀ : ℝ} (huv : u₀ ≤ v₀) (h�
     ext u v γ k1 k2 k4 (hγ.mono (Icc_subset_Icc k1 k3)) k5 (Sqr.refl (hγ.mono (Icc_subset_Icc k1
         k3)) fun y hy => hX (k5 y hy))
   -- the heights in the disk
-  have hEc : IsClosed (Icc u₀ v₀ ∩ γ ⁻¹' (Y.1.2 ∩ F^[n] ⁻¹' Vc K P t Y.1.1)) :=
+  have hEc : IsClosed (Icc u₀ v₀ ∩ γ ⁻¹' (Y.val.2 ∩ F^[n] ⁻¹' Vc K P t Y.val.1)) :=
       hγ.preimage_isClosed_of_isClosed isClosed_Icc
     (Strips.closed_part Y (T.compact_Vc H.thin H.pos (by linarith [(two_t H).2.1, H.pos]) _)
         ((H.Vc_sub _).trans inter_subset_left))
@@ -216,8 +216,9 @@ theorem push_pass {γ : ℝ → ℂ} {u₀ v₀ : ℝ} (huv : u₀ ≤ v₀) (h�
   have hs0 : u₀ ≤ s := le_csSup hAb hA0
   have hs1 : s ≤ v₀ := csSup_le ⟨_, hA0⟩ fun y hy => hy.1.2
   have hsE : InDisk R P t Y (γ s) := by
-    have h3 : A ⊆ Icc u₀ v₀ ∩ γ ⁻¹' (Y.1.2 ∩ F^[n] ⁻¹' Vc K P t Y.1.1) := fun y hy => ⟨hy.1, hy.2.1⟩
-    have h2 : s ∈ closure (Icc u₀ v₀ ∩ γ ⁻¹' (Y.1.2 ∩ F^[n] ⁻¹' Vc K P t Y.1.1)) :=
+    have h3 : A ⊆ Icc u₀ v₀ ∩ γ ⁻¹' (Y.val.2 ∩ F^[n] ⁻¹' Vc K P t Y.val.1) := fun y hy => ⟨hy.1,
+        hy.2.1⟩
+    have h2 : s ∈ closure (Icc u₀ v₀ ∩ γ ⁻¹' (Y.val.2 ∩ F^[n] ⁻¹' Vc K P t Y.val.1)) :=
         closure_mono h3 (csSup_mem_closure ⟨_, hA0⟩ hAb)
     exact (hEc.closure_subset h2).2
   obtain ⟨ε, hε, h2⟩ := near s ⟨hs0, hs1⟩ hsE
@@ -230,8 +231,8 @@ theorem push_pass {γ : ℝ → ℂ} {u₀ v₀ : ℝ} (huv : u₀ ≤ v₀) (h�
   · rw [← h3]; exact hsA
   exfalso
   -- the next height in the disk
-  have hBc : IsClosed (Icc (s + ε / 2) v₀ ∩ (Icc u₀ v₀ ∩ γ ⁻¹' (Y.1.2 ∩ F^[n] ⁻¹' Vc K P t
-      Y.1.1))) := isClosed_Icc.inter hEc
+  have hBc : IsClosed (Icc (s + ε / 2) v₀ ∩ (Icc u₀ v₀ ∩ γ ⁻¹' (Y.val.2 ∩ F^[n] ⁻¹' Vc K P t
+      Y.val.1))) := isClosed_Icc.inter hEc
   by_cases h4 : ∃ y, s < y ∧ y < s + ε ∧ y ≤ v₀ ∧ InDisk R P t Y (γ y)
   · obtain ⟨y, k1, k2, k3, k4⟩ := h4
     have h5 : y ∈ A := ⟨⟨hs0.trans k1.le, k3⟩, k4, direct s y hs0 k1.le k3 hsA fun z hz => h2 z
@@ -268,7 +269,7 @@ theorem push_pass {γ : ℝ → ℂ} {u₀ v₀ : ℝ} (huv : u₀ ≤ v₀) (h�
     simp [ln, this]
   have is : s ∈ Icc s v := ⟨le_rfl, hsv.le⟩
   have iv : v ∈ Icc s v := ⟨hsv.le, le_rfl⟩
-  have hsq := (fills_S (h Y.1.1) s v ψ ln (fun _ => ψ s) (fun _ => ψ v) hsv k1.cont
+  have hsq := (fills_S (h Y.val.1) s v ψ ln (fun _ => ψ s) (fun _ => ψ v) hsv k1.cont
       hln.continuousOn continuousOn_const continuousOn_const k1.mem (fun y hy => S2_sub H _
       (hlnS y hy))
     (fun _ _ => k1.mem s is) (fun _ _ => k1.mem v iv) rfl el.symm rfl er.symm).map (X := X)
@@ -339,8 +340,8 @@ theorem seg_sqr {ℓ ℓ' : Fin D.m × ℝ} (hℓ : ℓ ∈ Z.L) (hℓ' : ℓ' �
   have l2' := Z.lift_start ℓ' hℓ' i' hi'
   have l3 := Z.end_Pre H hℓ hi s1
   have l3' := Z.end_Pre H hℓ' hi' s1'
-  have h1 : (some (orb (Z.k (Z.src ℓ' i')) (Cmp h K P t (Z.src ℓ' i').1.1 (Z.lift ℓ' i' (Z.d ℓ'
-      i')))) : Option (Set ℂ)) = some (orb (Z.k (Z.src ℓ i)) (Cmp h K P t (Z.src ℓ i).1.1 (Z.lift
+  have h1 : (some (orb (Z.k (Z.src ℓ' i')) (Cmp h K P t (Z.src ℓ' i').val.1 (Z.lift ℓ' i' (Z.d ℓ'
+      i')))) : Option (Set ℂ)) = some (orb (Z.k (Z.src ℓ i)) (Cmp h K P t (Z.src ℓ i).val.1 (Z.lift
       ℓ i (Z.d ℓ i)))) := by
     have := congrArg Prod.snd he
     unfold cls at this
@@ -359,20 +360,20 @@ theorem seg_sqr {ℓ ℓ' : Fin D.m × ℝ} (hℓ : ℓ ∈ Z.L) (hℓ' : ℓ' �
   have cd' := (Z.c_lt_d ℓ' hℓ' i' hi').le
   generalize Z.src ℓ i = Y at *
   -- the two lifts, moved so that they end in the same component
-  obtain ⟨m, hm⟩ : Z.lift ℓ i (Z.d ℓ i) ∈ orb (Z.k Y) (Cmp h K P t Y.1.1 (Z.lift ℓ' i' (Z.d ℓ'
+  obtain ⟨m, hm⟩ : Z.lift ℓ i (Z.d ℓ i) ∈ orb (Z.k Y) (Cmp h K P t Y.val.1 (Z.lift ℓ' i' (Z.d ℓ'
       i'))) := by
     rw [Option.some.inj h1]; exact ⟨0, by simpa using mem_connectedComponentIn l3⟩
   have hk : ((Z.k Y : ℂ)) * (m : ℂ) = ((Z.k Y * m : ℤ) : ℂ) := by push_cast; rfl
   rw [hk] at hm
   set M : ℤ := Z.k Y * m with hM
-  have ho : IsOpen (Cmp h K P t Y.1.1 (Z.lift ℓ' i' (Z.d ℓ' i'))) := (isOpen_Pre T H
+  have ho : IsOpen (Cmp h K P t Y.val.1 (Z.lift ℓ' i' (Z.d ℓ' i'))) := (isOpen_Pre T H
       _).connectedComponentIn
-  have hpc : IsPathConnected (Cmp h K P t Y.1.1 (Z.lift ℓ' i' (Z.d ℓ' i'))) :=
+  have hpc : IsPathConnected (Cmp h K P t Y.val.1 (Z.lift ℓ' i' (Z.d ℓ' i'))) :=
       (ho.isConnected_iff_isPathConnected).1 ⟨⟨_, hm⟩, isPreconnected_connectedComponentIn⟩
   have hj := hpc.joinedIn _ hm _ (mem_connectedComponentIn l3')
   let κ : ℝ → ℂ := hj.somePath.extend
   have hκc : Continuous κ := hj.somePath.continuous_extend
-  have hκm : ∀ s, κ s ∈ Pre h K P t Y.1.1 := fun s => connectedComponentIn_subset _ _ (by
+  have hκm : ∀ s, κ s ∈ Pre h K P t Y.val.1 := fun s => connectedComponentIn_subset _ _ (by
     have : κ s ∈ range hj.somePath := by rw [← hj.somePath.extend_range]; exact mem_range_self s
     obtain ⟨u, hu⟩ := this; rw [← hu]; exact hj.somePath_mem u)
   have hκ0 : κ 0 = Z.lift ℓ i (Z.d ℓ i) + (M : ℂ) := hj.somePath.extend_zero
@@ -399,7 +400,7 @@ theorem seg_sqr {ℓ ℓ' : Fin D.m × ℝ} (hℓ : ℓ ∈ Z.L) (hℓ' : ℓ' �
     ((l1.cont.mono hJ).comp aff_cont.continuousOn fun y hy => aff_mem cd hy).add continuousOn_const
   have c2 : ContinuousOn (fun y => Z.lift ℓ' i' (aff L (Z.c ℓ' i') (Z.d ℓ' i') y)) (Icc L (L + 1))
       := (l1'.cont.mono hJ').comp aff_cont.continuousOn fun y hy => aff_mem cd' hy
-  have hsq := (fills_S (h Y.1.1) L (L + 1) _ _ z κ hL c1 c2 hz.continuousOn hκc.continuousOn (fun
+  have hsq := (fills_S (h Y.val.1) L (L + 1) _ _ z κ hL c1 c2 hz.continuousOn hκc.continuousOn (fun
       y hy => add_S (l1.mem _ (hJ (aff_mem cd hy))) M) (fun y hy => l1'.mem _ (hJ' (aff_mem cd'
       hy)))
     (fun s hs => S2_sub H _ (hzS s hs)) (fun s _ => (hκm s).1) (by simp [z]) (by simp [z])

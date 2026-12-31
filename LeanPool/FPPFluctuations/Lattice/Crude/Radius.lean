@@ -63,7 +63,7 @@ theorem crude_exists_radius (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (∀ u : ℝ, 1 ≤ u → P {ω | u < Y ω} ≤ ENNReal.ofReal (C * Real.exp (-c * u))) ∧
         (∫⁻ ω, ENNReal.ofReal (Y ω ^ 2) ∂P) ≤ ENNReal.ofReal C ∧
         ∀ᵐ ω ∂P, ∀ f : ℤ → ℝ,
-          (∀ j k : ℤ, |f j - f k| ≤ (μ.1 (pt2 0 1) - κ) * |(j : ℝ) - k|) →
+          (∀ j k : ℤ, |f j - f k| ≤ (μ.val (pt2 0 1) - κ) * |(j : ℝ) - k|) →
           (∃ j : ℤ, ∃ γ : (latticeGraph 1).Walk p (vtx N j), IsStripWalk 0 N γ ∧ γ.IsPath ∧
             termCost N ω f p = (((walkCost ω γ : ℝ) + f j : ℝ) : EReal)) ∧
           (∃ V : ℝ, termCost N ω f p = (V : EReal) ∧ |V - f (vtxY p)| ≤ C * (N + Y ω)) ∧
@@ -92,12 +92,12 @@ theorem crude_exists_radius (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   let E (n : ℕ) : Set (Config 1) :=
     {ω | ∃ x : Vertex 1, (n : ℝ) ≤ ‖point x - point p‖ ∧
       ‖point x - point p‖ ≤ n + 1 ∧
-      (passageTime ω p x : ℝ) < μ.1 (point x - point p) - ε * ‖point x - point p‖}
+      (passageTime ω p x : ℝ) < μ.val (point x - point p) - ε * ‖point x - point p‖}
   let U (n : ℕ) : Set (Config 1) := {ω | 2 * H * N + n < (walkCost ω γ : ℝ)}
   have hmE (n : ℕ) : MeasurableSet (E n) := by
     change MeasurableSet {ω | ∃ x : Vertex 1, (n : ℝ) ≤ ‖point x - point p‖ ∧
       ‖point x - point p‖ ≤ n + 1 ∧
-      (passageTime ω p x : ℝ) < μ.1 (point x - point p) - ε * ‖point x - point p‖}
+      (passageTime ω p x : ℝ) < μ.val (point x - point p) - ε * ‖point x - point p‖}
     rw [Set.ofPred_exists]
     refine MeasurableSet.iUnion fun x => (measurable_const.and (measurable_const.and ?_)).setOf
     exact measurableSet_setOfPred.mp (measurableSet_lt (measurable_passageTime_real p x)
@@ -135,7 +135,7 @@ theorem crude_exists_radius (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       change 2 * H * N + n < (walkCost ω γ : ℝ)
       linarith only [hn, hh])))
   have hlower (x : Vertex 1) :
-      μ.1 (point x - point p) - ε * ‖point x - point p‖ - B * Y ω ≤
+      μ.val (point x - point p) - ε * ‖point x - point p‖ - B * Y ω ≤
         (passageTime ω p x : ℝ) := by
     let r := ‖point x - point p‖
     by_cases hx : r ≤ Y ω
@@ -145,7 +145,7 @@ theorem crude_exists_radius (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         NNReal.coe_nonneg (passageTime ω p x)]
     · have hn : (⌊r⌋₊ : ℝ) ≤ r := Nat.floor_le (norm_nonneg _)
       have hn' : r < (⌊r⌋₊ : ℝ) + 1 := Nat.lt_floor_add_one _
-      have hgood : μ.1 (point x - point p) - ε * r ≤ (passageTime ω p x : ℝ) := by
+      have hgood : μ.val (point x - point p) - ε * r ≤ (passageTime ω p x : ℝ) := by
         by_contra! h
         exact hx (hn'.le.trans (hbad _ (Or.inl ⟨x, hn, hn'.le, h⟩)))
       exact (sub_le_self _ (mul_nonneg hB.le (zero_le_one.trans (hY₁ ω)))).trans hgood
@@ -172,7 +172,7 @@ theorem ae_exists_termCost_eq_of_vertical_gap (F : Measure ℝ≥0) [IsProbabili
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) :
     ∀ᵐ ω ∂P, ∀ (N : ℤ), 2 ≤ N → ∀ f : ℤ → ℝ,
-      (∀ j k : ℤ, |f j - f k| ≤ (μ.1 (pt2 0 1) - κ) * |(j : ℝ) - k|) →
+      (∀ j k : ℤ, |f j - f k| ≤ (μ.val (pt2 0 1) - κ) * |(j : ℝ) - k|) →
       ∀ p : Vertex 1, InStrip 0 N p → ∃ j : ℤ, ∃ γ : (latticeGraph 1).Walk p (vtx N j),
         IsStripWalk 0 N γ ∧ γ.IsPath ∧
           termCost N ω f p = (((walkCost ω γ : ℝ) + f j : ℝ) : EReal) := by
@@ -180,7 +180,7 @@ theorem ae_exists_termCost_eq_of_vertical_gap (F : Measure ℝ≥0) [IsProbabili
   simp only [ae_all_iff]
   intro N hN
   have hall : ∀ᵐ ω ∂P, ∀ p : Vertex 1, InStrip 0 N p → ∀ f : ℤ → ℝ,
-      (∀ j k : ℤ, |f j - f k| ≤ (μ.1 (pt2 0 1) - κ) * |(j : ℝ) - k|) →
+      (∀ j k : ℤ, |f j - f k| ≤ (μ.val (pt2 0 1) - κ) * |(j : ℝ) - k|) →
       ∃ j : ℤ, ∃ γ : (latticeGraph 1).Walk p (vtx N j), IsStripWalk 0 N γ ∧ γ.IsPath ∧
         termCost N ω f p = (((walkCost ω γ : ℝ) + f j : ℝ) : EReal) := by
     apply ae_all_iff.mpr
@@ -203,7 +203,7 @@ theorem exists_crude_route_radius_of_vertical_gap (F : Measure ℝ≥0) [IsProba
       ∃ Y : Config 1 → ℝ, Measurable Y ∧ (∀ ω, 1 ≤ Y ω) ∧
         (∀ u : ℝ, 1 ≤ u → P {ω | u < Y ω} ≤ ENNReal.ofReal (C * Real.exp (-c * u))) ∧
         ∀ᵐ ω ∂P, ∀ f : ℤ → ℝ,
-          (∀ j k : ℤ, |f j - f k| ≤ (μ.1 (pt2 0 1) - κ) * |(j : ℝ) - k|) →
+          (∀ j k : ℤ, |f j - f k| ≤ (μ.val (pt2 0 1) - κ) * |(j : ℝ) - k|) →
           (∃ V : ℝ, termCost N ω f p = (V : EReal) ∧ |V - f (vtxY p)| ≤ C * (N + Y ω)) ∧
           ∀ h : ℝ, 1 ≤ h → ∀ j : ℤ, ∀ γ : (latticeGraph 1).Walk p (vtx N j),
             IsStripWalk 0 N γ →
@@ -223,7 +223,7 @@ theorem ae_exists_famMin_eq_of_vertical_gap (F : Measure ℝ≥0) [IsProbability
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) :
     ∀ᵐ ω ∂P, ∀ (N : ℤ), 2 ≤ N → ∀ (I : Finset ℤ), I.Nonempty → ∀ (G f : ℤ → ℝ),
-      (∀ j k : ℤ, |f j - f k| ≤ (μ.1 (pt2 0 1) - κ) * |(j : ℝ) - k|) →
+      (∀ j k : ℤ, |f j - f k| ≤ (μ.val (pt2 0 1) - κ) * |(j : ℝ) - k|) →
       ∃ i ∈ I, ∃ j : ℤ, ∃ γ : (latticeGraph 1).Walk (vtx 0 i) (vtx N j),
         IsStripWalk 0 N γ ∧ γ.IsPath ∧
           famMin N ω I G f = ((G i + (walkCost ω γ : ℝ) + f j : ℝ) : EReal) := by

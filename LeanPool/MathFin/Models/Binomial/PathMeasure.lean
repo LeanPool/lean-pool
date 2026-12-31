@@ -94,7 +94,7 @@ open scoped ENNReal NNReal
 /-- The law of one `Bernoulli(q)` flip on `Bool`: `true` with probability `q`, `false` with
 probability `1 − q` (Mathlib's `bernoulliMeasure`). -/
 noncomputable def coinMeasure (q : ℝ≥0) (hq : q ≤ 1) : Measure Bool :=
-  bernoulliMeasure true false ⟨q, q.2, by exact_mod_cast hq⟩
+  bernoulliMeasure true false ⟨q, q.val_nonneg, by exact_mod_cast hq⟩
 
 instance (q : ℝ≥0) (hq : q ≤ 1) : IsProbabilityMeasure (coinMeasure q hq) := by
   unfold coinMeasure bernoulliMeasure
@@ -170,7 +170,7 @@ theorem stronglyMeasurable_flipFiltration_iff {n : ℕ} {f : (ℕ → Bool) → 
     have hω : flips n ω ∈ t := by
       have : ω ∈ f ⁻¹' {f ω} := rfl
       rwa [← ht] at this
-    have hflips : flips n ω' = flips n ω := funext fun i ↦ (h i i.2).symm
+    have hflips : flips n ω' = flips n ω := funext fun i ↦ (h i i.isLt).symm
     have hω' : ω' ∈ f ⁻¹' {f ω} := by
       rw [← ht]
       exact (show flips n ω' ∈ t by rw [hflips]; exact hω)
@@ -198,7 +198,7 @@ lemma indep_flip_flipFiltration (n : ℕ) :
       fun _ ↦ measurable_id
   have := (hind.indepFun_finset {n} (range n) (by simp) fun i ↦ measurable_pi_apply i).comp
     (φ := fun x : ↥({n} : Finset ℕ) → Bool ↦ x (Subtype.mk n (mem_singleton_self n)))
-    (ψ := fun x : ↥(range n) → Bool ↦ fun i : Fin n ↦ x (Subtype.mk (i : ℕ) (mem_range.2 i.2)))
+    (ψ := fun x : ↥(range n) → Bool ↦ fun i : Fin n ↦ x (Subtype.mk (i : ℕ) (mem_range.2 i.isLt)))
     (measurable_pi_apply (X := fun _ : ↥({n} : Finset ℕ) ↦ Bool) ⟨n, mem_singleton_self n⟩)
     (by fun_prop)
   exact this
@@ -425,7 +425,7 @@ theorem oneStep_of_martingale (hq0 : 0 < q) (hq1 : q < 1) {M : ℕ → (ℕ → 
     stronglyMeasurable_flipFiltration_iff.1 (hM.stronglyAdapted (n + 1))
   have hn : PathAdaptedAt n (M n) := stronglyMeasurable_flipFiltration_iff.1 (hM.stronglyAdapted n)
   have hae := (condExp_flipFiltration_succ hq1.le hn1).symm.trans
-    (hM.2 n (n + 1) n.le_succ)
+    (hM.condExp_ae_eq n.le_succ)
   refine PathAdaptedAt.eq_of_ae_eq hq0 hq1 (fun ω ω' h ↦ ?_) hn hae ω
   have h1 := hn1.fixFlip true ω ω' h
   have h2 := hn1.fixFlip false ω ω' h
@@ -514,10 +514,10 @@ theorem supermartingale_snell (hZ : ∀ n, PathAdaptedAt n (Z n)) (N : ℕ) :
   have hsuper := snellEnvelope_supermartingale (P := coinFlipMeasure q hq)
     (𝓕 := flipFiltration) (X := {i | N - i ∈ E})
     (fun n ↦ (stronglyMeasurable_flipFiltration_iff.2 (hZ n)).measurable) hZ' N
-  refine ⟨fun k ↦ stronglyMeasurable_flipFiltration_iff.2 ?_, fun i j hij ↦ ?_, fun k ↦ ?_⟩
+  refine ⟨fun k ↦ stronglyMeasurable_flipFiltration_iff.2 ?_, fun {i j} hij ↦ ?_, fun k ↦ ?_⟩
   · exact (pathAdaptedAt_snellAux (E := E) (q := (q : ℝ)) hZ (N - min k N) (min k N)).mono
       (min_le_left k N)
-  · exact (condExp_congr_ae (key j)).trans_le ((hsuper.2.1 i j hij).trans_eq (key i).symm)
+  · exact (condExp_congr_ae (key j)).trans_le ((hsuper.condExp_ae_le hij).trans_eq (key i).symm)
   · exact (hsuper.integrable k).congr (key k).symm
 
 /-- **The Bermudan price is the Snell envelope of the discounted payoff.** Under i.i.d.

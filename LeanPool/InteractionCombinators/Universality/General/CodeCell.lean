@@ -214,7 +214,9 @@ theorem codeCell_code
     refine Multiset.mem_add.2 (Or.inl (Multiset.mem_add.2 (Or.inl ?_)))
     rw [menu, vars_mux]
     exact Multiset.mem_of_le (vars_le_sum_of_mem hρ) hx
-  have S2 := menu_selector Gs k (hlen ▸ hk) y hpG R L2
+  have hkG : k < Gs.length := hlen ▸ hk
+  have S2 : StepsE system (s(menu Gs, selector Gs.length k y) ::ₘ R)
+      (s(Gs[k]'hkG, var y) ::ₘ R) := menu_selector Gs k hkG y hpG R L2
   have hGk : ∀ h, Gs[k]'h = Γs[k].bind fun x => var (g x) := fun h => List.getElem_map _
   rw [hGk] at S2
   set Ak := Γs[k].bind fun x => var (g x) with hAk

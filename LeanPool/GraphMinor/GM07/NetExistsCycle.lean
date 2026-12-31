@@ -65,7 +65,7 @@ theorem exists_sorted {ι : Type*} (a b : ι → ℝ) {t : ℝ} (n : ℕ) : ∀ 
       obtain rfl := Finset.mem_singleton.mp hβ
       refine ⟨[β], by simp, by simp, by simp, ⟨β, by simp, le_antisymm h1 (hF β hα).2.1⟩, β,
         by simp, hb⟩
-    · have hne' : (F.erase α).Nonempty := Finset.nonempty_iff_ne_empty.mpr hemp
+    · have hne' : (F.erase α).Nonempty := Finset.ne_empty_iff_nonempty.mp hemp
       have hlt : ∀ β ∈ F.erase α, a β < a α := fun β hβ =>
         lt_of_le_of_ne (hmax β (Finset.mem_of_mem_erase hβ)) fun h => (Finset.mem_erase.mp hβ).1
           (hinj β (Finset.mem_of_mem_erase hβ) α hα h)
@@ -150,7 +150,7 @@ variable {C : Set Z}
 theorem exists_dir_lift (hf : IsArcFamily ℓ) (φ : Circle ≃ₜ C) (α : ι) (hC : ∀ u ∈ Icc
   (0 : ℝ) 1, ℓ α u ∈ C) :
     ∃ (σ : Bool) (n : ℝ → ℝ), ContinuousOn n (Icc 0 1) ∧ StrictMonoOn n (Icc 0 1) ∧ (∀ u ∈ Icc
-      (0 : ℝ) 1, (φ (ee (n u))).1 = ℓ α (ofs σ u)) ∧
+      (0 : ℝ) 1, (φ (ee (n u))).val = ℓ α (ofs σ u)) ∧
       n 1 ≤ n 0 + 1 := by
   obtain ⟨m, h1, h2⟩ := exists_lift φ (hf.cont α) hC
   have hinj : InjOn (fun u => ee (m u)) (Ico 0 1) := fun x hx y hy he => hf.injOn_Ico α hx hy (by
@@ -158,7 +158,7 @@ theorem exists_dir_lift (hf : IsArcFamily ℓ) (φ : Circle ≃ₜ C) (α : ι) 
     simp only at he
     rw [he])
   have h3 : ∃ (σ : Bool) (n : ℝ → ℝ), ContinuousOn n (Icc 0 1) ∧ StrictMonoOn n (Icc 0 1)
-    ∧ ∀ u ∈ Icc (0 : ℝ) 1, (φ (ee (n u))).1 = ℓ α (ofs σ u) := by
+    ∧ ∀ u ∈ Icc (0 : ℝ) 1, (φ (ee (n u))).val = ℓ α (ofs σ u) := by
     rcases lift_mono_loop h1 hinj with h | h
     · exact ⟨true, m, h1, h, fun u hu => by rw [ofs_true]; exact h2 u hu⟩
     · refine ⟨false, fun u => m (1 - u), h1.comp (by fun_prop) fun u hu => rev_mem hu,
@@ -182,15 +182,15 @@ theorem exists_cuff_order (hf : IsArcFamily ℓ) (φ : Circle ≃ₜ C) (A : Fin
     (hcov : ∀ x ∈ C, ∃ α ∈ A, ∃ u ∈ Icc (0 : ℝ) 1, x = ℓ α u) :
     ∃ (L : List ι) (σ : ι → Bool) (n : ι → ℝ → ℝ), L.Nodup ∧ (∀ α, α ∈ L ↔ α ∈ A) ∧
       (∀ α ∈ A, ContinuousOn (n α) (Icc 0 1) ∧ StrictMonoOn (n α) (Icc 0 1) ∧ ∀ u ∈ Icc (0 : ℝ) 1,
-        (φ (ee (n α u))).1 = ℓ α (ofs (σ α) u)) ∧
+        (φ (ee (n α u))).val = ℓ α (ofs (σ α) u)) ∧
       L.IsChain (fun α β => n α 1 = n β 0) ∧ (∃ α ∈ L.head?, ∃ ω ∈ L.getLast?, n ω 1 = n α 0 + 1) ∧
       (∀ α ∈ A, ∀ β ∈ A, n α 0 = n β 0 → α = β) ∧ (∀ α ∈ A, ∀ β ∈ A, n α 1 = n β 1 → α = β)
         ∧ ∃ t, ∀ α ∈ A, t ≤ n α 0 ∧ n α 1 ≤ t + 1 := by
   classical
-  obtain ⟨α₀, hα₀, -⟩ := hcov (φ 1).1 (φ 1).2
+  obtain ⟨α₀, hα₀, -⟩ := hcov (φ 1).val (φ 1).property
   have hch : ∀ α, ∃ (σ : Bool) (n : ℝ → ℝ), α ∈ A → ContinuousOn n (Icc 0 1) ∧ StrictMonoOn n
     (Icc 0 1) ∧
-      (∀ u ∈ Icc (0 : ℝ) 1, (φ (ee (n u))).1 = ℓ α (ofs σ u)) ∧ n 1 ≤ n 0 + 1 := fun α => by
+      (∀ u ∈ Icc (0 : ℝ) 1, (φ (ee (n u))).val = ℓ α (ofs σ u)) ∧ n 1 ≤ n 0 + 1 := fun α => by
     by_cases h : α ∈ A
     · obtain ⟨σ, n, h1⟩ := exists_dir_lift hf φ α (hsub α h)
       exact ⟨σ, n, fun _ => h1⟩
@@ -202,7 +202,7 @@ theorem exists_cuff_order (hf : IsArcFamily ℓ) (φ : Circle ≃ₜ C) (A : Fin
   have hs : ∀ α ∈ A, StrictMonoOn (n α) (Icc 0 1) := fun α h x hx y hy hxy => by
     simp only [hn]
     linarith [(hn₀ α h).2.1 hx hy hxy]
-  have hv : ∀ α ∈ A, ∀ u ∈ Icc (0 : ℝ) 1, (φ (ee (n α u))).1 = ℓ α (ofs (σ α) u) := fun α h u hu
+  have hv : ∀ α ∈ A, ∀ u ∈ Icc (0 : ℝ) 1, (φ (ee (n α u))).val = ℓ α (ofs (σ α) u) := fun α h u hu
     => by
     simp only [hn]
     rw [ee_add_int]
@@ -216,7 +216,7 @@ theorem exists_cuff_order (hf : IsArcFamily ℓ) (φ : Circle ≃ₜ C) (A : Fin
     simp only [hn, Int.cast_neg]
     constructor <;> linarith
   have hlt : ∀ α ∈ A, n α 0 < n α 1 := fun α h => hs α h h0 h1 zero_lt_one
-  have hiv : ∀ α ∈ A, ∀ w ∈ Ioo (n α 0) (n α 1), ∃ u ∈ Ioo (0 : ℝ) 1, (φ (ee w)).1 = ℓ α u
+  have hiv : ∀ α ∈ A, ∀ w ∈ Ioo (n α 0) (n α 1), ∃ u ∈ Ioo (0 : ℝ) 1, (φ (ee w)).val = ℓ α u
     := fun α h w hw => by
     obtain ⟨u, hu, rfl⟩ := intermediate_value_Ioo zero_le_one (hc α h) hw
     exact ⟨_, ofs_mem_Ioo (σ α) hu, hv α h u ⟨hu.1.le, hu.2.le⟩⟩
@@ -242,9 +242,10 @@ theorem exists_cuff_order (hf : IsArcFamily ℓ) (φ : Circle ≃ₜ C) (A : Fin
   obtain ⟨L, h2, h3, h4, ⟨α, hα, h5⟩, ω, hω, h6⟩ := exists_sorted (fun α => n α 0) (fun α => n α 1)
     (t := t) _ A (t + 1) rfl ⟨α₀, hα₀⟩
     (fun α h => ⟨hlt α h, (ha α).1, hb α h⟩) hdisj (fun α h β hβ => hend α h β hβ) (fun u hu => by
-      obtain ⟨α, h, v, hv', he⟩ := hcov (φ (ee u)).1 (φ (ee u)).2
+      obtain ⟨α, h, v, hv', he⟩ := hcov (φ (ee u)).val (φ (ee u)).property
       have hv1 := ofs_mem (e := σ α) hv'
-      have h7 : (φ (ee u)).1 = (φ (ee (n α (ofs (σ α) v)))).1 := by rw [hv α h _ hv1, ofs_ofs, he]
+      have h7 : (φ (ee u)).val = (φ (ee (n α (ofs (σ α) v)))).val := by rw [hv α h _ hv1, ofs_ofs,
+          he]
       obtain ⟨k, hk⟩ := ee_eq_iff.mp (φ.injective (Subtype.ext h7))
       have h8 := (hs α h).monotoneOn h0 hv1 hv1.1
       have h9 := (hs α h).monotoneOn hv1 h1 hv1.2
@@ -367,8 +368,8 @@ theorem exists_ends [Finite ι] (hS : IsSurface Z) (hf : IsArcFamily ℓ) (α : 
     := exists_cuff_order hf φ A hsub hcov
   have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
   have h1' : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
-  have hhead : ∀ β ∈ A, (φ (ee (n β 1))).1 = ℓ β (ofs (σ β) 1) := fun β h => (h3 β h).2.2 1 h1'
-  have htail : ∀ β ∈ A, (φ (ee (n β 0))).1 = ℓ β (ofs (!σ β) 1) := fun β h => by
+  have hhead : ∀ β ∈ A, (φ (ee (n β 1))).val = ℓ β (ofs (σ β) 1) := fun β h => (h3 β h).2.2 1 h1'
+  have htail : ∀ β ∈ A, (φ (ee (n β 0))).val = ℓ β (ofs (!σ β) 1) := fun β h => by
     rw [(h3 β h).2.2 0 h0]
     cases σ β <;> simp [ofs_true, ofs_false]
   have hlt : ∀ β ∈ A, n β 0 < n β 1 := fun β h => (h3 β h).2.1 h0 h1' zero_lt_one

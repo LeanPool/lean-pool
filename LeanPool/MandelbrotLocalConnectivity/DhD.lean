@@ -53,7 +53,7 @@ lemma lp_bd {p : ℝ≥0∞} (R : ℝ) :
       (μ := volume)
   refine
     ⟨MemLp.of_le_mul hIm hu.aestronglyMeasurable (Eventually.of_forall h1), h2.trans_eq ?_⟩
-  rw [ENNReal.ofReal_mul hk0, ENNReal.ofReal_toReal hIm.ne]
+  rw [ENNReal.ofReal_mul hk0, ENNReal.ofReal_toReal hIm.eLpNorm_lt_top.ne]
 
 /-- **the principal solution to first order** -/
 theorem firstOrder : Ly.FirstOrder := by

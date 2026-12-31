@@ -35,7 +35,7 @@ private theorem measurableSet_locallyFiniteFirstMarginalSet {J : Finset SHFTimeP
   apply MeasurableSet.iInter
   intro j
   have hcoe : Measurable (fun q : J → SHFPairRadonMeasure => (q j : Measure (Plane × Plane))) :=
-    measurable_subtype_coe.comp (measurable_pi_apply j)
+    measurable_subtypeVal.comp (measurable_pi_apply j)
   have hmap := (Measure.measurable_map Prod.fst measurable_fst).comp hcoe
   exact (Critical2DKPZ.RandomMeasure.measurableSet_isLocallyFiniteMeasure
       (Critical2DKPZ.RandomMeasure.vagueCompactExhaustion Plane)

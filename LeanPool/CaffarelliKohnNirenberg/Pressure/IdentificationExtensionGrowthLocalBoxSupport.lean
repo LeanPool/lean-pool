@@ -223,8 +223,7 @@ theorem memLp_volume_of_memLp_restrict_of_support_local
     (hsupport : Function.support g ⊆ B)
     (hg : MemLp g (ENNReal.ofReal q) (volume.restrict B)) :
     MemLp g (ENNReal.ofReal q) volume := by
-  rw [memLp_iff] at hg ⊢
-  rwa [eLpNorm_restrict_eq_of_support_subset hgmeas hsupport] at hg
+  exact CKN.Foundation.Measure.memLp_volume_of_memLp_restrict_of_support hgmeas hsupport hg
 
 /-- On almost every time slice of a local box, the localized force terms have
 global `L^(3/2)` membership and linear growth. -/

@@ -87,7 +87,7 @@ theorem exists_crt [Fintype I] (hp : Function.Injective p)
     (hn : B.n = ∏ i, (p i : ℕ)) : Nonempty (B.CRT p) := by
   refine ⟨⟨(ZMod.ringEquivCongr hn).trans (ZMod.prodEquivPi _ ?_)⟩⟩
   intro i j hij
-  exact (Nat.coprime_primes (p i).2 (p j).2).mpr fun h => hij (hp (Subtype.ext h))
+  exact (Nat.coprime_primes (p i).property (p j).property).mpr fun h => hij (hp (Subtype.ext h))
 
 /-! ### Chinese remaindering the tests -/
 

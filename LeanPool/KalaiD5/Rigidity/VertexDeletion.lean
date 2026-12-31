@@ -263,7 +263,7 @@ private theorem stressSpace_deleteVertexApex_ne_bot (hX : PolytopeSet X)
   -- Equilibrium at `x`: the load of the bars at `x` vanishes at `x`.
   have hLx : Finsupp.linearCombination ℝ barRow Ωx x = 0 := by
     have := linearCombination_barRow_apply_of_notMem fun e he ↦ (hmemo e he).2
-    rwa [hLo, Finsupp.neg_apply, neg_eq_zero] at this
+    rwa [hLo, neg_apply, neg_eq_zero] at this
   obtain ⟨μ, hμB, hμC, hμL⟩ := exists_load_decomp hX hx a C hC3 hxC
     (fun e he ↦ hΩB (hmemx e he).1)
     (fun e he ↦ ⟨(hmemx e he).2, hflat e (hmemx e he).1 (hmemx e he).2⟩) hLx
@@ -276,7 +276,7 @@ private theorem stressSpace_deleteVertexApex_ne_bot (hX : PolytopeSet X)
     · exact hflat e he hxe z hz
     refine hμC e (Finsupp.mem_support_iff.2 fun hμ ↦ Finsupp.mem_support_iff.1 he ?_) z hz
     have h1 := congrArg (fun g : Sym2 E →₀ ℝ ↦ g e) h0
-    simp only [Finsupp.add_apply, Finsupp.coe_zero, Pi.zero_apply, hμ, add_zero] at h1
+    simp only [add_apply, FunLike.coe_zero, Pi.zero_apply, hμ, add_zero] at h1
     rwa [show Ωo e = Ω e from Finsupp.filter_apply_pos (fun e ↦ x ∉ e) Ω hxe] at h1
   · rcases Finset.mem_union.1 (Finsupp.support_add he) with h | h
     · exact mem_twoSkeleton_deleteVertexApex hX hx a (hΩB (hmemo e h).1) (hmemo e h).2

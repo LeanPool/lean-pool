@@ -219,18 +219,18 @@ theorem good_grid_envelope_clearance {k m : ℕ} {γ T b : ℝ}
       -(3 * Real.pi / 2) ^ ((2 : ℝ) / 3) *
         ((3 * k / 2 : ℕ) : ℝ) ^ ((2 : ℝ) / 3) - (u node) ^ 2 -
           b * (k : ℝ) ^ (-(1 : ℝ) / 3) ≤
-        x.1 ⟨3 * k / 2 - 1, by omega⟩ node) :
+        x.val ⟨3 * k / 2 - 1, by omega⟩ node) :
     let Δ := (k : ℝ) ^ (-(1 : ℝ) / 3 - γ / 4)
-    let J := AiryBridgeSeparatingRank.maximalCut Δ x.1 (by omega)
-    k ≤ J.val ∧ AiryBridgeSeparatingRank.eligibleCut Δ x.1 J ∧
+    let J := AiryBridgeSeparatingRank.maximalCut Δ x.val (by omega)
+    k ≤ J.val ∧ AiryBridgeSeparatingRank.eligibleCut Δ x.val J ∧
       ∀ node : Fin 2,
-        AiryBridgeSeparatedEndpoints.envelope x.1 node (b * Real.sqrt T)
+        AiryBridgeSeparatedEndpoints.envelope x.val node (b * Real.sqrt T)
           (-(3 * Real.pi / 2) ^ ((2 : ℝ) / 3) *
             ((2 * k + 1 : ℕ) : ℝ) ^ ((2 : ℝ) / 3) - (u node) ^ 2 +
               b * (k : ℝ) ^ (-(1 : ℝ) / 3)) J ≤
-          x.1 ⟨J.val - 1, by omega⟩ node - 3 * Δ := by
+          x.val ⟨J.val - 1, by omega⟩ node - 3 * Δ := by
   let Δ := (k : ℝ) ^ (-(1 : ℝ) / 3 - γ / 4)
-  let J := AiryBridgeSeparatingRank.maximalCut Δ x.1 (by omega)
+  let J := AiryBridgeSeparatingRank.maximalCut Δ x.val (by omega)
   let r := 2 * k + 1 - 3 * k / 2
   let q := 2 * k - J.val
   have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast (show 1 ≤ k by omega)
@@ -250,8 +250,8 @@ theorem good_grid_envelope_clearance {k m : ℕ} {γ T b : ℝ}
     (grid_channel_parameters hk1 hm1 hγ htime hb hbudget).2.2
   have hsgap : 0 < b * Real.sqrt T := mul_pos hb (Real.sqrt_pos.2 hT)
   have hgap : ∀ node : Fin 2,
-      4 * Δ ≤ x.1 ⟨2 * k - q - 1, by omega⟩ node -
-        x.1 ⟨2 * k - q, by omega⟩ node := by
+      4 * Δ ≤ x.val ⟨2 * k - q - 1, by omega⟩ node -
+        x.val ⟨2 * k - q, by omega⟩ node := by
     intro node
     fin_cases node
     · simpa [hindex, J] using hcut.2.2.2.1
@@ -261,7 +261,7 @@ theorem good_grid_envelope_clearance {k m : ℕ} {γ T b : ℝ}
       (-(3 * Real.pi / 2) ^ ((2 : ℝ) / 3) *
         ((2 * k + 1 : ℕ) : ℝ) ^ ((2 : ℝ) / 3) - (u node) ^ 2 +
           b * (k : ℝ) ^ (-(1 : ℝ) / 3)) + (r : ℝ) * (b * Real.sqrt T) <
-        x.1 ⟨2 * k - r, by omega⟩ node := by
+        x.val ⟨2 * k - r, by omega⟩ node := by
     intro node
     have h := midpoint_terminal_comparison hk hm hγ hγupper htime hb hbudget hlog (hmid node)
     have hi : 2 * k - r = 3 * k / 2 - 1 := by dsimp [r]; omega
@@ -401,36 +401,36 @@ theorem good_grid_bridge_suffix {k m : ℕ} {γ T b : ℝ}
       -(3 * Real.pi / 2) ^ ((2 : ℝ) / 3) *
         ((3 * k / 2 : ℕ) : ℝ) ^ ((2 : ℝ) / 3) -
           (if node = 0 then 0 else T) ^ 2 - b * (k : ℝ) ^ (-(1 : ℝ) / 3) ≤
-        z.1 ⟨3 * k / 2 - 1, by omega⟩ node) :
+        z.val ⟨3 * k / 2 - 1, by omega⟩ node) :
     let Δ := (k : ℝ) ^ (-(1 : ℝ) / 3 - γ / 4)
-    let J := AiryBridgeSeparatingRank.maximalCut Δ z.1 (by omega)
+    let J := AiryBridgeSeparatingRank.maximalCut Δ z.val (by omega)
     let n := 2 * k - J.val - 1
     let c := -(3 * Real.pi / 2) ^ ((2 : ℝ) / 3) *
       ((2 * k + 1 : ℕ) : ℝ) ^ ((2 : ℝ) / 3) + b * (k : ℝ) ^ (-(1 : ℝ) / 3)
-    let x := suffixEndpoint J z.1 0 (b * Real.sqrt T) c
-    let y := suffixEndpoint J z.1 1 (b * Real.sqrt T) (c - T ^ 2)
+    let x := suffixEndpoint J z.val 0 (b * Real.sqrt T) c
+    let y := suffixEndpoint J z.val 1 (b * Real.sqrt T) (c - T ^ 2)
     n + 1 = 2 * k - J.val ∧ k ≤ J.val ∧
-    AiryBridgeSeparatingRank.eligibleCut Δ z.1 J ∧
+    AiryBridgeSeparatingRank.eligibleCut Δ z.val J ∧
     Measurable (fun w : Fin (2 * k) → Fin 2 → ℝ =>
       AiryBridgeSeparatingRank.maximalCut Δ w (by omega)) ∧ T ≤ 1 ∧
     (∀ u ∈ Set.Icc (0 : ℝ) T, L u ≤ c - u ^ 2) ∧
-    (∀ i, x i = AiryBridgeSeparatedEndpoints.envelope z.1 0 (b * Real.sqrt T) c
+    (∀ i, x i = AiryBridgeSeparatedEndpoints.envelope z.val 0 (b * Real.sqrt T) c
         ⟨2 * k - 1 - i.val, by have := i.isLt; omega⟩ ∧
-      y i = AiryBridgeSeparatedEndpoints.envelope z.1 1 (b * Real.sqrt T) (c - T ^ 2)
+      y i = AiryBridgeSeparatedEndpoints.envelope z.val 1 (b * Real.sqrt T) (c - T ^ 2)
         ⟨2 * k - 1 - i.val, by have := i.isLt; omega⟩) ∧
-    (∀ i, z.1 (suffixRow J i) 0 ≤ x i ∧ z.1 (suffixRow J i) 1 ≤ y i) ∧
+    (∀ i, z.val (suffixRow J i) 0 ≤ x i ∧ z.val (suffixRow J i) 1 ≤ y i) ∧
     (∀ i : Fin n, b * Real.sqrt T ≤ x i.succ - x i.castSucc ∧
       b * Real.sqrt T ≤ y i.succ - y i.castSucc) ∧
     b * Real.sqrt T ≤ x 0 - c ∧ b * Real.sqrt T ≤ y 0 - (c - T ^ 2) ∧
-    Δ + b * Real.sqrt T / 2 ≤ z.1 ⟨J.val - 1, by omega⟩ 0 - x (Fin.last n) ∧
-    Δ + b * Real.sqrt T / 2 ≤ z.1 ⟨J.val - 1, by omega⟩ 1 - y (Fin.last n) := by
+    Δ + b * Real.sqrt T / 2 ≤ z.val ⟨J.val - 1, by omega⟩ 0 - x (Fin.last n) ∧
+    Δ + b * Real.sqrt T / 2 ≤ z.val ⟨J.val - 1, by omega⟩ 1 - y (Fin.last n) := by
   let Δ := (k : ℝ) ^ (-(1 : ℝ) / 3 - γ / 4)
-  let J := AiryBridgeSeparatingRank.maximalCut Δ z.1 (by omega)
+  let J := AiryBridgeSeparatingRank.maximalCut Δ z.val (by omega)
   let n := 2 * k - J.val - 1
   let c := -(3 * Real.pi / 2) ^ ((2 : ℝ) / 3) *
     ((2 * k + 1 : ℕ) : ℝ) ^ ((2 : ℝ) / 3) + b * (k : ℝ) ^ (-(1 : ℝ) / 3)
-  let x := suffixEndpoint J z.1 0 (b * Real.sqrt T) c
-  let y := suffixEndpoint J z.1 1 (b * Real.sqrt T) (c - T ^ 2)
+  let x := suffixEndpoint J z.val 0 (b * Real.sqrt T) c
+  let y := suffixEndpoint J z.val 1 (b * Real.sqrt T) (c - T ^ 2)
   have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast (show 1 ≤ k by omega)
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm
   have hparam := grid_channel_parameters hk1 hm1 hγ htime hb hbudget
@@ -440,8 +440,8 @@ theorem good_grid_bridge_suffix {k m : ℕ} {γ T b : ℝ}
   have hcut := good_grid_envelope_clearance hk hm hmcap hγ hγupper hT htime hb
     hbudget hlog a z hcaps (fun node => if node = 0 then 0 else T) hmid
   -- Reversing both envelopes gives precisely the bridge endpoint coordinates.
-  have hx := suffix_envelope_properties J z.1 0 (b * Real.sqrt T) c
-  have hy := suffix_envelope_properties J z.1 1 (b * Real.sqrt T) (c - T ^ 2)
+  have hx := suffix_envelope_properties J z.val 0 (b * Real.sqrt T) c
+  have hy := suffix_envelope_properties J z.val 1 (b * Real.sqrt T) (c - T ^ 2)
   refine ⟨by dsimp [n]; have := J.isLt; omega, hcut.1, hcut.2.1,
     AiryBridgeSeparatingRank.measurable_maximalCut Δ (by omega), hparam.1, ?_, ?_, ?_, ?_,
     hx.2.2.1, hy.2.2.1, ?_, ?_⟩
@@ -461,11 +461,11 @@ theorem good_grid_bridge_suffix {k m : ℕ} {γ T b : ℝ}
     simp only [↓reduceIte] at h
     have hz : (0 : ℝ) ^ 2 = 0 := by norm_num
     rw [hz, sub_zero] at h
-    change AiryBridgeSeparatedEndpoints.envelope z.1 0 (b * Real.sqrt T) c J ≤
-      z.1 ⟨J.val - 1, by omega⟩ 0 - 3 * Δ at h
-    change suffixEndpoint J z.1 0 (b * Real.sqrt T) c (Fin.last n) = _ at heq
-    change Δ + b * Real.sqrt T / 2 ≤ z.1 ⟨J.val - 1, by omega⟩ 0 -
-      suffixEndpoint J z.1 0 (b * Real.sqrt T) c (Fin.last n)
+    change AiryBridgeSeparatedEndpoints.envelope z.val 0 (b * Real.sqrt T) c J ≤
+      z.val ⟨J.val - 1, by omega⟩ 0 - 3 * Δ at h
+    change suffixEndpoint J z.val 0 (b * Real.sqrt T) c (Fin.last n) = _ at heq
+    change Δ + b * Real.sqrt T / 2 ≤ z.val ⟨J.val - 1, by omega⟩ 0 -
+      suffixEndpoint J z.val 0 (b * Real.sqrt T) c (Fin.last n)
     rw [heq]
     linarith
   · have h := hcut.2.2 1
@@ -477,11 +477,11 @@ theorem good_grid_bridge_suffix {k m : ℕ} {γ T b : ℝ}
       dsimp [c]
       ring
     rw [hc] at h
-    change AiryBridgeSeparatedEndpoints.envelope z.1 1 (b * Real.sqrt T) (c - T ^ 2) J ≤
-      z.1 ⟨J.val - 1, by omega⟩ 1 - 3 * Δ at h
-    change suffixEndpoint J z.1 1 (b * Real.sqrt T) (c - T ^ 2) (Fin.last n) = _ at heq
-    change Δ + b * Real.sqrt T / 2 ≤ z.1 ⟨J.val - 1, by omega⟩ 1 -
-      suffixEndpoint J z.1 1 (b * Real.sqrt T) (c - T ^ 2) (Fin.last n)
+    change AiryBridgeSeparatedEndpoints.envelope z.val 1 (b * Real.sqrt T) (c - T ^ 2) J ≤
+      z.val ⟨J.val - 1, by omega⟩ 1 - 3 * Δ at h
+    change suffixEndpoint J z.val 1 (b * Real.sqrt T) (c - T ^ 2) (Fin.last n) = _ at heq
+    change Δ + b * Real.sqrt T / 2 ≤ z.val ⟨J.val - 1, by omega⟩ 1 -
+      suffixEndpoint J z.val 1 (b * Real.sqrt T) (c - T ^ 2) (Fin.last n)
     rw [heq]
     linarith
 

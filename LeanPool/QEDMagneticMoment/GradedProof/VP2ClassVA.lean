@@ -121,8 +121,8 @@ theorem va_tails : va0.tail = fv4 3 ∧ va1.tail = fv4 0 ∧ va2.tail = fv4 1 �
   decide +kernel
 
 theorem va_ext (v : Fin 4) :
-    ((∃ a : Wick.PhotonSlot kindsGggg, a.1 = v ∧ repVA.1.2 (.inl 0) = .inr a) ↔ v = 0) ∧
-    ((∃ a : Wick.PhotonSlot kindsGggg, a.1 = v ∧ repVA.1.2 (.inl 1) = .inr a) ↔ v = 1) := by
+    ((∃ a : Wick.PhotonSlot kindsGggg, a.1 = v ∧ repVA.val.2 (.inl 0) = .inr a) ↔ v = 0) ∧
+    ((∃ a : Wick.PhotonSlot kindsGggg, a.1 = v ∧ repVA.val.2 (.inl 1) = .inr a) ↔ v = 1) := by
   revert v
   decide +kernel
 
@@ -187,12 +187,12 @@ theorem lineMomentum₂_repVA (k : Fin 4 → ℝ) (ℓ : Fin 2 → Fin 4 → ℝ
 theorem va_cond (α β : Wick.FermionVertex kindsGggg → Fin 4) (lor : Wick.PhotonSlot kindsGggg →
   Fin 4)
     (μ ν : Fin 4) :
-    ((∀ (i : Fin 0) t, repVA.1.1 (.inl i) = .inr t → α t = (![] : Fin 0 → Fin 4) i) ∧
-        (∀ t (i : Fin 0), repVA.1.1 (.inr t) = .inl i → β t = (![] : Fin 0 → Fin 4) i) ∧
-        (∀ j a, repVA.1.2 (.inl j) = .inr a → lor a = ![μ, ν] j)) ↔
+    ((∀ (i : Fin 0) t, repVA.val.1 (.inl i) = .inr t → α t = (![] : Fin 0 → Fin 4) i) ∧
+        (∀ t (i : Fin 0), repVA.val.1 (.inr t) = .inl i → β t = (![] : Fin 0 → Fin 4) i) ∧
+        (∀ j a, repVA.val.2 (.inl j) = .inr a → lor a = ![μ, ν] j)) ↔
       (lor (ps4 0) = μ ∧ lor (ps4 1) = ν) := by
-  have h0 : ∀ a, repVA.1.2 (.inl 0) = .inr a ↔ a = ps4 0 := by decide +kernel
-  have h1 : ∀ a, repVA.1.2 (.inl 1) = .inr a ↔ a = ps4 1 := by decide +kernel
+  have h0 : ∀ a, repVA.val.2 (.inl 0) = .inr a ↔ a = ps4 0 := by decide +kernel
+  have h1 : ∀ a, repVA.val.2 (.inl 1) = .inr a ↔ a = ps4 1 := by decide +kernel
   simp only [Fin.forall_fin_two, h0, h1, forall_eq, IsEmpty.forall_iff, true_and,
     Matrix.cons_val_zero, Matrix.cons_val_one, implies_true]
 
@@ -216,8 +216,8 @@ theorem va_amplitude (P : Params) {F : Type} (Φ : Lepton.Flavors F) (D : Counte
     prod_eq_of_four (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
       va_fermionLine_cases,
     prod_eq_of_one va_photonLine_cases, t0, t1, t2, t3, h3, vertexFactor_fv4,
-    show va0.1 = fv4 0 from rfl, show va1.1 = fv4 1 from rfl, show va2.1 = fv4 2 from rfl,
-    show va3.1 = fv4 3 from rfl, show gA.1 = ps4 2 from rfl]
+    show va0.val = fv4 0 from rfl, show va1.val = fv4 1 from rfl, show va2.val = fv4 2 from rfl,
+    show va3.val = fv4 3 from rfl, show gA.val = ps4 2 from rfl]
   have hterm : ∀ (lor : Wick.PhotonSlot kindsGggg → Fin 4)
       (α β : Wick.FermionVertex kindsGggg → Fin 4),
       (if lor (ps4 0) = μ ∧ lor (ps4 1) = ν then (1 : ℂ) else 0) *

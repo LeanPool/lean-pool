@@ -524,7 +524,7 @@ theorem allBranchesBoundaryExpansion_activeEdges_card_eq_standard_add_sum
       rfl
     rw [hattach, Finset.sum_empty, add_zero]
   · have hcard_pos : 0 < F.activeEdges.card := by
-      exact Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hF)
+      exact Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp hF)
     rcases Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hcard_pos) with
       ⟨n, hn⟩
     rw [hn, allBranchesBoundaryExpansion_succ]

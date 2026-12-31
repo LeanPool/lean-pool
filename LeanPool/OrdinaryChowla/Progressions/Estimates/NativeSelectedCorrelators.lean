@@ -124,7 +124,7 @@ theorem additiveQuadrupleCorrelation_real_scale {G : Type*} [AddCommGroup G] [Fi
 
 theorem derivative_quadruple_exp_threshold (p : ℝ) :
     (Real.exp (-p) * Real.exp (-(2 * p))) ^ 4 / 2 = Real.exp (-(12 * p)) / 2 := by
-  rw [← Real.exp_add, ← Real.exp_nat_mul]
+  rw [← Real.exp_add, ← Real.exp_natCast_mul]
   congr 2
   push_cast
   ring
@@ -294,7 +294,7 @@ theorem exists_quadruples (hf₀ : ∀ x, ‖f₀ x‖ ≤ 1) (hf₁ : ∀ x, �
     rw [show g = (fun h x => (Real.exp (-p) : ℂ) * U.extension h x) from rfl,
       additiveQuadrupleCorrelation_real_scale U.extension (Real.exp (-p)) (Real.exp_nonneg _) a h k]
     congr 1
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring
@@ -459,7 +459,7 @@ theorem boundedCorrelator_quadruple_scale (a h k : ZMod N) :
     additiveQuadrupleCorrelation_real_scale W.selectedCorrelator (Real.exp (-p))
       (Real.exp_nonneg _) a h k]
   congr 1
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   congr 1
   push_cast
   ring

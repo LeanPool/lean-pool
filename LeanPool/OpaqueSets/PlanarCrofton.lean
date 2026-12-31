@@ -13,6 +13,7 @@ module
 public import LeanPool.OpaqueSets.PlanarCompletion
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Data.Set.Card.Arithmetic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 /-! The planar Cauchy–Crofton integral for finite segment families, with
 segment intersections of zero length allowed. The offsets for which a segment

@@ -273,7 +273,7 @@ theorem exists_unitary_mul_of_conjTranspose_mul_self_eq {m d : ℕ}
   have hL₀_apply : ∀ (x : EuclideanSpace 𝕜 (Fin m)) (hx : f x ∈ LinearMap.range f),
       L₀ ⟨f x, hx⟩ = f' x := by
     intro x hx
-    simp only [hL₀, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [hL₀, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearMap.quotKerEquivRange_symm_apply_image, Submodule.mkQ_apply,
       Submodule.liftQ_apply]
   -- `L₀` preserves inner products, so it is an isometry of the range into the ambient space

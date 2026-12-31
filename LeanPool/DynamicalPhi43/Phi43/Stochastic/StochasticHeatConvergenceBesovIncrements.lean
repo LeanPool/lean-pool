@@ -65,7 +65,7 @@ private theorem besov_pair_bound
   have hout : (∫⁻ ω, holderBesovENorm η (X ω - Y ω) ^ (2 * m) ∂P) ≤
       ENNReal.ofReal (kolmogorovHolderBesovConstant (2 * m) (-(1 / 2 : ℝ) - θ) η *
         B ^ (2 * m)) := by
-    apply holderBesovENorm_natMoment_le_of_pointwise η.2.le hm hgap hB
+    apply holderBesovENorm_natMoment_le_of_pointwise η.property.le hm hgap hB
     · intro n
       exact ((continuous_dyadicHolderBesovTerm η n).measurable.comp hFm).aemeasurable
     · intro r hr _

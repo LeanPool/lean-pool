@@ -84,7 +84,7 @@ noncomputable def partialLeftTopₗ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x :
         using in_Δ)), {}⟩
     step u := by simp [Ext.r, Ext.p]
     root := ()
-    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.2)
+    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.property)
 
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 noncomputable def partialLeftTopᵣ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x : 𝕏.X)
@@ -97,7 +97,7 @@ noncomputable def partialLeftTopᵣ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x :
       ), {}⟩
     step := by intro u; simp [Ext.r, Ext.p]
     root := ()
-    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.2)
+    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.property)
 
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 noncomputable def partialLeftAxₗₗ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x : 𝕏.X)
@@ -108,7 +108,7 @@ noncomputable def partialLeftAxₗₗ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x
       simp [leftEquationSequent, rule_def, f, in_Δ]), {}⟩
     step := by intro u; simp [Ext.r, Ext.p]
     root := ()
-    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.2)
+    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.property)
 
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 noncomputable def partialLeftAxₗᵣ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x : 𝕏.X)
@@ -141,7 +141,7 @@ noncomputable def partialLeftAxₗᵣ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x
       ), {}⟩
     step := by intro u; simp [Ext.r, Ext.p]
     root := ()
-    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.2)
+    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.property)
 
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 noncomputable def partialLeftAxᵣₗ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x : 𝕏.X)
@@ -173,7 +173,7 @@ noncomputable def partialLeftAxᵣₗ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x
       ), {}⟩
     step := by intro u; simp [Ext.r, Ext.p]
     root := ()
-    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.2)
+    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.property)
 
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 noncomputable def partialLeftAxᵣᵣ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x : 𝕏.X)
@@ -186,7 +186,7 @@ noncomputable def partialLeftAxᵣᵣ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x
       ), {}⟩
     step := by intro u; simp [Ext.r, Ext.p]
     root := ()
-    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.2)
+    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.property)
 
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 noncomputable def partialLeftOrₗ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x : 𝕏.X)
@@ -216,7 +216,7 @@ noncomputable def partialLeftOrₗ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x : 
               | 1 =>
                 simp [Ext.r, Ext.p]
           root := 0
-          path z f := False.elim (noInfinitePathOfIncreasing f.2.2 (by
+          path z f := False.elim (noInfinitePathOfIncreasing f.property.2 (by
             intro i j edge
             fin_cases i <;> simp [Ext.edge, Ext.p] at edge ⊢
             omega))}
@@ -236,7 +236,7 @@ noncomputable def partialLeftOrᵣ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x : 
       α u := ⟨Ext.RuleApp.pre y (by simp [p_def]), {}⟩
       step := by simp [Ext.r, Ext.p]
       root := ()
-      path z f := False.elim (by simpa [Ext.edge, Ext.p] using f.2.2 0)}
+      path z f := False.elim (by simpa [Ext.edge, Ext.p] using f.property.2 0)}
     | [] => by have := 𝕏.step x; simp [rule_def] at this; simp_all
     | _ :: _ :: _ => by have := 𝕏.step x; simp [rule_def] at this; simp_all
 
@@ -286,7 +286,7 @@ noncomputable def partialLeftAndₗ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x :
       | 2 => by simp [Ext.r, Ext.p]
       | 3 => by simp [Ext.r, Ext.p]
     root := 0
-    path z f := False.elim (noInfinitePathOfIncreasing f.2.2 (by
+    path z f := False.elim (noInfinitePathOfIncreasing f.property.2 (by
       intro i j edge
       fin_cases i <;> simp [Ext.edge, Ext.p] at edge ⊢ <;> omega))}
     else {
@@ -350,7 +350,7 @@ noncomputable def partialLeftAndₗ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x :
       | 4 => by simp [Ext.r, Ext.p]
       | 5 => by simp [Ext.r, Ext.p]
     root := 0
-    path z f := False.elim (noInfinitePathOfIncreasing f.2.2 (by
+    path z f := False.elim (noInfinitePathOfIncreasing f.property.2 (by
       intro i j edge
       fin_cases i <;> simp [Ext.edge, Ext.p] at edge ⊢ <;> omega))}
   | [] => by have := 𝕏.step x; simp [rule_def] at this; simp_all
@@ -390,7 +390,7 @@ noncomputable def partialLeftAndᵣ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x :
         | 1 => by simp [Ext.r, Ext.p]
         | 2 => by simp [Ext.r, Ext.p]
       root := 0
-      path z f := False.elim (noInfinitePathOfIncreasing f.2.2 (by
+      path z f := False.elim (noInfinitePathOfIncreasing f.property.2 (by
         intro i j edge
         fin_cases i <;> simp [Ext.edge, Ext.p] at edge ⊢
         omega))}
@@ -444,7 +444,7 @@ noncomputable def partialLeftBoxₗ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x :
           induction interpolant 𝕏 (at encodeVar y) <;> simp_all
         | 2 => by simp [Ext.r, Ext.p]
       root := 0
-      path z f := False.elim (noInfinitePathOfIncreasing f.2.2 (by
+      path z f := False.elim (noInfinitePathOfIncreasing f.property.2 (by
         intro i j edge
         fin_cases i <;> simp [Ext.edge, Ext.p] at edge ⊢ <;> omega))}
   | [] => by have := 𝕏.step x; simp [rule_def] at this; simp_all
@@ -480,7 +480,7 @@ noncomputable def partialLeftBoxᵣ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x :
           cases ψ <;> simp
         | 1 => by simp [Ext.r, Ext.p]
       root := 0
-      path z f := False.elim (noInfinitePathOfIncreasing f.2.2 (by
+      path z f := False.elim (noInfinitePathOfIncreasing f.property.2 (by
         intro i j edge
         fin_cases i <;> simp [Ext.edge, Ext.p] at edge ⊢
         omega))}
@@ -516,7 +516,7 @@ noncomputable def partialRightTopₗ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x 
       ), {}⟩
     step := by intro u; simp [Ext.r, Ext.p]
     root := ()
-    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.2)
+    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.property)
 
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 noncomputable def partialRightTopᵣ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x : 𝕏.X)
@@ -528,7 +528,7 @@ noncomputable def partialRightTopᵣ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x 
         using in_Δ)), {}⟩
     step u := by simp [Ext.r, Ext.p]
     root := ()
-    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.2)
+    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.property)
 
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 noncomputable def partialRightAxₗₗ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x : 𝕏.X)
@@ -541,7 +541,7 @@ noncomputable def partialRightAxₗₗ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (
       split <;> simp_all [interpolant, partial_]), {}⟩
     step := by intro u; simp [Ext.r, Ext.p]
     root := ()
-    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.2)
+    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.property)
 
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 noncomputable def partialRightAxₗᵣ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x : 𝕏.X)
@@ -575,7 +575,7 @@ noncomputable def partialRightAxₗᵣ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (
       ), {}⟩
     step := by intro u; simp [Ext.r, Ext.p]
     root := ()
-    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.2)
+    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.property)
 
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 noncomputable def partialRightAxᵣₗ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x : 𝕏.X)
@@ -608,7 +608,7 @@ noncomputable def partialRightAxᵣₗ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (
       ), {}⟩
     step := by intro u; simp [Ext.r, Ext.p]
     root := ()
-    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.2)
+    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.property)
 
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 noncomputable def partialRightAxᵣᵣ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x : 𝕏.X)
@@ -619,7 +619,7 @@ noncomputable def partialRightAxᵣᵣ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (
       simp [rightEquationSequent, rule_def, f, in_Δ]), {}⟩
     step := by intro u; simp [Ext.r, Ext.p]
     root := ()
-    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.2)
+    path u f := by exact False.elim (by simpa [Ext.edge, Ext.p] using f.property)
 
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 noncomputable def partialRightOrₗ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x : 𝕏.X)
@@ -635,7 +635,7 @@ noncomputable def partialRightOrₗ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x :
           α u := ⟨Ext.RuleApp.pre y (by simp [p_def]), {}⟩
           step := by simp [Ext.r, Ext.p]
           root := ()
-          path z f := False.elim (by simpa [Ext.edge, Ext.p] using f.2.2 0)}
+          path z f := False.elim (by simpa [Ext.edge, Ext.p] using f.property.2 0)}
         | [] => by have := 𝕏.step x; simp [rule_def] at this; simp_all
         | y :: z :: l => by have := 𝕏.step x; simp [rule_def] at this; simp_all
 
@@ -666,7 +666,7 @@ noncomputable def partialRightOrᵣ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x :
           | 1 =>
             simp [Ext.r, Ext.p]
       root := 0
-      path z f := False.elim (noInfinitePathOfIncreasing f.2.2 (by
+      path z f := False.elim (noInfinitePathOfIncreasing f.property.2 (by
         intro i j edge
         fin_cases i <;> simp [Ext.edge, Ext.p] at edge ⊢
         omega))}
@@ -707,7 +707,7 @@ noncomputable def partialRightAndₗ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x 
         | 1 => by simp [Ext.r, Ext.p]
         | 2 => by simp [Ext.r, Ext.p]
       root := 0
-      path z f := False.elim (noInfinitePathOfIncreasing f.2.2 (by
+      path z f := False.elim (noInfinitePathOfIncreasing f.property.2 (by
         intro i j edge
         fin_cases i <;> simp [Ext.edge, Ext.p] at edge ⊢
         omega))}
@@ -761,7 +761,7 @@ noncomputable def partialRightAndᵣ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x 
       | 2 => by simp [Ext.r, Ext.p]
       | 3 => by simp [Ext.r, Ext.p]
     root := 0
-    path z f := False.elim (noInfinitePathOfIncreasing f.2.2 (by
+    path z f := False.elim (noInfinitePathOfIncreasing f.property.2 (by
       intro i j edge
       fin_cases i <;> simp [Ext.edge, Ext.p] at edge ⊢ <;> omega))}
     else {
@@ -833,7 +833,7 @@ noncomputable def partialRightAndᵣ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x 
       | 4 => by simp [Ext.r, Ext.p]
       | 5 => by simp [Ext.r, Ext.p]
     root := 0
-    path z f := False.elim (noInfinitePathOfIncreasing f.2.2 (by
+    path z f := False.elim (noInfinitePathOfIncreasing f.property.2 (by
       intro i j edge
       fin_cases i <;> simp [Ext.edge, Ext.p] at edge ⊢ <;> omega))}
   | [] => by have := 𝕏.step x; simp [rule_def] at this; simp_all
@@ -872,7 +872,7 @@ noncomputable def partialRightBoxₗ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x 
           cases ψ <;> simp
         | 1 => by simp [Ext.r, Ext.p]
       root := 0
-      path z f := False.elim (noInfinitePathOfIncreasing f.2.2 (by
+      path z f := False.elim (noInfinitePathOfIncreasing f.property.2 (by
         intro i j edge
         fin_cases i <;> simp [Ext.edge, Ext.p] at edge ⊢
         omega))}
@@ -926,7 +926,7 @@ noncomputable def partialRightBoxᵣ {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x 
           induction interpolant 𝕏 (at encodeVar y) <;> simp_all -- MALVIN so weird
         | 2 => by simp [Ext.r, Ext.p]
       root := 0
-      path z f := False.elim (noInfinitePathOfIncreasing f.2.2 (by
+      path z f := False.elim (noInfinitePathOfIncreasing f.property.2 (by
         intro i j edge
         fin_cases i <;> simp [Ext.edge, Ext.p] at edge ⊢ <;> omega))}
   | [] => by have := 𝕏.step x; simp [rule_def] at this; simp_all
@@ -1063,38 +1063,38 @@ private theorem combinedInterpolationPath_inl {𝕏 : Proof} {x : 𝕏.X} {τ}
       f 0 = Sum.inl u ∧ ∀ n, Ext.edge (combinedInterpolationAlpha rootRule 𝕐₁ 𝕐₂ y₂)
         (f n) (f (n + 1))}) :
     ∀ n, ∃ m, (Ext.r (combinedInterpolationAlpha rootRule 𝕐₁ 𝕐₂ y₂)
-      (f.1 (n + m))).isBox := by
+      (f.val (n + m))).isBox := by
     have split_to_ext_isBox {𝕐 : Split.Proof} {x : 𝕐.X} {τ} (r : Split.RuleApp) :
         r.isBox → (@splitToExt _ x τ r).isBox := by
       unfold splitToExt
       cases r <;> simp [RuleApp.isBox, Ext.RuleApp.isBox]
-    have firstStep := f.2.2 0
-    simp only [combinedInterpolationAlpha, Ext.edge, Ext.p, Ext.T, f.2.1, zero_add,
+    have firstStep := f.property.2 0
+    simp only [combinedInterpolationAlpha, Ext.edge, Ext.p, Ext.T, f.property.1, zero_add,
       List.mem_cons, List.not_mem_nil, or_false] at firstStep
     rcases firstStep with f1_def | f1_def
-    · have isRight : ∀ n, (f.1 (n + 1)).isRight := by
+    · have isRight : ∀ n, (f.val (n + 1)).isRight := by
         intro n
         induction n
         case zero => rw [f1_def]; simp
         case succ k ih =>
-          have step := f.2.2 (k + 1)
-          rcases fk_def : f.1 (k + 1) with l | r <;> simp [fk_def] at ih
+          have step := f.property.2 (k + 1)
+          rcases fk_def : f.val (k + 1) with l | r <;> simp [fk_def] at ih
           rcases r with z₁ | z₂
           · simp [combinedInterpolationAlpha, Ext.edge, Ext.p, fk_def] at step
-            rcases next_def : f.1 (k + 1 + 1) with _ | next
+            rcases next_def : f.val (k + 1 + 1) with _ | next
             · simp [next_def] at step
             · rfl
           · simp [combinedInterpolationAlpha, Ext.edge, Ext.p, fk_def] at step
-            rcases next_def : f.1 (k + 1 + 1) with _ | next
+            rcases next_def : f.val (k + 1 + 1) with _ | next
             · simp [next_def] at step
             · rfl
-      have isLeft : ∀ n, ((f.1 (n + 1)).getRight (isRight n)).isLeft := by
+      have isLeft : ∀ n, ((f.val (n + 1)).getRight (isRight n)).isLeft := by
         intro n
         induction n
         case zero => simp [f1_def]
         case succ k ih =>
-          have step := f.2.2 (k + 1)
-          rcases fk_def : f.1 (k + 1) with _ | l | r
+          have step := f.property.2 (k + 1)
+          rcases fk_def : f.val (k + 1) with _ | l | r
           · have := isRight k
             simp [fk_def] at this
           · rcases (by
@@ -1103,12 +1103,12 @@ private theorem combinedInterpolationPath_inl {𝕏 : Proof} {x : 𝕏.X} {τ}
             simp [←next_eq]
           · simp [fk_def] at ih
       let g : ℕ → 𝕐₁.X := fun n ↦
-        Sum.getLeft (Sum.getRight (f.1 (n + 1)) (isRight n)) (isLeft n)
+        Sum.getLeft (Sum.getRight (f.val (n + 1)) (isRight n)) (isLeft n)
       have g_zero : g 0 = 𝕐₁.root := by unfold g; simp [f1_def]
       have g_succ : ∀ n, Ext.edge 𝕐₁.α (g n) (g (n + 1)) := by
         intro n
-        have step := f.2.2 (n + 1)
-        rcases fn_def : f.1 (n + 1) with _ | _ | gn_def
+        have step := f.property.2 (n + 1)
+        rcases fn_def : f.val (n + 1) with _ | _ | gn_def
         · have := isRight n
           simp [fn_def] at this
         · rcases (by
@@ -1121,19 +1121,19 @@ private theorem combinedInterpolationPath_inl {𝕏 : Proof} {x : 𝕏.X} {τ}
       intro n
       have ⟨m, m_prop⟩ := 𝕐₁.path 𝕐₁.root ⟨g, g_zero, g_succ⟩ n
       use m + 1
-      rcases fn_def : f.1 (n + m + 1) with _ | current_left | gn_def
+      rcases fn_def : f.val (n + m + 1) with _ | current_left | gn_def
       · have := isRight (n + m)
         simp [fn_def] at this
       · simpa [g, combinedInterpolationAlpha, Ext.r, fn_def] using m_prop
       · have := isLeft (n + m)
         simp [fn_def] at this
-    · have isRight : ∀ n, (f.1 (n + 1)).isRight := by
+    · have isRight : ∀ n, (f.val (n + 1)).isRight := by
         intro n
         induction n
         case zero => rw [f1_def]; simp
         case succ k ih =>
-          have step := f.2.2 (k + 1)
-          rcases fk_def : f.1 (k + 1) with l | r <;> simp [fk_def] at ih
+          have step := f.property.2 (k + 1)
+          rcases fk_def : f.val (k + 1) with l | r <;> simp [fk_def] at ih
           rcases r with z₁ | z₂
           · rcases (by
               simpa [combinedInterpolationAlpha, Ext.edge, Ext.p, fk_def] using step) with
@@ -1143,13 +1143,13 @@ private theorem combinedInterpolationPath_inl {𝕏 : Proof} {x : 𝕏.X} {τ}
               simpa [combinedInterpolationAlpha, Ext.edge, Ext.p, fk_def] using step) with
               ⟨z, _z_mem, next_eq⟩
             simp [←next_eq]
-      have isRight' : ∀ n, ((f.1 (n + 1)).getRight (isRight n)).isRight := by
+      have isRight' : ∀ n, ((f.val (n + 1)).getRight (isRight n)).isRight := by
         intro n
         induction n
         case zero => simp [f1_def]
         case succ k ih =>
-          have step := f.2.2 (k + 1)
-          rcases fk_def : f.1 (k + 1) with _ | l | r
+          have step := f.property.2 (k + 1)
+          rcases fk_def : f.val (k + 1) with _ | l | r
           · have := isRight k
             simp [fk_def] at this
           · simp [fk_def] at ih
@@ -1158,12 +1158,12 @@ private theorem combinedInterpolationPath_inl {𝕏 : Proof} {x : 𝕏.X} {τ}
               ⟨z, _z_mem, next_eq⟩
             simp [←next_eq]
       let g : ℕ → 𝕐₂.X := fun n ↦
-        Sum.getRight (Sum.getRight (f.1 (n + 1)) (isRight n)) (isRight' n)
+        Sum.getRight (Sum.getRight (f.val (n + 1)) (isRight n)) (isRight' n)
       have g_zero : g 0 = y₂ := by unfold g; simp [f1_def]
       have g_succ : ∀ n, edge 𝕐₂.α (g n) (g (n + 1)) := by
         intro n
-        have step := f.2.2 (n + 1)
-        rcases fn_def : f.1 (n + 1) with _ | _ | gn_def
+        have step := f.property.2 (n + 1)
+        rcases fn_def : f.val (n + 1) with _ | _ | gn_def
         · have := isRight n
           simp [fn_def] at this
         · have := isRight' n
@@ -1175,7 +1175,7 @@ private theorem combinedInterpolationPath_inl {𝕏 : Proof} {x : 𝕏.X} {τ}
       intro n
       have ⟨m, m_prop⟩ := inf_path_has_inf_boxes g g_succ n
       use m + 1
-      rcases fn_def : f.1 (n + m + 1) with _ | _ | gn_def
+      rcases fn_def : f.val (n + m + 1) with _ | _ | gn_def
       · have := isRight (n + m)
         simp [fn_def] at this
       · have := isRight' (n + m)
@@ -1194,14 +1194,14 @@ private theorem combinedInterpolationPath_inlz {𝕏 : Proof} {x : 𝕏.X} {τ}
         ∀ n, Ext.edge (combinedInterpolationAlpha rootRule 𝕐₁ 𝕐₂ y₂)
           (f n) (f (n + 1))}) :
     ∀ n, ∃ m, (Ext.r (combinedInterpolationAlpha rootRule 𝕐₁ 𝕐₂ y₂)
-      (f.1 (n + m))).isBox := by
-    have isRight : ∀ n, (f.1 n).isRight := by
+      (f.val (n + m))).isBox := by
+    have isRight : ∀ n, (f.val n).isRight := by
       intro n
       induction n
-      case zero => rw [f.2.1]; simp
+      case zero => rw [f.property.1]; simp
       case succ k ih =>
-        have step := f.2.2 k
-        rcases fk_def : f.1 k with l | r <;> simp [fk_def] at ih
+        have step := f.property.2 k
+        rcases fk_def : f.val k with l | r <;> simp [fk_def] at ih
         rcases r with z₁ | z₂
         · rcases (by
             simpa [combinedInterpolationAlpha, Ext.edge, Ext.p, fk_def] using step) with
@@ -1211,13 +1211,13 @@ private theorem combinedInterpolationPath_inlz {𝕏 : Proof} {x : 𝕏.X} {τ}
             simpa [combinedInterpolationAlpha, Ext.edge, Ext.p, fk_def] using step) with
             ⟨z, _z_mem, next_eq⟩
           simp [←next_eq]
-    have isLeft : ∀ n, ((f.1 n).getRight (isRight n)).isLeft := by
+    have isLeft : ∀ n, ((f.val n).getRight (isRight n)).isLeft := by
       intro n
       induction n
-      case zero => simp [f.2.1]
+      case zero => simp [f.property.1]
       case succ k ih =>
-        have step := f.2.2 k
-        rcases fk_def : f.1 k with _ | l | r
+        have step := f.property.2 k
+        rcases fk_def : f.val k with _ | l | r
         · have := isRight k
           simp [fk_def] at this
         · rcases (by
@@ -1226,12 +1226,12 @@ private theorem combinedInterpolationPath_inlz {𝕏 : Proof} {x : 𝕏.X} {τ}
           simp [←next_eq]
         · simp [fk_def] at ih
     let g : ℕ → 𝕐₁.X := fun n ↦
-      Sum.getLeft (Sum.getRight (f.1 n) (isRight n)) (isLeft n)
-    have g_zero : g 0 = z := by unfold g; simp [f.2.1]
+      Sum.getLeft (Sum.getRight (f.val n) (isRight n)) (isLeft n)
+    have g_zero : g 0 = z := by unfold g; simp [f.property.1]
     have g_succ : ∀ n, Ext.edge 𝕐₁.α (g n) (g (n + 1)) := by
       intro n
-      have step := f.2.2 n
-      rcases fn_def : f.1 n with _ | _ | gn_def
+      have step := f.property.2 n
+      rcases fn_def : f.val n with _ | _ | gn_def
       · have := isRight n
         simp [fn_def] at this
       · rcases (by
@@ -1243,7 +1243,7 @@ private theorem combinedInterpolationPath_inlz {𝕏 : Proof} {x : 𝕏.X} {τ}
     intro n
     have ⟨m, m_prop⟩ := 𝕐₁.path z ⟨g, g_zero, g_succ⟩ n
     use m
-    rcases fn_def : f.1 (n + m) with _ | _ | gn_def
+    rcases fn_def : f.val (n + m) with _ | _ | gn_def
     · have := isRight (n + m)
       simp [fn_def] at this
     · simpa [g, combinedInterpolationAlpha, Ext.r, fn_def] using m_prop
@@ -1258,18 +1258,18 @@ private theorem combinedInterpolationPath_inrz {𝕏 : Proof} {x : 𝕏.X} {τ}
         ∀ n, Ext.edge (combinedInterpolationAlpha rootRule 𝕐₁ 𝕐₂ y₂)
           (f n) (f (n + 1))}) :
     ∀ n, ∃ m, (Ext.r (combinedInterpolationAlpha rootRule 𝕐₁ 𝕐₂ y₂)
-      (f.1 (n + m))).isBox := by
+      (f.val (n + m))).isBox := by
     have split_to_ext_isBox {𝕐 : Split.Proof} {x : 𝕐.X} {τ} (r : Split.RuleApp) :
         r.isBox → (@splitToExt _ x τ r).isBox := by
       unfold splitToExt
       cases r <;> simp [RuleApp.isBox, Ext.RuleApp.isBox]
-    have isRight : ∀ n, (f.1 n).isRight := by
+    have isRight : ∀ n, (f.val n).isRight := by
       intro n
       induction n
-      case zero => rw [f.2.1]; simp
+      case zero => rw [f.property.1]; simp
       case succ k ih =>
-        have step := f.2.2 k
-        rcases fk_def : f.1 k with l | r <;> simp [fk_def] at ih
+        have step := f.property.2 k
+        rcases fk_def : f.val k with l | r <;> simp [fk_def] at ih
         rcases r with z₁ | z₂
         · rcases (by
             simpa [combinedInterpolationAlpha, Ext.edge, Ext.p, fk_def] using step) with
@@ -1279,13 +1279,13 @@ private theorem combinedInterpolationPath_inrz {𝕏 : Proof} {x : 𝕏.X} {τ}
             simpa [combinedInterpolationAlpha, Ext.edge, Ext.p, fk_def] using step) with
             ⟨z, _z_mem, next_eq⟩
           simp [←next_eq]
-    have isRight' : ∀ n, ((f.1 n).getRight (isRight n)).isRight := by
+    have isRight' : ∀ n, ((f.val n).getRight (isRight n)).isRight := by
       intro n
       induction n
-      case zero => simp [f.2.1]
+      case zero => simp [f.property.1]
       case succ k ih =>
-        have step := f.2.2 k
-        rcases fk_def : f.1 k with _ | l | r
+        have step := f.property.2 k
+        rcases fk_def : f.val k with _ | l | r
         · have := isRight k
           simp [fk_def] at this
         · simp [fk_def] at ih
@@ -1294,12 +1294,12 @@ private theorem combinedInterpolationPath_inrz {𝕏 : Proof} {x : 𝕏.X} {τ}
             ⟨z, _z_mem, next_eq⟩
           simp [←next_eq]
     let g : ℕ → 𝕐₂.X := fun n ↦
-      Sum.getRight (Sum.getRight (f.1 n) (isRight n)) (isRight' n)
-    have g_zero : g 0 = z := by unfold g; simp [f.2.1]
+      Sum.getRight (Sum.getRight (f.val n) (isRight n)) (isRight' n)
+    have g_zero : g 0 = z := by unfold g; simp [f.property.1]
     have g_succ : ∀ n, edge 𝕐₂.α (g n) (g (n + 1)) := by
       intro n
-      have step := f.2.2 n
-      rcases fn_def : f.1 n with _ | _ | gn_def
+      have step := f.property.2 n
+      rcases fn_def : f.val n with _ | _ | gn_def
       · have := isRight n
         simp [fn_def] at this
       · have := isRight' n
@@ -1311,7 +1311,7 @@ private theorem combinedInterpolationPath_inrz {𝕏 : Proof} {x : 𝕏.X} {τ}
     intro n
     have ⟨m, m_prop⟩ := inf_path_has_inf_boxes g g_succ n
     use m
-    rcases fn_def : f.1 (n + m) with _ | _ | gn_def
+    rcases fn_def : f.val (n + m) with _ | _ | gn_def
     · have := isRight (n + m)
       simp [fn_def] at this
     · have := isRight' (n + m)
@@ -1329,7 +1329,7 @@ private theorem combinedInterpolationPath {𝕏 : Proof} {x : 𝕏.X} {τ}
         f 0 = node ∧ ∀ n, Ext.edge (combinedInterpolationAlpha rootRule 𝕐₁ 𝕐₂ y₂)
           (f n) (f (n + 1))},
       ∀ n, ∃ m, (Ext.r (combinedInterpolationAlpha rootRule 𝕐₁ 𝕐₂ y₂)
-        (f.1 (n + m))).isBox := by
+        (f.val (n + m))).isBox := by
   intro node f
   match node with
   | Sum.inl u => exact combinedInterpolationPath_inl rootRule 𝕐₁ 𝕐₂ y₂ u f
@@ -1357,7 +1357,7 @@ theorem partialInterpolationLeftPath {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x 
     (𝕐₂ : Split.Proof) (y₂ : 𝕐₂.X) :
     ∀ node, ∀ f : {f : ℕ → (Unit ⊕ (partialEquationLeft x).X ⊕ 𝕐₂.X) //
         f 0 = node ∧ ∀ (n : ℕ), Ext.edge (partialInterpolationLeftAlpha x 𝕐₂ y₂) (f n) (f (n + 1))},
-      ∀ n, ∃ m, (Ext.r (partialInterpolationLeftAlpha x 𝕐₂ y₂) (f.1 (n + m))).isBox := by
+      ∀ n, ∃ m, (Ext.r (partialInterpolationLeftAlpha x 𝕐₂ y₂) (f.val (n + m))).isBox := by
   have alpha_eq : partialInterpolationLeftAlpha x 𝕐₂ y₂ =
       combinedInterpolationAlpha
         (Ext.RuleApp.cutᵣ (leftInterpolantSequent x) (interpolant 𝕏 (equation x)))
@@ -1468,7 +1468,7 @@ theorem partialInterpolationRightPath {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x
     ∀ node, ∀ f : {f : ℕ → (Unit ⊕ (partialEquationRight x).X ⊕ 𝕐₂.X) //
         f 0 = node ∧ ∀ (n : ℕ),
           Ext.edge (partialInterpolationRightAlpha x 𝕐₂ y₂) (f n) (f (n + 1))},
-      ∀ n, ∃ m, (Ext.r (partialInterpolationRightAlpha x 𝕐₂ y₂) (f.1 (n + m))).isBox := by
+      ∀ n, ∃ m, (Ext.r (partialInterpolationRightAlpha x 𝕐₂ y₂) (f.val (n + m))).isBox := by
   have alpha_eq : partialInterpolationRightAlpha x 𝕐₂ y₂ =
       combinedInterpolationAlpha
         (Ext.RuleApp.cutₗ (rightInterpolantSequent x) (~interpolant 𝕏 (equation x)))
@@ -1791,19 +1791,17 @@ noncomputable def interpolantProofRight {𝕏 : Proof}
 /-- Left syntactic interpolation result! -/
 theorem interpolantProofLeft_proves_interpolant {𝕏 : Proof} [fin_X : Fintype 𝕏.X] (x : 𝕏.X)
   : @interpolantProofLeft 𝕏 fin_X ⊢ leftInterpolantSequent x := by
-  use ⟨x, (partialInterpolationLeft x).root⟩
-  unfold interpolantProofLeft proofTransformation
-  simp only [proofTransformation_f]
-  exact partialInterpolationLeft_proves_int x
+  exact ⟨⟨x, (partialInterpolationLeft x).root⟩,
+    (proofTransformation_f partialInterpolationLeft x _).trans
+      (partialInterpolationLeft_proves_int x)⟩
 
 /-- Right syntactic interpolation result! -/
 theorem interpolantProofRight_proves_interpolant {𝕏 : Proof} [fin_X : Fintype 𝕏.X]
     (x : 𝕏.X)
   : @interpolantProofRight 𝕏 fin_X ⊢ rightInterpolantSequent x := by
-  use ⟨x, (partialInterpolationRight x).root⟩
-  unfold interpolantProofRight proofTransformation
-  simp only [proofTransformation_f]
-  exact partialInterpolationRight_proves_int x
+  exact ⟨⟨x, (partialInterpolationRight x).root⟩,
+    (proofTransformation_f partialInterpolationRight x _).trans
+      (partialInterpolationRight_proves_int x)⟩
 
 
 /-- Given a finite split proof, `interpolantProofLeft` proves the left interpolation correctness

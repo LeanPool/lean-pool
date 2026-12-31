@@ -70,7 +70,7 @@ theorem inner_axialLiftL2 (k K : ℤ) (b c : TransverseC3L2) :
       ∫ x : AxialCircle, starRingEnd ℂ (axialCharacter k x) * axialCharacter K x
         ∂axialMeasure = if k = K then 1 else 0 := by
     have h := (orthonormal_iff_ite.mp
-      (orthonormal_fourier (T := (1 : ℝ)))) k K
+      (AddCircle.orthonormal_fourier (T := (1 : ℝ)))) k K
     simpa [MeasureTheory.ContinuousMap.inner_toLp, axialCharacter, mul_comm] using h
   rw [MeasureTheory.L2.inner_def]
   have hpoint :

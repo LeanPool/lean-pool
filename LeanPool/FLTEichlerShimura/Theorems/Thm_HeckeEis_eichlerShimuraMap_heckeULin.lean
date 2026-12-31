@@ -199,7 +199,7 @@ theorem gammaToGL_heckeConj_mul_alphaGL (h : heckeUpper N ℓ) :
       = ((alphaMat ℓ).map (algebraMap ℤ ℝ))
         * ((((h : Gamma0 N) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).map (algebraMap ℤ ℝ))
   rw [← map_int_mul', ← map_int_mul',
-    heckeConjMat_mul_alphaMat ((mem_heckeUpper N ℓ).mp h.2)]
+    heckeConjMat_mul_alphaMat ((mem_heckeUpper N ℓ).mp h.property)]
 
 omit [NeZero ℓ] in
 theorem coe_transferAux_inv_smul (γ : Gamma0 N) (q : Gamma0 N ⧸ heckeUpper N ℓ) :
@@ -249,7 +249,7 @@ theorem heckeUSlashSum_eq_heckeQuotSlashSum (hmatch : UCosetMatch N ℓ) (k : �
   refine Finset.sum_congr rfl fun j _ => ?_
   obtain ⟨δ, hδ⟩ := he j
   rw [hδ, SlashAction.slash_mul,
-    hf (gammaToGL N δ) (Subgroup.mem_map.mpr ⟨(δ : SL(2, ℤ)), δ.2, rfl⟩)]
+    hf (gammaToGL N δ) (Subgroup.mem_map.mpr ⟨(δ : SL(2, ℤ)), δ.property, rfl⟩)]
 
 end UBridge
 
@@ -301,7 +301,7 @@ theorem not_dvd_entry_one_one_of_dvd_level (hℓ : ℓ.Prime) (hℓN : ℓ ∣ N
     have := (γ : SL(2, ℤ)).det_coe
     rwa [Matrix.det_fin_two] at this
   have hNc : (N : ℤ) ∣ M 1 0 := by
-    have := Gamma0_mem.mp γ.2
+    have := Gamma0_mem.mp γ.property
     rwa [← ZMod.intCast_zmod_eq_zero_iff_dvd]
   have hℓc : (ℓ : ℤ) ∣ M 1 0 := dvd_trans (Int.natCast_dvd_natCast.mpr hℓN) hNc
   intro hd
@@ -326,8 +326,8 @@ theorem uCosetOfRep_injective (hℓ : ℓ.Prime) : Function.Injective (uCosetOfR
     have := (mem_heckeUpper N ℓ).mp hmem
     rwa [unipotentUpper_entry_zero_one, neg_neg] at this
   obtain ⟨m, hm⟩ := hdvd
-  have hj : (j : ℤ) < ℓ := by exact_mod_cast j.2
-  have hj' : (j' : ℤ) < ℓ := by exact_mod_cast j'.2
+  have hj : (j : ℤ) < ℓ := by exact_mod_cast j.isLt
+  have hj' : (j' : ℤ) < ℓ := by exact_mod_cast j'.isLt
   have hj0 : (0 : ℤ) ≤ (j : ℤ) := Int.natCast_nonneg _
   have hj'0 : (0 : ℤ) ≤ (j' : ℤ) := Int.natCast_nonneg _
   have hℓ0 : (0 : ℤ) < ℓ := by exact_mod_cast hℓ.pos

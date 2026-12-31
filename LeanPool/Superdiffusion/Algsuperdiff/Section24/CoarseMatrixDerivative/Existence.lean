@@ -44,7 +44,7 @@ theorem existsUnique_coarseMatrixDerivative
         IsResponseMaximizer U a p (-q) v →
         blockVecDot (p, q) (blockMatVecMul D (p, q)) =
           average U (fun x =>
-            vecDot (vAdj.toH1.grad x) (matVecMul (h.1 x) (v.toH1.grad x))) := by
+            vecDot (vAdj.toH1.grad x) (matVecMul (h.val x) (v.toH1.grad x))) := by
   let D : BlockMat d := blockMatOfQuadForm (quadraticForm U a h)
   refine ⟨D, ?_, ?_⟩
   · constructor
@@ -56,7 +56,7 @@ theorem existsUnique_coarseMatrixDerivative
               vecDot
                 ((canonicalMaximizer
                   (responseExistenceTheory U a.transpose) p q).toSolution.toH1.grad x)
-                (matVecMul (h.1 x)
+                (matVecMul (h.val x)
                   ((canonicalMaximizer
                     (responseExistenceTheory U a) p (-q)).toSolution.toH1.grad x))) := by
               unfold D quadraticForm
@@ -67,7 +67,7 @@ theorem existsUnique_coarseMatrixDerivative
                   (pairing_add_right U a h)
                   (pairing_smul_right U a h) (p, q))
         _ = average U (fun x =>
-              vecDot (vAdj.toH1.grad x) (matVecMul (h.1 x) (v.toH1.grad x))) :=
+              vecDot (vAdj.toH1.grad x) (matVecMul (h.val x) (v.toH1.grad x))) :=
           average_eq_of_isResponseMaximizers U a h p q vAdj v hvAdj hv
   · intro A hA
     rcases hA with ⟨hAsymm, hAquad⟩

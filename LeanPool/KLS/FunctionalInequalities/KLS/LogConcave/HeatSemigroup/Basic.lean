@@ -149,8 +149,8 @@ sequential
 relaxation of `‖B ∇g‖²` at `f`. -/
 theorem inner_adjointComp_self_eq (f : (adjointComp (hν.closedWeightedOperator m B hi)).domain) :
     ⟪adjointComp (hν.closedWeightedOperator m B hi) f, (f : Lp ℝ 2 (ν : Measure V))⟫ =
-      ‖hν.closedWeightedOperator m B hi ⟨f, f.2.2⟩‖ ^ 2 := by
-  rw [inner_adjointComp (hν.dense_domain_closedWeightedOperator m B hi) f f.2.2,
+      ‖hν.closedWeightedOperator m B hi ⟨f, f.property.2⟩‖ ^ 2 := by
+  rw [inner_adjointComp (hν.dense_domain_closedWeightedOperator m B hi) f f.property.2,
     real_inner_self_eq_norm_sq]
 
 end FullDimensional

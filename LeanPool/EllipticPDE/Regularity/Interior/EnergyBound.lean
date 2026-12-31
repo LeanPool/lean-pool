@@ -59,7 +59,7 @@ noncomputable def evansTest (hΩm : MeasurableSet Ω) (hξ : IsTestFn Ω ξ) (h�
       (cutoffMul (isTestFn_mul hξ hξ) (diffQuotG k h hΩm (u : H1amb Ω))))),
     Submodule.neg_mem _
       (cutoffMul_diffQuotG_mem_H01 hθ k hΩm hsm_out
-        (cutoffMul_diffQuotG_mem_H01 (isTestFn_mul hξ hξ) k hΩm hsm_in u.2))⟩
+        (cutoffMul_diffQuotG_mem_H01 (isTestFn_mul hξ hξ) k hΩm hsm_in u.property))⟩
 
 /-- The ambient-graph value of `evansTest` is the negated cutoff of the outer difference
 quotient of `ξ² Dₖ^h u`. -/
@@ -485,7 +485,7 @@ private lemma norm_diffQuotD_u0_le (hΩm : MeasurableSet Ω) (k : Fin d) (h : �
     _ ≤ ‖extendL2 hΩm ((u : H1amb Ω) k.succ)‖ :=
         norm_diffQuot_le_of_hasWeakDeriv k (extendL2 hΩm ((u : H1amb Ω) 0))
           (extendL2 hΩm ((u : H1amb Ω) k.succ))
-          (hasWeakDeriv_extendL2_of_mem_H01 hΩm k u.2) h
+          (hasWeakDeriv_extendL2_of_mem_H01 hΩm k u.property) h
     _ = ‖(u : H1amb Ω) k.succ‖ := norm_extendL2 hΩm _
 
 /-- **Ambient-space generalisation of `norm_diffQuotD_u0_le` (proof of concept).** `H01` is not
@@ -1202,6 +1202,27 @@ private theorem absorb_five_terms {lam E P x₁ x₂ x₃ x₄ x₅ C₁ C₂ C�
     linarith only [h, h₁, h₂, h₃, h₄, h₅]
   exact hsum.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hP)
 
+private theorem norm_evansTest_zero_le (hΩm : MeasurableSet Ω)
+    (hξ : IsTestFn Ω ξ) (hθ : IsTestFn Ω θ) (k : Fin d) (h : ℝ)
+    (hsm_in : ∀ x ∈ tsupport (fun y => ξ y * ξ y), x + hshift k h ∈ Ω)
+    (hsm_out : ∀ x ∈ tsupport θ, x + hshift k (-h) ∈ Ω) (u : H01 Ω)
+    (hθ1 : ∀ x ∈ Ω,
+      x ∈ tsupport (fun y => ξ y * ξ y) ∨ x + hshift k (-h) ∈ tsupport (fun y => ξ y * ξ y)
+        → θ x = 1) :
+    ‖(evansTest hΩm hξ hθ k h hsm_in hsm_out u : H1amb Ω) 0‖
+      ≤ (exists_abs_bound hξ).choose * ‖mulTest hξ (diffQuotD k h hΩm ((u : H1amb Ω) k.succ))‖
+        + (exists_abs_bound_partialD (isTestFn_mul hξ hξ) k).choose
+          * ‖diffQuotD k h hΩm ((u : H1amb Ω) 0)‖ := by
+  rw [evansTest_zero_eq hΩm hξ hθ k h hsm_in hsm_out u hθ1, norm_neg]
+  let w : H01 Ω := ⟨_,
+    cutoffMul_diffQuotG_mem_H01 (isTestFn_mul hξ hξ) k hΩm hsm_in u.property⟩
+  refine (norm_diffQuotD_u0_le hΩm k (-h) w).trans ?_
+  change ‖(cutoffMul (isTestFn_mul hξ hξ) (diffQuotG k h hΩm (u : H1amb Ω))) k.succ‖ ≤ _
+  rw [cutoffMul_apply_succ, diffQuotG_apply, diffQuotG_apply]
+  refine (norm_add_le _ _).trans (add_le_add ?_ ?_)
+  · exact norm_mulTest_sq_le hξ (diffQuotD k h hΩm ((u : H1amb Ω) k.succ))
+  · exact norm_mulTestPartial_le (isTestFn_mul hξ hξ) k (diffQuotD k h hΩm ((u : H1amb Ω) 0))
+
 /-- **Master interior difference-quotient energy estimate.** For a `W^{1,∞}`-coefficient
 weak solution `u ∈ H₀¹(Ω)` of `L u = f`, an inner cutoff `ξ` and an
 outer cutoff `θ ≡ 1` on the shift-reachable part of `tsupport ξ²`, the cutoff-weighted energy
@@ -1359,20 +1380,8 @@ theorem interior_diffQuot_energy_bound (Op : FullEllipticOp d) (hΩm : Measurabl
   have hv0 : ‖(v : H1amb Ω) 0‖
       ≤ (exists_abs_bound hξ).choose * ‖mulTest hξ (Dg k)‖
         + (exists_abs_bound_partialD (isTestFn_mul hξ hξ) k).choose * ‖D0‖ := by
-    have hz0 : (v : H1amb Ω) 0 = -diffQuotD k (-h) hΩm
-        ((cutoffMul (isTestFn_mul hξ hξ) (diffQuotG k h hΩm (u : H1amb Ω))) 0) := by
-      rw [hvdef]; exact evansTest_zero_eq hΩm hξ hθ k h hsm_in hsm_out u hθ1
-    have hbnd : ‖diffQuotD k (-h) hΩm
-          ((cutoffMul (isTestFn_mul hξ hξ) (diffQuotG k h hΩm (u : H1amb Ω))) 0)‖
-        ≤ ‖(cutoffMul (isTestFn_mul hξ hξ) (diffQuotG k h hΩm (u : H1amb Ω))) k.succ‖ :=
-      norm_diffQuotD_u0_le hΩm k (-h)
-        ⟨_, cutoffMul_diffQuotG_mem_H01 (isTestFn_mul hξ hξ) k hΩm hsm_in u.2⟩
-    rw [hz0, norm_neg]
-    refine le_trans hbnd ?_
-    rw [cutoffMul_apply_succ, diffQuotG_apply, diffQuotG_apply]
-    refine le_trans (norm_add_le _ _) (add_le_add ?_ ?_)
-    · exact norm_mulTest_sq_le hξ (diffQuotD k h hΩm ((u : H1amb Ω) k.succ))
-    · exact norm_mulTestPartial_le (isTestFn_mul hξ hξ) k (diffQuotD k h hΩm ((u : H1amb Ω) 0))
+    rw [hvdef]
+    exact norm_evansTest_zero_le hΩm hξ hθ k h hsm_in hsm_out u hθ1
   -- The four family bounds (each `≤ (λ/8) E + Cᵢ P`).
   have hfv : ⟪f, (v : H1amb Ω) 0⟫ ≤ A.lam / 8 * E
       + (2 * (exists_abs_bound hξ).choose ^ 2 / A.lam

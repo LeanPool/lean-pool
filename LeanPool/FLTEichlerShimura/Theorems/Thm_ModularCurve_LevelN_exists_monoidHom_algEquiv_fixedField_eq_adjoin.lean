@@ -190,7 +190,7 @@ theorem vecMul_ne_zero {v : Fin 2 → ZMod N} (hv : v ≠ 0) (γ : SL(2, ℤ)) :
   intro h
   apply hv
   have hdet : (redMat N γ).det = 1 := by
-    have := congrArg ((↑) : ℤ → ZMod N) γ.2
+    have := congrArg ((↑) : ℤ → ZMod N) γ.property
     rw [Int.cast_one] at this
     rw [← this, redMat]
     exact (RingHom.map_det (Int.castRingHom (ZMod N)) _).symm
@@ -227,7 +227,7 @@ theorem comp_smul_mem (g : SL(2, ℤ)) {F : ℍ → ℂ} (hF : F ∈ ring N) :
   precomp_mem N g hF
 
 def res (g : SL(2, ℤ)) : ring N →ₐ[ℂ] ring N :=
-  ((precomp g).comp (ring N).val).codRestrict (ring N) fun F => precomp_mem N g F.2
+  ((precomp g).comp (ring N).val).codRestrict (ring N) fun F => precomp_mem N g F.property
 
 @[scoped simp]
 theorem coe_res_apply (g : SL(2, ℤ)) (F : ring N) (τ : ℍ) :
@@ -419,7 +419,7 @@ theorem fixedField_eq :
         have := congrFun h1 (γ⁻¹ • τ)
         simp only [coe_ρHom_apply, Pi.zero_apply, inv_inv, smul_inv_smul] at this
         exact this
-    obtain ⟨p, q, hq, hpq⟩ := invariant_fraction N a b a.2 b.2 hb0 hinv
+    obtain ⟨p, q, hq, hpq⟩ := invariant_fraction N a b a.property b.property hb0 hinv
     have hqK : Polynomial.aeval (jK N K) q ≠ 0 := aeval_jK_ne_zero N K hq
     have hab : algebraMap (ring N) K a / algebraMap (ring N) K b =
         Polynomial.aeval (jK N K) p / Polynomial.aeval (jK N K) q := by

@@ -31,13 +31,13 @@ Theorem 3.5(g) relates it to the direction-indexed process and `eq:sandwich`. -/
 noncomputable def geodesicBusemann (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
     (ω : GeodesicBusemannEnvironment μ hμ hmoment)
-    (π : GeodesicBusemannRay ω.1) : LatticeField := by
+    (π : GeodesicBusemannRay ω.val) : LatticeField := by
   -- Choose the event where the passage-difference field exists uniquely.
   have hEvent := Classical.choose_spec
     (exists_full_event_unique_real_geodesic_cocycle μ hμ hmoment)
   -- Apply unique existence to this environment and coordinate-escaping geodesic.
-  have hUnique := hEvent.2.2 ω.1 ω.2 (π.1 0) π.1 π.2.1.1 π.2.1.2.1
-    π.2.1.2.2 π.2.2.1 π.2.2.2
+  have hUnique := hEvent.2.2 ω.val ω.property (π.val 0) π.val π.property.1.1 π.property.1.2.1
+    π.property.1.2.2 π.property.2.1 π.property.2.2
   exact Classical.choose hUnique.exists
 
 end LPP.NoThreeGeodesics

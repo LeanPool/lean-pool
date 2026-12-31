@@ -169,11 +169,11 @@ end Regularity
 
 section Uniqueness
 
-theorem qExpansion_coeff_unique' {g : ℍ → ℂ} (hcont : Continuous g) {c : ℕ → ℂ}
+theorem qExpansion_coeff_unique' {g : ℍ → ℂ} (_hcont : Continuous g) {c : ℕ → ℂ}
     (hg : AnalyticAt ℂ (cuspFunction 1 g) 0)
     (hs : ∀ τ : ℍ, HasSum (fun m ↦ c m • Periodic.qParam 1 τ ^ m) (g τ)) (m : ℕ) :
     c m = (qExpansion 1 g).coeff m :=
-  UpperHalfPlane.qExpansion_coeff_unique (ContinuousMap.mk g hcont) one_pos hg hs m
+  UpperHalfPlane.qExpansion_coeff_unique one_pos hg hs m
 
 end Uniqueness
 
@@ -191,14 +191,14 @@ include hp in
 theorem qParam_heckeMatrix_smul (j : ℕ) (τ : ℍ) :
     Periodic.qParam 1 ((heckeMatrix p j • τ : ℍ) : ℂ)
       = exp (2 * π * I * τ / p) * exp (2 * π * I / p) ^ j := by
-  rw [qParam_one, coe_heckeMatrix_smul hp, ← Complex.exp_nat_mul, ← Complex.exp_add]
+  rw [qParam_one, coe_heckeMatrix_smul hp, ← Complex.exp_natCast_mul, ← Complex.exp_add]
   congr 1
   have := natCast_ne_zero' hp
   field_simp
 
 include hp in
 theorem exp_div_pow (τ : ℍ) : exp (2 * π * I * τ / p) ^ p = Periodic.qParam 1 τ := by
-  rw [qParam_one, ← Complex.exp_nat_mul]
+  rw [qParam_one, ← Complex.exp_natCast_mul]
   congr 1
   have := natCast_ne_zero' hp
   field_simp

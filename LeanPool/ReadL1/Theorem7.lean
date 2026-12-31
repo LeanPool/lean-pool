@@ -80,9 +80,6 @@ lemma dense_orbitSpan_delta (h : GrowthHyp d) :
   have hsingle : ∀ i, lp.single 1 i (x i) = toL1 (single i (x i)) := fun i ↦ by
     refine lp.ext (funext fun k ↦ ?_)
     rw [toL1_apply, lp.single_apply, Pi.single_apply, Finsupp.single_apply]
-    by_cases hik : k = i
-    · subst hik; simp
-    · simp [hik, Ne.symm hik]
   simp only [hsingle, ← map_sum]
   exact hfin _
 

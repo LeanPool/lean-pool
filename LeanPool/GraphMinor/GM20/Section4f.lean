@@ -47,9 +47,9 @@ theorem sameComponent_of_sides {H₁ H₂ : (⊤ : SimpleGraph α).Subgraph} {W 
   rw [SimpleGraph.reachable_iff_reflTransGen] at hr
   have hrefl : sameComponent H₂ a a :=
     sameComponent_iff.mpr ⟨hWH ha, hWH ha, SimpleGraph.Reachable.refl _⟩
-  suffices ∀ y : H₁.verts, Relation.ReflTransGen H₁.coe.Adj ⟨a, hp⟩ y → y.1 ∈ C ∧
-      ((y.1 ∈ W ∧ sameComponent H₂ a y.1) ∨
-        (y.1 ∈ V₃ ∧ ∃ z ∈ C, z ∈ W ∧ z ∈ V₃ ∧ sameComponent H₂ a z)) by
+  suffices ∀ y : H₁.verts, Relation.ReflTransGen H₁.coe.Adj ⟨a, hp⟩ y → y.val ∈ C ∧
+      ((y.val ∈ W ∧ sameComponent H₂ a y.val) ∨
+        (y.val ∈ V₃ ∧ ∃ z ∈ C, z ∈ W ∧ z ∈ V₃ ∧ sameComponent H₂ a z)) by
     obtain ⟨hbC, h | ⟨hb₃, z, hz, hzW, hz₃, hc⟩⟩ := this ⟨b, hq⟩ hr
     · exact h.2
     · exact hone b hbC z hz hb hzW hb₃ hz₃ ▸ hc
@@ -58,17 +58,17 @@ theorem sameComponent_of_sides {H₁ H₂ : (⊤ : SimpleGraph α).Subgraph} {W 
   | refl => exact ⟨haC, Or.inl ⟨ha, hrefl⟩⟩
   | @tail x y _ hxy ih =>
     obtain ⟨hxC, ih⟩ := ih
-    have hxy' : H₁.Adj x.1 y.1 := hxy
+    have hxy' : H₁.Adj x.val y.val := hxy
     have hyC := hC _ _ hxC hxy'
     refine ⟨hyC, ?_⟩
     rcases hadj _ _ hxy' with ⟨hxW, hyW, hadj₂⟩ | ⟨hx₃, hy₃⟩
     · refine Or.inl ⟨hyW, ?_⟩
       rcases ih with ⟨-, hc⟩ | ⟨hx₃, z, hz, hzW, hz₃, hc⟩
       · exact hc.trans (sameComponent_of_adj hadj₂)
-      · have : x.1 = z := hone _ hxC z hz hxW hzW hx₃ hz₃
+      · have : x.val = z := hone _ hxC z hz hxW hzW hx₃ hz₃
         exact (this ▸ hc).trans (sameComponent_of_adj hadj₂)
     · rcases ih with ⟨hxW, hc⟩ | ⟨-, hz⟩
-      · exact Or.inr ⟨hy₃, x.1, hxC, hxW, hx₃, hc⟩
+      · exact Or.inr ⟨hy₃, x.val, hxC, hxW, hx₃, hc⟩
       · exact Or.inr ⟨hy₃, hz⟩
 
 /-- The label order of the proof of (4.11): `Ω` with a new element `*`, comparable only to itself.

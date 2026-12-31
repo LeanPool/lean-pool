@@ -62,7 +62,7 @@ theorem current_derivative_polynomials_separate
   have hzero : realQuotientCoordinateMap f (coefficients (S i) α) +
       realQuotientCoordinateMap f (coefficients (R i) α) = 0 := by
     have h := (realQuotientCoordinateMap_eq_zero_iff f _).mpr (hsum i α)
-    simpa only [map_add, Finsupp.add_apply] using h
+    simpa only [map_add, add_apply] using h
   obtain ⟨hS, hR⟩ := controlled_zero_sum_separation hl hp hι hlp _ _ hnorm (hrational i α) hzero
   exact ⟨(realQuotientCoordinateMap_eq_zero_iff f _).mp hS,
     (realQuotientCoordinateMap_eq_zero_iff f _).mp hR⟩
@@ -91,8 +91,8 @@ theorem current_derivative_terms_vanish_of_invariant_polynomial
     rw [coefficients_pderiv]
     exact ((V.baseChange ℝ).restrictScalars ℚ).smul_mem _ (hP _)
   have h := (V.baseChange ℝ).sub_mem hD (hsplit i α)
-  simp only [map_sub, Finsupp.sub_apply] at h
-  simp only [map_add, Finsupp.add_apply]
+  simp only [map_sub, sub_apply] at h
+  simp only [map_add, add_apply]
   convert h using 1
   abel
 
@@ -220,7 +220,7 @@ theorem formal_current_layer_derivative_equation_mod (hs : 2 ≤ s)
       (extra i - VectorPolynomial.map ((basisGradeProjection (b.baseChange ℝ) w 1).restrictScalars
         ℚ)
         ((MvPolynomial.pderiv i).toLinearMap.rTensor (ℝ ⊗[ℚ] L) P.coord)) + error i := by abel
-  rw [heq, map_add, Finsupp.add_apply]
+  rw [heq, map_add, add_apply]
   exact Submodule.add_mem _ (hextra i α) (Submodule.mem_sup_left (herror i α))
 
 theorem formal_current_layer_correction_preserves_lifts_mod {κ : Type*} (hs : 2 ≤ s)
@@ -253,12 +253,12 @@ theorem formal_current_layer_correction_preserves_lifts_mod {κ : Type*} (hs : 2
   · have h := (V ⊔ F.realification.layer (j + 1)).add_mem (Submodule.mem_sup_right (hleft α))
       (hS t α)
     convert h using 1
-    simp only [map_sub, Finsupp.sub_apply]
+    simp only [map_sub, sub_apply]
     abel
   · have h := (V ⊔ F.realification.layer (j + 1)).add_mem (Submodule.mem_sup_right (hright α))
       (hR t α)
     convert h using 1
-    simp only [map_sub, Finsupp.sub_apply]
+    simp only [map_sub, sub_apply]
     abel
 
 end Erdos3.NilpotentLieFiltration
@@ -349,7 +349,7 @@ theorem formal_correction_preserves_bracket_remainder (V : Submodule ℚ L) (j :
   have hdiff := F.formal_correction_sub_mem_layer j P A B hA hB α
   have hlie := F.lie_mem hdiff hx
   have h := (V ⊔ F.layer (j + 1)).add_mem (Submodule.mem_sup_right hlie) (hbracket α)
-  simp only [map_sub, Finsupp.sub_apply, sub_lie, sub_add_cancel] at h
+  simp only [map_sub, sub_apply, sub_lie, sub_add_cancel] at h
   exact h
 
 variable {μ : Type*} (b : Basis μ ℚ L) (w : μ → ℕ)
@@ -429,7 +429,7 @@ theorem formal_correction_preserves_horizontal_extra (hs : 2 ≤ s) {j : ℕ} (h
   have h := (V ⊔ (F.realLayer (j + 1)).toSubmodule).add_mem
     (Submodule.mem_sup_right (hdiff α)) (hextra i α)
   convert h using 1
-  simp only [map_sub, Finsupp.sub_apply]
+  simp only [map_sub, sub_apply]
   abel
 
 end Erdos3.NilpotentLieFiltration
@@ -505,7 +505,7 @@ theorem current_correction_derivative_terms_vanish [Finite σ] (hs : 2 ≤ s)
     have he : small' i = π (small i) - (MvPolynomial.pderiv i).toLinearMap.rTensor (ℝ ⊗[ℚ] L)
       A.coord :=
       (hparts i).1
-    rw [he, map_sub, Finsupp.sub_apply, map_sub]
+    rw [he, map_sub, sub_apply, map_sub]
     calc
       _ ≤ ‖realQuotientCoordinateMap f (coefficients (π (small i)) α)‖ +
           ‖realQuotientCoordinateMap f (coefficients
@@ -521,7 +521,7 @@ theorem current_correction_derivative_terms_vanish [Finite σ] (hs : 2 ≤ s)
     have he : rational' i = π (rational i) - (MvPolynomial.pderiv i).toLinearMap.rTensor (ℝ ⊗[ℚ] L)
       B.coord :=
       (hparts i).2
-    rw [he, map_sub, Finsupp.sub_apply, map_sub]
+    rw [he, map_sub, sub_apply, map_sub]
     exact realDenominatorGrid_sub_product l m _ _ (hrational i α)
       (pderiv_coordinate_grid q B.coord m hBgrid i α)
   apply current_derivative_terms_vanish_of_invariant_polynomial V f (Nat.mul_pos hl hm) hp hdim
@@ -554,98 +554,81 @@ variable {L μ ι ν σ : Type*} [LieRing L] [LieAlgebra ℚ L]
   {E V : Submodule ℚ L}
 
 include hlayers in
-theorem exists_controlled_formal_current_layer_step
-    (hgraded : BasisHomogeneousBrackets b w) (hs : 2 ≤ s)
-    (U : LieSubalgebra ℝ (ℝ ⊗[ℚ] L)) (K : Submodule ℝ (ℝ ⊗[ℚ] L))
+theorem exists_controlled_formal_current_layer_step (hgraded : BasisHomogeneousBrackets b w)
+    (hs : 2 ≤ s) (U : LieSubalgebra ℝ (ℝ ⊗[ℚ] L)) (K : Submodule ℝ (ℝ ⊗[ℚ] L))
     (hUV : ∀ u ∈ U, ∀ v ∈ V.baseChange ℝ, ⁅u, v⁆ ∈ V.baseChange ℝ)
-    (hV : BasisGradedSubmodule (b.baseChange ℝ) w (V.baseChange ℝ))
-    (e : Basis ν ℚ E) (f : Basis ι ℚ (L ⧸ V))
-    {j H J Q l : ℕ} (hj : 2 ≤ j)
+    (hV : BasisGradedSubmodule (b.baseChange ℝ) w (V.baseChange ℝ)) (e : Basis ν ℚ E)
+    (f : Basis ι ℚ (L ⧸ V)) {j H J Q l : ℕ} (hj : 2 ≤ j)
     (hE : ∀ x ∈ E.baseChange ℝ, basisGradeProjection (b.baseChange ℝ) w j x = x)
-    (hEU : ∀ x ∈ E.baseChange ℝ, x ∈ U)
-    (hH : 1 ≤ H) (hl : 0 < l)
+    (hEU : ∀ x ∈ E.baseChange ℝ, x ∈ U) (hH : 1 ≤ H) (hl : 0 < l)
     (hA : ∀ i n, RationalHeightLE (subspaceQuotientMatrix e f i n) H)
     (he : ∀ i n, RationalHeightLE (b.repr (e n : L) i) J)
-    (hf : ∀ i n, RationalHeightLE (f.repr (V.mkQ (b n)) i) Q)
-    {p q M : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (hM : 0 ≤ M)
-    (hrows : (Fintype.card ι : ℝ) ≤ p) (hcols : (Fintype.card ν : ℝ) ≤ p)
-    (hHp : (H : ℝ) ≤ Real.exp p) (hlp : ((l * j : ℕ) : ℝ) ≤ Real.exp p)
-    (hbudget : (Fintype.card σ : ℝ) / j * M ≤ Real.exp p)
-    (hrowsq : (Fintype.card ι : ℝ) ≤ q)
-    (hden : ((l * matrixDenominator (quotientCoordinateMatrix b f) *
-        matrixDenominator (bracketLiftMatrix b e) : ℕ) : ℝ) * Real.exp ((p + 2) ^ 36) ≤ Real.exp q)
-    (hsize : M + j * ((((Fintype.card μ : ℝ) + 1) * (Q + 1)) *
-        (((Fintype.card ν : ℝ) + 1) * (J + 1)) * Real.exp ((p + 2) ^ 18 + p)) ≤ Real.exp q)
+    (hf : ∀ i n, RationalHeightLE (f.repr (V.mkQ (b n)) i) Q) {p q M : ℝ} (hp : 0 ≤ p)
+    (hq : 0 ≤ q) (hM : 0 ≤ M) (hrows : (Fintype.card ι : ℝ) ≤ p)
+    (hcols : (Fintype.card ν : ℝ) ≤ p) (hHp : (H : ℝ) ≤ Real.exp p)
+    (hlp : ((l * j : ℕ) : ℝ) ≤ Real.exp p) (hbudget : (Fintype.card σ : ℝ) / j * M ≤ Real.exp p)
+    (hrowsq : (Fintype.card ι : ℝ) ≤ q) (hden : ((l * matrixDenominator
+    (quotientCoordinateMatrix b f) * matrixDenominator (bracketLiftMatrix b e) : ℕ) : ℝ) *
+    Real.exp ((p + 2) ^ 36) ≤ Real.exp q) (hsize : M + j * ((((Fintype.card μ : ℝ) + 1) * (Q + 1))
+    * (((Fintype.card ν : ℝ) + 1) * (J + 1)) * Real.exp ((p + 2) ^ 18 + p)) ≤ Real.exp q)
     (T : σ → ℝ) (hT : ∀ i, Real.exp (separationBudget p) ≤ T i)
     (hTq : ∀ i, Real.exp (separationBudget q) ≤ T i)
     (P : PolynomialGroup σ F.realification.lowerCentralSeries_eq_bot)
     (hPU : ∀ α, coefficients P.coord α ∈ U)
-    (hPgraded : P.coord ∈ gradedPolynomialSubmodule (b.baseChange ℝ) w (fun _ : σ => 1))
-    (hPE : ∀ α, basisGradeProjection (b.baseChange ℝ) w j (coefficients P.coord α) ∈ E.baseChange ℝ)
-    (hK : ∀ α, basisGradeProjection (b.baseChange ℝ) w 1 (coefficients P.coord α) ∈ K)
-    (hlower : ∀ α d, 2 ≤ d → d < j →
-      basisGradeProjection (b.baseChange ℝ) w d (coefficients P.coord α) ∈ V.baseChange ℝ)
-    (hbracket : ∀ α k, k ∈ K →
-      ⁅coefficients P.coord α, k⁆ ∈ V.baseChange ℝ ⊔ (F.realLayer (j + 1)).toSubmodule)
+    (hPgraded : P.coord ∈ gradedPolynomialSubmodule (b.baseChange ℝ) w (fun _ : σ => 1)) (hPE : ∀
+    α, basisGradeProjection (b.baseChange ℝ) w j (coefficients P.coord α) ∈ E.baseChange ℝ)
+    (hK : ∀ α, basisGradeProjection (b.baseChange ℝ) w 1 (coefficients P.coord α) ∈ K) (hlower : ∀
+    α d, 2 ≤ d → d < j → basisGradeProjection (b.baseChange ℝ) w d (coefficients P.coord α) ∈
+    V.baseChange ℝ) (hbracket : ∀ α k, k ∈ K → ⁅coefficients P.coord α, k⁆ ∈ V.baseChange ℝ ⊔
+    (F.realLayer (j + 1)).toSubmodule)
     (small rational extra : σ → VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L))
     (hsmall : ∀ i α, coefficients (small i) α ∈ V.baseChange ℝ ⊔ (F.realLayer j).toSubmodule)
-    (hrational : ∀ i α, coefficients (rational i) α ∈ V.baseChange ℝ ⊔ (F.realLayer j).toSubmodule)
-    (hextra : ∀ i α, coefficients (extra i - VectorPolynomial.map
-      ((basisGradeProjection (b.baseChange ℝ) w 1).restrictScalars ℚ)
-      ((MvPolynomial.pderiv i).toLinearMap.rTensor (ℝ ⊗[ℚ] L) P.coord)) α ∈
-        V.baseChange ℝ ⊔ (F.realLayer (j + 1)).toSubmodule)
-    (hsystem : PolynomialDerivativeSystemMod ((V.baseChange ℝ).restrictScalars ℚ) P small
-      rational extra)
-    (hSgraded : ∀ i, small i ∈ shiftedGradedPolynomialSubmodule (b.baseChange ℝ) w (fun _ :
-      σ => 1) 1)
-    (hRgraded : ∀ i, rational i ∈ shiftedGradedPolynomialSubmodule (b.baseChange ℝ) w (fun _ :
-      σ => 1) 1)
-    (hslow : ∀ i α, ‖realQuotientCoordinateMap f (coefficients
-      (VectorPolynomial.map ((basisGradeProjection (b.baseChange ℝ) w j).restrictScalars ℚ)
-        (small i)) α)‖ ≤
-        M / (T i * monomialScale T α))
-    (hgrid : ∀ i α, realQuotientCoordinateMap f (coefficients
-      (VectorPolynomial.map ((basisGradeProjection (b.baseChange ℝ) w j).restrictScalars ℚ)
-        (rational i)) α) ∈
-        realDenominatorGrid l) :
-    ∃ (m : ℕ) (A B : PolynomialGroup σ F.realification.lowerCentralSeries_eq_bot),
-      0 < m ∧ (m : ℝ) ≤ Real.exp ((p + 2) ^ 36) ∧
-      (∀ α, coefficients A.coord α ∈ E.baseChange ℝ ∧ coefficients B.coord α ∈ E.baseChange ℝ) ∧
-      (∀ α, Finsupp.weight (fun _ : σ => (1 : ℕ)) α ≠ j → coefficients A.coord α = 0) ∧
-      (∀ α, Finsupp.weight (fun _ : σ => (1 : ℕ)) α ≠ j → coefficients B.coord α = 0) ∧
-      (∀ α, ‖(b.baseChange ℝ).equivFun (coefficients A.coord α)‖ ≤
-        (((Fintype.card ν : ℝ) + 1) * (J + 1)) * Real.exp ((p + 2) ^ 18 + p) / monomialScale T α) ∧
-      (∀ α, (b.baseChange ℝ).equivFun (coefficients B.coord α) ∈
-        realDenominatorGrid (matrixDenominator (bracketLiftMatrix b e) * m)) ∧
+    (hrational : ∀ i α, coefficients (rational i) α ∈ V.baseChange ℝ ⊔
+    (F.realLayer j).toSubmodule) (hextra : ∀ i α, coefficients (extra i - VectorPolynomial.map
+    ((basisGradeProjection (b.baseChange ℝ) w 1).restrictScalars ℚ)
+    ((MvPolynomial.pderiv i).toLinearMap.rTensor (ℝ ⊗[ℚ] L) P.coord)) α ∈ V.baseChange ℝ ⊔
+    (F.realLayer (j + 1)).toSubmodule) (hsystem : PolynomialDerivativeSystemMod
+    ((V.baseChange ℝ).restrictScalars ℚ) P small rational extra) (hSgraded : ∀ i, small i ∈
+    shiftedGradedPolynomialSubmodule (b.baseChange ℝ) w (fun _ : σ => 1) 1) (hRgraded : ∀ i,
+    rational i ∈ shiftedGradedPolynomialSubmodule (b.baseChange ℝ) w (fun _ : σ => 1) 1) (hslow :
+    ∀ i α, ‖realQuotientCoordinateMap f (coefficients (VectorPolynomial.map
+    ((basisGradeProjection (b.baseChange ℝ) w j).restrictScalars ℚ) (small i)) α)‖ ≤ M /
+    (T i * monomialScale T α)) (hgrid : ∀ i α, realQuotientCoordinateMap f (coefficients
+    (VectorPolynomial.map ((basisGradeProjection (b.baseChange ℝ) w j).restrictScalars ℚ)
+    (rational i)) α) ∈ realDenominatorGrid l) : ∃ (m : ℕ)
+    (A B : PolynomialGroup σ F.realification.lowerCentralSeries_eq_bot), 0 < m ∧ (m : ℝ) ≤
+    Real.exp ((p + 2) ^ 36) ∧
+    (∀ α, coefficients A.coord α ∈ E.baseChange ℝ ∧ coefficients B.coord α ∈ E.baseChange ℝ) ∧
+    (∀ α, Finsupp.weight (fun _ : σ => (1 : ℕ)) α ≠ j → coefficients A.coord α = 0) ∧
+    (∀ α, Finsupp.weight (fun _ : σ => (1 : ℕ)) α ≠ j → coefficients B.coord α = 0) ∧ (∀ α,
+    ‖(b.baseChange ℝ).equivFun (coefficients A.coord α)‖ ≤ (((Fintype.card ν : ℝ) + 1) * (J + 1))
+    * Real.exp ((p + 2) ^ 18 + p) / monomialScale T α) ∧ (∀ α, (b.baseChange ℝ).equivFun
+    (coefficients B.coord α) ∈ realDenominatorGrid
+    (matrixDenominator (bracketLiftMatrix b e) * m)) ∧
       let P' := A⁻¹ * P * B⁻¹
       let small' := fun i => dualAdjoint A⁻¹ (small i - formalLogDerivative i A)
       let rational' := fun i => dualAdjoint B (rational i) - formalLogDerivative i B
       let extra' := fun i => dualAdjoint A⁻¹ (extra i)
-      A * P' * B = P ∧ coefficients P'.coord 0 = coefficients P.coord 0 ∧
-        P'.coord ∈ gradedPolynomialSubmodule (b.baseChange ℝ) w (fun _ : σ => 1) ∧
-        (∀ α, coefficients P'.coord α ∈ U) ∧
-        (∀ α, coefficients (VectorPolynomial.map
-          ((basisGradeProjection (b.baseChange ℝ) w j).restrictScalars ℚ) P'.coord) α ∈
-            (E ⊓ V).baseChange ℝ) ∧
-        (∀ d < j, VectorPolynomial.map ((basisGradeProjection (b.baseChange ℝ) w d).restrictScalars
-          ℚ) P'.coord =
-          VectorPolynomial.map ((basisGradeProjection (b.baseChange ℝ) w d).restrictScalars ℚ)
-            P.coord) ∧
-        PolynomialDerivativeSystemMod ((V.baseChange ℝ).restrictScalars ℚ) P' small' rational'
-          extra' ∧
-        (∀ i, small' i ∈ shiftedGradedPolynomialSubmodule (b.baseChange ℝ) w (fun _ : σ => 1) 1 ∧
-          rational' i ∈ shiftedGradedPolynomialSubmodule (b.baseChange ℝ) w (fun _ : σ => 1) 1) ∧
-        (∀ i α, coefficients (small' i) α ∈ V.baseChange ℝ ⊔ (F.realLayer (j + 1)).toSubmodule ∧
-          coefficients (rational' i) α ∈ V.baseChange ℝ ⊔ (F.realLayer (j + 1)).toSubmodule) ∧
-        (∀ α, basisGradeProjection (b.baseChange ℝ) w 1 (coefficients P'.coord α) ∈ K) ∧
-        (∀ α d, 2 ≤ d → d < j + 1 →
-          basisGradeProjection (b.baseChange ℝ) w d (coefficients P'.coord α) ∈ V.baseChange ℝ) ∧
-        (∀ α k, k ∈ K → ⁅coefficients P'.coord α, k⁆ ∈
-          V.baseChange ℝ ⊔ (F.realLayer (j + 1)).toSubmodule) ∧
-        ∀ i α, coefficients (extra' i - VectorPolynomial.map
-          ((basisGradeProjection (b.baseChange ℝ) w 1).restrictScalars ℚ)
-          ((MvPolynomial.pderiv i).toLinearMap.rTensor (ℝ ⊗[ℚ] L) P'.coord)) α ∈
-            V.baseChange ℝ ⊔ (F.realLayer (j + 1)).toSubmodule := by
+      A * P' * B = P ∧ coefficients P'.coord 0 = coefficients P.coord 0 ∧ P'.coord ∈
+        gradedPolynomialSubmodule (b.baseChange ℝ) w (fun _ : σ => 1) ∧
+        (∀ α, coefficients P'.coord α ∈ U) ∧ (∀ α, coefficients (VectorPolynomial.map
+        ((basisGradeProjection (b.baseChange ℝ) w j).restrictScalars ℚ) P'.coord) α ∈
+        (E ⊓ V).baseChange ℝ) ∧ (∀ d < j, VectorPolynomial.map
+        ((basisGradeProjection (b.baseChange ℝ) w d).restrictScalars ℚ) P'.coord =
+        VectorPolynomial.map ((basisGradeProjection (b.baseChange ℝ) w d).restrictScalars ℚ)
+        P.coord) ∧ PolynomialDerivativeSystemMod ((V.baseChange ℝ).restrictScalars ℚ) P' small'
+        rational' extra' ∧ (∀ i, small' i ∈ shiftedGradedPolynomialSubmodule (b.baseChange ℝ) w
+        (fun _ : σ => 1) 1 ∧ rational' i ∈ shiftedGradedPolynomialSubmodule (b.baseChange ℝ) w
+        (fun _ : σ => 1) 1) ∧ (∀ i α, coefficients (small' i) α ∈ V.baseChange ℝ ⊔
+        (F.realLayer (j + 1)).toSubmodule ∧ coefficients (rational' i) α ∈ V.baseChange ℝ ⊔
+        (F.realLayer (j + 1)).toSubmodule) ∧
+        (∀ α, basisGradeProjection (b.baseChange ℝ) w 1 (coefficients P'.coord α) ∈ K) ∧ (∀ α d, 2
+        ≤ d → d < j + 1 → basisGradeProjection (b.baseChange ℝ) w d (coefficients P'.coord α) ∈
+        V.baseChange ℝ) ∧ (∀ α k, k ∈ K → ⁅coefficients P'.coord α, k⁆ ∈ V.baseChange ℝ ⊔
+        (F.realLayer (j + 1)).toSubmodule) ∧ ∀ i α, coefficients (extra' i - VectorPolynomial.map
+        ((basisGradeProjection (b.baseChange ℝ) w 1).restrictScalars ℚ)
+        ((MvPolynomial.pderiv i).toLinearMap.rTensor (ℝ ⊗[ℚ] L) P'.coord)) α ∈ V.baseChange ℝ ⊔
+        (F.realLayer (j + 1)).toSubmodule := by
   let Uq : LieSubalgebra ℚ (ℝ ⊗[ℚ] L) :=
     { U.toSubmodule.restrictScalars ℚ with lie_mem' := fun hx hy => U.lie_mem hx hy }
   let π := VectorPolynomial.map (σ := σ) ((basisGradeProjection (b.baseChange ℝ) w
@@ -654,9 +637,8 @@ theorem exists_controlled_formal_current_layer_step
   have hsplit := F.formal_current_layer_derivative_equation_mod b w hlayers hs U (V.baseChange ℝ) K
     hUV hV hj P hPU hK hlower hbracket small rational extra hrational hextra hsystem
   have h := F.exists_controlled_current_layer_polynomial_step b w hlayers Uq e f
-    (hgraded.baseChange b w)
-    hjpos hE hEU hH hl hA he hp hrows hcols hHp hlp T hT P.coord (π P.coord) hPU hPgraded rfl
-    (fun α => by
+    (hgraded.baseChange b w) hjpos hE hEU hH hl hA he hp hrows hcols hHp hlp T hT P.coord
+    (π P.coord) hPU hPgraded rfl (fun α => by
       rw [coefficients_map]; exact hPE α) (fun i => π (small i)) (fun i => π (rational i))
     (fun i => shifted_one_projection_homogeneous (b.baseChange ℝ) w _ (hSgraded i) hjpos)
     (fun i => shifted_one_projection_homogeneous (b.baseChange ℝ) w _ (hRgraded i) hjpos)
@@ -670,11 +652,9 @@ theorem exists_controlled_formal_current_layer_step
   let P' := A⁻¹ * P * B⁻¹
   have hcoord : P'.coord = Pnew := hremove.symm
   have hApure : ∀ α, basisGradeProjection (b.baseChange ℝ) w j (coefficients A.coord α) =
-    coefficients A.coord α :=
-    fun α => hE _ (hac α).1
+    coefficients A.coord α := fun α => hE _ (hac α).1
   have hBpure : ∀ α, basisGradeProjection (b.baseChange ℝ) w j (coefficients B.coord α) =
-    coefficients B.coord α :=
-    fun α => hE _ (hac α).2
+    coefficients B.coord α := fun α => hE _ (hac α).2
   have hAU : ∀ α, coefficients A.coord α ∈ Uq := fun α => hEU _ (hac α).1
   have hBU : ∀ α, coefficients B.coord α ∈ Uq := fun α => hEU _ (hac α).2
   have hAlayer : ∀ α, coefficients A.coord α ∈ F.realification.layer j := by
@@ -694,10 +674,9 @@ theorem exists_controlled_formal_current_layer_step
     calc
       _ ≤ (((Fintype.card μ : ℝ) + 1) * (Q + 1)) * ‖(b.baseChange ℝ).equivFun (coefficients a α)‖ :=
         realQuotientCoordinateMap_norm_bound b f hf _
-      _ ≤ (((Fintype.card μ : ℝ) + 1) * (Q + 1)) *
-          ((((Fintype.card ν : ℝ) + 1) * (J + 1)) * Real.exp ((p + 2) ^ 18 + p) /
-            monomialScale T α) :=
-        mul_le_mul_of_nonneg_left (hanorm α) (by positivity)
+      _ ≤ (((Fintype.card μ : ℝ) + 1) * (Q + 1)) * ((((Fintype.card ν : ℝ) + 1) * (J + 1)) *
+        Real.exp ((p + 2) ^ 18 + p) / monomialScale T α) := mul_le_mul_of_nonneg_left (hanorm α)
+        (by positivity)
       _ = C / monomialScale T α := by dsimp [C]; ring
   let n := matrixDenominator (quotientCoordinateMatrix b f) *
     (matrixDenominator (bracketLiftMatrix b e) * m)
@@ -731,9 +710,8 @@ theorem exists_controlled_formal_current_layer_step
     j c hchom hBpure
   have hlog := F.formal_correction_advances_log_conditions b w hlayers hj (V.baseChange ℝ) K
     P A B hAlayer hBlayer hK hlower hnew
-  have hWiff (x : ℝ ⊗[ℚ] L) :
-      x ∈ (V.baseChange ℝ).restrictScalars ℚ ⊔ F.realification.layer (j + 1) ↔
-        x ∈ V.baseChange ℝ ⊔ (F.realLayer (j + 1)).toSubmodule := by
+  have hWiff (x : ℝ ⊗[ℚ] L) : x ∈ (V.baseChange ℝ).restrictScalars ℚ ⊔ F.realification.layer
+      (j + 1) ↔ x ∈ V.baseChange ℝ ⊔ (F.realLayer (j + 1)).toSubmodule := by
     change x ∈ (V.baseChange ℝ).restrictScalars ℚ ⊔
       (F.realLayer (j + 1)).toSubmodule.restrictScalars ℚ ↔ _
     rw [← Submodule.restrictScalars_sup]

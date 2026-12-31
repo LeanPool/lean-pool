@@ -85,7 +85,7 @@ theorem continuous_translate [ProperSpace E] (f : 𝓓((⊤ : Opens E), ℝ))
   have hs (x : U) : tsupport ⇑(translate f x) ⊆ K := by
     intro y hy
     have hy' : dist y x ≤ 1 := tsupport_translate_subset f hf x hy
-    have hx : dist (x : E) x₀ < 1 := x.2
+    have hx : dist (x : E) x₀ < 1 := x.property
     change dist y x₀ ≤ 2
     calc
       dist y x₀ ≤ dist y x + dist (x : E) x₀ := dist_triangle _ _ _
@@ -95,7 +95,7 @@ theorem continuous_translate [ProperSpace E] (f : 𝓓((⊤ : Opens E), ℝ))
     ⟨translate f x, (translate f x).contDiff,
       support_subset_iff'.mp ((subset_tsupport _).trans (hs x))⟩
   have hlift : Continuous lift := continuous_translate_supported f Subtype.val
-    continuous_subtype_val K hs
+    continuous_subtypeVal K hs
   have hinc := TestFunction.continuous_ofSupportedIn (Ω := (⊤ : Opens E)) (F := ℝ) (n := ⊤)
     (K_sub_Ω := subset_univ (K : Set E))
   have hlocal : Continuous (fun x : U => translate f (x : E)) := by

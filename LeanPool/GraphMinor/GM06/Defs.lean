@@ -262,14 +262,14 @@ def IsDiscDualDrawing {S : Type u} [TopologicalSpace S] (G G_dual : Drawing S) :
       v₁ = v₂) ∧
   ∃ edgeEquiv : G.E ≃ G_dual.E,
     ∀ e : G.E,
-      ((edgeEquiv e).1 ∩ G.U = (edgeEquiv e).1 ∩ e.1) ∧
-      (e.1 ∩ G_dual.U = e.1 ∩ (edgeEquiv e).1) ∧
-      ((edgeEquiv e).1 ∩ e.1).ncard = 1 ∧
-      (∀ r' ∈ G_dual.R, G_dual.EdgeRegionIncident (edgeEquiv e).1 r' → (r' ∩ e.1).Nonempty) ∧
+      ((edgeEquiv e).val ∩ G.U = (edgeEquiv e).val ∩ e.val) ∧
+      (e.val ∩ G_dual.U = e.val ∩ (edgeEquiv e).val) ∧
+      ((edgeEquiv e).val ∩ e.val).ncard = 1 ∧
+      (∀ r' ∈ G_dual.R, G_dual.EdgeRegionIncident (edgeEquiv e).val r' → (r' ∩ e.val).Nonempty) ∧
       (∀ r₁ ∈ G.R, ∀ r₂ ∈ G.R, ∀ w₁ ∈ r₁ ∩ G_dual.V, ∀ w₂ ∈ r₂ ∩ G_dual.V,
-        G_dual.toGraph.IsLink (edgeEquiv e).1 w₁ w₂ ↔
-          G.EdgeRegionIncident e.1 r₁ ∧ G.EdgeRegionIncident e.1 r₂ ∧
-          ∀ r ∈ G.R, G.EdgeRegionIncident e.1 r → r = r₁ ∨ r = r₂)
+        G_dual.toGraph.IsLink (edgeEquiv e).val w₁ w₂ ↔
+          G.EdgeRegionIncident e.val r₁ ∧ G.EdgeRegionIncident e.val r₂ ∧
+          ∀ r ∈ G.R, G.EdgeRegionIncident e.val r → r = r₁ ∨ r = r₂)
 
 /-- A pair of drawings $(G, G^*)$ on a closed disc $\Sigma$ is a *dual drawing pair* if each is a
 dual drawing of the other and vertex-region incidence is transposed between $G$ and $G^*$.
@@ -287,18 +287,18 @@ def IsDiscDualDrawingPair {S : Type u} [TopologicalSpace S] (G G_dual : Drawing 
   IsDualPointSet (bd S) (G_dual.V ∩ bd S) (G.V ∩ bd S) ∧
   ∃ edgeEquiv : G.E ≃ G_dual.E,
     ∀ e : G.E,
-      ((edgeEquiv e).1 ∩ G.U = (edgeEquiv e).1 ∩ e.1) ∧
-      (e.1 ∩ G_dual.U = e.1 ∩ (edgeEquiv e).1) ∧
-      ((edgeEquiv e).1 ∩ e.1).ncard = 1 ∧
+      ((edgeEquiv e).val ∩ G.U = (edgeEquiv e).val ∩ e.val) ∧
+      (e.val ∩ G_dual.U = e.val ∩ (edgeEquiv e).val) ∧
+      ((edgeEquiv e).val ∩ e.val).ncard = 1 ∧
       (∀ r₁ ∈ G.R, ∀ r₂ ∈ G.R, ∀ w₁ ∈ r₁ ∩ G_dual.V, ∀ w₂ ∈ r₂ ∩ G_dual.V,
-        G_dual.toGraph.IsLink (edgeEquiv e).1 w₁ w₂ ↔
-          G.EdgeRegionIncident e.1 r₁ ∧ G.EdgeRegionIncident e.1 r₂ ∧
-          ∀ r ∈ G.R, G.EdgeRegionIncident e.1 r → r = r₁ ∨ r = r₂) ∧
+        G_dual.toGraph.IsLink (edgeEquiv e).val w₁ w₂ ↔
+          G.EdgeRegionIncident e.val r₁ ∧ G.EdgeRegionIncident e.val r₂ ∧
+          ∀ r ∈ G.R, G.EdgeRegionIncident e.val r → r = r₁ ∨ r = r₂) ∧
       (∀ r₁' ∈ G_dual.R, ∀ r₂' ∈ G_dual.R, ∀ v₁ ∈ r₁' ∩ G.V, ∀ v₂ ∈ r₂' ∩ G.V,
-        G.toGraph.IsLink e.1 v₁ v₂ ↔
-          G_dual.EdgeRegionIncident (edgeEquiv e).1 r₁' ∧
-          G_dual.EdgeRegionIncident (edgeEquiv e).1 r₂' ∧
-          ∀ r' ∈ G_dual.R, G_dual.EdgeRegionIncident (edgeEquiv e).1 r' → r' = r₁' ∨ r' = r₂')
+        G.toGraph.IsLink e.val v₁ v₂ ↔
+          G_dual.EdgeRegionIncident (edgeEquiv e).val r₁' ∧
+          G_dual.EdgeRegionIncident (edgeEquiv e).val r₂' ∧
+          ∀ r' ∈ G_dual.R, G_dual.EdgeRegionIncident (edgeEquiv e).val r' → r' = r₁' ∨ r' = r₂')
 
 /-- A term $A_i$ of an $(x, y)$-chain in a drawing $G$ on $\Sigma$: either a vertex `.inl v`
 ($v \in \Sigma$) or a region `.inr r` ($r \subseteq \Sigma$).
@@ -356,23 +356,23 @@ def MatchesEnd (z : S) : ChainTerm S → Prop
 
 /-- The left endpoint of a chain term, using `x` when the chain starts in a region. -/
 def leftEndpoint {S : Type u} (A : List (ChainTerm S)) (x : S) (i : Fin A.length) : S :=
-  match A[i.1]'i.2 with
+  match A[i.val]'i.isLt with
   | .inl v => v
   | .inr _ =>
-    if i.1 = 0 then x
+    if i.val = 0 then x
     else
-      match A[i.1 - 1]'(Nat.lt_of_le_of_lt (Nat.sub_le _ _) i.2) with
+      match A[i.val - 1]'(Nat.lt_of_le_of_lt (Nat.sub_le _ _) i.isLt) with
       | .inl v => v
       | .inr _ => x
 
 /-- The right endpoint of a chain term, using `y` when the chain ends in a region. -/
 def rightEndpoint {S : Type u} (A : List (ChainTerm S)) (y : S) (i : Fin A.length) : S :=
-  match A[i.1]'i.2 with
+  match A[i.val]'i.isLt with
   | .inl v => v
   | .inr _ =>
-    if hi : i.1 + 1 = A.length then y
+    if hi : i.val + 1 = A.length then y
     else
-      match A[i.1 + 1]'(Nat.lt_of_le_of_ne (Nat.succ_le_of_lt i.2) hi) with
+      match A[i.val + 1]'(Nat.lt_of_le_of_ne (Nat.succ_le_of_lt i.isLt) hi) with
       | .inl v => v
       | .inr _ => y
 
@@ -398,16 +398,16 @@ structure IsXYChain {S : Type u} [TopologicalSpace S] (G : Drawing S) (x y : S)
   last_matches : (A.getLast ne_nil).MatchesEnd y
   /-- (iii) $A_i$ is peripheral if and only if $i$ is the first or last index. -/
   peripheral_iff : ∀ i : Fin A.length,
-    (A[i]).IsPeripheral G ↔ (i.1 = 0 ∨ i.1 + 1 = A.length)
+    (A[i]).IsPeripheral G ↔ (i.val = 0 ∨ i.val + 1 = A.length)
 
 /-- Consecutive terms of a chain share their endpoints at the intervening drawing vertex. -/
 theorem IsXYChain.endpoints_eq {S : Type u} [TopologicalSpace S] {G : Drawing S}
     {A : List (ChainTerm S)} {x y : S} (h : IsXYChain G x y A)
-    (i : Fin A.length) (hi : i.1 + 1 < A.length) :
-    ChainTerm.rightEndpoint A y i = ChainTerm.leftEndpoint A x ⟨i.1 + 1, hi⟩ := by
-  have hinc := List.isChain_iff_getElem.mp h.isChain i.1 hi
-  rcases hcurrent : A[i.1]'i.2 with v | r <;>
-    rcases hnext : A[i.1 + 1]'hi with w | r'
+    (i : Fin A.length) (hi : i.val + 1 < A.length) :
+    ChainTerm.rightEndpoint A y i = ChainTerm.leftEndpoint A x ⟨i.val + 1, hi⟩ := by
+  have hinc := List.isChain_iff_getElem.mp h.isChain i.val hi
+  rcases hcurrent : A[i.val]'i.isLt with v | r <;>
+    rcases hnext : A[i.val + 1]'hi with w | r'
   · rw [hcurrent, hnext] at hinc
     exact False.elim hinc
   · simp [ChainTerm.rightEndpoint, ChainTerm.leftEndpoint, hcurrent, hnext]

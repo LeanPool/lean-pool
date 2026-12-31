@@ -44,7 +44,7 @@ boundary, and `Bornology.IsBounded Ω` enters only for the exponents below `p*`.
 * `eLpNorm_le_sum_eLpNorm_partialDeriv_of_eq`, `eLpNorm_le_sum_eLpNorm_partialDeriv_of_le`: the
   same with `‖Du‖_p` replaced by the sum of the coordinate partial derivatives, at the endpoint
   exponent and, for functions supported in a bounded set, at every exponent `q ≤ p*`.
-* `memLp_pStar_of_sobolevSpace`: `W^{1,p}(ℝ^n) ⊂ L^{p*}(ℝ^n)`, by density.
+* `memLp_pStar_of_sobolevSpace`: finite target `eLpNorm` for global Sobolev functions, by density.
 * `memLp_pStar_of_sobolevSpaceOn_of_extension`, `memLp_of_le_pStar_of_sobolevSpaceOn_of_extension`:
   `W^{1,p}(Ω) ⊂ L^{p*}(Ω)` whenever `Ω` admits a `W^{1,p}` extension operator, and `⊂ L^q(Ω)` for
   all `q ≤ p*` when `Ω` is in addition bounded.
@@ -55,8 +55,8 @@ Mathlib's inequality needs two additions. We rewrite the right-hand side as a su
 partial derivatives (`eLpNorm_fderiv_le_sum_eLpNorm_partialDeriv`, from the elementary bound
 `‖L‖ ≤ Σᵢ ‖L eᵢ‖`), since that is how weak derivatives are stored here. We then pass to
 `W^{1,p}(ℝ^n)` by hand in `memLp_pStar_of_sobolevSpace`: `globalApproximation_Wkp` gives smooth
-approximants, the `C¹_c` inequality bounds their `L^{p*}` norms, and Fatou's lemma places the same
-base function in `L^{p*}`, which gives `MemLp` membership of the representative.
+approximants, the `C¹_c` inequality bounds their `L^{p*}` norms, and Fatou's lemma gives finite
+`eLpNorm` for the same base function and hence `MemLp` at positive exponents.
 
 ## References
 
@@ -106,7 +106,7 @@ theorem pStar_coe (hn : 0 < n) {p : NNReal} (hp : (p : ℝ) < (n : ℝ)) :
   have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
   have hden : 0 < (n : ℝ) - p := sub_pos.2 hp
   have hnonneg : 0 ≤ (p : ℝ) * (n : ℝ) / ((n : ℝ) - p) := by
-    have hnum : 0 ≤ (p : ℝ) * (n : ℝ) := mul_nonneg p.2 hn0.le
+    have hnum : 0 ≤ (p : ℝ) * (n : ℝ) := mul_nonneg p.val_nonneg hn0.le
     exact div_nonneg hnum hden.le
   simpa [pStar] using
     (Real.coe_toNNReal ((p : ℝ) * (n : ℝ) / ((n : ℝ) - p)) hnonneg)
@@ -122,9 +122,9 @@ theorem inv_pStar_eq (hn : 0 < n) {p : NNReal} (hp0 : (0 : ℝ) < p) (hp : (p : 
 theorem le_pStar (hn : 0 < n) {p : NNReal} (hp : (p : ℝ) < (n : ℝ)) :
     p ≤ pStar n p := by
   have hden : 0 < (n : ℝ) - p := sub_pos.2 hp
-  have hnp : (n : ℝ) - p ≤ (n : ℝ) := sub_le_self _ (show 0 ≤ (p : ℝ) from p.2)
+  have hnp : (n : ℝ) - p ≤ (n : ℝ) := sub_le_self _ (show 0 ≤ (p : ℝ) from p.val_nonneg)
   have hmul : (p : ℝ) * ((n : ℝ) - p) ≤ (p : ℝ) * (n : ℝ) :=
-    mul_le_mul_of_nonneg_left hnp (show 0 ≤ (p : ℝ) from p.2)
+    mul_le_mul_of_nonneg_left hnp (show 0 ≤ (p : ℝ) from p.val_nonneg)
   have hreal : (p : ℝ) ≤ (p : ℝ) * (n : ℝ) / ((n : ℝ) - p) :=
     (le_div_iff₀ hden).2 (by simpa [mul_assoc] using hmul)
   have hpStarR :
@@ -567,18 +567,17 @@ theorem eLpNorm_le_sum_eLpNorm_partialDeriv_of_le
 ### Global embedding `W^{1,p}(ℝ^n) → L^{p*}(ℝ^n)`
 
 The `C_c^1` Sobolev inequality extends to global Sobolev functions by density, yielding
-`L^{p*}` membership. This result does not bundle the inclusion as a continuous linear map.
+finite `eLpNorm` at the target exponent and `L^{p*}` membership at positive target exponents.
 -/
 
-/-- Every global `W^{1,p}(ℝ^n)` function lies in `L^{p'}` when
-`1/p' = 1/p - 1/n`. Smooth approximation bounds the target norms by the
-convergent first-derivative norms. An almost-everywhere convergent subsequence
-and Fatou's lemma then give membership of the same base function. -/
+/-- Every global `W^{1,p}(ℝ^n)` function has finite `eLpNorm` at exponent `p'` when
+`1/p' = 1/p - 1/n`. This gives `MemLp` at positive exponents and includes `p' = 0`
+when `p = n`. Smooth approximation and Fatou's lemma give the bound on the base function. -/
 theorem memLp_pStar_of_sobolevSpace
     {p p' : NNReal} (hp : (1 : NNReal) ≤ p) (hn : 0 < n)
     (hp' : (p' : ℝ)⁻¹ = p⁻¹ - (n : ℝ)⁻¹)
     (u : _root_.SobolevSpace.GlobalSobolevSpace n 1 (p : ℝ≥0∞)) :
-    MeasureTheory.MemLp u.toFun (p' : ℝ≥0∞) (MeasureTheory.volume : Measure (ℝ^n)) := by
+    eLpNorm u.toFun (p' : ℝ≥0∞) (volume : Measure (ℝ^n)) < ∞ := by
   classical
   have hpE : (1 : ℝ≥0∞) ≤ p := by exact_mod_cast hp
   have : Fact ((1 : ℝ≥0∞) ≤ p) := ⟨hpE⟩
@@ -598,7 +597,7 @@ theorem memLp_pStar_of_sobolevSpace
   let B : ℝ≥0∞ := SNormLESNormFDerivOfEqConst ℝ (volume : Measure (ℝ^n)) p *
     ∑ i : Fin n, (1 + eLpNorm (g i) p volume)
   have hB : B < ∞ := ENNReal.mul_lt_top (by simp)
-    (ENNReal.sum_lt_top.mpr fun i _ ↦ ENNReal.add_lt_top.mpr ⟨by simp, hg i⟩)
+    (ENNReal.sum_lt_top.mpr fun i _ ↦ ENNReal.add_lt_top.mpr ⟨by simp, (hg i).eLpNorm_lt_top⟩)
   have hbound : ∀ᶠ m in Filter.atTop, eLpNorm (f m) (p' : ℝ≥0∞) volume ≤ B := by
     filter_upwards [hsmall] with m hm
     refine (eLpNorm_le_sum_eLpNorm_partialDeriv_of_eq
@@ -644,11 +643,13 @@ theorem memLp_pStar_of_sobolevSpaceOn_of_extension
     exact_mod_cast hp0'
   have hpinv : ((pStar n p : NNReal) : ℝ)⁻¹ = p⁻¹ - (n : ℝ)⁻¹ :=
     inv_pStar_eq (n := n) (p := p) hn hp0 hp_lt
+  have hpStar : 0 < (pStar n p : ℝ≥0∞) := by
+    exact_mod_cast zero_lt_one.trans_le (one_le_pStar hn hp hp_lt)
   have hExt :
       MeasureTheory.MemLp (extend u).toFun (pStar n p : ℝ≥0∞)
         (MeasureTheory.volume : Measure (ℝ^n)) :=
-    memLp_pStar_of_sobolevSpace
-      (n := n) (p := p) (p' := pStar n p) hp hn hpinv (extend u)
+    (memLp_iff_eLpNorm_of_pos hpStar).2
+      (memLp_pStar_of_sobolevSpace hp hn hpinv (extend u))
   have hExtΩ :
       MeasureTheory.MemLp (extend u).toFun (pStar n p : ℝ≥0∞) (domainMeasure n Ω) := by
     simpa [domainMeasure] using (hExt.restrict Ω)

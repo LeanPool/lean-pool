@@ -47,15 +47,15 @@ theorem ExtSettingWNear.gammaMap_integral_apply_emb (S : ExtSettingWNear M h N �
   : ι}
     (hi : 𝒯.deg i < γ) (hVi : (Pi.single i 1 : ι → ℝ) ∈ V) (x y : ParabolicSpace)
     (k : PolyIndex N') :
-    M.gammaMap y x (I (Pi.single i 1)) (P.emb k) * multiFactorial k.1 =
+    M.gammaMap y x (I (Pi.single i 1)) (P.emb k) * multiFactorial k.val =
       (∑ j, M.gammaMap y x (Pi.single i 1) j * (if polyDeg N' k < 𝒯.deg j + 2 then
-        jCoeffP M h y j k.1 else 0)) -
-      ∑ l ∈ taylorIdx (𝒯.deg i + 2 - multiDeg k.1), coeffT (parabolicCoords (y - x)) l *
-        jCoeffP M h x i (k.1 + l) := by
+        jCoeffP M h y j k.val else 0)) -
+      ∑ l ∈ taylorIdx (𝒯.deg i + 2 - multiDeg k.val), coeffT (parabolicCoords (y - x)) l *
+        jCoeffP M h x i (k.val + l) := by
   obtain ⟨_, _, _, _, _, _, G⟩ := S.growth
-  have hkf : (multiFactorial k.1 : ℝ) ≠ 0 := by exact_mod_cast (multiFactorial_pos k.1).ne'
+  have hkf : (multiFactorial k.val : ℝ) ≠ 0 := by exact_mod_cast (multiFactorial_pos k.val).ne'
   set τ := M.gammaMap y x (Pi.single i 1) with hτ
-  have hτV : τ ∈ V := S.sector.invariant _ (M.gamma y x).2 _ hVi
+  have hτV : τ ∈ V := S.sector.invariant _ (M.gamma y x).property _ hVi
   have h516 := M.gammaMap_integral_add_jMap_inP_growth S.profile S.realising S.integration
     S.sector S.basis_mem S.deg_gtV G S.poly_largeV hi hVi y x
   have hcomp : M.gammaMap y x (I (Pi.single i 1)) =
@@ -119,39 +119,39 @@ theorem ExtSettingWNear.summable_extU_terms (S : ExtSettingWNear M h N γ P I V 
 theorem ExtSettingWNear.poly_bracket_ext (S : ExtSettingWNear M h N γ P I V CPi CGam) {i : ι}
     (hi : 𝒯.deg i < γ) (hVi : (Pi.single i 1 : ι → ℝ) ∈ V) (x y : ParabolicSpace)
     (k : PolyIndex N') (hk : polyDeg N' k < 𝒯.deg i + 2) :
-    Summable (extU M h x y i k.1) ∧
-      M.gammaMap y x (I (Pi.single i 1)) (P.emb k) * multiFactorial k.1 =
-        ∑' n, extU M h x y i k.1 n := by
+    Summable (extU M h x y i k.val) ∧
+      M.gammaMap y x (I (Pi.single i 1)) (P.emb k) * multiFactorial k.val =
+        ∑' n, extU M h x y i k.val n := by
   classical
   obtain ⟨_, _, _, _, _, _, G⟩ := S.growth
-  have hk' : (multiDeg k.1 : ℝ) < 𝒯.deg i + 2 := hk
-  have hSa := S.summable_extU_terms hi hVi x y k.1
-  have hSe : ∀ l ∈ taylorIdx (𝒯.deg i + 2 - multiDeg k.1), Summable fun n =>
+  have hk' : (multiDeg k.val : ℝ) < 𝒯.deg i + 2 := hk
+  have hSa := S.summable_extU_terms hi hVi x y k.val
+  have hSe : ∀ l ∈ taylorIdx (𝒯.deg i + 2 - multiDeg k.val), Summable fun n =>
       coeffT (parabolicCoords (y - x)) l *
-        derivShellPairing (fun t z => M.regPi x (Pi.single i 1) t z) h (k.1 + l) x n := by
+        derivShellPairing (fun t z => M.regPi x (Pi.single i 1) t z) h (k.val + l) x n := by
     intro l hl
     have hl' := (mem_taylorIdx_iff _).1 hl
-    have hadd : multiDeg (k.1 + l) = multiDeg k.1 + multiDeg l := map_add _ _ _
-    refine (summable_jCoeff_terms_growthP M S.profile G x i (k.1 + l) S.sector S.basis_mem hVi hi
+    have hadd : multiDeg (k.val + l) = multiDeg k.val + multiDeg l := map_add _ _ _
+    refine (summable_jCoeff_terms_growthP M S.profile G x i (k.val + l) S.sector S.basis_mem hVi hi
       (fun j _ hl => S.deg_gt4 j hl) ?_).mul_left _
     rw [hadd]; push_cast; linarith
   have hSA : Summable fun n => ∑ j ∈ Finset.univ.filter
-      (fun j => (multiDeg k.1 : ℝ) < 𝒯.deg j + 2), M.gammaMap y x (Pi.single i 1) j *
-        derivShellPairing (fun t z => M.regPi y (Pi.single j 1) t z) h k.1 y n :=
+      (fun j => (multiDeg k.val : ℝ) < 𝒯.deg j + 2), M.gammaMap y x (Pi.single i 1) j *
+        derivShellPairing (fun t z => M.regPi y (Pi.single j 1) t z) h k.val y n :=
     summable_sum fun j hj => hSa j (Finset.mem_filter.1 hj).2
-  have hSE : Summable fun n => ∑ l ∈ taylorIdx (𝒯.deg i + 2 - multiDeg k.1),
+  have hSE : Summable fun n => ∑ l ∈ taylorIdx (𝒯.deg i + 2 - multiDeg k.val),
       coeffT (parabolicCoords (y - x)) l *
-        derivShellPairing (fun t z => M.regPi x (Pi.single i 1) t z) h (k.1 + l) x n :=
+        derivShellPairing (fun t z => M.regPi x (Pi.single i 1) t z) h (k.val + l) x n :=
     summable_sum hSe
   refine ⟨hSA.sub hSE, ?_⟩
   rw [S.gammaMap_integral_apply_emb hi hVi x y k]
-  have e1 : ∑' n, extU M h x y i k.1 n =
-      (∑' n, ∑ j ∈ Finset.univ.filter (fun j => (multiDeg k.1 : ℝ) < 𝒯.deg j + 2),
+  have e1 : ∑' n, extU M h x y i k.val n =
+      (∑' n, ∑ j ∈ Finset.univ.filter (fun j => (multiDeg k.val : ℝ) < 𝒯.deg j + 2),
         M.gammaMap y x (Pi.single i 1) j *
-          derivShellPairing (fun t z => M.regPi y (Pi.single j 1) t z) h k.1 y n) -
-      ∑' n, ∑ l ∈ taylorIdx (𝒯.deg i + 2 - multiDeg k.1),
+          derivShellPairing (fun t z => M.regPi y (Pi.single j 1) t z) h k.val y n) -
+      ∑' n, ∑ l ∈ taylorIdx (𝒯.deg i + 2 - multiDeg k.val),
         coeffT (parabolicCoords (y - x)) l *
-          derivShellPairing (fun t z => M.regPi x (Pi.single i 1) t z) h (k.1 + l) x n := by
+          derivShellPairing (fun t z => M.regPi x (Pi.single i 1) t z) h (k.val + l) x n := by
     unfold extU
     exact Summable.tsum_sub hSA hSE
   rw [e1, Summable.tsum_finsetSum fun j hj => hSa j (Finset.mem_filter.1 hj).2,
@@ -160,11 +160,11 @@ theorem ExtSettingWNear.poly_bracket_ext (S : ExtSettingWNear M h N γ P I V CPi
   · rw [Finset.sum_filter]
     refine Finset.sum_congr rfl fun j _ => ?_
     by_cases hc : polyDeg N' k < 𝒯.deg j + 2
-    · have hc' : (multiDeg k.1 : ℝ) < 𝒯.deg j + 2 := hc
+    · have hc' : (multiDeg k.val : ℝ) < 𝒯.deg j + 2 := hc
       simp only [hc, hc', ite_true]
       rw [tsum_mul_left]
       rfl
-    · have hc' : ¬ (multiDeg k.1 : ℝ) < 𝒯.deg j + 2 := hc
+    · have hc' : ¬ (multiDeg k.val : ℝ) < 𝒯.deg j + 2 := hc
       simp [hc, hc']
   · refine Finset.sum_congr rfl fun l _ => ?_
     rw [tsum_mul_left]

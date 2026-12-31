@@ -90,7 +90,7 @@ theorem isSmoothOffZeroAtlasSymbol_principalSymbol :
           TotalSpace Unit E) := by
       exact (TotalSpace.mk_cast (F := Unit) (E := E)
         ((A.chart i).proj_symm_apply' (x := eA v) hvalid.1)
-        ((A.chart i).toOpenPartialHomeomorph.symm (c.symm z.1, eA v)).2).symm
+        ((A.chart i).toOpenPartialHomeomorph.symm (c.symm z.1, eA v)).snd).symm
     change atlasGlobalSymbolInChart A B P.principalSymbol c i j z.1 z.2 v =
       eB.symm (let w := (A.chart i).toPartialEquiv.symm (c.symm z.1, eA v)
         (B.chart j ⟨w.proj, P.principalSymbol w.proj
@@ -109,7 +109,7 @@ theorem isSmoothOffZeroAtlasSymbol_principalSymbol :
         (a z (EuclideanSpace.single j 1))) Ω := by
     apply ContDiffOn.sum
     intro j _
-    exact ((ContinuousLinearMap.smulRightL ℂ V W (EuclideanSpace.proj j)).restrictScalars
+    exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ V W (EuclideanSpace.proj j)).restrictScalars
       ℝ).contDiff.comp_contDiffOn (hcolumn (EuclideanSpace.single j 1))
   have heq : (fun z ↦ ∑ j : Fin (A.rank i), (EuclideanSpace.proj (𝕜 := ℂ) j).smulRight
       (a z (EuclideanSpace.single j 1))) = a := by

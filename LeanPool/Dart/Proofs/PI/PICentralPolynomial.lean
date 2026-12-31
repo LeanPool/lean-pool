@@ -182,12 +182,12 @@ theorem isMultilinear_razPoly (t : ℕ) : IsMultilinear (razPoly t) := by
     by_contra hne
     push Not at hne
     apply (Finsupp.mem_support_iff.1 hw)
-    rw [razPoly, MonoidAlgebra.coeff_sum, Finset.sum_apply']
+    rw [razPoly, MonoidAlgebra.coeff_sum, sum_apply]
     refine Finset.sum_eq_zero fun σ _ => ?_
-    rw [MonoidAlgebra.coeff_sum, Finset.sum_apply']
+    rw [MonoidAlgebra.coeff_sum, sum_apply]
     refine Finset.sum_eq_zero fun k _ => ?_
     rw [MonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right_iff.2 fun h => absurd
-      h.symm (hne σ k)]
+      h (hne σ k)]
   rw [FreeMonoid.toList_ofList]
   exact ⟨(rotWord_perm σ k).nodup_iff.2 (nodup_zL_capWord σ),
     fun i => (rotWord_perm σ k).mem_iff.2 (mem_zL_capWord σ i)⟩

@@ -34,7 +34,7 @@ R(g^c) = cyc(g)^{1−t} tr R(g⁻¹) for all g, with t = 0 read as t = 1. -/
 structure IsConjSelfDual {D : Data P} {n} [Fintype n] t (R : GalRep ℓ D.E n) where
   continuous : Continuous R
   nondeg : IsTraceNondeg R
-  trace_conj g : (R (conjGal g)).1.trace = cycInv ℓ _ _ g ^ (t - 1) * (R g⁻¹).1.trace
+  trace_conj g : (R (conjGal g)).val.trace = cycInv ℓ _ _ g ^ (t - 1) * (R g⁻¹).val.trace
 
 /-- The real number cr_ℓ = v_ℓ(Mk) + 2^{−ℓ}, where Mk is the integer `Data.chosenGroupOrder`. -/
 def crudeUnit (ℓ : ℕ) {P} (D : Data P) : NNReal := padicValNat ℓ D.chosenGroupOrder + (1 / 2) ^ ℓ
@@ -44,7 +44,7 @@ variable {D} in
 acts by z, and the continuous cocycles mod ℓ^m unramified off ℓg₀g₁, Q, QBar, obeying
 `crysRels`, zero at γ, have normalised length ≤ (10fn + 1)·`crudeUnit`, n the
 rank. -/
-def SelmerLengthLe Q m γ (z : intQpBar ℓ) := ∀ᶠ O : CoeffRing ℓ in .atTop, ∃ u ψ' y, y.1 = ↑z ∧
+def SelmerLengthLe Q m γ (z : intQpBar ℓ) := ∀ᶠ O : CoeffRing ℓ in .atTop, ∃ u ψ' y, y.val = ↑z ∧
   IsLatticeIn R u ∧ (∀ g, ψ' g = ψ g) ∧ let ρ := twistRep (.id O) ψ' u; ρ γ = (y : ↑O) • 1 ∧
     IsUnit (y - 1) ∧ cycChar Ω ℓ γ = 1 ∧ O.normLength (Module.length O ↥(selmerModule ρ
     (placesDividing _ ℓ ∪ placesAboveG D ∪ .conjClosure Q) (crysRels ρ) (QuotSpan (ℓ ^ m : ↑O)) ⊓
@@ -64,11 +64,11 @@ structure IsRow extends IsColumn D t J ∅ R, IsRowType D (Fintype.card n) t J w
   inertia_above_g : ∀ v ∈ placesAboveG D \ placesDividing _ ℓ,
     ∀ ⦃A : ClosurePlace⦄ (h : IsPlaceOver A v), ∃ γ N, (D.IsChosen v → γ = h.tameGenerator) ∧
     A.valuation N.cast = 1 ∧ (∀ i ∈ inertiaGroup _ A, R (i ^ N) = 1) ∧
-    ∀ b, ellVal ((R (idOrConjInv b γ)).1 - 1).det ≤ Fintype.card n * crudeUnit ℓ D
+    ∀ b, ellVal ((R (idOrConjInv b γ)).val - 1).det ≤ Fintype.card n * crudeUnit ℓ D
   span_and_scalar : ∀ᶠ O in .atTop, ∀ u, IsLatticeIn (O := O) R u → Submodule.span O
-    (.range u) = ⊤ ∧ ∃ g i α, (cycChar Ω ℓ g).1 = D.g i ^ Fintype.card n ∧ u g = (α : ↑O) • 1
+    (.range u) = ⊤ ∧ ∃ g i α, (cycChar Ω ℓ g).val = D.g i ^ Fintype.card n ∧ u g = (α : ↑O) • 1
   exists_scalar_inertia : ∃ γ ∈ inertiaAbove (placesAboveG D \ placesDividing _ ℓ),
-    ∃ y : PadicAlgCl ℓ, (R γ).1 = y • 1 ∧
+    ∃ y : PadicAlgCl ℓ, (R γ).val = y • 1 ∧
     ∀ a, ∀ j ∈ Set.Icc 1 (4 * Fintype.card n + 2), ‖(y ^ ℓ ^ a) ^ j - 1‖ = 1
 
 open Polynomial Fintype Set AlgHeckeChar AutChar
@@ -84,7 +84,7 @@ abbrev chiOneInv := (HasWeight.inv (μ := O.a).toAlgebraic (-card r) 0).avatar
 `chiOneInv` sends s to ι(ν_w)^{−k}, ν_w the scalar `AutChar.frobValue` for υ^{r₋} and the
 rank of W. -/
 lemma chiOneInv_spec {O : AuxPair D.E r n} {w : FinPlace _} {A : ClosurePlace} (a :
-  IsPlaceOver A w) (l : ↑ℓ ∉ w.1) k {s} (h :
+  IsPlaceOver A w) (l : ↑ℓ ∉ w.asIdeal) k {s} (h :
   IsFrob A (w.q ^ k) s⁻¹) : chiOneInv O s = ιℓ (O.a.frobValue r w)⁻¹ ^ k := by
   choose z _ e using a.exists_localArtin_eq h k
   simp [avatar_localArtin _ a _ e, ↓CharUnramifiedAt.apply_locIdele_eq_zpow _ z, *, frobValue,
@@ -97,7 +97,7 @@ abbrev normalisedRep := twistByChar (m := n) (chiOneInv O) R
 /-- The label c_i with its roots multiplied by the element of the residue field that labels the
 character ψ_w⁻¹, w the i-th chosen place of O and ψ the tame part of its character. -/
 def twistedLabel i :=
-  (c i).scaleRoots (charName (faithfulChar (ResField (O.chosenPlace i))) (O.ψ _)⁻¹).1
+  (c i).scaleRoots (charName (faithfulChar (ResField (O.chosenPlace i))) (O.ψ _)⁻¹).val
 
 /-- O has the places of ϑ, tame part ω^jϑ (1 ≤ j ≤ m), odd ranks r' ≤ r, n − r' ≤ t; the c_i are
 labels of degree r', twisted labels lack the root 1, and over each g_k one label is
@@ -108,7 +108,7 @@ structure IsApt (ϑ : D.Twist) where
   odd : Odd (card r) ∧ Odd O.rankDiff
   rank_le : card r ≤ D.r ∧ O.rankDiff ≤ D.t
   isLabel i : IsLabel (card r) (c i)
-  exists_primitive k : ∃ i, ↑(D.g k) ∈ (O.chosenPlace i).1 ∧
+  exists_primitive k : ∃ i, ↑(D.g k) ∈ (O.chosenPlace i).asIdeal ∧
     (card r = D.r ∧ IsPrimitiveLabel (card r) (c i) ∨ card r = 1 ∧ c i = X - 1)
   isLabel_twistedLabel i : ¬(twistedLabel O c i).IsRoot 1
 
@@ -120,7 +120,7 @@ abbrev tupleProj := O.groupAlgAction (tupleIdem r c)
 character μϑ has normalised trace ψ·tr R + Σ_{e<t} cyc^{−e}, ψ the avatar of ϑ⁻¹. -/
 def HasRow := (∃ τ, IsRow (n := r) D O.rankDiff τ R) ∧ ∀ {ϑ : D.TameChar} {V : AuxPair _ r n} {y H
   S}, V.μ = O.μ * ϑ.toAutChar → V.Lifts y z → IsEigenform y H → Attached H S → ∀ g, (normalisedRep V
-  S g).1.trace = ϑ.invAvatar g * (R g).1.trace + ∑ e ∈ .range V.rankDiff, cycInv ℓ _ _ g ^ e
+  S g).val.trace = ϑ.invAvatar g * (R g).val.trace + ∑ e ∈ .range V.rankDiff, cycInv ℓ _ _ g ^ e
 
 /-- R is a column (`IsColumn`) for k of type J and level S, and inertia at each chosen place
 of O is killed through the tame characters given by the roots of its label c. -/

@@ -132,15 +132,15 @@ theorem _root_.GraphMinor.GM09.CyclicPerm.exists_ordered_of_mem_arc {Ω : Cyclic
       · exact Or.inr ⟨Or.inr (Ω.mem_interval_rotate_right h), Or.inr hx⟩
 
 theorem ncard_image_fin_ge {γ : Type*} {k : ℕ} {f : Fin k → γ} (hf : Injective f) (m : ℕ) :
-    (f '' {i | m ≤ i.1}).ncard = k - m := by
+    (f '' {i | m ≤ i.val}).ncard = k - m := by
   rw [ncard_image_of_injective _ hf]
-  have h : {i : Fin k | m ≤ i.1} =
-      range (fun i : Fin (k - m) => (⟨m + i.1, by have := i.2; omega⟩ : Fin k)) := by
+  have h : {i : Fin k | m ≤ i.val} =
+      range (fun i : Fin (k - m) => (⟨m + i.val, by have := i.isLt; omega⟩ : Fin k)) := by
     ext i
     simp only [mem_ofPred_eq, mem_range, Fin.ext_iff]
     constructor
     · intro hi
-      exact ⟨⟨i.1 - m, by have := i.2; omega⟩, by simp; omega⟩
+      exact ⟨⟨i.val - m, by have := i.isLt; omega⟩, by simp; omega⟩
     · rintro ⟨j, hj⟩
       omega
   rw [h, ← image_univ, ncard_image_of_injective, ncard_univ, Nat.card_eq_fintype_card,
@@ -152,23 +152,24 @@ theorem ncard_image_fin_ge {γ : Type*} {k : ℕ} {f : Fin k → γ} (hf : Injec
 /-- A bijection of `Fin k` for which each of the first `n` points goes below everything after it
 is the identity on those points. -/
 theorem eq_self_of_lt_of_forall {k n : ℕ} {φ : Fin k → Fin k} (hinj : Injective φ)
-    (hsurj : Surjective φ) (hlt : ∀ i j : Fin k, i.1 < n → i < j → φ i < φ j) :
-    ∀ i : Fin k, i.1 < n → φ i = i := by
-  have key : ∀ m (i : Fin k), i.1 = m → i.1 < n → φ i = i := by
+    (hsurj : Surjective φ) (hlt : ∀ i j : Fin k, i.val < n → i < j → φ i < φ j) :
+    ∀ i : Fin k, i.val < n → φ i = i := by
+  have key : ∀ m (i : Fin k), i.val = m → i.val < n → φ i = i := by
     intro m
     induction m using Nat.strong_induction_on with
     | _ m ih =>
       intro i hi hin
       obtain ⟨j, hj⟩ := hsurj i
       rcases lt_trichotomy j i with hji | rfl | hij
-      · have := ih j.1 (by rw [← hi]; exact hji) j rfl (lt_trans (show j.1 < i.1 from hji) hin)
+      · have := ih j.val (by rw [← hi]; exact hji) j rfl (lt_trans (show j.val <
+            i.val from hji) hin)
         rw [this] at hj
         exact (hji.ne hj).elim
       · exact hj
       · have h₁ : φ i < i := hj ▸ hlt i j hin hij
-        have h₂ := ih (φ i).1 (by rw [← hi]; exact h₁) (φ i) rfl (lt_trans h₁ hin)
+        have h₂ := ih (φ i).val (by rw [← hi]; exact h₁) (φ i) rfl (lt_trans h₁ hin)
         exact (h₁.ne (hinj h₂)).elim
-  exact fun i hi => key i.1 i rfl hi
+  exact fun i hi => key i.val i rfl hi
 
 variable (S) in
 /-- The paths of a transaction `F` of size `k`, listed in clockwise order of their ends: the first
@@ -184,7 +185,7 @@ structure IsEndEnumeration (F : Set (Graph α β)) {k : ℕ} (L : List α) (R : 
   φ_inj : Injective φ
   φ_surj : Surjective φ
   ends : ∀ i : Fin k, S.IsOmegaPathWithEnds (R i)
-    (L[k - 1 - i.1]'(by omega)) (L[k + (φ i).1]'(by omega))
+    (L[k - 1 - i.val]'(by omega)) (L[k + (φ i).val]'(by omega))
 
 namespace IsEndEnumeration
 
@@ -192,11 +193,11 @@ variable {F : Set (Graph α β)} {k : ℕ} {L : List α} {R : Fin k → Graph α
 
 /-- The first end at index `i`. -/
 def endA (E : S.IsEndEnumeration F L R φ) (i : Fin k) : α :=
-  L[k - 1 - i.1]'(by have := E.len; omega)
+  L[k - 1 - i.val]'(by have := E.len; omega)
 
 /-- The second end at index `i`. -/
 def endB (E : S.IsEndEnumeration F L R φ) (i : Fin k) : α :=
-  L[k + i.1]'(by have := E.len; omega)
+  L[k + i.val]'(by have := E.len; omega)
 
 theorem ends' (E : S.IsEndEnumeration F L R φ) (i : Fin k) :
     S.IsOmegaPathWithEnds (R i) (E.endA i) (E.endB (φ i)) := E.ends i
@@ -212,20 +213,20 @@ theorem exists_eq (E : S.IsEndEnumeration F L R φ) {Q : Graph α β} (hQ : Q �
 theorem endA_mem (E : S.IsEndEnumeration F L R φ) {x i : Fin k} (hx : x < i) (c : Fin k) :
     E.endA x ∈ S.Ω.interval (E.endA i) (E.endB c) := by
   have := E.len
-  exact S.Ω.mem_interval_of_lt E.cw (i₁ := k - 1 - i.1) (i₂ := k - 1 - x.1) (i₃ := k + c.1)
-    (by have : x.1 < i.1 := hx; omega) (by omega) (by omega)
+  exact S.Ω.mem_interval_of_lt E.cw (i₁ := k - 1 - i.val) (i₂ := k - 1 - x.val) (i₃ := k + c.val)
+    (by have : x.val < i.val := hx; omega) (by omega) (by omega)
 
 theorem endB_mem (E : S.IsEndEnumeration F L R φ) {c d : Fin k} (hcd : c < d) (i : Fin k) :
     E.endB c ∈ S.Ω.interval (E.endA i) (E.endB d) := by
   have := E.len
-  exact S.Ω.mem_interval_of_lt E.cw (i₁ := k - 1 - i.1) (i₂ := k + c.1) (i₃ := k + d.1)
-    (by omega) (by have : c.1 < d.1 := hcd; omega) (by omega)
+  exact S.Ω.mem_interval_of_lt E.cw (i₁ := k - 1 - i.val) (i₂ := k + c.val) (i₃ := k + d.val)
+    (by omega) (by have : c.val < d.val := hcd; omega) (by omega)
 
 theorem endB_mem_endB (E : S.IsEndEnumeration F L R φ) {c d e : Fin k} (hcd : c < d) (hde : d < e) :
     E.endB d ∈ S.Ω.interval (E.endB c) (E.endB e) := by
   have := E.len
-  exact S.Ω.mem_interval_of_lt E.cw (i₁ := k + c.1) (i₂ := k + d.1) (i₃ := k + e.1)
-    (by have : c.1 < d.1 := hcd; omega) (by have : d.1 < e.1 := hde; omega) (by omega)
+  exact S.Ω.mem_interval_of_lt E.cw (i₁ := k + c.val) (i₂ := k + d.val) (i₃ := k + e.val)
+    (by have : c.val < d.val := hcd; omega) (by have : d.val < e.val := hde; omega) (by omega)
 
 /-- A separating path does not cross a path listed after it, so the second ends come in the same
 order. -/
@@ -333,32 +334,32 @@ together with `P_{p+6}, …`. -/
 theorem statementSt_succ_case_nonSeparating {p t k : ℕ} {P_set P_t : Set (Graph α β)}
     {A B : Set α} {L : List α} {R : Fin k → Graph α β} {φ : Fin k → Fin k}
     (ht : t < 2) (E : S.IsEndEnumeration P_t L R φ) (hF : S.IsFenceFor P_t A B)
-    (hcard_t : 3 * p + 8 - t * (p + 4) ≤ k) (hk : p + 5 ≤ k) {i₀ : Fin k} (hi₀ : i₀.1 = 0)
+    (hcard_t : 3 * p + 8 - t * (p + 4) ≤ k) (hk : p + 5 ≤ k) {i₀ : Fin k} (hi₀ : i₀.val = 0)
     (hper₀ : S.IsPeripheralIn P_t (R i₀)) (hsep₀ : S.IsSeparatingOmegaPath (R i₀))
     (hper_card :
       {P ∈ P_t | S.IsPeripheralIn P_t P ∧ S.IsSeparatingOmegaPath P}.ncard ≤ 2 - t)
     (hsep_mem : ∀ P ∈ P_t, S.IsSeparatingOmegaPath P → P ∈ P_set)
     (hper_sep : ∀ P ∈ P_t, S.IsPeripheralIn P_t P → S.IsSeparatingOmegaPath P →
       S.IsPeripheralIn P_set P)
-    {j : Fin k} (hj₀ : j.1 ≠ 0) (hjp : j.1 < p + 5) (hj : S.IsNonSeparatingOmegaPath (R j)) :
+    {j : Fin k} (hj₀ : j.val ≠ 0) (hjp : j.val < p + 5) (hj : S.IsNonSeparatingOmegaPath (R j)) :
     S.StatementSt p P_set (t + 1) := by
-  have hrest_sub : R '' {i | p + 5 ≤ i.1} ⊆ P_t := by
+  have hrest_sub : R '' {i | p + 5 ≤ i.val} ⊆ P_t := by
     rintro _ ⟨i, -, rfl⟩
     exact E.mem i
-  have hj_rest : R j ∉ R '' {i | p + 5 ≤ i.1} := by
+  have hj_rest : R j ∉ R '' {i | p + 5 ≤ i.val} := by
     rintro ⟨i, hi, h⟩
     have : i = j := E.inj h
-    have hi' : p + 5 ≤ i.1 := hi
+    have hi' : p + 5 ≤ i.val := hi
     rw [this] at hi'
     omega
-  have hsub_next : insert (R j) (R '' {i | p + 5 ≤ i.1}) ⊆ P_t :=
+  have hsub_next : insert (R j) (R '' {i | p + 5 ≤ i.val}) ⊆ P_t :=
     insert_subset (E.mem j) hrest_sub
-  have hfin : (R '' {i | p + 5 ≤ i.1}).Finite := (hF.1.finite S).subset hrest_sub
+  have hfin : (R '' {i | p + 5 ≤ i.val}).Finite := (hF.1.finite S).subset hrest_sub
   refine S.statementSt_succ_of_nonSeparating_member ht ⟨A, B, hF⟩ (E.mem i₀) hper₀ hsep₀ hper_card
     hsep_mem hper_sep hsub_next ?_ (mem_insert _ _) hj ⟨A, B, IsFenceFor.mono hF hsub_next⟩ ?_ ?_
   · rintro (h | ⟨i, hi, h⟩)
     · exact hj₀ (by rw [← E.inj h]; exact hi₀)
-    · have hi' : p + 5 ≤ i.1 := hi
+    · have hi' : p + 5 ≤ i.val := hi
       rw [E.inj h] at hi'
       omega
   · rw [ncard_insert_of_notMem hj_rest hfin, ncard_image_fin_ge E.inj,
@@ -367,21 +368,21 @@ theorem statementSt_succ_case_nonSeparating {p t k : ℕ} {P_set P_t : Set (Grap
     omega
   · rintro Q (rfl | ⟨i, hi, rfl⟩) hper hsep
     · exact Or.inl rfl
-    · have hi' : p + 5 ≤ i.1 := hi
+    · have hi' : p + 5 ≤ i.val := hi
       refine Or.inr (isPeripheralIn_of_next (E.mem i) (Or.inr ⟨i, hi, rfl⟩) hsep hF.1 (E.ends' i)
         (E.endA_mem (x := j) (Fin.lt_def.mpr (by omega)) _)
         ((E.ends' j).mem_transactionEnds_left S (mem_insert _ _)) ?_ hper)
       intro Q hQ hQn
       obtain ⟨m, rfl⟩ := E.exists_eq hQ
-      have hm : m.1 < p + 5 := by
+      have hm : m.val < p + 5 := by
         by_contra hge
         exact hQn (Or.inr ⟨m, not_lt.mp hge, rfl⟩)
       exact ⟨_, E.endA_mem (Fin.lt_def.mpr (by omega)) _, _, E.ends' m⟩
 
 private theorem pairedPrefixEnds (L : List α) {k m : ℕ} (hlen : L.length = 2 * k)
     (hm : m ≤ k) :
-    (List.ofFn fun i : Fin m => L[k - 1 - i.1]'(by have := i.2; omega)).reverse ++
-      (List.ofFn fun i : Fin m => L[k + i.1]'(by have := i.2; omega)) =
+    (List.ofFn fun i : Fin m => L[k - 1 - i.val]'(by have := i.isLt; omega)).reverse ++
+      (List.ofFn fun i : Fin m => L[k + i.val]'(by have := i.isLt; omega)) =
       (L.drop (k - m)).take (2 * m) := by
   apply List.ext_getElem
   · simp
@@ -402,20 +403,50 @@ private theorem pairedPrefixEnds (L : List α) {k m : ℕ} (hlen : L.length = 2 
       congr 1
       omega
 
+private theorem statementSt_succ_case_replacement_hcatches (p k : ℕ) (P_t : Set (Graph α β))
+    (L : List α) (R : Fin k → Graph α β) (φ : Fin k → Fin k) (hp2 : 2 ≤ p)
+    (E : S.IsEndEnumeration P_t L R φ) (hk : p + 6 ≤ k) (i₀ : Fin k) (hi₀ : i₀.val = 0)
+    (hempty : S.Ω.interval (E.endA i₀) (E.endB i₀) = ∅)
+    (hcatch : Catches (S.Ω.interval (E.endB i₀) (E.endA i₀)) (deleteVertices S.G V(R i₀)))
+    (hends₀ : ∀ (i : Fin k), i.val < p + 5 → S.IsOmegaPathWithEnds (R i) (E.endA i) (E.endB i))
+    (ha₀ : E.endA i₀ ∈ S.Ω.bar) (hb₀ : E.endB i₀ ∈ S.Ω.bar) :
+    let m : Fin k := ⟨p + 4, by omega⟩
+    m.val < p + 5 →
+    Catches (S.Ω.bar \ {E.endA i₀, E.endB i₀}) (deleteVertices S.G V(R i₀)) := by
+  classical
+  intro m hm
+  have heq : S.Ω.bar \ {E.endA i₀, E.endB i₀} = S.Ω.interval (E.endB i₀) (E.endA i₀) := by
+    ext x
+    constructor
+    · rintro ⟨hx, hne⟩
+      simp only [mem_insert_iff, mem_singleton_iff, not_or] at hne
+      rcases S.Ω.mem_interval_or_interval_swap ha₀ hb₀ hx (hends₀ i₀ (by omega)).2.1 hne.1
+        hne.2 with h | h
+      · rw [hempty] at h
+        exact h.elim
+      · exact h
+    · intro hx
+      refine ⟨hx.1.1, ?_⟩
+      simp only [mem_insert_iff, mem_singleton_iff, not_or]
+      exact ⟨fun h => S.Ω.not_mem_interval_right _ _ (h ▸ hx),
+        fun h => S.Ω.not_mem_interval_left _ _ (h ▸ hx)⟩
+  rw [heq]
+  exact hcatch
+
 /-- The second case of the step of (6.1): all of `P₁, …, P_{p+5}` are separating, and (5.5) gives a
 non-separating path on the far side of `P_{p+5}`, which we add to `P_{p+6}, …`. -/
 theorem statementSt_succ_case_replacement {p t k : ℕ} {P_set P_t : Set (Graph α β)}
     {A B : Set α} {L : List α} {R : Fin k → Graph α β} {φ : Fin k → Fin k}
     (hconn : S.IsInternallyKConnected 4) (hp2 : 2 ≤ p) (hp3 : p ≠ 3)
     (ht : t < 2) (E : S.IsEndEnumeration P_t L R φ) (hF : S.IsFenceFor P_t A B)
-    (hcard_t : 3 * p + 8 - t * (p + 4) ≤ k) (hk : p + 6 ≤ k) {i₀ : Fin k} (hi₀ : i₀.1 = 0)
+    (hcard_t : 3 * p + 8 - t * (p + 4) ≤ k) (hk : p + 6 ≤ k) {i₀ : Fin k} (hi₀ : i₀.val = 0)
     (hper₀ : S.IsPeripheralIn P_t (R i₀)) (hsep₀ : S.IsSeparatingOmegaPath (R i₀))
     (hper_card :
       {P ∈ P_t | S.IsPeripheralIn P_t P ∧ S.IsSeparatingOmegaPath P}.ncard ≤ 2 - t)
     (hsep_mem : ∀ P ∈ P_t, S.IsSeparatingOmegaPath P → P ∈ P_set)
     (hper_sep : ∀ P ∈ P_t, S.IsPeripheralIn P_t P → S.IsSeparatingOmegaPath P →
       S.IsPeripheralIn P_set P)
-    (hall : ∀ i : Fin k, i.1 < p + 5 → S.IsSeparatingOmegaPath (R i))
+    (hall : ∀ i : Fin k, i.val < p + 5 → S.IsSeparatingOmegaPath (R i))
     (hno_int : ∀ Q ∈ P_set, Disjoint (pathInternalVerts S.G Q) S.Ω.bar)
     (hempty : S.Ω.interval (E.endA i₀) (E.endB i₀) = ∅)
     (_hφ₀ : φ i₀ = i₀)
@@ -429,30 +460,30 @@ theorem statementSt_succ_case_replacement {p t k : ℕ} {P_set P_t : Set (Graph 
     (hno_cr : ∀ P_c : Set (Graph α β), S.IsCrookedTransaction P_c → P_c.ncard ≠ p) :
     S.StatementSt p P_set (t + 1) := by
   classical
-  have hφ : ∀ i : Fin k, i.1 < p + 5 → φ i = i := eq_self_of_lt_of_forall E.φ_inj E.φ_surj
+  have hφ : ∀ i : Fin k, i.val < p + 5 → φ i = i := eq_self_of_lt_of_forall E.φ_inj E.φ_surj
     fun i j hi hij => E.φ_lt_of_separating hF.1 hij (hall i hi)
-  have hφge : ∀ i : Fin k, p + 5 ≤ i.1 → p + 5 ≤ (φ i).1 := by
+  have hφge : ∀ i : Fin k, p + 5 ≤ i.val → p + 5 ≤ (φ i).val := by
     intro i hi
     by_contra hlt
     have h := hφ (φ i) (by omega)
     rw [E.φ_inj h] at hlt
     omega
-  have hends₀ : ∀ i : Fin k, i.1 < p + 5 → S.IsOmegaPathWithEnds (R i) (E.endA i) (E.endB i) := by
+  have hends₀ : ∀ i : Fin k, i.val < p + 5 → S.IsOmegaPathWithEnds (R i) (E.endA i) (E.endB i) := by
     intro i hi
     have := E.ends' i
     rwa [hφ i hi] at this
-  have hint : ∀ i : Fin k, i.1 < p + 5 → Disjoint (pathInternalVerts S.G (R i)) S.Ω.bar :=
+  have hint : ∀ i : Fin k, i.val < p + 5 → Disjoint (pathInternalVerts S.G (R i)) S.Ω.bar :=
     fun i hi => hno_int _ (hsep_mem _ (E.mem i) (hall i hi))
   let m : Fin k := ⟨p + 4, by omega⟩
-  have hm : m.1 < p + 5 := by simp [m]
+  have hm : m.val < p + 5 := by simp [m]
   obtain ⟨G₁, G₂, _, hsep, hinter, hle₁, hab₁, hba₂, -⟩ :=
     S.exists_minimal_separation_of_separating (hends₀ m hm) (hall m hm) (hint m hm)
   -- The objects needed for (5.5).
-  let ι : Fin (p + 5) → Fin k := fun i => ⟨i.1, by omega⟩
+  let ι : Fin (p + 5) → Fin k := fun i => ⟨i.val, by omega⟩
   have hι : Injective ι := fun i j h => Fin.ext (by simpa [ι] using h)
   have hi0 : ι 0 = i₀ := Fin.ext (by simp [ι, hi₀])
   have hιm : ι ⟨p + 4, by omega⟩ = m := rfl
-  have hιlt : ∀ i, (ι i).1 < p + 5 := fun i => i.2
+  have hιlt : ∀ i, (ι i).val < p + 5 := fun i => i.isLt
   have hr : ∃ r ∈ V(R i₀), r ≠ E.endA i₀ ∧ r ≠ E.endB i₀ :=
     exists_inner_vertex (hends₀ i₀ (by omega)).1 (hends₀ i₀ (by omega)).2.1 hloop hno_gap
   obtain ⟨r, hrV, hra, hrb⟩ := hr
@@ -479,24 +510,9 @@ theorem statementSt_succ_case_replacement {p t k : ℕ} {P_set P_t : Set (Graph 
     refine ⟨A, B, IsFenceFor.mono hF ?_⟩
     rintro _ ⟨i, rfl⟩
     exact E.mem _
-  have hcatches : Catches (S.Ω.bar \ {E.endA i₀, E.endB i₀}) (deleteVertices S.G V(R i₀)) := by
-    have heq : S.Ω.bar \ {E.endA i₀, E.endB i₀} = S.Ω.interval (E.endB i₀) (E.endA i₀) := by
-      ext x
-      constructor
-      · rintro ⟨hx, hne⟩
-        simp only [mem_insert_iff, mem_singleton_iff, not_or] at hne
-        rcases S.Ω.mem_interval_or_interval_swap ha₀ hb₀ hx (hends₀ i₀ (by omega)).2.1 hne.1
-          hne.2 with h | h
-        · rw [hempty] at h
-          exact h.elim
-        · exact h
-      · intro hx
-        refine ⟨hx.1.1, ?_⟩
-        simp only [mem_insert_iff, mem_singleton_iff, not_or]
-        exact ⟨fun h => S.Ω.not_mem_interval_right _ _ (h ▸ hx),
-          fun h => S.Ω.not_mem_interval_left _ _ (h ▸ hx)⟩
-    rw [heq]
-    exact hcatch
+  have hcatches : Catches (S.Ω.bar \ {E.endA i₀, E.endB i₀}) (deleteVertices S.G V(R i₀)) :=
+    statementSt_succ_case_replacement_hcatches p k P_t L R φ hp2 E hk i₀ hi₀ hempty hcatch hends₀
+      ha₀ hb₀ hm
   obtain ⟨-, P', hP'_nonsep, hP'_le⟩ := S.theorem_5_5_proof (S₀ := S₀) (p := p)
     (Q := fun i => R (ι i)) (a := fun i => E.endA (ι i)) (b := fun i => E.endB (ι i)) (r := r)
     hconn hp2 hp3 (E.inj.comp hι) htr_Q (fun i => hall _ (hιlt i)) (fun i => hint _ (hιlt i))
@@ -505,7 +521,7 @@ theorem statementSt_succ_case_replacement {p t k : ℕ} {P_set P_t : Set (Graph 
     (by rw [hi0]; exact hcw₀) (by rw [hi0]; exact hind) (by rw [hi0]; exact hcatches)
     (hext S₀ r hG₀ hrbar hbar₀ hres₀) hno_cr
   -- The paths after `P_{p+5}` lie on the second side.
-  have hdisj : ∀ i : Fin k, p + 5 ≤ i.1 → Disjoint V(P') V(R i) := by
+  have hdisj : ∀ i : Fin k, p + 5 ≤ i.val → Disjoint V(P') V(R i) := by
     intro i hi
     have hne : R i ≠ R m := fun h => by
       have := E.inj h
@@ -550,10 +566,10 @@ theorem statementSt_succ_case_replacement {p t k : ℕ} {P_set P_t : Set (Graph 
   have hw : E.endB last ∈ S.Ω.interval (E.endB m) (E.endA m) :=
     S.Ω.mem_interval_rotate_left (E.endB_mem hmlast m)
   obtain ⟨hfence, huw, hA_sub, hB_sub⟩ := CyclicPerm.exists_fence_of_arc hw hv' hu' hPe.2.2.2
-  have hrest_sub : R '' {i | p + 5 ≤ i.1} ⊆ P_t := by
+  have hrest_sub : R '' {i | p + 5 ≤ i.val} ⊆ P_t := by
     rintro _ ⟨i, -, rfl⟩
     exact E.mem i
-  have hF' : S.IsFenceFor (insert P' (R '' {i | p + 5 ≤ i.1})) (S.Ω.interval (E.endB last) v')
+  have hF' : S.IsFenceFor (insert P' (R '' {i | p + 5 ≤ i.val})) (S.Ω.interval (E.endB last) v')
       ({E.endB last, v'} ∪ S.Ω.interval v' (E.endB last)) := by
     refine ⟨⟨?_, ?_⟩, hfence, ?_⟩
     · rintro Q (rfl | ⟨i, -, rfl⟩)
@@ -566,7 +582,7 @@ theorem statementSt_succ_case_replacement {p t k : ℕ} {P_set P_t : Set (Graph 
       · exact hF.1.2 (E.mem i) (E.mem j) hne
     · rintro Q (rfl | ⟨i, hi, rfl⟩)
       · exact ⟨u', huw, v', Or.inl (Or.inr rfl), hPe⟩
-      · have hi' : p + 5 ≤ i.1 := hi
+      · have hi' : p + 5 ≤ i.val := hi
         refine ⟨E.endA i, hA_sub (S.Ω.mem_interval_rotate_right
           (E.endA_mem (Fin.lt_def.mpr (by simp [m]; omega)) last)), E.endB (φ i), ?_, E.ends' i⟩
         have hφi := hφge i hi'
@@ -575,16 +591,16 @@ theorem statementSt_succ_case_replacement {p t k : ℕ} {P_set P_t : Set (Graph 
           exact Or.inl (Or.inl rfl)
         · have hlt : φ i < last := by
             refine lt_of_le_of_ne ?_ hl
-            exact Fin.le_def.mpr (by simp [last]; have := (φ i).2; omega)
+            exact Fin.le_def.mpr (by simp [last]; have := (φ i).isLt; omega)
           exact Or.inr (hB_sub (E.endB_mem_endB (Fin.lt_def.mpr (by simp [m]; omega)) hlt))
-  have hP'_rest : P' ∉ R '' {i | p + 5 ≤ i.1} := by
+  have hP'_rest : P' ∉ R '' {i | p + 5 ≤ i.val} := by
     rintro ⟨i, hi, rfl⟩
     exact disjoint_left.mp (hdisj i hi) (E.ends' i).1.left_mem (E.ends' i).1.left_mem
-  have hfin : (R '' {i | p + 5 ≤ i.1}).Finite := (hF.1.finite S).subset hrest_sub
-  have hrest_diff : R '' {i | p + 5 ≤ i.1} ⊆ P_t \ {R i₀} := by
+  have hfin : (R '' {i | p + 5 ≤ i.val}).Finite := (hF.1.finite S).subset hrest_sub
+  have hrest_diff : R '' {i | p + 5 ≤ i.val} ⊆ P_t \ {R i₀} := by
     rintro _ ⟨i, hi, rfl⟩
     refine ⟨E.mem i, fun h => ?_⟩
-    have hi' : p + 5 ≤ i.1 := hi
+    have hi' : p + 5 ≤ i.val := hi
     rw [E.inj h] at hi'
     omega
   refine S.statementSt_succ_of_replacement_nonSeparating ht ⟨A, B, hF⟩ (E.mem i₀) hper₀ hsep₀
@@ -595,7 +611,7 @@ theorem statementSt_succ_case_replacement {p t k : ℕ} {P_set P_t : Set (Graph 
     omega
   · rintro Q (rfl | ⟨i, hi, rfl⟩) hper hsep
     · exact Or.inl rfl
-    · have hi' : p + 5 ≤ i.1 := hi
+    · have hi' : p + 5 ≤ i.val := hi
       have hmi : m < i := Fin.lt_def.mpr (by simp [m]; omega)
       have hs_in : E.endA m ∈ S.Ω.interval (E.endA i) (E.endB (φ i)) := E.endA_mem hmi _
       have ht_in : E.endB m ∈ S.Ω.interval (E.endA i) (E.endB (φ i)) :=
@@ -614,7 +630,7 @@ theorem statementSt_succ_case_replacement {p t k : ℕ} {P_set P_t : Set (Graph 
         hu_in (hPe.mem_transactionEnds_left S (mem_insert _ _)) ?_ hper)
       intro Q hQ hQn
       obtain ⟨n, rfl⟩ := E.exists_eq hQ
-      have hn : n.1 < p + 5 := by
+      have hn : n.val < p + 5 := by
         by_contra hge
         exact hQn (Or.inr ⟨n, not_lt.mp hge, rfl⟩)
       exact ⟨_, E.endA_mem (Fin.lt_def.mpr (by omega)) _, _, E.ends' n⟩
@@ -650,7 +666,7 @@ theorem statementSt_step {p t : ℕ} {P_set : Set (Graph α β)} (hp2 : 2 ≤ p)
     interval_cases t <;> omega
   obtain ⟨A, B, L, R, φ, E, hF, hR0, hφ0, hA0, hB0⟩ :=
     S.exists_isEndEnumeration htrans rfl (by omega) hin hends (by rw [hemp]; exact empty_disjoint _)
-  by_cases hall : ∀ i : Fin P_t.ncard, i.1 < p + 5 → S.IsSeparatingOmegaPath (R i)
+  by_cases hall : ∀ i : Fin P_t.ncard, i.val < p + 5 → S.IsSeparatingOmegaPath (R i)
   · refine S.statementSt_succ_case_replacement hconn hp2 hp3 ht E hF hcard_t (by omega)
       (i₀ := ⟨0, by omega⟩) rfl (hR0 ▸ hper) (hR0 ▸ hsep) hper_card hsep_mem hper_sep hall hno_int
       (by rw [hA0, hB0]; exact hemp) hφ0 ?_ ?_ hloop ?_ hext hno_cr
@@ -662,7 +678,7 @@ theorem statementSt_step {p t : ℕ} {P_set : Set (Graph α β)} (hp2 : 2 ≤ p)
       exact fun e hl => hbd e _ _ hl hends.2.2.1 hends.2.2.2 hends.2.1 hemp
   · push Not at hall
     obtain ⟨j, hjp, hjn⟩ := hall
-    have hj₀ : j.1 ≠ 0 := by
+    have hj₀ : j.val ≠ 0 := by
       intro h
       have : j = ⟨0, by omega⟩ := Fin.ext h
       rw [this, hR0] at hjn

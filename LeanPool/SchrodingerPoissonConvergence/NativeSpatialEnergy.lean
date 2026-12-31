@@ -25,8 +25,11 @@ private theorem boxSite_faces (o : CubicSite) (x y z : ℕ) :
     infiniteC19.neighbor (boxSite o x y z) 0 = boxSite o (x + 1) y z ∧
     infiniteC19.neighbor (boxSite o x y z) 2 = boxSite o x (y + 1) z ∧
     infiniteC19.neighbor (boxSite o x y z) 4 = boxSite o x y (z + 1) := by
+  change infiniteC19Neighbor (boxSite o x y z) 0 = boxSite o (x + 1) y z ∧
+    infiniteC19Neighbor (boxSite o x y z) 2 = boxSite o x (y + 1) z ∧
+    infiniteC19Neighbor (boxSite o x y z) 4 = boxSite o x y (z + 1)
   refine ⟨?_, ?_, ?_⟩ <;> funext j <;> fin_cases j <;>
-    norm_num [boxSite, infiniteC19, infiniteC19Neighbor, c19Coord] <;> omega
+    norm_num [boxSite, infiniteC19Neighbor, c19Coord] <;> omega
 
 theorem bondPair_self (p : Profile CubicSite) (i : CubicSite) :
     bondPair infiniteC19 p p i =

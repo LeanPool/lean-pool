@@ -90,7 +90,7 @@ theorem disjoint_edges_of_ne {S : Type u} [TopologicalSpace S]
     Disjoint e₁ e₂ := by
   rw [Set.disjoint_iff_inter_eq_empty]
   by_contra hnon
-  have hnon_empty : (e₁ ∩ e₂).Nonempty := nonempty_iff_ne_empty.mpr hnon
+  have hnon_empty : (e₁ ∩ e₂).Nonempty := ne_empty_iff_nonempty.mp hnon
   have hpc : IsPathConnected (e₁ ∪ e₂) := he₁.2.2.1.union he₂.2.2.1 hnon_empty
   have hsub : e₁ ∪ e₂ ⊆ G.U \ G.V := union_subset he₁.2.1 he₂.2.1
   have heq₁ : e₁ ∪ e₂ = e₁ := he₁.2.2.2 (e₁ ∪ e₂) hsub hpc subset_union_left
@@ -129,15 +129,15 @@ theorem closure_edge_eq_union_ends {S : Type u} [TopologicalSpace S]
           exact max_eq_right (le_of_lt ht.1)
       rw [← himg]
       exact hpc0.image hclamp_cont
-    let phi : unitInterval → S := fun t => (f t).1
-    have hphi_cont : Continuous phi := continuous_subtype_val.comp f.continuous
+    let phi : unitInterval → S := fun t => (f t).val
+    have hphi_cont : Continuous phi := continuous_subtypeVal.comp f.continuous
     have himg_eq : phi '' {t : unitInterval | (t : ℝ) ∈ Ioo (0 : ℝ) 1} = closure e \ G.V := by
       ext z
       constructor
       · rintro ⟨t, ht, rfl⟩
-        refine ⟨(f t).2, ?_⟩
+        refine ⟨(f t).property, ?_⟩
         intro hzV
-        have hz_mem : phi t ∈ closure e ∩ G.V := ⟨(f t).2, hzV⟩
+        have hz_mem : phi t ∈ closure e ∩ G.V := ⟨(f t).property, hzV⟩
         rw [hcap'] at hz_mem
         rcases hz_mem with hzu | hzv
         · have ht0 : t = 0 := f.injective (Subtype.ext (hzu.trans hf0.symm))
@@ -166,7 +166,7 @@ theorem closure_edge_eq_union_ends {S : Type u} [TopologicalSpace S]
             have : v' ∈ closure e ∩ G.V := by rw [hcap']; exact mem_insert_of_mem u' rfl
             exact this.2
           exact hz_notV (hz_eq ▸ hv'V)
-        exact ⟨lt_of_le_of_ne t.2.1 (Ne.symm ht0), lt_of_le_of_ne t.2.2 ht1⟩
+        exact ⟨lt_of_le_of_ne t.property.1 (Ne.symm ht0), lt_of_le_of_ne t.property.2 ht1⟩
     have hpc_diff : IsPathConnected (closure e \ G.V) := by
       rw [← himg_eq]
       exact h_ioo_pc.image hphi_cont
@@ -260,8 +260,8 @@ theorem disc_janiszewski_disjoint {S : Type u} [TopologicalSpace S] (hS : IsClos
     (hab₂ : b ∈ connectedComponentIn (univ \ K₂) a) :
     b ∈ connectedComponentIn (univ \ (K₁ ∪ K₂)) a := by
   obtain ⟨φ⟩ := hS
-  let a₀ : EuclideanPlane := (φ.symm a).1
-  have ha₀ : a₀ ∈ ClosedUnitDisc := (φ.symm a).2
+  let a₀ : EuclideanPlane := (φ.symm a).val
+  have ha₀ : a₀ ∈ ClosedUnitDisc := (φ.symm a).property
   let ρ : EuclideanPlane → EuclideanPlane := fun x => (max (1 : ℝ) ‖x‖)⁻¹ • x
   have hρ_cont : Continuous ρ := by
     refine (Continuous.inv₀ (continuous_const.max continuous_norm) ?_).smul continuous_id
@@ -273,9 +273,9 @@ theorem disc_janiszewski_disjoint {S : Type u} [TopologicalSpace S] (hS : IsClos
     have hpos : 0 < max (1 : ℝ) ‖x‖ := by positivity
     rw [abs_of_pos hpos, inv_mul_le_iff₀ hpos, mul_one]
     exact le_max_right 1 ‖x‖
-  have hρ_id : ∀ x : ClosedUnitDisc, ρ x.1 = x.1 := by
+  have hρ_id : ∀ x : ClosedUnitDisc, ρ x.val = x.val := by
     intro x
-    have hx1 : ‖x.1‖ ≤ 1 := mem_closedBall_zero_iff.mp x.2
+    have hx1 : ‖x.val‖ ≤ 1 := mem_closedBall_zero_iff.mp x.property
     simp [ρ, max_eq_left hx1]
   let t : EuclideanPlane → ℝ := fun x => min 1 (max 0 (‖x‖ - 1))
   have ht_cont : Continuous t :=
@@ -289,10 +289,10 @@ theorem disc_janiszewski_disjoint {S : Type u} [TopologicalSpace S] (hS : IsClos
     intro x
     exact convex_closedBall (0 : EuclideanPlane) 1 (hρ_mem x) ha₀
       (sub_nonneg.mpr (ht1 x)) (ht0 x) (sub_add_cancel 1 (t x))
-  have hτ_id : ∀ x : ClosedUnitDisc, τ x.1 = x.1 := by
+  have hτ_id : ∀ x : ClosedUnitDisc, τ x.val = x.val := by
     intro x
-    have hx1 : ‖x.1‖ ≤ 1 := mem_closedBall_zero_iff.mp x.2
-    have htx : t x.1 = 0 := by
+    have hx1 : ‖x.val‖ ≤ 1 := mem_closedBall_zero_iff.mp x.property
+    have htx : t x.val = 0 := by
       dsimp [t]
       rw [max_eq_left (by linarith), min_eq_right zero_le_one]
     simp [τ, htx, hρ_id x]
@@ -305,14 +305,14 @@ theorem disc_janiszewski_disjoint {S : Type u} [TopologicalSpace S] (hS : IsClos
   let F : ℂ → S := fun z => φ ⟨τ (complexPlane z), hτ_mem (complexPlane z)⟩
   have hF_cont : Continuous F :=
     φ.continuous.comp ((hτ_cont.comp complexPlane.continuous).subtype_mk _)
-  let emb : S → ℂ := fun s => complexPlane.symm (φ.symm s).1
+  let emb : S → ℂ := fun s => complexPlane.symm (φ.symm s).val
   have hemb_cont : Continuous emb :=
-    complexPlane.symm.continuous.comp (continuous_subtype_val.comp φ.symm.continuous)
+    complexPlane.symm.continuous.comp (continuous_subtypeVal.comp φ.symm.continuous)
   have hF_emb : ∀ s : S, F (emb s) = s := by
     intro s
     dsimp [F, emb]
-    have h_eq : (⟨τ (complexPlane (complexPlane.symm (φ.symm s).1)),
-        hτ_mem (complexPlane (complexPlane.symm (φ.symm s).1))⟩ : ClosedUnitDisc) = φ.symm s := by
+    have h_eq : (⟨τ (complexPlane (complexPlane.symm (φ.symm s).val)),
+        hτ_mem (complexPlane (complexPlane.symm (φ.symm s).val))⟩ : ClosedUnitDisc) = φ.symm s := by
       ext
       simp [hτ_id (φ.symm s)]
     rw [h_eq, φ.apply_symm_apply]
@@ -771,19 +771,20 @@ private theorem isFeasible_of_dual_components {S : Type u} [TopologicalSpace S]
   have : Finite Δ_star := hΔ_star_div.1
   obtain ⟨k, ⟨enum₀⟩⟩ := Finite.exists_equiv_fin Δ_star
   let enum : Fin k ≃ Δ_star := enum₀.symm
-  have hrep : ∀ i : Fin k, (enum i).1.Nonempty := fun i => hΔ_star_div.2.1 (enum i).1 (enum i).2
+  have hrep : ∀ i : Fin k, (enum i).val.Nonempty :=
+      fun i => hΔ_star_div.2.1 (enum i).val (enum i).property
   let u₀ : Fin k → S := fun i => (hrep i).some
-  have hu₀_mem : ∀ i : Fin k, u₀ i ∈ (enum i).1 := fun i => (hrep i).some_mem
+  have hu₀_mem : ∀ i : Fin k, u₀ i ∈ (enum i).val := fun i => (hrep i).some_mem
   have hu₀_U : ∀ i : Fin k, u₀ i ∈ U := fun i =>
-    hΔ_star_union ▸ ⟨(enum i).1, (enum i).2, hu₀_mem i⟩
+    hΔ_star_union ▸ ⟨(enum i).val, (enum i).property, hu₀_mem i⟩
   have hu₀_V : ∀ i : Fin k, u₀ i ∈ V(K_star) := fun i => hU_vertices (hu₀_U i)
   let C_fam : Fin k → Graph S (Set S) := fun i => compOf K_star (u₀ i)
   have hC_comp : ∀ i : Fin k, IsGraphComponent (C_fam i) K_star :=
     fun i => isGraphComponent_compOf (hu₀_V i)
-  have hδ_sub_C : ∀ i : Fin k, (enum i).1 ⊆ V(C_fam i) := by
+  have hδ_sub_C : ∀ i : Fin k, (enum i).val ⊆ V(C_fam i) := by
     intro i u hu
-    have hu_U : u ∈ U := hΔ_star_union ▸ ⟨(enum i).1, (enum i).2, hu⟩
-    have hδ_eq := dualDivision_mem_eq_of_mem hC hV_sub hU_sub (enum i).2 (hu₀_mem i)
+    have hu_U : u ∈ U := hΔ_star_union ▸ ⟨(enum i).val, (enum i).property, hu⟩
+    have hδ_eq := dualDivision_mem_eq_of_mem hC hV_sub hU_sub (enum i).property (hu₀_mem i)
     have hequiv : dualEquivRel C Δ (u₀ i) u := by
       rw [hδ_eq] at hu
       exact hu.2
@@ -793,12 +794,13 @@ private theorem isFeasible_of_dual_components {S : Type u} [TopologicalSpace S]
     have hu_in : u₀ j ∈ V(C_fam i) := heq ▸ self_mem_reachSet (hu₀_V j)
     have hequiv : dualEquivRel C Δ (u₀ i) (u₀ j) :=
       h_walk_imp_equiv (u₀ i) (hu₀_U i) (u₀ j) (hu₀_U j) hu_in.2
-    have hδ_eq := dualDivision_mem_eq_of_mem hC hV_sub hU_sub (enum i).2 (hu₀_mem i)
-    have hu₀j_in_i : u₀ j ∈ (enum i).1 := by
+    have hδ_eq := dualDivision_mem_eq_of_mem hC hV_sub hU_sub (enum i).property (hu₀_mem i)
+    have hu₀j_in_i : u₀ j ∈ (enum i).val := by
       rw [hδ_eq]
       exact ⟨hu₀_U j, hequiv⟩
-    have hne_δ : (enum i).1 ≠ (enum j).1 := fun h => hne (enum.injective (Subtype.ext h))
-    exact (hΔ_star_div.2.2 (enum i).2 (enum j).2 hne_δ).ne_of_mem hu₀j_in_i (hu₀_mem j) rfl
+    have hne_δ : (enum i).val ≠ (enum j).val := fun h => hne (enum.injective (Subtype.ext h))
+    exact (hΔ_star_div.2.2 (enum i).property (enum j).property hne_δ).ne_of_mem hu₀j_in_i
+        (hu₀_mem j) rfl
   have hT_exists : ∀ i : Fin k, ∃ T : Graph S (Set S),
       T ≤ C_fam i ∧ V(T) = V(C_fam i) ∧ IsGraphConnected T ∧ IsGraphForest T := by
     intro i
@@ -849,7 +851,7 @@ private theorem isFeasible_of_dual_components {S : Type u} [TopologicalSpace S]
     dsimp only [H_star_comp]
     simp only [hδ, ↓reduceDIte]
     let i := enum.symm ⟨δ, hδ⟩
-    have hi_val : (enum i).1 = δ := congrArg Subtype.val (enum.apply_symm_apply ⟨δ, hδ⟩)
+    have hi_val : (enum i).val = δ := congrArg Subtype.val (enum.apply_symm_apply ⟨δ, hδ⟩)
     refine ⟨(isGraphComponent_graphUnionFamily_iff hT_le_Gd hT_V_disj hT_E_disj).mpr
       ⟨i, hT_is_comp_self i⟩, ?_⟩
     rw [hT_V i, ← hi_val]
@@ -861,9 +863,9 @@ private theorem isFeasible_of_dual_components {S : Type u} [TopologicalSpace S]
     · rintro ⟨i, hKi⟩
       rw [hcomp_in_Ti i K] at hKi
       subst hKi
-      refine ⟨(enum i).1, (enum i).2, ?_⟩
+      refine ⟨(enum i).val, (enum i).property, ?_⟩
       dsimp only [H_star_comp]
-      simp [(enum i).2]
+      simp [(enum i).property]
     · rintro ⟨δ, hδ, rfl⟩
       dsimp only [H_star_comp]
       simp only [hδ, ↓reduceDIte]
@@ -905,7 +907,7 @@ theorem isFeasible_dualDivision_of_isFeasible {S : Type u} [TopologicalSpace S]
     rw [hΓ'_V]
     exact hDual.1 ⟨hxbd, hsub_Γ'.U_subset hxU⟩
   let E_star : Set (Set S) :=
-    {e' ∈ G_dual.E | ∃ e : G.E, (edgeEquiv e).1 = e' ∧ e.1 ∉ E(H)}
+    {e' ∈ G_dual.E | ∃ e : G.E, (edgeEquiv e).val = e' ∧ e.val ∉ E(H)}
   let K_star : Graph S (Set S) := G_dual.toGraph.restrict E_star
   have hK_le : K_star ≤ G_dual.toGraph := restrict_le
   -- 1. Walk in K_star between u₁, u₂ ∈ U implies dualEquivRel (bd S) Δ u₁ u₂
@@ -935,11 +937,11 @@ theorem isFeasible_dualDivision_of_isFeasible {S : Type u} [TopologicalSpace S]
         have he₁G : e₁ ∈ G.E := hHG.edgeSet_mono he₁H
         have he'E : e' ∈ E_star := he'K.2
         obtain ⟨_, e₀, rfl, he₀_notH⟩ := he'E
-        have hz_cap : z ∈ (edgeEquiv e₀).1 ∩ G.U := ⟨hze', hKH_U hzH⟩
+        have hz_cap : z ∈ (edgeEquiv e₀).val ∩ G.U := ⟨hze', hKH_U hzH⟩
         rw [(hedge e₀).1] at hz_cap
-        have heq_e : e₁ = e₀.1 := by
+        have heq_e : e₁ = e₀.val := by
           by_contra hne
-          exact disjoint_left.mp (disjoint_edges_of_ne G he₁G e₀.2 hne) hze₁ hz_cap.2
+          exact disjoint_left.mp (disjoint_edges_of_ne G he₁G e₀.property hne) hze₁ hz_cap.2
         exact he₀_notH (heq_e ▸ he₁H)
   -- 2. dualEquivRel (bd S) Δ u₁ u₂ implies a walk in K_star between u₁ and u₂
   have h_equiv_imp_walk : ∀ u₁ ∈ U, ∀ u₂ ∈ U,
@@ -1019,15 +1021,15 @@ theorem isFeasible_dualDivision_of_isFeasible {S : Type u} [TopologicalSpace S]
     obtain ⟨_, w_a, hwa_mem, hwa_reach⟩ := haZ
     obtain ⟨w_b, hwb_mem, _⟩ := hDual.2.2.1 b hbR
     let e_sub : G.E := ⟨e₀, he₀G⟩
-    have hlink_dual : G_dual.toGraph.IsLink (edgeEquiv e_sub).1 w_a w_b :=
+    have hlink_dual : G_dual.toGraph.IsLink (edgeEquiv e_sub).val w_a w_b :=
       ((hedge e_sub).2.2.2.2 a haR b hbR w_a hwa_mem w_b hwb_mem).mpr ⟨hia, hib, hall_inc⟩
-    have he'_star : (edgeEquiv e_sub).1 ∈ E_star := by
-      refine ⟨(edgeEquiv e_sub).2, e_sub, rfl, ?_⟩
+    have he'_star : (edgeEquiv e_sub).val ∈ E_star := by
+      refine ⟨(edgeEquiv e_sub).property, e_sub, rfl, ?_⟩
       intro he₀H
       apply he₀_not
       rw [G.span_E G.V E(H)]
       exact ⟨he₀H, he₀G⟩
-    have hlink_K : K_star.IsLink (edgeEquiv e_sub).1 w_a w_b := by
+    have hlink_K : K_star.IsLink (edgeEquiv e_sub).val w_a w_b := by
       rw [restrict_isLink]
       exact ⟨he'_star, hlink_dual⟩
     exact hbZ ⟨hbR, w_b, hwb_mem, reachSet_step hwa_reach hlink_K⟩

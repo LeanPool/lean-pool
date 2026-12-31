@@ -9,7 +9,7 @@ Authors: Djalil Chafaï
 module
 
 public import LeanPool.CutoffRigidity.EllipticRegularity.SobolevCalculus
-import TauCeti.Analysis.Sobolev.WeakDeriv.Translation
+import TauCeti.Analysis.Sobolev.WeakDeriv.Translation.Basic
 
 /-! # Difference quotients
 

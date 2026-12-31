@@ -229,6 +229,6 @@ theorem exists_injOn_avoid {γ δ : Type*} [Infinite δ] {s : Set γ} (hs : s.Fi
   have : Infinite (Tᶜ : Set δ) := hT.infinite_compl.to_subtype
   have : Nonempty (Tᶜ : Set δ) := inferInstance
   obtain ⟨f, hf⟩ := exists_injOn_of_finite (δ := (Tᶜ : Set δ)) hs
-  exact ⟨fun x ↦ (f x).1, fun x hx y hy h ↦ hf hx hy (Subtype.ext h), fun x ↦ (f x).2⟩
+  exact ⟨fun x ↦ (f x).val, fun x hx y hy h ↦ hf hx hy (Subtype.ext h), fun x ↦ (f x).property⟩
 
 end GraphMinor.GM20

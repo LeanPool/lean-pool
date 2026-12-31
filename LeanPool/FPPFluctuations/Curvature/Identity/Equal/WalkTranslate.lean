@@ -84,7 +84,7 @@ theorem equal_translateWalk_cutHeight {L : ℕ} (hL : 1 ≤ L) (k s c : ℤ) {i 
 
 theorem equal_translateWalk_walkCost (L : ℕ) (k s : ℤ) {i j y w : ℤ}
     (p : (latticeGraph 1).Walk (cutSite L i y) (cutSite L j w)) {ω ω' : Config 1}
-    (h : ∀ e : Edge 1, e.1 ∈ p.edges → ω' (edgeShift (vtx (k * L) s) e) = ω e) :
+    (h : ∀ e : Edge 1, e.val ∈ p.edges → ω' (edgeShift (vtx (k * L) s) e) = ω e) :
     walkCost ω' (equalTranslateWalk L k s i j y w p) = walkCost ω p := by
   rw [equalTranslateWalk, CurvatureVariance.Infra.Geodesics.walkCost_copy,
     walkCost_map_latticeShift]
@@ -92,7 +92,7 @@ theorem equal_translateWalk_walkCost (L : ℕ) (k s : ℤ) {i j y w : ℤ}
 
 theorem equal_translateWalk_kernelCost (μ : PtNorm 1) (t : ℝ) (L : ℕ) (k s : ℤ) {i j y w : ℤ}
     (p : (latticeGraph 1).Walk (cutSite L i y) (cutSite L j w)) {ω ω' : Config 1}
-    (h : ∀ e : Edge 1, e.1 ∈ p.edges → ω' (edgeShift (vtx (k * L) s) e) = ω e) :
+    (h : ∀ e : Edge 1, e.val ∈ p.edges → ω' (edgeShift (vtx (k * L) s) e) = ω e) :
     kernelCost μ t ω' (equalTranslateWalk L k s i j y w p) = kernelCost μ t ω p := by
   rw [kernelCost, kernelCost, equal_translateWalk_walkCost L k s p h,
     ← equal_shift_cutSite, ← equal_shift_cutSite]
@@ -102,7 +102,7 @@ theorem equal_translateWalk_kernelCost (μ : PtNorm 1) (t : ℝ) (L : ℕ) (k s 
 theorem equal_edgeShift_inverse (a : Vertex 1) (e : Edge 1) :
     edgeShift (-a) (edgeShift a e) = e := by
   apply Subtype.ext
-  change Sym2.map (· + -a) (Sym2.map (· + a) e.1) = e.1
+  change Sym2.map (· + -a) (Sym2.map (· + a) e.val) = e.val
   simp only [Sym2.map_map, Function.comp_def, add_assoc, add_neg_cancel, add_zero, Sym2.map_id',
     id_eq]
 

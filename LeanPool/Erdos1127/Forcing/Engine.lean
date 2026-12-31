@@ -916,7 +916,7 @@ theorem definable_forces {n : ℕ} (φ : ZFCLanguage.BoundedFormula Empty n) :
       Definable.iff_of_equiv (fun bs => by simp)
         (Definable.reindex (g := ![Fin.last (m + 1), 0]) (def2_ple ℙ))
     let g_shift : Fin (m + 1) → Fin (m + 2) := fun i =>
-      if i.1 = 0 then Fin.last (m + 1) else i.castSucc
+      if i.val = 0 then Fin.last (m + 1) else i.castSucc
     have hg0 : g_shift 0 = Fin.last (m + 1) := by simp [g_shift]
     have hgs : ∀ i : Fin m, g_shift i.succ = i.succ.castSucc := fun i => by simp [g_shift]
     have hq_φ : Definable M (fun bs : Fin (m + 2) → M =>
@@ -985,7 +985,7 @@ lemma definable_fix_tail {r : ℕ} : ∀ {k : ℕ} {P : (Fin (r + k) → M) → 
     hP.iff_of_equiv fun xs => by
       have heq : Fin.append xs ys = xs := by
         funext i
-        have hlt : i.1 < r := i.2
+        have hlt : i.val < r := i.isLt
         simp only [Fin.append, Fin.addCases, hlt, ↓reduceDIte]
         exact congrArg xs (Fin.ext rfl)
       rw [heq]
@@ -1006,7 +1006,7 @@ lemma definable_fix_tail {r : ℕ} : ∀ {k : ℕ} {P : (Fin (r + k) → M) → 
           exact congrArg ys (Fin.ext (by simp))
       | cast j =>
         simp only [Fin.snoc_castSucc, Fin.append, Fin.addCases, Fin.init]
-        by_cases hlt : j.1 < r
+        by_cases hlt : j.val < r
         · simp only [hlt, Fin.val_castSucc, ↓reduceDIte]; exact congrArg xs (Fin.ext rfl)
         · simp only [hlt, Fin.val_castSucc, ↓reduceDIte, eq_rec_constant]
           exact congrArg ys (Fin.ext rfl)
@@ -1017,9 +1017,9 @@ lemma definable_fix_tail {r : ℕ} : ∀ {k : ℕ} {P : (Fin (r + k) → M) → 
 lemma def1_forces {n : ℕ} (φ : ZFCLanguage.BoundedFormula Empty n) (xs : Fin n → M) :
     Def1 M (fun p => Forces ℙ p φ xs) := by
   have h1 := definable_fix_tail (r := 1) (k := n) (P := fun as : Fin (1 + n) → M =>
-      Forces ℙ (as 0) φ (fun i => as ⟨i.1 + 1, by omega⟩))
+      Forces ℙ (as 0) φ (fun i => as ⟨i.val + 1, by omega⟩))
     (Definable.iff_of_equiv (fun as => by
-      have hsucc : (fun i : Fin n => as (⟨i.1 + 1, by omega⟩ : Fin (1 + n))) =
+      have hsucc : (fun i : Fin n => as (⟨i.val + 1, by omega⟩ : Fin (1 + n))) =
           (fun i : Fin n => as (Fin.cast (Nat.add_comm n 1) i.succ)) := by
         funext i; exact congrArg as (Fin.ext (by simp))
       have h0 : as 0 = as (Fin.cast (Nat.add_comm n 1) 0) := congrArg as (Fin.ext rfl)
@@ -1029,12 +1029,12 @@ lemma def1_forces {n : ℕ} (φ : ZFCLanguage.BoundedFormula Empty n) (xs : Fin 
   have h0 : Fin.append bs xs (0 : Fin (1 + n)) = bs 0 := by
     simp only [Fin.append, Fin.addCases, Fin.val_zero, Nat.zero_lt_one, ↓reduceDIte]
     exact congrArg bs (Fin.ext rfl)
-  have hs : (fun i : Fin n => Fin.append bs xs ⟨i.1 + 1, by omega⟩) = xs := by
+  have hs : (fun i : Fin n => Fin.append bs xs ⟨i.val + 1, by omega⟩) = xs := by
     funext i
     simp only [Fin.append, Fin.addCases]
-    have hge : ¬ (i.1 + 1 < 1) := by omega
+    have hge : ¬ (i.val + 1 < 1) := by omega
     simp only [hge, ↓reduceDIte, eq_rec_constant]
-    exact congrArg xs (Fin.ext (by change i.1 + 1 - 1 = i.1; omega))
+    exact congrArg xs (Fin.ext (by change i.val + 1 - 1 = i.val; omega))
   rw [h0, hs]
 
 /-- Parameterized specialization of `definable_forces` with fixed `xs : Fin n → M` and
@@ -1042,20 +1042,20 @@ one free name `σ`: `(s, σ) ↦ Forces ℙ s φ (Fin.snoc xs σ)` is `Def2 M`. 
 lemma def2_forces_snoc {n : ℕ} (φ : ZFCLanguage.BoundedFormula Empty (n + 1)) (xs : Fin n → M) :
     Def2 M (fun s σ => Forces ℙ s φ (Fin.snoc xs σ)) := by
   let g : Fin (n + 2) → Fin (2 + n) := fun i =>
-    if h0 : i.1 = 0 then 0
-    else if hlast : i.1 = n + 1 then 1
-    else ⟨i.1 + 1, by omega⟩
+    if h0 : i.val = 0 then 0
+    else if hlast : i.val = n + 1 then 1
+    else ⟨i.val + 1, by omega⟩
   have hP : Definable M (fun as : Fin (2 + n) → M =>
-      Forces ℙ (as 0) φ (Fin.snoc (fun i : Fin n => as ⟨i.1 + 2, by omega⟩) (as 1))) :=
+      Forces ℙ (as 0) φ (Fin.snoc (fun i : Fin n => as ⟨i.val + 2, by omega⟩) (as 1))) :=
     Definable.iff_of_equiv (fun as => by
       have hg0 : g 0 = 0 := by simp [g]
       have hgs : (fun i : Fin (n + 1) => as (g i.succ)) =
-          (Fin.snoc (fun i : Fin n => as ⟨i.1 + 2, by omega⟩) (as 1) : Fin (n + 1) → M) := by
+          (Fin.snoc (fun i : Fin n => as ⟨i.val + 2, by omega⟩) (as 1) : Fin (n + 1) → M) := by
         funext i
         cases i using Fin.lastCases with
         | last => simp [g, Fin.snoc_last]
         | cast j =>
-          have hne : j.1 ≠ n := by omega
+          have hne : j.val ≠ n := by omega
           simp [g, hne, Fin.snoc_castSucc]
       simp only [Function.comp_apply, hg0, hgs]) (Definable.reindex g (definable_forces ℙ φ))
   have h2 := definable_fix_tail (r := 2) (k := n) hP xs
@@ -1065,16 +1065,16 @@ lemma def2_forces_snoc {n : ℕ} (φ : ZFCLanguage.BoundedFormula Empty (n + 1))
     exact congrArg bs (Fin.ext rfl)
   have h1 : Fin.append bs xs (1 : Fin (2 + n)) = bs 1 := by
     simp only [Fin.append, Fin.addCases]
-    have hv1 : (1 : Fin (2 + n)).1 = 1 := Nat.mod_eq_of_lt (by omega : (1 : ℕ) < 2 + n)
-    have hlt1 : (1 : Fin (2 + n)).1 < 2 := by rw [hv1]; omega
+    have hv1 : (1 : Fin (2 + n)).val = 1 := Nat.mod_eq_of_lt (by omega : (1 : ℕ) < 2 + n)
+    have hlt1 : (1 : Fin (2 + n)).val < 2 := by rw [hv1]; omega
     simp only [hlt1, ↓reduceDIte]
-    exact congrArg bs (Fin.ext (by change (1 : Fin (2 + n)).1 = 1; exact hv1))
-  have hs : (fun i : Fin n => Fin.append bs xs ⟨i.1 + 2, by omega⟩) = xs := by
+    exact congrArg bs (Fin.ext (by change (1 : Fin (2 + n)).val = 1; exact hv1))
+  have hs : (fun i : Fin n => Fin.append bs xs ⟨i.val + 2, by omega⟩) = xs := by
     funext i
     simp only [Fin.append, Fin.addCases]
-    have hge : ¬ (i.1 + 2 < 2) := by omega
+    have hge : ¬ (i.val + 2 < 2) := by omega
     simp only [hge, ↓reduceDIte, eq_rec_constant]
-    exact congrArg xs (Fin.ext (by change i.1 + 2 - 2 = i.1; omega))
+    exact congrArg xs (Fin.ext (by change i.val + 2 - 2 = i.val; omega))
   rw [h0, h1, hs]
 
 /-! ### 3. Quotient Generic Extension `ForcingExt ℙ G hG` (`M^ℙ/G`) & Truth Lemma -/
@@ -1085,9 +1085,9 @@ abbrev PName (ℙ : ForcingPoset M) : Type _ :=
 
 /-- Generic equivalence relation on `PName ℙ` induced by a generic filter `G`. -/
 def setoidG {G : Set M} (hG : IsGenericFilter ℙ G) : Setoid (PName ℙ) where
-  r σ τ := ∃ p : M, p ∈ G ∧ ForcesEq ℙ p σ.1 τ.1
+  r σ τ := ∃ p : M, p ∈ G ∧ ForcesEq ℙ p σ.val τ.val
   iseqv :=
-    ⟨fun σ => ⟨ℙ.one, hG.one_mem, forcesEq_refl ℙ ℙ.one_mem σ.2⟩,
+    ⟨fun σ => ⟨ℙ.one, hG.one_mem, forcesEq_refl ℙ ℙ.one_mem σ.property⟩,
      fun ⟨p, hp, hfeq⟩ => ⟨p, hp, forcesEq_symm ℙ hfeq⟩,
      fun ⟨_p, hp, h1⟩ ⟨_q, hq, h2⟩ =>
        let ⟨r, hr, hrp, hrq⟩ := hG.compat hp hq
@@ -1115,7 +1115,7 @@ instance instNonemptyForcingExt {G : Set M} (hG : IsGenericFilter ℙ G) :
 /-- Well-defined membership relation on `ForcingExt ℙ hG`. -/
 def memExt {G : Set M} (hG : IsGenericFilter ℙ G) :
     ForcingExt ℙ hG → ForcingExt ℙ hG → Prop :=
-  Quotient.lift₂ (fun σ τ : PName ℙ => ∃ p : M, p ∈ G ∧ ForcesMem ℙ p σ.1 τ.1)
+  Quotient.lift₂ (fun σ τ : PName ℙ => ∃ p : M, p ∈ G ∧ ForcesMem ℙ p σ.val τ.val)
     (fun σ₁ τ₁ σ₂ τ₂ ⟨p₁, hp₁, hσ⟩ ⟨p₂, hp₂, hτ⟩ => propext
       ⟨fun ⟨q, hq, hm⟩ => by
         obtain ⟨r₁, hr₁, hr₁p₁, hr₁p₂⟩ := hG.compat hp₁ hp₂
@@ -1142,11 +1142,11 @@ instance instStructureForcingExt {G : Set M} (hG : IsGenericFilter ℙ G) :
     | _ + 3, R => R.elim
 
 lemma mkExt_eq_iff {G : Set M} (hG : IsGenericFilter ℙ G) (σ τ : PName ℙ) :
-    mkExt ℙ hG σ = mkExt ℙ hG τ ↔ ∃ p : M, p ∈ G ∧ ForcesEq ℙ p σ.1 τ.1 :=
+    mkExt ℙ hG σ = mkExt ℙ hG τ ↔ ∃ p : M, p ∈ G ∧ ForcesEq ℙ p σ.val τ.val :=
   Quotient.eq (r := setoidG ℙ hG)
 
 lemma mkExt_mem_iff {G : Set M} (hG : IsGenericFilter ℙ G) (σ τ : PName ℙ) :
-    mkExt ℙ hG σ ∈ₘ mkExt ℙ hG τ ↔ ∃ p : M, p ∈ G ∧ ForcesMem ℙ p σ.1 τ.1 :=
+    mkExt ℙ hG σ ∈ₘ mkExt ℙ hG τ ↔ ∃ p : M, p ∈ G ∧ ForcesMem ℙ p σ.val τ.val :=
   Iff.rfl
 
 /-- **Fundamental Truth Lemma**: for every formula `φ : ZFCLanguage.BoundedFormula Empty n` and
@@ -1155,7 +1155,7 @@ if and only if some condition `p ∈ G` weakly forces `φ` at `xs`. -/
 theorem truth_lemma {G : Set M} (hG : IsGenericFilter ℙ G) :
     ∀ {n : ℕ} (φ : ZFCLanguage.BoundedFormula Empty n) (xs : Fin n → PName ℙ),
       φ.Realize Empty.elim (fun i => mkExt ℙ hG (xs i)) ↔
-        ∃ p : M, p ∈ G ∧ Forces ℙ p φ (fun i => (xs i).1) := by
+        ∃ p : M, p ∈ G ∧ Forces ℙ p φ (fun i => (xs i).val) := by
   intro n φ
   induction φ with
   | falsum =>
@@ -1181,31 +1181,31 @@ theorem truth_lemma {G : Set M} (hG : IsGenericFilter ℙ G) :
     simp only [BoundedFormula.realize_imp, ihφ xs, ihψ xs, Forces]
     constructor
     · intro himp
-      have hφ_def : Def1 M (fun r => Forces ℙ r φ (fun i => (xs i).1)) :=
-        def1_forces ℙ φ (fun i => (xs i).1)
-      have hψ_def : Def1 M (fun r => Forces ℙ r ψ (fun i => (xs i).1)) :=
-        def1_forces ℙ ψ (fun i => (xs i).1)
-      have himp_def : Def1 M (fun r => Forces ℙ r (φ ⟹ ψ) (fun i => (xs i).1)) :=
-        def1_forces ℙ (φ ⟹ ψ) (fun i => (xs i).1)
-      have hnoψ_def : Def1 M (fun r => ∀ s : M, ple ℙ s r → ¬ Forces ℙ s ψ (fun i => (xs i).1)) :=
+      have hφ_def : Def1 M (fun r => Forces ℙ r φ (fun i => (xs i).val)) :=
+        def1_forces ℙ φ (fun i => (xs i).val)
+      have hψ_def : Def1 M (fun r => Forces ℙ r ψ (fun i => (xs i).val)) :=
+        def1_forces ℙ ψ (fun i => (xs i).val)
+      have himp_def : Def1 M (fun r => Forces ℙ r (φ ⟹ ψ) (fun i => (xs i).val)) :=
+        def1_forces ℙ (φ ⟹ ψ) (fun i => (xs i).val)
+      have hnoψ_def : Def1 M (fun r => ∀ s : M, ple ℙ s r → ¬ Forces ℙ s ψ (fun i => (xs i).val)) :=
         Def1.all_of_def2 ((def2_ple ℙ).swap.imp (Def2.of_def1_right hψ_def.not))
-      have hD_def : Def1 M (fun r => Forces ℙ r (φ ⟹ ψ) (fun i => (xs i).1) ∨
-          (Forces ℙ r φ (fun i => (xs i).1) ∧ ∀ s : M, ple ℙ s r → ¬ Forces ℙ s ψ (fun i =>
-            (xs i).1))) :=
+      have hD_def : Def1 M (fun r => Forces ℙ r (φ ⟹ ψ) (fun i => (xs i).val) ∨
+          (Forces ℙ r φ (fun i => (xs i).val) ∧ ∀ s : M, ple ℙ s r → ¬ Forces ℙ s ψ (fun i =>
+            (xs i).val))) :=
         himp_def.or (hφ_def.and hnoψ_def)
       set D := sepM ℙ.P hD_def
       have hD_dense : IsDenseM ℙ D := by
         refine ⟨sepM_sub hD_def, fun p hp => ?_⟩
-        by_cases hfp : Forces ℙ p (φ ⟹ ψ) (fun i => (xs i).1)
+        by_cases hfp : Forces ℙ p (φ ⟹ ψ) (fun i => (xs i).val)
         · exact ⟨p, (mem_sepM hD_def).mpr ⟨hp, Or.inl hfp⟩, ple_refl ℙ hp⟩
         · dsimp only [Forces] at hfp
           push Not at hfp
           obtain ⟨q, hqp, hqφ, hq_notψ⟩ := hfp hp
           have hex_r : ∃ r : M, ple ℙ r q ∧ ∀ s : M, ple ℙ s r → ¬ Forces ℙ s ψ (fun i =>
-            (xs i).1) := by
+            (xs i).val) := by
             by_contra hnone
             push Not at hnone
-            exact hq_notψ (forces_dense ℙ (ple_mem_left ℙ hqp) (fun i => (xs i).2) hnone)
+            exact hq_notψ (forces_dense ℙ (ple_mem_left ℙ hqp) (fun i => (xs i).property) hnone)
           obtain ⟨r, hrq, hr_noψ⟩ := hex_r
           exact ⟨r, (mem_sepM hD_def).mpr ⟨ple_mem_left ℙ hrq, Or.inr ⟨forces_le ℙ hrq hqφ,
             hr_noψ⟩⟩,
@@ -1225,36 +1225,36 @@ theorem truth_lemma {G : Set M} (hG : IsGenericFilter ℙ G) :
     simp only [BoundedFormula.realize_all, Forces]
     constructor
     · intro hall
-      have hall_def : Def1 M (fun r => Forces ℙ r (∀' φ) (fun i => (xs i).1)) :=
-        def1_forces ℙ (∀' φ) (fun i => (xs i).1)
+      have hall_def : Def1 M (fun r => Forces ℙ r (∀' φ) (fun i => (xs i).val)) :=
+        def1_forces ℙ (∀' φ) (fun i => (xs i).val)
       -- Define `r ↦ ∃ σ, IsPName ℙ σ ∧ ∀ s ≤ r, ¬ Forces ℙ s φ (Fin.snoc xs σ)`!
-      have h2_f : Def2 M (fun s σ => Forces ℙ s φ (Fin.snoc (fun i => (xs i).1) σ)) :=
-        def2_forces_snoc ℙ φ (fun i => (xs i).1)
+      have h2_f : Def2 M (fun s σ => Forces ℙ s φ (Fin.snoc (fun i => (xs i).val) σ)) :=
+        def2_forces_snoc ℙ φ (fun i => (xs i).val)
       have hnoφ : Def2 M (fun r σ => ∀ s : M, ple ℙ s r → ¬ Forces ℙ s φ (Fin.snoc (fun i =>
-        (xs i).1) σ)) :=
+        (xs i).val) σ)) :=
         Def2.all_of_def3 ((Def3.of_def2_02 (def2_ple ℙ).swap).imp (Def3.of_def2_12 h2_f.swap).not)
       have hcex : Def1 M (fun r => ∃ σ : M, IsPName ℙ σ ∧
-          ∀ s : M, ple ℙ s r → ¬ Forces ℙ s φ (Fin.snoc (fun i => (xs i).1) σ)) :=
+          ∀ s : M, ple ℙ s r → ¬ Forces ℙ s φ (Fin.snoc (fun i => (xs i).val) σ)) :=
         Def1.ex_of_def2 ((Def2.of_def1_right (def1_isPName ℙ)).and hnoφ)
-      have hD_def : Def1 M (fun r => Forces ℙ r (∀' φ) (fun i => (xs i).1) ∨
+      have hD_def : Def1 M (fun r => Forces ℙ r (∀' φ) (fun i => (xs i).val) ∨
           ∃ σ : M, IsPName ℙ σ ∧ ∀ s : M, ple ℙ s r → ¬ Forces ℙ s φ (Fin.snoc (fun i =>
-            (xs i).1) σ)) :=
+            (xs i).val) σ)) :=
         hall_def.or hcex
       set D := sepM ℙ.P hD_def
       have hD_dense : IsDenseM ℙ D := by
         refine ⟨sepM_sub hD_def, fun p hp => ?_⟩
-        by_cases hfp : Forces ℙ p (∀' φ) (fun i => (xs i).1)
+        by_cases hfp : Forces ℙ p (∀' φ) (fun i => (xs i).val)
         · exact ⟨p, (mem_sepM hD_def).mpr ⟨hp, Or.inl hfp⟩, ple_refl ℙ hp⟩
         · dsimp only [Forces] at hfp
           push Not at hfp
           obtain ⟨σ, hσ, hp_not⟩ := hfp hp
-          have hxs' : ∀ i : Fin (m + 1), IsPName ℙ ((Fin.snoc (fun i => (xs i).1) σ : Fin (m + 1)
+          have hxs' : ∀ i : Fin (m + 1), IsPName ℙ ((Fin.snoc (fun i => (xs i).val) σ : Fin (m + 1)
             → M) i) := fun i => by
             refine Fin.lastCases ?_ (fun j => ?_) i
             · simpa only [Fin.snoc_last] using hσ
-            · simpa only [Fin.snoc_castSucc] using (xs j).2
+            · simpa only [Fin.snoc_castSucc] using (xs j).property
           have hex_r : ∃ r : M, ple ℙ r p ∧
-              ∀ s : M, ple ℙ s r → ¬ Forces ℙ s φ (Fin.snoc (fun i => (xs i).1) σ) := by
+              ∀ s : M, ple ℙ s r → ¬ Forces ℙ s φ (Fin.snoc (fun i => (xs i).val) σ) := by
             by_contra hnone
             push Not at hnone
             exact hp_not (forces_dense ℙ hp hxs' hnone)
@@ -1274,8 +1274,8 @@ theorem truth_lemma {G : Set M} (hG : IsGenericFilter ℙ G) :
         rw [hsnoc_mk, ih (Fin.snoc xs ⟨σ, hσ⟩)] at hrel
         obtain ⟨q, hqG, hqφ⟩ := hrel
         obtain ⟨s, hsG, hsr, hsq⟩ := hG.compat hrG hqG
-        have hsnoc_v : (fun i => ((Fin.snoc xs ⟨σ, hσ⟩ : Fin (m + 1) → PName ℙ) i).1) =
-            (Fin.snoc (fun i => (xs i).1) σ : Fin (m + 1) → M) := by
+        have hsnoc_v : (fun i => ((Fin.snoc xs ⟨σ, hσ⟩ : Fin (m + 1) → PName ℙ) i).val) =
+            (Fin.snoc (fun i => (xs i).val) σ : Fin (m + 1) → M) := by
           funext i
           cases i using Fin.lastCases with
           | last => simp [Fin.snoc_last]
@@ -1294,21 +1294,22 @@ theorem truth_lemma {G : Set M} (hG : IsGenericFilter ℙ G) :
         | cast j => simp [Fin.snoc_castSucc]
       rw [hsnoc_mk, ih (Fin.snoc xs σ)]
       refine ⟨p, hpG, ?_⟩
-      have hsnoc_v : (fun i => ((Fin.snoc xs σ : Fin (m + 1) → PName ℙ) i).1) =
-          (Fin.snoc (fun i => (xs i).1) σ.1 : Fin (m + 1) → M) := by
+      have hsnoc_v : (fun i => ((Fin.snoc xs σ : Fin (m + 1) → PName ℙ) i).val) =
+          (Fin.snoc (fun i => (xs i).val) σ.val : Fin (m + 1) → M) := by
         funext i
         cases i using Fin.lastCases with
         | last => simp [Fin.snoc_last]
         | cast j => simp [Fin.snoc_castSucc]
       rw [hsnoc_v]
-      exact hpall σ.1 σ.2
+      exact hpall σ.val σ.property
 
 /-- Sentence-level Truth Lemma: `ForcingExt ℙ hG ⊨ φ ↔ ∃ p ∈ G, Forces ℙ p φ Fin.elim0`. -/
 theorem truth_lemma_sentence {G : Set M} (hG : IsGenericFilter ℙ G) (φ : ZFCLanguage.Sentence) :
     (ForcingExt ℙ hG ⊨ φ) ↔ ∃ p : M, p ∈ G ∧ Forces ℙ p φ Fin.elim0 := by
   have h1 := truth_lemma ℙ hG φ Fin.elim0
   have heq : (fun i : Fin 0 => mkExt ℙ hG (Fin.elim0 i)) = default := by funext i; exact i.elim0
-  have heq2 : (fun i : Fin 0 => (Fin.elim0 i : PName ℙ).1) = Fin.elim0 := by funext i; exact i.elim0
+  have heq2 : (fun i : Fin 0 => (Fin.elim0 i : PName ℙ).val) = Fin.elim0 := by
+    funext i; exact i.elim0
   simpa only [Sentence.Realize, Formula.Realize, heq, heq2, Subsingleton.elim Empty.elim default]
     using h1
 
@@ -1317,23 +1318,23 @@ theorem truth_lemma_sentence {G : Set M} (hG : IsGenericFilter ℙ G) (φ : ZFCL
 iff there exists a pair `⟨π, s⟩ ∈ₘ τ` with `s ∈ G` and `a = mkExt ℙ hG ⟨π, ...⟩`. -/
 theorem memG_iff {G : Set M} (hG : IsGenericFilter ℙ G) (a : ForcingExt ℙ hG) (τ : PName ℙ) :
     a ∈ₘ mkExt ℙ hG τ ↔
-      ∃ π s : M, ∃ hmem : opairM π s ∈ₘ τ.1, s ∈ G ∧
-        a = mkExt ℙ hG ⟨π, (isPName_of_mem ℙ τ.2 hmem).1⟩ := by
+      ∃ π s : M, ∃ hmem : opairM π s ∈ₘ τ.val, s ∈ G ∧
+        a = mkExt ℙ hG ⟨π, (isPName_of_mem ℙ τ.property hmem).1⟩ := by
   refine Quotient.inductionOn a fun σ => ?_
   change (mkExt ℙ hG σ ∈ₘ mkExt ℙ hG τ) ↔ _
   rw [mkExt_mem_iff ℙ hG σ τ]
   constructor
   · rintro ⟨p, hpG, hfm⟩
-    have hD_def : Def1 M (fun r => ∃ π s : M, opairM π s ∈ₘ τ.1 ∧ ple ℙ r s ∧ ForcesEq ℙ r σ.1 π)
-      := by
-      have h3 : Def3 M (fun r π s => opairM π s ∈ₘ τ.1 ∧ ple ℙ r s ∧ ForcesEq ℙ r σ.1 π) := by
-        have hτm : Def3 M (fun _ π s => opairM π s ∈ₘ τ.1) := by
+    have hD_def : Def1 M (fun r => ∃ π s : M,
+        opairM π s ∈ₘ τ.val ∧ ple ℙ r s ∧ ForcesEq ℙ r σ.val π) := by
+      have h3 : Def3 M (fun r π s => opairM π s ∈ₘ τ.val ∧ ple ℙ r s ∧ ForcesEq ℙ r σ.val π) := by
+        have hτm : Def3 M (fun _ π s => opairM π s ∈ₘ τ.val) := by
           have h3' : Def3 M (fun π s t => opairM π s ∈ₘ t) :=
             Definable.iff_of_equiv (fun xs => by simp)
               (Definable.reindex (g := (![2, 0, 1] : Fin 3 → Fin 3)) def3_mem_opairM)
-          exact Def3.of_def2_12 (Def2.of_def3_third τ.1 h3')
-        have hfeq : Def3 M (fun r π _ => ForcesEq ℙ r σ.1 π) :=
-          Def3.of_def2_01 (Def2.of_def3_second σ.1 (def3_forcesEq ℙ))
+          exact Def3.of_def2_12 (Def2.of_def3_third τ.val h3')
+        have hfeq : Def3 M (fun r π _ => ForcesEq ℙ r σ.val π) :=
+          Def3.of_def2_01 (Def2.of_def3_second σ.val (def3_forcesEq ℙ))
         exact hτm.and ((Def3.of_def2_02 (def2_ple ℙ)).and hfeq)
       exact Def1.ex_of_def2 (Def2.ex_of_def3 h3)
     set D := sepM ℙ.P hD_def
@@ -1343,13 +1344,13 @@ theorem memG_iff {G : Set M} (hG : IsGenericFilter ℙ G) (a : ForcingExt ℙ hG
       exact ⟨r, (mem_sepM hD_def).mpr ⟨ple_mem_left ℙ hrq, π, s, hπs, hrs, hfeq⟩, hrq⟩
     obtain ⟨r, hrG, hrD, _⟩ := hG.meets_denseBelow ℙ hpG hD_below
     obtain ⟨π, s, hπs, hrs, hfeq⟩ := ((mem_sepM hD_def).mp hrD).2
-    exact ⟨π, s, hπs, hG.upward hrG (isPName_of_mem ℙ τ.2 hπs).2 hrs,
-      (mkExt_eq_iff ℙ hG σ ⟨π, (isPName_of_mem ℙ τ.2 hπs).1⟩).mpr ⟨r, hrG, hfeq⟩⟩
+    exact ⟨π, s, hπs, hG.upward hrG (isPName_of_mem ℙ τ.property hπs).2 hrs,
+      (mkExt_eq_iff ℙ hG σ ⟨π, (isPName_of_mem ℙ τ.property hπs).1⟩).mpr ⟨r, hrG, hfeq⟩⟩
   · rintro ⟨π, s, hπs, hsG, heq⟩
-    obtain ⟨q, hqG, hfeq⟩ := (mkExt_eq_iff ℙ hG σ ⟨π, (isPName_of_mem ℙ τ.2 hπs).1⟩).mp heq
+    obtain ⟨q, hqG, hfeq⟩ := (mkExt_eq_iff ℙ hG σ ⟨π, (isPName_of_mem ℙ τ.property hπs).1⟩).mp heq
     obtain ⟨r, hrG, hrs, hrq⟩ := hG.compat hsG hqG
     exact ⟨r, hrG, forcesMem_congr ℙ (forcesEq_symm ℙ (forcesEq_le ℙ hrq hfeq))
-      (forcesEq_refl ℙ (hG.sub_P r hrG) τ.2) (forcesMem_of_mem_name ℙ τ.2 hπs hrs)⟩
+      (forcesEq_refl ℙ (hG.sub_P r hrG) τ.property) (forcesMem_of_mem_name ℙ τ.property hπs hrs)⟩
 
 /-! ### 4. Canonical Ground-Model Embedding `embedG` & Generic Filter `Gdot` -/
 

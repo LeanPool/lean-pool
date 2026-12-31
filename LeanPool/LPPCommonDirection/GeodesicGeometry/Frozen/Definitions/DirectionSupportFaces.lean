@@ -34,11 +34,11 @@ noncomputable def directionSupportFaces
     (g : Quadrant → ℝ) (hShape : LPPStatements.IsShapeFunction μ g)
     (ξ : {q : Quadrant // q ∈ closedUnitDirections}) : Set Quadrant := by
   classical
-  exact if h : 0 < ξ.1.1 ∧ 0 < ξ.1.2 then
-    let η : InteriorDirection := ⟨ξ.1, ⟨h.1, h.2, ξ.2⟩⟩
+  exact if h : 0 < ξ.val.1 ∧ 0 < ξ.val.2 then
+    let η : InteriorDirection := ⟨ξ.val, ⟨h.1, h.2, ξ.property⟩⟩
     Subtype.val '' supportFacesUnion g
       (oneSidedSupportTilt μ g hShape η false)
       (oneSidedSupportTilt μ g hShape η true)
-  else {ξ.1}
+  else {ξ.val}
 
 end LPP.GeodesicGeometry

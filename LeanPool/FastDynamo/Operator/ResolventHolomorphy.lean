@@ -9,6 +9,7 @@ Authors: Lukas Niebel
 module
 
 public import LeanPool.FastDynamo.Operator.RieszResolventIdentity
+import Mathlib.Analysis.Calculus.Deriv.Slope
 
 /-!
 # Holomorphy of bundled-domain resolvents

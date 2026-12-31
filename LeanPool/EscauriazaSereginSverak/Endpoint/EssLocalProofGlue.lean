@@ -38,7 +38,7 @@ theorem essLocal_holder_of_all_good
       ∃ N : Set ParabolicPoint, ∃ w : ParabolicPoint → Vec3,
         K ⊆ N ∧ N ⊆ goodPointClosedTopDomain ∧
           IsOpen {z : {q : ParabolicPoint // q ∈ goodPointClosedTopDomain} |
-            z.1 ∈ N} ∧
+            z.val ∈ N} ∧
           w =ᵐ[volume.restrict (N ∩ goodPointDomain)] u ∧
           ParabolicHolderVecOn K w γ₀)
     (hgood : ∀ z ∈

@@ -39,12 +39,12 @@ noncomputable instance submoduleSetFintype
   classical
   infer_instance
 
-lemma zmod2_val_eq_one_of_ne_zero (a : ZMod 2) (ha : a ≠ 0) : a.1 = 1 := by
-  have hlt : a.1 < 2 := a.2
-  have hne : a.1 ≠ 0 := fun h => ha ((ZMod.val_eq_zero a).mp h)
+lemma zmod2_val_eq_one_of_ne_zero (a : ZMod 2) (ha : a ≠ 0) : a.val = 1 := by
+  have hlt : a.val < 2 := a.isLt
+  have hne : a.val ≠ 0 := fun h => ha ((ZMod.val_eq_zero a).mp h)
   omega
 
-lemma zmod2_val_eq_zero_of_ne_one (a : ZMod 2) (ha : a ≠ 1) : a.1 = 0 := by
+lemma zmod2_val_eq_zero_of_ne_one (a : ZMod 2) (ha : a ≠ 1) : a.val = 0 := by
   fin_cases a
   · rfl
   contradiction
@@ -103,7 +103,7 @@ lemma min_weight_ker_not_mem_rowspace_pos {n k₁ k₂ : ℕ}
   apply Nat.eq_zero_of_not_pos at this
   rw [hammingNorm_eq_zero] at this
   subst this undetectable_errors
-  simp at h
+  exact ((Set.mem_sdiff 0).mp (Set.mem_toFinset.mp h)).2 (Submodule.zero_mem _)
 
 lemma mem_ker_iff_dotProd_rows_eq_zero {n k : ℕ} (M : Matrix (Fin k) (Fin n) (ZMod 2)) (x : Fin n
     → (ZMod 2)) :
@@ -197,7 +197,7 @@ lemma ex_mem_submodule_non_orth_iff_non_orth_mem_basis {n : ℕ}
   · rintro ⟨s, hs, hsx⟩
     exact ⟨s, Submodule.subset_span hs, hsx⟩
 
-lemma weight_le_disj {n k : ℕ} {z : Fin n → (ZMod 2)} : hammingNorm z ≤ k ↔ ∑ i, (z i).1 ≤ k := by
+lemma weight_le_disj {n k : ℕ} {z : Fin n → (ZMod 2)} : hammingNorm z ≤ k ↔ ∑ i, (z i).val ≤ k := by
   simp +decide only [hammingNorm]
   rw [ Finset.card_filter ]
   exact iff_of_eq ( by congr; ext i; rcases z i with ( _ | _ | i ) <;> trivial )
@@ -342,12 +342,14 @@ lemma Matrix.is_ker_for_of_rank_sum_mutually_orth
     classical
     have h_dim_ker : Module.finrank (ZMod 2) (LinearMap.ker (Matrix.toLin' M₁)) = n - Matrix.rank
       M₁ := by
-      have := LinearMap.finrank_range_add_finrank_ker (K := ZMod 2) (Matrix.mulVecLin M₁)
-      exact eq_tsub_of_add_eq ( by norm_num at *; linarith! )
+      have h_rank := (Matrix.mulVecLin M₁).finrank_range_add_finrank_ker
+      rw [Matrix.finrank_range_mulVecLin, Module.finrank_fin_fun] at h_rank
+      rw [Matrix.toLin'_apply']
+      omega
     have h_finrank_M₂ : Module.finrank (ZMod 2) (Submodule.span (ZMod 2) (Set.range M₂)) =
       Matrix.rank M₂ := by
-      rw [Matrix.rank_eq_finrank_span_row M₂]
-      congr 1
+      change Module.finrank (ZMod 2) (Submodule.span (ZMod 2) (Set.range M₂.row)) = _
+      exact Matrix.finrank_span_range_row M₂
     have h_subspace : Submodule.span (ZMod 2) (Set.range M₂) ≤ LinearMap.ker (Matrix.toLin' M₁) :=
       by
       rw [ Submodule.span_le ]

@@ -312,7 +312,7 @@ theorem not_crossedDefectsEquivalent_coordinateHalfSpace
     exact Submodule.mem_span_singleton_self _
   have hJz : J ⟨b 0, hb0⟩ = 0 :=
     Subtype.ext ((Submodule.eq_bot_iff _).mp
-      (halmosTargetDefect_coordinateHalfSpace b) _ (J ⟨b 0, hb0⟩).2)
+      (halmosTargetDefect_coordinateHalfSpace b) _ (J ⟨b 0, hb0⟩).property)
   have hnorm : ‖b 0‖ = 0 := by
     have h := J.norm_map ⟨b 0, hb0⟩
     rw [hJz, norm_zero] at h

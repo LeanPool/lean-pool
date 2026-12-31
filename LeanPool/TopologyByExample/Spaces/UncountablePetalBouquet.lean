@@ -60,7 +60,7 @@ private theorem isCompact_Ioc_ge {δ : ℝ} (hδ : 0 < δ) :
     IsCompact {r : Ioc (0 : ℝ) 1 | δ ≤ r.val} := by
   by_cases hδ1 : δ ≤ 1
   · let f : Icc δ 1 → Ioc (0 : ℝ) 1 := fun x ↦ ⟨x.val, lt_of_lt_of_le hδ x.property.1, x.property.2⟩
-    have hf : Continuous f := continuous_subtype_val.subtype_mk _
+    have hf : Continuous f := continuous_subtypeVal.subtype_mk _
     have heq : {r : Ioc (0 : ℝ) 1 | δ ≤ r.val} = range f := by
       ext r
       exact ⟨fun hr ↦ ⟨⟨r.val, hr, r.property.2⟩, rfl⟩, fun ⟨x, hx⟩ ↦ hx ▸ x.property.1⟩
@@ -82,7 +82,7 @@ instance instWeaklyLocallyCompactSpacePetalBase : WeaklyLocallyCompactSpace Peta
     let K : Set (Ioc (0 : ℝ) 1) := {t | r.val / 2 ≤ t.val}
     have hKcomp : IsCompact K := isCompact_Ioc_ge (half_pos hr)
     let U : Set (Ioc (0 : ℝ) 1) := {t | r.val / 2 < t.val}
-    have hUo : IsOpen U := isOpen_Ioi.preimage continuous_subtype_val
+    have hUo : IsOpen U := isOpen_Ioi.preimage continuous_subtypeVal
     have hrU : r ∈ U := half_lt_self hr
     have hUK : U ⊆ K := fun _ ht ↦ le_of_lt (show r.val / 2 < _ from ht)
     refine ⟨petalMk α '' K, hKcomp.image (isOpenEmbedding_petal α).continuous, ?_⟩
@@ -217,7 +217,7 @@ theorem isOpen_starNbhd (F : Finset OmegaOne) {δ : ℝ} (hδ : 0 < δ) :
   have hKcl : IsClosed K :=
     F.finite_toSet.isClosed_biUnion fun α _ ↦
       (isClosedEmbedding_petal α).isClosedMap _
-        (isClosed_Ici.preimage continuous_subtype_val)
+        (isClosed_Ici.preimage continuous_subtypeVal)
   have hKcomp : IsCompact K :=
     F.finite_toSet.isCompact_biUnion fun α _ ↦
       (isCompact_Ioc_ge hδ).image (isOpenEmbedding_petal α).continuous
@@ -273,7 +273,7 @@ theorem exists_starNbhd_subset {U : Set UncountablePetalBouquet} (hUo : IsOpen U
     have hKα_comp : IsCompact Kα :=
       (isClosedEmbedding_petal α).isCompact_preimage hKcomp
     let Sα : Set ℝ := Subtype.val '' Kα
-    have hSα_comp : IsCompact Sα := hKα_comp.image continuous_subtype_val
+    have hSα_comp : IsCompact Sα := hKα_comp.image continuous_subtypeVal
     rcases Sα.eq_empty_or_nonempty with hE | hNE
     · refine ⟨1, zero_lt_one, le_rfl, fun r hr ↦ ?_⟩
       have : r.val ∈ Sα := ⟨r, hr, rfl⟩
@@ -356,7 +356,7 @@ theorem continuous_radialFun (α : OmegaOne) (r : Ioc (0 : ℝ) 1) :
       rw [ht₀]
       exact hε
     change radialFun α r ⁻¹' U ∈ 𝓝 t₀
-    refine mem_of_superset ((isOpen_Iio.preimage continuous_subtype_val).mem_nhds ht₀mem)
+    refine mem_of_superset ((isOpen_Iio.preimage continuous_subtypeVal).mem_nhds ht₀mem)
       fun t ht ↦ hWU (hsub ?_)
     by_cases htz : t.val = 0
     · simp [radialFun, htz, infty_mem_starNbhd]
@@ -366,13 +366,13 @@ theorem continuous_radialFun (α : OmegaOne) (r : Ioc (0 : ℝ) 1) :
       exact (lt_div_iff₀ r.property.1).mp ht
   · have hpos : 0 < t₀.val := lt_of_le_of_ne t₀.property.1 (Ne.symm ht₀)
     let S : Set I := {t : I | 0 < t.val}
-    have hopen : IsOpen S := isOpen_Ioi.preimage continuous_subtype_val
+    have hopen : IsOpen S := isOpen_Ioi.preimage continuous_subtypeVal
     let g : S → UncountablePetalBouquet :=
       fun t ↦ OnePoint.some ⟨α, ⟨t.val.val * r.val, mul_pos t.property r.property.1,
         (mul_le_of_le_one_left r.property.1.le t.val.property.2).trans r.property.2⟩⟩
     have hg : Continuous g :=
       OnePoint.continuous_coe.comp (continuous_sigmaMk.comp
-        (((continuous_subtype_val.comp continuous_subtype_val).mul continuous_const).subtype_mk _))
+        (((continuous_subtypeVal.comp continuous_subtypeVal).mul continuous_const).subtype_mk _))
     have hcontOn : ContinuousOn (radialFun α r) S := by
       rw [continuousOn_iff_continuous_domRestrict]
       have heq : S.domRestrict (radialFun α r) = g := by
@@ -450,8 +450,8 @@ theorem arcConnectedSpace_starNbhd (F : Finset OmegaOne) (δ : ℝ) :
               have h2 : 0 ≤ t.val := t.property.1
               nlinarith [r₁.property.2, r₂.property.2]⟩
         have hseg_cont : Continuous seg :=
-          (((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-            (continuous_subtype_val.mul continuous_const)).subtype_mk _
+          (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+            (continuous_subtypeVal.mul continuous_const)).subtype_mk _
         have hseg0 : seg 0 = r₁ := Subtype.ext (by simp [seg])
         have hseg1 : seg 1 = r₂ := Subtype.ext (by simp [seg])
         refine ⟨{
@@ -616,8 +616,8 @@ theorem locallyArcConnectedSpace : LocallyArcConnectedSpace UncountablePetalBouq
         · have htpos : 0 < t.val := lt_of_le_of_ne h2 (Ne.symm ht0)
           constructor <;> nlinarith [hs₁.1, hs₁.2, hs₂.1, hs₂.2]
       have hseg_cont : Continuous (fun t : I ↦ (⟨seg t, hmem t⟩ : W)) :=
-        ((((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-          (continuous_subtype_val.mul continuous_const)).subtype_mk _).subtype_mk _
+        ((((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+          (continuous_subtypeVal.mul continuous_const)).subtype_mk _).subtype_mk _
       refine ⟨{
         toFun := fun t ↦ ⟨seg t, hmem t⟩
         continuous_toFun := hseg_cont

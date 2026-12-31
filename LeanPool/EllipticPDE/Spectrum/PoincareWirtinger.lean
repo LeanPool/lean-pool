@@ -106,8 +106,7 @@ theorem constGraph_mem_W12 (c : ℝ) : constGraph hΩb c ∈ W12 Ω := by
     ((continuous_const.mul g.continuous).integrable_of_hasCompactSupport g.2.1.mul_left)
     (fun x _ => differentiableAt_const _)
     (fun x _ => (g.1.differentiable (by simp)).differentiableAt)
-  simp only [fderiv_fun_const, Pi.zero_apply, _root_.zero_apply, zero_mul,
-    integral_zero, neg_zero] at hib
+  simp only [fderiv_fun_const, _root_.zero_apply, zero_mul, integral_zero, neg_zero] at hib
   rw [← hib]
   exact integral_congr_ae (Eventually.of_forall fun x => mul_comm _ _)
 
@@ -238,7 +237,7 @@ theorem poincare_wirtinger (hd : 0 < d) (hΩopen : IsOpen Ω) (hΩb : Bornology.
   have hclosed : IsClosed ((W12 Ω : Submodule ℝ (H1amb Ω)) : Set (H1amb Ω)) :=
     Submodule.isClosed_orthogonal _
   have hVlimW : Vlim ∈ W12 Ω :=
-    hclosed.mem_of_tendsto htend (Eventually.of_forall fun j => (V (φ j)).2)
+    hclosed.mem_of_tendsto htend (Eventually.of_forall fun j => (V (φ j)).property)
   -- the limit has zero weak gradient, so it is constant
   have hwg : HasWeakGradOn Ω (fun x => (v : EuclideanSpace ℝ (Fin d) → ℝ) x) fun _ _ => 0 := by
     have h := hasWeakGradOn_of_mem_W12 hVlimW

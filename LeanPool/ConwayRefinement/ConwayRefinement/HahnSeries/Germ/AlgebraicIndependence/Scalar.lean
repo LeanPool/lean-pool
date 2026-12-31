@@ -142,7 +142,7 @@ theorem cantorBendixsonLayerScalarHom_surjective :
       · right
         have hr : (b : HahnSeries G K).cantorBendixsonRank 0 = 0 := by
           rw [cantorBendixsonDegreeValuation_of_mem _ hm, WithBot.coe_le_coe] at hb
-          exact le_zero_iff.mp hb
+          exact nonpos_iff_eq_zero.mp hb
         rw [cantorBendixsonValue_of_mem _ ((mem_closedSupport _ _).mp hm), hr,
           Ordinal.opow_zero]
       · left

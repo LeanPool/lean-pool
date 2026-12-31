@@ -479,11 +479,11 @@ lemma delta_eq_iff {z y : T.src.Term} (h : T.red.term z = T.red.term y) (δ) :
 
 /-- Agreement with the thickening twist operation. -/
 lemma twist_thick (h : T.red.IsThick) (δ : T.J) :
-    h.twist ⟨δ.1, T.red_zero.mpr δ.2⟩ = T.twist δ :=
+    h.twist ⟨δ.val, T.red_zero.mpr δ.property⟩ = T.twist δ :=
   T.eq_twist (h.α_twist _)
 
 lemma shift_thick (h : T.red.IsThick) (y : T.src.Term) (δ : T.J) :
-    h.shift y ⟨δ.1, T.red_zero.mpr δ.2⟩ = T.shift y δ := by
+    h.shift y ⟨δ.val, T.red_zero.mpr δ.property⟩ = T.shift y δ := by
   cases y with
   | inl => rw [h.shift_inl, shift_inl]
   | inr => rw [h.shift_inr, shift_inr, twist_thick]

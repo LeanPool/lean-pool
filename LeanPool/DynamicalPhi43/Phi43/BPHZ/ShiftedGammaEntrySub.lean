@@ -31,16 +31,16 @@ theorem gammaShift_entry_sub_lintegral_le {Ω : Type*} [MeasurableSpace Ω] {P :
     {q : ℕ} (hq : 1 ≤ q) {κ : Kappa} {κbar d M C1 Cg C2 C3 C4 : ℝ} (hd0 : 0 ≤ d) (hM : 0 ≤ M)
     (g g' : Ω → G)
     (b1 : ∫⁻ ω, ‖(g ω).cPsi - (g' ω).cPsi‖ₑ ^ q ∂P ≤
-      ENNReal.ofReal (C1 * M * d ^ (3 / 2 - κ.1 + κbar)) ^ q)
+      ENNReal.ofReal (C1 * M * d ^ (3 / 2 - κ.val + κbar)) ^ q)
     (bg : ∀ k : Fin 3, ∫⁻ ω, ‖(g ω).cPsiGrad k - (g' ω).cPsiGrad k‖ₑ ^ q ∂P ≤
-      ENNReal.ofReal (Cg * M * d ^ (1 / 2 - κ.1 + κbar)) ^ q)
+      ENNReal.ofReal (Cg * M * d ^ (1 / 2 - κ.val + κbar)) ^ q)
     (b2 : ∫⁻ ω, ‖(g ω).cPsiSq - (g' ω).cPsiSq‖ₑ ^ q ∂P ≤
-      ENNReal.ofReal (C2 * M * d ^ (1 - 2 * κ.1 + κbar)) ^ q)
+      ENNReal.ofReal (C2 * M * d ^ (1 - 2 * κ.val + κbar)) ^ q)
     (b3 : ∫⁻ ω, ‖(g ω).cPsiCube - (g' ω).cPsiCube‖ₑ ^ q ∂P ≤
-      ENNReal.ofReal (C3 * M * d ^ (1 / 2 - 3 * κ.1 + κbar)) ^ q)
+      ENNReal.ofReal (C3 * M * d ^ (1 / 2 - 3 * κ.val + κbar)) ^ q)
     (b4 : ∫⁻ ω, ‖(g ω).cPsiCube * (g ω).cPsiCube -
         (g' ω).cPsiCube * (g' ω).cPsiCube‖ₑ ^ q ∂P ≤
-      ENNReal.ofReal (C4 * M * d ^ (1 - 6 * κ.1 + κbar)) ^ q)
+      ENNReal.ofReal (C4 * M * d ^ (1 - 6 * κ.val + κbar)) ^ q)
     (i j : Symbol) (hi : IsGammaFullRandom i) (hj : j ≠ i) :
     ∫⁻ ω, ‖structureGroupMap (g ω) (basis i) j - structureGroupMap (g' ω) (basis i) j‖ₑ ^ q
         ∂P ≤
@@ -202,7 +202,7 @@ theorem gammaShift_entry_sub_lintegral_le {Ω : Type*} [MeasurableSpace Ω] {P :
           2 * (g' ω).cPsiCube :=
         fun ω => (gammaFull_entry_iPsiCubeSq _ _ hj).1 rfl
       simp only [e, e', ← mul_sub]
-      refine gammaFull_bound_of_param_sub (a := 2 * C3) (E := 1 / 2 - 3 * κ.1 + κbar) ?_ l23 hM
+      refine gammaFull_bound_of_param_sub (a := 2 * C3) (E := 1 / 2 - 3 * κ.val + κbar) ?_ l23 hM
         hd0 (by simp only [homogeneity]; ring)
       refine le_ofReal_pow_mono (lintegral_enorm_pow_const_mul_le 2 b3) ?_
       rw [abs_two]

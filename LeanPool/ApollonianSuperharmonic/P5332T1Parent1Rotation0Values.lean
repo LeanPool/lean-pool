@@ -137,11 +137,7 @@ theorem P5332T1Parent1Rotation0Values (P A : FordFareyParameter) (hq : 1 < P.q)
     ext <;> simp [u, t, hY]
   have topValue (v : Int) (hv : 0 ≤ v) (hvq : v ≤ (P.q : Int)) :
       f ⟨v,(P.q : Int)⟩ = P.p*v := by
-    apply (hbase _ ?_).trans
-    · exact top P v hv hvq
-    · change 0 ≤ v ∧ v ≤ (P.q : Int) ∧ 0 ≤ (P.q : Int) ∧
-        (P.q : Int) ≤ (P.q : Int)
-      omega
+    exact (hbase _ ⟨hv, hvq, Int.natCast_nonneg _, le_rfl⟩).trans (top P v hv hvq)
   have hval0 : f (⟨X,Y⟩ : GaussianInt) = P.p*u := by
     rw [hxcoord]
     exact topValue u hu0 (by omega)

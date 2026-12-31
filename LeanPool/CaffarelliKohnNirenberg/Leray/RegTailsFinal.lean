@@ -53,7 +53,7 @@ theorem regTailsFinal_compact_weight_bound_initial
     (∃ hSlice : ∀ t : ℝ, 0 ≤ t → MemLp (fun x : Vec3 => u (x, t)) 2 volume,
       Continuous (fun t : Set.Ici (0 : ℝ) =>
         realVectorL2OfCoordinateFunction
-          (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)) ∧
+          (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)) ∧
       (fun x : Vec3 => u (x, 0)) =ᵐ[volume]
         regUniformMollifiedInitial ρ ε hε a ∧
       ∀ t : ℝ, 0 ≤ t → CKN.IsWeakDivFreeL2 (fun x => u (x, t))) ∧
@@ -225,7 +225,7 @@ theorem regTailsFinal_exterior_bound
     (∃ hSlice : ∀ t : ℝ, 0 ≤ t → MemLp (fun x : Vec3 => u (x, t)) 2 volume,
       Continuous (fun t : Set.Ici (0 : ℝ) =>
         realVectorL2OfCoordinateFunction
-          (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)) ∧
+          (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)) ∧
       (fun x : Vec3 => u (x, 0)) =ᵐ[volume]
         regUniformMollifiedInitial ρ ε hε a ∧
       ∀ t : ℝ, 0 ≤ t → CKN.IsWeakDivFreeL2 (fun x => u (x, t))) ∧
@@ -431,7 +431,7 @@ theorem regTails_of_regularised
     (∃ hSlice : ∀ t : ℝ, 0 ≤ t → MemLp (fun x : Vec3 => u (x, t)) 2 volume,
       Continuous (fun t : Set.Ici (0 : ℝ) =>
         realVectorL2OfCoordinateFunction
-          (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)) ∧
+          (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)) ∧
       (fun x : Vec3 => u (x, 0)) =ᵐ[volume]
         regUniformMollifiedInitial ρ ε hε a ∧
       ∀ t : ℝ, 0 ≤ t → CKN.IsWeakDivFreeL2 (fun x => u (x, t))) ∧

@@ -85,7 +85,7 @@ private theorem whiteley_rigidity_aux {d : ℕ} (hd : 3 ≤ d) :
   | succ d hd ih =>
     intro E _ _ R hR hdim a
     -- Step (0): the reduction to `aff R = E`.
-    obtain ⟨v₀, hv₀⟩ : R.Nonempty := Set.nonempty_iff_ne_empty.2 fun h => by
+    obtain ⟨v₀, hv₀⟩ : R.Nonempty := Set.ne_empty_iff_nonempty.1 fun h => by
       rw [h, vectorSpan_empty, finrank_bot] at hdim
       omega
     set E' := vectorSpan ℝ R

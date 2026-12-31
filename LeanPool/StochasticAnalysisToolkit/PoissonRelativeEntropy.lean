@@ -31,7 +31,8 @@ namespace InformationTheory
 
 private lemma integrable_natCast_poissonMeasure (r : ℝ≥0) :
     Integrable (fun n : ℕ ↦ (n : ℝ)) (poissonMeasure r) := by
-  simpa using TauCeti.Probability.integrable_natCast_rpow_poissonMeasure r zero_le_one
+  simpa only [Real.rpow_one] using
+    TauCeti.Probability.integrable_natCast_rpow_poissonMeasure r 1
 
 /-- The log-likelihood ratio of `Po(a)` with respect to `Po(b)`. -/
 theorem llr_poissonMeasure {a b : ℝ≥0} (ha : 0 < a) (hb : 0 < b) (n : ℕ) :

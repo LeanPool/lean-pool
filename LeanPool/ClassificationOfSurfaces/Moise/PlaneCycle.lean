@@ -222,7 +222,7 @@ theorem Path.range_eq_of_subset_of_injective {X : Type*} [TopologicalSpace X] [T
   let e : unitInterval ≃ₜ Set.range arc :=
     Continuous.homeoOfEquivCompactToT2
       (f := e₀) (Continuous.subtype_mk arc.continuous fun t => ⟨t, rfl⟩)
-  let R : Set (Set.range arc) := {x | x.1 ∈ Set.range path}
+  let R : Set (Set.range arc) := {x | x.val ∈ Set.range path}
   have hvalR : ((↑) : Set.range arc → X) '' R = Set.range path := by
     apply Set.Subset.antisymm
     · rintro x ⟨y, hy, rfl⟩
@@ -235,12 +235,12 @@ theorem Path.range_eq_of_subset_of_injective {X : Type*} [TopologicalSpace X] [T
   have hpre : IsPreconnected (e ⁻¹' R) :=
     e.isPreconnected_preimage.mpr hR
   have hzero : (0 : unitInterval) ∈ e ⁻¹' R := by
-    change (e 0).1 ∈ Set.range path
+    change (e 0).val ∈ Set.range path
     change arc 0 ∈ Set.range path
     rw [arc.source]
     exact Path.source_mem_range path
   have hone : (1 : unitInterval) ∈ e ⁻¹' R := by
-    change (e 1).1 ∈ Set.range path
+    change (e 1).val ∈ Set.range path
     change arc 1 ∈ Set.range path
     rw [arc.target]
     exact Path.target_mem_range path
@@ -248,9 +248,9 @@ theorem Path.range_eq_of_subset_of_injective {X : Type*} [TopologicalSpace X] [T
     isPreconnected_iff_ordConnected.mp hpre
   intro x hx
   obtain ⟨t, rfl⟩ := hx
-  have ht : t ∈ Set.Icc (0 : unitInterval) 1 := ⟨t.2.1, t.2.2⟩
+  have ht : t ∈ Set.Icc (0 : unitInterval) 1 := ⟨t.property.1, t.property.2⟩
   have htpre := hord.out hzero hone ht
-  change (e t).1 ∈ Set.range path at htpre
+  change (e t).val ∈ Set.range path at htpre
   exact htpre
 
 namespace PlaneComplex
@@ -264,10 +264,8 @@ private theorem cycle_index_injective (p : K.vertexGraph.Walk v v) (hp : p.IsCyc
   intro i j hij
   apply ZMod.val_injective
   apply hp.getVert_injOn'
-  · simp only [Set.mem_ofPred_eq]
-    exact Nat.le_sub_one_of_lt i.val_lt
-  · simp only [Set.mem_ofPred_eq]
-    exact Nat.le_sub_one_of_lt j.val_lt
+  · exact i.val_lt
+  · exact j.val_lt
   · exact hij
 
 private theorem cycle_index_ne_next (p : K.vertexGraph.Walk v v) (hp : p.IsCycle)

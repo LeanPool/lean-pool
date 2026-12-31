@@ -117,7 +117,7 @@ lemma exists_exterior_homeomorph [CompactSpace X] : ∃ q : closedExterior f ≃
     a.sourceAdmissible.closed.isCompact
   have pc : Continuous (fun x : closedExterior f => (⟨c x.val, a.bij_closedExterior.mapsTo
     x.prop⟩ : closedExterior g)) :=
-    (a.diffeoOn.cont.comp_continuous continuous_subtype_val
+    (a.diffeoOn.cont.comp_continuous continuous_subtypeVal
       (fun x : closedExterior f => closedExterior_subset_openExterior f x.prop)).subtype_mk _
   obtain ⟨q, q0⟩ := (show ContinuousInjection _ from ⟨pc, fun _ _ h =>
     Subtype.ext (a.bij_closedExterior.injOn (Subtype.prop _) (Subtype.prop _) (congr_arg

@@ -51,7 +51,7 @@ rank-one operator `b ↦ b_j ∂_j u`. -/
 def transverseStretchingCoefficientTerm
     (u : TransverseRealW1Inf) (j : Fin 2) :
     TransverseC3OperatorLInf :=
-  ((ContinuousLinearMap.smulRightL ℂ C3 C3
+  ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ C3 C3
       (EuclideanSpace.proj j.castSucc)).compLpL ∞ transverseMeasure)
     (transverseW1InfComplexDerivLInf j u)
 
@@ -69,7 +69,7 @@ theorem transverseStretchingCoefficientTerm_coe_ae
         TransverseTorus → (C3 →L[ℂ] C3)) =ᵐ[transverseMeasure]
       fun x ↦ (EuclideanSpace.proj j.castSucc).smulRight
         ((transverseW1InfComplexDerivLInf j u) x) := by
-  exact (ContinuousLinearMap.smulRightL ℂ C3 C3
+  exact (ContinuousLinearMap.smulRightL ℂ ℂ ℂ C3 C3
     (EuclideanSpace.proj j.castSucc)).coeFn_compLpL
       (transverseW1InfComplexDerivLInf j u)
 

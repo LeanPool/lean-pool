@@ -33,7 +33,7 @@ def momentMono (k : Fin 4 →₀ ℕ) (z : ParabolicSpace) : ℝ :=
 
 /-- The Gram matrix `G k j = ∫ z^k z^j χ(z) dz` of the monomials of parabolic degree `< N`. -/
 def momentGram (N : ℕ) (χ : ParabolicSpace → ℝ) : Matrix (PolyIndex N) (PolyIndex N) ℝ :=
-  fun k j => ∫ z, momentMono k.1 z * momentMono j.1 z * χ z
+  fun k j => ∫ z, momentMono k.val z * momentMono j.val z * χ z
 
 end RegularityStructures
 
@@ -117,7 +117,7 @@ theorem integrable_momentMono_mul_mul {χ : ParabolicSpace → ℝ} (hχ : ContD
   simp [hsupp z hz]
 
 theorem evalParabolic_toPoly {N : ℕ} (v : PolyIndex N → ℝ) (z : ParabolicSpace) :
-    evalParabolic (toPoly N v) z = ∑ k, v k * momentMono k.1 z := by
+    evalParabolic (toPoly N v) z = ∑ k, v k * momentMono k.val z := by
   simp [toPoly_apply, evalParabolic, momentMono, map_sum]
 
 open scoped ContDiff in
@@ -125,13 +125,13 @@ open scoped ContDiff in
 theorem dotProduct_momentGram_mulVec {N : ℕ} {χ : ParabolicSpace → ℝ} (hχ : ContDiff ℝ ∞ χ)
     (hsupp : ∀ z, 1 < parabolicNorm z → χ z = 0) (v : PolyIndex N → ℝ) :
     v ⬝ᵥ (momentGram N χ *ᵥ v) = ∫ z, (evalParabolic (toPoly N v) z) ^ 2 * χ z := by
-  have hint : ∀ k j : PolyIndex N, Integrable fun z => v k * (v j * (momentMono k.1 z * momentMono
-    j.1 z *
-      χ z)) := fun k j => ((integrable_momentMono_mul_mul hχ hsupp k.1 j.1).const_mul (v
+  have hint : ∀ k j : PolyIndex N, Integrable fun z => v k * (v j * (momentMono k.val z * momentMono
+    j.val z *
+      χ z)) := fun k j => ((integrable_momentMono_mul_mul hχ hsupp k.val j.val).const_mul (v
         j)).const_mul
         (v k)
   have : ∀ z, (evalParabolic (toPoly N v) z) ^ 2 * χ z =
-      ∑ k, ∑ j, v k * (v j * (momentMono k.1 z * momentMono j.1 z * χ z)) := fun z => by
+      ∑ k, ∑ j, v k * (v j * (momentMono k.val z * momentMono j.val z * χ z)) := fun z => by
     rw [evalParabolic_toPoly, sq, Finset.sum_mul_sum, Finset.sum_mul]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [Finset.sum_mul]

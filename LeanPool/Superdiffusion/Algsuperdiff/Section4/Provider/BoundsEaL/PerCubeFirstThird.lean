@@ -228,7 +228,7 @@ def errSlotMajorant (d : ℕ) (M : ABKModel d) (C s p : ℝ) : ℝ :=
 theorem lambdaSlotMajorant_nonneg (d : ℕ) (M : ABKModel d) (E : ℝ) (j : ℤ) {p : ℝ}
     (hp : 0 ≤ p) : 0 ≤ lambdaSlotMajorant d M E j p := by
   have hsig : (0 : ℝ) ≤ ((Annealed.sigmaBar M (j - 1) : ℝ))⁻¹ :=
-    (inv_pos.mpr (Annealed.sigmaBar M (j - 1)).2).le
+    (inv_pos.mpr (Annealed.sigmaBar M (j - 1)).property).le
   refine add_nonneg (mul_nonneg (lambdaUpscaleConst_pos d).le
     (mul_nonneg hsig (Support.cgEllipLowerConstant_pos d).le)) ?_
   refine gammaMomentBound_nonneg (by norm_num) hp ?_
@@ -276,7 +276,7 @@ theorem exists_lintegral_rpow_step3ThirdTerm_le (d : ℕ) :
   have h4q : (1 : ℝ) ≤ 4 * q := by linarith only [hq]
   have hsplit : (2 : ℝ) * (2 * q) = 4 * q := by ring
   have hsigm : (0 : ℝ) ≤ ((Annealed.sigmaBar M m : ℝ))⁻¹ :=
-    (inv_pos.mpr (Annealed.sigmaBar M m).2).le
+    (inv_pos.mpr (Annealed.sigmaBar M m).property).le
   have hRL : (0 : ℝ) ≤ lambdaSlotMajorant d M (E : ℝ) R.scale (4 * q) :=
     lambdaSlotMajorant_nonneg d M (E : ℝ) R.scale (by linarith only [h4q])
   have hRG : (0 : ℝ) ≤ gradSlotMajorant M R.scale (4 * q) :=

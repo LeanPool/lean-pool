@@ -135,7 +135,7 @@ theorem integrable_native_mixed_clock_envelope [DecidableEq ι] [IsProbabilityMe
     apply (memLp_two_iff_integrable_sq hExp.aestronglyMeasurable).2
     convert hExp2 using 1
     funext p
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring

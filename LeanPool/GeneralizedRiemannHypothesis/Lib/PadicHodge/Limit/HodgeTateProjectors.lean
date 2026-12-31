@@ -44,15 +44,15 @@ rank of T. -/
 @[simp] lemma index_pPowMultiples m : (pPowMultiples T m).index = (p ^ m) ^ finrank ℤ_[p] T := by
   erw [index_eq_card, pPowMultiples, range_eq_map, card_congr (QuotSMulTop.equivQuotTensor
     ..).toEquiv, card_congr ((finBasis ..).baseChange _).equivFun.toEquiv, ← ker_toZModPow, card_pi,
-    card_congr (RingHom.quotientKerEquivOfSurjective (ZMod.ringHom_surjective _)).1]; simp
+    card_congr (RingHom.quotientKerEquivOfSurjective (ZMod.ringHom_surjective _)).toEquiv]; simp
 
 /-- A chosen injective homomorphism from Z_p/p^m to the multiplicative group of QBar_p, written
 additively. -/
 def zmodPowToUnits m : QuotSpan (p ^ m : ℤ_[p]) →+ DiscreteUnits (PadicAlgCl p) := (rootPowHom
-  ..).1.comp (Ideal.Quotient.lift _ (toZModPow m) (by simp [← ker_toZModPow])).toAddMonoidHom
+  ..).val.comp (Ideal.Quotient.lift _ (toZModPow m) (by simp [← ker_toZModPow])).toAddMonoidHom
 
 lemma map_cyclotomicGp_smul [Module ℤ_[p] μ] (f : μ →+ DiscreteUnits (PadicAlgCl p)) {n} (h : ∀ x,
-  p ^ n • f x = 0) x g : f ((cyclotomicGp g).1 • x) = unitsRep g (f x) :=
+  p ^ n • f x = 0) x g : f ((cyclotomicGp g).val • x) = unitsRep g (f x) :=
   (map_cycChar_smul f n h x).trans (cycCharMod_eq_iff_unitsRep.1 zmod_eq_natCast_val (h x)).symm
 
 variable (h : IsPotCrys ρ) {S} [CommRing S] {V : DiscreteModule S Γ} {q : T →+ V} {m}
@@ -77,14 +77,14 @@ equivariant with kernel p^m T: the additive map c ↦ q∘c from Z_f(T) to Z¹(V
 abbrev IsPotCrys.reducedCocycle (h : IsPotCrys ρ) (hj : IsOpenEmbedding 𝒥.toGp)
     (e : ∀ g x, q (ρ g x) = V.ρ g (q x)) (k : q.ker = pPowMultiples T m) :
     crysCocycles ρ →+ Z1 V.ρ where
-  toFun c := ⟨q ∘ c.1, by
+  toFun c := ⟨q ∘ c.val, by
     have killed : ∀ t : T, p ^ m • q t = 0 := by
       simpa [le, ← map_nsmul, ← cast_smul_eq_nsmul ℤ_[p]] using k.ge
-    refine ⟨continuous_comp hj h q killed c.2, ?_⟩
+    refine ⟨continuous_comp hj h q killed c.property, ?_⟩
     intro g g'
-    simp [apply_mul c.2, e]⟩
+    simp [apply_mul c.property, e]⟩
   map_zero' := Subtype.ext (funext fun _ ↦ q.map_zero)
-  map_add' a b := Subtype.ext (funext fun g ↦ q.map_add (a.1 g) (b.1 g))
+  map_add' a b := Subtype.ext (funext fun g ↦ q.map_add (a.val g) (b.val g))
 
 /-- Let T be finite free over Z_p and potentially crystalline, j an open embedding, q: T → V
 additive and equivariant with kernel p^m T. Then the map `IsPotCrys.reducedCocycle` induced by q on
@@ -108,14 +108,14 @@ lemma IsPotCrys.ker_reducedCocycle : (h.reducedCocycle hj e k).ker =
     apply Subtype.ext
     funext g
     change q (c g) = 0
-    exact (kernel g).2 ⟨b.1 g, congrFun (congrArg Subtype.val hb) g⟩
+    exact (kernel g).2 ⟨b.val g, congrFun (congrArg Subtype.val hb) g⟩
 
 /-- Let Γ be compact, j an open embedding, T finite free over Z_p and potentially crystalline,
 q: T → V onto, equivariant, with kernel p^m T, U ⊂ Γ open. Then q∘Z_f(T) contains the
 coboundaries and a corestriction of each cocycle in q∘Z_f(T|U). -/
 lemma IsPotCrys.holdsCorestrictions [CompactSpace Γ] (o : Surjective q) {U : OpenSubgroup Γ} (hU :
     IsOpenEmbedding (toGp.comp U.subtype)) :
-  V.HoldsCorestrictions U (reducedCocycle (𝒥 := ⟨_, ⟨hU.2⟩⟩) (h.comp _) hU
+  V.HoldsCorestrictions U (reducedCocycle (𝒥 := ⟨_, ⟨hU.isOpen_range⟩⟩) (h.comp _) hU
   (e ·) k).range (h.reducedCocycle hj e k).range := by
   obtain ⟨s, sOne, -, sMem⟩ := exists_coset_section U
   have coboundary (x : T) : V.coboundary (q x) ∈ (h.reducedCocycle hj e k).range := by
@@ -160,7 +160,7 @@ potentially crystalline, u(gy) = r(g)u(y), u(x) = 1. -/
 lemma exists_uniform_trace_sum_eq_jump {p} [ThePrime p] Γ [Group Γ] [𝒥 : OverGp Γ p] n w : ∃ t,
   ∀ {T ι : Type} [AddCommGroup T] [Module ℤ_[p] T] [Fintype ι] (ε : Basis ι ℤ_[p] T) {ρ} x,
   IsCrystallineUpTo (R := ℤ_[p]) n ρ → ∃ z : ι → ℂ_[p], (∀ s, ‖z s‖ ≤ 1) ∧ ∀ γ (r :
-  PadicRep Γ p) (u : T →ₗ[ℤ_[p]] _), (∀ g y, u (ρ g y) = (r.rep g).1 * u y) → u x = 1 →
+  PadicRep Γ p) (u : T →ₗ[ℤ_[p]] _), (∀ g y, u (ρ g y) = (r.rep g).val * u y) → u x = 1 →
   IsPotCrys (matrixRep r.rep) → t * ∑ s, z s * γ (u (ε s)).trace = jump (matrixRep r.rep) γ w := by
   obtain ⟨e, K, H⟩ := Lift.uniform_period_bound Γ n
   replace K := algebraMap_apply _ Bcris BdR e ▸ (K.map _).ne_zero
@@ -177,7 +177,7 @@ lemma exists_uniform_trace_sum_eq_jump {p} [ThePrime p] Γ [Group Γ] [𝒥 : Ov
       ← mul_sub, ← eq_sub_iff_add_eq] using (mk_eq_zero _).1 congr($((p.cast_pow c).trans B) ⟦y⟧)
     cases xi_pow_dvd_iff.1 ⟨_, k⟩
     cases amaxImage.p_pow_mul_mem_of_dvd_mu ⟨_, xi_mul_tau.symm⟩ ⟨a, by simpa [smul_def]⟩
-    convert (thetaAmax ‹_›).2; clear K B H hR
+    convert (thetaAmax ‹_›).property; clear K B H hR
     simp_all [← thetaBPlus_algebraMap_Amax, ← thetaBdR_algebraMap_BPlus, ← algebraMap_apply,
       prime_xi.1]
   use (p ^ (2 * m) * thetaBdR δ * p ^ c)⁻¹; introv hx; choose _ U U' Q hr using H ε hx
@@ -188,7 +188,7 @@ lemma exists_uniform_trace_sum_eq_jump {p} [ThePrime p] Γ [Group Γ] [𝒥 : Ov
   let ⟨y, J⟩ : ∃ y, O.mapMatrix y = (algebraMap ..).mapMatrix Y := ⟨of (1 ⊗ₜ ⟨Y · ·,
     by clear * - hR A I; simp_all [← ext_iff]⟩), ext (by simp [O])⟩
   let D {κ R} (k : κ → ℤ) [Ring R] := diagonal (if w = k · then (1 : R) else 0)
-  let z := W.1 *ᵥ D k *ᵥ W⁻¹ *ᵥ (↑) ∘ ε.repr x
+  let z := W.val *ᵥ D k *ᵥ W⁻¹ *ᵥ (↑) ∘ ε.repr x
   refine ⟨_, fun s ↦ @B (z s) (mulVec (U.map (↑) * y * D k * y.adjugate * U'.map (↑))
     ((↑) ∘ ε.repr x) s) ?_, fun γ r u v o h ↦ ?_⟩
   · erw [O.map_mulVec, ← O.mapMatrix_apply]; simp [↓map_mul, O.map_adjugate, comp_def, ← map_det, *,
@@ -197,16 +197,16 @@ lemma exists_uniform_trace_sum_eq_jump {p} [ThePrime p] Γ [Group Γ] [𝒥 : Ov
         simp only [mapMatrix_apply, Matrix.map_mul, map_map, Units.inv_eq_val_inv, coe_units_inv]
         erw [E, ← mul_assoc]
         simp [hodgeMatrix, D, mul_assoc]) : SemiconjBy (U.map (↑) *
-      (algebraMap ..).mapMatrix Y) ((D k).map O) (W.1 * D k * W.2)), mul_assoc,
+      (algebraMap ..).mapMatrix Y) ((D k).map O) (W.val * D k * W.inv)), mul_assoc,
       mul_adjugate, -mapMatrix_apply, ← U.map_mul, map_smul', -TensorProduct.algebraMap_apply]
   obtain ⟨_, ⟨P, k₁, -, hJ, b, hb, eb⟩, -, β, hβ, eβ⟩ := Finite.of_basis ε,
     h.exists_isHodgeTateFrame (Pi.basisFun ..) γ, hasJumps_of_rows (γ := ofId ..) ε (W.map
-    thetaBdR.1.mapMatrix.1)⁻¹ _ (by exact .of_forall (H.mono fun _ ↦
+    thetaBdR.toRingHom.mapMatrix.toMonoidHom)⁻¹ _ (by exact .of_forall (H.mono fun _ ↦
     inv_mul_apply_of_isHodgeTateFrame ∘ isHodgeTateFrame_of_hodgeMatrix))
   let F (y : T) : Matrix r.Index r.Index ℂ_[p] :=
     (↑P⁻¹ : Matrix r.Index r.Index ℂ_[p]) * (u y).map γ
   suffices ∑ s, thetaBdR _ • F _ = D k₁ * F x by
-    simpa [F, Finset.mul_sum, mul_assoc, P.1.trace_mul_comm, D, o, hJ w, Multiset.count_map,
+    simpa [F, Finset.mul_sum, mul_assoc, P.val.trace_mul_comm, D, o, hJ w, Multiset.count_map,
       ← isUnit_iff, NeZero.ne, AddMonoidHom.map_trace] using! congr((P * $this).trace)
   ext i c
   have entry (y : T) : F y i c = b i (u y *ᵥ Pi.single c 1) := by
@@ -222,7 +222,7 @@ lemma exists_uniform_trace_sum_eq_jump {p} [ThePrime p] Γ [Group Γ] [𝒥 : Ov
   refine (LinearMap.eqOn_span (f := dotProductBilin ℤ _ _ ∘ₗ .pi (.flip .id ∘ ε)) (g := .mulLeft
     .. ∘ₗ .flip .id x) (Set.forall_mem_image.2 fun l e ↦ ?_) (hodgeTateMaps.mem_span_same_weight hβ
     (hodgeTateMaps.pull (φ :=
-    algebraMap ..) ⟨applyVec u _, by simp⟩ (by simp [v]) ⟨_, hb i⟩).2 (β.mem_span _)) :)
+    algebraMap ..) ⟨applyVec u _, by simp⟩ (by simp [v]) ⟨_, hb i⟩).property (β.mem_span _)) :)
   rw [← ε.sum_repr x, map_sum]
   simpa [-toRingHom_ofId, eβ, e.out, D, entrywise, smul_def, diagonal,
     apply_ite, ite_apply, mul_comm] using congr(thetaBdR ($((inv_smul_smul W _ : _ *ᵥ z = _)) l))

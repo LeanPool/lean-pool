@@ -430,7 +430,7 @@ private theorem hparent :
               ![F.q (0 : Fin (4 : ℕ)), F.q a.succ, F.q (a + (1 : Fin (3 : ℕ))).succ,
                 F.q (a + (2 : Fin (3 : ℕ))).succ];
             r (2 : Fin (4 : ℕ)) =
-              C.1.1) := by
+              C.val.val) := by
   classical
   intro C orientation base Rminus Rplus hminus hplus F a hslot r
   rw [← F.parent, hslot]
@@ -763,18 +763,18 @@ theorem P4536T1AFrameB
           2 * (p 0).2 + 2 * (p 2).2 + 2 * (p 3).2 - (p 1).2),
         p 0, p 2, p 3])
     (hslot : F.slot = a + 1)
-    (hchart : C.1.1.1 = 1 → UnitOccurrenceOrientation p 1 orientation)
+    (hchart : C.val.val.1 = 1 → UnitOccurrenceOrientation p 1 orientation)
     (J : ProtoTile) (hfamily : J ∈ RegularTileFamily base (TilingLattice C))
-    (hodo : TileOdometer C.1.1 J (D.functions F.slot false))
+    (hodo : TileOdometer C.val.val J (D.functions F.slot false))
     (hcent : TileCentroid J = TileCentroid (D.tiles F.slot false)) :
     ∃ G : P4458T1BoundaryFrame C orientation base J Rplus
         (D.functions F.slot false) hplus,
-      G.q = p ∧ G.slot = 1 ∧ G.outer.1.1 = F.q a.succ ∧
+      G.q = p ∧ G.slot = 1 ∧ G.outer.val.val = F.q a.succ ∧
       G.tile = D.tiles a true ∧ G.odometer = D.functions a true := by
 -- BODY
   exact (show ∃ G : P4458T1BoundaryFrame C orientation base J Rplus
         (D.functions F.slot false) hplus,
-      G.q = p ∧ G.slot = 1 ∧ G.outer.1.1 = F.q a.succ ∧
+      G.q = p ∧ G.slot = 1 ∧ G.outer.val.val = F.q a.succ ∧
         G.tile = D.tiles a true ∧ G.odometer = D.functions a true from by
       classical
       let r : Fin 4 → CircleCoordinates :=
@@ -785,9 +785,10 @@ theorem P4536T1AFrameB
           hstep
       have hB : r 2 = p 2 := AFrameBDetails.hB C orientation base Rminus Rplus hminus hplus F a p
           hstep
-      have hparent : r 2 = C.1.1 := AFrameBDetails.hparent C orientation base Rminus Rplus hminus
+      have hparent : r 2 = C.val.val :=
+        AFrameBDetails.hparent C orientation base Rminus Rplus hminus
           hplus F a hslot
-      have hpB : p 2 = C.1.1 := hB.symm.trans hparent
+      have hpB : p 2 = C.val.val := hB.symm.trans hparent
       have hposA : 0 < (p 0).1 := (ProperBandCurvatureStructure p hp).1
       let I : GaussianInt := ⟨0, 1⟩
       let w := BandVectors.1 (r 3) (r 2)
@@ -854,7 +855,7 @@ theorem P4536T1AFrameB
           (1 / 2 : ℝ) • GaussianRealPoint
             (BandVectors.1 (p 2) (p 0) + BandVectors.1 (p 0) (p 2)) := AFrameBDetails.hcentRnew C
                 orientation base Rminus Rplus hminus hplus F D a p hA hB hvp hcentRK
-      have hslotpos : 0 < (F.q F.slot.succ).1 := F.parent ▸ C.2
+      have hslotpos : 0 < (F.q F.slot.succ).1 := F.parent ▸ C.property
       rcases D.slopes F.slot false with hzJ | ⟨rootJ, sJ, hrootJ, hsJ, hreJ, himJ⟩
       · have : (F.q F.slot.succ).1 = 0 := hzJ
         omega

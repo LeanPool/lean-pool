@@ -138,30 +138,30 @@ theorem measurableSet_crossingVertex_eq (π : RoadPair P g n) (cA cB : RoadCopy 
   let _ := worldMeasurableSpace π.U Λ
   have hRA := copyMeasurable_walk π cA
   have hRB := copyMeasurable_walk π cB
-  have hAt (k : ℤ) : Measurable (fun x : World π.U Λ => (copyWalk π cA x).1.2 k) :=
+  have hAt (k : ℤ) : Measurable (fun x : World π.U Λ => (copyWalk π cA x).val.2 k) :=
     (continuous_eval_const (k : ℝ)).measurable.comp (measurable_snd.comp hRA)
-  have hBt (k : ℤ) : Measurable (fun x : World π.U Λ => (copyWalk π cB x).1.2 k) :=
+  have hBt (k : ℤ) : Measurable (fun x : World π.U Λ => (copyWalk π cB x).val.2 k) :=
     (continuous_eval_const (k : ℝ)).measurable.comp (measurable_snd.comp hRB)
-  have hAv (k : ℤ) : Measurable (fun x : World π.U Λ => (copyWalk π cA x).1.1 k) :=
+  have hAv (k : ℤ) : Measurable (fun x : World π.U Λ => (copyWalk π cA x).val.1 k) :=
     Roads.measurable_walkVertex hRA (measurable_const (a := k))
-  have hBv (k : ℤ) : Measurable (fun x : World π.U Λ => (copyWalk π cB x).1.1 k) :=
+  have hBv (k : ℤ) : Measurable (fun x : World π.U Λ => (copyWalk π cB x).val.1 k) :=
     Roads.measurable_walkVertex hRB (measurable_const (a := k))
   have hokB (kA kB : ℤ) : MeasurableSet {x : World π.U Λ |
-      (copyWalk π cB x).1.1 kB = (copyWalk π cA x).1.1 kA ∧
-        |(copyWalk π cB x).1.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000)} :=
+      (copyWalk π cB x).val.1 kB = (copyWalk π cA x).val.1 kA ∧
+        |(copyWalk π cB x).val.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000)} :=
     (measurableSet_eq_fun (hBv kB) (hAv kA)).inter
       (measurableSet_le (continuous_abs.measurable.comp ((hBt kB).sub_const _)) measurable_const)
   have hokA (kA : ℤ) : MeasurableSet {x : World π.U Λ |
-      |(copyWalk π cA x).1.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) / 1000) ∧
-        ∃ kB, (copyWalk π cB x).1.1 kB = (copyWalk π cA x).1.1 kA ∧
-          |(copyWalk π cB x).1.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000)} := by
-    have hex : MeasurableSet {x : World π.U Λ | ∃ kB, (copyWalk π cB x).1.1 kB = (copyWalk π cA
-    x).1.1 kA ∧
-        |(copyWalk π cB x).1.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000)} := by
-      have : {x : World π.U Λ | ∃ kB, (copyWalk π cB x).1.1 kB = (copyWalk π cA x).1.1 kA ∧
-          |(copyWalk π cB x).1.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000)} =
-          ⋃ kB : ℤ, {x : World π.U Λ | (copyWalk π cB x).1.1 kB = (copyWalk π cA x).1.1 kA ∧
-            |(copyWalk π cB x).1.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000)} := by
+      |(copyWalk π cA x).val.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) / 1000) ∧
+        ∃ kB, (copyWalk π cB x).val.1 kB = (copyWalk π cA x).val.1 kA ∧
+          |(copyWalk π cB x).val.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000)} := by
+    have hex : MeasurableSet {x : World π.U Λ | ∃ kB, (copyWalk π cB x).val.1 kB = (copyWalk π cA
+    x).val.1 kA ∧
+        |(copyWalk π cB x).val.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000)} := by
+      have : {x : World π.U Λ | ∃ kB, (copyWalk π cB x).val.1 kB = (copyWalk π cA x).val.1 kA ∧
+          |(copyWalk π cB x).val.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000)} =
+          ⋃ kB : ℤ, {x : World π.U Λ | (copyWalk π cB x).val.1 kB = (copyWalk π cA x).val.1 kA ∧
+            |(copyWalk π cB x).val.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000)} := by
         ext x; simp
       rw [this]
       exact MeasurableSet.iUnion (hokB kA)

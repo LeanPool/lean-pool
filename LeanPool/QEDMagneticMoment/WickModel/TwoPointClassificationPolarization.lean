@@ -48,7 +48,7 @@ def constFlavoring (f : Fin 3) : Flavoring gauge2 := ⟨fun _ => f, fun _ h => a
 /-- The constant flavoring gives every vertex fermion field the flavor `f`. -/
 @[simp]
 theorem constFlavoring_apply (f : Fin 3) (t : Wick.FermionVertex gauge2) :
-    (constFlavoring f).1 t = f := rfl
+    (constFlavoring f).val t = f := rfl
 
 /-- The constant flavorings are distinct. -/
 theorem constFlavoring_injective : Function.Injective constFlavoring := fun _ _ h =>
@@ -65,14 +65,14 @@ theorem trace_mul_mul_mul_rotate (A B C D : Matrix (Fin 4) (Fin 4) ℂ) :
 /-- If the external photons are contracted with the photon fields of `a` and `b`, there is no
 internal photon line. -/
 theorem isEmpty_photonLine_of_two {nf : ℕ} {C : Contraction nf 2 gauge2} {a b : Fin 2}
-    (hab : a ≠ b) (h0 : C.1.2 (.inl 0) = .inr (ps2 a)) (h1 : C.1.2 (.inl 1) = .inr (ps2 b)) :
+    (hab : a ≠ b) (h0 : C.val.2 (.inl 0) = .inr (ps2 a)) (h1 : C.val.2 (.inl 1) = .inr (ps2 b)) :
     IsEmpty (PhotonLine C) :=
   ⟨fun g => by
     obtain ⟨s, s', hs, -⟩ := g
     rcases ps2_eq_or a b hab s with rfl | rfl
-    · rw [← h0, (C.2 _).1] at hs
+    · rw [← h0, (C.property _).1] at hs
       exact Sum.inl_ne_inr hs
-    · rw [← h1, (C.2 _).1] at hs
+    · rw [← h1, (C.property _).1] at hs
       exact Sum.inl_ne_inr hs⟩
 
 /-- The contraction `C` of two gauge vertices is the vacuum polarization loop in which the
@@ -81,8 +81,8 @@ the `Ψ` of vertex `0` with the `Ψ_bar` of vertex `1` (and then the `Ψ` of `1`
 `0`):
 one closed fermion loop through both vertices. -/
 def IsPolarizationLoop (C : Contraction 0 2 gauge2) (a b : Fin 2) : Prop :=
-  a ≠ b ∧ C.1.2 (.inl 0) = .inr (ps2 a) ∧ C.1.2 (.inl 1) = .inr (ps2 b) ∧
-    C.1.1 (.inr (fv2 0)) = .inr (fv2 1)
+  a ≠ b ∧ C.val.2 (.inl 0) = .inr (ps2 a) ∧ C.val.2 (.inl 1) = .inr (ps2 b) ∧
+    C.val.1 (.inr (fv2 0)) = .inr (fv2 1)
 
 namespace IsPolarizationLoop
 
@@ -91,29 +91,29 @@ variable {C : Contraction 0 2 gauge2} {a b : Fin 2}
 /-- The two external photons attach at different vertices. -/
 theorem ne (hC : IsPolarizationLoop C a b) : a ≠ b := hC.1
 /-- `A(z₁)` is contracted with the photon field of `a`. -/
-theorem photon_zero (hC : IsPolarizationLoop C a b) : C.1.2 (.inl 0) = .inr (ps2 a) := hC.2.1
+theorem photon_zero (hC : IsPolarizationLoop C a b) : C.val.2 (.inl 0) = .inr (ps2 a) := hC.2.1
 /-- `A(z₂)` is contracted with the photon field of `b`. -/
-theorem photon_one (hC : IsPolarizationLoop C a b) : C.1.2 (.inl 1) = .inr (ps2 b) := hC.2.2.1
+theorem photon_one (hC : IsPolarizationLoop C a b) : C.val.2 (.inl 1) = .inr (ps2 b) := hC.2.2.1
 /-- The `Ψ` of vertex `0` is contracted with the `Ψ_bar` of vertex `1`. -/
-theorem psi_zero (hC : IsPolarizationLoop C a b) : C.1.1 (.inr (fv2 0)) = .inr (fv2 1) :=
+theorem psi_zero (hC : IsPolarizationLoop C a b) : C.val.1 (.inr (fv2 0)) = .inr (fv2 1) :=
   hC.2.2.2
 
 /-- The `Ψ` of vertex `1` is contracted with the `Ψ_bar` of vertex `0`. -/
-theorem psi_one (hC : IsPolarizationLoop C a b) : C.1.1 (.inr (fv2 1)) = .inr (fv2 0) := by
-  rcases h : C.1.1 (.inr (fv2 1)) with i | t
+theorem psi_one (hC : IsPolarizationLoop C a b) : C.val.1 (.inr (fv2 1)) = .inr (fv2 0) := by
+  rcases h : C.val.1 (.inr (fv2 1)) with i | t
   · exact i.elim0
   · rcases fv2_eq_or 0 1 (by decide) t with rfl | rfl
     · rfl
-    · have := Sum.inr_injective (C.1.1.injective (h.trans hC.psi_zero.symm))
+    · have := Sum.inr_injective (C.val.1.injective (h.trans hC.psi_zero.symm))
       exact absurd (fv2_injective this) (by decide)
 
 /-- The photon field of `a` is contracted with `A(z₁)`. -/
-theorem photon_a (hC : IsPolarizationLoop C a b) : C.1.2 (.inr (ps2 a)) = .inl 0 := by
-  rw [← hC.photon_zero, (C.2 _).1]
+theorem photon_a (hC : IsPolarizationLoop C a b) : C.val.2 (.inr (ps2 a)) = .inl 0 := by
+  rw [← hC.photon_zero, (C.property _).1]
 
 /-- The photon field of `b` is contracted with `A(z₂)`. -/
-theorem photon_b (hC : IsPolarizationLoop C a b) : C.1.2 (.inr (ps2 b)) = .inl 1 := by
-  rw [← hC.photon_one, (C.2 _).1]
+theorem photon_b (hC : IsPolarizationLoop C a b) : C.val.2 (.inr (ps2 b)) = .inl 1 := by
+  rw [← hC.photon_one, (C.property _).1]
 
 /-- There is no internal photon line. -/
 theorem isEmpty_photonLine (hC : IsPolarizationLoop C a b) : IsEmpty (PhotonLine C) :=
@@ -127,11 +127,11 @@ def line1 (hC : IsPolarizationLoop C a b) : FermionLine C := ⟨fv2 1, by simp [
 
 /-- The line `line0` is indexed by the `Ψ` of vertex `0`. -/
 @[simp]
-theorem line0_val (hC : IsPolarizationLoop C a b) : hC.line0.1 = fv2 0 := rfl
+theorem line0_val (hC : IsPolarizationLoop C a b) : hC.line0.val = fv2 0 := rfl
 
 /-- The line `line1` is indexed by the `Ψ` of vertex `1`. -/
 @[simp]
-theorem line1_val (hC : IsPolarizationLoop C a b) : hC.line1.1 = fv2 1 := rfl
+theorem line1_val (hC : IsPolarizationLoop C a b) : hC.line1.val = fv2 1 := rfl
 
 /-- The line `line0` starts at vertex `1`. -/
 @[simp]
@@ -146,20 +146,20 @@ theorem tail_line1 (hC : IsPolarizationLoop C a b) : hC.line1.tail = fv2 0 :=
 /-- The line `line0` runs from vertex `1` to vertex `0`. -/
 theorem ends_line0 (hC : IsPolarizationLoop C a b) :
     Line.ends (.inl hC.line0 : Line C) = (1, 0) := by
-  change (hC.line0.tail.1, hC.line0.1.1) = (1, 0)
+  change (hC.line0.tail.val, hC.line0.val.val) = (1, 0)
   rw [tail_line0]
   rfl
 
 /-- The line `line1` runs from vertex `0` to vertex `1`. -/
 theorem ends_line1 (hC : IsPolarizationLoop C a b) :
     Line.ends (.inl hC.line1 : Line C) = (0, 1) := by
-  change (hC.line1.tail.1, hC.line1.1.1) = (0, 1)
+  change (hC.line1.tail.val, hC.line1.val.val) = (0, 1)
   rw [tail_line1]
   rfl
 
 /-- The two fermion lines are distinct. -/
 theorem line0_ne_line1 (hC : IsPolarizationLoop C a b) : hC.line0 ≠ hC.line1 := fun h =>
-  (by decide : (0 : Fin 2) ≠ 1) (congrArg (fun f : FermionLine C => f.1.1) h)
+  (by decide : (0 : Fin 2) ≠ 1) (congrArg (fun f : FermionLine C => f.val.val) h)
 
 /-- The internal fermion lines are the two lines of the loop. -/
 theorem fermionLine_cases (hC : IsPolarizationLoop C a b) (f : FermionLine C) :
@@ -226,8 +226,8 @@ theorem externalMomentum_zero (hC : IsPolarizationLoop C a b) (pOut pIn : Fin 0 
     (kIn : Fin 2 → Fin 4 → ℝ) :
     externalMomentum C pOut pIn kIn 0 =
       (if a = 0 then kIn 0 else 0) + (if b = 0 then kIn 1 else 0) := by
-  have h : ∀ (j : Fin 2) (c : Fin 2), C.1.2 (.inl j) = .inr (ps2 c) →
-      ((∃ s : Wick.PhotonSlot gauge2, s.1 = 0 ∧ C.1.2 (.inl j) = .inr s) ↔ c = 0) :=
+  have h : ∀ (j : Fin 2) (c : Fin 2), C.val.2 (.inl j) = .inr (ps2 c) →
+      ((∃ s : Wick.PhotonSlot gauge2, s.1 = 0 ∧ C.val.2 (.inl j) = .inr s) ↔ c = 0) :=
     fun j c hj => by
       rw [hj]
       constructor
@@ -257,7 +257,7 @@ theorem lineMomentum_line1 (hC : IsPolarizationLoop C a b) (pOut pIn : Fin 0 →
 
 /-- **The flavorings preserved by the closed loop** are the constant ones. -/
 theorem preserves_iff (hC : IsPolarizationLoop C a b) (φ : Flavoring gauge2) :
-    Preserves C φ ↔ φ = constFlavoring (φ.1 (fv2 0)) := by
+    Preserves C φ ↔ φ = constFlavoring (φ.val (fv2 0)) := by
   constructor
   · intro hφ
     have h := hφ (.inr (fv2 0))
@@ -271,7 +271,7 @@ theorem preserves_iff (hC : IsPolarizationLoop C a b) (φ : Flavoring gauge2) :
     rw [hφ]
     rcases x with i | t
     · exact i.elim0
-    · rcases h : C.1.1 (.inr t) with i | s
+    · rcases h : C.val.1 (.inr t) with i | s
       · exact i.elim0
       · rfl
 
@@ -308,7 +308,7 @@ theorem sum_preserves (hC : IsPolarizationLoop C a b) {M : Type*} [AddCommMonoid
     [DecidablePred (Preserves C)] (F : Flavoring gauge2 → M) :
     ∑ φ ∈ (Finset.univ : Finset (Flavoring gauge2)).filter (Preserves C), F φ =
       ∑ f : Fin 3, F (constFlavoring f) := by
-  refine Finset.sum_nbij' (fun φ => φ.1 (fv2 0)) constFlavoring (fun _ _ => Finset.mem_univ _)
+  refine Finset.sum_nbij' (fun φ => φ.val (fv2 0)) constFlavoring (fun _ _ => Finset.mem_univ _)
     (fun f _ => Finset.mem_filter.mpr ⟨Finset.mem_univ _, (hC.preserves_iff _).mpr rfl⟩)
     (fun φ hφ => ((hC.preserves_iff φ).mp (Finset.mem_filter.mp hφ).2).symm) (fun f _ => rfl)
     (fun φ hφ => by rw [← (hC.preserves_iff φ).mp (Finset.mem_filter.mp hφ).2])
@@ -428,28 +428,28 @@ polarization loops. With the externals attached there is no internal photon line
 contraction has a fermion line joining the two vertices, which closes into one fermion loop. -/
 theorem IsOnePI.exists_isPolarizationLoop {C : Contraction 0 2 gauge2} (hC : IsOnePI C) :
     ∃ a b, IsPolarizationLoop C a b := by
-  have hext : ∀ j, ∃ a, C.1.2 (.inl j) = .inr (ps2 a) := fun j => by
-    rcases h : C.1.2 (.inl j) with i | s
+  have hext : ∀ j, ∃ a, C.val.2 (.inl j) = .inr (ps2 a) := fun j => by
+    rcases h : C.val.2 (.inl j) with i | s
     · exact absurd h (hC.1.2 j i)
     · exact ⟨s.1, by rw [ps2_fst_eq]⟩
   obtain ⟨a, ha⟩ := hext 0
   obtain ⟨b, hb⟩ := hext 1
   have hab : a ≠ b := by
     rintro rfl
-    exact absurd (Sum.inl_injective (C.1.2.injective (ha.trans hb.symm))) (by decide)
+    exact absurd (Sum.inl_injective (C.val.2.injective (ha.trans hb.symm))) (by decide)
   have := isEmpty_photonLine_of_two hab ha hb
   obtain ⟨f₁, -, -, h₁, -⟩ := hC.exists_crosses_ne (v := 0) (w := 1) (by decide)
   rcases f₁ with ⟨t, ht⟩ | g
   swap
   · exact isEmptyElim g
-  obtain ⟨s, hs⟩ : ∃ s, C.1.1 (.inr t) = .inr s := by
-    rcases h : C.1.1 (.inr t) with i | s
+  obtain ⟨s, hs⟩ : ∃ s, C.val.1 (.inr t) = .inr s := by
+    rcases h : C.val.1 (.inr t) with i | s
     · exact i.elim0
     · exact ⟨s, rfl⟩
   have hst : s ≠ t := by
     intro h
     apply h₁.1
-    change (FermionLine.tail ⟨t, ht⟩).1 = t.1
+    change (FermionLine.tail ⟨t, ht⟩).val = t.val
     rw [FermionLine.tail_eq hs, h]
   refine ⟨a, b, hab, ha, hb, ?_⟩
   rcases fv2_eq_or 0 1 (by decide) t with rfl | rfl
@@ -457,10 +457,10 @@ theorem IsOnePI.exists_isPolarizationLoop {C : Contraction 0 2 gauge2} (hC : IsO
     · exact absurd rfl hst
     · exact hs
   · obtain rfl : s = fv2 0 := (fv2_eq_or 0 1 (by decide) s).resolve_right hst
-    rcases h : C.1.1 (.inr (fv2 0)) with i | u
+    rcases h : C.val.1 (.inr (fv2 0)) with i | u
     · exact i.elim0
     · rcases fv2_eq_or 0 1 (by decide) u with rfl | rfl
-      · exact absurd (fv2_injective (Sum.inr_injective (C.1.1.injective (h.trans hs.symm))))
+      · exact absurd (fv2_injective (Sum.inr_injective (C.val.1.injective (h.trans hs.symm))))
           (by decide)
       · rfl
 

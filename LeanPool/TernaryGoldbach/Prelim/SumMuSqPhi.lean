@@ -114,7 +114,7 @@ theorem rad_pos {n : ℕ} (hn : n ≠ 0) : 0 < rad n :=
 theorem dvd_rad_pow {n N : ℕ} (hn : n ≠ 0) (hN : n ≤ N) : n ∣ rad n ^ N := by
   rw [← Nat.factorization_le_iff_dvd hn (pow_ne_zero _ (rad_pos hn).ne')]
   intro p
-  rw [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul]
+  rw [Nat.factorization_pow, smul_apply, smul_eq_mul]
   by_cases hp : p ∈ n.primeFactors
   · have h1 : (rad n).factorization p = 1 := by
       have hsq := squarefree_rad n

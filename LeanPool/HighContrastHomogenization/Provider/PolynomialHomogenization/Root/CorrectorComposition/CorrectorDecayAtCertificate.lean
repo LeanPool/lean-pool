@@ -98,7 +98,7 @@ theorem exists_correctorDecay_of_reconciledRootGoodScaleOn (d : ℕ) [NeZero d] 
                   ENNReal.ofReal r⁻¹ *
                     negOneNorm (ellipsoid abar r)
                       (fun y ↦ matVecMul (matSqrt (symmPart abar))⁻¹
-                        (matVecMul ((a.1 y : Mat d) - skewPart abar)
+                        (matVecMul ((a.val y : Mat d) - skewPart abar)
                             (e + gradPhi e a y) -
                           matVecMul (symmPart abar) e)) ≤
                   ENNReal.ofReal

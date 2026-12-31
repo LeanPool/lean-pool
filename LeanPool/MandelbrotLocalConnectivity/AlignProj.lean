@@ -148,13 +148,13 @@ theorem mark_of_is (hRM : Ident.RiemannMapping) (hU : CoverFacts.PlaneUnif)
 `P^t`.
 -/
 theorem push_rd (hDC : Pseudo.DiskChart) {t : ℕ} (ht : t ≤ 8 * X.p) {ℓ : X.B.Leaf}
-    (hℓ : Hor X.B ℓ) {r : ℕ × ℕ} (hr : r ∈ runs X.Z (Ct X.R t) ℓ.1)
-    (hγ : OPath (⋃ i, KK X.K X.p i) fun u => X.F^[t] (run X.Z ℓ.1 r.1 r.2 u)) :
-    AlignM.Rd X.mkk (AlignM.DT X.a X.p 0) (fun u => X.F^[t] (run X.Z ℓ.1 r.1 r.2 u))
+    (hℓ : Hor X.B ℓ) {r : ℕ × ℕ} (hr : r ∈ runs X.Z (Ct X.R t) ℓ.val)
+    (hγ : OPath (⋃ i, KK X.K X.p i) fun u => X.F^[t] (run X.Z ℓ.val r.1 r.2 u)) :
+    AlignM.Rd X.mkk (AlignM.DT X.a X.p 0) (fun u => X.F^[t] (run X.Z ℓ.val r.1 r.2 u))
       ((⟨(MLC.f X.a)^[t], (Prim.f_cont X.a).iterate t⟩ : C(ℂ, ℂ)).comp
-        (rep (X.kk (8 * X.p) t) (AlignM.DT X.a X.p t) (run X.Z ℓ.1 r.1 r.2))) :=
+        (rep (X.kk (8 * X.p) t) (AlignM.DT X.a X.p t) (run X.Z ℓ.val r.1 r.2))) :=
   by
-  obtain ⟨h1, h2⟩ := X.Z.run_path X.T X.H hDC ℓ.2 (X.hor_some hℓ) ht hr
+  obtain ⟨h1, h2⟩ := X.Z.run_path X.T X.H hDC ℓ.property (X.hor_some hℓ) ht hr
   have h3 :=
     Act.rep_spec (AlignM.Rd.exists_ (X.hmk.idn (8 * X.p) le_rfl t ht) (X.lands t) h1 h2)
   have h4 := X.hmk.push le_rfl ht le_rfl h1.avoid h2 h3
@@ -176,7 +176,7 @@ theorem seg_mark' (hRM : Ident.RiemannMapping) (hU : CoverFacts.PlaneUnif)
     (hI : Is X.E b α) {γ : ℝ → ℂ} (hb : b.Joins γ)
     (hγ :
       OHomV X.U (⋃ i, KK X.K X.p i)
-        (fun u => X.F^[t] (run X.Z ℓ.1 (nrun X.Z t ℓ.1 n).1 (nrun X.Z t ℓ.1 n).2 u)) γ) :
+        (fun u => X.F^[t] (run X.Z ℓ.val (nrun X.Z t ℓ.val n).1 (nrun X.Z t ℓ.val n).2 u)) γ) :
     Hom (X.M.Fl 0) ((X.M.it t).comp (X.ts t ℓ n)) (X.mark α) :=
   by
   have h1 := push_rd X hDC ht hℓ (nrun_runs X.Z hn) hγ.ohom.left
@@ -186,7 +186,7 @@ theorem seg_mark' (hRM : Ident.RiemannMapping) (hU : CoverFacts.PlaneUnif)
       AlignM.inc.comp
         ((⟨(MLC.f X.a)^[t], (Prim.f_cont X.a).iterate t⟩ : C(ℂ, ℂ)).comp
           (rep (X.kk (8 * X.p) t) (AlignM.DT X.a X.p t)
-            (run X.Z ℓ.1 (nrun X.Z t ℓ.1 n).1 (nrun X.Z t ℓ.1 n).2))) :=
+            (run X.Z ℓ.val (nrun X.Z t ℓ.val n).1 (nrun X.Z t ℓ.val n).2))) :=
     ContinuousMap.ext fun u => AlignM.it_coe X.a t _
   exact e ▸ h2
 
@@ -198,7 +198,7 @@ theorem seg_mark (hRM : Ident.RiemannMapping) (hU : CoverFacts.PlaneUnif)
     (hI : Is X.E b α) {γ : ℝ → ℂ} (hb : b.Joins γ)
     (hγ :
       ∀ u ∈ Ioo (0 : ℝ) 1,
-        γ u = X.F^[t] (run X.Z ℓ.1 (nrun X.Z t ℓ.1 n).1 (nrun X.Z t ℓ.1 n).2 u)) :
+        γ u = X.F^[t] (run X.Z ℓ.val (nrun X.Z t ℓ.val n).1 (nrun X.Z t ℓ.val n).2 u)) :
     Hom (X.M.Fl 0) ((X.M.it t).comp (X.ts t ℓ n)) (X.mark α) :=
   seg_mark' X hRM hU hDC hL ht hℓ hn hI hb
     ((eqv_hom X.T.cov hb hb (Arc.Eqv.refl b)).congr hγ fun _ _ => rfl)

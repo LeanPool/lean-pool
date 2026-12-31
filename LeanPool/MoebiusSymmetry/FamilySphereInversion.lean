@@ -63,7 +63,7 @@ theorem family_sphere_inversion_proportional {m : ℕ} (hm : 0 < m) {α β c : �
       (star c ^ m * (c * star c)) (c ^ m * (c * star c))
       (star c ^ m * star β) (c ^ m * β)).1
     change (inversionFamily m β c).coeff (exponent m 0) = _ at hcoef
-    rw [he, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at hcoef
+    rw [he, AddMonoidAlgebra.coeff_zero, zero_apply] at hcoef
     exact (mul_ne_zero (pow_ne_zero m (star_ne_zero.mpr hc))
       (mul_ne_zero hc (star_ne_zero.mpr hc))) hcoef.symm
   · intro z hz

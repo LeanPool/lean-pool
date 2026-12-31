@@ -65,7 +65,7 @@ theorem isSmoothSection_of_locally (u : ∀ x : M, E x)
     apply congrArg (fun z : TotalSpace Unit E ↦ (A.chart j z).2)
     exact TotalSpace.mk_cast (F := Unit) (E := E)
       ((A.chart i).proj_symm_apply' hyi)
-      ((A.chart i).toOpenPartialHomeomorph.symm (y, Pi.single k 1)).2
+      ((A.chart i).toOpenPartialHomeomorph.symm (y, Pi.single k 1)).snd
   have hu := congrArg (fun v : Fin (A.rank i) → ℂ ↦ ej (ei.symm v))
     ((Pi.basisFun ℂ (Fin (A.rank i))).sum_repr (ei (u y)))
   simp only [map_sum, map_smul, LinearEquiv.symm_apply_apply, Pi.basisFun_repr] at hu

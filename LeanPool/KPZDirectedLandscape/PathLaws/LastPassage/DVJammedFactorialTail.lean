@@ -27,25 +27,25 @@ theorem configuration_jammed_tail_le_factorial_moment
     {a b δ : ℝ} (μ : Measure (IntervalConfiguration a b))
     [IsProbabilityMeasure μ] (m : ℕ) (_hm : 6 ≤ m)
     (hI : Integrable (fun s : IntervalConfiguration a b =>
-      (((coordinateJammed s.2.1 δ / 3).choose (m / 6) * (m / 6).factorial : ℕ) : ℝ)) μ) :
-    μ.real {s | m ≤ 2 * coordinateJammed s.2.1 δ} ≤
-      (∫ s, (((coordinateJammed s.2.1 δ / 3).choose (m / 6) *
+      (((coordinateJammed s.2.val δ / 3).choose (m / 6) * (m / 6).factorial : ℕ) : ℝ)) μ) :
+    μ.real {s | m ≤ 2 * coordinateJammed s.2.val δ} ≤
+      (∫ s, (((coordinateJammed s.2.val δ / 3).choose (m / 6) *
         (m / 6).factorial : ℕ) : ℝ) ∂μ) / ((m / 6).factorial : ℝ) := by
   -- The half-block event forces the binomial coefficient to be positive.
-  have hsub : {s : IntervalConfiguration a b | m ≤ 2 * coordinateJammed s.2.1 δ} ⊆
+  have hsub : {s : IntervalConfiguration a b | m ≤ 2 * coordinateJammed s.2.val δ} ⊆
       {s | ((m / 6).factorial : ℝ) ≤
-        (((coordinateJammed s.2.1 δ / 3).choose (m / 6) * (m / 6).factorial : ℕ) : ℝ)} := by
+        (((coordinateJammed s.2.val δ / 3).choose (m / 6) * (m / 6).factorial : ℕ) : ℝ)} := by
     intro s hs
-    have hn : m / 6 ≤ coordinateJammed s.2.1 δ / 3 := by
-      change m ≤ 2 * coordinateJammed s.2.1 δ at hs
+    have hn : m / 6 ≤ coordinateJammed s.2.val δ / 3 := by
+      change m ≤ 2 * coordinateJammed s.2.val δ at hs
       omega
-    have hp : 0 < (coordinateJammed s.2.1 δ / 3).choose (m / 6) := Nat.choose_pos hn
+    have hp : 0 < (coordinateJammed s.2.val δ / 3).choose (m / 6) := Nat.choose_pos hn
     exact_mod_cast (Nat.le_mul_of_pos_left (m / 6).factorial hp)
   -- Apply Markov to the nonnegative integrable factorial moment.
   have hp : (0 : ℝ) < ((m / 6).factorial : ℝ) := by positivity
   have hmark := mul_meas_ge_le_integral_of_nonneg
     (μ := μ) (f := fun s : IntervalConfiguration a b =>
-      (((coordinateJammed s.2.1 δ / 3).choose (m / 6) * (m / 6).factorial : ℕ) : ℝ))
+      (((coordinateJammed s.2.val δ / 3).choose (m / 6) * (m / 6).factorial : ℕ) : ℝ))
     (ae_of_all _ fun _ => by positivity) hI ((m / 6).factorial : ℝ)
   have hmeasure := measureReal_mono (μ := μ) hsub (by finiteness)
   apply (le_div_iff₀ hp).2
@@ -68,7 +68,7 @@ theorem configuration_jammed_tail {a c b δ : ℝ} {K K₁ K₂ K₁₂ : ℝ �
     (hb₁ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₁ u v| ≤ b ^ 2)
     (hb₂ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₂ u v| ≤ b ^ 2)
     (hb₁₂ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₁₂ u v| ≤ b ^ 3) :
-    μ.real {s | m ≤ 2 * coordinateJammed s.2.1 δ} ≤
+    μ.real {s | m ≤ 2 * coordinateJammed s.2.val δ} ≤
       (2 * Real.exp 1 * b^4 * δ^3 * (c - a)) ^ (m / 6) := by
   let n := m / 6
   have hn : 1 ≤ n := by dsimp [n]; omega
@@ -104,7 +104,7 @@ theorem configuration_jammed_tail {a c b δ : ℝ} {K K₁ K₂ K₁₂ : ℝ �
   -- Apply the accepted moment theorem directly, including its integrability certificate.
   have hmoment := close_gap_factorial_moment μ n hac hb hδ hcorr hK h₁ h₂ h₁₂ hb₁ hb₂ hb₁₂
   calc
-    _ ≤ (∫ s, (((coordinateJammed s.2.1 δ / 3).choose n * n.factorial : ℕ) : ℝ) ∂μ) /
+    _ ≤ (∫ s, (((coordinateJammed s.2.val δ / 3).choose n * n.factorial : ℕ) : ℝ) ∂μ) /
         (n.factorial : ℝ) := configuration_jammed_tail_le_factorial_moment μ m hm hmoment.1
     _ ≤ (2 * (n : ℝ) * b^4 * δ^3 * (c - a)) ^ n / (n.factorial : ℝ) :=
       div_le_div_of_nonneg_right hmoment.2 hfac.le
@@ -130,7 +130,7 @@ theorem airy_interval_jammed_tail {t a c b δ : ℝ} {K K₁ K₂ K₁₂ : ℝ 
     (hb₂ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₂ u v| ≤ b ^ 2)
     (hb₁₂ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₁₂ u v| ≤ b ^ 3) :
     (μ.map (PathLaws.LastPassage.intervalConfiguration t a c hac)).real
-      {s | m ≤ 2 * coordinateJammed s.2.1 δ} ≤
+      {s | m ≤ 2 * coordinateJammed s.2.val δ} ≤
         (2 * Real.exp 1 * b^4 * δ^3 * (c - a)) ^ (m / 6) := by
   exact configuration_jammed_tail _ m hm hac hb hδ hcorr hK h₁ h₂ h₁₂ hb₁ hb₂ hb₁₂
 

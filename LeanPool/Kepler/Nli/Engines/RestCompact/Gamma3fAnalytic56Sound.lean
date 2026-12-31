@@ -1499,6 +1499,481 @@ private theorem g3_center_mem (lmY1 : Bool) {c : Fin 6 → ℝ} {cSubR cCR : ℝ
         (siMemMul56K hd4_m hw1m)) (siMemMul56K hd5_m hw2m)) hcc) using 1; ring
   exact ⟨hv_m, hd3_m, hd4_m, hd5_m⟩
 
+private theorem g3_body_encl_part1 {b : CBox6} (F : (Fin 6 → ℝ) → ℝ)
+    (hF_c2 : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → ContDiffAt ℝ 2 F x) (i j : Fin 6) (ξ : Fin 6 → ℝ)
+    (hξ : boxMemV2 b ξ) (hij : i = 2 ∨ i = 3 ∨ i = 4 ∨ j = 2 ∨ j = 3 ∨ j = 4)
+    (h0' : ∀ (a k : Fin 6), a = 2 ∨ a = 3 ∨ a = 4 → partial2 k a F ξ = 0) :
+    partial2 j i F ξ = 0 := by
+  rcases hij with rfl | rfl | rfl | rfl | rfl | rfl
+  · exact h0' 2 j (Or.inl rfl)
+  · exact h0' 3 j (Or.inr (Or.inl rfl))
+  · exact h0' 4 j (Or.inr (Or.inr rfl))
+  · rw [partial2_comm (hF_c2 ξ hξ)]; exact h0' 2 i (Or.inl rfl)
+  · rw [partial2_comm (hF_c2 ξ hξ)]; exact h0' 3 i (Or.inr (Or.inl rfl))
+  · rw [partial2_comm (hF_c2 ξ hξ)]; exact h0' 4 i (Or.inr (Or.inr rfl))
+
+private theorem g3_body_encl_part2 {b : CBox6} (lmY1 : Bool) {cSubR : ℝ} {Y1 Y2 : SI}
+    {s23G dD1G : G1} {dBox iSDB : SI} {iUG i82G t2G : G1}
+    (hY1m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem Y1 (x 1))
+    (hY2m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem Y2 (x 5))
+    (hs23m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem s23G.v (x 0 * x 0 + x 1 * x 1 - x 5 * x 5))
+    (hdD1m' : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem dD1G.v (g3DD (x 1) (x 0) (x 5)))
+    (hdBox_mem : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem dBox (g3D (x 0) (x 1) (x 5)))
+    (hdel3 : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < g3D (x 0) (x 1) (x 5))
+    (hu_pos : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))
+    (h82_pos : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < 8 - x 5 * x 5)
+    (hiSDB_mem : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem iSDB (√(g3D (x 0) (x 1) (x 5)))⁻¹)
+    (hiUG_v : ∀ (x : Fin 6 → ℝ),
+          boxMemV2 b x → siMem iUG.v (upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))⁻¹)
+    (hi82G_v : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem i82G.v (8 - x 5 * x 5)⁻¹)
+    (ht2G : G1Encl b
+          (fun x ↦
+            g3AlgR (-(gchi0R + x 5 * gchi1R))
+                ((if lmY1 = true then -(gchi0R + x 0 * gchi1R) else -(4 * mm1 / Real.pi)) -
+                  cSubR)
+                (-(gchi0R + x 1 * gchi1R)) (x 5) (x 0) (x 1) *
+              (√(g3D (x 0) (x 1) (x 5)))⁻¹)
+          t2G) :
+    let w0f : (Fin 6 → ℝ) → ℝ := fun z ↦ (if lmY1 = true then -(gchi0R + z 0 * gchi1R) else -(4 *
+      mm1 / Real.pi)) - cSubR
+    let w1f : (Fin 6 → ℝ) → ℝ := fun z ↦ -(gchi0R + z 1 * gchi1R)
+    let w2f : (Fin 6 → ℝ) → ℝ := fun z ↦ -(gchi0R + z 5 * gchi1R)
+    let g2f : (Fin 6 → ℝ) → ℝ := fun z ↦
+        g3AlgR (w2f z) (w0f z) (w1f z) (z 5) (z 0) (z 1) * (√(g3D (z 0) (z 1) (z 5)))⁻¹ +
+          g3D3 (z 5) (z 0) (z 1) * -gchi1R
+    ∀ (ξ : Fin 6 → ℝ),
+    ∀ (_hξ : boxMemV2 b ξ),
+    siMem
+      (siAddK t2G.p1
+        (siMul56K (siNegK aGchi1)
+          (siMul56K
+            (siNegK
+              (siDblK
+                (siMul56K
+                  (siMul56K (siMul56K Y2 Y1) (siSubK (siDblK dBox) (siMul56K s23G.v dD1G.v)))
+                  (siMul56K i82G.v iUG.v))))
+            iSDB)))
+      (partial1 1 g2f ξ) := by
+  intro w0f w1f w2f g2f ξ hξ
+  have hc_r := g3D3_mul_c1 5 0 1 ξ (hdel3 ξ hξ) (g3_D_sym _ _ _).2
+  have hDsym : g3D (ξ 5) (ξ 1) (ξ 0) = g3D (ξ 0) (ξ 1) (ξ 5) := by
+    unfold g3D upsX
+    ring
+  have hUsym : upsX (ξ 5 * ξ 5) (ξ 1 * ξ 1) (ξ 0 * ξ 0) =
+      upsX (ξ 0 * ξ 0) (ξ 1 * ξ 1) (ξ 5 * ξ 5) := by
+    unfold upsX
+    ring
+  have hd_r : HasDerivAt (fun t => g3D3 (ξ 5) (ξ 0) t * (-gchi1R)) _ (ξ 1) :=
+    ((hd_g3D3_other (hDsym.symm ▸ hdel3 ξ hξ) (hUsym.symm ▸ hu_pos ξ hξ)
+      (h82_pos ξ hξ)).mul_const (-gchi1R)).congr_of_eventuallyEq
+      (Filter.Eventually.of_forall fun t => by dsimp only; rw [g3_d3_sym (ξ 5) t (ξ 0)])
+  unfold g2f
+  rw [partial1_add (ht2G.diff1 ξ hξ) hc_r, partial1EqOfHd hc_r 1 (by
+    simpa [Function.update_self,
+      Function.update_of_ne (by decide : (0 : Fin 6) ≠ 1),
+      Function.update_of_ne (by decide : (5 : Fin 6) ≠ 1)] using hd_r)]
+  refine siMemAddK (ht2G.p1_mem ξ hξ) ?_
+  have h2 := siMemMul56K (siMemNegK aGchi1_mem)
+    (g3_dd_off_mem hdBox_mem hiUG_v hiSDB_mem 5 1 1 0 ξ hξ (hY2m ξ hξ) (hY1m ξ hξ)
+      (by convert hs23m ξ hξ using 1; ring) (by convert hdD1m' ξ hξ using 1; unfold g3DD; ring)
+      (hi82G_v ξ hξ) (by unfold g3D upsX; ring) (by unfold upsX; ring))
+  convert h2 using 1; unfold g3D g3DD upsX; ring
+
+private theorem g3_body_encl_part3 {b : CBox6} (lmY1 : Bool) {cSubR : ℝ} {Y0 Y2 : SI}
+    {s23G dD0G : G1} {dBox iSDB : SI} {iUG i82G t2G : G1}
+    (hY0m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem Y0 (x 0))
+    (hY2m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem Y2 (x 5))
+    (hs23m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem s23G.v (x 0 * x 0 + x 1 * x 1 - x 5 * x 5))
+    (hdD0m' : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem dD0G.v (g3DD (x 0) (x 1) (x 5)))
+    (hdBox_mem : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem dBox (g3D (x 0) (x 1) (x 5)))
+    (hdel3 : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < g3D (x 0) (x 1) (x 5))
+    (hu_pos : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))
+    (h82_pos : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < 8 - x 5 * x 5)
+    (hiSDB_mem : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem iSDB (√(g3D (x 0) (x 1) (x 5)))⁻¹)
+    (hiUG_v : ∀ (x : Fin 6 → ℝ),
+          boxMemV2 b x → siMem iUG.v (upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))⁻¹)
+    (hi82G_v : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem i82G.v (8 - x 5 * x 5)⁻¹)
+    (ht2G : G1Encl b
+          (fun x ↦
+            g3AlgR (-(gchi0R + x 5 * gchi1R))
+                ((if lmY1 = true then -(gchi0R + x 0 * gchi1R) else -(4 * mm1 / Real.pi)) -
+                  cSubR)
+                (-(gchi0R + x 1 * gchi1R)) (x 5) (x 0) (x 1) *
+              (√(g3D (x 0) (x 1) (x 5)))⁻¹)
+          t2G) :
+    let w0f : (Fin 6 → ℝ) → ℝ := fun z ↦ (if lmY1 = true then -(gchi0R + z 0 * gchi1R) else -(4 *
+      mm1 / Real.pi)) - cSubR
+    let w1f : (Fin 6 → ℝ) → ℝ := fun z ↦ -(gchi0R + z 1 * gchi1R)
+    let w2f : (Fin 6 → ℝ) → ℝ := fun z ↦ -(gchi0R + z 5 * gchi1R)
+    let g2f : (Fin 6 → ℝ) → ℝ := fun z ↦
+        g3AlgR (w2f z) (w0f z) (w1f z) (z 5) (z 0) (z 1) * (√(g3D (z 0) (z 1) (z 5)))⁻¹ +
+          g3D3 (z 5) (z 0) (z 1) * -gchi1R
+    ∀ (ξ : Fin 6 → ℝ),
+    ∀ (_hξ : boxMemV2 b ξ),
+    siMem
+      (siAddK t2G.p0
+        (siMul56K (siNegK aGchi1)
+          (siMul56K
+            (siNegK
+              (siDblK
+                (siMul56K
+                  (siMul56K (siMul56K Y2 Y0) (siSubK (siDblK dBox) (siMul56K s23G.v dD0G.v)))
+                  (siMul56K i82G.v iUG.v))))
+            iSDB)))
+      (partial1 0 g2f ξ) := by
+  intro w0f w1f w2f g2f ξ hξ
+  have hc_r := g3D3_mul_c1 5 0 1 ξ (hdel3 ξ hξ) (g3_D_sym _ _ _).2
+  have hd_r := (hd_g3D3_other
+    (by rw [(g3_D_sym _ _ _).2]; exact hdel3 ξ hξ)
+    (by rw [(g3_ups_sym _ _ _).2]; exact hu_pos ξ hξ)
+    (h82_pos ξ hξ)).mul_const (-gchi1R)
+  unfold g2f
+  rw [partial1_add (ht2G.diff1 ξ hξ) hc_r, partial1EqOfHd hc_r 0 (by
+    simpa [Function.update_self,
+      Function.update_of_ne (by decide : (1 : Fin 6) ≠ 0),
+      Function.update_of_ne (by decide : (5 : Fin 6) ≠ 0)] using hd_r)]
+  have h2 := siMemMul56K (siMemNegK aGchi1_mem)
+    (g3_dd_off_mem hdBox_mem hiUG_v hiSDB_mem 5 0 0 1 ξ hξ (hY2m ξ hξ) (hY0m ξ hξ) (hs23m ξ hξ)
+      (by convert hdD0m' ξ hξ using 1; unfold g3DD; ring) (hi82G_v ξ hξ) (g3_D_sym _ _ _).2
+      (g3_ups_sym _ _ _).2)
+  convert siMemAddK (ht2G.p0_mem ξ hξ) h2 using 1; ring
+
+private theorem g3_body_encl_part4 {b : CBox6} (lmY1 : Bool) {cSubR : ℝ} {Y0 Y1 : SI}
+    {s12G dD0G : G1} {dBox iSDB : SI} {iUG i81G t1G : G1}
+    (hY0m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem Y0 (x 0))
+    (hY1m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem Y1 (x 1))
+    (hs12m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem s12G.v (x 0 * x 0 + x 5 * x 5 - x 1 * x 1))
+    (hdD0m' : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem dD0G.v (g3DD (x 0) (x 1) (x 5)))
+    (hdBox_mem : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem dBox (g3D (x 0) (x 1) (x 5)))
+    (hdel3 : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < g3D (x 0) (x 1) (x 5))
+    (hu_pos : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))
+    (h81_pos : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < 8 - x 1 * x 1)
+    (hiSDB_mem : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem iSDB (√(g3D (x 0) (x 1) (x 5)))⁻¹)
+    (hiUG_v : ∀ (x : Fin 6 → ℝ),
+          boxMemV2 b x → siMem iUG.v (upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))⁻¹)
+    (hi81G_v : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem i81G.v (8 - x 1 * x 1)⁻¹)
+    (ht1G : G1Encl b
+          (fun x ↦
+            g3AlgR (-(gchi0R + x 1 * gchi1R))
+                ((if lmY1 = true then -(gchi0R + x 0 * gchi1R) else -(4 * mm1 / Real.pi)) -
+                  cSubR)
+                (-(gchi0R + x 5 * gchi1R)) (x 1) (x 0) (x 5) *
+              (√(g3D (x 0) (x 1) (x 5)))⁻¹)
+          t1G) :
+    let w0f : (Fin 6 → ℝ) → ℝ := fun z ↦ (if lmY1 = true then -(gchi0R + z 0 * gchi1R) else -(4 *
+      mm1 / Real.pi)) - cSubR
+    let w1f : (Fin 6 → ℝ) → ℝ := fun z ↦ -(gchi0R + z 1 * gchi1R)
+    let w2f : (Fin 6 → ℝ) → ℝ := fun z ↦ -(gchi0R + z 5 * gchi1R)
+    let g1f : (Fin 6 → ℝ) → ℝ := fun z ↦
+        g3AlgR (w1f z) (w0f z) (w2f z) (z 1) (z 0) (z 5) * (√(g3D (z 0) (z 1) (z 5)))⁻¹ +
+          g3D3 (z 1) (z 0) (z 5) * -gchi1R
+    ∀ (ξ : Fin 6 → ℝ),
+    ∀ (_hξ : boxMemV2 b ξ),
+    siMem
+      (siAddK t1G.p0
+        (siMul56K (siNegK aGchi1)
+          (siMul56K
+            (siNegK
+              (siDblK
+                (siMul56K
+                  (siMul56K (siMul56K Y1 Y0) (siSubK (siDblK dBox) (siMul56K s12G.v dD0G.v)))
+                  (siMul56K i81G.v iUG.v))))
+            iSDB)))
+      (partial1 0 g1f ξ) := by
+  intro w0f w1f w2f g1f ξ hξ
+  have hc_r := g3D3_mul_c1 1 0 5 ξ (hdel3 ξ hξ) (g3_D_sym _ _ _).1
+  have hd_r := (hd_g3D3_other
+    (by rw [(g3_D_sym _ _ _).1]; exact hdel3 ξ hξ)
+    (by rw [(g3_ups_sym _ _ _).1]; exact hu_pos ξ hξ)
+    (h81_pos ξ hξ)).mul_const (-gchi1R)
+  unfold g1f
+  rw [partial1_add (ht1G.diff1 ξ hξ) hc_r, partial1EqOfHd hc_r 0 (by
+    simpa [Function.update_self,
+      Function.update_of_ne (by decide : (1 : Fin 6) ≠ 0),
+      Function.update_of_ne (by decide : (5 : Fin 6) ≠ 0)] using hd_r)]
+  have h2 := siMemMul56K (siMemNegK aGchi1_mem)
+    (g3_dd_off_mem hdBox_mem hiUG_v hiSDB_mem 1 0 0 5 ξ hξ (hY1m ξ hξ) (hY0m ξ hξ) (hs12m ξ hξ)
+      (hdD0m' ξ hξ) (hi81G_v ξ hξ) (g3_D_sym _ _ _).1 (g3_ups_sym _ _ _).1)
+  convert siMemAddK (ht1G.p0_mem ξ hξ) h2 using 1; ring
+
+private theorem g3_body_encl_part5 {b : CBox6} (lmY1 : Bool) {cSubR : ℝ} {X0 X1 X2 : SI}
+    {s12G dD1G : G1} {dBox iSDB : SI} {iUG i81G t1G : G1}
+    (hX0m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem X0 (x 0 * x 0))
+    (hX1m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem X1 (x 1 * x 1))
+    (hX2m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem X2 (x 5 * x 5))
+    (hs12m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem s12G.v (x 0 * x 0 + x 5 * x 5 - x 1 * x 1))
+    (hdD1m' : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem dD1G.v (g3DD (x 1) (x 0) (x 5)))
+    (hdBox_mem : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem dBox (g3D (x 0) (x 1) (x 5)))
+    (hdel3 : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < g3D (x 0) (x 1) (x 5))
+    (hu_pos : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))
+    (h81_pos : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < 8 - x 1 * x 1)
+    (hiSDB_mem : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem iSDB (√(g3D (x 0) (x 1) (x 5)))⁻¹)
+    (hiUG_v : ∀ (x : Fin 6 → ℝ),
+          boxMemV2 b x → siMem iUG.v (upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))⁻¹)
+    (hi81G_v : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem i81G.v (8 - x 1 * x 1)⁻¹)
+    (ht1G : G1Encl b
+          (fun x ↦
+            g3AlgR (-(gchi0R + x 1 * gchi1R))
+                ((if lmY1 = true then -(gchi0R + x 0 * gchi1R) else -(4 * mm1 / Real.pi)) -
+                  cSubR)
+                (-(gchi0R + x 5 * gchi1R)) (x 1) (x 0) (x 5) *
+              (√(g3D (x 0) (x 1) (x 5)))⁻¹)
+          t1G) :
+    let w0f : (Fin 6 → ℝ) → ℝ := fun z ↦ (if lmY1 = true then -(gchi0R + z 0 * gchi1R) else -(4 *
+      mm1 / Real.pi)) - cSubR
+    let w1f : (Fin 6 → ℝ) → ℝ := fun z ↦ -(gchi0R + z 1 * gchi1R)
+    let w2f : (Fin 6 → ℝ) → ℝ := fun z ↦ -(gchi0R + z 5 * gchi1R)
+    let g1f : (Fin 6 → ℝ) → ℝ := fun z ↦
+        g3AlgR (w1f z) (w0f z) (w2f z) (z 1) (z 0) (z 5) * (√(g3D (z 0) (z 1) (z 5)))⁻¹ +
+          g3D3 (z 1) (z 0) (z 5) * -gchi1R
+    ∀ (ξ : Fin 6 → ℝ),
+    ∀ (_hξ : boxMemV2 b ξ),
+    siMem
+      (siAddK t1G.p1
+        (siMul56K (siNegK aGchi1)
+          (siMul56K
+            (siNegK
+              (siDblK
+                (siMul56K
+                  (siSubK (siMul56K (siSubK (siSubK (siAddK X0 X2) (siDblK X1)) X1) dBox)
+                    (siMul56K (siMul56K X1 s12G.v) dD1G.v))
+                  (siMul56K i81G.v iUG.v))))
+            iSDB)))
+      (partial1 1 g1f ξ) := by
+  intro w0f w1f w2f g1f ξ hξ
+  have hc_r := g3D3_mul_c1 1 0 5 ξ (hdel3 ξ hξ) (g3_D_sym _ _ _).1
+  have hd_r := (hd_g3D3_self
+    (by rw [(g3_D_sym _ _ _).1]; exact hdel3 ξ hξ)
+    (by rw [(g3_ups_sym _ _ _).1]; exact hu_pos ξ hξ)
+    (h81_pos ξ hξ)).mul_const (-gchi1R)
+  unfold g1f
+  rw [partial1_add (ht1G.diff1 ξ hξ) hc_r, partial1EqOfHd hc_r 1 (by
+    simpa [Function.update_self,
+      Function.update_of_ne (by decide : (0 : Fin 6) ≠ 1),
+      Function.update_of_ne (by decide : (5 : Fin 6) ≠ 1)] using hd_r)]
+  have h2 := siMemMul56K (siMemNegK aGchi1_mem)
+    (g3_dd_diag_mem hdBox_mem hiUG_v hiSDB_mem 1 0 5 ξ hξ (hX1m ξ hξ) (hX0m ξ hξ) (hX2m ξ hξ)
+      (hs12m ξ hξ) (hdD1m' ξ hξ) (hi81G_v ξ hξ) (g3_D_sym _ _ _).1 (g3_ups_sym _ _ _).1)
+  convert siMemAddK (ht1G.p1_mem ξ hξ) h2 using 1; ring
+
+private theorem g3_body_encl_part6 {b : CBox6} (lmY1 : Bool) {cSubR : ℝ} {X0 X1 X2 : SI}
+    {s23G dD2G : G1} {dBox iSDB : SI} {iUG i82G t2G : G1}
+    (hX0m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem X0 (x 0 * x 0))
+    (hX1m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem X1 (x 1 * x 1))
+    (hX2m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem X2 (x 5 * x 5))
+    (hs23m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem s23G.v (x 0 * x 0 + x 1 * x 1 - x 5 * x 5))
+    (hdD2m' : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem dD2G.v (g3DD (x 5) (x 0) (x 1)))
+    (hdBox_mem : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem dBox (g3D (x 0) (x 1) (x 5)))
+    (hdel3 : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < g3D (x 0) (x 1) (x 5))
+    (hu_pos : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))
+    (h82_pos : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < 8 - x 5 * x 5)
+    (hiSDB_mem : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem iSDB (√(g3D (x 0) (x 1) (x 5)))⁻¹)
+    (hiUG_v : ∀ (x : Fin 6 → ℝ),
+          boxMemV2 b x → siMem iUG.v (upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))⁻¹)
+    (hi82G_v : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem i82G.v (8 - x 5 * x 5)⁻¹)
+    (ht2G : G1Encl b
+          (fun x ↦
+            g3AlgR (-(gchi0R + x 5 * gchi1R))
+                ((if lmY1 = true then -(gchi0R + x 0 * gchi1R) else -(4 * mm1 / Real.pi)) -
+                  cSubR)
+                (-(gchi0R + x 1 * gchi1R)) (x 5) (x 0) (x 1) *
+              (√(g3D (x 0) (x 1) (x 5)))⁻¹)
+          t2G) :
+    let w0f : (Fin 6 → ℝ) → ℝ := fun z ↦ (if lmY1 = true then -(gchi0R + z 0 * gchi1R) else -(4 *
+      mm1 / Real.pi)) - cSubR
+    let w1f : (Fin 6 → ℝ) → ℝ := fun z ↦ -(gchi0R + z 1 * gchi1R)
+    let w2f : (Fin 6 → ℝ) → ℝ := fun z ↦ -(gchi0R + z 5 * gchi1R)
+    let g2f : (Fin 6 → ℝ) → ℝ := fun z ↦
+        g3AlgR (w2f z) (w0f z) (w1f z) (z 5) (z 0) (z 1) * (√(g3D (z 0) (z 1) (z 5)))⁻¹ +
+          g3D3 (z 5) (z 0) (z 1) * -gchi1R
+    ∀ (ξ : Fin 6 → ℝ),
+    ∀ (_hξ : boxMemV2 b ξ),
+    siMem
+      (siAddK t2G.p2
+        (siMul56K (siNegK aGchi1)
+          (siMul56K
+            (siNegK
+              (siDblK
+                (siMul56K
+                  (siSubK (siMul56K (siSubK (siSubK (siAddK X0 X1) (siDblK X2)) X2) dBox)
+                    (siMul56K (siMul56K X2 s23G.v) dD2G.v))
+                  (siMul56K i82G.v iUG.v))))
+            iSDB)))
+      (partial1 5 g2f ξ) := by
+  intro w0f w1f w2f g2f ξ hξ
+  have hc_r := g3D3_mul_c1 5 0 1 ξ (hdel3 ξ hξ) (g3_D_sym _ _ _).2
+  have hd_r := (hd_g3D3_self
+    (by rw [(g3_D_sym _ _ _).2]; exact hdel3 ξ hξ)
+    (by rw [(g3_ups_sym _ _ _).2]; exact hu_pos ξ hξ)
+    (h82_pos ξ hξ)).mul_const (-gchi1R)
+  unfold g2f
+  rw [partial1_add (ht2G.diff1 ξ hξ) hc_r, partial1EqOfHd hc_r 5 (by
+    simpa [Function.update_self,
+      Function.update_of_ne (by decide : (0 : Fin 6) ≠ 5),
+      Function.update_of_ne (by decide : (1 : Fin 6) ≠ 5)] using hd_r)]
+  have h2 := siMemMul56K (siMemNegK aGchi1_mem)
+    (g3_dd_diag_mem hdBox_mem hiUG_v hiSDB_mem 5 0 1 ξ hξ (hX2m ξ hξ) (hX0m ξ hξ) (hX1m ξ hξ)
+      (hs23m ξ hξ) (hdD2m' ξ hξ) (hi82G_v ξ hξ) (g3_D_sym _ _ _).2 (g3_ups_sym _ _ _).2)
+  convert siMemAddK (ht2G.p2_mem ξ hξ) h2 using 1; ring
+
+private theorem g3_body_encl_part7 {b : CBox6} {cSubR : ℝ} {X0 X1 X2 : SI} {s01G dD0G : G1}
+    {dBox iSDB : SI} {iUG i80G t0G : G1}
+    (hX0m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem X0 (x 0 * x 0))
+    (hX1m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem X1 (x 1 * x 1))
+    (hX2m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem X2 (x 5 * x 5))
+    (hs01m : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem s01G.v (x 1 * x 1 + x 5 * x 5 - x 0 * x 0))
+    (hdD0m' : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem dD0G.v (g3DD (x 0) (x 1) (x 5)))
+    (hdBox_mem : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem dBox (g3D (x 0) (x 1) (x 5)))
+    (hdel3 : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < g3D (x 0) (x 1) (x 5))
+    (hu_pos : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))
+    (h80_pos : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < 8 - x 0 * x 0)
+    (hiSDB_mem : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem iSDB (√(g3D (x 0) (x 1) (x 5)))⁻¹)
+    (hiUG_v : ∀ (x : Fin 6 → ℝ),
+          boxMemV2 b x → siMem iUG.v (upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))⁻¹)
+    (hi80G_v : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → siMem i80G.v (8 - x 0 * x 0)⁻¹) :
+    let w1f : (Fin 6 → ℝ) → ℝ := fun z ↦ -(gchi0R + z 1 * gchi1R)
+    let w2f : (Fin 6 → ℝ) → ℝ := fun z ↦ -(gchi0R + z 5 * gchi1R)
+    ∀ (ξ : Fin 6 → ℝ),
+    ∀ (_hξ : boxMemV2 b ξ),
+    ∀ (_ht0G : G1Encl b
+          (fun x ↦
+            g3AlgR
+                ((if true = true then -(gchi0R + x 0 * gchi1R)
+                  else -(4 * mm1 / Real.pi)) -
+                  cSubR)
+                (-(gchi0R + x 1 * gchi1R)) (-(gchi0R + x 5 * gchi1R)) (x 0) (x 1)
+                (x 5) *
+              (√(g3D (x 0) (x 1) (x 5)))⁻¹)
+          t0G),
+    let w0f : (Fin 6 → ℝ) → ℝ := fun z ↦ (if true = true then -(gchi0R + z 0 * gchi1R) else -(4 *
+      mm1 / Real.pi)) - cSubR
+    let g0f : (Fin 6 → ℝ) → ℝ := fun z ↦
+        g3AlgR (w0f z) (w1f z) (w2f z) (z 0) (z 1) (z 5) * (√(g3D (z 0) (z 1) (z 5)))⁻¹ +
+          if true = true then g3D3 (z 0) (z 1) (z 5) * -gchi1R else 0
+    siMem
+      (siAddK t0G.p0
+        (if true = true then
+          siMul56K (siNegK aGchi1)
+            (siMul56K
+              (siNegK
+                (siDblK
+                  (siMul56K
+                    (siSubK (siMul56K (siSubK (siSubK (siAddK X1 X2) (siDblK X0)) X0) dBox)
+                      (siMul56K (siMul56K X0 s01G.v) dD0G.v))
+                    (siMul56K i80G.v iUG.v))))
+              iSDB)
+        else SI.zero))
+      (partial1 0 g0f ξ) := by
+  intro w1f w2f ξ hξ ht0G w0f g0f
+  · simp only [g0f, ↓reduceIte]
+    have hc_r := g3D3_mul_c1 0 1 5 ξ (hdel3 ξ hξ) rfl
+    have hd_r := (hd_g3D3_self (hdel3 ξ hξ) (hu_pos ξ hξ) (h80_pos ξ hξ)).mul_const (-gchi1R)
+    rw [partial1_add (ht0G.diff1 ξ hξ) hc_r, partial1EqOfHd hc_r 0 (by
+      simpa [Function.update_self, Function.update_of_ne (by decide : (1 : Fin 6) ≠ 0),
+        Function.update_of_ne (by decide : (5 : Fin 6) ≠ 0)] using hd_r)]
+    have h2 := siMemMul56K (siMemNegK aGchi1_mem)
+      (g3_dd_diag_mem hdBox_mem hiUG_v hiSDB_mem 0 1 5 ξ hξ (hX0m ξ hξ) (hX1m ξ hξ) (hX2m ξ hξ)
+        (hs01m ξ hξ) (hdD0m' ξ hξ) (hi80G_v ξ hξ) rfl rfl)
+    convert siMemAddK (ht0G.p0_mem ξ hξ) h2 using 1; ring
+
+private theorem g3_body_encl_part8 {b : CBox6} (lmY1 : Bool)
+    {cSubR cCR : ℝ} {cSubI : SI} (hcS : siMem cSubI cSubR)
+    (hpos : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < x 0 ∧ 0 < x 1 ∧ 0 < x 5)
+    {y0 y1 y2 x0 x1 x2 dD0m dD1m dD2m s12 iSD iUm i80m i81m i82m : SI}
+    (hy0c : siMem y0 (boxMidV2 b 0)) (hy1c : siMem y1 (boxMidV2 b 1))
+    (hy2c : siMem y2 (boxMidV2 b 5)) (hx0c : siMem x0 (boxMidV2 b 0 * boxMidV2 b 0))
+    (hx1c : siMem x1 (boxMidV2 b 1 * boxMidV2 b 1))
+    (hx2c : siMem x2 (boxMidV2 b 5 * boxMidV2 b 5))
+    (hdD0c : siMem dD0m (g3DD (boxMidV2 b 0) (boxMidV2 b 1) (boxMidV2 b 5)))
+    (hdD1c : siMem dD1m (g3DD (boxMidV2 b 1) (boxMidV2 b 0) (boxMidV2 b 5)))
+    (hdD2c : siMem dD2m (g3DD (boxMidV2 b 5) (boxMidV2 b 0) (boxMidV2 b 1)))
+    (hdel3 : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < g3D (x 0) (x 1) (x 5))
+    (hu_pos : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))
+    (h80_pos : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < 8 - x 0 * x 0)
+    (h81_pos : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < 8 - x 1 * x 1)
+    (h82_pos : ∀ (x : Fin 6 → ℝ), boxMemV2 b x → 0 < 8 - x 5 * x 5)
+    (hiSD_mem : siMem iSD (√(g3D (boxMidV2 b 0) (boxMidV2 b 1) (boxMidV2 b 5)))⁻¹)
+    (hiUm_mem : siMem iUm
+          (upsX (boxMidV2 b 0 * boxMidV2 b 0) (boxMidV2 b 1 * boxMidV2 b 1)
+              (boxMidV2 b 5 * boxMidV2 b 5))⁻¹)
+    (hi80m_mem : siMem i80m (8 - boxMidV2 b 0 * boxMidV2 b 0)⁻¹)
+    (hi81m_mem : siMem i81m (8 - boxMidV2 b 1 * boxMidV2 b 1)⁻¹)
+    (hi82m_mem : siMem i82m (8 - boxMidV2 b 5 * boxMidV2 b 5)⁻¹) (hm : boxMemV2 b (boxMidV2 b)) :
+    let c : Fin 6 → ℝ := boxMidV2 b
+    let F : (Fin 6 → ℝ) → ℝ := gamma3fTarget lmY1 cSubR cCR
+    let fSimp : (Fin 6 → ℝ) → ℝ := g3fSimp lmY1 cSubR cCR
+    ∀ (_hfirst : have fSimp := g3fSimp lmY1 cSubR cCR;
+        have w0f := fun z ↦
+          (if lmY1 = true then -(gchi0R + z 0 * gchi1R) else -(4 * mm1 / Real.pi)) -
+            cSubR;
+        have w1f := fun z ↦ -(gchi0R + z 1 * gchi1R);
+        have w2f := fun z ↦ -(gchi0R + z 5 * gchi1R);
+        have g0f := fun z ↦
+          g3AlgR (w0f z) (w1f z) (w2f z) (z 0) (z 1) (z 5) *
+              (√(g3D (z 0) (z 1) (z 5)))⁻¹ +
+            if lmY1 = true then g3D3 (z 0) (z 1) (z 5) * -gchi1R else 0;
+        have g1f := fun z ↦
+          g3AlgR (w1f z) (w0f z) (w2f z) (z 1) (z 0) (z 5) *
+              (√(g3D (z 0) (z 1) (z 5)))⁻¹ +
+            g3D3 (z 1) (z 0) (z 5) * -gchi1R;
+        have g2f := fun z ↦
+          g3AlgR (w2f z) (w0f z) (w1f z) (z 5) (z 0) (z 1) *
+              (√(g3D (z 0) (z 1) (z 5)))⁻¹ +
+            g3D3 (z 5) (z 0) (z 1) * -gchi1R;
+        ∀ (z : Fin 6 → ℝ),
+          0 < z 0 ∧ 0 < z 1 ∧ 0 < z 5 →
+            0 < g3D (z 0) (z 1) (z 5) →
+              0 < upsX (z 0 * z 0) (z 1 * z 1) (z 5 * z 5) →
+                0 < 8 - z 0 * z 0 →
+                  0 < 8 - z 1 * z 1 →
+                    0 < 8 - z 5 * z 5 →
+                      partial1 0 fSimp z = g0f z ∧
+                        partial1 1 fSimp z = g1f z ∧ partial1 5 fSimp z = g2f z),
+    ∀ (_hP1_1_pt : ∀ (z : Fin 6 → ℝ),
+          0 < z 0 ∧ 0 < z 1 ∧ 0 < z 5 →
+            0 < g3D (z 0) (z 1) (z 5) →
+              0 < upsX (z 0 * z 0) (z 1 * z 1) (z 5 * z 5) →
+                0 < 8 - z 0 * z 0 →
+                  0 < 8 - z 1 * z 1 →
+                    0 < 8 - z 5 * z 5 →
+                      partial1 1 (g3fSimp lmY1 cSubR cCR) z =
+                        (fun z ↦
+                            g3AlgR ((fun z ↦ -(gchi0R + z 1 * gchi1R)) z)
+                                  ((fun z ↦
+                                      (if lmY1 = true then -(gchi0R + z 0 * gchi1R)
+                                        else -(4 * mm1 / Real.pi)) -
+                                        cSubR)
+                                    z)
+                                  ((fun z ↦ -(gchi0R + z 5 * gchi1R)) z) (z 1) (z 0)
+                                  (z 5) *
+                                (√(g3D (z 0) (z 1) (z 5)))⁻¹ +
+                              g3D3 (z 1) (z 0) (z 5) * -gchi1R)
+                          z),
+    ∀ (_hP1_ev : ∀ (i : Fin 6) (x : Fin 6 → ℝ),
+          boxMemV2 b x → partial1 i F x = partial1 i fSimp x),
+    ∀ (_hd4_m : siMem
+          (siAddK aPi2
+            (siAtanValue56K
+              (siMul56K (siNegK (siMul56K y1 s12)) (siMul56K g3CHalf iSD))))
+          (g3D3 (c 1) (c 5) (c 0))),
+    siMem
+      (siAddK
+        (siMul56K (g3AlgPt lmY1 cSubI 1 y0 y1 y2 x0 x1 x2 dD0m dD1m dD2m iUm i80m i81m i82m)
+          iSD)
+        (siMul56K
+          (siAddK aPi2
+            (siAtanValue56K (siMul56K (siNegK (siMul56K y1 s12)) (siMul56K g3CHalf iSD))))
+          (siNegK aGchi1)))
+      (partial1 1 (gamma3fTarget lmY1 cSubR cCR) (boxMidV2 b)) := by
+  intro c F fSimp hfirst hP1_1_pt hP1_ev hd4_m
+  rw [hP1_ev 1 c hm, hP1_1_pt c (hpos c hm) (hdel3 c hm) (hu_pos c hm) (h80_pos c hm) (h81_pos c
+    hm) (h82_pos c hm)]
+  have halg := g3AlgPt_mem lmY1 cSubR hcS hy0c hy1c hy2c hx0c hx1c hx2c rfl rfl rfl hdD0c hdD1c
+    hdD2c rfl rfl rfl hiUm_mem rfl hi80m_mem hi81m_mem hi82m_mem rfl rfl rfl 1 (Or.inr (Or.inl
+    rfl))
+  exact siMemAddK (siMemMul56K halg hiSD_mem) (siMemMul56K (by rwa [g3_d3_sym (c 1) (c 0) (c
+    5)] at hd4_m) (siMemNegK aGchi1_mem))
+
 private theorem g3_body_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     (lmY1 : Bool) {cSubR cCR : ℝ} {cSubI ccI : SI}
     (hcS : siMem cSubI cSubR) (hcc : siMem ccI cCR)
@@ -1508,57 +1983,41 @@ private theorem g3_body_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     {dBox sD iSD iSDB iUm : SI} {iUG i80G i81G i82G : G1} {i80m i81m i82m : SI}
     {t0G t1G t2G : G1}
     (hy0c : siMem y0 (boxMidV2 b 0)) (hy1c : siMem y1 (boxMidV2 b 1)) (hy2c : siMem y2 (boxMidV2 b
-      5))
-    (hx0c : siMem x0 (boxMidV2 b 0 * boxMidV2 b 0)) (hx1c : siMem x1 (boxMidV2 b 1 * boxMidV2 b 1))
-    (hx2c : siMem x2 (boxMidV2 b 5 * boxMidV2 b 5))
-    (hs01c : siMem s01 (boxMidV2 b 1 * boxMidV2 b 1 + boxMidV2 b 5 * boxMidV2 b 5 - boxMidV2 b 0 *
-      boxMidV2 b 0))
-    (hs12c : siMem s12 (boxMidV2 b 0 * boxMidV2 b 0 + boxMidV2 b 5 * boxMidV2 b 5 - boxMidV2 b 1 *
-      boxMidV2 b 1))
-    (hs23c : siMem s23 (boxMidV2 b 0 * boxMidV2 b 0 + boxMidV2 b 1 * boxMidV2 b 1 - boxMidV2 b 5 *
-      boxMidV2 b 5))
-    (hdD0c : siMem dD0m (g3DD (boxMidV2 b 0) (boxMidV2 b 1) (boxMidV2 b 5)))
-    (hdD1c : siMem dD1m (g3DD (boxMidV2 b 1) (boxMidV2 b 0) (boxMidV2 b 5)))
-    (hdD2c : siMem dD2m (g3DD (boxMidV2 b 5) (boxMidV2 b 0) (boxMidV2 b 1)))
-    (hY0m : ∀ x, boxMemV2 b x → siMem Y0 (x 0)) (hY1m : ∀ x, boxMemV2 b x → siMem Y1 (x 1))
-    (hY2m : ∀ x, boxMemV2 b x → siMem Y2 (x 5))
-    (hX0m : ∀ x, boxMemV2 b x → siMem X0 (x 0 * x 0)) (hX1m : ∀ x, boxMemV2 b x → siMem X1 (x 1 * x
-      1))
-    (hX2m : ∀ x, boxMemV2 b x → siMem X2 (x 5 * x 5))
-    (hs01m : ∀ x, boxMemV2 b x → siMem s01G.v (x 1 * x 1 + x 5 * x 5 - x 0 * x 0))
-    (hs12m : ∀ x, boxMemV2 b x → siMem s12G.v (x 0 * x 0 + x 5 * x 5 - x 1 * x 1))
-    (hs23m : ∀ x, boxMemV2 b x → siMem s23G.v (x 0 * x 0 + x 1 * x 1 - x 5 * x 5))
-    (hdD0m' : ∀ x, boxMemV2 b x → siMem dD0G.v (g3DD (x 0) (x 1) (x 5)))
-    (hdD1m' : ∀ x, boxMemV2 b x → siMem dD1G.v (g3DD (x 1) (x 0) (x 5)))
-    (hdD2m' : ∀ x, boxMemV2 b x → siMem dD2G.v (g3DD (x 5) (x 0) (x 1)))
-    (hdBox_mem : ∀ x, boxMemV2 b x → siMem dBox (g3D (x 0) (x 1) (x 5)))
-    (hdel3 : ∀ x, boxMemV2 b x → 0 < g3D (x 0) (x 1) (x 5))
-    (hu_pos : ∀ x, boxMemV2 b x → 0 < upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))
-    (h80_pos : ∀ x, boxMemV2 b x → 0 < 8 - x 0 * x 0) (h81_pos : ∀ x, boxMemV2 b x → 0 < 8 - x 1 * x
-      1)
-    (h82_pos : ∀ x, boxMemV2 b x → 0 < 8 - x 5 * x 5)
-    (hsD_mem : siMem sD (Real.sqrt (g3D (boxMidV2 b 0) (boxMidV2 b 1) (boxMidV2 b 5))))
-    (hiSD_mem : siMem iSD (Real.sqrt (g3D (boxMidV2 b 0) (boxMidV2 b 1) (boxMidV2 b 5)))⁻¹)
-    (hiSDB_mem : ∀ x, boxMemV2 b x → siMem iSDB (Real.sqrt (g3D (x 0) (x 1) (x 5)))⁻¹)
-    (hiUm_mem : siMem iUm (upsX (boxMidV2 b 0 * boxMidV2 b 0) (boxMidV2 b 1 * boxMidV2 b 1)
-      (boxMidV2 b 5 * boxMidV2 b 5))⁻¹)
-    (hiUG_v : ∀ x, boxMemV2 b x → siMem iUG.v (upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))⁻¹)
-    (hi80m_mem : siMem i80m (8 - boxMidV2 b 0 * boxMidV2 b 0)⁻¹)
-    (hi81m_mem : siMem i81m (8 - boxMidV2 b 1 * boxMidV2 b 1)⁻¹)
-    (hi82m_mem : siMem i82m (8 - boxMidV2 b 5 * boxMidV2 b 5)⁻¹)
-    (hi80G_v : ∀ x, boxMemV2 b x → siMem i80G.v (8 - x 0 * x 0)⁻¹)
-    (hi81G_v : ∀ x, boxMemV2 b x → siMem i81G.v (8 - x 1 * x 1)⁻¹)
-    (hi82G_v : ∀ x, boxMemV2 b x → siMem i82G.v (8 - x 5 * x 5)⁻¹)
-    (ht0G : G1Encl b (fun x => g3AlgR ((if lmY1 then -(gchi0R + x 0 * gchi1R) else -(4 * mm1 /
-      Real.pi)) - cSubR)
-      (-(gchi0R + x 1 * gchi1R)) (-(gchi0R + x 5 * gchi1R)) (x 0) (x 1) (x 5) * (Real.sqrt (g3D (x
-        0) (x 1) (x 5)))⁻¹) t0G)
-    (ht1G : G1Encl b (fun x => g3AlgR (-(gchi0R + x 1 * gchi1R))
-      ((if lmY1 then -(gchi0R + x 0 * gchi1R) else -(4 * mm1 / Real.pi)) - cSubR)
-      (-(gchi0R + x 5 * gchi1R)) (x 1) (x 0) (x 5) * (Real.sqrt (g3D (x 0) (x 1) (x 5)))⁻¹) t1G)
-    (ht2G : G1Encl b (fun x => g3AlgR (-(gchi0R + x 5 * gchi1R))
-      ((if lmY1 then -(gchi0R + x 0 * gchi1R) else -(4 * mm1 / Real.pi)) - cSubR)
-      (-(gchi0R + x 1 * gchi1R)) (x 5) (x 0) (x 1) * (Real.sqrt (g3D (x 0) (x 1) (x 5)))⁻¹) t2G) :
+    5)) (hx0c : siMem x0 (boxMidV2 b 0 * boxMidV2 b 0)) (hx1c : siMem x1 (boxMidV2 b 1 * boxMidV2 b
+    1)) (hx2c : siMem x2 (boxMidV2 b 5 * boxMidV2 b 5)) (hs01c : siMem s01 (boxMidV2 b 1 * boxMidV2
+    b 1 + boxMidV2 b 5 * boxMidV2 b 5 - boxMidV2 b 0 * boxMidV2 b 0)) (hs12c : siMem s12 (boxMidV2 b
+    0 * boxMidV2 b 0 + boxMidV2 b 5 * boxMidV2 b 5 - boxMidV2 b 1 * boxMidV2 b 1)) (hs23c : siMem
+    s23 (boxMidV2 b 0 * boxMidV2 b 0 + boxMidV2 b 1 * boxMidV2 b 1 - boxMidV2 b 5 * boxMidV2 b 5))
+    (hdD0c : siMem dD0m (g3DD (boxMidV2 b 0) (boxMidV2 b 1) (boxMidV2 b 5))) (hdD1c : siMem dD1m
+    (g3DD (boxMidV2 b 1) (boxMidV2 b 0) (boxMidV2 b 5))) (hdD2c : siMem dD2m (g3DD (boxMidV2 b 5)
+    (boxMidV2 b 0) (boxMidV2 b 1))) (hY0m : ∀ x, boxMemV2 b x → siMem Y0 (x 0)) (hY1m : ∀ x,
+    boxMemV2 b x → siMem Y1 (x 1)) (hY2m : ∀ x, boxMemV2 b x → siMem Y2 (x 5)) (hX0m : ∀ x, boxMemV2
+    b x → siMem X0 (x 0 * x 0)) (hX1m : ∀ x, boxMemV2 b x → siMem X1 (x 1 * x 1)) (hX2m : ∀ x,
+    boxMemV2 b x → siMem X2 (x 5 * x 5)) (hs01m : ∀ x, boxMemV2 b x → siMem s01G.v (x 1 * x 1 + x 5
+    * x 5 - x 0 * x 0)) (hs12m : ∀ x, boxMemV2 b x → siMem s12G.v (x 0 * x 0 + x 5 * x 5 - x 1 * x
+    1)) (hs23m : ∀ x, boxMemV2 b x → siMem s23G.v (x 0 * x 0 + x 1 * x 1 - x 5 * x 5)) (hdD0m' : ∀
+    x, boxMemV2 b x → siMem dD0G.v (g3DD (x 0) (x 1) (x 5))) (hdD1m' : ∀ x, boxMemV2 b x → siMem
+    dD1G.v (g3DD (x 1) (x 0) (x 5))) (hdD2m' : ∀ x, boxMemV2 b x → siMem dD2G.v (g3DD (x 5) (x 0) (x
+    1))) (hdBox_mem : ∀ x, boxMemV2 b x → siMem dBox (g3D (x 0) (x 1) (x 5))) (hdel3 : ∀ x, boxMemV2
+    b x → 0 < g3D (x 0) (x 1) (x 5)) (hu_pos : ∀ x, boxMemV2 b x → 0 < upsX (x 0 * x 0) (x 1 * x 1)
+    (x 5 * x 5)) (h80_pos : ∀ x, boxMemV2 b x → 0 < 8 - x 0 * x 0) (h81_pos : ∀ x, boxMemV2 b x → 0
+    < 8 - x 1 * x 1) (h82_pos : ∀ x, boxMemV2 b x → 0 < 8 - x 5 * x 5) (hsD_mem : siMem sD
+    (Real.sqrt (g3D (boxMidV2 b 0) (boxMidV2 b 1) (boxMidV2 b 5)))) (hiSD_mem : siMem iSD (Real.sqrt
+    (g3D (boxMidV2 b 0) (boxMidV2 b 1) (boxMidV2 b 5)))⁻¹) (hiSDB_mem : ∀ x, boxMemV2 b x → siMem
+    iSDB (Real.sqrt (g3D (x 0) (x 1) (x 5)))⁻¹) (hiUm_mem : siMem iUm (upsX (boxMidV2 b 0 * boxMidV2
+    b 0) (boxMidV2 b 1 * boxMidV2 b 1) (boxMidV2 b 5 * boxMidV2 b 5))⁻¹) (hiUG_v : ∀ x, boxMemV2 b x
+    → siMem iUG.v (upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))⁻¹) (hi80m_mem : siMem i80m (8 -
+    boxMidV2 b 0 * boxMidV2 b 0)⁻¹) (hi81m_mem : siMem i81m (8 - boxMidV2 b 1 * boxMidV2 b 1)⁻¹)
+    (hi82m_mem : siMem i82m (8 - boxMidV2 b 5 * boxMidV2 b 5)⁻¹) (hi80G_v : ∀ x, boxMemV2 b x →
+    siMem i80G.v (8 - x 0 * x 0)⁻¹) (hi81G_v : ∀ x, boxMemV2 b x → siMem i81G.v (8 - x 1 * x 1)⁻¹)
+    (hi82G_v : ∀ x, boxMemV2 b x → siMem i82G.v (8 - x 5 * x 5)⁻¹) (ht0G : G1Encl b (fun x => g3AlgR
+    ((if lmY1 then -(gchi0R + x 0 * gchi1R) else -(4 * mm1 / Real.pi)) - cSubR) (-(gchi0R + x 1 *
+    gchi1R)) (-(gchi0R + x 5 * gchi1R)) (x 0) (x 1) (x 5) * (Real.sqrt (g3D (x 0) (x 1) (x 5)))⁻¹)
+    t0G) (ht1G : G1Encl b (fun x => g3AlgR (-(gchi0R + x 1 * gchi1R)) ((if lmY1 then -(gchi0R + x 0
+    * gchi1R) else -(4 * mm1 / Real.pi)) - cSubR) (-(gchi0R + x 5 * gchi1R)) (x 1) (x 0) (x 5) *
+    (Real.sqrt (g3D (x 0) (x 1) (x 5)))⁻¹) t1G) (ht2G : G1Encl b (fun x => g3AlgR (-(gchi0R + x 5 *
+    gchi1R)) ((if lmY1 then -(gchi0R + x 0 * gchi1R) else -(4 * mm1 / Real.pi)) - cSubR) (-(gchi0R +
+    x 1 * gchi1R)) (x 5) (x 0) (x 1) * (Real.sqrt (g3D (x 0) (x 1) (x 5)))⁻¹) t2G) :
     let i2sD := siMul56K g3CHalf iSD
     let i8sD := siMul56K g3Inv2s2 iSD
     let d0 := siAddK aPi2 (siAtanValue56K (siMul56K (siNegK dD0m) i8sD))
@@ -1651,13 +2110,7 @@ private theorem g3_body_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     have h0' : ∀ (a k : Fin 6), (a = 2 ∨ a = 3 ∨ a = 4) → partial2 k a F ξ = 0 := fun a k ha => by
       rw [hP2_from_P1 a k (fun _ => 0) ξ hξ (fun z _ hD _ _ _ _ => hdep_zero a z ha hD)]
       exact partial1EqOfHd contDiffAt_const k (hasDerivAt_const _ 0)
-    rcases hij with rfl | rfl | rfl | rfl | rfl | rfl
-    · exact h0' 2 j (Or.inl rfl)
-    · exact h0' 3 j (Or.inr (Or.inl rfl))
-    · exact h0' 4 j (Or.inr (Or.inr rfl))
-    · rw [partial2_comm (hF_c2 ξ hξ)]; exact h0' 2 i (Or.inl rfl)
-    · rw [partial2_comm (hF_c2 ξ hξ)]; exact h0' 3 i (Or.inr (Or.inl rfl))
-    · rw [partial2_comm (hF_c2 ξ hξ)]; exact h0' 4 i (Or.inr (Or.inr rfl))
+    exact g3_body_encl_part1 F hF_c2 i j ξ hξ hij h0'
   exact mk_sactive_g3 hv hF_c2 hv_m
     (by
       rw [hP1_ev 0 c hm, hP1_0_pt c (hpos c hm) (hdel3 c hm) (hu_pos c hm) (h80_pos c hm) (h81_pos c
@@ -1669,13 +2122,9 @@ private theorem g3_body_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
       · exact siMem_zero
       · exact siMemMul56K hd3_m (siMemNegK aGchi1_mem))
     (by
-      rw [hP1_ev 1 c hm, hP1_1_pt c (hpos c hm) (hdel3 c hm) (hu_pos c hm) (h80_pos c hm) (h81_pos c
-        hm) (h82_pos c hm)]
-      have halg := g3AlgPt_mem lmY1 cSubR hcS hy0c hy1c hy2c hx0c hx1c hx2c rfl rfl rfl hdD0c hdD1c
-        hdD2c rfl rfl rfl hiUm_mem rfl hi80m_mem hi81m_mem hi82m_mem rfl rfl rfl 1 (Or.inr (Or.inl
-        rfl))
-      exact siMemAddK (siMemMul56K halg hiSD_mem) (siMemMul56K (by rwa [g3_d3_sym (c 1) (c 0) (c
-        5)] at hd4_m) (siMemNegK aGchi1_mem)))
+      exact g3_body_encl_part8 lmY1 hcS hpos hy0c hy1c hy2c hx0c hx1c hx2c hdD0c hdD1c hdD2c
+        hdel3 hu_pos h80_pos h81_pos h82_pos hiSD_mem hiUm_mem hi80m_mem hi81m_mem hi82m_mem hm
+        hfirst hP1_1_pt hP1_ev hd4_m)
     (by rw [hP1_ev 2 c hm]; exact hdep_zero 2 c (Or.inl rfl) (hdel3 c hm))
     (by rw [hP1_ev 3 c hm]; exact hdep_zero 3 c (Or.inr (Or.inl rfl)) (hdel3 c hm))
     (by rw [hP1_ev 4 c hm]; exact hdep_zero 4 c (Or.inr (Or.inr rfl)) (hdel3 c hm))
@@ -1692,106 +2141,28 @@ private theorem g3_body_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
       cases lmY1
       · simp only [g0f, Bool.false_eq_true, ↓reduceIte, add_zero]
         convert siMemAddK (ht0G.p0_mem ξ hξ) siMem_zero using 1; ring
-      · simp only [g0f, ↓reduceIte]
-        have hc_r := g3D3_mul_c1 0 1 5 ξ (hdel3 ξ hξ) rfl
-        have hd_r := (hd_g3D3_self (hdel3 ξ hξ) (hu_pos ξ hξ) (h80_pos ξ hξ)).mul_const (-gchi1R)
-        rw [partial1_add (ht0G.diff1 ξ hξ) hc_r, partial1EqOfHd hc_r 0 (by
-          simpa [Function.update_self, Function.update_of_ne (by decide : (1 : Fin 6) ≠ 0),
-            Function.update_of_ne (by decide : (5 : Fin 6) ≠ 0)] using hd_r)]
-        have h2 := siMemMul56K (siMemNegK aGchi1_mem)
-          (g3_dd_diag_mem hdBox_mem hiUG_v hiSDB_mem 0 1 5 ξ hξ (hX0m ξ hξ) (hX1m ξ hξ) (hX2m ξ hξ)
-            (hs01m ξ hξ) (hdD0m' ξ hξ) (hi80G_v ξ hξ) rfl rfl)
-        convert siMemAddK (ht0G.p0_mem ξ hξ) h2 using 1; ring)
+      exact g3_body_encl_part7 hX0m hX1m hX2m hs01m hdD0m' hdBox_mem hdel3 hu_pos h80_pos
+        hiSDB_mem hiUG_v hi80G_v ξ hξ ht0G)
     (fun ξ hξ => by
       rw [hP2_from_P1 1 0 g1f ξ hξ hP1_1_pt]
-      have hc_r := g3D3_mul_c1 1 0 5 ξ (hdel3 ξ hξ) (g3_D_sym _ _ _).1
-      have hd_r := (hd_g3D3_other
-        (by rw [(g3_D_sym _ _ _).1]; exact hdel3 ξ hξ)
-        (by rw [(g3_ups_sym _ _ _).1]; exact hu_pos ξ hξ)
-        (h81_pos ξ hξ)).mul_const (-gchi1R)
-      unfold g1f
-      rw [partial1_add (ht1G.diff1 ξ hξ) hc_r, partial1EqOfHd hc_r 0 (by
-        simpa [Function.update_self,
-          Function.update_of_ne (by decide : (1 : Fin 6) ≠ 0),
-          Function.update_of_ne (by decide : (5 : Fin 6) ≠ 0)] using hd_r)]
-      have h2 := siMemMul56K (siMemNegK aGchi1_mem)
-        (g3_dd_off_mem hdBox_mem hiUG_v hiSDB_mem 1 0 0 5 ξ hξ (hY1m ξ hξ) (hY0m ξ hξ) (hs12m ξ hξ)
-          (hdD0m' ξ hξ) (hi81G_v ξ hξ) (g3_D_sym _ _ _).1 (g3_ups_sym _ _ _).1)
-      convert siMemAddK (ht1G.p0_mem ξ hξ) h2 using 1; ring)
+      exact g3_body_encl_part4 lmY1 hY0m hY1m hs12m hdD0m' hdBox_mem hdel3 hu_pos h81_pos
+        hiSDB_mem hiUG_v hi81G_v ht1G ξ hξ)
     (fun ξ hξ => by
       rw [hP2_from_P1 1 1 g1f ξ hξ hP1_1_pt]
-      have hc_r := g3D3_mul_c1 1 0 5 ξ (hdel3 ξ hξ) (g3_D_sym _ _ _).1
-      have hd_r := (hd_g3D3_self
-        (by rw [(g3_D_sym _ _ _).1]; exact hdel3 ξ hξ)
-        (by rw [(g3_ups_sym _ _ _).1]; exact hu_pos ξ hξ)
-        (h81_pos ξ hξ)).mul_const (-gchi1R)
-      unfold g1f
-      rw [partial1_add (ht1G.diff1 ξ hξ) hc_r, partial1EqOfHd hc_r 1 (by
-        simpa [Function.update_self,
-          Function.update_of_ne (by decide : (0 : Fin 6) ≠ 1),
-          Function.update_of_ne (by decide : (5 : Fin 6) ≠ 1)] using hd_r)]
-      have h2 := siMemMul56K (siMemNegK aGchi1_mem)
-        (g3_dd_diag_mem hdBox_mem hiUG_v hiSDB_mem 1 0 5 ξ hξ (hX1m ξ hξ) (hX0m ξ hξ) (hX2m ξ hξ)
-          (hs12m ξ hξ) (hdD1m' ξ hξ) (hi81G_v ξ hξ) (g3_D_sym _ _ _).1 (g3_ups_sym _ _ _).1)
-      convert siMemAddK (ht1G.p1_mem ξ hξ) h2 using 1; ring)
+      exact g3_body_encl_part5 lmY1 hX0m hX1m hX2m hs12m hdD1m' hdBox_mem hdel3 hu_pos h81_pos
+        hiSDB_mem hiUG_v hi81G_v ht1G ξ hξ)
     (fun ξ hξ => by
       rw [hP2_from_P1 5 0 g2f ξ hξ hP1_5_pt]
-      have hc_r := g3D3_mul_c1 5 0 1 ξ (hdel3 ξ hξ) (g3_D_sym _ _ _).2
-      have hd_r := (hd_g3D3_other
-        (by rw [(g3_D_sym _ _ _).2]; exact hdel3 ξ hξ)
-        (by rw [(g3_ups_sym _ _ _).2]; exact hu_pos ξ hξ)
-        (h82_pos ξ hξ)).mul_const (-gchi1R)
-      unfold g2f
-      rw [partial1_add (ht2G.diff1 ξ hξ) hc_r, partial1EqOfHd hc_r 0 (by
-        simpa [Function.update_self,
-          Function.update_of_ne (by decide : (1 : Fin 6) ≠ 0),
-          Function.update_of_ne (by decide : (5 : Fin 6) ≠ 0)] using hd_r)]
-      have h2 := siMemMul56K (siMemNegK aGchi1_mem)
-        (g3_dd_off_mem hdBox_mem hiUG_v hiSDB_mem 5 0 0 1 ξ hξ (hY2m ξ hξ) (hY0m ξ hξ) (hs23m ξ hξ)
-          (by convert hdD0m' ξ hξ using 1; unfold g3DD; ring) (hi82G_v ξ hξ) (g3_D_sym _ _ _).2
-          (g3_ups_sym _ _ _).2)
-      convert siMemAddK (ht2G.p0_mem ξ hξ) h2 using 1; ring)
+      exact g3_body_encl_part3 lmY1 hY0m hY2m hs23m hdD0m' hdBox_mem hdel3 hu_pos h82_pos
+        hiSDB_mem hiUG_v hi82G_v ht2G ξ hξ)
     (fun ξ hξ => by
       rw [hP2_from_P1 5 1 g2f ξ hξ hP1_5_pt]
-      have hc_r := g3D3_mul_c1 5 0 1 ξ (hdel3 ξ hξ) (g3_D_sym _ _ _).2
-      have hDsym : g3D (ξ 5) (ξ 1) (ξ 0) = g3D (ξ 0) (ξ 1) (ξ 5) := by
-        unfold g3D upsX
-        ring
-      have hUsym : upsX (ξ 5 * ξ 5) (ξ 1 * ξ 1) (ξ 0 * ξ 0) =
-          upsX (ξ 0 * ξ 0) (ξ 1 * ξ 1) (ξ 5 * ξ 5) := by
-        unfold upsX
-        ring
-      have hd_r : HasDerivAt (fun t => g3D3 (ξ 5) (ξ 0) t * (-gchi1R)) _ (ξ 1) :=
-        ((hd_g3D3_other (hDsym.symm ▸ hdel3 ξ hξ) (hUsym.symm ▸ hu_pos ξ hξ)
-          (h82_pos ξ hξ)).mul_const (-gchi1R)).congr_of_eventuallyEq
-          (Filter.Eventually.of_forall fun t => by dsimp only; rw [g3_d3_sym (ξ 5) t (ξ 0)])
-      unfold g2f
-      rw [partial1_add (ht2G.diff1 ξ hξ) hc_r, partial1EqOfHd hc_r 1 (by
-        simpa [Function.update_self,
-          Function.update_of_ne (by decide : (0 : Fin 6) ≠ 1),
-          Function.update_of_ne (by decide : (5 : Fin 6) ≠ 1)] using hd_r)]
-      refine siMemAddK (ht2G.p1_mem ξ hξ) ?_
-      have h2 := siMemMul56K (siMemNegK aGchi1_mem)
-        (g3_dd_off_mem hdBox_mem hiUG_v hiSDB_mem 5 1 1 0 ξ hξ (hY2m ξ hξ) (hY1m ξ hξ)
-          (by convert hs23m ξ hξ using 1; ring) (by convert hdD1m' ξ hξ using 1; unfold g3DD; ring)
-          (hi82G_v ξ hξ) (by unfold g3D upsX; ring) (by unfold upsX; ring))
-      convert h2 using 1; unfold g3D g3DD upsX; ring)
+      exact g3_body_encl_part2 lmY1 hY1m hY2m hs23m hdD1m' hdBox_mem hdel3 hu_pos h82_pos
+        hiSDB_mem hiUG_v hi82G_v ht2G ξ hξ)
     (fun ξ hξ => by
       rw [hP2_from_P1 5 5 g2f ξ hξ hP1_5_pt]
-      have hc_r := g3D3_mul_c1 5 0 1 ξ (hdel3 ξ hξ) (g3_D_sym _ _ _).2
-      have hd_r := (hd_g3D3_self
-        (by rw [(g3_D_sym _ _ _).2]; exact hdel3 ξ hξ)
-        (by rw [(g3_ups_sym _ _ _).2]; exact hu_pos ξ hξ)
-        (h82_pos ξ hξ)).mul_const (-gchi1R)
-      unfold g2f
-      rw [partial1_add (ht2G.diff1 ξ hξ) hc_r, partial1EqOfHd hc_r 5 (by
-        simpa [Function.update_self,
-          Function.update_of_ne (by decide : (0 : Fin 6) ≠ 5),
-          Function.update_of_ne (by decide : (1 : Fin 6) ≠ 5)] using hd_r)]
-      have h2 := siMemMul56K (siMemNegK aGchi1_mem)
-        (g3_dd_diag_mem hdBox_mem hiUG_v hiSDB_mem 5 0 1 ξ hξ (hX2m ξ hξ) (hX0m ξ hξ) (hX1m ξ hξ)
-          (hs23m ξ hξ) (hdD2m' ξ hξ) (hi82G_v ξ hξ) (g3_D_sym _ _ _).2 (g3_ups_sym _ _ _).2)
-      convert siMemAddK (ht2G.p2_mem ξ hξ) h2 using 1; ring)
+      exact g3_body_encl_part6 lmY1 hX0m hX1m hX2m hs23m hdD2m' hdBox_mem hdel3 hu_pos h82_pos
+        hiSDB_mem hiUG_v hi82G_v ht2G ξ hξ)
     hzero
 
 private theorem g3_dd_encl {b : CBox6} (i j k : Fin 6) {S B C : G1}

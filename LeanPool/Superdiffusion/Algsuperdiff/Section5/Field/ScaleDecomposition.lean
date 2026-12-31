@@ -39,24 +39,24 @@ variable {d : ℕ} {gamma : ℝ}
 
 /-- The normalized contribution of the shells with index strictly below zero. -/
 def streamFieldSmall (omega : FullSample d gamma) (x : Vec d) : Mat d :=
-  ∑' r : ℕ, (omega.1.1 (-1 - (r : ℤ)) x - omega.1.1 (-1 - (r : ℤ)) 0)
+  ∑' r : ℕ, (omega.val.val (-1 - (r : ℤ)) x - omega.val.val (-1 - (r : ℤ)) 0)
 
 /-- The normalized contribution of the shells with nonnegative index. -/
 def streamFieldLarge (omega : FullSample d gamma) (x : Vec d) : Mat d :=
-  ∑' r : ℕ, (omega.1.1 (r : ℤ) x - omega.1.1 (r : ℤ) 0)
+  ∑' r : ℕ, (omega.val.val (r : ℤ) x - omega.val.val (r : ℤ) 0)
 
 private theorem summable_streamIncrement_descending_matrix
     (omega : FullSample d gamma) (x : Vec d) :
     Summable fun r : ℕ =>
-      omega.1.1 (-1 - (r : ℤ)) x - omega.1.1 (-1 - (r : ℤ)) 0 := by
+      omega.val.val (-1 - (r : ℤ)) x - omega.val.val (-1 - (r : ℤ)) 0 := by
   refine Pi.summable.mpr fun i => Pi.summable.mpr fun k => ?_
   simpa only [Matrix.sub_apply] using
-    summable_streamIncrement_descending omega.1 (-1) x i k
+    summable_streamIncrement_descending omega.val (-1) x i k
 
 private theorem summable_streamIncrement_ascending_matrix
     (omega : FullSample d gamma) (x : Vec d) :
     Summable fun r : ℕ =>
-      omega.1.1 (r : ℤ) x - omega.1.1 (r : ℤ) 0 := by
+      omega.val.val (r : ℤ) x - omega.val.val (r : ℤ) 0 := by
   refine Pi.summable.mpr fun i => Pi.summable.mpr fun k => ?_
   simpa only [zero_add, Matrix.sub_apply] using
     summable_streamIncrement_ascending omega 0 x i k
@@ -65,14 +65,14 @@ private theorem summable_streamIncrement_ascending_matrix
 theorem streamFieldSmall_apply_entry (omega : FullSample d gamma)
     (x : Vec d) (i k : Fin d) :
     streamFieldSmall omega x i k =
-      ∑' r : ℕ, (omega.1.1 (-1 - (r : ℤ)) x i k -
-        omega.1.1 (-1 - (r : ℤ)) 0 i k) := by
+      ∑' r : ℕ, (omega.val.val (-1 - (r : ℤ)) x i k -
+        omega.val.val (-1 - (r : ℤ)) 0 i k) := by
   rw [streamFieldSmall]
-  have h1 : (∑' r : ℕ, (omega.1.1 (-1 - (r : ℤ)) x - omega.1.1 (-1 - (r : ℤ)) 0)) i
-      = ∑' r : ℕ, (omega.1.1 (-1 - (r : ℤ)) x - omega.1.1 (-1 - (r : ℤ)) 0) i :=
+  have h1 : (∑' r : ℕ, (omega.val.val (-1 - (r : ℤ)) x - omega.val.val (-1 - (r : ℤ)) 0)) i
+      = ∑' r : ℕ, (omega.val.val (-1 - (r : ℤ)) x - omega.val.val (-1 - (r : ℤ)) 0) i :=
     Pi.tsum_apply (summable_streamIncrement_descending_matrix omega x)
-  have h2 : (∑' r : ℕ, (omega.1.1 (-1 - (r : ℤ)) x - omega.1.1 (-1 - (r : ℤ)) 0) i) k
-      = ∑' r : ℕ, (omega.1.1 (-1 - (r : ℤ)) x - omega.1.1 (-1 - (r : ℤ)) 0) i k :=
+  have h2 : (∑' r : ℕ, (omega.val.val (-1 - (r : ℤ)) x - omega.val.val (-1 - (r : ℤ)) 0) i) k
+      = ∑' r : ℕ, (omega.val.val (-1 - (r : ℤ)) x - omega.val.val (-1 - (r : ℤ)) 0) i k :=
     Pi.tsum_apply (Pi.summable.1 (summable_streamIncrement_descending_matrix omega x) i)
   rw [h1, h2]
   apply tsum_congr
@@ -83,13 +83,13 @@ theorem streamFieldSmall_apply_entry (omega : FullSample d gamma)
 theorem streamFieldLarge_apply_entry (omega : FullSample d gamma)
     (x : Vec d) (i k : Fin d) :
     streamFieldLarge omega x i k =
-      ∑' r : ℕ, (omega.1.1 (r : ℤ) x i k - omega.1.1 (r : ℤ) 0 i k) := by
+      ∑' r : ℕ, (omega.val.val (r : ℤ) x i k - omega.val.val (r : ℤ) 0 i k) := by
   rw [streamFieldLarge]
-  have h1 : (∑' r : ℕ, (omega.1.1 (r : ℤ) x - omega.1.1 (r : ℤ) 0)) i
-      = ∑' r : ℕ, (omega.1.1 (r : ℤ) x - omega.1.1 (r : ℤ) 0) i :=
+  have h1 : (∑' r : ℕ, (omega.val.val (r : ℤ) x - omega.val.val (r : ℤ) 0)) i
+      = ∑' r : ℕ, (omega.val.val (r : ℤ) x - omega.val.val (r : ℤ) 0) i :=
     Pi.tsum_apply (summable_streamIncrement_ascending_matrix omega x)
-  have h2 : (∑' r : ℕ, (omega.1.1 (r : ℤ) x - omega.1.1 (r : ℤ) 0) i) k
-      = ∑' r : ℕ, (omega.1.1 (r : ℤ) x - omega.1.1 (r : ℤ) 0) i k :=
+  have h2 : (∑' r : ℕ, (omega.val.val (r : ℤ) x - omega.val.val (r : ℤ) 0) i) k
+      = ∑' r : ℕ, (omega.val.val (r : ℤ) x - omega.val.val (r : ℤ) 0) i k :=
     Pi.tsum_apply (Pi.summable.1 (summable_streamIncrement_ascending_matrix omega x) i)
   rw [h1, h2]
   apply tsum_congr
@@ -101,18 +101,18 @@ nonnegative-shell parts. -/
 theorem streamField_eq_small_add_large (omega : FullSample d gamma) (x : Vec d) :
     streamField omega x = streamFieldSmall omega x + streamFieldLarge omega x := by
   ext i k
-  let f : ℤ → ℝ := fun n => omega.1.1 n x i k - omega.1.1 n 0 i k
+  let f : ℤ → ℝ := fun n => omega.val.val n x i k - omega.val.val n 0 i k
   have hasc : Summable fun r : ℕ => f (r : ℤ) := by
     simpa only [f, zero_add] using
       summable_streamIncrement_ascending omega 0 x i k
   have hdesc : Summable fun r : ℕ => f (-((r : ℤ) + 1)) := by
-    refine (summable_streamIncrement_descending omega.1 (-1) x i k).congr fun r => ?_
+    refine (summable_streamIncrement_descending omega.val (-1) x i k).congr fun r => ?_
     simp only [f]
     have hidx : -((r : ℤ) + 1) = -1 - (r : ℤ) := by ring
     rw [hidx]
   have hsplit := tsum_of_nat_of_neg_add_one hasc hdesc
   rw [streamField_apply_entry]
-  change (∑' n : ℤ, (omega.1.1 n x i k - omega.1.1 n 0 i k)) =
+  change (∑' n : ℤ, (omega.val.val n x i k - omega.val.val n 0 i k)) =
     streamFieldSmall omega x i k + streamFieldLarge omega x i k
   rw [streamFieldSmall_apply_entry, streamFieldLarge_apply_entry]
   change (∑' n : ℤ, f n) = _
@@ -143,17 +143,17 @@ theorem streamFieldSmall_skew (omega : FullSample d gamma) (x : Vec d) :
   rw [Matrix.transpose_apply, Matrix.neg_apply, streamFieldSmall_apply_entry,
     streamFieldSmall_apply_entry]
   calc
-    (∑' r : ℕ, (omega.1.1 (-1 - (r : ℤ)) x k i -
-        omega.1.1 (-1 - (r : ℤ)) 0 k i)) =
-        ∑' r : ℕ, -(omega.1.1 (-1 - (r : ℤ)) x i k -
-          omega.1.1 (-1 - (r : ℤ)) 0 i k) := by
+    (∑' r : ℕ, (omega.val.val (-1 - (r : ℤ)) x k i -
+        omega.val.val (-1 - (r : ℤ)) 0 k i)) =
+        ∑' r : ℕ, -(omega.val.val (-1 - (r : ℤ)) x i k -
+          omega.val.val (-1 - (r : ℤ)) 0 i k) := by
       apply tsum_congr
       intro r
-      rw [ShellField.skew_entry (omega.1.1 (-1 - (r : ℤ))) x k i,
-        ShellField.skew_entry (omega.1.1 (-1 - (r : ℤ))) 0 k i]
+      rw [ShellField.skew_entry (omega.val.val (-1 - (r : ℤ))) x k i,
+        ShellField.skew_entry (omega.val.val (-1 - (r : ℤ))) 0 k i]
       ring
-    _ = -∑' r : ℕ, (omega.1.1 (-1 - (r : ℤ)) x i k -
-        omega.1.1 (-1 - (r : ℤ)) 0 i k) := tsum_neg
+    _ = -∑' r : ℕ, (omega.val.val (-1 - (r : ℤ)) x i k -
+        omega.val.val (-1 - (r : ℤ)) 0 i k) := tsum_neg
 
 /-- Every value of the nonnegative-shell part is skew-symmetric. -/
 theorem streamFieldLarge_skew (omega : FullSample d gamma) (x : Vec d) :
@@ -162,16 +162,16 @@ theorem streamFieldLarge_skew (omega : FullSample d gamma) (x : Vec d) :
   rw [Matrix.transpose_apply, Matrix.neg_apply, streamFieldLarge_apply_entry,
     streamFieldLarge_apply_entry]
   calc
-    (∑' r : ℕ, (omega.1.1 (r : ℤ) x k i - omega.1.1 (r : ℤ) 0 k i)) =
-        ∑' r : ℕ, -(omega.1.1 (r : ℤ) x i k -
-          omega.1.1 (r : ℤ) 0 i k) := by
+    (∑' r : ℕ, (omega.val.val (r : ℤ) x k i - omega.val.val (r : ℤ) 0 k i)) =
+        ∑' r : ℕ, -(omega.val.val (r : ℤ) x i k -
+          omega.val.val (r : ℤ) 0 i k) := by
       apply tsum_congr
       intro r
-      rw [ShellField.skew_entry (omega.1.1 (r : ℤ)) x k i,
-        ShellField.skew_entry (omega.1.1 (r : ℤ)) 0 k i]
+      rw [ShellField.skew_entry (omega.val.val (r : ℤ)) x k i,
+        ShellField.skew_entry (omega.val.val (r : ℤ)) 0 k i]
       ring
-    _ = -∑' r : ℕ, (omega.1.1 (r : ℤ) x i k -
-        omega.1.1 (r : ℤ) 0 i k) := tsum_neg
+    _ = -∑' r : ℕ, (omega.val.val (r : ℤ) x i k -
+        omega.val.val (r : ℤ) 0 i k) := tsum_neg
 
 end
 

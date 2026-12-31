@@ -90,7 +90,7 @@ theorem AdaptedCyclic.isStoppingTime_entrance (h : AdaptedCyclic f w) (A : Set (
   intro i
   have hset : {ω | entranceTime (w ω) A ≤ (i : WithTop ℝ≥0)} =
       {ω | w ω (i : ℝ) ∈ A} ∪ ⋃ q : {q : ℚ // 0 ≤ (q : ℝ) ∧ (q : ℝ) < i},
-        {ω | w ω (q.1 : ℝ) ∈ A} := by
+        {ω | w ω (q.val : ℝ) ∈ A} := by
     ext ω
     have := entranceTime_le_iff (h.path ω) (A := A) (NNReal.coe_nonneg i)
     simp only [ENNReal.ofReal_coe_nnreal] at this
@@ -102,11 +102,11 @@ theorem AdaptedCyclic.isStoppingTime_entrance (h : AdaptedCyclic f w) (A : Set (
       · exact Or.inr ⟨⟨q, h1, h2⟩, h3⟩
     · rintro (h1 | ⟨q, h3⟩)
       · exact Or.inl h1
-      · exact Or.inr ⟨q.1, q.2.1, q.2.2, h3⟩
+      · exact Or.inr ⟨q.val, q.property.1, q.property.2, h3⟩
   have key : MeasurableSet[f i] ({ω | w ω (i : ℝ) ∈ A} ∪ ⋃ q : {q : ℚ // 0 ≤ (q : ℝ) ∧ (q : ℝ) < i},
-        {ω | w ω (q.1 : ℝ) ∈ A}) := by
+        {ω | w ω (q.val : ℝ) ∈ A}) := by
     refine (h.measurableSet_mem (NNReal.coe_nonneg i) le_rfl A).union
-      (MeasurableSet.iUnion fun q => h.measurableSet_mem q.2.1 q.2.2.le A)
+      (MeasurableSet.iUnion fun q => h.measurableSet_mem q.property.1 q.property.2.le A)
   exact (congrArg (MeasurableSet[f i]) hset).mpr key
 
 end ElboimSly.Paper

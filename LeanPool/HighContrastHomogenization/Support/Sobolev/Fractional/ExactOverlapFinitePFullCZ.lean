@@ -99,7 +99,7 @@ theorem exists_exactOverlapFiniteP_full_cz
           (cubeEuclideanPositiveBesovOverlapESeminorm Q s q h.toField) ^ r := by
     let weight : ℕ → ℝ≥0∞ := fun j =>
       ENNReal.ofReal (Real.rpow 3
-        (-(s.1 * q.exponent.toReal * (((Q.scale - (j : ℤ) : ℤ) : ℝ)))))
+        (-(s.val * q.exponent.toReal * (((Q.scale - (j : ℤ) : ℤ) : ℝ)))))
     rw [cubeEuclideanPositiveBesovOverlapESeminorm_rpow_eq_powerEnergy,
       cubeEuclideanPositiveBesovOverlapESeminorm_rpow_eq_powerEnergy,
       cubeEuclideanPositiveBesovOverlapPowerEnergy_eq_tsum_depthENorm,

@@ -1261,6 +1261,27 @@ private theorem hinterior :
 
 end TriangulationInteriorChart
 
+private theorem third_triangle_index (a b : Fin 3) (hab : a ≠ b) : ∃ c, a ≠ c ∧ b ≠ c := by
+  fin_cases a <;> fin_cases b
+  all_goals first | exact (hab rfl).elim | decide
+private theorem sum_over_triangle_indices {E : Type} [AddCommMonoid E] (f : Fin 3 → E)
+    (a b c : Fin 3) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
+    (∑ j, f j) = f a + f b + f c := by
+  fin_cases a <;> fin_cases b <;> fin_cases c
+  all_goals first
+    | exact (hab rfl).elim
+    | exact (hac rfl).elim
+    | exact (hbc rfl).elim
+    | (rw [Fin.sum_univ_three]; ac_rfl)
+private theorem triangle_index_cases (a b c : Fin 3) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) j :
+    j = a ∨ j = b ∨ j = c := by
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases j
+  all_goals first
+    | exact (hab rfl).elim
+    | exact (hac rfl).elim
+    | exact (hbc rfl).elim
+    | decide
+
 theorem P3381T1TriangulationBoundary {n : Nat}
     (p : P3381T1PolygonBoundary n) (X K : Set (Real × Real))
     (t : P3381T1PairedTriangulation p X K) :
@@ -1307,26 +1328,6 @@ theorem P3381T1TriangulationBoundary {n : Nat}
     let D k := convexHull Real (Set.range (p.vertex ∘ t.face k))
     have closed_D k : IsClosed (D k) :=
       ((Set.finite_range (p.vertex ∘ t.face k)).isCompact_convexHull Real).isClosed
-    have third (a b : Fin 3) (hab : a ≠ b) : ∃ c, a ≠ c ∧ b ≠ c := by
-      fin_cases a <;> fin_cases b
-      all_goals first | exact (hab rfl).elim | decide
-    have sum_three {E : Type} [AddCommMonoid E] (f : Fin 3 → E)
-        (a b c : Fin 3) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
-        (∑ j, f j) = f a + f b + f c := by
-      fin_cases a <;> fin_cases b <;> fin_cases c
-      all_goals first
-        | exact (hab rfl).elim
-        | exact (hac rfl).elim
-        | exact (hbc rfl).elim
-        | (rw [Fin.sum_univ_three]; ac_rfl)
-    have indices (a b c : Fin 3) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) j :
-        j = a ∨ j = b ∨ j = c := by
-      fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases j
-      all_goals first
-        | exact (hab rfl).elim
-        | exact (hac rfl).elim
-        | exact (hbc rfl).elim
-        | decide
     have bcombo {ι : Type} [Fintype ι] k (a : ι → Real) (f : ι → Real × Real)
         (ha : (∑ r, a r) = 1) j := barycentricCoordinates_weighted_sum (p.vertex ∘ t.face k) (b k)
               (bsum k) (breconstruct k) (bunique k) a f ha j
@@ -1358,7 +1359,7 @@ theorem P3381T1TriangulationBoundary {n : Nat}
     let z : Real × Real := (1 - u) • p.vertex i + u • p.vertex j
     let I : Set (Fin t.count) := {k | i ∈ Set.range (t.face k) ∧ j ∈ Set.range (t.face k)}
     have edge_coords k (hk : k ∈ I) := TriangulationBoundaryProof.edge_coords n p
-            X K t b bvertex third blinear i j hij u k hk
+            X K t b bvertex third_triangle_index blinear i j hij u k hk
     have mem_D k (hk : k ∈ I) := TriangulationBoundaryProof.mem_D n p X K t i j u hu k hk
     have containing k (hk : z ∈ D k) := TriangulationBoundaryProof.containing n p X K t b
         bcommon i j hused u hu edge_coords mem_D k hk
@@ -1370,7 +1371,8 @@ theorem P3381T1TriangulationBoundary {n : Nat}
         (hza : b k z a = 1 - u) (hzd : b k z d = u) (hzc : b k z c = 0)
         (hze : b l z e = 1 - u) (hzf : b l z f = u) (hzg : b l z g = 0) :=
             TriangulationBoundaryProof.opposite n p X K t b
-            bcontinuous bhull bvertex indices blinear hdisjoint perturb i j u hu k l hkl a
+            bcontinuous bhull bvertex triangle_index_cases blinear hdisjoint
+              perturb i j u hu k l hkl a
             d c e f g hka hkd had hac hdc hle hlf hef heg hfg hza hzd hzc hze hzf hzg
     have hcard := t.edge_count i j hij
     change I.ncard = _ at hcard
@@ -1404,7 +1406,7 @@ theorem P3381T1TriangulationBoundary {n : Nat}
           _ = ∑ r, b k y r * b l (p.vertex (t.face k r)) g :=
             bcombo l _ _ (bsum k y) g
           _ = b k y c * b l (p.vertex (t.face k c)) g := by
-            rw [sum_three _ a d c had hac hdc, hlga, hlgd]
+            rw [sum_over_triangle_indices _ a d c had hac hdc, hlga, hlgd]
             simp
       let N : Set (Real × Real) :=
         {y | 0 < b k y a ∧ 0 < b k y d} ∩ {y | 0 < b l y e ∧ 0 < b l y f}
@@ -1418,7 +1420,7 @@ theorem P3381T1TriangulationBoundary {n : Nat}
         rw [hza, hzd, hze, hzf]
         exact ⟨⟨sub_pos.mpr hu.2, hu.1⟩, ⟨sub_pos.mpr hu.2, hu.1⟩⟩
       have hNX := TriangulationBoundaryProof.twoFaceNeighborhoodSubset n p X K t k b bhull
-          indices l a d c had hac hdc e f g hef heg hfg hnegative relation
+          triangle_index_cases l a d c had hac hdc e f g hef heg hfg hnegative relation
       have hzint : z ∈ interior X := (hN.subset_interior_iff.mpr hNX) hzN
       simp only [hneighbor, not_false_eq_true, iff_true]
       exact hzint

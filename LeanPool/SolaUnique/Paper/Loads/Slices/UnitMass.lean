@@ -201,7 +201,7 @@ theorem lem_slices.unit_mass {n : ℕ} [NeZero n] (P : Problem)
     rw [hγ, withDensityᵥ_apply hφint hi, zero_apply]
     exact setIntegral_nonneg hi fun y _ => mul_nonneg (inv_nonneg.2 hI.le) f.nonneg
   · have hS : MeasurableSet {x : P.carrier Ω | (x : Fin n → ℝ) ∈ (Ω : Set (Fin n → ℝ))} :=
-      measurable_subtype_coe Ω.isOpen.measurableSet
+      measurable_subtypeVal Ω.isOpen.measurableSet
     have hcompl : ∀ y : P.carrier Ω,
         y ∉ {x : P.carrier Ω | (x : Fin n → ℝ) ∈ (Ω : Set (Fin n → ℝ))} → φ₀ y = 0 :=
       fun y hy => image_eq_zero_of_notMem_tsupport fun h => hy (hφΩ h)

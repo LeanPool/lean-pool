@@ -49,7 +49,7 @@ def ppEval (p : Bool × Bool) : ↥V :=
   cond p.2 g g⁻¹
 
 lemma ppEval_apply (p : Bool × Bool) (ξ : Cantor) :
-    (ppEval p).1 ξ = evalTable (ppTable p) ξ := by
+    (ppEval p).val ξ = evalTable (ppTable p) ξ := by
   rcases p with ⟨a, s⟩
   cases a <;> cases s <;> rfl
 
@@ -105,7 +105,7 @@ lemma checkPP_true (p : Bool × Bool) : checkPP p = true := by
 
 lemma ppEval_maps_compl (p : Bool × Bool) {ξ : Cantor}
     (hξ : ξ ∉ cyl (ppWord (p.1, !p.2))) :
-    (ppEval p).1 ξ ∈ cyl (ppWord p) := by
+    (ppEval p).val ξ ∈ cyl (ppWord p) := by
   let src := ppWord (p.1, !p.2)
   let dst := ppWord p
   let w := takePrefix 5 ξ
@@ -132,7 +132,7 @@ lemma ppEval_maps_compl (p : Bool × Bool) {ξ : Cantor}
   · rw [hm] at hall
     simp only [Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hall
     obtain ⟨hdst_le, htake_dst⟩ := hall
-    have heval : (ppEval p).1 ξ = prepend out η := by
+    have heval : (ppEval p).val ξ = prepend out η := by
       rw [ppEval_apply, ← prepend_takePrefix_dropPrefixN 5 ξ]
       exact evalWord_sound (ppTable p) w out hm η
     rw [heval, mem_cyl_iff_takePrefix, ← take_takePrefix dst.length out.length hdst_le,
@@ -146,7 +146,7 @@ def pingPongHom : FreeGroup Bool →* ↥V :=
 lemma ppEval_word_mem (p : Bool × Bool) (tl : List (Bool × Bool))
     (hred : ∀ L₂ x b L₃, p :: tl ≠ L₂ ++ (x, b) :: (x, !b) :: L₃)
     {ξ : Cantor} (hξ : ξ ∈ U₀) :
-    (((p :: tl).map ppEval).prod).1 ξ ∈ cyl (ppWord p) := by
+    (((p :: tl).map ppEval).prod).val ξ ∈ cyl (ppWord p) := by
   induction tl generalizing p with
   | nil =>
     simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one]
@@ -156,11 +156,11 @@ lemma ppEval_word_mem (p : Bool × Bool) (tl : List (Bool × Bool))
     have hred_tl : ∀ L₂ x b L₃, q :: tl' ≠ L₂ ++ (x, b) :: (x, !b) :: L₃ := by
       intro L₂ x b L₃ h
       exact hred (p :: L₂) x b L₃ (by simp [h])
-    have hη : (((q :: tl').map ppEval).prod).1 ξ ∈ cyl (ppWord q) := ih q hred_tl
+    have hη : (((q :: tl').map ppEval).prod).val ξ ∈ cyl (ppWord q) := ih q hred_tl
     have hqp_ne : q ≠ (p.1, !p.2) := by
       rintro rfl
       exact hred [] p.1 p.2 tl' rfl
-    have hnot : (((q :: tl').map ppEval).prod).1 ξ ∉ cyl (ppWord (p.1, !p.2)) :=
+    have hnot : (((q :: tl').map ppEval).prod).val ξ ∉ cyl (ppWord (p.1, !p.2)) :=
       Set.disjoint_left.mp (disjoint_ppWord_of_ne hqp_ne) hη
     simp only [List.map_cons, List.prod_cons, V_mul_apply]
     exact ppEval_maps_compl p hnot
@@ -168,7 +168,7 @@ lemma ppEval_word_mem (p : Bool × Bool) (tl : List (Bool × Bool))
 /-- Every non-identity element of `F_2` maps `U₀` disjointly from `U₀`.
 This is the upstream Lean free-group adaptation of Le's Proposition 4(1). -/
 theorem pi_F2_disjoint {w : FreeGroup Bool} (hw : w ≠ 1) :
-    Disjoint ((pingPongHom w).1 '' U₀) U₀ := by
+    Disjoint ((pingPongHom w).val '' U₀) U₀ := by
   have hne_nil : w.toWord ≠ [] := mt FreeGroup.toWord_eq_nil_iff.mp hw
   rcases hword : w.toWord with _ | ⟨p, tl⟩
   · exact False.elim (hne_nil hword)
@@ -236,55 +236,56 @@ lemma suppU0_of_check {T : List (List Bool × List Bool)} (hT : checkSuppU0 T = 
       rw [← take_takePrefix 3 out.length hall.1, takePrefix_prepend]
       exact hall.2
 
-lemma v_imp_supp : (∀ ξ ∉ U₀, impulseLeft.1 ξ = ξ) ∧ (∀ ξ ∈ U₀, impulseLeft.1 ξ ∈ U₀) :=
+lemma v_imp_supp : (∀ ξ ∉ U₀, impulseLeft.val ξ = ξ) ∧ (∀ ξ ∈ U₀, impulseLeft.val ξ ∈ U₀) :=
   suppU0_of_check (by decide)
 
-lemma v_imp_inv_supp : (∀ ξ ∉ U₀, impulseLeft⁻¹.1 ξ = ξ) ∧ (∀ ξ ∈ U₀, impulseLeft⁻¹.1 ξ ∈ U₀) :=
+lemma v_imp_inv_supp : (∀ ξ ∉ U₀, impulseLeft⁻¹.val ξ = ξ) ∧ (∀ ξ ∈ U₀, impulseLeft⁻¹.val ξ ∈ U₀) :=
   suppU0_of_check (by decide)
 
-lemma u_imp_supp : (∀ ξ ∉ U₀, impulseRight.1 ξ = ξ) ∧ (∀ ξ ∈ U₀, impulseRight.1 ξ ∈ U₀) :=
+lemma u_imp_supp : (∀ ξ ∉ U₀, impulseRight.val ξ = ξ) ∧ (∀ ξ ∈ U₀, impulseRight.val ξ ∈ U₀) :=
   suppU0_of_check (by decide)
 
-lemma u_imp_inv_supp : (∀ ξ ∉ U₀, impulseRight⁻¹.1 ξ = ξ) ∧ (∀ ξ ∈ U₀, impulseRight⁻¹.1 ξ ∈ U₀) :=
+lemma u_imp_inv_supp : (∀ ξ ∉ U₀, impulseRight⁻¹.val ξ = ξ) ∧
+    (∀ ξ ∈ U₀, impulseRight⁻¹.val ξ ∈ U₀) :=
   suppU0_of_check (by decide)
 
 /-- If `g(U₀)` is disjoint from `U₀`, then `[g impulseLeft g⁻¹, impulseRight] = 1`
 (Le, proof of Proposition 4(3)). -/
-theorem comm_eq_one_of_disjoint (g : ↥V) (hdisj : Disjoint (g.1 '' U₀) U₀) :
+theorem comm_eq_one_of_disjoint (g : ↥V) (hdisj : Disjoint (g.val '' U₀) U₀) :
     (g * impulseLeft * g⁻¹) * impulseRight * (g * impulseLeft * g⁻¹)⁻¹ * impulseRight⁻¹ = 1 := by
   let v' : ↥V := g * impulseLeft * g⁻¹
   have hv'_inv_eq : v'⁻¹ = g * impulseLeft⁻¹ * g⁻¹ := by
     simp only [v', mul_inv_rev, inv_inv, mul_assoc]
-  have hv'_fix : ∀ η : Cantor, η ∉ g.1 '' U₀ → v'.1 η = η := by
+  have hv'_fix : ∀ η : Cantor, η ∉ g.val '' U₀ → v'.val η = η := by
     intro η hη
-    have hginv : g⁻¹.1 η ∉ U₀ := fun hin => hη (mem_image_V_iff.mpr hin)
+    have hginv : g⁻¹.val η ∉ U₀ := fun hin => hη (mem_image_V_iff.mpr hin)
     simp only [v', V_mul_apply]
     rw [v_imp_supp.1 _ hginv, V_apply_inv_self]
-  have hv'_inv_fix : ∀ η : Cantor, η ∉ g.1 '' U₀ → v'⁻¹.1 η = η := by
+  have hv'_inv_fix : ∀ η : Cantor, η ∉ g.val '' U₀ → v'⁻¹.val η = η := by
     intro η hη
-    have hginv : g⁻¹.1 η ∉ U₀ := fun hin => hη (mem_image_V_iff.mpr hin)
+    have hginv : g⁻¹.val η ∉ U₀ := fun hin => hη (mem_image_V_iff.mpr hin)
     rw [hv'_inv_eq]
     simp only [V_mul_apply]
     rw [v_imp_inv_supp.1 _ hginv, V_apply_inv_self]
-  have hv'_inv_mem : ∀ η : Cantor, η ∈ g.1 '' U₀ → v'⁻¹.1 η ∈ g.1 '' U₀ := by
+  have hv'_inv_mem : ∀ η : Cantor, η ∈ g.val '' U₀ → v'⁻¹.val η ∈ g.val '' U₀ := by
     intro η hη
-    have hginv : g⁻¹.1 η ∈ U₀ := mem_image_V_iff.mp hη
+    have hginv : g⁻¹.val η ∈ U₀ := mem_image_V_iff.mp hη
     rw [hv'_inv_eq]
-    exact ⟨impulseLeft⁻¹.1 (g⁻¹.1 η), v_imp_inv_supp.2 _ hginv, rfl⟩
+    exact ⟨impulseLeft⁻¹.val (g⁻¹.val η), v_imp_inv_supp.2 _ hginv, rfl⟩
   apply Subtype.ext; apply Equiv.ext; intro ξ
-  change (v' * impulseRight * v'⁻¹ * impulseRight⁻¹).1 ξ = ξ
+  change (v' * impulseRight * v'⁻¹ * impulseRight⁻¹).val ξ = ξ
   simp only [V_mul_apply]
   by_cases hξU : ξ ∈ U₀
-  · have hu_inv : impulseRight⁻¹.1 ξ ∈ U₀ := u_imp_inv_supp.2 ξ hξU
-    have hu_not_g : impulseRight⁻¹.1 ξ ∉ g.1 '' U₀ :=
+  · have hu_inv : impulseRight⁻¹.val ξ ∈ U₀ := u_imp_inv_supp.2 ξ hξU
+    have hu_not_g : impulseRight⁻¹.val ξ ∉ g.val '' U₀ :=
       fun hin => Set.disjoint_left.mp hdisj hin hu_inv
-    have hξ_not_g : ξ ∉ g.1 '' U₀ :=
+    have hξ_not_g : ξ ∉ g.val '' U₀ :=
       fun hin => Set.disjoint_left.mp hdisj hin hξU
     rw [hv'_inv_fix _ hu_not_g, V_apply_inv_self, hv'_fix _ hξ_not_g]
-  · by_cases hξg : ξ ∈ g.1 '' U₀
+  · by_cases hξg : ξ ∈ g.val '' U₀
     · rw [u_imp_inv_supp.1 ξ hξU]
-      have hv_in : v'⁻¹.1 ξ ∈ g.1 '' U₀ := hv'_inv_mem ξ hξg
-      have hv_not_U : v'⁻¹.1 ξ ∉ U₀ := Set.disjoint_left.mp hdisj hv_in
+      have hv_in : v'⁻¹.val ξ ∈ g.val '' U₀ := hv'_inv_mem ξ hξg
+      have hv_not_U : v'⁻¹.val ξ ∉ U₀ := Set.disjoint_left.mp hdisj hv_in
       rw [u_imp_supp.1 _ hv_not_U, V_apply_inv_self]
     · rw [u_imp_inv_supp.1 ξ hξU, hv'_inv_fix ξ hξg, u_imp_supp.1 ξ hξU, hv'_fix ξ hξg]
 
@@ -397,15 +398,15 @@ lemma theta_snd_bound (w : FreeGroup Bool) :
 
 /-- The homomorphism measuring the vertical displacement on one column. -/
 def coordD (n : ℕ) : ↥D →* Multiplicative ℤ where
-  toFun d := Multiplicative.ofAdd ((θ d.1 (n, 0)).2)
+  toFun d := Multiplicative.ofAdd ((θ d.val (n, 0)).2)
   map_one' := rfl
   map_mul' d₁ d₂ := by
-    have hd₂ : Multiplicative.toAdd (χ d₂.1) = 0 := by
-      have hker : χ d₂.1 = 1 := d₂.2
+    have hd₂ : Multiplicative.toAdd (χ d₂.val) = 0 := by
+      have hker : χ d₂.val = 1 := d₂.property
       rw [hker, toAdd_one]
-    have hfst : (θ d₂.1 (n, 0)).1 = (n : ℤ) := by
+    have hfst : (θ d₂.val (n, 0)).1 = (n : ℤ) := by
       rw [theta_fst, hd₂, add_zero]
-    have hd2_eq : θ d₂.1 (n, 0) = ((n : ℤ), (θ d₂.1 (n, 0)).2) := Prod.ext hfst rfl
+    have hd2_eq : θ d₂.val (n, 0) = ((n : ℤ), (θ d₂.val (n, 0)).2) := Prod.ext hfst rfl
     rw [Subgroup.coe_mul, map_mul, Equiv.Perm.mul_apply, hd2_eq, theta_snd_shift,
       add_comm, ofAdd_add]
 
@@ -435,13 +436,13 @@ theorem not_fg_D : ¬ Group.FG ↥D := by
   obtain ⟨S, hcl, hfin⟩ := hfg
   classical
   let F : Finset ↥D := hfin.toFinset
-  choose b hb using fun d : ↥D => theta_snd_bound d.1
+  choose b hb using fun d : ↥D => theta_snd_bound d.val
   let N : ℕ := F.sup b
   have hS_ker : S ⊆ (coordD N).ker := by
     intro d hd
     have hdF : d ∈ F := hfin.mem_toFinset.mpr hd
     have hle : (b d : ℤ) ≤ (N : ℤ) := by exact_mod_cast Finset.le_sup hdF
-    change Multiplicative.ofAdd ((θ d.1 (N, 0)).2) = 1
+    change Multiplicative.ofAdd ((θ d.val (N, 0)).2) = 1
     rw [hb d N hle]
     rfl
   have htop_le : (⊤ : Subgroup ↥D) ≤ (coordD N).ker := by
@@ -473,7 +474,7 @@ product is used in the proof of Theorem 1 in §4.
 
 /-- The diagonal embedding twisted by conjugation in each coordinate. -/
 def diagConj : ↥V →* (↥D → ↥V) where
-  toFun g d := pingPongHom d.1 * g * (pingPongHom d.1)⁻¹
+  toFun g d := pingPongHom d.val * g * (pingPongHom d.val)⁻¹
   map_one' := by funext d; simp
   map_mul' a b := by funext d; simp [Pi.mul_apply, mul_assoc]
 
@@ -494,15 +495,15 @@ def K : Subgroup (↥D → ↥V) :=
 
 theorem fg_K : Group.FG ↥K := by
   rw [Group.fg_iff]
-  let S_sub : Set ↥K := {k | k.1 ∈ productGenerators}
+  let S_sub : Set ↥K := {k | k.val ∈ productGenerators}
   have hfin : S_sub.Finite := by
     have hmap : S_sub = {k : ↥K | k ∈ (productGenerators.attach.map fun x =>
-        (⟨x.1, Subgroup.subset_closure x.2⟩ : ↥K))} := by
+        (⟨x.val, Subgroup.subset_closure x.property⟩ : ↥K))} := by
       ext k
       simp only [S_sub, Set.mem_ofPred_eq, List.mem_map, List.mem_attach, true_and, Subtype.ext_iff]
       constructor
-      · intro hk; exact ⟨⟨k.1, hk⟩, rfl⟩
-      · rintro ⟨x, hx⟩; rw [← hx]; exact x.2
+      · intro hk; exact ⟨⟨k.val, hk⟩, rfl⟩
+      · rintro ⟨x, hx⟩; rw [← hx]; exact x.property
     rw [hmap]
     exact List.finite_toSet _
   refine ⟨S_sub, ?_, hfin⟩
@@ -578,22 +579,22 @@ lemma shiftDV_mem_K (e : ↥D) {γ : ↥D → ↥V} (hγ : γ ∈ K) : shiftDV e
     List.not_mem_nil, or_false] at hx
   rcases hx with ⟨s, _, rfl⟩ | rfl | rfl | rfl
   · have heq : shiftDV e (diagConj s) =
-        (constV (pingPongHom e.1))⁻¹ * diagConj s * constV (pingPongHom e.1) := by
+        (constV (pingPongHom e.val))⁻¹ * diagConj s * constV (pingPongHom e.val) := by
       funext d
       simp only [shiftDV, diagConj, constV, MonoidHom.coe_mk, OneHom.coe_mk,
         Pi.mul_apply, Pi.inv_apply, Subgroup.coe_mul, Subgroup.coe_inv, map_mul, map_inv,
         mul_inv_rev, inv_inv, mul_assoc]
     rw [heq]
-    exact K.mul_mem (K.mul_mem (K.inv_mem (constV_pi_mem_K e.1)) (diagConj_mem_K s))
-      (constV_pi_mem_K e.1)
+    exact K.mul_mem (K.mul_mem (K.inv_mem (constV_pi_mem_K e.val)) (diagConj_mem_K s))
+      (constV_pi_mem_K e.val)
   · change constV pingPongAlpha ∈ K; exact Subgroup.subset_closure (by simp [productGenerators])
   · change constV pingPongBeta ∈ K; exact Subgroup.subset_closure (by simp [productGenerators])
   · change constV impulseRight ∈ K; exact Subgroup.subset_closure (by simp [productGenerators])
 
 /-- The permutation of `K` induced by shifting indices by an element of `D`. -/
 def shiftProductAut (e : ↥D) : MulAut ↥K where
-  toFun k := ⟨shiftDV e k.1, shiftDV_mem_K e k.2⟩
-  invFun k := ⟨shiftDV e⁻¹ k.1, shiftDV_mem_K e⁻¹ k.2⟩
+  toFun k := ⟨shiftDV e k.val, shiftDV_mem_K e k.property⟩
+  invFun k := ⟨shiftDV e⁻¹ k.val, shiftDV_mem_K e⁻¹ k.property⟩
   left_inv k := Subtype.ext (by dsimp only; rw [← shiftDV_mul, inv_mul_cancel, shiftDV_one])
   right_inv k := Subtype.ext (by dsimp only; rw [← shiftDV_mul, mul_inv_cancel, shiftDV_one])
   map_mul' _ _ := rfl
@@ -601,11 +602,11 @@ def shiftProductAut (e : ↥D) : MulAut ↥K where
 /-- The action by automorphisms used in the semidirect product. -/
 def shiftProduct : ↥D →* MulAut ↥K where
   toFun := shiftProductAut
-  map_one' := MulEquiv.ext fun k => Subtype.ext (shiftDV_one k.1)
-  map_mul' e₁ e₂ := MulEquiv.ext fun k => Subtype.ext (shiftDV_mul e₁ e₂ k.1)
+  map_one' := MulEquiv.ext fun k => Subtype.ext (shiftDV_one k.val)
+  map_mul' e₁ e₂ := MulEquiv.ext fun k => Subtype.ext (shiftDV_mul e₁ e₂ k.val)
 
 @[simp] lemma sigma_K_apply (e : ↥D) (k : ↥K) (d : ↥D) :
-    (shiftProduct e k).1 d = k.1 (e⁻¹ * d) := rfl
+    (shiftProduct e k).val d = k.val (e⁻¹ * d) := rfl
 
 /-- The function with the given value at one coordinate and identity elsewhere. -/
 noncomputable def singleDV (e : ↥D) (a : ↥V) (d : ↥D) : ↥V :=
@@ -644,9 +645,9 @@ theorem singleDV_mem_K (e : ↥D) (a : ↥V) : singleDV e a ∈ K := by
     by_cases hd : d = 1
     · subst hd
       simp [diagConj, constV, c₃]
-    · have hd_val : d.1 ≠ 1 := fun h => hd (Subtype.ext h)
+    · have hd_val : d.val ≠ 1 := fun h => hd (Subtype.ext h)
       rw [singleDV_of_ne c₃ hd]
-      exact comm_eq_one_of_disjoint (pingPongHom d.1) (pi_F2_disjoint hd_val)
+      exact comm_eq_one_of_disjoint (pingPongHom d.val) (pi_F2_disjoint hd_val)
   have hc3_one : singleDV 1 c₃ ∈ K := hw₀_eq ▸ hw₀_mem
   have hc3_e : singleDV e c₃ ∈ K := by
     have hsh : shiftDV e (singleDV 1 c₃) = singleDV e c₃ := by
@@ -686,7 +687,7 @@ noncomputable def secK : ↥V →* ↥K where
 
 /-- Evaluation at the identity coordinate of the power of `V`. -/
 def evalOne : ↥K →* ↥V where
-  toFun k := k.1 1
+  toFun k := k.val 1
   map_one' := rfl
   map_mul' _ _ := rfl
 
@@ -706,16 +707,16 @@ noncomputable def projN1 : ↥K →* ↥K where
     classical
     by_cases hd : d = 1
     · subst hd
-      change (singleDV 1 (k₁.1 1 * k₂.1 1) 1)⁻¹ * (k₁.1 1 * k₂.1 1) =
-        ((singleDV 1 (k₁.1 1) 1)⁻¹ * k₁.1 1) * ((singleDV 1 (k₂.1 1) 1)⁻¹ * k₂.1 1)
+      change (singleDV 1 (k₁.val 1 * k₂.val 1) 1)⁻¹ * (k₁.val 1 * k₂.val 1) =
+        ((singleDV 1 (k₁.val 1) 1)⁻¹ * k₁.val 1) * ((singleDV 1 (k₂.val 1) 1)⁻¹ * k₂.val 1)
       simp
-    · change (singleDV 1 (k₁.1 1 * k₂.1 1) d)⁻¹ * (k₁.1 d * k₂.1 d) =
-        ((singleDV 1 (k₁.1 1) d)⁻¹ * k₁.1 d) * ((singleDV 1 (k₂.1 1) d)⁻¹ * k₂.1 d)
+    · change (singleDV 1 (k₁.val 1 * k₂.val 1) d)⁻¹ * (k₁.val d * k₂.val d) =
+        ((singleDV 1 (k₁.val 1) d)⁻¹ * k₁.val d) * ((singleDV 1 (k₂.val 1) d)⁻¹ * k₂.val d)
       simp [singleDV_of_ne _ hd]
 
 /-- The generators of `K` as elements of the subgroup. -/
 def productGeneratorsInK : List ↥K :=
-  productGenerators.attach.map fun x => ⟨x.1, Subgroup.subset_closure x.2⟩
+  productGenerators.attach.map fun x => ⟨x.val, Subgroup.subset_closure x.property⟩
 
 /-- The projected list of generators for the kernel of evaluation. -/
 noncomputable def kernelGenerators : List ↥K :=
@@ -737,12 +738,13 @@ theorem mem_closure_S_N1List_of_evalOne_eq_one {k : ↥K} (hk : evalOne k = 1) :
       constructor
       · rintro ⟨z, hz, rfl⟩
         obtain ⟨x, _, rfl⟩ := List.mem_map.mp hz
-        exact x.2
+        exact x.property
       · intro hy
         exact ⟨⟨y, Subgroup.subset_closure hy⟩,
           List.mem_map.mpr ⟨⟨y, hy⟩, List.mem_attach _ _, rfl⟩, rfl⟩
-    have hx_map : k.1 ∈ Subgroup.map K.subtype (Subgroup.closure {g | g ∈ productGeneratorsInK}) :=
-      himg.symm ▸ k.2
+    have hx_map : k.val ∈ Subgroup.map K.subtype
+        (Subgroup.closure {g | g ∈ productGeneratorsInK}) :=
+      himg.symm ▸ k.property
     obtain ⟨k', hk', heq⟩ := hx_map
     have hk_eq : k' = k := Subtype.ext heq
     exact hk_eq ▸ hk'

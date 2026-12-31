@@ -109,7 +109,7 @@ theorem treeAstar_eq_Atilde {G : Garden 1} {X : RegChain} (hX : X.DecodesTree G)
   have hlp : X.lonePath ∈ (G.tree 0).leaves := by
     rw [htree]
     simpa using lonePath_mem_leaves X (G.sig 0) .leaf [] (by simp [TTree.leaves])
-  have hlone : ∀ ℓ : GLeaf G.tree, G.IsLone ℓ ↔ ℓ.1.2 = X.lonePath := fun ℓ => by
+  have hlone : ∀ ℓ : GLeaf G.tree, G.IsLone ℓ ↔ ℓ.val.2 = X.lonePath := fun ℓ => by
     unfold Garden.IsLone
     rw [hmark ℓ]
     split_ifs with h <;> simp [h]

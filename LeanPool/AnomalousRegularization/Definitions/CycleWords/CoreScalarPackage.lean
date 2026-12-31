@@ -329,7 +329,7 @@ structure IsCycleLetter {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, Nor
     (Jstar H : ℕ) : Prop where
   order_ge : 2 ≤ L.order
   order_le : L.order ≤ D
-  edge_order : ∀ v u (o : Finset.Icc 2 D), L.order < o.1 → L.edge v u o = []
+  edge_order : ∀ v u (o : Finset.Icc 2 D), L.order < o.val → L.edge v u o = []
   theta_nonneg : 0 ≤ L.theta
   nonneg : ∀ v u, 0 ≤ L.majorant v u
   row_sum : ∀ v, ∑ u, L.majorant v u ≤ L.theta
@@ -747,21 +747,22 @@ def planeChainCoefficient {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommG
     [∀ i, NormedSpace ℝ (h i)] {D N : ℕ} (cd : PlaneChainData ι h D N)
     (κ : Fin (N + 1) → ι → ℕ) :
     ∀ (i i' : Fin (N + 1) × ι) (d : admissibleOrders (fun p => κ p.1 p.2) D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i'.2)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i'.2)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i.2)) :=
   open scoped Classical in
   fun i i' d t z =>
     (if i.1 = i'.1 then
-        (if hv : i.2 = i'.2 ∧ d.1 = 2 then
-            metricFlux (cd.G t z - 1) (d.1 - 1) hv.1 (by omega) else 0) +
+        (if hv : i.2 = i'.2 ∧ d.val = 2 then
+            metricFlux (cd.G t z - 1) (d.val - 1) hv.1 (by omega) else 0) +
           slowEvalCoefficient cd.selfEval
-            (cd.selfEdge i.2 i'.2 ⟨d.1, (Finset.mem_filter.1 d.2).1⟩) t z
+            (cd.selfEdge i.2 i'.2 ⟨d.val, (Finset.mem_filter.1 d.property).1⟩) t z
       else 0) +
     (if hs : i.1.val = i'.1.val + 1 then
-        (if hv : i.2 = i'.2 ∧ d.1 = 2 then
-            metricFlux (cd.subMetric t z) (d.1 - 1) hv.1 (by omega) else 0) +
+        (if hv : i.2 = i'.2 ∧ d.val = 2 then
+            metricFlux (cd.subMetric t z) (d.val - 1) hv.1 (by omega) else 0) +
           slowEvalCoefficient (cd.subEval ⟨i'.1.val, by omega⟩)
-            (cd.subEdge ⟨i'.1.val, by omega⟩ i.2 i'.2 ⟨d.1, (Finset.mem_filter.1 d.2).1⟩) t z
+            (cd.subEdge ⟨i'.1.val, by omega⟩ i.2 i'.2 ⟨d.val,
+              (Finset.mem_filter.1 d.property).1⟩) t z
       else 0)
 
 end AVRegularity

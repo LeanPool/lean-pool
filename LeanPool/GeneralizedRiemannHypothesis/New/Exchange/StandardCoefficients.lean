@@ -60,8 +60,8 @@ private lemma conjTranspose_eq_neg_of_trace_character {E b : Type}
     [Field E] [CMType E] [Fintype b] {T : Matrix b b E}
     (test : ∀ X : Matrix b b (𝔸 E), (stdAddChar E (T.map toAdele * (Xᴴ + X)).trace : ℂ) = 1) :
     Tᴴ = -T :=
-  eq_neg_of_add_eq_zero_left (isDualFamily_ratMatrices.6 (Tᴴ + T) fun X ↦ by
-    simpa [↓isDualFamily_ratMatrices.2, ↓isDualFamily_ratMatrices.3,
+  eq_neg_of_add_eq_zero_left (isDualFamily_ratMatrices.eq_zero_of_forall_eq_one (Tᴴ + T) fun X ↦ by
+    simpa [↓isDualFamily_ratMatrices.add_left, ↓isDualFamily_ratMatrices.add_right,
       ← stdAddChar_half (trace _), ← trace_conjTranspose, add_comm,
       X.trace_mul_comm, Xᴴ.trace_mul_comm] using test X)
 
@@ -85,7 +85,7 @@ lemma IsEquivariantLift.apply_stdColDatum_eq_zero {E} [Field E] [CMType E] [H : 
     hg⟩ ↦ .trans (by simp [k.2]) (IsDualFamily.eq_zero_of_coeff (D.isContPeriodic_radicalCentre k
     (1, g)) (fun T p ↦ (h.exists_linear_centreCoeff ..).elim fun _ L ↦ (L _ w).1.symm.trans
     (c _ _ (by simpa [-map_smul', atPlaces_of_mem_trivialOn hg, fun x ↦ (id rfl : (mat x).map
-    (componentsAt 𝔠) = (atPlaces _ _).1)] using! (L _ hΨ).2 · |>.2) fun P ↦ (L _ hΨ).1.trans (by
+    (componentsAt 𝔠) = (atPlaces _ _).val)] using! (L _ hΨ).2 · |>.2) fun P ↦ (L _ hΨ).1.trans (by
 have hT := conjTranspose_eq_neg_of_trace_character fun X ↦
   p (Xᴴ + X) 1 (by
     intro
@@ -118,7 +118,7 @@ refine freitag (supportedOn_compl.substr (h.law_off _ hΨ)) a A _
       fromBlocks 0 z 0 0 := by
     ext (_ | _) (_ | _) <;> rfl
   have traceZero :
-      ((((invDifferentIdele E)⁻¹.1 • (border.fromRows (fromCols 0 T)).map toAdele).map
+      ((((invDifferentIdele E)⁻¹.val • (border.fromRows (fromCols 0 T)).map toAdele).map
         (componentsAt 𝔠)) * fromBlocks 0 z 0 0).trace = 0 :=
     trace_upper_block_mul _ _ (by
       intro i j
@@ -131,16 +131,16 @@ refine freitag (supportedOn_compl.substr (h.law_off _ hΨ)) a A _
     zero_add, add_zero, ← Matrix.mul_assoc] using transferred
 · let τ := (invDifferentIdele E)⁻¹ • (GeneralLinearGroup.mkOfDetNeZero T d).map toAdele
   obtain ⟨hτ, l, z, q, g, rfl, o⟩ :=
-    (by simp [*, τ] : τ.1ᴴ = τ), D.exists_eq_radicalElt_mul_levi v
+    (by simp [*, τ] : τ.valᴴ = τ), D.exists_eq_radicalElt_mul_levi v
   have ⟨k, K, e⟩ := exists_orthonormal_Ô ⟨by simp [← conjTranspose_map _ Prod.snd_star,
     siegelBracket, *], isPrimitiveMatrix_iff.1 ⟨integral_adelic_patch 𝔠 hτ y P.1, _,
     integral_adelic_patch 𝔠 ?_ y'
       ((isPrimitiveMatrix_iff_mem_intGL (τ.map _)).1 P).isIntMatrix_inv, ?_⟩⟩
-  · rw [show _ + _ = siegelBracket T q.1 by simp [o, siegelBracket, τ, mul_comm],
+  · rw [show _ + _ = siegelBracket T q.val by simp [o, siegelBracket, τ, mul_comm],
       siegelBracket] at e
     obtain ⟨⟨β, rfl⟩, q, rfl⟩ := MulAction.surjective₀ H.j_ne_zero T,
       MulAction.surjective (scaleIdele E) q
-    have scale : scaleIdele E * (toAdele H.j * star (scaleIdele E).1) = invDifferentIdele E :=
+    have scale : scaleIdele E * (toAdele H.j * star (scaleIdele E).val) = invDifferentIdele E :=
       by simp [invDifferentIdele, mul_left_comm]
     simp only [det_smul_of_tower, smul_eq_mul, mul_eq_zero, pow_eq_zero_iff', j_ne_zero, ne_eq,
       false_and, false_or, imp_false, Units.val_smul, Units.smul_def, conjTranspose_smul, map_mul,
@@ -154,7 +154,7 @@ refine freitag (supportedOn_compl.substr (h.law_off _ hΨ)) a A _
       rw [← smul_mul, ← mul_smul_comm, ← centreCoeff_rat_mul _ a _ (levi_mem_Γ _ _ (one_mem _)) _
         (levi_mul_kAdelic ..), ← mul_assoc, levi_conj_radicalElt, mul_assoc, ← map_mul, h₀]
       refine .inl ⟨V'.x⁻¹ * (c.map toAdele * q), _, K, Units.ext (by simp), ?_, rfl⟩
-      convert w.2.2; simpa using! congr($(inv_mul_eq_of_eq_mul f).map _)
+      convert w.2.property; simpa using! congr($(inv_mul_eq_of_eq_mul f).map _)
     · simp [*]
   all_goals simp [← coe_snd, ← Matrix.map_mul, sub_mul, *]))) 0)) k.1)⟩).2
 

@@ -108,15 +108,15 @@ theorem blpp_burke_of_deps
   -- Realize the given environment on the common R domain.
   let μ := P.map (Subtype.val : LastPassageModel n.val → Environment n.val)
   have hμB (i : Fin (n.val + 1)) : IsTwoSidedBrownianReal (fun B => B i) μ :=
-    brownian_map P measurable_subtype_coe (measurable_pi_apply i) (hB i)
+    brownian_map P measurable_subtypeVal (measurable_pi_apply i) (hB i)
   have hμind : iIndepFun (fun i => fun B : Environment n.val => B i) μ :=
-    (independent_map_iff P measurable_subtype_coe _ (fun i => measurable_pi_apply i)).1 hind
+    (independent_map_iff P measurable_subtypeVal _ (fun i => measurable_pi_apply i)).1 hind
   obtain ⟨ν, ⟨hνprob, hνmap⟩, _⟩ := R.model_law_provider n.val 1 μ hμB
   let : IsProbabilityMeasure ν := hνprob
   have hνB (i : Fin (n.val + 1)) : IsTwoSidedBrownianReal (fun M => M.val i) ν := by
-    exact (hμB i).comp_measurePreserving ⟨measurable_subtype_coe, hνmap⟩
+    exact (hμB i).comp_measurePreserving ⟨measurable_subtypeVal, hνmap⟩
   have hνind : iIndepFun (fun i => fun M : R.Model 1 n.val => M.val i) ν := by
-    apply (independent_map_iff ν measurable_subtype_coe _
+    apply (independent_map_iff ν measurable_subtypeVal _
       (fun i => measurable_pi_apply i)).2
     exact hνmap.symm ▸ hμind
   -- Apply positive-temperature Burke to each realization of this same environment.
@@ -130,7 +130,7 @@ theorem blpp_burke_of_deps
     let Q := ν.map (fun M => R.atTemperature M β)
     have hT := measurable_atTemperature (n := n.val) β
     have hcoord (i : Fin (n.val + 1)) : Measurable (fun M : Model β n.val => M.val i) :=
-      (measurable_pi_apply i).comp measurable_subtype_coe
+      (measurable_pi_apply i).comp measurable_subtypeVal
     have hQB (i : Fin (n.val + 1)) : IsTwoSidedBrownianReal (fun M => M.val i) Q := by
       apply brownian_map ν hT (hcoord i)
       simpa only [R.atTemperature, terminalEnvironment_one] using hνB i
@@ -219,7 +219,7 @@ theorem blpp_burke_of_deps
     obtain ⟨N, hN⟩ := exists_nat_gt s.val.val
     have hnhds : {t : horizontalInterval x k | t.val.val ≤ N} ∈ 𝓝 s := by
       have hopen := isOpen_lt
-        (NNReal.continuous_coe.comp continuous_subtype_val :
+        (NNReal.continuous_coe.comp continuous_subtypeVal :
           Continuous (fun t : horizontalInterval x k => t.val.val))
         (continuous_const (y := (N : ℝ)))
       exact Filter.mem_of_superset (hopen.mem_nhds hN) (fun _ ht => ht.le)
@@ -239,7 +239,7 @@ theorem blpp_burke_of_deps
     obtain ⟨Q, _, huniq⟩ := last_passage_model_law_provider n.val μ hμB
     have hmap : (ν.map (R.atZero : R.Model 1 n.val → LastPassageModel n.val)).map
         Subtype.val = μ := by
-      rw [Measure.map_map measurable_subtype_coe measurable_atZero]
+      rw [Measure.map_map measurable_subtypeVal measurable_atZero]
       have heq : (Subtype.val : LastPassageModel n.val → Environment n.val) ∘ R.atZero =
           (Subtype.val : R.Model 1 n.val → Environment n.val) := by
         funext M

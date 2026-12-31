@@ -20,7 +20,7 @@ public import Mathlib.Order.LiminfLimsup
 # Lower semicontinuity of the total variation (`lem:strict#lower-semicontinuity`)
 
 Lemma `lem:strict` (s1): for finite signed measures on the carrier
-`𝓜`, vague convergence on `Ω` (Dirichlet) or weak convergence on `Ω̄` (Neumann) gives
+`𝓜`, vague convergence on `Ω` (Dirichlet) or weak convergence on `Ω‾` (Neumann) gives
 `|λ|(𝓜) ≤ liminf_j |λ_j|(𝓜)`. Both cases reduce to `PLaplace.Radon.tv_le_liminf`: in the
 Dirichlet case the hypothesis is exactly its vague hypothesis on the open subtype `↥Ω`; in the
 Neumann case each compactly supported test `φ` is tested through its continuous map
@@ -36,7 +36,7 @@ open scoped CompactlySupported
 namespace PLaplace.Paper
 
 /-- `lem:strict#lower-semicontinuity`: vague convergence on `Ω`
-(Dirichlet), or weak convergence on `Ω̄` (Neumann), gives `|λ|(𝓜) ≤ liminf_j |λ_j|(𝓜)`. -/
+(Dirichlet), or weak convergence on `Ω‾` (Neumann), gives `|λ|(𝓜) ≤ liminf_j |λ_j|(𝓜)`. -/
 theorem lem_strict.lower_semicontinuity {n : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))

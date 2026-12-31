@@ -987,39 +987,20 @@ theorem BandModifiedPeriodicComplex
   let T := ModifiedSubtileOccurrenceInterpretation P O u v
   let S := SubtileOccurrenceInterpretation P u v
   let t : Int → Int → GaussianInt := fun m n => (m : GaussianInt) * u + (n : GaussianInt) * v
-  have tile_ext (A B : ProtoTile) (hc : A.cells = B.cells) (ha : A.anchor = B.anchor) :
-      A = B := ModifiedPeriodicComplexProof.tile_ext A B hc ha
-  have trans_comp (A : ProtoTile) (x y : GaussianInt) :
-      TileTranslation (TileTranslation A x) y = TileTranslation A (x + y) :=
-          ModifiedPeriodicComplexProof.trans_comp tile_ext A x y
-  have trans_zero (A : ProtoTile) : TileTranslation A 0 = A :=
-      ModifiedPeriodicComplexProof.trans_zero tile_ext A
+  have tile_ext := ModifiedPeriodicComplexProof.tile_ext
+  have trans_comp := ModifiedPeriodicComplexProof.trans_comp tile_ext
+  have trans_zero := ModifiedPeriodicComplexProof.trans_zero tile_ext
   -- The face rows determine the inherited action on all six labels.
-  have face_row (w : K.core.lattice) (f : PeriodicSubtileFaceIndex) (i : Fin 3) :
-      K.core.shift w (SixSubtileFaceVertices f i) =
-        SixSubtileFaceVertices
-          ⟨f.label, f.first + (K.latticeCoordinates w).1, f.second + (K.latticeCoordinates w).2⟩
-              i :=
-                       ModifiedPeriodicComplexProof.face_row P u v L K w f i
-  have shift_eq (w : K.core.lattice) (a : PeriodicSubtileIndex) :
-      K.core.shift w a =
-        ⟨a.label, a.first + (K.latticeCoordinates w).1, a.second + (K.latticeCoordinates w).2⟩ :=
-                     ModifiedPeriodicComplexProof.shift_eq P u v L K face_row w a
-  have t_shift (w : K.core.lattice) (m n : Int) :
-      t (m + (K.latticeCoordinates w).1) (n + (K.latticeCoordinates w).2) =
-        t m n + (w : GaussianInt) := ModifiedPeriodicComplexProof.t_shift P u v L K w m n
+  have face_row := ModifiedPeriodicComplexProof.face_row P u v L K
+  have shift_eq := ModifiedPeriodicComplexProof.shift_eq P u v L K face_row
+  have t_shift := ModifiedPeriodicComplexProof.t_shift P u v L K
   have tile_periodic (w : K.core.lattice) (a : PeriodicSubtileIndex) :
       T (K.core.shift w a) = TileTranslation (T a) w :=
           ModifiedPeriodicComplexProof.tile_periodic P O u v L K trans_comp shift_eq t_shift w a
-  have unchanged (a : PeriodicSubtileIndex) (ha : a.label ≠ .A) : T a = S a :=
-      ModifiedPeriodicComplexProof.unchanged P O u v a ha
-  have modified_a (m n : Int) : T ⟨.A, m, n⟩ =
-      TileCellComplement (S ⟨.A, m, n⟩) (TileTranslation O (t m n)) :=
-          ModifiedPeriodicComplexProof.modified_a P O u v m n
-  have cells_nonempty (A : ProtoTile) (hA : LatticeTile A) : A.cells.Nonempty :=
-      ModifiedPeriodicComplexProof.cells_nonempty A hA
-  have original_nonempty (a : PeriodicSubtileIndex) : (S a).cells.Nonempty :=
-      ModifiedPeriodicComplexProof.original_nonempty P u v L K cells_nonempty a
+  have unchanged := ModifiedPeriodicComplexProof.unchanged P O u v
+  have modified_a := ModifiedPeriodicComplexProof.modified_a P O u v
+  have cells_nonempty := ModifiedPeriodicComplexProof.cells_nonempty
+  have original_nonempty := ModifiedPeriodicComplexProof.original_nonempty P u v L K cells_nonempty
   have modified_nonempty (a : PeriodicSubtileIndex) : (T a).cells.Nonempty :=
       ModifiedPeriodicComplexProof.modified_nonempty P O u v hdisks cells_nonempty a
   have separation := ModifiedPeriodicComplexProof.separation P O u v hpartition hOA hOB
@@ -1032,8 +1013,7 @@ theorem BandModifiedPeriodicComplex
           FootprintVertices (S ⟨.A, m, n⟩) ∩ FootprintVertices (S b) :=
               ModifiedPeriodicComplexProof.retention P O u v hOA hisolated unchanged modified_a
               original_nonempty modified_nonempty separation m n b hbA hb
-  have no_AA (a b : PeriodicSubtileIndex) (h : AllowedSubtileIncidence a b) :
-      ¬ (a.label = .A ∧ b.label = .A) := ModifiedPeriodicComplexProof.no_AA a b h
+  have no_AA := ModifiedPeriodicComplexProof.no_AA
   let exceptional : PeriodicSubtileIndex → PeriodicSubtileIndex → Prop := fun a b =>
     ((a.label = .A ∧ b.label = .B ∨ a.label = .B ∧ b.label = .A) ∧
       a.first = b.first ∧ a.second = b.second)
@@ -1045,33 +1025,19 @@ theorem BandModifiedPeriodicComplex
           FootprintVertices (S a) ∩ FootprintVertices (S b) :=
               ModifiedPeriodicComplexProof.ordinary_retention P O u v unchanged retention no_AA a
               b h he
-  have rho_common (f : K.core.plane.Face) (i : Fin 3) :
-      K.core.rho f ∈ FootprintVertices (T (K.core.plane.faceVertex f i)) :=
-          ModifiedPeriodicComplexProof.rho_common P O u v L K unchanged retention f i
+  have rho_common := ModifiedPeriodicComplexProof.rho_common P O u v L K unchanged retention
   let Walk := fun (A B : ProtoTile) (r s : GaussianInt) (q : List GaussianInt) =>
     q.head? = some r ∧ q.getLast? = some s ∧
     (∀ x ∈ q, x ∈ FootprintVertices A ∩ FootprintVertices B) ∧
     ∀ x y : GaussianInt, ∀ l1 l2 : List GaussianInt,
       q = l1 ++ x :: y :: l2 → {x, y} ∈ FootprintEdges A ∩ FootprintEdges B
-  have walk_reverse (A B : ProtoTile) (r s : GaussianInt) (q : List GaussianInt)
-      (hq : Walk A B r s q) : Walk A B s r q.reverse := ModifiedPeriodicComplexProof.walk_reverse
-          A B r s q hq
-  have walk_swap (A B : ProtoTile) (r s : GaussianInt) (q : List GaussianInt)
-      (hq : Walk A B r s q) : Walk B A r s q := ModifiedPeriodicComplexProof.walk_swap A B r s q hq
-  have walk_map (A B : ProtoTile) (r s w : GaussianInt) (q : List GaussianInt)
-      (hq : Walk A B r s q) :
-      Walk (TileTranslation A w) (TileTranslation B w) (r + w) (s + w)
-        (q.map (fun x => x + w)) := ModifiedPeriodicComplexProof.walk_map A B r s w q hq
-  have rho_index (f : PeriodicSubtileFaceIndex) :
-      K.core.rho (K.faceEquiv.symm f) =
-        K.core.rho (K.faceEquiv.symm ⟨f.label, 0, 0⟩) + t f.first f.second :=
-            ModifiedPeriodicComplexProof.rho_index P u v L K f
+  have walk_reverse := ModifiedPeriodicComplexProof.walk_reverse
+  have walk_swap := ModifiedPeriodicComplexProof.walk_swap
+  have walk_map := ModifiedPeriodicComplexProof.walk_map
+  have rho_index := ModifiedPeriodicComplexProof.rho_index P u v L K
   rcases hABpath with ⟨p, hp⟩
   let pm : Int → Int → List GaussianInt := fun m n => p.map (fun x => x + t m n)
-  have pm_spec (m n : Int) : Walk (T ⟨.A, m, n⟩) (T ⟨.B, m, n⟩)
-      (K.core.rho (K.faceEquiv.symm ⟨.I1, m, n⟩))
-      (K.core.rho (K.faceEquiv.symm ⟨.I2, m, n⟩)) (pm m n) :=
-          ModifiedPeriodicComplexProof.pm_spec P O u v L K walk_map rho_index p hp m n
+  have pm_spec := ModifiedPeriodicComplexProof.pm_spec P O u v L K walk_map rho_index p hp
   -- Define the exceptional replacement on every ordered face pair.
   let E : K.core.plane.Face → K.core.plane.Face → Prop := fun f g =>
     (K.faceEquiv f).label = .I1 ∧ (K.faceEquiv g).label = .I2 ∧
@@ -1081,51 +1047,16 @@ theorem BandModifiedPeriodicComplex
     if E f g then pm (K.faceEquiv f).first (K.faceEquiv f).second
     else if E g f then (pm (K.faceEquiv g).first (K.faceEquiv g).second).reverse
     else K.core.facePath f g
-  have E_asymm (f g : K.core.plane.Face) (h : E f g) : ¬ E g f :=
-      ModifiedPeriodicComplexProof.E_asymm P u v L K f g h
-  have E_shift (w : K.core.lattice) (f g : K.core.plane.Face) :
-      E (K.core.faceShift w f) (K.core.faceShift w g) ↔ E f g :=
-          ModifiedPeriodicComplexProof.E_shift P u v L K w f g
-  have path_reverse (f g : K.core.plane.Face) : path g f = (path f g).reverse :=
-      ModifiedPeriodicComplexProof.path_reverse P u v L K p E_asymm f g
-  have pm_shift (w : K.core.lattice) (m n : Int) :
-      pm (m + (K.latticeCoordinates w).1) (n + (K.latticeCoordinates w).2) =
-        (pm m n).map (fun x => x + (w : GaussianInt)) := ModifiedPeriodicComplexProof.pm_shift P
-            u v L K t_shift p w m n
-  have path_periodic (w : K.core.lattice) (f g : K.core.plane.Face) :
-      path (K.core.faceShift w f) (K.core.faceShift w g) =
-        (path f g).map (fun x => x + (w : GaussianInt)) :=
-            ModifiedPeriodicComplexProof.path_periodic P u v L K p E_shift pm_shift w f g
-  have E_indices (f g : K.core.plane.Face) (h : E f g) :
-      K.faceEquiv f = ⟨.I1, (K.faceEquiv f).first, (K.faceEquiv f).second⟩ ∧
-      K.faceEquiv g = ⟨.I2, (K.faceEquiv f).first, (K.faceEquiv f).second⟩ :=
-          ModifiedPeriodicComplexProof.E_indices P u v L K f g h
-  have common_I (m n : Int) (a : PeriodicSubtileIndex)
-      (h1 : ∃ i, SixSubtileFaceVertices ⟨.I1, m, n⟩ i = a)
-      (h2 : ∃ i, SixSubtileFaceVertices ⟨.I2, m, n⟩ i = a) :
-      a = ⟨.A, m, n⟩ ∨ a = ⟨.B, m, n⟩ := ModifiedPeriodicComplexProof.common_I m n a h1 h2
-  have E_pair (a b : PeriodicSubtileIndex) (f g : K.core.plane.Face)
-      (hab : K.core.plane.adjacent a b) (hE : E f g)
-      (hfa : ∃ i, K.core.plane.faceVertex f i = a)
-      (hfb : ∃ i, K.core.plane.faceVertex f i = b)
-      (hga : ∃ i, K.core.plane.faceVertex g i = a)
-      (hgb : ∃ i, K.core.plane.faceVertex g i = b) :
-      (a = ⟨.A, (K.faceEquiv f).first, (K.faceEquiv f).second⟩ ∧
-       b = ⟨.B, (K.faceEquiv f).first, (K.faceEquiv f).second⟩) ∨
-      (a = ⟨.B, (K.faceEquiv f).first, (K.faceEquiv f).second⟩ ∧
-       b = ⟨.A, (K.faceEquiv f).first, (K.faceEquiv f).second⟩) :=
-           ModifiedPeriodicComplexProof.E_pair P u v L K E_indices common_I a b f g hab hE hfa
-           hfb hga hgb
-  have E_walk (f g : K.core.plane.Face) (hE : E f g) :
-      Walk (T ⟨.A, (K.faceEquiv f).first, (K.faceEquiv f).second⟩)
-        (T ⟨.B, (K.faceEquiv f).first, (K.faceEquiv f).second⟩)
-        (K.core.rho f) (K.core.rho g) (path f g) := ModifiedPeriodicComplexProof.E_walk P O u v L
-            K p pm_spec E_indices f g hE
-  have AB_faces (m n : Int) (f : K.core.plane.Face)
-      (ha : ∃ i, K.core.plane.faceVertex f i = ⟨.A, m, n⟩)
-      (hb : ∃ i, K.core.plane.faceVertex f i = ⟨.B, m, n⟩) :
-      K.faceEquiv f = ⟨.I1, m, n⟩ ∨ K.faceEquiv f = ⟨.I2, m, n⟩ :=
-          ModifiedPeriodicComplexProof.AB_faces P u v L K m n f ha hb
+  have E_asymm := ModifiedPeriodicComplexProof.E_asymm P u v L K
+  have E_shift := ModifiedPeriodicComplexProof.E_shift P u v L K
+  have path_reverse := ModifiedPeriodicComplexProof.path_reverse P u v L K p E_asymm
+  have pm_shift := ModifiedPeriodicComplexProof.pm_shift P u v L K t_shift p
+  have path_periodic := ModifiedPeriodicComplexProof.path_periodic P u v L K p E_shift pm_shift
+  have E_indices := ModifiedPeriodicComplexProof.E_indices P u v L K
+  have common_I := ModifiedPeriodicComplexProof.common_I
+  have E_pair := ModifiedPeriodicComplexProof.E_pair P u v L K E_indices common_I
+  have E_walk := ModifiedPeriodicComplexProof.E_walk P O u v L K p pm_spec E_indices
+  have AB_faces := ModifiedPeriodicComplexProof.AB_faces P u v L K
   have path_spec (a b : PeriodicSubtileIndex) (hab : K.core.plane.adjacent a b)
       (f g : K.core.plane.Face) (hfg : f ≠ g)
       (hfa : ∃ i, K.core.plane.faceVertex f i = a)
@@ -1135,19 +1066,13 @@ theorem BandModifiedPeriodicComplex
       Walk (T a) (T b) (K.core.rho f) (K.core.rho g) (path f g) :=
           ModifiedPeriodicComplexProof.path_spec P O u v L K ordinary_retention walk_reverse
           walk_swap p path_reverse E_pair E_walk AB_faces a b hab f g hfg hfa hfb hga hgb
-  have edge_AB (m n : Int) :
-      (FootprintEdges (T ⟨.A, m, n⟩) ∩ FootprintEdges (T ⟨.B, m, n⟩)).Nonempty :=
-          ModifiedPeriodicComplexProof.edge_AB P O u v hABedge m n
+  have edge_AB := ModifiedPeriodicComplexProof.edge_AB P O u v hABedge
   have common_edge (a b : PeriodicSubtileIndex) (hab : K.core.plane.adjacent a b) :
       (FootprintEdges (T a) ∩ FootprintEdges (T b)).Nonempty :=
           ModifiedPeriodicComplexProof.common_edge P O u v L K hordinaryEdge ordinary_retention
           edge_AB a b hab
-  have reps : K.core.vertexOrbitReps =
-      {⟨.A, 0, 0⟩, ⟨.B, 0, 0⟩, ⟨.C, 0, 0⟩,
-       ⟨.D, 0, 0⟩, ⟨.E, 0, 0⟩, ⟨.F, 0, 0⟩} := ModifiedPeriodicComplexProof.reps P u v L K
-  have area_balance : (∑ a ∈ K.core.vertexOrbitReps, TileArea (T a)) =
-      K.core.latticeReps.card := ModifiedPeriodicComplexProof.area_balance P O u v L K harea
-          trans_zero reps
+  have reps := ModifiedPeriodicComplexProof.reps P u v L K
+  have area_balance := ModifiedPeriodicComplexProof.area_balance P O u v L K harea trans_zero reps
   let M : PeriodicTileComplex PeriodicSubtileIndex :=
     { toPeriodicTileCore :=
         { K.core with

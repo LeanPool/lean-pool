@@ -356,7 +356,7 @@ theorem ae_forall_cutoffResponseJ_le_unionGridAverageAllDirections
       ∀ i : {p : ℤ × {v : Vec d // Ch02.vecNorm v = 1} //
           (p.1 : ℝ) ≤ (m : ℝ) - Chom * |Real.log epsilon|},
         ∃ p : ℕ × Fin d,
-          Observable.cutoffResponseJ M m i.1.1 i.1.2.1 omega ≤
+          Observable.cutoffResponseJ M m i.val.1 i.val.2.val omega ≤
             2 ^ d * (d : ℝ) *
                 unionGridAverage M m k1 k2 p.1 (Pi.single p.2 (1 : ℝ)) omega +
               2 ^ d * (d : ℝ) * meanBound := by
@@ -383,55 +383,55 @@ theorem ae_forall_cutoffResponseJ_le_unionGridAverageAllDirections
   filter_upwards [ae_forall_cutoffResponseJ_le_directionNet M m, hsub]
     with omega hdir hsubomega
   intro i
-  have hLreal : ((i.1.1 : ℤ) : ℝ) ≤ (m : ℝ) - Chom * |Real.log epsilon| := i.2
-  have hLcast : ((i.1.1 : ℤ) : ℝ) ≤ ((m - (k1 : ℤ) - (k2 : ℤ) : ℤ) : ℝ) := by
+  have hLreal : ((i.val.1 : ℤ) : ℝ) ≤ (m : ℝ) - Chom * |Real.log epsilon| := i.property
+  have hLcast : ((i.val.1 : ℤ) : ℝ) ≤ ((m - (k1 : ℤ) - (k2 : ℤ) : ℤ) : ℝ) := by
     push_cast
     linarith
-  have hLint : i.1.1 ≤ m - (k1 : ℤ) - (k2 : ℤ) := by exact_mod_cast hLcast
-  have hnn : (0 : ℤ) ≤ m - (k1 : ℤ) - (k2 : ℤ) - i.1.1 := by omega
+  have hLint : i.val.1 ≤ m - (k1 : ℤ) - (k2 : ℤ) := by exact_mod_cast hLcast
+  have hnn : (0 : ℤ) ≤ m - (k1 : ℤ) - (k2 : ℤ) - i.val.1 := by omega
   have hsepint : (1 : ℤ) ≤ (k1 : ℤ) + (k2 : ℤ) := by exact_mod_cast hsep
-  have hjcast : (((m - (k1 : ℤ) - (k2 : ℤ) - i.1.1).toNat : ℕ) : ℤ) =
-      m - (k1 : ℤ) - (k2 : ℤ) - i.1.1 := Int.toNat_of_nonneg hnn
-  obtain ⟨b, hb⟩ := hdir i.1.1 i.1.2.1 i.1.2.2
-  refine ⟨((m - (k1 : ℤ) - (k2 : ℤ) - i.1.1).toNat, b), ?_⟩
+  have hjcast : (((m - (k1 : ℤ) - (k2 : ℤ) - i.val.1).toNat : ℕ) : ℤ) =
+      m - (k1 : ℤ) - (k2 : ℤ) - i.val.1 := Int.toNat_of_nonneg hnn
+  obtain ⟨b, hb⟩ := hdir i.val.1 i.val.2.val i.val.2.property
+  refine ⟨((m - (k1 : ℤ) - (k2 : ℤ) - i.val.1).toNat, b), ?_⟩
   have hgrid : unionGridAverage M m k1 k2
-        (m - (k1 : ℤ) - (k2 : ℤ) - i.1.1).toNat (Pi.single b (1 : ℝ)) omega =
-      |((cubeFinset (d := d) (m - (i.1.1 + k1)).toNat).card : ℝ)⁻¹ *
-        ∑ u ∈ cubeFinset (d := d) (m - (i.1.1 + k1)).toNat,
-          siteCenteredResponseJ M i.1.1 (i.1.1 + k1) u
+        (m - (k1 : ℤ) - (k2 : ℤ) - i.val.1).toNat (Pi.single b (1 : ℝ)) omega =
+      |((cubeFinset (d := d) (m - (i.val.1 + k1)).toNat).card : ℝ)⁻¹ *
+        ∑ u ∈ cubeFinset (d := d) (m - (i.val.1 + k1)).toNat,
+          siteCenteredResponseJ M i.val.1 (i.val.1 + k1) u
             (Pi.single b (1 : ℝ)) omega| := by
     have h1 : unionCutoffScale m k1 k2
-        (m - (k1 : ℤ) - (k2 : ℤ) - i.1.1).toNat = i.1.1 := by
+        (m - (k1 : ℤ) - (k2 : ℤ) - i.val.1).toNat = i.val.1 := by
       simp only [unionCutoffScale]
       omega
     have h2 : unionObservationScale m k2
-        (m - (k1 : ℤ) - (k2 : ℤ) - i.1.1).toNat = i.1.1 + k1 := by
+        (m - (k1 : ℤ) - (k2 : ℤ) - i.val.1).toNat = i.val.1 + k1 := by
       simp only [unionObservationScale]
       omega
-    have h3 : (m - (i.1.1 + k1)).toNat =
-        k2 + (m - (k1 : ℤ) - (k2 : ℤ) - i.1.1).toNat := by omega
+    have h3 : (m - (i.val.1 + k1)).toNat =
+        k2 + (m - (k1 : ℤ) - (k2 : ℤ) - i.val.1).toNat := by omega
     simp only [unionGridAverage, h1, h2, h3]
-  have hle : i.1.1 + (k1 : ℤ) ≤ m := by omega
-  have hLm1 : i.1.1 ≤ m - 1 := by omega
+  have hle : i.val.1 + (k1 : ℤ) ≤ m := by omega
+  have hLm1 : i.val.1 ≤ m - 1 := by omega
   have hcoeff : (0 : ℝ) ≤ 2 ^ d * (d : ℝ) := by positivity
-  have hmid : Observable.cutoffResponseJ M m i.1.1 (Pi.single b (1 : ℝ)) omega ≤
+  have hmid : Observable.cutoffResponseJ M m i.val.1 (Pi.single b (1 : ℝ)) omega ≤
       unionGridAverage M m k1 k2
-        (m - (k1 : ℤ) - (k2 : ℤ) - i.1.1).toNat (Pi.single b (1 : ℝ)) omega +
+        (m - (k1 : ℤ) - (k2 : ℤ) - i.val.1).toNat (Pi.single b (1 : ℝ)) omega +
         meanBound := by
     rw [hgrid]
-    have h := hsubomega i.1.1 b hle
-    have hm := hmean i.1.1 hLm1 hle b
+    have h := hsubomega i.val.1 b hle
+    have hm := hmean i.val.1 hLm1 hle b
     linarith
-  calc Observable.cutoffResponseJ M m i.1.1 i.1.2.1 omega
+  calc Observable.cutoffResponseJ M m i.val.1 i.val.2.val omega
       ≤ 2 ^ d * (d : ℝ) *
-          Observable.cutoffResponseJ M m i.1.1 (Pi.single b (1 : ℝ)) omega := hb
+          Observable.cutoffResponseJ M m i.val.1 (Pi.single b (1 : ℝ)) omega := hb
     _ ≤ 2 ^ d * (d : ℝ) *
           (unionGridAverage M m k1 k2
-            (m - (k1 : ℤ) - (k2 : ℤ) - i.1.1).toNat (Pi.single b (1 : ℝ)) omega +
+            (m - (k1 : ℤ) - (k2 : ℤ) - i.val.1).toNat (Pi.single b (1 : ℝ)) omega +
             meanBound) := mul_le_mul_of_nonneg_left hmid hcoeff
     _ = 2 ^ d * (d : ℝ) *
           unionGridAverage M m k1 k2
-            (m - (k1 : ℤ) - (k2 : ℤ) - i.1.1).toNat
+            (m - (k1 : ℤ) - (k2 : ℤ) - i.val.1).toNat
             (Pi.single b (1 : ℝ)) omega +
           2 ^ d * (d : ℝ) * meanBound := by ring
 
@@ -658,7 +658,7 @@ theorem exists_isCommonEventTwoTermBigOWith_cutoffResponseJ_of_iterateMeanBound
             (cutoffSampleLaw M).toMeasure (gammaSigma 1) (gammaSigma (1 / 4))
             (fun i : {p : ℤ × {e : Vec d // Ch02.vecNorm e = 1} //
                 (p.1 : ℝ) ≤ (m : ℝ) - Chom * |Real.log epsilon|} =>
-              Observable.cutoffResponseJ M m i.1.1 i.1.2.1)
+              Observable.cutoffResponseJ M m i.val.1 i.val.2.val)
             (epsilon * (E : ℝ) ^ 2 * M.gamma)
             (epsilon * Real.exp (-(2 * ((E : ℝ)⁻¹) ^ 3 * M.gamma⁻¹))) := by
   classical
@@ -690,7 +690,7 @@ theorem exists_isCommonEventTwoTermBigOWith_cutoffResponseJ_of_iterateMeanBound
   have hChomQ : Citer + 1 + 2 * (Citer * Real.log (2 ^ d * (d : ℝ)) + 2 +
       Real.log (max 1 (2 ^ d * (d : ℝ) * C0)) + Real.log 2) ≤ Chom := by
     rw [hChomDef]; exact le_trans (le_max_right _ _) (le_max_right _ _)
-  have hEone : (1 : ℝ) ≤ (E : ℝ) := E.2
+  have hEone : (1 : ℝ) ≤ (E : ℝ) := E.property
   have hgammapos : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hepspos : (0 : ℝ) < epsilon := heps.1
   -- the window evaluation, derived from the smallness binder
@@ -732,7 +732,7 @@ theorem exists_isCommonEventTwoTermBigOWith_cutoffResponseJ_of_iterateMeanBound
     (isCommonEventTwoTermBigOWith_add_const hscaled hmeannn)
     (fun i : {p : ℤ × {e : Vec d // Ch02.vecNorm e = 1} //
         (p.1 : ℝ) ≤ (m : ℝ) - Chom * |Real.log epsilon|} =>
-      Observable.measurable_cutoffResponseJ M m i.1.1 i.1.2.1) hdom
+      Observable.measurable_cutoffResponseJ M m i.val.1 i.val.2.val) hdom
   -- the amplitude fold
   have hgainStep : 2 ^ d * (d : ℝ) * C0 * gridDecay d (k2zero + 1) ≤
       epsilon / 2 := by

@@ -45,9 +45,9 @@ def Theorem152FeasibilityStatement : Prop :=
     ∀ Δ : TangleDatum.DiscIndex S P₀ → Set Shat, (∀ i, IsClosedDisc (Δ i)) →
       (∀ i, TangleDatum.discEnds cap b P₀ i ⊆ discBd (Δ i)) → (∀ i j, i ≠ j → Disjoint (Δ i) (Δ j))
         →
-      (∀ Θ : {Θ : Set S // Θ ∈ cuffs S}, Δ (.inl Θ) ⊆ closure (cap.cuffDisc Θ.1)) →
-      (∀ e : {e : Set S // e ∈ P₀.Γ.E ∧ Painting.IsInternal e}, (tilde (b e.1)).ncard = 3 → Δ
-        (.inr e) ⊆ cap.emb '' closure (b e.1)) →
+      (∀ Θ : {Θ : Set S // Θ ∈ cuffs S}, Δ (.inl Θ) ⊆ closure (cap.cuffDisc Θ.val)) →
+      (∀ e : {e : Set S // e ∈ P₀.Γ.E ∧ Painting.IsInternal e}, (tilde (b e.val)).ncard = 3 → Δ
+        (.inr e) ⊆ cap.emb '' closure (b e.val)) →
       ∃ Dv : S → Set Shat, (∀ v ∈ P₀.Γ.V, IsClosedDisc (Dv v)) ∧ (∀ v ∈ P₀.Γ.V, ∀ v' ∈ P₀.Γ.V, v ≠
         v' → Disjoint (Dv v) (Dv v')) ∧
         ∀ v ∈ P₀.Γ.V, Dv v ∩ ⋃ i, Δ i = TangleDatum.endClass cap P₀ D.P b v

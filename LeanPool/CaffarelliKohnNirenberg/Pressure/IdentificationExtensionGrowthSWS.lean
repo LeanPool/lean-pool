@@ -1491,12 +1491,9 @@ theorem pressureSecondExtension_residual_growth_ae_of_sws
   let η : Vec3 → ℝ := mollifiedBallCutoff z.1 hρ
   let c : ℝ → Vec3 := fun t j => average (volume.restrict (vec3Ball z.1 ρ)) (fun y => u (y, t) j)
   let R₀ : ℝ := vec3EuclideanNorm z.1 + ρ
-  have hR₀ : 0 < R₀ := by
-    dsimp [R₀]
-    linarith only [vec3EuclideanNorm_nonneg z.1, hρ]
+  have hR₀ : 0 < R₀ := add_pos_of_nonneg_of_pos (vec3EuclideanNorm_nonneg z.1) hρ
   have hB0 := @pressure_residual_growth_hB0_1 z ρ
-  have hbox := pressure_box_geometry hsol hρ hsub
-  obtain ⟨Ω', J, hbox', hball, htime⟩ := hbox
+  obtain ⟨Ω', J, hbox', hball, htime⟩ := pressure_box_geometry hsol hρ hsub
   have hslice := slice_memLp_ae_of_sws hsol hbox'
   have hgradJ := pressure_residual_growth_hgradJ_1 hsol Ω' J hbox'
   have hsliceT := ae_restrict_of_ae_restrict_of_subset htime hslice
@@ -1506,17 +1503,11 @@ theorem pressureSecondExtension_residual_growth_ae_of_sws
   filter_upwards [hsliceT, hgradT, hforce, hpT] with s hs hg hJ hp
   have hgu6 := velocity_norm_memLp_six_on_ball hρ hball hs.1 hs.2 (hg ·)
   let μ : Measure Vec3 := volume.restrict (vec3Ball z.1 ρ)
-  have hμtop : μ Set.univ < ∞ := by simpa [μ, Measure.restrict_apply MeasurableSet.univ,
-    univ_inter] using
-      (by
-        rw [volume_vec3Ball_eq]
-        exact ENNReal.mul_lt_top (ENNReal.pow_lt_top ENNReal.ofReal_lt_top)
-          ENNReal.ofReal_lt_top : volume (vec3Ball z.1 ρ) < ∞)
-  have : IsFiniteMeasure μ := ⟨hμtop⟩
+  have : IsFiniteMeasure μ :=
+    isFiniteMeasure_restrict.mpr (CKN.Foundation.Parabolic.Integration.volume_vec3Ball_lt_top).ne
   let gu : Vec3 → ℝ := fun y => vec3EuclideanNorm (u (y, s))
   have hc6 : MemLp (fun _ : Vec3 => vec3EuclideanNorm (c s)) 6 μ := memLp_const _
-  have hsum6 : MemLp (fun y => gu y + vec3EuclideanNorm (c s)) 6 μ :=
-    hgu6.add hc6
+  have hsum6 : MemLp (fun y => gu y + vec3EuclideanNorm (c s)) 6 μ := hgu6.add hc6
   have hgu6' : MemLp gu (ENNReal.ofReal (6 : ℝ)) μ := by
     simpa using hgu6
   have hsum6' : MemLp (fun y => gu y + vec3EuclideanNorm (c s)) (ENNReal.ofReal (6 : ℝ)) μ := by
@@ -1529,22 +1520,16 @@ theorem pressureSecondExtension_residual_growth_ae_of_sws
     exact h.ennrealOfReal
   have hmajor : MemLp (fun y => gu y * (gu y + vec3EuclideanNorm (c s)))
       (ENNReal.ofReal (3 : ℝ)) μ := hgu6'.mul hsum6'
-  have huMeas : AEMeasurable (fun x : Vec3 => u (x, s)) μ := by
-    exact (hs.1.aestronglyMeasurable.mono_measure
-      (Measure.restrict_mono_set volume hball)).aemeasurable
+  have huMeas : AEMeasurable (fun x : Vec3 => u (x, s)) μ :=
+    hs.1.aemeasurable.mono_measure (Measure.restrict_mono_set volume hball)
   have hUmeas (i j : Fin 3) := pressure_residual_growth_hUmeas_1 s huMeas i j
   have hU32 (i j : Fin 3) := pressure_residual_growth_hU32_2 s (by infer_instance) hmajor hUmeas i j
-  have hηsmooth : ContDiff ℝ (⊤ : ℕ∞) η := by
-    simpa [η] using mollifiedBallCutoff_smooth z.1 hρ
-  have hηsupport : tsupport η ⊆ vec3Ball z.1 ρ := by
-    simpa [η] using pressure_cutoff_support_subset_ball z.1 hρ
+  have hηsmooth : ContDiff ℝ (⊤ : ℕ∞) η := mollifiedBallCutoff_smooth z.1 hρ
+  have hηsupport : tsupport η ⊆ vec3Ball z.1 ρ := pressure_cutoff_support_subset_ball z.1 hρ
   have hηbound := @pressure_residual_growth_hηbound_2 z ρ hρ
-  have hηboundAE : ∀ᵐ y ∂μ, ‖η y‖ ≤ (1 : ℝ) := by
-    filter_upwards [] with y
-    simpa only [Real.norm_eq_abs] using hηbound y
-  have hηmeas : AEStronglyMeasurable η μ :=
-    hηsmooth.continuous.aestronglyMeasurable.mono_measure
-      (Measure.restrict_mono_set volume hball)
+  have hηboundAE : ∀ᵐ y ∂μ, ‖η y‖ ≤ (1 : ℝ) :=
+    Eventually.of_forall fun y => by simpa only [Real.norm_eq_abs] using hηbound y
+  have hηmeas : AEStronglyMeasurable η μ := hηsmooth.continuous.aestronglyMeasurable
   have hsupp (g : Vec3 → ℝ) (ht : tsupport g ⊆ vec3Ball z.1 ρ) :=
     pressure_residual_growth_hsupp_3 hB0 g ht
   have hηpB := pressure_cutoff_pressure_memLp_slice hp hηmeas hηboundAE
@@ -1554,9 +1539,9 @@ theorem pressureSecondExtension_residual_growth_ae_of_sws
     lift_ball_memLp_growth_sws hηpB hηpsupp
   have hsrc (g : Vec3 → ℝ) (hgb : MemLp g (ENNReal.ofReal (3 / 2 : ℝ)) μ)
       (hgt : tsupport g ⊆ vec3Ball z.1 ρ) :
-      MemLp g (ENNReal.ofReal (6 / 5 : ℝ)) volume := by
-    have hgg := lift_ball_memLp_growth_sws hgb hgt
-    exact memLp_six_fifths_of_memLp_ofReal (by norm_num) hgg (hsupp g hgt)
+      MemLp g (ENNReal.ofReal (6 / 5 : ℝ)) volume :=
+    memLp_six_fifths_of_memLp_ofReal (by norm_num)
+      (lift_ball_memLp_growth_sws hgb hgt) (hsupp g hgt)
   have hsrcη (k : ℝ) (hk : 0 ≤ k) (g : Vec3 → ℝ)
       (hgb : MemLp g (ENNReal.ofReal (3 / 2 : ℝ)) μ)
       (hgm : AEStronglyMeasurable g μ)
@@ -1570,17 +1555,14 @@ theorem pressureSecondExtension_residual_growth_ae_of_sws
   have hηm (i j : Fin 3) : ContDiff ℝ (⊤ : ℕ∞) (mixedSecond η i j) := contDiff_mixedSecond_smooth
     hηsmooth i j
   have hηlapB := pressure_residual_growth_hηlapB_5 hρ hηsupport
-  have hηdBound (i : Fin 3) : ∀ᵐ y ∂μ, |spatialDeriv η i y| ≤ cutoffGradientConstant / ρ := by
-    filter_upwards [] with y
-    simpa [η] using pressure_cutoff_spatialDeriv_bound z.1 hρ y i
+  have hηdBound (i : Fin 3) : ∀ᵐ y ∂μ, |spatialDeriv η i y| ≤ cutoffGradientConstant / ρ :=
+    Eventually.of_forall fun y => pressure_cutoff_spatialDeriv_bound z.1 hρ y i
   have hηmBound (i j : Fin 3) : ∀ᵐ y ∂μ, |mixedSecond η i j y| ≤ cutoffSecondDerivativeConstant /
-    ρ ^ 2 := by
-    filter_upwards [] with y
-    simpa [η] using pressure_cutoff_mixedSecond_bound z.1 hρ y i j
+    ρ ^ 2 :=
+    Eventually.of_forall fun y => pressure_cutoff_mixedSecond_bound z.1 hρ y i j
   have hηlapBound : ∀ᵐ y ∂μ,
-      |spatialLaplacian η y| ≤ (3 * cutoffSecondDerivativeConstant) / ρ ^ 2 := by
-    filter_upwards [] with y
-    exact cutoff_laplacian_bound_sws (x₀ := z.1) hρ (by rfl) y
+      |spatialLaplacian η y| ≤ (3 * cutoffSecondDerivativeConstant) / ρ ^ 2 :=
+    Eventually.of_forall fun y => cutoff_laplacian_bound_sws (x₀ := z.1) hρ rfl y
   have hPmeas : AEStronglyMeasurable (fun y => p (y, s)) μ := hp.aestronglyMeasurable
   have hsource2 (i j : Fin 3) := pressure_residual_growth_hsource2_6 hρ s hUmeas hU32 hηm
     hηmBound i j
@@ -1602,8 +1584,8 @@ theorem pressureSecondExtension_residual_growth_ae_of_sws
     i j
   have hg3 (i j : Fin 3) := @pressure_residual_growth_hg3_6 u f z ρ hρ s hηsupport hsrc hsource3 i j
   have hg4 (i j : Fin 3) := @pressure_residual_growth_hg4_7 u f z ρ hρ s hηsupport hsrc hsource4 i j
-  have hg5 : MemLp g5 (ENNReal.ofReal (6 / 5 : ℝ)) volume := by
-    apply hsrc g5 hsource5 ((tsupport_mul_subset_right
+  have hg5 : MemLp g5 (ENNReal.ofReal (6 / 5 : ℝ)) volume :=
+    hsrc g5 hsource5 ((tsupport_mul_subset_right
       (f := fun y => p (y, s)) (g := spatialLaplacian η)).trans hηlapB)
   have hg6 (j : Fin 3) := @pressure_residual_growth_hg6_8 p f z ρ hρ s hηsupport hsrc hsource6 j
   have hp2ij (i j : Fin 3) :=

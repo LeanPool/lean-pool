@@ -18,7 +18,8 @@ suffixes certify minimality, including reachability of the undefined state.
 namespace Tribonacci.Shift81
 open Letter
 
-private def earlyWindows : List (List Letter) :=
+/-- Part 0 of the window list `earlyWindows`. -/
+private def earlyWindowsPart0 : List (List Letter) :=
   [[a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a,
       a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c,
       a, b, a, a, b, a, c, a, b, a, c, a, b, a, a, b, a, c, a, b, a],
@@ -144,8 +145,11 @@ private def earlyWindows : List (List Letter) :=
       a, b, a, c, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c],
     [a, b, a, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c,
       a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a,
-      b, a, c, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a],
-    [b, a, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a,
+      b, a, c, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a]]
+
+/-- Part 1 of the window list `earlyWindows`. -/
+private def earlyWindowsPart1 : List (List Letter) :=
+  [[b, a, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a,
       b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b,
       a, c, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b],
     [a, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b,
@@ -266,7 +270,11 @@ private def earlyWindows : List (List Letter) :=
       b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a,
       a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c]]
 
-private def lateWindows : List (List Letter) :=
+private def earlyWindows : List (List Letter) :=
+  (earlyWindowsPart0 ++ earlyWindowsPart1)
+
+/-- Part 0 of the window list `lateWindows`. -/
+private def lateWindowsPart0 : List (List Letter) :=
   [[a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b,
       a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a, a,
       b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a],
@@ -392,8 +400,11 @@ private def lateWindows : List (List Letter) :=
       a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a],
     [b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b,
       a, a, b, a, c, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a,
-      b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b],
-    [a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a,
+      b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b]]
+
+/-- Part 1 of the window list `lateWindows`. -/
+private def lateWindowsPart1 : List (List Letter) :=
+  [[a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a,
       a, b, a, c, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b,
       a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a],
     [b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a,
@@ -516,6 +527,9 @@ private def lateWindows : List (List Letter) :=
     [a, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, c, a, b,
       a, a, b, a, c, a, b, a, b, a, c, a, b, a, a, b, a, c, a, b, a, a, b, a, c, a, b, a, b, a,
       c, a, b, a, a, b, a, c, a, b, a, c, a, b, a, a, b, a, c, a, b]]
+
+private def lateWindows : List (List Letter) :=
+  (lateWindowsPart0 ++ lateWindowsPart1)
 
 private def windows (q : Fin 165) : List Letter :=
   if q.val < 82 then earlyWindows.getD q.val []

@@ -241,8 +241,8 @@ noncomputable def positiveReferenceApproximation
     intro hzero
     have hzero' : (AAK.positiveEquivariantReferenceCoordinateMap hp).globalValue
         (chart hp 0 q (StandardSimplex.toDelta w)) = 0 := by
-      change (1 - u.1) • (AAK.positiveEquivariantReferenceCoordinateMap hp).globalValue _ +
-        u.1 • (AAK.positiveEquivariantReferenceCoordinateMap hp).globalValue _ = 0 at hzero
+      change (1 - u.val) • (AAK.positiveEquivariantReferenceCoordinateMap hp).globalValue _ +
+        u.val • (AAK.positiveEquivariantReferenceCoordinateMap hp).globalValue _ = 0 at hzero
       simpa only [← add_smul, sub_add_cancel, one_smul] using hzero
     have hpos := AAK.positiveEquivariantReferenceCoordinateMap_global_pos hp
       (chart hp 0 q (StandardSimplex.toDelta w))
@@ -268,8 +268,8 @@ noncomputable def negativeReferenceApproximation
     intro hzero
     have hzero' : (AAK.negativeEquivariantReferenceCoordinateMap hp).globalValue
         (chart hp 0 q (StandardSimplex.toDelta w)) = 0 := by
-      change (1 - u.1) • (AAK.negativeEquivariantReferenceCoordinateMap hp).globalValue _ +
-        u.1 • (AAK.negativeEquivariantReferenceCoordinateMap hp).globalValue _ = 0 at hzero
+      change (1 - u.val) • (AAK.negativeEquivariantReferenceCoordinateMap hp).globalValue _ +
+        u.val • (AAK.negativeEquivariantReferenceCoordinateMap hp).globalValue _ = 0 at hzero
       simpa only [← add_smul, sub_add_cancel, one_smul] using hzero
     have hneg := AAK.negativeEquivariantReferenceCoordinateMap_global_neg hp
       (chart hp 0 q (StandardSimplex.toDelta w))

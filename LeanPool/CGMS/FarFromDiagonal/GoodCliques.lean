@@ -102,7 +102,7 @@ identity `l·(k/(20(k+l))) = (l/(k+l)/20)·k` is a pure `ring` fact. -/
 private theorem exp_delta_k_eq_ekl20_pow (l k : ℕ) :
     Real.exp ((l : ℝ) / ((k : ℝ) + l) / 20 * k) =
       Real.exp ((k : ℝ) / (20 * ((k : ℝ) + l))) ^ l := by
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   congr 1
   rcases eq_or_ne ((k : ℝ) + l) 0 with h0 | h0
   · simp [h0]
@@ -851,7 +851,7 @@ theorem far91_gd_RedU_ge {W U : Finset P.V}
     exists_degree_ge_of_graphDensity_le (P.Blue.comap f) (by omega) (γ' + (1 / 15) * γ') hblue
   rw [card_neighborFinset_comap f P.Blue x', restrict_image_univ P U, hUc] at hxdeg
   set x : P.V := f x' with hxdef
-  have hxUmem : x ∈ U := x'.2
+  have hxUmem : x ∈ U := x'.property
   have hxU : ∀ w ∈ W, P.Blue.Adj x w := by
     rw [hUdef] at hxUmem
     exact (Finset.mem_filter.mp hxUmem).2

@@ -37,7 +37,7 @@ theorem isManifoldPoint_circleExterior_right
   let U : Set Y := (Subtype.val : Y → ℂ) ⁻¹' M
   have hM : IsOpen M := (isOpen_lt continuous_const Complex.continuous_re).inter
     (isOpen_lt Complex.continuous_im.abs continuous_const)
-  have hU : IsOpen U := hM.preimage continuous_subtype_val
+  have hU : IsOpen U := hM.preimage continuous_subtypeVal
   have hzU : z ∈ U := ⟨hzre, hzim⟩
   let E : U ≃ₜ (M ∩ Y : Set ℂ) := {
     toFun := fun w => ⟨w.val.val, ⟨w.property, w.val.property⟩⟩
@@ -46,11 +46,11 @@ theorem isManifoldPoint_circleExterior_right
     right_inv _ := rfl
     continuous_toFun := by
       apply Continuous.subtype_mk
-      exact continuous_subtype_val.comp continuous_subtype_val
+      exact continuous_subtypeVal.comp continuous_subtypeVal
     continuous_invFun := by
       apply Continuous.subtype_mk
       apply Continuous.subtype_mk
-      exact continuous_subtype_val }
+      exact continuous_subtypeVal }
   have himage : circleBoundaryShear '' (M ∩ Y) = (circleBoundaryShear '' M) ∩ halfPlane := by
     ext w
     constructor
@@ -81,10 +81,10 @@ theorem isManifoldPoint_circleExterior_boundary
     right_inv w := Subtype.ext (by simp only [← mul_assoc, mul_inv_cancel₀ hρ0, one_mul])
     continuous_toFun := by
       apply Continuous.subtype_mk
-      exact continuous_const.mul continuous_subtype_val
+      exact continuous_const.mul continuous_subtypeVal
     continuous_invFun := by
       apply Continuous.subtype_mk
-      exact continuous_const.mul continuous_subtype_val }
+      exact continuous_const.mul continuous_subtypeVal }
   have hRz : (R z).val = 1 := inv_mul_cancel₀ hz0
   have hm : IsManifoldPoint (R z) := isManifoldPoint_circleExterior_right
     (by rw [hRz]; norm_num) (by rw [hRz]; norm_num)

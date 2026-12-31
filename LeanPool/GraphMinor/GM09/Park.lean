@@ -58,7 +58,7 @@ structure IsChord {N : Neighborhood α β} (P_pres : Presentation N)
   mem_r : vertexPt P_pres.Γ r' ∈ K
   avoid : K ⊆ (interior P_pres.Δ₀)ᶜ
   wall_eq : ∀ y ∈ K, y ∈ wall P_pres → y = vertexPt P_pres.Γ r'
-  off : ∀ y ∈ K, y ∉ wall P_pres → ∃ i : {L // IsLawn P_pres L}, y ∈ i.1 ∧ r i = r'
+  off : ∀ y ∈ K, y ∉ wall P_pres → ∃ i : {L // IsLawn P_pres L}, y ∈ i.val ∧ r i = r'
 
 namespace IsCleanPresentation
 
@@ -109,18 +109,18 @@ theorem exists_lawn_of_off_wall {v : α} (hv : v ∈ N.Ω₀.bar)
   push Not at hn
   have hv₀ : vertexPt P_pres.Γ v ∈ P_pres.Δ₀ :=
     subBd_subset_of_isClosed C.disc₀.isCompact.isClosed (IsCleanPresentation.vertexPt_mem_subBd hv)
-  have hY : IsClosed (⋃ i ∈ (univ : Set {L // IsLawn P_pres L}), i.1) :=
+  have hY : IsClosed (⋃ i ∈ (univ : Set {L // IsLawn P_pres L}), i.val) :=
     F.finite.isClosed_biUnion fun i hi => (F.ear i hi).disc.isCompact.isClosed
-  have hvY : vertexPt P_pres.Γ v ∉ ⋃ i ∈ (univ : Set {L // IsLawn P_pres L}), i.1 := by
+  have hvY : vertexPt P_pres.Γ v ∉ ⋃ i ∈ (univ : Set {L // IsLawn P_pres L}), i.val := by
     intro h
     obtain ⟨i, -, hi⟩ := mem_iUnion₂.mp h
-    exact hn i.1 i.2 hi
+    exact hn i.val i.property hi
   have hint : vertexPt P_pres.Γ v ∈ interior (wallDisc P_pres) := by
     rw [interior_eq_discInt_plane C.isClosedDisc_wallDisc]
     exact ⟨Δ₀_subset_wallDisc hv₀, fun h => hw (C.wall_eq ▸ h)⟩
   have hi₀ : vertexPt P_pres.Γ v ∈ interior P_pres.Δ₀ := by
     refine mem_interior.mpr ⟨interior (wallDisc P_pres) ∩ (⋃ i ∈ (univ : Set {L // IsLawn P_pres
-      L}), i.1)ᶜ,
+      L}), i.val)ᶜ,
       ?_, isOpen_interior.inter hY.isOpen_compl, hint, hvY⟩
     rintro y ⟨hy, hyn⟩
     have hy' := interior_subset hy
@@ -145,18 +145,19 @@ theorem lawn_eq_of_off_wall {Q Q' : Graph α β} {L L' : Set EuclideanPlane}
 
 /-- A wall vertex or a vertex of `ΩBar₀` off the wall has a chord. -/
 theorem exists_chord_of_lawn {r : {L // IsLawn P_pres L} → α} {Q : Graph α β}
-    {i : {L // IsLawn P_pres L}} (hL : IsProminenceWithDisc P_pres Q i.1) (hr : r i ∈ V(Q)) {v : α}
+    {i : {L // IsLawn P_pres L}} (hL : IsProminenceWithDisc P_pres Q i.val)
+        (hr : r i ∈ V(Q)) {v : α}
     (hv : v ∈ N.Ω₀.bar) (hw : vertexPt P_pres.Γ v ∉ wall P_pres)
-    (hvi : vertexPt P_pres.Γ v ∈ i.1) :
+    (hvi : vertexPt P_pres.Γ v ∈ i.val) :
     ∃ K, IsChord P_pres r K v (r i) := by
   obtain ⟨a, b, A, B, hS, E⟩ := C.exists_ear_of_prominence hL
   have hv₀ : vertexPt P_pres.Γ v ∈ P_pres.Δ₀ :=
     subBd_subset_of_isClosed C.disc₀.isCompact.isClosed (IsCleanPresentation.vertexPt_mem_subBd hv)
   have hvA : vertexPt P_pres.Γ v ∈ A := E.L_inter ▸ ⟨hvi, hv₀⟩
-  have hvb : vertexPt P_pres.Γ v ∈ discBd i.1 := E.bdL ▸ Or.inl hvA
+  have hvb : vertexPt P_pres.Γ v ∈ discBd i.val := E.bdL ▸ Or.inl hvA
   have hrU : vertexPt P_pres.Γ (r i) ∈ graphDrawingSubgraphU P_pres.Γ Q :=
     vertexPt_mem_subgraphU P_pres.Γ hr hS.path.le
-  have hrb : vertexPt P_pres.Γ (r i) ∈ discBd i.1 := E.bdL ▸ Or.inr hrU
+  have hrb : vertexPt P_pres.Γ (r i) ∈ discBd i.val := E.bdL ▸ Or.inr hrU
   have hne : vertexPt P_pres.Γ v ≠ vertexPt P_pres.Γ (r i) := fun h =>
     hw (h ▸ (C.prominence_U_subset_wall hL).1 hrU)
   obtain ⟨F, hF, hFs, hFb⟩ := Surface.exists_chord E.disc hvb hrb hne
@@ -171,7 +172,7 @@ theorem exists_chord_of_lawn {r : {L // IsLawn P_pres L} → α} {Q : Graph α �
     exact hyi.2 (E.A_subset hyA)
   · intro y hy hyw
     have hyc := (C.prominence_U_subset_wall hL).2 ⟨hFs hy, hyw⟩
-    have hyb : y ∈ F ∩ discBd i.1 := ⟨hy, E.bdL ▸ Or.inr hyc⟩
+    have hyb : y ∈ F ∩ discBd i.val := ⟨hy, E.bdL ▸ Or.inr hyc⟩
     rw [hFb] at hyb
     rcases hyb with h | h
     · exact (hw (h ▸ hyw)).elim
@@ -191,7 +192,7 @@ theorem exists_chord_of_wall (r : {L // IsLawn P_pres L} → α) {v : α}
     exact (hn hw).elim
 
 theorem chord_disjoint {r : {L // IsLawn P_pres L} → α} {K K' : Set EuclideanPlane} {v v' s s' : α}
-    (hF : ∀ i : {L // IsLawn P_pres L}, ∃ Q, IsProminenceWithDisc P_pres Q i.1)
+    (hF : ∀ i : {L // IsLawn P_pres L}, ∃ Q, IsProminenceWithDisc P_pres Q i.val)
     (h : IsChord P_pres r K v s) (h' : IsChord P_pres r K' v' s') (hne : s ≠ s')
     (hinj : vertexPt P_pres.Γ s ≠ vertexPt P_pres.Γ s') : Disjoint K K' := by
   rw [disjoint_left]
@@ -247,21 +248,18 @@ private theorem edge_meets_wall_cut {X Y : Set EuclideanPlane} {p q : EuclideanP
 
 /-- The fence `(A, B)` of `Ω₀` and the set `Z` of Graph Minors IX, page 68, when both sides of the
 fence of `Ω*` are nonempty. -/
-theorem exists_fence_and_Z_of_cut {Ωs : CyclicPerm α} {As Bs : Set α}
-    (hbar : ∀ v ∈ V(N.G), v ∈ Ωs.bar ↔ vertexPt P_pres.Γ v ∈ wall P_pres)
-    (hdisj : Disjoint As Bs) (hun : As ∪ Bs = Ωs.bar)
+theorem exists_fence_and_Z_of_cut {Ωs : CyclicPerm α} {As Bs : Set α} (hbar : ∀ v ∈ V(N.G), v ∈
+    Ωs.bar ↔ vertexPt P_pres.Γ v ∈ wall P_pres) (hdisj : Disjoint As Bs) (hun : As ∪ Bs = Ωs.bar)
     {X Y : Set EuclideanPlane} {p q : EuclideanPlane} (cut : IsCircleCut (wall P_pres) X Y p q)
-    (hX : ∀ a ∈ As, vertexPt P_pres.Γ a ∈ X) (hY : ∀ b ∈ Bs, vertexPt P_pres.Γ b ∈ Y) :
-    ∃ A B Z : Set α, N.Ω₀.IsFence A B ∧ Z ⊆ N.Ω₀.bar ∧ Z.ncard ≤ 2 ∧
-      As ∩ N.Ω₀.bar ⊆ A ∧ Bs ∩ N.Ω₀.bar ⊆ B ∧
-      ∀ L, IsLawn P_pres L →
-        {v ∈ V(N.G) | graphDrawingVertexSet P_pres.Γ v ⊆ subBd L} ⊆ A ∪ As ∪ Z ∨
-          {v ∈ V(N.G) | graphDrawingVertexSet P_pres.Γ v ⊆ subBd L} ⊆ B ∪ Bs ∪ Z := by
+    (hX : ∀ a ∈ As, vertexPt P_pres.Γ a ∈ X) (hY : ∀ b ∈ Bs, vertexPt P_pres.Γ b ∈ Y) : ∃ A B Z :
+    Set α, N.Ω₀.IsFence A B ∧ Z ⊆ N.Ω₀.bar ∧ Z.ncard ≤ 2 ∧ As ∩ N.Ω₀.bar ⊆ A ∧ Bs ∩ N.Ω₀.bar ⊆ B ∧
+    ∀ L, IsLawn P_pres L → {v ∈ V(N.G) | graphDrawingVertexSet P_pres.Γ v ⊆ subBd L} ⊆ A ∪ As ∪ Z
+    ∨ {v ∈ V(N.G) | graphDrawingVertexSet P_pres.Γ v ⊆ subBd L} ⊆ B ∪ Bs ∪ Z := by
   classical
   obtain ⟨Q, a, b, Af, Bf, F, hF⟩ := C.exists_earFamily
   have hrep := fun i => (hF i).2.exists_rep
   choose r hr₁ hr₂ using hrep
-  have hprom : ∀ i : {L // IsLawn P_pres L}, ∃ Q, IsProminenceWithDisc P_pres Q i.1 :=
+  have hprom : ∀ i : {L // IsLawn P_pres L}, ∃ Q, IsProminenceWithDisc P_pres Q i.val :=
     fun i => ⟨Q i, (hF i).1⟩
   have hUw : ∀ i, graphDrawingSubgraphU P_pres.Γ (Q i) ⊆ wall P_pres := fun i =>
     (C.prominence_U_subset_wall (hF i).1).1
@@ -275,9 +273,8 @@ theorem exists_fence_and_Z_of_cut {Ωs : CyclicPerm α} {As Bs : Set α}
     exact this
   have hrs : ∀ i, r i ∈ As ∨ r i ∈ Bs := fun i =>
     hsplit _ (hVG i _ (hr₁ i)) (hwall i _ (hr₁ i))
-  let inS : Set α → Set α := fun S => {v | v ∈ N.Ω₀.bar ∧
-    ((vertexPt P_pres.Γ v ∈ wall P_pres ∧ v ∈ S) ∨
-      (vertexPt P_pres.Γ v ∉ wall P_pres ∧ ∃ i, vertexPt P_pres.Γ v ∈ i.1 ∧ r i ∈ S))}
+  let inS : Set α → Set α := fun S => {v | v ∈ N.Ω₀.bar ∧ ((vertexPt P_pres.Γ v ∈ wall P_pres ∧ v
+    ∈ S) ∨ (vertexPt P_pres.Γ v ∉ wall P_pres ∧ ∃ i, vertexPt P_pres.Γ v ∈ i.val ∧ r i ∈ S))}
   have hchord : ∀ S, ∀ v ∈ inS S, ∃ K s, IsChord P_pres r K v s ∧ s ∈ S := by
     rintro S v ⟨hv, ⟨hw, hS⟩ | ⟨hw, i, hi, hS⟩⟩
     · exact ⟨_, v, exists_chord_of_wall r hv hw, hS⟩
@@ -342,18 +339,14 @@ theorem exists_fence_and_Z_of_cut {Ωs : CyclicPerm α} {As Bs : Set α}
       intro y hy hy'
       exact hs (hK.wall_eq y hy (hZ' hy') ▸ hy')
     obtain ⟨y, h₁, h₂⟩ := nonempty_inter_of_crosses_on_inner_bd C.disc₀ hφ₀ hcr
-      ((mem_vertexSet_iff P_pres.Γ (N.bar₀_subset ha₁.1)).mpr rfl)
-      ((mem_vertexSet_iff P_pres.Γ (N.bar₀_subset ha₂.1)).mpr rfl)
-      ((mem_vertexSet_iff P_pres.Γ (N.bar₀_subset hb₁.1)).mpr rfl)
-      ((mem_vertexSet_iff P_pres.Γ (N.bar₀_subset hb₂.1)).mpr rfl)
-      ((cut.compact_X.union hK₁.compact).union hK₂.compact)
-      ((cut.compact_Y.union hK₃.compact).union hK₄.compact)
-      (hconn cut.conn_X hK₁.conn hK₂.conn (hX _ hs₁) hK₁.mem_r (hX _ hs₂) hK₂.mem_r)
-      (hconn cut.conn_Y hK₃.conn hK₄.conn (hY _ hs₃) hK₃.mem_r (hY _ hs₄) hK₄.mem_r)
-      (union_subset (union_subset hXav hK₁.avoid) hK₂.avoid)
-      (union_subset (union_subset hYav hK₃.avoid) hK₄.avoid)
-      (Or.inl (Or.inr hK₁.mem_v)) (Or.inr hK₂.mem_v)
-      (Or.inl (Or.inr hK₃.mem_v)) (Or.inr hK₄.mem_v)
+      ((mem_vertexSet_iff P_pres.Γ (N.bar₀_subset ha₁.1)).mpr rfl) ((mem_vertexSet_iff P_pres.Γ
+      (N.bar₀_subset ha₂.1)).mpr rfl) ((mem_vertexSet_iff P_pres.Γ (N.bar₀_subset hb₁.1)).mpr rfl)
+      ((mem_vertexSet_iff P_pres.Γ (N.bar₀_subset hb₂.1)).mpr rfl) ((cut.compact_X.union
+      hK₁.compact).union hK₂.compact) ((cut.compact_Y.union hK₃.compact).union hK₄.compact) (hconn
+      cut.conn_X hK₁.conn hK₂.conn (hX _ hs₁) hK₁.mem_r (hX _ hs₂) hK₂.mem_r) (hconn cut.conn_Y
+      hK₃.conn hK₄.conn (hY _ hs₃) hK₃.mem_r (hY _ hs₄) hK₄.mem_r) (union_subset (union_subset
+      hXav hK₁.avoid) hK₂.avoid) (union_subset (union_subset hYav hK₃.avoid) hK₄.avoid) (Or.inl
+      (Or.inr hK₁.mem_v)) (Or.inr hK₂.mem_v) (Or.inl (Or.inr hK₃.mem_v)) (Or.inr hK₄.mem_v)
     have hdXY := cut.disj
     have hA_not : ∀ {K : Set EuclideanPlane} {v s : α}, IsChord P_pres r K v s → s ∈ As →
         Disjoint K Y := fun hK hs => hch hK cut.Y_sub fun h =>
@@ -387,10 +380,10 @@ theorem exists_fence_and_Z_of_cut {Ωs : CyclicPerm α} {As Bs : Set α}
     rintro w hw hwX hwY z ⟨-, e, i, he, hwe, hl⟩ z' ⟨-, e', i', he', hwe', hl'⟩
     have hee : e = e' := eq_of_mem_edgeSet P_pres.Γ hl.edge_mem hl'.edge_mem hwe hwe'
     subst hee
-    have hwi : w ∈ i.1 := by
+    have hwi : w ∈ i.val := by
       obtain ⟨c₁, c₂, A', B', hS, E⟩ := C.exists_ear_of_prominence (hF i).1
       exact E.c_subset_L (graphDrawingEdgeSet_subset_subgraphU_of_mem P_pres.Γ he hwe)
-    have hwi' : w ∈ i'.1 := by
+    have hwi' : w ∈ i'.val := by
       obtain ⟨c₁, c₂, A', B', hS, E⟩ := C.exists_ear_of_prominence (hF i').1
       exact E.c_subset_L (graphDrawingEdgeSet_subset_subgraphU_of_mem P_pres.Γ he' hwe')
     have hii : i = i' := by
@@ -433,8 +426,7 @@ theorem exists_fence_and_Z_of_cut {Ωs : CyclicPerm α} {As Bs : Set α}
     exact cut.Y_sub (hY v hv)
   · intro L hL
     let i : {L // IsLawn P_pres L} := ⟨L, hL⟩
-    have hmem : ∀ {S T : Set α}, r i ∈ S →
-        (∀ v ∈ V(Q i), v ≠ r i → v ∈ T → v ∈ Zw p ∪ Zw q) →
+    have hmem : ∀ {S T : Set α}, r i ∈ S → (∀ v ∈ V(Q i), v ≠ r i → v ∈ T → v ∈ Zw p ∪ Zw q) →
         (∀ v ∈ V(Q i), v ∈ S ∨ v ∈ T) →
         {v ∈ V(N.G) | graphDrawingVertexSet P_pres.Γ v ⊆ subBd L} ⊆ inS S ∪ S ∪ (Zw p ∪ Zw q) := by
       rintro S T hrS hT hST v ⟨hv, hsubv⟩

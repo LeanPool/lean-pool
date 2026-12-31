@@ -53,8 +53,8 @@ theorem cycWalk_left_const (hν : Good ν) {s : ℝ} (hs : 0 < s) (hno : ∀ e, 
   have hl'R : (l' : ℝ) < s := by
     have : l' < s.toNNReal := hl'
     exact (Real.lt_toNNReal_iff_coe_lt).1 this
-  refine ⟨l', l'.2, hl'R, fun r hlr hrs => ?_⟩
-  have hr0 : 0 ≤ r := le_trans l'.2 hlr.le
+  refine ⟨l', l'.val_nonneg, hl'R, fun r hlr hrs => ?_⟩
+  have hr0 : 0 ≤ r := le_trans l'.val_nonneg hlr.le
   rw [hW r hr0, hW s hs.le, hgz]
   refine hsub ⟨?_, ?_⟩
   · exact (Real.lt_toNNReal_iff_coe_lt).2 hlr

@@ -86,15 +86,13 @@ private theorem sum_abs_endpoint_pushforward_le
 normalization, the endpoint total variation is bounded by the average path-weight deviation. -/
 theorem shortClockEndpointTV_le_pathDeviation (β : ℝ) {d k : ℕ} (hdk : d ≤ k)
     (x : Site) (ω : Disorder) :
-    shortClockEndpointTV β d k x ω ≤
-      2 * shortClockPathDeviation β d (k - d) x ω /
+    shortClockEndpointTV β d k x ω ≤ 2 * shortClockPathDeviation β d (k - d) x ω /
         smoothedP2Plane β d k x ω := by
   classical
   let ℓ := k - d
   let A := Polymer.endpoints x d
   let B := Polymer.endpoints x k
-  let c (y : Site) (s : Fin ℓ → Fin 4) :=
-    srwKernel d (y - x) * (4 : ℝ)⁻¹ ^ ℓ
+  let c (y : Site) (s : Fin ℓ → Fin 4) := srwKernel d (y - x) * (4 : ℝ)⁻¹ ^ ℓ
   let W (y : Site) (s : Fin ℓ → Fin 4) := Polymer.pathWeight β d y s ω
   have hc (y : Site) (s : Fin ℓ → Fin 4) : 0 ≤ c y s := by
     dsimp [c]
@@ -153,9 +151,7 @@ theorem shortClockEndpointTV_le_pathDeviation (β : ℝ) {d k : ℕ} (hdk : d �
         intro s hs
         dsimp [c, W]
         ring
-  have hfree (z : Site) :
-      srwKernel k (z - x) =
-        ∑ y ∈ A, ∑ s : Fin ℓ → Fin 4,
+  have hfree (z : Site) : srwKernel k (z - x) = ∑ y ∈ A, ∑ s : Fin ℓ → Fin 4,
           c y s * (if walkPosition y s ℓ = z then 1 else 0) := by
     have htime : d + ℓ = k := Nat.add_sub_of_le hdk
     rw [← htime, Polymer.srwKernel_convolution]
@@ -223,9 +219,7 @@ theorem shortClockEndpointTV_le_pathDeviation (β : ℝ) {d k : ℕ} (hdk : d �
       field_simp [ne_of_gt hZpos]
     rw [hdist z, hfrac]
     rw [abs_div, abs_of_pos hZpos]
-  have hTVbound :
-      (∑ z ∈ B, |smoothedEndpointDist β d k x ω z - srwKernel k (z - x)|) ≤
-        ((∑ z ∈ B,
+  have hTVbound : (∑ z ∈ B, |smoothedEndpointDist β d k x ω z - srwKernel k (z - x)|) ≤ ((∑ z ∈ B,
           |(∑' y, srwKernel d (y - x) * pointToPoint β d ℓ y z ω) -
             srwKernel k (z - x)|) +
           |smoothedP2Plane β d k x ω - 1|) / smoothedP2Plane β d k x ω := by

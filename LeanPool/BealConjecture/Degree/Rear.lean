@@ -67,7 +67,7 @@ def scene : Scene L.lab (I → L.R k) I J where
 theorem symmetry {q : ℝ} (hq : L.threshold k ≤ exp (-q)) :
     (scene L k S d h r).Symmetry q (L.S k) := by
   intro n G
-  choose g hg using fun i => action L k (G.val i) (G.2 i).1 (G.2 i).2
+  choose g hg using fun i => action L k (G.val i) (G.property i).1 (G.property i).2
   let c := Equiv.piComm (fun (_ : Fin n) (_ : I) => L.R k)
   let e := c.trans ((Equiv.piCongrRight g).trans c.symm)
   refine ⟨e,?_,fun x i s => (hg i _ s).trans hq⟩

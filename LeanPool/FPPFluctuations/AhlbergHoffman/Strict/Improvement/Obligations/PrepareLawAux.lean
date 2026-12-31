@@ -67,8 +67,7 @@ theorem measurePreserving_mixConfig {P : Measure Config}
   refine ⟨measurable_mixConfig E, ?_⟩
   rw [hP]
   refine Measure.eq_infinitePi (fun _ : Edge => F) fun s t ht => ?_
-  rw [Measure.map_apply (measurable_mixConfig E)
-    (MeasurableSet.pi s.countable_toSet fun i _ => ht i)]
+  rw [Measure.map_apply (measurable_mixConfig E) (MeasurableSet.pi s.countable_toSet ht)]
   have hpre : (fun q : Config × Config => mixConfig E q.1 q.2) ⁻¹' (Set.pi (↑s) t) =
       (Set.pi (↑(s.filter (· ∈ E))) t) ×ˢ (Set.pi (↑(s.filter (· ∉ E))) t) := by
     ext ⟨ω, ω'⟩
@@ -84,8 +83,9 @@ theorem measurePreserving_mixConfig {P : Measure Config}
         exact h1 e ⟨he, hE⟩
       · rw [mixConfig_of_not_mem hE]
         exact h2 e ⟨he, hE⟩
-  rw [hpre, Measure.prod_prod, Measure.infinitePi_pi _ (fun i _ => ht i),
-    Measure.infinitePi_pi _ (fun i _ => ht i)]
+  rw [hpre, Measure.prod_prod,
+    Measure.infinitePi_pi _ (s := s.filter (· ∈ E)) (fun i hi => ht i (Finset.mem_filter.mp hi).1),
+    Measure.infinitePi_pi _ (s := s.filter (· ∉ E)) (fun i hi => ht i (Finset.mem_filter.mp hi).1)]
   exact Finset.prod_filter_mul_prod_filter_not s (· ∈ E) fun e => F (t e)
 
 /-- Mixing the first configuration with an independent copy, independently of a third coordinate. -/

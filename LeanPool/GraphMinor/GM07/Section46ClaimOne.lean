@@ -216,6 +216,19 @@ private theorem refined_forest_meets_cut_only_at_graph_vertices
       · exact hM₂ hy
   · exact hx
 
+private theorem addIsolated_E_eq [T2Space S'] (H : Drawing S') (M : Set S') (hM : M.Finite)
+    (hdis : Disjoint M H.U) : (addIsolated H M hM hdis).E = H.E := by
+  change arcComponentsIn _ = arcComponentsIn _
+  congr 1
+  ext x
+  simp only [addIsolated, mem_sdiff, mem_union, not_or]
+  constructor
+  · rintro ⟨h1 | h1, h2, h3⟩
+    · exact ⟨h1, h2⟩
+    · exact absurd h1 h3
+  · rintro ⟨h1, h2⟩
+    exact ⟨.inl h1, h2, fun h3 => disjoint_left.mp hdis h3 h1⟩
+
 /-- Claim (1) of VII (4.6), page 227, with the set `T = U(H₃)`, which contains the closure of each
 edge of `θ⁻¹(H₆)`. -/
 theorem exists_claim_one [T1Space S] [ConnectedSpace S] (hS : IsSurface S)
@@ -323,17 +336,7 @@ theorem exists_claim_one [T1Space S] [ConnectedSpace S] (hS : IsSurface S)
     rw [union_sdiff_right, sdiff_eq_left.mpr hdis.symm]
   have hsdiffV : (H₃.V ∪ M₂) \ M₂ = H₃.V := by
     rw [union_sdiff_right, sdiff_eq_left.mpr (hdis.symm.mono_left H₃.V_subset_U)]
-  have h4E : H₄.E = H₃.E := by
-    change arcComponentsIn _ = arcComponentsIn _
-    congr 1
-    ext x
-    simp only [H₄, addIsolated, mem_sdiff, mem_union, not_or]
-    constructor
-    · rintro ⟨h1 | h1, h2, h3⟩
-      · exact ⟨h1, h2⟩
-      · exact absurd h1 h3
-    · rintro ⟨h1, h2⟩
-      exact ⟨.inl h1, h2, fun h3 => disjoint_left.mp hdis h3 h1⟩
+  have h4E : H₄.E = H₃.E := addIsolated_E_eq H₃ M₂ hMf hdis
   have m₂ : IsMatched H₄ H₃ id M₂ := isMatched_id (fun x hx => Or.inr hx)
     (fun e he => (hdis.symm.mono_left (H₃.closure_subset_U (h4E ▸ he)))) hsdiffU hsdiffV h4E.symm
   have hp₄ : H₄.IsProper := by
@@ -354,14 +357,8 @@ theorem exists_claim_one [T1Space S] [ConnectedSpace S] (hS : IsSurface S)
       · exact .inl (h3bd.symm.subset hm).1
       · exact .inr ⟨hx, hm⟩
   obtain ⟨α, hα, hhomα⟩ := hhom₂₃
-  have hαM : α '' M₂ = M₂ := by
-    ext x
-    constructor
-    · rintro ⟨y, hy, rfl⟩
-      rw [hα y (hPbd hy.1)]
-      exact hy
-    · intro hx
-      exact ⟨x, hx, hα x (hPbd hx.1)⟩
+  have hαM : α '' M₂ = M₂ :=
+    (image_congr fun y (hy : y ∈ M₂) => hα y (hPbd hy.1)).trans (image_id' M₂)
   have hoffp : ∀ e ∈ Hp.E, Disjoint (closure e) M₂ := by
     intro e he
     rw [disjoint_left]

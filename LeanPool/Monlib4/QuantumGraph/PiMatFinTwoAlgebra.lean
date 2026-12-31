@@ -20,7 +20,7 @@ Product equivalences, swaps, and inner automorphisms used by two-block quantum g
 
 /-- The algebra equivalence between a two-block product of matrix algebras and the matching
   `PiMat`. -/
-def MatProdAlgEquivPiMat (n' : Fin 2 → Type*) [Π i, Fintype (n' i)] [Π i, DecidableEq (n' i)] :
+def MatProdAlgEquivPiMat (n' : Fin 2 → Type*) [Π i, Fintype (n' i)] :
   (Matrix (n' 0) (n' 0) ℂ × Matrix (n' 1) (n' 1) ℂ)
     ≃ₐ[ℂ]
   PiMat ℂ (Fin 2) n' :=
@@ -43,8 +43,7 @@ fun i => by
   split_ifs <;> infer_instance
 
 /-- The swapped product-to-`PiMat` equivalence for two matrix blocks. -/
-def MatProdAlgEquivPiMatSwap (n' : Fin 2 → Type*) [Π i, Fintype (n' i)] [Π i,
-  DecidableEq (n' i)] :
+def MatProdAlgEquivPiMatSwap (n' : Fin 2 → Type*) [Π i, Fintype (n' i)] :
   (Matrix (n' 1) (n' 1) ℂ × Matrix (n' 0) (n' 0) ℂ)
     ≃ₐ[ℂ]
   PiMat ℂ (Fin 2) (PiFinTwo.swap n') :=
@@ -61,7 +60,7 @@ def Prod.swapAlgEquiv
   right_inv _ := by simp
   map_add' _ _ := by simp
   map_mul' _ _ := by simp
-  commutes' _ := by simp
+  map_smul' _ _ := rfl
 
 /-- Swap the two blocks of a `PiMat` indexed by `Fin 2`. -/
 def PiMatFinTwoSwapAlgEquiv

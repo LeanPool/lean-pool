@@ -478,7 +478,27 @@ theorem cond_rootDegree_children_mem_tilt (hc : IsCritical μ) (h1 : μ 1 ≠ 1)
         bienayme_le_rootLeafHeight hc h1, ← mul_assoc,
         ENNReal.mul_inv_cancel (ENNReal.ofReal_pos.mpr (piSeq_pos hc h1 s)).ne'
           ENNReal.ofReal_ne_top, one_mul]
-    rw [hset, bienayme_rootDegree_eq_children_mem, Finset.prod_congr rfl fun i _ => hcond i,
+    have hbranch : bienayme μ {T : PlaneTree | T.rootDegree = j ∧
+        ∀ (i : ℕ) (hi : i < T.children.length), T.children[i] ∈
+          {U | s ≤ rootLeafHeight U} ∩ A i} =
+        μ j * ∏ i ∈ Finset.range j,
+          bienayme μ ({U | s ≤ rootLeafHeight U} ∩ A i) := by
+      rw [bienayme_eq_tsum_of_mem_iff μ _ {j}
+        (fun _ i => {U | s ≤ rootLeafHeight U} ∩ A i), tsum_eq_single j]
+      · rw [Set.indicator_of_mem (Set.mem_singleton j),
+          Fin.prod_univ_eq_prod_range (fun i =>
+            bienayme μ ({U | s ≤ rootLeafHeight U} ∩ A i)) j]
+      · intro q hq
+        exact Set.indicator_of_notMem (Set.notMem_singleton_iff.2 hq) _
+      · intro q f
+        simp only [Set.mem_ofPred_eq, rootDegree, children, List.length_ofFn,
+          List.getElem_ofFn, Set.mem_singleton_iff]
+        constructor
+        · rintro ⟨hroot, hchildren⟩
+          exact ⟨hroot, fun i => hchildren i i.isLt⟩
+        · rintro ⟨hroot, hchildren⟩
+          exact ⟨hroot, fun i hi => hchildren ⟨i, hi⟩⟩
+    rw [hset, hbranch, Finset.prod_congr rfl fun i _ => hcond i,
       Finset.prod_mul_distrib, Finset.prod_const, Finset.card_range, tiltLaw, ite_eq_right hj.ne',
       Nat.add_sub_cancel, ENNReal.ofReal_div_of_pos (piSeq_pos hc h1 _),
       ENNReal.ofReal_mul (mass_nonneg j), ENNReal.ofReal_pow (piSeq_pos hc h1 s).le,

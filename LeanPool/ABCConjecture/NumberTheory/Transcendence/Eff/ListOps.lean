@@ -8,6 +8,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.ABCConjecture.NumberTheory.Transcendence.Eff.DataOps
+import Batteries.Data.List.Pairwise
 
 /-!
 # Computation on lists

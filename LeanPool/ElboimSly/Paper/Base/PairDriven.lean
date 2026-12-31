@@ -74,7 +74,7 @@ theorem drivenPath_eq_of_rules {I : Type*}
     (hQ : {θ : AddCircle β | ∃ e : Edge d, (δ.copy, (e, θ)) ∈ Q}.Finite)
     {L : ℝ≥0} (q : CPath (Fin d → ℤ)) (hq0 : q.fn 0 = δ.start)
     (hq : ∀ r, 0 < r → r ≤ L → DrvRule β R Q δ X a q r) :
-    ∀ t ≤ L, (drivenPath β R Q δ X a).1.fn t = q.fn t := by
+    ∀ t ≤ L, (drivenPath β R Q δ X a).val.fn t = q.fn t := by
   have hp := drivenPath_spec (R := R) (a := a) hXu hQ
   exact drv_eq_of_le (by rw [hp.2.1, hq0]) (fun r hr _ => hp.2.2 r hr) hq
 
@@ -126,7 +126,7 @@ theorem drivenPath_one {a : Fin d → ℤ} {ra : ℝ} {X : CPath (Fin d → ℤ)
     (hX0 : X.fn 0 = 0) {L : ℝ≥0} (hL : (L : ℝ) < β) (R Q : Set (Unit × RingSpace d β))
     (hR : ∀ e θ, (((), (e, θ)) : Unit × RingSpace d β) ∉ R)
     (hQ : ∀ e θ, (((), (e, θ)) : Unit × RingSpace d β) ∉ Q) :
-    ∀ t ≤ L, (drivenPath β R Q ((), a, ra, true) X 0).1.fn t = a + X.fn t := by
+    ∀ t ≤ L, (drivenPath β R Q ((), a, ra, true) X 0).val.fn t = a + X.fn t := by
   set δ : CycData Unit d := ((), a, ra, true) with hδ
   have hQf : {θ : AddCircle β | ∃ e : Edge d, (δ.copy, (e, θ)) ∈ Q}.Finite := by
     have hempty : {θ : AddCircle β | ∃ e : Edge d, (δ.copy, (e, θ)) ∈ Q} = ∅ := by

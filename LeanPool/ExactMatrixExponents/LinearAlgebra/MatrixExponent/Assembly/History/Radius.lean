@@ -148,7 +148,7 @@ theorem anchor_eq (t : G.Atom g m) : G.anchor g m (g.layout m P i) t = (Q).owner
 open scoped Classical in
 /-- Embeds `J` into `{u // (cluster g m P G.units hz i).owner u = v} where toFun t`. -/
 def includeAtom (hz : 0 < z) : J ↪ {u // (cluster g m P G.units hz i).owner u = v} where
-  toFun t := ⟨t.val, (anchor_eq _).symm.trans (Finset.mem_filter.mp t.2).2.2⟩
+  toFun t := ⟨t.val, (anchor_eq _).symm.trans (Finset.mem_filter.mp t.property).2.2⟩
   inj' _ _ h := Subtype.ext (Subtype.mk.inj h)
 
 open scoped Classical in

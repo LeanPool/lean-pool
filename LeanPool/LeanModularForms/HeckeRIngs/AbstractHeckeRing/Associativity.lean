@@ -66,7 +66,7 @@ private lemma smulOrbit_map_injective (g : P.Δ) (β : P.Δ) :
 private lemma conjAct_inv_mem_of_subgroupOf (g : G)
     (n : (ConjAct.toConjAct g • P.H).subgroupOf P.H) :
     g⁻¹ * (n : G)⁻¹ * g ∈ P.H := by
-  have hn := n.2
+  have hn := n.property
   rw [Subgroup.mem_subgroupOf, Subgroup.mem_pointwise_smul_iff_inv_smul_mem,
     ConjAct.smul_def] at hn
   simp only [map_inv, ConjAct.ofConjAct_toConjAct, inv_inv] at hn
@@ -75,7 +75,7 @@ private lemma conjAct_inv_mem_of_subgroupOf (g : G)
 private lemma conjAct_mem_of_subgroupOf (g : G)
     (n : (ConjAct.toConjAct g • P.H).subgroupOf P.H) :
     g⁻¹ * (n : G) * g ∈ P.H := by
-  have hn := n.2
+  have hn := n.property
   rw [Subgroup.mem_subgroupOf, Subgroup.mem_pointwise_smul_iff_inv_smul_mem,
     ConjAct.smul_def] at hn
   simpa [ConjAct.ofConjAct_toConjAct] using hn
@@ -153,15 +153,15 @@ lemma heckeMultiplicity_uniform (g₂ g₁ : P.Δ) (D : HeckeCoset P)
   let get_n : decompQuot P g₂ → (ConjAct.toConjAct g₂' • P.H).subgroupOf P.H := fun i =>
     (QuotientGroup.mk_out_eq_mul
       ((ConjAct.toConjAct g₂' • P.H).subgroupOf P.H)
-      ⟨(q₀.out : G)⁻¹ * i.out, P.H.mul_mem (P.H.inv_mem q₀.out.2) i.out.2⟩).choose
+      ⟨(q₀.out : G)⁻¹ * i.out, P.H.mul_mem (P.H.inv_mem q₀.out.property) i.out.property⟩).choose
   refine Equiv.ofBijective (fun ⟨⟨i, j⟩, (hcond : _ = _)⟩ =>
     let i' : decompQuot P g₂ :=
       ⟦⟨(q₀.out : G)⁻¹ * i.out,
-        P.H.mul_mem (P.H.inv_mem q₀.out.2) i.out.2⟩⟧
+        P.H.mul_mem (P.H.inv_mem q₀.out.property) i.out.property⟩⟧
     let n := get_n i
     let hn_conj : g₂'⁻¹ * (n : G)⁻¹ * g₂' ∈ P.H := conjAct_inv_mem_of_subgroupOf P g₂' n
     let h_n : G := g₂'⁻¹ * (n : G)⁻¹ * g₂'
-    let j' : decompQuot P g₁ := ⟦⟨h_n * j.out, P.H.mul_mem hn_conj j.out.2⟩⟧
+    let j' : decompQuot P g₁ := ⟦⟨h_n * j.out, P.H.mul_mem hn_conj j.out.property⟩⟧
     (⟨⟨i', j'⟩, by
       change ({(i'.out : G) * g₂'} : Set G) * {(j'.out : G) * g₁'} * P.H = {g_D} * P.H
       rw [Set.singleton_mul_singleton]
@@ -171,10 +171,10 @@ lemma heckeMultiplicity_uniform (g₂ g₁ : P.Δ) (D : HeckeCoset P)
         mk_out_coe_eq_mul P (QuotientGroup.mk_out_eq_mul
           ((ConjAct.toConjAct g₂' • P.H).subgroupOf P.H)
           ⟨(q₀.out : G)⁻¹ * i.out,
-            P.H.mul_mem (P.H.inv_mem q₀.out.2) i.out.2⟩).choose_spec
+            P.H.mul_mem (P.H.inv_mem q₀.out.property) i.out.property⟩).choose_spec
       obtain ⟨n', hn'_eq⟩ := QuotientGroup.mk_out_eq_mul
         ((ConjAct.toConjAct g₁' • P.H).subgroupOf P.H)
-        ⟨h_n * j.out, P.H.mul_mem hn_conj j.out.2⟩
+        ⟨h_n * j.out, P.H.mul_mem hn_conj j.out.property⟩
       exact coset_shift_fwd P (q₀.out : G) (i.out : G) (j.out : G) (i'.out : G)
         (j'.out : G) g₁' g₂' g_D (n : G) (n' : G) hcond' hn_coe
         (mk_out_coe_eq_mul P hn'_eq) (conjAct_mem_of_subgroupOf P g₁' n')
@@ -199,23 +199,23 @@ lemma heckeMultiplicity_uniform (g₂ g₁ : P.Δ) (D : HeckeCoset P)
     subst hj₁₂; rfl
   · intro ⟨⟨i', j'⟩, (hcond'_tgt : _ = _)⟩
     let i₀ : decompQuot P g₂ :=
-      ⟦⟨(q₀.out : G) * i'.out, P.H.mul_mem q₀.out.2 i'.out.2⟩⟧
+      ⟦⟨(q₀.out : G) * i'.out, P.H.mul_mem q₀.out.property i'.out.property⟩⟧
     let n₀ := get_n i₀
     have hn₀_conj : g₂'⁻¹ * (n₀ : G) * g₂' ∈ P.H := conjAct_mem_of_subgroupOf P g₂' n₀
     let j₀ : decompQuot P g₁ := ⟦⟨g₂'⁻¹ * (n₀ : G) * g₂' * j'.out,
-      P.H.mul_mem hn₀_conj j'.out.2⟩⟧
+      P.H.mul_mem hn₀_conj j'.out.property⟩⟧
     obtain ⟨m_i, hmi_eq⟩ := QuotientGroup.mk_out_eq_mul
       ((ConjAct.toConjAct g₂' • P.H).subgroupOf P.H)
-      ⟨(q₀.out : G) * i'.out, P.H.mul_mem q₀.out.2 i'.out.2⟩
+      ⟨(q₀.out : G) * i'.out, P.H.mul_mem q₀.out.property i'.out.property⟩
     obtain ⟨m_j, hmj_eq⟩ := QuotientGroup.mk_out_eq_mul
       ((ConjAct.toConjAct g₁' • P.H).subgroupOf P.H)
-      ⟨g₂'⁻¹ * (n₀ : G) * g₂' * j'.out, P.H.mul_mem hn₀_conj j'.out.2⟩
+      ⟨g₂'⁻¹ * (n₀ : G) * g₂' * j'.out, P.H.mul_mem hn₀_conj j'.out.property⟩
     have hmi_coe : (i₀.out : G) = (q₀.out : G) * (i'.out : G) * (m_i : G) :=
       mk_out_coe_eq_mul P hmi_eq
     have hmj_coe : (j₀.out : G) = g₂'⁻¹ * (n₀ : G) * g₂' * (j'.out : G) * (m_j : G) :=
       mk_out_coe_eq_mul P hmj_eq
     have h_quot_eq : (⟦⟨(q₀.out : G)⁻¹ * (i₀.out : G),
-        P.H.mul_mem (P.H.inv_mem q₀.out.2) i₀.out.2⟩⟧ : decompQuot P g₂) = i' := by
+        P.H.mul_mem (P.H.inv_mem q₀.out.property) i₀.out.property⟩⟧ : decompQuot P g₂) = i' := by
       rw [show i' = ⟦i'.out⟧ from (Quotient.out_eq' i').symm, @Quotient.eq'',
         QuotientGroup.leftRel_apply]
       have h := Quotient.out_eq' i₀
@@ -226,12 +226,12 @@ lemma heckeMultiplicity_uniform (g₂ g₁ : P.Δ) (D : HeckeCoset P)
       have hn₀_spec := (QuotientGroup.mk_out_eq_mul
         ((ConjAct.toConjAct g₂' • P.H).subgroupOf P.H)
         ⟨(q₀.out : G)⁻¹ * i₀.out,
-          P.H.mul_mem (P.H.inv_mem q₀.out.2) i₀.out.2⟩).choose_spec
+          P.H.mul_mem (P.H.inv_mem q₀.out.property) i₀.out.property⟩).choose_spec
       have hn₀_val : (i'.out : G) = (q₀.out : G)⁻¹ * (i₀.out : G) * (n₀ : G) := by
         have h1 := congr_arg (Subtype.val : ↥P.H → G) hn₀_spec
         simp only [Subgroup.coe_mul] at h1
         rwa [show ((⟦⟨(q₀.out : G)⁻¹ * (i₀.out : G),
-          P.H.mul_mem (P.H.inv_mem q₀.out.2) i₀.out.2⟩⟧ : decompQuot P g₂).out : G) =
+          P.H.mul_mem (P.H.inv_mem q₀.out.property) i₀.out.property⟩⟧ : decompQuot P g₂).out : G) =
           (i'.out : G) from by congr 1; simp [h_quot_eq]] at h1
       have h1 : (i'.out : G) = (i'.out : G) * (m_i : G) * (n₀ : G) := by
         conv_lhs => rw [hn₀_val]; rw [hmi_coe]
@@ -262,7 +262,7 @@ private lemma iter_mem_smulOrbit_mulMap (g₂ g₁ : P.Δ) (β : P.Δ)
       j.out * (g₁ : G),
       Submonoid.mul_mem _ (Submonoid.mul_mem _
         (delta_mul_mem P.H P.Δ i.out β g₂ P.h₀)
-        (P.h₀ j.out.2)) g₁.2⟩⟧ : HeckeLeftCoset P) ∈
+        (P.h₀ j.out.property)) g₁.property⟩⟧ : HeckeLeftCoset P) ∈
     smulOrbit P (HeckeCoset.rep (mulMap P g₂ g₁ (i, j))) β := by
   set D := mulMap P g₂ g₁ (i, j) with hD_def
   set g_D := (HeckeCoset.rep D : G) with hgD_def
@@ -283,7 +283,7 @@ private lemma iter_mem_smulOrbit_mulMap (g₂ g₁ : P.Δ) (β : P.Δ)
   have hn_coe : (r.out : G) = h₁ * (n : G) := by
     simpa [Subgroup.coe_mul] using congr_arg (Subtype.val : ↥P.H → G) hn_eq
   have hn_conj : g_D⁻¹ * (n : G)⁻¹ * g_D ∈ P.H := by
-    have hn := n.2
+    have hn := n.property
     rw [Subgroup.mem_subgroupOf, Subgroup.mem_pointwise_smul_iff_inv_smul_mem,
       ConjAct.smul_def] at hn
     have hsimp : ConjAct.ofConjAct (ConjAct.toConjAct g_D)⁻¹ = g_D⁻¹ := by
@@ -296,7 +296,7 @@ private lemma iter_mem_smulOrbit_mulMap (g₂ g₁ : P.Δ) (β : P.Δ)
     (⟦⟨α * (i.out : G) * (g₂ : G) * (j.out : G) * (g₁ : G),
       Submonoid.mul_mem _ (Submonoid.mul_mem _
         (delta_mul_mem P.H P.Δ i.out β g₂ P.h₀)
-        (P.h₀ j.out.2)) g₁.2⟩⟧ : HeckeLeftCoset P) by
+        (P.h₀ j.out.property)) g₁.property⟩⟧ : HeckeLeftCoset P) by
     rw [← hsuff]
     change smulOrbitElement P (HeckeCoset.rep D) β r ∈
       smulOrbit P (HeckeCoset.rep D) β
@@ -347,7 +347,7 @@ private lemma iter_smulOrbit_mem_mulSupport_smulOrbit
     rw [this]; exact hh
   set k' : decompQuot P g₁ :=
     ⟦⟨g₂'⁻¹ * (i₀.out : G)⁻¹ * α⁻¹ * β * (k₀.out : G),
-    P.H.mul_mem h_rep_mem k₀.out.2⟩⟧
+    P.H.mul_mem h_rep_mem k₀.out.property⟩⟧
   -- Use iter_mem_smulOrbit_mulMap directly with g₂, g₁
   set D' := mulMap P g₂ g₁ (i₀, k')
   have h_target := iter_mem_smulOrbit_mulMap P g₂ g₁ β₀ i₀ k'
@@ -357,7 +357,7 @@ private lemma iter_smulOrbit_mem_mulSupport_smulOrbit
   obtain ⟨n', hn'_eq⟩ := QuotientGroup.mk_out_eq_mul
     ((ConjAct.toConjAct g₁' • P.H).subgroupOf P.H)
     ⟨g₂'⁻¹ * (i₀.out : G)⁻¹ * α⁻¹ * β * (k₀.out : G),
-      P.H.mul_mem h_rep_mem k₀.out.2⟩
+      P.H.mul_mem h_rep_mem k₀.out.property⟩
   have hn'_coe : (k'.out : G) =
       g₂'⁻¹ * (i₀.out : G)⁻¹ * α⁻¹ * β * (k₀.out : G) * (n' : G) := by
     simpa [Subgroup.coe_mul] using congr_arg (Subtype.val : ↥P.H → G) hn'_eq
@@ -371,7 +371,7 @@ private lemma iter_smulOrbit_mem_mulSupport_smulOrbit
       (k'.out : G) * g₁',
       Submonoid.mul_mem _ (Submonoid.mul_mem _
         (delta_mul_mem P.H P.Δ i₀.out β₀ g₂ P.h₀)
-        (P.h₀ k'.out.2)) g₁.2⟩⟧ : HeckeLeftCoset P) by
+        (P.h₀ k'.out.property)) g₁.property⟩⟧ : HeckeLeftCoset P) by
     change (⟦⟨β * (k₀.out : G) * g₁',
       delta_mul_mem P.H P.Δ k₀.out (HeckeLeftCoset.rep j) g₁ P.h₀⟩⟧ :
         HeckeLeftCoset P) ∈ smulOrbit P D'.rep β₀
@@ -449,7 +449,7 @@ private lemma smulOrbit_count_eq_m' (g₂ g₁ : P.Δ) (D₀ : HeckeCoset P)
     intro q k
     change (⟦⟨(β₀ : G) * (q.out : G) * (g₂ : G) * (k.out : G) * (g₁ : G),
         Submonoid.mul_mem _ (Submonoid.mul_mem _
-          (delta_mul_mem P.H P.Δ q.out β₀ g₂ P.h₀) (P.h₀ k.out.2)) g₁.2⟩⟧ :
+          (delta_mul_mem P.H P.Δ q.out β₀ g₂ P.h₀) (P.h₀ k.out.property)) g₁.property⟩⟧ :
         Quotient (lcSetoid P)) =
       ⟦⟨(β₀ : G) * (q₀.out : G) * (HeckeCoset.rep D₀ : G),
         delta_mul_mem P.H P.Δ q₀.out β₀ (HeckeCoset.rep D₀) P.h₀⟩⟧ ↔ _
@@ -522,8 +522,8 @@ private lemma smul_assoc_key (g₁ g₂ : P.Δ) (β₀ : P.Δ) :
         Finsupp.single i (1 * b₂) := by
   simp only [mul_one, one_mul]
   ext x₀
-  simp only [Finsupp.sum_apply, Finsupp.finsetSum_apply, Finsupp.single_apply]
-  simp_rw [Finset.sum_ite_eq']
+  simp only [Finsupp.sum_apply, _root_.sum_apply, Finsupp.single_apply]
+  simp_rw [Finset.sum_ite_eq]
   have h_rhs : (∑ j ∈ smulOrbit P g₂ β₀, Finsupp.single j 1).sum
       (fun a₁ b ↦ if x₀ ∈ smulOrbit P g₁ (HeckeLeftCoset.rep a₁)
         then b else (0 : ℤ)) =
@@ -583,8 +583,8 @@ private lemma smul_assoc_singles (D₁ D₂ : HeckeCoset P) (a₁ a₂ : ℤ)
   rw [Finsupp.sum_single_index (by simp only [single_mul, zero_mul, single_zero,
     Finset.sum_const_zero, sum_fun_zero])]
   apply Finsupp.ext; intro x₀
-  simp only [Finsupp.sum_apply, Finsupp.finsetSum_apply, Finsupp.single_apply]
-  simp_rw [Finset.sum_ite_eq']
+  simp only [Finsupp.sum_apply, _root_.sum_apply, Finsupp.single_apply]
+  simp_rw [Finset.sum_ite_eq]
   have h_rhs :
       (∑ j ∈ smulOrbit P (HeckeCoset.rep D₂) (HeckeLeftCoset.rep m₀),
         Finsupp.single j (a₂ * c₀)).sum
@@ -615,8 +615,8 @@ private lemma smul_assoc_singles (D₁ D₂ : HeckeCoset P) (a₁ a₂ : ℤ)
   have key := smul_assoc_key P (HeckeCoset.rep D₁) (HeckeCoset.rep D₂) (HeckeLeftCoset.rep m₀)
   simp only [mul_one, one_mul] at key
   have key_pt := congr_fun (congr_arg DFunLike.coe key) x₀
-  simp only [Finsupp.sum_apply, Finsupp.finsetSum_apply, Finsupp.single_apply] at key_pt
-  simp_rw [Finset.sum_ite_eq'] at key_pt
+  simp only [Finsupp.sum_apply, _root_.sum_apply, Finsupp.single_apply] at key_pt
+  simp_rw [Finset.sum_ite_eq] at key_pt
   simp_rw [show ∀ (D : HeckeCoset P) (b₁ : ℤ),
       (if x₀ ∈ smulOrbit P (HeckeCoset.rep D) (HeckeLeftCoset.rep m₀)
         then a₂ * (a₁ * b₁) * c₀ else 0) =

@@ -36,19 +36,19 @@ absolute-moment assumption (Lemma 3.2(b)). -/
 theorem gFace_compact_endpoint_maps
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1) :
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val) :
     ∃ left right : Direction → Direction,
       (∀ ξ : Direction, IsCompact (gFace g ξ)) ∧
       ∀ ξ η : Direction,
         η ∈ gFace g ξ ↔
-          (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1 := by
+          (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1 := by
   classical
   have hContact := gFace_support_inequality_of_absolute_moment μ hμ hmoment g hShape
   have hEndpoints (ξ : Direction) : ∃ faceLeft faceRight : Direction,
       IsCompact (gFace g ξ) ∧ ∀ η : Direction,
-        η ∈ gFace g ξ ↔ faceLeft.1.1 ≤ η.1.1 ∧ η.1.1 ≤ faceRight.1.1 := by
+        η ∈ gFace g ξ ↔ faceLeft.val.1 ≤ η.val.1 ∧ η.val.1 ≤ faceRight.val.1 := by
     let D := shapeGradient g ξ
-    let f : ℝ → ℝ := fun s => quadrantExtension g.1 (s, 1 - s)
+    let f : ℝ → ℝ := fun s => quadrantExtension g.val (s, 1 - s)
     let K : Set ℝ := {s | s ∈ Set.Icc (0 : ℝ) 1 ∧ f s = D (s, 1 - s)}
     have hPoint (s : ℝ) (hs : s ∈ Set.Icc (0 : ℝ) 1) :
         quadrantInclusion (toQuadrant (s, 1 - s)) = (s, 1 - s) :=
@@ -77,7 +77,7 @@ theorem gFace_compact_endpoint_maps
       intro s hs t ht a b ha hb hab
       have hmix := (convex_Icc (0 : ℝ) 1) hs.1 ht.1 ha hb hab
       refine ⟨hmix, le_antisymm (hGradientMajorant _ hmix) ?_⟩
-      have hc := (concaveOn_quadrantExtension_profile g.1 hShape.2.2.1 0).2
+      have hc := (concaveOn_quadrantExtension_profile g.val hShape.2.2.1 0).2
         (by simpa only [neg_zero, sub_zero] using hs.1)
         (by simpa only [neg_zero, sub_zero] using ht.1) ha hb hab
       simp only [zero_add, sub_zero, smul_eq_mul] at hc
@@ -93,8 +93,8 @@ theorem gFace_compact_endpoint_maps
       exact hc
     -- The contact characterization excludes axes and identifies the same face.
     have hLift (s : ℝ) (hs : s ∈ K) : ∃ η : Direction,
-        η ∈ gFace g ξ ∧ (η.1.1 : ℝ) = s := by
-      have heq : g.1 (toQuadrant (s, 1 - s)) = D
+        η ∈ gFace g ξ ∧ (η.val.1 : ℝ) = s := by
+      have heq : g.val (toQuadrant (s, 1 - s)) = D
           (quadrantInclusion (toQuadrant (s, 1 - s))) := by
         rw [hPoint s hs.1]
         exact hs.2
@@ -102,30 +102,30 @@ theorem gFace_compact_endpoint_maps
       refine ⟨η, hη, ?_⟩
       have hfirst := congrArg (fun q : Quadrant => (q.1 : ℝ)) hval
       exact hfirst.trans (Real.coe_toNNReal _ hs.1.1)
-    have hMem (η : Direction) : (η.1.1 : ℝ) ∈ K ↔ η ∈ gFace g ξ := by
-      have hsum := η.2.2.2
-      have hfirst : 0 ≤ (η.1.1 : ℝ) := NNReal.coe_nonneg _
-      have hsecond : 0 ≤ (η.1.2 : ℝ) := NNReal.coe_nonneg _
-      have hs : (η.1.1 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨hfirst, by linarith only [hsum, hsecond]⟩
-      have hvec : ((η.1.1 : ℝ), 1 - (η.1.1 : ℝ)) = quadrantInclusion η.1 := by
+    have hMem (η : Direction) : (η.val.1 : ℝ) ∈ K ↔ η ∈ gFace g ξ := by
+      have hsum := η.property.2.2
+      have hfirst : 0 ≤ (η.val.1 : ℝ) := NNReal.coe_nonneg _
+      have hsecond : 0 ≤ (η.val.2 : ℝ) := NNReal.coe_nonneg _
+      have hs : (η.val.1 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨hfirst, by linarith only [hsum, hsecond]⟩
+      have hvec : ((η.val.1 : ℝ), 1 - (η.val.1 : ℝ)) = quadrantInclusion η.val := by
         apply Prod.ext
         · rfl
-        · change 1 - (η.1.1 : ℝ) = (η.1.2 : ℝ)
+        · change 1 - (η.val.1 : ℝ) = (η.val.2 : ℝ)
           linarith only [hsum]
-      have hF : f (η.1.1 : ℝ) = g.1 η.1 := by
+      have hF : f (η.val.1 : ℝ) = g.val η.val := by
         dsimp only [f]
         rw [hvec, quadrantExtension_quadrantInclusion]
       constructor
       · intro hη
-        have heq : g.1 η.1 = D (quadrantInclusion η.1) := by
+        have heq : g.val η.val = D (quadrantInclusion η.val) := by
           simpa only [hF, hvec] using hη.2
-        obtain ⟨ζ, hζFace, hval⟩ := (hContact ξ η.1 η.2.2.2).2.mp heq
+        obtain ⟨ζ, hζFace, hval⟩ := (hContact ξ η.val η.property.2.2).2.mp heq
         exact (Subtype.ext hval : ζ = η) ▸ hζFace
       · intro hη
         refine ⟨hs, ?_⟩
         rw [hF, hvec]
-        exact (hContact ξ η.1 η.2.2.2).2.mpr ⟨η, hη, rfl⟩
-    have hImage : (fun η : Direction => (η.1.1 : ℝ)) '' gFace g ξ = K := by
+        exact (hContact ξ η.val η.property.2.2).2.mpr ⟨η, hη, rfl⟩
+    have hImage : (fun η : Direction => (η.val.1 : ℝ)) '' gFace g ξ = K := by
       ext s
       constructor
       · rintro ⟨η, hη, rfl⟩
@@ -133,14 +133,14 @@ theorem gFace_compact_endpoint_maps
       · intro hs
         obtain ⟨η, hη, hfirst⟩ := hLift s hs
         exact ⟨η, hη, hfirst⟩
-    have hEmbedding : Topology.IsEmbedding (fun η : Direction => (η.1.1 : ℝ)) := by
+    have hEmbedding : Topology.IsEmbedding (fun η : Direction => (η.val.1 : ℝ)) := by
       have hSubtype : Topology.IsEmbedding (Subtype.val : Set.Ioo (0 : ℝ) 1 → ℝ) :=
         Topology.IsEmbedding.subtypeVal
       exact hSubtype.comp Busemann.directionCoordinateHomeomorph.isEmbedding
     have hCompact : IsCompact (gFace g ξ) := hEmbedding.isCompact_iff.mpr
       (by rw [hImage]; exact hKcompact)
     -- Take the extrema of this very contact set; convexity fills the interval.
-    have hNonempty : K.Nonempty := ⟨(ξ.1.1 : ℝ), (hMem ξ).mpr rfl⟩
+    have hNonempty : K.Nonempty := ⟨(ξ.val.1 : ℝ), (hMem ξ).mpr rfl⟩
     obtain ⟨a, ha, hMin⟩ := hKcompact.exists_isMinOn hNonempty continuous_id.continuousOn
     obtain ⟨b, hb, hMax⟩ := hKcompact.exists_isMaxOn hNonempty continuous_id.continuousOn
     obtain ⟨faceLeft, _hLeft, haEq⟩ := hLift a ha
@@ -174,7 +174,7 @@ passage limits in Theorem 3.5(g) and `eq:Api`. -/
 theorem faceDirectedRay_coordinates_tendsto
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (ξ : Direction) (x : Lattice) (π : ℕ → Lattice)
     (hStart : π 0 = x) (hRay : IsUpRightRay π)
     (hDirected : IsFaceDirectedRay g ξ π) :
@@ -193,9 +193,9 @@ theorem faceDirectedRay_coordinates_tendsto
     hDirected
   let a : ℕ → ℝ := fun n =>
     (((π n).1 - x.1 : ℤ) : ℝ) / (n : ℝ)
-  have hRatioLower : (faceLeft ξ).1.1 ≤ liminf a atTop := by
+  have hRatioLower : (faceLeft ξ).val.1 ≤ liminf a atTop := by
     simpa only [a] using hRatio.1
-  have hRatioUpper : limsup a atTop ≤ (faceRight ξ).1.1 := by
+  have hRatioUpper : limsup a atTop ≤ (faceRight ξ).val.1 := by
     simpa only [a] using hRatio.2
   -- Encode each ray endpoint by its natural displacement from the anchor.
   let d : ℕ → ℕ × ℕ := fun n => natDisplacement x (π n)

@@ -106,7 +106,7 @@ theorem associatedRepresentationKZero_eq_dimension_of_gauge
   have h : (associatedRepresentationKZero hP).toAddMonoidHom =
       (Int.castAddHom (ComplexKZero B)).comp (representationDimension G) := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact hgen
   exact DFunLike.congr_fun h x
 

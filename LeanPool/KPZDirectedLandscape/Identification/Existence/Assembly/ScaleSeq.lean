@@ -73,7 +73,7 @@ theorem nqrEps_inv {N : ℕ} (hN : 1 ≤ N) : (nqrEps N).val⁻¹ = nqrCube N ^ 
 theorem tendsto_nqrEps : Tendsto nqrEps atTop KPZFixedPoint.positiveAtZero := by
   unfold KPZFixedPoint.positiveAtZero
   rw [tendsto_comap_iff, tendsto_nhdsWithin_iff]
-  refine ⟨?_, Eventually.of_forall fun N => (nqrEps N).2⟩
+  refine ⟨?_, Eventually.of_forall fun N => (nqrEps N).property⟩
   have h := (tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < 2 / 3)).comp
     tendsto_natCast_atTop_atTop
   refine h.congr' ((eventually_ge_atTop 1).mono fun N hN => ?_)
@@ -201,9 +201,9 @@ theorem tendsto_nqrGridPoint {r s x : ℝ} (hr : 0 < r) {p q : ℕ → ℕ}
     Tendsto z atTop (𝓝 (continuumMetricPoint s x 0 r hr)) := by
   rw [tendsto_subtype_rng, tendsto_pi_nhds]
   have key : ∀ᶠ N in atTop, 1 ≤ nqrCube N ∧ ∃ θ η : ℝ, |θ| ≤ 1 ∧ |η| ≤ 1 ∧
-      (z N).1 0 = s - θ / (2 * nqrCube N ^ 2) ∧ (z N).1 1 = x - η / (2 * nqrCube N ^ 2) ∧
-      (z N).1 2 = (-2 * s) / nqrCube N + θ / nqrCube N ^ 3 ∧
-      (z N).1 3 = r + ((-2 * x) / nqrCube N + η / nqrCube N ^ 3) := by
+      (z N).val 0 = s - θ / (2 * nqrCube N ^ 2) ∧ (z N).val 1 = x - η / (2 * nqrCube N ^ 2) ∧
+      (z N).val 2 = (-2 * s) / nqrCube N + θ / nqrCube N ^ 3 ∧
+      (z N).val 3 = r + ((-2 * x) / nqrCube N + η / nqrCube N ^ 3) := by
     filter_upwards [eventually_ge_atTop 1, tendsto_nqrCube.eventually_ge_atTop 1, hz, hp, hq]
       with N hN hB ⟨hlt, he⟩ hp hq
     have hB0 := (nqrCube_pos hN).ne'
@@ -246,22 +246,22 @@ theorem tendsto_nqrGridPoint {r s x : ℝ} (hr : 0 < r) {p q : ℕ → ℕ}
   fin_cases k
   · refine tendsto_of_abs_sub_le_div_nqrCube (C := 1) (key.mono ?_)
     rintro N ⟨hB, θ, η, hθ, hη, h0, -, -, -⟩
-    change |(z N).1 0 - s| ≤ _
+    change |(z N).val 0 - s| ≤ _
     rw [h0, sub_sub_cancel_left, abs_neg]
     exact hsq _ _ hB hθ
   · refine tendsto_of_abs_sub_le_div_nqrCube (C := 1) (key.mono ?_)
     rintro N ⟨hB, θ, η, hθ, hη, -, h1, -, -⟩
-    change |(z N).1 1 - x| ≤ _
+    change |(z N).val 1 - x| ≤ _
     rw [h1, sub_sub_cancel_left, abs_neg]
     exact hsq _ _ hB hη
   · refine tendsto_of_abs_sub_le_div_nqrCube (C := 2 * |s| + 1) (key.mono ?_)
     rintro N ⟨hB, θ, η, hθ, hη, -, -, h2, -⟩
-    change |(z N).1 2 - 0| ≤ _
+    change |(z N).val 2 - 0| ≤ _
     rw [h2, sub_zero]
     exact hcu _ _ _ hB hθ
   · refine tendsto_of_abs_sub_le_div_nqrCube (C := 2 * |x| + 1) (key.mono ?_)
     rintro N ⟨hB, θ, η, hθ, hη, -, -, -, h3⟩
-    change |(z N).1 3 - r| ≤ _
+    change |(z N).val 3 - r| ≤ _
     rw [h3, add_sub_cancel_left]
     exact hcu _ _ _ hB hη
 

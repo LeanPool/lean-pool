@@ -1400,6 +1400,98 @@ private lemma vlasovGlue_composed_integral_eq
         integral_map (h_comp_aemeas (s - T) hsT_Icc)
           (h_integrand_cont (s - T) hsT_Icc).aestronglyMeasurable]
 
+/-- Bounds and right continuity of the composed flow used at the joining time. -/
+private lemma vlasovGlue_composed_flow_bounds
+    {d : ℕ}
+    (gradW : PhysSpace d → PhysSpace d)
+    (L : NNReal) (hL : LipschitzWith L gradW)
+    {T : ℝ} (hT_pos : 0 < T) {T_0 : ℝ} (hT_0_pos : 0 < T_0)
+    (f_prev : ℝ → Measure (PhaseSpace d))
+    (h_prev_mom : ∀ t ∈ Set.Icc (0 : ℝ) T, HasFiniteFirstMoment (f_prev t))
+    (hM_prev : ∃ M : ℝ, 0 ≤ M ∧
+        ∀ t ∈ Set.Icc (0 : ℝ) T, ∫ y, ‖y‖ ∂(spatialMarginal (f_prev t)) ≤ M)
+    (charX_prev charV_prev : ℝ → PhaseSpace d → PhysSpace d)
+    (h_prev_boundary : ∀ (z : PhaseSpace d) (t : ℝ), t ∈ Set.Icc (0 : ℝ) T →
+        HasDerivWithinAt (fun s => charX_prev s z) (charV_prev t z) (Set.Icc 0 T) t ∧
+        HasDerivWithinAt (fun s => charV_prev s z)
+          (-(convolveFunctionMeasure gradW (spatialMarginal (f_prev t)) (charX_prev t z)))
+          (Set.Icc 0 T) t)
+    (h_prev_ic : ∀ z : PhaseSpace d, charX_prev 0 z = z.1 ∧ charV_prev 0 z = z.2)
+    (g : ℝ → Measure (PhaseSpace d))
+    (charX_g charV_g : ℝ → PhaseSpace d → PhysSpace d)
+    (hg_mom : ∀ t ∈ Set.Icc (0 : ℝ) T_0, HasFiniteFirstMoment (g t))
+    (hg_mom_unif : ∃ M : ℝ, 0 ≤ M ∧
+        ∀ t ∈ Set.Icc (0 : ℝ) T_0, ∫ y, ‖y‖ ∂(spatialMarginal (g t)) ≤ M)
+    (hg_boundary : ∀ z : PhaseSpace d, ∀ t ∈ Set.Icc (0 : ℝ) T_0,
+        HasDerivWithinAt (fun s => charX_g s z) (charV_g t z) (Set.Icc 0 T_0) t ∧
+        HasDerivWithinAt (fun s => charV_g s z)
+          (-(convolveFunctionMeasure gradW (spatialMarginal (g t)) (charX_g t z)))
+          (Set.Icc 0 T_0) t)
+    (hg_init_cond : ∀ z : PhaseSpace d, charX_g 0 z = z.1 ∧ charV_g 0 z = z.2)
+    (Zpos Zvel : ℝ → PhaseSpace d → PhysSpace d)
+    (hZpos_def : Zpos = fun s z => charX_g (s - T) (charX_prev T z, charV_prev T z))
+    (hZvel_def : Zvel = fun s z => charV_g (s - T) (charX_prev T z, charV_prev T z)) :
+    ∃ C_comp : ℝ, 0 ≤ C_comp ∧
+      (∀ s ∈ Set.Icc T (T + T_0), ∀ z : PhaseSpace d,
+        ‖(Zpos s z, Zvel s z)‖ ≤ C_comp * (‖z‖ + 1)) ∧
+      (∀ s ∈ Set.Icc T (T + T_0), ∀ z : PhaseSpace d, ‖Zpos s z‖ ≤ C_comp * (‖z‖ + 1)) ∧
+      (∀ z : PhaseSpace d, ContinuousWithinAt (fun s => Zpos s z) (Set.Ici T) T) ∧
+      (∀ z : PhaseSpace d, ContinuousWithinAt (fun s => Zvel s z) (Set.Ici T) T) := by
+  have hT_Icc : T ∈ Set.Icc (0 : ℝ) T := ⟨hT_pos.le, le_refl T⟩
+  -- Composed growth bound: Piece A on g over [0,T_0] composed with Piece A on
+  -- prev at T (both via the hoisted clamp construction).
+  obtain ⟨C_prev, hC_prev_nn, hC_prev_pair, _h_cont_Icc_prev⟩ :=
+    vlasovGlue_flow_growthBound gradW L hL f_prev charX_prev charV_prev
+      T hT_pos h_prev_mom hM_prev h_prev_ic h_prev_boundary
+  obtain ⟨C_g, hC_g_nn, hC_g_pair, _h_cont_Icc_g⟩ :=
+    vlasovGlue_flow_growthBound gradW L hL g charX_g charV_g
+      T_0 hT_0_pos hg_mom hg_mom_unif hg_init_cond hg_boundary
+  set C_comp : ℝ := C_g * C_prev + C_g with hC_comp_def
+  have hC_comp_nn : 0 ≤ C_comp := by positivity
+  have hC_comp_pair : ∀ s ∈ Set.Icc T (T + T_0), ∀ z : PhaseSpace d,
+      ‖(Zpos s z, Zvel s z)‖ ≤ C_comp * (‖z‖ + 1) := by
+    intro s hs z
+    have hsT_Icc : s - T ∈ Set.Icc (0 : ℝ) T_0 :=
+      ⟨by linarith [hs.1], by linarith [hs.2]⟩
+    have h_prev : ‖(charX_prev T z, charV_prev T z)‖ ≤ C_prev * (‖z‖ + 1) :=
+      hC_prev_pair T hT_Icc z
+    have h_g : ‖(charX_g (s - T) (charX_prev T z, charV_prev T z),
+                 charV_g (s - T) (charX_prev T z, charV_prev T z))‖
+        ≤ C_g * (‖(charX_prev T z, charV_prev T z)‖ + 1) :=
+      hC_g_pair (s - T) hsT_Icc (charX_prev T z, charV_prev T z)
+    have hz1 : (0 : ℝ) ≤ ‖z‖ + 1 := by positivity
+    calc ‖(Zpos s z, Zvel s z)‖
+        = ‖(charX_g (s - T) (charX_prev T z, charV_prev T z),
+            charV_g (s - T) (charX_prev T z, charV_prev T z))‖ := by
+          simp only [hZpos_def, hZvel_def]
+      _ ≤ C_g * (‖(charX_prev T z, charV_prev T z)‖ + 1) := h_g
+      _ ≤ C_g * (C_prev * (‖z‖ + 1) + 1) := by
+          apply mul_le_mul_of_nonneg_left _ hC_g_nn; linarith
+      _ ≤ C_comp * (‖z‖ + 1) := by
+          simp only [hC_comp_def]
+          nlinarith [mul_nonneg hC_g_nn (norm_nonneg z),
+            mul_nonneg (mul_nonneg hC_g_nn hC_prev_nn) hz1]
+  have hC_comp_X : ∀ s ∈ Set.Icc T (T + T_0), ∀ z : PhaseSpace d,
+      ‖Zpos s z‖ ≤ C_comp * (‖z‖ + 1) := by
+    intro s hs z
+    exact le_trans (norm_fst_le (Zpos s z, Zvel s z)) (hC_comp_pair s hs z)
+  -- Seam continuity of the composed flow at T (hoisted shift helper).
+  have h_Zpos_cont : ∀ z : PhaseSpace d,
+      ContinuousWithinAt (fun s => Zpos s z) (Set.Ici T) T := by
+    intro z
+    have := vlasovGlue_shifted_flow_contWithin charX_g
+      (charX_prev T z, charV_prev T z) T hT_0_pos
+      (hg_boundary (charX_prev T z, charV_prev T z) 0 ⟨le_refl 0, hT_0_pos.le⟩).1
+    simpa only [hZpos_def] using this
+  have h_Zvel_cont : ∀ z : PhaseSpace d,
+      ContinuousWithinAt (fun s => Zvel s z) (Set.Ici T) T := by
+    intro z
+    have := vlasovGlue_shifted_flow_contWithin charV_g
+      (charX_prev T z, charV_prev T z) T hT_0_pos
+      (hg_boundary (charX_prev T z, charV_prev T z) 0 ⟨le_refl 0, hT_0_pos.le⟩).2
+    simpa only [hZvel_def] using this
+  exact ⟨C_comp, hC_comp_nn, hC_comp_pair, hC_comp_X, h_Zpos_cont, h_Zvel_cont⟩
+
 /-- RIGHT seam continuity of the force-integral functional at `T`: on `Ici T`
 the glued solution is `g (·−T)` (via `hf_next_T`/`hf_next_gt`), represented as
 the composed pushforward of `f₀` by `g`'s window flow after `f_prev`'s time-`T`
@@ -1497,62 +1589,14 @@ private lemma vlasovGlue_seam_contRight
       AEMeasurable (fun z : PhaseSpace d => Zpos s z) f₀ := by
     intro s hs
     simpa only [hZpos_def] using h_aemeas_marg' s hs
-  -- Composed growth bound: Piece A on g over [0,T_0] composed with Piece A on
-  -- prev at T (both via the hoisted clamp construction).
-  obtain ⟨C_prev, hC_prev_nn, hC_prev_pair, _h_cont_Icc_prev⟩ :=
-    vlasovGlue_flow_growthBound gradW L hL f_prev charX_prev charV_prev
-      T hT_pos h_prev_mom hM_prev h_prev_ic h_prev_boundary
-  obtain ⟨C_g, hC_g_nn, hC_g_pair, _h_cont_Icc_g⟩ :=
-    vlasovGlue_flow_growthBound gradW L hL g charX_g charV_g
-      T_0 hT_0_pos hg_mom hg_mom_unif hg_init_cond hg_boundary
+  obtain ⟨C_comp, hC_comp_nn, hC_comp_pair, hC_comp_X, h_Zpos_cont, h_Zvel_cont⟩ :=
+    vlasovGlue_composed_flow_bounds gradW L hL hT_pos hT_0_pos f_prev
+      h_prev_mom hM_prev charX_prev charV_prev h_prev_boundary h_prev_ic
+      g charX_g charV_g hg_mom hg_mom_unif hg_boundary hg_init_cond Zpos Zvel hZpos_def hZvel_def
   obtain ⟨M_g, _hM_g_nn, hM_g_bd⟩ := hg_mom_unif
   have h_y_int_marg_g : ∀ τ ∈ Set.Icc (0 : ℝ) T_0,
       Integrable (fun y : PhysSpace d => ‖y‖) (spatialMarginal (g τ)) :=
     fun τ hτ => vlasovGlue_marginal_norm_integrable (g τ) (hg_mom τ hτ)
-  set C_comp : ℝ := C_g * C_prev + C_g with hC_comp_def
-  have hC_comp_nn : 0 ≤ C_comp := by positivity
-  have hC_comp_pair : ∀ s ∈ Set.Icc T (T + T_0), ∀ z : PhaseSpace d,
-      ‖(Zpos s z, Zvel s z)‖ ≤ C_comp * (‖z‖ + 1) := by
-    intro s hs z
-    have hsT_Icc : s - T ∈ Set.Icc (0 : ℝ) T_0 :=
-      ⟨by linarith [hs.1], by linarith [hs.2]⟩
-    have h_prev : ‖(charX_prev T z, charV_prev T z)‖ ≤ C_prev * (‖z‖ + 1) :=
-      hC_prev_pair T hT_Icc z
-    have h_g : ‖(charX_g (s - T) (charX_prev T z, charV_prev T z),
-                 charV_g (s - T) (charX_prev T z, charV_prev T z))‖
-        ≤ C_g * (‖(charX_prev T z, charV_prev T z)‖ + 1) :=
-      hC_g_pair (s - T) hsT_Icc (charX_prev T z, charV_prev T z)
-    have hz1 : (0 : ℝ) ≤ ‖z‖ + 1 := by positivity
-    calc ‖(Zpos s z, Zvel s z)‖
-        = ‖(charX_g (s - T) (charX_prev T z, charV_prev T z),
-            charV_g (s - T) (charX_prev T z, charV_prev T z))‖ := by
-          simp only [hZpos_def, hZvel_def]
-      _ ≤ C_g * (‖(charX_prev T z, charV_prev T z)‖ + 1) := h_g
-      _ ≤ C_g * (C_prev * (‖z‖ + 1) + 1) := by
-          apply mul_le_mul_of_nonneg_left _ hC_g_nn; linarith
-      _ ≤ C_comp * (‖z‖ + 1) := by
-          simp only [hC_comp_def]
-          nlinarith [mul_nonneg hC_g_nn (norm_nonneg z),
-            mul_nonneg (mul_nonneg hC_g_nn hC_prev_nn) hz1]
-  have hC_comp_X : ∀ s ∈ Set.Icc T (T + T_0), ∀ z : PhaseSpace d,
-      ‖Zpos s z‖ ≤ C_comp * (‖z‖ + 1) := by
-    intro s hs z
-    exact le_trans (norm_fst_le (Zpos s z, Zvel s z)) (hC_comp_pair s hs z)
-  -- Seam continuity of the composed flow at T (hoisted shift helper).
-  have h_Zpos_cont : ∀ z : PhaseSpace d,
-      ContinuousWithinAt (fun s => Zpos s z) (Set.Ici T) T := by
-    intro z
-    have := vlasovGlue_shifted_flow_contWithin charX_g
-      (charX_prev T z, charV_prev T z) T hT_0_pos
-      (hg_boundary (charX_prev T z, charV_prev T z) 0 ⟨le_refl 0, hT_0_pos.le⟩).1
-    simpa only [hZpos_def] using this
-  have h_Zvel_cont : ∀ z : PhaseSpace d,
-      ContinuousWithinAt (fun s => Zvel s z) (Set.Ici T) T := by
-    intro z
-    have := vlasovGlue_shifted_flow_contWithin charV_g
-      (charX_prev T z, charV_prev T z) T hT_0_pos
-      (hg_boundary (charX_prev T z, charV_prev T z) 0 ⟨le_refl 0, hT_0_pos.le⟩).2
-    simpa only [hZvel_def] using this
   -- Continuity of the un-pushed integrand in z (for integral_map's
   -- AEStronglyMeasurable side).
   have h_conv_z_cont : ∀ τ ∈ Set.Icc (0 : ℝ) T_0,
@@ -2306,6 +2350,167 @@ private lemma vlasovGlue_moment_flat
     rw [hf_next_gt t ht_le]
     exact le_trans (hM_g_bd (t - T) ⟨by linarith, by linarith [ht.2]⟩) (le_max_right _ _)
 
+/-- The weak equation for two time windows glued at their shared endpoint. -/
+private lemma vlasovGlue_weakEquation
+    {d : ℕ}
+    (gradW : PhysSpace d → PhysSpace d)
+    (L : NNReal) (hL : LipschitzWith L gradW)
+    (f₀ : Measure (PhaseSpace d)) (hf₀ : HasFiniteFirstMoment f₀)
+    {T : ℝ} (hT_pos : 0 < T) {T_0 : ℝ} (hT_0_pos : 0 < T_0)
+    (f_prev : ℝ → Measure (PhaseSpace d))
+    (h_prev_init : f_prev 0 = f₀)
+    (h_prev_mom : ∀ t ∈ Set.Icc (0 : ℝ) T, HasFiniteFirstMoment (f_prev t))
+    (hM_prev : ∃ M : ℝ, 0 ≤ M ∧
+        ∀ t ∈ Set.Icc (0 : ℝ) T, ∫ y, ‖y‖ ∂(spatialMarginal (f_prev t)) ≤ M)
+    (charX_prev charV_prev : ℝ → PhaseSpace d → PhysSpace d)
+    (h_prev_push : ∀ t ∈ Set.Icc (0 : ℝ) T,
+        f_prev t =
+          Measure.map (fun z : PhaseSpace d => (charX_prev t z, charV_prev t z)) (f_prev 0))
+    (h_prev_aemeas : ∀ s ∈ Set.Icc (0 : ℝ) T,
+        AEMeasurable (fun z : PhaseSpace d => (charX_prev s z, charV_prev s z)) (f_prev 0))
+    (h_prev_boundary : ∀ (z : PhaseSpace d) (t : ℝ), t ∈ Set.Icc (0 : ℝ) T →
+        HasDerivWithinAt (fun s => charX_prev s z) (charV_prev t z) (Set.Icc 0 T) t ∧
+        HasDerivWithinAt (fun s => charV_prev s z)
+          (-(convolveFunctionMeasure gradW (spatialMarginal (f_prev t)) (charX_prev t z)))
+          (Set.Icc 0 T) t)
+    (h_prev_ic : ∀ z : PhaseSpace d, charX_prev 0 z = z.1 ∧ charV_prev 0 z = z.2)
+    (g : ℝ → Measure (PhaseSpace d))
+    (charX_g charV_g : ℝ → PhaseSpace d → PhysSpace d)
+    (hg_init : g 0 = f_prev T)
+    (hg_mom : ∀ t ∈ Set.Icc (0 : ℝ) T_0, HasFiniteFirstMoment (g t))
+    (hg_mom_unif : ∃ M : ℝ, 0 ≤ M ∧
+        ∀ t ∈ Set.Icc (0 : ℝ) T_0, ∫ y, ‖y‖ ∂(spatialMarginal (g t)) ≤ M)
+    (hg_push_ex : ∀ t ∈ Set.Icc (0 : ℝ) T_0,
+        g t = Measure.map (fun z : PhaseSpace d => (charX_g t z, charV_g t z)) (g 0))
+    (hg_aemeas_ex : ∀ s ∈ Set.Icc (0 : ℝ) T_0,
+        AEMeasurable (fun z : PhaseSpace d => (charX_g s z, charV_g s z)) (g 0))
+    (hg_boundary : ∀ z : PhaseSpace d, ∀ t ∈ Set.Icc (0 : ℝ) T_0,
+        HasDerivWithinAt (fun s => charX_g s z) (charV_g t z) (Set.Icc 0 T_0) t ∧
+        HasDerivWithinAt (fun s => charV_g s z)
+          (-(convolveFunctionMeasure gradW (spatialMarginal (g t)) (charX_g t z)))
+          (Set.Icc 0 T_0) t)
+    (hg_init_cond : ∀ z : PhaseSpace d, charX_g 0 z = z.1 ∧ charV_g 0 z = z.2)
+    (h_prev_vlasov : IsVlasovSolutionOn gradW f_prev T)
+    (h_g_vlasov : IsVlasovSolutionOn gradW g T_0) :
+    IsVlasovSolutionOn gradW (fun s => if s ≤ T then f_prev s else g (s - T)) (T + T_0) := by
+  let f_next : ℝ → Measure (PhaseSpace d) := fun s => if s ≤ T then f_prev s else g (s - T)
+  change IsVlasovSolutionOn gradW f_next (T + T_0)
+  intro φ hφ_smooth hφ_compact gradXφ gradVφ hgradXφ hgradVφ t ht
+  -- Off-seam weak PDE at every t' ≠ T (hoisted helper); the two strict
+  -- branches consume it directly, the seam derives its eventual form.
+  have h_diff_ne := vlasovGlue_diff_ne gradW f_prev g
+    h_prev_vlasov h_g_vlasov f_next (fun s hs => ite_eq_left hs)
+    (fun s hs => ite_eq_right (not_le.mpr hs)) φ hφ_smooth hφ_compact
+    gradXφ gradVφ hgradXφ hgradVφ
+  by_cases ht_lt : t < T
+  · -- t ∈ Ioo 0 T: off-seam weak PDE
+    rw [show (fun _ => (0 : ℝ)) t = 0 from rfl]
+    exact h_diff_ne t ht (ne_of_lt ht_lt)
+  · by_cases ht_gt : T < t
+    · -- t ∈ Ioo T (T + T_0): off-seam weak PDE
+      rw [show (fun _ => (0 : ℝ)) t = 0 from rfl]
+      exact h_diff_ne t ht (ne_of_gt ht_gt)
+    · -- t = T: boundary case via `hasDerivAt_of_hasDerivAt_of_ne_in_nhds`.
+      -- Three sub-arguments: (1) HasDerivAt at every nearby t' ≠ T from the
+      -- off-seam helper; (2) ContinuousAt of the integral function at T;
+      -- (3) ContinuousAt of the derivative function at T.
+      push Not at ht_gt
+      have h_t_eq : t = T := le_antisymm ht_gt (not_lt.mp ht_lt)
+      -- Step 1: HasDerivAt at every nearby t' ≠ T, in eventual form.
+      have h_diff_ne_ev : ∀ᶠ t' in nhds T, t' ≠ T → HasDerivAt
+          (fun s => ∫ z, φ z ∂f_next s)
+          ((∫ z, (@inner ℝ (PhysSpace d) _ z.2 (gradXφ z) -
+                  @inner ℝ (PhysSpace d) _
+                    (convolveFunctionMeasure gradW (spatialMarginal (f_next t')) z.1)
+                    (gradVφ z)) ∂(f_next t')) + 0) t' := by
+        have hU_mem : Set.Ioo (0 : ℝ) (T + T_0) ∈ nhds T :=
+          Ioo_mem_nhds hT_pos (by linarith)
+        exact Filter.Eventually.mono hU_mem (fun t' ht' => h_diff_ne t' ht')
+      -- Step 2: ContinuousAt of integral function at T.
+      -- Decomposed into LEFT (Iic T) + RIGHT (Ici T) closes, joined via
+      -- `Iic_union_Ici = univ`.
+      have hφ_cont : Continuous φ := hφ_smooth.continuous
+      obtain ⟨Cφ, hCφ⟩ := hφ_cont.bounded_above_of_compact_support hφ_compact
+      obtain ⟨hf₀_prob, hf₀_int⟩ := hf₀
+      have : IsProbabilityMeasure f₀ := hf₀_prob
+      -- LEFT side: substantive close via DCT on f_prev's pushforward.
+      have h_cont_f_left : ContinuousWithinAt (fun s => ∫ z, φ z ∂f_next s)
+          (Set.Iic T) T :=
+        vlasovGlue_intCont_left gradW f₀ hT_pos f_prev h_prev_init
+          charX_prev charV_prev h_prev_push h_prev_aemeas h_prev_boundary
+          f_next (fun s hs => ite_eq_left hs) φ hφ_cont Cφ hCφ
+      -- RIGHT side: substantive close via DCT on the composed pushforward
+      -- (charX_g (s-T), charV_g (s-T)) ∘ (charX_prev T, charV_prev T).
+      -- At s = T, hg_init_cond bridges (charX_g 0, charV_g 0) = id, matching f_prev T.
+      have h_cont_f_right : ContinuousWithinAt (fun s => ∫ z, φ z ∂f_next s)
+          (Set.Ici T) T :=
+        vlasovGlue_intCont_right gradW f₀ hT_pos hT_0_pos f_prev h_prev_init
+          charX_prev charV_prev h_prev_push h_prev_aemeas g charX_g charV_g
+          hg_init hg_push_ex hg_aemeas_ex hg_boundary hg_init_cond
+          f_next (ite_eq_left (le_refl T)) (fun s hs => ite_eq_right (not_le.mpr hs))
+          φ hφ_cont Cφ hCφ
+      -- Combine via union
+      have h_cont_f : ContinuousAt (fun s => ∫ z, φ z ∂f_next s) T := by
+        have h_union := h_cont_f_left.union h_cont_f_right
+        rw [Set.Iic_union_Ici] at h_union
+        exact h_union.continuousAt Filter.univ_mem
+      -- Step 3: ContinuousAt of the derivative functional at the seam T.
+      -- Mirror `h_cont_f`'s one-sided-union structure (Iic/Ici +
+      -- `Set.Iic_union_Ici`).  Each side discharges by push-to-f₀ +
+      -- DCT; the integrand's force term carries
+      -- `convolveFunctionMeasure gradW (spatialMarginal (f_next ·)) z.1`, whose
+      -- seam continuity closes from PROVEN TOOLS via the pushforward
+      -- representation: `f_prev`/`g` are flow-pushforwards of `f₀`, so the
+      -- convolution rewrites by `integral_map` to a fixed-`f₀` integral, closed
+      -- by the inner kernels `flowConv_continuousWithinAt_{Iic,Ici}_seam`
+      -- (Piece-A-dominated DCT).  LEFT uses `spatialMarginal (f_prev ·)`,
+      -- RIGHT the composed flow off `g`.
+      have h_cont_g : ContinuousAt (fun t' =>
+          (∫ z, (@inner ℝ (PhysSpace d) _ z.2 (gradXφ z) -
+                  @inner ℝ (PhysSpace d) _
+                    (convolveFunctionMeasure gradW (spatialMarginal (f_next t')) z.1)
+                    (gradVφ z)) ∂(f_next t')) + 0) T := by
+        simp only [add_zero]
+        -- LEFT side (s ≤ T): f_next = f_prev = pushforward of f₀; force term
+        -- uses `spatialMarginal (f_prev ·)`.  Discharge: push-to-f₀ + DCT.
+        have h_left : ContinuousWithinAt
+            (fun s => ∫ z, (@inner ℝ (PhysSpace d) _ z.2 (gradXφ z) -
+                    @inner ℝ (PhysSpace d) _
+                      (convolveFunctionMeasure gradW (spatialMarginal (f_next s)) z.1)
+                      (gradVφ z)) ∂(f_next s)) (Set.Iic T) T :=
+          vlasovGlue_seam_contLeft gradW L hL f₀ hf₀_int hT_pos f_prev h_prev_init
+            h_prev_mom hM_prev charX_prev charV_prev h_prev_push h_prev_aemeas
+            h_prev_boundary h_prev_ic f_next (fun s hs => ite_eq_left hs)
+            φ hφ_smooth hφ_compact gradXφ gradVφ hgradXφ hgradVφ
+        -- RIGHT side (s ≥ T): f_next = g (·−T) = composed pushforward; symmetric
+        -- to `h_left`.  The flow is the COMPOSED phase-space flow
+        -- `Φ_s z = (charX_g (s−T) (charX_prev T z, charV_prev T z),
+        --           charV_g (s−T) (charX_prev T z, charV_prev T z))`, and the
+        -- position part `Z_s z = charX_g (s−T) (charX_prev T z, charV_prev T z)`
+        -- is what the force-term convolution sees.  Pushforward, AEMeasurability,
+        -- and seam continuity are copied/adapted from the PROVEN
+        -- `h_cont_f_right` (composed-pushforward machinery); the growth bound is
+        -- the composed Piece A (g over [0,T_0] ∘ prev at T); the force-term seam
+        -- continuity uses the `Ici` sibling kernel `flowConv_continuousWithinAt_Ici_seam`.
+        have h_right : ContinuousWithinAt
+            (fun s => ∫ z, (@inner ℝ (PhysSpace d) _ z.2 (gradXφ z) -
+                    @inner ℝ (PhysSpace d) _
+                      (convolveFunctionMeasure gradW (spatialMarginal (f_next s)) z.1)
+                      (gradVφ z)) ∂(f_next s)) (Set.Ici T) T :=
+          vlasovGlue_seam_contRight gradW L hL f₀ hf₀_int hT_pos hT_0_pos
+            f_prev h_prev_init h_prev_mom hM_prev charX_prev charV_prev
+            h_prev_push h_prev_aemeas h_prev_boundary h_prev_ic
+            g charX_g charV_g hg_init hg_mom hg_mom_unif hg_push_ex
+            hg_aemeas_ex hg_boundary hg_init_cond f_next
+            (ite_eq_left (le_refl T)) (fun s hs => ite_eq_right (not_le.mpr hs))
+            φ hφ_smooth hφ_compact gradXφ gradVφ hgradXφ hgradVφ
+        have h_union := h_left.union h_right
+        rw [Set.Iic_union_Ici] at h_union
+        exact h_union.continuousAt Filter.univ_mem
+      -- Step 4: Apply the localized helper.
+      rw [h_t_eq]
+      exact hasDerivAt_of_hasDerivAt_of_ne_in_nhds h_diff_ne_ev h_cont_f h_cont_g
+
 /-- **One-window glue step.**
 
 Given a solution `f_prev : ℝ → Measure (PhaseSpace d)` on `[0, T]`
@@ -2435,129 +2640,10 @@ theorem vlasovWellPosedness_glue
       (fun s hs => ite_eq_left hs) (fun s hs => ite_eq_right (not_le.mpr hs))
   · -- Conjunct (iv): IsLagrangianVlasovSolutionOn gradW f_next (T + T_0)
     refine ⟨?_, charX_next, charV_next, ?_, ?_, ?_⟩
-    · -- IsVlasovSolutionOn gradW f_next (T + T_0)
-      -- Sub-sorry: PDE gluing — on Ioo 0 (T + T_0), piecewise from h_prev_vlasov and h_g_vlasov
-      -- Sub-sorry (a): IsVlasovSolutionOn for the glued solution.
-      -- Strategy: for t ∈ Ioo 0 T use h_prev_vlasov (with f_next = f_prev near t);
-      -- for t ∈ Ioo T (T+T_0) use h_g_vlasov shifted (f_next t = g (t-T));
-      -- at t = T use continuity of t ↦ ∫ φ ∂f_next t from both sides.
-      have h_vlasov_glue : IsVlasovSolutionOn gradW f_next (T + T_0) := by
-        intro φ hφ_smooth hφ_compact gradXφ gradVφ hgradXφ hgradVφ t ht
-        -- Off-seam weak PDE at every t' ≠ T (hoisted helper); the two strict
-        -- branches consume it directly, the seam derives its eventual form.
-        have h_diff_ne := vlasovGlue_diff_ne gradW f_prev g
-          h_prev_vlasov h_g_vlasov f_next (fun s hs => ite_eq_left hs)
-          (fun s hs => ite_eq_right (not_le.mpr hs)) φ hφ_smooth hφ_compact
-          gradXφ gradVφ hgradXφ hgradVφ
-        by_cases ht_lt : t < T
-        · -- t ∈ Ioo 0 T: off-seam weak PDE
-          rw [show (fun _ => (0 : ℝ)) t = 0 from rfl]
-          exact h_diff_ne t ht (ne_of_lt ht_lt)
-        · by_cases ht_gt : T < t
-          · -- t ∈ Ioo T (T + T_0): off-seam weak PDE
-            rw [show (fun _ => (0 : ℝ)) t = 0 from rfl]
-            exact h_diff_ne t ht (ne_of_gt ht_gt)
-          · -- t = T: boundary case via `hasDerivAt_of_hasDerivAt_of_ne_in_nhds`.
-            -- Three sub-arguments: (1) HasDerivAt at every nearby t' ≠ T from the
-            -- off-seam helper; (2) ContinuousAt of the integral function at T;
-            -- (3) ContinuousAt of the derivative function at T.
-            push Not at ht_gt
-            have h_t_eq : t = T := le_antisymm ht_gt (not_lt.mp ht_lt)
-            -- Step 1: HasDerivAt at every nearby t' ≠ T, in eventual form.
-            have h_diff_ne_ev : ∀ᶠ t' in nhds T, t' ≠ T → HasDerivAt
-                (fun s => ∫ z, φ z ∂f_next s)
-                ((∫ z, (@inner ℝ (PhysSpace d) _ z.2 (gradXφ z) -
-                        @inner ℝ (PhysSpace d) _
-                          (convolveFunctionMeasure gradW (spatialMarginal (f_next t')) z.1)
-                          (gradVφ z)) ∂(f_next t')) + 0) t' := by
-              have hU_mem : Set.Ioo (0 : ℝ) (T + T_0) ∈ nhds T :=
-                Ioo_mem_nhds hT_pos (by linarith)
-              exact Filter.Eventually.mono hU_mem (fun t' ht' => h_diff_ne t' ht')
-            -- Step 2: ContinuousAt of integral function at T.
-            -- Decomposed into LEFT (Iic T) + RIGHT (Ici T) closes, joined via
-            -- `Iic_union_Ici = univ`.
-            have hφ_cont : Continuous φ := hφ_smooth.continuous
-            obtain ⟨Cφ, hCφ⟩ := hφ_cont.bounded_above_of_compact_support hφ_compact
-            obtain ⟨hf₀_prob, hf₀_int⟩ := hf₀
-            have : IsProbabilityMeasure f₀ := hf₀_prob
-            -- LEFT side: substantive close via DCT on f_prev's pushforward.
-            have h_cont_f_left : ContinuousWithinAt (fun s => ∫ z, φ z ∂f_next s)
-                (Set.Iic T) T :=
-              vlasovGlue_intCont_left gradW f₀ hT_pos f_prev h_prev_init
-                charX_prev charV_prev h_prev_push h_prev_aemeas h_prev_boundary
-                f_next (fun s hs => ite_eq_left hs) φ hφ_cont Cφ hCφ
-            -- RIGHT side: substantive close via DCT on the composed pushforward
-            -- (charX_g (s-T), charV_g (s-T)) ∘ (charX_prev T, charV_prev T).
-            -- At s = T, hg_init_cond bridges (charX_g 0, charV_g 0) = id, matching f_prev T.
-            have h_cont_f_right : ContinuousWithinAt (fun s => ∫ z, φ z ∂f_next s)
-                (Set.Ici T) T :=
-              vlasovGlue_intCont_right gradW f₀ hT_pos hT_0_pos f_prev h_prev_init
-                charX_prev charV_prev h_prev_push h_prev_aemeas g charX_g charV_g
-                hg_init hg_push_ex hg_aemeas_ex hg_boundary hg_init_cond
-                f_next (ite_eq_left (le_refl T)) (fun s hs => ite_eq_right (not_le.mpr hs))
-                φ hφ_cont Cφ hCφ
-            -- Combine via union
-            have h_cont_f : ContinuousAt (fun s => ∫ z, φ z ∂f_next s) T := by
-              have h_union := h_cont_f_left.union h_cont_f_right
-              rw [Set.Iic_union_Ici] at h_union
-              exact h_union.continuousAt Filter.univ_mem
-            -- Step 3: ContinuousAt of the derivative functional at the seam T.
-            -- Mirror `h_cont_f`'s one-sided-union structure (Iic/Ici +
-            -- `Set.Iic_union_Ici`).  Each side discharges by push-to-f₀ +
-            -- DCT; the integrand's force term carries
-            -- `convolveFunctionMeasure gradW (spatialMarginal (f_next ·)) z.1`, whose
-            -- seam continuity closes from PROVEN TOOLS via the pushforward
-            -- representation: `f_prev`/`g` are flow-pushforwards of `f₀`, so the
-            -- convolution rewrites by `integral_map` to a fixed-`f₀` integral, closed
-            -- by the inner kernels `flowConv_continuousWithinAt_{Iic,Ici}_seam`
-            -- (Piece-A-dominated DCT).  LEFT uses `spatialMarginal (f_prev ·)`,
-            -- RIGHT the composed flow off `g`.
-            have h_cont_g : ContinuousAt (fun t' =>
-                (∫ z, (@inner ℝ (PhysSpace d) _ z.2 (gradXφ z) -
-                        @inner ℝ (PhysSpace d) _
-                          (convolveFunctionMeasure gradW (spatialMarginal (f_next t')) z.1)
-                          (gradVφ z)) ∂(f_next t')) + 0) T := by
-              simp only [add_zero]
-              -- LEFT side (s ≤ T): f_next = f_prev = pushforward of f₀; force term
-              -- uses `spatialMarginal (f_prev ·)`.  Discharge: push-to-f₀ + DCT.
-              have h_left : ContinuousWithinAt
-                  (fun s => ∫ z, (@inner ℝ (PhysSpace d) _ z.2 (gradXφ z) -
-                          @inner ℝ (PhysSpace d) _
-                            (convolveFunctionMeasure gradW (spatialMarginal (f_next s)) z.1)
-                            (gradVφ z)) ∂(f_next s)) (Set.Iic T) T :=
-                vlasovGlue_seam_contLeft gradW L hL f₀ hf₀_int hT_pos f_prev h_prev_init
-                  h_prev_mom hM_prev charX_prev charV_prev h_prev_push h_prev_aemeas
-                  h_prev_boundary h_prev_ic f_next (fun s hs => ite_eq_left hs)
-                  φ hφ_smooth hφ_compact gradXφ gradVφ hgradXφ hgradVφ
-              -- RIGHT side (s ≥ T): f_next = g (·−T) = composed pushforward; symmetric
-              -- to `h_left`.  The flow is the COMPOSED phase-space flow
-              -- `Φ_s z = (charX_g (s−T) (charX_prev T z, charV_prev T z),
-              --           charV_g (s−T) (charX_prev T z, charV_prev T z))`, and the
-              -- position part `Z_s z = charX_g (s−T) (charX_prev T z, charV_prev T z)`
-              -- is what the force-term convolution sees.  Pushforward, AEMeasurability,
-              -- and seam continuity are copied/adapted from the PROVEN
-              -- `h_cont_f_right` (composed-pushforward machinery); the growth bound is
-              -- the composed Piece A (g over [0,T_0] ∘ prev at T); the force-term seam
-              -- continuity uses the `Ici` sibling kernel `flowConv_continuousWithinAt_Ici_seam`.
-              have h_right : ContinuousWithinAt
-                  (fun s => ∫ z, (@inner ℝ (PhysSpace d) _ z.2 (gradXφ z) -
-                          @inner ℝ (PhysSpace d) _
-                            (convolveFunctionMeasure gradW (spatialMarginal (f_next s)) z.1)
-                            (gradVφ z)) ∂(f_next s)) (Set.Ici T) T :=
-                vlasovGlue_seam_contRight gradW L hL f₀ hf₀_int hT_pos hT_0_pos
-                  f_prev h_prev_init h_prev_mom hM_prev charX_prev charV_prev
-                  h_prev_push h_prev_aemeas h_prev_boundary h_prev_ic
-                  g charX_g charV_g hg_init hg_mom hg_mom_unif hg_push_ex
-                  hg_aemeas_ex hg_boundary hg_init_cond f_next
-                  (ite_eq_left (le_refl T)) (fun s hs => ite_eq_right (not_le.mpr hs))
-                  φ hφ_smooth hφ_compact gradXφ gradVφ hgradXφ hgradVφ
-              have h_union := h_left.union h_right
-              rw [Set.Iic_union_Ici] at h_union
-              exact h_union.continuousAt Filter.univ_mem
-            -- Step 4: Apply the localized helper.
-            rw [h_t_eq]
-            exact hasDerivAt_of_hasDerivAt_of_ne_in_nhds h_diff_ne_ev h_cont_f h_cont_g
-      exact h_vlasov_glue
+    · exact vlasovGlue_weakEquation gradW L hL f₀ hf₀ hT_pos hT_0_pos f_prev h_prev_init
+        h_prev_mom hM_prev charX_prev charV_prev h_prev_push h_prev_aemeas
+        h_prev_boundary h_prev_ic g charX_g charV_g hg_init hg_mom hg_mom_unif
+        hg_push_ex hg_aemeas_ex hg_boundary hg_init_cond h_prev_vlasov h_g_vlasov
     · -- IsCharacteristicFlowOn for the glued flow
       -- Sub-sorry: flow initial condition + HasDerivAt for piecewise flow
       have h_flow_glue : IsCharacteristicFlowOn gradW

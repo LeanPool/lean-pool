@@ -28,7 +28,7 @@ theorem timeZeroSymplectic_add_left (u v w : TimeZeroSource) :
     ← integral_add (integrable_timeZeroSymplectic u w) (integrable_timeZeroSymplectic v w)]
   apply integral_congr_ae
   exact Filter.Eventually.of_forall fun x => by
-    change (u.1.1 x + v.1.1 x) * w.2.1 x - (u.2.1 x + v.2.1 x) * w.1.1 x = _
+    change (u.1.val x + v.1.val x) * w.2.val x - (u.2.val x + v.2.val x) * w.1.val x = _
     ring
 
 theorem timeZeroSymplectic_skew (u v : TimeZeroSource) :
@@ -48,12 +48,12 @@ theorem timeZeroSymplectic_smul_left (a : ℝ) (u v : TimeZeroSource) :
   rw [timeZeroSymplectic, timeZeroSymplectic, ← integral_const_mul]
   apply integral_congr_ae
   exact Filter.Eventually.of_forall fun x => by
-    change (a * u.1.1 x) * v.2.1 x - (a * u.2.1 x) * v.1.1 x = _
+    change (a * u.1.val x) * v.2.val x - (a * u.2.val x) * v.1.val x = _
     ring
 
 theorem timeZeroSymplectic_zero_left (u : TimeZeroSource) : timeZeroSymplectic 0 u = 0 := by
   change (∫ x : EuclideanSpace ℝ (Fin 3),
-    (0 : ℝ) * u.2.1 x - (0 : ℝ) * u.1.1 x) = 0
+    (0 : ℝ) * u.2.val x - (0 : ℝ) * u.1.val x) = 0
   simp
 
 theorem timeZeroSymplectic_zero_right (u : TimeZeroSource) : timeZeroSymplectic u 0 = 0 := by
@@ -69,11 +69,11 @@ theorem timeZeroSymplectic_eq_zero_of_disjoint
   exact Filter.Eventually.of_forall fun x => by
     by_cases hx : x ∈ U
     · have hxW : x ∉ W := fun h => Set.disjoint_left.mp hUW hx h
-      have hv₁ : v.1.1 x = 0 := image_eq_zero_of_notMem_tsupport (fun h => hxW (hv.1 h))
-      have hv₂ : v.2.1 x = 0 := image_eq_zero_of_notMem_tsupport (fun h => hxW (hv.2 h))
+      have hv₁ : v.1.val x = 0 := image_eq_zero_of_notMem_tsupport (fun h => hxW (hv.1 h))
+      have hv₂ : v.2.val x = 0 := image_eq_zero_of_notMem_tsupport (fun h => hxW (hv.2 h))
       simp only [hv₁, hv₂, mul_zero, sub_zero, Pi.zero_apply]
-    · have hu₁ : u.1.1 x = 0 := image_eq_zero_of_notMem_tsupport (fun h => hx (hu.1 h))
-      have hu₂ : u.2.1 x = 0 := image_eq_zero_of_notMem_tsupport (fun h => hx (hu.2 h))
+    · have hu₁ : u.1.val x = 0 := image_eq_zero_of_notMem_tsupport (fun h => hx (hu.1 h))
+      have hu₂ : u.2.val x = 0 := image_eq_zero_of_notMem_tsupport (fun h => hx (hu.2 h))
       simp only [hu₁, hu₂, zero_mul, sub_zero, Pi.zero_apply]
 
 end VacuumBellSeparation

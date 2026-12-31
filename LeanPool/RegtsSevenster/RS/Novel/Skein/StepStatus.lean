@@ -96,7 +96,7 @@ theorem mem_pairFold_antiLow [LinearOrder α] {W : Fragment α} {F : EdgeSubset 
       ⟨⟨γ, hm⟩, Finset.mem_attach _ _, rfl⟩
   -- the first components exhaust the label image
   have hnd : (L.map Prod.fst).Nodup :=
-    hdisj.map Prod.fst (fun p q hpq => hpq.1)
+    hdisj.map Prod.fst (fun p q hpq => hpq.fst_ne_fst)
   have hFscard : (L.map Prod.fst).toFinset.card = L.length := by
     rw [List.toFinset_card_of_nodup hnd, List.length_map]
   have hFsub : (L.map Prod.fst).toFinset ⊆

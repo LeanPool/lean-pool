@@ -71,7 +71,7 @@ theorem smooth_round_common_profile_upper {a b θ : ℝ}
     exact ht ⟨h.1.le, h.2.le⟩
   have ηOne (x : ℝ) (hx : x ∈ Set.Icc l (t₁ + ℓ)) : η x = 1 :=
     hη₁ x ⟨hx.1, hx.2.trans hsum⟩
-  have hy : Continuous (fun y : UnitSphere => y.val) := continuous_subtype_val
+  have hy : Continuous (fun y : UnitSphere => y.val) := continuous_subtypeVal
   have hheight : Continuous (fun y : UnitSphere => y.val.1) := continuous_fst.comp hy
   have hq : Continuous (sphereReadGap θ b) := by
     change Continuous (fun y : UnitSphere =>

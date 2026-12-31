@@ -408,7 +408,7 @@ theorem RationalHeightLE.pow {q : ℚ} {H : ℕ} (hq : RationalHeightLE q H) (n 
 
 theorem ceil_exp_power_le_exp {p : ℝ} (hp : 0 ≤ p) (n : ℕ) :
     ((⌈Real.exp p⌉₊ ^ n : ℕ) : ℝ) ≤ Real.exp ((n : ℝ) * (p + 1)) := by
-  rw [Nat.cast_pow, Real.exp_nat_mul]
+  rw [Nat.cast_pow, Real.exp_natCast_mul]
   exact pow_le_pow_left₀ (Nat.cast_nonneg _) (ceil_exp_le_exp_add_one hp) n
 
 end Erdos3

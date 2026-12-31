@@ -1258,10 +1258,10 @@ private theorem diagramSchur_add_superPS_row_expand {n : ℕ}
   rw [diagramSchur_add lam.val t (superPS 1 0)]
   rw [Finset.sum_congr rfl fun ab _ => Finset.sum_congr rfl
     fun κ _ => sum_shape_superPS_row (fun ν =>
-      indMult ⟨lam.val, (Finset.mem_antidiagonal.mp ab.2).symm⟩
+      indMult ⟨lam.val, (Finset.mem_antidiagonal.mp ab.property).symm⟩
           κ ν * diagramSchur κ.val t)]
   refine Finset.sum_bij'
-    (i := fun ab _ => ab.1.1)
+    (i := fun ab _ => ab.val.1)
     (j := fun k hk => (⟨(k, lam.val.card - k),
       Finset.mem_antidiagonal.mpr (by
         have h1 := lam.prop
@@ -1270,28 +1270,28 @@ private theorem diagramSchur_add_superPS_row_expand {n : ℕ}
       {x // x ∈ Finset.antidiagonal lam.val.card}))
     ?_ ?_ ?_ ?_ ?_
   · intro ab _
-    have h1 := Finset.mem_antidiagonal.mp ab.2
+    have h1 := Finset.mem_antidiagonal.mp ab.property
     have h2 := lam.prop
     exact Finset.mem_range.mpr (by omega)
   · intro k _
     exact Finset.mem_attach _ _
   · intro ab _
-    have h1 := Finset.mem_antidiagonal.mp ab.2
-    have h2 : lam.val.card - ab.1.1 = ab.1.2 := by omega
-    exact Subtype.ext (show (ab.1.1, lam.val.card - ab.1.1) = ab.1
+    have h1 := Finset.mem_antidiagonal.mp ab.property
+    have h2 : lam.val.card - ab.val.1 = ab.val.2 := by omega
+    exact Subtype.ext (show (ab.val.1, lam.val.card - ab.val.1) = ab.val
       from by rw [h2])
   · intro k _
     rfl
   · intro ab _
     refine Finset.sum_congr rfl fun κ _ => ?_
-    have h1 := Finset.mem_antidiagonal.mp ab.2
+    have h1 := Finset.mem_antidiagonal.mp ab.property
     have h2 := lam.prop
-    rw [dite_eq_left (show ab.1.1 ≤ n by omega)]
+    rw [dite_eq_left (show ab.val.1 ≤ n by omega)]
     congr 1
-    exact indMult_congr (show ab.1.2 = n - ab.1.1 by omega)
+    exact indMult_congr (show ab.val.2 = n - ab.val.1 by omega)
       _ _ rfl κ _ _
       (congrArg (fun x => (rowShape x).val)
-        (show ab.1.2 = n - ab.1.1 by omega))
+        (show ab.val.2 = n - ab.val.1 by omega))
 
 /-- The additive splitting at `t + superPS 0 1`, with the
 one-column collapse and the antidiagonal reindexed over sizes. -/
@@ -1306,10 +1306,10 @@ private theorem diagramSchur_add_superPS_col_expand {n : ℕ}
   rw [diagramSchur_add lam.val t (superPS 0 1)]
   rw [Finset.sum_congr rfl fun ab _ => Finset.sum_congr rfl
     fun κ _ => sum_shape_superPS_col (fun ν =>
-      indMult ⟨lam.val, (Finset.mem_antidiagonal.mp ab.2).symm⟩
+      indMult ⟨lam.val, (Finset.mem_antidiagonal.mp ab.property).symm⟩
           κ ν * diagramSchur κ.val t)]
   refine Finset.sum_bij'
-    (i := fun ab _ => ab.1.1)
+    (i := fun ab _ => ab.val.1)
     (j := fun k hk => (⟨(k, lam.val.card - k),
       Finset.mem_antidiagonal.mpr (by
         have h1 := lam.prop
@@ -1318,28 +1318,28 @@ private theorem diagramSchur_add_superPS_col_expand {n : ℕ}
       {x // x ∈ Finset.antidiagonal lam.val.card}))
     ?_ ?_ ?_ ?_ ?_
   · intro ab _
-    have h1 := Finset.mem_antidiagonal.mp ab.2
+    have h1 := Finset.mem_antidiagonal.mp ab.property
     have h2 := lam.prop
     exact Finset.mem_range.mpr (by omega)
   · intro k _
     exact Finset.mem_attach _ _
   · intro ab _
-    have h1 := Finset.mem_antidiagonal.mp ab.2
-    have h2 : lam.val.card - ab.1.1 = ab.1.2 := by omega
-    exact Subtype.ext (show (ab.1.1, lam.val.card - ab.1.1) = ab.1
+    have h1 := Finset.mem_antidiagonal.mp ab.property
+    have h2 : lam.val.card - ab.val.1 = ab.val.2 := by omega
+    exact Subtype.ext (show (ab.val.1, lam.val.card - ab.val.1) = ab.val
       from by rw [h2])
   · intro k _
     rfl
   · intro ab _
     refine Finset.sum_congr rfl fun κ _ => ?_
-    have h1 := Finset.mem_antidiagonal.mp ab.2
+    have h1 := Finset.mem_antidiagonal.mp ab.property
     have h2 := lam.prop
-    rw [dite_eq_left (show ab.1.1 ≤ n by omega)]
+    rw [dite_eq_left (show ab.val.1 ≤ n by omega)]
     congr 1
-    exact indMult_congr (show ab.1.2 = n - ab.1.1 by omega)
+    exact indMult_congr (show ab.val.2 = n - ab.val.1 by omega)
       _ _ rfl κ _ _
       (congrArg (fun x => (colShape x).val)
-        (show ab.1.2 = n - ab.1.1 by omega))
+        (show ab.val.2 = n - ab.val.1 by omega))
 
 /-! ### Hook positivity
 

@@ -166,8 +166,8 @@ theorem IsFramePreservingHomeo.symm (hα : IsFramePreservingHomeo Φ α) :
 omit [T2Space S] in
 /-- Each cuff has a side on it. -/
 theorem exists_side_on_cuff (hbd : IsClosed (bd S)) (Φ : Frame S) (C : cuffs S)
-  (f : Circle ≃ₜ C.1) :
-    ∃ s ∈ Φ.sides, s ⊆ C.1 := by
+  (f : Circle ≃ₜ C.val) :
+    ∃ s ∈ Φ.sides, s ⊆ C.val := by
   obtain ⟨e, he, heC, -⟩ := exists_edge_on_cuff (Φ.toPainting hbd) C f
   exact ⟨e, he, heC⟩
 
@@ -198,7 +198,7 @@ theorem IsFramePreservingHomeo.null (_hS : IsSurface S) (hα : IsFramePreserving
     conv_rhs => rw [← hαC]
     exact (α.injective.mem_set_image).symm
   let ψ : Circle ≃ₜ Circle := f.trans ((α.subtype hmem).trans f.symm)
-  have hψ : ∀ z, α (f z).1 = (f (ψ z)).1 := fun z ↦ by
+  have hψ : ∀ z, α (f z).val = (f (ψ z)).val := fun z ↦ by
     simp [ψ]
   refine ⟨ψ, ?_, hψ⟩
   have hfix : ∀ t, cuffPoint f t ∈ tilde s → ψ (Circle.exp t) = Circle.exp t := fun t ht ↦ by
@@ -469,7 +469,7 @@ theorem IsInflation.image (I₁ : IsColouredImage α₁ P₁ P₁') (I₂ : IsCo
     obtain ⟨v₀, hv₀, rfl⟩ := hV v hv
     rw [imgV_image]
     let f : P₂.Γ.skAdj.induce (σv v₀) →g P₂'.Γ.skAdj.induce (α₂ '' σv v₀) :=
-      ⟨fun x ↦ ⟨α₂ x.1, mem_image_of_mem _ x.2⟩, fun hxy ↦ skAdj_image I₂ hxy⟩
+      ⟨fun x ↦ ⟨α₂ x.val, mem_image_of_mem _ x.property⟩, fun hxy ↦ skAdj_image I₂ hxy⟩
     refine (h.vertex_connected v₀ hv₀).map f ?_
     rintro ⟨_, x, hx, rfl⟩
     exact ⟨⟨x, hx⟩, rfl⟩

@@ -206,19 +206,20 @@ theorem lintegral_fluct_pow_le {D : Ω → Pt m → Pt m → ℝ} {V : Ω → Pt
     calc ∑ g ∈ G.attach, ∫⁻ ω, ENNReal.ofReal ((Q⁻¹ * |V ω g - e g|) ^ p) ∂P
         ≤ ∑ _g ∈ G.attach, ENNReal.ofReal A₁ := by
           refine Finset.sum_le_sum fun g _ => ?_
-          have hgI := hG g g.2
+          have hgI := hG g g.property
           have hae : ∀ᵐ ω ∂P, ENNReal.ofReal ((Q⁻¹ * |V ω g - e g|) ^ p) =
-              ENNReal.ofReal (Q⁻¹ ^ p) * ENNReal.ofReal (|D ω (g : Pt m × Pt m).1 g.1.2 - e g| ^ p)
+              ENNReal.ofReal (Q⁻¹ ^ p) *
+                  ENNReal.ofReal (|D ω (g : Pt m × Pt m).1 g.val.2 - e g| ^ p)
                 := by
             filter_upwards [hV] with ω hω
             rw [← ENNReal.ofReal_mul (by positivity), mul_pow,
-              show V ω g = D ω (g : Pt m × Pt m).1 g.1.2 from hω _ hgI.1 _ hgI.2]
+              show V ω g = D ω (g : Pt m × Pt m).1 g.val.2 from hω _ hgI.1 _ hgI.2]
           rw [lintegral_congr_ae hae, lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
           calc ENNReal.ofReal (Q⁻¹ ^ p) *
-                ∫⁻ ω, ENNReal.ofReal (|D ω (g : Pt m × Pt m).1 g.1.2 - e g| ^ p) ∂P
+                ∫⁻ ω, ENNReal.ofReal (|D ω (g : Pt m × Pt m).1 g.val.2 - e g| ^ p) ∂P
               ≤ ENNReal.ofReal (Q⁻¹ ^ p) * ENNReal.ofReal (A₁ * Q ^ p) := by
                 gcongr
-                exact hmom g g.2
+                exact hmom g g.property
             _ = ENNReal.ofReal A₁ := by
                 rw [← ENNReal.ofReal_mul (by positivity)]
                 congr 1

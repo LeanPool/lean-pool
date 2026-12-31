@@ -84,6 +84,6 @@ theorem rewardMomentStatement_of (hP : ProfilesStatement.{u}) (hL : Localization
     hjk (HNp A N hNp hS _ hn₁ hnN _ (Profiles.gridPair_isAdmissible hn hW.le hjk)).2
     (isOs_one_add_gridPair X hn hW hCl (HNl A N hNl hS _ hn₁ hnN) i hjk)
     (new := fun z (p : X.Ω × (BlockIdx m → X.Ω)) => p.2 (i, z))
-    fun z _ => X.isBlockCoupling_blockResampling _ _ L i z (σ.2 (i, z))
+    fun z _ => X.isBlockCoupling_blockResampling _ _ L i z (σ.property (i, z))
 
 end IsotropicVariance.Paper.Proofs.Blocks

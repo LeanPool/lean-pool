@@ -105,23 +105,23 @@ private lemma Q_two_sub_prod_eq_neg_diagonal (a : Fin 2 → ι → ℂ)
     summable_mul_of_summable_norm (ha 0) (ha 1)
   have h_split :
       (∑' p : ι × ι, a 0 p.1 * a 1 p.2) =
-        (∑' p : offDiag, a 0 p.1.1 * a 1 p.1.2) +
-        (∑' p : (offDiagᶜ : Set (ι × ι)), a 0 p.1.1 * a 1 p.1.2) := by
+        (∑' p : offDiag, a 0 p.val.1 * a 1 p.val.2) +
+        (∑' p : (offDiagᶜ : Set (ι × ι)), a 0 p.val.1 * a 1 p.val.2) := by
     rw [← hpair_summable.tsum_subtype_add_tsum_subtype_compl offDiag]
   have hQ_subtype :
       (∑' p : ι × ι, offDiag.indicator (fun p ↦ a 0 p.1 * a 1 p.2) p) =
-        ∑' p : offDiag, a 0 p.1.1 * a 1 p.1.2 := by
+        ∑' p : offDiag, a 0 p.val.1 * a 1 p.val.2 := by
     exact (tsum_subtype offDiag (fun p : ι × ι ↦ a 0 p.1 * a 1 p.2)).symm
   have hdiag :
-      (∑' p : (offDiagᶜ : Set (ι × ι)), a 0 p.1.1 * a 1 p.1.2) =
+      (∑' p : (offDiagᶜ : Set (ι × ι)), a 0 p.val.1 * a 1 p.val.2) =
         ∑' j : ι, a 0 j * a 1 j := by
-    have hdiag_eq : ∀ p : (offDiagᶜ : Set (ι × ι)), p.1.1 = p.1.2 := by
+    have hdiag_eq : ∀ p : (offDiagᶜ : Set (ι × ι)), p.val.1 = p.val.2 := by
       intro p
-      have hpnot : ¬ p.1 ∈ offDiag := by
-        simpa only [Set.mem_compl_iff] using p.2
+      have hpnot : ¬ p.val ∈ offDiag := by
+        simpa only [Set.mem_compl_iff] using p.property
       exact Classical.not_not.mp (by simpa [offDiag] using hpnot)
     let diagEquiv : (offDiagᶜ : Set (ι × ι)) ≃ ι :=
-      { toFun := fun p : (offDiagᶜ : Set (ι × ι)) ↦ p.1.1
+      { toFun := fun p : (offDiagᶜ : Set (ι × ι)) ↦ p.val.1
         invFun := fun j ↦ ⟨(j, j), by simp [offDiag]⟩
         left_inv := by
           intro p
@@ -147,7 +147,8 @@ private lemma eLpNorm_coord_le_B {k : ℕ} (hk : 2 ≤ k)
     (a : Fin k → ι → ℂ) (i : Fin k) :
     eLpNorm (a i) 2 ≤ B hk a := by
   unfold B
-  exact Finset.le_max' _ _ (by simp)
+  exact Finset.le_sup (f := id)
+    (Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩)
 
 
 private lemma lintegral_enorm_mul_count_le (f g : ι → ℂ) :
@@ -215,7 +216,7 @@ private lemma pointwise_estimate_normalized_base (a : Fin 2 → ι → ℂ)
     _ ≤ 1 := by
       calc
         (B (by norm_num : 2 ≤ (2 : ℕ)) a) ^ 2 ≤ (1 : ENNReal) ^ 2 :=
-          ENNReal.pow_le_pow_left hB
+          pow_le_pow_left hB 2
         _ = 1 := by norm_num
     _ = normalizedPointwiseBound (by norm_num : 2 ≤ (2 : ℕ)) a := hnorm.symm
 
@@ -349,13 +350,13 @@ private lemma tsum_compl_range_injective {k : ℕ} (g : Fin k → ι) (hg : allD
       (∑' m : { m // ∀ i : Fin k, g i ≠ m }, f m) =
         ∑' m : ((Set.range g)ᶜ : Set ι), f m := by
     let e : { m // ∀ i : Fin k, g i ≠ m } ≃ ((Set.range g)ᶜ : Set ι) :=
-      { toFun := fun m ↦ ⟨m.1, by
+      { toFun := fun m ↦ ⟨m.val, by
           simp only [Set.mem_compl_iff, Set.mem_range, not_exists]
           intro i
-          exact m.2 i⟩
-        invFun := fun m ↦ ⟨m.1, by
+          exact m.property i⟩
+        invFun := fun m ↦ ⟨m.val, by
           intro i hgi
-          exact m.2 ⟨i, hgi⟩⟩
+          exact m.property ⟨i, hgi⟩⟩
         left_inv := by
           intro m
           rfl
@@ -655,7 +656,7 @@ private lemma collision_sum_enorm_le_one {k : ℕ} (hk : 2 ≤ k)
     _ ≤ 1 := by
       calc
         (B (by omega : 2 ≤ k + 1) a) ^ 2 ≤ (1 : ENNReal) ^ 2 :=
-          ENNReal.pow_le_pow_left hB
+          pow_le_pow_left hB 2
         _ = 1 := by norm_num
 
 omit [Countable ι] in
@@ -687,7 +688,7 @@ private lemma B_ne_top_of_summable_norm {k : ℕ} (hk : 2 ≤ k)
     B hk a ≠ ⊤ := by
   rw [← lt_top_iff_ne_top]
   unfold B
-  apply (Finset.max'_lt_iff _ _).mpr
+  rw [Finset.sup_lt_iff (α := ENNReal) bot_lt_top]
   intro y hy
   rcases Finset.mem_image.mp hy with ⟨i, _, rfl⟩
   exact eLpNorm_two_lt_top_of_summable_norm (a i) (ha i)
@@ -713,10 +714,10 @@ private lemma B_initFamily_le_one {k : ℕ} (hk : 2 ≤ k)
     (hB : B (by omega : 2 ≤ k + 1) a ≤ 1) :
     B hk (initFamily a) ≤ 1 := by
   unfold B
-  apply Finset.max'_le
+  apply Finset.sup_le (f := id)
   intro y hy
   rcases Finset.mem_image.mp hy with ⟨i, _, rfl⟩
-  exact (Finset.le_max' _ _ (by simp [initFamily])).trans hB
+  exact (Finset.le_sup (f := id) (by simp [initFamily])).trans hB
 
 omit [Countable ι] in
 private lemma B_collisionFamily_le_one {k : ℕ} (hk : 2 ≤ k)
@@ -738,7 +739,7 @@ private lemma B_collisionFamily_le_one {k : ℕ} (hk : 2 ≤ k)
     (eLpNorm_mul_le_of_right_enorm_le_one (a (Fin.castSucc i)) (a (Fin.last k))
       hlast_point).trans (hcoord i)
   unfold B
-  apply Finset.max'_le
+  apply Finset.sup_le (f := id)
   intro y hy
   rcases Finset.mem_image.mp hy with ⟨t, _, rfl⟩
   by_cases hti : t = i
@@ -751,11 +752,10 @@ private lemma A_initFamily_le_step_max {k : ℕ} (hk : 2 ≤ k)
     (a : Fin (k + 1) → ι → ℂ) :
     A hk (initFamily a) ≤ max 1 (A (by omega : 2 ≤ k + 1) a) := by
   unfold A
-  refine (ENNReal.ofReal_le_ofReal ?_).trans (le_max_right _ _)
-  apply Finset.max'_le
+  refine (Finset.sup_le (f := id) ?_).trans (le_max_right _ _)
   intro y hy
   rcases Finset.mem_image.mp hy with ⟨i, _, rfl⟩
-  exact Finset.le_max' _ _ (by simp [initFamily])
+  exact Finset.le_sup (f := id) (by simp [initFamily])
 
 private lemma A_collisionFamily_le_step_max {k : ℕ} (hk : 2 ≤ k)
     (a : Fin (k + 1) → ι → ℂ)
@@ -767,22 +767,22 @@ private lemma A_collisionFamily_le_step_max {k : ℕ} (hk : 2 ≤ k)
     rw [← eNorm_le_iff_norm_le]
     simpa using collision_sum_enorm_le_one hk a hB i
   unfold A
-  rw [← ENNReal.ofReal_one, ← ENNReal.ofReal_max]
-  apply ENNReal.ofReal_le_ofReal
-  apply Finset.max'_le
+  have hcollision_enorm :
+      ‖s (fun j ↦ a (Fin.castSucc i) j * a (Fin.last k) j)‖ₑ ≤ 1 := by
+    rw [← ofReal_norm, ← ENNReal.ofReal_one]
+    exact ENNReal.ofReal_le_ofReal hcollision_real
+  apply Finset.sup_le (f := id)
   intro y hy
   rcases Finset.mem_image.mp hy with ⟨t, _, rfl⟩
   by_cases hti : t = i
   · subst t
-    exact (by
-      simpa [collisionFamily] using hcollision_real.trans (le_max_left _ _))
+    exact (by simpa [collisionFamily] using hcollision_enorm.trans (le_max_left _ _))
   · have hcoord :
-        ‖s (a (Fin.castSucc t))‖ ≤
-          (Finset.univ.image fun i ↦ ‖s (a i)‖).max'
-            ⟨‖s (a ⟨0, zero_lt_of_lt (by omega : 2 ≤ k + 1)⟩)‖, by simp⟩ :=
-      Finset.le_max' _ _ (by simp)
+        ‖s (a (Fin.castSucc t))‖ₑ ≤
+          (Finset.univ.image (fun i : Fin (k + 1) ↦ ‖s (a i)‖ₑ)).sup id :=
+      Finset.le_sup (f := id) (by simp)
     exact (by
-      simpa [collisionFamily, initFamily, Function.update_of_ne hti] using
+      simpa only [id_eq, collisionFamily, initFamily, Function.update_of_ne hti] using
         hcoord.trans (le_max_right _ _))
 
 private lemma collision_product_sums_bound {k : ℕ} (hk : 2 ≤ k)
@@ -795,9 +795,8 @@ private lemma collision_product_sums_bound {k : ℕ} (hk : 2 ≤ k)
       ‖s (collisionFamily a i t)‖ₑ ≤ M := by
     have hraw :
         ‖s (a (Fin.castSucc t))‖ₑ ≤ A (by omega : 2 ≤ k + 1) a := by
-      rw [← ofReal_norm]
       unfold A
-      exact ENNReal.ofReal_le_ofReal (Finset.le_max' _ _ (by simp))
+      exact Finset.le_sup (f := id) (by simp)
     simpa [M, collisionFamily, initFamily, Function.update_of_ne hti] using
       hraw.trans (le_max_right _ _)
   have hcollision :
@@ -853,7 +852,7 @@ private lemma collision_error_bound_normalized {k : ℕ} (hk : 2 ≤ k)
       simpa [normalizedPointwiseBound] using hih
     _ ≤ pointwiseConstant k *
         (max 1 (A (by omega : 2 ≤ k + 1) a)) ^ (k - 2) := by
-      exact mul_le_mul' le_rfl (ENNReal.pow_le_pow_left hA)
+      exact mul_le_mul' le_rfl (pow_le_pow_left hA (k - 2))
 
 private lemma collision_Q_bound_normalized {k : ℕ} (hk : 2 ≤ k)
     (ih : ∀ (b : Fin k → ι → ℂ),
@@ -938,13 +937,12 @@ private lemma normalized_step_error_bound {k : ℕ} (hk : 2 ≤ k)
           ≤ pointwiseConstant k * (max 1 (A hk (initFamily a))) ^ (k - 2) := by
         simpa [normalizedPointwiseBound] using hih
       _ ≤ pointwiseConstant k * M ^ (k - 2) := by
-        exact mul_le_mul' le_rfl (ENNReal.pow_le_pow_left hA)
+        exact mul_le_mul' le_rfl (pow_le_pow_left hA (k - 2))
   have hlast : ‖L‖ₑ ≤ M := by
     have hraw :
         ‖s (a (Fin.last k))‖ₑ ≤ A (by omega : 2 ≤ k + 1) a := by
-      rw [← ofReal_norm]
       unfold A
-      exact ENNReal.ofReal_le_ofReal (Finset.le_max' _ _ (by simp))
+      exact Finset.le_sup (f := id) (by simp)
     dsimp [L]
     exact hraw.trans (le_max_right _ _)
   have hinit_term : ‖E * L‖ₑ ≤ pointwiseConstant k * M ^ (k - 1) := by
@@ -1061,7 +1059,7 @@ private lemma B_rescaleFamily_le_one (hk : 2 ≤ k)
         simp [rescaleFamily, htop]
       simp [hzero]
     unfold B
-    apply Finset.max'_le
+    apply Finset.sup_le (f := id)
     intro y hy
     rcases Finset.mem_image.mp hy with ⟨i, _, rfl⟩
     exact hcoord i
@@ -1089,7 +1087,7 @@ private lemma B_rescaleFamily_le_one (hk : 2 ≤ k)
         mul_le_mul' le_rfl (eLpNorm_coord_le_B hk a i)
       exact (eLpNorm_rescaleFamily_le hk a i).trans (hmul.trans_eq hscale)
     unfold B
-    apply Finset.max'_le
+    apply Finset.sup_le (f := id)
     intro y hy
     rcases Finset.mem_image.mp hy with ⟨i, _, rfl⟩
     exact hcoord i
@@ -1170,10 +1168,31 @@ private lemma B_mul_A_rescaleFamily_le_A (hk : 2 ≤ k)
         mul_le_mul_of_nonneg_left hM' hpos.le
       _ = M := by
         rw [← mul_assoc, mul_inv_cancel₀ hpos.ne', one_mul]
+  have hc_enorm : ‖(((B hk a).toReal : ℂ)⁻¹)‖ₑ = (B hk a)⁻¹ := by
+    have hc_ne : ((B hk a).toReal : ℂ) ≠ 0 := by
+      exact_mod_cast hpos.ne'
+    rw [eNorm_inv hc_ne]
+    have hbase : ‖((B hk a).toReal : ℂ)‖ₑ = B hk a := by
+      calc
+        ‖((B hk a).toReal : ℂ)‖ₑ = ENNReal.ofReal ‖((B hk a).toReal : ℂ)‖ := by
+          rw [ofReal_norm]
+        _ = ENNReal.ofReal (B hk a).toReal := by
+          rw [Complex.norm_real, Real.norm_of_nonneg hpos.le]
+        _ = B hk a := ENNReal.ofReal_toReal hBtop
+    rw [hbase]
+  have hmul (s : Finset ENNReal) (c : ENNReal) :
+      c * s.sup id = s.sup (fun x ↦ c * x) := by
+    induction s using Finset.induction with
+    | empty => simp
+    | @insert x s hxs ih => simp [Finset.sup_insert, ih, mul_max]
   unfold A
-  change B hk a * ENNReal.ofReal M' ≤ ENNReal.ofReal M
-  rw [← ENNReal.ofReal_toReal hBtop, ← ENNReal.ofReal_mul hpos.le]
-  exact ENNReal.ofReal_le_ofReal hBM'
+  rw [hmul]
+  apply Finset.sup_le
+  intro y hy
+  rcases Finset.mem_image.mp hy with ⟨i, _, rfl⟩
+  rw [s_rescaleFamily, eNorm_mul, hc_enorm]
+  rw [← mul_assoc, ENNReal.mul_inv_cancel hB0 hBtop, one_mul]
+  exact Finset.le_sup (f := id) (by simp)
 
 omit [Countable ι] in
 private lemma rescale_Q_sub_prod_enorm (hk : 2 ≤ k)
@@ -1231,7 +1250,7 @@ private lemma rescale_normalized_bound_le_original (hk : 2 ≤ k)
       (B hk a) ^ (k - 2) * X ^ (k - 2)
           = (B hk a * X) ^ (k - 2) := by
         rw [mul_pow]
-      _ ≤ M ^ (k - 2) := ENNReal.pow_le_pow_left hBmax
+      _ ≤ M ^ (k - 2) := pow_le_pow_left hBmax (k - 2)
   have hcore :
       (B hk a) ^ k * X ^ (k - 2) ≤ (B hk a) ^ 2 * M ^ (k - 2) := by
     have hkpow : (B hk a) ^ k = (B hk a) ^ 2 * (B hk a) ^ (k - 2) := by

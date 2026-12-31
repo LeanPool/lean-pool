@@ -360,7 +360,7 @@ continuous and nonconstant. -/
 theorem not_stronglyConnectedSpace : ¬StronglyConnectedSpace CircleDoubledSequence := by
   intro ⟨h⟩
   have heq := h ⟨fun x ↦ (proj x : ℂ).re,
-    Complex.continuous_re.comp (continuous_subtype_val.comp continuous_proj)⟩ (pt 1) (pt (-1))
+    Complex.continuous_re.comp (continuous_subtypeVal.comp continuous_proj)⟩ (pt 1) (pt (-1))
   norm_num [proj] at heq
 
 private theorem seqAngle_pos' (n : ℕ) : 0 < seqAngle n := by
@@ -377,7 +377,7 @@ private def circleArc (x y : CircleDoubledSequence) (hxy : x ≠ y) (θ : ℝ)
     {p : Path x y // Function.Injective p} := by
   let γ : unitInterval → Circle := fun t ↦ proj x * Circle.exp ((t : ℝ) * θ)
   have hγ_cont : Continuous γ :=
-    continuous_const.mul (Circle.exp.continuous.comp (continuous_subtype_val.mul continuous_const))
+    continuous_const.mul (Circle.exp.continuous.comp (continuous_subtypeVal.mul continuous_const))
   have hγ0 : γ 0 = proj x := by simp [γ]
   have hγ1 : γ 1 = proj y := by
     dsimp only [γ]
@@ -667,7 +667,7 @@ theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace CircleDoubledS
   let W : Set CircleDoubledSequence := {y | 0 < (proj y : ℂ).re}
   have hWo : IsOpen W :=
     isOpen_lt continuous_const
-      (Complex.continuous_re.comp (continuous_subtype_val.comp continuous_proj))
+      (Complex.continuous_re.comp (continuous_subtypeVal.comp continuous_proj))
   have h1W : pt 1 ∈ W := by simp [W, proj]
   obtain ⟨V, hVo, h1V, hVW, hV_arc⟩ := hLA.exists_open (pt 1) W hWo h1W
   obtain ⟨ε, hε, hball⟩ := hVo.1 1 h1V
@@ -699,8 +699,8 @@ theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace CircleDoubledS
   let g : unitInterval → ℝ := fun t ↦ Real.arcsin ((proj (p t).val : ℂ).im)
   have hg_cont : Continuous g :=
     Real.continuous_arcsin.comp (Complex.continuous_im.comp
-      (continuous_subtype_val.comp
-        (continuous_proj.comp (continuous_subtype_val.comp p.continuous))))
+      (continuous_subtypeVal.comp
+        (continuous_proj.comp (continuous_subtypeVal.comp p.continuous))))
   have hg_exp : ∀ t : unitInterval, Circle.exp (g t) = proj (p t).val := by
     intro t
     have hre : 0 < (proj (p t).val : ℂ).re := hVW (p t).property

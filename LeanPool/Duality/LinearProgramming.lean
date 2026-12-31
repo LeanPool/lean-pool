@@ -64,7 +64,7 @@ def ExtendedLP.IsSolution [Fintype J] (P : ExtendedLP I J F) (x : J → F≥0) :
   P.A ₘ* x ≤ P.b
 
 /-- Linear program `P` reaches objective value `r` iff there is a solution `x` such that,
-    when its entries are elementwise multiplied by the the coefficients `c` and summed up,
+    when its entries are elementwise multiplied by the coefficients `c` and summed up,
     the result is the value `r`. -/
 def ExtendedLP.Reaches [Fintype J] (P : ExtendedLP I J F) (r : F∞) : Prop :=
   ∃ x : J → F≥0, P.IsSolution x ∧ P.c ᵥ⬝ x = r
@@ -285,12 +285,12 @@ section nneg_vs_zero
 omit [IsStrictOrderedRing F] in
 lemma eq_zero_of_zero_eq_val {k : F≥0} (hk : 0 = k.val) :
     k = 0 :=
-  Subtype.ext hk.symm
+  Nonneg.ext hk.symm
 
 omit [IsStrictOrderedRing F] in
 lemma pos_of_NN_not_zero {k : F≥0} (hk : ¬(k = 0)) :
     0 < k := by
-  apply lt_of_le_of_ne k.property
+  apply lt_of_le_of_ne k.val_nonneg
   exact hk ∘ eq_zero_of_zero_eq_val
 
 end nneg_vs_zero
@@ -305,7 +305,7 @@ lemma EF.smul_nonpos {r : F∞} (hr : r ≤ 0) (k : F≥0) :
   | (f : F) =>
     change (toE (k.val * f) : F∞) ≤ (0 : F∞)
     exact (EF.coe_le_coe_iff (x := k.val * f) (y := 0)).←
-      (mul_nonpos_of_nonneg_of_nonpos k.property (EF.coe_nonpos.→ hr))
+      (mul_nonpos_of_nonneg_of_nonpos k.val_nonneg (EF.coe_nonpos.→ hr))
 
 lemma EF.smul_lt_smul_left {k : F≥0} (hk : 0 < k) (r s : F∞) :
     k • r < k • s ↔ r < s := by
@@ -412,7 +412,7 @@ lemma EF.add_smul (k l : F≥0) (r : F∞) :
       rw [k_eq_0, EF.zero_smul_nonbot top_ne_bot, zero_add, zero_add]
     else
       have k_pos : 0 < k := pos_of_NN_not_zero k_eq_0
-      rw [EF.pos_smul_top (add_pos_of_pos_of_nonneg k_pos l.property)]
+      rw [EF.pos_smul_top (add_pos_of_pos_of_nonneg k_pos l.val_nonneg)]
       rw [EF.pos_smul_top k_pos]
       if l_eq_0 : l = 0 then
         rw [l_eq_0, EF.zero_smul_nonbot top_ne_bot, add_zero]
@@ -457,7 +457,7 @@ lemma EF.mul_smul (k l : F≥0) (r : F∞) :
         smul_zero]
     else
       have l_pos : 0 < l := by
-        apply lt_of_le_of_ne l.property
+        apply lt_of_le_of_ne l.val_nonneg
         exact l_eq_0 ∘ eq_zero_of_zero_eq_val
       rw [EF.pos_smul_top l_pos]
       if k_eq_0 : k = 0 then

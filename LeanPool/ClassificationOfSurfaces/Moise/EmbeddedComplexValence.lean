@@ -62,9 +62,9 @@ private theorem exists_pair_pages_open_neighborhood
     (htc : t = insert c {a, b}) (hud : u = insert d {a, b}) :
     ∃ edgeMid : GeometricRealization V F, ∃ W : Set S,
       W ∈ nhds (ι edgeMid) ∧
-        edgeMid.1 = (1 / 2 : ℝ) • Pi.single a 1 + (1 / 2 : ℝ) • Pi.single b 1 ∧
+        edgeMid.val = (1 / 2 : ℝ) • Pi.single a 1 + (1 / 2 : ℝ) • Pi.single b 1 ∧
         ∀ y : GeometricRealization V F, ι y ∈ W → ∀ k : V,
-          k ≠ a → k ≠ b → k ≠ c → k ≠ d → y.1 k = 0 := by
+          k ≠ a → k ≠ b → k ≠ c → k ≠ d → y.val k = 0 := by
   let O : Set Plane := {x | |x 0| < 1 / 4 ∧ |x 1| < 1 / 4}
   have hOopen : IsOpen O := by
     have h0 : Continuous (fun x : Plane ↦ |x 0|) := by fun_prop
@@ -90,15 +90,15 @@ private theorem exists_pair_pages_open_neighborhood
     · simp
     · intro z hz
       exact Pi.single_eq_of_ne hz 1
-  have weight_nonneg (x : O) (z : V) : 0 ≤ weight x.1 z := by
+  have weight_nonneg (x : O) (z : V) : 0 ≤ weight x.val z := by
     by_cases hza : z = a
     · subst z
       rw [weight_a]
-      linarith [(abs_lt.mp x.2.1).2]
+      linarith [(abs_lt.mp x.property.1).2]
     by_cases hzb : z = b
     · subst z
       rw [weight_b]
-      linarith [(abs_lt.mp x.2.1).1, x.2.2]
+      linarith [(abs_lt.mp x.property.1).1, x.property.2]
     by_cases hzc : z = c
     · subst z
       rw [weight_c]
@@ -115,8 +115,8 @@ private theorem exists_pair_pages_open_neighborhood
       sum_pi_single a, sum_pi_single b, sum_pi_single c, sum_pi_single d]
     simp only [smul_eq_mul, mul_one]
     linarith [max_pos_add_max_neg_eq_abs (x 1)]
-  have weight_supported (x : O) : ∃ s ∈ F, ∀ z ∉ s, weight x.1 z = 0 := by
-    by_cases hx : 0 ≤ x.1 1
+  have weight_supported (x : O) : ∃ s ∈ F, ∀ z ∉ s, weight x.val z = 0 := by
+    by_cases hx : 0 ≤ x.val 1
     · refine ⟨t, htF, ?_⟩
       intro z hzt
       have hza : z ≠ a := fun h ↦ hzt (h ▸ by simp [htc])
@@ -126,7 +126,7 @@ private theorem exists_pair_pages_open_neighborhood
       · subst z
         rw [weight_d, max_eq_right (neg_nonpos.mpr hx)]
       · exact weight_other _ hza hzb hzc hzd
-    · have hx' : x.1 1 ≤ 0 := le_of_not_ge hx
+    · have hx' : x.val 1 ≤ 0 := le_of_not_ge hx
       refine ⟨u, huF, ?_⟩
       intro z hzu
       have hza : z ≠ a := fun h ↦ hzu (h ▸ by simp [hud])
@@ -137,12 +137,12 @@ private theorem exists_pair_pages_open_neighborhood
         rw [weight_c, max_eq_right hx']
       · exact weight_other _ hza hzb hzc hzd
   let fan : O → GeometricRealization V F := fun x ↦
-    ⟨weight x.1, ⟨weight_nonneg x, weight_sum x.1⟩, weight_supported x⟩
+    ⟨weight x.val, ⟨weight_nonneg x, weight_sum x.val⟩, weight_supported x⟩
   have fan_continuous : Continuous fan := by
     apply Continuous.subtype_mk
     apply continuous_pi
     intro z
-    change Continuous fun x : O ↦ weight x.1 z
+    change Continuous fun x : O ↦ weight x.val z
     simp only [weight, Pi.add_apply, Pi.smul_apply]
     fun_prop
   have fan_injective : Function.Injective fan := by
@@ -150,26 +150,26 @@ private theorem exists_pair_pages_open_neighborhood
     apply Subtype.ext
     apply PiLp.ext
     intro i
-    have hval : weight x.1 = weight y.1 := congrArg Subtype.val hxy
+    have hval : weight x.val = weight y.val := congrArg Subtype.val hxy
     fin_cases i
-    · change x.1 (0 : Fin 2) = y.1 (0 : Fin 2)
+    · change x.val (0 : Fin 2) = y.val (0 : Fin 2)
       have ha := congrFun hval a
       rw [weight_a, weight_a] at ha
       linarith
-    · change x.1 (1 : Fin 2) = y.1 (1 : Fin 2)
+    · change x.val (1 : Fin 2) = y.val (1 : Fin 2)
       have hc := congrFun hval c
       have hd := congrFun hval d
       rw [weight_c, weight_c] at hc
       rw [weight_d, weight_d] at hd
-      linarith [max_pos_sub_max_neg_eq_self (x.1 1),
-        max_pos_sub_max_neg_eq_self (y.1 1)]
+      linarith [max_pos_sub_max_neg_eq_self (x.val 1),
+        max_pos_sub_max_neg_eq_self (y.val 1)]
   let pairMap : O → S := fun x ↦ ι (fan x)
   have pairOpen : IsOpen (Set.range pairMap) :=
     isOpen_range_of_isOpen_of_continuous_injective
       (modelWithCornersEuclideanHalfSpace 2) hOopen pairMap
         (hι.continuous.comp fan_continuous) (hι.injective.comp fan_injective)
   let zeroO : O := ⟨0, by simp [O]⟩
-  have midpoint_weight : weight zeroO.1 =
+  have midpoint_weight : weight zeroO.val =
       (1 / 2 : ℝ) • Pi.single a 1 + (1 / 2 : ℝ) • Pi.single b 1 := by
     funext z
     by_cases hza : z = a
@@ -186,7 +186,7 @@ private theorem exists_pair_pages_open_neighborhood
     obtain ⟨x, hx⟩ := hy
     have hsource : fan x = y := hι.injective hx
     have hk := congrFun (congrArg Subtype.val hsource) k
-    change weight x.1 k = y.1 k at hk
+    change weight x.val k = y.val k at hk
     rw [weight_other _ hka hkb hkc hkd] at hk
     exact hk.symm
 
@@ -279,13 +279,13 @@ theorem edge_valence_le_two_of_isEmbedding
     exists_pair_pages_open_neighborhood F ι hι t u htF huF a b c d hab hac hbc had hbd
       hcd (by simpa only [he] using htc) (by simpa only [he] using hud)
   let thirdWeight (r : Set.Icc (0 : ℝ) 1) : V → ℝ :=
-    ((1 - r.1) / 2) • Pi.single a 1 +
-      ((1 - r.1) / 2) • Pi.single b 1 +
-      r.1 • Pi.single k 1
+    ((1 - r.val) / 2) • Pi.single a 1 +
+      ((1 - r.val) / 2) • Pi.single b 1 +
+      r.val • Pi.single k 1
   have third_nonneg (r : Set.Icc (0 : ℝ) 1) (z : V) :
       0 ≤ thirdWeight r z := by
-    have hcoef : 0 ≤ (1 - r.1) / 2 := by
-      exact div_nonneg (sub_nonneg.mpr r.2.2) (by norm_num)
+    have hcoef : 0 ≤ (1 - r.val) / 2 := by
+      exact div_nonneg (sub_nonneg.mpr r.property.2) (by norm_num)
     by_cases hza : z = a
     · subst z
       simpa [thirdWeight, hab, hak] using hcoef
@@ -294,7 +294,7 @@ theorem edge_valence_le_two_of_isEmbedding
       simpa [thirdWeight, hab, hbk] using hcoef
     by_cases hzk : z = k
     · subst z
-      simpa [thirdWeight, hak, hbk] using r.2.1
+      simpa [thirdWeight, hak, hbk] using r.property.1
     simp only [Pi.add_apply, Pi.smul_apply, ne_eq, hza, not_false_eq_true, Pi.single_eq_of_ne,
       smul_eq_mul,
     mul_zero, hzb, add_zero, hzk, Std.le_refl, thirdWeight]
@@ -334,7 +334,7 @@ theorem edge_valence_le_two_of_isEmbedding
     and_self]⟩
   have third_zero : third zeroIcc = edgeMid := by
     apply Subtype.ext
-    change thirdWeight zeroIcc = edgeMid.1
+    change thirdWeight zeroIcc = edgeMid.val
     rw [midpoint_weight]
     funext z
     simp only [Set.Icc.mk_zero, Pi.add_apply, Set.Icc.coe_zero, sub_zero, one_div, Pi.smul_apply,

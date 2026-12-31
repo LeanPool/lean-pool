@@ -139,8 +139,8 @@ theorem exists_trivialMotion_of_forall_eqLoads [FiniteDimensional ℝ E] {Y : Se
     rw [Submodule.mem_dualAnnihilator]
     intro f hf
     rw [Submodule.mem_dualCoannihilator] at hf
-    refine hl f f.2 ((mem_eqLoads_iff_forall_trivialMotion
-      ((Finsupp.mem_supported ℝ (f : E →₀ E)).1 f.2)).2 fun β hβ b n hn => ?_)
+    refine hl f f.property ((mem_eqLoads_iff_forall_trivialMotion
+      ((Finsupp.mem_supported ℝ (f : E →₀ E)).1 f.property)).2 fun β hβ b n hn => ?_)
     have := hf ((Finsupp.lsum ℝ fun y => β y + b + n y) ∘ₗ (Finsupp.supported E ℝ Y).subtype)
       (Submodule.subset_span ⟨β, hβ, b, n, hn, fun g => by
         rw [LinearMap.comp_apply, Submodule.subtype_apply, Finsupp.lsum_apply]

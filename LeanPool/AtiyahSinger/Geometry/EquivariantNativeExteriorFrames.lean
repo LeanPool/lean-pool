@@ -86,10 +86,10 @@ theorem exists_equivariant_native_exterior_frames
   let i : C(W, M) := ContinuousMap.subtypeVal (W : Set M)
   let smoothPullbackTrivial : IsSmoothComplexBundle (n := n) (r := ρ.dimension)
       ((i : W → M) *ᵖ T) :=
-    isSmoothComplexBundle_pullback T i contMDiff_subtype_val
+    isSmoothComplexBundle_pullback T i contMDiff_subtypeVal
   let smoothPullbackSource : IsSmoothComplexBundle (n := n) (r := F.rank)
       ((i : W → M) *ᵖ F.Fiber) :=
-    isSmoothComplexBundle_pullback F.Fiber i contMDiff_subtype_val
+    isSmoothComplexBundle_pullback F.Fiber i contMDiff_subtypeVal
   let smoothTrivial : IsSmoothComplexBundle (n := n) (r := ρ.dimension)
       (Bundle.Trivial W (EuclideanSpace ℂ (Fin ρ.dimension))) := by
     constructor
@@ -127,7 +127,7 @@ theorem exists_equivariant_native_exterior_frames
     rfl
   have he : IsSmoothBundleMap (n := n) (r := ρ.dimension) (q := F.rank)
       (E := (i : W → M) *ᵖ T) (F := (i : W → M) *ᵖ F.Fiber)
-      (fun x ↦ (e x).toLinearMap) := hc.pullback i contMDiff_subtype_val
+      (fun x ↦ (e x).toLinearMap) := hc.pullback i contMDiff_subtypeVal
   have hinv := IsSmoothBundleMap.symm (E := (i : W → M) *ᵖ T)
     (F := (i : W → M) *ᵖ F.Fiber) (r := ρ.dimension) (q := F.rank) e he
   have hτF : IsSmoothBundleMap (n := n) (r := F.rank) (q := ρ.dimension)

@@ -59,7 +59,7 @@ theorem eventually_upper_bridge_block_order_iff {k m : ℕ} (T : ℝ≥0)
     · intro u i j hij
       have h' := h u (show (Fin.natAdd k i : Fin (k+m)) < Fin.natAdd k j by
         simpa only [Fin.lt_def, Fin.val_natAdd, Nat.add_lt_add_iff_left] using hij)
-      simpa only [Fin.append_right, ContinuousMap.add_apply, ContinuousMap.const_apply,
+      simpa only [Fin.append_right, add_apply, ContinuousMap.const_apply,
         add_lt_add_iff_right] using h'
   · rintro ⟨hx, hy⟩ u i j hij
     induction i using Fin.addCases with
@@ -69,7 +69,7 @@ theorem eventually_upper_bridge_block_order_iff {k m : ℕ} (T : ℝ≥0)
         simp only [Fin.append_left]
         exact hx u (by simpa only [Fin.lt_def, Fin.val_castAdd] using hij)
       | right j =>
-        simp only [Fin.append_left, Fin.append_right, ContinuousMap.add_apply,
+        simp only [Fin.append_left, Fin.append_right, add_apply,
           ContinuousMap.const_apply]
         exact hn i j u
     | right i =>
@@ -80,7 +80,7 @@ theorem eventually_upper_bridge_block_order_iff {k m : ℕ} (T : ℝ≥0)
           omega
         exact this.elim
       | right j =>
-        simp only [Fin.append_right, ContinuousMap.add_apply, ContinuousMap.const_apply,
+        simp only [Fin.append_right, add_apply, ContinuousMap.const_apply,
           add_lt_add_iff_right]
         exact hy u (by simpa only [Fin.lt_def, Fin.val_natAdd, Nat.add_lt_add_iff_left] using hij)
 
@@ -188,10 +188,12 @@ theorem map_brownianBridge_add_const {a b : ℝ} (h : a < b) (x y c : ℝ) :
   apply Measure.map_congr
   filter_upwards with w
   ext u
-  change (w ⟨u.1-a, sub_nonneg.mpr u.2.1⟩ - (u.1-a)/(b-a)*w ⟨b-a, sub_nonneg.mpr h.le⟩ + x +
-    (u.1-a)/(b-a)*(y-x)) + c =
-    w ⟨u.1-a, sub_nonneg.mpr u.2.1⟩ - (u.1-a)/(b-a)*w ⟨b-a, sub_nonneg.mpr h.le⟩ + (x+c) +
-      (u.1-a)/(b-a)*((y+c)-(x+c))
+  change (w ⟨u.val-a, sub_nonneg.mpr u.property.1⟩ - (u.val-a)/(b-a)*w ⟨b-a,
+      sub_nonneg.mpr h.le⟩ + x +
+    (u.val-a)/(b-a)*(y-x)) + c =
+    w ⟨u.val-a, sub_nonneg.mpr u.property.1⟩ - (u.val-a)/(b-a)*w ⟨b-a,
+        sub_nonneg.mpr h.le⟩ + (x+c) +
+      (u.val-a)/(b-a)*((y+c)-(x+c))
   ring
 
 /-- Coordinatewise constant shifts transport the free bridge product to the

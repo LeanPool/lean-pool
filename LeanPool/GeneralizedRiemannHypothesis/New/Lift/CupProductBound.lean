@@ -137,29 +137,30 @@ lemma Pairing.ScaledCupBounds.of_isSafe {e₁ e₂ e₃ c c'} x w x' (he : e₁ 
   have V {T : PairingSide O} {c} h := eventually_eq_pow_smul T.inClass.isPotCrys (c := c) h P.m
   obtain ⟨⟨z, h₀, C⟩, ⟨r, o⟩, u, _, Z, X, _⟩ := TateTwist.smallPart_spec (V <|
     coboundary_mem ·) (B x), pow_dvd_pow p he, nearOne_le, isLocalGalois_localFieldOf hj,
-    apply_mul (S.α c).2, apply_mul (S'.α c').2, @smul_comm.{0, 0, 0} (FrobGroup Γ)
+    apply_mul (S.α c).property, apply_mul (S'.α c').property, @smul_comm.{0, 0, 0} (FrobGroup Γ)
   choose y hd using (z (B w (S'.wittFst (φ • x' - x')))).2.1
-  have N := (V (S'.α c').2).and ((V (S.α c).2).and
+  have N := (V (S'.α c').property).and ((V (S.α c).property).and
     ((C (S'.wittFst x')).and ((TateTwist.smallPart_spec (Quot.ind fun c ↦
     (eventually_eq_pow_smul (isAdmissible_of_cyclotomicGp_zpow 1 (ρ := charRep ..) (by simp; tauto))
     (coboundary_mem c) _).mono fun _ ⟨w, h⟩ ↦ ⟨w, congr($h)⟩) .id).2.2 y)))
   rw [nearOne_eq_nhds_one hj] at *
-  choose κ hκ using fun g : k.Γ' ↦ let n := inr g.1
+  choose κ hκ using fun g : k.Γ' ↦ let n := inr g.val
     (z (B (n • x) (n • S'.wittFst x') - n • (B x (S'.wittFst x') - y) - B x
       (S'.wittFst (n • x' - x')) - y)).2.2 (by
     convert (H ⟨_, g, rfl⟩).2.symm.elim (sub_mem <| ·.elim sub_mem) using 1
     linear_combination (norm := (simp +zetaDelta [*, (phi_mul_comm _).eq]; abel)) hd - n • hd)
   have key (g h : k.Γ') := congrArg (zmodPowToUnits _) (sub_eq_zero.1 (h₀ (p ^ e • P.modPairing
-    ((S.α c).1 g) (S'.ρ g ((S'.α c').1 h)) - r • (charRep _ χ g.1 (κ h) - κ (g * h) + κ g)) (by
+    ((S.α c).val g) (S'.ρ g ((S'.α c').val h)) - r • (charRep _ χ g.val (κ h) - κ (g * h) +
+    κ g)) (by
     convert nsmul_mem (add_mem ((H ⟨_, g, rfl⟩).1 ⟨_, h, rfl⟩) (add_mem (sub_mem
-      (smul_mem_smallPart g.1 (hκ h)) (hκ (g * h))) (hκ g))) r
+      (smul_mem_smallPart g.val (hκ h)) (hκ (g * h))) (hκ g))) r
     simp +zetaDelta [*, -h₀, pow_add, mul_comm]; abel)))
   let b (q : Γ × Γ) : QuotSpan ((p : ℤ_[p]) ^ P.m) :=
-    p ^ e • P.modPairing ((S.α c).1 q.1) (S'.ρ q.1 ((S'.α c').1 q.2))
+    p ^ e • P.modPairing ((S.α c).val q.1) (S'.ρ q.1 ((S'.α c').val q.2))
   have cocycle : zmodPowToUnits P.m ∘ b ∈ Z2 (cupUnits hj).ρ := by
     refine ⟨((iff_eventually_eq _).2 fun q ↦ ?_).continuous, ?_⟩
     · exact map_mul_left_nhds_one q ▸
-        ((N.and (V (coboundary_mem ((S'.α c').1 q.2)))).prod_nhds N).mono
+        ((N.and (V (coboundary_mem ((S'.α c').val q.2)))).prod_nhds N).mono
         (by
           rintro ⟨⟩ ⟨⟨⟨-, ⟨⟨⟩⟩⟩, _, e⟩, ⟨⟨⟩⟩⟩
           simp [b, *, -h₀, eq_add_of_sub_eq e, ↓nsmul_quot_eq_zero])
@@ -167,9 +168,9 @@ lemma Pairing.ScaledCupBounds.of_isSafe {e₁ e₂ e₃ c c'} x w x' (he : e₁ 
         Units.smul_def]
   suffices zmodPowToUnits P.m ∘ b ∈ B2 (cupUnits hj).ρ by
     simpa [Pairing.CupBounds, b, Function.comp_def, map_nsmul, ← nsmul_eq_mul] using this
-  refine cup_mem_B2_of_restriction hj b cocycle (k.Γ'.isOpen_of_mem_nhds (u (·.2)))
+  refine cup_mem_B2_of_restriction hj b cocycle (k.Γ'.isOpen_of_mem_nhds (u (·.property)))
     (zmodPowToUnits _ ∘ (r • κ)) ?_ ?_
-  · refine (isLocallyConstant_of_eventually_mul (.mono (continuousAt_subtype_val N) ?_)).continuous
+  · refine (isLocallyConstant_of_eventually_mul (.mono (continuousAt_subtypeVal N) ?_)).continuous
     rintro h ⟨⟨⟩, ⟨⟩, e₁, e₀⟩ _
     simpa [*, -h₀, ↓nsmul_quot_eq_zero, eq_neg_add_iff_add_eq, h₀ _ (by
       convert sub_mem (sub_mem e₀ e₁) (hκ h); simp +zetaDelta [*, -smul_smul]; abel)] using key _ h

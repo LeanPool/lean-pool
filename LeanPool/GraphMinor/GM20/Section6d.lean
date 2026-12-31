@@ -43,8 +43,8 @@ theorem simulated_of_edgeless {Ω : Type*} [Preorder Ω] {P Q : Patchwork Ω α 
       Nat.card_coe_set_eq]
     exact hcard
   obtain ⟨g⟩ := Function.Embedding.nonempty_of_card_le hc
-  let ηv : α → Set α := fun v ↦ if h : v ∈ P.G.vertexSet then {(g ⟨v, h⟩).1} else ∅
-  have hη : ∀ {v} (h : v ∈ P.G.vertexSet), ηv v = {(g ⟨v, h⟩).1} := fun h ↦ dite_eq_left h
+  let ηv : α → Set α := fun v ↦ if h : v ∈ P.G.vertexSet then {(g ⟨v, h⟩).val} else ∅
+  have hη : ∀ {v} (h : v ∈ P.G.vertexSet), ηv v = {(g ⟨v, h⟩).val} := fun h ↦ dite_eq_left h
   have hroots : ∀ {R : Patchwork Ω α β}, IsRootless R → R.G.roots = [] := by
     intro R hR
     refine List.eq_nil_iff_forall_not_mem.mpr fun x hx ↦ ?_
@@ -62,7 +62,7 @@ theorem simulated_of_edgeless {Ω : Type*} [Preorder Ω] {P Q : Patchwork Ω α 
     { vertex_nonempty := fun v hv ↦ by rw [hη hv]; exact singleton_nonempty _
       vertex_subset := fun v hv ↦ by
         rw [hη hv]
-        exact singleton_subset_iff.mpr (g ⟨v, hv⟩).2
+        exact singleton_subset_iff.mpr (g ⟨v, hv⟩).property
       edge_mem := fun e he ↦ absurd he hnot
       vertex_disjoint := fun v₁ h₁ v₂ h₂ hne ↦ by
         rw [hη h₁, hη h₂, Set.disjoint_singleton]
@@ -84,7 +84,7 @@ theorem simulated_of_edgeless {Ω : Type*} [Preorder Ω] {P Q : Patchwork Ω α 
       exact h₁.elim
     exact hrem.emptySubgraph_isRealization
   · rw [hη hv]
-    have hgv := (g ⟨v, hv⟩).2
+    have hgv := (g ⟨v, hv⟩).property
     exact (exists_isComponent_verts_eq_iff (singleton_nonempty _)
       (singleton_subset_iff.mpr hgv)).mpr ⟨fun a _ b hab ↦ (not_emptySubgraph_adj hab).elim,
         fun a ha b hb ↦ by

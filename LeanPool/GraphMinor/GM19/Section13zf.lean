@@ -300,9 +300,9 @@ theorem IsFan.theorem_13_7_proof (hopt : D.IsOptimalWheelHub W H ρ) (hbdS : dis
             = {GraphWalk.vertexAt (A₁.append T) (2 * j)}) ∨
         (GraphWalk.vertexAt (A₁.append T) (2 * j) ∉ (A₂.append T).support ∧ GraphWalk.vertexAt
           (A₂.append T) (2 * j) ∉ (A₁.append T).support ∧ P j ⊆ Δv ∧
-          ∃ a b : Δv, a.1 = GraphWalk.vertexAt (A₁.append T) (2 * j) ∧ b.1 = GraphWalk.vertexAt
+          ∃ a b : Δv, a.val = GraphWalk.vertexAt (A₁.append T) (2 * j) ∧ b.val = GraphWalk.vertexAt
             (A₂.append T) (2 * j) ∧
-            ∃ K : GraphWalk G.toGraph a b, K.IsSimple ∧ ∀ z ∈ K.support, z.1 ∈ P j) := by
+            ∃ K : GraphWalk G.toGraph a b, K.IsSimple ∧ ∀ z ∈ K.support, z.val ∈ P j) := by
   classical
   have hlen := hf.length_eq
   have hbdU : discBd Δv ⊆ D.rad.G.U := by
@@ -358,7 +358,7 @@ theorem IsFan.theorem_13_7_proof (hopt : D.IsOptimalWheelHub W H ρ) (hbdS : dis
   · have hcross : ∀ j k, 2 * j < L → L ≤ 2 * k → 2 * k ≤ (A₁.append T).length → GraphWalk.vertexAt
       (A₁.append T) (2 * k) ∉ Subtype.val '' Q j := fun j k hj hk hk' ⟨z, hz, e⟩ ↦ by
       have hzT := hTj k hk hk'
-      have hzΔ : GraphWalk.vertexAt (A₁.append T) (2 * k) ∈ Δv := e ▸ z.2
+      have hzΔ : GraphWalk.vertexAt (A₁.append T) (2 * k) ∈ Δv := e ▸ z.property
       by_cases hu : GraphWalk.vertexAt (A₁.append T) (2 * k) = u
       · have hk2 : 2 * k = L := GraphWalk.vertexAt_inj _ hf.spoke₁.1 hk' (by omega)
           (hu.trans hat₁.symm)
@@ -400,7 +400,7 @@ theorem IsFan.theorem_13_7_proof (hopt : D.IsOptimalWheelHub W H ρ) (hbdS : dis
         hf.spoke₁.1 hlen.symm (fun y h₂ h₃ ↦ hf.meet y h₃ h₂) j h₁, ?_, _, _, rfl, rfl, K, hKs, fun
           z hz ↦ ⟨z, hK z hz, rfl⟩⟩
       rintro _ ⟨z, -, rfl⟩
-      exact z.2
+      exact z.property
     · left
       simp only [parts, h₁, ite_false, and_true]
       have e₁ := right₁ (2 * j - L) (by omega)

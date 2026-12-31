@@ -109,7 +109,7 @@ theorem theorem_5_9_proof
     rw [hPdef]
     exact Nat.mul_le_mul_right v hk
   have hcol : ∀ c' : cuffs S, ∃ (ι : Type u) (_ : Finite ι) (Mo AC Mo₂ Mo₃ : Set S) (φ : ι → ℝ × ℝ
-    → S) (g f : ι → ℝ → ℝ) (Tr : S → Drawing S), IsCuffCollar G c'.1 (2 * P) v Mo AC Mo₂ Mo₃ φ g f
+    → S) (g f : ι → ℝ → ℝ) (Tr : S → Drawing S), IsCuffCollar G c'.val (2 * P) v Mo AC Mo₂ Mo₃ φ g f
       Tr := fun c' => by
     obtain ⟨C, hC⟩ := c'
     obtain ⟨T, tT, j, D, hcap, hbT⟩ := exists_cappedCuff hS hC

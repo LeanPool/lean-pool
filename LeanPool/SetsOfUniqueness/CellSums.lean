@@ -25,8 +25,8 @@ open Filter Topology MeasureTheory Set
 
 /-- The terms with the frequencies `P < |n| ≤ P + k` add up to a difference of two partial sums. -/
 theorem ps_diff (c : ℤ → ℂ) (y : 𝕋) (P k : ℕ) :
-    ∑ i ∈ Finset.range k, (c ((P + 1 + i : ℕ) : ℤ) * fourier ((P + 1 + i : ℕ) : ℤ) y +
-      c (-((P + 1 + i : ℕ) : ℤ)) * fourier (-((P + 1 + i : ℕ) : ℤ)) y) =
+    ∑ i ∈ Finset.range k, (c ((P + 1 + i : ℕ) : ℤ) * AddCircle.fourier ((P + 1 + i : ℕ) : ℤ) y +
+      c (-((P + 1 + i : ℕ) : ℤ)) * AddCircle.fourier (-((P + 1 + i : ℕ) : ℤ)) y) =
       partialSum c (P + k) y - partialSum c P y := by
   induction k with
   | zero => simp
@@ -50,12 +50,12 @@ theorem sum_Icc_eq_range (g : ℤ → ℂ) (p : ℤ) (k : ℕ) :
 theorem near_odd (c : ℤ → ℂ) (y : 𝕋) (M d : ℝ) (hd : 0 < d) (h : ∀ N : ℕ, ‖partialSum c N y‖ ≤ M)
     (j : ℤ) (hj : 1 ≤ j) (p q p' q' : ℤ) (h1 : ∀ n, cell d n = j ↔ p ≤ n ∧ n ≤ q)
     (h2 : ∀ n, cell d n = -j ↔ p' ≤ n ∧ n ≤ q') :
-    ‖∑ n ∈ Finset.Icc p q, c n * fourier n y +
-      ∑ n ∈ Finset.Icc p' q', c n * fourier n y‖ ≤
+    ‖∑ n ∈ Finset.Icc p q, c n * AddCircle.fourier n y +
+      ∑ n ∈ Finset.Icc p' q', c n * AddCircle.fourier n y‖ ≤
       2 * M := by
   have hM : 0 ≤ M := (norm_nonneg _).trans (h 0)
-  have e1 : ∑ n ∈ Finset.Icc p' q', c n * fourier n y =
-      ∑ n ∈ Finset.Icc p q, c (-n) * fourier (-n) y := by
+  have e1 : ∑ n ∈ Finset.Icc p' q', c n * AddCircle.fourier n y =
+      ∑ n ∈ Finset.Icc p q, c (-n) * AddCircle.fourier (-n) y := by
     refine Finset.sum_nbij' (fun n => -n) (fun n => -n) ?_ ?_ ?_ ?_ ?_
     · intro n hn
       rw [Finset.mem_Icc] at hn ⊢
@@ -80,10 +80,10 @@ theorem near_odd (c : ℤ → ℂ) (y : 𝕋) (M d : ℝ) (hd : 0 < d) (h : ∀ 
   obtain ⟨P, hP⟩ : ∃ P : ℕ, p = P + 1 := ⟨(p - 1).toNat, by omega⟩
   obtain ⟨k, hk⟩ : ∃ k : ℕ, q = p + k - 1 := ⟨(q - p + 1).toNat, by omega⟩
   rw [hk, sum_Icc_eq_range
-    (fun n => c n * fourier n y + c (-n) * fourier (-n) y)]
+    (fun n => c n * AddCircle.fourier n y + c (-n) * AddCircle.fourier (-n) y)]
   have := ps_diff c y P k
-  have e2 : ∑ i ∈ Finset.range k, (c (p + i) * fourier (p + i) y +
-      c (-(p + i)) * fourier (-(p + i)) y) =
+  have e2 : ∑ i ∈ Finset.range k, (c (p + i) * AddCircle.fourier (p + i) y +
+      c (-(p + i)) * AddCircle.fourier (-(p + i)) y) =
         partialSum c (P + k) y - partialSum c P y := by
     rw [← this]
     refine Finset.sum_congr rfl fun i _ => ?_
@@ -96,7 +96,7 @@ theorem near_odd (c : ℤ → ℂ) (y : 𝕋) (M d : ℝ) (hd : 0 < d) (h : ∀ 
 cell `0`, which is itself a partial sum. -/
 theorem centre (c : ℤ → ℂ) (y : 𝕋) (M d : ℝ) (h : ∀ N : ℕ, ‖partialSum c N y‖ ≤ M)
     (p q : ℤ) (h1 : ∀ n, cell d n = 0 ↔ p ≤ n ∧ n ≤ q) :
-    ‖∑ n ∈ Finset.Icc p q, c n * fourier n y‖ ≤ M := by
+    ‖∑ n ∈ Finset.Icc p q, c n * AddCircle.fourier n y‖ ≤ M := by
   have h0 := (h1 0).mp (by simp [cell])
   have hq := (h1 (-q)).mp (by rw [cell_neg, (h1 q).mpr ⟨by omega, le_rfl⟩, neg_zero])
   have hp := (h1 (-p)).mp (by rw [cell_neg, (h1 p).mpr ⟨le_rfl, by omega⟩, neg_zero])
@@ -142,7 +142,7 @@ theorem sin_bound (Zp Zm bp bm : ℂ) (ω M C₄ : ℝ) (h1 : ‖bp - Zp‖ ≤ 
 in the cell `j`, at a point `y`, is at least `ε` in absolute value for finitely many `j` only. -/
 theorem finite_large (S : PF) (d : ℝ) (hd : 0 < d) (y : 𝕋) (p q : ℤ → ℤ)
     (h1 : ∀ j n, cell d n = j ↔ p j ≤ n ∧ n ≤ q j) (ε : ℝ) (hε : 0 < ε) :
-    {j : ℤ | ε ≤ ‖∑ n ∈ Finset.Icc (p j) (q j), S n * fourier n y‖}.Finite := by
+    {j : ℤ | ε ≤ ‖∑ n ∈ Finset.Icc (p j) (q j), S n * AddCircle.fourier n y‖}.Finite := by
   have hpi := Real.two_pi_pos
   set K : ℝ := 2 * Real.pi / d + 1 with hK
   have hK0 : 0 < K := by positivity
@@ -155,13 +155,13 @@ theorem finite_large (S : PF) (d : ℝ) (hd : 0 < d) (y : 𝕋) (p q : ℤ → �
     exact hn
   refine (hfin.image (cell d)).subset fun j hj => ?_
   by_contra hne
-  have hsmall : ∀ n ∈ Finset.Icc (p j) (q j), ‖S n * fourier n y‖ ≤ ε / (2 * K) := by
+  have hsmall : ∀ n ∈ Finset.Icc (p j) (q j), ‖S n * AddCircle.fourier n y‖ ≤ ε / (2 * K) := by
     intro n hn
     rw [Finset.mem_Icc] at hn
     have hc := (h1 j n).mpr hn
     rw [norm_mul,
-      show ‖(fourier n y : ℂ)‖ = 1 by
-        rw [fourier_apply]; exact Circle.norm_coe _, mul_one]
+      show ‖(AddCircle.fourier n y : ℂ)‖ = 1 by
+        rw [AddCircle.fourier_apply]; exact Circle.norm_coe _, mul_one]
     by_contra h
     exact hne ⟨n, le_of_lt (not_le.mp h), hc⟩
   have hcard : ((Finset.Icc (p j) (q j)).card : ℝ) ≤ K := by
@@ -178,7 +178,7 @@ theorem finite_large (S : PF) (d : ℝ) (hd : 0 < d) (y : 𝕋) (p q : ℤ → �
       linarith
     · rw [Finset.Icc_eq_empty hpq, Finset.card_empty, Nat.cast_zero]
       exact hK0.le
-  have : ‖∑ n ∈ Finset.Icc (p j) (q j), S n * fourier n y‖ ≤ ε / 2 := by
+  have : ‖∑ n ∈ Finset.Icc (p j) (q j), S n * AddCircle.fourier n y‖ ≤ ε / 2 := by
     refine (norm_sum_le _ _).trans ((Finset.sum_le_sum hsmall).trans ?_)
     rw [Finset.sum_const, nsmul_eq_mul]
     calc _ ≤ K * (ε / (2 * K)) := mul_le_mul_of_nonneg_right hcard (by positivity)

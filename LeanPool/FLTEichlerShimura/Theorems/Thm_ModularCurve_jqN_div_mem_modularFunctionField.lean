@@ -271,7 +271,7 @@ private theorem ModularCurve.jqN_div_mem_modularFunctionField (M : ℕ) [NeZero 
     (((coeffEmb K).comp (qExpand ℚ (M * p))).comp (algebraMap F (LaurentSeries ℚ))).toAlgebra
   set A : Polynomial F := phiAtSeed data (⟨jqN (M * p), hjNmem⟩ : F) with hA
   let ι₀ : (IntermediateField.adjoin ℚ ({jq} : Set (LaurentSeries ℚ))) →+* F :=
-    { toFun := fun x => ⟨(x : LaurentSeries ℚ), hle x.2⟩
+    { toFun := fun x => ⟨(x : LaurentSeries ℚ), hle x.property⟩
       map_one' := rfl
       map_mul' := fun _ _ => rfl
       map_zero' := rfl
@@ -369,7 +369,7 @@ private theorem ModularCurve.jqN_div_mem_modularFunctionField (M : ℕ) [NeZero 
     ModularCurve.coeffMap_injective ((algebraMap ℚ K).injective)
   have hval : (f : LaurentSeries ℚ) = jqN M := qExpand_injective (M * p) (hemb hf')
   rw [← hval]
-  exact f.2
+  exact f.property
 
 end
 

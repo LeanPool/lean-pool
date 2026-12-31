@@ -106,7 +106,7 @@ nonempty. The bound holds for the Bienaymé measure of any offspring law. -/
 theorem lem_cut_graft (μ : PMF ℕ) (ℓ : ℕ) (E : Set PlaneTree) {I : Type*} [Fintype I]
     [Nonempty I] (Q : I → Set PlaneTree) (hQ : ∀ m, 0 < bienayme μ (Q m)) (R : Set MarkedTree)
     (hR : R ⊆ cutFamily ℓ) (τ : R → I)
-    (ha : ∀ A : R, ∀ S ∈ Q (τ A), A.1.graft S ∈ E)
+    (ha : ∀ A : R, ∀ S ∈ Q (τ A), A.val.graft S ∈ E)
     (hb : ∀ T : PlaneTree, ℓ + 1 ≤ T.vertexCount → T ∈ E → fringeAt T ℓ ∈ E →
       ∃ hA : cut ℓ T ∈ R, fringeAt T ℓ ∈ Q (τ ⟨cut ℓ T, hA⟩)) :
     bienayme μ {T | ℓ + 1 ≤ T.vertexCount ∧ T ∈ E ∧ ∃ U ∈ T.fringeTrees[ℓ]?, U ∈ E} ≤
@@ -138,7 +138,7 @@ theorem lem_cut_graft (μ : PMF ℕ) (ℓ : ℕ) (E : Set PlaneTree) {I : Type*}
 theorem lem_cut_graft_real (μ : PMF ℕ) (ℓ : ℕ) (E : Set PlaneTree) {I : Type*} [Fintype I]
     [Nonempty I] (Q : I → Set PlaneTree) (hQ : ∀ m, 0 < bienayme μ (Q m)) (R : Set MarkedTree)
     (hR : R ⊆ cutFamily ℓ) (τ : R → I)
-    (ha : ∀ A : R, ∀ S ∈ Q (τ A), A.1.graft S ∈ E)
+    (ha : ∀ A : R, ∀ S ∈ Q (τ A), A.val.graft S ∈ E)
     (hb : ∀ T : PlaneTree, ℓ + 1 ≤ T.vertexCount → T ∈ E → fringeAt T ℓ ∈ E →
       ∃ hA : cut ℓ T ∈ R, fringeAt T ℓ ∈ Q (τ ⟨cut ℓ T, hA⟩)) :
     (bienayme μ).real {T | ℓ + 1 ≤ T.vertexCount ∧ T ∈ E ∧ ∃ U ∈ T.fringeTrees[ℓ]?, U ∈ E} ≤

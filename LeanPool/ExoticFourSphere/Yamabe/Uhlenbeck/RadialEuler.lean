@@ -212,7 +212,7 @@ theorem BoundedDerivatives.of_apply [FiniteDimensional ℝ E] {J : Type} [Finite
     (h : ∀ j, BoundedDerivatives l s n fun i x => a i x (b j)) :
     BoundedDerivatives l s n a := by
   let := Fintype.ofFinite J
-  let L (j : J) := ContinuousLinearMap.smulRightL ℝ E F
+  let L (j : J) := ContinuousLinearMap.smulRightL ℝ ℝ ℝ E F
     (b.coord j).toContinuousLinearMap
   refine (BoundedDerivatives.sum hs .univ (fun j => (h j).linear (L j))).congr ?_
   refine Eventually.of_forall fun i x _ => ContinuousLinearMap.ext fun y => ?_

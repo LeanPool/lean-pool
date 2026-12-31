@@ -39,7 +39,7 @@ open RegularityStructures RegularityStructures.Phi43
 /-- **`q`-th moment of the regularised `Ξ`-coordinate of the random models.**  Uniform in
 `ε ∈ (0, 1]`, `t ∈ (0, 1]`, the base point `x`, the noise and the models. -/
 theorem regPi_noise_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκbar : κbar ≤ κ.1) {q : ℕ} (hq : 1 ≤ q) :
+    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκbar : κbar ≤ κ.val) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
       (Z : Ω → Model (phi43RegularityStructure κ) parabolicSemigroup),
@@ -71,7 +71,7 @@ theorem regPi_noise_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ
 /-- **`q`-th moment of the regularised `Ψ²`-coordinate of the random models.**  Uniform in
 `ε ∈ (0, 1]`, `t ∈ (0, 1]`, the base point `x`, the noise and the models. -/
 theorem regPi_psiSq_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκbar : κbar ≤ κ.1) {q : ℕ} (hq : 1 ≤ q) :
+    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκbar : κbar ≤ κ.val) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
       (Z : Ω → Model (phi43RegularityStructure κ) parabolicSemigroup),
@@ -98,12 +98,12 @@ theorem regPi_psiSq_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ
   have h : parabolicSemigroup.order = 4 := rfl
   rw [h, phi43RegularityStructure_deg]
   simp only [homogeneity]
-  linarith [hκbar, κ.2.1]
+  linarith [hκbar, κ.property.1]
 
 /-- **`q`-th moment of the regularised `Ψ³`-coordinate of the random models.**  Uniform in
 `ε ∈ (0, 1]`, `t ∈ (0, 1]`, the base point `x`, the noise and the models. -/
 theorem regPi_psiCube_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκbar : κbar ≤ κ.1) {q : ℕ} (hq : 1 ≤ q) :
+    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκbar : κbar ≤ κ.val) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
       (Z : Ω → Model (phi43RegularityStructure κ) parabolicSemigroup),
@@ -130,7 +130,7 @@ theorem regPi_psiCube_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → �
   have h : parabolicSemigroup.order = 4 := rfl
   rw [h, phi43RegularityStructure_deg]
   simp only [homogeneity]
-  linarith [hκbar, κ.2.1]
+  linarith [hκbar, κ.property.1]
 
 end RegularityStructures.Phi43
 

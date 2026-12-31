@@ -68,17 +68,17 @@ theorem tendsto_analyticCubeResolvent_of_tendsto (nu : PositiveShift)
   by_cases hx : x ∈ wholeSpaceCube d m
   · let hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
     let Fk : ℕ → ScalarL2 (wholeSpaceCube d m) := fun k =>
-      boundedMeasurableToScalarL2 hU ((hgk k).comp measurable_subtype_coe)
+      boundedMeasurableToScalarL2 hU ((hgk k).comp measurable_subtypeVal)
         (fun y => hgkC k y)
     let Fl : ScalarL2 (wholeSpaceCube d m) :=
-      boundedMeasurableToScalarL2 hU (hg.comp measurable_subtype_coe)
+      boundedMeasurableToScalarL2 hU (hg.comp measurable_subtypeVal)
         (fun y => hgC y)
     have hFk : ∀ k, Fk k =ᵐ[volumeMeasureOn (wholeSpaceCube d m)]
         domainExtension (gk k ∘ Subtype.val) := fun k =>
-      boundedMeasurableToScalarL2_coeFn hU ((hgk k).comp measurable_subtype_coe)
+      boundedMeasurableToScalarL2_coeFn hU ((hgk k).comp measurable_subtypeVal)
         (fun y => hgkC k y)
     have hFl := boundedMeasurableToScalarL2_coeFn hU
-      (hg.comp measurable_subtype_coe) (fun y => hgC y)
+      (hg.comp measurable_subtypeVal) (fun y => hgC y)
     have hpt : ∀ᵐ y ∂volumeMeasureOn (wholeSpaceCube d m),
         Tendsto (fun k => Fk k y) atTop (nhds (Fl y)) := by
       filter_upwards [ae_all_iff.2 hFk, hFl,
@@ -126,28 +126,28 @@ theorem analyticCubeResolvent_congr_ae (mu : PositiveShift) {f g : Vec d → ℝ
   · rw [analyticCubeResolvent, dite_eq_left hx, analyticCubeResolvent, dite_eq_left hx]
     let hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
     have hdatum : boundedMeasurableToScalarL2 hU
-        (hf.comp measurable_subtype_coe) (fun y => hfD y) =
+        (hf.comp measurable_subtypeVal) (fun y => hfD y) =
         boundedMeasurableToScalarL2 hU
-          (hg.comp measurable_subtype_coe) (fun y => hgE y) := by
+          (hg.comp measurable_subtypeVal) (fun y => hgE y) := by
       refine (Lp.ext_iff).2 ?_
       filter_upwards [boundedMeasurableToScalarL2_coeFn hU
-          (hf.comp measurable_subtype_coe) (fun y => hfD y),
+          (hf.comp measurable_subtypeVal) (fun y => hfD y),
         boundedMeasurableToScalarL2_coeFn hU
-          (hg.comp measurable_subtype_coe) (fun y => hgE y),
+          (hg.comp measurable_subtypeVal) (fun y => hgE y),
         ae_restrict_of_ae hfg,
         self_mem_ae_restrict hU.isOpen.measurableSet] with y h1 h2 h3 hy
       rw [h1, h2, domainExtension_of_mem hy, domainExtension_of_mem hy]
       exact h3
     refine continuousCoeffBoundedResolvent_eq_of_continuousOn_of_ae_eq A.a hU
       A.hnu A.hnu (A.cubeEllipticity m) A.hsymm (A.skewContinuousOnCube m) A.hd
-      mu (hg.comp measurable_subtype_coe) (fun y => hgE y)
+      mu (hg.comp measurable_subtypeVal) (fun y => hgE y)
       (continuousOn_continuousCoeffBoundedResolvent A.a hU A.hnu A.hnu
         (A.cubeEllipticity m) A.hsymm (A.skewContinuousOnCube m) A.hd mu
-        (hf.comp measurable_subtype_coe) (fun y => hfD y)) ?_ hx
+        (hf.comp measurable_subtypeVal) (fun y => hfD y)) ?_ hx
     rw [← hdatum]
     exact continuousCoeffBoundedResolvent_ae A.a hU A.hnu A.hnu
       (A.cubeEllipticity m) A.hsymm (A.skewContinuousOnCube m) A.hd mu
-      (hf.comp measurable_subtype_coe) (fun y => hfD y)
+      (hf.comp measurable_subtypeVal) (fun y => hfD y)
   · rw [analyticCubeResolvent, dite_eq_right hx, analyticCubeResolvent, dite_eq_right hx]
 
 /-- The minimal resolvent depends only on the almost-everywhere class of its

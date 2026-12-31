@@ -115,8 +115,8 @@ public theorem power_regular {f : ℍ → ℍ} (cf : Continuous f) (hf : Regular
       rintro ⟨t,x⟩
       apply h
       change ‖(1 - (t : ℝ)) • (x : ℍ)‖ ≤ 1
-      rw [norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr t.2.2), norm_S, mul_one]
-      exact sub_le_self _ t.2.1
+      rw [norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr t.property.2), norm_S, mul_one]
+      exact sub_le_self _ t.property.1
     push Not at h
     obtain ⟨p, hp, hp'⟩ := h
     obtain ⟨A, g, hi, cg, hg, gp, eq⟩ := peel cf hf hp'

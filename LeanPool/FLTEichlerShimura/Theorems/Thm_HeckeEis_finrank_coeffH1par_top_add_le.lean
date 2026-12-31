@@ -294,7 +294,7 @@ theorem E_injective : Function.Injective (E W) := by
   intro z w h
   rw [← sub_eq_zero]
   apply Subtype.ext
-  have hz := (z - w).2.1
+  have hz := (z - w).property.1
   have h1 : ((z - w : ↥(coeffParabolicCocycles W)) : ↥Gt → V) eS = 0 := by
     have := congrArg Prod.fst h; simpa [E, sub_eq_zero] using this
   have h2 : ((z - w : ↥(coeffParabolicCocycles W)) : ↥Gt → V) eU = 0 := by
@@ -309,7 +309,7 @@ def K : Submodule ℂ (V × V) :=
 omit hinv hcoinv in
 omit [FiniteDimensional ℂ V] in
 theorem E_mem_K (z : ↥(coeffParabolicCocycles W)) : E W z ∈ K W := by
-  have hz := z.2.1
+  have hz := z.property.1
   refine Submodule.mem_inf.mpr ⟨Submodule.mem_prod.mpr ⟨?_, ?_⟩, LinearMap.mem_ker.mpr ?_⟩
   · change (z : ↥Gt → V) eS ∈ LinearMap.ker (W eS + 1)
     rw [LinearMap.mem_ker, LinearMap.add_apply, one_apply_eq_self, add_comm]
@@ -320,7 +320,7 @@ theorem E_mem_K (z : ↥(coeffParabolicCocycles W)) : E W z ∈ K W := by
     exact z_eU_rel hneg hz
   · change Submodule.mkQ _ ((z : ↥Gt → V) eU - (z : ↥Gt → V) eS) = 0
     rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
-    obtain ⟨v, hv⟩ := z.2.2 eT trace_T_sq
+    obtain ⟨v, hv⟩ := z.property.2 eT trace_T_sq
     refine ⟨W eS ((z : ↥Gt → V) eU - (z : ↥Gt → V) eS), ⟨v, ?_⟩, ?_⟩
     · rw [hv]; exact z_eT hneg hz
     · change W eS (W eS ((z : ↥Gt → V) eU - (z : ↥Gt → V) eS)) = _
@@ -357,8 +357,9 @@ theorem finrank_K_add :
       congr 1; rw [hv]; abel
   have hker : Module.finrank ℂ ↥(LinearMap.ker δ') = Module.finrank ℂ ↥(K W) := by
     let e : ↥(LinearMap.ker δ') ≃ₗ[ℂ] ↥(K W) :=
-      { toFun := fun p => ⟨(p : ↥(Submodule.prod A B)), (p : ↥(Submodule.prod A B)).2, p.2⟩
-        invFun := fun q => ⟨⟨q, q.2.1⟩, q.2.2⟩
+      { toFun := fun p => ⟨(p : ↥(Submodule.prod A B)), (p : ↥(Submodule.prod A B)).property,
+          p.property⟩
+        invFun := fun q => ⟨⟨q, q.property.1⟩, q.property.2⟩
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl
         map_add' := fun _ _ => rfl
@@ -381,8 +382,8 @@ theorem finrank_K_add :
   have hprod : Module.finrank ℂ ↥(Submodule.prod A B) = Module.finrank ℂ ↥A + Module.finrank ℂ ↥B :=
     by
     let e2 : ↥(Submodule.prod A B) ≃ₗ[ℂ] (↥A × ↥B) :=
-      { toFun := fun x => (⟨x.1.1, x.2.1⟩, ⟨x.1.2, x.2.2⟩)
-        invFun := fun y => ⟨(y.1, y.2), y.1.2, y.2.2⟩
+      { toFun := fun x => (⟨x.val.1, x.property.1⟩, ⟨x.val.2, x.property.2⟩)
+        invFun := fun y => ⟨(y.1, y.2), y.1.property, y.2.property⟩
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl
         map_add' := fun _ _ => rfl

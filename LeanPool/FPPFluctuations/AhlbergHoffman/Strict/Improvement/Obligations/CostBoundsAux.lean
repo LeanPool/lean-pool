@@ -43,12 +43,12 @@ theorem costBounds_main
         ∫⁻ x, U x ∂(worldLaw P π.U Λ) ≤ ENNReal.ofReal (C * π.value) ∧
         ∀ᵐ x ∂(worldLaw P π.U Λ),
           (∀ c ∈ S, ∀ u u' : ℝ,
-            lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
-            lo c ≤ (copyWalk π c x).1.2 u' → (copyWalk π c x).1.2 u' ≤ hi c →
+            lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
+            lo c ≤ (copyWalk π c x).val.2 u' → (copyWalk π c x).val.2 u' ≤ hi c →
             ENNReal.ofReal |correctedCost π c x u u'| ≤ U x) ∧
           (∀ c ∈ S, ∀ c' ∈ S, ∀ u u' : ℝ,
-            lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
-            lo c' ≤ (copyWalk π c' x).1.2 u' → (copyWalk π c' x).1.2 u' ≤ hi c' →
+            lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
+            lo c' ≤ (copyWalk π c' x).val.2 u' → (copyWalk π c' x).val.2 u' ≤ hi c' →
             walkPoint (copyWalk π c x) u = walkPoint (copyWalk π c' x) u' →
             ENNReal.ofReal |gaugeAt π c x u - gaugeAt π c' x u'| ≤ U x) := by
   classical

@@ -45,14 +45,14 @@ variable (K : Type*) [Field K] [NumberField K]
 
 /-- The finite polynomial inverse of the local ideal-norm Euler factor. -/
 noncomputable def idealLocalEulerPolynomial (p : ℕ) : ℝ[X] :=
-  weightedEulerPolynomial (fun P : primeIdealSupport K p => P.1.inertiaDeg ℤ)
+  weightedEulerPolynomial (fun P : primeIdealSupport K p => P.val.inertiaDeg ℤ)
 
 theorem idealNormArithmetic_series_mul_euler {p : ℕ} (hp : p.Prime) :
     arithmeticPrimeSeries (idealNormArithmetic K) p * (idealLocalEulerPolynomial K p : PowerSeries
         ℝ) = 1 := by
   ext k
-  let w : primeIdealSupport K p → ℕ := fun P => P.1.inertiaDeg ℤ
-  have hw (P : primeIdealSupport K p) : 0 < w P := primeIdealSupport_inertiaDeg_pos hp P.2
+  let w : primeIdealSupport K p → ℕ := fun P => P.val.inertiaDeg ℤ
+  have hw (P : primeIdealSupport K p) : 0 < w P := primeIdealSupport_inertiaDeg_pos hp P.property
   have H := weightedGeometricPolynomial_mul_euler_coeff w hw (le_refl k)
   rw [← Polynomial.coeff_coe] at H
   have HE : PowerSeries.coeff k

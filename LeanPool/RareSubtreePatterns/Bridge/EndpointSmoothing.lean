@@ -704,12 +704,12 @@ theorem image_cycGap_compl_cycNbhd {M n : ℕ} (hM : 0 < M) (i : Fin n) :
     Finset.mem_Icc]
   constructor
   · rintro ⟨j, hj, rfl⟩
-    have := i.2
-    have := j.2
+    have := i.isLt
+    have := j.isLt
     unfold cycGap cycDist at *
     split_ifs at * <;> omega
   · rintro ⟨h1, h2⟩
-    have hi := i.2
+    have hi := i.isLt
     by_cases hig : (i : ℕ) + g < n
     · refine ⟨⟨i + g, hig⟩, ?_, ?_⟩
       · simp only [cycDist]
@@ -738,10 +738,10 @@ theorem sum_compl_cycNbhd_indicator (G : PlaneTree → Prop) {M n : ℕ} (hM : 0
     intro j _
     change _ = (markSet G M).indicator (1 : List ℤ → ℕ)
       (((List.ofFn ω).rotate i).rotate (cycGap n i j))
-    rw [rotate_rotate_cycGap List.length_ofFn i.2 j.2]
+    rw [rotate_rotate_cycGap List.length_ofFn i.isLt j.isLt]
     exact (indicator_markSet_eq G M (fun ω : Fin n → ℤ => (List.ofFn ω).rotate j) ω).symm
   rw [Finset.sum_congr rfl h1, ← Finset.sum_image (f := F)
-    (fun j _ j' _ h => Fin.ext (cycGap_inj_right i.2 j.2 j'.2 h)),
+    (fun j _ j' _ h => Fin.ext (cycGap_inj_right i.isLt j.isLt j'.isLt h)),
     image_cycGap_compl_cycNbhd hM i, ← Finset.Ico_add_one_right_eq_Icc,
     Finset.sum_Ico_eq_sum_range]
   unfold windowCount

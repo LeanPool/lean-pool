@@ -563,8 +563,8 @@ theorem core_old {L : List (ℝ → ℂ)} {i : ι} {δ : ℝ → ℂ} (hc : Ch V
       b1, ⟨T.M.old hc' b2, b3, fun t h0 h1 h => ?_⟩,
       ⟨G, ⟨g1.cont, g1.mem, g1.src, g1.tgt⟩, g2, g3⟩⟩
   have ht : (t : ℝ) ∈ Ioo (0 : ℝ) 1 :=
-    ⟨lt_of_le_of_ne t.2.1 fun h => h0 (Subtype.ext h.symm),
-      lt_of_le_of_ne t.2.2 fun h => h1 (Subtype.ext h)⟩
+    ⟨lt_of_le_of_ne t.property.1 fun h => h0 (Subtype.ext h.symm),
+      lt_of_le_of_ne t.property.2 fun h => h1 (Subtype.ext h)⟩
   have := g1.mem 0 i0 _ ht
   rw [g2 _ ht, AlignM.op_coe] at this
   exact this h

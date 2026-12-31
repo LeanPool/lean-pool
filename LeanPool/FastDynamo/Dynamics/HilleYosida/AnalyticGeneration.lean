@@ -13,6 +13,7 @@ public import LeanPool.FastDynamo.Dynamics.HilleYosida.Semigroup
 public import LeanPool.FastDynamo.Dynamics.StrongSolutionUniqueness
 public import Mathlib.Analysis.Complex.LocallyUniformLimit
 public import Mathlib.Analysis.LocallyConvex.Barrelled
+public import Mathlib.Topology.Baire.CompleteMetrizable
 public import LeanPool.FastDynamo.Operator.StrongHolomorphy
 
 /-!

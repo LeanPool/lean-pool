@@ -79,7 +79,7 @@ theorem actual_centered_pair_increment_symmetries
     simp only [ProbabilityMeasure.toMeasure_map]
     convert h.symm using 1 <;> congr 1
     funext L
-    simp only [Function.comp_def, D, T, proj, Fin.val_last, ContinuousMap.add_apply,
+    simp only [Function.comp_def, D, T, proj, Fin.val_last, add_apply,
       ContinuousMap.comp_apply, ContinuousMap.coe_mk, sub_self, add_sub_cancel_left]
     ring
   constructor

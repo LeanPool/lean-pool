@@ -363,7 +363,7 @@ theorem rootClauseBTop_htrShom {M : ABKModel d} {m0 : ℤ}
   have hrw : (4 : ℝ) * (3 : ℝ) ^ (M.gamma * ((m : ℝ) - (ks : ℝ))) =
       rootClauseBTopKs M.gamma m ks := rfl
   rw [hrw] at hgrowth
-  exact inv_le_mul_inv_of_le_mul (Annealed.sigmaBar M ks).2 (Annealed.sigmaBar M m).2
+  exact inv_le_mul_inv_of_le_mul (Annealed.sigmaBar M ks).property (Annealed.sigmaBar M m).property
     hgrowth
 
 end

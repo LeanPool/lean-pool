@@ -226,7 +226,7 @@ theorem e44_trace_numeric_absorption
       calc
         X ^ n ≤ (Real.exp X) ^ n :=
           by exact pow_le_pow_left₀ hXnonneg hXexp0 n
-        _ = Real.exp (nr * X) := by rw [← Real.exp_nat_mul]
+        _ = Real.exp (nr * X) := by rw [← Real.exp_natCast_mul]
     have hMpow : M * X ^ n ≤ Real.exp (M + nr * X) := by
       calc
         M * X ^ n ≤ Real.exp M * Real.exp (nr * X) :=

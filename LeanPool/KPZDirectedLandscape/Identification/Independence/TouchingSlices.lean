@@ -39,7 +39,7 @@ open scoped Topology
 family in `u`. -/
 @[expose] def touchSlicePoints (t : ℝ) : C({u : ℝ // u < t}, C(ℝ × ℝ, R4up)) :=
   ContinuousMap.curry
-    ⟨fun p : {u : ℝ // u < t} × (ℝ × ℝ) => ⟨(p.2.1, p.1.1, p.2.2, t), p.1.2⟩, by fun_prop⟩
+    ⟨fun p : {u : ℝ // u < t} × (ℝ × ℝ) => ⟨(p.2.1, p.1.val, p.2.2, t), p.1.property⟩, by fun_prop⟩
 
 /-- The host's two-time slice is the composition with `touchSlicePoints`. -/
 theorem touchSlice_eq_comp (K : Field) {s t : ℝ} (hst : s < t) :

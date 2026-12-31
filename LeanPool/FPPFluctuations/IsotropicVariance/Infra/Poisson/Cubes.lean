@@ -81,12 +81,12 @@ noncomputable def cubeUniform {d : ℕ} (z : Fin d → ℤ) : Measure (cube z) :
 instance cubeUniform.isProbabilityMeasure {d : ℕ} (z : Fin d → ℤ) :
     IsProbabilityMeasure (cubeUniform z) := by
   constructor
-  rw [cubeUniform, comap_subtype_coe_apply (measurableSet_cube z),
+  rw [cubeUniform, comap_subtypeVal_apply (measurableSet_cube z),
     Set.image_univ, Subtype.range_coe, volume_cube]
 
 /-- Mapping the cube's uniform measure into space gives restricted Lebesgue measure. -/
 theorem map_cubeUniform {d : ℕ} (z : Fin d → ℤ) :
     (cubeUniform z).map Subtype.val = volume.restrict (cube z) :=
-  map_comap_subtype_coe (measurableSet_cube z) volume
+  map_comap_subtypeVal (measurableSet_cube z) volume
 
 end IsotropicVariance.Infra.Poisson

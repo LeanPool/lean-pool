@@ -29,7 +29,7 @@ abbrev records (w p n : ℕ) := Fmt.pi (fun _ : P.Slot => Fragments.Input w p n)
 open scoped Classical in
 /-- Evaluates `Fragments.runs i.1.1.val (P.localWidth k d i) (x i.2.val)` at the input `i`. -/
 def distribute (x : (P.records w p n).obj) : (P.intervals k d (fun _ => n)).obj :=
-  fun i => Fragments.runs i.1.1.val (P.localWidth k d i) (x i.2.val)
+  fun i => Fragments.runs i.1.val.val (P.localWidth k d i) (x i.2.val)
 
 namespace Links
 variable {P} (L : P.Links k d) (hd : d ≤ 2 ^ p) (x : (P.records w p n).obj)
@@ -53,7 +53,7 @@ structure Pieces : Prop where
 
 open scoped Classical in
 /-- The quantity computed by `2 ^ i.1.val * (L.location i e).2.val`. -/
-def base (i : P.Level k d) (e : L.At i × Bool) := 2 ^ i.1.val * (L.location i e).2.val
+def base (i : P.Level k d) (e : L.At i × Bool) := 2 ^ i.val.val * (L.location i e).2.val
 
 open scoped Classical in
 /-- The value specified by `(e.1.val, e.2)`. -/
@@ -70,7 +70,8 @@ open scoped Classical in
 theorem end_lt (L : P.Links k d) (i : P.Level k d) (e : L.At i × Bool) :
     L.base i e + L.length e.1.val < 2 ^ (P.depth (L.site i e).val + 1) := by
   have hb := L.lane_end i e
-  have he : L.depth e.1.val = i.1.val := congrArg (fun i : P.Level k d => i.1.val) e.1.2.1
+  have he : L.depth e.1.val = i.val.val :=
+      congrArg (fun i : P.Level k d => i.val.val) e.1.property.1
   have hf := L.fits e.1.val
   rw [he] at hf
   simp only [mul_add, mul_one] at hb
@@ -104,7 +105,7 @@ theorem Pieces.shifted {i : P.Endpoint k d} {a : B n} {e : L.At i.1 × Bool}
   change _ < 2 ^ P.localWidth k d i at hend
   have h₁ : ((x i.2.val).2 a).2.1.val + L.base i.1 e < 2 ^ P.localWidth k d i := by omega
   have h₂ : ((x i.2.val).2 a).2.2.1.val < 2 ^ P.localWidth k d i := by omega
-  have hv := Fragments.adjust_val i.1.1.val (P.localWidth k d i) (Fragments.items (x i.2.val) a)
+  have hv := Fragments.adjust_val i.1.val.val (P.localWidth k d i) (Fragments.items (x i.2.val) a)
   have eq : (Fragments.items (x i.2.val) a).1 = PackRank.lanes (x i.2.val).1 (L.portName hd (L.pair
     e)) :=
     congrArg (PackRank.lanes (x i.2.val).1) he.2
@@ -117,10 +118,10 @@ open scoped Classical in
 theorem Pieces.active (i : P.Endpoint k d) (a : B n) (hu : 0 < (P.distribute x i a).2.1.val) :
     ∃ e, L.assigned hd x i a e := by
   let u := (x i.2.val).2 a
-  have hv := (Fragments.adjust_val i.1.1.val (P.localWidth k d i) (Fragments.items (x i.2.val)
+  have hv := (Fragments.adjust_val i.1.val.val (P.localWidth k d i) (Fragments.items (x i.2.val)
     a)).2.1
   change (P.distribute x i a).2.1.val =
-    if Nat.clog 2 ((x i.2.val).1 u.1).val = i.1.1.val then u.2.2.1.val % _ else 0 at hv
+    if Nat.clog 2 ((x i.2.val).1 u.1).val = i.1.val.val then u.2.2.1.val % _ else 0 at hv
   split at hv
   swap
   · omega
@@ -155,7 +156,7 @@ variable {A D : Format} {P : Bank A D} {k d p w n : ℕ}
 
 open scoped Classical in
 private def interval (L : P.Links k d) {i : P.Level k d} (e : L.At i × Bool) (t : ℕ) :=
-  L.base i e ≤ t ∧ t < L.base i e + 2 ^ i.1.val
+  L.base i e ≤ t ∧ t < L.base i e + 2 ^ i.val.val
 
 open scoped Classical in
 private theorem lane_eq {q : ℕ} {i : P.Level k d} {a b : L.At i × Bool}
@@ -164,11 +165,11 @@ private theorem lane_eq {q : ℕ} {i : P.Level k d} {a b : L.At i × Bool}
   have ht : (L.location i a).2.val = (L.location i b).2.val := by
     unfold interval base at ha hb
     rcases lt_trichotomy (L.location i a).2.val (L.location i b).2.val with h | h | h
-    · have := Nat.mul_le_mul_left (2 ^ i.1.val) (Nat.succ_le_of_lt h)
+    · have := Nat.mul_le_mul_left (2 ^ i.val.val) (Nat.succ_le_of_lt h)
       rw [Nat.mul_succ] at this
       omega
     · exact h
-    · have := Nat.mul_le_mul_left (2 ^ i.1.val) (Nat.succ_le_of_lt h)
+    · have := Nat.mul_le_mul_left (2 ^ i.val.val) (Nat.succ_le_of_lt h)
       rw [Nat.mul_succ] at this
       omega
   exact (L.location i).injective (Sigma.ext hf ((Fin.heq_ext_iff (congrArg (P.lanes d _) hf)).mpr
@@ -184,8 +185,9 @@ private theorem Pieces.logical (i : P.Endpoint k d) (a : B n) (t : ℕ)
   obtain ⟨e, he⟩ := h.active i a (by omega)
   obtain ⟨h₁, h₂, _⟩ := h.shifted he
   rw [h₁, h₂] at hc
-  have hlen : L.length e.1.val ≤ 2 ^ i.1.1.val := by
-    have he : L.depth e.1.val = i.1.1.val := congrArg (fun j : P.Level k d => j.1.val) e.1.2.1
+  have hlen : L.length e.1.val ≤ 2 ^ i.1.val.val := by
+    have he : L.depth e.1.val = i.1.val.val :=
+        congrArg (fun j : P.Level k d => j.val.val) e.1.property.1
     rw [← he]
     exact L.fits _
   have hb := h.bound he
@@ -286,9 +288,9 @@ theorem distribute_net {F : Type} [Field F] {u : ℕ} {L : Set (Table F)}
   let b := n + 4 * w + 2 * p + k + 2
   have hd (i : P.Endpoint k d) : Map F u L (Fragments.Input w p n) (.vec n (Intervals.span
     (P.localWidth k d i)))
-      (Fragments.runs i.1.1.val (P.localWidth k d i)) (4 * (2 ^ max p n * (100 + b) ^ 118)) := by
-    obtain ⟨s, hs, ht⟩ := Fragments.cheap F (p := p) (n := n) (w := w) (b := b) i.1.1.val
-      (P.localWidth k d i) (by unfold b; have := i.1.1.isLt; omega)
+      (Fragments.runs i.1.val.val (P.localWidth k d i)) (4 * (2 ^ max p n * (100 + b) ^ 118)) := by
+    obtain ⟨s, hs, ht⟩ := Fragments.cheap F (p := p) (n := n) (w := w) (b := b) i.1.val.val
+      (P.localWidth k d i) (by unfold b; have := i.1.val.isLt; omega)
       (by unfold b localWidth; have := hk i.2.val; omega)
     exact (Map.circuit hu hs).mono (by omega)
   have he := ((Map.circuit (L := L) hu hc).comp (Map.family hd))
@@ -360,7 +362,7 @@ theorem Fits.destination (h : Fits L hd v) (e : L.links.At i) :
 
 open scoped Classical in
 theorem Fits.active (h : Fits L hd v) (a : B (m + p)) :
-    PeerLayout.active i.1.val v.1.1 a = true ↔ ∃ e : L.links.At i, post hd (L.src e.val) = a := by
+    PeerLayout.active i.val.val v.1.1 a = true ↔ ∃ e : L.links.At i, post hd (L.src e.val) = a := by
   simp only [PeerLayout.active, enabled, decide_eq_true_eq]
   constructor
   · rintro ⟨hp, he⟩
@@ -371,14 +373,15 @@ theorem Fits.active (h : Fits L hd v) (a : B (m + p)) :
   · rintro ⟨e, rfl⟩
     simp only [post, Equiv.apply_symm_apply]
     rw [h.send e.val]
-    exact ⟨e.2.2, congrArg (fun i : (bank).Level (max k k') d => i.1.val) e.2.1⟩
+    exact ⟨e.property.2, congrArg (fun i : (bank).Level (max k k') d => i.val.val) e.property.1⟩
 
 open scoped Classical in
 private theorem Fits.rows_at (h : Fits L hd v) (e : L.links.At i) (z : B 1) :
-    rows n b i.1.val v ((Match.rowIndex (m + p) 1).symm (post hd (L.src e.val), z)) =
+    rows n b i.val.val v ((Match.rowIndex (m + p) 1).symm (post hd (L.src e.val), z)) =
       L.links.descriptor i H hd (e, decide (z ≠ 0)) := by
   have ha := (h.active i _).mpr ⟨e, rfl⟩
-  simp only [rows, Equiv.apply_symm_apply, ha, h.peer e.val e.2.2, h.source i e, h.destination i e]
+  simp only [rows, Equiv.apply_symm_apply, ha, h.peer e.val e.property.2, h.source i e,
+      h.destination i e]
   by_cases hz : z = 0 <;> simp [hz, Bank.Links.descriptor, Bank.Links.opposite]
 
 open scoped Classical in
@@ -658,7 +661,7 @@ private theorem level_cost (F : Type) [Field F] (hd : d ≤ 2 ^ p)
     simp only [Peers.desc, Format.width_pair]
     change 1 + (K.width + K.width) ≤ _
     omega
-  have gen := cheap_rows F h₁ h₂ h₃ h₄ i.1.val
+  have gen := cheap_rows F h₁ h₂ h₃ h₄ i.val.val
   have hn : Peers.height (m + p + 1) q K ≤ n := max_le h₁ (max_le hq hK)
   have ht : Peers.width (m + p + 1) q K ≤ t := by unfold Peers.width; omega
   let tab := (P m V k m' V' k').portTable i (host _ _ _ _ _ _) hd
@@ -700,7 +703,7 @@ theorem realize {F : Type} [Field F] {u : ℕ} {L : Set (Table F)} (hu : 3 ≤ u
     have ht : r ≤ C := (Nat.le_add_left _ _).trans hb
     exact H.mono (Nat.mul_le_mul_left 4 ht)
   have hI : Fintype.card I ≤ max k k' + 1 := by
-    let f : Z.Levels → Fin (max k k' + 1) := fun i => i.1
+    let f : Z.Levels → Fin (max k k' + 1) := fun i => i.val
     have hf : Function.Injective f := Subtype.val_injective
     simpa only [Fintype.card_fin] using Fintype.card_le_of_injective f hf
   have hA : A.width ≤ C := by

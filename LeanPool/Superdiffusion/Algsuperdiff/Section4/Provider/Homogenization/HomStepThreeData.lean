@@ -240,8 +240,7 @@ theorem memWsp_of_holderHalf {m : ℤ} {K s : ℝ} {f : Vec d → E} (hd : 1 ≤
     Gagliardo.MemWsp (originCube d m) s 2 f := by
   have hid := normalizedGagliardoESeminormOn_openCubeSet (originCube d m) s f
   have hbound := normalizedGagliardoESeminormOn_cube_le (E := E) hd hs0 hs hK hf
-  change eLpNorm (Gagliardo.gagliardoKernel s 2 f) 2
-    (Gagliardo.gagliardoCubeMeasure (originCube d m)) < ⊤
+  refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr ?_
   rw [← Gagliardo.Internal.cubeGagliardoESeminorm_def, ← hid]
   exact lt_of_le_of_lt hbound ENNReal.ofReal_lt_top
 

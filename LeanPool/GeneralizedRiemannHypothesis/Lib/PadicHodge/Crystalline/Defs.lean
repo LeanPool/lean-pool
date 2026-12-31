@@ -104,12 +104,12 @@ abbrev IsPotCrys := IsAdmissible ρ (nearOne Γ)
 /-- The element y of C_p⊗T (tensor product over Z_p) has Hodge–Tate weight u: (j(g)⊗ρ(g))y =
 χ(j(g))^(−u)·y for all g in Γ, with χ the p-adic cyclotomic character. -/
 def HasHodgeTateWeight y := ∀ g, tensorAction ℂ_[p] (toGp g) (ρ g) y =
-  (cyclotomicGp (toGp g) ^ (-u)).1 • y
+  (cyclotomicGp (toGp g) ^ (-u)).val • y
 
 /-- For γ from R to C_p and integer u, the QBar_p-space of γ-semilinear f: T→C_p with, for each x,
 f(gx) = χ(g)^(−u)·g f(x) for g near 1. -/
 def hodgeTateMaps : Submodule (PadicAlgCl p) (T →ₛₗ[toRingHom γ] ℂ_[p]) :=
-  ⟨⟨⟨{f | ∀ x, ∀ᶠ g in _, f (ρ g x) = (χ g ^ (-u)).1 • toGp g • f x}, fun h k x ↦
+  ⟨⟨⟨{f | ∀ x, ∀ᶠ g in _, f (ρ g x) = (χ g ^ (-u)).val • toGp g • f x}, fun h k x ↦
   (h x).mp ((k x).mp (by simp_all))⟩, by simp⟩, fun c _ h x ↦ (h x).mp
   ((eventually_nearOne_apply_eq Γ c).mp (by simp_all [Algebra.smul_def c, ← PadicComplex.coe_eq]))⟩
 

@@ -72,7 +72,7 @@ theorem boundedPerronUniqueness
   have hbd : BddAbove S := by
     refine ⟨Mw + Mz, ?_⟩
     rintro b ⟨t, rfl⟩
-    exact (norm_sub_le _ _).trans (add_le_add (hwM t t.2) (hzM t t.2))
+    exact (norm_sub_le _ _).trans (add_le_add (hwM t t.property) (hzM t t.property))
   have hD (t : ℝ) (ht : t ∈ Ici (0 : ℝ)) : ‖w t - z t‖ ≤ D :=
     le_csSup hbd ⟨⟨t, ht⟩, rfl⟩
   have hD0 : 0 ≤ D := (norm_nonneg (w 0 - z 0)).trans (hD 0 (by simp))
@@ -156,7 +156,7 @@ theorem boundedPerronUniqueness
   have hcontract : D ≤ max ((ell : ℝ) / mu) ((ell : ℝ) / lam) * D := by
     apply csSup_le hne
     rintro b ⟨t, rfl⟩
-    exact hpoint t t.2
+    exact hpoint t t.property
   have hzero : D = 0 := by
     by_contra hn
     have hpos : 0 < D := lt_of_le_of_ne hD0 (Ne.symm hn)

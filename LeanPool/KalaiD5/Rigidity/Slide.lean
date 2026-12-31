@@ -43,7 +43,7 @@ sends a load on `S ∪ {v}` to the load `w_y ↦ F(y) / t_y`, balanced at `v`. -
 private noncomputable def slideLoad (v : E) (t : E → ℝ) (S : Finset E) :
     (E →₀ E) →ₗ[ℝ] (E →₀ E) :=
   ∑ y ∈ S, ((t y)⁻¹ • (Finsupp.lsingle (lineMap v y (t y)) - Finsupp.lsingle v)) ∘ₗ
-    Finsupp.lapply y
+    FunLike.evalLinearMap ℝ (E →₀ E) y
 
 /-- `slideLoad` as an explicit sum over `S`. -/
 private theorem slideLoad_apply (v : E) (t : E → ℝ) (S : Finset E) (F : E →₀ E) :
@@ -112,7 +112,7 @@ private theorem slideLoad_barRow_pair {x y : E} (hx : x ∈ S) (hy : y ∈ S)
   ext z
   by_cases hzx : z = wx
   · rw [hzx]
-    simp only [Finsupp.single_sub, Finsupp.coe_add, Finsupp.coe_smul, Finsupp.coe_sub,
+    simp only [Finsupp.single_sub, FunLike.coe_add, FunLike.coe_smul, FunLike.coe_sub,
       Pi.add_apply, Pi.smul_apply, Pi.sub_apply, Finsupp.single_eq_same, ne_eq, hxv,
       not_false_eq_true, Finsupp.single_eq_of_ne, sub_self, sub_zero, hxy, smul_zero, add_zero,
       smul_add, zero_add]
@@ -120,7 +120,7 @@ private theorem slideLoad_barRow_pair {x y : E} (hx : x ∈ S) (hy : y ∈ S)
     match_scalars <;> field_simp <;> ring
   by_cases hzy : z = wy
   · rw [hzy]
-    simp only [Finsupp.single_sub, Finsupp.coe_add, Finsupp.coe_smul, Finsupp.coe_sub,
+    simp only [Finsupp.single_sub, FunLike.coe_add, FunLike.coe_smul, FunLike.coe_sub,
       Pi.add_apply, Pi.smul_apply, Pi.sub_apply, ne_eq, hxy.symm, not_false_eq_true,
       Finsupp.single_eq_of_ne, sub_self, hyv, smul_zero, Finsupp.single_eq_same, sub_zero,
       zero_add, smul_add, add_zero]
@@ -128,7 +128,7 @@ private theorem slideLoad_barRow_pair {x y : E} (hx : x ∈ S) (hy : y ∈ S)
     match_scalars <;> field_simp <;> ring
   by_cases hzv : z = v
   · rw [hzv]
-    simp only [Finsupp.single_sub, Finsupp.coe_add, Finsupp.coe_smul, Finsupp.coe_sub,
+    simp only [Finsupp.single_sub, FunLike.coe_add, FunLike.coe_smul, FunLike.coe_sub,
       Pi.add_apply, Pi.smul_apply, Pi.sub_apply, ne_eq, hxv.symm, not_false_eq_true,
       Finsupp.single_eq_of_ne, sub_self, Finsupp.single_eq_same, zero_sub, neg_sub, hyv.symm,
       smul_add, smul_zero, add_zero, zero_add]
@@ -140,7 +140,7 @@ private theorem slideLoad_barRow_pair {x y : E} (hx : x ∈ S) (hy : y ∈ S)
 private theorem slideLoad_apply_lineMap (hinj : Set.InjOn (fun y => lineMap v y (t y)) S)
     (hne : ∀ y ∈ S, lineMap v y (t y) ≠ v) {y₀ : E} (hy₀ : y₀ ∈ S) (F : E →₀ E) :
     slideLoad v t S F (lineMap v y₀ (t y₀)) = (t y₀)⁻¹ • F y₀ := by
-  rw [slideLoad_apply, Finsupp.finsetSum_apply, Finset.sum_eq_single y₀]
+  rw [slideLoad_apply, sum_apply, Finset.sum_eq_single y₀]
   · simp [(hne y₀ hy₀).symm]
   · intro y hy hyy₀
     have h1 : lineMap v y₀ (t y₀) ≠ lineMap v y (t y) := fun h => hyy₀ (hinj hy hy₀ h.symm)
@@ -156,14 +156,14 @@ private theorem eq_zero_of_slideLoad_eq_zero (hinj : Set.InjOn (fun y => lineMap
   classical
   have hy : ∀ y ∈ S, F y = 0 := fun y hy => by
     have h1 := slideLoad_apply_lineMap hinj hne hy F
-    rw [h, Finsupp.zero_apply] at h1
+    rw [h, zero_apply] at h1
     rwa [eq_comm, smul_eq_zero, or_iff_right (inv_ne_zero (ht y hy))] at h1
   have hFeq : F = Finsupp.single v (F v) := by
     ext z
     by_cases hz : z = v
     · subst hz
       simp
-    · rw [Finsupp.single_apply, ite_eq_right_iff.2 fun h' => absurd h'.symm hz]
+    · rw [Finsupp.single_apply, ite_eq_right hz]
       by_contra hFz
       have hzS := (Finsupp.mem_support_iff.2 hFz)
       rcases (mem_eqLoads_iff.1 hF).1 hzS with h' | h'
@@ -232,7 +232,7 @@ private theorem slideLoad_barRow_mem {Y : Set E} {B₀ : Set (Sym2 E)}
     Submodule.subset_span ⟨_, Or.inr ⟨y, hy, rfl⟩, rfl⟩
   rcases he with he | ⟨y, hy, rfl⟩
   · induction e using Sym2.ind with
-    | h x y =>
+    | mk x y =>
       have hx : x ∈ Y := hB₀ _ he x (Sym2.mem_mk_left x y)
       have hy : y ∈ Y := hB₀ _ he y (Sym2.mem_mk_right x y)
       by_cases hxy : x = y
@@ -278,7 +278,7 @@ theorem rowspace_slide_eq_eqLoads {v : E} {Y : Set E} (hY : Y.Finite) (hvY : v �
     refine rowspace_le_eqLoads ?_
     rintro e (⟨e', he', rfl⟩ | ⟨y, hy, rfl⟩) z hz
     · induction e' using Sym2.ind with
-      | h x y =>
+      | mk x y =>
         rw [Sym2.map_mk, Sym2.mem_iff] at hz
         rcases hz with rfl | rfl
         · exact mem_insert_of_mem _ ⟨x, hB₀ _ he' x (Sym2.mem_mk_left x y), rfl⟩
@@ -295,7 +295,7 @@ theorem rowspace_slide_eq_eqLoads {v : E} {Y : Set E} (hY : Y.Finite) (hvY : v �
   have hinjΛ : Function.Injective ((slideLoad v t S).domRestrict (eqLoads (insert v Y))) := by
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     intro F hF
-    have hF' : (F : E →₀ E) ∈ eqLoads (insert v (S : Set E)) := by rw [hS]; exact F.2
+    have hF' : (F : E →₀ E) ∈ eqLoads (insert v (S : Set E)) := by rw [hS]; exact F.property
     exact Subtype.ext (eq_zero_of_slideLoad_eq_zero hinjS hneS htS hF' hF)
   have hfin : finrank ℝ ((eqLoads (insert v Y)).map (slideLoad v t S)) =
       finrank ℝ (eqLoads (insert v Y)) := by

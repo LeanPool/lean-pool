@@ -245,7 +245,8 @@ private lemma memLp_of_memLp_two_and_top {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp_to
     (hq_ge2 : (2 : ℝ) ≤ p.toReal) {h : ℂ → ℂ} (h2 : MemLp h 2 volume)
     (hinf : MemLp h ∞ volume) : MemLp h p volume := by
   have hq_pos := ENNReal.toReal_pos hp0 hp_top
-  rw [MemLp, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp0 hp_top h2.aestronglyMeasurable]
+  rw [memLp_iff_eLpNorm_of_ne_zero hp0,
+    eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp0 hp_top h2.aestronglyMeasurable]
   set C : ℝ≥0∞ := eLpNormEssSup h volume with hC_def
   have hC_top : C ≠ ⊤ := by
     rw [hC_def, ← eLpNorm_exponent_top h2.aestronglyMeasurable]; exact hinf.eLpNorm_lt_top.ne
@@ -333,7 +334,8 @@ lemma eLpNorm_czOperator_beurling_Lp_high {p p' : ℝ≥0∞} (hp2 : 2 < p) (hp_
     have hhLp : MemLp h p volume := hh.memLp p
     -- `czOp r h ∈ L² ∩ L∞ ⊆ Lᵖ`.
     have hczL2 : MemLp (czOperator beurlingKernel r h) 2 volume :=
-      (lt_of_le_of_lt (eLpNorm_czOperator_beurling_L2 hr (hh.memLp 2))
+      (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+        (lt_of_le_of_lt (eLpNorm_czOperator_beurling_L2 hr (hh.memLp 2))
           (ENNReal.mul_lt_top (by finiteness) (hh.memLp 2).eLpNorm_lt_top))
     -- The `L¹` operator eNorm bound: `‖czOp r h x‖ₑ ≤ ofReal(r⁻²)·‖h‖₁`.
     have hOpBoundE : ∀ x : ℂ, ‖czOperator beurlingKernel r h x‖ₑ

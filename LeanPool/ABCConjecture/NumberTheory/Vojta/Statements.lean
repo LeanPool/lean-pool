@@ -101,7 +101,7 @@ def tensorPow (L : X.Modules) (n : ℕ) : X.Modules :=
 generates. -/
 def Ample (L : X.Modules) : Prop :=
   ∀ x : X, ∃ (n : ℕ) (_ : 0 < n), let M := tensorPow L n
-    ∃ (s : Γ(M, ⊤)) (U : X.affineOpens), x ∈ U.1 ∧ (∀ y, y ∈ U.1 ↔ Generates M s y trivial)
+    ∃ (s : Γ(M, ⊤)) (U : X.affineOpens), x ∈ U.val ∧ (∀ y, y ∈ U.val ↔ Generates M s y trivial)
 
 /-- The module structure of global sections over the base field. -/
 abbrev globals (π : X ⟶ sp k) (L : X.Modules) : Module k Γ(L, ⊤) :=
@@ -126,7 +126,7 @@ def vanishing (D : Set X) : X.IdealSheafData :=
 
 /-- The ideal of the local ring induced by the ideals on affine neighborhoods. -/
 def idealAt (I : X.IdealSheafData) (x : X) : Ideal (O x) :=
-  ⨆ (U : X.affineOpens) (hx : x ∈ U.1), (I.ideal U).map (X.presheaf.germ U x hx).hom
+  ⨆ (U : X.affineOpens) (hx : x ∈ U.val), (I.ideal U).map (X.presheaf.germ U x hx).hom
 
 /-- Product of distinct members of a regular system of parameters. -/
 def Crossing {R : Type} [CommRing R] [IsLocalRing R] (I : Ideal R) : Prop :=
@@ -147,7 +147,7 @@ def HasNormalCrossings (D : X.IdealSheafData) : Prop :=
 
 /-- The ideal is locally generated on affine opens by a non-zero-divisor. -/
 def IsEffectiveCartier (D : X.IdealSheafData) : Prop :=
-  ∀ x : X, ∃ (U : X.affineOpens) (_ : x ∈ U.1) (a : Γ(X, U)),
+  ∀ x : X, ∃ (U : X.affineOpens) (_ : x ∈ U.val) (a : Γ(X, U)),
     a ∈ (Γ(X, U))⁰ ∧ D.ideal U = Ideal.span {a}
 
 /-- Line of D: line with section cutting out D. -/
@@ -466,7 +466,7 @@ def NOne (X : Scheme.{0}) : Submodule ℝ (Curve X → ℝ) :=
 
 /-- Membership used on NOne, i.e. with its subspace topology. -/
 def pseudoeff (X : Scheme.{0}) : Set (Curve X → ℝ) :=
-  closure (Submodule.span {t : ℝ // 0 ≤ t}
+  closure (Submodule.span NNReal
     (numClass '' {L : X.Modules | ∃ D, IsEffectiveCartier D ∧ LineOf D L}) : Set (Curve X → ℝ))
 
 /-- The nonnegative coefficients for which subtracting the reference class preserves

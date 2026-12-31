@@ -269,16 +269,16 @@ theorem exists_irreducible_blockDecomp_nonzeroBlocks [Finite α] (A : MPTensor �
   set nonzeroEquiv : nonzeroSet ≃ Fin nonzeroSet.card := nonzeroSet.equivFin
     with nonzeroEquiv_def
   set r := nonzeroSet.card with r_def
-  set dim : Fin r → ℕ := fun j => dim₀ (nonzeroEquiv.symm j).1 with dim_def
+  set dim : Fin r → ℕ := fun j => dim₀ (nonzeroEquiv.symm j).val with dim_def
   set newBlocks : (k : Fin r) → MPTensor α (Fin (dim k)) :=
-    fun j => blocks₀ (nonzeroEquiv.symm j).1 with newBlocks_def
+    fun j => blocks₀ (nonzeroEquiv.symm j).val with newBlocks_def
   refine ⟨r, dim, newBlocks, ?_, ?_, ?_, ?_, ?_⟩
   · intro k
-    exact hIrr₀ (nonzeroEquiv.symm k).1
+    exact hIrr₀ (nonzeroEquiv.symm k).val
   · intro k
-    exact (Finset.mem_filter.mp (nonzeroEquiv.symm k).2).2
+    exact (Finset.mem_filter.mp (nonzeroEquiv.symm k).property).2
   · intro k
-    obtain ⟨i, hi⟩ := (Finset.mem_filter.mp (nonzeroEquiv.symm k).2).2
+    obtain ⟨i, hi⟩ := (Finset.mem_filter.mp (nonzeroEquiv.symm k).property).2
     by_contra h
     push Not at h
     have hd0 : dim k = 0 := Nat.le_zero.mp h
@@ -299,7 +299,7 @@ theorem exists_irreducible_blockDecomp_nonzeroBlocks [Finite α] (A : MPTensor �
         ∑ j : Fin r, mpv (newBlocks j) σ := by
       rw [← nonzeroSet.sum_coe_sort (fun k => mpv (blocks₀ k) σ)]
       exact (nonzeroEquiv.symm.sum_comp
-        (fun x : nonzeroSet => mpv (blocks₀ x.1) σ)).symm
+        (fun x : nonzeroSet => mpv (blocks₀ x.val) σ)).symm
     have hAllEqNonzero : (∑ k : Fin r₀, mpv (blocks₀ k) σ) =
         nonzeroSet.sum (fun k => mpv (blocks₀ k) σ) := by
       rw [nonzeroSet_def, Finset.sum_filter]
@@ -322,7 +322,7 @@ theorem exists_irreducible_blockDecomp_nonzeroBlocks [Finite α] (A : MPTensor �
         hNonzero.symm
   · have hSelectedDim : nonzeroSet.sum dim₀ = ∑ j : Fin r, dim j := by
       rw [← nonzeroSet.sum_coe_sort dim₀]
-      exact (nonzeroEquiv.symm.sum_comp (fun x : nonzeroSet => dim₀ x.1)).symm
+      exact (nonzeroEquiv.symm.sum_comp (fun x : nonzeroSet => dim₀ x.val)).symm
     calc
       ∑ j : Fin r, dim j = nonzeroSet.sum dim₀ := hSelectedDim.symm
       _ ≤ ∑ k : Fin r₀, dim₀ k :=

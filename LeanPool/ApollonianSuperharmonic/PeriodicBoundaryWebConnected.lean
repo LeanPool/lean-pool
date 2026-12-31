@@ -211,7 +211,8 @@ private theorem hproper :
       classical
       exact
         ∀ (C : BandCircle), ∀ (q : Fin (4 : ℕ) → CircleCoordinates), (SemiProperQuadruple q) →
-            ((q (0 : Fin (4 : ℕ)) = C.1.1) → ((∀ (j : Fin (3 : ℕ)), (q j.succ).1 < C.1.1.1) →
+            ((q (0 : Fin (4 : ℕ)) = C.val.val) → ((∀ (j : Fin (3 : ℕ)), (q
+              j.succ).1 < C.val.val.1) →
             (ProperBandQuadruple q))) ) := by
   classical
   intro C q hsemi hqC hlt
@@ -912,7 +913,7 @@ private theorem hxnot :
 end BoundaryWebGeometry
 
 theorem PeriodicBoundaryWebConnected :
-    ∀ (C : BandCircle), ∀ (T : ProtoTile), (BandPrototile C.1.1 T) → ((LatticeTile T) →
+    ∀ (C : BandCircle), ∀ (T : ProtoTile), (BandPrototile C.val.val T) → ((LatticeTile T) →
         ((ExactTileTiling (RegularTileFamily T (TilingLattice C))) → (
     let W : Set GaussianInt := {x | ∃ v, v ∈ TilingLattice C ∧
       x ∈ BoundaryFootprintVertices (TileTranslation T v)}
@@ -933,7 +934,7 @@ theorem PeriodicBoundaryWebConnected :
       ∃ p : List GaussianInt,
         p.head? = some x ∧ p.getLast? = some y ∧
         List.IsChain FourNeighborAdjacent p := BoundaryWebGeometry.gridWalk x y
-  by_cases hc : C.1.1.1 = 1
+  by_cases hc : C.val.val.1 = 1
   · obtain ⟨a, ha⟩ := CurvatureOneBandPrototileSingleton C T hc hT
     have hlatC : TilingLattice C = ⊤ := by simp [TilingLattice, hc]
     have hW : (({x | ∃ v, v ∈ TilingLattice C ∧

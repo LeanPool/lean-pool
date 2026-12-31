@@ -53,7 +53,7 @@ theorem continuous_radialFunction_sphere {K : ConvexBody Space}
     (h0 : (0 : Space) ∈ interior (K : Set Space)) :
     Continuous (fun u : UnitSphere ↦ radialFunction K u) := by
   exact (continuous_gauge K.convex (mem_interior_iff_mem_nhds.1 h0)).comp
-    continuous_subtype_val |>.inv₀
+    continuous_subtypeVal |>.inv₀
       (fun u ↦ (body_gauge_pos h0 (UnitSphere.ne_zero u)).ne')
 
 theorem sphereMeasure_univ : sphereMeasure univ = ENNReal.ofReal (4 * Real.pi) := by
@@ -84,7 +84,7 @@ theorem volume_eq_lintegral_radialFunction {K : ConvexBody Space}
   let U : Set (UnitSphere × Ioi (0 : ℝ)) :=
     {p | (p.2 : ℝ) < radialFunction K p.1}
   have hU : MeasurableSet U :=
-    (isOpen_lt (continuous_subtype_val.comp continuous_snd)
+    (isOpen_lt (continuous_subtypeVal.comp continuous_snd)
       ((continuous_radialFunction_sphere h0).comp continuous_fst)).measurableSet
   have hpre : homeomorphUnitSphereProd Space ⁻¹' U =
       (Subtype.val : ({0}ᶜ : Set Space) → Space) ⁻¹' interior (K : Set Space) := by
@@ -111,7 +111,7 @@ theorem volume_eq_lintegral_radialFunction {K : ConvexBody Space}
         measure_interior_of_null_frontier (K.convex.addHaar_frontier volume)]
     _ = (volume.comap (Subtype.val : ({0}ᶜ : Set Space) → Space))
         (homeomorphUnitSphereProd Space ⁻¹' U) := by
-      rw [comap_subtype_coe_apply (measurableSet_singleton _).compl, himage]
+      rw [comap_subtypeVal_apply (measurableSet_singleton _).compl, himage]
     _ = sphereMeasure.prod (Measure.volumeIoiPow 2) U := by
       simpa only [sphereMeasure, hdim] using hpolar.measure_preimage hU.nullMeasurableSet
     _ = ∫⁻ u : UnitSphere, ENNReal.ofReal (radialFunction K u ^ 3 / 3)

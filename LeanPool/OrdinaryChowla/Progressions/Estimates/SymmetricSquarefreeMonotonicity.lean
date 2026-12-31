@@ -182,7 +182,7 @@ noncomputable def tensorPower (n : ℕ) : NativeMultidegreeNilcharacter bound
     output_bound := by
       simpa only [Nat.cast_pow] using
         (pow_le_pow_left₀ (Nat.cast_nonneg W.outputDim) W.output_bound n).trans
-          (by rw [← Real.exp_nat_mul]; exact Real.exp_le_exp.mpr hb.2.2)
+          (by rw [← Real.exp_natCast_mul]; exact Real.exp_le_exp.mpr hb.2.2)
     vertical := ((W.vertical.tensorPower n).reindex (tensorIndexEquiv W.outputDim n)).mono hb.2.1 }
 
 theorem tensorPower_eval (n : ℕ) (a : Fin (W.outputDim ^ n)) (x : σ → ℤ) :

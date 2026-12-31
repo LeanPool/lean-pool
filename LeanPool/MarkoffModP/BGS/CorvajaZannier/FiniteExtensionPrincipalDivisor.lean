@@ -100,12 +100,12 @@ def finitePlaceFiberEquivPrimesOver (p : HeightOneSpectrum K[X]) :
     {q : HeightOneSpectrum (RatFuncFiniteIntegralClosure K L) //
       HeightOneSpectrum.under K[X] q = p} ≃
       p.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L) where
-  toFun q := ⟨q.1.asIdeal, q.1.isPrime, ⟨by
-    have h := congrArg HeightOneSpectrum.asIdeal q.2
+  toFun q := ⟨q.val.asIdeal, q.val.isPrime, ⟨by
+    have h := congrArg HeightOneSpectrum.asIdeal q.property
     exact h.symm⟩⟩
   invFun P := ⟨primeOverHeightOne p P, by
     apply HeightOneSpectrum.ext
-    exact (Ideal.over_def P.1 p.asIdeal).symm⟩
+    exact (Ideal.over_def P.val p.asIdeal).symm⟩
   left_inv q := by
     apply Subtype.ext
     apply HeightOneSpectrum.ext
@@ -236,7 +236,7 @@ theorem finiteExtensionFiniteDivisorBelow_apply
     (x : L) (p : HeightOneSpectrum K[X]) :
     finiteExtensionFiniteDivisorBelow K L x p =
       ∑ P : p.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L),
-        (P.1.inertiaDeg K[X] : ℤ) *
+        (P.val.inertiaDeg K[X] : ℤ) *
           finitePlaceOrder (primeOverHeightOne p P)
             ((ratFuncFiniteIntegralClosureFractionRingEquiv K L).symm x) := by
   classical
@@ -246,7 +246,7 @@ theorem finiteExtensionFiniteDivisorBelow_apply
     Fintype.ofEquiv (p.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L)) e.symm
   let P₀ : p.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L) :=
     Classical.choice (Set.nonempty_coe_sort.mpr
-      (Set.nonempty_iff_ne_empty.mpr (by
+      (Set.ne_empty_iff_nonempty.mp (by
         intro hempty
         have hncard := IsDedekindDomain.primesOver_ncard_ne_zero p.asIdeal
           (RatFuncFiniteIntegralClosure K L)
@@ -254,7 +254,7 @@ theorem finiteExtensionFiniteDivisorBelow_apply
   let q₀ : FiniteExtensionFinitePlace K L := primeOverHeightOne p P₀
   have hq₀ : HeightOneSpectrum.under K[X] q₀ = p := by
     apply HeightOneSpectrum.ext
-    exact (Ideal.over_def P₀.1 p.asIdeal).symm
+    exact (Ideal.over_def P₀.val p.asIdeal).symm
   rw [finiteExtensionFiniteDivisorBelow, show p =
     HeightOneSpectrum.under K[X] q₀ from hq₀.symm,
     Finsupp.mapDomain_apply_eq_sum]
@@ -274,7 +274,7 @@ theorem finiteExtensionFiniteDivisorBelow_apply
           HeightOneSpectrum.under K[X] q = p}, D q := by
         apply Finset.sum_subset (Finset.subset_univ _)
         intro q _ hq
-        have hnot : q.1 ∉ D.support := by
+        have hnot : q.val ∉ D.support := by
           intro hmem
           exact hq (Finset.mem_subtype.mpr hmem)
         exact Finsupp.notMem_support_iff.mp hnot
@@ -282,7 +282,7 @@ theorem finiteExtensionFiniteDivisorBelow_apply
   rw [hq₀]
   apply Fintype.sum_equiv e
   intro q
-  have hplace : primeOverHeightOne p (e q) = q.1 := by
+  have hplace : primeOverHeightOne p (e q) = q.val := by
     apply HeightOneSpectrum.ext
     rfl
   simp only [D, finiteExtensionFiniteResidueWeightedDivisor_apply]
@@ -353,7 +353,7 @@ theorem finiteExtensionFiniteDirectDegreeSum_eq_grouped
 part of the principal divisor. -/
 def finiteExtensionInfinityDirectDegreeSum (x : L) : ℤ :=
   (finiteExtensionInfinityPrincipalDivisor K L x).sum (fun P n =>
-    n * (P.1.inertiaDeg (RatFuncInfinityIntegers K) : ℤ))
+    n * (P.val.inertiaDeg (RatFuncInfinityIntegers K) : ℤ))
 
 omit [DecidableEq K] in
 theorem finiteExtensionInfinityDirectDegreeSum_eq_grouped (x : L) :
@@ -373,7 +373,7 @@ below it.  The place at infinity of `K(X)` has degree one. -/
 def finiteExtensionPlaceDegree : FiniteExtensionPlace K L → ℕ
   | .inl q => q.asIdeal.inertiaDeg K[X] *
       ratFuncFinitePlaceDegree (HeightOneSpectrum.under K[X] q)
-  | .inr P => P.1.inertiaDeg (RatFuncInfinityIntegers K)
+  | .inr P => P.val.inertiaDeg (RatFuncInfinityIntegers K)
 
 /-- Degree of the exhaustive principal divisor, summed on the actual finite
 and above-infinity places of `L`. -/
@@ -517,14 +517,14 @@ abbrev FiniteExtensionFamilyPlace (f : A → L) :=
 /-- Ordinary order of a family member on the common finite place set. -/
 def finiteExtensionFamilyOrder (f : A → L) (a : A)
     (v : FiniteExtensionFamilyPlace K L f) : ℤ :=
-  finiteExtensionPrincipalDivisor K L (f a) v.1
+  finiteExtensionPrincipalDivisor K L (f a) v.val
 
 /-- Degree-weighted order.  These are the values whose unweighted sum is zero
 without any algebraic-closedness assumption on the constant field. -/
 def finiteExtensionFamilyWeightedOrder (f : A → L) (a : A)
     (v : FiniteExtensionFamilyPlace K L f) : ℤ :=
   finiteExtensionFamilyOrder K L f a v *
-    (finiteExtensionPlaceDegree K L v.1 : ℤ)
+    (finiteExtensionPlaceDegree K L v.val : ℤ)
 
 omit [DecidableEq K] in
 theorem finiteExtensionPrincipalDivisor_support_subset_familySupport
@@ -539,7 +539,7 @@ theorem finiteExtensionPrincipalDivisor_support_subset_familySupport
 omit [DecidableEq K] in
 theorem finiteExtensionFamilyOrder_eq_zero_of_not_mem_support
     (f : A → L) (a : A) (v : FiniteExtensionFamilyPlace K L f)
-    (hv : v.1 ∉ (finiteExtensionPrincipalDivisor K L (f a)).support) :
+    (hv : v.val ∉ (finiteExtensionPrincipalDivisor K L (f a)).support) :
     finiteExtensionFamilyOrder K L f a v = 0 := by
   exact Finsupp.notMem_support_iff.mp hv
 
@@ -671,7 +671,7 @@ theorem finiteExtensionFamilyOutsideHeight_negativeSum
   intro v hv
   have hneg : finiteExtensionFamilyOrder K L f a v < 0 :=
     (Finset.mem_filter.mp hv).2.2
-  have hdegree : 0 ≤ (finiteExtensionPlaceDegree K L v.1 : ℤ) := by
+  have hdegree : 0 ≤ (finiteExtensionPlaceDegree K L v.val : ℤ) := by
     positivity
   have hweighted : finiteExtensionFamilyWeightedOrder K L f a v ≤ 0 := by
     rw [finiteExtensionFamilyWeightedOrder]
@@ -703,7 +703,7 @@ theorem globalWronskianInequality_of_finiteExtensionWeightedPlacewiseBounds
       ∑ i, finiteExtensionFamilyWeightedOrder K L f iW i =
         (sigma : ℤ) * canonicalDegree)
     (hEuler : canonicalDegree +
-      (∑ i ∈ S, finiteExtensionPlaceDegree K L i.1 : ℕ) ≤ (chi : ℤ))
+      (∑ i ∈ S, finiteExtensionPlaceDegree K L i.val : ℕ) ≤ (chi : ℤ))
     (hRhoSupport :
       -((finiteExtensionPositiveDegree K L (f iU) : ℤ) +
           (finiteExtensionPositiveDegree K L (f iV) : ℤ)) ≤
@@ -741,12 +741,12 @@ theorem globalWronskianInequality_of_finiteExtensionWeightedPlacewiseBounds
   classical
   have hUSum :
       ∑ i, finiteExtensionFamilyOrder K L f iU i *
-        (finiteExtensionPlaceDegree K L i.1 : ℤ) = 0 := by
+        (finiteExtensionPlaceDegree K L i.val : ℤ) = 0 := by
     simpa only [finiteExtensionFamilyWeightedOrder] using
       finiteExtensionFamilyWeightedOrder_sum_eq_zero K L f iU hUne
   have hGridSum :
       ∑ i, finiteExtensionFamilyOrder K L f iGrid i *
-        (finiteExtensionPlaceDegree K L i.1 : ℤ) = 0 := by
+        (finiteExtensionPlaceDegree K L i.val : ℤ) = 0 := by
     simpa only [finiteExtensionFamilyWeightedOrder] using
       finiteExtensionFamilyWeightedOrder_sum_eq_zero K L f iGrid hGridne
   have hPositiveAll := finiteExtensionFamilyWeightedPositiveSum K L f iV
@@ -754,7 +754,7 @@ theorem globalWronskianInequality_of_finiteExtensionWeightedPlacewiseBounds
       ∑ i ∈ S.filter (fun i ↦
           0 < finiteExtensionFamilyOrder K L f iV i),
         finiteExtensionFamilyOrder K L f iV i *
-          (finiteExtensionPlaceDegree K L i.1 : ℤ) =
+          (finiteExtensionPlaceDegree K L i.val : ℤ) =
             finiteExtensionPositiveDegree K L (f iV) := by
     calc
       _ = ∑ i ∈ Finset.univ.filter (fun i ↦
@@ -763,7 +763,7 @@ theorem globalWronskianInequality_of_finiteExtensionWeightedPlacewiseBounds
         rw [show (∑ i ∈ S.filter (fun i ↦
             0 < finiteExtensionFamilyOrder K L f iV i),
               finiteExtensionFamilyOrder K L f iV i *
-                (finiteExtensionPlaceDegree K L i.1 : ℤ)) =
+                (finiteExtensionPlaceDegree K L i.val : ℤ)) =
             ∑ i ∈ S.filter (fun i ↦
               0 < finiteExtensionFamilyOrder K L f iV i),
                 finiteExtensionFamilyWeightedOrder K L f iV i by
@@ -784,12 +784,12 @@ theorem globalWronskianInequality_of_finiteExtensionWeightedPlacewiseBounds
       ∑ i ∈ Finset.univ.filter (fun i ↦ i ∉ S ∧
           finiteExtensionFamilyOrder K L f iRho i < 0),
         finiteExtensionFamilyOrder K L f iRho i *
-          (finiteExtensionPlaceDegree K L i.1 : ℤ) =
+          (finiteExtensionPlaceDegree K L i.val : ℤ) =
             -((finiteExtensionFamilyOutsideHeight K L f S iRho : ℕ) : ℤ) := by
     rw [show (∑ i ∈ Finset.univ.filter (fun i ↦ i ∉ S ∧
         finiteExtensionFamilyOrder K L f iRho i < 0),
           finiteExtensionFamilyOrder K L f iRho i *
-            (finiteExtensionPlaceDegree K L i.1 : ℤ)) =
+            (finiteExtensionPlaceDegree K L i.val : ℤ)) =
         ∑ i ∈ Finset.univ.filter (fun i ↦ i ∉ S ∧
           finiteExtensionFamilyOrder K L f iRho i < 0),
             finiteExtensionFamilyWeightedOrder K L f iRho i by
@@ -803,7 +803,7 @@ theorem globalWronskianInequality_of_finiteExtensionWeightedPlacewiseBounds
     · intro i hi
       rfl
   apply globalWronskianInequality_of_weightedPlacewiseBounds
-    (fun i ↦ finiteExtensionPlaceDegree K L i.1) S
+    (fun i ↦ finiteExtensionPlaceDegree K L i.val) S
     (finiteExtensionFamilyOrder K L f iU)
     (finiteExtensionFamilyOrder K L f iV)
     (finiteExtensionFamilyOrder K L f iRho)

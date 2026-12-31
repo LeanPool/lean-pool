@@ -599,13 +599,10 @@ def candidate28Last216Pieces :
         (candidate28Last216Sources i) :=
   (Fin.cases candidate28Last216Piece00 (Fin.cases candidate28Last216Piece01 Fin.rec0))
 
-/-- The finite residue data for candidate 28 last 216. -/
-def candidate28Last216Rows (r : Fin 1584) :
+/-- Chunk 0 of the table `candidate28Last216Rows`. -/
+def candidate28Last216RowsChunk0 (r : Fin 1584) :
     Σ i : Fin 2, Fin (candidate28Last216Pieces i).shifts :=
-  (if r.val < 792 then
-    (if r.val < 396 then
-      (if r.val < 198 then
-        (if r.val < 99 then
+  if r.val < 99 then
           (if r.val < 49 then
             (if r.val < 24 then
               (#[⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨1, by decide⟩⟩,
@@ -704,9 +701,12 @@ def candidate28Last216Rows (r : Fin 1584) :
                       ⟨0, ⟨2, by decide⟩⟩, ⟨1, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩,
                       ⟨0, ⟨1, by decide⟩⟩] :
                     Array (Σ i : Fin 2, Fin (candidate28Last216Pieces i).shifts)).getD
-                (r.val - 173) ⟨0, ⟨0, by decide⟩⟩)))
-      else
-        (if r.val < 297 then
+                (r.val - 173) ⟨0, ⟨0, by decide⟩⟩))
+
+/-- Chunk 1 of the table `candidate28Last216Rows`. -/
+def candidate28Last216RowsChunk1 (r : Fin 1584) :
+    Σ i : Fin 2, Fin (candidate28Last216Pieces i).shifts :=
+  if r.val < 297 then
           (if r.val < 247 then
             (if r.val < 222 then
               (#[⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩,
@@ -805,10 +805,12 @@ def candidate28Last216Rows (r : Fin 1584) :
                       ⟨0, ⟨0, by decide⟩⟩, ⟨1, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩,
                       ⟨0, ⟨1, by decide⟩⟩] :
                     Array (Σ i : Fin 2, Fin (candidate28Last216Pieces i).shifts)).getD
-                (r.val - 371) ⟨0, ⟨0, by decide⟩⟩))))
-    else
-      (if r.val < 594 then
-        (if r.val < 495 then
+                (r.val - 371) ⟨0, ⟨0, by decide⟩⟩))
+
+/-- Chunk 2 of the table `candidate28Last216Rows`. -/
+def candidate28Last216RowsChunk2 (r : Fin 1584) :
+    Σ i : Fin 2, Fin (candidate28Last216Pieces i).shifts :=
+  if r.val < 495 then
           (if r.val < 445 then
             (if r.val < 420 then
               (#[⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨1, by decide⟩⟩,
@@ -907,9 +909,12 @@ def candidate28Last216Rows (r : Fin 1584) :
                       ⟨0, ⟨2, by decide⟩⟩, ⟨1, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩,
                       ⟨0, ⟨1, by decide⟩⟩] :
                     Array (Σ i : Fin 2, Fin (candidate28Last216Pieces i).shifts)).getD
-                (r.val - 569) ⟨0, ⟨0, by decide⟩⟩)))
-      else
-        (if r.val < 693 then
+                (r.val - 569) ⟨0, ⟨0, by decide⟩⟩))
+
+/-- Chunk 3 of the table `candidate28Last216Rows`. -/
+def candidate28Last216RowsChunk3 (r : Fin 1584) :
+    Σ i : Fin 2, Fin (candidate28Last216Pieces i).shifts :=
+  if r.val < 693 then
           (if r.val < 643 then
             (if r.val < 618 then
               (#[⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩,
@@ -1008,11 +1013,12 @@ def candidate28Last216Rows (r : Fin 1584) :
                       ⟨0, ⟨0, by decide⟩⟩, ⟨1, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩,
                       ⟨0, ⟨1, by decide⟩⟩] :
                     Array (Σ i : Fin 2, Fin (candidate28Last216Pieces i).shifts)).getD
-                (r.val - 767) ⟨0, ⟨0, by decide⟩⟩)))))
-  else
-    (if r.val < 1188 then
-      (if r.val < 990 then
-        (if r.val < 891 then
+                (r.val - 767) ⟨0, ⟨0, by decide⟩⟩))
+
+/-- Chunk 4 of the table `candidate28Last216Rows`. -/
+def candidate28Last216RowsChunk4 (r : Fin 1584) :
+    Σ i : Fin 2, Fin (candidate28Last216Pieces i).shifts :=
+  if r.val < 891 then
           (if r.val < 841 then
             (if r.val < 816 then
               (#[⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨1, by decide⟩⟩,
@@ -1111,9 +1117,12 @@ def candidate28Last216Rows (r : Fin 1584) :
                       ⟨0, ⟨2, by decide⟩⟩, ⟨1, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩,
                       ⟨0, ⟨1, by decide⟩⟩] :
                     Array (Σ i : Fin 2, Fin (candidate28Last216Pieces i).shifts)).getD
-                (r.val - 965) ⟨0, ⟨0, by decide⟩⟩)))
-      else
-        (if r.val < 1089 then
+                (r.val - 965) ⟨0, ⟨0, by decide⟩⟩))
+
+/-- Chunk 5 of the table `candidate28Last216Rows`. -/
+def candidate28Last216RowsChunk5 (r : Fin 1584) :
+    Σ i : Fin 2, Fin (candidate28Last216Pieces i).shifts :=
+  if r.val < 1089 then
           (if r.val < 1039 then
             (if r.val < 1014 then
               (#[⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩,
@@ -1212,10 +1221,12 @@ def candidate28Last216Rows (r : Fin 1584) :
                       ⟨0, ⟨0, by decide⟩⟩, ⟨1, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩,
                       ⟨0, ⟨1, by decide⟩⟩] :
                     Array (Σ i : Fin 2, Fin (candidate28Last216Pieces i).shifts)).getD
-                (r.val - 1163) ⟨0, ⟨0, by decide⟩⟩))))
-    else
-      (if r.val < 1386 then
-        (if r.val < 1287 then
+                (r.val - 1163) ⟨0, ⟨0, by decide⟩⟩))
+
+/-- Chunk 6 of the table `candidate28Last216Rows`. -/
+def candidate28Last216RowsChunk6 (r : Fin 1584) :
+    Σ i : Fin 2, Fin (candidate28Last216Pieces i).shifts :=
+  if r.val < 1287 then
           (if r.val < 1237 then
             (if r.val < 1212 then
               (#[⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨1, by decide⟩⟩,
@@ -1314,9 +1325,12 @@ def candidate28Last216Rows (r : Fin 1584) :
                       ⟨0, ⟨2, by decide⟩⟩, ⟨1, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩,
                       ⟨0, ⟨1, by decide⟩⟩] :
                     Array (Σ i : Fin 2, Fin (candidate28Last216Pieces i).shifts)).getD
-                (r.val - 1361) ⟨0, ⟨0, by decide⟩⟩)))
-      else
-        (if r.val < 1485 then
+                (r.val - 1361) ⟨0, ⟨0, by decide⟩⟩))
+
+/-- Chunk 7 of the table `candidate28Last216Rows`. -/
+def candidate28Last216RowsChunk7 (r : Fin 1584) :
+    Σ i : Fin 2, Fin (candidate28Last216Pieces i).shifts :=
+  if r.val < 1485 then
           (if r.val < 1435 then
             (if r.val < 1410 then
               (#[⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩,
@@ -1415,6 +1429,17 @@ def candidate28Last216Rows (r : Fin 1584) :
                       ⟨0, ⟨0, by decide⟩⟩, ⟨1, ⟨0, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩,
                       ⟨0, ⟨1, by decide⟩⟩] :
                     Array (Σ i : Fin 2, Fin (candidate28Last216Pieces i).shifts)).getD
-                (r.val - 1559) ⟨0, ⟨0, by decide⟩⟩))))))
+                (r.val - 1559) ⟨0, ⟨0, by decide⟩⟩))
+
+/-- The finite residue data for candidate 28 last 216. -/
+def candidate28Last216Rows (r : Fin 1584) :
+    Σ i : Fin 2, Fin (candidate28Last216Pieces i).shifts :=
+  (if r.val < 792 then
+    (if r.val < 396 then
+      (if r.val < 198 then candidate28Last216RowsChunk0 r else candidate28Last216RowsChunk1 r) else
+      (if r.val < 594 then candidate28Last216RowsChunk2 r else candidate28Last216RowsChunk3 r)) else
+    (if r.val < 1188 then
+      (if r.val < 990 then candidate28Last216RowsChunk4 r else candidate28Last216RowsChunk5 r) else
+      (if r.val < 1386 then candidate28Last216RowsChunk6 r else candidate28Last216RowsChunk7 r)))
 
 end Freely290

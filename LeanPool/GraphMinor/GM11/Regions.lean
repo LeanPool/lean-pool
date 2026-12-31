@@ -41,9 +41,9 @@ theorem IsClosedSurface.locallyConnectedSpace (hS : IsClosedSurface S) :
     LocallyConnectedSpace S := by
   refine locallyConnectedSpace_iff_subsets_isOpen_isConnected.mpr fun x U hU => ?_
   obtain ⟨V, hV, hxV, ⟨h⟩⟩ := hS.2.2 x
-  let P : Set OpenUnitDisc := {y | (h.symm y).1 ∈ interior U}
+  let P : Set OpenUnitDisc := {y | (h.symm y).val ∈ interior U}
   have hP : IsOpen P :=
-    isOpen_interior.preimage (continuous_subtype_val.comp h.symm.continuous)
+    isOpen_interior.preimage (continuous_subtypeVal.comp h.symm.continuous)
   have hP' : IsOpen (Subtype.val '' P : Set EuclideanPlane) :=
     Metric.isOpen_ball.isOpenEmbedding_subtypeVal.isOpenMap _ hP
   let c : OpenUnitDisc := h ⟨x, hxV⟩
@@ -54,14 +54,14 @@ theorem IsClosedSurface.locallyConnectedSpace (hS : IsClosedSurface S) :
   have hBsub : Metric.ball (c : EuclideanPlane) δ ⊆ OpenUnitDisc := by
     intro y hy
     obtain ⟨z, -, rfl⟩ := hball hy
-    exact z.2
+    exact z.property
   have hBconn : IsPreconnected B := by
     refine (IsInducing.subtypeVal :
       IsInducing (Subtype.val : OpenUnitDisc → EuclideanPlane)).isPreconnected_image.mp ?_
     rw [Subtype.image_preimage_coe, inter_eq_right.mpr hBsub]
     exact (convex_ball _ _).isPreconnected
-  let f : OpenUnitDisc → S := fun y => (h.symm y).1
-  have hf : Continuous f := continuous_subtype_val.comp h.symm.continuous
+  let f : OpenUnitDisc → S := fun y => (h.symm y).val
+  have hf : Continuous f := continuous_subtypeVal.comp h.symm.continuous
   have hEq : f '' B = Subtype.val '' ((fun y : V => (h y : EuclideanPlane)) ⁻¹'
       Metric.ball (c : EuclideanPlane) δ) := by
     ext q
@@ -80,7 +80,7 @@ theorem IsClosedSurface.locallyConnectedSpace (hS : IsClosedSurface S) :
     exact interior_subset hz
   · rw [hEq]
     exact hV.isOpenEmbedding_subtypeVal.isOpenMap _
-      (Metric.isOpen_ball.preimage (continuous_subtype_val.comp h.continuous))
+      (Metric.isOpen_ball.preimage (continuous_subtypeVal.comp h.continuous))
   · exact ⟨c, by simp [B, hδ], by simp [f, c]⟩
 
 variable (Γ : Drawing S)

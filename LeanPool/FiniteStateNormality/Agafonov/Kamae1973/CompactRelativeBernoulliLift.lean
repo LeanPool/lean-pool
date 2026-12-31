@@ -225,37 +225,37 @@ theorem relativeBernoulli_ae_compactNormal
       ∀ᵐ ω ∂μ,
         ∀ G : {G : (Fin r → X) → ℝ // G ∈ D r},
           Tendsto
-            (fun N : ℕ => compactWindowAverage r G.1 ω N)
+            (fun N : ℕ => compactWindowAverage r G.val ω N)
             atTop
-            (𝓝 (∫ w : Fin r → X, G.1 w ∂
+            (𝓝 (∫ w : Fin r → X, G.val w ∂
               (Measure.pi (fun _ : Fin r => P)))) := by
     let : Countable {G : (Fin r → X) → ℝ // G ∈ D r} :=
       (hD_count r).to_subtype
     apply ae_all_iff.2
     intro G
-    have hGcont : Continuous G.1 := hD_cont r G.1 G.2
+    have hGcont : Continuous G.val := hD_cont r G.val G.property
     have hmean :=
-      relativeExpectedMeans_tendsto P q y hy r G.1 hGcont
+      relativeExpectedMeans_tendsto P q y hy r G.val hGcont
     have hcenter :=
-      relativeCenteredAverage_ae P q y r G.1 hGcont
+      relativeCenteredAverage_ae P q y r G.val hGcont
     filter_upwards [hcenter] with ω hcenter
     have hsum := hcenter.add hmean
     have hsum' :
         Tendsto
           (fun N : ℕ =>
-            relativeCenteredWindowAverage P q y r G.1 ω N +
-              relativeExpectedWindowAverage P q y r G.1 N)
+            relativeCenteredWindowAverage P q y r G.val ω N +
+              relativeExpectedWindowAverage P q y r G.val N)
           atTop
-          (𝓝 (0 + ∫ w : Fin r → X, G.1 w ∂
+          (𝓝 (0 + ∫ w : Fin r → X, G.val w ∂
             (Measure.pi (fun _ : Fin r => P)))) := by
       simpa [relativeCenteredWindowAverage,
         relativeExpectedWindowAverage] using hsum
     have hfun :
-        (fun N : ℕ => compactWindowAverage r G.1 ω N) =
+        (fun N : ℕ => compactWindowAverage r G.val ω N) =
           fun N : ℕ =>
-            relativeCenteredWindowAverage P q y r G.1 ω N +
-              relativeExpectedWindowAverage P q y r G.1 N :=
-      funext fun N => compactWindowAverage_decomposition P q y r G.1 ω N
+            relativeCenteredWindowAverage P q y r G.val ω N +
+              relativeExpectedWindowAverage P q y r G.val N :=
+      funext fun N => compactWindowAverage_decomposition P q y r G.val ω N
     rw [hfun]
     simpa only [zero_add] using hsum'
   have hgood :
@@ -263,9 +263,9 @@ theorem relativeBernoulli_ae_compactNormal
         ∀ r : ℕ,
           ∀ G : {G : (Fin r → X) → ℝ // G ∈ D r},
             Tendsto
-              (fun N : ℕ => compactWindowAverage r G.1 ω N)
+              (fun N : ℕ => compactWindowAverage r G.val ω N)
               atTop
-              (𝓝 (∫ w : Fin r → X, G.1 w ∂
+              (𝓝 (∫ w : Fin r → X, G.val w ∂
                 (Measure.pi (fun _ : Fin r => P)))) := by
     exact ae_all_iff.2 hgood_for_length
   filter_upwards [hgood] with ω hω

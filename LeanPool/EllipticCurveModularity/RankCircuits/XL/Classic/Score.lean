@@ -77,7 +77,7 @@ theorem gamma1 (hf : Score f a) (hi : InvAt 2 Γ(N) f) : InvAt 2 (Gamma1 N) f :=
     fin_cases i <;> fin_cases j <;> simp [ha, hd, hc, n]
   rw [hi.congr_red hr, ← slash_qsl, qsl_T_zpow]
   have he : Complex.exp (2*π*Complex.I*n) = 1 := by
-    rw [mul_comm _ (n : ℂ), Complex.exp_int_mul, Complex.exp_two_pi_mul_I, one_zpow]
+    rw [mul_comm _ (n : ℂ), Complex.exp_intCast_mul, Complex.exp_two_pi_mul_I, one_zpow]
   exact unique_form (by simpa [he] using hf.shift n) hf
 
 end Score

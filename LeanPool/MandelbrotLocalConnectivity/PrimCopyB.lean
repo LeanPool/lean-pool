@@ -95,11 +95,11 @@ lemma exists_res {U U' : Set ℂ} (hU : U' ⊆ U) :
     ∃ r : Tan U →L[ℂ] Tan U', ∀ h, ∀ z ∈ closure U', fn (r h) z = fn h z :=
   by
   have hcl := closure_mono hU
-  let ι : C(closure U', closure U) := ⟨fun z => ⟨z, hcl z.2⟩, by fun_prop⟩
+  let ι : C(closure U', closure U) := ⟨fun z => ⟨z, hcl z.property⟩, by fun_prop⟩
   let r₀ : Tan U →ₗ[ℂ] Tan U' :=
     { toFun := fun h =>
-        ⟨h.1.compContinuous ι, by
-          obtain ⟨F, h1, h2, h3⟩ := h.2
+        ⟨h.val.compContinuous ι, by
+          obtain ⟨F, h1, h2, h3⟩ := h.property
           exact ⟨F, h1.mono hU, fun z => h2 _, h3⟩⟩
       map_add' := fun a b => rfl
       map_smul' := fun c a => rfl }
@@ -108,7 +108,7 @@ lemma exists_res {U U' : Set ℂ} (hU : U' ⊆ U) :
   refine ⟨r₀.mkContinuous 1 fun h => ?_, ha⟩
   rw [one_mul]
   refine (BoundedContinuousFunction.norm_le (norm_nonneg h)).2 fun z => ?_
-  exact h.1.norm_coe_le_norm (ι z)
+  exact h.val.norm_coe_le_norm (ι z)
 
 /-! ## The quadratic map as a quadratic-like map -/
 
@@ -427,7 +427,7 @@ theorem transverse (L11 : Lyu411) (L53 : Lyu53 T) (M5 : McM511) (hK : ∀ y : M,
           U (pt T w i y) ∈ W → closure U ⊆ N₀ ∩ pre (A (per T w i) (pt T w i y))⁻¹ E →
         deriv (fun c => Ψ (hR (per T w i) U c)) (pt T w i y) ≠ 0 := by
   have hp : 1 ≤ per T w i := T.one_le_wordPeriod _
-  have hxM : pt T w i y ∈ M := (T.comp (w ++ [i]) y).2
+  have hxM : pt T w i y ∈ M := (T.comp (w ++ [i]) y).property
   have L53 := L53 w i hi y
   obtain ⟨m, hm⟩ : ∃ m : M, (m : ℂ) = pt T w i y := ⟨_, rfl⟩
   have L11 := L11 m
@@ -483,7 +483,7 @@ theorem transverse (L11 : Lyu411) (L53 : Lyu53 T) (M5 : McM511) (hK : ∀ y : M,
   have htan := tangent_res M5 Eq hW h0 hu S₂ C₂ (fun z hz => b3 z (subset_closure hz)) hU₂ hr hrk
   -- the quadratic family and its renormalizations, as curves in the slices
   have hγ : ∀ l, ∀ z ∈ closure U₁, fn (h₁ + l • mono U₁ 0) z = f (x + l) z := fun l z hz => by
-    have h1 : (h₁ + l • mono U₁ 0).1 ⟨z, hz⟩ = h₁.1 ⟨z, hz⟩ + l * (mono U₁ 0).1 ⟨z, hz⟩ := rfl
+    have h1 : (h₁ + l • mono U₁ 0).val ⟨z, hz⟩ = h₁.val ⟨z, hz⟩ + l * (mono U₁ 0).val ⟨z, hz⟩ := rfl
     have h2 := a3 z hz
     rw [fn_of _ hz] at h2
     rw [fn_of _ hz, h1, mono_apply hU₁b (.inl rfl), pow_zero, mul_one]

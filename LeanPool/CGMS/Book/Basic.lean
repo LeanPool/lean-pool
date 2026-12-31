@@ -927,7 +927,7 @@ theorem exists_clique_subset_of_ramseyNumber_le {V : Type*} {m l : Nat}
         SizeClique (EdgeLabeling.labelGraph C false) l K) := by
   set g : Fin X.card ↪ V :=
     X.equivFin.symm.toEmbedding.trans (Function.Embedding.subtype (· ∈ X)) with hg
-  have hmem : ∀ i : Fin X.card, g i ∈ X := fun i => (X.equivFin.symm i).2
+  have hmem : ∀ i : Fin X.card, g i ∈ X := fun i => (X.equivFin.symm i).property
   have hsub : ∀ s : Finset (Fin X.card), s.map g ⊆ X := fun s x hx => by
     obtain ⟨i, -, rfl⟩ := Finset.mem_map.1 hx
     exact hmem i

@@ -223,7 +223,7 @@ lemma wS_eq {y : ℝ} (hy : 0 < y) :
       ((ℓ : ℝ) + 1) ^ 4 * Real.exp (-(2 * Real.pi * ((ℓ : ℝ) + 1) * y)) =
         ((ℓ : ℝ) + 1) ^ 4 * x ^ (ℓ + 1) := by
     intro ℓ
-    rw [hx, ← Real.exp_nat_mul]
+    rw [hx, ← Real.exp_natCast_mul]
     congr 2
     push_cast; ring
   unfold wS
@@ -496,7 +496,7 @@ lemma F0_series {y : ℝ} (hy : 0 < y) :
   have hcoth : Real.cosh (Real.pi * y) / Real.sinh (Real.pi * y) = 1 + 2 * F0 y := by
     rw [Real.cosh_eq, Real.sinh_eq, F0, qe]
     have hq : Real.exp (2 * Real.pi * y) = Real.exp (Real.pi * y) ^ 2 := by
-      rw [← Real.exp_nat_mul]; push_cast; ring_nf
+      rw [← Real.exp_natCast_mul]; push_cast; ring_nf
     have hq1 : Real.exp (2 * Real.pi * y) - 1 ≠ 0 := by
       have := qe_gt_one hy; unfold qe at this;
       linarith

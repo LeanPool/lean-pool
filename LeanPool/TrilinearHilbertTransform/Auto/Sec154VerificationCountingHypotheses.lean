@@ -772,7 +772,7 @@ component is the class (a function of the node, the height and the class only; i
 the successful component, `succModes`). -/
 noncomputable def goodRep {b : ℤ} {J : ℤ × ℤ} {h : ℕ} {F : Finset Ms.Md}
     (hF : Ms.HasGoodRep S hA SP b J h F) : Ms.alive (ancAt Gd J (b - 4 * S.K)) :=
-  ((Ms.goodModesOf S hA SP b J h F).exists_min_image (fun m => Ms.modeIdx m.1)
+  ((Ms.goodModesOf S hA SP b J h F).exists_min_image (fun m => Ms.modeIdx m.val)
     (Ms.goodModesOf_nonempty S hA SP hF)).choose
 
 open Classical in
@@ -782,7 +782,7 @@ theorem goodRep_spec {b : ℤ} {J : ℤ × ℤ} {h : ℕ} {F : Finset Ms.Md}
       ((Ms.blockComps S hA b J).F h (Ms.goodRep S hA SP hF)).map
         ⟨Subtype.val, Subtype.val_injective⟩ = F :=
   (Finset.mem_filter.mp ((Ms.goodModesOf S hA SP b J h F).exists_min_image
-    (fun m => Ms.modeIdx m.1) (Ms.goodModesOf_nonempty S hA SP hF)).choose_spec.1).2
+    (fun m => Ms.modeIdx m.val) (Ms.goodModesOf_nonempty S hA SP hF)).choose_spec.1).2
 
 open Classical in
 /-- The chosen good mode has the least index among the good modes of its class. -/
@@ -790,14 +790,14 @@ theorem goodRep_min {b : ℤ} {J : ℤ × ℤ} {h : ℕ} {F : Finset Ms.Md}
     (hF : Ms.HasGoodRep S hA SP b J h F) (m : Ms.alive (ancAt Gd J (b - 4 * S.K)))
     (hm : (Ms.blockComps S hA b J).Good SP.Δ (Ms.goodP S SP b) h m)
     (hmF : ((Ms.blockComps S hA b J).F h m).map ⟨Subtype.val, Subtype.val_injective⟩ = F) :
-    Ms.modeIdx (Ms.goodRep S hA SP hF).1 ≤ Ms.modeIdx m.1 :=
-  ((Ms.goodModesOf S hA SP b J h F).exists_min_image (fun m => Ms.modeIdx m.1)
+    Ms.modeIdx (Ms.goodRep S hA SP hF).val ≤ Ms.modeIdx m.val :=
+  ((Ms.goodModesOf S hA SP b J h F).exists_min_image (fun m => Ms.modeIdx m.val)
     (Ms.goodModesOf_nonempty S hA SP hF)).choose_spec.2 m
     (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hm, hmF⟩)
 
 theorem goodRep_val_eq {b b' : ℤ} {J J' : ℤ × ℤ} {h : ℕ} {F : Finset Ms.Md} (hb : b = b')
     (hJ : J = J') (hF : Ms.HasGoodRep S hA SP b J h F) (hF' : Ms.HasGoodRep S hA SP b' J' h F) :
-    (Ms.goodRep S hA SP hF).1 = (Ms.goodRep S hA SP hF').1 := by
+    (Ms.goodRep S hA SP hF).val = (Ms.goodRep S hA SP hF').val := by
   subst hb hJ
   rfl
 
@@ -806,11 +806,11 @@ open Classical in
 theorem goodRep_node_dist {b b' : ℤ} {J J' : ℤ × ℤ} {h : ℕ} {F F' : Finset Ms.Md}
     (hb : b = b') (hJ : J = J') (hF : Ms.HasGoodRep S hA SP b J h F)
     (hF' : Ms.HasGoodRep S hA SP b' J' h F')
-    (hm : (Ms.goodRep S hA SP hF').1 ∈ Ms.alive (ancAt Gd J (b - 4 * S.K)))
-    (hmem : (⟨(Ms.goodRep S hA SP hF').1, hm⟩ : Ms.alive (ancAt Gd J (b - 4 * S.K))) ∈
+    (hm : (Ms.goodRep S hA SP hF').val ∈ Ms.alive (ancAt Gd J (b - 4 * S.K)))
+    (hmem : (⟨(Ms.goodRep S hA SP hF').val, hm⟩ : Ms.alive (ancAt Gd J (b - 4 * S.K))) ∈
       (Ms.blockComps S hA b J).F h (Ms.goodRep S hA SP hF)) : F = F' := by
   subst hb hJ
-  have e : (⟨(Ms.goodRep S hA SP hF').1, hm⟩ : Ms.alive (ancAt Gd J (b - 4 * S.K))) =
+  have e : (⟨(Ms.goodRep S hA SP hF').val, hm⟩ : Ms.alive (ancAt Gd J (b - 4 * S.K))) =
       Ms.goodRep S hA SP hF' := rfl
   rw [e] at hmem
   obtain ⟨-, hFe⟩ := Ms.goodRep_spec S hA SP hF
@@ -836,14 +836,14 @@ theorem hasGoodRep_of_mem_goodCls {G : bf.Grp} {I : ℤ × ℤ} {j : Fin 4} {h :
 noncomputable def classNode (G : bf.Grp) (I : ℤ × ℤ) (j : Fin 4) (h : ℕ)
     {F : Finset (D.Ms j G).Md} (hF : F ∈ D.goodCls G I j h) : ℤ × (ℤ × ℤ) × (D.Ms j G).Md :=
   (A.blkStart D.S.K I.1, D.preAt I,
-    ((D.Ms j G).goodRep D.S D.hA D.SP (D.hasGoodRep_of_mem_goodCls hF)).1)
+    ((D.Ms j G).goodRep D.S D.hA D.SP (D.hasGoodRep_of_mem_goodCls hF)).val)
 
 open Classical in
 /-- The mode nodes of the successful final classes at height `h` of the role `j` on the cells
 `Cs`. -/
 noncomputable def classNodes (G : bf.Grp) (j : Fin 4) (h : ℕ) (Cs : Finset (ℤ × ℤ)) :
     Finset (ℤ × (ℤ × ℤ) × (D.Ms j G).Md) :=
-  Cs.biUnion fun I => (D.goodCls G I j h).attach.image fun F => D.classNode G I j h F.2
+  Cs.biUnion fun I => (D.goodCls G I j h).attach.image fun F => D.classNode G I j h F.property
 
 open Classical in
 theorem mem_classNodes {G : bf.Grp} {j : Fin 4} {h : ℕ} {Cs : Finset (ℤ × ℤ)}
@@ -862,7 +862,7 @@ theorem classNode_alive {G : bf.Grp} {I : ℤ × ℤ} {j : Fin 4} {h : ℕ}
     {F : Finset (D.Ms j G).Md} (hF : F ∈ D.goodCls G I j h) :
     (D.classNode G I j h hF).2.2 ∈ (D.Ms j G).alive
       (ancAt A.G (D.classNode G I j h hF).2.1 ((D.classNode G I j h hF).1 - 4 * D.S.K)) :=
-  ((D.Ms j G).goodRep D.S D.hA D.SP (D.hasGoodRep_of_mem_goodCls hF)).2
+  ((D.Ms j G).goodRep D.S D.hA D.SP (D.hasGoodRep_of_mem_goodCls hF)).property
 
 open Classical in
 /-- The mode nodes of the successful classes satisfy the node hypotheses of the hereditary
@@ -1004,8 +1004,8 @@ theorem rep_slope_sep (G : bf.Grp) (j : Fin 4) (h : ℕ) (Cs : Finset (ℤ × �
     (hsepF : ∀ c c', ModeSystem.nodeLt3 (D.Ms j G) (D.typedNodes G j h Cs k₁ k₂) c c' →
       rep c ≠ rep c' →
       ∀ z z' : (D.Ms j G).alive (ancAt A.G c'.2.1 (c'.1 - 4 * D.S.K)),
-        z.1 ∈ (D.Ms j G).predOfMode D.S D.hA 10 h c →
-        z'.1 ∈ (D.Ms j G).predOfMode D.S D.hA 10 h c' →
+        z.val ∈ (D.Ms j G).predOfMode D.S D.hA 10 h c →
+        z'.val ∈ (D.Ms j G).predOfMode D.S D.hA 10 h c' →
         z ∉ ((D.Ms j G).blockComps D.S D.hA c'.1 c'.2.1).F h z')
     (hΛ : 8 * (D.Ms j G).Λ ≤ D.S.Ξ) {xs : ℝ} {c c' : ℤ × (ℤ × ℤ) × (D.Ms j G).Md}
     (hc : c ∈ D.typedNodes G j h Cs k₁ k₂) (hc' : c' ∈ D.typedNodes G j h Cs k₁ k₂)
@@ -1065,27 +1065,27 @@ theorem path_label_sep (G : bf.Grp) (j : Fin 4) (h : ℕ) (Cs : Finset (ℤ × �
     (hsepF : ∀ k₁ k₂ c c', ModeSystem.nodeLt3 (D.Ms j G) (D.typedNodes G j h Cs k₁ k₂) c c' →
       rep k₁ k₂ c ≠ rep k₁ k₂ c' →
       ∀ z z' : (D.Ms j G).alive (ancAt A.G c'.2.1 (c'.1 - 4 * D.S.K)),
-        z.1 ∈ (D.Ms j G).predOfMode D.S D.hA 10 h c →
-        z'.1 ∈ (D.Ms j G).predOfMode D.S D.hA 10 h c' →
+        z.val ∈ (D.Ms j G).predOfMode D.S D.hA 10 h c →
+        z'.val ∈ (D.Ms j G).predOfMode D.S D.hA 10 h c' →
         z ∉ ((D.Ms j G).blockComps D.S D.hA c'.1 c'.2.1).F h z')
     (hΛ : 8 * (D.Ms j G).Λ ≤ D.S.Ξ) {I I' : ℤ × ℤ} (hI : I ∈ Cs) (hI' : I' ∈ Cs) {xs : ℝ}
     (hxI : xs ∈ dyadicGridCell A.G I.1 I.2) (hxI' : xs ∈ dyadicGridCell A.G I'.1 I'.2)
     {F F' : Finset (D.Ms j G).Md} (hF : F ∈ D.goodCls G I j h) (hF' : F' ∈ D.goodCls G I' j h)
     (hκ : D.classTypeOf G I j h F = D.classTypeOf G I' j h F')
-    (hne : (D.Ms j G).slope (D.repAnchor G I j h rep hrep hF).1 xs ≠
-      (D.Ms j G).slope (D.repAnchor G I' j h rep hrep hF').1 xs)
+    (hne : (D.Ms j G).slope (D.repAnchor G I j h rep hrep hF).val xs ≠
+      (D.Ms j G).slope (D.repAnchor G I' j h rep hrep hF').val xs)
     (cq : ℕ) {Q : ℝ} (hcQ : cq * Q ≤ D.S.Eh h) (N : Fin (D.Ms j G).zc.dim → ℤ)
     (hN : ∀ k, |(N k : ℝ)| ≤ Q) :
     D.S.Ξ / 2 * max (dyadicGridLength A.G I.1)⁻¹ (dyadicGridLength A.G I'.1)⁻¹ <
-      |(D.Ms j G).slope (D.repAnchor G I j h rep hrep hF).1 xs -
-        (D.Ms j G).slope (D.repAnchor G I' j h rep hrep hF').1 xs +
+      |(D.Ms j G).slope (D.repAnchor G I j h rep hrep hF).val xs -
+        (D.Ms j G).slope (D.repAnchor G I' j h rep hrep hF').val xs +
       ∑ k, (N k : ℝ) * ((cq : ℝ) * ((D.Ms j G).zc.θ k / D.S.Q0 / ModeSchedule.Lh h))| := by
   set κ := D.classTypeOf G I j h F with hκdef
   have hcN := D.classNode_mem_typedNodes hI hF
   have hcN' := D.classNode_mem_typedNodes hI' hF'
   rw [← hκ] at hcN'
   have htype : ∀ {J : ℤ × ℤ} {E : Finset (D.Ms j G).Md} (hE : E ∈ D.goodCls G J j h),
-      (D.repAnchor G J j h rep hrep hE).1 =
+      (D.repAnchor G J j h rep hrep hE).val =
         rep (D.classTypeOf G J j h E).1 (D.classTypeOf G J j h E).2 (D.classNode G J j h hE) := by
     intro J E hE
     unfold repAnchor classTypeOf
@@ -1185,7 +1185,7 @@ theorem fourRef_of_passes (hD : 0 ≤ D.S.Dstar) (hU : 1 ≤ D.U0) (hΔ : D.SP.�
     (hp : D.fourPasses G I xs (h - D.SP.Δ) a) :
     FourRef (zetaVec z D.S.Q0 h) (D.S.Dstar ^ 5 * D.S.Eh (h - D.SP.Δ))
       (D.fourMuBand G I xs (h - D.SP.Δ) a) (2 * D.fourNuBand G I xs (h - D.SP.Δ) a)
-      (dyadicGridLength A.G I.1)⁻¹ (fun j => (D.Ms j G).slope (a j).1 xs) := by
+      (dyadicGridLength A.G I.1)⁻¹ (fun j => (D.Ms j G).slope (a j).val xs) := by
   subst hz
   obtain ⟨hne, hin⟩ := hp
   obtain ⟨hn, hm, -, -⟩ := D.fourRef_spec hD hne
@@ -1195,19 +1195,19 @@ theorem fourRef_of_passes (hD : 0 ≤ D.S.Dstar) (hU : 1 ≤ D.U0) (hΔ : D.SP.�
   have! hξ : ∀ i, (D.Ms 0 G).torusξ D.S (h - D.SP.Δ) i =
       36 * zetaVec (D.Ms 0 G).zc D.S.Q0 h i := fun i => by
     rw [hΔ]; exact (D.Ms 0 G).torusξ_eq_zeta D.S hh i
-  have! hq : D.fourQ' G I xs (h - D.SP.Δ) a = ∑ r, (D.Ms r G).slope (a r).1 xs +
+  have! hq : D.fourQ' G I xs (h - D.SP.Δ) a = ∑ r, (D.Ms r G).slope (a r).val xs +
       36 * ∑ p, ((D.fourRef G I xs (h - D.SP.Δ) a).1 p : ℝ) * zetaVec (D.Ms 0 G).zc D.S.Q0 h p := by
     unfold fourQ' fourQ
     rw [Finset.mul_sum]
-    apply congrArg (fun t : ℝ => (∑ r, (D.Ms r G).slope (a r).1 xs) + t)
+    apply congrArg (fun t : ℝ => (∑ r, (D.Ms r G).slope (a r).val xs) + t)
     exact Finset.sum_congr rfl fun p _ => by rw [hξ]; ring
   have! ht : D.fourT' G I xs (h - D.SP.Δ) a =
-      ∑ r : Fin 4, ((r : ℕ) : ℝ) * (D.Ms r G).slope (a r).1 xs +
+      ∑ r : Fin 4, ((r : ℕ) : ℝ) * (D.Ms r G).slope (a r).val xs +
       36 * ∑ p, ((D.fourRef G I xs (h - D.SP.Δ) a).2 p : ℝ) * zetaVec (D.Ms 0 G).zc D.S.Q0 h p := by
     unfold fourT' fourT
     rw [Finset.mul_sum]
     apply congrArg (fun t : ℝ =>
-      (∑ r : Fin 4, ((r : ℕ) : ℝ) * (D.Ms r G).slope (a r).1 xs) + t)
+      (∑ r : Fin 4, ((r : ℕ) : ℝ) * (D.Ms r G).slope (a r).val xs) + t)
     exact Finset.sum_congr rfl fun p _ => by rw [hξ]; ring
   have! hνq : r * |D.fourQ' G I xs (h - D.SP.Δ) a| <
       2 * D.fourNuBand G I xs (h - D.SP.Δ) a :=
@@ -1290,8 +1290,8 @@ def RepOK (G : bf.Grp) (j : Fin 4) (h : ℕ) (Cs : Finset (ℤ × ℤ))
   ∀ k₁ k₂ c c', ModeSystem.nodeLt3 (D.Ms j G) (D.typedNodes G j h Cs k₁ k₂) c c' →
     rep k₁ k₂ c ≠ rep k₁ k₂ c' →
     ∀ z z' : (D.Ms j G).alive (ancAt A.G c'.2.1 (c'.1 - 4 * D.S.K)),
-      z.1 ∈ (D.Ms j G).predOfMode D.S D.hA 10 h c →
-      z'.1 ∈ (D.Ms j G).predOfMode D.S D.hA 10 h c' →
+      z.val ∈ (D.Ms j G).predOfMode D.S D.hA 10 h c →
+      z'.val ∈ (D.Ms j G).predOfMode D.S D.hA 10 h c' →
       z ∉ ((D.Ms j G).blockComps D.S D.hA c'.1 c'.2.1).F h z'
 
 open Classical in
@@ -1304,13 +1304,13 @@ theorem path_label_sep' (G : bf.Grp) (j : Fin 4) (h : ℕ) (Cs : Finset (ℤ × 
     (hxI' : xs ∈ dyadicGridCell A.G I'.1 I'.2) {F F' : Finset (D.Ms j G).Md}
     (hF : F ∈ D.goodCls G I j h) (hF' : F' ∈ D.goodCls G I' j h)
     (hκ : D.classTypeOf G I j h F = D.classTypeOf G I' j h F')
-    (hne : (D.Ms j G).slope (D.repAnchor G I j h rep hrep.1 hF).1 xs ≠
-      (D.Ms j G).slope (D.repAnchor G I' j h rep hrep.1 hF').1 xs) {Q : ℝ}
+    (hne : (D.Ms j G).slope (D.repAnchor G I j h rep hrep.1 hF).val xs ≠
+      (D.Ms j G).slope (D.repAnchor G I' j h rep hrep.1 hF').val xs) {Q : ℝ}
     (hcQ : ((6 ^ 8 : ℕ) : ℝ) * Q ≤ D.S.Eh h) (N : Fin z.dim → ℤ)
     (hN : ∀ k, |(N k : ℝ)| ≤ Q) :
     D.S.Ξ / 2 * max (dyadicGridLength A.G I.1)⁻¹ (dyadicGridLength A.G I'.1)⁻¹ <
-      |(D.Ms j G).slope (D.repAnchor G I j h rep hrep.1 hF).1 xs -
-        (D.Ms j G).slope (D.repAnchor G I' j h rep hrep.1 hF').1 xs +
+      |(D.Ms j G).slope (D.repAnchor G I j h rep hrep.1 hF).val xs -
+        (D.Ms j G).slope (D.repAnchor G I' j h rep hrep.1 hF').val xs +
       ∑ k, (N k : ℝ) * zetaVec z D.S.Q0 h k| := by
   subst hz
   exact D.path_label_sep G j h Cs rep hrep.1 hrep.2 hΛ hI hI' hxI hxI' hF hF' hκ hne (6 ^ 8) hcQ
@@ -1322,14 +1322,14 @@ theorem repAnchor_mem (G : bf.Grp) (I : ℤ × ℤ) (j : Fin 4) (h : ℕ)
     (rep : ℕ → ℕ → ℤ × (ℤ × ℤ) × (D.Ms j G).Md → (D.Ms j G).Md)
     (hrep : ∀ k₁ k₂ c, rep k₁ k₂ c ∈ (D.Ms j G).predOfMode D.S D.hA 10 h c)
     {F : Finset (D.Ms j G).Md} (hF : F ∈ D.goodCls G I j h) :
-    (D.repAnchor G I j h rep hrep hF).1 ∈ F := by
+    (D.repAnchor G I j h rep hrep hF).val ∈ F := by
   set C := (D.Ms j G).blockComps D.S D.hA (A.blkStart D.S.K I.1) (D.preAt I)
   obtain ⟨hgm, hFm⟩ := (D.Ms j G).goodRep_spec D.S D.hA D.SP (D.hasGoodRep_of_mem_goodCls hF)
   have hr := hrep ((D.Ms j G).nodeType1 D.S D.hA 10 h (D.classNode G I j h hF))
     ((D.Ms j G).nodeType2 D.S D.hA 10 h (D.classNode G I j h hF)) (D.classNode G I j h hF)
   rw [(D.Ms j G).predOfMode_eq D.S D.hA 10 h (D.classNode_alive hF)] at hr
   obtain ⟨z, hz, hzv⟩ := Finset.mem_map.mp hr
-  have hmem : (D.repAnchor G I j h rep hrep hF).1 ∈
+  have hmem : (D.repAnchor G I j h rep hrep hF).val ∈
       (C.F h ((D.Ms j G).goodRep D.S D.hA D.SP (D.hasGoodRep_of_mem_goodCls hF))).map
         ⟨Subtype.val, Subtype.val_injective⟩ :=
     Finset.mem_map.mpr ⟨z, C.F_mono _ h _ (Nat.sub_le _ _) (C.E_le_F _ _ hz), hzv⟩
@@ -1373,16 +1373,17 @@ theorem repAnchor_slope_inj (G : bf.Grp) (j : Fin 4) (h : ℕ) (Cs : Finset (ℤ
     (hxI : xs ∈ dyadicGridCell A.G I.1 I.2) {F F' : Finset (D.Ms j G).Md}
     (hF : F ∈ D.goodCls G I j h) (hF' : F' ∈ D.goodCls G I j h)
     (hκ : D.classTypeOf G I j h F = D.classTypeOf G I j h F')
-    (heq : (D.Ms j G).slope (D.repAnchor G I j h rep hrep.1 hF).1 xs =
-      (D.Ms j G).slope (D.repAnchor G I j h rep hrep.1 hF').1 xs) : F = F' := by
+    (heq : (D.Ms j G).slope (D.repAnchor G I j h rep hrep.1 hF).val xs =
+      (D.Ms j G).slope (D.repAnchor G I j h rep hrep.1 hF').val xs) : F = F' := by
   by_contra hne
   have! htype : ∀ {E : Finset (D.Ms j G).Md} (hE : E ∈ D.goodCls G I j h),
-      (D.repAnchor G I j h rep hrep.1 hE).1 =
+      (D.repAnchor G I j h rep hrep.1 hE).val =
         rep (D.classTypeOf G I j h E).1 (D.classTypeOf G I j h E).2 (D.classNode G I j h hE) := by
     intro E hE
     unfold repAnchor classTypeOf
     simp only [hE, ↓reduceDIte]
-  have! hval : (D.repAnchor G I j h rep hrep.1 hF).1 ≠ (D.repAnchor G I j h rep hrep.1 hF').1 := by
+  have! hval : (D.repAnchor G I j h rep hrep.1 hF).val ≠
+      (D.repAnchor G I j h rep hrep.1 hF').val := by
     intro he
     exact hne (D.goodCls_eq_of_mem hF hF' (D.repAnchor_mem G I j h rep hrep.1 hF)
       (he ▸ D.repAnchor_mem G I j h rep hrep.1 hF'))
@@ -1515,7 +1516,7 @@ noncomputable def fourPathE (G : bf.Grp) (h : ℕ) (xs : ℝ) (cellOf : ℤ → 
     ((D.fourTested G (cellOf s) xs (ancOf s hs) h).filter fun p =>
         D.fourBinOf G (cellOf s) xs (ancOf s hs) h p = c ∧
           ∀ j, D.classTypeOf G (cellOf s) j h (p j) = κ j).image
-      fun p j => (D.Ms j G).slope (ancOf s hs h j (p j)).1 xs
+      fun p j => (D.Ms j G).slope (ancOf s hs h j (p j)).val xs
   else ∅
 
 open Classical in
@@ -1530,7 +1531,7 @@ theorem mem_fourPathE {G : bf.Grp} {h : ℕ} {xs : ℝ} {cellOf : ℤ → ℤ ×
         (∀ j, 0 < D.clsSize G (cellOf s) j (p j)) ∧
         D.fourBinOf G (cellOf s) xs (ancOf s hs) h p = c ∧
         (∀ j, D.classTypeOf G (cellOf s) j h (p j) = κ j) ∧
-        x = fun j => (D.Ms j G).slope (ancOf s hs h j (p j)).1 xs := by
+        x = fun j => (D.Ms j G).slope (ancOf s hs h j (p j)).val xs := by
   unfold fourPathE
   split_ifs with hs
   · unfold fourTested fourTestedOf

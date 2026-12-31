@@ -26,18 +26,19 @@ variable {n} [Fintype n] {ε h} {l : n → ℤ}
 
 lemma exists_equiv_fin_lt_iff (hl : l.Injective) : ∃ e : Fin (Fintype.card n) ≃ n, ∀ a b,
   l (e a) < l (e b)
-  ↔ a < b := ⟨_, fun _ _ ↦ lt_iff_lt_of_le_iff_le (@monoEquivOfFin n _ (.lift' l hl) _ rfl).2⟩
+  ↔ a < b := ⟨_,
+      fun _ _ ↦ lt_iff_lt_of_le_iff_le (@monoEquivOfFin n _ (.lift' l hl) _ rfl).map_rel_iff'⟩
 
 private lemma casimirEvaluation {l : @HCParam n ε} [hg : l.HasGap h]
     (f : SmoothU ε C(maxCompactU ε, ℂ)) (g : USign ε) (k : maxCompactU ε)
     (weight : ∀ a b : n, l a ≤ l b → ∀ᶠ y in nhds g,
       ((rightDeriv ε C(maxCompactU ε, ℂ) ((k : GL n ℂ).val *
-        Matrix.single a b 1 * ((k⁻¹ : maxCompactU ε) : GL n ℂ).val) f).1 y) k =
-        (if a = b then (paramAddRho l a : ℂ) else 0) * f.1 y k) :
-    (((rightDeriv ε C(maxCompactU ε, ℂ)).casimirK 1 f).1 g) k =
-      ((-l).compactForm.casimirKValue (paramAddRho l) : ℂ) * f.1 g k := by
+        Matrix.single a b 1 * ((k⁻¹ : maxCompactU ε) : GL n ℂ).val) f).val y) k =
+        (if a = b then (paramAddRho l a : ℂ) else 0) * f.val y k) :
+    (((rightDeriv ε C(maxCompactU ε, ℂ)).casimirK 1 f).val g) k =
+      ((-l).compactForm.casimirKValue (paramAddRho l) : ℂ) * f.val g k := by
   let evaluation : SmoothU ε C(maxCompactU ε, ℂ) →ₗ[ℂ] Germ (nhds g) ℂ :=
-    ⟨⟨fun u ↦ Germ.ofFun (evalCLM ℂ k ∘ u.1), by simp⟩, by tauto⟩
+    ⟨⟨fun u ↦ Germ.ofFun (evalCLM ℂ k ∘ u.val), by simp⟩, by tauto⟩
   obtain ⟨σ, action⟩ := (rightDeriv ε C(maxCompactU ε, ℂ)).onRange evaluation fun _ _ h ↦
     (rightDeriv_comp_clm (f' := 0) _ (Quotient.exact h.symm)).germ_eq.symm.trans (by simp)
   have highest : (-l).compactForm.IsKHighest (σ.adTwist k) (paramAddRho l)
@@ -49,7 +50,7 @@ private lemma casimirEvaluation {l : @HCParam n ε} [hg : l.HasGap h]
       ((-l).compactForm.casimirKValue (paramAddRho l) : ℂ) • evaluation.rangeRestrict f := by
     rw [← highest.casimirK_eq_smul, casimirK_one_adTwist]
     simp [casimir, action]
-  exact congrArg (fun u : evaluation.range ↦ u.1.value) identity
+  exact congrArg (fun u : evaluation.range ↦ u.val.value) identity
 
 private lemma fderiv_frozen_weight {l : HCParam (n := n) ε}
     (hl : l.HasGap h) {a : Matrix n n ℂ} {F : Matrix n n ℂ → C(maxCompactU ε, ℂ)} {y : USign ε}
@@ -71,7 +72,7 @@ private lemma fderiv_frozen_weight {l : HCParam (n := n) ε}
         (k : Matrix n n ℂ)ᴴ * (a⁻¹ * c t) * k = (k : Matrix n n ℂ)ᴴ * (a⁻¹ * y) * k * t := by
       simp [c, mul_assoc, GeneralLinearGroup.det_ne_zero]
     rw [hx, hF.self_of_nhds, x_eq, h_arg,
-      hl.isKDominant_neg_paramAddRho.weightMinors_mul_borel hl.1
+      hl.isKDominant_neg_paramAddRho.weightMinors_mul_borel hl.injective
         (h_acc.conjTranspose_mul_mul (GeneralLinearGroup.det_ne_zero _)).det_ne_zero t_mem
         (by rwa [neg_neg] at t_tri)]
     simp [diagChar, field]
@@ -92,14 +93,15 @@ lemma casimir_dsCoeffSmooth {l : @HCParam n ε} [hg : l.HasGap h] :
   obtain ⟨⟨_, d, e'⟩, _⟩ :=
     exists_contDiff_eventuallyEq hF.restrictScalars.contDiffAt, hg.neg.signs_one
   let f : SmoothU ε _ := ⟨_, ⟨_, d⟩, rfl⟩
-  have ⟨L, ψ⟩ : ∃ L : StrongDual ℂ _, l.dsCoeffSmooth.1 =ᶠ[_] L ∘ f.1 :=
+  have ⟨L, ψ⟩ : ∃ L : StrongDual ℂ _, l.dsCoeffSmooth.val =ᶠ[_] L ∘ f.val :=
     ⟨l.lowestKType.kTypeNormSq⁻¹ • strongIntegral (haarK ε)
     (evalCLM ℂ), .mono (continuous_mat.tendsto _ (e.and (e'.and (tendsto_id.const_mul _
     (isAccretive_blockDiagPart_inv_mul g).2.setOf_mem_nhds)))) (by simp +contextual [f,
     strongIntegral_eval, dsCoeff_eq_flenstedJensen hg (blockDiagPart_mem g), flenstedJensen,
     field])⟩
-  suffices ((rightDeriv ε C(_, ℂ)).casimirK 1 f).1 g = ((-l).compactForm.casimirKValue (paramAddRho
-    l) : ℂ) • f.1 g by convert congr(L $this) <;> simp [casimir,
+  suffices ((rightDeriv ε C(_, ℂ)).casimirK 1 f).val g =
+      ((-l).compactForm.casimirKValue (paramAddRho
+    l) : ℂ) • f.val g by convert congr(L $this) <;> simp [casimir,
     (rightDeriv_comp_clm _ (rightDeriv_comp_clm _ ψ)).eq_of_nhds, ↓ψ.eq_of_nhds, casimirKValue,
     casimirValue, twoRho_neg, ← sub_eq_of_eq_add (two_mul_paramAddRho hg _)]; grind [twoRho]
   ext k

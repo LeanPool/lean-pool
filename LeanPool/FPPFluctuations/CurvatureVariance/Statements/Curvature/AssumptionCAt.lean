@@ -47,6 +47,6 @@ introduction, at a unit `ξ` with constants, is `AssumptionCWith`. -/
 def AssumptionCAt {m : ℕ} (μ : PtNorm m) (ξ : Pt m) (H : Submodule ℝ (Pt m)) : Prop :=
   ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ ∃ r : ℝ, 0 < r ∧ ∃ M : ℝ, 0 ≤ M ∧
     ∃ ℓ : Module.Dual ℝ H, ∃ q : QuadraticForm ℝ H, q.PosDef ∧
-      ∀ h : H, ‖h‖ ≤ r → |μ.1 (ξ + h) - μ.1 ξ - ℓ h - q h| ≤ M * ‖h‖ ^ (2 + δ)
+      ∀ h : H, ‖h‖ ≤ r → |μ.val (ξ + h) - μ.val ξ - ℓ h - q h| ≤ M * ‖h‖ ^ (2 + δ)
 
 end CurvatureVariance

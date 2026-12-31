@@ -461,7 +461,7 @@ theorem DL1_alpha {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (Fin n �
         rw [← SignedMeasure.totalVariation_eq_variation]
         infer_instance
       exact (integrable_const Cφ).mono' (h1.continuous.comp
-          continuous_subtype_val).aestronglyMeasurable
+          continuous_subtypeVal).aestronglyMeasurable
         (Eventually.of_forall fun x => by rw [Real.norm_eq_abs]; exact hφC x)
     · rw [← hα φ ⟨h1, h2, h3⟩]
       simp

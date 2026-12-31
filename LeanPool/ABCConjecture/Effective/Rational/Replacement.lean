@@ -124,7 +124,7 @@ private lemma entry_bound {y : P.Axis → ℤ} {L : ℝ}
       mul_le_mul (norm_g c i x) (pow_le_pow_right₀ he ((digitForm c).deg i x))
         (by positivity) (by positivity)
     refine (norm_eval_le_pow he hy _).trans (this.trans ?_)
-    rw [← exp_nat_mul, ← exp_add, exp_le_exp]
+    rw [← exp_natCast_mul, ← exp_add, exp_le_exp]
     exact le_of_eq (by ring)
   have hk : (digitForm c).k i ≤ (P.k : ℝ) ^ 2 := by
     exact_mod_cast ((digitForm c).k_le i).trans ((Nat.le_add_right _ 3).trans (K_rough c))
@@ -133,7 +133,7 @@ private lemma entry_bound {y : P.Axis → ℤ} {L : ℝ}
     mul_assoc, exp_sum]
   refine (Finset.norm_prod_le ..).trans (Finset.prod_le_prod₀ (by intros; positivity) ?_)
   intro x _
-  rw [exp_nat_mul]
+  rw [exp_natCast_mul]
   exact (norm_pow_le ..).trans (pow_le_pow_left₀ (by positivity) (hg x) _)
 
 end

@@ -85,7 +85,7 @@ theorem exteriorThom_boundary_continuity :
   -- Restrict that same total map to the even part over the punctured original bundle.
   let U := (ZeroSectionᶜ : Set (TotalSpace Unit E))
   let p : C(TotalSpace Unit E, X) := ⟨π Unit E, continuous_proj⟩
-  let q : C(U, TotalSpace Unit E) := ⟨Subtype.val, continuous_subtype_val⟩
+  let q : C(U, TotalSpace Unit E) := ⟨Subtype.val, continuous_subtypeVal⟩
   let := isFiniteRank_pullback (E := Even) p
   let := isFiniteRank_pullback (E := Odd) p
   let := isFiniteRank_pullback (E := PullEven) q
@@ -93,7 +93,7 @@ theorem exteriorThom_boundary_continuity :
   have hp : Continuous (fun z : TotalSpace Unit (Restrict PullEven ZeroSectionᶜ) ↦
       z.proj) := Pullback.continuous_proj Unit PullEven Subtype.val
   have hv : Continuous (fun z : TotalSpace Unit (Restrict PullEven ZeroSectionᶜ) ↦
-      z.proj.val) := continuous_subtype_val.comp hp
+      z.proj.val) := continuous_subtypeVal.comp hp
   have ha : Continuous (fun z : TotalSpace Unit (Restrict PullEven ZeroSectionᶜ) ↦
       (⟨z.proj.val.proj, z.snd.val⟩ : TotalSpace Unit A)) := by
     have hi : Continuous (fun z : TotalSpace Unit Even ↦

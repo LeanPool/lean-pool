@@ -168,7 +168,7 @@ theorem stage5_exists_coefficientField
     change ρbar (Ideal.Quotient.mk p x) = ρ x
     exact Ideal.Quotient.lift_mk p ρ hpker
   obtain ⟨S, hS⟩ := (inferInstance : Algebra.FiniteType k A).out
-  let gen : S → ResidueField V.toSubring := fun x ↦ ρ x.1
+  let gen : S → ResidueField V.toSubring := fun x ↦ ρ x.val
   let L : IntermediateField E (ResidueField V.toSubring) :=
     IntermediateField.adjoin E (Set.range gen)
   have rho_mem (x : A) : ρ x ∈ L := by
@@ -196,7 +196,7 @@ theorem stage5_exists_coefficientField
   have gen_integral (z : ResidueField V.toSubring) (hz : z ∈ Set.range gen) :
       IsIntegral E z := by
     obtain ⟨x, rfl⟩ := hz
-    exact residue_integral x.1
+    exact residue_integral x.val
   let hfiniteL : Module.Finite E L :=
     IntermediateField.finiteDimensional_adjoin gen_integral
   let e : L ≃ₐ[E] ResidueField V.toSubring :=

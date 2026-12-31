@@ -1225,33 +1225,26 @@ theorem exists_good_head_tuned_finite_trace_split
     (hstate : Algsuperdiff.Frozen.Section3.inductionState M (m - 1) E)
     {sigma Cup : ℝ} (hsigma0 : 0 < sigma)
     (hsigma : sigma ≤ 1 / 2)
-    (hmax : max (Real.exp (Cup / sigma))
-      (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ ≤ (E : ℝ))
+    (hmax : max (Real.exp (Cup / sigma)) (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ ≤ (E : ℝ))
     (hEgamma : (E : ℝ) ≤ M.gamma ^ (-(1 / 5 : ℝ)))
     (houtput : goodHeadTunedOutputConst d ≤ Cup) :
-    ∃ ordinary rare : CutoffSample d → ℝ,
-      ∃ ordinaryScale rareScale : ℝ,
+    ∃ ordinary rare : CutoffSample d → ℝ, ∃ ordinaryScale rareScale : ℝ,
         (∀ omega, 0 ≤ ordinary omega) ∧
         Measurable ordinary ∧
         (∀ omega, 0 ≤ rare omega) ∧
         Measurable rare ∧
-        (∀ omega,
-          (∑ j : Fin d,
-            goodHeadTunedCoordinateWhitneySum M m R (E : ℝ) j omega) ≤
+        (∀ omega, (∑ j : Fin d, goodHeadTunedCoordinateWhitneySum M m R (E : ℝ) j omega) ≤
               ordinary omega + rare omega) ∧
-        (∀ omega,
-          (∑ j : Fin d, ∑' n : ℕ, ENNReal.ofReal
+        (∀ omega, (∑ j : Fin d, ∑' n : ℕ, ENNReal.ofReal
             (probeSharpFramedGoodWavePart M R.scale (E : ℝ) bfaProfileB
               (collarBandMeanDepth M (E : ℝ)) n (m - 1) (basisVec j)
               (fun eta => waveHeadTerm M R.scale (E : ℝ) bfaProfileB
                 (probeSharpLayerAnchor R.scale bfaProfileB
                   (collarBandMeanDepth M (E : ℝ)) n) eta ^ 2)
               (translateCutoffSample (triadicCubeShift R) omega))) =
-            ENNReal.ofReal
-              (∑ j : Fin d,
+            ENNReal.ofReal (∑ j : Fin d,
                 goodHeadTunedCoordinateWhitneySum M m R (E : ℝ) j omega)) ∧
-        (∀ omega,
-          (∑ j : Fin d, ∑' n : ℕ, ENNReal.ofReal
+        (∀ omega, (∑ j : Fin d, ∑' n : ℕ, ENNReal.ofReal
             (probeSharpFramedGoodWavePart M R.scale (E : ℝ) bfaProfileB
               (collarBandMeanDepth M (E : ℝ)) n (m - 1) (basisVec j)
               (fun eta => waveHeadTerm M R.scale (E : ℝ) bfaProfileB
@@ -1259,17 +1252,13 @@ theorem exists_good_head_tuned_finite_trace_split
                   (collarBandMeanDepth M (E : ℝ)) n) eta ^ 2)
               (translateCutoffSample (triadicCubeShift R) omega))) ≤
             ENNReal.ofReal (ordinary omega) + ENNReal.ofReal (rare omega)) ∧
-        IsBigOWith (cutoffSampleLaw M).toMeasure (gammaSigma 1)
-          ordinary ordinaryScale ∧
+        IsBigOWith (cutoffSampleLaw M).toMeasure (gammaSigma 1) ordinary ordinaryScale ∧
         0 ≤ ordinaryScale ∧
         ordinaryScale ≤ upperSaturatedPerCubeAmplitude Cup
           (Algsuperdiff.Section3.Disorder.cstar M) M.gamma k ∧
-        IsBigOWith (cutoffSampleLaw M).toMeasure
-          (gammaSigma ((1 - sigma) / 3)) rare rareScale ∧
+        IsBigOWith (cutoffSampleLaw M).toMeasure (gammaSigma ((1 - sigma) / 3)) rare rareScale ∧
         0 ≤ rareScale ∧
-        rareScale ≤
-          (Real.exp (-(Cup⁻¹ *
-            ((E : ℝ)⁻¹ ^ 2 * M.gamma⁻¹)))) ^ 8 := by
+        rareScale ≤ (Real.exp (-(Cup⁻¹ * ((E : ℝ)⁻¹ ^ 2 * M.gamma⁻¹)))) ^ 8 := by
   have hd : 2 ≤ d := M.shellPrefix.dimension
   let j₀ : Fin d := ⟨0, lt_of_lt_of_le Nat.zero_lt_two hd⟩
   let shift : Vec d := triadicCubeShift R
@@ -1279,25 +1268,18 @@ theorem exists_good_head_tuned_finite_trace_split
   let rare : CutoffSample d → ℝ := fun omega =>
     (d : ℝ) * goodHeadTunedRareCoordinateLane
       M R.scale (E : ℝ) k j₀ (translateCutoffSample shift omega)
-  let ordinaryScale : ℝ := (d : ℝ) *
-    goodHeadTunedOrdinaryCoordinateScale M (E : ℝ) sigma k j₀
-  let rareScale : ℝ := (d : ℝ) *
-    goodHeadTunedRareCoordinateScale M (E : ℝ) sigma k j₀
-  have hCup0 : 0 < Cup :=
-    (good_head_tuned_output_const_pos hd).trans_le houtput
-  have haux : profileAuxiliaryConst d ≤ Cup :=
-    (le_max_left _ _).trans houtput
+  let ordinaryScale : ℝ := (d : ℝ) * goodHeadTunedOrdinaryCoordinateScale M (E : ℝ) sigma k j₀
+  let rareScale : ℝ := (d : ℝ) * goodHeadTunedRareCoordinateScale M (E : ℝ) sigma k j₀
+  have hCup0 : 0 < Cup := (good_head_tuned_output_const_pos hd).trans_le houtput
+  have haux : profileAuxiliaryConst d ≤ Cup := (le_max_left _ _).trans houtput
   have hmaxAux : max (Real.exp (profileAuxiliaryConst d / sigma))
       (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ ≤ (E : ℝ) := by
     refine max_le ?_ ((le_max_right _ _).trans hmax)
-    exact (Real.exp_le_exp.mpr
-      ((div_le_div_iff_of_pos_right hsigma0).2 haux)).trans
+    exact (Real.exp_le_exp.mpr ((div_le_div_iff_of_pos_right hsigma0).2 haux)).trans
         ((le_max_left _ _).trans hmax)
-  have hordinaryEq (j : Fin d) (eta : CutoffSample d) :
-      goodHeadTunedOrdinaryCoordinateLane
+  have hordinaryEq (j : Fin d) (eta : CutoffSample d) : goodHeadTunedOrdinaryCoordinateLane
           M R.scale (E : ℝ) k j eta =
-        goodHeadTunedOrdinaryCoordinateLane
-          M R.scale (E : ℝ) k j₀ eta := by
+        goodHeadTunedOrdinaryCoordinateLane M R.scale (E : ℝ) k j₀ eta := by
     simp only [goodHeadTunedOrdinaryCoordinateLane,
       goodHeadTunedCoordinateLane, goodHeadTunedCoordinateCoeff,
       vecNormSq_basisVec]
@@ -1312,77 +1294,56 @@ theorem exists_good_head_tuned_finite_trace_split
     dsimp only [ordinary]
     exact mul_nonneg (Nat.cast_nonneg d) (by
       rw [goodHeadTunedOrdinaryCoordinateLane]
-      exact mul_nonneg (by norm_num)
-        (good_head_tuned_coordinate_lane_nonneg
+      exact mul_nonneg (by norm_num) (good_head_tuned_coordinate_lane_nonneg
           M R.scale (E : ℝ) k j₀ (translateCutoffSample shift omega)))
   have hrareNonneg : ∀ omega, 0 ≤ rare omega := by
     intro omega
     dsimp only [rare]
-    exact mul_nonneg (Nat.cast_nonneg d)
-      (good_head_tuned_rare_coordinate_lane_nonneg
+    exact mul_nonneg (Nat.cast_nonneg d) (good_head_tuned_rare_coordinate_lane_nonneg
         M R.scale (E : ℝ) k j₀ (translateCutoffSample shift omega))
   have hordinaryMeasurable : Measurable ordinary := by
     dsimp only [ordinary]
-    exact (((measurable_good_head_tuned_coordinate_lane
-      M R.scale (E : ℝ) k j₀).const_mul _).comp
+    exact (((measurable_good_head_tuned_coordinate_lane M R.scale (E : ℝ) k j₀).const_mul _).comp
         (measurable_translateCutoffSample shift)).const_mul _
   have hrareMeasurable : Measurable rare := by
     dsimp only [rare]
-    exact ((measurable_good_head_tuned_rare_coordinate_lane
-      M R.scale (E : ℝ) k j₀).comp
+    exact ((measurable_good_head_tuned_rare_coordinate_lane M R.scale (E : ℝ) k j₀).comp
         (measurable_translateCutoffSample shift)).const_mul _
   obtain ⟨hpoint, hENNRealEq, hENNRealDom, hordinaryOrlicz⟩ :=
     @upperHeadSharpSplit_momentBounds1 (d) (M) (m) (k) (R) (hR) (E) (hstate) (sigma) (hsigma0)
       (hsigma) (hEgamma) (hd) (hmaxAux) (hordinaryEq) (hrareEq) (hordinaryNonneg) (hrareNonneg)
   have hrareOrlicz : IsBigOWith (cutoffSampleLaw M).toMeasure
       (gammaSigma ((1 - sigma) / 3)) rare rareScale := by
-    have hcoordinate :=
-      isBigOWith_upperProfileTarget_good_head_tuned_rare_coordinate_lane_comp
+    have hcoordinate := isBigOWith_upperProfileTarget_good_head_tuned_rare_coordinate_lane_comp
         M hR hstate hsigma0 hsigma hmaxAux hEgamma j₀
     have htrace := hcoordinate.const_mul (Nat.cast_nonneg d)
     simpa only [rare, rareScale, shift] using htrace
-  have hcoordinateScale0 : 0 ≤
-      goodHeadTunedCoordinateScale M (E : ℝ) sigma k j₀ :=
-    good_head_tuned_coordinate_scale_nonneg
-      M (E : ℝ) sigma k j₀ hsigma0 hsigma
+  have hcoordinateScale0 : 0 ≤ goodHeadTunedCoordinateScale M (E : ℝ) sigma k j₀ :=
+    good_head_tuned_coordinate_scale_nonneg M (E : ℝ) sigma k j₀ hsigma0 hsigma
   have hordinaryScale0 : 0 ≤ ordinaryScale := by
     dsimp only [ordinaryScale, goodHeadTunedOrdinaryCoordinateScale]
-    exact mul_nonneg (Nat.cast_nonneg d)
-      (mul_nonneg (by norm_num) hcoordinateScale0)
+    exact mul_nonneg (Nat.cast_nonneg d) (mul_nonneg (by norm_num) hcoordinateScale0)
   have hrareScale0 : 0 ≤ rareScale := by
     dsimp only [rareScale, goodHeadTunedRareCoordinateScale]
-    exact mul_nonneg (Nat.cast_nonneg d)
-      (mul_nonneg
-        (mul_nonneg (by positivity)
+    exact mul_nonneg (Nat.cast_nonneg d) (mul_nonneg (mul_nonneg (by positivity)
           (upperHsepResidualScale_pos sigma M.gamma).le)
         hcoordinateScale0)
-  have hbudget : max
-      (2 * (d : ℝ) * goodHeadTunedCoordinateConst d)
-      (((d : ℝ) * goodHeadTunedRarePrefactor d + 8) *
-        upperHsepResidualRate⁻¹) ≤ Cup := by
-    have hbranch : 1 + max
-        (2 * (d : ℝ) * goodHeadTunedCoordinateConst d)
-        (((d : ℝ) * goodHeadTunedRarePrefactor d + 8) *
-          upperHsepResidualRate⁻¹) ≤ Cup :=
+  have hbudget : max (2 * (d : ℝ) * goodHeadTunedCoordinateConst d)
+      (((d : ℝ) * goodHeadTunedRarePrefactor d + 8) * upperHsepResidualRate⁻¹) ≤ Cup := by
+    have hbranch : 1 + max (2 * (d : ℝ) * goodHeadTunedCoordinateConst d)
+        (((d : ℝ) * goodHeadTunedRarePrefactor d + 8) * upperHsepResidualRate⁻¹) ≤ Cup :=
       (le_max_right _ _).trans houtput
     linarith
-  have hordinaryBudget :
-      2 * (d : ℝ) * goodHeadTunedCoordinateConst d ≤ Cup :=
+  have hordinaryBudget : 2 * (d : ℝ) * goodHeadTunedCoordinateConst d ≤ Cup :=
     (le_max_left _ _).trans hbudget
-  have hcstar0 : 0 ≤
-      (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ :=
-    (inv_pos.mpr
+  have hcstar0 : 0 ≤ (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ := (inv_pos.mpr
       (Algsuperdiff.Section3.Disorder.cstar_characterization M).1).le
-  have hordinaryRaw : ordinaryScale ≤
-      (2 * (d : ℝ) * goodHeadTunedCoordinateConst d) *
+  have hordinaryRaw : ordinaryScale ≤ (2 * (d : ℝ) * goodHeadTunedCoordinateConst d) *
         (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ * M.gamma := by
-    have hcoordinate := good_head_tuned_coordinate_scale_le
-      M (E : ℝ) sigma hsigma0 hsigma k j₀
+    have hcoordinate := good_head_tuned_coordinate_scale_le M (E : ℝ) sigma hsigma0 hsigma k j₀
     dsimp only [ordinaryScale, goodHeadTunedOrdinaryCoordinateScale]
     calc
-      (d : ℝ) * (2 * goodHeadTunedCoordinateScale
-          M (E : ℝ) sigma k j₀) ≤
-          (d : ℝ) * (2 *
+      (d : ℝ) * (2 * goodHeadTunedCoordinateScale M (E : ℝ) sigma k j₀) ≤ (d : ℝ) * (2 *
             (goodHeadTunedCoordinateConst d *
               (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ * M.gamma)) := by
         gcongr
@@ -1393,21 +1354,14 @@ theorem exists_good_head_tuned_finite_trace_split
     hordinaryRaw.trans (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right hordinaryBudget hcstar0)
       M.shellPrefix.gamma_pos.le)
-  have hpow : 1 ≤ (3 : ℝ) ^
-      (M.gamma * ((k : ℝ) + 1)) :=
-    Real.one_le_rpow (by norm_num)
+  have hpow : 1 ≤ (3 : ℝ) ^ (M.gamma * ((k : ℝ) + 1)) := Real.one_le_rpow (by norm_num)
       (mul_nonneg M.shellPrefix.gamma_pos.le (by positivity))
-  have hgamma1 : M.gamma ≤ 1 :=
-    M.shellPrefix.gamma_le_quarter.trans (by norm_num)
-  have hordinaryScale : ordinaryScale ≤
-      upperSaturatedPerCubeAmplitude Cup
+  have hgamma1 : M.gamma ≤ 1 := M.shellPrefix.gamma_le_quarter.trans (by norm_num)
+  have hordinaryScale : ordinaryScale ≤ upperSaturatedPerCubeAmplitude Cup
         (Algsuperdiff.Section3.Disorder.cstar M) M.gamma k := by
     calc
-      ordinaryScale ≤
-          Cup * (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ * M.gamma :=
-        hordinaryBase
-      _ = Cup * (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ *
-          M.gamma * 1 := by ring
+      ordinaryScale ≤ Cup * (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ * M.gamma := hordinaryBase
+      _ = Cup * (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ * M.gamma * 1 := by ring
       _ ≤ Cup * (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ * M.gamma *
           (3 : ℝ) ^ (M.gamma * ((k : ℝ) + 1)) := by
         exact mul_le_mul_of_nonneg_left hpow

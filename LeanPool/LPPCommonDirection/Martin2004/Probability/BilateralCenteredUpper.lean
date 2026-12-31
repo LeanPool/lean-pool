@@ -48,7 +48,7 @@ theorem measurableSet_bilateralArray_centered_limsup_le (q : ℝ) :
 theorem bilateralArray_forward_div_le_birkhoffAverage
     (p : BilateralJoint)
     (hmajor : ∀ v : BilateralInterval,
-      p.1 v ≤ ∑ t ∈ Finset.Ico v.1.1 v.1.2, p.2 t)
+      p.1 v ≤ ∑ t ∈ Finset.Ico v.val.1 v.val.2, p.2 t)
     (n : ℕ) (hn : 0 < n) :
     p.1 ⟨(0, (n : ℤ)), by omega⟩ / (n : ℝ) ≤
       birkhoffAverage ℝ bilateralJointShiftMeasurableEquiv
@@ -71,7 +71,7 @@ theorem bilateralJoint_forward_centered_tendsto_const
     (hi : Integrable (fun p : BilateralJoint => p.2 0) (ν : Measure BilateralJoint))
     (q : ℝ) (hmean : (∫ p, p.2 0 ∂(ν : Measure BilateralJoint)) ≤ q)
     (hmajor : ∀ᵐ p ∂(ν : Measure BilateralJoint), ∀ v : BilateralInterval,
-      p.1 v ≤ ∑ t ∈ Finset.Ico v.1.1 v.1.2, p.2 t)
+      p.1 v ≤ ∑ t ∈ Finset.Ico v.val.1 v.val.2, p.2 t)
     (hforward : ∀ᵐ x ∂(ρ : Measure BilateralArray), Tendsto (fun n : ℕ =>
       x ⟨(0, (n + 1 : ℕ)), by omega⟩ / ((n + 1 : ℕ) : ℝ)) atTop (𝓝 q)) :
     ((∀ᵐ p ∂(ν : Measure BilateralJoint), Tendsto (fun n : ℕ =>
@@ -123,7 +123,7 @@ theorem ae_bilateralArray_centered_limsup_le_of_joint_majorant
     (hi : Integrable (fun p : BilateralJoint => p.2 0) (ν : Measure BilateralJoint))
     (q : ℝ) (hmean : (∫ p, p.2 0 ∂(ν : Measure BilateralJoint)) ≤ q)
     (hmajor : ∀ᵐ p ∂(ν : Measure BilateralJoint), ∀ v : BilateralInterval,
-      p.1 v ≤ ∑ t ∈ Finset.Ico v.1.1 v.1.2, p.2 t)
+      p.1 v ≤ ∑ t ∈ Finset.Ico v.val.1 v.val.2, p.2 t)
     (hforward : ∀ᵐ x ∂(ρ : Measure BilateralArray), Tendsto (fun n : ℕ =>
       x ⟨(0, (n + 1 : ℕ)), by omega⟩ / ((n + 1 : ℕ) : ℝ)) atTop (𝓝 q)) :
     ∀ᵐ x ∂(ρ : Measure BilateralArray),

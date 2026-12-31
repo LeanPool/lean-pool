@@ -6,6 +6,7 @@ Authors: Moritz Firsching
 
 module
 
+public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Fin.VecNotation
@@ -67,8 +68,7 @@ def ivInd (p m v : ℕ) (i : Fin 3) (c : ℕ) : ℝ :=
 
 lemma expand_one {p m v c : ℕ} (hm : 2 * m + 1 = p) (hv : v < p) (hc1 : 1 ≤ c) (hcm : c ≤ m)
     (h : ℕ → ℝ) : h (aCnt p v c) = ∑ i, bcoef h i * ivInd p m v i c := by
-  simp only [Fin.sum_univ_three, bcoef, ivInd, ivLo, ivHi, aCnt, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+  simp only [Fin.sum_univ_three, bcoef, ivInd, ivLo, ivHi, aCnt]
   by_cases h1 : c ≤ v <;> by_cases h2 : p - v ≤ c
   · simp [h1, h2, hc1, hcm]
   · simp [h1, h2, hc1, hcm]
@@ -86,8 +86,7 @@ lemma expand_two {p m v v' c : ℕ} (hm : 2 * m + 1 = p) (hv : v < p) (hv' : v' 
   have e : ∀ a, h a (aCnt p v' c) = ∑ j, bcoef (fun b => h a b) j * ivInd p m v' j c := fun a =>
     expand_one hm hv' hc1 hcm (fun b => h a b)
   simp only [e]
-  simp only [bcoef, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+  simp only [bcoef, Fin.sum_univ_three]
   fin_cases i <;> simp <;> ring
 
 /-- The discrete count of an intersection of two intervals within `[1, m]`. -/

@@ -80,16 +80,21 @@ theorem codeGamma_loop
       (s(c, copier (codeGammaExtras m idx φ k₀))
         ::ₘ s(var ℓ, transpositorPerm σ hσ (fun j => codePort m idx φ k₀ (.inr j)))
         ::ₘ ((Finset.univ.val.map fun p : Fin a =>
-              s(ts[(p : ℕ)]'(hts ▸ p.2), codePort m idx φ k₀ (.inl p)))
+              s(ts[(p : ℕ)]'(hts ▸ p.isLt), codePort m idx φ k₀ (.inl p)))
             + Δ)) := by
   have hlen : (c :: ts ++ [var ℓ]).length =
       (copier (codeGammaExtras m idx φ k₀) ::
         (List.ofFn (fun i => codePort m idx φ k₀ (.inl i)) ++
           [transpositorPerm σ hσ (fun j => codePort m idx φ k₀ (.inr j))])).length := by
     simp [hts]
+  have hzip : ((List.zipWith (fun t u => s(t, u)) ts
+      (List.ofFn fun i => codePort m idx φ k₀ (.inl i)) : List _) : CNet) =
+      Finset.univ.val.map fun p : Fin a =>
+        s(ts[(p : ℕ)]'(hts ▸ p.isLt), codePort m idx φ k₀ (.inl p)) :=
+    coe_zipWith_ofFn ts hts _
   refine (mux_muxStar _ _ Δ hlen).cast rfl ?_
   rw [List.cons_append, List.zipWith_cons_cons, List.zipWith_append (by simp [hts]),
-    ← Multiset.cons_coe, ← Multiset.coe_add, coe_zipWith_ofFn ts hts]
+    ← Multiset.cons_coe, ← Multiset.coe_add, hzip]
   simp only [List.zipWith_cons_cons, List.zipWith_nil_right, ← Multiset.cons_coe,
     Multiset.coe_nil]
   ms
@@ -144,9 +149,9 @@ theorem codeGamma_meet
         (s(c, copier (codeGammaExtras m idx φ k₀))
           ::ₘ s(c', copier (codeGammaExtras m idx ψ k₁))
           ::ₘ ((Finset.univ.val.map fun p : Fin a =>
-                s(ts[(p : ℕ)]'(hts ▸ p.2), codePort m idx φ k₀ (.inl p)))
+                s(ts[(p : ℕ)]'(hts ▸ p.isLt), codePort m idx φ k₀ (.inl p)))
               + (Finset.univ.val.map fun q : Fin b =>
-                s(us[(q : ℕ)]'(hus ▸ q.2), codePort m idx ψ k₁ (.inl q)))
+                s(us[(q : ℕ)]'(hus ▸ q.isLt), codePort m idx ψ k₁ (.inl q)))
               + (Finset.univ.val.map fun l : Fin k =>
                 s(codePort m idx φ k₀ (.inr l), codePort m idx ψ k₁ (.inr (σ l))))
               + Δ)) := by
@@ -155,9 +160,9 @@ theorem codeGamma_meet
   set Cφ := copier (codeGammaExtras m idx φ k₀) with hCφ
   set Cψ := copier (codeGammaExtras m idx ψ k₁) with hCψ
   set Xφ : CNet := Finset.univ.val.map fun p : Fin a =>
-    s(ts[(p : ℕ)]'(hts ▸ p.2), codePort m idx φ k₀ (.inl p)) with hXφ
+    s(ts[(p : ℕ)]'(hts ▸ p.isLt), codePort m idx φ k₀ (.inl p)) with hXφ
   set Xψ : CNet := Finset.univ.val.map fun q : Fin b =>
-    s(us[(q : ℕ)]'(hus ▸ q.2), codePort m idx ψ k₁ (.inl q)) with hXψ
+    s(us[(q : ℕ)]'(hus ▸ q.isLt), codePort m idx ψ k₁ (.inl q)) with hXψ
   set Y : CNet := Finset.univ.val.map fun l : Fin k =>
     s(codePort m idx φ k₀ (.inr l), codePort m idx ψ k₁ (.inr (σ l))) with hY
   -- the first multiplexor meets its dual

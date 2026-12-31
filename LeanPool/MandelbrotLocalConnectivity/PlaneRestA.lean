@@ -205,7 +205,7 @@ theorem jordanRiemann (hRM : Ident.RiemannMapping) (hC : Caratheodory) (hS : Sch
       (((isCompact_closedBall (0 : ℂ) 1).image g.continuous).isBounded.subset
         (image_mono ball_subset_closedBall))
       (by rw [hcpl]; exact out_conn.image g g.continuous.continuousOn)
-      ⟨fun u => g u, g.continuous.comp continuous_subtype_val,
+      ⟨fun u => g u, g.continuous.comp continuous_subtypeVal,
         g.injective.comp Subtype.val_injective, by rw [hfr, ← hg]; ext w; simp [mem_range]⟩
       (hb z₀ hz hw)
   refine ⟨G, g1, g2, g3, g4, ?_, by rw [g6, hfr]⟩

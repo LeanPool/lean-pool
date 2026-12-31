@@ -68,15 +68,15 @@ theorem measurable_locNegSobolevCarrier_of_testwise
     | inter _ _ _ _ hV hW => exact hV.inter hW
     | sUnion S hS ih =>
         let W : (↑S) → Set (LocNegSobolevCarrier s) :=
-          fun V => Subtype.val ⁻¹' (V.1)
-        have hW : ∀ V, IsOpen (W V) := fun V => isOpen_induced (hS V.1 V.2)
+          fun V => Subtype.val ⁻¹' (V.val)
+        have hW : ∀ V, IsOpen (W V) := fun V => isOpen_induced (hS V.val V.property)
         obtain ⟨A, hAcnt, hAeq⟩ := TopologicalSpace.isOpen_iUnion_countable W hW
-        have hcount : MeasurableSet (⋃ V : A, f ⁻¹' W V.1) :=
+        have hcount : MeasurableSet (⋃ V : A, f ⁻¹' W V.val) :=
           @MeasurableSet.iUnion Ω A inferInstance hAcnt.to_subtype _
-            (fun V => ih V.1.1 V.1.2)
-        have hcover : (⋃ V : A, W V.1) = Subtype.val ⁻¹' (⋃₀ S) := by
+            (fun V => ih V.val.val V.val.property)
+        have hcover : (⋃ V : A, W V.val) = Subtype.val ⁻¹' (⋃₀ S) := by
           calc
-            (⋃ V : A, W V.1) = ⋃ V ∈ A, W V := by
+            (⋃ V : A, W V.val) = ⋃ V ∈ A, W V := by
               ext x
               simp
             _ = ⋃ V : (↑S), W V := hAeq
@@ -84,7 +84,7 @@ theorem measurable_locNegSobolevCarrier_of_testwise
               ext x
               simp [W]
         have hpreEq : f ⁻¹' (Subtype.val ⁻¹' (⋃₀ S)) =
-            ⋃ V : A, f ⁻¹' W V.1 := by
+            ⋃ V : A, f ⁻¹' W V.val := by
           rw [← hcover]
           simp only [Set.preimage_iUnion]
         rw [hpreEq]
@@ -96,14 +96,14 @@ theorem measurable_locNegSobolevCarrier_of_testwise
 -/
 def locNegSobolevCarrierTupleToFrozen (s : ℝ) {k : ℕ}
     (T : Fin k → LocNegSobolevCarrier s) :
-    Critical2DKPZ.LocNegSobolevTuple s k := fun i => (T i).1
+    Critical2DKPZ.LocNegSobolevTuple s k := fun i => (T i).val
 
 /-- The inclusion of a finite-energy tuple into the product local Sobolev space is continuous. -/
 theorem continuous_locNegSobolevCarrierTupleToFrozen (s : ℝ) {k : ℕ} :
     Continuous (locNegSobolevCarrierTupleToFrozen s (k := k)) := by
   apply continuous_pi
   intro i
-  exact continuous_subtype_val.comp (continuous_apply i)
+  exact continuous_subtypeVal.comp (continuous_apply i)
 
 
 

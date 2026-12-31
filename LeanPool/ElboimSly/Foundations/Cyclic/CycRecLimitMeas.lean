@@ -28,10 +28,10 @@ theorem measurable_lim_of_eventually {Θ : Type*} [MeasurableSpace Θ] {d : ℕ}
     {g : ℕ → Θ → (Fin d → ℤ)} (hg : ∀ j, Measurable (g j)) (f : Θ → (Fin d → ℤ))
     (hev : ∀ ϑ ∈ S, ∀ᶠ j in atTop, g j ϑ = f ϑ) : Measurable (S.domRestrict f) := by
   refine measurable_of_tendsto_metrizable' atTop (f := fun j => S.domRestrict (g j))
-    (fun j => (hg j).comp measurable_subtype_coe) ?_
+    (fun j => (hg j).comp measurable_subtypeVal) ?_
   rw [tendsto_pi_nhds]
   intro ϑ
-  exact tendsto_nhds_of_eventually_eq (hev ϑ ϑ.2)
+  exact tendsto_nhds_of_eventually_eq (hev ϑ ϑ.property)
 
 variable {I : Type*} [MeasurableSpace I] [MeasurableSingletonClass I] [Countable I] {d : ℕ}
   {Θ : Type*} [MeasurableSpace Θ] {ρ : ℕ → Θ → CycRec I d} (hρ : ∀ j, Measurable (ρ j))
@@ -166,19 +166,19 @@ theorem measurable_limEntry (hext : ∀ j ϑ, (ρ j ϑ).Extends (ρ (j + 1) ϑ))
   swap
   · have : Sᶜ.domRestrict (limEntry junk hext k) = fun _ => junk := by
       funext ϑ
-      change limEntry junk hext k ϑ.1 = junk
+      change limEntry junk hext k ϑ.val = junk
       unfold limEntry
-      exact dite_eq_right ϑ.2
+      exact dite_eq_right ϑ.property
     rw [this]
     exact measurable_const
   · -- the pieces on `S`
     have hd : Measurable fun ϑ : S => (stageEntry ρ junk k 0 ϑ).data :=
-      measurable_fst.comp ((measurable_stageEntry hρ junk k 0).comp measurable_subtype_coe)
+      measurable_fst.comp ((measurable_stageEntry hρ junk k 0).comp measurable_subtypeVal)
     have hlen : Measurable fun ϑ : S =>
         (⨆ j, (stagePath ρ junk k ϑ j).len : ℝ≥0∞) := by
       refine Measurable.iSup fun j => ?_
       exact CPath.measurable_len.comp (measurable_entry_path.comp
-        ((measurable_stageEntry hρ junk k j).comp measurable_subtype_coe))
+        ((measurable_stageEntry hρ junk k j).comp measurable_subtypeVal))
     have hfn : ∀ r : ℝ≥0, Measurable fun ϑ : S =>
         CPath.IsChain.limFn (stagePath ρ junk k ϑ) r := by
       intro r
@@ -193,19 +193,22 @@ theorem measurable_limEntry (hext : ∀ j ϑ, (ρ j ϑ).Extends (ρ (j + 1) ϑ))
       filter_upwards [eventually_ge_atTop J] with j hj
       exact (hJ j hj r le_rfl).symm
     have hlim : Measurable fun ϑ : S =>
-        (stagePath_isChain hext junk ϑ.1 ϑ.2.1).limPath (LimGood.nnreal junk ϑ.2.2) := by
+        (stagePath_isChain hext junk ϑ.val ϑ.property.1).limPath
+          (LimGood.nnreal junk ϑ.property.2) := by
       refine (CPath.measurable_iff _).mpr ⟨?_, fun r => ?_⟩
       · exact hlen
       · exact hfn r
     have hfun : S.domRestrict (limEntry junk hext k) = fun ϑ : S =>
         ((stageEntry ρ junk k 0 ϑ).data,
-          ⟨(stagePath_isChain hext junk ϑ.1 ϑ.2.1).limPath (LimGood.nnreal junk ϑ.2.2),
-            unitJumps_limPath (stagePath_isChain hext junk ϑ.1 ϑ.2.1)
-              (LimGood.nnreal junk ϑ.2.2) (fun j => (stageEntry ρ junk k j ϑ.1).2.2)⟩) := by
+          ⟨(stagePath_isChain hext junk ϑ.val ϑ.property.1).limPath
+              (LimGood.nnreal junk ϑ.property.2),
+            unitJumps_limPath (stagePath_isChain hext junk ϑ.val ϑ.property.1)
+              (LimGood.nnreal junk ϑ.property.2)
+              (fun j => (stageEntry ρ junk k j ϑ.val).2.property)⟩) := by
       funext ϑ
-      change limEntry junk hext k ϑ.1 = _
+      change limEntry junk hext k ϑ.val = _
       unfold limEntry
-      exact dite_eq_left ϑ.2
+      exact dite_eq_left ϑ.property
     rw [hfun]
     exact hd.prodMk (Measurable.subtype_mk hlim)
 

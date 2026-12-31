@@ -113,7 +113,7 @@ theorem exists_truncation {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)
   have hT := T4_lipschitzWith_trunc k hk
   let e := EuclideanSpace.equiv (Fin n) ℝ
   have hw : MemSobolev Ω r hr (⇑w.value) (fun x i => w.grad x i) :=
-    ⟨Lp.memLp _, e.toContinuousLinearMap.comp_memLp w.grad, w.2⟩
+    ⟨Lp.memLp _, e.toContinuousLinearMap.comp_memLp w.grad, w.property⟩
   have hv : MemLp (trunc k hk ∘ ⇑w.value) (ENNReal.ofReal r)
       (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     (Lp.memLp w.value).of_le (hT.continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable _))

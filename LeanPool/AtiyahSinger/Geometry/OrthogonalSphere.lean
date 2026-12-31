@@ -109,13 +109,13 @@ theorem continuousSMul_orthogonalSphere (r : ℕ) :
   have hPair : Continuous
       (fun p : Matrix.orthogonalGroup (Fin r) ℝ × OrthogonalSphere r ↦
         (p.1.val, p.2.val.fst)) :=
-    (continuous_subtype_val.comp continuous_fst).prodMk
-      ((WithLp.continuous_fst 2 _ _).comp (continuous_subtype_val.comp continuous_snd))
+    (continuous_subtypeVal.comp continuous_fst).prodMk
+      ((WithLp.continuous_fst 2 _ _).comp (continuous_subtypeVal.comp continuous_snd))
   have hHorizontal :=
     (Matrix.continuous_uncurry_toEuclideanCLM (n := Fin r) (𝕜 := ℝ)).comp hPair
   have hVertical : Continuous
       (fun p : Matrix.orthogonalGroup (Fin r) ℝ × OrthogonalSphere r ↦ p.2.val.snd) :=
-    (WithLp.continuous_snd 2 _ _).comp (continuous_subtype_val.comp continuous_snd)
+    (WithLp.continuous_snd 2 _ _).comp (continuous_subtypeVal.comp continuous_snd)
   constructor
   -- Restriction to the sphere leaves its native subtype topology unchanged.
   exact ((WithLp.prod_continuous_toLp 2 _ _).comp

@@ -44,7 +44,7 @@ public theorem val_specialize (p : Price W (trivAV K))
   let ι := τ.comp σ
   let t := Obj.base ι (Raw.of L T).obj
   let u := Obj.base ι (Raw.of M U).obj
-  obtain ⟨q, hq⟩ := p.toRates.2.lift ι hn
+  obtain ⟨q, hq⟩ := p.toRates.property.lift ι hn
   have hu : u ≠ 0 := (Obj.base_eq_zero ..).not.mpr (Raw.obj_ne.mpr hU)
   have hz' : (fun y => ((f y).map τ).eval 0) = ι ∘ U := by
     rw [← map_zero τ]

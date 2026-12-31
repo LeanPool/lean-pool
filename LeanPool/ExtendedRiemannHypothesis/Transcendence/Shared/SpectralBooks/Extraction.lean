@@ -321,8 +321,8 @@ theorem eventually_cleared_wick_sum (i j α β : State) (hij : i.card = j.card)
   filter_upwards [eventually_all.mpr hterm] with N hN
   rw [← fullContractions_tagged_kernelNumerator i j hij.symm false true]
   simp only [fullContractions, Finset.sum_mul, Finset.mul_sum, sub_mul, mul_sub,
-    AddMonoidAlgebra.coeff_sum, AddMonoidAlgebra.coeff_sub, Finsupp.finsetSum_apply,
-      Finsupp.sub_apply]
+    AddMonoidAlgebra.coeff_sum, AddMonoidAlgebra.coeff_sub, _root_.sum_apply,
+      sub_apply]
   exact Finset.sum_congr rfl (fun p _ ↦ hN p)
 
 end Fermion
@@ -423,7 +423,7 @@ private lemma coeff_pair (f g : ℤ → ℤ) (d e B w : ℤ)
       by_contra hn
       exact hd (hf _ hn)
     simp [hfd, hfb]
-  · rw [ite_eq_right he]
+  · rw [ite_eq_right (Ne.symm he)]
     have hgw : g w = 0 := by
       by_contra hn
       exact he (hg _ hn)
@@ -483,8 +483,8 @@ private theorem coeff_supercomm {N : ℕ} (i j : State) (hi : i.Nonempty)
   apply sum_congr rfl
   intro a _
   congr 1
-  simp only [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, coeff_sign_mul, Matrix.mul_apply,
-    AddMonoidAlgebra.coeff_sum, Finset.sum_apply']
+  simp only [AddMonoidAlgebra.coeff_sub, sub_apply, coeff_sign_mul, Matrix.mul_apply,
+    AddMonoidAlgebra.coeff_sum, sum_apply]
   let L := order (weight i) (weight j)
   have hL := two_mul_order_add hi hij
   have hb : -1-(L : ℤ)-(s-a) = -s-1-L+a := by ring

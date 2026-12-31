@@ -92,8 +92,8 @@ noncomputable def endTerm (π : RoadPair P g n) (φ : ℝ) (j k : ℤ) (x : Worl
 `W_{j+1}`.
 -/
 theorem linkCost_eq (π : RoadPair P g n) (φ : ℝ) (j k : ℤ) (x : World π.U (Bool × ℤ)) (a a' : ℤ)
-    (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).1.1 a)
-      ((copyWalk π (gridRoad g n φ (true, j + 1)) x).1.1 a')) :
+    (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).val.1 a)
+      ((copyWalk π (gridRoad g n φ (true, j + 1)) x).val.1 a')) :
     linkCost π φ j k x a a' γ =
       startTerm π φ j k x a + walkExcess f.h n x.1 γ + endTerm π φ (j + 1) k x a' := by
   unfold linkCost correctedCost startTerm endTerm

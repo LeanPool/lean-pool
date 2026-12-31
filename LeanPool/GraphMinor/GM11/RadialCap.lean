@@ -39,7 +39,7 @@ theorem subset_of_component [T2Space S] {F T A₁ A₂ : Set S} (hF : IsOArc F) 
     A₁ ⊆ T := by
   classical
   obtain ⟨φ⟩ := hF
-  let ι : Circle → S := fun w => (φ w).1
+  let ι : Circle → S := fun w => (φ w).val
   have hι : Continuous ι := by fun_prop
   have hinj : Function.Injective ι := fun u w h => φ.injective (Subtype.ext h)
   have hr : ∀ y ∈ F, ∃ w, ι w = y := fun y hy => ⟨φ.symm ⟨y, hy⟩, by simp [ι]⟩
@@ -51,7 +51,7 @@ theorem subset_of_component [T2Space S] {F T A₁ A₂ : Set S} (hF : IsOArc F) 
   have harc : ∀ c d : Circle, (c = a ∧ d = b ∨ c = b ∧ d = a) →
       ι '' circleOpenArc c d ⊆ F \ {ι a, ι b} := by
     rintro c d hor _ ⟨w, hw, rfl⟩
-    refine ⟨(φ w).2, ?_⟩
+    refine ⟨(φ w).property, ?_⟩
     have h₁ : w ∈ ({a, b}ᶜ : Set Circle) := by
       rw [compl_pair_eq_union_circleOpenArc hab]
       rcases hor with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
@@ -271,8 +271,8 @@ theorem exists_cap (hS : IsClosedSurface S) {Q : Set S} (hQ : IsClosedDisc Q) {x
   rw [hbd] at hx
   obtain ⟨b, hb, rfl⟩ := hx
   have hbn : ‖(b : EuclideanPlane)‖ = 1 := by simpa [UnitCircle] using hb
-  let f : ClosedUnitDisc → S := fun z => (φ z).1
-  have hf : Continuous f := continuous_subtype_val.comp φ.continuous
+  let f : ClosedUnitDisc → S := fun z => (φ z).val
+  have hf : Continuous f := continuous_subtypeVal.comp φ.continuous
   have hfi : Function.Injective f := fun _ _ h => φ.injective (Subtype.ext h)
   have hfmem : ∀ y ∈ Q, ∃ z, f z = y := fun y hy => ⟨φ.symm ⟨y, hy⟩, by simp [f]⟩
   have hopen : IsOpen {z : ClosedUnitDisc | f z ∈ W} := hW.preimage hf
@@ -283,12 +283,12 @@ theorem exists_cap (hS : IsClosedSurface S) {Q : Set S} (hQ : IsClosedDisc Q) {x
   have hη : 0 < η := lt_min (by positivity) one_pos
   have hηle : η ≤ 1 := min_le_right _ _
   let N : Set ClosedUnitDisc := {z | 1 - η < inner' z}
-  have hNo : IsOpen N := isOpen_lt continuous_const (hinner.comp continuous_subtype_val)
+  have hNo : IsOpen N := isOpen_lt continuous_const (hinner.comp continuous_subtypeVal)
   have hNW : N ⊆ {z | f z ∈ W} := by
     intro z hz
     refine hball ?_
     have hzn : ‖(z : EuclideanPlane)‖ ≤ 1 := by
-      have := z.2
+      have := z.property
       simpa [ClosedUnitDisc] using this
     have hz' : 1 - η < inner ℝ (z : EuclideanPlane) b := hz
     have h₁ : ‖(z : EuclideanPlane) - b‖ ^ 2 < δ ^ 2 := by
@@ -313,7 +313,7 @@ theorem exists_cap (hS : IsClosedSurface S) {Q : Set S} (hQ : IsClosedDisc Q) {x
   have hsubQ : discBd Q ⊆ Q := discBd_subset Q
   have hend : y₁ ∈ T ∧ y₂ ∈ T := by
     obtain ⟨g, h0, h1⟩ := hTline
-    exact ⟨h0 ▸ (g 0).2, h1 ▸ (g 1).2⟩
+    exact ⟨h0 ▸ (g 0).property, h1 ▸ (g 1).property⟩
   have hy₁b : y₁ ∈ discBd Q := hTb hend.1
   have hy₂b : y₂ ∈ discBd Q := hTb hend.2
   have hcirc : ∀ y ∈ discBd Q, ∃ z : ClosedUnitDisc, f z = y ∧ ‖(z : EuclideanPlane)‖ = 1 := by
@@ -328,7 +328,8 @@ theorem exists_cap (hS : IsClosedSurface S) {Q : Set S} (hQ : IsClosedDisc Q) {x
   have hseg : ∀ t : I, (1 - (t : ℝ)) • (z₁ : EuclideanPlane) + (t : ℝ) • (z₂ : EuclideanPlane) ∈
       ClosedUnitDisc := by
     intro t
-    exact (convex_closedBall (0 : EuclideanPlane) 1) z₁.2 z₂.2 (by linarith [t.2.2]) t.2.1 (by ring)
+    exact (convex_closedBall (0 : EuclideanPlane) 1) z₁.property z₂.property
+        (by linarith [t.property.2]) t.property.1 (by ring)
   let m : I → ClosedUnitDisc := fun t => ⟨_, hseg t⟩
   have hm : Continuous m := Continuous.subtype_mk (by fun_prop) _
   have hmi : Function.Injective m := by
@@ -362,8 +363,8 @@ theorem exists_cap (hS : IsClosedSurface S) {Q : Set S} (hQ : IsClosedDisc Q) {x
     rw [hlin]
     have h₁ : 1 - η < inner' z₁ := hN₁
     have h₂ : 1 - η < inner' z₂ := hN₂
-    have ht0 := t.2.1
-    have ht1 := t.2.2
+    have ht0 := t.property.1
+    have ht1 := t.property.2
     have hl : 1 - η < min (inner' z₁) (inner' z₂) := lt_min h₁ h₂
     have h₃ := min_le_left (inner' z₁) (inner' z₂)
     have h₄ := min_le_right (inner' z₁) (inner' z₂)
@@ -377,7 +378,7 @@ theorem exists_cap (hS : IsClosedSurface S) {Q : Set S} (hQ : IsClosedDisc Q) {x
     exact hNW hz
   have hCQ : C ⊆ Q := by
     rintro _ ⟨t, rfl⟩
-    exact (φ _).2
+    exact (φ _).property
   have hCin : Disjoint (C \ {f z₁, f z₂}) (discBd Q) := by
     refine disjoint_left.mpr ?_
     rintro _ ⟨⟨t, rfl⟩, hne⟩ hb'
@@ -385,8 +386,8 @@ theorem exists_cap (hS : IsClosedSurface S) {Q : Set S} (hQ : IsClosedDisc Q) {x
     have hzm : z = m t := hfi hze
     have ht0 : t ≠ 0 := fun h => hne (Or.inl (by simp [h, hm0]))
     have ht1 : t ≠ 1 := fun h => hne (Or.inr (by simp [h, hm1]))
-    have ht0' : (0 : ℝ) < t := lt_of_le_of_ne t.2.1 fun h => ht0 (Subtype.ext h.symm)
-    have ht1' : (t : ℝ) < 1 := lt_of_le_of_ne t.2.2 fun h => ht1 (Subtype.ext h)
+    have ht0' : (0 : ℝ) < t := lt_of_le_of_ne t.property.1 fun h => ht0 (Subtype.ext h.symm)
+    have ht1' : (t : ℝ) < 1 := lt_of_le_of_ne t.property.2 fun h => ht1 (Subtype.ext h)
     have hin : inner ℝ (z₁ : EuclideanPlane) (z₂ : EuclideanPlane) < 1 := by
       have hpos : 0 < ‖(z₁ : EuclideanPlane) - z₂‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hzne)
       have := norm_sub_sq_real (z₁ : EuclideanPlane) (z₂ : EuclideanPlane)
@@ -436,7 +437,7 @@ theorem exists_cap (hS : IsClosedSurface S) {Q : Set S} (hQ : IsClosedDisc Q) {x
       ext z
       constructor
       · rintro ⟨y, hy', rfl⟩
-        exact ⟨y.2, not_lt.mp (show ¬ 1 - η < inner' y from hy')⟩
+        exact ⟨y.property, not_lt.mp (show ¬ 1 - η < inner' y from hy')⟩
       · rintro ⟨h₁, h₂⟩
         exact ⟨⟨z, h₁⟩, show ¬ 1 - η < inner' z from not_lt.mpr h₂, rfl⟩
     rw [this]

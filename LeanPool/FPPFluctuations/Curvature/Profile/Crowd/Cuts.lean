@@ -166,7 +166,7 @@ private theorem crowd_edges_disjoint_of_support {x y x' y' : Vertex 1}
     (hd : List.Disjoint p.support q.support) : List.Disjoint p.edges q.edges := by
   intro e he he'
   induction e using Sym2.ind with
-  | h v w => exact hd (p.fst_mem_support_of_mem_edges he) (q.fst_mem_support_of_mem_edges he')
+  | mk v w => exact hd (p.fst_mem_support_of_mem_edges he) (q.fst_mem_support_of_mem_edges he')
 
 private theorem crowd_drop_end_cost (μ : PtNorm 1) (t d : ℝ) (ω : Config 1)
     {x y : Vertex 1} (π : (latticeGraph 1).Walk x y) :

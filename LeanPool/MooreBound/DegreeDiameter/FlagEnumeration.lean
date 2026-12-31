@@ -135,15 +135,15 @@ def AdaptedFlagBasis (K V : Type*) [Field K] [AddCommGroup V] [Module K V]
 
 /-- Forget the submodule-membership proofs in an adapted flag basis. -/
 def adaptedVectors (d : AdaptedFlagBasis K V n) : Fin n → V :=
-  fun i ↦ ((d.2 i).1 : V)
+  fun i ↦ ((d.2 i).val : V)
 
 /-- Vectors in the preceding subspace, regarded as vectors in the next
 subspace. -/
 def previousStepEquiv (F : CompleteFlag K V n) (i : Fin n) :
     {x : F i.succ // (x : V) ∈ F i.castSucc} ≃ F i.castSucc where
-  toFun x := ⟨x.1, x.2⟩
+  toFun x := ⟨x.val, x.property⟩
   invFun x :=
-    ⟨⟨x.1, F.strictMono_space.monotone Fin.castSucc_lt_succ.le x.2⟩, x.2⟩
+    ⟨⟨x.val, F.strictMono_space.monotone Fin.castSucc_lt_succ.le x.property⟩, x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -171,8 +171,8 @@ theorem adaptedVectors_linearIndependent (d : AdaptedFlagBasis K V n) :
     LinearIndependent K (adaptedVectors d) := by
   let v := adaptedVectors d
   let F := d.1
-  have hv_mem (i : Fin n) : v i ∈ F i.succ := (d.2 i).1.2
-  have hv_not (i : Fin n) : v i ∉ F i.castSucc := (d.2 i).2
+  have hv_mem (i : Fin n) : v i ∈ F i.succ := (d.2 i).val.property
+  have hv_not (i : Fin n) : v i ∉ F i.castSucc := (d.2 i).property
   let vr : (r : ℕ) → r ≤ n → Fin r → V := fun r hr i ↦
     v ⟨i.val, i.isLt.trans_le hr⟩
   have hLIprefix : ∀ (r : ℕ) (hr : r ≤ n), LinearIndependent K (vr r hr) := by
@@ -218,7 +218,7 @@ theorem span_adaptedVectors_eq (d : AdaptedFlagBasis K V n)
     intro x hx
     obtain ⟨i, hi, rfl⟩ := hx
     exact d.1.strictMono_space.monotone
-      (Fin.castSucc_lt_iff_succ_le.mp hi) (d.2 i).1.2
+      (Fin.castSucc_lt_iff_succ_le.mp hi) (d.2 i).val.property
   · calc
       finrank K (Submodule.span K
           (adaptedVectors d '' {i : Fin n | i.castSucc < r})) = r.val := by
@@ -266,10 +266,10 @@ noncomputable def adaptedFlagBasisEquivLinearIndependent
         rfl
   · intro s
     let b : Basis (Fin n) K V :=
-      basisOfLinearIndependentOfCardEqFinrank' s.1 s.2 (by
+      basisOfLinearIndependentOfCardEqFinrank' s.val s.property (by
         simp [hV])
-    have hb : (b : Fin n → V) = s.1 :=
-      coe_basisOfLinearIndependentOfCardEqFinrank' s.1 s.2 (by
+    have hb : (b : Fin n → V) = s.val :=
+      coe_basisOfLinearIndependentOfCardEqFinrank' s.val s.property (by
         simp [hV])
     let F : CompleteFlag K V n := CompleteFlag.ofBasis b
     let a : FlagStepChoices F := fun i ↦
@@ -279,7 +279,7 @@ noncomputable def adaptedFlagBasisEquivLinearIndependent
     refine ⟨⟨F, a⟩, ?_⟩
     apply Subtype.ext
     funext i
-    change b i = s.1 i
+    change b i = s.val i
     exact congrFun hb i
 
 end AdaptedBases

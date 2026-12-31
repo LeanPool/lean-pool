@@ -66,7 +66,7 @@ def roundnearest (s : Bool) (q : ℚ) :=
   simp only [roundnearest, ite_self]
 
 lemma round_near_int_of_nonneg {q : ℚ} (h : 0 ≤ q) : 0 ≤ roundNearInt q := by
-  rw [roundNearInt]
+  dsimp only [roundNearInt]
   split_ifs <;> (try exact Int.floor_nonneg.mpr h) <;> exact Int.ceil_nonneg h
 
 lemma round_near_int_of_pos {q : ℚ} (h : 0 < q) : 0 ≤ roundNearInt q :=
@@ -87,7 +87,7 @@ and
 
 lemma round_near_le_round_near {q1 q2 : ℚ} (h : q1 ≤ q2) :
   roundNearInt q1 ≤ roundNearInt q2 := by
-  rw [roundNearInt, roundNearInt]
+  dsimp only [roundNearInt]
   have floor_le_ceil : ⌊q1⌋ ≤ ⌈q2⌉ := by
     qify
     calc

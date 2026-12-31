@@ -182,7 +182,7 @@ theorem relativeSingularHomologyTripleBoundary_rationalization
   let F₂ := relativeSingularChainsRationalization A
   let F₃ := relativeSingularChainsRationalization B
   have hfirst : S.f ≫ F₂ = F₁ ≫ (ℚResC).map T.f :=
-    hrelativeSquare (⟨Subtype.val, continuous_subtype_val⟩ : C(B, X)) (fun _ hx ↦ hx)
+    hrelativeSquare (⟨Subtype.val, continuous_subtypeVal⟩ : C(B, X)) (fun _ hx ↦ hx)
   have hsecond : S.g ≫ F₃ = F₂ ≫ (ℚResC).map T.g :=
     hrelativeSquare (ContinuousMap.id X) (fun _ hx ↦ hAB hx)
   have hSn (j : ℕ) :

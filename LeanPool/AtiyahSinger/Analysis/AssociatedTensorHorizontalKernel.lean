@@ -312,7 +312,7 @@ private theorem cutoffBaseFamily_tensorEvaluation
       (χ x : ℂ) • TensorProduct.comm ℂ (E x) (F y)
         (TensorProduct.map (transport hp).toLinearMap LinearMap.id v) := by
     simp only [associatedSphereTensorCutoffBaseFamily, LinearMap.pi_apply, dite_eq_left hx,
-      LinearMap.smul_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.proj_apply,
+      LinearMap.smul_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.proj_apply,
       Submodule.subtype_apply]
     rfl
   rw [hvalue, map_smul, map_smul]

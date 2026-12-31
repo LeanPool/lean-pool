@@ -45,7 +45,7 @@ variable {Γ : Type*} {R} {T : Type*} {R'} {T' : Type*} [Group Γ] [CommRing R] 
   [CommRing B'] [Algebra ℤ_[p] B'] [MulSemiringAction M B'] [SMulCommClass M ℤ_[p] B']
   [Algebra B B'] [IsScalarTower ℤ_[p] B B'] [SMulDistribClass M B B'] (h : IsAdmissible ρ F)
   {f : T →ₗ[ℤ_[p]] T'} (hf : ∀ᶠ g in F, ∀ x, f (ρ g x) = ρ' g (f x)) (c : ℤ) {Γ'} [Group Γ']
-  (φ : Γ' →* Γ) (e : ∀ g x, σ g x = (χ g ^ c).1 • ρ g x) (m n : M) (g k : End R T)
+  (φ : Γ' →* Γ) (e : ∀ g x, σ g x = (χ g ^ c).val • ρ g x) (m n : M) (g k : End R T)
 
 /-- A representation of Γ on a module T over a Z_p-algebra R, regarded as a Z_p-linear
 representation. -/
@@ -88,13 +88,15 @@ lemma fixedPeriods.map [MulSemiringAction (Gp p) B] [SMulCommClass (Gp p) ℤ_[p
   x ∈ fixedPeriods ρ' Bcris F := (·.mp (hf.mono (by grind [tensorAction_periodTensorMap])))
 
 include e in
-lemma exists_tate_twist_unit : ∃ t P : Bcrisˣ, P.1 = p ∧ ∀ (n : ℕ) g y, tensorAction Bcris (ofAdd n,
-  toGp g) (σ g) (t.1 • y) = (t * P ^ (n * -c)).1 • tensorAction _ (ofAdd n, toGp g) (ρ g) y :=
+lemma exists_tate_twist_unit : ∃ t P : Bcrisˣ, P.val = p ∧ ∀ (n : ℕ) g y,
+    tensorAction Bcris (ofAdd n,
+  toGp g) (σ g) (t.val • y) = (t * P ^ (n * -c)).val • tensorAction _ (ofAdd n, toGp g) (ρ g) y :=
   exists_tPeriod.rec fun τ ⟨A, B, _⟩ ↦ BPlus.isUnit_p.map (algebraMap ..) |> fun P ↦
   ((A.map (algebraMap ..)).isUnit (by simpa [-isUnit_map_iff] using!
   (isUnit_smul_of_dvd_mu 1 dvd_rfl).mul P)).rec fun t _ ↦ ⟨t ^ (-c), P.unit, by simp, fun n g
   y ↦ by rw [_root_.zpow_mul, ← mul_zpow, eq_mul_inv_of_mul_eq (Units.ext _ : t * _ * (χ g).map
-  (algebraMap ..).1 = t.map (MulDistribMulAction.toMonoidHom _ (ofAdd n, toGp g)))] <;> induction y
+  (algebraMap ..).toMonoidHom = t.map (MulDistribMulAction.toMonoidHom _ (ofAdd n, toGp g)))] <;>
+  induction y
   <;> simp_all [mul_zpow, ← map_zpow, Algebra.smul_def, FrobGal.smul_def n _ τ ▸
   Function.Commute.iterate_eq_of_map_eq (map_nsmul _ p) n (by simp [B, ← smul_frobEnd])]; ring!⟩
 
@@ -130,7 +132,7 @@ lemma IsAdmissible.baseChange_mem_span_fixedPeriods (h : IsAdmissible ρ F) {f :
 
 lemma IsCrystalline.isPotCrys : IsCrystalline ρ → IsPotCrys ρ := (·.mono le_top)
 
-lemma isAdmissible_of_cyclotomicGp_zpow : (∀ g x, ρ g x = (χ g ^ c).1 • x) → IsAdmissible ρ F :=
+lemma isAdmissible_of_cyclotomicGp_zpow : (∀ g x, ρ g x = (χ g ^ c).val • x) → IsAdmissible ρ F :=
   (isAdmissible_of_one_tmul_mem_span (ρ := 1) (by simp [fixedPeriods, mem_span_of_mem])).tate_twist
   _
 
@@ -140,7 +142,7 @@ lemma isAdmissible_comp_iff h {F} : IsAdmissible (𝒥 := ⟨toGp.comp φ, h⟩)
   IsAdmissible ρ (F.map φ) := .rfl
 
 lemma map_nearOne (hi : Function.Injective 𝒥.toGp) h : nearOne _ (𝒥 := ⟨toGp.comp φ, h⟩).map φ =
-  nearOne Γ := (comap_map hi).symm.trans (map_comap_of_mem (h.1.mem_nhds (one_mem _)) ▸ rfl)
+  nearOne Γ := (comap_map hi).symm.trans (map_comap_of_mem (h.out.mem_nhds (one_mem _)) ▸ rfl)
 
 /-- If ρ is potentially crystalline for j: Γ → G_p and φ: Γ' → Γ is a homomorphism such that j∘φ
 has open image in G_p, then ρ∘φ is potentially crystalline for j∘φ. -/
@@ -153,12 +155,13 @@ variable {p : ℕ} [ThePrime p] {Γ R T : Type*} [Group Γ] [CommRing R] [AddCom
 
 /-- If N·g(P)·diag(χ(g)^{k_i}) = P for matrices N, P over C_p with P invertible and g in G_p,
 then the (i,l) entry of P⁻¹N is χ(g)^{−k_i} times g applied to the (i,l) entry of P⁻¹. -/
-lemma inv_mul_apply_of_isHodgeTateFrame {N k g} {P : GL ι _} (h : IsHodgeTateFrame N P.1 k g) i l :
-  (P⁻¹.1 * N) i l = (cyclotomicGp g ^ (-k i)).1 • g • P⁻¹ i l := by
+lemma inv_mul_apply_of_isHodgeTateFrame {N k g} {P : GL ι _} (h : IsHodgeTateFrame N P.val k g) i
+    l :
+  (P⁻¹.val * N) i l = (cyclotomicGp g ^ (-k i)).val • g • P⁻¹ i l := by
   classical
-  let inverse : Matrix ι ι ℂ_[p] := P⁻¹.1
-  have inverse_mul : inverse * P.1 = 1 := P.4
-  have mul_inverse : P.1 * inverse = 1 := P.3
+  let inverse : Matrix ι ι ℂ_[p] := P⁻¹.val
+  have inverse_mul : inverse * P.val = 1 := P.inv_val
+  have mul_inverse : P.val * inverse = 1 := P.val_inv
   have col_mul (M : Matrix ι ι ℂ_[p]) : M *ᵥ col 1 l = M.col l := by
     ext j
     simp [mulVec_apply_eq_sum, Matrix.one_apply]
@@ -173,13 +176,14 @@ lemma inv_mul_apply_of_isHodgeTateFrame {N k g} {P : GL ι _} (h : IsHodgeTateFr
 C_p and Q·γ(ρ(g)) = diag(χ(g)^(−k_i))·gQ near 1, the k_i are the jumps at γ and the rows of
 Q give a basis of γ-semilinear forms, the i-th in `hodgeTateMaps` for k_i. -/
 lemma hasJumps_of_rows {γ} (Q : GL ι _) k (h : ∀ᶠ g in nearOne Γ, ∀ i l,
-    (Q.1 * ((ρ g).toMatrix e e).map γ) i l = (χ g ^ (-k i)).1 • toGp g • Q i l) : HasJumps ρ γ
-  (univ.1.map k) ∧ ∃ b : Basis ι ℂ_[p] _, (∀ i, b i ∈ hodgeTateMaps ρ γ (k i)) ∧ ∀ i l, b i (e l) =
+    (Q.val * ((ρ g).toMatrix e e).map γ) i l = (χ g ^ (-k i)).val • toGp g • Q i l) : HasJumps ρ γ
+  (univ.val.map k) ∧ ∃ b : Basis ι ℂ_[p] _, (∀ i, b i ∈ hodgeTateMaps ρ γ (k i)) ∧ ∀ i l,
+      b i (e l) =
   Q i l := by
   let basis : Basis ι ℂ_[p] (T →ₛₗ[(γ : R →+* ℂ_[p])] ℂ_[p]) :=
-    Basis.ofEquivFun (evalOnBasis e ≪≫ₗ toLinearEquivRight'OfInv Q.3 Q.4)
+    Basis.ofEquivFun (evalOnBasis e ≪≫ₗ toLinearEquivRight'OfInv Q.val_inv Q.inv_val)
   have values i l : basis i (e l) = Q i l :=
-    congr($((evalOnBasis e).4 _) l).trans (by simp)
+    congr($((evalOnBasis e).right_inv _) l).trans (by simp)
   have mem i : basis i ∈ hodgeTateMaps ρ γ (k i) := by
     refine mem_hodgeTateMaps_of_span e.span_eq fun l ↦ h.mono fun g hg ↦ ?_
     have expand : ρ g (e l) = ∑ j : ι, (ρ g).toMatrix e e j l • e j := by
@@ -195,10 +199,10 @@ lemma IsPotCrys.top_le_span_fixed (h : IsPotCrys ρ) (δ : R →ₐ[ℤ_[p]] Pad
   {v | ∀ᶠ g in nearOne Γ, (((ρ g).toMatrix e e).map δ).map (algebraMap _ BdR) *ᵥ toGp g • v = v} :=
     ((eq_top_iff_forall_basis_mem (Pi.basisFun ..)).2
     (((liftBaseChange Bcris (((IsScalarTower.toAlgHom _ _ BdR).comp δ).toLinearMap.compLeft ι ∘ₗ
-    e.equivFun.1)).map_span_le _ (restrictScalars ..)).2 (fun y h ↦ subset_span (by
+    e.equivFun.toLinearMap)).map_span_le _ (restrictScalars ..)).2 (fun y h ↦ subset_span (by
     apply EventuallyEq.trans _ (h.out.mono fun _ ↦ congrArg _)
     exact y.inductionOn (fun _ x ↦
-      .mono (.all (eventually_nearOne_apply_eq Γ <| δ <| e.1 x ·)) (by
+      .mono (.all (eventually_nearOne_apply_eq Γ <| δ <| e.repr x ·)) (by
       simp [funext_iff, tensorAction, ← toMatrix_mulVec_repr e, mulVec_eq_sum, Algebra.smul_def,
         mul_sum]
       grind)) fun _ _ ↦ by simpa using .add)) ⟨1 ⊗ₜ e ·, h.ge ⟨⟩, by aesop⟩)).ge
@@ -207,8 +211,9 @@ lemma IsPotCrys.top_le_span_fixed (h : IsPotCrys ρ) (δ : R →ₐ[ℤ_[p]] Pad
 invertible P over C_p has γ(ρ(g))·gP·diag(χ(g)^k_i) = P near 1, the k_i are the jumps at γ,
 and the rows of P⁻¹ give a basis of γ-semilinear forms, the i-th in `hodgeTateMaps` for k_i. -/
 lemma IsPotCrys.exists_isHodgeTateFrame (h : IsPotCrys ρ) (γ : R →ₐ[_] _) : ∃ P : GL ι _, ∃ k,
-  (∀ᶠ g in nearOne Γ, IsHodgeTateFrame (((ρ g).toMatrix e e).map γ) P.1 k (toGp g)) ∧
-  HasJumps ρ γ (univ.1.map k) ∧ ∃ b : Basis ι ℂ_[p] _, (∀ i, b i ∈ hodgeTateMaps ρ γ (k i)) ∧ ∀ i l,
+  (∀ᶠ g in nearOne Γ, IsHodgeTateFrame (((ρ g).toMatrix e e).map γ) P.val k (toGp g)) ∧
+  HasJumps ρ γ (univ.val.map k) ∧ ∃ b : Basis ι ℂ_[p] _, (∀ i, b i ∈ hodgeTateMaps ρ γ (k i)) ∧
+      ∀ i l,
   b i (e l) = P⁻¹ i l := (exists_GL_col_mem_of_span _ (h.top_le_span_fixed ..)).rec
   fun U u ↦ (exists_hodge_frame Γ le_rfl U.isUnit (.mono (.all u) fun _ ↦ ext_col)).elim fun _ ⟨_,
   k, P, _, _, E, _⟩ ↦ (fun H ↦ ⟨.map thetaBdR P.unit, k, H, hasJumps_of_rows e _ _ (H.mono fun _ ↦

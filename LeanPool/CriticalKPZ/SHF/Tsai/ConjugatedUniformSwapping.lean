@@ -32,8 +32,9 @@ theorem exists_uniform_conjugated_laplace_swapping (n : ℕ) {p a : ℝ} (hp : 1
             ENNReal.ofReal (swappingKernel α β q.1 q.2.1 q.2.2))) (ENNReal.ofReal C) := by
   classical
   let Pair : Type := {q : CollisionPair n × CollisionPair n // q.1 ≠ q.2}
-  choose c r hc hbound using (fun q : Pair => weightedFormBound_laplace_swapping_conj q.1.1 q.1.2
-    q.2 hp ha)
+  choose c r hc hbound using (fun q : Pair => weightedFormBound_laplace_swapping_conj q.val.1
+      q.val.2
+    q.property hp ha)
   let C : ℝ := 1 + ∑ q : Pair, c q
   let R : ℝ := 1 + ∑ q : Pair, max (r q) 0
   have hC : 1 ≤ C := le_add_of_nonneg_right (Finset.sum_nonneg fun q _ => (hc q).le)

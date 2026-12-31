@@ -41,7 +41,7 @@ namespace OmegaQuasiBorelHom
 variable {X Y Z : Type*} [OmegaQuasiBorelSpace X] [OmegaQuasiBorelSpace Y] [OmegaQuasiBorelSpace Z]
 
 instance : FunLike (X →ω𝒒 Y) X Y where
-  coe f := (f.1 : X → Y)
+  coe f := (f.toFun : X → Y)
   coe_injective f g h := by
     cases f
     simp_all
@@ -77,13 +77,13 @@ lemma eta (f : X →ω𝒒 Y) : mk f f.isHom' f.ωScottContinuous' = f := rfl
 lemma toFun_eq_coe (f : X →ω𝒒 Y) : toFun f = ⇑f := rfl
 
 @[simp, fun_prop]
-lemma isHom_coe (f : X →ω𝒒 Y) : IsHom (f : X → Y) := f.2
+lemma isHom_coe (f : X →ω𝒒 Y) : IsHom (f : X → Y) := f.isHom'
 
 @[simp, fun_prop]
-lemma ωScottContinuous_coe (f : X →ω𝒒 Y) : ωScottContinuous (f : X → Y) := f.3
+lemma ωScottContinuous_coe (f : X →ω𝒒 Y) : ωScottContinuous (f : X → Y) := f.ωScottContinuous'
 
 @[simp]
-lemma monotone_coe (f : X →ω𝒒 Y) : Monotone (f : X → Y) := f.3.monotone
+lemma monotone_coe (f : X →ω𝒒 Y) : Monotone (f : X → Y) := f.ωScottContinuous'.monotone
 
 instance : PartialOrder (X →ω𝒒 Y) :=
   PartialOrder.lift DFunLike.coe DFunLike.coe_injective

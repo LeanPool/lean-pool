@@ -111,7 +111,7 @@ private theorem progressionSeparation_conclusion_12 : ProgressionSeparationConcl
   have hlogH0 : 0 ≤ Real.log H := Real.log_nonneg hH1
   have hHX : H ^ 2 ≤ Real.exp (2 * X) := by
     have : H = Real.exp (Real.log H) := (Real.exp_log (by linarith)).symm
-    rw [this, ← Real.exp_nat_mul]
+    rw [this, ← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     push_cast
     simp only [X]; nlinarith only
@@ -279,7 +279,7 @@ theorem progressionSeparation (c₀ : ℕ) (hc : 1 ≤ c₀) :
   · intro T hT
     have hH7 : 7 ≤ H := by
       have he := Real.exp_one_gt_d9
-      have h2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+      have h2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
       have : (7 : ℝ) ≤ Real.exp 1 ^ 2 := by nlinarith only [he]
       linarith [hA.lower]
     refine ⟨((Finset.univ : Finset (↥Ki × ↥Kb)) ×ˢ frequencyBox (d + d + d) ⌊T⌋₊) ×ˢ

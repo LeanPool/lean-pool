@@ -25,7 +25,7 @@ open CurvatureVariance CurvatureVariance.Infra.FPP FPPLattice SimpleGraph Set
 
 theorem side_exists_no_early_visit (μ : PtNorm 1) {A₀ a lo L B A : ℝ}
     (hA₀ : 0 < A₀) (ha : 0 < a) (hlo : 0 < lo) (hL : 0 < L)
-    (hμ : ∀ u : Pt 1, lo * ‖u‖ ≤ μ.1 u ∧ μ.1 u ≤ L * ‖u‖)
+    (hμ : ∀ u : Pt 1, lo * ‖u‖ ≤ μ.val u ∧ μ.val u ≤ L * ‖u‖)
     (hB : 0 < B) (hA : B ≤ A) (hfar : L * B + 4 ≤ lo * (3 * A - 5) / 4) :
     ∃ S₀ : ℝ, 1 ≤ S₀ ∧ ∀ {n K : ℕ} {S : ℝ} {ω : Config 1}
       {f : ℤ → ℝ} {j y : ℤ} {Q : (latticeGraph 1).Walk (vtx 0 j) (vtx n y)} {k r : ℕ},
@@ -63,7 +63,7 @@ theorem side_exists_no_early_visit (μ : PtNorm 1) {A₀ a lo L B A : ℝ}
   have hsum : lo * ((A - 1) * S) - L * (B * S) ≤ 3 * (A₀ * d * ((A + 1) * S)) + 3 := by
     linarith only [htri, hup, hlo', mul_le_mul_of_nonneg_left hdist hlo.le,
       mul_le_mul_of_nonneg_left hclose hL.le,
-      apply_nonneg μ.1 (point (Q.getVert k) - point (Q.getVert m))]
+      apply_nonneg μ.val (point (Q.getVert k) - point (Q.getVert m))]
   have herr : 3 * (A₀ * d * ((A + 1) * S)) ≤ lo * ((A + 1) * S) / 4 := by
     have hd' := (le_div_iff₀ (by positivity : 0 < 12 * A₀)).mp (min_le_left (lo / (12 * A₀)) (1 /
       10))

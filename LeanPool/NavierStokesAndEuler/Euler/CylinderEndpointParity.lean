@@ -51,7 +51,7 @@ theorem endpointCoordinate_odd (t : Icc (0 : ℝ) T) :
 
 theorem endpointAcceleration_odd (t : Icc (0 : ℝ) T) :
     reflection (V := U) P (D.endpointAcceleration P Y t) = -D.endpointAcceleration P Y t := by
-  rw [D.endpointAcceleration_eq_forced P Y,ContinuousMap.neg_apply,map_neg,
+  rw [D.endpointAcceleration_eq_forced P Y,neg_apply,map_neg,
     D.accelerationPath_odd P hQ hQ₁ hH (D.endpointForcing P Y) (D.endpointForcing_odd P hQ₁ Y hY) t]
 
 theorem endpointVelocity_odd (t : Icc (0 : ℝ) T) :

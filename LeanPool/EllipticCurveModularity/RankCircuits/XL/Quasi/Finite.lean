@@ -69,6 +69,7 @@ lemma finite (s : Finset α) (l k : α → ℕ) (a : α → PowerSeries ℂ)
     intro h
     have c : ∑ i ∈ s with l i = m, A i = 0 := by
       rw [Finset.sum_filter]
+      simp only [@eq_comm _ _ m]
       simpa [P,Polynomial.finsetSum_coeff,Polynomial.coeff_monomial,Finsupp.single_apply] using
         congrArg (fun p : Polynomial H => p.coeff m) h
     have e : ∑ i ∈ s with l i = m, (g i : ℍ → ℂ) = 0 := by

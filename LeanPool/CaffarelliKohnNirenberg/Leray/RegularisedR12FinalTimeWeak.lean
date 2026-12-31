@@ -131,7 +131,7 @@ private theorem regularisedR12_momentum_time_ae
       MemLp (fun x : Vec3 => u (x, t)) 2 volume)
     (hL2Continuous : Continuous (fun t : Set.Icc (0 : ℝ) T =>
       realVectorL2OfCoordinateFunction
-        (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)))
+        (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)))
     (hMild : ∀ t : ℝ, (ht : t ∈ Set.Icc 0 T) →
       realVectorL2OfCoordinateFunction
         (fun x : Vec3 => u (x, t)) (hSlice t ht) =
@@ -403,7 +403,7 @@ theorem regularisedR12_weakMomentum_spatial
       MemLp (fun x : Vec3 => u (x, t)) 2 volume)
     (hL2Continuous : Continuous (fun t : Set.Icc (0 : ℝ) T =>
       realVectorL2OfCoordinateFunction
-        (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)))
+        (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)))
     (hMild : ∀ t : ℝ, (ht : t ∈ Set.Icc 0 T) →
       realVectorL2OfCoordinateFunction
         (fun x : Vec3 => u (x, t)) (hSlice t ht) =
@@ -470,18 +470,14 @@ theorem regularisedR12_weakMomentum_spatial
     regularisedIntervalCanonicalPressure ρ ε hε u T hT.le hSlice
   have hSmeas : MeasurableSet S :=
     MeasurableSet.prod MeasurableSet.univ measurableSet_Ioo
-  have hSsymm : ∀ z ∈ S, ((z.1, z.2) : ParabolicPoint) ∈ Smetric := by
-    intro z hz
-    exact ⟨Set.mem_univ _, ⟨hz.2.1, le_of_lt hz.2.2⟩⟩
-  have hUcontProd (i : Fin 3) : ContinuousOn (U i) S := by
-    have hpull := regUniform_continuousOn_pullback (hUcontinuous i) hSsymm
-    simpa [U] using hpull
-  have hDcontProd (i j : Fin 3) : ContinuousOn (D i j) S := by
-    have hpull := regUniform_continuousOn_pullback (hDcontinuous i j) hSsymm
-    simpa [D] using hpull
-  have hPcontProd : ContinuousOn P S := by
-    have hpull := regUniform_continuousOn_pullback hPcontinuous hSsymm
-    simpa [P] using hpull
+  have hSsymm : ∀ z ∈ S, ((z.1, z.2) : ParabolicPoint) ∈ Smetric :=
+    fun _ hz => ⟨Set.mem_univ _, hz.2.1, hz.2.2.le⟩
+  have hUcontProd (i : Fin 3) : ContinuousOn (U i) S :=
+    regUniform_continuousOn_pullback (hUcontinuous i) hSsymm
+  have hDcontProd (i j : Fin 3) : ContinuousOn (D i j) S :=
+    regUniform_continuousOn_pullback (hDcontinuous i j) hSsymm
+  have hPcontProd : ContinuousOn P S :=
+    regUniform_continuousOn_pullback hPcontinuous hSsymm
   let uExt : ParabolicPoint → Vec3 := fun z => if z.2 ≤ T then u z else 0
   have hSliceExt (t : ℝ) (ht : 0 < t) :
       MemLp (fun x : Vec3 => uExt (x, t)) 2 volume := by
@@ -495,14 +491,11 @@ theorem regularisedR12_weakMomentum_spatial
         (hSliceExt t ht)
     else 0
   have hSpositive : ∀ z ∈ S, 0 < z.2 := fun z hz => hz.2.1
-  have hSshift : ∀ z ∈ S, ∀ y : Vec3, (z.1 - y, z.2) ∈ S := by
-    intro z hz y
-    exact ⟨Set.mem_univ _, hz.2⟩
+  have hSshift : ∀ z ∈ S, ∀ y : Vec3, (z.1 - y, z.2) ∈ S :=
+    fun _ hz _ => ⟨Set.mem_univ _, hz.2⟩
   have hUextContProd (i : Fin 3) : ContinuousOn
-      (fun z : Vec3 × ℝ => uExt (z.1, z.2) i) S := by
-    apply (hUcontProd i).congr
-    intro z hz
-    simp [U, uExt, hz.2.2.le]
+      (fun z : Vec3 × ℝ => uExt (z.1, z.2) i) S :=
+    (hUcontProd i).congr (fun z hz => by simp [U, uExt, hz.2.2.le])
   have hJext := regularisedR12_mollified_velocity_continuousOn
     ρ ε hε (u := uExt) (S := S) hSliceExt hUextContProd hSpositive hSshift
   have hJcont (j : Fin 3) : ContinuousOn
@@ -539,9 +532,8 @@ theorem regularisedR12_weakMomentum_spatial
     (contDiff_spaceDeriv hφ.1 j).continuous.measurable
   have hStDivMeas : Measurable (stDiv φ) := by
     unfold stDiv
-    apply Finset.measurable_sum
-    intro i hi
-    exact (continuous_apply i).measurable.comp (hSpaceDerivMeas i)
+    exact Finset.measurable_sum _ fun i _ =>
+      (continuous_apply i).measurable.comp (hSpaceDerivMeas i)
   have hUextMeas (i : Fin 3) : Measurable (Uext i) :=
     (hUcontProd i).measurable_piecewise continuousOn_const hSmeas
   have hDextMeas (i j : Fin 3) : Measurable (Dext i j) :=
@@ -572,9 +564,7 @@ theorem regularisedR12_weakMomentum_spatial
     (forcedMomentumIntegrand ρ ε hε ha f hf φProd) hQmeas hForcedMeas htime
   have hForcedS := regularisedR12_forcedMomentum_integral_eq_zero
     ρ ε hε a ha f hf T φProd hφProd
-  have hQzero : ∫ z in S, Q z = 0 := by
-    rw [integral_congr_ae hQae]
-    exact hForcedS
+  have hQzero : ∫ z in S, Q z = 0 := (integral_congr_ae hQae).trans hForcedS
   let targetIntegrand : Vec3 × ℝ → ℝ := fun z =>
     -(∑ i : Fin 3, u ((z.1, z.2) : ParabolicPoint) i *
         timePartial (fun y => φ y i) (z.1, z.2))

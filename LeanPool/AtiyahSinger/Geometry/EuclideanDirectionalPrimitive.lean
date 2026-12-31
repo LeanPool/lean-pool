@@ -56,7 +56,7 @@ private theorem extDeriv_directionalSegment
         (ContinuousAlternatingMap.alternatizeUncurryFin L).curryLeft e = L e := by
     apply ContinuousAlternatingMap.ext
     intro v
-    simp only [ContinuousAlternatingMap.add_apply,
+    simp only [add_apply,
       ContinuousAlternatingMap.alternatizeUncurryFin_apply,
       ContinuousAlternatingMap.curryLeft_apply_apply]
     change (∑ i : Fin (p + 1), (-1 : ℤ) ^ (i : ℕ) •
@@ -105,7 +105,7 @@ private theorem extDeriv_directionalSegment
   -- A compact interval times a small spatial ball bounds the original differentiated integrand.
   let includeInterval (z : unitInterval × V) : ℝ × V := (z.1, z.2)
   have hinclude : Continuous includeInterval :=
-    (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
+    (continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd
   have hFc : Continuous (fun z : unitInterval × V ↦ F T z.1 z.2) :=
     Continuous.comp (f := includeInterval)
       (g := fun z : ℝ × V ↦ F T z.1 z.2) hFT.continuous hinclude
@@ -160,8 +160,8 @@ private theorem extDeriv_directionalSegment
     (fun t (_ : t ∈ uIcc (0 : ℝ) 1) ↦ hradial t) (hExt.intervalIntegrable 0 1)
   have hunitZ : (∫ t : unitInterval, extDeriv (F T t) x) =
       ∫ t in (0 : ℝ)..1, extDeriv (F T t) x := by
-    have h := unitInterval.measurePreserving_coe.integral_comp
-      (MeasurableEmbedding.subtype_coe measurableSet_Icc) (fun t : ℝ ↦ extDeriv (F T t) x)
+    have h := unitInterval.measurePreserving_subtypeVal.integral_comp
+      (MeasurableEmbedding.subtypeVal measurableSet_Icc) (fun t : ℝ ↦ extDeriv (F T t) x)
     rw [integral_Icc_eq_integral_Ioc] at h
     rw [intervalIntegral.integral_of_le zero_le_one]
     exact h
@@ -206,8 +206,8 @@ theorem exists_smooth_euclideanDirectionalPrimitive (p : ℕ)
     exact contDiffOn_univ.mp (contDiffOn_integral_of_compact_manifold (𝓡∂ 1)
       (volume : Measure unitInterval) isOpen_univ hparam.contMDiffOn)
   have hunit (g : ℝ → W) : (∫ t : unitInterval, g t) = ∫ t in (0 : ℝ)..1, g t := by
-    have h := unitInterval.measurePreserving_coe.integral_comp
-      (MeasurableEmbedding.subtype_coe measurableSet_Icc) g
+    have h := unitInterval.measurePreserving_subtypeVal.integral_comp
+      (MeasurableEmbedding.subtypeVal measurableSet_Icc) g
     rw [integral_Icc_eq_integral_Ioc] at h
     rw [intervalIntegral.integral_of_le zero_le_one]
     exact h

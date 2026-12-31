@@ -116,7 +116,7 @@ theorem IsConservative.continuousProcess_killedEvent_inter_shift
       ∫⁻ y in C, IsConservative.continuousProcess P hP (y : alpha) D
         ∂(IsConservative.killedKernelOn P hP U hU t x) := by
   have hE : MeasurableSet (Subtype.val '' C) :=
-    (MeasurableEmbedding.subtype_coe hU.measurableSet).measurableSet_image.mpr hC
+    (MeasurableEmbedding.subtypeVal hU.measurableSet).measurableSet_image.mpr hC
   have hEpre : MeasurableSet ((fun omega : ContinuousPath alpha ↦ omega t) ⁻¹'
       (Subtype.val '' C)) := (ContinuousPath.measurable_coordinateProcess (alpha := alpha) t) hE
   have hg : Measurable fun y : alpha ↦ IsConservative.continuousProcess P hP y D :=
@@ -145,7 +145,7 @@ theorem IsConservative.continuousProcess_killedEvent_inter_shift
   rw [hset, ← Measure.restrict_restrict hEpre, ← setLIntegral_map hE hg hcoord,
     ← IsConservative.killedKernel_eq_map P hP U hU t (x : alpha),
     ← IsConservative.map_val_killedKernelOn P hP U hU t x,
-    setLIntegral_map hE hg measurable_subtype_coe,
+    setLIntegral_map hE hg measurable_subtypeVal,
     Set.preimage_image_eq C Subtype.val_injective]
 
 end Restart

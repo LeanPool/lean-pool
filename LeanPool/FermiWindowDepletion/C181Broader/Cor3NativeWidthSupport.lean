@@ -44,7 +44,7 @@ theorem cor3_native_body_support_attained {d : ℕ} (A : Set (PhysicalSpace d))
       exact hm hz
     · intro r hr
       exact hr ⟨x, hx, rfl⟩
-  have h : cor3NativeBodySupport A y = inner ℝ x y := lb.csSup_eq ⟨_, x, hx, rfl⟩
+  have h : cor3NativeBodySupport A y = inner ℝ x y := lb.sSup_eq
   exact ⟨x, hx, h, fun z hz => h.symm ▸ hm hz⟩
 
 /-- Support adds under the genuine Minkowski sum of native compact bodies. -/

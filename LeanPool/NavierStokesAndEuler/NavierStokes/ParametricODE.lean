@@ -61,7 +61,7 @@ def integralPath (f : Curve a b E) : Curve a b E :=
         ((continuous_extend hab f).stronglyMeasurableAtFilter _ _)
         (continuous_extend hab f).continuousAt
     exact (continuous_iff_continuousAt.mpr (fun t => (hd t).continuousAt)).comp
-      continuous_subtype_val⟩
+      continuous_subtypeVal⟩
 
 theorem norm_integralPath_le (f : Curve a b E) :
     ‖integralPath hab f‖ ≤ (b - a) * ‖f‖ := by
@@ -73,8 +73,8 @@ theorem norm_integralPath_le (f : Curve a b E) :
       norm_integral_le_of_norm_le_const fun s _ => f.norm_coe_le_norm _
     _ ≤ ‖f‖ * (b - a) := by
       apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
-      rw [abs_of_nonneg (sub_nonneg.mpr t.2.1)]
-      exact sub_le_sub_right t.2.2 a
+      rw [abs_of_nonneg (sub_nonneg.mpr t.property.1)]
+      exact sub_le_sub_right t.property.2 a
     _ = _ := mul_comm _ _
 
 /-- Integrator, constructed using `LinearMap.mkContinuous`. -/
@@ -159,7 +159,7 @@ def homogeneousSystem (A : Coefficient a b E) : TangentODE.IntervalSystem E := {
   lipschitz := fun t _ => (extend hab A t).lipschitzWith.weaken (A.norm_coe_le_norm _)
   continuous := by
     have he : Continuous (fun t : Icc a b => extend hab A t) :=
-      (continuous_extend hab A).comp continuous_subtype_val
+      (continuous_extend hab A).comp continuous_subtypeVal
     exact (he.comp continuous_fst).clm_apply continuous_snd }
 
 theorem volterra_eq_next (A : Coefficient a b E) :
@@ -291,11 +291,10 @@ theorem solution_integralEquation (A : Coefficient a b E) (x₀ : E) (f : Curve 
 
 theorem solution_initial (A : Coefficient a b E) (x₀ : E) (f : Curve a b E) :
     solution hab A x₀ f ⟨a, le_rfl, hab⟩ = x₀ := by
-  have h := congrArg (fun u : Curve a b E => u ⟨a, le_rfl, hab⟩)
-    (solution_integralEquation hab A x₀ f)
-  dsimp [constantCurve] at h
-  simp only [integrator_apply, intervalIntegral.integral_same, add_zero] at h
-  exact h
+  rw [solution_integralEquation hab A x₀ f]
+  change x₀ + integrator (E := E) hab (applyCoefficient A (solution hab A x₀ f) + f)
+    ⟨a, le_rfl, hab⟩ = x₀
+  rw [integrator_apply, intervalIntegral.integral_same, add_zero]
 
 /-- Solution extension, given by `x₀ + ∫ s in a..t, extend hab (applyCoefficient A (solution hab
 A x₀ f) + f) s`. -/
@@ -321,7 +320,7 @@ theorem solutionExtension_hasDerivAt (A : Coefficient a b E) (x₀ : E)
   rw [extend_coe] at hd
   rw [solutionExtension_coe]
   unfold solutionExtension
-  simpa only [g, ContinuousMap.add_apply, applyCoefficient, ContinuousMap.coe_mk] using hd
+  simpa only [g, add_apply, applyCoefficient, ContinuousMap.coe_mk] using hd
 
 theorem solution_hasDerivWithinAt (A : Coefficient a b E) (x₀ : E)
     (f : Curve a b E) (t : Icc a b) :
@@ -329,7 +328,7 @@ theorem solution_hasDerivWithinAt (A : Coefficient a b E) (x₀ : E)
       (A t (solution hab A x₀ f t) + f t) (Icc a b) t := by
   have hd := (solutionExtension_hasDerivAt hab A x₀ f t).hasDerivWithinAt (s := Icc a b)
   rw [solutionExtension_coe] at hd
-  apply hd.congr_of_eventuallyEq_of_mem _ t.2
+  apply hd.congr_of_eventuallyEq_of_mem _ t.property
   filter_upwards [self_mem_nhdsWithin] with s hs
   have h := solutionExtension_coe hab A x₀ f ⟨s, hs⟩
   simpa only [extend, projIcc_of_mem hab hs] using h.symm
@@ -417,7 +416,7 @@ theorem parameter_derivative_hasDerivWithinAt
       (A p t ((fderiv ℝ (fun q => solution hab (A q) (x₀ q) (f q)) p v) t) +
         A' v t (solution hab (A p) (x₀ p) (f p) t) + f' v t) (Icc a b) t := by
   rw [parameter_derivative_eq_solution hab A x₀ f hA hx₀ hf v]
-  simpa only [ContinuousMap.add_apply, applyCoefficient, ContinuousMap.coe_mk, add_assoc]
+  simpa only [add_apply, applyCoefficient, ContinuousMap.coe_mk, add_assoc]
     using solution_hasDerivWithinAt hab (A p) (x₀' v)
       (applyCoefficient (A' v) (solution hab (A p) (x₀ p) (f p)) + f' v) t
 

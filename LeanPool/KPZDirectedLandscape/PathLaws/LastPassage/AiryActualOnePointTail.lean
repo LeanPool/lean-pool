@@ -204,7 +204,7 @@ theorem airySheet_scaled_zero_absolute_tail
   have hpre : continuumLandscapeScaleSheet d hd ⁻¹' A = B := by
     ext f
     simp only [Set.mem_preimage, A, B, mem_ofPred_eq, continuumLandscapeScaleSheet,
-      ContinuousMap.smul_apply, smul_eq_mul, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
+      smul_apply, smul_eq_mul, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
         zero_mul,
       abs_mul, abs_of_pos hp]
     rw [mul_comm (d ^ ((1 : ℝ)/3))]

@@ -75,6 +75,9 @@ theorem absenceSentence_eval {M : Type*} [ORingStructure M] (P : Σ₁.Semisente
     (absenceSentence P).Evalb (M := M) ![] ↔ ∀ p : M, ¬P.val.Evalb ![p] := by
   simp [absenceSentence]
 
+private theorem empty_val : empty.val = “x y. ⊥” :=
+  rfl
+
 /-- Separate numeralwise refutations suffice for external pointwise equality. -/
 theorem probeGraph_pointwise_empty (T : ArithmeticTheory) [𝐏𝐀 ≼ T] (P : Σ₁.Semisentence 1)
     (href : ∀ n : ℕ, 𝐏𝐀 ⊢ ∼P.val/[n]) : Pointwise T (probeGraph P) empty :=
@@ -84,7 +87,7 @@ theorem probeGraph_pointwise_empty (T : ArithmeticTheory) [𝐏𝐀 ≼ T] (P : 
     by
     apply complete.{0} 𝐏𝐀
     intro M _ _
-    simp [models_iff, eqAt, probeGraph, empty, Semiformula.eval_substs]
+    simp [models_iff, eqAt, probeGraph, empty_val,Semiformula.eval_substs]
   exact WeakerThan.pbl (Entailment.mdp h (href n))
 
 theorem probeIndex_pointwise_empty (T : ArithmeticTheory) [𝐏𝐀 ≼ T] (P : Σ₁.Semisentence 1)

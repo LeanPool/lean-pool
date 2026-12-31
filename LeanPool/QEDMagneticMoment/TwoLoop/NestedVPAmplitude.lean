@@ -51,23 +51,23 @@ local notation "PS" => Wick.PhotonSlot (gauges 5)
 
 /-- The flavoring with the open line of flavour `0` and the loop `3, 4` of flavour `f`. -/
 def flavV (f : Fin 3) : Flavoring (gauges 5) :=
-  ⟨fun t => if 3 ≤ t.1.val then f else 0, fun _ h => absurd rfl h⟩
+  ⟨fun t => if 3 ≤ t.val.val then f else 0, fun _ h => absurd rfl h⟩
 
-theorem flavV_apply (f : Fin 3) : (flavV f).1 (fv5 0) = 0 ∧ (flavV f).1 (fv5 1) = 0 ∧
-    (flavV f).1 (fv5 2) = 0 ∧ (flavV f).1 (fv5 3) = f ∧ (flavV f).1 (fv5 4) = f := by
+theorem flavV_apply (f : Fin 3) : (flavV f).val (fv5 0) = 0 ∧ (flavV f).val (fv5 1) = 0 ∧
+    (flavV f).val (fv5 2) = 0 ∧ (flavV f).val (fv5 3) = f ∧ (flavV f).val (fv5 4) = f := by
   simp [flavV, fv5]
 
 theorem preserves_flavV : ∀ f : Fin 3, Preserves cV (flavV f) := by
   unfold Preserves
   decide +kernel
 
-theorem fermionPerm_cV : cV.1.1 (.inr (fv5 0)) = .inl 0 ∧ cV.1.1 (.inr (fv5 1)) = .inr (fv5 0) ∧
-    cV.1.1 (.inr (fv5 2)) = .inr (fv5 1) ∧ cV.1.1 (.inl 0) = .inr (fv5 2) ∧
-    cV.1.1 (.inr (fv5 4)) = .inr (fv5 3) := by decide +kernel
+theorem fermionPerm_cV : cV.val.1 (.inr (fv5 0)) = .inl 0 ∧ cV.val.1 (.inr (fv5 1)) = .inr (fv5 0) ∧
+    cV.val.1 (.inr (fv5 2)) = .inr (fv5 1) ∧ cV.val.1 (.inl 0) = .inr (fv5 2) ∧
+    cV.val.1 (.inr (fv5 4)) = .inr (fv5 3) := by decide +kernel
 
 /-- **The preserved flavorings**: the open line has flavour `0`, the loop one flavour. -/
 theorem preserves_iff (φ : Flavoring (gauges 5)) :
-    Preserves cV φ ↔ φ = flavV (φ.1 (fv5 3)) := by
+    Preserves cV φ ↔ φ = flavV (φ.val (fv5 3)) := by
   refine ⟨fun hφ => ?_, fun h => h ▸ preserves_flavV _⟩
   obtain ⟨s0, s1, s2, s3, s4⟩ := fermionPerm_cV
   have h0 := hφ (.inr (fv5 0))
@@ -84,7 +84,7 @@ theorem preserves_iff (φ : Flavoring (gauges 5)) :
   apply Subtype.ext
   funext t
   obtain ⟨j, hj⟩ := t
-  change φ.1 (fv5 j) = (flavV (φ.1 (fv5 3))).1 (fv5 j)
+  change φ.val (fv5 j) = (flavV (φ.val (fv5 3))).val (fv5 j)
   fin_cases j
   · exact h0.symm.trans (flavV_apply _).1.symm
   · exact (h1.symm.trans h0.symm).trans (flavV_apply _).2.1.symm
@@ -97,7 +97,7 @@ theorem sum_preserves {M : Type*} [AddCommMonoid M]
     [DecidablePred (Preserves cV)] (F : Flavoring (gauges 5) → M) :
     ∑ φ ∈ (Finset.univ : Finset (Flavoring (gauges 5))).filter (Preserves cV), F φ =
       ∑ f : Fin 3, F (flavV f) :=
-  Finset.sum_nbij' (fun φ => φ.1 (fv5 3)) flavV (fun _ _ => Finset.mem_univ _)
+  Finset.sum_nbij' (fun φ => φ.val (fv5 3)) flavV (fun _ _ => Finset.mem_univ _)
     (fun f _ => Finset.mem_filter.mpr ⟨Finset.mem_univ _, preserves_flavV f⟩)
     (fun φ hφ => ((preserves_iff φ).mp (Finset.mem_filter.mp hφ).2).symm)
     (fun f _ => (flavV_apply f).2.2.2.1)
@@ -123,14 +123,14 @@ theorem sameCycle_iff_of_pow {f : Equiv.Perm α} {n : ℕ} (hn : 0 < n) (hf : f 
 
 end Cycles
 
-theorem cV_pow_four : cV.1.1 ^ 4 = 1 := by decide +kernel
+theorem cV_pow_four : cV.val.1 ^ 4 = 1 := by decide +kernel
 
-theorem not_sameCycle_ext_loop : ¬ Equiv.Perm.SameCycle cV.1.1 (.inl 0) (.inr (fv5 3)) := by
+theorem not_sameCycle_ext_loop : ¬ Equiv.Perm.SameCycle cV.val.1 (.inl 0) (.inr (fv5 3)) := by
   rw [sameCycle_iff_of_pow (by norm_num) cV_pow_four]
   decide +kernel
 
-theorem sameCycle_ext_or_loop : ∀ x : Fin 1 ⊕ FV, Equiv.Perm.SameCycle cV.1.1 x (.inl 0) ∨
-    Equiv.Perm.SameCycle cV.1.1 x (.inr (fv5 3)) := by
+theorem sameCycle_ext_or_loop : ∀ x : Fin 1 ⊕ FV, Equiv.Perm.SameCycle cV.val.1 x (.inl 0) ∨
+    Equiv.Perm.SameCycle cV.val.1 x (.inr (fv5 3)) := by
   simp only [sameCycle_iff_of_pow (by norm_num : 0 < 4) cV_pow_four]
   decide +kernel
 
@@ -153,22 +153,22 @@ open scoped Classical in
 /-- The regulator weight (X₇) of the flavour-`f` loop is `c_f`. -/
 theorem loopWeight_flavV (P : Params) (f : Fin 3) : loopWeight P cV (flavV f) = P.loopCoeff f := by
   rw [loopWeight, Fintype.prod_eq_single loopV fun q hq => absurd (eq_loopV q) hq]
-  have hq : (Quotient.mk _ loopV.1.out : Quotient (Equiv.Perm.SameCycle.setoid cV.1.1)) =
+  have hq : (Quotient.mk _ loopV.val.out : Quotient (Equiv.Perm.SameCycle.setoid cV.val.1)) =
       Quotient.mk _ (.inr (fv5 3)) := Quotient.out_eq _
-  have hsc : Equiv.Perm.SameCycle cV.1.1 loopV.1.out (.inr (fv5 3)) := Quotient.exact hq
+  have hsc : Equiv.Perm.SameCycle cV.val.1 loopV.val.out (.inr (fv5 3)) := Quotient.exact hq
   rw [fermionFlavor_eq_of_sameCycle (preserves_flavV f) hsc]
   simp only [fermionFlavor, (flavV_apply f).2.2.2.1]
 
 /-! ### Index sums -/
 
-theorem fv5_val (t : Fin 5) : (fv5 t).1 = t := rfl
+theorem fv5_val (t : Fin 5) : (fv5 t).val = t := rfl
 
 /-- Sums over the functions on the fermion fields are sums over the five values. -/
 theorem sum_fv5 {R M : Type*} [Fintype R] [AddCommMonoid M] (g : (FV → R) → M) :
     ∑ α, g α = ∑ a : R × R × R × R × R,
-      g (fun t => ![a.1, a.2.1, a.2.2.1, a.2.2.2.1, a.2.2.2.2] t.1) := by
+      g (fun t => ![a.1, a.2.1, a.2.2.1, a.2.2.2.1, a.2.2.2.2] t.val) := by
   let e : (R × R × R × R × R) ≃ (FV → R) :=
-    { toFun := fun a t => ![a.1, a.2.1, a.2.2.1, a.2.2.2.1, a.2.2.2.2] t.1
+    { toFun := fun a t => ![a.1, a.2.1, a.2.2.1, a.2.2.2.1, a.2.2.2.2] t.val
       invFun := fun α => (α (fv5 0), α (fv5 1), α (fv5 2), α (fv5 3), α (fv5 4))
       left_inv := fun _ => rfl
       right_inv := fun α => by
@@ -188,7 +188,7 @@ theorem sum_ps5 {R M : Type*} [Fintype R] [AddCommMonoid M] (g : (PS → R) → 
       right_inv := fun lor => by
         funext s
         obtain ⟨j, b⟩ := s
-        have hb : b = ⟨0, Nat.one_pos⟩ := Fin.ext (Nat.lt_one_iff.mp b.2)
+        have hb : b = ⟨0, Nat.one_pos⟩ := Fin.ext (Nat.lt_one_iff.mp b.isLt)
         subst hb
         fin_cases j <;> rfl }
   exact (e.sum_comp g).symm
@@ -199,7 +199,7 @@ def spinEquiv :
     (Fin 4 × Fin 4 × Fin 4 × Fin 4 × Fin 4 × Fin 4 × Fin 4 × Fin 4 × Fin 4 × Fin 4) ≃
       (FV → Fin 4) × (FV → Fin 4) where
   toFun := fun ⟨a3, b4, a4, b3, a0, b1, a1, b2, a2, b0⟩ =>
-    (fun t => ![a0, a1, a2, a3, a4] t.1, fun t => ![b0, b1, b2, b3, b4] t.1)
+    (fun t => ![a0, a1, a2, a3, a4] t.val, fun t => ![b0, b1, b2, b3, b4] t.val)
   invFun p := (p.1 (fv5 3), p.2 (fv5 4), p.1 (fv5 4), p.2 (fv5 3), p.1 (fv5 0), p.2 (fv5 1),
     p.1 (fv5 1), p.2 (fv5 2), p.1 (fv5 2), p.2 (fv5 0))
   left_inv x := by
@@ -270,13 +270,13 @@ theorem ps5_eval {R : Type*} (l0 l1 l2 l3 l4 : R) :
       ![l0, l1, l2, l3, l4] (ps5 4).1 = l4 :=
   ⟨rfl, rfl, rfl, rfl, rfl⟩
 
-theorem cV_inl : ∀ (i : Fin 1) (t : FV), cV.1.1 (.inl i) = .inr t ↔ t = fv5 2 := by
+theorem cV_inl : ∀ (i : Fin 1) (t : FV), cV.val.1 (.inl i) = .inr t ↔ t = fv5 2 := by
   decide +kernel
 
-theorem cV_inr_inl : ∀ (t : FV) (i : Fin 1), cV.1.1 (.inr t) = .inl i ↔ t = fv5 0 := by
+theorem cV_inr_inl : ∀ (t : FV) (i : Fin 1), cV.val.1 (.inr t) = .inl i ↔ t = fv5 0 := by
   decide +kernel
 
-theorem cV_photon_inl : ∀ (j : Fin 1) (a : PS), cV.1.2 (.inl j) = .inr a ↔ a = ps5 1 := by
+theorem cV_photon_inl : ∀ (j : Fin 1) (a : PS), cV.val.2 (.inl j) = .inr a ↔ a = ps5 1 := by
   decide +kernel
 
 /-- The open-line chain `γ^ν S_tilde_m(p + k_ext - k) γ^μ S_tilde_m(p - k) γ^ρ`: the external photon

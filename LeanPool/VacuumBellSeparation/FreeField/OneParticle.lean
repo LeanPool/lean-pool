@@ -33,13 +33,13 @@ namespace VacuumBellSeparation
 /-- The integrand of `oneParticle m F 𝐩`. -/
 noncomputable def oneParticleIntegrand (m : ℝ) (F : RealTestFunction)
     (p : EuclideanSpace ℝ (Fin 3)) (x : Spacetime) : ℂ :=
-  Complex.exp (Complex.I * ((dispersion m p * x.1 - ⟪p, x.2⟫_ℝ : ℝ) : ℂ)) * (F.1 x : ℂ)
+  Complex.exp (Complex.I * ((dispersion m p * x.1 - ⟪p, x.2⟫_ℝ : ℝ) : ℂ)) * (F.val x : ℂ)
 
 theorem oneParticle_eq_integral (m : ℝ) (F : RealTestFunction) (p : EuclideanSpace ℝ (Fin 3)) :
     oneParticle m F p = ∫ x, oneParticleIntegrand m F p x := rfl
 
-theorem continuous_testFunction (F : RealTestFunction) : Continuous F.1 :=
-  F.2.1.continuous
+theorem continuous_testFunction (F : RealTestFunction) : Continuous F.val :=
+  F.property.1.continuous
 
 theorem integrable_oneParticleIntegrand (m : ℝ) (F : RealTestFunction)
     (p : EuclideanSpace ℝ (Fin 3)) :
@@ -48,7 +48,7 @@ theorem integrable_oneParticleIntegrand (m : ℝ) (F : RealTestFunction)
   · exact (Complex.continuous_exp.comp (continuous_const.mul (Complex.continuous_ofReal.comp
       ((continuous_const.mul continuous_fst).sub (continuous_const.inner continuous_snd))))).mul
       (Complex.continuous_ofReal.comp (continuous_testFunction F))
-  · exact (F.2.2.comp_left Complex.ofReal_zero).mul_left
+  · exact (F.property.2.comp_left Complex.ofReal_zero).mul_left
 
 /-- `κ_m(F + G) = κ_m F + κ_m G`. -/
 theorem oneParticle_add (m : ℝ) (F G : RealTestFunction) (p : EuclideanSpace ℝ (Fin 3)) :
@@ -59,13 +59,13 @@ theorem oneParticle_add (m : ℝ) (F G : RealTestFunction) (p : EuclideanSpace �
   congr 1
   funext x
   simp only [oneParticleIntegrand]
-  change _ * ((F.1 x + G.1 x : ℝ) : ℂ) = _
+  change _ * ((F.val x + G.val x : ℝ) : ℂ) = _
   push_cast
   ring
 
 /-- `|κ_m F(𝐩)| ≤ ∫ |F|`. -/
 theorem norm_oneParticle_le (m : ℝ) (F : RealTestFunction) (p : EuclideanSpace ℝ (Fin 3)) :
-    ‖oneParticle m F p‖ ≤ ∫ x, |F.1 x| := by
+    ‖oneParticle m F p‖ ≤ ∫ x, |F.val x| := by
   rw [oneParticle_eq_integral]
   refine (MeasureTheory.norm_integral_le_integral_norm _).trans (le_of_eq ?_)
   congr 1

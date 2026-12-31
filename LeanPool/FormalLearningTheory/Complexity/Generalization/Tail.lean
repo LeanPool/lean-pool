@@ -215,7 +215,7 @@ theorem vcdim_infinite_not_pac (X : Type u) [MeasurableSpace X]
   have hpac14 := hpac (1 / 4 : ℝ) (1 / 4 : ℝ) (by norm_num) (by norm_num)
   -- Step 5: T is nonempty (|T| > 2m ≥ 0)
   have hTne : T.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro h; simp [h] at hTcard_nat
   -- Step 6: Derive contradiction.
   -- We need: ∃ D (prob measure on X), ∃ c ∈ C, PAC guarantee fails.

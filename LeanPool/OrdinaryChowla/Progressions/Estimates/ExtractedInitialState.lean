@@ -127,10 +127,10 @@ theorem realFirstCoefficientGradedPolynomial_initial_remainder
   rw [← F.realFirstCoefficientGradedPolynomial_horizontal]
   by_cases hα : α = 0
   · subst α
-    simp only [map_sub, Finsupp.sub_apply, coefficients_monomial,
+    simp only [map_sub, sub_apply, coefficients_monomial,
       Finsupp.single_eq_same, sub_self]
     exact Submodule.zero_mem _
-  · rw [map_sub, Finsupp.sub_apply, coefficients_monomial,
+  · rw [map_sub, sub_apply, coefficients_monomial,
       Finsupp.single_eq_of_ne hα, sub_zero]
     apply (F.associatedGradedFiltration.real_mem_layer_iff_basis_coordinates
       (F.associatedGradedBasis e ω hF) ω (F.associatedGradedFiltration_layer e ω hF) 2 _).mpr

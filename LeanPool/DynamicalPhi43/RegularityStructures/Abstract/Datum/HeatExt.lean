@@ -52,7 +52,7 @@ theorem heatPre_apply (η : NegExponent) (t : ℝ) (f : HolderBesovPre η) :
 theorem norm_heatOp_le_of_le_one (η : NegExponent) {t : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 1)
     (f : C(Torus3, ℝ)) :
     ‖heatOp t f‖ ≤ t ^ ((η : ℝ) / 2) * (holderBesovENorm η f).toReal := by
-  have hE := holderBesovENorm_lt_top η.2.le f
+  have hE := holderBesovENorm_lt_top η.property.le f
   have hpow : 0 ≤ t ^ ((η : ℝ) / 2) := Real.rpow_nonneg ht0.le _
   refine (ContinuousMap.norm_le _ (mul_nonneg hpow ENNReal.toReal_nonneg)).2 fun x => ?_
   have h1 : ENNReal.ofReal (t ^ (-(η : ℝ) / 2)) * ‖heatSemigroup t f x‖ₑ ≤ holderBesovENorm η f :=

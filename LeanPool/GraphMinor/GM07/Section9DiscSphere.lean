@@ -329,7 +329,7 @@ theorem lemma_9_4_claim_1 {S : Type u} [TopologicalSpace S]
       IsClosedDisc Δ₂ ∧ discBd Δ₂ = F₂ ∧
       Δ₁ ⊆ discInt Δ₂ ∧ Disjoint Δ₂ (bd S) := by
   have : T2Space S := hS.2.1
-  obtain ⟨x₀, hx₀⟩ : F₁.Nonempty := hO₁.elim fun φ => ⟨(φ 1).1, (φ 1).2⟩
+  obtain ⟨x₀, hx₀⟩ : F₁.Nonempty := hO₁.elim fun φ => ⟨(φ 1).val, (φ 1).property⟩
   have hx₀_null : IsPointInsideNullOArc F₂ x₀ := by
     rcases hInside x₀ hx₀ with hnull | ⟨C', _, hsurr⟩
     · exact hnull
@@ -628,93 +628,66 @@ private theorem lift_preserves_boundary_vertex_agreement
       rw [hH'_C₂_U] at this
       exact this
 
+/-- An injective map that takes `discBd B` to `discBd (j '' B)` keeps a set inside the interior. -/
+private theorem image_subset_discInt_image {S : Type*} {Z : Type*} [TopologicalSpace S]
+    [TopologicalSpace Z] {j : S → Z} (hj : Injective j) {A B F : Set S} (hAB : A ⊆ discInt B)
+    (hB : discBd B = F) (hjB : discBd (j '' B) = j '' F) : j '' A ⊆ discInt (j '' B) := by
+  rintro _ ⟨x, hx, rfl⟩
+  refine ⟨⟨x, (hAB hx).1, rfl⟩, ?_⟩
+  rw [hjB]
+  rintro ⟨y, hyF, hyx⟩
+  exact (hAB hx).2 (hB ▸ hj hyx ▸ hyF)
+
+/-- A map between subtypes that does not change the values takes the trace of `F` to its trace. -/
+private theorem image_preimage_val_eq_preimage_val {Z : Type*} {C T F : Set Z} {i : C → T}
+    (hi : ∀ x, (i x).val = x.val) (hF : F ⊆ C) :
+    i '' (Subtype.val ⁻¹' F) = (Subtype.val : T → Z) ⁻¹' F := by
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    rw [mem_preimage, hi]
+    exact hx
+  · intro hy
+    exact ⟨⟨y.val, hF hy⟩, hy, Subtype.ext (hi ⟨y.val, hF hy⟩)⟩
+
 private theorem construct_cylinder_reduction
-    (S : Type u)
-    [TopologicalSpace S]
-    [Nonempty S]
-    (C : Set S)
-    (H : SurfaceDigraph S)
-    (G : SurfaceDigraph S)
-    (hbd_eq : G.G.V ∩ bd S = H.G.V ∩ bd S)
-    (F₁ : Set S)
-    (F₂ : Set S)
+    (S : Type u) [TopologicalSpace S] [Nonempty S] (C : Set S) (H : SurfaceDigraph S)
+    (G : SurfaceDigraph S) (hbd_eq : G.G.V ∩ bd S = H.G.V ∩ bd S) (F₁ : Set S) (F₂ : Set S)
     (hLine : ∀ (F : Set S), G.G.IsNormal F → IsLine F → (F ∩ F₁).Nonempty → (F ∩ F₂).Nonempty → 2
       * (rCylinderBound H.G * 5 ^ (H.G.V.ncard + H.G.E.ncard)) ≤ (G.G.V ∩ F).ncard)
     (hk12 : rCylinderBound H.G * 5 ^ (H.G.V.ncard + H.G.E.ncard) ≤ maxDisjointPaths G.G F₁ F₂)
-    (hkC : (G.G.V ∩ C).ncard ≤ maxDisjointPaths G.G F₁ C)
-    [this : T2Space S]
-    (hbdS : bd S = C)
-    (Δ₁ : Set S)
-    (Δ₂ : Set S)
-    (hb₁ : discBd Δ₁ = F₁)
-    (hb₂ : discBd Δ₂ = F₂)
-    (hΔ₁_in_Δ₂ : Δ₁ ⊆ discInt Δ₂)
-    (hΔ₂_disj_bd : Disjoint Δ₂ (bd S))
-    (Δ : Set S)
-    (hΔ_in_Δ₁ : Δ ⊆ discInt Δ₁)
-    (β : S ≃ₜ S)
-    (hβ_fix : ∀ x ∈ bd S, β x = x)
-    (Z : Type u)
-    [TopologicalSpace Z]
-    (j : S → Z)
-    (D₁ : Set Z)
-    (hcap : IsCappedCuff C Z j D₁)
-    (hSphZ : IsSphere Z)
-    (hCS_Z : IsClosedSurface Z)
-    [this : T2Space Z]
+    (hkC : (G.G.V ∩ C).ncard ≤ maxDisjointPaths G.G F₁ C) [this : T2Space S] (hbdS : bd S = C)
+    (Δ₁ : Set S) (Δ₂ : Set S) (hb₁ : discBd Δ₁ = F₁) (hb₂ : discBd Δ₂ = F₂)
+    (hΔ₁_in_Δ₂ : Δ₁ ⊆ discInt Δ₂) (hΔ₂_disj_bd : Disjoint Δ₂ (bd S)) (Δ : Set S)
+    (hΔ_in_Δ₁ : Δ ⊆ discInt Δ₁) (β : S ≃ₜ S) (hβ_fix : ∀ x ∈ bd S, β x = x) (Z : Type u)
+    [TopologicalSpace Z] (j : S → Z) (D₁ : Set Z) (hcap : IsCappedCuff C Z j D₁)
+    (hSphZ : IsSphere Z) (hCS_Z : IsClosedSurface Z) [this : T2Space Z]
     (hj : IsClosedEmbedding j) :
     let D₂ : Set Z := j '' Δ
     (IsClosedDisc (j '' Δ)) →
     let P : Fin 2 → Set Z := ![D₁, D₂]
-    (∀ (i : Fin 2), IsClosedDisc (P i)) →
-    (Pairwise fun i k => Disjoint (P i) (P k)) →
+    (∀ (i : Fin 2), IsClosedDisc (P i)) → (Pairwise fun i k => Disjoint (P i) (P k)) →
     let C_sub : Set Z := discComplement P
     let S' : Type u := ↥C_sub
-    (IsSurface S') →
-    ∀ [T2Space S'],
-    ∀ [Nonempty S'],
-    ∀ [Nonempty (S' ≃ₜ SurfaceModel 0 0 2)],
+    (IsSurface S') → ∀ [T2Space S'], ∀ [Nonempty S'], ∀ [Nonempty (S' ≃ₜ SurfaceModel 0 0 2)],
     let C₁ : Set S' := Subtype.val ⁻¹' discBd D₁
     let C₂ : Set S' := Subtype.val ⁻¹' discBd D₂
-    (C₁ = liftEdge j C_sub C) →
-    (cuffs S' = {C₁, C₂}) →
-    (C₁ ∈ cuffs S') →
-    (C₂ ∈ cuffs S') →
-    (C₁ ≠ C₂) →
-    (bd S' = C₁ ∪ C₂) →
+    (C₁ = liftEdge j C_sub C) → (cuffs S' = {C₁, C₂}) → (C₁ ∈ cuffs S') → (C₂ ∈ cuffs S') →
+    (C₁ ≠ C₂) → (bd S' = C₁ ∪ C₂) →
     let f_H : S → Z := j ∘ ⇑β
-    ∀ (hf_H : IsClosedEmbedding f_H),
-    ∀ (hUC_H : (embedDrawing hf_H H.G).U ⊆ C_sub),
+    ∀ (hf_H : IsClosedEmbedding f_H), ∀ (hUC_H : (embedDrawing hf_H H.G).U ⊆ C_sub),
     ∀ (hUC_G : (embedDrawing hj G.G).U ⊆ C_sub),
     let H' : SurfaceDigraph S' := liftSurfaceDigraph hf_H H C_sub hUC_H
     let G' : SurfaceDigraph S' := liftSurfaceDigraph hj G C_sub hUC_G
-    (C₂ ∩ G'.G.U = ∅) →
-    (H'.IsProper) →
-    (G'.IsProper) →
-    (G'.G.V ∩ bd S' = H'.G.V ∩ bd S') →
-    (j '' F₁ ⊆ C_sub) →
-    (j '' F₂ ⊆ C_sub) →
+    (C₂ ∩ G'.G.U = ∅) → (H'.IsProper) → (G'.IsProper) → (G'.G.V ∩ bd S' = H'.G.V ∩ bd S') →
+    (j '' F₁ ⊆ C_sub) → (j '' F₂ ⊆ C_sub) →
     let F₁' : Set S' := liftEdge j C_sub F₁
     let F₂' : Set S' := liftEdge j C_sub F₂
-    (G'.G.IsNormal F₁') →
-    (G'.G.IsNormal F₂') →
-    (IsOArc F₁') →
-    (IsOArc F₂') →
-    (Disjoint F₁' F₂') →
-    (Disjoint F₁' (bd S')) →
-    (Disjoint F₂' (bd S')) →
-    (discBd (j '' Δ₁) = j '' F₁) →
-    (discBd (j '' Δ₂) = j '' F₂) →
-    ∀ (E₁ : Set Z),
-    (IsClosedDisc E₁) →
-    (discBd E₁ = j '' F₁) →
-    (E₁ = (discInt (j '' Δ₁))ᶜ) →
-    (discInt E₁ = (j '' Δ₁)ᶜ) →
-    ∀ (E₂ : Set Z),
-    (IsClosedDisc E₂) →
-    (discBd E₂ = j '' F₂) →
-    (E₂ = (discInt (j '' Δ₂))ᶜ) →
-    (discInt E₂ = (j '' Δ₂)ᶜ) →
+    (G'.G.IsNormal F₁') → (G'.G.IsNormal F₂') → (IsOArc F₁') → (IsOArc F₂') → (Disjoint F₁' F₂') →
+    (Disjoint F₁' (bd S')) → (Disjoint F₂' (bd S')) → (discBd (j '' Δ₁) = j '' F₁) →
+    (discBd (j '' Δ₂) = j '' F₂) → ∀ (E₁ : Set Z), (IsClosedDisc E₁) → (discBd E₁ = j '' F₁) →
+    (E₁ = (discInt (j '' Δ₁))ᶜ) → (discInt E₁ = (j '' Δ₁)ᶜ) → ∀ (E₂ : Set Z), (IsClosedDisc E₂) →
+    (discBd E₂ = j '' F₂) → (E₂ = (discInt (j '' Δ₂))ᶜ) → (discInt E₂ = (j '' Δ₂)ᶜ) →
     ∃ (S' : Type u) (_ : TopologicalSpace S') (_ : T1Space S') (C₁ C₂ : Set S') (H' G' :
       SurfaceDigraph S') (F₁' F₂' : Set S'), IsSurface S' ∧ Nonempty (S' ≃ₜ SurfaceModel 0 0 2) ∧
       cuffs S' = {C₁, C₂} ∧ C₁ ≠ C₂ ∧ H'.IsProper ∧ G'.IsProper ∧ G'.G.V ∩ bd S' = H'.G.V ∩ bd S'
@@ -740,22 +713,10 @@ private theorem construct_cylinder_reduction
     exact disjoint_left.mp hΔ₂_disj_bd hxΔ₂ (hbdS ▸ hxc ▸ hc)
   have hE₂_in_E₁ : E₂ ⊆ discInt E₁ := by
     rw [hE₂_eq, hE₁_int]
-    rintro z hz ⟨x, hxΔ₁, rfl⟩
-    apply hz
-    have hx₂ := hΔ₁_in_Δ₂ hxΔ₁
-    refine ⟨⟨x, hx₂.1, rfl⟩, ?_⟩
-    rw [hΔ₂Z_bd]
-    rintro ⟨y, hyF₂, hyx⟩
-    exact hx₂.2 (hb₂ ▸ hj.injective hyx ▸ hyF₂)
+    exact compl_subset_compl.mpr (image_subset_discInt_image hj.injective hΔ₁_in_Δ₂ hb₂ hΔ₂Z_bd)
   have hE₁_disj_D₂ : Disjoint E₁ D₂ := by
     rw [hE₁_eq, disjoint_left]
-    rintro z hz ⟨x, hxΔ, rfl⟩
-    apply hz
-    have hx₁ := hΔ_in_Δ₁ hxΔ
-    refine ⟨⟨x, hx₁.1, rfl⟩, ?_⟩
-    rw [hΔ₁Z_bd]
-    rintro ⟨y, hyF₁, hyx⟩
-    exact hx₁.2 (hb₁ ▸ hj.injective hyx ▸ hyF₁)
+    exact fun z hz hzD => hz (image_subset_discInt_image hj.injective hΔ_in_Δ₁ hb₁ hΔ₁Z_bd hzD)
   -- Non-null-homotopy and non-planarity of `F₁', F₂'` in `S'`
   obtain ⟨p₁, hp₁⟩ := hcap.isClosedDisc.nonempty_discInt
   obtain ⟨p₂, hp₂⟩ := hD₂_disc.nonempty_discInt
@@ -805,24 +766,10 @@ private theorem construct_cylinder_reduction
   have hE₂_sub_T : E₂ ⊆ T_cap := (hE₂_in_E₁.trans (discInt_subset E₁)).trans hE₁_sub_T
   obtain ⟨hE₁T_disc, hE₁T_bd⟩ := isClosedDisc_subtype_preimage hE₁_sub_T hE₁
   obtain ⟨hE₂T_disc, hE₂T_bd⟩ := isClosedDisc_subtype_preimage hE₂_sub_T hE₂
-  have hj_cap_F₁' : j_cap '' F₁' = (Subtype.val : T_cap → Z) ⁻¹' (j '' F₁) := by
-    ext y
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      rw [mem_preimage, hj_cap_val]
-      exact hx
-    · intro hy
-      have hyC : y.val ∈ C_sub := hF₁_sub hy
-      refine ⟨⟨y.val, hyC⟩, hy, Subtype.ext (hj_cap_val ⟨y.val, hyC⟩)⟩
-  have hj_cap_F₂' : j_cap '' F₂' = (Subtype.val : T_cap → Z) ⁻¹' (j '' F₂) := by
-    ext y
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      rw [mem_preimage, hj_cap_val]
-      exact hx
-    · intro hy
-      have hyC : y.val ∈ C_sub := hF₂_sub hy
-      refine ⟨⟨y.val, hyC⟩, hy, Subtype.ext (hj_cap_val ⟨y.val, hyC⟩)⟩
+  have hj_cap_F₁' : j_cap '' F₁' = (Subtype.val : T_cap → Z) ⁻¹' (j '' F₁) :=
+    image_preimage_val_eq_preimage_val hj_cap_val hF₁_sub
+  have hj_cap_F₂' : j_cap '' F₂' = (Subtype.val : T_cap → Z) ⁻¹' (j '' F₂) :=
+    image_preimage_val_eq_preimage_val hj_cap_val hF₂_sub
   rw [hbE₁, ← hj_cap_F₁'] at hE₁T_bd
   rw [hbE₂, ← hj_cap_F₂'] at hE₂T_bd
   have hplan_cap₁ : IsPlanarInCappedCuff C₁ F₁' :=
@@ -1009,38 +956,23 @@ private theorem second_lift_disjoint_from_inner_cuff
 $\Delta \cap U(G) = \emptyset$. The result follows by applying (9.3) to the surface obtained from
 $\Sigma$ by removing the interior of $\Delta$, and to an isomorphic copy of $(H, H^+, H^-)$ in this
 surface." -/
-theorem discToCylinderReduction :
-    ∀ (S : Type u) [TopologicalSpace S],
-      IsSurface S → IsClosedDisc (univ : Set S) →
-      ∀ C : Set S, cuffs S = {C} →
-      ∀ H G : SurfaceDigraph S, H.IsProper → G.IsProper →
-        G.G.V ∩ bd S = H.G.V ∩ bd S →
-        ∀ F₁ F₂ : Set S,
-          G.G.IsNormal F₁ → G.G.IsNormal F₂ →
-          IsOArc F₁ → IsOArc F₂ → Disjoint F₁ F₂ →
-          IsInsideOArc F₁ F₂ → Disjoint F₂ (bd S) →
-          (∀ F : Set S, G.G.IsNormal F → IsLine F →
-            (F ∩ F₁).Nonempty → (F ∩ F₂).Nonempty →
-            2 * (rCylinderBound H.G * 5 ^ (H.G.V.ncard + H.G.E.ncard)) ≤ (G.G.V ∩ F).ncard) →
-          rCylinderBound H.G * 5 ^ (H.G.V.ncard + H.G.E.ncard) ≤ maxDisjointPaths G.G F₁ F₂ →
-          (G.G.V ∩ C).ncard ≤ maxDisjointPaths G.G F₁ C →
-          ∃ (S' : Type u) (_ : TopologicalSpace S') (_ : T1Space S')
-            (C₁ C₂ : Set S') (H' G' : SurfaceDigraph S') (F₁' F₂' : Set S'),
-            IsSurface S' ∧ Nonempty (S' ≃ₜ SurfaceModel 0 0 2) ∧
-            cuffs S' = {C₁, C₂} ∧ C₁ ≠ C₂ ∧
-            H'.IsProper ∧ G'.IsProper ∧ G'.G.V ∩ bd S' = H'.G.V ∩ bd S' ∧
-            G'.G.IsNormal F₁' ∧ G'.G.IsNormal F₂' ∧
-            CylinderOArcsInOrder C₁ F₂' F₁' C₂ ∧
-            (∀ x ∈ F₂', IsPointInsideSurroundingOArc C₁ F₁' x) ∧
-            Disjoint F₁' (bd S') ∧ Disjoint F₂' (bd S') ∧
-            (∀ F : Set S', G'.G.IsNormal F → IsLine F →
-              (F ∩ F₁').Nonempty → (F ∩ F₂').Nonempty →
-              2 * (rCylinderBound H'.G * 5 ^ (H'.G.V.ncard + H'.G.E.ncard)) ≤ (G'.G.V ∩ F).ncard) ∧
-            rCylinderBound H'.G * 5 ^ (H'.G.V.ncard + H'.G.E.ncard) ≤ maxDisjointPaths G'.G F₁' F₂'
-              ∧
-            (G'.G.V ∩ C₁).ncard ≤ maxDisjointPaths G'.G F₁' C₁ ∧
-            (G'.G.V ∩ C₂).ncard ≤ maxDisjointPaths G'.G F₂' C₂ ∧
-            (IsBoundaryRootedMinor H' G' → IsBoundaryRootedMinor H G) := by
+theorem discToCylinderReduction : ∀ (S : Type u) [TopologicalSpace S], IsSurface S → IsClosedDisc
+    (univ : Set S) → ∀ C : Set S, cuffs S = {C} → ∀ H G : SurfaceDigraph S, H.IsProper →
+    G.IsProper → G.G.V ∩ bd S = H.G.V ∩ bd S → ∀ F₁ F₂ : Set S, G.G.IsNormal F₁ → G.G.IsNormal F₂
+    → IsOArc F₁ → IsOArc F₂ → Disjoint F₁ F₂ → IsInsideOArc F₁ F₂ → Disjoint F₂ (bd S) → (∀ F :
+    Set S, G.G.IsNormal F → IsLine F → (F ∩ F₁).Nonempty → (F ∩ F₂).Nonempty → 2 * (rCylinderBound
+    H.G * 5 ^ (H.G.V.ncard + H.G.E.ncard)) ≤ (G.G.V ∩ F).ncard) → rCylinderBound H.G * 5 ^
+    (H.G.V.ncard + H.G.E.ncard) ≤ maxDisjointPaths G.G F₁ F₂ → (G.G.V ∩ C).ncard ≤
+    maxDisjointPaths G.G F₁ C → ∃ (S' : Type u) (_ : TopologicalSpace S') (_ : T1Space S') (C₁ C₂
+    : Set S') (H' G' : SurfaceDigraph S') (F₁' F₂' : Set S'), IsSurface S' ∧ Nonempty (S' ≃ₜ
+    SurfaceModel 0 0 2) ∧ cuffs S' = {C₁, C₂} ∧ C₁ ≠ C₂ ∧ H'.IsProper ∧ G'.IsProper ∧ G'.G.V ∩ bd
+    S' = H'.G.V ∩ bd S' ∧ G'.G.IsNormal F₁' ∧ G'.G.IsNormal F₂' ∧ CylinderOArcsInOrder C₁ F₂' F₁'
+    C₂ ∧ (∀ x ∈ F₂', IsPointInsideSurroundingOArc C₁ F₁' x) ∧ Disjoint F₁' (bd S') ∧ Disjoint F₂'
+    (bd S') ∧ (∀ F : Set S', G'.G.IsNormal F → IsLine F → (F ∩ F₁').Nonempty → (F ∩ F₂').Nonempty
+    → 2 * (rCylinderBound H'.G * 5 ^ (H'.G.V.ncard + H'.G.E.ncard)) ≤ (G'.G.V ∩ F).ncard) ∧
+    rCylinderBound H'.G * 5 ^ (H'.G.V.ncard + H'.G.E.ncard) ≤ maxDisjointPaths G'.G F₁' F₂' ∧
+    (G'.G.V ∩ C₁).ncard ≤ maxDisjointPaths G'.G F₁' C₁ ∧ (G'.G.V ∩ C₂).ncard ≤ maxDisjointPaths
+    G'.G F₂' C₂ ∧ (IsBoundaryRootedMinor H' G' → IsBoundaryRootedMinor H G) := by
   intro S _ hS hD C hcuffs H G hH hG hbd_eq F₁ F₂ hF₁ hF₂ hO₁ hO₂ hDisj hInside hbd₂ hLine hk12
     hkC
   classical
@@ -1048,8 +980,7 @@ theorem discToCylinderReduction :
   have : T2Space S := hS.2.1
   let ⟨φD⟩ := hD
   obtain ⟨eD₀⟩ := nonempty_disc_homeo
-  let eS : S ≃ₜ SurfaceModel 0 0 1 :=
-    (Homeomorph.Set.univ S).symm.trans (φD.symm.trans eD₀.symm)
+  let eS : S ≃ₜ SurfaceModel 0 0 1 := (Homeomorph.Set.univ S).symm.trans (φD.symm.trans eD₀.symm)
   have heS : Nonempty (S ≃ₜ SurfaceModel 0 0 1) := ⟨eS⟩
   have hconnS : ConnectedSpace S := by
     have : ConnectedSpace (SurfaceModel 0 0 1) := (isSurface_model 0 0 1).2
@@ -1062,8 +993,7 @@ theorem discToCylinderReduction :
   have hΔ₁_disj_bd : Disjoint Δ₁ (bd S) :=
     hΔ₂_disj_bd.mono_left (hΔ₁_in_Δ₂.trans (discInt_subset Δ₂))
   have hΔ₁_bd : Δ₁ ∩ bd S = ∅ := hΔ₁_disj_bd.inter_eq
-  obtain ⟨Δ, hΔ, hΔ_in_Δ₁, hΔ_disj_G⟩ :=
-    exists_subdisc_disjoint_drawing hS G.G hΔ₁ hΔ₁_bd
+  obtain ⟨Δ, hΔ, hΔ_in_Δ₁, hΔ_disj_G⟩ := exists_subdisc_disjoint_drawing hS G.G hΔ₁ hΔ₁_bd
   have hΔ_disj_bd : Disjoint Δ (bd S) :=
     hΔ₁_disj_bd.mono_left (hΔ_in_Δ₁.trans (discInt_subset Δ₁))
   have hΔ_bd : Δ ∩ bd S = ∅ := hΔ_disj_bd.inter_eq
@@ -1109,8 +1039,7 @@ theorem discToCylinderReduction :
     exact hcard ▸ discComplement_model_of_closed_model hCS_Z P hP hP_disj eZ
   let C₁ : Set S' := (Subtype.val : S' → Z) ⁻¹' discBd D₁
   let C₂ : Set S' := (Subtype.val : S' → Z) ⁻¹' discBd D₂
-  have hC₁_eq_lift : C₁ = liftEdge j C_sub C := by
-    simp [C₁, liftEdge, hcap.discBd_eq]
+  have hC₁_eq_lift : C₁ = liftEdge j C_sub C := by simp [C₁, liftEdge, hcap.discBd_eq]
   have hC₂_eq_lift : C₂ = liftEdge j C_sub (discBd Δ) := by
     change (Subtype.val : S' → Z) ⁻¹' discBd (j '' Δ) = liftEdge j C_sub (discBd Δ)
     simp [liftEdge, hD₂_bd]
@@ -1156,8 +1085,7 @@ theorem discToCylinderReduction :
   let H' : SurfaceDigraph S' := liftSurfaceDigraph hf_H H C_sub hUC_H
   let G' : SurfaceDigraph S' := liftSurfaceDigraph hj G C_sub hUC_G
   have hH'_C₂_U : C₂ ∩ H'.G.U = ∅ := by
-    exact first_lift_disjoint_from_inner_cuff S H Δ β hΔ_disj_H Z j hj hD₂_bd C_sub
-      hf_H hUC_H
+    exact first_lift_disjoint_from_inner_cuff S H Δ β hΔ_disj_H Z j hj hD₂_bd C_sub hf_H hUC_H
   have hG'_C₂_U : C₂ ∩ G'.G.U = ∅ := by
     exact second_lift_disjoint_from_inner_cuff S G Δ hΔ_disj_G Z j hj hD₂_bd C_sub hUC_G
   have hProperLiftH : H'.IsProper := by
@@ -1192,8 +1120,7 @@ theorem discToCylinderReduction :
   have hO₁' : IsOArc F₁' := isOArc_liftEdge hj.isEmbedding hF₁_sub hO₁
   have hO₂' : IsOArc F₂' := isOArc_liftEdge hj.isEmbedding hF₂_sub hO₂
   have hDisj' : Disjoint F₁' F₂' := disjoint_liftEdge hj.injective C_sub hDisj
-  have hbd₁ : Disjoint F₁ (bd S) :=
-    hΔ₁_disj_bd.mono_left (hb₁ ▸ Surface.discBd_subset Δ₁)
+  have hbd₁ : Disjoint F₁ (bd S) := hΔ₁_disj_bd.mono_left (hb₁ ▸ Surface.discBd_subset Δ₁)
   have hbd₁' : Disjoint F₁' (bd S') := by
     rw [hbdS', disjoint_union_right, hC₁_eq_lift, hC₂_eq_lift]
     exact ⟨disjoint_liftEdge hj.injective C_sub (hbdS ▸ hbd₁),
@@ -1213,29 +1140,22 @@ theorem discToCylinderReduction :
   obtain ⟨E₂, hE₂, hbE₂, hE₂_eq, hE₂_int⟩ := exists_compl_disc_in_sphere hSphZ hΔ₂Z_disc
   rw [hΔ₁Z_bd] at hbE₁
   rw [hΔ₂Z_bd] at hbE₂
-  have annulus_reduction : ∃ (S' : Type u) (_ : TopologicalSpace S') (_ : T1Space S')
-            (C₁ C₂ : Set S') (H' G' : SurfaceDigraph S') (F₁' F₂' : Set S'),
-            IsSurface S' ∧ Nonempty (S' ≃ₜ SurfaceModel 0 0 2) ∧
-            cuffs S' = {C₁, C₂} ∧ C₁ ≠ C₂ ∧
-            H'.IsProper ∧ G'.IsProper ∧ G'.G.V ∩ bd S' = H'.G.V ∩ bd S' ∧
-            G'.G.IsNormal F₁' ∧ G'.G.IsNormal F₂' ∧
-            CylinderOArcsInOrder C₁ F₂' F₁' C₂ ∧
-            (∀ x ∈ F₂', IsPointInsideSurroundingOArc C₁ F₁' x) ∧
-            Disjoint F₁' (bd S') ∧ Disjoint F₂' (bd S') ∧
-            (∀ F : Set S', G'.G.IsNormal F → IsLine F →
-              (F ∩ F₁').Nonempty → (F ∩ F₂').Nonempty →
-              2 * (rCylinderBound H'.G * 5 ^ (H'.G.V.ncard + H'.G.E.ncard)) ≤ (G'.G.V ∩ F).ncard) ∧
-            rCylinderBound H'.G * 5 ^ (H'.G.V.ncard + H'.G.E.ncard) ≤ maxDisjointPaths G'.G F₁' F₂'
-              ∧
-            (G'.G.V ∩ C₁).ncard ≤ maxDisjointPaths G'.G F₁' C₁ ∧
-            (G'.G.V ∩ C₂).ncard ≤ maxDisjointPaths G'.G F₂' C₂ ∧
-            (IsBoundaryRootedMinor H' G' → IsBoundaryRootedMinor H G) := by
+  have annulus_reduction : ∃ (S' : Type u) (_ : TopologicalSpace S') (_ : T1Space S') (C₁ C₂ : Set
+      S') (H' G' : SurfaceDigraph S') (F₁' F₂' : Set S'), IsSurface S' ∧ Nonempty (S' ≃ₜ
+      SurfaceModel 0 0 2) ∧ cuffs S' = {C₁, C₂} ∧ C₁ ≠ C₂ ∧ H'.IsProper ∧ G'.IsProper ∧ G'.G.V ∩
+      bd S' = H'.G.V ∩ bd S' ∧ G'.G.IsNormal F₁' ∧ G'.G.IsNormal F₂' ∧ CylinderOArcsInOrder C₁ F₂'
+      F₁' C₂ ∧ (∀ x ∈ F₂', IsPointInsideSurroundingOArc C₁ F₁' x) ∧ Disjoint F₁' (bd S') ∧
+      Disjoint F₂' (bd S') ∧ (∀ F : Set S', G'.G.IsNormal F → IsLine F → (F ∩ F₁').Nonempty → (F ∩
+      F₂').Nonempty → 2 * (rCylinderBound H'.G * 5 ^ (H'.G.V.ncard + H'.G.E.ncard)) ≤ (G'.G.V ∩
+      F).ncard) ∧ rCylinderBound H'.G * 5 ^ (H'.G.V.ncard + H'.G.E.ncard) ≤ maxDisjointPaths G'.G
+      F₁' F₂' ∧ (G'.G.V ∩ C₁).ncard ≤ maxDisjointPaths G'.G F₁' C₁ ∧ (G'.G.V ∩ C₂).ncard ≤
+      maxDisjointPaths G'.G F₂' C₂ ∧ (IsBoundaryRootedMinor H' G' → IsBoundaryRootedMinor H G) :=
+      by
     exact construct_cylinder_reduction S C H G hbd_eq F₁ F₂ hLine hk12 hkC hbdS Δ₁ Δ₂ hb₁ hb₂
-      hΔ₁_in_Δ₂ hΔ₂_disj_bd Δ hΔ_in_Δ₁ β hβ_fix Z j D₁ hcap hSphZ hCS_Z hj  hD₂_disc  hP
-      hP_disj   hS'   hC₁_eq_lift hcuffs' hC₁_mem hC₂_mem hC₁C₂_ne hbdS'  hf_H hUC_H
-      hUC_G   hG'_C₂_U hProperLiftH hProperLiftG hLiftBoundaryEq hF₁_sub hF₂_sub
-      hF₁'_norm hF₂'_norm hO₁' hO₂' hDisj' hbd₁' hbd₂' hΔ₁Z_bd hΔ₂Z_bd E₁ hE₁ hbE₁ hE₁_eq hE₁_int
-      E₂ hE₂ hbE₂ hE₂_eq hE₂_int
+      hΔ₁_in_Δ₂ hΔ₂_disj_bd Δ hΔ_in_Δ₁ β hβ_fix Z j D₁ hcap hSphZ hCS_Z hj hD₂_disc hP hP_disj hS'
+      hC₁_eq_lift hcuffs' hC₁_mem hC₂_mem hC₁C₂_ne hbdS' hf_H hUC_H hUC_G hG'_C₂_U hProperLiftH
+      hProperLiftG hLiftBoundaryEq hF₁_sub hF₂_sub hF₁'_norm hF₂'_norm hO₁' hO₂' hDisj' hbd₁'
+      hbd₂' hΔ₁Z_bd hΔ₂Z_bd E₁ hE₁ hbE₁ hE₁_eq hE₁_int E₂ hE₂ hbE₂ hE₂_eq hE₂_int
   exact annulus_reduction
 
 end GraphMinor.GM07

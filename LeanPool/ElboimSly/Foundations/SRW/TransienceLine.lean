@@ -130,7 +130,7 @@ theorem prob_gamLine_canonical {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   simp only [Nat.factorial_zero, Nat.cast_one, pow_zero, div_one, mul_one, one_pow]
   have hd0 : 0 < d := Fin.pos v₀.1
   have h2d : 1 ≤ 2 * d := by omega
-  rw [← Real.exp_nat_mul, div_mul_eq_mul_div, ← Real.exp_add]
+  rw [← Real.exp_natCast_mul, div_mul_eq_mul_div, ← Real.exp_add]
   congr 2
   rw [Nat.cast_sub h2d]
   push_cast

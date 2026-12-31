@@ -36,7 +36,7 @@ namespace RegularityStructures.Phi43
 /-- **Lipschitz dependence of the `Φ⁴₃` window fixed point on the model and the datum**, on the
 enlarged structure, with all structural hypotheses discharged; near-pair `Γ`-bounds. -/
 theorem phi43FixedPointF_window_nearOne_diff (κ : Kappa) {η : ℝ} (hη₁ : -2 / 3 < η)
-    (hκη : κ.1 < -1 / 2 - η) {N : ℕ} (hN : 3 ≤ N) {h r : ParabolicSpace → ℝ}
+    (hκη : κ.val < -1 / 2 - η) {N : ℕ} (hN : 3 ≤ N) {h r : ParabolicSpace → ℝ}
     (hp : KernelPair h r N) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧
       ∀ (M₁ M₂ : Model (phi43RegularityStructureF κ) parabolicSemigroup)
@@ -117,8 +117,8 @@ theorem phi43FixedPointF_window_nearOne_diff (κ : Kappa) {η : ℝ} (hη₁ : -
                   max 1 CΓ) *
                 (1 + Fintype.card SymbolF * CΓ + Fintype.card SymbolF))))
         (timeSlab T) U₁.val U₂.val := by
-  have h0 := κ.2.1
-  have h1 := κ.2.2
+  have h0 := κ.property.1
+  have h1 := κ.property.2
   obtain ⟨C₀, hC₀, hspec⟩ := Model.singularDiffBoundOn_phi4_fixedPoint_causal_win_nearOne
     (𝒯 := phi43RegularityStructureF κ) (phi43ProductF κ) hp (phi43PolynomialSectorF κ)
     phi43XiFreeF (V := phi43SectorV) (W := phi43SectorW) (α := phi43Alpha κ) (γ₀ := gamma κ)

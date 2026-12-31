@@ -2490,6 +2490,110 @@ lemma mem_rLeRelM_iff {A B C D : RPosM N} :
     exact ⟨opairM_mem_prodM.mpr ⟨rClassM_mem_RSet A B, rClassM_mem_RSet C D⟩,
       A.val, B.val, C.val, D.val, A.mem, B.mem, C.mem, D.mem, rfl, hle⟩
 
+/-- Every nonempty, bounded-above set of internal reals has an internal least upper bound. -/
+lemma rLeRelM_complete (S : N) (hSR : S ⊆ₘ RSet N) (hS : ∃ x, x ∈ₘ S)
+    (hBdd : ∃ u, u ∈ₘ RSet N ∧ ∀ x, x ∈ₘ S → opairM x u ∈ₘ rLeRelM N) :
+    ∃ s, s ∈ₘ RSet N ∧ (∀ x, x ∈ₘ S → opairM x s ∈ₘ rLeRelM N) ∧
+      ∀ u, u ∈ₘ RSet N → (∀ x, x ∈ₘ S → opairM x u ∈ₘ rLeRelM N) →
+        opairM s u ∈ₘ rLeRelM N := by
+  rcases hS with ⟨x₀, hx₀S⟩
+  rcases hBdd with ⟨u, huR, huBdd⟩
+  rcases mem_RSet.mp (hSR x₀ hx₀S) with ⟨A₀, B₀, rfl⟩
+  rcases mem_RSet.mp huR with ⟨U₁, U₂, rfl⟩
+  -- Collect shifted positive cuts `T = { C ∈ RPosSet N | ∃ A B ∈ RPosSet N, [(A, B)] ∈ S ∧ A +
+  -- B₀ = C + B }`.
+  have hT_def : Def1 N (fun C => ∃ A B : N, A ∈ₘ RPosSet N ∧ B ∈ₘ RPosSet N ∧
+      rClassM A B ∈ₘ S ∧ RPosM.addCutM A B₀.val = RPosM.addCutM C B) := by
+    have h5 : Definable N (k := 5) (fun zs =>
+        zs 1 ∈ₘ RPosSet N ∧ zs 2 ∈ₘ RPosSet N ∧
+        rClassM (zs 1) (zs 2) = zs 3 ∧ zs 3 ∈ₘ S ∧
+        RPosM.addCutM (zs 1) B₀.val = zs 4 ∧ RPosM.addCutM (zs 0) (zs 2) = zs 4) :=
+      (Definable.reindex (g := (![1] : Fin 1 → Fin 5)) (Def1.mem_const (RPosSet N))).and
+        ((Definable.reindex (g := (![2] : Fin 1 → Fin 5)) (Def1.mem_const (RPosSet N))).and
+          ((Definable.reindex (g := (![1, 2, 3] : Fin 3 → Fin 5)) defFn2_rClassM).and
+            ((Definable.reindex (g := (![3] : Fin 1 → Fin 5)) (Def1.mem_const S)).and
+              ((Definable.reindex (g := (![1, 4] : Fin 2 → Fin 5))
+                  (DefFn2.fix_right RPosM.defFn2_addCutM B₀.val)).and
+                (Definable.reindex (g := (![0, 2, 4] : Fin 3 → Fin 5)) RPosM.defFn2_addCutM)))))
+    exact (Definable.ex (Definable.ex (Definable.ex (Definable.ex h5)))).iff_of_equiv fun xs => by
+      constructor
+      · rintro ⟨A, B, x, s, hA, hB, hx, hxS, h1, h2⟩
+        exact ⟨A, B, hA, hB, hx ▸ hxS, h1.trans h2.symm⟩
+      · rintro ⟨A, B, hA, hB, hS, heq⟩
+        exact ⟨A, B, rClassM A B, RPosM.addCutM A B₀.val, hA, hB, rfl, hS, rfl, heq.symm⟩
+  let T : N := sepM (RPosSet N) hT_def
+  have hT_sub : T ⊆ₘ RPosSet N := fun _ h => (mem_sepM hT_def).mp h |>.1
+  have hT_ne : ∃ C : N, C ∈ₘ T :=
+    ⟨A₀.val, (mem_sepM hT_def).mpr ⟨A₀.mem, A₀.val, B₀.val, A₀.mem, B₀.mem, hx₀S, rfl⟩⟩
+  have hT_bdd : ∀ C : N, C ∈ₘ T → C ⊆ₘ (U₁ + B₀).val := by
+    intro C hCT
+    rcases (mem_sepM hT_def).mp hCT with ⟨hCR, A, B, hAR, hBR, hABS, hEq⟩
+    let Cm : RPosM N := ⟨C, hCR⟩; let Am : RPosM N := ⟨A, hAR⟩; let Bm : RPosM N := ⟨B, hBR⟩
+    have hAB_le_U : Am + U₂ ≤ U₁ + Bm := mem_rLeRelM_iff.mp (huBdd _ hABS)
+    have hEq' : Am + B₀ = Cm + Bm := RPosM.ext hEq
+    have hstep : (Cm + U₂) + Bm ≤ (U₁ + B₀) + Bm := by
+      have h1 := RPosM.add_le_add_right' hAB_le_U B₀
+      have hL : (Cm + U₂) + Bm = (Am + U₂) + B₀ :=
+        calc (Cm + U₂) + Bm = (Cm + Bm) + U₂ := by ac_rfl
+          _ = (Am + B₀) + U₂ := by rw [← hEq']
+          _ = (Am + U₂) + B₀ := by ac_rfl
+      have hR : (U₁ + Bm) + B₀ = (U₁ + B₀) + Bm := by ac_rfl
+      rw [hL, ← hR]; exact h1
+    have hCU : Cm + U₂ ≤ U₁ + B₀ := RPosM.add_le_cancel_right hstep
+    exact RPosM.le_trans' (RPosM.lt_add_right' Cm U₂).1 hCU
+  let M : RPosM N := ⟨sUnionM T, mem_RPosSet.mpr (RPosM.sup_isCut hT_sub hT_ne hT_bdd)⟩
+  refine ⟨rClassM M.val B₀.val, rClassM_mem_RSet M B₀, ?_, ?_⟩
+  · intro x hxS
+    rcases mem_RSet.mp (hSR x hxS) with ⟨A, B, rfl⟩
+    rcases RPosM.le_total' (A + B₀) (A₀ + B) with hle | hge
+    · -- `[(A, B)] ≤ [(A₀, B₀)] ≤ [(M, B₀)]` since `A₀ ∈ T`
+      have hA₀M : A₀ ≤ M := fun q hq =>
+        mem_sUnionM.mpr ⟨A₀.val, (mem_sepM hT_def).mpr ⟨A₀.mem, A₀.val, B₀.val, A₀.mem, B₀.mem,
+          hx₀S, rfl⟩, hq⟩
+      exact mem_rLeRelM_iff.mpr (RPosM.le_trans' hle (RPosM.add_le_add_right' hA₀M B))
+    · -- `B < B + A₀ ≤ A + B₀`, so `C = (A + B₀) - B ∈ T`, hence `C ≤ M`
+      have hB_lt : B < A + B₀ :=
+        ⟨RPosM.le_trans' (by rw [RPosM.add_comm' A₀ B]; exact (RPosM.lt_add_right' B A₀).1) hge,
+         fun hv => (RPosM.lt_add_right' B A₀).2 (congrArg RPosM.val
+           (RPosM.le_antisymm' (RPosM.lt_add_right' B A₀).1
+             (by rw [RPosM.add_comm' B A₀]; rw [← RPosM.ext hv] at hge; exact hge)))⟩
+      rcases RPosM.exists_add_of_lt hB_lt with ⟨C, hC⟩
+      have hCT : C.val ∈ₘ T :=
+        (mem_sepM hT_def).mpr ⟨C.mem, A.val, B.val, A.mem, B.mem, hxS,
+          congrArg RPosM.val (hC.symm.trans (RPosM.add_comm' B C))⟩
+      have hCM : C ≤ M := fun q hq => mem_sUnionM.mpr ⟨C.val, hCT, hq⟩
+      exact mem_rLeRelM_iff.mpr (by
+        rw [← hC, RPosM.add_comm' B C]; exact RPosM.add_le_add_right' hCM B)
+  · intro v hvR hvBdd
+    rcases mem_RSet.mp hvR with ⟨V₁, V₂, rfl⟩
+    -- Since `[(A₀, B₀)] ≤ [(V₁, V₂)]`, `A₀ + V₂ ≤ V₁ + B₀`, so `V₂ < V₁ + B₀`; let `W + V₂ = V₁
+    -- + B₀`.
+    have h0V : A₀ + V₂ ≤ V₁ + B₀ := mem_rLeRelM_iff.mp (hvBdd _ hx₀S)
+    have hV₂_lt : V₂ < V₁ + B₀ :=
+      ⟨RPosM.le_trans' (by rw [RPosM.add_comm' A₀ V₂]; exact (RPosM.lt_add_right' V₂ A₀).1) h0V,
+       fun hv => (RPosM.lt_add_right' V₂ A₀).2 (congrArg RPosM.val
+         (RPosM.le_antisymm' (RPosM.lt_add_right' V₂ A₀).1
+           (by rw [RPosM.add_comm' V₂ A₀]; rw [← RPosM.ext hv] at h0V; exact h0V)))⟩
+    rcases RPosM.exists_add_of_lt hV₂_lt with ⟨W, hW⟩
+    have hMW : M ≤ W := fun q hq => by
+      rcases mem_sUnionM.mp hq with ⟨C, hCT, hqC⟩
+      rcases (mem_sepM hT_def).mp hCT with ⟨hCR, A, B, hAR, hBR, hABS, hEq⟩
+      let Cm : RPosM N := ⟨C, hCR⟩; let Am : RPosM N := ⟨A, hAR⟩; let Bm : RPosM N := ⟨B, hBR⟩
+      have hAB_le_V : Am + V₂ ≤ V₁ + Bm := mem_rLeRelM_iff.mp (hvBdd _ hABS)
+      have hEq' : Am + B₀ = Cm + Bm := RPosM.ext hEq
+      have hstep : (Cm + V₂) + Bm ≤ (V₁ + B₀) + Bm := by
+        have h1 := RPosM.add_le_add_right' hAB_le_V B₀
+        have hL : (Cm + V₂) + Bm = (Am + V₂) + B₀ :=
+          calc (Cm + V₂) + Bm = (Cm + Bm) + V₂ := by ac_rfl
+            _ = (Am + B₀) + V₂ := by rw [← hEq']
+            _ = (Am + V₂) + B₀ := by ac_rfl
+        have hR : (V₁ + Bm) + B₀ = (V₁ + B₀) + Bm := by ac_rfl
+        rw [hL, ← hR]; exact h1
+      have hCW : Cm ≤ W := RPosM.add_le_cancel_right (C := V₂) (by
+        rw [RPosM.add_comm' W V₂, hW]; exact RPosM.add_le_cancel_right hstep)
+      exact hCW q hqC
+    exact mem_rLeRelM_iff.mpr (by
+      rw [← hW, RPosM.add_comm' V₂ W]; exact RPosM.add_le_add_right' hMW V₂)
 /-- **Existence of an Internal Complete Ordered Field inside any `N ⊨ ZFC`**:
 the Landau–Dedekind real field `realFieldM N : CompleteOrderedFieldM N`. -/
 noncomputable def realFieldM (N : Type*) [ZFCLanguage.Structure N] [N ⊨ ZFC] :
@@ -2621,103 +2725,7 @@ noncomputable def realFieldM (N : Type*) [ZFCLanguage.Structure N] [N ⊨ ZFC] :
       have hR : (A₂ + D) * B₁ + A₂ * B₂ = B₁ * D + (A₂ * B₁ + A₂ * B₂) := by
         rw [RPosM.right_distrib']; ac_rfl
       rw [hL, hR]; exact h2
-  complete := fun S hSR ⟨x₀, hx₀S⟩ ⟨u, huR, huBdd⟩ => by
-    rcases mem_RSet.mp (hSR x₀ hx₀S) with ⟨A₀, B₀, rfl⟩
-    rcases mem_RSet.mp huR with ⟨U₁, U₂, rfl⟩
-    -- Collect shifted positive cuts `T = { C ∈ RPosSet N | ∃ A B ∈ RPosSet N, [(A, B)] ∈ S ∧ A +
-    -- B₀ = C + B }`.
-    have hT_def : Def1 N (fun C => ∃ A B : N, A ∈ₘ RPosSet N ∧ B ∈ₘ RPosSet N ∧
-        rClassM A B ∈ₘ S ∧ RPosM.addCutM A B₀.val = RPosM.addCutM C B) := by
-      have h5 : Definable N (k := 5) (fun zs =>
-          zs 1 ∈ₘ RPosSet N ∧ zs 2 ∈ₘ RPosSet N ∧
-          rClassM (zs 1) (zs 2) = zs 3 ∧ zs 3 ∈ₘ S ∧
-          RPosM.addCutM (zs 1) B₀.val = zs 4 ∧ RPosM.addCutM (zs 0) (zs 2) = zs 4) :=
-        (Definable.reindex (g := (![1] : Fin 1 → Fin 5)) (Def1.mem_const (RPosSet N))).and
-          ((Definable.reindex (g := (![2] : Fin 1 → Fin 5)) (Def1.mem_const (RPosSet N))).and
-            ((Definable.reindex (g := (![1, 2, 3] : Fin 3 → Fin 5)) defFn2_rClassM).and
-              ((Definable.reindex (g := (![3] : Fin 1 → Fin 5)) (Def1.mem_const S)).and
-                ((Definable.reindex (g := (![1, 4] : Fin 2 → Fin 5))
-                    (DefFn2.fix_right RPosM.defFn2_addCutM B₀.val)).and
-                  (Definable.reindex (g := (![0, 2, 4] : Fin 3 → Fin 5)) RPosM.defFn2_addCutM)))))
-      exact (Definable.ex (Definable.ex (Definable.ex (Definable.ex h5)))).iff_of_equiv fun xs => by
-        constructor
-        · rintro ⟨A, B, x, s, hA, hB, hx, hxS, h1, h2⟩
-          exact ⟨A, B, hA, hB, hx ▸ hxS, h1.trans h2.symm⟩
-        · rintro ⟨A, B, hA, hB, hS, heq⟩
-          exact ⟨A, B, rClassM A B, RPosM.addCutM A B₀.val, hA, hB, rfl, hS, rfl, heq.symm⟩
-    let T : N := sepM (RPosSet N) hT_def
-    have hT_sub : T ⊆ₘ RPosSet N := fun _ h => (mem_sepM hT_def).mp h |>.1
-    have hT_ne : ∃ C : N, C ∈ₘ T :=
-      ⟨A₀.val, (mem_sepM hT_def).mpr ⟨A₀.mem, A₀.val, B₀.val, A₀.mem, B₀.mem, hx₀S, rfl⟩⟩
-    have hT_bdd : ∀ C : N, C ∈ₘ T → C ⊆ₘ (U₁ + B₀).val := by
-      intro C hCT
-      rcases (mem_sepM hT_def).mp hCT with ⟨hCR, A, B, hAR, hBR, hABS, hEq⟩
-      let Cm : RPosM N := ⟨C, hCR⟩; let Am : RPosM N := ⟨A, hAR⟩; let Bm : RPosM N := ⟨B, hBR⟩
-      have hAB_le_U : Am + U₂ ≤ U₁ + Bm := mem_rLeRelM_iff.mp (huBdd _ hABS)
-      have hEq' : Am + B₀ = Cm + Bm := RPosM.ext hEq
-      have hstep : (Cm + U₂) + Bm ≤ (U₁ + B₀) + Bm := by
-        have h1 := RPosM.add_le_add_right' hAB_le_U B₀
-        have hL : (Cm + U₂) + Bm = (Am + U₂) + B₀ :=
-          calc (Cm + U₂) + Bm = (Cm + Bm) + U₂ := by ac_rfl
-            _ = (Am + B₀) + U₂ := by rw [← hEq']
-            _ = (Am + U₂) + B₀ := by ac_rfl
-        have hR : (U₁ + Bm) + B₀ = (U₁ + B₀) + Bm := by ac_rfl
-        rw [hL, ← hR]; exact h1
-      have hCU : Cm + U₂ ≤ U₁ + B₀ := RPosM.add_le_cancel_right hstep
-      exact RPosM.le_trans' (RPosM.lt_add_right' Cm U₂).1 hCU
-    let M : RPosM N := ⟨sUnionM T, mem_RPosSet.mpr (RPosM.sup_isCut hT_sub hT_ne hT_bdd)⟩
-    refine ⟨rClassM M.val B₀.val, rClassM_mem_RSet M B₀, ?_, ?_⟩
-    · intro x hxS
-      rcases mem_RSet.mp (hSR x hxS) with ⟨A, B, rfl⟩
-      rcases RPosM.le_total' (A + B₀) (A₀ + B) with hle | hge
-      · -- `[(A, B)] ≤ [(A₀, B₀)] ≤ [(M, B₀)]` since `A₀ ∈ T`
-        have hA₀M : A₀ ≤ M := fun q hq =>
-          mem_sUnionM.mpr ⟨A₀.val, (mem_sepM hT_def).mpr ⟨A₀.mem, A₀.val, B₀.val, A₀.mem, B₀.mem,
-            hx₀S, rfl⟩, hq⟩
-        exact mem_rLeRelM_iff.mpr (RPosM.le_trans' hle (RPosM.add_le_add_right' hA₀M B))
-      · -- `B < B + A₀ ≤ A + B₀`, so `C = (A + B₀) - B ∈ T`, hence `C ≤ M`
-        have hB_lt : B < A + B₀ :=
-          ⟨RPosM.le_trans' (by rw [RPosM.add_comm' A₀ B]; exact (RPosM.lt_add_right' B A₀).1) hge,
-           fun hv => (RPosM.lt_add_right' B A₀).2 (congrArg RPosM.val
-             (RPosM.le_antisymm' (RPosM.lt_add_right' B A₀).1
-               (by rw [RPosM.add_comm' B A₀]; rw [← RPosM.ext hv] at hge; exact hge)))⟩
-        rcases RPosM.exists_add_of_lt hB_lt with ⟨C, hC⟩
-        have hCT : C.val ∈ₘ T :=
-          (mem_sepM hT_def).mpr ⟨C.mem, A.val, B.val, A.mem, B.mem, hxS,
-            congrArg RPosM.val (hC.symm.trans (RPosM.add_comm' B C))⟩
-        have hCM : C ≤ M := fun q hq => mem_sUnionM.mpr ⟨C.val, hCT, hq⟩
-        exact mem_rLeRelM_iff.mpr (by
-          rw [← hC, RPosM.add_comm' B C]; exact RPosM.add_le_add_right' hCM B)
-    · intro v hvR hvBdd
-      rcases mem_RSet.mp hvR with ⟨V₁, V₂, rfl⟩
-      -- Since `[(A₀, B₀)] ≤ [(V₁, V₂)]`, `A₀ + V₂ ≤ V₁ + B₀`, so `V₂ < V₁ + B₀`; let `W + V₂ = V₁
-      -- + B₀`.
-      have h0V : A₀ + V₂ ≤ V₁ + B₀ := mem_rLeRelM_iff.mp (hvBdd _ hx₀S)
-      have hV₂_lt : V₂ < V₁ + B₀ :=
-        ⟨RPosM.le_trans' (by rw [RPosM.add_comm' A₀ V₂]; exact (RPosM.lt_add_right' V₂ A₀).1) h0V,
-         fun hv => (RPosM.lt_add_right' V₂ A₀).2 (congrArg RPosM.val
-           (RPosM.le_antisymm' (RPosM.lt_add_right' V₂ A₀).1
-             (by rw [RPosM.add_comm' V₂ A₀]; rw [← RPosM.ext hv] at h0V; exact h0V)))⟩
-      rcases RPosM.exists_add_of_lt hV₂_lt with ⟨W, hW⟩
-      have hMW : M ≤ W := fun q hq => by
-        rcases mem_sUnionM.mp hq with ⟨C, hCT, hqC⟩
-        rcases (mem_sepM hT_def).mp hCT with ⟨hCR, A, B, hAR, hBR, hABS, hEq⟩
-        let Cm : RPosM N := ⟨C, hCR⟩; let Am : RPosM N := ⟨A, hAR⟩; let Bm : RPosM N := ⟨B, hBR⟩
-        have hAB_le_V : Am + V₂ ≤ V₁ + Bm := mem_rLeRelM_iff.mp (hvBdd _ hABS)
-        have hEq' : Am + B₀ = Cm + Bm := RPosM.ext hEq
-        have hstep : (Cm + V₂) + Bm ≤ (V₁ + B₀) + Bm := by
-          have h1 := RPosM.add_le_add_right' hAB_le_V B₀
-          have hL : (Cm + V₂) + Bm = (Am + V₂) + B₀ :=
-            calc (Cm + V₂) + Bm = (Cm + Bm) + V₂ := by ac_rfl
-              _ = (Am + B₀) + V₂ := by rw [← hEq']
-              _ = (Am + V₂) + B₀ := by ac_rfl
-          have hR : (V₁ + Bm) + B₀ = (V₁ + B₀) + Bm := by ac_rfl
-          rw [hL, ← hR]; exact h1
-        have hCW : Cm ≤ W := RPosM.add_le_cancel_right (C := V₂) (by
-          rw [RPosM.add_comm' W V₂, hW]; exact RPosM.add_le_cancel_right hstep)
-        exact hCW q hqC
-      exact mem_rLeRelM_iff.mpr (by
-        rw [← hW, RPosM.add_comm' V₂ W]; exact RPosM.add_le_add_right' hMW V₂)
+  complete := rLeRelM_complete
 
 end RealField
 

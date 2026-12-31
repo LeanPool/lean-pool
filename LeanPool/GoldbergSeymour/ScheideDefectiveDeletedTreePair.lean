@@ -125,23 +125,23 @@ private theorem helper_continuation_619.{u_1, u_2} :
       hTgammaJLength hTgammaJBaseVertices hTgammaJEdgeCases htreeOld hunused edge_color_phi2
       edge_color_psi2
   have missing_unaffected (v : V) (hvX' : v ∈ X) (c : Fin k)
-      (hcg : c ≠ gamma) (hcd : c ≠ d.1) :
+      (hcg : c ≠ gamma) (hcd : c ≠ d.val) :
       (c ∈ MissingColors G phi2 v ↔ c ∈ MissingColors G phi v) := by
     have h1 : MissingColors G phi1 v = MissingColors G phi v :=
       hstable1.2 v (by simpa [X] using hvX')
     rw [← h1]
     exact hbehavior.2.2.2 v c hcg hcd
   have missing_unaffectedJ (v : V) (hvX' : v ∈ X) (c : Fin k)
-      (hcg : c ≠ gammaJ) (hcd : c ≠ d.1) :
+      (hcg : c ≠ gammaJ) (hcd : c ≠ d.val) :
       (c ∈ MissingColors G psi2 v ↔ c ∈ MissingColors G phi v) := by
     have h1 : MissingColors G psi1 v = MissingColors G phi v :=
       hstableJ1.2 v (by simpa [X] using hvX')
     rw [← h1]
     exact hbehaviorJ.2.2.2 v c hcg hcd
-  have htreeGamma := C.tashkinovDeletedBlock (D.gammaIndex d) d.1 d.2 phi2 Tgamma
+  have htreeGamma := C.tashkinovDeletedBlock (D.gammaIndex d) d.val d.property phi2 Tgamma
     hTgammaLength hTgammaBaseVertices hTgammaEdgeCases htreeOld hunused.1
     edge_color_phi2 missing_unaffected
-  have htreeGammaJ := C.tashkinovDeletedBlock R.blockIndex d.1 d.2 psi2 TgammaJ
+  have htreeGammaJ := C.tashkinovDeletedBlock R.blockIndex d.val d.property psi2 TgammaJ
     hTgammaJLength hTgammaJBaseVertices hTgammaJEdgeCases htreeOld hunused.1
     edge_color_psi2 missing_unaffectedJ
   have tashkinov_adjoin := TashkinovTree.adjoinEdge (G := G) (e0 := e0) phi2
@@ -173,7 +173,7 @@ private theorem helper_continuation_619.{u_1, u_2} :
   obtain ⟨Sgamma, hAdjoinGamma⟩ :=
     TreeSequenceBoundaryEdgeAppendExists Tgamma R.f1 hf1Boundary
   have hSgammaTash : TashkinovTree G e0 phi2 Sgamma :=
-    tashkinov_adjoin Tgamma Sgamma R.f1 hAdjoinGamma htreeGamma d.1
+    tashkinov_adjoin Tgamma Sgamma R.f1 hAdjoinGamma htreeGamma d.val
       hf1color2 (D.v0 d) hv0Gamma hdeltaMissing2
   have hSgammaVertices0 : TreeSequenceVertexSet Sgamma =
       insert R.u1 (TreeSequenceVertexSet Tgamma) :=
@@ -207,7 +207,7 @@ private theorem helper_continuation_619.{u_1, u_2} :
     TreeSequenceBoundaryEdgeAppendExists TgammaJ (D.f0 d) hf0Boundary
   have hSgammaJTash : TashkinovTree G e0 psi2 SgammaJ :=
     tashkinov_adjoinJ TgammaJ SgammaJ (D.f0 d) hAdjoinGammaJ
-      htreeGammaJ d.1 hf0colorJ2 R.v1 hv1GammaJ hdeltaMissingJ2
+      htreeGammaJ d.val hf0colorJ2 R.v1 hv1GammaJ hdeltaMissingJ2
   have hSgammaJVertices0 : TreeSequenceVertexSet SgammaJ =
       insert (D.u0 d) (TreeSequenceVertexSet TgammaJ) :=
     adjoin_vertex_set TgammaJ SgammaJ (D.f0 d) (D.v0 d) (D.u0 d)
@@ -232,9 +232,9 @@ theorem ScheideDefectiveDeletedTreePair {V E : Type*}
     let gamma := C.gamma (D.gammaIndex d)
     let gammaJ := C.gamma R.blockIndex
     let phi1 := OutsideTreeColorSwap T phi D.alpha0 gamma
-    let phi2 := TwoColorComponentSwap G phi1 gamma d.1 (Sum.inl (D.v0 d))
+    let phi2 := TwoColorComponentSwap G phi1 gamma d.val (Sum.inl (D.v0 d))
     let psi1 := OutsideTreeColorSwap T phi gamma gammaJ
-    let psi2 := TwoColorComponentSwap G psi1 gammaJ d.1 (Sum.inl R.v1)
+    let psi2 := TwoColorComponentSwap G psi1 gammaJ d.val (Sum.inl R.v1)
     ∃ Sgamma SgammaJ : TreeSequence G e0,
       TashkinovTree G e0 phi2 Sgamma ∧
       TreeSequenceVertexSet Sgamma =
@@ -246,7 +246,7 @@ theorem ScheideDefectiveDeletedTreePair {V E : Type*}
         (TreeSequenceVertexSet T \
           {C.blockVertex R.blockIndex 0,
             C.blockVertex R.blockIndex 1}) ∪ {D.u0 d} ∧
-      phi2 R.f1 = some d.1 ∧ psi2 (D.f0 d) = some d.1 := by
+      phi2 R.f1 = some d.val ∧ psi2 (D.f0 d) = some d.val := by
   classical
   dsimp only
   let X := TreeSequenceVertexSet T
@@ -255,11 +255,11 @@ theorem ScheideDefectiveDeletedTreePair {V E : Type*}
   let gamma := C.gamma i
   let gammaJ := C.gamma j
   let phi1 := OutsideTreeColorSwap T phi D.alpha0 gamma
-  let K := TwoColorComponent G phi1 gamma d.1 (Sum.inl (D.v0 d))
-  let phi2 := TwoColorComponentSwap G phi1 gamma d.1 (Sum.inl (D.v0 d))
+  let K := TwoColorComponent G phi1 gamma d.val (Sum.inl (D.v0 d))
+  let phi2 := TwoColorComponentSwap G phi1 gamma d.val (Sum.inl (D.v0 d))
   let psi1 := OutsideTreeColorSwap T phi gamma gammaJ
-  let KJ := TwoColorComponent G psi1 gammaJ d.1 (Sum.inl R.v1)
-  let psi2 := TwoColorComponentSwap G psi1 gammaJ d.1 (Sum.inl R.v1)
+  let KJ := TwoColorComponent G psi1 gammaJ d.val (Sum.inl R.v1)
+  let psi2 := TwoColorComponentSwap G psi1 gammaJ d.val (Sum.inl R.v1)
   have hterminal := ScheideDefectiveTerminalComponent G k e0 phi T C D d
   dsimp only at hterminal
   rcases hterminal with
@@ -280,9 +280,9 @@ theorem ScheideDefectiveDeletedTreePair {V E : Type*}
     · simp [Incident, ha]
   have component_vertex_of_edge {v : V} {e : E}
       (heK : Sum.inr e ∈ K) (hve : Incident G v e)
-      (hecolor : phi1 e = some gamma ∨ phi1 e = some d.1) :
+      (hecolor : phi1 e = some gamma ∨ phi1 e = some d.val) :
       Sum.inl v ∈ K := by
-    let H := TwoColorIncidenceGraph G phi1 gamma d.1
+    let H := TwoColorIncidenceGraph G phi1 gamma d.val
     have hadj : H.Adj (Sum.inl v) (Sum.inr e) := by
       simpa [H, TwoColorIncidenceGraph] using ⟨hve, hecolor⟩
     change H.connectedComponentMk (Sum.inr e) =
@@ -296,20 +296,20 @@ theorem ScheideDefectiveDeletedTreePair {V E : Type*}
     rw [← ha, ← C.base_vertex_position a]
     simp [X, TreeSequenceVertexSet]
   have hv1X : R.v1 ∈ X := by simpa [X] using R.v1_mem
-  have hgammaDelta : gamma ≠ d.1 := by simpa [gamma, i] using R.gamma_ne_delta
-  have hgammaJDelta : gammaJ ≠ d.1 := by
+  have hgammaDelta : gamma ≠ d.val := by simpa [gamma, i] using R.gamma_ne_delta
+  have hgammaJDelta : gammaJ ≠ d.val := by
     simpa [gammaJ, j] using R.gammaJ_ne_delta
-  have hbehavior := TwoColorComponentSwapMissingBehavior G phi1 gamma d.1
+  have hbehavior := TwoColorComponentSwapMissingBehavior G phi1 gamma d.val
     hgammaDelta hproper1 (Sum.inl (D.v0 d))
-  have hbehaviorJ := TwoColorComponentSwapMissingBehavior G psi1 gammaJ d.1
+  have hbehaviorJ := TwoColorComponentSwapMissingBehavior G psi1 gammaJ d.val
     hgammaJDelta hproperJ1 (Sum.inl R.v1)
   have hgammaMissing1 : gamma ∈ MissingColors G phi1 (D.v0 d) := by
     rw [hstable1.2 (D.v0 d) (by simpa [X] using hv0X)]
     simpa [gamma, i] using D.gamma_missing_at_v0 d
-  have hdeltaMissing2 : d.1 ∈ MissingColors G phi2 (D.v0 d) := by
+  have hdeltaMissing2 : d.val ∈ MissingColors G phi2 (D.v0 d) := by
     simpa [phi2, K] using
       hbehavior.2.1 (D.v0 d) (by rfl) hgammaMissing1
-  have hphi1f1 : phi1 R.f1 = some d.1 := by
+  have hphi1f1 : phi1 R.f1 = some d.val := by
     apply (hfixed1 R.f1 ?_).trans R.f1_color
     exact ⟨R.v1, by simpa [X] using hv1X,
       by simp [Incident, R.f1_ends]⟩
@@ -319,7 +319,7 @@ theorem ScheideDefectiveDeletedTreePair {V E : Type*}
       simp [Incident, R.f1_ends]
     have hv1K := component_vertex_of_edge hf1K hv1f1 (Or.inr hphi1f1)
     exact R.v1_ne_v0 ((hKtree R.v1 (by simpa [X] using hv1X)).mp hv1K)
-  have hf1color2 : phi2 R.f1 = some d.1 := by
+  have hf1color2 : phi2 R.f1 = some d.val := by
     simp [phi2, TwoColorComponentSwap, K, hf1NotK, hphi1f1]
   obtain ⟨Tgamma, hTgammaVertices, hTgammaLength, hTgammaVertexReindex,
       hTgammaEdgeReindex, hTgammaBaseVertices, hTgammaBaseEdges,

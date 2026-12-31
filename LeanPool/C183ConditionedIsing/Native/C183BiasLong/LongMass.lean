@@ -143,11 +143,11 @@ private theorem cold_cubic_majorant {J t K : ℝ} (t0 : 0 ≤ t) (gap : t < J) (
     rwa [Real.exp_log Lpos] at hv
   have LL2 : (L:ℝ)^2≤Real.exp (2*K*β) := by
     have hv := pow_le_pow_left₀ Lpos.le LL 2
-    rw [←Real.exp_nat_mul] at hv
+    rw [←Real.exp_natCast_mul] at hv
     exact hv.trans_eq (congrArg Real.exp (by ring))
   have qR : q^R≤Real.exp (-β*g*(R:ℝ)) := by
     have hv := pow_le_pow_left₀ q0 qq R
-    rw [←Real.exp_nat_mul] at hv
+    rw [←Real.exp_natCast_mul] at hv
     exact hv.trans_eq (congrArg Real.exp (by ring))
   have qdiv : q^R/(1-q)≤2*Real.exp (-β*g*(R:ℝ)) := by
     apply (div_le_iff₀ (show 0<1-q by linarith)).mpr

@@ -536,9 +536,7 @@ theorem centering_center_quads_le
         SStar⁻¹ *ᵥ (matSqrt (matGeomMean (S + κ * SStar⁻¹ * κ) SStar) *ᵥ e +
           κ *ᵥ (matSqrt (matGeomMean (S + κ * SStar⁻¹ * κ) SStar)⁻¹ *ᵥ
             e))) ⬝ᵥ
-      SStar *ᵥ
-        (-(matSqrt (matGeomMean (S + κ * SStar⁻¹ * κ) SStar)⁻¹ *ᵥ e) +
-          SStar⁻¹ *ᵥ
+      SStar *ᵥ (-(matSqrt (matGeomMean (S + κ * SStar⁻¹ * κ) SStar)⁻¹ *ᵥ e) + SStar⁻¹ *ᵥ
             (matSqrt (matGeomMean (S + κ * SStar⁻¹ * κ) SStar) *ᵥ e +
               κ *ᵥ (matSqrt (matGeomMean (S + κ * SStar⁻¹ * κ) SStar)⁻¹ *ᵥ
                 e))) ≤ 5 * (1 + (d : ℝ)) * eps ^ 2) ∧
@@ -546,9 +544,7 @@ theorem centering_center_quads_le
         (matSqrt (matGeomMean (S + κ * SStar⁻¹ * κ) SStar) *ᵥ e) -
         (S + κ * SStar⁻¹ * κ) *ᵥ
           (matSqrt (matGeomMean (S + κ * SStar⁻¹ * κ) SStar)⁻¹ *ᵥ e)) ⬝ᵥ
-      SStar⁻¹ *ᵥ
-        ((1 - κ * SStar⁻¹) *ᵥ
-          (matSqrt (matGeomMean (S + κ * SStar⁻¹ * κ) SStar) *ᵥ e) -
+      SStar⁻¹ *ᵥ ((1 - κ * SStar⁻¹) *ᵥ (matSqrt (matGeomMean (S + κ * SStar⁻¹ * κ) SStar) *ᵥ e) -
           (S + κ * SStar⁻¹ * κ) *ᵥ
             (matSqrt (matGeomMean (S + κ * SStar⁻¹ * κ) SStar)⁻¹ *ᵥ
               e)) ≤ 24 * (1 + (d : ℝ)) * eps ^ 2) := by
@@ -673,9 +669,7 @@ theorem centering_center_quads_le
       nlinarith only [hRkle, ha1le, heps0, sq_nonneg eps]
     nlinarith only [hδq, hbracket_eps, h1, hd0, sq_nonneg eps]
   -- the second conclusion
-  obtain ⟨hvq2, hquadsub, hqx⟩ :=
-    calibrated_flux_gap_quadratic_bound hStar e
-      hStarHerm hΔp2
+  obtain ⟨hvq2, hquadsub, hqx⟩ := calibrated_flux_gap_quadratic_bound hStar e hStarHerm hΔp2
   have hutrans : u ⬝ᵥ SStar *ᵥ u = W ⬝ᵥ SStar⁻¹ *ᵥ W := by
     rw [hSu]
     rw [hudef, mulVec_dotProduct_symm hStarInvHerm]

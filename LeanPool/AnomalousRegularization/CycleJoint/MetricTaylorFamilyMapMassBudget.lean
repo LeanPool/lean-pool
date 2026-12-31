@@ -48,7 +48,7 @@ theorem planeRaw_coupled_error_window_transfer
     (K : ι → ℕ) (D : ℕ) (a b ϖ ρ : ℝ) (hab : a ≤ b) (hρ : 0 < ρ)
     (v : ℝ → Vec 2 → Vec 2)
     (A A' B : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
     (hAc : ∀ i j d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i j d t))
@@ -282,7 +282,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem preparation_reference_chart_trace_data {ν a b : ℝ} {v : ℝ → Vec 2 → Vec 2}
     {D : ℕ} {K : ι → ℕ}
     {A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i)}
     {f : ∀ i, PlaneHk univ (K i) (h i)}
     {F : ∀ i, ℝ → PlaneHk univ (K i) (PiLp 2 (fun _ : Fin 2 => h i))}
@@ -389,7 +389,7 @@ theorem preparation_window_reference_chart_trace_data_subwindow {ν a b c d : �
   Vec 2}
     {D : ℕ} {K : ι → ℕ}
     {A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i)}
     {f : ∀ i, PlaneHk univ (K i) (h i)}
     {F : ∀ i, ℝ → PlaneHk univ (K i) (PiLp 2 (fun _ : Fin 2 => h i))}
@@ -508,7 +508,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem preparation_reference_normalized_trace_data {ν a b : ℝ} {v : ℝ → Vec 2 → Vec 2}
     {D : ℕ} {K : ι → ℕ}
     {A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i)}
     {f : ∀ i, PlaneHk univ (K i) (h i)}
     {F : ∀ i, ℝ → PlaneHk univ (K i) (PiLp 2 (fun _ : Fin 2 => h i))}
@@ -673,7 +673,7 @@ theorem preparation_window_reference_normalized_trace_data_subwindow {ν a b c d
   → Vec 2}
     {D : ℕ} {K : ι → ℕ}
     {A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i)}
     {f : ∀ i, PlaneHk univ (K i) (h i)}
     {F : ∀ i, ℝ → PlaneHk univ (K i) (PiLp 2 (fun _ : Fin 2 => h i))}

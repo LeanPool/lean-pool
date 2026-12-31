@@ -67,7 +67,7 @@ theorem compactSupportCohomology_top_ext_of_singletons
     let b : E ≃ₜ W := Homeomorph.unitBall.trans toBall.symm
     let i : C(W, c.target) := ContinuousMap.inclusion hball
     have hi : IsOpenEmbedding i :=
-      IsOpenEmbedding.inclusion hball (W.isOpen.preimage continuous_subtype_val)
+      IsOpenEmbedding.inclusion hball (W.isOpen.preimage continuous_subtypeVal)
     let j : C(W, M) := ⟨fun y ↦ c.symm y.val,
       c.symm.isOpenEmbedding_restrict.continuous.comp i.continuous⟩
     have hj : IsOpenEmbedding j := c.symm.isOpenEmbedding_restrict.comp hi

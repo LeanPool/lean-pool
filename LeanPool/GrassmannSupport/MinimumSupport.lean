@@ -52,8 +52,8 @@ namespace GrassmannMinSupport
 `{Y ∈ Ω_k(V) : dim (X ∩ Y) < d}` with value `w_{dim (X ∩ Y)}`. -/
 noncomputable def tailPart {K : Type} [Field K] [Fintype K] {n k : ℕ} (d : ℕ)
     (X Y : SubspaceOfDim K n k) : ℝ :=
-  if Module.finrank K ↥(X.1 ⊓ Y.1) < d then
-    tailWeight (Fintype.card K) n k d (Module.finrank K ↥(X.1 ⊓ Y.1))
+  if Module.finrank K ↥(X.val ⊓ Y.val) < d then
+    tailWeight (Fintype.card K) n k d (Module.finrank K ↥(X.val ⊓ Y.val))
   else 0
 
 /-- The fractional `q`-Steiner dual certificate `h_X = 1_{X} + g_X : Ω_k(V) → ℝ` pinned at `X`. -/
@@ -87,12 +87,12 @@ private lemma sum_dualCert_mul {K : Type} [Field K] [Fintype K] {n k d : ℕ}
 /-- Every `d`-pencil `[A]` sums to `[n - d choose k - d]_q` over `Ω_k(V)`. -/
 private lemma sum_pencil_eq_gaussBinom {K : Type} [Field K] [Fintype K] {n k d : ℕ}
     [Fintype (SubspaceOfDim K n k)] (hd : d ≤ k) (hk : k ≤ n) (A : SubspaceOfDim K n d) :
-    ∑ Y : SubspaceOfDim K n k, pencil K n k A.1 Y =
+    ∑ Y : SubspaceOfDim K n k, pencil K n k A.val Y =
       (gaussBinom (Fintype.card K) (n - d) (k - d) : ℝ) := by
   classical
   have hsum :
-      ∑ Y : SubspaceOfDim K n k, pencil K n k A.1 Y =
-        ∑ Y ∈ Finset.univ.filter (fun Y : SubspaceOfDim K n k => A.1 ≤ Y.1), (1 : ℝ) := by
+      ∑ Y : SubspaceOfDim K n k, pencil K n k A.val Y =
+        ∑ Y ∈ Finset.univ.filter (fun Y : SubspaceOfDim K n k => A.val ≤ Y.val), (1 : ℝ) := by
     rw [Finset.sum_filter]
     apply Finset.sum_congr rfl
     intro Y _
@@ -104,30 +104,30 @@ private lemma sum_pencil_eq_gaussBinom {K : Type} [Field K] [Fintype K] {n k d :
 private lemma dualCert_inner_pencil {K : Type} [Field K] [Fintype K] {n k d : ℕ}
     [Fintype (SubspaceOfDim K n k)] (hn : 2 * k ≤ n) (hd : d < k)
     (X : SubspaceOfDim K n k) (A : SubspaceOfDim K n d) :
-    ∑ Y : SubspaceOfDim K n k, dualCert d X Y * pencil K n k A.1 Y = 1 := by
+    ∑ Y : SubspaceOfDim K n k, dualCert d X Y * pencil K n k A.val Y = 1 := by
   classical
   rw [sum_dualCert_mul]
-  by_cases hAX : A.1 ≤ X.1
-  · have hpX : pencil K n k A.1 X = 1 := by simp [pencil, Set.indicator, hAX]
-    have htail : ∑ Y : SubspaceOfDim K n k, tailPart d X Y * pencil K n k A.1 Y = 0 := by
+  by_cases hAX : A.val ≤ X.val
+  · have hpX : pencil K n k A.val X = 1 := by simp [pencil, Set.indicator, hAX]
+    have htail : ∑ Y : SubspaceOfDim K n k, tailPart d X Y * pencil K n k A.val Y = 0 := by
       apply Finset.sum_eq_zero
       intro Y _
-      by_cases hAY : A.1 ≤ Y.1
-      · have hle : A.1 ≤ X.1 ⊓ Y.1 := le_inf hAX hAY
-        have hdim : d ≤ Module.finrank K ↥(X.1 ⊓ Y.1) := by
-          rw [← A.2]
+      by_cases hAY : A.val ≤ Y.val
+      · have hle : A.val ≤ X.val ⊓ Y.val := le_inf hAX hAY
+        have hdim : d ≤ Module.finrank K ↥(X.val ⊓ Y.val) := by
+          rw [← A.property]
           exact Submodule.finrank_mono hle
         have hzero : tailPart d X Y = 0 := by
-          have hnot : ¬ Module.finrank K ↥(X.1 ⊓ Y.1) < d := by omega
+          have hnot : ¬ Module.finrank K ↥(X.val ⊓ Y.val) < d := by omega
           simp only [tailPart, hnot, ↓reduceIte]
         rw [hzero, zero_mul]
-      · have hpY : pencil K n k A.1 Y = 0 := by simp [pencil, Set.indicator, hAY]
+      · have hpY : pencil K n k A.val Y = 0 := by simp [pencil, Set.indicator, hAY]
         rw [hpY, mul_zero]
     rw [hpX, htail, add_zero]
-  · have hpX : pencil K n k A.1 X = 0 := by simp [pencil, Set.indicator, hAX]
+  · have hpX : pencil K n k A.val X = 0 := by simp [pencil, Set.indicator, hAX]
     rw [hpX, zero_add]
-    set r := Module.finrank K ↥(A.1 ⊓ X.1)
-    have hlt_sub : A.1 ⊓ X.1 < A.1 := by
+    set r := Module.finrank K ↥(A.val ⊓ X.val)
+    have hlt_sub : A.val ⊓ X.val < A.val := by
       refine lt_of_le_of_ne inf_le_left ?_
       intro heq
       apply hAX
@@ -135,49 +135,50 @@ private lemma dualCert_inner_pencil {K : Type} [Field K] [Fintype K] {n k d : �
       exact inf_le_right
     have hrd : r < d := by
       have h := Submodule.finrank_lt_finrank_of_lt hlt_sub
-      rwa [A.2] at h
+      rwa [A.property] at h
     let S := Finset.univ.filter
-      (fun Y : SubspaceOfDim K n k => A.1 ≤ Y.1 ∧ Module.finrank K ↥(X.1 ⊓ Y.1) < d)
+      (fun Y : SubspaceOfDim K n k => A.val ≤ Y.val ∧ Module.finrank K ↥(X.val ⊓ Y.val) < d)
     have hfilt :
-        ∑ Y : SubspaceOfDim K n k, tailPart d X Y * pencil K n k A.1 Y =
-          ∑ Y ∈ S, tailWeight (Fintype.card K) n k d (Module.finrank K ↥(X.1 ⊓ Y.1)) := by
+        ∑ Y : SubspaceOfDim K n k, tailPart d X Y * pencil K n k A.val Y =
+          ∑ Y ∈ S, tailWeight (Fintype.card K) n k d (Module.finrank K ↥(X.val ⊓ Y.val)) := by
       rw [Finset.sum_filter]
       apply Finset.sum_congr rfl
       intro Y _
-      by_cases hAY : A.1 ≤ Y.1
-      · by_cases hlt : Module.finrank K ↥(X.1 ⊓ Y.1) < d
+      by_cases hAY : A.val ≤ Y.val
+      · by_cases hlt : Module.finrank K ↥(X.val ⊓ Y.val) < d
         · simp [tailPart, pencil, Set.indicator, hAY, hlt]
         · simp [tailPart, pencil, Set.indicator, hAY, hlt]
       · simp [pencil, Set.indicator, hAY]
     rw [hfilt]
-    have hmaps : ∀ Y ∈ S, Module.finrank K ↥(X.1 ⊓ Y.1) ∈ Finset.Ico r d := by
+    have hmaps : ∀ Y ∈ S, Module.finrank K ↥(X.val ⊓ Y.val) ∈ Finset.Ico r d := by
       intro Y hYS
       have hcond := (Finset.mem_filter.mp hYS).2
       rw [Finset.mem_Ico]
       refine ⟨?_, hcond.2⟩
-      have hle : A.1 ⊓ X.1 ≤ X.1 ⊓ Y.1 := le_inf inf_le_right (inf_le_left.trans hcond.1)
+      have hle : A.val ⊓ X.val ≤ X.val ⊓ Y.val := le_inf inf_le_right (inf_le_left.trans hcond.1)
       exact Submodule.finrank_mono hle
     rw [← Finset.sum_fiberwise_of_maps_to hmaps]
     have hslice : ∀ s ∈ Finset.Ico r d,
-        ∑ Y ∈ S.filter (fun Y => Module.finrank K ↥(X.1 ⊓ Y.1) = s),
-            tailWeight (Fintype.card K) n k d (Module.finrank K ↥(X.1 ⊓ Y.1)) =
+        ∑ Y ∈ S.filter (fun Y => Module.finrank K ↥(X.val ⊓ Y.val) = s),
+            tailWeight (Fintype.card K) n k d (Module.finrank K ↥(X.val ⊓ Y.val)) =
           (tailCount (Fintype.card K) n k d r s : ℝ) * tailWeight (Fintype.card K) n k d s := by
       intro s hs
       have hrs : r ≤ s := (Finset.mem_Ico.mp hs).1
       have hsd : s < d := (Finset.mem_Ico.mp hs).2
       have hcongr :
-          ∑ Y ∈ S.filter (fun Y => Module.finrank K ↥(X.1 ⊓ Y.1) = s),
-              tailWeight (Fintype.card K) n k d (Module.finrank K ↥(X.1 ⊓ Y.1)) =
-            ∑ _Y ∈ S.filter (fun Y => Module.finrank K ↥(X.1 ⊓ Y.1) = s),
+          ∑ Y ∈ S.filter (fun Y => Module.finrank K ↥(X.val ⊓ Y.val) = s),
+              tailWeight (Fintype.card K) n k d (Module.finrank K ↥(X.val ⊓ Y.val)) =
+            ∑ _Y ∈ S.filter (fun Y => Module.finrank K ↥(X.val ⊓ Y.val) = s),
               tailWeight (Fintype.card K) n k d s := by
         apply Finset.sum_congr rfl
         intro Y hY
         rw [(Finset.mem_filter.mp hY).2]
       rw [hcongr, Finset.sum_const, nsmul_eq_mul]
       have hset_eq :
-          S.filter (fun Y => Module.finrank K ↥(X.1 ⊓ Y.1) = s) =
+          S.filter (fun Y => Module.finrank K ↥(X.val ⊓ Y.val) = s) =
             Finset.univ.filter
-              (fun Y : SubspaceOfDim K n k => A.1 ≤ Y.1 ∧ Module.finrank K ↥(X.1 ⊓ Y.1) = s) := by
+              (fun Y : SubspaceOfDim K n k => A.val ≤ Y.val ∧ Module.finrank K ↥(X.val ⊓ Y.val) =
+                  s) := by
         ext Y
         simp only [S, Finset.mem_filter, Finset.mem_univ, true_and]
         exact ⟨fun ⟨⟨h1, _⟩, h3⟩ => ⟨h1, h3⟩, fun ⟨h1, h3⟩ => ⟨⟨h1, h3 ▸ hsd⟩, h3⟩⟩
@@ -288,7 +289,7 @@ theorem min_support_d_intersecting {K : Type} [Field K] [Fintype K] {n k d : ℕ
     (F : Finset (SubspaceOfDim K n k))
     (hdeg : HasDegreeLe K n k d (charFun K n k F))
     (hcard : F.card = gaussBinom (Fintype.card K) (n - d) (k - d)) :
-    ∀ X ∈ F, ∀ Y ∈ F, d ≤ Module.finrank K ↥(X.1 ⊓ Y.1) := by
+    ∀ X ∈ F, ∀ Y ∈ F, d ≤ Module.finrank K ↥(X.val ⊓ Y.val) := by
   classical
   have : Finite (Submodule K (Fin n → K)) := Finite.of_injective _ SetLike.coe_injective
   let : Fintype (SubspaceOfDim K n k) := Fintype.ofFinite _
@@ -298,7 +299,7 @@ theorem min_support_d_intersecting {K : Type} [Field K] [Fintype K] {n k d : ℕ
     rw [Nat.sub_self, gaussBinom_zero_right] at hcard
     have hXY : X = Y := Finset.card_le_one.mp (le_of_eq hcard) X hXF Y hYF
     subst hXY
-    rw [inf_idem, X.2]
+    rw [inf_idem, X.property]
   · have hlt : d < k := lt_of_le_of_ne hd hdk
     have hid := dualCert_identity hn hlt hdeg X
     have hcharX : charFun K n k F X = 1 := by simp [charFun, Set.indicator, hXF]
@@ -319,7 +320,7 @@ theorem min_support_d_intersecting {K : Type} [Field K] [Fintype K] {n k d : ℕ
     have hcharY : charFun K n k F Y = 1 := by simp [charFun, Set.indicator, hYF]
     rw [hcharY, mul_one] at hterm_zero
     by_contra hlt_dim
-    have hdim_lt : Module.finrank K ↥(X.1 ⊓ Y.1) < d := Nat.lt_of_not_le hlt_dim
+    have hdim_lt : Module.finrank K ↥(X.val ⊓ Y.val) < d := Nat.lt_of_not_le hlt_dim
     have hpos : 0 < tailPart d X Y := by
       simp only [tailPart, hdim_lt, ↓reduceIte]
       exact tailWeight_pos Fintype.one_lt_card hn hlt hdim_lt
@@ -338,14 +339,14 @@ theorem conjecture_holds : ConjectureStatement := by
   have hM_mem : M ∈ S := by
     obtain ⟨A⟩ := exists_subspaceOfDim K (n := n) (k := d) (by omega)
     let F : Finset (SubspaceOfDim K n k) :=
-      Finset.univ.filter (fun Y : SubspaceOfDim K n k => A.1 ≤ Y.1)
+      Finset.univ.filter (fun Y : SubspaceOfDim K n k => A.val ≤ Y.val)
     have hF_card : F.card = M := by
       rw [← Fintype.card_subtype]
       exact card_star hd (by omega) A
     have hF_ne : F.Nonempty := by
       rw [← Finset.card_pos, hF_card]
       exact gaussBinom_pos (Fintype.card K) (by omega)
-    have hF_char : charFun K n k F = pencil K n k A.1 := by
+    have hF_char : charFun K n k F = pencil K n k A.val := by
       ext Y
       simp [charFun, pencil, F, Set.indicator]
     refine ⟨F, hF_ne, ?_, hF_card⟩

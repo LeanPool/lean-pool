@@ -234,8 +234,8 @@ private lemma avoidanceObstacles_card_le (R : NSubring T) (I : Ideal T) (t : T)
     apply (Cardinal.mk_biUnion_le _ _).trans
     refine (mul_le_mul' (avoidanceGoodPrimes_card_le R I hR_inf) (ciSup_le' fun x => ?_)).trans
       (Cardinal.mul_eq_self hR_inf).le
-    have : x.1.IsPrime := avoidanceGoodPrimes_isPrime x.2
-    exact avoidanceModFiber_card_le R t hR_inf x.1
+    have : x.val.IsPrime := avoidanceGoodPrimes_isPrime x.property
+    exact avoidanceModFiber_card_le R t hR_inf x.val
   unfold avoidanceObstacles
   calc _ ≤ Cardinal.mk (avoidanceBaseObstacles R t) +
           Cardinal.mk ↑(⋃ P ∈ avoidanceGoodPrimes R I, avoidanceModFiber R t P) :=
@@ -391,7 +391,7 @@ private lemma close_up_avoidance_step_of_adjoin {m : ℕ}
       (s : Finset R.carrier) (_ : s.card ≤ m) (c : R.carrier)
       (_ : (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier))),
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     (R : NSubring T) (hR_card : Cardinal.mk R.carrier < Cardinal.mk T)
     (hT_aleph0 : Cardinal.aleph0 < Cardinal.mk T)
@@ -400,13 +400,13 @@ private lemma close_up_avoidance_step_of_adjoin {m : ℕ}
     (hrem_T : ((c : T) - x * (a : T)) ∈
       Ideal.map R.carrier.subtype (span (↑s' : Set R.carrier))) :
     ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-      (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+      (⟨(c : T), hle c.property⟩ : S.carrier) ∈
         Ideal.map (Subring.inclusion hle)
           (span (insert (a : R.carrier) (↑s' : Set R.carrier))) := by
   have : DecidableEq R.carrier := Classical.decEq _
   have hle₁ := hAext₁.le
   have hrem_in_S₁ : (c : T) - x * (a : T) ∈ S₁.carrier :=
-    S₁.carrier.sub_mem (hle₁ c.2) (S₁.carrier.mul_mem hx_S₁ (hle₁ a.2))
+    S₁.carrier.sub_mem (hle₁ c.property) (S₁.carrier.mul_mem hx_S₁ (hle₁ a.property))
   let rem₁ : S₁.carrier := ⟨(c : T) - x * (a : T), hrem_in_S₁⟩
   have : DecidableEq S₁.carrier := Classical.decEq _
   let liftR₁ := Subring.inclusion hle₁
@@ -429,14 +429,14 @@ private lemma close_up_avoidance_step_of_adjoin {m : ℕ}
     le_trans hle₁ hle₂, ?_⟩
   rw [Ideal.span_insert, Ideal.map_sup]
   refine Submodule.mem_sup.mpr
-    ⟨⟨x, hle₂ hx_S₁⟩ * ⟨(a : T), (le_trans hle₁ hle₂) a.2⟩, ?_,
+    ⟨⟨x, hle₂ hx_S₁⟩ * ⟨(a : T), (le_trans hle₁ hle₂) a.property⟩, ?_,
      ⟨(c : T) - x * (a : T), hle₂ hrem_in_S₁⟩, ?_, ?_⟩
   · rw [Ideal.map_span, Set.image_singleton]
     exact Ideal.mul_mem_left _ _ (Ideal.subset_span rfl)
   · have hcomp₂ : (Subring.inclusion hle₂).comp liftR₁ =
         Subring.inclusion (le_trans hle₁ hle₂) :=
       RingHom.ext fun _ => rfl
-    change ⟨(rem₁ : T), hle₂ rem₁.2⟩ ∈
+    change ⟨(rem₁ : T), hle₂ rem₁.property⟩ ∈
       Ideal.map (Subring.inclusion hle₂)
         (span (↑(s'.image liftR₁) : Set S₁.carrier)) at hrem₂
     rw [Finset.coe_image, ← Ideal.map_span, Ideal.map_map, hcomp₂] at hrem₂
@@ -456,7 +456,7 @@ lemma close_up_avoidance_step
       (s : Finset R.carrier) (_ : s.card ≤ m) (c : R.carrier)
       (_ : (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier))),
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     (R : NSubring T) (hR_card : Cardinal.mk R.carrier < Cardinal.mk T)
     (hT_card : Cardinal.mk T = Cardinal.mk (IsLocalRing.ResidueField T))
@@ -467,7 +467,7 @@ lemma close_up_avoidance_step
       (span (insert (a : R.carrier) (↑s' : Set R.carrier))))
     (h_no_common : ∀ (q : R.carrier), Prime q → ¬(∀ x ∈ s', q ∣ x)) :
     ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-      (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+      (⟨(c : T), hle c.property⟩ : S.carrier) ∈
         Ideal.map (Subring.inclusion hle)
           (span (insert (a : R.carrier) (↑s' : Set R.carrier))) := by
   have : DecidableEq R.carrier := Classical.decEq _

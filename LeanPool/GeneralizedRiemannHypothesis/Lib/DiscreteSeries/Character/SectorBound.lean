@@ -27,7 +27,7 @@ variable {n} [Fintype n] {o : n → ℤ} (ho : o.Injective) (ε : n → _) {b c}
 
 /-- The set of matrices gb with g in U(diag ε) and b invertible and upper triangular for the
 order o. -/
-def openOrbit o := {y | ∃ g : USign ε, ∃ b, IsBorelMatrix o b ∧ y = g.1.1 * b}
+def openOrbit o := {y | ∃ g : USign ε, ∃ b, IsBorelMatrix o b ∧ y = g.val.val * b}
 
 include ho
 
@@ -56,6 +56,10 @@ lemma abs_det_lowerLiePart (h : IsBorelMatrix o b) (p : ∀ i, 0 < b i i) ε' :
     rw [sum_eq_single (j, i)] <;> grind [h.inv, h.inv_apply_diag, IsBorelMatrix, BlockTriangular]
   have E p q (H : q ≤ p) : ?T p q = ite (p = q) (ite (o p.1 < o p.2) (x p.2 p.1) (x p.1 p.2)) 0 :=
     by
+    have near : |o q.1 - o q.2| ≤ |o p.1 - o p.2| := by
+      grind [H.imp_right List.head_le_of_lt]
+    have upper := (le_abs_self _).trans near
+    have lower := (neg_le_neg near).trans (neg_abs_le _)
     simp only [stdBasis, skewCoords, signMatrix, lowerLiePart, lowerMask, entryMask, Pi.one_apply,
       and_true, ContinuousLinearMap.restrictScalars_add,
       ContinuousLinearMap.restrictScalars_smul, ContinuousLinearMap.toLinearMap_mul,
@@ -68,7 +72,7 @@ lemma abs_det_lowerLiePart (h : IsBorelMatrix o b) (p : ∀ i, 0 < b i i) ε' :
       coe_ofLinearEquiv, coe_comp, coe_mk, AddHom.coe_mk, FunLike.coe_mul_eq_comp,
       LinearMap.coe_add, coe_restrictScalars, LinearMap.coe_smul, map_comp_add, mulLeft_apply,
       mulLeftRight_apply, Pi.add_apply, LinearMap.sub_apply, one_apply_eq_self,
-      mul_apply_eq_comp, LinearEquiv.coe_coe, ContinuousLinearEquiv.coe_toLinearEquiv,
+      mul_apply_eq_comp, LinearEquiv.coe_toLinearMap, ContinuousLinearEquiv.coe_toLinearEquiv,
       starL'_apply, ContinuousLinearMap.coe_coe, ContinuousLinearMap.mulLeftRight_apply,
       Pi.smul_apply, smul_of, diagonal_mul, Matrix.add_apply, Matrix.sub_apply, of_apply,
       mul_diagonal, star_apply, RCLike.star_def, smul_eq_mul, mul_ite, mul_zero, mul_re,
@@ -77,8 +81,51 @@ lemma abs_det_lowerLiePart (h : IsBorelMatrix o b) (p : ∀ i, 0 < b i i) ε' :
       LinearEquiv.trans_apply, coe_ofLinearEquiv_symm, Matrix.symm_of, coe_rowEquiv, row_of,
       Module.Basis.repr_reindex, Finsupp.equivMapDomain_apply, Pi.basis_repr, Pi.basisFun_repr]
     split_ifs <;>
-    (try lia) <;> (repeat rw [z]) <;> simp [skewOfReal, ← e, ite_apply] <;> grind [ofReal_zero,
-    H.imp_right List.head_le_of_lt, abs_unit_intCast (α := ℝ) (ε p.1)]
+    (try lia) <;> (repeat rw [z]) <;> simp only [
+      ← e, coe_algebraMap, skewOfReal, coe_mk, AddHom.coe_mk, of_apply, Pi.single_apply,
+      ite_apply, Pi.zero_apply, diagonal_mul, div_ofReal_re, mul_re, ofReal_re, intCast_re,
+      sub_re, add_re, one_re, I_re, add_zero, mul_ite, mul_one, mul_zero, add_im, one_im,
+      I_im, zero_add, ofReal_im, sub_zero, sub_im, zero_sub, intCast_im, div_ofReal_im,
+      mul_im, zero_mul, zero_re, sub_self, zero_im, mul_eq_zero, Int.cast_eq_zero,
+      Units.ne_zero, div_eq_zero_iff, sub_eq_zero, ofReal_eq_zero, false_or, Nat.ofNat_nonneg,
+      Real.sqrt_eq_zero, OfNat.ofNat_ne_zero, or_false, mul_neg, inv_re, re_ofNat,
+      normSq_ofNat, div_self_mul_self', inv_im, im_ofNat, neg_zero, zero_div, div_one] <;> first
+      | exact absurd (ho (by omega)) ‹¬p.1 = p.2›
+      | (intro k l far
+         have direct : ¬(k = q.1 ∧ l = q.2) := by
+           rintro ⟨rfl, rfl⟩
+           have := abs_cases (o p.1 - o p.2)
+           omega
+         have reverse : ¬(l = q.1 ∧ k = q.2) := by
+           rintro ⟨rfl, rfl⟩
+           have := abs_cases (o p.1 - o p.2)
+           omega
+         left
+         split_ifs <;> first
+           | exact absurd ⟨‹k = q.1›, ‹l = q.2›⟩ direct
+           | exact absurd ⟨‹l = q.1›, ‹k = q.2›⟩ reverse
+           | simp)
+      | (have root : (√(2 : ℝ))⁻¹ ^ 2 = 2⁻¹ := by rw [inv_pow, Real.sq_sqrt zero_le_two]
+         have unit : ((ε p.1 : ℤ) : ℝ) ^ 2 = 1 := by
+           rcases Int.units_eq_one_or (ε p.1) with s | s <;> simp [s]
+         have pair : p = q ↔ p.1 = q.1 ∧ p.2 = q.2 := Prod.ext_iff
+         split_ifs <;> first
+           | exact absurd (pair.2 ⟨‹p.1 = q.1›, ‹p.2 = q.2›⟩) ‹¬p = q›
+           | exact absurd (pair.2 ⟨‹p.1 = p.2›.trans ‹p.2 = q.1›,
+               ‹p.2 = p.1›.trans ‹p.1 = q.2›⟩) ‹¬p = q›
+           | exact absurd (pair.1 ‹p = q›).1 ‹¬p.1 = q.1›
+           | exact absurd (pair.1 ‹p = q›).2 ‹¬p.2 = q.2›
+           | exact absurd (‹p.1 = q.1›.trans ‹p.2 = q.1›.symm) ‹¬p.1 = p.2›
+           | exact absurd (‹p.2 = p.1›.trans ‹p.1 = q.1›) ‹¬p.2 = q.1›
+           | exact absurd (‹p.1 = p.2›.trans ‹p.2 = q.2›) ‹¬p.1 = q.2›
+           | ring1
+           | (simp only [x]
+              linear_combination 2 * (ε p.1 : ℝ) * d p.1 * ε' p.1 / d p.2 * root)
+           | (simp only [x]
+              linear_combination 2 * (ε p.1 : ℝ) ^ 2 * d p.2 * ε' p.2 * ε p.2 / d p.1 * root +
+                d p.2 * ε' p.2 * ε p.2 / d p.1 * unit)
+           | (simp only [x, ← ‹p.1 = p.2›]
+              linear_combination d p.1 * ε' p.1 * ε p.1 / d p.1 / 2 * unit))
   rw [det_of_isUpperTriangular fun _ ↦ by grind]
   simp only [Std.le_refl, E, ↓reduceIte, Fintype.prod_prod_type, norm_prod, apply_ite norm,
     norm_div, norm_mul, Real.norm_eq_abs, abs_unit_intCast, mul_one, one_mul, diagChar, ← e,
@@ -164,12 +211,14 @@ F minus the part outside `openOrbit ε o`. -/
 lemma integral_haar_eq_integral_openOrbit {F : _ → ℂ} (hB : ∀ (y : GL n ℂ) b, IsBorelMatrix o b →
   F (y * b) = ‖diagChar (twoRho o ⊤)
   b‖ ^ 2 * F y) (c : Continuous (F · : GL n ℂ → ℂ)) : Integrable (F · : USign ε → ℂ) ∧ ∫ g :
-  USign ε, F g = (∫ k : USign 1, F k.1.1) - ∫ k in {k : USign 1 | k.1.1 ∈ openOrbit ε o}ᶜ, F k := by
+  USign ε, F g = (∫ k : USign 1, F k.val.val) - ∫ k in {k : USign 1 | k.val.val ∈ openOrbit ε o}ᶜ,
+      F k := by
   have ⟨S, L⟩ := (isOpen_openOrbit_and_lintegral_le ho ε 1).imp_left (·.measurableSet)
-  have K := integrable_of_compactSpace (X := USign 1) (ν := volume) (c.comp' continuous_subtype_val)
+  have K := integrable_of_compactSpace (X := USign 1) (ν := volume) (c.comp' continuous_subtypeVal)
   have E f h := (((isOpen_openOrbit_and_lintegral_le ho ..).2 f h).antisymm (L f h)).trans
     (lintegral_indicator S _)
-  simp only [fun g : USign ε ↦ (exists_orthonormal_mul o ⟨_, g.1.4⟩).elim (b := ↑g ∈ openOrbit 1 o)
+  simp only [fun g : USign ε ↦ (exists_orthonormal_mul o ⟨_, g.val.inv_val⟩).elim (b :=
+      ↑g ∈ openOrbit 1 o)
     (⟨⟨g * ·, by simp_all [U]⟩, _, .inv ⟨·.1, by simp⟩, by simp⟩),
     Set.indicator_of_mem, Function.comp_apply] at E
   refine (fun i ↦ ⟨i, (SeparatingDual.eq_iff_forall_dual_eq (R := ℝ)).2 fun φ ↦ ?_⟩)
@@ -189,21 +238,25 @@ open Nat Orbital AddCircle HCParam
 lemma weyl_dimension_formula {n} [Fintype n] {l : @HCParam n 1} {h} (hg : l.HasGap h) :
   l.lowestKType.kTypeNormSq⁻¹ = weylDimensionPoly l := by
   have L (a : HCParam 1) := tendsto_finsetProd ⊤ fun i _ ↦ tendsto_finsetProd {j | l j < l i} fun j
-    _ ↦ ((hasDerivAt_fourier 1 (a i) 0).sub (hasDerivAt_fourier 1 (a j) 0)).tendsto_slope_zero
-  have E (t : ℝ) := ((weyl_character_kTypeChar hg.1 hg.isKDominant_lowestKType).2 (@toCircle 1 t ^
+    _ ↦ ((AddCircle.hasDerivAt_fourier 1 (a i) 0).sub (AddCircle.hasDerivAt_fourier 1
+        (a j) 0)).tendsto_slope_zero
+  have E (t : ℝ) :=
+      ((weyl_character_kTypeChar hg.injective hg.isKDominant_lowestKType).2 (@toCircle 1 t ^
     l.lowerCount Eq ·)).trans (by rw [torusEval_alternant, ← det_transpose]; simp [weyl_denominator
-    hg.1, torusEval_alternant, transpose, zpow_comm] :
+    hg.injective, torusEval_alternant, transpose, zpow_comm] :
     _ = Orbital.torusEval (@toCircle 1 t ^ (l.lowestKType + l.lowerCount Eq) ·) (l.rootProd Eq))
   simp only [torusEval, Circle.coe_zpow, rootProd, Pi.one_apply, true_and, map_prod, map_sub,
     AddMonoidAlgebra.lift_single, MonoidHom.coe_mk, OneHom.coe_mk, toAdd_ofAdd,
     Pi.single_apply, pow_ite, zpow_ofNat, pow_one, pow_zero, prod_ite_eq', mem_univ,
-    ↓reduceIte, smul_eq_mul, one_mul, Pi.add_apply, top_eq_univ, fourier_apply, toCircle_zsmul,
+    ↓reduceIte, smul_eq_mul, one_mul, Pi.add_apply, top_eq_univ, AddCircle.fourier_apply,
+        toCircle_zsmul,
     zero_add, Pi.sub_apply, QuotientAddGroup.mk_zero, toCircle_zero, Circle.coe_one,
     _root_.one_zpow, sub_self, sub_zero, real_smul, ofReal_inv, prod_mul_distrib,
     prod_inv_distrib, prod_const, ofReal_one, div_one, smul_zero, mul_one, ← mul_sub] at E L
   obtain ⟨t, k, e, he⟩ := tendsto_nhds_unique (((L _).mul (by fun_prop : ContinuousWithinAt ..)
     ).congr ((mul_assoc ..).trans <| congrArg _ <| E ·)) (L _), fun a ↦ congr(($(two_mul_lowestKType
-    hg a) : ℂ) + $(card_lt_add_card_gt_add_one hg.1 a)), exists_equiv_fin_lt_iff hg.1
+    hg a) : ℂ) + $(card_lt_add_card_gt_add_one hg.injective a)),
+    exists_equiv_fin_lt_iff hg.injective
   simp only [mul_assoc, lowerCount, Pi.one_apply, true_and, Int.cast_natCast, kTypeChar,
     Subgroup.coe_mul, InvMemClass.coe_inv, Units.val_mul, coe_units_inv,
     QuotientAddGroup.mk_zero, toCircle_zero, zpow_natCast, one_pow, ContinuousMap.coe_mk,
@@ -225,14 +278,14 @@ lemma weyl_dimension_formula {n} [Fintype n] {l : @HCParam n 1} {h} (hg : l.HasG
 variable {n : _} [Fintype n] (h : ℕ) (u : GL n ℂ) (l f : n → ℤ)
 
 /-- The matrix u*·diag(2^{f_i})·u, for u in GL_n(ℂ) and an integer vector f. -/
-@[simp] noncomputable abbrev twoPowDiagConj := u.1ᴴ * diagonal ((2 : ℂ) ^ f ·) * u
+@[simp] noncomputable abbrev twoPowDiagConj := u.valᴴ * diagonal ((2 : ℂ) ^ f ·) * u
 
 attribute [local simp] zpow_nonneg prod_eq_zero_iff PosSemidef.conjTranspose_mul_mul_same
 
 /-- Let u be unitary, l, f integer vectors, m an integer, f_a+|m| ≤ f_c whenever l_c < l_a, and
 h ≤ |l_i−l_j|, h natural. Then (|u_ij|² 2^m)^h·|m_l(D)| ≤ |m_l(u*Du)|, where D =
 diag(2^{f_a}). -/
-lemma le_norm_weightMinors_twoPowDiagConj i j m (hu : uᴴ = u.1⁻¹) (k : ∀ a c, l c < l a →
+lemma le_norm_weightMinors_twoPowDiagConj i j m (hu : uᴴ = u.val⁻¹) (k : ∀ a c, l c < l a →
   f a + |m| ≤ f c) (H : h ≤ |l i - l j|) : ‖weightMinors l (twoPowDiagConj 1 f)‖ *
   (‖u i j‖ ^ 2 * 2 ^ m) ^ h ≤ ‖weightMinors l (twoPowDiagConj u f)‖ := by
   have P {f g p} [DecidablePred p] (h : f ≤
@@ -279,14 +332,14 @@ lemma le_norm_weightMinors_twoPowDiagConj i j m (hu : uᴴ = u.1⁻¹) (k : ∀ 
   have entry :
       principalMinor (twoPowDiagConj u (-(f ⊓ f c))) (· = j) =
         ((∑ a : n, ‖u a j‖ ^ 2 * 2 ^ (-(f ⊓ f c) a) : ℝ) : ℂ) := by
-    simp [principalMinor.eq_1, default, toSquareBlockProp, Matrix.mul_apply (M := _ * _),
+    simp [principalMinor.eq_1, default, Matrix.mul_apply (M := _ * _),
       Matrix.mul_diagonal, ← conj_mul', mul_right_comm, Complex.ofReal_sum]
   nth_grw 3 [← re_le_norm]
   split
   · simp only [V, q, mem_Ioc, ‹l i - ↑h < t ∧ t ≤ l i›, true_and, entry, ofReal_re]
     have diagonalEntry :
         principalMinor (twoPowDiagConj 1 (f c)) (· = j) = (2 : ℂ) ^ f c := by
-      simp [principalMinor.eq_1, default, toSquareBlockProp]
+      simp [principalMinor.eq_1, default]
     rw [diagonalEntry]
     grw [← single_le_sum (fun a _ ↦ by positivity) (mem_univ i)]
     simp only [norm_zpow, norm_ofNat, Pi.inf_apply, Pi.intCast_apply, Int.cast_eq,
@@ -294,7 +347,7 @@ lemma le_norm_weightMinors_twoPowDiagConj i j m (hu : uᴴ = u.1⁻¹) (k : ∀ 
       ← zpow_add₀]
     gcongr <;> grind
   · rename_i hsep
-    let _ : IsEmpty {k // q k} := ⟨fun k ↦ hsep (mem_Ioc.mp k.2.1)⟩
+    let _ : IsEmpty {k // q k} := ⟨fun k ↦ hsep (mem_Ioc.mp k.property.1)⟩
     simp [principalMinor]
 
 end GRH

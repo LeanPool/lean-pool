@@ -70,8 +70,8 @@ theorem truncationIntegerPart_eq_residueSubring (Z : Subring L) :
 def truncationIntegerPartEquivResidueSubring (Z : Subring L) :
     truncationIntegerPart G Z ≃+*
       Subring.residueSubring (constantCoeffAlgHom (G := G) (L := L)) Z where
-  toFun x := ⟨x, by rw [← truncationIntegerPart_eq_residueSubring Z]; exact x.2⟩
-  invFun x := ⟨x, by rw [truncationIntegerPart_eq_residueSubring Z]; exact x.2⟩
+  toFun x := ⟨x, by rw [← truncationIntegerPart_eq_residueSubring Z]; exact x.property⟩
+  invFun x := ⟨x, by rw [truncationIntegerPart_eq_residueSubring Z]; exact x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl
@@ -84,18 +84,18 @@ theorem isPrimal_truncationIntegerPart_iff (Z : Subring L)
       (constantCoeffAlgHom (b : Nonpositive G L) ≠ 0 ∧
         IsPrimal (⟨constantCoeffAlgHom (b : Nonpositive G L), by
           rw [constantCoeffAlgHom_apply]
-          exact (mem_truncationIntegerPart (R := L) (Γ := G)).mp b.2⟩ : Z) ∧
+          exact (mem_truncationIntegerPart (R := L) (Γ := G)).mp b.property⟩ : Z) ∧
         IsPrimal (b : Nonpositive G L)) ∨
       (constantCoeffAlgHom (b : Nonpositive G L) = 0 ∧
         IsPrimal (⟨(b : Nonpositive G L), Subring.le_fracSubring (by
           change constantCoeffAlgHom (b : Nonpositive G L) ∈ Z
           rw [constantCoeffAlgHom_apply]
-          exact (mem_truncationIntegerPart (R := L) (Γ := G)).mp b.2)⟩ :
+          exact (mem_truncationIntegerPart (R := L) (Γ := G)).mp b.property)⟩ :
           Subring.residueSubring constantCoeffAlgHom (Subring.fracSubring Z))) :=
   by
     let e := truncationIntegerPartEquivResidueSubring (G := G) (L := L) Z
     exact (RingEquiv.isPrimal_iff e b).symm.trans
-      (Subring.isPrimal_residueSubring_iff (e b).2)
+      (Subring.isPrimal_residueSubring_iff (e b).property)
 
 /-- At constant coefficient one, primality in the truncation integer part is exactly primality
 in the ambient nonpositive Hahn ring. This is the nonzero-residue case used in LM24,
@@ -117,7 +117,7 @@ theorem isPrimal_truncationIntegerPart_iff_of_constantCoeff_eq_one
       exact one_ne_zero
     · have hone : (⟨constantCoeffAlgHom (b : Nonpositive G L), by
           rw [constantCoeffAlgHom_apply]
-          exact (mem_truncationIntegerPart (R := L) (Γ := G)).mp b.2⟩ : Z) = 1 := by
+          exact (mem_truncationIntegerPart (R := L) (Γ := G)).mp b.property⟩ : Z) = 1 := by
         apply Subtype.ext
         exact hb
       rw [hone]
@@ -150,7 +150,7 @@ theorem isPrimal_truncationIntegerPart_iff_of_constantCoeff_eq_zero
           ⟨b, Subring.le_fracSubring (by
             change constantCoeffAlgHom (b : Nonpositive G L) ∈ Z
             rw [constantCoeffAlgHom_apply]
-            exact (mem_truncationIntegerPart (R := L) (Γ := G)).mp b.2)⟩
+            exact (mem_truncationIntegerPart (R := L) (Γ := G)).mp b.property)⟩
       have hb' : IsPrimal b' := by exact hzero.2
       exact (RingEquiv.isPrimal_iff e b').mpr hb'
   · intro h
@@ -162,7 +162,7 @@ theorem isPrimal_truncationIntegerPart_iff_of_constantCoeff_eq_zero
         ⟨b, Subring.le_fracSubring (by
           change constantCoeffAlgHom (b : Nonpositive G L) ∈ Z
           rw [constantCoeffAlgHom_apply]
-          exact (mem_truncationIntegerPart (R := L) (Γ := G)).mp b.2)⟩
+          exact (mem_truncationIntegerPart (R := L) (Γ := G)).mp b.property)⟩
     have hb' := (RingEquiv.isPrimal_iff e b').mp h
     exact hb'
 

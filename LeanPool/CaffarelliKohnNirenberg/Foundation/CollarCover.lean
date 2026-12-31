@@ -115,13 +115,9 @@ theorem exists_buGaussian_shell_cover (ρ r : ℝ)
       r_bound := r / 2
       r_le := fun _ => le_rfl }
   let M := Besicovitch.multiplicity BUGaussianSpace
-  have hN :
-      IsEmpty (Besicovitch.SatelliteConfig BUGaussianSpace M
-        (Besicovitch.goodτ BUGaussianSpace)) := by
-    simpa [M] using Besicovitch.isEmpty_satelliteConfig_multiplicity BUGaussianSpace
-  obtain ⟨family, hdisj, hcover⟩ :=
-    Besicovitch.exist_disjoint_covering_families
-      (Besicovitch.one_lt_goodτ BUGaussianSpace) hN p
+  have hN := Besicovitch.isEmpty_satelliteConfig_multiplicity BUGaussianSpace
+  obtain ⟨family, hdisj, hcover⟩ := Besicovitch.exist_disjoint_covering_families
+    (Besicovitch.one_lt_goodτ BUGaussianSpace) hN p
   have hcenterSep : ∀ i (b b' : β), b ∈ family i → b' ∈ family i → b ≠ b' →
       r ≤ dist (p.c b) (p.c b') := by
     intro i b b' hb hb' hne
@@ -333,8 +329,7 @@ theorem exists_buGaussian_transition_cover (ρ r : ℝ) (hρ : 4 < ρ)
         Besicovitch.multiplicity BUGaussianSpace ^ 2) := by
   let S := buGaussianTransitionShell ρ
   let K := closure S
-  obtain ⟨hKcompact, hKouter, hKinner⟩ :=
-    buGaussianTransitionShell_closure_bounds ρ hρ
+  obtain ⟨hKcompact, hKouter, hKinner⟩ := buGaussianTransitionShell_closure_bounds ρ hρ
   obtain ⟨C, hCK, hCfinite, hCcover⟩ :=
     hKcompact.finite_cover_balls (div_pos hr (by norm_num : 0 < (2 : ℝ)))
   let CFin := hCfinite.toFinset
@@ -346,9 +341,8 @@ theorem exists_buGaussian_transition_cover (ρ r : ℝ) (hρ : 4 < ρ)
       r_bound := r / 2
       r_le := fun _ => le_rfl }
   let M := Besicovitch.multiplicity BUGaussianSpace
-  have hN :
-      IsEmpty (Besicovitch.SatelliteConfig BUGaussianSpace M
-        (Besicovitch.goodτ BUGaussianSpace)) := by
+  have hN : IsEmpty (Besicovitch.SatelliteConfig BUGaussianSpace M
+      (Besicovitch.goodτ BUGaussianSpace)) := by
     simpa [M] using Besicovitch.isEmpty_satelliteConfig_multiplicity BUGaussianSpace
   obtain ⟨family, hdisj, hcover⟩ :=
     Besicovitch.exist_disjoint_covering_families
@@ -490,17 +484,10 @@ theorem exists_buGaussian_transition_cover (ρ r : ℝ) (hρ : 4 < ρ)
       linarith only [hleft, hright]
     exact lt_of_le_of_lt htri hsum
   have hOuterBall : ∀ q ∈ Y, Metric.ball q.2 (2 * r) ⊆ Metric.ball 0 ρ := by
-    intro q hq y hy
-    rw [Metric.mem_ball, dist_zero_right]
-    have hyq : dist y q.2 < 2 * r := by
-      exact Metric.mem_ball.mp (by simpa [dist_comm] using hy)
-    have htri : ‖y‖ ≤ dist y q.2 + ‖q.2‖ := by
-      simpa [dist_zero_right] using (dist_triangle y q.2 0)
-    have hrsmall : 2 * r ≤ 1 / 8 := by nlinarith only [hrle]
-    have hroom : 3 * ρ / 4 + 1 / 8 < ρ := by nlinarith only [hρ]
-    have hsum : dist y q.2 + ‖q.2‖ < ρ := by
-      linarith only [hyq, hYcenter q hq, hrsmall, hroom]
-    exact lt_of_le_of_lt htri hsum
+    intro q hq
+    apply Metric.ball_subset_ball'
+    rw [dist_zero_right]
+    linarith only [hYcenter q hq, hrle]
   have hmult : ∀ z, (Y.filter fun q => dist z q.2 < 2 * r).card ≤ M ^ 2 := by
     intro z
     let Q : Finset (Fin M × BUGaussianSpace) :=

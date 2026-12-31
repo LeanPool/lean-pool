@@ -65,8 +65,8 @@ lemma coeff_move_send (f : MvPolynomial σ R) (m : σ →₀ ℕ) :
   induction f using MvPolynomial.induction_on' with
   | monomial n x =>
     simp only [send_monomial, coeff_monomial, (move_injective b r).eq_iff]
-  | add _ _ hp hq => rw [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
-      AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq]
+  | add _ _ hp hq => rw [map_add, AddMonoidAlgebra.coeff_add, add_apply,
+      AddMonoidAlgebra.coeff_add, add_apply, hp, hq]
 
 end Shear
 end

@@ -119,7 +119,7 @@ noncomputable def subst (φ : τ → MvPolynomial σ ℝ) {e ℓ' : ℕ} (hφ : 
     change 0 ≤ E.toLinearMap (aeval φ (g * g))
     rw [_root_.map_mul]
     refine E.isPosSemidef _ ?_
-    have hdeg := MvPolynomial.totalDegree_aeval_le g fun i ↦ hφ i
+    have hdeg := MvPolynomial.totalDegree_aeval_le g fun i _ ↦ hφ i
     calc 2 * (aeval φ g).totalDegree ≤ 2 * g.totalDegree * e := by
           rw [mul_assoc]
           exact Nat.mul_le_mul_left 2 hdeg

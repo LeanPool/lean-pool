@@ -77,7 +77,7 @@ theorem correspondenceOperatorRealEvolution_scaled_graph_derivative {n : ℕ} (h
   have hh := hd.scomp t hlin
   have hmul (s : ℝ) : ((c : ℝ)*s).toNNReal=c*s.toNNReal := by
     simpa only [Real.toNNReal_coe] using
-      (Real.toNNReal_mul (p := (c : ℝ)) (q := s) (show 0 ≤ (c : ℝ) from c.property))
+      (Real.toNNReal_mul (p := (c : ℝ)) (q := s) (show 0 ≤ (c : ℝ) from c.val_nonneg))
   simp only [Function.comp_def] at hh
   simp_rw [hmul] at hh
   exact hh
@@ -112,7 +112,7 @@ theorem correspondenceOperatorContractionSemigroup_eq_from_actual_laplace {n : �
     congr 1
     abel
   have hh := correspondenceOperatorGenerator_real_scaled_orbit_unique hn x y ax ay (c : ℝ) (T : ℝ)
-    c.property T.property
+    c.val_nonneg T.val_nonneg
     ((hcont (R u)).comp continuous_real_toNNReal).continuousOn
     (((correspondenceOperatorRealEvolution_continuous_orbit hn (R u)).comp
       (continuous_const.mul continuous_real_toNNReal)).continuousOn)
@@ -135,7 +135,7 @@ theorem correspondenceOperatorContractionSemigroup_eq_from_actual_laplace {n : �
           (R u)
       simp only [Real.toNNReal_zero, mul_zero, hzero, correspondenceOperatorRealEvolution_zero_apply
           hn])
-  have he := hh (T : ℝ) ⟨T.property, le_rfl⟩
+  have he := hh (T : ℝ) ⟨T.val_nonneg, le_rfl⟩
   simpa only [x, y, Real.toNNReal_coe] using he
 
 end

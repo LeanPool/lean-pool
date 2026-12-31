@@ -31,14 +31,14 @@ theorem finite_sum_product_over_piFinset_eq_product_sums
       ∏ i, ∑ b ∈ D i, f i b := by
   classical
   let Sub : α → Type v := fun i => {b : β // b ∈ D i}
-  let encode : (∀ i, Sub i) → α → β := fun w i => (w i).1
+  let encode : (∀ i, Sub i) → α → β := fun w i => (w i).val
   have himage : Finset.image encode Finset.univ = Fintype.piFinset D := by
     ext w
     simp only [Finset.mem_image, Finset.mem_univ, true_and,
       Fintype.mem_piFinset]
     constructor
     · rintro ⟨v, rfl⟩ i
-      exact (v i).2
+      exact (v i).property
     · intro hw
       exact ⟨fun i => ⟨w i, hw i⟩, by funext i; rfl⟩
   have hencode : Function.Injective encode := by
@@ -50,11 +50,11 @@ theorem finite_sum_product_over_piFinset_eq_product_sums
     (∑ w ∈ Fintype.piFinset D, ∏ i, f i (w i)) =
         ∑ w ∈ Finset.image encode Finset.univ, ∏ i, f i (w i) := by
       rw [← himage]
-    _ = ∑ w : (∀ i, Sub i), ∏ i, f i (w i).1 := by
+    _ = ∑ w : (∀ i, Sub i), ∏ i, f i (w i).val := by
       rw [Finset.sum_image (fun u hu v hv huv => hencode huv)]
-    _ = ∏ i, ∑ b : Sub i, f i b.1 := by
+    _ = ∏ i, ∑ b : Sub i, f i b.val := by
       symm
-      exact Fintype.prod_sum (f := fun (i : α) (b : Sub i) => f i b.1)
+      exact Fintype.prod_sum (f := fun (i : α) (b : Sub i) => f i b.val)
     _ = ∏ i, ∑ b ∈ D i, f i b := by
       apply Finset.prod_congr rfl
       intro i hi

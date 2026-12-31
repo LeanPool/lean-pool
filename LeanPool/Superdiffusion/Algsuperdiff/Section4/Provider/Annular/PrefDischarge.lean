@@ -507,7 +507,7 @@ theorem annularDecompPre_slot_of_mem_annularEvent (d : ℕ) (dimension : 2 ≤ d
             (annularResponseMaxPref M L m omega) 4 := by
   have : NeZero d := ⟨by omega⟩
   intro M Ccg m s hs14 omega _hmem L _hL
-  exact annularDecompPre_jLegField dimension M L m omega s.2 hs14
+  exact annularDecompPre_jLegField dimension M L m omega s.property hs14
 
 end
 

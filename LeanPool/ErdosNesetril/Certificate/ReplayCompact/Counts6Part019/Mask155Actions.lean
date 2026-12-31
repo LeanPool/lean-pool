@@ -14,8 +14,8 @@ public import LeanPool.ErdosNesetril.Certificate.ReplayZeroLeaves
 
 namespace EN.Certificate.ReplayCompact.Counts6
 
-/-- The automorphisms of the active graph with mask 32767, in enumeration order. -/
-def actions155 : List CompactAction := [
+/-- Consecutive entries of actions155, part 0. -/
+def actions155Chunk0 : List CompactAction := [
   ⟨#[0, 1, 2, 3, 4, 5], #[0, 1, 2, 3, 4, 5]⟩, ⟨#[0, 1, 2, 3, 5, 4], #[0, 1, 2, 3, 5, 4]⟩, ⟨#[0,
     1, 2, 4, 3, 5], #[0, 1, 2, 4, 3, 5]⟩, ⟨#[0, 1, 2, 4, 5, 3], #[0, 1, 2, 5, 3, 4]⟩,
   ⟨#[0, 1, 2, 5, 4, 3], #[0, 1, 2, 5, 4, 3]⟩, ⟨#[0, 1, 2, 5, 3, 4], #[0, 1, 2, 4, 5, 3]⟩, ⟨#[0,
@@ -206,7 +206,12 @@ def actions155 : List CompactAction := [
     1, 4, 2, 0, 5], #[4, 1, 3, 0, 2, 5]⟩, ⟨#[3, 1, 4, 2, 5, 0], #[5, 1, 3, 0, 2, 4]⟩,
   ⟨#[3, 1, 4, 5, 2, 0], #[5, 1, 4, 0, 2, 3]⟩, ⟨#[3, 1, 4, 5, 0, 2], #[4, 1, 5, 0, 2, 3]⟩, ⟨#[3,
     1, 5, 0, 4, 2], #[3, 1, 5, 0, 4, 2]⟩, ⟨#[3, 1, 5, 0, 2, 4], #[3, 1, 4, 0, 5, 2]⟩,
-  ⟨#[3, 1, 5, 4, 0, 2], #[4, 1, 5, 0, 3, 2]⟩, ⟨#[3, 1, 5, 4, 2, 0], #[5, 1, 4, 0, 3, 2]⟩, ⟨#[3,
+  ⟨#[3, 1, 5, 4, 0, 2], #[4, 1, 5, 0, 3, 2]⟩, ⟨#[3, 1, 5, 4, 2, 0], #[5, 1, 4, 0, 3, 2]⟩
+]
+
+/-- Consecutive entries of actions155, part 1. -/
+def actions155Chunk1 : List CompactAction := [
+  ⟨#[3,
     1, 5, 2, 4, 0], #[5, 1, 3, 0, 4, 2]⟩, ⟨#[3, 1, 5, 2, 0, 4], #[4, 1, 3, 0, 5, 2]⟩,
   ⟨#[3, 2, 1, 0, 4, 5], #[3, 2, 1, 0, 4, 5]⟩, ⟨#[3, 2, 1, 0, 5, 4], #[3, 2, 1, 0, 5, 4]⟩, ⟨#[3,
     2, 1, 4, 0, 5], #[4, 2, 1, 0, 3, 5]⟩, ⟨#[3, 2, 1, 4, 5, 0], #[5, 2, 1, 0, 3, 4]⟩,
@@ -377,6 +382,10 @@ def actions155 : List CompactAction := [
   ⟨#[5, 0, 1, 4, 3, 2], #[1, 2, 5, 4, 3, 0]⟩, ⟨#[5, 0, 1, 4, 2, 3], #[1, 2, 4, 5, 3, 0]⟩, ⟨#[5,
     0, 1, 2, 4, 3], #[1, 2, 3, 5, 4, 0]⟩, ⟨#[5, 0, 1, 2, 3, 4], #[1, 2, 3, 4, 5, 0]⟩
 ]
+
+/-- The automorphisms of the active graph with mask 32767, in enumeration order. -/
+def actions155 : List CompactAction :=
+  actions155Chunk0 ++ actions155Chunk1
 
 theorem actionsOK155 : compactStabilizer (32767 : ActiveMask 4) = actions155 := by
   rw [compactStabilizer_complete _ (by decide +kernel)]

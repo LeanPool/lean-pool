@@ -315,6 +315,80 @@ private theorem nominalLocalSections {s : ℕ} (d : HostSourceFamily.Data s)
   obtain ⟨hr, hp, hc, he, hu, hs, hg, _⟩ := hL e
   exact ⟨hr, hp, hc, he, hu, hs, hg⟩
 
+private theorem edgeExtension {s : ℕ} (d : HostSourceFamily.Data s) (e : Edge s) :
+    let C := InvariantSaddles.coordinatesEquiv
+    let c := fun r ↦ C (d.labeling.geometry.edge e r)
+    ∃ cb : ℝ → Plane, ContDiff ℝ ∞ cb ∧ EqOn cb c (Icc 0 1) ∧
+      EqOn (deriv cb) (deriv c) (Icc 0 1) ∧
+      (∀ r ∈ Icc (0 : ℝ) 1, deriv c r = C (deriv (d.labeling.geometry.edge e) r)) ∧
+      cb 0 = C (d.labeling.geometry.vertex e) ∧
+      cb 1 = C (d.labeling.geometry.vertex (ChebyshevGeometry.next e)) ∧
+      cb '' Ioo (0 : ℝ) 1 =
+        InvariantSaddles.coordinates '' edgeSet d.labeling.geometry e := by
+  intro C c
+  have hC (x : ℝ × ℝ) : C x = InvariantSaddles.coordinates x := by
+    ext i
+    fin_cases i <;> rfl
+  have hc (r : ℝ) (hr : r ∈ Icc (0 : ℝ) 1) : ContDiffAt ℝ ∞ c r :=
+    C.contDiff.contDiffAt.comp r (d.labeling.geometry.edge_smooth e r hr)
+  obtain ⟨cb, hcb, hceq, hdeq⟩ := extendEdgeSmoothly c hc
+  refine ⟨cb, hcb, hceq, hdeq, fun r hr ↦ ?_, ?_, ?_, ?_⟩
+  · exact (C.hasFDerivAt.comp_hasDerivAt r
+      ((d.labeling.geometry.edge_smooth e r hr).differentiableAt (by simp)).hasDerivAt).deriv
+  · rw [hceq (by norm_num)]
+    exact congrArg C (d.labeling.geometry.edge_start e)
+  · rw [hceq (by norm_num)]
+    exact congrArg C (d.labeling.geometry.edge_finish e)
+  · rw [Set.image_congr (fun r hr ↦ hceq (Ioo_subset_Icc_self hr))]
+    simp only [c, hC, edgeSet, Set.image_image]
+
+private theorem componentForcing {s : ℕ} (d : HostSourceFamily.Data s) (e b : Edge s) (z : Plane)
+    (hz : MvPolynomial.eval z (PerturbationFamily.componentPolynomial (perturbationData d)
+      ((perturbationData d).component e)) = 0) :
+    let p := perturbationData d
+    let F := fun z : Plane ↦ MvPolynomial.eval z
+      (PerturbationFamily.componentPolynomial p (p.component e))
+    (p.component b = p.component e →
+      fderiv ℝ F z (fieldValue (PerturbationFamily.direction p b) z) =
+        MvPolynomial.eval z (PerturbationFamily.complementProduct p (p.component e)) ^ 2 *
+          MvPolynomial.eval z (p.P b) * ∑ j : Fin 2, (fderiv ℝ F z (Pi.single j 1)) ^ 2) ∧
+    (p.component b ≠ p.component e →
+      fderiv ℝ F z (fieldValue (PerturbationFamily.direction p b) z) = 0) := by
+  intro p F
+  constructor
+  · intro hb
+    rw [(evalPDeriv _ z).2]
+    have hpartial (j : Fin 2) : fderiv ℝ F z (Pi.single j 1) =
+        MvPolynomial.eval z (MvPolynomial.pderiv j
+          (PerturbationFamily.componentPolynomial p (p.component e))) := by
+      rw [(evalPDeriv _ z).2]
+      fin_cases j <;> simp
+    simp only [hpartial]
+    simpa only [hb] using PerturbationFamily.direction_normal p b z
+  · intro hb
+    rw [(PerturbationFamily.offComponent_zero_jet p (p.component e) b z hz hb).1, map_zero]
+
+private theorem connectionSectionFactor {I : Type*} [Fintype I] (C : ConnectionData I)
+    (P : MvPolynomial (Fin 2) ℝ) (hP : C.F = fun z ↦ MvPolynomial.eval z P)
+    (hdomain : C.domain = univ)
+    (htransverse : C.X0 (C.crossSection.parametrization 0) 0 *
+        (deriv C.crossSection.parametrization 0) 1 -
+      C.X0 (C.crossSection.parametrization 0) 1 *
+        (deriv C.crossSection.parametrization 0) 0 ≠ 0) :
+    deriv (C.F ∘ C.crossSection.parametrization) 0 ≠ 0 ∧
+      (deriv (C.F ∘ C.crossSection.parametrization) 0)⁻¹ ≠ 0 := by
+  obtain ⟨r, hr, heq⟩ := C.gamma_range ▸ mem_range_self (0 : ℝ)
+  rw [← C.section_zero] at heq
+  have hr' := Ioo_subset_Icc_self hr
+  have hFz : C.F (C.crossSection.parametrization 0) = 0 := heq ▸ C.F_zero r hr'
+  have hFreg : fderiv ℝ C.F (C.crossSection.parametrization 0) ≠ 0 := heq ▸ C.F_regular r hr'
+  have htangent := C.cofactor_identity (C.crossSection.parametrization 0)
+    (hdomain ▸ mem_univ _)
+  rw [hFz, mul_zero] at htangent
+  rw [hP] at hFreg htangent ⊢
+  have hn := sectionNormalization P C.X0 C.crossSection hFreg htangent htransverse
+  exact ⟨hn, inv_ne_zero hn⟩
+
 /-- The exact source host admits structural connection data, simple endpoint zeros of
 the complementary factor, and local branches of the same perturbed field.
 
@@ -495,10 +569,6 @@ theorem hostConnectionBridge {s : ℕ} (d : HostSourceFamily.Data s)
   let Q (e : Edge s) (z : Plane) :=
     MvPolynomial.eval z (PerturbationFamily.complementProduct p (p.component e))
   let C := InvariantSaddles.coordinatesEquiv
-  have hC (x : ℝ × ℝ) : C x = InvariantSaddles.coordinates x := by
-    ext i
-    fin_cases i <;> rfl
-  let c (e : Edge s) (r : ℝ) := C (d.labeling.geometry.edge e r)
   have hτ : |(0 : ℝ)| < ratioRadius d := by
     simpa only [abs_zero, ratioRadius] using half_pos (d.ratio_pos (last s))
   have hpoly (P : MvPolynomial (Fin 2) ℝ) :
@@ -508,24 +578,7 @@ theorem hostConnectionBridge {s : ℕ} (d : HostSourceFamily.Data s)
     ext j
     simp [polynomialField, PerturbationFamily.field, PerturbationFamily.timeFactor]
   choose K hK using nominalCofactor d
-  have hc (e : Edge s) (r : ℝ) (hr : r ∈ Icc (0 : ℝ) 1) :
-      ContDiffAt ℝ ∞ (c e) r :=
-    C.contDiff.contDiffAt.comp r (d.labeling.geometry.edge_smooth e r hr)
-  have hcd (e : Edge s) (r : ℝ) (hr : r ∈ Icc (0 : ℝ) 1) :
-      deriv (c e) r = C (deriv (d.labeling.geometry.edge e) r) :=
-    (C.hasFDerivAt.comp_hasDerivAt r
-      ((d.labeling.geometry.edge_smooth e r hr).differentiableAt (by simp)).hasDerivAt).deriv
-  choose cb hcb hceq hdeq using (fun e : Edge s ↦ extendEdgeSmoothly (c e) (hc e))
-  have hb0 (e : Edge s) : cb e 0 = C (d.labeling.geometry.vertex e) := by
-    rw [hceq e (by norm_num)]
-    exact congrArg C (d.labeling.geometry.edge_start e)
-  have hb1 (e : Edge s) : cb e 1 = C (d.labeling.geometry.vertex (ChebyshevGeometry.next e)) := by
-    rw [hceq e (by norm_num)]
-    exact congrArg C (d.labeling.geometry.edge_finish e)
-  have harc (e : Edge s) : cb e '' Ioo (0 : ℝ) 1 =
-      InvariantSaddles.coordinates '' edgeSet d.labeling.geometry e := by
-    rw [Set.image_congr (fun r hr ↦ hceq e (Ioo_subset_Icc_self hr))]
-    simp only [c, hC, edgeSet, Set.image_image]
+  choose cb hcb hceq hdeq hcd hb0 hb1 harc using edgeExtension d
   have hcomp (e : Edge s) := (hostComplementSimpleZeros d e).2.1 (cb e)
     (fun r _ ↦ (hcb e).differentiable (by simp) r) (hceq e)
   have hconn := (hostSaddleConnections d 0 le_rfl 0 hτ).2
@@ -627,43 +680,10 @@ theorem hostConnectionBridge {s : ℕ} (d : HostSourceFamily.Data s)
       (hcb e).contDiffOn, (hcomp e).2.2.1, (hcomp e).2.2.2.1,
       (hcomp e).2.2.2.2.1, (hcomp e).2.2.2.2.2, (hcomp e).2.1⟩
   · intro e
-    have hz : (S e).parametrization 0 ∈ (D e).closedArc := by
-      rw [← hγcenter e]
-      obtain ⟨r, hr, heq⟩ := hγrange e ▸ mem_range_self (0 : ℝ)
-      exact ⟨r, Ioo_subset_Icc_self hr, heq⟩
-    obtain ⟨r, hr, heq⟩ := hz
-    have hFz : F e ((S e).parametrization 0) = 0 := by
-      rw [← heq]
-      exact (D e).F_zero r hr
-    have hFreg : fderiv ℝ (F e) ((S e).parametrization 0) ≠ 0 := by
-      rw [← heq]
-      exact (D e).F_regular r hr
-    let z := (S e).parametrization 0
-    have htangent : fderiv ℝ (F e) z (X z) = MvPolynomial.eval z (K e) * F e z :=
-      hK e z
-    change F e z = 0 at hFz
-    rw [hFz, mul_zero] at htangent
-    have hn := sectionNormalization _ X (S e) hFreg htangent (htransverse e)
-    exact ⟨hn, inv_ne_zero hn⟩
+    exact connectionSectionFactor (D e) _ rfl rfl (htransverse e)
   · intro e b z hz
-    constructor
-    · intro hb
-      change fderiv ℝ (F e) z (fieldValue (PerturbationFamily.direction p b) z) = _
-      rw [(evalPDeriv _ z).2]
-      have hpartial (j : Fin 2) : fderiv ℝ (F e) z (Pi.single j 1) =
-          MvPolynomial.eval z (MvPolynomial.pderiv j
-            (PerturbationFamily.componentPolynomial p (p.component e))) := by
-        rw [(evalPDeriv _ z).2]
-        fin_cases j <;> simp
-      change p.component b = p.component e at hb
-      simp only [show (D e).F = F e from rfl, hpartial]
-      simpa only [F, Q, hb] using PerturbationFamily.direction_normal p b z
-    · intro hb
-      obtain ⟨r, hr, rfl⟩ := hz
-      have hy := (PerturbationFamily.offComponent_zero_jet p (p.component e) b _
-        ((hcomp e).1 r hr).1 hb).1
-      change fderiv ℝ (F e) (cb e r) (fieldValue (PerturbationFamily.direction p b) (cb e r)) = 0
-      rw [hy, map_zero]
+    obtain ⟨r, hr, rfl⟩ := hz
+    exact componentForcing d e b _ ((hcomp e).1 r hr).1
   · intro T hT
     obtain ⟨U, hU, hU0, L, hL⟩ := nominalLocalSections d S hcenter htransverse hτ T hT
     refine ⟨U, hU, hU0, L, fun e ↦ ?_⟩

@@ -77,7 +77,7 @@ theorem paperLowBadAtomMaximal_levelAtom_le_majorant
       lowAtomMajorant B (levelAtom A f k z R) z R x := by
   have hp := paperLowBadAtomMaximal_le_lowDecayMajorant B (levelAtom A f k z R)
     hR hx (integrable_levelAtom hf hAk z R).integrableOn
-    (fun lam ↦ integrableOn_paperLowCZKernel_mul_levelAtom lam.2 B hf hAk hR hx)
+    (fun lam ↦ integrableOn_paperLowCZKernel_mul_levelAtom lam.property B hf hAk hR hx)
     (setIntegral_levelAtom_eq_zero k z R)
   rw [setIntegral_norm_levelAtom_eq_integral k z R] at hp
   rw [lowAtomMajorant, indicator_of_mem hx,

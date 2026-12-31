@@ -74,45 +74,46 @@ theorem not_oArc_subset_edge {Γ : Drawing S} {e F : Set S} (he : e ∈ Γ.E) (h
       exact edge_notMem_V he (hFe hu) (h ▸ hγ.zero e he)
     · refine lt_of_le_of_ne (unitInterval.le_one u) fun h => ?_
       exact edge_notMem_V he (hFe hu) (h.symm ▸ hγ.one e he)
-  have hab : a.1 ≤ b.1 := hale hb
-  have hne' : a.1 ≠ b.1 := fun h => by
+  have hab : a.val ≤ b.val := hale hb
+  have hne' : a.val ≠ b.val := fun h => by
     have hsub : F ⊆ {γ e a} := fun y hy => by
       obtain ⟨u, -, rfl⟩ : y ∈ γ e '' Ioo 0 1 := (hγ.image e he).symm ▸ hFe hy
-      have h₁ : a.1 ≤ u.1 := hale hy
-      have h₂ : u.1 ≤ b.1 := hble hy
+      have h₁ : a.val ≤ u.val := hale hy
+      have h₂ : u.val ≤ b.val := hble hy
       have : u = a := Subtype.ext (by linarith)
       rw [this]
       rfl
     exact (infinite_of_isOArc hF) ((finite_singleton _).subset hsub)
-  let m : I → I := fun u => ⟨a.1 + u.1 * (b.1 - a.1), by
-    have := u.2.1; have := a.2.1; nlinarith, by
-    have := u.2.2; have := b.2.2; nlinarith⟩
+  let m : I → I := fun u => ⟨a.val + u.val * (b.val - a.val), by
+    have := u.property.1; have := a.property.1; nlinarith, by
+    have := u.property.2; have := b.property.2; nlinarith⟩
   have hm : Continuous m := Continuous.subtype_mk (by fun_prop) _
   have hmI : ∀ u, m u ∈ Ioo (0 : I) 1 := fun u => by
     have ha₀ := hIoo a ha
     have hb₀ := hIoo b hb
-    have h₁ : a.1 ≤ (m u).1 := by
-      have := u.2.1
+    have h₁ : a.val ≤ (m u).val := by
+      have := u.property.1
       simp only [m]
       nlinarith
-    have h₂ : (m u).1 ≤ b.1 := by
-      have := u.2.2
+    have h₂ : (m u).val ≤ b.val := by
+      have := u.property.2
       simp only [m]
       nlinarith
     exact ⟨lt_of_lt_of_le ha₀.1 h₁, lt_of_le_of_lt h₂ hb₀.2⟩
   have hinj : Function.Injective (fun u => γ e (m u)) := fun u v h => by
     have h₁ := hγ.inj e he (hmI u) (hmI v) h
-    have h₂ : a.1 + u.1 * (b.1 - a.1) = a.1 + v.1 * (b.1 - a.1) := congrArg Subtype.val h₁
-    have h₃ : b.1 - a.1 ≠ 0 := sub_ne_zero.mpr (Ne.symm hne')
+    have h₂ : a.val + u.val * (b.val - a.val) = a.val + v.val * (b.val - a.val) :=
+        congrArg Subtype.val h₁
+    have h₃ : b.val - a.val ≠ 0 := sub_ne_zero.mpr (Ne.symm hne')
     exact Subtype.ext (mul_right_cancel₀ h₃ (add_left_cancel h₂))
   refine not_oArc_subset_arc (hc.comp hm) hinj hF fun y hy => ?_
   obtain ⟨u, -, rfl⟩ : y ∈ γ e '' Ioo 0 1 := (hγ.image e he).symm ▸ hFe hy
-  have h₁ : a.1 ≤ u.1 := hale hy
-  have h₂ : u.1 ≤ b.1 := hble hy
-  have hd : 0 < b.1 - a.1 := sub_pos.mpr (lt_of_le_of_ne hab hne')
-  refine ⟨⟨(u.1 - a.1) / (b.1 - a.1), div_nonneg (by linarith) hd.le,
+  have h₁ : a.val ≤ u.val := hale hy
+  have h₂ : u.val ≤ b.val := hble hy
+  have hd : 0 < b.val - a.val := sub_pos.mpr (lt_of_le_of_ne hab hne')
+  refine ⟨⟨(u.val - a.val) / (b.val - a.val), div_nonneg (by linarith) hd.le,
     (div_le_one hd).mpr (by linarith)⟩, ?_⟩
-  have : m ⟨(u.1 - a.1) / (b.1 - a.1), div_nonneg (by linarith) hd.le, (div_le_one hd).mpr
+  have : m ⟨(u.val - a.val) / (b.val - a.val), div_nonneg (by linarith) hd.le, (div_le_one hd).mpr
     (by linarith)⟩ = u :=
     Subtype.ext (by
       simp only [m]
@@ -154,23 +155,26 @@ theorem edge_nonempty (hS : IsClosedSurface S) (hns : ¬ IsSphere S) {Γ : Drawi
     exact ⟨D', hD'o, hsD', hD'D.trans hDO, IsOpenDisc.isSimplyConnectedSet
       (hD' ▸ isOpenDisc_interior hS hD)⟩
   choose! E hEo hsE hESep hEs using hgood
-  let O : {s // s ∈ Γ.V} → Set S := fun s => E s.1
+  let O : {s // s ∈ Γ.V} → Set S := fun s => E s.val
   have hfl : Flat (⋃ s, O s) := by
-    refine flat_iUnion_cover (flat_of_finite Γ.finite_V) O Subtype.val (fun s => hEo s.1 s.2)
-      (fun s => hsE s.1 s.2)
-      (fun s => (hEs s.1 s.2).1) (fun s => IsSimplyConnectedSet.flat (hEs s.1 s.2)) fun i j y hy
+    refine flat_iUnion_cover (flat_of_finite Γ.finite_V) O Subtype.val
+        (fun s => hEo s.val s.property)
+      (fun s => hsE s.val s.property)
+      (fun s => (hEs s.val s.property).1) (fun s => IsSimplyConnectedSet.flat
+          (hEs s.val s.property)) fun i j y hy
         hy' => ?_
     obtain rfl : i = j := Subtype.ext (by
       by_contra hne
-      exact disjoint_left.mp (hdisj i.2 j.2 hne) (hESep _ i.2 hy) (hESep _ j.2 hy'))
-    have hj := (hEs i.1 i.2).1.joinedIn _ (hsE i.1 i.2) y hy
+      exact disjoint_left.mp (hdisj i.property j.property hne) (hESep _ i.property hy)
+          (hESep _ j.property hy'))
+    have hj := (hEs i.val i.property).1.joinedIn _ (hsE i.val i.property) y hy
     refine ⟨Cl.mk hj.somePath, (Cl.mk hj.somePath).symm, ⟨_, hj.somePath_mem, rfl⟩,
       Arw.symm ⟨_, hj.somePath_mem, rfl⟩, ?_⟩
     rw [cl_trans_symm]
-    exact arw_refl i.2
+    exact arw_refl i.property
   have hcpt : CompactSpace S := hS.1
   have hCc : IsCompact (⋃ s, O s)ᶜ := (isOpen_iUnion fun s : {s // s ∈ Γ.V}
-    => hEo s.1 s.2).isClosed_compl.isCompact
+    => hEo s.val s.property).isClosed_compl.isCompact
   have hCr : (⋃ s, O s)ᶜ ⊆ r := fun x hx => hr' fun hxV => hx (mem_iUnion.mpr ⟨⟨x, hxV⟩, hsE x hxV⟩)
   obtain ⟨Δ, hΔ, -, hCΔ⟩ := exists_closedDisc_of_isCompact (hT2.2 r hr) hCc hCr
   exact not_flat_compl_disc hS hns hΔ (fun x hx => by

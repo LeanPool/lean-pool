@@ -29,10 +29,11 @@ theorem IsContinuousBrownianIntegral.tendsto_weighted_leftEndpointSum_bounded {�
       ℝ ι} {hB : IsBrownianVectorOn ℱ a T B P} {i : ι}
     {f g : elementaryIntegralDomain ℱ T P} {I J H F : Iic T → Ω → ℝ} (hI :
       IsContinuousBrownianIntegral hB i f I) (hJ : IsContinuousBrownianIntegral
-    hB i g J) (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, f.1 z = H ⟨z.1, hz⟩ z.2) (hg :
+    hB i g J) (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, f.val z = H ⟨z.1,
+        hz⟩ z.2) (hg :
       ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T,
-    g.1 z = F ⟨z.1, hz⟩ z.2 * H ⟨z.1, hz⟩ z.2) (hHa : ∀ u, Measurable[ℱ u.1] (H u)) (hFa : ∀ u,
-      Measurable[ℱ u.1] (F u)) (hHc : ∀ᵐ ω ∂P, Continuous
+    g.val z = F ⟨z.1, hz⟩ z.2 * H ⟨z.1, hz⟩ z.2) (hHa : ∀ u, Measurable[ℱ u.val] (H u)) (hFa : ∀ u,
+      Measurable[ℱ u.val] (F u)) (hHc : ∀ᵐ ω ∂P, Continuous
     (fun u => H u ω)) (hFc : ∀ᵐ ω ∂P, Continuous (fun u => F u ω)) (C D : ℝ) (hC : 0 ≤ C) (hD : 0
       ≤ D) (hHb : ∀ᵐ ω ∂P, ∀ u, |H u ω| ≤ C) (hFb : ∀ᵐ ω
     ∂P, ∀ u, |F u ω| ≤ D) (p : ℕ → TimePartition T) (hp : Tendsto (fun n => (p n).mesh) atTop (𝓝 0))
@@ -88,9 +89,9 @@ theorem IsContinuousBrownianIntegral.tendsto_covariation_bounded {Ω ι : Type*}
       IsBrownianVectorOn ℱ a T B P} {i j : ι} {f g :
     elementaryIntegralDomain ℱ T P} {I J H K : Iic T → Ω → ℝ} (hI : IsContinuousBrownianIntegral hB
       i f I) (hJ : IsContinuousBrownianIntegral hB j g
-    J) (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, f.1 z = H ⟨z.1, hz⟩ z.2) (hg : ∀ᵐ z
-      ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, g.1 z
-    = K ⟨z.1, hz⟩ z.2) (hHa : ∀ u, Measurable[ℱ u.1] (H u)) (hKa : ∀ u, Measurable[ℱ u.1] (K u))
+    J) (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, f.val z = H ⟨z.1, hz⟩ z.2) (hg : ∀ᵐ z
+      ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, g.val z
+    = K ⟨z.1, hz⟩ z.2) (hHa : ∀ u, Measurable[ℱ u.val] (H u)) (hKa : ∀ u, Measurable[ℱ u.val] (K u))
       (hHc : ∀ᵐ ω ∂P, Continuous (fun u => H u ω)) (hKc :
     ∀ᵐ ω ∂P, Continuous (fun u => K u ω)) (C D : ℝ) (hC : 0 ≤ C) (hD : 0 ≤ D) (hHb : ∀ᵐ ω ∂P, ∀ u,
       |H u ω| ≤ C) (hKb : ∀ᵐ ω ∂P, ∀ u, |K u ω| ≤ D) (p :
@@ -176,10 +177,11 @@ theorem IsContinuousBrownianIntegral.tendsto_weighted_leftEndpointSum {Ω ι : T
       ℝ ι} {hB : IsBrownianVectorOn ℱ a T B P} {i : ι}
     {f g : elementaryIntegralDomain ℱ T P} {I J H F : Iic T → Ω → ℝ} (hI :
       IsContinuousBrownianIntegral hB i f I) (hJ : IsContinuousBrownianIntegral
-    hB i g J) (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, f.1 z = H ⟨z.1, hz⟩ z.2) (hg :
+    hB i g J) (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, f.val z = H ⟨z.1,
+        hz⟩ z.2) (hg :
       ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T,
-    g.1 z = F ⟨z.1, hz⟩ z.2 * H ⟨z.1, hz⟩ z.2) (hHa : ∀ u, Measurable[ℱ u.1] (H u)) (hFa : ∀ u,
-      Measurable[ℱ u.1] (F u)) (hHc : ∀ᵐ ω ∂P, Continuous
+    g.val z = F ⟨z.1, hz⟩ z.2 * H ⟨z.1, hz⟩ z.2) (hHa : ∀ u, Measurable[ℱ u.val] (H u)) (hFa : ∀ u,
+      Measurable[ℱ u.val] (F u)) (hHc : ∀ᵐ ω ∂P, Continuous
     (fun u => H u ω)) (hFc : ∀ᵐ ω ∂P, Continuous (fun u => F u ω)) (p : ℕ → TimePartition T) (hp :
       Tendsto (fun n => (p n).mesh) atTop (𝓝 0)) :
     TendstoInMeasure P (fun n ω => ∑ k : Fin (p n).count, F ((p n).point k.castSucc) ω * (I ((p
@@ -189,8 +191,10 @@ theorem IsContinuousBrownianIntegral.tendsto_weighted_leftEndpointSum {Ω ι : T
   let clip := fun (n : ℕ) (x : ℝ) => max (-(n + 1 : ℝ)) (min x (n + 1 : ℝ))
   let Hn := fun n u ω => clip n (H u ω)
   let Fn := fun n u ω => clip n (F u ω)
-  have hHna n u : Measurable[ℱ u.1] (Hn n u) := measurable_const.max ((hHa u).min measurable_const)
-  have hFna n u : Measurable[ℱ u.1] (Fn n u) := measurable_const.max ((hFa u).min measurable_const)
+  have hHna n u : Measurable[ℱ u.val] (Hn n u) :=
+      measurable_const.max ((hHa u).min measurable_const)
+  have hFna n u : Measurable[ℱ u.val] (Fn n u) :=
+      measurable_const.max ((hFa u).min measurable_const)
   have hHnc n : ∀ᵐ ω ∂P, Continuous (fun u => Hn n u ω) :=
     hHc.mono (fun _ hc => continuous_const.max (hc.min continuous_const))
   have hFnc n : ∀ᵐ ω ∂P, Continuous (fun u => Fn n u ω) :=
@@ -199,7 +203,7 @@ theorem IsContinuousBrownianIntegral.tendsto_weighted_leftEndpointSum {Ω ι : T
     Eventually.of_forall (fun ω u => (abs_symmetric_clip _ _ (by positivity)).1)
   have hFnb n : ∀ᵐ ω ∂P, ∀ u, |Fn n u ω| ≤ (n + 1 : ℝ) :=
     Eventually.of_forall (fun ω u => (abs_symmetric_clip _ _ (by positivity)).1)
-  have hPa n u : Measurable[ℱ u.1] (fun ω => Fn n u ω * Hn n u ω) := (hFna n u).mul (hHna n u)
+  have hPa n u : Measurable[ℱ u.val] (fun ω => Fn n u ω * Hn n u ω) := (hFna n u).mul (hHna n u)
   have hPc n : ∀ᵐ ω ∂P, Continuous (fun u => Fn n u ω * Hn n u ω) :=
     (hFnc n).and (hHnc n) |>.mono (fun _ h => h.1.mul h.2)
   have hPb n : ∀ᵐ ω ∂P, ∀ u, |Fn n u ω * Hn n u ω| ≤ (n + 1 : ℝ) ^ 2 := by
@@ -259,9 +263,9 @@ theorem IsContinuousBrownianIntegral.tendsto_covariation {Ω ι : Type*} {mΩ : 
       IsBrownianVectorOn ℱ a T B P} {i j : ι} {f g :
     elementaryIntegralDomain ℱ T P} {I J H K : Iic T → Ω → ℝ} (hI : IsContinuousBrownianIntegral hB
       i f I) (hJ : IsContinuousBrownianIntegral hB j g
-    J) (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, f.1 z = H ⟨z.1, hz⟩ z.2) (hg : ∀ᵐ z
-      ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, g.1 z
-    = K ⟨z.1, hz⟩ z.2) (hHa : ∀ u, Measurable[ℱ u.1] (H u)) (hKa : ∀ u, Measurable[ℱ u.1] (K u))
+    J) (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, f.val z = H ⟨z.1, hz⟩ z.2) (hg : ∀ᵐ z
+      ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, g.val z
+    = K ⟨z.1, hz⟩ z.2) (hHa : ∀ u, Measurable[ℱ u.val] (H u)) (hKa : ∀ u, Measurable[ℱ u.val] (K u))
       (hHc : ∀ᵐ ω ∂P, Continuous (fun u => H u ω)) (hKc :
     ∀ᵐ ω ∂P, Continuous (fun u => K u ω)) (p : ℕ → TimePartition T) (hp : Tendsto (fun n => (p
       n).mesh) atTop (𝓝 0)) : (∀ᵐ ω ∂P, Integrable (fun u =>
@@ -277,8 +281,10 @@ theorem IsContinuousBrownianIntegral.tendsto_covariation {Ω ι : Type*} {mΩ : 
   let clip := fun (n : ℕ) (x : ℝ) => max (-(n + 1 : ℝ)) (min x (n + 1 : ℝ))
   let Hn := fun n u ω => clip n (H u ω)
   let Kn := fun n u ω => clip n (K u ω)
-  have hHna n u : Measurable[ℱ u.1] (Hn n u) := measurable_const.max ((hHa u).min measurable_const)
-  have hKna n u : Measurable[ℱ u.1] (Kn n u) := measurable_const.max ((hKa u).min measurable_const)
+  have hHna n u : Measurable[ℱ u.val] (Hn n u) :=
+      measurable_const.max ((hHa u).min measurable_const)
+  have hKna n u : Measurable[ℱ u.val] (Kn n u) :=
+      measurable_const.max ((hKa u).min measurable_const)
   have hHnc n : ∀ᵐ ω ∂P, Continuous (fun u => Hn n u ω) :=
     hHc.mono (fun _ hc => continuous_const.max (hc.min continuous_const))
   have hKnc n : ∀ᵐ ω ∂P, Continuous (fun u => Kn n u ω) :=
@@ -360,21 +366,23 @@ applied to the density and exponential in [BI-4.5]. -/
 theorem ito_density_product_terminal {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype ι] [DecidableEq
   ι] {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure
     Ω} {a : Matrix ι ι ℝ} {B : Iic T → Ω → EuclideanSpace ℝ ι} (hB : IsBrownianVectorOn ℱ a T B P)
-      (M Y : Iic T → Ω → ℝ) (hMa : ∀ u, Measurable[ℱ u.1]
-    (M u)) (hYa : ∀ u, Measurable[ℱ u.1] (Y u)) (hMc : ∀ᵐ ω ∂P, Continuous (fun u => M u ω)) (H K :
-      ι → Iic T → Ω → ℝ) (hHa : ∀ i u, Measurable[ℱ u.1]
-    (H i u)) (hKa : ∀ i u, Measurable[ℱ u.1] (K i u)) (hHc : ∀ i, ∀ᵐ ω ∂P, Continuous (fun u => H i
+      (M Y : Iic T → Ω → ℝ) (hMa : ∀ u, Measurable[ℱ u.val]
+    (M u)) (hYa : ∀ u, Measurable[ℱ u.val] (Y u)) (hMc : ∀ᵐ ω ∂P, Continuous (fun u => M u ω))
+        (H K :
+      ι → Iic T → Ω → ℝ) (hHa : ∀ i u, Measurable[ℱ u.val]
+    (H i u)) (hKa : ∀ i u, Measurable[ℱ u.val] (K i u)) (hHc : ∀ i, ∀ᵐ ω ∂P, Continuous
+        (fun u => H i
       u ω)) (hKc : ∀ i, ∀ᵐ ω ∂P, Continuous (fun u => K
     i u ω)) (f g r q : ι → elementaryIntegralDomain ℱ T P) (I J U V : ι → Iic T → Ω → ℝ) (hI : ∀ i,
       IsContinuousBrownianIntegral hB i (f i) (I i)) (hJ
     : ∀ j, IsContinuousBrownianIntegral hB j (g j) (J j)) (hU : ∀ i, IsContinuousBrownianIntegral hB
       i (r i) (U i)) (hV : ∀ j,
     IsContinuousBrownianIntegral hB j (q j) (V j)) (hf : ∀ i, ∀ᵐ z ∂timeProbabilityMeasure T P,
-      ∀ hz : z.1 ≤ T, (f i).1 z = H i ⟨z.1, hz⟩ z.2) (hg : ∀
-    j, ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, (g j).1 z = K j ⟨z.1, hz⟩ z.2) (hr : ∀ i,
+      ∀ hz : z.1 ≤ T, (f i).val z = H i ⟨z.1, hz⟩ z.2) (hg : ∀
+    j, ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, (g j).val z = K j ⟨z.1, hz⟩ z.2) (hr : ∀ i,
       ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T,
-    (r i).1 z = Y ⟨z.1, hz⟩ z.2 * H i ⟨z.1, hz⟩ z.2) (hq : ∀ j, ∀ᵐ z ∂timeProbabilityMeasure T P,
-      ∀ hz : z.1 ≤ T, (q j).1 z = M ⟨z.1, hz⟩ z.2 * K j
+    (r i).val z = Y ⟨z.1, hz⟩ z.2 * H i ⟨z.1, hz⟩ z.2) (hq : ∀ j, ∀ᵐ z ∂timeProbabilityMeasure T P,
+      ∀ hz : z.1 ≤ T, (q j).val z = M ⟨z.1, hz⟩ z.2 * K j
     ⟨z.1, hz⟩ z.2) (hYc : ∀ᵐ ω ∂P, Continuous (fun u => Y u ω)) (D : Iic T → Ω → ℝ) (hMe : ∀ᵐ ω ∂P,
       ∀ s t : Iic T, s ≤ t → M t ω - M s ω = ∑ i, (I i t
     ω - I i s ω)) (hYe : ∀ᵐ ω ∂P, Integrable (fun u => D u ω) (occupationTimeMeasure T) ∧ ∀ s t :
@@ -382,7 +390,7 @@ theorem ito_density_product_terminal {Ω ι : Type*} {mΩ : MeasurableSpace Ω} 
     s ω)) + ∫ u in Ioc s t, D u ω ∂occupationTimeMeasure T) : ∀ᵐ ω ∂P, Integrable (fun u => M u ω *
       D u ω) (occupationTimeMeasure T) ∧ (∀ i j,
     Integrable (fun u => a i j * (H i u ω * K j u ω)) (occupationTimeMeasure T)) ∧ M ⟨T, le_rfl⟩ ω *
-      Y ⟨T, le_rfl⟩ ω - M ⟨0, T.2⟩ ω * Y ⟨0, T.2⟩ ω =
+      Y ⟨T, le_rfl⟩ ω - M ⟨0, T.val_nonneg⟩ ω * Y ⟨0, T.val_nonneg⟩ ω =
     (∑ i, U i ⟨T, le_rfl⟩ ω) + (∑ j, V j ⟨T, le_rfl⟩ ω) + (∫ u, M u ω * D u ω ∂occupationTimeMeasure
       T) + ∑ i, ∑ j, ∫ u, a i j * (H i u ω * K j u ω)
     ∂occupationTimeMeasure T := by
@@ -542,33 +550,35 @@ representative of a stochastic coefficient; [BI-3.4a]. -/
 theorem restrict_integral_input_representation {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   [IsProbabilityMeasure P] {ℱ : Filtration ℝ≥0 mΩ}
     {T : ℝ≥0} (u : Iic T) (f : elementaryIntegralDomain ℱ T P) (H : Iic T → Ω → ℝ) (hf : ∀ᵐ z
-      ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, f.1 z = H
-    ⟨z.1, hz⟩ z.2) : ∀ᵐ z ∂timeProbabilityMeasure u.1 P, ∀ hz : z.1 ≤ u.1,
-      (restrictClosedElementaryDomain u f).1 z = H ⟨z.1, hz.trans u.2⟩ z.2 := by
+      ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, f.val z = H
+    ⟨z.1, hz⟩ z.2) : ∀ᵐ z ∂timeProbabilityMeasure u.val P, ∀ hz : z.1 ≤ u.val,
+      (restrictClosedElementaryDomain u f).val z = H ⟨z.1, hz.trans u.property⟩ z.2 := by
   filter_upwards [restrictElementaryDomain_ae u f, ae_mono (timeProbabilityMeasure_mono (P := P)
-    u.2) hf]
+    u.property) hf]
     with z hz hfz hzu
-  exact hz.trans (hfz (hzu.trans u.2))
+  exact hz.trans (hfz (hzu.trans u.property))
 
 /-- Restricted ordinary drift integrals agree on their actual compact
 carriers, including endpoints; [BI-3.4a], [BI-4.5]. -/
 theorem setIntegral_restrictHorizon
-    {T : ℝ≥0} (u : Iic T) (F : Iic T → ℝ) (hF : Continuous F) (s t : Iic u.1) :
-    let inc := fun v : Iic u.1 => (⟨v.1, v.2.trans u.2⟩ : Iic T)
-    IntegrableOn (fun v => F (inc v)) (Ioc s t) (occupationTimeMeasure u.1) ∧
-      (∫ v in Ioc s t, F (inc v) ∂occupationTimeMeasure u.1) =
+    {T : ℝ≥0} (u : Iic T) (F : Iic T → ℝ) (hF : Continuous F) (s t : Iic u.val) :
+    let inc := fun v : Iic u.val => (⟨v.val, v.property.trans u.property⟩ : Iic T)
+    IntegrableOn (fun v => F (inc v)) (Ioc s t) (occupationTimeMeasure u.val) ∧
+      (∫ v in Ioc s t, F (inc v) ∂occupationTimeMeasure u.val) =
         ∫ v in Ioc (inc s) (inc t), F v ∂occupationTimeMeasure T := by
-  let inc := fun v : Iic u.1 => (⟨v.1, v.2.trans u.2⟩ : Iic T)
-  have hi : Continuous inc := continuous_subtype_val.subtype_mk _
-  have hinj : Function.Injective inc := fun v w h => Subtype.ext (congrArg (fun t : Iic T => t.1) h)
+  let inc := fun v : Iic u.val => (⟨v.val, v.property.trans u.property⟩ : Iic T)
+  have hi : Continuous inc := continuous_subtypeVal.subtype_mk _
+  have hinj : Function.Injective inc :=
+      fun v w h => Subtype.ext (congrArg (fun t : Iic T => t.val) h)
   have he := (hi.isClosedEmbedding hinj).measurableEmbedding.integral_map
-    (μ := occupationTimeMeasure u.1) ((Ioc (inc s) (inc t)).indicator F)
+    (μ := occupationTimeMeasure u.val) ((Ioc (inc s) (inc t)).indicator F)
   rw [occupationTimeMeasure_restrictHorizon_map u] at he
   refine ⟨(hF.comp hi).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _), ?_⟩
   have hs : Ioc (inc s) (inc t) ∩ Iic u = Ioc (inc s) (inc t) :=
-    inter_eq_left.mpr (fun _ hv => hv.2.trans (show inc t ≤ u from t.2))
+    inter_eq_left.mpr (fun _ hv => hv.2.trans (show inc t ≤ u from t.property))
   calc
-    _ = ∫ v : Iic u.1, (Ioc (inc s) (inc t)).indicator F (inc v) ∂occupationTimeMeasure u.1 := by
+    _ = ∫ v : Iic u.val, (Ioc (inc s) (inc t)).indicator F (inc v) ∂occupationTimeMeasure
+        u.val := by
       rw [← integral_indicator measurableSet_Ioc]
       exact integral_congr_ae (Eventually.of_forall (fun _ => rfl))
     _ = _ := he.symm.trans (by rw [integral_indicator measurableSet_Ioc, Measure.restrict_restrict
@@ -580,44 +590,45 @@ theorem density_product_representation_of_ito {Ω ι : Type*} {mΩ : MeasurableS
   [DecidableEq ι] {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P
     : Measure Ω} {a : Matrix ι ι ℝ} {B : Iic T → Ω → EuclideanSpace ℝ ι} (hB : IsBrownianVectorOn ℱ
       a T B P) (M Y : Iic T → Ω → ℝ) (hMa : ∀ u,
-    Measurable[ℱ u.1] (M u)) (hYa : ∀ u, Measurable[ℱ u.1] (Y u)) (hMc : ∀ᵐ ω ∂P, Continuous (fun u
+    Measurable[ℱ u.val] (M u)) (hYa : ∀ u, Measurable[ℱ u.val] (Y u)) (hMc : ∀ᵐ ω ∂P, Continuous
+        (fun u
       => M u ω)) (H K : ι → Iic T → Ω → ℝ) (hHa : ∀ i u,
-    Measurable[ℱ u.1] (H i u)) (hKa : ∀ i u, Measurable[ℱ u.1] (K i u)) (hHc : ∀ i, ∀ᵐ ω ∂P,
+    Measurable[ℱ u.val] (H i u)) (hKa : ∀ i u, Measurable[ℱ u.val] (K i u)) (hHc : ∀ i, ∀ᵐ ω ∂P,
       Continuous (fun u => H i u ω)) (hKc : ∀ i, ∀ᵐ ω ∂P,
     Continuous (fun u => K i u ω)) (f g r q : ι → elementaryIntegralDomain ℱ T P) (I J U V : ι → Iic
       T → Ω → ℝ) (hI : ∀ i,
     IsContinuousBrownianIntegral hB i (f i) (I i)) (hJ : ∀ j, IsContinuousBrownianIntegral hB j (g
       j) (J j)) (hU : ∀ i, IsContinuousBrownianIntegral
     hB i (r i) (U i)) (hV : ∀ j, IsContinuousBrownianIntegral hB j (q j) (V j)) (hf : ∀ i,
-      ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, (f i).1 z
-    = H i ⟨z.1, hz⟩ z.2) (hg : ∀ j, ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, (g j).1 z
+      ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, (f i).val z
+    = H i ⟨z.1, hz⟩ z.2) (hg : ∀ j, ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, (g j).val z
       = K j ⟨z.1, hz⟩ z.2) (hr : ∀ i, ∀ᵐ z
-    ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, (r i).1 z = Y ⟨z.1, hz⟩ z.2 * H i ⟨z.1,
+    ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, (r i).val z = Y ⟨z.1, hz⟩ z.2 * H i ⟨z.1,
       hz⟩ z.2) (hq : ∀ j, ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz :
-    z.1 ≤ T, (q j).1 z = M ⟨z.1, hz⟩ z.2 * K j ⟨z.1, hz⟩ z.2) (hYc : ∀ᵐ ω ∂P, Continuous (fun u
+    z.1 ≤ T, (q j).val z = M ⟨z.1, hz⟩ z.2 * K j ⟨z.1, hz⟩ z.2) (hYc : ∀ᵐ ω ∂P, Continuous (fun u
       => Y u ω)) (D : Iic T → Ω → ℝ) (hMe : ∀ᵐ ω ∂P, ∀ s t :
     Iic T, s ≤ t → M t ω - M s ω = ∑ i, (I i t ω - I i s ω)) (hYe : ∀ᵐ ω ∂P, Integrable (fun u
       => D u ω) (occupationTimeMeasure T) ∧ ∀ s t : Iic T, s
     ≤ t → Y t ω - Y s ω = (∑ j, (J j t ω - J j s ω)) + ∫ u in Ioc s t, D u ω ∂occupationTimeMeasure
       T) (hDc : ∀ᵐ ω ∂P, Continuous (fun u => D u ω))
     (hcancel : ∀ᵐ ω ∂P, ∀ u, M u ω * D u ω + ∑ i, ∑ j, a i j * (H i u ω * K j u ω) = 0) : ∀ u,
-      (fun ω => M u ω * Y u ω) =ᵐ[P] fun ω => M ⟨0, T.2⟩ ω *
-    Y ⟨0, T.2⟩ ω + (∑ i, U i u ω) + ∑ j, V j u ω := by
+      (fun ω => M u ω * Y u ω) =ᵐ[P] fun ω => M ⟨0, T.val_nonneg⟩ ω *
+    Y ⟨0, T.val_nonneg⟩ ω + (∑ i, U i u ω) + ∑ j, V j u ω := by
   have : IsProbabilityMeasure P := hB.probability
   intro u
-  let inc := fun v : Iic u.1 => (⟨v.1, v.2.trans u.2⟩ : Iic T)
-  have hi : Continuous inc := continuous_subtype_val.subtype_mk _
-  have hY' : ∀ᵐ ω ∂P, Integrable (fun v => D (inc v) ω) (occupationTimeMeasure u.1) ∧
-      ∀ s t : Iic u.1, s ≤ t → Y (inc t) ω - Y (inc s) ω =
+  let inc := fun v : Iic u.val => (⟨v.val, v.property.trans u.property⟩ : Iic T)
+  have hi : Continuous inc := continuous_subtypeVal.subtype_mk _
+  have hY' : ∀ᵐ ω ∂P, Integrable (fun v => D (inc v) ω) (occupationTimeMeasure u.val) ∧
+      ∀ s t : Iic u.val, s ≤ t → Y (inc t) ω - Y (inc s) ω =
         (∑ j, (J j (inc t) ω - J j (inc s) ω)) + ∫ v in Ioc s t, D (inc v) ω ∂occupationTimeMeasure
-          u.1 := by
+          u.val := by
     filter_upwards [hYe, hDc] with ω hy hc
     refine ⟨(hc.comp hi).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _), ?_⟩
     intro s t hst
     have hh := hy.2 (inc s) (inc t) hst
     rw [← (setIntegral_restrictHorizon u (fun v => D v ω) hc s t).2] at hh
     exact hh
-  have ht := ito_density_product_terminal (hB.restrict_provider u.2)
+  have ht := ito_density_product_terminal (hB.restrict_provider u.property)
     (fun v => M (inc v)) (fun v => Y (inc v)) (fun v => hMa (inc v)) (fun v => hYa (inc v))
     (hMc.mono (fun _ hc => hc.comp hi))
     (fun i v => H i (inc v)) (fun j v => K j (inc v)) (fun i v => hHa i (inc v)) (fun j v => hKa j
@@ -639,21 +650,22 @@ theorem density_product_representation_of_ito {Ω ι : Type*} {mΩ : MeasurableS
     (hYc.mono (fun _ hc => hc.comp hi)) (fun v => D (inc v))
     (hMe.mono (fun ω hm s t hst => hm (inc s) (inc t) hst)) hY'
   filter_upwards [ht, hcancel] with ω htω hc
-  have hCov : Integrable (fun v : Iic u.1 => ∑ i, ∑ j,
-      a i j * (H i (inc v) ω * K j (inc v) ω)) (occupationTimeMeasure u.1) :=
+  have hCov : Integrable (fun v : Iic u.val => ∑ i, ∑ j,
+      a i j * (H i (inc v) ω * K j (inc v) ω)) (occupationTimeMeasure u.val) :=
     integrable_finsetSum _ (fun i _ => integrable_finsetSum _ (fun j _ => htω.2.1 i j))
-  have hz : (∫ v, M (inc v) ω * D (inc v) ω ∂occupationTimeMeasure u.1) +
-      (∑ i, ∑ j, ∫ v, a i j * (H i (inc v) ω * K j (inc v) ω) ∂occupationTimeMeasure u.1) = 0 := by
+  have hz : (∫ v, M (inc v) ω * D (inc v) ω ∂occupationTimeMeasure u.val) +
+      (∑ i, ∑ j, ∫ v, a i j * (H i (inc v) ω * K j (inc v) ω) ∂occupationTimeMeasure u.val) =
+          0 := by
     calc
       _ = ∫ v, M (inc v) ω * D (inc v) ω + ∑ i, ∑ j,
-          a i j * (H i (inc v) ω * K j (inc v) ω) ∂occupationTimeMeasure u.1 := by
+          a i j * (H i (inc v) ω * K j (inc v) ω) ∂occupationTimeMeasure u.val := by
         rw [integral_add htω.1 hCov, integral_finsetSum _ (fun i _ =>
           integrable_finsetSum _ (fun j _ => htω.2.1 i j))]
         congr 1
         exact Finset.sum_congr rfl (fun i _ => (integral_finsetSum _ (fun j _ => htω.2.1 i j)).symm)
       _ = 0 := integral_eq_zero_of_ae (Eventually.of_forall (fun v => hc (inc v)))
   have hh := htω.2.2
-  change M u ω * Y u ω - M ⟨0, T.2⟩ ω * Y ⟨0, T.2⟩ ω = _ at hh
+  change M u ω * Y u ω - M ⟨0, T.val_nonneg⟩ ω * Y ⟨0, T.val_nonneg⟩ ω = _ at hh
   linarith only [hh, hz]
 
 end PathLaws

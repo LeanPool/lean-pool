@@ -869,7 +869,7 @@ def letterFullOrderFlux (L : CycleLetter ι h D) (κ : σ → ℕ) (b : ι → �
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem letterAdmissibleFlux_eq_fullOrderFlux (L : CycleLetter ι h D)
     (κ : σ → ℕ) (a : σ) (b : ι → σ) (v : ι)
-    (hc : ∀ u (o : Finset.Icc 2 D), L.edge v u o ≠ [] → κ a + o.1 ≤ κ (b u) + 2)
+    (hc : ∀ u (o : Finset.Icc 2 D), L.edge v u o ≠ [] → κ a + o.val ≤ κ (b u) + 2)
     (lo : ℕ) (X₀ : Vec 2) (δ : ℝ)
     (W : ∀ u, PlaneHk Set.univ (κ (b u) + 1) (h u)) (t : ℝ) (z : Vec 2) :
     Weighted.letterAdmissibleFlux L κ a b v lo X₀ δ W t z =
@@ -892,8 +892,8 @@ theorem letterAdmissibleFlux_eq_fullOrderFlux (L : CycleLetter ι h D)
       ∑ o : admissibleOrders κ D a (b u), f o := by
     apply Finset.sum_congr rfl
     intro o _
-    have ho := Finset.mem_filter.mp o.2
-    have hr : o.1 - 1 ≤ κ (b u) + 1 :=
+    have ho := Finset.mem_filter.mp o.property
+    have hr : o.val - 1 ≤ κ (b u) + 1 :=
       (Nat.le_add_left _ _).trans (Weighted.admissible_letter_source_reserve κ D a (b u) o)
     simp only [f, dite_eq_left ho.1, planeJetOrder, dite_eq_left hr,
       Weighted.admissibleLetterOrder, Weighted.admissibleLetterSourceIndex,

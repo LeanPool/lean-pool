@@ -123,7 +123,7 @@ theorem isOpenEmbedding_cantorWindow {a b : ℝ} (ha : a ∉ cantorSet) (hb : b 
     Topology.IsOpenEmbedding (fun x : cantorWindow a b ↦ (⟨x, x.property.1⟩ : cantorSet)) := by
   let j : cantorWindow a b → cantorSet := fun x ↦ ⟨x, x.property.1⟩
   have hj : Topology.IsEmbedding j := Topology.IsEmbedding.of_comp
-    (continuous_subtype_val.subtype_mk _) continuous_subtype_val Topology.IsEmbedding.subtypeVal
+    (continuous_subtypeVal.subtype_mk _) continuous_subtypeVal Topology.IsEmbedding.subtypeVal
   refine ⟨hj, ?_⟩
   have he : range j = (Subtype.val : cantorSet → ℝ) ⁻¹' Ioo a b := by
     ext x
@@ -133,7 +133,7 @@ theorem isOpenEmbedding_cantorWindow {a b : ℝ} (ha : a ∉ cantorSet) (hb : b 
     · intro hx
       exact ⟨⟨x, x.property, hx.1.le, hx.2.le⟩, rfl⟩
   rw [he]
-  exact isOpen_Ioo.preimage continuous_subtype_val
+  exact isOpen_Ioo.preimage continuous_subtypeVal
 
 /-- Local density in the actual carrier supplies the prescribed traces in a smaller window. -/
 theorem local_trace_in_window {δ : Set carrier} {a b l r c d : ℝ}
@@ -150,7 +150,7 @@ theorem local_trace_in_window {δ : Set carrier} {a b l r c d : ℝ}
     ((isOpenEmbedding_cantorWindow ha hb).isOpenMap.prodMap (Homeomorph.refl _).isOpenMap)
   let e : cantorWindow a b × OpenVerticalHeight → cantorWindow a b × ℝ :=
     Prod.map id Subtype.val
-  have he : Continuous e := continuous_id.prodMap continuous_subtype_val
+  have he : Continuous e := continuous_id.prodMap continuous_subtypeVal
   intro p hp
   let z : cantorWindow a b × OpenVerticalHeight :=
     (p.1, ⟨p.2, lt_of_le_of_lt hc hp.1, lt_of_lt_of_le hp.2 hd⟩)

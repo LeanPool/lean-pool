@@ -581,10 +581,10 @@ lemma payoff_clopen : IsClopen (game hyp).payoff := by
     (fun x ↦ ∃ h, WinningCondition x h) ∘ Stream'.take (2 * k + 2)
   suffices Continuous f by
     constructor
-    · convert IsClosed.preimage continuous_subtype_val
+    · convert IsClosed.preimage continuous_subtypeVal
         (IsClosed.preimage this (isClosed_discrete ({true} : Set Bool)))
       ext; simp [- game_payoff, - game_tree, wins_iff_answer, f]
-    · convert IsOpen.preimage continuous_subtype_val
+    · convert IsOpen.preimage continuous_subtypeVal
         (IsOpen.preimage this (isOpen_discrete ({true} : Set Bool)))
       ext; simp [- game_payoff, - game_tree, wins_iff_answer, f]
   --TODO generalize, how to phrase?

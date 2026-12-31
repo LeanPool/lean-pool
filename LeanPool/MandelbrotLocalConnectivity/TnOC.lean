@@ -42,7 +42,7 @@ lemma hdat_bet {y : M} (hp0 : 0 < p) (A : Lev.Dat Rb c p y U V N ψ β)
   exact
     ⟨A.mem, A.fix,
       conn_pull (K_compact hyps.riem hp0 A.ql) (A.cont.mono A.sub) (A.inj.mono A.sub)
-        (by rw [A.img]; exact hyps.mcm.beta y y.2 _ A.land) A.mem,
+        (by rw [A.img]; exact hyps.mcm.beta y y.property _ A.land) A.mem,
       fun i k hik hk => A.rule i (hik.trans hk) k hk hik.ne, 0, d, h1, h2,
       not_disjoint_iff.2 ⟨β, ⟨β, A.mem, rfl⟩, ⟨β, A.mem, h3⟩⟩⟩
 
@@ -89,7 +89,7 @@ lemma hdat_of_dis {y : M} (hn : 0 < n) (h : HRes c n y) (hQ : QL (f c)^[n] U V)
   obtain ⟨N, ψ, H, a1, a2, a3, a4, a5, a6, a7, a8, a9⟩ := kH
   have himg : ψ '' Kf (f c)^[n] U = fill (y : ℂ) := a8
   have hT := topQL hQ
-  obtain ⟨w, w1, w2, -⟩ := itf.ray_zero y.2
+  obtain ⟨w, w1, w2, -⟩ := itf.ray_zero y.property
   have hwK : w ∈ fill (y : ℂ) :=
     by
     refine (Bornology.isBounded_singleton (x := w)).subset ?_
@@ -135,7 +135,7 @@ lemma hdat_img {x y : M} {U' V' N₂ : Set ℂ} {φ : ℂ → ℂ} {β' : ℂ} (
     (A : HDat c n x U V N ψ β) (B : HDat x q y U' V' N₂ φ β') :
     Kn c (n * q) ⊆ Kf (f c)^[n] U ∧ ψ '' Kn c (n * q) = Kf (f x)^[q] U' :=
   by
-  obtain ⟨W, W', N₃, γ, D, h1, h2, h3, h4, h5⟩ := dat_comp hn hq x.2 y.2 A.dat B.dat
+  obtain ⟨W, W', N₃, γ, D, h1, h2, h3, h4, h5⟩ := dat_comp hn hq x.property y.property A.dat B.dat
   have hp : 0 < n * q := Nat.mul_pos hn (by omega)
   have e : Kn c (n * q) = Kf (f c)^[n * q] W :=
     kn_of hp (ql_of_top hyps.riem hp D.ql) D.zero D.conn
@@ -294,13 +294,13 @@ theorem small (hT : Tun.DHT) : SmallP T (KK T)
   compact v y
     h := by
     rcases S.off h with rfl | ⟨w, i, rfl, h1⟩
-    · exact fill_compact y.2
+    · exact fill_compact y.property
     · obtain ⟨U, V, N, ψ, β, D, e, -⟩ := S.hdat hT w i h1
       rw [e]; exact K_compact hyps.riem (wordPeriod_pos _) D.dat.ql
   conn v y
     h := by
     rcases S.off h with rfl | ⟨w, i, rfl, h1⟩
-    · exact fill_connected y.2
+    · exact fill_connected y.property
     · obtain ⟨U, V, N, ψ, β, D, e, -⟩ := S.hdat hT w i h1
       rw [e]; exact D.dat.conn
   full v y
@@ -317,7 +317,7 @@ theorem small (hT : Tun.DHT) : SmallP T (KK T)
   zero_mem v y
     h := by
     rcases S.off h with rfl | ⟨w, i, rfl, h1⟩
-    · exact zero_fill y.2
+    · exact zero_fill y.property
     · obtain ⟨U, V, N, ψ, β, D, e, -⟩ := S.hdat hT w i h1
       rw [e]; exact D.dat.zero
   cyc v y

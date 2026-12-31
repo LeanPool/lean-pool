@@ -399,11 +399,11 @@ theorem measurable_coreLocalEnergyR {ℓ : ℝ} {σ : Vec d} {Θ : ℝ} (hΘ : 1
   have hGmeas : MeasurableSet G := measurableSet_coreGoodSet ℓ σ Θ k m
   have hSlice : ∀ ω : ↥G,
       AEEQuantitativeEllipticSlice V (thetaSliceLevel Θ) ((ω : RegCoeffField d)).toFun :=
-    fun ω => aeeSlice_coreWindow_of_mem_coreGoodSet ω.2
+    fun ω => aeeSlice_coreWindow_of_mem_coreGoodSet ω.property
   have hEntry : ∀ (i j : Fin d) {φ : Vec d → ℝ}, IsProbeR φ →
       Function.support φ ⊆ V →
       Measurable (fun ω : ↥G => entryTestR i j φ (ω : RegCoeffField d)) :=
-    fun i j φ hφ _ => (measurable_entryTestR i j hφ).comp measurable_subtype_coe
+    fun i j φ hφ _ => (measurable_entryTestR i j hφ).comp measurable_subtypeVal
   have hEntrySmooth : ∀ (i j : Fin d) {φ : Vec d → ℝ},
       ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ → tsupport φ ⊆ V →
       Measurable (fun ω : ↥G => entryTestR i j φ (ω : RegCoeffField d)) := by
@@ -435,7 +435,7 @@ theorem measurable_coreLocalEnergyR {ℓ : ℝ} {σ : Vec d} {Θ : ℝ} (hΘ : 1
                       * toFullBlockMat (blockCoeffField ((ω : RegCoeffField d)).toFun x) α β
                     ∂volume := by
       funext ω
-      exact coreLocalEnergy_eq_corridorPiece_add_sum hΘ X hX ω.2
+      exact coreLocalEnergy_eq_corridorPiece_add_sum hΘ X hX ω.property
     rw [hrw]
     refine measurable_const.add ?_
     refine Finset.measurable_sum _ (fun α _ => Finset.measurable_sum _ (fun β _ => ?_))
@@ -465,7 +465,7 @@ noncomputable def phaseSplitEnergyR (ℓ : ℝ) (σ : Vec d) (Θ : ℝ) (m : ℤ
     (y : {k // k ∈ K} → RegCoeffField d) : ℝ :=
   (volume (cubeSet (originCube d m))).toReal⁻¹ *
     (corridorConst ℓ σ (cubeSet (originCube d m)) X
-      + ∑ k : {k // k ∈ K}, coreLocalEnergyR ℓ σ Θ m X k.1 (y k))
+      + ∑ k : {k // k ∈ K}, coreLocalEnergyR ℓ σ Θ m X k.val (y k))
 
 theorem measurable_phaseSplitEnergyR {ℓ : ℝ} {σ : Vec d} {Θ : ℝ} (hΘ : 1 ≤ Θ)
     {m : ℤ} (X : BlockState d)
@@ -475,21 +475,21 @@ theorem measurable_phaseSplitEnergyR {ℓ : ℝ} {σ : Vec d} {Θ : ℝ} (hΘ : 
   unfold phaseSplitEnergyR
   refine measurable_const.mul (measurable_const.add ?_)
   refine Finset.measurable_sum _ (fun k _ => ?_)
-  exact (measurable_coreLocalEnergyR hΘ X hX k.1).comp (measurable_pi_apply k)
+  exact (measurable_coreLocalEnergyR hΘ X hX k.val).comp (measurable_pi_apply k)
 
 /-- On tuples of good coordinates the carrier split observable agrees with the
 raw split observable of the underlying fields. -/
 theorem phaseSplitEnergyR_eq_of_good {ℓ : ℝ} {σ : Vec d} {Θ : ℝ} {m : ℤ}
     (X : BlockState d) {K : Finset (Fin d → ℤ)}
     {y : {k // k ∈ K} → RegCoeffField d}
-    (hy : ∀ k : {k // k ∈ K}, y k ∈ coreGoodSet ℓ σ Θ k.1 m) :
+    (hy : ∀ k : {k // k ∈ K}, y k ∈ coreGoodSet ℓ σ Θ k.val m) :
     phaseSplitEnergyR ℓ σ Θ m X K y
       = phaseSplitEnergy ℓ σ Θ (cubeSet (originCube d m)) X K
           (fun k => (y k).toFun) := by
   unfold phaseSplitEnergyR phaseSplitEnergy
-  have hsum : (∑ k : {k // k ∈ K}, coreLocalEnergyR ℓ σ Θ m X k.1 (y k))
+  have hsum : (∑ k : {k // k ∈ K}, coreLocalEnergyR ℓ σ Θ m X k.val (y k))
       = ∑ k : {k // k ∈ K},
-          coreLocalEnergy ℓ σ Θ (coreBox ℓ σ k.1 ∩ cubeSet (originCube d m)) X
+          coreLocalEnergy ℓ σ Θ (coreBox ℓ σ k.val ∩ cubeSet (originCube d m)) X
             (y k).toFun :=
     Finset.sum_congr rfl (fun k _ => coreLocalEnergyR_of_mem (hy k))
   rw [hsum]
@@ -516,7 +516,7 @@ one. -/
 theorem rawPhaseObservableR_eq_of_good {ℓ : ℝ} {σ : Vec d} {Θ : ℝ} {m : ℤ}
     (P : BlockVec d) {K : Finset (Fin d → ℤ)}
     {y : {k // k ∈ K} → RegCoeffField d}
-    (hy : ∀ k : {k // k ∈ K}, y k ∈ coreGoodSet ℓ σ Θ k.1 m) :
+    (hy : ∀ k : {k // k ∈ K}, y k ∈ coreGoodSet ℓ σ Θ k.val m) :
     rawPhaseObservableR ℓ σ Θ m P K y
       = rawPhaseObservable ℓ σ Θ m P K (fun k => (y k).toFun) := by
   unfold rawPhaseObservableR rawPhaseObservable
@@ -553,7 +553,7 @@ raw clamped observable of the underlying fields. -/
 theorem clampedPhaseObservableR_eq_of_good {ℓ : ℝ} {σ : Vec d} {Θ : ℝ} {m : ℤ}
     (P : BlockVec d) {K : Finset (Fin d → ℤ)}
     {y : {k // k ∈ K} → RegCoeffField d}
-    (hy : ∀ k : {k // k ∈ K}, y k ∈ coreGoodSet ℓ σ Θ k.1 m) :
+    (hy : ∀ k : {k // k ∈ K}, y k ∈ coreGoodSet ℓ σ Θ k.val m) :
     clampedPhaseObservableR ℓ σ Θ m P K y
       = clampedPhaseObservable ℓ σ Θ m P K (fun k => (y k).toFun) := by
   unfold clampedPhaseObservableR clampedPhaseObservable
@@ -605,7 +605,7 @@ theorem clampedPhaseObservableR_restrict_eq_of_field [NeZero d]
       = phaseObservable ℓ σ m P b.toFun := by
   have hy : ∀ k : {k // k ∈ K},
       restrictReg (coreBox ℓ σ k.val) (measurableSet_coreBox ℓ σ k.val) b
-        ∈ coreGoodSet ℓ σ Θ k.1 m :=
+        ∈ coreGoodSet ℓ σ Θ k.val m :=
     fun k => restrictReg_mem_coreGoodSet hbell
   have hraw : rawPhaseObservableR ℓ σ Θ m P K
       (fun k : {k // k ∈ K} =>

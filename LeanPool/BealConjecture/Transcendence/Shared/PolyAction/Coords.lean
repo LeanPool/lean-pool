@@ -93,7 +93,7 @@ variable [CommSemiring R] [CommSemiring S]
 def coeffVec (d : ℕ) : MvPolynomial σ R →ₗ[R] (Mon σ d → R) where
   toFun p m := coeff m.val p
   map_add' p q := by funext m; simp [coeff_add_apply]
-  map_smul' a p := by funext m; simp
+  map_smul' a p := by funext m; exact coeff_smul_apply m.val a p
 
 lemma coeffVec_apply (m : Mon σ d) (p : MvPolynomial σ R) : coeffVec d p m = coeff m.val p :=
   rfl

@@ -99,9 +99,9 @@ lemma coeff_X0_mul_xy (m : ℕ) (A : Polynomial ℂ) (a b : ℕ) :
   rw [X0_mul_xy, coeff_sum]
   simp only [coeff_monomial, exponent_inj]
   rw [Finset.sum_eq_single b]
-  · by_cases h : a = m + b <;> simp [h, eq_comm]
+  · by_cases h : a = m + b <;> simp [h]
   · intro k _ hk
-    simp [hk]
+    simp [hk.symm]
   · intro hb
     rw [Polynomial.notMem_support_iff] at hb
     simp [hb]
@@ -113,9 +113,9 @@ lemma coeff_X1_mul_xy (m : ℕ) (A : Polynomial ℂ) (a b : ℕ) :
   rw [X1_mul_xy, coeff_sum]
   simp only [coeff_monomial, exponent_inj]
   rw [Finset.sum_eq_single a]
-  · by_cases h : b = m + a <;> simp [h, eq_comm]
+  · by_cases h : b = m + a <;> simp [h]
   · intro k _ hk
-    simp [hk]
+    simp [hk.symm]
   · intro ha
     rw [Polynomial.notMem_support_iff] at ha
     simp [ha]
@@ -189,7 +189,7 @@ lemma swap_mem {P : BPoly}
   exact hsymm _ _ (by rwa [← exponent_self s])
 
 lemma support_nonempty {P : BPoly} (hP : P ≠ 0) : P.support.Nonempty :=
-  Finset.nonempty_iff_ne_empty.mpr fun h => hP (support_eq_empty.mp h)
+  Finset.ne_empty_iff_nonempty.mp fun h => hP (support_eq_empty.mp h)
 
 /-- An irreducible `P` with `degreeOf 0 P = n ≥ 2` is not a polynomial in `XY`. -/
 lemma not_diagonal {n : ℕ} {P : BPoly} (h2 : 2 ≤ n) (hX : P.degreeOf 0 = n)
@@ -266,7 +266,7 @@ lemma partA_coeff (m : ℕ) {n : ℕ} {P : BPoly} (hX : P.degreeOf 0 = n) (k : �
     (partA m n P).coeff k = P.coeff (exponent (m + k) k) := by
   classical
   simp only [partA, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Finsupp.single_apply,
-    Finset.sum_ite_eq', Finset.mem_range]
+    Finset.sum_ite_eq, Finset.mem_range]
   split_ifs with hk
   · rfl
   · exact (coeff_eq_zero_of_X_gt hX (by omega)).symm
@@ -275,7 +275,7 @@ lemma partB_coeff (m : ℕ) {n : ℕ} {P : BPoly} (hY : P.degreeOf 1 = n) (k : �
     (partB m n P).coeff k = P.coeff (exponent k (m + k)) := by
   classical
   simp only [partB, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Finsupp.single_apply,
-    Finset.sum_ite_eq', Finset.mem_range]
+    Finset.sum_ite_eq, Finset.mem_range]
   split_ifs with hk
   · rfl
   · exact (coeff_eq_zero_of_Y_gt hY (by omega)).symm

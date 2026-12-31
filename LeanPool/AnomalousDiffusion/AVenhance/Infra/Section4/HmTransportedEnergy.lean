@@ -413,34 +413,34 @@ theorem hm_transported_norm_continuous_of_joint
       Set.Ioi (0 : ℝ) ×ˢ (Set.univ : Set (Vec 2)) := by
     intro p hp
     exact ⟨lt_of_lt_of_le ha hp.1.1, mem_univ _⟩
-  have hjoint : Continuous (fun p : K × Vec 2 => comp (p.1.1, p.2)) := by
-    have hmap : Continuous (fun p : K × Vec 2 => (p.1.1, p.2)) := by fun_prop
+  have hjoint : Continuous (fun p : K × Vec 2 => comp (p.1.val, p.2)) := by
+    have hmap : Continuous (fun p : K × Vec 2 => (p.1.val, p.2)) := by fun_prop
     exact (hComp.mono hKprod).comp_continuous hmap
-      (fun p => ⟨p.1.2, mem_univ _⟩)
+      (fun p => ⟨p.1.property, mem_univ _⟩)
   have hparam : Continuous (fun t : K =>
-      ∫ x in HmTransportedEnergy.hmEnergyClosedCube, comp (t.1, x) ^ 2) :=
+      ∫ x in HmTransportedEnergy.hmEnergyClosedCube, comp (t.val, x) ^ 2) :=
     continuous_parametric_integral_of_continuous
-      (f := fun (t : K) (x : Vec 2) => comp (t.1, x) ^ 2)
+      (f := fun (t : K) (x : Vec 2) => comp (t.val, x) ^ 2)
       (by
-        change Continuous (fun p : K × Vec 2 => comp (p.1.1, p.2) ^ 2)
+        change Continuous (fun p : K × Vec 2 => comp (p.1.val, p.2) ^ 2)
         exact hjoint.pow 2)
       HmTransportedEnergy.hmEnergyClosedCube_compact
   have henergyEq (t : K) :
-      (∫ x in HmTransportedEnergy.hmEnergyClosedCube, comp (t.1, x) ^ 2) =
-        AVenhance.l2NormSq (F t.1) := by
-    have htpos : 0 < t.1 := lt_of_lt_of_le ha t.2.1
+      (∫ x in HmTransportedEnergy.hmEnergyClosedCube, comp (t.val, x) ^ 2) =
+        AVenhance.l2NormSq (F t.val) := by
+    have htpos : 0 < t.val := lt_of_lt_of_le ha t.property.1
     calc
-      _ = ∫ x in AVenhance.unitCube, comp (t.1, x) ^ 2 := by
+      _ = ∫ x in AVenhance.unitCube, comp (t.val, x) ^ 2 := by
         exact setIntegral_congr_set HmTransportedEnergy.hmEnergy_unitCube_ae_eq_closedCube.symm
-      _ = AVenhance.l2NormSq (F t.1) :=
-        HmTransportedEnergy.hmEnergy_comp_integral_eq_at X (hFper t.1 htpos)
+      _ = AVenhance.l2NormSq (F t.val) :=
+        HmTransportedEnergy.hmEnergy_comp_integral_eq_at X (hFper t.val htpos)
   have henergyCont : ContinuousOn
       (fun t => AVenhance.l2NormSq (F t)) K := by
     rw [continuousOn_iff_continuous_domRestrict]
-    change Continuous (fun t : K => AVenhance.l2NormSq (F t.1))
+    change Continuous (fun t : K => AVenhance.l2NormSq (F t.val))
     have heq : (fun t : K =>
-        ∫ x in HmTransportedEnergy.hmEnergyClosedCube, comp (t.1, x) ^ 2) =
-          fun t => AVenhance.l2NormSq (F t.1) := by
+        ∫ x in HmTransportedEnergy.hmEnergyClosedCube, comp (t.val, x) ^ 2) =
+          fun t => AVenhance.l2NormSq (F t.val) := by
       funext t
       exact henergyEq t
     rw [← heq]
@@ -520,31 +520,31 @@ theorem hm_transported_energy_ftc
         Set.Ioi (0 : ℝ) ×ˢ (Set.univ : Set (Vec 2)) :=
       Set.prod_mono hKpos (Set.Subset.refl _)
     have hg : Continuous
-        (fun p : K × Vec 2 => 2 * comp (p.1.1, p.2) * compSource (p.1.1, p.2)) := by
-      have hmap : Continuous (fun p : K × Vec 2 => (p.1.1, p.2)) := by fun_prop
+        (fun p : K × Vec 2 => 2 * comp (p.1.val, p.2) * compSource (p.1.val, p.2)) := by
+      have hmap : Continuous (fun p : K × Vec 2 => (p.1.val, p.2)) := by fun_prop
       exact (hCompDeriv.mono hKprod).comp_continuous hmap
-        (fun p => ⟨p.1.2, mem_univ _⟩)
+        (fun p => ⟨p.1.property, mem_univ _⟩)
     have hclosed : IsCompact HmTransportedEnergy.hmEnergyClosedCube :=
         HmTransportedEnergy.hmEnergyClosedCube_compact
     have hparam : Continuous (fun s : K =>
         ∫ x in HmTransportedEnergy.hmEnergyClosedCube,
-          2 * comp (s.1, x) * compSource (s.1, x)) :=
+          2 * comp (s.val, x) * compSource (s.val, x)) :=
       continuous_parametric_integral_of_continuous
         (f := fun (s : K) (x : Vec 2) =>
-          2 * comp (s.1, x) * compSource (s.1, x)) hg hclosed
+          2 * comp (s.val, x) * compSource (s.val, x)) hg hclosed
     have heq (s : K) :
-        (∫ x in AVenhance.unitCube, 2 * comp (s.1, x) * compSource (s.1, x)) =
-          ∫ x in HmTransportedEnergy.hmEnergyClosedCube, 2 * comp (s.1, x) * compSource (s.1, x)
+        (∫ x in AVenhance.unitCube, 2 * comp (s.val, x) * compSource (s.val, x)) =
+          ∫ x in HmTransportedEnergy.hmEnergyClosedCube, 2 * comp (s.val, x) * compSource (s.val, x)
               := by
       exact setIntegral_congr_set HmTransportedEnergy.hmEnergy_unitCube_ae_eq_closedCube
     have heqFun :
-        (fun s : K => energyCompDeriv s.1) = fun s =>
-          ∫ x in HmTransportedEnergy.hmEnergyClosedCube, 2 * comp (s.1, x) * compSource (s.1, x)
+        (fun s : K => energyCompDeriv s.val) = fun s =>
+          ∫ x in HmTransportedEnergy.hmEnergyClosedCube, 2 * comp (s.val, x) * compSource (s.val, x)
               := by
       funext s
       exact heq s
     rw [continuousOn_iff_continuous_domRestrict]
-    change Continuous (fun s : K => energyCompDeriv s.1)
+    change Continuous (fun s : K => energyCompDeriv s.val)
     rw [heqFun]
     exact hparam
   have hprimeIntegrable : IntervalIntegrable energyCompDeriv volume a t :=
@@ -570,30 +570,15 @@ theorem hm_transported_energy_ftc
         AVenhance.unitCube :=
       AVenhance.Infra.Section5.LeftToShow.integrableOn_unitCube_of_continuous
         (hFc.mul hRc)
-    have hFi' : Integrable (fun x => comp (s, x) ^ 2)
-        (volume.restrict AVenhance.unitCube) := by
-      simpa only [IntegrableOn] using hFi
-    have hRi' : Integrable (fun x => compSource (s, x) ^ 2)
-        (volume.restrict AVenhance.unitCube) := by
-      simpa only [IntegrableOn] using hRi
-    have hFRi' : Integrable (fun x => comp (s, x) * compSource (s, x))
-        (volume.restrict AVenhance.unitCube) := by
-      simpa only [IntegrableOn] using hFRi
-    have hcs := AVenhance.Infra.Section5.LeftToShow.integral_mul_le_sqrt_mul_sqrt
-      hFi' hRi' hFRi'
-    have hFiNeg : Integrable (fun x => (-comp (s, x)) ^ 2)
-        (volume.restrict AVenhance.unitCube) := by
-      simpa only [neg_sq] using hFi'
-    have hFRiNeg : Integrable (fun x => -comp (s, x) * compSource (s, x))
-        (volume.restrict AVenhance.unitCube) := by
-      have hneg : IntegrableOn (fun x => -comp (s, x) * compSource (s, x))
-          AVenhance.unitCube :=
-        AVenhance.Infra.Section5.LeftToShow.integrableOn_unitCube_of_continuous
-          (hFc.neg.mul hRc)
-      simpa only [IntegrableOn] using hneg
+    have hcs := AVenhance.Infra.Section5.LeftToShow.integral_mul_le_sqrt_mul_sqrt hFi hRi hFRi
+    have hFiNeg : IntegrableOn (fun x => (-comp (s, x)) ^ 2) AVenhance.unitCube := by
+      simpa only [neg_sq] using hFi
+    have hFRiNeg : IntegrableOn (fun x => -comp (s, x) * compSource (s, x))
+        AVenhance.unitCube :=
+      AVenhance.Infra.Section5.LeftToShow.integrableOn_unitCube_of_continuous (hFc.neg.mul hRc)
     have hcsNeg := AVenhance.Infra.Section5.LeftToShow.integral_mul_le_sqrt_mul_sqrt
-      (f := fun x => -comp (s, x)) (g := fun x => compSource (s, x))
-      hFiNeg hRi' hFRiNeg
+      hFiNeg hRi hFRiNeg
+    simp only [neg_mul, integral_neg, neg_sq] at hcsNeg
     have hcompF := HmTransportedEnergy.hmEnergy_comp_integral_eq X hFper s
     have hcompR := HmTransportedEnergy.hmEnergy_comp_integral_eq (F := source) X hSourcePer s
     have hFs : Real.sqrt (∫ x in AVenhance.unitCube, comp (s, x) ^ 2) ≤ H := by
@@ -608,25 +593,8 @@ theorem hm_transported_energy_ftc
       mul_le_mul hFs hRs (Real.sqrt_nonneg _) hH
     have hcross : |∫ x in AVenhance.unitCube,
         comp (s, x) * compSource (s, x)| ≤ H * D := by
-      have hcrossLo : -(H * D) ≤ ∫ x in AVenhance.unitCube,
-          comp (s, x) * compSource (s, x) := by
-        have hnegInt :
-            (∫ x in AVenhance.unitCube, -comp (s, x) * compSource (s, x)) =
-              -(∫ x in AVenhance.unitCube, comp (s, x) * compSource (s, x)) := by
-          rw [show (fun x : Vec 2 => -comp (s, x) * compSource (s, x)) =
-              fun x => -(comp (s, x) * compSource (s, x)) by
-                funext x; ring,
-            integral_neg]
-        have h := hcsNeg
-        rw [hnegInt] at h
-        have hsqrt :
-            Real.sqrt (∫ x in AVenhance.unitCube, (-comp (s, x)) ^ 2) *
-              Real.sqrt (∫ x in AVenhance.unitCube, compSource (s, x) ^ 2) ≤ H * D := by
-          simpa only [neg_sq] using hprod
-        linarith
-      have hcrossHi : ∫ x in AVenhance.unitCube,
-          comp (s, x) * compSource (s, x) ≤ H * D := hcs.trans hprod
-      exact abs_le.mpr ⟨hcrossLo, hcrossHi⟩
+      refine abs_le.mpr ⟨?_, hcs.trans hprod⟩
+      linarith only [hcsNeg, hprod]
     have heqD : energyCompDeriv s =
         2 * (∫ x in AVenhance.unitCube,
           comp (s, x) * compSource (s, x)) := by

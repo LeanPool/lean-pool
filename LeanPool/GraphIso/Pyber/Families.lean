@@ -222,7 +222,7 @@ theorem IsMinNormal.charSimple {M : Subgroup G} (hM : IsMinNormal M) : CharSimpl
 /-- A subgroup is commutative as a group when its elements commute. -/
 theorem comm_of_mem {M : Subgroup G} (h : ∀ a ∈ M, ∀ b ∈ M, a * b = b * a) :
     ∀ a b : M, a * b = b * a :=
-  fun a b => Subtype.ext (h a a.2 b b.2)
+  fun a b => Subtype.ext (h a a.property b b.property)
 
 instance finite_mulAut [Finite G] : Finite (MulAut G) :=
   Finite.of_injective (fun σ : MulAut G => σ.toEquiv) fun _ _ h => MulEquiv.toEquiv_injective h

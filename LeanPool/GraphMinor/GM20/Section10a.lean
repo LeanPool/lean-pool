@@ -50,12 +50,12 @@ theorem reachable_of_sameComponent {H : (⊤ : SimpleGraph α).Subgraph} {C : Si
     C.Reachable x y := by
   obtain ⟨hp, hq, hr⟩ := sameComponent_iff.mp hxy
   rw [SimpleGraph.reachable_iff_reflTransGen] at hr
-  suffices ∀ z : H.verts, Relation.ReflTransGen H.coe.Adj ⟨x, hp⟩ z → C.Reachable x z.1 from
+  suffices ∀ z : H.verts, Relation.ReflTransGen H.coe.Adj ⟨x, hp⟩ z → C.Reachable x z.val from
     this ⟨y, hq⟩ hr
   intro z hz
   induction hz with
   | refl => exact SimpleGraph.Reachable.refl _
-  | @tail a b _ hab ih => exact ih.trans (h a.1 b.1 hab)
+  | @tail a b _ hab ih => exact ih.trans (h a.val b.val hab)
 
 /-- Graph Minors XX, (10.1) (page 353): "Let* $P = (G, \mu, \Delta)$ *be a free patchwork, and let*
 $C$ *be a subgraph of* $sk(G)$.

@@ -402,10 +402,10 @@ theorem passage_jet_clauses_of_actual_bounds
     (η₀ Q c₀ A tp tf C₀ C₁ : ℝ)
     (hρ : 0 ≤ rhoStar D c₀ m) (hE : 0 ≤ D.eps (m - 1)) (hA : 0 ≤ A)
     (hC₀ : 0 ≤ C₀) (hC₁ : 0 ≤ C₁) (hπ : ∀ v, 0 < G.mass law v)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
-    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.1.root)
-    (XU XH : ℝ → ∀ v : CompIn G.comps, TorusHk (2 * (K + 2)) (ScalarH v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
+    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.val.root)
+    (XU XH : ℝ → ∀ v : CompIn G.comps, TorusHk (2 * (K + 2)) (ScalarH v.val.root))
     (hU : ∀ t ∈ Set.Icc tp tf, ∀ v,
       (XU t v).toFunction.jet (valueIndex2 (2 * (K + 2))) =ᵐ[volume.restrict AVenhance.unitCube]
         fun x => aU t x v)

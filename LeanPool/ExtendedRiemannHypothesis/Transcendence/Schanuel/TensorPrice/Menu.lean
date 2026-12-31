@@ -53,10 +53,10 @@ lemma ext {m n : Menu K S} (h : ∀ x, x ∈ m ↔ x ∈ n) : m = n :=
   SetLike.ext h
 
 open scoped Classical in
-lemma finite (m : Menu K S) : (m : Set (Obj K S)).Finite := m.2
+lemma finite (m : Menu K S) : (m : Set (Obj K S)).Finite := m.finite'
 
 open scoped Classical in
-lemma live (m : Menu K S) : Live (m : Set (Obj K S)) := m.3
+lemma live (m : Menu K S) : Live (m : Set (Obj K S)) := m.live'
 
 open scoped Classical in
 lemma nonempty (m : Menu K S) : (m : Set (Obj K S)).Nonempty :=
@@ -346,9 +346,9 @@ lemma achieve (m : Menu K S) :
   obtain ⟨y,hy,y0⟩ := m.live
   let y' : T := ⟨⟨_,hy⟩,y0⟩
   have : Nonempty T := ⟨y'⟩
-  let f : T → Menu K S := fun x => single x.1 x.2
+  let f : T → Menu K S := fun x => single x.val x.property
   let n := Finset.univ.sup' Finset.univ_nonempty f
-  have mem (z : T) : (z.1 : Obj K S) ∈ n := by
+  have mem (z : T) : (z.val : Obj K S) ∈ n := by
     have le : f z ≤ n := Finset.le_sup' f (Finset.mem_univ _)
     exact le (Set.mem_singleton _)
   have r : R m n := Dominated.tx (by
@@ -360,7 +360,7 @@ lemma achieve (m : Menu K S) :
   dsimp only [n] at k
   rw [Finset.apply_sup'_eq_sup'_comp _ _ hv.sup] at k
   obtain ⟨x,_,e⟩ := Finset.exists_mem_eq_sup' Finset.univ_nonempty (v ∘ f)
-  exact ⟨_, x.1.2, x.2, le_antisymm (k.trans e.le) (single_le hv _ x.1.2)⟩
+  exact ⟨_, x.val.property, x.property, le_antisymm (k.trans e.le) (single_le hv _ x.val.property)⟩
 
 end Menu
 

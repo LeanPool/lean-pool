@@ -74,7 +74,7 @@ def nativeProfileForceRecipientEquiv :
 
 /-- The equivalence preserves the original row partner, not just cardinality. -/
 theorem nativeProfile_force_recipient_equiv_partner (ρ : NativeProfileForceRecipients) :
-    nativeProfileRowPartner (nativeProfileForceRecipientEquiv ρ).1 =
+    nativeProfileRowPartner (nativeProfileForceRecipientEquiv ρ).val =
       nativeProfileRecipientPartner ρ :=
   (nativeProfile_force_row_partner_agrees ρ _
     (List.mem_filter.mp (nativeProfile_forceRecipientRow_mem ρ)).1
@@ -83,18 +83,18 @@ theorem nativeProfile_force_recipient_equiv_partner (ρ : NativeProfileForceReci
 /-- Every selected row occurs once in the original full occurrence-resolved
 Wick list. This prevents a subsequent Finset reindex from changing weights. -/
 theorem nativeProfile_force_selected_count (r : NativeProfileForceSelectedRow) :
-    nativeProfileForceRows.count r.1 = 1 := by
+    nativeProfileForceRows.count r.val = 1 := by
   let ρ := nativeProfileForceRecipientEquiv.symm r
-  have hR : nativeProfileForceRecipientRow ρ = r.1 :=
+  have hR : nativeProfileForceRecipientRow ρ = r.val :=
     congrArg Subtype.val (nativeProfileForceRecipientEquiv.apply_symm_apply r)
   have hEq := forceRecipientRow_spec ρ
   unfold nativeProfilePartnerRows at hEq
   rw [hR] at hEq
-  have hc : r.1 ∈ nativeProfilePartnerRows (nativeProfileRecipientPartner ρ)
+  have hc : r.val ∈ nativeProfilePartnerRows (nativeProfileRecipientPartner ρ)
       nativeProfileForceOccurrenceList.length nativeProfileForceOccurrenceList := by
     rw [← hR]
     exact nativeProfile_forceRecipientRow_mem ρ
-  have hCount := List.count_filter (l := nativeProfileForceRows) (a := r.1)
+  have hCount := List.count_filter (l := nativeProfileForceRows) (a := r.val)
     (p := fun w ↦ w.all (nativeProfilePartnerAtom (nativeProfileRecipientPartner ρ)))
     (List.mem_filter.mp hc).2
   unfold nativeProfileForceRows at hCount ⊢

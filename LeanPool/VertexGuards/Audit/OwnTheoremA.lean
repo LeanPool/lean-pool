@@ -158,7 +158,7 @@ theorem statement_of_main (M : VertexGuards.MainStatement) : Statement := by
     exact ⟨⟨k, i⟩, hj.trans hi⟩
   choose f hf using this
   classical
-  refine ⟨G.attach.image fun g => f g.1 g.2, ?_, ?_⟩
+  refine ⟨G.attach.image fun g => f g.val g.property, ?_, ?_⟩
   · rw [bound_iff]
     refine (Finset.card_image_le.trans_eq G.card_attach).trans ?_
     simpa only [a1] using g2

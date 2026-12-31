@@ -52,7 +52,7 @@ theorem exists_dyadicPresentation {P : ProbabilityMeasure C(DirectedLandscapeDom
       IsAirySheet σ ∧ IsAirySheetLaw L σ ∧ IsDyadicSheetCompositionLaw σ ∧
       IsContinuumLandscapeLaw σ P ∧ IsDyadicLandscapeLaw σ Pd ∧ Measurable G ∧
       (∀ᵐ f ∂Pd.toMeasure, ∀ I : DyadicInterval,
-        continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2 (G f) = f I) ∧
+        continuumLandscapeSlab I.val.1.val I.val.2.val I.property (G f) = f I) ∧
       P = Pd.map G := by
   obtain ⟨σ, hσ, hlaw⟩ := hP
   obtain ⟨L, _, hL, hσL⟩ := exists_lineEnsemble_of_isAirySheet hσ
@@ -78,10 +78,10 @@ theorem landscape_box_bound {P : ProbabilityMeasure C(DirectedLandscapeDomain, �
         (∀ g, 0 ≤ H g) ∧
         (∀ m : ℝ, 0 < m → P.toMeasure.real {g | m < H g} ≤
           A * b ^ 12 * Real.exp (-a * m ^ ((3 : ℝ) / 2))) ∧
-        (∀ᵐ g ∂P.toMeasure, ∀ p : DirectedLandscapeDomain, ‖p.1‖ ≤ b →
-          |g p + (p.1 0 - p.1 1) ^ 2 / (p.1 3 - p.1 2)| ≤
-            H g * (p.1 3 - p.1 2) ^ ((1 : ℝ) / 3) *
-              (Real.log (4 * b / (p.1 3 - p.1 2))) ^ ((4 : ℝ) / 3)) := by
+        (∀ᵐ g ∂P.toMeasure, ∀ p : DirectedLandscapeDomain, ‖p.val‖ ≤ b →
+          |g p + (p.val 0 - p.val 1) ^ 2 / (p.val 3 - p.val 2)| ≤
+            H g * (p.val 3 - p.val 2) ^ ((1 : ℝ) / 3) *
+              (Real.log (4 * b / (p.val 3 - p.val 2))) ^ ((4 : ℝ) / 3)) := by
   obtain ⟨σ, L, Pd, G, hL, _, hσL, _, _, hPd, hG, hAgree, rfl⟩ := exists_dyadicPresentation hP
   have he := airySheet_actual_dyadic_edge_bounds L hL σ hσL Pd hPd
   exact continuumDyadicExtension_zero_decay L hL σ hσL Pd hPd G hG hAgree he

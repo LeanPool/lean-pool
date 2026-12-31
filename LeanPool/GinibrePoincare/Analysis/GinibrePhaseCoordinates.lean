@@ -60,15 +60,13 @@ def coordinatePhaseCLM (n : ℕ) (a : Fin n → ℂ) : Configuration n →L[ℝ]
 /-- Unit phases give a continuous real-linear equivalence. -/
 def coordinatePhaseCLE (n : ℕ) (a : Fin n → ℂ) (ha : ∀ i, ‖a i‖ = 1) :
     Configuration n ≃L[ℝ] Configuration n :=
-  ContinuousLinearEquiv.equivOfInverse (coordinatePhaseCLM n a)
+  ContinuousLinearEquiv.ofContinuousLinearMap (coordinatePhaseCLM n a)
     (coordinatePhaseCLM n (fun i => (a i)⁻¹))
-    (by
-      intro z
+    (ContinuousLinearMap.ext fun z => by
       ext i
       have hne : a i ≠ 0 := by intro he; simpa [he] using ha i
       simp [coordinatePhaseCLM, hne])
-    (by
-      intro z
+    (ContinuousLinearMap.ext fun z => by
       ext i
       have hne : a i ≠ 0 := by intro he; simpa [he] using ha i
       simp [coordinatePhaseCLM, hne])

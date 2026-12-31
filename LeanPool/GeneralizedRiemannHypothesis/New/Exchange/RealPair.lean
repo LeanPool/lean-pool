@@ -47,7 +47,7 @@ lemma exists_rapid_with_realSlice {t'} (V' : Space E a t') (τ : _ → ℝ) (c :
     ContinuousConstSMul.toMeasurableConstSMul
   let ν : Measure (a × b → 𝔸 E) := DomMulAct.mk (star basis) • vac
   have scaled := isAddLeftInvariant_eq_smul volume ν
-  let term (x : a × b → 𝔸 E) := (D.homSource V').mixedTerm (basis⁻¹.1ᴴ *ᵥ x)
+  let term (x : a × b → 𝔸 E) := (D.homSource V').mixedTerm (basis⁻¹.valᴴ *ᵥ x)
   suffices slices : (∫ x, term x ((X.hom V').integrated Φ f) ∂vacuumMeasure) =
       ∫ x, (W₁.hom V').integrated v (term x ((X.hom V').projReal f)) ∂vacuumMeasure by
     erw [← zeroTerm_integrated, symm_homSource_zeroTerm_eq_integral,
@@ -61,7 +61,7 @@ lemma exists_rapid_with_realSlice {t'} (V' : Space E a t') (τ : _ → ℝ) (c :
           (term (fun i ↦ (0, (x i).2)) ((X.hom V').projReal f)) :=
     mixedTerm_integrated (isAdapted_homSource D V') x Φ f
   let ψ (x : a × b → 𝔸f E) := (W₁.hom V').integrated v
-    (term (fun i ↦ (0, (WeilData.scaleIdele E).1.2 * x i)) ((X.hom V').projReal f))
+    (term (fun i ↦ (0, (WeilData.scaleIdele E).val.2 * x i)) ((X.hom V').projReal f))
   let μ := (realMeasure (InfinitePlace E × a × b)).prod (latticeMeasure E (a × b))
   have products : (∫ x, ((τ x.1 : ℂ) * κ) • ψ x.2 ∂μ) =
       ∫ x, model.slice x.1 vacVector 0 • ψ x.2 ∂μ := by
@@ -75,7 +75,7 @@ lemma exists_rapid_with_realSlice {t'} (V' : Space E a t') (τ : _ → ℝ) (c :
     simp [sumMap, adelicSum, realCoord.eq_unfold]
   have finiteCoordinates (x : (InfinitePlace E × a × b → ℂ) × (a × b → 𝔸f E)) :
       (fun i ↦ ((0 : InfinitePlace E → ℂ), (sumMap x i).2)) =
-        fun i ↦ (0, (WeilData.scaleIdele E).1.2 * x.2 i) := by
+        fun i ↦ (0, (WeilData.scaleIdele E).val.2 * x.2 i) := by
     rfl
   have left (x : (InfinitePlace E × a × b → ℂ) × (a × b → 𝔸f E)) :
       term (sumMap x) ((X.hom V').integrated Φ f) = ((τ x.1 : ℂ) * κ) • ψ x.2 := by
@@ -94,19 +94,24 @@ lemma exists_rapid_with_realSlice {t'} (V' : Space E a t') (τ : _ → ℝ) (c :
 matrix, elements `k y` of `U J`, smooth in `y`, carry the span of `x` to that of `y` near
 `x`. -/
 lemma exists_contDiff_witt {J : Matrix m m ℂ} (hJ : Jᴴ = J) {x : Matrix m b ℂ}
-    (d : (xᴴ * J * x).det ≠ 0) : ∃ k : _ → U J, ContDiff ℝ ∞ (fun y ↦ (k y).1.1) ∧
-      ∀ᶠ y in nhds x, ∃ c : Matrix b b ℂ, (k y).1.1 * x * c = y := by
+    (d : (xᴴ * J * x).det ≠ 0) : ∃ k : _ → U J, ContDiff ℝ ∞ (fun y ↦ (k y).val.val) ∧
+      ∀ᶠ y in nhds x, ∃ c : Matrix b b ℂ, (k y).val.val * x * c = y := by
   let w := (xᴴ * J * x)⁻¹ * xᴴ
   let L a := (a * x * w - x * w * aᴴ) * J
   let p y := 1 - (x - y) * w * J
   obtain ⟨derivative, i⟩ := (by fun_prop : ContDiff ℝ 1 L).differentiable_one 1
-  open Norms.L2Operator in have hT := (HasFDerivAt.comp 1 (by simpa [L] using
-    hasFDerivAt_exp_zero) i).fun_mul' ((hasFDerivAt_id 1).fun_sub i)
+  have zeroAtOne : L 1 = 0 := by simp [L]
+  have expDerivative : HasFDerivAt (fun a ↦ NormedSpace.exp (L a)) derivative 1 := by
+    have atZero : HasFDerivAt NormedSpace.exp (ContinuousLinearMap.id ℝ (Matrix m m ℂ)) (L 1) := by
+      rw [zeroAtOne]
+      open Norms.L2Operator in exact hasFDerivAt_exp_zero (𝕂 := ℝ) (𝔸 := Matrix m m ℂ)
+    exact (atZero.comp 1 i).congr_fderiv (ContinuousLinearMap.id_comp derivative)
+  open Norms.L2Operator in have hT := expDerivative.fun_mul' ((hasFDerivAt_id 1).fun_sub i)
   have ⟨A, smoothA, e⟩ := exists_contDiff_eventuallyEq (.to_localInverse (f' := 1) (by fun_prop)
     (hT.congr_fderiv (by
-      have zeroAtOne : L 1 = 0 := by simp [L]
-      simp only [Function.comp_apply, id_eq, zeroAtOne, sub_zero, NormedSpace.exp_zero,
+      simp only [id_eq, zeroAtOne, sub_zero, NormedSpace.exp_zero,
         one_smul, MulOpposite.op_one, ContinuousLinearEquiv.toContinuousLinearMap_one]
+      erw [one_smul]
       exact sub_add_cancel (ContinuousLinearMap.id ℝ (Matrix m m ℂ)) derivative)) (by simp))
   refine ⟨(expU ⟨L <| A <| p ·, by simp [unitaryLie, L, w, *, conjTranspose_nonsing_inv]⟩),
     ?_, .mono ((by fun_prop : Continuous p).tendsto' _ _ (by simp [L, p]) ((e.fun_comp _).trans
@@ -142,14 +147,14 @@ lemma exists_stdExchange_top {t t'} {W : Space E a t} (D₁ :
   have g₁ : x₀ᴴ * J * x₀ = signMatrix t' := by simp [x₀, J, ← signMatrix_sum]
   obtain ⟨⟨γ, _, eg⟩, k, _, N⟩ :=
     smoothly_extend_matrix_inverse d, exists_contDiff_witt isHermitian (g₁ ▸ d)
-  set S := (k · |>.1.1) with ← hk
+  set S := (k · |>.val.val) with ← hk
   obtain ⟨σ, sσ, kσ, _, rσ, _⟩ := exists_contDiff_tsupport_subset (nhds_pi.le (eventually_pi fun _ :
     InfinitePlace E ↦ N.and ((by fun_prop : ContinuousAt (_ * _ * ·) _) (g₁ ▸ eg.and
     (ContinuousAt.eventually_ne (by fun_prop) d)))))
   let cuL {a} [Fintype a] : _ ≃L[ℝ] InfinitePlace E → Matrix a b ℂ :=
     (LinearEquiv.curry .. ≪≫ₗ .piCongrRight fun v ↦ .curry ..).toContinuousLinearEquiv
   let z (x : type_of% x₀) := x * (γ (xᴴ * J * x) * (xᴴ * J * x₀))
-  let w (y x : InfinitePlace E → type_of% x₀) v := (k (y v))⁻¹.1.1 * x v
+  let w (y x : InfinitePlace E → type_of% x₀) v := (k (y v))⁻¹.val.val * x v
   have P x (h : σ (z ∘ x) ≠ 0) v : ∃ c, S ((z ∘ x) v) * x₀ * c = x v ∧ cᴴ * signMatrix t' * c =
     (x v)ᴴ * J * x v := have ⟨⟨_, e⟩, _⟩ := sσ (subset_closure h) v
     (Matrix.mul_assoc ..).symm.trans (congr($e * _).trans (mul_nonsing_inv_cancel_right _ _ (by
@@ -167,8 +172,8 @@ lemma exists_stdExchange_top {t t'} {W : Space E a t} (D₁ :
     let coefficient (x : InfinitePlace E × (b ⊕ n) × b → ℂ) : ℂ :=
       (σ (z ∘ cuL x) * σ (w (z ∘ cuL x) (cuL x))) •
         ((∏ i, star (w (z ∘ cuL x) (cuL x) i).toRows₁.det ^ (M i * 2)) * κ *
-          ((∏ i, (k (z (cuL x i))).1.1.det ^ j) *
-            ∏ i, star (k (z (cuL x i))).1.1.det ^ M i))
+          ((∏ i, (k (z (cuL x i))).val.val.det ^ j) *
+            ∏ i, star (k (z (cuL x i))).val.val.det ^ M i))
     suffices sectionExists : ∃ Φ, IsRapidDatum Φ ∧
         ∀ (x : InfinitePlace E × (b ⊕ n) × b → ℂ),
           (isAdapted_homSource D (V'.sum W₁)).mixedModel.slice x Φ =
@@ -190,9 +195,10 @@ lemma exists_stdExchange_top {t t'} {W : Space E a t} (D₁ :
       (repeat refine (weightedNorm_integral_le _).trans (lintegral_weightedNorm_smul_le fun _ ↦
         (weightedNorm_realHeisOp_le ..).trans ?_); rw
         [mul_comm]; gcongr) <;> simp [realCoordSum, eNorm, pi_nnNorm_le_iff, nnNorm_le_pi_nnNorm])
-  refine ⟨_, _, e', stdExchange_of_periods _ D D₁ _ _ hn (fun h ↦ (rσ ⟨z ∘ (h⁻¹ · |>.1.1 * x₀),
-    rfl⟩).1) ((Continuous.tendsto (by fun_prop) 1).eventually_ne (by simp_all [comp_def, z,
-    eg.eq_of_nhds])) R r (fun 𝔠 h ↦ ?_) (.inl fun x e w ↦ (P (atRealPlace x) (e <|
+  refine ⟨_, _, e', stdExchange_of_periods _ D D₁ _ _ hn (fun h ↦ (rσ ⟨z ∘
+    (fun y ↦ (h⁻¹ y).val.val * x₀), rfl⟩).1)
+    ((Continuous.tendsto (by fun_prop) 1).eventually_ne (by simp_all [comp_def, z, eg.eq_of_nhds]))
+    R r (fun 𝔠 h ↦ ?_) (.inl fun x e w ↦ (P (atRealPlace x) (e <|
     (l (atRealPlace x)).trans <| by simp [τ, ·]) w).imp (by simp [↓← gram_map_real, J]))⟩
   lift μ to type_of% M using (𝔠.weight_pos · |>.le)
   generalize hy : z ∘ _ = y
@@ -200,19 +206,19 @@ lemma exists_stdExchange_top {t t'} {W : Space E a t} (D₁ :
   choose! u hu using (exists_U_coe_eq <| hc · · |>.trans (g₁ ▸ U.gram_invariant ..))
   choose! q hq using fun o v ↦ (mem_range_sum (signMatrix_sum ..) (g := h v * k (y v) * U.sum
     (signMatrix_sum ..) (u v, 1)).2 isUnit).2 (by simpa [hu o, x₀, U.sum,
-             ← fromCols_fromRows_eq_fromBlocks] using congr((h v).1.1 * $(ec o v)))
+             ← fromCols_fromRows_eq_fromBlocks] using congr((h v).val.val * $(ec o v)))
   use ((u, 1), q⁻¹, 1)
   intro B determinant determinantEq β f matrix g y'
-  let x v := (h⁻¹ v).1.1 * x₀ * (u⁻¹ v).1.1 * (B.map (delta% evalInf v)).1
+  let x v := (h⁻¹ v).val.val * x₀ * (u⁻¹ v).val.val * (B.map (delta% evalInf v)).val
   erw [l (atRealPlace _), l' (cuL.symm (atRealPlace _)), MonoidHom.prod_apply, show atRealPlace _ =
     x by
       funext v
       let realEval := evalInf (E := E) v
-      have evalMat (a : G E (t' ⊕ᵥ s)) : a.mat.map realEval = (a.1 v).1.1 := by
+      have evalMat (a : G E (t' ⊕ᵥ s)) : a.mat.map realEval = (a.1 v).val.val := by
         ext row col
         exact a.mat_fst row col v
       change Matrix.map ((_ : Matrix (b ⊕ n) (b ⊕ n) (𝔸 E)) *
-        fromRows B.1 (0 : Matrix n b (𝔸 E))) realEval = x v
+        fromRows B.val (0 : Matrix n b (𝔸 E))) realEval = x v
       rw [Matrix.map_mul, evalMat, fromRows_map]
       simp [x, x₀, realEval, U.sum, blockGL, fromBlocks_mul_fromRows, Matrix.mul_assoc]
       rfl, show τ _ x = τ y x by

@@ -74,10 +74,10 @@ one-skeleton point. -/
 theorem facePLFilling_eq_of_boundaryLift_eq
     {f g : K.Face} {p q : StandardFaceBoundary}
     (hpq : K.faceBoundaryLift f p = K.faceBoundaryLift g q) :
-    (K.facePLFilling (G := G) f).map p.1 =
-      (K.facePLFilling (G := G) g).map q.1 := by
-  rw [(K.facePLFilling (G := G) f).eqOn_boundary p.2,
-    (K.facePLFilling (G := G) g).eqOn_boundary q.2,
+    (K.facePLFilling (G := G) f).map p.val =
+      (K.facePLFilling (G := G) g).map q.val := by
+  rw [(K.facePLFilling (G := G) f).eqOn_boundary p.property,
+    (K.facePLFilling (G := G) g).eqOn_boundary q.property,
     K.faceBoundaryMap_apply (G := G) f p,
     K.faceBoundaryMap_apply (G := G) g q, hpq]
 

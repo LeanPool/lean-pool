@@ -272,7 +272,7 @@ theorem cauchy_schwarz_density {a g : Vec 2 → ℝ≥0∞} (ha : Measurable a) 
     rw [lintegral_withDensity_eq_lintegral_mul _ ha (hg.pow_const _)]
     simp
   rw [h2] at h
-  have := pow_le_pow_left' h 2
+  have := pow_le_pow_left h 2
   refine this.trans ?_
   rw [mul_pow, ← ENNReal.rpow_natCast, ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul,
     ← ENNReal.rpow_mul]

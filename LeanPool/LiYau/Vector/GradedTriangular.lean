@@ -62,7 +62,7 @@ theorem Order.triangular (b : Order σ f m) (j : ∀ i, 0 < σ i)
       rw [e,e,Real.dist_eq,Real.dist_eq,← mul_sub,abs_mul,abs_of_pos (by positivity : 0 < a^m)]
     _ ≤ a^m * (C * (a ^ σ i * dist x y)) := mul_le_mul_of_nonneg_left
       ((dist_le_pi_dist _ _ i).trans ((l.dist_le_mul _ u _ v).trans
-        (mul_le_mul_of_nonneg_left z₁ C.property))) (by positivity)
+        (mul_le_mul_of_nonneg_left z₁ C.val_nonneg))) (by positivity)
     _ ≤ a * (C * (a ^ σ i * dist x y)) := mul_le_mul_of_nonneg_right
       (pow_le_of_le_one P.le (le_of_lt q) p₁.ne') (by positivity)
     _ = _ := by ring

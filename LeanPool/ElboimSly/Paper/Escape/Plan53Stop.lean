@@ -50,8 +50,8 @@ theorem le_stopLen_of_no_cond {P : CycPlan ℕ (k + 2) β} {D : EscRP k} {m ℓ 
   refine le_sInf ?_
   rintro e (⟨a, ha1, hja, hst, rfl⟩ | ⟨a, hja, rfl, hlt⟩)
   all_goals
-    set ς : ℝ≥0 := (p.1.jt a).toNNReal with hς
-    have hςeq : (ς : ℝ≥0∞) = p.1.jt a := ENNReal.coe_toNNReal hja.ne
+    set ς : ℝ≥0 := (p.val.jt a).toNNReal with hς
+    have hςeq : (ς : ℝ≥0∞) = p.val.jt a := ENNReal.coe_toNNReal hja.ne
     have hhat : P.hatRec m ρ p a = CycRec.snoc ρ (δ, p.cut (ς : ℝ≥0∞)) := by
       unfold CycPlan.hatRec; rw [hςeq]
   · rw [hR.st, hhat] at hst
@@ -84,9 +84,9 @@ theorem le_stopLen_of_no_cond {P : CycPlan ℕ (k + 2) β} {D : EscRP k} {m ℓ 
           (max (escTm ((δ, p.cut (ς : ℝ≥0∞)) : CycEntry ℕ (k + 2))) (Real.log D.β)) with hT2
         have hT2le : T2 ≤ (ς : ℝ≥0∞) + (T2 - ς) := le_add_tsub
         have hlt1 : T2 < (4 : ℝ≥0∞) ^ D.n := lt_of_le_of_lt hT2le hcon
-        have hlt2 : T2 < p.1.jt (a + 1) := lt_of_le_of_lt hT2le hlt
+        have hlt2 : T2 < p.val.jt (a + 1) := lt_of_le_of_lt hT2le hlt
         obtain ⟨s, hs, hslt⟩ := sInf_lt_iff.1
-          (show sInf _ < min ((4 : ℝ≥0∞) ^ D.n) (p.1.jt (a + 1)) from
+          (show sInf _ < min ((4 : ℝ≥0∞) ^ D.n) (p.val.jt (a + 1)) from
             lt_min hlt1 hlt2)
         obtain ⟨r, rfl, hMr, hnorm⟩ := hs
         have hlog0 : 0 < Real.log D.β := by linarith
@@ -102,25 +102,25 @@ theorem le_stopLen_of_no_cond {P : CycPlan ℕ (k + 2) β} {D : EscRP k} {m ℓ 
           have h5 : ENNReal.ofReal r < ENNReal.ofReal ((4 : ℝ) ^ D.n) := by
             simpa [ENNReal.ofReal_pow] using this
           exact (ENNReal.ofReal_lt_ofReal_iff'.1 h5).1
-        have hrj : ENNReal.ofReal r < p.1.jt (a + 1) := (lt_min_iff.1 hslt).2
+        have hrj : ENNReal.ofReal r < p.val.jt (a + 1) := (lt_min_iff.1 hslt).2
         set t : ℝ≥0 := r.toNNReal with ht
         have htr : (t : ℝ) = r := Real.coe_toNNReal r hr0
         have hςt : ς ≤ t := by
           rw [← NNReal.coe_le_coe, htr]; exact hςr
-        have htj : (t : ℝ≥0∞) < p.1.jt (a + 1) := by
+        have htj : (t : ℝ≥0∞) < p.val.jt (a + 1) := by
           rw [ht]; exact hrj
-        have hconst : ∀ x : ℝ≥0, ς ≤ x → x ≤ t → p.1.fn x = p.1.fn ς := by
+        have hconst : ∀ x : ℝ≥0, ς ≤ x → x ≤ t → p.val.fn x = p.val.fn ς := by
           intro x hx1 hx2
-          have h1 : a ≤ p.1.cnt x := by
-            rw [← p.1.jt_le_iff a x, ← hςeq]; exact_mod_cast hx1
-          have h2 : p.1.cnt x ≤ a := by
+          have h1 : a ≤ p.val.cnt x := by
+            rw [← p.val.jt_le_iff a x, ← hςeq]; exact_mod_cast hx1
+          have h2 : p.val.cnt x ≤ a := by
             by_contra hh
             rw [not_le] at hh
-            have := (p.1.jt_le_iff (a + 1) x).2 hh
+            have := (p.val.jt_le_iff (a + 1) x).2 hh
             exact absurd (this.trans_lt (lt_of_le_of_lt (by exact_mod_cast hx2) htj))
               (lt_irrefl _)
-          have : p.1.cnt x = a := le_antisymm h2 h1
-          rw [CPath.fn_eq_jv p.1 x, this]; rfl
+          have : p.val.cnt x = a := le_antisymm h2 h1
+          rw [CPath.fn_eq_jv p.val x, this]; rfl
         have hC2 : D.C2 ℓ ((δ, p.cut (t : ℝ≥0∞)) : CycEntry ℕ (k + 2)) := by
           unfold EscRP.C2
           rw [tm_cut, entEnd_cut, htr, hconst t hςt le_rfl]

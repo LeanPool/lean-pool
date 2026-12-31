@@ -47,8 +47,8 @@ theorem idealFiber_measurable (D : ℕ → List Bool → Prop) (n t : ℕ) :
     MeasurableSet {Y | IdealFiber D Y n t} := by
   unfold IdealFiber
   split
-  · exact (CommonIdeal.family_measurable _ _).preimage measurable_subtype_coe
-  · exact (fiber_isOpen D _ _).measurableSet.preimage measurable_subtype_coe
+  · exact (CommonIdeal.family_measurable _ _).preimage measurable_subtypeVal
+  · exact (fiber_isOpen D _ _).measurableSet.preimage measurable_subtypeVal
 
 theorem borel_joint_ideal_selection (D E : ℕ → List Bool → Prop)
     (hD : ∀ n, DenseOpen (D n)) (hE : ∀ n, DenseOpen (E n)) :

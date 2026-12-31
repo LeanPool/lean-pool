@@ -79,8 +79,9 @@ photon. -/
 theorem externalMomentum_one_zero {N : ℕ} {κ : Fin N → Wick.VertexKind} {C : Contraction 1 0 κ}
     (pOut pIn : Fin 1 → Fin 4 → ℝ) (kIn : Fin 0 → Fin 4 → ℝ) (v : Fin N) :
     externalMomentum C pOut pIn kIn v =
-      (if ∃ t : Wick.FermionVertex κ, t.1 = v ∧ C.1.1 (.inr t) = .inl 0 then pIn 0 else 0) -
-        (if ∃ t : Wick.FermionVertex κ, t.1 = v ∧ C.1.1 (.inl 0) = .inr t then pOut 0 else 0) := by
+      (if ∃ t : Wick.FermionVertex κ, t.val = v ∧ C.val.1 (.inr t) = .inl 0 then pIn 0 else 0) -
+        (if ∃ t : Wick.FermionVertex κ, t.val = v ∧ C.val.1 (.inl 0) =
+            .inr t then pOut 0 else 0) := by
   unfold externalMomentum
   simp only [Fin.sum_univ_one, Finset.univ_eq_empty, Finset.sum_empty, add_zero]
 
@@ -108,8 +109,8 @@ theorem c1_ends : (Line.ends (.inl c1f : Line repC1)) = (1, 0) ∧
 theorem c1_tails : c1f.tail = fvK kindsGC 1 ∧ c1g.head = psK kindsGC 1 0 := by decide +kernel
 
 theorem c1_ext (v : Fin 2) :
-    ((∃ t : Wick.FermionVertex kindsGC, t.1 = v ∧ repC1.1.1 (.inr t) = .inl 0) ↔ v = 1) ∧
-    ((∃ t : Wick.FermionVertex kindsGC, t.1 = v ∧ repC1.1.1 (.inl 0) = .inr t) ↔ v = 0) := by
+    ((∃ t : Wick.FermionVertex kindsGC, t.val = v ∧ repC1.val.1 (.inr t) = .inl 0) ↔ v = 1) ∧
+    ((∃ t : Wick.FermionVertex kindsGC, t.val = v ∧ repC1.val.1 (.inl 0) = .inr t) ↔ v = 0) := by
   revert v
   decide +kernel
 
@@ -134,12 +135,12 @@ theorem c1_isConserved (p ℓ : Fin 4 → ℝ) :
 
 theorem c1_cond (α β : Wick.FermionVertex kindsGC → Fin 4) (lor : Wick.PhotonSlot kindsGC → Fin 4)
     (αOut βIn : Fin 1 → Fin 4) (μ : Fin 0 → Fin 4) :
-    ((∀ i t, repC1.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-        (∀ t i, repC1.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-        (∀ j a, repC1.1.2 (.inl j) = .inr a → lor a = μ j)) ↔
+    ((∀ i t, repC1.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+        (∀ t i, repC1.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+        (∀ j a, repC1.val.2 (.inl j) = .inr a → lor a = μ j)) ↔
       (α (fvK kindsGC 0) = αOut 0 ∧ β (fvK kindsGC 1) = βIn 0) := by
-  have h1 : ∀ t, repC1.1.1 (.inl 0) = .inr t ↔ t = fvK kindsGC 0 := by decide +kernel
-  have h2 : ∀ t, repC1.1.1 (.inr t) = .inl 0 ↔ t = fvK kindsGC 1 := by decide +kernel
+  have h1 : ∀ t, repC1.val.1 (.inl 0) = .inr t ↔ t = fvK kindsGC 0 := by decide +kernel
+  have h2 : ∀ t, repC1.val.1 (.inr t) = .inl 0 ↔ t = fvK kindsGC 1 := by decide +kernel
   simp only [Fin.forall_fin_one, h1, h2, forall_eq, IsEmpty.forall_iff, and_true]
 
 /-- **The amplitude of `repC1`** at arbitrary line momenta `k`. -/
@@ -170,7 +171,8 @@ theorem c1_amplitude (P : Params) (pIn : Fin 1 → Fin 4 → ℝ) (kIn : Fin 0 �
       vertexFactor_eq_of_gauge _ _ _ _ _ _ _ _ _ _ _ (show kindsGC 0 = .gauge from rfl),
       vertexFactor_eq_of_gaugeCt _ _ _ _ _ _ _ _ _ _ _ (show kindsGC 1 = .gaugeCt from rfl),
       t1, t2]
-    simp only [show c1f.1 = fvK kindsGC 0 from rfl, show c1g.1 = psK kindsGC 0 0 from rfl, psK, fvK,
+    simp only [show c1f.val = fvK kindsGC 0 from rfl, show c1g.val = psK kindsGC 0 0 from rfl, psK,
+        fvK,
       zeroFlavoring, Params.mass, Matrix.cons_val_zero]
     ring
   · have n01 : psK kindsGC 0 0 ≠ psK kindsGC 1 0 := by decide
@@ -231,8 +233,8 @@ theorem c2_ends : (Line.ends (.inl c2f : Line repC2)) = (0, 1) ∧
 theorem c2_tails : c2f.tail = fvK kindsGC 0 ∧ c2g.head = psK kindsGC 1 0 := by decide +kernel
 
 theorem c2_ext (v : Fin 2) :
-    ((∃ t : Wick.FermionVertex kindsGC, t.1 = v ∧ repC2.1.1 (.inr t) = .inl 0) ↔ v = 0) ∧
-    ((∃ t : Wick.FermionVertex kindsGC, t.1 = v ∧ repC2.1.1 (.inl 0) = .inr t) ↔ v = 1) := by
+    ((∃ t : Wick.FermionVertex kindsGC, t.val = v ∧ repC2.val.1 (.inr t) = .inl 0) ↔ v = 0) ∧
+    ((∃ t : Wick.FermionVertex kindsGC, t.val = v ∧ repC2.val.1 (.inl 0) = .inr t) ↔ v = 1) := by
   revert v
   decide +kernel
 
@@ -257,12 +259,12 @@ theorem c2_isConserved (p ℓ : Fin 4 → ℝ) :
 
 theorem c2_cond (α β : Wick.FermionVertex kindsGC → Fin 4) (lor : Wick.PhotonSlot kindsGC → Fin 4)
     (αOut βIn : Fin 1 → Fin 4) (μ : Fin 0 → Fin 4) :
-    ((∀ i t, repC2.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-        (∀ t i, repC2.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-        (∀ j a, repC2.1.2 (.inl j) = .inr a → lor a = μ j)) ↔
+    ((∀ i t, repC2.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+        (∀ t i, repC2.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+        (∀ j a, repC2.val.2 (.inl j) = .inr a → lor a = μ j)) ↔
       (α (fvK kindsGC 1) = αOut 0 ∧ β (fvK kindsGC 0) = βIn 0) := by
-  have h1 : ∀ t, repC2.1.1 (.inl 0) = .inr t ↔ t = fvK kindsGC 1 := by decide +kernel
-  have h2 : ∀ t, repC2.1.1 (.inr t) = .inl 0 ↔ t = fvK kindsGC 0 := by decide +kernel
+  have h1 : ∀ t, repC2.val.1 (.inl 0) = .inr t ↔ t = fvK kindsGC 1 := by decide +kernel
+  have h2 : ∀ t, repC2.val.1 (.inr t) = .inl 0 ↔ t = fvK kindsGC 0 := by decide +kernel
   simp only [Fin.forall_fin_one, h1, h2, forall_eq, IsEmpty.forall_iff, and_true]
 
 /-- **The amplitude of `repC2`** at arbitrary line momenta `k`. -/
@@ -293,7 +295,8 @@ theorem c2_amplitude (P : Params) (pIn : Fin 1 → Fin 4 → ℝ) (kIn : Fin 0 �
       vertexFactor_eq_of_gauge _ _ _ _ _ _ _ _ _ _ _ (show kindsGC 0 = .gauge from rfl),
       vertexFactor_eq_of_gaugeCt _ _ _ _ _ _ _ _ _ _ _ (show kindsGC 1 = .gaugeCt from rfl),
       t1, t2]
-    simp only [show c2f.1 = fvK kindsGC 1 from rfl, show c2g.1 = psK kindsGC 0 0 from rfl, psK, fvK,
+    simp only [show c2f.val = fvK kindsGC 1 from rfl, show c2g.val = psK kindsGC 0 0 from rfl, psK,
+        fvK,
       zeroFlavoring, Params.mass, Matrix.cons_val_zero]
     ring
   · have n01 : psK kindsGC 0 0 ≠ psK kindsGC 1 0 := by decide

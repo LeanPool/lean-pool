@@ -111,15 +111,11 @@ private abbrev helperContinuation1279Conditions.{u_1, u_2} : Prop :=
      let A : TreeSequence G e0 := HierarchyStarredStage H q;
      let ell : ℕ := HierarchyFullTailLength C;
      let X : TreeSequence G e0 := HierarchyFullTailPrefix C (ell - (1 : ℕ));
-     (2 : ℕ) ≤ ell →
-      TreeSequenceInitialSegment A X →
-       T.vertex D.penultimateVertexIndex ∈ TreeSequenceVertexSet X →
-        ∀ (gamma : Fin k),
-         D.theta ≠ gamma →
-          gamma ∈ HierarchyStageMissingColors C.hierarchy q ∧
+     (2 : ℕ) ≤ ell → TreeSequenceInitialSegment A X →
+       T.vertex D.penultimateVertexIndex ∈ TreeSequenceVertexSet X → ∀ (gamma : Fin k),
+         D.theta ≠ gamma → gamma ∈ HierarchyStageMissingColors C.hierarchy q ∧
             gamma ∉ HierarchySegmentColors C.hierarchy q eta →
-           gamma ∈ TreeMissingColors phi A →
-            gamma ≠ D.alpha →
+           gamma ∈ TreeMissingColors phi A → gamma ≠ D.alpha →
              (∀ (t : Fin T.length), A.length ≤ (↑t : ℕ) → phi (T.edge t) ≠ some gamma) →
               (∀ (P : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx),
                 HierarchyStarredStage P.counterexample.hierarchy
@@ -128,15 +124,11 @@ private abbrev helperContinuation1279Conditions.{u_1, u_2} : Prop :=
                  HierarchyFullTailLength P.counterexample = ell ∧
                   HierarchyFullTailPrefix P.counterexample (ell - (1 : ℕ)) = X ∧
                    HierarchyPathNumber P.counterexample.hierarchy = HierarchyPathNumber H) →
-               ∀
-                (seriesProper :
-                 ∀ (j : Fin (ett.rounds + (1 : ℕ))),
+               ∀ (seriesProper : ∀ (j : Fin (ett.rounds + (1 : ℕ))),
                   IsProperEdgeColoring G (ett.series.data.coloring j))
-                (seriesOne :
-                 ∀ (j : Fin (ett.rounds + (1 : ℕ))),
+                (seriesOne : ∀ (j : Fin (ett.rounds + (1 : ℕ))),
                   IsOneEdgeUncolored (ett.series.data.coloring j) e0),
-                let selfCorr : CorrespondingExtendedTashkinovTree G k e0 ett phi T :=
-                 {
+                let selfCorr : CorrespondingExtendedTashkinovTree G k e0 ett phi T := {
                   replacementInput := input, replacementSeries := ett.series,
                   replacementETT := ett, rungAgreement := rfl, seriesPresentation := HEq.rfl,
                   finalGeneratingColoring := ett.generatingColoring,
@@ -148,10 +140,7 @@ private abbrev helperContinuation1279Conditions.{u_1, u_2} : Prop :=
                   replacementStable := fun (x : Fin ett.rounds) ↦
                    (⟨fun (x_1 : E)
                       (x_2 : TreeIncidentEdge (ett.series.data.tree x.succ.castSucc) x_1)
-                      (x_3 :
-                       ∃
-                        c ∈
-                         TreeMissingColors (ett.series.data.coloring x.succ)
+                      (x_3 : ∃ c ∈ TreeMissingColors (ett.series.data.coloring x.succ)
                            (ett.series.data.tree x.succ.castSucc) ∪
                           TashkinovStoredColors ett.series.data x.succ,
                         ett.series.data.coloring x.succ x_1 = some c) ↦
@@ -159,10 +148,7 @@ private abbrev helperContinuation1279Conditions.{u_1, u_2} : Prop :=
                      fun (x_1 : V)
                       (x_2 : x_1 ∈ TreeSequenceVertexSet (ett.series.data.tree x.succ.castSucc)) ↦
                      rfl⟩ :
-                    (∀ (f : E),
-                      TreeIncidentEdge (ett.series.data.tree x.succ.castSucc) f →
-                       (∃
-                         c ∈
+                    (∀ (f : E), TreeIncidentEdge (ett.series.data.tree x.succ.castSucc) f → (∃ c ∈
                           TreeMissingColors (ett.series.data.coloring x.succ)
                             (ett.series.data.tree x.succ.castSucc) ∪
                            TashkinovStoredColors ett.series.data x.succ,
@@ -176,16 +162,10 @@ private abbrev helperContinuation1279Conditions.{u_1, u_2} : Prop :=
                  {
                   coloring := phi, corresponding := selfCorr, maximum := C.maximum,
                   replacementBase := base, counterexample := C,
-                  sameGood :=
-                   (⟨(⟨rfl,
-                       (⟨by
+                  sameGood := (⟨(⟨rfl, (⟨by
                          have := GoldbergSeymour.TreeSequence.positive T
                          omega,
-                         (⟨HEq.rfl,
-                           (⟨HEq.rfl,
-                             (⟨Iff.rfl,
-                               fun
-                                (x :
+                         (⟨HEq.rfl, (⟨HEq.rfl, (⟨Iff.rfl, fun (x :
                                  ett.series.data.kind (Fin.last ett.rounds) =
                                   some TashkinovExtensionKind.PE) ↦
                                rfl⟩ :
@@ -258,9 +238,7 @@ private abbrev helperContinuation1279Conditions.{u_1, u_2} : Prop :=
                            x) ∧
                         ∀ eta ∈ HierarchyStoredColorsAt C.hierarchy x,
                          C.good.gamma x eta =
-                          C.good.gamma
-                           (Fin.cast
-                            (by
+                          C.good.gamma (Fin.cast (by
                              have :=
                               GoldbergSeymour.CorrespondingExtendedTashkinovTree.rungAgreement
                                selfCorr
@@ -271,9 +249,7 @@ private abbrev helperContinuation1279Conditions.{u_1, u_2} : Prop :=
                     SameHierarchyStages C.hierarchy C.hierarchy ∧
                      ∃ (hcount : C.hierarchy.dividerCount = C.hierarchy.dividerCount),
                       ∀ (j : Fin (C.hierarchy.dividerCount + (1 : ℕ))),
-                       have j₂ : Fin (C.hierarchy.dividerCount + (1 : ℕ)) :=
-                        Fin.cast
-                         (by
+                       have j₂ : Fin (C.hierarchy.dividerCount + (1 : ℕ)) := Fin.cast (by
                           have :=
                            GoldbergSeymour.CorrespondingExtendedTashkinovTree.rungAgreement selfCorr
                           have := GoldbergSeymour.TreeSequence.positive T
@@ -287,9 +263,7 @@ private abbrev helperContinuation1279Conditions.{u_1, u_2} : Prop :=
                   HierarchyReplacementPresentation G k e0 input T phi ett base C ctx };
                 (∀ (P : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx)
                   (a b : Fin k),
-                  a ≠ b →
-                   a ∈ TreeMissingColors P.coloring A →
-                    a ∈
+                  a ≠ b → a ∈ TreeMissingColors P.coloring A → a ∈
                       HierarchyStageMissingColors P.counterexample.hierarchy
                        (Fin.last P.counterexample.hierarchy.dividerCount) →
                      (∀ (t : Fin T.length), A.length ≤ (↑t : ℕ) → P.coloring (T.edge t) ≠ some a) →

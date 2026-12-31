@@ -73,8 +73,8 @@ theorem LocalRule.heq_of_index_eq : ∀ {X X' YS YS'}
     subst this; rfl
   case oneSidedL.oneSidedR precond ress orule YS_def precond' ress' orule' YS_def' =>
     exact absurd hL orule.precond_ne_nil
-  case oneSidedL.LRnegL => simp at hR
-  case oneSidedL.LRnegR => simp at hR
+  case oneSidedL.LRnegL => exact ((Finset.singleton_nonempty _).ne_empty hR.symm).elim
+  case oneSidedL.LRnegR => exact ((Finset.singleton_nonempty _).ne_empty hR.symm).elim
   case oneSidedL.loadedL => simp at hO
   case oneSidedL.loadedR => simp at hO
   case oneSidedR.oneSidedL precond ress orule YS_def precond' ress' orule' YS_def' =>
@@ -88,8 +88,8 @@ theorem LocalRule.heq_of_index_eq : ∀ {X X' YS YS'}
     subst hress; subst hR
     have : orule = orule' := Subsingleton.elim _ _
     subst this; rfl
-  case oneSidedR.LRnegL => simp at hL
-  case oneSidedR.LRnegR => simp at hL
+  case oneSidedR.LRnegL => exact ((Finset.singleton_nonempty _).ne_empty hL.symm).elim
+  case oneSidedR.LRnegR => exact ((Finset.singleton_nonempty _).ne_empty hL.symm).elim
   case oneSidedR.loadedL => simp at hO
   case oneSidedR.loadedR => simp at hO
   case LRnegL.oneSidedL => simp at hR

@@ -17,6 +17,7 @@ public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.RingTheory.LocalRing.Basic
 import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.Data.Nat.BitIndices
+public import Mathlib.Logic.Equiv.Embedding
 
 /-!
 # Quartic-over-logarithmic lower bound for rational permanent formulas
@@ -498,7 +499,7 @@ private theorem permanentPermutationMonomial_pderiv
           MvPolynomial (Fin n × Fin n) ℂ)) =
       if σ a = b then
         ∏ i : {i : Fin n // i ≠ a},
-          (MvPolynomial.X (i.1, σ i.1) :
+          (MvPolynomial.X (i.val, σ i.val) :
             MvPolynomial (Fin n × Fin n) ℂ)
       else 0 := by
   classical
@@ -509,17 +510,17 @@ private theorem permanentPermutationMonomial_pderiv
   have hrest :
       MvPolynomial.pderiv (a, b)
         (∏ i : {i : Fin n // i ≠ a},
-          (MvPolynomial.X (i.1, σ i.1) :
+          (MvPolynomial.X (i.val, σ i.val) :
             MvPolynomial (Fin n × Fin n) ℂ)) = 0 := by
     apply MvPolynomial.pderiv_eq_zero_of_notMem_vars
     intro hmem
     have hsubset := MvPolynomial.vars_prod (s := Finset.univ)
       (fun i : {i : Fin n // i ≠ a} =>
-        (MvPolynomial.X (i.1, σ i.1) :
+        (MvPolynomial.X (i.val, σ i.val) :
           MvPolynomial (Fin n × Fin n) ℂ))
     have hbi := hsubset hmem
     obtain ⟨i, _, hi⟩ := Finset.mem_biUnion.mp hbi
-    have hpair : (a, b) = (i.1, σ i.1) := by
+    have hpair : (a, b) = (i.val, σ i.val) := by
       simpa only [ne_eq, Prod.mk.injEq, MvPolynomial.vars_X, Finset.mem_singleton] using hi
     exact i.property (congrArg Prod.fst hpair).symm
   by_cases hab : σ a = b
@@ -538,7 +539,7 @@ private theorem permanentPolynomial_pderiv_eq_sum
       ∑ σ : Equiv.Perm (Fin n),
         if σ a = b then
           ∏ i : {i : Fin n // i ≠ a},
-            (MvPolynomial.X (i.1, σ i.1) :
+            (MvPolynomial.X (i.val, σ i.val) :
               MvPolynomial (Fin n × Fin n) ℂ)
         else 0 := by
   classical
@@ -681,17 +682,17 @@ private theorem cyclicMatchingBlock_disjoint {n k : ℕ}
 private theorem cyclicMatchingBlock_fst_injective {n k : ℕ}
     (hk : 0 < k) (t : Fin n) (j : Fin (n / k)) :
     Function.Injective
-      (fun x : ↥(cyclicMatchingBlock hk t j) => x.1.1) := by
+      (fun x : ↥(cyclicMatchingBlock hk t j) => x.val.1) := by
   classical
   let : NeZero n :=
     ⟨Nat.ne_of_gt ((Nat.zero_le (t : ℕ)).trans_lt t.isLt)⟩
   intro x y hrow
-  change x.1.1 = y.1.1 at hrow
+  change x.val.1 = y.val.1 at hrow
   obtain ⟨r, _, hr⟩ := Finset.mem_image.mp x.property
   obtain ⟨r', _, hr'⟩ := Finset.mem_image.mp y.property
-  have hxgraph : x.1.2 = x.1.1 + t := by
+  have hxgraph : x.val.2 = x.val.1 + t := by
     rw [← hr]
-  have hygraph : y.1.2 = y.1.1 + t := by
+  have hygraph : y.val.2 = y.val.1 + t := by
     rw [← hr']
   apply Subtype.ext
   apply Prod.ext
@@ -701,19 +702,19 @@ private theorem cyclicMatchingBlock_fst_injective {n k : ℕ}
 private theorem cyclicMatchingBlock_snd_injective {n k : ℕ}
     (hk : 0 < k) (t : Fin n) (j : Fin (n / k)) :
     Function.Injective
-      (fun x : ↥(cyclicMatchingBlock hk t j) => x.1.2) := by
+      (fun x : ↥(cyclicMatchingBlock hk t j) => x.val.2) := by
   classical
   let : NeZero n :=
     ⟨Nat.ne_of_gt ((Nat.zero_le (t : ℕ)).trans_lt t.isLt)⟩
   intro x y hcol
-  change x.1.2 = y.1.2 at hcol
+  change x.val.2 = y.val.2 at hcol
   obtain ⟨r, _, hr⟩ := Finset.mem_image.mp x.property
   obtain ⟨r', _, hr'⟩ := Finset.mem_image.mp y.property
-  have hxgraph : x.1.2 = x.1.1 + t := by
+  have hxgraph : x.val.2 = x.val.1 + t := by
     rw [← hr]
-  have hygraph : y.1.2 = y.1.1 + t := by
+  have hygraph : y.val.2 = y.val.1 + t := by
     rw [← hr']
-  have hrow : x.1.1 = y.1.1 := by
+  have hrow : x.val.1 = y.val.1 := by
     apply add_right_cancel (b := t)
     rw [← hxgraph, ← hygraph]
     exact hcol
@@ -896,7 +897,8 @@ private theorem coefficientTranscendenceDegree_ge_of_algebraicIndependent
     simpa only [IntermediateField.coe_val, Function.comp_def] using hfrac
   change (Fintype.card ι : Cardinal) ≤
     Algebra.trdeg F (coefficientField p)
-  simpa only [Cardinal.mk_fintype, Cardinal.lift_natCast, ge_iff_le, Cardinal.nat_le_lift_iff] using
+  simpa only [Cardinal.mk_fintype, Cardinal.lift_natCast, ge_iff_le,
+      Cardinal.natCast_le_lift_iff] using
     hg.lift_cardinalMk_le_trdeg
 
 private theorem coefficientTranscendenceDegree_ge_square_of_algebraicIndependent
@@ -925,9 +927,9 @@ private noncomputable def evaluatedJacobianMinor [CommSemiring F]
 
 private theorem pderiv_bind₁_chain_rule [CommSemiring F] [Fintype ι]
     (g : ι → MvPolynomial κ F) (H : MvPolynomial ι F) (j : κ) :
-    MvPolynomial.pderiv j (MvPolynomial.bind₁ g H) =
+    MvPolynomial.pderiv j (MvPolynomial.aeval g H) =
       ∑ i : ι,
-        MvPolynomial.bind₁ g (MvPolynomial.pderiv i H) *
+        MvPolynomial.aeval g (MvPolynomial.pderiv i H) *
           MvPolynomial.pderiv j (g i) := by
   classical
   induction H using MvPolynomial.induction_on with
@@ -936,10 +938,10 @@ private theorem pderiv_bind₁_chain_rule [CommSemiring F] [Fintype ι]
              Finset.sum_const_zero]
   | add p q hp hq => simp only [map_add, hp, hq, add_mul, Finset.sum_add_distrib]
   | mul_X p i hp =>
-      rw [map_mul, MvPolynomial.bind₁_X_right,
+      rw [map_mul, MvPolynomial.aeval_X,
         MvPolynomial.pderiv_mul, hp]
       simp_rw [MvPolynomial.pderiv_mul, map_add, map_mul,
-        MvPolynomial.bind₁_X_right, MvPolynomial.pderiv_X,
+        MvPolynomial.aeval_X, MvPolynomial.pderiv_X,
         Pi.single_apply, add_mul]
       rw [Finset.sum_add_distrib]
       simp only [mul_comm, Finset.mul_sum, mul_assoc, MonoidWithZeroHom.map_ite_one_zero,
@@ -952,8 +954,7 @@ private theorem pderiv_aeval_chain_rule [CommSemiring F] [Fintype ι]
       ∑ i : ι,
         MvPolynomial.aeval g (MvPolynomial.pderiv i H) *
           MvPolynomial.pderiv j (g i) := by
-  simpa only [MvPolynomial.aeval_eq_bind₁] using
-    pderiv_bind₁_chain_rule g H j
+  exact pderiv_bind₁_chain_rule g H j
 
 private theorem relation_vecMul_jacobianMinor [CommRing F] [Fintype ι]
     (g : ι → MvPolynomial κ F) (cols : ι → κ)
@@ -964,8 +965,7 @@ private theorem relation_vecMul_jacobianMinor [CommRing F] [Fintype ι]
   funext j
   have hj := congrArg (MvPolynomial.pderiv (cols j)) hH
   rw [pderiv_aeval_chain_rule] at hj
-  simpa only [Matrix.vecMul, dotProduct, MvPolynomial.aeval_eq_bind₁, jacobianMinor, Pi.zero_apply,
-    map_zero] using hj
+  simpa only [Matrix.vecMul, dotProduct, jacobianMinor, Pi.zero_apply, map_zero] using hj
 
 private theorem jacobianMinor_det_ne_zero_of_evaluated [CommRing F]
     [Fintype ι] [DecidableEq ι]
@@ -1034,19 +1034,19 @@ private theorem eq_C_of_forall_pderiv_eq_zero [Field F] [CharZero F]
       by_contra hnone
       apply hm
       ext i
-      simp only [Finsupp.zero_apply]
+      simp only [zero_apply]
       exact Classical.byContradiction (fun hi => hnone ⟨i, hi⟩)
     let m' : ι →₀ ℕ := m - Finsupp.single i 1
     have hcancel : m' + Finsupp.single i 1 = m := by
       exact Finsupp.sub_add_single_one_cancel hi
     have hder := congrArg (AddMonoidAlgebra.coeff · m') (hp i)
     rw [MvPolynomial.coeff_pderiv, hcancel] at hder
-    simp only [AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at hder
+    simp only [AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply] at hder
     have hcast : (↑(m' i) + 1 : F) ≠ 0 :=
       Nat.cast_add_one_ne_zero _
     have hcoeff : p.coeff m = 0 :=
       (mul_eq_zero.mp hder).resolve_right hcast
-    simpa only [MvPolynomial.coeff_C, Ne.symm hm, ↓reduceIte] using hcoeff
+    simpa only [MvPolynomial.coeff_C, hm, ↓reduceIte] using hcoeff
 
 private theorem algebraicIndependent_of_jacobianMinor_det_ne_zero
     [Field F] [CharZero F] [Fintype ι] [DecidableEq ι]
@@ -1073,9 +1073,7 @@ private theorem algebraicIndependent_of_jacobianMinor_det_ne_zero
               g cols p hdet hrelation i)
       have hconstant := eq_C_of_forall_pderiv_eq_zero p hpartials
       rw [hconstant] at hrelation ⊢
-      simpa only [map_eq_zero, MvPolynomial.aeval_eq_bind₁, MvPolynomial.algHom_C,
-        MvPolynomial.algebraMap_eq] using
-        hrelation
+      simpa only [map_eq_zero, MvPolynomial.algHom_C, MvPolynomial.algebraMap_eq] using hrelation
   exact hmain H.totalDegree H rfl hH
 
 private theorem algebraicIndependent_of_evaluatedJacobianMinor_det_ne_zero
@@ -2165,9 +2163,9 @@ private noncomputable def matchingVariableEquiv {n : ℕ} {Y : Type u}
 
 @[simp] private theorem matchingVariableEquiv_inr {n : ℕ} {Y : Type u}
     (d : Y ↪ Fin n × Fin n) (z : matchingOutside d) :
-    matchingVariableEquiv d (.inr z) = z.1 := by
+    matchingVariableEquiv d (.inr z) = z.val := by
   classical
-  change (Equiv.Set.sumCompl (Set.range d)) (.inr z) = z.1
+  change (Equiv.Set.sumCompl (Set.range d)) (.inr z) = z.val
   exact Equiv.Set.sumCompl_apply_inr (Set.range d) z
 
 private noncomputable def matchingMarkedPermanent {n : ℕ} {Y : Type u}
@@ -2185,8 +2183,8 @@ private noncomputable def matchingSquarefreeMonomial {Y : Type u}
     (S : Finset Y) (y : Y) :
     matchingSquarefreeMonomial S y = if y ∈ S then 1 else 0 := by
   classical
-  simp only [matchingSquarefreeMonomial, Finsupp.finsetSum_apply, Finsupp.single_apply,
-    Finset.sum_ite_eq']
+  simp only [matchingSquarefreeMonomial, sum_apply, Finsupp.single_apply,
+    Finset.sum_ite_eq]
 
 private noncomputable def matchingPermutationExponent {n : ℕ} {Y : Type u}
     (d : Y ↪ Fin n × Fin n) (σ : Equiv.Perm (Fin n)) : Y →₀ ℕ :=
@@ -2256,7 +2254,7 @@ private theorem matchingMarkedPermanent_coefficient_eq_sum
     MvPolynomial.coeff_sum]
   apply Finset.sum_congr rfl
   intro σ _
-  simp only [MvPolynomial.coeff_monomial]
+  simp only [MvPolynomial.coeff_monomial, eq_comm]
 
 private theorem matchingMarkedPermanent_coefficient_pderiv_eq_sum
     {n : ℕ} {Y : Type u} [DecidableEq Y]
@@ -2307,25 +2305,25 @@ private theorem matchingPermutationOutsideProduct_pderiv
     {n : ℕ} {Y : Type u} (d : Y ↪ Fin n × Fin n)
     (σ : Equiv.Perm (Fin n)) (z : matchingOutside d) :
     MvPolynomial.pderiv z (matchingPermutationOutsideProduct d σ) =
-      if σ z.1.1 = z.1.2 then
-        ∏ i : {i : Fin n // i ≠ z.1.1},
-          matchingPermutationOutsideFactor d σ i.1
+      if σ z.val.1 = z.val.2 then
+        ∏ i : {i : Fin n // i ≠ z.val.1},
+          matchingPermutationOutsideFactor d σ i.val
       else 0 := by
   classical
   change MvPolynomial.pderiv z
     (∏ i : Fin n, matchingPermutationOutsideFactor d σ i) = _
   rw [Fintype.prod_eq_mul_prod_subtype_ne
-    (matchingPermutationOutsideFactor d σ) z.1.1,
+    (matchingPermutationOutsideFactor d σ) z.val.1,
     MvPolynomial.pderiv_mul]
   have hrest :
       MvPolynomial.pderiv z
-        (∏ i : {i : Fin n // i ≠ z.1.1},
-          matchingPermutationOutsideFactor d σ i.1) = 0 := by
+        (∏ i : {i : Fin n // i ≠ z.val.1},
+          matchingPermutationOutsideFactor d σ i.val) = 0 := by
     apply MvPolynomial.pderiv_eq_zero_of_notMem_vars
     intro hmem
     have hsubset := MvPolynomial.vars_prod (s := Finset.univ)
-      (fun i : {i : Fin n // i ≠ z.1.1} =>
-        matchingPermutationOutsideFactor d σ i.1)
+      (fun i : {i : Fin n // i ≠ z.val.1} =>
+        matchingPermutationOutsideFactor d σ i.val)
     obtain ⟨i, _, hi⟩ := Finset.mem_biUnion.mp (hsubset hmem)
     unfold matchingPermutationOutsideFactor at hi
     split at hi
@@ -2333,18 +2331,18 @@ private theorem matchingPermutationOutsideProduct_pderiv
     · rename_i w hw
       have hzw : z = w := by
         simpa only [MvPolynomial.vars_X, Finset.mem_singleton] using hi
-      have hpair : (i.1, σ i.1) = z.1 := by
+      have hpair : (i.val, σ i.val) = z.val := by
         have heq := congrArg (matchingVariableEquiv d) hw
         simpa only [ne_eq, hzw, Equiv.apply_symm_apply, matchingVariableEquiv_inr] using heq
       exact i.property (congrArg Prod.fst hpair)
-  by_cases hz : σ z.1.1 = z.1.2
+  by_cases hz : σ z.val.1 = z.val.2
   · have hmarked :
-        (matchingVariableEquiv d).symm (z.1.1, σ z.1.1) =
+        (matchingVariableEquiv d).symm (z.val.1, σ z.val.1) =
           .inr z := by
         apply (matchingVariableEquiv d).injective
         simp only [hz, Prod.mk.eta, Equiv.apply_symm_apply, matchingVariableEquiv_inr]
     have hfactor :
-        matchingPermutationOutsideFactor d σ z.1.1 =
+        matchingPermutationOutsideFactor d σ z.val.1 =
           MvPolynomial.X z := by
       unfold matchingPermutationOutsideFactor
       rw [hmarked]
@@ -2353,14 +2351,14 @@ private theorem matchingPermutationOutsideProduct_pderiv
       ↓reduceIte]
   · have hfirst :
         MvPolynomial.pderiv z
-          (matchingPermutationOutsideFactor d σ z.1.1) = 0 := by
+          (matchingPermutationOutsideFactor d σ z.val.1) = 0 := by
         unfold matchingPermutationOutsideFactor
         split
         · simp only [Derivation.map_one_eq_zero]
         · rename_i w hw
           apply MvPolynomial.pderiv_X_of_ne
           intro hzw
-          have hpair : (z.1.1, σ z.1.1) = z.1 := by
+          have hpair : (z.val.1, σ z.val.1) = z.val := by
             have heq := congrArg (matchingVariableEquiv d) hw
             simpa only [Equiv.apply_symm_apply, hzw, matchingVariableEquiv_inr] using heq
           exact hz (congrArg Prod.snd hpair)
@@ -2376,10 +2374,10 @@ private theorem matchingMarkedPermanent_evaluated_coefficient_pderiv_eq_row_sum
           (coefficientPolynomial (matchingMarkedPermanent d) α)) =
       ∑ σ : Equiv.Perm (Fin n),
         if matchingPermutationExponent d σ = α ∧
-          σ z.1.1 = z.1.2 then
-          ∏ i : {i : Fin n // i ≠ z.1.1},
+          σ z.val.1 = z.val.2 then
+          ∏ i : {i : Fin n // i ≠ z.val.1},
             MvPolynomial.eval ξ
-              (matchingPermutationOutsideFactor d σ i.1)
+              (matchingPermutationOutsideFactor d σ i.val)
         else 0 := by
   classical
   rw [matchingMarkedPermanent_evaluated_coefficient_pderiv_eq_sum]
@@ -2422,8 +2420,8 @@ private noncomputable def matchingPermanentSpecialization
     {ell m : ℕ} (p q : Fin m → ℂ) :
     matchingOutside (matchingDiagonalEmbedding ell m) → ℂ :=
   fun z =>
-    match (matchingBlockIndexEquiv ell m).symm z.1.1,
-        (matchingBlockIndexEquiv ell m).symm z.1.2 with
+    match (matchingBlockIndexEquiv ell m).symm z.val.1,
+        (matchingBlockIndexEquiv ell m).symm z.val.2 with
     | .inl _, .inl _ => 0
     | .inl (.inl u), .inr b => p b ^ (2 ^ (u : ℕ))
     | .inl (.inr _), .inr _ => 1
@@ -2476,14 +2474,14 @@ private theorem matchingPermutationOutsideFactor_internal_product_zero
     (hσ : σ (matchingBlockIndexEquiv ell m (.inl y)) =
       matchingBlockIndexEquiv ell m (.inl y')) :
     (∏ i : {i : Fin ((ell + ell) + m) //
-        i ≠ (matchingExternalEntry ell m a b).1.1},
+        i ≠ (matchingExternalEntry ell m a b).val.1},
       MvPolynomial.eval (matchingPermanentSpecialization p q)
         (matchingPermutationOutsideFactor
-          (matchingDiagonalEmbedding ell m) σ i.1)) = 0 := by
+          (matchingDiagonalEmbedding ell m) σ i.val)) = 0 := by
   classical
   have hnot :
       matchingBlockIndexEquiv ell m (.inl y) ≠
-        (matchingExternalEntry ell m a b).1.1 := by
+        (matchingExternalEntry ell m a b).val.1 := by
     intro h
     have hsum :
         (Sum.inl y : (Fin ell ⊕ Fin ell) ⊕ Fin m) = .inr a := by
@@ -2494,7 +2492,7 @@ private theorem matchingPermutationOutsideFactor_internal_product_zero
       exact h
     cases hsum
   let i : {i : Fin ((ell + ell) + m) //
-      i ≠ (matchingExternalEntry ell m a b).1.1} :=
+      i ≠ (matchingExternalEntry ell m a b).val.1} :=
     ⟨matchingBlockIndexEquiv ell m (.inl y), hnot⟩
   apply Finset.prod_eq_zero (Finset.mem_univ i)
   exact matchingPermutationOutsideFactor_internal_offDiagonal_eval
@@ -2711,7 +2709,7 @@ private noncomputable def MatchingCrossData.assemble
 @[simp] private theorem MatchingCrossData.assemble_remainder
     {T A B : Type*} (c : MatchingCrossData T A B)
     (a : {a : A // a ∉ Set.range c.cols}) :
-    c.assemble (.inr a.1) = .inr (c.remainder a).1 := by
+    c.assemble (.inr a.val) = .inr (c.remainder a).val := by
   classical
   simp only [MatchingCrossData.assemble, Equiv.trans_apply,
     Equiv.sumCongr_apply, Equiv.coe_refl, Equiv.coe_trans, Sum.map_inr,
@@ -2757,31 +2755,31 @@ private noncomputable def matchingCrossRows {T A B : Type*}
   inj' := by
     intro x y h
     apply Sum.inl_injective
-    apply σ.1.injective
+    apply σ.val.injective
     calc
-      σ.1 (.inl x) = .inr (Classical.choose (σ.property x)) :=
+      σ.val (.inl x) = .inr (Classical.choose (σ.property x)) :=
         Classical.choose_spec (σ.property x)
       _ = .inr (Classical.choose (σ.property y)) :=
         congrArg Sum.inr h
-      _ = σ.1 (.inl y) :=
+      _ = σ.val (.inl y) :=
         (Classical.choose_spec (σ.property y)).symm
 
 private theorem matchingCrossRows_spec {T A B : Type*}
     (σ : MatchingCrossPermutation T A B) (t : T) :
-    σ.1 (.inl t) = .inr (matchingCrossRows σ t) :=
+    σ.val (.inl t) = .inr (matchingCrossRows σ t) :=
   Classical.choose_spec (σ.property t)
 
 private theorem matchingCrossCols_exists {T A B : Type*}
     (σ : MatchingCrossPermutation T A B) (t : T) :
-    ∃ a : A, σ.1.symm (.inl t) = .inr a := by
+    ∃ a : A, σ.val.symm (.inl t) = .inr a := by
   classical
-  cases h : σ.1.symm (.inl t) with
+  cases h : σ.val.symm (.inl t) with
   | inl u =>
       obtain ⟨b, hb⟩ := σ.property u
-      have hu : σ.1 (.inl u) = .inl t := by
+      have hu : σ.val (.inl u) = .inl t := by
         calc
-          σ.1 (.inl u) = σ.1 (σ.1.symm (.inl t)) := by rw [h]
-          _ = .inl t := σ.1.apply_symm_apply _
+          σ.val (.inl u) = σ.val (σ.val.symm (.inl t)) := by rw [h]
+          _ = .inl t := σ.val.apply_symm_apply _
       rw [hu] at hb
       cases hb
   | inr a => exact ⟨a, rfl⟩
@@ -2792,42 +2790,42 @@ private noncomputable def matchingCrossCols {T A B : Type*}
   inj' := by
     intro x y h
     apply Sum.inl_injective
-    apply σ.1.symm.injective
+    apply σ.val.symm.injective
     calc
-      σ.1.symm (.inl x) =
+      σ.val.symm (.inl x) =
         .inr (Classical.choose (matchingCrossCols_exists σ x)) :=
           Classical.choose_spec (matchingCrossCols_exists σ x)
       _ = .inr (Classical.choose (matchingCrossCols_exists σ y)) := by
         exact congrArg Sum.inr h
-      _ = σ.1.symm (.inl y) :=
+      _ = σ.val.symm (.inl y) :=
         (Classical.choose_spec (matchingCrossCols_exists σ y)).symm
 
 private theorem matchingCrossCols_spec {T A B : Type*}
     (σ : MatchingCrossPermutation T A B) (t : T) :
-    σ.1.symm (.inl t) = .inr (matchingCrossCols σ t) :=
+    σ.val.symm (.inl t) = .inr (matchingCrossCols σ t) :=
   Classical.choose_spec (matchingCrossCols_exists σ t)
 
 private theorem matchingCrossResidual_exists {T A B : Type*}
     (σ : MatchingCrossPermutation T A B)
     (a : {a : A // a ∉ Set.range (matchingCrossCols σ)}) :
     ∃ b : {b : B // b ∉ Set.range (matchingCrossRows σ)},
-      σ.1 (.inr a.1) = .inr b.1 := by
+      σ.val (.inr a.val) = .inr b.val := by
   classical
-  cases h : σ.1 (.inr a.1) with
+  cases h : σ.val (.inr a.val) with
   | inl t =>
-      have hsym := congrArg σ.1.symm h
-      rw [σ.1.symm_apply_apply, matchingCrossCols_spec] at hsym
-      have ha : a.1 = matchingCrossCols σ t :=
+      have hsym := congrArg σ.val.symm h
+      rw [σ.val.symm_apply_apply, matchingCrossCols_spec] at hsym
+      have ha : a.val = matchingCrossCols σ t :=
         Sum.inr_injective hsym
       exact False.elim (a.property ⟨t, ha.symm⟩)
   | inr b =>
       have hb : b ∉ Set.range (matchingCrossRows σ) := by
         rintro ⟨t, ht⟩
-        have hsame : σ.1 (.inr a.1) = σ.1 (.inl t) := by
+        have hsame : σ.val (.inr a.val) = σ.val (.inl t) := by
           rw [h, matchingCrossRows_spec, ht]
         have hbad :
-            (Sum.inr a.1 : T ⊕ A) = .inl t :=
-          σ.1.injective hsame
+            (Sum.inr a.val : T ⊕ A) = .inl t :=
+          σ.val.injective hsame
         cases hbad
       exact ⟨⟨b, hb⟩, rfl⟩
 
@@ -2840,7 +2838,7 @@ private noncomputable def matchingCrossResidualValue {T A B : Type*}
 private theorem matchingCrossResidualValue_spec {T A B : Type*}
     (σ : MatchingCrossPermutation T A B)
     (a : {a : A // a ∉ Set.range (matchingCrossCols σ)}) :
-    σ.1 (.inr a.1) = .inr (matchingCrossResidualValue σ a).1 :=
+    σ.val (.inr a.val) = .inr (matchingCrossResidualValue σ a).val :=
   Classical.choose_spec (matchingCrossResidual_exists σ a)
 
 private noncomputable def matchingCrossResidualEmbedding {T A B : Type*}
@@ -2852,7 +2850,7 @@ private noncomputable def matchingCrossResidualEmbedding {T A B : Type*}
     intro a a' h
     apply Subtype.ext
     apply Sum.inr_injective
-    apply σ.1.injective
+    apply σ.val.injective
     rw [matchingCrossResidualValue_spec,
       matchingCrossResidualValue_spec, h]
 
@@ -2861,7 +2859,7 @@ private theorem matchingCrossPermutation_external_card
     (σ : MatchingCrossPermutation T A B) :
     Fintype.card A = Fintype.card B := by
   let := Fintype.ofFinite T
-  have h := Fintype.card_congr σ.1
+  have h := Fintype.card_congr σ.val
   simpa only [Fintype.card_sum, Nat.add_left_cancel_iff] using h
 
 private noncomputable def matchingCrossResidualEquiv
@@ -2891,8 +2889,8 @@ private theorem MatchingCrossData.ofPermutation_remainder_spec
     [DecidableEq A] [DecidableEq B]
     (σ : MatchingCrossPermutation T A B)
     (a : {a : A // a ∉ Set.range (matchingCrossCols σ)}) :
-    σ.1 (.inr a.1) =
-      .inr ((MatchingCrossData.ofPermutation σ).remainder a).1 :=
+    σ.val (.inr a.val) =
+      .inr ((MatchingCrossData.ofPermutation σ).remainder a).val :=
   matchingCrossResidualValue_spec σ a
 
 @[simp] private theorem MatchingCrossData.assemble_symm_inl
@@ -2905,7 +2903,7 @@ private theorem MatchingCrossData.assemble_ofPermutation
     {T A B : Type*} [Fintype T] [Fintype A] [Fintype B]
     [DecidableEq A] [DecidableEq B]
     (σ : MatchingCrossPermutation T A B) :
-    (MatchingCrossData.ofPermutation σ).assemble = σ.1 := by
+    (MatchingCrossData.ofPermutation σ).assemble = σ.val := by
   classical
   apply Equiv.ext
   intro x
@@ -2923,7 +2921,7 @@ private theorem MatchingCrossData.assemble_ofPermutation
           MatchingCrossData.assemble_cols
             (MatchingCrossData.ofPermutation σ) t
         rw [hleft]
-        simpa only [Equiv.apply_symm_apply] using congrArg σ.1 (matchingCrossCols_spec σ t)
+        simpa only [Equiv.apply_symm_apply] using congrArg σ.val (matchingCrossCols_spec σ t)
       · have hx := MatchingCrossData.ofPermutation_remainder_spec
           σ (⟨a, ha⟩ : {a : A // a ∉ Set.range (matchingCrossCols σ)})
         rw [MatchingCrossData.assemble_remainder
@@ -2958,7 +2956,7 @@ private theorem MatchingCrossData.assemble_injective
   apply Subtype.ext
   apply Sum.inr_injective
   simpa only [MatchingCrossData.assemble_remainder] using
-    congrArg (fun e : T ⊕ A ≃ T ⊕ B => e (.inr a.1)) h
+    congrArg (fun e : T ⊕ A ≃ T ⊕ B => e (.inr a.val)) h
 
 private noncomputable def MatchingCrossData.toPermutation
     {T A B : Type*} (c : MatchingCrossData T A B) :
@@ -3016,7 +3014,7 @@ private noncomputable instance matchingCrossPermutationFintype
   apply Sum.inr_injective
   calc
     Sum.inr (matchingCrossRows c.toPermutation t) =
-        c.toPermutation.1 (.inl t) :=
+        c.toPermutation.val (.inl t) :=
       (matchingCrossRows_spec c.toPermutation t).symm
     _ = Sum.inr (c.rows t) := c.assemble_inl t
 
@@ -3028,7 +3026,7 @@ private noncomputable instance matchingCrossPermutationFintype
   apply Sum.inr_injective
   calc
     Sum.inr (matchingCrossCols c.toPermutation t) =
-        c.toPermutation.1.symm (.inl t) :=
+        c.toPermutation.val.symm (.inl t) :=
       (matchingCrossCols_spec c.toPermutation t).symm
     _ = c.assemble.symm (.inl t) := rfl
     _ = Sum.inr (c.cols t) := c.assemble_symm_inl t
@@ -3117,15 +3115,15 @@ private def matchingBinaryDegree {ell : ℕ} (P : Finset (Fin ell)) : ℕ :=
 private noncomputable def matchingInjectionSum {F : Type*} [CommSemiring F]
     {ell m : ℕ} (p : Fin m → F) (P : Finset (Fin ell)) : F := by
   classical
-  exact ∑ rho : (↥P ↪ Fin m), ∏ u : ↥P, p (rho u) ^ (2 ^ (u.1 : ℕ))
+  exact ∑ rho : (↥P ↪ Fin m), ∏ u : ↥P, p (rho u) ^ (2 ^ (u.val : ℕ))
 
 private noncomputable def matchingPolynomial {F : Type*} [CommRing F]
     {ell m : ℕ} (p : Fin m → F) (P : Finset (Fin ell)) : Polynomial F :=
   if hP : P.Nonempty then
     Polynomial.C (matchingInjectionSum p P) -
       ∑ u : ↥P,
-        (Polynomial.X : Polynomial F) ^ (2 ^ (u.1 : ℕ)) *
-          matchingPolynomial p (P.erase u.1)
+        (Polynomial.X : Polynomial F) ^ (2 ^ (u.val : ℕ)) *
+          matchingPolynomial p (P.erase u.val)
   else
     1
 termination_by P.card
@@ -3143,8 +3141,8 @@ private theorem matchingPolynomial_of_nonempty {F : Type*} [CommRing F]
     matchingPolynomial p P =
       Polynomial.C (matchingInjectionSum p P) -
         ∑ u : ↥P,
-          (Polynomial.X : Polynomial F) ^ (2 ^ (u.1 : ℕ)) *
-            matchingPolynomial p (P.erase u.1) := by
+          (Polynomial.X : Polynomial F) ^ (2 ^ (u.val : ℕ)) *
+            matchingPolynomial p (P.erase u.val) := by
   rw [matchingPolynomial]
   simp only [hP, ↓reduceDIte, Finset.univ_eq_attach]
 
@@ -3174,14 +3172,14 @@ private theorem matchingPolynomial_natDegree_le {F : Type*} [CommRing F] [Nontri
     · apply Polynomial.natDegree_sum_le_of_forall_le
       intro u _
       calc
-        ((Polynomial.X : Polynomial F) ^ (2 ^ (u.1 : ℕ)) *
-          matchingPolynomial p (P.erase u.1)).natDegree
-            ≤ 2 ^ (u.1 : ℕ) + matchingBinaryDegree (P.erase u.1) :=
+        ((Polynomial.X : Polynomial F) ^ (2 ^ (u.val : ℕ)) *
+          matchingPolynomial p (P.erase u.val)).natDegree
+            ≤ 2 ^ (u.val : ℕ) + matchingBinaryDegree (P.erase u.val) :=
               Polynomial.natDegree_mul_le_of_le
                 (by simp only [Polynomial.natDegree_X_pow,
-                  Std.le_refl]) (ih (P.erase u.1) (Finset.erase_ssubset u.property))
+                  Std.le_refl]) (ih (P.erase u.val) (Finset.erase_ssubset u.property))
         _ = matchingBinaryDegree P := by
-          rw [Nat.add_comm, matchingBinaryDegree_erase_add P u.1 u.property]
+          rw [Nat.add_comm, matchingBinaryDegree_erase_add P u.val u.property]
   · have h_empty : P = ∅ := Finset.not_nonempty_iff_eq_empty.mp hP
     subst P
     simp only [matchingPolynomial_empty, Polynomial.natDegree_one, matchingBinaryDegree_empty,
@@ -3206,12 +3204,12 @@ private theorem matchingPolynomial_coeff_binaryDegree {F : Type*} [CommRing F]
   · have hD : matchingBinaryDegree P ≠ 0 :=
       (matchingBinaryDegree_pos P hP).ne'
     have hterm (u : ↥P) :
-        ((Polynomial.X : Polynomial F) ^ (2 ^ (u.1 : ℕ)) *
-          matchingPolynomial p (P.erase u.1)).coeff (matchingBinaryDegree P) =
+        ((Polynomial.X : Polynomial F) ^ (2 ^ (u.val : ℕ)) *
+          matchingPolynomial p (P.erase u.val)).coeff (matchingBinaryDegree P) =
             (-1 : F) ^ (P.card - 1) * ((P.card - 1).factorial : F) := by
-      rw [← matchingBinaryDegree_erase_add P u.1 u.property,
+      rw [← matchingBinaryDegree_erase_add P u.val u.property,
         Polynomial.coeff_X_pow_mul,
-        ih (P.erase u.1) (Finset.erase_ssubset u.property),
+        ih (P.erase u.val) (Finset.erase_ssubset u.property),
         Finset.card_erase_of_mem u.property]
     rw [matchingPolynomial_of_nonempty p P hP, Polynomial.coeff_sub,
       Polynomial.coeff_C_of_ne_zero hD]
@@ -3248,9 +3246,9 @@ private theorem matchingPolynomial_natDegree {F : Type*} [Field F] [CharZero F]
 private def matchingEraseEmbedding {ell m : ℕ}
     {P : Finset (Fin ell)} (u : ↥P) (b : Fin m)
     (rho : ↥P ↪ Fin m) (hrho : rho u = b) :
-    ↥(P.erase u.1) ↪ {j : Fin m // j ≠ b} where
+    ↥(P.erase u.val) ↪ {j : Fin m // j ≠ b} where
   toFun v :=
-    ⟨rho ⟨v.1, (Finset.mem_erase.mp v.property).2⟩, by
+    ⟨rho ⟨v.val, (Finset.mem_erase.mp v.property).2⟩, by
       intro hv
       have hsame := rho.injective (hv.trans hrho.symm)
       exact (Finset.mem_erase.mp v.property).1
@@ -3258,46 +3256,46 @@ private def matchingEraseEmbedding {ell m : ℕ}
   inj' := by
     intro v w h
     apply Subtype.ext
-    exact congrArg (fun x : ↥P => x.1)
+    exact congrArg (fun x : ↥P => x.val)
       (rho.injective (congrArg Subtype.val h))
 
 private def matchingInsertEmbedding {ell m : ℕ}
     {P : Finset (Fin ell)} (u : ↥P) (b : Fin m)
-    (rho : ↥(P.erase u.1) ↪ {j : Fin m // j ≠ b}) :
+    (rho : ↥(P.erase u.val) ↪ {j : Fin m // j ≠ b}) :
     ↥P ↪ Fin m where
   toFun v :=
-    if hv : v.1 = u.1 then b
-    else (rho ⟨v.1, Finset.mem_erase.mpr ⟨hv, v.property⟩⟩).1
+    if hv : v.val = u.val then b
+    else (rho ⟨v.val, Finset.mem_erase.mpr ⟨hv, v.property⟩⟩).val
   inj' := by
     intro v w h
-    by_cases hv : v.1 = u.1
-    · by_cases hw : w.1 = u.1
+    by_cases hv : v.val = u.val
+    · by_cases hw : w.val = u.val
       · exact Subtype.ext (hv.trans hw.symm)
       · exfalso
         have heq :
-            (rho ⟨w.1, Finset.mem_erase.mpr ⟨hw, w.property⟩⟩).1 = b := by
+            (rho ⟨w.val, Finset.mem_erase.mpr ⟨hw, w.property⟩⟩).val = b := by
           simpa only [ne_eq, hw, ↓reduceDIte, hv] using h.symm
-        exact (rho ⟨w.1, Finset.mem_erase.mpr ⟨hw, w.property⟩⟩).property heq
-    · by_cases hw : w.1 = u.1
+        exact (rho ⟨w.val, Finset.mem_erase.mpr ⟨hw, w.property⟩⟩).property heq
+    · by_cases hw : w.val = u.val
       · exfalso
         have heq :
-            (rho ⟨v.1, Finset.mem_erase.mpr ⟨hv, v.property⟩⟩).1 = b := by
+            (rho ⟨v.val, Finset.mem_erase.mpr ⟨hv, v.property⟩⟩).val = b := by
           simpa only [ne_eq, hv, ↓reduceDIte, hw] using h
-        exact (rho ⟨v.1, Finset.mem_erase.mpr ⟨hv, v.property⟩⟩).property heq
+        exact (rho ⟨v.val, Finset.mem_erase.mpr ⟨hv, v.property⟩⟩).property heq
       · apply Subtype.ext
         have himage :
-            rho ⟨v.1, Finset.mem_erase.mpr ⟨hv, v.property⟩⟩ =
-              rho ⟨w.1, Finset.mem_erase.mpr ⟨hw, w.property⟩⟩ := by
+            rho ⟨v.val, Finset.mem_erase.mpr ⟨hv, v.property⟩⟩ =
+              rho ⟨w.val, Finset.mem_erase.mpr ⟨hw, w.property⟩⟩ := by
           apply Subtype.ext
           simpa only [ne_eq, hv, ↓reduceDIte, hw] using h
-        exact congrArg (fun x : ↥(P.erase u.1) => x.1)
+        exact congrArg (fun x : ↥(P.erase u.val) => x.val)
           (rho.injective himage)
 
 private noncomputable def matchingHitEmbeddingEquiv {ell m : ℕ}
     {P : Finset (Fin ell)} (u : ↥P) (b : Fin m) :
     {rho : ↥P ↪ Fin m // rho u = b} ≃
-      (↥(P.erase u.1) ↪ {j : Fin m // j ≠ b}) where
-  toFun rho := matchingEraseEmbedding u b rho.1 rho.2
+      (↥(P.erase u.val) ↪ {j : Fin m // j ≠ b}) where
+  toFun rho := matchingEraseEmbedding u b rho.val rho.property
   invFun rho :=
     ⟨matchingInsertEmbedding u b rho, by
       simp only [matchingInsertEmbedding, SetLike.coe_eq_coe, ne_eq,
@@ -3310,20 +3308,20 @@ private noncomputable def matchingHitEmbeddingEquiv {ell m : ℕ}
     · subst v
       simpa only [matchingInsertEmbedding, SetLike.coe_eq_coe, ne_eq, Function.Embedding.coeFn_mk,
         ↓reduceDIte] using rho.property.symm
-    · have hv' : v.1 ≠ u.1 := fun h => hv (Subtype.ext h)
+    · have hv' : v.val ≠ u.val := fun h => hv (Subtype.ext h)
       change
-        (if h : v.1 = u.1 then b
-          else (matchingEraseEmbedding u b rho.1 rho.2
-            ⟨v.1, Finset.mem_erase.mpr ⟨h, v.property⟩⟩).1) = rho.1 v
+        (if h : v.val = u.val then b
+          else (matchingEraseEmbedding u b rho.val rho.property
+            ⟨v.val, Finset.mem_erase.mpr ⟨h, v.property⟩⟩).val) = rho.val v
       rw [dite_eq_right hv']
       rfl
   right_inv rho := by
     apply Function.Embedding.ext
     intro v
     apply Subtype.ext
-    have hv : v.1 ≠ u.1 := (Finset.mem_erase.mp v.property).1
+    have hv : v.val ≠ u.val := (Finset.mem_erase.mp v.property).1
     have hv' :
-        (⟨v.1, (Finset.mem_erase.mp v.property).2⟩ : ↥P) ≠ u := by
+        (⟨v.val, (Finset.mem_erase.mp v.property).2⟩ : ↥P) ≠ u := by
       intro h
       exact hv (congrArg Subtype.val h)
     simp only [ne_eq, matchingEraseEmbedding, matchingInsertEmbedding, SetLike.coe_eq_coe,
@@ -3333,18 +3331,18 @@ private noncomputable def matchingAvoidingInjectionSum {F : Type*} [CommSemiring
     {ell m : ℕ} (p : Fin m → F) (P : Finset (Fin ell)) (b : Fin m) : F := by
   classical
   exact ∑ rho : (↥P ↪ {j : Fin m // j ≠ b}),
-    ∏ u : ↥P, p (rho u).1 ^ (2 ^ (u.1 : ℕ))
+    ∏ u : ↥P, p (rho u).val ^ (2 ^ (u.val : ℕ))
 
 private def matchingEraseIndexEquiv {ell : ℕ}
     {P : Finset (Fin ell)} (u : ↥P) :
-    {v : ↥P // v ≠ u} ≃ ↥(P.erase u.1) where
+    {v : ↥P // v ≠ u} ≃ ↥(P.erase u.val) where
   toFun v :=
-    ⟨v.1.1, Finset.mem_erase.mpr
-      ⟨fun h => v.2 (Subtype.ext h), v.1.2⟩⟩
+    ⟨v.val.val, Finset.mem_erase.mpr
+      ⟨fun h => v.property (Subtype.ext h), v.val.property⟩⟩
   invFun v :=
-    ⟨⟨v.1, (Finset.mem_erase.mp v.2).2⟩, by
+    ⟨⟨v.val, (Finset.mem_erase.mp v.property).2⟩, by
       intro h
-      exact (Finset.mem_erase.mp v.2).1 (congrArg Subtype.val h)⟩
+      exact (Finset.mem_erase.mp v.property).1 (congrArg Subtype.val h)⟩
   left_inv _ := by
     apply Subtype.ext
     apply Subtype.ext
@@ -3356,14 +3354,14 @@ private def matchingEraseIndexEquiv {ell : ℕ}
 private theorem matchingEmbedding_prod_split {F : Type*} [CommSemiring F]
     {ell m : ℕ} (p : Fin m → F) {P : Finset (Fin ell)}
     (u : ↥P) (b : Fin m) (rho : ↥P ↪ Fin m) (hrho : rho u = b) :
-    (∏ v : ↥P, p (rho v) ^ (2 ^ (v.1 : ℕ))) =
-      p b ^ (2 ^ (u.1 : ℕ)) *
-        ∏ v : ↥(P.erase u.1),
-          p ((matchingEraseEmbedding u b rho hrho) v).1 ^
-            (2 ^ (v.1 : ℕ)) := by
+    (∏ v : ↥P, p (rho v) ^ (2 ^ (v.val : ℕ))) =
+      p b ^ (2 ^ (u.val : ℕ)) *
+        ∏ v : ↥(P.erase u.val),
+          p ((matchingEraseEmbedding u b rho hrho) v).val ^
+            (2 ^ (v.val : ℕ)) := by
   classical
   rw [Fintype.prod_eq_mul_prod_subtype_ne
-    (fun v : ↥P => p (rho v) ^ (2 ^ (v.1 : ℕ))) u, hrho]
+    (fun v : ↥P => p (rho v) ^ (2 ^ (v.val : ℕ))) u, hrho]
   congr 1
   refine Fintype.prod_equiv (matchingEraseIndexEquiv u) _ _ ?_
   intro v
@@ -3373,21 +3371,21 @@ private theorem matchingHitFiber_sum {F : Type*} [CommSemiring F]
     {ell m : ℕ} (p : Fin m → F) {P : Finset (Fin ell)}
     (u : ↥P) (b : Fin m) :
     (∑ rho : {rho : ↥P ↪ Fin m // rho u = b},
-      ∏ v : ↥P, p (rho.1 v) ^ (2 ^ (v.1 : ℕ))) =
-        p b ^ (2 ^ (u.1 : ℕ)) *
-          matchingAvoidingInjectionSum p (P.erase u.1) b := by
+      ∏ v : ↥P, p (rho.val v) ^ (2 ^ (v.val : ℕ))) =
+        p b ^ (2 ^ (u.val : ℕ)) *
+          matchingAvoidingInjectionSum p (P.erase u.val) b := by
   classical
   calc
     (∑ rho : {rho : ↥P ↪ Fin m // rho u = b},
-      ∏ v : ↥P, p (rho.1 v) ^ (2 ^ (v.1 : ℕ))) =
-        ∑ rho : (↥(P.erase u.1) ↪ {j : Fin m // j ≠ b}),
-          p b ^ (2 ^ (u.1 : ℕ)) *
-            ∏ v : ↥(P.erase u.1), p (rho v).1 ^ (2 ^ (v.1 : ℕ)) := by
+      ∏ v : ↥P, p (rho.val v) ^ (2 ^ (v.val : ℕ))) =
+        ∑ rho : (↥(P.erase u.val) ↪ {j : Fin m // j ≠ b}),
+          p b ^ (2 ^ (u.val : ℕ)) *
+            ∏ v : ↥(P.erase u.val), p (rho v).val ^ (2 ^ (v.val : ℕ)) := by
               refine Fintype.sum_equiv (matchingHitEmbeddingEquiv u b) _ _ ?_
               intro rho
-              exact matchingEmbedding_prod_split p u b rho.1 rho.2
-    _ = p b ^ (2 ^ (u.1 : ℕ)) *
-          matchingAvoidingInjectionSum p (P.erase u.1) b := by
+              exact matchingEmbedding_prod_split p u b rho.val rho.property
+    _ = p b ^ (2 ^ (u.val : ℕ)) *
+          matchingAvoidingInjectionSum p (P.erase u.val) b := by
             simp only [ne_eq, Finset.univ_eq_attach, matchingAvoidingInjectionSum, Finset.mul_sum]
 
 private def matchingAvoidingEmbeddingEquiv {ell m : ℕ}
@@ -3395,16 +3393,16 @@ private def matchingAvoidingEmbeddingEquiv {ell m : ℕ}
     {rho : ↥P ↪ Fin m // ∀ u, rho u ≠ b} ≃
       (↥P ↪ {j : Fin m // j ≠ b}) where
   toFun rho :=
-    { toFun := fun u => ⟨rho.1 u, rho.2 u⟩
+    { toFun := fun u => ⟨rho.val u, rho.property u⟩
       inj' := by
         intro u v h
-        exact rho.1.injective (congrArg Subtype.val h) }
+        exact rho.val.injective (congrArg Subtype.val h) }
   invFun rho :=
-    ⟨{ toFun := fun u => (rho u).1
+    ⟨{ toFun := fun u => (rho u).val
        inj' := by
          intro u v h
          exact rho.injective (Subtype.ext h) },
-      fun u => (rho u).2⟩
+      fun u => (rho u).property⟩
   left_inv _ := by
     apply Subtype.ext
     apply Function.Embedding.ext
@@ -3418,7 +3416,7 @@ private def matchingAvoidingEmbeddingEquiv {ell m : ℕ}
 private theorem matching_exists_hit {ell m : ℕ}
     {P : Finset (Fin ell)} (b : Fin m)
     (rho : {rho : ↥P ↪ Fin m // ¬ ∀ u, rho u ≠ b}) :
-    ∃ u : ↥P, rho.1 u = b := by
+    ∃ u : ↥P, rho.val u = b := by
   classical
   by_contra h
   apply rho.property
@@ -3433,7 +3431,7 @@ private noncomputable def matchingHitIndex {ell m : ℕ}
 private theorem matchingHitIndex_spec {ell m : ℕ}
     {P : Finset (Fin ell)} (b : Fin m)
     (rho : {rho : ↥P ↪ Fin m // ¬ ∀ u, rho u ≠ b}) :
-    rho.1 (matchingHitIndex b rho) = b :=
+    rho.val (matchingHitIndex b rho) = b :=
   Classical.choose_spec (matching_exists_hit b rho)
 
 private noncomputable def matchingHitSigmaEquiv {ell m : ℕ}
@@ -3441,11 +3439,11 @@ private noncomputable def matchingHitSigmaEquiv {ell m : ℕ}
     {rho : ↥P ↪ Fin m // ¬ ∀ u, rho u ≠ b} ≃
       Σ u : ↥P, {rho : ↥P ↪ Fin m // rho u = b} where
   toFun rho :=
-    ⟨matchingHitIndex b rho, ⟨rho.1, matchingHitIndex_spec b rho⟩⟩
+    ⟨matchingHitIndex b rho, ⟨rho.val, matchingHitIndex_spec b rho⟩⟩
   invFun rho :=
-    ⟨rho.2.1, by
+    ⟨rho.2.val, by
       intro h
-      exact h rho.1 rho.2.2⟩
+      exact h rho.1 rho.2.property⟩
   left_inv _ := by
     apply Subtype.ext
     rfl
@@ -3453,16 +3451,16 @@ private noncomputable def matchingHitSigmaEquiv {ell m : ℕ}
     rcases rho with ⟨u, rho⟩
     have hindex :
         matchingHitIndex b
-          (⟨rho.1, fun h => h u rho.2⟩ :
+          (⟨rho.val, fun h => h u rho.property⟩ :
             {f : ↥P ↪ Fin m // ¬ ∀ v, f v ≠ b}) = u :=
-      rho.1.injective
+      rho.val.injective
         ((matchingHitIndex_spec b
-          ⟨rho.1, fun h => h u rho.2⟩).trans rho.2.symm)
+          ⟨rho.val, fun h => h u rho.property⟩).trans rho.property.symm)
     refine Sigma.ext hindex ?_
     exact (Subtype.heq_iff_coe_eq (fun f => by
       change
         f (matchingHitIndex b
-          (⟨rho.1, fun h => h u rho.2⟩ :
+          (⟨rho.val, fun h => h u rho.property⟩ :
             {g : ↥P ↪ Fin m // ¬ ∀ v, g v ≠ b})) = b ↔ f u = b
       rw [hindex])).2 rfl
 
@@ -3471,12 +3469,12 @@ private theorem matchingInjectionSum_partition {F : Type*} [CommSemiring F]
     matchingInjectionSum p P =
       matchingAvoidingInjectionSum p P b +
         ∑ u : ↥P,
-          p b ^ (2 ^ (u.1 : ℕ)) *
-            matchingAvoidingInjectionSum p (P.erase u.1) b := by
+          p b ^ (2 ^ (u.val : ℕ)) *
+            matchingAvoidingInjectionSum p (P.erase u.val) b := by
   classical
   have havoid :
       (∑ rho : {rho : ↥P ↪ Fin m // ∀ u, rho u ≠ b},
-        ∏ v : ↥P, p (rho.1 v) ^ (2 ^ (v.1 : ℕ))) =
+        ∏ v : ↥P, p (rho.val v) ^ (2 ^ (v.val : ℕ))) =
           matchingAvoidingInjectionSum p P b := by
     unfold matchingAvoidingInjectionSum
     refine Fintype.sum_equiv (matchingAvoidingEmbeddingEquiv b) _ _ ?_
@@ -3484,37 +3482,37 @@ private theorem matchingInjectionSum_partition {F : Type*} [CommSemiring F]
     rfl
   have hhit :
       (∑ rho : {rho : ↥P ↪ Fin m // ¬ ∀ u, rho u ≠ b},
-        ∏ v : ↥P, p (rho.1 v) ^ (2 ^ (v.1 : ℕ))) =
+        ∏ v : ↥P, p (rho.val v) ^ (2 ^ (v.val : ℕ))) =
           ∑ u : ↥P,
             ∑ rho : {rho : ↥P ↪ Fin m // rho u = b},
-              ∏ v : ↥P, p (rho.1 v) ^ (2 ^ (v.1 : ℕ)) := by
+              ∏ v : ↥P, p (rho.val v) ^ (2 ^ (v.val : ℕ)) := by
     calc
       (∑ rho : {rho : ↥P ↪ Fin m // ¬ ∀ u, rho u ≠ b},
-        ∏ v : ↥P, p (rho.1 v) ^ (2 ^ (v.1 : ℕ))) =
+        ∏ v : ↥P, p (rho.val v) ^ (2 ^ (v.val : ℕ))) =
           ∑ rho : (Σ u : ↥P, {rho : ↥P ↪ Fin m // rho u = b}),
-            ∏ v : ↥P, p (rho.2.1 v) ^ (2 ^ (v.1 : ℕ)) := by
+            ∏ v : ↥P, p (rho.2.val v) ^ (2 ^ (v.val : ℕ)) := by
               refine Fintype.sum_equiv (matchingHitSigmaEquiv b) _ _ ?_
               intro rho
               rfl
       _ = ∑ u : ↥P,
             ∑ rho : {rho : ↥P ↪ Fin m // rho u = b},
-              ∏ v : ↥P, p (rho.1 v) ^ (2 ^ (v.1 : ℕ)) :=
+              ∏ v : ↥P, p (rho.val v) ^ (2 ^ (v.val : ℕ)) :=
             Fintype.sum_sigma _
   calc
     matchingInjectionSum p P =
         (∑ rho : {rho : ↥P ↪ Fin m // ∀ u, rho u ≠ b},
-          ∏ v : ↥P, p (rho.1 v) ^ (2 ^ (v.1 : ℕ))) +
+          ∏ v : ↥P, p (rho.val v) ^ (2 ^ (v.val : ℕ))) +
         (∑ rho : {rho : ↥P ↪ Fin m // ¬ ∀ u, rho u ≠ b},
-          ∏ v : ↥P, p (rho.1 v) ^ (2 ^ (v.1 : ℕ))) := by
+          ∏ v : ↥P, p (rho.val v) ^ (2 ^ (v.val : ℕ))) := by
             simpa only [matchingInjectionSum] using
               (Fintype.sum_subtype_add_sum_subtype
                 (fun rho : ↥P ↪ Fin m => ∀ u, rho u ≠ b)
                 (fun rho => ∏ v : ↥P,
-                  p (rho v) ^ (2 ^ (v.1 : ℕ)))).symm
+                  p (rho v) ^ (2 ^ (v.val : ℕ)))).symm
     _ = matchingAvoidingInjectionSum p P b +
         ∑ u : ↥P,
-          p b ^ (2 ^ (u.1 : ℕ)) *
-            matchingAvoidingInjectionSum p (P.erase u.1) b := by
+          p b ^ (2 ^ (u.val : ℕ)) *
+            matchingAvoidingInjectionSum p (P.erase u.val) b := by
               rw [havoid, hhit]
               refine congrArg₂ (· + ·) rfl ?_
               apply Finset.sum_congr rfl
@@ -3543,14 +3541,14 @@ private theorem matchingPolynomial_eval {F : Type*} [CommRing F]
     simp_rw [Polynomial.eval_mul, Polynomial.eval_X_pow]
     have hterms :
         (∑ u : ↥P,
-          p b ^ (2 ^ (u.1 : ℕ)) *
-            (matchingPolynomial p (P.erase u.1)).eval (p b)) =
+          p b ^ (2 ^ (u.val : ℕ)) *
+            (matchingPolynomial p (P.erase u.val)).eval (p b)) =
           ∑ u : ↥P,
-            p b ^ (2 ^ (u.1 : ℕ)) *
-              matchingAvoidingInjectionSum p (P.erase u.1) b := by
+            p b ^ (2 ^ (u.val : ℕ)) *
+              matchingAvoidingInjectionSum p (P.erase u.val) b := by
       apply Finset.sum_congr rfl
       intro u _
-      rw [ih (P.erase u.1) (Finset.erase_ssubset u.property)]
+      rw [ih (P.erase u.val) (Finset.erase_ssubset u.property)]
     rw [hterms, matchingInjectionSum_partition p P b]
     simp only [Finset.univ_eq_attach, add_sub_cancel_right]
   · have h_empty : P = ∅ := Finset.not_nonempty_iff_eq_empty.mp hP
@@ -3788,13 +3786,13 @@ private theorem matchingPermanentJacobian_apply
           (matchingDiagonalEmbedding ell m) σ =
               matchingSquarefreeMonomial
                 (matchingBitCoefficientSet ell m de) ∧
-          σ (matchingExternalEntry ell m ab.1 ab.2).1.1 =
-            (matchingExternalEntry ell m ab.1 ab.2).1.2 then
+          σ (matchingExternalEntry ell m ab.1 ab.2).val.1 =
+            (matchingExternalEntry ell m ab.1 ab.2).val.2 then
           ∏ i : {i : Fin ((ell + ell) + m) //
-            i ≠ (matchingExternalEntry ell m ab.1 ab.2).1.1},
+            i ≠ (matchingExternalEntry ell m ab.1 ab.2).val.1},
             MvPolynomial.eval (matchingPermanentSpecialization p q)
               (matchingPermutationOutsideFactor
-                (matchingDiagonalEmbedding ell m) σ i.1)
+                (matchingDiagonalEmbedding ell m) σ i.val)
         else 0 := by
   classical
   unfold matchingPermanentJacobian evaluatedJacobianMinor
@@ -3881,12 +3879,12 @@ private theorem matching_leftWeightedAvoidingInjectionSum
     (p : Fin m → F) (P Q : Finset (Fin ell)) (b : Fin m) :
     (∑ rho : (↥P ⊕ ↥Q ↪ {j : Fin m // j ≠ b}),
       ∏ u : ↥P,
-        p (rho (Sum.inl u)).1 ^ (2 ^ (u.1 : ℕ))) =
+        p (rho (Sum.inl u)).val ^ (2 ^ (u.val : ℕ))) =
       ((m - 1 - P.card).descFactorial Q.card : F) *
         matchingAvoidingInjectionSum p P b := by
   classical
   let w : (↥P ↪ {j : Fin m // j ≠ b}) → F :=
-    fun rho => ∏ u : ↥P, p (rho u).1 ^ (2 ^ (u.1 : ℕ))
+    fun rho => ∏ u : ↥P, p (rho u).val ^ (2 ^ (u.val : ℕ))
   have h := sum_sumEmbedding_left_weight
     (β := ↥Q) (γ := {j : Fin m // j ≠ b}) w
   simpa only [w, matchingAvoidingInjectionSum, matching_card_omitted_external,
@@ -3897,12 +3895,12 @@ private theorem matching_rightWeightedAvoidingInjectionSum
     (q : Fin m → F) (P Q : Finset (Fin ell)) (a : Fin m) :
     (∑ rho : (↥P ⊕ ↥Q ↪ {j : Fin m // j ≠ a}),
       ∏ v : ↥Q,
-        q (rho (Sum.inr v)).1 ^ (2 ^ (v.1 : ℕ))) =
+        q (rho (Sum.inr v)).val ^ (2 ^ (v.val : ℕ))) =
       ((m - 1 - Q.card).descFactorial P.card : F) *
         matchingAvoidingInjectionSum q Q a := by
   classical
   let w : (↥Q ↪ {j : Fin m // j ≠ a}) → F :=
-    fun rho => ∏ v : ↥Q, q (rho v).1 ^ (2 ^ (v.1 : ℕ))
+    fun rho => ∏ v : ↥Q, q (rho v).val ^ (2 ^ (v.val : ℕ))
   have h := sum_sumEmbedding_right_weight
     (α := ↥P) (γ := {j : Fin m // j ≠ a}) w
   simpa only [w, matchingAvoidingInjectionSum, matching_card_omitted_external,
@@ -3914,9 +3912,9 @@ private noncomputable def matchingCrossWeight
     (σ : MatchingCrossPermutation (↥P ⊕ ↥Q)
       {j : Fin m // j ≠ a} {j : Fin m // j ≠ b}) : F :=
   (∏ u : ↥P,
-    p ((matchingCrossRows σ) (.inl u)).1 ^ (2 ^ (u.1 : ℕ))) *
+    p ((matchingCrossRows σ) (.inl u)).val ^ (2 ^ (u.val : ℕ))) *
   (∏ v : ↥Q,
-    q ((matchingCrossCols σ) (.inr v)).1 ^ (2 ^ (v.1 : ℕ)))
+    q ((matchingCrossCols σ) (.inr v)).val ^ (2 ^ (v.val : ℕ)))
 
 private theorem matchingCrossWeight_sum
     {F : Type*} [CommRing F] {ell m : ℕ}
@@ -3930,10 +3928,10 @@ private theorem matchingCrossWeight_sum
   classical
   let wp : ((↥P ⊕ ↥Q) ↪ {j : Fin m // j ≠ b}) → F :=
     fun rho => ∏ u : ↥P,
-      p (rho (.inl u)).1 ^ (2 ^ (u.1 : ℕ))
+      p (rho (.inl u)).val ^ (2 ^ (u.val : ℕ))
   let wq : ((↥P ⊕ ↥Q) ↪ {j : Fin m // j ≠ a}) → F :=
     fun theta => ∏ v : ↥Q,
-      q (theta (.inr v)).1 ^ (2 ^ (v.1 : ℕ))
+      q (theta (.inr v)).val ^ (2 ^ (v.val : ℕ))
   have hcard :
       Fintype.card {j : Fin m // j ≠ a} =
         Fintype.card {j : Fin m // j ≠ b} :=
@@ -4062,19 +4060,19 @@ private theorem matchingPermutationExponent_apply
         have hpair : (i, σ i) = d y' := by
           have heq := congrArg (matchingVariableEquiv d) h
           simpa only [Equiv.apply_symm_apply, matchingVariableEquiv_inl] using heq
-        simp only [Finsupp.single_apply, hpair, d.injective.eq_iff]
+        simp only [Finsupp.single_apply, hpair, d.injective.eq_iff, eq_comm]
     | inr z =>
         have hne : (i, σ i) ≠ d y := by
           intro heq
           have himage := congrArg (matchingVariableEquiv d).symm heq
           rw [h, matchingVariableEquiv_symm_marked] at himage
           cases himage
-        simp only [Finsupp.coe_zero, Pi.zero_apply, hne, ↓reduceIte]
+        simp only [FunLike.coe_zero, Pi.zero_apply, hne, ↓reduceIte]
   calc
     matchingPermutationExponent d σ y =
         ∑ i : Fin n, if (i, σ i) = d y then 1 else 0 := by
           unfold matchingPermutationExponent
-          rw [Finsupp.finsetSum_apply]
+          rw [sum_apply]
           apply Finset.sum_congr rfl
           intro i _
           exact hterm i
@@ -4140,7 +4138,7 @@ private noncomputable def matchingDeletedIndexEmbedding
     {Y E I : Type*} (e : Y ⊕ E ≃ I)
     (S : Finset Y) (a : E) : (↥S ⊕ Unit) ↪ I where
   toFun
-    | .inl y => e (.inl y.1)
+    | .inl y => e (.inl y.val)
     | .inr _ => e (.inr a)
   inj' := by
     rintro (x | x) (y | y) h
@@ -4158,8 +4156,8 @@ private noncomputable def matchingRemainingIndexEmbedding
     (S : Finset Y) (a : E) :
     ({y : Y // y ∉ S} ⊕ {j : E // j ≠ a}) ↪ I where
   toFun
-    | .inl y => e (.inl y.1)
-    | .inr j => e (.inr j.1)
+    | .inl y => e (.inl y.val)
+    | .inr j => e (.inr j.val)
   inj' := by
     rintro (x | x) (y | y) h
     · apply congrArg Sum.inl
@@ -4188,7 +4186,7 @@ private theorem matchingRemainingIndexEmbedding_range
       hx.trans hy.symm
     rcases x with x | x <;> rcases y with y | y
     · have h := e.injective hxy
-      have heq : x.1 = y.1 := Sum.inl_injective h
+      have heq : x.val = y.val := Sum.inl_injective h
       exact x.property (heq ▸ y.property)
     · cases e.injective hxy
     · cases e.injective hxy
@@ -4241,7 +4239,7 @@ private noncomputable def matchingReducedEquiv
   let c := matchingDeletedIndexEmbedding e S b
   have hdel : ∀ d : ↥S ⊕ Unit, σ (r d) = c d := by
     rintro (y | y)
-    · exact hfix y.1 y.property
+    · exact hfix y.val y.property
     · exact hab
   exact
     (matchingRemainingIndexEquiv e S a).trans
@@ -4285,14 +4283,14 @@ private noncomputable def matchingBitSurvivorEquiv
       left_inv := ?_
       right_inv := ?_ }
   · rintro (u | v)
-    · exact ⟨.inl u.1, by
+    · exact ⟨.inl u.val, by
         simpa only [matchingBitCoefficientSet_mem_inl,
           not_not] using u.property⟩
-    · exact ⟨.inr v.1, by
+    · exact ⟨.inr v.val, by
         simpa only [matchingBitCoefficientSet_mem_inr,
           not_not] using v.property⟩
   · intro y
-    cases hy : y.1 with
+    cases hy : y.val with
     | inl u =>
         refine .inl ⟨u, ?_⟩
         have hnot : Sum.inl u ∉ matchingBitCoefficientSet ell m de := by
@@ -4314,26 +4312,26 @@ private abbrev MatchingBitSelectedPermutation
   {σ : Equiv.Perm (Fin ((ell + ell) + m)) //
     matchingPermutationExponent (matchingDiagonalEmbedding ell m) σ =
         matchingSquarefreeMonomial (matchingBitCoefficientSet ell m de) ∧
-      σ (matchingExternalEntry ell m ab.1 ab.2).1.1 =
-        (matchingExternalEntry ell m ab.1 ab.2).1.2}
+      σ (matchingExternalEntry ell m ab.1 ab.2).val.1 =
+        (matchingExternalEntry ell m ab.1 ab.2).val.2}
 
 private theorem matchingBitSelectedPermutation_fixed
     {ell m : ℕ} {de ab : Fin m × Fin m}
     (σ : MatchingBitSelectedPermutation ell m de ab)
     (y : Fin ell ⊕ Fin ell)
     (hy : y ∈ matchingBitCoefficientSet ell m de) :
-    σ.1 (matchingBlockIndexEquiv ell m (.inl y)) =
+    σ.val (matchingBlockIndexEquiv ell m (.inl y)) =
       matchingBlockIndexEquiv ell m (.inl y) := by
   have h :=
     (matchingPermutationExponent_eq_squarefree_iff
-      (matchingDiagonalEmbedding ell m) σ.1
+      (matchingDiagonalEmbedding ell m) σ.val
       (matchingBitCoefficientSet ell m de)).mp σ.property.1 y
   exact h.mpr hy
 
 private theorem matchingBitSelectedPermutation_external
     {ell m : ℕ} {de ab : Fin m × Fin m}
     (σ : MatchingBitSelectedPermutation ell m de ab) :
-    σ.1 (matchingBlockIndexEquiv ell m (.inr ab.1)) =
+    σ.val (matchingBlockIndexEquiv ell m (.inr ab.1)) =
       matchingBlockIndexEquiv ell m (.inr ab.2) :=
   σ.property.2
 
@@ -4349,7 +4347,7 @@ private noncomputable def matchingBitReducedEquiv
   (Equiv.sumCongr (matchingBitSurvivorEquiv ell m de)
     (Equiv.refl _)).trans
       ((matchingReducedEquiv
-        (matchingBitCoefficientSet ell m de) ab.1 ab.2 σ.1
+        (matchingBitCoefficientSet ell m de) ab.1 ab.2 σ.val
         (matchingBitSelectedPermutation_fixed σ)
         (matchingBitSelectedPermutation_external σ)).trans
           (Equiv.sumCongr (matchingBitSurvivorEquiv ell m de).symm
@@ -4559,7 +4557,7 @@ private abbrev MatchingBitCrossSelectedPermutation
     ∀ y : {y : Fin ell ⊕ Fin ell //
       y ∉ matchingBitCoefficientSet ell m de},
       ∃ j : Fin m,
-        σ.1.1 (matchingBlockIndexEquiv ell m (.inl y.1)) =
+        σ.val.toFun (matchingBlockIndexEquiv ell m (.inl y.val)) =
           matchingBlockIndexEquiv ell m (.inr j)}
 
 private theorem matchingBitCrossSelectedPermutation_external_ne
@@ -4569,18 +4567,18 @@ private theorem matchingBitCrossSelectedPermutation_external_ne
       y ∉ matchingBitCoefficientSet ell m de})
     (j : Fin m)
     (himage :
-      σ.1.1 (matchingBlockIndexEquiv ell m (.inl y.1)) =
+      σ.val.val (matchingBlockIndexEquiv ell m (.inl y.val)) =
         matchingBlockIndexEquiv ell m (.inr j)) :
     j ≠ ab.2 := by
   intro hj
   subst j
   have hsame :
-      σ.1.1 (matchingBlockIndexEquiv ell m (.inl y.1)) =
-        σ.1.1 (matchingBlockIndexEquiv ell m (.inr ab.1)) :=
-    himage.trans (matchingBitSelectedPermutation_external σ.1).symm
+      σ.val.val (matchingBlockIndexEquiv ell m (.inl y.val)) =
+        σ.val.val (matchingBlockIndexEquiv ell m (.inr ab.1)) :=
+    himage.trans (matchingBitSelectedPermutation_external σ.val).symm
   have hbad :=
     (matchingBlockIndexEquiv ell m).injective
-      (σ.1.1.injective hsame)
+      (σ.val.val.injective hsame)
   cases hbad
 
 private noncomputable def matchingBitCrossSelectedToCross
@@ -4591,7 +4589,7 @@ private noncomputable def matchingBitCrossSelectedToCross
         ↥(matchingBitSubset ell (de.2 : ℕ)))
       {j : Fin m // j ≠ ab.1}
       {j : Fin m // j ≠ ab.2} := by
-  refine ⟨matchingBitReducedEquiv σ.1, ?_⟩
+  refine ⟨matchingBitReducedEquiv σ.val, ?_⟩
   intro t
   let y := matchingBitSurvivorEquiv ell m de t
   obtain ⟨j, hj⟩ := σ.property y
@@ -4599,9 +4597,9 @@ private noncomputable def matchingBitCrossSelectedToCross
   refine ⟨⟨j, hne⟩, ?_⟩
   have hred :=
     (matchingReducedEquiv_eq_iff
-      (matchingBitCoefficientSet ell m de) ab.1 ab.2 σ.1.1
-      (matchingBitSelectedPermutation_fixed σ.1)
-      (matchingBitSelectedPermutation_external σ.1)
+      (matchingBitCoefficientSet ell m de) ab.1 ab.2 σ.val.val
+      (matchingBitSelectedPermutation_fixed σ.val)
+      (matchingBitSelectedPermutation_external σ.val)
       (.inl y) (.inr ⟨j, hne⟩)).2 hj
   unfold matchingBitReducedEquiv
   simp only [Equiv.trans_apply, Equiv.sumCongr_apply,
@@ -4624,7 +4622,7 @@ private noncomputable def matchingBitUnreduceCrossEquiv
           {j : Fin m // j ≠ ab.2}) :=
   (Equiv.sumCongr (matchingBitSurvivorEquiv ell m de).symm
     (Equiv.refl _)).trans
-      (τ.1.trans
+      (τ.val.trans
         (Equiv.sumCongr (matchingBitSurvivorEquiv ell m de)
           (Equiv.refl _)))
 
@@ -4676,7 +4674,7 @@ private noncomputable def matchingBitCrossToSelected
       rw [hj] at hmove
       have hbad :
           (Sum.inl y : (Fin ell ⊕ Fin ell) ⊕ Fin m) =
-            .inr j.1 := by
+            .inr j.val := by
         apply (matchingBlockIndexEquiv ell m).injective
         exact hfix.symm.trans hmove
       cases hbad
@@ -4684,13 +4682,13 @@ private noncomputable def matchingBitCrossToSelected
       exact matchingExtendReducedEquiv_fixed
         S ab.1 ab.2 r y hy
   have hexternal :
-      σ (matchingExternalEntry ell m ab.1 ab.2).1.1 =
-        (matchingExternalEntry ell m ab.1 ab.2).1.2 :=
+      σ (matchingExternalEntry ell m ab.1 ab.2).val.1 =
+        (matchingExternalEntry ell m ab.1 ab.2).val.2 :=
     matchingExtendReducedEquiv_external S ab.1 ab.2 r
   refine ⟨⟨σ, hfixed, hexternal⟩, ?_⟩
   intro y
   obtain ⟨j, hj⟩ := matchingBitUnreduceCrossEquiv_internal τ y
-  refine ⟨j.1, ?_⟩
+  refine ⟨j.val, ?_⟩
   have hmove := matchingExtendReducedEquiv_remaining
     S ab.1 ab.2 r (.inl y)
   rw [hj] at hmove
@@ -4702,16 +4700,16 @@ private theorem matchingBitUnreduceCrossEquiv_toCross
     matchingBitUnreduceCrossEquiv
       (matchingBitCrossSelectedToCross σ) =
         matchingReducedEquiv
-          (matchingBitCoefficientSet ell m de) ab.1 ab.2 σ.1.1
-          (matchingBitSelectedPermutation_fixed σ.1)
-          (matchingBitSelectedPermutation_external σ.1) := by
+          (matchingBitCoefficientSet ell m de) ab.1 ab.2 σ.val.val
+          (matchingBitSelectedPermutation_fixed σ.val)
+          (matchingBitSelectedPermutation_external σ.val) := by
   apply Equiv.ext
   intro x
   unfold matchingBitUnreduceCrossEquiv
   change
     ((Equiv.sumCongr (matchingBitSurvivorEquiv ell m de).symm
       (Equiv.refl _)).trans
-      ((matchingBitReducedEquiv σ.1).trans
+      ((matchingBitReducedEquiv σ.val).trans
         (Equiv.sumCongr (matchingBitSurvivorEquiv ell m de)
           (Equiv.refl _)))) x = _
   unfold matchingBitReducedEquiv
@@ -4738,7 +4736,7 @@ private theorem matchingBitCrossSelectedToCross_toSelected
           (matchingBitCoefficientSet ell m de) ab.1 ab.2
           (matchingBitUnreduceCrossEquiv τ)) _ _).trans
         (Equiv.sumCongr (matchingBitSurvivorEquiv ell m de).symm
-          (Equiv.refl _))) = τ.1
+          (Equiv.refl _))) = τ.val
   rw [matchingReducedEquiv_extend]
   apply Equiv.ext
   intro x
@@ -4758,12 +4756,12 @@ private theorem matchingBitCrossToSelected_toCross
     matchingExtendReducedEquiv
       (matchingBitCoefficientSet ell m de) ab.1 ab.2
       (matchingBitUnreduceCrossEquiv
-        (matchingBitCrossSelectedToCross σ)) = σ.1.1
+        (matchingBitCrossSelectedToCross σ)) = σ.val.val
   rw [matchingBitUnreduceCrossEquiv_toCross]
   exact matchingExtendReducedEquiv_reduced
-    (matchingBitCoefficientSet ell m de) ab.1 ab.2 σ.1.1
-    (matchingBitSelectedPermutation_fixed σ.1)
-    (matchingBitSelectedPermutation_external σ.1)
+    (matchingBitCoefficientSet ell m de) ab.1 ab.2 σ.val.val
+    (matchingBitSelectedPermutation_fixed σ.val)
+    (matchingBitSelectedPermutation_external σ.val)
 
 private noncomputable def matchingBitCrossSelectedEquiv
     (ell m : ℕ) (de ab : Fin m × Fin m) :
@@ -4784,13 +4782,13 @@ private theorem matchingBitCrossSelected_factor_one_off_support
     (σ : MatchingBitCrossSelectedPermutation ell m de ab)
     (i : Fin ((ell + ell) + m))
     (hP : ∀ u : ↥(matchingBitSubset ell (de.1 : ℕ)),
-      i ≠ matchingBlockIndexEquiv ell m (.inl (.inl u.1)))
+      i ≠ matchingBlockIndexEquiv ell m (.inl (.inl u.val)))
     (hQ : ∀ v : ↥(matchingBitSubset ell (de.2 : ℕ)),
-      i ≠ σ.1.1.symm
-        (matchingBlockIndexEquiv ell m (.inl (.inr v.1)))) :
+      i ≠ σ.val.val.symm
+        (matchingBlockIndexEquiv ell m (.inl (.inr v.val)))) :
     MvPolynomial.eval (matchingPermanentSpecialization p q)
       (matchingPermutationOutsideFactor (matchingDiagonalEmbedding ell m)
-        σ.1.1 i) = 1 := by
+        σ.val.val i) = 1 := by
   classical
   cases hi : (matchingBlockIndexEquiv ell m).symm i with
   | inl y =>
@@ -4806,8 +4804,8 @@ private theorem matchingBitCrossSelected_factor_one_off_support
                 Sum.inl u ∈ matchingBitCoefficientSet ell m de :=
               (matchingBitCoefficientSet_mem_inl ell m de u).2 hu
             exact matchingPermutationOutsideFactor_fixed_diagonal_eval
-              p q σ.1.1 (.inl u)
-              (matchingBitSelectedPermutation_fixed σ.1 (.inl u) hmem)
+              p q σ.val.val (.inl u)
+              (matchingBitSelectedPermutation_fixed σ.val (.inl u) hmem)
       | inr v =>
           by_cases hv : v ∈ matchingBitSubset ell (de.2 : ℕ)
           · have hsurv :
@@ -4816,59 +4814,59 @@ private theorem matchingBitCrossSelected_factor_one_off_support
                 using hv
             obtain ⟨j, hj⟩ := σ.property ⟨.inr v, hsurv⟩
             exact matchingPermutationOutsideFactor_right_external_eval
-              p q σ.1.1 v j hj
+              p q σ.val.val v j hj
           · have hmem :
                 Sum.inr v ∈ matchingBitCoefficientSet ell m de :=
               (matchingBitCoefficientSet_mem_inr ell m de v).2 hv
             exact matchingPermutationOutsideFactor_fixed_diagonal_eval
-              p q σ.1.1 (.inr v)
-              (matchingBitSelectedPermutation_fixed σ.1 (.inr v) hmem)
+              p q σ.val.val (.inr v)
+              (matchingBitSelectedPermutation_fixed σ.val (.inr v) hmem)
   | inr a =>
       have hi' : i = matchingBlockIndexEquiv ell m (.inr a) := by
         have h := congrArg (matchingBlockIndexEquiv ell m) hi
         simpa only [Equiv.apply_symm_apply] using h
       subst i
       cases hj : (matchingBlockIndexEquiv ell m).symm
-        (σ.1.1 (matchingBlockIndexEquiv ell m (.inr a))) with
+        (σ.val.val (matchingBlockIndexEquiv ell m (.inr a))) with
       | inl y =>
           have hσ :
-              σ.1.1 (matchingBlockIndexEquiv ell m (.inr a)) =
+              σ.val.val (matchingBlockIndexEquiv ell m (.inr a)) =
                 matchingBlockIndexEquiv ell m (.inl y) := by
             have h := congrArg (matchingBlockIndexEquiv ell m) hj
             simpa only [Equiv.apply_symm_apply] using h
           cases y with
           | inl u =>
               exact matchingPermutationOutsideFactor_external_left_eval
-                p q σ.1.1 a u hσ
+                p q σ.val.val a u hσ
           | inr v =>
               by_cases hv : v ∈ matchingBitSubset ell (de.2 : ℕ)
-              · have hpre := congrArg σ.1.1.symm hσ
-                rw [σ.1.1.symm_apply_apply] at hpre
+              · have hpre := congrArg σ.val.val.symm hσ
+                rw [σ.val.val.symm_apply_apply] at hpre
                 exact False.elim (hQ ⟨v, hv⟩ hpre)
               · have hmem :
                     Sum.inr v ∈ matchingBitCoefficientSet ell m de :=
                   (matchingBitCoefficientSet_mem_inr ell m de v).2 hv
                 have hfixed :=
                   matchingBitSelectedPermutation_fixed
-                    σ.1 (.inr v) hmem
+                    σ.val (.inr v) hmem
                 have hsame :
-                    σ.1.1 (matchingBlockIndexEquiv ell m (.inr a)) =
-                      σ.1.1
+                    σ.val.val (matchingBlockIndexEquiv ell m (.inr a)) =
+                      σ.val.val
                         (matchingBlockIndexEquiv ell m
                           (.inl (.inr v))) :=
                   hσ.trans hfixed.symm
                 have hbad :=
                   (matchingBlockIndexEquiv ell m).injective
-                    (σ.1.1.injective hsame)
+                    (σ.val.val.injective hsame)
                 cases hbad
       | inr b =>
           have hσ :
-              σ.1.1 (matchingBlockIndexEquiv ell m (.inr a)) =
+              σ.val.val (matchingBlockIndexEquiv ell m (.inr a)) =
                 matchingBlockIndexEquiv ell m (.inr b) := by
             have h := congrArg (matchingBlockIndexEquiv ell m) hj
             simpa only [Equiv.apply_symm_apply] using h
           exact matchingPermutationOutsideFactor_external_external_eval
-            p q σ.1.1 a b hσ
+            p q σ.val.val a b hσ
 
 private theorem matchingBitCrossSelected_reduced_eq_iff
     {ell m : ℕ} {de ab : Fin m × Fin m}
@@ -4879,8 +4877,8 @@ private theorem matchingBitCrossSelected_reduced_eq_iff
     (z : (↥(matchingBitSubset ell (de.1 : ℕ)) ⊕
       ↥(matchingBitSubset ell (de.2 : ℕ))) ⊕
         {j : Fin m // j ≠ ab.2}) :
-    (matchingBitCrossSelectedToCross σ).1 x = z ↔
-      σ.1.1
+    (matchingBitCrossSelectedToCross σ).val x = z ↔
+      σ.val.val
         (matchingRemainingIndexEmbedding
           (matchingBlockIndexEquiv ell m)
           (matchingBitCoefficientSet ell m de) ab.1
@@ -4891,26 +4889,26 @@ private theorem matchingBitCrossSelected_reduced_eq_iff
           (matchingBitCoefficientSet ell m de) ab.2
           ((Equiv.sumCongr (matchingBitSurvivorEquiv ell m de)
             (Equiv.refl _)) z) := by
-  change matchingBitReducedEquiv σ.1 x = z ↔ _
+  change matchingBitReducedEquiv σ.val x = z ↔ _
   unfold matchingBitReducedEquiv
   simp only [Equiv.trans_apply]
   rw [← Equiv.eq_symm_apply]
   exact matchingReducedEquiv_eq_iff
-    (matchingBitCoefficientSet ell m de) ab.1 ab.2 σ.1.1
-    (matchingBitSelectedPermutation_fixed σ.1)
-    (matchingBitSelectedPermutation_external σ.1) _ _
+    (matchingBitCoefficientSet ell m de) ab.1 ab.2 σ.val.val
+    (matchingBitSelectedPermutation_fixed σ.val)
+    (matchingBitSelectedPermutation_external σ.val) _ _
 
 private theorem matchingBitCrossSelected_full_rows_spec
     {ell m : ℕ} {de ab : Fin m × Fin m}
     (σ : MatchingBitCrossSelectedPermutation ell m de ab)
     (t : ↥(matchingBitSubset ell (de.1 : ℕ)) ⊕
       ↥(matchingBitSubset ell (de.2 : ℕ))) :
-    σ.1.1
+    σ.val.val
         (matchingBlockIndexEquiv ell m
-          (.inl (matchingBitSurvivorEquiv ell m de t).1)) =
+          (.inl (matchingBitSurvivorEquiv ell m de t).val)) =
       matchingBlockIndexEquiv ell m
         (.inr (matchingCrossRows
-          (matchingBitCrossSelectedToCross σ) t).1) := by
+          (matchingBitCrossSelectedToCross σ) t).val) := by
   have h :=
     (matchingBitCrossSelected_reduced_eq_iff σ
       (.inl t)
@@ -4925,17 +4923,17 @@ private theorem matchingBitCrossSelected_full_cols_spec
     (σ : MatchingBitCrossSelectedPermutation ell m de ab)
     (t : ↥(matchingBitSubset ell (de.1 : ℕ)) ⊕
       ↥(matchingBitSubset ell (de.2 : ℕ))) :
-    σ.1.1
+    σ.val.val
         (matchingBlockIndexEquiv ell m
           (.inr (matchingCrossCols
-            (matchingBitCrossSelectedToCross σ) t).1)) =
+            (matchingBitCrossSelectedToCross σ) t).val)) =
       matchingBlockIndexEquiv ell m
-        (.inl (matchingBitSurvivorEquiv ell m de t).1) := by
+        (.inl (matchingBitSurvivorEquiv ell m de t).val) := by
   have hcross :
-      (matchingBitCrossSelectedToCross σ).1
+      (matchingBitCrossSelectedToCross σ).val
         (.inr (matchingCrossCols
           (matchingBitCrossSelectedToCross σ) t)) = .inl t := by
-    exact ((matchingBitCrossSelectedToCross σ).1.symm_apply_eq.mp
+    exact ((matchingBitCrossSelectedToCross σ).val.symm_apply_eq.mp
       (matchingCrossCols_spec
         (matchingBitCrossSelectedToCross σ) t)).symm
   exact
@@ -4951,10 +4949,10 @@ private noncomputable def matchingBitCrossSelectedSupportEmbedding
         Fin ((ell + ell) + m) where
   toFun
     | .inl u =>
-        matchingBlockIndexEquiv ell m (.inl (.inl u.1))
+        matchingBlockIndexEquiv ell m (.inl (.inl u.val))
     | .inr v =>
-        σ.1.1.symm
-          (matchingBlockIndexEquiv ell m (.inl (.inr v.1)))
+        σ.val.val.symm
+          (matchingBlockIndexEquiv ell m (.inl (.inr v.val)))
   inj' := by
     rintro (u | v) (u' | v') h
     · apply congrArg Sum.inl
@@ -4962,25 +4960,25 @@ private noncomputable def matchingBitCrossSelectedSupportEmbedding
       exact Sum.inl_injective
         (Sum.inl_injective
           ((matchingBlockIndexEquiv ell m).injective h))
-    · have hact := congrArg σ.1.1 h
+    · have hact := congrArg σ.val.val h
       rw [Equiv.apply_symm_apply] at hact
       have hrow := matchingBitCrossSelected_full_rows_spec σ (.inl u)
       change
-        σ.1.1 (matchingBlockIndexEquiv ell m (.inl (.inl u.1))) =
+        σ.val.val (matchingBlockIndexEquiv ell m (.inl (.inl u.val))) =
           matchingBlockIndexEquiv ell m
             (.inr (matchingCrossRows
-              (matchingBitCrossSelectedToCross σ) (.inl u)).1)
+              (matchingBitCrossSelectedToCross σ) (.inl u)).val)
         at hrow
       rw [hrow] at hact
       cases (matchingBlockIndexEquiv ell m).injective hact
-    · have hact := congrArg σ.1.1 h.symm
+    · have hact := congrArg σ.val.val h.symm
       rw [Equiv.apply_symm_apply] at hact
       have hrow := matchingBitCrossSelected_full_rows_spec σ (.inl u')
       change
-        σ.1.1 (matchingBlockIndexEquiv ell m (.inl (.inl u'.1))) =
+        σ.val.val (matchingBlockIndexEquiv ell m (.inl (.inl u'.val))) =
           matchingBlockIndexEquiv ell m
             (.inr (matchingCrossRows
-              (matchingBitCrossSelectedToCross σ) (.inl u')).1)
+              (matchingBitCrossSelectedToCross σ) (.inl u')).val)
         at hrow
       rw [hrow] at hact
       cases (matchingBlockIndexEquiv ell m).injective hact
@@ -4989,7 +4987,7 @@ private noncomputable def matchingBitCrossSelectedSupportEmbedding
       exact Sum.inr_injective
         (Sum.inl_injective
           ((matchingBlockIndexEquiv ell m).injective
-            (σ.1.1.symm.injective h)))
+            (σ.val.val.symm.injective h)))
 
 private theorem matchingBitCrossSelectedSupportEmbedding_factor
     {ell m : ℕ} (p q : Fin m → ℂ)
@@ -4999,66 +4997,66 @@ private theorem matchingBitCrossSelectedSupportEmbedding_factor
       ↥(matchingBitSubset ell (de.2 : ℕ))) :
     MvPolynomial.eval (matchingPermanentSpecialization p q)
         (matchingPermutationOutsideFactor
-          (matchingDiagonalEmbedding ell m) σ.1.1
+          (matchingDiagonalEmbedding ell m) σ.val.val
           (matchingBitCrossSelectedSupportEmbedding σ t)) =
       match t with
       | .inl u =>
           p ((matchingCrossRows
-            (matchingBitCrossSelectedToCross σ) (.inl u)).1) ^
-              (2 ^ (u.1 : ℕ))
+            (matchingBitCrossSelectedToCross σ) (.inl u)).val) ^
+              (2 ^ (u.val : ℕ))
       | .inr v =>
           q ((matchingCrossCols
-            (matchingBitCrossSelectedToCross σ) (.inr v)).1) ^
-              (2 ^ (v.1 : ℕ)) := by
+            (matchingBitCrossSelectedToCross σ) (.inr v)).val) ^
+              (2 ^ (v.val : ℕ)) := by
   cases t with
   | inl u =>
       have hrow := matchingBitCrossSelected_full_rows_spec σ (.inl u)
       change
-        σ.1.1 (matchingBlockIndexEquiv ell m (.inl (.inl u.1))) =
+        σ.val.val (matchingBlockIndexEquiv ell m (.inl (.inl u.val))) =
           matchingBlockIndexEquiv ell m
             (.inr (matchingCrossRows
-              (matchingBitCrossSelectedToCross σ) (.inl u)).1)
+              (matchingBitCrossSelectedToCross σ) (.inl u)).val)
         at hrow
       exact matchingPermutationOutsideFactor_left_external_eval
-        p q σ.1.1 u.1
+        p q σ.val.val u.val
         (matchingCrossRows
-          (matchingBitCrossSelectedToCross σ) (.inl u)).1 hrow
+          (matchingBitCrossSelectedToCross σ) (.inl u)).val hrow
   | inr v =>
       have hcol := matchingBitCrossSelected_full_cols_spec σ (.inr v)
       change
-        σ.1.1 (matchingBlockIndexEquiv ell m
+        σ.val.val (matchingBlockIndexEquiv ell m
           (.inr (matchingCrossCols
-            (matchingBitCrossSelectedToCross σ) (.inr v)).1)) =
-          matchingBlockIndexEquiv ell m (.inl (.inr v.1))
+            (matchingBitCrossSelectedToCross σ) (.inr v)).val)) =
+          matchingBlockIndexEquiv ell m (.inl (.inr v.val))
         at hcol
       have hpre :
-          σ.1.1.symm
-            (matchingBlockIndexEquiv ell m (.inl (.inr v.1))) =
+          σ.val.val.symm
+            (matchingBlockIndexEquiv ell m (.inl (.inr v.val))) =
               matchingBlockIndexEquiv ell m
                 (.inr (matchingCrossCols
-                  (matchingBitCrossSelectedToCross σ) (.inr v)).1) :=
-        σ.1.1.symm_apply_eq.mpr hcol.symm
+                  (matchingBitCrossSelectedToCross σ) (.inr v)).val) :=
+        σ.val.val.symm_apply_eq.mpr hcol.symm
       change
         MvPolynomial.eval (matchingPermanentSpecialization p q)
           (matchingPermutationOutsideFactor
-            (matchingDiagonalEmbedding ell m) σ.1.1
-            (σ.1.1.symm
-              (matchingBlockIndexEquiv ell m (.inl (.inr v.1))))) = _
+            (matchingDiagonalEmbedding ell m) σ.val.val
+            (σ.val.val.symm
+              (matchingBlockIndexEquiv ell m (.inl (.inr v.val))))) = _
       rw [hpre]
       exact matchingPermutationOutsideFactor_external_right_eval
-        p q σ.1.1
+        p q σ.val.val
         (matchingCrossCols
-          (matchingBitCrossSelectedToCross σ) (.inr v)).1 v.1 hcol
+          (matchingBitCrossSelectedToCross σ) (.inr v)).val v.val hcol
 
 private theorem matchingBitCrossSelectedPermutation_weight
     {ell m : ℕ} (p q : Fin m → ℂ)
     (de ab : Fin m × Fin m)
     (σ : MatchingBitCrossSelectedPermutation ell m de ab) :
     (∏ i : {i : Fin ((ell + ell) + m) //
-        i ≠ (matchingExternalEntry ell m ab.1 ab.2).1.1},
+        i ≠ (matchingExternalEntry ell m ab.1 ab.2).val.1},
       MvPolynomial.eval (matchingPermanentSpecialization p q)
         (matchingPermutationOutsideFactor
-          (matchingDiagonalEmbedding ell m) σ.1.1 i.1)) =
+          (matchingDiagonalEmbedding ell m) σ.val.val i.val)) =
       matchingCrossWeight p q
         (matchingBitSubset ell (de.1 : ℕ))
         (matchingBitSubset ell (de.2 : ℕ)) ab.1 ab.2
@@ -5067,7 +5065,7 @@ private theorem matchingBitCrossSelectedPermutation_weight
   let f : Fin ((ell + ell) + m) → ℂ := fun i =>
     MvPolynomial.eval (matchingPermanentSpecialization p q)
       (matchingPermutationOutsideFactor
-        (matchingDiagonalEmbedding ell m) σ.1.1 i)
+        (matchingDiagonalEmbedding ell m) σ.val.val i)
   have hrest (i : Fin ((ell + ell) + m))
       (hi : i ∉ Set.range (matchingBitCrossSelectedSupportEmbedding σ)) :
       f i = 1 := by
@@ -5100,12 +5098,12 @@ private theorem matchingBitCrossSelectedPermutation_weight
               match t with
               | .inl u =>
                   p ((matchingCrossRows
-                    (matchingBitCrossSelectedToCross σ) (.inl u)).1) ^
-                      (2 ^ (u.1 : ℕ))
+                    (matchingBitCrossSelectedToCross σ) (.inl u)).val) ^
+                      (2 ^ (u.val : ℕ))
               | .inr v =>
                   q ((matchingCrossCols
-                    (matchingBitCrossSelectedToCross σ) (.inr v)).1) ^
-                      (2 ^ (v.1 : ℕ)) := by
+                    (matchingBitCrossSelectedToCross σ) (.inr v)).val) ^
+                      (2 ^ (v.val : ℕ)) := by
         apply Finset.prod_congr rfl
         intro t _
         exact matchingBitCrossSelectedSupportEmbedding_factor p q σ t
@@ -5116,12 +5114,12 @@ private theorem matchingBitCrossSelectedPermutation_weight
         rw [Fintype.prod_sum_type]
         rfl
   have hderiv :
-      f (matchingExternalEntry ell m ab.1 ab.2).1.1 = 1 := by
+      f (matchingExternalEntry ell m ab.1 ab.2).val.1 = 1 := by
     exact matchingPermutationOutsideFactor_external_external_eval
-      p q σ.1.1 ab.1 ab.2
-      (matchingBitSelectedPermutation_external σ.1)
+      p q σ.val.val ab.1 ab.2
+      (matchingBitSelectedPermutation_external σ.val)
   have hdeleted := Fintype.prod_eq_mul_prod_subtype_ne f
-    (matchingExternalEntry ell m ab.1 ab.2).1.1
+    (matchingExternalEntry ell m ab.1 ab.2).val.1
   rw [hderiv, one_mul] at hdeleted
   exact hdeleted.symm.trans hfull
 
@@ -5131,20 +5129,20 @@ private theorem matchingPermanentJacobian_eq_cross_selected_sum
     matchingPermanentJacobian (ell := ell) p q de ab =
       ∑ σ : MatchingBitCrossSelectedPermutation ell m de ab,
         ∏ i : {i : Fin ((ell + ell) + m) //
-          i ≠ (matchingExternalEntry ell m ab.1 ab.2).1.1},
+          i ≠ (matchingExternalEntry ell m ab.1 ab.2).val.1},
           MvPolynomial.eval (matchingPermanentSpecialization p q)
             (matchingPermutationOutsideFactor
-              (matchingDiagonalEmbedding ell m) σ.1.1 i.1) := by
+              (matchingDiagonalEmbedding ell m) σ.val.val i.val) := by
   classical
   let w (σ : Equiv.Perm (Fin ((ell + ell) + m))) : ℂ :=
     ∏ i : {i : Fin ((ell + ell) + m) //
-      i ≠ (matchingExternalEntry ell m ab.1 ab.2).1.1},
+      i ≠ (matchingExternalEntry ell m ab.1 ab.2).val.1},
       MvPolynomial.eval (matchingPermanentSpecialization p q)
         (matchingPermutationOutsideFactor
-          (matchingDiagonalEmbedding ell m) σ i.1)
+          (matchingDiagonalEmbedding ell m) σ i.val)
   have hselected :
       matchingPermanentJacobian (ell := ell) p q de ab =
-        ∑ σ : MatchingBitSelectedPermutation ell m de ab, w σ.1 := by
+        ∑ σ : MatchingBitSelectedPermutation ell m de ab, w σ.val := by
     rw [matchingPermanentJacobian_apply]
     change
       (∑ σ : Equiv.Perm (Fin ((ell + ell) + m)),
@@ -5152,11 +5150,11 @@ private theorem matchingPermanentJacobian_eq_cross_selected_sum
             (matchingDiagonalEmbedding ell m) σ =
               matchingSquarefreeMonomial
                 (matchingBitCoefficientSet ell m de) ∧
-            σ (matchingExternalEntry ell m ab.1 ab.2).1.1 =
-              (matchingExternalEntry ell m ab.1 ab.2).1.2 then
+            σ (matchingExternalEntry ell m ab.1 ab.2).val.1 =
+              (matchingExternalEntry ell m ab.1 ab.2).val.2 then
           w σ
         else 0) =
-        ∑ σ : MatchingBitSelectedPermutation ell m de ab, w σ.1
+        ∑ σ : MatchingBitSelectedPermutation ell m de ab, w σ.val
     rw [← Finset.sum_filter]
     apply Finset.sum_subtype
     intro σ
@@ -5166,33 +5164,33 @@ private theorem matchingPermanentJacobian_eq_cross_selected_sum
       (hnot : ¬ ∀ y : {y : Fin ell ⊕ Fin ell //
         y ∉ matchingBitCoefficientSet ell m de},
         ∃ j : Fin m,
-          σ.1 (matchingBlockIndexEquiv ell m (.inl y.1)) =
+          σ.val (matchingBlockIndexEquiv ell m (.inl y.val)) =
             matchingBlockIndexEquiv ell m (.inr j)) :
-      w σ.1 = 0 := by
+      w σ.val = 0 := by
     by_contra hnonzero
     apply hnot
     intro y
     cases himage :
       (matchingBlockIndexEquiv ell m).symm
-        (σ.1 (matchingBlockIndexEquiv ell m (.inl y.1))) with
+        (σ.val (matchingBlockIndexEquiv ell m (.inl y.val))) with
     | inl y' =>
         have hσ :
-            σ.1 (matchingBlockIndexEquiv ell m (.inl y.1)) =
+            σ.val (matchingBlockIndexEquiv ell m (.inl y.val)) =
               matchingBlockIndexEquiv ell m (.inl y') := by
           have h := congrArg (matchingBlockIndexEquiv ell m) himage
           simpa only [Equiv.apply_symm_apply] using h
-        have hne : y' ≠ y.1 := by
+        have hne : y' ≠ y.val := by
           intro heq
           subst y'
           have hfix :=
             (matchingPermutationExponent_eq_squarefree_iff
-              (matchingDiagonalEmbedding ell m) σ.1
+              (matchingDiagonalEmbedding ell m) σ.val
               (matchingBitCoefficientSet ell m de)).mp
-                σ.property.1 y.1
+                σ.property.1 y.val
           exact y.property (hfix.mp hσ)
         have hz :=
           matchingPermutationOutsideFactor_internal_product_zero
-            p q σ.1 ab.1 ab.2 y.1 y' hne hσ
+            p q σ.val ab.1 ab.2 y.val y' hne hσ
         exact (hnonzero hz).elim
     | inr j =>
         refine ⟨j, ?_⟩
@@ -5200,47 +5198,47 @@ private theorem matchingPermanentJacobian_eq_cross_selected_sum
         simpa only [Equiv.apply_symm_apply] using h
   calc
     matchingPermanentJacobian (ell := ell) p q de ab =
-        ∑ σ : MatchingBitSelectedPermutation ell m de ab, w σ.1 :=
+        ∑ σ : MatchingBitSelectedPermutation ell m de ab, w σ.val :=
       hselected
     _ =
         (∑ σ : MatchingBitCrossSelectedPermutation ell m de ab,
-          w σ.1.1) +
+          w σ.val.val) +
         ∑ σ : {σ : MatchingBitSelectedPermutation ell m de ab //
           ¬ ∀ y : {y : Fin ell ⊕ Fin ell //
             y ∉ matchingBitCoefficientSet ell m de},
             ∃ j : Fin m,
-              σ.1 (matchingBlockIndexEquiv ell m (.inl y.1)) =
-                matchingBlockIndexEquiv ell m (.inr j)}, w σ.1.1 := by
+              σ.val (matchingBlockIndexEquiv ell m (.inl y.val)) =
+                matchingBlockIndexEquiv ell m (.inr j)}, w σ.val.val := by
       exact
         (Fintype.sum_subtype_add_sum_subtype
           (fun σ : MatchingBitSelectedPermutation ell m de ab =>
             ∀ y : {y : Fin ell ⊕ Fin ell //
               y ∉ matchingBitCoefficientSet ell m de},
               ∃ j : Fin m,
-                σ.1 (matchingBlockIndexEquiv ell m (.inl y.1)) =
+                σ.val (matchingBlockIndexEquiv ell m (.inl y.val)) =
                   matchingBlockIndexEquiv ell m (.inr j))
-          (fun σ => w σ.1)).symm
+          (fun σ => w σ.val)).symm
     _ = ∑ σ : MatchingBitCrossSelectedPermutation ell m de ab,
-          w σ.1.1 := by
+          w σ.val.val := by
       have hz :
           (∑ σ : {σ : MatchingBitSelectedPermutation ell m de ab //
             ¬ ∀ y : {y : Fin ell ⊕ Fin ell //
               y ∉ matchingBitCoefficientSet ell m de},
               ∃ j : Fin m,
-                σ.1 (matchingBlockIndexEquiv ell m (.inl y.1)) =
+                σ.val (matchingBlockIndexEquiv ell m (.inl y.val)) =
                   matchingBlockIndexEquiv ell m (.inr j)},
-            w σ.1.1) = 0 := by
+            w σ.val.val) = 0 := by
         apply Finset.sum_eq_zero
         intro σ _
-        exact hvanish σ.1 σ.property
+        exact hvanish σ.val σ.property
       rw [hz, add_zero]
     _ =
       ∑ σ : MatchingBitCrossSelectedPermutation ell m de ab,
         ∏ i : {i : Fin ((ell + ell) + m) //
-          i ≠ (matchingExternalEntry ell m ab.1 ab.2).1.1},
+          i ≠ (matchingExternalEntry ell m ab.1 ab.2).val.1},
           MvPolynomial.eval (matchingPermanentSpecialization p q)
             (matchingPermutationOutsideFactor
-              (matchingDiagonalEmbedding ell m) σ.1.1 i.1) := by
+              (matchingDiagonalEmbedding ell m) σ.val.val i.val) := by
       rfl
 
 
@@ -5638,10 +5636,10 @@ private theorem matchingPermanentJacobian_eq_weighted
     matchingPermanentJacobian (ell := ell) p q de ab =
       ∑ σ : MatchingBitCrossSelectedPermutation ell m de ab,
         ∏ i : {i : Fin ((ell + ell) + m) //
-          i ≠ (matchingExternalEntry ell m ab.1 ab.2).1.1},
+          i ≠ (matchingExternalEntry ell m ab.1 ab.2).val.1},
           MvPolynomial.eval (matchingPermanentSpecialization p q)
             (matchingPermutationOutsideFactor
-              (matchingDiagonalEmbedding ell m) σ.1.1 i.1) :=
+              (matchingDiagonalEmbedding ell m) σ.val.val i.val) :=
       matchingPermanentJacobian_eq_cross_selected_sum p q de ab
     _ =
       ∑ σ : MatchingBitCrossSelectedPermutation ell m de ab,
@@ -5702,12 +5700,12 @@ private theorem matchingMarkedPermanent_bit_coefficients_algebraicIndependent
   exact matchingPermanentJacobian_det_ne_zero p q hp hq hm hroom
 
 private noncomputable def matchingCanonicalComplexPoints (m : ℕ) : Fin m → ℂ :=
-  fun i => (i.1 : ℂ)
+  fun i => (i.val : ℂ)
 
 private theorem matchingCanonicalComplexPoints_injective (m : ℕ) :
     Function.Injective (matchingCanonicalComplexPoints m) := by
   intro a b h
-  change (a.1 : ℂ) = (b.1 : ℂ) at h
+  change (a.val : ℂ) = (b.val : ℂ) at h
   apply Fin.ext
   exact_mod_cast h
 
@@ -5787,7 +5785,7 @@ private noncomputable def matchingOutsideRelabelEquiv
     (e : Equiv.Perm (Fin n × Fin n))
     (he : ∀ y : Y, e (d₀ y) = d y)
     (z : matchingOutside d₀) :
-    (matchingOutsideRelabelEquiv d₀ d e he z).1 = e z.1 := by
+    (matchingOutsideRelabelEquiv d₀ d e he z).val = e z.val := by
   rfl
 
 private theorem coefficientPolynomial_rename_outside
@@ -5997,7 +5995,7 @@ private noncomputable def matchingCyclicDiagonalEmbedding
     {n ell : ℕ} (hk : 0 < 2 * ell)
     (t : Fin n) (j : Fin (n / (2 * ell))) :
     (Fin ell ⊕ Fin ell) ↪ Fin n × Fin n where
-  toFun y := (matchingCyclicBlockIndexEquiv hk t j y).1
+  toFun y := (matchingCyclicBlockIndexEquiv hk t j y).val
   inj' := fun _ _ h =>
     (matchingCyclicBlockIndexEquiv hk t j).injective (Subtype.ext h)
 
@@ -6011,14 +6009,14 @@ private theorem matchingMarkedFinset_matchingCyclicDiagonalEmbedding
   rw [mem_matchingMarkedFinset]
   constructor
   · rintro ⟨y, hy⟩
-    change (matchingCyclicBlockIndexEquiv hk t j y).1 = i at hy
+    change (matchingCyclicBlockIndexEquiv hk t j y).val = i at hy
     rw [← hy]
     exact (matchingCyclicBlockIndexEquiv hk t j y).property
   · intro hi
     obtain ⟨y, hy⟩ :=
       (matchingCyclicBlockIndexEquiv hk t j).surjective ⟨i, hi⟩
     refine ⟨y, ?_⟩
-    change (matchingCyclicBlockIndexEquiv hk t j y).1 = i
+    change (matchingCyclicBlockIndexEquiv hk t j y).val = i
     exact congrArg Subtype.val hy
 
 private theorem matchingCyclicDiagonalEmbedding_fst_injective
@@ -6027,7 +6025,7 @@ private theorem matchingCyclicDiagonalEmbedding_fst_injective
     Function.Injective
       (fun y => (matchingCyclicDiagonalEmbedding hk t j y).1) := by
   change Function.Injective
-    (fun y => (matchingCyclicBlockIndexEquiv hk t j y).1.1)
+    (fun y => (matchingCyclicBlockIndexEquiv hk t j y).val.1)
   exact
     (cyclicMatchingBlock_fst_injective hk t j).comp
       (matchingCyclicBlockIndexEquiv hk t j).injective
@@ -6038,7 +6036,7 @@ private theorem matchingCyclicDiagonalEmbedding_snd_injective
     Function.Injective
       (fun y => (matchingCyclicDiagonalEmbedding hk t j y).2) := by
   change Function.Injective
-    (fun y => (matchingCyclicBlockIndexEquiv hk t j y).1.2)
+    (fun y => (matchingCyclicBlockIndexEquiv hk t j y).val.2)
   exact
     (cyclicMatchingBlock_snd_injective hk t j).comp
       (matchingCyclicBlockIndexEquiv hk t j).injective

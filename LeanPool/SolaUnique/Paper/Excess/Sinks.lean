@@ -23,22 +23,22 @@ After Lemma `lem:level`, in the setting of Section 7
 under Assumption (T), for an integer `ℓ ≥ 1`.
 
 The data fixed before are arguments, in the form of `lem_level`: (T) with its constant `M₀`; the
-measures `m_k`; the real Borel `ū̃` (`ut`); `Dū` (`G`); `m_*` ((ts2)). Then:
+measures `m_k`; the real Borel `ū~` (`ut`); `Dū` (`G`); `m_*` ((ts2)). Then:
 * `ς_ℓ^+ = ς_ℓ` is the measure of Lemma `lem:level`, given with the conclusion of `lem_level`
-  about it: nonnegative, `ς_ℓ^+(𝓜) ≤ M₀`, not charging polar sets, `ς_ℓ^+({ū̃ < ℓ}) = 0`, and
+  about it: nonnegative, `ς_ℓ^+(𝓜) ≤ M₀`, not charging polar sets, `ς_ℓ^+({ū~ < ℓ}) = 0`, and
   `(eq:Y-eq)` for every real `k > ℓ`, every class of `Y_{ℓ,k}` and every `φ ∈ C_c^∞(ℝⁿ)`;
 * `ς_ℓ^-` is the corresponding measure for the pair `(a⁻, -ū)` (`conjugateField a`), whose
-  measures, representative and `m_*` are `-m_k`, `-ū̃`, `-m_*` (`lem_trunc` (ts5)); it is given
+  measures, representative and `m_*` are `-m_k`, `-ū~`, `-m_*` (`lem_trunc` (ts5)); it is given
   with the same conclusion of `lem_level` for that pair.
 
-`(eq:sinks)`: `s_ℓ^+ = m_*^- ⌞ {ū̃ > ℓ} + ς_ℓ^+` and `s_ℓ^- = m_*^+ ⌞ {ū̃ < -ℓ} + ς_ℓ^-`, with
+`(eq:sinks)`: `s_ℓ^+ = m_*^- ⌞ {ū~ > ℓ} + ς_ℓ^+` and `s_ℓ^- = m_*^+ ⌞ {ū~ < -ℓ} + ς_ℓ^-`, with
 `m_*^±` the Jordan parts of `m_*`. The conclusion, in the manuscript's order:
 * `s_ℓ^±` are nonnegative measures on `𝓜` with masses at most `2M₀` and do not charge polar
-  sets; `s_ℓ^+` is carried by `{ū̃ ≥ ℓ}` and `s_ℓ^-` by `{ū̃ ≤ -ℓ}` (the complements are null);
-* `s_ℓ^-` is the measure `s_ℓ^+` of the pair `(a⁻, -ū)`: `(-m_*)^- ⌞ {-ū̃ > ℓ} + ς_ℓ^-`;
+  sets; `s_ℓ^+` is carried by `{ū~ ≥ ℓ}` and `s_ℓ^-` by `{ū~ ≤ -ℓ}` (the complements are null);
+* `s_ℓ^-` is the measure `s_ℓ^+` of the pair `(a⁻, -ū)`: `(-m_*)^- ⌞ {-ū~ > ℓ} + ς_ℓ^-`;
 * "In view of (eq:Y-eq), `s_ℓ^+` dominates all sinks of the functions `Y_{ℓ,k}`, `k > ℓ`, while
   `β_k^+` is one of their sources": the right side of `(eq:Y-eq)`,
-  `𝒯_k = m_* ⌞ {ℓ < ū̃ < k} + β_k^+ - ς_ℓ^+` (the measure `-div a(x, DY_{ℓ,k})`), satisfies, for
+  `𝒯_k = m_* ⌞ {ℓ < ū~ < k} + β_k^+ - ς_ℓ^+` (the measure `-div a(x, DY_{ℓ,k})`), satisfies, for
   every real `k > ℓ` and every Borel `E ⊆ 𝓜`, `𝒯_k^-(E) ≤ s_ℓ^+(E)` and
   `β_k^+(E) ≤ 𝒯_k(E) + s_ℓ^+(E)`. The bound `s_ℓ^+` does not depend on `k`.
 -/
@@ -134,7 +134,7 @@ theorem eq_sinks {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
         ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (w.grad x)))
             (fun i => fderiv ℝ φ x (Pi.single i 1)) =
           ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(m k))
-    -- `ū̃`
+    -- `ū~`
     (ut : (Fin n → ℝ) → ℝ) (_hutm : Measurable ut)
     (_hut : ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
       w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →
@@ -168,7 +168,7 @@ theorem eq_sinks {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
                 {x | (ℓ : ℝ) < ut (x : Fin n → ℝ) ∧ ut (x : Fin n → ℝ) < k})) +
               (∫ᵛ x, φ (x : Fin n → ℝ) ∂<•((m k).restrict {x | k ≤ ut (x : Fin n → ℝ)})) -
               ∫ x, φ (x : Fin n → ℝ) ∂ςp)
-    -- `ς_ℓ^-`: the measure of `lem_level` for `(a⁻, -ū)`, with `-m_k`, `-ū̃`, `-m_*`
+    -- `ς_ℓ^-`: the measure of `lem_level` for `(a⁻, -ū)`, with `-m_k`, `-ū~`, `-m_*`
     (ςm : Measure ↥(P.carrier Ω))
     (_hςm : ςm Set.univ ≤ ENNReal.ofReal M₀ ∧
       (∀ E : Set ↥(P.carrier Ω), MeasurableSet E → IsPolar p (Subtype.val '' E) → ςm E = 0) ∧
@@ -195,7 +195,7 @@ theorem eq_sinks {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
     -- no charge on polar sets
     (∀ E : Set ↥(P.carrier Ω), MeasurableSet E → IsPolar p (Subtype.val '' E) →
       sp E = 0 ∧ sm E = 0) ∧
-    -- `s_ℓ^+` is carried by `{ū̃ ≥ ℓ}`, `s_ℓ^-` by `{ū̃ ≤ -ℓ}`
+    -- `s_ℓ^+` is carried by `{ū~ ≥ ℓ}`, `s_ℓ^-` by `{ū~ ≤ -ℓ}`
     (sp {x | ut (x : Fin n → ℝ) < ℓ} = 0 ∧ sm {x | -(ℓ : ℝ) < ut (x : Fin n → ℝ)} = 0) ∧
     -- `s_ℓ^-` is the measure `s_ℓ^+` of the pair `(a⁻, -ū)`
     sm = (-mstar).toJordanDecomposition.negPart.restrict
@@ -212,7 +212,7 @@ theorem eq_sinks {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
           ςp.toSignedMeasure) E + sp.real E := by
   intro sp sm
   let f : P.carrier Ω → ℝ := fun x => ut (x : Fin n → ℝ)
-  have hf : Measurable f := _hutm.comp measurable_subtype_coe
+  have hf : Measurable f := _hutm.comp measurable_subtypeVal
   -- The truncation identity determines the supplied `mstar` on all of the carrier.
   obtain ⟨_, _, _, _, _, _, _, μ, hμmass, hμpolar, hμtrunc, _⟩ :=
     lem_trunc P Ω hΩb _hΩc hΩL p hp hpn ν Λ hν hνΛ a _ha _hgrowth _ha0 u _hu M₀ _hT m _hm

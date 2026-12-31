@@ -34,5 +34,5 @@ public theorem minimizers_intersect : ∀ {K : Type} [Field K] [Fintype K] {n k 
     2 * k ≤ n → d ≤ k → ∀ F : Finset (SubspaceOfDim K n k),
       HasDegreeLe K n k d (charFun K n k F) →
       F.card = gaussBinom (Fintype.card K) (n - d) (k - d) →
-      ∀ X ∈ F, ∀ Y ∈ F, d ≤ Module.finrank K ↥(X.1 ⊓ Y.1) :=
+      ∀ X ∈ F, ∀ Y ∈ F, d ≤ Module.finrank K ↥(X.val ⊓ Y.val) :=
   GrassmannMinSupport.min_support_d_intersecting

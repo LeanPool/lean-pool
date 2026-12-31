@@ -341,7 +341,7 @@ theorem mem_edges_extendRight {P : (LatticeModels.zdGraph 2).Walk a b} {B : ℤ}
   · exact Or.inr ⟨b + Pi.single 0 1, Sym2.mem_mk_right _ _, by simp⟩
   · right
     induction e using Sym2.ind with
-    | h x y =>
+    | mk x y =>
       refine ⟨x, Sym2.mem_mk_left _ _, ?_⟩
       have := mem_support_downRun.1 (Walk.fst_mem_support_of_mem_edges _ he)
       simpa using this.1
@@ -923,7 +923,7 @@ theorem exists_topReach_dualBottomSide (hL : ∀ x ∈ leftSide m n, c x)
     · exact h
   obtain ⟨v, hv⟩ : B.Nonempty := Finset.card_pos.1 hBodd.pos
   obtain ⟨-, h1, hreach, -⟩ := Finset.mem_filter.1 hv
-  exact ⟨v, by simp [dualBottomSide, v.2, h1], hreach⟩
+  exact ⟨v, by simp [dualBottomSide, v.property, h1], hreach⟩
 
 end Parity
 

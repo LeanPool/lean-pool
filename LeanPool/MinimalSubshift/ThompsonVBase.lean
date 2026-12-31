@@ -239,12 +239,12 @@ lemma isV_inv {g : Equiv.Perm Cantor} (hg : IsV g) : IsV g⁻¹ := by
   obtain ⟨N, hN⟩ := hg
   classical
   let outWord : {w : List Bool // w.length = N} → List Bool :=
-    fun w => Classical.choose (hN w.1 w.2)
+    fun w => Classical.choose (hN w.val w.property)
   have hout : ∀ (w : {w : List Bool // w.length = N}) (η : Cantor),
-      g (prepend w.1 η) = prepend (outWord w) η :=
-    fun w => Classical.choose_spec (hN w.1 w.2)
+      g (prepend w.val η) = prepend (outWord w) η :=
+    fun w => Classical.choose_spec (hN w.val w.property)
   let lens : List ℕ :=
-    (wordsOfLen N).attach.map fun u => (outWord ⟨u.1, mem_wordsOfLen_iff.mp u.2⟩).length
+    (wordsOfLen N).attach.map fun u => (outWord ⟨u.val, mem_wordsOfLen_iff.mp u.property⟩).length
   let M : ℕ := lens.foldr max 0
   refine ⟨M, fun z hz => ?_⟩
   let ξ₀ : Cantor := prepend z (fun _ => false)
@@ -272,10 +272,10 @@ def V : Subgroup (Equiv.Perm Cantor) where
   one_mem' := isV_one
   mul_mem' := isV_mul
   inv_mem' := isV_inv
-@[simp] lemma V_mul_apply (a b : ↥V) (ξ : Cantor) : (a * b).1 ξ = a.1 (b.1 ξ) := rfl
-@[simp] lemma V_one_apply (ξ : Cantor) : (1 : ↥V).1 ξ = ξ := rfl
-lemma V_apply_inv_self (g : ↥V) (ξ : Cantor) : g.1 (g⁻¹.1 ξ) = ξ := g.1.apply_symm_apply ξ
-lemma V_inv_apply_self (g : ↥V) (ξ : Cantor) : g⁻¹.1 (g.1 ξ) = ξ := g.1.symm_apply_apply ξ
+@[simp] lemma V_mul_apply (a b : ↥V) (ξ : Cantor) : (a * b).val ξ = a.val (b.val ξ) := rfl
+@[simp] lemma V_one_apply (ξ : Cantor) : (1 : ↥V).val ξ = ξ := rfl
+lemma V_apply_inv_self (g : ↥V) (ξ : Cantor) : g.val (g⁻¹.val ξ) = ξ := g.val.apply_symm_apply ξ
+lemma V_inv_apply_self (g : ↥V) (ξ : Cantor) : g⁻¹.val (g.val ξ) = ξ := g.val.symm_apply_apply ξ
 /-! ### Part 3: Concrete Table Builder, Fast Word-Chain Evaluator, and `swapWords` -/
 /-- Apply the first matching prefix substitution to a Cantor point. -/
 def evalTable : List (List Bool × List Bool) → Cantor → Cantor
@@ -423,8 +423,8 @@ abbrev mkTableV5 (T : List (List Bool × List Bool))
   mkTableV 5 T hdom hleft hright
 lemma v_ext_depth5 {a b : ↥V}
     (h : ∀ (b0 b1 b2 b3 b4 : Bool) (η : Cantor),
-      a.1 (bcons b0 (bcons b1 (bcons b2 (bcons b3 (bcons b4 η))))) =
-      b.1 (bcons b0 (bcons b1 (bcons b2 (bcons b3 (bcons b4 η)))))) :
+      a.val (bcons b0 (bcons b1 (bcons b2 (bcons b3 (bcons b4 η))))) =
+      b.val (bcons b0 (bcons b1 (bcons b2 (bcons b3 (bcons b4 η)))))) :
     a = b := by
   apply Subtype.ext
   apply Equiv.ext
@@ -486,7 +486,7 @@ def swapWords (p q : List Bool) (hpq : p.length = q.length) : ↥V :=
    ⟨p.length, fun w hw => ⟨if p = q then w else if p = w then q else if q = w then p else w,
      fun η => swapWordsFun_prepend_eq_len hpq hw η⟩⟩⟩
 lemma swapWords_prepend_left (p q : List Bool) (hpq : p.length = q.length) (η : Cantor) :
-    (swapWords p q hpq).1 (prepend p η) = prepend q η := by
+    (swapWords p q hpq).val (prepend p η) = prepend q η := by
   change swapWordsFun p q (prepend p η) = prepend q η
   rw [swapWordsFun_prepend_eq_len hpq rfl]
   by_cases hpq' : p = q <;> simp [hpq']
@@ -496,44 +496,44 @@ def xZeroTable : List (List Bool × List Bool) :=
   [([false, false], [false]), ([false, true], [true, false]), ([true], [true, true])]
 /-- The first standard tree-rotation generator in the given prefix coordinates. -/
 def x₀ : ↥V := mkTableV 2 xZeroTable (by decide) (by decide) (by decide)
-lemma x0_apply (ξ : Cantor) : x₀.1 ξ = evalTable xZeroTable ξ := rfl
-lemma x0_inv_apply (ξ : Cantor) : (x₀⁻¹).1 ξ = evalTable (swapTable xZeroTable) ξ := rfl
+lemma x0_apply (ξ : Cantor) : x₀.val ξ = evalTable xZeroTable ξ := rfl
+lemma x0_inv_apply (ξ : Cantor) : (x₀⁻¹).val ξ = evalTable (swapTable xZeroTable) ξ := rfl
 /-- The prefix substitution table for `xOne`. -/
 def xOneTable : List (List Bool × List Bool) :=
   [([false], [false]), ([true, false, false], [true, false]),
    ([true, false, true], [true, true, false]), ([true, true], [true, true, true])]
 /-- The restriction of the first tree rotation to the right branch. -/
 def x₁ : ↥V := mkTableV 3 xOneTable (by decide) (by decide) (by decide)
-lemma x1_apply (ξ : Cantor) : x₁.1 ξ = evalTable xOneTable ξ := rfl
-lemma x1_inv_apply (ξ : Cantor) : (x₁⁻¹).1 ξ = evalTable (swapTable xOneTable) ξ := rfl
+lemma x1_apply (ξ : Cantor) : x₁.val ξ = evalTable xOneTable ξ := rfl
+lemma x1_inv_apply (ξ : Cantor) : (x₁⁻¹).val ξ = evalTable (swapTable xOneTable) ξ := rfl
 /-- The prefix substitution table for `tau`. -/
 def tauTable : List (List Bool × List Bool) := [([false], [true]), ([true], [false])]
 /-- The permutation exchanging the two first-level cylinders. -/
 def τ : ↥V := mkTableV 1 tauTable (by decide) (by decide) (by decide)
-lemma tau_apply (ξ : Cantor) : τ.1 ξ = evalTable tauTable ξ := rfl
-lemma tau_inv_apply (ξ : Cantor) : (τ⁻¹).1 ξ = evalTable (swapTable tauTable) ξ := rfl
+lemma tau_apply (ξ : Cantor) : τ.val ξ = evalTable tauTable ξ := rfl
+lemma tau_inv_apply (ξ : Cantor) : (τ⁻¹).val ξ = evalTable (swapTable tauTable) ξ := rfl
 /-- The prefix substitution table for `piOne`. -/
 def piOneTable : List (List Bool × List Bool) :=
   [([false], [false]), ([true, false], [true, true]), ([true, true], [true, false])]
 /-- The permutation exchanging the two children of the right branch. -/
 def π₁ : ↥V := mkTableV 2 piOneTable (by decide) (by decide) (by decide)
-lemma pi1_apply (ξ : Cantor) : π₁.1 ξ = evalTable piOneTable ξ := rfl
-lemma pi1_inv_apply (ξ : Cantor) : (π₁⁻¹).1 ξ = evalTable (swapTable piOneTable) ξ := rfl
+lemma pi1_apply (ξ : Cantor) : π₁.val ξ = evalTable piOneTable ξ := rfl
+lemma pi1_inv_apply (ξ : Cantor) : (π₁⁻¹).val ξ = evalTable (swapTable piOneTable) ξ := rfl
 /-- The prefix substitution table for `tOne`. -/
 def tOneTable : List (List Bool × List Bool) :=
   [([false], [true, false]), ([true, false], [false]), ([true, true], [true, true])]
 /-- The permutation exchanging the first two cylinders of the three-leaf right comb. -/
 def t₁ : ↥V := mkTableV 2 tOneTable (by decide) (by decide) (by decide)
-lemma t1_apply (ξ : Cantor) : t₁.1 ξ = evalTable tOneTable ξ := rfl
-lemma t1_inv_apply (ξ : Cantor) : (t₁⁻¹).1 ξ = evalTable (swapTable tOneTable) ξ := rfl
+lemma t1_apply (ξ : Cantor) : t₁.val ξ = evalTable tOneTable ξ := rfl
+lemma t1_inv_apply (ξ : Cantor) : (t₁⁻¹).val ξ = evalTable (swapTable tOneTable) ξ := rfl
 /-- The prefix substitution table for `sOne`. -/
 def sOneTable : List (List Bool × List Bool) :=
   [([false], [false]), ([true, false], [true, true, false]),
    ([true, true, false], [true, false]), ([true, true, true], [true, true, true])]
 /-- The right-branch lift of the first transposition of the right comb. -/
 def s₁ : ↥V := mkTableV 3 sOneTable (by decide) (by decide) (by decide)
-lemma s1_apply (ξ : Cantor) : s₁.1 ξ = evalTable sOneTable ξ := rfl
-lemma s1_inv_apply (ξ : Cantor) : (s₁⁻¹).1 ξ = evalTable (swapTable sOneTable) ξ := rfl
+lemma s1_apply (ξ : Cantor) : s₁.val ξ = evalTable sOneTable ξ := rfl
+lemma s1_inv_apply (ξ : Cantor) : (s₁⁻¹).val ξ = evalTable (swapTable sOneTable) ξ := rfl
 /-- The list of six generators used for Thompson's group. -/
 def thompsonGenerators : List ↥V := [x₀, x₁, τ, π₁, t₁, s₁]
 /-- The underlying set of the six specified Thompson generators. -/
@@ -543,15 +543,15 @@ def alphaZeroTable : List (List Bool × List Bool) :=
   [([false], [false, false]), ([true, false], [false, true]), ([true, true], [true])]
 /-- The permutation sending the left cylinder to the cylinder with prefix 00. -/
 def α₀ : ↥V := mkTableV 2 alphaZeroTable (by decide) (by decide) (by decide)
-lemma a0_apply (ξ : Cantor) : α₀.1 ξ = evalTable alphaZeroTable ξ := rfl
-lemma a0_inv_apply (ξ : Cantor) : (α₀⁻¹).1 ξ = evalTable (swapTable alphaZeroTable) ξ := rfl
+lemma a0_apply (ξ : Cantor) : α₀.val ξ = evalTable alphaZeroTable ξ := rfl
+lemma a0_inv_apply (ξ : Cantor) : (α₀⁻¹).val ξ = evalTable (swapTable alphaZeroTable) ξ := rfl
 /-- The prefix substitution table for `alphaOne`. -/
 def alphaOneTable : List (List Bool × List Bool) :=
   [([false], [false, true]), ([true, false], [false, false]), ([true, true], [true])]
 /-- The permutation sending the left cylinder to the cylinder with prefix 01. -/
 def α₁ : ↥V := mkTableV 2 alphaOneTable (by decide) (by decide) (by decide)
-lemma a1_apply (ξ : Cantor) : α₁.1 ξ = evalTable alphaOneTable ξ := rfl
-lemma a1_inv_apply (ξ : Cantor) : (α₁⁻¹).1 ξ = evalTable (swapTable alphaOneTable) ξ := rfl
+lemma a1_apply (ξ : Cantor) : α₁.val ξ = evalTable alphaOneTable ξ := rfl
+lemma a1_inv_apply (ξ : Cantor) : (α₁⁻¹).val ξ = evalTable (swapTable alphaOneTable) ξ := rfl
 /-- The prefix substitution table for `pingPongAlpha`. -/
 def pingPongAlphaTable : List (List Bool × List Bool) :=
   [([false, false, false], [false, false, true, false, false]),
@@ -564,9 +564,9 @@ def pingPongAlphaTable : List (List Bool × List Bool) :=
    ([false, true, true, true], [true, true])]
 /-- The first generator of the ping-pong free subgroup. -/
 def pingPongAlpha : ↥V := mkTableV5 pingPongAlphaTable (by decide) (by decide) (by decide)
-lemma alpha_pp_apply (ξ : Cantor) : pingPongAlpha.1 ξ = evalTable pingPongAlphaTable ξ := rfl
+lemma alpha_pp_apply (ξ : Cantor) : pingPongAlpha.val ξ = evalTable pingPongAlphaTable ξ := rfl
 lemma alpha_pp_inv_apply (ξ : Cantor) :
-    (pingPongAlpha⁻¹).1 ξ = evalTable (swapTable pingPongAlphaTable) ξ := rfl
+    (pingPongAlpha⁻¹).val ξ = evalTable (swapTable pingPongAlphaTable) ξ := rfl
 /-- The prefix substitution table for `pingPongBeta`. -/
 def pingPongBetaTable : List (List Bool × List Bool) :=
   [([false, false, false], [true, false, false, false]),
@@ -579,9 +579,9 @@ def pingPongBetaTable : List (List Bool × List Bool) :=
    ([true, true, true, true], [true, true])]
 /-- The second generator of the ping-pong free subgroup. -/
 def pingPongBeta : ↥V := mkTableV 4 pingPongBetaTable (by decide) (by decide) (by decide)
-lemma beta_pp_apply (ξ : Cantor) : pingPongBeta.1 ξ = evalTable pingPongBetaTable ξ := rfl
+lemma beta_pp_apply (ξ : Cantor) : pingPongBeta.val ξ = evalTable pingPongBetaTable ξ := rfl
 lemma beta_pp_inv_apply (ξ : Cantor) :
-    (pingPongBeta⁻¹).1 ξ = evalTable (swapTable pingPongBetaTable) ξ := rfl
+    (pingPongBeta⁻¹).val ξ = evalTable (swapTable pingPongBetaTable) ξ := rfl
 /-- The prefix substitution table for `impulseLeft`. -/
 def impulseLeftTable : List (List Bool × List Bool) :=
   [([false, false, false, false, false], [false, false, false, false, true]),
@@ -592,9 +592,9 @@ def impulseLeftTable : List (List Bool × List Bool) :=
    ([true], [true])]
 /-- The first local transposition used to produce a nontrivial commutator. -/
 def impulseLeft : ↥V := mkTableV5 impulseLeftTable (by decide) (by decide) (by decide)
-lemma v_imp_apply (ξ : Cantor) : impulseLeft.1 ξ = evalTable impulseLeftTable ξ := rfl
+lemma v_imp_apply (ξ : Cantor) : impulseLeft.val ξ = evalTable impulseLeftTable ξ := rfl
 lemma v_imp_inv_apply (ξ : Cantor) :
-    (impulseLeft⁻¹).1 ξ = evalTable (swapTable impulseLeftTable) ξ := rfl
+    (impulseLeft⁻¹).val ξ = evalTable (swapTable impulseLeftTable) ξ := rfl
 /-- The prefix substitution table for `impulseRight`. -/
 def impulseRightTable : List (List Bool × List Bool) :=
   [([false, false, false, false, false], [false, false, false, false, false]),
@@ -606,9 +606,9 @@ def impulseRightTable : List (List Bool × List Bool) :=
    ([true], [true])]
 /-- The second local transposition used to produce a nontrivial commutator. -/
 def impulseRight : ↥V := mkTableV5 impulseRightTable (by decide) (by decide) (by decide)
-lemma u_imp_apply (ξ : Cantor) : impulseRight.1 ξ = evalTable impulseRightTable ξ := rfl
+lemma u_imp_apply (ξ : Cantor) : impulseRight.val ξ = evalTable impulseRightTable ξ := rfl
 lemma u_imp_inv_apply (ξ : Cantor) :
-    (impulseRight⁻¹).1 ξ = evalTable (swapTable impulseRightTable) ξ := rfl
+    (impulseRight⁻¹).val ξ = evalTable (swapTable impulseRightTable) ξ := rfl
 /-- The commutator of the two transpositions in the wandering cylinder. -/
 def c₃ : ↥V := impulseLeft * impulseRight * impulseLeft⁻¹ * impulseRight⁻¹
 /-- The prefix substitution table for the cycle on `00000`, `00010`, and `00001`
@@ -623,9 +623,9 @@ def threeCycleTable : List (List Bool × List Bool) :=
    ([true], [true])]
 /-- The prefix-table presentation of the local three-cycle. -/
 def cycleFromTable : ↥V := mkTableV5 threeCycleTable (by decide) (by decide) (by decide)
-lemma c3_tbl_apply (ξ : Cantor) : cycleFromTable.1 ξ = evalTable threeCycleTable ξ := rfl
+lemma c3_tbl_apply (ξ : Cantor) : cycleFromTable.val ξ = evalTable threeCycleTable ξ := rfl
 lemma c3_tbl_inv_apply (ξ : Cantor) :
-    (cycleFromTable⁻¹).1 ξ = evalTable (swapTable threeCycleTable) ξ := rfl
+    (cycleFromTable⁻¹).val ξ = evalTable (swapTable threeCycleTable) ξ := rfl
 lemma c3_eq_tbl : c₃ = cycleFromTable := by
   apply Subtype.ext; apply Equiv.ext
   exact congrFun (evalChainFun_eq_of_check 5
@@ -634,8 +634,8 @@ lemma c3_eq_tbl : c₃ = cycleFromTable := by
 lemma c3_ne_one : c₃ ≠ 1 := by
   intro h
   let z : Cantor := fun _ => false
-  have hval : (c₃.1 z) 3 = ((1 : ↥V).1 z) 3 := by rw [h]
-  have hlhs : (c₃.1 z) 3 = true := by
+  have hval : (c₃.val z) 3 = ((1 : ↥V).val z) 3 := by rw [h]
+  have hlhs : (c₃.val z) 3 = true := by
     rw [c3_eq_tbl, ← bcons_5 z, c3_tbl_apply]
     rfl
   exact Bool.false_ne_true (hlhs ▸ hval).symm
@@ -677,30 +677,30 @@ lemma isV_iotaBitPerm (bit : Bool) {g : Equiv.Perm Cantor} (hg : IsV g) :
       simp [hbb', hv]
 /-- The embedding of Thompson's group supported on the left branch. -/
 def ι₀ : ↥V →* ↥V where
-  toFun g := ⟨iotaBitPerm false g.1, isV_iotaBitPerm false g.2⟩
+  toFun g := ⟨iotaBitPerm false g.val, isV_iotaBitPerm false g.property⟩
   map_one' := by
     apply Subtype.ext; apply Equiv.ext; intro ξ
     change (if ξ 0 == false then bcons false (btail ξ) else ξ) = ξ
     cases h0 : ξ 0 <;> simp [← h0, bcons_head_tail]
   map_mul' g₁ g₂ := by
     apply Subtype.ext; apply Equiv.ext; intro ξ
-    change (if ξ 0 == false then bcons false (g₁.1 (g₂.1 (btail ξ))) else ξ) = _
+    change (if ξ 0 == false then bcons false (g₁.val (g₂.val (btail ξ))) else ξ) = _
     cases h0 : ξ 0 <;> simp [iotaBitPerm, h0]
 /-- The embedding of Thompson's group supported on the right branch. -/
 def ι₁ : ↥V →* ↥V where
-  toFun g := ⟨iotaBitPerm true g.1, isV_iotaBitPerm true g.2⟩
+  toFun g := ⟨iotaBitPerm true g.val, isV_iotaBitPerm true g.property⟩
   map_one' := by
     apply Subtype.ext; apply Equiv.ext; intro ξ
     change (if ξ 0 == true then bcons true (btail ξ) else ξ) = ξ
     cases h0 : ξ 0 <;> simp [← h0, bcons_head_tail]
   map_mul' g₁ g₂ := by
     apply Subtype.ext; apply Equiv.ext; intro ξ
-    change (if ξ 0 == true then bcons true (g₁.1 (g₂.1 (btail ξ))) else ξ) = _
+    change (if ξ 0 == true then bcons true (g₁.val (g₂.val (btail ξ))) else ξ) = _
     cases h0 : ξ 0 <;> simp [iotaBitPerm, h0]
 lemma iota0_apply (g : ↥V) (ξ : Cantor) :
-    (ι₀ g).1 ξ = if ξ 0 == false then bcons false (g.1 (btail ξ)) else ξ := rfl
+    (ι₀ g).val ξ = if ξ 0 == false then bcons false (g.val (btail ξ)) else ξ := rfl
 lemma iota1_apply (g : ↥V) (ξ : Cantor) :
-    (ι₁ g).1 ξ = if ξ 0 == true then bcons true (g.1 (btail ξ)) else ξ := rfl
+    (ι₁ g).val ξ = if ξ 0 == true then bcons true (g.val (btail ξ)) else ξ := rfl
 /-- Extend a prefix table by identity on the left and substitution on the right. -/
 def iota1Table (T : List (List Bool × List Bool)) : List (List Bool × List Bool) :=
   ([false], [false]) :: T.map fun p => (true :: p.1, true :: p.2)

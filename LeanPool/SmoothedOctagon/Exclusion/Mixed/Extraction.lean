@@ -151,6 +151,38 @@ private theorem m2_window_forward_next (P : NormalPeriod) (K : P.M2Calculus) {m 
       (show 0 < P.costateCycle.act (m + 3) ^ 2 + 4 by positivity)
     linarith, fge_rs.trans_eq ht, fl_in', fl_out'.trans_eq ht⟩
 
+private theorem m2_window_reverse_next (P : NormalPeriod) (K : P.M2Calculus) {m : ℤ}
+    (hm : ∀ k, P.costateCycle.act m ≤ P.costateCycle.act k)
+    (h4 : P.costateCycle.m2Fwd (m + 2)) (h5 : ¬ P.costateCycle.m2Fwd (m + 3)) :
+    let C := P.costateCycle
+    let d := C.act (m + 2)
+    let r := C.act (m + 3)
+    let w := C.m2Norm K.M (m + 2)
+    ∃ A : ℝ, C.act m ≤ A ∧ A < d ∧ A * d < r ^ 2 ∧ w = m2Sec A r d ∧ w ≤ m2g r A := by
+  dsimp only
+  have h4' : P.costateCycle.m2Fwd (m + 3 - 1) := by rw [show m + 3 - 1 = m + 2 by ring]; exact h4
+  have q3 := P.costateCycle.m2_factor_fr h4' h5
+  rw [show m + 3 - 1 = m + 2 by ring, show m + 3 + 1 = m + 4 by ring] at q3
+  have q31 := P.costateCycle.one_lt_q (m + 3)
+  have r0 := P.costateCycle.act_pos (m + 3)
+  have s0 := P.costateCycle.act_pos (m + 4)
+  have hlog' := P.costateCycle.three_arc (m + 2) (by
+    rw [show m + 2 + 2 = m + 3 + 1 by ring, P.costateCycle.m2_lab_next_rev h5,
+      show m + 3 = m + 2 + 1 by ring,
+      show P.costateCycle.lab (m + 2 + 1) = P.costateCycle.lab (m + 2) + 1 from h4,
+      add_sub_cancel_right])
+  rw [show m + 2 + 2 = m + 4 by ring, show m + 2 + 1 = m + 3 by ring] at hlog'
+  have sec_r := K.secant (m + 3) (by
+    rw [show m + 3 - 1 = m + 2 by ring]; exact fun e => h5 (e.1 h4))
+  rw [show m + 3 - 1 = m + 2 by ring, show m + 3 + 1 = m + 4 by ring] at sec_r
+  have rle_r := K.rev_le (m + 3) h5
+  rw [show m + 3 + 1 = m + 4 by ring, sec_r.2, ← sec_r.1] at rle_r
+  refine ⟨P.costateCycle.act (m + 4), hm _, ?_, by rw [mul_comm]; exact hlog',
+    sec_r.1.trans (m2Sec_comm _ _ _), rle_r⟩
+  have := mul_lt_mul_of_pos_right q31
+    (show 0 < P.costateCycle.act (m + 3) + P.costateCycle.act (m + 4) by positivity)
+  linarith
+
 /-- **The smaller-nonshort window**: at a global minimum `m` at a reverse centre with the smaller
 turn outgoing and the switch `m + 2` forward, the pieces `m - 2, …, m + 3` carry an `M2Window`,
 with `ForwardNext` or `ReverseNext` according to the switch `m + 3`. -/
@@ -355,27 +387,7 @@ theorem m2_window (P : NormalPeriod) (hc : P.IsCompetitive) (hK : P.InCompactDom
       (show 0 ≤ P.costateCycle.act (m + 2) + P.costateCycle.act (m + 3) by positivity)
     linarith
   · exact m2_window_forward_next P K hm h3 h4 h5 hv1 hq2 hhd hww hw'
-  · -- the next switch is reverse
-    have q3 := P.costateCycle.m2_factor_fr h4' h5
-    rw [show m + 3 - 1 = m + 2 by ring, show m + 3 + 1 = m + 4 by ring] at q3
-    have q31 := P.costateCycle.one_lt_q (m + 3)
-    have s0 := pos (m + 4)
-    have hlog' := P.costateCycle.three_arc (m + 2) (by
-      rw [show m + 2 + 2 = m + 3 + 1 by ring, P.costateCycle.m2_lab_next_rev h5,
-        show m + 3 = m + 2 + 1 by ring,
-        show P.costateCycle.lab (m + 2 + 1) = P.costateCycle.lab (m + 2) + 1 from h4,
-        add_sub_cancel_right])
-    rw [show m + 2 + 2 = m + 4 by ring, show m + 2 + 1 = m + 3 by ring] at hlog'
-    have sec_r := K.secant (m + 3) (by
-      rw [show m + 3 - 1 = m + 2 by ring]; exact fun e => h5 (e.1 h4))
-    rw [show m + 3 - 1 = m + 2 by ring, show m + 3 + 1 = m + 4 by ring] at sec_r
-    have rle_r := K.rev_le (m + 3) h5
-    rw [show m + 3 + 1 = m + 4 by ring, sec_r.2, ← sec_r.1] at rle_r
-    refine ⟨P.costateCycle.act (m + 4), hm _, ?_, by rw [mul_comm]; exact hlog',
-      sec_r.1.trans (m2Sec_comm _ _ _), rle_r⟩
-    have := mul_lt_mul_of_pos_right q31
-      (show 0 < P.costateCycle.act (m + 3) + P.costateCycle.act (m + 4) by positivity)
-    linarith
+  · exact m2_window_reverse_next P K hm h4 h5
 
 /-- **The smaller-short window**: at a global minimum `m` at a reverse centre with the smaller
 turn outgoing and the switch `m + 2` reverse, the pieces `m - 2, …, m + 4` carry an `M2Short`. -/

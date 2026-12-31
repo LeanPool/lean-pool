@@ -305,7 +305,7 @@ theorem lintegral_sq_sub_bieleckiLimit_rpow_le (β T : ℝ) {X : ℕ → ℝ →
         = ((∫⁻ ω, ∑ i, (‖X m t ω i - X k t ω i‖₊ : ℝ≥0∞) ^ 2 ∂P) ^ ((1 : ℝ) / 2)) ^ (2 : ℕ) := by
           rw [← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
           norm_num
-      _ ≤ B ^ (2 : ℕ) := pow_le_pow_left' hhalf 2
+      _ ≤ B ^ (2 : ℕ) := pow_le_pow_left hhalf 2
   have hsq : ∫⁻ ω, ∑ i, (‖X k t ω i - bieleckiLimit X t ω i‖₊ : ℝ≥0∞) ^ 2 ∂P ≤ B ^ (2 : ℕ) :=
     hfatou.trans (Filter.liminf_le_of_frequently_le hev.frequently)
   calc (∫⁻ ω, ∑ i, (‖X k t ω i - bieleckiLimit X t ω i‖₊ : ℝ≥0∞) ^ 2 ∂P) ^ ((1 : ℝ) / 2)

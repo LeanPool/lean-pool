@@ -186,7 +186,7 @@ theorem windowLength_spec {u : List α} {c : ℕ} (hw : 0 < windowLength W t u c
     omega
   obtain ⟨τ, hτ, hτl⟩ := exists_mem_eq_sup _ hne2 List.length
   obtain ⟨g, hg, hs, rfl⟩ := mem_markerTypes.mp hτ
-  exact ⟨r.1 + 1, by omega, by omega, g, hg, hs, by rw [windowLength, hr, hτl]⟩
+  exact ⟨r.val + 1, by omega, by omega, g, hg, hs, by rw [windowLength, hr, hτl]⟩
 
 omit [DecidableEq α] [Fintype S] in
 /-- A text ending at a cut, read back from the cut. -/

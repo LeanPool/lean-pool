@@ -182,7 +182,7 @@ omit [IsTopologicalGroup G] in
 omit [IsTopologicalGroup G] in
 /-- Restriction to a subgroup. -/
 def restrict (S : Subgroup G) : Char S :=
-  χ.comp S.subtype continuous_subtype_val
+  χ.comp S.subtype continuous_subtypeVal
 
 omit [IsTopologicalGroup G] in
 @[simp] lemma restrict_apply (S : Subgroup G) (g : S) : χ.restrict S g = χ g := rfl
@@ -195,7 +195,7 @@ variable {K L : IntermediateField ℚ ℂ}
 
 /-- Restriction to an overfield's Galois group. -/
 def baseChange (χ : GalChar K) (h : K ≤ L) : GalChar L :=
-  χ.comp (Subgroup.inclusion (GK_antitone h)) (continuous_subtype_val.subtype_mk _)
+  χ.comp (Subgroup.inclusion (GK_antitone h)) (continuous_subtypeVal.subtype_mk _)
 
 @[simp] lemma baseChange_apply (χ : GalChar K) (h : K ≤ L) (g : GK L) :
     χ.baseChange h g = χ (Subgroup.inclusion (GK_antitone h) g) := rfl

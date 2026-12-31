@@ -50,7 +50,8 @@ lemma ellAdicPull.comp {M N K} α β x : @ellAdicPull ℓ _ n M N α (@ellAdicPu
 x ∈ X(B), ω: Ω → B compatible over R. -/
 def geomPoints : Over (Spec R) ⥤ PointFunctor :=
   .mk (pointsToBase ·.hom |> baseChangeOf <| ofHom (algebraMap R Ω)) fun f ↦
-  {app _ := ↾fun x ↦ ⟨(⟨x.1.1.1 ≫ f.1⟩, _), .trans congr(⟨Spec.preimage $(by simp)⟩) x.2⟩}
+  {app _ := ↾fun x ↦ ⟨(⟨x.val.1.down ≫ f.left⟩, _), .trans congr(⟨Spec.preimage $(by
+      simp)⟩) x.property⟩}
 
 /-- ℓ-adic cohomology: the contravariant functor X ↦ V^n(X) = ℚ_ℓ ⊗ Hⁿ(X_Ω, ℤ_ℓ) from R-schemes
 to ℚ_ℓ-vector spaces, computed on test rings. -/
@@ -61,12 +62,13 @@ def ellAdicCohom n := (geomPoints R Ω).op ⋙ .mk _ fun u ↦
 (ω, x) ↦ (ω∘g, x) on X_Ω. -/
 def ellAdicCohom.galoisAction X n : Representation ℚ_[ℓ] Γ (ellAdicCohom R Ω n ⟨X⟩) :=
   .comp ⟨⟨fun g : Ω ≃ₐ[R] Ω ↦ ellAdicPull n (freeAb.map (mapOnTests
-  (baseChangeTransition _ (ofHom g) (by aesop)))), congr($((ellAdicCohom ..).map_id _).1)⟩,
-  by intros; ext; erw [ellAdicPull.comp, ← freeAb.4]; rfl⟩ (MulSemiringAction.toAlgAut ..)
+  (baseChangeTransition _ (ofHom (g : Ω →+* Ω)) (by aesop)))), congr($((ellAdicCohom ..).map_id
+      _).hom')⟩,
+  by intros; ext; erw [ellAdicPull.comp, ← freeAb.map_comp]; rfl⟩ (MulSemiringAction.toAlgAut ..)
 
 lemma ellAdicCohom.map_galoisAction {X Y} (f : X ⟶ Y) (g : Γ) x :
   (ellAdicCohom R Ω n).map f.op ((galoisAction ..) g x) = (galoisAction ..) g ((ellAdicCohom
-  ..).map f.op x) := by (repeat erw [ellAdicPull.comp, ← freeAb.4]); rfl
+  ..).map f.op x) := by (repeat erw [ellAdicPull.comp, ← freeAb.map_comp]); rfl
 
 /-- For every k there is a map q from the coefficient functor ℤ_ℓ on test rings to the locally
 constant functions with values in W_k(𝔽_ℓ) making 0 → ℤ_ℓ → ℤ_ℓ → W_k(𝔽_ℓ) → 0 exact, the
@@ -74,9 +76,11 @@ first map being multiplication by ℓ^k. -/
 lemma exists_ellAdicCoeff_modShortExact_pow k : ∃ q :
   ellAdicCoeff ⟶ locConstCoeff ⟨TruncatedWittVector ℓ k (ZMod ℓ)⟩, ModShortExact ↑(ℓ ^ k) q :=
   ⟨_, modShortExact_of_isReductionMod (q := {app _ := ofHom (.mk' _ (LocallyConstant.ext fun a ↦
-  ((truncate k).comp (map (evalRingHom a))).map_add · ·))}) fun A ↦
+  ((truncate k).comp (map (FunLike.evalRingHom (LocallyConstant _ (ZMod ℓ)) a))).map_add · ·))}) fun
+      A ↦
   (witt_reduction_spec (ZMod ℓ) (locConstAlg _)).2.imp
-  (·.1.pow _) fun v ↦ ⟨(truncate_surjective _ _ _ ·.flip |>.imp fun _ ↦ congrArg unflip), fun x ↦
+  (·.regular.pow _) fun v ↦ ⟨(truncate_surjective _ _ _ ·.flip |>.imp fun _ ↦ congrArg unflip),
+      fun x ↦
   .trans (by erw [← mem_ker_truncate, ← sub_zero x, map_sub, sub_eq_zero, sub_zero]; exact
   (LeftInverse.injective flip_unflip).eq_iff) (v.2 ..)⟩⟩
 
@@ -87,7 +91,7 @@ lemma exists_ellAdicCoeff_modShortExact : ∃ q : ellAdicCoeff ⟶ locConstCoeff
   ModShortExact ↑ℓ q ∧ ∀ N n, IsDerivedComplete (ℓ : ℤ_[ℓ]) (H N ellAdicCoeff n) :=
   have w A := witt_reduction_spec (ZMod ℓ) (locConstAlg _)
   ⟨_, modShortExact_of_isReductionMod (q := {app _ := ofHom constantCoeff.toAddMonoidHom})
-    (⟨w · |>.2.1.1, (w _).1⟩),
+    (⟨w · |>.2.1.regular, (w _).1⟩),
     .cohomology (IsCompleteTorsionFree.isDerivedComplete (B := wittFunctor _ _) <| w · |>.2.1)⟩
 
 /-- For a functor N from test rings to abelian groups: if Ext^n(N, 𝔽_ℓ) is finite, then Ext^n(N,

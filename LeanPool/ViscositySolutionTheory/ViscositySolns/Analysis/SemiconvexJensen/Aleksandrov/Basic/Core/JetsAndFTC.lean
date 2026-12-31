@@ -85,7 +85,7 @@ vector `p` to the continuous linear functional `v ↦ p · v`.
 -/
 def gradientLinearMapCLM : Point n →L[Real] Point n →L[Real] Real :=
   ∑ i : Fin n,
-    (ContinuousLinearMap.smulRightL Real (Point n) Real
+    (ContinuousLinearMap.smulRightL Real Real Real (Point n) Real
       (ContinuousLinearMap.proj (R := Real) i)).comp
         (ContinuousLinearMap.proj (R := Real) i)
 

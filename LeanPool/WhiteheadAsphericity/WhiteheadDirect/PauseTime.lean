@@ -107,7 +107,7 @@ theorem pauseTime (l : List α) (keep : α → Bool) (hne : l.filter keep ≠ []
   have hb : 0 < b := Nat.cast_pos.mpr (List.length_pos_iff.mpr hne)
   let f (s : I) : ℝ := elapsed keep l ((s : ℝ) * a) / b
   have hc : Continuous f := ((continuous_elapsed keep l).comp
-    (continuous_subtype_val.mul continuous_const)).div_const b
+    (continuous_subtypeVal.mul continuous_const)).div_const b
   have hm : Monotone f := fun _ _ h => div_le_div_of_nonneg_right
     (monotone_elapsed keep l (mul_le_mul_of_nonneg_right h ha)) hb.le
   have h0 : f 0 = 0 := by simp [f, zero]

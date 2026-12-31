@@ -39,16 +39,16 @@ theorem wf_decodes_unique {C D : RegCpl} {G : Garden 2} (hC : C.wf = true) (hD :
 
 /-- B2 decoding is injective on well-formed couple codes. -/
 theorem decodedCouple_wf_injective :
-    Function.Injective (fun C : {C : RegCpl // C.wf = true} => decodedCouple C.1) := by
+    Function.Injective (fun C : {C : RegCpl // C.wf = true} => decodedCouple C.val) := by
   intro C D he
-  exact Subtype.ext (wf_code_unique C.2 D.2 he)
+  exact Subtype.ext (wf_code_unique C.property D.property he)
 
 /-- TARGET's regular-couple structure theorem: every actual source-regular couple
 has exactly one well-formed complete set of structure data. -/
 theorem isRegularCouple_existsUnique_structure (G : Garden 2) (hG : IsRegularCouple G) :
-    ∃! C : {C : RegCpl // C.wf = true}, C.1.Decodes G := by
+    ∃! C : {C : RegCpl // C.wf = true}, C.val.Decodes G := by
   obtain ⟨C,hw,hC⟩ := isRegularCouple_exists_wf_decodes G hG
   refine ⟨⟨C,hw⟩,hC,fun D hD => ?_⟩
-  exact Subtype.ext (wf_decodes_unique D.2 hw hD hC)
+  exact Subtype.ext (wf_decodes_unique D.property hw hD hC)
 
 end WaveTurbulence.Reg

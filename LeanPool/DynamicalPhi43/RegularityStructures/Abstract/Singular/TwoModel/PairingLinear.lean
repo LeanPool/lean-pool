@@ -58,18 +58,19 @@ variable {N' : ℕ} {P : PolynomialSector 𝒯 N'} {lam : ℝ} {M₁ M₂ : Mode
 /-- The pairing of `Π⊕_x e_{inl j}` with a test function is the difference of the pairings. -/
 theorem pairing_modelSum_inl (h₁ : M₁.IsPolyCompatible P) (h₂ : M₂.IsPolyCompatible P)
     (j : NonPoly P) (x : ParabolicSpace) {φ : ParabolicSpace → ℝ}
-    (hi₁ : ∀ s ∈ Ioc (0 : ℝ) 1, Integrable fun y => M₁.regPi x (Pi.single j.1 1) s y * φ y)
-    (hi₂ : ∀ s ∈ Ioc (0 : ℝ) 1, Integrable fun y => M₂.regPi x (Pi.single j.1 1) s y * φ y)
-    (t₁ : Tendsto (fun s => ∫ y, M₁.regPi x (Pi.single j.1 1) s y * φ y) (𝓝[>] 0)
-      (𝓝 (parabolicSemigroup.pairing (fun t y => M₁.regPi x (Pi.single j.1 1) t y) φ)))
-    (t₂ : Tendsto (fun s => ∫ y, M₂.regPi x (Pi.single j.1 1) s y * φ y) (𝓝[>] 0)
-      (𝓝 (parabolicSemigroup.pairing (fun t y => M₂.regPi x (Pi.single j.1 1) t y) φ))) :
+    (hi₁ : ∀ s ∈ Ioc (0 : ℝ) 1, Integrable fun y => M₁.regPi x (Pi.single j.val 1) s y * φ y)
+    (hi₂ : ∀ s ∈ Ioc (0 : ℝ) 1, Integrable fun y => M₂.regPi x (Pi.single j.val 1) s y * φ y)
+    (t₁ : Tendsto (fun s => ∫ y, M₁.regPi x (Pi.single j.val 1) s y * φ y) (𝓝[>] 0)
+      (𝓝 (parabolicSemigroup.pairing (fun t y => M₁.regPi x (Pi.single j.val 1) t y) φ)))
+    (t₂ : Tendsto (fun s => ∫ y, M₂.regPi x (Pi.single j.val 1) s y * φ y) (𝓝[>] 0)
+      (𝓝 (parabolicSemigroup.pairing (fun t y => M₂.regPi x (Pi.single j.val 1) t y) φ))) :
     parabolicSemigroup.pairing
         (fun t y => (modelSum (lam := lam) h₁ h₂).regPi x (Pi.single (Sum.inl j) 1) t y) φ =
-      lam⁻¹ * (parabolicSemigroup.pairing (fun t y => M₁.regPi x (Pi.single j.1 1) t y) φ -
-        parabolicSemigroup.pairing (fun t y => M₂.regPi x (Pi.single j.1 1) t y) φ) := by
+      lam⁻¹ * (parabolicSemigroup.pairing (fun t y => M₁.regPi x (Pi.single j.val 1) t y) φ -
+        parabolicSemigroup.pairing (fun t y => M₂.regPi x (Pi.single j.val 1) t y) φ) := by
   have e : (fun t y => (modelSum (lam := lam) h₁ h₂).regPi x (Pi.single (Sum.inl j) 1) t y) =
-      fun t y => lam⁻¹ * (M₁.regPi x (Pi.single j.1 1) t y - M₂.regPi x (Pi.single j.1 1) t y) :=
+      fun t y => lam⁻¹ *
+        (M₁.regPi x (Pi.single j.val 1) t y - M₂.regPi x (Pi.single j.val 1) t y) :=
     funext fun t => funext fun y => by
       rw [regPi_modelSum]
       exact coe_piSum_single_inl x j t y

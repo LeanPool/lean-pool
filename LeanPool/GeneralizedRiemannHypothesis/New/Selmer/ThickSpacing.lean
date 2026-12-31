@@ -29,7 +29,7 @@ lemma fixes_emb_of_fixes_rootsOfUnity (H : ∀ ζ, ζ ^ D.cycloConductor = 1 →
   (f := .comp (g.restrictScalars ℚ) ψ) (by simp [H, ← map_pow, zeta_pow])) _)
 
 lemma cmSign_spec (σ : D.E →+* _) : σ (P.sqrtNegDInE D.s) = cmSign σ * QuadField.sqrtNegD P.d ∧
-  Φ (.mk σ) (P.ζ _) = σ (P.ζ _) ^ (cmSign σ).1 := by cases Φ_eq_or σ with exact ‹_› ▸ (by
+  Φ (.mk σ) (P.ζ _) = σ (P.ζ _) ^ (cmSign σ).val := by cases Φ_eq_or σ with exact ‹_› ▸ (by
        simp [cmSign, ← RCLike.star_def, ← map_star_complex])
 
 variable [PadicIso ℓ] {a i n} (t : .mk (complexEmbOf e g) ∈ D.thick) (t' : .mk (complexEmbOf e g') ∈
@@ -41,9 +41,9 @@ variable (e g g' a n) in
 the embeddings read by g and g'. Modulo any m ∣ N₁ prime to ℓ^a, y ≡ ±ℓ^n, the sign being
 the product of their signs. -/
 lemma placeClass_ratio {y} m d (c : (ℓ ^ a).Coprime m) (hy : .mk (complexEmbOf e g') * y =
-  .mk (complexEmbOf e g) := by apply mul_div_cancel) : (@placeClass P _ m d y).1 =
+  .mk (complexEmbOf e g) := by apply mul_div_cancel) : (@placeClass P _ m d y).val =
   (cmSign (complexEmbOf e g) * cmSign (complexEmbOf e g') : ℤ) * ℓ ^ n := by
-  have E := congr((g' (ιℓ $(hy ▸ phi_mul _ _ (ζ ..))) ^ (cmSign (complexEmbOf e g')).1) ^ ℓ ^ a)
+  have E := congr((g' (ιℓ $(hy ▸ phi_mul _ _ (ζ ..))) ^ (cmSign (complexEmbOf e g')).val) ^ ℓ ^ a)
   simp only [← zpow_natCast, Nat.cast_pow, map_zpow₀, AlgEquiv.mul_apply, AlgEquiv.coe_inv,
     ← zpow_mul, complexEmbOf, RingEquiv.toRingHom_eq_coe, AlgEquiv.toRingEquiv_toRingHom,
     cmSign_spec, RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply, RingEquiv.apply_symm_apply,
@@ -64,11 +64,11 @@ lemma not_thick_of_short_arc (h₁ : (g' * g₁⁻¹) (e (P.ζ _) ^ ℓ ^ a) =
   have A {g n m} h d c := congr($(placeClass_ratio e g g' a n h m d c) ^ 2)
   simp only [AlgEquiv.mul_apply, AlgEquiv.coe_inv, map_div, Int.cast_mul, mul_pow, ← Int.cast_pow,
     Units.isUnit, isUnit_sq, Int.cast_one, mul_one, one_mul] at A
-  obtain rfl | o := hp.1.eq_two_or_odd'
+  obtain rfl | o := hp.out.eq_two_or_odd'
   · grind [@orderOf_one_add_prime 3 out nofun _ ▸ orderOf_le_of_pow_eq_one hi (.trans (by norm_num
       [← mul_pow, sq]) ((A h₁ ⟨_, mul_left_comm ..⟩ (.pow _ _ rfl)).symm.trans
       (by simp [D.thick_eq_neg_one_mod, *]))), @Nat.lt_pow_succ_log_self 3 out D.s]
-  exact (@two_pow_le_of_pow_eq_one ℓ hp.1.one_lt (i * 2) _ (by lia) (by
+  exact (@two_pow_le_of_pow_eq_one ℓ hp.out.one_lt (i * 2) _ (by lia) (by
     rw [Int.cast_natCast, pow_mul, ← A h₁ two_pow_dvd_N₁, ← map_div,
       D.three_term (2 * i) (2 * n) _ _ _ _ t' _ u _ t]
     all_goals first | lia | simp [Units.ext_iff, pow_mul, A h, A h₁, o.pow]
@@ -90,8 +90,9 @@ lemma cmSign_eq_of_thick (c : ℓ ∣ D.cycloConductor) : cmSign (complexEmbOf e
     simp_all [sqrtNegDInE, map_ofNat, complexEmbOf, ← Padic.norm_natCast_lt_one_iff,
       ← PadicAlgCl.norm_extends]
     grind [sq_nonneg (‖x‖ - 1), sq] else (exists_apply_eq_pow b (by simp [← map_pow,
-  isPrimitiveRoot_zeta.1]) _).elim fun n ↦ mt (placeClass_ratio e g g' 0 n · _ ⟨_, rfl⟩ (by simp))
-  (by simp_all [D.placeClass_of_thick, hp.1.dvd_mul, Nat.prime_dvd_prime_iff_eq, out]; grind
+  isPrimitiveRoot_zeta.pow_eq_one]) _).elim fun n ↦ mt (placeClass_ratio e g g' 0 n · _ ⟨_, rfl⟩ (by
+  simp))
+  (by simp_all [D.placeClass_of_thick, hp.out.dvd_mul, Nat.prime_dvd_prime_iff_eq, out]; grind
   [pow_d_ne_neg_one])
 
 end GRH

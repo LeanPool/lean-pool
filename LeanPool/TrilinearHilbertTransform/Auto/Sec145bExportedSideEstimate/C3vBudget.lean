@@ -1997,18 +1997,18 @@ capacity `G₀ · 4 |R|` on cells certified for their groups. -/
 theorem varCap_ballP (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (dv : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (dv : bf.Vtx) (mb : bf.MainBudget s)
     (hanc : A.AncClosed) (hne : A.cells.Nonempty) (Gs : Finset bf.Grp) (k j : ℕ)
     (hPH : fp.bbase j + fp.P ≤ fp.Hmax) (ls : List (ℕ × Bool))
     {ra rb : ℝ} (hroot : ∀ I ∈ A.cells, dyadicGridCell A.G I.1 I.2 ⊆ Set.Icc ra rb)
     {τ : ℝ} (hτ : 0 < τ) (hτ1 : τ ≤ 1)
     (hHed : Real.exp (A.Dg * (1 + Real.log A.Hsrc + Real.log τ⁻¹) ^ A.Dg) ≤ fp.Hed)
     {N : ℕ} (hN : ∀ y, ((Finset.univ : Finset ({G // G ∈ Gs} × (bf.Lab ⊕ Fin fp.Mc))).filter
-      fun q : {G // G ∈ Gs} × (bf.Lab ⊕ Fin fp.Mc) => ∃ I ∈ A.cells, (∃ k', fp.Cert k' q.1.1 I) ∧
+      fun q : {G // G ∈ Gs} × (bf.Lab ⊕ Fin fp.Mc) => ∃ I ∈ A.cells, (∃ k', fp.Cert k' q.1.val I) ∧
         ∃ p : Fin fp.P,
         y ∈ dyadicGridCell A.G I.1 I.2 ∧
         q.2 ∈ mainLabelsM A.G fp.Mc (bf.origCols l) s I (fp.brank j)
-          (fp.bmask I q.1.1 j (p + 1)) dv).card ≤ N)
+          (fp.bmask I q.1.val j (p + 1)) dv).card ≤ N)
     (hτN : τ * N * A.colBudget ^ 2 ≤ 1) (cc : ℕ) (hc : 1 ≤ cc) {kk : ℝ} (hk : 1 ≤ kk)
     (hDm : Real.log (2 * mb.B) ≤ kk ^ cc) (hDb : Real.log (2 * A.colBudget) ≤ kk ^ cc)
     (hn : (ls.length : ℝ) ≤ cc * (Real.log kk + 1)) (p : Fin fp.P) :
@@ -2016,9 +2016,9 @@ theorem varCap_ballP (l : Fin 4) (s : List (CatCol bf.Vtx))
       (fun G J => fp.Cert k G J) (capV A cc kk) := by
   intro ι _ r t hrt hdis htd Ec hEc
   have h := fp.basic_variation_ballP l s hT htag dv mb hanc hne (ι := {G // G ∈ Gs}) (ι' := ι)
-    Subtype.val Subtype.val_injective k j hPH ls r t hrt hdis htd (fun G i => Ec G.1 i)
-    (fun G i J hJ => ⟨(hEc G.1 i J hJ).1, (hEc G.1 i J hJ).2.1⟩)
-    (fun G i J hJ => (hEc G.1 i J hJ).2.2) hroot hτ hτ1 hHed hN hτN cc hc hk hDm hDb hn p
+    Subtype.val Subtype.val_injective k j hPH ls r t hrt hdis htd (fun G i => Ec G.val i)
+    (fun G i J hJ => ⟨(hEc G.val i J hJ).1, (hEc G.val i J hJ).2.1⟩)
+    (fun G i J hJ => (hEc G.val i J hJ).2.2) hroot hτ hτ1 hHed hN hτN cc hc hk hDm hDb hn p
   refine le_trans (le_of_eq ?_) h
   rw [Fintype.sum_prod_type, ← Finset.sum_coe_sort Gs]
 
@@ -2205,18 +2205,18 @@ catalogs, their tags, the ball levels and the overlap of the ball labels of the 
 structure BallData (gset : Finset bf.Grp) where
   hT : ∀ l, ∀ e ∈ T.cat l, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
     e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag
-  htag : ∀ l, ∀ e ∈ T.cat l, bf.occAvail e.tag.2.1 e.tag.1
+  htag : ∀ l, ∀ e ∈ T.cat l, bf.occAvail e.tag.2.val e.tag.1
   /-- Chart tag used as the distinguished representative in each slot. -/
   dv : Fin 4 → bf.Vtx
   hPH : ∀ l, fp.bbase (T.Lf.role l) + fp.P ≤ fp.Hmax
   /-- Uniform count bound for certified main labels visible at a point. -/
   N : ℕ
   hN : ∀ l y, ((Finset.univ : Finset ({G // G ∈ gset} × (bf.Lab ⊕ Fin fp.Mc))).filter
-    fun q : {G // G ∈ gset} × (bf.Lab ⊕ Fin fp.Mc) => ∃ I ∈ A.cells, (∃ k', fp.Cert k' q.1.1 I) ∧
+    fun q : {G // G ∈ gset} × (bf.Lab ⊕ Fin fp.Mc) => ∃ I ∈ A.cells, (∃ k', fp.Cert k' q.1.val I) ∧
       ∃ p : Fin fp.P,
       y ∈ dyadicGridCell A.G I.1 I.2 ∧
       q.2 ∈ mainLabelsM A.G fp.Mc (bf.origCols l) (T.cat l) I (fp.brank (T.Lf.role l))
-        (fp.bmask I q.1.1 (T.Lf.role l) (p + 1)) (dv l)).card ≤ N
+        (fp.bmask I q.1.val (T.Lf.role l) (p + 1)) (dv l)).card ≤ N
 
 /-- Blueprint lines 2263 and 2386 ("joint group budgets for positive ball ranges"): the pad outputs
 of a ball step have joint variation capacity `G₀ · 4 |R|` over the groups, on cells certified
@@ -2816,7 +2816,7 @@ active cell, the outputs of the groups certified at the cell have total square a
 theorem cell_bessel (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     (gset : Finset bf.Grp) (k j : ℕ) (hPH : fp.bbase j + fp.P ≤ fp.Hmax) (ls : List (ℕ × Bool))
     {I : ℤ × ℤ} (hI : I ∈ A.cells) (g : Finset bf.Grp) (hg : g ⊆ gset)
     (hcert : ∀ G ∈ g, fp.Cert k G I)
@@ -2824,10 +2824,10 @@ theorem cell_bessel (l : Fin 4) (s : List (CatCol bf.Vtx))
     {τ : ℝ} (hτ : 0 < τ) (hτ1 : τ ≤ 1)
     (hHed : Real.exp (A.Dg * (1 + Real.log A.Hsrc + Real.log τ⁻¹) ^ A.Dg) ≤ fp.Hed)
     {N : ℕ} (hN : ∀ y, ((Finset.univ : Finset ({G // G ∈ gset} × (bf.Lab ⊕ Fin fp.Mc))).filter
-      fun q => ∃ I ∈ A.cells, (∃ k', fp.Cert k' q.1.1 I) ∧
+      fun q => ∃ I ∈ A.cells, (∃ k', fp.Cert k' q.1.val I) ∧
         ∃ p : Fin fp.P, y ∈ dyadicGridCell A.G I.1 I.2 ∧
         q.2 ∈ mainLabelsM A.G fp.Mc (bf.origCols l) s I (fp.brank j)
-          (fp.bmask I q.1.1 j (p + 1)) d).card ≤ N)
+          (fp.bmask I q.1.val j (p + 1)) d).card ≤ N)
     (x : ColumnL2 (bf.Lab ⊕ Fin fp.Mc))
     (hx : x ∈ LinearMap.range (colRelabel (bf.rv fp.Mc s)).toLinearMap)
     (hxI : columnL2Restriction (dyadicGridCell A.G I.1 I.2) (dyadicGridCell_measurable A.G I.1 I.2)
@@ -2842,16 +2842,16 @@ theorem cell_bessel (l : Fin 4) (s : List (CatCol bf.Vtx))
     rw [colRelabel_adjoint_apply_relabel (bf.rv_injective fp.Mc s)]
     exact (norm_colRelabel (bf.rv_injective fp.Mc s) z).symm
   have hj := fp.main_joint l s hT htag d mb (ι := {G // G ∈ gset}) Subtype.val
-    Subtype.val_injective k j hPH ls I.1 (fun G => if G.1 ∈ g then {I} else ∅)
+    Subtype.val_injective k j hPH ls I.1 (fun G => if G.val ∈ g then {I} else ∅)
     (fun G J hJ => by
-      by_cases hG : G.1 ∈ g
+      by_cases hG : G.val ∈ g
       · simp only [hG, ite_true, Finset.mem_singleton] at hJ
         subst hJ; exact ⟨hI, rfl⟩
       · simp [hG] at hJ)
     (fun G J hJ => by
-      by_cases hG : G.1 ∈ g
+      by_cases hG : G.val ∈ g
       · simp only [hG, ite_true, Finset.mem_singleton] at hJ
-        subst hJ; exact hcert G.1 hG
+        subst hJ; exact hcert G.val hG
       · simp [hG] at hJ) hroot hτ hτ1 hHed hN w
   rw [hw] at hj
   refine le_trans ?_ hj
@@ -2859,14 +2859,14 @@ theorem cell_bessel (l : Fin 4) (s : List (CatCol bf.Vtx))
       = ∑ G ∈ gset, if G ∈ g then
           ‖fp.ballFilt l s I G j (layerOp (fun m => fp.cumFilt l s I m) ls x)‖ ^ 2 else 0 := by
         rw [Finset.sum_ite_mem, Finset.inter_eq_right.mpr hg]
-    _ = ∑ G : {G // G ∈ gset}, if G.1 ∈ g then
-          ‖fp.ballFilt l s I G.1 j (layerOp (fun m => fp.cumFilt l s I m) ls x)‖ ^ 2 else 0 :=
+    _ = ∑ G : {G // G ∈ gset}, if G.val ∈ g then
+          ‖fp.ballFilt l s I G.val j (layerOp (fun m => fp.cumFilt l s I m) ls x)‖ ^ 2 else 0 :=
         (Finset.sum_coe_sort gset _).symm
     _ ≤ _ := by
         refine Finset.sum_le_sum fun G _ => ?_
-        by_cases hG : G.1 ∈ g
+        by_cases hG : G.val ∈ g
         · simp only [hG, ite_true, Finset.set_biUnion_singleton]
-          rw [fp.cell_out_eq l s mb G.1 j ls hI x hx hxI, norm_colRelabel (bf.rv_injective _ _)]
+          rw [fp.cell_out_eq l s mb G.val j ls hI x hx hxI, norm_colRelabel (bf.rv_injective _ _)]
         · simp only [hG, ite_false]
           positivity
 
@@ -2904,7 +2904,7 @@ theorem blkStart_nat (K t : ℕ) :
 open Classical in
 /-- A sum over a subset of the groups as a sum over the group set with indicators. -/
 theorem sum_sub_eq_ite {g gset : Finset bf.Grp} (hg : g ⊆ gset) (f : bf.Grp → ℝ) :
-    ∑ G ∈ g, f G = ∑ G : {G // G ∈ gset}, if G.1 ∈ g then f G.1 else 0 := by
+    ∑ G ∈ g, f G = ∑ G : {G // G ∈ gset}, if G.val ∈ g then f G.val else 0 := by
   calc ∑ G ∈ g, f G = ∑ G ∈ gset, if G ∈ g then f G else 0 := by
         rw [Finset.sum_ite_mem, Finset.inter_eq_right.mpr hg]
     _ = _ := (Finset.sum_coe_sort gset (fun G => if G ∈ g then f G else 0)).symm
@@ -2952,9 +2952,10 @@ noncomputable def sideB0 (A' : ActiveSetup κ' c₀) (cc : ℕ) (kk Vl : ℝ) : 
 those of all block starts below `B_n`. -/
 theorem V_sum_le (qG : bf.Grp → ℕ) (l : Fin 4) (gset : Finset bf.Grp) (Bn : ℕ) (Sd : Finset ℕ)
     (hSd : ∀ t ∈ Sd, ∃ β < Bn, t = D.S.K * β) :
-    ∑ b ∈ Sd, ∑ G : {G // G ∈ gset}, ‖(D.Ms l G.1).blockSide (D.S.withQ0 (qG G.1)) D.hA D.SP (A.R.1
+    ∑ b ∈ Sd, ∑ G : {G // G ∈ gset}, ‖(D.Ms l G.val).blockSide (D.S.withQ0 (qG G.val)) D.hA D.SP
+        (A.R.1
         + (b : ℤ))
-        (fp.retainedV G.1 (A.R.1 + (b : ℤ)) D.S.K) (D.c l G.1 (A.R.1 + (b : ℤ)))‖ ^ 2 ≤
+        (fp.retainedV G.val (A.R.1 + (b : ℤ)) D.S.K) (D.c l G.val (A.R.1 + (b : ℤ)))‖ ^ 2 ≤
       ∑ G ∈ gset, ∑ β ∈ Finset.range Bn, ‖(D.Ms l G).blockSide (D.S.withQ0 (qG G)) D.hA D.SP
         (A.R.1 + ((D.S.K * β : ℕ) : ℤ)) (fp.retainedV G (A.R.1 + ((D.S.K * β : ℕ) : ℤ)) D.S.K)
         (D.c l G (A.R.1 + ((D.S.K * β : ℕ) : ℤ)))‖ ^ 2 := by
@@ -3012,10 +3013,11 @@ theorem basic_side_energy (qG : bf.Grp → ℕ) (hanc : A.AncClosed) (hne : A.ce
     dyadicGridCell_depth_le_of_subset A.G I A.R (A.sub I (hS hI))
   set! Sd : Finset ℕ := S.image (fun I => (I.1 - A.R.1).toNat) with hSd_def
   set! Ec : {G // G ∈ gset} → ℕ → Finset (ℤ × ℤ) := fun G t =>
-    S.filter fun I => I.1 = A.R.1 + t ∧ G.1 ∈ gs I with hEc_def
+    S.filter fun I => I.1 = A.R.1 + t ∧ G.val ∈ gs I with hEc_def
   have hbud := fp.sideState_budget l (D.cat l) (B.hT l) (B.htag l) (B.dv l) (D.mbs l) hanc hne
     (ι := {G // G ∈ gset}) Subtype.val Subtype.val_injective k (D.Lf.role l) (B.hPH l)
-    (D.Lf.layers l) D.S D.hA D.SP D.hK (fun G => D.Ms l G.1) (fun G => qG G.1) (fun G => D.c l G.1)
+    (D.Lf.layers l) D.S D.hA D.SP D.hK (fun G => D.Ms l G.val) (fun G => qG G.val)
+        (fun G => D.c l G.val)
         Sd
     (fun t ht => by
       obtain ⟨I, hI, rfl⟩ := Finset.mem_image.mp ht
@@ -3025,34 +3027,35 @@ theorem basic_side_energy (qG : bf.Grp → ℕ) (hanc : A.AncClosed) (hne : A.ce
       exact ⟨hS hIS, hIt⟩)
     (fun G t I hI => by
       obtain ⟨hIS, -, hG⟩ := Finset.mem_filter.mp hI
-      exact hcertS I hIS G.1 hG) hroot' hτ' hτ1 hHed (B.hN l) hτN cc hc hk (hDm l) hDb (hLs l)
-  have heq := cell_budget_eq A.G S (fun (G : {G // G ∈ gset}) h => (D.withQ0 (qG G.1)).gs' l G.1 h)
-    (fun G I => G.1 ∈ gs I) Sd A.R.1 Ec (fun G t => rfl) (fun I hI => ⟨(I.1 - A.R.1).toNat,
+      exact hcertS I hIS G.val hG) hroot' hτ' hτ1 hHed (B.hN l) hτN cc hc hk (hDm l) hDb (hLs l)
+  have heq := cell_budget_eq A.G S (fun (G : {G // G ∈ gset}) h =>
+    (D.withQ0 (qG G.val)).gs' l G.val h)
+    (fun G I => G.val ∈ gs I) Sd A.R.1 Ec (fun G t => rfl) (fun I hI => ⟨(I.1 - A.R.1).toNat,
       Finset.mem_image_of_mem _ hI, by have := hdep I hI; omega⟩)
   calc ∑ I ∈ S, ∑ G ∈ gs I, ‖(D.toLeafQ qG).sv l G I‖ ^ 2
-      = ∑ I ∈ S, ∑ G : {G // G ∈ gset}, (if G.1 ∈ gs I then
+      = ∑ I ∈ S, ∑ G : {G // G ∈ gset}, (if G.val ∈ gs I then
           ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2) (dyadicGridCell_measurable A.G I.1 I.2)
-            ((D.withQ0 (qG G.1)).gs' l G.1 I.1)‖ ^ 2 else 0) := by
+            ((D.withQ0 (qG G.val)).gs' l G.val I.1)‖ ^ 2 else 0) := by
         refine Finset.sum_congr rfl fun I hI => ?_
         rw [sum_sub_eq_ite (hgs I hI)]
         refine Finset.sum_congr rfl fun G _ => ?_
-        rw [D.toLeafQ_sv, (D.withQ0 (qG G.1)).toLeaf_sv_basic hl]
+        rw [D.toLeafQ_sv, (D.withQ0 (qG G.val)).toLeaf_sv_basic hl]
     _ = ∑ t ∈ Sd, ∑ G : {G // G ∈ gset}, ‖columnL2Restriction
           (⋃ I ∈ Ec G t, dyadicGridCell A.G I.1 I.2)
           (Finset.measurableSet_biUnion _ fun I _ => dyadicGridCell_measurable A.G I.1 I.2)
-          ((D.withQ0 (qG G.1)).gs' l G.1 (A.R.1 + t))‖ ^ 2 := by
+          ((D.withQ0 (qG G.val)).gs' l G.val (A.R.1 + t))‖ ^ 2 := by
         refine Eq.trans ?_ heq
         refine Finset.sum_congr rfl fun I _ => Finset.sum_congr rfl fun G _ => ?_
         split_ifs <;> rfl
     _ = ∑ t ∈ Sd, ∑ G : {G // G ∈ gset}, ‖columnL2Restriction
           (⋃ I ∈ Ec G t, dyadicGridCell A.G I.1 I.2)
           (Finset.measurableSet_biUnion _ fun I _ => dyadicGridCell_measurable A.G I.1 I.2)
-          (fp.sideState (D.Ms l G.1) l (D.cat l) (D.mbs l) G.1 (D.Lf.role l) (D.Lf.layers l)
-              (D.S.withQ0 (qG G.1))
-            D.hA D.SP (D.c l G.1 (A.R.1 + ((D.S.K * (t / D.S.K) : ℕ) : ℤ)))
+          (fp.sideState (D.Ms l G.val) l (D.cat l) (D.mbs l) G.val (D.Lf.role l) (D.Lf.layers l)
+              (D.S.withQ0 (qG G.val))
+            D.hA D.SP (D.c l G.val (A.R.1 + ((D.S.K * (t / D.S.K) : ℕ) : ℤ)))
             (A.R.1 + ((D.S.K * (t / D.S.K) : ℕ) : ℤ)) (A.R.1 + t))‖ ^ 2 := by
         refine Finset.sum_congr rfl fun t _ => Finset.sum_congr rfl fun G _ => ?_
-        rw [(D.withQ0 (qG G.1)).gs'_nat]; rfl
+        rw [(D.withQ0 (qG G.val)).gs'_nat]; rfl
     _ ≤ _ := hbud
     _ ≤ D.sideB cc kk Vl := by
         unfold sideB
@@ -3125,7 +3128,7 @@ theorem block_energy (qG : bf.Grp → ℕ) (hanc : A.AncClosed) (hne : A.cells.N
   set! Ec : bf.Grp → ℕ → Finset (ℤ × ℤ) := fun G t =>
     (S.filter fun I => G ∈ gs I ∧ D.S.K * (D.toLeafQ qG).bk I = t).image
       (fun I => ancAt A.G I (A.R.1 + t)) with hEc_def
-  have hEc : ∀ (G : {G // G ∈ gset}) t, ∀ J ∈ Ec G.1 t, J ∈ A.cells ∧ J.1 = A.R.1 + t := by
+  have hEc : ∀ (G : {G // G ∈ gset}) t, ∀ J ∈ Ec G.val t, J ∈ A.cells ∧ J.1 = A.R.1 + t := by
     intro G t J hJ
     obtain ⟨I, hI, rfl⟩ := Finset.mem_image.mp hJ
     obtain ⟨hIS, -, ht⟩ := Finset.mem_filter.mp hI
@@ -3133,16 +3136,17 @@ theorem block_energy (qG : bf.Grp → ℕ) (hanc : A.AncClosed) (hne : A.cells.N
     rw [ht] at h1
     exact ⟨hanc I (hS hIS) _ (subset_ancAt A.G I h1)
       (ancAt_subset (A.sub I (hS hIS)) (by omega)), rfl⟩
-  have hcert : ∀ (G : {G // G ∈ gset}) t, ∀ J ∈ Ec G.1 t, fp.Cert k G.1 J := by
+  have hcert : ∀ (G : {G // G ∈ gset}) t, ∀ J ∈ Ec G.val t, fp.Cert k G.val J := by
     intro G t J hJ
     obtain ⟨I, hI, rfl⟩ := Finset.mem_image.mp hJ
     obtain ⟨hIS, hG, ht⟩ := Finset.mem_filter.mp hI
     have h1 := hle I hIS
     rw [ht] at h1
-    exact (hcertS I hIS G.1 hG).mono fp (subset_ancAt A.G I h1)
+    exact (hcertS I hIS G.val hG).mono fp (subset_ancAt A.G I h1)
   have hbud := fp.sideState_budget_blocks l (D.cat l) (B.hT l) (B.htag l) (B.dv l) (D.mbs l) hanc
     hne (ι := {G // G ∈ gset}) Subtype.val Subtype.val_injective k (D.Lf.role l) (B.hPH l)
-    (D.Lf.layers l) D.S D.hA D.SP D.hK (fun G => D.Ms l G.1) (fun G => qG G.1) (fun G => D.c l G.1)
+    (D.Lf.layers l) D.S D.hA D.SP D.hK (fun G => D.Ms l G.val) (fun G => qG G.val)
+        (fun G => D.c l G.val)
         Sd
     (fun t ht => by
       obtain ⟨I, hI, rfl⟩ := Finset.mem_image.mp ht
@@ -3150,7 +3154,7 @@ theorem block_energy (qG : bf.Grp → ℕ) (hanc : A.AncClosed) (hne : A.cells.N
     (fun t ht => by
       obtain ⟨I, hI, rfl⟩ := Finset.mem_image.mp ht
       exact Dvd.intro _ rfl)
-    (fun G t => Ec G.1 t) hEc hcert hroot' hτ' hτ1 hHed (B.hN l) hτN cc hc hk (hDm l) hDb (hLs l)
+    (fun G t => Ec G.val t) hEc hcert hroot' hτ' hτ1 hHed (B.hN l) hτN cc hc hk (hDm l) hDb (hLs l)
   set! H : bf.Grp → ℕ → ℝ := fun G t => ‖columnL2Restriction
     (⋃ J ∈ Ec G t, dyadicGridCell A.G J.1 J.2)
     (Finset.measurableSet_biUnion _ fun J _ => dyadicGridCell_measurable A.G J.1 J.2)
@@ -3193,7 +3197,7 @@ theorem block_energy (qG : bf.Grp → ℕ) (hanc : A.AncClosed) (hne : A.cells.N
         have e : Sd = (S.image (D.toLeafQ qG).bk).image (fun β => D.S.K * β) := by
           rw [Finset.image_image]; rfl
         rw [e, Finset.sum_image fun x _ y _ hxy => Nat.eq_of_mul_eq_mul_left (by omega) hxy]
-    _ = ∑ t ∈ Sd, ∑ G : {G // G ∈ gset}, H G.1 t := by
+    _ = ∑ t ∈ Sd, ∑ G : {G // G ∈ gset}, H G.val t := by
         rw [Finset.sum_comm]
         exact Finset.sum_congr rfl fun t _ => (Finset.sum_coe_sort gset _).symm
     _ ≤ _ := hbud
@@ -3489,7 +3493,7 @@ theorem far_bound {fuel : ℕ} {up₀ : Fin 4} {s : ℕ} (hLf : T.Lf = leafAt fu
     (hmH : 2 * fuel + 2 ≤ fp.mH)
     (hT : ∀ l, ∀ e ∈ T.cat l, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ l, ∀ e ∈ T.cat l, bf.occAvail e.tag.2.1 e.tag.1)
+    (htag : ∀ l, ∀ e ∈ T.cat l, bf.occAvail e.tag.2.val e.tag.1)
     (S : Finset (ℤ × ℤ)) (gs : ℤ × ℤ → Finset bf.Grp)
     (huse : ∀ I ∈ S, ∀ G ∈ gs I, fp.ActualUse G I) {τ : ℕ → ℝ}
     (hpass : ∀ I ∈ S, ∀ l, T.u ≠ some l → ∀ w : fp.TestName I Unit, fp.MainRk w →

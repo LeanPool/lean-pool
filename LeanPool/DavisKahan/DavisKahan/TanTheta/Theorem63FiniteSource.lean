@@ -182,7 +182,7 @@ theorem theorem63_directed_transverse_of_form_gap
       ⟪Z.orthogonalProjectionOnto (T ((x - y : Z) : H)), x - y⟫_ℂ = _
     rw [Submodule.coe_inner, Submodule.coe_orthogonalProjectionOnto_apply,
       Z.inner_starProjection_left_eq_right,
-      Submodule.starProjection_eq_self_iff.mpr (x - y).2]
+      Submodule.starProjection_eq_self_iff.mpr (x - y).property]
   have hnorm : ‖((x - y : Z) : H)‖ = ‖x - y‖ := rfl
   rw [← hcomp, hnorm] at hlower
   have hzero : x - y = 0 := by
@@ -711,7 +711,7 @@ theorem theorem63ResidualWitness_scalar
     exact h
   · -- residual orthogonality
     intro z z'
-    exact Submodule.inner_left_of_mem_orthogonal z'.2
+    exact Submodule.inner_left_of_mem_orthogonal z'.property
       (theorem63Residual_apply_mem_orthogonal T Z z)
   · -- the Sylvester identity, in data form
     intro z

@@ -183,7 +183,7 @@ theorem canonical_orderCharacteristicSupport_disjoint_coordinate_zeroLocus_of_st
       Ideal.span {MvPolynomial.X (.inl (0 : Fin (n + 1)))} ≤ p.asIdeal :=
     sup_le hp (Ideal.span_le.mpr hpx)
   rw [htop] at hle
-  exact p.2.ne_top (top_unique hle)
+  exact p.isPrime.ne_top (top_unique hle)
 
 
 end

@@ -91,7 +91,7 @@ theorem exists_unique_lastPassage_real_expected_rate_of_integrable_and_positive_
       · have hz : x.2 = 0 := le_antisymm (le_of_not_gt hy) bot_le
         have heq : x = (x.1, 0) := Prod.ext rfl hz
         rw [heq, hgx]
-        have ht := (tendsto_nat_floor_mul_div_nat (x.1 : ℝ) x.1.property).mul_const m
+        have ht := (tendsto_nat_floor_mul_div_nat (x.1 : ℝ) x.1.val_nonneg).mul_const m
         rw [mul_comm m]
         convert ht using 1
         funext n
@@ -101,7 +101,7 @@ theorem exists_unique_lastPassage_real_expected_rate_of_integrable_and_positive_
     · have hz : x.1 = 0 := le_antisymm (le_of_not_gt hx) bot_le
       have heq : x = (0, x.2) := Prod.ext hz rfl
       rw [heq, hgy]
-      have ht := (tendsto_nat_floor_mul_div_nat (x.2 : ℝ) x.2.property).mul_const m
+      have ht := (tendsto_nat_floor_mul_div_nat (x.2 : ℝ) x.2.val_nonneg).mul_const m
       rw [mul_comm m]
       convert ht using 1
       funext n

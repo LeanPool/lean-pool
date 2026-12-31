@@ -106,11 +106,11 @@ lemma LinearIsometryEquiv.commutes_with_mul_adjoint_iff_of_surjective_isometry
   constructor
   · intro h x y
     specialize h (f x) (f y)
-    simp only [LinearEquiv.coe_coe, coe_toLinearEquiv, symm_apply_apply] at h
+    simp only [LinearEquiv.coe_toLinearMap, coe_toLinearEquiv, symm_apply_apply] at h
     rw [← h, apply_symm_apply]
   · intro h x y
     specialize h (f.symm x) (f.symm y)
-    simp only [LinearEquiv.coe_coe, coe_toLinearEquiv, apply_symm_apply] at h ⊢
+    simp only [LinearEquiv.coe_toLinearMap, coe_toLinearEquiv, apply_symm_apply] at h ⊢
     rw [← h, symm_apply_apply]
 
 -- MOVE:

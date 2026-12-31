@@ -99,7 +99,7 @@ theorem lps_regR12_hasDerivAt_time
         BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * 2 : ℕ) : ℝ) 2),
       ∀ t : CKN.Leray.RegularizedMildTimeInterval T,
         CKN.Leray.regularisedBesselSobolevToL2CLM ((2 * 2 : ℕ) : ℝ) (by positivity) (v t) =
-          CKN.Leray.complexifyVectorL2 (CKN.Leray.regR12Curve ρ ε hε b hb t.1) :=
+          CKN.Leray.complexifyVectorL2 (CKN.Leray.regR12Curve ρ ε hε b hb t.val) :=
     fun T hT => CKN.Leray.regUniformMollifiedInitial_global_bessel_path ρ ε hε b hb 2 T hT
   exact CKN.Leray.regR12_hasDerivAt_of_inputs ρ ε hε b hb hPath
     (CKN.Leray.regR12Pressure_regularity ρ ε hε b hb hPath)

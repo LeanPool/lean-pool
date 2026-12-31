@@ -100,7 +100,7 @@ theorem compactSupportKBoundaryBase_bijective (n : ℕ) (A : Set X) (hA : IsClos
         hU.isClosed_compl
       -- The following closed restriction lands in the other zero group.
       have hb : b ∈ (compactSupportKZeroPullback
-          (⟨Subtype.val, continuous_subtype_val⟩ : C((Uᶜ : Set (Z × V)), Z × V))
+          (⟨Subtype.val, continuous_subtypeVal⟩ : C((Uᶜ : Set (Z × V)), Z × V))
           hU.isClosed_compl.isClosedEmbedding_subtypeVal.isProperMap).ker := by
         exact Subsingleton.elim _ _
       exact hpair.ge hb
@@ -246,7 +246,7 @@ private def suspension_product_kEquiv (n : ℕ) (P : Type*) [TopologicalSpace P]
 private theorem suspension_product_restriction (n : ℕ) (A : Set X) (hA : IsClosed A)
     (a : ComplexBundle.CompactSupportBundleKMinusOne (X × (Fin n → ℝ))) :
     letI := hA.locallyCompactSpace
-    let f := (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)).prodMap
+    let f := (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)).prodMap
       (ContinuousMap.id (Fin n → ℝ))
     compactSupportKClosedRestriction (n + 1) A hA (suspension_product_kEquiv n X a) =
       suspension_product_kEquiv n A
@@ -255,10 +255,10 @@ private theorem suspension_product_restriction (n : ℕ) (A : Set X) (hA : IsClo
   let := hA.locallyCompactSpace
   let V := Fin n → ℝ
   let f : C(A × V, X × V) :=
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)).prodMap (ContinuousMap.id V)
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)).prodMap (ContinuousMap.id V)
   have hf : IsProperMap f := hA.isProperMap_subtypeVal.prodMap isProperMap_id
   let fR := f.prodMap (ContinuousMap.id ℝ)
-  let fN := (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)).prodMap
+  let fN := (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)).prodMap
     (ContinuousMap.id (Fin (n + 1) → ℝ))
   let baseCoordinates := suspension_product_coordinates n X
   let closedCoordinates := suspension_product_coordinates n A
@@ -388,8 +388,8 @@ private def boundaryCylinderBottomHomeomorph (A : Set X) (V : Type*) [Topologica
       · rfl
     continuous_toFun := by fun_prop
     continuous_invFun :=
-      ((continuous_subtype_val : Continuous (Subtype.val : Z → X × ℝ)).comp
-        continuous_subtype_val.fst).fst.prodMk continuous_subtype_val.snd }
+      ((continuous_subtypeVal : Continuous (Subtype.val : Z → X × ℝ)).comp
+        continuous_subtypeVal.fst).fst.prodMk continuous_subtypeVal.snd }
 
 omit [TopologicalSpace X] [LocallyCompactSpace X] [T2Space X] in
 private theorem boundaryCylinderTubeOpen_prod_eq_compl_bottom
@@ -433,13 +433,13 @@ theorem range_compactSupportKClosedRestriction_eq_ker_boundary
   -- Use the independent positive boundary at the whole closed bottom.
   let D : Set (Z × V) := {z | z.1.val.2 = 0}
   have hD : IsClosed D := isClosed_eq
-    ((continuous_subtype_val : Continuous (Subtype.val : Z → X × ℝ)).snd.comp
+    ((continuous_subtypeVal : Continuous (Subtype.val : Z → X × ℝ)).snd.comp
       continuous_fst) continuous_const
   let := hD.locallyCompactSpace
   let := hD.isOpen_compl.locallyCompactSpace
   let eD := boundaryCylinderBottomHomeomorph A V
   let f : C(A × V, X × V) :=
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)).prodMap (ContinuousMap.id V)
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)).prodMap (ContinuousMap.id V)
   have hf : IsProperMap f := hA.isProperMap_subtypeVal.prodMap isProperMap_id
   let kX := suspension_product_kEquiv n X
   let kA := suspension_product_kEquiv n A
@@ -458,7 +458,7 @@ theorem range_compactSupportKClosedRestriction_eq_ker_boundary
   let po := StrictMono.orderIsoOfRightInverse p hp p.symm p.apply_symm_apply
   obtain ⟨ray, hray0, hrayexp⟩ := positive_ray_parameter_extension po
   let C : Set Z := {z | z.val.1 ∈ A}
-  have hC : IsClosed C := hA.preimage continuous_subtype_val.fst
+  have hC : IsClosed C := hA.preimage continuous_subtypeVal.fst
   let := hC.locallyCompactSpace
   let eRay : (A × NNReal) ≃ₜ C := {
     toFun := fun q ↦ ⟨⟨(q.1.val, (ray q.2).val), (ray q.2).property.1,
@@ -474,20 +474,20 @@ theorem range_compactSupportKClosedRestriction_eq_ker_boundary
     continuous_toFun := by
       apply Continuous.subtype_mk
       apply Continuous.subtype_mk
-      exact (continuous_subtype_val.comp continuous_fst).prodMk
-        (continuous_subtype_val.comp (ray.continuous.comp continuous_snd))
+      exact (continuous_subtypeVal.comp continuous_fst).prodMk
+        (continuous_subtypeVal.comp (ray.continuous.comp continuous_snd))
     continuous_invFun := by
       apply Continuous.prodMk
-      · exact ((continuous_subtype_val : Continuous (Subtype.val : Z → X × ℝ)).fst.comp
-          continuous_subtype_val).subtype_mk _
+      · exact ((continuous_subtypeVal : Continuous (Subtype.val : Z → X × ℝ)).fst.comp
+          continuous_subtypeVal).subtype_mk _
       · exact ray.symm.continuous.comp
-          (((continuous_subtype_val : Continuous (Subtype.val : Z → X × ℝ)).snd.comp
-            continuous_subtype_val).subtype_mk _) }
+          (((continuous_subtypeVal : Continuous (Subtype.val : Z → X × ℝ)).snd.comp
+            continuous_subtypeVal).subtype_mk _) }
   let toRay : ((A × V) × NNReal) ≃ₜ ((A × NNReal) × V) :=
     (Homeomorph.prodAssoc A V NNReal).trans
       (((Homeomorph.refl A).prodCongr (Homeomorph.prodComm V NNReal)).trans
         (Homeomorph.prodAssoc A NNReal V).symm)
-  let inc : C(C, Z) := ⟨Subtype.val, continuous_subtype_val⟩
+  let inc : C(C, Z) := ⟨Subtype.val, continuous_subtypeVal⟩
   let F : C((A × V) × NNReal, Z × V) :=
     (inc.prodMap (ContinuousMap.id V)).comp
       ⟨toRay.trans (eRay.prodCongr (Homeomorph.refl V)),
@@ -523,24 +523,18 @@ theorem range_compactSupportKClosedRestriction_eq_ker_boundary
       rw [hq]
       exact hray0
   have hgval (q : E) : (g q).val = F q.val := by
-    apply Prod.ext
-    · apply Subtype.ext
-      refine Prod.ext rfl ?_
-      change 0 = (ray q.val.2).val
-      rw [q.property]
-      exact hray0.symm
-    · rfl
+    refine Prod.ext (Subtype.ext (Prod.ext rfl ?_)) rfl
+    change 0 = (ray q.val.2).val
+    rw [q.property]
+    exact hray0.symm
   have hjval (q : (Eᶜ : Set ((A × V) × NNReal))) : (j q).val = F q.val := by
     have hq : 0 < (q.val.2 : ℝ) := by
-      exact lt_of_le_of_ne q.val.2.property (Ne.symm (NNReal.coe_ne_zero.mpr q.property))
+      exact lt_of_le_of_ne q.val.2.val_nonneg (Ne.symm (NNReal.coe_ne_zero.mpr q.property))
     have hre : (⟨Real.exp (Real.log (q.val.2 : ℝ)),
         (Real.exp_pos _).le⟩ : NNReal) = q.val.2 := NNReal.eq (Real.exp_log hq)
     have hh := hrayexp (Real.log (q.val.2 : ℝ))
     rw [hre] at hh
-    apply Prod.ext
-    · apply Subtype.ext
-      exact Prod.ext rfl hh.symm
-    · rfl
+    exact Prod.ext (Subtype.ext (Prod.ext rfl hh.symm)) rfl
   have hboundary := suspended_boundary_transport D hD f hf eD eTube F hF hpre hgval hjval
   -- Identify the original tube map, including its original first-coordinate convention.
   have hopen (a : CompactSupportKZero U) :
@@ -671,10 +665,10 @@ theorem range_compactSupportKBoundary_eq_ker_openExtension
       · rfl
     continuous_toFun := by fun_prop
     continuous_invFun :=
-      ((continuous_subtype_val : Continuous
+      ((continuous_subtypeVal : Continuous
         (Subtype.val : BoundaryCylinder A → X × ℝ)).comp
-          continuous_subtype_val.fst).fst.prodMk continuous_subtype_val.snd }
-  let iD : C(D, Z × V) := ⟨Subtype.val, continuous_subtype_val⟩
+          continuous_subtypeVal.fst).fst.prodMk continuous_subtypeVal.snd }
+  let iD : C(D, Z × V) := ⟨Subtype.val, continuous_subtypeVal⟩
   let qD : C(X × V, D) := ⟨eD, eD.continuous⟩
   let j := iD.comp qD
   have hiD : IsProperMap iD := hD.isProperMap_subtypeVal
@@ -821,9 +815,9 @@ theorem range_compactSupportKOpenExtension_eq_ker_closedRestriction
   let eA := subspaceProdHomeomorph A V
   let eC := subspaceProdHomeomorph Aᶜ V
   -- restriction is pullback along the very same product inclusion.
-  let j : C(B, X × V) := ⟨Subtype.val, continuous_subtype_val⟩
+  let j : C(B, X × V) := ⟨Subtype.val, continuous_subtypeVal⟩
   let i : C(A × V, X × V) :=
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)).prodMap (ContinuousMap.id V)
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)).prodMap (ContinuousMap.id V)
   let q : C(A × V, B) := ⟨eA, eA.continuous⟩
   have hi : IsProperMap i := hA.isProperMap_subtypeVal.prodMap isProperMap_id
   have hj : IsProperMap j := hB.isProperMap_subtypeVal

@@ -60,7 +60,7 @@ theorem physical_noWall_ordered_map {n : ℕ} (T : ℝ≥0) (hT : (0 : ℝ) < T)
   funext i
   ext t
   simp only [Function.comp_apply, S, R, bridgeTimeChange, ContinuousMap.comp_apply,
-    ContinuousMap.smul_apply, smul_eq_mul, bridgeUnitTime_topBlockInverseClock]
+    smul_apply, smul_eq_mul, bridgeUnitTime_topBlockInverseClock]
 
 /-- Lean's strict no-wall intermediate for DV Lemma 6.1's translated coalesced
 melon comparison. Its initial-pin estimate is transported from the accepted
@@ -103,7 +103,7 @@ theorem physical_noWall_initial_lower_tail {n : ℕ} (T : ℝ≥0) (hT : (0 : �
       (-1 : ℝ) * (Z (Fin.last n).rev t - x' (Fin.last n).rev -
         (y' (Fin.last n).rev - x' (Fin.last n).rev) * (t : ℝ) / T)} := by
     ext Z
-    simp only [mem_preimage, D, mem_ofPred_eq, F, ContinuousMap.smul_apply, smul_eq_mul,
+    simp only [mem_preimage, D, mem_ofPred_eq, F, smul_apply, smul_eq_mul,
       x', y', Fin.rev_rev]
     rw [div_mul_eq_mul_div, div_lt_iff₀ hc]
     have he : (-1 : ℝ) * (Z (Fin.last n).rev t - x (Fin.last n) / Real.sqrt 2 -

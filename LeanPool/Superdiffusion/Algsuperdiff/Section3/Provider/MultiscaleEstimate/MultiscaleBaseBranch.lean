@@ -356,7 +356,7 @@ theorem multiscale_estimate_of_le_mStarStar (d : ℕ) :
   have hsinv : (0 : ℝ) < s⁻¹ := inv_pos.mpr hs0
   have heps0 : (0 : ℝ) < epsilon := hepsilon.1
   have heps1 : epsilon ≤ 1 := by linarith [hepsilon.2]
-  have hEpos : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one E.2
+  have hEpos : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le zero_lt_one E.property
   have hcstar : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
   have hsqcs : (0 : ℝ) < Real.sqrt (Disorder.cstar M) := Real.sqrt_pos.mpr hcstar
   have hgamsqrt : (0 : ℝ) ≤ Real.sqrt M.gamma := Real.sqrt_nonneg _

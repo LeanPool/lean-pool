@@ -35,7 +35,7 @@ public theorem HasBoundaryCharts.stronglyLocallyContractibleSpace
     exact
       { toFun := fun p => ⟨γ (p.2, p.1), hm ⟨p.2.property, trivial⟩⟩
         continuous_toFun := (hγ.continuousOn.comp_continuous
-          (continuous_snd.subtype_val.prodMk continuous_fst.subtype_val)
+          (continuous_snd.subtypeVal.prodMk continuous_fst.subtypeVal)
           (fun p => ⟨p.2.property, trivial⟩)).subtype_mk _
         map_zero_left := fun y => Subtype.ext (h0 y y.property)
         map_one_left := fun y => Subtype.ext (h1 y y.property) }

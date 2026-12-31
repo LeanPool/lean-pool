@@ -62,7 +62,7 @@ theorem realFirstCoefficientOfPolynomial_eq_of_firstJet
   rw [F.realFirstCoefficientOfPolynomial_coordinate, F.realFirstCoefficientOfPolynomial_coordinate]
   have hc := (F.real_mem_layer_iff_basis_coordinates b ω hF _ _).mp (hdiff z.val.1)
     z.val.2 (by have hz := z.property; omega)
-  rw [map_sub, Finsupp.sub_apply, map_sub, Finsupp.sub_apply] at hc
+  rw [map_sub, sub_apply, map_sub, sub_apply] at hc
   exact sub_eq_zero.mp hc
 
 include b ω hF in

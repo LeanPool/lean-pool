@@ -27,7 +27,7 @@ theorem squarefreeRootArithmetic_series (Q : ℤ[X]) {p : ℕ} (hp : p.Prime) :
   by_cases hk1 : k = 1
   · simp [hk1, squarefreeRootArithmetic_prime Q hp, Polynomial.coeff_one]
   have H : ¬ Squarefree (p ^ k) := by simp [Nat.squarefree_pow_iff hp.ne_one hk0, hk1]
-  simp [squarefreeRootArithmetic, H, coeff_X, Polynomial.coeff_one, hk0, Ne.symm hk1]
+  simp [squarefreeRootArithmetic, H, coeff_X, Polynomial.coeff_one, hk0, hk1]
 
 variable (K : Type*) [Field K] [NumberField K]
 
@@ -57,7 +57,7 @@ theorem idealLocalEulerPolynomial_eval_pos {p : ℕ} (hp : p.Prime) :
   apply sub_pos.mpr
   have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.one_lt
   have hbase : (1 : ℝ) / p < 1 := (div_lt_one (by linarith)).mpr hp1
-  exact pow_lt_one₀ (by positivity) hbase (primeIdealSupport_inertiaDeg_pos hp P.2).ne'
+  exact pow_lt_one₀ (by positivity) hbase (primeIdealSupport_inertiaDeg_pos hp P.property).ne'
 
 theorem rootIdealLocalPolynomial_eval_pos (Q : ℤ[X]) {p : ℕ} (hp : p.Prime) :
     0 < (rootIdealLocalPolynomial K Q p).eval (1 / (p : ℝ)) := by

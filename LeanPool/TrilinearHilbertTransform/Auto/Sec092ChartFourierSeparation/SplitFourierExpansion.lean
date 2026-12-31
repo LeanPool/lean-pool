@@ -284,7 +284,7 @@ private theorem splitFourierExpansion_stage_1 : SplitFourierExpansionStage1State
     exact hcard.trans (hDc _ (by linarith))
   · intro p i
     have hν : ∀ a, |((p.1 : Fin d → ℤ) a : ℝ)| ≤ K := fun a => by
-      have := (mem_slowValueBox.mp p.1.2) a
+      have := (mem_slowValueBox.mp p.1.property) a
       exact_mod_cast this
     have hP1pos : 0 < P₁ := by exact_mod_cast (lt_of_lt_of_le one_pos hP₁1)
     have h := chartSplitFrequencyQ_height (P₀ := 2 * P) Q C hB0 hQBr hskH hq hP (by omega)
@@ -361,7 +361,7 @@ theorem exp_le_ceil_power_budget {x a b : ℝ} (p : ℕ) (hx : 1 ≤ x) (hab : a
 theorem power_le_exp_budget {H x : ℝ} (c p : ℕ) (hH : 0 < H) (hx : 1 ≤ x)
     (hp : 1 ≤ p) (hlog : Real.log H ≤ x) :
     H ^ c ≤ Real.exp ((c : ℝ) * x ^ p) := by
-  rw [← Real.exp_log hH, ← Real.exp_nat_mul]
+  rw [← Real.exp_log hH, ← Real.exp_natCast_mul]
   apply Real.exp_le_exp.mpr
   apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg c)
   exact hlog.trans (le_self_pow₀ hx (by omega))

@@ -27,9 +27,9 @@ open RegularityStructures
 
 /-- The four polynomial basis symbols below parabolic degree two. -/
 def phi43PolyEmb (k : PolyIndex 2) : Symbol :=
-  if k.1 = 0 then .one
-  else if k.1 (1 : Fin 4) = 1 then .x 0
-  else if k.1 (2 : Fin 4) = 1 then .x 1
+  if k.val = 0 then .one
+  else if k.val (1 : Fin 4) = 1 then .x 0
+  else if k.val (2 : Fin 4) = 1 then .x 1
   else .x 2
 
 private def phi43PolyZero : PolyIndex 2 :=
@@ -39,33 +39,33 @@ private theorem phi43PolyEmb_zero : phi43PolyEmb phi43PolyZero = .one := by
   simp [phi43PolyZero, phi43PolyEmb]
 
 theorem polyIndex_two_cases (k : PolyIndex 2) :
-    k.1 = 0 ∨ k.1 = Finsupp.single (1 : Fin 4) 1 ∨
-      k.1 = Finsupp.single (2 : Fin 4) 1 ∨
-      k.1 = Finsupp.single (3 : Fin 4) 1 := by
-  have hk := k.2
+    k.val = 0 ∨ k.val = Finsupp.single (1 : Fin 4) 1 ∨
+      k.val = Finsupp.single (2 : Fin 4) 1 ∨
+      k.val = Finsupp.single (3 : Fin 4) 1 := by
+  have hk := k.property
   rw [weight_parabolicWeight] at hk
-  have h0 : k.1 0 = 0 := by omega
-  have hsum : k.1 1 + k.1 2 + k.1 3 ≤ 1 := by omega
-  by_cases h1 : k.1 1 = 1
-  · have h2 : k.1 2 = 0 := by omega
-    have h3 : k.1 3 = 0 := by omega
+  have h0 : k.val 0 = 0 := by omega
+  have hsum : k.val 1 + k.val 2 + k.val 3 ≤ 1 := by omega
+  by_cases h1 : k.val 1 = 1
+  · have h2 : k.val 2 = 0 := by omega
+    have h3 : k.val 3 = 0 := by omega
     right
     left
     apply Finsupp.ext
     intro i
     fin_cases i <;> simp [h0, h1, h2, h3]
-  by_cases h2 : k.1 2 = 1
-  · have h1' : k.1 1 = 0 := by omega
-    have h3 : k.1 3 = 0 := by omega
+  by_cases h2 : k.val 2 = 1
+  · have h1' : k.val 1 = 0 := by omega
+    have h3 : k.val 3 = 0 := by omega
     right
     right
     left
     apply Finsupp.ext
     intro i
     fin_cases i <;> simp [h0, h1', h2, h3]
-  by_cases h3 : k.1 3 = 1
-  · have h1' : k.1 1 = 0 := by omega
-    have h2' : k.1 2 = 0 := by omega
+  by_cases h3 : k.val 3 = 1
+  · have h1' : k.val 1 = 0 := by omega
+    have h2' : k.val 2 = 0 := by omega
     right
     right
     right
@@ -73,29 +73,29 @@ theorem polyIndex_two_cases (k : PolyIndex 2) :
     intro i
     fin_cases i <;> simp [h0, h1', h2', h3]
   left
-  have h1' : k.1 1 = 0 := by omega
-  have h2' : k.1 2 = 0 := by omega
-  have h3' : k.1 3 = 0 := by omega
+  have h1' : k.val 1 = 0 := by omega
+  have h2' : k.val 2 = 0 := by omega
+  have h3' : k.val 3 = 0 := by omega
   apply Finsupp.ext
   intro i
   fin_cases i <;> simp [h0, h1', h2', h3']
 
-theorem phi43PolyEmb_eq_one {k : PolyIndex 2} (hk : k.1 = 0) :
+theorem phi43PolyEmb_eq_one {k : PolyIndex 2} (hk : k.val = 0) :
     phi43PolyEmb k = .one := by
   simp [phi43PolyEmb, hk]
 
 theorem phi43PolyEmb_eq_x0 {k : PolyIndex 2}
-    (hk : k.1 = Finsupp.single (1 : Fin 4) 1) :
+    (hk : k.val = Finsupp.single (1 : Fin 4) 1) :
     phi43PolyEmb k = .x 0 := by
   simp [phi43PolyEmb, hk]
 
 theorem phi43PolyEmb_eq_x1 {k : PolyIndex 2}
-    (hk : k.1 = Finsupp.single (2 : Fin 4) 1) :
+    (hk : k.val = Finsupp.single (2 : Fin 4) 1) :
     phi43PolyEmb k = .x 1 := by
   simp [phi43PolyEmb, hk]
 
 theorem phi43PolyEmb_eq_x2 {k : PolyIndex 2}
-    (hk : k.1 = Finsupp.single (3 : Fin 4) 1) :
+    (hk : k.val = Finsupp.single (3 : Fin 4) 1) :
     phi43PolyEmb k = .x 2 := by
   simp [phi43PolyEmb, hk]
 

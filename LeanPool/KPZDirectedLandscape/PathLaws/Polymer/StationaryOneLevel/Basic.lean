@@ -91,7 +91,7 @@ theorem measurable_originalPath {β : PositiveReal} {φ : ℝ → ℝ} (i : Fin 
     Measurable (fun M : Model β φ => originalPath M i) := by
   apply ContinuousMap.measurable_iff_eval.2
   intro t
-  exact (measurable_pi_apply t).comp ((measurable_pi_apply i).comp measurable_subtype_coe)
+  exact (measurable_pi_apply t).comp ((measurable_pi_apply i).comp measurable_subtypeVal)
 
 /-- The extended polynomial envelope is measurable; pinned ZH-E6 (2). -/
 theorem measurable_polynomialEnvelope {β : PositiveReal} {φ : ℝ → ℝ} :
@@ -127,12 +127,12 @@ theorem polynomial_model_law_provider {β : PositiveReal} {φ : ℝ → ℝ}
     measurable_polynomialEnvelope measurableSet_Iio
   let ν : Measure (PolynomialModel β φ) := P.comap Subtype.val
   have hm : ν.map Subtype.val = P := by
-    exact (map_comap_subtype_coe hs P).trans
+    exact (map_comap_subtypeVal hs P).trans
       (Measure.restrict_eq_self_of_ae_mem (polynomial_envelope_tail_provider P hB).1)
   have hn : IsProbabilityMeasure ν := (Measure.isProbabilityMeasure_map_iff
-    measurable_subtype_coe.aemeasurable).mp (hm.symm ▸ inferInstance)
+    measurable_subtypeVal.aemeasurable).mp (hm.symm ▸ inferInstance)
   have hf : ProbabilityTheory.HasLaw (Subtype.val : PolynomialModel β φ → Model β φ) P ν :=
-    ⟨measurable_subtype_coe.aemeasurable, hm⟩
+    ⟨measurable_subtypeVal.aemeasurable, hm⟩
   refine ⟨ν, ⟨hn, hm, fun i => ?_⟩, ?_⟩
   · -- All finite Brownian laws transport through the inclusion.
     constructor
@@ -153,12 +153,12 @@ theorem polynomial_model_law_provider {β : PositiveReal} {φ : ℝ → ℝ}
       apply ProbabilityTheory.indepFun_iff_measure_inter_preimage_eq_mul.mpr
       intro s t hsm htm
       have he := (hB i).2.2.measure_inter_preimage_eq_mul s t hsm htm
-      rw [← hm, Measure.map_apply measurable_subtype_coe ((hp hsm).inter (hneg htm)),
-        Measure.map_apply measurable_subtype_coe (hp hsm),
-        Measure.map_apply measurable_subtype_coe (hneg htm)] at he
+      rw [← hm, Measure.map_apply measurable_subtypeVal ((hp hsm).inter (hneg htm)),
+        Measure.map_apply measurable_subtypeVal (hp hsm),
+        Measure.map_apply measurable_subtypeVal (hneg htm)] at he
       exact he
   · intro ν' hν'
-    exact (MeasurableEmbedding.subtype_coe hs).map_injective (hν'.2.1.trans hm.symm)
+    exact (MeasurableEmbedding.subtypeVal hs).map_injective (hν'.2.1.trans hm.symm)
 
 /-- The finite-envelope domain carries every linear exponential moment;
 pinned ZH-E6 (2)–(3). -/
@@ -170,7 +170,7 @@ theorem integrable_exp_envelope {β : PositiveReal} {φ : ℝ → ℝ}
   obtain ⟨c, hc, C, hC, ht⟩ := PathLaws.polynomial_brownian_envelope_tail_provider θ 1
   obtain ⟨_, _, htail⟩ := ht (PolynomialModel β φ) P (fun i M => originalPath M.val i) hB
   have hm : Measurable (fun M : PolynomialModel β φ => envelope M) :=
-    (measurable_polynomialEnvelope.comp measurable_subtype_coe).ennreal_toReal
+    (measurable_polynomialEnvelope.comp measurable_subtypeVal).ennreal_toReal
   apply PathLaws.integrable_exp_of_gaussian_upper_tail P _ hm.aemeasurable
     (fun _ => ENNReal.toReal_nonneg) c C hc hC _ a
   intro t ht1

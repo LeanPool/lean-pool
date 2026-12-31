@@ -86,8 +86,8 @@ private theorem measurable_canonicalMuHilbertMinimizerCubeSet_localSigmaR
   let piece : (i : Option ℕ) → cover i → HilbertBlockL2 (cubeSet Q)
     | none, _ => 0
     | some k, a =>
-        ((canonicalAEEMuOperatorSystemData Q k ⟨(a.1).toFun,
-          a.2.1⟩).toMuHilbertRealization).minimizerMap P0
+        ((canonicalAEEMuOperatorSystemData Q k ⟨(a.val).toFun,
+          a.property.1⟩).toMuHilbertRealization).minimizerMap P0
   have hslice_meas : ∀ k : ℕ, MeasurableSet (slice k) := by
     intro k
     exact measurableSet_localSigmaR_aeeQuantitativeEllipticSlice Q k
@@ -170,12 +170,12 @@ private theorem measurable_canonicalMuHilbertMinimizerCubeSet_localSigmaR
           have hφ_support' : Function.support φ ⊆ cubeSet Q :=
             (Function.support_subset_iff.2 fun x hx => subset_tsupport φ hx).trans hφ_support
           exact (measurable_entryTestR_localSigmaR i' j' hφ_probe hφ_support').comp
-            measurable_subtype_coe
+            measurable_subtypeVal
         have hsm :=
           stronglyMeasurable_canonicalMinimizer_carrier
             (mΩ := (inferInstance : MeasurableSpace (cover (some k)))) Q
             (A := fun x : cover (some k) => (x : RegCoeffField d))
-            (fun x => x.2.1) hEntry P0
+            (fun x => x.property.1) hEntry P0
         exact hsm.measurable
   have hLift : Measurable (Set.liftCover cover piece hagree hcover) :=
     measurable_liftCover cover hcover_meas piece hpiece_meas hagree hcover
@@ -232,11 +232,11 @@ private theorem measurable_canonicalMuHilbertEnergyBilinFixedCubeSet_localSigmaR
   let piece : (i : Option ℕ) → cover i → ℝ
     | none, _ => 0
     | some k, a =>
-        ((canonicalAEEMuOperatorSystemData Q k ⟨(a.1).toFun,
-          a.2.1⟩).toMuHilbertRealization).energyBilin
+        ((canonicalAEEMuOperatorSystemData Q k ⟨(a.val).toFun,
+          a.property.1⟩).toMuHilbertRealization).energyBilin
           (toHilbertBlockL2OfBlockField (U := cubeSet Q) hY)
-          (((canonicalAEEMuOperatorSystemData Q k ⟨(a.1).toFun,
-            a.2.1⟩).toMuHilbertRealization).minimizerMap P0)
+          (((canonicalAEEMuOperatorSystemData Q k ⟨(a.val).toFun,
+            a.property.1⟩).toMuHilbertRealization).minimizerMap P0)
   have hslice_meas : ∀ k : ℕ, MeasurableSet (slice k) := by
     intro k
     exact measurableSet_localSigmaR_aeeQuantitativeEllipticSlice Q k
@@ -319,12 +319,12 @@ private theorem measurable_canonicalMuHilbertEnergyBilinFixedCubeSet_localSigmaR
           have hφ_support' : Function.support φ ⊆ cubeSet Q :=
             (Function.support_subset_iff.2 fun x hx => subset_tsupport φ hx).trans hφ_support
           exact (measurable_entryTestR_localSigmaR i' j' hφ_probe hφ_support').comp
-            measurable_subtype_coe
+            measurable_subtypeVal
         exact
           measurable_energyBilin_fixed_canonicalMinimizer_carrier
             (mΩ := (inferInstance : MeasurableSpace (cover (some k)))) Q
             (A := fun x : cover (some k) => (x : RegCoeffField d))
-            (fun x => x.2.1) hEntry P0 Y hY
+            (fun x => x.property.1) hEntry P0 Y hY
   have hLift : Measurable (Set.liftCover cover piece hagree hcover) :=
     measurable_liftCover cover hcover_meas piece hpiece_meas hagree hcover
   have hEq :

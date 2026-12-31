@@ -262,12 +262,12 @@ private theorem exists_zeroSet_eq_BD (hH : PolytopeSet H)
       {j | (ev 6 : W) ∉ ((e j : Face H) : Set W)} := by
     rw [hZ]
     exact Finset.coe_ssubset.2 (by decide)
-  obtain ⟨z, hz, hzZ, hzi⟩ := exists_mem_depBody_zeroSet e hH h0 (ev 6).2 hcard hJ
+  obtain ⟨z, hz, hzZ, hzi⟩ := exists_mem_depBody_zeroSet e hH h0 (ev 6).property hcard hJ
     fun k _ hk z hz hz0 ↦ mem_depBody_of_active_nonneg e hH h0 hz fun i hi ↦ by
       have hiw : (ev 6 : W) ∉ ((e i : Face H) : Set W) := (hinc 6 i).not.2 (hact i hi)
       by_cases hik : i = k
       · subst hik
-        refine (pos_of_missing_subset e hH h0 (extremePoints_subset (ev 6).2)
+        refine (pos_of_missing_subset e hH h0 (extremePoints_subset (ev 6).property)
           (J := {j | (ev 6 : W) ∉ ((e j : Face H) : Set W) ∧ j ≠ i}) (by simp)
           (fun j hj ↦ ?_) hz fun j hj ↦ hz0 j hj.1 hj.2).le
         by_cases hji : j = i
@@ -280,14 +280,14 @@ private theorem exists_zeroSet_eq_BD (hH : PolytopeSet H)
       hJ.subset h hi
     refine iff_of_false (hzi i hi ?_) hiJ
     rcases eq_of_mem_facet_w i ((hinc 6 i).1 hi) with rfl | rfl | rfl | rfl
-    · refine Or.inr ⟨ev 2, extremePoints_subset (ev 2).2, ?_⟩
+    · refine Or.inr ⟨ev 2, extremePoints_subset (ev 2).property, ?_⟩
       rw [hZ, ← Finset.coe_insert]
       exact Finset.coe_subset.2 (by decide)
     · exact Or.inl (notMem_span_BD ev e hH h0 hinc (a := 0) 5 (by decide) (by decide)
         (by decide) (by decide))
     · exact Or.inl (notMem_span_BD ev e hH h0 hinc (a := 1) 4 (by decide) (by decide)
         (by decide) (by decide))
-    · refine Or.inr ⟨ev 3, extremePoints_subset (ev 3).2, ?_⟩
+    · refine Or.inr ⟨ev 3, extremePoints_subset (ev 3).property, ?_⟩
       rw [hZ, ← Finset.coe_insert]
       exact Finset.coe_subset.2 (by decide)
   · exact hzZ i hi

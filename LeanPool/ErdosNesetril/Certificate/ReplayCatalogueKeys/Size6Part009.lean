@@ -17,8 +17,8 @@ public import LeanPool.ErdosNesetril.Certificate.ReplayZeroLeaves
 namespace EN.Certificate.ReplayCatalogueKeys.Size6
 
 
-/-- The serialized canonical patterns for active graph mask 767. -/
-def keys767 : List PatternKey := [
+/-- Consecutive entries of keys767, part 0. -/
+def keys767Chunk0 : List PatternKey := [
   ⟨6, 767, 0, 0, #[0, 0, 0, 0, 0, 0]⟩,
   ⟨6, 767, 0, 0, #[0, 0, 0, 0, 0, 1]⟩,
   ⟨6, 767, 0, 0, #[0, 0, 0, 0, 1, 0]⟩,
@@ -209,7 +209,11 @@ def keys767 : List PatternKey := [
   ⟨6, 767, 7, 7, #[1, 0, 0, 0, 0, 0]⟩,
   ⟨6, 767, 7, 9, #[0, 0, 0, 0, 0, 0]⟩,
   ⟨6, 767, 7, 9, #[0, 0, 0, 0, 0, 1]⟩,
-  ⟨6, 767, 7, 9, #[0, 0, 0, 0, 1, 0]⟩,
+  ⟨6, 767, 7, 9, #[0, 0, 0, 0, 1, 0]⟩
+]
+
+/-- Consecutive entries of keys767, part 1. -/
+def keys767Chunk1 : List PatternKey := [
   ⟨6, 767, 7, 9, #[0, 0, 0, 1, 0, 0]⟩,
   ⟨6, 767, 7, 9, #[0, 1, 0, 0, 0, 0]⟩,
   ⟨6, 767, 7, 9, #[1, 0, 0, 0, 0, 0]⟩,
@@ -220,6 +224,10 @@ def keys767 : List PatternKey := [
   ⟨6, 767, 9, 9, #[0, 1, 0, 0, 0, 0]⟩,
   ⟨6, 767, 9, 9, #[1, 0, 0, 0, 0, 0]⟩
 ]
+
+/-- The serialized canonical patterns for active graph mask 767. -/
+def keys767 : List PatternKey :=
+  keys767Chunk0 ++ keys767Chunk1
 
 theorem keys767_eq : compactKeysOfMask (767 : ActiveMask 4)
     (compactStabilizer (767 : ActiveMask 4)) = keys767 := by

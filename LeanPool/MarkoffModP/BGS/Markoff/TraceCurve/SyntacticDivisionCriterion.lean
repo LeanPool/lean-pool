@@ -7,6 +7,7 @@ module
 
 
 public import LeanPool.MarkoffModP.BGS.Markoff.TraceCurve.SyntacticDivisionObstruction
+public import Mathlib.Algebra.MvPolynomial.Division
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
 
 /-!

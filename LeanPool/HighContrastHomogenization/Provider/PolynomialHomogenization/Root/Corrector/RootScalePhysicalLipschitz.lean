@@ -81,12 +81,12 @@ theorem PrintOrderDecoupledFiniteTerminalSurface.physicalLipschitz_from_rootScal
     let P : ℝ≥0∞ := (ENNReal.ofReal (q ^ d)) ^ (1 / 2 : ℝ)
     ∀ R : ℝ, x ≤ R →
       ∀ (u : Vec d → ℝ) (Du : Vec d → Vec d),
-        MemH1a (fun y ↦ a.1 y) (ellipsoid abar R) u Du →
-        IsWeakSolutionOn (fun y ↦ a.1 y) (ellipsoid abar R) Du →
+        MemH1a (fun y ↦ a.val y) (ellipsoid abar R) u Du →
+        IsWeakSolutionOn (fun y ↦ a.val y) (ellipsoid abar R) Du →
           ∀ r : ℝ, r ∈ Icc x R →
-            weightedGradNorm (fun y ↦ a.1 y) (ellipsoid abar r) Du ≤
+            weightedGradNorm (fun y ↦ a.val y) (ellipsoid abar r) Du ≤
               (T + P * T + P) *
-                weightedGradNorm (fun y ↦ a.1 y)
+                weightedGradNorm (fun y ↦ a.val y)
                   (ellipsoid abar R) Du := by
   dsimp only
   intro R hxR u Du hu hweak r hrange
@@ -136,18 +136,18 @@ theorem PrintOrderDecoupledFiniteTerminalSurface.physicalLipschitz_from_rootScal
         hxPrint.trans (mul_le_mul_of_nonneg_left hrange.1 (zero_le_one.trans hq))
       have hpref := weightedGradNorm_ellipsoid_le_of_le_mul abar
         surface.join.application.hS hr hrxPrint hq hPrintQr
-        (fun y ↦ a.1 y) Du
+        (fun y ↦ a.val y) Du
       have htop := hterminal xPrint ⟨le_rfl, hRPrint⟩
       calc
-        weightedGradNorm (fun y ↦ a.1 y) (ellipsoid abar r) Du ≤
-            P * weightedGradNorm (fun y ↦ a.1 y)
+        weightedGradNorm (fun y ↦ a.val y) (ellipsoid abar r) Du ≤
+            P * weightedGradNorm (fun y ↦ a.val y)
               (ellipsoid abar xPrint) Du := by simpa only [P, q] using hpref
-        _ ≤ P * (T * weightedGradNorm (fun y ↦ a.1 y)
+        _ ≤ P * (T * weightedGradNorm (fun y ↦ a.val y)
               (ellipsoid abar R) Du) := by
           simpa only [mul_comm, T] using (mul_le_mul_left htop P)
-        _ = (P * T) * weightedGradNorm (fun y ↦ a.1 y)
+        _ = (P * T) * weightedGradNorm (fun y ↦ a.val y)
               (ellipsoid abar R) Du := by ac_rfl
-        _ ≤ (T + P * T + P) * weightedGradNorm (fun y ↦ a.1 y)
+        _ ≤ (T + P * T + P) * weightedGradNorm (fun y ↦ a.val y)
               (ellipsoid abar R) Du := by
           have hPT : P * T ≤ T + P * T + P := by
             exact (le_add_of_nonneg_left (show 0 ≤ T from bot_le)).trans
@@ -159,7 +159,7 @@ theorem PrintOrderDecoupledFiniteTerminalSurface.physicalLipschitz_from_rootScal
         (zero_le_one.trans hq)))
     have hpref := weightedGradNorm_ellipsoid_le_of_le_mul abar
       surface.join.application.hS hr hrange.2 hq hRq
-      (fun y ↦ a.1 y) Du
+      (fun y ↦ a.val y) Du
     have hP : P ≤ T + P * T + P := by
       exact le_add_of_nonneg_left (show 0 ≤ T + P * T from bot_le)
     exact hpref.trans (mul_le_mul_left (by simpa only [P, q] using hP) _)

@@ -134,7 +134,8 @@ omit [SecondCountableTopology B] [LocallyCompactSpace B] [(@volume B _).IsAddHaa
   [T2Space B] in
 lemma IsCovolOneLattice.finite_preimage (k : IsCompact C) (h : IsCovolOneLattice f.range) (i :
   (⇑f).Injective := by simp [injective_iff_map_eq_zero, funext_iff, ← Matrix.ext_iff]) : (f ⁻¹'
-  C).Finite := by simpa using f.tendsto_coe_cofinite_of_isDiscrete i ⟨h.1⟩ k.compl_mem_cocompact
+  C).Finite := by
+  simpa using f.tendsto_coe_cofinite_of_isDiscrete i ⟨h.toDiscreteTopology⟩ k.compl_mem_cocompact
 
 section
 
@@ -146,7 +147,8 @@ lemma mem_maximalRealSubfield_iff_star_eq {x} : x ∈ maximalRealSubfield E ↔ 
   (complexConj_eq_self_iff ..).symm
 
 lemma pair_complexConj_eq_univ : {1, complexConj E} = univ := by simp [eq_univ_of_card, ←
-  IsGalois.card_aut_eq_finrank, ← (isQuadraticExtension E).2, (complexConj_ne_one E).symm]
+  IsGalois.card_aut_eq_finrank, ← (isQuadraticExtension E).finrank_eq_two',
+  (complexConj_ne_one E).symm]
 
 lemma trace_maximalReal_eq_add_star (x : E) : trace (maximalRealSubfield E) E x = x + star x :=
     (trace_eq_sum_automorphisms x).trans
@@ -167,7 +169,8 @@ subfield E⁺ is the unit ideal. -/
 
 lemma abs_discr_eq_discr_sq [StablyUnram E] : |discr E| = discr (maximalRealSubfield E) ^ 2 :=
   Int.abs_eq_natAbs _ ▸ by simp [natAbs_discr_eq_absNorm_differentIdeal_mul_natAbs_discr_pow
-  (maximalRealSubfield E) (𝓞 (maximalRealSubfield E)) E (𝓞 E), (isQuadraticExtension E).2]
+  (maximalRealSubfield E) (𝓞 (maximalRealSubfield E)) E (𝓞 E),
+  (isQuadraticExtension E).finrank_eq_two']
 
 lemma volÔ_eq : volÔ E = ((rootDiscr E / 2) ^ numInfPlaces E)⁻¹ := by simp [volÔ, Norm.norm,
            abs_discr_eq_rootDiscr_pow, card_eq_nrRealPlaces_add_nrComplexPlaces, div_pow,
@@ -178,7 +181,7 @@ functions on the infinite places of E, sending the image of a in E⁺ to v ↦ R
 CM type. -/
 lemma exists_mixedEquiv_maximalReal {E : Type*} [Field E] [CMType E] :
     ∃ e : _ ≃ₗ[ℝ] _, MeasurePreserving e ∧ ∀ a, e
-    (mixedEmbedding (maximalRealSubfield E) a) = (Φ · a.1 |>.re) :=
+    (mixedEmbedding (maximalRealSubfield E) a) = (Φ · a.val |>.re) :=
   have := Fintype.card_eq_zero_iff.1 (nrComplexPlaces_eq_zero (maximalRealSubfield E))
   ⟨.prodUnique ≪≫ₗ .funCongrLeft .., (volume_measurePreserving_piCongrLeft _ ((equivInfinitePlace
     E).trans (.symm (.subtypeUnivEquiv isReal)))).symm.comp ⟨measurable_fst, by simp [volume]⟩,
@@ -195,15 +198,15 @@ variable [BorelSpace B]
 variable [StarAddMonoid B] [ContinuousStar B] {E : Type*} [Field E] [CMType E] {n : Type*}
   [Fintype n] {s} (V : Space E n s)
 
-lemma Space.mat_ratEmbed γ : (V.ratEmbed γ).mat = V.x⁻¹ * γ.1.1.map toAdele * V.x := rfl
+lemma Space.mat_ratEmbed γ : (V.ratEmbed γ).mat = V.x⁻¹ * γ.val.val.map toAdele * V.x := rfl
 
 /-- For a space (J, x), the finite part x_f of x, in GL_n(𝔸_f). -/
 @[local simp] noncomputable def Space.xFin := V.x.map (.snd ..)
 
 lemma Space.coe_embFin γ :
-    V.embFin γ = V.xFin⁻¹ * .map (algebraMap ..) γ.1 * V.xFin := by erw [Subtype.coe_mk]; aesop
+    V.embFin γ = V.xFin⁻¹ * .map (algebraMap ..) γ.val * V.xFin := by erw [Subtype.coe_mk]; aesop
 
-@[simp] lemma stdSpace_embFin γ : ((stdSpace E n).embFin γ).1 =
+@[simp] lemma stdSpace_embFin γ : ((stdSpace E n).embFin γ).val =
   .map (algebraMap E _) γ := by simp [Space.coe_embFin]
 
 namespace Space
@@ -212,11 +215,11 @@ instance fact_embFin_injective : Fact (Function.Injective V.embFin) :=
     ⟨by simp [Function.Injective, Gf.val_ext_iff, coe_embFin, Matrix.GeneralLinearGroup.ext_iff]⟩
 
 lemma ratEmbed_injective : Function.Injective V.ratEmbed :=
-  .of_comp (f := Prod.snd) V.fact_embFin_injective.1
+  .of_comp (f := Prod.snd) V.fact_embFin_injective.out
 
 /-- The rational points Γ of the unitary group form a discrete subgroup. -/
 instance discreteTopology_Gamma : DiscreteTopology V.Γ := .of_continuous_injective (f := fun g ↦
-  (⟨V.toRatCoords g, g.2.rec (⟨·, by simp [← ·, ratEmbed, U.map]⟩)⟩ : ratMatrices E n n))
+  (⟨V.toRatCoords g, g.property.rec (⟨·, by simp [← ·, ratEmbed, U.map]⟩)⟩ : ratMatrices E n n))
   (by
     simp only [toRatCoords, G.toUnitary, mkAdelicGL, MulEquiv.trans_apply, MulEquiv.coe_mk,
       Equiv.coe_fn_mk, U.conj_apply_coe, Units.val_mul, MonoidHom.coe_toHomUnits, MonoidHom.coe_mk,

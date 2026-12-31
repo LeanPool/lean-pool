@@ -46,7 +46,7 @@ private theorem inc_inj :
     ∀ (X : Set GaussianInt), ∀ (E : Set (Finset GaussianInt)), ∀ (hendpoints : {x : GaussianInt |
         ∃ e ∈ E, x ∈ e} ⊆ X),
     let Y : Set GaussianInt := {x | ∃ e ∈ E, x ∈ e}
-    let inc : Y → X := fun y => ⟨y.1, hendpoints y.2⟩
+    let inc : Y → X := fun y => ⟨y.val, hendpoints y.property⟩
     Function.Injective inc := by
   classical
   intro X E hendpoints Y inc a b hab
@@ -58,10 +58,10 @@ private theorem lift :
         ∃ e ∈ E, x ∈ e} ⊆ X),
     let Y : Set GaussianInt := {x | ∃ e ∈ E, x ∈ e}
     let H : SimpleGraph Y := SimpleGraph.fromRel fun a b =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
     let G : SimpleGraph X := SimpleGraph.fromRel fun a b =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
-    let inc : Y → X := fun y => ⟨y.1, hendpoints y.2⟩
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
+    let inc : Y → X := fun y => ⟨y.val, hendpoints y.property⟩
     let inc_hom : H →g G := by
       refine ⟨inc, ?_⟩
       intro a b hab
@@ -75,8 +75,8 @@ private theorem lift :
         GaussianInt) ∈ Y), ∀ (p : G.Walk u v), ∃ hv : (v : GaussianInt) ∈ Y, ∃ q : H.Walk ⟨u, hu⟩
         ⟨v, hv⟩,
         q.map inc_hom = p.copy
-          (by apply Subtype.ext; exact (inc_val ⟨u.1, hu⟩).symm)
-          (by apply Subtype.ext; exact (inc_val ⟨v.1, hv⟩).symm) := by
+          (by apply Subtype.ext; exact (inc_val ⟨u.val, hu⟩).symm)
+          (by apply Subtype.ext; exact (inc_val ⟨v.val, hv⟩).symm) := by
   classical
   intro X E hendpoints Y H G inc inc_hom inc_val u v hu p
   induction p with
@@ -84,7 +84,7 @@ private theorem lift :
   | @cons u v w hadj p ih =>
     have hadj' := (SimpleGraph.fromRel_adj _ _ _).mp hadj
     rcases hadj' with ⟨hneuv, hrel | hrel⟩
-    · have hv : (v.1 : GaussianInt) ∈ Y := ⟨{u.1, v.1}, hrel, by simp⟩
+    · have hv : (v.val : GaussianInt) ∈ Y := ⟨{u.val, v.val}, hrel, by simp⟩
       have hwq := ih hv
       rcases hwq with ⟨hw, q, hq⟩
       have hstep : H.Adj ⟨u, hu⟩ ⟨v, hv⟩ := by
@@ -94,7 +94,7 @@ private theorem lift :
       exact ⟨hw, .cons hstep q, by
         have he : inc_hom ⟨v, hv⟩ = v := Subtype.ext (inc_val ⟨v, hv⟩).symm
         simpa [SimpleGraph.Walk.map] using (And.intro he hq)⟩
-    · have hv : (v.1 : GaussianInt) ∈ Y := ⟨{v.1, u.1}, hrel, by simp⟩
+    · have hv : (v.val : GaussianInt) ∈ Y := ⟨{v.val, u.val}, hrel, by simp⟩
       have hwq := ih hv
       rcases hwq with ⟨hw, q, hq⟩
       have hstep : H.Adj ⟨u, hu⟩ ⟨v, hv⟩ := by
@@ -110,11 +110,11 @@ private theorem hac :
         ∃ e ∈ E, x ∈ e} ⊆ X),
     let Y : Set GaussianInt := {x | ∃ e ∈ E, x ∈ e}
     let H : SimpleGraph Y := SimpleGraph.fromRel fun a b =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
     let G : SimpleGraph X := SimpleGraph.fromRel fun a b =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
     (H.IsAcyclic) → (
-    let inc : Y → X := fun y => ⟨y.1, hendpoints y.2⟩
+    let inc : Y → X := fun y => ⟨y.val, hendpoints y.property⟩
     (Function.Injective inc) → (
     let inc_hom : H →g G := by
       refine ⟨inc, ?_⟩
@@ -127,8 +127,8 @@ private theorem hac :
           ⟨fun h => hneab (Subtype.ext (congrArg (fun z : X => (z : GaussianInt)) h)), Or.inr hrel⟩
     ∀ (inc_val : ∀ (y : Y), (inc_hom y : GaussianInt) = y), (∀ (u : X), ∀ (v : X), ∀ (hu : (u :
         GaussianInt) ∈ Y), ∀ (p : G.Walk u v), ∃ hv : (v : GaussianInt) ∈ Y, ∃ q : H.Walk ⟨u, hu⟩
-        ⟨v, hv⟩, q.map inc_hom = p.copy (by apply Subtype.ext; exact (inc_val ⟨u.1, hu⟩).symm)
-        (by apply Subtype.ext; exact (inc_val ⟨v.1, hv⟩).symm)) → (G.IsAcyclic))) := by
+        ⟨v, hv⟩, q.map inc_hom = p.copy (by apply Subtype.ext; exact (inc_val ⟨u.val, hu⟩).symm)
+        (by apply Subtype.ext; exact (inc_val ⟨v.val, hv⟩).symm)) → (G.IsAcyclic))) := by
   classical
   intro X E hendpoints Y H G hacyclic' inc inc_inj inc_hom inc_val lift u c hc
   cases c with
@@ -136,7 +136,7 @@ private theorem hac :
   | @cons u v w hadj p =>
     have hadj' := (SimpleGraph.fromRel_adj _ _ _).mp hadj
     rcases hadj' with ⟨hneuv, hrel | hrel⟩
-    · have hu : (u : GaussianInt) ∈ Y := ⟨{u.1, v.1}, hrel, by simp⟩
+    · have hu : (u : GaussianInt) ∈ Y := ⟨{u.val, v.val}, hrel, by simp⟩
       obtain ⟨hu', q, hq⟩ := lift u u hu (.cons hadj p)
       let close : H.Walk ⟨u, hu⟩ ⟨u, hu⟩ := q.copy (Subtype.ext rfl) (Subtype.ext rfl)
       have hmap : close.map inc_hom = .cons hadj p := by
@@ -144,7 +144,7 @@ private theorem hac :
       have hcycle : (close.map inc_hom).IsCycle := by simpa [hmap] using hc
       exact hacyclic' close ((SimpleGraph.Walk.isCycle_map_iff_of_injective inc_inj).mp hcycle)
     · have hu : (u : GaussianInt) ∈ Y :=
-        ⟨{u.1, v.1}, by simpa [Finset.pair_comm] using hrel, by simp⟩
+        ⟨{u.val, v.val}, by simpa [Finset.pair_comm] using hrel, by simp⟩
       obtain ⟨hu', q, hq⟩ := lift u u hu (.cons hadj p)
       let close : H.Walk ⟨u, hu⟩ ⟨u, hu⟩ := q.copy (Subtype.ext rfl) (Subtype.ext rfl)
       have hmap : close.map inc_hom = .cons hadj p := by
@@ -233,7 +233,7 @@ private theorem edgeOf_mem :
     ∀ (X : Set GaussianInt), ∀ (E : Set (Finset GaussianInt)), ∀ (hgrid : ∀ e ∈ E, ∃ (a :
         GaussianInt) (b : GaussianInt), e = {a, b} ∧ FourNeighborAdjacent a b),
     let G : SimpleGraph X := SimpleGraph.fromRel fun a b =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
     (∀ (a : GaussianInt), ∀ (b : GaussianInt), FourNeighborAdjacent a b → a ≠ b) → (
     let pair : Finset GaussianInt → GaussianInt × GaussianInt := fun e =>
       Classical.choose (show ∃ p : GaussianInt × GaussianInt,
@@ -306,7 +306,7 @@ private theorem edgeOf_surj :
     ∀ (X : Set GaussianInt), ∀ (E : Set (Finset GaussianInt)), ∀ (hgrid : ∀ e ∈ E, ∃ (a :
         GaussianInt) (b : GaussianInt), e = {a, b} ∧ FourNeighborAdjacent a b),
     let G : SimpleGraph X := SimpleGraph.fromRel fun a b =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
     let pair : Finset GaussianInt → GaussianInt × GaussianInt := fun e =>
       Classical.choose (show ∃ p : GaussianInt × GaussianInt,
         (e = {p.1, p.2} ∧ FourNeighborAdjacent p.1 p.2) ∨ e ∉ E by
@@ -329,42 +329,42 @@ private theorem edgeOf_surj :
     have hadj := (SimpleGraph.mem_edgeSet G).mp hz
     have hadj' := (SimpleGraph.fromRel_adj _ _ _).mp hadj
     rcases hadj' with ⟨hne_xy, hrel | hrel⟩
-    · let e : Finset GaussianInt := {x.1, y.1}
+    · let e : Finset GaussianInt := {x.val, y.val}
       have he : e ∈ E := hrel
       refine ⟨e, he, ?_⟩
-      have hset : ({pickA e, pickB e} : Finset GaussianInt) = {x.1, y.1} := by
+      have hset : ({pickA e, pickB e} : Finset GaussianInt) = {x.val, y.val} := by
         calc
           {pickA e, pickB e} = e := (pick_spec e he).1.symm
-          _ = {x.1, y.1} := rfl
-      have hxmem : x.1 ∈ ({pickA e, pickB e} : Finset GaussianInt) := by
+          _ = {x.val, y.val} := rfl
+      have hxmem : x.val ∈ ({pickA e, pickB e} : Finset GaussianInt) := by
         rw [hset]
         simp
-      have hymem : y.1 ∈ ({pickA e, pickB e} : Finset GaussianInt) := by
+      have hymem : y.val ∈ ({pickA e, pickB e} : Finset GaussianInt) := by
         rw [hset]
         simp
-      have hx : x.1 = pickA e ∨ x.1 = pickB e := by simpa using hxmem
-      have hy : y.1 = pickA e ∨ y.1 = pickB e := by simpa using hymem
+      have hx : x.val = pickA e ∨ x.val = pickB e := by simpa using hxmem
+      have hy : y.val = pickA e ∨ y.val = pickB e := by simpa using hymem
       dsimp [edgeOf]
       rcases hx with hx | hx <;> rcases hy with hy | hy
       · exact (hne_xy (Subtype.ext (hx.trans hy.symm))).elim
       · exact (Sym2.eq_iff.mpr (Or.inl ⟨Subtype.ext hx.symm, Subtype.ext hy.symm⟩))
       · exact (Sym2.eq_iff.mpr (Or.inr ⟨Subtype.ext hy.symm, Subtype.ext hx.symm⟩))
       · exact (hne_xy (Subtype.ext (hx.trans hy.symm))).elim
-    · let e : Finset GaussianInt := {x.1, y.1}
+    · let e : Finset GaussianInt := {x.val, y.val}
       have he : e ∈ E := by simpa [e, Finset.pair_comm] using hrel
       refine ⟨e, he, ?_⟩
-      have hset : ({pickA e, pickB e} : Finset GaussianInt) = {x.1, y.1} := by
+      have hset : ({pickA e, pickB e} : Finset GaussianInt) = {x.val, y.val} := by
         calc
           {pickA e, pickB e} = e := (pick_spec e he).1.symm
-          _ = {x.1, y.1} := rfl
-      have hxmem : x.1 ∈ ({pickA e, pickB e} : Finset GaussianInt) := by
+          _ = {x.val, y.val} := rfl
+      have hxmem : x.val ∈ ({pickA e, pickB e} : Finset GaussianInt) := by
         rw [hset]
         simp
-      have hymem : y.1 ∈ ({pickA e, pickB e} : Finset GaussianInt) := by
+      have hymem : y.val ∈ ({pickA e, pickB e} : Finset GaussianInt) := by
         rw [hset]
         simp
-      have hx : x.1 = pickA e ∨ x.1 = pickB e := by simpa using hxmem
-      have hy : y.1 = pickA e ∨ y.1 = pickB e := by simpa using hymem
+      have hx : x.val = pickA e ∨ x.val = pickB e := by simpa using hxmem
+      have hy : y.val = pickA e ∨ y.val = pickB e := by simpa using hymem
       dsimp [edgeOf]
       rcases hx with hx | hx <;> rcases hy with hy | hy
       · exact (hne_xy (Subtype.ext (hx.trans hy.symm))).elim
@@ -376,7 +376,7 @@ private theorem hcard :
     ∀ (X : Set GaussianInt), ∀ (E : Set (Finset GaussianInt)), ∀ (hgrid : ∀ e ∈ E, ∃ (a :
         GaussianInt) (b : GaussianInt), e = {a, b} ∧ FourNeighborAdjacent a b),
     let G : SimpleGraph X := SimpleGraph.fromRel fun a b =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
     let pair : Finset GaussianInt → GaussianInt × GaussianInt := fun e =>
       Classical.choose (show ∃ p : GaussianInt × GaussianInt,
         (e = {p.1, p.2} ∧ FourNeighborAdjacent p.1 p.2) ∨ e ∉ E by
@@ -410,21 +410,21 @@ theorem FiniteGridEdgeGraphEncoding
     (hacyclic :
       let Y : Set GaussianInt := {x | ∃ e ∈ E, x ∈ e}
       let H : SimpleGraph Y := SimpleGraph.fromRel fun a b =>
-        ({a.1, b.1} : Finset GaussianInt) ∈ E
+        ({a.val, b.val} : Finset GaussianInt) ∈ E
       H.IsAcyclic) :
     let G : SimpleGraph X := SimpleGraph.fromRel fun a b =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
     G.IsAcyclic ∧ Nat.card G.edgeSet = E.ncard := by
 -- BODY
   let Y : Set GaussianInt := {x | ∃ e ∈ E, x ∈ e}
   let H : SimpleGraph Y := SimpleGraph.fromRel fun a b =>
-    ({a.1, b.1} : Finset GaussianInt) ∈ E
+    ({a.val, b.val} : Finset GaussianInt) ∈ E
   let G : SimpleGraph X := SimpleGraph.fromRel fun a b =>
-    ({a.1, b.1} : Finset GaussianInt) ∈ E
+    ({a.val, b.val} : Finset GaussianInt) ∈ E
   have hne := GridEncodingFacts.adjacent_ne
   have hacyclic' : H.IsAcyclic := by
     simpa [Y, H] using hacyclic
-  let inc : Y → X := fun y => ⟨y.1, hendpoints y.2⟩
+  let inc : Y → X := fun y => ⟨y.val, hendpoints y.property⟩
   have inc_inj : Function.Injective inc := GridEncodingGeometry.inc_inj X E hendpoints
   let inc_hom : H →g G := by
     refine ⟨inc, ?_⟩
@@ -441,8 +441,8 @@ theorem FiniteGridEdgeGraphEncoding
   have lift : ∀ (u v : X) (hu : (u : GaussianInt) ∈ Y) (p : G.Walk u v),
       ∃ hv : (v : GaussianInt) ∈ Y, ∃ q : H.Walk ⟨u, hu⟩ ⟨v, hv⟩,
         q.map inc_hom = p.copy
-          (by apply Subtype.ext; exact (inc_val ⟨u.1, hu⟩).symm)
-          (by apply Subtype.ext; exact (inc_val ⟨v.1, hv⟩).symm) := GridEncodingGeometry.lift X E
+          (by apply Subtype.ext; exact (inc_val ⟨u.val, hu⟩).symm)
+          (by apply Subtype.ext; exact (inc_val ⟨v.val, hv⟩).symm) := GridEncodingGeometry.lift X E
               hendpoints inc_val
   have hac : G.IsAcyclic := GridEncodingGeometry.hac X E hendpoints hacyclic' inc_inj inc_val lift
   let pair : Finset GaussianInt → GaussianInt × GaussianInt := fun e =>

@@ -86,7 +86,7 @@ theorem curve_weakPartial_of_slab {a b : ℝ} (hab : a < b) {j : Fin 3}
   have hR' : ContinuousOn R' (Icc a b) := by
     rw [continuousOn_iff_continuous_domRestrict]
     refine hR.congr fun s => ?_
-    simp only [R', Set.domRestrict_apply, s.2, ↓reduceDIte]
+    simp only [R', Set.domRestrict_apply, s.property, ↓reduceDIte]
   -- vanishing after integration against time tests
   have hzero : ∀ θ : ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) θ → HasCompactSupport θ →
       tsupport θ ⊆ Ioo a b → ∫ s, θ s • R' s = 0 := by
@@ -165,8 +165,8 @@ theorem curve_weakPartial_of_slab {a b : ℝ} (hab : a < b) {j : Fin 3}
     exact hae
   have heq := Measure.eqOn_of_ae_eq hae' hR' continuousOn_const
     (by rw [interior_Icc, closure_Ioo hab.ne])
-  have ht := heq t.2
-  simp only [R', t.2, ↓reduceDIte] at ht
+  have ht := heq t.property
+  simp only [R', t.property, ↓reduceDIte] at ht
   rw [hRint] at ht
   linarith only [ht]
 

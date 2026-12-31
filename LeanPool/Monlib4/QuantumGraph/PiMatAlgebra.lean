@@ -128,41 +128,27 @@ theorem rankOne_euclideanSpaceTensor_eq_toEuclideanLin_vecMulVec {n m : Type*} [
     (Matrix.vecMulVec
       (Matrix.reshape (Matrix.vecMulVec x.ofLp z.ofLp))
       (Matrix.reshape (Matrix.vecMulVec (star y.ofLp) (star w.ofLp))))) := by
-  let xz : EuclideanSpace ℂ (n × m) := euclideanSpaceTensor' (R := ℂ) (x ⊗ₜ[ℂ] z)
-  let yw : EuclideanSpace ℂ (n × m) := euclideanSpaceTensor' (R := ℂ) (y ⊗ₜ[ℂ] w)
-  have hxz : xz.ofLp = Matrix.reshape (Matrix.vecMulVec x.ofLp z.ofLp) :=
-    EuclideanSpaceTensor_apply_eq_reshape_vecMulVec x z
-  have hyw : yw.ofLp = Matrix.reshape (Matrix.vecMulVec y.ofLp w.ofLp) :=
-    EuclideanSpaceTensor_apply_eq_reshape_vecMulVec y w
-  have hsyw :
-      (star yw).ofLp = Matrix.reshape (Matrix.vecMulVec (star y.ofLp) (star w.ofLp)) := by
-    change star yw.ofLp = Matrix.reshape (Matrix.vecMulVec (star y.ofLp) (star w.ofLp))
-    rw [hyw]
-    ext a
-    simp [Matrix.reshape_apply, Matrix.vecMulVec_apply]
-  calc
-    rankOne ℂ (euclideanSpaceTensor' (R := ℂ) (x ⊗ₜ[ℂ] z))
-        (euclideanSpaceTensor' (R := ℂ) (y ⊗ₜ[ℂ] w))
-        = rankOne ℂ xz yw := rfl
-    _ = rankOne ℂ xz (star (star yw)) := by rw [star_star]
-    _ = LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin (Matrix.vecMulVec xz (star yw))) :=
-      congrArg LinearMap.toContinuousLinearMap
-        (Matrix.vecMulVec_toEuclideanLin xz (star yw)).symm
-    _ = LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin
-        (Matrix.vecMulVec
-          (Matrix.reshape (Matrix.vecMulVec x.ofLp z.ofLp))
-          (Matrix.reshape (Matrix.vecMulVec (star y.ofLp) (star w.ofLp))))) := by
-      rw [show Matrix.vecMulVec xz (star yw) = Matrix.vecMulVec
-          (Matrix.reshape (Matrix.vecMulVec x.ofLp z.ofLp))
-          (Matrix.reshape (Matrix.vecMulVec (star y.ofLp) (star w.ofLp))) by
-        rw [← hxz, ← hsyw]
-        rfl]
+  ext v a
+  simp only [rankOne_apply, PiLp.smul_apply, smul_eq_mul, euclideanSpaceTensor'_apply,
+    PiLp.inner_apply, RCLike.inner_apply, Finset.sum_mul]
+  change _ = (Matrix.toEuclideanLin _ v) a
+  rw [Matrix.toLpLin_apply, PiLp.toLp_apply]
+  simp only [Matrix.mulVec, dotProduct, Matrix.vecMulVec_apply, Matrix.reshape_apply,
+    Pi.star_apply]
+  apply Finset.sum_congr rfl
+  intro b _
+  simp only [starRingEnd_apply, star_mul']
+  ring
 
 theorem Matrix.includeBlock_apply_block {R k : Type*} [CommSemiring R] [DecidableEq k]
     {s : k → Type*} {i : k} (x : Matrix (s i) (s i) R) (j : k) :
     (Matrix.includeBlock x : PiMat R k s) j =
       dite (i = j) (fun h => Eq.mp (by rw [h]) x) fun _ => 0 := by
-  rw [Matrix.includeBlock_apply]
+  simp only [Matrix.includeBlock, LinearMap.coe_single]
+  by_cases h : i = j
+  · subst h
+    simp only [Pi.single_eq_same, dite_true, eq_mp_eq_cast, cast_eq]
+  · rw [Pi.single_eq_of_ne (Ne.symm h), dite_eq_right h]
 
 theorem EuclideanSpace.sum_apply {n : Type*} {𝕜 : Type*} [RCLike 𝕜]
   {ι : Type*} (s : Finset ι)
@@ -219,7 +205,8 @@ theorem StarAlgEquiv.piCongrRight_apply_includeBlock {ι : Type*}
   (StarAlgEquiv.piCongrRight (fun a => f a)) (Matrix.includeBlock x)
     = Matrix.includeBlock ((f i) x) := by
   ext
-  simp only [piCongrRight_apply, Matrix.includeBlock_apply]
+  simp only [piCongrRight_apply, Matrix.includeBlock, LinearMap.coe_single, Pi.single,
+    Function.update, eq_comm, Pi.zero_apply]
   aesop
 
 theorem Matrix.innerAutStarAlg_apply_vecMulVec {n 𝕜 : Type*} [Fintype n] [Field 𝕜] [StarRing 𝕜]
@@ -269,8 +256,13 @@ omit [Fintype ι] [(i : ι) → Fintype (p i)] [(i : ι) → DecidableEq (p i)] 
 lemma LinearMap.proj_apply_includeBlock
   (i j : ι) (x : Matrix (p j) (p j) ℂ) :
   LinearMap.proj (R := ℂ) i (Matrix.includeBlock (i := j) x) =
-    if h : j = i then by rw [← h]; exact x else 0 :=
-by simp [Matrix.includeBlock_apply]
+    if h : j = i then by rw [← h]; exact x else 0 := by
+  by_cases h : j = i
+  · subst h
+    simp [LinearMap.proj_apply, Matrix.includeBlock, LinearMap.coe_single, Pi.single,
+      Function.update]
+  · simp [LinearMap.proj_apply, Matrix.includeBlock, LinearMap.coe_single, Pi.single,
+      Function.update, h, Ne.symm h]
 
 theorem Matrix.trace_eq_linearMap_trace
   {n : Type*} [Fintype n] [DecidableEq n]

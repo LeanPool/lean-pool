@@ -116,7 +116,7 @@ open scoped Classical in
 lemma mono : Injective m.gauge := by
   rw [injective_iff_map_eq_zero]
   intro f hf
-  have v := duet_still.mp f.2
+  have v := duet_still.mp f.property
   have patch (g x q) :
       (f.val (L.beat g x)).1 (patches T g (m.spot q)) =
         (f.val x).1 (m.spot q) := by

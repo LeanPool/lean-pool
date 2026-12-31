@@ -59,8 +59,8 @@ theorem reconBound_mono {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
     [∀ r, InnerProductSpace ℝ (hr r)]
     [∀ r, CompleteSpace (hr r)]
     {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} {Mn : SuccMenu} {G : GenStage D hr Dm b j₀}
-    {m N depth k : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
-    {aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root} {π : CompIn G.comps → ℝ}
+    {m N depth k : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)}
+    {aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root} {π : CompIn G.comps → ℝ}
     {tp tf rs Xr Xr' : ℝ} (hle : Xr ≤ Xr')
     (h : ReconBound Mn G m N depth k CcT aRep π tp tf rs Xr) :
     ReconBound Mn G m N depth k CcT aRep π tp tf rs Xr' := by
@@ -90,24 +90,24 @@ theorem mkReconWindow
     (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP CP cHP Cw
       Ce cker j₀ M) (kc ℓ : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (T : c.Gw.actualFamily.Atlas) (Cpart : ℝ) (qs qf : ℕ) (par : ℤ → Fin 2)
     (V : ℤ → ℝ → ℝ → ℝ) (bM : CompIn c.Gw.comps → CompIn c.Gw.comps → ℝ)
     (CGl Cwl : ℕ → ℝ) (Ca Sb Cgr : ℝ) (aC B₀C lamC : ℝ) (pc Jc : ℕ)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ)
     (f0 : ∀ v : CompIn c.Gw.comps,
-      TorusHk (kc + (Jc + A.dW + 3) * ((A.NT + A.Dt) + 8 * pc + 4)) (ScalarH v.1.root))
+      TorusHk (kc + (Jc + A.dW + 3) * ((A.NT + A.Dt) + 8 * pc + 4)) (ScalarH v.val.root))
     (cgap Cg : ℝ)
     (hfam : ReconFamilyBody c ℓ T Cpart)
     (hset : ReconSettingBody c ℓ CGl Cwl Ca Sb Cgr qs qf par V bM) (hseq : ReconSeqAt c ℓ)
     (hco : ReconCoarseBody c kc hW F1 F2 F3 aC B₀C lamC pc Jc AD CE Aedge Cstar Θc f0)
     (hsc : ReconScaleBody c cgap Cg) (hTobs : 0 < rTobs c) (hkc : 1 ≤ kc)
-    (Fc : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+    (Fc : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (hFc : ∀ v, Fc v =ᵐ[volume.restrict (Set.Icc c.tp (c.tp + rTobs c))] reconFc c F1 F2 F3 v) :
     ReconWindow c.D.α X.s c.D.q c.D.Λ c.D.ζ c.D.Φ M (c.D.hΦ (M - 1)) (c.D.κ M)
       (c.D.κ (M - 1)) c.tp (rTobs c) (ocEpsilon c.D.q c.D.Λ M) c.Gw.actualFamily (fun _ => ())
@@ -149,18 +149,18 @@ theorem reconBound_of_window
       Ce cker j₀ M) (x : TermResAux c) (kc ℓ : ℕ)
     (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (T : c.Gw.actualFamily.Atlas) (Cpart : ℝ) (qs qf : ℕ) (par : ℤ → Fin 2)
     (V : ℤ → ℝ → ℝ → ℝ) (bM : CompIn c.Gw.comps → CompIn c.Gw.comps → ℝ)
     (CGl Cwl : ℕ → ℝ) (Ca Sb Cgr : ℝ) (aC B₀C lamC : ℝ) (pc Jc : ℕ)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ)
     (f0 : ∀ v : CompIn c.Gw.comps,
-      TorusHk (kc + (Jc + A.dW + 3) * ((A.NT + A.Dt) + 8 * pc + 4)) (ScalarH v.1.root))
+      TorusHk (kc + (Jc + A.dW + 3) * ((A.NT + A.Dt) + 8 * pc + 4)) (ScalarH v.val.root))
     (Cfl Cs Cpx cgap Cg : ℝ)
     (hfam : ReconFamilyBody c ℓ T Cpart) (hseq : ReconSeqAt c ℓ)
     (hco : ReconCoarseBody c kc hW F1 F2 F3 aC B₀C lamC pc Jc AD CE Aedge Cstar Θc f0)
@@ -188,7 +188,7 @@ theorem reconBound_of_window
   have hFm : ∀ n r', Measurable fun s =>
       coarseModeCoeff n (fun v => Fc v (Set.projIcc c.tp (c.tp + rTobs c) hle s)) r' :=
     fun n r' => measurable_coarseModeCoeff_comp hFcs
-      (continuous_subtype_val.comp continuous_projIcc).measurable n r'
+      (continuous_subtypeVal.comp continuous_projIcc).measurable n r'
   obtain ⟨hWc, hEn⟩ := hR6a
   obtain ⟨Vb, CA, hCA, hbm, hVb, hAb, hAm⟩ := hR6b
   obtain ⟨Xp, hXp, hXpb, hPB⟩ := hR6c
@@ -235,18 +235,18 @@ theorem reconPartitionAt_of_gate
       Ce cker j₀ M) (x : TermResAux c) (kc ℓ : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 *
         A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (T : c.Gw.actualFamily.Atlas) (qs qf : ℕ) (par : ℤ → Fin 2)
     (V : ℤ → ℝ → ℝ → ℝ) (bM : CompIn c.Gw.comps → CompIn c.Gw.comps → ℝ)
     (CGl Cwl : ℕ → ℝ) (Ca Sb Cgr : ℝ) (aC B₀C lamC : ℝ) (pc Jc : ℕ)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ)
     (f0 : ∀ v : CompIn c.Gw.comps,
-      TorusHk (kc + (Jc + A.dW + 3) * ((A.NT + A.Dt) + 8 * pc + 4)) (ScalarH v.1.root))
+      TorusHk (kc + (Jc + A.dW + 3) * ((A.NT + A.Dt) + 8 * pc + 4)) (ScalarH v.val.root))
     (Cpx cgap Cg : ℝ)
     (hfam : ReconFamilyBody c ℓ T reconCpart)
     (hset : ReconSettingBody c ℓ CGl Cwl Ca Sb Cgr qs qf par V bM) (hseq : ReconSeqAt c ℓ)
@@ -315,18 +315,18 @@ theorem reconBound_of_gate
       Ce cker j₀ M) (x : TermResAux c) (kc ℓ : ℕ)
     (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (T : c.Gw.actualFamily.Atlas) (qs qf : ℕ) (par : ℤ → Fin 2)
     (V : ℤ → ℝ → ℝ → ℝ) (bM : CompIn c.Gw.comps → CompIn c.Gw.comps → ℝ)
     (CGl Cwl : ℕ → ℝ) (Ca Sb Cgr : ℝ) (aC B₀C lamC : ℝ) (pc Jc : ℕ)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ)
     (f0 : ∀ v : CompIn c.Gw.comps,
-      TorusHk (kc + (Jc + A.dW + 3) * ((A.NT + A.Dt) + 8 * pc + 4)) (ScalarH v.1.root))
+      TorusHk (kc + (Jc + A.dW + 3) * ((A.NT + A.Dt) + 8 * pc + 4)) (ScalarH v.val.root))
     (Cfl Cs Cpx cgap Cg : ℝ)
     (hfam : ReconFamilyBody c ℓ T reconCpart) (hseq : ReconSeqAt c ℓ)
     (hco : ReconCoarseBody c kc hW F1 F2 F3 aC B₀C lamC pc Jc AD CE Aedge Cstar Θc f0)
@@ -362,7 +362,7 @@ theorem reconTimeReg_of
       Ce cker j₀ M) (x : TermResAux c) (kc ℓ : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 *
         A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (Cs : ℝ) (h1 : ∀ v, MemLp (F1 v) 2 (volume.restrict (Set.Icc c.tp (c.a + A.T₀))))
     (h2 : ∀ v, MemLp (F2 v) 2 (volume.restrict (Set.Icc c.tp (c.a + A.T₀))))
     (h3 : ∀ v, MemLp (F3 v) 2 (volume.restrict (Set.Icc c.tp (c.a + A.T₀))))
@@ -379,14 +379,17 @@ theorem reconCoarse_of_steps
       Ce cker j₀ M) (x : TermResAux c) (kc ℓ : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 *
         A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (Cs : ℝ) (hR5 : ReconCoarseAt c x kc ℓ hW F1 F2 F3) (hr : ReconFluxRealizations c x kc F1 F2 F3)
     {ν₁ ρ₁ Y₁ ν₂ ρ₂ Y₂ ν₃ ρ₃ Y₃ : ℝ} {π₁ π₂ π₃ : CompIn c.Gw.comps → ℝ}
-    (hF1m : FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) (K := fun _ => kc)
+    (hF1m : FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root)
+      (K := fun _ => kc)
       ν₁ ρ₁ π₁ (Set.Icc c.tp (c.a + A.T₀)) F1 Y₁)
-    (hF2m : FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) (K := fun _ => kc)
+    (hF2m : FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root)
+      (K := fun _ => kc)
       ν₂ ρ₂ π₂ (Set.Icc c.tp (c.a + A.T₀)) F2 Y₂)
-    (hF3m : FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) (K := fun _ => kc)
+    (hF3m : FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root)
+      (K := fun _ => kc)
       ν₃ ρ₃ π₃ (Set.Icc c.tp (c.a + A.T₀)) F3 Y₃)
     (hR6a : ReconEnergyAt c x kc ℓ hW Cs) (hseq : ReconSeqAt c ℓ) (CGl Cwl : ℕ → ℝ) (Ca Sb Cgr : ℝ)
     (hR3 : ReconSettingAt c x ℓ CGl Cwl Ca Sb Cgr) : ReconCoarseResult c kc hW F1 F2 F3 :=
@@ -416,15 +419,18 @@ theorem termReconAt_of_flux
       (rkres A ℓ) (rNχ A ℓ) (rKlift A ℓ) (rLlift A ℓ) CGl Cwl Ca Sb Cgr Cs (max Cfl 0) (Cpx * Cs) ≤
         C)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (hr : ReconFluxRealizations c x kc F1 F2 F3)
-    (hF1m : FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) (K := fun _ => kc)
+    (hF1m : FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root)
+      (K := fun _ => kc)
       (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW) (Set.Icc c.tp (c.a + A.T₀)) F1
       (Cfl * c.covPrice * c.normF))
-    (hF2m : FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) (K := fun _ => kc)
+    (hF2m : FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root)
+      (K := fun _ => kc)
       (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW) (Set.Icc c.tp (c.a + A.T₀)) F2
       (Cfl * c.frontPrice * c.normF))
-    (hF3m : FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) (K := fun _ => kc)
+    (hF3m : FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root)
+      (K := fun _ => kc)
       (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW) (Set.Icc c.tp (c.a + A.T₀)) F3
       (Cfl * c.filterPrice * c.normF)) :
     ReconBound (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.dW (A.k₀ + ℓ) c.CcT c.aRep
@@ -775,7 +781,7 @@ def TermReconSeqStatement : Prop :=
 C_g)` before the level. -/
 def TermReconSettingStatement : Prop :=
   ReconPrefixU (κ := {k : (ℕ → ℝ) × (ℕ → ℝ) × ℝ × ℝ × ℝ // 0 ≤ k.2.2.2.1 ∧ 0 ≤ k.2.2.2.2})
-    fun c x _ ℓ k => ReconSettingAt c x ℓ k.1.1 k.1.2.1 k.1.2.2.1 k.1.2.2.2.1 k.1.2.2.2.2
+    fun c x _ ℓ k => ReconSettingAt c x ℓ k.val.1 k.val.2.1 k.val.2.2.1 k.val.2.2.2.1 k.val.2.2.2.2
 
 /-- **The family step** with the prefix. -/
 def TermReconFamilyStatement : Prop :=
@@ -787,7 +793,7 @@ def TermReconCoarseStatement : Prop :=
 
 /-- **The energy step** with the prefix: the energy constant `C_s`. -/
 def TermReconEnergyStatement : Prop :=
-  ReconPrefix (κ := {Cs : ℝ // 0 ≤ Cs}) fun c x kc ℓ Cs => ∀ hW, ReconEnergyAt c x kc ℓ hW Cs.1
+  ReconPrefix (κ := {Cs : ℝ // 0 ≤ Cs}) fun c x kc ℓ Cs => ∀ hW, ReconEnergyAt c x kc ℓ hW Cs.val
 
 /-- **The coefficient step** with the prefix. -/
 def TermReconCoeffStatement : Prop :=
@@ -850,14 +856,15 @@ def ReconLiftSideAt
     (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP CP cHP Cw Ce
       cker j₀ M) (x : TermResAux c) (_kc ℓ : ℕ)
     (k : {k : (ℕ → ℝ) × (ℕ → ℝ) × ℝ × ℝ × ℝ // 0 ≤ k.2.2.2.1 ∧ 0 ≤ k.2.2.2.2}) : Prop :=
-  ReconSeqStep c x ℓ ∧ ReconSettingAt c x ℓ k.1.1 k.1.2.1 k.1.2.2.1 k.1.2.2.2.1 k.1.2.2.2.2 ∧
+  ReconSeqStep c x ℓ ∧
+    ReconSettingAt c x ℓ k.val.1 k.val.2.1 k.val.2.2.1 k.val.2.2.2.1 k.val.2.2.2.2 ∧
     ReconFamilyStep c ℓ ∧ ReconConvAt c x ℓ
 
 /-- The coarse side at a context: coarse step, energy and flux sum. -/
 def ReconCoarseSideAt
     (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP CP cHP Cw Ce
       cker j₀ M) (x : TermResAux c) (kc ℓ : ℕ) (k : {Cs : ℝ // 0 ≤ Cs}) : Prop :=
-  (∀ hW F1 F2 F3, ReconCoarseAt c x kc ℓ hW F1 F2 F3) ∧ (∀ hW, ReconEnergyAt c x kc ℓ hW k.1) ∧
+  (∀ hW F1 F2 F3, ReconCoarseAt c x kc ℓ hW F1 F2 F3) ∧ (∀ hW, ReconEnergyAt c x kc ℓ hW k.val) ∧
     ∀ Cfl hle F1 F2 F3, ReconFluxSumAt c x kc Cfl hle F1 F2 F3
 
 /-- The analytic side at a context: coefficients, scale facts and the times (the scale of the
@@ -933,11 +940,12 @@ theorem termRecon_of_sides (hL : ReconPrefix ReconLiftSideAt)
   obtain ⟨Cpx, cgap, Cg, hCpx, hcgap, hCg, CH₆, Υ₆, hCH₆, hΥ₆, h6⟩ :=
     h6 Kw Lt nW hk₀w hLw cr kS (m2 hKn) hL0 hLp hLt hko hcr0 hcr1 hcre hcr hc0 (m2 hKs)
       (m2 hKan) (m2 hLan) (m2 hJm) cK CK CL Cχ Cread Cid kW hcK hkW hwa cP CP cHP Cw Ce cker hcP
-      (recPartC A ℓ k.1.1.1 k.1.1.2.1 k.1.1.2.2.1) (recPartc A ℓ k.1.1.1 k.1.1.2.1 k.1.1.2.2.1)
-      k.1.1.2.2.2.1 (recPartC_nonneg _ _ _ _ _) (recPartc_pos _ _ _ _ _) k.1.2.1
+      (recPartC A ℓ k.1.val.1 k.1.val.2.1 k.1.val.2.2.1)
+      (recPartc A ℓ k.1.val.1 k.1.val.2.1 k.1.val.2.2.1)
+      k.1.val.2.2.2.1 (recPartC_nonneg _ _ _ _ _) (recPartc_pos _ _ _ _ _) k.1.property.1
   set C₀ : ℝ := max 1 cK ^ rKmax A ℓ * reconBillConst A.dW A.NT A.Dt (rAcl A) (rKmax A ℓ)
-    (rm' A ℓ) (rkres A ℓ) (rNχ A ℓ) (rKlift A ℓ) (rLlift A ℓ) k.1.1.1 k.1.1.2.1 k.1.1.2.2.1
-    k.1.1.2.2.2.1 k.1.1.2.2.2.2 k.2.1.1 (max Cfl 0) (Cpx * k.2.1.1) with hC₀
+    (rm' A ℓ) (rkres A ℓ) (rNχ A ℓ) (rKlift A ℓ) (rLlift A ℓ) k.1.val.1 k.1.val.2.1 k.1.val.2.2.1
+    k.1.val.2.2.2.1 k.1.val.2.2.2.2 k.2.1.val (max Cfl 0) (Cpx * k.2.1.val) with hC₀
   refine ⟨C₀, cgap, Cg, hcgap, max CH CH₆, max Υ Υ₆, le_trans hCH (le_max_left _ _),
     lt_of_lt_of_le hΥ (le_max_left _ _), fun C hC j₀ hj₀ => ?_⟩
   have hΛ1 : 1 ≤ A.Λ := le_trans (by norm_num) hΛ128
@@ -964,7 +972,8 @@ theorem termRecon_of_sides (hL : ReconPrefix ReconLiftSideAt)
     omega
   exact termReconAt_of_steps c x kc ℓ Cfl C _ _ hD2 hN1 hkcm hkp hW
     (le_trans (le_max_right _ _) hX) (max_le (by have := le_trans (le_max_right _ _) hZ; omega)
-      (le_trans (le_max_right _ _) hZ)) hent hdl _ _ _ _ _ _ _ k.1.2.1 k.1.2.2 k.2.1.2
+      (le_trans (le_max_right _ _) hZ)) hent hdl _ _ _ _ _ _ _
+    k.1.property.1 k.1.property.2 k.2.1.property
     hCpx h2c h3c h4c (fun F1 F2 F3 => h5c hW F1 F2 F3) (h6ac hW) h6bc hmono
     (h6 M (le_trans (le_max_right _ _) hM) c x) (h6dc _ _ hcgap hCg)
     (fun hle F1 F2 F3 => h6ec Cfl hle F1 F2 F3) hcvc hC
@@ -1043,7 +1052,7 @@ abbrev rNc (A : TermArgs X) (kc : ℕ) : ℕ := kc + (0 + A.dW + 3) * ((A.NT + A
 `Frame.macroWeak`, unfolded): `aRep` solves the coarse equation with the macro flux of the menu and
 the mean flux `F_mean`, weakly on `[t_p, a + T₀]` against smooth periodic tests. -/
 def TermCoarseWeakAt (x : TermResAux c) : Prop :=
-  ∀ w : CompIn c.Gw.comps, ∀ t ∈ Set.Icc c.tp (c.a + A.T₀), ∀ φ : Vec 2 → ScalarH w.1.root,
+  ∀ w : CompIn c.Gw.comps, ∀ t ∈ Set.Icc c.tp (c.a + A.T₀), ∀ φ : Vec 2 → ScalarH w.val.root,
     ContDiff ℝ (⊤ : ℕ∞) φ → IsZ2Periodic φ →
     CoupledWeakIdentity (volume.restrict AVenhance.unitCube) (c.D.κ (M - 1)) c.tp t
       (streamVel (c.D.Φ (M - 1))) (fun y => c.aRep t y w) (fun y => c.aRep c.tp y w) φ
@@ -1059,10 +1068,10 @@ def TermCoarseWeakAt (x : TermResAux c) : Prop :=
 mean presentations of the window's glued means. -/
 def ReconLettersBody (kc : ℕ) (aC B₀C lamC : ℝ)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ) : Prop :=
   IsCoarseSetting c.tp (c.tp + rTobs c) (rRho c) (c.D.κ (M - 1)) aC B₀C lamC
     (streamVel (c.D.Φ (M - 1))) (A.NT + A.Dt) A.dW 1 0 kc ((A.NT + A.Dt) + 8 * 1 + 4)
@@ -1085,10 +1094,10 @@ def ReconLettersBody (kc : ℕ) (aC B₀C lamC : ℝ)
 def ReconLettersAt (kc : ℕ) : Prop :=
   ∃ (aC B₀C lamC : ℝ)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ),
     ReconLettersBody c kc aC B₀C lamC AD CE Aedge Cstar Θc
 
@@ -1098,16 +1107,16 @@ coarse defect of the window holds with `f₀ = P_pZ(t_p)` at the order `N_c`. -/
 def ReconDefectConvAt (x : TermResAux c) (kc ℓ : ℕ)
     (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT) (hf : rNc A kc ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root))) :
+      v.val.root))) :
     Prop :=
   TermCoarseWeakAt c x → ReconFluxRealizations c x kc F1 F2 F3 → ReconTimeRegAt c kc hW F1 F2 F3 →
   ReconSeqAt c ℓ → ∀ (CGl Cw : ℕ → ℝ) (Ca Sb Cg : ℝ), ReconSettingAt c x ℓ CGl Cw Ca Sb Cg →
   ∀ (aC B₀C lamC : ℝ)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ),
     ReconLettersBody c kc aC B₀C lamC AD CE Aedge Cstar Θc →
     IsCoarseDefect c.tp (c.tp + rTobs c) (c.D.κ (M - 1)) (streamVel (c.D.Φ (M - 1)))
@@ -1123,7 +1132,7 @@ theorem reconCoarseAt_of_parts
       Ce cker j₀ M) (x : TermResAux c) (kc ℓ : ℕ)
     (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT) (hf : rNc A kc ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (hWk : TermCoarseWeakAt c x) (hL : ReconLettersAt c kc)
     (hD : ReconDefectConvAt c x kc ℓ hW hf F1 F2 F3) :
     ReconCoarseAt c x kc ℓ hW F1 F2 F3 := by

@@ -68,7 +68,7 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] (f : F) (D : Di
       Finsupp.prod_of_support_subset _ Finsupp.support_smul _ fun v _ => zpow_zero _,
     evalFun_def, ← Finset.prod_zpow]
   refine Finset.prod_congr rfl fun v _ => ?_
-  rw [Finsupp.smul_apply, smul_eq_mul, mul_comm n (D v), zpow_mul]
+  rw [_root_.smul_apply, smul_eq_mul, mul_comm n (D v), zpow_mul]
 
 end S_AlgebraicCurve_Divisor_evalFun_zsmul
 end P2MW

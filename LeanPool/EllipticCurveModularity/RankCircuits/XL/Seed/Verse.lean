@@ -84,7 +84,7 @@ lemma broad_accurate (F : Broad p G) :
     have : IsCyclic Q := isCyclic_of_prime_card F.fan.ord
     obtain ⟨g,hg⟩ := IsCyclic.exists_generator (α := Q)
     have gen : Subgroup.zpowers g.val = Q := by
-      refine le_antisymm (Subgroup.zpowers_le.mpr g.2) (fun x hx ↦ ?_)
+      refine le_antisymm (Subgroup.zpowers_le.mpr g.property) (fun x hx ↦ ?_)
       obtain ⟨n,hn⟩ := hg ⟨x,hx⟩
       exact ⟨n,congrArg Subtype.val hn⟩
     have a : F.toSpy.Sight F.fan.eye := fun _ p h ↦ F.five_off hp p h
@@ -94,7 +94,7 @@ open scoped Classical in
 lemma accurate : ∃ T : Test p G, S.Accurate T := by
   by_cases d : (p:ℕ) ∣ Nat.card G
   · exact ⟨_,broad_accurate ⟨S,S.full d⟩⟩
-  · have cp := (p.2.coprime_iff_not_dvd.mpr d).symm
+  · have cp := (p.property.coprime_iff_not_dvd.mpr d).symm
     exact ⟨(stillTest cp).duet S.beat, fun _ _ _ ↦ rfl⟩
 
 open scoped Classical in
@@ -102,7 +102,7 @@ lemma Dimmed.mass_zero {S : Spy p G} (d : S.Dimmed r)
     (pale : Pale p A) : logSize (S.sil r) = 0 := by
   have : Subsingleton (S.sil r) :=
     subsingleton_of_forall_eq 0 fun x ↦ Subtype.ext (DFunLike.ext _ _
-      (d.zero pale (duet_still.mp x.2)))
+      (d.zero pale (duet_still.mp x.property)))
   simp [logSize]
 
 end Spy
@@ -130,7 +130,7 @@ lemma Test.balanced [Finite B] [Finite D] (T : Test p G)
     have inj : Injective k := fun _ _ eq ↦ h1.inj (congrArg Subtype.val eq)
     refine T.iso uk (pair.swap.pale.1.inj inj) ⟨inj,?_⟩
     intro x
-    obtain ⟨a,ha⟩ := (h1.exact x.val).mp (h2.inj (by rw [map_zero]; exact x.2))
+    obtain ⟨a,ha⟩ := (h1.exact x.val).mp (h2.inj (by rw [map_zero]; exact x.property))
     exact ⟨_,Subtype.ext ha⟩
   have m : T.val h.cok = T.val w := by
     let m := QuotientAddGroup.lift (l.comp j).range q

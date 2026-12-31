@@ -116,7 +116,7 @@ theorem interiorEnergyRHS_le_printed (M : ABKModel d) (n : ℤ) {s : ℝ}
     cubeBesovPositiveVectorSeminormTwo_nonneg_of_bddAbove _ s g
       hg.partialSeminorms_bddAbove
   have hsig : 0 ≤ (Annealed.sigmaBar M (n + 2) : ℝ)⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M (n + 2)).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M (n + 2)).property.le
   have hstep : Real.rpow s (-8 : ℝ) *
         ((Annealed.sigmaBar M (n + 2) : ℝ)⁻¹ *
           scaleNormalizedPositiveBesovVectorSeminormTwo
@@ -233,7 +233,7 @@ theorem ae_interiorCaccioppoliEnergy_harmonicSlot (d : ℕ) [NeZero d] :
   -- abbreviations
   have hs1 : s ≤ 1 := hsrange.2
   have hsig : (0 : ℝ) < (Annealed.sigmaBar M (n + 2) : ℝ) :=
-    (Annealed.sigmaBar M (n + 2)).2
+    (Annealed.sigmaBar M (n + 2)).property
   have hscale : (originCube d (n + 2)).scale - 1 = n + 1 := by
     change n + 2 - 1 = n + 1
     ring

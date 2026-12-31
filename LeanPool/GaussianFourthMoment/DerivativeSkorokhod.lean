@@ -362,7 +362,7 @@ private lemma eq_zero_of_integral_mul_admissible_eq_zero {H : Lp ℝ 2 γ^[ι]}
     (hH : ∀ φ : (ι → ℝ) → ℝ, IsAdmissibleObservable φ → ∫ x, H x * φ x ∂γ^[ι] = 0) : H = 0 := by
   apply (TauCeti.gaussianHermitePiBasis ℝ ι).repr.injective
   rw [map_zero]; ext a; rw [gaussianHermitePiBasis_repr_eq_integral_hermitePiFun]
-  simpa only [mul_comm, lp.coeFn_zero, Pi.zero_apply] using
+  simpa only [mul_comm, FunLike.coe_zero, Pi.zero_apply] using
     hH (hermitePiFun a) (isAdmissibleObservable_hermitePiFun a)
 private lemma integral_lp_add_mul (A B : Lp ℝ 2 γ^[ι]) {g : (ι → ℝ) → ℝ} (hg : MemLp g 2 γ^[ι]) :
     ∫ x, (A + B) x * g x ∂γ^[ι] = ∫ x, A x * g x ∂γ^[ι] + ∫ x, B x * g x ∂γ^[ι] := by

@@ -96,10 +96,10 @@ private theorem int_chain_isClosed_fixed_labels {k : ℕ} (a : Fin (k + 1) → �
   let z (p : T) := p.2.val.2
   have hx (i : Fin (k + 1)) : Continuous fun p : T => x p i := by
     exact (continuous_apply i).comp (continuous_fst.comp
-      (continuous_subtype_val.comp continuous_snd))
+      (continuous_subtypeVal.comp continuous_snd))
   have hz (i : Fin k) : Continuous fun p : T => z p i := by
     exact (continuous_apply i).comp (continuous_snd.comp
-      (continuous_subtype_val.comp continuous_snd))
+      (continuous_subtypeVal.comp continuous_snd))
   have hreach (i : Fin k) :
       IsClosed {p : T | intEpiReach (p.1.2 i) (x p i.castSucc) (x p i.succ)
         (z p i + γ * (x p i.succ - x p i.castSucc))} := by

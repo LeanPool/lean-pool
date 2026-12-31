@@ -56,9 +56,9 @@ public noncomputable def parentMaxNormalizedBlockResponseAtScale {d : ℕ}
     (a : CoeffOn (cubeDomain Q)) (a0 : Mat d) : ℝ≥0∞ := by
   classical
   exact (descendantsAtScale Q k).attach.sup fun R =>
-    normalizedBlockResponseEMaxOnCube R.1
+    normalizedBlockResponseEMaxOnCube R.val
       (a.restrictToSubcube
-        (openCubeSet_subset_of_mem_descendantsAtScale hk R.2)) a0
+        (openCubeSet_subset_of_mem_descendantsAtScale hk R.property)) a0
 
 /-- The extended nonnegative geometric weight formed from `1 - 3 ^ (-s*q)` and `3 ^ (-s*q*j)`. -/
 @[expose]
@@ -90,7 +90,7 @@ noncomputable def parentTruncatedHomogenizationErrorInfinityOneScalar
     (sigma0 : ℝ) (_hsigma0 : 0 < sigma0)
     (s : FractionalOrder) : ℝ≥0∞ :=
   parentTruncatedHomogenizationErrorInfinityFinite Q n hn a
-    (scalarMatrix (d := d) sigma0) s.1 1
+    (scalarMatrix (d := d) sigma0) s.val 1
 
 /-- The source-order, scalar-comparator, `q = 2` truncated response error. -/
 @[expose]
@@ -100,7 +100,7 @@ noncomputable def parentTruncatedHomogenizationErrorInfinityTwoScalar
     (sigma0 : ℝ) (_hsigma0 : 0 < sigma0)
     (s : FractionalOrder) : ℝ≥0∞ :=
   parentTruncatedHomogenizationErrorInfinityFinite Q n hn a
-    (scalarMatrix (d := d) sigma0) s.1 2
+    (scalarMatrix (d := d) sigma0) s.val 2
 
 /-- The canonical scalar-comparator parent response maximum at physical scale
 `k`.  This is the finite supremum over the descendants of `Q` at that scale,
@@ -111,9 +111,9 @@ noncomputable def parentTruncatedNormalizedBlockResponseScalarEMaxAtScale
     (a : CoeffOn (cubeDomain Q)) (sigma0 : ℝ) (_hsigma0 : 0 < sigma0) : ℝ≥0∞ := by
   classical
   exact (descendantsAtScale Q k).attach.sup fun R =>
-    normalizedBlockResponseEMaxOnCube R.1
+    normalizedBlockResponseEMaxOnCube R.val
       (a.restrictToSubcube
-        (openCubeSet_subset_of_mem_descendantsAtScale hk R.2))
+        (openCubeSet_subset_of_mem_descendantsAtScale hk R.property))
       (scalarMatrix (d := d) sigma0)
 
 /-- Exact series characterization of the canonical scalar `q = 1` truncated
@@ -124,8 +124,8 @@ theorem parentTruncatedHomogenizationErrorInfinityOneScalar_eq_tsum
     (s : FractionalOrder) :
     parentTruncatedHomogenizationErrorInfinityOneScalar Q n hn a sigma0 hsigma0 s =
       ∑' j : ℕ,
-        (ENNReal.ofReal (1 - Real.rpow 3 (-s.1)) *
-          ENNReal.ofReal (Real.rpow 3 (-s.1 * (j : ℝ)))) *
+        (ENNReal.ofReal (1 - Real.rpow 3 (-s.val)) *
+          ENNReal.ofReal (Real.rpow 3 (-s.val * (j : ℝ)))) *
         (parentTruncatedNormalizedBlockResponseScalarEMaxAtScale Q
           (n - (j : ℤ)) (by omega) a sigma0 hsigma0) ^ (1 / 2 : ℝ) := by
   simp [parentTruncatedHomogenizationErrorInfinityOneScalar,
@@ -142,8 +142,8 @@ theorem parentTruncatedHomogenizationErrorInfinityTwoScalar_eq_tsum
     (s : FractionalOrder) :
     parentTruncatedHomogenizationErrorInfinityTwoScalar Q n hn a sigma0 hsigma0 s =
       (∑' j : ℕ,
-        (ENNReal.ofReal (1 - Real.rpow 3 (-s.1 * 2)) *
-          ENNReal.ofReal (Real.rpow 3 (-s.1 * 2 * (j : ℝ)))) *
+        (ENNReal.ofReal (1 - Real.rpow 3 (-s.val * 2)) *
+          ENNReal.ofReal (Real.rpow 3 (-s.val * 2 * (j : ℝ)))) *
         parentTruncatedNormalizedBlockResponseScalarEMaxAtScale Q
           (n - (j : ℤ)) (by omega) a sigma0 hsigma0) ^ (1 / 2 : ℝ) := by
   norm_num [parentTruncatedHomogenizationErrorInfinityTwoScalar,

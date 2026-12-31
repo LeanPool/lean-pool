@@ -176,7 +176,7 @@ private theorem star_eq_completed_fan
     (o : ℕ → ↑(halfEdges H γ v))
     (hreach : ∀ (k : ↑(halfEdges H γ v)), ∃ i < d, o i = k)
     (a : ↑(halfEdges H γ v) → Set S)
-    (ha : ∀ k, a k = k.1.1)
+    (ha : ∀ k, a k = k.val.1)
     (hEk : ∀ (k : ↑(halfEdges H γ v)), a k ∈ H.E)
     (hvk : ∀ (k : ↑(halfEdges H γ v)), v ∈ closure (a k))
     (e : ℕ) (hed : d = e + 2)
@@ -393,11 +393,11 @@ theorem star_isOpenDisc {v : S} (hv : v ∈ V₀) : IsOpenDisc (star (radialUnio
     have h1 : d = 1 := by omega
     have : o 1 = k₀ := h1 ▸ hod
     exact IsSectors.next_ne hsec k₀ ((hosucc 0).symm.trans this)
-  let a : halfEdges H γ v → Set S := fun k => k.1.1
-  have hEk : ∀ k, a k ∈ H.E := fun k => k.2.1
+  let a : halfEdges H γ v → Set S := fun k => k.val.1
+  have hEk : ∀ k, a k ∈ H.E := fun k => k.property.1
   have hvk : ∀ k, v ∈ closure (a k) := fun k => by
-    have := end_mem_closure hγ k.2.1 k.1.2
-    rwa [k.2.2] at this
+    have := end_mem_closure hγ k.property.1 k.val.2
+    rwa [k.property.2] at this
   have hRk : ∀ k, ρ k ∈ H.R := IsCorners.region hcor
   have hleft : ∀ k, a (next k) ⊆ closure (ρ k) := IsCorners.left hcor
   have hright : ∀ k, a (next k) ⊆ closure (ρ (next k)) := IsCorners.right hcor

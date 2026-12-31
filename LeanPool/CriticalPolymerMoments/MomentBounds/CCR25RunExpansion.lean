@@ -216,7 +216,7 @@ theorem ccr25RunChoicesOfPartitionSequence_mem_piFinset {h n : ℕ}
     Finset.mem_powerset.mpr hSsubset
   have hSchaos : S ∈ ccr25NonemptyChaosSubsets n := by
     apply Finset.mem_erase.mpr
-    exact ⟨Finset.nonempty_iff_ne_empty.mp hSNonempty, hSpowerset⟩
+    exact ⟨Finset.ne_empty_iff_nonempty.mpr hSNonempty, hSpowerset⟩
   have hpair : (S, paths i) ∈ ccr25NonemptyChaosSubsets n ×ˢ Finset.univ :=
     Finset.mem_product.mpr ⟨hSchaos, Finset.mem_univ _⟩
   simpa [ccr25RunChoicesOfPartitionSequence, ccr25CenteredChaosIndices, S] using hpair
@@ -722,7 +722,7 @@ theorem chaosOccurrenceUnion_eq_biUnion_runTimeCoordinates {h n : ℕ}
     have hsubsetMem : (choices i).1 ∈ ccr25NonemptyChaosSubsets n :=
       (Finset.mem_product.mp hcpair).1
     have hsubsetPow : (choices i).1 ∈ Finset.powerset (Finset.Icc 1 n) :=
-      (Finset.mem_erase.mp (by simpa [ccr25NonemptyChaosSubsets] using hsubsetMem)).2
+      (Finset.mem_erase.mp (by simpa only [ccr25NonemptyChaosSubsets] using hsubsetMem)).2
     unfold ccr25RunReplicaChaosCoordinateSets ccr25ChaosCoordinates at hzi
     obtain ⟨t, ht, hcoord⟩ := Finset.mem_image.mp hzi
     have htIcc : t ∈ Finset.Icc 1 n := Finset.mem_powerset.mp hsubsetPow ht
@@ -892,7 +892,7 @@ theorem ccr25RunTimePartition_fullSupport_of_noSingleton {h n : ℕ}
         (Finset.powerset (Finset.Icc 1 n)).erase ∅ := by
       simpa [ccr25NonemptyChaosSubsets] using hsubset
     exact (Finset.mem_erase.mp hmem).1
-  obtain ⟨t, ht⟩ := Finset.nonempty_iff_ne_empty.mpr hsubsetNe
+  obtain ⟨t, ht⟩ := Finset.ne_empty_iff_nonempty.mp hsubsetNe
   have hblock := (ccr25RunTimePartition_active_iff_inCollisionBlock
     a t w choices hnoSingleton i).1 ht
   exact ⟨t, ht, hblock⟩
@@ -926,7 +926,7 @@ theorem ccr25RunTimePartitionSequence_mem_fullSupport {h n : ℕ}
   have hsubset : (choices i).1 ∈ ccr25NonemptyChaosSubsets n :=
     (Finset.mem_product.mp hprod).1
   have hsubsetPow : (choices i).1 ∈ Finset.powerset (Finset.Icc 1 n) :=
-    (Finset.mem_erase.mp (by simpa [ccr25NonemptyChaosSubsets] using hsubset)).2
+    (Finset.mem_erase.mp (by simpa only [ccr25NonemptyChaosSubsets] using hsubset)).2
   have htIcc : t ∈ Finset.Icc 1 n := Finset.mem_powerset.mp hsubsetPow ht
   have htBounds := Finset.mem_Icc.mp htIcc
   let k : Fin n := ⟨t - 1, by omega⟩
@@ -961,7 +961,7 @@ theorem ccr25RunChoicesOfPartitionSequence_timePartitionSequence_eq {h n : ℕ}
       have hcnonempty : (choices i).1 ∈ ccr25NonemptyChaosSubsets n :=
         (Finset.mem_product.mp hcpair).1
       exact (Finset.mem_erase.mp
-        (by simpa [ccr25NonemptyChaosSubsets] using hcnonempty)).2
+        (by simpa only [ccr25NonemptyChaosSubsets] using hcnonempty)).2
     ext t
     constructor
     · intro ht

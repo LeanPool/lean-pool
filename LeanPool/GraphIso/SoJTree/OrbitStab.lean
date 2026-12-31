@@ -51,8 +51,8 @@ theorem exists_idxActHom (L : List O) (hL : L.Nodup) (hcl : ∀ (h : H), ∀ x �
   classical
   let e : Fin L.length ≃ {x // x ∈ L} := List.Nodup.getEquiv L hL
   let σ : H → Perm {x // x ∈ L} := fun h =>
-    { toFun := fun x => ⟨h • x.1, hcl h _ x.2⟩
-      invFun := fun x => ⟨h⁻¹ • x.1, hcl h⁻¹ _ x.2⟩
+    { toFun := fun x => ⟨h • x.val, hcl h _ x.property⟩
+      invFun := fun x => ⟨h⁻¹ • x.val, hcl h⁻¹ _ x.property⟩
       left_inv := fun x => by simp
       right_inv := fun x => by simp }
   refine ⟨{ toFun := fun h => e.symm.permCongr (σ h)
@@ -65,7 +65,7 @@ theorem exists_idxActHom (L : List O) (hL : L.Nodup) (hcl : ∀ (h : H), ∀ x �
     simp [σ, Equiv.permCongr_apply, mul_smul]
   · intro h j
     simp only [MonoidHom.coe_mk, OneHom.coe_mk, Equiv.permCongr_apply, Equiv.symm_symm]
-    have : ∀ x : {x // x ∈ L}, L.get (e.symm x) = x.1 := fun x => by
+    have : ∀ x : {x // x ∈ L}, L.get (e.symm x) = x.val := fun x => by
       simp [e, List.Nodup.getEquiv]
     rw [this]
     simp [σ, e, List.Nodup.getEquiv]
@@ -112,7 +112,7 @@ theorem os_extHom_injective : Function.Injective (osExtHom ρ) := by
   apply Subtype.ext
   ext y
   have := congrArg (fun π : Perm (Fin (N + r)) => (π (Fin.castAdd _ y)).val) hgh
-  simpa [os_extHom_lt ρ _ (show (Fin.castAdd r y).val < N from y.2)] using this
+  simpa [os_extHom_lt ρ _ (show (Fin.castAdd r y).val < N from y.isLt)] using this
 
 /-- The extension fixes the point `N + j` exactly when `ρ g` fixes `j`. -/
 theorem os_extHom_fix_iff (g : G) {j : ℕ} (hj : j < r) :
@@ -154,9 +154,9 @@ theorem os_get_invArr {r : ℕ} {img : List ℕ} {π : Perm (Fin r)}
     have := π.injective (Fin.ext e)
     simpa using this
   have hmem : (j, k.val) ∈ (List.range r).map fun j => (get img.toArray j, j) := by
-    refine List.mem_map.2 ⟨k.val, List.mem_range.2 k.2, Prod.ext ?_ rfl⟩
+    refine List.mem_map.2 ⟨k.val, List.mem_range.2 k.isLt, Prod.ext ?_ rfl⟩
     change get img.toArray k.val = j
-    rw [get_toArray, himg k.val k.2]
+    rw [get_toArray, himg k.val k.isLt]
     simp [hk]
   have h := getElem?_applyWrites_of_mem (a := .nat) (Array.replicate r 0) hnd hmem
     (by simpa using hj)
@@ -394,6 +394,38 @@ def extIdxGensProg (N r : var .nat) (gs : var Ty.gens) (imgs : var (.list (.list
   mapList is fun i => .bind (.op2 .arrayGet ga i) fun g => .bind (.op2 .arrayGet ia i) fun img =>
     extendIdxProg N r img g
 
+/-- The stabilizer of the point `N` in the extended group pulls back to that of index `0`. -/
+private theorem os_comap_pointStab {N r : ℕ} {G : Subgroup (Perm (Fin N))} (ρ : G →* Perm (Fin r))
+    (hr : 0 < r) (hk : N < N + r) :
+    (pointStab (osExtHom ρ).range ⟨N, hk⟩).comap (osExtHom ρ) =
+      (MulAction.stabilizer (Perm (Fin r)) (⟨0, hr⟩ : Fin r)).comap ρ := by
+  ext g
+  rw [Subgroup.mem_comap, mem_pointStab, Subgroup.mem_comap, MulAction.mem_stabilizer_iff,
+    Perm.smul_def]
+  have hfix : osExtHom ρ g ⟨N, hk⟩ = ⟨N, hk⟩ ↔ ρ g ⟨0, hr⟩ = ⟨0, hr⟩ := os_extHom_fix_iff ρ g hr
+  constructor
+  · rintro ⟨-, h⟩
+    exact hfix.1 h
+  · intro h
+    exact ⟨⟨g, rfl⟩, hfix.2 h⟩
+
+/-- The orbit of the point `N` under the extended group has at most `r` points. -/
+private theorem os_length_orbit_le {N r : ℕ} {G : Subgroup (Perm (Fin N))} (ρ : G →* Perm (Fin r))
+    {E : Subgroup (Perm (Fin (N + r)))} (hE : E = (osExtHom ρ).range) {l : List ℕ}
+    (hnd : l.Nodup) (hl : ∀ j ∈ l, SameOrbit E N j) : l.length ≤ r := by
+  have hsub : l.toFinset ⊆ Finset.Ico N (N + r) := by
+    intro j hj
+    rw [List.mem_toFinset] at hj
+    obtain ⟨hi', hj', p, hp, hpu⟩ := hl j hj
+    have hp' : p ∈ (osExtHom ρ).range := hE ▸ hp
+    obtain ⟨g, hgp⟩ := hp'
+    have hv := congrArg Fin.val hpu
+    rw [← hgp, os_extHom_ge ρ g (show N ≤ N by omega)] at hv
+    exact Finset.mem_Ico.2 ⟨by simp at hv; omega, hj'⟩
+  have := Finset.card_le_card hsub
+  rw [List.toFinset_card_of_nodup hnd, Nat.card_Ico] at this
+  omega
+
 /-- **The stabilizer of index `0` of a listed orbit, with coset representatives**: extend the
 generators by their index maps, generate at degree `N + r`, the backend's stabilizer and
 transversal of the point `N`, truncate. -/
@@ -550,31 +582,23 @@ generators `gs` of `G` at degree `N`, a homomorphism `ρ : G →* Perm (Fin r)` 
 index maps `imgs` of the generators under `ρ`, the result is the preimage under `ρ` of the
 stabilizer of `0`, given by valid generators, together with at most `r` valid coset
 representatives covering `G`. -/
-theorem RunsWithin.orbitStabProg (hO : MeetsContractOn DV orbitStabOps X.O)
-    (hPre : ∀ op x, orbitStabOps op → GroupPre DV op x → X.Pre op x)
-    {N r : ℕ} {gs : GensData} {imgs : List (List ℕ)} (hgs : GensData.AllValid N gs) (hr : 0 < r)
-    (ρ : GensData.denote N gs →* Perm (Fin r)) (himg : IsIdxMaps ρ imgs)
-    (hlen : ∀ i < gs.length, (imgs.getD i []).length ≤ r) {Bge Bst Btr Bgt : ℕ}
-    (hBge : X.B.call GroupOp.generate (N + r, osExtGens N r gs imgs)
-      (osGroup X.O N r gs imgs) ≤ Bge)
-    (hBst : X.B.call GroupOp.stabilizer (osGroup X.O N r gs imgs, N)
-      (osStab X.O N r gs imgs) ≤ Bst)
-    (hBtr : X.B.call GroupOp.orbitTransversal (osGroup X.O N r gs imgs, N)
-      (osTrans X.O N r gs imgs) ≤ Btr)
-    (hBgt : X.B.call GroupOp.generate (N, (osStab X.O N r gs imgs).2.1.map (PermData.truncTo N))
-      (orbitStabModel X.O N r gs imgs).1 ≤ Bgt) :
-    RunsWithin X body (SoJTree.orbitStabProg N r gs imgs) (orbitStabModel X.O N r gs imgs)
-        (orbitStabCost N r gs.length imgs.length (osStab X.O N r gs imgs).2.1.length
-          (osTrans X.O N r gs imgs).length Bge Bst Btr Bgt) ∧
-      (orbitStabModel X.O N r gs imgs).1.1 = N ∧
-      GroupValid DV N (orbitStabModel X.O N r gs imgs).1.2.1
-        (orbitStabModel X.O N r gs imgs).1.2.2 ∧
-      GensData.denote N (orbitStabModel X.O N r gs imgs).1.2.1 =
-        ((MulAction.stabilizer (Perm (Fin r)) (⟨0, hr⟩ : Fin r)).comap ρ).map
-          (GensData.denote N gs).subtype ∧
-      (∀ x ∈ (orbitStabModel X.O N r gs imgs).2, PermData.Valid N x) ∧
-      IsLeftCover (GensData.denote N gs) (GensData.denote N (orbitStabModel X.O N r gs imgs).1.2.1)
-        (fun i : Fin (orbitStabModel X.O N r gs imgs).2.length =>
+theorem RunsWithin.orbitStabProg (hO : MeetsContractOn DV orbitStabOps X.O) (hPre : ∀ op x,
+    orbitStabOps op → GroupPre DV op x → X.Pre op x) {N r : ℕ} {gs : GensData} {imgs : List (List
+    ℕ)} (hgs : GensData.AllValid N gs) (hr : 0 < r) (ρ : GensData.denote N gs →* Perm (Fin r))
+    (himg : IsIdxMaps ρ imgs) (hlen : ∀ i < gs.length, (imgs.getD i []).length ≤ r) {Bge Bst Btr
+    Bgt : ℕ} (hBge : X.B.call GroupOp.generate (N + r, osExtGens N r gs imgs) (osGroup X.O N r gs
+    imgs) ≤ Bge) (hBst : X.B.call GroupOp.stabilizer (osGroup X.O N r gs imgs, N) (osStab X.O N r
+    gs imgs) ≤ Bst) (hBtr : X.B.call GroupOp.orbitTransversal (osGroup X.O N r gs imgs, N)
+    (osTrans X.O N r gs imgs) ≤ Btr) (hBgt : X.B.call GroupOp.generate (N, (osStab X.O N r gs
+    imgs).2.1.map (PermData.truncTo N)) (orbitStabModel X.O N r gs imgs).1 ≤ Bgt) : RunsWithin X
+    body (SoJTree.orbitStabProg N r gs imgs) (orbitStabModel X.O N r gs imgs) (orbitStabCost N r
+    gs.length imgs.length (osStab X.O N r gs imgs).2.1.length (osTrans X.O N r gs imgs).length Bge
+    Bst Btr Bgt) ∧ (orbitStabModel X.O N r gs imgs).1.1 = N ∧ GroupValid DV N (orbitStabModel X.O
+    N r gs imgs).1.2.1 (orbitStabModel X.O N r gs imgs).1.2.2 ∧ GensData.denote N (orbitStabModel
+    X.O N r gs imgs).1.2.1 = ((MulAction.stabilizer (Perm (Fin r)) (⟨0, hr⟩ : Fin r)).comap ρ).map
+    (GensData.denote N gs).subtype ∧ (∀ x ∈ (orbitStabModel X.O N r gs imgs).2, PermData.Valid N
+    x) ∧ IsLeftCover (GensData.denote N gs) (GensData.denote N (orbitStabModel X.O N r gs
+    imgs).1.2.1) (fun i : Fin (orbitStabModel X.O N r gs imgs).2.length =>
           PermData.denote N ((orbitStabModel X.O N r gs imgs).2.get i)) ∧
       (orbitStabModel X.O N r gs imgs).2.length ≤ r := by
   have hk : N < N + r := by omega
@@ -630,24 +654,10 @@ theorem RunsWithin.orbitStabProg (hO : MeetsContractOn DV orbitStabOps X.O)
     rw [orbitStabModel, hSm, hTm]
     exact congrArg (fun z => (z, tr.map fun vr => PermData.truncTo N vr.2)) hH
   -- the denotation of the stabilizer
-  have hHden' : GensData.denote N hs =
-      ((pointStab (osExtHom ρ).range ⟨N, hk⟩).comap (osExtHom ρ)).map
-        (GensData.denote N gs).subtype := by
+  have hHden' : GensData.denote N hs = ((pointStab (osExtHom ρ).range ⟨N, hk⟩).comap (osExtHom
+      ρ)).map (GensData.denote N gs).subtype := by
     change GensData.denote N hs = GensData.denote N (ses.map (PermData.truncTo N)) at hHden
     rw [hHden, htden, hSden', hE]
-  have hcomap : (pointStab (osExtHom ρ).range ⟨N, hk⟩).comap (osExtHom ρ) =
-      (MulAction.stabilizer (Perm (Fin r)) (⟨0, hr⟩ : Fin r)).comap ρ := by
-    ext g
-    rw [Subgroup.mem_comap, mem_pointStab, Subgroup.mem_comap, MulAction.mem_stabilizer_iff,
-      Perm.smul_def]
-    have hfix : osExtHom ρ g ⟨N, hk⟩ = ⟨N, hk⟩ ↔ ρ g ⟨0, hr⟩ = ⟨0, hr⟩ :=
-      os_extHom_fix_iff ρ g hr
-    constructor
-    · rintro ⟨-, h⟩
-      exact hfix.1 h
-    · intro h
-      exact ⟨⟨g, rfl⟩, hfix.2 h⟩
-  -- the representatives
   have hrep : ∀ vr ∈ tr, ∃ g : GensData.denote N gs,
       osExtHom ρ g = PermData.denote (N + r) vr.2 ∧ PermData.Valid N (PermData.truncTo N vr.2) ∧
         PermData.denote N (PermData.truncTo N vr.2) = g := by
@@ -655,18 +665,8 @@ theorem RunsWithin.orbitStabProg (hO : MeetsContractOn DV orbitStabOps X.O)
     obtain ⟨hvv, hvE, -⟩ := htr vr hvr
     exact os_truncTo_of_mem_range ρ hvv (hE ▸ hvE)
   have hcard : tr.length ≤ r := by
-    have hsub : (tr.map Prod.fst).toFinset ⊆ Finset.Ico N (N + r) := by
-      intro j hj
-      rw [List.mem_toFinset] at hj
-      obtain ⟨hi', hj', p, hp, hpu⟩ := (hfst j).1 hj
-      have hp' : p ∈ (osExtHom ρ).range := hE ▸ hp
-      obtain ⟨g, hgp⟩ := hp'
-      have hv := congrArg Fin.val hpu
-      rw [← hgp, os_extHom_ge ρ g (show N ≤ N by omega)] at hv
-      exact Finset.mem_Ico.2 ⟨by simp at hv; omega, hj'⟩
-    have := Finset.card_le_card hsub
-    rw [List.toFinset_card_of_nodup hnd, Nat.card_Ico, List.length_map] at this
-    omega
+    have h := os_length_orbit_le ρ hE hnd fun j hj => (hfst j).1 hj
+    rwa [List.length_map] at h
   rw [hmodel]
   refine ⟨?_, rfl, hHv, ?_, ?_, ?_, ?_⟩
   · -- the run and its cost
@@ -747,7 +747,7 @@ theorem RunsWithin.orbitStabProg (hO : MeetsContractOn DV orbitStabOps X.O)
       nlinarith
   · -- the denotation
     change GensData.denote N hs = _
-    rw [hHden', hcomap]
+    rw [hHden', os_comap_pointStab ρ hr]
   · -- valid representatives
     intro x hx
     obtain ⟨vr, hvr, rfl⟩ := List.mem_map.1 hx
@@ -759,10 +759,10 @@ theorem RunsWithin.orbitStabProg (hO : MeetsContractOn DV orbitStabOps X.O)
       obtain ⟨vr, hvr, hvre⟩ := List.mem_map.1 hx
       obtain ⟨g, -, -, hgd⟩ := hrep vr hvr
       rw [← hvre, hgd]
-      exact g.2
+      exact g.property
     · set v := (osExtHom ρ ⟨g, hg⟩ ⟨N, hk⟩).val with hv_def
       have hso : SameOrbit (GensData.denote (N + r) egs) N v := by
-        refine ⟨hk, (osExtHom ρ ⟨g, hg⟩ ⟨N, hk⟩).2, osExtHom ρ ⟨g, hg⟩, ?_, rfl⟩
+        refine ⟨hk, (osExtHom ρ ⟨g, hg⟩ ⟨N, hk⟩).isLt, osExtHom ρ ⟨g, hg⟩, ?_, rfl⟩
         rw [hE]
         exact ⟨_, rfl⟩
       obtain ⟨vr, hvr, hvr1⟩ := List.mem_map.1 ((hfst v).2 hso)
@@ -776,8 +776,7 @@ theorem RunsWithin.orbitStabProg (hO : MeetsContractOn DV orbitStabOps X.O)
       refine ⟨gr⁻¹ * ⟨g, hg⟩, ?_, rfl⟩
       rw [SetLike.mem_coe, Subgroup.mem_comap, mem_pointStab]
       refine ⟨⟨_, rfl⟩, ?_⟩
-      rw [map_mul, map_inv, Perm.mul_apply, Perm.inv_eq_iff_eq, hgr,
-        PermData.denote_apply hvv]
+      rw [map_mul, map_inv, Perm.mul_apply, Perm.inv_eq_iff_eq, hgr, PermData.denote_apply hvv]
       apply Fin.ext
       change v = get vr.2.1 N
       rw [hvu, hvr1]

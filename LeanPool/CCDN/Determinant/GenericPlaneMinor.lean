@@ -48,27 +48,27 @@ theorem irreducible_map_of_smooth_plane_point
     Irreducible (MvPolynomial.map (algebraMap K L) f) := by
   let I : Ideal (MvPolynomial (Fin 2) K) := Ideal.span {f}
   let J : Ideal (L ⊗[K] MvPolynomial (Fin 2) K) :=
-    I.map Algebra.TensorProduct.includeRight
+    I.map Algebra.TensorProduct.includeRight.toRingHom
   let e := Algebra.TensorProduct.tensorQuotientEquiv (R := K) L
     (MvPolynomial (Fin 2) K) L I
   have : IsDomain (L ⊗[K] (MvPolynomial (Fin 2) K ⧸ I)) :=
     isDomain_tensor_plane_quotient_of_smooth_point f hf z j hz hj
   have : IsDomain ((L ⊗[K] MvPolynomial (Fin 2) K) ⧸ J) :=
     Function.Injective.isDomain e.symm e.symm.injective
-  have : J.IsPrime := (Ideal.Quotient.isDomain_iff_prime J).mp inferInstance
+  let _ : J.IsPrime := (Ideal.Quotient.isDomain_iff_prime J).mp inferInstance
   let E := MvPolynomial.algebraTensorAlgEquiv (σ := Fin 2) K L
-  have hmap : J.map E = Ideal.span {MvPolynomial.map (algebraMap K L) f} := by
+  have hmap : J.map E.toRingHom = Ideal.span {MvPolynomial.map (algebraMap K L) f} := by
     simp only [J, I, Ideal.map_span, Set.image_singleton]
     congr 1
     change {E (1 ⊗ₜ[K] f)} = _
     simp [E]
-  have hp : (Ideal.span {MvPolynomial.map (algebraMap K L) f}).IsPrime := by
-    rw [← hmap]
-    infer_instance
   have hne : MvPolynomial.map (algebraMap K L) f ≠ 0 := by
     exact (map_ne_zero_iff _ (MvPolynomial.map_injective _ (algebraMap K L).injective)).mpr
       hf.ne_zero
-  exact ((Ideal.span_singleton_prime hne).mp hp).irreducible
+  have hp' : (J.map E.toRingHom).IsPrime := by
+    exact Ideal.map_isPrime_of_equiv E.toRingEquiv
+  rw [hmap] at hp'
+  exact ((Ideal.span_singleton_prime hne).mp hp').irreducible
 
 end
 end CCDN

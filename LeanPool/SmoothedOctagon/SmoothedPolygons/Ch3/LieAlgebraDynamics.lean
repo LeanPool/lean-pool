@@ -146,7 +146,7 @@ private lemma algA_LB_of_lipschitzOnWith {f : ℝ → ℝ} {K : NNReal} {T : ℝ
   have h := hf.dist_le_mul τ hτ 0 ⟨le_rfl, hT⟩
   rw [Real.dist_eq, Real.dist_eq, sub_zero, abs_of_nonneg hτ.1] at h
   have h1 := abs_sub_abs_le_abs_sub (f τ) (f 0)
-  have h2 : (K : ℝ) * τ ≤ K * T := mul_le_mul_of_nonneg_left hτ.2 K.2
+  have h2 : (K : ℝ) * τ ≤ K * T := mul_le_mul_of_nonneg_left hτ.2 K.val_nonneg
   linarith
 
 /-- `X = g⁻¹g'` is Lipschitz on `[0, t_f]` when `g'` is and `det g = 1`: on `[0, t_f]`,

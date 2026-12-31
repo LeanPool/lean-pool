@@ -11,6 +11,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
 public import Mathlib.NumberTheory.Padics.ProperSpace
 public import Mathlib.NumberTheory.Padics.RingHoms
+public import Mathlib.LinearAlgebra.Matrix.Diagonal
 
 /-! # Pushforward of Haar measure under linear maps -/
 
@@ -69,11 +70,11 @@ private theorem ball_count :
   have sub {x} {i} (h : x ∈ S i) : ‖x‖ ≤ 1 := by
     nth_rw 1 [← sub_add_cancel x i]
     refine (Padic.nonarchimedean ..).trans (max_le ((hh _).mpr h).le ?_)
-    simpa using (show ‖(((i : ℤ_[p]) : ℚ_[p]))‖ ≤ 1 from (i : ℤ_[p]).2)
+    simpa using (show ‖(((i : ℤ_[p]) : ℚ_[p]))‖ ≤ 1 from (i : ℤ_[p]).property)
   have dj : Pairwise (Function.onFun Disjoint (fun i : Fin p => S i)) := by
     intro i j h
     exact disjoint_left.mpr fun {x} hi hj =>
-      h (Fin.ext ((hex x (sub hi)).unique ⟨i.2, hi⟩ ⟨j.2, hj⟩))
+      h (Fin.ext ((hex x (sub hi)).unique ⟨i.isLt, hi⟩ ⟨j.isLt, hj⟩))
   have union : closedBall 0 1 = ⋃ i : Fin p, S i := by
     ext x
     rw [mem_closedBall_zero_iff, mem_iUnion]
@@ -145,7 +146,7 @@ private theorem smul_map_diagonal_volume_pi [DecidableEq ι] {D : ι → ℚ_[p]
       Set.pi Set.univ fun i : ι => (D i * ·) ⁻¹' s i := by
     ext f
     simp only [LinearMap.coe_proj, smul_eq_mul, LinearMap.smul_apply, mem_univ_pi,
-      mem_preimage, LinearMap.pi_apply, diagonal_toLin']
+      mem_preimage, LinearMap.pi_apply, toLin'_apply', mulVecLin_diagonal]
   have B : ∀ i, ENNReal.ofReal (norm (D i)) * volume ((D i * ·) ⁻¹' s i) = volume (s i) := by
     intro i
     have A : D i ≠ 0 := by
@@ -191,7 +192,8 @@ private theorem map_matrix_volume_pi_eq_smul_volume_pi [DecidableEq ι] {M : Mat
     simp_rw [Matrix.TransvectionStruct.det, _root_.inv_one, norm_one, ENNReal.ofReal_one, one_smul,
       (volume_preserving_transvectionStruct _).map_eq]
   · intro A B _ _ IHA IHB
-    rw [toLin'_mul, det_mul, LinearMap.coe_comp, ← Measure.map_map, IHB, Measure.map_smul, IHA,
+    simp only [toLin'_apply'] at IHA IHB ⊢
+    rw [mulVecLin_mul, det_mul, LinearMap.coe_comp, ← Measure.map_map, IHB, Measure.map_smul, IHA,
       smul_smul, ← ENNReal.ofReal_mul (norm_nonneg _), ← norm_mul, mul_comm, mul_inv]
     all_goals
       first
@@ -205,7 +207,7 @@ private theorem map_linearMap_volume_pi_eq_smul_volume_pi {f : (ι → ℚ_[p]) 
     -- this is deduced from the matrix case
     let M := LinearMap.toMatrix' f
     have A : LinearMap.det f = det M := by simp only [M, LinearMap.det_toMatrix']
-    have B : f = toLin' M := by simp only [M, toLin'_toMatrix']
+    have B : f = toLin' M := by simp only [M, toLin'_apply', LinearMap.mulVecLin_toMatrix']
     rw [A, B]
     apply map_matrix_volume_pi_eq_smul_volume_pi
     rwa [A] at hf
@@ -237,9 +239,9 @@ instance (p : ℕ) [Fact p.Prime] : JacGround ℚ_[p] where
   rw [← gdet] at hf ⊢
   have fg : f = (e.symm : (ι → ℚ_[p]) →ₗ[ℚ_[p]] E).comp (g.comp (e : E →ₗ[ℚ_[p]] ι → ℚ_[p])) := by
     ext x
-    simp only [LinearEquiv.coe_coe, Function.comp_apply, LinearMap.coe_comp,
+    simp only [LinearEquiv.coe_toLinearMap, Function.comp_apply, LinearMap.coe_comp,
       LinearEquiv.symm_apply_apply, hg]
-  simp only [fg, LinearEquiv.coe_coe, LinearMap.coe_comp]
+  simp only [fg, LinearEquiv.coe_toLinearMap, LinearMap.coe_comp]
   have Ce : Continuous e := (e : E →ₗ[ℚ_[p]] ι → ℚ_[p]).continuous_of_finiteDimensional
   have Cg : Continuous g := LinearMap.continuous_of_finiteDimensional g
   have Cesymm : Continuous e.symm :=

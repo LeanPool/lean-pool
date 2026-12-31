@@ -82,7 +82,7 @@ theorem matrixOperatorNorm_le_localCubeControl
   calc
     HCPolySupport.Book.Ch02.matrixOperatorNorm (j x) =
         HCPolySupport.Book.Ch02.matrixOperatorNorm
-          ((ShellField.spatialScale r j) y.1) := by
+          ((ShellField.spatialScale r j) y.val) := by
       rw [ShellField.spatialScale_apply]
       congr 2
       dsimp [y]
@@ -106,11 +106,11 @@ theorem localCubeControl_le_of_pointwise
   | none => exact hC_nonneg
   | some x =>
       let r : ℝ := cubeScaleFactor (originCube d ell)
-      have hx : r • x.1 ∈ openCubeSet (originCube d ell) := by
+      have hx : r • x.val ∈ openCubeSet (originCube d ell) := by
         rw [openCubeSet_originCube_eq_smul_originCube_zero, Set.mem_smul_set]
-        exact ⟨x.1, x.2, rfl⟩
+        exact ⟨x.val, x.property, rfl⟩
       change HCPolySupport.Book.Ch02.matrixOperatorNorm
-          ((ShellField.spatialScale r j) x.1) ≤ C
+          ((ShellField.spatialScale r j) x.val) ≤ C
       rw [ShellField.spatialScale_apply]
       exact hC _ hx
 

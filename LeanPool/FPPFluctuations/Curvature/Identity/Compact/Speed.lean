@@ -24,7 +24,7 @@ open CurvatureVariance FPPLattice
 
 /-- A nonnegative tangent remainder and strict convexity give a uniform positive angular gap. -/
 theorem compact_profileK_angular_gap (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (hK : ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ w : ℝ, 0 ≤ profileK μ t 1 w)
     {u : ℝ} (hu : 0 < u) (hu' : u ≤ 1) :
     ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ l w : ℝ, 0 < l → u * l ≤ |w| →

@@ -213,8 +213,8 @@ theorem step3 (hΩc : IsConnected (Ω : Set X))
       (∃ U : ℕ → W, Solves U) ∧
         ∀ U : ℕ → W, Solves U →
           StrictApproximation Ω hΩb hΩL p P a μ ℒ g μh (fun _ => ℒ) (fun _ => g) U := by
-    exact ⟨⟨fun j => family.1 (h j) (hh j), fun j => family.2.1 (h j) (hh j)⟩,
-      family.2.2 h hh ht⟩
+    exact ⟨⟨fun j => family.val (h j) (hh j), fun j => family.property.1 (h j) (hh j)⟩,
+      family.property.2 h hh ht⟩
   let h (j : ℕ) := 1 / ((j : ℝ) + 1)
   have hh (j : ℕ) : 0 < h j := by dsimp [h]; positivity
   obtain ⟨⟨U, hU⟩, hstrict⟩ := hsmooth h hh tendsto_one_div_add_atTop_nhds_zero_nat

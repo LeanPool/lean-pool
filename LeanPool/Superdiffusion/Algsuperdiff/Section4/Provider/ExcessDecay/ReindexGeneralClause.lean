@@ -124,87 +124,55 @@ theorem sigma_window_move {p q q' r Y Y' K : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
 
 The sigma conversion and two window moves are proved once; the two display
 interfaces specialize the supplied slack terms to their respective weights. -/
-theorem exists_generalClauseReal_frontierEmpty_with_slack (d : ℕ) :
-    ∃ C : ℝ, 0 < C ∧
-      ∀ (M : ABKModel d) (s : ℝ), s ∈ Set.Icc (64 * M.gamma) 1 →
-        M.gamma ≤ C⁻¹ * Disorder.cstar M ^ (10 : ℕ) →
-        M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤
-            Real.rpow (s / 8) (3 / 2 : ℝ) * Disorder.cstar M ^ (2 : ℕ) * (1 / 2) →
-        ∀ hs : 0 < s,
-        ∀ L m n : ℤ, m ≤ L → n + 3 ≤ m →
-          ∀ x z : HCPolySupport.Vec d,
-            x ∈ HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
-            z ∈ HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
-            (fun y => x + y) '' HCPolySupport.openCubeSet (HCPolySupport.originCube d n) ⊆
-              ((fun y => z + y) ''
-                  HCPolySupport.openCubeSet (HCPolySupport.originCube d (n + 1))) ∩
-                HCPolySupport.openCubeSet (HCPolySupport.originCube d m) →
-            (((fun y' => z + y') ''
-                    HCPolySupport.openCubeSet (HCPolySupport.originCube d (n + 2))) ∩
-                  frontier (HCPolySupport.openCubeSet (HCPolySupport.originCube d m)) =
-                ∅) →
-            ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,
-              omega ∈ Algsuperdiff.Frozen.Section4.goodEventAt M
-                  (Algsuperdiff.Section4.Support.cgEllipLowerConstant d) (n + 3) z
-                  ⟨s / 8, by linarith only [hs]⟩ (1 / 2) →
-                ∀ (u h : HCPolySupport.H1Function
-                      (HCPolySupport.openCubeSet (HCPolySupport.originCube d m)))
-                  (g : HCPolySupport.Vec d → HCPolySupport.Vec d),
-                  Algsuperdiff.Section4.Support.IsDirichletSolutionOn
-                      (Cutoff.coefficientCutoff M.nu L omega).toCoeffField
-                      (HCPolySupport.originCube d m) u h g →
-                  MeasureTheory.MemLp g 2
-                      (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
-                        (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
-                  MeasureTheory.MemLp (HCPolySupport.Gagliardo.gagliardoKernel s 2 g) 2
-                      (Algsuperdiff.Section4.Support.normalizedGagliardoMeasureOn
-                        (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
-                  MeasureTheory.MemLp (HCPolySupport.Gagliardo.gagliardoKernel s 2 h.grad) 2
-                      (Algsuperdiff.Section4.Support.normalizedGagliardoMeasureOn
-                        (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) →
-                  ∀ gradientBesovLeg gradientL2Leg : ℝ,
-                    0 ≤ gradientBesovLeg → 0 ≤ gradientL2Leg →
-                  ∀ (v : HCPolySupport.H1Function
-                        ((fun y => x + y) ''
-                          HCPolySupport.openCubeSet (HCPolySupport.originCube d n)))
-                    (w : HCPolySupport.H10Function
-                        ((fun y => x + y) ''
-                          HCPolySupport.openCubeSet (HCPolySupport.originCube d n))),
-                    Algsuperdiff.Section4.Support.IsWeaklyHarmonicOn
-                        ((fun y => x + y) ''
-                          HCPolySupport.openCubeSet (HCPolySupport.originCube d n)) v →
-                    (∀ y, v.toFun y = u.toFun y - w.toH1Function.toFun y) →
-                    (∀ y, v.grad y = u.grad y - w.toH1Function.grad y) →
-                      (MeasureTheory.eLpNorm (fun y => u.toFun y - v.toFun y) 2
-                          (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
-                            ((fun y => x + y) ''
-                              HCPolySupport.openCubeSet
-                                (HCPolySupport.originCube d n)))).toReal ≤
-                        C *
-                          (Real.rpow s (-(4 : ℝ)) *
-                                Algsuperdiff.Section4.Support.fluxCorrectedErrorRepresentative
-                                  M L (n + 3) ⟨s / 8, by linarith only [hs]⟩
-                                  (Cutoff.translateCutoffSample z omega) *
-                                ((MeasureTheory.eLpNorm
-                                    (fun y =>
-                                      u.toFun y -
-                                        HCPolySupport.volumeAverage
-                                          (((fun y' => z + y') ''
-                                              HCPolySupport.openCubeSet
+theorem exists_generalClauseReal_frontierEmpty_with_slack (d : ℕ) : ∃ C : ℝ, 0 < C ∧ ∀ (M :
+    ABKModel d) (s : ℝ), s ∈ Set.Icc (64 * M.gamma) 1 → M.gamma ≤ C⁻¹ * Disorder.cstar M ^ (10 :
+    ℕ) → M.gamma * |Real.log M.gamma| ^ (2 : ℕ) ≤ Real.rpow (s / 8) (3 / 2 : ℝ) * Disorder.cstar M
+    ^ (2 : ℕ) * (1 / 2) → ∀ hs : 0 < s, ∀ L m n : ℤ, m ≤ L → n + 3 ≤ m → ∀ x z : HCPolySupport.Vec
+    d, x ∈ HCPolySupport.openCubeSet (HCPolySupport.originCube d m) → z ∈
+    HCPolySupport.openCubeSet (HCPolySupport.originCube d m) → (fun y => x + y) ''
+    HCPolySupport.openCubeSet (HCPolySupport.originCube d n) ⊆ ((fun y => z + y) ''
+    HCPolySupport.openCubeSet (HCPolySupport.originCube d (n + 1))) ∩ HCPolySupport.openCubeSet
+    (HCPolySupport.originCube d m) → (((fun y' => z + y') '' HCPolySupport.openCubeSet
+    (HCPolySupport.originCube d (n + 2))) ∩ frontier (HCPolySupport.openCubeSet
+    (HCPolySupport.originCube d m)) = ∅) → ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure, omega ∈
+    Algsuperdiff.Frozen.Section4.goodEventAt M (Algsuperdiff.Section4.Support.cgEllipLowerConstant
+    d) (n + 3) z ⟨s / 8, by linarith only [hs]⟩ (1 / 2) → ∀ (u h : HCPolySupport.H1Function
+    (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) (g : HCPolySupport.Vec d →
+    HCPolySupport.Vec d), Algsuperdiff.Section4.Support.IsDirichletSolutionOn
+    (Cutoff.coefficientCutoff M.nu L omega).toCoeffField (HCPolySupport.originCube d m) u h g →
+    MeasureTheory.MemLp g 2 (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
+    (HCPolySupport.openCubeSet (HCPolySupport.originCube d m))) → MeasureTheory.MemLp
+    (HCPolySupport.Gagliardo.gagliardoKernel s 2 g) 2
+    (Algsuperdiff.Section4.Support.normalizedGagliardoMeasureOn (HCPolySupport.openCubeSet
+    (HCPolySupport.originCube d m))) → MeasureTheory.MemLp
+    (HCPolySupport.Gagliardo.gagliardoKernel s 2 h.grad) 2
+    (Algsuperdiff.Section4.Support.normalizedGagliardoMeasureOn (HCPolySupport.openCubeSet
+    (HCPolySupport.originCube d m))) → ∀ gradientBesovLeg gradientL2Leg : ℝ, 0 ≤ gradientBesovLeg
+    → 0 ≤ gradientL2Leg → ∀ (v : HCPolySupport.H1Function ((fun y => x + y) ''
+    HCPolySupport.openCubeSet (HCPolySupport.originCube d n))) (w : HCPolySupport.H10Function
+    ((fun y => x + y) '' HCPolySupport.openCubeSet (HCPolySupport.originCube d n))),
+    Algsuperdiff.Section4.Support.IsWeaklyHarmonicOn ((fun y => x + y) ''
+    HCPolySupport.openCubeSet (HCPolySupport.originCube d n)) v → (∀ y, v.toFun y = u.toFun y -
+    w.toH1Function.toFun y) → (∀ y, v.grad y = u.grad y - w.toH1Function.grad y) →
+    (MeasureTheory.eLpNorm (fun y => u.toFun y - v.toFun y) 2
+    (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn ((fun y => x + y) ''
+    HCPolySupport.openCubeSet (HCPolySupport.originCube d n)))).toReal ≤ C * (Real.rpow s (-(4 :
+    ℝ)) * Algsuperdiff.Section4.Support.fluxCorrectedErrorRepresentative M L (n + 3) ⟨s / 8, by
+    linarith only [hs]⟩ (Cutoff.translateCutoffSample z omega) * ((MeasureTheory.eLpNorm (fun y =>
+                                      u.toFun y - HCPolySupport.volumeAverage
+                                          (((fun y' => z + y') '' HCPolySupport.openCubeSet
                                                 (HCPolySupport.originCube d (n + 3))) ∩
                                             HCPolySupport.openCubeSet
                                               (HCPolySupport.originCube d m))
                                           u.toFun)
                                     2
                                     (Algsuperdiff.Section4.Support.normalizedVolumeMeasureOn
-                                      (((fun y' => z + y') ''
-                                          HCPolySupport.openCubeSet
+                                      (((fun y' => z + y') '' HCPolySupport.openCubeSet
                                             (HCPolySupport.originCube d (n + 3))) ∩
                                         HCPolySupport.openCubeSet
                                           (HCPolySupport.originCube d m)))).toReal +
                                   Real.rpow s (-(3 / 2 : ℝ)) * Real.rpow (3 : ℝ) (n : ℝ) *
-                                    ‖HCPolySupport.volumeAverageVec
-                                        (((fun y' => z + y') ''
+                                    ‖HCPolySupport.volumeAverageVec (((fun y' => z + y') ''
                                             HCPolySupport.openCubeSet
                                               (HCPolySupport.originCube d (n + 2))) ∩
                                           HCPolySupport.openCubeSet
@@ -213,8 +181,7 @@ theorem exists_generalClauseReal_frontierEmpty_with_slack (d : ℕ) :
                             Real.rpow s (-(7 : ℝ)) * (Annealed.sigmaBar M n : ℝ)⁻¹ *
                                 Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) *
                                 (Algsuperdiff.Section4.Support.normalizedGagliardoESeminormOn
-                                  (((fun y' => z + y') ''
-                                      HCPolySupport.openCubeSet
+                                  (((fun y' => z + y') '' HCPolySupport.openCubeSet
                                         (HCPolySupport.originCube d (n + 3))) ∩
                                     HCPolySupport.openCubeSet
                                       (HCPolySupport.originCube d m)) s g).toReal +
@@ -239,8 +206,7 @@ theorem exists_generalClauseReal_frontierEmpty_with_slack (d : ℕ) :
   have hregimeS : M.gamma ≤ CS⁻¹ * Disorder.cstar M ^ (10 : ℕ) :=
     hregime.trans (inverse_mul_le_of_constant_le hCS hleS (by positivity))
   have hratio := hS M hregimeS n
-  filter_upwards [hI M s hsrange hregimeI hsmall hs L m n hmL hnm x z hz hgeom hfr]
-    with omega hom
+  filter_upwards [hI M s hsrange hregimeI hsmall hs L m n hmL hnm x z hz hgeom hfr] with omega hom
   intro hmem u h g hsol hgL2 hgW _hhW _ _ hBesovLeg hL2Leg v w hharm hval hgrad
   have hreal := hom hmem u h g hsol hgL2 hgW v w hharm hval hgrad
   -- the two windows and their volumes
@@ -252,23 +218,20 @@ theorem exists_generalClauseReal_frontierEmpty_with_slack (d : ℕ) :
     intro hzero
     have hmono := measure_mono (μ := (volume : Measure (Vec d)))
       (anchorWindowInner_subset_anchorWindow (d := d) n m z)
-    rw [hzero, le_zero_iff] at hmono
+    rw [hzero, nonpos_iff_eq_zero] at hmono
     exact hW20 hmono
   have := isProbabilityMeasure_normalizedVolumeMeasureOn hW30 hW3top
   -- the anchor's own `L²` datum for `u`, read on the two windows
-  have hum : MemLp u.toFun 2
-      (Support.normalizedVolumeMeasureOn (openCubeSet (originCube d m))) :=
+  have hum : MemLp u.toFun 2 (Support.normalizedVolumeMeasureOn (openCubeSet (originCube d m))) :=
     memLp_normalizedVolumeMeasureOn_of_restrict
       (volume_openCubeSet_ne_zero (originCube d m)) u.memL2
-  have hu2 : MemLp u.toFun 2
-      (Support.normalizedVolumeMeasureOn
+  have hu2 : MemLp u.toFun 2 (Support.normalizedVolumeMeasureOn
         ((((fun y' => z + y') '' openCubeSet (originCube d (n + 2))) ∩
           openCubeSet (originCube d m)))) :=
     memLp_normalizedVolumeMeasureOn_subset Set.inter_subset_right
       (volume_openCubeSet_ne_zero (originCube d m))
       (volume_openCubeSet_ne_top (originCube d m)) hW20 hum
-  have hu3 : MemLp u.toFun 2
-      (Support.normalizedVolumeMeasureOn
+  have hu3 : MemLp u.toFun 2 (Support.normalizedVolumeMeasureOn
         ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
           openCubeSet (originCube d m)))) :=
     memLp_normalizedVolumeMeasureOn_subset Set.inter_subset_right
@@ -297,15 +260,13 @@ theorem exists_generalClauseReal_frontierEmpty_with_slack (d : ℕ) :
         (Support.normalizedVolumeMeasureOn
           ((((fun y' => z + y') '' openCubeSet (originCube d (n + 2))) ∩
             openCubeSet (originCube d m))))).toReal ≤
-      (2 * windowMoveConst d) *
-        (eLpNorm (fun y => u.toFun y -
+      (2 * windowMoveConst d) * (eLpNorm (fun y => u.toFun y -
           volumeAverage ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
             openCubeSet (originCube d m))) u.toFun) 2
           (Support.normalizedVolumeMeasureOn
             ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
               openCubeSet (originCube d m))))).toReal := by
-    have hrhs : ENNReal.ofReal (2 * windowMoveConst d) *
-        eLpNorm (fun y => u.toFun y -
+    have hrhs : ENNReal.ofReal (2 * windowMoveConst d) * eLpNorm (fun y => u.toFun y -
           volumeAverage ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
             openCubeSet (originCube d m))) u.toFun) 2
           (Support.normalizedVolumeMeasureOn
@@ -318,12 +279,10 @@ theorem exists_generalClauseReal_frontierEmpty_with_slack (d : ℕ) :
   have hBmove : (Support.normalizedGagliardoESeminormOn
         ((((fun y' => z + y') '' openCubeSet (originCube d (n + 2))) ∩
           openCubeSet (originCube d m))) s g).toReal ≤
-      (2 * windowMoveConst d) *
-        (Support.normalizedGagliardoESeminormOn
+      (2 * windowMoveConst d) * (Support.normalizedGagliardoESeminormOn
           ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
             openCubeSet (originCube d m))) s g).toReal := by
-    have hrhs : ENNReal.ofReal (windowMoveConst d) *
-        Support.normalizedGagliardoESeminormOn
+    have hrhs : ENNReal.ofReal (windowMoveConst d) * Support.normalizedGagliardoESeminormOn
           ((((fun y' => z + y') '' openCubeSet (originCube d (n + 3))) ∩
             openCubeSet (originCube d m))) s g ≠ ⊤ :=
       ENNReal.mul_ne_top ENNReal.ofReal_ne_top hgag3
@@ -340,15 +299,13 @@ theorem exists_generalClauseReal_frontierEmpty_with_slack (d : ℕ) :
   have hS7 : (0 : ℝ) ≤ Real.rpow s (-(7 : ℝ)) := Real.rpow_nonneg hs.le _
   have hS32 : (0 : ℝ) ≤ Real.rpow s (-(3 / 2 : ℝ)) := Real.rpow_nonneg hs.le _
   have h3n : (0 : ℝ) ≤ Real.rpow (3 : ℝ) (n : ℝ) := Real.rpow_nonneg (by norm_num) _
-  have h3sn : (0 : ℝ) ≤ Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) :=
-    Real.rpow_nonneg (by norm_num) _
+  have h3sn : (0 : ℝ) ≤ Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) := Real.rpow_nonneg (by norm_num) _
   have hsgn : (0 : ℝ) ≤ ((Annealed.sigmaBar M n : ℝ))⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M n).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M n).property.le
   have hsgn3 : (0 : ℝ) ≤ ((Annealed.sigmaBar M (n + 3) : ℝ))⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M (n + 3)).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M (n + 3)).property.le
   have hcomp : (0 : ℝ) ≤ Real.rpow s (-(3 / 2 : ℝ)) * Real.rpow (3 : ℝ) (n : ℝ) *
-      ‖volumeAverageVec
-        ((((fun y' => z + y') '' openCubeSet (originCube d (n + 2))) ∩
+      ‖volumeAverageVec ((((fun y' => z + y') '' openCubeSet (originCube d (n + 2))) ∩
           openCubeSet (originCube d m))) h.grad‖ :=
     mul_nonneg (mul_nonneg hS32 h3n) (norm_nonneg _)
   refine hreal.trans (general_absorb_window hKpos.le ?_ ?_ ?_ ?_ ?_ ?_ hCfin.le hle1 hle4)

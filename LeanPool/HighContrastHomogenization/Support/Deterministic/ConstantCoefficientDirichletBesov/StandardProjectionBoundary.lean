@@ -299,17 +299,17 @@ used to count face digits. -/
 public noncomputable def fixedCoordinateFunctionEquiv {α β : Type*}
     [DecidableEq α] (i : α) (a : β) :
     {f : α → β // f i = a} ≃ ({j : α // j ≠ i} → β) where
-  toFun f := fun j => f.1 j.1
+  toFun f := fun j => f.val j.val
   invFun g := ⟨fun j => if h : j = i then a else g ⟨j, h⟩, by simp⟩
   left_inv f := by
     ext j
     by_cases h : j = i
     · subst h
-      simp [f.2]
+      simp [f.property]
     · simp [h]
   right_inv g := by
     funext j
-    simp [j.2]
+    simp [j.property]
 
 private theorem card_function_fixed_coord_fin_three {d : ℕ}
     (i : Fin d) (a : Fin 3) :

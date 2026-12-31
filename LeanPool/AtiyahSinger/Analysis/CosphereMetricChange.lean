@@ -215,7 +215,7 @@ theorem IsContinuousCosphereFamily.metricTransport {Z : Type*} [TopologicalSpace
   have hweight : Continuous (fun p : Z × CosphereBundle k ↦
       ((g.length p.2.val.proj p.2.val.snd ^ m : ℝ) : ℂ)) := by
     apply Complex.continuous_ofReal.comp
-    apply ((g.continuous_length.comp continuous_subtype_val).comp continuous_snd).rpow_const
+    apply ((g.continuous_length.comp continuous_subtypeVal).comp continuous_snd).rpow_const
     intro p
     exact Or.inl (g.length_pos _ _ (k.cosphere_ne_zero p.2)).ne'
   -- Multiply by the radial weight in a single native Hom chart around each base point.
@@ -235,6 +235,6 @@ theorem IsContinuousCosphereFamily.metricTransport {Z : Type*} [TopologicalSpace
     ((g.length y.2.val.proj y.2.val.snd ^ m : ℝ) : ℂ) •
       (e ⟨y.2.val.proj, a y.1 (cosphereChange k g y.2)⟩).2
   rw [cosphereMetricTransport_apply]
-  exact (e.linear ℂ hy).2 _ _
+  exact (e.linear ℂ hy).map_smul _ _
 
 end AtiyahSinger

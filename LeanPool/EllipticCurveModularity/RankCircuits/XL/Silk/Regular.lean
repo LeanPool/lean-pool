@@ -64,11 +64,11 @@ lemma principal (l : Local R m) (gen : m = R * (⌜x⌝ + ⌜y⌝))
     ∃ a ∈ J, J = R * ⌜a⌝ := by
   by_cases trivial : J ≤ m*J
   · exact ⟨0,by silk,by silk [l.nak_zero h.fg trivial]⟩
-  obtain ⟨a,ha,na⟩ := IsConcreteLE.not_le_iff_exists.mp trivial
+  obtain ⟨a,ha,na⟩ := not_le_iff_exists_mem_notMem.mp trivial
   let M := R * ⌜a⌝
   refine ⟨a,ha,le_antisymm (l.nak h.fg (show Over R M by silk) ?_) (by silk)⟩
   by_contra fail
-  obtain ⟨b,hb,nb⟩ := IsConcreteLE.not_le_iff_exists.mp fail
+  obtain ⟨b,hb,nb⟩ := not_le_iff_exists_mem_notMem.mp fail
   let N := R * ⌜b⌝
   have e : N ⊓ (M + m*J) ≤ m*N := by
     intro z hz

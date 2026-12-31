@@ -139,7 +139,7 @@ theorem cartesian_schwarz {n : ℕ} (hn : 0 < n) (f : (Fin n → ℂ) → ℂ)
   obtain ⟨g, -, -, hgr, hgv⟩ := CartesianSchwarz.exists_after hf hE hr hEr hR hM hvan n le_rfl
   have hg0 : g z = 0 := by
     simpa using hgv 0 Fin.elim0 (fun t => t.elim0) (by simp; omega) z
-      (fun j hj => absurd j.2 (by omega))
+      (fun j hj => absurd j.isLt (by omega))
   have h := hgr z hz
   rw [hg0, sub_zero] at h
   rw [mul_assoc]

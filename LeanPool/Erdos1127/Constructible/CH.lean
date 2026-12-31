@@ -374,7 +374,7 @@ local instance : LModel M ⊨ ZFC := LModel_models_ZFC
 /-- Absoluteness of `realizeInM` between `LModel M` and `M`. -/
 private lemma realizeInM_LModel_iff (A : LModel M) :
     ∀ {n : ℕ} (φ : ZFCLanguage.BoundedFormula Empty n) (xs : Fin n → LModel M),
-      realizeInM A φ xs ↔ realizeInM A.1 φ (fun i => (xs i).1)
+      realizeInM A φ xs ↔ realizeInM A.val φ (fun i => (xs i).val)
   | _, .falsum, _ => Iff.rfl
   | _, .equal t₁ t₂, xs => by
       simp only [realizeInM, realizeInP]
@@ -407,62 +407,64 @@ private lemma realizeInM_LModel_iff (A : LModel M) :
       simp only [realizeInM, realizeInP, LModel_mem_iff]
       constructor
       · intro h a ha
-        have haL : InL a := InL_trans A.2 ha
+        have haL : InL a := InL_trans A.property ha
         have h1 := (realizeInM_LModel_iff A φ (Fin.snoc (α := fun _ => LModel M) xs ⟨a, haL⟩)).mp
           (h ⟨a, haL⟩ ha)
-        have hv : (fun i : Fin (_ + 1) => (Fin.snoc (α := fun _ => LModel M) xs ⟨a, haL⟩ i).1) =
-            Fin.snoc (α := fun _ => M) (fun i => (xs i).1) a := by
+        have hv : (fun i : Fin (_ + 1) => (Fin.snoc (α := fun _ => LModel M) xs ⟨a, haL⟩ i).val) =
+            Fin.snoc (α := fun _ => M) (fun i => (xs i).val) a := by
           funext i; cases i using Fin.lastCases <;> simp
         rwa [hv] at h1
       · intro h a ha
-        have h1 := h a.1 ha
+        have h1 := h a.val ha
         refine (realizeInM_LModel_iff A φ (Fin.snoc (α := fun _ => LModel M) xs a)).mpr ?_
-        have hv : (fun i : Fin (_ + 1) => (Fin.snoc (α := fun _ => LModel M) xs a i).1) =
-            Fin.snoc (α := fun _ => M) (fun i => (xs i).1) a.1 := by
+        have hv : (fun i : Fin (_ + 1) => (Fin.snoc (α := fun _ => LModel M) xs a i).val) =
+            Fin.snoc (α := fun _ => M) (fun i => (xs i).val) a.val := by
           funext i; cases i using Fin.lastCases <;> simp
         rwa [hv]
 
-private lemma LModel_isTransitiveM_iff (T : LModel M) : IsTransitiveM T ↔ IsTransitiveM T.1 := by
+private lemma LModel_isTransitiveM_iff (T : LModel M) : IsTransitiveM T ↔ IsTransitiveM T.val := by
   constructor
-  · intro h x hx y hy; exact h ⟨x, InL_trans T.2 hx⟩ hx ⟨y, InL_trans (InL_trans T.2 hx) hy⟩ hy
-  · intro h x hx y hy; exact h x.1 hx y.1 hy
+  · intro h x hx y hy
+    exact h ⟨x, InL_trans T.property hx⟩ hx ⟨y, InL_trans (InL_trans T.property hx) hy⟩ hy
+  · intro h x hx y hy; exact h x.val hx y.val hy
 
-private lemma LModel_isOrdinalM_iff (α : LModel M) : IsOrdinalM α ↔ IsOrdinalM α.1 := by
+private lemma LModel_isOrdinalM_iff (α : LModel M) : IsOrdinalM α ↔ IsOrdinalM α.val := by
   constructor
   · intro h
-    refine ⟨(LModel_isTransitiveM_iff α).mp h.1, fun x hx => h.2.1 ⟨x, InL_trans α.2 hx⟩ hx,
-      fun x hx y hy z hz h1 h2 => h.2.2.1 ⟨x, InL_trans α.2 hx⟩ hx ⟨y, InL_trans α.2 hy⟩ hy ⟨z,
-        InL_trans α.2 hz⟩ hz h1 h2,
+    refine ⟨(LModel_isTransitiveM_iff α).mp h.1, fun x hx => h.2.1 ⟨x, InL_trans α.property hx⟩ hx,
+      fun x hx y hy z hz h1 h2 =>
+        h.2.2.1 ⟨x, InL_trans α.property hx⟩ hx ⟨y, InL_trans α.property hy⟩ hy
+          ⟨z, InL_trans α.property hz⟩ hz h1 h2,
       fun x hx y hy => ?_⟩
-    rcases h.2.2.2 ⟨x, InL_trans α.2 hx⟩ hx ⟨y, InL_trans α.2 hy⟩ hy with h1 | h2 | h3
+    rcases h.2.2.2 ⟨x, InL_trans α.property hx⟩ hx ⟨y, InL_trans α.property hy⟩ hy with h1 | h2 | h3
     · exact Or.inl h1
     · exact Or.inr (Or.inl (congrArg Subtype.val h2))
     · exact Or.inr (Or.inr h3)
   · intro h
-    refine ⟨(LModel_isTransitiveM_iff α).mpr h.1, fun x hx => h.2.1 x.1 hx,
-      fun x hx y hy z hz h1 h2 => h.2.2.1 x.1 hx y.1 hy z.1 hz h1 h2,
+    refine ⟨(LModel_isTransitiveM_iff α).mpr h.1, fun x hx => h.2.1 x.val hx,
+      fun x hx y hy z hz h1 h2 => h.2.2.1 x.val hx y.val hy z.val hz h1 h2,
       fun x hx y hy => ?_⟩
-    rcases h.2.2.2 x.1 hx y.1 hy with h1 | h2 | h3
+    rcases h.2.2.2 x.val hx y.val hy with h1 | h2 | h3
     · exact Or.inl h1
     · exact Or.inr (Or.inl (Subtype.ext h2))
     · exact Or.inr (Or.inr h3)
 
-private lemma LModel_isWellOrderM {U R : LModel M} (h : IsWellOrderM U.1 R.1) : IsWellOrderM U R
+private lemma LModel_isWellOrderM {U R : LModel M} (h : IsWellOrderM U.val R.val) : IsWellOrderM U R
   := by
-  have hsing : ∀ x : LModel M, (singM x).1 = singM x.1 := fun x =>
+  have hsing : ∀ x : LModel M, (singM x).val = singM x.val := fun x =>
     extM fun z => by
       rw [mem_singM]
       exact ⟨fun hz => by
-        have h1 : (⟨z, InL_trans (singM x).2 hz⟩ : LModel M) ∈ₘ singM x := hz
+        have h1 : (⟨z, InL_trans (singM x).property hz⟩ : LModel M) ∈ₘ singM x := hz
         exact congrArg Subtype.val (mem_singM.mp h1),
        fun hz => by
         subst hz
         exact (mem_singM (M := LModel M)).mpr rfl⟩
-  have hpr : ∀ x y : LModel M, (pairM x y).1 = pairM x.1 y.1 := fun x y =>
+  have hpr : ∀ x y : LModel M, (pairM x y).val = pairM x.val y.val := fun x y =>
     extM fun z => by
       rw [mem_pairM]
       exact ⟨fun hz => by
-        have h1 : (⟨z, InL_trans (pairM x y).2 hz⟩ : LModel M) ∈ₘ pairM x y := hz
+        have h1 : (⟨z, InL_trans (pairM x y).property hz⟩ : LModel M) ∈ₘ pairM x y := hz
         rcases mem_pairM.mp h1 with h2 | h2
         · exact Or.inl (congrArg Subtype.val h2)
         · exact Or.inr (congrArg Subtype.val h2),
@@ -470,24 +472,25 @@ private lemma LModel_isWellOrderM {U R : LModel M} (h : IsWellOrderM U.1 R.1) : 
         rcases hz with rfl | rfl
         · exact (mem_pairM (M := LModel M)).mpr (Or.inl rfl)
         · exact (mem_pairM (M := LModel M)).mpr (Or.inr rfl)⟩
-  have hpair : ∀ a b : LModel M, (opairM a b).1 = opairM a.1 b.1 := fun a b => by
+  have hpair : ∀ a b : LModel M, (opairM a b).val = opairM a.val b.val := fun a b => by
     simp only [opairM, hpr, hsing]
   refine ⟨fun p hp => ?_, fun a ha => ?_, fun a b c ha hb hc h1 h2 => ?_, fun a b ha hb => ?_,
     fun S hSU ⟨a, haS⟩ => ?_⟩
-  · rcases mem_prodM.mp (h.1 p.1 hp) with ⟨x, hxU, y, hyU, hpeq⟩
-    let xl : LModel M := ⟨x, InL_trans U.2 hxU⟩
-    let yl : LModel M := ⟨y, InL_trans U.2 hyU⟩
+  · rcases mem_prodM.mp (h.1 p.val hp) with ⟨x, hxU, y, hyU, hpeq⟩
+    let xl : LModel M := ⟨x, InL_trans U.property hxU⟩
+    let yl : LModel M := ⟨y, InL_trans U.property hyU⟩
     exact mem_prodM.mpr ⟨xl, hxU, yl, hyU, Subtype.ext (hpeq.trans (hpair xl yl).symm)⟩
-  · intro hlt; exact h.2.1 a.1 ha ((hpair a a) ▸ hlt)
-  · rw [LModel_mem_iff, hpair] at h1 h2 ⊢; exact h.2.2.1 a.1 b.1 c.1 ha hb hc h1 h2
-  · rcases h.2.2.2.1 a.1 b.1 ha hb with h1 | h2 | h3
+  · intro hlt; exact h.2.1 a.val ha ((hpair a a) ▸ hlt)
+  · rw [LModel_mem_iff, hpair] at h1 h2 ⊢; exact h.2.2.1 a.val b.val c.val ha hb hc h1 h2
+  · rcases h.2.2.2.1 a.val b.val ha hb with h1 | h2 | h3
     · exact Or.inl (by rwa [LModel_mem_iff, hpair])
     · exact Or.inr (Or.inl (Subtype.ext h2))
     · exact Or.inr (Or.inr (by rwa [LModel_mem_iff, hpair]))
-  · obtain ⟨m, hmS, hmMin⟩ := h.2.2.2.2 S.1 (fun x hx => hSU ⟨x, InL_trans S.2 hx⟩ hx) ⟨a.1, haS⟩
-    let ml : LModel M := ⟨m, InL_trans S.2 hmS⟩
+  · obtain ⟨m, hmS, hmMin⟩ :=
+      h.2.2.2.2 S.val (fun x hx => hSU ⟨x, InL_trans S.property hx⟩ hx) ⟨a.val, haS⟩
+    let ml : LModel M := ⟨m, InL_trans S.property hmS⟩
     refine ⟨ml, hmS, fun b hb => ?_⟩
-    rcases hmMin b.1 hb with hEq | hlt
+    rcases hmMin b.val hb with hEq | hlt
     · exact Or.inl (Subtype.ext hEq)
     · exact Or.inr (by rwa [LModel_mem_iff, hpair])
 
@@ -512,16 +515,16 @@ theorem powersetM_omega_sub_L_omega1 :
     · exact ⟨b, hb, hb.1 a hlt, subM_refl b⟩
     · exact ⟨a, ha, subM_refl a, subM_refl a⟩
     · exact ⟨a, ha, subM_refl a, ha.1 b hgt⟩
-  obtain ⟨α₀, hα₀, hx_le, hω_le⟩ := hord_max (birthL x.1) (birthL ωN.1)
-    (birthL_spec x.2).1 (birthL_spec ωN.2).1
+  obtain ⟨α₀, hα₀, hx_le, hω_le⟩ := hord_max (birthL x.val) (birthL ωN.val)
+    (birthL_spec x.property).1 (birthL_spec ωN.property).1
   obtain ⟨θ, hθ_lim, hα₀_lt, hrefl⟩ := levy_reflection_L flist hα₀
   have hθ_ord : IsOrdinalM θ := hθ_lim.1
-  have hx_in_Lθ : x.1 ∈ₘ levelM θ :=
-    L_M_mono (birthL_spec x.2).1 hθ_ord (subM_trans hx_le (hθ_ord.1 α₀ hα₀_lt)) _ (birthL_spec
-      x.2).2
-  have hω_in_Lθ : ωN.1 ∈ₘ levelM θ :=
-    L_M_mono (birthL_spec ωN.2).1 hθ_ord (subM_trans hω_le (hθ_ord.1 α₀ hα₀_lt)) _ (birthL_spec
-      ωN.2).2
+  have hx_in_Lθ : x.val ∈ₘ levelM θ :=
+    L_M_mono (birthL_spec x.property).1 hθ_ord (subM_trans hx_le (hθ_ord.1 α₀ hα₀_lt)) _
+      (birthL_spec x.property).2
+  have hω_in_Lθ : ωN.val ∈ₘ levelM θ :=
+    L_M_mono (birthL_spec ωN.property).1 hθ_ord (subM_trans hω_le (hθ_ord.1 α₀ hα₀_lt)) _
+      (birthL_spec ωN.property).2
   let U : LModel M := ⟨levelM θ, ⟨succOrdM θ, isOrdinalM_succ hθ_ord, L_M_mem_succ hθ_ord⟩⟩
   let RU : LModel M := ⟨levelOrderM θ, InL_woL_M hθ_ord⟩
   have hWO_U : IsWellOrderM U RU := LModel_isWellOrderM (woL_M_isWellOrder hθ_ord)
@@ -532,7 +535,7 @@ theorem powersetM_omega_sub_L_omega1 :
       (∀ p ∈ allSubformulas φ, p ∈ flist) →
       ∀ xs : Fin n → LModel M, (∀ i, xs i ∈ₘ U) →
       (realizeInM U φ xs ↔ φ.Realize Empty.elim xs) := fun φ hsub xs hxs => by
-    rw [realizeInM_LModel_iff U φ xs, hrefl φ hsub (fun i => (xs i).1) hxs,
+    rw [realizeInM_LModel_iff U φ xs, hrefl φ hsub (fun i => (xs i).val) hxs,
         ← realize_subStructure InL φ xs]
   have hU_abs_sent : ∀ (φ : ZFCLanguage.Sentence),
       (∀ p ∈ allSubformulas φ, p ∈ flist) →

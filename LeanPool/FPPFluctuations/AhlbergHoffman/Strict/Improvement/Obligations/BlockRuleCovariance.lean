@@ -130,16 +130,16 @@ theorem blockRule_covariance
                   (∀ m : ℤ, idx (m + 1) = idx m + ((conn (W (m - 1)).finish (W m).start).length :
                     ℤ) + ((W m).length : ℤ)) ∧
                   (∀ (m : ℤ) (i : ℕ), i ≤ (conn (W (m - 1)).finish (W m).start).length →
-                    (Rw x).1.1 (idx m + (i : ℤ) + k) = (conn (W (m - 1)).finish (W
+                    (Rw x).val.1 (idx m + (i : ℤ) + k) = (conn (W (m - 1)).finish (W
                       m).start).getVert i) ∧
                   (∀ (m : ℤ) (i : ℕ), i ≤ (W m).length →
-                    (Rw x).1.1 (idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + (i :
+                    (Rw x).val.1 (idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + (i :
                       ℤ) + k) = (W m).2.2.getVert i) ∧
                   (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((conn (W (m - 1)).finish (W m).start).length :
                     ℝ) →
-                    (Rw x).1.2 (((idx m + k : ℤ) : ℝ) + y) = (T m : ℝ) / (D : ℝ)) ∧
+                    (Rw x).val.2 (((idx m + k : ℤ) : ℝ) + y) = (T m : ℝ) / (D : ℝ)) ∧
                   (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((W m).length : ℝ) →
-                    (Rw x).1.2 (((idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + k :
+                    (Rw x).val.2 (((idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + k :
                       ℤ) : ℝ) + y) = θ m y / (D : ℝ)))
               (_hy₀ : ∀ m : ℤ, ∀ᵐ x ∂(worldLaw P π.U BlockLabel),
                 selectedEnd π L ((a : ℝ) * rowSpacing g) m (mergeWorld (tube m) x y₀) =
@@ -150,12 +150,12 @@ theorem blockRule_covariance
                   ((a : ℝ) * rowSpacing g) m x),
               ∀ (i : ℤ) (z : ℤ × ℤ), toPlane z = ((D * n : ℕ+) : ℝ) • ((i : ℝ) • directionA g) →
                 ∀ᵐ x ∂(worldLaw P π.U BlockLabel), ∃ k' : ℤ,
-                  (∀ j : ℤ, (Rw x).1.1 (j + k') =
+                  (∀ j : ℤ, (Rw x).val.1 (j + k') =
                     (Rw (translateBlockWorld π z (i * (D : ℤ)) (i * (D : ℤ) / blockLength L)
-                      x)).1.1 j + z) ∧
-                  ∀ t : ℝ, (Rw x).1.2 (t + k') =
+                      x)).val.1 j + z) ∧
+                  ∀ t : ℝ, (Rw x).val.2 (t + k') =
                     (Rw (translateBlockWorld π z (i * (D : ℤ)) (i * (D : ℤ) / blockLength L)
-                      x)).1.2 t + i := by
+                      x)).val.2 t + i := by
   exact BlockRuleCovarianceAux.blockRule_covariance_near P F hPF p hp hMoment hAtom μ hμ f
 
 end AhlbergHoffman.Strict.Improvement

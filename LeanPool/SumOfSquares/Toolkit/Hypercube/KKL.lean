@@ -86,9 +86,10 @@ private theorem cube_sub_self {σ : Type*} {A : System σ} {a b : σ} (hab : a �
     exact ((isHomogeneous_X ℝ a).sub (isHomogeneous_X ℝ b)).C_mul _
   have hD3 : (D ^ 3).IsHomogeneous 3 := by simpa using hD.pow 3
   have hcD : D.coeff (Finsupp.single a 1) = 1 / 2 := by
-    simp [hDdef, coeff_C_mul, coeff_X, Finsupp.single_left_inj one_ne_zero, hab.symm]
+    simp [hDdef, coeff_C_mul, coeff_X, Finsupp.single_left_inj one_ne_zero, hab]
   have hc : (D ^ 3 - D).coeff (Finsupp.single a 1) = -(1 / 2) := by
-    rw [MvPolynomial.coeff_sub, hD3.coeff_eq_zero (by simp), hcD, zero_sub]
+    rw [← lcoeff_apply, map_sub, lcoeff_apply, lcoeff_apply, hD3.coeff_eq_zero (by simp), hcD,
+      zero_sub]
   have hn : 1 / 2 ≤ coeffNorm1 (D ^ 3 - D) := by
     have := abs_coeff_le_coeffNorm1 (D ^ 3 - D) (Finsupp.single a 1)
     rwa [hc, abs_neg, abs_of_pos (by norm_num)] at this

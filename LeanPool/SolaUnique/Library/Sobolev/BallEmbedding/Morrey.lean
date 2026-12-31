@@ -539,7 +539,7 @@ theorem E4_grad_ae {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact
   rw [ae_all_iff]
   intro i
   have hΩ : IsOpen (Ω : Set (Fin n → ℝ)) := Ω.isOpen
-  have hW : HasWeakGradient Ω (⇑a.value) (fun x i => a.grad x i) := a.2
+  have hW : HasWeakGradient Ω (⇑a.value) (fun x i => a.grad x i) := a.property
   have hF := hasWeakGradient_of_contDiffOn hf
   have hr : (1 : ℝ≥0∞) ≤ ENNReal.ofReal r := ENNReal.one_le_ofReal.2 Fact.out
   have hG : LocallyIntegrableOn (fun x => a.grad x i) Ω volume := by

@@ -66,7 +66,7 @@ theorem WeightedGambler.frequentExponentialGain_of_aligned_log_rate
       have he := Real.exp_lt_exp.mpr ((lt_div_iff₀ hden).mp hv)
       have hp : r * ((((n+1)*k : ℕ) : ℝ) * Real.log 2) =
           ((((n+1)*k : ℕ) : ℝ) * (r * Real.log 2)) := by ring
-      rw [hp, Real.exp_nat_mul, Real.exp_log (G.capital_pos hG _ _)] at he
+      rw [hp, Real.exp_natCast_mul, Real.exp_log (G.capital_pos hG _ _)] at he
       exact he.le
 
 /-- Quantitative divergence yields an actual positive rational finite-state

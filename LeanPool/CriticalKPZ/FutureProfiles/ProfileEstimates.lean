@@ -90,20 +90,15 @@ private theorem integral_smoothedEndpointDist_futureEnergy_le_of
     (β : ℝ) (t : ℕ → ℕ) (N r s K : ℕ) (ht : Monotone t)
     (hr : 1 ≤ r) (hrs : r ≤ s) (hsK : s + 2 ≤ K) (hts : t s ≤ N)
     (Cweighted Cwalk : ℝ)
-    (hweightedInt : IntegrableOn
-      (fun ω => futureEnergy β (t s) N (weightedCorrection β t r s ω))
+    (hweightedInt : IntegrableOn (fun ω => futureEnergy β (t s) N (weightedCorrection β t r s ω))
       (blockGoodSet β t r s) disorderLaw)
     (hweighted : ∫ ω in blockGoodSet β t r s,
       futureEnergy β (t s) N (weightedCorrection β t r s ω) ∂disorderLaw ≤
         Cweighted / ((K : ℝ) - s))
-    (hwalk : futureEnergy β (t s) N (fun y => srwKernel (t s) y) ≤
-      Cwalk * ((K : ℝ) + 1 - s)) :
-    IntegrableOn
-      (fun ω => futureEnergy β (t s) N
-        (smoothedEndpointDist β (t (r - 1)) (t s) 0 ω))
+    (hwalk : futureEnergy β (t s) N (fun y => srwKernel (t s) y) ≤ Cwalk * ((K : ℝ) + 1 - s)) :
+    IntegrableOn (fun ω => futureEnergy β (t s) N (smoothedEndpointDist β (t (r - 1)) (t s) 0 ω))
       (profileGoodSet β t r s) disorderLaw ∧
-    ∫ ω in profileGoodSet β t r s,
-      futureEnergy β (t s) N
+    ∫ ω in profileGoodSet β t r s, futureEnergy β (t s) N
         (smoothedEndpointDist β (t (r - 1)) (t s) 0 ω) ∂disorderLaw ≤
       (4 * |Cwalk| + 8 * |Cweighted|) * ((K : ℝ) - s) := by
   classical
@@ -125,12 +120,9 @@ private theorem integral_smoothedEndpointDist_futureEnergy_le_of
   have hRatioMeasBlock :
       Measurable[Gaussian.disorderBlock (t (r - 1)) (t s)] (blockRatio β t r s) :=
     measurable_blockRatio_on_block β t ht r s (by omega)
-  have hGglobal : MeasurableSet G := hblockGlobal G
-    (measurable_blockGoodSet_on_block β t ht r s)
-  have hRmeas : Measurable (blockRatio β t r s) :=
-    hRatioMeasBlock.mono hblockGlobal le_rfl
-  have hGblock :
-      MeasurableSet[Gaussian.disorderBlock (t (r - 1)) (t s)] G :=
+  have hGglobal : MeasurableSet G := hblockGlobal G (measurable_blockGoodSet_on_block β t ht r s)
+  have hRmeas : Measurable (blockRatio β t r s) := hRatioMeasBlock.mono hblockGlobal le_rfl
+  have hGblock : MeasurableSet[Gaussian.disorderBlock (t (r - 1)) (t s)] G :=
     measurable_blockGoodSet_on_block β t ht r s
   have hPGmeas : MeasurableSet PG := by
     change MeasurableSet (G ∩ {ω | |blockRatio β t r s ω - 1| ≤ 1 / 2})
@@ -145,10 +137,8 @@ private theorem integral_smoothedEndpointDist_futureEnergy_le_of
       intro hmem
       exact hy (Finset.mem_biUnion.mpr ⟨u, hu, hmem⟩)
     unfold openCorrector
-    rw [openCorrectorNumerator_eq_zero_of_not_mem_support β t u s ω y hyu, zero_div,
-      mul_zero]
-  have hprofile (ω : Disorder) :
-      smoothedEndpointDist β (t (r - 1)) (t s) 0 ω =
+    rw [openCorrectorNumerator_eq_zero_of_not_mem_support β t u s ω y hyu, zero_div, mul_zero]
+  have hprofile (ω : Disorder) : smoothedEndpointDist β (t (r - 1)) (t s) 0 ω =
         (fun y => srwKernel (t s) y) + (blockRatio β t r s ω)⁻¹ • W ω := by
     funext y
     rw [smoothedEndpointDist_block_expansion β t ht r s hr hrs ω y]

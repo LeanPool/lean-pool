@@ -46,7 +46,7 @@ private theorem slice_mass_on_closure {n : ℕ} [NeZero n]
         (hfΩ : tsupport f ⊆ (Ω : Set (Fin n → ℝ))), m = sliceMeasure .neumann Ω t f hf hfc hfΩ}) :
     γ Set.univ = γ {x | (x : Fin n → ℝ) ∈ (Ω : Set (Fin n → ℝ))} := by
   let I : Set ↥(Problem.neumann.carrier Ω) := Subtype.val ⁻¹' (Ω : Set (Fin n → ℝ))
-  have hI : MeasurableSet I := measurable_subtype_coe Ω.isOpen.measurableSet
+  have hI : MeasurableSet I := measurable_subtypeVal Ω.isOpen.measurableSet
   have hzero : γ Iᶜ = 0 := by
     induction hγ using Submodule.span_induction with
     | mem m hm =>
@@ -56,7 +56,7 @@ private theorem slice_mass_on_closure {n : ℕ} [NeZero n]
           (Subtype.val : ↥(Problem.neumann.carrier Ω) → Fin n → ℝ)
       have hν : ν Iᶜ = 0 := by
         have hC : MeasurableSet (Problem.neumann.carrier Ω) := isClosed_closure.measurableSet
-        let e := MeasurableEmbedding.subtype_coe hC
+        let e := MeasurableEmbedding.subtypeVal hC
         dsimp only [ν]
         rw [e.comap_apply, Measure.restrict_apply (e.measurableSet_image.mpr hI.compl)]
         have hd : Subtype.val '' Iᶜ ∩ ((Ω : Set (Fin n → ℝ)) ∩ {x | x 0 = t}) = ∅ := by
@@ -220,7 +220,7 @@ private theorem smooth_pairing {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n →
       hΩb.isCompact_closure
   have : IsFiniteMeasure m := by
     constructor
-    rw [(MeasurableEmbedding.subtype_coe hC).comap_apply, Subtype.coe_image_univ]
+    rw [(MeasurableEmbedding.subtypeVal hC).comap_apply, Subtype.coe_image_univ]
     exact hΩb.closure.measure_lt_top
   obtain ⟨D, hD⟩ := H3_exists_load (Problem.neumann.testSubmodule Ω p)
     (show Problem.dirichlet.IsSmoothTest Ω f from ⟨hf, hfc, hfΩ⟩)
@@ -235,16 +235,16 @@ private theorem smooth_pairing {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n →
   · refine ⟨D, fun ψ hψ => ?_⟩
     have hψc : Continuous ψ := (show ContDiff ℝ ∞ ψ from hψ).continuous
     have hg : Continuous (fun x : ↥(Problem.neumann.carrier Ω) => ψ (x : Fin n → ℝ)) :=
-      hψc.comp continuous_subtype_val
+      hψc.comp continuous_subtypeVal
     have hfc' : Continuous (fun x : ↥(Problem.neumann.carrier Ω) => f (x : Fin n → ℝ)) :=
-      hf.continuous.comp continuous_subtype_val
+      hf.continuous.comp continuous_subtypeVal
     obtain ⟨w, hw⟩ := hs ψ hψ
     refine ⟨w, hw, continuous_signed_integrable μ hg, ?_⟩
     rw [show μ = m.withDensityᵥ (fun x => f x) from rfl,
       integral_smooth_density m hfc' hg, hInt ψ, hD]
     exact integral_congr_ae (hw.mono fun x hx => congrArg (fun t => f x * t) hx)
   · have hfc' : Continuous (fun x : ↥(Problem.neumann.carrier Ω) => f (x : Fin n → ℝ)) :=
-      hf.continuous.comp continuous_subtype_val
+      hf.continuous.comp continuous_subtypeVal
     have hfi := hfc'.integrable_of_hasCompactSupport (μ := m) (HasCompactSupport.of_compactSpace _)
     rw [show μ = m.withDensityᵥ (fun x => f x) from rfl, withDensityᵥ_apply hfi MeasurableSet.univ,
       Measure.restrict_univ]
@@ -483,7 +483,7 @@ theorem prop_neumann.load_transfer {n : ℕ} [NeZero n]
   let h : ℕ → ℝ := fun j => 1 / ((j : ℝ) + 1)
   have hh (j : ℕ) : 0 < h j := by dsimp [h]; positivity
   have hlim : Tendsto h atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
-  let J (j : ℕ) := (smoothMeasureDiscretization Ω hΩb (h j) (hh j)).1 .neumann μ
+  let J (j : ℕ) := (smoothMeasureDiscretization Ω hΩb (h j) (hh j)).val .neumann μ
   let μs (j : ℕ) : SignedMeasure ↥(Problem.neumann.carrier Ω) :=
     (volume.comap Subtype.val).withDensityᵥ (fun x => J j x)
   have hJh := lem_Jh Ω hΩb hΩc hΩL .neumann μ

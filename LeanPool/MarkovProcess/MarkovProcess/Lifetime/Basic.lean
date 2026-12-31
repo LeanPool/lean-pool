@@ -87,7 +87,7 @@ theorem ext_coordinate {ω η : LifetimePath α} (hlifetime : ω.lifetime = η.l
       subst ηlifetime
       congr
       funext t
-      have h := hcoordinate t.1
+      have h := hcoordinate t.val
       rw [coordinate_of_lt _ _ t.property, coordinate_of_lt _ _ t.property] at h
       exact Sum.inl.inj h
 
@@ -112,7 +112,7 @@ def restrictBefore (ω : LifetimePath α) (T : NNReal)
         Continuous (fun t : Set.Iic T ↦
           (⟨t, (ENNReal.coe_le_coe.mpr t.property).trans_lt hT⟩ :
             {t : NNReal // (t : ENNReal) < ω.lifetime})) :=
-      continuous_subtype_val.subtype_mk _
+      continuous_subtypeVal.subtype_mk _
     exact ω.continuous_livePath.comp hinclusion
 
 @[simp]
@@ -146,7 +146,7 @@ theorem measurable_coordinate [MeasurableSpace α] (t : NNReal) :
 def ofContinuousPath (ω : C(NNReal, α)) : LifetimePath α where
   lifetime := ∞
   livePath := fun t ↦ ω t
-  continuous_livePath := ω.continuous.comp continuous_subtype_val
+  continuous_livePath := ω.continuous.comp continuous_subtypeVal
 
 @[simp]
 theorem lifetime_ofContinuousPath (ω : C(NNReal, α)) :

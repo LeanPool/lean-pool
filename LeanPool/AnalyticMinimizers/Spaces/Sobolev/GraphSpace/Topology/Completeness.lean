@@ -96,15 +96,15 @@ private theorem pairingWith_eq_integral
     (ContinuousLinearMap.lpPairing_eq_integral (B := ContinuousLinearMap.mul ℝ ℝ) (f := f) (g := ψ))
 
 private noncomputable def φLp (φΩ : TestFunctionOn n Ω) : MeasureTheory.Lp ℝ q μΩ :=
-  toLpOfContCompact (n := n) (Ω := Ω) (r := q) φΩ.1.toFun
-    φΩ.1.contDiff.continuous φΩ.1.hasCompactSupport
+  toLpOfContCompact (n := n) (Ω := Ω) (r := q) φΩ.val.toFun
+    φΩ.val.contDiff.continuous φΩ.val.hasCompactSupport
 
 private noncomputable def dαφLp (a : DerivIndex n k) (φΩ : TestFunctionOn n Ω) :
     MeasureTheory.Lp ℝ q μΩ :=
   toLpOfContCompact (n := n) (Ω := Ω) (r := q)
-      (iteratedPartialDeriv (n := n) a.toList φΩ.1.toFun)
-      (PDE.contDiff_top_iteratedPartialDeriv (n := n) φΩ.1.contDiff a.toList).continuous
-      (iteratedPartialDeriv_hasCompactSupport (n := n) (φ := φΩ.1) (α := a.toList))
+      (iteratedPartialDeriv (n := n) a.toList φΩ.val.toFun)
+      (PDE.contDiff_top_iteratedPartialDeriv (n := n) φΩ.val.contDiff a.toList).continuous
+      (iteratedPartialDeriv_hasCompactSupport (n := n) (φ := φΩ.val) (α := a.toList))
 
 private noncomputable def constraintCLM (a : DerivIndex n k) (φΩ : TestFunctionOn n Ω) :
     WkpAmbientOn n k p Ω →L[ℝ] ℝ :=
@@ -123,26 +123,26 @@ private noncomputable def constraintCLM (a : DerivIndex n k) (φΩ : TestFunctio
 private theorem constraintCLM_apply (a : DerivIndex n k) (φΩ : TestFunctionOn n Ω)
     (U : WkpAmbientOn n k p Ω) :
     constraintCLM (n := n) (k := k) (p := p) (Ω := Ω) a φΩ U =
-      (∫ x, (U (baseIndex n k)) x * iteratedPartialDeriv (n := n) a.toList φΩ.1.toFun x ∂ μΩ)
+      (∫ x, (U (baseIndex n k)) x * iteratedPartialDeriv (n := n) a.toList φΩ.val.toFun x ∂ μΩ)
         - ((-1 : ℝ) ^ a.toList.length) *
-          (∫ x, (U a) x * φΩ.1.toFun x ∂ μΩ) := by
+          (∫ x, (U a) x * φΩ.val.toFun x ∂ μΩ) := by
   classical
   -- Each dual pairing is integration against the corresponding test function.
   have h1 :
       pairingWith (n := n) (p := p) (Ω := Ω) (dαφLp (n := n) (k := k) (p := p) (Ω := Ω) a φΩ)
             (U (baseIndex n k))
         =
-      ∫ x, (U (baseIndex n k)) x * iteratedPartialDeriv (n := n) a.toList φΩ.1.toFun x ∂ μΩ := by
+      ∫ x, (U (baseIndex n k)) x * iteratedPartialDeriv (n := n) a.toList φΩ.val.toFun x ∂ μΩ := by
     have hψ :
         (dαφLp (n := n) (k := k) (p := p) (Ω := Ω) a φΩ : ℝ^n → ℝ)
           =ᵐ[μΩ] fun x ↦
-              iteratedPartialDeriv (n := n) a.toList φΩ.1.toFun x :=
+              iteratedPartialDeriv (n := n) a.toList φΩ.val.toFun x :=
       toLpOfContCompact_ae (n := n) (Ω := Ω)
         (r := q)
-        (f := iteratedPartialDeriv (n := n) a.toList φΩ.1.toFun)
+        (f := iteratedPartialDeriv (n := n) a.toList φΩ.val.toFun)
         (hf := (PDE.contDiff_top_iteratedPartialDeriv
-          (n := n) φΩ.1.contDiff a.toList).continuous)
-        (hcs := (iteratedPartialDeriv_hasCompactSupport (n := n) (φ := φΩ.1) (α := a.toList)))
+          (n := n) φΩ.val.contDiff a.toList).continuous)
+        (hcs := (iteratedPartialDeriv_hasCompactSupport (n := n) (φ := φΩ.val) (α := a.toList)))
     -- start from the `Lp` integral, then replace `ψ` by the test function a.e.
     calc
       pairingWith (n := n) (p := p) (Ω := Ω) (dαφLp (n := n) (k := k) (p := p) (Ω := Ω) a φΩ)
@@ -153,7 +153,7 @@ private theorem constraintCLM_apply (a : DerivIndex n k) (φΩ : TestFunctionOn 
                   (ψ := dαφLp (n := n) (k := k) (p := p) (Ω := Ω) a φΩ)
                   (f := U (baseIndex n k))
       _ = ∫ x, (U (baseIndex n k)) x *
-              iteratedPartialDeriv (n := n) a.toList φΩ.1.toFun x ∂ μΩ := by
+              iteratedPartialDeriv (n := n) a.toList φΩ.val.toFun x ∂ μΩ := by
             refine MeasureTheory.integral_congr_ae ?_
             filter_upwards [hψ] with x hx
             simp [hx]
@@ -161,21 +161,21 @@ private theorem constraintCLM_apply (a : DerivIndex n k) (φΩ : TestFunctionOn 
   have h2 :
       pairingWith (n := n) (p := p) (Ω := Ω) (φLp (n := n) (p := p) (Ω := Ω) φΩ) (U a)
         =
-      ∫ x, (U a) x * φΩ.1.toFun x ∂ μΩ := by
+      ∫ x, (U a) x * φΩ.val.toFun x ∂ μΩ := by
     have hψ :
         (φLp (n := n) (p := p) (Ω := Ω) φΩ : ℝ^n → ℝ)
-          =ᵐ[μΩ] fun x ↦ φΩ.1.toFun x :=
+          =ᵐ[μΩ] fun x ↦ φΩ.val.toFun x :=
       toLpOfContCompact_ae (n := n) (Ω := Ω)
         (r := q)
-        (f := φΩ.1.toFun)
-        (hf := φΩ.1.contDiff.continuous)
-        (hcs := φΩ.1.hasCompactSupport)
+        (f := φΩ.val.toFun)
+        (hf := φΩ.val.contDiff.continuous)
+        (hcs := φΩ.val.hasCompactSupport)
     calc
       pairingWith (n := n) (p := p) (Ω := Ω) (φLp (n := n) (p := p) (Ω := Ω) φΩ) (U a)
           = ∫ x, (U a) x * (φLp (n := n) (p := p) (Ω := Ω) φΩ) x ∂ μΩ :=
                 pairingWith_eq_integral (n := n) (p := p) (Ω := Ω)
                   (ψ := φLp (n := n) (p := p) (Ω := Ω) φΩ) (f := U a)
-      _ = ∫ x, (U a) x * φΩ.1.toFun x ∂ μΩ := by
+      _ = ∫ x, (U a) x * φΩ.val.toFun x ∂ μΩ := by
             refine MeasureTheory.integral_congr_ae ?_
             filter_upwards [hψ] with x hx
             simp [hx]
@@ -187,12 +187,12 @@ private theorem isWkpOn_iff_forall_constraints (U : WkpAmbientOn n k p Ω) :
           constraintCLM (n := n) (k := k) (p := p) (Ω := Ω) a φΩ U = 0 := by
   constructor
   · intro hU a φΩ
-    have hEq := hU a φΩ.1 φΩ.2
+    have hEq := hU a φΩ.val φΩ.property
     have hC := constraintCLM_apply (n := n) (k := k) (p := p) (Ω := Ω) (a := a) (φΩ := φΩ) U
     -- The weak-derivative identity says exactly that this constraint vanishes.
-    have : (∫ x, (U (baseIndex n k)) x * iteratedPartialDeriv (n := n) a.toList φΩ.1.toFun x ∂ μΩ)
+    have : (∫ x, (U (baseIndex n k)) x * iteratedPartialDeriv (n := n) a.toList φΩ.val.toFun x ∂ μΩ)
         - ((-1 : ℝ) ^ a.toList.length) *
-          (∫ x, (U a) x * φΩ.1.toFun x ∂ μΩ) = 0 :=
+          (∫ x, (U a) x * φΩ.val.toFun x ∂ μΩ) = 0 :=
       sub_eq_zero.mpr hEq
     simpa [hC] using this
   · intro hU a

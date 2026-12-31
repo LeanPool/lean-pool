@@ -77,20 +77,20 @@ theorem exists_perimeter [ConnectedSpace T] (hT : IsClosedSurface T) {D G₃ : D
     exact hsub
   have hdata := corner_data hrad hT hmax hE hloop hγ hr hc hcV hsec hρr
   choose E' hE' A B hAB hA hB hcap hep hcapa hcapb hfr using hdata
-  have hsp : ∀ k : halfEdges (radialUnion hrad) γ c, k.1.1 ∈ G₃.E :=
+  have hsp : ∀ k : halfEdges (radialUnion hrad) γ c, k.val.1 ∈ G₃.E :=
     fun k => hub_half_spoke hrad hr hc k hγ
   have hBnext : ∀ k, B k = A (next k) := by
     intro k
-    have h₁ : B k ∈ closure (next k).1.1 ∩ G₃.V := by rw [hcapb]; simp
+    have h₁ : B k ∈ closure (next k).val.1 ∩ G₃.V := by rw [hcapb]; simp
     rw [hcapa] at h₁
     rcases h₁ with h | h
     · exact h
     · exact (region_subset hr hc (D.V_subset_U (h ▸ hB k))).elim
   have hAc : ∀ k, A k ≠ c := fun k h => region_subset hr hc (D.V_subset_U (h ▸ hA k))
-  have hspr : ∀ k : halfEdges (radialUnion hrad) γ c, k.1.1 ⊆ r := by
+  have hspr : ∀ k : halfEdges (radialUnion hrad) γ c, k.val.1 ⊆ r := by
     intro k
     obtain ⟨v, hv, r', hr', w, hw, hwV, hset, hsub⟩ := spoke_ends hrad hT (hsp k)
-    have hcl : c ∈ closure k.1.1 ∩ G₃.V := by rw [hcapa]; simp
+    have hcl : c ∈ closure k.val.1 ∩ G₃.V := by rw [hcapa]; simp
     rw [hset] at hcl
     have hcw : c = w := by
       rcases hcl with h | h
@@ -101,25 +101,25 @@ theorem exists_perimeter [ConnectedSpace T] (hT : IsClosedSurface T) {D G₃ : D
     exact hsub
   have hAinj : Function.Injective A := by
     intro k j hkj
-    have h₁ : k.1.1 = j.1.1 := honce _ (hsp k) _ (hsp j) (hspr k) (hspr j) (A k) (hA k) c hc hcV
+    have h₁ : k.val.1 = j.val.1 := honce _ (hsp k) _ (hsp j) (hspr k) (hspr j) (A k) (hA k) c hc hcV
       (hcapa k) (by rw [hkj]; exact hcapa j)
-    have hkH : k.1.1 ∈ (radialUnion hrad).E := k.2.1
-    have hb : k.1.2 = j.1.2 := by
+    have hkH : k.val.1 ∈ (radialUnion hrad).E := k.property.1
+    have hb : k.val.2 = j.val.2 := by
       by_contra hne
-      have hk₂ : γ k.1.1 (endOf k.1.2) = c := k.2.2
-      have hj₂ : γ k.1.1 (endOf j.1.2) = c := by
+      have hk₂ : γ k.val.1 (endOf k.val.2) = c := k.property.2
+      have hj₂ : γ k.val.1 (endOf j.val.2) = c := by
         rw [h₁]
-        exact j.2.2
-      have hend : ∀ b : Bool, γ k.1.1 (endOf b) = c := fun b =>
-        bool_cases hne (P := fun b => γ k.1.1 (endOf b) = c) hk₂ hj₂ b
-      have hm : A k ∈ closure k.1.1 ∩ G₃.V := by rw [hcapa]; exact Or.inl rfl
+        exact j.property.2
+      have hend : ∀ b : Bool, γ k.val.1 (endOf b) = c := fun b =>
+        bool_cases hne (P := fun b => γ k.val.1 (endOf b) = c) hk₂ hj₂ b
+      have hm : A k ∈ closure k.val.1 ∩ G₃.V := by rw [hcapa]; exact Or.inl rfl
       obtain ⟨b, hb⟩ := exists_end_eq hγ hkH (by rw [radialUnion_V]; exact hm.2) hm.1
       exact hAc k (by rw [← hb, hend])
     exact Subtype.ext (Prod.ext h₁ hb)
   refine ⟨halfEdges (radialUnion hrad) γ c, (finite_halfEdges _ _ _).to_subtype, next, A, hAinj,
     IsCorners.inj hcor, Subset.antisymm ?_ ?_, fun k => ⟨E' k, hE' k, ?_⟩, IsCorners.reach hcor⟩
   · rintro _ ⟨k, rfl⟩
-    have hm : A k ∈ closure k.1.1 ∩ G₃.V := by rw [hcapa]; simp
+    have hm : A k ∈ closure k.val.1 ∩ G₃.V := by rw [hcapa]; simp
     exact ⟨hA k, closure_mono (hspr k) hm.1⟩
   · rintro x ⟨hxV, hxr⟩
     obtain ⟨h, hh, hset⟩ := exists_spoke_at hrad hmax hT hE hr hc hcV hxV hxr
@@ -129,7 +129,7 @@ theorem exists_perimeter [ConnectedSpace T] (hT : IsClosedSurface T) {D G₃ : D
     have hcl : c ∈ closure h ∩ G₃.V := by rw [hset]; simp
     obtain ⟨b, hb⟩ := exists_end_eq hγ hhH hcH hcl.1
     let k : halfEdges (radialUnion hrad) γ c := ⟨(h, b), hhH, hb⟩
-    have hx : x ∈ closure k.1.1 ∩ G₃.V := by
+    have hx : x ∈ closure k.val.1 ∩ G₃.V := by
       change x ∈ closure h ∩ G₃.V
       rw [hset]
       simp

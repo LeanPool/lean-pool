@@ -492,7 +492,8 @@ theorem rotK_pow_three_ptT2 : rotK (rotK (rotK ptT2)) = ptT3 := by
   fin_cases i <;> simp
 
 /-- Canonical $9$-vertex coordinate map of the modified Steffen polyhedron $\mathscr{M}$:
-`0 = T₁`, `1 = T₂`, `2 = T₃`, `3 = T₄`, `4 = C₂`, `5 = A₂`, `6 = B₁`, `7 = Ā₂`, `8 = B̄₁`. -/
+`0 = T₁`, `1 = T₂`, `2 = T₃`, `3 = T₄`, `4 = C₂`, `5 = A₂`, `6 = B₁`,
+7 = $\overline{A}_2$, 8 = $\overline{B}_1$. -/
 noncomputable def modSteffenPos : Fin 9 → EuclideanSpace ℝ (Fin 3)
   | 0 => ptT1
   | 1 => ptT2

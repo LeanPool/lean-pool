@@ -162,10 +162,10 @@ noncomputable def brownianSequenceInclusion (k : ℕ) :
   refine ⟨fun p => (((⟨p.val 0, (hp p).1⟩, ⟨p.val 1, (hp p).2.1⟩),
     ⟨p.val 2, (brownian_floor_interval_mesh a b n[k] hab hn).1 (hp p).2.2.1⟩),
     ⟨p.val 3, (brownian_floor_interval_mesh c d n[k] hcd hn).1 (hp p).2.2.2⟩), ?_⟩
-  exact (((continuous_apply 0).comp continuous_subtype_val).subtype_mk _ |>.prodMk
-    (((continuous_apply 1).comp continuous_subtype_val).subtype_mk _) |>.prodMk
-    (((continuous_apply 2).comp continuous_subtype_val).subtype_mk _)).prodMk
-    (((continuous_apply 3).comp continuous_subtype_val).subtype_mk _)
+  exact (((continuous_apply 0).comp continuous_subtypeVal).subtype_mk _ |>.prodMk
+    (((continuous_apply 1).comp continuous_subtypeVal).subtype_mk _) |>.prodMk
+    (((continuous_apply 2).comp continuous_subtypeVal).subtype_mk _)).prodMk
+    (((continuous_apply 3).comp continuous_subtypeVal).subtype_mk _)
 
 /-- The sequence consists of the actual `brownianTemporalGridContinuousMap`
 restricted to the fixed physical rectangle. -/

@@ -171,15 +171,17 @@ theorem comp_mem_domD12 (hφ : ContDiff ℝ 1 φ) (hK : ∀ x, ‖deriv φ x‖�
   have hlip := lipschitzWith_of_nnNorm_deriv_le (hφ.differentiable one_ne_zero) hK
   -- a subsequence converging almost everywhere
   obtain ⟨ns, hns, hae⟩ := (tendstoInMeasure_of_tendsto_Lp hFk).exists_seq_tendsto_ae
-  have hae' : ∀ᵐ x ∂μ, Tendsto (fun i ↦ (Fk (ns i)).1 x) atTop (𝓝 (F x)) := by
-    have h := ae_all_iff.2 fun i ↦ MemLp.coeFn_toLp ((Fk (ns i)).2.memLp μ 2)
+  have hae' : ∀ᵐ x ∂μ, Tendsto (fun i ↦ (Fk (ns i)).val x) atTop (𝓝 (F x)) := by
+    have h := ae_all_iff.2 fun i ↦ MemLp.coeFn_toLp ((Fk (ns i)).property.memLp μ 2)
     filter_upwards [hae, h] with x hx hx'
     exact hx.congr fun i ↦ hx' i
-  have hFk' : Tendsto (fun i ↦ (Fk (ns i)).2.toLp μ) atTop (𝓝 F) := hFk.comp hns.tendsto_atTop
-  have hDk' : Tendsto (fun i ↦ (Fk (ns i)).2.mderivLp μ) atTop (𝓝 η) := hDk.comp hns.tendsto_atTop
+  have hFk' : Tendsto (fun i ↦ (Fk (ns i)).property.toLp μ) atTop (𝓝 F) :=
+      hFk.comp hns.tendsto_atTop
+  have hDk' : Tendsto (fun i ↦ (Fk (ns i)).property.mderivLp μ) atTop (𝓝 η) :=
+      hDk.comp hns.tendsto_atTop
   rw [hη]
   refine mem_domD12_of_tendsto μ
-    (F := fun i ↦ ((Fk (ns i)).2.comp_of_deriv_le hφ hK).toLp μ)
+    (F := fun i ↦ ((Fk (ns i)).property.comp_of_deriv_le hφ hK).toLp μ)
     (fun i ↦ IsSmoothBounded.toLp_mem_domD12 μ _) ?_ ?_
   · -- convergence of the values: Lipschitz
     simp only [IsSmoothBounded.toLp] at hFk' ⊢
@@ -189,18 +191,18 @@ theorem comp_mem_domD12 (hφ : ContDiff ℝ 1 φ) (hK : ∀ x, ‖deriv φ x‖�
       (by simpa using hFk'.const_mul (K : ℝ))
     refine Lp.norm_le_mul_norm_of_ae_le_mul ?_
     filter_upwards [coeFn_sub_of_ae_eq
-        (((Fk (ns i)).2.comp_of_deriv_le hφ hK).memLp μ 2).coeFn_toLp
+        (((Fk (ns i)).property.comp_of_deriv_le hφ hK).memLp μ 2).coeFn_toLp
         (memLp_comp_of_deriv_le μ hφ hK F).coeFn_toLp,
-      coeFn_sub_of_ae_eq ((Fk (ns i)).2.memLp μ 2).coeFn_toLp
+      coeFn_sub_of_ae_eq ((Fk (ns i)).property.memLp μ 2).coeFn_toLp
         (Filter.EventuallyEq.rfl : (F : W → ℝ) =ᵐ[μ] F)] with x hleft hright
     rw [hleft, hright]
-    simpa [Real.dist_eq] using hlip.dist_le_mul ((Fk (ns i)).1 x) (F x)
+    simpa [Real.dist_eq] using hlip.dist_le_mul ((Fk (ns i)).val x) (F x)
   · -- convergence of the derivatives
     simp_rw [mderivClosure_toLp]
     set target := (memLp_deriv_smul_of_deriv_le μ hφ hK F η).toLp _ with htarget
     -- the intermediate classes `φ' (Fᵢ) • η`
-    have hM : ∀ i, MemLp (fun x ↦ deriv φ ((Fk (ns i)).1 x) • η x) 2 μ := fun i ↦
-      memLp_deriv_smul_of_deriv_le' μ hφ hK (Fk (ns i)).2.continuous.aestronglyMeasurable η
+    have hM : ∀ i, MemLp (fun x ↦ deriv φ ((Fk (ns i)).val x) • η x) 2 μ := fun i ↦
+      memLp_deriv_smul_of_deriv_le' μ hφ hK (Fk (ns i)).property.continuous.aestronglyMeasurable η
     -- `φ' (Fᵢ) • η → φ' (F) • η` by dominated convergence
     have hMt : Tendsto (fun i ↦ (hM i).toLp _) atTop (𝓝 target) := by
       refine tendsto_toLp_of_dominated hM (memLp_deriv_smul_of_deriv_le μ hφ hK F η)
@@ -209,38 +211,38 @@ theorem comp_mem_domD12 (hφ : ContDiff ℝ 1 φ) (hK : ∀ x, ‖deriv φ x‖�
           (Lp.memLp η)).const_mul _) (fun i ↦ Filter.Eventually.of_forall fun x ↦ ?_) ?_
       · rw [← sub_smul, norm_smul, mul_pow, Real.norm_eq_abs]
         gcongr
-        have h1 : |deriv φ ((Fk (ns i)).1 x)| ≤ K := by
+        have h1 : |deriv φ ((Fk (ns i)).val x)| ≤ K := by
           rw [← Real.norm_eq_abs]; exact_mod_cast hK _
         have h2 : |deriv φ (F x)| ≤ K := by
           rw [← Real.norm_eq_abs]; exact_mod_cast hK _
-        calc |deriv φ ((Fk (ns i)).1 x) - deriv φ (F x)|
-            ≤ |deriv φ ((Fk (ns i)).1 x)| + |deriv φ (F x)| := abs_sub _ _
+        calc |deriv φ ((Fk (ns i)).val x) - deriv φ (F x)|
+            ≤ |deriv φ ((Fk (ns i)).val x)| + |deriv φ (F x)| := abs_sub _ _
           _ ≤ K + K := add_le_add h1 h2
           _ = 2 * K := (two_mul _).symm
       · filter_upwards [hae'] with x hx
         exact ((hφ.continuous_deriv_one.tendsto _).comp hx).smul_const _
     -- `‖D(φ ∘ Fᵢ) - φ' (Fᵢ) • η‖ ≤ K ‖DFᵢ - η‖`
-    have hA : ∀ i, ‖((Fk (ns i)).2.comp_of_deriv_le hφ hK).mderivLp μ - (hM i).toLp _‖ ≤
-        K * ‖(Fk (ns i)).2.mderivLp μ - η‖ := by
+    have hA : ∀ i, ‖((Fk (ns i)).property.comp_of_deriv_le hφ hK).mderivLp μ - (hM i).toLp _‖ ≤
+        K * ‖(Fk (ns i)).property.mderivLp μ - η‖ := by
       intro i
       refine Lp.norm_le_mul_norm_of_ae_le_mul ?_
       filter_upwards [coeFn_sub_of_ae_eq
-          (coeFn_mderivLp μ ((Fk (ns i)).2.comp_of_deriv_le hφ hK)) (hM i).coeFn_toLp,
-        coeFn_sub_of_ae_eq (coeFn_mderivLp μ (Fk (ns i)).2)
+          (coeFn_mderivLp μ ((Fk (ns i)).property.comp_of_deriv_le hφ hK)) (hM i).coeFn_toLp,
+        coeFn_sub_of_ae_eq (coeFn_mderivLp μ (Fk (ns i)).property)
           (Filter.EventuallyEq.rfl : (η : W → Space μ) =ᵐ[μ] η)] with x hleft hright
       rw [hleft, hright,
-        mderiv_comp μ (hφ.differentiable one_ne_zero _) ((Fk (ns i)).2.differentiable x),
+        mderiv_comp μ (hφ.differentiable one_ne_zero _) ((Fk (ns i)).property.differentiable x),
         ← smul_sub, norm_smul, Real.norm_eq_abs]
-      have h1' : |deriv φ ((Fk (ns i)).1 x)| ≤ K := by
+      have h1' : |deriv φ ((Fk (ns i)).val x)| ≤ K := by
         rw [← Real.norm_eq_abs]; exact_mod_cast hK _
       exact mul_le_mul_of_nonneg_right h1' (norm_nonneg _)
     rw [tendsto_iff_norm_sub_tendsto_zero]
     rw [tendsto_iff_norm_sub_tendsto_zero] at hDk' hMt
     refine squeeze_zero
-      (fun i ↦ norm_nonneg (((Fk (ns i)).2.comp_of_deriv_le hφ hK).mderivLp μ - target))
+      (fun i ↦ norm_nonneg (((Fk (ns i)).property.comp_of_deriv_le hφ hK).mderivLp μ - target))
       (fun i ↦ ?_) (by simpa using (hDk'.const_mul (K : ℝ)).add hMt)
-    have htri : ‖((Fk (ns i)).2.comp_of_deriv_le hφ hK).mderivLp μ - target‖ ≤
-        ‖((Fk (ns i)).2.comp_of_deriv_le hφ hK).mderivLp μ - (hM i).toLp _‖ +
+    have htri : ‖((Fk (ns i)).property.comp_of_deriv_le hφ hK).mderivLp μ - target‖ ≤
+        ‖((Fk (ns i)).property.comp_of_deriv_le hφ hK).mderivLp μ - (hM i).toLp _‖ +
           ‖(hM i).toLp _ - target‖ :=
       norm_sub_le_norm_sub_add_norm_sub _ _ _
     exact htri.trans (add_le_add_left (hA i) _)
@@ -260,7 +262,7 @@ theorem norm_mderivClosure_comp_le (hφ : ContDiff ℝ 1 φ) (hK : ∀ x, ‖der
 /-- `φ ∘ F` as an element of the submodule `D12 μ`. -/
 noncomputable def D12.comp (hφ : ContDiff ℝ 1 φ) (hK : ∀ x, ‖deriv φ x‖₊ ≤ K) (F : D12 μ) :
     D12 μ :=
-  ⟨(memLp_comp_of_deriv_le μ hφ hK F).toLp _, (comp_mem_domD12 μ hφ hK F.2).1⟩
+  ⟨(memLp_comp_of_deriv_le μ hφ hK F).toLp _, (comp_mem_domD12 μ hφ hK F.property).1⟩
 
 theorem D12.coe_comp (hφ : ContDiff ℝ 1 φ) (hK : ∀ x, ‖deriv φ x‖₊ ≤ K) (F : D12 μ) :
     (D12.comp μ hφ hK F : Lp ℝ 2 μ) = (memLp_comp_of_deriv_le μ hφ hK F).toLp _ := rfl
@@ -269,7 +271,7 @@ theorem D12.coe_comp (hφ : ContDiff ℝ 1 φ) (hK : ∀ x, ‖deriv φ x‖₊ 
 theorem mderivD12_comp (hφ : ContDiff ℝ 1 φ) (hK : ∀ x, ‖deriv φ x‖₊ ≤ K) (F : D12 μ) :
     mderivD12 μ (D12.comp μ hφ hK F) =
       (memLp_deriv_smul_of_deriv_le μ hφ hK F (mderivD12 μ F)).toLp _ :=
-  (comp_mem_domD12 μ hφ hK F.2).2
+  (comp_mem_domD12 μ hφ hK F.property).2
 
 /-- The arctan truncations `cutoff m` have derivative bounded by `1`. -/
 theorem nnnorm_deriv_cutoff_le (m : ℕ) (x : ℝ) : ‖deriv (cutoff m) x‖₊ ≤ 1 := by
@@ -359,7 +361,7 @@ theorem mul_mem_domD12 (hG : IsSmoothBounded G) {F : Lp ℝ 2 μ} (hF : F ∈ do
   have hD0 : 0 ≤ D := (abs_nonneg _).trans (hD 0)
   have hD'0 : 0 ≤ D' := (norm_nonneg _).trans (hD' 0)
   rw [hη]
-  refine mem_domD12_of_tendsto μ (F := fun k ↦ ((Fk k).2.mul hG).toLp μ)
+  refine mem_domD12_of_tendsto μ (F := fun k ↦ ((Fk k).property.mul hG).toLp μ)
     (fun k ↦ IsSmoothBounded.toLp_mem_domD12 μ _) ?_ ?_
   · -- values
     simp only [IsSmoothBounded.toLp] at hFk ⊢
@@ -367,55 +369,55 @@ theorem mul_mem_domD12 (hG : IsSmoothBounded G) {F : Lp ℝ 2 μ} (hF : F ∈ do
     rw [tendsto_iff_norm_sub_tendsto_zero] at hFk
     refine squeeze_zero (fun _ ↦ norm_nonneg _) (fun k ↦ ?_) (by simpa using hFk.const_mul D)
     refine Lp.norm_le_mul_norm_of_ae_le_mul ?_
-    filter_upwards [coeFn_sub_of_ae_eq (((Fk k).2.mul hG).memLp μ 2).coeFn_toLp
+    filter_upwards [coeFn_sub_of_ae_eq (((Fk k).property.mul hG).memLp μ 2).coeFn_toLp
         (memLp_mul_smoothBounded μ hG F).coeFn_toLp,
-      coeFn_sub_of_ae_eq ((Fk k).2.memLp μ 2).coeFn_toLp
+      coeFn_sub_of_ae_eq ((Fk k).property.memLp μ 2).coeFn_toLp
         (Filter.EventuallyEq.rfl : (F : W → ℝ) =ᵐ[μ] F)] with x hleft hright
     rw [hleft, hright, ← sub_mul, norm_mul, mul_comm]
     exact mul_le_mul_of_nonneg_right (by rw [Real.norm_eq_abs]; exact hD x) (norm_nonneg _)
   · -- derivatives
     simp_rw [mderivClosure_toLp]
     set target := (memLp_mul_deriv μ hG F η).toLp _ with htarget
-    have hM : ∀ k, MemLp (fun x ↦ G x • η x + (Fk k).1 x • mderiv μ G x) 2 μ := fun k ↦
+    have hM : ∀ k, MemLp (fun x ↦ G x • η x + (Fk k).val x • mderiv μ G x) 2 μ := fun k ↦
       MemLp.ae_eq (by
-        filter_upwards [MemLp.coeFn_toLp ((Fk k).2.memLp μ 2)] with x hx
-        rw [IsSmoothBounded.toLp, hx]) (memLp_mul_deriv μ hG ((Fk k).2.toLp μ) η)
+        filter_upwards [MemLp.coeFn_toLp ((Fk k).property.memLp μ 2)] with x hx
+        rw [IsSmoothBounded.toLp, hx]) (memLp_mul_deriv μ hG ((Fk k).property.toLp μ) η)
     -- `‖D(Fₖ G) - Mₖ‖ ≤ D ‖DFₖ - η‖`
-    have hA : ∀ k, ‖((Fk k).2.mul hG).mderivLp μ - (hM k).toLp _‖ ≤
-        D * ‖(Fk k).2.mderivLp μ - η‖ := by
+    have hA : ∀ k, ‖((Fk k).property.mul hG).mderivLp μ - (hM k).toLp _‖ ≤
+        D * ‖(Fk k).property.mderivLp μ - η‖ := by
       intro k
       refine Lp.norm_le_mul_norm_of_ae_le_mul ?_
       filter_upwards [coeFn_sub_of_ae_eq
-          (coeFn_mderivLp μ ((Fk k).2.mul hG)) (hM k).coeFn_toLp,
-        coeFn_sub_of_ae_eq (coeFn_mderivLp μ (Fk k).2)
+          (coeFn_mderivLp μ ((Fk k).property.mul hG)) (hM k).coeFn_toLp,
+        coeFn_sub_of_ae_eq (coeFn_mderivLp μ (Fk k).property)
           (Filter.EventuallyEq.rfl : (η : W → Space μ) =ᵐ[μ] η)] with x hleft hright
       rw [hleft, hright,
-        mderiv_mul μ ((Fk k).2.differentiable x) (hG.differentiable x)]
-      have : (Fk k).1 x • mderiv μ G x + G x • mderiv μ (Fk k).1 x -
-          (G x • η x + (Fk k).1 x • mderiv μ G x) = G x • (mderiv μ (Fk k).1 x - η x) := by
+        mderiv_mul μ ((Fk k).property.differentiable x) (hG.differentiable x)]
+      have : (Fk k).val x • mderiv μ G x + G x • mderiv μ (Fk k).val x -
+          (G x • η x + (Fk k).val x • mderiv μ G x) = G x • (mderiv μ (Fk k).val x - η x) := by
         rw [smul_sub]; abel
       rw [this, norm_smul]
       exact mul_le_mul_of_nonneg_right (by rw [Real.norm_eq_abs]; exact hD x) (norm_nonneg _)
     -- `‖Mₖ - target‖ ≤ D' ‖Fₖ - F‖`
-    have hB : ∀ k, ‖(hM k).toLp _ - target‖ ≤ D' * ‖(Fk k).2.toLp μ - F‖ := by
+    have hB : ∀ k, ‖(hM k).toLp _ - target‖ ≤ D' * ‖(Fk k).property.toLp μ - F‖ := by
       intro k
       refine Lp.norm_le_mul_norm_of_ae_le_mul ?_
       filter_upwards [coeFn_sub_of_ae_eq (hM k).coeFn_toLp
           (memLp_mul_deriv μ hG F η).coeFn_toLp,
-        coeFn_sub_of_ae_eq ((Fk k).2.memLp μ 2).coeFn_toLp
+        coeFn_sub_of_ae_eq ((Fk k).property.memLp μ 2).coeFn_toLp
           (Filter.EventuallyEq.rfl : (F : W → ℝ) =ᵐ[μ] F)] with x hleft hright
       rw [htarget, IsSmoothBounded.toLp, hleft, hright]
-      have : G x • η x + (Fk k).1 x • mderiv μ G x - (G x • η x + F x • mderiv μ G x) =
-          ((Fk k).1 x - F x) • mderiv μ G x := by
+      have : G x • η x + (Fk k).val x • mderiv μ G x - (G x • η x + F x • mderiv μ G x) =
+          ((Fk k).val x - F x) • mderiv μ G x := by
         rw [sub_smul]; abel
       rw [this, norm_smul, mul_comm]
       exact mul_le_mul_of_nonneg_right (hD' x) (norm_nonneg _)
     rw [tendsto_iff_norm_sub_tendsto_zero]
     rw [tendsto_iff_norm_sub_tendsto_zero] at hDk hFk
-    refine squeeze_zero (fun k ↦ norm_nonneg (((Fk k).2.mul hG).mderivLp μ - target))
+    refine squeeze_zero (fun k ↦ norm_nonneg (((Fk k).property.mul hG).mderivLp μ - target))
       (fun k ↦ ?_) (by simpa using (hDk.const_mul D).add (hFk.const_mul D'))
-    have htri : ‖((Fk k).2.mul hG).mderivLp μ - target‖ ≤
-        ‖((Fk k).2.mul hG).mderivLp μ - (hM k).toLp _‖ + ‖(hM k).toLp _ - target‖ :=
+    have htri : ‖((Fk k).property.mul hG).mderivLp μ - target‖ ≤
+        ‖((Fk k).property.mul hG).mderivLp μ - (hM k).toLp _‖ + ‖(hM k).toLp _ - target‖ :=
       norm_sub_le_norm_sub_add_norm_sub _ _ _
     exact htri.trans (add_le_add (hA k) (hB k))
 
@@ -462,7 +464,7 @@ theorem norm_mderivClosure_mul_le (hG : IsSmoothBounded G) {F : Lp ℝ 2 μ} (hF
 
 /-- `F · G` as an element of the submodule `D12 μ`. -/
 noncomputable def D12.mulSmooth (hG : IsSmoothBounded G) (F : D12 μ) : D12 μ :=
-  ⟨(memLp_mul_smoothBounded μ hG F).toLp _, (mul_mem_domD12 μ hG F.2).1⟩
+  ⟨(memLp_mul_smoothBounded μ hG F).toLp _, (mul_mem_domD12 μ hG F.property).1⟩
 
 theorem D12.coe_mulSmooth (hG : IsSmoothBounded G) (F : D12 μ) :
     (D12.mulSmooth μ hG F : Lp ℝ 2 μ) = (memLp_mul_smoothBounded μ hG F).toLp _ := rfl
@@ -470,7 +472,7 @@ theorem D12.coe_mulSmooth (hG : IsSmoothBounded G) (F : D12 μ) :
 /-- The product rule for the subtype map `mderivD12`. -/
 theorem mderivD12_mulSmooth (hG : IsSmoothBounded G) (F : D12 μ) :
     mderivD12 μ (D12.mulSmooth μ hG F) = (memLp_mul_deriv μ hG F (mderivD12 μ F)).toLp _ :=
-  (mul_mem_domD12 μ hG F.2).2
+  (mul_mem_domD12 μ hG F.property).2
 
 end Product
 
@@ -737,31 +739,32 @@ theorem comp_pi_mem_domD12 {n : ℕ} {f : (Fin n → ℝ) → ℝ} (hf : ContDif
   have hη : ∀ i, mderivClosure μ (F i) = η i := fun i ↦ mderivClosure_eq μ (hcl i)
   choose Fk hFk hDk using hcl
   -- an almost everywhere convergent subsequence of the tuples
-  have hmeas : TendstoInMeasure μ (fun k x i ↦ (Fk i k).1 x) atTop (fun x i ↦ F i x) := by
+  have hmeas : TendstoInMeasure μ (fun k x i ↦ (Fk i k).val x) atTop (fun x i ↦ F i x) := by
     refine tendstoInMeasure_pi fun i ↦ ?_
     exact (tendstoInMeasure_of_tendsto_Lp (hFk i)).congr_left fun k ↦
-      MemLp.coeFn_toLp ((Fk i k).2.memLp μ 2)
+      MemLp.coeFn_toLp ((Fk i k).property.memLp μ 2)
   obtain ⟨ns, hns, hae⟩ := hmeas.exists_seq_tendsto_ae
-  have hFk' : ∀ i, Tendsto (fun j ↦ (Fk i (ns j)).2.toLp μ) atTop (𝓝 (F i)) := fun i ↦
+  have hFk' : ∀ i, Tendsto (fun j ↦ (Fk i (ns j)).property.toLp μ) atTop (𝓝 (F i)) := fun i ↦
     (hFk i).comp hns.tendsto_atTop
-  have hDk' : ∀ i, Tendsto (fun j ↦ (Fk i (ns j)).2.mderivLp μ) atTop (𝓝 (η i)) := fun i ↦
+  have hDk' : ∀ i, Tendsto (fun j ↦ (Fk i (ns j)).property.mderivLp μ) atTop (𝓝 (η i)) := fun i ↦
     (hDk i).comp hns.tendsto_atTop
   simp_rw [hη]
   refine mem_domD12_of_tendsto μ
-    (F := fun j ↦ (IsSmoothBounded.comp_pi hf hK fun i ↦ (Fk i (ns j)).2).toLp μ)
+    (F := fun j ↦ (IsSmoothBounded.comp_pi hf hK fun i ↦ (Fk i (ns j)).property).toLp μ)
     (fun j ↦ IsSmoothBounded.toLp_mem_domD12 μ _) ?_ ?_
   · -- values
     simp only [IsSmoothBounded.toLp]
-    exact tendsto_comp_pi_of_tendsto μ hf hK (G := fun j i ↦ (Fk i (ns j)).1)
-      (fun j i ↦ (Fk i (ns j)).2.memLp μ 2) (fun i ↦ by simpa [IsSmoothBounded.toLp] using hFk' i)
-      (fun j ↦ (IsSmoothBounded.comp_pi hf hK fun i ↦ (Fk i (ns j)).2).memLp μ 2)
+    exact tendsto_comp_pi_of_tendsto μ hf hK (G := fun j i ↦ (Fk i (ns j)).val)
+      (fun j i ↦ (Fk i (ns j)).property.memLp μ 2) (fun i ↦ by simpa [IsSmoothBounded.toLp] using
+                                                                 hFk' i)
+      (fun j ↦ (IsSmoothBounded.comp_pi hf hK fun i ↦ (Fk i (ns j)).property).memLp μ 2)
   · -- derivatives
     simp_rw [mderivClosure_toLp]
     set target := (memLp_grad_smul μ hf hK (fun i ↦ Lp.aestronglyMeasurable (F i)) η).toLp _
       with htarget
-    have hM : ∀ j, MemLp (fun x ↦ ∑ i, fderiv ℝ f (fun i ↦ (Fk i (ns j)).1 x) (Pi.single i 1) •
+    have hM : ∀ j, MemLp (fun x ↦ ∑ i, fderiv ℝ f (fun i ↦ (Fk i (ns j)).val x) (Pi.single i 1) •
         η i x) 2 μ := fun j ↦
-      memLp_grad_smul μ hf hK (fun i ↦ (Fk i (ns j)).2.continuous.aestronglyMeasurable) η
+      memLp_grad_smul μ hf hK (fun i ↦ (Fk i (ns j)).property.continuous.aestronglyMeasurable) η
     -- `Mⱼ → target` by dominated convergence
     have hMt : Tendsto (fun j ↦ (hM j).toLp _) atTop (𝓝 target) := by
       have hS : MemLp (fun x ↦ ∑ i, ‖η i x‖) 2 μ :=
@@ -782,9 +785,9 @@ theorem comp_pi_mem_domD12 {n : ℕ} {f : (Fin n → ℝ) → ℝ} (hf : ContDif
         refine Finset.sum_le_sum fun i _ ↦ ?_
         rw [norm_smul, Real.norm_eq_abs]
         gcongr
-        calc |fderiv ℝ f (fun i ↦ (Fk i (ns j)).1 x) (Pi.single i 1) -
+        calc |fderiv ℝ f (fun i ↦ (Fk i (ns j)).val x) (Pi.single i 1) -
               fderiv ℝ f (fun i ↦ F i x) (Pi.single i 1)|
-            ≤ |fderiv ℝ f (fun i ↦ (Fk i (ns j)).1 x) (Pi.single i 1)| +
+            ≤ |fderiv ℝ f (fun i ↦ (Fk i (ns j)).val x) (Pi.single i 1)| +
                 |fderiv ℝ f (fun i ↦ F i x) (Pi.single i 1)| := abs_sub _ _
           _ ≤ K + K := add_le_add (abs_fderiv_pi_single_le hK _ i) (abs_fderiv_pi_single_le hK _ i)
           _ = 2 * K := (two_mul _).symm
@@ -794,49 +797,52 @@ theorem comp_pi_mem_domD12 {n : ℕ} {f : (Fin n → ℝ) → ℝ} (hf : ContDif
           (hf.continuous_fderiv one_ne_zero).clm_apply continuous_const
         exact (hc.tendsto _).comp hx
     -- `‖Aⱼ - Mⱼ‖ → 0`
-    have hAM : Tendsto (fun j ↦ (IsSmoothBounded.comp_pi hf hK fun i ↦ (Fk i (ns j)).2).mderivLp μ
+    have hAM : Tendsto (fun j ↦ (IsSmoothBounded.comp_pi hf hK fun i ↦
+        (Fk i (ns j)).property).mderivLp μ
         - (hM j).toLp _) atTop (𝓝 0) := by
       rw [Lp.tendsto_Lp_iff_tendsto_eLpNorm']
       have hbound : ∀ j, eLpNorm
-          (⇑((IsSmoothBounded.comp_pi hf hK fun i ↦ (Fk i (ns j)).2).mderivLp μ
+          (⇑((IsSmoothBounded.comp_pi hf hK fun i ↦ (Fk i (ns j)).property).mderivLp μ
           - (hM j).toLp _) - ⇑(0 : Lp (Space μ) 2 μ)) 2 μ ≤
-          ‖K‖ₑ * ∑ i, eLpNorm (⇑((Fk i (ns j)).2.mderivLp μ) - ⇑(η i)) 2 μ := by
+          ‖K‖ₑ * ∑ i, eLpNorm (⇑((Fk i (ns j)).property.mderivLp μ) - ⇑(η i)) 2 μ := by
         intro j
-        calc eLpNorm (⇑((IsSmoothBounded.comp_pi hf hK fun i ↦ (Fk i (ns j)).2).mderivLp μ
+        calc eLpNorm (⇑((IsSmoothBounded.comp_pi hf hK fun i ↦ (Fk i (ns j)).property).mderivLp μ
                 - (hM j).toLp _) - ⇑(0 : Lp (Space μ) 2 μ)) 2 μ
-            = eLpNorm (∑ i, fun x ↦ fderiv ℝ f (fun i ↦ (Fk i (ns j)).1 x) (Pi.single i 1) •
-                (⇑((Fk i (ns j)).2.mderivLp μ) - ⇑(η i)) x) 2 μ := by
+            = eLpNorm (∑ i, fun x ↦ fderiv ℝ f (fun i ↦ (Fk i (ns j)).val x) (Pi.single i 1) •
+                (⇑((Fk i (ns j)).property.mderivLp μ) - ⇑(η i)) x) 2 μ := by
               refine eLpNorm_congr_ae ?_
-              have hae := ae_all_iff.2 fun i ↦ coeFn_mderivLp μ (Fk i (ns j)).2
+              have hae := ae_all_iff.2 fun i ↦ coeFn_mderivLp μ (Fk i (ns j)).property
               filter_upwards [coeFn_sub_of_ae_eq
-                  (coeFn_mderivLp μ (IsSmoothBounded.comp_pi hf hK fun i ↦ (Fk i (ns j)).2))
+                  (coeFn_mderivLp μ (IsSmoothBounded.comp_pi hf hK fun i ↦ (Fk i (ns j)).property))
                   (hM j).coeFn_toLp,
                 Lp.coeFn_zero (E := Space μ) 2 μ, hae] with x hleft hzero hterms
               rw [Pi.sub_apply, hleft, hzero,
                 mderiv_comp_pi μ (hf.differentiable one_ne_zero _)
-                  (fun i ↦ (Fk i (ns j)).2.differentiable x),
+                  (fun i ↦ (Fk i (ns j)).property.differentiable x),
                 Finset.sum_apply, Pi.zero_apply, sub_zero, ← Finset.sum_sub_distrib]
               refine Finset.sum_congr rfl fun i _ ↦ ?_
               rw [Pi.sub_apply, hterms i, smul_sub]
-          _ ≤ ∑ i, eLpNorm (fun x ↦ fderiv ℝ f (fun i ↦ (Fk i (ns j)).1 x) (Pi.single i 1) •
-                (⇑((Fk i (ns j)).2.mderivLp μ) - ⇑(η i)) x) 2 μ := by
+          _ ≤ ∑ i, eLpNorm (fun x ↦ fderiv ℝ f (fun i ↦ (Fk i (ns j)).val x) (Pi.single i 1) •
+                (⇑((Fk i (ns j)).property.mderivLp μ) - ⇑(η i)) x) 2 μ := by
               exact eLpNorm_sum_le one_le_two
-          _ ≤ ∑ i, eLpNorm (K • (⇑((Fk i (ns j)).2.mderivLp μ) - ⇑(η i))) 2 μ := by
+          _ ≤ ∑ i, eLpNorm (K • (⇑((Fk i (ns j)).property.mderivLp μ) - ⇑(η i))) 2 μ := by
               refine Finset.sum_le_sum fun i _ ↦ ?_
               have hc : AEStronglyMeasurable
-                  (fun x ↦ fderiv ℝ f (fun i ↦ (Fk i (ns j)).1 x) (Pi.single i (1 : ℝ))) μ :=
+                  (fun x ↦ fderiv ℝ f (fun i ↦ (Fk i (ns j)).val x) (Pi.single i (1 : ℝ))) μ :=
                 (((hf.continuous_fderiv one_ne_zero).comp (continuous_pi fun i ↦
-                  (Fk i (ns j)).2.continuous)).clm_apply continuous_const).aestronglyMeasurable
+                  (Fk i (ns j)).property.continuous)).clm_apply
+                      continuous_const).aestronglyMeasurable
               refine eLpNorm_mono
                 (hc.smul ((Lp.aestronglyMeasurable _).sub (Lp.aestronglyMeasurable _))) ?_
               intro x
               rw [norm_smul, Pi.smul_apply, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
                 abs_of_nonneg hK0]
               exact mul_le_mul_of_nonneg_right (abs_fderiv_pi_single_le hK _ i) (norm_nonneg _)
-          _ ≤ ‖K‖ₑ * ∑ i, eLpNorm (⇑((Fk i (ns j)).2.mderivLp μ) - ⇑(η i)) 2 μ := by
+          _ ≤ ‖K‖ₑ * ∑ i, eLpNorm (⇑((Fk i (ns j)).property.mderivLp μ) - ⇑(η i)) 2 μ := by
               rw [Finset.mul_sum]
               exact Finset.sum_le_sum fun i _ ↦ eLpNorm_const_smul_le
-      have hlim : Tendsto (fun j ↦ ‖K‖ₑ * ∑ i, eLpNorm (⇑((Fk i (ns j)).2.mderivLp μ) - ⇑(η i)) 2 μ)
+      have hlim : Tendsto (fun j ↦ ‖K‖ₑ *
+          ∑ i, eLpNorm (⇑((Fk i (ns j)).property.mderivLp μ) - ⇑(η i)) 2 μ)
           atTop (𝓝 0) := by
         have h := tendsto_finsetSum Finset.univ fun i (_ : i ∈ Finset.univ) ↦
           (Lp.tendsto_Lp_iff_tendsto_eLpNorm' _ _).mp (hDk' i)
@@ -893,7 +899,7 @@ theorem norm_mderivClosure_comp_pi_le {n : ℕ} {f : (Fin n → ℝ) → ℝ} (h
 noncomputable def D12.compPi {n : ℕ} {f : (Fin n → ℝ) → ℝ} (hf : ContDiff ℝ 1 f) {K : ℝ}
     (hK : ∀ y, ‖fderiv ℝ f y‖ ≤ K) (F : Fin n → D12 μ) : D12 μ :=
   ⟨(memLp_comp_pi μ hf hK fun i ↦ (F i : Lp ℝ 2 μ)).toLp _,
-    (comp_pi_mem_domD12 μ hf hK fun i ↦ (F i).2).1⟩
+    (comp_pi_mem_domD12 μ hf hK fun i ↦ (F i).property).1⟩
 
 /-- The multivariate chain rule for the subtype map `mderivD12`. -/
 theorem mderivD12_compPi {n : ℕ} {f : (Fin n → ℝ) → ℝ} (hf : ContDiff ℝ 1 f) {K : ℝ}
@@ -901,7 +907,7 @@ theorem mderivD12_compPi {n : ℕ} {f : (Fin n → ℝ) → ℝ} (hf : ContDiff 
     mderivD12 μ (D12.compPi μ hf hK F) =
       (memLp_grad_smul μ hf hK (fun i ↦ Lp.aestronglyMeasurable (F i : Lp ℝ 2 μ))
         (fun i ↦ mderivD12 μ (F i))).toLp _ :=
-  (comp_pi_mem_domD12 μ hf hK fun i ↦ (F i).2).2
+  (comp_pi_mem_domD12 μ hf hK fun i ↦ (F i).property).2
 
 end PiChain
 

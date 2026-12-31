@@ -261,10 +261,10 @@ theorem theorem_12_2_proof (D : TangleDatum cap χ) {m n k : ℕ} {ω₀ : α} (
       rw [Fintype.card_fin, ← Nat.card_eq_fintype_card, Nat.card_coe_set_eq]
       exact hge
     obtain ⟨f⟩ := Function.Embedding.nonempty_of_card_le hcard
-    refine hno ⟨fun i ↦ (f i).1, fun i ↦ ?_, fun i j hij ↦ ?_, fun i ↦ hAmem.2.2 _ (f i).2⟩
-    · obtain ⟨h₁, h₂, h₃, h₄⟩ := hAmem.1 (f i).2
+    refine hno ⟨fun i ↦ (f i).val, fun i ↦ ?_, fun i j hij ↦ ?_, fun i ↦ hAmem.2.2 _ (f i).property⟩
+    · obtain ⟨h₁, h₂, h₃, h₄⟩ := hAmem.1 (f i).property
       exact ⟨h₁, h₂, h₃, h₄⟩
-    · refine hAmem.2.1 _ (f i).2 _ (f j).2 fun h ↦ ?_
+    · refine hAmem.2.1 _ (f i).property _ (f j).property fun h ↦ ?_
       exact hij.ne (f.injective (Subtype.ext h))
   have hend : ∀ a ∈ D.P.Γ.E, ∃ x, x ∈ tilde a ∧ x ∈ D.P.Γ.V := by
     intro a ha

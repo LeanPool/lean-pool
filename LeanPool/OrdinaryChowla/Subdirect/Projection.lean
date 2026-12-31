@@ -28,7 +28,7 @@ lemma array_budget {k T : ℕ} (hp : 0 ≤ p) (hk : (k : ℝ) ≤ p)
     ((T ^ Fintype.card (Fin k × Fin k) : ℕ) : ℝ) ≤ exp ((p + 2) ^ 101) := by
   rw [Fintype.card_prod, Fintype.card_fin, Nat.cast_pow]
   apply (pow_le_pow_left₀ (Nat.cast_nonneg T) hT (k * k)).trans
-  rw [← exp_nat_mul, exp_le_exp, Nat.cast_mul, show 101 = 2 + 99 by decide, pow_add, pow_two]
+  rw [← exp_natCast_mul, exp_le_exp, Nat.cast_mul, show 101 = 2 + 99 by decide, pow_add, pow_two]
   exact mul_le_mul_of_nonneg_right
     (mul_self_le_mul_self (Nat.cast_nonneg k) (by linarith)) (by positivity)
 

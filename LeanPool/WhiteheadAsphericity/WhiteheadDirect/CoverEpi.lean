@@ -54,7 +54,7 @@ private theorem local_lift (i : J) {x y : X} (p : Path (f x) (f y)) (hp : range 
     rintro _ ⟨t,rfl⟩
     exact hr t
   exact ⟨r,(SimplyConnectedSpace.paths_homotopic (aux _ hg) (aux p hp)).map
-    (⟨Subtype.val,continuous_subtype_val⟩ : C(V i,Y))⟩
+    (⟨Subtype.val,continuous_subtypeVal⟩ : C(V i,Y))⟩
 
 private theorem detour {a b c d e : Y}
     (p : Path a b) (r : Path b c) (u : Path c d) (q : Path c e) :

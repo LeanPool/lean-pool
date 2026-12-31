@@ -354,7 +354,7 @@ lemma ply_aux (hΦ : Boettcher c Φ) {l : ℕ} (hl : 0 < l) {x : ℂ} (hx : (f c
     rw [Gr_iter, psi_Gr hΦ _ hw, exp_re, line_re, line_im] at h6
     have h8 : (2 : ℝ) ^ (l * n) = Real.exp (n * T) := by
       rw [hT, show (n : ℝ) * (l * Real.log 2) = ((l * n : ℕ) : ℝ) * Real.log 2 by push_cast; ring,
-          Real.exp_nat_mul, Real.exp_log two_pos]
+          Real.exp_natCast_mul, Real.exp_log two_pos]
     rw [h8, ← mul_assoc, ← Real.exp_add] at h6
     have h9 : Real.exp S ≤ Real.exp (n * T + s) := Real.exp_le_exp.2 (by linarith)
     have h10 : g₀ ≤ Real.exp (n * T + s) * Real.cos a := mul_le_mul h9 (hcosa a ha)
@@ -562,7 +562,7 @@ theorem periodic_of_repelling (hΦ : Boettcher c Φ) (hJ : Fib.Janiszewski) {l :
     have h2 : (i : ℕ) < j := hij
     have h3 := hsep (j - i - 1) (k + i) m
     rw [show k + (i : ℕ) + (j - i - 1 + 1) = k + j by omega] at h3
-    exact (hdδ _ (Finset.mem_range.2 (by have := j.2; omega))).trans h3
+    exact (hdδ _ (Finset.mem_range.2 (by have := j.isLt; omega))).trans h3
   refine absurd (ply hΦ hl hx hrep (b := fun (i : Fin M) k => b (k + i)) (fun i k => ?_)
       (fun i k => hbl _) hd fun i j hij k m => ?_) (not_le.2 hM)
   · rw [show k + 1 + (i : ℕ) = k + i + 1 by ring]; exact hb _

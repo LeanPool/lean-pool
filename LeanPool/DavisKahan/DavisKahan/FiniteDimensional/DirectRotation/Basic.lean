@@ -112,7 +112,7 @@ theorem two_smul_canonicalIntertwiner (U V : Submodule 𝕜 E)
   ext x
   simp only [canonicalIntertwiner, LinearMap.smul_apply, LinearMap.add_apply,
     LinearMap.comp_apply, LinearMap.id_apply, projection, complementaryProjection,
-    ContinuousLinearMap.coe_coe, LinearEquiv.coe_coe,
+    ContinuousLinearMap.coe_coe, LinearEquiv.coe_toLinearMap,
     LinearIsometryEquiv.coe_toLinearEquiv, reflectionProduct_apply,
     Submodule.reflection_apply, Submodule.starProjection_orthogonal_val,
     map_sub, map_nsmul]
@@ -374,7 +374,7 @@ theorem directRotation_apply_eq_self_of_projection_eq
   -- hpolar : x = polarFactor S x
   have hgoal : (directRotation U V hacute).toLinearMap x = x := by
     rw [directRotation_toLinearMap]; exact hpolar.symm
-  simpa only [LinearEquiv.coe_coe, LinearIsometryEquiv.coe_toLinearEquiv] using hgoal
+  simpa only [LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.coe_toLinearEquiv] using hgoal
 
 /-- The canonical direct rotation commutes with its positive cosine factor. -/
 theorem directRotation_comm_abs_canonicalIntertwiner
@@ -581,7 +581,7 @@ theorem directRotation_sq (U V : Submodule 𝕜 E)
   have hWadjW : W.adjoint ∘ₗ W = LinearMap.id := by
     rw [hWadj]
     ext z
-    simp only [W, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [W, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearIsometryEquiv.coe_toLinearEquiv, LinearIsometryEquiv.symm_apply_apply,
       LinearMap.id_apply]
   have hCsurj : Function.Surjective C :=
@@ -633,7 +633,7 @@ theorem two_smul_abs_canonicalIntertwiner
   have hsq_x := LinearMap.congr_fun hsq x
   have hWsymm : (directRotation U V hacute).toLinearMap
       ((directRotation U V hacute).symm.toLinearMap x) = x := by
-    simp only [LinearEquiv.coe_coe, LinearIsometryEquiv.coe_toLinearEquiv,
+    simp only [LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.coe_toLinearEquiv,
       LinearIsometryEquiv.apply_symm_apply]
   simp only [LinearMap.smul_apply, LinearMap.add_apply, LinearMap.id_apply,
     LinearMap.comp_apply, W, C, S] at hpolar_x htwo_x hsq_x ⊢
@@ -656,7 +656,7 @@ theorem directRotation_map_eq (U V : Submodule 𝕜 E)
   · intro y hyV
     have hWsy : (directRotation U V hacute).toLinearMap
         ((directRotation U V hacute).symm y) = y := by
-      simp only [LinearEquiv.coe_coe, LinearIsometryEquiv.coe_toLinearEquiv,
+      simp only [LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.coe_toLinearEquiv,
         LinearIsometryEquiv.apply_symm_apply]
     refine ⟨(directRotation U V hacute).symm y, ?_, hWsy⟩
     apply Submodule.starProjection_eq_self_iff.mp

@@ -48,7 +48,7 @@ theorem AdaptedCyclic.measurableSet_segMerge (h : AdaptedCyclic f W) {β tk x₁
       · exact Or.inr ⟨⟨q, h2, h3⟩, h4⟩
     · rintro (h1 | ⟨q, h4⟩)
       · exact Or.inl h1
-      · exact Or.inr ⟨q.1, q.2.1, q.2.2, h4⟩
+      · exact Or.inr ⟨q.val, q.property.1, q.property.2, h4⟩
   rw [hset]
   refine MeasurableSet.iUnion fun ℓ => MeasurableSet.iUnion fun hab => ?_
   have hlo0 : 0 ≤ mergeLo β x₁ x₂ ℓ := le_max_left _ _
@@ -59,7 +59,8 @@ theorem AdaptedCyclic.measurableSet_segMerge (h : AdaptedCyclic f W) {β tk x₁
       MeasurableSet[f t] {ω | W ω (x₁ + u) = W ω (x₂ + (u + mergeShift β x₁ x₂ ℓ))} := by
     intro u hu1 hu2
     exact h.measurableSet_eq (by linarith) (by linarith) (by linarith) (by linarith)
-  refine (key _ hab le_rfl).union (MeasurableSet.iUnion fun q => key q q.2.1.le q.2.2.le)
+  refine (key _ hab le_rfl).union
+    (MeasurableSet.iUnion fun q => key q q.property.1.le q.property.2.le)
 
 /-- Pathwise, `𝔓(x₁, x₂)` only involves rational times for the inner existential. -/
 theorem proxSet_eq_rat {w : ℝ → Fin d → ℤ} (hw : IsCyclicPath w) {tk ρ x₁ x₂ : ℝ}

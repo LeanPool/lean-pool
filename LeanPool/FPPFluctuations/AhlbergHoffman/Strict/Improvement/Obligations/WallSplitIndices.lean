@@ -92,8 +92,8 @@ theorem wallSplitIndices
       ∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)),
         ∀ {s₁ : ℤ × ℤ} (γ : grid.Walk 0 s₁) (c c' : ℕ) (v v' u u' kk : ℤ), c < c' → c' <
         γ.support.length →
-          (copyWalk π (gridRoad g n 0 (true, v)) x).1.1 u = γ.support.getD c 0 →
-          (copyWalk π (gridRoad g n 0 (true, v')) x).1.1 u' = γ.support.getD c' 0 →
+          (copyWalk π (gridRoad g n 0 (true, v)) x).val.1 u = γ.support.getD c 0 →
+          (copyWalk π (gridRoad g n 0 (true, v')) x).val.1 u' = γ.support.getD c' 0 →
           (∀ k, c ≤ k → k ≤ c' →
             |uyCoord g ((1 / (n : ℝ)) • toPlane (γ.support.getD k 0)) 1 - rowHeight g kk| ≤
             bandWidth g / 2) →
@@ -103,16 +103,17 @@ theorem wallSplitIndices
           0 →
           abDist g n (γ.support.getD c 0) (γ.support.getD c' 0) ≤ 2 * (K : ℝ) →
           ∃ q' : ℕ, v' = v + (q' : ℤ) ∧ 1 ≤ q' ∧ q' ≤ ⌈2 * (K : ℝ)⌉₊ + 3 ∧
-            |(copyWalk π (gridRoad g n 0 (true, v)) x).1.2 (wallCenter π 0 v kk x) -
-                (copyWalk π (gridRoad g n 0 (true, v)) x).1.2 (u : ℝ)| ≤ 3 ∧
-            |(copyWalk π (gridRoad g n 0 (true, v')) x).1.2 (wallCenter π 0 v' kk x) -
-                (copyWalk π (gridRoad g n 0 (true, v')) x).1.2 (u' : ℝ)| ≤ 3 ∧
+            |(copyWalk π (gridRoad g n 0 (true, v)) x).val.2 (wallCenter π 0 v kk x) -
+                (copyWalk π (gridRoad g n 0 (true, v)) x).val.2 (u : ℝ)| ≤ 3 ∧
+            |(copyWalk π (gridRoad g n 0 (true, v')) x).val.2 (wallCenter π 0 v' kk x) -
+                (copyWalk π (gridRoad g n 0 (true, v')) x).val.2 (u' : ℝ)| ≤ 3 ∧
             ∃ (j : ℕ → ℕ) (a a' : ℕ → ℤ), j 0 = c ∧ j q' = c' ∧ a 0 = u ∧ a' (q' - 1) = u' ∧
               (∀ ν, ν + 1 < q' → a (ν + 1) = a' ν) ∧
               ∀ ν, ν < q' → j ν < j (ν + 1) ∧
-                (copyWalk π (gridRoad g n 0 (true, v + (ν : ℤ))) x).1.1 (a ν) = γ.support.getD (j ν)
+                (copyWalk π (gridRoad g n 0 (true, v + (ν : ℤ))) x).val.1 (a ν) =
+                    γ.support.getD (j ν)
                 0 ∧
-                (copyWalk π (gridRoad g n 0 (true, v + (ν : ℤ) + 1)) x).1.1 (a' ν) =
+                (copyWalk π (gridRoad g n 0 (true, v + (ν : ℤ) + 1)) x).val.1 (a' ν) =
                   γ.support.getD (j (ν + 1)) 0 ∧
                 (∀ k, j ν ≤ k → k ≤ j (ν + 1) →
                   |uyCoord g ((1 / (n : ℝ)) • toPlane (γ.support.getD k 0)) 1 - rowHeight g kk| ≤
@@ -144,9 +145,9 @@ theorem wallSplitIndices
   have hs1 := WallSplitIndicesAux.s_lt_real g
   -- the nominal level of the center of the row is within `3` of a cut of the wall `w` in the band
   have hcenter : ∀ (w : ℤ) (i : ℕ) (a : ℤ), c ≤ i → i ≤ c' →
-      (copyWalk π (gridRoad g n 0 (true, w)) x).1.1 a = γ.support.getD i 0 →
-      |(copyWalk π (gridRoad g n 0 (true, w)) x).1.2 (wallCenter π 0 w kk x) -
-        (copyWalk π (gridRoad g n 0 (true, w)) x).1.2 (a : ℝ)| ≤ 3 := by
+      (copyWalk π (gridRoad g n 0 (true, w)) x).val.1 a = γ.support.getD i 0 →
+      |(copyWalk π (gridRoad g n 0 (true, w)) x).val.2 (wallCenter π 0 w kk x) -
+        (copyWalk π (gridRoad g n 0 (true, w)) x).val.2 (a : ℝ)| ≤ 3 := by
     intro w i a hci hic ha
     have h1 := (hx₁ w a).1
     have h2 := (hx₁ w a).2
@@ -166,13 +167,13 @@ theorem wallSplitIndices
   obtain ⟨q', hv', hq1, hq2⟩ := WallSplitIndicesAux.index_bounds g K H ϱ hϱ hH hK v v' _ _ hA hB
     hprog ((WallSplitIndicesAux.abPos_sub_le_abDist g n _ _).trans hdist)
   refine ⟨q', hv', hq1, hq2, hcenter v c u le_rfl hcc.le hu, hcenter v' c' u' hcc.le le_rfl hu', ?_⟩
-  have hu'' : (copyWalk π (gridRoad g n 0 (true, v + ((q' - 1 : ℕ) : ℤ) + 1)) x).1.1 u' =
+  have hu'' : (copyWalk π (gridRoad g n 0 (true, v + ((q' - 1 : ℕ) : ℤ) + 1)) x).val.1 u' =
       γ.support.getD c' 0 := by
     have h : v + ((q' - 1 : ℕ) : ℤ) + 1 = v' := by omega
     rw [h]
     exact hu'
   refine WallSplitIndicesAux.chain
-    (fun w a => (copyWalk π (gridRoad g n 0 (true, w)) x).1.1 a) (fun k => γ.support.getD k 0)
+    (fun w a => (copyWalk π (gridRoad g n 0 (true, w)) x).val.1 a) (fun k => γ.support.getD k 0)
     (fun i j w =>
       (∀ k, i ≤ k → k ≤ j →
         |uyCoord g ((1 / (n : ℝ)) • toPlane (γ.support.getD k 0)) 1 - rowHeight g kk| ≤

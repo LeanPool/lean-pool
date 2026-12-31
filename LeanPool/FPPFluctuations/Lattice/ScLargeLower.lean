@@ -124,7 +124,7 @@ theorem sc_large_lower_of_atom_lt_half
   obtain ⟨M, hM, hMbig⟩ := scLargeLower_exists_cap hρ hρ' hC
   have hM₁ : 1 ≤ (M : ℝ) := by exact_mod_cast hM
   have hMpos := zero_lt_one.trans_le hM₁
-  let L := μ.1 (pt2 0 1)
+  let L := μ.val (pt2 0 1)
   have hL : 0 ≤ L := apply_nonneg _ _
   let H : ℝ := 2 * (M : ℝ) + 2
   have hH : 0 ≤ H := by dsimp [H]; positivity

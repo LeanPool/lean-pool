@@ -28,7 +28,7 @@ variable {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω}
 lemma exp_four_ninths_le : Real.exp (4 / 9) ≤ 17 / 10 := by
   have h := Real.exp_one_lt_d9
   have h2 : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by
-    rw [← Real.exp_nat_mul]; norm_num
+    rw [← Real.exp_natCast_mul]; norm_num
   have h3 := Real.exp_pos (1 / 2)
   have h4 : Real.exp (1 / 2) ≤ 17 / 10 := by nlinarith
   exact (Real.exp_le_exp.2 (by norm_num)).trans h4
@@ -43,7 +43,7 @@ lemma geom_identity (a : ℝ) (N : ℕ) :
 
 lemma exp_div_le_pow {x h : ℝ} (hh : 0 < h) (_hx : 0 ≤ x) :
     Real.exp (x / (9 / 4 * h)) ≤ Real.exp (4 / 9) ^ (⌊x / h⌋₊ + 1) := by
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   refine Real.exp_le_exp.2 ?_
   have h1 : x / h < ⌊x / h⌋₊ + 1 := Nat.lt_floor_add_one _
   have e : x / (9 / 4 * h) = (x / h) * (4 / 9) := by field_simp

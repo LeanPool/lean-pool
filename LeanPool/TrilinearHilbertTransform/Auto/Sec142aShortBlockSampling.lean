@@ -1232,16 +1232,16 @@ theorem lintegral_fastCoord_prod {Ω : Type*} [MeasurableSpace Ω] (P : Measure 
 /-! ### Fourier partial sums of the fast windows (limiting route of lem:shortblock) -/
 
 /-- The symmetric Fourier partial sums of an `L²` function on the fast circle converge to it in
-`L²` (Mathlib `hasSum_fourier_series_L2`). -/
+`L²` (Mathlib `AddCircle.hasSum_fourier_series_L2`). -/
 theorem fast_partial_sums_tendsto (f : Lp ℂ 2 fastHaar) :
     Filter.Tendsto (fun N : ℕ => ∑ m ∈ Finset.Icc (-(N : ℤ)) N,
-      fourierCoeff f m • fourierLp (T := 16) 2 m) Filter.atTop (nhds f) :=
-  (hasSum_fourier_series_L2 f).comp Finset.tendsto_Icc_neg
+      AddCircle.fourierCoeff f m • AddCircle.fourierLp (T := 16) 2 m) Filter.atTop (nhds f) :=
+  (AddCircle.hasSum_fourier_series_L2 f).comp Finset.tendsto_Icc_neg
 
 /-- Bessel's inequality for finite sets of frequencies: `Σ_{m ∈ s} |f̂(m)|² ≤ ‖f‖₂²`. -/
 theorem fast_bessel (f : Lp ℂ 2 fastHaar) (s : Finset ℤ) :
-    ∑ m ∈ s, ‖fourierCoeff f m‖ ^ 2 ≤ ∫ t, ‖f t‖ ^ 2 ∂fastHaar :=
-  sum_le_hasSum s (fun _ _ => by positivity) (hasSum_sq_fourierCoeff f)
+    ∑ m ∈ s, ‖AddCircle.fourierCoeff f m‖ ^ 2 ≤ ∫ t, ‖f t‖ ^ 2 ∂fastHaar :=
+  sum_le_hasSum s (fun _ _ => by positivity) (AddCircle.hasSum_sq_fourierCoeff f)
 
 /-! ### The fast lift (lem:shortblock, blueprint lines 2302-2306) -/
 
@@ -1258,7 +1258,7 @@ noncomputable def fastRep (j : Fin 4) (t : FastCircle) : ℝ :=
   (AddCircle.equivIco 16 (fastLiftLeft j) t : ℝ)
 
 theorem measurable_fastRep (j : Fin 4) : Measurable (fastRep j) :=
-  measurable_subtype_coe.comp (AddCircle.measurableEquivIco 16 (fastLiftLeft j)).measurable
+  measurable_subtypeVal.comp (AddCircle.measurableEquivIco 16 (fastLiftLeft j)).measurable
 
 theorem fastRep_coe {j : Fin 4} {x : ℝ} (hx : x ∈ Set.Ico (fastLiftLeft j) (fastLiftLeft j + 16)) :
     fastRep j (x : FastCircle) = x := by
@@ -1811,7 +1811,8 @@ end BlockData
 theorem memLp_slotLift {δ : ℝ} (hδ : 0 < δ) {f : Fin 4 → ℝ → ℂ} (hf : ∀ j, Measurable (f j))
     (hL : ∀ j, MemLp (f j) 2 volume) (j : Fin 4) (m : ℤ) :
     MemLp (slotLift δ f j m) 2 fastHaar := by
-  rw [memLp_iff, eLpNorm_two_eq (measurable_slotLift hf j m).aestronglyMeasurable,
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero,
+    eLpNorm_two_eq (measurable_slotLift hf j m).aestronglyMeasurable,
     lintegral_slotLift δ hδ f hf j m 2 (by norm_num)]
   refine ENNReal.rpow_lt_top_of_nonneg (by norm_num) (ENNReal.mul_ne_top (by simp [hδ]) ?_)
   refine ((setLIntegral_le_lintegral _ _).trans_lt ?_).ne
@@ -1833,11 +1834,11 @@ theorem measurable_slotLift_joint {Ω : Type*} [MeasurableSpace Ω] {δ : ℝ}
 
 theorem measurable_fourierCoeff_slotLift {Ω : Type*} [MeasurableSpace Ω] {δ : ℝ}
     {z : Fin 4 → Ω → ℝ → ℂ} (hz : ∀ j, Measurable (Function.uncurry (z j))) (j : Fin 4) (m k : ℤ) :
-    Measurable fun σ => fourierCoeff (slotLift δ (fun i => z i σ) j m) k := by
-  unfold fourierCoeff
+    Measurable fun σ => AddCircle.fourierCoeff (slotLift δ (fun i => z i σ) j m) k := by
+  unfold AddCircle.fourierCoeff
   have h : StronglyMeasurable fun p : Ω × FastCircle =>
-      fourier (-k) p.2 • slotLift δ (fun i => z i p.1) j m p.2 :=
-    (((fourier (-k)).continuous.measurable.comp measurable_snd).smul
+      AddCircle.fourier (-k) p.2 • slotLift δ (fun i => z i p.1) j m p.2 :=
+    (((AddCircle.fourier (-k)).continuous.measurable.comp measurable_snd).smul
       (measurable_slotLift_joint hz j m)).stronglyMeasurable
   exact (h.integral_prod_right' (ν := fastHaar)).measurable
 

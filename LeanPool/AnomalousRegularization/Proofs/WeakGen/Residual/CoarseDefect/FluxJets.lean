@@ -114,17 +114,18 @@ restricted to the components `v'` with `p v'`: `v ↦ ∑_{parent v' = v, p v'} 
 def cdReadout (c : WeakPassageInstance plan R) (m K' : ℕ)
     (hK : ∀ w, K' ≤ weakReductionReserve R m w) (i : ℕ) (p : Comp → Prop)
     (U : ∀ v' : CompIn (c.stage (i - 1)).comps,
-      TorusHk (weakReductionReserve R m v'.1) (ScalarH v'.1.root))
-    (v : CompIn (c.stage i).comps) : TorusHk K' (ScalarH v.1.root) :=
+      TorusHk (weakReductionReserve R m v'.val) (ScalarH v'.val.root))
+    (v : CompIn (c.stage i).comps) : TorusHk K' (ScalarH v.val.root) :=
   ∑ v' : CompIn (c.stage (i - 1)).comps,
-    if compParent i v'.1 = v.1 ∧ p v'.1 then cdWeight c i v'.1 • truncateTorusHk (hK v'.1) (U v')
+    if compParent i v'.val = v.val ∧ p v'.val then cdWeight c i v'.val • truncateTorusHk
+      (hK v'.val) (U v')
     else 0
 
 /-- **`W`**: the readout of the coarse family `Uhi (i-1)` at the order `K' = k + 1 + D`. -/
 def cdW (c : WeakPassageInstance plan R) (m K' : ℕ)
     (hK : ∀ w, K' ≤ weakReductionReserve R m w) (i : ℕ)
     (Uhi : ∀ j, WeakStageFamily (weakPassageRawSetting c) m j)
-    (v : CompIn (c.stage i).comps) (t : ℝ) : TorusHk K' (ScalarH v.1.root) :=
+    (v : CompIn (c.stage i).comps) (t : ℝ) : TorusHk K' (ScalarH v.val.root) :=
   cdReadout c m K' hK i (fun _ => True) (fun v' => Uhi (i - 1) v' t) v
 
 /-- **The frontier readout** `H = 𝓡_{i,R_w}Ū`: the words of length exactly `R_w`, at the order
@@ -132,7 +133,7 @@ def cdW (c : WeakPassageInstance plan R) (m K' : ℕ)
 def cdFrontier (c : WeakPassageInstance plan R) (m K' : ℕ)
     (hK : ∀ w, K' ≤ weakReductionReserve R m w) (i : ℕ)
     (Uhi : ∀ j, WeakStageFamily (weakPassageRawSetting c) m j)
-    (v : CompIn (c.stage i).comps) (t : ℝ) : TorusHk K' (ScalarH v.1.root) :=
+    (v : CompIn (c.stage i).comps) (t : ℝ) : TorusHk K' (ScalarH v.val.root) :=
   cdReadout c m K' hK i (fun w => (compWord i w).length = A.Rw) (fun v' => Uhi (i - 1) v' t) v
 
 /-- **`f`**: the readout of the trace at `t_i` of the family of stage `i`, at the order `N`. For the
@@ -140,7 +141,7 @@ trace `f v = U_v(t_i)` (`weakStageTrace_new`: it vanishes on the new components)
 def cdF (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (m N : ℕ)
     (hN : ∀ w, N ≤ weakReductionReserve R m w) (i : ℕ)
     (Uhi : ∀ j, WeakStageFamily (weakPassageRawSetting c) m j)
-    (v : CompIn (c.stage i).comps) : TorusHk N (ScalarH v.1.root) :=
+    (v : CompIn (c.stage i).comps) : TorusHk N (ScalarH v.val.root) :=
   cdReadout c m N hN i (fun _ => True)
     (weakStageTrace (weakPassageRawSetting c) m i (Uhi i) (r.tq i)) v
 
@@ -149,14 +150,14 @@ def cdF (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (m N : ℕ)
 (zero if the letter component is absent). The flux of `weakLetterFlux` read as a scalar operator. -/
 def cdAD (c : WeakPassageInstance plan R) (Dc i : ℕ) (v₀ : CompIn (c.stage i).comps)
     (d : Finset.Icc 2 Dc) (s : ℝ) (x : Vec 2) :
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ) :=
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ) :=
   ∑ n ∈ Finset.Icc 2 (A.Nw + 1),
-    if h : v₀.1 ∈ (c.stage (i - 1)).comps ∧
-        succComp i v₀.1 [WordLetter.eddy n] ∈ (c.stage (i - 1)).comps then
-      ∑ γ : (c.stage (i - 1)).fam.Γ ⟨succComp i v₀.1 [WordLetter.eddy n], h.2⟩ ⟨v₀.1, h.1⟩,
+    if h : v₀.val ∈ (c.stage (i - 1)).comps ∧
+        succComp i v₀.val [WordLetter.eddy n] ∈ (c.stage (i - 1)).comps then
+      ∑ γ : (c.stage (i - 1)).fam.Γ ⟨succComp i v₀.val [WordLetter.eddy n], h.2⟩ ⟨v₀.val, h.1⟩,
         (c.D.eps (i - 1) ^ A.η₀) •
-          (c.stage (i - 1)).physCoeff ⟨succComp i v₀.1 [WordLetter.eddy n], h.2⟩ ⟨v₀.1, h.1⟩ γ
-            d.1 s x
+          (c.stage (i - 1)).physCoeff ⟨succComp i v₀.val [WordLetter.eddy n], h.2⟩ ⟨v₀.val, h.1⟩ γ
+            d.val s x
     else 0
 
 /-- The classification of the edges of the output stage of the passage `i`: the equivalence of
@@ -164,8 +165,8 @@ def cdAD (c : WeakPassageInstance plan R) (Dc i : ℕ) (v₀ : CompIn (c.stage i
 def cdEdgeSource (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw)
     (v' u' : CompIn (c.stage (i - 1)).comps) :
     (c.stage (i - 1)).fam.Γ v' u' ≃ {s : WeakSource (c.stage i) //
-      s.Valid A.Nw A.Rw (1 + (c.M + A.Jw - i) * A.Nw) ∧ s.srcComp (c.stage i).level = u'.1 ∧
-        s.tgtComp (c.stage i).level = v'.1} :=
+      s.Valid A.Nw A.Rw (1 + (c.M + A.Jw - i) * A.Nw) ∧ s.srcComp (c.stage i).level = u'.val ∧
+        s.tgtComp (c.stage i).level = v'.val} :=
   Classical.choose (c.construction.2.2 i hi hit).1.2.2.2.2.2 v' u'
 
 /-- A source is inherited of path length (grade) `r`. -/
@@ -179,12 +180,12 @@ open scoped Classical in
 stage `i - 1` that are inherited sources of path length `r`, at the order `d`. -/
 def cdCE (c : WeakPassageInstance plan R) (Dc i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw)
     (r : ℕ) (v u : CompIn (c.stage i).comps) (d : Finset.Icc 2 Dc) (s : ℝ) (x : Vec 2) :
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root) →L[ℝ]
-      PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root) :=
-  if h : v.1 ∈ (c.stage (i - 1)).comps ∧ u.1 ∈ (c.stage (i - 1)).comps then
-    ∑ γ : (c.stage (i - 1)).fam.Γ ⟨v.1, h.1⟩ ⟨u.1, h.2⟩,
-      if cdIsGrade r (cdEdgeSource c i hi hit ⟨v.1, h.1⟩ ⟨u.1, h.2⟩ γ).1 then
-        (c.stage (i - 1)).physCoeff ⟨v.1, h.1⟩ ⟨u.1, h.2⟩ γ d.1 s x
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root) →L[ℝ]
+      PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root) :=
+  if h : v.val ∈ (c.stage (i - 1)).comps ∧ u.val ∈ (c.stage (i - 1)).comps then
+    ∑ γ : (c.stage (i - 1)).fam.Γ ⟨v.val, h.1⟩ ⟨u.val, h.2⟩,
+      if cdIsGrade r (cdEdgeSource c i hi hit ⟨v.val, h.1⟩ ⟨u.val, h.2⟩ γ).val then
+        (c.stage (i - 1)).physCoeff ⟨v.val, h.1⟩ ⟨u.val, h.2⟩ γ d.val s x
       else 0
   else 0
 
@@ -194,15 +195,15 @@ def CdFcRealizes (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (Dc m k
     (hK : ∀ w, k + 1 + Dc ≤ weakReductionReserve R m w) (i : ℕ)
     (Uhi : ∀ j, WeakStageFamily (weakPassageRawSetting c) m j)
     (AD : ∀ d : Finset.Icc 2 Dc, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))) : Prop :=
+      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))) : Prop :=
   ∀ v, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
     (Fc v t).toFunction.jet (valueIndex2 k) =ᵐ[volume.restrict AVenhance.unitCube]
       fun x => -(WithLp.toLp 2 fun j : Fin 2 =>
-        ∑ d : Finset.Icc 2 Dc, ∑ α : DerivativeWord2 (d.1 - 1),
+        ∑ d : Finset.Icc 2 Dc, ∑ α : DerivativeWord2 (d.val - 1),
           (AD d t x (WithLp.toLp 2 (Pi.single α (1 : ℝ))) j) •
-            torusJetOrder (cdFrontier c m (k + 1 + Dc) hK i Uhi v t) (d.1 - 1) α x)
+            torusJetOrder (cdFrontier c m (k + 1 + Dc) hK i Uhi v t) (d.val - 1) α x)
 
 end AVRegularity.Providers.WeakGen.Residual.CoarseDefect
 end
@@ -252,9 +253,9 @@ theorem cdW_continuousOn (c : WeakPassageInstance plan R) (r : WeakPassageRun c)
   classical
   unfold cdW cdReadout
   refine continuousOn_finsetSum _ fun v' _ => ?_
-  by_cases hc : compParent i v'.1 = v.1 ∧ True
+  by_cases hc : compParent i v'.val = v.val ∧ True
   · simp only [hc, and_self, ↓reduceIte]
-    exact continuousOn_smul_truncate (hK v'.1) (cdWeight c i v'.1) (Uhi (i - 1) v') (hpass.1 v')
+    exact continuousOn_smul_truncate (hK v'.val) (cdWeight c i v'.val) (Uhi (i - 1) v') (hpass.1 v')
   · simp only [hc, ↓reduceIte]
     exact continuousOn_const
 
@@ -327,25 +328,26 @@ selected children. -/
 theorem cdReadout_jet_ae (c : WeakPassageInstance plan R) (m K' : ℕ)
     (hK : ∀ w, K' ≤ weakReductionReserve R m w) (i : ℕ) (p : Comp → Prop)
     (U : ∀ v' : CompIn (c.stage (i - 1)).comps,
-      TorusHk (weakReductionReserve R m v'.1) (ScalarH v'.1.root))
+      TorusHk (weakReductionReserve R m v'.val) (ScalarH v'.val.root))
     (v : CompIn (c.stage i).comps) {m' : ℕ} (hm' : m' ≤ K') (w : DerivativeWord2 m') :
     torusJetOrder (cdReadout c m K' hK i p U v) m' w =ᵐ[volume.restrict AVenhance.unitCube]
       fun x => ∑ v' : CompIn (c.stage (i - 1)).comps,
-        if compParent i v'.1 = v.1 ∧ p v'.1 then cdWeight c i v'.1 • torusJetOrder (U v') m' w x
+        if compParent i v'.val = v.val ∧ p v'.val then
+          cdWeight c i v'.val • torusJetOrder (U v') m' w x
         else 0 := by
   unfold cdReadout
   refine (cdJet_sum_ae Finset.univ _ hm' w).trans ?_
   have hall : ∀ v' ∈ (Finset.univ : Finset (CompIn (c.stage (i - 1)).comps)),
-      torusJetOrder (if compParent i v'.1 = v.1 ∧ p v'.1 then
-        cdWeight c i v'.1 • truncateTorusHk (hK v'.1) (U v') else 0) m' w =ᵐ[volume.restrict
-        AVenhance.unitCube] fun x => if compParent i v'.1 = v.1 ∧ p v'.1 then
-          cdWeight c i v'.1 • torusJetOrder (U v') m' w x else 0 := by
+      torusJetOrder (if compParent i v'.val = v.val ∧ p v'.val then
+        cdWeight c i v'.val • truncateTorusHk (hK v'.val) (U v') else 0) m' w =ᵐ[volume.restrict
+        AVenhance.unitCube] fun x => if compParent i v'.val = v.val ∧ p v'.val then
+          cdWeight c i v'.val • torusJetOrder (U v') m' w x else 0 := by
     intro v' _
-    by_cases hv : compParent i v'.1 = v.1 ∧ p v'.1
+    by_cases hv : compParent i v'.val = v.val ∧ p v'.val
     · simp only [hv, and_self, ↓reduceIte]
       refine (cdJet_smul_ae _ _ hm' w).trans ?_
-      filter_upwards [Construction.Preservation.FullLift.torusJetOrder_truncate_ae (hK v'.1) (U v')
-        hm' w] with x hx
+      filter_upwards [Construction.Preservation.FullLift.torusJetOrder_truncate_ae
+        (hK v'.val) (U v') hm' w] with x hx
       rw [hx]
     · simp only [hv, ↓reduceIte]
       exact cdJet_zero_ae hm' w
@@ -404,7 +406,7 @@ variable {plan : WeakPassagePlan} {B : WeakCoefficientBase} {A : WeakCoefficient
 theorem cdReadout_truncate (c : WeakPassageInstance plan R) (m K K' : ℕ) (hKK : K ≤ K')
     (hK' : ∀ w, K' ≤ weakReductionReserve R m w) (i : ℕ) (p : Comp → Prop)
     (U : ∀ v' : CompIn (c.stage (i - 1)).comps,
-      TorusHk (weakReductionReserve R m v'.1) (ScalarH v'.1.root))
+      TorusHk (weakReductionReserve R m v'.val) (ScalarH v'.val.root))
     (v : CompIn (c.stage i).comps) :
     truncateTorusHk hKK (cdReadout c m K' hK' i p U v) =
       cdReadout c m K (fun w => hKK.trans (hK' w)) i p U v := by
@@ -426,11 +428,11 @@ def WeakCoarseInitialStatement (plan : WeakPassagePlan) : Prop :=
     -- the clauses exported by `WeakCoarseHighEnergyAt`: the top family and the truncations
     (∀ v : CompIn (c.stage (c.M + A.Jw)).comps,
       ∀ t ∈ Set.Icc (r.tq (c.M + A.Jw + 1)) (r.a + A.T₀),
-      truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (c.M + A.Jw) v t) =
+      truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (c.M + A.Jw) v t) =
         r.Ur (c.M + A.Jw) v t) →
     (∀ j, c.M < j → j ≤ c.M + A.Jw → ∀ v : CompIn (c.stage (j - 1)).comps,
       ∀ t ∈ Set.Icc (r.tq j) (r.a + A.T₀),
-        truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (j - 1) v t) =
+        truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (j - 1) v t) =
           r.Ur (j - 1) v t) →
     ∀ (i : ℕ) (_hi : c.M < i) (_hit : i ≤ c.M + A.Jw), r.tq i ≤ r.a + A.T₀ →
     ∀ v : CompIn (c.stage i).comps,
@@ -489,7 +491,7 @@ def WeakCoarseDefectStatement (plan : WeakPassagePlan) : Prop :=
       WeakStagePassage (weakPassageRawSetting c) (weakPassageRawClock r) m Uhi Whi j) →
     ∀ (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw) (v₀ : CompIn (c.stage i).comps)
       (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
-        TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))),
+        TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))),
     CdFcRealizes c r Dc m k (fun w => hk.trans (weakReductionReserve_kw R m w)) i Uhi
       (cdAD c Dc i v₀) Fc →
     IsCoarseDefect (r.tq i) (r.a + A.T₀) (c.D.κ c.M) (streamVel (c.D.Φ (i - 1))) Dc
@@ -564,13 +566,13 @@ def cdRowFlux (c : WeakPassageInstance plan R) (m : ℕ)
     (v' : CompIn (c.stage (i - 1)).comps) (s : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => ℝ) :=
   ∑ u' : CompIn (c.stage (i - 1)).comps,
     ∑ d : admissibleOrders
-        (fun v : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m v.1)
+        (fun v : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m v.val)
         (1 + A.Jw * A.Nw) v' u',
       weakStageCoeff (weakPassageRawSetting c) m (i - 1) v' u' d s x
-        (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           (Whi (i - 1) u' s).toFunction.jet
-            ⟨⟨d.1 - 1, by
-              have h := Finset.mem_filter.1 d.2
+            ⟨⟨d.val - 1, by
+              have h := Finset.mem_filter.1 d.property
               have := Finset.mem_Icc.1 h.1
               have h2 := h.2
               dsimp only at h2
@@ -580,7 +582,7 @@ open scoped Classical in
 /-- The readout weight of the child `v'` for the parent `v`. -/
 def cdLam (c : WeakPassageInstance plan R) (i : ℕ) (v : CompIn (c.stage i).comps)
     (v' : CompIn (c.stage (i - 1)).comps) : ℝ :=
-  if compParent i v'.1 = v.1 then cdWeight c i v'.1 else 0
+  if compParent i v'.val = v.val then cdWeight c i v'.val else 0
 
 /-- **The target flux** `coarseDefectFlux` of the readout `cdW`, with the letters `cdAD`, `cdCE`. -/
 def cdTargetFlux (c : WeakPassageInstance plan R) (Dc m k : ℕ)
@@ -600,7 +602,7 @@ def CdFluxIdentity (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (Dc m
     (Uhi : ∀ j, WeakStageFamily (weakPassageRawSetting c) m j)
     (Whi : ∀ j, WeakStageLift (weakPassageRawSetting c) m j)
     (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (v : CompIn (c.stage i).comps) : Prop :=
   ∀ᵐ s ∂volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)),
     (fun x => ∑ v', cdLam c i v v' • cdRowFlux c m Whi i v' s x) =ᵐ[volume.restrict unitCube]
@@ -614,9 +616,9 @@ def CdIntegrable (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (Dc m k
     (hit : i ≤ c.M + A.Jw) (v₀ : CompIn (c.stage i).comps)
     (Uhi : ∀ j, WeakStageFamily (weakPassageRawSetting c) m j)
     (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (v : CompIn (c.stage i).comps) : Prop :=
-  ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀), ∀ φ : TorusHk 1 (ScalarH v.1.root),
+  ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀), ∀ φ : TorusHk 1 (ScalarH v.val.root),
     ∀ s ∈ Set.Ioc (r.tq i) t, Integrable (fun x =>
       -(∑ k' : Fin 2, streamVel (c.D.Φ (i - 1)) s x k' *
           inner ℝ (torusJetOrder (cdW c m (k + 1 + Dc) hK i Uhi v s) 1 (fun _ => k') x)
@@ -659,7 +661,7 @@ theorem cdPassage_rewrite (c : WeakPassageInstance plan R) (r : WeakPassageRun c
     (hp : WeakStagePassage (weakPassageRawSetting c) (weakPassageRawClock r) m Uhi Whi i) :
     IsCoupledWeakSolutionTorus (c.D.κ c.M) (r.tq i) (r.a + A.T₀)
       (streamVel (c.D.Φ (i - 1))) (1 + A.Jw * A.Nw)
-      (fun v : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m v.1)
+      (fun v : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m v.val)
       (weakStageCoeff (weakPassageRawSetting c) m (i - 1))
       (weakStageTrace (weakPassageRawSetting c) m i (Uhi i) (r.tq i))
       (fun _ _ => 0) (fun _ _ => 0) (Uhi (i - 1)) (Whi (i - 1)) := by
@@ -710,13 +712,14 @@ open scoped Classical in
 theorem cdReadout_value_ae (c : WeakPassageInstance plan R) (m K' : ℕ)
     (hK : ∀ w, K' ≤ weakReductionReserve R m w) (i : ℕ) (p : Comp → Prop)
     (U : ∀ v' : CompIn (c.stage (i - 1)).comps,
-      TorusHk (weakReductionReserve R m v'.1) (ScalarH v'.1.root))
+      TorusHk (weakReductionReserve R m v'.val) (ScalarH v'.val.root))
     (v : CompIn (c.stage i).comps) :
     (cdReadout c m K' hK i p U v).toFunction.jet (valueIndex2 K')
       =ᵐ[volume.restrict AVenhance.unitCube]
       fun x => ∑ v' : CompIn (c.stage (i - 1)).comps,
-        if compParent i v'.1 = v.1 ∧ p v'.1 then
-          cdWeight c i v'.1 • (U v').toFunction.jet (valueIndex2 (weakReductionReserve R m v'.1)) x
+        if compParent i v'.val = v.val ∧ p v'.val then
+          cdWeight c i v'.val • (U v').toFunction.jet (valueIndex2
+            (weakReductionReserve R m v'.val)) x
         else 0 := by
   have h := cdReadout_jet_ae c m K' hK i p U v (m' := 0) (Nat.zero_le _) Fin.elim0
   rw [cdJetOrder_zero] at h
@@ -730,14 +733,14 @@ theorem cdW_value_ae (c : WeakPassageInstance plan R) (m K' : ℕ)
     (Uhi : ∀ j, WeakStageFamily (weakPassageRawSetting c) m j)
     (v : CompIn (c.stage i).comps) (t : ℝ) :
     (∑ j : CompIn (c.stage (i - 1)).comps, cdLam c i v j •
-        (Uhi (i - 1) j t).toFunction.jet (valueIndex2 (weakReductionReserve R m j.1)))
+        (Uhi (i - 1) j t).toFunction.jet (valueIndex2 (weakReductionReserve R m j.val)))
       =ᵐ[volume.restrict AVenhance.unitCube]
       (cdW c m K' hK i Uhi v t).toFunction.jet (valueIndex2 K') := by
   have h := cdReadout_value_ae c m K' hK i (fun _ => True) (fun v' => Uhi (i - 1) v' t) v
   refine Filter.EventuallyEq.trans (Filter.Eventually.of_forall fun x => ?_) h.symm
   simp only [Finset.sum_apply, Pi.smul_apply, cdLam]
   refine Finset.sum_congr rfl fun v' _ => ?_
-  by_cases h : compParent i v'.1 = v.1 <;> simp [h]
+  by_cases h : compParent i v'.val = v.val <;> simp [h]
 
 /-- `hf`: the same for the readout of the trace at the order `N`. -/
 theorem cdF_value_ae (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (m N : ℕ)
@@ -746,7 +749,7 @@ theorem cdF_value_ae (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (m 
     (v : CompIn (c.stage i).comps) :
     (∑ j : CompIn (c.stage (i - 1)).comps, cdLam c i v j •
         (weakStageTrace (weakPassageRawSetting c) m i (Uhi i) (r.tq i) j).toFunction.jet
-          (valueIndex2 (weakReductionReserve R m j.1)))
+          (valueIndex2 (weakReductionReserve R m j.val)))
       =ᵐ[volume.restrict AVenhance.unitCube]
       (cdF c r m N hN i Uhi v).toFunction.jet (valueIndex2 N) := by
   have h := cdReadout_value_ae c m N hN i (fun _ => True)
@@ -754,7 +757,7 @@ theorem cdF_value_ae (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (m 
   refine Filter.EventuallyEq.trans (Filter.Eventually.of_forall fun x => ?_) h.symm
   simp only [Finset.sum_apply, Pi.smul_apply, cdLam]
   refine Finset.sum_congr rfl fun v' _ => ?_
-  by_cases h : compParent i v'.1 = v.1 <;> simp [h]
+  by_cases h : compParent i v'.val = v.val <;> simp [h]
 
 end AVRegularity.Providers.WeakGen.Residual.CoarseDefect
 end
@@ -806,11 +809,11 @@ theorem cdW_grad_ae (c : WeakPassageInstance plan R) (m K' : ℕ)
     (m' := 1) hK1 (fun _ => k)
   refine Filter.EventuallyEq.trans ?_ h1.symm
   have h2 := ae_all_iff.2 fun j : CompIn (c.stage (i - 1)).comps =>
-    cdLift_grad_ae (le_trans hK1 (hK j.1)) (Whi (i - 1) j s) (Uhi (i - 1) j s) (hs j) k
+    cdLift_grad_ae (le_trans hK1 (hK j.val)) (Whi (i - 1) j s) (Uhi (i - 1) j s) (hs j) k
   filter_upwards [h2] with x hx
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [← hx j]
-  by_cases h : compParent i j.1 = v.1 <;> simp [cdLam, h]
+  by_cases h : compParent i j.val = v.val <;> simp [cdLam, h]
 
 end AVRegularity.Providers.WeakGen.Residual.CoarseDefect
 end
@@ -849,11 +852,11 @@ def cdRowFluxU (c : WeakPassageInstance plan R) (m : ℕ)
     (v' : CompIn (c.stage (i - 1)).comps) (s : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => ℝ) :=
   ∑ u' : CompIn (c.stage (i - 1)).comps,
     ∑ d : admissibleOrders
-        (fun v : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m v.1)
+        (fun v : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m v.val)
         (1 + A.Jw * A.Nw) v' u',
       weakStageCoeff (weakPassageRawSetting c) m (i - 1) v' u' d s x
-        (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-          torusJetOrder (Uhi (i - 1) u' s) (d.1 - 1) word x)
+        (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+          torusJetOrder (Uhi (i - 1) u' s) (d.val - 1) word x)
 
 /-- **Row flux**: for a.e. time, `cdRowFlux = cdRowFluxU` a.e. on the cell. -/
 theorem cdRowFlux_ae (c : WeakPassageInstance plan R) (m : ℕ)
@@ -867,18 +870,18 @@ theorem cdRowFlux_ae (c : WeakPassageInstance plan R) (m : ℕ)
         fun x => cdRowFluxU c m Uhi i v' s x := by
   filter_upwards [ae_all_iff.2 hw] with s hs v'
   have h : ∀ (u' : CompIn (c.stage (i - 1)).comps) (d : admissibleOrders
-      (fun v : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m v.1)
-      (1 + A.Jw * A.Nw) v' u') (word : DerivativeWord2 (d.1 - 1)),
+      (fun v : CompIn (c.stage (i - 1)).comps => weakReductionReserve R m v.val)
+      (1 + A.Jw * A.Nw) v' u') (word : DerivativeWord2 (d.val - 1)),
       ∀ᵐ x ∂(volume.restrict unitCube), (Whi (i - 1) u' s).toFunction.jet
-        ⟨⟨d.1 - 1, by
-          have h := Finset.mem_filter.1 d.2
+        ⟨⟨d.val - 1, by
+          have h := Finset.mem_filter.1 d.property
           have := Finset.mem_Icc.1 h.1
           have h2 := h.2
           dsimp only at h2
-          omega⟩, word⟩ x = torusJetOrder (Uhi (i - 1) u' s) (d.1 - 1) word x := by
+          omega⟩, word⟩ x = torusJetOrder (Uhi (i - 1) u' s) (d.val - 1) word x := by
     intro u' d word
-    have h1 := hK1 v'.1
-    have hd := Finset.mem_filter.1 d.2
+    have h1 := hK1 v'.val
+    have hd := Finset.mem_filter.1 d.property
     have hd2 := hd.2
     dsimp only at hd2
     exact cdLift_jet_ae (by omega) (Whi (i - 1) u' s) (Uhi (i - 1) u' s) (hs u') word

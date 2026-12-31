@@ -62,8 +62,9 @@ lemma exists_det_compress_eq_exp_logOneAdd (hP : IsStarProjection P) (hQ : IsSta
 `HCParam.flenstedJensen`(1,y) and, for k∈K and projectors P to sets p of lowest entries of λ,
 Δ_p(k*yk) = exp(tr(P log g)+‖[P,X]‖²/4+r), |r| ≤ 2·10⁵‖X‖(‖[P,X]‖²+‖[P,k]‖²). -/
 lemma exists_principalMinor_eq_exp (hg : l.HasGap h) (g : USign ε) : let X :=
-    g.1.1 - 1; ‖X‖ < 1000⁻¹ → ∃ y, l.dsCoeff g = l.flenstedJensen 1 y ∧ ∀ p [DecidablePred p],
-    (∀ i j, p i → ¬p j → l i < l j) → ∀ k : maxCompactU ε, let k := k.1.1.1; ∃ r, principalMinor
+    g.val.val - 1; ‖X‖ < 1000⁻¹ → ∃ y, l.dsCoeff g = l.flenstedJensen 1 y ∧ ∀ p [DecidablePred p],
+    (∀ i j, p i → ¬p j → l i < l j) → ∀ k : maxCompactU ε, let k := k.val.val.val; ∃ r,
+        principalMinor
       (kᴴ * y * k) p = cexp ((coordProj p * logOneAdd X).trace + ‖⁅coordProj p, X⁆‖ ^ 2 / 4 + r)
     ∧ ‖r‖ ≤ 200000 * ‖X‖ * (‖⁅coordProj p, X⁆‖ ^ 2 + ‖⁅coordProj p, k⁆‖ ^ 2) := by
   intro X _; let r l := lowerMask ε l X; let u := r (-l)
@@ -91,19 +92,20 @@ lemma exists_principalMinor_eq_exp (hg : l.HasGap h) (g : USign ε) : let X :=
   have I p [DecidablePred p] (hp : ∀ i j, p i → ¬p j → l j < l i) : principalMinor (y l) p =
     principalMinor g p := by
     clear * - hp hg; rw [principalMinor_mul, principalMinor_mul, principalMinor_eq_det,
-      det_eq_prod_diag_of_blockTriangular hg.1, mul_comm, principalMinor_eq_det,
-      det_eq_prod_diag_of_blockTriangular hg.neg.1] <;> simp [u, r, BlockTriangular] <;> grind
+      det_eq_prod_diag_of_blockTriangular hg.injective, mul_comm, principalMinor_eq_det,
+      det_eq_prod_diag_of_blockTriangular hg.neg.injective] <;> simp [u, r, BlockTriangular] <;>
+      grind
   intro p _ hp κ k; let s := signMatrix ε
   obtain ⟨w : kᴴ * k = 1, o : k ∈ _, hP, d : Commute s (coordProj p)⟩ := (U_one_mem_unitaryGroup ⟨_,
-    κ.2⟩).1, mem_maxCompactU.1 κ.2, isStarProjection_coordProj p, commute_diagonal ..
+    κ.property⟩).1, mem_maxCompactU.1 κ.property, isStarProjection_coordProj p, commute_diagonal ..
   set P := coordProj p; set A := ⁅P, X⁆; set B := ⁅P, u⁆; set C := ⁅P, r l⁆; set G := B * X + u * A
   let Q := k * P * kᴴ; let V := (1 + X)⁻¹ - 1; let H := G + m * C - (G + B - A) * r l
   have ⟨N, E⟩ : (∀ c, ⁅P, r c⁆ = lowerMask ε c A) ∧ B = blockDiagPart ε A - C := by
     simp +zetaDelta [← ext_iff, blockDiagPart]; grind
   have M x : (1 + (1 - P) * (x - 1)).det =
     principalMinor x (¬p ·) := by simp [P, det_apply, sub_mul]; grind
-  obtain ⟨R, a, b, W, _ : Pᴴ = P, _, _, _ : gᴴ = s * g.1.1⁻¹ * s⟩ := hP.one_sub, norm_nonneg A,
-    norm_nonneg ⁅P, k⁆, mul_eq_one_symm w, hP.2, (inv_one_add_bounds hX i).2,
+  obtain ⟨R, a, b, W, _ : Pᴴ = P, _, _, _ : gᴴ = s * g.val.val⁻¹ * s⟩ := hP.one_sub, norm_nonneg A,
+    norm_nonneg ⁅P, k⁆, mul_eq_one_symm w, hP.isSelfAdjoint, (inv_one_add_bounds hX i).2,
     (N · ▸ norm_entryMask_le), by grind [U.inv_mat, signMatrix_mul_self]
   have := ((by simp [Q, mul_sub, ← mul_assoc, *] : k * ⁅P, k⁆ᴴ =
     P - Q) ▸ frobenius_norm_mul_of_unitary w _).trans_le (norm_star _).le

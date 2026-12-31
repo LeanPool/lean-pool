@@ -58,8 +58,8 @@ theorem collisionKernel_le_time_dilate {n : ℕ} (α : CollisionPair n) (θ : �
       (mul_nonneg (by positivity) (mul_nonneg ha0.le (scalarDensity_pos θ hat).le))
   have hn : n = Fintype.card (Spectator α) + 2 := by
     rw [card_spectator]
-    have h := α.2
-    have h' := α.1.2.isLt
+    have h := α.property
+    have h' := α.val.2.isLt
     omega
   have hapow : a ^ n = a ^ Fintype.card (Spectator α) * a ^ 2 := by
     calc

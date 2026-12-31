@@ -239,12 +239,12 @@ variable [NeZero N]
 function field. -/
 def heckeDiffBar (ℓ : Nat.Primes) :
     Module.End (AlgebraicClosure ℚ) Ω[modularFunctionFieldBar N⁄AlgebraicClosure ℚ] :=
-  haveI : NeZero (ℓ : ℕ) := ⟨ℓ.2.ne_zero⟩
+  haveI : NeZero (ℓ : ℕ) := ⟨ℓ.property.ne_zero⟩
   heckeDiffAlong (AlgebraicClosure ℚ) N ℓ
 
 omit [NeZero N] in
 theorem heckeDiffBar_eq (ℓ : Nat.Primes) :
-    heckeDiffBar N ℓ = (haveI : NeZero (ℓ : ℕ) := ⟨ℓ.2.ne_zero⟩;
+    heckeDiffBar N ℓ = (haveI : NeZero (ℓ : ℕ) := ⟨ℓ.property.ne_zero⟩;
       Differential.correspondence (heckeBetaBar (AlgebraicClosure ℚ) N ℓ)
         (heckeAlphaBar (AlgebraicClosure ℚ) N ℓ)) :=
   rfl

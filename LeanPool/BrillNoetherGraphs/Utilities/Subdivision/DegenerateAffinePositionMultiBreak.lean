@@ -92,10 +92,10 @@ def divisorOf (d : DegSpec n p) (certificate : ExplicitPotential.CertificateData
     (hLength : LengthCompatible d certificate point)
     (hBounds : BoundsCertified certificate chips)
     (hCone : ExplicitPotential.FormsHold certificate.cone point) : CFDiv d.graph :=
-  (chips.attach.map fun chip => chip.1.coefficient • oneChip
+  (chips.attach.map fun chip => chip.val.coefficient • oneChip
     (G := d.graph)
-    (Code.decodeClosedVertex d certificate chip.1.position point hValid hLength
-      (hBounds chip.1 chip.2) hCone)).sum
+    (Code.decodeClosedVertex d certificate chip.val.position point hValid hLength
+      (hBounds chip.val chip.property) hCone)).sum
 
 /-- The degree of a weighted affine-chip divisor is the sum of its declared
 coefficients, including negative coefficients. -/
@@ -108,18 +108,18 @@ theorem deg_divisorOf (d : DegSpec n p) (certificate : ExplicitPotential.Certifi
     CFDiv.degree (divisorOf d certificate chips point hValid hLength hBounds hCone) =
       (chips.map WeightedChip.coefficient).sum := by
   have hsum : ∀ entries : List {chip // chip ∈ chips},
-      CFDiv.degree (entries.map fun chip => chip.1.coefficient • oneChip
+      CFDiv.degree (entries.map fun chip => chip.val.coefficient • oneChip
         (G := d.graph)
-        (Code.decodeClosedVertex d certificate chip.1.position point hValid hLength
-          (hBounds chip.1 chip.2) hCone)).sum =
-        (entries.map fun chip => chip.1.coefficient).sum := by
+        (Code.decodeClosedVertex d certificate chip.val.position point hValid hLength
+          (hBounds chip.val chip.property) hCone)).sum =
+        (entries.map fun chip => chip.val.coefficient).sum := by
     intro entries
     induction entries with
     | nil => simp
     | cons entry entries ih =>
         simp only [List.map_cons, List.sum_cons, map_add, ih, map_zsmul,
           deg_one_chip, smul_eq_mul, mul_one]
-  rw [← show (chips.attach.map fun chip => chip.1.coefficient).sum =
+  rw [← show (chips.attach.map fun chip => chip.val.coefficient).sum =
       (chips.map WeightedChip.coefficient).sum by simp]
   exact hsum chips.attach
 

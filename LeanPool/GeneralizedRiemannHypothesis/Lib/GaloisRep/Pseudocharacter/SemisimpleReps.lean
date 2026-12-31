@@ -5,12 +5,14 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Algebra.Ring.Action.ConjAct
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.RingTheory.Etale.Weakly
 public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 public import Mathlib.RingTheory.Frobenius
 public import Mathlib.RingTheory.HopkinsLevitzki
 public import Mathlib.RingTheory.SimpleModule.IsAlgClosed
+public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 public import Mathlib.RingTheory.TotallySplit
 public import Mathlib.Topology.Algebra.Group.Units
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.General.LinearAlgebra.CommonEigenvectors
@@ -61,7 +63,13 @@ variable {p : Matrix n n k} (f : PiMat k d →ₐ[k] Matrix N N k) (f' : PiMat k
   [CharZero k] [IsAlgClosed k] [Ring B] [Group H] [Algebra k B] [Module.Finite k B] (ρ : G →* B)
 
 lemma trace_of_idempotent (e : IsIdempotentElem p) : p.trace = p.rank ∧ (p = 0 ↔ p.trace = 0) := by
-  simp [p.trace_toLin'_eq ▸ (e.map toLinAlgEquiv').isProj_range.trace, range_eq_bot]; rfl
+  have trace_eq : p.trace = p.rank := by
+    rw [← p.trace_mulVecLin_eq, ← p.finrank_range_mulVecLin]
+    exact (e.map toLinAlgEquiv').isProj_range.trace
+  refine ⟨trace_eq, ?_⟩
+  rw [trace_eq, Nat.cast_eq_zero, ← p.finrank_range_mulVecLin, Submodule.finrank_eq_zero,
+    range_eq_bot]
+  exact (map_eq_zero_iff _ toLin'.injective).symm
 
 attribute [local ext] ext_linearMap
 
@@ -79,7 +87,7 @@ lemma IsTraceNondeg.of_span_piMat {s} (u : span k (.range s) = ⊤) (e : ∀ g, 
 
 lemma exists_rep_of_trace {s : G →* PiMat k d} (u : span k (.range s) = ⊤) (τ : PiMat k d →ₗ[k] k)
   (c : ∀ x y, τ (x * y) = τ (y * x)) (h : ∀ i, ∃ m : ℕ, τ (piMatrixUnit i) = m) (e : τ 1 = card n) :
-    ∃ r, IsTraceNondeg (n := n) r ∧ ∀ g, (r g).1.trace = τ (s g) := by
+    ∃ r, IsTraceNondeg (n := n) r ∧ ∀ g, (r g).val.trace = τ (s g) := by
   choose m h using h
   have eτ : τ = lsum k _ k (m · • traceLinearMap ..) := by
     ext i a b
@@ -111,7 +119,10 @@ lemma mul_intertwiner U z : f z * intertwiner f f' U = intertwiner f f' U * f' z
 
 lemma exists_piMat_retract (h : ∀ i, (f' (piMatrixUnit i)).rank ≤ (f (piMatrixUnit i)).rank) :
     ∃ (P : Matrix N n k) (Q : Matrix n N k), Q * P = 1 ∧ ∀ z, f z * P = P * f' z := by
-  choose J j using (finrank_le_iff_exists_linearMap.1 <| h ·)
+  choose J j using fun i ↦ finrank_le_iff_exists_linearMap.1 (by
+    simpa only [finrank_range_mulVecLin] using h i :
+    Module.finrank k (LinearMap.range (f' (piMatrixUnit i)).mulVecLin) ≤
+      Module.finrank k (LinearMap.range (f (piMatrixUnit i)).mulVecLin))
   choose U u using (J · |> (Module.projective_lifting_property _ · (surjective_rangeRestrict _)))
   choose L l using (Submodule.subtype _ ∘ₗ J · |>.exists_leftInverse_of_injective (by aesop))
   refine ⟨_, intertwiner f' f (Submodule.subtype _ ∘ₗ L · |>.toMatrix'), ?_,
@@ -136,13 +147,13 @@ lemma exists_wedderburn (f : H →* G) (h : HasSemiprimeSpan k ρ) (hf :
   have u := MonoidHom.mclosure_range (ρ.comp f) ▸ adjoin_eq_span k _
   have := of_finite k A
   have c g : A ≤ A.comap (MulSemiringAction.toAlgHom k B (toConjAct (ρ.toHomUnits g))) :=
-    adjoin_le fun _ ⟨y, _⟩ ↦ subset_adjoin ((hf.1 _ ⟨y, rfl⟩ g).imp (by aesop))
+    adjoin_le fun _ ⟨y, _⟩ ↦ subset_adjoin ((hf.conj_mem _ ⟨y, rfl⟩ g).imp (by aesop))
   have ⟨size, d, h, ⟨e⟩⟩ := (isSemisimpleRing_iff_jacobson.2
     ((eq_bot_or_exists_atom_le _).resolve_right fun ⟨_, a, l⟩ ↦ a.bot_lt.2 fun (x : A) m ↦
-    x.ext (h _ (span_mono (by simp) (u.le x.2)) fun g ↦ by
+    x.ext (h _ (span_mono (by simp) (u.le x.property)) fun g ↦ by
     simpa [units_smul_def, mul_assoc, Subtype.ext_iff] using (a.2 _ (FG.of_finite.jacobson_smul_lt
       a.1)).le (smul_mem_smul (@Ring.le_comap_jacobson _ _ _ _ (.restrict _ _ _ (c g⁻¹)) ⟨(⟨⟨_, c g
-      ·.2⟩, by aesop⟩)⟩ _ (l m)) m)))).exists_algEquiv_pi_matrix_of_isAlgClosed k
+      ·.property⟩, by aesop⟩)⟩ _ (l m)) m)))).exists_algEquiv_pi_matrix_of_isAlgClosed k
   have e : A ≃ₐ[k] PiMat k d := by
     let equivalences (decideEq : (i : Fin size) → DecidableEq (Fin (d i))) :=
       letI := decideEq
@@ -176,7 +187,8 @@ r = tr φρ, then r(g)P = Pφ(ρ(g)) for some invertible P.
 
 Known result: this is the Brauer–Nesbitt theorem. -/
 lemma IsTraceNondeg.exists_conj_of_trace_eq (h : IsTraceNondeg r) (φ : B →ₐ[k] _) (j :
-  HasSemiprimeSpan k ρ) (t : ∀ g, (r g).1.trace = (φ (ρ g)).trace) : ∃ P : GL n k, ∀ g, (r g).1 *
+  HasSemiprimeSpan k ρ) (t : ∀ g, (r g).val.trace = (φ (ρ g)).trace) : ∃ P : GL n k, ∀ g,
+      (r g).val *
   P = P * φ (ρ g) := have ⟨_, _, _, s, f, _, u, a⟩ :=
     exists_wedderburn (((coeHom _).comp r).prod ρ) (.id G) fun x m ↦ by simp_all [Prod.ext_iff,
     (span_prod_le _ _ (span_mono _ m)).imp (h.hasSemiprimeSpan _) (j _)]
@@ -191,7 +203,7 @@ omit [CharZero k] [IsAlgClosed k] in
 non-degenerate trace form on the span of its image, is continuous as soon as its trace is
 continuous. -/
 lemma IsTraceNondeg.continuous_of_trace [TopologicalSpace k] [IsTopologicalRing k] [TopologicalSpace
-  G] [IsTopologicalGroup G] (h : IsTraceNondeg r) (hc : Continuous (r · |>.1.trace)) :
+  G] [IsTopologicalGroup G] (h : IsTraceNondeg r) (hc : Continuous (r · |>.val.trace)) :
   Continuous r := .of_coeHom_comp (continuous_matrix fun i j ↦ mem_span.1
   (FiniteDimensional.mem_span_of_iInf_ker_le_ker (K := (entryLinearMap k k i j).domRestrict (span
   k (Set.range (r ·)))) (L := fun g ↦ (traceLinearMap .. ∘ₗ .mulRight _ ↑(r g)).domRestrict _)

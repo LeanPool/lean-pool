@@ -28,7 +28,7 @@ theorem factorial_le_exp_sq (r : ℕ) :
     (r.factorial : ℝ) ≤ (r : ℝ) ^ r := by exact_mod_cast Nat.factorial_le_pow r
     _ ≤ (Real.exp r) ^ r := pow_le_pow_left₀ (Nat.cast_nonneg _)
       ((le_add_of_nonneg_right zero_le_one).trans (Real.add_one_le_exp r)) r
-    _ = Real.exp ((r : ℝ) ^ 2) := by rw [← Real.exp_nat_mul]; congr 1; ring
+    _ = Real.exp ((r : ℝ) ^ 2) := by rw [← Real.exp_natCast_mul]; congr 1; ring
 
 theorem rationalSolveHeight_le_exp (r H : ℕ) {p : ℝ} (hH : (H : ℝ) ≤ Real.exp p) :
     (rationalSolveHeight r H : ℝ) ≤
@@ -37,7 +37,7 @@ theorem rationalSolveHeight_le_exp (r H : ℕ) {p : ℝ} (hH : (H : ℝ) ≤ Rea
       Real.exp (p * ((r : ℝ) ^ 3 + (r : ℝ) ^ 2)) := by
     calc
       _ ≤ ((Real.exp p) ^ (r * r + r)) ^ r := by gcongr
-      _ = _ := by rw [← pow_mul, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+      _ = _ := by rw [← pow_mul, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
   unfold rationalSolveHeight
   push_cast
   calc

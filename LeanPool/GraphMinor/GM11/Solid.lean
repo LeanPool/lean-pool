@@ -56,8 +56,8 @@ theorem IsClosedSurface.locallyPathConnectedSpace (hS : IsClosedSurface S) :
   have hlp : ∀ x, LocallyPathConnectedSpace (V x) := fun x => by
     obtain ⟨e⟩ := h x
     exact e.symm.locallyPathConnectedSpace
-  let f : (Σ x, V x) → S := fun p => p.2.1
-  have hf : Continuous f := continuous_sigma fun _ => continuous_subtype_val
+  let f : (Σ x, V x) → S := fun p => p.2.val
+  have hf : Continuous f := continuous_sigma fun _ => continuous_subtypeVal
   have ho : IsOpenMap f := isOpenMap_sigma.mpr fun i => (hV i).isOpenEmbedding_subtypeVal.isOpenMap
   exact (ho.isQuotientMap hf fun x => ⟨⟨x, x, hxV x⟩, rfl⟩).locallyPathConnectedSpace
 
@@ -69,7 +69,7 @@ def LocJoin (Y : Set S) (x : S) : Prop :=
 theorem locJoin_range [T2Space S] {f : I → S} (hf : Continuous f) {x : S} (hx : x ∈ range f) :
     LocJoin (range f) x := by
   have hlp : LocallyPathConnectedSpace I :=
-    (IsQuotientMap.of_inverse continuous_subtype_val continuous_projIcc
+    (IsQuotientMap.of_inverse continuous_subtypeVal continuous_projIcc
       (projIcc_val (zero_le_one' ℝ))).locallyPathConnectedSpace
   intro A hA hxA
   have hO : IsOpen (f ⁻¹' A) := hA.preimage hf
@@ -139,8 +139,8 @@ theorem exists_disc_approach {Q : Set S} (hQ : IsClosedDisc Q) {x : S}
   have hbd := disc_boundary Q φ
   rw [hbd] at hx
   obtain ⟨c, hc, rfl⟩ := hx
-  let G : ClosedUnitDisc → S := fun z => (φ z).1
-  have hG : Continuous G := continuous_subtype_val.comp φ.continuous
+  let G : ClosedUnitDisc → S := fun z => (φ z).val
+  have hG : Continuous G := continuous_subtypeVal.comp φ.continuous
   have hGi : Function.Injective G := fun a b h => φ.injective (Subtype.ext h)
   obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp (hO.preimage hG) c hxO
   have hopen : IsOpen (φ '' Metric.ball c δ) := φ.isOpenMap _ Metric.isOpen_ball
@@ -153,22 +153,24 @@ theorem exists_disc_approach {Q : Set S} (hQ : IsClosedDisc Q) {x : S}
   have hmem : (⟨y, hyQ⟩ : Q) ∈ φ '' Metric.ball c δ := hNeq ▸ hyN
   obtain ⟨p, hp, hpy⟩ := hmem
   have hpy' : G p = y := congrArg Subtype.val hpy
-  have hc1 : ‖c.1‖ = 1 := by simpa [UnitCircle] using hc
-  have hp1 : ‖p.1‖ < 1 := by
-    have hle : ‖p.1‖ ≤ 1 := by simpa [ClosedUnitDisc] using p.2
+  have hc1 : ‖c.val‖ = 1 := by simpa [UnitCircle] using hc
+  have hp1 : ‖p.val‖ < 1 := by
+    have hle : ‖p.val‖ ≤ 1 := by simpa [ClosedUnitDisc] using p.property
     refine lt_of_le_of_ne hle fun h => hyb ?_
     rw [hbd]
     exact ⟨p, by simpa [UnitCircle] using h, hpy'⟩
-  have hnorm : ∀ t : I, ‖(1 - t.1) • c.1 + t.1 • p.1‖ ≤ (1 - t.1) + t.1 * ‖p.1‖ := by
+  have hnorm : ∀ t : I, ‖(1 - t.val) • c.val + t.val • p.val‖ ≤ (1 - t.val) + t.val * ‖p.val‖ := by
     intro t
-    have h₁ : 0 ≤ 1 - t.1 := by linarith [t.2.2]
-    calc ‖(1 - t.1) • c.1 + t.1 • p.1‖ ≤ ‖(1 - t.1) • c.1‖ + ‖t.1 • p.1‖ := norm_add_le _ _
-      _ = (1 - t.1) + t.1 * ‖p.1‖ := by
-        rw [norm_smul, norm_smul, hc1, Real.norm_of_nonneg h₁, Real.norm_of_nonneg t.2.1, mul_one]
-  let seg : I → ClosedUnitDisc := fun t => ⟨(1 - t.1) • c.1 + t.1 • p.1, by
+    have h₁ : 0 ≤ 1 - t.val := by linarith [t.property.2]
+    calc ‖(1 - t.val) • c.val + t.val • p.val‖ ≤ ‖(1 - t.val) • c.val‖ + ‖t.val • p.val‖ :=
+        norm_add_le _ _
+      _ = (1 - t.val) + t.val * ‖p.val‖ := by
+        rw [norm_smul, norm_smul, hc1, Real.norm_of_nonneg h₁, Real.norm_of_nonneg t.property.1,
+            mul_one]
+  let seg : I → ClosedUnitDisc := fun t => ⟨(1 - t.val) • c.val + t.val • p.val, by
     have h₂ := hnorm t
-    have h₃ : t.1 * ‖p.1‖ ≤ t.1 := by nlinarith [t.2.1, t.2.2]
-    have : ‖(1 - t.1) • c.1 + t.1 • p.1‖ ≤ 1 := by linarith
+    have h₃ : t.val * ‖p.val‖ ≤ t.val := by nlinarith [t.property.1, t.property.2]
+    have : ‖(1 - t.val) • c.val + t.val • p.val‖ ≤ 1 := by linarith
     simpa [ClosedUnitDisc] using this⟩
   have hseg : Continuous seg := by
     refine Continuous.subtype_mk ?_ _
@@ -179,12 +181,13 @@ theorem exists_disc_approach {Q : Set S} (hQ : IsClosedDisc Q) {x : S}
     intro t
     have hp' : dist p c < δ := hp
     rw [Metric.mem_ball, Subtype.dist_eq]
-    have heq : (seg t).1 - c.1 = t.1 • (p.1 - c.1) := by
-      change (1 - t.1) • c.1 + t.1 • p.1 - c.1 = _
+    have heq : (seg t).val - c.val = t.val • (p.val - c.val) := by
+      change (1 - t.val) • c.val + t.val • p.val - c.val = _
       rw [smul_sub, sub_smul, one_smul]
       abel
-    rw [dist_eq_norm, heq, norm_smul, Real.norm_of_nonneg t.2.1, ← dist_eq_norm, ← Subtype.dist_eq]
-    nlinarith [t.2.1, t.2.2, dist_nonneg (x := p) (y := c)]
+    rw [dist_eq_norm, heq, norm_smul, Real.norm_of_nonneg t.property.1, ← dist_eq_norm,
+        ← Subtype.dist_eq]
+    nlinarith [t.property.1, t.property.2, dist_nonneg (x := p) (y := c)]
   subst hpy'
   let P : Path (G c) (G p) := ⟨⟨fun t => G (seg t), hG.comp hseg⟩, by simp [hs0], by simp [hs1]⟩
   refine ⟨P, fun t => ?_⟩
@@ -193,16 +196,16 @@ theorem exists_disc_approach {Q : Set S} (hQ : IsClosedDisc Q) {x : S}
     subst ht
     exact P.source
   right
-  refine ⟨⟨hball (hdist t), (φ (seg t)).2⟩, fun hin => ?_⟩
+  refine ⟨⟨hball (hdist t), (φ (seg t)).property⟩, fun hin => ?_⟩
   rw [hbd] at hin
   obtain ⟨z, hz, hzs⟩ := hin
   have hzeq : z = seg t := hGi hzs
-  have hz1 : ‖(seg t).1‖ = 1 := by
+  have hz1 : ‖(seg t).val‖ = 1 := by
     rw [← hzeq]
     simpa [UnitCircle] using hz
-  have htpos : 0 < t.1 := lt_of_le_of_ne t.2.1 fun h => ht (Subtype.ext h.symm)
+  have htpos : 0 < t.val := lt_of_le_of_ne t.property.1 fun h => ht (Subtype.ext h.symm)
   have h₄ := hnorm t
-  have h₅ : ‖(seg t).1‖ = ‖(1 - t.1) • c.1 + t.1 • p.1‖ := rfl
+  have h₅ : ‖(seg t).val‖ = ‖(1 - t.val) • c.val + t.val • p.val‖ := rfl
   nlinarith
 
 variable [T2Space S] [ConnectedSpace S]
@@ -221,7 +224,7 @@ theorem locJoin_edge {Γ : Drawing S} {e : Set S} (he : e ∈ Γ.E) {γ : Set S 
     · rintro _ ⟨t, rfl⟩
       have ht : t ∈ closure (Ioo (0 : I) 1) := by
         rw [closure_Ioo (zero_ne_one' I)]
-        exact ⟨t.2.1, t.2.2⟩
+        exact ⟨t.property.1, t.property.2⟩
       have := image_closure_subset_closure_image (hγ.cont e he) (mem_image_of_mem _ ht)
       rwa [hγ.image e he] at this
   rw [hcl] at hx ⊢

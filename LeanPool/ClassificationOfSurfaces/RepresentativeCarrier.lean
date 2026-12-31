@@ -132,11 +132,11 @@ namespace PolygonCell
 noncomputable def closedUnitDiscHomeomorph (m : ℕ) :
     PolygonCell m ≃ₜ ClosedUnitDisc where
   toFun z := ⟨z.val, z.property⟩
-  invFun z := ⟨z.1, z.2⟩
+  invFun z := ⟨z.val, z.property⟩
   left_inv _ := PolygonCell.ext rfl
   right_inv _ := Subtype.ext rfl
   continuous_toFun := PolygonCell.continuous_val.subtype_mk _
-  continuous_invFun := continuous_induced_rng.2 continuous_subtype_val
+  continuous_invFun := continuous_induced_rng.2 continuous_subtypeVal
 
 /-- Under the carrier homeomorphism, side `i` has the benchmark's boundary parameter. -/
 theorem closedUnitDiscHomeomorph_side {m : ℕ} (i : Fin m) (t : unitInterval) :

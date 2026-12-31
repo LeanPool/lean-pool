@@ -171,7 +171,7 @@ lemma pickup_hit {f : (Ade L)ˣ → ℂ} (c : Continuous f)
   rw [pickup,dite_eq_left e,hv]
   simp only [mul_assoc]
   apply t.halo.shift (f:=fun u => f (h * u.val))
-  · exact c.comp (continuous_const.mul continuous_subtype_val)
+  · exact c.comp (continuous_const.mul continuous_subtypeVal)
   intro u b
   change f (h * (u.val * Ade.diagU b)) = _
   rw [← mul_assoc,inv]

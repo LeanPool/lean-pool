@@ -98,27 +98,27 @@ variable {n : ℕ} (base : Fin n → M.carrier)
 
 /-- The displayed elements of `s`. -/
 def displayed (s : {t : Finset (Fin n) // t.Nonempty}) : Set M.carrier :=
-  base '' (s.1 : Set (Fin n))
+  base '' (s.val : Set (Fin n))
 
 /-- The ranges of the hulls of the nonempty proper subsets of `s`. -/
 def lowerRanges (s : {t : Finset (Fin n) // t.Nonempty})
-    (rec : ∀ t : {t : Finset (Fin n) // t.Nonempty}, t.1.card < s.1.card →
+    (rec : ∀ t : {t : Finset (Fin n) // t.Nonempty}, t.val.card < s.val.card →
       Σ A : Set M.carrier, ChosenHull K M A) : Set M.carrier :=
-  Set.iUnion fun t : ULift.{u} ↥(properSubs s.1) =>
-    let ht := mem_properSubs.mp t.down.2
-    Set.range (rec ⟨t.down.1, ht.2.1⟩ ht.2.2).2.incl
+  Set.iUnion fun t : ULift.{u} ↥(properSubs s.val) =>
+    let ht := mem_properSubs.mp t.down.property
+    Set.range (rec ⟨t.down.val, ht.2.1⟩ ht.2.2).2.incl
 
 /-- One step of the hull recursion: the displayed elements of `s`, together with the ranges
 of the hulls of its nonempty proper subsets. -/
 noncomputable def subHullStep (s : {t : Finset (Fin n) // t.Nonempty})
-    (rec : ∀ t : {t : Finset (Fin n) // t.Nonempty}, t.1.card < s.1.card →
+    (rec : ∀ t : {t : Finset (Fin n) // t.Nonempty}, t.val.card < s.val.card →
       Σ A : Set M.carrier, ChosenHull K M A) :
     Σ A : Set M.carrier, ChosenHull K M A :=
   ⟨displayed base s ∪ lowerRanges s rec, chosenHull hM (displayed base s ∪ lowerRanges s rec)⟩
 
 theorem cardRel_wf :
-    WellFounded (fun a b : {t : Finset (Fin n) // t.Nonempty} => a.1.card < b.1.card) :=
-  InvImage.wf (fun s : {t : Finset (Fin n) // t.Nonempty} => s.1.card) Nat.lt_wfRel.wf
+    WellFounded (fun a b : {t : Finset (Fin n) // t.Nonempty} => a.val.card < b.val.card) :=
+  InvImage.wf (fun s : {t : Finset (Fin n) // t.Nonempty} => s.val.card) Nat.lt_wfRel.wf
 
 /-- Hulls of the nonempty subsets of a finite set of displayed elements, built by recursion
 on the size of the subset. -/
@@ -171,22 +171,22 @@ theorem subModel_card (s : {t : Finset (Fin n) // t.Nonempty}) :
     rw [hset]
     refine (mk_union_le _ _).trans ?_
     have himg : mk (displayed base s) ≤ ls K := by
-      have hfin : (displayed base s).Finite := (s.1.finite_toSet).image base
+      have hfin : (displayed base s).Finite := (s.val.finite_toSet).image base
       exact (mk_le_aleph0_iff.mpr hfin.countable).trans hall
-    let recs : ∀ t : {t : Finset (Fin n) // t.Nonempty}, t.1.card < s.1.card →
+    let recs : ∀ t : {t : Finset (Fin n) // t.Nonempty}, t.val.card < s.val.card →
         Σ A : Set M.carrier, ChosenHull K M A := fun t _ => subHull hM base t
     have hpieces : mk (lowerRanges s recs) ≤ ls K := by
-      let pieceSet : ULift.{u} ↥(properSubs s.1) → Set M.carrier := fun t =>
-        let ht := mem_properSubs.mp t.down.2
-        Set.range (recs ⟨t.down.1, ht.2.1⟩ ht.2.2).2.incl
+      let pieceSet : ULift.{u} ↥(properSubs s.val) → Set M.carrier := fun t =>
+        let ht := mem_properSubs.mp t.down.property
+        Set.range (recs ⟨t.down.val, ht.2.1⟩ ht.2.2).2.incl
       have hunion : lowerRanges s recs = Set.iUnion pieceSet := rfl
       rw [hunion]
       refine (mk_iUnion_le pieceSet).trans ?_
-      have hone (t : ULift.{u} ↥(properSubs s.1)) : #(pieceSet t) ≤ ls K := by
+      have hone (t : ULift.{u} ↥(properSubs s.val)) : #(pieceSet t) ≤ ls K := by
         unfold pieceSet
-        let ht := mem_properSubs.mp t.down.2
+        let ht := mem_properSubs.mp t.down.property
         refine mk_range_le.trans ?_
-        exact ih ⟨t.down.1, ht.2.1⟩ ht.2.2
+        exact ih ⟨t.down.val, ht.2.1⟩ ht.2.2
       have hsup : (⨆ t, #(pieceSet t)) ≤ ls K := ciSup_le' hone
       refine (mul_le_mul' mk_le_aleph0 hsup).trans ?_
       rw [aleph0_mul_eq hall]

@@ -291,7 +291,7 @@ theorem rationalEllipsoid_volumeFactor_le_exp_neg {d : ℕ} (hd : 0 < d) :
     (by positivity : 0 ≤ (Real.exp x) ^ (d - 1))
   have hexpEq : (Real.exp x) ^ (d - 1) * Real.exp (-y) =
       Real.exp (((d - 1 : ℕ) : ℝ) * x - y) := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]
     congr 1
   have hαformula : α = 1 / (4 * (d : ℝ) ^ 2) := by
     simp [α, rationalEllipsoidAlpha]
@@ -1126,7 +1126,7 @@ theorem abs_det_rationalEllipsoidIterate_le_exp {d : ℕ} (hd : 0 < d)
   have hexp :
       Real.exp (-(1 : ℝ) / (8 * (d : ℝ) ^ 3)) ^ cuts.length =
         Real.exp (-(cuts.length : ℝ) / (8 * (d : ℝ) ^ 3)) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     ring
   rw [← hexp]
@@ -1295,7 +1295,7 @@ theorem exp_neg_cutRatio_le_half_pow {d M k : ℕ} (hd : 0 < d)
       convert neg_le_neg hratio using 1; ring
     _ = Real.exp (-1) ^ M := by
       rw [show -(M : ℝ) = (M : ℝ) * (-1 : ℝ) by ring,
-        Real.exp_nat_mul]
+        Real.exp_natCast_mul]
     _ ≤ (1 / 2 : ℝ) ^ M :=
       pow_le_pow_left₀ (Real.exp_pos (-1)).le real_exp_neg_one_le_half M
 

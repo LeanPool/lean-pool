@@ -31,7 +31,7 @@ theorem assembly_pointwiseCauchy_of_pathWindow
     (hcont : ∀ n ω, ContinuousOn (x n ω) (Ici (0 : ℝ)))
     (hwindow : ∀ ω T, 0 ≤ T → ENNReal.ofReal T < τ ω →
       CauchySeq (fun n =>
-        ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n ω t.1)
+        ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n ω t.val)
           (continuousOn_iff_continuous_domRestrict.mp
             ((hcont n ω).mono Icc_subset_Ici_self))))
     {ω : Ω} {t : ℝ} (ht : 0 ≤ t)
@@ -55,10 +55,10 @@ theorem assembly_pointwiseCauchy_of_pathWindow
   refine ⟨N, fun n hn => ?_⟩
   let a : Icc (0 : ℝ) T := ⟨t, ⟨ht, htT.le⟩⟩
   have hmap : dist
-      (ContinuousMap.mk (fun r : Icc (0 : ℝ) T => x n ω r.1)
+      (ContinuousMap.mk (fun r : Icc (0 : ℝ) T => x n ω r.val)
         (continuousOn_iff_continuous_domRestrict.mp
           ((hcont n ω).mono Icc_subset_Ici_self)))
-      (ContinuousMap.mk (fun r : Icc (0 : ℝ) T => x N ω r.1)
+      (ContinuousMap.mk (fun r : Icc (0 : ℝ) T => x N ω r.val)
         (continuousOn_iff_continuous_domRestrict.mp
         ((hcont N ω).mono Icc_subset_Ici_self))) < ε / 2 :=
     hN n hn

@@ -39,13 +39,13 @@ theorem normalized_level_le (x : (normalized Φ anchor Γ hp C hmod hcenter).fla
     Φ.level ((normalizedSubdivisionMap Φ anchor Γ hp C hmod hcenter).node x) ≤
       (normalized Φ anchor Γ hp C hmod hcenter).level x :=
   Rechart.decomposition_level_le (decomposition Φ anchor (Φ.faceSelector anchor Γ) hp)
-    C hp hmod hcenter x.1
+    C hp hmod hcenter x.val
 
 theorem normalized_lower_level_lt
     (hΓ : Γ.carrier ⊂ (Φ.flag.polytope anchor).carrier)
-    (x : (normalized Φ anchor Γ hp C hmod hcenter).flag.Node) (hx : x.1.1.1.2 = 0) :
+    (x : (normalized Φ anchor Γ hp C hmod hcenter).flag.Node) (hx : x.val.val.val.2 = 0) :
     Φ.level anchor < (normalized Φ anchor Γ hp C hmod hcenter).level x :=
-  lower_rechart_level_lt Φ anchor hp Γ C hmod hcenter hΓ x.1 hx
+  lower_rechart_level_lt Φ anchor hp Γ C hmod hcenter hΓ x.val hx
 
 theorem normalizedTargetNode_level_eq (hΦ : Φ.IsMinimal)
     (hΓ : Γ ≠ ⊤) (hred : Φ.IsReducedElement anchor) :
@@ -57,7 +57,7 @@ theorem normalizedTargetNode_level_eq (hΦ : Φ.IsMinimal)
 theorem normalizedSubdivisionMap_fibre_injective
     (x : (normalized Φ anchor Γ hp C hmod hcenter).flag.Node) :
     Function.Injective ((normalizedSubdivisionMap Φ anchor Γ hp C hmod hcenter).fibre x) :=
-  Rechart.chart_real_injective (decomposition Φ anchor (Φ.faceSelector anchor Γ) hp) C x.1
+  Rechart.chart_real_injective (decomposition Φ anchor (Φ.faceSelector anchor Γ) hp) C x.val
 
 end FaceRefinement
 
@@ -74,12 +74,12 @@ variable {p d : ℕ} [Fact p.Prime] {f : FpCoord p d → ℕ}
 theorem normalized_level_le (x : (D.normalized hp hδ hsmall C hmod hcenter).flag.Node) :
     Φ.level ((D.normalizedSubdivisionMap hp hδ hsmall C hmod hcenter).node x) ≤
       (D.normalized hp hδ hsmall C hmod hcenter).level x :=
-  D.refined_level_le hp hδ hsmall C hmod hcenter x.1
+  D.refined_level_le hp hδ hsmall C hmod hcenter x.val
 
 theorem normalized_lower_level_lt (hcount : 0 < D.count)
-    (x : (D.normalized hp hδ hsmall C hmod hcenter).flag.Node) (hx : x.1.1.1.2 = 0) :
+    (x : (D.normalized hp hδ hsmall C hmod hcenter).flag.Node) (hx : x.val.val.val.2 = 0) :
     Φ.level anchor < (D.normalized hp hδ hsmall C hmod hcenter).level x :=
-  D.lower_refined_level_lt hp hδ hsmall C hmod hcenter hcount x.1 hx
+  D.lower_refined_level_lt hp hδ hsmall C hmod hcenter hcount x.val hx
 
 theorem normalizedCompleteNode_level_lt_of_not_complete
     (T : ℕ) (hwidth : T ≤ t 1) (hnot : ¬ Φ.IsCompleteElement anchor T δ) :
@@ -98,9 +98,9 @@ theorem normalizedSubdivisionMap_fibre_injective_of_level_eq
     (D.normalized hp hδ hsmall C hmod hcenter).representation
     ((D.normalizedSubdivisionMap hp hδ hsmall C hmod hcenter).node x) x
     (Augmented.forget (D.split hp hδ hsmall) (D.extra hp hδ hsmall) D.chain.direction hp
-      (D.extra_antitone hp hδ hsmall) C x.1)
-    (D.refined_space_le_original hp hδ hsmall C hmod hcenter x.1)
-    (fun v hv ↦ (D.refined_forget_map hp hδ hsmall C hmod hcenter x.1 v hv).symm) hlevel
+      (D.extra_antitone hp hδ hsmall) C x.val)
+    (D.refined_space_le_original hp hδ hsmall C hmod hcenter x.val)
+    (fun v hv ↦ (D.refined_forget_map hp hδ hsmall C hmod hcenter x.val v hv).symm) hlevel
 
 end CompletePreparation
 end EGZ.FlagDecomposition

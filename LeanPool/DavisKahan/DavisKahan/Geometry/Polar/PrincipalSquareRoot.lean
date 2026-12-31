@@ -332,6 +332,16 @@ private theorem re_inner_nonneg_of_nonneg_sum (T : H →L[ℂ] H)
   rw [hstar] at hy
   linarith
 
+omit [CompleteSpace H] in
+private theorem compression_nonneg_of_re_inner (W : Submodule ℂ H) [W.HasOrthogonalProjection]
+    (T : H →L[ℂ] H) (h : ∀ y : H, 0 ≤ RCLike.re ⟪T y, y⟫_ℂ) (x : H) :
+    0 ≤ RCLike.re ⟪x, (W.starProjection * T * W.starProjection) x⟫_ℂ := by
+  have hsymm : ⟪W.starProjection x, T (W.starProjection x)⟫_ℂ
+      = ⟪x, W.starProjection (T (W.starProjection x))⟫_ℂ :=
+    W.starProjection_isSymmetric x (T (W.starProjection x))
+  rw [mul_apply_eq_comp, mul_apply_eq_comp, ← hsymm, inner_re_symm]
+  exact h (W.starProjection x)
+
 open scoped ComplexOrder in
 /-- Davis--Kahan 1970, Proposition 3.3, converse direction.  The crossed
 intersection mapping condition selects the correct square root on the
@@ -505,32 +515,8 @@ theorem proposition3_3_principalSquareRoot_converse
       source_compression_nonnegative := ?_
       complement_compression_nonnegative := ?_
       crossed_blocks := ?_ }
-  · intro x
-    have h := haccr (U.starProjection x)
-    have hPTP : (U.starProjection * T * U.starProjection) x = U.starProjection (T
-      (U.starProjection x)) := by
-      simp only [mul_apply_eq_comp]
-    have hsymm : ⟪U.starProjection x, T (U.starProjection x)⟫_ℂ
-        = ⟪x, U.starProjection (T (U.starProjection x))⟫_ℂ :=
-      U.starProjection_isSymmetric x (T (U.starProjection x))
-    have heq : RCLike.re ⟪x, (U.starProjection * T * U.starProjection) x⟫_ℂ
-        = RCLike.re ⟪T (U.starProjection x), U.starProjection x⟫_ℂ := by
-      rw [hPTP, ← hsymm]
-      exact inner_re_symm (𝕜 := ℂ) _ _
-    rw [heq]; exact h
-  · intro x
-    have h := haccr ((Uᗮ).starProjection x)
-    have hPTP : ((Uᗮ).starProjection * T * (Uᗮ).starProjection) x
-        = (Uᗮ).starProjection (T ((Uᗮ).starProjection x)) := by
-      simp only [mul_apply_eq_comp]
-    have hsymm : ⟪(Uᗮ).starProjection x, T ((Uᗮ).starProjection x)⟫_ℂ
-        = ⟪x, (Uᗮ).starProjection (T ((Uᗮ).starProjection x))⟫_ℂ :=
-      Uᗮ.starProjection_isSymmetric x (T ((Uᗮ).starProjection x))
-    have heq : RCLike.re ⟪x, ((Uᗮ).starProjection * T * (Uᗮ).starProjection) x⟫_ℂ
-        = RCLike.re ⟪T ((Uᗮ).starProjection x), (Uᗮ).starProjection x⟫_ℂ := by
-      rw [hPTP, ← hsymm]
-      exact inner_re_symm (𝕜 := ℂ) _ _
-    rw [heq]; exact h
+  · exact compression_nonneg_of_re_inner U T haccr
+  · exact compression_nonneg_of_re_inner Uᗮ T haccr
   · have hcomm : Commute (T + star T) (U.starProjection) := by
       rw [hkey]
       exact (spectraCanonicalAbsoluteValue_commute_projection U V).add_left

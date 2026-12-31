@@ -463,7 +463,7 @@ theorem chart_dilated_input_finite_density_bound {n : ℕ}
     {C ρ : ℝ} (hC : 1 ≤ C) (hρ : 0 < ρ) (hJ : ChartTransport.JetBound Φ n C ρ)
     (y x : Vec 2) (hΦy : Φ y = x) (m : ℕ) (hm : m ≤ n) :
     (∑ j : Fin (m + 1),
-      ‖iteratedFDeriv ℝ j.1 (fun Y => f (Φ (ρ • Y))) (ρ⁻¹ • y)‖) ≤
+      ‖iteratedFDeriv ℝ j.val (fun Y => f (Φ (ρ • Y))) (ρ⁻¹ • y)‖) ≤
       ChartTransport.compConst C n * ∑ j ∈ Finset.range (n + 1),
         ρ ^ j * ‖iteratedFDeriv ℝ j f x‖ := by
   rw [Fin.sum_univ_eq_sum_range
@@ -477,8 +477,8 @@ theorem positive_chart_dilated_input_finite_density_bound {n : ℕ}
     (Φ : Vec 2 → Vec 2) (hΦ : ContDiff ℝ (n : ℕ∞) Φ)
     {C ρ : ℝ} (hC : 1 ≤ C) (hρ : 0 < ρ) (hJ : ChartTransport.JetBound Φ n C ρ)
     (y x : Vec 2) (hΦy : Φ y = x) (m : ℕ) (hm : m ≤ n) :
-    (∑ j : Fin (m + 1), if j.1 = 0 then 0 else
-      ‖iteratedFDeriv ℝ j.1 (fun Y => f (Φ (ρ • Y))) (ρ⁻¹ • y)‖) ≤
+    (∑ j : Fin (m + 1), if j.val = 0 then 0 else
+      ‖iteratedFDeriv ℝ j.val (fun Y => f (Φ (ρ • Y))) (ρ⁻¹ • y)‖) ≤
       ChartTransport.compConst C n * ∑ j ∈ Finset.range (n + 1),
         if j = 0 then 0 else ρ ^ j * ‖iteratedFDeriv ℝ j f x‖ := by
   rw [Fin.sum_univ_eq_sum_range
@@ -537,12 +537,12 @@ variable {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
 theorem liftedFiber_record_jet_price_le (F : ChartedFamily ι h D P Ctx)
     (p : P) (ctx : Ctx p) (v u : ι) (d : Finset.Icc 2 D)
     (S : Set ℝ) (clock lam K : ℝ) (hK : 0 ≤ K) (r q : ℕ)
-    (θ : F.Γ v u → DerivativeWord2 (d.1 - 1) → Fin 2 → ℝ)
+    (θ : F.Γ v u → DerivativeWord2 (d.val - 1) → Fin 2 → ℝ)
     (hθ : ∀ δ I c, 0 ≤ θ δ I c)
-    (hrecord : ∀ δ, d.1 ≤ (F.identity v u δ).maxOrder →
+    (hrecord : ∀ δ, d.val ≤ (F.identity v u δ).maxOrder →
       ∑ I, ∑ c, θ δ I c ≤ (F.identity v u δ).record.size)
-    (hjet : ∀ δ, d.1 ≤ (F.identity v u δ).maxOrder → ∀ I,
-      jetSup S r q (fun t X z => F.flux p ctx v u δ d.1 I (clock * t) (lam • X) z) ≤
+    (hjet : ∀ δ, d.val ≤ (F.identity v u δ).maxOrder → ∀ I,
+      jetSup S r q (fun t X z => F.flux p ctx v u δ d.val I (clock * t) (lam • X) z) ≤
         ENNReal.ofReal (K * ∑ c, θ δ I c)) :
     (((liftEdges clock lam (F.fiber p ctx)) v u d).map fun γ =>
       ENNReal.ofReal ‖γ.map‖ * ∑ I, jetSup S r q (γ.coeff I)).sum ≤
@@ -1056,14 +1056,14 @@ theorem scaledEnvelope_of_original_records (F : ChartedFamily ι h D P Ctx)
   · intro v u r hr q hq
     have hK : 0 ≤ Cj r q * lam ^ r := mul_nonneg (hCj r q) (pow_nonneg hlam r)
     have hdprice (d : Finset.Icc 2 D) := liftedFiber_record_jet_price_le F p ctx v u d
-      S clock lam (Cj r q * lam ^ r) hK r q (fun δ I c => θ v u δ d.1 I c)
-      (fun δ I c => hθ v u δ d.1 I c)
-      (fun δ hd => context_record_weight_bound_or_quadratic d.1
+      S clock lam (Cj r q * lam ^ r) hK r q (fun δ I c => θ v u δ d.val I c)
+      (fun δ I c => hθ v u δ d.val I c)
+      (fun δ hd => context_record_weight_bound_or_quadratic d.val
         (F.identity v u δ).record.length_pos
         (fun h3 => hlength v u δ (by have hb := (F.identity v u δ).le_birth; omega))
-        (Finset.sum_nonneg (fun I _ => Finset.sum_nonneg (fun c _ => hθ v u δ d.1 I c)))
-        (hrecord v u δ d.1 (Finset.mem_Icc.mp d.2).1 hd))
-      (fun δ hd I => hjet v u δ d.1 hd I r hr q hq)
+        (Finset.sum_nonneg (fun I _ => Finset.sum_nonneg (fun c _ => hθ v u δ d.val I c)))
+        (hrecord v u δ d.val (Finset.mem_Icc.mp d.property).1 hd))
+      (fun δ hd I => hjet v u δ d.val hd I r hr q hq)
     have hsum := Finset.sum_le_sum (fun d (_ : d ∈ (Finset.univ : Finset (Finset.Icc 2 D))) =>
       hdprice d)
     apply (mul_le_mul_right hsum _).trans_eq
@@ -1093,11 +1093,11 @@ theorem restrictSource_depth (K : ℕ) (hKD : K ≤ D) (edge : ConstituentEdges 
     HasDepthAtMost (EntryWeakProofs.restrictConstituentEdges K hKD edge) H := by
   intro path
   obtain ⟨j, hj⟩ := hdepth path
-  exact ⟨j, fun d => hj ⟨d.1, Finset.mem_Icc.mpr
-    ⟨(Finset.mem_Icc.mp d.2).1, (Finset.mem_Icc.mp d.2).2.trans hKD⟩⟩⟩
+  exact ⟨j, fun d => hj ⟨d.val, Finset.mem_Icc.mpr
+    ⟨(Finset.mem_Icc.mp d.property).1, (Finset.mem_Icc.mp d.property).2.trans hKD⟩⟩⟩
 
 theorem restrictSource_scaled_envelope (K : ℕ) (hKD : K ≤ D)
-    (edge : ConstituentEdges D h) (hz : ∀ v u d, K < d.1 → edge v u d = [])
+    (edge : ConstituentEdges D h) (hz : ∀ v u d, K < d.val → edge v u d = [])
     (π : ι → ℝ) (S : Set ℝ) (lam : ℝ) (Cj : ℕ → ℕ → ℝ) (qs qf : ℕ)
     (price : ι → ι → ℝ) (Θ : ℝ)
     (he : IsScaledJetEnvelope π edge S lam Cj qs qf price Θ) :

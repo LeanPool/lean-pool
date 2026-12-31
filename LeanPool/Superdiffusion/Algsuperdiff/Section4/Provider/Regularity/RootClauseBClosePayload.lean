@@ -132,7 +132,7 @@ theorem rootClauseB_display_offGrid_freeUniform (d : ℕ) [NeZero d] :
     hgapTop hsol hgL2 hgW hKhol hKd hCB hCBc hCdel hCosc hCdM hC1 halpha0 halpha1 hdelta
     hgap hbudget hpay.caps hpay.capsCacc hpay.dataB hpay.dataM hpay.osc ?_
   have hsigma : (0 : ℝ) < (Annealed.sigmaBar M (n' + 1) : ℝ) :=
-    (Annealed.sigmaBar M (n' + 1)).2
+    (Annealed.sigmaBar M (n' + 1)).property
   have hcacc := stepSevenCaccConst_le_uniform (k := n') hCc hsigma hpay.capsCacc
   have hCtr : (0 : ℝ) ≤ rootClauseBTopCtr d Kd := rootClauseBTopCtr_nonneg d Kd
   have hCWG : (0 : ℝ) ≤ edFinalDataOscW M Cdel * stepFourGagliardoConst d stepOneS :=

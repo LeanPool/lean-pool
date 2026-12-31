@@ -31,7 +31,7 @@ open scoped ENNReal
 /-- The uniform positive scale needed to absorb the rounding error. -/
 theorem ends_exists_scaleR_lower (μ : PtNorm 1) :
     ∃ r : ℝ, 0 < r ∧ ∀ s t : ℝ, 0 < s → r ≤ scaleR μ s t := by
-  let A := μ.1 (pt2 0 1)
+  let A := μ.val (pt2 0 1)
   have hA : 0 ≤ A := apply_nonneg _ _
   let r := (1 + A)⁻¹
   have hr : 0 < r := inv_pos.mpr (by linarith)

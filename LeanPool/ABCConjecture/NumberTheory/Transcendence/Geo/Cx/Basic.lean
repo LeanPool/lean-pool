@@ -271,7 +271,7 @@ attribute [local instance] grp
 def map (f : X ⟶ₖ Y) (i : ℤ) : Ty X i →+ Ty Y i :=
   QuotientAddGroup.map _ _
     (((f.f i).comp (X.cycles i).subtype).codRestrict (Y.cycles i)
-      (fun x => Cycle.map x.2 f))
+      (fun x => Cycle.map x.property f))
     (fun _ hx => Bdry.map hx f)
 
 lemma compat (n : ℤ) (a : Ty X i) : map (n • Hom.id X) i a = n • a := by rfl
@@ -321,12 +321,12 @@ def cl (X : Cx) (x : X.E i) : X.H i := by
 lemma cl_def {x : X.E i} (hx : X.Cycle x) : X.cl x = X.cyclesCl i ⟨x, hx⟩ := by
   unfold cl; rw [dite_eq_left hx]
 
-@[simp] lemma cyclesCl_apply (x : X.cycles i) : X.cyclesCl i x = X.cl x.1 := by
-  rw [cl_def x.2]
+@[simp] lemma cyclesCl_apply (x : X.cycles i) : X.cyclesCl i x = X.cl x.val := by
+  rw [cl_def x.property]
 
 lemma cl_surj (a : X.H i) : ∃ x, X.Cycle x ∧ X.cl x = a := by
   obtain ⟨x, hx⟩ := QuotientAddGroup.mk'_surjective _ a
-  exact ⟨x.1, x.2, (cl_def x.2).trans hx⟩
+  exact ⟨x.val, x.property, (cl_def x.property).trans hx⟩
 
 lemma cl_eq_zero {x : X.E i} (hx : X.Cycle x) : X.cl x = 0 ↔ X.Bdry x := by
   rw [cl_def hx]

@@ -44,7 +44,7 @@ structure DirectionIndexedBusemannProcess (μ : Measure ℝ) [IsProbabilityMeasu
   /-- The negative gradient tilt `h_ξ`, `eq:face`. -/
   tilt : Direction → CoalescingTilt μ
   /-- The coordinates of `h_ξ` are given by `eq:face`. -/
-  tilt_eq : ∀ ξ : Direction, (tilt ξ).1 = directionTilt g ξ
+  tilt_eq : ∀ ξ : Direction, (tilt ξ).val = directionTilt g ξ
   /-- Total Borel representative `B^{ξ-}`, Theorem 3.5. -/
   minus : Direction → WeightEnvironment → LatticeField
   /-- Total Borel representative `B^{ξ+}`, Theorem 3.5. -/

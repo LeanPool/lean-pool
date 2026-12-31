@@ -268,7 +268,7 @@ lemma deviationFromRestriction_comp_comp_comap_le
     mul_nonneg (mul_nonneg (norm_nonneg B) (norm_nonneg A))
       (norm_nonneg (S.comp M.subtypeL))
   refine opNorm_le_bound _ h_bound_nn fun w => ?_
-  set y : M := ⟨A (w : W), w.2⟩
+  set y : M := ⟨A (w : W), w.property⟩
   change ‖B (S (A (w : W)))‖ ≤ ‖B‖ * ‖A‖ * ‖S.comp M.subtypeL‖ * ‖w‖
   have h_y : S (A (w : W)) = (S.comp M.subtypeL) y := rfl
   rw [h_y]
@@ -342,7 +342,7 @@ lemma gelfandNumber_eq_zero_of_rank_le {S : X →L[𝕜] Y} {n : ℕ}
     ext x
     simp only [coe_comp, Function.comp_apply, zero_apply,
       Submodule.subtypeL_apply]
-    exact x.2
+    exact x.property
   change ‖S.comp M.subtypeL‖ ≤ 0
   rw [h_comp_zero]; exact le_of_eq ContinuousLinearMap.opNorm_zero
 

@@ -59,7 +59,7 @@ variable {a S} (h : RelativeAttach a S)
 include h in
 theorem quotient : IsQuotientMap (q a S) := by
   apply isQuotientMap_iff_isClosed.mpr
-  refine ⟨?_,fun A => ⟨fun hA => hA.preimage (continuous_subtype_val.sumElim
+  refine ⟨?_,fun A => ⟨fun hA => hA.preimage (continuous_subtypeVal.sumElim
     (continuous_sigma fun j => (chart a S j).continuous)),?_⟩⟩
   · rintro ⟨x,hx⟩
     obtain ⟨y|⟨j,z⟩,rfl⟩ := a.quotient.surjective x
@@ -72,9 +72,9 @@ theorem quotient : IsQuotientMap (q a S) := by
   have mem (x : S) : x.val ∈ B ↔ x ∈ A :=
     ⟨by rintro ⟨y,hy,e⟩; exact Subtype.val_injective e ▸ hy,fun hx => ⟨x,hx,rfl⟩⟩
   have lowerClosed : IsClosed (a.lower ∩ B) := by
-    have hc : IsClosed (low a S) := a.closed_lower.preimage continuous_subtype_val
+    have hc : IsClosed (low a S) := a.closed_lower.preimage continuous_subtypeVal
     have hf : IsClosed ((Subtype.val : low a S → S) ⁻¹' A) := hA.preimage continuous_inl
-    convert h.closed.isClosedMap_subtype_val _ (hc.isClosedMap_subtype_val _ hf) using 1
+    convert h.closed.isClosedMap_subtypeVal _ (hc.isClosedMap_subtypeVal _ hf) using 1
     ext x
     constructor
     · rintro ⟨ha,y,hy,rfl⟩
@@ -83,12 +83,12 @@ theorem quotient : IsQuotientMap (q a S) := by
       exact ⟨z.property,z.val,hz,rfl⟩
   suffices hh : IsClosed B by
     rw [← Set.preimage_image_eq A Subtype.val_injective]
-    exact hh.preimage continuous_subtype_val
+    exact hh.preimage continuous_subtypeVal
   apply a.quotient.isClosed_preimage.mp
   rw [isClosed_sum_iff,isClosed_sigma_iff]
   constructor
   · change IsClosed ((Subtype.val : a.lower → X) ⁻¹' B)
-    convert lowerClosed.preimage (continuous_subtype_val (p := (· ∈ a.lower))) using 1
+    convert lowerClosed.preimage (continuous_subtypeVal (p := (· ∈ a.lower))) using 1
     exact Set.ext fun y => ⟨fun hy => ⟨y.property,hy⟩,fun hy => hy.2⟩
   intro j
   change IsClosed (a.chart j ⁻¹' B)
@@ -109,7 +109,7 @@ theorem quotient : IsQuotientMap (q a S) := by
 /-- The induced disk attachment on the subset. -/
 def restrict : Attachment S (Keep a S) 2 where
   lower := low a S
-  closed_lower := a.closed_lower.preimage continuous_subtype_val
+  closed_lower := a.closed_lower.preimage continuous_subtypeVal
   chart := chart a S
   boundary j z hz := a.boundary j.val z hz
   interior j z hz := a.interior j.val z hz
@@ -124,9 +124,9 @@ def lowerEquiv : R a S ≃ₜ h.restrict.lower where
   invFun x := ⟨⟨x.val.val,x.property⟩,x.val.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk
+  continuous_toFun := ((continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk
     _).subtype_mk _
-  continuous_invFun := ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk
+  continuous_invFun := ((continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk
     _).subtype_mk _
 
 @[simp] theorem lowerEquiv_val (x : R a S) : (h.lowerEquiv x).val.val = x.val.val := rfl
@@ -181,7 +181,7 @@ variable {Y : Type*} [TopologicalSpace Y] {T : Set Y}
 
 /-- Restrict both the source and the target of a map of pairs. -/
 def restrictMap (f : C(X, Y)) (hf : MapsTo f S T) : C(S, T) :=
-  ⟨fun x => ⟨f x.val,hf x.property⟩,(f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+  ⟨fun x => ⟨f x.val,hf x.property⟩,(f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
 
 /-- Restrict a homotopy of maps of pairs to the specified subspaces. -/
 def restrictHomotopy {f g : C(X, Y)} (H : f.Homotopy g)
@@ -190,7 +190,7 @@ def restrictHomotopy {f g : C(X, Y)} (H : f.Homotopy g)
     (restrictMap f hf).Homotopy (restrictMap g hg) where
   toFun p := ⟨H (p.1,p.2.val),ht p.1 p.2.val p.2.property⟩
   continuous_toFun := (H.continuous.comp (continuous_fst.prodMk
-    (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+    (continuous_subtypeVal.comp continuous_snd))).subtype_mk _
   map_zero_left x := Subtype.ext (H.apply_zero x.val)
   map_one_left x := Subtype.ext (H.apply_one x.val)
 

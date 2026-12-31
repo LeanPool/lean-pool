@@ -495,7 +495,7 @@ theorem giambelli_jt (hp : HEPair h e) {n : ℕ} {lam : Fin n → ℕ} (hl : Ant
       (of fun x y : Fin (d + (n - d)) => Q x y) (Fin.castAdd (n - d) i) (b j) =
       sg R (b j : ℕ) * hookV h e (frobA lam i) (frobB lam (Fin.rev j)) := by
     intro i j
-    have hi := (lt_durfee_iff hl i).mp i.2
+    have hi := (lt_durfee_iff hl i).mp i.isLt
     simp only [of_apply, hQ, Fin.val_castAdd]
     rw [show ((rowL lam i : ℕ) : ℤ) - (i : ℕ) = ((frobA lam i : ℕ) : ℤ) + 1 by
         simp only [frobA]; omega,

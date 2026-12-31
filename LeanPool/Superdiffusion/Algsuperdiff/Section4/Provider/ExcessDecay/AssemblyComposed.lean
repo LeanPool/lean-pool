@@ -130,7 +130,7 @@ theorem exists_boundaryClauseComposed_honest (d : ℕ) [NeZero d] :
   have herror0 : 0 ≤ representativeError := fluxCorrectedErrorRepresentative_nonneg _ _ _ _ _
   have hS0 : 0 ≤ S := (abs_nonneg _).trans hmean
   have hsigma : 0 < (Annealed.sigmaBar M (n + 3) : ℝ) :=
-    (Annealed.sigmaBar M (n + 3)).2
+    (Annealed.sigmaBar M (n + 3)).property
   let parentWindow := ((fun y => z + y) '' openCubeSet (originCube d (n + 3))) ∩
     openCubeSet (originCube d m)
   let oscillationLeg := Real.rpow s (-(4 : ℝ)) * representativeError *

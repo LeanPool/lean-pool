@@ -66,7 +66,7 @@ theorem sourceMeanPullback_divergence (A : SourceCoefficientAgreement M D)
   · subst p
     simp only [sourceProfiles,profiles_zero]
     change divergence (fun y : Space => (sourceOperators P M D I).inverseFrame (t,(y,0)) 0) x = 0
-    simp only [divergence, map_zero, fderiv_fun_const, Pi.zero_apply,
+    simp only [divergence, map_zero, fderiv_fun_const,
         ContinuousLinearMap.toLinearMap_zero]
   by_cases hp1 : p = 1
   · subst p

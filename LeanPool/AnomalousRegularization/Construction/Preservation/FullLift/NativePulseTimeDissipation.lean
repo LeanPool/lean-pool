@@ -158,7 +158,7 @@ theorem nativeSlotLift_positive_chart_transport_dissipation_bound
     (P₀ : ℕ) (hreserve : P₀ + (N + slotLift.cap) ≤ K + 4 * (H + 1) * (N + slotLift.cap) ^ 2)
     (hh : ℕ) (hhh : hh ≤ H) (n : ℕ) (hn0 : 1 ≤ n) (hn : n ≤ N)
     (r : ℕ) (hr0 : 1 ≤ r) (hrP : r ≤ P₀) (hrQ : r ≤ max k (L + 2))
-    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hf : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) f)
     (Φ : Vec 2 → Vec 2) (hΦ : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) Φ)
     {C : ℝ} (hC : 1 ≤ C)
@@ -170,8 +170,8 @@ theorem nativeSlotLift_positive_chart_transport_dissipation_bound
     (Ψ : Vec 2 → Vec 2) (hΨ : ContDiff ℝ (r : ℕ∞) Ψ)
     (hJΨ : ChartTransport.JetBound Ψ r C (liftLength D G.level))
     (β : DerivativeWord2 r) (x : Vec 2) (hinv : Φ (Ψ x) = x) (t : ℝ)
-    (ht : t ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : t ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v : CompIn G.comps) :
     Real.sqrt ν * εc ^ n * (rs ^ (r - 1) * ‖orderedDerivative β (fun Y => liftApply n
       (slotLift.coeff hh n)
@@ -182,7 +182,7 @@ theorem nativeSlotLift_positive_chart_transport_dissipation_bound
           finiteMatrixPower (physicalEdgeEnvelopeMatrix π (recordMajorant π G.fam)) hh v u) *
           ∑ j ∈ Finset.range (P₀ + N + 1), if j = 0 then 0 else
             (liftLength D G.level) ^ (j - 1) * ‖iteratedFDeriv ℝ j (fun X => f X u) x‖) := by
-  let F : Vec 2 → hr v.1.root := fun Y => liftApply n (slotLift.coeff hh n)
+  let F : Vec 2 → hr v.val.root := fun Y => liftApply n (slotLift.coeff hh n)
     (fun _ Y' => f (Φ (liftLength D G.level • Y'))) t
     ((liftLength D G.level)⁻¹ • Y) (e⁻¹ • Y) v
   have hreg := nativeSlotLift_chart_diagonal_contDiff slotLift P₀ hreserve hh hhh n hn
@@ -458,13 +458,13 @@ theorem nativeSlotLift_pulse_contDiff
     (slotLift : NativeSlotLift G slot π H N K k L CG Cw Cj S)
     (P₀ : ℕ) (hreserve : P₀ + (N + slotLift.cap) ≤ K + 4 * (H + 1) * (N + slotLift.cap) ^ 2)
     (r : ℕ) (hrP : r ≤ P₀) (hrQ : r ≤ max k (L + 2))
-    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hf : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) f)
     (Φ : Vec 2 → Vec 2) (hΦ : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) Φ)
     (Ψ : Vec 2 → Vec 2) (hΨ : ContDiff ℝ (r : ℕ∞) Ψ)
     (c e εc τ : ℝ)
-    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v : CompIn G.comps) :
     ContDiff ℝ (r : ℕ∞) (fun Y => pulsePhysicalLift c (liftLength D G.level) e εc N H
       slotLift.coeff (fun _ => Φ) (fun _ => Ψ) (fun _ => f) τ Y v) := by
@@ -485,13 +485,13 @@ theorem nativeSlotLift_time_pulse_contDiff
     (slotLift : NativeSlotLift G slot π H N K k L CG Cw Cj S)
     (P₀ : ℕ) (hreserve : P₀ + (N + slotLift.cap) ≤ K + 4 * (H + 1) * (N + slotLift.cap) ^ 2)
     (r : ℕ) (hrP : r ≤ P₀) (hrQ : r ≤ max k (L + 2))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (chart label : ℝ → Vec 2 → Vec 2) (c e εc τ : ℝ)
     (ha : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (a (c * (c⁻¹ * τ))))
     (hchart : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (chart (c * (c⁻¹ * τ))))
     (hlabel : ContDiff ℝ (r : ℕ∞) (label τ))
-    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v : CompIn G.comps) :
     ContDiff ℝ (r : ℕ∞) (fun Y => pulsePhysicalLift c (liftLength D G.level) e εc N H
       slotLift.coeff chart label a τ Y v) := by
@@ -659,7 +659,7 @@ theorem nativeSlotLift_pulse_dissipation_word_bound
     (slotLift : NativeSlotLift G slot π H N K k L CG Cw Cj S)
     (P₀ : ℕ) (hreserve : P₀ + (N + slotLift.cap) ≤ K + 4 * (H + 1) * (N + slotLift.cap) ^ 2)
     (r : ℕ) (hr0 : 1 ≤ r) (hrP : r ≤ P₀) (hrQ : r ≤ max k (L + 2))
-    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hf : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) f)
     (Φ : Vec 2 → Vec 2) (hΦ : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) Φ)
     {C : ℝ} (hC : 1 ≤ C)
@@ -671,8 +671,8 @@ theorem nativeSlotLift_pulse_dissipation_word_bound
       : εc ≤ 1)
     {ν B : ℝ} (hν : 0 < ν) (hB : 0 < B)
     (hc : εc = (e / Real.sqrt ν * Real.sqrt B) / liftLength D G.level)
-    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v : CompIn G.comps) :
     Real.sqrt ν * (rs ^ (r - 1) * ‖orderedDerivative β (fun Y =>
       pulsePhysicalLift c (liftLength D G.level) e εc N H slotLift.coeff
@@ -684,7 +684,7 @@ theorem nativeSlotLift_pulse_dissipation_word_bound
             finiteMatrixPower (physicalEdgeEnvelopeMatrix π (recordMajorant π G.fam)) hh v u) *
             ∑ j ∈ Finset.range (P₀ + N + 1), if j = 0 then 0 else
               (liftLength D G.level) ^ (j - 1) * ‖iteratedFDeriv ℝ j (fun X => f X u) x‖) := by
-  let A (hh n : ℕ) (Y : Vec 2) : hr v.1.root :=
+  let A (hh n : ℕ) (Y : Vec 2) : hr v.val.root :=
     liftApply (n + 1) (slotLift.coeff hh (n + 1))
       (fun _ Y' => f (Φ (liftLength D G.level • Y'))) (c⁻¹ * τ)
       ((liftLength D G.level)⁻¹ • Ψ Y) (e⁻¹ • Ψ Y) v
@@ -759,7 +759,7 @@ theorem nativeSlotLift_pulse_fixed_matrix_dissipation_word_bound
     (slotLift : NativeSlotLift G slot π H N K k L CG Cw Cj S)
     (P₀ : ℕ) (hreserve : P₀ + (N + slotLift.cap) ≤ K + 4 * (H + 1) * (N + slotLift.cap) ^ 2)
     (r : ℕ) (hr0 : 1 ≤ r) (hrP : r ≤ P₀) (hrQ : r ≤ max k (L + 2))
-    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hf : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) f)
     (Φ : Vec 2 → Vec 2) (hΦ : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) Φ)
     {C : ℝ} (hC : 1 ≤ C)
@@ -771,8 +771,8 @@ theorem nativeSlotLift_pulse_fixed_matrix_dissipation_word_bound
       : εc ≤ 1)
     {ν B : ℝ} (hν : 0 < ν) (hB : 0 < B)
     (hc : εc = (e / Real.sqrt ν * Real.sqrt B) / liftLength D G.level)
-    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v : CompIn G.comps) :
     Real.sqrt ν * (rs ^ (r - 1) * ‖orderedDerivative β (fun Y =>
       pulsePhysicalLift c (liftLength D G.level) e εc N H slotLift.coeff
@@ -831,7 +831,7 @@ theorem successor_shift_invariant_of_cellScaleSq_nonneg
   classical
   have hτ := Uniqueness.ocTau_pos_of_natural hnat
   have hbase : ∀ (p : OddSlot) (c c' : StageCtx D b j₀ G'.level p) (n : Fin 2 → ℤ),
-      c'.1 = c.1.shiftBase n → ∀ v u (γ : G'.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d-1)),
+      c'.val = c.val.shiftBase n → ∀ v u (γ : G'.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d-1)),
         G'.fam.flux p c' v u γ d I = G'.fam.flux p c v u γ d I := by
     intro p c c' n hc v u γ d I
     funext t X z
@@ -839,42 +839,44 @@ theorem successor_shift_invariant_of_cellScaleSq_nonneg
     · by_cases hdg : ∃ m, G'.prov v u γ = Prov.letter m .diag []
       · obtain ⟨-, -, -, -, -, -, e, _, Cc0, -, hDL, hmain⟩ := hsucc
         obtain ⟨hp, -, -, hfl⟩ := hmain v u γ
-        have hdg' : (e v u γ).1.IsDiag := by
+        have hdg' : (e v u γ).val.IsDiag := by
           obtain ⟨m, hm⟩ := hdg
-          have hps : (e v u γ).1.prov G.level = Prov.letter m .diag [] := hp ▸ hm
-          generalize (e v u γ).1 = s at hps ⊢
+          have hps : (e v u γ).val.prov G.level = Prov.letter m .diag [] := hp ▸ hm
+          generalize (e v u γ).val = s at hps ⊢
           cases s with
           | letterDiag => trivial
           | _ => simp [SuccSource.prov] at hps
         rw [hfl hdg' p c' d I t X z hd, hfl hdg' p c d I t X z hd, hc, recenter_shiftBase]
-        by_cases hadm : IsAdmissibleChain D b j₀ G'.level p.1 (c.1.recenter D (D.eps (G'.level - 1)
+        by_cases hadm : IsAdmissibleChain D b j₀ G'.level p.val (c.val.recenter D (D.eps
+          (G'.level - 1)
           • X))
-        · have hadm' : IsAdmissibleChain D b j₀ G'.level p.1
-              ((c.1.recenter D (D.eps (G'.level - 1) • X)).shiftBase n) := hadm
+        · have hadm' : IsAdmissibleChain D b j₀ G'.level p.val
+              ((c.val.recenter D (D.eps (G'.level - 1) • X)).shiftBase n) := hadm
           rw [ite_eq_left hadm', ite_eq_left hadm, firstSourceFlux_shiftBase hζ hτ hcs hDL]
-        · have hadm' : ¬ IsAdmissibleChain D b j₀ G'.level p.1
-              ((c.1.recenter D (D.eps (G'.level - 1) • X)).shiftBase n) := hadm
+        · have hadm' : ¬ IsAdmissibleChain D b j₀ G'.level p.val
+              ((c.val.recenter D (D.eps (G'.level - 1) • X)).shiftBase n) := hadm
           rw [ite_eq_right hadm', ite_eq_right hadm]
       · have hnd : ∀ m, G'.prov v u γ ≠ Prov.letter m .diag [] :=
           fun m hm => hdg ⟨m, hm⟩
         obtain ⟨-, -, -, -, -, -, e, Cc, _, hLF, -, hmain⟩ := hsucc
         obtain ⟨hp, -, hfl, -⟩ := hmain v u γ
-        have hnd' : ¬ (e v u γ).1.IsDiag := by
+        have hnd' : ¬ (e v u γ).val.IsDiag := by
           have hdiag : ∀ s : SuccSource G, s.prov G.level = G'.prov v u γ → ¬ s.IsDiag := by
             intro s hps hdg
             cases s <;> simp only [SuccSource.IsDiag] at hdg
             exact hnd G.level (by rw [← hps]; rfl)
           exact hdiag _ hp.symm
         rw [hfl hnd' p c' d I t X z hd, hfl hnd' p c d I t X z hd, hc, recenter_shiftBase]
-        by_cases hadm : IsAdmissibleChain D b j₀ G'.level p.1 (c.1.recenter D (D.eps (G'.level - 1)
+        by_cases hadm : IsAdmissibleChain D b j₀ G'.level p.val (c.val.recenter D (D.eps
+          (G'.level - 1)
           • X))
-        · have hadm' : IsAdmissibleChain D b j₀ G'.level p.1
-              ((c.1.recenter D (D.eps (G'.level - 1) • X)).shiftBase n) := hadm
+        · have hadm' : IsAdmissibleChain D b j₀ G'.level p.val
+              ((c.val.recenter D (D.eps (G'.level - 1) • X)).shiftBase n) := hadm
           rw [ite_eq_left hadm', ite_eq_left hadm]
           exact transferAt_shiftBase D _ _ _ _ _ t _ z n d I fun k hk d' I' =>
             fluxCoeff_fluxOp_shiftBase hζ hsh hτ hcs _ _ (hLF _) n hk _ d' I'
-        · have hadm' : ¬ IsAdmissibleChain D b j₀ G'.level p.1
-              ((c.1.recenter D (D.eps (G'.level - 1) • X)).shiftBase n) := hadm
+        · have hadm' : ¬ IsAdmissibleChain D b j₀ G'.level p.val
+              ((c.val.recenter D (D.eps (G'.level - 1) • X)).shiftBase n) := hadm
           rw [ite_eq_right hadm', ite_eq_right hadm]
     · rw [G'.fam.flux_zero p c' v u γ d I (fun h => hd h.1),
         G'.fam.flux_zero p c v u γ d I (fun h => hd h.1)]
@@ -900,7 +902,7 @@ theorem nativeSlotLift_pulse_physical_dissipation_word_bound
     (slotLift : NativeSlotLift G slot π H N K k L CG Cw Cj S)
     (P₀ : ℕ) (hreserve : P₀ + (N + slotLift.cap) ≤ K + 4 * (H + 1) * (N + slotLift.cap) ^ 2)
     (r : ℕ) (hr0 : 1 ≤ r) (hrP : r ≤ P₀) (hrQ : r ≤ max k (L + 2))
-    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hf : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) f)
     (Φ : Vec 2 → Vec 2) (hΦ : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) Φ)
     {C : ℝ} (hC : 1 ≤ C)
@@ -912,8 +914,8 @@ theorem nativeSlotLift_pulse_physical_dissipation_word_bound
       : εc ≤ 1)
     {ν B : ℝ} (hν : 0 < ν) (hB : 0 < B) (hνB : ν ≤ B)
     (hc : εc = (e / Real.sqrt ν * Real.sqrt B) / liftLength D G.level)
-    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v : CompIn G.comps) :
     Real.sqrt ν * (rs ^ (r - 1) * ‖orderedDerivative β (fun Y =>
       pulsePhysicalLift c (liftLength D G.level) e εc N H slotLift.coeff
@@ -931,7 +933,7 @@ theorem nativeSlotLift_pulse_physical_dissipation_word_bound
     hrP hrQ
     f hf Φ hΦ hC hJ hrs hrse heρ Ψ hΨ hJΨ β x hinv c εc τ hεc hεc1 hν hB hc ht v
   have hfv : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (fun X => f X v) :=
-    (ContinuousLinearMap.proj (R := ℝ) (φ := fun v : CompIn G.comps => hr v.1.root)
+    (ContinuousLinearMap.proj (R := ℝ) (φ := fun v : CompIn G.comps => hr v.val.root)
       v).contDiff.comp hf
   have hcoarse := physical_positive_jet_density_dissipation_le hr0
     (hrP.trans (Nat.le_add_right P₀ N)) (fun X => f X v) hfv hrs (hrse.trans heρ) hνB β x
@@ -961,7 +963,7 @@ theorem nativeStageLiftFamily_glued_contDiff
     (r : ℕ) (hrP : r ≤ P₀) (hrQ : r ≤ max k (L + 2))
     (kset : Finset ℤ) (hodd : ∀ j ∈ kset, Odd j) (ϖ : ℤ → ℝ → ℝ)
     (c e εc τ : ℝ) (hc : c ≠ 0)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (ha : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (a τ))
     (chart label : ℤ → ℝ → Vec 2 → Vec 2)
     (hchart : ∀ j ∈ kset, ϖ j τ ≠ 0 → ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (chart j τ))
@@ -979,7 +981,7 @@ theorem nativeStageLiftFamily_glued_contDiff
   intro j hj
   by_cases hw : ϖ j τ = 0
   · simpa only [hw, zero_smul] using (contDiff_const : ContDiff ℝ (r : ℕ∞) (fun _ : Vec 2 => (0 :
-      hr v.1.root)))
+      hr v.val.root)))
   · apply ContDiff.const_smul
     simp only [nativeStageLiftFamily, dite_eq_left (hodd j hj)]
     apply nativeSlotLift_time_pulse_contDiff (slotLifts ⟨j, hodd j hj⟩) P₀
@@ -1010,7 +1012,7 @@ theorem nativeSlotLift_time_pulse_dissipation_word_bound
     (P₀ : ℕ) (hreserve : P₀ + (N + slotLift.cap) ≤ K + 4 * (H + 1) * (N + slotLift.cap) ^ 2)
     (r : ℕ) (hr0 : 1 ≤ r) (hrP : r ≤ P₀) (hrQ : r ≤ max k (L + 2))
     (c εc τ : ℝ) (hc : c ≠ 0)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (ha : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (a τ))
     (chart : ℝ → Vec 2 → Vec 2)
     (hchart : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (chart τ))
@@ -1023,8 +1025,8 @@ theorem nativeSlotLift_time_pulse_dissipation_word_bound
       : εc ≤ 1)
     {ν B : ℝ} (hν : 0 < ν) (hB : 0 < B) (hνB : ν ≤ B)
     (hprice : εc = (e / Real.sqrt ν * Real.sqrt B) / liftLength D G.level)
-    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v : CompIn G.comps) :
     Real.sqrt ν * (rs ^ (r - 1) * ‖orderedDerivative β (fun Y =>
       pulsePhysicalLift c (liftLength D G.level) e εc N H slotLift.coeff

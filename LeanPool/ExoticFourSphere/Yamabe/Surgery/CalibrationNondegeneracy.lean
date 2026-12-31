@@ -125,7 +125,7 @@ lemma isGram_ofFrame_iff :
 
 lemma volume_ofFrame_apply (v : Fin 4 → E) :
     (ofFrame e f q l n).volume v = E4.basis.toBasis.det (mkQuad e f ∘ v) := by
-  rw [volume, area_ofFrame, ← omega_mkQuad, ContinuousAlternatingMap.smul_apply,
+  rw [volume, area_ofFrame, ← omega_mkQuad, smul_apply,
       smul_eq_mul, TwistedAlmostKahler.omega_sq_apply]
   ring
 

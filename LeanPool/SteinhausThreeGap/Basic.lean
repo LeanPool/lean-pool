@@ -356,8 +356,8 @@ theorem exists_index_of_mem_orbit (a : ℝ) (N : ℕ) {y : ℝ} (hy : y ∈ orbi
   have hyr : y ∈ Set.range (orbitEmb a N) := by
     rw [hrange]; exact Finset.mem_coe.mpr hy
   obtain ⟨j, hj⟩ := hyr
-  refine ⟨j.1, j.2, ?_⟩
-  simp only [sortedVal, dite_eq_left j.2, Fin.eta]
+  refine ⟨j.val, j.isLt, ?_⟩
+  simp only [sortedVal, dite_eq_left j.isLt, Fin.eta]
   exact hj
 
 /-- No orbit point lies strictly between two consecutive sorted points. -/

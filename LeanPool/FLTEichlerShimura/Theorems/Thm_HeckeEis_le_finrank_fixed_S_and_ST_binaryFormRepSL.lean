@@ -301,12 +301,12 @@ theorem main (n : ℕ) (hn : Even n) :
       dsimp only at h
       omega
     · intro t
-      have := t.2
+      have := t.isLt
       omega
     · intro t
       obtain ⟨q, hq⟩ : ∃ q, 2 * (t : ℕ) + p % 2 + p = 2 * q :=
         ⟨(2 * (t : ℕ) + p % 2 + p) / 2, by omega⟩
-      have hle : 2 * (t : ℕ) + p % 2 ≤ n := by have := t.2; omega
+      have hle : 2 * (t : ℕ) + p % 2 ≤ n := by have := t.isLt; omega
       have hIn : Complex.I ^ n = (-1) ^ p := by rw [hp, ← two_mul, pow_mul, Complex.I_sq]
       rw [neg_pow Complex.I, mul_assoc, ← pow_add, show (2 * (t : ℕ) + p % 2) + (n - (2 * (t : ℕ) +
         p % 2)) = n by
@@ -343,13 +343,13 @@ theorem main (n : ℕ) (hn : Even n) :
       dsimp only at h
       omega
     · intro t
-      have := t.2
+      have := t.isLt
       have h3 : p % 3 = 0 ∨ p % 3 = 1 ∨ p % 3 = 2 := by omega
       rcases h3 with h3 | h3 | h3 <;> omega
     · intro t
       have h3 : p % 3 = 0 ∨ p % 3 = 1 ∨ p % 3 = 2 := by omega
       have hle : 3 * (t : ℕ) + (2 * n) % 3 ≤ n :=
-        by have := t.2; rcases h3 with h3 | h3 | h3 <;> omega
+        by have := t.isLt; rcases h3 with h3 | h3 | h3 <;> omega
       obtain ⟨q, hq⟩ : ∃ q, 3 * (t : ℕ) + (2 * n) % 3 + 2 * (n - (3 * (t : ℕ) + (2 * n) % 3)) = 3 *
         q :=
         ⟨(3 * (t : ℕ) + (2 * n) % 3 + 2 * (n - (3 * (t : ℕ) + (2 * n) % 3))) / 3, by

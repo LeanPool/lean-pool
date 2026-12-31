@@ -27,14 +27,14 @@ open scoped InnerProductSpace
 /-- Spacetime spatial translate. -/
 noncomputable def spacetimeSpatialTranslate (a : EuclideanSpace ℝ (Fin 3))
     (F : RealTestFunction) : RealTestFunction :=
-  ⟨fun x => F.1 (x - (0, a)), F.2.1.comp (contDiff_id.sub contDiff_const),
-    F.2.2.comp_homeomorph (Homeomorph.subRight (0, a))⟩
+  ⟨fun x => F.val (x - (0, a)), F.property.1.comp (contDiff_id.sub contDiff_const),
+    F.property.2.comp_homeomorph (Homeomorph.subRight (0, a))⟩
 
 theorem tsupport_spacetimeSpatialTranslate (a : EuclideanSpace ℝ (Fin 3))
     (F : RealTestFunction) :
-    tsupport (spacetimeSpatialTranslate a F).1 =
-      (fun x => x - (0, a)) ⁻¹' tsupport F.1 :=
-  tsupport_comp_eq_preimage F.1 (Homeomorph.subRight (0, a))
+    tsupport (spacetimeSpatialTranslate a F).val =
+      (fun x => x - (0, a)) ⁻¹' tsupport F.val :=
+  tsupport_comp_eq_preimage F.val (Homeomorph.subRight (0, a))
 
 theorem boostPhase_add (m : ℝ) (ζ : ℂ) (p : EuclideanSpace ℝ (Fin 3))
     (x y : Spacetime) : boostPhase m ζ p (x + y) = boostPhase m ζ p x + boostPhase m ζ p y := by
@@ -50,7 +50,7 @@ theorem wedgeWave_spatialTranslate (m : ℝ) (a : EuclideanSpace ℝ (Fin 3))
   unfold wedgeWave
   rw [← integral_add_right_eq_self
     (fun x : Spacetime => Complex.exp (Complex.I * boostPhase m (-ζ) p x) *
-      ((spacetimeSpatialTranslate a F).1 x : ℂ)) (0, a)]
+      ((spacetimeSpatialTranslate a F).val x : ℂ)) (0, a)]
   simp only [spacetimeSpatialTranslate, add_sub_cancel_right, boostPhase_add]
   have ha : boostPhase m (-ζ) p (0, a) =
       -spatialDot (complexShellBoost m ζ p).2 (fun i => (a i : ℂ)) := by
@@ -88,8 +88,8 @@ theorem oneParticleL2_spatialTranslate {m : ℝ} (hm : 0 < m)
   rw [hT, hU, hF, oneParticle_spatialTranslate]
 
 theorem spacetimeSpatialTranslate_support_wedge_zero (ℓ : ℝ)
-    (F : RealTestFunction) (hF : tsupport F.1 ⊆ leftWedge ℓ) :
-    tsupport (spacetimeSpatialTranslate (-(ℓ • e₁)) F).1 ⊆ leftWedge 0 := by
+    (F : RealTestFunction) (hF : tsupport F.val ⊆ leftWedge ℓ) :
+    tsupport (spacetimeSpatialTranslate (-(ℓ • e₁)) F).val ⊆ leftWedge 0 := by
   rw [tsupport_spacetimeSpatialTranslate]
   intro x hx
   have h := hF hx

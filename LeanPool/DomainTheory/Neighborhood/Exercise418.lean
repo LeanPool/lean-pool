@@ -49,7 +49,7 @@ theorem not_N_mem_empty : ¬ N.mem (∅ : Set ℕ) := by
   rw [N_mem]
   rintro (h | ⟨n, h⟩)
   · exact Set.empty_ne_univ h
-  · exact (Set.singleton_ne_empty n) h.symm
+  · exact (Set.singleton_nonempty n).ne_empty h.symm
 
 /-- Distinct singletons are disjoint. -/
 private theorem singleton_inter_eq_empty {n m : ℕ} (hmn : m ≠ n) :

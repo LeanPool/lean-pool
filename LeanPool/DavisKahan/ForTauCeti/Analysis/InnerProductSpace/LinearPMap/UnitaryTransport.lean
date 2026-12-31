@@ -88,7 +88,7 @@ theorem mem_realResolventSet_unitaryConj_of_mem
     ⟨W.toLinearIsometry.toContinuousLinearMap ∘L R ∘L
       W.symm.toLinearIsometry.toContinuousLinearMap, ?_, ?_⟩
   · intro x
-    have hx : W.symm (x : H') ∈ A.domain := x.2
+    have hx : W.symm (x : H') ∈ A.domain := x.property
     have h := congrArg W (hleft ⟨W.symm (x : H'), hx⟩)
     simp only [ContinuousLinearMap.coe_comp, Function.comp_apply,
       LinearIsometry.coe_toContinuousLinearMap,
@@ -138,7 +138,7 @@ theorem semiboundedBelow_unitaryConj_of
     (h : SemiboundedBelow A c) : SemiboundedBelow (unitaryConj W A) c := by
   rw [semiboundedBelow_iff] at h ⊢
   intro x
-  have hx : W.symm (x : H') ∈ A.domain := x.2
+  have hx : W.symm (x : H') ∈ A.domain := x.property
   have hnorm : ‖(x : H')‖ = ‖W.symm (x : H')‖ := (W.symm.norm_map _).symm
   have hinner : ⟪(unitaryConj W A) x, (x : H')⟫_𝕜 =
       ⟪A ⟨W.symm (x : H'), hx⟩, W.symm (x : H')⟫_𝕜 := by
@@ -154,7 +154,7 @@ theorem semiboundedAbove_unitaryConj_of
     (h : SemiboundedAbove A c) : SemiboundedAbove (unitaryConj W A) c := by
   rw [semiboundedAbove_iff] at h ⊢
   intro x
-  have hx : W.symm (x : H') ∈ A.domain := x.2
+  have hx : W.symm (x : H') ∈ A.domain := x.property
   have hnorm : ‖(x : H')‖ = ‖W.symm (x : H')‖ := (W.symm.norm_map _).symm
   have hinner : ⟪(unitaryConj W A) x, (x : H')⟫_𝕜 =
       ⟪A ⟨W.symm (x : H'), hx⟩, W.symm (x : H')⟫_𝕜 := by
@@ -203,11 +203,11 @@ theorem reducesSubspace_unitaryConj (hred : ReducesSubspace A U) :
   · intro x
     rw [Submodule.starProjection_map_apply, mem_unitaryConj_domain_iff,
       W.symm_apply_apply]
-    exact hred.projection_mem_domain ⟨W.symm (x : H'), x.2⟩
+    exact hred.projection_mem_domain ⟨W.symm (x : H'), x.property⟩
   · intro x
     rw [Submodule.starProjection_congr_apply hperp, Submodule.starProjection_map_apply,
       mem_unitaryConj_domain_iff, W.symm_apply_apply]
-    exact hred.orthogonalProjection_mem_domain ⟨W.symm (x : H'), x.2⟩
+    exact hred.orthogonalProjection_mem_domain ⟨W.symm (x : H'), x.property⟩
   · intro x hx
     have hpre : W.symm (x : H') ∈ U := by
       obtain ⟨z, hz, hzx⟩ := Submodule.mem_map.mp hx
@@ -215,7 +215,7 @@ theorem reducesSubspace_unitaryConj (hred : ReducesSubspace A U) :
       rw [hzz]; exact hz
     rw [unitaryConj_apply]
     exact Submodule.mem_map.mpr
-      ⟨A ⟨W.symm (x : H'), x.2⟩, hred.invariant ⟨W.symm (x : H'), x.2⟩ hpre, rfl⟩
+      ⟨A ⟨W.symm (x : H'), x.property⟩, hred.invariant ⟨W.symm (x : H'), x.property⟩ hpre, rfl⟩
   · intro x hx
     rw [hperp] at hx ⊢
     have hpre : W.symm (x : H') ∈ Uᗮ := by
@@ -224,8 +224,8 @@ theorem reducesSubspace_unitaryConj (hred : ReducesSubspace A U) :
       rw [hzz]; exact hz
     rw [unitaryConj_apply]
     exact Submodule.mem_map.mpr
-      ⟨A ⟨W.symm (x : H'), x.2⟩,
-        hred.orthogonal_invariant ⟨W.symm (x : H'), x.2⟩ hpre, rfl⟩
+      ⟨A ⟨W.symm (x : H'), x.property⟩,
+        hred.orthogonal_invariant ⟨W.symm (x : H'), x.property⟩ hpre, rfl⟩
 
 /-- The restriction of a unitary equivalence to a subspace and its image. -/
 noncomputable def submoduleMapIsometry :
@@ -265,7 +265,7 @@ theorem reducingRestriction_unitaryConj (hred : ReducesSubspace A U) :
     have hxA : W.symm ((u : U.map (W.toLinearEquiv : H →ₗ[𝕜] H')) : H') ∈ A.domain :=
       (mem_reducingRestriction_domain_iff _ _ _ u).mp hx
     have hxU : W.symm ((u : U.map (W.toLinearEquiv : H →ₗ[𝕜] H')) : H') ∈ U := by
-      obtain ⟨z, hz, hzx⟩ := Submodule.mem_map.mp u.2
+      obtain ⟨z, hz, hzx⟩ := Submodule.mem_map.mp u.property
       have hzz : W.symm ((u : U.map (W.toLinearEquiv : H →ₗ[𝕜] H')) : H') = z := by
         rw [← hzx]; exact W.symm_apply_apply z
       rw [hzz]; exact hz

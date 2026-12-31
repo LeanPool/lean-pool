@@ -55,10 +55,10 @@ theorem infra_713s_wf_succ (W : WorkingScheme K S) (hW : IsWorkingPackage W)
   have hP := H1 μ hμT.1 hμ X L C hinc i0 j hij hfr hCi x hfin hxν hprod
   have hb : #(L.indexAt i0) < μ := by
     have := L.finite_each i0
-    exact (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite μ hμ)
+    exact (Cardinal.mk_lt_aleph0 _).trans_le (W.eligible_infinite μ hμ)
   have hx : #xj.idx < μ := by
     have : Finite xj.idx := hfin
-    exact (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite μ hμ)
+    exact (Cardinal.mk_lt_aleph0 _).trans_le (W.eligible_infinite μ hμ)
   have h75 := H2 μ hμT.2 hμ (C.step hij.le) (C.step_arrow _) (C.mark i0 j hij.lt) hb
     (hinc i0 j hij) xj hxν hx hP
   have IH := hCi x hfin hxν (C.prodBelow_mono hij.le hprod)

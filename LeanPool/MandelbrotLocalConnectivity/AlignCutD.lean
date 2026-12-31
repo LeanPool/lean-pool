@@ -50,31 +50,31 @@ lemma tn_mono (R : Frame F x₀ K n) {s t : ℕ} (hs : s ≤ t) : Tn F K s ⊆ T
 omit [NeZero p] in
 /-- the hole in a disk of time `m` belongs to `A_m` -/
 lemma hole_sub {m : ℕ} (hm : m ≤ n) {Y : R.Disk} (hY : Y ∈ Ct R m) :
-    Y.1.2 ∩ Tn F K n ⊆ Tn F K m := fun z hz => by
+    Y.val.2 ∩ Tn F K n ⊆ Tn F K m := fun z hz => by
   rw [← Hole_Ct R hm]
   exact ⟨hz.2, mem_iUnion₂.2 ⟨Y, hY, hz.1⟩⟩
 
 omit [NeZero p] in
 /-- a point of a disk that lies in a hole is over the `K` of the disk -/
-lemma over_K {Y : R.Disk} {z : ℂ} (h1 : z ∈ Y.1.2) (h2 : z ∈ Tn F K n) : F^[n] z ∈ K Y.1.1 := by
+lemma over_K {Y : R.Disk} {z : ℂ} (h1 : z ∈ Y.val.2) (h2 : z ∈ Tn F K n) : F^[n] z ∈ K Y.val.1 := by
   obtain ⟨j, hj⟩ := mem_iUnion.1 (h2 : F^[n] z ∈ ⋃ i, K i)
-  by_cases h : j = Y.1.1
+  by_cases h : j = Y.val.1
   · exact h ▸ hj
   · exact (disjoint_left.1 (R.nbds.disj _ _ h) (R.nbds.sub _ hj) (disk_over Y h1)).elim
 
 omit [NeZero p] in
-lemma hole_Od {Y : R.Disk} {z : ℂ} (h1 : z ∈ Y.1.2) (h2 : z ∈ Tn F K n) {r : ℝ} :
+lemma hole_Od {Y : R.Disk} {z : ℂ} (h1 : z ∈ Y.val.2) (h2 : z ∈ Tn F K n) {r : ℝ} :
     z ∈ Od R P r Y :=
   ⟨h1, Or.inl (over_K h1 h2)⟩
 
 omit [NeZero p] in
 lemma Od_inter {m : ℕ} (hm : m ≤ n) {Y : R.Disk} (hY : Y ∈ Ct R m) {r : ℝ} :
-    Od R P r Y ∩ Tn F K m = Y.1.2 ∩ Tn F K n :=
+    Od R P r Y ∩ Tn F K m = Y.val.2 ∩ Tn F K n :=
   Subset.antisymm (fun _ hz => ⟨hz.1.1, tn_mono R hm hz.2⟩) fun _ hz =>
     ⟨hole_Od hz.1 hz.2, hole_sub hm hY hz⟩
 
 omit [NeZero p] in
-lemma exists_disk {z : ℂ} (hz : z ∈ Tn F K n) : ∃ Y : R.Disk, z ∈ Y.1.2 :=
+lemma exists_disk {z : ℂ} (hz : z ∈ Tn F K n) : ∃ Y : R.Disk, z ∈ Y.val.2 :=
   by
   obtain ⟨i, hi⟩ := mem_iUnion.1 (hz : F^[n] z ∈ ⋃ i, K i)
   exact
@@ -123,8 +123,8 @@ theorem thin (hDC : Pseudo.DiskChart) (C : Covers R h P t₀) {t : ℕ} (ht : t 
     set ε' := min ε (2 * τ)
     have p1 : 0 < ε' := lt_min e1 t1
     have p2 : ε' ≤ t₀ := (min_le_right _ _).trans t2
-    have hoV := ((T.nb hDC H.thin p1 p2).cell Y.1.1).isOpen
-    have hoY : IsOpen Y.1.2 := disk_open Y
+    have hoV := ((T.nb hDC H.thin p1 p2).cell Y.val.1).isOpen
+    have hoY : IsOpen Y.val.2 := disk_open Y
     refine
       ⟨O ∩ Od R P ε' Y, hO.inter (hoY.inter (hoV.preimage (R.dbl.cont.iterate n))),
         fun z hz => ⟨hE hz, hole_Od hz.1 hz.2⟩, inter_subset_left, fun z hz w hw => ?_⟩
@@ -158,7 +158,7 @@ lemma Leg.mono {Ω Ω' E E' : Set ℂ} {A : ℝ → ℂ} (h : Leg Ω E A) (h1 : 
 omit [NeZero p] in
 /-- the vertical paths run down to the hole, inside the thin disk -/
 lemma vt_leg (C : Covers R h P t₀) (Y : R.Disk) (x : ℝ) :
-    Leg (F^[n] ⁻¹' U \ Tn F K n) (Y.1.2 ∩ Tn F K n) (vt (C.Q Y) τ x) ∧
+    Leg (F^[n] ⁻¹' U \ Tn F K n) (Y.val.2 ∩ Tn F K n) (vt (C.Q Y) τ x) ∧
       ∀ u ∈ Ioc (0 : ℝ) (1 / 3), vt (C.Q Y) τ x u ∈ Od R P (2 * τ) Y :=
   by
   have hτ := H.pos
@@ -241,7 +241,7 @@ theorem leaf_free {m : ℕ} (hm : m ≤ n) {i J : ℕ} (hiJ : i ≤ J) (hJ : J <
     (hC : ∀ r, i ≤ r → r < J → Z.src ℓ (r + 1) ∉ Ct R m) :
     ∀ y ∈ Icc (Z.c ℓ i) (Z.d ℓ J), lp D.qh (ℓ, y) ∈ F^[n] ⁻¹' U \ Tn F K m :=
   by
-  have hin : ∀ {Y : R.Disk} {z : ℂ}, z ∈ Y.1.2 → z ∈ Tn F K n → InDisk R P τ Y z :=
+  have hin : ∀ {Y : R.Disk} {z : ℂ}, z ∈ Y.val.2 → z ∈ Tn F K n → InDisk R P τ Y z :=
     fun h1 h2 => ⟨h1, Or.inl (over_K h1 h2)⟩
   have hsub : F^[n] ⁻¹' U \ Tn F K n ⊆ F^[n] ⁻¹' U \ Tn F K m :=
     sdiff_subset_sdiff_right (tn_mono R hm)
@@ -281,7 +281,7 @@ theorem leaf_free {m : ℕ} (hm : m ≤ n) {i J : ℕ} (hiJ : i ≤ J) (hJ : J <
 /-- a run is a path between the holes of its first and its last disk -/
 theorem run_e {m : ℕ} (hm : m ≤ n) {i J : ℕ} (hiJ : i ≤ J) (hJ : J < Z.N ℓ) {Y₂ : R.Disk}
     (hY₂ : Z.tgt ℓ J = some Y₂) (hC : ∀ r, i ≤ r → r < J → Z.src ℓ (r + 1) ∉ Ct R m) :
-    EHom (F^[n] ⁻¹' U \ Tn F K m) ((Z.src ℓ i).1.2 ∩ Tn F K n) (Y₂.1.2 ∩ Tn F K n)
+    EHom (F^[n] ⁻¹' U \ Tn F K m) ((Z.src ℓ i).val.2 ∩ Tn F K n) (Y₂.val.2 ∩ Tn F K n)
       (run Z ℓ i J) (run Z ℓ i J) :=
   by
   have hsub : F^[n] ⁻¹' U \ Tn F K n ⊆ F^[n] ⁻¹' U \ Tn F K m :=

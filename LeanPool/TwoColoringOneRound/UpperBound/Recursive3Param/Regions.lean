@@ -71,7 +71,7 @@ lemma gT2B_eq_affine (b : Rand) :
 private lemma measurable_affine_ofReal (slope const : ℝ) :
     Measurable fun x : Rand =>
       ENNReal.ofReal slope * ENNReal.ofReal (x : ℝ) + ENNReal.ofReal const :=
-  (measurable_const.mul (ENNReal.measurable_ofReal.comp measurable_subtype_coe)).add
+  (measurable_const.mul (ENNReal.measurable_ofReal.comp measurable_subtypeVal)).add
     measurable_const
 
 private lemma measurable_gCt : Measurable gCt := by
@@ -108,7 +108,7 @@ private lemma Ico_diff_Iio {a b c : Rand} (hac : a ≤ c) :
 private lemma measurable_mul_Ico_measure {g : Rand → ℝ≥0∞} (hg : Measurable g) (r : Rand) :
     Measurable fun b : Rand => g b * μ (Set.Ico b r) := by
   have hmeas : Measurable fun b : Rand => ENNReal.ofReal ((r : ℝ) - (b : ℝ)) :=
-    ENNReal.measurable_ofReal.comp (measurable_const.sub measurable_subtype_coe)
+    ENNReal.measurable_ofReal.comp (measurable_const.sub measurable_subtypeVal)
   apply hg.mul
   simpa [μ] using hmeas
 
@@ -142,7 +142,7 @@ private lemma lintegral_affine_mul_length {g : Rand → ℝ≥0∞} {slope const
       (ENNReal.ofReal_mul x.property.1).symm
     simp [hg, add_mul, mul_assoc, hprod]
   rw [hrewrite]
-  have mx : Measurable fun x : Rand => (x : ℝ) := measurable_subtype_coe
+  have mx : Measurable fun x : Rand => (x : ℝ) := measurable_subtypeVal
   have mMoment : Measurable fun x : Rand => ENNReal.ofReal ((x : ℝ) * (R - (x : ℝ))) :=
     ENNReal.measurable_ofReal.comp (mx.mul (measurable_const.sub mx))
   have mLength : Measurable fun x : Rand => ENNReal.ofReal (R - (x : ℝ)) :=

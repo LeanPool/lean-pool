@@ -20,10 +20,10 @@ interior tiles, so endpoint membership, distinctness and selected adjacency suff
 namespace ApollonianSuperharmonic
 
 theorem TileStringPair (C : BandCircle) (orientation : Bool) (base R S : ProtoTile)
-    (hbase : BandPrototile C.1.1 base)
+    (hbase : BandPrototile C.val.val base)
     (hR : R ∈ RegularTileFamily base (TilingLattice C))
     (hS : S ∈ RegularTileFamily base (TilingLattice C)) (hne : R ≠ S)
-    (hadjacent : if C.1.1.1 = 1 then
+    (hadjacent : if C.val.val.1 = 1 then
       ∃ v : GaussianInt, UnitTriangularStep orientation v ∧
         TileCentroid S - TileCentroid R = GaussianRealPoint v
       else TileTouching R S) :
@@ -53,10 +53,10 @@ theorem TileStringPair (C : BandCircle) (orientation : Bool) (base R S : ProtoTi
       _ = 2 := hlength.symm
 
 theorem TileStringPairOfNonunit (C : BandCircle) (orientation : Bool) (base R S : ProtoTile)
-    (hbase : BandPrototile C.1.1 base)
+    (hbase : BandPrototile C.val.val base)
     (hR : R ∈ RegularTileFamily base (TilingLattice C))
     (hS : S ∈ RegularTileFamily base (TilingLattice C)) (hne : R ≠ S)
-    (hnonunit : C.1.1.1 ≠ 1) (htouching : TileTouching R S) :
+    (hnonunit : C.val.val.1 ≠ 1) (htouching : TileTouching R S) :
     TileString C orientation base R S [R, S] := by
   apply TileStringPair C orientation base R S hbase hR hS hne
   simpa only [ite_eq_right hnonunit] using htouching

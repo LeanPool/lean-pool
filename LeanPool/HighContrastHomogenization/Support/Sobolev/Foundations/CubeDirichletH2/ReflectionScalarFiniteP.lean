@@ -194,7 +194,7 @@ theorem memLp_cubeFaceReflectionBlockSet_cubeDirichletOddReflectionScalar
     MeasureTheory.MemLp (cubeDirichletOddReflectionScalar Q F)
       p.exponent
       (MeasureTheory.volume.restrict (cubeFaceReflectionBlockSet Q)) := by
-  rw [MeasureTheory.memLp_iff,
+  rw [MeasureTheory.memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans p.one_lt).ne',
     eLpNorm_cubeFaceReflectionBlockSet_cubeDirichletOddReflectionScalar Q F p]
   refine ENNReal.mul_lt_top ?_ hF.eLpNorm_lt_top
   exact ENNReal.rpow_lt_top_of_nonneg

@@ -38,7 +38,7 @@ lemma wild_test (hm : r.Mild) (ht : ¬r.Tame) :
   obtain ⟨hw,hne⟩ := Classical.not_imp.mp neg
   obtain ⟨k,hk⟩ := residual_period r hw
   have d := det hq r (wild_le_inertia q hw)
-  have c : Nat.Coprime 3 (q.val^k) := ((hp ▸ p.2.coprime_iff_not_dvd.mpr (not_dvd hq)) :
+  have c : Nat.Coprime 3 (q.val^k) := ((hp ▸ p.property.coprime_iff_not_dvd.mpr (not_dvd hq)) :
     Nat.Coprime 3 q.val).pow_right k
   rcases three_cases hp (r.rho w).trace with t|t|t
   · refine ⟨?_, w, hw, t⟩
@@ -46,7 +46,7 @@ lemma wild_test (hm : r.Mild) (ht : ¬r.Tame) :
     have hs := Two.zero_sq d t
     have hf : (r.rho w)^(2^2) = 1 := by rw [pow_two 2,pow_mul,hs,neg_sq,one_pow]
     refine hne ⟨1, (coprime_period hk hf ?_).trans (one_smul _ _).symm⟩
-    exact (((Nat.coprime_primes q.2 Nat.prime_two).mpr h).pow ..)
+    exact (((Nat.coprime_primes q.property Nat.prime_two).mpr h).pow ..)
   · exact (hne ⟨1, by rw [one_smul]; exact coprime_period (Two.cubed d t) hk c⟩).elim
   · have hc := Two.cubed ((Two.det_neg _).trans d) (by rw [Matrix.trace_neg,t])
     have h : (-r.rho w)^(q.val^k*2) = 1 := by
@@ -76,7 +76,7 @@ lemma across (Z : Lifting r) (ha : Aligned (Z.rho (tau q)) (r.rho (tau q)))
   have hg : r.rho g = 1 := by
     rw [hr] at hk
     exact coprime_period hk (by unfold g; rw [map_pow, pow_right_comm, he, one_pow])
-      ((q.2.coprime_iff_not_dvd.mpr hd).pow_left k)
+      ((q.property.coprime_iff_not_dvd.mpr hd).pow_left k)
   refine (transport hq Z hc (h.trans hg.symm)).trans ?_
   unfold g at *
   rw [map_pow] at hg ⊢

@@ -45,16 +45,16 @@ theorem orderedBrownianBridgeKernel_one_lintegral {n : ℕ} (T s : ℝ≥0)
     ∫⁻ z in {z : Fin n → ℝ | StrictMono z},
       ENNReal.ofReal
         (Matrix.det (fun i j => gaussianPDFReal (x i) s (z j)) *
-          Matrix.det (fun i j => gaussianPDFReal (z i) (T - s) (y.1 j)) /
-          Matrix.det (fun i j => gaussianPDFReal (x i) T (y.1 j))) * F z ∂volume := by
+          Matrix.det (fun i j => gaussianPDFReal (z i) (T - s) (y.val j)) /
+          Matrix.det (fun i j => gaussianPDFReal (x i) T (y.val j))) * F z ∂volume := by
   -- Transfer the test through the evaluation map and the accepted density.
   have he : Measurable (fun X : Fin n → C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) =>
       fun i => X i ⟨s, s.coe_nonneg, hsT.le⟩) := .of_eval fun i =>
     (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
   have hd : Measurable (fun z : Fin n → ℝ => ENNReal.ofReal
       (Matrix.det (fun i j => gaussianPDFReal (x i) s (z j)) *
-        Matrix.det (fun i j => gaussianPDFReal (z i) (T - s) (y.1 j)) /
-        Matrix.det (fun i j => gaussianPDFReal (x i) T (y.1 j)))) := by
+        Matrix.det (fun i j => gaussianPDFReal (z i) (T - s) (y.val j)) /
+        Matrix.det (fun i j => gaussianPDFReal (x i) T (y.val j)))) := by
     apply Measurable.ennreal_ofReal
     unfold gaussianPDFReal
     fun_prop
@@ -75,10 +75,10 @@ theorem orderedBridge_timeChange_shifted_eval {T s : ℝ≥0} (hsT : s < T)
     (hq : (0 : ℝ) < (T - s : ℝ≥0))
     (X : C(Set.Icc (0 : ℝ) (T - s : ℝ≥0), ℝ)) (u : Set.Icc (0 : ℝ) 1) :
     BrownianBridgeGibbs.bridgeTimeChange hq X u =
-      X ⟨((T : ℝ) - s) * u.1,
-        mul_nonneg (sub_pos.mpr (show (s : ℝ) < T from hsT)).le u.2.1,
+      X ⟨((T : ℝ) - s) * u.val,
+        mul_nonneg (sub_pos.mpr (show (s : ℝ) < T from hsT)).le u.property.1,
         by rw [NNReal.coe_sub hsT.le]; nlinarith [mul_nonneg (sub_pos.mpr (show (s : ℝ) < T from
-          hsT)).le (sub_nonneg.mpr u.2.2)]⟩ := by
+          hsT)).le (sub_nonneg.mpr u.property.2)]⟩ := by
   -- The affine unit clock on the shortened interval has zero initial time.
   change X (BrownianBridgeGibbs.bridgeUnitTime hq u) = X _
   congr 1
@@ -97,17 +97,17 @@ theorem orderedBrownianBridgeKernel_cut_finite_evaluations {n k : ℕ} (T s : �
     let hq : (0 : ℝ) < (T - s : ℝ≥0) := by
       exact_mod_cast tsub_pos_iff_lt.mpr hsT
     (∫⁻ X, F (fun i => X i ⟨s, s.coe_nonneg, hsT.le⟩,
-      fun j i => X i ⟨(bridgeUnitTime (show (s : ℝ) < T from hsT) (u j)).1,
-        s.coe_nonneg.trans (bridgeUnitTime (show (s : ℝ) < T from hsT) (u j)).2.1,
-        (bridgeUnitTime (show (s : ℝ) < T from hsT) (u j)).2.2⟩)
+      fun j i => X i ⟨(bridgeUnitTime (show (s : ℝ) < T from hsT) (u j)).val,
+        s.coe_nonneg.trans (bridgeUnitTime (show (s : ℝ) < T from hsT) (u j)).property.1,
+        (bridgeUnitTime (show (s : ℝ) < T from hsT) (u j)).property.2⟩)
       ∂orderedBrownianBridgeKernel T hT x y) =
     ∫⁻ z : {z : Fin n → ℝ // StrictMono z},
-      ∫⁻ X, F (z.1, fun j i => X i (bridgeUnitTime hq (u j)))
-        ∂orderedBrownianBridgeKernel (T - s) hq z.1 y
+      ∫⁻ X, F (z.val, fun j i => X i (bridgeUnitTime hq (u j)))
+        ∂orderedBrownianBridgeKernel (T - s) hq z.val y
       ∂(((volume.withDensity (fun z : Fin n → ℝ => ENNReal.ofReal
         (Matrix.det (fun i j => gaussianPDFReal (x i) s (z j)) *
-          Matrix.det (fun i j => gaussianPDFReal (z i) (T - s) (y.1 j)) /
-          Matrix.det (fun i j => gaussianPDFReal (x i) T (y.1 j))))).restrict
+          Matrix.det (fun i j => gaussianPDFReal (z i) (T - s) (y.val j)) /
+          Matrix.det (fun i j => gaussianPDFReal (x i) T (y.val j))))).restrict
             {z | StrictMono z}).comap Subtype.val) := by
   intro hq
   -- Pull every later observation back to the common unit-clock path.
@@ -220,13 +220,13 @@ theorem orderedBrownianBridgeKernel_cut_physical_evaluations {n k : ℕ}
       fun j i => X i ⟨t j, s.coe_nonneg.trans (hst j), htT j⟩)
       ∂orderedBrownianBridgeKernel T hT x y) =
     ∫⁻ z : {z : Fin n → ℝ // StrictMono z},
-      ∫⁻ X, F (z.1, fun j i => X i ⟨t j - s, sub_nonneg.mpr (hst j),
+      ∫⁻ X, F (z.val, fun j i => X i ⟨t j - s, sub_nonneg.mpr (hst j),
         by rw [NNReal.coe_sub hsT.le]; exact sub_le_sub_right (htT j) s⟩)
-        ∂orderedBrownianBridgeKernel (T - s) hq z.1 y
+        ∂orderedBrownianBridgeKernel (T - s) hq z.val y
       ∂(((volume.withDensity (fun z : Fin n → ℝ => ENNReal.ofReal
         (Matrix.det (fun i j => gaussianPDFReal (x i) s (z j)) *
-          Matrix.det (fun i j => gaussianPDFReal (z i) (T - s) (y.1 j)) /
-          Matrix.det (fun i j => gaussianPDFReal (x i) T (y.1 j))))).restrict
+          Matrix.det (fun i j => gaussianPDFReal (z i) (T - s) (y.val j)) /
+          Matrix.det (fun i j => gaussianPDFReal (x i) T (y.val j))))).restrict
             {z | StrictMono z}).comap Subtype.val) := by
   intro hq
   -- Normalize each later physical time to the common unit clock.
@@ -237,7 +237,7 @@ theorem orderedBrownianBridgeKernel_cut_physical_evaluations {n k : ℕ}
       (div_le_one (sub_pos.mpr (show (s : ℝ) < T from hsT))).mpr
         (sub_le_sub_right (htT j) s)⟩
   have hclock (j : Fin k) :
-      (bridgeUnitTime (show (s : ℝ) < T from hsT) (u j)).1 = t j := by
+      (bridgeUnitTime (show (s : ℝ) < T from hsT) (u j)).val = t j := by
     change (s : ℝ) + ((T : ℝ) - s) * ((t j - s) / ((T : ℝ) - s)) = t j
     field_simp [ne_of_gt (sub_pos.mpr (show (s : ℝ) < T from hsT))]
     ring
@@ -263,13 +263,13 @@ theorem orderedBrownianBridgeKernel_empty_lintegral {n : ℕ} (T : ℝ≥0) (hT 
     (∫⁻ _X, F Fin.elim0 ∂orderedBrownianBridgeKernel T hT x y) =
     ∫⁻ z in {z : Fin 0 → Fin n → ℝ | ∀ j, StrictMono (z j)},
       ENNReal.ofReal
-        (Matrix.det (fun i j => gaussianPDFReal (x i) T (y.1 j)) /
-          Matrix.det (fun i j => gaussianPDFReal (x i) T (y.1 j))) * F z ∂volume := by
+        (Matrix.det (fun i j => gaussianPDFReal (x i) T (y.val j)) /
+          Matrix.det (fun i j => gaussianPDFReal (x i) T (y.val j))) * F z ∂volume := by
   -- The actual bridge has total mass one, including in rank zero.
   let : IsProbabilityMeasure (orderedBrownianBridgeKernel T hT x y) :=
     (orderedBrownianBridgeKernel_isMarkov T hT x hx).isProbabilityMeasure y
   -- The single endpoint transition cancels its positive normalization.
-  have hd := brownian_chamber_det_pos T hT x y.1 hx y.2
+  have hd := brownian_chamber_det_pos T hT x y.val hx y.property
   -- The chamber condition is vacuous for an empty history.
   have hC : {z : Fin 0 → Fin n → ℝ | ∀ j, StrictMono (z j)} = Set.univ := by
     ext z
@@ -461,11 +461,11 @@ theorem orderedBrownianBridgeKernel_finite_lintegral {n k : ℕ} (T : ℝ≥0) (
     ∫⁻ z in {z : Fin k → Fin n → ℝ | ∀ j, StrictMono (z j)},
       ENNReal.ofReal
         ((∏ j : Fin (k + 1), Matrix.det (fun a b => gaussianPDFReal
-          ((Fin.snoc (Fin.cons x z) y.1 : Fin (k + 2) → Fin n → ℝ) j.castSucc a)
+          ((Fin.snoc (Fin.cons x z) y.val : Fin (k + 2) → Fin n → ℝ) j.castSucc a)
           ((Fin.snoc (Fin.cons 0 t) T : Fin (k + 2) → ℝ≥0) j.succ -
            (Fin.snoc (Fin.cons 0 t) T : Fin (k + 2) → ℝ≥0) j.castSucc)
-          ((Fin.snoc (Fin.cons x z) y.1 : Fin (k + 2) → Fin n → ℝ) j.succ b))) /
-          Matrix.det (fun a b => gaussianPDFReal (x a) T (y.1 b))) * F z ∂volume := by
+          ((Fin.snoc (Fin.cons x z) y.val : Fin (k + 2) → Fin n → ℝ) j.succ b))) /
+          Matrix.det (fun a b => gaussianPDFReal (x a) T (y.val b))) * F z ∂volume := by
   -- Induct on the number of interior observations.
   induction k generalizing T x with
   | zero =>
@@ -511,34 +511,34 @@ theorem orderedBrownianBridgeKernel_finite_lintegral {n k : ℕ} (T : ℝ≥0) (
       (fun j => (u j : ℝ)) (fun j => (hsu j).le) (fun j => (huT j).le) _ hG
     -- At each chamber point, normalize the shorter history by induction.
     have hind (z : {z : Fin n → ℝ // StrictMono z}) :=
-      ih (T - s) hq z.1 z.2 (fun j => u j - s) hshift0 hshiftmono hshiftT
-        (fun w => F (Fin.cons z.1 w)) (hF.comp (by
+      ih (T - s) hq z.val z.property (fun j => u j - s) hshift0 hshiftmono hshiftT
+        (fun w => F (Fin.cons z.val w)) (hF.comp (by
           apply Measurable.of_eval
           intro j
           refine Fin.cases ?_ ?_ j
           · simpa only [Fin.cons_zero] using (measurable_const : Measurable (fun _ : Fin k → Fin n
-            → ℝ => z.1))
+            → ℝ => z.val))
           · intro i
             simpa using (measurable_pi_apply i : Measurable (fun w : Fin k → Fin n → ℝ => w i))))
     -- Name the first density and the shorter history density.
     let d : (Fin n → ℝ) → ℝ≥0∞ := fun z => ENNReal.ofReal
       (Matrix.det (fun a b => gaussianPDFReal (x a) s (z b)) *
-        Matrix.det (fun a b => gaussianPDFReal (z a) (T - s) (y.1 b)) /
-        Matrix.det (fun a b => gaussianPDFReal (x a) T (y.1 b)))
+        Matrix.det (fun a b => gaussianPDFReal (z a) (T - s) (y.val b)) /
+        Matrix.det (fun a b => gaussianPDFReal (x a) T (y.val b)))
     let R : (Fin n → ℝ) → (Fin k → Fin n → ℝ) → ℝ≥0∞ := fun z w => ENNReal.ofReal
       ((∏ j : Fin (k + 1), Matrix.det (fun a b => gaussianPDFReal
-        ((Fin.snoc (Fin.cons z w) y.1 : Fin (k + 2) → Fin n → ℝ) j.castSucc a)
+        ((Fin.snoc (Fin.cons z w) y.val : Fin (k + 2) → Fin n → ℝ) j.castSucc a)
         ((Fin.snoc (Fin.cons 0 (fun i => u i - s)) (T - s) : Fin (k + 2) → ℝ≥0) j.succ -
          (Fin.snoc (Fin.cons 0 (fun i => u i - s)) (T - s) : Fin (k + 2) → ℝ≥0) j.castSucc)
-        ((Fin.snoc (Fin.cons z w) y.1 : Fin (k + 2) → Fin n → ℝ) j.succ b))) /
-        Matrix.det (fun a b => gaussianPDFReal (z a) (T - s) (y.1 b)))
+        ((Fin.snoc (Fin.cons z w) y.val : Fin (k + 2) → Fin n → ℝ) j.succ b))) /
+        Matrix.det (fun a b => gaussianPDFReal (z a) (T - s) (y.val b)))
     let D : (Fin (k + 1) → Fin n → ℝ) → ℝ≥0∞ := fun z => ENNReal.ofReal
       ((∏ j : Fin (k + 2), Matrix.det (fun a b => gaussianPDFReal
-        ((Fin.snoc (Fin.cons x z) y.1 : Fin (k + 3) → Fin n → ℝ) j.castSucc a)
+        ((Fin.snoc (Fin.cons x z) y.val : Fin (k + 3) → Fin n → ℝ) j.castSucc a)
         ((Fin.snoc (Fin.cons 0 t) T : Fin (k + 3) → ℝ≥0) j.succ -
          (Fin.snoc (Fin.cons 0 t) T : Fin (k + 3) → ℝ≥0) j.castSucc)
-        ((Fin.snoc (Fin.cons x z) y.1 : Fin (k + 3) → Fin n → ℝ) j.succ b))) /
-        Matrix.det (fun a b => gaussianPDFReal (x a) T (y.1 b)))
+        ((Fin.snoc (Fin.cons x z) y.val : Fin (k + 3) → Fin n → ℝ) j.succ b))) /
+        Matrix.det (fun a b => gaussianPDFReal (x a) T (y.val b)))
     let I : (Fin n → ℝ) → ℝ≥0∞ := fun z =>
       ∫⁻ w in {w : Fin k → Fin n → ℝ | ∀ j, StrictMono (w j)}, R z w * F (Fin.cons z w) ∂volume
     -- Measurable Gaussian densities give a measurable shorter-history integral.
@@ -547,11 +547,11 @@ theorem orderedBrownianBridgeKernel_finite_lintegral {n k : ℕ} (T : ℝ≥0) (
       unfold gaussianPDFReal
       fun_prop
     have hR : Measurable (Function.uncurry R) :=
-      measurable_orderedBridge_history_density (T - s) (fun i => u i - s) y.1
+      measurable_orderedBridge_history_density (T - s) (fun i => u i - s) y.val
     have hpair : Measurable (fun z : Fin (k + 1) → Fin n → ℝ => (x, z)) :=
       measurable_const.prodMk measurable_id
     have hD : Measurable D := by
-      simpa only [Function.comp_def] using (measurable_orderedBridge_history_density T t y.1).comp
+      simpa only [Function.comp_def] using (measurable_orderedBridge_history_density T t y.val).comp
         hpair
     have hRF : Measurable (fun p : (Fin n → ℝ) × (Fin k → Fin n → ℝ) =>
         R p.1 p.2 * F (Fin.cons p.1 p.2)) := hR.mul hG
@@ -578,7 +578,7 @@ theorem orderedBrownianBridgeKernel_finite_lintegral {n k : ℕ} (T : ℝ≥0) (
     simp_rw [hobs] at hcut
     change _ = ∫⁻ z in {z : Fin (k + 1) → Fin n → ℝ | ∀ j, StrictMono (z j)}, D z * F z ∂volume
     calc
-      _ = ∫⁻ z : {z : Fin n → ℝ // StrictMono z}, I z.1
+      _ = ∫⁻ z : {z : Fin n → ℝ // StrictMono z}, I z.val
           ∂(((volume.withDensity d).restrict {z | StrictMono z}).comap Subtype.val) :=
         hcut.trans (lintegral_congr fun z => hind z)
       -- Transfer subtype chamber volume and its density to ordinary restricted volume.
@@ -607,7 +607,7 @@ theorem orderedBrownianBridgeKernel_finite_lintegral {n k : ℕ} (T : ℝ≥0) (
           dsimp only [d, R, D]
           have htcons : Fin.cons s u = t := Fin.cons_self_tail t
           rw [← htcons, orderedBridge_transition_product_first_cut T s u (fun j => (hsu j).le)]
-          exact orderedBridge_density_cancel T s hT hs hsT x z y.1 hx hz y.2 _
+          exact orderedBridge_density_cancel T s hT hs hsT x z y.val hx hz y.property _
         rw [← mul_assoc, hdens]
       -- Reassemble the first and remaining chamber volumes into the full history.
       _ = _ := (lintegral_ascending_observation_volume_cons _ (hD.mul hF)).symm

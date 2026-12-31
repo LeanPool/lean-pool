@@ -91,11 +91,11 @@ theorem t9_grading_eq_zero {g : Grading κ} (hg : gradedOrder κ g ≤ 3) : g = 
   have h1 := Finset.single_le_sum (f := fun t : CtVertex κ => 2 * g t) (fun _ _ => Nat.zero_le _)
     (Finset.mem_univ t)
   have h2 := Finset.single_le_sum (f := fun t => (κ t).order) (fun _ _ => Nat.zero_le _)
-    (Finset.mem_univ t.1)
-  have h3 : 2 ≤ (κ t.1).order := by
-    have := t.2
+    (Finset.mem_univ t.val)
+  have h3 : 2 ≤ (κ t.val).order := by
+    have := t.property
     revert this
-    cases κ t.1 <;> decide
+    cases κ t.val <;> decide
   unfold gradedOrder at hg
   omega
 

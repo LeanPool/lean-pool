@@ -56,7 +56,7 @@ theorem isSolid_union
     (fun x => ⟨x.val, Or.inl x.property⟩) (fun y => ⟨y.val, Or.inr y.property⟩)
   have hfc : Continuous f := by
     apply continuous_sum_dom.mpr
-    constructor <;> exact continuous_subtype_val.subtype_mk _
+    constructor <;> exact continuous_subtypeVal.subtype_mk _
   have hfs : Function.Surjective f := by
     intro z
     rcases z.property with hz | hz

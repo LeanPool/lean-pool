@@ -98,9 +98,9 @@ theorem blockWalk_nodes (π : RoadPair P g n) (L : ℕ) (φ : ℝ) (m : ℤ) (x 
 theorem node_clocks (π : RoadPair P g n) (L : ℕ) (φ : ℝ) (j : ℤ) (x : World π.U BlockLabel) {gj wj
   : ℤ}
     (h : primaryNode π L φ j x = some (gj, wj)) :
-    |(copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 gj - j| ≤ 6 * ((g.s : ℝ) /
+    |(copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 gj - j| ≤ 6 * ((g.s : ℝ) /
       1000) ∧
-      |(copyWalk π (wall g n φ j) (completionWorld π L .primary x)).1.2 wj -
+      |(copyWalk π (wall g n φ j) (completionWorld π L .primary x)).val.2 wj -
         copyParameterAt g n (wall g n φ j) ((j : ℝ) • directionA g)| ≤ 6 * ((g.s : ℝ) / 1000) := by
   have h' : crossingVertex π (longRoad g n) (wall g n φ j) ((j : ℝ) • directionA g)
       (completionWorld π L .primary x) = some (gj, wj) := h
@@ -109,7 +109,7 @@ theorem node_clocks (π : RoadPair P g n) (L : ℕ) (φ : ℝ) (j : ℤ) (x : Wo
   exact ⟨h1, h2⟩
 
 /-- The position of the vertex at an integer occurrence. -/
-theorem walkPoint_intCast (p : ParametrizedWalk) (k : ℤ) : walkPoint p (k : ℝ) = toPlane (p.1.1 k)
+theorem walkPoint_intCast (p : ParametrizedWalk) (k : ℤ) : walkPoint p (k : ℝ) = toPlane (p.val.1 k)
   := by
   simp [walkPoint]
 

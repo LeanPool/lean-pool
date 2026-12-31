@@ -87,7 +87,7 @@ theorem one_le_aspectRatio_of_coarseEllipticityDagger [NeZero d]
     (blockMatLoewnerLE_coarseBlock_centeredCube_of_coarseEllipticityDagger hdag).exists
   obtain ⟨m, hm⟩ := exists_le_zpow_three (S a)
   refine le_trans (one_le_aspectRatio_coarseBlock_centeredCube m a) ?_
-  exact aspectRatio_mono (isSymmetricBlockMat_coarseBlockMatrix (centeredCube d m) ⇑a.1)
+  exact aspectRatio_mono (isSymmetricBlockMat_coarseBlockMatrix (centeredCube d m) ⇑a.val)
     (blockPosDef_coarseBlock m a) hdag.refBlock_isSymm hdag.refBlock_posDef (ha m hm)
 
 end

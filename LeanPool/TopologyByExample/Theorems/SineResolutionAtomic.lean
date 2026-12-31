@@ -101,7 +101,7 @@ theorem projection_eq_of_joined {a b : Resolution p} (h : Joined a b)
   let F : Resolution p → ℝ × ℝ := fun z ↦ (dist (projection p z) p, z.val.2)
   have hF : Continuous F :=
     ((projection p).continuous.dist continuous_const).prodMk
-      (continuous_snd.comp continuous_subtype_val)
+      (continuous_snd.comp continuous_subtypeVal)
   have hj : JoinedIn (range F) (F a) (F b) := by
     simpa only [image_univ] using (joinedIn_univ.mpr h).map hF.continuousOn
   have hz := SineCurves.fst_eq_zero_of_joinedIn

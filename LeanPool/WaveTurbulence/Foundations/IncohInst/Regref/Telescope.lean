@@ -91,7 +91,7 @@ theorem sum_forestSet {M : Type*} [AddCommMonoid M] (tree : Fin w → TTree) (f 
     exact hjj' (Prod.mk.inj h).1.symm
 
 theorem sum_GBranch {M : Type*} [AddCommMonoid M] (tree : Fin w → TTree) (F : Fin w × Path → M) :
-    ∑ b : GBranch tree, F b.1 = ∑ j, ∑ p ∈ (tree j).branching, F (j, p) := by
+    ∑ b : GBranch tree, F b.val = ∑ j, ∑ p ∈ (tree j).branching, F (j, p) := by
   rw [← sum_forestSet]
   exact (Finset.sum_subtype (forestSet tree branching) (p := fun a => a.2 ∈ (tree a.1).branching)
     (fun a => by
@@ -101,7 +101,7 @@ theorem sum_GBranch {M : Type*} [AddCommMonoid M] (tree : Fin w → TTree) (F : 
       · intro h; exact ⟨a.1, a.2, h, rfl⟩) F).symm
 
 theorem sum_GLeaf {M : Type*} [AddCommMonoid M] (tree : Fin w → TTree) (F : Fin w × Path → M) :
-    ∑ ℓ : GLeaf tree, F ℓ.1 = ∑ j, ∑ p ∈ (tree j).leaves, F (j, p) := by
+    ∑ ℓ : GLeaf tree, F ℓ.val = ∑ j, ∑ p ∈ (tree j).leaves, F (j, p) := by
   rw [← sum_forestSet]
   exact (Finset.sum_subtype (forestSet tree leaves) (p := fun a => a.2 ∈ (tree a.1).leaves)
     (fun a => by
@@ -126,11 +126,13 @@ theorem sum_sign_omega {d : ℕ} (G : Garden w) (k : GNode G.tree → Mom d) :
     h⟩ else 0 with hkk
   set g : Fin w × Path → ℝ := fun a => (((pathSign (G.sig a.1) a.2 : ℤˣ) : ℤ) : ℝ) *
     ‖kk a‖ ^ 2 with hg
-  have hnode : ∀ a : GNode G.tree, kk a.1 = k a := fun a => by
-    change (if h : a.1.2 ∈ (G.tree a.1.1).nodes then k ⟨a.1, h⟩ else 0) = k ⟨a.1, a.2⟩
-    simp only [a.2, ↓reduceDIte]
+  have hnode : ∀ a : GNode G.tree, kk a.val = k a := fun a => by
+    change (if h : a.val.2 ∈ (G.tree a.val.1).nodes then k ⟨a.val, h⟩ else 0) = k ⟨a.val,
+        a.property⟩
+    simp only [a.property, ↓reduceDIte]
   have hb : ∀ b : GBranch G.tree, (((G.sign b.toNode : ℤˣ) : ℤ) : ℝ) * omegaNode G k b =
-      g (b.1.1, b.1.2 ++ [0]) + g (b.1.1, b.1.2 ++ [1]) + g (b.1.1, b.1.2 ++ [2]) - g b.1 := by
+      g (b.val.1, b.val.2 ++ [0]) + g (b.val.1, b.val.2 ++ [1]) + g (b.val.1, b.val.2 ++
+          [2]) - g b.val := by
     intro b
     have h0 := hnode (b.child 0)
     have h1 := hnode (b.child 1)
@@ -139,12 +141,13 @@ theorem sum_sign_omega {d : ℕ} (G : Garden w) (k : GNode G.tree → Mom d) :
     simp only [GBranch.child, GBranch.toNode] at h0 h1 h2 hb'
     simp only [hg, h0, h1, h2, hb', pathSign_snoc, omegaNode, resFactor, Garden.sign, nodeSign,
       GBranch.child, GBranch.toNode]
-    rcases Int.units_eq_one_or (pathSign (G.sig b.1.1) b.1.2) with h | h <;>
+    rcases Int.units_eq_one_or (pathSign (G.sig b.val.1) b.val.2) with h | h <;>
       simp [h, slotSign] <;> ring
   rw [Finset.sum_congr rfl fun b _ => hb b]
   rw [sum_GBranch G.tree (fun a => g (a.1, a.2 ++ [0]) + g (a.1, a.2 ++ [1]) + g (a.1, a.2 ++ [2])
     - g a)]
-  have hl : ∀ ℓ : GLeaf G.tree, (((G.sign ℓ.toNode : ℤˣ) : ℤ) : ℝ) * ‖k ℓ.toNode‖ ^ 2 = g ℓ.1 := by
+  have hl : ∀ ℓ : GLeaf G.tree, (((G.sign ℓ.toNode : ℤˣ) : ℤ) : ℝ) * ‖k ℓ.toNode‖ ^ 2 =
+      g ℓ.val := by
     intro ℓ
     have := hnode ℓ.toNode
     simp only [GLeaf.toNode] at this

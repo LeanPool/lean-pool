@@ -33,7 +33,7 @@ theorem IsCyclicPath.measurableSet_level {w : ℝ → Fin d → ℤ} (hw : IsCyc
     (v : Fin d → ℤ) : MeasurableSet {s : ℝ | 0 ≤ s ∧ w s = v} := by
   have hrc : ∀ s : ℝ≥0, ∀ᶠ u in 𝓝[≥] s, (fun r : ℝ≥0 => w r) u = (fun r : ℝ≥0 => w r) s := by
     intro s
-    have h := hw.rc (s : ℝ) s.2
+    have h := hw.rc (s : ℝ) s.val_nonneg
     have ht : Tendsto (fun u : ℝ≥0 => (u : ℝ)) (𝓝[≥] s) (𝓝[≥] (s : ℝ)) := by
       refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
       · exact (NNReal.continuous_coe.tendsto s).mono_left nhdsWithin_le_nhds

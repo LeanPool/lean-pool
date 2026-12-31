@@ -60,7 +60,7 @@ theorem exists_suborder_cover {J : Type u} [LinearOrder J] [Nonempty J] {ν : Ca
     ∃ (S : Set J) (_ : Nonempty ↥S), #↥S = ν ∧
       ∀ x ∈ T, ∃ y, E.map (OrderEmbedding.subtype (· ∈ S)) y = x := by
   obtain ⟨S₁, hS₁⟩ := le_mk_iff_exists_set.mp hνJ
-  let t : ↥T → SupportTerm E.lab E.arity J := fun x => supportTermOf E x.1
+  let t : ↥T → SupportTerm E.lab E.arity J := fun x => supportTermOf E x.val
   have hS₀ : #↥(tupleSupport t) ≤ ν := (mk_tupleSupport_le hT t).trans (max_le hνinf le_rfl)
   have hSc : #↥(tupleSupport t ∪ S₁) = ν := by
     refine le_antisymm ((mk_union_le _ _).trans ?_)

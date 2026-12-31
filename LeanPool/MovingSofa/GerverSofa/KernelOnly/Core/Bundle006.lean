@@ -583,66 +583,66 @@ theorem tau_lt_node63 : tau < PartB.nodeTime 63 := by
   linarith
 
 theorem phase1_cell {i : PartB.Cell} {t : ℝ}
-    (ht : t ∈ PartB.cellSet i) (hphase : t ≤ params.phi) : i.1 ≤ 1 := by
+    (ht : t ∈ PartB.cellSet i) (hphase : t ≤ params.phi) : i.val ≤ 1 := by
   by_contra hnot
-  have hi : 2 ≤ i.1 := by omega
-  have h2i : PartB.nodeTime 2 ≤ PartB.nodeTime i.1 :=
+  have hi : 2 ≤ i.val := by omega
+  have h2i : PartB.nodeTime 2 ≤ PartB.nodeTime i.val :=
     PartB.nodeTime_mono hi
   linarith [phi_lt_node2, ht.1]
 
 theorem phase2_cell {i : PartB.Cell} {t : ℝ}
     (ht : t ∈ PartB.cellSet i)
     (hlo : params.phi < t) (hhi : t ≤ params.theta) :
-    1 ≤ i.1 ∧ i.1 ≤ 27 := by
+    1 ≤ i.val ∧ i.val ≤ 27 := by
   constructor
   · by_contra hnot
-    have hi : i.1 + 1 ≤ 1 := by omega
-    have hend : PartB.nodeTime (i.1 + 1) ≤ PartB.nodeTime 1 :=
+    have hi : i.val + 1 ≤ 1 := by omega
+    have hend : PartB.nodeTime (i.val + 1) ≤ PartB.nodeTime 1 :=
       PartB.nodeTime_mono hi
     linarith [node1_lt_phi, ht.2]
   · by_contra hnot
-    have hi : 28 ≤ i.1 := by omega
-    have h28i : PartB.nodeTime 28 ≤ PartB.nodeTime i.1 :=
+    have hi : 28 ≤ i.val := by omega
+    have h28i : PartB.nodeTime 28 ≤ PartB.nodeTime i.val :=
       PartB.nodeTime_mono hi
     linarith [theta_lt_node28, ht.1]
 
 theorem phase3_cell {i : PartB.Cell} {t : ℝ}
     (ht : t ∈ PartB.cellSet i)
     (hlo : params.theta < t) (hhi : t ≤ eta) :
-    27 ≤ i.1 ∧ i.1 ≤ 36 := by
+    27 ≤ i.val ∧ i.val ≤ 36 := by
   constructor
   · by_contra hnot
-    have hi : i.1 + 1 ≤ 27 := by omega
-    have hend : PartB.nodeTime (i.1 + 1) ≤ PartB.nodeTime 27 :=
+    have hi : i.val + 1 ≤ 27 := by omega
+    have hend : PartB.nodeTime (i.val + 1) ≤ PartB.nodeTime 27 :=
       PartB.nodeTime_mono hi
     linarith [node27_lt_theta, ht.2]
   · by_contra hnot
-    have hi : 37 ≤ i.1 := by omega
-    have h37i : PartB.nodeTime 37 ≤ PartB.nodeTime i.1 :=
+    have hi : 37 ≤ i.val := by omega
+    have h37i : PartB.nodeTime 37 ≤ PartB.nodeTime i.val :=
       PartB.nodeTime_mono hi
     linarith [eta_lt_node37, ht.1]
 
 theorem phase4_cell {i : PartB.Cell} {t : ℝ}
     (ht : t ∈ PartB.cellSet i)
     (hlo : eta < t) (hhi : t ≤ tau) :
-    36 ≤ i.1 ∧ i.1 ≤ 62 := by
+    36 ≤ i.val ∧ i.val ≤ 62 := by
   constructor
   · by_contra hnot
-    have hi : i.1 + 1 ≤ 36 := by omega
-    have hend : PartB.nodeTime (i.1 + 1) ≤ PartB.nodeTime 36 :=
+    have hi : i.val + 1 ≤ 36 := by omega
+    have hend : PartB.nodeTime (i.val + 1) ≤ PartB.nodeTime 36 :=
       PartB.nodeTime_mono hi
     linarith [node36_lt_eta, ht.2]
   · by_contra hnot
-    have hi : 63 ≤ i.1 := by omega
-    have h63i : PartB.nodeTime 63 ≤ PartB.nodeTime i.1 :=
+    have hi : 63 ≤ i.val := by omega
+    have h63i : PartB.nodeTime 63 ≤ PartB.nodeTime i.val :=
       PartB.nodeTime_mono hi
     linarith [tau_lt_node63, ht.1]
 
 theorem phase5_cell {i : PartB.Cell} {t : ℝ}
-    (ht : t ∈ PartB.cellSet i) (hlo : tau < t) : 62 ≤ i.1 := by
+    (ht : t ∈ PartB.cellSet i) (hlo : tau < t) : 62 ≤ i.val := by
   by_contra hnot
-  have hi : i.1 + 1 ≤ 62 := by omega
-  have hend : PartB.nodeTime (i.1 + 1) ≤ PartB.nodeTime 62 :=
+  have hi : i.val + 1 ≤ 62 := by omega
+  have hend : PartB.nodeTime (i.val + 1) ≤ PartB.nodeTime 62 :=
     PartB.nodeTime_mono hi
   linarith [node62_lt_tau, ht.2]
 
@@ -3092,12 +3092,12 @@ above the base.  Cells 0 and 63 are intentionally excluded: their interval
 hulls contain the terminal base contacts and have a tiny negative lower hull. -/
 -- The core-cell check can reuse the exact path enclosures already certified in Part B.
 private theorem cached_core_path_cell_lo_pos :
-    ∀ i : PartB.Cell, 1 ≤ i.1 → i.1 ≤ 62 →
+    ∀ i : PartB.Cell, 1 ≤ i.val → i.val ≤ 62 →
       (0 : ℚ) < (PartB.cachedPath i).2.lo := by
   as_aux_lemma => exact PartB.cachedPath_y_lo_pos
 
 private theorem core_path_cell_lo_nonneg :
-    ∀ i : PartB.Cell, 1 ≤ i.1 → i.1 ≤ 62 →
+    ∀ i : PartB.Cell, 1 ≤ i.val → i.val ≤ 62 →
       (0 : ℚ) ≤ (PartB.cellPathInterval i).2.lo := by
   as_aux_lemma =>
     intro i lower upper
@@ -3105,7 +3105,7 @@ private theorem core_path_cell_lo_nonneg :
     exact (cached_core_path_cell_lo_pos i lower upper).le
 
 private theorem core_path_cell_lo_pos :
-    ∀ i : PartB.Cell, 1 ≤ i.1 → i.1 ≤ 62 →
+    ∀ i : PartB.Cell, 1 ≤ i.val → i.val ≤ 62 →
       (0 : ℚ) < (PartB.cellPathInterval i).2.lo := by
   as_aux_lemma =>
     intro i lower upper
@@ -3156,15 +3156,15 @@ theorem path_core_y_nonneg {t : ℝ} (ht : t ∈ Icc params.phi tau) :
     · have htT : t ≤ T := le_trans ht.2 tau_lt_T.le
       simpa [PartB.physicalInterval, T] using htT
   rcases PartB.exists_cell_cover htPhys with ⟨i, hi⟩
-  have hi1 : 1 ≤ i.1 := by
+  have hi1 : 1 ≤ i.val := by
     by_contra hnot
-    have hend : PartB.nodeTime (i.1 + 1) ≤ PartB.nodeTime 1 :=
+    have hend : PartB.nodeTime (i.val + 1) ≤ PartB.nodeTime 1 :=
       PartB.nodeTime_mono (by omega)
     linarith [Stage2.node1_lt_phi, hi.2, ht.1]
-  have hi62 : i.1 ≤ 62 := by
+  have hi62 : i.val ≤ 62 := by
     by_contra hnot
-    have h63 : 63 ≤ i.1 := by omega
-    have hstart : PartB.nodeTime 63 ≤ PartB.nodeTime i.1 :=
+    have h63 : 63 ≤ i.val := by omega
+    have hstart : PartB.nodeTime 63 ≤ PartB.nodeTime i.val :=
       PartB.nodeTime_mono h63
     linarith [Stage2.tau_lt_node63, hstart, hi.1, ht.2]
   have hcontains := PartB.cellPath_contains hi htPhys
@@ -3181,15 +3181,15 @@ theorem path_core_y_pos {t : ℝ} (ht : t ∈ Icc params.phi tau) :
     · have htT : t ≤ T := le_trans ht.2 tau_lt_T.le
       simpa [PartB.physicalInterval, T] using htT
   rcases PartB.exists_cell_cover htPhys with ⟨i, hi⟩
-  have hi1 : 1 ≤ i.1 := by
+  have hi1 : 1 ≤ i.val := by
     by_contra hnot
-    have hend : PartB.nodeTime (i.1 + 1) ≤ PartB.nodeTime 1 :=
+    have hend : PartB.nodeTime (i.val + 1) ≤ PartB.nodeTime 1 :=
       PartB.nodeTime_mono (by omega)
     linarith [Stage2.node1_lt_phi, hi.2, ht.1]
-  have hi62 : i.1 ≤ 62 := by
+  have hi62 : i.val ≤ 62 := by
     by_contra hnot
-    have h63 : 63 ≤ i.1 := by omega
-    have hstart : PartB.nodeTime 63 ≤ PartB.nodeTime i.1 :=
+    have h63 : 63 ≤ i.val := by omega
+    have hstart : PartB.nodeTime 63 ≤ PartB.nodeTime i.val :=
       PartB.nodeTime_mono h63
     linarith [Stage2.tau_lt_node63, hstart, hi.1, ht.2]
   have hcontains := PartB.cellPath_contains hi htPhys
@@ -8087,7 +8087,7 @@ theorem horizontalOrderIso_apply_val
     (hx : StrictMonoOn (fun t ↦ (γ t).1) (Icc a b))
     (t : Icc a b) :
     ((horizontalOrderIso γ hab hγ hx t : Icc (γ a).1 (γ b).1) : ℝ) =
-      (γ t.1).1 := by
+      (γ t.val).1 := by
   rfl
 
 /-- Express the arc’s vertical coordinate as a function of its horizontal coordinate. -/
@@ -8096,7 +8096,7 @@ noncomputable def roofOnHorizontalRange
     (hγ : ContinuousOn γ (Icc a b))
     (hx : StrictMonoOn (fun t ↦ (γ t).1) (Icc a b)) :
     Icc (γ a).1 (γ b).1 → ℝ :=
-  fun X ↦ (γ ((horizontalOrderIso γ hab hγ hx).symm X).1).2
+  fun X ↦ (γ ((horizontalOrderIso γ hab hγ hx).symm X).val).2
 
 theorem continuous_roofOnHorizontalRange
     (γ : ℝ → Point) {a b : ℝ} (hab : a < b)
@@ -8149,7 +8149,7 @@ theorem monotoneCurveRoof_at
   have hinv : e.symm ⟨(γ t).1, htr⟩ = ⟨t, ht⟩ := by
     rw [← heq, e.symm_apply_apply]
   rw [monotoneCurveRoof, Set.IccExtend_of_mem _ _ htr]
-  change (γ (e.symm ⟨(γ t).1, htr⟩).1).2 = (γ t).2
+  change (γ (e.symm ⟨(γ t).1, htr⟩).val).2 = (γ t).2
   rw [hinv]
 
 theorem verticalFill_eq_strictSubgraphRegion
@@ -8172,12 +8172,12 @@ theorem verticalFill_eq_strictSubgraphRegion
     let ts : Icc a b := e.symm ⟨p.1, hpx⟩
     have heval := congrArg Subtype.val
       ((horizontalOrderIso γ hab hγ hx).apply_symm_apply ⟨p.1, hpx⟩)
-    have hxt : (γ ts.1).1 = p.1 := by
+    have hxt : (γ ts.val).1 = p.1 := by
       change
-        (γ ((horizontalOrderIso γ hab hγ hx).symm ⟨p.1, hpx⟩).1).1 = p.1
+        (γ ((horizontalOrderIso γ hab hγ hx).symm ⟨p.1, hpx⟩).val).1 = p.1
       simpa only [horizontalOrderIso_apply_val] using heval
-    refine ⟨ts.1, ts.2, hxt.symm, hy0, ?_⟩
-    rw [← hxt, monotoneCurveRoof_at γ hab hγ hx ts.2] at hy
+    refine ⟨ts.val, ts.property, hxt.symm, hy0, ?_⟩
+    rw [← hxt, monotoneCurveRoof_at γ hab hγ hx ts.property] at hy
     exact hy
 
 theorem curveImage_eq_roofGraph
@@ -8197,16 +8197,16 @@ theorem curveImage_eq_roofGraph
     let ts : Icc a b := e.symm ⟨p.1, hpx⟩
     have heval := congrArg Subtype.val
       ((horizontalOrderIso γ hab hγ hx).apply_symm_apply ⟨p.1, hpx⟩)
-    have hxt : (γ ts.1).1 = p.1 := by
+    have hxt : (γ ts.val).1 = p.1 := by
       change
-        (γ ((horizontalOrderIso γ hab hγ hx).symm ⟨p.1, hpx⟩).1).1 = p.1
+        (γ ((horizontalOrderIso γ hab hγ hx).symm ⟨p.1, hpx⟩).val).1 = p.1
       simpa only [horizontalOrderIso_apply_val] using heval
-    refine ⟨ts.1, ts.2, ?_⟩
+    refine ⟨ts.val, ts.property, ?_⟩
     apply Prod.ext
     · exact hxt
     · calc
-        (γ ts.1).2 = monotoneCurveRoof γ hab hγ hx (γ ts.1).1 :=
-          (monotoneCurveRoof_at γ hab hγ hx ts.2).symm
+        (γ ts.val).2 = monotoneCurveRoof γ hab hγ hx (γ ts.val).1 :=
+          (monotoneCurveRoof_at γ hab hγ hx ts.property).symm
         _ = monotoneCurveRoof γ hab hγ hx p.1 := by rw [hxt]
         _ = p.2 := hpy.symm
 
@@ -8241,14 +8241,14 @@ theorem nicheRoof_nonneg {X : ℝ}
     ((horizontalOrderIso nicheTopArc T_pos_frontier
       nicheTopArc_continuous.continuousOn
       nicheTopArc_fst_strictMono).apply_symm_apply ⟨X, hX⟩)
-  have hxarc : (nicheTopArc s.1).1 = X := by
+  have hxarc : (nicheTopArc s.val).1 = X := by
     change
       (nicheTopArc ((horizontalOrderIso nicheTopArc T_pos_frontier
         nicheTopArc_continuous.continuousOn
-        nicheTopArc_fst_strictMono).symm ⟨X, hX⟩).1).1 = X
+        nicheTopArc_fst_strictMono).symm ⟨X, hX⟩).val).1 = X
     simpa only [horizontalOrderIso_apply_val] using heval
-  rw [← hxarc, nicheRoof_at_topArc s.2]
-  exact nicheTopArc_y_nonneg s.2
+  rw [← hxarc, nicheRoof_at_topArc s.property]
+  exact nicheTopArc_y_nonneg s.property
 
 theorem nicheRoof_pos {X : ℝ}
     (hX : X ∈ Ioo (D 0).1 (B T).1) : 0 < nicheRoof X := by
@@ -8265,25 +8265,25 @@ theorem nicheRoof_pos {X : ℝ}
     ((horizontalOrderIso nicheTopArc T_pos_frontier
       nicheTopArc_continuous.continuousOn
       nicheTopArc_fst_strictMono).apply_symm_apply ⟨X, hXcc⟩)
-  have hxarc : (nicheTopArc s.1).1 = X := by
+  have hxarc : (nicheTopArc s.val).1 = X := by
     change
       (nicheTopArc ((horizontalOrderIso nicheTopArc T_pos_frontier
         nicheTopArc_continuous.continuousOn
-        nicheTopArc_fst_strictMono).symm ⟨X, hXcc⟩).1).1 = X
+        nicheTopArc_fst_strictMono).symm ⟨X, hXcc⟩).val).1 = X
     simpa only [horizontalOrderIso_apply_val] using heval
-  have hs0 : 0 < s.1 := by
+  have hs0 : 0 < s.val := by
     by_contra hn
-    have hszero : s.1 = 0 := le_antisymm (le_of_not_gt hn) s.2.1
+    have hszero : s.val = 0 := le_antisymm (le_of_not_gt hn) s.property.1
     have hxzero : (nicheTopArc 0).1 = X := by
       simpa [hszero] using hxarc
     exact (ne_of_lt hX.1) hxzero
-  have hsT : s.1 < T := by
+  have hsT : s.val < T := by
     by_contra hn
-    have hsT' : s.1 = T := le_antisymm s.2.2 (le_of_not_gt hn)
+    have hsT' : s.val = T := le_antisymm s.property.2 (le_of_not_gt hn)
     have hxT : (nicheTopArc T).1 = X := by
       simpa [hsT'] using hxarc
     exact (ne_of_gt hX.2) hxT
-  rw [← hxarc, nicheRoof_at_topArc s.2]
+  rw [← hxarc, nicheRoof_at_topArc s.property]
   exact nicheTopArc_y_pos ⟨hs0, hsT⟩
 
 theorem nicheRoof_left : nicheRoof (D 0).1 = 0 := by
@@ -8569,23 +8569,23 @@ private theorem niche_subset_certifiedNicheRegion :
     ((horizontalOrderIso nicheTopArc T_pos_frontier
       nicheTopArc_continuous.continuousOn
       nicheTopArc_fst_strictMono).apply_symm_apply ⟨q.1, hX⟩)
-  have hxarc : (nicheTopArc s.1).1 = q.1 := by
+  have hxarc : (nicheTopArc s.val).1 = q.1 := by
     change
       (nicheTopArc ((horizontalOrderIso nicheTopArc T_pos_frontier
         nicheTopArc_continuous.continuousOn
-        nicheTopArc_fst_strictMono).symm ⟨q.1, hX⟩).1).1 = q.1
+        nicheTopArc_fst_strictMono).symm ⟨q.1, hX⟩).val).1 = q.1
     simpa only [horizontalOrderIso_apply_val] using heval
   have hinstant : q.2 < instantRoof t q.1 := by
     have hw := (mem_innerQuadrant_iff_roofs ht).1 hquad
     simpa [instantRoof, lt_min_iff] using hw
-  have hupper := nicheTopArc_is_upper_envelope s.2 ht
-  have hroofAt := nicheRoof_at_topArc s.2
+  have hupper := nicheTopArc_is_upper_envelope s.property ht
+  have hroofAt := nicheRoof_at_topArc s.property
   have hq0 : 0 ≤ q.2 := by simpa [capFan] using hqFan
   rw [certifiedNicheRegion_eq_strictSubgraph]
   refine ⟨by simpa [nicheTopArc_zero, nicheTopArc_T] using hX, hq0, ?_⟩
   calc
     q.2 < instantRoof t q.1 := hinstant
-    _ ≤ (nicheTopArc s.1).2 := by simpa [hxarc] using hupper
+    _ ≤ (nicheTopArc s.val).2 := by simpa [hxarc] using hupper
     _ = nicheRoof q.1 := by rw [← hroofAt, hxarc]
 
 private theorem certifiedNicheRegion_subset_niche :
@@ -8991,10 +8991,10 @@ theorem GVerticalSection_connected {x : ℝ}
 private def GProjection : Set ℝ := Prod.fst '' G
 
 private def projectG : G → GProjection := fun q =>
-  ⟨q.1.1, ⟨q.1, q.2, rfl⟩⟩
+  ⟨q.val.1, ⟨q.val, q.property, rfl⟩⟩
 
 private theorem projectG_continuous : Continuous projectG := by
-  exact (continuous_fst.comp continuous_subtype_val).subtype_mk _
+  exact (continuous_fst.comp continuous_subtypeVal).subtype_mk _
 
 private theorem projectG_surjective : Function.Surjective projectG := by
   rintro ⟨x, q, hq, hqx⟩
@@ -9004,15 +9004,15 @@ private theorem projectG_surjective : Function.Surjective projectG := by
 
 private theorem projectG_fiber_connected (x : GProjection) :
     IsConnected (projectG ⁻¹' {x}) := by
-  have hsectionNe : (GVerticalSection x.1).Nonempty := by
-    rcases x.2 with ⟨q, hq, hqx⟩
+  have hsectionNe : (GVerticalSection x.val).Nonempty := by
+    rcases x.property with ⟨q, hq, hqx⟩
     exact ⟨q, hq, hqx⟩
   have hsection := GVerticalSection_connected hsectionNe
-  have : ConnectedSpace (GVerticalSection x.1) :=
+  have : ConnectedSpace (GVerticalSection x.val) :=
     isConnected_iff_connectedSpace.mp hsection
-  let e : GVerticalSection x.1 → G := fun q => ⟨q.1, q.2.1⟩
+  let e : GVerticalSection x.val → G := fun q => ⟨q.val, q.property.1⟩
   have he : Continuous e := by
-    exact continuous_subtype_val.subtype_mk _
+    exact continuous_subtypeVal.subtype_mk _
   have hrange : Set.range e = projectG ⁻¹' {x} := by
     ext q
     constructor
@@ -9020,12 +9020,12 @@ private theorem projectG_fiber_connected (x : GProjection) :
       apply Set.mem_preimage.mpr
       apply Set.mem_singleton_iff.mpr
       apply Subtype.ext
-      exact z.2.2
+      exact z.property.2
     · intro hq
-      have hx : q.1.1 = x.1 := by
+      have hx : q.val.1 = x.val := by
         have := Set.mem_singleton_iff.mp hq
         exact congrArg Subtype.val this
-      exact ⟨⟨q.1, q.2, hx⟩, rfl⟩
+      exact ⟨⟨q.val, q.property, hx⟩, rfl⟩
   rw [← hrange]
   exact isConnected_range he
 

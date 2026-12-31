@@ -36,7 +36,7 @@ theorem exists_Ico_const {x : ℝ≥0 → Fin d → ℤ} (hx : IsRCPath x) (t : 
 theorem exists_rat_nnreal_btwn {a b : ℝ≥0} (h : a < b) :
     ∃ q : ℝ≥0, a < q ∧ q < b ∧ ∃ r : ℚ, (q : ℝ) = r := by
   obtain ⟨r, hr1, hr2⟩ := exists_rat_btwn (show (a : ℝ) < b by exact_mod_cast h)
-  have hr0 : (0 : ℝ) ≤ r := le_trans a.2 hr1.le
+  have hr0 : (0 : ℝ) ≤ r := le_trans a.val_nonneg hr1.le
   refine ⟨Real.toNNReal r, ?_, ?_, r, by rw [Real.coe_toNNReal _ hr0]⟩
   · rw [← NNReal.coe_lt_coe, Real.coe_toNNReal _ hr0]; exact hr1
   · rw [← NNReal.coe_lt_coe, Real.coe_toNNReal _ hr0]; exact hr2

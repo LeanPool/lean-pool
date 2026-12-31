@@ -1431,6 +1431,31 @@ private theorem truncatedProfile_square_sum_le
       _ = 8 * c₂ / profileSpread (ψ n) := rfl
   exact hsumFour.trans (hfromOriginal.trans htransfer)
 
+private theorem abs_centeredMoment_const_mul_le (h : ℕ) {mass C : ℝ}
+    (hmass : 0 ≤ mass) (G : Disorder → ℝ)
+    (hbound : |∫ ω, (G ω - ∫ ω', G ω' ∂disorderLaw) ^ h ∂disorderLaw| ≤
+      C * Var[G; disorderLaw] ^ ((h : ℝ) / 2)) :
+    |∫ ω, (mass * G ω - ∫ ω', mass * G ω' ∂disorderLaw) ^ h ∂disorderLaw| ≤
+      C * Var[fun ω => mass * G ω; disorderLaw] ^ ((h : ℝ) / 2) := by
+  have hcenter (ω : Disorder) :
+      mass * G ω - (∫ ω', mass * G ω' ∂disorderLaw) =
+        mass * (G ω - ∫ ω', G ω' ∂disorderLaw) := by
+    rw [integral_const_mul]
+    ring
+  have hpow : (mass ^ 2) ^ ((h : ℝ) / 2) = mass ^ h := by
+    calc
+      _ = mass ^ ((2 : ℕ) * ((h : ℝ) / 2)) :=
+        (Real.rpow_natCast_mul hmass 2 _).symm
+      _ = mass ^ (h : ℝ) := by congr 1; ring
+      _ = mass ^ h := Real.rpow_natCast _ _
+  simp_rw [hcenter, mul_pow, integral_const_mul, abs_mul,
+    abs_of_nonneg (pow_nonneg hmass h), variance_const_mul,
+    Real.mul_rpow (sq_nonneg mass) (variance_nonneg G disorderLaw), hpow]
+  calc
+    _ ≤ mass ^ h * (C * Var[G; disorderLaw] ^ ((h : ℝ) / 2)) :=
+      mul_le_mul_of_nonneg_left hbound (pow_nonneg hmass h)
+    _ = _ := by ring
+
 private theorem genMomentBound_of_ccr_boundEvent
     (h : ℕ)
     (t : ℝ)
@@ -1607,62 +1632,10 @@ private theorem genMomentBound_of_ccr_boundEvent
         field_simp [ne_of_gt hmnpos]
       _ = _ := by rw [Finset.mul_sum]
   let G : Disorder → ℝ := profileP2Fun β 0 L (ψ n) (fun _ => 1)
-  let F : Disorder → ℝ := profileP2Fun β 0 L (raw n) (fun _ => 1)
-  have hFfun : F = fun ω => massn n * G ω := by
-    funext ω
-    exact hFraw ω
-  have hmeanScale : (∫ ω, F ω ∂disorderLaw) =
-      massn n * ∫ ω, G ω ∂disorderLaw := by
-    rw [hFfun, integral_const_mul]
-  have hcenterScale (ω : Disorder) :
-      F ω - ∫ ω', F ω' ∂disorderLaw =
-        massn n * (G ω - ∫ ω', G ω' ∂disorderLaw) := by
-    calc
-      F ω - ∫ ω', F ω' ∂disorderLaw =
-          massn n * G ω - ∫ ω', F ω' ∂disorderLaw := by
-            rw [show F ω = massn n * G ω by exact congrFun hFfun ω]
-      _ = massn n * G ω - massn n * ∫ ω', G ω' ∂disorderLaw := by
-            rw [hmeanScale]
-      _ = massn n * (G ω - ∫ ω', G ω' ∂disorderLaw) := by ring
-  have hmomentScale : Itr n = massn n ^ h *
-      (∫ ω, (G ω - ∫ ω', G ω' ∂disorderLaw) ^ h ∂disorderLaw) := by
-    rw [show Itr n = ∫ ω, (F ω - ∫ ω', F ω' ∂disorderLaw) ^ h ∂disorderLaw by rfl]
-    rw [show (fun ω => (F ω - ∫ ω', F ω' ∂disorderLaw) ^ h) =
-        fun ω => massn n ^ h * (G ω - ∫ ω', G ω' ∂disorderLaw) ^ h by
-      funext ω
-      rw [hcenterScale, mul_pow]]
-    rw [integral_const_mul]
-  have hvarScale : Vtr n = massn n ^ 2 *
-      Var[fun ω => G ω; disorderLaw] := by
-    rw [show Vtr n = Var[fun ω => F ω; disorderLaw] by rfl, hFfun, variance_const_mul]
-  have hvarψNonneg := variance_nonneg (fun ω : Disorder => G ω) disorderLaw
-  have hmnNonneg : 0 ≤ massn n := by linarith
-  have hpow : (massn n ^ 2) ^ α = massn n ^ h := by
-    calc
-      (massn n ^ 2) ^ α = massn n ^ ((2 : ℕ) * α) :=
-        (Real.rpow_natCast_mul hmnNonneg 2 α).symm
-      _ = massn n ^ (h : ℝ) := by
-        congr 1
-        dsimp [α]
-        ring
-      _ = massn n ^ h := Real.rpow_natCast _ _
-  have hmomentRawBound : |Itr n| ≤ C * Vtr n ^ α := by
-    calc
-      |Itr n| = |massn n ^ h *
-          (∫ ω, (G ω - ∫ ω', G ω' ∂disorderLaw) ^ h ∂disorderLaw)| := by
-        rw [hmomentScale]
-      _ = massn n ^ h *
-          |∫ ω, (G ω - ∫ ω', G ω' ∂disorderLaw) ^ h ∂disorderLaw| := by
-        rw [abs_mul, abs_of_nonneg (pow_nonneg hmnNonneg h)]
-      _ ≤ massn n ^ h *
-          (C * Var[fun ω => G ω; disorderLaw] ^ α) :=
-        mul_le_mul_of_nonneg_left hfiniteBound (pow_nonneg hmnNonneg h)
-      _ = C * (massn n ^ h * Var[fun ω => G ω; disorderLaw] ^ α) := by ring
-      _ = C * ((massn n ^ 2) ^ α * Var[fun ω => G ω; disorderLaw] ^ α) := by rw [hpow]
-      _ = C * ((massn n ^ 2 * Var[fun ω => G ω; disorderLaw]) ^ α) := by
-        rw [Real.mul_rpow (sq_nonneg _) hvarψNonneg]
-      _ = C * Vtr n ^ α := by rw [← hvarScale]
-  exact hmomentRawBound
+  have hFfun : profileP2Fun β 0 L (raw n) (fun _ => 1) = fun ω => massn n * G ω :=
+    funext hFraw
+  simpa only [Itr, Vtr, α, hFfun] using
+    abs_centeredMoment_const_mul_le h hmnpos.le G hfiniteBound
 
 /-- Conditional Gaussian specialization of Caravenna–Sun–Zygouras, Theorem 1.11
 (arXiv:2504.06128v2). For planar simple random walk with terminal profile `1`, normalized box

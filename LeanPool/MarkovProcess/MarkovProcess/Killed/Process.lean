@@ -59,14 +59,14 @@ point of the open set `U` and killed when it leaves `U`, as a law on lifetime pa
 carrier `U`. -/
 noncomputable def IsConservative.killedProcess : Kernel U (LifetimePath U) :=
   Kernel.mapOfMeasurable
-    ((IsConservative.continuousProcess P hP).comap Subtype.val measurable_subtype_coe)
+    ((IsConservative.continuousProcess P hP).comap Subtype.val measurable_subtypeVal)
     (ContinuousPath.killAtExit U) (ContinuousPath.measurable_killAtExit U hU)
 
 /-- The killed process is the image of the continuous-path process under killing at the exit
 time, pulled back to the carrier `U`. -/
 theorem IsConservative.killedProcess_eq_map :
     IsConservative.killedProcess P hP U hU =
-      ((IsConservative.continuousProcess P hP).comap Subtype.val measurable_subtype_coe).map
+      ((IsConservative.continuousProcess P hP).comap Subtype.val measurable_subtypeVal).map
         (ContinuousPath.killAtExit U) :=
   Kernel.mapOfMeasurable_eq_map _ (ContinuousPath.measurable_killAtExit U hU)
 

@@ -56,7 +56,7 @@ lemma gen_cover [PathConnectedSpace Z] (z₀ : Z) {s : Finset (FundamentalGroup 
     by
     have : (g : FundamentalGroup Y (p z₀)) ∈ f.range := by
       rw [hs]
-      exact Subgroup.subset_closure g.2
+      exact Subgroup.subset_closure g.property
     exact this
   choose g hg using h1
   refine
@@ -67,7 +67,7 @@ lemma gen_cover [PathConnectedSpace Z] (z₀ : Z) {s : Finset (FundamentalGroup 
     ext x;
     simp only [Finset.coe_image, Finset.coe_univ, image_univ, mem_image, mem_range,
       exists_exists_eq_and, hg]
-    exact ⟨by rintro ⟨a, rfl⟩; exact a.2, fun h => ⟨⟨x, h⟩, rfl⟩⟩
+    exact ⟨by rintro ⟨a, rfl⟩; exact a.property, fun h => ⟨⟨x, h⟩, rfl⟩⟩
   have h3 :=
     MonoidHom.map_closure f ((Finset.univ.image g : Finset _) : Set (FundamentalGroup Z z₀))
   rw [h2, ← hs] at h3
@@ -85,11 +85,11 @@ lemma gen_cover [PathConnectedSpace Z] (z₀ : Z) {s : Finset (FundamentalGroup 
 /-- the point over `z` at the end of the lift of `t z` -/
 def hat {z₀ : Z} (t : ∀ z : Y, FundamentalGroupoid.mk (p z₀) ⟶ FundamentalGroupoid.mk z)
     (z : Y) : Z :=
-  (hp.monodromy (t z) ⟨z₀, rfl⟩).1
+  (hp.monodromy (t z) ⟨z₀, rfl⟩).val
 
 lemma p_hat {z₀ : Z} (t : ∀ z : Y, FundamentalGroupoid.mk (p z₀) ⟶ FundamentalGroupoid.mk z)
     (z : Y) : p (hat hp t z) = z :=
-  (hp.monodromy (t z) ⟨z₀, rfl⟩).2
+  (hp.monodromy (t z) ⟨z₀, rfl⟩).property
 
 /--
 a path whose loop `t z · γ · (t z')⁻¹` belongs to the subgroup lifts to a path from `hat z` to

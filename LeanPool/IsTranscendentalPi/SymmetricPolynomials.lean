@@ -14,6 +14,8 @@ import Mathlib.Algebra.Order.Star.Basic
 import Mathlib.Analysis.Complex.Order
 import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
 import Mathlib.RingTheory.Polynomial.Vieta
+public import Mathlib.RingTheory.MvPolynomial.Tower
+import Mathlib.RingTheory.MvPolynomial.Tower
 
 /-!
 # Symmetric polynomials

@@ -50,9 +50,9 @@ theorem extend_supported {f : S → M} (h : IsClosedEmbedding f) {U : Set S} (o 
     have j : ContinuousOn (P p) F := by
       simp_rw [continuousOn_iff_continuous_domRestrict]
       have a := h.continuous.comp (p.continuous_forward.comp
-        ((e.symm.continuous.comp ((continuous_fst.comp continuous_subtype_val).subtype_mk
+        ((e.symm.continuous.comp ((continuous_fst.comp continuous_subtypeVal).subtype_mk
           (fun x : F => (show x.val.1 ∈ range f from x.prop)))).prodMk
-            (continuous_snd.comp continuous_subtype_val)))
+            (continuous_snd.comp continuous_subtypeVal)))
       apply a.congr
       intro x; change _ = P p x.val; dsimp only [P]; rw [dite_eq_left (show x.val.1 ∈ range f
         from x.prop)]; rfl

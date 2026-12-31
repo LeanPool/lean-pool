@@ -1311,7 +1311,7 @@ def outerPathConstraintSet (x : Set.Icc (0 : ℝ) (Real.pi / 2) → Point) : Set
 
 theorem outerPathConstraintSet_isCap
     (x : Set.Icc (0 : ℝ) (Real.pi / 2) → Point)
-    (hx : x ⟨0, le_rfl, by positivity⟩ = 0)
+    (hx : x ⟨0, le_rfl, Real.pi_div_two_pos.le⟩ = 0)
     (hbottom : ∃ p ∈ outerPathConstraintSet x, p 1 = 0)
     (htop : ∃ p ∈ outerPathConstraintSet x, p 1 = 1) :
     ∃ K : ConvexBody Point, (K : Set Point) = outerPathConstraintSet x ∧
@@ -1332,9 +1332,9 @@ theorem outerPathConstraintSet_isCap
       (Set.range normalConstraint ∪ Set.range tangentConstraint), ?_, ?_⟩
     · rintro c (rfl | ⟨t, rfl⟩ | ⟨t, rfl⟩)
       · exact Or.inr (Or.inr rfl)
-      · exact Or.inl ⟨t.val, Or.inl ⟨t.2.1, t.2.2⟩, rfl⟩
+      · exact Or.inl ⟨t.val, Or.inl ⟨t.property.1, t.property.2⟩, rfl⟩
       · exact Or.inl ⟨t.val + Real.pi / 2,
-          Or.inr ⟨by linarith only [t.2.1], by linarith only [t.2.2]⟩, rfl⟩
+          Or.inr ⟨by linarith only [t.property.1], by linarith only [t.property.2]⟩, rfl⟩
     · ext q
       simp only [Set.mem_iInter, Set.mem_union, Set.mem_singleton_iff, Set.mem_range]
       constructor
@@ -4116,13 +4116,13 @@ theorem intervalStieltjesMeasure_eq_surfaceIntegral_of_increment
   let c : A → Real.Angle := fun t ↦ ((t : ℝ) : Real.Angle)
   let j : A → Set.Icc a b := fun t ↦ ⟨t, t.property.1.le, t.property.2⟩
   have hc : MeasurableEmbedding c := by
-    refine ⟨?_, (Real.Angle.continuous_coe.comp continuous_subtype_val).measurable, ?_⟩
+    refine ⟨?_, (Real.Angle.continuous_coe.comp continuous_subtypeVal).measurable, ?_⟩
     · intro x y hxy
       exact Subtype.ext (Real.Angle.injOn_coe_Ioc hturn x.property y.property hxy)
     · intro s hs
       let S : Set ℝ := Subtype.val '' s
       have hS : MeasurableSet S :=
-        (MeasurableEmbedding.subtype_coe measurableSet_Ioc).measurableSet_image' hs
+        (MeasurableEmbedding.subtypeVal measurableSet_Ioc).measurableSet_image' hs
       have hSI : Set.InjOn (fun t : ℝ ↦ (t : Real.Angle)) S := by
         intro x hx y hy hxy
         obtain ⟨tx, htx, rfl⟩ := hx
@@ -4516,13 +4516,13 @@ namespace MovingSofa
 measurable embedding. -/
 theorem measurableEmbedding_angleCoe_Ioc {a b : ℝ} (hturn : b ≤ a + 2 * Real.pi) :
     MeasurableEmbedding fun t : Ioc a b ↦ ((t : ℝ) : Real.Angle) := by
-  refine ⟨?_, (Real.Angle.continuous_coe.comp continuous_subtype_val).measurable, ?_⟩
+  refine ⟨?_, (Real.Angle.continuous_coe.comp continuous_subtypeVal).measurable, ?_⟩
   · intro x y hxy
     exact Subtype.ext (Real.Angle.injOn_coe_Ioc hturn x.property y.property hxy)
   · intro s hs
     let S : Set ℝ := Subtype.val '' s
     have hS : MeasurableSet S :=
-      (MeasurableEmbedding.subtype_coe measurableSet_Ioc).measurableSet_image' hs
+      (MeasurableEmbedding.subtypeVal measurableSet_Ioc).measurableSet_image' hs
     have hSI : Set.InjOn (fun t : ℝ ↦ (t : Real.Angle)) S := by
       intro x hx y hy hxy
       obtain ⟨tx, htx, rfl⟩ := hx
@@ -4578,7 +4578,7 @@ theorem intervalStieltjesIntegral_positiveVertex_coordinate_of_measurable
     · fun_prop
     · intro s hs
       have hsval : MeasurableSet ((Subtype.val : A → ℝ) '' s) :=
-        (MeasurableEmbedding.subtype_coe measurableSet_Ioc).measurableSet_image' hs
+        (MeasurableEmbedding.subtypeVal measurableSet_Ioc).measurableSet_image' hs
       have hsj : j '' s = {t : Icc a b | (t : ℝ) ∈ (Subtype.val : A → ℝ) '' s} := by
         ext t
         constructor
@@ -4587,7 +4587,7 @@ theorem intervalStieltjesIntegral_positiveVertex_coordinate_of_measurable
         · rintro ⟨x, hx, hxt⟩
           exact ⟨x, hx, Subtype.ext hxt⟩
       rw [hsj]
-      exact hsval.preimage measurable_subtype_coe
+      exact hsval.preimage measurable_subtypeVal
   let μA := (surfaceAreaMeasure K).comap c
   let _ : IsFiniteMeasure (surfaceAreaMeasure K) := (surfaceAreaMeasure_face_union K).1
   let _ : IsFiniteMeasure μA :=
@@ -4596,7 +4596,7 @@ theorem intervalStieltjesIntegral_positiveVertex_coordinate_of_measurable
       exact measure_lt_top _ _⟩
   have htancont : Continuous (fun t : A ↦ tangentVector (c t) i) :=
     (continuous_tangentVector_coordinate i).comp
-      (Real.Angle.continuous_coe.comp continuous_subtype_val)
+      (Real.Angle.continuous_coe.comp continuous_subtypeVal)
   have htan : Integrable (fun t : A ↦ tangentVector (c t) i) μA :=
     Integrable.of_bound htancont.aestronglyMeasurable 1
       (ae_of_all _ fun t ↦ norm_tangentVector_coordinate_le_one (c t) i)
@@ -4702,7 +4702,7 @@ theorem intervalStieltjesIntegral_positiveVertex_coordinate
         Q u * tangentVector u i ∂surfaceAreaMeasure K :=
   intervalStieltjesIntegral_positiveVertex_coordinate_of_measurable K hab hturn f hf i Q
     ‖ContinuousMap.equivBoundedOfCompact Real.Angle ℝ ⟨Q, hQ⟩‖
-    (hQ.comp (Real.Angle.continuous_coe.comp continuous_subtype_val)).measurable
+    (hQ.comp (Real.Angle.continuous_coe.comp continuous_subtypeVal)).measurable
     (fun u ↦ BoundedContinuousFunction.norm_coe_le_norm
       (ContinuousMap.equivBoundedOfCompact Real.Angle ℝ ⟨Q, hQ⟩) u) E hE hEa
 
@@ -4753,7 +4753,7 @@ theorem sum_intervalStieltjesIntegral_positiveVertex_dot
     (∑ i : Fin 2, intervalStieltjesIntegral (f i) (φ i) E) =
       ∫ u in (fun t : Icc a b ↦ ((t : ℝ) : Real.Angle)) '' E, g u ∂surfaceAreaMeasure K := by
   set incl : Ioc a b → Icc a b := fun t ↦ ⟨(t : ℝ), t.property.1.le, t.property.2⟩
-  have hinclm : Measurable incl := (Continuous.subtype_mk continuous_subtype_val _).measurable
+  have hinclm : Measurable incl := (Continuous.subtype_mk continuous_subtypeVal _).measurable
   have himg : (fun t : Icc a b ↦ ((t : ℝ) : Real.Angle)) '' E =
       (fun t : Ioc a b ↦ ((t : ℝ) : Real.Angle)) '' (incl ⁻¹' E) := by
     ext u
@@ -4772,7 +4772,7 @@ theorem sum_intervalStieltjesIntegral_positiveVertex_dot
   choose Q hQm hQb hQeq using fun i : Fin 2 ↦ exists_bounded_measurable_angle_extension hturn
     (fun t : Ioc a b ↦ φ i (incl t)) ((hφm i).comp hinclm) C hC fun t ↦ hφb i (incl t)
   have hQmIoc (i : Fin 2) : Measurable fun t : Ioc a b ↦ Q i (((t : ℝ) : Real.Angle)) :=
-    (hQm i).comp (Real.Angle.continuous_coe.comp continuous_subtype_val).measurable
+    (hQm i).comp (Real.Angle.continuous_coe.comp continuous_subtypeVal).measurable
   have hQφ (i : Fin 2) (t : Icc a b) (ht : a < (t : ℝ)) :
       Q i (((t : ℝ) : Real.Angle)) = φ i t := hQeq i ⟨(t : ℝ), ht, t.property.2⟩
   have hterm (i : Fin 2) : intervalStieltjesIntegral (f i) (φ i) E =
@@ -4960,12 +4960,12 @@ def directionalWidth (s : Set Point) (t : Real.Angle) : ℝ :=
 
 /-- The positive/negative contacts at the two outer supporting walls. -/
 def capVertices {ω : ℝ} (K : CapSpace ω) (t : ℝ) : (Point × Point) × (Point × Point) :=
-  (edgeVertices K.1 (t : Real.Angle),
-    edgeVertices K.1 ((t + Real.pi / 2 : ℝ) : Real.Angle))
+  (edgeVertices K.val (t : Real.Angle),
+    edgeVertices K.val ((t + Real.pi / 2 : ℝ) : Real.Angle))
 
 /-- The positive/negative right and left tangent arm lengths of a right-angle cap. -/
 def tangentArmLengths (K : RightAngleCapSpace) (t : ℝ) : (ℝ × ℝ) × (ℝ × ℝ) :=
-  let y := (rotatingHallwayParts (K.1 : Set Point) (t : Real.Angle)).outerCorner
+  let y := (rotatingHallwayParts (K.val : Set Point) (t : Real.Angle)).outerCorner
   let v := capVertices K t
   ((inner ℝ (y - v.1.1) (tangentVector (t : Real.Angle)),
     inner ℝ (y - v.1.2) (tangentVector (t : Real.Angle))),
@@ -4974,12 +4974,12 @@ def tangentArmLengths (K : RightAngleCapSpace) (t : ℝ) : (ℝ × ℝ) × (ℝ 
 
 /-- The open inner quadrant clipped by the fan. -/
 def capWedge {ω : ℝ} (K : CapSpace ω) (t : ℝ) : Set Point :=
-  capFan ω ∩ (rotatingHallwayParts (K.1 : Set Point) (t : Real.Angle)).innerQuadrant
+  capFan ω ∩ (rotatingHallwayParts (K.val : Set Point) (t : Real.Angle)).innerQuadrant
 
 /-- The two inner-wall intersections with the lower fan boundary lines. -/
 def wedgeEndpoints {ω : ℝ} (K : CapSpace ω) (t : ℝ) : Point × Point :=
-  (((supportValue K.1 (t : Real.Angle) - 1) / Real.cos t) • normalVector 0,
-    ((supportValue K.1 ((t + Real.pi / 2 : ℝ) : Real.Angle) - 1) /
+  (((supportValue K.val (t : Real.Angle) - 1) / Real.cos t) • normalVector 0,
+    ((supportValue K.val ((t + Real.pi / 2 : ℝ) : Real.Angle) - 1) /
       Real.cos (ω - t)) • tangentVector (ω : Real.Angle))
 
 /-- Signed right and left gaps between the wedge endpoints and bottom cap contacts. -/
@@ -5290,7 +5290,10 @@ theorem HasHalfPlaneRepresentation.translate {K : ConvexBody Point}
   · rintro _ ⟨c, hc, rfl⟩
     exact hC c hc
   · ext x
-    simp only [ConvexBody.translate, Set.mem_image, Set.mem_iInter]
+    have hxtrans : x ∈ (ConvexBody.translate K v : Set Point) ↔
+        ∃ y ∈ (K : Set Point), y + v = x := Iff.rfl
+    rw [hxtrans]
+    simp only [Set.mem_image, Set.mem_iInter]
     constructor
     · rintro ⟨y, hy, rfl⟩ c ⟨d, hd, rfl⟩
       change inner ℝ (y + v) (normalVector d.1) ≤
@@ -5497,7 +5500,7 @@ theorem CapSpace.supportValue_upper_bounds {ω t : ℝ} (K : CapSpace ω)
 
 /-- Every point of a cap lies above the horizontal base line. -/
 theorem CapSpace.inner_normalVector_pi_div_two_nonneg {ω : ℝ} (K : CapSpace ω) {q : Point}
-    (hq : q ∈ (K.1 : Set Point)) :
+    (hq : q ∈ (K.val : Set Point)) :
     0 ≤ inner ℝ q (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)) := (K.subset_capFan hq).2
 
 /-- Lowering a point of a right-angle cap onto the base line keeps it inside the cap: every
@@ -10660,7 +10663,7 @@ branches of `gerverNicheRoof` match the three branches of `nicheTopArc` piece fo
 with the same cut points `params.theta` and `eta`. -/
 private theorem gerverNicheRoof_eq_toPlane (s : Set.Icc (0 : ℝ) (Real.pi / 2)) :
     gerverNicheRoof s = toPlane (GerverSofa.PartC.Stage4.nicheTopArc s.val) := by
-  have hsI : (s : ℝ) ∈ Set.Icc (0 : ℝ) (Real.pi / 2) := s.2
+  have hsI : (s : ℝ) ∈ Set.Icc (0 : ℝ) (Real.pi / 2) := s.property
   simp only [gerverNicheRoof, GerverSofa.PartC.Stage4.nicheTopArc, gerverStageTimes_two,
     gerverStageTimes_three, gerverRoofReverseTime_eq]
   split_ifs with h1 h2
@@ -10792,14 +10795,14 @@ theorem continuous_gerverRoofCurve : Continuous gerverRoofCurve := by
 
 /-- The niche roof is continuous. -/
 theorem continuous_gerverNicheRoof : Continuous gerverNicheRoof :=
-  continuous_gerverRoofCurve.comp continuous_subtype_val
+  continuous_gerverRoofCurve.comp continuous_subtypeVal
 
 /-- The first coordinate of the niche roof is strictly increasing, so the roof really is a
 graph over the horizontal axis. -/
 theorem gerver_niche_roof_strictMono :
     StrictMono (fun s : Set.Icc (0 : ℝ) (Real.pi / 2) ↦ gerverNicheRoof s 0) := by
   intro a b hab
-  have h := GerverSofa.PartC.Stage4.nicheTopArc_fst_strictMono a.2 b.2 hab
+  have h := GerverSofa.PartC.Stage4.nicheTopArc_fst_strictMono a.property b.property hab
   simp only [gerverNicheRoof_eq_toPlane]
   exact h
 
@@ -11000,16 +11003,16 @@ namespace MovingSofa
 
 /-- The real-angle inner-corner path of a cap. -/
 def capInnerCorner (K : RightAngleCapSpace) (t : ℝ) : Point :=
-  (rotatingHallwayParts (K.1 : Set Point) (t : Real.Angle)).innerCorner
+  (rotatingHallwayParts (K.val : Set Point) (t : Real.Angle)).innerCorner
 
 /-- The two surface densities on the upper half-circle, with the top atom excluded. -/
 def HasCapDensities (K : RightAngleCapSpace) (r s : ℝ → ℝ≥0) : Prop :=
   Measurable r ∧ Measurable s ∧
-    (surfaceAreaMeasure K.1).restrict
+    (surfaceAreaMeasure K.val).restrict
         ((fun t : ℝ ↦ (t : Real.Angle)) '' Set.Ico 0 (Real.pi / 2)) =
       Measure.map (fun t : ℝ ↦ (t : Real.Angle))
         ((volume.restrict (Set.Ico 0 (Real.pi / 2))).withDensity (fun t ↦ (r t : ℝ≥0∞))) ∧
-    (surfaceAreaMeasure K.1).restrict
+    (surfaceAreaMeasure K.val).restrict
         ((fun t : ℝ ↦ (t : Real.Angle)) '' Set.Ioc (Real.pi / 2) Real.pi) =
       Measure.map (fun t : ℝ ↦ ((t + Real.pi / 2 : ℝ) : Real.Angle))
         ((volume.restrict (Set.Ioc 0 (Real.pi / 2))).withDensity (fun t ↦ (s t : ℝ≥0∞)))
@@ -11030,7 +11033,7 @@ def SatisfiesInjectivityCondition (K : RightAngleCapSpace) : Prop :=
 /-- Right-angle caps satisfying injectivity and the cap-area threshold. -/
 def SpecialCapSpace :=
   {K : RightAngleCapSpace // SatisfiesInjectivityCondition K ∧
-    (11 : ℝ) / 5 ≤ ClassicalResults.area (K.1 : Set Point)}
+    (11 : ℝ) / 5 ≤ ClassicalResults.area (K.val : Set Point)}
 
 /-- A special cap and two convex tails satisfying the support constraints. -/
 structure CapTailSpace where
@@ -11040,19 +11043,19 @@ structure CapTailSpace where
   rightBody : ConvexBody Point
   /-- The convex body used as the left tail. -/
   leftBody : ConvexBody Point
-  right_subset : (rightBody : Set Point) ⊆ (cap.1.1 : Set Point)
-  left_subset : (leftBody : Set Point) ⊆ (cap.1.1 : Set Point)
+  right_subset : (rightBody : Set Point) ⊆ (cap.val.val : Set Point)
+  left_subset : (leftBody : Set Point) ⊆ (cap.val.val : Set Point)
   right_bound : ∀ t ∈ Set.Icc paperGerverConstants.2.1 (Real.pi / 2),
-    supportValue cap.1.1 (t : Real.Angle) +
+    supportValue cap.val.val (t : Real.Angle) +
       supportValue rightBody ((Real.pi + t : ℝ) : Real.Angle) ≤ 1
   right_eq : ∀ t ∈ ({paperGerverConstants.2.1, Real.pi / 2} : Set ℝ),
-    supportValue cap.1.1 (t : Real.Angle) +
+    supportValue cap.val.val (t : Real.Angle) +
       supportValue rightBody ((Real.pi + t : ℝ) : Real.Angle) = 1
   left_bound : ∀ t ∈ Set.Icc (0 : ℝ) paperGerverConstants.2.2,
-    supportValue cap.1.1 ((Real.pi / 2 + t : ℝ) : Real.Angle) +
+    supportValue cap.val.val ((Real.pi / 2 + t : ℝ) : Real.Angle) +
       supportValue leftBody ((3 * Real.pi / 2 + t : ℝ) : Real.Angle) ≤ 1
   left_eq : ∀ t ∈ ({0, paperGerverConstants.2.2} : Set ℝ),
-    supportValue cap.1.1 ((Real.pi / 2 + t : ℝ) : Real.Angle) +
+    supportValue cap.val.val ((Real.pi / 2 + t : ℝ) : Real.Angle) +
       supportValue leftBody ((3 * Real.pi / 2 + t : ℝ) : Real.Angle) = 1
 
 end MovingSofa
@@ -11260,18 +11263,18 @@ namespace MovingSofa
 
 /-- The closed half-planes above the right and left inner supporting walls. -/
 def innerWallUpperHalfPlanes (K : RightAngleCapSpace) (t : ℝ) : Set Point × Set Point :=
-  (normalHalfPlane (t : Real.Angle) (supportValue K.1 (t : Real.Angle) - 1) true false,
+  (normalHalfPlane (t : Real.Angle) (supportValue K.val (t : Real.Angle) - 1) true false,
     normalHalfPlane ((t + Real.pi / 2 : ℝ) : Real.Angle)
-      (supportValue K.1 ((t + Real.pi / 2 : ℝ) : Real.Angle) - 1) true false)
+      (supportValue K.val ((t + Real.pi / 2 : ℝ) : Real.Angle) - 1) true false)
 
 /-- The right and left canonical tail sets, before bundling their convex-body proofs. -/
 def canonicalTailSets (K : SpecialCapSpace) : Set Point × Set Point :=
-  ((K.1.1 : Set Point) ∩
+  ((K.val.val : Set Point) ∩
       ⋂ t ∈ Set.Icc paperGerverConstants.2.1 (Real.pi / 2),
-        (innerWallUpperHalfPlanes K.1 t).1,
-    (K.1.1 : Set Point) ∩
+        (innerWallUpperHalfPlanes K.val t).1,
+    (K.val.val : Set Point) ∩
       ⋂ t ∈ Set.Icc (0 : ℝ) paperGerverConstants.2.2,
-        (innerWallUpperHalfPlanes K.1 t).2)
+        (innerWallUpperHalfPlanes K.val t).2)
 
 end MovingSofa
 

@@ -29,7 +29,7 @@ theorem renormalisedExtensionPi_tensor_iPsiSq (N : ℕ) (κ : Kappa)
   let D := hairerCanonicalData (κ := κ) N noise
   change D.renormalisedExtensionPi c x (basis .iPsiSq) = D.renormalisedPi c x (basis .iPsiSq)
   rw [CanonicalData.renormalisedPi_basis_iPsiSq_eq]
-  have hk : κ.1 < (1 / 16 : ℝ) := κ.2.2
+  have hk : κ.val < (1 / 16 : ℝ) := κ.property.2
   have h0 : 0 < homogeneity κ .iPsiSq := by simp only [homogeneity]; linarith
   have h1 : ¬ 1 < homogeneity κ .iPsiSq := by
     simp only [homogeneity]; linarith [kappa_pos κ]

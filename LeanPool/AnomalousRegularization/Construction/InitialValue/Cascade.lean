@@ -158,7 +158,7 @@ theorem mem_succExtComps {m : ℕ} {A : Finset WordLetter} {J : ℕ} {S : Finset
 
 /-- The cascade invariant. -/
 theorem cascade_invariant {P : ProvParams} {Mn : SuccMenu} {seed : GenStage D hr Dm b j₀}
-    (hseed : ∀ v : CompIn seed.comps, v.1.births = [])
+    (hseed : ∀ v : CompIn seed.comps, v.val.births = [])
     {G : GenStage D hr Dm b j₀} (hG : IsCascadeStage D P Mn seed G) :
     ∀ c ∈ G.comps, (∀ e ∈ c.births, G.level ≤ e.scale) ∧ compGrade c ≤ Mn.H := by
   induction hG with

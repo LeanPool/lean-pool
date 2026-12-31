@@ -71,14 +71,14 @@ private theorem corFill_measure_lower_pair_le (F : Measure ℝ≥0) [IsProbabili
       ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ (x y : Vertex 1) (h v : ℝ), 1 ≤ v →
       B * (Real.sqrt (‖point y - point x‖ * v) + v) ≤ h →
       ∀ A : Set (Edge 1),
-        P {ω | (corTimeIn A ω x y : EReal) < ((μ.1 (point (y - x)) - h : ℝ) : EReal)} ≤
+        P {ω | (corTimeIn A ω x y : EReal) < ((μ.val (point (y - x)) - h : ℝ) : EReal)} ≤
           ENNReal.ofReal (Real.exp (-v)) := by
   obtain ⟨B, hB, htail⟩ := measure_abs_passageTime_sub_integral_gt_le F hW
   obtain ⟨_, _, hmean⟩ := integral_passageTime_sub_timeConstant_bounds F hW
   refine ⟨B, hB, ?_⟩
   intro P _ hP μ hμ x y h v hv hthreshold A
-  have hsub : {ω | (corTimeIn A ω x y : EReal) < ((μ.1 (point (y - x)) - h : ℝ) : EReal)}
-      ⊆ {ω | (passageTime ω x y : ℝ) < μ.1 (point (y - x)) - h} := by
+  have hsub : {ω | (corTimeIn A ω x y : EReal) < ((μ.val (point (y - x)) - h : ℝ) : EReal)}
+      ⊆ {ω | (passageTime ω x y : ℝ) < μ.val (point (y - x)) - h} := by
     intro ω hω
     have hle : (passageTime ω x y : ℝ≥0∞) ≤ corTimeIn A ω x y :=
       le_iInf₂ fun γ _ => ENNReal.coe_le_coe.mpr (passageTime_le_walkCost ω γ)
@@ -89,7 +89,7 @@ private theorem corFill_measure_lower_pair_le (F : Measure ℝ≥0) [IsProbabili
   · subst y
     have hh : 0 ≤ h := (by positivity : 0 ≤ B * (Real.sqrt (‖point x - point x‖ * v) + v)).trans
       hthreshold
-    have hbad : {ω : Config 1 | (passageTime ω x x : ℝ) < μ.1 (point (x - x)) - h} = ∅ := by
+    have hbad : {ω : Config 1 | (passageTime ω x x : ℝ) < μ.val (point (x - x)) - h} = ∅ := by
       ext ω
       simp only [mem_ofPred_eq, passageTime_self, NNReal.coe_zero, sub_self, point_zero, map_zero,
         zero_sub,
@@ -100,7 +100,7 @@ private theorem corFill_measure_lower_pair_le (F : Measure ℝ≥0) [IsProbabili
   have hlo := (hmean P hP μ hμ x y heq).1
   refine (measure_mono ?_).trans (htail P hP x y heq v hv)
   intro ω hω
-  change (passageTime ω x y : ℝ) < μ.1 (point (y - x)) - h at hω
+  change (passageTime ω x y : ℝ) < μ.val (point (y - x)) - h at hω
   rw [point_sub] at hω
   change _ < |(passageTime ω x y : ℝ) - ∫ ω', (passageTime ω' x y : ℝ) ∂P|
   have hneg := neg_le_abs ((passageTime ω x y : ℝ) - ∫ ω', (passageTime ω' x y : ℝ) ∂P)
@@ -137,7 +137,7 @@ theorem corFill_measure_not_lower_le (F : Measure ℝ≥0) [IsProbabilityMeasure
   let s := (K + J) * ℓ
   let E := corFillEdges k N x s \ (∅ : Set (Edge 1))
   let L (y z : Vertex 1) : Set (Config 1) :=
-    {ω | (corTimeIn E ω y z : EReal) < ((μ.1 (point (z - y)) - h : ℝ) : EReal)}
+    {ω | (corTimeIn E ω y z : EReal) < ((μ.val (point (z - y)) - h : ℝ) : EReal)}
   let G (y : Vertex 1) : Set (Config 1) :=
     {ω | ∃ (z : Vertex 1) (γ : (latticeGraph 1).Walk y z), γ.IsPath ∧
       J * ℓ ≤ γ.length ∧ (walkCost ω γ : ℝ) ≤ a * γ.length}
@@ -198,7 +198,7 @@ theorem corFill_measure_not_lower_le (F : Measure ℝ≥0) [IsProbabilityMeasure
       have hlen : J * ℓ ≤ γ.bypass.length := by
         simpa only [r, s, Nat.add_mul, Nat.add_sub_cancel_left] using
           corCoarse_boundary_length_le hk hy hz γ.bypass
-      have hchord : μ.1 (point (w - u)) ≤ a * (γ.bypass.length : ℝ) := by
+      have hchord : μ.val (point (w - u)) ≤ a * (γ.bypass.length : ℝ) := by
         rw [point_sub]
         calc
           _ ≤ M * ‖point w - point u‖ := hnorm P hP μ hμ u w

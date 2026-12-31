@@ -36,7 +36,8 @@ instance isProbabilityMeasure_haarU : @IsProbabilityMeasure (U (1 : Matrix n n �
     simpa [volU] using! pi_empty_univ _
   | succ k ih =>
     erw [volU, Finset.prod_range_succ_comm,
-      ← (skewColumnEquiv_spec ((equivFinOfCardEq hk).2 0)).1.lintegral_comp, lintegral_prod_symm,
+      ← (skewColumnEquiv_spec ((equivFinOfCardEq hk).invFun 0)).1.lintegral_comp,
+      lintegral_prod_symm,
       funext (hk ▸ lintegral_cayleyDensity_skewColumnEquiv _ · (volU_pos k) :), ih] <;>
       measurability⟩
 
@@ -44,7 +45,7 @@ instance :
   @IsProbabilityMeasure (U (@signMatrix n 1)) _ volume := by rw! [signMatrix_one]; infer_instance
 
 instance {J} [@IsHermInvolution n _ J] : (@volume (U J) _).IsMulRightInvariant :=
-  ⟨fun g ↦ (measurePreserving_haarU 1 g.1 1 (.mulRight g)
-    (by simpa using mem_U.1 g.2) (by simp)).2⟩
+  ⟨fun g ↦ (measurePreserving_haarU 1 g.val 1 (.mulRight g)
+    (by simpa using mem_U.1 g.property) (by simp)).map_eq⟩
 
 end GRH

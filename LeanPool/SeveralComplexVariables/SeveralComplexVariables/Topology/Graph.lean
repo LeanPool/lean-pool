@@ -55,8 +55,8 @@ variable [TopologicalSpace P] [TopologicalSpace Q] [Zero R]
     · rfl
     · exact ((hgraph p.val.1 p.property.1.1 p.val.2 p.property.1.2).mp p.property.2).symm
   right_inv x := rfl
-  continuous_toFun := (continuous_fst.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.prodMk hg.domRestrict).subtype_mk _
+  continuous_toFun := (continuous_fst.comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.prodMk hg.domRestrict).subtype_mk _
 
 end
 

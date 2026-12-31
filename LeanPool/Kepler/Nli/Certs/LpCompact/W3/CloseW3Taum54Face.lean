@@ -100,7 +100,8 @@ private theorem f54_pos_of_lo12_tree {b : CBox6} {sp : List (Fin 6 × Fin 6)} {t
   have hp := eulerTaum0_pos_of_analytic ⟨(24691 : Int), 12499⟩
     (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩
           ⟨(0 : Int), 0⟩ ⟨(-19 : Int), 49⟩ ⟨(-19 : Int), 49⟩)
-    none b (fun z hz => ⟨hc.1 z hz 0, hc.1 z hz 1, hc.1 z hz 2⟩) hu1 hu2 hu3 hea sp t hchk (vec6 y1
+    none b (fun z hz => ⟨hc.coord_pos z hz 0, hc.coord_pos z hz 1,
+        hc.coord_pos z hz 2⟩) hu1 hu2 hu3 hea sp t hchk (vec6 y1
       y2 y3 y4 y5 y6) hmem hsp trivial
   unfold eulerTaumTarget at hp
   simp only [Fin.sum_univ_six, vec6, qrToQ_def] at hp
@@ -217,7 +218,8 @@ private theorem s_54_face_3d_LL {y1 y2 y3 y4 y5 y6 : ℝ}
   have hp := eulerTaum0_pos_of_analytic ⟨(24691 : Int), 12499⟩
     (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩
           ⟨(0 : Int), 0⟩ ⟨(-19 : Int), 49⟩ ⟨(-19 : Int), 49⟩)
-    none box7863Y4At3Face3dLL (fun z hz => ⟨hc.1 z hz 0, hc.1 z hz 1, hc.1 z hz 2⟩) hu1 hu2 hu3
+    none box7863Y4At3Face3dLL (fun z hz => ⟨hc.coord_pos z hz 0, hc.coord_pos z hz 1,
+        hc.coord_pos z hz 2⟩) hu1 hu2 hu3
       hea
     [(1, 2)] tree7863Y4At3Face3dLL cert_7863_y4_3_face3d_LL x
     (fun i => by

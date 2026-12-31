@@ -2132,7 +2132,7 @@ theorem lemma_6_4 {Q} (hQ : QCFacts Q) {ν : ℝ} (hν : 0 < ν) :
     intro E hEV hE
     have : Nonempty (Ioo 0 s) := ⟨⟨s / 2, by constructor <;> linarith⟩⟩
     obtain ⟨⟨t, ht⟩, hEt⟩ := hE.elim_directed_cover (fun t : Ioo 0 s => D (K 0) (P 0) t)
-      (fun t => C0.nhd _ t.2.1 (t.2.2.trans hsh)) (by
+      (fun t => C0.nhd _ t.property.1 (t.property.2.trans hsh)) (by
         rintro q hq
         rcases hEV hq with h | ⟨z, hz, rfl⟩
         · exact mem_iUnion.2 ⟨⟨s / 2, by constructor <;> linarith⟩, .inl h⟩

@@ -132,7 +132,7 @@ theorem ent5_zero_bdry (hadm : EscAdmissible (escJ n) u) (hν : CycGood ν)
       rw [heq, hfn] at hz
       exact hz hB
     have hcd := (CPath.mem_CDisc_iff e0.path hr).2 hne
-    have hunit := e0.2.2 _ hcd
+    have hunit := e0.2.property _ hcd
     obtain ⟨c, s, hs, hc⟩ := unit_step _ _ hunit
     refine ⟨c, s, hs, ?_⟩
     have hc' : e0.path.left ξ.toNNReal =

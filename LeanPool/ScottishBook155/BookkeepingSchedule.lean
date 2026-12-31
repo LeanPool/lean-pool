@@ -59,7 +59,7 @@ theorem exists_bookkeepingSchedule :
       (rec : ∀ q, q < p → RecursionIndex) :
       ∃ i : RI, p.stage < i ∧
         ∀ q (hq : q < p), rec q hq ≠ i := by
-    let g : Set.Iio p → RI := fun q => rec q.1 q.2
+    let g : Set.Iio p → RI := fun q => rec q.val q.property
     have hused : Cardinal.mk (Set.range g) < recursionCardinal :=
       Cardinal.mk_range_le.trans_lt (hprior p)
     by_contra hnone

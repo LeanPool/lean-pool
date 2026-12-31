@@ -101,11 +101,11 @@ theorem del_adj {U : Set W} {a b : ((⊤ : Γ.Subgraph).deleteVerts U).verts} :
     (del Γ U).Adj a b ↔ Γ.Adj a b := by
   constructor
   · intro h; exact Subgraph.coe_adj_sub _ _ _ h
-  · intro h; exact Subgraph.deleteVerts_adj.mpr ⟨trivial, a.2.2, trivial, b.2.2, h⟩
+  · intro h; exact Subgraph.deleteVerts_adj.mpr ⟨trivial, a.property.2, trivial, b.property.2, h⟩
 
 /-- The inclusion `Γ - U → Γ - (U \ {x})`. -/
 def delIncl (U : Set W) (x : W) : del Γ U →g del Γ (U \ {x}) where
-  toFun a := ⟨a.1, ⟨trivial, fun h => a.2.2 h.1⟩⟩
+  toFun a := ⟨a.val, ⟨trivial, fun h => a.property.2 h.1⟩⟩
   map_rel' h := (del_adj Γ (U := U \ {x})).mpr ((del_adj Γ (U := U)).mp h)
 
 theorem delIncl_injective (U : Set W) (x : W) : Function.Injective (delIncl Γ U x) := by
@@ -147,12 +147,12 @@ theorem ncard_oddComponents_del_le [Finite W] (U : Set W) (x : W) (hx : x ∈ U)
     (Set.ncard_le_ncard hsub).trans ((Set.ncard_union_le _ _).trans (by omega))
   -- the label on `H'`
   let ψ : ((⊤ : Γ.Subgraph).deleteVerts (U \ {x})).verts → Option H.ConnectedComponent :=
-    fun y => if h : y.1 ∉ U then
-      (if H.connectedComponentMk ⟨y.1, by simpa using h⟩ ∈ A then none
-        else some (H.connectedComponentMk ⟨y.1, by simpa using h⟩)) else none
+    fun y => if h : y.val ∉ U then
+      (if H.connectedComponentMk ⟨y.val, by simpa using h⟩ ∈ A then none
+        else some (H.connectedComponentMk ⟨y.val, by simpa using h⟩)) else none
   have hψι : ∀ a, H.connectedComponentMk a ∉ A → ψ (ι a) = some (H.connectedComponentMk a) := by
     intro a ha
-    have h' : (a : W) ∉ U := a.2.2
+    have h' : (a : W) ∉ U := a.property.2
     have e : ψ (ι a) = if H.connectedComponentMk a ∈ A then none
         else some (H.connectedComponentMk a) := dite_eq_left h'
     rw [e, ite_eq_right ha]
@@ -160,21 +160,21 @@ theorem ncard_oddComponents_del_le [Finite W] (U : Set W) (x : W) (hx : x ∈ U)
     have key : ∀ y z : ((⊤ : Γ.Subgraph).deleteVerts (U \ {x})).verts, H'.Adj y z →
         (y : W) ∈ U → ψ y = ψ z := by
       intro y z hyz hy
-      have hyx : (y : W) = x := by have := y.2; simp_all
+      have hyx : (y : W) = x := by have := y.property; simp_all
       have hy' : ψ y = none := by simp [ψ, hy]
       rw [hy']
       by_cases hz : (z : W) ∈ U
       · simp [ψ, hz]
-      · have hmem : H.connectedComponentMk ⟨z.1, by simpa using hz⟩ ∈ A :=
-          ⟨⟨z.1, by simpa using hz⟩, rfl, hyx ▸ (del_adj Γ (U := U \ {x})).mp hyz⟩
+      · have hmem : H.connectedComponentMk ⟨z.val, by simpa using hz⟩ ∈ A :=
+          ⟨⟨z.val, by simpa using hz⟩, rfl, hyx ▸ (del_adj Γ (U := U \ {x})).mp hyz⟩
         simp [ψ, hz, hmem]
     intro y z hyz
     by_cases hy : (y : W) ∈ U
     · exact key y z hyz hy
     by_cases hz : (z : W) ∈ U
     · exact (key z y hyz.symm hz).symm
-    have hc : H.connectedComponentMk ⟨y.1, by simpa using hy⟩ =
-        H.connectedComponentMk ⟨z.1, by simpa using hz⟩ :=
+    have hc : H.connectedComponentMk ⟨y.val, by simpa using hy⟩ =
+        H.connectedComponentMk ⟨z.val, by simpa using hz⟩ :=
       ConnectedComponent.connectedComponentMk_eq_of_adj
         ((del_adj Γ (U := U)).mpr ((del_adj Γ (U := U \ {x})).mp hyz))
     simp only [ψ, hy, hz, not_false_eq_true, dite_true, hc]
@@ -194,7 +194,7 @@ theorem ncard_oddComponents_del_le [Finite W] (U : Set W) (x : W) (hx : x ∈ U)
             exact label_eq_of_reachable H' ψ hψ1 (ConnectedComponent.exact hz)
           have hzU : (z : W) ∉ U := by
             intro h; simp [ψ, h] at hzψ
-          refine ⟨⟨z.1, by simpa using hzU⟩, ?_, rfl⟩
+          refine ⟨⟨z.val, by simpa using hzU⟩, ?_, rfl⟩
           simp only [ψ, hzU, not_false_eq_true, dite_true] at hzψ
           split_ifs at hzψ
           exact Option.some_injective _ hzψ

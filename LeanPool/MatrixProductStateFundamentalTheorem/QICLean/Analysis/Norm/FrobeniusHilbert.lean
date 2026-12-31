@@ -6,6 +6,7 @@ Authors: TNLean contributors
 module  -- Adapted for Lean Pool from upstream.
 
 public import LeanPool.MatrixProductStateFundamentalTheorem.QICLean.Analysis.FunctionalCalculus.MatrixSqrt
+public import Mathlib.LinearAlgebra.Matrix.Vec
 
 /-!
 # The Frobenius matrix space as a Hilbert space

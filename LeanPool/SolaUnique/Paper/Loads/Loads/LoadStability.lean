@@ -244,7 +244,7 @@ theorem prop_loads.load_stability {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n 
             | .neumann, _ => fun U => ∫ x in (Ω : Set (Fin n → ℝ)), U.value x = 0
           let datum (h : ℝ) (hh : 0 < h) :=
             (volume.comap (Subtype.val : ↥(P.carrier Ω) → (Fin n → ℝ))).withDensityᵥ
-              (fun x => (smoothMeasureDiscretization Ω hΩb h hh).1 P lam (x : Fin n → ℝ))
+              (fun x => (smoothMeasureDiscretization Ω hΩb h hh).val P lam (x : Fin n → ℝ))
           ∀ ℒ₁ ℒ₂ : ↥(P.testSubmodule Ω p) →L[ℝ] ℝ, Balanced ℒ₁ → Balanced ℒ₂ →
             ∀ u₁ u₂ : (Fin n → ℝ) → ℝ,
               (∀ (μs : ℕ → SignedMeasure ↥(P.carrier Ω))

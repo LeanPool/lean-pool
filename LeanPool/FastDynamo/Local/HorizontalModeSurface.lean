@@ -59,18 +59,18 @@ theorem wholePlaneC2UnitCircleSurfaceIntegrand_integrable
     {density : WholePlaneUnitCircle → C2}
     (hDensity : Integrable density wholePlaneUnitCircleMeasure)
     (φ : SchwartzMap WholePlane ℂ) :
-    Integrable (fun y : WholePlaneUnitCircle ↦ φ y.1 • density y)
+    Integrable (fun y : WholePlaneUnitCircle ↦ φ y.val • density y)
       wholePlaneUnitCircleMeasure := by
-  have hMeas : AEStronglyMeasurable (fun y : WholePlaneUnitCircle ↦ φ y.1)
+  have hMeas : AEStronglyMeasurable (fun y : WholePlaneUnitCircle ↦ φ y.val)
       wholePlaneUnitCircleMeasure :=
-    (φ.continuous.comp continuous_subtype_val).aestronglyMeasurable
+    (φ.continuous.comp continuous_subtypeVal).aestronglyMeasurable
   have hBound : ∀ᵐ y : WholePlaneUnitCircle ∂wholePlaneUnitCircleMeasure,
-      ‖φ y.1‖ ≤ SchwartzMap.seminorm ℂ 0 0 φ := by
+      ‖φ y.val‖ ≤ SchwartzMap.seminorm ℂ 0 0 φ := by
     filter_upwards [] with y
-    exact SchwartzMap.norm_le_seminorm ℂ φ y.1
+    exact SchwartzMap.norm_le_seminorm ℂ φ y.val
   refine Integrable.of_eval_piLp (fun i ↦ ?_)
   change Integrable
-    ((fun y : WholePlaneUnitCircle ↦ φ y.1) •
+    ((fun y : WholePlaneUnitCircle ↦ φ y.val) •
       (fun y : WholePlaneUnitCircle ↦ density y i))
     wholePlaneUnitCircleMeasure
   exact (hDensity.eval_piLp i).bdd_smul
@@ -88,7 +88,7 @@ theorem norm_unitCircleSurfaceValue_le
   unfold unitCircleSurfaceValue
   calc
     ‖∫ y : WholePlaneUnitCircle,
-        φ y.1 • density y ∂wholePlaneUnitCircleMeasure‖
+        φ y.val • density y ∂wholePlaneUnitCircleMeasure‖
         ≤ ∫ y : WholePlaneUnitCircle,
             SchwartzMap.seminorm ℂ 0 0 φ * ‖density y‖
             ∂wholePlaneUnitCircleMeasure := by
@@ -96,7 +96,7 @@ theorem norm_unitCircleSurfaceValue_le
           filter_upwards [] with y
           rw [norm_smul]
           exact mul_le_mul_of_nonneg_right
-            (SchwartzMap.norm_le_seminorm ℂ φ y.1) (norm_nonneg _)
+            (SchwartzMap.norm_le_seminorm ℂ φ y.val) (norm_nonneg _)
     _ = SchwartzMap.seminorm ℂ 0 0 φ *
           ∫ y : WholePlaneUnitCircle, ‖density y‖
             ∂wholePlaneUnitCircleMeasure := integral_const_mul _ _
@@ -121,14 +121,14 @@ def wholePlaneC2UnitCircleSurfaceFunctional
     unfold unitCircleSurfaceValue
     calc
       (∫ y : WholePlaneUnitCircle,
-          (c • φ) y.1 • density y ∂wholePlaneUnitCircleMeasure) =
+          (c • φ) y.val • density y ∂wholePlaneUnitCircleMeasure) =
           ∫ y : WholePlaneUnitCircle,
-            c • (φ y.1 • density y) ∂wholePlaneUnitCircleMeasure := by
+            c • (φ y.val • density y) ∂wholePlaneUnitCircleMeasure := by
         apply integral_congr_ae
         filter_upwards [] with y
         simp [smul_smul]
       _ = c • ∫ y : WholePlaneUnitCircle,
-          φ y.1 • density y ∂wholePlaneUnitCircleMeasure :=
+          φ y.val • density y ∂wholePlaneUnitCircleMeasure :=
         integral_smul c _
   · refine ⟨{(0, 0)},
       ∫ y : WholePlaneUnitCircle, ‖density y‖ ∂wholePlaneUnitCircleMeasure,

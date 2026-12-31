@@ -568,7 +568,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeCoupled_error_retained_trace
     (ν a b : ℝ) (v : ℝ → Vec 2 → Vec 2) (D : ℕ) (K : ι → ℕ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
     (ferr : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
@@ -707,7 +707,7 @@ theorem affineTimeScaledCoefficient_joint_measurable
   let T : Set.Icc (σ * a) (σ * b) × Vec 2 → Set.Icc a b :=
     fun p => ⟨σ⁻¹ * p.1, inv_mul_mem_Icc_of_scaled hσ p.1.property⟩
   have hT : Measurable T :=
-    (measurable_const.mul (measurable_subtype_coe.comp measurable_fst)).subtype_mk
+    (measurable_const.mul (measurable_subtypeVal.comp measurable_fst)).subtype_mk
   have hZ : Measurable (fun p : Set.Icc (σ * a) (σ * b) × Vec 2 => yc + e • p.2) :=
     measurable_const.add (measurable_snd.const_smul e)
   exact (hA.comp (hT.prodMk hZ)).const_smul c
@@ -1143,7 +1143,8 @@ theorem periodizeRawJet_hasPeriodicWeakJet (D : RawJet2 K E)
   · apply orderedWeakJet_global_of_balls
     intro R hR
     apply (planeWeakJet_tsum (fun n a x => D a (x + AVenhance.latticeShift n))
-      (fun n a => (le_tsum _ n).trans_lt (hs _ (hballs R hR) a))
+      (fun n a => (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2
+        ((le_tsum _ n).trans_lt (hs _ (hballs R hR) a)))
       (fun n => orderedWeakJet_restrict (orderedWeakJet_translate hw (AVenhance.latticeShift n)) _)
       (hballs R hR)).2
 

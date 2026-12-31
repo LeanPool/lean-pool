@@ -64,7 +64,7 @@ under which Step 1 of `l.minimal.scale.sep` invokes it. -/
 def RDependent {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (X : ℤ → Ω → ℝ)
     (r : ℕ) : Prop :=
   ∀ s : Finset ℤ, (∀ i ∈ s, ∀ j ∈ s, i ≠ j → (r : ℤ) ≤ |i - j|) →
-    ProbabilityTheory.iIndepFun (fun (i : {i // i ∈ s}) => X i.1) P
+    ProbabilityTheory.iIndepFun (fun (i : {i // i ∈ s}) => X i.val) P
 
 /-- `r`-dependence is stable under composing each coordinate with a measurable map
 (used to pass from `X` to the centred family `X − E X`). -/
@@ -73,7 +73,7 @@ theorem RDependent.comp {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     (hg : ∀ j, Measurable (g j)) :
     RDependent P (fun j ω => g j (X j ω)) r := by
   intro s hs
-  exact (h s hs).comp (fun (i : {i // i ∈ s}) => g i.1) (fun i => hg i.1)
+  exact (h s hs).comp (fun (i : {i // i ∈ s}) => g i.val) (fun i => hg i.val)
 
 /-! ## The `ZMod (r+1)` colouring of a window -/
 

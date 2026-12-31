@@ -248,7 +248,7 @@ end BipartiteModel
 
 section Postprocess
 
-open scoped MatrixOrder
+open scoped ComplexOrder MatrixOrder
 
 variable {X Y A B A' B' : Type*} [Fintype X] [Fintype Y] [Fintype A] [Fintype B] [Fintype A']
   [Fintype B'] [DecidableEq A'] [DecidableEq B']

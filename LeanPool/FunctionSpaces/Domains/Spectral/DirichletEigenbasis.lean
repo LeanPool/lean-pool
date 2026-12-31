@@ -143,7 +143,7 @@ everywhere outside `Ω` (`Rd.toL2_ae_eq_zero_of_mem_tildeSpace`). -/
 theorem toL2_ae_eq_zero_of_mem_zeroBoundarySpace (u : zeroBoundarySpace 1 Ω) :
     ∀ᵐ x ∂volume, x ∉ (Ω : Set V) → toL2 ((u : RestrictionSpace 1 Ω) : H^{1}(V)) x = 0 := by
   rw [← coe_tildeEquivZeroBoundary_symm_apply]
-  exact toL2_ae_eq_zero_of_mem_tildeSpace ((tildeEquivZeroBoundary Ω).symm u).2
+  exact toL2_ae_eq_zero_of_mem_tildeSpace ((tildeEquivZeroBoundary Ω).symm u).property
 
 /-- **The `L_2(Ω)` inner product of elements of `H^1_0(Ω)`** is the `L_2(V)` inner product of
 their `L_2` functions, since these vanish outside `Ω`

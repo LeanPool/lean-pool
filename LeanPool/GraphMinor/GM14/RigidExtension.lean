@@ -95,12 +95,12 @@ theorem extension_64 {Δ : Set S} (hΔ : IsClosedDisc Δ) (hbdΔ : subBd Δ
   = discBd Δ) {H₁ H₂ : Drawing S}
     (hU₁ : H₁.U ⊆ Δ) (hU₂ : H₂.U ⊆ Δ) (hn₁ : H₁.U ∩ subBd Δ ⊆ H₁.V) (hn₂ : H₂.U ∩ subBd Δ ⊆ H₂.V)
     (hV : H₁.V ∩ subBd Δ = H₂.V ∩ subBd Δ) (φ : Iso H₁.toGraph H₂.toGraph)
-    (hφ : ∀ v : V(H₁.toGraph), v.1 ∈ subBd Δ → (φ.vertexEquiv v).1 = v.1)
+    (hφ : ∀ v : V(H₁.toGraph), v.val ∈ subBd Δ → (φ.vertexEquiv v).val = v.val)
     (hr : ∀ F : Set S, F ⊆ Δ → IsOArc F → F ∩ H₁.U ⊆ H₁.V → (F ∩ H₁.V).ncard ≤ 2 →
       ∃ Δ' : Set S, Δ' ⊆ Δ ∧ IsDial H₁ F Δ') :
     ∃ ψ : S ≃ₜ S, ψ '' Δ = Δ ∧ (∀ x ∈ subBd Δ, ψ x = x) ∧
-      (∀ v : V(H₁.toGraph), ψ v.1 = (φ.vertexEquiv v).1) ∧
-      ∀ e : E(H₁.toGraph), ψ '' e.1 = (φ.edgeEquiv e).1 := by
+      (∀ v : V(H₁.toGraph), ψ v.val = (φ.vertexEquiv v).val) ∧
+      ∀ e : E(H₁.toGraph), ψ '' e.val = (φ.edgeEquiv e).val := by
   classical
   let T := OnePoint EuclideanPlane
   have hsph : IsSphere T := ⟨Homeomorph.refl _⟩
@@ -154,15 +154,16 @@ theorem extension_64 {Δ : Set S} (hΔ : IsClosedDisc Δ) (hbdΔ : subBd Δ
         obtain ⟨y₀, rfl⟩ := ι₁.vertexEquiv.surjective y
         simp only [Equiv.trans_apply, Equiv.symm_apply_apply]
         rw [← ι₁.isLink_iff, ← ι₂.isLink_iff, ← φ.isLink_iff] }
-  have hφ'v : ∀ v : V(H₁.toGraph), (φ'.vertexEquiv (ι₁.vertexEquiv v)).1 = f (φ.vertexEquiv v).1
+  have hφ'v : ∀ v : V(H₁.toGraph), (φ'.vertexEquiv (ι₁.vertexEquiv v)).val = f (φ.vertexEquiv v).val
     := by
     intro v
-    change (ι₂.vertexEquiv (φ.vertexEquiv (ι₁.vertexEquiv.symm (ι₁.vertexEquiv v)))).1 = _
+    change (ι₂.vertexEquiv (φ.vertexEquiv (ι₁.vertexEquiv.symm (ι₁.vertexEquiv v)))).val = _
     rw [Equiv.symm_apply_apply]
     exact mapIso_vertex hP hAc H₂ hU₂ _
-  have hφ'e : ∀ e : E(H₁.toGraph), (φ'.edgeEquiv (ι₁.edgeEquiv e)).1 = f '' (φ.edgeEquiv e).1 := by
+  have hφ'e : ∀ e : E(H₁.toGraph), (φ'.edgeEquiv (ι₁.edgeEquiv e)).val = f '' (φ.edgeEquiv e).val :=
+      by
     intro e
-    change (ι₂.edgeEquiv (φ.edgeEquiv (ι₁.edgeEquiv.symm (ι₁.edgeEquiv e)))).1 = _
+    change (ι₂.edgeEquiv (φ.edgeEquiv (ι₁.edgeEquiv.symm (ι₁.edgeEquiv e)))).val = _
     rw [Equiv.symm_apply_apply]
     exact mapIso_edge hP hAc H₂ hU₂ _
   obtain ⟨h, hhD, hhC, hhV, hhE⟩ := sphere_core hSurf hS hsph hd₁ hd₂ hb₁ hb₂ hcov hcap
@@ -172,10 +173,10 @@ theorem extension_64 {Δ : Set S} (hΔ : IsClosedDisc Δ) (hbdΔ : subBd Δ
       intro w hw
       have hv : ι₁.vertexEquiv (ι₁.vertexEquiv.symm w) = w := Equiv.apply_symm_apply _ _
       obtain ⟨v, rfl⟩ : ∃ v, w = ι₁.vertexEquiv v := ⟨_, hv.symm⟩
-      have hvb : v.1 ∈ subBd Δ := by
-        have h₁ : f v.1 ∈ C := hw
+      have hvb : v.val ∈ subBd Δ := by
+        have h₁ : f v.val ∈ C := hw
         have h₂ := hfC' h₁
-        rwa [hP.left (hU₁ (H₁.V_subset_U v.2))] at h₂
+        rwa [hP.left (hU₁ (H₁.V_subset_U v.property))] at h₂
       rw [hφ'v, hφ v hvb]
       rfl)
     (isRigidIn_mapD hP hAc (by rw [hsbD]; exact image_subset_iff.mpr fun _ hx => hfC hx)
@@ -204,19 +205,19 @@ theorem extension_64 {Δ : Set S} (hΔ : IsClosedDisc Δ) (hbdΔ : subBd Δ
   refine ⟨ψ, hψD, fun x hx => ?_, fun v => ?_, fun e => ?_⟩
   · rw [hψ (hsubΔ hx)]
     exact hfix x hx
-  · have hvΔ := hU₁ (H₁.V_subset_U v.2)
+  · have hvΔ := hU₁ (H₁.V_subset_U v.property)
     rw [hψ hvΔ]
-    change f' (h (f v.1)) = _
+    change f' (h (f v.val)) = _
     have h₁ := hhV (ι₁.vertexEquiv v)
-    change h (f v.1) = _ at h₁
-    rw [h₁, hφ'v, hP.left (hU₂ (H₂.V_subset_U (φ.vertexEquiv v).2))]
-  · have heΔ : e.1 ⊆ Δ := cap_image H₁ hU₁ e.2
-    have he₂ : (φ.edgeEquiv e).1 ⊆ Δ := cap_image H₂ hU₂ (φ.edgeEquiv e).2
+    change h (f v.val) = _ at h₁
+    rw [h₁, hφ'v, hP.left (hU₂ (H₂.V_subset_U (φ.vertexEquiv v).property))]
+  · have heΔ : e.val ⊆ Δ := cap_image H₁ hU₁ e.property
+    have he₂ : (φ.edgeEquiv e).val ⊆ Δ := cap_image H₂ hU₂ (φ.edgeEquiv e).property
     rw [hψ.mono heΔ |>.image_eq]
-    change (f' ∘ (h ∘ f)) '' e.1 = _
+    change (f' ∘ (h ∘ f)) '' e.val = _
     rw [image_comp, image_comp]
     have h₁ := hhE (ι₁.edgeEquiv e)
-    change h '' (f '' e.1) = _ at h₁
+    change h '' (f '' e.val) = _ at h₁
     rw [h₁, hφ'e, hP.back he₂]
 
 end GraphMinor.GM14.Whitney

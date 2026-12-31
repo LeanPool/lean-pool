@@ -138,7 +138,7 @@ private theorem hN4 :
             (⟨(0 : ℤ), (1 : ℤ)⟩ : GaussianInt) ∈ T.cells ∧ z - (1 : GaussianInt) - (⟨(0 : ℤ), (1
             : ℤ)⟩ : GaussianInt) ∈ T.cells) → ((T.cells.Nonempty) → (
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let N : Nat → Nat := fun k =>
           (cornerBag.toFinset.filter fun z => cornerBag.count z = k).card
@@ -177,7 +177,7 @@ private theorem hvertex_partition :
       exact
         ∀ (T : ProtoTile), ∀ (D : Finset GaussianInt), (
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let N : Nat → Nat := fun k =>
           (cornerBag.toFinset.filter fun z => cornerBag.count z = k).card
@@ -200,7 +200,7 @@ private theorem hEmem :
       exact
         ∀ (T : ProtoTile),
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let edgeOf : GaussianInt × Bool → Finset GaussianInt := fun p =>
           if p.2 then {p.1, p.1 + I} else {p.1, p.1 + 1}
@@ -231,7 +231,7 @@ private theorem hEset :
       exact
         ∀ (T : ProtoTile),
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let edgeOf : GaussianInt × Bool → Finset GaussianInt := fun p =>
           if p.2 then {p.1, p.1 + I} else {p.1, p.1 + 1}
@@ -267,7 +267,7 @@ private theorem hEcard :
       exact
         ∀ (T : ProtoTile),
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let edgeOf : GaussianInt × Bool → Finset GaussianInt := fun p =>
           if p.2 then {p.1, p.1 + I} else {p.1, p.1 + 1}
@@ -308,7 +308,7 @@ private theorem hBEset :
       exact
         ∀ (T : ProtoTile),
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let edgeOf : GaussianInt × Bool → Finset GaussianInt := fun p =>
           if p.2 then {p.1, p.1 + I} else {p.1, p.1 + 1}
@@ -339,7 +339,7 @@ private theorem hBEcard :
       exact
         ∀ (T : ProtoTile),
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let edgeOf : GaussianInt × Bool → Finset GaussianInt := fun p =>
           if p.2 then {p.1, p.1 + I} else {p.1, p.1 + 1}
@@ -362,7 +362,7 @@ private theorem hApart :
       exact
         ∀ (T : ProtoTile),
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let edgeOf : GaussianInt × Bool → Finset GaussianInt := fun p =>
           if p.2 then {p.1, p.1 + I} else {p.1, p.1 + 1}
@@ -384,7 +384,7 @@ private theorem hEocc :
       exact
         ∀ (T : ProtoTile),
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let edgeOf : GaussianInt × Bool → Finset GaussianInt := fun p =>
           if p.2 then {p.1, p.1 + I} else {p.1, p.1 + 1}
@@ -460,7 +460,7 @@ private theorem hshared :
         ∀ (T : ProtoTile),
           let I : GaussianInt := ⟨0, 1⟩
           let cornerBag : Multiset GaussianInt :=
-            T.cells.1.bind fun c => ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
+            T.cells.val.bind fun c => ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
           let N : Nat → Nat := fun k =>
             (cornerBag.toFinset.filter fun z => cornerBag.count z = k).card
           (4 : ℕ) * Finset.card T.cells =
@@ -602,7 +602,7 @@ private theorem hAendpoint :
             y} ∈ FootprintEdges T) ∧ ∀ x ∈ FootprintVertices T, GaussianRealPoint x ∈ interior
             (TileRealization T) ↔ x ∉ BoundaryFootprintVertices T) → (
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let edgeOf : GaussianInt × Bool → Finset GaussianInt := fun p =>
           if p.2 then {p.1, p.1 + I} else {p.1, p.1 + 1}
@@ -670,7 +670,7 @@ private theorem hdegree :
             (⟨(0 : ℤ), (1 : ℤ)⟩ : GaussianInt) ∈ T.cells ∧ z - (1 : GaussianInt) - (⟨(0 : ℤ), (1
             : ℤ)⟩ : GaussianInt) ∈ T.cells) → (
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let edgeOf : GaussianInt × Bool → Finset GaussianInt := fun p =>
           if p.2 then {p.1, p.1 + I} else {p.1, p.1 + 1}
@@ -754,7 +754,7 @@ private theorem hdegree_sum :
       exact
         ∀ (T : ProtoTile), ∀ (D : Finset GaussianInt),
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let edgeOf : GaussianInt × Bool → Finset GaussianInt := fun p =>
           if p.2 then {p.1, p.1 + I} else {p.1, p.1 + 1}
@@ -788,7 +788,7 @@ private theorem hdegree_count :
       exact
         ∀ (T : ProtoTile), ∀ (D : Finset GaussianInt),
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let edgeOf : GaussianInt × Bool → Finset GaussianInt := fun p =>
           if p.2 then {p.1, p.1 + I} else {p.1, p.1 + 1}
@@ -828,7 +828,7 @@ private theorem hJmem :
             y} ∈ FootprintEdges T) ∧ ∀ x ∈ FootprintVertices T, GaussianRealPoint x ∈ interior
             (TileRealization T) ↔ x ∉ BoundaryFootprintVertices T) → (
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let edgeOf : GaussianInt × Bool → Finset GaussianInt := fun p =>
           if p.2 then {p.1, p.1 + I} else {p.1, p.1 + 1}
@@ -867,7 +867,7 @@ private theorem hJset :
       exact
         ∀ (T : ProtoTile), ∀ (D : Finset GaussianInt),
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let edgeOf : GaussianInt × Bool → Finset GaussianInt := fun p =>
           if p.2 then {p.1, p.1 + I} else {p.1, p.1 + 1}
@@ -911,7 +911,7 @@ private theorem hJcard :
       exact
         ∀ (T : ProtoTile), ∀ (D : Finset GaussianInt),
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         let edgeOf : GaussianInt × Bool → Finset GaussianInt := fun p =>
           if p.2 then {p.1, p.1 + I} else {p.1, p.1 + 1}
@@ -1122,7 +1122,8 @@ private theorem hcell_curv :
       classical
       exact
         ∀ (C : BandCircle), ∀ (T : ProtoTile), ∀ (R : Finset GaussianInt), (R.card =
-            C.1.1.1.natAbs) → ((T.cells.card = R.card) → (T.cells.card = C.1.1.1.natAbs)) ) := by
+            C.val.val.1.natAbs) → ((T.cells.card = R.card) → (T.cells.card =
+              C.val.val.1.natAbs)) ) := by
   classical
   intro C T R hRcard hcell_card
   rw [hcell_card]
@@ -1507,7 +1508,7 @@ private theorem htrace :
     (by
       classical
       exact
-        ∀ (C : BandCircle), Matrix.trace (CircleMatrix C) = 1 / (C.1.1.1 : ℝ) ) := by
+        ∀ (C : BandCircle), Matrix.trace (CircleMatrix C) = 1 / (C.val.val.1 : ℝ) ) := by
   classical
   intro C
   simp [CircleMatrix, BandCircleEuclideanData, Matrix.trace, Matrix.diag]
@@ -1517,34 +1518,34 @@ private theorem hcurvCast :
     (by
       classical
       exact
-        ∀ (C : BandCircle), (C.1.1.1.natAbs : ℝ) = (C.1.1.1 : ℝ) ) := by
+        ∀ (C : BandCircle), (C.val.val.1.natAbs : ℝ) = (C.val.val.1 : ℝ) ) := by
   classical
   intro C
-  have hi : (C.1.1.1.natAbs : ℤ) = C.1.1.1 :=
-    Int.natAbs_of_nonneg (le_of_lt C.2)
-  have hcast : ((C.1.1.1.natAbs : ℤ) : ℝ) =
-      (C.1.1.1.natAbs : ℝ) := Int.cast_natCast _
+  have hi : (C.val.val.1.natAbs : ℤ) = C.val.val.1 :=
+    Int.natAbs_of_nonneg (le_of_lt C.property)
+  have hcast : ((C.val.val.1.natAbs : ℤ) : ℝ) =
+      (C.val.val.1.natAbs : ℝ) := Int.cast_natCast _
   calc
-    (C.1.1.1.natAbs : ℝ) = ((C.1.1.1.natAbs : ℤ) : ℝ) := hcast.symm
-    _ = (C.1.1.1 : ℝ) := congrArg (fun z : ℤ => (z : ℝ)) hi
+    (C.val.val.1.natAbs : ℝ) = ((C.val.val.1.natAbs : ℤ) : ℝ) := hcast.symm
+    _ = (C.val.val.1 : ℝ) := congrArg (fun z : ℤ => (z : ℝ)) hi
 
 private theorem hsumDelta_one :
     (by
       classical
       exact
         ∀ (C : BandCircle), ∀ (T : ProtoTile), ∀ (g : IntegerLatticeFunction), (T.cells.card =
-            C.1.1.1.natAbs) → (((∑ x ∈ T.cells, (FourNeighborLaplacian g x : ℝ)) = (T.cells.card
+            C.val.val.1.natAbs) → (((∑ x ∈ T.cells, (FourNeighborLaplacian g x : ℝ)) = (T.cells.card
             : ℝ) * Matrix.trace (CircleMatrix C)) → ((Matrix.trace (CircleMatrix C) = 1 /
-            (C.1.1.1 : ℝ)) → (((C.1.1.1.natAbs : ℝ) = (C.1.1.1 : ℝ)) → ((∑ x ∈ T.cells,
+            (C.val.val.1 : ℝ)) → (((C.val.val.1.natAbs : ℝ) = (C.val.val.1 : ℝ)) → ((∑ x ∈ T.cells,
             (FourNeighborLaplacian g x : ℝ)) = 1)))) ) := by
   classical
   intro C T g hcell_curv hsumDelta htrace hcurvCast
   rw [hsumDelta, htrace]
-  have hcardReal : (T.cells.card : ℝ) = (C.1.1.1.natAbs : ℝ) := by
+  have hcardReal : (T.cells.card : ℝ) = (C.val.val.1.natAbs : ℝ) := by
     exact_mod_cast hcell_curv
   rw [hcardReal, hcurvCast]
-  have hcne : (C.1.1.1 : ℝ) ≠ 0 := by
-    exact_mod_cast (ne_of_gt C.2)
+  have hcne : (C.val.val.1 : ℝ) ≠ 0 := by
+    exact_mod_cast (ne_of_gt C.property)
   field_simp
 
 private theorem hDfilterProp :
@@ -1728,7 +1729,8 @@ private theorem hcountBridge :
     (by
       classical
       exact
-        ∀ (C : BandCircle), ∀ (T : ProtoTile), (BandPrototile C.1.1 T) → ((LatticeTile T) → (∀ (D
+        ∀ (C : BandCircle), ∀ (T : ProtoTile), (BandPrototile C.val.val T)
+          → ((LatticeTile T) → (∀ (D
             : Finset GaussianInt), (∀ z, z ∈ D ↔ z ∈ FootprintVertices T ∧ z ∉
             BoundaryFootprintVertices T) → ((∀ z, z ∈ FootprintVertices T → z ∉
             BoundaryFootprintVertices T →
@@ -1743,7 +1745,7 @@ private theorem hcountBridge :
   have heuler := LatticeTileGridEulerCount T hlat
   have hreg := LatticeEdgeRegularity C T hT hlat
   let I : GaussianInt := ⟨0, 1⟩
-  let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+  let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
     ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
   let N : Nat → Nat := fun k =>
     (cornerBag.toFinset.filter fun z => cornerBag.count z = k).card
@@ -1805,7 +1807,7 @@ end PeriodicCountBridge
 theorem PeriodicTileTotalIndegree (C : BandCircle)
     (T : ProtoTile) (h : PartialOdometer) (g : IntegerLatticeFunction)
     (hdom : (h.domain : Set GaussianInt) = FootprintVertices T)
-    (hT : BandPrototile C.1.1 T) (hlat : LatticeTile T)
+    (hT : BandPrototile C.val.val T) (hlat : LatticeTile T)
     (htile : ExactTileTiling (RegularTileFamily T (TilingLattice C)))
     (hweb : ∀ x, x ∈ BoundaryFootprintVertices T →
       FourNeighborLaplacian g x = 1)
@@ -1854,7 +1856,7 @@ theorem PeriodicTileTotalIndegree (C : BandCircle)
       (PeriodicIndegreeGeometry.htranslation_rigid T hcells)
   have hfund := PeriodicIndegreeGeometry.hfund C T hcell_cover hcell_residue_unique
   obtain ⟨R, hR, hRcard⟩ := TilingLatticeIndex C
-  have hcell_curv : T.cells.card = C.1.1.1.natAbs  := PeriodicIndegreeGeometry.hcell_curv C T R
+  have hcell_curv : T.cells.card = C.val.val.1.natAbs  := PeriodicIndegreeGeometry.hcell_curv C T R
       hRcard
       (PeriodicIndegreeGeometry.hcell_card C T hcell_residue_unique hfund R hR)
   have hsectorAll := PeriodicIndegreeGeometry.hsectorAll T (PeriodicIndegreeGeometry.hstatusRight

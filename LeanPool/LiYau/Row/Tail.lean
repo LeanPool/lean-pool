@@ -44,7 +44,8 @@ theorem rowTail_sum {c : ℝ} (hc : 1 ≤ c) (C : ℝ) : Summable (rowTail c C) 
   apply j.congr
   intro n
   have e : c^(n+2) = exp (((n:ℝ)+2)*log c) := by
-    rw [← show ((n+2:ℕ):ℝ) = (n:ℝ)+2 by push_cast;ring,exp_nat_mul,exp_log (by linarith : 0 < c)]
+    rw [← show ((n+2:ℕ):ℝ) = (n:ℝ)+2 by push_cast;ring,exp_natCast_mul,exp_log (by linarith : 0 <
+        c)]
   unfold rowTail tailb
   rw [e,mul_add (exp _),mul_left_comm (exp _) C (exp _),← exp_add,
     mul_left_comm (exp _) (√(c^3)) (exp _),← exp_add]

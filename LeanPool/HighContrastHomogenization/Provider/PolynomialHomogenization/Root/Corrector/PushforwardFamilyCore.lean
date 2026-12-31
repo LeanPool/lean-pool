@@ -85,7 +85,7 @@ theorem quasiMeasurePreserving_matVecMul_gaugeRootInv [NeZero d] {abar : Mat d}
   refine ⟨(continuous_matVecMul _).measurable.aemeasurable, ?_⟩
   have hmap := Real.map_matrix_volume_pi_eq_smul_volume_pi
     (M := (gaugeRoot abar)⁻¹) (isUnit_det_gaugeRoot_inv hS).ne_zero
-  change Measure.map (Matrix.toLin' (gaugeRoot abar)⁻¹) volume ≪ volume
+  change Measure.map (Matrix.mulVecLin (gaugeRoot abar)⁻¹) volume ≪ volume
   rw [hmap]
   exact Measure.smul_absolutelyContinuous
 
@@ -139,8 +139,8 @@ theorem memLiouvilleClass_gaugeCoeff_rootJointCarrier [NeZero d] {abar : Mat d}
         (rootJointCarrier d (matVecMul (gaugeRoot abar) e)
           (normalizedSample abar hS a)).globalGradientRepresentative y) := by
   have hellS : IsAELocallyUniformlyElliptic
-      (⇑(normalizedSample abar hS a).1 : CoeffField d) :=
-    (normalizedSample abar hS a).2
+      (⇑(normalizedSample abar hS a).val : CoeffField d) :=
+    (normalizedSample abar hS a).property
   obtain ⟨qVal, C, hC, hValTail⟩ :=
     (selectedRootCorrectorData (normalizedSample abar hS a) hevent).valueGrowth
       (matVecMul (gaugeRoot abar) e)
@@ -162,7 +162,7 @@ theorem pushforwardPhysical_equation (d : ℕ) [NeZero d] (abar : Mat d)
     (ha : a ∈ pushforwardCore d abar hS) (e : Vec d) :
     HasWeakGradientOn Set.univ (pushforwardPhysicalPhi d abar hS e a)
         (pushforwardPhysicalGradPhi d abar hS e a) ∧
-      IsWeakSolutionOn (fun y ↦ a.1 y) Set.univ
+      IsWeakSolutionOn (fun y ↦ a.val y) Set.univ
         (fun y ↦ e + pushforwardPhysicalGradPhi d abar hS e a y) := by
   have hevent := pushforwardEvent_of_mem_core_self ha
   rw [pushforwardPhysicalPhi_of_mem ha e, pushforwardPhysicalGradPhi_of_mem ha e]

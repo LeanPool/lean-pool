@@ -159,15 +159,15 @@ theorem cyc_markov (h𝒢 : 𝒢₀ ≤ mΩ) {T : Ω → WithTop ℝ≥0}
   have hZ : Measurable[hT.measurableSpace] (fun ω => markovW N ω (ElboimSly.SRW.stopReal T ω)) := by
     have hpath : Measurable[hT.measurableSpace] (fun ω => ((CycRec.coord (CycPlan.junk (onePlan
       d β))
-        (cycRecStop (onePlan d β) (cycNgood fun ω => liftU (N ω)) T ω) 0).2.1 :
+        (cycRecStop (onePlan d β) (cycNgood fun ω => liftU (N ω)) T ω) 0).2.val :
           CPath (Fin d → ℤ))) :=
-      measurable_subtype_coe.comp (measurable_snd.comp
+      measurable_subtypeVal.comp (measurable_snd.comp
         ((CycRec.measurable_coord (CycPlan.junk (onePlan d β)) 0).comp h2))
     have := @measurable_fn_at (Fin d → ℤ) _ _ _ Ω hT.measurableSpace _ hpath
       (ElboimSly.SRW.stopReal T) (measurable_stopReal_stop hT)
     have heq : (fun ω => markovW N ω (ElboimSly.SRW.stopReal T ω)) = fun ω =>
         ((CycRec.coord (CycPlan.junk (onePlan d β))
-          (cycRecStop (onePlan d β) (cycNgood fun ω => liftU (N ω)) T ω) 0).2.1 :
+          (cycRecStop (onePlan d β) (cycNgood fun ω => liftU (N ω)) T ω) 0).2.val :
             CPath (Fin d → ℤ)).fn (ElboimSly.SRW.stopReal T ω) := by
       funext ω
       unfold cycRecStop

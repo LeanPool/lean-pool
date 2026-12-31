@@ -73,7 +73,7 @@ noncomputable def angleIntegral : C(Angles, E) →L[ℝ] E :=
 /-- Sampling the outer circle as a continuous map into the closed disk. -/
 noncomputable def circleInput (c : ℂ) {σ : ℝ} (hσ : 0 < σ) : C(Angles, Disk c σ) where
   toFun θ := ⟨circleMap c σ θ, sphere_subset_closedBall (circleMap_mem_sphere c hσ.le θ)⟩
-  continuous_toFun := ((continuous_circleMap c σ).comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := ((continuous_circleMap c σ).comp continuous_subtypeVal).subtype_mk _
 
 /-- Circle sampling has operator norm at most one. -/
 noncomputable def sampleCircle (c : ℂ) {σ : ℝ} (hσ : 0 < σ) :
@@ -280,7 +280,7 @@ theorem hasDerivAt_complex (c : ℂ) {ρ σ : ℝ} (hgap : ρ < σ)
     (hvalues : ∀ z : Disk c σ, v z = F z) (z : Disk c ρ) :
     HasDerivAt F (derivativeCLM (E := E) c hgap v z) z := by
   rw [derivativeCLM_apply_of_eq c hgap v F (diffContOnCl_of_values c v F hF hvalues) hvalues]
-  exact (hF.differentiableAt (isOpen_ball.mem_nhds (z.2.trans_lt hgap))).hasDerivAt
+  exact (hF.differentiableAt (isOpen_ball.mem_nhds (z.property.trans_lt hgap))).hasDerivAt
 
 /-- The actual joint Fréchet derivative combines the supremum-norm radial
 derivative with the bounded Cauchy differentiation operator. -/
@@ -291,18 +291,18 @@ theorem hasFDerivAt_joint (c : ℂ) {ρ σ : ℝ} (hσ : 0 < σ) (hgap : ρ < σ
     (hvalues : ∀ r ∈ S, ∀ z : Disk c σ, V r z = F r z)
     {r : ℝ} (hr : r ∈ S) (z : Disk c ρ) :
     HasFDerivAt (fun p : ℝ × ℂ => F p.1 p.2)
-      (jointDerivative (deriv V r ⟨z, closedBall_subset_closedBall hgap.le z.2⟩)
+      (jointDerivative (deriv V r ⟨z, closedBall_subset_closedBall hgap.le z.property⟩)
         (derivativeCLM (E := E) c hgap (V r) z)) (r, (z : ℂ)) := by
   let g : ℝ × ℂ → E := fun p => F p.1 p.2
-  let a := deriv V r ⟨z, closedBall_subset_closedBall hgap.le z.2⟩
+  let a := deriv V r ⟨z, closedBall_subset_closedBall hgap.le z.property⟩
   let b := derivativeCLM (E := E) c hgap (V r) z
   let D := fderiv ℝ g (r, (z : ℂ))
-  have hz : (z : ℂ) ∈ ball c σ := z.2.trans_lt hgap
+  have hz : (z : ℂ) ∈ ball c σ := z.property.trans_lt hgap
   have hg : HasFDerivAt g D (r, (z : ℂ)) :=
     ((contDiffOn_of_disk_family c hσ V F hV hF hvalues (r, (z : ℂ)) ⟨hr, hz⟩).contDiffAt
       ((hS.prod isOpen_ball).mem_nhds ⟨hr, hz⟩)).differentiableAt (by simp) |>.hasFDerivAt
   have ha : HasDerivAt (fun s => F s z) a r :=
-    hasDerivAt_parameter c hS V F hV hvalues hr ⟨z, closedBall_subset_closedBall hgap.le z.2⟩
+    hasDerivAt_parameter c hS V F hV hvalues hr ⟨z, closedBall_subset_closedBall hgap.le z.property⟩
   have hb : HasDerivAt (F r) b (z : ℂ) :=
     hasDerivAt_complex c hgap (V r) (F r) (hF r hr) (hvalues r hr) z
   have hleftD := hg.comp (f := fun s : ℝ => (s, (z : ℂ))) r
@@ -369,7 +369,7 @@ theorem differentiableOn_family_of_joint {B : Type} [NormedAddCommGroup B] [Norm
   apply differentiableAt_of_evaluations (CompactSmoothFamily.family (P := ℂ) (Z := ℝ) (E := B) K G)
     (((hreal z hz).contDiffAt (hU.mem_nhds hz)).differentiableAt (by simp))
   intro x
-  have hc := (hhol x x.2).differentiableAt (hU.mem_nhds hz)
+  have hc := (hhol x x.property).differentiableAt (hU.mem_nhds hz)
   apply hc.congr_of_eventuallyEq
   filter_upwards [hU.mem_nhds hz] with w hw
   exact CompactSmoothFamily.family_apply_of_joint K hKV G hG.continuousOn hw x

@@ -40,7 +40,7 @@ private theorem assembly_torus_secondCountable :
 @[expose] def assemblyPathRestriction (q : ℚ) (x : ℕ → Ω → ℝ → HolderBesov η)
     (hcont : ∀ n ω, ContinuousOn (x n ω) (Ici (0 : ℝ))) (n : ℕ) (ω : Ω) :
     C(Icc (0 : ℝ) (q : ℝ), HolderBesov η) :=
-  ContinuousMap.mk (fun t => x n ω t.1)
+  ContinuousMap.mk (fun t => x n ω t.val)
     (continuousOn_iff_continuous_domRestrict.mp
       ((hcont n ω).mono Icc_subset_Ici_self))
 
@@ -48,9 +48,9 @@ omit [MeasurableSpace Ω] in
 theorem assemblyPathRestriction_eval (q : ℚ) (x : ℕ → Ω → ℝ → HolderBesov η)
     (hcont : ∀ n ω, ContinuousOn (x n ω) (Ici (0 : ℝ))) (n : ℕ) (ω : Ω)
     (t : Icc (0 : ℝ) (q : ℝ)) :
-    assemblyPathRestriction q x hcont n ω t = x n ω t.1 :=
+    assemblyPathRestriction q x hcont n ω t = x n ω t.val :=
   by
-    change (ContinuousMap.mk (fun s => x n ω s.1) _) t = x n ω t.1
+    change (ContinuousMap.mk (fun s => x n ω s.val) _) t = x n ω t.val
     rfl
 
 theorem assemblyPathRestriction_measurable (q : ℚ) (x : ℕ → Ω → ℝ → HolderBesov η)
@@ -62,7 +62,7 @@ theorem assemblyPathRestriction_measurable (q : ℚ) (x : ℕ → Ω → ℝ →
     UniformSpace.secondCountable_of_separable _
   apply ContinuousMap.measurable_iff_eval.2
   intro t
-  simpa only [assemblyPathRestriction_eval] using hmeas n t.1 t.2.1
+  simpa only [assemblyPathRestriction_eval] using hmeas n t.val t.property.1
 
 private theorem assembly_cauchy_iff_rational_bounds
     {X : Type*} [PseudoMetricSpace X] {a : ℕ → X} :

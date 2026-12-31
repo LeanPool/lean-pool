@@ -374,7 +374,9 @@ theorem eLpNorm_indicator_tripleBox {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠
 theorem memLp_indicator_tripleBox_comp_proj {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞)
     {f : UnitAddTorus d → ℂ} (hf : MemLp f p volume) :
     MemLp (tripleBox.indicator (f ∘ proj)) p volume := by
-  rw [memLp_iff, eLpNorm_indicator_tripleBox_comp_proj hp0 hp hf.aestronglyMeasurable]
-  exact ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg (by positivity) (by norm_num)) hf
+  rw [memLp_iff_eLpNorm_of_ne_zero hp0,
+    eLpNorm_indicator_tripleBox_comp_proj hp0 hp hf.aestronglyMeasurable]
+  exact ENNReal.mul_lt_top
+    (ENNReal.rpow_lt_top_of_nonneg (by positivity) (by norm_num)) hf.eLpNorm_lt_top
 
 end Torus

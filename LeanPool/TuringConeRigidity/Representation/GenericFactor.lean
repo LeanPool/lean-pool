@@ -129,7 +129,7 @@ theorem borel_fiber_selection (D : ℕ → List Bool → Prop) :
     exact coded_dense _ (fiber_denseOpen D Y.val Y.property n) s
   have hm : ∀ n t, MeasurableSet {Y | R Y n t} := by
     intro n t
-    exact (fiber_isOpen D n (BorelGeneric.word t)).measurableSet.preimage measurable_subtype_coe
+    exact (fiber_isOpen D n (BorelGeneric.word t)).measurableSet.preimage measurable_subtypeVal
   obtain ⟨Z,hZ,hreq⟩ := BorelGeneric.borel_generic_selection R hd hm
   refine ⟨Z,hZ,fun Y => join_generic D Y.val (Z Y) ?_⟩
   intro n

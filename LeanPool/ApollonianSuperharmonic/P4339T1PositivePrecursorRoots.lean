@@ -729,7 +729,7 @@ private theorem hnoncentral :
   intro hcentral
   have hzeroCurv := (BandOrderedGeneralInteriorStarClassification
     q cfg C T cert hlat x hxT.1 hxT.2).2.2.2 (hcount x hxR) hcentral
-  exact ((Finset.nonempty_iff_ne_empty.mp hO) (hzero.mpr hzeroCurv))
+  exact ((Finset.ne_empty_iff_nonempty.symm.mp hO) (hzero.mpr hzeroCurv))
 
 end PositivePrecursorGeometry
 
@@ -804,7 +804,7 @@ theorem P4339T1PositivePrecursorRoots
     intro x hxR
     exact ⟨hcount x hxR, (PositivePrecursorGeometry.hnoncentral C q cfg T cert hlat D hD hO hzero
         endpoint_inD hcount) x hxR⟩
-  · exact False.elim ((Finset.nonempty_iff_ne_empty.mp hO) hdeg.1)
+  · exact False.elim ((Finset.ne_empty_iff_nonempty.symm.mp hO) hdeg.1)
 
 end ApollonianSuperharmonic
 

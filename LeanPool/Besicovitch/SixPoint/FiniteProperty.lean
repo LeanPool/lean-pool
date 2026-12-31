@@ -57,7 +57,7 @@ private def positiveRestriction
     SixPointPacking configuration where
   support := packing.positiveSupport
   meets_color := hmeets
-  radius i := packing.radius ⟨i, packing.positiveSupport_subset i.2⟩
+  radius i := packing.radius ⟨i, packing.positiveSupport_subset i.property⟩
   same_color_disjoint i j hij hcolor := by
     apply packing.same_color_disjoint
     · intro h
@@ -70,7 +70,7 @@ private theorem positiveRestriction_hasPositiveRadii
     (hmeets : ∀ color, ∃ label, (color, label) ∈ packing.positiveSupport) :
     (packing.positiveRestriction hmeets).HasPositiveRadii := by
   intro i
-  exact (packing.mem_positiveSupport_iff.1 i.2).choose_spec
+  exact (packing.mem_positiveSupport_iff.1 i.property).choose_spec
 
 private theorem positiveRestriction_radius_le {cap : ℝ}
     (hcap : ∀ i : packing.support, (packing.radius i : ℝ) ≤ cap)
@@ -78,26 +78,26 @@ private theorem positiveRestriction_radius_le {cap : ℝ}
     ∀ i : (packing.positiveRestriction hmeets).support,
       ((packing.positiveRestriction hmeets).radius i : ℝ) ≤ cap := by
   intro i
-  exact hcap ⟨i, packing.positiveSupport_subset i.2⟩
+  exact hcap ⟨i, packing.positiveSupport_subset i.property⟩
 
 private theorem positiveRestriction_totalRadius
     (hmeets : ∀ color, ∃ label, (color, label) ∈ packing.positiveSupport) :
     (packing.positiveRestriction hmeets).totalRadius = packing.totalRadius := by
   change (∑ i ∈ packing.positiveSupport.attach,
-      (packing.radius ⟨i, packing.positiveSupport_subset i.2⟩ : ℝ)) =
+      (packing.radius ⟨i, packing.positiveSupport_subset i.property⟩ : ℝ)) =
     ∑ i ∈ packing.support.attach, (packing.radius i : ℝ)
   calc
     _ = ∑ i ∈ packing.support.attach.filter fun i ↦ 0 < (packing.radius i : ℝ),
           (packing.radius i : ℝ) := by
-      refine Finset.sum_bij (fun i _ ↦ ⟨i, packing.positiveSupport_subset i.2⟩) ?_ ?_ ?_ ?_
+      refine Finset.sum_bij (fun i _ ↦ ⟨i, packing.positiveSupport_subset i.property⟩) ?_ ?_ ?_ ?_
       · intro i hi
         exact Finset.mem_filter.2
-          ⟨Finset.mem_attach _ _, (packing.mem_positiveSupport_iff.1 i.2).choose_spec⟩
+          ⟨Finset.mem_attach _ _, (packing.mem_positiveSupport_iff.1 i.property).choose_spec⟩
       · intro i₁ hi₁ i₂ hi₂ heq
         apply Subtype.ext
         exact congrArg (fun x : packing.support ↦ (x : SixPointIndex)) heq
       · intro j hj
-        refine ⟨⟨j, packing.mem_positiveSupport_iff.2 ⟨j.2, (Finset.mem_filter.1 hj).2⟩⟩,
+        refine ⟨⟨j, packing.mem_positiveSupport_iff.2 ⟨j.property, (Finset.mem_filter.1 hj).2⟩⟩,
           Finset.mem_attach _ _, ?_⟩
         rfl
       · intro i hi
@@ -118,7 +118,7 @@ private theorem positiveRestriction_virtualDiameter_le
   apply Finset.sup'_le
   intro j hj
   exact packing.pair_le_virtualDiameter
-    ⟨i, packing.positiveSupport_subset i.2⟩ ⟨j, packing.positiveSupport_subset j.2⟩
+    ⟨i, packing.positiveSupport_subset i.property⟩ ⟨j, packing.positiveSupport_subset j.property⟩
 
 private theorem score_le_positiveRestriction {beta : ℝ} (hbeta : 0 < beta)
     (hmeets : ∀ color, ∃ label, (color, label) ∈ packing.positiveSupport) :
@@ -144,7 +144,7 @@ private theorem totalRadius_eq_sum_radiusValue :
     _ = ∑ i ∈ packing.support.attach, packing.radiusValue i := by
       apply Finset.sum_congr rfl
       intro i hi
-      simp only [radiusValue, i.2, dite_true]
+      simp only [radiusValue, i.property, dite_true]
     _ = _ := Finset.sum_attach _ _
 
 private theorem totalRadius_eq_sum_positiveSupport :
@@ -182,16 +182,16 @@ private def addIsolated (index : SixPointIndex)
           exact congrArg (fun x : packing.support ↦ (x : SixPointIndex)) h
         · exact hcolor
       · have hjindex : (j : SixPointIndex) = index :=
-          Finset.mem_singleton.1 ((Finset.mem_union.1 j.2).resolve_left hj)
+          Finset.mem_singleton.1 ((Finset.mem_union.1 j.property).resolve_left hj)
         exact (habsent i hi (hcolor.trans (congrArg Prod.fst hjindex))).elim
     · by_cases hj : (j : SixPointIndex) ∈ packing.positiveSupport
       · have hiindex : (i : SixPointIndex) = index :=
-          Finset.mem_singleton.1 ((Finset.mem_union.1 i.2).resolve_left hi)
+          Finset.mem_singleton.1 ((Finset.mem_union.1 i.property).resolve_left hi)
         exact (habsent j hj (hcolor.symm.trans (congrArg Prod.fst hiindex))).elim
       · have hiindex : (i : SixPointIndex) = index :=
-          Finset.mem_singleton.1 ((Finset.mem_union.1 i.2).resolve_left hi)
+          Finset.mem_singleton.1 ((Finset.mem_union.1 i.property).resolve_left hi)
         have hjindex : (j : SixPointIndex) = index :=
-          Finset.mem_singleton.1 ((Finset.mem_union.1 j.2).resolve_left hj)
+          Finset.mem_singleton.1 ((Finset.mem_union.1 j.property).resolve_left hj)
         exact (hij (Subtype.ext (hiindex.trans hjindex.symm))).elim
 
 private theorem addIsolated_hasPositiveRadii (index : SixPointIndex)
@@ -254,7 +254,7 @@ private theorem addIsolated_virtualDiameter_le (index : SixPointIndex)
       packing.virtualDiameter + 2 * epsilon := by
   let completed := packing.addIsolated index habsent hmeets hepsilon hepsilon_one
   have old_mem (i : completed.support) : (i : SixPointIndex) ∈ packing.support := by
-    rcases Finset.mem_union.1 i.2 with hpositive | hi
+    rcases Finset.mem_union.1 i.property with hpositive | hi
     · exact packing.positiveSupport_subset hpositive
     · have hi' : (i : SixPointIndex) = index := by
         simpa only [Finset.mem_singleton] using hi
@@ -272,13 +272,13 @@ private theorem addIsolated_virtualDiameter_le (index : SixPointIndex)
   apply Finset.sup'_le
   intro j hj
   calc
-    dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) +
+    dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) +
           completed.radius i + completed.radius j ≤
-        dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) +
+        dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) +
           (packing.radius ⟨i, old_mem i⟩ + epsilon) +
             (packing.radius ⟨j, old_mem j⟩ + epsilon) :=
       add_le_add (add_le_add le_rfl (radius_le i)) (radius_le j)
-    _ = (dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) +
+    _ = (dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) +
           packing.radius ⟨i, old_mem i⟩ + packing.radius ⟨j, old_mem j⟩) +
             2 * epsilon := by ring
     _ ≤ packing.virtualDiameter + 2 * epsilon :=
@@ -308,8 +308,8 @@ private def twoIsolated (_packing : SixPointPacking configuration)
     · exact ⟨blueLabel, by simp⟩
   radius _ := ⟨epsilon, hepsilon.le, hepsilon_one⟩
   same_color_disjoint i j hij hcolor := by
-    have hi := i.2
-    have hj := j.2
+    have hi := i.property
+    have hj := j.property
     simp only [Finset.mem_insert, Finset.mem_singleton] at hi hj
     rcases hi with hi | hi
     · rcases hj with hj | hj
@@ -340,7 +340,7 @@ private theorem twoIsolated_virtualDiameter_le (redLabel blueLabel : SixPointLab
       packing.virtualDiameter + 2 * epsilon := by
   let completed := packing.twoIsolated redLabel blueLabel hepsilon hepsilon_one
   have old_mem (i : completed.support) : (i : SixPointIndex) ∈ packing.support := by
-    have hi := i.2
+    have hi := i.property
     dsimp only [completed, twoIsolated] at hi
     simp only [Finset.mem_insert, Finset.mem_singleton] at hi
     rcases hi with hi | hi
@@ -357,13 +357,13 @@ private theorem twoIsolated_virtualDiameter_le (redLabel blueLabel : SixPointLab
   apply Finset.sup'_le
   intro j hj
   calc
-    dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) +
+    dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) +
           completed.radius i + completed.radius j ≤
-        dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) +
+        dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) +
           (packing.radius ⟨i, old_mem i⟩ + epsilon) +
             (packing.radius ⟨j, old_mem j⟩ + epsilon) :=
       add_le_add (add_le_add le_rfl (radius_le i)) (radius_le j)
-    _ = (dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) +
+    _ = (dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) +
           packing.radius ⟨i, old_mem i⟩ + packing.radius ⟨j, old_mem j⟩) +
             2 * epsilon := by ring
     _ ≤ packing.virtualDiameter + 2 * epsilon :=

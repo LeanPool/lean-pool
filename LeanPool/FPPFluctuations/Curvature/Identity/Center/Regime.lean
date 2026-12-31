@@ -41,7 +41,8 @@ theorem center_choose_gamma {ρ ξ p : ℝ} (hρ : 0 < ρ) (hρ' : ρ < 1)
       div_mul_cancel₀ _ (by positivity : 0 < 4 * Real.log 2).ne'
     have hlog : Real.log ρ + Real.log 2 * γ * 2 < 0 := by
       nlinarith only [hh, mul_le_mul_of_nonneg_right hγδ hl.le, Real.log_neg hρ hρ']
-    rw [← Real.exp_log hρ, Real.rpow_def_of_pos (by norm_num), ← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_log hρ, Real.rpow_def_of_pos (by norm_num), ← Real.exp_natCast_mul,
+        ← Real.exp_add]
     simpa only [Nat.cast_ofNat, mul_comm (2 : ℝ)] using
       (Real.exp_lt_exp.mpr hlog).trans_eq Real.exp_zero
   · have := (le_div_iff₀ (show 0 < 4 * p by positivity)).mp hγξ

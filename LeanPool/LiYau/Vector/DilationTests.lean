@@ -9,6 +9,7 @@ Authors: Fabrice Baudoin
 module
 
 public import LeanPool.LiYau.Vector.LinearChart
+public import Mathlib.Analysis.Normed.Module.HahnBanach
 
 /-! # Recovering the dilation differential from the scalar field identity -/
 

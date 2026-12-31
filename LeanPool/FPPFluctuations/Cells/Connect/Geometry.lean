@@ -320,7 +320,7 @@ lemma connect_box_bound (X : Setting m) {Bd : ℝ} (hBd : ∀ ω x, X.ρ ω x �
     refine connect_isOs_generation (by positivity) fun pq hpq => ?_
     obtain ⟨q, -, rfl⟩ := Finset.mem_image.mp hpq
     obtain ⟨h1, h2, -⟩ := connect_attached_step (σ := fun k => q.2 k)
-      he hg0 hrad hline htpos hr₀ hr j (fun k => q.1 k) (fun k => (q.2 k).2)
+      he hg0 hrad hline htpos hr₀ hr j (fun k => q.1 k) (fun k => (q.2 k).isLt)
     exact hstep j (eight_le_genScale ht₄ (mem_range.mp hj)) _ _ h1 h2
   let Z : X.Ω → ℝ := fun ω => ∑ j ∈ range J, max (Y j ω) 0
   have hZ : IsOs X.P 1 (∑ j ∈ range J, θ j) Z :=

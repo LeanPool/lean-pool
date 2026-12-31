@@ -56,7 +56,7 @@ theorem isElectronOnShell_iff (P : Params) (hm : 0 < P.m) (hmγ : 0 < P.mγ) (h�
   have hx : -P.m ∈ Set.Ioo (-P.m - min P.mγ P.Λ / 2) (-P.m + min P.mγ P.Λ / 2) := by
     constructor <;> linarith
   have hAB : selfEnergyAB P hm hmγ hΛ =
-      fun s => (selfEnergyLoopA P s.1 - P.δ₂, selfEnergyLoopB P s.1 - P.δm) :=
+      fun s => (selfEnergyLoopA P s.val - P.δ₂, selfEnergyLoopB P s.val - P.δm) :=
     eq_selfEnergyLoop_of_tendsto P hm hmγ hΛ (selfEnergyAB_spec P hm hmγ hΛ).1
   have hslash : ∀ z hz, selfEnergySlash P hm hmγ hΛ z hz =
       (selfEnergyLoopA P (-z ^ 2) - P.δ₂) * z + (selfEnergyLoopB P (-z ^ 2) - P.δm) * P.m := by

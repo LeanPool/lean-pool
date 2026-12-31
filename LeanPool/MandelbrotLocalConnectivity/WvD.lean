@@ -130,7 +130,7 @@ lemma conn_of_image {g : ℂ → ℂ} {A : Set ℂ} (hA : IsCompact A) (hg : Con
     rw [image_univ, range_domRestrict]; exact h.isPreconnected
   refine ⟨h.nonempty.of_image, ?_⟩
   have h4 :=
-    (h2.isInducing.isPreconnected_image.1 h3).image _ continuous_subtype_val.continuousOn
+    (h2.isInducing.isPreconnected_image.1 h3).image _ continuous_subtypeVal.continuousOn
   rwa [image_univ, Subtype.range_coe] at h4
 
 section

@@ -209,7 +209,7 @@ theorem infra_11_10_zero_lift (K : AbstractElementaryClass.{u})
     rw [hY0.2 ∅ hL0] at hpc
     rw [← hpc]
     refine Cardinal.mk_le_of_injective (f := fun z : Y0.piece ∅ hL0 =>
-      (⟨h0 ∅ z.1, hAQ0 ⟨∅, hL0, z.1, z.2, rfl⟩⟩ : Q0)) ?_
+      (⟨h0 ∅ z.val, hAQ0 ⟨∅, hL0, z.val, z.property, rfl⟩⟩ : Q0)) ?_
     intro a b hab
     exact Subtype.ext ((h0 ∅).injective (congrArg Subtype.val hab))
   have hZu : Z.UniformAt μ := ⟨rfl, fun _ _ => hQ0card⟩

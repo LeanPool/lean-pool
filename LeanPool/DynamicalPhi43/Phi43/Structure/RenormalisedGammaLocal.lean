@@ -28,8 +28,8 @@ theorem renormalisedGamma_cPsiCube_eq (N : ℕ) (κ : Kappa) (noise : CanonicalN
     ((hairerCanonicalData (κ := κ) N noise).renormalisedExtensionGammaParameter C y x).cPsiCube =
       (hairerCanonicalData (κ := κ) N noise).renormalisedExtensionPi C x (basis .iPsiCube) y := by
   let D := hairerCanonicalData (κ := κ) N noise
-  have hk : κ.1 < (1 / 16 : ℝ) := κ.2.2
-  have hk0 : 0 < κ.1 := κ.2.1
+  have hk : κ.val < (1 / 16 : ℝ) := κ.property.2
+  have hk0 : 0 < κ.val := κ.property.1
   have h0 : 0 < homogeneity κ .iPsiCube := by simp only [homogeneity]; linarith
   have h1 : ¬ 1 < homogeneity κ .iPsiCube := by simp only [homogeneity]; linarith
   rw [renormalisedExtensionPi_basis_form]
@@ -83,7 +83,7 @@ theorem renormalisedGamma_local_bound (N : ℕ) (κ : Kappa) (noise : CanonicalN
     subst y
     have hne : τ ≠ σ := by intro he; subst σ; exact (lt_irrefl _ hστ)
     rw [CanonicalData.renormalisedExtensionGamma_self]
-    simp only [LinearMap.id_apply, basis, Finsupp.single_apply, hne, ite_false, abs_zero]
+    simp only [LinearMap.id_apply, basis, Finsupp.single_apply, Ne.symm hne, ite_false, abs_zero]
     exact mul_nonneg hC0 (Real.rpow_nonneg (parabolicNorm_nonneg _) _)
   · have hdpos : 0 < parabolicNorm (y - x) := lt_of_le_of_ne (parabolicNorm_nonneg _) (Ne.symm hd)
     let g := (hairerCanonicalData (κ := κ) N noise).renormalisedExtensionGammaParameter R y x
@@ -101,10 +101,10 @@ theorem renormalisedGamma_local_bound (N : ℕ) (κ : Kappa) (noise : CanonicalN
       (hB x hx y hy hxy).1.trans (mul_le_mul_of_nonneg_right hBA (Real.rpow_nonneg
         (parabolicNorm_nonneg _) _))
     have hi0 : 0 < homogeneity κ .iPsiCube := by
-      have hk : κ.1 < (1 / 16 : ℝ) := κ.2.2
+      have hk : κ.val < (1 / 16 : ℝ) := κ.property.2
       simp only [homogeneity]; linarith
     have hiγ : homogeneity κ .iPsiCube < gamma κ := by
-      have hk0 : 0 < κ.1 := κ.2.1
+      have hk0 : 0 < κ.val := κ.property.1
       simp only [homogeneity, gamma]; linarith
     have hc : |g.cPsiCube| ≤ A * parabolicNorm (y - x) ^ homogeneity κ .iPsiCube := by
       rw [show g.cPsiCube = _ from renormalisedGamma_cPsiCube_eq N κ noise R x y]

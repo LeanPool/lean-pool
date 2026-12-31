@@ -120,17 +120,17 @@ variable [CharZero K] in
 /-- The coefficient clause of mutual randomness, FLLM24, § 3: the joint family
 `⟨b_{iγ} : i, γ ∈ supp bᵢ⟩` is algebraically independent over `ℚ`. -/
 def IsMutuallyCoefficientRandom {ι : Type*} (b : ι → Series K) : Prop :=
-  AlgebraicIndependent ℚ (fun p : coefficientIndex b ↦ ((b p.1.1 : K⟦ℝ⟧)).coeff p.1.2)
+  AlgebraicIndependent ℚ (fun p : coefficientIndex b ↦ ((b p.val.1 : K⟦ℝ⟧)).coeff p.val.2)
 
 variable [CharZero K] in
 theorem IsMutuallyCoefficientRandom.algebraicIndependent {ι : Type*} {b : ι → Series K}
     (h : IsMutuallyCoefficientRandom b) :
-    AlgebraicIndependent ℚ (fun p : coefficientIndex b ↦ ((b p.1.1 : K⟦ℝ⟧)).coeff p.1.2) :=
+    AlgebraicIndependent ℚ (fun p : coefficientIndex b ↦ ((b p.val.1 : K⟦ℝ⟧)).coeff p.val.2) :=
   h
 
 variable [CharZero K] in
 theorem IsMutuallyCoefficientRandom.of {ι : Type*} {b : ι → Series K}
-    (h : AlgebraicIndependent ℚ (fun p : coefficientIndex b ↦ ((b p.1.1 : K⟦ℝ⟧)).coeff p.1.2)) :
+    (h : AlgebraicIndependent ℚ (fun p : coefficientIndex b ↦ ((b p.val.1 : K⟦ℝ⟧)).coeff p.val.2)) :
     IsMutuallyCoefficientRandom b :=
   h
 

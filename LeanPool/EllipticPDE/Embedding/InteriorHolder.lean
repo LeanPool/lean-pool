@@ -152,7 +152,7 @@ theorem interior_holder_estimate_one (Op : FullEllipticOp 1)
   have hwg : HasWeakGradOn B (fun x => (restrictL2 (Ω := B) X x : ℝ))
       (fun k x => (restrictL2 (Ω := B) (Y k) x : ℝ)) :=
     hasWeakGradOn_of_hasWeakDerivOn fun k =>
-      hasWeakDerivOn_of_hasWeakDeriv k (hasWeakDeriv_extendL2_of_mem_H01 hΩm k u.2)
+      hasWeakDerivOn_of_hasWeakDeriv k (hasWeakDeriv_extendL2_of_mem_H01 hΩm k u.property)
   have hint : IntegrableOn (fun x => (restrictL2 (Ω := B) X x : ℝ)) B volume :=
     (Lp.memLp (restrictL2 (Ω := B) X)).integrable (by norm_num)
   have hmem : ∀ k, MemLp (fun x => (restrictL2 (Ω := B) (Y k) x : ℝ)) (ENNReal.ofReal 2)
@@ -248,7 +248,7 @@ theorem interior_holder_estimate_two (Op : FullEllipticOp 2)
   -- The first-order weak gradient of `u` on the inner ball.
   have hgrad0 : HasWeakGradOn (Metric.ball c r) X0 X :=
     (hasWeakGradOn_of_hasWeakDerivOn fun k =>
-      hasWeakDerivOn_of_hasWeakDeriv k (hasWeakDeriv_extendL2_of_mem_H01 hΩm k u.2)).congr_ae
+      hasWeakDerivOn_of_hasWeakDeriv k (hasWeakDeriv_extendL2_of_mem_H01 hΩm k u.property)).congr_ae
       (coeFn_restrictL2 _) (fun k => coeFn_restrictL2 _)
   -- The second weak derivatives on the outer ball, in the `L²` form the bootstrap consumes.
   have hgradi : ∀ i, HasWeakGradOn (Metric.ball c R) (X i)
@@ -386,7 +386,7 @@ theorem interior_holder_estimate (Op : FullEllipticOp 3)
   -- The first-order weak gradient of `u` on the inner ball.
   have hgrad0 : HasWeakGradOn (Metric.ball c r) X0 X :=
     (hasWeakGradOn_of_hasWeakDerivOn fun k =>
-      hasWeakDerivOn_of_hasWeakDeriv k (hasWeakDeriv_extendL2_of_mem_H01 hΩm k u.2)).congr_ae
+      hasWeakDerivOn_of_hasWeakDeriv k (hasWeakDeriv_extendL2_of_mem_H01 hΩm k u.property)).congr_ae
       (coeFn_restrictL2 _) (fun k => coeFn_restrictL2 _)
   -- The second weak derivatives on the outer ball, in the `L²` form the bootstrap consumes.
   have hgradi : ∀ i, HasWeakGradOn (Metric.ball c R) (X i)

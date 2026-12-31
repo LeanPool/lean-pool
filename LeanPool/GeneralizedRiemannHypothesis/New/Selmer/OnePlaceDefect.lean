@@ -96,7 +96,8 @@ lemma block_defect_le_at_place {P ℓ Γ} {D : Data P} [hp : ThePrime ℓ] [Padi
       loss]
     grw [cast_div_le, cast_div_le, ← X]; field_simp
     norm_cast; clear * -
-    lia) k ⟨ζ, by erw [card_units, card_flatFq, z.1]⟩ (∃ g, .mk (complexEmbOf e g) ∈ D.thick ∧
+    lia) k ⟨ζ, by erw [card_units, card_flatFq, z.pow_eq_one]⟩ (∃ g,
+    .mk (complexEmbOf e g) ∈ D.thick ∧
     F g = ·) (cmSign ∘ complexEmbOf e ∘ Classical.epsilon ∘ w) hj.1 he (by
     grw [Nat.le_mul_of_pos_right k.e k.f.pos, he, hj.index_eq_card_range, Finite.card_subtype_le]
     simpa [Embeddings.card, finrank_eq_two_mul_card_infinitePlace] using D.nat_le_of_hasLogBound)
@@ -105,11 +106,12 @@ lemma block_defect_le_at_place {P ℓ Γ} {D : Data P} [hp : ThePrime ℓ] [Padi
       grind [cmSign_eq_of_thick, @Classical.epsilon_spec _ (w (g ζ)) (by grind)])
     (if h : _ then .inr ⟨N h, by simp [w, h]⟩ else
       .inl ⟨u h, le_of_not_ge (h ∘ (dvd_trans
-        · (.trans (by cbv) ((P.3.mul_right _).mul_right _))) ∘ hp.out.dvd_primorial_iff.2)⟩) (by
+        · (.trans (by cbv) ((P.dvd_N₀.mul_right _).mul_right _))) ∘ hp.out.dvd_primorial_iff.2)⟩)
+        (by
     rintro h _ a p b q ⟨_, c, ⟨⟩⟩ ⟨_, _, E⟩ ⟨_, v, B⟩
     rcases (pow_sub_one_mul out _).trans (apply_eq_pow_of_isFrob hy (not_dvd_ordCompl hp.out out)
       ((P.isPrimitiveRoot_zeta.pow_of_dvd out (ordProj_dvd ..)).map_of_injective
-      e.injective).1).symm,
+      e.injective).pow_eq_one).symm,
       log_mono .refl hp.out.one_lt (D.nat_le_of_hasLogBound : D.h₂ ^ 3 ≤ (2 ^ D.s) ^ 12) with X
     simp only [k_pos, MonoidHom.mem_range, id_eq, Pi.bot_apply, AlgEquiv.smul_def,
       AlgEquiv.mul_apply, AlgEquiv.coe_inv, pow_one, mem_Icc, map_pow, (hj.2 _).1 A, ne_eq,
@@ -140,7 +142,7 @@ lemma block_defect_le_at_place {P ℓ Γ} {D : Data P} [hp : ThePrime ℓ] [Padi
     intro g u hu
     have equality := (mem_filter.1 hu).2
     have small : (chosen : ℕ) ≤ D.h₂ ^ 2 := by
-      have chosen_le : (chosen : ℕ) ≤ D.t := chosen.2.le.trans hJ.t_le
+      have chosen_le : (chosen : ℕ) ≤ D.t := chosen.isLt.le.trans hJ.t_le
       have quadratic := D.h₂.le_mul_self
       rw [pow_two]
       omega

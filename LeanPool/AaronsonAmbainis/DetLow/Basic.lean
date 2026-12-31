@@ -31,10 +31,10 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
 /-- The upper endpoints of the `j`-edges inside the ones of `g`. -/
 def Up (g : Cube ι → Bool) (j : ι) : Finset (Ones g) :=
-  univ.filter fun x => x.1 j = true ∧ g (flipSet x.1 {j}) = true
+  univ.filter fun x => x.val j = true ∧ g (flipSet x.val {j}) = true
 
 theorem mem_Up {g : Cube ι → Bool} {j : ι} {x : Ones g} :
-    x ∈ Up g j ↔ x.1 j = true ∧ g (flipSet x.1 {j}) = true := by
+    x ∈ Up g j ↔ x.val j = true ∧ g (flipSet x.val {j}) = true := by
   simp [Up]
 
 omit [Fintype ι] in

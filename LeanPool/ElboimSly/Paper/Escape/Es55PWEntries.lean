@@ -39,24 +39,24 @@ omit [Fact (0 < β)] in
 /-- A path position outside `𝒬` forces the stopping length of the backward walk. -/
 theorem stopLen_plan5_back_le (n : ℕ) (tn : ℝ) (u : EscV k) (β' i : ℕ) (hlog : 1 < Real.log β)
     (ρ : CycRecN ℕ (k + 2) (escIstar n (escJ n) + 1)) (p : CycPath (k + 2)) (s : ℝ≥0)
-    (h0 : p.1.fn 0 ∈ escQ (escJ n) u) (hs : p.1.fn s ∉ escQ (escJ n) u) :
+    (h0 : p.val.fn 0 ∈ escQ (escJ n) u) (hs : p.val.fn s ∉ escQ (escJ n) u) :
     (plan5 n β tn u β' i hlog).stopLen (escIstar n (escJ n) + 1) ρ p ≤ s := by
   classical
   set P := plan5 n β tn u β' i hlog with hP
-  set a := p.1.cnt s with ha
-  have hjt_le : p.1.jt a ≤ (s : ℝ≥0∞) := (p.1.jt_le_iff a s).2 le_rfl
-  have hfin : p.1.jt a ≠ ⊤ := ne_top_of_le_ne_top ENNReal.coe_ne_top hjt_le
-  set ς : ℝ≥0 := (p.1.jt a).toNNReal with hς
-  have hςeq : (ς : ℝ≥0∞) = p.1.jt a := ENNReal.coe_toNNReal hfin
-  have hpos : p.1.fn s = p.1.fn ς := by
-    rw [CPath.fn_eq_jv p.1 s, ← ha]; rfl
+  set a := p.val.cnt s with ha
+  have hjt_le : p.val.jt a ≤ (s : ℝ≥0∞) := (p.val.jt_le_iff a s).2 le_rfl
+  have hfin : p.val.jt a ≠ ⊤ := ne_top_of_le_ne_top ENNReal.coe_ne_top hjt_le
+  set ς : ℝ≥0 := (p.val.jt a).toNNReal with hς
+  have hςeq : (ς : ℝ≥0∞) = p.val.jt a := ENNReal.coe_toNNReal hfin
+  have hpos : p.val.fn s = p.val.fn ς := by
+    rw [CPath.fn_eq_jv p.val s, ← ha]; rfl
   have ha0 : a ≠ 0 := by
     intro ha0
     apply hs
     rw [hpos]
     have : ς = 0 := by
-      have : p.1.jt 0 = 0 := by
-        have h := (p.1.jt_le_iff 0 0).2 (Nat.zero_le _)
+      have : p.val.jt 0 = 0 := by
+        have h := (p.val.jt_le_iff 0 0).2 (Nat.zero_le _)
         exact le_antisymm (by simpa using h) zero_le
       rw [hς, ha0, this]; simp
     rw [this]; exact h0
@@ -65,7 +65,7 @@ theorem stopLen_plan5_back_le (n : ℕ) (tn : ℝ) (u : EscV k) (β' i : ℕ) (h
     unfold CycPlan.hatRec; rw [hςeq]
   have hend : entEnd ((δ, p.cut (ς : ℝ≥0∞)) : CycEntry ℕ (k + 2)) ∉ escQ (escJ n) u := by
     rw [entEnd_cut, ← hpos]; exact hs
-  refine le_trans (sInf_le (a := p.1.jt a) ?_) hjt_le
+  refine le_trans (sInf_le (a := p.val.jt a) ?_) hjt_le
   refine Or.inl ⟨a, Nat.one_le_iff_ne_zero.2 ha0, ?_, ?_, rfl⟩
   · exact lt_of_le_of_lt hjt_le ENNReal.coe_lt_top
   · rw [hhat]
@@ -87,7 +87,7 @@ theorem ent5_back_fn_mem (hν : CycGood ν) (hpQ : escPoint n (escJ n) u i ∈ e
     (ent5 n tn u β' i hlog ν (escIstar n (escJ n) + 1)).path.fn s ∈ escQ (escJ n) u := by
   by_contra hno
   rw [ent5_fn n tn u β' i hlog ν _ hs.le] at hno
-  have h0 : (pth5 n tn u β' i hlog ν (escIstar n (escJ n) + 1)).1.fn 0 ∈ escQ (escJ n) u := by
+  have h0 : (pth5 n tn u β' i hlog ν (escIstar n (escJ n) + 1)).val.fn 0 ∈ escQ (escJ n) u := by
     unfold pth5 pth
     rw [envPath_zero (hν _)]
     have : dat (plan5 n β tn u β' i hlog) ν (escIstar n (escJ n) + 1) =
@@ -144,9 +144,9 @@ theorem ent5_mid_far {m : ℕ} (hm1 : 1 ≤ m) (hm : m ≤ escIstar n (escJ n)) 
   have hne : ((fun x c => ((x c : ℤ) : ℝ)) '' (escRP n β u 1 : EscRP k).Bm).Nonempty :=
     ⟨_, y, hy, rfl⟩
   refine le_trans (Metric.infDist_le_dist_of_mem (x :=
-    fun c => (((pth5 n tn u β' i hlog ν m).1.fn s c : ℤ) : ℝ)) ⟨y, hy, rfl⟩) ?_
+    fun c => (((pth5 n tn u β' i hlog ν m).val.fn s c : ℤ) : ℝ)) ⟨y, hy, rfl⟩) ?_
   rw [dist_eq_norm]
-  have := c56_norm_escCast_sub ((pth5 n tn u β' i hlog ν m).1.fn s) y
+  have := c56_norm_escCast_sub ((pth5 n tn u β' i hlog ν m).val.fn s) y
   unfold escCast at this
   rw [this, hs]
   exact hle

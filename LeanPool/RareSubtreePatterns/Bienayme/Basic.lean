@@ -192,7 +192,7 @@ theorem bienayme_rootDegree_eq_children_mem (k : ℕ) (A : ℕ → Set PlaneTree
       List.getElem_ofFn, Set.mem_singleton_iff]
     constructor
     · rintro ⟨h1, h2⟩
-      exact ⟨h1, fun i => h2 i i.2⟩
+      exact ⟨h1, fun i => h2 i i.isLt⟩
     · rintro ⟨h1, h2⟩
       exact ⟨h1, fun i hi => h2 ⟨i, hi⟩⟩
 

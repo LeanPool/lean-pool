@@ -168,7 +168,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem exists_planeCouplingFluxRow_polynomial_reserve {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ)
   (K : ι → ℕ) (D : ℕ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hc : ∀ i i' d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i i' d t))
@@ -222,7 +222,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeForced_total_flux_weighted_time_budget
     (a b : ℝ) (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (A : ∀ i u, (d : admissibleOrders K D i u) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i u d, coefficientSeminorm ρ (K i) a b (A i u d) ≠ ⊤)
     (hc : ∀ i u d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i u d t))

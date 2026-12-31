@@ -107,11 +107,11 @@ private theorem one_le_degreeExcess_of_facet (hX : PolytopeSet X)
   rw [finsum_eq_sum_of_fintype] at hsum
   -- every facet `G' ∋ q` has `deg_{G'} q ≥ 3`
   have hnn : ∀ G' : {G : Face X // G.rank = 4 ∧ q ∈ (G : Set E)},
-      0 ≤ (Nat.card {K : Face (G'.1 : Set E) // K.rank = 2 ∧ q ∈ (K : Set E)} : ℤ) - 3 := by
+      0 ≤ (Nat.card {K : Face (G'.val : Set E) // K.rank = 2 ∧ q ∈ (K : Set E)} : ℤ) - 3 := by
     intro G'
-    have hG'P : PolytopeSet (G'.1 : Set E) := G'.1.isFaceOf.polytopeSet hX
-    have h := hG'P.finrank_le_natCard_edges_mem (mem_extremePoints_face.2 ⟨G'.2.2, hq⟩)
-    rw [G'.1.finrank_vectorSpan_of_rank_eq_add_one (k := 3) G'.2.1] at h
+    have hG'P : PolytopeSet (G'.val : Set E) := G'.val.isFaceOf.polytopeSet hX
+    have h := hG'P.finrank_le_natCard_edges_mem (mem_extremePoints_face.2 ⟨G'.property.2, hq⟩)
+    rw [G'.val.finrank_vectorSpan_of_rank_eq_add_one (k := 3) G'.property.1] at h
     omega
   have h1 := Finset.single_le_sum (fun G' _ ↦ hnn G')
     (Finset.mem_univ (⟨G, hG, hqG⟩ : {G : Face X // G.rank = 4 ∧ q ∈ (G : Set E)}))

@@ -9,7 +9,7 @@ module
 public import LeanPool.MandelbrotLocalConnectivity.UzB
 public import TauCeti.Topology.Covering.Factorization
 public import TauCeti.Topology.Covering.Homeomorph
-public import TauCeti.Topology.IsLocalHomeomorph
+public import TauCeti.Topology.IsLocalHomeomorph.Basic
 public import Mathlib.Analysis.Complex.CoveringMap
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import Mathlib.Tactic.TypeStar
@@ -52,7 +52,7 @@ lemma lift_on {E X A : Type*} [TopologicalSpace E] [TopologicalSpace X] [Topolog
     dite_eq_left hx
   refine ⟨fun x => if h : x ∈ U then L ⟨x, h⟩ else e, ?_, fun x hx => ?_, ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
-    exact L.continuous.congr fun x => (hs x x.2).symm
+    exact L.continuous.congr fun x => (hs x x.property).symm
   · beta_reduce; rw [hs x hx]; exact congrFun h2 ⟨x, hx⟩
   · beta_reduce; rw [hs a ha, h1]
 
@@ -103,7 +103,7 @@ theorem cov_plane {D : Set ℂ} (hD : IsOpen D) (d : D) :
     ∃ c : ℂ → D, IsCoveringMap c ∧ ∃ z, c z = d :=
   by
   by_cases h : Dᶜ.Nontrivial
-  · obtain ⟨P, hP, hc⟩ := exists_dcov hD h d.2
+  · obtain ⟨P, hP, hc⟩ := exists_dcov hD h d.property
     refine
       ⟨hc.maps.restrict ∘ (Homeomorph.unitBall : ℂ ≃ₜ ball (0 : ℂ) 1),
         (hc.isCov isOpen_ball hD).comp_homeomorph _,
@@ -122,8 +122,8 @@ theorem cov_plane {D : Set ℂ} (hD : IsOpen D) (d : D) :
   · have hu : ∀ z, z ∈ D ↔ z - a ≠ 0 := fun z => by
       rw [sub_ne_zero, ← not_iff_not, not_not, ← mem_compl_iff, h, mem_singleton_iff]
     let e : { z : ℂ // z ≠ 0 } ≃ₜ D :=
-      { toFun := fun z => ⟨z + a, (hu _).2 (by rw [add_sub_cancel_right]; exact z.2)⟩
-        invFun := fun z => ⟨z - a, (hu _).1 z.2⟩
+      { toFun := fun z => ⟨z + a, (hu _).2 (by rw [add_sub_cancel_right]; exact z.property)⟩
+        invFun := fun z => ⟨z - a, (hu _).1 z.property⟩
         left_inv := fun z => Subtype.ext (add_sub_cancel_right _ _)
         right_inv := fun z => Subtype.ext (sub_add_cancel _ _)
         continuous_toFun := by fun_prop
@@ -131,7 +131,7 @@ theorem cov_plane {D : Set ℂ} (hD : IsOpen D) (d : D) :
     refine
       ⟨_, Complex.isCoveringMap_exp.homeomorph_comp e, Complex.log (d - a), Subtype.ext ?_⟩
     change Complex.exp (Complex.log (d - a)) + a = d
-    rw [Complex.exp_log ((hu _).1 d.2), sub_add_cancel]
+    rw [Complex.exp_log ((hu _).1 d.property), sub_add_cancel]
 
 /-- `X` is a covering of an open subset of the plane -/
 def PlaneCov (X : Type*) [TopologicalSpace X] : Prop :=
@@ -168,12 +168,12 @@ theorem exists_univ {X : Type*} [TopologicalSpace X] (hX : PlaneCov X) {Y : Set 
   have hr : IsCoveringMap r := hc.of_comp_eq hπ r.continuous r2
   -- the preimage of `Y`
   have hO : IsOpen (r ⁻¹' Y) := hY.preimage r.continuous
-  obtain ⟨p, hp, -⟩ := cov_plane hO ⟨z, by rw [mem_preimage, r1]; exact y.2⟩
+  obtain ⟨p, hp, -⟩ := cov_plane hO ⟨z, by rw [mem_preimage, r1]; exact y.property⟩
   have hq := cov_comp (lsc_of_loc (hψ.comp hY.isOpenEmbedding_subtypeVal.isLocalHomeomorph))
       hp (hr.restrictPreimage Y)
   refine ⟨_, hq, fun y' => ?_⟩
   let γ := PathConnectedSpace.somePath ((Y.restrictPreimage r ∘ p) 0) y'
-  refine ⟨hq.liftPath γ 0 γ.source 1, ?_⟩
-  exact (congrFun (hq.liftPath_lifts γ 0 γ.source) 1).trans γ.target
+  refine ⟨hq.liftPath γ.toContinuousMap 0 γ.source 1, ?_⟩
+  exact (congrFun (hq.liftPath_lifts γ.toContinuousMap 0 γ.source) 1).trans γ.target
 
 end MLC.Uz

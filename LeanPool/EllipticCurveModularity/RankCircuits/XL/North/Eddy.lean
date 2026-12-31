@@ -40,7 +40,7 @@ lemma primitive_norm_pow {n : ℕ} (hn : n ≠ 0) {z : QL p}
     apply Finset.prod_congr rfl
     intro y hy
     rw [eval_sub, eval_X, eval_C, norm_sub_rev 1]
-    have ne := pow_ne_zero (k+1) p.2.ne_zero
+    have ne := pow_ne_zero (k+1) p.property.ne_zero
     replace hy := (mem_primitiveRoots (Nat.pos_of_ne_zero ne)).mp hy
     exact le_antisymm (primitive_dist_le p ne hy hz.pow_eq_one)
       (primitive_dist_le p ne hz hy.pow_eq_one)
@@ -52,7 +52,7 @@ lemma cycl_onto_mod (n : ℕ) (a : (ZMod ((p : ℕ) ^ n))ˣ) :
   · have : Subsingleton (ZMod ((p : ℕ)^0)) := by rw [pow_zero]; infer_instance
     exact ⟨1, Subgroup.one_mem _, Subsingleton.elim ..⟩
   let z := via p (zeta ((p : ℕ)^n))
-  have hz : IsPrimitiveRoot z ((p : ℕ)^n) := via_primitive p (pow_ne_zero _ p.2.ne_zero)
+  have hz : IsPrimitiveRoot z ((p : ℕ)^n) := via_primitive p (pow_ne_zero _ p.property.ne_zero)
   let f (a : (ZMod ((p : ℕ)^n))ˣ) := z ^ a.val.val - 1
   have h (g) (_ : g ∈ inertia p) : ∃ a, f a = g (z-1) := by
     rw [map_sub, map_one, cycl_pow_loc p p g hz.pow_eq_one]
@@ -67,7 +67,7 @@ lemma cycl_onto_inertia (x : ℤ_[p]ˣ) : ∃ g ∈ inertia p, cycl p (loc p g) 
     PadicInt.toZModPow n (cycl p (loc p g) : ℤ_[p]) = PadicInt.toZModPow n (x : ℤ_[p])}
   have hc (n) : IsClosed (T n) := isClosed_eq ((continuous_toZModPow n).comp
     (Units.continuous_val.comp
-        ((continuous_cycl p).comp ((continuous_loc p).comp continuous_subtype_val))))
+        ((continuous_cycl p).comp ((continuous_loc p).comp continuous_subtypeVal))))
     continuous_const
   have hm : Antitone T := by
     intro m n d g (hg : _ = _)
@@ -79,7 +79,7 @@ lemma cycl_onto_inertia (x : ℤ_[p]ˣ) : ∃ g ∈ inertia p, cycl p (loc p g) 
   obtain ⟨g,hg⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed T
       hm.directed_ge
     hne (fun i => (hc i).isCompact) hc
-  exact ⟨g,g.2, Units.ext (PadicInt.ext_of_toZModPow.mp (Set.mem_iInter.mp hg))⟩
+  exact ⟨g,g.property, Units.ext (PadicInt.ext_of_toZModPow.mp (Set.mem_iInter.mp hg))⟩
 
 lemma small_root_p_one {z : QL p} (hz : z ^ (p : ℕ) = 1) : small p z = 1 := by
   apply frobenius_inj (kL p) p
@@ -87,11 +87,11 @@ lemma small_root_p_one {z : QL p} (hz : z ^ (p : ℕ) = 1) : small p z = 1 := by
 
 lemma cycl₁_hue {z : QL p} (hz : IsPrimitiveRoot z p) (g : GLoc p) :
     algebraMap (ZMod p) (kL p) (cycl₁ p (loc p g) : ZMod p) = hue p g (z - 1) := by
-  have hn : z - 1 ≠ 0 := sub_ne_zero.mpr (hz.ne_one p.2.one_lt)
+  have hn : z - 1 ≠ 0 := sub_ne_zero.mpr (hz.ne_one p.property.one_lt)
   let a := (cycl₁ p (loc p g) : ZMod p)
   have he : g (z-1) / (z-1) = ∑ i ∈ Finset.range a.val, z^i := by
     rw [div_eq_iff hn, map_sub, map_one, geom_sum_mul, cycl₁_pow_loc p p g hz.pow_eq_one]
-  let Z := OL.mk z (norm_of_root p p.2.ne_zero hz.pow_eq_one).le
+  let Z := OL.mk z (norm_of_root p p.property.ne_zero hz.pow_eq_one).le
   have ze : (Z : QL p) = z := OL.coe_mk ..
   have redZ : red p Z = 1 := by rw [← small_coe, ze, small_root_p_one p hz.pow_eq_one]
   rw [hue, he, ← ze]
@@ -101,29 +101,29 @@ lemma cycl₁_hue {z : QL p} (hz : IsPrimitiveRoot z p) (g : GLoc p) :
   rw [← map_natCast (algebraMap (ZMod p) (kL p)), ZMod.natCast_zmod_val]
 
 lemma cycl₁_wild {g : GLoc p} (hg : g ∈ wild p) : cycl₁ p (loc p g) = 1 := by
-  have hz := via_primitive p p.2.ne_zero
+  have hz := via_primitive p p.property.ne_zero
   refine Units.ext ((algebraMap (ZMod p) (kL p)).injective ?_)
   rw [Units.val_one,map_one,cycl₁_hue p hz]
-  exact wild_iff_hue.mp hg _ (sub_ne_zero.mpr (hz.ne_one p.2.one_lt))
+  exact wild_iff_hue.mp hg _ (sub_ne_zero.mpr (hz.ne_one p.property.one_lt))
 
 lemma cycl₁_inertia {g : GLoc p} (hg : g ∈ inertia p) :
     algebraMap (ZMod p) (kL p) (cycl₁ p (loc p g) : ZMod p) =
       small p (via p (zeta ((p : ℕ)-1))) ^ (tame p ((p : ℕ)-1) g).val := by
-  have hz := via_primitive p p.2.ne_zero
+  have hz := via_primitive p p.property.ne_zero
   have hn : ¬(p : ℕ) ∣ (p : ℕ)-1 := by simpa using tame_degree p (d := 1) one_pos
   rw [cycl₁_hue p hz, hue_formula hg hn (m := 1), zpow_one]
-  simpa [Nat.totient_prime p.2] using primitive_norm_pow p (n := 1) one_ne_zero
+  simpa [Nat.totient_prime p.property] using primitive_norm_pow p (n := 1) one_ne_zero
     (z := via p (zeta p)) (by simpa)
 
 variable {p} {q : Nat.Primes}
 
 lemma other_ndvd (ne : p ≠ q) (n : ℕ) : ¬(q : ℕ) ∣ (p : ℕ)^n :=
   fun hd => ne (Subtype.ext
-      (((Nat.prime_dvd_prime_iff_eq q.2 p.2).mp (q.2.dvd_of_dvd_pow hd))).symm)
+      (((Nat.prime_dvd_prime_iff_eq q.property p.property).mp (q.property.dvd_of_dvd_pow hd))).symm)
 
 lemma cycl_unram (ne : p ≠ q) {g : GLoc q} (hg : g ∈ inertia q) : cycl p (loc q g) = 1 := by
   refine Units.ext (cycl_ext p _ 1 fun n => ?_)
-  have hz := (primitive_zeta (pow_ne_zero n p.2.ne_zero)).pow_eq_one
+  have hz := (primitive_zeta (pow_ne_zero n p.property.ne_zero)).pow_eq_one
   rw [map_one, root_one hz]
   apply (via q).injective
   rw [via_loc]
@@ -132,7 +132,7 @@ lemma cycl_unram (ne : p ≠ q) {g : GLoc q} (hg : g ∈ inertia q) : cycl p (lo
 lemma Froben.cycl_action {g : GLoc q} (hg : Froben q g) (ne : p ≠ q) :
     (cycl p (loc q g) : ℤ_[p]) = (q : ℕ) := by
   refine cycl_ext p _ _ fun n => ?_
-  have hz := (primitive_zeta (pow_ne_zero n p.2.ne_zero)).pow_eq_one
+  have hz := (primitive_zeta (pow_ne_zero n p.property.ne_zero)).pow_eq_one
   apply (via q).injective
   rw [via_loc,map_natCast,root_nat hz,map_pow]
   exact hg.root_action (by rw [← map_pow,hz,map_one]) (other_ndvd ne n)

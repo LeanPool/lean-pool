@@ -99,13 +99,13 @@ private theorem finite_stage [TopologicalSpace R] [IsTopologicalRing R] [Finite 
     (mb : B.mass = 1) (ib : ∀ x, Amp.point x * B = B)
     {f : R × R → ℂ} (hf : Continuous f)
     (fin : ∀ x y, Prod.map q q x = Prod.map q q y → f x = f y) :
-    B (fun x => f (traceDet x.1)) =
+    B (fun x => f (traceDet x.val)) =
       A (fun x => f (traceDet (bfold (GL2.map s) d x))) := by
   let J := spool (GL2.map t) × GL2 S
   let : Fintype J := Fintype.ofFinite _
   choose lift lifted fixed using able s t q hc link onto unit lift_unit
   let a (j : J) := lift j.2
-  let b (j : J) : spool (GL2.map s) := ⟨lift j.1, fixed _ j.1.2⟩
+  let b (j : J) : spool (GL2.map s) := ⟨lift j.1, fixed _ j.1.property⟩
   have per : ∀ x, t^[d] x = x := by
     rintro x; obtain ⟨x,rfl⟩ := onto x
     rw [← link.iterate_right d, hc]
@@ -197,7 +197,7 @@ theorem compact_loom {R : Type*} [NormedCommRing R] [IsUltrametricDist R]
     (A : Amp (GL2 R)) (B : Amp (spool (GL2.map s)))
     (ma : A.mass = 1) (ia : ∀ x, Amp.point x * A = A)
     (mb : B.mass = 1) (ib : ∀ x, Amp.point x * B = B) :
-    B.push (fun x => traceDet x.1) =
+    B.push (fun x => traceDet x.val) =
       A.push (fun x => traceDet (bfold (GL2.map s) d x)) := by
   have : IsUltrametricDist (R × R) := ⟨fun x y z => by
     simp only [Prod.dist_eq]

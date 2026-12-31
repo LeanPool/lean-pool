@@ -112,7 +112,7 @@ theorem rank_beamLowFiveHundred_le (ε : ℝ) (hε : 0 ≤ ε) :
         (Set.Iic 500) measurableSet_Iic := by
     rw [Submodule.span_le]
     rintro _ ⟨i, rfl⟩
-    exact (i : (beamLowFiveHundred ε)).2
+    exact (i : (beamLowFiveHundred ε)).property
   have hmain := beamPerturbed_finrank_le ε hε hle
   rw [hrank, finrank_beamTrial] at hmain
   exact hmain
@@ -201,12 +201,12 @@ def beamLowOperator (ε : ℝ) (hε : 0 ≤ ε) :
       Submodule.inclusion (beamLowFiveHundred_le_domain' ε hε))
     (fun x => selfAdjoint_maps_spectralSubspace (beamPerturbed ε)
       (beamPerturbed_isSelfAdjoint ε) measurableSet_Iic
-      ⟨(x : BeamL2), beamLowFiveHundred_le_domain ε hε x.2⟩ x.2)
+      ⟨(x : BeamL2), beamLowFiveHundred_le_domain ε hε x.property⟩ x.property)
 
 /-- The restriction acts by the ambient operator. -/
 theorem beamLowOperator_coe (ε : ℝ) (hε : 0 ≤ ε) (x : beamLowFiveHundred ε) :
     ((beamLowOperator ε hε x : beamLowFiveHundred ε) : BeamL2)
-      = (beamPerturbed ε) ⟨(x : BeamL2), beamLowFiveHundred_le_domain ε hε x.2⟩ :=
+      = (beamPerturbed ε) ⟨(x : BeamL2), beamLowFiveHundred_le_domain ε hε x.property⟩ :=
   rfl
 
 /-- The restriction is symmetric. -/
@@ -215,8 +215,8 @@ theorem beamLowOperator_isSymmetric (ε : ℝ) (hε : 0 ≤ ε) :
   intro x y
   exact (TauCeti.LinearPMap.isSymmetric_of_isSelfAdjoint
       (beamPerturbed_isSelfAdjoint ε))
-    ⟨(x : BeamL2), beamLowFiveHundred_le_domain ε hε x.2⟩
-    ⟨(y : BeamL2), beamLowFiveHundred_le_domain ε hε y.2⟩
+    ⟨(x : BeamL2), beamLowFiveHundred_le_domain ε hε x.property⟩
+    ⟨(y : BeamL2), beamLowFiveHundred_le_domain ε hε y.property⟩
 
 /-- **The orthonormal eigenbasis of the perturbed beam on its low spectral
 subspace.**  Two orthonormal eigenvectors `f 0`, `f 1` of `A + ε t`. -/
@@ -239,7 +239,7 @@ def beamLowEigenvalue (ε : ℝ) (hε : 0 ≤ ε) (hε100 : ε < 100) (k : Fin 2
 /-- The `k`-th eigenvector lies in the low spectral subspace. -/
 theorem beamLowEigenvector_mem (ε : ℝ) (hε : 0 ≤ ε) (hε100 : ε < 100) (k : Fin 2) :
     beamLowEigenvector ε hε hε100 k ∈ beamLowFiveHundred ε :=
-  (beamLowEigenbasis ε hε hε100 k).2
+  (beamLowEigenbasis ε hε hε100 k).property
 
 /-- The `k`-th eigenvector lies in the operator domain. -/
 theorem beamLowEigenvector_mem_domain (ε : ℝ) (hε : 0 ≤ ε) (hε100 : ε < 100) (k : Fin 2) :

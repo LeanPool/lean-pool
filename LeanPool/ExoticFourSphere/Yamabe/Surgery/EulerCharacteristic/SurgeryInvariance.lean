@@ -117,7 +117,7 @@ lemma embed (hs : IsOpen s) {f : Z → X} (hi : InjOn f s)
   rw [image_comp, isOpen_iff_mem_nhds]
   rintro _ ⟨_, ⟨z, hz, rfl⟩, rfl⟩
   exact TorusSurgery.localDiffeomorphismAt_image_mem (hl _ z.property)
-    (hs.isOpenMap_subtype_val.image_mem_nhds (hu.mem_nhds hz))
+    (hs.isOpenMap_subtypeVal.image_mem_nhds (hu.mem_nhds hz))
 
 variable {Y : Type} [TopologicalSpace Y] [Space Y] [T2Space X] [T2Space Y]
   {S : TorusSurgery X Z} {mark : X ≃ Y}

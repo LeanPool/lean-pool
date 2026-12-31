@@ -41,13 +41,13 @@ variable (G : Garden 2)
 
 /-- The branching nodes of a couple, tree by tree. -/
 def gbEquiv : GBranch G.tree ≃ TB (G.tree 0) ⊕ TB (G.tree 1) where
-  toFun b := if h : b.1.1 = 0 then .inl ⟨b.1.2, h ▸ b.2⟩ else
-    .inr ⟨b.1.2, by
-      have h1 : b.1.1 = 1 := by omega
-      exact h1 ▸ b.2⟩
+  toFun b := if h : b.val.1 = 0 then .inl ⟨b.val.2, h ▸ b.property⟩ else
+    .inr ⟨b.val.2, by
+      have h1 : b.val.1 = 1 := by omega
+      exact h1 ▸ b.property⟩
   invFun x := match x with
-    | .inl p => ⟨(0, p.1), p.2⟩
-    | .inr p => ⟨(1, p.1), p.2⟩
+    | .inl p => ⟨(0, p.val), p.property⟩
+    | .inr p => ⟨(1, p.val), p.property⟩
   left_inv b := by
     rcases b with ⟨⟨j, p⟩, hp⟩
     fin_cases j <;> rfl
@@ -65,12 +65,12 @@ theorem gbEquiv_one {p : TTree.Path} (h : p ∈ (G.tree 1).branching) :
 /-- **The time domain ℰ of a couple** (DH23 (defdomaine), L474): `0 < t_𝔫`, `t_{𝔫'} < t_𝔫` for a
 branching child `𝔫'`, `t_𝔫 < t` on `𝒯⁺` and `t_𝔫 < s` on `𝒯⁻`. -/
 def cplDom (t s : ℝ) : Set (GBranch G.tree → ℝ) :=
-  {τ | ∀ b, 0 < τ b ∧ τ b < (if b.1.1 = 0 then t else s) ∧
+  {τ | ∀ b, 0 < τ b ∧ τ b < (if b.val.1 = 0 then t else s) ∧
     ∀ b' : GBranch G.tree, b'.IsChildOf b → τ b' < τ b}
 
 /-- The phase `∏_𝔫 e^{πiζ_𝔫α_𝔫t_𝔫}`, with `ζ_𝔫 = nodeSign G.sig 𝔫`. -/
 noncomputable def cplPhase (α : Fin 2 × TTree.Path → ℝ) (τ : GBranch G.tree → ℝ) : ℂ :=
-  ∏ b : GBranch G.tree, cexp (π * I * (((nodeSign G.sig b.1 : ℤˣ) : ℤ) * α b.1 * τ b))
+  ∏ b : GBranch G.tree, cexp (π * I * (((nodeSign G.sig b.val : ℤˣ) : ℤ) * α b.val * τ b))
 
 /-- **The time coefficient of a couple** (DH21/DH23 (defcoefb2)). -/
 noncomputable def cplB (t s : ℝ) (α : Fin 2 × TTree.Path → ℝ) : ℂ :=
@@ -87,15 +87,15 @@ theorem cplDom_reindex (t s : ℝ) (σ : TB (G.tree 0) ⊕ TB (G.tree 1) → ℝ
   constructor
   · intro h
     refine ⟨fun p => ?_, fun p => ?_⟩
-    · have := h ⟨(0, p.1), p.2⟩
+    · have := h ⟨(0, p.val), p.property⟩
       simp only [gbEquiv_zero] at this
       refine ⟨this.1, by simpa using this.2.1, fun q ⟨i, hi⟩ => ?_⟩
-      have h2 := this.2.2 ⟨(0, q.1), q.2⟩ ⟨rfl, i, hi⟩
+      have h2 := this.2.2 ⟨(0, q.val), q.property⟩ ⟨rfl, i, hi⟩
       simpa [gbEquiv_zero] using h2
-    · have := h ⟨(1, p.1), p.2⟩
+    · have := h ⟨(1, p.val), p.property⟩
       simp only [gbEquiv_one] at this
       refine ⟨this.1, by simpa using this.2.1, fun q ⟨i, hi⟩ => ?_⟩
-      have h2 := this.2.2 ⟨(1, q.1), q.2⟩ ⟨rfl, i, hi⟩
+      have h2 := this.2.2 ⟨(1, q.val), q.property⟩ ⟨rfl, i, hi⟩
       simpa [gbEquiv_one] using h2
   · rintro ⟨h0, h1⟩ ⟨⟨j, p⟩, hp⟩
     fin_cases j
@@ -173,7 +173,7 @@ theorem not_isFlowerParent_of_plain {G : Garden 2} (hG : G.IsPlain) (b : GBranch
 /-- **Wave B's time domain is ℰ** for a couple in layer `0` with `t, s ≤ 1`. -/
 theorem kDomain_eq_cplDom (LG : LayeredGarden 2) (h0 : ∀ a, LG.layer a = 0)
     (hplain : LG.garden.IsPlain) {t s : ℝ} (ht1 : t ≤ 1) (hs1 : s ≤ 1) (s' : ℝ) :
-    kDomain LG (fun b => if b.1.1 = 0 then t else s) s' = cplDom LG.garden t s := by
+    kDomain LG (fun b => if b.val.1 = 0 then t else s) s' = cplDom LG.garden t s := by
   ext τ
   simp only [kDomain, cplDom, Set.mem_ofPred_eq, h0, Nat.cast_zero, zero_add]
   constructor
@@ -195,7 +195,7 @@ theorem phaseIntegral_eq {d : ℕ} (L γ δ : ℝ) {G : Garden 2} (hG : G.IsPlai
     funext τ
     unfold phaseProd cplPhase alphaOmega
     refine Finset.prod_congr rfl fun b _ => ?_
-    rw [dite_eq_left b.2, show (⟨b.1, b.2⟩ : GBranch G.tree) = b from rfl]
+    rw [dite_eq_left b.property, show (⟨b.val, b.property⟩ : GBranch G.tree) = b from rfl]
     congr 1
     push_cast
     simp only [Garden.sign, GBranch.toNode]

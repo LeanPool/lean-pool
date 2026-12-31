@@ -107,9 +107,9 @@ theorem ch_derivativeThresholds_eq_guardedSupport_event29
       ∀ x ∈ Icc (-(T + 2)) (T + 2), g x ≤ u x)
     (horder : ∀ t : Icc (-(T + 2)) (T + 2),
       chSupportLowerPath hk hU hV X t ≤
-        X ⟨0, by omega⟩ ⟨t.1, hU.trans t.2.1, t.2.2.trans hV⟩)
+        X ⟨0, by omega⟩ ⟨t.val, hU.trans t.property.1, t.property.2.trans hV⟩)
     (hupper : ∀ t : Icc (-(T + 2)) (T + 2),
-      X ⟨0, by omega⟩ ⟨t.1, hU.trans t.2.1, t.2.2.trans hV⟩ ≤ M)
+      X ⟨0, by omega⟩ ⟨t.val, hU.trans t.property.1, t.property.2.trans hV⟩ ≤ M)
     (ha : -M ≤ chSupportLowerPath hk hU hV X ⟨-(T + 2), le_rfl, by linarith⟩)
     (hb : -M ≤ chSupportLowerPath hk hU hV X ⟨T + 2, by linarith, le_rfl⟩) :
     (let a := -(T + 2)

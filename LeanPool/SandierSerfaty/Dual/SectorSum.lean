@@ -67,7 +67,7 @@ theorem integral_torusDomain_eq_sum_sector (ha : ∀ i j, a i - a j ∈ Γ → i
     (torusDomain_spec Γ).2 _ hFD F hper
   have hper' : ∀ (g : Γ) (x : ℂ), F (g +ᵥ x) = F x := fun g x => by
     have : g +ᵥ x = (g : ℂ) + x := rfl
-    rw [this, add_comm]; exact hper g g.2 x
+    rw [this, add_comm]; exact hper g g.property x
   have hint' : IntegrableOn F (voronoiRepresentatives Γ a) :=
     ((torusDomain_spec Γ).1.integrableOn_iff hFD hper').1 hint
   have hcell : ∀ i, IntegrableOn F (voronoiCell (periodicSites Γ a) (a i)) := fun i =>

@@ -153,13 +153,13 @@ theorem tendsto_cofinite_of_tendsto_norm_toPlane {ι : Type*} {l : Filter ι} {f
 theorem ae_tendsto_passageTime_floorPt_div {P : Measure Config} {μ : PlaneNorm}
     (hμ : IsShapeNorm P μ) (x : Plane) :
     ∀ᵐ ω ∂P, Tendsto (fun n : ℕ ↦ (passageTime ω 0 (floorPt ((n : ℝ) • x)) : ℝ) / n) atTop
-      (𝓝 (μ.1 x)) := by
+      (𝓝 (μ.val x)) := by
   rcases eq_or_ne x 0 with rfl | hx
   · refine ae_of_all _ fun ω ↦ ?_
     simp only [smul_zero, floorPt_zero, Shape.passageTime_self, NNReal.coe_zero, zero_div,
       map_zero]
     exact tendsto_const_nhds
-  obtain ⟨A, hA0, hA⟩ := Convex.exists_le_mul_norm μ.1
+  obtain ⟨A, hA0, hA⟩ := Convex.exists_le_mul_norm μ.val
   set z : ℕ → ℤ × ℤ := fun n ↦ floorPt ((n : ℝ) • x) with hz
   have hdist : ∀ n : ℕ, ‖toPlane (z n) - (n : ℝ) • x‖ ≤ 2 := fun n ↦
     norm_toPlane_floorPt_sub_le _
@@ -180,32 +180,32 @@ theorem ae_tendsto_passageTime_floorPt_div {P : Measure Config} {μ : PlaneNorm}
   have hzc : Tendsto z atTop cofinite := tendsto_cofinite_of_tendsto_norm_toPlane hnormtop
   filter_upwards [hμ] with ω hω
   set e : ℕ → ℝ := fun n ↦
-    |(passageTime ω 0 (z n) : ℝ) - μ.1 (toPlane (z n))| / ‖toPlane (z n)‖ with he_def
+    |(passageTime ω 0 (z n) : ℝ) - μ.val (toPlane (z n))| / ‖toPlane (z n)‖ with he_def
   have he : Tendsto e atTop (𝓝 0) := hω.comp hzc
   have hbound : ∀ᶠ n : ℕ in atTop,
-      ‖(passageTime ω 0 (z n) : ℝ) / n - μ.1 x‖ ≤ e n * (‖x‖ + 2) + 2 * A / n := by
+      ‖(passageTime ω 0 (z n) : ℝ) / n - μ.val x‖ ≤ e n * (‖x‖ + 2) + 2 * A / n := by
     filter_upwards [eventually_ge_atTop 1, hnormtop.eventually_gt_atTop 0] with n hn hpos
     have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
     have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
-    have hμz : |μ.1 (toPlane (z n)) - n * μ.1 x| ≤ 2 * A := by
-      have h := abs_sub_map_le_sub μ.1 (toPlane (z n)) ((n : ℝ) • x)
+    have hμz : |μ.val (toPlane (z n)) - n * μ.val x| ≤ 2 * A := by
+      have h := abs_sub_map_le_sub μ.val (toPlane (z n)) ((n : ℝ) • x)
       rw [map_smul_eq_mul, Real.norm_natCast] at h
       refine h.trans ((hA _).trans ?_)
       nlinarith [hdist n]
     have he0 : 0 ≤ e n := by positivity
-    have hT : |(passageTime ω 0 (z n) : ℝ) - μ.1 (toPlane (z n))| = e n * ‖toPlane (z n)‖ := by
+    have hT : |(passageTime ω 0 (z n) : ℝ) - μ.val (toPlane (z n))| = e n * ‖toPlane (z n)‖ := by
       rw [he_def, div_mul_cancel₀ _ hpos.ne']
-    have key : (passageTime ω 0 (z n) : ℝ) / n - μ.1 x =
-        (((passageTime ω 0 (z n) : ℝ) - μ.1 (toPlane (z n))) +
-          (μ.1 (toPlane (z n)) - n * μ.1 x)) / n := by
+    have key : (passageTime ω 0 (z n) : ℝ) / n - μ.val x =
+        (((passageTime ω 0 (z n) : ℝ) - μ.val (toPlane (z n))) +
+          (μ.val (toPlane (z n)) - n * μ.val x)) / n := by
       field_simp
       ring
     have hzn : ‖toPlane (z n)‖ ≤ n * (‖x‖ + 2) := by nlinarith [hup n]
     rw [Real.norm_eq_abs, key, abs_div, abs_of_pos hn0, div_le_iff₀ hn0]
-    calc |((passageTime ω 0 (z n) : ℝ) - μ.1 (toPlane (z n))) +
-          (μ.1 (toPlane (z n)) - n * μ.1 x)|
-        ≤ |(passageTime ω 0 (z n) : ℝ) - μ.1 (toPlane (z n))| +
-          |μ.1 (toPlane (z n)) - n * μ.1 x| := abs_add_le _ _
+    calc |((passageTime ω 0 (z n) : ℝ) - μ.val (toPlane (z n))) +
+          (μ.val (toPlane (z n)) - n * μ.val x)|
+        ≤ |(passageTime ω 0 (z n) : ℝ) - μ.val (toPlane (z n))| +
+          |μ.val (toPlane (z n)) - n * μ.val x| := abs_add_le _ _
       _ ≤ e n * (n * (‖x‖ + 2)) + 2 * A := by
           rw [hT]
           exact add_le_add (mul_le_mul_of_nonneg_left hzn he0) hμz
@@ -301,7 +301,7 @@ theorem lintegral_sq_passageTime_le (hP : IsIIDWeights P F) (z : ℤ × ℤ) :
   calc ∫⁻ ω, (passageTime ω 0 z : ℝ≥0∞) ^ 2 ∂P
       ≤ ∫⁻ ω, ((H ω : ℝ≥0∞) + V ω) ^ 2 ∂P := lintegral_mono fun ω ↦ by
         gcongr
-        exact_mod_cast hpt ω
+        exact (ENNReal.coe_le_coe.mpr (hpt ω)).trans_eq (ENNReal.coe_add _ _)
     _ ≤ ∫⁻ ω, 4 * ((H ω : ℝ≥0∞) ^ 2 + (V ω : ℝ≥0∞) ^ 2) ∂P :=
         lintegral_mono fun ω ↦ Shape.add_sq_le_four_mul _ _
     _ = 4 * (∫⁻ ω, (H ω : ℝ≥0∞) ^ 2 ∂P + ∫⁻ ω, (V ω : ℝ≥0∞) ^ 2 ∂P) := by
@@ -365,7 +365,7 @@ for every `x ∈ ℝ²`, `E T(0, ⌊n x⌋) / n → μ(x)`. -/
 theorem tendsto_integral_passageTime_floorPt_div {P : Measure Config} [IsProbabilityMeasure P]
     (hP : AssumptionA1 P) {μ : PlaneNorm} (hμ : IsShapeNorm P μ) (x : Plane) :
     Tendsto (fun n : ℕ ↦ (∫ ω, (passageTime ω 0 (floorPt ((n : ℝ) • x)) : ℝ) ∂P) / n) atTop
-      (𝓝 (μ.1 x)) := by
+      (𝓝 (μ.val x)) := by
   obtain ⟨F, hF1, hiid, -, hmom⟩ := hP
   have hK : 8 * ((⌈‖x‖⌉₊ + 1 : ℕ) : ℝ≥0∞) ^ 2 *
       (9 ^ 6 * ∫⁻ ω, (Shape.minEdge ω : ℝ≥0∞) ^ 2 ∂P) ≠ ∞ :=
@@ -373,7 +373,7 @@ theorem tendsto_integral_passageTime_floorPt_div {P : Measure Config} [IsProbabi
       (ENNReal.pow_ne_top (ENNReal.natCast_ne_top _)))
       (ENNReal.mul_ne_top (by norm_num) hmom.ne)
   have h := tendsto_integral_of_ae_tendsto (P := P)
-    (f := fun n ω ↦ (passageTime ω 0 (floorPt ((n : ℝ) • x)) : ℝ) / n) (c := μ.1 x)
+    (f := fun n ω ↦ (passageTime ω 0 (floorPt ((n : ℝ) • x)) : ℝ) / n) (c := μ.val x)
     (fun n ↦ ((Shape.measurable_passageTime_real _ _).div_const _).aestronglyMeasurable) hK
     (lintegral_sq_passageTime_floorPt_div_le hiid x) (ae_tendsto_passageTime_floorPt_div hμ x)
   exact h.congr fun n ↦ integral_div _ _
@@ -384,7 +384,7 @@ theorem exists_isShapeNorm_tendsto (P : Measure Config) [IsProbabilityMeasure P]
     (hP : AssumptionA1 P) :
     ∃ μ : PlaneNorm, IsShapeNorm P μ ∧ ∀ x : Plane,
       Tendsto (fun n : ℕ ↦ (∫ ω, (passageTime ω 0 (floorPt ((n : ℝ) • x)) : ℝ) ∂P) / n) atTop
-        (𝓝 (μ.1 x)) := by
+        (𝓝 (μ.val x)) := by
   obtain ⟨μ, hμ⟩ := AhlbergHoffman.exists_isShapeNorm P hP
   exact ⟨μ, hμ, fun x ↦ tendsto_integral_passageTime_floorPt_div hP hμ x⟩
 

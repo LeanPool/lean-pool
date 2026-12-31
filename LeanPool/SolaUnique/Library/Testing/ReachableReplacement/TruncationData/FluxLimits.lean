@@ -215,7 +215,7 @@ theorem RR4_trunc_shift {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} 
     filter_upwards [Lp.coeFn_add (w : SobolevSpace Ω p).grad (t • (z : SobolevSpace Ω p).grad),
       Lp.coeFn_smul t (z : SobolevSpace Ω p).grad] with x h1 h2
     rw [h1, Pi.add_apply, h2, Pi.smul_apply]
-  refine ⟨⟨Pt, RR4_truncW_mem_zero k hk (w + t • z).2 hPt⟩, ?_, ?_⟩
+  refine ⟨⟨Pt, RR4_truncW_mem_zero k hk (w + t • z).property hPt⟩, ?_, ?_⟩
   · filter_upwards [hPt.1, hval] with x h1 h2
     rw [h1, h2]
   · filter_upwards [hPt.2, hval, hgr] with x h1 h2 h3
@@ -296,7 +296,7 @@ theorem RR4_integrable_dot_bdd {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     → ℝ)
     (hφ : Problem.dirichlet.IsSmoothTest Ω φ) : C₀(↥(Problem.dirichlet.carrier Ω), ℝ) where
   toFun := fun x => φ x
-  continuous_toFun := hφ.1.continuous.comp continuous_subtype_val
+  continuous_toFun := hφ.1.continuous.comp continuous_subtypeVal
   zero_at_infty' := by
     have hψcs : HasCompactSupport (fun x : Problem.dirichlet.carrier Ω => φ x) := by
       have hT : IsCompact (Subtype.val ⁻¹' tsupport φ : Set (Problem.dirichlet.carrier Ω)) := by
@@ -304,7 +304,7 @@ theorem RR4_integrable_dot_bdd {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
         convert hφ.2.1.isCompact using 1
         exact Set.inter_eq_right.2 hφ.2.2
       exact hT.of_isClosed_subset (isClosed_tsupport _)
-        (tsupport_comp_subset_preimage φ continuous_subtype_val)
+        (tsupport_comp_subset_preimage φ continuous_subtypeVal)
     exact hψcs.is_zero_at_infty
 
 theorem RR4_testC0_apply {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (φ : (Fin n → ℝ) → ℝ)
@@ -347,7 +347,7 @@ theorem RR4_energy_lin {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [
     integral_nonneg_of_ae (hcoer.mono fun x hx => hx.1)
   refine ⟨2 / c₀ * (M + (∫ x in (Ω : Set (Fin n → ℝ)), a₀ x) + K),
     fun j m hm Z hZ hm1 => ?_⟩
-  obtain ⟨h1, h2, h3, h4⟩ := hv j ⟨Z, RR4_truncW_mem_zero m hm (v j).2 hZ⟩
+  obtain ⟨h1, h2, h3, h4⟩ := hv j ⟨Z, RR4_truncW_mem_zero m hm (v j).property hZ⟩
   have hen := hE a a₀ ha₀ hcoer m hm _ Z hZ (g j) (F j) (hgi j) (hFm j).1 h1 h2 h3 h4
   have e1 := mul_le_mul_of_nonneg_left (hM j) hm.le
   have e2 := mul_le_mul_of_nonneg_left (hFm j).2 hK0
@@ -667,7 +667,8 @@ theorem RR4_limit_mu {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (by positivity)
   refine ⟨K, fun k hk hKk W hW => ?_⟩
   choose z hz using fun j => (exists_truncation k hk (v j : SobolevSpace Ω p)).exists
-  let Z : ℕ → zeroTraceSubspace Ω p := fun j => ⟨z j, RR4_truncW_mem_zero k hk (v j).2 (hz j)⟩
+  let Z : ℕ → zeroTraceSubspace Ω p := fun j => ⟨z j,
+      RR4_truncW_mem_zero k hk (v j).property (hz j)⟩
   obtain ⟨T', -, C, hC⟩ := RR4_trunc_limit hΩ hp a hc₀ ha₀ hcoer u v g F hgi hM hFm hv hlim k hk
   have hCg : ∀ j, ‖(Z j : SobolevSpace Ω p).grad‖ ≤ C := fun j =>
     (WithLp.norm_snd_le _ ((Z j : SobolevSpace Ω p) : WithLp (ENNReal.ofReal p)

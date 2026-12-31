@@ -226,7 +226,7 @@ omit [CompleteSpace G] [CompleteSpace H] [CompleteSpace V] in
 theorem Rotate.of_segment
     (h : ∀ t ∈ Set.Icc (0 : ℝ) 1, SplitQuot i (slide p q t))
     (hk : CompactOperator (q - p)) : Rotate i p q := by
-  refine ⟨⟨⟨_, (continuous_slide p q).comp continuous_subtype_val⟩,
+  refine ⟨⟨⟨_, (continuous_slide p q).comp continuous_subtypeVal⟩,
     slide_zero p q, slide_one p q⟩, fun t => ⟨h t t.property, ?_⟩⟩
   have : p - slide p q t = (-(t : ℝ)) • (q - p) := by
     rw [slide, sub_smul, one_smul, smul_sub, neg_smul, neg_smul]

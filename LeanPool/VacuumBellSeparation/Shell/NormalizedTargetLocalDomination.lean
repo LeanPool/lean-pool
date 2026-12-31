@@ -44,8 +44,8 @@ structure ControlledContourPatch (θ : ℝ) where
   coefficient_pos : 0 < coefficient
   coefficient_lt_top : coefficient < ∞
   integral_bound : ∀ t : ℝ, ∀ F : ComplexSpacetime → ℝ≥0∞, Measurable F →
-    coefficient * (∫⁻ z in {z : complexShell t | (t, z.1) ∈ neighborhood},
-      F z.1 ∂inducedRegularShellVolume t) ≤
+    coefficient * (∫⁻ z in {z : complexShell t | (t, z.val) ∈ neighborhood},
+      F z.val ∂inducedRegularShellVolume t) ≤
       ∫⁻ y, physicalContourCutoffWeight t θ (32 / Real.sin θ) frame F y
         ∂(smoothBallProbability (Fin 6 → ℝ) radius radius_pos).prod (oneParticleMeasure t)
 
@@ -97,7 +97,7 @@ theorem normalizedTarget_finite_contourPatches {θ : ℝ} (hθ : 0 < Real.sin θ
     ∃ N : ℕ, 0 < N ∧ ∃ D : Fin N → ControlledContourPatch θ,
       normalizedTarget ⊆ ⋃ i, (D i).neighborhood := by
   classical
-  choose D hD using fun x : normalizedTarget => normalizedTarget_exists_contourPatch hθ x.2
+  choose D hD using fun x : normalizedTarget => normalizedTarget_exists_contourPatch hθ x.property
   obtain ⟨s, hs⟩ := normalizedTarget_finite_subcover (fun x => (D x).neighborhood)
     (fun x => (D x).isOpen_neighborhood) (fun x hx => mem_iUnion.mpr ⟨⟨x, hx⟩, hD ⟨x, hx⟩⟩)
   have hsne : s.Nonempty := by
@@ -106,7 +106,7 @@ theorem normalizedTarget_finite_contourPatches {θ : ℝ} (hθ : 0 < Real.sin θ
     obtain ⟨his, _⟩ := mem_iUnion.mp hi
     exact ⟨i, his⟩
   let e := (Fintype.equivFin {i // i ∈ s}).symm
-  refine ⟨Fintype.card {i // i ∈ s}, ?_, fun i => D (e i).1, ?_⟩
+  refine ⟨Fintype.card {i // i ∈ s}, ?_, fun i => D (e i).val, ?_⟩
   · have : Nonempty {i // i ∈ s} := ⟨⟨hsne.choose, hsne.choose_spec⟩⟩
     exact Fintype.card_pos
   · intro x hx

@@ -12,6 +12,7 @@ public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 import LeanPool.BrauerGroupNew.AlgClosedUnion
 public import LeanPool.BrauerGroupNew.CentralSimple
 import LeanPool.BrauerGroupNew.LemmasAboutSimpleRing
+public import LeanPool.BrauerGroupNew.Mathlib.RingTheory.MatrixAlgebra
 import LeanPool.BrauerGroupNew.Mathlib.RingTheory.TwoSidedIdeal.Operations
 import LeanPool.BrauerGroupNew.TwoSidedIdeal
 public import LeanPool.BrauerGroupNew.Wedderburn
@@ -23,6 +24,7 @@ import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.Order.Int.ConditionallyCompleteOrder
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 import Mathlib.RingTheory.SimpleRing.Matrix
+public import Mathlib.RingTheory.TensorProduct.Finite
 import Mathlib.Topology.Algebra.InfiniteSum.Order
 import Mathlib.Topology.MetricSpace.Bounded
 
@@ -181,7 +183,7 @@ theorem CSA_iff_exist_split (k_bar : Type u) [Field k_bar] [Algebra k k_bar]
         Nonempty (L ⊗[k] A ≃ₐ[L] Matrix (Fin n) (Fin n) L) := by
   constructor
   · rintro ⟨_, _⟩
-    have := hk_bar.1
+    have := hk_bar.isAlgClosed
     obtain ⟨n, hn, ⟨iso⟩⟩ := simple_eq_matrix_algClosed k_bar (k_bar ⊗[k] A)
     refine ⟨n, hn, ?_⟩
     use lemmaTto.ℒℒ n k k_bar A iso
@@ -196,7 +198,7 @@ theorem CSA_iff_exist_split (k_bar : Type u) [Field k_bar] [Algebra k k_bar]
 lemma dim_is_sq (k_bar : Type u) [Field k_bar] [Algebra k k_bar] [hk_bar : IsAlgClosure k k_bar]
     [Algebra.IsCentral k A] [IsSimpleRing A] [FiniteDimensional k A] :
     IsSquare (Module.finrank k A) := by
-  have := hk_bar.1
+  have := hk_bar.isAlgClosed
   obtain ⟨n, _, ⟨iso⟩⟩ := simple_eq_matrix_algClosed k_bar (k_bar ⊗[k] A)
   refine ⟨n, ?_⟩
   have := Module.finrank_matrix k_bar k_bar (Fin n) (Fin n)
@@ -233,7 +235,7 @@ def isSplit (L : Type u) [Field L] [Algebra k L] : Prop :=
 def splitByAlgClosure (A : CSA k) : split k A k_bar where
   n := deg k k_bar A
   iso := by
-    haveI := hk_bar.1
+    haveI := hk_bar.isAlgClosed
     choose n _ iso using simple_eq_matrix_algClosed k_bar (k_bar ⊗[k] A)
     have iso' := iso.some; clear iso
     have e : Matrix (Fin n) (Fin n) k_bar ≃ₐ[k_bar] Matrix (Fin (deg k k_bar A))
@@ -255,32 +257,14 @@ def extensionOverSplit (A : CSA k) (L L' : Type u) [Field L] [Field L'] [Algebra
   n := deg k k_bar A
   iso := by
     obtain ⟨n, iso⟩ := hA
-    let e1 : L' ⊗[k] A ≃ₐ[L] L' ⊗[L] (L ⊗[k] A) := {
-      __ := absorbEqv k L L' A
-      commutes' _ := rfl
-    }
+    let e1 := (absorbEqv k L L' A).restrictScalars L
     let e2 := e1.trans <| Algebra.TensorProduct.congr .refl iso
-    let e3 : L' ⊗[k] A ≃ₐ[L'] L' ⊗[L] Matrix (Fin n) (Fin n) L := {
-      __ := e2
-      commutes' := fun l' => by
-        simp only [AlgEquiv.toEquiv_eq_coe, Algebra.TensorProduct.algebraMap_apply,
-          Algebra.algebraMap_self, RingHom.id_apply, Equiv.toFun_as_coe, EquivLike.coe_coe]
-        simp only [AlgEquiv.toEquiv_eq_coe, AlgEquiv.trans_apply, Algebra.TensorProduct.congr_apply,
-          AlgEquiv.refl_toAlgHom, e2, e1]
-        erw [absorbEqv_apply, Algebra.TensorProduct.map_tmul]
-        simp only [AlgHom.coe_id, id_eq, Algebra.TensorProduct.one_def.symm, map_one]
-    }
-    let e4 : L' ⊗[L] Matrix (Fin n) (Fin n) L ≃ₐ[L'] Matrix (Fin n) (Fin n) L' := {
-      __ := matrixEquivTensor _ _ _|>.symm
-      commutes' := fun l' ↦ by
-        simp only [AlgEquiv.toEquiv_eq_coe, Algebra.TensorProduct.algebraMap_apply,
-          Algebra.algebraMap_self, RingHom.id_apply, Equiv.toFun_as_coe, EquivLike.coe_coe,
-          matrixEquivTensor_apply_symm, Matrix.map]
-        ext i j
-        obtain rfl | hij := eq_or_ne i j
-        · simp [Matrix.one_apply_eq, Algebra.algebraMap_eq_smul_one, Matrix.smul_apply]
-        · simp [hij, Matrix.one_apply_ne, Algebra.algebraMap_eq_smul_one]
-    }
+    let e3 : L' ⊗[k] A ≃ₐ[L'] L' ⊗[L] Matrix (Fin n) (Fin n) L :=
+      AlgEquiv.ofCommutes e2.toRingEquiv fun l' ↦ by
+        change e2 (l' ⊗ₜ[k] (1 : A)) = l' ⊗ₜ[L] (1 : Matrix (Fin n) (Fin n) L)
+        simp [e2, e1, AlgEquiv.restrictScalars_apply, absorbEqv_apply,
+          ← Algebra.TensorProduct.one_def]
+    let e4 := (matrixEquivTensor' (Fin n) L L').symm
     let e5 : n = deg k k_bar A := by
       have := deg_sq_eq_dim k k_bar A
       rw [pow_two] at this

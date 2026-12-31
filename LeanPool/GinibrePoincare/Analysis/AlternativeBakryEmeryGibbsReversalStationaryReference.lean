@@ -76,7 +76,7 @@ theorem bakryEmeryGibbs_completed_product_killed_action_reverse {Ω : Type*} [Me
         (ginibreHamiltonianOUCoordinateAssembly n x.1,
           ginibreBrownianFullContinuousNoise n (fun i t y => B i t y.2) ((n : ℝ)^2) x)
     ((Q.map A).withDensity (bakryEmeryGibbsKilledOUAction W T R)).map
-      (fun x => x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.property)) =
+      (fun x => x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.val_nonneg)) =
       (Q.map A).withDensity (bakryEmeryGibbsKilledOUAction W T R) := by
   let γ := Measure.pi (fun _ : Fin n × Fin 2 => gaussianReal 0 (1/2))
   let ν := γ.prod P
@@ -103,7 +103,7 @@ theorem bakryEmeryGibbs_completed_product_killed_action_reverse {Ω : Type*} [Me
     (ginibreCompletedProduct_initial_noise_independent γ P).comp measurable_id hm
   exact invariant_measure_withDensity_of_invariant_weight _ _
     (ContinuousMap.continuous_precomp (ginibreHamiltonianCompactReverseTime T
-        T.property)).measurable
+        T.val_nonneg)).measurable
     (ginibreHamiltonian_actual_stationary_OU_horizon_reverse hn ((n : ℝ)^2) (sq_nonneg _) Q Bc hBc Z
         hZ hiZ hiBc hind T) _
     (bakryEmeryGibbsKilledOUAction_measurable W hW T R)

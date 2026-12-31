@@ -50,19 +50,19 @@ windows, by `eventually_sheetMelonMeetingReadout` and
 private theorem eventually_false_meeting_has_disjoint_paths (a : SheetMeetingIndex) :
     ∀ᶠ n : ℕ in atTop, ∃
       (hg₁ : airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩
-        ((a.1.1 : ℝ) - (a.1.2.2.2 : ℝ)⁻¹) ≤
-          rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.1.2.1 : ℝ))
+        ((a.val.1 : ℝ) - (a.val.2.2.2 : ℝ)⁻¹) ≤
+          rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.val.2.1 : ℝ))
       (hg₂ : airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩
-        ((a.1.1 : ℝ) + (a.1.2.2.2 : ℝ)⁻¹) ≤
-          rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.1.2.2.1 : ℝ)),
+        ((a.val.1 : ℝ) + (a.val.2.2.2 : ℝ)⁻¹) ≤
+          rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.val.2.2.1 : ℝ)),
       ∀ w : Fin (n + 1) → NonnegativePath,
         sheetMelonMeetingReadout n w a = false →
         ∃ (p : Path n (n + 1) ⟨(airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩
-          ((a.1.1 : ℝ) - (a.1.2.2.2 : ℝ)⁻¹),
-          rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.1.2.1 : ℝ)), hg₁⟩)
+          ((a.val.1 : ℝ) - (a.val.2.2.2 : ℝ)⁻¹),
+          rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.val.2.1 : ℝ)), hg₁⟩)
           (q : Path n (n + 1) ⟨(airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩
-          ((a.1.1 : ℝ) + (a.1.2.2.2 : ℝ)⁻¹),
-          rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.1.2.2.1 : ℝ)), hg₂⟩),
+          ((a.val.1 : ℝ) + (a.val.2.2.2 : ℝ)⁻¹),
+          rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.val.2.2.1 : ℝ)), hg₂⟩),
           HasJumpTimes p (greatestOptimizer (sheetMelonRows w) _) ∧
           HasJumpTimes q (greatestOptimizer (sheetMelonRows w) _) ∧ AdjacentDisjoint p q := by
   -- The readout is literal completed-graph membership on guarded windows.
@@ -72,27 +72,27 @@ private theorem eventually_false_meeting_has_disjoint_paths (a : SheetMeetingInd
   intro w hw
   have hnot : w ∉ sheetMelonMeetingAt
       ⟨(airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩
-        ((a.1.1 : ℝ) - (a.1.2.2.2 : ℝ)⁻¹),
-        rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.1.2.1 : ℝ)), hg₁⟩
+        ((a.val.1 : ℝ) - (a.val.2.2.2 : ℝ)⁻¹),
+        rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.val.2.1 : ℝ)), hg₁⟩
       ⟨(airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩
-        ((a.1.1 : ℝ) + (a.1.2.2.2 : ℝ)⁻¹),
-        rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.1.2.2.1 : ℝ)), hg₂⟩ ha hb := by
+        ((a.val.1 : ℝ) + (a.val.2.2.2 : ℝ)⁻¹),
+        rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.val.2.2.1 : ℝ)), hg₂⟩ ha hb := by
     intro hm
     have ht := (hread w).2 hm
     rw [hw] at ht
     contradiction
   -- Positive scale orders the two starts and preserves the terminal order.
   have hstart : airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩
-      ((a.1.1 : ℝ) - (a.1.2.2.2 : ℝ)⁻¹) ≤
+      ((a.val.1 : ℝ) - (a.val.2.2.2 : ℝ)⁻¹) ≤
       airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩
-      ((a.1.1 : ℝ) + (a.1.2.2.2 : ℝ)⁻¹) := by
+      ((a.val.1 : ℝ) + (a.val.2.2.2 : ℝ)⁻¹) := by
     unfold airySheetPhysicalStart
-    have hm : (0 : ℝ) ≤ (a.1.2.2.2 : ℝ)⁻¹ := by positivity
+    have hm : (0 : ℝ) ≤ (a.val.2.2.2 : ℝ)⁻¹ := by positivity
     have hs : 0 ≤ ((⟨n + 1, Nat.succ_pos n⟩ : ℕ+) : ℝ) ^ (-(1 / 3 : ℝ)) := by positivity
     exact mul_le_mul_of_nonneg_right (by linarith) hs
-  have hend : rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.1.2.1 : ℝ) ≤
-      rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.1.2.2.1 : ℝ) := by
-    have hyz : (a.1.2.1 : ℝ) < (a.1.2.2.1 : ℝ) := by exact_mod_cast a.2.2.1
+  have hend : rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.val.2.1 : ℝ) ≤
+      rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ (a.val.2.2.1 : ℝ) := by
+    have hyz : (a.val.2.1 : ℝ) < (a.val.2.2.1 : ℝ) := by exact_mod_cast a.property.2.1
     exact (rescaledMelonTime_strictMono ⟨n + 1, Nat.succ_pos n⟩ hyz).le
   exact not_meeting_implies_adjacentDisjoint w _ _ hstart hend hnot
 
@@ -124,15 +124,15 @@ private theorem continuous_sheetMeetingCoordinate (a : SheetMeetingIndex) :
 private theorem eventually_sheetMeeting_failure_le_closeProb
     (β : ProbabilityMeasure SheetBrownianEnvironment) (a : SheetMeetingIndex) :
     ∀ᶠ k : ℕ in atTop, (jointLaw(β) (k + 1)).toMeasure {q | q.2.2.2 a = false} ≤
-      closeProb(β, (a.1.1 : ℝ), (a.1.2.1 : ℝ), (a.1.2.2.1 : ℝ), (a.1.2.2.2 : ℝ)⁻¹, k) := by
+      closeProb(β, (a.val.1 : ℝ), (a.val.2.1 : ℝ), (a.val.2.2.1 : ℝ), (a.val.2.2.2 : ℝ)⁻¹, k) := by
   -- The close-path probability at k uses k+2 rows, the readout at k+1.
   filter_upwards [(tendsto_add_atTop_nat 1).eventually
     (eventually_false_meeting_has_disjoint_paths a)] with k hk
   obtain ⟨hg₁, hg₂, hpaths⟩ := hk
-  let x : ℝ := a.1.1
-  let y : ℝ := a.1.2.1
-  let z : ℝ := a.1.2.2.1
-  let ε : ℝ := (a.1.2.2.2 : ℝ)⁻¹
+  let x : ℝ := a.val.1
+  let y : ℝ := a.val.2.1
+  let z : ℝ := a.val.2.2.1
+  let ε : ℝ := (a.val.2.2.2 : ℝ)⁻¹
   let h : ℝ := 2 * ((k + 2 : ℕ) : ℝ) ^ (-(1 : ℝ) / 3)
   let N : ℕ+ := ⟨k + 1 + 1, Nat.succ_pos (k + 1)⟩
   -- Match the guarded windows using the same physical scale.
@@ -154,7 +154,7 @@ private theorem eventually_sheetMeeting_failure_le_closeProb
     dsimp [ε]
     exact inv_pos.mpr (by exact_mod_cast a.property.2.2.1)
   have hεx : ε < x := by
-    have hcast : (((a.1.2.2.2 : ℚ)⁻¹ : ℚ) : ℝ) < (a.1.1 : ℝ) :=
+    have hcast : (((a.val.2.2.2 : ℚ)⁻¹ : ℚ) : ℝ) < (a.val.1 : ℝ) :=
       (Rat.cast_lt (K := ℝ)).2 a.property.2.2.2
     simpa only [Rat.cast_inv, Rat.cast_natCast] using hcast
   have hyz : y < z := by
@@ -235,7 +235,7 @@ theorem sheetMelonMeetingReadout_eventually_small_failure_of_deps
   refine ⟨a, rfl, rfl, rfl, ?_⟩
   -- With this spacing fixed, take the large-size tail and transfer the bound.
   have hj' : Filter.limsup (fun k : ℕ =>
-      closeProb(β, (a.1.1 : ℝ), (a.1.2.1 : ℝ), (a.1.2.2.1 : ℝ), (a.1.2.2.2 : ℝ)⁻¹, k))
+      closeProb(β, (a.val.1 : ℝ), (a.val.2.1 : ℝ), (a.val.2.2.1 : ℝ), (a.val.2.2.2 : ℝ)⁻¹, k))
       atTop < η := hj
   have hshift : ∀ᶠ k : ℕ in atTop,
       (jointLaw(β) (k + 1)).toMeasure {q | q.2.2.2 a = false} ≤ η := by

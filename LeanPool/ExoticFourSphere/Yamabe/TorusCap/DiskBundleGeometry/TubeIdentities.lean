@@ -28,7 +28,7 @@ variable {n : ℕ∞}
 
 private lemma localDiffeomorphismAt_val {w : DiskBundle} (hw : Inside w) :
     LocalDiffeomorphismAt n val w := by
-  have hn : {z : ℂ | ‖z‖ ≤ 1} ∈ 𝓝 w.1.1 :=
+  have hn : {z : ℂ | ‖z‖ ≤ 1} ∈ 𝓝 w.1.val :=
     continuous_norm.continuousAt (Iic_mem_nhds ((inside_iff _).mp hw))
   have diskEmbedding : LocalDiffeomorphismAt n ((↑) : {z : ℂ | ‖z‖ ≤ 1} → ℂ) w.1 :=
     LocalDiffeomorphismAt.subtype_val hn

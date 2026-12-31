@@ -37,21 +37,21 @@ variable {K : Type*} [Field K] [Fintype K] [DecidableEq K]
 abbrev AffineSecondCoordinateRegularPoint
     (f : MvPolynomial (Fin 2) K) :=
   {z : AffinePlaneCurvePoint f //
-    MvPolynomial.eval ![z.1.1, z.1.2] (MvPolynomial.pderiv 1 f) ≠ 0}
+    MvPolynomial.eval ![z.val.1, z.val.2] (MvPolynomial.pderiv 1 f) ≠ 0}
 
 /-- The complement of the regular-point subtype is the finite critical locus. -/
 def affineSecondCoordinateNonregularEquivCritical
     (f : MvPolynomial (Fin 2) K) :
     {z : AffinePlaneCurvePoint f //
-        ¬ MvPolynomial.eval ![z.1.1, z.1.2]
+        ¬ MvPolynomial.eval ![z.val.1, z.val.2]
           (MvPolynomial.pderiv 1 f) ≠ 0} ≃
       {z : K × K // z ∈ affineSecondCoordinateCriticalPoints K f} where
-  toFun z := ⟨z.1.1, by
+  toFun z := ⟨z.val.val, by
     rw [mem_affineSecondCoordinateCriticalPoints_iff]
-    exact ⟨z.1.2, not_ne_iff.mp z.2⟩⟩
-  invFun z := ⟨⟨z.1, (mem_affineSecondCoordinateCriticalPoints_iff.mp z.2).1⟩,
+    exact ⟨z.val.property, not_ne_iff.mp z.property⟩⟩
+  invFun z := ⟨⟨z.val, (mem_affineSecondCoordinateCriticalPoints_iff.mp z.property).1⟩,
     not_ne_iff.mpr
-      (mem_affineSecondCoordinateCriticalPoints_iff.mp z.2).2⟩
+      (mem_affineSecondCoordinateCriticalPoints_iff.mp z.property).2⟩
   left_inv z := by
     apply Subtype.ext
     apply Subtype.ext
@@ -69,7 +69,7 @@ theorem affinePlaneCurvePoint_card_eq_regular_add_critical
         (affineSecondCoordinateCriticalPoints K f).card := by
   classical
   let regular : AffinePlaneCurvePoint f → Prop := fun z =>
-    MvPolynomial.eval ![z.1.1, z.1.2]
+    MvPolynomial.eval ![z.val.1, z.val.2]
       (MvPolynomial.pderiv 1 f) ≠ 0
   have hcompl :
       Fintype.card {z : AffinePlaneCurvePoint f // ¬ regular z} =

@@ -176,11 +176,11 @@ theorem edge_cases (e : fivePathGraph.Edge) : e = E01 ∨ e = E12 ∨ e = E23 �
 
 theorem edge_univ : (Finset.univ : Finset fivePathGraph.Edge) = {E01, E12, E23, E34} := by decide
 
-theorem inc0 : ∀ e : (fivePathGraph.inc (0 : Fin 5)), e.1 = E01 := by decide
-theorem inc1 : ∀ e : (fivePathGraph.inc (1 : Fin 5)), e.1 = E01 ∨ e.1 = E12 := by decide
-theorem inc2 : ∀ e : (fivePathGraph.inc (2 : Fin 5)), e.1 = E12 ∨ e.1 = E23 := by decide
-theorem inc3 : ∀ e : (fivePathGraph.inc (3 : Fin 5)), e.1 = E23 ∨ e.1 = E34 := by decide
-theorem inc4 : ∀ e : (fivePathGraph.inc (4 : Fin 5)), e.1 = E34 := by decide
+theorem inc0 : ∀ e : (fivePathGraph.inc (0 : Fin 5)), e.val = E01 := by decide
+theorem inc1 : ∀ e : (fivePathGraph.inc (1 : Fin 5)), e.val = E01 ∨ e.val = E12 := by decide
+theorem inc2 : ∀ e : (fivePathGraph.inc (2 : Fin 5)), e.val = E12 ∨ e.val = E23 := by decide
+theorem inc3 : ∀ e : (fivePathGraph.inc (3 : Fin 5)), e.val = E23 ∨ e.val = E34 := by decide
+theorem inc4 : ∀ e : (fivePathGraph.inc (4 : Fin 5)), e.val = E34 := by decide
 
 theorem prod_vert {β : Type*} [CommMonoid β] (g : fivePathGraph.V → β) :
     ∏ v : fivePathGraph.V, g v
@@ -235,7 +235,7 @@ theorem sum_lat (F : (∀ e : fivePathGraph.Edge, M.L e) → ℝ) :
   simp [Fintype.sum_prod_type, latEquiv]
 
 /-- The response at a vertex, as a function of the whole latent tuple. -/
-def gResp (v : fivePathGraph.V) (p : GTup M) : ℝ := M.resp v (fun e => ofTup M p e.1)
+def gResp (v : fivePathGraph.V) (p : GTup M) : ℝ := M.resp v (fun e => ofTup M p e.val)
 
 variable (q : GTup M)
 
@@ -281,15 +281,15 @@ theorem law_eq (w : fivePathGraph.V → Bool) :
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ =>
     Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun d _ => ?_
   rw [prod_edge, prod_vert]
-  have h0 : M.resp (0 : Fin 5) (fun e => ofTup M (a, b, c, d) e.1) = fA M q a :=
+  have h0 : M.resp (0 : Fin 5) (fun e => ofTup M (a, b, c, d) e.val) = fA M q a :=
     gResp0 M q (a, b, c, d)
-  have h1 : M.resp (1 : Fin 5) (fun e => ofTup M (a, b, c, d) e.1) = fB M q a b :=
+  have h1 : M.resp (1 : Fin 5) (fun e => ofTup M (a, b, c, d) e.val) = fB M q a b :=
     gResp1 M q (a, b, c, d)
-  have h2 : M.resp (2 : Fin 5) (fun e => ofTup M (a, b, c, d) e.1) = fC M q b c :=
+  have h2 : M.resp (2 : Fin 5) (fun e => ofTup M (a, b, c, d) e.val) = fC M q b c :=
     gResp2 M q (a, b, c, d)
-  have h3 : M.resp (3 : Fin 5) (fun e => ofTup M (a, b, c, d) e.1) = fD M q c d :=
+  have h3 : M.resp (3 : Fin 5) (fun e => ofTup M (a, b, c, d) e.val) = fD M q c d :=
     gResp3 M q (a, b, c, d)
-  have h4 : M.resp (4 : Fin 5) (fun e => ofTup M (a, b, c, d) e.1) = fE M q d :=
+  have h4 : M.resp (4 : Fin 5) (fun e => ofTup M (a, b, c, d) e.val) = fE M q d :=
     gResp4 M q (a, b, c, d)
   rw [h0, h1, h2, h3, h4]
   simp
@@ -298,12 +298,12 @@ theorem law_eq (w : fivePathGraph.V → Bool) :
 theorem cell_step (x z : Bool) :
     (∑ w : Fin 5 → Bool, if w 0 = x ∧ w 4 = z then M.law w else 0)
       = ∑ X : (∀ e : fivePathGraph.Edge, M.L e), (∏ e, M.μ e (X e)) *
-          (respMass (M.resp (0 : Fin 5) fun e => X e.1) x *
-            respMass (M.resp (4 : Fin 5) fun e => X e.1) z) := by
+          (respMass (M.resp (0 : Fin 5) fun e => X e.val) x *
+            respMass (M.resp (4 : Fin 5) fun e => X e.val) z) := by
   have hstep : ∀ w : Fin 5 → Bool, (if w 0 = x ∧ w 4 = z then M.law w else 0)
       = ∑ X : (∀ e : fivePathGraph.Edge, M.L e),
           (if w 0 = x ∧ w 4 = z then
-            (∏ e, M.μ e (X e)) * ∏ v, respMass (M.resp v fun e => X e.1) (w v) else 0) := by
+            (∏ e, M.μ e (X e)) * ∏ v, respMass (M.resp v fun e => X e.val) (w v) else 0) := by
     intro w
     by_cases hcond : w 0 = x ∧ w 4 = z
     · simp only [ite_eq_left hcond]; rfl
@@ -313,9 +313,9 @@ theorem cell_step (x z : Bool) :
   refine Finset.sum_congr rfl fun X _ => ?_
   have hpull : ∀ w : Fin 5 → Bool,
       (if w 0 = x ∧ w 4 = z then
-          (∏ e, M.μ e (X e)) * ∏ v, respMass (M.resp v fun e => X e.1) (w v) else 0)
+          (∏ e, M.μ e (X e)) * ∏ v, respMass (M.resp v fun e => X e.val) (w v) else 0)
         = (∏ e, M.μ e (X e)) *
-            (if w 0 = x ∧ w 4 = z then ∏ v, respMass (M.resp v fun e => X e.1) (w v) else 0) := by
+            (if w 0 = x ∧ w 4 = z then ∏ v, respMass (M.resp v fun e => X e.val) (w v) else 0) := by
     intro w; by_cases hcond : w 0 = x ∧ w 4 = z <;> simp [hcond]
   simp only [hpull, ← Finset.mul_sum]
   congr 1
@@ -326,21 +326,21 @@ theorem num_step (x z : Bool) :
     (∑ w : Fin 5 → Bool,
         if w 0 = x ∧ w 4 = z then sgn (w 1) * sgn (w 2) * sgn (w 3) * M.law w else 0)
       = ∑ X : (∀ e : fivePathGraph.Edge, M.L e), (∏ e, M.μ e (X e)) *
-          (respMass (M.resp (0 : Fin 5) fun e => X e.1) x *
-            ((2 * M.resp (1 : Fin 5) (fun e => X e.1) - 1) *
-              (2 * M.resp (2 : Fin 5) (fun e => X e.1) - 1) *
-              (2 * M.resp (3 : Fin 5) (fun e => X e.1) - 1)) *
-            respMass (M.resp (4 : Fin 5) fun e => X e.1) z) := by
+          (respMass (M.resp (0 : Fin 5) fun e => X e.val) x *
+            ((2 * M.resp (1 : Fin 5) (fun e => X e.val) - 1) *
+              (2 * M.resp (2 : Fin 5) (fun e => X e.val) - 1) *
+              (2 * M.resp (3 : Fin 5) (fun e => X e.val) - 1)) *
+            respMass (M.resp (4 : Fin 5) fun e => X e.val) z) := by
   have hstep : ∀ w : Fin 5 → Bool,
       (if w 0 = x ∧ w 4 = z then sgn (w 1) * sgn (w 2) * sgn (w 3) * M.law w else 0)
       = ∑ X : (∀ e : fivePathGraph.Edge, M.L e),
           (if w 0 = x ∧ w 4 = z then sgn (w 1) * sgn (w 2) * sgn (w 3) *
-            ((∏ e, M.μ e (X e)) * ∏ v, respMass (M.resp v fun e => X e.1) (w v)) else 0) := by
+            ((∏ e, M.μ e (X e)) * ∏ v, respMass (M.resp v fun e => X e.val) (w v)) else 0) := by
     intro w
     by_cases hcond : w 0 = x ∧ w 4 = z
     · simp only [ite_eq_left hcond]
       have hl : M.law w = ∑ X : (∀ e : fivePathGraph.Edge, M.L e), (∏ e, M.μ e (X e)) *
-          ∏ v, respMass (M.resp v fun e => X e.1) (w v) := rfl
+          ∏ v, respMass (M.resp v fun e => X e.val) (w v) := rfl
       rw [hl, Finset.mul_sum]
     · simp only [ite_eq_right hcond, Finset.sum_const_zero]
   simp only [hstep]
@@ -348,10 +348,10 @@ theorem num_step (x z : Bool) :
   refine Finset.sum_congr rfl fun X _ => ?_
   have hpull : ∀ w : Fin 5 → Bool,
       (if w 0 = x ∧ w 4 = z then sgn (w 1) * sgn (w 2) * sgn (w 3) *
-          ((∏ e, M.μ e (X e)) * ∏ v, respMass (M.resp v fun e => X e.1) (w v)) else 0)
+          ((∏ e, M.μ e (X e)) * ∏ v, respMass (M.resp v fun e => X e.val) (w v)) else 0)
         = (∏ e, M.μ e (X e)) *
             (if w 0 = x ∧ w 4 = z then sgn (w 1) * sgn (w 2) * sgn (w 3) *
-              (∏ v, respMass (M.resp v fun e => X e.1) (w v)) else 0) := by
+              (∏ v, respMass (M.resp v fun e => X e.val) (w v)) else 0) := by
     intro w
     by_cases hcond : w 0 = x ∧ w 4 = z
     · simp only [hcond, and_self, ite_true]
@@ -409,15 +409,15 @@ theorem cell_eq (hM : M.Valid) (x z : Bool) :
   rw [cell_step, sum_lat]
   have hrw : ∀ (a : M.L E01) (b : M.L E12) (c : M.L E23) (d : M.L E34),
       (∏ e, M.μ e (ofTup M (a, b, c, d) e)) *
-          (respMass (M.resp (0 : Fin 5) fun e => ofTup M (a, b, c, d) e.1) x *
-            respMass (M.resp (4 : Fin 5) fun e => ofTup M (a, b, c, d) e.1) z)
+          (respMass (M.resp (0 : Fin 5) fun e => ofTup M (a, b, c, d) e.val) x *
+            respMass (M.resp (4 : Fin 5) fun e => ofTup M (a, b, c, d) e.val) z)
         = (M.μ E01 a * M.μ E12 b * M.μ E23 c * M.μ E34 d) *
             (respMass (fA M q a) x * respMass (fE M q d) z) := by
     intro a b c d
     rw [prod_edge,
-      show M.resp (0 : Fin 5) (fun e => ofTup M (a, b, c, d) e.1) = fA M q a from
+      show M.resp (0 : Fin 5) (fun e => ofTup M (a, b, c, d) e.val) = fA M q a from
         gResp0 M q (a, b, c, d),
-      show M.resp (4 : Fin 5) (fun e => ofTup M (a, b, c, d) e.1) = fE M q d from
+      show M.resp (4 : Fin 5) (fun e => ofTup M (a, b, c, d) e.val) = fE M q d from
         gResp4 M q (a, b, c, d)]
     simp
   simp only [hrw]
@@ -433,26 +433,26 @@ theorem num_eq (x z : Bool) :
   rw [num_step, sum_lat]
   have hrw : ∀ (a : M.L E01) (b : M.L E12) (c : M.L E23) (d : M.L E34),
       (∏ e, M.μ e (ofTup M (a, b, c, d) e)) *
-          (respMass (M.resp (0 : Fin 5) fun e => ofTup M (a, b, c, d) e.1) x *
-            ((2 * M.resp (1 : Fin 5) (fun e => ofTup M (a, b, c, d) e.1) - 1) *
-              (2 * M.resp (2 : Fin 5) (fun e => ofTup M (a, b, c, d) e.1) - 1) *
-              (2 * M.resp (3 : Fin 5) (fun e => ofTup M (a, b, c, d) e.1) - 1)) *
-            respMass (M.resp (4 : Fin 5) fun e => ofTup M (a, b, c, d) e.1) z)
+          (respMass (M.resp (0 : Fin 5) fun e => ofTup M (a, b, c, d) e.val) x *
+            ((2 * M.resp (1 : Fin 5) (fun e => ofTup M (a, b, c, d) e.val) - 1) *
+              (2 * M.resp (2 : Fin 5) (fun e => ofTup M (a, b, c, d) e.val) - 1) *
+              (2 * M.resp (3 : Fin 5) (fun e => ofTup M (a, b, c, d) e.val) - 1)) *
+            respMass (M.resp (4 : Fin 5) fun e => ofTup M (a, b, c, d) e.val) z)
         = (M.μ E01 a * M.μ E12 b * M.μ E23 c * M.μ E34 d) *
             (respMass (fA M q a) x *
               ((2 * fB M q a b - 1) * (2 * fC M q b c - 1) * (2 * fD M q c d - 1)) *
               respMass (fE M q d) z) := by
     intro a b c d
     rw [prod_edge,
-      show M.resp (0 : Fin 5) (fun e => ofTup M (a, b, c, d) e.1) = fA M q a from
+      show M.resp (0 : Fin 5) (fun e => ofTup M (a, b, c, d) e.val) = fA M q a from
         gResp0 M q (a, b, c, d),
-      show M.resp (1 : Fin 5) (fun e => ofTup M (a, b, c, d) e.1) = fB M q a b from
+      show M.resp (1 : Fin 5) (fun e => ofTup M (a, b, c, d) e.val) = fB M q a b from
         gResp1 M q (a, b, c, d),
-      show M.resp (2 : Fin 5) (fun e => ofTup M (a, b, c, d) e.1) = fC M q b c from
+      show M.resp (2 : Fin 5) (fun e => ofTup M (a, b, c, d) e.val) = fC M q b c from
         gResp2 M q (a, b, c, d),
-      show M.resp (3 : Fin 5) (fun e => ofTup M (a, b, c, d) e.1) = fD M q c d from
+      show M.resp (3 : Fin 5) (fun e => ofTup M (a, b, c, d) e.val) = fD M q c d from
         gResp3 M q (a, b, c, d),
-      show M.resp (4 : Fin 5) (fun e => ofTup M (a, b, c, d) e.1) = fE M q d from
+      show M.resp (4 : Fin 5) (fun e => ofTup M (a, b, c, d) e.val) = fE M q d from
         gResp4 M q (a, b, c, d)]
     simp
   simp only [hrw]
@@ -555,12 +555,12 @@ theorem model_isLaw (hM : M.Valid) : IsLaw M.law := by
   · change (∑ w : Fin 5 → Bool, M.law w) = 1
     have hstep : ∀ w : Fin 5 → Bool, M.law w
         = ∑ X : (∀ e : fivePathGraph.Edge, M.L e), (∏ e, M.μ e (X e)) *
-            ∏ v, respMass (M.resp v fun e => X e.1) (w v) := fun w => rfl
+            ∏ v, respMass (M.resp v fun e => X e.val) (w v) := fun w => rfl
     simp only [hstep]
     rw [Finset.sum_comm]
     have hinner : ∀ X : (∀ e : fivePathGraph.Edge, M.L e),
         (∑ w : Fin 5 → Bool, (∏ e, M.μ e (X e)) *
-            ∏ v, respMass (M.resp v fun e => X e.1) (w v)) = ∏ e, M.μ e (X e) := by
+            ∏ v, respMass (M.resp v fun e => X e.val) (w v)) = ∏ e, M.μ e (X e) := by
       intro X
       rw [← Finset.mul_sum]
       simp only [prod_vert]

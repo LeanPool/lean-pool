@@ -27,13 +27,13 @@ open Inhomogeneity
 
 theorem liftCoeff_one (F : ParabolicSpace → ℝ) (x : ParabolicSpace) (κ : Kappa) :
     Datum.liftCoeff 3 (gamma κ) F x phi43OneIdx = F x := by
-  have hk : 0 < κ.1 := κ.2.1
+  have hk : 0 < κ.val := κ.property.1
   have h : polyDeg 3 phi43OneIdx < gamma κ := by
     simp only [polyDeg, phi43OneIdx, gamma]
     simp
     linarith
   simp only [Datum.liftCoeff, h, ite_true]
-  have e : ((⇑(phi43OneIdx.1 : Fin 4 →₀ ℕ)) : Fin 4 → ℕ) = 0 := by
+  have e : ((⇑(phi43OneIdx.val : Fin 4 →₀ ℕ)) : Fin 4 → ℕ) = 0 := by
     funext i; simp [phi43OneIdx]
   rw [e]
   simp [Datum.D, Datum.pdIter, Datum.multiFactorial]

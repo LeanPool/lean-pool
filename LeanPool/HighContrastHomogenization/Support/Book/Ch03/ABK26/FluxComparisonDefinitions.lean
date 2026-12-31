@@ -180,9 +180,9 @@ noncomputable def centeredCubeLocalFluxDefectSmoothDualLpAverage {d : ℕ}
   exact
     (((descendantsAtScale (originCube d m) n).card : ℝ≥0∞)⁻¹ *
       (descendantsAtScale (originCube d m) n).attach.sum (fun R =>
-        (cubeEuclideanNegativeWspSmoothDualENorm R.1 s p
+        (cubeEuclideanNegativeWspSmoothDualENorm R.val s p
           (centeredCubeLocalFluxDefectL2Field
-            m n hnm a sigma0 u R.1 R.2)) ^ p.exponent.toReal)) ^
+            m n hnm a sigma0 u R.val R.property)) ^ p.exponent.toReal)) ^
       (p.exponent.toReal)⁻¹
 
 /-- The exact left hand side of the centered-cube flux-comparison estimate. -/

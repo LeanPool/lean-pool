@@ -247,8 +247,8 @@ def flipUnitInterval : I ≃ₜ I where
   invFun t := ⟨1 - t.val, by linarith [t.property.2], by linarith [t.property.1]⟩
   left_inv t := Subtype.ext (by simp)
   right_inv t := Subtype.ext (by simp)
-  continuous_toFun := (continuous_const.sub continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_const.sub continuous_subtype_val).subtype_mk _
+  continuous_toFun := (continuous_const.sub continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (continuous_const.sub continuous_subtypeVal).subtype_mk _
 
 @[simp]
 lemma flipUnitInterval_zero : flipUnitInterval (0 : I) = 1 := by ext; norm_num [flipUnitInterval]
@@ -324,8 +324,8 @@ def intervalMidHomeo (r : Ioo (0 : ℝ) 1) : I ≃ₜ I := by
           have hg1 : g t.val = 1 / 2 + (t.val - r.val) / (2 * (1 - r.val)) := ite_eq_right ht
           have h1r : (1 - r.val) ≠ 0 := by linarith
           rw [hf1, hg1]; field_simp [h1r]; ring)
-      continuous_toFun := (hcf.comp continuous_subtype_val).subtype_mk _
-      continuous_invFun := (hcg.comp continuous_subtype_val).subtype_mk _ }
+      continuous_toFun := (hcf.comp continuous_subtypeVal).subtype_mk _
+      continuous_invFun := (hcg.comp continuous_subtypeVal).subtype_mk _ }
 
 @[simp]
 lemma intervalMidHomeo_zero (r : Ioo (0 : ℝ) 1) : intervalMidHomeo r 0 = 0 := by
@@ -382,9 +382,9 @@ private def realHomeomorphIoo : ℝ ≃ₜ Ioo (0 : ℝ) 1 := by
         ((continuous_const.add (continuous_id.div (continuous_const.add continuous_abs)
           fun t ↦ by change 1 + |t| ≠ 0; linarith [abs_nonneg t])).div_const 2) hmem
       continuous_invFun :=
-        ((continuous_const.mul continuous_subtype_val).sub continuous_const).div
+        ((continuous_const.mul continuous_subtypeVal).sub continuous_const).div
           (continuous_const.sub
-            ((continuous_const.mul continuous_subtype_val).sub continuous_const).abs)
+            ((continuous_const.mul continuous_subtypeVal).sub continuous_const).abs)
           fun u ↦ by
             have h : |2 * u.val - 1| < 1 :=
               abs_lt.mpr ⟨by linarith [u.property.1], by linarith [u.property.2]⟩
@@ -401,12 +401,12 @@ private lemma isOpenEmbedding_iooToI :
     · rintro ⟨u, rfl⟩; exact u.property
     · rintro ⟨h0, h1⟩; exact ⟨⟨t.val, h0, h1⟩, rfl⟩
   have hind : IsInducing f :=
-    IsInducing.of_comp (continuous_subtype_val.subtype_mk _) continuous_subtype_val
+    IsInducing.of_comp (continuous_subtypeVal.subtype_mk _) continuous_subtypeVal
       IsInducing.subtypeVal
   refine ⟨⟨hind, fun a b h ↦ Subtype.ext (congrArg (Subtype.val : I → ℝ) h)⟩, ?_⟩
   rw [hrange]
-  exact (isOpen_Ioi.preimage continuous_subtype_val).inter
-    (isOpen_Iio.preimage continuous_subtype_val)
+  exact (isOpen_Ioi.preimage continuous_subtypeVal).inter
+    (isOpen_Iio.preimage continuous_subtypeVal)
 
 /-- The inclusion `Set.Ico (0 : ℝ) 1 → I` is an open embedding. -/
 private lemma isOpenEmbedding_icoToI :
@@ -419,11 +419,11 @@ private lemma isOpenEmbedding_icoToI :
     · rintro ⟨y, rfl⟩; exact y.property.2
     · intro h1; exact ⟨⟨t.val, t.property.1, h1⟩, rfl⟩
   have hind : IsInducing f :=
-    IsInducing.of_comp (continuous_subtype_val.subtype_mk _) continuous_subtype_val
+    IsInducing.of_comp (continuous_subtypeVal.subtype_mk _) continuous_subtypeVal
       IsInducing.subtypeVal
   refine ⟨⟨hind, fun a b h ↦ Subtype.ext (congrArg (Subtype.val : I → ℝ) h)⟩, ?_⟩
   rw [hrange]
-  exact isOpen_Iio.preimage continuous_subtype_val
+  exact isOpen_Iio.preimage continuous_subtypeVal
 
 end IntervalAndSquareHelpers
 
@@ -562,7 +562,7 @@ theorem circle_prod_unitInterval_not_dimAtMostOne : ¬DimAtMostOneSpace (Circle 
   intro hdim
   let f : I × I → Circle × I := fun p ↦ (Circle.exp (p.1 : ℝ), p.2)
   have hf_cont : Continuous f :=
-    (Circle.exp.continuous.comp (continuous_subtype_val.comp continuous_fst)).prodMk continuous_snd
+    (Circle.exp.continuous.comp (continuous_subtypeVal.comp continuous_fst)).prodMk continuous_snd
   have hf_inj : Function.Injective f := fun p q hpq ↦ by
     rcases Prod.mk.inj hpq with ⟨h1, h2⟩
     have h1' : (p.1 : ℝ) = (q.1 : ℝ) :=
@@ -967,7 +967,7 @@ theorem cwStick_cwComplexSpace_of_zeroCell [T2Space X]
   have hcont_stick_symm :
       ContinuousOn (cwStickStickMap X x₀).symm (cwStickStickMap X x₀).target :=
     (continuous_pi fun _ ↦
-      (continuous_const.mul (continuous_subtype_val.comp WedgeAt.continuous_retractRight)).sub
+      (continuous_const.mul (continuous_subtypeVal.comp WedgeAt.continuous_retractRight)).sub
         continuous_const).continuousOn
   have hmaps_lift : ∀ (n : ℕ) (i : cwX.cell n),
       ∃ K : Π m, Finset (cwStickCell cwX m),
@@ -1330,7 +1330,7 @@ private lemma continuous_cubeRad (m : ℕ) : Continuous (cubeRad (m := m)) := by
             fun u ↦ max |2 * (u a : ℝ) - 1| (s.sup' hse fun i ↦ |2 * (u i : ℝ) - 1|) := by
           funext u; exact Finset.sup'_insert hse _
         rw [hfun]
-        exact (((continuous_const.mul (continuous_subtype_val.comp (continuous_apply a))).sub
+        exact (((continuous_const.mul (continuous_subtypeVal.comp (continuous_apply a))).sub
           continuous_const).abs).max (ih hse)
       · have hfun : (fun u : Fin (m + 1) → I ↦
             (insert a s).sup' hs fun i ↦ |2 * (u i : ℝ) - 1|) =
@@ -1340,7 +1340,7 @@ private lemma continuous_cubeRad (m : ℕ) : Continuous (cubeRad (m := m)) := by
           subst hs0
           exact Finset.sup'_singleton _
         rw [hfun]
-        exact ((continuous_const.mul (continuous_subtype_val.comp (continuous_apply a))).sub
+        exact ((continuous_const.mul (continuous_subtypeVal.comp (continuous_apply a))).sub
           continuous_const).abs
   exact hsup Finset.univ ⟨0, Finset.mem_univ 0⟩
 
@@ -1371,8 +1371,8 @@ private def cubeExpand (t x : I) : I :=
 
 private lemma continuous_cubeExpand : Continuous (fun p : I × I ↦ cubeExpand p.1 p.2) :=
   (continuous_const.max (continuous_const.min
-    (((continuous_const.add (continuous_subtype_val.comp continuous_fst)).mul
-      ((continuous_subtype_val.comp continuous_snd).sub continuous_const)).add
+    (((continuous_const.add (continuous_subtypeVal.comp continuous_fst)).mul
+      ((continuous_subtypeVal.comp continuous_snd).sub continuous_const)).add
         continuous_const))).subtype_mk _
 
 private lemma cubeExpand_zero (x : I) : cubeExpand 0 x = x := by
@@ -1422,8 +1422,8 @@ private def collarParam (t : I) (r : ℝ) : I :=
 private lemma continuous_collarParam (m : ℕ) :
     Continuous (fun p : I × (Fin (m + 1) → I) ↦ collarParam p.1 (cubeRad p.2)) :=
   (continuous_const.max (continuous_const.min
-    ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).add
-      ((continuous_subtype_val.comp continuous_fst).mul
+    ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).add
+      ((continuous_subtypeVal.comp continuous_fst).mul
         ((continuous_const.mul ((continuous_cubeRad m).comp continuous_snd)).sub
           continuous_const))))).subtype_mk _
 
@@ -1593,9 +1593,9 @@ private lemma cwStick_pi_right_trivial [T1Space X] [hA : AsphericalSpace X] {m :
       by nlinarith [t.property.1, t.property.2, (collarParam 1 (cubeRad u)).property.2]⟩
   have hblend_cont : Continuous (fun p : I × (Fin (m + 1) → I) ↦ blend p.1 p.2) :=
     Continuous.subtype_mk
-      ((continuous_subtype_val.comp continuous_fst).add
-        ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
-          (continuous_subtype_val.comp (hcollar_cont.comp
+      ((continuous_subtypeVal.comp continuous_fst).add
+        ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
+          (continuous_subtypeVal.comp (hcollar_cont.comp
             (continuous_const.prodMk continuous_snd))))) _
   have h4 : GenLoop.Homotopic f₃ ⟨ContinuousMap.const _ (WedgeAt.right s), fun _ _ ↦ rfl⟩ :=
     ⟨{
@@ -1967,7 +1967,7 @@ private lemma cwStick_cutPoint_iff [T1Space X] [PreconnectedSpace X] [Nontrivial
           have : ConnectedSpace (Set.Ico (0 : ℝ) 1) :=
             isConnected_iff_connectedSpace.mp (isConnected_Ico zero_lt_one)
           exact isPreconnected_univ.image _
-            (continuous_subtype_val.subtype_mk _).continuousOn
+            (continuous_subtypeVal.subtype_mk _).continuousOn
         have h2 : IsPreconnected
             (WedgeAt.inr (X := X) (x₀ := x₀) (y₀ := (0 : I)) '' {s : I | (s : ℝ) < 1}) :=
           hIco.image _ WedgeAt.continuous_inr.continuousOn
@@ -2026,10 +2026,10 @@ private lemma cwStick_cutPoint_iff [T1Space X] [PreconnectedSpace X] [Nontrivial
         WedgeAt.inl '' Set.univ ∪ WedgeAt.inr '' {s : I | (s : ℝ) < (t : ℝ)}
       let V : Set (CWStick X x₀) := WedgeAt.inr '' {s : I | (t : ℝ) < (s : ℝ)}
       have hUo : IsOpen U :=
-        WedgeAt.isOpen_union_image isOpen_univ (isOpen_Iio.preimage continuous_subtype_val)
+        WedgeAt.isOpen_union_image isOpen_univ (isOpen_Iio.preimage continuous_subtypeVal)
           trivial htpos
       have hVo : IsOpen V :=
-        WedgeAt.isOpen_image_inr_of_notMem (isOpen_Ioi.preimage continuous_subtype_val)
+        WedgeAt.isOpen_image_inr_of_notMem (isOpen_Ioi.preimage continuous_subtypeVal)
           (by change ¬((t : ℝ) < (0 : ℝ)); linarith)
       have hcov : ({WedgeAt.inr t}ᶜ : Set (CWStick X x₀)) ⊆ U ∪ V := fun w hw ↦ by
         cases w with
@@ -2113,7 +2113,7 @@ theorem cwStick_homeo_fixes_glue [T1Space X] [PreconnectedSpace X] [Nontrivial X
     have : ConnectedSpace (Ioo (0 : ℝ) 1) :=
       isConnected_iff_connectedSpace.mp (isConnected_Ioo zero_lt_one)
     exact isPreconnected_univ.image _
-      (WedgeAt.continuous_inr.comp (continuous_subtype_val.subtype_mk _)).continuousOn
+      (WedgeAt.continuous_inr.comp (continuous_subtypeVal.subtype_mk _)).continuousOn
   -- Therefore `h '' (C \ {glue}) = C \ {inr t}` is also preconnected.
   have hCt_conn : IsPreconnected (C \ {WedgeAt.inr t}) := by
     have himg : h '' (C \ {WedgeAt.glue}) = C \ {WedgeAt.inr t} := by
@@ -2136,9 +2136,9 @@ theorem cwStick_homeo_fixes_glue [T1Space X] [PreconnectedSpace X] [Nontrivial X
   let V : Set (CWStick X x₀) :=
     {w | (t : ℝ) < (WedgeAt.retractRight (X := X) (Y := I) (x₀ := x₀) (y₀ := 0) w : ℝ)}
   have hUo : IsOpen U :=
-    isOpen_Iio.preimage (continuous_subtype_val.comp WedgeAt.continuous_retractRight)
+    isOpen_Iio.preimage (continuous_subtypeVal.comp WedgeAt.continuous_retractRight)
   have hVo : IsOpen V :=
-    isOpen_Ioi.preimage (continuous_subtype_val.comp WedgeAt.continuous_retractRight)
+    isOpen_Ioi.preimage (continuous_subtypeVal.comp WedgeAt.continuous_retractRight)
   have hcov : C \ {WedgeAt.inr t} ⊆ U ∪ V := fun w ⟨hwC, hwne⟩ ↦ by
     rw [hCeq] at hwC
     obtain ⟨s, _, rfl⟩ := hwC
@@ -2451,8 +2451,8 @@ private lemma euclSphere_compl_singleton_isPreconnected (k : ℕ) (p₀ : EuclSp
     norm_num at heq
     exact hx (Subtype.ext heq)
   have hraw_cont : Continuous raw :=
-    ((continuous_const.sub continuous_subtype_val).smul continuous_const).add
-      (continuous_subtype_val.smul continuous_const)
+    ((continuous_const.sub continuous_subtypeVal).smul continuous_const).add
+      (continuous_subtypeVal.smul continuous_const)
   have hraw_sphere :
       ∀ t : I, ‖raw t‖⁻¹ • raw t ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1 :=
     fun t ↦ by
@@ -2534,9 +2534,9 @@ private lemma euclSphere3_compl_antipodal_isPreconnected :
   have heqIncl_cont : Continuous eqIncl :=
     ((PiLp.continuous_toLp 2 _).comp (continuous_pi fun i : Fin 4 ↦ by
       fin_cases i
-      · exact (PiLp.continuous_apply 2 (fun _ : Fin 3 ↦ ℝ) 0).comp continuous_subtype_val
-      · exact (PiLp.continuous_apply 2 (fun _ : Fin 3 ↦ ℝ) 1).comp continuous_subtype_val
-      · exact (PiLp.continuous_apply 2 (fun _ : Fin 3 ↦ ℝ) 2).comp continuous_subtype_val
+      · exact (PiLp.continuous_apply 2 (fun _ : Fin 3 ↦ ℝ) 0).comp continuous_subtypeVal
+      · exact (PiLp.continuous_apply 2 (fun _ : Fin 3 ↦ ℝ) 1).comp continuous_subtypeVal
+      · exact (PiLp.continuous_apply 2 (fun _ : Fin 3 ↦ ℝ) 2).comp continuous_subtypeVal
       · exact continuous_const)).subtype_mk _
   have heqIncl_mem : ∀ y : EuclSphere 2, eqIncl y ∈ S := fun y ↦ ⟨fun h ↦ by
     have := congrArg (fun v : EuclideanSpace ℝ (Fin 4) ↦ v 3) h; simp [eqIncl] at this, fun h ↦ by
@@ -2593,7 +2593,7 @@ private lemma euclSphere3_compl_antipodal_isPreconnected :
       · exact continuous_const
       · exact continuous_const
       · exact continuous_const
-      · exact continuous_subtype_val.mul continuous_const)
+      · exact continuous_subtypeVal.mul continuous_const)
   have hnorm0 : ‖raw 0‖ = ‖v3‖ := by
     have hsq : ‖raw 0‖ ^ 2 = ‖v3‖ ^ 2 := by
       rw [PiLp.norm_sq_eq_of_L2, PiLp.norm_sq_eq_of_L2, Fin.sum_univ_four, Fin.sum_univ_three]

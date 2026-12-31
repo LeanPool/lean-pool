@@ -36,7 +36,7 @@ theorem exists_nonzero_localizedTimeZeroSource
   · change tsupport (0 : EuclideanSpace ℝ (Fin 3) → ℝ) ⊆ U
     simp
   · intro hzero
-    have hz := congrArg (fun u : TimeZeroSource => u.1.1 x) hzero
+    have hz := congrArg (fun u : TimeZeroSource => u.1.val x) hzero
     change f x = 0 at hz
     rw [hfx] at hz
     exact one_ne_zero hz

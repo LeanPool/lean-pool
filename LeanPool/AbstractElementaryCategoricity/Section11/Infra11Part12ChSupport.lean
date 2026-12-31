@@ -78,24 +78,24 @@ theorem infra_11_12_ch_support (K : AbstractElementaryClass.{u}) (S : SystemShap
       (a.h.onVertex t) (a.h.onVertex_strong t) (a.h.pointed t) hzP
     have : a.h.onVertex t z ∈ (Gd.G Y).inP t := by rw [(Gd.P Y).inP_eq t]; exact hyP
     rwa [hQ.2.2 t] at this
-  have hF : ∀ c : Σ t : {t : Finset (Fin n) // t ∈ L}, ↥(a.extra t.1 t.2),
-      ∃ F : Set ((Gd.G Y).vertex c.1.1).carrier,
-        F ⊆ {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ c.1.1, ∃ w, w ∈ Q s hs ∧ (Gd.G Y).le hst w = y} ∧
-          F.Finite ∧ InFiniteClosure ((Gd.G Y).indep c.1.1) F (a.h.onVertex c.1.1 c.2.1) :=
-    fun c => (hpt c.1.1 c.1.2 c.2.1 c.2.2).2
+  have hF : ∀ c : Σ t : {t : Finset (Fin n) // t ∈ L}, ↥(a.extra t.val t.property),
+      ∃ F : Set ((Gd.G Y).vertex c.1.val).carrier,
+        F ⊆ {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ c.1.val, ∃ w, w ∈ Q s hs ∧ (Gd.G Y).le hst w = y} ∧
+          F.Finite ∧ InFiniteClosure ((Gd.G Y).indep c.1.val) F (a.h.onVertex c.1.val c.2.val) :=
+    fun c => (hpt c.1.val c.1.property c.2.val c.2.property).2
   choose F hFsub hFfin hFcl using hF
-  have htot : #(Σ t : {t : Finset (Fin n) // t ∈ L}, ↥(a.extra t.1 t.2)) ≤ κ := by
+  have htot : #(Σ t : {t : Finset (Fin n) // t ∈ L}, ↥(a.extra t.val t.property)) ≤ κ := by
     have := ha
     unfold complementTotal at this
     rwa [Cardinal.lift_id] at this
   refine ⟨fun s hs => {w | w ∈ targetComplement Gd f Q s hs ∧
-      ∃ c, ∃ hst : s ⊆ c.1.1, (Gd.G Y).le hst w ∈ F c}, fun s hs w hw => hw.1,
+      ∃ c, ∃ hst : s ⊆ c.1.val, (Gd.G Y).le hst w ∈ F c}, fun s hs w hw => hw.1,
     fun s hs => ?_, ?_⟩
-  · have hfin : ∀ c : Σ t : {t : Finset (Fin n) // t ∈ L}, ↥(a.extra t.1 t.2),
-        ({w | ∃ hst : s ⊆ c.1.1, (Gd.G Y).le hst w ∈ F c} : Set ((Gd.G Y).vertex
+  · have hfin : ∀ c : Σ t : {t : Finset (Fin n) // t ∈ L}, ↥(a.extra t.val t.property),
+        ({w | ∃ hst : s ⊆ c.1.val, (Gd.G Y).le hst w ∈ F c} : Set ((Gd.G Y).vertex
           s).carrier).Finite := by
       intro c
-      by_cases hst : s ⊆ c.1.1
+      by_cases hst : s ⊆ c.1.val
       · refine ((hFfin c).preimage ((Gd.G Y).le hst).injective.injOn).subset ?_
         rintro w ⟨h', hw⟩
         exact hw
@@ -103,15 +103,16 @@ theorem infra_11_12_ch_support (K : AbstractElementaryClass.{u}) (S : SystemShap
         rintro w ⟨h', _⟩
         exact (hst h').elim
     calc #({w | w ∈ targetComplement Gd f Q s hs ∧
-          ∃ c, ∃ hst : s ⊆ c.1.1, (Gd.G Y).le hst w ∈ F c} : Set ((Gd.G Y).vertex s).carrier)
-        ≤ #(↥(⋃ c, ({w | ∃ hst : s ⊆ c.1.1, (Gd.G Y).le hst w ∈ F c} :
+          ∃ c, ∃ hst : s ⊆ c.1.val, (Gd.G Y).le hst w ∈ F c} : Set ((Gd.G Y).vertex s).carrier)
+        ≤ #(↥(⋃ c, ({w | ∃ hst : s ⊆ c.1.val, (Gd.G Y).le hst w ∈ F c} :
             Set ((Gd.G Y).vertex s).carrier))) :=
           Cardinal.mk_le_mk_of_subset (fun w hw => Set.mem_iUnion.2 hw.2)
-      _ ≤ Cardinal.sum (fun c => #({w | ∃ hst : s ⊆ c.1.1, (Gd.G Y).le hst w ∈ F c} :
+      _ ≤ Cardinal.sum (fun c => #({w | ∃ hst : s ⊆ c.1.val, (Gd.G Y).le hst w ∈ F c} :
             Set ((Gd.G Y).vertex s).carrier)) := Cardinal.mk_iUnion_le_sum_mk
-      _ ≤ Cardinal.sum (fun _ : (Σ t : {t : Finset (Fin n) // t ∈ L}, ↥(a.extra t.1 t.2)) => ℵ₀) :=
-          Cardinal.sum_le_sum _ _ (fun c => (Cardinal.lt_aleph0_iff_set_finite.2 (hfin c)).le)
-      _ = #(Σ t : {t : Finset (Fin n) // t ∈ L}, ↥(a.extra t.1 t.2)) * ℵ₀ := by
+      _ ≤ Cardinal.sum (fun _ : (Σ t : {t : Finset (Fin n) // t ∈ L},
+        ↥(a.extra t.val t.property)) => ℵ₀) :=
+          Cardinal.sum_le_sum _ _ (fun c => (Cardinal.mk_lt_aleph0_iff.2 (hfin c)).le)
+      _ = #(Σ t : {t : Finset (Fin n) // t ∈ L}, ↥(a.extra t.val t.property)) * ℵ₀ := by
           simp [Cardinal.sum_const]
       _ ≤ κ * κ := mul_le_mul htot hκ (zero_le) (zero_le)
       _ = κ := Cardinal.mul_eq_self hκ

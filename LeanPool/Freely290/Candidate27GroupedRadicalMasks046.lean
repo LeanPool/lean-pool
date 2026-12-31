@@ -43,7 +43,8 @@ private def candidate27GroupedRadical599Option0 :
         candidate27_represents_of_even_adjugate_coset candidate27GroupedRadical599Code
           (d := 705) (by decide +kernel) (by decide +kernel) w y hy)
 
-private def candidate27GroupedRadical599Masks : List ShiftMaskRow :=
+/-- Chunk 0 of the table `candidate27GroupedRadical599Masks`. -/
+private def candidate27GroupedRadical599MasksChunk0 : List ShiftMaskRow :=
   [⟨1,
       freelyPackedNat%[
           0x6262226a222a266,
@@ -178,8 +179,11 @@ private def candidate27GroupedRadical599Masks : List ShiftMaskRow :=
           0x4000000000000040000400000000400000000000404004000400044000000000,
           0x0044000000000000400040004004000000000000040000400000000400000000,
           0x0004000040004000440000000000004000000000000400000004000000000000
-        ]⟩,
-    ⟨4,
+        ]⟩]
+
+/-- Chunk 1 of the table `candidate27GroupedRadical599Masks`. -/
+private def candidate27GroupedRadical599MasksChunk1 : List ShiftMaskRow :=
+  [⟨4,
       freelyPackedNat%[
           0x40000040000000,
           0x0000000000000000000004000000000000000040000000000000000404000000,
@@ -313,8 +317,11 @@ private def candidate27GroupedRadical599Masks : List ShiftMaskRow :=
           0x0040040000000000040000000000000400000000000000040000000000000000,
           0x0000000004000000000000000000040040000000004000000000000000400000,
           0x0000000000400000000000000000000000004000000000000000000040040000
-        ]⟩,
-    ⟨7,
+        ]⟩]
+
+/-- Chunk 2 of the table `candidate27GroupedRadical599Masks`. -/
+private def candidate27GroupedRadical599MasksChunk2 : List ShiftMaskRow :=
+  [⟨7,
       freelyPackedNat%[
           0x4000000400000000000000000000000000040000000000000400000,
           0x0400000000000000040000000000000000000000000000000000000004000000,
@@ -468,8 +475,11 @@ private def candidate27GroupedRadical599Masks : List ShiftMaskRow :=
           0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000000000000000000000000000000000000400000000,
           8 × 0x0000000000000000000000000000000000000000000000000000000000000000
-        ]⟩,
-    ⟨12,
+        ]⟩]
+
+/-- Chunk 3 of the table `candidate27GroupedRadical599Masks`. -/
+private def candidate27GroupedRadical599MasksChunk3 : List ShiftMaskRow :=
+  [⟨12,
       freelyPackedNat%[
           0x400000000000000000000000000000000000000000000000000000000000000,
           3 × 0x0000000000000000000000000000000000000000000000000000000000000000,
@@ -639,8 +649,11 @@ private def candidate27GroupedRadical599Masks : List ShiftMaskRow :=
           0x0000000000000000000000000000000000000000000000004000000000000000,
           0x0000000000000000000000000000000004000000400000000000000000000000,
           0x0000000000000000000000000000000000000000000000400000000000000000
-        ]⟩,
-    ⟨35,
+        ]⟩]
+
+/-- Chunk 4 of the table `candidate27GroupedRadical599Masks`. -/
+private def candidate27GroupedRadical599MasksChunk4 : List ShiftMaskRow :=
+  [⟨35,
       freelyPackedNat%[
           0x400000040000000000000000000000000000000000000000040000000,
           2 × 0x0000000000000000000000000000000000000000000000000000000000000000,
@@ -807,8 +820,11 @@ private def candidate27GroupedRadical599Masks : List ShiftMaskRow :=
           22 × 0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000040000000000000000000000000000000000000000000000000000000,
           4 × 0x0000000000000000000000000000000000000000000000000000000000000000
-        ]⟩,
-    ⟨84,
+        ]⟩]
+
+/-- Chunk 5 of the table `candidate27GroupedRadical599Masks`. -/
+private def candidate27GroupedRadical599MasksChunk5 : List ShiftMaskRow :=
+  [⟨84,
       freelyPackedNat%[
           0x400000000000000000000000000000000000000000000000000000000000000,
           9 × 0x0000000000000000000000000000000000000000000000000000000000000000,
@@ -840,6 +856,11 @@ private def candidate27GroupedRadical599Masks : List ShiftMaskRow :=
           0x0000000000000000004000000000000000000000000000000000000000000000,
           7 × 0x0000000000000000000000000000000000000000000000000000000000000000
         ]⟩]
+
+private def candidate27GroupedRadical599Masks : List ShiftMaskRow :=
+  candidate27GroupedRadical599MasksChunk0 ++ candidate27GroupedRadical599MasksChunk1 ++
+    candidate27GroupedRadical599MasksChunk2 ++ candidate27GroupedRadical599MasksChunk3 ++
+    candidate27GroupedRadical599MasksChunk4 ++ candidate27GroupedRadical599MasksChunk5
 private def candidate27GroupedRadical599Rows (r : Fin 10556) : Fin 1 × ℕ :=
   (0, ShiftMaskRow.select candidate27GroupedRadical599Masks r.val)
 private def candidate27GroupedRadical599Tail :=
@@ -904,7 +925,8 @@ private def candidate27GroupedRadical508Option0 :
         candidate27_represents_of_even_adjugate_coset candidate27GroupedRadical508Code
           (d := 615) (by decide +kernel) (by decide +kernel) w y hy)
 
-private def candidate27GroupedRadical508Masks : List ShiftMaskRow :=
+/-- Chunk 0 of the table `candidate27GroupedRadical508Masks`. -/
+private def candidate27GroupedRadical508MasksChunk0 : List ShiftMaskRow :=
   [⟨1,
       freelyPackedNat%[
           0xccccccccceeeccc,
@@ -1039,8 +1061,11 @@ private def candidate27GroupedRadical508Masks : List ShiftMaskRow :=
           0x0000000000000002000000202000000000022020000000002220000000000020,
           0x2000000000000200000000020020000000000000000000000202000000000022,
           0x0200000000022200000000000002000000000000200000000020020000000000
-        ]⟩,
-    ⟨4,
+        ]⟩]
+
+/-- Chunk 1 of the table `candidate27GroupedRadical508Masks`. -/
+private def candidate27GroupedRadical508MasksChunk1 : List ShiftMaskRow :=
+  [⟨4,
       freelyPackedNat%[
           0x200000000000020000000000002000200000000000002000000000002000,
           0x0000000000200000000000000000000000000000000020000000000002000200,
@@ -1173,8 +1198,11 @@ private def candidate27GroupedRadical508Masks : List ShiftMaskRow :=
           0x2000000002000200000000000000000000000000000000000000000020000000,
           0x0000020000000000000000000002000000002000200000000000000000000000,
           0x0000000000000000002200002000000020000000000000000000002000000002
-        ]⟩,
-    ⟨7,
+        ]⟩]
+
+/-- Chunk 2 of the table `candidate27GroupedRadical508Masks`. -/
+private def candidate27GroupedRadical508MasksChunk2 : List ShiftMaskRow :=
+  [⟨7,
       freelyPackedNat%[
           0x2000000,
           0x0000000200000020002000000000000000000000000000000000000020000000,
@@ -1331,8 +1359,11 @@ private def candidate27GroupedRadical508Masks : List ShiftMaskRow :=
           0x0000000000020000000000000000000000000000000000000000000000000000,
           4 × 0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000000000000000000000000000000000000200000000
-        ]⟩,
-    ⟨12,
+        ]⟩]
+
+/-- Chunk 3 of the table `candidate27GroupedRadical508Masks`. -/
+private def candidate27GroupedRadical508MasksChunk3 : List ShiftMaskRow :=
+  [⟨12,
       freelyPackedNat%[
           0x2000000000000000000000000000000000000,
           5 × 0x0000000000000000000000000000000000000000000000000000000000000000,
@@ -1493,8 +1524,11 @@ private def candidate27GroupedRadical508Masks : List ShiftMaskRow :=
           0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000000000020000000000000000000000000000000000000000000000,
           0x0000000000000000000000000000000000000000000020000002000000000000
-        ]⟩,
-    ⟨35,
+        ]⟩]
+
+/-- Chunk 4 of the table `candidate27GroupedRadical508Masks`. -/
+private def candidate27GroupedRadical508MasksChunk4 : List ShiftMaskRow :=
+  [⟨35,
       freelyPackedNat%[
           0x2000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000000002000000000000000000000000000000000000,
@@ -1664,8 +1698,11 @@ private def candidate27GroupedRadical508Masks : List ShiftMaskRow :=
           3 × 0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000000000000000000000000000000002000000000000,
           7 × 0x0000000000000000000000000000000000000000000000000000000000000000
-        ]⟩,
-    ⟨91,
+        ]⟩]
+
+/-- Chunk 5 of the table `candidate27GroupedRadical508Masks`. -/
+private def candidate27GroupedRadical508MasksChunk5 : List ShiftMaskRow :=
+  [⟨91,
       freelyPackedNat%[
           0x200000000000000000000000000000000000000,
           24 × 0x0000000000000000000000000000000000000000000000000000000000000000,
@@ -1684,6 +1721,11 @@ private def candidate27GroupedRadical508Masks : List ShiftMaskRow :=
           0x0000000000000000000000000000000000000000000000000200000000000000,
           12 × 0x0000000000000000000000000000000000000000000000000000000000000000
         ]⟩]
+
+private def candidate27GroupedRadical508Masks : List ShiftMaskRow :=
+  candidate27GroupedRadical508MasksChunk0 ++ candidate27GroupedRadical508MasksChunk1 ++
+    candidate27GroupedRadical508MasksChunk2 ++ candidate27GroupedRadical508MasksChunk3 ++
+    candidate27GroupedRadical508MasksChunk4 ++ candidate27GroupedRadical508MasksChunk5
 private def candidate27GroupedRadical508Rows (r : Fin 10556) : Fin 1 × ℕ :=
   (0, ShiftMaskRow.select candidate27GroupedRadical508Masks r.val)
 private def candidate27GroupedRadical508Tail :=

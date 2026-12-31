@@ -125,11 +125,11 @@ theorem WU2_of_fixedDepth {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ))
   set νD : Measure (euclidBall x (5 * R / 2)) :=
     Measure.comap Subtype.val (μ.map Subtype.val) with hνD
   have hemb : MeasurableEmbedding (Subtype.val : euclidBall x (5 * R / 2) → Fin n → ℝ) :=
-    MeasurableEmbedding.subtype_coe (euclidBall x (5 * R / 2)).isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal (euclidBall x (5 * R / 2)).isOpen.measurableSet
   have hcl : ∀ t : ℝ, MeasurableSet {y : Fin n → ℝ | len (y - x) ≤ t} := fun t =>
     (isClosed_le (PLaplace.continuous_len_sub x) continuous_const).measurableSet
   have hμBc : μ.map Subtype.val {y : Fin n → ℝ | len (y - x) ≤ 5 * R / 2} < ⊤ := by
-    rw [Measure.map_apply measurable_subtype_coe (hcl _)]
+    rw [Measure.map_apply measurable_subtypeVal (hcl _)]
     exact (PLaplace.isCompact_preimage _ x _ hDT).measure_lt_top
   have : IsFiniteMeasure νD := ⟨by
     rw [hνD, hemb.comap_apply, Set.image_univ, Subtype.range_coe]
@@ -141,7 +141,7 @@ theorem WU2_of_fixedDepth {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ))
       Set.inter_eq_left.2 (hBD t ht)]
   -- the infimum over `B(x, R)`
   set I : EReal := ⨅ y : (euclidBall x R : Set (Fin n → ℝ)), u y with hIdef
-  have hI0 : 0 ≤ I := le_iInf fun y => hpos y (hDT (hDsub (hBRD y.2)))
+  have hI0 : 0 ≤ I := le_iInf fun y => hpos y (hDT (hDsub (hBRD y.property)))
   -- steps 2 and 3: at fixed depth `N`, pass `j → ∞`
   have key : ∀ N : ℕ,
       (⨅ y : ({y : Fin n → ℝ | len (y - x) ≤ R / 2 ^ N} : Set (Fin n → ℝ)), u y) ≤
@@ -162,8 +162,8 @@ theorem WU2_of_fixedDepth {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ))
         (h j y : EReal))
       (fun j => ∑ k ∈ Finset.range (N + 1), wu2Term p ((m j).map Subtype.val) x (R / 2 ^ k))
       _ C hC0 htend ?_ ?_ ?_ ?_
-    · exact fun j => le_iInf fun y => EReal.coe_nonneg.2 (hnn' j y (hBRD y.2))
-    · exact fun j => iInf_mono fun y => hhu j y (hBRD y.2)
+    · exact fun j => le_iInf fun y => EReal.coe_nonneg.2 (hnn' j y (hBRD y.property))
+    · exact fun j => iInf_mono fun y => hhu j y (hBRD y.property)
     · refine WU2_limsup_sum_le (N + 1)
         (fun k j => (m j).map Subtype.val {y : Fin n → ℝ | len (y - x) ≤ R / 2 ^ k})
         (fun k => μ.map Subtype.val {y : Fin n → ℝ | len (y - x) ≤ R / 2 ^ k})
@@ -200,7 +200,7 @@ theorem WU2_of_fixedDepth {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ))
     linarith
   refine le_trans ?_ (hfinal N)
   refine le_iInf fun y => (hball ?_).le
-  exact (WU2_dist_le_len y x).trans_lt (lt_of_le_of_lt y.2 hRN)
+  exact (WU2_dist_le_len y x).trans_lt (lt_of_le_of_lt y.property hRN)
 
 end PassageToTheLimit
 

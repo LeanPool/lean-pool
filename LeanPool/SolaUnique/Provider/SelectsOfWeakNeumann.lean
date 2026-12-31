@@ -537,9 +537,10 @@ theorem selects_of_weak_neumann {n : ℕ}
   · intro q hq hqn
     refine ⟨?_, (hflux q hq hqn).2.1, ?_⟩
     · intro j
-      exact (eLpNorm_mono_real (hUflux j) (fun x => norm_le_len _)).trans_lt
-        ((le_iSup (fun j => eLpNorm (fun x => len (a x (WithLp.ofLp ((U j).grad x))))
-          (ENNReal.ofReal q) mΩ) j).trans_lt (hfluxBd q hq hqn))
+      exact (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (by linarith))).2 <|
+        (eLpNorm_mono_real (hUflux j) (fun x => norm_le_len _)).trans_lt
+          ((le_iSup (fun j => eLpNorm (fun x => len (a x (WithLp.ofLp ((U j).grad x))))
+            (ENNReal.ofReal q) mΩ) j).trans_lt (hfluxBd q hq hqn))
     · refine tendsto_of_strict_subsequences fun τ hτ => ?_
       obtain ⟨σ, _, H, _, hH, hc, hf⟩ := hclusters τ hτ
       have ht : Tendsto (fun j => eLpNorm

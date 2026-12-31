@@ -208,7 +208,7 @@ theorem tailCell_of_bridge (P : Measure (CoeffSpace d)) (γ : ℝ) (jStar : ℕ)
   have hParentConv : IsOpenBoundedConvexDomain (respCell jStar F t) :=
     adaptedCell_isOpenBoundedConvexDomain (respGrid jStar F) hgrid t
   obtain ⟨lam0, Lam0, fa, hlam0, _hle0, hmeas_fa, hEll_fa, hae_fa⟩ :=
-    exists_globally_elliptic_representative_ae_eq_on (a := (a.1 : Source.AKL.Field d)) a.2
+    exists_globally_elliptic_representative_ae_eq_on (a := (a.val : Source.AKL.Field d)) a.property
       hParentConv.isBoundedDomain.isBounded
   let f : CoeffField d := fun x => fa x - respg F
   let Lam' : ℝ := 2 * Lam0 + 2 * ‖respg F‖ ^ 2 / lam0
@@ -389,13 +389,10 @@ theorem headCell_of_bridge (P : Measure (CoeffSpace d)) (γ : ℝ) (jStar : ℕ)
     (hEhat : (toFullBlockMat (respEhatMinus P jStar F t)).PosDef)
     (hM0 : (toFullBlockMat (respM0 F)).PosDef)
     (hbdd : BddAbove {y : ℝ | ∃ m : ℕ, ∃ z ∈ triadicIndexBox d m, y =
-      (3 : ℝ) ^ (-(Quenched.contrastRho γ * (m : ℝ))) *
-        blockSpecBound (blockSub
+      (3 : ℝ) ^ (-(Quenched.contrastRho γ * (m : ℝ))) * blockSpecBound (blockSub
           (normalizedBlock (coarseBlock (adaptedCellAtCenter (respGrid jStar F) (t - (m : ℤ)) z) a)
             (respMean P jStar F t)) (Book.Ch02.blockIdentity d))}) :
-    ∀ w ∈ triadicIndexBox d n,
-      blockVecDot
-          (blockMatVecMul (blockSqrt (respM0 F))
+    ∀ w ∈ triadicIndexBox d n, blockVecDot (blockMatVecMul (blockSqrt (respM0 F))
             (cellAverage (adaptedCellAtCenter (respGrid jStar F) (t - (n : ℤ)) w)
               (fun x => optimizerField (respCoeffMinus F a) u x -
                 optimizerField (respCoeffMinus F a) (v w) x)))
@@ -407,8 +404,7 @@ theorem headCell_of_bridge (P : Measure (CoeffSpace d)) (γ : ℝ) (jStar : ℕ)
             * (1 + Real.sqrt (respAllScaleMax P γ jStar F t a)
                 * (3 : ℝ) ^ (Quenched.contrastRho γ * (n : ℝ) / 2))) ^ 2 *
           (2 * volumeAverage (adaptedCellAtCenter (respGrid jStar F) (t - (n : ℤ)) w)
-            (fun x => vecDot
-              (optimizerField (respCoeffMinus F a) u x -
+            (fun x => vecDot (optimizerField (respCoeffMinus F a) u x -
                 optimizerField (respCoeffMinus F a) (v w) x).1
               (optimizerField (respCoeffMinus F a) u x -
                 optimizerField (respCoeffMinus F a) (v w) x).2)) := by
@@ -417,7 +413,7 @@ theorem headCell_of_bridge (P : Measure (CoeffSpace d)) (γ : ℝ) (jStar : ℕ)
   have hParentConv : IsOpenBoundedConvexDomain (respCell jStar F t) :=
     adaptedCell_isOpenBoundedConvexDomain (respGrid jStar F) hgrid t
   obtain ⟨lam0, Lam0, fa, hlam0, _hle0, hmeas_fa, hEll_fa, hae_fa⟩ :=
-    exists_globally_elliptic_representative_ae_eq_on (a := (a.1 : Source.AKL.Field d)) a.2
+    exists_globally_elliptic_representative_ae_eq_on (a := (a.val : Source.AKL.Field d)) a.property
       hParentConv.isBoundedDomain.isBounded
   let f : CoeffField d := fun x => fa x - respg F
   let Lam' : ℝ := 2 * Lam0 + 2 * ‖respg F‖ ^ 2 / lam0
@@ -450,12 +446,10 @@ theorem headCell_of_bridge (P : Measure (CoeffSpace d)) (γ : ℝ) (jStar : ℕ)
     fun w => coeffOnOfIsEllipticFieldOn hlam0 hle'
       (hEllOf (adaptedCellAtCenter (respGrid jStar F) (t - (n : ℤ)) w)
         (isOpen_adaptedCellAtCenter_of_isUnit hgrid (t - (n : ℤ)) w).measurableSet)
-  let uRep : AHarmonicFunction f (respCell jStar F t) :=
-    Response.aHarmonicOfAEEq hae u
+  let uRep : AHarmonicFunction f (respCell jStar F t) := Response.aHarmonicOfAEEq hae u
   -- The parent optimizer restricted to each aligned subcell.
   have hzExists : ∀ (w : Fin d → ℤ), w ∈ triadicIndexBox d n →
-      ∃ z : Book.Ch02.Solution (adaptedDomainAt (respGrid jStar F) hgrid (t - (n : ℤ)) w)
-          (aU w),
+      ∃ z : Book.Ch02.Solution (adaptedDomainAt (respGrid jStar F) hgrid (t - (n : ℤ)) w) (aU w),
         z.toH1.grad = uRep.toH1.grad := by
     intro w hw
     exact exists_restrict_solution_adaptedCellAtCenter (respGrid jStar F) hgrid t n hw
@@ -474,8 +468,7 @@ theorem headCell_of_bridge (P : Measure (CoeffSpace d)) (γ : ℝ) (jStar : ℕ)
     rw [dite_eq_left hw]
     exact Classical.choose_spec (hzExists w hw)
   -- The child optimizer transported along the representative restricted to its subcell.
-  have haeSub : ∀ w ∈ triadicIndexBox d n,
-      respCoeffMinus F a =ᵐ[volumeMeasureOn
+  have haeSub : ∀ w ∈ triadicIndexBox d n, respCoeffMinus F a =ᵐ[volumeMeasureOn
         (adaptedCellAtCenter (respGrid jStar F) (t - (n : ℤ)) w)] f := by
     intro w hw
     exact MeasureTheory.ae_mono (MeasureTheory.Measure.restrict_mono

@@ -28,11 +28,11 @@ variable {n : ℕ} (g : RimGrid n)
 
 theorem radius (i : Fin n) (r s : I) :
     ‖(r : ℝ) • (g.arc i s).val‖ = (r : ℝ) := by
-  rw [norm_smul_of_nonneg r.2.1,mem_sphere_zero_iff_norm.mp (g.arc i s).property,mul_one]
+  rw [norm_smul_of_nonneg r.property.1,mem_sphere_zero_iff_norm.mp (g.arc i s).property,mul_one]
 
 /-- Scale a point of a chosen rim arc by the radial coordinate. -/
 def point (i : Fin n) (r s : I) : Disk 2 :=
-  ⟨(r : ℝ) • (g.arc i s).val,mem_closedBall_zero_iff.mpr ((g.radius i r s).le.trans r.2.2)⟩
+  ⟨(r : ℝ) • (g.arc i s).val,mem_closedBall_zero_iff.mpr ((g.radius i r s).le.trans r.property.2)⟩
 
 theorem norm (i : Fin n) (r s : I) : ‖(g.point i r s).val‖ = (r : ℝ) :=
   g.radius i r s
@@ -71,8 +71,8 @@ theorem point_eq {i k : Fin n} {r s u t : I} (e : g.point i r s = g.point k u t)
   exact Subtype.ext (smul_right_injective _ h' (congrArg Subtype.val e))
 
 theorem continuous_point (i : Fin n) : Continuous fun z : I × I => g.point i z.1 z.2 :=
-  ((continuous_subtype_val.comp continuous_fst).smul
-    (continuous_subtype_val.comp ((g.arc i).continuous.comp continuous_snd))).subtype_mk _
+  ((continuous_subtypeVal.comp continuous_fst).smul
+    (continuous_subtypeVal.comp ((g.arc i).continuous.comp continuous_snd))).subtype_mk _
 
 /-- Parametrize the disk by the square sectors indexed by its rim arcs. -/
 def sectors : C((Σ _ : Fin n, I × I),Disk 2) :=

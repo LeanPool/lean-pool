@@ -571,7 +571,7 @@ theorem directRotation_symm_apply_principalSourceVector
     (principalSourceVector U V i)
   have habs := abs_canonicalIntertwiner_apply_principalSourceVector U V hacute i
   have hRu := directRotation_apply_principalSourceVector U V hacute i
-  simp only [LinearMap.smul_apply, LinearMap.add_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.smul_apply, LinearMap.add_apply, LinearEquiv.coe_toLinearMap,
     LinearIsometryEquiv.coe_toLinearEquiv] at htwo
   rw [habs, hRu] at htwo
   -- `htwo : 2 • (c • u) = (c • u + s • j) + R.symm u`
@@ -679,7 +679,7 @@ theorem abs_canonicalIntertwiner_apply_principalOrthogonalVector
         principalOrthogonalVector U V hacute i := by
   have htwo := LinearMap.congr_fun (two_smul_abs_canonicalIntertwiner U V hacute)
     (principalOrthogonalVector U V hacute i)
-  simp only [LinearMap.smul_apply, LinearMap.add_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.smul_apply, LinearMap.add_apply, LinearEquiv.coe_toLinearMap,
     LinearIsometryEquiv.coe_toLinearEquiv] at htwo
   rw [directRotation_apply_principalOrthogonalVector U V hacute i,
     directRotation_symm_apply_principalOrthogonalVector U V hacute i] at htwo

@@ -249,7 +249,7 @@ theorem exists_xmatch :
     (∃ hv : v ∈ A0 d, ((e d) ⟨v, hv⟩ : V) = u)
   have hAV : ∀ d u, u ∈ A0 d → AV Sm Sp c a b d u := fun d u hu => (mem_filter.1 (hA0 d hu)).2
   have hBV : ∀ d u, u ∈ B0 d → BV Sm Sp c a b d u := fun d u hu => (mem_filter.1 (hB0 d hu)).2
-  have heB : ∀ d (u : A0 d), ((e d) u : V) ∈ B0 d := fun d u => ((e d) u).2
+  have heB : ∀ d (u : A0 d), ((e d) u : V) ∈ B0 d := fun d u => ((e d) u).property
   have hpair : ∀ u v, Jx u v → ∃ d, (AV Sm Sp c a b d u ∧ BV Sm Sp c a b d v) ∨
       (BV Sm Sp c a b d u ∧ AV Sm Sp c a b d v) := by
     rintro u v ⟨d, ⟨hu, rfl⟩ | ⟨hv, rfl⟩⟩
@@ -280,7 +280,7 @@ theorem exists_xmatch :
     exact ⟨_, d, Or.inl ⟨hu0, rfl⟩⟩
   · intro d hle u hu
     have hu0 : u ∈ B0 d := by rw [hB0e d hle]; exact mem_filter.2 ⟨mem_univ _, hu⟩
-    exact ⟨((e d).symm ⟨u, hu0⟩ : V), d, Or.inr ⟨((e d).symm ⟨u, hu0⟩).2, by simp⟩⟩
+    exact ⟨((e d).symm ⟨u, hu0⟩ : V), d, Or.inr ⟨((e d).symm ⟨u, hu0⟩).property, by simp⟩⟩
 
 open Classical in
 omit [DecidableEq V] [DecidableRel G.Adj] in

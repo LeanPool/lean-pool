@@ -11,8 +11,8 @@ public import Mathlib.Topology.ContinuousMap.Basic
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- The continuous map obtained by coercing a homeomorphism. -/
-public abbrev Homeomorph.asContinuousMap (e : X ≃ₜ Y) : C(X, Y) := e
+/-- The bundled continuous map underlying a homeomorphism. -/
+public abbrev Homeomorph.asContinuousMap (e : X ≃ₜ Y) : C(X, Y) := ⟨e, e.continuous⟩
 
 /-- The underlying function of the bundled continuous map is the original homeomorphism. -/
 public theorem Homeomorph.coe_asContinuousMap (e : X ≃ₜ Y) : (e.asContinuousMap : X → Y) = e := rfl

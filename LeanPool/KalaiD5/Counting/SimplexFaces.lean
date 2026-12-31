@@ -62,7 +62,7 @@ theorem exists_affineSimplex_of_ncard_extremePoints_eq (hS : PolytopeSet S)
     ext x
     refine ⟨?_, fun hx ↦ ⟨eqv.symm ⟨x, hx⟩, by simp [p]⟩⟩
     rintro ⟨i, rfl⟩
-    exact (eqv i).2
+    exact (eqv i).property
   have hind : AffineIndependent ℝ p := by
     rw [affineIndependent_iff_le_finrank_vectorSpan ℝ p (Fintype.card_fin _), hrange,
       hS.vectorSpan_extremePoints]

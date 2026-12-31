@@ -101,25 +101,25 @@ closure premise; separate density theorems discharge it for faithful references.
 theorem normalState_mem_closure_dominated_of_positive_closure (M : VonNeumannAlgebra H)
     (φ : M.toStarSubalgebra →ₚ[ℂ] ℂ) (hnφ : IsNormalFunctional M φ)
     (ω : HC00.NormalStateSpace M)
-    (hc : ω.1 ∈ (dominatedPositiveDualMonoid M φ).topologicalClosure) :
+    (hc : ω.val ∈ (dominatedPositiveDualMonoid M φ).topologicalClosure) :
     ω ∈ closure {ρ : HC00.NormalStateSpace M |
       ∃ t : ℝ, 0 < t ∧ t < 1 ∧ ∀ X : M.toStarSubalgebra,
-        0 ≤ X → t • ρ.1 X ≤ φ X} := by
+        0 ≤ X → t • ρ.val X ≤ φ X} := by
   apply Metric.mem_closure_iff.mpr
   intro ε hε
   obtain ⟨g, hg, hd⟩ := Metric.mem_closure_iff.mp hc (min (1 / 2) (ε / 3))
     (lt_min (by norm_num) (by positivity))
   obtain ⟨hgpos, C, hC, hdom⟩ := hg
   let ψ : M.toStarSubalgebra →ₚ[ℂ] ℂ := PositiveLinearMap.mk₀ g.toLinearMap hgpos
-  obtain ⟨ωp, hωp, hωeq⟩ := ω.2.1
-  have heω : (PositiveContinuousLinearMap.ofClass ωp).toContinuousLinearMap = ω.1 :=
+  obtain ⟨ωp, hωp, hωeq⟩ := ω.property.1
+  have heω : (PositiveContinuousLinearMap.ofClass ωp).toContinuousLinearMap = ω.val :=
     ContinuousLinearMap.ext hωeq
-  have hgω : ‖ω.1 - g‖ < min (1 / 2) (ε / 3) := by simpa only [dist_eq_norm] using hd
-  have hnω : ‖ω.1‖ = 1 := by
+  have hgω : ‖ω.val - g‖ < min (1 / 2) (ε / 3) := by simpa only [dist_eq_norm] using hd
+  have hnω : ‖ω.val‖ = 1 := by
     have h := congrArg Complex.re (positiveFunctional_one_eq_norm ωp)
     simpa only [hωp, Complex.one_re, Complex.ofReal_re, heω] using h.symm
   have hp : 0 < ‖g‖ := by
-    have h := norm_sub_norm_le ω.1 g
+    have h := norm_sub_norm_le ω.val g
     have hb := hgω.trans_le (min_le_left _ _)
     rw [hnω] at h
     linarith
@@ -137,12 +137,12 @@ theorem normalState_mem_closure_dominated_of_positive_closure (M : VonNeumannAlg
         (‖g‖⁻¹ * C) (mul_nonneg (inv_nonneg.mpr (norm_nonneg _)) hC) hrdom⟩
   refine ⟨⟨r, hrn⟩, exists_small_dual_domination M φ r (‖g‖⁻¹ * C)
     (mul_nonneg (inv_nonneg.mpr (norm_nonneg _)) hC) hrdom, ?_⟩
-  change dist ω.1 r < ε
+  change dist ω.val r < ε
   rw [dist_eq_norm]
   have hb := unitMassPositiveFunctional_dual_error_le ψ ωp hωp hp
   rw [heω] at hb
   have hdε := hgω.trans_le (min_le_right _ _)
-  change ‖ω.1 - r‖ ≤ 2 * ‖ω.1 - g‖ at hb
+  change ‖ω.val - r‖ ≤ 2 * ‖ω.val - g‖ at hb
   linarith
 
 end VacuumBellSeparation.Bipartite

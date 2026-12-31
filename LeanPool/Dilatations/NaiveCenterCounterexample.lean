@@ -9,6 +9,8 @@ public import LeanPool.Dilatations.RingComparison
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Tactic.LinearCombination
 
+import all Mathlib.CategoryTheory.Localization.Construction
+
 /-!
 # A counterexample to the naive ring comparison
 
@@ -75,7 +77,7 @@ lemma psiPreDil_respects {x y : CEx.PreDil} (h : CEx.r x y) : psiPreDil x = psiP
   change x.num.eval 0 * (CEx.elem ^ (β + y.pow)).eval 0 =
     y.num.eval 0 * (CEx.elem ^ (β + x.pow)).eval 0 at hβ'
   rw [CEx_elem_pow_eval, CEx_elem_pow_eval] at hβ'
-  simp only [Finsupp.add_apply] at hβ'
+  simp only [add_apply] at hβ'
   refine IsLocalization.eq.mpr ⟨⟨2 ^ (β ()), β (), rfl⟩, ?_⟩
   change (2 : ℤ) ^ (β ()) * (2 ^ (y.pow ()) * x.num.eval 0) =
     2 ^ (β ()) * (2 ^ (x.pow ()) * y.num.eval 0)
@@ -99,7 +101,7 @@ lemma psi_algebraMap (c : Polynomial ℤ) : psi (algebraMap _ _ c) = algebraMap 
   rw [algebraMap_apply]
   change psiPreDil ⟨0, c, _⟩ = _
   unfold psiPreDil
-  simp only [Finsupp.zero_apply, pow_zero]
+  simp only [zero_apply, pow_zero]
   erw [show (⟨1, 0, rfl⟩ : Submonoid.powers (2 : ℤ)) = 1 from rfl, IsLocalization.mk'_one]
 
 open Multicenter.Dilatation in
@@ -111,7 +113,7 @@ lemma psi_mul (x y : (Polynomial ℤ)[CEx]) : psi (x * y) = psi x * psi y := by
       change psi (mk (Dilatation.mul' x y)) = psi (mk x) * psi (mk y)
       change psiPreDil (Dilatation.mul' x y) = psiPreDil x * psiPreDil y
       unfold psiPreDil Dilatation.mul'
-      simp only [Finsupp.add_apply, eval_mul, pow_add]
+      simp only [add_apply, eval_mul, pow_add]
       rw [← IsLocalization.mk'_mul]
       congr 1
 
@@ -300,7 +302,7 @@ lemma targetElement_ne_algebraMap (c : Polynomial ℤ) :
   obtain ⟨β, hβ⟩ := heq
   simp only [add_zero] at hβ
   rw [CEx_elem_pow, CEx_elem_pow] at hβ
-  simp only [Finsupp.add_apply, Finsupp.single_eq_same] at hβ
+  simp only [add_apply, Finsupp.single_eq_same] at hβ
   rw [pow_succ] at hβ
   have hne : (2 : Polynomial ℤ) ^ (β ()) ≠ 0 := by
     apply pow_ne_zero
@@ -405,7 +407,7 @@ lemma exists_c_k : ∀ {A B : GeneratedCategory centerNaive} (f : A ⟶ B),
     refine ⟨0, ?_⟩
     simp only [zero_add]
     rw [CEx_elem_pow, CEx_elem_pow]
-    simp only [Finsupp.add_apply, Finsupp.single_eq_same]
+    simp only [add_apply, Finsupp.single_eq_same]
     rw [pow_add]
     ring
   · -- generator

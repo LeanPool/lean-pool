@@ -134,11 +134,11 @@ private theorem roundGrid_chord_error {m : ℕ} {f : ℝ → ℝ} {L s w : ℝ} 
         unfold corScalarChord corCoverLerp
         ring]
   refine (abs_add_le ..).trans ?_
-  rw [abs_mul, abs_mul, abs_of_nonneg (sub_nonneg.mpr t.2.2), abs_of_nonneg t.2.1]
+  rw [abs_mul, abs_mul, abs_of_nonneg (sub_nonneg.mpr t.property.2), abs_of_nonneg t.property.1]
   calc
     _ ≤ (1 - t.val) * w + t.val * w :=
-      add_le_add (mul_le_mul_of_nonneg_left h0 (sub_nonneg.mpr t.2.2))
-        (mul_le_mul_of_nonneg_left h1 t.2.1)
+      add_le_add (mul_le_mul_of_nonneg_left h0 (sub_nonneg.mpr t.property.2))
+        (mul_le_mul_of_nonneg_left h1 t.property.1)
     _ = _ := by ring
 
 /-- The sum of the two scalar deviations bounds the chart-radius deviation used in the paper. -/
@@ -156,12 +156,12 @@ theorem corChordError_le_scalar_sum {k : ℤ} {X : ℝ → Pt 1} {a L : ℝ}
   have he₂ := hf corHeightCoord fun _ => le_max_right _ _
   rw [corChordError]
   refine iSup_le fun t => ENNReal.ofReal_le_ofReal ?_
-  rw [corPointRadius_eq_max, ← max_div_div_right s.2.le, max_le_iff]
+  rw [corPointRadius_eq_max, ← max_div_div_right s.property.le, max_le_iff]
   simp only [map_sub, map_add, map_smul, smul_eq_mul]
-  exact ⟨(corScalarDev_le_error s.2 hL he₁ t).trans
-      (le_add_of_nonneg_right (corScalarError_bounds (a := a) s.2 hL he₂).1),
-    (corScalarDev_le_error s.2 hL he₂ t).trans
-      (le_add_of_nonneg_left (corScalarError_bounds (a := a) s.2 hL he₁).1)⟩
+  exact ⟨(corScalarDev_le_error s.property hL he₁ t).trans
+      (le_add_of_nonneg_right (corScalarError_bounds (a := a) s.property hL he₂).1),
+    (corScalarDev_le_error s.property hL he₂ t).trans
+      (le_add_of_nonneg_left (corScalarError_bounds (a := a) s.property hL he₁).1)⟩
 
 theorem corPathInterpolant_coord_lip {z : Vertex 1} (γ : (latticeGraph 1).Walk 0 z)
     (n : ℕ+) {k : ℤ} (hk : |k| ≤ 1) {L : ℝ} (hγ : (γ.length : ℝ) ≤ L * n.val)
@@ -245,7 +245,7 @@ theorem exists_corCoverFamily_mem_walkIn {z : Vertex 1} (γ : (latticeGraph 1).W
     apply mem_corCoverEdges i
     change (⟨s(u,v), γ.adj_getVert_succ hjlen⟩ : Edge 1) ∈ corCoverTube k _ _ _ _ _ _
     apply mem_corCoverTube_of_adj (γ.adj_getVert_succ hjlen) (t := q.val)
-      (mul_pos (by linarith only [hL]) hs) (mul_pos (by positivity) hw) q.2
+      (mul_pos (by linarith only [hL]) hs) (mul_pos (by positivity) hw) q.property
     · refine (roundGrid_step hη hη₁ hs hf i).trans ?_
       exact mul_le_mul_of_nonneg_right (by linarith) hs.le
     · refine (roundGrid_step hη hη₁ hs hg i).trans ?_

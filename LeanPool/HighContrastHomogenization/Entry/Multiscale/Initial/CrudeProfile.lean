@@ -371,7 +371,7 @@ theorem profile_one_fluct_sum_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ �
             ((2 * d * bigQ d γ : ℕ) : ℝ) * Real.log (24 * aspectRatio E) := by
         push_cast
         ring
-      rw [hcast, Real.exp_nat_mul, Real.exp_log hPi_pos]
+      rw [hcast, Real.exp_natCast_mul, Real.exp_log hPi_pos]
     have hweight : 0 ≤ (3 : ℝ) ^ (-((1 - γ) / 4) * ((m : ℝ) - (j : ℝ))) :=
       Real.rpow_nonneg (by norm_num) _
     have hmoment_nonneg :

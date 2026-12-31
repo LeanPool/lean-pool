@@ -300,9 +300,10 @@ theorem forcedHeat_rough_estimates :
     exact ENNReal.ofReal_le_ofReal (by norm_num)
   have hf52 := hfin _ hp52 hG52
   have hf2 := hfin 2 (by norm_num) hG2
-  refine ⟨memLp_iff.2 (lt_of_le_of_lt h5 (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hf52)),
-    memLp_iff.2 (lt_of_le_of_lt h4 (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
-      (ENNReal.add_lt_top.2 ⟨hf52, hf2⟩))),
+  refine ⟨(memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr
+      (lt_of_le_of_lt h5 (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hf52)),
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (lt_of_le_of_lt h4 (ENNReal.mul_lt_top
+      ENNReal.ofReal_lt_top (ENNReal.add_lt_top.2 ⟨hf52, hf2⟩))),
     h5.trans (mul_le_mul_left hC₁le _), h4.trans (mul_le_mul_left hC₁le _), ?_, ?_,
     DZ, hDZ, hen.trans (mul_le_mul_left hC₂le _), hid⟩
   · filter_upwards [h3] with t ht

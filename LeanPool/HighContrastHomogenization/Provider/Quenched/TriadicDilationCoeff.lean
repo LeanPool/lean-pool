@@ -47,18 +47,18 @@ theorem quasiMeasurePreserving_const_smul (r : ℝ) (hr : r ≠ 0) :
 @[expose]
 public noncomputable def scalarPullback (r : ℝ) (hr : r ≠ 0)
     (a : CoeffSpace d) : CoeffSpace d where
-  val := a.1.compQuasiMeasurePreserving (fun x : Vec d => r • x)
+  val := a.val.compQuasiMeasurePreserving (fun x : Vec d => r • x)
     (quasiMeasurePreserving_const_smul r hr)
   property := by
     intro R hR
     have hRpos : (0 : ℝ) < |r| * R + R := by
       have h1 : (0 : ℝ) ≤ |r| * R := mul_nonneg (abs_nonneg r) hR.le
       linarith only [h1, hR]
-    obtain ⟨lam, Lam, hlam, hle, hell⟩ := a.2 (|r| * R + R) hRpos
+    obtain ⟨lam, Lam, hlam, hle, hell⟩ := a.property (|r| * R + R) hRpos
     refine ⟨lam, Lam, hlam, hle, ?_⟩
     filter_upwards
       [(quasiMeasurePreserving_const_smul (d := d) r hr).tendsto_ae hell,
-        a.1.coeFn_compQuasiMeasurePreserving
+        a.val.coeFn_compQuasiMeasurePreserving
           (quasiMeasurePreserving_const_smul (d := d) r hr)] with x hx hrep hxb
     rw [hrep]
     refine hx (mem_ball_zero_iff.2 ?_)
@@ -68,11 +68,11 @@ public noncomputable def scalarPullback (r : ℝ) (hr : r ≠ 0)
       _ < |r| * R + R := by linarith only [hR]
 
 private theorem scalarPullback_ae (r : ℝ) (hr : r ≠ 0) (a : CoeffSpace d) :
-    (⇑(scalarPullback r hr a).1 : CoeffField d) =ᵐ[volume]
-      fun x => a.1 (r • x) := by
+    (⇑(scalarPullback r hr a).val : CoeffField d) =ᵐ[volume]
+      fun x => a.val (r • x) := by
   unfold scalarPullback
   simpa [Function.comp_def] using
-    a.1.coeFn_compQuasiMeasurePreserving
+    a.val.coeFn_compQuasiMeasurePreserving
       (quasiMeasurePreserving_const_smul (d := d) r hr)
 
 /-- Pull a coefficient sample back by the triadic dilation `x ↦ 3^n x`. -/
@@ -87,8 +87,8 @@ noncomputable def triadicContraction (n : ℕ) (a : CoeffSpace d) : CoeffSpace d
 
 /-- The quotient dilation has the expected representative almost everywhere. -/
 theorem triadicDilation_ae (n : ℕ) (a : CoeffSpace d) :
-    (⇑(triadicDilation n a).1 : CoeffField d) =ᵐ[volume]
-      fun x => a.1 (triadicDilateVec n x) := by
+    (⇑(triadicDilation n a).val : CoeffField d) =ᵐ[volume]
+      fun x => a.val (triadicDilateVec n x) := by
   have hx : ∀ x : Vec d, (3 : ℝ) ^ n • x = triadicDilateVec n x := by
     intro x
     funext i
@@ -98,8 +98,8 @@ theorem triadicDilation_ae (n : ℕ) (a : CoeffSpace d) :
 
 /-- The inverse quotient dilation reads the sample at `3⁻ⁿ x`. -/
 theorem triadicContraction_ae (n : ℕ) (a : CoeffSpace d) :
-    (⇑(triadicContraction n a).1 : CoeffField d) =ᵐ[volume]
-      fun x => a.1 (((3 : ℝ) ^ n)⁻¹ • x) := by
+    (⇑(triadicContraction n a).val : CoeffField d) =ᵐ[volume]
+      fun x => a.val (((3 : ℝ) ^ n)⁻¹ • x) := by
   simpa [triadicContraction] using
     scalarPullback_ae (((3 : ℝ) ^ n)⁻¹) (by positivity) a
 
@@ -113,8 +113,8 @@ theorem triadicContraction_ae (n : ℕ) (a : CoeffSpace d) :
       (triadicDilation_ae n a)
   filter_upwards [triadicContraction_ae n (triadicDilation n a), hpull]
     with x hleft hright
-  change (triadicDilation n a).1 (((3 : ℝ) ^ n)⁻¹ • x) =
-    a.1 (triadicDilateVec n (((3 : ℝ) ^ n)⁻¹ • x)) at hright
+  change (triadicDilation n a).val (((3 : ℝ) ^ n)⁻¹ • x) =
+    a.val (triadicDilateVec n (((3 : ℝ) ^ n)⁻¹ • x)) at hright
   rw [hleft, hright]
   congr 1
   change ((3 : ℝ) ^ n) • (((3 : ℝ) ^ n)⁻¹ • x) = x
@@ -130,8 +130,8 @@ theorem triadicContraction_ae (n : ℕ) (a : CoeffSpace d) :
       (triadicContraction_ae n a)
   filter_upwards [triadicDilation_ae n (triadicContraction n a), hpull]
     with x hleft hright
-  change (triadicContraction n a).1 (triadicDilateVec n x) =
-    a.1 (((3 : ℝ) ^ n)⁻¹ • triadicDilateVec n x) at hright
+  change (triadicContraction n a).val (triadicDilateVec n x) =
+    a.val (((3 : ℝ) ^ n)⁻¹ • triadicDilateVec n x) at hright
   rw [hleft, hright]
   congr 1
   change ((3 : ℝ) ^ n)⁻¹ • ((3 : ℝ) ^ n • x) = x
@@ -142,7 +142,7 @@ private theorem coeffPairing_scalarPullback (r : ℝ) (hr : 0 < r)
     coeffPairing e e' phi (scalarPullback r hr.ne' a) =
       (r ^ d)⁻¹ * coeffPairing e e' (fun y => phi (r⁻¹ • y)) a := by
   let f : Vec d → ℝ := fun y =>
-    vecDot e' (matVecMul (a.1 y) e) * phi (r⁻¹ • y)
+    vecDot e' (matVecMul (a.val y) e) * phi (r⁻¹ • y)
   have hcv :
       ∫ x in (Set.univ : Set (Vec d)), f (r • x) ∂volume =
         (r ^ d)⁻¹ • ∫ y in r • (Set.univ : Set (Vec d)), f y ∂volume := by
@@ -160,7 +160,7 @@ private theorem coeffPairing_scalarPullback (r : ℝ) (hr : 0 < r)
       rw [smul_smul, mul_inv_cancel₀ hr.ne', one_smul]
   unfold coeffPairing
   calc
-    (∫ x, vecDot e' (matVecMul ((scalarPullback r hr.ne' a).1 x) e) * phi x
+    (∫ x, vecDot e' (matVecMul ((scalarPullback r hr.ne' a).val x) e) * phi x
         ∂volume) = ∫ x, f (r • x) ∂volume := by
       apply integral_congr_ae
       filter_upwards [scalarPullback_ae r hr.ne' a] with x hx
@@ -171,7 +171,7 @@ private theorem coeffPairing_scalarPullback (r : ℝ) (hr : 0 < r)
     _ = ∫ x in (Set.univ : Set (Vec d)), f (r • x) ∂volume := by simp
     _ = (r ^ d)⁻¹ • ∫ y in r • (Set.univ : Set (Vec d)), f y ∂volume := hcv
     _ = (r ^ d)⁻¹ *
-        ∫ y, vecDot e' (matVecMul (a.1 y) e) * phi (r⁻¹ • y) ∂volume := by
+        ∫ y, vecDot e' (matVecMul (a.val y) e) * phi (r⁻¹ • y) ∂volume := by
       simp [f, huniv]
 
 private theorem isLocalTest_inv_smul (r : ℝ) (hr : 0 < r)
@@ -307,18 +307,18 @@ theorem translateCoeff_triadicDilation (n : ℕ) (z : Fin d → ℤ)
         (triadicDilation_ae n a)
   have hsource :=
     (quasiMeasurePreserving_const_smul (d := d) ((3 : ℝ) ^ n) (by positivity)).tendsto_ae
-      (Source.AKL.translateField_ae (triadicScaleIntShift n z) a.1)
+      (Source.AKL.translateField_ae (triadicScaleIntShift n z) a.val)
   filter_upwards
-    [Source.AKL.translateField_ae z (triadicDilation n a).1, hshift,
+    [Source.AKL.translateField_ae z (triadicDilation n a).val, hshift,
       triadicDilation_ae n (translateCoeff (triadicScaleIntShift n z) a), hsource]
       with x hleft hdilated hright htranslated
-  change (triadicDilation n a).1 (x + Source.AKL.intTranslation z) =
-    a.1 (triadicDilateVec n (x + Source.AKL.intTranslation z)) at hdilated
-  change (translateCoeff (triadicScaleIntShift n z) a).1 (triadicDilateVec n x) =
-    a.1 (triadicDilateVec n x +
+  change (triadicDilation n a).val (x + Source.AKL.intTranslation z) =
+    a.val (triadicDilateVec n (x + Source.AKL.intTranslation z)) at hdilated
+  change (translateCoeff (triadicScaleIntShift n z) a).val (triadicDilateVec n x) =
+    a.val (triadicDilateVec n x +
       Source.AKL.intTranslation (triadicScaleIntShift n z)) at htranslated
-  change (Source.AKL.translateField z (triadicDilation n a).1) x =
-    (triadicDilation n (translateCoeff (triadicScaleIntShift n z) a)).1 x
+  change (Source.AKL.translateField z (triadicDilation n a).val) x =
+    (triadicDilation n (translateCoeff (triadicScaleIntShift n z) a)).val x
   rw [hleft, hdilated, hright, htranslated]
   congr 1
   funext i

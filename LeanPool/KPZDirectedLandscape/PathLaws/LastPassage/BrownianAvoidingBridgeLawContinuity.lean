@@ -125,7 +125,7 @@ theorem ae_scaled_centered_bridge_pair_drift_no_touch (T : ℝ≥0)
   apply hw
   have he (u : Set.Icc (0 : ℝ) (T : ℝ)) :
       f u + c * B w.2 u - c * B w.1 u = c * (d u + B w.2 u - B w.1 u) := by
-    dsimp [d]
+    change _ = c * (c⁻¹ * f u + B w.2 u - B w.1 u)
     field_simp [ne_of_gt hc]
   constructor
   · intro u
@@ -182,7 +182,7 @@ canonical centered unit bridge, as in Corwin–Hammond, Lemma 2.5. -/
 noncomputable def normalizedBridgePath (x y c : ℝ) (w : NonnegativePath) :
     C(Set.Icc (0 : ℝ) 1, ℝ) :=
   ContinuousMap.const _ x + (y - x) •
-    (⟨fun u => (u : ℝ), continuous_subtype_val⟩ : C(Set.Icc (0 : ℝ) 1, ℝ)) +
+    (⟨fun u => (u : ℝ), continuous_subtypeVal⟩ : C(Set.Icc (0 : ℝ) 1, ℝ)) +
       c • (show C(Set.Icc (0 : ℝ) 1, ℝ) from by
         simpa only [NNReal.coe_zero, NNReal.coe_one] using
           brownianBridgePath (by norm_num : (0 : ℝ) < (1 : ℝ)) 0 0 w)
@@ -250,12 +250,12 @@ theorem normalized_window_gap_dichotomy
     intro hz
     have hu0 : 0 < (u : ℝ) := by
       by_contra hh
-      have he : u = ⟨0, by norm_num⟩ := Subtype.ext (le_antisymm (le_of_not_gt hh) u.2.1)
+      have he : u = ⟨0, by norm_num⟩ := Subtype.ext (le_antisymm (le_of_not_gt hh) u.property.1)
       rw [he] at hz
       exact (ne_of_gt h0) hz.symm
     have hu1 : (u : ℝ) < 1 := by
       by_contra hh
-      have he : u = ⟨1, by norm_num⟩ := Subtype.ext (le_antisymm u.2.2 (le_of_not_gt hh))
+      have he : u = ⟨1, by norm_num⟩ := Subtype.ext (le_antisymm u.property.2 (le_of_not_gt hh))
       rw [he] at hz
       exact (ne_of_gt h1) hz.symm
     exact hn ⟨h, u, hu0, hu1, hz.symm⟩
@@ -345,7 +345,7 @@ theorem ae_normalizedBridge_gaps_dichotomy {n : ℕ} (x y : Fin n → ℝ)
       apply hbar i
       exact ⟨fun t => (he t).symm ▸ ha t, u, hu0, hu1, by rw [he]; exact hu⟩
     -- Strict endpoints and no contact yield the barrier gap dichotomy.
-    simpa only [g, ContinuousMap.sub_apply, sub_pos, sub_neg] using
+    simpa only [g, sub_apply, sub_pos, sub_neg] using
       normalized_window_gap_dichotomy g h0 h1 hn
   · intro i j hij
     let g := normalizedBridgePath (x j) (y j) c (w j) -
@@ -376,7 +376,7 @@ theorem ae_normalizedBridge_gaps_dichotomy {n : ℕ} (x y : Fin n → ℝ)
       apply hpair i j (ne_of_lt hij)
       exact ⟨fun t => (he t).symm ▸ ha t, u, hu0, hu1, by rw [he]; exact hu⟩
     -- Apply the same argument to each pairwise gap.
-    simpa only [g, ContinuousMap.sub_apply, sub_pos, sub_neg] using
+    simpa only [g, sub_apply, sub_pos, sub_neg] using
       normalized_window_gap_dichotomy g h0 h1 hn
 
 /-- Along convergent endpoint vectors, scales, and lower barriers, the strict
@@ -417,11 +417,11 @@ theorem ae_normalizedBridge_avoiding_eventually {n : ℕ} {ι : Type*} (l : Filt
     intro i
     have hd : (∀ u, 0 < (normalizedBridgePath (x i) (y i) c (w i) - barrier) u) ∨
         ∃ u, (normalizedBridgePath (x i) (y i) c (w i) - barrier) u < 0 := by
-      simpa only [ContinuousMap.sub_apply, sub_pos, sub_neg] using hw.1 i
+      simpa only [sub_apply, sub_pos, sub_neg] using hw.1 i
     have he := normalized_window_gap_eventually l _
       (fun k => normalizedBridgePath (xs k i) (ys k i) (cs k) (w i) - bs k)
       ((hp i).sub hb) hd
-    simpa only [ContinuousMap.sub_apply, sub_pos] using he
+    simpa only [sub_apply, sub_pos] using he
   -- The same applies to each pair of rows; only finitely many pairs occur.
   have hpair : ∀ᶠ k in l, ∀ i j, i < j →
       ((∀ u, normalizedBridgePath (xs k i) (ys k i) (cs k) (w i) u <
@@ -437,11 +437,11 @@ theorem ae_normalizedBridge_avoiding_eventually {n : ℕ} {ι : Type*} (l : Filt
           normalizedBridgePath (x i) (y i) c (w i)) u) ∨
           ∃ u, (normalizedBridgePath (x j) (y j) c (w j) -
             normalizedBridgePath (x i) (y i) c (w i)) u < 0 := by
-        simpa only [ContinuousMap.sub_apply, sub_pos, sub_neg] using hw.2 i j hij
+        simpa only [sub_apply, sub_pos, sub_neg] using hw.2 i j hij
       have he := normalized_window_gap_eventually l _
         (fun k => normalizedBridgePath (xs k j) (ys k j) (cs k) (w j) -
           normalizedBridgePath (xs k i) (ys k i) (cs k) (w i)) ((hp j).sub (hp i)) hd
-      exact he.mono fun _ h _ => by simpa only [ContinuousMap.sub_apply, sub_pos] using h
+      exact he.mono fun _ h _ => by simpa only [sub_apply, sub_pos] using h
     · exact Filter.Eventually.of_forall fun _ h => (hij h).elim
   filter_upwards [hbar, hpair] with k hbar hpair
   constructor <;> rintro ⟨hb', hp'⟩ <;> constructor

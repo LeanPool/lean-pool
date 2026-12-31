@@ -89,7 +89,7 @@ theorem HasNestedSubcontinua.eq_of_continuous {X D : Type*}
   have hgs : Function.Surjective g := by rintro ⟨_, t, rfl⟩; exact ⟨t, rfl⟩
   let : LocallyConnectedSpace R :=
     (Topology.IsQuotientMap.of_surjective_continuous hgs hg).isCoinducing.locallyConnectedSpace
-  have hR : HasNestedSubcontinua R := h.of_injective continuous_subtype_val Subtype.val_injective
+  have hR : HasNestedSubcontinua R := h.of_injective continuous_subtypeVal Subtype.val_injective
   have hs := hR.subsingleton_of_locallyConnected
   exact congrArg Subtype.val (hs.elim (g x) (g y))
 

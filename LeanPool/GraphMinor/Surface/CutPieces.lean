@@ -127,10 +127,10 @@ variable {S : Type uu} [TopologicalSpace S]
 theorem exists_pieces1 (hS : IsSurface S) {C U : Set S} (hC : IsCuff C) (hU : IsOpen U)
   (hCU : C ⊆ U) (φ : Circle ≃ₜ C)
     {W : ℕ → List Letter} {g : ℕ × ℂ → S} (hg : Presents W g) {p : ℕ} (hρ : SideVal W g p fun u =>
-      (φ (ee u)).1)
+      (φ (ee u)).val)
     {τ : ℝ → ℝ} (hc : ContinuousOn τ (Icc 0 1)) (hm : StrictMonoOn τ (Icc 0 1)) (h1 : τ 1
       = τ 0 + 1) :
-    ∃ g', Presents W g' ∧ SideVal W g' p (fun u => (φ (ee (τ u))).1) ∧
+    ∃ g', Presents W g' ∧ SideVal W g' p (fun u => (φ (ee (τ u))).val) ∧
       ∀ k ρ', SideVal W g k ρ' → (∀ u ∈ Icc (0 : ℝ) 1, ρ' u ∉ U) → SideVal W g' k ρ' := by
   obtain ⟨α, h2, h3⟩ := exists_move_loop hS hC hU hCU φ hc hm h1
   refine ⟨α ∘ g, presents_comp hg α, (hρ.comp α).congr fun u hu => h2 u hu, fun k ρ' h4 h5 => ?_⟩
@@ -144,13 +144,13 @@ theorem exists_pieces2 (hS : IsSurface S) {C U : Set S} (hC : IsCuff C) (hU : Is
     {A B : List Letter} {p q : ℕ} (hpq : p ≠ q) (hp : NoLab (B ++ A) p) (hq : NoLab
       (B ++ A) q) {g : ℕ × ℂ → S}
     (hg : Presents (sW (A ++ (p, true) :: B)) g) (hρ : SideVal (sW (A ++ (p, true) :: B)) g p fun u
-      => (φ (ee u)).1)
+      => (φ (ee u)).val)
     {m m' : ℝ → ℝ} (hc : ContinuousOn m (Icc 0 1)) (hc' : ContinuousOn m' (Icc 0 1))
       (hm : StrictMonoOn m (Icc 0 1))
     (hm' : StrictMonoOn m' (Icc 0 1)) (h1 : m 1 = m' 0) (h2 : m' 1 = m 0 + 1) :
     ∃ g', Presents (sW (A ++ (p, true) :: (q, true) :: B)) g' ∧
-      SideVal (sW (A ++ (p, true) :: (q, true) :: B)) g' p (fun u => (φ (ee (m u))).1) ∧
-      SideVal (sW (A ++ (p, true) :: (q, true) :: B)) g' q (fun u => (φ (ee (m' u))).1) ∧
+      SideVal (sW (A ++ (p, true) :: (q, true) :: B)) g' p (fun u => (φ (ee (m u))).val) ∧
+      SideVal (sW (A ++ (p, true) :: (q, true) :: B)) g' q (fun u => (φ (ee (m' u))).val) ∧
       ∀ k, k ≠ p → k ≠ q → ∀ ρ', SideVal (sW (A ++ (p, true) :: B)) g k ρ' → (∀ u ∈ Icc
         (0 : ℝ) 1, ρ' u ∉ U) →
         SideVal (sW (A ++ (p, true) :: (q, true) :: B)) g' k ρ' := by
@@ -171,7 +171,7 @@ theorem exists_pieces4 (hS : IsSurface S) {C U : Set S} (hC : IsCuff C) (hU : Is
     (hp : NoLab (B ++ A) p) (hq₁ : NoLab (B ++ A) q₁) (hq₂ : NoLab (B ++ A) q₂) (hq₃ : NoLab
       (B ++ A) q₃) {g : ℕ × ℂ → S}
     (hg : Presents (sW (A ++ (p, true) :: B)) g) (hρ : SideVal (sW (A ++ (p, true) :: B)) g p fun u
-      => (φ (ee u)).1)
+      => (φ (ee u)).val)
     {m₀ m₁ m₂ m₃ : ℝ → ℝ} (c0 : ContinuousOn m₀ (Icc 0 1)) (c1 : ContinuousOn m₁ (Icc 0 1))
       (c2 : ContinuousOn m₂ (Icc 0 1))
     (c3 : ContinuousOn m₃ (Icc 0 1)) (s0 : StrictMonoOn m₀ (Icc 0 1)) (s1 : StrictMonoOn m₁
@@ -181,13 +181,13 @@ theorem exists_pieces4 (hS : IsSurface S) {C U : Set S} (hC : IsCuff C) (hU : Is
     (e4 : m₃ 1 = m₀ 0 + 1) :
     ∃ g', Presents (sW (A ++ (p, true) :: (q₁, true) :: (q₂, true) :: (q₃, true) :: B)) g' ∧
       SideVal (sW (A ++ (p, true) :: (q₁, true) :: (q₂, true) :: (q₃, true) :: B)) g' p (fun u =>
-        (φ (ee (m₀ u))).1) ∧
+        (φ (ee (m₀ u))).val) ∧
       SideVal (sW (A ++ (p, true) :: (q₁, true) :: (q₂, true) :: (q₃, true) :: B)) g' q₁ (fun u =>
-        (φ (ee (m₁ u))).1) ∧
+        (φ (ee (m₁ u))).val) ∧
       SideVal (sW (A ++ (p, true) :: (q₁, true) :: (q₂, true) :: (q₃, true) :: B)) g' q₂ (fun u =>
-        (φ (ee (m₂ u))).1) ∧
+        (φ (ee (m₂ u))).val) ∧
       SideVal (sW (A ++ (p, true) :: (q₁, true) :: (q₂, true) :: (q₃, true) :: B)) g' q₃ (fun u =>
-        (φ (ee (m₃ u))).1) := by
+        (φ (ee (m₃ u))).val) := by
   have hl : conc2 m₀ m₁ 1 = conc2 m₂ m₃ 0 := by rw [conc2_zero, conc2_one e1, e2]
   obtain ⟨g₁, h3, h4, -⟩ := exists_pieces1 hS hC hU hCU φ hg hρ
     (continuousOn_conc2 (continuousOn_conc2 c0 c1 e1) (continuousOn_conc2 c2 c3 e3) hl)

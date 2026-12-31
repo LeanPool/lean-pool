@@ -517,7 +517,7 @@ noncomputable instance instCompleteSpace (M : PotentialSolenoidalL2Data U) :
 /-- The ambient Hilbert-vector `L²` field represented by a point of
 `\Lpoto(U)`. -/
 abbrev field {M : PotentialSolenoidalL2Data U} (z : Space M) : HilbertVectorL2 U :=
-  z.1
+  z.val
 
 /-- The ambient vector `L²` field represented by a point of `\Lpoto(U)`. -/
 @[expose]
@@ -540,7 +540,7 @@ omit [MeasureTheory.IsFiniteMeasure (volumeMeasureOn U)] in
 omit [MeasureTheory.IsFiniteMeasure (volumeMeasureOn U)] in
 theorem mem_potentialZeroTrace {M : PotentialSolenoidalL2Data U} (z : Space M) :
     vectorField z ∈ M.potentialZeroTrace := by
-  exact (ClosedSubmodule.mem_comap).1 z.2
+  exact (ClosedSubmodule.mem_comap).1 z.property
 
 omit [MeasureTheory.IsFiniteMeasure (volumeMeasureOn U)] in
 theorem field_eq_toHilbertVectorL2OfVecField {M : PotentialSolenoidalL2Data U} (z : Space M) :

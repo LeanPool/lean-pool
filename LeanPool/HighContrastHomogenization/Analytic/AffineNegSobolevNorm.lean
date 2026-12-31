@@ -106,7 +106,7 @@ theorem dualPairing_le_negSobolevNorm_of_hsNormSq_le {V : Set (Vec d)} {s : ℝ}
   have hmem : dualPairing V F (fun x => (Real.sqrt K)⁻¹ • ψ x) ≤
       negSobolevNorm V s F :=
     le_iSup (f := fun p : {ψ' : Vec d → Vec d //
-        IsLocalVecTest V ψ' ∧ hsNormSq V s ψ' ≤ 1} => dualPairing V F p.1)
+        IsLocalVecTest V ψ' ∧ hsNormSq V s ψ' ≤ 1} => dualPairing V F p.val)
       ⟨_, hφtest, hφnorm⟩
   have hψ : (fun x => Real.sqrt K • (Real.sqrt K)⁻¹ • ψ x) = ψ := by
     funext x
@@ -138,7 +138,7 @@ theorem negSobolevNorm_matImage_le {L : Mat d} (hL : IsUnit L.det)
   have hKpos : 0 < hsAffineFactor L⁻¹ s N := hsAffineFactor_pos hLinv s N
   have hbound : ∀ ψ : {ψ : Vec d → Vec d //
       IsLocalVecTest (matImage L U) ψ ∧ hsNormSq (matImage L U) s ψ ≤ 1},
-      dualPairing (matImage L U) F ψ.1 ≤
+      dualPairing (matImage L U) F ψ.val ≤
         ENNReal.ofReal (Real.sqrt (hsAffineFactor L⁻¹ s N)) *
           negSobolevNorm U s (fun y => F (matVecMul L y)) := by
     rintro ⟨ψ, htest, hnorm⟩

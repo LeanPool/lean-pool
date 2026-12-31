@@ -178,6 +178,89 @@ private theorem positive_first_coordinate_forbids_lower_exit
   have hNonneg := hLNonneg (Q u).1.toNat
   omega
 
+private theorem west_entry_of_corridor_guards
+    (Q U : ℕ → Lattice) (v : Lattice) (N ell : ℕ) (M1 M2 : ℤ)
+    (hTop : (ell : ℤ) < M2) (hM1 : 0 ≤ M1) (hQZero : Q 0 = v)
+    (hQStep : ∀ n, Q (n + 1) = Q n + (1, 0) ∨ Q (n + 1) = Q n + (0, 1))
+    (hQMono : Monotone (fun n => (Q n).1))
+    (hXUnit : ∀ t, (Q t).1 ≤ (Q (t + 1)).1 ∧ (Q (t + 1)).1 ≤ (Q t).1 + 1)
+    (hEndX : 0 < (Q N).1)
+    (hNoBottom : ∀ t, t ≤ N → 0 < (Q t).1 → (Q t).2 ≤ 0 → False)
+    (hULevel : ∀ n : ℕ, (U n).1 + (U n).2 = (ell : ℤ) + (n : ℤ))
+    (hUFirstNonneg : ∀ n, 0 ≤ (U n).1)
+    (hUpperBounds : ∀ t n : ℕ, t ≤ N → (n : ℤ) = (Q t).1 + (Q t).2 →
+      ell ≤ n → (Q t).2 < (U (n - ell)).2)
+    (hOutside : v ∉ Set.Icc (0 : Lattice) (M1, M2))
+    (hWestOrSouth : v.1 ≤ 0 ∨ v.2 ≤ 0) :
+    ∃ entry : ℕ, ∃ j : ℤ, 0 < entry ∧ 0 < j ∧ j < (ell : ℤ) ∧
+      Q entry = (0, j) ∧ Q (entry + 1) = (1, j) ∧
+      (∀ t : ℕ, entry < t → 0 < (Q t).1) := by
+  have hStartX : (Q 0).1 ≤ 0 := by
+    rcases hWestOrSouth with hx | hy
+    · rw [hQZero]
+      exact hx
+    · by_contra hNot
+      have hx : 0 < (Q 0).1 := by omega
+      have hy' : (Q 0).2 ≤ 0 := by rw [hQZero]; exact hy
+      exact hNoBottom 0 (Nat.zero_le N) hx hy'
+  -- First positive x gives the preceding last west contact and its east departure.
+  obtain ⟨s, hsPos, hsN, hsX, hBeforeX⟩ := crossing_first_hit
+    (fun t => (Q t).1) hXUnit 1 N (by omega) (by omega)
+  let entry := s - 1
+  have hEntrySucc : entry + 1 = s := by dsimp [entry]; omega
+  have hEntryX : (Q entry).1 = 0 := by
+    have hBefore := hBeforeX entry (by omega)
+    have hUnit := hXUnit entry
+    rw [hEntrySucc] at hUnit
+    omega
+  let j := (Q entry).2
+  have hEntry : Q entry = (0, j) := Prod.ext hEntryX rfl
+  have hNext : Q (entry + 1) = (1, j) := by
+    rcases hQStep entry with h | h
+    · rw [h, hEntry]
+      apply Prod.ext
+      · change (0 : ℤ) + 1 = 1
+        omega
+      · change j + 0 = j
+        omega
+    · have hX := congrArg Prod.fst h
+      change (Q (entry + 1)).1 = (Q entry).1 + 0 at hX
+      rw [hEntrySucc] at hX
+      omega
+  have hAfterX (t : ℕ) (ht : entry < t) : 0 < (Q t).1 := by
+    have hMono : (Q s).1 ≤ (Q t).1 := hQMono (show s ≤ t by omega)
+    omega
+  have hj : 0 < j := by
+    by_contra hNot
+    have hx := hAfterX (entry + 1) (by omega)
+    have hy : (Q (entry + 1)).2 ≤ 0 := by rw [hNext]; change j ≤ 0; omega
+    exact hNoBottom (entry + 1) (by omega) hx hy
+  have hjell : j < (ell : ℤ) := by
+    by_contra hNot
+    have hCast : ((j.toNat : ℕ) : ℤ) = j := Int.toNat_of_nonneg (by omega)
+    have hn : ((j.toNat : ℕ) : ℤ) = (Q entry).1 + (Q entry).2 := by
+      rw [hEntry]
+      change ((j.toNat : ℕ) : ℤ) = 0 + j
+      omega
+    have hUpper := hUpperBounds entry j.toNat (by omega) hn (by omega)
+    have hUpperLevel := hULevel (j.toNat - ell)
+    have hNonneg := hUFirstNonneg (j.toNat - ell)
+    change j < (U (j.toNat - ell)).2 at hUpper
+    omega
+  have hEntryPos : 0 < entry := by
+    by_contra hNot
+    have hZero : entry = 0 := by omega
+    have hv : v = (0, j) := by
+      calc
+        v = Q 0 := hQZero.symm
+        _ = Q entry := by rw [hZero]
+        _ = (0, j) := hEntry
+    apply hOutside
+    rw [hv]
+    simp only [Set.mem_Icc, Prod.le_def, Prod.fst_zero, Prod.snd_zero]
+    exact ⟨⟨by omega, by omega⟩, ⟨by omega, by omega⟩⟩
+  exact ⟨entry, j, hEntryPos, hj, hjell, hEntry, hNext, hAfterX⟩
+
 /-- A prohibited outside ray meeting the preserved middle tail has a last west
 entry and a first north exit strictly between the old outer north endpoints.
 Every intermediate vertex lies in the literal guarded corridor. This derives
@@ -300,76 +383,18 @@ theorem exists_rightmost_corridor_entry_exit
     simpa only [L, rightmostCocyclePath, Function.iterate_zero_apply, Prod.snd_zero] using h
   have hNoBottom := positive_first_coordinate_forbids_lower_exit L Q U N ell
     hQMono.1 hYUnit (by omega) hLNonneg hBounds
-  have hStartX : (Q 0).1 ≤ 0 := by
-    rcases hWestOrSouth with hx | hy
-    · rw [hQZero]
-      exact hx
-    · by_contra hNot
-      have hx : 0 < (Q 0).1 := by omega
-      have hy' : (Q 0).2 ≤ 0 := by rw [hQZero]; exact hy
-      exact hNoBottom 0 (Nat.zero_le N) hx hy'
-  -- First positive x gives the preceding last west contact and its east departure.
-  obtain ⟨s, hsPos, hsN, hsX, hBeforeX⟩ := crossing_first_hit
-    (fun t => (Q t).1) hXUnit 1 N (by omega) (by omega)
-  let entry := s - 1
-  have hEntrySucc : entry + 1 = s := by dsimp [entry]; omega
-  have hEntryX : (Q entry).1 = 0 := by
-    have hBefore := hBeforeX entry (by omega)
-    have hUnit := hXUnit entry
-    rw [hEntrySucc] at hUnit
-    omega
-  let j := (Q entry).2
-  have hEntry : Q entry = (0, j) := Prod.ext hEntryX rfl
-  have hNext : Q (entry + 1) = (1, j) := by
-    rcases hQStep entry with h | h
-    · rw [h, hEntry]
-      apply Prod.ext
-      · change (0 : ℤ) + 1 = 1
-        omega
-      · change j + 0 = j
-        omega
-    · have hX := congrArg Prod.fst h
-      change (Q (entry + 1)).1 = (Q entry).1 + 0 at hX
-      rw [hEntrySucc] at hX
-      omega
-  have hAfterX (t : ℕ) (ht : entry < t) : 0 < (Q t).1 := by
-    have hMono : (Q s).1 ≤ (Q t).1 := hQMono.1 (show s ≤ t by omega)
-    omega
-  have hj : 0 < j := by
-    by_contra hNot
-    have hx := hAfterX (entry + 1) (by omega)
-    have hy : (Q (entry + 1)).2 ≤ 0 := by rw [hNext]; change j ≤ 0; omega
-    exact hNoBottom (entry + 1) (by omega) hx hy
-  have hjell : j < (ell : ℤ) := by
-    by_contra hNot
-    have hCast : ((j.toNat : ℕ) : ℤ) = j := Int.toNat_of_nonneg (by omega)
-    have hn : ((j.toNat : ℕ) : ℤ) = (Q entry).1 + (Q entry).2 := by
-      rw [hEntry]
-      change ((j.toNat : ℕ) : ℤ) = 0 + j
-      omega
-    have hUpper := (hBounds entry j.toNat (by omega) hn).2 (by omega)
-    have hUpperLevel := hULevel (j.toNat - ell)
-    have hNonneg : 0 ≤ (U (j.toNat - ell)).1 := by
-      have hMono := hUMono.1 (Nat.zero_le (j.toNat - ell))
-      simpa only [U, rightmostCocyclePath, Function.iterate_zero_apply] using hMono
-    change j < (U (j.toNat - ell)).2 at hUpper
-    omega
-  have hEntryPos : 0 < entry := by
-    by_contra hNot
-    have hZero : entry = 0 := by omega
-    have hv : v = (0, j) := by
-      calc
-        v = Q 0 := hQZero.symm
-        _ = Q entry := by rw [hZero]
-        _ = (0, j) := hEntry
-    apply hOutside
-    rw [hv]
-    simp only [Set.mem_Icc, Prod.le_def, Prod.fst_zero, Prod.snd_zero]
-    exact ⟨⟨by omega, by omega⟩, ⟨by omega, by omega⟩⟩
+  have hUFirstNonneg (n : ℕ) : 0 ≤ (U n).1 := by
+    have hMono := hUMono.1 (Nat.zero_le n)
+    simpa only [U, rightmostCocyclePath, Function.iterate_zero_apply] using hMono
+  obtain ⟨entry, j, hEntryPos, hj, hjell, hEntry, hNext, hAfterX⟩ :=
+    west_entry_of_corridor_guards Q U v N ell M1 M2 hTop (by omega) hQZero hQStep hQMono.1
+      hXUnit hEndX hNoBottom hULevel hUFirstNonneg
+      (fun t n ht hn hell => (hBounds t n ht hn).2 hell) hOutside hWestOrSouth
+  have hEntryY : (Q entry).2 = j := congrArg Prod.snd hEntry
   -- The first north hit is global: every earlier height is below M2.
   have hStartY : (Q 0).2 < M2 := by
-    have hMono := hQMono.2 (Nat.zero_le entry)
-    change (Q 0).2 ≤ j at hMono
+    have hMono : (Q 0).2 ≤ (Q entry).2 := hQMono.2 (Nat.zero_le entry)
+    rw [hEntryY] at hMono
     omega
   obtain ⟨exit, _, hExitN, hExitY, hBeforeY⟩ := crossing_first_hit
     (fun t => (Q t).2) hYUnit M2 N hStartY hEndY
@@ -377,8 +402,7 @@ theorem exists_rightmost_corridor_entry_exit
     by_contra hNot
     have hMono : (Q exit).2 ≤ (Q entry).2 :=
       hQMono.2 (show exit ≤ entry by omega)
-    rw [hExitY] at hMono
-    change M2 ≤ j at hMono
+    rw [hExitY, hEntryY] at hMono
     omega
   let i := (Q exit).1
   have hExit : Q exit = (i, M2) := Prod.ext rfl hExitY

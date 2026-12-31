@@ -33,10 +33,10 @@ open PathLaws.DL PathLaws.DL.Draft
 /-- The time translation of the landscape domain, `(x, s; y, t) ↦ (x, s + r; y, t + r)`. -/
 @[expose] def landscapeDomainTimeShift (r : ℝ) :
     C(DirectedLandscapeDomain, DirectedLandscapeDomain) where
-  toFun u := ⟨![u.1 0, u.1 1, u.1 2 + r, u.1 3 + r], by simpa using u.2⟩
+  toFun u := ⟨![u.val 0, u.val 1, u.val 2 + r, u.val 3 + r], by simpa using u.property⟩
   continuous_toFun := by
-    have hc (j : Fin 4) : Continuous fun u : DirectedLandscapeDomain => u.1 j :=
-      (continuous_apply j).comp continuous_subtype_val
+    have hc (j : Fin 4) : Continuous fun u : DirectedLandscapeDomain => u.val j :=
+      (continuous_apply j).comp continuous_subtypeVal
     refine Continuous.subtype_mk (continuous_pi fun i => ?_) _
     fin_cases i
     · exact hc 0
@@ -59,10 +59,10 @@ open PathLaws.DL PathLaws.DL.Draft
 /-- The spatial translation of the landscape domain, `(x, s; y, t) ↦ (x + c, s; y + c, t)`. -/
 @[expose] def landscapeDomainSpatialShift (c : ℝ) :
     C(DirectedLandscapeDomain, DirectedLandscapeDomain) where
-  toFun u := ⟨![u.1 0 + c, u.1 1 + c, u.1 2, u.1 3], by simpa using u.2⟩
+  toFun u := ⟨![u.val 0 + c, u.val 1 + c, u.val 2, u.val 3], by simpa using u.property⟩
   continuous_toFun := by
-    have hc (j : Fin 4) : Continuous fun u : DirectedLandscapeDomain => u.1 j :=
-      (continuous_apply j).comp continuous_subtype_val
+    have hc (j : Fin 4) : Continuous fun u : DirectedLandscapeDomain => u.val j :=
+      (continuous_apply j).comp continuous_subtypeVal
     refine Continuous.subtype_mk (continuous_pi fun i => ?_) _
     fin_cases i
     · exact (hc 0).add continuous_const
@@ -143,7 +143,7 @@ theorem measurableEmbedding_landscapeSpatialShift (c : ℝ) :
 theorem map_landscapeTimeShift {P : ProbabilityMeasure C(DirectedLandscapeDomain, ℝ)}
     (hP : IsDirectedLandscapeLaw P) (r : ℝ) : P.map (landscapeTimeShift r) = P := by
   refine map_eq_of_transfer hP _ (measurableEmbedding_landscapeTimeShift r)
-    (fun i => ⟨(i.1.1 + r, i.1.2 + r), add_lt_add_left i.2 r⟩) (fun _ => id)
+    (fun i => ⟨(i.val.1 + r, i.val.2 + r), add_lt_add_left i.property r⟩) (fun _ => id)
     (fun _ => measurable_id) (fun g i => rfl) ?_ ?_ ?_
   · intro σ _ i
     rw [Measure.map_id]

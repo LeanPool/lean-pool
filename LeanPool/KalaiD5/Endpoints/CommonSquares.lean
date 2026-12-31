@@ -53,7 +53,7 @@ of the graph `Γ(𝒜)` of the source ledger. -/
 def IsPrismAdjacent (π π' : AntipodalPairs X 5) : Prop :=
   π ≠ π' ∧ ∃ F G : {F : Face X // F.rank = 5}, Quotient.mk _ F = π ∧ Quotient.mk _ G = π' ∧
     ∃ R : Face X, R.rank = 4 ∧ (extremePoints ℝ (R : Set E)).ncard = 6 ∧
-      (R : Set E) = (F.1 : Set E) ∩ G.1
+      (R : Set E) = (F.val : Set E) ∩ G.val
 
 /-- The square orbits `σ` contained in both facet pairs `π` and `π'`
 (`SquareIn`). -/
@@ -69,7 +69,7 @@ private def negFace (hc : CentralAt 0 X) (G : Face X) : Face X :=
 /-- The antipode of a face of rank `k`, as a member of `{G : Face X // G.rank = k}`. -/
 private def negRk (hc : CentralAt 0 X) {k : ℕ} (G : {G : Face X // G.rank = k}) :
     {G : Face X // G.rank = k} :=
-  ⟨negFace hc G.1, (Face.rank_eq_of_coe_eq_neg rfl).trans G.2⟩
+  ⟨negFace hc G.val, (Face.rank_eq_of_coe_eq_neg rfl).trans G.property⟩
 
 private theorem mk_negRk (hc : CentralAt 0 X) {k : ℕ} (G : {G : Face X // G.rank = k}) :
     (Quotient.mk (antipodalSetoid X k) (negRk hc G)) = Quotient.mk _ G :=
@@ -78,7 +78,7 @@ private theorem mk_negRk (hc : CentralAt 0 X) {k : ℕ} (G : {G : Face X // G.ra
 /-- Two members of the same antipodal pair are equal or antipodal as sets. -/
 private theorem coe_eq_or_eq_neg {k : ℕ} {G H : {G : Face X // G.rank = k}}
     (h : Quotient.mk (antipodalSetoid X k) G = Quotient.mk _ H) :
-    (G.1 : Set E) = H.1 ∨ (G.1 : Set E) = -(H.1 : Set E) :=
+    (G.val : Set E) = H.val ∨ (G.val : Set E) = -(H.val : Set E) :=
   Quotient.exact h.symm
 
 /-- Two faces of a polytope, one below the other, with the same rank are equal. -/
@@ -101,8 +101,8 @@ private theorem ncard_extremePoints_eq_eight (hX : PolytopeSet X) {F : Face X}
 
 /-- The squares `C` of `X` with `C ≤ F` and `C ⊆ G` or `C ⊆ -G`. -/
 private def squaresIn (F G : Face X) : Set {C : Face X // C.rank = 3} :=
-  {C | (extremePoints ℝ (C.1 : Set E)).ncard = 4 ∧ C.1 ≤ F ∧
-    ((C.1 : Set E) ⊆ G ∨ (C.1 : Set E) ⊆ -(G : Set E))}
+  {C | (extremePoints ℝ (C.val : Set E)).ncard = 4 ∧ C.val ≤ F ∧
+    ((C.val : Set E) ⊆ G ∨ (C.val : Set E) ⊆ -(G : Set E))}
 
 private theorem squaresIn_negFace (hc : CentralAt 0 X) (F G : Face X) :
     squaresIn F (negFace hc G) = squaresIn F G := by
@@ -115,17 +115,17 @@ private theorem squaresIn_negFace (hc : CentralAt 0 X) (F G : Face X) :
 private theorem exists_lift (hc : CentralAt 0 X) {σ : AntipodalPairs X 3}
     {H : {F : Face X // F.rank = 5}} (h : SquareIn σ (Quotient.mk _ H)) :
     ∃ D : {C : Face X // C.rank = 3}, Quotient.mk _ D = σ ∧
-      (extremePoints ℝ (D.1 : Set E)).ncard = 4 ∧ D.1 ≤ H.1 := by
+      (extremePoints ℝ (D.val : Set E)).ncard = 4 ∧ D.val ≤ H.val := by
   obtain ⟨C, F, rfl, hF, h4, hle⟩ := h
   rcases coe_eq_or_eq_neg hF with h | h
   · refine ⟨C, rfl, h4, fun x hx ↦ ?_⟩
-    change x ∈ (H.1 : Set E)
+    change x ∈ (H.val : Set E)
     rw [← h]
     exact hle hx
   · refine ⟨negRk hc C, mk_negRk hc C, ?_, fun x hx ↦ ?_⟩
-    · change (extremePoints ℝ (-(C.1 : Set E))).ncard = 4
+    · change (extremePoints ℝ (-(C.val : Set E))).ncard = 4
       rw [extremePoints_neg, Set.ncard_neg, h4]
-    · have : -x ∈ (F.1 : Set E) := hle (show -x ∈ (C.1 : Set E) from hx)
+    · have : -x ∈ (F.val : Set E) := hle (show -x ∈ (C.val : Set E) from hx)
       rw [h] at this
       simpa using this
 
@@ -133,10 +133,10 @@ private theorem exists_lift (hc : CentralAt 0 X) {σ : AntipodalPairs X 3}
 distinct members of `squaresIn F G` have distinct orbits (`F ∩ -F = ∅`); so they are
 equinumerous. -/
 private theorem ncard_commonSquares_mk (hc : CentralAt 0 X) {F G : {F : Face X // F.rank = 5}}
-    (hFX : (F.1 : Set E) ≠ X) :
-    (commonSquares (Quotient.mk _ F) (Quotient.mk _ G)).ncard = (squaresIn F.1 G.1).ncard := by
+    (hFX : (F.val : Set E) ≠ X) :
+    (commonSquares (Quotient.mk _ F) (Quotient.mk _ G)).ncard = (squaresIn F.val G.val).ncard := by
   have himage : commonSquares (Quotient.mk _ F) (Quotient.mk _ G) =
-      Quotient.mk (antipodalSetoid X 3) '' squaresIn F.1 G.1 := by
+      Quotient.mk (antipodalSetoid X 3) '' squaresIn F.val G.val := by
     ext σ
     refine ⟨fun ⟨hσF, hσG⟩ ↦ ?_, ?_⟩
     · obtain ⟨D, rfl, hD4, hDF⟩ := exists_lift hc hσF
@@ -153,10 +153,11 @@ private theorem ncard_commonSquares_mk (hc : CentralAt 0 X) {F G : {F : Face X /
   rcases coe_eq_or_eq_neg h with h | h
   · exact Subtype.ext (SetLike.coe_injective h)
   · exfalso
-    obtain ⟨x, hx⟩ := C.1.nonempty_of_rank_eq_add_one C.2
-    have hx' : x ∈ (F.1 : Set E) ∩ -(F.1 : Set E) :=
-      ⟨hC.2.1 hx, hC'.2.1 (show -x ∈ (C'.1 : Set E) by rw [← neg_neg (C'.1 : Set E), ← h]; simpa)⟩
-    exact (hc.inter_neg_eq_empty F.1.isFaceOf hFX).subset hx'
+    obtain ⟨x, hx⟩ := C.val.nonempty_of_rank_eq_add_one C.property
+    have hx' : x ∈ (F.val : Set E) ∩ -(F.val : Set E) :=
+      ⟨hC.2.1 hx, hC'.2.1 (show -x ∈ (C'.val : Set E) by rw [← neg_neg (C'.val : Set E),
+                                                           ← h]; simpa)⟩
+    exact (hc.inter_neg_eq_empty F.val.isFaceOf hFX).subset hx'
 
 namespace CentralAt
 
@@ -173,20 +174,20 @@ private theorem ncard_squaresIn_of_prism (hX : PolytopeSet X) (hc : CentralAt 0 
   have hRF : R ≤ F := fun x hx ↦ (hmem.1 hx).1
   have hfin : ∀ K : Face X, (extremePoints ℝ (K : Set E)).Finite := fun K ↦
     (K.isFaceOf.polytopeSet hX).extremePoints_finite
-  have hS : squaresIn F G = {C | (extremePoints ℝ (C.1 : Set E)).ncard = 4 ∧ C.1 ≤ R} := by
+  have hS : squaresIn F G = {C | (extremePoints ℝ (C.val : Set E)).ncard = 4 ∧ C.val ≤ R} := by
     ext C
     refine ⟨?_, fun ⟨h4, hCR⟩ ↦ ⟨h4, hCR.trans hRF, Or.inl fun x hx ↦ (hmem.1 (hCR hx)).2⟩⟩
     rintro ⟨h4, hCF, hCG | hCG⟩
     · exact ⟨h4, fun x hx ↦ hmem.2 ⟨hCF hx, hCG hx⟩⟩
     · exfalso
-      have hdisj : Disjoint (extremePoints ℝ (C.1 : Set E)) (extremePoints ℝ (R : Set E)) := by
+      have hdisj : Disjoint (extremePoints ℝ (C.val : Set E)) (extremePoints ℝ (R : Set E)) := by
         refine Set.disjoint_left.2 fun x hx hx' ↦ ?_
         have : x ∈ (G : Set E) ∩ -(G : Set E) :=
           ⟨(hmem.1 (extremePoints_subset hx')).2, hCG (extremePoints_subset hx)⟩
         exact (hc.inter_neg_eq_empty G.isFaceOf hGX).subset this
       have hU := ncard_le_ncard (union_subset (extremePoints_subset_of_le hCF)
         (extremePoints_subset_of_le hRF)) (hfin F)
-      rw [ncard_union_eq hdisj (hfin C.1) (hfin R), h4, hR6,
+      rw [ncard_union_eq hdisj (hfin C.val) (hfin R), h4, hR6,
         ncard_extremePoints_eq_eight hX hFA] at hU
       omega
   -- the squares of `F` in `R`, as faces of the polytope `F` (type-`A` ridges)
@@ -194,11 +195,12 @@ private theorem ncard_squaresIn_of_prism (hX : PolytopeSet X) (hc : CentralAt 0 
   have h3 := (CombEquiv.typeA_ridges (F.isFaceOf.polytopeSet hX) hFA).2.2.2 R' hR hR6
   rw [hS, ← Nat.card_coe_set_eq]
   refine Eq.trans (Nat.card_congr (Equiv.ofBijective
-    (fun C ↦ ⟨⟨F.ofFace C.1, C.2.2.1⟩, C.2.2.2, C.2.1⟩) ⟨fun C C' h ↦ ?_, ?_⟩)).symm h3
-  · exact Subtype.ext (Face.ofFace_injective F (congrArg (·.1.1) h))
+    (fun C ↦ ⟨⟨F.ofFace C.val, C.property.2.1⟩, C.property.2.2, C.property.1⟩) ⟨fun C C' h ↦ ?_,
+        ?_⟩)).symm h3
+  · exact Subtype.ext (Face.ofFace_injective F (congrArg (·.val.val) h))
   · rintro ⟨C, h4, hCR⟩
-    obtain ⟨C', hC'⟩ := Face.exists_ofFace_eq F C.1 (hCR.trans hRF)
-    refine ⟨⟨C', fun x hx ↦ hCR (hC' ▸ hx), by rw [← Face.rank_ofFace, hC', C.2],
+    obtain ⟨C', hC'⟩ := Face.exists_ofFace_eq F C.val (hCR.trans hRF)
+    refine ⟨⟨C', fun x hx ↦ hCR (hC' ▸ hx), by rw [← Face.rank_ofFace, hC', C.property],
       by rw [← Face.coe_ofFace, hC', h4]⟩, ?_⟩
     exact Subtype.ext (Subtype.ext hC')
 
@@ -212,9 +214,10 @@ theorem ncard_commonSquares_of_isPrismAdjacent (hX : PolytopeSet X) (hfull : Ful
   obtain ⟨-, F, G, rfl, rfl, R, hR, hR6, hRFG⟩ := h
   have hd : finrank ℝ (vectorSpan ℝ X) = 5 := by
     rw [← direction_affineSpan, hfull, AffineSubspace.direction_top, finrank_top, h5]
-  rw [ncard_commonSquares_mk hc (F.1.coe_ne_of_rank_eq_finrank (F.2.trans hd.symm) (by omega))]
+  rw [ncard_commonSquares_mk hc (F.val.coe_ne_of_rank_eq_finrank (F.property.trans hd.symm)
+      (by omega))]
   exact ncard_squaresIn_of_prism hX hc ((isSourcePair_mk_iff F).1 hπ)
-    (G.1.coe_ne_of_rank_eq_finrank (G.2.trans hd.symm) (by omega)) hR hR6 hRFG
+    (G.val.coe_ne_of_rank_eq_finrank (G.property.trans hd.symm) (by omega)) hR hR6 hRFG
 
 /-! ### (b): the overlap of the supports -/
 
@@ -311,26 +314,26 @@ theorem inter_eq_square_of_not_prism (hX : PolytopeSet X) (hfull : FullDim X) (h
 squares. -/
 private theorem ncard_squaresIn_eq_two (hX : PolytopeSet X) (hc : CentralAt 0 X)
     {F G : Face X} (hGX : (G : Set E) ≠ X) {C C' : {C : Face X // C.rank = 3}}
-    (hC4 : (extremePoints ℝ (C.1 : Set E)).ncard = 4)
-    (hC'4 : (extremePoints ℝ (C'.1 : Set E)).ncard = 4) (hI₁ : (F : Set E) ∩ G = C.1)
-    (hI₂ : (C'.1 : Set E) = (F : Set E) ∩ -(G : Set E)) : (squaresIn F G).ncard = 2 := by
-  have h₁ : ∀ {x}, x ∈ (C.1 : Set E) ↔ x ∈ (F : Set E) ∩ G := fun {x} ↦ by rw [hI₁]
-  have h₂ : ∀ {x}, x ∈ (C'.1 : Set E) ↔ x ∈ (F : Set E) ∩ -(G : Set E) := fun {x} ↦ by rw [hI₂]
+    (hC4 : (extremePoints ℝ (C.val : Set E)).ncard = 4)
+    (hC'4 : (extremePoints ℝ (C'.val : Set E)).ncard = 4) (hI₁ : (F : Set E) ∩ G = C.val)
+    (hI₂ : (C'.val : Set E) = (F : Set E) ∩ -(G : Set E)) : (squaresIn F G).ncard = 2 := by
+  have h₁ : ∀ {x}, x ∈ (C.val : Set E) ↔ x ∈ (F : Set E) ∩ G := fun {x} ↦ by rw [hI₁]
+  have h₂ : ∀ {x}, x ∈ (C'.val : Set E) ↔ x ∈ (F : Set E) ∩ -(G : Set E) := fun {x} ↦ by rw [hI₂]
   have hS : squaresIn F G = {C, C'} := by
     ext D
     simp only [mem_insert_iff, mem_singleton_iff]
     refine ⟨?_, ?_⟩
     · rintro ⟨-, hDF, hDG | hDG⟩
       · exact Or.inl (Subtype.ext (eq_of_le_of_rank_eq hX (fun x hx ↦ h₁.2 ⟨hDF hx, hDG hx⟩)
-          (D.2.trans C.2.symm)))
+          (D.property.trans C.property.symm)))
       · exact Or.inr (Subtype.ext (eq_of_le_of_rank_eq hX (fun x hx ↦ h₂.2 ⟨hDF hx, hDG hx⟩)
-          (D.2.trans C'.2.symm)))
+          (D.property.trans C'.property.symm)))
     · rintro (rfl | rfl)
       · exact ⟨hC4, fun x hx ↦ (h₁.1 hx).1, Or.inl fun x hx ↦ (h₁.1 hx).2⟩
       · exact ⟨hC'4, fun x hx ↦ (h₂.1 hx).1, Or.inr fun x hx ↦ (h₂.1 hx).2⟩
   rw [hS, ncard_pair]
   rintro rfl
-  obtain ⟨x, hx⟩ := C.1.nonempty_of_rank_eq_add_one C.2
+  obtain ⟨x, hx⟩ := C.val.nonempty_of_rank_eq_add_one C.property
   exact Set.disjoint_left.1 (hc.disjoint_inter_inter_neg F hGX) (h₁.1 hx) (h₂.1 hx)
 
 /-- **Common squares (c)**: two distinct source pairs that are not prism-adjacent share `0` or
@@ -349,29 +352,31 @@ theorem ncard_commonSquares_of_not_isPrismAdjacent (hX : PolytopeSet X) (hfull :
   have hnGA := (isSourcePair_mk_iff (negRk hc G)).1 (by rwa [mk_negRk])
   have hd : finrank ℝ (vectorSpan ℝ X) = 5 := by
     rw [← direction_affineSpan, hfull, AffineSubspace.direction_top, finrank_top, h5]
-  have hGX := G.1.coe_ne_of_rank_eq_finrank (G.2.trans hd.symm) (by omega)
-  rw [ncard_commonSquares_mk hc (F.1.coe_ne_of_rank_eq_finrank (F.2.trans hd.symm) (by omega))]
-  rcases (squaresIn F.1 G.1).eq_empty_or_nonempty with hS | ⟨C, h4, hCF, hCG | hCG⟩
+  have hGX := G.val.coe_ne_of_rank_eq_finrank (G.property.trans hd.symm) (by omega)
+  rw [ncard_commonSquares_mk hc (F.val.coe_ne_of_rank_eq_finrank (F.property.trans hd.symm)
+      (by omega))]
+  rcases (squaresIn F.val G.val).eq_empty_or_nonempty with hS | ⟨C, h4, hCF, hCG | hCG⟩
   · exact Or.inl (by rw [hS, ncard_empty])
   · -- a common square in `F ∩ G`
-    obtain ⟨hI₁, C', hC', hC'4, hI₂⟩ := inter_eq_square_of_not_prism hX hfull hc h5 h18 F.2 G.2
+    obtain ⟨hI₁, C', hC', hC'4,
+        hI₂⟩ := inter_eq_square_of_not_prism hX hfull hc h5 h18 F.property G.property
       hFA hGA (fun e ↦ hne (Quotient.sound (Or.inl (congrArg SetLike.coe e))))
       (fun R hR hR6 ↦ ⟨fun e ↦ h ⟨hne, F, G, rfl, rfl, R, hR, hR6, e⟩,
-        fun e ↦ h ⟨hne, F, negRk hc G, rfl, mk_negRk hc G, R, hR, hR6, e⟩⟩) C.2 h4 hCF hCG
+        fun e ↦ h ⟨hne, F, negRk hc G, rfl, mk_negRk hc G, R, hR, hR6, e⟩⟩) C.property h4 hCF hCG
     exact Or.inr (ncard_squaresIn_eq_two hX hc hGX (C' := ⟨C', hC'⟩) h4 hC'4 hI₁ hI₂)
   · -- a common square in `F ∩ -G`: replace `G` by `-G`
-    have hnGX := (negRk hc G).1.coe_ne_of_rank_eq_finrank ((negRk hc G).2.trans hd.symm)
+    have hnGX := (negRk hc G).val.coe_ne_of_rank_eq_finrank ((negRk hc G).property.trans hd.symm)
       (by omega)
-    obtain ⟨hI₁, C', hC', hC'4, hI₂⟩ := inter_eq_square_of_not_prism hX hfull hc h5 h18 F.2
-      (negRk hc G).2 hFA hnGA
+    obtain ⟨hI₁, C', hC', hC'4, hI₂⟩ := inter_eq_square_of_not_prism hX hfull hc h5 h18 F.property
+      (negRk hc G).property hFA hnGA
       (fun e ↦ hne (Quotient.sound (Or.inr (by
-        change (G.1 : Set E) = -(F.1 : Set E)
+        change (G.val : Set E) = -(F.val : Set E)
         rw [← congrArg SetLike.coe e]
         exact (neg_neg _).symm))))
       (fun R hR hR6 ↦ ⟨fun e ↦ h ⟨hne, F, negRk hc G, rfl, mk_negRk hc G, R, hR, hR6, e⟩,
         fun e ↦ h ⟨hne, F, G, rfl, rfl, R, hR, hR6, e.trans (by
-          change (F.1 : Set E) ∩ -(-(G.1 : Set E)) = _
-          rw [neg_neg])⟩⟩) C.2 h4 hCF hCG
+          change (F.val : Set E) ∩ -(-(G.val : Set E)) = _
+          rw [neg_neg])⟩⟩) C.property h4 hCF hCG
     rw [← squaresIn_negFace hc]
     exact Or.inr (ncard_squaresIn_eq_two hX hc hnGX (C' := ⟨C', hC'⟩) h4 hC'4 hI₁ hI₂)
 

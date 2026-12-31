@@ -59,11 +59,11 @@ theorem concatRule_measurable_vertices (m : ℕ) (hm : 1 ≤ m) (z : ℤ × ℤ)
     (hrule : ∀ ω : Config, ∃ S : ℤ → ℤ, S 0 = 0 ∧
       (∀ k : ℤ, S (k + 1) = S k + ((γ (ω ∘ Bridge.edgeShift (k • z))).length : ℤ)) ∧
       (∀ (k : ℤ) (j : ℕ), j ≤ (γ (ω ∘ Bridge.edgeShift (k • z))).length →
-        (rule ω).1.1 (S k + j) = k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ∧
+        (rule ω).val.1 (S k + j) = k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ∧
       (∀ (k : ℤ) (u : ℝ), (S k : ℝ) ≤ u → u ≤ (S (k + 1) : ℝ) →
-        (rule ω).1.2 u =
+        (rule ω).val.2 u =
           ((k : ℝ) + (u - S k) / ((γ (ω ∘ Bridge.edgeShift (k • z))).length : ℝ)) / m)) :
-    Measurable (fun ω : Config => (rule ω).1.1) := by
+    Measurable (fun ω : Config => (rule ω).val.1) := by
   classical
   obtain ⟨m', rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hm)
   choose S hzero hstep hvertices _hclock using hrule
@@ -83,7 +83,7 @@ theorem concatRule_measurable_vertices (m : ℕ) (hm : 1 ≤ m) (z : ℤ × ℤ)
       k • z + w.getVert j)).comp (hg.comp hs)
   apply measurable_pi_iff.mpr
   intro i t ht
-  have he : (fun ω : Config => (rule ω).1.1 i) ⁻¹' t =
+  have he : (fun ω : Config => (rule ω).val.1 i) ⁻¹' t =
       ⋃ k : ℤ, ⋃ j : ℕ,
         {ω | S ω k + (j : ℤ) = i} ∩ {ω | j ≤ L k ω} ∩
           (fun ω => k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ⁻¹' t := by

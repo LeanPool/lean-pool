@@ -39,7 +39,7 @@ def ratioA : (flag q 1) →* ZMod q where
   map_one' := map_one _
   map_mul' k s := by
     have e : PadicInt.toZMod (s : Kq q).c = 0 := by
-      rw [← castHom_residue_prime q 1 one_ne_zero, (mem_flag ..).mp s.2, map_zero]
+      rw [← castHom_residue_prime q 1 one_ne_zero, (mem_flag ..).mp s.property, map_zero]
     simp [e]
 
 /-- The character on `flag q 1` reducing the matrix entry `d` modulo `q`. -/
@@ -48,7 +48,7 @@ def ratioD : (flag q 1) →* ZMod q where
   map_one' := map_one _
   map_mul' k s := by
     have e : PadicInt.toZMod (k : Kq q).c = 0 := by
-      rw [← castHom_residue_prime q 1 one_ne_zero, (mem_flag ..).mp k.2, map_zero]
+      rw [← castHom_residue_prime q 1 one_ne_zero, (mem_flag ..).mp k.property, map_zero]
     simp [e]
 
 /-- The character `a / d mod q` from `flag q 1` to the units of `ZMod q`. -/
@@ -90,7 +90,7 @@ lemma cut_le : cut q d ≤ flag q 1 := by
 
 lemma cut_mem_iff {k : flag q 1} :
     (k : Kq q) ∈ cut q d ↔ facets q d k = 1 :=
-  ⟨fun h => ((mem_cut ..).mp h).choose_spec, fun h => (mem_cut ..).mpr ⟨k.2,h⟩⟩
+  ⟨fun h => ((mem_cut ..).mp h).choose_spec, fun h => (mem_cut ..).mpr ⟨k.property,h⟩⟩
 
 lemma cut_diag {k : Kq q} (hk : k ∈ flag q 1)
     (e : PadicInt.toZMod k.a = PadicInt.toZMod k.d) :

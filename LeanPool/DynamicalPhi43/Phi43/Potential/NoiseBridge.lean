@@ -32,7 +32,7 @@ open RegularityStructures RegularityStructures.Potential RegularityStructures.Ph
 
 theorem neg_four_lt_homogeneity (κ : Kappa) (τ : Symbol) : -4 < homogeneity κ τ := by
   have hk := kappa_pos κ
-  have hk₀ : κ.1 < 1 / 16 := κ.2.2
+  have hk₀ : κ.val < 1 / 16 := κ.property.2
   cases τ <;> simp only [homogeneity] <;> linarith
 
 theorem noise_mem_fMinus : Symbol.noise ∈ fMinus := by

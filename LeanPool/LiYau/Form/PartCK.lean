@@ -79,8 +79,8 @@ theorem joint : Measurable (fun q : ℝ × X × X => R.kernel q.1 q.2.1 q.2.2) :
     (fun z => continuousOn_iff_continuous_domRestrict.mp (R.time_continuous z.1 z.2))
     (fun t => R.spatial t.val)
   apply measurable_of_restrict_of_restrict_compl i
-  · exact j.comp ((measurable_subtype_coe.fst.subtype_mk (h := fun x : A => x.property.1)).prodMk
-      measurable_subtype_coe.snd)
+  · exact j.comp ((measurable_subtypeVal.fst.subtype_mk (h := fun x : A => x.property.1)).prodMk
+      measurable_subtypeVal.snd)
   convert (measurable_const (a := (0:ℝ))) using 1
   funext x
   exact ite_eq_right (fun k => x.property ⟨k,mem_univ _⟩)

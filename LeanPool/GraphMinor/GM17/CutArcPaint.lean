@@ -40,7 +40,7 @@ theorem cut_encard_le {ψ : Y → S} {F : Set S} (h : IsCutting ψ F) {x : S} (h
 theorem cutMap_sub [CompactSpace Y] [T2Space S] {ψ : Y → S} {F : Set S} (h : IsCutting ψ F)
   (hF : IsClosed F) {W : Set Y} (hW : IsClopen W) :
     CutMap (ψ ∘ (Subtype.val : W → Y)) F := by
-  refine ⟨h.1.comp continuous_subtype_val, ?_, ?_, hF, ?_, ?_⟩
+  refine ⟨h.1.comp continuous_subtypeVal, ?_, ?_, hF, ?_, ?_⟩
   · intro y hy y' hy' he
     exact Subtype.ext (h.2.2.1 hy hy' he)
   · have he : range (ψ ∘ (Subtype.val : W → Y)) \ F = (ψ '' Wᶜ ∪ F)ᶜ := by
@@ -49,8 +49,8 @@ theorem cutMap_sub [CompactSpace Y] [T2Space S] {ψ : Y → S} {F : Set S} (h : 
       · rintro ⟨⟨y, rfl⟩, hxF⟩
         rintro (⟨y', hy', he⟩ | h1)
         · have hyF : y' ∈ ψ ⁻¹' Fᶜ := by rwa [mem_preimage, he]
-          have hyEq := h.2.2.1 (show y.1 ∈ ψ ⁻¹' Fᶜ from hxF) hyF he.symm
-          exact hy' (hyEq ▸ y.2)
+          have hyEq := h.2.2.1 (show y.val ∈ ψ ⁻¹' Fᶜ from hxF) hyF he.symm
+          exact hy' (hyEq ▸ y.property)
         · exact hxF h1
       · intro hx
         obtain ⟨y, rfl⟩ := h.2.1 x
@@ -114,7 +114,7 @@ theorem side_facts [CompactSpace Y] [T2Space Y] (hS : IsSurface S) (hY : IsSurfa
       · rintro ⟨_, ⟨K, hKs, rfl⟩, hy⟩
         exact (hcov.subset ⟨K, hKs, hy⟩).1
       · intro hy
-        obtain ⟨K, hKs, hyK⟩ := hcov.symm.subset (⟨hy, y.2⟩ : y.1 ∈ ψ ⁻¹' F ∩ W)
+        obtain ⟨K, hKs, hyK⟩ := hcov.symm.subset (⟨hy, y.property⟩ : y.val ∈ ψ ⁻¹' F ∩ W)
         exact ⟨_, ⟨K, hKs, rfl⟩, hyK⟩
   have hsurf := isSurface_sub hY hW
   have hsetup : CutSetup Γ (ψ ∘ (Subtype.val : W → Y)) F n₁ n₂ Ks e₁ e₂
@@ -137,7 +137,7 @@ theorem side_disc [CompactSpace Y] {ψ : Y
       = keepCells Γ (ψ ∘ (Subtype.val : W → Y)) F := by
   have hcomp : CompactSpace W := isCompact_iff_compactSpace.mp hW.isCompact
   have hi : Function.Injective (ψ ∘ (Subtype.val : W → Y)) := fun y y' he => Subtype.ext
-    (hinj y.2 y'.2 he)
+    (hinj y.property y'.property he)
   have hE : IsEmbedding (ψ ∘ (Subtype.val : W → Y)) := (hmap.cont.isClosedEmbedding hi).isEmbedding
   let E : W ≃ₜ range (ψ ∘ (Subtype.val : W → Y)) := hE.toHomeomorph
   have hbd : discBd (range (ψ ∘ (Subtype.val : W → Y))) = (ψ ∘ Subtype.val) '' bd W := by
@@ -305,9 +305,9 @@ theorem cutNormalIArc : CutNormalIArcPaintingStatement := by
       → Y)) \ F) := by
       rw [disjoint_left]
       rintro _ ⟨⟨y, rfl⟩, hF⟩ ⟨⟨y', he⟩, -⟩
-      have he' : ψ y'.1 = ψ y.1 := he
-      have h5 := hψ.2.2.1 (show y'.1 ∈ ψ ⁻¹' Fᶜ by rw [mem_preimage, he']; exact hF) hF he'
-      exact disjoint_left.mp hdW y.2 (h5 ▸ y'.2)
+      have he' : ψ y'.val = ψ y.val := he
+      have h5 := hψ.2.2.1 (show y'.val ∈ ψ ⁻¹' Fᶜ by rw [mem_preimage, he']; exact hF) hF he'
+      exact disjoint_left.mp hdW y.property (h5 ▸ y'.property)
     have hcov : ∀ x, x ∉ F → x ∈ (range (ψ ∘ (Subtype.val : W₁ → Y)) \ F) ∪ (range (ψ ∘
       (Subtype.val : W₂ → Y)) \ F) := fun x hx => by
       obtain ⟨y, rfl⟩ := hψ.2.1 x

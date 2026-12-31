@@ -178,7 +178,7 @@ private theorem finish : Nonempty (FixedStratum l Utri) := by
     probe_equivariant := fun i t => red_equivariant h ha hb (g.probe_equivariant i t)
     probe_compact := fun i t x =>
       red_compact (slice_smooth (g.probe_smooth i) t) x (g.probe_compact _ _ _)
-    openU := h.tri_open.preimage continuous_subtype_val
+    openU := h.tri_open.preimage continuous_subtypeVal
     stable := ha.stable h.tri_stable
     free := fun x hx => ha.free x (h.stab x hx)
     span := h.span

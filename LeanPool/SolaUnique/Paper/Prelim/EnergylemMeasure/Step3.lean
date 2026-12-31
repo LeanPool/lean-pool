@@ -132,14 +132,14 @@ private theorem range_openInclusion {n : ℕ} {B Q : Opens (Fin n → ℝ)}
 private theorem measurableEmbedding_openInclusion {n : ℕ} {B Q : Opens (Fin n → ℝ)}
     (hB : (B : Set (Fin n → ℝ)) ⊆ Q) : MeasurableEmbedding (openInclusion hB) := by
   refine ⟨fun x y h => Subtype.ext (congrArg (fun q : Q => q.val) h), ?_, fun E hE => ?_⟩
-  · exact (measurable_subtype_coe : Measurable (fun x : B => x.val)).subtype_mk
+  · exact (measurable_subtypeVal : Measurable (fun x : B => x.val)).subtype_mk
   · have heq : openInclusion hB '' E = Subtype.val ⁻¹' (Subtype.val '' E : Set (Fin n → ℝ)) := by
       ext x
       exact ⟨fun ⟨y, hy, hx⟩ => ⟨y, hy, congrArg (fun q : Q => q.val) hx⟩,
         fun ⟨y, hy, hx⟩ => ⟨y, hy, Subtype.ext hx⟩⟩
     rw [heq]
-    exact measurable_subtype_coe
-      ((MeasurableEmbedding.subtype_coe B.isOpen.measurableSet).measurableSet_image' hE)
+    exact measurable_subtypeVal
+      ((MeasurableEmbedding.subtypeVal B.isOpen.measurableSet).measurableSet_image' hE)
 
 private theorem ball_comap_integrableOn {n : ℕ} {B Q : Opens (Fin n → ℝ)}
     (hB : (B : Set (Fin n → ℝ)) ⊆ Q) (ν : Measure Q) (g : (Fin n → ℝ) → ℝ) :
@@ -249,7 +249,7 @@ private theorem diffuse_on_open {n : ℕ} (Q : Opens (Fin n → ℝ)) {p : ℝ} 
   classical
   choose r hr hcl using exists_ball_inside Q
   let U (x : Q) : Set Q := Subtype.val ⁻¹' (euclidBall x.val (r x) : Set (Fin n → ℝ))
-  have hU (x : Q) : IsOpen (U x) := (euclidBall x.val (r x)).isOpen.preimage continuous_subtype_val
+  have hU (x : Q) : IsOpen (U x) := (euclidBall x.val (r x)).isOpen.preimage continuous_subtypeVal
   have hcover : (univ : Set Q) ⊆ ⋃ x, U x := fun x _ =>
     mem_iUnion.2 ⟨x, mem_euclidBall_self x.val (hr x)⟩
   obtain ⟨J, hJ, hcov⟩ := isLindelof_univ.elim_countable_subcover U hU hcover

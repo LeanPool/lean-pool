@@ -77,7 +77,7 @@ theorem bounds_concat {X Y : (ℤ × ℤ) → ℝ} {B : ℝ} (hB : 0 ≤ B) :
 
 /-- The vertices of an occurrence segment are the corresponding occurrences of its parent walk. -/
 theorem occWalk_getVert (p : ParametrizedWalk) (a : ℤ) : ∀ k i : ℕ,
-    (occWalk p a k).getVert i = p.1.1 (a + (min i k : ℕ)) := by
+    (occWalk p a k).getVert i = p.val.1 (a + (min i k : ℕ)) := by
   intro k
   induction k with
   | zero => intro i; simp [occWalk]
@@ -94,7 +94,7 @@ theorem occWalk_getVert (p : ParametrizedWalk) (a : ℤ) : ∀ k i : ℕ,
 
 theorem segment_vertices (p : ParametrizedWalk) {a b : ℤ} {w : AnyWalk}
     (hw : occSegment p a b = some w) :
-    ∃ k : ℕ, b = a + k ∧ ∀ i : ℕ, w.2.2.getVert i = p.1.1 (a + (min i k : ℕ)) := by
+    ∃ k : ℕ, b = a + k ∧ ∀ i : ℕ, w.2.2.getVert i = p.val.1 (a + (min i k : ℕ)) := by
   unfold occSegment at hw
   split_ifs at hw with hab
   cases hw

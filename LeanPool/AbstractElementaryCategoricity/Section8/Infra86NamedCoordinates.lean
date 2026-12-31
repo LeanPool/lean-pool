@@ -86,22 +86,18 @@ theorem Infra86Ready.canonicalCoordinates_diagramEq
   obtain ⟨Tpoint₀, hTpoint₀, hpointed⟩ :=
     infra_82_pointed_eligible W P hW harr hiso hcompIso hElig
   let Tpoint := Tpoint₀ ∩ T
-  have hTpoint : EligibleSubclass W.eligible Tpoint := hTpoint₀.inter hready
+  have hTpoint := hTpoint₀.inter hready
   have hpointSub : Tpoint ⊆ T := fun _ h => h.2
   obtain ⟨Tamalg, hTamalg, hamalgSub, hap⟩ :=
     infra_82_amalgam_eligible W hW T hready
   obtain ⟨Tpos, hTpos, hpos⟩ :=
     infra_82_mark_positional_general W P hW hTA T hready
-  have hposW : EligibleSubclass W.eligible Tpos := hTpos.trans hready
   let Tcoord := Tpos ∩ Tpoint ∩ Tamalg
-  have hcoord : EligibleSubclass W.eligible Tcoord :=
-    (hposW.inter hTpoint).inter hTamalg
+  have hcoord := ((hTpos.trans hready).inter hTpoint).inter hTamalg
   have hcoordSub : Tcoord ⊆ T := fun _ hμ => hpointSub hμ.1.2
   refine ⟨Tcoord, hcoord, hcoordSub, ?_⟩
   intro μ ν hμ hν
   obtain ⟨ρ, hsup, hρ⟩ := hcoord.2.1 (μ ⊔ ν)
-  have hμρ : μ ≤ ρ := le_sup_left.trans hsup
-  have hνρ : ν ≤ ρ := le_sup_right.trans hsup
   let hρT : ρ ∈ T := hpointSub hρ.1.2
   have liftCoord : ∀ {θ} (hθ : θ ∈ Tcoord) (hθρ : θ ≤ ρ),
       ready.diagramEq hR hW harr hiso (hcoordSub hθ) hρT
@@ -110,24 +106,19 @@ theorem Infra86Ready.canonicalCoordinates_diagramEq
         (fun i => ready.doubledCanonicalCoordinate (hR := hR)
           (hμ := hρT) i) := by
     intro θ hθ hθρ
-    let hθT := hcoordSub hθ
-    let A := ready.canonicalPair hR hθT
+    let hθT := hcoordSub hθ; let A := ready.canonicalPair hR hθT
     let hρptAm : ρ ∈ Tpoint ∩ Tamalg := ⟨hρ.1.2, hρ.2⟩
     let hρT := hpointSub hρptAm.1
-    let N := ready.canonicalPair hR hρT
-    let f := ready.canonicalArrow hR hW harr hiso hθT hρT hθρ
+    let N := ready.canonicalPair hR hρT; let f := ready.canonicalArrow hR hW harr hiso hθT hρT hθρ
     let σpos : A.bIdx ≃ N.bIdx :=
       A.realEq.trans
         (((P.arity A.hμ A.X).trans (P.arity N.hμ N.X).symm).trans N.realEq.symm)
     have hApos : A.μ ∈ Tpos := by
-      rw [ready.canonicalPair_level hR hθT]
-      exact hθ.1.1
+      rw [ready.canonicalPair_level hR hθT]; exact hθ.1.1
     have hNpos : N.μ ∈ Tpos := by
-      rw [ready.canonicalPair_level hR hρT]
-      exact hρ.1.1
+      rw [ready.canonicalPair_level hR hρT]; exact hρ.1.1
     have hposArrow := hpos A N f hApos hNpos (by
-      rw [ready.canonicalPair_level hR hθT, ready.canonicalPair_level hR hρT]
-      exact hθρ)
+      rw [ready.canonicalPair_level hR hθT, ready.canonicalPair_level hR hρT]; exact hθρ)
     have hposType := infra86_carried_positional_type A N f σpos hposArrow
     let qcarry := asTuple N.incl N.incl_arrow (fun i => N.b (f.markMap i))
     have hposAligned := infra_82_sgt_reindex_general hposType N.realEq
@@ -145,8 +136,7 @@ theorem Infra86Ready.canonicalCoordinates_diagramEq
         rfl (P.assign_level N.hμ N.X) rfl hreal (SameGaloisType.symm N.realizes)
       have h' := infra_82_sgt_uncommon_iso_general h
       have hcomp : (σpos.trans N.realEq).trans N.realEq.symm = σpos := by
-        ext i
-        simp
+        ext i; simp
       rw [← hcomp]
       exact h'
     let lifted : MarkedPair K S W P := {
@@ -193,11 +183,9 @@ theorem Infra86Ready.canonicalCoordinates_diagramEq
           (fun j : PEmpty.{u + 1} => j.elim) i = lifted.incl.mapOcc x →
             (fun j : PEmpty.{u + 1} => j.elim) i =
               N.incl.mapOcc ((SystemArrow.refl _).mapOcc x) := by
-      intro i
-      exact i.elim
+      intro i; exact i.elim
     have hιempty : #(PEmpty.{u + 1}) < lifted.μ := by
-      rw [mk_eq_zero]
-      exact aleph0_pos.trans_le (W.eligible_infinite lifted.μ lifted.hμ)
+      rw [mk_eq_zero]; exact aleph0_pos.trans_le (W.eligible_infinite lifted.μ lifted.hμ)
     have htest := hpointed lifted N (SystemArrow.refl (W.asSystem N.hμ N.X))
       (by rw [hliftρ]; exact hρptAm.1.1)
       (by rw [ready.canonicalPair_level hR hρT]; exact hρptAm.1.1)
@@ -231,8 +219,7 @@ theorem Infra86Ready.canonicalCoordinates_diagramEq
               (ready.doubledCanonicalCoordinate (hR := hR) (hμ := hθT) i))) =
           N.toUpper
             (ready.doubledCanonicalCoordinate (hR := hR) (hμ := hρT) i) := by
-      intro i
-      rw [f.toUpper_map]
+      intro i; rw [f.toUpper_map]
       change g.onY.mapOcc
           (f.onY.mapOcc (A.b ((A.realEq.trans (P.arity A.hμ A.X)).symm i.down))) =
         N.b ((N.realEq.trans (P.arity N.hμ N.X)).symm i.down)
@@ -260,15 +247,15 @@ theorem Infra86Ready.canonicalCoordinates_diagramEq
         change Function.Bijective (a.onY.onVertex v)
         exact haY v
     have hι : #(ULift.{u} (Fin P.n)) < ρ :=
-      (Cardinal.lt_aleph0_of_finite (ULift.{u} (Fin P.n))).trans_le
+      (Cardinal.mk_lt_aleph0 (ULift.{u} (Fin P.n))).trans_le
         (W.eligible_infinite ρ (hR.1 (ready.subclass.1 hρT)))
     apply ready.diagramEq_of_level hR hW harr hiso hθT hρT hρT
       (by simpa [ready.canonicalPair_level hR hρT] using hθρ) le_rfl
       (fun i => ready.doubledCanonicalCoordinate (hR := hR) (hμ := hθT) i)
       (fun i => ready.doubledCanonicalCoordinate (hR := hR) (hμ := hρT) i) hι
     simpa only [ready.canonicalArrow_refl hR hW harr hiso hρT, SystemArrow.mapOcc_refl] using hOrbit
-  have hleft := liftCoord hμ hμρ
-  have hright := liftCoord hν hνρ
+  have hleft := liftCoord hμ (le_sup_left.trans hsup)
+  have hright := liftCoord hν (le_sup_right.trans hsup)
   exact ready.diagramEq_trans hR hW harr hiso
     (hcoordSub hμ) hρT (hcoordSub hν)
     (fun i => ready.doubledCanonicalCoordinate (hR := hR) (hμ := hcoordSub hμ) i)
@@ -304,7 +291,7 @@ noncomputable def Infra86Ready.namedCoordinateScheme
  let root : raw.Object μ0 (hcoordSub hμ0) := PUnit.unit
  raw.namedWorkingScheme root (ready.doubledCanonicalCoordinate hR (hcoordSub hμ0))
    Tnamed hTnamed
-   ((Cardinal.lt_aleph0_of_finite (ULift.{u} (Fin P.n))).trans_le
+   ((Cardinal.mk_lt_aleph0 (ULift.{u} (Fin P.n))).trans_le
      (W.eligible_infinite μ0 (hcoord.1 hμ0)))
    (fun _μ hμ => hμ.2)
    (fun μ hμ => raw.eligible_infinite μ (hTnamed.1 hμ))
@@ -348,7 +335,7 @@ theorem Infra86Ready.namedCoordinate_package
   let root : raw.Object μ0 (hsub hμ0) := PUnit.unit
   let c := ready.doubledCanonicalCoordinate hR (hsub hμ0)
   let ht := infra86_coordinate_tail_subclass hcoord hsub μ0
-  have hb := (Cardinal.lt_aleph0_of_finite (ULift.{u} (Fin P.n))).trans_le
+  have hb := (Cardinal.mk_lt_aleph0 (ULift.{u} (Fin P.n))).trans_le
     (W.eligible_infinite μ0 (hcoord.1 hμ0))
   have hinf (μ) (hμ : μ ∈ eligibleTail Tcoord μ0) := raw.eligible_infinite μ (ht.1 hμ)
   obtain ⟨I, lo, ne, pres⟩ := raw.hasTermPresentations_named hw root c _ ht hb
@@ -429,7 +416,7 @@ theorem Infra86Ready.namedCoordinate_charts
   have charts {μ} (hμ : μ ∈ V.eligible) (X : V.Object μ hμ) :
       ∃ c : SystemArrow K _ (V.asSystem hμ X) (V.asSystem hμ (can hμ)),
         V.IsStructIso X (can hμ) c := by
-    have hb := (Cardinal.lt_aleph0_of_finite (ULift.{u} (Fin P.n))).trans_le
+    have hb := (Cardinal.mk_lt_aleph0 (ULift.{u} (Fin P.n))).trans_le
       (V.eligible_infinite μ hμ)
     obtain ⟨c, hc, _⟩ := WorkingScheme.exists_namedPermitted_iso X (can hμ) hb
     exact ⟨c, hc⟩

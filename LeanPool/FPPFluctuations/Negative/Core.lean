@@ -143,7 +143,7 @@ private theorem exists_cellMin_eq (ζ : FieldArray) (p : TimePair) {d : ℝ} (hd
   obtain ⟨⟨x, y⟩, hxy, hmin⟩ := (isCompact_Icc.prod isCompact_Icc :
     IsCompact (X ×ˢ Y)).exists_isMinOn ⟨(0, d * j), hX, hY⟩ (ζ p).continuous.continuousOn
   have hle (a : X) (b : Y) : ζ p (x, y) ≤ ζ p (a, b) :=
-    hmin (show ((a : ℝ), (b : ℝ)) ∈ X ×ˢ Y from ⟨a.2, b.2⟩)
+    hmin (show ((a : ℝ), (b : ℝ)) ∈ X ×ˢ Y from ⟨a.property, b.property⟩)
   let a : X := ⟨x, hxy.1⟩
   let b : Y := ⟨y, hxy.2⟩
   have : Nonempty X := ⟨a⟩
@@ -354,7 +354,7 @@ private theorem tsum_exp_cellGap_ne_top {K d a : ℝ} (hK : 0 < K) (hd : 0 < d) 
       dsimp [c]
       linarith only [h]
     _ = _ := by
-      rw [Real.exp_add, Real.exp_nat_mul, ENNReal.ofReal_mul (Real.exp_nonneg _),
+      rw [Real.exp_add, Real.exp_natCast_mul, ENNReal.ofReal_mul (Real.exp_nonneg _),
         ENNReal.ofReal_pow (Real.exp_nonneg _)]
       rfl
 

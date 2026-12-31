@@ -49,7 +49,7 @@ theorem exists_sorted {T : Set ℝ} (hT : T.Finite) {x y : ℝ} (hxy : x < y) (h
   obtain ⟨k, hk⟩ : ∃ k, F.card = k + 1 := ⟨F.card - 1, by omega⟩
   let o := F.orderEmbOfFin hk
   let t : ℕ → ℝ := fun i ↦ o ⟨min i k, by omega⟩
-  have hto : ∀ i : Fin (k + 1), t i.1 = o i := fun i ↦ by
+  have hto : ∀ i : Fin (k + 1), t i.val = o i := fun i ↦ by
     simp only [t]
     congr 1
     exact Fin.ext (Nat.min_eq_left (by omega))
@@ -82,7 +82,7 @@ theorem exists_sorted {T : Set ℝ} (hT : T.Finite) {x y : ℝ} (hxy : x < y) (h
         rw [Finset.range_orderEmbOfFin]
         exact (hmem z).2 hz
       obtain ⟨i, rfl⟩ := hr
-      refine ⟨i.1, by omega, ?_⟩
+      refine ⟨i.val, by omega, ?_⟩
       simp only [t]
       congr 1
       ext

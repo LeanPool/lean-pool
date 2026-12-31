@@ -55,15 +55,15 @@ theorem relativeSingularCohomology_prod_eq_pullback_fiber (R : Type) [CommRing R
       ⟨Hprod⟩ ⟨ContinuousMap.Homotopy.refl _⟩ j
   let prA : C(B, A) :=
     ⟨fun z ↦ ⟨z.val.2, z.property⟩,
-      (continuous_snd.comp continuous_subtype_val).subtype_mk _⟩
+      (continuous_snd.comp continuous_subtypeVal).subtype_mk _⟩
   let sA : C(A, B) :=
     ⟨fun y ↦ ⟨(x, y.val), y.property⟩,
-      (continuous_const.prodMk continuous_subtype_val).subtype_mk _⟩
+      (continuous_const.prodMk continuous_subtypeVal).subtype_mk _⟩
   -- The same contraction preserves B at every time because its second coordinate is fixed.
   let HA : (sA.comp prA).Homotopy (ContinuousMap.id B) := {
     toFun z := ⟨Hprod (z.1, z.2.val), z.2.property⟩
     continuous_toFun := (Hprod.continuous.comp
-      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+      (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).subtype_mk _
     map_zero_left z := Subtype.ext (Hprod.map_zero_left z.val)
     map_one_left z := Subtype.ext (Hprod.map_one_left z.val) }
   have hprA (j : ℕ) : IsIso (singularCohomologyPullback R prA j) :=

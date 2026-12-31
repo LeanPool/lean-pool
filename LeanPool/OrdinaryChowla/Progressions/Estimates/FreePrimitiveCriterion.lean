@@ -594,7 +594,7 @@ theorem wordTruncation_coeff (s : ℕ) (p : WordPolynomial X) (w : FreeSemigroup
   induction p using MonoidAlgebra.induction_linear with
   | zero => simp
   | add p q hp hq =>
-    simp only [map_add, MonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq]
+    simp only [map_add, MonoidAlgebra.coeff_add, add_apply, hp, hq]
     split_ifs <;> simp
   | single u r =>
     rw [wordTruncation_single]

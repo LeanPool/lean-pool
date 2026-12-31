@@ -87,7 +87,7 @@ theorem infra_78s_sh_build {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
       by_contra h
       rw [Set.not_nonempty_iff_eq_empty] at h
       have h' := hμL.1
-      rw [h, csSup_empty] at h'
+      rw [h, sSup_empty] at h'
       exact hμL.2.ne' (h'.symm.trans bot_eq_zero)
     obtain ⟨y, ⟨-, hyμ⟩, hxy⟩ := exists_lt_of_lt_csSup hne (by rw [hμL.1]; exact hx)
     exact (Order.succ_le_of_lt hxy).trans_lt hyμ
@@ -148,12 +148,13 @@ theorem infra_78s_sh_build {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
       exact ⟨z, hz.trans hy⟩
     choose g hg using hfamA'
     have hfun : ∀ k, (fa'.mapOcc ∘ fun a => g k a) = fam k := fun k => funext fun a => hg k a
-    refine ⟨s, fun k a => g k.1 a, hs1, hs2, ?_⟩
+    refine ⟨s, fun k a => g k.val a, hs1, hs2, ?_⟩
     intro ι Z hιτ
     refine le_trans ?_ (hexc Z (hιτ.trans_lt hτ))
-    refine Cardinal.mk_le_of_injective (f := fun k => ⟨k.1.1, by rw [← hfun k.1.1]; exact k.2⟩) ?_
+    refine Cardinal.mk_le_of_injective
+      (f := fun k => ⟨k.val.val, by rw [← hfun k.val.val]; exact k.property⟩) ?_
     intro a b h
-    have h' : a.1.1 = b.1.1 := Subtype.mk.inj h
+    have h' : a.val.val = b.val.val := Subtype.mk.inj h
     exact Subtype.ext (Subtype.ext h')
 
 end

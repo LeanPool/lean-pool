@@ -43,4 +43,25 @@ elab "packedHex% " s:str : term => do
   let some value := decodeHex bytes 0 bytes.size | throwErrorAt s "invalid hexadecimal digits"
   return mkNatLit value
 
+/-- Join the string literals that page macros expand to. Splitting a long literal into pages keeps
+every command short, and joining them again before elaboration leaves its value unchanged. -/
+meta def joinStringPages (pages : Array Term) : MacroM StrLit := do
+  let chunks ← pages.mapM fun page => do
+    let some digits := (← expandMacro? page).bind Syntax.isStrLit?
+      | Macro.throwErrorAt page "expected a string page"
+    return digits
+  return Syntax.mkStrLit (String.join chunks.toList)
+
+/-- Elaborate the hexadecimal digits in a list of string pages to one natural-number literal. -/
+macro "packedHexPages% " "[" pages:term,+ "]" : term => do
+  `(packedHex% $(← joinStringPages pages.getElems))
+
+/-- Splice the array literals that page macros expand to into one array literal. -/
+macro "arrayPages% " "[" pages:term,+ "]" : term => do
+  let elements ← pages.getElems.foldlM (init := #[]) fun elements page => do
+    let some literal ← expandMacro? page | Macro.throwErrorAt page "expected an array page"
+    let `(#[$entries,*]) := literal | Macro.throwErrorAt page "expected an array page"
+    return elements ++ entries.getElems
+  `(#[$elements,*])
+
 end SmallGoldbach

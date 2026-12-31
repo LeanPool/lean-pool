@@ -117,7 +117,7 @@ theorem lps_smooth_first_derivative_memLp_four
     exact lt_of_le_of_lt
       (by simpa [CKN.lpNormOn, CKN.weakGradientLpNormOn,
         Measure.restrict_univ, v] using h6bound) hRfinite
-  have hg6 : MemLp g 6 volume := memLp_iff.mpr h6finite
+  have hg6 : MemLp g 6 volume := (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr h6finite
   have hg4 : MemLp g 4 volume :=
     serrin_memLp_interpolate (by norm_num) (by norm_num)
       (by norm_num) (by norm_num) hg2 hg6

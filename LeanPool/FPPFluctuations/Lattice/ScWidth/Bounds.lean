@@ -36,15 +36,15 @@ namespace FPPLattice
 
 open CurvatureVariance
 
-private theorem scWidth_vertical_pos (μ : PtNorm 1) : 0 < μ.1 (pt2 0 1) := by
+private theorem scWidth_vertical_pos (μ : PtNorm 1) : 0 < μ.val (pt2 0 1) := by
   refine lt_of_le_of_ne (apply_nonneg _ _) (Ne.symm ?_)
   intro h
-  have hz := congrArg (fun p : Pt 1 => p.snd (0 : Fin 1)) (μ.2 _ h)
+  have hz := congrArg (fun p : Pt 1 => p.snd (0 : Fin 1)) (μ.property _ h)
   change (1 : ℝ) = 0 at hz
   exact one_ne_zero hz
 
 private theorem scWidth_abs_secant_add_le (μ : PtNorm 1) (t : ℝ) {u : ℝ} (hu : 0 < u) :
-    |symmSecant μ t u| + secondDiff μ t u / u ≤ μ.1 (pt2 0 1) := by
+    |symmSecant μ t u| + secondDiff μ t u / u ≤ μ.val (pt2 0 1) := by
   have hp := (le_abs_self (slopeCost μ (t + u) - slopeCost μ t)).trans
     (abs_slopeCost_sub_le μ (t + u) t)
   have hm := (le_abs_self (slopeCost μ (t - u) - slopeCost μ t)).trans
@@ -77,9 +77,9 @@ theorem scWidth_bounds (μ : PtNorm 1) {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ ≤ 
       c * envelopeB μ ρ z n t ≤ scWidth μ n t (envelopeB μ ρ z n t) ∧
       z ^ 2 * scWidth μ n t (envelopeB μ ρ z n t) ≤ envelopeB μ ρ z n t ^ 2 ∧
       |symmSecant μ t (scWidth μ n t (envelopeB μ ρ z n t) / n)| +
-          envelopeB μ ρ z n t / scWidth μ n t (envelopeB μ ρ z n t) ≤ μ.1 (pt2 0 1) := by
+          envelopeB μ ρ z n t / scWidth μ n t (envelopeB μ ρ z n t) ≤ μ.val (pt2 0 1) := by
   obtain ⟨c₀, _, hc₀, _, henv⟩ := envelopeB_bounds μ hρ hρ'
-  let L := μ.1 (pt2 0 1)
+  let L := μ.val (pt2 0 1)
   have hL : 0 < L := scWidth_vertical_pos μ
   refine ⟨min c₀ L⁻¹, lt_min hc₀ (inv_pos.mpr hL), ?_⟩
   intro n z t hn hz ht

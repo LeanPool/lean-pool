@@ -650,7 +650,7 @@ theorem rankOne_toMatrix_of_onb
     (Matrix.replicateCol (Fin 1) (b₁.repr x)) * (Matrix.replicateCol (Fin 1) (b₂.repr y))ᴴ := by
   ext1 i j
   simp_rw [LinearMap.toMatrix_apply, ContinuousLinearMap.coe_coe, rankOne_apply,
-    map_smul, Finsupp.smul_apply, OrthonormalBasis.coe_toBasis_repr_apply,
+    map_smul, smul_apply, OrthonormalBasis.coe_toBasis_repr_apply,
     OrthonormalBasis.coe_toBasis,
     Matrix.conjTranspose_replicateCol]
   simp [Matrix.mul_apply, Matrix.replicateCol_apply, Matrix.replicateRow_apply,

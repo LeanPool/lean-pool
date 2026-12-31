@@ -215,9 +215,9 @@ theorem ordered_simplex_open_nonempty (n : ℕ) (y : ℝ) :
       continuous_const)).inter ?_
     exact isOpen_iInter_of_finite (fun i => isOpen_iInter_of_finite (fun j =>
       isOpen_iInter_of_finite (fun _ => isOpen_lt (continuous_apply j) (continuous_apply i))))
-  · refine ⟨fun i => y - ((i.1 : ℝ) + 1), fun i => ?_, fun i j hij => ?_⟩
-    · linarith only [Nat.cast_nonneg (α := ℝ) i.1]
-    · have hcast : (i.1 : ℝ) < (j.1 : ℝ) := Nat.cast_lt.mpr hij
+  · refine ⟨fun i => y - ((i.val : ℝ) + 1), fun i => ?_, fun i j hij => ?_⟩
+    · linarith only [Nat.cast_nonneg (α := ℝ) i.val]
+    · have hcast : (i.val : ℝ) < (j.val : ℝ) := Nat.cast_lt.mpr hij
       linarith only [hcast]
 
 /-- H, `Did`: positive coordinate weights integrable on left half-lines

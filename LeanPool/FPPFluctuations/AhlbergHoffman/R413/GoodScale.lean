@@ -47,16 +47,16 @@ noncomputable def constK (aL aR : ℝ) : ℝ := 100 * (1 + |aL| + |aR|)
 def GoodScaleStatement : Prop :=
   ∀ (P : Measure Config) [IsProbabilityMeasure P] (F : Measure ℝ≥0) [IsProbabilityMeasure F],
     IsIIDWeights P F → (∀ x : ℝ≥0, F {x} = 0) → ∀ μ : PlaneNorm, IsShapeNorm P μ →
-      ∀ b : ℝ, |b| ≤ 1 → aLeft μ.1 b < aRight μ.1 b →
-        ∀ η : ℝ, 0 < η → η ≤ (aRight μ.1 b - aLeft μ.1 b) / 8 → η ≤ 1 →
+      ∀ b : ℝ, |b| ≤ 1 → aLeft μ.val b < aRight μ.val b →
+        ∀ η : ℝ, 0 < η → η ≤ (aRight μ.val b - aLeft μ.val b) / 8 → η ≤ 1 →
           ∀ q₀ : ℝ≥0∞, 0 < q₀ →
-            ∃ L s : ℕ, ChunkHyp (μ.1 (dirVec b)) (aLeft μ.1 b) (aRight μ.1 b) b L s η
-                (constK (aLeft μ.1 b) (aRight μ.1 b)) ∧
+            ∃ L s : ℕ, ChunkHyp (μ.val (dirVec b)) (aLeft μ.val b) (aRight μ.val b) b L s η
+                (constK (aLeft μ.val b) (aRight μ.val b)) ∧
               ∀ p : ℤ × ℤ,
-                P (pathEvent (famI (μ.1 (dirVec b)) (aLeft μ.1 b) (aRight μ.1 b) b L s η p)) ≤
+                P (pathEvent (famI (μ.val (dirVec b)) (aLeft μ.val b) (aRight μ.val b) b L s η p)) ≤
                     q₀ ∧
-                  P (pathEvent (famII (μ.1 (dirVec b)) b L s
-                    (constK (aLeft μ.1 b) (aRight μ.1 b)) p)) ≤ q₀
+                  P (pathEvent (famII (μ.val (dirVec b)) b L s
+                    (constK (aLeft μ.val b) (aRight μ.val b)) p)) ≤ q₀
 
 theorem pathEvent_union (A B : Set (Finset Edge × ℝ)) :
     pathEvent (A ∪ B) = pathEvent A ∪ pathEvent B := by
@@ -74,10 +74,10 @@ theorem pathEvent_union (A B : Set (Finset Edge × ℝ)) :
 theorem aLeft_eq_aRight_of_goodScale (hgood : GoodScaleStatement) {P : Measure Config}
     [IsProbabilityMeasure P] {F : Measure ℝ≥0} [IsProbabilityMeasure F] (hP : IsIIDWeights P F)
     (hF : ∀ x, F {x} = 0) {μ : PlaneNorm} (hμ : IsShapeNorm P μ) {b : ℝ} (hb : |b| ≤ 1) :
-    aLeft μ.1 b = aRight μ.1 b := by
+    aLeft μ.val b = aRight μ.val b := by
   by_contra hne
-  have hlt : aLeft μ.1 b < aRight μ.1 b := lt_of_le_of_ne (aLeft_le_aRight μ.1 b) hne
-  set η : ℝ := min 1 ((aRight μ.1 b - aLeft μ.1 b) / 8) with hη
+  have hlt : aLeft μ.val b < aRight μ.val b := lt_of_le_of_ne (aLeft_le_aRight μ.val b) hne
+  set η : ℝ := min 1 ((aRight μ.val b - aLeft μ.val b) / 8) with hη
   have hηpos : 0 < η := lt_min one_pos (by linarith)
   set q₀ : ℝ≥0∞ := (((1 / 392 : ℝ≥0) ^ 16 : ℝ≥0) : ℝ≥0∞) / 2 with hq₀
   have hq₀pos : 0 < q₀ := by
@@ -100,7 +100,7 @@ theorem noCornerStatement_of_goodScale (hgood : GoodScaleStatement) : NoCornerSt
 `differentiableAt_shapeNorm`. -/
 theorem differentiableAt_of_goodScale (hgood : GoodScaleStatement) (P : Measure Config)
     [IsProbabilityMeasure P] (hP : AssumptionA1 P) (μ : PlaneNorm) (hμ : IsShapeNorm P μ)
-    (x : Plane) (hx : x ≠ 0) : DifferentiableAt ℝ μ.1 x :=
+    (x : Plane) (hx : x ≠ 0) : DifferentiableAt ℝ μ.val x :=
   differentiableAt_of_noCornerStatement (noCornerStatement_of_goodScale hgood) P hP μ hμ x hx
 
 end AhlbergHoffman.R413

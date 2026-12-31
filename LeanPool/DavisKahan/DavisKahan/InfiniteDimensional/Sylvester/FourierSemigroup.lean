@@ -219,7 +219,7 @@ theorem unitaryGroup_mem_unitary (A : H →L[ℂ] H)
   have hrw : (t : ℂ) • (Complex.I • A) = Complex.I • ((t : ℂ) • A) := by
     rw [smul_comm]
   rw [unitaryGroup, hrw]
-  exact (selfAdjoint.expUnitary (⟨(t : ℂ) • A, hsa⟩ : selfAdjoint (H →L[ℂ] H))).2
+  exact (selfAdjoint.expUnitary (⟨(t : ℂ) • A, hsa⟩ : selfAdjoint (H →L[ℂ] H))).property
 
 /-- The inverse of `exp(i t A)` is `exp(-i t A)`. -/
 theorem unitaryGroup_neg_mul (A : H →L[ℂ] H) (t : ℝ) :
@@ -349,7 +349,7 @@ theorem realSpectrum_isCompact (T : H →L[ℂ] H) :
   have h : realSpectrum T = Complex.ofReal ⁻¹' spectrum ℂ T := rfl
   rw [h]
   exact Complex.isometry_ofReal.isClosedEmbedding.isProperMap.isCompact_preimage
-    (spectrum.isCompact T)
+    (spectrum.isCompact ℂ T)
 
 end SpectrumBridge
 
@@ -403,51 +403,45 @@ theorem FiniteSpectralStep.norm_operator_sub_le
     {A : H →L[ℂ] H} {hA : A.IsSymmetric}
     (S : FiniteSpectralStep A hA) :
     ‖S.operator - A‖ ≤ S.diameterBound := by
-  rcases subsingleton_or_nontrivial H with hsub | hnon
-  · -- On a trivial space every operator is zero, so the estimate is `0 ≤ diam`.
-    have : S.operator - A = 0 := Subsingleton.elim _ _
-    rw [this, norm_zero]
-    exact S.diameter_nonneg
-  · have := hnon
-    have hf := measurable_chosenFiniteStepSymbol S.cell S.measurable_cell
-      S.pairwise_disjoint S.representative
-    have hfb : BoundedOnSpectrum A (chosenFiniteStepSymbol S.cell S.representative) := by
-      refine ⟨∑ i, |S.representative i|,
-        Finset.sum_nonneg fun i _ => abs_nonneg _, fun x hx => ?_⟩
-      obtain ⟨i, hxi⟩ := Set.mem_iUnion.mp (S.covers_spectrum hx)
-      have hex : ∃ j, x ∈ S.cell j := ⟨i, hxi⟩
-      rw [chosenFiniteStepSymbol, dite_eq_left hex]
-      exact Finset.single_le_sum (fun j _ => abs_nonneg (S.representative j))
-        (Finset.mem_univ _)
-    have hclose : ∀ x ∈ realSpectrum A,
-        |chosenFiniteStepSymbol S.cell S.representative x - x| ≤ S.diameterBound := by
-      intro x hx
-      obtain ⟨i, hxi⟩ := Set.mem_iUnion.mp (S.covers_spectrum hx)
-      have hex : ∃ j, x ∈ S.cell j := ⟨i, hxi⟩
-      rw [chosenFiniteStepSymbol, dite_eq_left hex]
-      have hxj : x ∈ S.cell (Classical.choose hex) := Classical.choose_spec hex
-      have hsame : Classical.choose hex = i := by
-        by_contra hne
-        exact Set.disjoint_left.mp
-          (S.pairwise_disjoint (Set.mem_univ (Classical.choose hex))
-            (Set.mem_univ i) hne) hxj hxi
-      rw [hsame]
-      simpa [abs_sub_comm] using S.cell_close i x ⟨hxi, hx⟩
-    have hcalc : S.operator = boundedSelfAdjointBorelCalculus A hA
-        (chosenFiniteStepSymbol S.cell S.representative) hf hfb := by
-      rw [FiniteSpectralStep.operator]
-      exact (boundedSelfAdjointBorelCalculus_eq_finset_sum_indicator A hA S.cell
-        S.measurable_cell S.pairwise_disjoint S.representative S.covers_spectrum).symm
-    calc
-      ‖S.operator - A‖
-          = ‖boundedSelfAdjointBorelCalculus A hA
-                (chosenFiniteStepSymbol S.cell S.representative) hf hfb -
-              boundedSelfAdjointBorelCalculus A hA (fun x => x) measurable_id
-                (identity_boundedOnSpectrum A)‖ := by
-            rw [hcalc, boundedSelfAdjointBorelCalculus_id A hA]
-      _ ≤ S.diameterBound :=
-            boundedSelfAdjointBorelCalculus_norm_sub_le A hA hf measurable_id hfb
-              (identity_boundedOnSpectrum A) S.diameter_nonneg hclose
+  have hf := measurable_chosenFiniteStepSymbol S.cell S.measurable_cell
+    S.pairwise_disjoint S.representative
+  have hfb : BoundedOnSpectrum A (chosenFiniteStepSymbol S.cell S.representative) := by
+    refine ⟨∑ i, |S.representative i|,
+      Finset.sum_nonneg fun i _ => abs_nonneg _, fun x hx => ?_⟩
+    obtain ⟨i, hxi⟩ := Set.mem_iUnion.mp (S.covers_spectrum hx)
+    have hex : ∃ j, x ∈ S.cell j := ⟨i, hxi⟩
+    rw [chosenFiniteStepSymbol, dite_eq_left hex]
+    exact Finset.single_le_sum (fun j _ => abs_nonneg (S.representative j))
+      (Finset.mem_univ _)
+  have hclose : ∀ x ∈ realSpectrum A,
+      |chosenFiniteStepSymbol S.cell S.representative x - x| ≤ S.diameterBound := by
+    intro x hx
+    obtain ⟨i, hxi⟩ := Set.mem_iUnion.mp (S.covers_spectrum hx)
+    have hex : ∃ j, x ∈ S.cell j := ⟨i, hxi⟩
+    rw [chosenFiniteStepSymbol, dite_eq_left hex]
+    have hxj : x ∈ S.cell (Classical.choose hex) := Classical.choose_spec hex
+    have hsame : Classical.choose hex = i := by
+      by_contra hne
+      exact Set.disjoint_left.mp
+        (S.pairwise_disjoint (Set.mem_univ (Classical.choose hex))
+          (Set.mem_univ i) hne) hxj hxi
+    rw [hsame]
+    simpa [abs_sub_comm] using S.cell_close i x ⟨hxi, hx⟩
+  have hcalc : S.operator = boundedSelfAdjointBorelCalculus A hA
+      (chosenFiniteStepSymbol S.cell S.representative) hf hfb := by
+    rw [FiniteSpectralStep.operator]
+    exact (boundedSelfAdjointBorelCalculus_eq_finset_sum_indicator A hA S.cell
+      S.measurable_cell S.pairwise_disjoint S.representative S.covers_spectrum).symm
+  calc
+    ‖S.operator - A‖
+        = ‖boundedSelfAdjointBorelCalculus A hA
+              (chosenFiniteStepSymbol S.cell S.representative) hf hfb -
+            boundedSelfAdjointBorelCalculus A hA (fun x => x) measurable_id
+              (identity_boundedOnSpectrum A)‖ := by
+          rw [hcalc, boundedSelfAdjointBorelCalculus_id A hA]
+    _ ≤ S.diameterBound :=
+          boundedSelfAdjointBorelCalculus_norm_sub_le A hA hf measurable_id hfb
+            (identity_boundedOnSpectrum A) S.diameter_nonneg hclose
 
 /-- Finite spectral steps are self-adjoint operators. -/
 theorem FiniteSpectralStep.operator_isSelfAdjoint
@@ -487,7 +481,7 @@ theorem exists_finiteSpectralStep
   let s : Finset ℝ := htfin.toFinset
   let y : Fin s.card → ℝ := fun i => (s.equivFin.symm i : ℝ)
   have hy_mem : ∀ i, y i ∈ realSpectrum A := fun i =>
-    hts (htfin.mem_toFinset.mp (s.equivFin.symm i).2)
+    hts (htfin.mem_toFinset.mp (s.equivFin.symm i).property)
   let g : Fin s.card → Set ℝ := fun i => Metric.ball (y i) ε
   have hg_cover : realSpectrum A ⊆ ⋃ i, g i := by
     intro x hx

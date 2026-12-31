@@ -68,7 +68,7 @@ theorem dirichlet_harmonic_modulus_of_uniformExteriorSphere {d : ℕ}
   have hCbdd : Bornology.IsBounded C := isBounded_image_toPoint hUb
   obtain ⟨R, hR⟩ := hext.image_toPoint
   obtain ⟨K, hK, hbarrier⟩ :=
-    exists_laplace_barrierPair_of_uniformExteriorSphereSq hCopen hCbdd hR (L : ℝ) L.2
+    exists_laplace_barrierPair_of_uniformExteriorSphereSq hCopen hCbdd hR (L : ℝ) L.val_nonneg
   refine ⟨fun t => K * Real.sqrt t, ?_, fun g hg => ?_⟩
   · have h : Tendsto (fun t => K * Real.sqrt t) (𝓝 0) (𝓝 (K * Real.sqrt 0)) :=
       tendsto_const_nhds.mul (Real.continuous_sqrt.tendsto 0)

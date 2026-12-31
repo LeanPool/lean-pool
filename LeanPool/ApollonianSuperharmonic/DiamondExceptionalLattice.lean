@@ -34,8 +34,8 @@ two generators.
 def DiamondExceptionalLattice (K : DiamondParameter) : AddSubgroup GaussianInt :=
 -- BODY
   AddSubgroup.closure
-    {v | v = (⟨0, -(2 * K.1 : Int)⟩ : GaussianInt) ∨
-      v = (⟨(K.1 + 1 : Int), (K.1 : Int)⟩ : GaussianInt)}
+    {v | v = (⟨0, -(2 * K.val : Int)⟩ : GaussianInt) ∨
+      v = (⟨(K.val + 1 : Int), (K.val : Int)⟩ : GaussianInt)}
 
 end ApollonianSuperharmonic
 

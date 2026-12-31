@@ -151,7 +151,7 @@ theorem slopeCost_contDiff_two_of_useful_of_inputs
   have hsurj' : J' ⊆ j '' Icc (-(5 / 4) : ℝ) (5 / 4) :=
     intermediate_value_Icc (by norm_num) hjc.continuousOn
   obtain ⟨κ, hκpos, hmargin⟩ := abs_deriv_slopeCost_add_lt_of_useful F hU P hP μ hμ
-  have hdom (p : ℝ) (hp : p ∈ J') : |p| < μ.1 (pt2 0 1) := by
+  have hdom (p : ℝ) (hp : p ∈ J') : |p| < μ.val (pt2 0 1) := by
     obtain ⟨t, ht, rfl⟩ := hsurj' hp
     have hκ : 0 ≤ κ := hκpos.le
     simpa only [abs_zero, add_zero] using hmargin t (abs_le.mpr ht) 0 (by simpa using hκ)

@@ -32,7 +32,7 @@ private theorem exp_neg_le_rational_tail (u : ℝ) (hu : 0 ≤ u) :
       (1 + u / 4) ^ 4 ≤ Real.exp (u / 4) ^ 4 :=
         pow_le_pow_left₀ (by positivity) hlin 4
       _ = Real.exp u := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         congr 1
         ring
   have hbase₁ : 1 + u ^ 2 ≤ (1 + u) ^ 2 := by nlinarith

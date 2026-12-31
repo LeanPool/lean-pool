@@ -49,7 +49,7 @@ private theorem parityExp_single_add {a : τ} {b : ℕ} {f : τ →₀ ℕ} (ha 
   classical
   ext i
   rw [Finsupp.mem_support_iff, not_not] at ha
-  simp only [parityExp_apply, Finsupp.add_apply, Finsupp.single_apply]
+  simp only [parityExp_apply, add_apply, Finsupp.single_apply]
   split_ifs with h
   · subst h
     simp [ha]

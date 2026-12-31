@@ -144,7 +144,7 @@ of `Data.lastResLevel` ϑ, d the dimension of the weight on Y_m, u the chain of 
 Y₀ → Y_m of the triangle. -/
 lemma inner_iotaAtLevel x y : let u := weightedChain (D.triangleOrder false) (D.triLift _) ϑ 0 D.m;
     inner ℂ (D.iotaAtLevel ϑ x) (D.iotaAtLevel ϑ y) = stdLevelIndex (levelOf _ (D.lastResLevel ϑ)) *
-    card (WeylIndex (D.Y D.m) D.columnsY) * inner ℂ (u x.1) (u y.1) := by
+    card (WeylIndex (D.Y D.m) D.columnsY) * inner ℂ (u x.val) (u y.val) := by
   rw [LevelForm.inner_eq_petersson (D.spaceY _) D.isHCParam_Y]
   congr <;> simpa [weightedChain, triangleOrder, triangleModulus,
     LevelPlaces.card_GL_levelModulus] using! (D.spaceY _).ofAlgForm_toAlgForm D.isHCParam_Y _

@@ -37,7 +37,7 @@ noncomputable section
 /-- The private order is strictly below every admissible printed order. -/
 theorem privateRoundedOrder_lt_printCertificateOrder
     (d : ℕ) [NeZero d] {g : ℝ} (hg : g ∈ Set.Ico (0 : ℝ) 1) :
-    (privateRoundedPhysicalDirichletSpine d).order.1 <
+    (privateRoundedPhysicalDirichletSpine d).order.val <
       printCertificateOrder g := by
   have hPrivate :=
     (privateRoundedPhysicalDirichletSpine d).order_lt_one_twelfth

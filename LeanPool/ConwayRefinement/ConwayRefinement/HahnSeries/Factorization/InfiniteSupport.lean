@@ -290,7 +290,7 @@ theorem exists_series_infinite_support_factorization_of_exists_gcd
     have hpHahnNe : (p : K⟦ℝ⟧) ≠ 0 :=
       series_coe_ne_zero hpSeriesNe
     rw [HahnSeries.degree_eq_zero.mpr ⟨hpHahnNe,
-      (HahnSeries.Nonpositive.mem_finiteSupportSubring_iff (p : Series K)).mp p.2⟩,
+      (HahnSeries.Nonpositive.mem_finiteSupportSubring_iff (p : Series K)).mp p.property⟩,
       zero_add]
 
 end

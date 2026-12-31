@@ -29,43 +29,28 @@ open Set Surface
 /-- Construct all paired boundary arcs for the general type-(ii)
 exchange of VII (2.6), page 218. The selected pair is replaced by
 the two cutting-line lifts, and every other side is retained. -/
-theorem Net.exists_separating_side_family
-    {S T : Type*} [TopologicalSpace S] [TopologicalSpace T]
-    (N : Net S) (i : Fin N.r) {F A B : Set N.D} {s t : N.D}
-    (hF : IsLineWithEnds F s t) (hFbd : F ∩ bd N.D = {s, t})
-    (hs : ∀ j r, r ∈ Ioo (0 : unitInterval) 1 → N.f j r ≠ s ∧ N.g j r ≠ s)
-    (ht : ∀ j r, r ∈ Ioo (0 : unitInterval) 1 → N.f j r ≠ t ∧ N.g j r ≠ t)
-    (hA : IsClosedDisc A) (hB : IsClosedDisc B) (hAB : A ∪ B = univ) (hI : A ∩ B = F)
-    (hAd : discBd A = (A ∩ bd N.D) ∪ F) (hBd : discBd B = (B ∩ bd N.D) ∪ F)
-    (α : A → T) (β : B → T) (hcα : Continuous α) (hcβ : Continuous β)
-    (hiα : Function.Injective α) (hiβ : Function.Injective β)
-    (hcross : ∀ (x : A) (y : B), α x = β y ↔ ∃ r, x.val = N.f i r ∧ y.val = N.g i r)
-    (hαbd : ∀ x : A, α x ∈ bd T ↔ x.val ∈ discBd A ∧
-      x.val ∉ N.f i '' Ioo (0 : unitInterval) 1)
-    (hβbd : ∀ y : B, β y ∈ bd T ↔ y.val ∈ discBd B ∧
-      y.val ∉ N.g i '' Ioo (0 : unitInterval) 1)
-    (φ : T → S) (hφA : ∀ x : A, φ (α x) = N.φ x.val)
-    (hφB : ∀ y : B, φ (β y) = N.φ y.val) :
-    ∃ (k : Curve N.D) (f g : Fin N.r → Curve T),
-      Function.Injective k ∧ range k = F ∧ k 0 = s ∧ k 1 = t ∧
-      (∀ j, Function.Injective (f j)) ∧ (∀ j, Function.Injective (g j)) ∧
-      (∀ j, range (f j) ⊆ bd T) ∧ (∀ j, range (g j) ⊆ bd T) ∧
-      (∀ j l, j ≠ l → ∀ r ∈ Ioo (0 : unitInterval) 1, f j r ∉ range (f l)) ∧
-      (∀ j l, j ≠ l → ∀ r ∈ Ioo (0 : unitInterval) 1, g j r ∉ range (g l)) ∧
-      (∀ j l, ∀ r ∈ Ioo (0 : unitInterval) 1, f j r ∉ range (g l)) ∧
-      (∀ j l, ∀ r ∈ Ioo (0 : unitInterval) 1, g j r ∉ range (f l)) ∧
-      (∀ j r, φ (f j r) = φ (g j r)) ∧
-      (∀ r (x : A), x.val = k r → f i r = α x) ∧
-      (∀ r (y : B), y.val = k r → g i r = β y) ∧
-      (∀ j, j ≠ i →
-        (∃ h : ∀ r, N.f j r ∈ A, ∀ r, f j r = α ⟨N.f j r, h r⟩) ∨
-        (∃ h : ∀ r, N.f j r ∈ B, ∀ r, f j r = β ⟨N.f j r, h r⟩)) ∧
-      (∀ j, j ≠ i →
-        (∃ h : ∀ r, N.g j r ∈ A, ∀ r, g j r = α ⟨N.g j r, h r⟩) ∨
-        (∃ h : ∀ r, N.g j r ∈ B, ∀ r, g j r = β ⟨N.g j r, h r⟩)) := by
+theorem Net.exists_separating_side_family {S T : Type*} [TopologicalSpace S] [TopologicalSpace T]
+    (N : Net S) (i : Fin N.r) {F A B : Set N.D} {s t : N.D} (hF : IsLineWithEnds F s t) (hFbd : F
+    ∩ bd N.D = {s, t}) (hs : ∀ j r, r ∈ Ioo (0 : unitInterval) 1 → N.f j r ≠ s ∧ N.g j r ≠ s) (ht
+    : ∀ j r, r ∈ Ioo (0 : unitInterval) 1 → N.f j r ≠ t ∧ N.g j r ≠ t) (hA : IsClosedDisc A) (hB :
+    IsClosedDisc B) (hAB : A ∪ B = univ) (hI : A ∩ B = F) (hAd : discBd A = (A ∩ bd N.D) ∪ F) (hBd
+    : discBd B = (B ∩ bd N.D) ∪ F) (α : A → T) (β : B → T) (hcα : Continuous α) (hcβ : Continuous
+    β) (hiα : Function.Injective α) (hiβ : Function.Injective β) (hcross : ∀ (x : A) (y : B), α x
+    = β y ↔ ∃ r, x.val = N.f i r ∧ y.val = N.g i r) (hαbd : ∀ x : A, α x ∈ bd T ↔ x.val ∈ discBd A
+    ∧ x.val ∉ N.f i '' Ioo (0 : unitInterval) 1) (hβbd : ∀ y : B, β y ∈ bd T ↔ y.val ∈ discBd B ∧
+    y.val ∉ N.g i '' Ioo (0 : unitInterval) 1) (φ : T → S) (hφA : ∀ x : A, φ (α x) = N.φ x.val)
+    (hφB : ∀ y : B, φ (β y) = N.φ y.val) : ∃ (k : Curve N.D) (f g : Fin N.r → Curve T),
+    Function.Injective k ∧ range k = F ∧ k 0 = s ∧ k 1 = t ∧ (∀ j, Function.Injective (f j)) ∧ (∀
+    j, Function.Injective (g j)) ∧ (∀ j, range (f j) ⊆ bd T) ∧ (∀ j, range (g j) ⊆ bd T) ∧ (∀ j l,
+    j ≠ l → ∀ r ∈ Ioo (0 : unitInterval) 1, f j r ∉ range (f l)) ∧ (∀ j l, j ≠ l → ∀ r ∈ Ioo (0 :
+    unitInterval) 1, g j r ∉ range (g l)) ∧ (∀ j l, ∀ r ∈ Ioo (0 : unitInterval) 1, f j r ∉ range
+    (g l)) ∧ (∀ j l, ∀ r ∈ Ioo (0 : unitInterval) 1, g j r ∉ range (f l)) ∧ (∀ j r, φ (f j r) = φ
+    (g j r)) ∧ (∀ r (x : A), x.val = k r → f i r = α x) ∧ (∀ r (y : B), y.val = k r → g i r = β y)
+    ∧ (∀ j, j ≠ i → (∃ h : ∀ r, N.f j r ∈ A, ∀ r, f j r = α ⟨N.f j r, h r⟩) ∨ (∃ h : ∀ r, N.f j r
+    ∈ B, ∀ r, f j r = β ⟨N.f j r, h r⟩)) ∧ (∀ j, j ≠ i → (∃ h : ∀ r, N.g j r ∈ A, ∀ r, g j r = α
+    ⟨N.g j r, h r⟩) ∨ (∃ h : ∀ r, N.g j r ∈ B, ∀ r, g j r = β ⟨N.g j r, h r⟩)) := by
   classical
-  obtain ⟨k, hki, hkF, hk0, hk1, hkInt, hkf, hkg⟩ :=
-    N.exists_separating_cut_curve hF hFbd hs ht
+  obtain ⟨k, hki, hkF, hk0, hk1, hkInt, hkf, hkg⟩ := N.exists_separating_cut_curve hF hFbd hs ht
   have hkA : ∀ r, k r ∈ A := fun r => (hI.symm ▸ (hkF ▸ mem_range_self r)).1
   have hkB : ∀ r, k r ∈ B := fun r => (hI.symm ▸ (hkF ▸ mem_range_self r)).2
   let p : Curve T := ⟨fun r => α ⟨k r, hkA r⟩, hcα.comp (k.continuous.subtype_mk hkA)⟩
@@ -97,8 +82,7 @@ theorem Net.exists_separating_side_family
     refine ⟨hBd ▸ Or.inr (hkF ▸ mem_range_self r), ?_⟩
     rintro ⟨v, hv, hvr⟩
     exact (hkg i).2 v hv ⟨r, hvr.symm⟩
-  have hOldBd : ∀ (a : Curve N.D) (c : Curve T),
-      range a ⊆ bd N.D →
+  have hOldBd : ∀ (a : Curve N.D) (c : Curve T), range a ⊆ bd N.D →
       (∀ r ∈ Ioo (0 : unitInterval) 1, N.f i r ∉ range a) →
       (∀ r ∈ Ioo (0 : unitInterval) 1, N.g i r ∉ range a) →
       ((∃ h : ∀ r, a r ∈ A, ∀ r, c r = α ⟨a r, h r⟩) ∨
@@ -135,29 +119,25 @@ theorem Net.exists_separating_side_family
     rintro ⟨v, hvr⟩
     obtain ⟨u, _, hru⟩ := (hcross ⟨k v, hkA v⟩ ⟨k r, hkB r⟩).mp hvr
     exact hkInt r hr (N.range_g_subset_bd i ⟨u, hru.symm⟩)
-  have hPF : ∀ j, j ≠ i →
-      (∀ r ∈ Ioo (0 : unitInterval) 1, p r ∉ range (Lf j)) ∧
+  have hPF : ∀ j, j ≠ i → (∀ r ∈ Ioo (0 : unitInterval) 1, p r ∉ range (Lf j)) ∧
       (∀ r ∈ Ioo (0 : unitInterval) 1, Lf j r ∉ range p) := by
     intro j hj
     exact ⟨hDisj k (N.f j) p (Lf j) hpRep (hLf j) (hkf j).1 (hkf i).1 (hkg i).1,
       hDisj (N.f j) k (Lf j) p (hLf j) hpRep (hkf j).2
         (N.internally_disjoint_ff j i hj) (N.internally_disjoint_fg j i)⟩
-  have hPG : ∀ j, j ≠ i →
-      (∀ r ∈ Ioo (0 : unitInterval) 1, p r ∉ range (Lg j)) ∧
+  have hPG : ∀ j, j ≠ i → (∀ r ∈ Ioo (0 : unitInterval) 1, p r ∉ range (Lg j)) ∧
       (∀ r ∈ Ioo (0 : unitInterval) 1, Lg j r ∉ range p) := by
     intro j hj
     exact ⟨hDisj k (N.g j) p (Lg j) hpRep (hLg j) (hkg j).1 (hkf i).1 (hkg i).1,
       hDisj (N.g j) k (Lg j) p (hLg j) hpRep (hkg j).2
         (N.internally_disjoint_gf j i) (N.internally_disjoint_gg j i hj)⟩
-  have hQF : ∀ j, j ≠ i →
-      (∀ r ∈ Ioo (0 : unitInterval) 1, q r ∉ range (Lf j)) ∧
+  have hQF : ∀ j, j ≠ i → (∀ r ∈ Ioo (0 : unitInterval) 1, q r ∉ range (Lf j)) ∧
       (∀ r ∈ Ioo (0 : unitInterval) 1, Lf j r ∉ range q) := by
     intro j hj
     exact ⟨hDisj k (N.f j) q (Lf j) hqRep (hLf j) (hkf j).1 (hkf i).1 (hkg i).1,
       hDisj (N.f j) k (Lf j) q (hLf j) hqRep (hkf j).2
         (N.internally_disjoint_ff j i hj) (N.internally_disjoint_fg j i)⟩
-  have hQG : ∀ j, j ≠ i →
-      (∀ r ∈ Ioo (0 : unitInterval) 1, q r ∉ range (Lg j)) ∧
+  have hQG : ∀ j, j ≠ i → (∀ r ∈ Ioo (0 : unitInterval) 1, q r ∉ range (Lg j)) ∧
       (∀ r ∈ Ioo (0 : unitInterval) 1, Lg j r ∉ range q) := by
     intro j hj
     exact ⟨hDisj k (N.g j) q (Lg j) hqRep (hLg j) (hkg j).1 (hkf i).1 (hkg i).1,

@@ -36,10 +36,9 @@ theorem lintegral_ofReal_le_liminf_of_tendstoInDistribution_nonneg
     (hXnn : ∀ N ω, 0 ≤ X N ω) (hYnn : ∀ ω, 0 ≤ Y ω) :
     ∫⁻ ω, ENNReal.ofReal (Y ω) ∂P ≤
       liminf (fun N => ∫⁻ ω, ENNReal.ofReal (X N ω) ∂(μ N)) atTop := by
-  let νN : ℕ → ProbabilityMeasure ℝ := fun N => ⟨(μ N).map (X N), inferInstance⟩
-  let ν : ProbabilityMeasure ℝ := ⟨P.map Y, inferInstance⟩
-  have hν : Tendsto νN atTop (𝓝 ν) := by
-    simpa only [νN, ν] using hX.tendsto
+  let νN : ℕ → ProbabilityMeasure ℝ := fun N => ((μ N).map (X N)).toProbabilityMeasure
+  let ν : ProbabilityMeasure ℝ := (P.map Y).toProbabilityMeasure
+  have hν : Tendsto νN atTop (𝓝 ν) := hX.tendsto
   have hopen : ∀ G, IsOpen G → (ν : Measure ℝ) G ≤
       atTop.liminf (fun N => (νN N : Measure ℝ) G) := by
     intro G hG

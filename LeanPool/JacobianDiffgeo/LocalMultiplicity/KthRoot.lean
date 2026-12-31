@@ -40,7 +40,7 @@ theorem AnalyticAt.exists_pow_eq {u : ℂ → ℂ} {z₀ : ℂ} (hu : AnalyticAt
   -- `exp (w / k) ^ k = exp w`
   have hpow : ∀ w : ℂ, exp (w / k) ^ k = exp w := by
     intro w
-    rw [← exp_nat_mul]
+    rw [← exp_natCast_mul]
     congr 1
     field_simp
   refine ⟨fun z ↦ exp (log a / k) * exp (log (u z / a) / k), ?_, ?_, ?_⟩

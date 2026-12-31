@@ -73,7 +73,7 @@ structure Pairing where
   (toZp : Dual ℤ_[p] O)
   /-- The crystalline cocycle that measures the defect of equivariance divided by p^m. -/
   (thirdClass : crysCocycles (Y.tensor L).tateDual.ρ)
-  pow_smul_thirdClass g : p ^ m • thirdClass.1 g = ρ _ g integralForm - integralForm
+  pow_smul_thirdClass g : p ^ m • thirdClass.val g = ρ _ g integralForm - integralForm
 
 variable {Y L} (P : Pairing Y L) [Free ℤ_[p] O]
 

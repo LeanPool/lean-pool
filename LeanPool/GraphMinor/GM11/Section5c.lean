@@ -180,7 +180,7 @@ theorem leaf_vertex_regions {v : S} (hv : v ∈ C₁.V) (hne : v ≠ v₁) {r : 
   have hcl := (ins_facts_of_length hs hC hCΓ hl).1
   let P : halfEdges Γ γ v → Prop := fun k => ¬ ρ k ⊆ ins C₁ → ρ k ∉ Z₁
   -- Over an edge of `C₁`, the region is `A ∩ Z₁` or `B - Z₁`.
-  have hedge : ∀ k, (next k).1.1 ∈ C₁.E → P (next k) := by
+  have hedge : ∀ k, (next k).val.1 ∈ C₁.E → P (next k) := by
     intro k hk hnotk
     obtain ⟨a, b, -, -, hai, -, -, hbZ, -, -, hsides⟩ := leaf_edge_sides hS hs hw hsm hL hk
     obtain ⟨x, hx⟩ := hk.1
@@ -189,13 +189,13 @@ theorem leaf_vertex_regions {v : S} (hv : v ∈ C₁.V) (hne : v ≠ v₁) {r : 
     · exact h ▸ hbZ
   have hstep : ∀ k, P k → P (next k) := by
     intro k hk
-    by_cases heC : (next k).1.1 ∈ C₁.E
+    by_cases heC : (next k).val.1 ∈ C₁.E
     · exact hedge k heC
     intro hnotk hZk
-    have heΓ : (next k).1.1 ∈ Γ.E := (next k).2.1
-    have hend : v ∈ closure (next k).1.1 := by
-      have h := end_mem_closure hγ heΓ (next k).1.2
-      have hev : γ (next k).1.1 (endOf (next k).1.2) = v := (next k).2.2
+    have heΓ : (next k).val.1 ∈ Γ.E := (next k).property.1
+    have hend : v ∈ closure (next k).val.1 := by
+      have h := end_mem_closure hγ heΓ (next k).val.2
+      have hev : γ (next k).val.1 (endOf (next k).val.2) = v := (next k).property.2
       rwa [hev] at h
     obtain ⟨x, hx⟩ := heΓ.1
     have hxU : x ∉ C₁.U := disjoint_left.mp (edge_disjoint_U hCΓ heΓ heC) hx
@@ -203,7 +203,7 @@ theorem leaf_vertex_regions {v : S} (hv : v ∈ C₁.V) (hne : v ≠ v₁) {r : 
     have hxi : x ∉ ins C₁ := fun h => hnotk
       (region_subset_ins_of_closure hs hC hCΓ hl (hρ.region _) (hρ.right k hx) h hxU)
     -- So it is not an edge of `N(Z₁)`, as `v ≠ v₁`.
-    have heN : (next k).1.1 ∉ (boundaryDrawing Γ Z₁).E := fun h =>
+    have heN : (next k).val.1 ∉ (boundaryDrawing Γ Z₁).E := fun h =>
       hxi (hL.2.2 v hv hne _ h hend hx)
     have hkZ : ρ k ∈ Z₁ := by
       by_contra hkZ
@@ -727,7 +727,7 @@ theorem exists_circuit_N (Z : Set (Set S)) :
     ∀ e ∈ (boundaryDrawing Γ Z).E, ∃ D : Drawing S, D.IsCircuit ∧
       D.IsSubdrawing (boundaryDrawing Γ Z) ∧ e ∈ D.E := by
   intro e he
-  have : Nonempty S := (he.1.mono (he.2.1.trans sdiff_subset)).to_subtype.map fun x => x.1
+  have : Nonempty S := (he.1.mono (he.2.1.trans sdiff_subset)).to_subtype.map fun x => x.val
   obtain ⟨γ, hγ⟩ := exists_edgePar Γ
   exact exists_circuit_of_even hγ (Drawing.span_isSubdrawing Γ _ _)
     (fun v hv => even_nHalf hS Γ hγ hv Z) he

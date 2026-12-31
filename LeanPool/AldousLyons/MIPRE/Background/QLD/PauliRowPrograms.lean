@@ -140,7 +140,7 @@ theorem binaryPresentation_mapOfPrefix {F : Type*} [Field F] [Finite F]
     (CL.reindexEquiv (binaryCoordEquiv m k) (CL.downsizeEquiv b u))
     (CL.reindexEquiv (binaryCoordEquiv m k) (CL.downsizeEquiv b x)) = _
   rw [CL.CLFun.mapOfPrefix_reindex, CL.CLFun.mapOfPrefix_downsize]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
     LinearMap.restrictScalars_apply]
   rfl
 

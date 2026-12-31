@@ -47,8 +47,9 @@ theorem regular_couple_asymptotics :
     (∀ Q : RegCpl, Q.wf = true → Q.size = 2 * n → ∀ LG : LayeredGarden 2, Q.Decodes LG.garden →
       (∀ a, LG.layer a = 0) →
       Fourier.mixedRestrictionNorm η (30 * d) (30 * d) (timeBox 0 0) Set.univ
-        (fun ts k => KQstar L γ δ (fun _ => F) LG (ts.1 0) (ts.1 1) k.1 - Q.app δ 0 F (ts.1 0)
-          (ts.1 1) k.1) ≤
+        (fun ts k => KQstar L γ δ (fun _ => F) LG (ts.val 0) (ts.val 1) k.val - Q.app δ 0 F
+            (ts.val 0)
+          (ts.val 1) k.val) ≤
         ENNReal.ofReal (C * (C * δ) ^ n * L ^ (-(gam1 d γ - Real.sqrt η)))) ∧
     (∀ Q : RegCpl, Q.wf = true → Q.dominant = true → Q.size = 2 * n →
       XNorm00Restr (V := Unit) (1 - η) (timeBox 0 0) Set.univ

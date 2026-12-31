@@ -27,7 +27,7 @@ namespace PathLaws.DL
 theorem orderedBrownianBridgeKernel_rank_one (T : ℝ≥0) (hT : (0 : ℝ) < T)
     (x : Fin 1 → ℝ) (y : {y : Fin 1 → ℝ // StrictMono y}) :
     orderedBrownianBridgeKernel T hT x y =
-      Measure.pi (fun i => (brownianBridgeLaw hT (x i) (y.1 i)
+      Measure.pi (fun i => (brownianBridgeLaw hT (x i) (y.val i)
         standardWienerPathLaw :
         Measure C(Set.Icc (0 : ℝ) (T : ℝ), ℝ))) := by
   -- A singleton index admits no strictly ordered pair, so every path is ordered.
@@ -38,8 +38,8 @@ theorem orderedBrownianBridgeKernel_rank_one (T : ℝ≥0) (hT : (0 : ℝ) < T)
     intro u i j hij
     exact (not_lt_of_ge (Subsingleton.elim i j ▸ le_refl j) hij).elim
   -- The product bridge is a probability measure, so its normalization is one.
-  change (orderedBridgeRestricted T hT x y.1 Set.univ)⁻¹ •
-    orderedBridgeRestricted T hT x y.1 = _
+  change (orderedBridgeRestricted T hT x y.val Set.univ)⁻¹ •
+    orderedBridgeRestricted T hT x y.val = _
   simp only [orderedBridgeRestricted, h, Measure.restrict_univ]
   simp only [measure_univ, inv_one, one_smul]
 
@@ -141,7 +141,7 @@ theorem brownianBridgeLaw_finite_lintegral {k : ℕ} (T : ℝ≥0) (hT : (0 : �
   apply lintegral_congr
   intro z
   have he (l : Fin (k + 2)) :
-      (Fin.snoc (Fin.cons (fun _ : Fin 1 => a) z) y.1 : Fin (k + 2) → Fin 1 → ℝ) l 0 =
+      (Fin.snoc (Fin.cons (fun _ : Fin 1 => a) z) y.val : Fin (k + 2) → Fin 1 → ℝ) l 0 =
         (Fin.snoc (Fin.cons a (fun j => z j 0)) b : Fin (k + 2) → ℝ) l := by
     refine Fin.lastCases ?_ (fun j => ?_) l
     · simp only [Fin.snoc_last, y]

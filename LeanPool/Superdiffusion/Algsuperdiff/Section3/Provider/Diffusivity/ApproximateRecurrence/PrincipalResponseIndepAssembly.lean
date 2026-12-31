@@ -195,7 +195,7 @@ private theorem abs_toFullBlockVec_gauge_mul_le (sigma : PositiveScalar) (Hm : M
           (principalLoad sigma (p, q))) beta| ≤
       (1 + 2 * Ch02.matrixFrobeniusNormSq Hm) * ((sigma : ℝ)⁻¹ * vecNormSq p) +
         2 * ((sigma : ℝ) * vecNormSq q) := by
-  have hsi : (0 : ℝ) < (sigma : ℝ) := sigma.2
+  have hsi : (0 : ℝ) < (sigma : ℝ) := sigma.property
   set P1 : Vec d := inverseSqrtLoad sigma p with hP1
   set P2 : Vec d := sqrtLoad sigma q with hP2
   have hload : principalLoad sigma (p, q) = (P1, P2) := principalLoad_eq sigma (p, q)
@@ -379,29 +379,21 @@ private theorem exists_kappa_abs_gaugedLoad_mul_le (K : ℤ) (jd : ℕ)
     {R : TriadicCube d} (hR : R ∈ descendantsAtDepth (originCube d K) jd)
     (sigma : PositiveScalar) (L Hi : ℤ) {e e' : Vec d}
     (he : Ch02.vecNorm e ≤ 1) (he' : Ch02.vecNorm e' ≤ 1) :
-    ∃ kappa : ℝ, 0 < kappa ∧
-      ∀ (omega : Cutoff.ShellSeq d)
+    ∃ kappa : ℝ, 0 < kappa ∧ ∀ (omega : Cutoff.ShellSeq d)
         (wD : H10Function (openCubeSet (originCube d K)))
         (wN : H1MeanZeroFunction (openCubeSet (originCube d K))),
-        MemLp wD.toH1Function.grad (8 : ℝ≥0∞)
-            (normalizedCubeMeasure (originCube d K)) →
-        MemLp wN.toH1Function.grad (8 : ℝ≥0∞)
-            (normalizedCubeMeasure (originCube d K)) →
+        MemLp wD.toH1Function.grad (8 : ℝ≥0∞) (normalizedCubeMeasure (originCube d K)) →
+        MemLp wN.toH1Function.grad (8 : ℝ≥0∞) (normalizedCubeMeasure (originCube d K)) →
         ∀ alpha beta : BlockCoord d,
-          |toFullBlockVec (blockMatVecMul
-                (blockGauge (-freshShellCubeAverage R omega L Hi))
+          |toFullBlockVec (blockMatVecMul (blockGauge (-freshShellCubeAverage R omega L Hi))
                 (principalPz sigma omega L Hi e e' R wD wN)) alpha *
-              toFullBlockVec (blockMatVecMul
-                (blockGauge (-freshShellCubeAverage R omega L Hi))
+              toFullBlockVec (blockMatVecMul (blockGauge (-freshShellCubeAverage R omega L Hi))
                 (principalPz sigma omega L Hi e e' R wD wN)) beta| ≤
-            kappa *
-              (1 +
-                cubeEuclideanLpNorm (originCube d K) 8 wD.toH1Function.grad ^ (2 : ℕ) +
+            kappa * (1 + cubeEuclideanLpNorm (originCube d K) 8 wD.toH1Function.grad ^ (2 : ℕ) +
                 cubeEuclideanLpNorm (originCube d K) 8 wN.toH1Function.grad ^ (2 : ℕ) +
-                Stream.streamIncrementLpNorm 8 K L Hi omega
-                  ^ (2 : ℕ)) ^ (2 : ℕ) := by
+                Stream.streamIncrementLpNorm 8 K L Hi omega ^ (2 : ℕ)) ^ (2 : ℕ) := by
   classical
-  have hsi : (0 : ℝ) < (sigma : ℝ) := sigma.2
+  have hsi : (0 : ℝ) < (sigma : ℝ) := sigma.property
   have hsiInv : (0 : ℝ) < ((sigma : ℝ))⁻¹ := inv_pos.2 hsi
   set crd : ℝ := ((descendantsAtDepth (originCube d K) jd).card : ℝ) with hcrd
   have hcrd0 : (0 : ℝ) ≤ crd := by rw [hcrd]; positivity
@@ -418,8 +410,7 @@ private theorem exists_kappa_abs_gaugedLoad_mul_le (K : ℤ) (jd : ℕ)
   clear_value CU CFU CV
   refine ⟨((sigma : ℝ))⁻¹ * CU + 2 * ((sigma : ℝ))⁻¹ * CFU + 2 * (sigma : ℝ) * CV, ?_, ?_⟩
   · have t1 : (0 : ℝ) < ((sigma : ℝ))⁻¹ * CU := mul_pos hsiInv hCUpos
-    have t2 : (0 : ℝ) ≤ 2 * ((sigma : ℝ))⁻¹ * CFU :=
-      mul_nonneg (by linarith only [hsiInv]) hCFU0
+    have t2 : (0 : ℝ) ≤ 2 * ((sigma : ℝ))⁻¹ * CFU := mul_nonneg (by linarith only [hsiInv]) hCFU0
     have t3 : (0 : ℝ) ≤ 2 * (sigma : ℝ) * CV := mul_nonneg (by linarith only [hsi]) hCV0
     linarith only [t1, t2, t3]
   intro omega wD wN hD hN alpha beta
@@ -439,8 +430,7 @@ private theorem exists_kappa_abs_gaugedLoad_mul_le (K : ℤ) (jd : ℕ)
     linarith only [h, hpw]
   set ND : ℝ := cubeEuclideanLpNorm (originCube d K) 8 wD.toH1Function.grad with hND
   set NN : ℝ := cubeEuclideanLpNorm (originCube d K) 8 wN.toH1Function.grad with hNN
-  set S : ℝ := Stream.streamIncrementLpNorm 8 K L Hi omega
-    with hS
+  set S : ℝ := Stream.streamIncrementLpNorm 8 K L Hi omega with hS
   have hND0 : (0 : ℝ) ≤ ND := by rw [hND]; exact cubeEuclideanLpNorm_nonneg _ _ _
   have hNN0 : (0 : ℝ) ≤ NN := by rw [hNN]; exact cubeEuclideanLpNorm_nonneg _ _ _
   have hS0 : (0 : ℝ) ≤ S := by
@@ -484,8 +474,7 @@ private theorem exists_kappa_abs_gaugedLoad_mul_le (K : ℤ) (jd : ℕ)
   have hFmem : MemLp (streamForcing ((sigma : ℝ))⁻¹ omega L Hi e') (8 : ℝ≥0∞)
       (normalizedCubeMeasure (originCube d K)) :=
     memLp_normalizedCubeMeasure_of_continuous _ _ (continuous_streamForcing _ _ _ _ _)
-  have hGNeq : neumannFluxField sigma omega L Hi e' wN =
-      fun x => wN.toH1Function.grad x +
+  have hGNeq : neumannFluxField sigma omega L Hi e' wN = fun x => wN.toH1Function.grad x +
         streamForcing ((sigma : ℝ))⁻¹ omega L Hi e' x := rfl
   have hGNmem : MemLp (neumannFluxField sigma omega L Hi e' wN) (8 : ℝ≥0∞)
       (normalizedCubeMeasure (originCube d K)) := by

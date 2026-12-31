@@ -59,7 +59,7 @@ theorem difference_def (x : ℤ →₀ M) : difference x = shift x - x := rfl
 
 theorem difference_apply (x : ℤ →₀ M) (i : ℤ) :
     difference x i = x (i - 1) - x i := by
-  rw [difference_def, Finsupp.sub_apply, shift_apply]
+  rw [difference_def, sub_apply, shift_apply]
 
 @[simp] theorem augment_shift (x : ℤ →₀ M) : augment (shift x) = augment x := by
   induction x using Finsupp.induction_linear with

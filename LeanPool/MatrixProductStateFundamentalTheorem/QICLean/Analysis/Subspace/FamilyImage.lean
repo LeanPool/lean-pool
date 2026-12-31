@@ -102,7 +102,7 @@ theorem tensorProd_le_iff {S : Submodule 𝕜 E} {S' : Submodule 𝕜 F}
   induction z with
   | tmul x y =>
     rw [TensorProduct.map_tmul]
-    exact h x x.2 y y.2
+    exact h x x.property y y.property
   | add z z' hz hz' =>
     rw [map_add]
     exact N.add_mem hz hz'

@@ -61,11 +61,13 @@ private theorem coeff_subgroupAlgebraHom_single (H : AddSubgroup G) (a : H) (b :
   by_cases hg : g ∈ H
   · rw [dite_eq_left hg, Finsupp.single_apply]
     by_cases hga : g = (a : G)
-    · rw [ite_eq_left hga, ite_eq_left (Subtype.ext hga.symm : a = ⟨g, hg⟩)]
-    · rw [ite_eq_right hga, ite_eq_right (fun h : a = ⟨g, hg⟩ ↦ hga (congrArg Subtype.val h).symm)]
+    · subst g
+      simp
+    · rw [ite_eq_right (fun h : ⟨g, hg⟩ = a ↦ hga (congrArg Subtype.val h))]
+      rw [ite_eq_right hga]
   · rw [dite_eq_right hg, ite_eq_right]
     rintro rfl
-    exact hg a.2
+    exact hg a.property
 
 open Classical in
 /-- The coefficients of the image are the coefficients of the group-ring element. -/
@@ -90,7 +92,7 @@ theorem subgroupAlgebraHom_injective (H : AddSubgroup G) :
   intro f₁ f₂ h
   ext a
   have hc := congrArg (fun x : K⟦G⟧ ↦ x.coeff (a : G)) h
-  simp only [coeff_subgroupAlgebraHom, dite_eq_left a.2] at hc
+  simp only [coeff_subgroupAlgebraHom, dite_eq_left a.property] at hc
   simpa using hc
 
 open Classical in

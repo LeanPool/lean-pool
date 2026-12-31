@@ -269,7 +269,7 @@ lemma lab_mod {c z : ℂ} {n k : ℕ} (hn : 0 < n) (hk : 0 < k) (h : (f c)^[n] z
     by
     have e : (((j % (k * n : ℕ)).toNat % n : ℕ) : ℤ) = ((j % n).toNat : ℤ) :=
       by
-      rw [Int.natCast_mod, SatConf.toNat_mod_cast (Nat.mul_pos hk hn),
+      rw [Int.natCast_emod, SatConf.toNat_mod_cast (Nat.mul_pos hk hn),
         SatConf.toNat_mod_cast hn]
       exact Int.emod_emod_of_dvd j (by push_cast; exact dvd_mul_left _ _)
     exact_mod_cast e

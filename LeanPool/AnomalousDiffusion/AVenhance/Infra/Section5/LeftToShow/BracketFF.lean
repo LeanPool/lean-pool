@@ -240,36 +240,36 @@ theorem spaceAvg_leadingGram_entry (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 1 �
         leadingMatrix I hΦ m κm t x) i j) =
       (1 : Matrix (Fin 2) (Fin 2) ℝ) i j +
         ∑ k ∈ (xiMK_odd_support_finite I hm t).toFinset,
-          I.xiMK m k.1 t ^ 2 * movingEnergyGramMean I κm m k.1 t i j := by
+          I.xiMK m k.val t ^ 2 * movingEnergyGramMean I κm m k.val t i j := by
   classical
   set S := (xiMK_odd_support_finite I hm t).toFinset
   have hpt : ∀ x : Vec 2, ((leadingMatrix I hΦ m κm t x).transpose *
         leadingMatrix I hΦ m κm t x) i j =
       (1 : Matrix (Fin 2) (Fin 2) ℝ) i j + ∑ k ∈ S,
-        ((I.xiMK m k.1 t *
-          ((gradMatrix (I.chiMK κm m k.1 t)
-              (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x)).transpose i j +
-            gradMatrix (I.chiMK κm m k.1 t) (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x) i j)) +
-          I.xiMK m k.1 t ^ 2 *
-            ((gradMatrix (I.chiMK κm m k.1 t)
-                (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x)).transpose *
-              gradMatrix (I.chiMK κm m k.1 t) (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x)) i j) := by
+        ((I.xiMK m k.val t *
+          ((gradMatrix (I.chiMK κm m k.val t)
+              (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x)).transpose i j +
+            gradMatrix (I.chiMK κm m k.val t) (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x) i j)) +
+          I.xiMK m k.val t ^ 2 *
+            ((gradMatrix (I.chiMK κm m k.val t)
+                (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x)).transpose *
+              gradMatrix (I.chiMK κm m ↑k t) (I.xFlowInv hΦ m (lIdx β I.Λ m ↑k) t x)) i j) := by
     intro x
     rw [leadingMatrix_transpose_mul I hΦ hm κm t x]
     simp only [Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
     congr 1
   simp_rw [hpt]
   have hcont : ∀ k ∈ S, Continuous fun x : Vec 2 =>
-      ((I.xiMK m k.1 t *
-          ((gradMatrix (I.chiMK κm m k.1 t)
-              (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x)).transpose i j +
-            gradMatrix (I.chiMK κm m k.1 t) (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x) i j)) +
-          I.xiMK m k.1 t ^ 2 *
-            ((gradMatrix (I.chiMK κm m k.1 t)
-                (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x)).transpose *
-              gradMatrix (I.chiMK κm m k.1 t) (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x)) i j) := by
+      ((I.xiMK m k.val t *
+          ((gradMatrix (I.chiMK κm m k.val t)
+              (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x)).transpose i j +
+            gradMatrix (I.chiMK κm m k.val t) (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x) i j)) +
+          I.xiMK m k.val t ^ 2 *
+            ((gradMatrix (I.chiMK κm m k.val t)
+                (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x)).transpose *
+              gradMatrix (I.chiMK κm m ↑k t) (I.xFlowInv hΦ m (lIdx β I.Λ m ↑k) t x)) i j) := by
     intro k _
-    have hA := BracketFF.continuous_gradMatrix_comp I hΦ m κm k.2 (lIdx β I.Λ m k.1) t
+    have hA := BracketFF.continuous_gradMatrix_comp I hΦ m κm k.property (lIdx β I.Λ m k.val) t
     have h1 := (hA.matrix_transpose).matrix_elem i j
     have h2 := hA.matrix_elem i j
     have h3 := (hA.matrix_transpose.matrix_mul hA).matrix_elem i j
@@ -278,7 +278,7 @@ theorem spaceAvg_leadingGram_entry (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 1 �
       BracketFF.spaceAvg_const',
     BracketFF.spaceAvg_sum' S hcont]
   congr 1
-  exact Finset.sum_congr rfl fun k _ => BracketFF.spaceAvg_summand I hΦ hm κm t k.2 i j
+  exact Finset.sum_congr rfl fun k _ => BracketFF.spaceAvg_summand I hΦ hm κm t k.property i j
 
 /-- The Gram means of the odd shear correctors are diagonal. -/
 theorem movingEnergyGramMean_offDiag {m : ℕ} (hm : 1 ≤ m) (κ : ℝ) {k : ℤ} (hk : Odd k) (t : ℝ)
@@ -313,9 +313,9 @@ theorem bracket_FF (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 1 ≤ m) {κm : ℝ}
     congr 1
     exact Finset.sum_congr rfl fun k _ => by ring
   · have hsum : ∑ k ∈ (xiMK_odd_support_finite I hm t).toFinset,
-        I.xiMK m k.1 t ^ 2 * movingEnergyGramMean I κm m k.1 t i j = 0 :=
+        I.xiMK m k.val t ^ 2 * movingEnergyGramMean I κm m k.val t i j = 0 :=
       Finset.sum_eq_zero fun k _ => by
-        rw [movingEnergyGramMean_offDiag I hm κm k.2 t hij, mul_zero]
+        rw [movingEnergyGramMean_offDiag I hm κm k.property t hij, mul_zero]
     simp [hij, hsum, Matrix.one_apply_ne hij]
 
 /-! ## The second term of the break-up -/

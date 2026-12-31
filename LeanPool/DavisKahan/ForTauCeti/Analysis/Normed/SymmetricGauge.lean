@@ -223,19 +223,19 @@ independent; the rearrangement is a device for *computing* the value rather than
 part of its specification, and avoiding it here keeps this file free of a
 rearrangement API it would otherwise have to build first. -/
 noncomputable def extend (Φ : SymmetricGauge) (a : ℕ → ℝ≥0∞) : ℝ≥0∞ :=
-  ⨆ b : Dominated a, (Φ b.1 : ℝ≥0∞)
+  ⨆ b : Dominated a, (Φ b.val : ℝ≥0∞)
 
 /-- Each dominated finitely supported sequence bounds the extension from below. -/
 theorem le_extend_of_dominated (a : ℕ → ℝ≥0∞) (b : ℕ →₀ ℝ≥0)
     (hb : ∀ i, (b i : ℝ≥0∞) ≤ a i) : (Φ b : ℝ≥0∞) ≤ Φ.extend a :=
-  le_iSup (f := fun b : Dominated a => (Φ b.1 : ℝ≥0∞)) ⟨b, hb⟩
+  le_iSup (f := fun b : Dominated a => (Φ b.val : ℝ≥0∞)) ⟨b, hb⟩
 
 /-- The extension is the *least* bound over dominated finitely supported sequences: this is
 the eliminator for the supremum, stated without exposing `extend`'s body. -/
 theorem extend_le {a : ℕ → ℝ≥0∞} {c : ℝ≥0∞}
     (h : ∀ b : ℕ →₀ ℝ≥0, (∀ i, (b i : ℝ≥0∞) ≤ a i) → (Φ b : ℝ≥0∞) ≤ c) :
     Φ.extend a ≤ c :=
-  iSup_le fun b => h b.1 b.2
+  iSup_le fun b => h b.val b.property
 
 /-- The truncation of `a` to its first `k` entries, capped at `m`.
 
@@ -263,21 +263,21 @@ to `NNReal`; finite-valued sequences instead use `extend_eq_iSup_truncate`. -/
 theorem extend_eq_iSup_cappedTruncate (Φ : SymmetricGauge) (a : ℕ → ℝ≥0∞) :
     Φ.extend a = ⨆ k : ℕ, ⨆ m : ℝ≥0, (Φ (cappedTruncate a k m) : ℝ≥0∞) := by
   refine le_antisymm (iSup_le fun b => ?_) (iSup_le fun k => iSup_le fun m => ?_)
-  · obtain ⟨k, hk⟩ : ∃ k, ∀ n ∈ b.1.support, n < k :=
-      ⟨b.1.support.sup id + 1, fun n hn => Nat.lt_succ_of_le (Finset.le_sup (f := id) hn)⟩
-    refine le_iSup_of_le k (le_iSup_of_le (b.1.support.sup b.1) ?_)
+  · obtain ⟨k, hk⟩ : ∃ k, ∀ n ∈ b.val.support, n < k :=
+      ⟨b.val.support.sup id + 1, fun n hn => Nat.lt_succ_of_le (Finset.le_sup (f := id) hn)⟩
+    refine le_iSup_of_le k (le_iSup_of_le (b.val.support.sup b.val) ?_)
     refine (ENNReal.coe_le_coe).2 (Φ.mono (Finsupp.le_def.2 fun n => ?_))
     simp only [cappedTruncate_apply]
     by_cases hn : n < k
     · simp only [hn, ite_true]
-      have hb : (b.1 n : ℝ≥0∞) ≤ min (a n) ((b.1.support.sup b.1 : ℝ≥0) : ℝ≥0∞) := by
-        refine le_min (b.2 n) ?_
-        by_cases hmem : n ∈ b.1.support
-        · exact_mod_cast Finset.le_sup (f := b.1) hmem
+      have hb : (b.val n : ℝ≥0∞) ≤ min (a n) ((b.val.support.sup b.val : ℝ≥0) : ℝ≥0∞) := by
+        refine le_min (b.property n) ?_
+        by_cases hmem : n ∈ b.val.support
+        · exact_mod_cast Finset.le_sup (f := b.val) hmem
         · simp [Finsupp.notMem_support_iff.mp hmem]
       exact ENNReal.le_toNNReal_of_coe_le hb
         (ne_top_of_le_ne_top ENNReal.coe_ne_top (min_le_right _ _))
-    · have : n ∉ b.1.support := fun hmem => hn (hk n hmem)
+    · have : n ∉ b.val.support := fun hmem => hn (hk n hmem)
       simp [Finsupp.notMem_support_iff.mp this, hn]
   · refine le_extend_of_dominated Φ a _ fun i => ?_
     simp only [cappedTruncate_apply]
@@ -308,7 +308,7 @@ theorem iSup_le_extend (a : ℕ → ℝ≥0∞) : (⨆ n, a n) ≤ Φ.extend a :
 /-- The extension of the zero sequence is zero. -/
 @[simp] theorem extend_zero : Φ.extend (fun _ => 0) = 0 := by
   refine le_antisymm (iSup_le fun b => ?_) (by simp)
-  have hb : b.1 = 0 := Finsupp.ext fun i => by simpa using b.2 i
+  have hb : b.val = 0 := Finsupp.ext fun i => by simpa using b.property i
   simp [hb]
 
 /-- The extension of the everywhere-infinite sequence is `∞`.
@@ -336,11 +336,11 @@ theorem le_sum (f : ℕ →₀ ℝ≥0) : Φ f ≤ f.sum fun _ v => v := by
 /-- **Upper half of the extended bound.**  The extension is below the total sum. -/
 theorem extend_le_tsum (a : ℕ → ℝ≥0∞) : Φ.extend a ≤ ∑' n, a n := by
   refine iSup_le fun b => ?_
-  calc (Φ b.1 : ℝ≥0∞)
-      ≤ ((∑ i ∈ b.1.support, b.1 i : ℝ≥0) : ℝ≥0∞) := by
-        exact_mod_cast apply_le_sum Φ b.1
-    _ = ∑ i ∈ b.1.support, ((b.1 i : ℝ≥0) : ℝ≥0∞) := by push_cast; ring
-    _ ≤ ∑ i ∈ b.1.support, a i := Finset.sum_le_sum fun i _ => b.2 i
+  calc (Φ b.val : ℝ≥0∞)
+      ≤ ((∑ i ∈ b.val.support, b.val i : ℝ≥0) : ℝ≥0∞) := by
+        exact_mod_cast apply_le_sum Φ b.val
+    _ = ∑ i ∈ b.val.support, ((b.val i : ℝ≥0) : ℝ≥0∞) := by push_cast; ring
+    _ ≤ ∑ i ∈ b.val.support, a i := Finset.sum_le_sum fun i _ => b.property i
     _ ≤ ∑' n, a n := sum_le_tsum _
 
 /-- **Both ends of the scale**, and the reason the normalization is not a
@@ -405,7 +405,7 @@ theorem ofFin_add_le {n : ℕ} (x y : Fin n → ℝ) :
     ofFin (x + y) ≤ ofFin x + ofFin y := by
   intro i
   by_cases hi : i < n
-  · rw [ofFin_apply (x + y) hi, Finsupp.add_apply, ofFin_apply x hi,
+  · rw [ofFin_apply (x + y) hi, _root_.add_apply, ofFin_apply x hi,
       ofFin_apply y hi, ← NNReal.coe_le_coe]
     simpa using abs_add_le (x ⟨i, hi⟩) (y ⟨i, hi⟩)
   · simp [ofFin_apply_of_le, hi]
@@ -415,7 +415,7 @@ theorem ofFin_smul {n : ℕ} (c : ℝ) (x : Fin n → ℝ) :
     ofFin (c • x) = Real.nnabs c • ofFin x := by
   ext i
   by_cases hi : i < n
-  · rw [ofFin_apply (c • x) hi, Finsupp.smul_apply, ofFin_apply x hi,
+  · rw [ofFin_apply (c • x) hi, _root_.smul_apply, ofFin_apply x hi,
       smul_eq_mul]
     simp [map_mul]
   · simp [ofFin_apply_of_le, hi]
@@ -616,12 +616,12 @@ theorem extend_eq_iSup_truncate (a : ℕ → NNReal) :
       ⨆ N : ℕ, (Φ (truncate a N) : ENNReal) := by
   classical
   refine le_antisymm (iSup_le fun b => ?_) (iSup_le fun N => ?_)
-  · obtain ⟨N, hN⟩ := b.1.support.exists_nat_subset_range
+  · obtain ⟨N, hN⟩ := b.val.support.exists_nat_subset_range
     refine le_iSup_of_le N ?_
-    exact_mod_cast Φ.mono (show b.1 ≤ truncate a N from fun i => by
+    exact_mod_cast Φ.mono (show b.val ≤ truncate a N from fun i => by
       by_cases hi : i < N
-      · simpa [truncate, hi] using (ENNReal.coe_le_coe.mp (b.2 i))
-      · have hb : b.1 i = 0 := by
+      · simpa [truncate, hi] using (ENNReal.coe_le_coe.mp (b.property i))
+      · have hb : b.val i = 0 := by
           apply Finsupp.notMem_support_iff.mp
           intro hbi
           exact hi (Finset.mem_range.mp (hN hbi))
@@ -772,16 +772,16 @@ theorem extend_le_extend_of_forall_sum_le {a b : ℕ → ℝ≥0∞}
   have hafin : ∀ n, a n ≠ ⊤ := ne_top_of_forall_sum_le hbfin h
   refine iSup_le fun c => ?_
   -- Pick `N` past the support of `c`.
-  obtain ⟨N, hN⟩ := c.1.support.exists_nat_subset_range
+  obtain ⟨N, hN⟩ := c.val.support.exists_nat_subset_range
   -- `c ≤ truncate a N`, so `mono` bounds `Φ c`.
-  have hct : c.1 ≤ truncate (fun n => (a n).toNNReal) N := by
+  have hct : c.val ≤ truncate (fun n => (a n).toNNReal) N := by
     intro i
     by_cases hi : i < N
-    · have hle : (c.1 i : ℝ≥0∞) ≤ a i := c.2 i
-      have : (c.1 i : ℝ≥0∞) ≤ ((truncate (fun n => (a n).toNNReal) N) i : ℝ≥0∞) := by
+    · have hle : (c.val i : ℝ≥0∞) ≤ a i := c.property i
+      have : (c.val i : ℝ≥0∞) ≤ ((truncate (fun n => (a n).toNNReal) N) i : ℝ≥0∞) := by
         simpa [truncate, hi, ENNReal.coe_toNNReal (hafin i)] using hle
       exact_mod_cast this
-    · have : c.1 i = 0 := by
+    · have : c.val i = 0 := by
         by_contra hne
         exact hi (Finset.mem_range.mp (hN (Finsupp.mem_support_iff.mpr hne)))
       simp [this]
@@ -792,7 +792,7 @@ theorem extend_le_extend_of_forall_sum_le {a b : ℕ → ℝ≥0∞}
     exact Φ.le_of_prefixSum_le (finView_antitone ha hafin N)
       (finView_nonneg a N) (finView_nonneg b N)
       (fun k => prefixSum_finView_le hafin hbfin h N k)
-  calc (Φ c.1 : ℝ≥0∞)
+  calc (Φ c.val : ℝ≥0∞)
       ≤ (Φ (truncate (fun n => (a n).toNNReal) N) : ℝ≥0∞) := by exact_mod_cast Φ.mono hct
     _ ≤ (Φ (truncate (fun n => (b n).toNNReal) N) : ℝ≥0∞) := by exact_mod_cast hAt
     _ ≤ Φ.extend b :=
@@ -810,17 +810,17 @@ it is the reason no separate "restriction" lemma is needed downstream. -/
 theorem extend_mono {a b : ℕ → ℝ≥0∞} (hab : ∀ i, a i ≤ b i) :
     Φ.extend a ≤ Φ.extend b := by
   refine iSup_le fun c => ?_
-  exact le_extend_of_dominated Φ b c.1 fun i => (c.2 i).trans (hab i)
+  exact le_extend_of_dominated Φ b c.val fun i => (c.property i).trans (hab i)
 
 /-- Scaling a dominated sequence stays dominated, and scales the gauge. -/
 theorem smul_le_extend_smul (c : ℝ≥0) (a : ℕ → ℝ≥0∞) (d : Dominated a) :
-    (c : ℝ≥0∞) * (Φ d.1 : ℝ≥0∞) ≤ Φ.extend (fun i => (c : ℝ≥0∞) * a i) := by
-  have hdom : ∀ i, (((c • d.1) i : ℝ≥0) : ℝ≥0∞) ≤ (c : ℝ≥0∞) * a i := by
+    (c : ℝ≥0∞) * (Φ d.val : ℝ≥0∞) ≤ Φ.extend (fun i => (c : ℝ≥0∞) * a i) := by
+  have hdom : ∀ i, (((c • d.val) i : ℝ≥0) : ℝ≥0∞) ≤ (c : ℝ≥0∞) * a i := by
     intro i
-    simp only [Finsupp.smul_apply, smul_eq_mul, ENNReal.coe_mul]
+    simp only [_root_.smul_apply, smul_eq_mul, ENNReal.coe_mul]
     gcongr
-    exact d.2 i
-  have hb := le_extend_of_dominated Φ (fun i => (c : ℝ≥0∞) * a i) (c • d.1) hdom
+    exact d.property i
+  have hb := le_extend_of_dominated Φ (fun i => (c : ℝ≥0∞) * a i) (c • d.val) hdom
   rwa [Φ.smul, ENNReal.coe_mul] at hb
 
 /-- The extension is positively homogeneous.
@@ -833,23 +833,23 @@ theorem extend_smul (c : ℝ≥0) (a : ℕ → ℝ≥0∞) :
   rcases eq_or_ne c 0 with rfl | hc
   · simp only [ENNReal.coe_zero, zero_mul]
     refine le_antisymm (iSup_le fun d => ?_) (zero_le)
-    have hzero : d.1 = 0 := by
-      ext i; simpa using d.2 i
+    have hzero : d.val = 0 := by
+      ext i; simpa using d.property i
     simp [hzero]
   refine le_antisymm (iSup_le fun d => ?_) ?_
   · -- `d ≤ c • a` gives `c⁻¹ • d ≤ a`, and `Φ d = c * Φ (c⁻¹ • d)`.
-    have hdom : ∀ i, (((c⁻¹ • d.1) i : ℝ≥0) : ℝ≥0∞) ≤ a i := by
+    have hdom : ∀ i, (((c⁻¹ • d.val) i : ℝ≥0) : ℝ≥0∞) ≤ a i := by
       intro i
-      have h := d.2 i
-      simp only [Finsupp.smul_apply, smul_eq_mul, ENNReal.coe_mul]
-      calc ((c⁻¹ : ℝ≥0) : ℝ≥0∞) * (d.1 i : ℝ≥0∞)
+      have h := d.property i
+      simp only [_root_.smul_apply, smul_eq_mul, ENNReal.coe_mul]
+      calc ((c⁻¹ : ℝ≥0) : ℝ≥0∞) * (d.val i : ℝ≥0∞)
           ≤ ((c⁻¹ : ℝ≥0) : ℝ≥0∞) * ((c : ℝ≥0∞) * a i) := by gcongr
         _ = a i := by
             rw [← mul_assoc, ← ENNReal.coe_mul, inv_mul_cancel₀ hc,
               ENNReal.coe_one, one_mul]
-    have hb := le_extend_of_dominated Φ a (c⁻¹ • d.1) hdom
+    have hb := le_extend_of_dominated Φ a (c⁻¹ • d.val) hdom
     rw [Φ.smul] at hb
-    have hexp : (Φ d.1 : ℝ≥0∞) = (c : ℝ≥0∞) * ((c⁻¹ * Φ d.1 : ℝ≥0) : ℝ≥0∞) := by
+    have hexp : (Φ d.val : ℝ≥0∞) = (c : ℝ≥0∞) * ((c⁻¹ * Φ d.val : ℝ≥0) : ℝ≥0∞) := by
       rw [← ENNReal.coe_mul, ← mul_assoc, mul_inv_cancel₀ hc, one_mul]
     rw [hexp]
     gcongr
@@ -906,34 +906,34 @@ theorem extend_add_le (x y : ℕ → ℝ≥0∞) :
   have hxf : ∀ i, x i ≠ ⊤ := fun i hi => hx ⟨i, hi⟩
   have hyf : ∀ i, y i ≠ ⊤ := fun i hi => hy ⟨i, hi⟩
   refine iSup_le fun c => ?_
-  set c₁ := capAt c.1 x with hc₁
-  set c₂ := c.1 - c₁ with hc₂
+  set c₁ := capAt c.val x with hc₁
+  set c₂ := c.val - c₁ with hc₂
   -- `c₁ + c₂ = c` because `c₁ ≤ c` pointwise.
-  have hsplit : c₁ + c₂ = c.1 := by
+  have hsplit : c₁ + c₂ = c.val := by
     ext i
-    have h1 : c₁ i ≤ c.1 i := capAt_le c.1 x i
-    simp only [hc₂, Finsupp.add_apply, Finsupp.tsub_apply]
+    have h1 : c₁ i ≤ c.val i := capAt_le c.val x i
+    simp only [hc₂, _root_.add_apply, Finsupp.tsub_apply]
     exact_mod_cast add_tsub_cancel_of_le h1
   -- `c₂` is dominated by `y`.
   have hc₂y : ∀ i, ((c₂ i : ℝ≥0) : ℝ≥0∞) ≤ y i := by
     intro i
-    have hcxy : ((c.1 i : ℝ≥0) : ℝ≥0∞) ≤ x i + y i := c.2 i
+    have hcxy : ((c.val i : ℝ≥0) : ℝ≥0∞) ≤ x i + y i := c.property i
     simp only [hc₂, Finsupp.tsub_apply, hc₁, capAt_apply]
-    rcases le_total (c.1 i) ((x i).toNNReal) with hle | hle
+    rcases le_total (c.val i) ((x i).toNNReal) with hle | hle
     · simp [min_eq_left hle]
     · rw [min_eq_right hle]
       have hxc : ((x i).toNNReal : ℝ≥0∞) = x i := ENNReal.coe_toNNReal (hxf i)
-      have : ((c.1 i - (x i).toNNReal : ℝ≥0) : ℝ≥0∞) = (c.1 i : ℝ≥0∞) - x i := by
+      have : ((c.val i - (x i).toNNReal : ℝ≥0) : ℝ≥0∞) = (c.val i : ℝ≥0∞) - x i := by
         rw [ENNReal.coe_sub, hxc]
       rw [this]
       exact tsub_le_iff_right.mpr (by rwa [add_comm] at hcxy)
-  calc (Φ c.1 : ℝ≥0∞)
+  calc (Φ c.val : ℝ≥0∞)
       = (Φ (c₁ + c₂) : ℝ≥0∞) := by rw [hsplit]
     _ ≤ ((Φ c₁ + Φ c₂ : ℝ≥0) : ℝ≥0∞) := by exact_mod_cast Φ.add_le c₁ c₂
     _ = (Φ c₁ : ℝ≥0∞) + (Φ c₂ : ℝ≥0∞) := by push_cast; ring
     _ ≤ Φ.extend x + Φ.extend y := by
         gcongr
-        · exact le_extend_of_dominated Φ x c₁ (capAt_le_ennreal c.1 hxf)
+        · exact le_extend_of_dominated Φ x c₁ (capAt_le_ennreal c.val hxf)
         · exact le_extend_of_dominated Φ y c₂ hc₂y
 
 /-- **The extension is monotone in the gauge.**
@@ -947,8 +947,8 @@ theorem extend_le_extend_of_le {Φ₁ Φ₂ : SymmetricGauge}
     (h : ∀ c : ℕ →₀ ℝ≥0, Φ₁ c ≤ Φ₂ c) (a : ℕ → ℝ≥0∞) :
     Φ₁.extend a ≤ Φ₂.extend a := by
   refine iSup_le fun c => ?_
-  calc (Φ₁ c.1 : ℝ≥0∞) ≤ (Φ₂ c.1 : ℝ≥0∞) := by exact_mod_cast h c.1
-    _ ≤ Φ₂.extend a := le_extend_of_dominated Φ₂ a c.1 c.2
+  calc (Φ₁ c.val : ℝ≥0∞) ≤ (Φ₂ c.val : ℝ≥0∞) := by exact_mod_cast h c.val
+    _ ≤ Φ₂.extend a := le_extend_of_dominated Φ₂ a c.val c.property
 
 /-- **The extension agrees with the gauge on finitely supported sequences.**
 
@@ -961,9 +961,9 @@ theorem extend_coe (c : ℕ →₀ ℝ≥0) :
     Φ.extend (fun i => (c i : ℝ≥0∞)) = (Φ c : ℝ≥0∞) := by
   refine le_antisymm (iSup_le fun d => ?_) ?_
   · -- Every dominated `d` is below `c` termwise, so `mono` applies.
-    have hdc : d.1 ≤ c := by
+    have hdc : d.val ≤ c := by
       intro i
-      have h := d.2 i
+      have h := d.property i
       simp only at h
       exact_mod_cast h
     exact_mod_cast Φ.mono hdc

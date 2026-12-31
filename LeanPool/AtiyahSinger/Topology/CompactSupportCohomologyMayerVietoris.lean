@@ -42,13 +42,13 @@ universe u
 variable (R : Type) [CommRing R] {X : Type u} [TopologicalSpace X]
 
 private def compactSupportMvInclusion (U : Set X) : C(U, X) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private def compactSupportMvInterLeft (U V : Set X) : C((U ∩ V : Set X), U) :=
-  ⟨fun x ↦ ⟨x.val, x.property.1⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun x ↦ ⟨x.val, x.property.1⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def compactSupportMvInterRight (U V : Set X) : C((U ∩ V : Set X), V) :=
-  ⟨fun x ↦ ⟨x.val, x.property.2⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun x ↦ ⟨x.val, x.property.2⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private theorem compactSupportMvInterLeft_isOpenEmbedding
     (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) :
@@ -98,11 +98,11 @@ theorem compactSupportCohomologyMayerVietorisDifference_apply
       (compactSupportCohomologyOpenExtension R
         (ContinuousMap.inclusion (Set.inter_subset_left : U ∩ V ⊆ U))
         (IsOpenEmbedding.inclusion Set.inter_subset_left
-          ((hU.inter hV).preimage continuous_subtype_val)) p a,
+          ((hU.inter hV).preimage continuous_subtypeVal)) p a,
       -(compactSupportCohomologyOpenExtension R
         (ContinuousMap.inclusion (Set.inter_subset_right : U ∩ V ⊆ V))
         (IsOpenEmbedding.inclusion Set.inter_subset_right
-          ((hU.inter hV).preimage continuous_subtype_val)) p a)) := by
+          ((hU.inter hV).preimage continuous_subtypeVal)) p a)) := by
   rfl
 
 /-- The sum map adds the two specified ambient open extensions. -/
@@ -121,14 +121,14 @@ theorem exists_compacts_cover_of_isOpen_union_eq_univ
     (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = Set.univ)
     (K : Compacts X) :
     ∃ (L : Compacts U) (M : Compacts V),
-      K ≤ L.map Subtype.val continuous_subtype_val ⊔
-        M.map Subtype.val continuous_subtype_val := by
+      K ≤ L.map Subtype.val continuous_subtypeVal ⊔
+        M.map Subtype.val continuous_subtypeVal := by
   /- Shrink the finite cover only inside the compact Hausdorff control K.
   Its closed pieces remain compact in the original open subspaces. -/
   let A : Set K := Subtype.val ⁻¹' U
   let B : Set K := Subtype.val ⁻¹' V
-  have hA : IsOpen A := hU.preimage continuous_subtype_val
-  have hB : IsOpen B := hV.preimage continuous_subtype_val
+  have hA : IsOpen A := hU.preimage continuous_subtypeVal
+  have hB : IsOpen B := hV.preimage continuous_subtypeVal
   have hAB : Aᶜ ⊆ B := by
     intro x hx
     have hmem : x.val ∈ U ∪ V := hcover ▸ Set.mem_univ x.val
@@ -141,9 +141,9 @@ theorem exists_compacts_cover_of_isOpen_union_eq_univ
   let : CompactSpace (Wᶜ : Set K) := isCompact_iff_compactSpace.mp hW.isClosed_compl.isCompact
   let : CompactSpace (closure W) := isCompact_iff_compactSpace.mp isClosed_closure.isCompact
   let f : C((Wᶜ : Set K), U) := ⟨fun x ↦ ⟨x.val.val, hWA x.property⟩,
-    (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
+    (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _⟩
   let g : C(closure W, V) := ⟨fun x ↦ ⟨x.val.val, hWB x.property⟩,
-    (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
+    (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _⟩
   let L : Compacts U := ⟨Set.range f, isCompact_range f.continuous⟩
   let M : Compacts V := ⟨Set.range g, isCompact_range g.continuous⟩
   refine ⟨L, M, ?_⟩
@@ -157,8 +157,8 @@ theorem exists_compacts_cover_of_isOpen_union_eq_univ
 
 private def compactSupportMvUnionFunctor (U V : Set X) :
     Compacts U × Compacts V ⥤ Compacts X where
-  obj K := K.1.map Subtype.val continuous_subtype_val ⊔
-    K.2.map Subtype.val continuous_subtype_val
+  obj K := K.1.map Subtype.val continuous_subtypeVal ⊔
+    K.2.map Subtype.val continuous_subtypeVal
   map f := homOfLE (sup_le_sup (Set.image_mono (leOfHom f.1))
     (Set.image_mono (leOfHom f.2)))
 
@@ -174,8 +174,8 @@ private theorem compactSupportMvUnionFunctor_final
 
 private def compactSupportMvIntersection (U V : Set X) (K : Compacts U × Compacts V) :
     Compacts (U ∩ V : Set X) := by
-  let P := K.1.map Subtype.val continuous_subtype_val ⊓
-    K.2.map Subtype.val continuous_subtype_val
+  let P := K.1.map Subtype.val continuous_subtypeVal ⊓
+    K.2.map Subtype.val continuous_subtypeVal
   have hP : (P : Set X) ⊆ Set.range (Subtype.val : (U ∩ V : Set X) → X) := by
     rintro x ⟨⟨u, _, rfl⟩, ⟨v, _, hvu⟩⟩
     exact ⟨⟨u.val, u.property, hvu ▸ v.property⟩, rfl⟩
@@ -240,8 +240,8 @@ private def compactSupportMvImageCoconeIsColimit (U : Set X) (hU : IsOpen U) (p 
 
 private def compactSupportMvAmbientIntersectionFunctor (U V : Set X) :
     Compacts U × Compacts V ⥤ Compacts X where
-  obj K := K.1.map Subtype.val continuous_subtype_val ⊓
-    K.2.map Subtype.val continuous_subtype_val
+  obj K := K.1.map Subtype.val continuous_subtypeVal ⊓
+    K.2.map Subtype.val continuous_subtypeVal
   map f := homOfLE (Set.inter_subset_inter (Set.image_mono (leOfHom f.1))
     (Set.image_mono (leOfHom f.2)))
 
@@ -303,16 +303,16 @@ private def compactSupportMvUnionCoconeIsColimit
 
 private def compactSupportMvRelativeUnionFunctor (U V : Set X) :
     Compacts U × Compacts V ⥤ (Set X)ᵒᵖ where
-  obj K := op (((K.1.map Subtype.val continuous_subtype_val : Compacts X) : Set X)ᶜ ∪
-    ((K.2.map Subtype.val continuous_subtype_val : Compacts X) : Set X)ᶜ)
+  obj K := op (((K.1.map Subtype.val continuous_subtypeVal : Compacts X) : Set X)ᶜ ∪
+    ((K.2.map Subtype.val continuous_subtypeVal : Compacts X) : Set X)ᶜ)
   map f := (homOfLE (Set.union_subset_union
     (Set.compl_subset_compl.mpr (Set.image_mono (leOfHom f.1)))
     (Set.compl_subset_compl.mpr (Set.image_mono (leOfHom f.2))))).op
 
 private def compactSupportMvRelativeInterFunctor (U V : Set X) :
     Compacts U × Compacts V ⥤ (Set X)ᵒᵖ where
-  obj K := op (((K.1.map Subtype.val continuous_subtype_val : Compacts X) : Set X)ᶜ ∩
-    ((K.2.map Subtype.val continuous_subtype_val : Compacts X) : Set X)ᶜ)
+  obj K := op (((K.1.map Subtype.val continuous_subtypeVal : Compacts X) : Set X)ᶜ ∩
+    ((K.2.map Subtype.val continuous_subtypeVal : Compacts X) : Set X)ᶜ)
   map f := (homOfLE (Set.inter_subset_inter
     (Set.compl_subset_compl.mpr (Set.image_mono (leOfHom f.1)))
     (Set.compl_subset_compl.mpr (Set.image_mono (leOfHom f.2))))).op
@@ -321,8 +321,8 @@ private def compactSupportMvRelativeUnionIso (U V : Set X) :
     compactSupportMvRelativeUnionFunctor U V ≅
       compactSupportMvAmbientIntersectionFunctor U V ⋙ compactSupportComplementFunctor X := by
   refine NatIso.ofComponents (fun K ↦ eqToIso ?_) (fun {_ _} _ ↦ Subsingleton.elim _ _)
-  let A : Set X := (K.1.map Subtype.val continuous_subtype_val : Compacts X)
-  let B : Set X := (K.2.map Subtype.val continuous_subtype_val : Compacts X)
+  let A : Set X := (K.1.map Subtype.val continuous_subtypeVal : Compacts X)
+  let B : Set X := (K.2.map Subtype.val continuous_subtypeVal : Compacts X)
   change op (Aᶜ ∪ Bᶜ) = op ((A ∩ B)ᶜ)
   rw [Set.compl_inter]
 
@@ -330,8 +330,8 @@ private def compactSupportMvRelativeInterIso (U V : Set X) :
     compactSupportMvRelativeInterFunctor U V ≅
       compactSupportMvUnionFunctor U V ⋙ compactSupportComplementFunctor X := by
   refine NatIso.ofComponents (fun K ↦ eqToIso ?_) (fun {_ _} _ ↦ Subsingleton.elim _ _)
-  let A : Set X := (K.1.map Subtype.val continuous_subtype_val : Compacts X)
-  let B : Set X := (K.2.map Subtype.val continuous_subtype_val : Compacts X)
+  let A : Set X := (K.1.map Subtype.val continuous_subtypeVal : Compacts X)
+  let B : Set X := (K.2.map Subtype.val continuous_subtypeVal : Compacts X)
   change op (Aᶜ ∩ Bᶜ) = op ((A ∪ B)ᶜ)
   rw [Set.compl_union]
 
@@ -372,14 +372,14 @@ private def compactSupportMvBoundaryNatTrans (U V : Set X) (p : ℕ) :
       compactSupportMvRelativeUnionFunctor U V ⋙
         relativeSingularCohomologyFunctor R X (p + 1) where
   app K := relativeSingularCohomologyMayerVietorisBoundary R _ _
-    (K.1.map Subtype.val continuous_subtype_val).isCompact.isClosed.isOpen_compl
-    (K.2.map Subtype.val continuous_subtype_val).isCompact.isClosed.isOpen_compl p
+    (K.1.map Subtype.val continuous_subtypeVal).isCompact.isClosed.isOpen_compl
+    (K.2.map Subtype.val continuous_subtypeVal).isCompact.isClosed.isOpen_compl p
   naturality K L f := by
     exact (relativeSingularCohomologyMayerVietorisBoundary_naturality R (ContinuousMap.id X)
-      (L.1.map Subtype.val continuous_subtype_val).isCompact.isClosed.isOpen_compl
-      (L.2.map Subtype.val continuous_subtype_val).isCompact.isClosed.isOpen_compl
-      (K.1.map Subtype.val continuous_subtype_val).isCompact.isClosed.isOpen_compl
-      (K.2.map Subtype.val continuous_subtype_val).isCompact.isClosed.isOpen_compl
+      (L.1.map Subtype.val continuous_subtypeVal).isCompact.isClosed.isOpen_compl
+      (L.2.map Subtype.val continuous_subtypeVal).isCompact.isClosed.isOpen_compl
+      (K.1.map Subtype.val continuous_subtypeVal).isCompact.isClosed.isOpen_compl
+      (K.2.map Subtype.val continuous_subtypeVal).isCompact.isClosed.isOpen_compl
       (Set.compl_subset_compl.mpr (Set.image_mono (leOfHom f.1)))
       (Set.compl_subset_compl.mpr (Set.image_mono (leOfHom f.2))) p).symm
 
@@ -526,10 +526,10 @@ private theorem compactSupportMv_exact_at_pair (U V : Set X)
       ((compactSupportMvBoundaryNatTrans R U V p).app K) ∧
     Function.Exact ((compactSupportMvBoundaryNatTrans R U V p).app K)
       ((compactSupportMvDifferenceNatTrans R U V (p + 1)).app K) := by
-  let A : Set X := ((K.1.map Subtype.val continuous_subtype_val : Compacts X) : Set X)ᶜ
-  let B : Set X := ((K.2.map Subtype.val continuous_subtype_val : Compacts X) : Set X)ᶜ
-  have hA : IsOpen A := (K.1.map Subtype.val continuous_subtype_val).isCompact.isClosed.isOpen_compl
-  have hB : IsOpen B := (K.2.map Subtype.val continuous_subtype_val).isCompact.isClosed.isOpen_compl
+  let A : Set X := ((K.1.map Subtype.val continuous_subtypeVal : Compacts X) : Set X)ᶜ
+  let B : Set X := ((K.2.map Subtype.val continuous_subtypeVal : Compacts X) : Set X)ᶜ
+  have hA : IsOpen A := (K.1.map Subtype.val continuous_subtypeVal).isCompact.isClosed.isOpen_compl
+  have hB : IsOpen B := (K.2.map Subtype.val continuous_subtypeVal).isCompact.isClosed.isOpen_compl
   let S := relativeSingularCochainMayerVietorisSequence R A B
   let e (q : ℕ) := relativeSingularCohomologyMayerVietorisMiddleIso R A B q
   let f (q : ℕ) := (compactSupportMvDifferenceNatTrans R U V q).app K
@@ -779,7 +779,7 @@ private theorem compactSupportMvImageCocone_extension_of_le
       openEmbeddingCompactImage (ContinuousMap.subtypeVal U) L) (p : ℕ) :
     (compactSupportMvImageCocone R W hW p).ι.app K ≫
       compactSupportCohomologyOpenExtension R (ContinuousMap.inclusion hWU)
-        (IsOpenEmbedding.inclusion hWU (hW.preimage continuous_subtype_val)) p =
+        (IsOpenEmbedding.inclusion hWU (hW.preimage continuous_subtypeVal)) p =
       (compactSupportCohomologyFunctor R X p).map (homOfLE hX) ≫
         (compactSupportMvImageCocone R U hU p).ι.app L := by
   /- Pull back at the same ambient compact control, then enlarge inside U.
@@ -789,7 +789,7 @@ private theorem compactSupportMvImageCocone_extension_of_le
   let g := ContinuousMap.subtypeVal U
   let j := ContinuousMap.inclusion hWU
   have hj : IsOpenEmbedding j :=
-    IsOpenEmbedding.inclusion hWU (hW.preimage continuous_subtype_val)
+    IsOpenEmbedding.inclusion hWU (hW.preimage continuous_subtypeVal)
   let KJ := openEmbeddingCompactImage j K
   let KX := openEmbeddingCompactImage f K
   have hgK : Set.MapsTo g ((KJ : Set U)ᶜ) ((KX : Set X)ᶜ) := by
@@ -855,8 +855,8 @@ private theorem compactSupportMvLeftCocone_difference
   let c := (compactSupportMvLeftCocone R U V hU hV p).ι.app K
   let cU := (compactSupportMvImageCocone R U hU p).ι.app K.1
   let cV := (compactSupportMvImageCocone R V hV p).ι.app K.2
-  let A : Set X := ((K.1.map Subtype.val continuous_subtype_val : Compacts X) : Set X)ᶜ
-  let B : Set X := ((K.2.map Subtype.val continuous_subtype_val : Compacts X) : Set X)ᶜ
+  let A : Set X := ((K.1.map Subtype.val continuous_subtypeVal : Compacts X) : Set X)ᶜ
+  let B : Set X := ((K.2.map Subtype.val continuous_subtypeVal : Compacts X) : Set X)ᶜ
   have hleft : c ≫ compactSupportCohomologyOpenExtension R (compactSupportMvInterLeft U V)
       (compactSupportMvInterLeft_isOpenEmbedding U V hU hV) p =
         relativeSingularCohomologyRestriction R A (A ∪ B) Set.subset_union_left p ≫ cU := by
@@ -1087,12 +1087,12 @@ theorem compactSupportCohomologyMayerVietorisDifference_injective_zero
     Function.Injective (compactSupportCohomologyMayerVietorisDifference R U V hU hV 0) := by
   let F := compactSupportMvDifferenceNatTrans R U V 0
   have (K : Compacts U × Compacts V) : Mono (F.app K) := by
-    let A : Set X := ((K.1.map Subtype.val continuous_subtype_val : Compacts X) : Set X)ᶜ
-    let B : Set X := ((K.2.map Subtype.val continuous_subtype_val : Compacts X) : Set X)ᶜ
+    let A : Set X := ((K.1.map Subtype.val continuous_subtypeVal : Compacts X) : Set X)ᶜ
+    let B : Set X := ((K.2.map Subtype.val continuous_subtypeVal : Compacts X) : Set X)ᶜ
     have hA : IsOpen A :=
-      (K.1.map Subtype.val continuous_subtype_val).isCompact.isClosed.isOpen_compl
+      (K.1.map Subtype.val continuous_subtypeVal).isCompact.isClosed.isOpen_compl
     have hB : IsOpen B :=
-      (K.2.map Subtype.val continuous_subtype_val).isCompact.isClosed.isOpen_compl
+      (K.2.map Subtype.val continuous_subtypeVal).isCompact.isClosed.isOpen_compl
     let S := relativeSingularCochainMayerVietorisSequence R A B
     -- There is no incoming differential in degree zero of the native cochain complexes.
     have hmono : Mono (HomologicalComplex.homologyMap S.f 0) := by

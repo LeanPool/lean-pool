@@ -356,7 +356,7 @@ private theorem expect_sum_pow_le [Fintype ι] {κ : Type*} (K : Finset κ)
   have hβ : ∀ (p : Fin (2 * t) → κ) (c' : ι),
       (∑ l, ∑ i ∈ m (p l), Finsupp.single i 1 : ι →₀ ℕ) c' ≤ 2 * t := fun p c' ↦ by
     classical
-    simp only [Finset.sum_apply', Finsupp.single_apply, sum_ite_eq']
+    simp only [sum_apply, Finsupp.single_apply, sum_ite_eq]
     calc ∑ l, (if c' ∈ m (p l) then 1 else 0) ≤ ∑ _l : Fin (2 * t), 1 :=
           sum_le_sum fun l _ ↦ by split_ifs <;> simp
       _ = 2 * t := by simp

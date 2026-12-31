@@ -50,7 +50,7 @@ theorem triangularMetric_weighted_lift_time_energy_ne_top
         (_W : ChartWeights G v tw S ϖ zc n Cw)
         (_hr1 : rstar ≤ 1) (D : ℕ) (_hD : 2 ≤ D)
         (A : ∀ i j, (d : admissibleOrders Kslot D i j) → ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
             PiLp 2 (fun _ : Fin 2 => h i))
         (_hA : ∀ i j d, coefficientSeminorm rstar (Kslot i) ta tb (A i j d) ≠ ⊤)
         (_hc : ∀ i j d t, t ∈ Set.Icc ta tb → ContDiff ℝ (Kslot i : ℕ) (A i j d t))
@@ -144,7 +144,7 @@ theorem triangularMetric_weighted_geometry_energy_lt_top
         (_W : ChartWeights G v tw S ϖ zc n Cw)
         (_hr1 : rstar ≤ 1) (D : ℕ) (_hD : 2 ≤ D)
         (A : ∀ i j, (d : admissibleOrders Kslot D i j) → ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
             PiLp 2 (fun _ : Fin 2 => h i))
         (_hA : ∀ i j d, coefficientSeminorm rstar (Kslot i) ta tb (A i j d) ≠ ⊤)
         (_hc : ∀ i j d t, t ∈ Set.Icc ta tb → ContDiff ℝ (Kslot i : ℕ) (A i j d t))
@@ -265,7 +265,7 @@ theorem planeComponentAllMomentResponse_actualTaylor_gradient_budget
     (hR : ∀ i, IsPlaneComponentAllMomentResponse (E := E i) M v (K i) a b ϖ ρ (R i))
     (D : ℕ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
     (hA : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
     (hC : ∀ i j d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i j d t))
     (Tsource : ∀ i, (∀ j, PlaneTimeAllMomentCarrier (E := E j) (K j + 1) ϖ ρ 0
@@ -373,7 +373,7 @@ theorem planeComponentAllMomentResponse_actualTaylor_shifted_gradient_budget
     (hR : ∀ i, IsPlaneComponentAllMomentResponse (E := E i) M v (K i) a b ϖ ρ (R i))
     (D : ℕ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
     (hA : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
     (hC : ∀ i j d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i j d t))
     (Tsource : ∀ i, (∀ j, PlaneTimeAllMomentCarrier (E := E j) (K j + 1) ϖ ρ 0
@@ -460,7 +460,7 @@ theorem planeHomogeneous_rank_discounted_endpoint_energy.{u, v} (n Kmax : ℕ) (
         (_W : ChartWeights G v tw S ϖ zc n Cw)
         (_hr1 : rstar ≤ 1) (_hD : 2 ≤ D)
         (A : ∀ i u, (d : admissibleOrders Kslot D i u) → ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
             PiLp 2 (fun _ : Fin 2 => h i))
         (_hA : ∀ i u d, coefficientSeminorm rstar (Kslot i) ta tb (A i u d) ≠ ⊤)
         (_hc : ∀ i u d t, t ∈ Set.Icc ta tb → ContDiff ℝ (Kslot i : ℕ) (A i u d t))
@@ -585,7 +585,7 @@ theorem planeComponentAllMomentResponse_actualTaylor_uniform_gradient_budget
     (hR : ∀ i, IsPlaneComponentAllMomentResponse (E := E i) M v (K i) a b ϖ ρ (R i))
     (D : ℕ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
     (hA : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
     (hC : ∀ i j d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i j d t))
     (Tsource : ∀ i, (∀ j, PlaneTimeAllMomentCarrier (E := E j) (K j + 1) ϖ ρ 0
@@ -672,7 +672,7 @@ theorem planeHomogeneous_rank_discounted_endpoint_energy_on.{u, v} (n Kmax : ℕ
         (_W : ChartWeights G v ta (tb - ta) ϖ zc n Cw)
         (_hr1 : rstar ≤ 1) (_hD : 2 ≤ D)
         (A : ∀ i u, (d : admissibleOrders Kslot D i u) → ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
             PiLp 2 (fun _ : Fin 2 => h i))
         (_hA : ∀ i u d, coefficientSeminorm rstar (Kslot i) ta tb (A i u d) ≠ ⊤)
         (_hc : ∀ i u d t, t ∈ Set.Icc ta tb → ContDiff ℝ (Kslot i : ℕ) (A i u d t))
@@ -705,7 +705,7 @@ theorem planeHomogeneous_rank_discounted_endpoint_energy_on.{u, v} (n Kmax : ℕ
   have hGcm : Measurable (fun p : Set.Icc ta tb × Vec 2 => Gc p.1 p.2) := by
     convert hG_meas using 1
     funext p
-    exact congrFun (hGeq p.1 p.1.2) p.2
+    exact congrFun (hGeq p.1 p.1.property) p.2
   have hsym t (htt : t ∈ Set.Icc ta tb) z : (Gc t z).IsSymm := by
     rw [hGeq t htt]
     exact hG_symm t htt z
@@ -849,7 +849,7 @@ theorem planeRetained_error_endpoint_energy.{u, v}
         (_W : ChartWeights G v tw S ϖ (0 : Vec 2) n Cw)
         (_hD : 2 ≤ D)
         (A : ∀ i u, (d : admissibleOrders Kslot D i u) → ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
             PiLp 2 (fun _ : Fin 2 => h i))
         (_hA : ∀ i u d, coefficientSeminorm rstar (Kslot i) ta tb (A i u d) ≠ ⊤)
         (_hc : ∀ i u d t, t ∈ Set.Icc ta tb → ContDiff ℝ (Kslot i : ℕ) (A i u d t))
@@ -1072,7 +1072,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeHomogeneous_material_weak_curve {a b : ℝ} (hab : a ≤ b)
     (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hc : ∀ i i' d t, t ∈ Icc a b → ContDiff ℝ (K i : ℕ) (A i i' d t))

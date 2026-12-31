@@ -40,7 +40,7 @@ lemma total_iff (K : Subfield A) :
     apply Metric.complete_of_convergent_controlled_sequences (b^·) (fun n => pow_pos hb _)
     intro s hs
     obtain ⟨x,hx,H⟩ := h b hb hb' (fun n => s n) fun n =>
-      ⟨(s n).2, by simpa only [dist_eq_norm] using! (hs n (n+1) n (by omega) le_rfl).le⟩
+      ⟨(s n).property, by simpa only [dist_eq_norm] using! (hs n (n+1) n (by omega) le_rfl).le⟩
     refine ⟨⟨x,hx⟩, Metric.tendsto_atTop.mpr fun ε he => ?_⟩
     obtain ⟨N,hN⟩ := exists_pow_lt_of_lt_one he hb'
     refine ⟨N, fun n hn => ?_⟩
@@ -60,7 +60,7 @@ lemma total_iff (K : Subfield A) :
       obtain ⟨N,hN⟩ := exists_pow_lt_of_lt_one he hb'
       exact ⟨N, fun m hm => (ht hm).trans_lt hN⟩
     obtain ⟨x,hx⟩ := cauchySeq_tendsto_of_complete hc
-    refine ⟨x,x.2,fun n => ?_⟩
+    refine ⟨x,x.property,fun n => ?_⟩
     change ‖x - t n‖ ≤ _
     rw [← dist_eq_norm]
     exact le_of_tendsto (hx.dist tendsto_const_nhds) ((eventually_ge_atTop n).mono fun m hm =>

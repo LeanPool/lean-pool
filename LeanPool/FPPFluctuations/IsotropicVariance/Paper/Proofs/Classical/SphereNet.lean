@@ -40,7 +40,7 @@ theorem exists_sphere_net {m : ℕ} {s : ℝ} (hs : 1 ≤ s) :
   obtain ⟨G, _hG, hcard, _hGcube, hcover⟩ := SlabComparison.exists_unit_mesh (m := m) 0 hs
   let J := G.filter (fun c => ∃ z : Pt m, ‖z‖ = s ∧ dist z c ≤ 1)
   have hex (c : {c // c ∈ J}) : ∃ z : Pt m, ‖z‖ = s ∧ dist z c ≤ 1 :=
-    (Finset.mem_filter.mp c.2).2
+    (Finset.mem_filter.mp c.property).2
   let pick : {c // c ∈ J} → Pt m := fun c => (hex c).choose
   let H := J.attach.image pick
   have hHcard : H.card ≤ ⌈(m + 1 : ℝ) * s⌉₊ ^ (m + 1) :=

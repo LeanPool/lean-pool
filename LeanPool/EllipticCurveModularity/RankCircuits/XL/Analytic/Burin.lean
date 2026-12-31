@@ -89,7 +89,7 @@ lemma wired_Dj_poly {p : Polynomial ℂ} (hp : Here K p) :
   induction p using Polynomial.induction_on with
   | C a =>
       rw [Polynomial.map_C, Polynomial.aeval_C, face_const, normalizedDerivOfComplex_const]
-      exact ⟨Wired.C a.2, Wired.zero⟩
+      exact ⟨Wired.C a.property, Wired.zero⟩
   | add p q ip iq =>
       rw [Polynomial.map_add, map_add, (jX_light.eval _).face_add (jX_light.eval _),
         normalizedDerivOfComplex_add _ _ ip.1.weak.holo iq.1.weak.holo]

@@ -32,7 +32,7 @@ variable {α : Type u} {β : Type v}
 theorem graphDrawingEdgeSet_subset_sdiff_V {G : Graph α β} (Γ : GraphDrawing G EuclideanPlane)
     {e : β} (he : e ∈ E(G)) : graphDrawingEdgeSet Γ e ⊆ Γ.drawing.U \ Γ.drawing.V := by
   rw [graphDrawingEdgeSet_eq Γ he]
-  exact (Γ.iso.edgeEquiv ⟨e, he⟩).2.2.1
+  exact (Γ.iso.edgeEquiv ⟨e, he⟩).property.2.1
 
 /-- The open edge `e` lies off the drawing of any subgraph that does not contain `e`. -/
 theorem disjoint_graphDrawingEdgeSet_subgraphU {G Q : Graph α β} (Γ : GraphDrawing G EuclideanPlane)
@@ -51,12 +51,12 @@ theorem disjoint_graphDrawingEdgeSet_subgraphU {G Q : Graph α β} (Γ : GraphDr
   obtain ⟨v, ⟨hv, -⟩, hxv⟩ := mem_iUnion₂.mp hmem
   rw [graphDrawingVertexSet_eq_singleton Γ (hQ.vertexSet_mono hv)] at hxv
   exact (graphDrawingEdgeSet_subset_sdiff_V Γ he hxe).2
-    (hxv ▸ (Γ.iso.vertexEquiv ⟨v, hQ.vertexSet_mono hv⟩).2)
+    (hxv ▸ (Γ.iso.vertexEquiv ⟨v, hQ.vertexSet_mono hv⟩).property)
 
 theorem isPreconnected_graphDrawingEdgeSet {G : Graph α β} (Γ : GraphDrawing G EuclideanPlane)
     {e : β} (he : e ∈ E(G)) : IsPreconnected (graphDrawingEdgeSet Γ e) := by
   rw [graphDrawingEdgeSet_eq Γ he]
-  exact (Γ.iso.edgeEquiv ⟨e, he⟩).2.2.2.1.isConnected.isPreconnected
+  exact (Γ.iso.edgeEquiv ⟨e, he⟩).property.2.2.1.isConnected.isPreconnected
 
 /-- A drawn vertex outside `Q` is off the drawing of `Q`. -/
 theorem disjoint_graphDrawingVertexSet_subgraphU {G Q : Graph α β}
@@ -65,7 +65,7 @@ theorem disjoint_graphDrawingVertexSet_subgraphU {G Q : Graph α β}
   rw [Set.disjoint_left]
   intro x hx hxU
   rw [graphDrawingVertexSet_eq_singleton Γ hv] at hx
-  have hxV : x ∈ Γ.drawing.V := hx ▸ (Γ.iso.vertexEquiv ⟨v, hv⟩).2
+  have hxV : x ∈ Γ.drawing.V := hx ▸ (Γ.iso.vertexEquiv ⟨v, hv⟩).property
   obtain ⟨w, hw, hxw⟩ := graphDrawingSubgraphU_inter_V Γ hQ hxU hxV
   have : v = w := graphDrawingVertexSet_inj Γ
     (by rw [graphDrawingVertexSet_eq_singleton Γ hv]; exact hx) hxw
@@ -86,7 +86,7 @@ theorem exists_separation_of_sides {G Q : Graph α β} (Γ : GraphDrawing G Eucl
   have hVU : ∀ v ∈ V(G), graphDrawingVertexSet Γ v ⊆ Δ := by
     intro v hv
     rw [graphDrawingVertexSet_eq_singleton Γ hv, singleton_subset_iff]
-    exact hU (Γ.drawing.V_subset_U (Γ.iso.vertexEquiv ⟨v, hv⟩).2)
+    exact hU (Γ.drawing.V_subset_U (Γ.iso.vertexEquiv ⟨v, hv⟩).property)
   have hEU : ∀ e ∈ E(G), graphDrawingEdgeSet Γ e ⊆ Δ := fun e he =>
     (graphDrawingEdgeSet_subset_sdiff_V Γ he).trans (sdiff_subset.trans hU)
   have hVside : ∀ v ∈ V(G), v ∉ V(Q) →
@@ -229,14 +229,14 @@ theorem exists_open_arcs {C : Set EuclideanPlane} (φ : Circle ≃ₜ C) {a b : 
     ∃ I₁ I₂ : Set EuclideanPlane, IsPreconnected I₁ ∧ IsPreconnected I₂ ∧ Disjoint I₁ I₂ ∧
       I₁ ∪ I₂ = C \ {a, b} ∧
       (∀ t₁ t₂ t₃ : ℝ, t₁ < t₂ → t₂ < t₃ → t₃ < t₁ + 2 * Real.pi →
-        (φ (Circle.exp t₁)).1 = a → (φ (Circle.exp t₃)).1 = b → (φ (Circle.exp t₂)).1 ∈ I₁) ∧
+        (φ (Circle.exp t₁)).val = a → (φ (Circle.exp t₃)).val = b → (φ (Circle.exp t₂)).val ∈ I₁) ∧
       (∀ t₁ t₂ t₃ : ℝ, t₁ < t₂ → t₂ < t₃ → t₃ < t₁ + 2 * Real.pi →
-        (φ (Circle.exp t₁)).1 = b → (φ (Circle.exp t₃)).1 = a → (φ (Circle.exp t₂)).1 ∈ I₂) ∧
+        (φ (Circle.exp t₁)).val = b → (φ (Circle.exp t₃)).val = a → (φ (Circle.exp t₂)).val ∈ I₂) ∧
       IsLineWithEnds (I₁ ∪ {a, b}) a b ∧ IsLineWithEnds (I₂ ∪ {a, b}) b a := by
   have hpi := Real.pi_pos
-  let f : ℝ → EuclideanPlane := fun t => (φ (Circle.exp t)).1
+  let f : ℝ → EuclideanPlane := fun t => (φ (Circle.exp t)).val
   have hf : Continuous f :=
-    continuous_subtype_val.comp (φ.continuous.comp Circle.exp.continuous)
+    continuous_subtypeVal.comp (φ.continuous.comp Circle.exp.continuous)
   have hf_exp : ∀ {s t : ℝ}, f s = f t → Circle.exp s = Circle.exp t := fun h =>
     φ.injective (Subtype.ext h)
   obtain ⟨ta, -, hta⟩ := exists_mem_Ico_circleExp 0 (φ.symm ⟨a, ha⟩)
@@ -263,8 +263,8 @@ theorem exists_open_arcs {C : Set EuclideanPlane} (φ : Circle ≃ₜ C) {a b : 
     have hpos : 0 < s₁ - s₀ := by linarith
     have hmem : ∀ s : unitInterval, s₀ + s * (s₁ - s₀) ∈ Ico s₀ (s₀ + 2 * Real.pi) := by
       intro s
-      have h₂ := s.2.1
-      have h₃ := s.2.2
+      have h₂ := s.property.1
+      have h₃ := s.property.2
       have h₄ : (s : ℝ) * (s₁ - s₀) ≤ 1 * (s₁ - s₀) := by gcongr
       constructor <;> nlinarith
     have hearc : IsArcMap e := by
@@ -284,8 +284,8 @@ theorem exists_open_arcs {C : Set EuclideanPlane} (φ : Circle ≃ₜ C) {a b : 
         · exact Or.inr (Or.inl (by simp [e, h₂]))
         by_cases h₃ : (s : ℝ) = 1
         · exact Or.inr (Or.inr (by simp [e, h₃]))
-        have hs₀ : 0 < (s : ℝ) := lt_of_le_of_ne s.2.1 (Ne.symm h₂)
-        have hs₁ : (s : ℝ) < 1 := lt_of_le_of_ne s.2.2 h₃
+        have hs₀ : 0 < (s : ℝ) := lt_of_le_of_ne s.property.1 (Ne.symm h₂)
+        have hs₁ : (s : ℝ) < 1 := lt_of_le_of_ne s.property.2 h₃
         refine Or.inl ⟨_, ⟨?_, ?_⟩, rfl⟩ <;> nlinarith
       · rintro (⟨t, ht, rfl⟩ | (rfl | rfl))
         · have hs : (t - s₀) / (s₁ - s₀) ∈ Icc (0 : ℝ) 1 := by
@@ -319,12 +319,12 @@ theorem exists_open_arcs {C : Set EuclideanPlane} (φ : Circle ≃ₜ C) {a b : 
           exact h₂ (eq_of_circleExp_eq ht htb (hf_exp (e.trans hfb.symm)))
       rintro _ (⟨t, ht, rfl⟩ | ⟨t, ht, rfl⟩)
       · have h := hne t ⟨ht.1.le, ht.2.trans htb.2⟩ ht.1.ne' ht.2.ne
-        refine ⟨(φ _).2, ?_⟩
+        refine ⟨(φ _).property, ?_⟩
         rintro (e | e)
         · exact h.1 e
         · exact h.2 e
       · have h := hne t ⟨(htb1.trans ht.1).le, ht.2⟩ (htb1.trans ht.1).ne' ht.1.ne'
-        refine ⟨(φ _).2, ?_⟩
+        refine ⟨(φ _).property, ?_⟩
         rintro (e | e)
         · exact h.1 e
         · exact h.2 e
@@ -426,11 +426,11 @@ theorem subgraphU_inter_disc {N : Neighborhood α β} (P_pres : Presentation N) 
     · obtain ⟨e, he, -⟩ := mem_iUnion₂.mp hx
       rw [hER] at he
       exact he.elim
-  have hay' : (Γ.iso.vertexEquiv ⟨a, hR.le.vertexSet_mono hR.left_mem⟩).1 ≠
-      (Γ.iso.vertexEquiv ⟨y, hyG⟩).1 := (isLineWithEnds_graphDrawingSubgraphU Γ hR hay).2
+  have hay' : (Γ.iso.vertexEquiv ⟨a, hR.le.vertexSet_mono hR.left_mem⟩).val ≠
+      (Γ.iso.vertexEquiv ⟨y, hyG⟩).val := (isLineWithEnds_graphDrawingSubgraphU Γ hR hay).2
   have hl := (isLineWithEnds_graphDrawingSubgraphU Γ hR hay).1
-  set pa := (Γ.iso.vertexEquiv ⟨a, hR.le.vertexSet_mono hR.left_mem⟩).1
-  set py := (Γ.iso.vertexEquiv ⟨y, hyG⟩).1
+  set pa := (Γ.iso.vertexEquiv ⟨a, hR.le.vertexSet_mono hR.left_mem⟩).val
+  set py := (Γ.iso.vertexEquiv ⟨y, hyG⟩).val
   have hy_set : graphDrawingVertexSet Γ y = {py} := graphDrawingVertexSet_eq_singleton Γ hyG
   rw [hy_set] at hinter ⊢
   have hZ : IsPreconnected (graphDrawingSubgraphU Γ R \ {py}) := hl.isPreconnected_diff_right

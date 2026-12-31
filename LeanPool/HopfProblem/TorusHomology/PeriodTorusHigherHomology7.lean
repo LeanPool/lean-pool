@@ -424,10 +424,15 @@ private theorem PeriodTorusHigherHomology.flatTorusCircleHomeomorph_add (x y : R
 private theorem
     PeriodTorusHigherHomology.periodTorusCircle_inducedHomology_periodLoop (p : PeriodDomain)
     (v : Lattice) :
-    FirstHurewicz.inducedHomology (periodTorusCircleHomeomorph p : C(_, _))
+    FirstHurewicz.inducedHomology ((periodTorusCircleHomeomorph p).toContinuousMap : C(_, _))
         (FirstHurewicz.loopHomologyClass (p.periodLoop v)) =
       FirstHurewicz.loopHomologyClass (coordinatePeriodLoop 4 v) := by
-  rw [FirstHurewicz.inducedHomology_loopHomologyClass, periodTorusCircleHomeomorph_periodLoop]
+  rw [FirstHurewicz.inducedHomology_loopHomologyClass]
+  change
+    FirstHurewicz.loopHomologyClass
+        ((p.periodLoop v).map (periodTorusCircleHomeomorph p).continuous) =
+      _
+  rw [periodTorusCircleHomeomorph_periodLoop]
   rfl
 
 private def PeriodTorusHigherHomology.coordinateCircleMap {n : ℕ} (v : Fin n → ℤ) :
@@ -535,7 +540,7 @@ private theorem PeriodTorusHigherHomology.torusHeadCircleMap_apply (n : ℕ)
 
 private def
     PeriodTorusHigherHomology.torusTailMap (n : ℕ) : C(ProductTorus n, ProductTorus (n + 1)) :=
-  ((productTorusSuccHomeomorph n).symm : C(_, _)).comp
+  ((productTorusSuccHomeomorph n).symm.toContinuousMap : C(_, _)).comp
     (CircleTopology.productSection (ProductTorus n))
 
 @[simp]
@@ -578,7 +583,7 @@ private theorem
   rfl
 
 private theorem PeriodTorusHigherHomology.productTorusSucc_inverse_eq_add (n : ℕ) :
-    ((productTorusSuccHomeomorph n).symm :
+    ((productTorusSuccHomeomorph n).symm.toContinuousMap :
         C((PeriodTorusHigherHomology.CircleTopology.Circle) × ProductTorus n,
           ProductTorus (n + 1))) =
       (PeriodTorusHigherHomologyPontryagin.additionMap (ProductTorus (n + 1))).comp
@@ -592,7 +597,8 @@ private theorem PeriodTorusHigherHomology.productTorusSucc_inverse_eq_add (n : �
 
 private theorem PeriodTorusHigherHomology.torusSplit_positiveCircleCross (r n : ℕ)
     (b : SingularMayerVietoris.SingularHomology (ProductTorus r) n) :
-    SingularMayerVietoris.singularHomologyMap ((productTorusSuccHomeomorph r).symm : C(_, _))
+    SingularMayerVietoris.singularHomologyMap ((productTorusSuccHomeomorph r).symm.toContinuousMap :
+        C(_, _))
         (n + 1) (positiveCircleCross (ProductTorus r) n b) =
       PeriodTorusHigherHomologyPontryagin.product (ProductTorus (r + 1)) n
         (SingularMayerVietoris.singularHomologyMap (torusHeadCircleMap r) 1
@@ -614,7 +620,8 @@ private theorem PeriodTorusHigherHomology.torusHeadCircleMap_positiveHomology (n
 
 private theorem PeriodTorusHigherHomology.productTorusTopClass_succ_cross (n : ℕ) :
     productTorusTopClass (n + 1) =
-      SingularMayerVietoris.singularHomologyMap ((productTorusSuccHomeomorph n).symm : C(_, _))
+      SingularMayerVietoris.singularHomologyMap ((productTorusSuccHomeomorph n).symm.toContinuousMap
+          : C(_, _))
         (n + 1) (positiveCircleCross (ProductTorus n) n (productTorusTopClass n)) := by
   apply (homeomorphHomologyEquiv (productTorusSuccHomeomorph n) (n + 1)).injective
   apply (circleProductHomologyEquiv (ProductTorus n) n).injective
@@ -642,7 +649,7 @@ private theorem PeriodTorusHigherHomology.productTorusTopClass_one :
   rw [productTorusTopClass_succ_cross, productTorusTopClass_zero, positiveCircleCross,
     crossProductHomology_pointClass_right]
   have hmap :
-    ((productTorusSuccHomeomorph 0).symm :
+    ((productTorusSuccHomeomorph 0).symm.toContinuousMap :
             C((PeriodTorusHigherHomology.CircleTopology.Circle) × ProductTorus 0,
               ProductTorus 1)).comp
         (crossInsertRight (0 : ProductTorus 0)) =
@@ -1134,9 +1141,9 @@ private theorem PeriodTorusHigherHomology.crossProductCycleClasses_add_swap_eq_z
   apply
     (SingularMayerVietoris.ModuleHomology.cycleClass_eq_zero_iff
         (FirstHurewicz.singularComplex (X × Y)) 2 _).mpr
-  refine ⟨crossProductSwapHomotopy X Y a.1 b.1, ?_⟩
+  refine ⟨crossProductSwapHomotopy X Y a.val b.val, ?_⟩
   rw [Submodule.coe_add, SingularMayerVietoris.ModuleHomology.mapCycles_val]
-  exact crossProductSwapHomotopy_boundary a.1 b.1
+  exact crossProductSwapHomotopy_boundary a.val b.val
 
 attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
     PeriodTorusHigherHomology.integerTensorModule in
@@ -1923,8 +1930,8 @@ private def PeriodTorusHigherHomology.affineProductLeft {a b p q r : ℕ}
     (w : Fin (b + 1) → FirstHurewicz.Simplex r) :
     C(FirstHurewicz.Simplex a × FirstHurewicz.Simplex b,
       FirstHurewicz.Simplex p × (FirstHurewicz.Simplex q × FirstHurewicz.Simplex r)) :=
-  (Homeomorph.prodAssoc (FirstHurewicz.Simplex p) (FirstHurewicz.Simplex q)
-          (FirstHurewicz.Simplex r) :
+  ((Homeomorph.prodAssoc (FirstHurewicz.Simplex p) (FirstHurewicz.Simplex q)
+          (FirstHurewicz.Simplex r)).toContinuousMap :
         C(_, _)).comp
     ((productAffineSimplex v).prodMap (SingularMayerVietoris.affineSimplex w))
 
@@ -2027,7 +2034,8 @@ private def
         FirstHurewicz.Chains Z n →ₗ[ℤ] FirstHurewicz.Chains (X × (Y × Z)) (n + 2) :=
   integerTrilinearPostcompose
       (integerTrilinearLeftAssociated (crossProductEdge X Y 1) (crossProductTriangle (X × Y) Z n))
-      (FirstHurewicz.inducedChain (Homeomorph.prodAssoc X Y Z : C(_, _)) (n + 2)) -
+      (FirstHurewicz.inducedChain ((Homeomorph.prodAssoc X Y Z).toContinuousMap : C(_, _)) (n +
+          2)) -
     integerTrilinearRightAssociated (crossProductEdge X (Y × Z) (n + 1)) (crossProductEdge Y Z n)
 
 attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
@@ -2037,7 +2045,7 @@ private theorem PeriodTorusHigherHomology.crossProductAssociatorDefect_apply (X 
     [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] (n : ℕ)
     (a : FirstHurewicz.Chains X 1) (b : FirstHurewicz.Chains Y 1) (c : FirstHurewicz.Chains Z n) :
     crossProductAssociatorDefect X Y Z n a b c =
-      FirstHurewicz.inducedChain (Homeomorph.prodAssoc X Y Z : C(_, _)) (n + 2)
+      FirstHurewicz.inducedChain ((Homeomorph.prodAssoc X Y Z).toContinuousMap : C(_, _)) (n + 2)
           (crossProductTriangle (X × Y) Z n (crossProductEdge X Y 1 a b) c) -
         crossProductEdge X (Y × Z) (n + 1) a (crossProductEdge Y Z n b c) :=
   rfl
@@ -2113,12 +2121,12 @@ private theorem
     [TopologicalSpace X'] [TopologicalSpace Y'] [TopologicalSpace Z'] (f : C(X, X'))
     (g : C(Y, Y')) (h : C(Z, Z')) (n : ℕ) (c : FirstHurewicz.Chains ((X × Y) × Z) n) :
     FirstHurewicz.inducedChain (f.prodMap (g.prodMap h)) n
-        (FirstHurewicz.inducedChain (Homeomorph.prodAssoc X Y Z : C(_, _)) n c) =
-      FirstHurewicz.inducedChain (Homeomorph.prodAssoc X' Y' Z' : C(_, _)) n
+        (FirstHurewicz.inducedChain ((Homeomorph.prodAssoc X Y Z).toContinuousMap : C(_, _)) n c) =
+      FirstHurewicz.inducedChain ((Homeomorph.prodAssoc X' Y' Z').toContinuousMap : C(_, _)) n
         (FirstHurewicz.inducedChain ((f.prodMap g).prodMap h) n c) := by
   have hc :
-    (f.prodMap (g.prodMap h)).comp (Homeomorph.prodAssoc X Y Z : C(_, _)) =
-      (Homeomorph.prodAssoc X' Y' Z' : C(_, _)).comp ((f.prodMap g).prodMap h) :=
+    (f.prodMap (g.prodMap h)).comp ((Homeomorph.prodAssoc X Y Z).toContinuousMap : C(_, _)) =
+      ((Homeomorph.prodAssoc X' Y' Z').toContinuousMap : C(_, _)).comp ((f.prodMap g).prodMap h) :=
     rfl
   have heq := congrArg (fun k => FirstHurewicz.inducedChain k n c) hc
   simpa only [FirstHurewicz.inducedChain_comp, LinearMap.comp_apply] using heq
@@ -2223,8 +2231,8 @@ private theorem
     (a : SingularMayerVietoris.FormalChains (FirstHurewicz.Simplex p × FirstHurewicz.Simplex q) 3)
     (b : SingularMayerVietoris.FormalChains (FirstHurewicz.Simplex r) (n + 1)) :
     FirstHurewicz.inducedChain
-        (Homeomorph.prodAssoc (FirstHurewicz.Simplex p) (FirstHurewicz.Simplex q)
-            (FirstHurewicz.Simplex r) :
+        ((Homeomorph.prodAssoc (FirstHurewicz.Simplex p) (FirstHurewicz.Simplex q)
+            (FirstHurewicz.Simplex r)).toContinuousMap :
           C(_, _))
         (n + 2)
         (crossProductTriangle (FirstHurewicz.Simplex p × FirstHurewicz.Simplex q)
@@ -2243,8 +2251,8 @@ private theorem
             (FirstHurewicz.Simplex r) n)
           (productAffineChainMap p q 2) (SingularMayerVietoris.affineChainMap r n))
         (FirstHurewicz.inducedChain
-          (Homeomorph.prodAssoc (FirstHurewicz.Simplex p) (FirstHurewicz.Simplex q)
-              (FirstHurewicz.Simplex r) :
+          ((Homeomorph.prodAssoc (FirstHurewicz.Simplex p) (FirstHurewicz.Simplex q)
+              (FirstHurewicz.Simplex r)).toContinuousMap :
             C(_, _))
           (n + 2)) =
       integerBilinearPostcompose (formalTriangleCrossProduct n)
@@ -2832,11 +2840,11 @@ private def PeriodTorusHigherHomology.crossProductTwoOneCycles (X Y : Type) [Top
     { toFun
         b :=
         SingularMayerVietoris.ModuleHomology.mkCycle (FirstHurewicz.singularComplex (X × Y)) 3
-          (crossProductTriangle X Y 1 a.1 b.1)
+          (crossProductTriangle X Y 1 a.val b.val)
           (by
             change
               ((FirstHurewicz.singularComplex (X × Y)).d 3 2).hom
-                  (crossProductTriangle X Y 1 a.1 b.1) =
+                  (crossProductTriangle X Y 1 a.val b.val) =
                 0
             simp only [crossProductTriangle_boundary,
               SingularMayerVietoris.ModuleHomology.cycle_condition
@@ -2847,27 +2855,27 @@ private def PeriodTorusHigherHomology.crossProductTwoOneCycles (X Y : Type) [Top
       map_add' b
         c := by
         apply Subtype.ext
-        exact (crossProductTriangle X Y 1 a.1).map_add b.1 c.1
+        exact (crossProductTriangle X Y 1 a.val).map_add b.val c.val
       map_smul' r
         b := by
         apply Subtype.ext
-        exact (crossProductTriangle X Y 1 a.1).map_smul r b.1 }
+        exact (crossProductTriangle X Y 1 a.val).map_smul r b.val }
   map_add' a
     b := by
     apply LinearMap.ext
     intro c
     apply Subtype.ext
     exact
-      congrArg (fun f : FirstHurewicz.Chains Y 1 →ₗ[ℤ] FirstHurewicz.Chains (X × Y) 3 => f c.1)
-        ((crossProductTriangle X Y 1).map_add a.1 b.1)
+      congrArg (fun f : FirstHurewicz.Chains Y 1 →ₗ[ℤ] FirstHurewicz.Chains (X × Y) 3 => f c.val)
+        ((crossProductTriangle X Y 1).map_add a.val b.val)
   map_smul' r
     a := by
     apply LinearMap.ext
     intro c
     apply Subtype.ext
     exact
-      congrArg (fun f : FirstHurewicz.Chains Y 1 →ₗ[ℤ] FirstHurewicz.Chains (X × Y) 3 => f c.1)
-        ((crossProductTriangle X Y 1).map_smul r a.1)
+      congrArg (fun f : FirstHurewicz.Chains Y 1 →ₗ[ℤ] FirstHurewicz.Chains (X × Y) 3 => f c.val)
+        ((crossProductTriangle X Y 1).map_smul r a.val)
 
 attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
     PeriodTorusHigherHomology.integerTensorModule in
@@ -2877,7 +2885,7 @@ private theorem
     [TopologicalSpace Y]
     (a : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) 2)
     (b : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex Y) 1) :
-    (crossProductTwoOneCycles X Y a b).1 = crossProductTriangle X Y 1 a.1 b.1 :=
+    (crossProductTwoOneCycles X Y a b).val = crossProductTriangle X Y 1 a.val b.val :=
   rfl
 
 attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
@@ -2923,13 +2931,13 @@ private theorem PeriodTorusHigherHomology.crossProductHomologyTwoOne_cycleClass 
   apply
     (SingularMayerVietoris.ModuleHomology.cycleClass_eq_iff
         (FirstHurewicz.singularComplex (X × Y)) 3 _ _).mpr
-  refine ⟨crossProductMixedSwapHomotopy X Y a.1 b.1, ?_⟩
+  refine ⟨crossProductMixedSwapHomotopy X Y a.val b.val, ?_⟩
   simp only [crossProductTwoOneCycles_val, SingularMayerVietoris.ModuleHomology.mapCycles_val,
     crossProductCycles_val]
   exact
-    crossProductMixedSwapHomotopy_boundary_of_cycle a.1
+    crossProductMixedSwapHomotopy_boundary_of_cycle a.val
       (SingularMayerVietoris.ModuleHomology.cycle_condition (FirstHurewicz.singularComplex X) 2 a)
-      b.1
+      b.val
 
 attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
     PeriodTorusHigherHomology.integerTensorModule in
@@ -2939,7 +2947,8 @@ private theorem PeriodTorusHigherHomology.crossProductCycleClasses_associative {
     (b : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex Y) 1)
     (c : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex Z) 1) :
     (HomologicalComplex.homologyMap
-            (FirstHurewicz.singularChainMap (Homeomorph.prodAssoc X Y Z : C(_, _))) 3).hom
+            (FirstHurewicz.singularChainMap ((Homeomorph.prodAssoc X Y Z).toContinuousMap :
+                C(_, _))) 3).hom
         (SingularMayerVietoris.ModuleHomology.cycleClass
           (FirstHurewicz.singularComplex ((X × Y) × Z)) 3
           (crossProductTwoOneCycles (X × Y) Z (crossProductCycles X Y 1 a b) c)) =
@@ -2950,11 +2959,11 @@ private theorem PeriodTorusHigherHomology.crossProductCycleClasses_associative {
   apply
     (SingularMayerVietoris.ModuleHomology.cycleClass_eq_iff
         (FirstHurewicz.singularComplex (X × (Y × Z))) 3 _ _).mpr
-  refine ⟨crossProductAssociatorHomotopy X Y Z 1 a.1 b.1 c.1, ?_⟩
+  refine ⟨crossProductAssociatorHomotopy X Y Z 1 a.val b.val c.val, ?_⟩
   simp only [SingularMayerVietoris.ModuleHomology.mapCycles_val, crossProductTwoOneCycles_val,
     crossProductCycles_val]
   exact
-    crossProductAssociatorHomotopy_boundary_of_cycle 1 a.1 b.1 c.1
+    crossProductAssociatorHomotopy_boundary_of_cycle 1 a.val b.val c.val
       (SingularMayerVietoris.ModuleHomology.cycle_condition (FirstHurewicz.singularComplex Z) 1 c)
 
 attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
@@ -2964,7 +2973,8 @@ private theorem PeriodTorusHigherHomology.crossProductHomology_associative {X Y 
     (a : SingularMayerVietoris.SingularHomology X 1)
     (b : SingularMayerVietoris.SingularHomology Y 1)
     (c : SingularMayerVietoris.SingularHomology Z 1) :
-    SingularMayerVietoris.singularHomologyMap (Homeomorph.prodAssoc X Y Z : C(_, _)) 3
+    SingularMayerVietoris.singularHomologyMap ((Homeomorph.prodAssoc X Y Z).toContinuousMap :
+        C(_, _)) 3
         (crossProductHomologyTwoOne (X × Y) Z (crossProductHomology X Y 1 a b) c) =
       crossProductHomology X (Y × Z) 2 a (crossProductHomology Y Z 1 b c) := by
   obtain ⟨a, rfl⟩ :=
@@ -2984,14 +2994,14 @@ attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
     PeriodTorusHigherHomology.integerTensorModule in
 private def PeriodTorusHigherHomology.crossProductCyclicMap (X Y Z : Type) [TopologicalSpace X]
     [TopologicalSpace Y] [TopologicalSpace Z] : C(Y × (Z × X), X × (Y × Z)) :=
-  ContinuousMap.prodSwap.comp ((Homeomorph.prodAssoc Y Z X).symm : C(_, _))
+  ContinuousMap.prodSwap.comp ((Homeomorph.prodAssoc Y Z X).symm.toContinuousMap : C(_, _))
 
 attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
     PeriodTorusHigherHomology.integerTensorModule in
 private theorem PeriodTorusHigherHomology.crossProductCyclicMap_assoc_swap {X Y Z : Type}
     [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] :
     (crossProductCyclicMap X Y Z).comp
-        ((Homeomorph.prodAssoc Y Z X : C(_, _)).comp ContinuousMap.prodSwap) =
+        (((Homeomorph.prodAssoc Y Z X).toContinuousMap : C(_, _)).comp ContinuousMap.prodSwap) =
       ContinuousMap.id (X × (Y × Z)) :=
   rfl
 
@@ -3011,7 +3021,8 @@ private theorem
     congrArg (SingularMayerVietoris.singularHomologyMap (crossProductCyclicMap X Y Z) 3) h
   have hmap :
     (SingularMayerVietoris.singularHomologyMap (crossProductCyclicMap X Y Z) 3).comp
-        ((SingularMayerVietoris.singularHomologyMap (Homeomorph.prodAssoc Y Z X : C(_, _)) 3).comp
+        ((SingularMayerVietoris.singularHomologyMap ((Homeomorph.prodAssoc Y Z X).toContinuousMap :
+            C(_, _)) 3).comp
           (SingularMayerVietoris.singularHomologyMap
             (ContinuousMap.prodSwap : C(X × (Y × Z), (Y × Z) × X)) 3)) =
       LinearMap.id := by
@@ -3262,16 +3273,16 @@ private def PeriodTorusHigherHomology.coordinateTorusMap :
   | r + 1, n + 1, i =>
     match binomialPascalIndexEquiv r n i with
     | Sum.inl j =>
-      ((productTorusSuccHomeomorph r).symm :
+      ((productTorusSuccHomeomorph r).symm.toContinuousMap :
             C((PeriodTorusHigherHomology.CircleTopology.Circle) × ProductTorus r,
               ProductTorus (r + 1))).comp
         ((CircleTopology.productSection (ProductTorus r)).comp (coordinateTorusMap r (n + 1) j))
     | Sum.inr j =>
-      ((productTorusSuccHomeomorph r).symm :
+      ((productTorusSuccHomeomorph r).symm.toContinuousMap :
             C((PeriodTorusHigherHomology.CircleTopology.Circle) × ProductTorus r,
               ProductTorus (r + 1))).comp
         ((circleProductMap (coordinateTorusMap r n j)).comp
-          (productTorusSuccHomeomorph n :
+          ((productTorusSuccHomeomorph n).toContinuousMap :
             C(ProductTorus (n + 1),
               (PeriodTorusHigherHomology.CircleTopology.Circle) × ProductTorus n)))
 
@@ -3299,7 +3310,7 @@ private theorem
 
 private theorem
     PeriodTorusHigherHomology.coordinateTorusMap_omit (r n : ℕ) (j : Fin (r.choose (n + 1))) :
-    (productTorusSuccHomeomorph r :
+    ((productTorusSuccHomeomorph r).toContinuousMap :
             C(ProductTorus (r + 1),
               (PeriodTorusHigherHomology.CircleTopology.Circle) × ProductTorus r)).comp
         (coordinateTorusMap (r + 1) (n + 1) ((binomialPascalIndexEquiv r n).symm (Sum.inl j))) =
@@ -3315,12 +3326,12 @@ private theorem
   rfl
 
 private theorem PeriodTorusHigherHomology.coordinateTorusMap_take (r n : ℕ) (j : Fin (r.choose n)) :
-    (productTorusSuccHomeomorph r :
+    ((productTorusSuccHomeomorph r).toContinuousMap :
             C(ProductTorus (r + 1),
               (PeriodTorusHigherHomology.CircleTopology.Circle) × ProductTorus r)).comp
         (coordinateTorusMap (r + 1) (n + 1) ((binomialPascalIndexEquiv r n).symm (Sum.inr j))) =
       (circleProductMap (coordinateTorusMap r n j)).comp
-        (productTorusSuccHomeomorph n :
+        ((productTorusSuccHomeomorph n).toContinuousMap :
           C(ProductTorus (n + 1),
             (PeriodTorusHigherHomology.CircleTopology.Circle) × ProductTorus n)) := by
   apply ContinuousMap.ext
@@ -3404,7 +3415,7 @@ private theorem PeriodTorusHigherHomology.homeomorphHomology_coordinateTorusMap_
         (SingularMayerVietoris.singularHomologyMap (coordinateTorusMap r (n + 1) j) (n + 1) a) := by
   change
     ((SingularMayerVietoris.singularHomologyMap
-              (productTorusSuccHomeomorph r :
+              ((productTorusSuccHomeomorph r).toContinuousMap :
                 C(ProductTorus (r + 1),
                   (PeriodTorusHigherHomology.CircleTopology.Circle) × ProductTorus r))
               (n + 1)).comp
@@ -3427,7 +3438,7 @@ private theorem PeriodTorusHigherHomology.homeomorphHomology_coordinateTorusMap_
         (n + 1) (homeomorphHomologyEquiv (productTorusSuccHomeomorph n) (n + 1) a) := by
   change
     ((SingularMayerVietoris.singularHomologyMap
-              (productTorusSuccHomeomorph r :
+              ((productTorusSuccHomeomorph r).toContinuousMap :
                 C(ProductTorus (r + 1),
                   (PeriodTorusHigherHomology.CircleTopology.Circle) × ProductTorus r))
               (n + 1)).comp
@@ -3542,7 +3553,7 @@ private theorem PeriodTorusHigherHomology.realTorusHomologyEquiv_apply (n : ℕ)
     realTorusHomologyEquiv n a =
       productTorusHomologyEquiv 4 n
         (SingularMayerVietoris.singularHomologyMap
-          (flatTorusCircleHomeomorph : C(RealTorus₄, ProductTorus 4)) n a) :=
+          (flatTorusCircleHomeomorph.toContinuousMap : C(RealTorus₄, ProductTorus 4)) n a) :=
   rfl
 
 private theorem PeriodTorusHigherHomology.realTorus_homology_free (n : ℕ) :
@@ -3582,7 +3593,7 @@ private def PeriodTorusHigherHomology.realTorusH4Equiv :
 private def
     PeriodTorusHigherHomology.coordinateTorusMapAlong {X : Type} [TopologicalSpace X] {r : ℕ}
     (e : X ≃ₜ ProductTorus r) (n : ℕ) (i : Fin (r.choose n)) : C(ProductTorus n, X) :=
-  (e.symm : C(ProductTorus r, X)).comp (coordinateTorusMap r n i)
+  (e.symm.toContinuousMap : C(ProductTorus r, X)).comp (coordinateTorusMap r n i)
 
 private def
     PeriodTorusHigherHomology.coordinateTorusClassAlong {X : Type} [TopologicalSpace X] {r : ℕ}
@@ -3605,11 +3616,11 @@ private theorem
   rw [coordinateTorusBasisAlong, Module.Basis.map_apply, coordinateTorusBasis_apply,
     homeomorphHomologyEquiv_symm_apply]
   change
-    SingularMayerVietoris.singularHomologyMap (e.symm : C(ProductTorus r, X)) n
+    SingularMayerVietoris.singularHomologyMap (e.symm.toContinuousMap : C(ProductTorus r, X)) n
         (SingularMayerVietoris.singularHomologyMap (coordinateTorusMap r n i) n
           (productTorusTopClass n)) =
       SingularMayerVietoris.singularHomologyMap
-        ((e.symm : C(ProductTorus r, X)).comp (coordinateTorusMap r n i)) n
+        ((e.symm.toContinuousMap : C(ProductTorus r, X)).comp (coordinateTorusMap r n i)) n
         (productTorusTopClass n)
   rw [singularHomologyMap_comp]
   rfl
@@ -3959,19 +3970,20 @@ private theorem PeriodTorusHigherHomology.coordinateH1_single (n : ℕ) (i : Fin
 
 private theorem PeriodTorusHigherHomology.coordinateH1_four_eq_periodMarking (p : PeriodDomain) :
     coordinateH1 4 =
-      (FirstHurewicz.inducedHomology (periodTorusCircleHomeomorph p : C(_, _))).comp
+      (FirstHurewicz.inducedHomology ((periodTorusCircleHomeomorph p).toContinuousMap :
+          C(_, _))).comp
         p.singularH1Equiv.symm.toLinearMap := by
   apply (Pi.basisFun ℤ (Fin 4)).ext
   intro i
   rw [coordinateH1_basis, LinearMap.comp_apply]
-  simp only [LinearEquiv.coe_coe]
+  simp only [LinearEquiv.coe_toLinearMap]
   rw [p.singularH1Equiv_symm_apply, periodTorusCircle_inducedHomology_periodLoop]
   simp only [Pi.basisFun_apply]
 
 private theorem PeriodTorusHigherHomology.coordinateH1_four_apply (p : PeriodDomain) (v : Lattice) :
     coordinateH1 4 v = FirstHurewicz.loopHomologyClass (coordinatePeriodLoop 4 v) := by
   rw [coordinateH1_four_eq_periodMarking p, LinearMap.comp_apply]
-  simp only [LinearEquiv.coe_coe]
+  simp only [LinearEquiv.coe_toLinearMap]
   rw [p.singularH1Equiv_symm_apply, periodTorusCircle_inducedHomology_periodLoop]
 
 private theorem PeriodTorusHigherHomology.coordinateH1_four_bijective (p : PeriodDomain) :

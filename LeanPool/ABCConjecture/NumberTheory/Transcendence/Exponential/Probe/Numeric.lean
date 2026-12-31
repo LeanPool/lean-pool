@@ -438,7 +438,7 @@ theorem pad_capacity :
 
 theorem budget {p : Index B.b → Nat.Primes} (hp : ∀ i, s ≤ log (p i : ℕ)) :
     B.Budget p C (e*d') := by
-  have hlow i := (Real.le_log_iff_exp_le (Nat.cast_pos.mpr (p i).2.pos)).mp (hp i)
+  have hlow i := (Real.le_log_iff_exp_le (Nat.cast_pos.mpr (p i).property.pos)).mp (hp i)
   refine {
     valid := P.valid
     even_cells := by
@@ -480,8 +480,8 @@ end Plan
 theorem batch {s : ℝ} {k : ℕ} (p : Fin k → Nat.Primes)
     (h : ∀ i, log (p i : ℕ) ∈ Set.Icc s (2 * s)) :
     0 < ∏ i, (p i : ℕ) ∧ log (∏ i, (p i : ℕ) : ℕ) ∈ Set.Icc (k*s) (k*(2*s)) := by
-  refine ⟨Finset.prod_pos (fun i _ => (p i).2.pos), ?_⟩
-  rw [Nat.cast_prod, Real.log_prod (fun i _ => (Nat.cast_pos.mpr (p i).2.pos).ne')]
+  refine ⟨Finset.prod_pos (fun i _ => (p i).property.pos), ?_⟩
+  rw [Nat.cast_prod, Real.log_prod (fun i _ => (Nat.cast_pos.mpr (p i).property.pos).ne')]
   constructor
   · simpa using Finset.sum_le_sum (s := Finset.univ) (fun i _ => (h i).1)
   · simpa using Finset.sum_le_sum (s := Finset.univ) (fun i _ => (h i).2)
@@ -570,8 +570,9 @@ public theorem Supply.assemblyStep (primes : Windows) : Supply := by
     rw [pow_mul] at hS
     exact hcard.trans ((Nat.pow_le_pow_left hm.b_high _).trans hS)
   obtain ⟨f⟩ := Function.Embedding.nonempty_of_card_le hr
-  let p i := (f i).1
-  obtain ⟨K,hK⟩ := Board.allocate hL hm p (fun i => (hp _ (f i).2).1)
-  exact ⟨I,inferInstance,p,K, Subtype.val_injective.comp f.injective, fun i => hp _ (f i).2, hK⟩
+  let p i := (f i).val
+  obtain ⟨K,hK⟩ := Board.allocate hL hm p (fun i => (hp _ (f i).property).1)
+  exact ⟨I,inferInstance,p,K, Subtype.val_injective.comp f.injective, fun i => hp _ (f i).property,
+      hK⟩
 
 end OAI.NumberTheory.Transcendence.Exponential.Probe

@@ -30,7 +30,7 @@ def top (n : ℕ) : C(Disk n,I × Disk n) :=
 
 /-- Map the top of the cylinder to the corner using the disk-prism retraction. -/
 def projected (n : ℕ) : C(Disk n,I × Disk n) :=
-  ⟨fun z => (retract n (1,z)).val, continuous_subtype_val.comp
+  ⟨fun z => (retract n (1,z)).val, continuous_subtypeVal.comp
     ((retract n).continuous.comp (continuous_const.prodMk continuous_id))⟩
 
 theorem projected_rim (z : Disk n) (hz : ‖z.val‖ = 1) :

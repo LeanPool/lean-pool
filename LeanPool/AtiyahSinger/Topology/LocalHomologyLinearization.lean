@@ -189,7 +189,7 @@ theorem relativeSingularHomologyMap_eq_derivative
       (⟨fun v : U ↦ f v.val - f 0, hf.domRestrict.sub continuous_const⟩ : C(U, W))
       (A := Set.ofPred (fun v : U ↦ v.val ≠ 0)) (B := Set.ofPred (fun w : W ↦ w ≠ 0))
       (fun v hv ↦ sub_ne_zero.mpr (hinj v.val v.property hv)) k =
-        relativeSingularHomologyMap R (⟨Subtype.val, continuous_subtype_val⟩ : C(U, V))
+        relativeSingularHomologyMap R (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, V))
           (A := Set.ofPred (fun v : U ↦ v.val ≠ 0)) (B := Set.ofPred (fun v : V ↦ v ≠ 0))
           (fun _ hv ↦ hv) k ≫
             relativeSingularHomologyMap R (⟨e, e.continuous⟩ : C(V, W))
@@ -205,7 +205,7 @@ theorem relativeSingularHomologyMap_eq_derivative
   let F : C(U, W) := ⟨fun v ↦ f v.val - f 0, hf.domRestrict.sub continuous_const⟩
   have hF : Set.MapsTo F A {w | w ≠ 0} :=
     fun v hv ↦ sub_ne_zero.mpr (hinj v.val v.property hv)
-  let i : C(U, V) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(U, V) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hi : Set.MapsTo i A {v | v ≠ 0} := fun _ hv ↦ hv
   let g : C(V, W) := ⟨e, e.continuous⟩
   have hg : Set.MapsTo g {v | v ≠ 0} {w | w ≠ 0} :=
@@ -214,7 +214,7 @@ theorem relativeSingularHomologyMap_eq_derivative
   -- Excision makes the smaller ball inclusion cancellable on the same local pair.
   have hjopen : Topology.IsOpenEmbedding j :=
     Topology.IsOpenEmbedding.inclusion hδU
-      (Metric.isOpen_ball.preimage continuous_subtype_val)
+      (Metric.isOpen_ball.preimage continuous_subtypeVal)
   have hjrange : Aᶜ ⊆ Set.range j := by
     intro v hv
     have hvzero : v.val = 0 := by simpa [A] using hv

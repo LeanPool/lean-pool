@@ -59,7 +59,7 @@ theorem measurableSet_powLocalTest (μ : PtNorm 1) (n : ℕ) (x : Vertex 1)
       Measurable fun ω => squareTime 1 x (K * r + 1) n s ω u v :=
     Measurable.iInf fun p => Measurable.iInf fun _ => (measurable_walkCost p).coe_nnreal_ennreal
   have hm (u v : Vertex 1) : Measurable (fun ω =>
-      |(squareTime 1 x (K * r + 1) n false ω u v).toReal - μ.1 (point v - point u)|) :=
+      |(squareTime 1 x (K * r + 1) n false ω u v).toReal - μ.val (point v - point u)|) :=
     continuous_abs.measurable.comp ((ht false u v).ennreal_toReal.sub_const _)
   have imp {a : Prop} {f : Config 1 → Prop} (hf : MeasurableSet {ω | f ω}) :
       MeasurableSet {ω | a → f ω} := by

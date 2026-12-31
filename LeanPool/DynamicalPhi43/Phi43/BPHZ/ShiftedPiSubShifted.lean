@@ -27,14 +27,14 @@ variable {N : ℕ} {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ} {κ : Kappa} {κbar
 
 theorem shiftedPi_sub_psiSq
     (SA : ShiftedPiSubAtoms.{u} N ρ ρ' κ κbar θ q C1 C2 Ci Cg S1 S2 Si Sg) (hq : 1 ≤ q)
-    (hκb : κbar ≤ κ.1 / 2) {B : ℝ} :
+    (hκb : κbar ≤ κ.val / 2) {B : ℝ} :
     PiShiftSubBound.{u} N ρ ρ' κ κbar θ q .psiSq B (S1 + parabolicSemigroup.momentConst 0) := by
   refine PiShiftSubBound.of_shiftMom ?_
   intro Ω _ P W ε ε' ξ ξ' c c' hc hc' hW hε hε' hξ hξ' hgr hgr' t ht x
   have := hW.isProbabilityMeasure
   have ht0 : 0 < t := ht.1
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   have hM0 := parabolicSemigroup.momentConst_nonneg 0
   have hS1 := SA.nonneg.1
   have hε0 : 0 < ε := hε.1
@@ -77,8 +77,8 @@ theorem shiftedPi_sub_psiCube
   refine PiShiftSubBound.of_shiftMom ?_
   intro Ω _ P W ε ε' ξ ξ' c c' hc hc' hW hε hε' hξ hξ' hgr hgr' t ht x
   have ht0 : 0 < t := ht.1
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   have hS1 := SA.nonneg.1
   have hC1 := SA.left.nonneg.1
   have hmx : 0 ≤ (max ε ε') ^ θ := Real.rpow_nonneg (le_max_of_le_left hε.1.le) _
@@ -126,15 +126,15 @@ theorem shiftedPi_sub_psiCube
 
 theorem shiftedPi_sub_psiSqX
     (SA : ShiftedPiSubAtoms.{u} N ρ ρ' κ κbar θ q C1 C2 Ci Cg S1 S2 Si Sg) (hq : 1 ≤ q)
-    (hκb : κbar ≤ κ.1 / 2) {B : ℝ} (k : Fin 3) :
+    (hκb : κbar ≤ κ.val / 2) {B : ℝ} (k : Fin 3) :
     PiShiftSubBound.{u} N ρ ρ' κ κbar θ q (.psiSqX k) B
       (S1 + parabolicSemigroup.momentConst 1) := by
   refine PiShiftSubBound.of_shiftMom ?_
   intro Ω _ P W ε ε' ξ ξ' c c' hc hc' hW hε hε' hξ hξ' hgr hgr' t ht x
   have := hW.isProbabilityMeasure
   have ht0 : 0 < t := ht.1
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   have hM1 := parabolicSemigroup.momentConst_nonneg 1
   have hS1 := SA.nonneg.1
   have hmx : 0 ≤ (max ε ε') ^ θ := Real.rpow_nonneg (le_max_of_le_left hε.1.le) _

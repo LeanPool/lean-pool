@@ -96,22 +96,25 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Measurable
 omit [MeasurableSpace E] [BorelSpace E] in
 theorem commStep_fb (h : CommHyp b Hc I k p M Bb) {ρ : ℝ} (hρ : 0 < ρ) (s : ↥I) (j : Fin 2)
     (l a' : ℕ) (hal : a' < l) (hlp : l ≤ p) :
-    ((TorusAdj.commStep (E := E) (Hc s.1) (h.cov s.1 s.2) b s.1 j k (k + 2 * p) (k + 2 * p + 3)
-      p 1 l a' hal hlp (by omega) (by omega) (h.smooth s.1 s.2) (h.periodic s.1 s.2) Bb
-      (h.drift s.1 s.2)).ofOrder (by omega : 2 * p + 1 - 1 = 2 * p)).FBound ρ
-      (fbCovConst ρ (Hc s.1) (k + 2 * p) ^ (l - 1 - a') *
-        (fbMulConst ρ (commBound M Bb) (k + 2 * p) * fbCovConst ρ (Hc s.1) (k + 2 * p) ^ a')) :=
-  TorusAdj.FBound.ofOrder _ (TorusAdj.FBound.commStep hρ (Hc s.1) (h.cov s.1 s.2) b s.1 j k
-    (k + 2 * p) (k + 2 * p + 3) p 1 l a' hal hlp (by omega) (by omega) (h.smooth s.1 s.2)
-    (h.periodic s.1 s.2) Bb (h.drift s.1 s.2))
+    ((TorusAdj.commStep (E := E) (Hc s.val) (h.cov s.val s.property) b s.val j k (k + 2 * p)
+      (k + 2 * p + 3)
+      p 1 l a' hal hlp (by omega) (by omega) (h.smooth s.val s.property)
+        (h.periodic s.val s.property) Bb
+      (h.drift s.val s.property)).ofOrder (by omega : 2 * p + 1 - 1 = 2 * p)).FBound ρ
+      (fbCovConst ρ (Hc s.val) (k + 2 * p) ^ (l - 1 - a') *
+        (fbMulConst ρ (commBound M Bb) (k + 2 * p) * fbCovConst ρ (Hc s.val) (k + 2 * p) ^ a')) :=
+  TorusAdj.FBound.ofOrder _ (TorusAdj.FBound.commStep hρ (Hc s.val)
+    (h.cov s.val s.property) b s.val j k
+    (k + 2 * p) (k + 2 * p + 3) p 1 l a' hal hlp (by omega) (by omega) (h.smooth s.val s.property)
+    (h.periodic s.val s.property) Bb (h.drift s.val s.property))
 
 omit [MeasurableSpace E] [BorelSpace E] in
 theorem commComp_fb (h : CommHyp b Hc I k p M Bb) {ρ : ℝ} (hρ : 0 < ρ) (s : ↥I) (j : Fin 2) :
     (commComp (E := E) h s j).FBound ρ
       (∑ l ∈ Finset.Icc 1 p, |((l.factorial : ℝ)⁻¹)| * ∑ a' ∈ Finset.range l,
-        fbCovConst ρ (Hc s.1) (k + 2 * p) ^ (l - 1 - a') *
+        fbCovConst ρ (Hc s.val) (k + 2 * p) ^ (l - 1 - a') *
           (fbMulConst ρ (commBound M Bb) (k + 2 * p) *
-            fbCovConst ρ (Hc s.1) (k + 2 * p) ^ a')) := by
+            fbCovConst ρ (Hc s.val) (k + 2 * p) ^ a')) := by
   unfold commComp
   refine TorusAdj.FBound.ofOp _ ?_
   refine TorusAdj.FBound.mono ?_ le_rfl le_rfl _
@@ -126,14 +129,14 @@ theorem commPrice : CommPriceStatement := by
   intro E _ _ _ _ _ _ b Hc I k p ρ ω a B₀ lam κ h hρ hω ha hB₀ hlam hu hst hκ s
   set Kc := k + 2 * p with hKc
   set Cc : ℝ := ∑ l ∈ Finset.Icc 1 p, |((l.factorial : ℝ)⁻¹)| * ∑ a' ∈ Finset.range l,
-    fbCovConst ρ (Hc s.1) Kc ^ (l - 1 - a') *
+    fbCovConst ρ (Hc s.val) Kc ^ (l - 1 - a') *
       (fbMulConst ρ (commBound (ω * ρ ^ 2) (driftB a B₀ lam)) Kc *
-        fbCovConst ρ (Hc s.1) Kc ^ a') with hCc
+        fbCovConst ρ (Hc s.val) Kc ^ a') with hCc
   have hcomp : ∀ j, (commComp (E := E) h s j).FBound ρ Cc := fun j => commComp_fb h hρ s j
   have hCc0 : 0 ≤ Cc := by
     have hm := commFbMul_nonneg (ρ := ρ) (ω := ω) (a := a) (B₀ := B₀) (lam := lam) Kc hρ hω ha hB₀
       hlam
-    have hc := fbCovConst_nonneg hρ (Hc s.1) Kc
+    have hc := fbCovConst_nonneg hρ (Hc s.val) Kc
     exact Finset.sum_nonneg fun l _ => mul_nonneg (abs_nonneg _) (Finset.sum_nonneg fun a' _ =>
       mul_nonneg (pow_nonneg hc _) (mul_nonneg hm (pow_nonneg hc _)))
   have hvec : (commVec (E := E) h s).FBound ρ (∑ _j : Fin 2, 1 * Cc) := by
@@ -149,16 +152,16 @@ theorem commPrice : CommPriceStatement := by
     refine Finset.sum_le_sum fun l _ => ?_
     have hf : (0 : ℝ) ≤ ((l.factorial : ℝ))⁻¹ := by positivity
     rw [abs_of_nonneg hf]
-    calc (l.factorial : ℝ)⁻¹ * ∑ a' ∈ Finset.range l, fbCovConst ρ (Hc s.1) Kc ^ (l - 1 - a') *
+    calc (l.factorial : ℝ)⁻¹ * ∑ a' ∈ Finset.range l, fbCovConst ρ (Hc s.val) Kc ^ (l - 1 - a') *
           (fbMulConst ρ (commBound (ω * ρ ^ 2) (driftB a B₀ lam)) Kc *
-            fbCovConst ρ (Hc s.1) Kc ^ a')
+            fbCovConst ρ (Hc s.val) Kc ^ a')
         ≤ (l.factorial : ℝ)⁻¹ * (κ * ∑ a' ∈ Finset.range l,
             (((Kc : ℝ) ^ 2 * ω) ^ (l - 1 - a') * ((4 * ((Kc : ℝ) + 1) ^ 2 * 4 ^ Kc * ω) *
               ((Kc : ℝ) ^ 2 * ω) ^ a'))) := by
           refine mul_le_mul_of_nonneg_left ?_ hf
           rw [Finset.mul_sum]
           exact Finset.sum_le_sum fun a' _ =>
-            commStep_const_le Kc _ _ hρ hω ha hB₀ hlam hu hst (h.cov s.1 s.2)
+            commStep_const_le Kc _ _ hρ hω ha hB₀ hlam hu hst (h.cov s.val s.property)
       _ = κ * ((l.factorial : ℝ)⁻¹ * ∑ a' ∈ Finset.range l,
             (((Kc : ℝ) ^ 2 * ω) ^ (l - 1 - a') * ((4 * ((Kc : ℝ) + 1) ^ 2 * 4 ^ Kc * ω) *
               ((Kc : ℝ) ^ 2 * ω) ^ a'))) := by ring
@@ -960,7 +963,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Measurable
 
 theorem covBound_sub_continuous {I : Set ℝ} {Hc : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
     (hHc : ContinuousOn Hc I) (s0 : ↥I) :
-    Continuous (fun s : ↥I => 4 * covBound (Hc s.1 - Hc s0.1)) := by
+    Continuous (fun s : ↥I => 4 * covBound (Hc s.val - Hc s0.val)) := by
   unfold covBound
   refine continuous_const.mul (continuous_finsetSum _ fun i _ =>
     continuous_finsetSum _ fun j _ => ?_)
@@ -973,14 +976,16 @@ theorem commInner_adj_sub_le {b : ℝ → Vec 2 → Vec 2} {Hc : ℝ → Matrix 
     (hBb : ∀ s ∈ I, ∀ l ≤ Kc, ∀ x, ‖iteratedFDeriv ℝ (l + 1) (b s) x‖ ≤ Bb l)
     (K : ℕ) (hK : K + 0 ≤ Kc) (s s0 : ↥I) (Δ : Fin (K + 1) → ℝ)
     (hΔ : ∀ l : Fin (K + 1), ∀ x, ‖coefficientDerivativeArray
-      (fun y => commPrimalMap E (Hc s.1) j (fderiv ℝ (b s.1) y) -
-        commPrimalMap E (Hc s0.1) j (fderiv ℝ (b s0.1) y)) l.val x‖ ≤ Δ l) :
-    ‖(TorusAdj.commInner (E := E) b (Hc s.1) (hM s.1 s.2) s.1 j R Kc Q hQR hQK (hb s.1 s.2)
-        (hp s.1 s.2) Bb (hBb s.1 s.2)).adj K hK -
-      (TorusAdj.commInner (E := E) b (Hc s0.1) (hM s0.1 s0.2) s0.1 j R Kc Q hQR hQK
-        (hb s0.1 s0.2) (hp s0.1 s0.2) Bb (hBb s0.1 s0.2)).adj K hK‖ ≤ mulConstK K Δ :=
-  mulLip (fun y => commPrimalMap E (Hc s.1) j (fderiv ℝ (b s.1) y))
-    (fun y => commPrimalMap E (Hc s0.1) j (fderiv ℝ (b s0.1) y)) _ _ _ _ _ _ Δ hΔ
+      (fun y => commPrimalMap E (Hc s.val) j (fderiv ℝ (b s.val) y) -
+        commPrimalMap E (Hc s0.val) j (fderiv ℝ (b s0.val) y)) l.val x‖ ≤ Δ l) :
+    ‖(TorusAdj.commInner (E := E) b (Hc s.val) (hM s.val s.property) s.val j R Kc Q hQR hQK
+      (hb s.val s.property)
+        (hp s.val s.property) Bb (hBb s.val s.property)).adj K hK -
+      (TorusAdj.commInner (E := E) b (Hc s0.val) (hM s0.val s0.property) s0.val j R Kc Q hQR hQK
+        (hb s0.val s0.property) (hp s0.val s0.property) Bb (hBb s0.val s0.property)).adj K hK‖
+          ≤ mulConstK K Δ :=
+  mulLip (fun y => commPrimalMap E (Hc s.val) j (fderiv ℝ (b s.val) y))
+    (fun y => commPrimalMap E (Hc s0.val) j (fderiv ℝ (b s0.val) y)) _ _ _ _ _ _ Δ hΔ
 
 /-- **Continuity of the inner commutator coefficient family.** -/
 theorem commInner_adjCont {b : ℝ → Vec 2 → Vec 2} {Hc : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {I : Set ℝ}
@@ -990,49 +995,50 @@ theorem commInner_adjCont {b : ℝ → Vec 2 → Vec 2} {Hc : ℝ → Matrix (Fi
     (hBb : ∀ s ∈ I, ∀ l ≤ Kc, ∀ x, ‖iteratedFDeriv ℝ (l + 1) (b s) x‖ ≤ Bb l)
     (hHc : ContinuousOn Hc I) (hT : TimeCont b I Kc) :
     AdjCont2 (T := fun s : ↥I => fun (φ : Vec 2 → PiLp 2 (fun _ : Fin 2 => E)) (x : Vec 2) =>
-        commFluxMap E (Hc s.1) j (fderiv ℝ (b s.1) x) (φ x)) (m := 0) (R := R) (Kc := Kc)
+        commFluxMap E (Hc s.val) j (fderiv ℝ (b s.val) x) (φ x)) (m := 0) (R := R) (Kc := Kc)
       (C := fun _ => mulConst (commBound M Bb) Kc)
-      (fun s : ↥I => TorusAdj.commInner (E := E) b (Hc s.1) (hM s.1 s.2) s.1 j R Kc Q hQR
-        hQK (hb s.1 s.2) (hp s.1 s.2) Bb (hBb s.1 s.2)) := by
+      (fun s : ↥I => TorusAdj.commInner (E := E) b (Hc s.val)
+        (hM s.val s.property) s.val j R Kc Q hQR
+        hQK (hb s.val s.property) (hp s.val s.property) Bb (hBb s.val s.property)) := by
   intro K hK
   apply (Metric.continuous_iff (α := ↥I)
     (β := TorusHk (K + 0) E →L[ℝ] TorusHk K (PiLp 2 fun _ : Fin 2 => E))).2
   intro s0 ε hε
   have hKc : K ≤ Kc := by omega
   set c1 : ℝ := mulConstK K (fun l : Fin (K + 1) => 4 ^ l.val * Bb l.val) with hc1
-  set p0 : ℝ := 4 * covBound (Hc s0.1) with hp0
+  set p0 : ℝ := 4 * covBound (Hc s0.val) with hp0
   set c2 : ℝ := mulConstK K (fun l : Fin (K + 1) => 4 ^ l.val * p0) with hc2
   have hη : 0 < ε / (2 * (|c1| + 1)) := by positivity
   have hε' : 0 < ε / (2 * (|c2| + 1)) := by positivity
   obtain ⟨δ1, hδ1, h1⟩ := Metric.continuous_iff.mp (covBound_sub_continuous hHc s0) s0 _ hη
-  obtain ⟨δ2, hδ2, h2⟩ := hT s0.1 s0.2 _ hε'
+  obtain ⟨δ2, hδ2, h2⟩ := hT s0.val s0.property _ hε'
   refine ⟨min δ1 δ2, lt_min hδ1 hδ2, fun s hs => ?_⟩
   have hs1 : dist s s0 < δ1 := lt_of_lt_of_le hs (min_le_left _ _)
-  have hs2 : |s.1 - s0.1| < δ2 := by
+  have hs2 : |s.val - s0.val| < δ2 := by
     have := lt_of_lt_of_le hs (min_le_right _ _)
     rwa [Subtype.dist_eq, Real.dist_eq] at this
-  have hη0 : 0 ≤ 4 * covBound (Hc s.1 - Hc s0.1) := by
-    have := covBound_nonneg (Hc s.1 - Hc s0.1)
+  have hη0 : 0 ≤ 4 * covBound (Hc s.val - Hc s0.val) := by
+    have := covBound_nonneg (Hc s.val - Hc s0.val)
     positivity
-  have hηlt : 4 * covBound (Hc s.1 - Hc s0.1) < ε / (2 * (|c1| + 1)) := by
+  have hηlt : 4 * covBound (Hc s.val - Hc s0.val) < ε / (2 * (|c1| + 1)) := by
     have := h1 s hs1
-    have h0 : 4 * covBound (Hc s0.1 - Hc s0.1) = 0 := by simp [covBound]
+    have h0 : 4 * covBound (Hc s0.val - Hc s0.val) = 0 := by simp [covBound]
     rwa [h0, Real.dist_eq, sub_zero, abs_of_nonneg hη0] at this
-  set η0 : ℝ := 4 * covBound (Hc s.1 - Hc s0.1) with hη0def
+  set η0 : ℝ := 4 * covBound (Hc s.val - Hc s0.val) with hη0def
   set ε' : ℝ := ε / (2 * (|c2| + 1)) with hε'def
   let Δ : Fin (K + 1) → ℝ := fun l => η0 * (4 ^ l.val * Bb l.val) + ε' * (4 ^ l.val * p0)
   have hΔ : ∀ l : Fin (K + 1), ∀ x, ‖coefficientDerivativeArray
-      (fun y => commPrimalMap E (Hc s.1) j (fderiv ℝ (b s.1) y) -
-        commPrimalMap E (Hc s0.1) j (fderiv ℝ (b s0.1) y)) l.val x‖ ≤ Δ l := by
+      (fun y => commPrimalMap E (Hc s.val) j (fderiv ℝ (b s.val) y) -
+        commPrimalMap E (Hc s0.val) j (fderiv ℝ (b s0.val) y)) l.val x‖ ≤ Δ l := by
     intro l x
     have hl : l.val ≤ Kc := by have := l.isLt; omega
     have hlQ : l.val + 1 ≤ Q := by omega
-    have hf : ContDiff ℝ ((l.val + 1 : ℕ) : WithTop ℕ∞) (b s.1) :=
-      (hb s.1 s.2).of_le (by exact_mod_cast hlQ)
-    have hg : ContDiff ℝ ((l.val + 1 : ℕ) : WithTop ℕ∞) (b s0.1) :=
-      (hb s0.1 s0.2).of_le (by exact_mod_cast hlQ)
-    refine (commInner_diff_bound (E := E) (Hc s.1) (Hc s0.1) j l.val hf hg x
-      (hBb s.1 s.2 l.val hl x) (h2 s.1 s.2 hs2 l.val hl x)).trans (le_of_eq ?_)
+    have hf : ContDiff ℝ ((l.val + 1 : ℕ) : WithTop ℕ∞) (b s.val) :=
+      (hb s.val s.property).of_le (by exact_mod_cast hlQ)
+    have hg : ContDiff ℝ ((l.val + 1 : ℕ) : WithTop ℕ∞) (b s0.val) :=
+      (hb s0.val s0.property).of_le (by exact_mod_cast hlQ)
+    refine (commInner_diff_bound (E := E) (Hc s.val) (Hc s0.val) j l.val hf hg x
+      (hBb s.val s.property l.val hl x) (h2 s.val s.property hs2 l.val hl x)).trans (le_of_eq ?_)
     simp only [Δ, hη0def]
     ring
   rw [show ∀ x y : TorusHk (K + 0) E →L[ℝ] TorusHk K (PiLp 2 fun _ : Fin 2 => E), dist x y = ‖x -
@@ -1057,18 +1063,20 @@ theorem commStep_adjCont {b : ℝ → Vec 2 → Vec 2} {Hc : ℝ → Matrix (Fin
     (hp : ∀ s ∈ I, AVenhance.IsZ2Periodic (b s))
     (hBb : ∀ s ∈ I, ∀ l ≤ Kc, ∀ x, ‖iteratedFDeriv ℝ (l + 1) (b s) x‖ ≤ Bb l)
     (hHc : ContinuousOn Hc I) (hT : TimeCont b I Kc) :
-    AdjCont2 (T := fun s : ↥I => commStepOp (E := E) b s.1 (Hc s.1) j (l - 1 - a) a)
+    AdjCont2 (T := fun s : ↥I => commStepOp (E := E) b s.val (Hc s.val) j (l - 1 - a) a)
       (m := 2 * p + D - 1) (R := R) (Kc := Kc)
       (C := fun _ => M ^ (l - 1 - a) * (mulConst (commBound M Bb) Kc * M ^ a))
-      (fun s : ↥I => TorusAdj.commStep (E := E) (Hc s.1) (hM s.1 s.2) b s.1 j R Kc Q p D l a hal
-        hlp hQR hQK (hb s.1 s.2) (hp s.1 s.2) Bb (hBb s.1 s.2)) := by
-  have hHs : Continuous (fun s : ↥I => Hc s.1) := hHc.domRestrict
+      (fun s : ↥I => TorusAdj.commStep (E := E) (Hc s.val)
+        (hM s.val s.property) b s.val j R Kc Q p D l a hal
+        hlp hQR hQK (hb s.val s.property) (hp s.val s.property) Bb (hBb s.val s.property)) := by
+  have hHs : Continuous (fun s : ↥I => Hc s.val) := hHc.domRestrict
   unfold TorusAdj.commStep
   exact AdjCont2.ofOp _ (AdjCont2.liftOrder _ (AdjCont2.comp
-    (covOp_adjCont_covIter (E := E) (H := fun s : ↥I => Hc s.1) hHs (fun s => hM s.1 s.2) _ _ _)
+    (covOp_adjCont_covIter (E := E) (H := fun s : ↥I => Hc s.val) hHs
+      (fun s => hM s.val s.property) _ _ _)
     (AdjCont2.comp (commInner_adjCont (E := E) j _ Kc Q (by omega) hQK hM hb hp hBb hHc hT)
-      (covOp_adjCont_covIter (E := PiLp 2 (fun _ : Fin 2 => E)) (H := fun s : ↥I => Hc s.1) hHs
-        (fun s => hM s.1 s.2) _ _ _) le_rfl le_rfl) le_rfl le_rfl))
+      (covOp_adjCont_covIter (E := PiLp 2 (fun _ : Fin 2 => E)) (H := fun s : ↥I => Hc s.val) hHs
+        (fun s => hM s.val s.property) _ _ _) le_rfl le_rfl) le_rfl le_rfl))
 
 end InnerCont
 

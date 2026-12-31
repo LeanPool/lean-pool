@@ -156,7 +156,7 @@ theorem isIntegral_phi (ι₀ : AlgebraicClosure ℚ →+* ℂ) (a : modularFunc
       Algebra.adjoin ℂ ({phi N ι₀ a} : Set (LaurentSeries ℂ)) :=
     ((phi N ι₀).comp (Algebra.adjoin (AlgebraicClosure ℚ) ({a} : Set (modularFunctionFieldBar
       N))).val.toRingHom).codRestrict
-      (Algebra.adjoin ℂ ({phi N ι₀ a} : Set (LaurentSeries ℂ))) (fun r => hmem r r.2)
+      (Algebra.adjoin ℂ ({phi N ι₀ a} : Set (LaurentSeries ℂ))) (fun r => hmem r r.property)
   refine IsIntegral.map_of_comp_eq ψ (phi N ι₀) ?_ hy
   ext r
   rfl
@@ -186,7 +186,7 @@ theorem solution (N : ℕ) [NeZero N] (m : ℕ) (hm : 1 ≤ m)
           ModularCurve.thetaL ℂ (ModularCurve.coeffEmb ℂ ModularCurve.jq) ^ m := by
   classical
   have hXmem : phi N ι₀ x ∈ laurentBaseChange ℂ (modularFunctionFieldFull N) :=
-    coeffMap_mem_laurentBaseChange_complex N ι₀ x.2
+    coeffMap_mem_laurentBaseChange_complex N ι₀ x.property
   have hJ : phi N ι₀ (jBar N) = coeffEmb ℂ jq := phi_jBar N ι₀
   have h1728 : phi N ι₀ (algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) 1728) =
       algebraMap ℂ (LaurentSeries ℂ) 1728 := by

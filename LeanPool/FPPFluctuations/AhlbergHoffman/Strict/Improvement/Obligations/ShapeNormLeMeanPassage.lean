@@ -45,7 +45,7 @@ theorem shapeNorm_le_meanPassage
     (hMoment : ∫⁻ t, (t : ℝ≥0∞) ^ p ∂F < ∞)
     (_hAtom : F {weightEssInf F} < (1 / 2 : ℝ≥0∞))
     (μ : PlaneNorm) (hμ : IsShapeNorm P μ) (z : ℤ × ℤ) :
-    μ.1 (toPlane z) ≤ (meanPassage P z).toReal := by
+    μ.val (toPlane z) ≤ (meanPassage P z).toReal := by
   have hF : Integrable (fun t : ℝ≥0 => (t : ℝ)) F := MI.integrable_weight_of_moment hp hMoment
   have hg : (meanPassage P z).toReal = meanPassageTime P z := by
     unfold meanPassage meanPassageTime

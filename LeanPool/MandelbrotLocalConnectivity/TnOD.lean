@@ -143,7 +143,7 @@ theorem simple (i : T.P) : SimpleTuning Rb (T.τ i) (T.period i) :=
           (Nat.zero_le _)⟩,
       ⟨?_, ?_⟩, fun y hy => ?_⟩
   · have hc : Continuous fun y : M => ((T.τ i y : M) : ℂ) :=
-      continuous_subtype_val.comp (T.cont i)
+      continuous_subtypeVal.comp (T.cont i)
     have h1 := map_mem_closure hc quarter_card (mapsTo_image _ _)
     refine closure_mono ?_ h1
     refine

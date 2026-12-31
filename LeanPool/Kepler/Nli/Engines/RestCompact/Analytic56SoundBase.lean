@@ -2329,36 +2329,32 @@ private theorem invUps3_enclosure_from_jet {b : CBox6} {box : SBox56} (hb : SBox
     hJO.hbb_mem hJO.hcb_mem hJO.hcc_mem
   exact ⟨hposAll, hJO, hbnd.1, hbnd.2.1, hbnd.2.2.1, hbnd.2.2.2⟩
 
-theorem invUps3_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
-    (i0 i1 i2 : Fin 6) (h01 : i0 ≠ i1) (h02 : i0 ≠ i2) (h12 : i1 ≠ i2)
-    {j : J3} {ivb p0 p1 p2 : SI}
-    (hres : invUps3 ((mkSBox56 b).w.get i0) ((mkSBox56 b).w.get i1) ((mkSBox56 b).w.get i2)
-      ((mkSBox56 b).c.get i0) ((mkSBox56 b).c.get i1) ((mkSBox56 b).c.get i2)
-      (ziInfA ((mkSBox56 b).c.get i0) ((mkSBox56 b).w.get i0))
-      (ziInfA ((mkSBox56 b).c.get i1) ((mkSBox56 b).w.get i1))
-      (ziInfA ((mkSBox56 b).c.get i2) ((mkSBox56 b).w.get i2))
-      (siMul56K ((mkSBox56 b).c.get i0) ((mkSBox56 b).c.get i0))
-      (siMul56K ((mkSBox56 b).c.get i1) ((mkSBox56 b).c.get i1))
-      (siMul56K ((mkSBox56 b).c.get i2) ((mkSBox56 b).c.get i2))
-      (siMul56K (ziInfA ((mkSBox56 b).c.get i0) ((mkSBox56 b).w.get i0)) (ziInfA ((mkSBox56 b).c.get
-        i0) ((mkSBox56 b).w.get i0)))
-      (siMul56K (ziInfA ((mkSBox56 b).c.get i1) ((mkSBox56 b).w.get i1)) (ziInfA ((mkSBox56 b).c.get
-        i1) ((mkSBox56 b).w.get i1)))
-      (siMul56K (ziInfA ((mkSBox56 b).c.get i2) ((mkSBox56 b).w.get i2)) (ziInfA ((mkSBox56 b).c.get
-        i2) ((mkSBox56 b).w.get i2)))
-      = some (j, ivb, p0, p1, p2)) :
-    (∀ x, boxMemV2 b x → 0 < ups3Fun i0 i1 i2 x) ∧
-    J3Encl b i0 i1 i2 (fun x => (ups3Fun i0 i1 i2 x)⁻¹) j ∧
-    (∀ x, boxMemV2 b x → siMem ivb ((ups3Fun i0 i1 i2 x)⁻¹)) ∧
-    (∀ x, boxMemV2 b x → siMem p0 (partial1 i0 (fun y => (ups3Fun i0 i1 i2 y)⁻¹) x)) ∧
+theorem invUps3_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) (i0 i1 i2 : Fin 6)
+    (h01 : i0 ≠ i1) (h02 : i0 ≠ i2) (h12 : i1 ≠ i2) {j : J3} {ivb p0 p1 p2 : SI} (hres : invUps3
+    ((mkSBox56 b).w.get i0) ((mkSBox56 b).w.get i1) ((mkSBox56 b).w.get i2)
+    ((mkSBox56 b).c.get i0) ((mkSBox56 b).c.get i1) ((mkSBox56 b).c.get i2)
+    (ziInfA ((mkSBox56 b).c.get i0) ((mkSBox56 b).w.get i0))
+    (ziInfA ((mkSBox56 b).c.get i1) ((mkSBox56 b).w.get i1))
+    (ziInfA ((mkSBox56 b).c.get i2) ((mkSBox56 b).w.get i2))
+    (siMul56K ((mkSBox56 b).c.get i0) ((mkSBox56 b).c.get i0))
+    (siMul56K ((mkSBox56 b).c.get i1) ((mkSBox56 b).c.get i1))
+    (siMul56K ((mkSBox56 b).c.get i2) ((mkSBox56 b).c.get i2)) (siMul56K
+    (ziInfA ((mkSBox56 b).c.get i0) ((mkSBox56 b).w.get i0))
+    (ziInfA ((mkSBox56 b).c.get i0) ((mkSBox56 b).w.get i0))) (siMul56K
+    (ziInfA ((mkSBox56 b).c.get i1) ((mkSBox56 b).w.get i1))
+    (ziInfA ((mkSBox56 b).c.get i1) ((mkSBox56 b).w.get i1))) (siMul56K
+    (ziInfA ((mkSBox56 b).c.get i2) ((mkSBox56 b).w.get i2))
+    (ziInfA ((mkSBox56 b).c.get i2) ((mkSBox56 b).w.get i2))) = some (j, ivb, p0, p1, p2)) :
+    (∀ x, boxMemV2 b x → 0 < ups3Fun i0 i1 i2 x) ∧ J3Encl b i0 i1 i2
+    (fun x => (ups3Fun i0 i1 i2 x)⁻¹) j ∧ (∀ x, boxMemV2 b x → siMem ivb ((ups3Fun i0 i1 i2 x)⁻¹))
+    ∧ (∀ x, boxMemV2 b x → siMem p0 (partial1 i0 (fun y => (ups3Fun i0 i1 i2 y)⁻¹) x)) ∧
     (∀ x, boxMemV2 b x → siMem p1 (partial1 i1 (fun y => (ups3Fun i0 i1 i2 y)⁻¹) x)) ∧
     (∀ x, boxMemV2 b x → siMem p2 (partial1 i2 (fun y => (ups3Fun i0 i1 i2 y)⁻¹) x)) := by
   set box := mkSBox56 b
   have hb : SBoxOk box b := mkSBox56_ok hv
   have hm := sBoxOk_mid_mem hb
   have hδ : ∀ x, boxMemV2 b x → ∀ k : Fin 6, |x k - boxMidV2 b k| ≤ (box.w.get k : ℝ) / (pSNat56 :
-    ℝ) :=
-    fun x hx => sBoxOk_delta_bound hb hx
+    ℝ) := fun x hx => sBoxOk_delta_bound hb hx
   have hY : ∀ x, boxMemV2 b x → ∀ k : Fin 6, siMem (ziInfA (box.c.get k) (box.w.get k)) (x k) :=
     fun x hx k => siMemZiInfA (hb.c_mem k) (hδ x hx k)
   have hX : ∀ x, boxMemV2 b x → ∀ k : Fin 6, siMem (siMul56K (ziInfA (box.c.get k) (box.w.get k))
@@ -2434,9 +2430,8 @@ theorem invUps3_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     rw [ups3Fun_p2 i0 i1 i2 h01 h02 h12]; simp only [h02.symm, h12.symm, h01.symm, ↓reduceIte]
     convert siMemDblK (siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ i1) (hY ξ hξ i2)))) using 1;
       ring
-  obtain ⟨hvb, hpa, hpb, hpc⟩ :=
-    threeCoordinateBounds hb i0 i1 i2 h01 h02 h12 hup_d2 hup_dep1 hup_dep2
-      hup_v hup_ga hup_gb hup_gc hup_haa hup_hab hup_hac hup_hbb hup_hbc hup_hcc
+  obtain ⟨hvb, hpa, hpb, hpc⟩ := threeCoordinateBounds hb i0 i1 i2 h01 h02 h12 hup_d2 hup_dep1
+    hup_dep2 hup_v hup_ga hup_gb hup_gc hup_haa hup_hab hup_hac hup_hbb hup_hbc hup_hcc
   have hopt_some : ∀ {α β : Type} {o : Option α} {f : α → Option β} {y : β},
       Option.rec none f o = some y → ∃ x, o = some x ∧ f x = some y := fun {α β o f y} h => by
     cases o with | none => cases h | some x => exact ⟨x, rfl, h⟩
@@ -2451,16 +2446,14 @@ theorem invUps3_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
   have hinv_d2 : ∀ x, boxMemV2 b x → ContDiffAt ℝ 2 (fun y => (ups3Fun i0 i1 i2 y)⁻¹) x := fun x hx
     =>
     (contDiffAt_inv ℝ (ne_of_gt (hposAll x hx))).comp x (hup_d2 x hx)
-  have hp1_eq : ∀ x, boxMemV2 b x → ∀ k,
-      partial1 k (fun y => (ups3Fun i0 i1 i2 y)⁻¹) x =
+  have hp1_eq : ∀ x, boxMemV2 b x → ∀ k, partial1 k (fun y => (ups3Fun i0 i1 i2 y)⁻¹) x =
         partial1 k (ups3Fun i0 i1 i2) x * -((ups3Fun i0 i1 i2 x)⁻¹ * (ups3Fun i0 i1 i2 x)⁻¹) := fun
           x hx k => by
     change partial1 k ((fun s : ℝ => s⁻¹) ∘ ups3Fun i0 i1 i2) x = _
     rw [partial1_comp (contDiffAt_inv (n := 1) ℝ (ne_of_gt (hposAll x hx)))
       ((hup_d2 x hx).of_le (show (1 : WithTop ℕ∞) ≤ 2 by norm_num)) k, deriv_inv_a (ne_of_gt
         (hposAll x hx)), mul_comm]
-  have hp2_eq : ∀ ξ, boxMemV2 b ξ → ∀ i j',
-      partial2 j' i (fun y => (ups3Fun i0 i1 i2 y)⁻¹) ξ =
+  have hp2_eq : ∀ ξ, boxMemV2 b ξ → ∀ i j', partial2 j' i (fun y => (ups3Fun i0 i1 i2 y)⁻¹) ξ =
         (partial1 j' (ups3Fun i0 i1 i2) ξ * (((ups3Fun i0 i1 i2 ξ)⁻¹ * (ups3Fun i0 i1 i2 ξ)⁻¹ *
           (ups3Fun i0 i1 i2 ξ)⁻¹) +
           ((ups3Fun i0 i1 i2 ξ)⁻¹ * (ups3Fun i0 i1 i2 ξ)⁻¹ * (ups3Fun i0 i1 i2 ξ)⁻¹))) * partial1 i
@@ -2494,23 +2487,20 @@ theorem invUps3_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     siAddK (siMul56K sb pb) (siMul56K hbb uFb), siAddK (siMul56K sa pc) (siMul56K hac uFb),
     siAddK (siMul56K sb pc) (siMul56K hbc uFb), siAddK (siMul56K sc pc) (siMul56K hcc uFb)⟩
   have huFv_m : siMem uFv (-((ups3Fun i0 i1 i2 (boxMidV2 b))⁻¹ * (ups3Fun i0 i1 i2 (boxMidV2 b))⁻¹))
-    :=
-    siMemNegK (siMemMul56K hiv hiv)
+    := siMemNegK (siMemMul56K hiv hiv)
   have hbm_all : ∀ ξ, boxMemV2 b ξ → siMem ib (ups3Fun i0 i1 i2 ξ)⁻¹ := fun ξ hξ =>
     (siMem_invPos56 hB_eq (hvb ξ hξ)).2
   have hh_mk : ∀ {a b' : Fin 6} {p1a p1b hij : SI},
       (∀ ξ, boxMemV2 b ξ → siMem p1a (partial1 a (ups3Fun i0 i1 i2) ξ)) →
       (∀ ξ, boxMemV2 b ξ → siMem p1b (partial1 b' (ups3Fun i0 i1 i2) ξ)) →
       (∀ ξ, boxMemV2 b ξ → siMem hij (partial2 a b' (ups3Fun i0 i1 i2) ξ)) →
-      ∀ ξ, boxMemV2 b ξ →
-        siMem (siAddK (siMul56K (siMul56K p1a uSb) p1b) (siMul56K hij uFb))
+      ∀ ξ, boxMemV2 b ξ → siMem (siAddK (siMul56K (siMul56K p1a uSb) p1b) (siMul56K hij uFb))
               (partial2 a b' (fun y => (ups3Fun i0 i1 i2 y)⁻¹) ξ) := by
     intro a b' p1a p1b hij hpa' hpb' hhij ξ hξ
     have hbm := hbm_all ξ hξ
     have hbm2 : siMem ib2 ((ups3Fun i0 i1 i2 ξ)⁻¹ * (ups3Fun i0 i1 i2 ξ)⁻¹) := siMemMul56K hbm hbm
     have huSb_m : siMem uSb (((ups3Fun i0 i1 i2 ξ)⁻¹ * (ups3Fun i0 i1 i2 ξ)⁻¹ * (ups3Fun i0 i1 i2
-      ξ)⁻¹) +
-        ((ups3Fun i0 i1 i2 ξ)⁻¹ * (ups3Fun i0 i1 i2 ξ)⁻¹ * (ups3Fun i0 i1 i2 ξ)⁻¹)) :=
+      ξ)⁻¹) + ((ups3Fun i0 i1 i2 ξ)⁻¹ * (ups3Fun i0 i1 i2 ξ)⁻¹ * (ups3Fun i0 i1 i2 ξ)⁻¹)) :=
       siMemDblK (siMemMul56K hbm2 hbm)
     have huFb_m : siMem uFb (-((ups3Fun i0 i1 i2 ξ)⁻¹ * (ups3Fun i0 i1 i2 ξ)⁻¹)) := siMemNegK hbm2
     rw [hp2_eq ξ hξ b' a]

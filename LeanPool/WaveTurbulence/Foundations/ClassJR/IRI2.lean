@@ -75,7 +75,7 @@ theorem enorm_prod3_le_lsum3 {f g h : ℝ → ℂ} (hf : ContDiff ℝ ∞ f)
     (c : ℕ) (x : Fin 3 → ℝ) :
     ‖iteratedFDeriv ℝ c (prod3 f g h) x‖ₑ ≤ lsum3 Ff Fg Fh c :=
   (enorm_iteratedFDeriv_prod3_le_rho hf hg hh hFf hFg hFh c x).trans
-    (mul_le_of_le_one_right bot_le (mul_le_one' (mul_le_one' (rho_le_one _) (rho_le_one _))
+    (mul_le_of_le_one_right bot_le (mul_le_one (mul_le_one (rho_le_one _) (rho_le_one _))
       (rho_le_one _)))
 
 /-- **`Γ` for a product coupling of Lemma 5.7**, with weight `wc ≤ W(q) V`. -/

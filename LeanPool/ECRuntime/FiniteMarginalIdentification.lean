@@ -89,9 +89,9 @@ def transitionHistoryHead {α : Type*} (t : ℕ)
 def transitionHistoryOfHeadTail {α : Type*} (t : ℕ)
     (z : α × FiniteTrajectory α t) : (i : Finset.Iic t) → α :=
   fun i =>
-    if hi : i.1 = 0 then z.1
-    else z.2 ⟨i.1 - 1, by
-      have hit : i.1 ≤ t := Finset.mem_Iic.mp i.2
+    if hi : i.val = 0 then z.1
+    else z.2 ⟨i.val - 1, by
+      have hit : i.val ≤ t := Finset.mem_Iic.mp i.property
       omega⟩
 
 @[simp] theorem transitionHistoryHead_ofHeadTail {α : Type*}
@@ -111,24 +111,24 @@ theorem transitionHistoryOfHeadTail_headTail {α : Type*}
     transitionHistoryOfHeadTail t
         (transitionHistoryHead t hist, transitionPrefixTail t hist) = hist := by
   funext i
-  by_cases hi : i.1 = 0
+  by_cases hi : i.val = 0
   · have hi' : i = ⟨0, Finset.mem_Iic.mpr (Nat.zero_le t)⟩ := by
       apply Subtype.ext
       exact hi
     rw [hi']
     simp [transitionHistoryOfHeadTail, transitionHistoryHead]
-  · have hipos : 0 < i.1 := Nat.pos_of_ne_zero hi
-    have hpredlt : i.1 - 1 < t := by
-      have hit : i.1 ≤ t := Finset.mem_Iic.mp i.2
+  · have hipos : 0 < i.val := Nat.pos_of_ne_zero hi
+    have hpredlt : i.val - 1 < t := by
+      have hit : i.val ≤ t := Finset.mem_Iic.mp i.property
       omega
     change
-      (if h : i.1 = 0 then transitionHistoryHead t hist
-       else transitionPrefixTail t hist ⟨i.1 - 1, hpredlt⟩) = hist i
+      (if h : i.val = 0 then transitionHistoryHead t hist
+       else transitionPrefixTail t hist ⟨i.val - 1, hpredlt⟩) = hist i
     rw [dite_eq_right hi]
     unfold transitionPrefixTail
     apply congrArg hist
     apply Subtype.ext
-    change i.1 - 1 + 1 = i.1
+    change i.val - 1 + 1 = i.val
     omega
 
 /-- Complete histories split canonically into their initial state and post-initial
@@ -218,8 +218,8 @@ theorem transitionPrefixMeasure_singleton_eq_finiteTrajectoryWeight
       by_cases hx : transitionHistoryHead 0 hist = x
       · have hhist : hist = Function.const (Finset.Iic (0 : ℕ)) x := by
           funext i
-          have hi : i.1 = 0 := by
-            have hit : i.1 ≤ 0 := Finset.mem_Iic.mp i.2
+          have hi : i.val = 0 := by
+            have hit : i.val ≤ 0 := Finset.mem_Iic.mp i.property
             omega
           have hi' : i =
               ⟨0, Finset.mem_Iic.mpr (Nat.zero_le 0)⟩ := by

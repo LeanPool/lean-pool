@@ -176,11 +176,6 @@ theorem marshalLoopOps_control_internal (n : ℕ) (store : Structured.Store)
     simp only [multiplied, Structured.Basic.exec]
     rw [Function.update_of_ne (by simp [stateScratchReg, addressReg])]
     exact hencodedBase
-  have hmultipliedValue : multiplied (valueReg n) =
-      based (valueReg n) + 1 := by
-    simp only [multiplied, Structured.Basic.exec]
-    rw [Function.update_of_ne (by simp [valueReg, addressReg])]
-    exact hencodedValue
   have hdestinationAddress : destinationAddressed (addressReg n) =
       store stateReg * (n + 2) + cellBase n := by
     simp [destinationAddressed, Structured.Basic.exec, hmultipliedAddress,
@@ -197,47 +192,23 @@ theorem marshalLoopOps_control_internal (n : ℕ) (store : Structured.Store)
     intro heq
     rw [hdestinationAddress] at heq
     omega
-  have hmultipliedState : multiplied stateReg = store stateReg := by
-    simp only [multiplied, Structured.Basic.exec]
-    rw [Function.update_of_ne (by simp [stateReg, addressReg])]
-    exact hencodedState
-  have hmultipliedZero : multiplied (zeroReg n) = 0 := by
-    simp only [multiplied, Structured.Basic.exec]
-    rw [Function.update_of_ne (by simp [zeroReg, addressReg])]
-    exact hencodedZero
-  have hmultipliedOne : multiplied (oneReg n) = 1 := by
-    simp only [multiplied, Structured.Basic.exec]
-    rw [Function.update_of_ne (by simp [oneReg, addressReg])]
-    exact hencodedOne
-  have hmultipliedCount : multiplied (tapeCountReg n) = n + 2 := by
-    simp only [multiplied, Structured.Basic.exec]
-    rw [Function.update_of_ne (by simp [tapeCountReg, addressReg])]
-    exact hencodedCount
+  have haddressedApply (reg : ℕ) (hne : reg ≠ addressReg n) :
+      destinationAddressed reg = encoded reg := by
+    simp only [destinationAddressed, multiplied, Structured.Basic.exec,
+      Function.update_of_ne hne]
   have haddressedState : destinationAddressed stateReg = store stateReg := by
-    simp only [destinationAddressed, Structured.Basic.exec]
-    rw [Function.update_of_ne (by simp [stateReg, addressReg])]
-    exact hmultipliedState
+    rw [haddressedApply stateReg (by simp [stateReg, addressReg]), hencodedState]
   have haddressedZero : destinationAddressed (zeroReg n) = 0 := by
-    simp only [destinationAddressed, Structured.Basic.exec]
-    rw [Function.update_of_ne (by simp [zeroReg, addressReg])]
-    exact hmultipliedZero
+    rw [haddressedApply (zeroReg n) (by simp [zeroReg, addressReg]), hencodedZero]
   have haddressedOne : destinationAddressed (oneReg n) = 1 := by
-    simp only [destinationAddressed, Structured.Basic.exec]
-    rw [Function.update_of_ne (by simp [oneReg, addressReg])]
-    exact hmultipliedOne
+    rw [haddressedApply (oneReg n) (by simp [oneReg, addressReg]), hencodedOne]
   have haddressedCount : destinationAddressed (tapeCountReg n) = n + 2 := by
-    simp only [destinationAddressed, Structured.Basic.exec]
-    rw [Function.update_of_ne (by simp [tapeCountReg, addressReg])]
-    exact hmultipliedCount
+    rw [haddressedApply (tapeCountReg n) (by simp [tapeCountReg, addressReg]), hencodedCount]
   have haddressedBase : destinationAddressed (stateScratchReg n) = cellBase n := by
-    simp only [destinationAddressed, Structured.Basic.exec]
-    rw [Function.update_of_ne (by simp [stateScratchReg, addressReg])]
-    exact hmultipliedBase
-  have haddressedValue : destinationAddressed (valueReg n) =
-      based (valueReg n) + 1 := by
-    simp only [destinationAddressed, Structured.Basic.exec]
-    rw [Function.update_of_ne (by simp [valueReg, addressReg])]
-    exact hmultipliedValue
+    rw [haddressedApply (stateScratchReg n) (by simp [stateScratchReg, addressReg]),
+      hencodedBase]
+  have haddressedValue : destinationAddressed (valueReg n) = based (valueReg n) + 1 := by
+    rw [haddressedApply (valueReg n) (by simp [valueReg, addressReg]), hencodedValue]
   have hstoredState : destinationStored stateReg = store stateReg := by
     rw [hstoredApply stateReg (by simp [stateReg, stateScratchReg]),
       haddressedState]

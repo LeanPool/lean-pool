@@ -121,10 +121,10 @@ def squareHomeomorph : CompleteErdos ≃ₜ CompleteErdos × CompleteErdos where
     · change Sum.elim x.1.val x.2.val
         (natSumNatEquivNat.symm (natSumNatEquivNat (Sum.inr i))) = x.2.val i
       simp
-  continuous_toFun := ((leftCLM.continuous.comp continuous_subtype_val).subtype_mk _).prodMk
-    ((rightCLM.continuous.comp continuous_subtype_val).subtype_mk _)
+  continuous_toFun := ((leftCLM.continuous.comp continuous_subtypeVal).subtype_mk _).prodMk
+    ((rightCLM.continuous.comp continuous_subtypeVal).subtype_mk _)
   continuous_invFun := continuous_induced_rng.mpr (mergeCLM.continuous.comp
-    ((continuous_subtype_val.comp continuous_fst).prodMk
-      (continuous_subtype_val.comp continuous_snd)))
+    ((continuous_subtypeVal.comp continuous_fst).prodMk
+      (continuous_subtypeVal.comp continuous_snd)))
 
 end TopologyByExample.CompleteErdos

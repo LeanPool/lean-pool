@@ -47,17 +47,17 @@ theorem adaptedSquareBasis_structure_height {H : ℕ} (hH : 1 ≤ H)
   · rw [F.adaptedSquareBasis_bracket_repr_inl, F.adaptedSquareBasis_inl, F.adaptedSquareBasis_inl]
     exact hc i j k
   · rw [F.adaptedSquareBasis_bracket_repr_inr, F.adaptedSquareBasis_inl, F.adaptedSquareBasis_inl]
-    simpa only [sub_self, map_zero, Finsupp.zero_apply] using rationalHeightLE_zero hH
+    simpa only [sub_self, map_zero, zero_apply] using rationalHeightLE_zero hH
   · rw [F.adaptedSquareBasis_bracket_repr_inl, F.adaptedSquareBasis_inl, F.adaptedSquareBasis_inr]
-    simpa only [lie_zero, map_zero, Finsupp.zero_apply] using rationalHeightLE_zero hH
+    simpa only [lie_zero, map_zero, zero_apply] using rationalHeightLE_zero hH
   · rw [F.adaptedSquareBasis_bracket_repr_inr, F.adaptedSquareBasis_inl, F.adaptedSquareBasis_inr]
     simpa only [lie_zero, sub_zero] using hc i j.val k.val
   · rw [F.adaptedSquareBasis_bracket_repr_inl, F.adaptedSquareBasis_inr, F.adaptedSquareBasis_inl]
-    simpa only [zero_lie, map_zero, Finsupp.zero_apply] using rationalHeightLE_zero hH
+    simpa only [zero_lie, map_zero, zero_apply] using rationalHeightLE_zero hH
   · rw [F.adaptedSquareBasis_bracket_repr_inr, F.adaptedSquareBasis_inr, F.adaptedSquareBasis_inl]
     simpa only [zero_lie, sub_zero] using hc i.val j k.val
   · rw [F.adaptedSquareBasis_bracket_repr_inl, F.adaptedSquareBasis_inr, F.adaptedSquareBasis_inr]
-    simpa only [lie_zero, map_zero, Finsupp.zero_apply] using rationalHeightLE_zero hH
+    simpa only [lie_zero, map_zero, zero_apply] using rationalHeightLE_zero hH
   · rw [F.adaptedSquareBasis_bracket_repr_inr, F.adaptedSquareBasis_inr, F.adaptedSquareBasis_inr]
     simpa only [lie_zero, sub_zero] using hc i.val j.val k.val
 

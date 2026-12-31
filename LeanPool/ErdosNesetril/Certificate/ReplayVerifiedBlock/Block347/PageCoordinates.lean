@@ -30,9 +30,9 @@ namespace EN.Certificate.ReplayFlagActions.Block347
 
 open EN.Certificate.ReplayGluingRows.Block347 VerifiedFlagAction
 
-/-- The checked flag-pair orbit representatives in routing order. -/
-def representatives : Array (Representative block root flagsPresent) :=
-  (#[Representatives0000.representativesPart, Representatives0032.representativesPart,
+/-- Consecutive representative batches, part 0. -/
+def representativesChunk0 : Array (Array (Representative block root flagsPresent)) := #[
+  Representatives0000.representativesPart, Representatives0032.representativesPart,
     Representatives0064.representativesPart, Representatives0096.representativesPart,
     Representatives0128.representativesPart, Representatives0160.representativesPart,
     Representatives0192.representativesPart, Representatives0224.representativesPart,
@@ -222,8 +222,12 @@ def representatives : Array (Representative block root flagsPresent) :=
     Representatives11968.representativesPart, Representatives12000.representativesPart,
     Representatives12032.representativesPart, Representatives12064.representativesPart,
     Representatives12096.representativesPart, Representatives12128.representativesPart,
-    Representatives12160.representativesPart, Representatives12192.representativesPart,
-    Representatives12224.representativesPart, Representatives12256.representativesPart,
+    Representatives12160.representativesPart, Representatives12192.representativesPart
+]
+
+/-- Consecutive representative batches, part 1. -/
+def representativesChunk1 : Array (Array (Representative block root flagsPresent)) := #[
+  Representatives12224.representativesPart, Representatives12256.representativesPart,
     Representatives12288.representativesPart, Representatives12320.representativesPart,
     Representatives12352.representativesPart, Representatives12384.representativesPart,
     Representatives12416.representativesPart, Representatives12448.representativesPart,
@@ -339,7 +343,12 @@ def representatives : Array (Representative block root flagsPresent) :=
     Representatives19456.representativesPart, Representatives19488.representativesPart,
     Representatives19520.representativesPart, Representatives19552.representativesPart,
     Representatives19584.representativesPart, Representatives19616.representativesPart,
-    Representatives19648.representativesPart]).flatten
+    Representatives19648.representativesPart
+]
+
+/-- The checked flag-pair orbit representatives in routing order. -/
+def representatives : Array (Representative block root flagsPresent) :=
+  (representativesChunk0 ++ representativesChunk1).flatten
 
 /-- The representative used as a default outside the stored coordinates. -/
 def fallbackRepresentative : Representative block root flagsPresent :=

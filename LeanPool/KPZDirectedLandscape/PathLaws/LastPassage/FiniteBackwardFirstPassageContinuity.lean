@@ -30,7 +30,7 @@ theorem backwardFirstPassage_eq_neg_lastPassage {k : ℕ}
   -- Negating every increment negates the objective on each identical tuple.
   have h (t : jumpSimplex k xy) :
       pathLength (negatedRows f) xy t = -pathLength f xy t := by
-    simp only [pathLength, negatedRows, ContinuousMap.neg_apply]
+    simp only [pathLength, negatedRows, neg_apply]
     rw [← Finset.sum_neg_distrib]
     apply Finset.sum_congr rfl
     intro j hj
@@ -80,7 +80,7 @@ theorem backwardFirstPassage_smul {k : ℕ} (f : RowProfiles k) (xy : TimeInterv
   -- Every admissible path length scales by the positive factor.
   have h (t : jumpSimplex k xy) :
       pathLength (fun j => c • f j) xy t = c * pathLength f xy t := by
-    simp only [pathLength, ContinuousMap.smul_apply]
+    simp only [pathLength, smul_apply]
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro j hj
@@ -112,10 +112,10 @@ theorem backwardFirstPassage_addCommon {k : ℕ} (f : RowProfiles k)
       unfold gapSum gap
       apply Finset.sum_congr rfl
       intro i hi
-      simp only [ContinuousMap.add_apply]
+      simp only [add_apply]
       ring
     rw [hg]
-    simp only [ContinuousMap.add_apply]
+    simp only [add_apply]
     ring
   -- The trajectory-independent additive term commutes with the attained infimum.
   obtain ⟨t, ht, hmin⟩ := backwardFirstPassage_attained f xy

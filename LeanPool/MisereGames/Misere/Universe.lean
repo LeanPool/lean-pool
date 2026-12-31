@@ -51,7 +51,7 @@ namespace Universe
 
 omit [Form G] in
 private theorem sInf_mem_of_forall_mem {IsAmbient : G → Prop} {S : Set (Set.Iic IsAmbient)}
-    {g : G} (hAmbient : IsAmbient g) (hS : ∀ A ∈ S, A.1 g) :
+    {g : G} (hAmbient : IsAmbient g) (hS : ∀ A ∈ S, A.val g) :
     ((sInf S : Set.Iic IsAmbient) : G → Prop) g := by
   simp_all only [
     Subtype.forall, Set.mem_Iic, Set.Iic.coe_sInf, inf_le_left, Pi.inf_apply, Std.le_refl,
@@ -61,7 +61,7 @@ private theorem sInf_mem_of_forall_mem {IsAmbient : G → Prop} {S : Set (Set.Ii
 omit [Form G] in
 private theorem mem_of_sInf_mem {IsAmbient : G → Prop} {S : Set (Set.Iic IsAmbient)}
     {A : Set.Iic IsAmbient} (hAS : A ∈ S) {g : G}
-    (hg : ((sInf S : Set.Iic IsAmbient) : G → Prop) g) : A.1 g := by
+    (hg : ((sInf S : Set.Iic IsAmbient) : G → Prop) g) : A.val g := by
   rw [Set.Iic.coe_sInf, Pi.inf_apply] at hg
   have hg' : sInf (Subtype.val '' S) g := hg.2
   simp only [sInf_apply, iInf_Prop_eq] at hg'
@@ -76,17 +76,17 @@ theorem sInf_closed (IsAmbient : G → Prop) [Universe IsAmbient IsAmbient]
     Universe IsAmbient ((sInf S : Set.Iic IsAmbient) : G → Prop) where
   has_add g h hg hh := by
     refine sInf_mem_of_forall_mem
-      (ClosedUnderAdd.has_add g h ((sInf S).2 g hg) ((sInf S).2 h hh)) ?_
+      (ClosedUnderAdd.has_add g h ((sInf S).property g hg) ((sInf S).property h hh)) ?_
     intro U hUS
     have : Universe IsAmbient (U : G → Prop) := hS U hUS
     exact ClosedUnderAdd.has_add g h (mem_of_sInf_mem hUS hg) (mem_of_sInf_mem hUS hh)
   has_option hg h := by
-    refine sInf_mem_of_forall_mem (Hereditary.has_option ((sInf S).2 _ hg) h) ?_
+    refine sInf_mem_of_forall_mem (Hereditary.has_option ((sInf S).property _ hg) h) ?_
     intro U hUS
     have : Universe IsAmbient (U : G → Prop) := hS U hUS
     exact Hereditary.has_option (mem_of_sInf_mem hUS hg) h
   neg_of hg := by
-    refine sInf_mem_of_forall_mem (ClosedUnderNeg.neg_of ((sInf S).2 _ hg)) ?_
+    refine sInf_mem_of_forall_mem (ClosedUnderNeg.neg_of ((sInf S).property _ hg)) ?_
     intro U hUS
     have : Universe IsAmbient (U : G → Prop) := hS U hUS
     exact ClosedUnderNeg.neg_of (mem_of_sInf_mem hUS hg)
@@ -103,7 +103,7 @@ theorem sInf_closed (IsAmbient : G → Prop) [Universe IsAmbient IsAmbient]
     have : Universe IsAmbient (U : G → Prop) := hS U hUS
     exact Universe.zero_mem IsAmbient (A := (U : G → Prop))
   isAmbient_of_mem hg :=
-    (sInf S).2 _ hg
+    (sInf S).property _ hg
 
 /--
 The closure operator for finding the universal closure of a given set (in the
@@ -140,7 +140,7 @@ theorem mem_closure_of_mem (IsAmbient : G → Prop) [Universe IsAmbient IsAmbien
 
 theorem closure_le_ambient (IsAmbient : G → Prop) [Universe IsAmbient IsAmbient]
     {A : G → Prop} (hA : A ≤ IsAmbient) : closure IsAmbient A hA ≤ IsAmbient :=
-  (closureBounded IsAmbient ⟨A, hA⟩).2
+  (closureBounded IsAmbient ⟨A, hA⟩).property
 
 instance closure_universe (IsAmbient : G → Prop) [Universe IsAmbient IsAmbient]
     {A : G → Prop} (hA : A ≤ IsAmbient) : Universe IsAmbient (closure IsAmbient A hA) := by

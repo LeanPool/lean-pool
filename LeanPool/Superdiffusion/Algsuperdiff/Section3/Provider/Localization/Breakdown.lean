@@ -1025,7 +1025,7 @@ private theorem frameLoadSqrt_fst (sigma : Observable.PositiveScalar)
     show Observable.isotropicComparatorMatrix (d := d) sigma =
       scalarMatrix (d := d) (sigma : ℝ) from rfl,
     Book.Ch05.Section57.constantFullBlockMatrixSqrt_scalarMatrix_eq_scalarFullBlockSqrt
-      (d := d) sigma.2]
+      (d := d) sigma.property]
   funext i
   simp [ofFullBlockVec, Matrix.mulVec_diagonal,
     Book.Ch05.Section56.scalarFullBlockSqrtDiag]
@@ -1039,7 +1039,7 @@ private theorem frameLoadSqrt_snd (sigma : Observable.PositiveScalar)
     show Observable.isotropicComparatorMatrix (d := d) sigma =
       scalarMatrix (d := d) (sigma : ℝ) from rfl,
     Book.Ch05.Section57.constantFullBlockMatrixSqrt_scalarMatrix_eq_scalarFullBlockSqrt
-      (d := d) sigma.2]
+      (d := d) sigma.property]
   funext i
   simp [ofFullBlockVec, Matrix.mulVec_diagonal,
     Book.Ch05.Section56.scalarFullBlockSqrtDiag]
@@ -1053,7 +1053,7 @@ private theorem frameLoadInvSqrt_fst (sigma : Observable.PositiveScalar)
     show Observable.isotropicComparatorMatrix (d := d) sigma =
       scalarMatrix (d := d) (sigma : ℝ) from rfl,
     Book.Ch05.Section57.constantFullBlockMatrixInvSqrt_scalarMatrix_eq_scalarFullBlockInvSqrt
-      (d := d) sigma.2]
+      (d := d) sigma.property]
   funext i
   simp [ofFullBlockVec, Matrix.mulVec_diagonal,
     Book.Ch04.scalarFullBlockInvSqrtDiag]
@@ -1067,7 +1067,7 @@ private theorem frameLoadInvSqrt_snd (sigma : Observable.PositiveScalar)
     show Observable.isotropicComparatorMatrix (d := d) sigma =
       scalarMatrix (d := d) (sigma : ℝ) from rfl,
     Book.Ch05.Section57.constantFullBlockMatrixInvSqrt_scalarMatrix_eq_scalarFullBlockInvSqrt
-      (d := d) sigma.2]
+      (d := d) sigma.property]
   funext i
   simp [ofFullBlockVec, Matrix.mulVec_diagonal,
     Book.Ch04.scalarFullBlockInvSqrtDiag]
@@ -1231,7 +1231,7 @@ theorem cutoffHomogenizationError_sq_ae_le_breakdown (M : ABKModel d) (m : ℤ)
   rw [homega]
   exact homogenizationErrorOnCube_sq_le_breakdown m
     (Cutoff.coefficientCutoffTriadicCoeffFamily M m omega)
-    (Observable.isotropicComparatorMatrix (Annealed.sigmaBar M m)) s.2 hs1
+    (Observable.isotropicComparatorMatrix (Annealed.sigmaBar M m)) s.property hs1
 
 end Carrier
 

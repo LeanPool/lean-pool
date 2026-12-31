@@ -151,7 +151,7 @@ private theorem pair_aemeasurable_cellDev {X : Setting.{u} 1} {M : ℝ}
   refine ⟨(M + 1) * R, ?_⟩
   rintro _ ⟨⟨a, b⟩, rfl⟩
   exact (pair_abs_dev_le hM hM₀ ω a b).trans
-    (mul_le_mul_of_nonneg_left (hR a a.2 b b.2) (by positivity))
+    (mul_le_mul_of_nonneg_left (hR a a.property b b.property) (by positivity))
 
 open IsotropicVariance.Infra.TimeConstant (setting_passTime_covariant) in
 private theorem pair_rotated_connection {X : Setting.{u} 1} {M t δ θ E : ℝ}
@@ -192,13 +192,13 @@ private theorem pair_rotated_connection {X : Setting.{u} 1} {M t δ θ E : ℝ}
     have h₁ := passTime_le_mul_dist hM hM₀ ω x (g z)
     have h₂ := abs_real_inner_le_norm (g z - x) e
     rw [he, mul_one, ← dist_eq_norm'] at h₂
-    have h₃ := mul_le_mul_of_nonneg_left (hR z z.2) hM₀
+    have h₃ := mul_le_mul_of_nonneg_left (hR z z.property) hM₀
     dsimp only [F]
-    linarith only [h₁, (abs_le.mp h₂).1, h₃, hR z z.2]
+    linarith only [h₁, (abs_le.mp h₂).1, h₃, hR z z.property]
   have hmeas : AEMeasurable (fun ω => ⨆ z : K, F ω z) X.P := by
     refine aemeasurable_iSup_of_continuous (fun ω => ?_) hb
       (fun z => ((aemeasurable_passTime x (g z)).sub_const _).sub_const E)
-    have hg' : Continuous (fun z : K => g z) := g.continuous.comp continuous_subtype_val
+    have hg' : Continuous (fun z : K => g z) := g.continuous.comp continuous_subtypeVal
     exact (((continuous_passTime hM ω).comp (continuous_const.prodMk hg')).sub
       ((hg'.sub continuous_const).inner continuous_const)).sub continuous_const
   let Z (ω : X.Ω) := max 0 (⨆ z : K, F ω z)
@@ -357,7 +357,7 @@ theorem isOs_cellDev_of_trialScale_of_connect (m M : ℝ)
       refine ciSup_le fun u => ciSup_le fun v => ?_
       obtain ⟨_, hex⟩ := profile_excess he hs₀ hc hrs
         (show 4 * (w / 2) ≤ s by linarith only [hthin, hs₀])
-        (hnearI u u.2) (hnearJ v v.2)
+        (hnearI u u.property) (hnearJ v v.property)
       have hcurve : 4 * (w / 2) ^ 2 / s = q := by
         rw [div_pow]
         rw [show 4 * (w ^ 2 / 2 ^ 2) = w ^ 2 by ring, hwsq, mul_div_cancel_left₀ _ hs₀.ne']
@@ -365,10 +365,10 @@ theorem isOs_cellDev_of_trialScale_of_connect (m M : ℝ)
       have hproj : ⟪(v : Pt 1) - u, e⟫ ≤ dist (u : Pt 1) v := by
         rw [dist_eq_norm']
         exact inner_le_norm he _
-      have h₁ := (hZa ω).2 u (hnearI u u.2)
-      have h₂ := (hZa' ω).2 u (hnearI u u.2)
-      have h₃ := (hZb ω).2 v (hnearJ v v.2)
-      have h₄ := (hZb' ω).2 v (hnearJ v v.2)
+      have h₁ := (hZa ω).2 u (hnearI u u.property)
+      have h₂ := (hZa' ω).2 u (hnearI u u.property)
+      have h₃ := (hZb ω).2 v (hnearJ v v.property)
+      have h₄ := (hZb' ω).2 v (hnearJ v v.property)
       rw [inner_neg_right, sub_neg_eq_add] at h₂ h₃
       have hdev := profile_pointwise hM ω hi hi' h₁ h₂ h₃ h₄ hex hproj
         (add_nonneg (hZa ω).1 hE) (add_nonneg (hZa' ω).1 hE)
@@ -388,7 +388,8 @@ theorem isOs_cellDev_of_trialScale_of_connect (m M : ℝ)
       (mul_le_mul_of_nonneg_right (le_max_right _ _) hq₀.le)
     unfold cellDev
     refine ciSup_le fun a => ciSup_le fun b => ?_
-    have hd := (hdist a a.2 b b.2).trans (show (1 + B) * s + w ≤ ((1 + B) * 128 + 1) * (128 * q) by
+    have hd := (hdist a a.property b b.property).trans (show (1 + B) * s + w ≤ ((1 + B) * 128 + 1) *
+        (128 * q) by
       calc
         (1 + B) * s + w ≤ (1 + B) * (128 * w) + w :=
           add_le_add_left (mul_le_mul_of_nonneg_left hsw (show 0 ≤ 1 + B by positivity)) w

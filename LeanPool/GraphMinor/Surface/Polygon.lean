@@ -214,9 +214,9 @@ theorem exists_polygon_map {K : Set ℂ} (hK : IsClosedDisc K) {m : ℕ} (hm : 0
   have hm' : (0 : ℝ) < m := by exact_mod_cast hm
   have hpi := Real.pi_pos
   let J := Icc (0 : ℝ) m
-  let q : J → Circle := fun x => Circle.exp (2 * Real.pi * x.1 / m)
+  let q : J → Circle := fun x => Circle.exp (2 * Real.pi * x.val / m)
   have hq : Continuous q := by fun_prop
-  have hcoe : ∀ x : J, (q x : ℂ) = per m x.1 := fun x => by
+  have hcoe : ∀ x : J, (q x : ℂ) = per m x.val := fun x => by
     simp only [q, per, cis', Circle.coe_exp]
   have : CompactSpace J := isCompact_iff_compactSpace.mp isCompact_Icc
   have hqs : Function.Surjective q := fun w => by
@@ -228,14 +228,15 @@ theorem exists_polygon_map {K : Set ℂ} (hK : IsClosedDisc K) {m : ℕ} (hm : 0
       rw [hw, one_mul]
       congr 1
       field_simp
-  have hqeq : ∀ x y : J, q x = q y → x.1 = y.1 ∨ (x.1 = 0 ∧ y.1 = m) ∨ (x.1 = m ∧ y.1 = 0) := by
+  have hqeq : ∀ x y : J, q x = q y → x.val = y.val ∨ (x.val = 0 ∧ y.val = m) ∨ (x.val = m ∧ y.val =
+      0) := by
     intro x y he
     obtain ⟨k, hk⟩ := Circle.exp_eq_exp.mp he
-    have h1 : x.1 = y.1 + k * m := by
+    have h1 : x.val = y.val + k * m := by
       field_simp at hk
       nlinarith
-    have hx := x.2
-    have hy := y.2
+    have hx := x.property
+    have hy := y.property
     have h2 : (-1 : ℝ) * m ≤ k * m := by nlinarith [hx.1, hy.2]
     have h3 : (k : ℝ) * m ≤ 1 * m := by nlinarith [hx.2, hy.1]
     have h4 : (-1 : ℝ) ≤ k := le_of_mul_le_mul_right h2 hm'
@@ -252,8 +253,8 @@ theorem exists_polygon_map {K : Set ℂ} (hK : IsClosedDisc K) {m : ℕ} (hm : 0
     · right; right
       push_cast at h1
       constructor <;> linarith [hx.2, hy.1]
-  let b : Circle → ℂ := fun w => β (Function.surjInv hqs w).1
-  have hbq : ∀ x : J, b (q x) = β x.1 := fun x => by
+  let b : Circle → ℂ := fun w => β (Function.surjInv hqs w).val
+  have hbq : ∀ x : J, b (q x) = β x.val := fun x => by
     have h1 := Function.surjInv_eq hqs (q x)
     rcases hqeq _ _ h1 with h2 | ⟨h2, h3⟩ | ⟨h2, h3⟩
     · simp only [b, h2]
@@ -261,26 +262,26 @@ theorem exists_polygon_map {K : Set ℂ} (hK : IsClosedDisc K) {m : ℕ} (hm : 0
     · simp only [b, h2, h3, h0]
   have hbc : Continuous b := by
     rw [(hq.isClosedMap.isQuotientMap hq hqs).continuous_iff]
-    have : b ∘ q = fun x : J => β x.1 := funext hbq
+    have : b ∘ q = fun x : J => β x.val := funext hbq
     rw [this]
-    exact hc.comp_continuous continuous_subtype_val fun x => x.2
+    exact hc.comp_continuous continuous_subtypeVal fun x => x.property
   have hbi : Function.Injective b := by
     intro w w' he
     obtain ⟨x, rfl⟩ := hqs w
     obtain ⟨y, rfl⟩ := hqs w'
     rw [hbq, hbq] at he
-    have key : ∀ z : J, ∃ z' : J, q z' = q z ∧ z'.1 < m := fun z => by
-      by_cases hz : z.1 < m
+    have key : ∀ z : J, ∃ z' : J, q z' = q z ∧ z'.val < m := fun z => by
+      by_cases hz : z.val < m
       · exact ⟨z, rfl, hz⟩
-      · have hzm : z.1 = m := le_antisymm z.2.2 (not_lt.mp hz)
+      · have hzm : z.val = m := le_antisymm z.property.2 (not_lt.mp hz)
         refine ⟨⟨0, le_rfl, hm'.le⟩, ?_, hm'⟩
         simp only [q, hzm]
         rw [show 2 * Real.pi * (m : ℝ) / m = 2 * Real.pi by field_simp, Circle.exp_two_pi]
         simp
     obtain ⟨x', e1, h1⟩ := key x
     obtain ⟨y', e2, h2⟩ := key y
-    have e3 : β x'.1 = β y'.1 := by rw [← hbq, ← hbq, e1, e2, hbq, hbq, he]
-    have e4 := hi ⟨x'.2.1, h1⟩ ⟨y'.2.1, h2⟩ e3
+    have e3 : β x'.val = β y'.val := by rw [← hbq, ← hbq, e1, e2, hbq, hbq, he]
+    have e4 := hi ⟨x'.property.1, h1⟩ ⟨y'.property.1, h2⟩ e3
     rw [← e1, ← e2, Subtype.ext e4]
   have hrange : range b = discBd K := by
     rw [← hr]
@@ -288,12 +289,12 @@ theorem exists_polygon_map {K : Set ℂ} (hK : IsClosedDisc K) {m : ℕ} (hm : 0
     constructor
     · rintro ⟨w, rfl⟩
       obtain ⟨x, rfl⟩ := hqs w
-      exact ⟨x.1, x.2, (hbq x).symm⟩
+      exact ⟨x.val, x.property, (hbq x).symm⟩
     · rintro ⟨x, hx, rfl⟩
       exact ⟨q ⟨x, hx⟩, hbq _⟩
   have hemb : IsEmbedding b := (hbc.isClosedEmbedding hbi).isEmbedding
   let e : Circle ≃ₜ discBd K := hemb.toHomeomorph.trans (Homeomorph.setCongr hrange)
-  have he : ∀ w, (e w).1 = b w := fun _ => rfl
+  have he : ∀ w, (e w).val = b w := fun _ => rfl
   obtain ⟨o, ho⟩ := exists_circle_sphere
   have hG : Nonempty (Circle ≃ₜ discBd K) := ⟨e⟩
   obtain ⟨h₀, k₀, m₀, hv₀⟩ := exists_bdMatch (o.symm.trans e)
@@ -302,7 +303,7 @@ theorem exists_polygon_map {K : Set ℂ} (hK : IsClosedDisc K) {m : ℕ} (hm : 0
   refine ⟨ψ, χ, mm, fun x hx => ?_⟩
   have h1 : per m x ∈ sphere (0 : ℂ) 1 := mem_sphere_zero_iff_norm.mpr (norm_per _ _)
   rw [hψ h1]
-  have h2 : (o (q ⟨x, hx⟩)).1 = per m x := by rw [ho, hcoe]
+  have h2 : (o (q ⟨x, hx⟩)).val = per m x := by rw [ho, hcoe]
   rw [← h2, hv₀]
   simp only [Homeomorph.trans_apply, Homeomorph.symm_apply_apply]
   rw [he, hbq]

@@ -816,8 +816,8 @@ word powers. -/
 noncomputable def oneSlotCover [Category.{v} A] [MonoidalCategory A] [Abelian A]
     {U Z : A} (ι : U ⟶ Z) (m : ℕ) :
     (⨁ fun w : {w : Fin m → Bool // popCount w = 1} =>
-        wordPow U Z m w.1) ⟶ tensorPow A Z m :=
-  biproduct.desc fun w => wordMap ι (𝟙 Z) m w.1
+        wordPow U Z m w.val) ⟶ tensorPow A Z m :=
+  biproduct.desc fun w => wordMap ι (𝟙 Z) m w.val
 
 /-- Each one-slot word map factors through the cover's image. -/
 private theorem factors_oneSlotCover
@@ -829,7 +829,7 @@ private theorem factors_oneSlotCover
   have h : wordMap ι (𝟙 Z) m w =
       biproduct.ι
         (fun w' : {w' : Fin m → Bool // popCount w' = 1} =>
-          wordPow U Z m w'.1) ⟨w, hw⟩ ≫ oneSlotCover ι m := by
+          wordPow U Z m w'.val) ⟨w, hw⟩ ≫ oneSlotCover ι m := by
     unfold oneSlotCover
     rw [biproduct.ι_desc]
   rw [h]
@@ -844,7 +844,7 @@ private theorem oneSlotCover_eq_sum
       ∑ w : {w : Fin m → Bool // popCount w = 1},
         biproduct.π
           (fun w' : {w' : Fin m → Bool // popCount w' = 1} =>
-            wordPow U Z m w'.1) w ≫ wordMap ι (𝟙 Z) m w.1 := by
+            wordPow U Z m w'.val) w ≫ wordMap ι (𝟙 Z) m w.val := by
   calc oneSlotCover ι m
       = 𝟙 _ ≫ oneSlotCover ι m := (Category.id_comp _).symm
     _ = (∑ w : {w : Fin m → Bool // popCount w = 1},
@@ -854,7 +854,7 @@ private theorem oneSlotCover_eq_sum
           (biproduct.π _ w ≫ biproduct.ι _ w) ≫ oneSlotCover ι m :=
         Preadditive.sum_comp _ _ _
     _ = ∑ w : {w : Fin m → Bool // popCount w = 1},
-          biproduct.π _ w ≫ wordMap ι (𝟙 Z) m w.1 :=
+          biproduct.π _ w ≫ wordMap ι (𝟙 Z) m w.val :=
         Finset.sum_congr rfl fun w _ => by
           rw [Category.assoc]
           exact congrArg (biproduct.π _ w ≫ ·) (biproduct.ι_desc _ _)
@@ -894,16 +894,16 @@ private theorem factors_oneSlotCover_whiskerRight
   rw [MonoidalCategory.comp_whiskerRight]
   refine Subobject.factors_of_factors_right _ ?_
   have hbase : (imageSubobject (oneSlotCover ι (m + 1))).Factors
-      (wordMap ι (𝟙 Z) (m + 1) (Fin.snoc w.1 false)) := by
+      (wordMap ι (𝟙 Z) (m + 1) (Fin.snoc w.val false)) := by
     refine factors_oneSlotCover ι (m + 1) _ ?_
-    rw [popCount_snoc, w.2]
+    rw [popCount_snoc, w.property]
     rfl
-  have hE : (wordMap ι (𝟙 Z) m w.1 ⊗ₘ 𝟙 Z) =
-      eqToHom (wordPow_snoc_false U Z m w.1).symm ≫
-        wordMap ι (𝟙 Z) (m + 1) (Fin.snoc w.1 false) :=
-    eq_cast_comp_of (wordPow_snoc_false U Z m w.1)
-      (wordPow_snoc_false U Z m w.1).symm _ _
-      (wordMap_snoc_false ι (𝟙 Z) m w.1)
+  have hE : (wordMap ι (𝟙 Z) m w.val ⊗ₘ 𝟙 Z) =
+      eqToHom (wordPow_snoc_false U Z m w.val).symm ≫
+        wordMap ι (𝟙 Z) (m + 1) (Fin.snoc w.val false) :=
+    eq_cast_comp_of (wordPow_snoc_false U Z m w.val)
+      (wordPow_snoc_false U Z m w.val).symm _ _
+      (wordMap_snoc_false ι (𝟙 Z) m w.val)
   rw [← MonoidalCategory.tensorHom_id, hE]
   exact Subobject.factors_of_factors_right _ hbase
 
@@ -1002,8 +1002,8 @@ theorem kernelSubobject_tensorPowMap_le
   rw [oneSlotCover_eq_sum]
   refine factors_sum _ fun w => ?_
   refine Subobject.factors_of_factors_right _ ?_
-  refine Subobject.finset_sup_factors ⟨w.1, ?_, ?_⟩
-  · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, w.2⟩
+  refine Subobject.finset_sup_factors ⟨w.val, ?_, ?_⟩
+  · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, w.property⟩
   · exact factors_self_imageSubobject _
 
 end WhiskerKernel

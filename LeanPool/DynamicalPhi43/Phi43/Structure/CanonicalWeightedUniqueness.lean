@@ -97,7 +97,7 @@ private theorem structureGroupMap_basis_eq_of_relevant_params
     (hCube : g.cPsiCube = h.cPsiCube)
     {τ : Symbol} (hτ : homogeneity κ τ < gamma κ) :
     structureGroupMap g (basis τ) = structureGroupMap h (basis τ) := by
-  have hk : κ.1 < (1 : ℝ) / 16 := by
+  have hk : κ.val < (1 : ℝ) / 16 := by
     simpa [kappa₀] using kappa_lt_kappa₀ κ
   cases τ with
   | one => simp [structureGroupMap_basis, structureBasisAction, primitiveAction]
@@ -190,12 +190,12 @@ private theorem moderate_gamma_map_single_eq
     (x y : ParabolicSpace) (τ : Symbol)
     (hτ : homogeneity κ τ < gamma κ) :
     Z.gammaMap x y (Pi.single τ 1) = Z'.gammaMap x y (Pi.single τ 1) := by
-  let g := Classical.choose (Z.gamma x y).2
-  let h := Classical.choose (Z'.gamma x y).2
+  let g := Classical.choose (Z.gamma x y).property
+  let h := Classical.choose (Z'.gamma x y).property
   have hg : phi43StructureGroupElement g = ↑(Z.gamma x y) :=
-    Classical.choose_spec (Z.gamma x y).2
+    Classical.choose_spec (Z.gamma x y).property
   have hh : phi43StructureGroupElement h = ↑(Z'.gamma x y) :=
-    Classical.choose_spec (Z'.gamma x y).2
+    Classical.choose_spec (Z'.gamma x y).property
   obtain ⟨hshift, hc, hgrad, hSq, hCube⟩ :=
     canonicalModels_relevant_parameters_eq_weighted
       N κ noise C Z Z' (isRenormalisedCanonicalModel_of_moderate N κ noise C hZ)

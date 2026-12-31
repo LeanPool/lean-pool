@@ -109,7 +109,7 @@ theorem exists_isStacking_of_saturated (hX : PolytopeSet X)
     have hsum : 0 ≤ ∑ᶠ K : {K : Face X // K.rank = 4},
         (((Nat.card {C : Face ((K : Face X) : Set E) // C.rank = 3} : ℤ) - 4) -
           (((extremePoints ℝ ((K : Face X) : Set E)).ncard : ℤ) - 4)) :=
-      finsum_nonneg fun K ↦ by have := hcon K.1 K.2; omega
+      finsum_nonneg fun K ↦ by have := hcon K.val K.property; omega
     rw [finsum_sub_distrib (Set.toFinite _) (Set.toFinite _),
       hX.finsum_natCard_rank_three_ridges h4, hX.finsum_ncard_extremePoints_ridges h4] at hsum
     have hg := hX.toricG2_nonneg (by omega)
@@ -151,7 +151,8 @@ theorem exists_isStacking_of_saturated (hX : PolytopeSet X)
       have h2 := natCard_facets_ge_ridge hX (k := 2) h4 Q hQ
       have h1 : Nat.card {F : Face X // Q ≤ F ∧ F.rank = 2 + 2} ≤ 1 :=
         Finite.card_le_one_iff_subsingleton.2 ⟨fun F F' ↦
-          Subtype.ext ((hcon F.1 F.2.1 F.2.2).trans (hcon F'.1 F'.2.1 F'.2.2).symm)⟩
+          Subtype.ext ((hcon F.val F.property.1 F.property.2).trans
+              (hcon F'.val F'.property.1 F'.property.2).symm)⟩
       omega
     refine ⟨G, hG, hQG, hGR, ?_⟩
     have hfin := (Q.isFaceOf.polytopeSet hX).extremePoints_finite

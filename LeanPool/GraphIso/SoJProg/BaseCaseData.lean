@@ -149,7 +149,7 @@ theorem colPart_decode (col : Array ℕ) :
   congr 1
   funext x
   rw [colBlkD, Array.getD_eq_getD_getElem?, List.getElem?_toArray, List.getElem?_map,
-    List.getElem?_range x.2]
+    List.getElem?_range x.isLt]
   ext y
   simp only [Option.map_some, Option.getD_some, mem_setOf, List.mem_filter, beq_iff_eq,
     Finset.mem_filter]
@@ -163,7 +163,7 @@ theorem baseLeaf_decode (hcs : CellsDistinct m cs) {js : List ℕ}
   congr 1
   funext x
   rw [nbrCode_decode hcs hjs, nbrCodeArrD, get, Array.getD_eq_getD_getElem?,
-    List.getElem?_toArray, List.getElem?_map, List.getElem?_range x.2]
+    List.getElem?_toArray, List.getElem?_map, List.getElem?_range x.isLt]
   rfl
 
 end Decode

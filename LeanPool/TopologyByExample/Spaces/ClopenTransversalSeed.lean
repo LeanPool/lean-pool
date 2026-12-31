@@ -63,7 +63,7 @@ def projection (x : Space) : Horizontal := x.val.1
 
 /-- The horizontal projection is continuous. -/
 theorem continuous_projection : Continuous projection :=
-  continuous_fst.comp continuous_subtype_val
+  continuous_fst.comp continuous_subtypeVal
 
 /-- The thinned seed sits in the unthinned seed. -/
 theorem thin_subset_carrier : data.thin ⊆ carrier := by
@@ -76,7 +76,7 @@ def thinInclusion (x : data.Space) : Space := ⟨x.val, thin_subset_carrier x.pr
 
 /-- The thinned-seed inclusion is continuous. -/
 theorem continuous_thinInclusion : Continuous thinInclusion :=
-  continuous_subtype_val.subtype_mk _
+  continuous_subtypeVal.subtype_mk _
 
 /-- There is an input level above the boundary avoiding every completed row. -/
 theorem exists_section_level : ∃ q : ℝ, rowHeight 0 < q ∧ q ∉ range rowHeight := by
@@ -100,7 +100,7 @@ def sectionInput (c : Horizontal) : ℝ × ℝ := (c, sectionLevel + cantorTilt 
 
 /-- The input graph is continuous. -/
 theorem continuous_sectionInput : Continuous sectionInput :=
-  continuous_subtype_val.prodMk (continuous_const.add continuous_cantorTilt)
+  continuous_subtypeVal.prodMk (continuous_const.add continuous_cantorTilt)
 
 /-- The input graph misses every singular center. -/
 theorem sectionInput_ne (c : Horizontal) (j : ℕ) : sectionInput c ≠ actualCenter j := by
@@ -245,7 +245,7 @@ def transversalHomeomorph : Horizontal ≃ₜ transversal where
     rw [← hc]
     rfl
   continuous_toFun := continuous_sectionMap.subtype_mk _
-  continuous_invFun := continuous_projection.comp continuous_subtype_val
+  continuous_invFun := continuous_projection.comp continuous_subtypeVal
 
 instance : Nonempty Space := ⟨thinInclusion (data.boundaryPort 0)⟩
 

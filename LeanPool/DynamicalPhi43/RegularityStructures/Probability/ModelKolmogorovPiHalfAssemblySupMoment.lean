@@ -77,7 +77,7 @@ theorem lintegral_piHalfRandomSup_pow_le {Ω : Type*} [MeasurableSpace Ω] {P : 
       have := lintegral_rescaled_pow_le (P := P) (R := R x.1 x.2.1 x.2.2)
         (piHalfScale_pos x.1) hK hC q (e := 𝒯.deg x.2.1 / parabolicSemigroup.order)
         (κ' := κ / parabolicSemigroup.order) (by
-          rw [← add_div]; exact hR x.1 x.2.1 h.1 h.2 x.2.2 x.2.2.2)
+          rw [← add_div]; exact hR x.1 x.2.1 h.1 h.2 x.2.2 x.2.2.isLt)
       refine this.trans (le_of_eq ?_)
       simp only [hT]
       congr 3

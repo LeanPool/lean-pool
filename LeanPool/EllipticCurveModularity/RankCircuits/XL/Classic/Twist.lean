@@ -33,7 +33,7 @@ theorem ripple (ha : a ∈ repertoire) (j : ZMod M) :
   have hj := ZMod.stdAddChar_coe (N := M) ((j.val : ℤ) * n)
   push_cast at hj ⊢
   rw [ZMod.natCast_zmod_val] at hj
-  rw [hj, ← Complex.exp_nat_mul]
+  rw [hj, ← Complex.exp_natCast_mul]
   ring_nf
 
 theorem filter_notes (ha : a ∈ repertoire) (c : ZMod M → ℂ) :
@@ -53,7 +53,8 @@ theorem rough_factorial (B n : ℕ) : Rough B n ↔ n.Coprime B.factorial := by
       (not_le_of_gt (h ⟨q,hp⟩ hd) ((Nat.Prime.dvd_factorial hp).mp hd')).elim
   · intro h q hd
     by_contra! hle
-    exact q.2.not_dvd_one (h.gcd_eq_one ▸ Nat.dvd_gcd hd ((Nat.Prime.dvd_factorial q.2).mpr hle))
+    exact q.property.not_dvd_one (h.gcd_eq_one ▸
+        Nat.dvd_gcd hd ((Nat.Prime.dvd_factorial q.property).mpr hle))
 
 namespace Atlas
 
@@ -78,7 +79,7 @@ theorem WeakMod.twist (ha : A.WeakMod)
   have hu : ∀ᶠ q : Nat.Primes in cofinite, χ q.val ^ 2 = 1 := by
     filter_upwards [large_val M] with q hq
     have hc : IsUnit (q.val : ZMod M) := (ZMod.isUnit_iff_coprime ..).mpr <|
-      q.2.coprime_iff_not_dvd.mpr fun hd => not_le_of_gt hq (Nat.le_of_dvd (NeZero.pos M) hd)
+      q.property.coprime_iff_not_dvd.mpr fun hd => not_le_of_gt hq (Nat.le_of_dvd (NeZero.pos M) hd)
     rcases Int.isUnit_iff.mp (hc.map χ) with hp|hp <;> simp [hp]
   obtain ⟨b,hb⟩ := large_iff.mp <| h.and (hu.and (A.often.and D.often))
   obtain ⟨B,hA,hB⟩ := (ha.eventually_cut.and (eventually_ge_atTop b)).exists

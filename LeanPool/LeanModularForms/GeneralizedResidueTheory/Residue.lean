@@ -12,6 +12,8 @@ import LeanPool.LeanModularForms.GeneralizedResidueTheory.Homotopy.Invariance
 import Mathlib.Analysis.Complex.RemovableSingularity
 import Mathlib.CategoryTheory.Category.Init
 import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Topology.ExtendFrom
+public import Mathlib.Topology.Order.ExtendFrom
 
 
 /-!

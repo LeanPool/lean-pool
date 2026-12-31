@@ -300,7 +300,7 @@ private theorem regTails_time_flux_error_bound
     simpa [μ] using hG
   have hPowAbs : MemLp (fun τ : ℝ => |G τ| ^ (3 / 2 : ℝ))
       (ENNReal.ofReal (4 / 3 : ℝ)) μ := by
-    have h := hG'.norm_rpow_div (ENNReal.ofReal (3 / 2 : ℝ))
+    have h := hG'.norm_rpow_div (q := (ENNReal.ofReal (3 / 2 : ℝ))) (by norm_num) (by finiteness)
     have hexp : ENNReal.ofReal (4 / 3 : ℝ) =
         ENNReal.ofReal 2 / ENNReal.ofReal (3 / 2 : ℝ) := by
       rw [← ENNReal.ofReal_div_of_pos (by norm_num : (0 : ℝ) < 3 / 2)]

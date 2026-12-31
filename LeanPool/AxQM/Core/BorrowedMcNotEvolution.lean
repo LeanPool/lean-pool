@@ -148,7 +148,7 @@ theorem tensorPowMcCtrlX_onBlock_eq_linearToffoliCircuit {k b : ℕ} (hk : 2 ≤
     intro x hx
     rw [hcs_def, Finset.mem_toList, hS, Finset.mem_image] at hx
     obtain ⟨j, _, rfl⟩ := hx
-    simpa using j.2
+    simpa using j.isLt
   have has_val : ∀ x ∈ as, k + 1 ≤ (x : ℕ) := by
     intro x hx
     have hx' : x ∈ (List.finRange b).map (Fin.natAdd (k + 1)) :=

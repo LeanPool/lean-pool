@@ -130,7 +130,7 @@ lemma Tableau.toUniformViaGame {X} (Xfree : X.isFree) (tab : Tableau .nil X) :
     have unsat := tableauThenNotSat tab Xfree .nil
     simp only [nodeAt_nil] at unsat
     absurd unsat
-    use WS, mg.1
+    use WS, mg.val
     simp only [Subtype.exists]
     use Z, Z_in_WS
     intro φ φ_in

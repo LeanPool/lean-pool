@@ -96,7 +96,7 @@ theorem exitTime_pos_iff (U : Set alpha) (hU : IsOpen U) (omega : ContinuousPath
     by_contra hle
     rw [not_lt, ← ENNReal.coe_zero, exitTime_le_iff_mem_hitsSetBy U hU 0 omega] at hle
     obtain ⟨s, hs⟩ := hle
-    have hs0 : (s : NNReal) = 0 := le_antisymm (Set.mem_Iic.mp s.2) zero_le
+    have hs0 : (s : NNReal) = 0 := le_antisymm (Set.mem_Iic.mp s.property) zero_le
     rw [hs0] at hs
     exact hs h
 

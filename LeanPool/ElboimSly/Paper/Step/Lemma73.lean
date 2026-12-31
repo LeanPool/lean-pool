@@ -294,7 +294,7 @@ theorem travel73_data {n₁ n : ℕ} {d : ℕ} {t₀ t : ℝ} (hR : StepRegime d
     exact (pow_le_pow_iff_left₀ hu5_pos.le (by positivity) (by norm_num)).1 this
   have hh_exp : h ≤ Real.exp n := by
     have : (u ^ 5) ^ 3 ≤ (Real.exp n) ^ 3 := by
-      rw [hu5_cube, ← Real.exp_nat_mul]
+      rw [hu5_cube, ← Real.exp_natCast_mul]
       refine ht_le4.trans ((four_pow_succ_le_exp n hn).trans (le_of_eq ?_))
       push_cast; ring_nf
     have := (pow_le_pow_iff_left₀ hu5_pos.le (Real.exp_pos _).le (by norm_num)).1 this

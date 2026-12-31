@@ -44,11 +44,11 @@ theorem memLp_torusFunction_two_of_cellL2 {d : ℕ} {h : Vec d → ℂ}
   let hs : MeasurableSet (unitCell d) := measurableSet_unitCell d
   have hmap : (volume : Measure (unitCell d)).map (Subtype.val : unitCell d → Vec d) =
       (volume : Measure (Vec d)).restrict (unitCell d) :=
-    MeasurableSet.map_coe_volume hs
+    MeasurableSet.map_subtypeVal_volume hs
   rw [← hmap] at hh
   have hsub : MemLp (fun x : unitCell d => h x)
       (ENNReal.ofReal (2 : ℝ)) (volume : Measure (unitCell d)) := by
-    exact (MeasurableEmbedding.subtype_coe hs).memLp_map_measure_iff.mp hh
+    exact (MeasurableEmbedding.subtypeVal hs).memLp_map_measure_iff.mp hh
   have hmp := UnitAddTorus.measurePreserving_equivPiIoc
     (a := fun _ : Fin d => (0 : ℝ))
   have htorus := hsub.comp_measurePreserving hmp
@@ -372,7 +372,7 @@ theorem mFourierCoeff_mul_eq_zero_of_finiteSupport_fast
       (UnitAddTorus.mFourier (-q) * (a k • UnitAddTorus.mFourier k))
     have hmul' : Integrable (fun x => G x *
         (UnitAddTorus.mFourier (-q) x * (a k * UnitAddTorus.mFourier k x))) := by
-      simpa only [ContinuousMap.mul_apply, ContinuousMap.smul_apply,
+      simpa only [mul_apply, smul_apply,
         smul_eq_mul, mul_assoc] using hmul
     have hEq : (fun x => G x *
         (UnitAddTorus.mFourier (-q) x * (a k * UnitAddTorus.mFourier k x))) = T k := by

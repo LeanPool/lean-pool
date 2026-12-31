@@ -221,7 +221,7 @@ theorem exists_bd_chart (hS : IsSurface S) {g : ℝ → S} {a b c d : ℝ} (hg :
     exists_capped_strip_chart hS hg hab hi
   have ht2 : T2Space T := hT.2.1
   have hcT : CompactSpace T := hT.1
-  let par : unitInterval → ℝ := fun u => a + u.1 * (b - a)
+  let par : unitInterval → ℝ := fun u => a + u.val * (b - a)
   let A : unitInterval → T := fun u => j (g (par u))
   change StrictMono par at hparm
   change ∀ r ∈ Icc a b, ∃ u, par u = r at hpars

@@ -62,7 +62,7 @@ theorem lower_global (hc : 1 ≤ c) (D : G.rowVolume R c) (hR : 0 < R)
   have h : G.V x (√s) ≤ G.V x (√t) := ENNReal.toReal_mono (G.measure_ball_lt_top _ _).ne
     (measure_mono (ball_subset_ball (sqrt_le_sqrt (div_le_self ht.le g))))
   refine le_trans ?_ (r.trans (mul_le_mul_of_nonneg_right h (G.pos _ ht x y).le))
-  rw [← exp_log ha,← exp_nat_mul,log_exp,exp_le_exp,mul_comm]
+  rw [← exp_log ha,← exp_natCast_mul,log_exp,exp_le_exp,mul_comm]
   exact mul_le_mul_of_nonpos_right f (log_nonpos ha.le ha1)
 
 /-- The lower-bound factor per step after normalizing by the chaining volume cost. -/

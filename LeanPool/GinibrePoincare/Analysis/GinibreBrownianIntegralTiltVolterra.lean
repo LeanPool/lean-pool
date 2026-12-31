@@ -227,7 +227,7 @@ theorem ginibreInteractionCorrectedBrownian_noise_continuous {Ω : Type*}
     apply continuous_pi
     intro i
     exact ((hB i).comp continuous_real_toNNReal).sub continuous_const |>.sub
-      ((hp i).comp (continuous_subtype_val.comp continuous_real_toNNReal))
+      ((hp i).comp (NNReal.continuous_coe.comp continuous_real_toNNReal))
   · ext j
     simp [ginibreConfigurationBrownianNoise, ginibreInteractionCorrectedBrownian]
 
@@ -262,7 +262,7 @@ theorem ginibreOUPath_correctedBrownian_original_volterra {Ω : Type*}
     (fun t ht => hcf _) hEqR
   intro t ht
   have hnoise := ginibreCorrectedBrownianNoise_eq n α B
-    (fun i r ω => ginibreInteractionBrownianTilt n α (Y r ω) i) ω (t : ℝ) t.property
+    (fun i r ω => ginibreInteractionBrownianTilt n α (Y r ω) i) ω (t : ℝ) t.val_nonneg
         (hF.intervalIntegrable 0 t)
   rw [hN0, sub_zero] at hnoise
   have hcor : (∫ s in (0 : ℝ)..(t : ℝ), ginibreBrownianEmbeddingCLM n α
@@ -270,7 +270,7 @@ theorem ginibreOUPath_correctedBrownian_original_volterra {Ω : Type*}
       ∫ s in (0 : ℝ)..(t : ℝ), ginibreInteractionConfigurationTilt n α (y s) := by
     congr 1
   rw [hcor] at hnoise
-  have he := hV t ⟨t.property, by exact_mod_cast ht⟩
+  have he := hV t ⟨t.val_nonneg, by exact_mod_cast ht⟩
   change Y t ω=z+ginibreConfigurationBrownianNoise n
     (fun i r ω => B i r ω-B i 0 ω-∫ s in (0 : ℝ)..(r : ℝ),
       ginibreInteractionBrownianTilt n α (Y s.toNNReal ω) i) α ω t+_
@@ -294,7 +294,7 @@ theorem ginibreOUPath_correctedBrownian_canonical_prefix_ae {Ω : Type*} [Measur
       hBω
   let y := fun s : ℝ => Y s.toNNReal ω
   let N := ginibreConfigurationBrownianNoise n (ginibreInteractionCorrectedBrownian n α B Y) α ω
-  have hVol := ginibreOUPath_correctedBrownian_original_volterra n α α.property B Y ω z (θ ω)
+  have hVol := ginibreOUPath_correctedBrownian_original_volterra n α α.val_nonneg B Y ω z (θ ω)
     (hYC ω) (fun t => hcf t ω) hNω.2 hEqω
   have hD : Continuous (fun s : ℝ => ginibreLangevinDrift n α (y s)) := by
     apply continuous_iff_continuousAt.mpr

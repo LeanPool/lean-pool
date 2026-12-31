@@ -153,8 +153,8 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {s : Set (
 functional. -/
 noncomputable def tr : (H →L[ℂ] H) →ₗ[ℂ] ℂ where
   toFun T := ∑ k, ⟪τ.g k, T (τ.g k)⟫_ℂ
-  map_add' T S := by simp [Finset.sum_add_distrib]
-  map_smul' c T := by simp [Finset.mul_sum]
+  map_add' T S := by simp [inner_add_right, Finset.sum_add_distrib]
+  map_smul' c T := by simp [inner_smul_right, Finset.mul_sum]
 
 /-- The functional is normalized. -/
 theorem tr_one : τ.tr 1 = 1 := by

@@ -395,7 +395,6 @@ theorem cutJet_zero {z : E × ℝ} (hz : 1 < |z.2|) : cutJet f s p z k = 0 := by
     exact cut_zero hw
   change iteratedFDerivWithin .. = _
   rw [he.iteratedFDerivWithin_eq (cut_zero hz), iteratedFDerivWithin_fun_zero]
-  rfl
 
 lemma fst_jet (hf : ParametricOn n f u s) (hs : UniqueDiffOn ℝ s) :
     ParametricJet n (fun p z => f p z.1)

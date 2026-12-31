@@ -51,7 +51,7 @@ theorem Atlas.StrongAt.step {A : Atlas} (h : A.StrongAt N)
   let : NeZero N := ⟨h.pos.ne'⟩
   obtain ⟨u, hu, _⟩ := Tone.ofForm
     ((OAI.NumberTheory.Transcendence.MixedTate.Modular.gamma_le_gamma1 N).trans
-        (Gamma1_in_Gamma0 N)) g
+        (Gamma1_le_Gamma0 N)) g
   have hn (n : ℕ) : heard p g n = A.coeff n := by
     have hs' : Score u.val _ := hu.symm ▸ hs
     rw [heard, ← hu, congrFun (Tone.unique_notes hs') n, map_intCast]

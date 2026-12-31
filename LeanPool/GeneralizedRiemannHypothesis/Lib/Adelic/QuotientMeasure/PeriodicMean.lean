@@ -59,7 +59,7 @@ lemma IsContPeriodic.apply_out_mk x : F (mk x : B ⧸ B₀).out =
 
 omit [IsTopologicalAddGroup B] [CompactSpace (B ⧸ B₀)] in
 lemma IsContPeriodic.continuous_out : Continuous (F ·.out : B ⧸ B₀ → ℂ) :=
-  ⟨(funext h.apply_out_mk ▸ h.1).1⟩
+  ⟨(funext h.apply_out_mk ▸ h.1).isOpen_preimage⟩
 
 lemma IsContPeriodic.integrable_out : Integrable (F ·.out : B ⧸ B₀ → ℂ) (.addHaarMeasure ⊤) :=
   h.continuous_out.integrable_of_hasCompactSupport (.of_compactSpace _)

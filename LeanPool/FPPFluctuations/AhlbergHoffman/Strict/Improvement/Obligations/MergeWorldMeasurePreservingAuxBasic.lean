@@ -57,8 +57,8 @@ theorem measurePreserving_infinitePi_merge {K X : Type*} [MeasurableSpace X] (μ
     rw [this]
     exact MeasurableSet.iInter fun k => (hT k).measurable.comp
       (((measurable_pi_apply k).comp measurable_fst).prodMk
-        ((measurable_pi_apply k).comp measurable_snd)) (ht k)
-  rw [Measure.map_apply hmeas (MeasurableSet.pi s.countable_toSet fun i _ => ht i)]
+        ((measurable_pi_apply k).comp measurable_snd)) (ht k k.property)
+  rw [Measure.map_apply hmeas (MeasurableSet.pi s.countable_toSet ht)]
   have hpre : (fun z : (K → X) × (K → X) => fun k => T k (z.1 k, z.2 k)) ⁻¹'
       (↑s : Set K).pi t = Prod.map s.restrict s.restrict ⁻¹'
         {w : (s → X) × (s → X) | ∀ k : s, T k (w.1 k, w.2 k) ∈ t k} := by
@@ -75,7 +75,7 @@ theorem measurePreserving_infinitePi_merge {K X : Type*} [MeasurableSpace X] (μ
   rw [← hmp.measure_preimage hset.nullMeasurableSet, hpre2, Measure.pi_pi]
   rw [← Finset.prod_coe_sort s]
   refine Finset.prod_congr rfl fun k _ => ?_
-  rw [(hT k).measure_preimage (ht k).nullMeasurableSet]
+  rw [(hT k).measure_preimage (ht k k.property).nullMeasurableSet]
 
 /-- Regrouping `((a, b), (c, d))` as `((a, c), (b, d))` preserves the product of four measures. -/
 theorem measurePreserving_regroup {A B C D : Type*} [MeasurableSpace A] [MeasurableSpace B]

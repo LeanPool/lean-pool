@@ -83,7 +83,8 @@ theorem layeredTime_translate {L : ℕ} (hL : 1 ≤ L) (i j k h y w : ℤ) (ω :
 
 theorem iIndepFun_layerRestrict (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     {P : Measure (Config 1)} (hP : IsIIDWeights P F) (L : ℕ) :
-    iIndepFun (fun (i : ℤ) (ω : Config 1) => fun e : {e : Edge 1 // InLayer L i e} => ω e.1) P := by
+    iIndepFun (fun (i : ℤ) (ω : Config 1) => fun e : {e : Edge 1 // InLayer L i e} => ω e.val) P :=
+        by
   let S : ℤ → Type := fun i => {e : Edge 1 // InLayer L i e}
   let edge : (i : ℤ) × S i → Edge 1 := fun k => k.2
   have hinj : Function.Injective edge := by
@@ -94,14 +95,14 @@ theorem iIndepFun_layerRestrict (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     exact congrArg (Sigma.mk i) (Subtype.ext hval)
   have hflat : Measurable (fun ω : Config 1 => fun k => ω (edge k)) :=
     measurable_pi_iff.mpr fun _ => measurable_pi_apply _
-  have hmeas (i : ℤ) : Measurable (fun (ω : Config 1) (e : S i) => ω e.1) :=
+  have hmeas (i : ℤ) : Measurable (fun (ω : Config 1) (e : S i) => ω e.val) :=
     measurable_pi_iff.mpr fun _ => measurable_pi_apply _
   rw [CurvatureVariance.Infra.FPP.IsIIDWeights.eq_infinitePi hP,
     iIndepFun_iff_map_fun_eq_infinitePi_map hmeas]
   change (Measure.infinitePi fun _ : Edge 1 => F).map
     ((MeasurableEquiv.piCurry (fun (i : ℤ) (_ : S i) => ℝ≥0)) ∘ (fun ω k => ω (edge k))) =
     Measure.infinitePi (fun i => (Measure.infinitePi fun _ : Edge 1 => F).map
-      (fun ω (e : S i) => ω e.1))
+      (fun ω (e : S i) => ω e.val))
   rw [← Measure.map_map (MeasurableEquiv.measurable _) hflat,
     Measure.map_infinitePi_infinitePi_of_inj hinj,
     Measure.infinitePi_map_piCurry (fun (i : ℤ) (_ : S i) => F)]

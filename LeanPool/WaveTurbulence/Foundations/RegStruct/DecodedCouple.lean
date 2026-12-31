@@ -48,8 +48,8 @@ theorem decodedCouple_pairs_valid (Q : RegCpl) :
 
 /-- Every actual leaf occurs in the decoded pair list. -/
 theorem decodedCouple_pairs_cover (Q : RegCpl) (ℓ : GLeaf (coupleForest Q)) :
-    ℓ.1 ∈ pairEndpoints Q.raw.2 := by
-  have h := (coupleForest_leaf_iff Q ℓ.1).mpr ℓ.2
+    ℓ.val ∈ pairEndpoints Q.raw.2 := by
+  have h := (coupleForest_leaf_iff Q ℓ.val).mpr ℓ.property
   rw [couple_leafAddresses] at h
   exact h
 

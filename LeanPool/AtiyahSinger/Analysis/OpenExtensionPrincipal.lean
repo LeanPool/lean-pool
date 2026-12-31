@@ -153,7 +153,7 @@ theorem principalSymbol_openExtension_of_pieces {m : ℝ} (d : ℕ)
         v.val (e x).val = a x ((Tin v).val x.val) := by
     apply eventually_nhdsSet_iff_forall.mpr
     intro x hx
-    have hn := (continuous_subtype_val.tendsto x).eventually
+    have hn := (continuous_subtypeVal.tendsto x).eventually
       (eventually_nhdsSet_iff_forall.mp hχone x.val hx)
     filter_upwards [hn] with y hy
     rw [hTin, hy, Complex.ofReal_one, one_smul]

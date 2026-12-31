@@ -98,7 +98,8 @@ theorem copyCut_agree (π : RoadPair P g n) (c : RoadCopy Λ) {E : Set Edge} (hc
 
 /-- Every edge occurrence of the walk of `c` lies in the strip of `c`. -/
 def Track (π : RoadPair P g n) (c : RoadCopy Λ) (w : World π.U Λ) : Prop :=
-  ∀ i : ℤ, (⟨s((copyWalk π c w).1.1 i, (copyWalk π c w).1.1 (i + 1)), (copyWalk π c w).2.1 i⟩ :
+  ∀ i : ℤ, (⟨s((copyWalk π c w).val.1 i, (copyWalk π c w).val.1 (i + 1)),
+      (copyWalk π c w).property.1 i⟩ :
     Edge) ∈
     stripEdges g n (copyDirection g c) c.shift
 

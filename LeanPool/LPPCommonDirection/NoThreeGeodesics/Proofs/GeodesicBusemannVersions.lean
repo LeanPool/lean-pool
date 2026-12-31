@@ -100,41 +100,41 @@ theorem Proof.geodesicBusemannVersion_eq
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
     (ω : GeodesicBusemannEnvironment μ hμ hmoment)
-    (π : GeodesicBusemannRay ω.1) :
-    geodesicBusemannVersion ω.1 π.1 = A[ω, π] := by
+    (π : GeodesicBusemannRay ω.val) :
+    geodesicBusemannVersion ω.val π.val = A[ω, π] := by
   classical
   -- The characterization of A_π gives passage limits for every pair of lattice sites.
   have hCharacterization := Proof.geodesicBusemann_characterization μ hμ hmoment ω π
   have hLimits := hCharacterization.1.1
   ext x y
   have hReachEventually : ∀ᶠ n : ℕ in atTop,
-      x ≤ π.1 n ∧ y ≤ π.1 n := by
+      x ≤ π.val n ∧ y ≤ π.val n := by
     filter_upwards
-      [(tendsto_atTop.1 π.2.2.1 x.1), (tendsto_atTop.1 π.2.2.1 y.1),
-        (tendsto_atTop.1 π.2.2.2 x.2), (tendsto_atTop.1 π.2.2.2 y.2)]
+      [(tendsto_atTop.1 π.property.2.1 x.1), (tendsto_atTop.1 π.property.2.1 y.1),
+        (tendsto_atTop.1 π.property.2.2 x.2), (tendsto_atTop.1 π.property.2.2 y.2)]
       with n hxx hxy hyx hyy
     exact ⟨⟨hxx, hyx⟩, ⟨hxy, hyy⟩⟩
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 hReachEventually
-  have hReach (n : ℕ) : x ≤ π.1 (N + n) ∧ y ≤ π.1 (N + n) := by
+  have hReach (n : ℕ) : x ≤ π.val (N + n) ∧ y ≤ π.val (N + n) := by
     apply hN (N + n)
     exact Nat.le_add_right N n
   have hTail : Tendsto
-      (fun n : ℕ => finiteTargetDifference ω.1 π.1 x y (N + n))
+      (fun n : ℕ => finiteTargetDifference ω.val π.val x y (N + n))
       atTop (𝓝 ((A[ω, π]) x y)) := by
     have hPassage := hLimits x y N (hReach 0).1 (hReach 0).2
     -- The default is inactive after the chosen reachable target index.
-    have hEq : (fun n : ℕ => finiteTargetDifference ω.1 π.1 x y (N + n)) =
-        fun n => lastPassage ω.1 x (natDisplacement x (π.1 (N + n))) -
-          lastPassage ω.1 y (natDisplacement y (π.1 (N + n))) := by
+    have hEq : (fun n : ℕ => finiteTargetDifference ω.val π.val x y (N + n)) =
+        fun n => lastPassage ω.val x (natDisplacement x (π.val (N + n))) -
+          lastPassage ω.val y (natDisplacement y (π.val (N + n))) := by
       funext n
       simp [finiteTargetDifference, hReach n]
     rw [hEq]
     exact hPassage
   have hTail' : Tendsto
-      (fun n : ℕ => finiteTargetDifference ω.1 π.1 x y (n + N))
+      (fun n : ℕ => finiteTargetDifference ω.val π.val x y (n + N))
       atTop (𝓝 ((A[ω, π]) x y)) := by
     simpa only [Nat.add_comm] using hTail
-  have hFull : Tendsto (finiteTargetDifference ω.1 π.1 x y)
+  have hFull : Tendsto (finiteTargetDifference ω.val π.val x y)
       atTop (𝓝 ((A[ω, π]) x y)) :=
     (tendsto_add_atTop_iff_nat N).mp hTail'
   rw [geodesicBusemannVersion_eq_limitOrZero]

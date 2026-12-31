@@ -93,14 +93,21 @@ variable [Fintype d₂] [DecidableEq d₂]
 theorem reindex_toLin' (e : d₁ ≃ d₃) (f : d₂ ≃ d) (M : Matrix d₁ d₂ R) :
     (M.reindex e f).toLin' = (LinearEquiv.ofRelabel R e.symm) ∘ₗ
       M.toLin' ∘ₗ (LinearEquiv.ofRelabel R f) := by
-  ext
-  simp [mulVec, dotProduct, Equiv.piCongrLeft_apply]
+  ext k j
+  let v : d → R := Pi.single k 1
+  simpa [v, mulVec, dotProduct, Equiv.piCongrLeft_apply] using
+    (Fintype.sum_equiv f.symm
+      (fun (i : d) => M (e.symm j) (f.symm i) * v i)
+      (fun (i : d₂) => M (e.symm j) i * v (f i)) (fun i => by simp))
 
 theorem reindex_toEuclideanLin (e : d₁ ≃ d₃) (f : d₂ ≃ d) (M : Matrix d₁ d₂ 𝕜) :
     (M.reindex e f).toEuclideanLin = (LinearEquiv.euclideanOfRelabel 𝕜 e.symm) ∘ₗ
       M.toEuclideanLin ∘ₗ (LinearEquiv.euclideanOfRelabel 𝕜 f) := by
-  ext
-  simp [mulVec, dotProduct, Equiv.piCongrLeft_apply]
+  ext x j
+  simpa [mulVec, dotProduct, Equiv.piCongrLeft_apply] using
+    (Fintype.sum_equiv f.symm
+      (fun i => M (e.symm j) (f.symm i) * x.ofLp i)
+      (fun i => M (e.symm j) i * x.ofLp (f i)) (fun i => by simp))
 
 theorem reindex_right_toLin' (e : d ≃ d₂) (M : Matrix d₃ d R) :
     (M.reindex (.refl d₃) e).toLin' = M.toLin' ∘ₗ (LinearEquiv.ofRelabel R e) := by
@@ -111,7 +118,11 @@ theorem reindex_right_toEuclideanLin (e : d ≃ d₂) (M : Matrix d₃ d 𝕜) :
     (M.reindex (.refl d₃) e).toEuclideanLin =
       M.toEuclideanLin ∘ₗ (LinearEquiv.euclideanOfRelabel 𝕜 e) := by
   ext
-  simp [mulVec, dotProduct, Equiv.piCongrLeft_apply]
+  simp only [reindex_apply, Equiv.refl_symm, Equiv.coe_refl, ofLp_toLpLin, LinearMap.coe_comp,
+    LinearEquiv.coe_toLinearMap, Function.comp_apply]
+  apply Fintype.sum_equiv e.symm
+  intro i
+  simp
 
 theorem reindex_left_toLin' (e : d₁ ≃ d₃) (M : Matrix d₁ d₂ R) :
     (M.reindex e (.refl d₂)).toLin' = (LinearEquiv.ofRelabel R e.symm) ∘ M.toLin' := by

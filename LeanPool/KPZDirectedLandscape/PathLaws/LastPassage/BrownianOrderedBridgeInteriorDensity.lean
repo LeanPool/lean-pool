@@ -30,8 +30,8 @@ theorem orderedBrownianBridgeKernel_interior_density {n : ℕ} (T s : ℝ≥0)
       (fun X => fun i => X i ⟨s, s.coe_nonneg, hsT.le⟩)
     let D := (volume.withDensity (fun z : Fin n → ℝ => ENNReal.ofReal
       (Matrix.det (fun i j => gaussianPDFReal (x i) s (z j)) *
-        Matrix.det (fun i j => gaussianPDFReal (z i) (T - s) (y.1 j)) /
-        Matrix.det (fun i j => gaussianPDFReal (x i) T (y.1 j))))).restrict
+        Matrix.det (fun i j => gaussianPDFReal (z i) (T - s) (y.val j)) /
+        Matrix.det (fun i j => gaussianPDFReal (x i) T (y.val j))))).restrict
           {z | StrictMono z}
     μ = D ∧ D univ = 1 := by
   classical
@@ -39,11 +39,11 @@ theorem orderedBrownianBridgeKernel_interior_density {n : ℕ} (T s : ℝ≥0)
   let a := fun z : Fin n → ℝ => ENNReal.ofReal
     (Matrix.det (fun i j => gaussianPDFReal (x i) s (z j)))
   let b := fun z : Fin n → ℝ => ENNReal.ofReal
-    (Matrix.det (fun i j => gaussianPDFReal (z i) (T - s) (y.1 j)))
-  let d := ENNReal.ofReal (Matrix.det (fun i j => gaussianPDFReal (x i) T (y.1 j)))
-  let G := ENNReal.ofReal (∏ i, gaussianPDFReal (x i) T (y.1 i))
-  have hd : 0 < Matrix.det (fun i j => gaussianPDFReal (x i) T (y.1 j)) :=
-    brownian_chamber_det_pos T hT x y.1 hx y.2
+    (Matrix.det (fun i j => gaussianPDFReal (z i) (T - s) (y.val j)))
+  let d := ENNReal.ofReal (Matrix.det (fun i j => gaussianPDFReal (x i) T (y.val j)))
+  let G := ENNReal.ofReal (∏ i, gaussianPDFReal (x i) T (y.val i))
+  have hd : 0 < Matrix.det (fun i j => gaussianPDFReal (x i) T (y.val j)) :=
+    brownian_chamber_det_pos T hT x y.val hx y.property
   have hG : G ≠ 0 := (ENNReal.ofReal_pos.mpr (Finset.prod_pos fun i _ =>
     gaussianPDFReal_pos _ _ _ (by exact_mod_cast hT.ne'))).ne'
   have ha : Measurable a := ENNReal.measurable_ofReal.comp
@@ -51,7 +51,7 @@ theorem orderedBrownianBridgeKernel_interior_density {n : ℕ} (T s : ℝ≥0)
   have hb : Measurable b := by
     apply Measurable.ennreal_ofReal
     have hc : Continuous (fun z : Fin n → ℝ =>
-        Matrix.det (fun i j => gaussianPDFReal (z i) (T - s) (y.1 j))) := by
+        Matrix.det (fun i j => gaussianPDFReal (z i) (T - s) (y.val j))) := by
       unfold gaussianPDFReal
       fun_prop
     exact hc.measurable
@@ -61,18 +61,18 @@ theorem orderedBrownianBridgeKernel_interior_density {n : ℕ} (T s : ℝ≥0)
     exact MeasurableSet.iInter fun i => MeasurableSet.iInter fun j =>
       MeasurableSet.iInter fun _ => measurableSet_lt (measurable_pi_apply i) (measurable_pi_apply j)
   -- The accepted whole survival ratio gives the exact normalization constant.
-  have hmass : orderedBridgeRestricted T hT x y.1 univ = d / G := by
+  have hmass : orderedBridgeRestricted T hT x y.val univ = d / G := by
     rw [orderedBridgeRestricted, Measure.restrict_apply_univ]
-    exact brownian_chamber_bridge_ratio T hT x y.1 hx y.2
+    exact brownian_chamber_bridge_ratio T hT x y.val hx y.property
   have hev : Measurable (fun X : Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ) =>
       fun i => X i ⟨s, s.coe_nonneg, hsT.le⟩) := .of_eval fun i =>
     (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
   have hm : μ = D := by
-    change (((orderedBridgeRestricted T hT x y.1 univ)⁻¹ •
-      orderedBridgeRestricted T hT x y.1).map
+    change (((orderedBridgeRestricted T hT x y.val univ)⁻¹ •
+      orderedBridgeRestricted T hT x y.val).map
         (fun X => fun i => X i ⟨s, s.coe_nonneg, hsT.le⟩)) = D
     rw [Measure.map_smul (hf := hev.aemeasurable), map_orderedBridgeRestricted_interior T s hT hs
-      hsT x y.1 hx y.2,
+      hsT x y.val hx y.property,
       hmass, ENNReal.inv_div (Or.inl ENNReal.ofReal_ne_top) (Or.inl hG)]
     -- Push normalization into the density and combine the endpoint weights.
     change (G / d) • (((volume.withDensity a).restrict {z | StrictMono z}).withDensity

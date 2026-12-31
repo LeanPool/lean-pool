@@ -163,13 +163,13 @@ private theorem var (i : ℕ) : Cost (X i) 1 := by
 
 private theorem neg (hp : Cost p c) : Cost (-p) c := by
   intro g k h m
-  rw [neg_mul, coeff_neg, Int.natAbs_neg]
+  rw [neg_mul, coeff_neg, neg_apply, Int.natAbs_neg]
   exact hp h m
 
 private theorem add (hp : Cost p c) (hq : Cost q d) :
     Cost (p+q) (c+d) := by
   intro g k h m
-  rw [add_mul, add_mul, coeff_add]
+  rw [add_mul, add_mul, coeff_add, add_apply]
   exact (Int.natAbs_add_le ..).trans (Nat.add_le_add (hp h m) (hq h m))
 
 private theorem mul (hp : Cost p c) (hq : Cost q d) :
@@ -198,7 +198,7 @@ private theorem peel (hp : Cost p c) {B i : ℕ}
         exact ih (k-1) (by omega) _ (by simp [hm])
       · rfl
     have ht := hp.small m
-    rw [sub_mul, coeff_sub, prev, coeff_k, zero_sub, Int.natAbs_neg,
+    rw [sub_mul, coeff_sub, sub_apply, prev, coeff_k, zero_sub, Int.natAbs_neg,
       Int.natAbs_mul, Int.natAbs_natCast] at ht
     by_contra hn
     have hp' : 1 ≤ (g.coeff m).natAbs := Int.natAbs_pos.mpr hn

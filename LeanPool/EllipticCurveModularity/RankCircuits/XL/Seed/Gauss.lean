@@ -144,7 +144,7 @@ lemma lose (hy : y ∈ I.lat) (nt : ¬ Tight H.F.bad I y) :
   obtain ⟨v,hv,ne⟩ := nt
   refine ⟨v,hv,V.lat.mpr fun w ↦ ?_⟩
   have h := V.lat.mp hy w
-  rw [Finsupp.add_apply,V.atom_apply]
+  rw [add_apply,V.atom_apply]
   split
   · subst w
     exact not_not.mp (mt h.at_iff.mpr ne)

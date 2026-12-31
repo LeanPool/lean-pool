@@ -61,7 +61,7 @@ noncomputable def hatC {Y : Type*} [TopologicalSpace Y] {W : Set Y} {C : Set W} 
 
 theorem hatC_val {Y : Type*} [TopologicalSpace Y] {W : Set Y} {C : Set W} (φ : Circle ≃ₜ C)
   (x : Circle) :
-    (hatC φ x).1 = (φ x).1.1 := rfl
+    (hatC φ x).val = (φ x).val.val := rfl
 
 /-- A connected part of the boundary inside an open part lies in one cuff of this part. -/
 theorem exists_cuff_sub {Y : Type*} [TopologicalSpace Y] {W K : Set Y} (hW : IsOpen W)
@@ -92,15 +92,15 @@ theorem two_gl (L₀ : ArcLift ψ F a₀ ξ η) (hψc : Continuous ψ) (hsurj : 
     (h₁ : Presents (sW u) g₁) (h₂ : Presents (sW (A ++ (q, true) :: B)) g₂) {ρ₁ : ℝ → W₁} {ρ₂ : ℝ
       → W₂}
     (hs₁ : SideVal (sW u) g₁ p ρ₁) (hs₂ : SideVal (sW (A ++ (q, true) :: B)) g₂ q ρ₂)
-      (he₁ : ∀ t ∈ Icc (0 : ℝ) 1, (ρ₁ t).1 = ξ t)
-    (he₂ : ∀ t ∈ Icc (0 : ℝ) 1, (ρ₂ (ofs σ t)).1 = η t) :
+      (he₁ : ∀ t ∈ Icc (0 : ℝ) 1, (ρ₁ t).val = ξ t)
+    (he₂ : ∀ t ∈ Icc (0 : ℝ) 1, (ρ₂ (ofs σ t)).val = η t) :
     Presents (dW u (A ++ (p, σ) :: B)) (ψ ∘ glW g₁ g₂) ∧ SideVal (dW u (A ++ (p, σ) :: B))
       (ψ ∘ glW g₁ g₂) p a₀ := by
   have hne : u ≠ [] := by
     rintro rfl
     simp at hp1
   have hq : (A ++ (q, true) :: B)[A.length]? = some (q, true) := by simp
-  refine glue_two L₀ hψc hsurj (ζ := fun t => (ρ₂ t).1) hp1 hc1 hc2 hdis (presents_dW hne
+  refine glue_two L₀ hψc hsurj (ζ := fun t => (ρ₂ t).val) hp1 hc1 hc2 hdis (presents_dW hne
     (by simp) hdis hd hU h₁ h₂) rfl
     (fun t ht => ?_) (fun t ht => ?_) he₂
   · simp only [glW, ite_true]

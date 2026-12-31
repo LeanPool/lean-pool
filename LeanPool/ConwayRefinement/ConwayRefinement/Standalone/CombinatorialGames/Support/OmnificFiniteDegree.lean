@@ -24,13 +24,13 @@ open Ordinal
 
 /-- An omnific integer is ordinary when its Conway normal form is an integer constant. -/
 def IsOrdinaryInteger (x : OmnificInteger.{u}) : Prop :=
-  ∃ z : ℤ, x.1 = (z : SurrealHahnSeries)
+  ∃ z : ℤ, x.val = (z : SurrealHahnSeries)
 
 /-- LM24 reducedness: `x` is nonzero, and the exponents occurring in both `x` and `x - 1` lie in
 one Archimedean class. -/
 def IsReduced (x : OmnificInteger.{u}) : Prop :=
   x ≠ 0 ∧ ∃ c : ArchimedeanClass Surreal,
-    x.1.support ∩ (x.1 - 1).support ⊆ {i | ArchimedeanClass.mk i = c}
+    x.val.support ∩ (x.val - 1).support ⊆ {i | ArchimedeanClass.mk i = c}
 
 /-- Every nonordinary reduced omnific integer is primal. -/
 def ReducedIsPrimal : Prop :=
@@ -38,7 +38,7 @@ def ReducedIsPrimal : Prop :=
 
 /-- The Conway normal form has finite degree when its support order type is below `ω ^ ω`. -/
 def HasFiniteDegree (x : OmnificInteger.{u}) : Prop :=
-  Ordinal.lift.{u + 1, u} x.1.length <
+  Ordinal.lift.{u + 1, u} x.val.length <
     (ω : Ordinal.{u + 1}) ^ (ω : Ordinal.{u + 1})
 
 /-- Every irreducible, nonordinary, reduced omnific integer is prime. -/
@@ -59,7 +59,7 @@ def FiniteDegreeIrreducibleIsPrime : Prop :=
 prime. -/
 def DegreeTwoIrreducibleIsPrime : Prop :=
   ∀ x : OmnificInteger.{u}, ¬ IsOrdinaryInteger x →
-    IsReduced x → Ordinal.lift.{u + 1, u} x.1.length =
+    IsReduced x → Ordinal.lift.{u + 1, u} x.val.length =
       (ω : Ordinal.{u + 1}) ^ (2 : Ordinal.{u + 1}) →
         Irreducible x → Prime x
 

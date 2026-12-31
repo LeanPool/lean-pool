@@ -99,7 +99,7 @@ private theorem monotone_approxEvent (w : ℝ → ℝ) (J : Set ℝ) (N : ℕ) :
 /-- The approximating events increase to the event "above `w` on `J`". -/
 private theorem iUnion_approxEvent {w : ℝ → ℝ} (hw : ContinuousOn w (Set.Icc a b)) {J : Set ℝ}
     (hJ : IsClosed J) (N : ℕ) :
-    ⋃ k, approxEvent a b w J N k = {Z | ∀ u : Set.Icc a b, u.1 ∈ J → w u < Z u} := by
+    ⋃ k, approxEvent a b w J N k = {Z | ∀ u : Set.Icc a b, u.val ∈ J → w u < Z u} := by
   ext Z
   rw [Set.mem_iUnion]
   constructor
@@ -109,7 +109,7 @@ private theorem iUnion_approxEvent {w : ℝ → ℝ} (hw : ContinuousOn w (Set.I
   · intro hZ
     have hW : Continuous (fun u : Set.Icc a b => w u) := hw.domRestrict
     have hψ : Continuous (fun u : Set.Icc a b => wallGap b J u) :=
-      (continuous_wallGap J).comp continuous_subtype_val
+      (continuous_wallGap J).comp continuous_subtypeVal
     let U : ℕ → Set (Set.Icc a b) := fun k =>
       {u | w u - ((k + N : ℕ) : ℝ) * wallGap b J u < Z u}
     have hUo (k : ℕ) : IsOpen (U k) :=
@@ -125,7 +125,7 @@ private theorem iUnion_approxEvent {w : ℝ → ℝ} (hw : ContinuousOn w (Set.I
     have hcov : (Set.univ : Set (Set.Icc a b)) ⊆ ⋃ k, U k := by
       intro u _
       obtain ⟨K, hK⟩ := eventually_atTop.1 (eventually_sub_mul_lt (w u) (wallGap b J u) (Z u)
-        (wallGap_nonneg J u) (fun h => hZ u (mem_of_wallGap_eq_zero hJ u.2.2 h)))
+        (wallGap_nonneg J u) (fun h => hZ u (mem_of_wallGap_eq_zero hJ u.property.2 h)))
       exact Set.mem_iUnion.2 ⟨K, hK (K + N) (Nat.le_add_right K N)⟩
     obtain ⟨k, hk⟩ := isCompact_univ.elim_directed_cover U hUo hcov hUm.directed_le
     exact ⟨k, fun u => hk (Set.mem_univ u)⟩
@@ -151,21 +151,21 @@ theorem dau24_avoiding_bridge_subwindow_coupling (v : ℝ≥0) (hv : 0 < v) (hab
     ∃ Q : ProbabilityMeasure (C(Set.Icc a b, ℝ) × C(Set.Icc a b, ℝ)),
       (Q.map Prod.fst : Measure _) = cond (brownianBridgeLaw hab x y
         (scaledPathLaw v standardWienerPathLaw) : Measure C(Set.Icc a b, ℝ))
-          {Z | ∀ u : Set.Icc a b, u.1 ∈ J₁ → f u < Z u} ∧
+          {Z | ∀ u : Set.Icc a b, u.val ∈ J₁ → f u < Z u} ∧
       (Q.map Prod.snd : Measure _) = cond (brownianBridgeLaw hab X Y
         (scaledPathLaw v standardWienerPathLaw) : Measure C(Set.Icc a b, ℝ))
-          {Z | ∀ u : Set.Icc a b, u.1 ∈ J₂ → g u < Z u} ∧
+          {Z | ∀ u : Set.Icc a b, u.val ∈ J₂ → g u < Z u} ∧
       (Q : Measure (C(Set.Icc a b, ℝ) × C(Set.Icc a b, ℝ))) {z | ∀ u, z.1 u ≤ z.2 u} = 1 := by
   let m : ℝ → ℝ := fun t => min (f t) (g t)
   have hm : ContinuousOn m (Set.Icc a b) :=
     fun t ht => (hf t ht).min (hg t ht)
   -- On `J₁` the lower wall `min f g` is `f`.
-  have hev : {Z : C(Set.Icc a b, ℝ) | ∀ u : Set.Icc a b, u.1 ∈ J₁ → m u < Z u} =
-      {Z | ∀ u : Set.Icc a b, u.1 ∈ J₁ → f u < Z u} := by
+  have hev : {Z : C(Set.Icc a b, ℝ) | ∀ u : Set.Icc a b, u.val ∈ J₁ → m u < Z u} =
+      {Z | ∀ u : Set.Icc a b, u.val ∈ J₁ → f u < Z u} := by
     ext Z
     refine forall_congr' fun u => forall_congr' fun hu => ?_
     change min (f u) (g u) < Z u ↔ _
-    rw [min_eq_left (hfg u ⟨hu, u.2⟩)]
+    rw [min_eq_left (hfg u ⟨hu, u.property⟩)]
   -- Beyond some `N`, the approximating walls clear all four endpoints.
   have e1 := eventually_sub_mul_lt (m a) (wallGap b J₁ a) x (wallGap_nonneg _ _) fun h =>
     (min_le_left _ _).trans_lt (hfx (mem_of_wallGap_eq_zero hJ₁ hab.le h))
@@ -226,7 +226,7 @@ theorem dau24_subwindow_le_full_wall_coupling (v : ℝ≥0) (hv : 0 < v) (hab : 
     ∃ Q : ProbabilityMeasure (C(Set.Icc a b, ℝ) × C(Set.Icc a b, ℝ)),
       (Q.map Prod.fst : Measure _) = cond (brownianBridgeLaw hab x y
         (scaledPathLaw v standardWienerPathLaw) : Measure C(Set.Icc a b, ℝ))
-          {Z | ∀ u : Set.Icc a b, u.1 ∈ J → g u < Z u} ∧
+          {Z | ∀ u : Set.Icc a b, u.val ∈ J → g u < Z u} ∧
       (Q.map Prod.snd : Measure _) = cond (brownianBridgeLaw hab X Y
         (scaledPathLaw v standardWienerPathLaw) : Measure C(Set.Icc a b, ℝ))
           {Z | ∀ u : Set.Icc a b, g u < Z u} ∧
@@ -246,13 +246,13 @@ theorem dau24_free_le_subwindow_coupling (v : ℝ≥0) (hv : 0 < v) (hab : a < b
       Q.map Prod.fst = brownianBridgeLaw hab x y (scaledPathLaw v standardWienerPathLaw) ∧
       (Q.map Prod.snd : Measure _) = cond (brownianBridgeLaw hab X Y
         (scaledPathLaw v standardWienerPathLaw) : Measure C(Set.Icc a b, ℝ))
-          {Z | ∀ u : Set.Icc a b, u.1 ∈ J → g u < Z u} ∧
+          {Z | ∀ u : Set.Icc a b, u.val ∈ J → g u < Z u} ∧
       (Q : Measure (C(Set.Icc a b, ℝ) × C(Set.Icc a b, ℝ))) {z | ∀ u, z.1 u ≤ z.2 u} = 1 := by
   obtain ⟨Q, h1, h2, ho⟩ := dau24_avoiding_bridge_subwindow_coupling v hv hab ∅ J isClosed_empty hJ
     (Set.empty_subset J) g g hg hg (fun _ _ => le_rfl) x y X Y hxX hyY
     (fun h => absurd h (Set.notMem_empty a)) (fun h => absurd h (Set.notMem_empty b)) hgX hgY
   refine ⟨Q, ProbabilityMeasure.toMeasure_injective (h1.trans ?_), h2, ho⟩
-  have huniv : {Z : C(Set.Icc a b, ℝ) | ∀ u : Set.Icc a b, u.1 ∈ (∅ : Set ℝ) → g u < Z u} =
+  have huniv : {Z : C(Set.Icc a b, ℝ) | ∀ u : Set.Icc a b, u.val ∈ (∅ : Set ℝ) → g u < Z u} =
       Set.univ := Set.eq_univ_of_forall fun _ _ hu => absurd hu (Set.notMem_empty _)
   rw [huniv, cond_univ]
 

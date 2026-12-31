@@ -31,7 +31,7 @@ namespace QED.WickModel
 /-- (X₉) The vertex `s` whose `Ψ_bar` is contracted with the `Ψ` of the internal fermion line. -/
 def FermionLine.tail {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind} {C : Contraction nf nA κ}
     (f : FermionLine C) : Wick.FermionVertex κ :=
-  (C.1.1 (.inr f.1)).getRight f.2
+  (C.val.1 (.inr f.val)).getRight f.property
 
 end QED.WickModel
 

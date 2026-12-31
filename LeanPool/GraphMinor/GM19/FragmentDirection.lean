@@ -99,8 +99,8 @@ theorem IsDirectionOf.same_or_reverse {F : Set X} {r r' : X → X → X → Prop
   let e' : Circle ≃ₜ range φ' := (hc'.isClosedEmbedding hi').isEmbedding.toHomeomorph
   let τ : Circle ≃ₜ Circle := e.trans ((Homeomorph.setCongr hr.symm).trans e'.symm)
   have hτ : ∀ x, φ' (τ x) = φ x := fun x ↦ by
-    have : (e' (τ x)).1 = (e x).1 := by
-      change (e' (e'.symm (Homeomorph.setCongr hr.symm (e x)))).1 = _
+    have : (e' (τ x)).val = (e x).val := by
+      change (e' (e'.symm (Homeomorph.setCongr hr.symm (e x)))).val = _
       rw [e'.apply_symm_apply]
       rfl
     exact this

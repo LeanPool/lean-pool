@@ -33,7 +33,7 @@ open scoped Classical in
 
 open scoped Classical in
 theorem coupleNodeRow_positive (hQ : Q.Decodes G) (hG : IsCouple G) (a : GLeaf G.tree) :
-    coupleNodeRow hQ (couplePositiveLeaf hG a).1.toNode = coupleNodeRow hQ a.toNode := by
+    coupleNodeRow hQ (couplePositiveLeaf hG a).val.toNode = coupleNodeRow hQ a.toNode := by
   unfold couplePositiveLeaf
   split_ifs
   · rfl
@@ -47,7 +47,7 @@ open scoped Classical in
 
 open scoped Classical in
 @[simp] theorem coupleForestRow_node (hQ : Q.Decodes G) (a : GNode G.tree) :
-    coupleForestRow hQ a.1.1 a.1.2 = coupleNodeRow hQ a := by
+    coupleForestRow hQ a.val.1 a.val.2 = coupleNodeRow hQ a := by
   rcases a with ⟨⟨i, p⟩, hp⟩
   simp only [coupleForestRow, dite_eq_left hp]
 
@@ -62,47 +62,48 @@ open scoped Classical in
     simpa only [RegCpl.links, Nat.mul_comm] using
       (Links.couple_linksAt_length Q ((0 : Fin 2), []) ((1 : Fin 2), [])).symm
   nodeRow := coupleForestRow hQ
-  inputRow a := coupleNodeRow hQ ((coupleInputEquiv G).symm a).1.toNode
+  inputRow a := coupleNodeRow hQ ((coupleInputEquiv G).symm a).val.toNode
   input_root_column := by intro a; rfl
   leafInput i p := if hp : p ∈ (G.tree i).leaves then
     some (coupleInputEquiv G (couplePositiveLeaf hQ.1 ⟨(i, p), hp⟩)) else none
   root_row := by
     intro i
-    change coupleForestRow hQ (GNode.root G.tree i).1.1 (GNode.root G.tree i).1.2 = _
+    change coupleForestRow hQ (GNode.root G.tree i).val.1 (GNode.root G.tree i).val.2 = _
     rw [coupleForestRow_node, coupleNodeRow_root]
   parent_row := by
     intro i p hp
     rw [treeShape_branching] at hp
     let b : GBranch G.tree := ⟨(i, p), hp⟩
-    change coupleForestRow hQ b.toNode.1.1 b.toNode.1.2 =
-      coupleForestRow hQ (b.child 0).1.1 (b.child 0).1.2 -
-      coupleForestRow hQ (b.child 1).1.1 (b.child 1).1.2 +
-      coupleForestRow hQ (b.child 2).1.1 (b.child 2).1.2
+    change coupleForestRow hQ b.toNode.val.1 b.toNode.val.2 =
+      coupleForestRow hQ (b.child 0).val.1 (b.child 0).val.2 -
+      coupleForestRow hQ (b.child 1).val.1 (b.child 1).val.2 +
+      coupleForestRow hQ (b.child 2).val.1 (b.child 2).val.2
     simp only [coupleForestRow_node]
     exact coupleNodeRow_parent hQ b
   leaf_row := by
     intro i p hp
     rw [treeShape_leaves] at hp
     simp only [dite_eq_left hp, Equiv.symm_apply_apply]
-    change coupleForestRow hQ (GLeaf.toNode ⟨(i, p), hp⟩).1.1
-      (GLeaf.toNode ⟨(i, p), hp⟩).1.2 = _
+    change coupleForestRow hQ (GLeaf.toNode ⟨(i, p), hp⟩).val.1
+      (GLeaf.toNode ⟨(i, p), hp⟩).val.2 = _
     rw [coupleForestRow_node]
     exact (coupleNodeRow_positive hQ hQ.1 ⟨(i, p), hp⟩).symm
-  chosenTree j := (chosenBranch hQ j).1.1
-  chosenPath j := (chosenBranch hQ j).1.2
-  chosen_mem_nodes j := by rw [treeShape_nodes]; exact (chosenBranch hQ j).toNode.2
-  child0_mem_nodes j := by rw [treeShape_nodes]; exact ((chosenBranch hQ j).child 0).2
-  child2_mem_nodes j := by rw [treeShape_nodes]; exact ((chosenBranch hQ j).child 2).2
+  chosenTree j := (chosenBranch hQ j).val.1
+  chosenPath j := (chosenBranch hQ j).val.2
+  chosen_mem_nodes j := by rw [treeShape_nodes]; exact (chosenBranch hQ j).toNode.property
+  child0_mem_nodes j := by rw [treeShape_nodes]; exact ((chosenBranch hQ j).child 0).property
+  child2_mem_nodes j := by rw [treeShape_nodes]; exact ((chosenBranch hQ j).child 2).property
   link_x_row := by
     intro j
-    change coupleForestRow hQ ((chosenBranch hQ j).child 0).1.1 ((chosenBranch hQ j).child 0).1.2 -
-      coupleForestRow hQ (chosenBranch hQ j).toNode.1.1 (chosenBranch hQ j).toNode.1.2 = _
+    change coupleForestRow hQ ((chosenBranch hQ j).child 0).val.1
+        ((chosenBranch hQ j).child 0).val.2 -
+      coupleForestRow hQ (chosenBranch hQ j).toNode.val.1 (chosenBranch hQ j).toNode.val.2 = _
     simp only [coupleForestRow_node]
     exact coupleNodeRow_link_x hQ j
   link_y_row := by
     intro j
-    change coupleForestRow hQ (chosenBranch hQ j).toNode.1.1 (chosenBranch hQ j).toNode.1.2 -
-      coupleForestRow hQ ((chosenBranch hQ j).child 2).1.1 ((chosenBranch hQ j).child 2).1.2 = _
+    change coupleForestRow hQ (chosenBranch hQ j).toNode.val.1 (chosenBranch hQ j).toNode.val.2 -
+      coupleForestRow hQ ((chosenBranch hQ j).child 2).val.1 ((chosenBranch hQ j).child 2).val.2 = _
     simp only [coupleForestRow_node]
     exact coupleNodeRow_link_y hQ j
 

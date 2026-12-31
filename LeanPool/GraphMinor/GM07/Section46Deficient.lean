@@ -44,6 +44,69 @@ universe u
 
 variable {S : Type u} [TopologicalSpace S]
 
+private theorem deficient_test_arc_hclaim (hS : IsSurface S) (N : Net S) (a b c k : ℕ)
+    (G J K : Drawing S) (G_D : Drawing N.D) (hJ : N.IsSeamGraphFor J)
+    (hPull : IsPullbackDrawing N.φ G G_D)
+    (hi : ∀ (B : Set S), G.IsNormal B → IsIArc B → (G.V ∩ B).ncard ≤ vSurface S k → ∃ C ∈ cuffs S,
+      lineEnds B ⊆ C) (l : S → N.D)
+    (hl : ∀ z ∈ G.V ∩ bd S, N.φ (l z) = z ∧ ∃ C ∈ cuffs S, z ∈ C ∧ ∃ (n : ℕ) (P : Fin n → Drawing S)
+      (e : Fin n → S), (∀ (i : Fin n), (P i).IsSubdrawing G ∧ e i ∈ G.V ∩ (bd S \ C) ∧ (P
+      i).IsPathBetween z (e i)) ∧ (∀ (i j : Fin n), i ≠ j → Disjoint ((P i).V \ {z, e i}) ((P j).V \
+      {z, e j})) ∧ ∃ (I : Finset (Fin n)), muModel a b c k ≤ I.card ∧ ∀ i ∈ I, ∃ f ∈ (P i).E, l z ∈
+      closure (N.φ ⁻¹' f) ∧ ∀ x ∈ closure (N.φ ⁻¹' f), N.φ x = z → x = l z) (F C₁ C₂ : Set N.D)
+    (hFn : G_D.IsNormal F) (Λ : Set (Set N.D))
+    (hΛv : ∀ lam ∈ Λ, ∀ d ∈ lam ∩ (C₁ ∪ C₂), d ∈ G_D.V ∧ (N.φ d ∈ K.U ∨ ∃ z ∈ G.V ∩ bd S, d = l z))
+    [T2Space S] (Z : Set S) (hZ : IsClosedDisc Z) (hZn : G.IsNormal (discBd Z))
+    (hZc : (discBd Z ∩ G.V).ncard ≤ muModel a b c k) (hμv : muModel a b c k ≤ vSurface S k)
+    (hmiss : Disjoint (discInt Z) J.U) (R R' C : Set N.D) [hR'c : IsClosed R'] (hRu : R ∪ R' = univ)
+    (hCbd : C ⊆ bd N.D) (hCR' : Disjoint C R') (hbR : discBd R = C ∪ F)
+    (hRZ : N.φ '' discInt R ⊆ discInt Z) (hCA : ∀ x ∈ C, N.φ x ∈ discBd Z) (hnorm : G.IsNormal J.U)
+    (hbdJ : bd S ⊆ J.U) (hsideC : ∀ {d : N.D}, d ∈ C → d ∈ C₁ ∪ C₂) :
+    ∀ lam ∈ Λ, ∀ d ∈ lam ∩ C, N.φ d ∈ K.U := by
+  intro lam hlam d hd
+  obtain ⟨-, h | ⟨z, hz, rfl⟩⟩ := hΛv lam hlam d ⟨hd.1, hsideC hd.2⟩
+  · exact h
+  exfalso
+  obtain ⟨hφ, C', hC', hzC', n, P, e, hP, hdis, I, hI, hfirst⟩ := hl z hz
+  have hzA : z ∈ discBd Z := hφ ▸ hCA _ hd.2
+  refine no_lift_on_side hS.2.2 hZ hmiss hbdJ hZn hZc hμv hi hz.1 hzA hC' hzC' hP hdis hI ?_
+  intro i hiI
+  obtain ⟨f, hf, hlc, -⟩ := hfirst i hiI
+  have hfG : f ∈ G.E := (hP i).1.2 hf
+  have hfoff := hfG.2.1
+  refine ⟨f, hf, ?_, ?_⟩
+  · have h₁ := image_closure_subset_closure_image (s := N.φ ⁻¹' f)
+      N.quotientMap_φ.continuous (mem_image_of_mem _ hlc)
+    rw [hφ] at h₁
+    exact closure_mono (image_preimage_subset _ _) h₁
+  · have hdisA : Disjoint f (discBd Z) := by
+      rw [disjoint_left]
+      intro x hxf hxA
+      exact (hfoff hxf).2 (hZn ⟨hxA, (hfoff hxf).1⟩)
+    obtain ⟨y, hyR', hyf⟩ := mem_closure_iff.mp hlc _ hR'c.isOpen_compl
+      (fun h => disjoint_left.mp hCR' hd.2 h)
+    have hyf' : N.φ y ∈ f := hyf
+    have hyb : y ∉ bd N.D := fun h =>
+      (hfoff hyf').2 (hnorm ⟨hJ.2.1 ▸ mem_image_of_mem N.φ h, (hfoff hyf').1⟩)
+    have hyF : y ∉ F := by
+      intro h
+      have hyU : y ∈ G_D.U := by
+        rw [hPull.1]
+        exact (hfoff hyf').1
+      have hyV : y ∈ G_D.V := hFn ⟨h, hyU⟩
+      rw [hPull.2] at hyV
+      exact (hfoff hyf').2 hyV
+    have hyR : y ∈ R := (hRu ▸ mem_univ y : y ∈ R ∪ R').resolve_right hyR'
+    have hyint : y ∈ discInt R := ⟨hyR, fun h => by
+      rw [hbR] at h
+      rcases h with h | h
+      · exact hyb (hCbd h)
+      · exact hyF h⟩
+    have hyZ : N.φ y ∈ discInt Z := hRZ (mem_image_of_mem _ hyint)
+    rcases hZ.side hS.2.2 hfG.2.2.1.isConnected.isPreconnected hdisA with h | h
+    · exact h
+    · exact (disjoint_left.mp h hyf' hyZ.1).elim
+
 /-- The deficient test arc of VII (4.6), pages 228-230. Here `(N, J)` is the minimal net, `K` is
 the graph of central edges, `l z` is the point `l(z)` with its paths, and `F` is a test arc with
 sides `C₁`, `C₂`. The set `Λ` is a family of at most `w + k` disjoint sets, each meeting both
@@ -64,9 +127,9 @@ theorem Net.deficient_test_arc [T1Space S] (hS : IsSurface S) [ConnectedSpace S]
     {γ : Set S → unitInterval → S} (hγ : EdgePar J γ)
     (sK tK : longSeamEdges G J (muModel a b c k) (wMaxModel a b c k) → unitInterval)
     (hcut : ∀ e, sK e ∈ Ioo 0 1 ∧ tK e ∈ Ioo 0 1 ∧ sK e < tK e ∧
-      (γ e.1 '' Iic (sK e) ∩ G.V).ncard = muModel a b c k + 1 ∧
-      (γ e.1 '' Ici (tK e) ∩ G.V).ncard = muModel a b c k + 1)
-    (hKU : K.U ⊆ ⋃ e, γ e.1 '' Icc (sK e) (tK e))
+      (γ e.val '' Iic (sK e) ∩ G.V).ncard = muModel a b c k + 1 ∧
+      (γ e.val '' Ici (tK e) ∩ G.V).ncard = muModel a b c k + 1)
+    (hKU : K.U ⊆ ⋃ e, γ e.val '' Icc (sK e) (tK e))
     (l : S → N.D)
     (hl : ∀ z ∈ G.V ∩ bd S, N.φ (l z) = z ∧ ∃ C ∈ cuffs S, z ∈ C ∧
       ∃ (n : ℕ) (P : Fin n → Drawing S) (e : Fin n → S),
@@ -165,50 +228,9 @@ theorem Net.deficient_test_arc [T1Space S] (hS : IsSurface S) [ConnectedSpace S]
     · exact .inl hd
     · exact .inr hd
   -- Claim (3).
-  have hclaim : ∀ lam ∈ Λ, ∀ d ∈ lam ∩ C, N.φ d ∈ K.U := by
-    intro lam hlam d hd
-    obtain ⟨-, h | ⟨z, hz, rfl⟩⟩ := hΛv lam hlam d ⟨hd.1, hsideC hd.2⟩
-    · exact h
-    exfalso
-    obtain ⟨hφ, C', hC', hzC', n, P, e, hP, hdis, I, hI, hfirst⟩ := hl z hz
-    have hzA : z ∈ discBd Z := hφ ▸ hCA _ hd.2
-    refine no_lift_on_side hS.2.2 hZ hmiss hbdJ hZn hZc hμv hi hz.1 hzA hC' hzC' hP hdis hI ?_
-    intro i hiI
-    obtain ⟨f, hf, hlc, -⟩ := hfirst i hiI
-    have hfG : f ∈ G.E := (hP i).1.2 hf
-    have hfoff := hfG.2.1
-    refine ⟨f, hf, ?_, ?_⟩
-    · have h₁ := image_closure_subset_closure_image (s := N.φ ⁻¹' f)
-        N.quotientMap_φ.continuous (mem_image_of_mem _ hlc)
-      rw [hφ] at h₁
-      exact closure_mono (image_preimage_subset _ _) h₁
-    · have hdisA : Disjoint f (discBd Z) := by
-        rw [disjoint_left]
-        intro x hxf hxA
-        exact (hfoff hxf).2 (hZn ⟨hxA, (hfoff hxf).1⟩)
-      obtain ⟨y, hyR', hyf⟩ := mem_closure_iff.mp hlc _ hR'c.isOpen_compl
-        (fun h => disjoint_left.mp hCR' hd.2 h)
-      have hyf' : N.φ y ∈ f := hyf
-      have hyb : y ∉ bd N.D := fun h =>
-        (hfoff hyf').2 (hnorm ⟨hJ.2.1 ▸ mem_image_of_mem N.φ h, (hfoff hyf').1⟩)
-      have hyF : y ∉ F := by
-        intro h
-        have hyU : y ∈ G_D.U := by
-          rw [hPull.1]
-          exact (hfoff hyf').1
-        have hyV : y ∈ G_D.V := hFn ⟨h, hyU⟩
-        rw [hPull.2] at hyV
-        exact (hfoff hyf').2 hyV
-      have hyR : y ∈ R := (hRu ▸ mem_univ y : y ∈ R ∪ R').resolve_right hyR'
-      have hyint : y ∈ discInt R := ⟨hyR, fun h => by
-        rw [hbR] at h
-        rcases h with h | h
-        · exact hyb (hCbd h)
-        · exact hyF h⟩
-      have hyZ : N.φ y ∈ discInt Z := hRZ (mem_image_of_mem _ hyint)
-      rcases hZ.side hS.2.2 hfG.2.2.1.isConnected.isPreconnected hdisA with h | h
-      · exact h
-      · exact (disjoint_left.mp h hyf' hyZ.1).elim
+  have hclaim : ∀ lam ∈ Λ, ∀ d ∈ lam ∩ C, N.φ d ∈ K.U :=
+    deficient_test_arc_hclaim hS N a b c k G J K G_D hJ hPull hi l hl F C₁ C₂ hFn Λ hΛv Z hZ hZn hZc
+      hμv hmiss R R' C hRu hCbd hCR' hbR hRZ hCA hnorm hbdJ hsideC
   -- A long edge through `φ(d)`, and the two buffers.
   have hΛne : Λ.Nonempty := by
     by_contra hemp
@@ -223,11 +245,11 @@ theorem Net.deficient_test_arc [T1Space S] (hS : IsSurface S) [ConnectedSpace S]
   have hXc' : (X ∩ G.V).ncard ≤ muModel a b c k :=
     (Set.ncard_le_ncard hXsub (G.finite_V.subset inter_subset_right)).trans hZc
   have hbuf : ∀ T : Set unitInterval,
-      (γ e.1 '' T ∩ G.V).ncard = muModel a b c k + 1 → ∃ r ∈ T, γ e.1 r ∉ X := by
+      (γ e.val '' T ∩ G.V).ncard = muModel a b c k + 1 → ∃ r ∈ T, γ e.val r ∉ X := by
     intro T hT
     by_contra hno
     push Not at hno
-    have hsub : γ e.1 '' T ∩ G.V ⊆ X ∩ G.V := by
+    have hsub : γ e.val '' T ∩ G.V ⊆ X ∩ G.V := by
       rintro _ ⟨⟨r, hr, rfl⟩, hxV⟩
       exact ⟨hno r hr, hxV⟩
     have := Set.ncard_le_ncard hsub hXfin
@@ -241,11 +263,11 @@ theorem Net.deficient_test_arc [T1Space S] (hS : IsSurface S) [ConnectedSpace S]
     fun h => hpX (h ▸ hd₀X)
   have huq : u < q := lt_of_le_of_ne (hu.2.trans (show tK e ≤ q from hq))
     fun h => hqX (h ▸ hd₀X)
-  have hXpiece := subset_edge_piece hγ e.2.1 hXc hXU hpX hqX hd₀X ⟨u, ⟨hup, huq⟩, rfl⟩
-  have hXe : X ⊆ e.1 := by
+  have hXpiece := subset_edge_piece hγ e.property.1 hXc hXU hpX hqX hd₀X ⟨u, ⟨hup, huq⟩, rfl⟩
+  have hXe : X ⊆ e.val := by
     intro x hx
     obtain ⟨r, hr, rfl⟩ := hXpiece hx
-    refine (hγ.image e.1 e.2.1).subset ⟨r, ?_, rfl⟩
+    refine (hγ.image e.val e.property.1).subset ⟨r, ?_, rfl⟩
     exact ⟨lt_of_le_of_lt unitInterval.nonneg' hr.1, lt_of_lt_of_le hr.2 unitInterval.le_one'⟩
   -- The side `C` lies in one side of a pair, and the exchange gives the last inequality.
   have hYX : ∀ y ∈ C ∪ {s, t}, N.φ y ∈ X := by
@@ -254,9 +276,9 @@ theorem Net.deficient_test_arc [T1Space S] (hS : IsSurface S) [ConnectedSpace S]
     · exact hsX
     · exact (mem_singleton_iff.mp h) ▸ htX
   have hoffbd : ∀ y ∈ C ∪ {s, t}, N.φ y ∉ bd S := fun y hy h =>
-    disjoint_left.mp (longSeamEdge_disjoint_bd hS N hJ hbd e.2) (hXe (hYX y hy)) h
+    disjoint_left.mp (longSeamEdge_disjoint_bd hS N hJ hbd e.property) (hXe (hYX y hy)) h
   have hoffV : ∀ y ∈ C ∪ {s, t}, N.φ y ∉ N.seamV := fun y hy h =>
-    (e.2.1.2.1 (hXe (hYX y hy))).2 (hJ.2.2 ▸ h)
+    (e.property.1.2.1 (hXe (hYX y hy))).2 (hJ.2.2 ▸ h)
   have hYbd : C ∪ {s, t} ⊆ bd N.D := by
     rintro y (h | rfl | h)
     · exact hCbd h
@@ -270,18 +292,18 @@ theorem Net.deficient_test_arc [T1Space S] (hS : IsSurface S) [ConnectedSpace S]
     exact sdiff_eq_left.mpr (disjoint_iff_inter_eq_empty.mpr hCst)
   rw [hYC, N.ncard_image_inter_of_injOn hPull (hinjR.mono hCR),
     N.ncard_image_inner_inter hPull hFbd] at hle
-  have hchoose : ∀ lam : Λ, ∃ d, d ∈ lam.1 ∩ C := fun lam => hmemC lam.1 lam.2
+  have hchoose : ∀ lam : Λ, ∃ d, d ∈ lam.val ∩ C := fun lam => hmemC lam.val lam.property
   choose dd hdd using hchoose
   have hcount : Λ.ncard ≤ (G_D.V ∩ C).ncard := by
     have hfinV : (G_D.V ∩ C).Finite := G_D.finite_V.subset inter_subset_left
     have hinjd : Function.Injective fun lam : (Λ : Set (Set N.D)) => dd lam := by
       intro lam lam' heq
       by_contra hne
-      have hdis := hΛd lam.2 lam'.2 (fun h => hne (Subtype.ext h))
+      have hdis := hΛd lam.property lam'.property (fun h => hne (Subtype.ext h))
       have heq' : dd lam = dd lam' := heq
       exact disjoint_left.mp hdis (hdd lam).1 (heq'.symm ▸ (hdd lam').1)
     have hmaps : ∀ lam : Λ, dd lam ∈ G_D.V ∩ C := fun lam =>
-      ⟨(hΛv lam.1 lam.2 _ ⟨(hdd lam).1, hsideC (hdd lam).2⟩).1, (hdd lam).2⟩
+      ⟨(hΛv lam.val lam.property _ ⟨(hdd lam).1, hsideC (hdd lam).2⟩).1, (hdd lam).2⟩
     have : Finite ↥(G_D.V ∩ C) := hfinV.to_subtype
     have hle' := Nat.card_le_card_of_injective (fun lam : Λ => (⟨dd lam, hmaps lam⟩ :
       ↥(G_D.V ∩ C))) (fun x y h => hinjd (congrArg Subtype.val h))

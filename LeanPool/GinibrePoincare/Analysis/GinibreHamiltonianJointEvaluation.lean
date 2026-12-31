@@ -59,9 +59,9 @@ theorem ginibreDrivenMaximalValue_joint_continuousAt_alive {n : ℕ} (hn : 0 < n
   have hc : Continuous (fun q : {z : Configuration n // CollisionFree z} × GinibreContinuousNoise n
       =>
       ‖p.1.val-q.1.val‖+‖p.2.val.restrict (Icc 0 (T : ℝ))-q.2.val.restrict (Icc 0 (T : ℝ))‖) :=
-    (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).norm.add
+    (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).norm.add
       (continuous_const.sub ((ContinuousMap.continuous_restrict _).comp
-        (continuous_subtype_val.comp continuous_snd))).norm
+        (continuous_subtypeVal.comp continuous_snd))).norm
   have hev : ∀ᶠ q in 𝓝 p,
       ‖p.1.val-q.1.val‖+‖p.2.val.restrict (Icc 0 (T : ℝ))-q.2.val.restrict (Icc 0 (T : ℝ))‖ < δ :=
     (hc.continuousAt (x := p)).eventually (Iio_mem_nhds (by
@@ -83,9 +83,9 @@ theorem ginibreDrivenMaximalLifetime_joint_alive_isOpen {n : ℕ} (hn : 0 < n)
   have hc : Continuous (fun q : {z : Configuration n // CollisionFree z} × GinibreContinuousNoise n
       =>
       ‖p.1.val-q.1.val‖+‖p.2.val.restrict (Icc 0 (T : ℝ))-q.2.val.restrict (Icc 0 (T : ℝ))‖) :=
-    (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).norm.add
+    (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).norm.add
       (continuous_const.sub ((ContinuousMap.continuous_restrict _).comp
-        (continuous_subtype_val.comp continuous_snd))).norm
+        (continuous_subtypeVal.comp continuous_snd))).norm
   have hev : ∀ᶠ q in 𝓝 p,
       ‖p.1.val-q.1.val‖+‖p.2.val.restrict (Icc 0 (T : ℝ))-q.2.val.restrict (Icc 0 (T : ℝ))‖ < δ :=
     (hc.continuousAt (x := p)).eventually (Iio_mem_nhds (by
@@ -108,7 +108,7 @@ theorem ginibreDrivenMaximalValue_joint_measurable {n : ℕ} (hn : 0 < n)
   have hc : ContinuousOn f s := fun p hp =>
     (ginibreDrivenMaximalValue_joint_continuousAt_alive hn α T p hp).continuousWithinAt
   have hm := hc.measurable_piecewise
-    (continuous_subtype_val.comp continuous_fst).continuousOn
+    (continuous_subtypeVal.comp continuous_fst).continuousOn
     (ginibreDrivenMaximalLifetime_joint_alive_isOpen hn α T).measurableSet
   have he : s.piecewise f (fun p => p.1.val) = f := by
     funext p

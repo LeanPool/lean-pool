@@ -89,12 +89,12 @@ instance : ContinuousConstSMul (GL n R) (n → R) := inferInstance
 /-- The multiplicative character of R sending a unit a to the inverse of its module, the factor
 by which a scales additive Haar measure, and non-units to 0. -/
 noncomputable def genIndex : MulChar R ℝ :=
-  .ofUnitHom (NNReal.toRealHom.1.comp (distribHaarChar R)).toHomUnits⁻¹
+  .ofUnitHom (NNReal.toRealHom.toMonoidHom.comp (distribHaarChar R)).toHomUnits⁻¹
 
 lemma genIndex_eq_inv_distribHaarChar (a : Rˣ) : (↑(distribHaarChar R a))⁻¹ =
-  genIndex a.1 := by simp [genIndex]
+  genIndex a.val := by simp [genIndex]
 
-lemma genIndex_pos (a : Rˣ) : 0 < genIndex a.1 := by simp [genIndex, distribHaarChar_pos]
+lemma genIndex_pos (a : Rˣ) : 0 < genIndex a.val := by simp [genIndex, distribHaarChar_pos]
 
 variable [PolishSpace R] (ho : @IsOpen R _ O) (hc : @IsCompact R _ O)
 include ho hc
@@ -109,25 +109,25 @@ lemma genIndex_eq_card {a} ha (u : IsUnit a) : genIndex a =
   · rintro _ ⟨⟩
     aesop
 
-lemma genIndex_det_eq_one {V} : V ∈ intGL n O → genIndex V.1.det = 1 := (·.choose_spec ▸ by
+lemma genIndex_det_eq_one {V} : V ∈ intGL n O → genIndex V.val.det = 1 := (·.choose_spec ▸ by
   erw [← RingHom.map_det, genIndex_eq_card ho hc _ (.map ..)] <;> simp [Nat.card_unique])
 
 /-- Let R be a locally compact Polish commutative ring with a compact open subring O satisfying
 `IsValuationPair`. Then g in GL_n(R) scales Haar measure on R^n by the same factor as det g
 scales Haar measure on R. -/
 lemma distribHaarChar_GL_eq_det (val : IsValuationPair O) (g : GL n R) :
-    (↑(distribHaarChar (n → R) g))⁻¹ = genIndex g.1.det := by
+    (↑(distribHaarChar (n → R) g))⁻¹ = genIndex g.val.det := by
   have (k) (h : k ∈ intGL n O) := by simpa [relIndex_eq_one.2, LE.le, Units.smul_def,
     mem_inv_pointwise_smul_iff, mulVec_mem_intVectors_iff h] using
     (inv_distribHaarChar_eq_relIndex_div (intVectors O n).toAddSubgroup
     isOpen_intVectors (isCompact_pi_infinite (by tauto)) k⁻¹ :)
-  choose _ _ _ _ d e using val.smith_normal_form g.1
+  choose _ _ _ _ d e using val.smith_normal_form g.val
   lift d to n → Rˣ using by simpa [e] using g.det.isUnit
   borelize R
   simpa [Units.ext (v := _ * diagGL d * _) e, genIndex_det_eq_one ho,
     ← genIndex_eq_inv_distribHaarChar, addHaarMeasure_self,
     real_def, ← distribHaarChar_mul, *] using fun C ↦ congr((Measure.pi fun _ ↦ addHaarMeasure
-    C).real $((image_congr' (f := (diagGL d • ·)) (funext <| Matrix.mulVec_diagonal _ ·)).trans
+    C).real $((image_congr' (f := (diagGL d • ·)) rfl (funext <| Matrix.mulVec_diagonal _ ·)).trans
     (piMap_image_univ_pi (d · • ·) (@const (Set R) n C))))
 
 end GRH

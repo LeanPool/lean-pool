@@ -44,19 +44,19 @@ theorem exists_integratedSwappingKernel_lp_bound {n : ℕ} (α β : CollisionPai
     exact (div_lt_iff₀ (by positivity : 0 < 2 * p)).mpr (by linarith)
   let K : FusedConfiguration α → FusedConfiguration β → ℝ≥0∞ := integratedSwappingKernel α β
   let v : FusedConfiguration α → ℝ≥0∞ := fun z =>
-    heatPotential ((collisionEmbedding α z) β.1.2 - (collisionEmbedding α z) β.1.1) ^ b
+    heatPotential ((collisionEmbedding α z) β.val.2 - (collisionEmbedding α z) β.val.1) ^ b
   let w : FusedConfiguration β → ℝ≥0∞ := fun y =>
-    heatPotential ((collisionEmbedding β y) α.1.1 - (collisionEmbedding β y) α.1.2) ^ b
+    heatPotential ((collisionEmbedding β y) α.val.1 - (collisionEmbedding β y) α.val.2) ^ b
   let A : ℝ≥0∞ := fractionalPotentialRowConstant b
   let B : ℝ≥0∞ := fractionalPotentialRowConstant (b * (p - 1))
   have hA : A ≠ ⊤ := fractionalPotentialRowConstant_ne_top hb hb1
   have hB : B ≠ ⊤ := fractionalPotentialRowConstant_ne_top hb' hb1'
   have hv : Measurable v := (measurable_heatPotential.comp
-    (((measurable_pi_apply β.1.2).comp (measurable_collisionEmbedding α)).sub
-      ((measurable_pi_apply β.1.1).comp (measurable_collisionEmbedding α)))).pow_const b
+    (((measurable_pi_apply β.val.2).comp (measurable_collisionEmbedding α)).sub
+      ((measurable_pi_apply β.val.1).comp (measurable_collisionEmbedding α)))).pow_const b
   have hw : Measurable w := (measurable_heatPotential.comp
-    (((measurable_pi_apply α.1.1).comp (measurable_collisionEmbedding β)).sub
-      ((measurable_pi_apply α.1.2).comp (measurable_collisionEmbedding β)))).pow_const b
+    (((measurable_pi_apply α.val.1).comp (measurable_collisionEmbedding β)).sub
+      ((measurable_pi_apply α.val.2).comp (measurable_collisionEmbedding β)))).pow_const b
   have hwfinite : ∀ᵐ y : FusedConfiguration β, w y ≠ 0 ∧ w y ≠ ⊤ := by
     filter_upwards [heatPotential_swappingWeight_ne_top_ae α β hne] with y hy
     exact ⟨(ENNReal.rpow_eq_zero_iff_of_pos hb).not.mpr (ne_of_gt (heatPotential_pos _)),
@@ -71,24 +71,24 @@ theorem exists_integratedSwappingKernel_lp_bound {n : ℕ} (α β : CollisionPai
       intro t
       exact congrArg ENNReal.ofReal (swappingKernel_symm α β t z y)
     have hvEq (z : FusedConfiguration α) : v z ^ (p - 1) =
-        heatPotential ((collisionEmbedding α z) β.1.1 -
-          (collisionEmbedding α z) β.1.2) ^ (b * (p - 1)) := by
+        heatPotential ((collisionEmbedding α z) β.val.1 -
+          (collisionEmbedding α z) β.val.2) ^ (b * (p - 1)) := by
       dsimp [v]
       rw [← ENNReal.rpow_mul, heatPotential_sub_swap]
     have hwEq : w y ^ (p - 1) =
-        heatPotential ((collisionEmbedding β y) α.1.2 -
-          (collisionEmbedding β y) α.1.1) ^ (b * (p - 1)) := by
+        heatPotential ((collisionEmbedding β y) α.val.2 -
+          (collisionEmbedding β y) α.val.1) ^ (b * (p - 1)) := by
       dsimp [w]
       rw [← ENNReal.rpow_mul, heatPotential_sub_swap]
     calc
       _ = ∫⁻ z : FusedConfiguration α, integratedSwappingKernel β α y z *
-          heatPotential ((collisionEmbedding α z) β.1.1 -
-            (collisionEmbedding α z) β.1.2) ^ (b * (p - 1)) := by
+          heatPotential ((collisionEmbedding α z) β.val.1 -
+            (collisionEmbedding α z) β.val.2) ^ (b * (p - 1)) := by
         apply lintegral_congr
         intro z
         rw [hs z, hvEq z]
-      _ ≤ B * heatPotential ((collisionEmbedding β y) α.1.2 -
-          (collisionEmbedding β y) α.1.1) ^ (b * (p - 1)) :=
+      _ ≤ B * heatPotential ((collisionEmbedding β y) α.val.2 -
+          (collisionEmbedding β y) α.val.1) ^ (b * (p - 1)) :=
         lintegral_integratedSwapping_fractionalPotential_row_le β α hne.symm hb' hb1' y
       _ = _ := by rw [hwEq]
   let M : ℝ≥0∞ := A ^ (p - 1) * B

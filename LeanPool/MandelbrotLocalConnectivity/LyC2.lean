@@ -191,7 +191,7 @@ lemma cls_inj {V' V : Set ℂ} {y y' : M} (hQ : QL g V' V) (h : Cls y g V')
   have hDq : IsQCGeometric D (L' * L) := hL'.comp (symm_geometric hL)
   refine
     Subtype.ext
-      (eq_of_hyb (D := D) (O := H '' (O ∩ O')) y.2 y'.2 hDq
+      (eq_of_hyb (D := D) (O := H '' (O ∩ O')) y.property y'.property hDq
         (H.isOpenMap _ (S.openO.inter S'.openO))
         (by rw [← S.img]; exact image_mono (subset_inter S.sub S'.sub)) ?_ ?_ ?_)
   · rintro _ ⟨z, hz, rfl⟩

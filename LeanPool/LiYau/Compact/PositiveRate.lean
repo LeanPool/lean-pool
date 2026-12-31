@@ -106,7 +106,7 @@ theorem gradient_rate_le_eigenvalue {f : X → ℝ} (hf : G.Fd f)
       rw [← lintegral_const_mul _ (hk.pow_const 2), ← lintegral_const_mul _ (hu.pow_const 2)]
       refine lintegral_mono_ae ?_
       filter_upwards [h] with x hx
-      simpa only [mul_pow] using pow_le_pow_left' hx 2
+      simpa only [mul_pow] using pow_le_pow_left hx 2
     rw [he] at hsq
     have hr := ENNReal.toReal_mono (ENNReal.mul_ne_top (by finiteness) (G.Fd_energy f hf).ne) hsq
     simp only [ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_ofReal ha.le,

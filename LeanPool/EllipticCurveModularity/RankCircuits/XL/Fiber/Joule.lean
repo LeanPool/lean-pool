@@ -97,7 +97,7 @@ variable (k : x.Knot)
 include k
 
 private lemma parallel (E T S : Vec q) (g : Reel q)
-    (u : E ∉ line A.n g.1) (h : T - S ∈ line A.n g.1) :
+    (u : E ∉ line A.n g.val) (h : T - S ∈ line A.n g.val) :
     (A.peg (T+E) - A.peg T) - (A.peg (S+E) - A.peg S) ∈ x.m * ⌜A.peg E⌝ := by
   have m (V) : A.peg (V+E) - A.peg V ∈ x.R * ⌜A.peg E⌝ := by
     have e := k.clear.peg_sub (V+E) V
@@ -121,8 +121,8 @@ lemma step {E : Vec q} (side : E = e₁ ∨ E = e₂) (T : Vec q) :
   have u : E ∉ line A.n (Reel.lower 1).val := by
     rcases side with rfl|rfl <;>
       (simp only [mem_line,e,← read_zero]; simp [Reel.lower,act,e₁,e₂,GL2.inv_c,GL2.inv_d])
-  obtain ⟨z,g,p,l⟩ : ∃ (z : ℤ_[q]) (g : Reel q), E ∉ line A.n g.1 ∧
-      T - (z,z) ∈ line A.n g.1 := by
+  obtain ⟨z,g,p,l⟩ : ∃ (z : ℤ_[q]) (g : Reel q), E ∉ line A.n g.val ∧
+      T - (z,z) ∈ line A.n g.val := by
     rcases side with rfl|rfl
     · exact ⟨T.1,Reel.turn,by
         simp only [mem_line,e,← read_zero]

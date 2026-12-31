@@ -46,7 +46,7 @@ theorem bestNaturalItoIntegrand_eq_predictableProjection_of_hermiteMultipleInteg
     (hnat : filtration = Filtration.natural B hsm)
     (hid : BrownianHigherHermiteMultipleIntegralIdentity hB)
     (F : D12 P) :
-    bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.1) =
+    bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.val) =
       predictableProjection filtration
         (timeDerivative hB coordinate coordinate_apply generated
           (mderivD12 P F)) := by
@@ -69,7 +69,7 @@ theorem naturalClarkOcone_of_hermiteMultipleIntegralIdentity
     (hnat : filtration = Filtration.natural B hsm)
     (hid : BrownianHigherHermiteMultipleIntegralIdentity hB)
     (F : D12 P) :
-    F.1 = expectationL2 F.1 + naturalItoIntegral hB hsm hnat
+    F.val = expectationL2 F.val + naturalItoIntegral hB hsm hnat
       (predictableProjection filtration
         (timeDerivative hB coordinate coordinate_apply generated
           (mderivD12 P F))) := by
@@ -91,7 +91,7 @@ theorem sub_expectationL2_eq_naturalItoIntegral_of_hermiteMultipleIntegralIdenti
     (hnat : filtration = Filtration.natural B hsm)
     (hid : BrownianHigherHermiteMultipleIntegralIdentity hB)
     (F : D12 P) :
-    F.1 - expectationL2 F.1 = naturalItoIntegral hB hsm hnat
+    F.val - expectationL2 F.val = naturalItoIntegral hB hsm hnat
       (predictableProjection filtration
         (timeDerivative hB coordinate coordinate_apply generated
           (mderivD12 P F))) := by

@@ -92,7 +92,7 @@ theorem orientedPercolationProb_eq_zero_of_lt {p : unitInterval}
   have hne : (Subtype.val '' Z).Nonempty := by
     by_contra hn
     rw [Set.not_nonempty_iff_eq_empty.mp hn, Real.sSup_empty] at hp
-    exact (not_lt_of_ge p.2.1) hp
+    exact (not_lt_of_ge p.property.1) hp
   obtain ⟨_, ⟨q, hq, rfl⟩, hpq⟩ := exists_lt_of_lt_csSup hne hp
   have hle : orientedPercolationProb p ≤ orientedPercolationProb q :=
     monotone_orientedPercolationProb hpq.le

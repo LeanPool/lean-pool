@@ -60,7 +60,8 @@ abbrev ElemAbelianPoset : Type u :=
 /-- **Roadmap 4.1.** The inclusion `A_p(G) ⊆ S_p(G)`: a subgroup of exponent dividing `p` is a
 `p`-group. -/
 def elemAbelianToPSubgroup : ElemAbelianPoset G p →o PSubgroupPoset G p where
-  toFun H := ⟨H.1, H.2.1, fun g => ⟨1, Subtype.ext (by simpa using H.2.2.2 g.1 g.2)⟩⟩
+  toFun H := ⟨H.val, H.property.1, fun g => ⟨1,
+      Subtype.ext (by simpa using H.property.2.2 g.val g.property)⟩⟩
   monotone' _ _ h := h
 
 variable {G p}
@@ -77,9 +78,9 @@ theorem isPGroup_smul {H : Subgroup G} (hH : IsPGroup p H) (g : ConjAct G) :
 
 /-- **Roadmap 4.1.** `G` acts on `S_p(G)` by conjugation. -/
 instance : MulAction (ConjAct G) (PSubgroupPoset G p) where
-  smul g H := ⟨g • H.1, smul_ne_bot H.2.1 g, isPGroup_smul H.2.2 g⟩
-  one_smul H := Subtype.ext (one_smul _ H.1)
-  mul_smul g h H := Subtype.ext (mul_smul g h H.1)
+  smul g H := ⟨g • H.val, smul_ne_bot H.property.1 g, isPGroup_smul H.property.2 g⟩
+  one_smul H := Subtype.ext (one_smul _ H.val)
+  mul_smul g h H := Subtype.ext (mul_smul g h H.val)
 
 @[simp]
 theorem coe_smul_pSubgroupPoset (g : ConjAct G) (H : PSubgroupPoset G p) :
@@ -105,8 +106,8 @@ variable {G : Type u} [Group G] {p : ℕ}
 /-- The conical map `Q ↦ QN` of `S_p(G)` for a normal `p`-subgroup `N`. -/
 def supNormal (N : Subgroup G) [N.Normal] (hNp : IsPGroup p N) :
     PSubgroupPoset G p →o PSubgroupPoset G p where
-  toFun Q := ⟨Q.1 ⊔ N, fun h => Q.2.1 (eq_bot_iff.2 (le_sup_left.trans h.le)),
-    Q.2.2.to_sup_of_normal_right hNp⟩
+  toFun Q := ⟨Q.val ⊔ N, fun h => Q.property.1 (eq_bot_iff.2 (le_sup_left.trans h.le)),
+    Q.property.2.to_sup_of_normal_right hNp⟩
   monotone' _ _ h := sup_le_sup_right h N
 
 /-- **Roadmap 4.3.** A nontrivial normal subgroup `N` satisfying `IsPGroup p N` makes the
@@ -117,7 +118,7 @@ theorem contractibleSpace_of_normal (N : Subgroup G) [N.Normal]
       (AbstractSimplicialComplex.Realization
         (TauCeti.AbstractSimplicialComplex.orderComplex (PSubgroupPoset G p))) :=
   contractibleSpace_of_conical ⟨N, hN, hNp⟩ (supNormal N hNp)
-    (fun Q => (le_sup_left : Q.1 ≤ Q.1 ⊔ N)) fun Q => (le_sup_right : N ≤ Q.1 ⊔ N)
+    (fun Q => (le_sup_left : Q.val ≤ Q.val ⊔ N)) fun Q => (le_sup_right : N ≤ Q.val ⊔ N)
 
 end Normal
 
@@ -172,20 +173,20 @@ theorem contractibleSpace_withUpperSet_iff [Finite G] :
   · intro
     obtain ⟨H, hH⟩ := exists_fixedPoint_of_contractibleSpace
       (G := ConjAct G) (X := WithUpperSet (PSubgroupPoset G p))
-    refine ⟨(WithUpperSet.ofUpperSet H).1, normal_of_forall_smul_eq fun g => ?_,
-      (WithUpperSet.ofUpperSet H).2.1, (WithUpperSet.ofUpperSet H).2.2⟩
-    exact congrArg (fun K : WithUpperSet (PSubgroupPoset G p) => (WithUpperSet.ofUpperSet K).1)
+    refine ⟨(WithUpperSet.ofUpperSet H).val, normal_of_forall_smul_eq fun g => ?_,
+      (WithUpperSet.ofUpperSet H).property.1, (WithUpperSet.ofUpperSet H).property.2⟩
+    exact congrArg (fun K : WithUpperSet (PSubgroupPoset G p) => (WithUpperSet.ofUpperSet K).val)
       (hH g)
   · rintro ⟨N, hN, hN', hNp⟩
     let F := upperSetMap (supNormal N hNp)
     have h₁ : (ContinuousMap.id _).Homotopic F :=
       (homotopic_of_specializes F (ContinuousMap.id _) fun H => by
         rw [Topology.IsUpperSet.specializes_iff_le]
-        exact le_sup_left (a := (WithUpperSet.ofUpperSet H).1)).symm
+        exact le_sup_left (a := (WithUpperSet.ofUpperSet H).val)).symm
     have h₂ : F.Homotopic (ContinuousMap.const _ (WithUpperSet.toUpperSet ⟨N, hN', hNp⟩)) :=
       homotopic_of_specializes F _ fun H => by
         rw [Topology.IsUpperSet.specializes_iff_le]
-        exact le_sup_right (a := (WithUpperSet.ofUpperSet H).1)
+        exact le_sup_right (a := (WithUpperSet.ofUpperSet H).val)
     exact (contractible_iff_id_nullhomotopic _).2 ⟨_, h₁.trans h₂⟩
 
 end Stong

@@ -57,7 +57,7 @@ lemma index_of_cycle
   have : Module.Finite K L := .of_restrictScalars_finite ℚ_[p] K L
   have e : Module.finrank K L = d :=
     mul_left_cancel₀ Module.finrank_pos.ne' ((Module.finrank_mul_finrank ℚ_[p] K L).trans dim)
-  let g : Gal(L/K) := {σ with commutes' := hσ}
+  let g : Gal(L/K) := AlgEquiv.ofCommutes σ hσ
   have pow (j : ℕ) (x : L) : (g ^ j) x = (σ ^ j) x := by
     induction j with
     | zero => simp

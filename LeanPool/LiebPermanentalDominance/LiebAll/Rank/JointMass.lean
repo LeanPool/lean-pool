@@ -46,7 +46,7 @@ public theorem marks_shape (γ : Nat.Partition s) (T : Finset (ℕ × ℕ)) (k :
         removeDiag (YoungDiagram.ofPartition γ) j := by
   let L := marks (YoungDiagram.ofPartition γ) T k
   have hm (j : L) : (removeDiag (YoungDiagram.ofPartition γ) j).card = s-k := by
-    obtain ⟨⟨_,hj⟩,hJ⟩ := marks_mem.mp j.2
+    obtain ⟨⟨_,hj⟩,hJ⟩ := marks_mem.mp j.property
     have hh := removeDiag_card hJ
     rw [YoungDiagram.card_ofPartition,hj] at hh
     omega
@@ -58,8 +58,8 @@ public theorem marks_shape (γ : Nat.Partition s) (T : Finset (ℕ × ℕ)) (k :
   apply Subtype.ext
   have hh := congrArg YoungDiagram.ofPartition hu
   rw [he,he] at hh
-  rw [← sdiff_removeDiag_cells (marks_mem.mp j.2).2,← sdiff_removeDiag_cells
-    (marks_mem.mp u.2).2,hh]
+  rw [← sdiff_removeDiag_cells (marks_mem.mp j.property).2,← sdiff_removeDiag_cells
+    (marks_mem.mp u.property).2,hh]
 
 open scoped Classical in
 theorem marked_value
@@ -137,7 +137,8 @@ public theorem sum_pool
   refine le_trans (b := ∑ u ∈ univ.image μ, f u) ?_ ?_
   · rw [sum_image hi.injOn]
     exact le_of_eq (sum_congr (by ext; simp) fun j _ =>
-      (marked_value hc hw ha hp (marks_mem.mp j.2).2 (marks_mem.mp j.2).1.2 hs hq (μ j)
+      (marked_value hc hw ha hp (marks_mem.mp j.property).2 (marks_mem.mp j.property).1.2 hs hq
+          (μ j)
         (he j)).symm)
   exact sum_le_sum_of_subset_of_nonneg (subset_univ _) fun u _ _ =>
     mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))

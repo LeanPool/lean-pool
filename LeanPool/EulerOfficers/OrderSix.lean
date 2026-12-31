@@ -11,6 +11,7 @@ import Mathlib.Data.Fintype.Fin
 import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
 # The Latin squares of order 6 up to isotopy

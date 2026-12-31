@@ -64,11 +64,11 @@ abbrev miniCanonicalModel (φ : Formula ℕ) : Kripke.Model where
 
 lemma truthlemma_lemma1
   {X : ComplementClosedConsistentFinset Hilbert.GL φ.subformulas} (hq : □ψ ∈ φ.subformulas)
-  : ((X.1.prebox ∪ X.1.prebox.modalBox) ∪ {□ψ, -ψ}) ⊆ φ.subformulas⁻ := by
+  : ((X.val.prebox ∪ X.val.prebox.modalBox) ∪ {□ψ, -ψ}) ⊆ φ.subformulas⁻ := by
   intro χ hr
   simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton] at hr
   rcases hr with (hprebox | hbox) | rfl | rfl
-  · have hp : □χ ∈ X.1 := by
+  · have hp : □χ ∈ X.val := by
       simpa only [Finset.eq_prebox_premultibox_one, Finset.mem_preimage,
         Function.iterate_one] using hprebox
     have := X.closed.subset hp
@@ -86,7 +86,7 @@ lemma truthlemma_lemma2
   {X : ComplementClosedConsistentFinset Hilbert.GL φ.subformulas}
   (hq₁ : □ψ ∈ φ.subformulas)
   (hq₂ : □ψ ∉ X)
-  : FormulaFinset.Consistent Hilbert.GL ((X.1.prebox ∪ X.1.prebox.modalBox) ∪ {□ψ, -ψ}) := by
+  : FormulaFinset.Consistent Hilbert.GL ((X.val.prebox ∪ X.val.prebox.modalBox) ∪ {□ψ, -ψ}) := by
   apply FormulaFinset.intro_union_consistent;
   rintro Γ₁ Γ₂ ⟨hΓ₁, hΓ₂⟩;
   replace hΓ₂ : ∀ χ ∈ Γ₂, χ = □ψ ∨ χ = -ψ := by
@@ -108,12 +108,12 @@ lemma truthlemma_lemma2
   have : (□'Γ₁) ⊢[_]! □(□ψ ==> ψ) := contextual_nec! this;
   have : (□'Γ₁) ⊢[_]! □ψ := axiomL! ⨀ this;
   have : _ ⊢! ⋀□'Γ₁ ==> □ψ := provable_iff.mp this;
-  have : _ ⊢! ⋀□'(X.1.prebox ∪ X.1.prebox.modalBox |>.toList) ==> □ψ :=
+  have : _ ⊢! ⋀□'(X.val.prebox ∪ X.val.prebox.modalBox |>.toList) ==> □ψ :=
     imp_trans''! (conjconj_subset! (by
       intro χ hχ
       exact List.box_subset_mono (fun {ψ} hψ ↦ Finset.mem_toList.mpr (hΓ₁ ψ hψ)) hχ
     )) this;
-  have : _ ⊢! ⋀□'(X.1.prebox.toList) ==> □ψ := imp_trans''! (conjconj_provable! (by
+  have : _ ⊢! ⋀□'(X.val.prebox.toList) ==> □ψ := imp_trans''! (conjconj_provable! (by
     suffices ∀ χ, (□χ ∈ X ∨ ∃ χ', □χ' ∈ X ∧ □χ' =
       χ) → (□'^[1](Finset.premultibox 1 X).toList) ⊢[Hilbert.GL]! □χ by simpa;
     rintro χ (hχ | ⟨χ, hχ, rfl⟩);
@@ -125,7 +125,7 @@ lemma truthlemma_lemma2
   )) this;
   have : X *⊢[Hilbert.GL]! □ψ := by
     apply Context.provable_iff.mpr;
-    use □'X.1.prebox.toList;
+    use □'X.val.prebox.toList;
     constructor;
     · simp;
     · assumption;
@@ -175,8 +175,8 @@ lemma truthlemma {X : (miniCanonicalModel φ).World} (q_sub : ψ ∈ φ.subformu
       constructor;
       · constructor
         · intro χ hχ hBox
-          have hprebox : χ ∈ X.1.prebox := by
-            change □χ ∈ X.1 at hBox
+          have hprebox : χ ∈ X.val.prebox := by
+            change □χ ∈ X.val at hBox
             simpa only [Finset.eq_prebox_premultibox_one, Finset.mem_preimage,
               Function.iterate_one] using hBox
           exact ⟨hY₁.1.1 hprebox, hY₁.1.2 (Finset.mem_image.mpr ⟨χ, hprebox, rfl⟩)⟩

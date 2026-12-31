@@ -183,6 +183,7 @@ theorem integral_besselSchwartz_mul_conv {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : 
     ∫ x, besselSchwartz t u x * conv η F volume x =
       ∫ x, u x * conv (besselSchwartz t η) F volume x := by
   have := ENNReal.HolderConjugate.conjExponent hp1
+  have hq : p.conjExponent ≠ 0 := ENNReal.HolderConjugate.ne_zero _ p
   have hL : ∫ x, besselSchwartz t u x * conv η F volume x =
       ∫ x, conv η F volume x * besselSchwartz t u x := by
     congr 1
@@ -194,8 +195,8 @@ theorem integral_besselSchwartz_mul_conv {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : 
     funext x
     ring
   rw [hL, hR, integral_conv_mul (q := p.conjExponent) hp η.integrable hF
-      ((besselSchwartz t u).memLp _),
-    integral_conv_mul (q := p.conjExponent) hp (besselSchwartz t η).integrable hF (u.memLp _)]
+      ((besselSchwartz t u).memLp _ hq),
+    integral_conv_mul (q := p.conjExponent) hp (besselSchwartz t η).integrable hF (u.memLp _ hq)]
   congr 1
   funext y
   congr 1
@@ -527,7 +528,8 @@ Mathlib's Bessel potential space `H^{m,p}(V)`: both are `F^m_{p,2}(V)`
 (`Rd.memSobolev_iff_memTriebelLizorkin`, `Rd.memTriebelLizorkin_iff_memSobolev_bessel`). -/
 theorem memSobolev_iff_memSobolev_bessel [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞) {m : ℕ}
     (f : Lp ℂ p (volume : Measure V)) :
-    MemSobolev m f ↔ TemperedDistribution.MemSobolev (m : ℝ) p (f : 𝓢'(V, ℂ)) := by
+    MemSobolev m (SeminormLp.ofLp f) ↔
+      TemperedDistribution.MemSobolev (m : ℝ) p (f : 𝓢'(V, ℂ)) := by
   rw [memSobolev_iff_memTriebelLizorkin hp1 hp,
     memTriebelLizorkin_iff_memSobolev_bessel hp1 hp]
 

@@ -79,7 +79,7 @@ namespace W2B
 
 theorem cast_algEquiv_exists {E E' : IntermediateField ℚ (LaurentSeries ℚ)} (h : E = E')
     (σ : E ≃ₐ[ℚ] E) :
-    ∃ σ' : E' ≃ₐ[ℚ] E', ∀ x : E', ((σ' x : E') : LaurentSeries ℚ) = σ ⟨x, h ▸ x.2⟩ := by
+    ∃ σ' : E' ≃ₐ[ℚ] E', ∀ x : E', ((σ' x : E') : LaurentSeries ℚ) = σ ⟨x, h ▸ x.property⟩ := by
   subst h
   exact ⟨σ, fun _ => rfl⟩
 

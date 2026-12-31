@@ -89,8 +89,8 @@ private theorem ThreefoldOverlapMappingTorus.root_ne_zero (n : ℕ) (r : ℝ) (a
 
 private theorem ThreefoldOverlapMappingTorus.root_continuous (n : ℕ) (r : ℝ) :
     Continuous (fun p : Radius n r × ThreefoldOverlapMappingTorus.Circle => root n r p.1 p.2) :=
-  ((continuous_subtype_val.comp continuous_fst).smul
-        (continuous_subtype_val.comp (phase_continuous.comp continuous_snd))).subtype_mk
+  ((continuous_subtypeVal.comp continuous_fst).smul
+        (continuous_subtypeVal.comp (phase_continuous.comp continuous_snd))).subtype_mk
     _
 
 private def ThreefoldOverlapMappingTorus.polarRoot (n : ℕ) (r : ℝ)
@@ -111,7 +111,7 @@ private def
 
 private theorem ThreefoldOverlapMappingTorus.rootRadius_continuous (n : ℕ) (r : ℝ) :
     Continuous (rootRadius n r) :=
-  (continuous_subtype_val.comp continuous_subtype_val).norm.subtype_mk _
+  (continuous_subtypeVal.comp continuous_subtypeVal).norm.subtype_mk _
 
 private def
     ThreefoldOverlapMappingTorus.unitPhase (n : ℕ) (r : ℝ) (z : RootDisc n r) : _root_.Circle :=
@@ -127,7 +127,7 @@ private def
 private theorem ThreefoldOverlapMappingTorus.unitPhase_continuous (n : ℕ) (r : ℝ) :
     Continuous (unitPhase n r) := by
   have hz : Continuous (fun z : RootDisc n r => ((z : SpecialPeriods.Disc) : ℂ)) :=
-    continuous_subtype_val.comp continuous_subtype_val
+    continuous_subtypeVal.comp continuous_subtypeVal
   exact ((hz.norm.inv₀ fun z => norm_ne_zero_iff.mpr z.property.1).smul hz).subtype_mk _
 
 private def ThreefoldOverlapMappingTorus.rootAngle (n : ℕ) (r : ℝ) (z : RootDisc n r) :
@@ -247,10 +247,10 @@ private theorem
     ThreefoldOverlapMappingTorus.radiusSegment_continuous {n : ℕ} {r : ℝ} (a : Radius n r) :
     Continuous (fun p : unitInterval × Radius n r => radiusSegment a p.2 p.1) := by
   exact
-    (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+    (((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
               continuous_const).add
-          ((continuous_subtype_val.comp continuous_fst).mul
-            (continuous_subtype_val.comp continuous_snd))).subtype_mk
+          ((continuous_subtypeVal.comp continuous_fst).mul
+            (continuous_subtypeVal.comp continuous_snd))).subtype_mk
       _
 
 private def ThreefoldOverlapMappingTorus.radiusProductHomotopyEquiv {n : ℕ} {r : ℝ} (a : Radius n r)

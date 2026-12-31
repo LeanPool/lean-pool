@@ -127,14 +127,14 @@ lemma dropping {Q₀ Q : Finset Primes} (d : Dry b n Q₀) (hq : Q ⊆ Q₀) (L 
 lemma control {Q} (d : Dry b n Q) (clear : ∀ q ∈ Q, L q = ⊤) :
     Control b.wheel b.tr (b.j Q) (b.pier L) (b.pier (dress Q (p.val ^ n) L)) where
   sub := fun _ hx => Fixed.mono hx (dress_le.trans (rim_le clear))
-  fixed _ hx i := (Fixed.sph hx (clear _ i.2)).eq _
+  fixed _ hx i := (Fixed.sph hx (clear _ i.property)).eq _
   descend := by
     obtain ⟨s,c,comm,h⟩ := b.dropping d (Q := Q) (fun _ h => h) L
     exact ⟨s,c,comm,fun x hx fix => h x
       (undress d.ord d.dv hx (fun _ hq => fix ⟨_,hq⟩))⟩
   inertia_tr i := by
-    obtain ⟨g,hg,e⟩ := b.jewel_inert (d.ne i.2) (p.val^n)
-    exact ⟨g,hg,fun x hx => e x (dressed_cut hx i.2)⟩
+    obtain ⟨g,hg,e⟩ := b.jewel_inert (d.ne i.property) (p.val^n)
+    exact ⟨g,hg,fun x hx => e x (dressed_cut hx i.property)⟩
 
 end Bay
 end OAI.NumberTheory.RankCircuits.XL.Sys

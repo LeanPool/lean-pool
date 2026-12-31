@@ -231,7 +231,7 @@ theorem qParam_mem_ball (w : ℍ) : 𝕢 (M : ℝ) ↑w ∈ ball (0 : ℂ) 1 ∨
   by_cases hN : (0 : ℝ) < M
   · left
     rw [mem_ball_zero_iff, Function.Periodic.norm_qParam]
-    have him : (0:ℝ) < Complex.im ↑w := w.2
+    have him : (0:ℝ) < Complex.im ↑w := w.coe_im_pos
     calc Real.exp (-2 * π * Complex.im ↑w / M) < Real.exp 0 :=
           Real.exp_lt_exp.mpr (by
             apply div_neg_of_neg_of_pos _ hN
@@ -297,7 +297,7 @@ theorem exp_F_const [Γ.FiniteIndex] (hF : ModularCurve.HasEquivariantPrimitiveO
     set j : SL(2, ℤ) ⧸ Γ := QuotientGroup.mk g with hj
     have h1 : ‖cexp (F z)‖ = ‖Φ M F j.out (𝕢 (M : ℝ) ↑(g • z))‖ := by
       rw [Φ_qParam hM hTM hF, hg0, mul_inv_rev, mul_smul, inv_smul_smul]
-      exact (norm_exp_apply_smul hF h (inv_mem g0.2) z).symm
+      exact (norm_exp_apply_smul hF h (inv_mem g0.property) z).symm
     rw [h1]
     exact (hqmax j (qParam_mem_closedBall hM hg)).trans (hj₀ j (Finset.mem_univ _))
   set ρ₀ : SL(2, ℤ) := j₀.out with hρ₀

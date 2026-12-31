@@ -130,7 +130,7 @@ theorem exists_block_gt {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) (i : lvlOrder 
   have hcard : max μ 1 = μ := max_eq_left (one_le_aleph0.trans hμ)
   have hord : (max μ 1).ord = μ.ord := congrArg Cardinal.ord hcard
   have hlim : Order.IsSuccLimit μ.ord := Cardinal.isSuccLimit_ord hμ
-  have hi : (i : Ordinal) < (max μ 1).ord := (ToType.toOrd i).2
+  have hi : (i : Ordinal) < (max μ 1).ord := (ToType.toOrd i).property
   have hsucc : Order.succ (i : Ordinal) < (max μ 1).ord :=
     (hlim.succ_lt (hi.trans_eq hord)).trans_eq hord.symm
   let j : lvlOrder μ := ToType.mk ⟨Order.succ (i : Ordinal), hsucc⟩
@@ -155,7 +155,7 @@ theorem mk_remove_one {α : Type u} (h : ℵ₀ ≤ #α) (a : α) : #{x // x ≠
     refine Eq.trans ?_ (Cardinal.mk_congr (Equiv.sumCompl (fun x => x = a)))
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
   have hone : #{x // x = a} = 1 := by
-    have : Subsingleton {x // x = a} := ⟨fun x y => Subtype.ext (x.2.trans y.2.symm)⟩
+    have : Subsingleton {x // x = a} := ⟨fun x y => Subtype.ext (x.property.trans y.property.symm)⟩
     have : Nonempty {x // x = a} := ⟨⟨a, rfl⟩⟩
     exact Cardinal.mk_eq_one _
   have hinf : ℵ₀ ≤ #{x // x ≠ a} := by
@@ -208,20 +208,20 @@ open Classical in
 noncomputable def sumBlocksEquiv {μ : Cardinal.{u}} (i : lvlOrder μ) :
     (LeftBlocks μ i ⊕ RightBlocks μ i) ≃ {w : RetWell μ // blockOf w ≠ i} where
   toFun
-    | Sum.inl l => ⟨l.1, ne_of_lt l.2⟩
-    | Sum.inr r => ⟨r.1, ne_of_gt r.2⟩
+    | Sum.inl l => ⟨l.val, ne_of_lt l.property⟩
+    | Sum.inr r => ⟨r.val, ne_of_gt r.property⟩
   invFun w :=
-    if h : blockOf w.1 < i then Sum.inl ⟨w.1, h⟩
-    else Sum.inr ⟨w.1, lt_of_le_of_ne (le_of_not_gt h) (Ne.symm w.2)⟩
+    if h : blockOf w.val < i then Sum.inl ⟨w.val, h⟩
+    else Sum.inr ⟨w.val, lt_of_le_of_ne (le_of_not_gt h) (Ne.symm w.property)⟩
   left_inv := by
     rintro (l | r)
     · dsimp
-      rw [dite_eq_left l.2]
+      rw [dite_eq_left l.property]
     · dsimp
-      rw [dite_eq_right (not_lt_of_gt r.2)]
+      rw [dite_eq_right (not_lt_of_gt r.property)]
   right_inv w := by
     dsimp
-    by_cases h : blockOf w.1 < i
+    by_cases h : blockOf w.val < i
     · rw [dite_eq_left h]
     · rw [dite_eq_right h]
 
@@ -229,11 +229,11 @@ open Classical in
 /-- Express the complement of a block as a product of the remaining block indices and the fiber. -/
 noncomputable def complProdEquiv {μ : Cardinal.{u}} (i : lvlOrder μ) :
     {w : RetWell μ // blockOf w ≠ i} ≃ {b : lvlOrder μ // b ≠ i} × RetFiber μ where
-  toFun w := (⟨blockOf w.1, w.2⟩, fiberOf w.1)
-  invFun p := ⟨toLex (p.1.1, p.2), by simpa [blockOf_toLex] using p.1.2⟩
+  toFun w := (⟨blockOf w.val, w.property⟩, fiberOf w.val)
+  invFun p := ⟨toLex (p.1.val, p.2), by simpa [blockOf_toLex] using p.1.property⟩
   left_inv w := Subtype.ext <| by
-    change toLex (blockOf w.1, fiberOf w.1) = w.1
-    rw [← toLex_ofLex w.1]
+    change toLex (blockOf w.val, fiberOf w.val) = w.val
+    rw [← toLex_ofLex w.val]
     rfl
   right_inv p := by
     apply Prod.ext
@@ -266,18 +266,18 @@ def complementInclFun {μ : Cardinal.{u}} (i : lvlOrder μ) :
     ((LeftBlocks μ i) ⊕ₗ (RightBlocks μ i)) → RetWell μ
   | x =>
     match ofLex x with
-    | Sum.inl l => l.1
-    | Sum.inr r => r.1
+    | Sum.inl l => l.val
+    | Sum.inr r => r.val
 
 open Classical in
 @[simp] theorem complementInclFun_inl {μ : Cardinal.{u}} (i : lvlOrder μ)
     (l : LeftBlocks μ i) :
-    complementInclFun i (Sum.inlₗ l) = l.1 := rfl
+    complementInclFun i (Sum.inlₗ l) = l.val := rfl
 
 open Classical in
 @[simp] theorem complementInclFun_inr {μ : Cardinal.{u}} (i : lvlOrder μ)
     (r : RightBlocks μ i) :
-    complementInclFun i (Sum.inrₗ r) = r.1 := rfl
+    complementInclFun i (Sum.inrₗ r) = r.val := rfl
 
 open Classical in
 theorem complementInclFun_strictMono {μ : Cardinal.{u}} (i : lvlOrder μ) :
@@ -294,7 +294,7 @@ theorem complementInclFun_strictMono {μ : Cardinal.{u}} (i : lvlOrder μ) :
       exact hlt
     | inr yr =>
       rw [eq_inlₗ hx, eq_inrₗ hy, complementInclFun_inl, complementInclFun_inr]
-      exact retWell_lt_block (lt_trans xl.2 yr.2)
+      exact retWell_lt_block (lt_trans xl.property yr.property)
   | inr xr =>
     cases hy : ofLex y with
     | inl _ =>
@@ -326,15 +326,15 @@ def phiFun {μ : Cardinal.{u}} (i : lvlOrder μ) :
     MTop (L := LeftBlocks μ i) (R := RightBlocks μ i) μ → RetWell μ
   | x =>
     match ofLex x with
-    | Sum.inl l => l.1
+    | Sum.inl l => l.val
     | Sum.inr p =>
       match ofLex p with
       | Sum.inl h => toLex (i, h)
-      | Sum.inr r => r.1
+      | Sum.inr r => r.val
 
 open Classical in
 @[simp] theorem phiFun_inl {μ : Cardinal.{u}} (i : lvlOrder μ) (l : LeftBlocks μ i) :
-    phiFun i (Sum.inlₗ l) = l.1 := rfl
+    phiFun i (Sum.inlₗ l) = l.val := rfl
 
 open Classical in
 @[simp] theorem phiFun_fiber {μ : Cardinal.{u}} (i : lvlOrder μ) (h : RetFiber μ) :
@@ -342,7 +342,7 @@ open Classical in
 
 open Classical in
 @[simp] theorem phiFun_right {μ : Cardinal.{u}} (i : lvlOrder μ) (r : RightBlocks μ i) :
-    phiFun i (Sum.inrₗ (Sum.inrₗ r)) = r.1 := rfl
+    phiFun i (Sum.inrₗ (Sum.inrₗ r)) = r.val := rfl
 
 open Classical in
 /-- The inverse map separating a point into its part of the split order. -/
@@ -379,7 +379,7 @@ theorem phiFun_left_inv {μ : Cardinal.{u}} (i : lvlOrder μ)
     phiInvFun i (phiFun i x) = x := by
   cases hx : ofLex x with
   | inl l =>
-    rw [eq_inlₗ hx, phiFun_inl, phiInv_left l.2]
+    rw [eq_inlₗ hx, phiFun_inl, phiInv_left l.property]
   | inr p =>
     cases hp : ofLex p with
     | inl h =>
@@ -387,7 +387,7 @@ theorem phiFun_left_inv {μ : Cardinal.{u}} (i : lvlOrder μ)
       have heq : blockOf (toLex (i, h)) = i := by simp [blockOf_toLex]
       rw [phiInv_mid heq, fiberOf_toLex]
     | inr r =>
-      rw [eq_inrₗ hx, eq_inrₗ hp, phiFun_right, phiInv_right r.2]
+      rw [eq_inrₗ hx, eq_inrₗ hp, phiFun_right, phiInv_right r.property]
 
 open Classical in
 theorem phiFun_right_inv {μ : Cardinal.{u}} (i : lvlOrder μ) (w : RetWell μ) :
@@ -418,10 +418,10 @@ theorem phiFun_strictMono {μ : Cardinal.{u}} (i : lvlOrder μ) : StrictMono (ph
       cases hyp : ofLex yp with
       | inl h =>
         rw [eq_inlₗ hx, eq_inrₗ hy, eq_inlₗ hyp, phiFun_inl, phiFun_fiber]
-        exact retWell_lt_block (by simpa [blockOf_toLex] using xl.2)
+        exact retWell_lt_block (by simpa [blockOf_toLex] using xl.property)
       | inr r =>
         rw [eq_inlₗ hx, eq_inrₗ hy, eq_inrₗ hyp, phiFun_inl, phiFun_right]
-        exact retWell_lt_block (lt_trans xl.2 r.2)
+        exact retWell_lt_block (lt_trans xl.property r.property)
   | inr xp =>
     cases hy : ofLex y with
     | inl _ =>
@@ -444,7 +444,7 @@ theorem phiFun_strictMono {μ : Cardinal.{u}} (i : lvlOrder μ) : StrictMono (ph
             (Or.inr ⟨by simp [blockOf_toLex], by simpa [fiberOf_toLex] using hF⟩)
         | inr r =>
           rw [eq_inrₗ hx, eq_inrₗ hy, eq_inlₗ hxp, eq_inrₗ hyp, phiFun_fiber, phiFun_right]
-          exact retWell_lt_block (by simpa [blockOf_toLex] using r.2)
+          exact retWell_lt_block (by simpa [blockOf_toLex] using r.property)
       | inr xr =>
         cases hyp : ofLex yp with
         | inl _ =>
@@ -540,10 +540,10 @@ theorem complementInclFun_ne {μ : Cardinal.{u}} (i : lvlOrder μ)
   cases hx : ofLex x with
   | inl l =>
     rw [eq_inlₗ hx, complementInclFun_inl]
-    exact ne_of_lt l.2
+    exact ne_of_lt l.property
   | inr r =>
     rw [eq_inrₗ hx, complementInclFun_inr]
-    exact ne_of_gt r.2
+    exact ne_of_gt r.property
 
 open Classical in
 /-- The position of a point outside the designated block in the split order. -/
@@ -565,10 +565,10 @@ open Classical in
 def complIso {μ : Cardinal.{u}} (i : lvlOrder μ) :
     ((LeftBlocks μ i) ⊕ₗ (RightBlocks μ i)) ≃o ↥(missedBlocks μ i) where
   toFun x := ⟨complementInclFun i x, complementInclFun_ne i x⟩
-  invFun w := placePos i w.1 w.2
+  invFun w := placePos i w.val w.property
   left_inv x := (complementIncl i).injective <| by
     rw [complementIncl_apply, placePos_spec, complementIncl_apply]
-  right_inv w := Subtype.ext (placePos_spec i w.1 w.2)
+  right_inv w := Subtype.ext (placePos_spec i w.val w.property)
   map_rel_iff' := by
     intro a b
     simpa [complementIncl_apply, Subtype.mk_le_mk] using
@@ -696,13 +696,13 @@ theorem corollary_6_16_family (P : SingleModelData K)
   let rfun : RetIndex hμinf →
       Language.Embedding K.τ B.model.carrier A.model.carrier :=
     fun i => Classical.choose
-      (block_retract_exists P hμ A B inclEmb hincl ψ i.1 i.2)
+      (block_retract_exists P hμ A B inclEmb hincl ψ i.val i.property)
   have rspec : ∀ i : RetIndex hμinf,
       K.Strong (rfun i) ∧
-        ∀ x, (∀ k, blockOf ((supportTermOf P.E x).pos k) ≠ i.1) →
+        ∀ x, (∀ k, blockOf ((supportTermOf P.E x).pos k) ≠ i.val) →
           rfun i (inclEmb (ψ x)) = ψ x :=
     fun i => Classical.choose_spec
-      (block_retract_exists P hμ A B inclEmb hincl ψ i.1 i.2)
+      (block_retract_exists P hμ A B inclEmb hincl ψ i.val i.property)
   refine ⟨{
     index := RetIndex hμinf
     index_card := retIndex_card hμinf
@@ -714,37 +714,37 @@ theorem corollary_6_16_family (P : SingleModelData K)
   intro a
   let x := ψ.symm a.2
   let t := supportTermOf P.E x
-  have hfin : Finite {i : RetIndex hμinf // ∃ k, blockOf (t.pos k) = i.1} := by
+  have hfin : Finite {i : RetIndex hμinf // ∃ k, blockOf (t.pos k) = i.val} := by
     refine Finite.of_injective
-      (fun j : {i : RetIndex hμinf // ∃ k, blockOf (t.pos k) = i.1} =>
-        Classical.choose j.2) ?_
+      (fun j : {i : RetIndex hμinf // ∃ k, blockOf (t.pos k) = i.val} =>
+        Classical.choose j.property) ?_
     intro j₁ j₂ hj
-    have h1 := Classical.choose_spec j₁.2
-    have h2 := Classical.choose_spec j₂.2
-    have hch : Classical.choose j₁.2 = Classical.choose j₂.2 := hj
+    have h1 := Classical.choose_spec j₁.property
+    have h2 := Classical.choose_spec j₂.property
+    have hch : Classical.choose j₁.property = Classical.choose j₂.property := hj
     apply Subtype.ext
     apply Subtype.ext
-    calc j₁.1.1 = blockOf (t.pos (Classical.choose j₁.2)) := h1.symm
-      _ = blockOf (t.pos (Classical.choose j₂.2)) :=
+    calc j₁.val.val = blockOf (t.pos (Classical.choose j₁.property)) := h1.symm
+      _ = blockOf (t.pos (Classical.choose j₂.property)) :=
         congrArg (fun k => blockOf (t.pos k)) hch
-      _ = j₂.1.1 := h2
-  have : Finite {i : RetIndex hμinf // ∃ k, blockOf (t.pos k) = i.1} := hfin
+      _ = j₂.val.val := h2
+  have : Finite {i : RetIndex hμinf // ∃ k, blockOf (t.pos k) = i.val} := hfin
   refine Finite.of_injective
     (fun s : {i : RetIndex hμinf // rfun i (incl.onVertex a.1 a.2) ≠ a.2} =>
-      (⟨s.1, ?_⟩ : {i : RetIndex hμinf // ∃ k, blockOf (t.pos k) = i.1}))
+      (⟨s.val, ?_⟩ : {i : RetIndex hμinf // ∃ k, blockOf (t.pos k) = i.val}))
     ?_
   · by_contra hmiss
-    have hall : ∀ k, blockOf (t.pos k) ≠ s.1.1 := by
+    have hall : ∀ k, blockOf (t.pos k) ≠ s.val.val := by
       intro k hk
       exact hmiss ⟨k, hk⟩
-    have hfix := (rspec s.1).2 x hall
+    have hfix := (rspec s.val).2 x hall
     have hx : ψ x = a.2 := ψ.apply_symm_apply a.2
     rw [hx] at hfix
-    exact s.2 hfix
+    exact s.property hfix
   · intro s₁ s₂ hs
     exact Subtype.ext <|
       congrArg
-        (fun z : {i : RetIndex hμinf // ∃ k, blockOf (t.pos k) = i.1} => (z : RetIndex hμinf))
+        (fun z : {i : RetIndex hμinf // ∃ k, blockOf (t.pos k) = i.val} => (z : RetIndex hμinf))
         hs
 
 end

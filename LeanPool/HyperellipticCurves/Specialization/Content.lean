@@ -52,7 +52,7 @@ theorem contentVal_eq_zero_iff {p : K[X]} : contentVal v p = 0 ↔ p = 0 := by
   refine ⟨fun h ↦ ?_, by rintro rfl; simp⟩
   ext i
   have := coeff_le_contentVal v p i
-  rw [h, le_zero_iff, Valuation.zero_iff] at this
+  rw [h, nonpos_iff_eq_zero, Valuation.zero_iff] at this
   simp [this]
 
 /-- The content is attained at some coefficient (for `p ≠ 0`). -/
@@ -88,14 +88,14 @@ theorem exists_primitive_smul_pair {P Q : K[X]} (hPQ : ¬(P = 0 ∧ Q = 0)) :
     · rw [sup_eq_right.mpr hle]
       have hQ : Q ≠ 0 := by
         rintro rfl
-        rw [contentVal_zero, le_zero_iff, contentVal_eq_zero_iff] at hle
+        rw [contentVal_zero, nonpos_iff_eq_zero, contentVal_eq_zero_iff] at hle
         exact hPQ ⟨hle, rfl⟩
       obtain ⟨i, hi, hval⟩ := exists_coeff_contentVal v hQ
       exact ⟨_, hi, hval⟩
     · rw [sup_eq_left.mpr hle]
       have hP : P ≠ 0 := by
         rintro rfl
-        rw [contentVal_zero, le_zero_iff, contentVal_eq_zero_iff] at hle
+        rw [contentVal_zero, nonpos_iff_eq_zero, contentVal_eq_zero_iff] at hle
         exact hPQ ⟨rfl, hle⟩
       obtain ⟨i, hi, hval⟩ := exists_coeff_contentVal v hP
       exact ⟨_, hi, hval⟩

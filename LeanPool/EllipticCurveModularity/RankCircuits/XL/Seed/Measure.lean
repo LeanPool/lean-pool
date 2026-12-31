@@ -94,7 +94,7 @@ lemma iso (u : r.Sync s i) (h : Pale p A) (bij : Bijective i) : T.val r = T.val 
   have e : Short r0 r s (AddSubgroup.subtype _) i :=
     ⟨fun _ _ ↦ rfl,u,Subtype.val_injective,bij.surjective, fun a ↦ by
       rw [← i.map_zero,bij.injective.eq_iff]
-      exact ⟨by rintro rfl; exact ⟨0,rfl⟩,by rintro ⟨a,rfl⟩; exact a.2⟩⟩
+      exact ⟨by rintro rfl; exact ⟨0,rfl⟩,by rintro ⟨a,rfl⟩; exact a.property⟩⟩
   simpa only [T.zero r0,zero_add] using T.cost h e
 
 open scoped Classical in
@@ -104,7 +104,7 @@ def index (u : r.Sync s i) := T.val u.ker - T.val u.cok
 open scoped Classical in
 lemma index_iso (u : r.Sync s i) (bij : Bijective i) : T.index u = 0 := by
   have : Subsingleton i.ker :=
-    ⟨fun x y ↦ Subtype.ext (bij.injective (x.2.trans y.2.symm))⟩
+    ⟨fun x y ↦ Subtype.ext (bij.injective (x.property.trans y.property.symm))⟩
   have : Subsingleton (B ⧸ i.range) :=
     subsingleton_of_forall_eq 0 fun x ↦ by
       obtain ⟨b,rfl⟩ := QuotientAddGroup.mk'_surjective _ x
@@ -127,7 +127,7 @@ lemma Pairing.pale [Finite A] [Finite B] (h : Pairing p f g) :
     Pale p f.ker ∧ Pale p (B ⧸ f.range) := by
   refine ⟨⟨inferInstance, fun x ↦ Subtype.ext ?_⟩,⟨inferInstance,fun y ↦ ?_⟩⟩
   · change _ • x.val = 0
-    rw [← h.1,show f x.val = 0 from x.2,map_zero]
+    rw [← h.1,show f x.val = 0 from x.property,map_zero]
   · obtain ⟨y,rfl⟩ := QuotientAddGroup.mk'_surjective _ y
     rw [← map_nsmul]
     exact (QuotientAddGroup.eq_zero_iff _).mpr ⟨_,h.2 y⟩
@@ -158,7 +158,7 @@ lemma compose [Finite A] [Finite B] (u : r.Sync s f) (v : s.Sync r g)
   have w : r.Sync r m := r.stamp p
   have hp : Pairing p m (.id _) := ⟨stamp_apply p,stamp_apply p⟩
   let i : m.ker →+ g.ker := (f.comp m.ker.subtype).codRestrict _
-    (fun x ↦ (gf x.val).trans x.2)
+    (fun x ↦ (gf x.val).trans x.property)
   let j : g.ker →+ B ⧸ f.range := (QuotientAddGroup.mk' _).comp g.ker.subtype
   let k : B ⧸ f.range →+ A ⧸ m.range := QuotientAddGroup.map _ _ g
     (by rintro _ ⟨x,rfl⟩; exact ⟨x,(gf x).symm⟩)
@@ -174,7 +174,7 @@ lemma compose [Finite A] [Finite B] (u : r.Sync s f) (v : s.Sync r g)
     · exact fun x y hxy ↦ Subtype.ext (congrArg m.ker.subtype hxy)
     · rw [Subtype.ext_iff,Subtype.ext_iff]
       change f y.val = 0 ↔ _
-      exact ⟨fun hy ↦ ⟨⟨_,hy⟩,rfl⟩,by rintro ⟨x,rfl⟩; exact x.2⟩
+      exact ⟨fun hy ↦ ⟨⟨_,hy⟩,rfl⟩,by rintro ⟨x,rfl⟩; exact x.property⟩
   have e2 : Short si.ran v.ker sj.ran i.range.subtype j.rangeRestrict := by
     refine ⟨si.in_ran,sj.rest,Subtype.val_injective,j.rangeRestrict_surjective,fun y ↦ ?_⟩
     rw [Subtype.ext_iff]
@@ -183,7 +183,7 @@ lemma compose [Finite A] [Finite B] (u : r.Sync s f) (v : s.Sync r g)
     constructor
     · rintro ⟨x,hx⟩
       refine ⟨⟨y,⟨x,?_⟩,Subtype.ext hx⟩,rfl⟩
-      rw [AddMonoidHom.mem_ker,← gf,hx]; exact y.2
+      rw [AddMonoidHom.mem_ker,← gf,hx]; exact y.property
     · rintro ⟨⟨_,x,rfl⟩,rfl⟩
       exact ⟨x.val,rfl⟩
   let q := QuotientAddGroup.mk' f.range
@@ -201,7 +201,7 @@ lemma compose [Finite A] [Finite B] (u : r.Sync s f) (v : s.Sync r g)
       exact show q (y - f x) = q y from by rw [map_sub,this,sub_zero]
     · rintro ⟨⟨_,y,rfl⟩,rfl⟩
       exact (QuotientAddGroup.eq_zero_iff (g y.val)).mpr
-        (show g y.val ∈ m.range by rw [show g y.val = 0 from y.2]; exact zero_mem _)
+        (show g y.val ∈ m.range by rw [show g y.val = 0 from y.property]; exact zero_mem _)
   let l : A ⧸ m.range →+ A ⧸ g.range := QuotientAddGroup.map _ _ (.id _)
     (by rintro _ ⟨x,rfl⟩; exact ⟨_,gf x⟩)
   have e4 : Short sk.ran w.cok v.cok k.range.subtype l := by
@@ -235,7 +235,7 @@ lemma stamp_zero [Finite A] (r : Dance G A) : T.index (r.stamp p) = 0 := by
       exact ih _ e _ rfl
     · have le : Nat.card A ≤ Nat.card m.range := hn.symm ▸ not_lt.mp e
       have surj := (m.range.subtype_injective.bijective_of_nat_card_le le).surjective
-      have onto : Surjective m := fun x ↦ by obtain ⟨x,rfl⟩ := surj x; exact x.2
+      have onto : Surjective m := fun x ↦ by obtain ⟨x,rfl⟩ := surj x; exact x.property
       exact T.index_iso w ((Finite.surjective_iff_bijective).mp onto)
 
 open scoped Classical in
@@ -278,17 +278,17 @@ lemma logSize_sub_ses [Finite B] (e : Short r s t i j)
     (left : ∀ a, i a ∈ V ↔ a ∈ U)
     (right : ∀ b ∈ V, j b ∈ W) (lift : ∀ c ∈ W, ∃ b ∈ V, j b = c) :
     logSize V = logSize U + logSize W := by
-  let k := (i.comp U.subtype).codRestrict V (fun u ↦ (left _).mpr u.2)
-  let l := (j.comp V.subtype).codRestrict W (fun v ↦ right _ v.2)
+  let k := (i.comp U.subtype).codRestrict V (fun u ↦ (left _).mpr u.property)
+  let l := (j.comp V.subtype).codRestrict W (fun v ↦ right _ v.property)
   refine logSize_ses (i := k) (j := l)
     (fun _ _ h ↦ Subtype.ext (e.inj (congrArg V.subtype h))) ?_ ?_
-  · intro c; obtain ⟨b,hb,eq⟩ := lift _ c.2
+  · intro c; obtain ⟨b,hb,eq⟩ := lift _ c.property
     exact ⟨⟨_,hb⟩,Subtype.ext eq⟩
   · intro b
     rw [Subtype.ext_iff]
     change j b.val = 0 ↔ _
     refine ⟨fun h ↦ ?_, by rintro ⟨_,rfl⟩; exact e.vanish _⟩
     obtain ⟨a,ha⟩ := (e.exact _).mp h
-    exact ⟨⟨_,(left _).mp (ha.symm ▸ b.2)⟩,Subtype.ext ha⟩
+    exact ⟨⟨_,(left _).mp (ha.symm ▸ b.property)⟩,Subtype.ext ha⟩
 
 end OAI.NumberTheory.RankCircuits.XL.Seed

@@ -19,8 +19,8 @@ open TTree Finset
 /-- At an actual rooted subtree, the local leaf addresses are precisely the leaves below its
 root. -/
 theorem leafAddresses_subtree_iff {w : ℕ} {tree : Fin w → TTree} (a : GNode tree)
-    (u : TTree) (hu : Comb.subtree (tree a.1.1) a.1.2 = some u) (ℓ : GLeaf tree) :
-    ℓ.1 ∈ leafAddresses u a.1 ↔ ℓ ∈ a.leavesBelow := by
+    (u : TTree) (hu : Comb.subtree (tree a.val.1) a.val.2 = some u) (ℓ : GLeaf tree) :
+    ℓ.val ∈ leafAddresses u a.val ↔ ℓ ∈ a.leavesBelow := by
   rw [GNode.leavesBelow,Finset.mem_filter]
   simp only [Finset.mem_univ,true_and,GNode.IsDesc]
   constructor
@@ -31,24 +31,24 @@ theorem leafAddresses_subtree_iff {w : ℕ} {tree : Fin w → TTree} (a : GNode 
     exact ⟨hj,⟨p,hp⟩⟩
   · rintro ⟨hj,p,hp⟩
     apply Finset.mem_image.mpr
-    have hv : a.1.2 ++ p ∈ (tree a.1.1).leaves := by
+    have hv : a.val.2 ++ p ∈ (tree a.val.1).leaves := by
       rw [hp,hj]
-      exact ℓ.2
+      exact ℓ.property
     exact ⟨p,(Comb.subtree_leaves_iff hu p).mpr hv,Prod.ext hj hp⟩
 
 /-- A literal pair block is closed under the ambient decoded pairing. -/
 theorem pairEndpoints_partner_mem (Q : RegCpl) (G : Garden 2) (hG : Q.Decodes G)
     (P : List ((Fin 2 × Path) × (Fin 2 × Path))) (hP : ∀ p ∈ P, p ∈ Q.raw.2)
-    (ℓ : GLeaf G.tree) (hℓ : ℓ.1 ∈ pairEndpoints P) : (G.pair ℓ).1 ∈ pairEndpoints P := by
-  obtain ⟨p,hp,he⟩ := (mem_pairEndpoints_iff P ℓ.1).mp hℓ
+    (ℓ : GLeaf G.tree) (hℓ : ℓ.val ∈ pairEndpoints P) : (G.pair ℓ).val ∈ pairEndpoints P := by
+  obtain ⟨p,hp,he⟩ := (mem_pairEndpoints_iff P ℓ.val).mp hℓ
   have hactual := hG.2.2.2 ℓ
   rcases he with he | he
-  · have hc : (ℓ.1,p.2) ∈ symmPairs Q.raw.2 := by
+  · have hc : (ℓ.val,p.2) ∈ symmPairs Q.raw.2 := by
       rw [he]
       exact (mem_symmPairs_iff _ _).mpr (Or.inl (hP p hp))
     rw [decodedPair_functional Q hactual hc]
     exact (mem_pairEndpoints_iff P p.2).mpr ⟨p,hp,Or.inr rfl⟩
-  · have hc : (ℓ.1,p.1) ∈ symmPairs Q.raw.2 := by
+  · have hc : (ℓ.val,p.1) ∈ symmPairs Q.raw.2 := by
       rw [he]
       exact (mem_symmPairs_iff _ _).mpr (Or.inr (hP p hp))
     rw [decodedPair_functional Q hactual hc]
@@ -59,13 +59,13 @@ This helper is a finite-pairing statement; each structural use must supply the
 extraction equations and the actual inclusion from its constructor. -/
 theorem subCouple_of_decoded_block (Q C : RegCpl) (G : Garden 2) (hG : Q.Decodes G)
     (a b : GNode G.tree)
-    (ha : Comb.subtree (G.tree a.1.1) a.1.2 = some C.trees.1)
-    (hb : Comb.subtree (G.tree b.1.1) b.1.2 = some C.trees.2)
-    (hP : ∀ p ∈ C.pairsAt a.1 b.1, p ∈ Q.raw.2) : Comb.IsSubCouple G a b := by
+    (ha : Comb.subtree (G.tree a.val.1) a.val.2 = some C.trees.1)
+    (hb : Comb.subtree (G.tree b.val.1) b.val.2 = some C.trees.2)
+    (hP : ∀ p ∈ C.pairsAt a.val b.val, p ∈ Q.raw.2) : Comb.IsSubCouple G a b := by
   have hcover : ∀ ℓ : GLeaf G.tree,
-      ℓ ∈ a.leavesBelow ∪ b.leavesBelow ↔ ℓ.1 ∈ pairEndpoints (C.pairsAt a.1 b.1) := by
+      ℓ ∈ a.leavesBelow ∪ b.leavesBelow ↔ ℓ.val ∈ pairEndpoints (C.pairsAt a.val b.val) := by
     intro ℓ
-    rw [← couple_leafAddresses C a.1 b.1]
+    rw [← couple_leafAddresses C a.val b.val]
     simp only [Finset.mem_union,leafAddresses_subtree_iff a _ ha ℓ,leafAddresses_subtree_iff b _ hb
       ℓ]
   intro ℓ hℓ

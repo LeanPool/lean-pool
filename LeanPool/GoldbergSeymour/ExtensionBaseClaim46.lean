@@ -798,6 +798,316 @@ private theorem helper_continuation_1644.{u_1, u_2} :
     hmissingPrime htreeEdgeFixed rho0_unaffected
   exact ⟨hmu0Proper, hmu0One, hE1, hE2, hE3, hE4, hE5⟩
 
+private abbrev extensionBaseClaim46Statement.{u_1, u_2} : Prop :=
+  ∀ {V : Type u_1} {E : Type u_2}
+      [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
+      {G : LooplessMultigraph V E} {k : ℕ} {e0 : E}
+      {input : PartialEdgeColoring E k} {T : TreeSequence G e0}
+      {generating : PartialEdgeColoring E k}
+      (ett : ExtendedTashkinovTree G k e0 input T generating)
+      (terminalSlot preterminalSlot : Fin ett.rounds)
+      (_ : terminalSlot.val + 1 = ett.rounds)
+      (_ : preterminalSlot.val < terminalSlot.val)
+      (terminalSupport : V)
+      (hterminalSupport : terminalSupport ∈ TreeSequenceVertexSet T)
+      (Tj Tn seed TjPrime : TreeSequence G e0)
+      (phiJ phiN sigmaN rho1 : PartialEdgeColoring E k)
+      (Dprev controlled restorationColors supportColors : Finset (Fin k))
+      (gammaFirst gammaN deltaN : Fin k) (fN : E) (x : V)
+      (p : (TwoColorIncidenceGraph G rho1 gammaN deltaN).Walk
+        (Sum.inl terminalSupport) (Sum.inl x))
+      (_ : IsProperEdgeColoring G phiN)
+      (_ : IsOneEdgeUncolored phiN e0)
+      (_ : IsProperEdgeColoring G sigmaN)
+      (_ : IsOneEdgeUncolored sigmaN e0)
+      (_ : IsProperEdgeColoring G rho1)
+      (_ : IsOneEdgeUncolored rho1 e0)
+      (_ : TreeSequenceInitialSegment Tj Tn)
+      (_ : TreeSequenceInitialSegment seed Tj)
+      (_ : TreeSequenceInitialSegment seed TjPrime)
+      (_ : seed.vertex (Fin.last seed.length) = terminalSupport)
+      (hterminalTj : terminalSupport ∈ TreeSequenceVertexSet Tj)
+      (_ : terminalSupport ∈ TreeSequenceVertexSet seed)
+      (_ : TashkinovClosure rho1 seed TjPrime)
+      (_ : ColoredVertexSetElementary G rho1
+        (TreeSequenceVertexSet TjPrime))
+      (_ : ∀ v : V,
+        v ∈ (TreeSequenceVertexSet TjPrime).erase terminalSupport →
+        MissingColors G rho1 v ∩ supportColors = ∅)
+      (_ :
+        MissingColors G rho1 terminalSupport ∩ supportColors = {deltaN})
+      (_ : gammaN ∈ supportColors)
+      (_ : deltaN ∈ supportColors)
+      (_ : gammaFirst ∈ supportColors)
+      (_ : gammaN ≠ deltaN)
+      (_ : StableColoring Tn controlled phiN sigmaN)
+      (_ : gammaN ∈ controlled)
+      (_ : deltaN ∈ controlled)
+      (_ : ∀ f : E, rho1 f ≠ sigmaN f →
+        f ∉ InternalEdges G (TreeSequenceVertexSet Tj) ∧
+          ∃ c d : Fin k, sigmaN f = some c ∧ rho1 f = some d ∧
+            c ∈ restorationColors ∧ d ∈ restorationColors)
+      (_ : gammaN ∉ restorationColors)
+      (_ : deltaN ∉ restorationColors)
+      (_ :
+        BoundaryColorEdges G phiN (TreeSequenceVertexSet Tn) gammaN = {fN})
+      (_ : ∀ f ∈ BoundaryColorEdges G phiN
+          (TreeSequenceVertexSet Tn) deltaN,
+        ∃ w ∈ TreeSequenceVertexSet seed, Incident G w f)
+      (_ : deltaN ∈ MissingColors G rho1 terminalSupport)
+      (_ : p.IsPath)
+      (_ : {y : Sum V E | y ∈ p.support} =
+        TwoColorComponent G rho1 gammaN deltaN (Sum.inl terminalSupport))
+      (_ : x ∉
+        TreeSequenceVertexSet Tn ∪ TreeSequenceVertexSet TjPrime)
+      (_ : ∃ w ∈ TreeSequenceVertexSet Tn,
+        w ≠ terminalSupport ∧ Sum.inl w ∈ p.support)
+      (_ : Incident G terminalSupport fN)
+      (_ : StableColoringBeforeVertex Tj terminalSupport hterminalTj
+        Dprev phiJ rho1)
+      (_ : ∀ v : V,
+        v ∈ (TreeSequenceVertexSet Tj).erase terminalSupport →
+        MissingColors G rho1 v = MissingColors G phiJ v)
+      (_ : MissingColors G phiJ terminalSupport ⊆
+        MissingColors G rho1 terminalSupport ∪ {gammaFirst})
+      (_ : TashkinovAugmentationSequence phiJ seed Tj)
+      (_ : ∀ a : Fin Tj.length, seed.length ≤ a.val →
+        rho1 (Tj.edge a) = phiJ (Tj.edge a))
+      (_ : deltaN ∉ TreeMissingColors phiJ Tj)
+      (_ : supportColors =
+        (ExtensionBaseSupportClass ett terminalSupport
+          hterminalSupport terminalSupport).biUnion
+            (fun s => ett.series.data.stored s.succ))
+      (_ : terminalSlot ∈ ExtensionBaseSupportClass ett
+        terminalSupport hterminalSupport terminalSupport)
+      (_ : preterminalSlot ∈
+        (ExtensionBaseSupportClass ett terminalSupport
+          hterminalSupport terminalSupport).erase terminalSlot)
+      (_ : ett.series.data.delta preterminalSlot.succ = some gammaN)
+      (_ : ett.series.data.gamma terminalSlot.succ = some gammaN)
+      (_ : ett.series.data.delta terminalSlot.succ = some deltaN)
+      (_ : ∀ (s : Fin ett.rounds) (gammaS deltaS : Fin k),
+        s ∈ (ExtensionBaseSupportClass ett terminalSupport
+            hterminalSupport terminalSupport).erase terminalSlot →
+        ett.series.data.gamma s.succ = some gammaS →
+        ett.series.data.delta s.succ = some deltaS →
+        ETTStrongInterchangeable ett s terminalSupport rho1 gammaS deltaS)
+      (_ : ∀ (s : Fin ett.rounds) (gammaS deltaS : Fin k),
+        s ∈ (ExtensionBaseSupportClass ett terminalSupport
+            hterminalSupport terminalSupport).erase terminalSlot →
+        ett.series.data.gamma s.succ = some gammaS →
+        ett.series.data.delta s.succ = some deltaS →
+        gammaS ∈ supportColors ∧ deltaS ∈ supportColors)
+      (_ : ∀ (s : Fin ett.rounds) (gammaS deltaS : Fin k),
+        s ∈ (ExtensionBaseSupportClass ett terminalSupport
+            hterminalSupport terminalSupport).erase terminalSlot →
+        ett.series.data.gamma s.succ = some gammaS →
+        ett.series.data.delta s.succ = some deltaS →
+        deltaN ≠ gammaS ∧ deltaN ≠ deltaS)
+      (_ : ∀ (s : Fin ett.rounds) (gammaS deltaS : Fin k),
+        s ∈ (ExtensionBaseSupportClass ett terminalSupport
+            hterminalSupport terminalSupport).erase terminalSlot →
+        ett.series.data.gamma s.succ = some gammaS →
+        ett.series.data.delta s.succ = some deltaS →
+        ∀ v : V,
+          v ∈ TreeSequenceVertexSet
+              (ett.series.data.tree s.succ.castSucc) →
+          v ≠ terminalSupport →
+          ∀ w : V, Sum.inl w ∈
+            TwoColorComponent G rho1 gammaS deltaS (Sum.inl v) →
+            w ∈ TreeSequenceVertexSet Tn),
+      ∃ (u : V) (huPrime : u ∈ TreeSequenceVertexSet TjPrime) (_ :
+        u ∉ TreeSequenceVertexSet Tn) (exitPath :
+        (TwoColorIncidenceGraph G rho1 gammaN deltaN).Walk (Sum.inl x) (Sum.inl u)),
+      exitPath.IsPath ∧
+      2 ≤ exitPath.length ∧
+      (∀ y : Sum V E, y ∈ exitPath.support → y ∈ p.support) ∧
+      (∀ w : V,
+        w ∈ TreeSequenceVertexSet Tn ∪ TreeSequenceVertexSet TjPrime →
+          (Sum.inl w ∈ exitPath.support ↔ w = u)) ∧
+      (∃
+        g ∈
+          BoundaryColorEdges G rho1 (TreeSequenceVertexSet Tn ∪ TreeSequenceVertexSet TjPrime)
+            gammaN,
+        Incident G u g ∧ Sum.inr g ∈ exitPath.support) ∧
+      ¬Incident G u fN ∧
+      ∀ beta : Fin k,
+      beta ∈ MissingColors G rho1 u →
+      ∃ (z : V) (hz : z ∈ TreeSequenceVertexSet Tj) (zPosition : Fin (Tj.length + 1)),
+      Tj.vertex zPosition = z ∧
+      seed.length ≤ zPosition.val ∧
+      ((seed.length < zPosition.val ∧
+          beta ∈ MissingColors G rho1 z ∧
+            ∀ r : Fin (Tj.length + 1),
+              seed.length < r.val →
+                r.val < zPosition.val → beta ∉ MissingColors G rho1 (Tj.vertex r)) ∨
+        (zPosition = Fin.last Tj.length ∧
+          ∀ r : Fin (Tj.length + 1),
+            seed.length < r.val → beta ∉ MissingColors G rho1 (Tj.vertex r))) ∧
+      (∀ w ∈ TreeVerticesBefore Tj z hz, beta ∉ MissingColors G rho1 w) ∧
+      (∀ a : Fin Tj.length,
+        seed.length ≤ a.val → a.val < zPosition.val → rho1 (Tj.edge a) ≠ some beta) ∧
+      let rho0 := OutsideTreeColorSwap TjPrime rho1 beta deltaN
+      let mu0 := TwoColorComponentSwap G rho0 gammaN beta (Sum.inl u)
+      IsProperEdgeColoring G mu0 ∧
+      IsOneEdgeUncolored mu0 e0 ∧
+      StableColoringBeforeVertex Tj terminalSupport hterminalTj Dprev phiJ mu0 ∧
+      ((∀ v : V,
+          v ∈
+              (((TreeVerticesBefore Tj z hz ∪ { z }) ∪
+                        (TreeVerticesBefore TjPrime u huPrime ∪ { u })).erase
+                    u).erase
+                z →
+            MissingColors G mu0 v = MissingColors G rho1 v) ∧
+        (∀ f : E,
+            ((∃ a : Fin Tj.length,
+                  seed.length ≤ a.val ∧ a.val < zPosition.val ∧ Tj.edge a = f) ∨
+                (∃ (a : Fin TjPrime.length) (uPosition : Fin (TjPrime.length + 1)),
+                  TjPrime.vertex uPosition = u ∧
+                    a.val < uPosition.val ∧ TjPrime.edge a = f)) →
+              mu0 f = rho1 f) ∧
+          (beta ∈ MissingColors G rho1 z → deltaN ∈ MissingColors G mu0 z) ∧
+            (z ∈ TreeVerticesBefore TjPrime u huPrime →
+              MissingColors G mu0 z = MissingColors G rho1 z)) ∧
+      (ett.series.data.delta preterminalSlot.succ = some gammaN ∧
+        gammaN ∈ MissingColors G mu0 u ∧ beta ∉ MissingColors G mu0 u) ∧
+      (∀ (s : Fin ett.rounds) (gammaS deltaS : Fin k),
+        s ∈
+            (ExtensionBaseSupportClass ett terminalSupport hterminalSupport
+                  terminalSupport).erase
+              terminalSlot →
+          ett.series.data.gamma s.succ = some gammaS →
+            ett.series.data.delta s.succ = some deltaS →
+              ETTStrongInterchangeable ett s terminalSupport mu0 gammaS deltaS) ∧
+      ((TreeSequenceVertexSet TjPrime).erase u).biUnion (fun v => MissingColors G mu0 v) ∩
+          supportColors =
+        { deltaN } ∧
+      MissingColors G mu0 terminalSupport ∩ supportColors = { deltaN } ∧
+      ∀ a : Fin TjPrime.length,
+      seed.length ≤ a.val →
+      ∀ c : Fin k,
+      c ∈ supportColors \ { deltaN } →
+      mu0 (TjPrime.edge a) ≠ some c
+
+private theorem extensionBaseClaim46Proof.{u_1, u_2} :
+    extensionBaseClaim46Statement.{u_1, u_2} := by
+  classical
+  intro V E _ _ _ _ G k e0 input T generating ett terminalSlot preterminalSlot _ _ terminalSupport
+      hterminalSupport Tj Tn seed TjPrime phiJ phiN sigmaN rho1 Dprev controlled restorationColors
+      supportColors gammaFirst gammaN deltaN fN x p hphiNProper hphiNOne hsigmaProper hsigmaOne
+      hrhoProper hrhoOne hTjN hseedJ hseedPrime hseedTerminal hterminalTj hterminalSeed hclosure
+      hprimeElementary hcaseTwo hterminalColors hgammaSupport hdeltaSupport hgammaFirstSupport
+      hgammaDelta hsigmaStable hgammaControlled hdeltaControlled hb3 hgammaRestored hdeltaRestored
+      hgammaBoundary hdeltaLocation hdeltaMissing hpath hcomponent hxOutside htwoN hfNterminal hb1
+      hb2Missing hterminalInclusion haugmentation hb2Edges hdeltaPhiJ _ _ _ hgammaIdentity _ _ hb4
+      hsupportColors hdeltaEarlier hsupportOrder
+  have initial_subset {A B : TreeSequence G e0}
+      (h : TreeSequenceInitialSegment A B) :
+      TreeSequenceVertexSet A ⊆ TreeSequenceVertexSet B := by
+    intro v hv
+    exact h.vertexSet_subset hv
+  have initial_trans {A B C : TreeSequence G e0}
+      (hAB : TreeSequenceInitialSegment A B)
+      (hBC : TreeSequenceInitialSegment B C) :
+      TreeSequenceInitialSegment A C := by
+    exact @TreeSequenceInitialSegment.trans V E G e0 A B C hAB hBC
+  have hseedN : TreeSequenceInitialSegment seed Tn :=
+    initial_trans hseedJ hTjN
+  have hterminalN : terminalSupport ∈ TreeSequenceVertexSet Tn :=
+    initial_subset hTjN hterminalTj
+  have hterminalPrime : terminalSupport ∈ TreeSequenceVertexSet TjPrime :=
+    initial_subset hseedPrime hterminalSeed
+  have hboundaryFacts := ExtensionBaseCaseTwoObservation20
+    Tn seed TjPrime phiN sigmaN rho1 controlled restorationColors
+    gammaN deltaN fN terminalSupport hphiNProper hphiNOne
+    hsigmaProper hsigmaOne hrhoProper hrhoOne hsigmaStable
+    hgammaControlled hdeltaControlled
+    (fun f hf => (hb3 f hf).2) hgammaRestored hdeltaRestored
+    hgammaBoundary hdeltaLocation hseedN hseedTerminal hclosure
+    hterminalSeed hdeltaMissing
+  rcases hboundaryFacts with ⟨hgammaRho, hdeltaRho⟩
+  obtain ⟨u, exitPath, huDiff, hexitPath, hexitLength,
+      hexitSupport, hexitIntersection, hexitBoundary, huNotFN⟩ :=
+    ExtensionBaseCaseTwoObservation21 Tn TjPrime rho1 gammaN deltaN
+      fN terminalSupport x p hpath hcomponent hterminalN hterminalPrime
+      hxOutside htwoN hgammaRho hdeltaRho hfNterminal
+  have huPrime : u ∈ TreeSequenceVertexSet TjPrime :=
+    (Finset.mem_sdiff.mp huDiff).1
+  have huOutside : u ∉ TreeSequenceVertexSet Tn :=
+    (Finset.mem_sdiff.mp huDiff).2
+  refine ⟨u, huPrime, huOutside, exitPath, hexitPath, hexitLength,
+    hexitSupport, hexitIntersection, hexitBoundary, huNotFN, ?_⟩
+  intro beta hbeta
+  have huTerminal : u ≠ terminalSupport := by
+    intro hut
+    apply huOutside
+    simpa [hut] using hterminalN
+  have huErase : u ∈ (TreeSequenceVertexSet TjPrime).erase terminalSupport :=
+    Finset.mem_erase.mpr ⟨huTerminal, huPrime⟩
+  have hbetaSupport : beta ∉ supportColors := by
+    intro hbs
+    have hbinter : beta ∈ MissingColors G rho1 u ∩ supportColors :=
+      Finset.mem_inter.mpr ⟨hbeta, hbs⟩
+    have hempty := hcaseTwo u huErase
+    rw [hempty] at hbinter
+    simp at hbinter
+  have hbetaGammaFirst : beta ≠ gammaFirst := by
+    intro h
+    exact hbetaSupport (h ▸ hgammaFirstSupport)
+  have hbetaDelta : beta ≠ deltaN := by
+    intro h
+    exact hbetaSupport (h ▸ hdeltaSupport)
+  have hbetaGamma : beta ≠ gammaN := by
+    intro h
+    exact hbetaSupport (h ▸ hgammaSupport)
+  have hbetaTerminal : beta ∉ MissingColors G rho1 terminalSupport := by
+    intro hbt
+    have hd := hprimeElementary huPrime hterminalPrime huTerminal
+    exact (Finset.disjoint_left.mp hd) hbeta hbt
+  have huSeed : u ∉ TreeSequenceVertexSet seed := by
+    intro hus
+    exact huOutside (initial_subset hseedN hus)
+  obtain ⟨z, hz, zPosition, hzPosition, hzAfter,
+      hzChoice, hzBefore, hzEdges⟩ :=
+    ExtensionBaseCaseTwoObservation23 Tj seed TjPrime phiJ rho1
+      terminalSupport u beta gammaFirst hseedJ hseedPrime hseedTerminal
+      huPrime huSeed hprimeElementary hbeta hterminalSeed hb2Missing
+      hbetaTerminal hterminalInclusion hbetaGammaFirst haugmentation hb2Edges
+  obtain ⟨hprimeMissing, hprimeEdges⟩ :=
+    ExtensionBaseCaseTwoObservation19 rho1 seed TjPrime terminalSupport
+      supportColors deltaN hclosure hterminalPrime hcaseTwo hterminalColors
+  refine ⟨z, hz, zPosition, hzPosition, hzAfter, hzChoice, hzBefore,
+    hzEdges, ?_⟩
+  dsimp
+  let rho0 := OutsideTreeColorSwap TjPrime rho1 beta deltaN
+  let mu0 := TwoColorComponentSwap G rho0 gammaN beta (Sum.inl u)
+  have hbetaTree : beta ∈ TreeMissingColors rho1 TjPrime := by
+    unfold TreeMissingColors
+    exact Finset.mem_biUnion.mpr ⟨u, huPrime, hbeta⟩
+  have hdeltaTree : deltaN ∈ TreeMissingColors rho1 TjPrime := by
+    unfold TreeMissingColors
+    exact Finset.mem_biUnion.mpr ⟨terminalSupport, hterminalPrime,
+      hdeltaMissing⟩
+  have houtside := OutsideTreeColorSwapStable TjPrime supportColors rho1
+    beta deltaN hrhoProper hrhoOne hclosure.2 hbetaTree hdeltaTree
+    hbetaDelta
+  change IsProperEdgeColoring G rho0 ∧ IsOneEdgeUncolored rho0 e0 ∧
+      StableColoring TjPrime supportColors rho1 rho0 ∧
+      ∀ f : E, TreeIncidentEdge TjPrime f → rho0 f = rho1 f at houtside
+  rcases houtside with ⟨hrho0Proper, hrho0One, hrho0Stable, hrho0Fixed⟩
+  have hgammaBeta : gammaN ≠ beta := Ne.symm hbetaGamma
+  exact @helper_continuation_1644 V E inferInstance inferInstance inferInstance inferInstance G k
+      e0 input T generating ett terminalSlot preterminalSlot (by assumption) (by assumption)
+      terminalSupport hterminalSupport Tj Tn seed TjPrime phiJ rho1 Dprev supportColors gammaN
+      deltaN x p hTjN hseedJ hseedPrime hseedTerminal hterminalTj hclosure hprimeElementary
+      hcaseTwo hterminalColors hdeltaSupport hgammaDelta hdeltaMissing hpath hcomponent hxOutside
+      hb1 hb2Missing haugmentation hb2Edges hdeltaPhiJ (by assumption) (by assumption) (by
+      assumption) hgammaIdentity (by assumption) (by assumption) hb4 hsupportColors hdeltaEarlier
+      hsupportOrder initial_subset hterminalPrime u exitPath hexitPath hexitLength hexitSupport
+      hexitIntersection hexitBoundary huPrime huOutside beta hbeta huTerminal huErase
+      hbetaSupport hbetaDelta hbetaGamma huSeed z hz zPosition hzPosition hzAfter hzBefore
+      hzEdges hprimeMissing hprimeEdges hrho0Proper hrho0One hrho0Stable hrho0Fixed hgammaBeta
+
 theorem ExtensionBaseClaim46 {V E : Type*}
     [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
     {G : LooplessMultigraph V E} {k : ℕ} {e0 : E}
@@ -987,113 +1297,16 @@ theorem ExtensionBaseClaim46 {V E : Type*}
     ∀ c : Fin k,
     c ∈ supportColors \ { deltaN } →
     mu0 (TjPrime.edge a) ≠ some c := by
-  classical
-  have initial_subset {A B : TreeSequence G e0}
-      (h : TreeSequenceInitialSegment A B) :
-      TreeSequenceVertexSet A ⊆ TreeSequenceVertexSet B := by
-    intro v hv
-    exact h.vertexSet_subset hv
-  have initial_trans {A B C : TreeSequence G e0}
-      (hAB : TreeSequenceInitialSegment A B)
-      (hBC : TreeSequenceInitialSegment B C) :
-      TreeSequenceInitialSegment A C := by
-    exact @TreeSequenceInitialSegment.trans V E G e0 A B C hAB hBC
-  have hseedN : TreeSequenceInitialSegment seed Tn :=
-    initial_trans hseedJ hTjN
-  have hterminalN : terminalSupport ∈ TreeSequenceVertexSet Tn :=
-    initial_subset hTjN hterminalTj
-  have hterminalPrime : terminalSupport ∈ TreeSequenceVertexSet TjPrime :=
-    initial_subset hseedPrime hterminalSeed
-  have hboundaryFacts := ExtensionBaseCaseTwoObservation20
-    Tn seed TjPrime phiN sigmaN rho1 controlled restorationColors
-    gammaN deltaN fN terminalSupport hphiNProper hphiNOne
-    hsigmaProper hsigmaOne hrhoProper hrhoOne hsigmaStable
-    hgammaControlled hdeltaControlled
-    (fun f hf => (hb3 f hf).2) hgammaRestored hdeltaRestored
-    hgammaBoundary hdeltaLocation hseedN hseedTerminal hclosure
-    hterminalSeed hdeltaMissing
-  rcases hboundaryFacts with ⟨hgammaRho, hdeltaRho⟩
-  obtain ⟨u, exitPath, huDiff, hexitPath, hexitLength,
-      hexitSupport, hexitIntersection, hexitBoundary, huNotFN⟩ :=
-    ExtensionBaseCaseTwoObservation21 Tn TjPrime rho1 gammaN deltaN
-      fN terminalSupport x p hpath hcomponent hterminalN hterminalPrime
-      hxOutside htwoN hgammaRho hdeltaRho hfNterminal
-  have huPrime : u ∈ TreeSequenceVertexSet TjPrime :=
-    (Finset.mem_sdiff.mp huDiff).1
-  have huOutside : u ∉ TreeSequenceVertexSet Tn :=
-    (Finset.mem_sdiff.mp huDiff).2
-  refine ⟨u, huPrime, huOutside, exitPath, hexitPath, hexitLength,
-    hexitSupport, hexitIntersection, hexitBoundary, huNotFN, ?_⟩
-  intro beta hbeta
-  have huTerminal : u ≠ terminalSupport := by
-    intro hut
-    apply huOutside
-    simpa [hut] using hterminalN
-  have huErase : u ∈ (TreeSequenceVertexSet TjPrime).erase terminalSupport :=
-    Finset.mem_erase.mpr ⟨huTerminal, huPrime⟩
-  have hbetaSupport : beta ∉ supportColors := by
-    intro hbs
-    have hbinter : beta ∈ MissingColors G rho1 u ∩ supportColors :=
-      Finset.mem_inter.mpr ⟨hbeta, hbs⟩
-    have hempty := hcaseTwo u huErase
-    rw [hempty] at hbinter
-    simp at hbinter
-  have hbetaGammaFirst : beta ≠ gammaFirst := by
-    intro h
-    exact hbetaSupport (h ▸ hgammaFirstSupport)
-  have hbetaDelta : beta ≠ deltaN := by
-    intro h
-    exact hbetaSupport (h ▸ hdeltaSupport)
-  have hbetaGamma : beta ≠ gammaN := by
-    intro h
-    exact hbetaSupport (h ▸ hgammaSupport)
-  have hbetaTerminal : beta ∉ MissingColors G rho1 terminalSupport := by
-    intro hbt
-    have hd := hprimeElementary huPrime hterminalPrime huTerminal
-    exact (Finset.disjoint_left.mp hd) hbeta hbt
-  have huSeed : u ∉ TreeSequenceVertexSet seed := by
-    intro hus
-    exact huOutside (initial_subset hseedN hus)
-  obtain ⟨z, hz, zPosition, hzPosition, hzAfter,
-      hzChoice, hzBefore, hzEdges⟩ :=
-    ExtensionBaseCaseTwoObservation23 Tj seed TjPrime phiJ rho1
-      terminalSupport u beta gammaFirst hseedJ hseedPrime hseedTerminal
-      huPrime huSeed hprimeElementary hbeta hterminalSeed hb2Missing
-      hbetaTerminal hterminalInclusion hbetaGammaFirst haugmentation hb2Edges
-  obtain ⟨hprimeMissing, hprimeEdges⟩ :=
-    ExtensionBaseCaseTwoObservation19 rho1 seed TjPrime terminalSupport
-      supportColors deltaN hclosure hterminalPrime hcaseTwo hterminalColors
-  refine ⟨z, hz, zPosition, hzPosition, hzAfter, hzChoice, hzBefore,
-    hzEdges, ?_⟩
-  dsimp
-  let rho0 := OutsideTreeColorSwap TjPrime rho1 beta deltaN
-  let mu0 := TwoColorComponentSwap G rho0 gammaN beta (Sum.inl u)
-  have hbetaTree : beta ∈ TreeMissingColors rho1 TjPrime := by
-    unfold TreeMissingColors
-    exact Finset.mem_biUnion.mpr ⟨u, huPrime, hbeta⟩
-  have hdeltaTree : deltaN ∈ TreeMissingColors rho1 TjPrime := by
-    unfold TreeMissingColors
-    exact Finset.mem_biUnion.mpr ⟨terminalSupport, hterminalPrime,
-      hdeltaMissing⟩
-  have houtside := OutsideTreeColorSwapStable TjPrime supportColors rho1
-    beta deltaN hrhoProper hrhoOne hclosure.2 hbetaTree hdeltaTree
-    hbetaDelta
-  change IsProperEdgeColoring G rho0 ∧ IsOneEdgeUncolored rho0 e0 ∧
-      StableColoring TjPrime supportColors rho1 rho0 ∧
-      ∀ f : E, TreeIncidentEdge TjPrime f → rho0 f = rho1 f at houtside
-  rcases houtside with ⟨hrho0Proper, hrho0One, hrho0Stable, hrho0Fixed⟩
-  have hgammaBeta : gammaN ≠ beta := Ne.symm hbetaGamma
-  exact @helper_continuation_1644 V E inferInstance inferInstance inferInstance inferInstance G k
-      e0 input T generating ett terminalSlot preterminalSlot (by assumption) (by assumption)
-      terminalSupport hterminalSupport Tj Tn seed TjPrime phiJ rho1 Dprev supportColors gammaN
-      deltaN x p hTjN hseedJ hseedPrime hseedTerminal hterminalTj hclosure hprimeElementary
-      hcaseTwo hterminalColors hdeltaSupport hgammaDelta hdeltaMissing hpath hcomponent hxOutside
-      hb1 hb2Missing haugmentation hb2Edges hdeltaPhiJ (by assumption) (by assumption) (by
-      assumption) hgammaIdentity (by assumption) (by assumption) hb4 hsupportColors hdeltaEarlier
-      hsupportOrder initial_subset hterminalPrime u exitPath hexitPath hexitLength hexitSupport
-      hexitIntersection hexitBoundary huPrime huOutside beta hbeta huTerminal huErase
-      hbetaSupport hbetaDelta hbetaGamma huSeed z hz zPosition hzPosition hzAfter hzBefore
-      hzEdges hprimeMissing hprimeEdges hrho0Proper hrho0One hrho0Stable hrho0Fixed hgammaBeta
+  exact extensionBaseClaim46Proof ett terminalSlot preterminalSlot (by assumption) (by assumption)
+    terminalSupport hterminalSupport Tj Tn seed TjPrime phiJ phiN sigmaN rho1 Dprev controlled
+    restorationColors supportColors gammaFirst gammaN deltaN fN x p hphiNProper hphiNOne
+    hsigmaProper hsigmaOne hrhoProper hrhoOne hTjN hseedJ hseedPrime hseedTerminal hterminalTj
+    hterminalSeed hclosure hprimeElementary hcaseTwo hterminalColors hgammaSupport hdeltaSupport
+    hgammaFirstSupport hgammaDelta hsigmaStable hgammaControlled hdeltaControlled hb3
+    hgammaRestored hdeltaRestored hgammaBoundary hdeltaLocation hdeltaMissing hpath hcomponent
+    hxOutside htwoN hfNterminal hb1 hb2Missing hterminalInclusion haugmentation hb2Edges hdeltaPhiJ
+    (by assumption) (by assumption) (by assumption) hgammaIdentity (by assumption) (by assumption)
+    hb4 hsupportColors hdeltaEarlier hsupportOrder
 end GoldbergSeymour
 
 end

@@ -96,7 +96,7 @@ theorem isContinuousCosphereSymbol_zero :
   /- This section is the zero section of the Hom bundle composed with
   the cosphere base projection. Both maps are continuous for the given bundle topology. -/
   exact (Bundle.Trivialization.continuous_zeroSection ℂ).comp
-    ((FiberBundle.continuous_proj _ _).comp continuous_subtype_val)
+    ((FiberBundle.continuous_proj _ _).comp continuous_subtypeVal)
 
 omit hE hF in
 /-- Addition of continuous cosphere sections is continuous. -/
@@ -121,7 +121,7 @@ theorem IsContinuousCosphereSymbol.add {a b : CosphereSymbolFunction (E := E) (F
   apply (h₁.2.add h₂.2).congr_of_eventuallyEq
   filter_upwards [h₁.1.eventually (e.open_baseSet.mem_nhds
     (mem_baseSet_trivializationAt H V p.val.proj))] with y hy
-  exact (e.linear ℂ hy).1 (a y) (b y)
+  exact (e.linear ℂ hy).map_add (a y) (b y)
 
 omit hE hF in
 /-- Complex scalar multiplication preserves continuity. -/
@@ -146,7 +146,7 @@ theorem IsContinuousCosphereSymbol.smul (c : ℂ)
   apply ((continuousAt_const (y := c)).smul h₁.2).congr_of_eventuallyEq
   filter_upwards [h₁.1.eventually (e.open_baseSet.mem_nhds
     (mem_baseSet_trivializationAt H V p.val.proj))] with y hy
-  exact (e.linear ℂ hy).2 c (a y)
+  exact (e.linear ℂ hy).map_smul c (a y)
 
 omit hE hF in
 /-- Addition of jointly continuous families is jointly continuous. -/
@@ -172,7 +172,7 @@ theorem IsContinuousCosphereFamily.add {Z : Type*} [TopologicalSpace Z]
   apply (h₁.2.add h₂.2).congr_of_eventuallyEq
   filter_upwards [h₁.1.eventually (e.open_baseSet.mem_nhds
     (mem_baseSet_trivializationAt H V p.2.val.proj))] with y hy
-  exact (e.linear ℂ hy).1 (a y.1 y.2) (b y.1 y.2)
+  exact (e.linear ℂ hy).map_add (a y.1 y.2) (b y.1 y.2)
 
 omit hE hF in
 /-- A continuous parameter scalar can multiply a jointly continuous family. -/
@@ -196,7 +196,7 @@ theorem IsContinuousCosphereFamily.smul {Z : Type*} [TopologicalSpace Z]
   apply ((hc.comp continuous_fst).continuousAt.smul h₁.2).congr_of_eventuallyEq
   filter_upwards [h₁.1.eventually (e.open_baseSet.mem_nhds
     (mem_baseSet_trivializationAt H V p.2.val.proj))] with y hy
-  exact (e.linear ℂ hy).2 (c y.1) (a y.1 y.2)
+  exact (e.linear ℂ hy).map_smul (c y.1) (a y.1 y.2)
 
 /-- The ordinary affine interpolation of two sections in each fixed Hom fiber. -/
 def cosphereInterpolation (a b : CosphereSymbolFunction (E := E) (F := F) g)
@@ -228,9 +228,9 @@ theorem isContinuousCosphereFamily_interpolation
   by the continuous interval weights and add. This does not assert invertibility of
   the intermediate maps; arbitrary elliptic endpoints need not have elliptic interpolation. -/
   have hleft : Continuous (fun t : unitInterval ↦ ((1 - (t : ℝ) : ℝ) : ℂ)) :=
-    Complex.continuous_ofReal.comp (continuous_const.sub continuous_subtype_val)
+    Complex.continuous_ofReal.comp (continuous_const.sub continuous_subtypeVal)
   have hright : Continuous (fun t : unitInterval ↦ ((t : ℝ) : ℂ)) :=
-    Complex.continuous_ofReal.comp continuous_subtype_val
+    Complex.continuous_ofReal.comp continuous_subtypeVal
   exact (ha.family_const g |>.smul g _ hleft).add g
     (hb.family_const g |>.smul g _ hright)
 
@@ -334,7 +334,7 @@ theorem isContinuousCosphereFamily_of_continuous {Z : Type*} [TopologicalSpace Z
   have hx₀ : z₀.val.proj ∈ c.source := mem_chart_source _ _
   have hsource := (continuousAt_hom_bundle (RingHom.id ℝ)
     (fun z : CosphereBundle g ↦ z.val) (x₀ := z₀)).mp
-      continuous_subtype_val.continuousAt
+      continuous_subtypeVal.continuousAt
   have hbase := hsource.1
   have hchart : ContinuousAt (fun z : CosphereBundle g ↦ c z.val.proj) z₀ :=
     (c.continuousAt hx₀).comp (f := fun z : CosphereBundle g ↦ z.val.proj) hbase

@@ -78,7 +78,7 @@ theorem idealSetInteger_ne_zero
     (J : (Ideal (𝓞 K))⁰) (a : idealSet K J) :
     idealSetInteger K J a ≠ 0 := by
   exact mem_nonZeroDivisors_iff_ne_zero.mp
-    (preimageOfMemIntegerSet (idealSetEquiv K J a).val).2
+    (preimageOfMemIntegerSet (idealSetEquiv K J a).val).property
 
 open Classical in
 theorem idealSetInteger_injective (J : (Ideal (𝓞 K))⁰) :

@@ -60,7 +60,7 @@ theorem gaussianWeakDbar_subtract {n : ℕ} (hn : 0 < n)
   intro pq
   have hcu := gaussianWeakDbar_hermiteCoefficient hn u D j hu pq
   have hcv := gaussianWeakDbar_hermiteCoefficient hn v E j hv pq
-  simp only [gaussianHermiteCoefficient, map_sub, lp.coeFn_sub, Pi.sub_apply] at hcu hcv ⊢
+  simp only [gaussianHermiteCoefficient, map_sub, FunLike.coe_sub, Pi.sub_apply] at hcu hcv ⊢
   rw [hcu, hcv]
   ring
 

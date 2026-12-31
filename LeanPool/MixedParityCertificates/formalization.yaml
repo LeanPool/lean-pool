@@ -1,0 +1,180 @@
+version: v0.4
+project:
+  name: Sharp simple-path parity certificates under mixed vertex and edge failures
+  description: An undirected multigraph has r vertices and at most μ parallel edges per pair
+    of distinct vertices. Loops are unrestricted. Choose one spanning subgraph before any failures
+    or queries. For each surviving pair it must preserve exactly which length parities occur
+    among vertex-simple paths after at most f vertex and edge failures in total. An edge failure
+    removes one named identity. The largest minimum number of retained identities is the maximum,
+    over 2 ≤ d ≤ min(r,f+2), of min(μ,f+3−d) times (dr−d(d+1)/2), with the empty maximum equal
+    to zero. Without any multiplicity bound the factor becomes f+3−d. Both exact thresholds
+    are formalized for arbitrary finite inputs, including disconnected graphs. For the five
+    fixed-input results, assume that the nonloop support is the join of a clique of size d at
+    least two and a nonempty independent set. Every supported pair e has a positive multiplicity
+    m(e). Loops may be present. Fix a joint budget f of vertex and edge failures with f at least
+    d minus two. A single spanning subgraph preserves both simple-path parity answers for every
+    surviving pair after every allowed failure if and only if it retains at least h(e) = min(m(e),
+    f + 3 - d) distinct edges of each supported pair. The minimum size is the sum of the quotas.
+    Minimal feasible subsets are minimum, and the number of minimum subsets of the original
+    edge identities is the product of the binomial coefficients choosing h(e) from m(e). This
+    is a fixed-input characterization including deficient pairs and nonextremal clique sizes.
+  authors:
+  - Ran Baixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - math.CO
+automation:
+  methods:
+  - method: agent
+    tool_setup: OpenAI Codex GPT-6 with native subagents
+  notes: Ran Baixin (Ranbaixin), Independent Researcher, set the research direction and goals,
+    organized the work, allocated resources, made project decisions, selected results and took
+    responsibility for maintenance and publication. OpenAI Codex running GPT-6 with native research
+    agents produced the mathematical derivations, Lean implementation, exposition, literature
+    search and automated reviews. No human mathematical verification or human peer review is
+    claimed. The same AI team combined the two proof developments and prepared this Lean 4.36.0
+    port.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (GPT-6), with independent native research agents
+  notes: The two worst-case targets and the five fixed-input targets were checked separately
+    in the source projects. The two groups use the same model. No human mathematical verification
+    or priority determination is claimed.
+sources:
+- title: Bar-and-joint rigidity on the moment curve coincides with cofactor rigidity on a conic
+  type: paper
+  authors:
+  - Luis Crespo Ruiz
+  - Francisco Santos
+  relationship: adapts
+  note: Definition 1.3, Lemma 2.3, Definition 2.4 and Theorem 2.5 supply the matrix and its
+    moment-curve specialization. We adapt the representation to fixed-label deletion tests and
+    count copies by dimension. The exact fault-tolerant parity bounds are the subject of this
+    development. https://escholarship.org/content/qt7n514431/qt7n514431_noSplash_b6eed3ec5708c28d18d4282289f8a9bb.pdf
+- title: Hyperconnectivity of graphs
+  type: paper
+  authors:
+  - Gil Kalai
+  relationship: background
+  note: The hyperconnectivity representation originates here. https://doi.org/10.1007/BF02582930
+- title: Connectivity-critical edges in rigidity matroids
+  type: paper
+  authors:
+  - Tibor Jordán
+  relationship: adapts
+  note: Section 4, equation (8) and the proof of Theorem 4.3 use coning to lower dimension.
+    We construct an explicit fixed-label map and apply it under combined vertex and identity
+    deletions. https://arxiv.org/abs/2612.18588v1
+- title: On the size of highly redundantly rigid graphs
+  type: paper
+  authors:
+  - Csaba Király
+  relationship: background
+  note: Lemma 16 covers failed edges by endpoints outside a tested pair. Parallel copies on
+    that same pair need a separate charge in this work. https://cs.bme.hu/jh2023/kotet23.pdf#page=270
+- title: Fault Tolerant Subgraphs with Applications in Kernelization
+  type: paper
+  relationship: background
+  authors:
+  - William Lochet
+  - Daniel Lokshtanov
+  - Pranabendu Misra
+  - Saket Saurabh
+  - Roohani Sharma
+  - Meirav Zehavi
+  note: Lemma 1.2 treats paths of specified lengths modulo an integer in a class of digraphs
+    under arc failures. The size parameter counts retained vertices. https://doi.org/10.4230/LIPIcs.ITCS.2020.47
+- title: On minimally highly vertex-redundantly rigid graphs
+  type: paper
+  authors:
+  - Viktória E. Kaszanitzky
+  - Csaba Király
+  relationship: background
+  note: Lemma 8.4 and Figure 4 contain the same underlying clique join. Here multiplicities
+    vary with the fault budget and each identity is tested by a parity query. https://egres.elte.hu/tr/egres-14-08.pdf#page=13
+- title: Sufficient conditions for bipartite rigidity, symmetric completability and hyperconnectivity
+    of graphs
+  type: paper
+  authors:
+  - Dániel Garamvölgyi
+  - Bill Jackson
+  - Tibor Jordán
+  - Soma Villányi
+  relationship: background
+  note: Lemma 1.1 gives the complete-graph rank in the generic framework. We work with fixed
+    labels and several weighted dimensions. https://arxiv.org/abs/2511.00298v2
+- title: Finding a Path with Two Labels Forbidden in Group-Labeled Graphs
+  type: paper
+  authors:
+  - Yasushi Kawase
+  - Yusuke Kobayashi
+  - Yutaro Yamaguchi
+  relationship: background
+  note: Lemmas 4, 6 and 7 and Proposition 8 cover the two parities within a nonbipartite block
+    as a special case. We prove the block step directly and apply it under mixed faults. https://arxiv.org/abs/1807.00109v2
+- title: Sparse certificates and removable cycles in ℓ-mixed p-connected graphs
+  type: paper
+  authors:
+  - Alex R. Berg
+  - Tibor Jordán
+  relationship: background
+  note: Theorem 1.4 uses vertex cost ℓ and a linked multiplicity restriction. Here each vertex
+    fault costs one at every cap, and parities must be preserved. https://egres.elte.hu/tr/egres-04-04.pdf
+scope:
+  compared_claims:
+  - ParityRaw.uniform_iff
+  - ParityRaw.uncapped_iff
+  - ParityExactSplit.good_iff_packets
+  - ParityExactSplit.good_iff_counts
+  - ParitySplitMinimum.fits_iff
+  - ParitySplitMinimum.minimum_iff_irredundant
+  - ParityProduct.Split.unordered_count
+  definitions: Vertex and edge types have exhaustive lists. Two endpoint maps supply incidence.
+    Walks use both orientations. Simple paths have no repeated vertex or identity. At equal
+    endpoints only length zero is possible. For the size bounds, a duplicate-free list of retained
+    edge identities is chosen before duplicate-free fault lists, the surviving endpoints and
+    the parity. Failures can name edges outside the retained list. We quantify over all finite
+    inputs at each order. The empty maximum is zero. The cap can be zero, allowing only loops.
+    The manuscript uses flow for simple-path recovery. The Lean block argument orders vertices
+    by inserting ears and obtains a two-coloring from a missing parity. Integer row combinations
+    and successive differences handle the rank and projection steps. A failed identity removes
+    that edge in both directions. Failures may include omitted edges. Each endpoint remains
+    after the vertex failures. Multiplicities count distinct identities. The enumeration of
+    minima ignores list order and respects the original vertex and edge identities. A common
+    positive lower bound can always be chosen to be one. Validity of an arbitrary list depends
+    on membership, so the count criterion also handles repetitions.
+  permitted_axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+known_gaps:
+- The worst-case targets concern size. Algorithms, running time and classification for general
+  inputs are outside the paired exercises.
+- The quota results concern a nonempty independent part, d at least two and f at least d minus
+  two. The smaller adjacent budget remains a separate paper result.
+- No claim of priority is made.
+related_formalizations:
+- id: https://github.com/Ranbaixin/parity-path-certificates/tree/8fda7896f8454bd4c40643f24143d227130f994f
+  relationship: adapts
+  note: The earlier project proved the two uniform bounds. Its paper also counted minima on
+    extremal families with sufficient multiplicities. The port credits all four authors of arXiv:2511.00298v2
+    and cites Lemma 1.2 of the ITCS 2020 version of Lochet et al.
+- id: https://github.com/Ranbaixin/split-parity-quotas/tree/c90191b1daaa6d270f3a4d2abca7abdc36625482
+  relationship: adapts
+  note: The fixed-input project reuses those MIT modules and includes all seven proofs. Its
+    five targets cover nonextremal clique sizes and pairs with fewer copies than f+3−d.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ParityRaw.uniform_iff
+  - declaration: ParityRaw.uncapped_iff
+  - declaration: ParityExactSplit.good_iff_packets
+  - declaration: ParityExactSplit.good_iff_counts
+  - declaration: ParitySplitMinimum.fits_iff
+  - declaration: ParitySplitMinimum.minimum_iff_irredundant
+  - declaration: ParityProduct.Split.unordered_count

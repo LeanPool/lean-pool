@@ -40,11 +40,12 @@ private lemma totalDegree_linearForm_le (A : Matrix (Fin n) (Fin n) ℝ) (i : Fi
 /-- Substituting polynomials of total degree at most `1` does not raise the total degree. -/
 theorem totalDegree_bind₁_le_of_totalDegree_le_one {g : Fin n → MvPolynomial (Fin n) ℝ}
     (hg : ∀ i, (g i).totalDegree ≤ 1) (f : MvPolynomial (Fin n) ℝ) :
-    (bind₁ g f).totalDegree ≤ f.totalDegree := by
+    (aeval g f).totalDegree ≤ f.totalDegree := by
   conv_lhs => rw [f.as_sum]
   rw [map_sum]
   refine totalDegree_finsetSum_le fun s hs => ?_
-  rw [bind₁_monomial]
+  rw [aeval_monomial, algebraMap_eq]
+  unfold Finsupp.prod
   refine (totalDegree_mul _ _).trans ?_
   rw [totalDegree_C, zero_add]
   refine (totalDegree_finsetProd _ _).trans ?_
@@ -60,11 +61,12 @@ theorem exists_eval_mulVec_eq_of_totalDegree_le (A : Matrix (Fin n) (Fin n) ℝ)
     (f : MvPolynomial (Fin n) ℝ) :
     ∃ f' : MvPolynomial (Fin n) ℝ, f'.totalDegree ≤ f.totalDegree ∧
       ∀ y, eval y f' = eval (A.mulVec y) f := by
-  refine ⟨bind₁ (fun i => ∑ j, C (A i j) * (X j : MvPolynomial (Fin n) ℝ)) f,
+  refine ⟨aeval (fun i => ∑ j, C (A i j) * (X j : MvPolynomial (Fin n) ℝ)) f,
     totalDegree_bind₁_le_of_totalDegree_le_one (fun i => totalDegree_linearForm_le A i) f,
     fun y => ?_⟩
-  have h := eval₂Hom_bind₁ (RingHom.id ℝ) y
-    (fun i => ∑ j, C (A i j) * (X j : MvPolynomial (Fin n) ℝ)) f
+  have h := map_aeval (fun i => ∑ j, C (A i j) * (X j : MvPolynomial (Fin n) ℝ))
+    (eval₂Hom (RingHom.id ℝ) y) f
+  rw [algebraMap_eq, eval₂Hom_comp_C] at h
   have hy : ∀ i, eval₂Hom (RingHom.id ℝ) y
       (∑ j, C (A i j) * (X j : MvPolynomial (Fin n) ℝ)) = A.mulVec y i := by
     intro i

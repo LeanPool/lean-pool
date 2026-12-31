@@ -186,7 +186,7 @@ theorem percolation_badHalf_le {L : ℕ} (hL : 0 < L) (p : I) {θ : ℝ≥0∞} 
           percolation_iInter_badBlock_eq_prod hL p B' hsep'
       _ ≤ ∏ _z ∈ B', θ ^ (10 * 7 ^ (m + 1)) := Finset.prod_le_prod fun z _ => hbad z
       _ = θ ^ (10 * 7 ^ (m + 1) * B'.card) := by rw [Finset.prod_const, ← pow_mul]
-      _ ≤ θ ^ (5 * Z.card) := pow_le_pow_right_of_le_one' hθ1 (by nlinarith)
+      _ ≤ θ ^ (5 * Z.card) := pow_le_pow_right_of_le_one hθ1 (by nlinarith)
   calc percolation (latticeGraph m) p
         {η | Z.card ≤ 2 * (Z.filter fun z => η ∈ badBlock L z).card}
       ≤ ∑ B ∈ 𝓑, percolation (latticeGraph m) p (⋂ z ∈ B, badBlock L z) :=

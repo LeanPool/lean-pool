@@ -69,7 +69,7 @@ theorem homogeneousPolynomial_eq_sum {n r : ℕ} (c : HomogeneousSpace n r) :
   classical
   apply MonoidAlgebra.ext
   ext T
-  rw [homogeneousPolynomial_coeff, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+  rw [homogeneousPolynomial_coeff, MonoidAlgebra.coeff_sum, sum_apply]
   have hmono (S : HomogeneousIndex n r) :
       (booleanMonomial S.val (c S)).coeff T = if S.val = T.toFinset then c S else 0 :=
     booleanMonomial_coeff S.val T (c S)
@@ -99,7 +99,7 @@ theorem totalVariable_mul_monomial_coeff {n : ℕ} (S : Finset (Fin n))
         (if S ⊆ T.toFinset ∧ S.card + 1 = T.toFinset.card then a else 0) := by
   classical
   simp only [totalVariable, Finset.sum_mul, MonoidAlgebra.coeff_sum,
-    Finsupp.finsetSum_apply, booleanVar, booleanMonomial_mul, one_mul,
+    sum_apply, booleanVar, booleanMonomial_mul, one_mul,
     Finset.singleton_union, booleanMonomial_coeff]
   exact sum_insert_indicator S T.toFinset a
 
@@ -115,11 +115,11 @@ theorem totalVariable_mul_homogeneous {n r : ℕ} (c : HomogeneousSpace n r) :
     have he := congrArg (fun p : BooleanPolynomial n ↦ p.coeff T)
       (homogeneousPolynomial_eq_sum c)
     simpa only [homogeneousPolynomial_coeff, MonoidAlgebra.coeff_sum,
-      Finsupp.finsetSum_apply, booleanMonomial_coeff] using he.symm
+      sum_apply, booleanMonomial_coeff] using he.symm
   conv_lhs => rw [homogeneousPolynomial_eq_sum c]
-  rw [Finset.mul_sum, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+  rw [Finset.mul_sum, MonoidAlgebra.coeff_sum, sum_apply]
   simp only [totalVariable_mul_monomial_coeff, MonoidAlgebra.coeff_add,
-    Finsupp.add_apply, MonoidAlgebra.coeff_smul, Finsupp.smul_apply,
+    add_apply, MonoidAlgebra.coeff_smul, smul_apply,
     smul_eq_mul, homogeneousPolynomial_coeff]
   rw [Finset.sum_add_distrib]
   have hdiag : (∑ S : HomogeneousIndex n r,

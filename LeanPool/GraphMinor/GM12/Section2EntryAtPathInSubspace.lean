@@ -48,7 +48,7 @@ theorem entry_comparison_at_path_start_in_subspace
   let x₀ : (r ∪ {v} : Set S) := ⟨x.val, (congrArg Subtype.val F.source) ▸ hFsmall 0⟩
   let F₀ : Path x₀ (⟨v, Or.inr rfl⟩ : (r ∪ {v} : Set S)) := {
     toFun := fun t => ⟨(F t).val, hFsmall t⟩
-    continuous_toFun := (continuous_subtype_val.comp F.continuous).subtype_mk _
+    continuous_toFun := (continuous_subtypeVal.comp F.continuous).subtype_mk _
     source' := by
       apply Subtype.ext
       change (F 0).val = x.val
@@ -60,7 +60,7 @@ theorem entry_comparison_at_path_start_in_subspace
   obtain ⟨β₀, ρ₀, hβ, hβrange, hβe, hρ, hhom⟩ :=
     entry_comparison_at_path_start hcell hw hvE hwE hvw hf hh₀ hfc hfr hentry F₀ hF
   let J : C((r ∪ {v} : Set S), Z) :=
-    ⟨fun z => ⟨z.val, hZ z.property⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun z => ⟨z.val, hZ z.property⟩, continuous_subtypeVal.subtype_mk _⟩
   have hFmap : F₀.map J.continuous = F := by ext t; rfl
   have hm := hhom.map J
   rw [Path.map_trans, hFmap] at hm

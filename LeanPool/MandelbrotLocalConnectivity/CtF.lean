@@ -154,7 +154,7 @@ def Disk : Type :=
     ∃ z, ft F 0 n z ∈ R.W q.1 ∧ connectedComponentIn (ft F 0 n ⁻¹' R.W q.1) z = q.2 }
 
 /-- the degree of `F 0 ∘ ⋯ ∘ F (n-1)` on a disk: the largest number of points in a fibre -/
-def deg (Y : R.Disk) : ℕ := ⨆ w, (Y.1.2 ∩ ft F 0 n ⁻¹' {w}).ncard
+def deg (Y : R.Disk) : ℕ := ⨆ w, (Y.val.2 ∩ ft F 0 n ⁻¹' {w}).ncard
 
 /--
 **The tower of components**, with "the component that contains `K n j`" in place of "`K_j` is a
@@ -162,7 +162,7 @@ component". The aim about the disks: they are topological disks, of degree at mo
 = T p`.
 -/
 def DiskGoal : Prop :=
-  ∀ T : ℕ, n = T * p → ∀ Y : R.Disk, Cell Y.1.2 ∧ R.deg Y ≤ 2 ^ T
+  ∀ T : ℕ, n = T * p → ∀ Y : R.Disk, Cell Y.val.2 ∧ R.deg Y ≤ 2 ^ T
 
 variable (hn : (n : ZMod p) = 0)
 
@@ -186,7 +186,7 @@ def prim (i : ZMod p) : R.Disk :=
   ⟨(i, connectedComponentIn (ft F 0 n ⁻¹' R.W i) (R.cyc.conn n i).nonempty.some), _,
     R.prim_mem hn i (R.cyc.conn n i).nonempty.some_mem, rfl⟩
 
-lemma prim_sub (i : ZMod p) : K n i ⊆ (R.prim hn i).1.2 :=
+lemma prim_sub (i : ZMod p) : K n i ⊆ (R.prim hn i).val.2 :=
   (R.cyc.conn n i).isPreconnected.subset_connectedComponentIn
     (R.cyc.conn n i).nonempty.some_mem fun _ hz => R.prim_mem hn i hz
 
@@ -249,7 +249,7 @@ variable {U : Set ℂ} {lw : ZMod p → ℝ} {Ce : ℝ} {D : Canon U (K 0) lw Ce
 
 /-- `z` is in the closed thin disk inside `Y` -/
 def InDiskS (R : FrameS F x K n) (P : ZMod p → ℂ → ℂ) (t : ℝ) (Y : R.Disk) (z : ℂ) : Prop :=
-  z ∈ Y.1.2 ∧ ft F 0 n z ∈ Vc (K 0) P t Y.1.1
+  z ∈ Y.val.2 ∧ ft F 0 n z ∈ Vc (K 0) P t Y.val.1
 
 /-- the annular covers at the disks `Y`; as `Surf.Covers` -/
 structure CoversS (R : FrameS F x K n) (h : ZMod p → ℝ) (P : ZMod p → ℂ → ℂ) (t₀ : ℝ) where
@@ -257,23 +257,23 @@ structure CoversS (R : FrameS F x K n) (h : ZMod p → ℝ) (P : ZMod p → ℂ 
   Q : R.Disk → ℂ → ℂ
   /-- The positive periods of the annular covering maps. -/
   k : R.Disk → ℕ
-  cont : ∀ Y, ContinuousOn (Q Y) (S (h Y.1.1))
-  g_Q : ∀ Y, ∀ z ∈ S (h Y.1.1), ft F 0 n (Q Y z) = P Y.1.1 z
+  cont : ∀ Y, ContinuousOn (Q Y) (S (h Y.val.1))
+  g_Q : ∀ Y, ∀ z ∈ S (h Y.val.1), ft F 0 n (Q Y z) = P Y.val.1 z
   low :
     ∀ Y t,
       0 < t →
         t ≤ t₀ →
-          Q Y '' S t = (Y.1.2 ∩ ft F 0 n ⁻¹' Vt (K 0) P t Y.1.1) \ ft F 0 n ⁻¹' ⋃ i, K 0 i
+          Q Y '' S t = (Y.val.2 ∩ ft F 0 n ⁻¹' Vt (K 0) P t Y.val.1) \ ft F 0 n ⁻¹' ⋃ i, K 0 i
   k_pos : ∀ Y, 0 < k Y
   k_le : ∀ Y, k Y ≤ R.deg Y
-  period : ∀ Y (m : ℤ), ∀ z ∈ S (h Y.1.1), Q Y (z + k Y * m) = Q Y z
+  period : ∀ Y (m : ℤ), ∀ z ∈ S (h Y.val.1), Q Y (z + k Y * m) = Q Y z
   k_min : ∀ Y, ∀ z ∈ S t₀, ∀ w ∈ S t₀, Q Y z = Q Y w → ∃ m : ℤ, w = z + k Y * m
 
 /-- `ψ` lifts `γ` over `J` to the annular cover at `Y` -/
 structure LiftOnS (h : ZMod p → ℝ) {R : FrameS F x K n} (Q : R.Disk → ℂ → ℂ) (Y : R.Disk)
     (γ : ℝ → ℂ) (J : Set ℝ) (ψ : ℝ → ℂ) : Prop where
   cont : ContinuousOn ψ J
-  mem : ∀ y ∈ J, ψ y ∈ S (h Y.1.1)
+  mem : ∀ y ∈ J, ψ y ∈ S (h Y.val.1)
   eq : ∀ y ∈ J, Q Y (ψ y) = γ y
 
 /--
@@ -355,12 +355,12 @@ structure EscData (R : FrameS F x K n) (hn : (n : ZMod p) = 0) (h : ZMod p → �
     ∀ ℓ ∈ L, ∀ i < N ℓ, LiftOnS h Q (src ℓ i) (fun y => Γ.γ (ℓ, y)) (J ℓ i) (lift ℓ i)
   lift_start : ∀ ℓ ∈ L, ∀ i < N ℓ, (lift ℓ i (c ℓ i)).im = t
   /-- a segment that ends at a disk is not trivial -/
-  lift_end : ∀ ℓ ∈ L, ∀ i, i + 1 < N ℓ → h (src ℓ i).1.1 - η < (lift ℓ i (d ℓ i)).im
+  lift_end : ∀ ℓ ∈ L, ∀ i, i + 1 < N ℓ → h (src ℓ i).val.1 - η < (lift ℓ i (d ℓ i)).im
   /-- the last one goes to the upper end of the annular cover -/
   lift_last :
     ∀ ℓ ∈ L,
       ∀ i,
-        i + 1 = N ℓ → Tendsto (fun y => (lift ℓ i y).im) (𝓝[<] Γ.s ℓ) (𝓝 (h (src ℓ i).1.1))
+        i + 1 = N ℓ → Tendsto (fun y => (lift ℓ i y).im) (𝓝[<] Γ.s ℓ) (𝓝 (h (src ℓ i).val.1))
 
 end Seg
 end MLC.Ct

@@ -280,10 +280,7 @@ private def BaseTupleHslotsStatement : Prop :=
     (hRtree I hI).left).val I) = stagTuple f g u t I
 
 open scoped Classical in
-private def BaseTupleConclusion39Statement : Prop :=
-  ∀ (κ : LocalKernelClass)
-    (c₂ : ℕ)
-    (cp : ℕ)
+private def BaseTupleConclusion39Statement : Prop := ∀ (κ : LocalKernelClass) (c₂ : ℕ) (cp : ℕ)
     (Wp : ℝ)
     (c₁ : ℕ)
     (C₁ : ℕ)
@@ -312,41 +309,25 @@ private def BaseTupleConclusion39Statement : Prop :=
     (Ma : ℕ)
     (Mb : ℕ)
     (_ : (0 : ℝ) < ε),
-  let H : ℝ :=
-    max Hc Wp ^ (6 : ℕ)
-  let D : ℝ :=
-    max H (Real.exp ((↑C₁ : ℝ) * ((1 : ℝ) + Bp + Real.log H) ^ C₁))
-  let Wa : ℕ :=
-    (2 : ℕ) * Mt * ((2 : ℕ) * Mt) * ⌊D⌋₊ + Ma
-  let Wb : ℕ :=
-    (2 : ℕ) * Mt * ((2 : ℕ) * Mt) * ⌊D⌋₊ + Mb
-  let S₀ : ℝ :=
-    (1 : ℝ) + (6 : ℝ) * (↑Mt : ℝ)
-  let Sp : ℝ :=
-    (↑Wa : ℝ) * √((2 : ℝ) ^ K₀ / ε) + (1 : ℝ)
-  let i : Fin (4 : ℕ) :=
-    stagPos u
-  let k : Fin (4 : ℕ) :=
-    stagPos t
-  ∀ (sa : Fin (4 : ℕ))
-    (sb : Fin (4 : ℕ)),
-  let la : ℕ :=
-    StaggerCell.lastLevel sa t
+  let H : ℝ := max Hc Wp ^ (6 : ℕ)
+  let D : ℝ := max H (Real.exp ((↑C₁ : ℝ) * ((1 : ℝ) + Bp + Real.log H) ^ C₁))
+  let Wa : ℕ := (2 : ℕ) * Mt * ((2 : ℕ) * Mt) * ⌊D⌋₊ + Ma
+  let Wb : ℕ := (2 : ℕ) * Mt * ((2 : ℕ) * Mt) * ⌊D⌋₊ + Mb
+  let S₀ : ℝ := (1 : ℝ) + (6 : ℝ) * (↑Mt : ℝ)
+  let Sp : ℝ := (↑Wa : ℝ) * √((2 : ℝ) ^ K₀ / ε) + (1 : ℝ)
+  let i : Fin (4 : ℕ) := stagPos u
+  let k : Fin (4 : ℕ) := stagPos t
+  ∀ (sa : Fin (4 : ℕ)) (sb : Fin (4 : ℕ)),
+  let la : ℕ := StaggerCell.lastLevel sa t
   ∀ (hla2 : la < t),
-  let lb : ℕ :=
-    StaggerCell.lastLevel sb t
+  let lb : ℕ := StaggerCell.lastLevel sb t
   ∀ (hlb2 : lb < t),
-  let Lset : Finset ℕ :=
-    {u, u - (4 : ℕ), t, t - (4 : ℕ), la, lb}
-  ∀ (hLne : Lset.Nonempty)
-    (_ : SegData G J N seg Lset),
-  let Rf : ℤ × ℤ → ℤ × ℤ :=
-    firstRoot seg Lset hLne
+  let Lset : Finset ℕ := {u, u - (4 : ℕ), t, t - (4 : ℕ), la, lb}
+  ∀ (hLne : Lset.Nonempty) (_ : SegData G J N seg Lset),
+  let Rf : ℤ × ℤ → ℤ × ℤ := firstRoot seg Lset hLne
   let Tup : Finset (ℤ × ℤ) :=
-    {I ∈ dyadicFiniteTree G J N | I.1 + (↑K₀ : ℤ) ≤ J.1 + (↑N : ℤ) ∧ kernelHull G J N w
-      I}
-  let Rs : Finset (ℤ × ℤ) :=
-    Finset.image Rf Tup
+    {I ∈ dyadicFiniteTree G J N | I.1 + (↑K₀ : ℤ) ≤ J.1 + (↑N : ℤ) ∧ kernelHull G J N w I}
+  let Rs : Finset (ℤ × ℤ) := Finset.image Rf Tup
   ∀ (_ : ∀ I ∈ dyadicFiniteTree G J N, Rf I ∈ dyadicFiniteTree G J N ∧ dyadicGridCell G I.1
       I.2 ⊆ dyadicGridCell G (Rf I).1 (Rf I).2)
     (hRsT : ∀ R ∈ Rs, R ∈ dyadicFiniteTree G J N)
@@ -356,8 +337,7 @@ private def BaseTupleConclusion39Statement : Prop :=
   let Y : (ℓ : ℕ) → ℓ ≤ t → (R : ℤ × ℤ) → R ∈ dyadicFiniteTree G J N → LowList G J N R (max c₂
       cp) H :=
     fun ℓ hℓ R hR => (X ℓ R hR).mono le_rfl (hHl ℓ hℓ)
-  ∀ (hu4 : u - (4 : ℕ) ≤ t)
-    (ht4 : t - (4 : ℕ) ≤ t),
+  ∀ (hu4 : u - (4 : ℕ) ≤ t) (ht4 : t - (4 : ℕ) ≤ t),
   let Xi : (R : ℤ × ℤ) → R ∈ dyadicFiniteTree G J N → LowList G J N R (max c₂ cp) H :=
     fun R hR => if u ≤ 4 then Y u hut.le R hR else (Y u hut.le R hR).sub (Y (u - 4) hu4
       R hR)
@@ -416,9 +396,9 @@ private def BaseTupleConclusion39Statement : Prop :=
       * ((↑K₀ : ℝ) ^ (2 : ℕ) * dyadicGridLength G (A R hR p).R.1) ∧ (A R hR
       p).HasColumnRep (1 : ℝ) ∧ (A R hR p).SubRootProps η₀ ((↑K₀ : ℝ) ^ (2 : ℕ))),
   let ιt : Type :=
-    Σ R : Rs, (P R.1 R.2)
+    Σ R : Rs, (P R.val R.property)
   let A' : ιt → ActiveSetup κ (max (max c₁ (max c₂ cp)) c₂a) :=
-    fun x => A x.1.1 x.1.2 x.2
+    fun x => A x.1.val x.1.property x.2
   ∀ (_ : ∀ (R : ℤ × ℤ) (hR : R ∈ Rs) (p : ↥(P R hR)), ∀ I ∈ (A R hR p).cells, I ∈
       dyadicFiniteTree G J N ∧ I.1 + (↑K₀ : ℤ) ≤ J.1 + (↑N : ℤ) ∧ Rf I = R ∧ kernelHull
       G J N w I)
@@ -476,7 +456,7 @@ private def BaseTupleConclusion39Statement : Prop :=
   let ι : Type :=
     ιt ⊕ ↥Bs
   let Atot : ι → ActiveSetup κ (max (max c₁ (max c₂ cp)) c₂a) :=
-    Sum.elim A' fun R' => AB R'.1 R'.2
+    Sum.elim A' fun R' => AB R'.val R'.property
   ∀ (p : ι), (Atot p).cells ⊆ dyadicFiniteTree G J N ∧ (∀ I ∈ (Atot p).cells,
     kernelHull G J N w I) ∧ (∀ I ∈ (Atot p).cells, ∀ (J' : ℤ × ℤ), dyadicGridCell G
     I.1 I.2 ⊆ dyadicGridCell G J'.1 J'.2 → dyadicGridCell G J'.1 J'.2 ⊆ dyadicGridCell
@@ -497,10 +477,7 @@ private def BaseTupleConclusion39Statement : Prop :=
     p).SubRootProps η₀ ((↑K₀ : ℝ) ^ (2 : ℕ))
 
 open scoped Classical in
-private def BaseTupleConclusion40Statement : Prop :=
-  ∀ (κ : LocalKernelClass)
-    (c₂ : ℕ)
-    (cp : ℕ)
+private def BaseTupleConclusion40Statement : Prop := ∀ (κ : LocalKernelClass) (c₂ : ℕ) (cp : ℕ)
     (Wp : ℝ)
     (c₁ : ℕ)
     (C₁ : ℕ)
@@ -542,39 +519,25 @@ private def BaseTupleConclusion40Statement : Prop :=
     (kb : ℕ)
     (Ma : ℕ)
     (Mb : ℕ),
-  let H : ℝ :=
-    max Hc Wp ^ (6 : ℕ)
-  let D : ℝ :=
-    max H (Real.exp ((↑C₁ : ℝ) * ((1 : ℝ) + Bp + Real.log H) ^ C₁))
-  let Wa : ℕ :=
-    (2 : ℕ) * Mt * ((2 : ℕ) * Mt) * ⌊D⌋₊ + Ma
-  let Wb : ℕ :=
-    (2 : ℕ) * Mt * ((2 : ℕ) * Mt) * ⌊D⌋₊ + Mb
-  let E : ℝ :=
-    baseErr κ ((2 : ℕ) * Mt) ((2 : ℕ) * Mt) D Bp ε K₀ Wa Wb (fitOpponentConst Mt)
+  let H : ℝ := max Hc Wp ^ (6 : ℕ)
+  let D : ℝ := max H (Real.exp ((↑C₁ : ℝ) * ((1 : ℝ) + Bp + Real.log H) ^ C₁))
+  let Wa : ℕ := (2 : ℕ) * Mt * ((2 : ℕ) * Mt) * ⌊D⌋₊ + Ma
+  let Wb : ℕ := (2 : ℕ) * Mt * ((2 : ℕ) * Mt) * ⌊D⌋₊ + Mb
+  let E : ℝ := baseErr κ ((2 : ℕ) * Mt) ((2 : ℕ) * Mt) D Bp ε K₀ Wa Wb (fitOpponentConst Mt)
       (fitOpponentConst Mt)
-  let i : Fin (4 : ℕ) :=
-    stagPos u
-  let k : Fin (4 : ℕ) :=
-    stagPos t
-  ∀ (sa : Fin (4 : ℕ))
-    (sb : Fin (4 : ℕ)),
-  let la : ℕ :=
-    StaggerCell.lastLevel sa t
+  let i : Fin (4 : ℕ) := stagPos u
+  let k : Fin (4 : ℕ) := stagPos t
+  ∀ (sa : Fin (4 : ℕ)) (sb : Fin (4 : ℕ)),
+  let la : ℕ := StaggerCell.lastLevel sa t
   ∀ (hla2 : la < t),
-  let lb : ℕ :=
-    StaggerCell.lastLevel sb t
+  let lb : ℕ := StaggerCell.lastLevel sb t
   ∀ (hlb2 : lb < t),
-  let Lset : Finset ℕ :=
-    {u, u - (4 : ℕ), t, t - (4 : ℕ), la, lb}
+  let Lset : Finset ℕ := {u, u - (4 : ℕ), t, t - (4 : ℕ), la, lb}
   ∀ (hLne : Lset.Nonempty),
-  let Rf : ℤ × ℤ → ℤ × ℤ :=
-    firstRoot seg Lset hLne
+  let Rf : ℤ × ℤ → ℤ × ℤ := firstRoot seg Lset hLne
   let Tup : Finset (ℤ × ℤ) :=
-    {I ∈ dyadicFiniteTree G J N | I.1 + (↑K₀ : ℤ) ≤ J.1 + (↑N : ℤ) ∧ kernelHull G J N w
-      I}
-  let Rs : Finset (ℤ × ℤ) :=
-    Finset.image Rf Tup
+    {I ∈ dyadicFiniteTree G J N | I.1 + (↑K₀ : ℤ) ≤ J.1 + (↑N : ℤ) ∧ kernelHull G J N w I}
+  let Rs : Finset (ℤ × ℤ) := Finset.image Rf Tup
   ∀ (hRtree : ∀ I ∈ dyadicFiniteTree G J N, Rf I ∈ dyadicFiniteTree G J N ∧ dyadicGridCell G I.1
       I.2 ⊆ dyadicGridCell G (Rf I).1 (Rf I).2)
     (hRsT : ∀ R ∈ Rs, R ∈ dyadicFiniteTree G J N)
@@ -585,14 +548,11 @@ private def BaseTupleConclusion40Statement : Prop :=
   let Y : (ℓ : ℕ) → ℓ ≤ t → (R : ℤ × ℤ) → R ∈ dyadicFiniteTree G J N → LowList G J N R (max c₂
       cp) H :=
     fun ℓ hℓ R hR => (X ℓ R hR).mono le_rfl (hHl ℓ hℓ)
-  ∀ (hu4 : u - (4 : ℕ) ≤ t)
-    (ht4 : t - (4 : ℕ) ≤ t),
+  ∀ (hu4 : u - (4 : ℕ) ≤ t) (ht4 : t - (4 : ℕ) ≤ t),
   let Xi : (R : ℤ × ℤ) → R ∈ dyadicFiniteTree G J N → LowList G J N R (max c₂ cp) H :=
-    fun R hR => if u ≤ 4 then Y u hut.le R hR else (Y u hut.le R hR).sub (Y (u - 4) hu4
-      R hR)
+    fun R hR => if u ≤ 4 then Y u hut.le R hR else (Y u hut.le R hR).sub (Y (u - 4) hu4 R hR)
   let Xk : (R : ℤ × ℤ) → R ∈ dyadicFiniteTree G J N → LowList G J N R (max c₂ cp) H :=
-    fun R hR => if t ≤ 4 then Y t le_rfl R hR else (Y t le_rfl R hR).sub (Y (t - 4) ht4
-      R hR)
+    fun R hR => if t ≤ 4 then Y t le_rfl R hR else (Y t le_rfl R hR).sub (Y (t - 4) ht4 R hR)
   let Xga : (R : ℤ × ℤ) → R ∈ dyadicFiniteTree G J N → LowList G J N R (max c₂ cp) H :=
     fun R hR => if 1 ≤ la then Y la hla2.le R hR else LowList.empty
   let Xgb : (R : ℤ × ℤ) → R ∈ dyadicFiniteTree G J N → LowList G J N R (max c₂ cp) H :=
@@ -649,9 +609,9 @@ private def BaseTupleConclusion40Statement : Prop :=
       * ((↑K₀ : ℝ) ^ (2 : ℕ) * dyadicGridLength G (A R hR p).R.1) ∧ (A R hR
       p).HasColumnRep (1 : ℝ) ∧ (A R hR p).SubRootProps η₀ ((↑K₀ : ℝ) ^ (2 : ℕ))),
   let ιt : Type :=
-    Σ R : Rs, (P R.1 R.2)
+    Σ R : Rs, (P R.val R.property)
   let A' : ιt → ActiveSetup κ (max (max c₁ (max c₂ cp)) c₂a) :=
-    fun x => A x.1.1 x.1.2 x.2
+    fun x => A x.1.val x.1.property x.2
   ∀ (_ : ∀ (R : ℤ × ℤ) (hR : R ∈ Rs) (p : ↥(P R hR)), ∀ I ∈ (A R hR p).cells, I ∈
       dyadicFiniteTree G J N ∧ I.1 + (↑K₀ : ℤ) ≤ J.1 + (↑N : ℤ) ∧ Rf I = R ∧ kernelHull
       G J N w I)
@@ -707,7 +667,7 @@ private def BaseTupleConclusion40Statement : Prop :=
   let ι : Type :=
     ιt ⊕ ↥Bs
   let Atot : ι → ActiveSetup κ (max (max c₁ (max c₂ cp)) c₂a) :=
-    Sum.elim A' fun R' => AB R'.1 R'.2
+    Sum.elim A' fun R' => AB R'.val R'.property
   ∑ I ∈ dyadicFiniteTree G J N, dyadicGridLength G I.1 * ‖localProgressionForm
     (dyadicGridLength G I.1) (w I) (stagTuple f g u t I)‖ ≤ ∑ p : ι, ∑ I ∈ (Atot
     p).cells, dyadicGridLength G I.1 * ‖(Atot p).Hf I ((Atot p).Y I)‖ + E * ((91 / 3 :
@@ -1264,9 +1224,9 @@ private def BaseTupleStage5Statement (context : BaseTupleContext) : Prop := by
       ∀ (_ : ∀ (T : Finset (ℤ × ℤ)), (∀ I ∈ T, I ∈ dyadicFiniteTree G J N) → ∑ R ∈ Finset.image
           Rf T, dyadicGridLength G R.1 ≤ (8 : ℝ) * dyadicGridLength G J.1),
       let ιt : Type :=
-        Σ R : Rs, (P R.1 R.2)
+        Σ R : Rs, (P R.val R.property)
       let A' : ιt → ActiveSetup κ (max (max c₁ (max c₂ cp)) c₂a) :=
-        fun x => A x.1.1 x.1.2 x.2
+        fun x => A x.1.val x.1.property x.2
       ∀ (_ : ∀ (R : ℤ × ℤ) (hR : R ∈ Rs) (p : ↥(P R hR)), ∀ I ∈ (A R hR p).cells, I ∈
           dyadicFiniteTree G J N ∧ I.1 + (↑K₀ : ℤ) ≤ J.1 + (↑N : ℤ) ∧ Rf I = R ∧ kernelHull
           G J N w I),
@@ -1478,9 +1438,9 @@ private def BaseTupleStage4Statement (context : BaseTupleContext) : Prop := by
       ∀ (_ : ∀ (T : Finset (ℤ × ℤ)), (∀ I ∈ T, I ∈ dyadicFiniteTree G J N) → ∑ R ∈ Finset.image
           Rf T, dyadicGridLength G R.1 ≤ (8 : ℝ) * dyadicGridLength G J.1),
       let ιt : Type :=
-        Σ R : Rs, (P R.1 R.2)
+        Σ R : Rs, (P R.val R.property)
       let A' : ιt → ActiveSetup κ (max (max c₁ (max c₂ cp)) c₂a) :=
-        fun x => A x.1.1 x.1.2 x.2
+        fun x => A x.1.val x.1.property x.2
       ∀ (_ : ∀ (R : ℤ × ℤ) (hR : R ∈ Rs) (p : ↥(P R hR)), ∀ I ∈ (A R hR p).cells, I ∈
           dyadicFiniteTree G J N ∧ I.1 + (↑K₀ : ℤ) ≤ J.1 + (↑N : ℤ) ∧ Rf I = R ∧ kernelHull
           G J N w I),
@@ -2004,11 +1964,11 @@ private theorem baseTuple_hbpack : BaseTupleHbpackStatement := by
   intro κ c₂ cp Wp c₁ C₁ c₂a Ca Cqa G J N w f Bf seg u t hut Hc η₀ Bp ε K₀ ka kb H D i k sa sb la
     hla2 lb hlb2 Lset hLne Rf hHl X Y hu4 ht4 Xi Xk Xga Xgb hRsumT d₀ Bot hBot anc hanc Rb hRb Bs
     hQ AB hAB
-  have e : ∑ R' : Bs, dyadicGridLength G (AB R'.1 R'.2).R.1 =
+  have e : ∑ R' : Bs, dyadicGridLength G (AB R'.val R'.property).R.1 =
       ∑ R' ∈ Bs, dyadicGridLength G R'.1 := by
     rw [← Finset.sum_coe_sort Bs]
     refine Finset.sum_congr rfl fun R' _ => ?_
-    rw [(hAB R'.1 R'.2).2.1]
+    rw [(hAB R'.val R'.property).2.1]
   rw [e]
   have hsub : Bs ⊆ Bot.image Rf ∪ (dyadicFiniteTree G J N).filter (fun c => c.1 = d₀) := by
     intro R' hR'
@@ -2290,8 +2250,8 @@ private theorem baseTuple_conclusion_40 : BaseTupleConclusion40Statement := by
       _ = _ + _ := Finset.sum_add_distrib
       _ ≤ _ := add_le_add le_rfl hrep'
   -- the cells of the last `K₀` levels
-  have hbotsum : ∑ I ∈ Bot, F I = ∑ R' : Bs, ∑ I ∈ (AB R'.1 R'.2).cells,
-      dyadicGridLength G I.1 * ‖(AB R'.1 R'.2).Hf I ((AB R'.1 R'.2).Y I)‖ := by
+  have hbotsum : ∑ I ∈ Bot, F I = ∑ R' : Bs, ∑ I ∈ (AB R'.val R'.property).cells,
+      dyadicGridLength G I.1 * ‖(AB R'.val R'.property).Hf I ((AB R'.val R'.property).Y I)‖ := by
     have hmaps : ∀ I ∈ Bot, Rb I ∈ Bs := fun I hI => Finset.mem_image_of_mem Rb hI
     rw [← Finset.sum_fiberwise_of_maps_to hmaps, ← Finset.sum_coe_sort Bs]
     refine Finset.sum_congr rfl fun R' _ => ?_
@@ -2328,8 +2288,9 @@ private theorem baseTuple_conclusion_40 : BaseTupleConclusion40Statement := by
         (Finset.sum_filter_add_sum_filter_not _ _ _).symm
     _ ≤ (∑ x : ιt, ∑ I ∈ (A' x).cells, dyadicGridLength G I.1 * ‖(A' x).Hf I ((A' x).Y I)‖ +
           E * ∑ x : ιt, dyadicGridLength G (A' x).R.1) +
-        ∑ R' : Bs, ∑ I ∈ (AB R'.1 R'.2).cells,
-          dyadicGridLength G I.1 * ‖(AB R'.1 R'.2).Hf I ((AB R'.1 R'.2).Y I)‖ := by
+        ∑ R' : Bs, ∑ I ∈ (AB R'.val R'.property).cells,
+          dyadicGridLength G I.1 *
+            ‖(AB R'.val R'.property).Hf I ((AB R'.val R'.property).Y I)‖ := by
         rw [hrest, hbotsum]
         exact add_le_add htop le_rfl
     _ ≤ _ := by
@@ -2421,14 +2382,14 @@ private theorem baseTuple_stage_5 (context : BaseTupleContext) :
         I ∈ Bot.filter (fun I => Rb I = R') := fun R' hR' I hI => by
       rw [← (hAB R' hR').2.2.1]; exact hI
     -- the fresh roots have total length at most `9 |J|`
-    have hbpack : ∑ R' : Bs, dyadicGridLength G (AB R'.1 R'.2).R.1 ≤
+    have hbpack : ∑ R' : Bs, dyadicGridLength G (AB R'.val R'.property).R.1 ≤
         9 * dyadicGridLength G J.1 := by
       expose_names
       exact @baseTuple_hbpack κ c₂ cp Wp c₁ C₁ c₂a Ca Cqa G J N w f Bf seg u t hut Hc η₀ Bp ε K₀ ka
         kb sa sb hla2 hlb2 hLne hHl X hu4 ht4 hRsumT hBot hanc hRb hQ AB hAB
     let ι := ιt ⊕ Bs
     let Atot : ι → ActiveSetup κ (max (max c₁ (max c₂ cp)) c₂a) :=
-      Sum.elim A' fun R' => AB R'.1 R'.2
+      Sum.elim A' fun R' => AB R'.val R'.property
     refine ⟨ι, inferInstance, Atot, ?_, ?_, ?_, ?_⟩
     · rw [Fintype.sum_sum_type]
       dsimp only [Atot, Sum.elim_inl, Sum.elim_inr]
@@ -2667,8 +2628,9 @@ private theorem baseTuple_stage_3 (context : BaseTupleContext) :
     have hRsum : ∑ R ∈ Rs, dyadicGridLength G R.1 ≤ 8 * dyadicGridLength G J.1 :=
       hRsumT Tup fun I hI => (Finset.mem_filter.mp hI).1
     -- the index of the active setups above the last `K₀` levels
-    let ιt := Σ R : Rs, (P R.1 R.2)
-    let A' : ιt → ActiveSetup κ (max (max c₁ (max c₂ cp)) c₂a) := fun x => A x.1.1 x.1.2 x.2
+    let ιt := Σ R : Rs, (P R.val R.property)
+    let A' : ιt → ActiveSetup κ (max (max c₁ (max c₂ cp)) c₂a) :=
+        fun x => A x.1.val x.1.property x.2
     have hcellsT : ∀ (R : ℤ × ℤ) (hR : R ∈ Rs) (p : P R hR) (I : ℤ × ℤ), I ∈ (A R hR p).cells →
         I ∈ dyadicFiniteTree G J N ∧ I.1 + K₀ ≤ J.1 + N ∧ Rf I = R ∧ kernelHull G J N w I :=
       fun R hR p I hI => by
@@ -2686,10 +2648,10 @@ private theorem baseTuple_stage_3 (context : BaseTupleContext) :
         X hYcard hu4 ht4
     have hpack : ∑ x : ιt, dyadicGridLength G (A' x).R.1 ≤ 64 / 3 * dyadicGridLength G J.1 := by
       calc ∑ x : ιt, dyadicGridLength G (A' x).R.1
-          = ∑ R : Rs, ∑ p : P R.1 R.2, dyadicGridLength G (A R.1 R.2 p).R.1 :=
+          = ∑ R : Rs, ∑ p : P R.val R.property, dyadicGridLength G (A R.val R.property p).R.1 :=
             Fintype.sum_sigma _
-        _ ≤ ∑ R : Rs, 8 / 3 * dyadicGridLength G R.1.1 :=
-            Finset.sum_le_sum fun R _ => (hPA R.1 R.2).1
+        _ ≤ ∑ R : Rs, 8 / 3 * dyadicGridLength G R.val.1 :=
+            Finset.sum_le_sum fun R _ => (hPA R.val R.property).1
         _ = 8 / 3 * ∑ R ∈ Rs, dyadicGridLength G R.1 := by
             rw [← Finset.mul_sum, Finset.sum_coe_sort Rs (fun R => dyadicGridLength G R.1)]
         _ ≤ 8 / 3 * (8 * dyadicGridLength G J.1) := by linarith
@@ -3298,7 +3260,7 @@ theorem ev_poly_le_pow (c : ℝ) {n m : ℕ} (h : n < m) :
 theorem pow_le_exp_mul {L : ℝ} (hL : 0 ≤ L) (m : ℕ) : L ^ m ≤ Real.exp (m * L) := by
   have h : L ≤ Real.exp L := by linarith [Real.add_one_le_exp L]
   calc L ^ m ≤ Real.exp L ^ m := pow_le_pow_left₀ hL h m
-    _ = Real.exp (m * L) := by rw [← Real.exp_nat_mul]
+    _ = Real.exp (m * L) := by rw [← Real.exp_natCast_mul]
 
 /-- The compression bound of a system of size at most `e^y` with weight `ε = e^{-z}`. -/
 theorem compBound_le {W : ℕ} {y z : ℝ} (hy : 0 ≤ y) (hz : 0 ≤ z) (hW : (W : ℝ) ≤ Real.exp y) :
@@ -3320,7 +3282,7 @@ theorem compBound_le {W : ℕ} {y z : ℝ} (hy : 0 ≤ y) (hz : 0 ≤ z) (hW : (
       rw [← Real.exp_add, ← Real.exp_add]; ring_nf
     have h5 : (8 : ℝ) ≤ Real.exp 3 := by
       have := Real.add_one_le_exp (3 : ℝ)
-      have h6 : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
+      have h6 : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_natCast_mul]; norm_num
       have h7 : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
       rw [h6]
       calc (8 : ℝ) = 2 ^ 3 := by norm_num
@@ -3355,7 +3317,7 @@ theorem fitOpponentConst_le {M : ℕ} {L : ℝ} (hL : 0 ≤ L) (hM : (M : ℝ) �
     have h4 : Real.exp (L + 2) = Real.exp L * Real.exp 2 := Real.exp_add _ _
     have h5 : (4 : ℝ) ≤ Real.exp 2 := by
       have h7 : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
-      have h6 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+      have h6 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
       rw [h6]
       calc (4 : ℝ) = 2 ^ 2 := by norm_num
         _ ≤ Real.exp 1 ^ 2 := pow_le_pow_left₀ (by norm_num) h7 2
@@ -3446,7 +3408,7 @@ theorem nat_fit_le {B : ℝ} (hB : 1 ≤ B) : ((⌊16 * B ^ 2⌋₊ + 1 : ℕ) :
   have h1 : (⌊16 * B ^ 2⌋₊ : ℝ) ≤ 16 * B ^ 2 := Nat.floor_le (by positivity)
   have h2 : (17 : ℝ) ≤ Real.exp 3 := by
     have h7 : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
-    have h6 : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
+    have h6 : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_natCast_mul]; norm_num
     have h8 : (2.7 : ℝ) ≤ Real.exp 1 := by
       have := Real.exp_one_gt_d9; linarith
     rw [h6]
@@ -3460,11 +3422,11 @@ theorem mul_exp_le_exp {c A B : ℝ} (hc : 0 < c) (h : Real.log c + A ≤ B) :
   rw [← Real.exp_log hc, ← Real.exp_add]; exact Real.exp_le_exp.mpr h
 
 theorem sqrt_exp' (x : ℝ) : Real.sqrt (Real.exp x) = Real.exp (x / 2) := by
-  rw [show Real.exp x = Real.exp (x / 2) ^ 2 by rw [← Real.exp_nat_mul]; ring_nf,
+  rw [show Real.exp x = Real.exp (x / 2) ^ 2 by rw [← Real.exp_natCast_mul]; ring_nf,
     Real.sqrt_sq (Real.exp_pos _).le]
 
 theorem sqrt_exp_neg (a : ℝ) : Real.sqrt (Real.exp (-a)) = Real.exp (-a / 2) := by
-  rw [show Real.exp (-a) = Real.exp (-a / 2) ^ 2 by rw [← Real.exp_nat_mul]; ring_nf,
+  rw [show Real.exp (-a) = Real.exp (-a / 2) ^ 2 by rw [← Real.exp_natCast_mul]; ring_nf,
     Real.sqrt_sq (Real.exp_pos _).le]
 
 theorem final_err_aux {U e TU X : ℝ} (hU : 1 ≤ U) (he : 0 ≤ e) (hTU : 0 ≤ TU)

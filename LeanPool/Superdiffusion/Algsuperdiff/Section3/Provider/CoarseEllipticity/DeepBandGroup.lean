@@ -198,13 +198,13 @@ def probeDeepBandTail (M : ABKModel d) (Q : TriadicCube d)
     (top : ℤ) (k₀ N : ℕ) (omega : CutoffSample d) : ℝ :=
   ∑ r ∈ probeBandGroups top k₀ N,
     cubeStreamIncrementLpTail M 4 Q
-      (probeBandIndex top k₀ (r + 1)) (probeBandIndex top k₀ r) omega.1 ^
+      (probeBandIndex top k₀ (r + 1)) (probeBandIndex top k₀ r) omega.val ^
         (4 : ℝ)⁻¹
 
 theorem measurable_cubeStreamIncrementLpTail_rpow_cutoff_probe (M : ABKModel d)
     {p : ℝ} (hp : 0 < p) (Q : TriadicCube d) (n m : ℤ) :
     Measurable fun omega : CutoffSample d =>
-      cubeStreamIncrementLpTail M p Q n m omega.1 ^ p⁻¹ := by
+      cubeStreamIncrementLpTail M p Q n m omega.val ^ p⁻¹ := by
   have hmass : Measurable fun omega : ShellSeq d =>
       streamIncrementLpMass p Q.scale n m
         (ShellField.translateSequence (triadicCubeShift Q) omega) := by
@@ -246,7 +246,7 @@ theorem measurable_cubeStreamIncrementLpTail_rpow_cutoff_probe (M : ABKModel d)
         rw [streamIncrementLpTail, ite_eq_right hc]
       rw [heq]
       exact hmass
-  exact ((htail.comp measurable_subtype_coe).pow_const _)
+  exact ((htail.comp measurable_subtypeVal).pow_const _)
 
 theorem probeDeepBandTail_measurable (M : ABKModel d) (Q : TriadicCube d)
     (top : ℤ) (k₀ N : ℕ) :
@@ -260,13 +260,13 @@ theorem probeDeepBandTail_nonneg (M : ABKModel d) (Q : TriadicCube d)
     0 ≤ probeDeepBandTail M Q top k₀ N omega := by
   classical
   exact Finset.sum_nonneg fun r _ => Real.rpow_nonneg
-    (cubeStreamIncrementLpTail_nonneg M 4 Q _ _ omega.1) _
+    (cubeStreamIncrementLpTail_nonneg M 4 Q _ _ omega.val) _
 
 theorem cubeStreamIncrementLpNorm_deepBand_groupSplit_probe
     (M : ABKModel d) (Q : TriadicCube d) (ell : ℤ) {k₀ N : ℕ}
     (hk₀ : 2 ≤ k₀) (hN : k₀ < 3 ^ N) :
     (∀ omega : CutoffSample d,
-        cubeStreamIncrementLpNorm 4 Q ell (ell + (k₀ : ℤ)) omega.1 ≤
+        cubeStreamIncrementLpNorm 4 Q ell (ell + (k₀ : ℤ)) omega.val ≤
           (∑ r ∈ probeBandGroups (ell + (k₀ : ℤ)) k₀ N,
             streamIncrementLpMassHead M 4
                 (probeBandIndex (ell + (k₀ : ℤ)) k₀ (r + 1))
@@ -303,13 +303,13 @@ theorem cubeStreamIncrementLpNorm_deepBand_groupSplit_probe
   constructor
   · intro omega
     have hladder := cubeStreamIncrementLpNorm_probeBand_ladder_of_cover
-      (d := d) (by norm_num : (1 : ℝ) ≤ 4) Q ell hN omega.1
+      (d := d) (by norm_num : (1 : ℝ) ≤ 4) Q ell hN omega.val
     calc
-      cubeStreamIncrementLpNorm 4 Q ell top omega.1
+      cubeStreamIncrementLpNorm 4 Q ell top omega.val
           ≤ ∑ r ∈ S,
               cubeStreamIncrementLpNorm 4 Q
                 (probeBandIndex top k₀ (r + 1))
-                (probeBandIndex top k₀ r) omega.1 := by
+                (probeBandIndex top k₀ r) omega.val := by
             simpa [top, S] using hladder
       _ ≤ ∑ r ∈ S,
             (streamIncrementLpMassHead M 4
@@ -317,8 +317,8 @@ theorem cubeStreamIncrementLpNorm_deepBand_groupSplit_probe
                 (probeBandIndex top k₀ r) ^ (4 : ℝ)⁻¹ +
               cubeStreamIncrementLpTail M 4 Q
                 (probeBandIndex top k₀ (r + 1))
-                (probeBandIndex top k₀ r) omega.1 ^ (4 : ℝ)⁻¹) :=
-          Finset.sum_le_sum fun r hr => (hrow r hr).1 omega.1
+                (probeBandIndex top k₀ r) omega.val ^ (4 : ℝ)⁻¹) :=
+          Finset.sum_le_sum fun r hr => (hrow r hr).1 omega.val
       _ = (∑ r ∈ S,
             streamIncrementLpMassHead M 4
                 (probeBandIndex top k₀ (r + 1))
@@ -340,7 +340,7 @@ theorem cubeStreamIncrementLpNorm_deepBand_groupSplit_probe
           (fun omega : CutoffSample d =>
             cubeStreamIncrementLpTail M 4 Q
                 (probeBandIndex top k₀ (r + 1))
-                (probeBandIndex top k₀ r) omega.1 ^ (4 : ℝ)⁻¹)
+                (probeBandIndex top k₀ r) omega.val ^ (4 : ℝ)⁻¹)
           (streamIncrementLpGainScale M 4 Q.scale
               (probeBandIndex top k₀ (r + 1))
               (probeBandIndex top k₀ r) ^ (4 : ℝ)⁻¹) := by
@@ -348,13 +348,13 @@ theorem cubeStreamIncrementLpNorm_deepBand_groupSplit_probe
       let nr : ℤ := probeBandIndex top k₀ (r + 1)
       let mr : ℤ := probeBandIndex top k₀ r
       have hnonneg : ∀ omega : CutoffSample d,
-          0 ≤ cubeStreamIncrementLpTail M 4 Q nr mr omega.1 ^ (4 : ℝ)⁻¹ :=
+          0 ≤ cubeStreamIncrementLpTail M 4 Q nr mr omega.val ^ (4 : ℝ)⁻¹ :=
         fun omega => Real.rpow_nonneg
-          (cubeStreamIncrementLpTail_nonneg M 4 Q nr mr omega.1) _
+          (cubeStreamIncrementLpTail_nonneg M 4 Q nr mr omega.val) _
       have hwith : IndependentSums.IsBigOWith (cutoffSampleLaw M).toMeasure
           (IndependentSums.gammaSigma 2)
           (fun omega : CutoffSample d =>
-            cubeStreamIncrementLpTail M 4 Q nr mr omega.1 ^ (4 : ℝ)⁻¹)
+            cubeStreamIncrementLpTail M 4 Q nr mr omega.val ^ (4 : ℝ)⁻¹)
           (streamIncrementLpGainScale M 4 Q.scale nr mr ^ (4 : ℝ)⁻¹) :=
         isBigOWith_cutoffSampleLaw_comp_val (hrow r hr).2
       exact (Orlicz.isBigOWith_iff_isBigO_of_nonneg hnonneg).1 hwith
@@ -952,7 +952,7 @@ theorem cubeStreamIncrementLpNorm_deepBand_groupMeanSplit_probe
     (hk₀ : 2 ≤ k₀) (hN : k₀ < 3 ^ N)
     (hQ : Q.scale = ell + (k₀ : ℤ) + (g₀ : ℤ)) :
     (∀ omega : CutoffSample d,
-        cubeStreamIncrementLpNorm 4 Q ell (ell + (k₀ : ℤ)) omega.1 ≤
+        cubeStreamIncrementLpNorm 4 Q ell (ell + (k₀ : ℤ)) omega.val ≤
           probeDeepBandRawMean d M.gamma (ell + (k₀ : ℤ)) k₀ +
             probeDeepBandTail M Q (ell + (k₀ : ℤ)) k₀ N omega) ∧
       IndependentSums.IsBigOWith (cutoffSampleLaw M).toMeasure
@@ -1000,7 +1000,7 @@ theorem cubeStreamIncrementLpNorm_deepBand_waveGauge_probe
     (hQ : Q.scale = ell + (k₀ : ℤ) + (g₀ : ℤ)) :
     (∀ omega : CutoffSample d,
         Real.sqrt M.gamma * (3 : ℝ) ^ (-(M.gamma * (ell : ℝ))) *
-            cubeStreamIncrementLpNorm 4 Q ell (ell + (k₀ : ℤ)) omega.1 ≤
+            cubeStreamIncrementLpNorm 4 Q ell (ell + (k₀ : ℤ)) omega.val ≤
           waveBandMean (probeDeepBandMeanAmplitude d) M.gamma k₀ +
             probeDeepBandGaugedTail M Q ell k₀ N omega) ∧
       IndependentSums.IsBigOWith (cutoffSampleLaw M).toMeasure
@@ -1038,8 +1038,8 @@ theorem cubeStreamIncrementLpNorm_deepBand_waveGauge_probe
   · have hscaled := mul_le_mul_of_nonneg_left (hdom omega) ha
     calc
       Real.sqrt M.gamma * (3 : ℝ) ^ (-(M.gamma * (ell : ℝ))) *
-            cubeStreamIncrementLpNorm 4 Q ell (ell + (k₀ : ℤ)) omega.1
-          = a * cubeStreamIncrementLpNorm 4 Q ell (ell + (k₀ : ℤ)) omega.1 := rfl
+            cubeStreamIncrementLpNorm 4 Q ell (ell + (k₀ : ℤ)) omega.val
+          = a * cubeStreamIncrementLpNorm 4 Q ell (ell + (k₀ : ℤ)) omega.val := rfl
       _ ≤ a * (probeDeepBandRawMean d M.gamma (ell + (k₀ : ℤ)) k₀ +
             probeDeepBandTail M Q (ell + (k₀ : ℤ)) k₀ N omega) := hscaled
       _ = waveBandMean (probeDeepBandMeanAmplitude d) M.gamma k₀ +

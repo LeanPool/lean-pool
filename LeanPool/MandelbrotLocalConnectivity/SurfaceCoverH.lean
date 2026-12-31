@@ -98,7 +98,7 @@ lemma P_maps {i : ι} {z : ℂ} (hz : z ∈ S (Y.h i)) : Y.P i z ∈ Y.U \ ⋃ j
   (Y.P_cov i).choose hz
 lemma P_cont (i : ι) : ContinuousOn (Y.P i) (S (Y.h i)) := by
   obtain ⟨hm, hc⟩ := Y.P_cov i
-  exact continuousOn_iff_continuous_domRestrict.2 (continuous_subtype_val.comp hc.continuous)
+  exact continuousOn_iff_continuous_domRestrict.2 (continuous_subtypeVal.comp hc.continuous)
 lemma S₀ (i : ι) : S Y.t₀ ⊆ S (Y.h i / 2) := S_mono (Y.t₀_lt i).le
 lemma S₁ (i : ι) : S (Y.h i / 2) ⊆ S (Y.h i) := S_mono (by linarith [Y.h_pos i])
 lemma S₂ (i : ι) : S Y.t₀ ⊆ S (Y.h i) := (Y.S₀ i).trans (Y.S₁ i)
@@ -215,7 +215,7 @@ lemma Lf.isl (h : Y.Lf i φ) : ∃ I, Y.own I = i ∧ ∀ z ∈ S Y.t₀, φ z �
       (isOpen_iUnion fun J : { J // J ≠ I } => Y.ile_open J)
       (disjoint_left.2 fun x hx hx' => by
         obtain ⟨J, hJ⟩ := mem_iUnion.1 hx'
-        exact J.2 (Y.ile_disj _ _ _ hJ hx))
+        exact J.property (Y.ile_disj _ _ _ hJ hx))
       (by
         rintro _ ⟨z, hz, rfl⟩
         obtain ⟨J, -, h5⟩ := Y.ile_at i _ (h1 z hz)
@@ -304,11 +304,11 @@ lemma Lf.lift (h : Y.Lf i φ) {A : Type} [TopologicalSpace A] [SimplyConnectedSp
         C(A, ↥(Y.U \ ⋃ j, Y.K j)))
       a₀ ⟨z₀, hz⟩ (Subtype.ext (by change Y.P i z₀ = Y.G (f a₀); rw [← e, h.2 _ hz]))
   have h2' : ∀ a, Y.P i (g a) = Y.G (f a) := fun a => congrArg Subtype.val (congrFun h2 a)
-  refine ⟨fun a => g a, by fun_prop, fun a => (g a).2, fun a => ?_, congrArg Subtype.val h1⟩
+  refine ⟨fun a => g a, by fun_prop, fun a => (g a).property, fun a => ?_, congrArg Subtype.val h1⟩
   have :=
     Surf.lift_unique Y.cov (isPreconnected_univ (α := A)) (g₁ := fun a => φ (g a)) (g₂ := f)
-      (h.1.comp_continuous (by fun_prop) fun a => (g a).2).continuousOn hf.continuousOn
-      (fun a _ => (h.2 _ (g a).2).trans (h2' a)) (fun _ _ => Y.off _) (mem_univ a₀)
+      (h.1.comp_continuous (by fun_prop) fun a => (g a).property).continuousOn hf.continuousOn
+      (fun a _ => (h.2 _ (g a).property).trans (h2' a)) (fun _ _ => Y.off _) (mem_univ a₀)
       (by rw [h1]; exact e)
   exact this (mem_univ a)
 

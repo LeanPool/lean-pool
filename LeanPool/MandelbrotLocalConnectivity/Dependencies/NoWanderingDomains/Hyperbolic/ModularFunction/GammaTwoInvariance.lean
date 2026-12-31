@@ -105,7 +105,7 @@ theorem modularLambdaH_S_T_neg_two_S_smul (τ : UpperHalfPlane) :
         (((ModularGroup.S * ModularGroup.T ^ (-2 : ℤ) * ModularGroup.S)
           • τ : UpperHalfPlane) : ℂ)
       = modularLambdaH (τ : ℂ) := by
-  have hτ_im : 0 < (τ : ℂ).im := τ.2
+  have hτ_im : 0 < (τ : ℂ).im := τ.coe_im_pos
   have hτ_ne : (τ : ℂ) ≠ 0 := fun h => by rw [h] at hτ_im; exact lt_irrefl 0 hτ_im
   have h_2τp1_ne : (2 * (τ : ℂ) + 1) ≠ 0 := by
     have h_im_eq : (2 * (τ : ℂ) + 1).im = 2 * (τ : ℂ).im := by
@@ -740,7 +740,7 @@ theorem gamma_two_fixed_point_implies_pm_one
   have h_c_even : (2 : ℤ) ∣ c :=
     (ZMod.intCast_zmod_eq_zero_iff_dvd c 2).mp (by exact_mod_cast hc_zmod)
   -- Imaginary part of τ.
-  have h_im_pos : 0 < (τ : ℂ).im := τ.2
+  have h_im_pos : 0 < (τ : ℂ).im := τ.coe_im_pos
   have h_im_ne : (τ : ℂ).im ≠ 0 := ne_of_gt h_im_pos
   -- Möbius form of the fixed-point equation.
   have h_fixed_coe : ((γ • τ : UpperHalfPlane) : ℂ) = (τ : ℂ) := by rw [h_fixed]
@@ -984,10 +984,10 @@ theorem gamma_two_smul_entry_bound
   have hImL : IsCompact ((fun z : UpperHalfPlane => (z : ℂ).im) '' L) :=
     hL.image (by fun_prop)
   obtain ⟨ε_K, ⟨z_K, hz_K_in, hz_K_im⟩, hε_K_min⟩ := hImK.exists_isLeast (hK_ne.image _)
-  have hε_K_pos : 0 < ε_K := hz_K_im ▸ z_K.2
+  have hε_K_pos : 0 < ε_K := hz_K_im ▸ z_K.coe_im_pos
   obtain ⟨M_K, hM_K⟩ := hImK.bddAbove
   obtain ⟨ε_L, ⟨z_L, hz_L_in, hz_L_im⟩, hε_L_min⟩ := hImL.exists_isLeast (hL_ne.image _)
-  have hε_L_pos : 0 < ε_L := hz_L_im ▸ z_L.2
+  have hε_L_pos : 0 < ε_L := hz_L_im ▸ z_L.coe_im_pos
   have hKC : IsCompact ((fun z : UpperHalfPlane => (z : ℂ)) '' K) :=
     hK.image UpperHalfPlane.continuous_coe
   have hLC : IsCompact ((fun z : UpperHalfPlane => (z : ℂ)) '' L) :=
@@ -1014,9 +1014,9 @@ theorem gamma_two_smul_entry_bound
   -- Per-γ bounds at the witness z.
   have hz_im_ge : ε_K ≤ (z : ℂ).im := hε_K_min ⟨z, hz_K, rfl⟩
   have hz_im_le : (z : ℂ).im ≤ M_K := hM_K ⟨z, hz_K, rfl⟩
-  have hz_im_pos : 0 < (z : ℂ).im := z.2
+  have hz_im_pos : 0 < (z : ℂ).im := z.coe_im_pos
   have hγz_im_ge : ε_L ≤ (γ • z : UpperHalfPlane).im := hε_L_min ⟨γ • z, h_γz_L, rfl⟩
-  have hγz_im_pos : 0 < (γ • z : UpperHalfPlane).im := (γ • z).2
+  have hγz_im_pos : 0 < (γ • z : UpperHalfPlane).im := (γ • z).coe_im_pos
   have hz_re_le : |(z : ℂ).re| ≤ R_K := by
     have h := hR_K ⟨z, hz_K, rfl⟩
     rw [Metric.mem_closedBall, dist_zero_right] at h

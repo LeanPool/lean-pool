@@ -68,7 +68,7 @@ structure PlaneGraphRealization (K : LocallyFiniteTriangleComplex S) where
     IsClosed (Set.range fun p ↦ (⟨map p, map_mem_region p⟩ : region))
   /-- Edge images are locally finite in the open perturbation region. -/
   edgeLocallyFinite : LocallyFinite fun e : K.Edge ↦
-    {q : region | q.1 ∈ map '' {p : K.support | p.1 ∈ K.edgeCarrier e}}
+    {q : region | q.val ∈ map '' {p : K.support | p.val ∈ K.edgeCarrier e}}
 
 namespace PlaneGraphRealization
 
@@ -104,9 +104,9 @@ def withApproximationControls
 
 /-- Include an edge point into the whole support. -/
 def edgeToSupport (e : K.Edge) (p : K.edgeCarrier e) : K.support :=
-  ⟨p.1, by
+  ⟨p.val, by
     apply Set.mem_iUnion.mpr
-    exact ⟨K.edgeFace e, K.edgeCarrier_subset_faceCarrier e p.2⟩⟩
+    exact ⟨K.edgeFace e, K.edgeCarrier_subset_faceCarrier e p.property⟩⟩
 
 /-- The image of a global vertex in chart coordinates. -/
 noncomputable def vertexImage (v : K.Vertex) : Plane :=
@@ -114,14 +114,14 @@ noncomputable def vertexImage (v : K.Vertex) : Plane :=
 
 /-- The image of an edge carrier in chart coordinates. -/
 def edgeImage (e : K.Edge) : Set Plane :=
-  G.map '' {p : K.support | p.1 ∈ K.edgeCarrier e}
+  G.map '' {p : K.support | p.val ∈ K.edgeCarrier e}
 
 theorem edgeImage_eq_structure_family (e : K.Edge) :
-    G.edgeImage e = G.map '' {p : K.support | p.1 ∈ K.edgeCarrier e} := rfl
+    G.edgeImage e = G.map '' {p : K.support | p.val ∈ K.edgeCarrier e} := rfl
 
 /-- One edge image regarded as a subset of the open perturbation region. -/
 def edgeImageInRange (e : K.Edge) : Set G.region :=
-  {q | q.1 ∈ G.edgeImage e}
+  {q | q.val ∈ G.edgeImage e}
 
 theorem locallyFinite_edgeImages : LocallyFinite G.edgeImageInRange := by
   exact G.edgeLocallyFinite
@@ -145,7 +145,7 @@ private theorem isClosed_union_compl_of_isClosed_preimage
   · rintro ⟨y, hy, rfl⟩ h
     rcases h with hA | hV
     · exact hy hA
-    · exact hV y.2
+    · exact hV y.property
 
 /-- A compact ambient set contained in a subspace remains compact when regarded as a set in that
 subspace. -/
@@ -153,18 +153,18 @@ theorem isCompact_preimage_subtypeVal_of_subset
     {X : Type*} [TopologicalSpace X] {V C : Set X}
     (hC : IsCompact C) (hCV : C ⊆ V) :
     IsCompact ((↑) ⁻¹' C : Set V) := by
-  let f : C → V := fun x ↦ ⟨x.1, hCV x.2⟩
+  let f : C → V := fun x ↦ ⟨x.val, hCV x.property⟩
   let : CompactSpace C := isCompact_iff_compactSpace.mp hC
   have hf : Continuous f := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
   have hrange : Set.range f = ((↑) ⁻¹' C : Set V) := by
     ext x
     constructor
     · rintro ⟨y, rfl⟩
-      exact y.2
+      exact y.property
     · intro hx
-      exact ⟨⟨x.1, hx⟩, Subtype.ext rfl⟩
+      exact ⟨⟨x.val, hx⟩, Subtype.ext rfl⟩
   rw [← hrange]
   exact isCompact_range hf
 
@@ -214,21 +214,21 @@ theorem vertexImage_injective : Function.Injective G.vertexImage := by
 theorem continuous_edgeToSupport (e : K.Edge) :
     Continuous (edgeToSupport (K := K) e) := by
   apply Continuous.subtype_mk
-  exact continuous_subtype_val
+  exact continuous_subtypeVal
 
 theorem isEmbedding_edgeToSupport (e : K.Edge) :
     _root_.Topology.IsEmbedding (edgeToSupport (K := K) e) := by
   exact _root_.Topology.IsEmbedding.subtypeVal.codRestrict _ _
 
 theorem isCompact_edgeImage (e : K.Edge) : IsCompact (G.edgeImage e) := by
-  have hcarrier : {p : K.support | p.1 ∈ K.edgeCarrier e} =
+  have hcarrier : {p : K.support | p.val ∈ K.edgeCarrier e} =
       Set.range (edgeToSupport (K := K) e) := by
     ext p
     constructor
     · intro hp
-      exact ⟨⟨p.1, hp⟩, Subtype.ext rfl⟩
+      exact ⟨⟨p.val, hp⟩, Subtype.ext rfl⟩
     · rintro ⟨q, rfl⟩
-      exact q.2
+      exact q.property
   rw [edgeImage, hcarrier]
   have himage : G.map '' Set.range (edgeToSupport (K := K) e) =
       Set.range (G.map ∘ edgeToSupport (K := K) e) := by
@@ -284,8 +284,8 @@ theorem range_chartEdgePath (e : K.Edge) :
          exact Set.mem_range_self r,
       rfl⟩
   · rintro y ⟨p, hp, rfl⟩
-    obtain ⟨r, hr⟩ : ∃ r, K.edgePath e r = p.1 := by
-      have hp' : p.1 ∈ Set.range (K.edgePath e) := by
+    obtain ⟨r, hr⟩ : ∃ r, K.edgePath e r = p.val := by
+      have hp' : p.val ∈ Set.range (K.edgePath e) := by
         rw [K.range_edgePath e]
         exact hp
       exact hp'
@@ -318,7 +318,7 @@ theorem chartEdgePath_one (e : K.Edge) :
   exact K.edgePath_one e
 
 theorem vertexImage_mem_edgeImage_iff (v : K.Vertex) (e : K.Edge) :
-    G.vertexImage v ∈ G.edgeImage e ↔ v ∈ e.1 := by
+    G.vertexImage v ∈ G.edgeImage e ↔ v ∈ e.val := by
   constructor
   · rintro ⟨p, hpEdge, hp⟩
     have hsource :
@@ -326,7 +326,7 @@ theorem vertexImage_mem_edgeImage_iff (v : K.Vertex) (e : K.Edge) :
           p := G.isEmbedding.injective hp.symm
     have : K.vertexPoint v ∈ K.edgeCarrier e := by
       have hval := congrArg Subtype.val hsource
-      change K.vertexPoint v = p.1 at hval
+      change K.vertexPoint v = p.val at hval
       rw [hval]
       exact hpEdge
     exact (K.vertexPoint_mem_edgeCarrier_iff v e).mp this
@@ -395,11 +395,11 @@ end EdgeBrokenLineApproximation
 /-- Exact charted intersection of two distinct abstract edges. -/
 theorem edgeImage_inter_eq_sharedVertices {e d : K.Edge} (hed : e ≠ d) :
     G.edgeImage e ∩ G.edgeImage d =
-      {p | ∃ v : K.Vertex, v ∈ e.1 ∧ v ∈ d.1 ∧ p = G.vertexImage v} := by
+      {p | ∃ v : K.Vertex, v ∈ e.val ∧ v ∈ d.val ∧ p = G.vertexImage v} := by
   apply Set.Subset.antisymm
   · rintro p ⟨⟨q, hqe, hqp⟩, ⟨r, hrd, hrp⟩⟩
     have hqr : q = r := G.isEmbedding.injective (hqp.trans hrp.symm)
-    have hqBoth : q.1 ∈ K.edgeCarrier e ∩ K.edgeCarrier d := by
+    have hqBoth : q.val ∈ K.edgeCarrier e ∩ K.edgeCarrier d := by
       refine ⟨hqe, ?_⟩
       exact congrArg Subtype.val hqr ▸ hrd
     rw [K.edgeCarrier_inter_eq_sharedVertices hed] at hqBoth
@@ -417,21 +417,21 @@ theorem edgeImage_inter_eq_sharedVertices {e d : K.Edge} (hed : e ≠ d) :
 
 /-- The union of edge images not incident to `v`. -/
 def nonincidentEdgeImage (v : K.Vertex) : Set Plane :=
-  (⋃ e : {e : K.Edge // v ∉ e.1}, G.edgeImage e.1) ∪ G.regionᶜ
+  (⋃ e : {e : K.Edge // v ∉ e.val}, G.edgeImage e.val) ∪ G.regionᶜ
 
 theorem isClosed_nonincidentEdgeImage (v : K.Vertex) :
     IsClosed (G.nonincidentEdgeImage v) := by
-  let A := ⋃ e : {e : K.Edge // v ∉ e.1}, G.edgeImage e.1
+  let A := ⋃ e : {e : K.Edge // v ∉ e.val}, G.edgeImage e.val
   apply isClosed_union_compl_of_isClosed_preimage G.regionOpen
   have hlocal : LocallyFinite
-      (fun e : {e : K.Edge // v ∉ e.1} ↦ G.edgeImageInRange e.1) :=
+      (fun e : {e : K.Edge // v ∉ e.val} ↦ G.edgeImageInRange e.val) :=
     G.locallyFinite_edgeImages.comp_injective
-      (g := fun e : {e : K.Edge // v ∉ e.1} ↦ e.1) Subtype.val_injective
+      (g := fun e : {e : K.Edge // v ∉ e.val} ↦ e.val) Subtype.val_injective
   have hclosed : IsClosed
-      (⋃ e : {e : K.Edge // v ∉ e.1}, G.edgeImageInRange e.1) := by
+      (⋃ e : {e : K.Edge // v ∉ e.val}, G.edgeImageInRange e.val) := by
     apply hlocal.isClosed_iUnion
     intro e
-    exact (G.isClosed_edgeImage e.1).preimage continuous_subtype_val
+    exact (G.isClosed_edgeImage e.val).preimage continuous_subtypeVal
   convert hclosed using 1
   ext p
   simp only [edgeImageInRange, Set.mem_preimage, Set.mem_iUnion, Set.mem_ofPred_eq]
@@ -441,7 +441,7 @@ theorem vertexImage_not_mem_nonincidentEdgeImage (v : K.Vertex) :
   intro hv
   rcases hv with hv | hv
   · obtain ⟨e, hve⟩ := Set.mem_iUnion.mp hv
-    exact e.2 ((G.vertexImage_mem_edgeImage_iff v e.1).mp hve)
+    exact e.property ((G.vertexImage_mem_edgeImage_iff v e.val).mp hve)
   · exact hv (G.map_mem_region
       ⟨K.vertexPoint v, K.vertexPoint_mem_support v⟩)
 
@@ -451,7 +451,7 @@ noncomputable def vertexImageCarrier (v : K.Vertex) : Set Plane :=
 
 /-- A singleton vertex image in the open chart range. -/
 def vertexImageCarrierInRange (v : K.Vertex) : Set G.region :=
-  {q | q.1 ∈ G.vertexImageCarrier v}
+  {q | q.val ∈ G.vertexImageCarrier v}
 
 /-- Local finiteness of vertex images transported to the chart plane.  It follows from edge
 local finiteness because every vertex belongs to an edge of one of its triangular faces. -/
@@ -460,16 +460,16 @@ theorem locallyFinite_vertexImages : LocallyFinite G.vertexImageCarrierInRange :
   obtain ⟨U, hUx, hfinite⟩ := G.locallyFinite_edgeImages x
   refine ⟨U, hUx, ?_⟩
   let E : Set K.Edge := {e | (G.edgeImageInRange e ∩ U).Nonempty}
-  let V : Set K.Vertex := ⋃ e ∈ E, (e.1 : Set K.Vertex)
-  have hVfinite : V.Finite := hfinite.biUnion fun e _ ↦ e.1.finite_toSet
+  let V : Set K.Vertex := ⋃ e ∈ E, (e.val : Set K.Vertex)
+  have hVfinite : V.Finite := hfinite.biUnion fun e _ ↦ e.val.finite_toSet
   apply hVfinite.subset
   intro v hv
   obtain ⟨p, hpv, hpU⟩ := hv
-  have hp : p.1 = G.vertexImage v := hpv
+  have hp : p.val = G.vertexImage v := hpv
   obtain ⟨f, hfv⟩ := K.vertex_used v
   have hfcard := K.faceVertices_card f
   have hrest : (K.faceVertices f).erase v |>.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro hempty
     have hsub : K.faceVertices f ⊆ {v} := by
       intro w hw
@@ -496,7 +496,7 @@ theorem locallyFinite_vertexImages : LocallyFinite G.vertexImageCarrierInRange :
   apply Set.mem_iUnion₂.mpr
   refine ⟨e, ?_, ?_⟩
   · refine ⟨p, ?_, hpU⟩
-    change p.1 ∈ G.edgeImage e
+    change p.val ∈ G.edgeImage e
     rw [hp]
     exact (G.vertexImage_mem_edgeImage_iff v e).mpr (by simp [e, e0])
   · simp [e, e0]
@@ -505,7 +505,7 @@ theorem locallyFinite_vertexImages : LocallyFinite G.vertexImageCarrierInRange :
 theorem exists_vertex_ne (v : K.Vertex) : ∃ w : K.Vertex, w ≠ v := by
   obtain ⟨f, hfv⟩ := K.vertex_used v
   have hrest : ((K.faceVertices f).erase v).Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro hempty
     have hsub : K.faceVertices f ⊆ {v} := by
       intro w hw
@@ -522,23 +522,23 @@ theorem exists_vertex_ne (v : K.Vertex) : ∃ w : K.Vertex, w ≠ v := by
 
 /-- The chart images of all vertices other than `v`. -/
 noncomputable def otherVertexImages (v : K.Vertex) : Set Plane :=
-  (⋃ w : {w : K.Vertex // w ≠ v}, G.vertexImageCarrier w.1) ∪
+  (⋃ w : {w : K.Vertex // w ≠ v}, G.vertexImageCarrier w.val) ∪
     G.regionᶜ
 
 theorem isClosed_otherVertexImages (v : K.Vertex) :
     IsClosed (G.otherVertexImages v) := by
   apply isClosed_union_compl_of_isClosed_preimage G.regionOpen
   have hlocal : LocallyFinite
-      (fun w : {w : K.Vertex // w ≠ v} ↦ G.vertexImageCarrierInRange w.1) :=
+      (fun w : {w : K.Vertex // w ≠ v} ↦ G.vertexImageCarrierInRange w.val) :=
     G.locallyFinite_vertexImages.comp_injective
-      (g := fun w : {w : K.Vertex // w ≠ v} ↦ w.1) Subtype.val_injective
+      (g := fun w : {w : K.Vertex // w ≠ v} ↦ w.val) Subtype.val_injective
   have hclosed : IsClosed
-      (⋃ w : {w : K.Vertex // w ≠ v}, G.vertexImageCarrierInRange w.1) := by
+      (⋃ w : {w : K.Vertex // w ≠ v}, G.vertexImageCarrierInRange w.val) := by
     apply hlocal.isClosed_iUnion
     intro w
     have hwclosed :=
-      ((isClosed_singleton : IsClosed ({G.vertexImage w.1} : Set Plane)).preimage
-        (continuous_subtype_val : Continuous
+      ((isClosed_singleton : IsClosed ({G.vertexImage w.val} : Set Plane)).preimage
+        (continuous_subtypeVal : Continuous
           (Subtype.val : G.region → Plane)))
     convert hwclosed using 1
     ext q
@@ -552,10 +552,10 @@ theorem vertexImage_not_mem_otherVertexImages (v : K.Vertex) :
   intro hv
   rcases hv with hv | hv
   · obtain ⟨w, hw⟩ := Set.mem_iUnion.mp hv
-    have hImage : G.vertexImage v = G.vertexImage w.1 := by
+    have hImage : G.vertexImage v = G.vertexImage w.val := by
       simpa [vertexImageCarrier] using hw
-    have hvw : v = w.1 := G.vertexImage_injective hImage
-    exact w.2 hvw.symm
+    have hvw : v = w.val := G.vertexImage_injective hImage
+    exact w.property hvw.symm
   · exact hv (G.map_mem_region
       ⟨K.vertexPoint v, K.vertexPoint_mem_support v⟩)
 
@@ -629,7 +629,7 @@ noncomputable def vertexDisk (v : K.Vertex) : Set Plane :=
 
 /-- A selected vertex disk, restricted to the open chart range. -/
 def vertexDiskInRange (v : K.Vertex) : Set G.region :=
-  {p | p.1 ∈ G.vertexDisk v}
+  {p | p.val ∈ G.vertexDisk v}
 
 theorem disjoint_vertexDisk_vertexObstacle (v : K.Vertex) :
     Disjoint (G.vertexDisk v) (G.vertexObstacle v) := by
@@ -687,21 +687,21 @@ theorem disjoint_vertexDisks {v w : K.Vertex} (hvw : v ≠ w) :
 theorem locallyFinite_vertexDisks : LocallyFinite G.vertexDiskInRange := by
   intro x
   by_cases hcomp : G.regionᶜ.Nonempty
-  · let d := Metric.infDist x.1 G.regionᶜ
+  · let d := Metric.infDist x.val G.regionᶜ
     have hd : 0 < d := by
       apply (G.regionOpen.isClosed_compl.notMem_iff_infDist_pos hcomp).mp
-      simpa only [Set.mem_compl_iff, not_not] using x.2
+      simpa only [Set.mem_compl_iff, not_not] using x.property
     let U : Set G.region :=
-      {p | p.1 ∈ Metric.ball x.1 (d / 8)}
-    refine ⟨U, continuous_subtype_val.continuousAt
-      (Metric.ball_mem_nhds x.1 (div_pos hd (by norm_num))), ?_⟩
-    let C : Set Plane := Metric.closedBall x.1 (d / 2)
+      {p | p.val ∈ Metric.ball x.val (d / 8)}
+    refine ⟨U, continuous_subtypeVal.continuousAt
+      (Metric.ball_mem_nhds x.val (div_pos hd (by norm_num))), ?_⟩
+    let C : Set Plane := Metric.closedBall x.val (d / 2)
     have hCV : C ⊆ G.region := by
       intro z hz
       by_contra hzV
       have hzVc : z ∈ G.regionᶜ := hzV
-      have hle := Metric.infDist_le_dist_of_mem (x := x.1) hzVc
-      have hzdist : dist x.1 z ≤ d / 2 := by
+      have hle := Metric.infDist_le_dist_of_mem (x := x.val) hzVc
+      have hzdist : dist x.val z ≤ d / 2 := by
         simpa only [C, dist_comm] using (Metric.mem_closedBall.mp hz)
       dsimp only [d] at hd hle hzdist
       linarith
@@ -726,20 +726,20 @@ theorem locallyFinite_vertexDisks : LocallyFinite G.vertexDiskInRange := by
           apply Set.mem_union_left
           apply Set.mem_union_right
           exact hz
-    have hpCenter : dist (G.vertexImage v) x.1 ≤ d / 2 := by
-      have hpc : dist (G.vertexImage v) p.1 ≤ G.vertexIsolationRadius v := by
+    have hpCenter : dist (G.vertexImage v) x.val ≤ d / 2 := by
+      have hpc : dist (G.vertexImage v) p.val ≤ G.vertexIsolationRadius v := by
         simpa only [vertexDiskInRange, vertexDisk, Set.mem_ofPred_eq,
           Metric.mem_closedBall, dist_comm] using hpDisk
-      have hpx : dist p.1 x.1 < d / 8 := Metric.mem_ball.mp hpU
+      have hpx : dist p.val x.val < d / 8 := Metric.mem_ball.mp hpU
       have hinf : Metric.infDist (G.vertexImage v) G.regionᶜ ≤
-          d + dist (G.vertexImage v) x.1 := by
+          d + dist (G.vertexImage v) x.val := by
         exact Metric.infDist_le_infDist_add_dist
-      have hmain : dist (G.vertexImage v) x.1 <
-          (d + dist (G.vertexImage v) x.1) / 4 + d / 8 := calc
-        dist (G.vertexImage v) x.1 ≤
-            dist (G.vertexImage v) p.1 + dist p.1 x.1 := dist_triangle _ _ _
+      have hmain : dist (G.vertexImage v) x.val <
+          (d + dist (G.vertexImage v) x.val) / 4 + d / 8 := calc
+        dist (G.vertexImage v) x.val ≤
+            dist (G.vertexImage v) p.val + dist p.val x.val := dist_triangle _ _ _
         _ < G.vertexIsolationRadius v + d / 8 := add_lt_add_of_le_of_lt hpc hpx
-        _ ≤ (d + dist (G.vertexImage v) x.1) / 4 + d / 8 := by
+        _ ≤ (d + dist (G.vertexImage v) x.val) / 4 + d / 8 := by
           gcongr
           exact hrComp.trans (div_le_div_of_nonneg_right hinf (by norm_num))
       linarith
@@ -752,10 +752,10 @@ theorem locallyFinite_vertexDisks : LocallyFinite G.vertexDiskInRange := by
       intro z
       by_contra hz
       exact hcomp ⟨z, hz⟩
-    let U : Set G.region := {p | p.1 ∈ Metric.ball x.1 1}
-    refine ⟨U, continuous_subtype_val.continuousAt
-      (Metric.ball_mem_nhds x.1 (by norm_num)), ?_⟩
-    let C : Set Plane := Metric.closedBall x.1 2
+    let U : Set G.region := {p | p.val ∈ Metric.ball x.val 1}
+    refine ⟨U, continuous_subtypeVal.continuousAt
+      (Metric.ball_mem_nhds x.val (by norm_num)), ?_⟩
+    let C : Set Plane := Metric.closedBall x.val 2
     have hCV : C ⊆ G.region := by rw [hV]; exact Set.subset_univ _
     have hCcompact : IsCompact ((↑) ⁻¹' C : Set G.region) :=
       isCompact_preimage_subtypeVal_of_subset (isCompact_closedBall _ _) hCV
@@ -765,15 +765,15 @@ theorem locallyFinite_vertexDisks : LocallyFinite G.vertexDiskInRange := by
     obtain ⟨p, hpDisk, hpU⟩ := hv
     let c : G.region := ⟨G.vertexImage v,
       G.map_mem_region ⟨K.vertexPoint v, K.vertexPoint_mem_support v⟩⟩
-    have hpCenter : dist (G.vertexImage v) x.1 ≤ 2 := by
-      have hpc : dist (G.vertexImage v) p.1 ≤ G.vertexIsolationRadius v := by
+    have hpCenter : dist (G.vertexImage v) x.val ≤ 2 := by
+      have hpc : dist (G.vertexImage v) p.val ≤ G.vertexIsolationRadius v := by
         simpa only [vertexDiskInRange, vertexDisk, Set.mem_ofPred_eq,
           Metric.mem_closedBall, dist_comm] using hpDisk
-      have hpx : dist p.1 x.1 < 1 := Metric.mem_ball.mp hpU
-      have hmain : dist (G.vertexImage v) x.1 <
+      have hpx : dist p.val x.val < 1 := Metric.mem_ball.mp hpU
+      have hmain : dist (G.vertexImage v) x.val <
           G.vertexIsolationRadius v + 1 := calc
-        dist (G.vertexImage v) x.1 ≤
-            dist (G.vertexImage v) p.1 + dist p.1 x.1 := dist_triangle _ _ _
+        dist (G.vertexImage v) x.val ≤
+            dist (G.vertexImage v) p.val + dist p.val x.val := dist_triangle _ _ _
         _ < G.vertexIsolationRadius v + 1 := add_lt_add_of_le_of_lt hpc hpx
       linarith [G.vertexIsolationRadius_le_one v]
     refine ⟨c, ?_, hpCenter⟩
@@ -814,7 +814,7 @@ theorem edgeCentralCarrier_nonempty (e : K.Edge) :
   have hUV : Disjoint U V :=
     (G.disjoint_vertexDisks (K.edgeFirst_ne_edgeSecond e)).mono
       Metric.ball_subset_closedBall Metric.ball_subset_closedBall
-  apply Set.nonempty_iff_ne_empty.mpr
+  rw [← Set.ne_empty_iff_nonempty]
   intro hcentral
   have hcover : G.edgeImage e ⊆ U ∪ V := by
     intro p hp
@@ -836,7 +836,7 @@ theorem edgeCentralCarrier_nonempty (e : K.Edge) :
   exact Set.disjoint_left.mp hUV hpU hpV
 
 theorem vertexImage_mem_edgeEndpointNeighborhood {e : K.Edge} {v : K.Vertex}
-    (hve : v ∈ e.1) : G.vertexImage v ∈ G.edgeEndpointNeighborhood e := by
+    (hve : v ∈ e.val) : G.vertexImage v ∈ G.edgeEndpointNeighborhood e := by
   rw [K.edge_eq_pair e] at hve
   simp only [Finset.mem_insert, Finset.mem_singleton] at hve
   rcases hve with rfl | rfl
@@ -856,7 +856,7 @@ theorem disjoint_edgeCentralCarriers {e d : K.Edge} (hed : e ≠ d) :
 
 /-- A central edge carrier in the open chart range. -/
 def edgeCentralCarrierInRange (e : K.Edge) : Set G.region :=
-  {p | p.1 ∈ G.edgeCentralCarrier e}
+  {p | p.val ∈ G.edgeCentralCarrier e}
 
 theorem locallyFinite_edgeCentralCarriers :
     LocallyFinite G.edgeCentralCarrierInRange := by
@@ -866,22 +866,22 @@ theorem locallyFinite_edgeCentralCarriers :
 
 /-- The closed union of all central edge carriers other than `e`. -/
 noncomputable def otherEdgeCentralCarriers (e : K.Edge) : Set Plane :=
-  (⋃ d : {d : K.Edge // d ≠ e}, G.edgeCentralCarrier d.1) ∪
+  (⋃ d : {d : K.Edge // d ≠ e}, G.edgeCentralCarrier d.val) ∪
     G.regionᶜ
 
 theorem isClosed_otherEdgeCentralCarriers (e : K.Edge) :
     IsClosed (G.otherEdgeCentralCarriers e) := by
   apply isClosed_union_compl_of_isClosed_preimage G.regionOpen
   have hlocal : LocallyFinite
-      (fun d : {d : K.Edge // d ≠ e} ↦ G.edgeCentralCarrierInRange d.1) :=
+      (fun d : {d : K.Edge // d ≠ e} ↦ G.edgeCentralCarrierInRange d.val) :=
     G.locallyFinite_edgeCentralCarriers.comp_injective
-      (g := fun d : {d : K.Edge // d ≠ e} ↦ d.1) Subtype.val_injective
+      (g := fun d : {d : K.Edge // d ≠ e} ↦ d.val) Subtype.val_injective
   have hclosed : IsClosed
-      (⋃ d : {d : K.Edge // d ≠ e}, G.edgeCentralCarrierInRange d.1) := by
+      (⋃ d : {d : K.Edge // d ≠ e}, G.edgeCentralCarrierInRange d.val) := by
     apply hlocal.isClosed_iUnion
     intro d
-    exact (G.isClosed_edgeCentralCarrier d.1).preimage
-      (continuous_subtype_val : Continuous (Subtype.val : G.region → Plane))
+    exact (G.isClosed_edgeCentralCarrier d.val).preimage
+      (continuous_subtypeVal : Continuous (Subtype.val : G.region → Plane))
   convert hclosed using 1
   ext p
   simp only [edgeCentralCarrierInRange, Set.mem_preimage, Set.mem_iUnion, Set.mem_ofPred_eq]
@@ -892,29 +892,29 @@ theorem disjoint_edgeCentralCarrier_other (e : K.Edge) :
   intro p hpE hpOther
   rcases hpOther with hpOther | hpOther
   · obtain ⟨d, hpD⟩ := Set.mem_iUnion.mp hpOther
-    exact Set.disjoint_left.mp (G.disjoint_edgeCentralCarriers d.2.symm) hpE hpD
+    exact Set.disjoint_left.mp (G.disjoint_edgeCentralCarriers d.property.symm) hpE hpD
   · exact hpOther (by
       obtain ⟨q, hq, rfl⟩ := hpE.1
       exact G.map_mem_region q)
 
 /-- The locally finite union of vertex disks not incident to a fixed edge. -/
 noncomputable def nonincidentVertexDisks (e : K.Edge) : Set Plane :=
-  (⋃ v : {v : K.Vertex // v ∉ e.1}, G.vertexDisk v.1) ∪
+  (⋃ v : {v : K.Vertex // v ∉ e.val}, G.vertexDisk v.val) ∪
     G.regionᶜ
 
 theorem isClosed_nonincidentVertexDisks (e : K.Edge) :
     IsClosed (G.nonincidentVertexDisks e) := by
   apply isClosed_union_compl_of_isClosed_preimage G.regionOpen
   have hlocal : LocallyFinite
-      (fun v : {v : K.Vertex // v ∉ e.1} ↦ G.vertexDiskInRange v.1) :=
+      (fun v : {v : K.Vertex // v ∉ e.val} ↦ G.vertexDiskInRange v.val) :=
     G.locallyFinite_vertexDisks.comp_injective
-      (g := fun v : {v : K.Vertex // v ∉ e.1} ↦ v.1) Subtype.val_injective
+      (g := fun v : {v : K.Vertex // v ∉ e.val} ↦ v.val) Subtype.val_injective
   have hclosed : IsClosed
-      (⋃ v : {v : K.Vertex // v ∉ e.1}, G.vertexDiskInRange v.1) := by
+      (⋃ v : {v : K.Vertex // v ∉ e.val}, G.vertexDiskInRange v.val) := by
     apply hlocal.isClosed_iUnion
     intro v
     exact Metric.isClosed_closedBall.preimage
-      (continuous_subtype_val : Continuous (Subtype.val : G.region → Plane))
+      (continuous_subtypeVal : Continuous (Subtype.val : G.region → Plane))
   convert hclosed using 1
   ext p
   simp only [vertexDiskInRange, Set.mem_preimage, Set.mem_iUnion, Set.mem_ofPred_eq]
@@ -925,11 +925,11 @@ theorem disjoint_edgeCentralCarrier_nonincidentVertexDisks (e : K.Edge) :
   intro p hpEdge hpVertices
   rcases hpVertices with hpVertices | hpVertices
   · obtain ⟨v, hpDisk⟩ := Set.mem_iUnion.mp hpVertices
-    have hpNonincident : p ∈ G.nonincidentEdgeImage v.1 := by
+    have hpNonincident : p ∈ G.nonincidentEdgeImage v.val := by
       apply Set.mem_union_left
       apply Set.mem_iUnion.mpr
-      exact ⟨⟨e, v.2⟩, hpEdge.1⟩
-    exact Set.disjoint_left.mp (G.disjoint_vertexDisk_nonincidentEdgeImage v.1)
+      exact ⟨⟨e, v.property⟩, hpEdge.1⟩
+    exact Set.disjoint_left.mp (G.disjoint_vertexDisk_nonincidentEdgeImage v.val)
       hpDisk hpNonincident
   · exact hpVertices (by
       obtain ⟨q, hq, rfl⟩ := hpEdge.1
@@ -1022,7 +1022,7 @@ noncomputable def edgeCentralTube (e : K.Edge) : Set Plane :=
   Metric.thickening (G.centralTubeRadius e) (G.edgeCentralCarrier e)
 
 theorem disjoint_edgeCentralTube_nonincidentVertexDisk (e : K.Edge)
-    (v : K.Vertex) (hve : v ∉ e.1) :
+    (v : K.Vertex) (hve : v ∉ e.val) :
     Disjoint (G.edgeCentralTube e) (G.vertexDisk v) := by
   rw [Set.disjoint_left]
   intro z hzTube hzDisk
@@ -1063,7 +1063,7 @@ theorem disjoint_edgeCentralTubes {e d : K.Edge} (hed : e ≠ d) :
 
 /-- A central perturbation tube regarded as a subset of the open chart range. -/
 def edgeCentralTubeInRange (e : K.Edge) : Set G.region :=
-  {p | p.1 ∈ G.edgeCentralTube e}
+  {p | p.val ∈ G.edgeCentralTube e}
 
 theorem edgeCentralTube_subset_range (e : K.Edge) :
     G.edgeCentralTube e ⊆ G.region := by
@@ -1105,21 +1105,21 @@ theorem centralTubeRadius_le_quarter_infDist_compl (e : K.Edge)
 theorem locallyFinite_edgeCentralTubes : LocallyFinite G.edgeCentralTubeInRange := by
   intro x
   by_cases hcomp : G.regionᶜ.Nonempty
-  · let d := Metric.infDist x.1 G.regionᶜ
+  · let d := Metric.infDist x.val G.regionᶜ
     have hd : 0 < d := by
       apply (G.regionOpen.isClosed_compl.notMem_iff_infDist_pos hcomp).mp
-      simpa only [Set.mem_compl_iff, not_not] using x.2
+      simpa only [Set.mem_compl_iff, not_not] using x.property
     let U : Set G.region :=
-      {p | p.1 ∈ Metric.ball x.1 (d / 8)}
-    refine ⟨U, continuous_subtype_val.continuousAt
-      (Metric.ball_mem_nhds x.1 (div_pos hd (by norm_num))), ?_⟩
-    let C : Set Plane := Metric.closedBall x.1 (d / 2)
+      {p | p.val ∈ Metric.ball x.val (d / 8)}
+    refine ⟨U, continuous_subtypeVal.continuousAt
+      (Metric.ball_mem_nhds x.val (div_pos hd (by norm_num))), ?_⟩
+    let C : Set Plane := Metric.closedBall x.val (d / 2)
     have hCV : C ⊆ G.region := by
       intro z hz
       by_contra hzV
-      have hle := Metric.infDist_le_dist_of_mem (x := x.1)
+      have hle := Metric.infDist_le_dist_of_mem (x := x.val)
         (show z ∈ G.regionᶜ from hzV)
-      have hzdist : dist x.1 z ≤ d / 2 := by
+      have hzdist : dist x.val z ≤ d / 2 := by
         simpa only [C, dist_comm] using (Metric.mem_closedBall.mp hz)
       dsimp only [d] at hd hle hzdist
       linarith
@@ -1135,16 +1135,16 @@ theorem locallyFinite_edgeCentralTubes : LocallyFinite G.edgeCentralTubeInRange 
       obtain ⟨q, hq, rfl⟩ := hpCentral.1
       exact G.map_mem_region q⟩
     have hrComp := G.centralTubeRadius_le_quarter_infDist_compl e hcomp hpCentral
-    have hpCenter : dist p x.1 ≤ d / 2 := by
-      have hpz : dist p z.1 < G.centralTubeRadius e := by
+    have hpCenter : dist p x.val ≤ d / 2 := by
+      have hpz : dist p z.val < G.centralTubeRadius e := by
         simpa only [dist_comm] using hzp
-      have hzx : dist z.1 x.1 < d / 8 := Metric.mem_ball.mp hzU
+      have hzx : dist z.val x.val < d / 8 := Metric.mem_ball.mp hzU
       have hinf : Metric.infDist p G.regionᶜ ≤
-          d + dist p x.1 := Metric.infDist_le_infDist_add_dist
-      have hmain : dist p x.1 < (d + dist p x.1) / 4 + d / 8 := calc
-        dist p x.1 ≤ dist p z.1 + dist z.1 x.1 := dist_triangle _ _ _
+          d + dist p x.val := Metric.infDist_le_infDist_add_dist
+      have hmain : dist p x.val < (d + dist p x.val) / 4 + d / 8 := calc
+        dist p x.val ≤ dist p z.val + dist z.val x.val := dist_triangle _ _ _
         _ < G.centralTubeRadius e + d / 8 := add_lt_add hpz hzx
-        _ ≤ (d + dist p x.1) / 4 + d / 8 := by
+        _ ≤ (d + dist p x.val) / 4 + d / 8 := by
           gcongr
           exact hrComp.trans (div_le_div_of_nonneg_right hinf (by norm_num))
       linarith
@@ -1155,10 +1155,10 @@ theorem locallyFinite_edgeCentralTubes : LocallyFinite G.edgeCentralTubeInRange 
       intro z
       by_contra hz
       exact hcomp ⟨z, hz⟩
-    let U : Set G.region := {p | p.1 ∈ Metric.ball x.1 1}
-    refine ⟨U, continuous_subtype_val.continuousAt
-      (Metric.ball_mem_nhds x.1 (by norm_num)), ?_⟩
-    let C : Set Plane := Metric.closedBall x.1 2
+    let U : Set G.region := {p | p.val ∈ Metric.ball x.val 1}
+    refine ⟨U, continuous_subtypeVal.continuousAt
+      (Metric.ball_mem_nhds x.val (by norm_num)), ?_⟩
+    let C : Set Plane := Metric.closedBall x.val 2
     have hCV : C ⊆ G.region := by rw [hV]; exact Set.subset_univ _
     have hCcompact : IsCompact (((↑) ⁻¹' C : Set G.region)) :=
       isCompact_preimage_subtypeVal_of_subset (isCompact_closedBall _ _) hCV
@@ -1171,12 +1171,12 @@ theorem locallyFinite_edgeCentralTubes : LocallyFinite G.edgeCentralTubeInRange 
     let c : G.region := ⟨p, by
       obtain ⟨q, hq, rfl⟩ := hpCentral.1
       exact G.map_mem_region q⟩
-    have hpCenter : dist p x.1 ≤ 2 := by
-      have hpz : dist p z.1 < G.centralTubeRadius e := by
+    have hpCenter : dist p x.val ≤ 2 := by
+      have hpz : dist p z.val < G.centralTubeRadius e := by
         simpa only [dist_comm] using hzp
-      have hzx : dist z.1 x.1 < 1 := Metric.mem_ball.mp hzU
-      have hmain : dist p x.1 < G.centralTubeRadius e + 1 :=
-        (dist_triangle p z.1 x.1).trans_lt (add_lt_add hpz hzx)
+      have hzx : dist z.val x.val < 1 := Metric.mem_ball.mp hzU
+      have hmain : dist p x.val < G.centralTubeRadius e + 1 :=
+        (dist_triangle p z.val x.val).trans_lt (add_lt_add hpz hzx)
       linarith [G.centralTubeRadius_le_one e]
     exact ⟨c, hpCentral, hpCenter⟩
 
@@ -1564,9 +1564,9 @@ theorem exists_plArcParameterization_of_unitSegment
       exact PlaneComplex.card_le_two_of_cellCarrier_subset_face hs ht (hgraph t ht) hst
     source_vertex_mem := by
       intro v
-      change L.position v.1 ∈ (PlaneComplex.active L).support
+      change L.position v.val ∈ (PlaneComplex.active L).support
       rw [L.active_support]
-      exact v.2
+      exact v.property
     curve_eq := by intro t; simp [curve, planePoint]
     continuousOn := hcurveCont
     injectiveOn := hcurveInj
@@ -1741,9 +1741,9 @@ theorem exists_plArcParameterization {U : Set Plane} (B : BrokenLineData U)
       exact PlaneComplex.card_le_two_of_cellCarrier_subset_face hs ht (hSgraph t ht) hst
     source_vertex_mem := by
       intro v
-      change L.position v.1 ∈ (PlaneComplex.active L).support
+      change L.position v.val ∈ (PlaneComplex.active L).support
       rw [L.active_support]
-      exact v.2
+      exact v.property
     curve_eq := by intro t; rfl
     continuousOn := hcurveCont
     injectiveOn := hcurveInj
@@ -2239,7 +2239,7 @@ theorem disjoint_trimmedCarrier {d : K.Edge}
     A.trimmedCarrier_subset_resolvedCarrier B.trimmedCarrier_subset_resolvedCarrier
 
 theorem trimmedCarrier_avoids_nonincident (A : G.CentralPolygonalArc e)
-    (v : K.Vertex) (hve : v ∉ e.1) :
+    (v : K.Vertex) (hve : v ∉ e.val) :
     Disjoint (G.vertexDisk v) A.trimmedCarrier :=
   (G.disjoint_edgeCentralTube_nonincidentVertexDisk e v hve).symm.mono_right
     (A.trimmedCarrier_subset_resolvedCarrier.trans A.resolvedCarrier_subset)
@@ -2352,7 +2352,7 @@ theorem disjoint_leftSpoke_trimmedCarrier {d : K.Edge}
   rw [Set.disjoint_left]
   intro x hxSpoke hxTrim
   have hxDisk := A.leftSpoke_subset_vertexDisk hxSpoke
-  by_cases hv : K.edgeFirst e ∈ d.1
+  by_cases hv : K.edgeFirst e ∈ d.val
   · rw [K.edge_eq_pair d] at hv
     simp only [Finset.mem_insert, Finset.mem_singleton] at hv
     rcases hv with hv | hv
@@ -2393,7 +2393,7 @@ theorem disjoint_rightSpoke_trimmedCarrier {d : K.Edge}
   have hxDisk := A.rightSpoke_subset_vertexDisk hxSpoke
   have hxSpoke' : x ∈ segment ℝ (G.vertexImage (K.edgeSecond e)) A.rightEndpoint := by
     rwa [segment_symm]
-  by_cases hv : K.edgeSecond e ∈ d.1
+  by_cases hv : K.edgeSecond e ∈ d.val
   · rw [K.edge_eq_pair d] at hv
     simp only [Finset.mem_insert, Finset.mem_singleton] at hv
     rcases hv with hv | hv
@@ -2512,7 +2512,7 @@ theorem disjoint_interiorCarrier {d : K.Edge}
   · exact Set.disjoint_left.mp (A.disjoint_rightOpenSpoke_rightOpenSpoke (B := B) hed) hR hR'
 
 theorem completeCarrier_avoids_nonincident (A : G.CentralPolygonalArc e)
-    (v : K.Vertex) (hve : v ∉ e.1) :
+    (v : K.Vertex) (hve : v ∉ e.val) :
     Disjoint (G.vertexDisk v) A.completeCarrier := by
   have hvFirst : v ≠ K.edgeFirst e := fun heq => hve (heq ▸ K.edgeFirst_mem e)
   have hvSecond : v ≠ K.edgeSecond e := fun heq => hve (heq ▸ K.edgeSecond_mem e)
@@ -2527,7 +2527,7 @@ theorem completeCarrier_avoids_nonincident (A : G.CentralPolygonalArc e)
       hxDisk (A.rightSpoke_subset_vertexDisk hxRight)
 
 theorem vertex_mem_completeCarrier (A : G.CentralPolygonalArc e)
-    (v : K.Vertex) (hve : v ∈ e.1) :
+    (v : K.Vertex) (hve : v ∈ e.val) :
     G.vertexImage v ∈ A.completeCarrier := by
   rw [K.edge_eq_pair e] at hve
   simp only [Finset.mem_insert, Finset.mem_singleton] at hve
@@ -2539,7 +2539,7 @@ theorem vertex_mem_completeCarrier (A : G.CentralPolygonalArc e)
 theorem exists_shared_vertex_of_mem_completeCarriers {d : K.Edge}
     {B : G.CentralPolygonalArc d} (A : G.CentralPolygonalArc e) (hed : e ≠ d)
     {x : Plane} (hx : x ∈ A.completeCarrier) (hx' : x ∈ B.completeCarrier) :
-    ∃ v : K.Vertex, v ∈ (e.1 ∩ d.1 : Finset K.Vertex) ∧ x = G.vertexImage v := by
+    ∃ v : K.Vertex, v ∈ (e.val ∩ d.val : Finset K.Vertex) ∧ x = G.vertexImage v := by
   have hend : x = G.vertexImage (K.edgeFirst e) ∨
       x = G.vertexImage (K.edgeSecond e) ∨
       x = G.vertexImage (K.edgeFirst d) ∨ x = G.vertexImage (K.edgeSecond d) := by
@@ -2554,7 +2554,7 @@ theorem exists_shared_vertex_of_mem_completeCarriers {d : K.Edge}
     exact Set.disjoint_left.mp (A.disjoint_interiorCarrier (B := B) hed) hxInt hxInt'
   rcases hend with hfirst | hsecond | hfirst' | hsecond'
   · let v := K.edgeFirst e
-    have hvd : v ∈ d.1 := by
+    have hvd : v ∈ d.val := by
       by_contra hvd
       have hvDisk : G.vertexImage v ∈ G.vertexDisk v := by
         rw [vertexDisk]
@@ -2563,7 +2563,7 @@ theorem exists_shared_vertex_of_mem_completeCarriers {d : K.Edge}
         (hfirst.symm ▸ hvDisk) hx'
     exact ⟨v, Finset.mem_inter.mpr ⟨K.edgeFirst_mem e, hvd⟩, hfirst⟩
   · let v := K.edgeSecond e
-    have hvd : v ∈ d.1 := by
+    have hvd : v ∈ d.val := by
       by_contra hvd
       have hvDisk : G.vertexImage v ∈ G.vertexDisk v := by
         rw [vertexDisk]
@@ -2572,7 +2572,7 @@ theorem exists_shared_vertex_of_mem_completeCarriers {d : K.Edge}
         (hsecond.symm ▸ hvDisk) hx'
     exact ⟨v, Finset.mem_inter.mpr ⟨K.edgeSecond_mem e, hvd⟩, hsecond⟩
   · let v := K.edgeFirst d
-    have hve : v ∈ e.1 := by
+    have hve : v ∈ e.val := by
       by_contra hve
       have hvDisk : G.vertexImage v ∈ G.vertexDisk v := by
         rw [vertexDisk]
@@ -2581,7 +2581,7 @@ theorem exists_shared_vertex_of_mem_completeCarriers {d : K.Edge}
         (hfirst'.symm ▸ hvDisk) hx
     exact ⟨v, Finset.mem_inter.mpr ⟨hve, K.edgeFirst_mem d⟩, hfirst'⟩
   · let v := K.edgeSecond d
-    have hve : v ∈ e.1 := by
+    have hve : v ∈ e.val := by
       by_contra hve
       have hvDisk : G.vertexImage v ∈ G.vertexDisk v := by
         rw [vertexDisk]
@@ -2593,7 +2593,7 @@ theorem exists_shared_vertex_of_mem_completeCarriers {d : K.Edge}
 theorem completeCarrier_inter_eq_sharedVertices {d : K.Edge}
     {B : G.CentralPolygonalArc d} (A : G.CentralPolygonalArc e) (hed : e ≠ d) :
     A.completeCarrier ∩ B.completeCarrier =
-      {x | ∃ v : K.Vertex, v ∈ e.1 ∧ v ∈ d.1 ∧ x = G.vertexImage v} := by
+      {x | ∃ v : K.Vertex, v ∈ e.val ∧ v ∈ d.val ∧ x = G.vertexImage v} := by
   apply Set.Subset.antisymm
   · rintro x ⟨hx, hx'⟩
     obtain ⟨v, hv, rfl⟩ := A.exists_shared_vertex_of_mem_completeCarriers
@@ -2618,8 +2618,8 @@ theorem isCompact_edgeInSupport (e : K.Edge) :
 
 theorem edgeInSupport_nonempty (e : K.Edge) :
     (edgeInSupport (K := K) e).Nonempty := by
-  have he : e.1.Nonempty := Finset.card_pos.mp (by rw [e.2.1]; norm_num)
-  let v : {v // v ∈ e.1} := ⟨he.choose, he.choose_spec⟩
+  have he : e.val.Nonempty := Finset.card_pos.mp (by rw [e.property.1]; norm_num)
+  let v : {v // v ∈ e.val} := ⟨he.choose, he.choose_spec⟩
   let p : K.edgeCarrier e :=
     ⟨K.edgeMap e (stdSimplex.vertex v), Set.mem_range_self _⟩
   exact ⟨edgeToSupport (K := K) e p, Set.mem_range_self p⟩
@@ -2635,14 +2635,14 @@ theorem edgeInSupport_eq_preimage (e : K.Edge) :
   ext p
   constructor
   · rintro ⟨q, rfl⟩
-    exact q.2
+    exact q.property
   · intro hp
-    exact ⟨⟨p.1, hp⟩, Subtype.ext rfl⟩
+    exact ⟨⟨p.val, hp⟩, Subtype.ext rfl⟩
 
 theorem locallyFinite_edgeInSupport :
     LocallyFinite (edgeInSupport (K := K)) := by
   convert K.locallyFinite_edgeCarriers.preimage_continuous
-      (continuous_subtype_val : Continuous (Subtype.val : K.support → S)) using 1
+      (continuous_subtypeVal : Continuous (Subtype.val : K.support → S)) using 1
   funext e
   exact edgeInSupport_eq_preimage (K := K) e
 
@@ -2688,7 +2688,7 @@ noncomputable def ofIsOpenEmbedding (f : K.support → Plane)
       exact hpEdge
     · intro hq
       change e.symm q ∈ edgeInSupport (K := K) a at hq
-      change q.1 ∈ f '' {p : K.support | p.1 ∈ K.edgeCarrier a}
+      change q.val ∈ f '' {p : K.support | p.val ∈ K.edgeCarrier a}
       refine ⟨e.symm q, ?_, ?_⟩
       · rw [edgeInSupport_eq_preimage (K := K) a] at hq
         exact hq
@@ -2742,9 +2742,9 @@ theorem range_edgePathInSupport (e : K.Edge) :
     exact ⟨⟨K.edgePath e r, by rw [← K.range_edgePath e]; exact Set.mem_range_self r⟩,
       Subtype.ext rfl⟩
   · rintro p ⟨q, rfl⟩
-    have hq : q.1 ∈ Set.range (K.edgePath e) := by
+    have hq : q.val ∈ Set.range (K.edgePath e) := by
       rw [K.range_edgePath e]
-      exact q.2
+      exact q.property
     obtain ⟨r, hr⟩ := hq
     refine ⟨r, ?_⟩
     apply Subtype.ext
@@ -2784,7 +2784,7 @@ noncomputable def edgePathInSupportHomeomorph (e : K.Edge) :
 
 @[simp] theorem edgePathInSupportHomeomorph_apply (e : K.Edge)
     (r : Set.Icc (0 : ℝ) 1) :
-    ((G.edgePathInSupportHomeomorph e r).1 : K.support) =
+    ((G.edgePathInSupportHomeomorph e r).val : K.support) =
       edgePathInSupport (K := K) e r := rfl
 
 /-- The polygonal replacement map on one closed source edge. -/
@@ -2815,21 +2815,21 @@ theorem range_replacementEdgeMap (e : K.Edge) :
 
 theorem replacementEdgeMap_dist_lt_two_mul_edgeImage_diam (e : K.Edge)
     (p : edgeInSupport (K := K) e) :
-    dist (G.replacementEdgeMap e p) (G.map p.1) <
+    dist (G.replacementEdgeMap e p) (G.map p.val) <
       2 * Metric.diam (G.edgeImage e) := by
   apply (G.replacementArc e).dist_lt_two_mul_edgeImage_diam
   · rw [← G.range_replacementEdgeMap e]
     exact Set.mem_range_self p
-  · refine ⟨p.1, ?_, rfl⟩
-    change p.1.1 ∈ K.edgeCarrier e
-    let q : K.support := p.1
-    have hq : q ∈ edgeInSupport (K := K) e := p.2
+  · refine ⟨p.val, ?_, rfl⟩
+    change p.val.val ∈ K.edgeCarrier e
+    let q : K.support := p.val
+    have hq : q ∈ edgeInSupport (K := K) e := p.property
     have hq' : q ∈ Subtype.val ⁻¹' K.edgeCarrier e := by
       rw [← edgeInSupport_eq_preimage (K := K) e]
       exact hq
     exact hq'
 
-theorem replacementEdgeMap_vertex (e : K.Edge) (v : K.Vertex) (hve : v ∈ e.1) :
+theorem replacementEdgeMap_vertex (e : K.Edge) (v : K.Vertex) (hve : v ∈ e.val) :
     G.replacementEdgeMap e
       ⟨⟨K.vertexPoint v, K.vertexPoint_mem_support v⟩,
         by rw [edgeInSupport_eq_preimage (K := K)]; exact
@@ -2869,16 +2869,16 @@ def oneSkeletonInSupport : Set K.support :=
 
 /-- A chosen source edge carrying a one-skeleton point. -/
 noncomputable def containingEdge (p : oneSkeletonInSupport (K := K)) : K.Edge :=
-  Classical.choose (Set.mem_iUnion.mp p.2)
+  Classical.choose (Set.mem_iUnion.mp p.property)
 
 theorem mem_edgeInSupport_containingEdge (p : oneSkeletonInSupport (K := K)) :
-    p.1 ∈ edgeInSupport (K := K) (containingEdge (K := K) p) :=
-  Classical.choose_spec (Set.mem_iUnion.mp p.2)
+    p.val ∈ edgeInSupport (K := K) (containingEdge (K := K) p) :=
+  Classical.choose_spec (Set.mem_iUnion.mp p.property)
 
 /-- Simultaneous polygonal replacement of the locally finite source one-skeleton. -/
 noncomputable def graphReplacementMap (p : oneSkeletonInSupport (K := K)) : Plane :=
   G.replacementEdgeMap (containingEdge (K := K) p)
-    ⟨p.1, mem_edgeInSupport_containingEdge (K := K) p⟩
+    ⟨p.val, mem_edgeInSupport_containingEdge (K := K) p⟩
 
 theorem replacementEdgeMap_eq_on_overlap {e d : K.Edge} (p : K.support)
     (hpe : p ∈ edgeInSupport (K := K) e)
@@ -2887,7 +2887,7 @@ theorem replacementEdgeMap_eq_on_overlap {e d : K.Edge} (p : K.support)
   by_cases hed : e = d
   · subst d
     rfl
-  have hpEdge : p.1 ∈ K.edgeCarrier e ∩ K.edgeCarrier d := by
+  have hpEdge : p.val ∈ K.edgeCarrier e ∩ K.edgeCarrier d := by
     rw [edgeInSupport_eq_preimage (K := K)] at hpe hpd
     exact ⟨hpe, hpd⟩
   rw [K.edgeCarrier_inter_eq_sharedVertices hed] at hpEdge
@@ -2911,17 +2911,17 @@ theorem replacementEdgeMap_eq_on_overlap {e d : K.Edge} (p : K.support)
       rfl
 
 theorem graphReplacementMap_eq (e : K.Edge) (p : oneSkeletonInSupport (K := K))
-    (hp : p.1 ∈ edgeInSupport (K := K) e) :
-    G.graphReplacementMap p = G.replacementEdgeMap e ⟨p.1, hp⟩ := by
+    (hp : p.val ∈ edgeInSupport (K := K) e) :
+    G.graphReplacementMap p = G.replacementEdgeMap e ⟨p.val, hp⟩ := by
   apply G.replacementEdgeMap_eq_on_overlap
 
 /-- The closed source piece contributed by one edge. -/
 def edgePiece (e : K.Edge) : Set (oneSkeletonInSupport (K := K)) :=
-  {p | p.1 ∈ edgeInSupport (K := K) e}
+  {p | p.val ∈ edgeInSupport (K := K) e}
 
 theorem locallyFinite_edgePieces : LocallyFinite (edgePiece (K := K)) := by
   convert (locallyFinite_edgeInSupport (K := K)).preimage_continuous
-      (continuous_subtype_val : Continuous
+      (continuous_subtypeVal : Continuous
         (Subtype.val : oneSkeletonInSupport (K := K) → K.support)) using 1
   funext e
   rfl
@@ -2929,22 +2929,22 @@ theorem locallyFinite_edgePieces : LocallyFinite (edgePiece (K := K)) := by
 theorem isClosed_edgePiece (G : K.PlaneGraphRealization) (e : K.Edge) :
     IsClosed (edgePiece (K := K) e) := by
   let : T2Space K.support := G.isEmbedding.t2Space
-  exact (isCompact_edgeInSupport (K := K) e).isClosed.preimage continuous_subtype_val
+  exact (isCompact_edgeInSupport (K := K) e).isClosed.preimage continuous_subtypeVal
 
 theorem isCompact_edgePiece (e : K.Edge) :
     IsCompact (edgePiece (K := K) e) := by
   let includeEdge : edgeInSupport (K := K) e →
       oneSkeletonInSupport (K := K) := fun p ↦
-    ⟨p.1, Set.mem_iUnion.mpr ⟨e, p.2⟩⟩
+    ⟨p.val, Set.mem_iUnion.mpr ⟨e, p.property⟩⟩
   have hinclude : Continuous includeEdge := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
   have hrange : Set.range includeEdge = edgePiece (K := K) e := by
     apply Set.Subset.antisymm
     · rintro p ⟨q, rfl⟩
-      exact q.2
+      exact q.property
     · intro p hp
-      exact ⟨⟨p.1, hp⟩, Subtype.ext rfl⟩
+      exact ⟨⟨p.val, hp⟩, Subtype.ext rfl⟩
   rw [← hrange]
   let : CompactSpace (edgeInSupport (K := K) e) :=
     isCompact_iff_compactSpace.mp (isCompact_edgeInSupport (K := K) e)
@@ -2954,22 +2954,22 @@ theorem iUnion_edgePieces :
     (⋃ e : K.Edge, edgePiece (K := K) e) = Set.univ := by
   apply Set.eq_univ_of_forall
   intro p
-  obtain ⟨e, hpe⟩ := Set.mem_iUnion.mp p.2
+  obtain ⟨e, hpe⟩ := Set.mem_iUnion.mp p.property
   exact Set.mem_iUnion.mpr ⟨e, hpe⟩
 
 theorem continuousOn_graphReplacementMap_edgePiece (e : K.Edge) :
     ContinuousOn G.graphReplacementMap (edgePiece (K := K) e) := by
   rw [continuousOn_iff_continuous_domRestrict]
   let lift : edgePiece (K := K) e → edgeInSupport (K := K) e :=
-    fun p ↦ ⟨p.1.1, p.2⟩
+    fun p ↦ ⟨p.val.val, p.property⟩
   have hlift : Continuous lift := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val.comp continuous_subtype_val
+    exact continuous_subtypeVal.comp continuous_subtypeVal
   have hc : Continuous (G.replacementEdgeMap e ∘ lift) :=
     (G.continuous_replacementEdgeMap e).comp hlift
   convert hc using 1
   funext p
-  exact G.graphReplacementMap_eq e p.1 p.2
+  exact G.graphReplacementMap_eq e p.val p.property
 
 theorem continuous_graphReplacementMap : Continuous G.graphReplacementMap :=
   (locallyFinite_edgePieces (K := K)).continuous
@@ -2980,36 +2980,36 @@ theorem graphReplacementMap_injective : Function.Injective G.graphReplacementMap
   intro x y hxy
   let e := containingEdge (K := K) x
   let d := containingEdge (K := K) y
-  have hxe : x.1 ∈ edgeInSupport (K := K) e :=
+  have hxe : x.val ∈ edgeInSupport (K := K) e :=
     mem_edgeInSupport_containingEdge (K := K) x
-  have hyd : y.1 ∈ edgeInSupport (K := K) d :=
+  have hyd : y.val ∈ edgeInSupport (K := K) d :=
     mem_edgeInSupport_containingEdge (K := K) y
-  have hxLocal : G.graphReplacementMap x = G.replacementEdgeMap e ⟨x.1, hxe⟩ :=
+  have hxLocal : G.graphReplacementMap x = G.replacementEdgeMap e ⟨x.val, hxe⟩ :=
     G.graphReplacementMap_eq e x hxe
-  have hyLocal : G.graphReplacementMap y = G.replacementEdgeMap d ⟨y.1, hyd⟩ :=
+  have hyLocal : G.graphReplacementMap y = G.replacementEdgeMap d ⟨y.val, hyd⟩ :=
     G.graphReplacementMap_eq d y hyd
-  have hlocal : G.replacementEdgeMap e ⟨x.1, hxe⟩ =
-      G.replacementEdgeMap d ⟨y.1, hyd⟩ :=
+  have hlocal : G.replacementEdgeMap e ⟨x.val, hxe⟩ =
+      G.replacementEdgeMap d ⟨y.val, hyd⟩ :=
     hxLocal.symm.trans (hxy.trans hyLocal)
   by_cases hed : e = d
-  · have hydE : y.1 ∈ edgeInSupport (K := K) e := by
+  · have hydE : y.val ∈ edgeInSupport (K := K) e := by
       rw [hed]
       exact hyd
-    have hcoh : G.replacementEdgeMap e ⟨y.1, hydE⟩ =
-        G.replacementEdgeMap d ⟨y.1, hyd⟩ :=
-      G.replacementEdgeMap_eq_on_overlap y.1 hydE hyd
+    have hcoh : G.replacementEdgeMap e ⟨y.val, hydE⟩ =
+        G.replacementEdgeMap d ⟨y.val, hyd⟩ :=
+      G.replacementEdgeMap_eq_on_overlap y.val hydE hyd
     have hsub := G.replacementEdgeMap_injective e (hlocal.trans hcoh.symm)
     apply Subtype.ext
-    exact congrArg (fun z : edgeInSupport (K := K) e ↦ z.1) hsub
-  have hxCarrier : G.replacementEdgeMap e ⟨x.1, hxe⟩ ∈
+    exact congrArg (fun z : edgeInSupport (K := K) e ↦ z.val) hsub
+  have hxCarrier : G.replacementEdgeMap e ⟨x.val, hxe⟩ ∈
       (G.replacementArc e).completeCarrier := by
     rw [← G.range_replacementEdgeMap e]
-    exact Set.mem_range_self (⟨x.1, hxe⟩ : edgeInSupport (K := K) e)
-  have hyCarrier : G.replacementEdgeMap d ⟨y.1, hyd⟩ ∈
+    exact Set.mem_range_self (⟨x.val, hxe⟩ : edgeInSupport (K := K) e)
+  have hyCarrier : G.replacementEdgeMap d ⟨y.val, hyd⟩ ∈
       (G.replacementArc d).completeCarrier := by
     rw [← G.range_replacementEdgeMap d]
-    exact Set.mem_range_self (⟨y.1, hyd⟩ : edgeInSupport (K := K) d)
-  have hboth : G.replacementEdgeMap e ⟨x.1, hxe⟩ ∈
+    exact Set.mem_range_self (⟨y.val, hyd⟩ : edgeInSupport (K := K) d)
+  have hboth : G.replacementEdgeMap e ⟨x.val, hxe⟩ ∈
       (G.replacementArc e).completeCarrier ∩
         (G.replacementArc d).completeCarrier :=
     ⟨hxCarrier, hlocal ▸ hyCarrier⟩
@@ -3017,24 +3017,24 @@ theorem graphReplacementMap_injective : Function.Injective G.graphReplacementMap
     (B := G.replacementArc d) hed] at hboth
   obtain ⟨v, hve, hvd, hvImage⟩ := hboth
   let q : K.support := ⟨K.vertexPoint v, K.vertexPoint_mem_support v⟩
-  have hxq : ⟨x.1, hxe⟩ =
+  have hxq : ⟨x.val, hxe⟩ =
       (⟨q, by rw [edgeInSupport_eq_preimage (K := K)]; exact
         (K.vertexPoint_mem_edgeCarrier_iff v e).mpr hve⟩ : edgeInSupport (K := K) e) := by
     apply G.replacementEdgeMap_injective e
     rw [G.replacementEdgeMap_vertex e v hve]
     exact hvImage
-  have hyq : ⟨y.1, hyd⟩ =
+  have hyq : ⟨y.val, hyd⟩ =
       (⟨q, by rw [edgeInSupport_eq_preimage (K := K)]; exact
         (K.vertexPoint_mem_edgeCarrier_iff v d).mpr hvd⟩ : edgeInSupport (K := K) d) := by
     apply G.replacementEdgeMap_injective d
     rw [G.replacementEdgeMap_vertex d v hvd]
     exact hlocal.symm.trans hvImage
   apply Subtype.ext
-  exact (congrArg (fun z : edgeInSupport (K := K) e ↦ z.1) hxq).trans
-    (congrArg (fun z : edgeInSupport (K := K) d ↦ z.1) hyq).symm
+  exact (congrArg (fun z : edgeInSupport (K := K) e ↦ z.val) hxq).trans
+    (congrArg (fun z : edgeInSupport (K := K) d ↦ z.val) hyq).symm
 
 theorem finite_incidentEdges (G : K.PlaneGraphRealization) (v : K.Vertex) :
-    ({e : K.Edge | v ∈ e.1} : Set K.Edge).Finite := by
+    ({e : K.Edge | v ∈ e.val} : Set K.Edge).Finite := by
   let p : G.region := ⟨G.vertexImage v,
     G.map_mem_region ⟨K.vertexPoint v, K.vertexPoint_mem_support v⟩⟩
   apply ((G.locallyFinite_edgeImages).point_finite p).subset
@@ -3055,22 +3055,22 @@ noncomputable def trimmedCarrierFamily (e : K.Edge) : Set Plane :=
 
 /-- The first radial spokes, regarded as subsets of the open chart range. -/
 noncomputable def leftSpokeFamilyInRange (e : K.Edge) : Set G.region :=
-  {p | p.1 ∈ G.leftSpokeFamily e}
+  {p | p.val ∈ G.leftSpokeFamily e}
 
 /-- The final radial spokes, regarded as subsets of the open chart range. -/
 noncomputable def rightSpokeFamilyInRange (e : K.Edge) : Set G.region :=
-  {p | p.1 ∈ G.rightSpokeFamily e}
+  {p | p.val ∈ G.rightSpokeFamily e}
 
 /-- The trimmed polygonal middles, regarded as subsets of the open chart range. -/
 noncomputable def trimmedCarrierFamilyInRange (e : K.Edge) : Set G.region :=
-  {p | p.1 ∈ G.trimmedCarrierFamily e}
+  {p | p.val ∈ G.trimmedCarrierFamily e}
 
 theorem locallyFinite_leftSpokeFamily : LocallyFinite G.leftSpokeFamilyInRange := by
   intro x
   obtain ⟨U, hUx, hfinite⟩ := G.locallyFinite_vertexDisks x
   refine ⟨U, hUx, ?_⟩
   let V : Set K.Vertex := {v | (G.vertexDiskInRange v ∩ U).Nonempty}
-  let E : Set K.Edge := ⋃ v ∈ V, {e : K.Edge | v ∈ e.1}
+  let E : Set K.Edge := ⋃ v ∈ V, {e : K.Edge | v ∈ e.val}
   have hEfinite : E.Finite := hfinite.biUnion fun v _ ↦ G.finite_incidentEdges v
   apply hEfinite.subset
   intro e he
@@ -3084,7 +3084,7 @@ theorem locallyFinite_rightSpokeFamily : LocallyFinite G.rightSpokeFamilyInRange
   obtain ⟨U, hUx, hfinite⟩ := G.locallyFinite_vertexDisks x
   refine ⟨U, hUx, ?_⟩
   let V : Set K.Vertex := {v | (G.vertexDiskInRange v ∩ U).Nonempty}
-  let E : Set K.Edge := ⋃ v ∈ V, {e : K.Edge | v ∈ e.1}
+  let E : Set K.Edge := ⋃ v ∈ V, {e : K.Edge | v ∈ e.val}
   have hEfinite : E.Finite := hfinite.biUnion fun v _ ↦ G.finite_incidentEdges v
   apply hEfinite.subset
   intro e he
@@ -3116,7 +3116,7 @@ private theorem locallyFinite_union_family {I X : Type*} [TopologicalSpace X]
 
 /-- The `completeCarrierInRange` declaration. -/
 noncomputable def completeCarrierInRange (e : K.Edge) : Set G.region :=
-  {p | p.1 ∈ (G.replacementArc e).completeCarrier}
+  {p | p.val ∈ (G.replacementArc e).completeCarrier}
 
 theorem locallyFinite_completeCarriers : LocallyFinite G.completeCarrierInRange := by
   have hleftMiddle := locallyFinite_union_family
@@ -3171,11 +3171,11 @@ theorem completeCarrier_subset_range (e : K.Edge) :
 theorem graphReplacementMap_mem_range (p : oneSkeletonInSupport (K := K)) :
     G.graphReplacementMap p ∈ G.region := by
   let e := containingEdge (K := K) p
-  have hp : p.1 ∈ edgeInSupport (K := K) e :=
+  have hp : p.val ∈ edgeInSupport (K := K) e :=
     mem_edgeInSupport_containingEdge (K := K) p
   apply G.completeCarrier_subset_range e
   rw [G.graphReplacementMap_eq e p hp, ← G.range_replacementEdgeMap e]
-  exact Set.mem_range_self (⟨p.1, hp⟩ : edgeInSupport (K := K) e)
+  exact Set.mem_range_self (⟨p.val, hp⟩ : edgeInSupport (K := K) e)
 
 /-- The simultaneous replacement map with its natural open chart-range codomain. -/
 noncomputable def graphReplacementMapInRange
@@ -3206,7 +3206,7 @@ private theorem locallyFinite_edgewiseImage
   change G.graphReplacementMap p ∈ (G.replacementArc e).completeCarrier
   rw [G.graphReplacementMap_eq e p hp.2, ← G.range_replacementEdgeMap e]
   exact Set.mem_range_self
-    (⟨p.1, hp.2⟩ : edgeInSupport (K := K) e)
+    (⟨p.val, hp.2⟩ : edgeInSupport (K := K) e)
 
 private theorem isClosed_edgewiseImage
     (C : Set (oneSkeletonInSupport (K := K))) (hC : IsClosed C)
@@ -3255,20 +3255,20 @@ theorem range_graphReplacementMap :
   apply Set.Subset.antisymm
   · rintro y ⟨p, rfl⟩
     let e := containingEdge (K := K) p
-    have hp : p.1 ∈ edgeInSupport (K := K) e :=
+    have hp : p.val ∈ edgeInSupport (K := K) e :=
       mem_edgeInSupport_containingEdge (K := K) p
     apply Set.mem_iUnion.mpr
     refine ⟨e, ?_⟩
     rw [G.graphReplacementMap_eq e p hp, ← G.range_replacementEdgeMap e]
     exact Set.mem_range_self
-      (⟨p.1, hp⟩ : edgeInSupport (K := K) e)
+      (⟨p.val, hp⟩ : edgeInSupport (K := K) e)
   · intro y hy
     obtain ⟨e, hye⟩ := Set.mem_iUnion.mp hy
     rw [← G.range_replacementEdgeMap e] at hye
     obtain ⟨p, rfl⟩ := hye
     let q : oneSkeletonInSupport (K := K) :=
-      ⟨p.1, Set.mem_iUnion.mpr ⟨e, p.2⟩⟩
-    exact ⟨q, G.graphReplacementMap_eq e q p.2⟩
+      ⟨p.val, Set.mem_iUnion.mpr ⟨e, p.property⟩⟩
+    exact ⟨q, G.graphReplacementMap_eq e q p.property⟩
 
 /-- Pointwise closeness to the original chart realization. -/
 def IsPhiApproximation (phi : K.support → ℝ) (f : K.support → Plane) : Prop :=
@@ -3282,14 +3282,14 @@ def EdgeImagesControlled (phi : K.support → ℝ) : Prop :=
 theorem isPhiApproximation_graphReplacementMap {phi : K.support → ℝ}
     (hsmall : G.EdgeImagesControlled phi) :
     ∀ p : oneSkeletonInSupport (K := K),
-      dist (G.graphReplacementMap p) (G.map p.1) < phi p.1 := by
+      dist (G.graphReplacementMap p) (G.map p.val) < phi p.val := by
   intro p
   let e := containingEdge (K := K) p
-  have hp : p.1 ∈ edgeInSupport (K := K) e :=
+  have hp : p.val ∈ edgeInSupport (K := K) e :=
     mem_edgeInSupport_containingEdge (K := K) p
   rw [G.graphReplacementMap_eq e p hp]
-  exact (G.replacementEdgeMap_dist_lt_two_mul_edgeImage_diam e ⟨p.1, hp⟩).trans
-    (hsmall e p.1 hp)
+  exact (G.replacementEdgeMap_dist_lt_two_mul_edgeImage_diam e ⟨p.val, hp⟩).trans
+    (hsmall e p.val hp)
 
 /-- A strongly-positive tolerance has a positive uniform lower bound on each compact edge,
 although it need not have a positive lower bound on the whole noncompact complex. -/

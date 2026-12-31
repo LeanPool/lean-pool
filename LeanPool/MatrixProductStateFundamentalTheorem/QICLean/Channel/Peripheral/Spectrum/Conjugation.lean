@@ -140,7 +140,7 @@ theorem peripheralEigenvalues_similarityMap_eq
     apply LinearMap.ext
     intro X
     ext i j
-    simp [similarityMap, LinearEquiv.conj_apply, Matrix.mul_assoc]
+    simp [similarityMap_apply,LinearEquiv.conj_apply, Matrix.mul_assoc]
   rw [hsim]
   exact peripheralEigenvalues_conj (Matrix.congruenceLinearEquiv C hC).symm E
 
@@ -157,7 +157,7 @@ theorem IsPrimitive.similarityMap_iff
     apply LinearMap.ext
     intro X
     ext i j
-    simp [similarityMap, LinearEquiv.conj_apply, Matrix.mul_assoc]
+    simp [similarityMap_apply,LinearEquiv.conj_apply, Matrix.mul_assoc]
   rw [hsim]
   exact IsPrimitive.conj_iff (Matrix.congruenceLinearEquiv C hC).symm E
 

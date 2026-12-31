@@ -90,8 +90,8 @@ theorem brownian_strong_markov_provider :
     -- Bounded continuous finite-vector tests pass through the restricted measure by DCT.
     apply eq_of_finset_eval_map_eq_on_dense _ _ (univ : Set ℝ≥0) dense_univ
     intro F
-    let e : C(ℝ≥0, ℝ) → (F → ℝ) := fun w u => w u.1.1
-    have he : Measurable e := .of_eval fun u => ContinuousMap.measurable_eval u.1.1
+    let e : C(ℝ≥0, ℝ) → (F → ℝ) := fun w u => w u.val.val
+    have he : Measurable e := .of_eval fun u => ContinuousMap.measurable_eval u.val.val
     apply ext_of_forall_integral_eq_of_IsFiniteMeasure
     intro f
     have htest : Tendsto
@@ -104,7 +104,7 @@ theorem brownian_strong_markov_provider :
       · intro n
         exact ae_of_all _ fun w => f.norm_coe_le_norm _
       · exact ae_of_all _ fun w => f.continuous.continuousAt.tendsto.comp
-          (tendsto_pi_nhds.mpr fun u => hcoord w u.1.1)
+          (tendsto_pi_nhds.mpr fun u => hcoord w u.val.val)
     have htest_eq (n : ℕ) :
         (∫ w, f (e (brownianIncrementPath (σ n w) w)) ∂W.toMeasure.restrict E) =
           ∫ x, f x ∂(((W.toMeasure E) • W.toMeasure).map e) := by

@@ -7,6 +7,7 @@ module
 
 public import LeanPool.RiemannMappingTheorem.Cindex
 import LeanPool.RiemannMappingTheorem.Uniform
+import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 
 /-!
@@ -157,7 +158,7 @@ lemma TendstoUniformlyOn.mul_of_compact
   by_cases h : K = ∅
   case pos => simpa only [h] using tendstoUniformlyOn_empty
   case neg =>
-    replace h : K.Nonempty := Set.nonempty_iff_ne_empty.2 h
+    replace h : K.Nonempty := Set.ne_empty_iff_nonempty.1 h
     have h2 : ContinuousOn (norm ∘ f) K := continuous_norm.comp_continuousOn hf
     have h3 : ContinuousOn (norm ∘ g) K := continuous_norm.comp_continuousOn hg
     obtain ⟨xf, _, h4⟩ : ∃ x ∈ K, ∀ y ∈ K, ‖f y‖ ≤ ‖f x‖ := hK.exists_isMaxOn h h2
@@ -209,7 +210,7 @@ lemma hurwitz2_1 {K : Set ℂ} (hK : IsCompact K) (F_conv : TendstoUniformlyOn F
   case pos => simp [h]
   case neg =>
     obtain ⟨z₀, h1, h2⟩ : ∃ z₀ ∈ K, ∀ z ∈ K, ‖f z₀‖ ≤ ‖f z‖ :=
-      hK.exists_isMinOn (nonempty_iff_ne_empty.2 h) (continuous_norm.comp_continuousOn hf1)
+      hK.exists_isMinOn (ne_empty_iff_nonempty.1 h) (continuous_norm.comp_continuousOn hf1)
     filter_upwards [tendstoUniformlyOn_iff.1 F_conv (‖f z₀‖) (norm_pos_iff.2 (hf2 _ h1))]
       with n hn z hz h
     have hnz := hn z hz

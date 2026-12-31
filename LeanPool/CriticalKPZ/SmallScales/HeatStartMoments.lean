@@ -165,10 +165,9 @@ private theorem lintegral_square_le_liminf_of_tendstoInDistribution
     (hX : TendstoInDistribution X atTop Y μ P) :
     ∫⁻ ω, ENNReal.ofReal (Y ω ^ 2) ∂P ≤
       atTop.liminf (fun N => ∫⁻ ω, ENNReal.ofReal (X N ω ^ 2) ∂(μ N)) := by
-  let νN : ℕ → ProbabilityMeasure ℝ := fun N => ⟨(μ N).map (X N), inferInstance⟩
-  let ν : ProbabilityMeasure ℝ := ⟨P.map Y, inferInstance⟩
-  have hweak : Tendsto νN atTop (𝓝 ν) := by
-    simpa only [νN, ν] using hX.tendsto
+  let νN : ℕ → ProbabilityMeasure ℝ := fun N => ((μ N).map (X N)).toProbabilityMeasure
+  let ν : ProbabilityMeasure ℝ := (P.map Y).toProbabilityMeasure
+  have hweak : Tendsto νN atTop (𝓝 ν) := hX.tendsto
   have hopen : ∀ G, IsOpen G → (ν : Measure ℝ) G ≤
       atTop.liminf (fun N => (νN N : Measure ℝ) G) := by
     intro G hG
@@ -184,7 +183,7 @@ private theorem lintegral_square_le_liminf_of_tendstoInDistribution
     lintegral_map' (by fun_prop) (hX.forall_aemeasurable N)
   have hport' : ∫⁻ x, ENNReal.ofReal (x ^ 2) ∂P.map Y ≤
       atTop.liminf (fun N => ∫⁻ x, ENNReal.ofReal (x ^ 2) ∂(μ N).map (X N)) := by
-    simpa only [ν, νN, ProbabilityMeasure.coe_mk] using hport
+    simpa only [ν, νN, Measure.coe_toProbabilityMeasure] using hport
   rw [hmapY] at hport'
   simpa only [hmapN] using hport'
 
@@ -279,10 +278,8 @@ private theorem le_mul_of_ceil_div_le {a b : ℝ} (hb : 0 < b) {N : ℕ}
   have hN : (⌈a / b⌉₊ : ℝ) ≤ N := by exact_mod_cast h
   exact (div_le_iff₀ hb).1 ((Nat.le_ceil _).trans hN)
 
-private theorem eventually_lattice_heat_start_square_le
-    (ϑ τ₀ τ₁ C₂ : ℝ) (hτ₀ : 0 < τ₀)
-    (hC₂ : ∀ᶠ N : ℕ in atTop,
-      ∀ ϑ' ∈ Set.Icc (-|ϑ|) |ϑ|, ∀ m n : ℕ, m ≤ n →
+private theorem eventually_lattice_heat_start_square_le (ϑ τ₀ τ₁ C₂ : ℝ) (hτ₀ : 0 < τ₀)
+    (hC₂ : ∀ᶠ N : ℕ in atTop, ∀ ϑ' ∈ Set.Icc (-|ϑ|) |ϑ|, ∀ m n : ℕ, m ≤ n →
         τ₀ / 2 * N ≤ (n : ℝ) → (n : ℝ) ≤ (max τ₁ 0 + 5) * N →
         ∫ ω, smoothedP2Plane (criticalBeta ϑ' N) m n 0 ω ^ 2 ∂disorderLaw ≤
           C₂ * (1 + Real.log ((n : ℝ) / (max m 1 : ℕ))))
@@ -293,8 +290,7 @@ private theorem eventually_lattice_heat_start_square_le
       profileP2Fun (criticalBeta ϑ N) (evenCeil (N * s)) (evenCeil (N * T))
         (fun w => srwKernel (evenCeil (N * δ)) (w - latticePoint N x))
         (cellAverage N fun y => Real.exp ((0 : Plane →ᵇ ℝ) y)) ω
-    ∀ᶠ N : ℕ in atTop,
-      Integrable (fun ω => Xseq N ω ^ 2) disorderLaw ∧
+    ∀ᶠ N : ℕ in atTop, Integrable (fun ω => Xseq N ω ^ 2) disorderLaw ∧
         (∫ ω, Xseq N ω ^ 2 ∂disorderLaw ≤ 1 + C * Real.log δ⁻¹) ∧
         ∀ ω, 0 < Xseq N ω := by
   let Tlo : ℝ := τ₀ / 2
@@ -325,16 +321,14 @@ private theorem eventually_lattice_heat_start_square_le
       (fun w => srwKernel (evenCeil (N * δ)) (w - latticePoint N x))
       (cellAverage N fun y => Real.exp ((0 : Plane →ᵇ ℝ) y)) ω
   have hKevent : ∀ᶠ N : ℕ in atTop, K ≤ N := Filter.eventually_ge_atTop K
-  change ∀ᶠ N : ℕ in atTop,
-    Integrable (fun ω => Xseq N ω ^ 2) disorderLaw ∧
+  change ∀ᶠ N : ℕ in atTop, Integrable (fun ω => Xseq N ω ^ 2) disorderLaw ∧
       (∫ ω, Xseq N ω ^ 2 ∂disorderLaw ≤ 1 + C * Real.log δ⁻¹) ∧
       ∀ ω, 0 < Xseq N ω
   filter_upwards [hC₂, hKevent] with N hC₂N hKN
   have hN1 : 1 ≤ N := by dsimp [K] at hKN; omega
   have hNreal : 1 ≤ (N : ℝ) := by exact_mod_cast hN1
   have hNpos : 0 < (N : ℝ) := by linarith
-  have hNδ : 1 ≤ (N : ℝ) * δ := le_mul_of_ceil_div_le hδ
-    (show Kδ ≤ N by dsimp [K] at hKN; omega)
+  have hNδ : 1 ≤ (N : ℝ) * δ := le_mul_of_ceil_div_le hδ (show Kδ ≤ N by dsimp [K] at hKN; omega)
   have hNτ : 4 ≤ (N : ℝ) * τ₀ := le_mul_of_ceil_div_le hτ₀
     (show Kt ≤ N by dsimp [K] at hKN; omega)
   let a : ℕ := evenCeil (N * s)
@@ -343,8 +337,7 @@ private theorem eventually_lattice_heat_start_square_le
   let n : ℕ := m + (b - a)
   let x₀ : Site := latticePoint N x
   let ν : Site → ℝ := fun w => srwKernel m (w - x₀)
-  let Xone : Disorder → ℝ := fun ω => profileP2Fun (criticalBeta ϑ N) a b ν
-    (fun _ => 1) ω
+  let Xone : Disorder → ℝ := fun ω => profileP2Fun (criticalBeta ϑ N) a b ν (fun _ => 1) ω
   have ha0 : 0 ≤ (N : ℝ) * s := mul_nonneg hNpos.le hs
   have hb0 : 0 ≤ (N : ℝ) * T := mul_nonneg hNpos.le hTpos.le
   have hm0 : 0 ≤ (N : ℝ) * δ := mul_nonneg hNpos.le hδ.le
@@ -389,22 +382,19 @@ private theorem eventually_lattice_heat_start_square_le
       calc
         (N : ℝ) * δ ≤ (N : ℝ) * 1 := mul_le_mul_of_nonneg_left hδone hNpos.le
         _ = N := by ring
-    have hNduration : (N : ℝ) * (T - s) ≤ (N : ℝ) * τ₁ :=
-      mul_le_mul_of_nonneg_left hτhi hNpos.le
+    have hNduration : (N : ℝ) * (T - s) ≤ (N : ℝ) * τ₁ := mul_le_mul_of_nonneg_left hτhi hNpos.le
     have hNduration' : (N : ℝ) * τ₁ ≤ (N : ℝ) * max τ₁ 0 :=
       mul_le_mul_of_nonneg_left (le_max_left τ₁ 0) hNpos.le
     have h4N : 4 ≤ 4 * (N : ℝ) := by nlinarith [hNreal]
     apply le_trans (le_of_lt (add_lt_add hmhi hdhi))
     calc
-      ((N : ℝ) * δ + 2) + ((N : ℝ) * (T - s) + 2) =
-          (N : ℝ) * δ + (N : ℝ) * (T - s) + 4 := by ring
+      ((N : ℝ) * δ + 2) + ((N : ℝ) * (T - s) + 2) = (N : ℝ) * δ + (N : ℝ) * (T - s) + 4 := by ring
       _ ≤ (N : ℝ) + (N : ℝ) * max τ₁ 0 + 4 := by
         exact add_le_add (add_le_add hNdelta (le_trans hNduration hNduration')) le_rfl
       _ ≤ (N : ℝ) + (N : ℝ) * max τ₁ 0 + 4 * (N : ℝ) :=
         calc
           _ = 4 + ((N : ℝ) + (N : ℝ) * max τ₁ 0) := by ring
-          _ ≤ 4 * (N : ℝ) + ((N : ℝ) + (N : ℝ) * max τ₁ 0) :=
-            add_le_add_left h4N _
+          _ ≤ 4 * (N : ℝ) + ((N : ℝ) + (N : ℝ) * max τ₁ 0) := add_le_add_left h4N _
           _ = _ := by ring
       _ = (max τ₁ 0 + 5) * N := by ring
   have hmn : m ≤ n := by dsimp [n]; omega
@@ -557,17 +547,14 @@ theorem heatStart_sq_integral_le_of (ϑ : ℝ) {Ω : Type u} [MeasurableSpace Ω
     refine ⟨fun N => (hXmeas N).aemeasurable,
       hdistExp.aemeasurable_limit.congr hExpTarget, ?_⟩
     have hmapEq : ∀ᶠ N : ℕ in atTop,
-        (⟨disorderLaw.map (fun ω => Real.exp (Lseq N ω)), inferInstance⟩ :
-          ProbabilityMeasure ℝ) =
-        ⟨disorderLaw.map (Xseq N), inferInstance⟩ := by
+        (disorderLaw.map (fun ω => Real.exp (Lseq N ω))).toProbabilityMeasure =
+          (disorderLaw.map (Xseq N)).toProbabilityMeasure := by
       filter_upwards [hseqExp] with N hN
-      apply Subtype.ext
-      exact Measure.map_congr hN
+      exact (Measure.toProbabilityMeasure_inj _ _).2 (Measure.map_congr hN)
     have hlimEq :
-        (⟨P.map (fun ω => Real.exp (Real.log (Y ω))), inferInstance⟩ :
-          ProbabilityMeasure ℝ) = ⟨P.map Y, inferInstance⟩ := by
-      apply Subtype.ext
-      exact Measure.map_congr hExpTarget
+        (P.map (fun ω => Real.exp (Real.log (Y ω)))).toProbabilityMeasure =
+          (P.map Y).toProbabilityMeasure :=
+      (Measure.toProbabilityMeasure_inj _ _).2 (Measure.map_congr hExpTarget)
     have hweak := hdistExp.tendsto.congr' hmapEq
     rw [hlimEq] at hweak
     exact hweak

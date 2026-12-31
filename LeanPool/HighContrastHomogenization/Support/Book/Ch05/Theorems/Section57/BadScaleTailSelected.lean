@@ -41,18 +41,15 @@ theorem measureReal_shiftedBadScaleEvent_quenchedProbeEnvelope_le_interpolated_t
     {d : ℕ} [NeZero d] {σ : ℝ}
     (hσ_pos : 0 < σ)
     (params : QuantitativeCoarseGrainedEllipticityParams d) :
-    ∃ Cfluct Ccrude Centry a : ℝ,
-      0 < Cfluct ∧ 0 < Ccrude ∧ 0 < Centry ∧ 0 < a ∧
+    ∃ Cfluct Ccrude Centry a : ℝ, 0 < Cfluct ∧ 0 < Ccrude ∧ 0 < Centry ∧ 0 < a ∧
       ∀ {t αbad Btail : ℝ},
-      ∀ {P : Ch04.RestrictionCoeffLaw d}
-        (hP : Ch04.RestrictionLawCarrier P)
+      ∀ {P : Ch04.RestrictionCoeffLaw d} (hP : Ch04.RestrictionLawCarrier P)
         (hStruct : Ch04.RestrictionStructuralLaw P)
         (hΓ : GammaSigmaCoarseGrainedEllipticity P hP hStruct),
         hΓ.sigma = σ → hΓ.params = params →
       ∀ {q : ℕ},
         let K : ℝ := quenchedProbeEnvelopeConst d
-        let N0 : ℕ :=
-          annealedAlgebraicEntryScale P
+        let N0 : ℕ := annealedAlgebraicEntryScale P
             hΓ.toQuantitativeCoarseGrainedEllipticity Centry
         let Hshift : ℕ → ℕ → RegCoeffField d → ℝ :=
           fun M N aω =>
@@ -60,10 +57,7 @@ theorem measureReal_shiftedBadScaleEvent_quenchedProbeEnvelope_le_interpolated_t
         let S : Finset (NormalizedProbeIndex d) := Finset.univ
         let b : ℝ := (d : ℝ) / 2
         let L : ℝ := (a * Real.log 3)⁻¹ * Real.log (max (2 * K) 1)
-        let ctop : ℝ :=
-          min (t - αbad)
-            (min (b - αbad)
-              (min ((t - αbad) * (1 + b / a))
+        let ctop : ℝ := min (t - αbad) (min (b - αbad) (min ((t - αbad) * (1 + b / a))
                 (b - αbad * (1 + b / a))))
         let τ : ℝ := finiteQuenchedTailTau σ
         let η : ℝ := finiteQuenchedTailExponent d σ t
@@ -115,19 +109,14 @@ theorem measureReal_shiftedBadScaleEvent_quenchedProbeEnvelope_le_interpolated_t
   classical
   let : IsProbabilityMeasure P := hP.isProbability
   let K : ℝ := quenchedProbeEnvelopeConst d
-  let N0 : ℕ :=
-    annealedAlgebraicEntryScale P
-      hΓ.toQuantitativeCoarseGrainedEllipticity Centry
+  let N0 : ℕ := annealedAlgebraicEntryScale P hΓ.toQuantitativeCoarseGrainedEllipticity Centry
   let Hshift : ℕ → ℕ → RegCoeffField d → ℝ :=
     fun M N aω =>
       quenchedProbeEnvelope hP hStruct (N0 + M) (N0 + N) aω
   let S : Finset (NormalizedProbeIndex d) := Finset.univ
   let b : ℝ := (d : ℝ) / 2
   let L : ℝ := (a * Real.log 3)⁻¹ * Real.log (max (2 * K) 1)
-  let ctop : ℝ :=
-    min (t - αbad)
-      (min (b - αbad)
-        (min ((t - αbad) * (1 + b / a))
+  let ctop : ℝ := min (t - αbad) (min (b - αbad) (min ((t - αbad) * (1 + b / a))
           (b - αbad * (1 + b / a))))
   let τ : ℝ := finiteQuenchedTailTau σ
   let η : ℝ := finiteQuenchedTailExponent d σ t
@@ -155,9 +144,7 @@ theorem measureReal_shiftedBadScaleEvent_quenchedProbeEnvelope_le_interpolated_t
       simpa [K] using quenchedProbeEnvelopeConst_pos d
     have hDhigh_pos : 0 < Dhigh := by
       dsimp [Dhigh]
-      exact mul_pos
-        (mul_pos
-          (mul_pos (by norm_num : (0 : ℝ) < 2) hK_pos) hCfluct)
+      exact mul_pos (mul_pos (mul_pos (by norm_num : (0 : ℝ) < 2) hK_pos) hCfluct)
         (pow_pos hΓ.thetaHat_pos 2)
     have hDcrude_pos : 0 < Dcrude := by
       dsimp [Dcrude]
@@ -224,9 +211,7 @@ theorem measureReal_shiftedBadScaleEvent_quenchedProbeEnvelope_le_interpolated_t
                 (x := (q : ℝ)) (O := Ocrude) (Den := Den)
                 hDen_pos.ne').symm
     exact hlead_one.trans hlead_A
-  have hcomponent :=
-    hselected (t := t) (αbad := αbad)
-      hP hStruct hΓ hσ_eq hparams (q := q)
+  have hcomponent := hselected (t := t) (αbad := αbad) hP hStruct hΓ hσ_eq hparams (q := q)
       ht htb hα_nonneg hαt hαb hαharm hαa
       hA_one hAcrude_one hq_large
   exact
@@ -251,22 +236,17 @@ theorem measureReal_shiftedBadScaleEvent_quenchedProbeEnvelope_le_interpolated_t
 
 /-- Uniform-in-`σ` version of
 `measureReal_shiftedBadScaleEvent_quenchedProbeEnvelope_le_interpolated_tail_of_prefactor_gap`. -/
-theorem shiftedBadScaleProbability_le_interpolated_tail
-    {d : ℕ} [NeZero d]
+theorem shiftedBadScaleProbability_le_interpolated_tail {d : ℕ} [NeZero d]
     (params : QuantitativeCoarseGrainedEllipticityParams d) :
-    ∃ Centry a : ℝ, 0 < Centry ∧ 0 < a ∧
-      ∀ {σ : ℝ}, 0 < σ →
-        ∃ Cfluct Ccrude : ℝ, 0 < Cfluct ∧ 0 < Ccrude ∧
-          ∀ {t αbad Btail : ℝ},
-          ∀ {P : Ch04.RestrictionCoeffLaw d}
-            (hP : Ch04.RestrictionLawCarrier P)
+    ∃ Centry a : ℝ, 0 < Centry ∧ 0 < a ∧ ∀ {σ : ℝ}, 0 < σ →
+        ∃ Cfluct Ccrude : ℝ, 0 < Cfluct ∧ 0 < Ccrude ∧ ∀ {t αbad Btail : ℝ},
+          ∀ {P : Ch04.RestrictionCoeffLaw d} (hP : Ch04.RestrictionLawCarrier P)
             (hStruct : Ch04.RestrictionStructuralLaw P)
             (hΓ : GammaSigmaCoarseGrainedEllipticity P hP hStruct),
             hΓ.sigma = σ → hΓ.params = params →
           ∀ {q : ℕ},
             let K : ℝ := quenchedProbeEnvelopeConst d
-            let N0 : ℕ :=
-              annealedAlgebraicEntryScale P
+            let N0 : ℕ := annealedAlgebraicEntryScale P
                 hΓ.toQuantitativeCoarseGrainedEllipticity Centry
             let Hshift : ℕ → ℕ → RegCoeffField d → ℝ :=
               fun M N aω =>
@@ -274,10 +254,7 @@ theorem shiftedBadScaleProbability_le_interpolated_tail
             let S : Finset (NormalizedProbeIndex d) := Finset.univ
             let b : ℝ := (d : ℝ) / 2
             let L : ℝ := (a * Real.log 3)⁻¹ * Real.log (max (2 * K) 1)
-            let ctop : ℝ :=
-              min (t - αbad)
-                (min (b - αbad)
-                  (min ((t - αbad) * (1 + b / a))
+            let ctop : ℝ := min (t - αbad) (min (b - αbad) (min ((t - αbad) * (1 + b / a))
                     (b - αbad * (1 + b / a))))
             let τ : ℝ := finiteQuenchedTailTau σ
             let η : ℝ := finiteQuenchedTailExponent d σ t
@@ -331,19 +308,14 @@ theorem shiftedBadScaleProbability_le_interpolated_tail
   classical
   let : IsProbabilityMeasure P := hP.isProbability
   let K : ℝ := quenchedProbeEnvelopeConst d
-  let N0 : ℕ :=
-    annealedAlgebraicEntryScale P
-      hΓ.toQuantitativeCoarseGrainedEllipticity Centry
+  let N0 : ℕ := annealedAlgebraicEntryScale P hΓ.toQuantitativeCoarseGrainedEllipticity Centry
   let Hshift : ℕ → ℕ → RegCoeffField d → ℝ :=
     fun M N aω =>
       quenchedProbeEnvelope hP hStruct (N0 + M) (N0 + N) aω
   let S : Finset (NormalizedProbeIndex d) := Finset.univ
   let b : ℝ := (d : ℝ) / 2
   let L : ℝ := (a * Real.log 3)⁻¹ * Real.log (max (2 * K) 1)
-  let ctop : ℝ :=
-    min (t - αbad)
-      (min (b - αbad)
-        (min ((t - αbad) * (1 + b / a))
+  let ctop : ℝ := min (t - αbad) (min (b - αbad) (min ((t - αbad) * (1 + b / a))
           (b - αbad * (1 + b / a))))
   let τ : ℝ := finiteQuenchedTailTau σ
   let η : ℝ := finiteQuenchedTailExponent d σ t
@@ -371,9 +343,7 @@ theorem shiftedBadScaleProbability_le_interpolated_tail
       simpa [K] using quenchedProbeEnvelopeConst_pos d
     have hDhigh_pos : 0 < Dhigh := by
       dsimp [Dhigh]
-      exact mul_pos
-        (mul_pos
-          (mul_pos (by norm_num : (0 : ℝ) < 2) hK_pos) hCfluct)
+      exact mul_pos (mul_pos (mul_pos (by norm_num : (0 : ℝ) < 2) hK_pos) hCfluct)
         (pow_pos hΓ.thetaHat_pos 2)
     have hDcrude_pos : 0 < Dcrude := by
       dsimp [Dcrude]
@@ -440,9 +410,7 @@ theorem shiftedBadScaleProbability_le_interpolated_tail
                 (x := (q : ℝ)) (O := Ocrude) (Den := Den)
                 hDen_pos.ne').symm
     exact hlead_one.trans hlead_A
-  have hcomponent :=
-    hselected (t := t) (αbad := αbad)
-      hP hStruct hΓ hσ_eq hparams (q := q)
+  have hcomponent := hselected (t := t) (αbad := αbad) hP hStruct hΓ hσ_eq hparams (q := q)
       ht htb hα_nonneg hαt hαb hαharm hαa
       hA_one hAcrude_one hq_large
   exact

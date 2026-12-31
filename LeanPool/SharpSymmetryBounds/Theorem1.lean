@@ -109,11 +109,11 @@ theorem sharp_bounds (f : MvPolynomial (Fin 2) ℝ)
     CurveSymmetry.paper_sharp_bounds hirr hdeg hinf ((not_circle_iff f).mp hcircle)
   refine ⟨Set.finite_coe_iff.mp hfin, ?_, ?_, ?_⟩
   · obtain ⟨g, hg⟩ := hcyc.exists_zpow_surjective
-    refine ⟨g.1, Set.ext fun T => ⟨fun hT => ?_, ?_⟩⟩
+    refine ⟨g.val, Set.ext fun T => ⟨fun hT => ?_, ?_⟩⟩
     · obtain ⟨n, hn⟩ := hg ⟨T, hT⟩
       exact ⟨n, by simpa using congrArg Subtype.val hn⟩
     · rintro ⟨n, rfl⟩
-      exact (CurveSymmetry.directIsometryGroup (realCurve f)).zpow_mem g.2 n
+      exact (CurveSymmetry.directIsometryGroup (realCurve f)).zpow_mem g.property n
   · rw [ncard_directSymmetries]
     exact hbd
   · rw [ncard_symmetries]

@@ -322,4 +322,66 @@ theorem QuantizationPresentation.globalSymbolFunction_sum_productCutoff
   simp only [Finset.sum_apply, sum_apply, QuantizationPatch.globalSymbolFunction_productCutoff]
   simp only [Complex.ofReal_sum, Finset.sum_smul]
 
+/-- The sum of the cutoff symbols acts by the weighted tensor map on each fiber. -/
+theorem QuantizationPresentation.globalSymbol_sum_productCutoff_toLinearMap
+    [T2Space M] [T2Space N]
+    (A : QuantizationPresentation (n := n) (r := r₀) (q := r₁) E₀ E₁)
+    (B : QuantizationPresentation (n := m) (r := s) (q := s) F F)
+    (p : globalSymbolSpace (n := n) (r := r₀) (q := r₁) E₀ E₁ 1)
+    (ε : ℝ) (hε : 0 < ε) :
+    letI := euclideanProductChartedSpace (n := n) (m := m) M N
+    letI := isManifold_euclideanProductChartedSpace (n := n) (m := m) M N
+    letI := externalTensorFiberNormedAddCommGroup (r := r₀) (s := s) E₀ F
+    letI := externalTensorFiberNormedSpace (r := r₀) (s := s) E₀ F
+    letI := externalTensorTopology (r := r₀) (s := s) E₀ F
+    letI := externalTensorFiberBundle (n := n) (m := m) (r := r₀) (s := s) E₀ F
+    letI := externalTensorVectorBundle (n := n) (m := m) (r := r₀) (s := s) E₀ F
+    letI := externalTensorIsSmoothComplexBundle (n := n) (m := m) (r := r₀) (s := s) E₀ F
+    letI := externalTensorFiberNormedAddCommGroup (r := r₁) (s := s) E₁ F
+    letI := externalTensorFiberNormedSpace (r := r₁) (s := s) E₁ F
+    letI := externalTensorTopology (r := r₁) (s := s) E₁ F
+    letI := externalTensorFiberBundle (n := n) (m := m) (r := r₁) (s := s) E₁ F
+    letI := externalTensorVectorBundle (n := n) (m := m) (r := r₁) (s := s) E₁ F
+    letI := externalTensorIsSmoothComplexBundle (n := n) (m := m) (r := r₁) (s := s) E₁ F
+    ∀ (x : M) (y : N)
+      (ξ : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + m))) (x, y) →L[ℝ] ℝ),
+      let L (z : Fin A.size × Fin B.size) :=
+        (((A.patch z.1).toPiece p).productCutoff
+        ((A.patch z.1).hasCompactSupport_localSymbol p.val) (B.patch z.2).chart
+        (B.patch z.2).chart_mem_atlas (B.patch z.2).input (B.patch z.2).sameFrameOutput
+        rfl ε hε)
+      let weight := ∑ i, ∑ j, (A.patch i).productCutoffWeight (B.patch j) ε x y ξ
+      let η := (ξ.comp EuclideanSpace.finAddEquivProd.symm.toContinuousLinearMap).comp
+        (ContinuousLinearMap.inl ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℝ (Fin m)))
+      ((∑ z, (L z).globalSymbol).val (x, y) ξ).toLinearMap = TensorProduct.map
+        ((weight : ℂ) • (p.val x η).toLinearMap) (LinearMap.id : F y →ₗ[ℂ] F y) := by
+  classical
+  let := euclideanProductChartedSpace (n := n) (m := m) M N
+  let := isManifold_euclideanProductChartedSpace (n := n) (m := m) M N
+  let := externalTensorFiberNormedAddCommGroup (r := r₀) (s := s) E₀ F
+  let := externalTensorFiberNormedSpace (r := r₀) (s := s) E₀ F
+  let := externalTensorTopology (r := r₀) (s := s) E₀ F
+  let := externalTensorFiberBundle (n := n) (m := m) (r := r₀) (s := s) E₀ F
+  let := externalTensorVectorBundle (n := n) (m := m) (r := r₀) (s := s) E₀ F
+  let := externalTensorIsSmoothComplexBundle (n := n) (m := m) (r := r₀) (s := s) E₀ F
+  let := externalTensorFiberNormedAddCommGroup (r := r₁) (s := s) E₁ F
+  let := externalTensorFiberNormedSpace (r := r₁) (s := s) E₁ F
+  let := externalTensorTopology (r := r₁) (s := s) E₁ F
+  let := externalTensorFiberBundle (n := n) (m := m) (r := r₁) (s := s) E₁ F
+  let := externalTensorVectorBundle (n := n) (m := m) (r := r₁) (s := s) E₁ F
+  let := externalTensorIsSmoothComplexBundle (n := n) (m := m) (r := r₁) (s := s) E₁ F
+  intro x y ξ L weight η
+  have hsum : (∑ z, (L z).globalSymbol).val = ∑ i, ∑ j, (L (i, j)).globalSymbolFunction := by
+    simp only [Submodule.coe_sum, Fintype.sum_prod_type]
+    rfl
+  apply TensorProduct.ext
+  ext u v
+  change (∑ z, (L z).globalSymbol).val (x, y) ξ (u ⊗ₜ[ℂ] v) =
+    TensorProduct.map ((weight : ℂ) • (p.val x η).toLinearMap) LinearMap.id (u ⊗ₜ[ℂ] v)
+  rw [hsum, A.globalSymbolFunction_sum_productCutoff B p ε hε x y ξ u v]
+  simp only [TensorProduct.map_tmul, LinearMap.smul_apply, LinearMap.id_apply,
+    TensorProduct.smul_tmul']
+  rfl
+
+
 end AtiyahSinger

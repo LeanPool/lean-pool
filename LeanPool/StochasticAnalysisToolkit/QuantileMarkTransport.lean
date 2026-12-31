@@ -304,7 +304,8 @@ theorem map_withDensity_markTransport {ν : Measure E} [IsFiniteMeasure ν] [Nul
   have hcomp : (fun z => markTransport ν φ (a, z)) =
       r ∘ (fun x => quantileTransport ν' φ' (a, x)) ∘ e := rfl
   rw [hcomp, hden, ← Measure.map_map hr (hT.comp he.measurable),
-    ← Measure.map_map hT he.measurable, Measure.map_withDensity_comp he.measurable hφa,
+    ← Measure.map_map hT he.measurable,
+    Measure.map_withDensity_comp he.measurable.aemeasurable hφa.aemeasurable,
     map_withDensity_quantileTransport hmass', Measure.map_map hr he.measurable]
   have : r ∘ e = id := funext hre
   rw [this, Measure.map_id]

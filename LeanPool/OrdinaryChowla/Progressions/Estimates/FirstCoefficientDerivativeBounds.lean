@@ -341,7 +341,7 @@ theorem realFirstCoefficientConstant_coordinate [DecidableEq σ] (x : ℝ ⊗[�
     F.realFirstCoefficientOfPolynomial_coordinate, coefficients_monomial]
   by_cases hz : z.val.1 = 0
   · simp only [hz, Finsupp.single_eq_same, ite_true]
-  · rw [Finsupp.single_eq_of_ne hz, map_zero, Finsupp.zero_apply, ite_eq_right hz]
+  · rw [Finsupp.single_eq_of_ne hz, map_zero, zero_apply, ite_eq_right hz]
 
 theorem realFirstCoefficientConstant_slow (T : σ → ℝ) (hT : ∀ i, 0 < T i)
     (M : ℝ) (hM : 0 ≤ M) (x : ℝ ⊗[ℚ] L)

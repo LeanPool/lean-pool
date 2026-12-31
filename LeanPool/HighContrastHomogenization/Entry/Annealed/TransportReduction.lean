@@ -372,14 +372,14 @@ theorem transport_whitney_raw_split {d : ℕ} (q : Mat d) (hq : IsUnit q) (W : S
   : ℤ) (hJ : J ≤ cap) (hfin : ∀ t ≤ cap, (maximalAdaptedCellCenters W q cap t).Finite)
     (a : CoeffSpace d) (R : BlockMat d) :
     let I := {p : ℤ × (Fin d → ℤ) // IsMaximalAdaptedCellIn W q cap p.1 p.2}
-    let f := fun p : I => ((volume (adaptedCellAtCenter q p.1.1 p.1.2)).toReal / (volume
+    let f := fun p : I => ((volume (adaptedCellAtCenter q p.val.1 p.val.2)).toReal / (volume
       W).toReal) •
-      toFullBlockMat (coarseBlock (adaptedCellAtCenter q p.1.1 p.1.2) a)
+      toFullBlockMat (coarseBlock (adaptedCellAtCenter q p.val.1 p.val.2) a)
     let Z := fun t => if ht : t ≤ cap then (hfin t ht).toFinset else ∅
     let row := fun t => ofFullBlockMat (∑ z ∈ Z t,
       ((volume (adaptedCell q t)).toReal / (volume W).toReal) •
         toFullBlockMat (coarseBlock (adaptedCellTranslate q t z) a))
-    let fine := ofFullBlockMat (∑' p : {p : I // p.1.1 < J}, f p)
+    let fine := ofFullBlockMat (∑' p : {p : I // p.val.1 < J}, f p)
     Summable f →
       toFullBlockMat (normalizedBlock (ofFullBlockMat (∑' p, f p)) R) =
         toFullBlockMat (normalizedBlock (row cap) R) +
@@ -389,7 +389,7 @@ theorem transport_whitney_raw_split {d : ℕ} (q : Mat d) (hq : IsUnit q) (W : S
   have hvol (t : ℤ) (v : Fin d → ℤ) : volume (adaptedCellAtCenter q t v) = volume (adaptedCell q
     t) := by
     rw [volume_adaptedCellAtCenter, ← adaptedCellTranslate_zero q t, volume_adaptedCellTranslate]
-  have hrow (t : ℤ) (ht : t ≤ cap) : (∑' p : {p : I // p.1.1 = t}, f p) = toFullBlockMat (row t)
+  have hrow (t : ℤ) (ht : t ≤ cap) : (∑' p : {p : I // p.val.1 = t}, f p) = toFullBlockMat (row t)
     := by
     have hz : Z t = (hfin t ht).toFinset := dite_eq_left ht
     simp only [row, hz, toFullBlockMat_ofFullBlockMat]
@@ -399,13 +399,13 @@ theorem transport_whitney_raw_split {d : ℕ} (q : Mat d) (hq : IsUnit q) (W : S
     apply tsum_congr
     intro p
     dsimp only [f, adaptedCellAtCenter]
-    have hp := p.2
-    change p.1.1.1 = t at hp
+    have hp := p.property
+    change p.val.val.1 = t at hp
     rw [hp]
-    rw [show volume (adaptedCellTranslate q t (adaptedCellCenter q t p.1.1.2)) =
-      volume (adaptedCell q t) from hvol t p.1.1.2]
-  have hthree := transport_series_three_parts f hsum (fun p : I => p.1.1) J cap hJ (fun p =>
-    p.2.1.1)
+    rw [show volume (adaptedCellTranslate q t (adaptedCellCenter q t p.val.val.2)) =
+      volume (adaptedCell q t) from hvol t p.val.val.2]
+  have hthree := transport_series_three_parts f hsum (fun p : I => p.val.1) J cap hJ (fun p =>
+    p.property.1.1)
   have hraw : (∑' p, f p) = toFullBlockMat (row cap) +
       (∑ t ∈ Finset.Icc J (cap - 1), toFullBlockMat (row t)) + toFullBlockMat fine := by
     rw [hthree, hrow cap le_rfl]; simp only [fine, toFullBlockMat_ofFullBlockMat]
@@ -461,12 +461,12 @@ theorem transport_centered_whitney_bound (d : ℕ) (hd : 2 ≤ d)
     let F := adaptedMean P q oldEnd
     let H := adaptedMean P (explicitRoundedGrid jStar mPlus) newEnd
     let I := {p : ℤ × (Fin d → ℤ) // IsMaximalAdaptedCellIn W q cap p.1 p.2}
-    let f := fun (p : I) a => ((volume (adaptedCellAtCenter q p.1.1 p.1.2)).toReal / (volume
+    let f := fun (p : I) a => ((volume (adaptedCellAtCenter q p.val.1 p.val.2)).toReal / (volume
       W).toReal) •
-      toFullBlockMat (coarseBlock (adaptedCellAtCenter q p.1.1 p.1.2) a)
+      toFullBlockMat (coarseBlock (adaptedCellAtCenter q p.val.1 p.val.2) a)
     let Z := fun t => if ht : t ≤ cap then (hfin t ht).toFinset else ∅
     let G := fun a => normalizedBlock (ofFullBlockMat (∑' p, f p a)) H
-    let T := fun a => normalizedBlock (ofFullBlockMat (∑' p : {p : I // p.1.1 < (jStar : ℤ)}, f
+    let T := fun a => normalizedBlock (ofFullBlockMat (∑' p : {p : I // p.val.1 < (jStar : ℤ)}, f
       p a)) H
     let V := fun t a => ofFullBlockMat (∑ z ∈ Z t, ((volume (adaptedCell q t)).toReal / (volume
       W).toReal) •
@@ -528,7 +528,7 @@ theorem transport_centered_whitney_bound (d : ℕ) (hd : 2 ≤ d)
       (fun _ => (volume (adaptedCell q t)).toReal / (volume W).toReal) _ _ hF hH hN hδ hlow hup
     intro z hz; rw [transport_full_sub]
     exact ((toFullBlockMat_isHermitian_iff _).mpr (isSymmetricBlockMat_coarseBlockMatrix
-      (adaptedCellTranslate q t z) (⇑a.1))).sub
+      (adaptedCellTranslate q t z) (⇑a.val))).sub
       (adaptedMean_posDef d hd P γ E Ψ K S hstat hdag jStar hjStar m hm t).isHermitian
   have hsplitR (A : ℤ → ℝ) : (∑ t ∈ J, A t) = A cap + ∑ t ∈ Finset.Icc (jStar : ℤ) (cap - 1), A
     t := by
@@ -701,13 +701,13 @@ theorem transport_whitney_mean_identity (d : ℕ) (hd : 2 ≤ d)
     (N : ℝ) (hN : 1 ≤ N) (R : BlockMat d) :
     let q := explicitRoundedGrid jStar m
     let I := {p : ℤ × (Fin d → ℤ) // IsMaximalAdaptedCellIn W q cap p.1 p.2}
-    let f := fun (p : I) a => ((volume (adaptedCellAtCenter q p.1.1 p.1.2)).toReal / (volume
+    let f := fun (p : I) a => ((volume (adaptedCellAtCenter q p.val.1 p.val.2)).toReal / (volume
       W).toReal) •
-      toFullBlockMat (coarseBlock (adaptedCellAtCenter q p.1.1 p.1.2) a)
+      toFullBlockMat (coarseBlock (adaptedCellAtCenter q p.val.1 p.val.2) a)
     let Z := fun t => if ht : t ≤ cap then (hfin t ht).toFinset else ∅
     let lam := fun t => ∑ _z ∈ Z t, (volume (adaptedCell q t)).toReal / (volume W).toReal
     let G := fun a => normalizedBlock (ofFullBlockMat (∑' p, f p a)) R
-    let T := fun a => normalizedBlock (ofFullBlockMat (∑' p : {p : I // p.1.1 < (jStar : ℤ)}, f
+    let T := fun a => normalizedBlock (ofFullBlockMat (∑' p : {p : I // p.val.1 < (jStar : ℤ)}, f
       p a)) R
     SchattenMemLp P N T → (∀ᵐ a ∂P, Summable (fun p => f p a)) →
     toFullBlockMat (ofFullBlockMat (Matrix.of fun α β => ∫ a, blockMatEntry (G a) α β ∂P)) =

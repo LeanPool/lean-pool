@@ -130,7 +130,7 @@ function of finitely many real coordinates to evaluations at finitely many vecto
 This is the class A_E used in the proof of Lemma 4.2. -/
 def IsFiniteCalculusFunction (f : Dual E → ℝ) : Prop :=
   ∃ (n : ℕ) (x : Fin n → E) (H : posHomFunctions n),
-    ∀ φ, f φ = H.1 (fun i => φ (x i))
+    ∀ φ, f φ = H.val (fun i => φ (x i))
 
 /-- The infimum of the scalar p-sums of vector norms over all finite evaluation
 p-sums that dominate the absolute value of f. For finite calculus functions and finite p,
@@ -145,31 +145,31 @@ functions. Its completion is p-convex, so the free universal property compares
 this gauge with the free norm. -/
 
 private theorem scalarPSum_rpow (p : Exponent) (hp : p.IsFinite) {n : ℕ}
-    (a : Fin n → ℝ) : (scalarPSum p a) ^ p.1.toReal = ∑ i, |a i| ^ p.1.toReal := by
-  have hp0 : 0 < p.1.toReal := ENNReal.toReal_pos
-    (ne_of_gt (zero_lt_one.trans_le p.2)) (ne_of_lt hp)
+    (a : Fin n → ℝ) : (scalarPSum p a) ^ p.val.toReal = ∑ i, |a i| ^ p.val.toReal := by
+  have hp0 : 0 < p.val.toReal := ENNReal.toReal_pos
+    (ne_of_gt (zero_lt_one.trans_le p.property)) (ne_of_lt hp)
   simp only [scalarPSum, ite_eq_right (ne_of_lt hp), one_div]
   exact Real.rpow_inv_rpow
     (Finset.sum_nonneg (fun i _ => Real.rpow_nonneg (abs_nonneg _) _)) hp0.ne'
 
 private theorem scalarPSum_append_rpow (p : Exponent) (hp : p.IsFinite) {n m : ℕ}
     (a : Fin n → ℝ) (b : Fin m → ℝ) :
-    scalarPSum p (Fin.append a b) ^ p.1.toReal =
-      scalarPSum p a ^ p.1.toReal + scalarPSum p b ^ p.1.toReal := by
+    scalarPSum p (Fin.append a b) ^ p.val.toReal =
+      scalarPSum p a ^ p.val.toReal + scalarPSum p b ^ p.val.toReal := by
   simp only [scalarPSum_rpow p hp, Fin.sum_univ_add, Fin.append_left, Fin.append_right]
 
 private theorem scalarPSum_append_left (p : Exponent) (hp : p.IsFinite) {n m : ℕ}
     (a : Fin n → ℝ) (b : Fin m → ℝ) : scalarPSum p a ≤ scalarPSum p (Fin.append a b) := by
-  have hp0 : 0 < p.1.toReal := ENNReal.toReal_pos
-    (ne_of_gt (zero_lt_one.trans_le p.2)) (ne_of_lt hp)
+  have hp0 : 0 < p.val.toReal := ENNReal.toReal_pos
+    (ne_of_gt (zero_lt_one.trans_le p.property)) (ne_of_lt hp)
   apply (Real.rpow_le_rpow_iff (scalarPSum_nonneg ..) (scalarPSum_nonneg ..) hp0).mp
   rw [scalarPSum_append_rpow p hp]
   exact le_add_of_nonneg_right (Real.rpow_nonneg (scalarPSum_nonneg ..) _)
 
 private theorem scalarPSum_append_right (p : Exponent) (hp : p.IsFinite) {n m : ℕ}
     (a : Fin n → ℝ) (b : Fin m → ℝ) : scalarPSum p b ≤ scalarPSum p (Fin.append a b) := by
-  have hp0 : 0 < p.1.toReal := ENNReal.toReal_pos
-    (ne_of_gt (zero_lt_one.trans_le p.2)) (ne_of_lt hp)
+  have hp0 : 0 < p.val.toReal := ENNReal.toReal_pos
+    (ne_of_gt (zero_lt_one.trans_le p.property)) (ne_of_lt hp)
   apply (Real.rpow_le_rpow_iff (scalarPSum_nonneg ..) (scalarPSum_nonneg ..) hp0).mp
   rw [scalarPSum_append_rpow p hp]
   exact le_add_of_nonneg_left (Real.rpow_nonneg (scalarPSum_nonneg ..) _)
@@ -210,7 +210,7 @@ def majorantIdeal (p : Exponent) (hp : p.IsFinite) : OrderIdeal (Dual E → ℝ)
 def majorantUnit (p : Exponent) (hp : p.IsFinite) :
     Set (majorantIdeal (E := E) p hp).toVectorSublattice :=
   {f | ∃ (n : ℕ) (x : Fin n → E), scalarPSum p (fun i => ‖x i‖) ≤ 1 ∧
-    ∀ φ, |f.1 φ| ≤ scalarPSum p (fun i => φ (x i))}
+    ∀ φ, |f.val φ| ≤ scalarPSum p (fun i => φ (x i))}
 
 theorem majorantUnit_balanced (p : Exponent) (hp : p.IsFinite) :
     Balanced ℝ (majorantUnit (E := E) p hp) := by
@@ -221,18 +221,18 @@ theorem majorantUnit_balanced (p : Exponent) (hp : p.IsFinite) :
     exact (mul_le_of_le_one_left (scalarPSum_nonneg ..)
       (by simpa only [Real.norm_eq_abs] using hc)).trans hx
   · intro φ
-    change |c * f.1 φ| ≤ _
+    change |c * f.val φ| ≤ _
     simp only [map_smul, smul_eq_mul, scalarPSum_smul, abs_mul]
     exact mul_le_mul_of_nonneg_left (hf φ) (abs_nonneg c)
 
 private theorem scalarPSum_weighted_append (p : Exponent) (hp : p.IsFinite)
     {n m : ℕ} (a : Fin n → ℝ) (b : Fin m → ℝ) {c d : ℝ}
     (hc : 0 ≤ c) (hd : 0 ≤ d) :
-    scalarPSum p (Fin.append (fun i => c ^ (p.1.toReal)⁻¹ * a i)
-      (fun i => d ^ (p.1.toReal)⁻¹ * b i)) ^ p.1.toReal =
-      c * scalarPSum p a ^ p.1.toReal + d * scalarPSum p b ^ p.1.toReal := by
-  have hp0 : 0 < p.1.toReal := ENNReal.toReal_pos
-    (ne_of_gt (zero_lt_one.trans_le p.2)) (ne_of_lt hp)
+    scalarPSum p (Fin.append (fun i => c ^ (p.val.toReal)⁻¹ * a i)
+      (fun i => d ^ (p.val.toReal)⁻¹ * b i)) ^ p.val.toReal =
+      c * scalarPSum p a ^ p.val.toReal + d * scalarPSum p b ^ p.val.toReal := by
+  have hp0 : 0 < p.val.toReal := ENNReal.toReal_pos
+    (ne_of_gt (zero_lt_one.trans_le p.property)) (ne_of_lt hp)
   rw [scalarPSum_append_rpow p hp, scalarPSum_smul, scalarPSum_smul,
     abs_of_nonneg (Real.rpow_nonneg hc _), abs_of_nonneg (Real.rpow_nonneg hd _),
     Real.mul_rpow (Real.rpow_nonneg hc _) (scalarPSum_nonneg ..),
@@ -241,19 +241,19 @@ private theorem scalarPSum_weighted_append (p : Exponent) (hp : p.IsFinite)
 
 theorem majorantUnit_convex (p : Exponent) (hp : p.IsFinite) :
     Convex ℝ (majorantUnit (E := E) p hp) := by
-  have hp1 : 1 ≤ p.1.toReal := by exact_mod_cast ENNReal.toReal_mono (ne_of_lt hp) p.2
-  have hp0 : 0 < p.1.toReal := zero_lt_one.trans_le hp1
+  have hp1 : 1 ≤ p.val.toReal := by exact_mod_cast ENNReal.toReal_mono (ne_of_lt hp) p.property
+  have hp0 : 0 < p.val.toReal := zero_lt_one.trans_le hp1
   rintro f ⟨n, x, hx, hf⟩ g ⟨m, y, hy, hg⟩ c d hc hd hcd
-  let z : Fin (n + m) → E := Fin.append (fun i => c ^ (p.1.toReal)⁻¹ • x i)
-    (fun i => d ^ (p.1.toReal)⁻¹ • y i)
+  let z : Fin (n + m) → E := Fin.append (fun i => c ^ (p.val.toReal)⁻¹ • x i)
+    (fun i => d ^ (p.val.toReal)⁻¹ • y i)
   have heval (φ : Dual E) : (fun i => φ (z i)) =
-      Fin.append (fun i => c ^ (p.1.toReal)⁻¹ * φ (x i))
-        (fun i => d ^ (p.1.toReal)⁻¹ * φ (y i)) := by
+      Fin.append (fun i => c ^ (p.val.toReal)⁻¹ * φ (x i))
+        (fun i => d ^ (p.val.toReal)⁻¹ * φ (y i)) := by
     funext i
     exact Fin.addCases (fun j => by simp [z]) (fun j => by simp [z]) i
   have hnorm : (fun i => ‖z i‖) =
-      Fin.append (fun i => c ^ (p.1.toReal)⁻¹ * ‖x i‖)
-        (fun i => d ^ (p.1.toReal)⁻¹ * ‖y i‖) := by
+      Fin.append (fun i => c ^ (p.val.toReal)⁻¹ * ‖x i‖)
+        (fun i => d ^ (p.val.toReal)⁻¹ * ‖y i‖) := by
     funext i
     exact Fin.addCases
       (fun j => by simp [z, norm_smul, Real.norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg hc _)])
@@ -268,12 +268,12 @@ theorem majorantUnit_convex (p : Exponent) (hp : p.IsFinite) :
   · intro φ
     apply (Real.rpow_le_rpow_iff (abs_nonneg _) (scalarPSum_nonneg ..) hp0).mp
     rw [heval, scalarPSum_weighted_append p hp _ _ hc hd]
-    change |c * f.1 φ + d * g.1 φ| ^ p.1.toReal ≤ _
-    have habs : |c * f.1 φ + d * g.1 φ| ≤ c * |f.1 φ| + d * |g.1 φ| := by
+    change |c * f.val φ + d * g.val φ| ^ p.val.toReal ≤ _
+    have habs : |c * f.val φ + d * g.val φ| ≤ c * |f.val φ| + d * |g.val φ| := by
       simpa only [abs_mul, abs_of_nonneg hc, abs_of_nonneg hd] using
-        abs_add_le (c * f.1 φ) (d * g.1 φ)
+        abs_add_le (c * f.val φ) (d * g.val φ)
     refine (Real.rpow_le_rpow (abs_nonneg _) habs hp0.le).trans ?_
-    have hconv := (convexOn_rpow hp1).2 (abs_nonneg (f.1 φ)) (abs_nonneg (g.1 φ)) hc hd hcd
+    have hconv := (convexOn_rpow hp1).2 (abs_nonneg (f.val φ)) (abs_nonneg (g.val φ)) hc hd hcd
     simp only [smul_eq_mul] at hconv
     exact hconv.trans (add_le_add
       (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (abs_nonneg _) (hf φ) hp0.le) hc)
@@ -283,7 +283,7 @@ theorem majorantUnit_absorbent (p : Exponent) (hp : p.IsFinite) :
     Absorbent ℝ (majorantUnit (E := E) p hp) := by
   rw [absorbent_iff_eventually_nhdsNE_zero]
   intro f
-  obtain ⟨n, x, hx⟩ := f.2
+  obtain ⟨n, x, hx⟩ := f.property
   have hlim : Tendsto (fun c : ℝ => |c| * scalarPSum p (fun i => ‖x i‖))
       (𝓝[≠] 0) (𝓝 0) := by
     simpa only [abs_zero, zero_mul] using
@@ -293,7 +293,7 @@ theorem majorantUnit_absorbent (p : Exponent) (hp : p.IsFinite) :
   refine ⟨n, fun i => c • x i, ?_, ?_⟩
   · simpa only [norm_smul, Real.norm_eq_abs, scalarPSum_smul, abs_abs] using hc.le
   · intro φ
-    change |c * f.1 φ| ≤ _
+    change |c * f.val φ| ≤ _
     simp only [map_smul, smul_eq_mul, scalarPSum_smul, abs_mul]
     exact mul_le_mul_of_nonneg_left (hx φ) (abs_nonneg c)
 
@@ -314,7 +314,7 @@ private theorem majorant_eval_bound (p : Exponent) {n : ℕ} (x : Fin n → E) (
 
 private theorem majorantUnit_eval_le (p : Exponent) (hp : p.IsFinite)
     {f : (majorantIdeal (E := E) p hp).toVectorSublattice}
-    (hf : f ∈ majorantUnit p hp) (φ : Dual E) : |f.1 φ| ≤ ‖φ‖ := by
+    (hf : f ∈ majorantUnit p hp) (φ : Dual E) : |f.val φ| ≤ ‖φ‖ := by
   obtain ⟨n, x, hx, hf⟩ := hf
   exact (hf φ).trans ((majorant_eval_bound p x φ).trans
     (mul_le_of_le_one_right (norm_nonneg _) hx))
@@ -324,7 +324,7 @@ theorem majorantSeminorm_eq_zero (p : Exponent) (hp : p.IsFinite)
     (hf : majorantSeminorm p hp f = 0) : f = 0 := by
   apply Subtype.ext
   funext φ
-  change f.1 φ = 0
+  change f.val φ = 0
   apply abs_eq_zero.mp
   apply le_antisymm ?_ (abs_nonneg _)
   apply le_of_forall_pos_le_add
@@ -335,8 +335,8 @@ theorem majorantSeminorm_eq_zero (p : Exponent) (hp : p.IsFinite)
     exact div_pos hε (by positivity)
   obtain ⟨r, hr, hrt, g, hg, hfg⟩ :=
     exists_lt_of_gauge_lt (majorantUnit_absorbent (E := E) p hp) hg
-  have hval : f.1 φ = r * g.1 φ :=
-    congrArg (fun k : (majorantIdeal (E := E) p hp).toVectorSublattice => k.1 φ) hfg.symm
+  have hval : f.val φ = r * g.val φ :=
+    congrArg (fun k : (majorantIdeal (E := E) p hp).toVectorSublattice => k.val φ) hfg.symm
   rw [hval, abs_mul, abs_of_pos hr]
   have hbound := majorantUnit_eval_le p hp hg φ
   have hrt' : r * (‖φ‖ + 1) < ε := (lt_div_iff₀ (by positivity)).mp hrt
@@ -344,7 +344,7 @@ theorem majorantSeminorm_eq_zero (p : Exponent) (hp : p.IsFinite)
 
 theorem majorantSeminorm_le (p : Exponent) (hp : p.IsFinite)
     (f : (majorantIdeal (E := E) p hp).toVectorSublattice) {n : ℕ} (x : Fin n → E)
-    (hx : ∀ φ, |f.1 φ| ≤ scalarPSum p (fun i => φ (x i))) :
+    (hx : ∀ φ, |f.val φ| ≤ scalarPSum p (fun i => φ (x i))) :
     majorantSeminorm p hp f ≤ scalarPSum p (fun i => ‖x i‖) := by
   apply le_of_forall_pos_le_add
   intro ε hε
@@ -358,7 +358,7 @@ theorem majorantSeminorm_le (p : Exponent) (hp : p.IsFinite)
       abs_of_pos (inv_pos.mpr hr)]
     exact (inv_mul_le_one₀ hr).mpr (le_add_of_nonneg_right hε.le)
   · intro φ
-    change |r⁻¹ * f.1 φ| ≤ _
+    change |r⁻¹ * f.val φ| ≤ _
     simp only [map_smul, smul_eq_mul, scalarPSum_smul, abs_mul]
     exact mul_le_mul_of_nonneg_left (hx φ) (abs_nonneg _)
 
@@ -372,10 +372,10 @@ private theorem majorantCost_bddBelow (p : Exponent) (f : Dual E → ℝ) :
 
 private theorem majorantSeminorm_eq_cost (p : Exponent) (hp : p.IsFinite)
     (f : (majorantIdeal (E := E) p hp).toVectorSublattice) :
-    majorantSeminorm p hp f = majorantCost p f.1 := by
+    majorantSeminorm p hp f = majorantCost p f.val := by
   apply le_antisymm
   · apply le_csInf
-    · obtain ⟨n, x, hx⟩ := f.2
+    · obtain ⟨n, x, hx⟩ := f.property
       exact ⟨_, n, x, rfl, hx⟩
     · rintro _ ⟨n, x, rfl, hx⟩
       exact majorantSeminorm_le p hp f x hx
@@ -383,12 +383,12 @@ private theorem majorantSeminorm_eq_cost (p : Exponent) (hp : p.IsFinite)
     intro r hr
     obtain ⟨t, ht, htr, g, ⟨n, x, hx, hg⟩, hfg⟩ :=
       exists_lt_of_gauge_lt (majorantUnit_absorbent (E := E) p hp) hr
-    have hcost : majorantCost p f.1 ≤ scalarPSum p (fun i => ‖t • x i‖) := by
-      apply csInf_le (majorantCost_bddBelow p f.1)
+    have hcost : majorantCost p f.val ≤ scalarPSum p (fun i => ‖t • x i‖) := by
+      apply csInf_le (majorantCost_bddBelow p f.val)
       refine ⟨n, fun i => t • x i, rfl, ?_⟩
       intro φ
       rw [← hfg]
-      change |t * g.1 φ| ≤ _
+      change |t * g.val φ| ≤ _
       simp only [map_smul, smul_eq_mul, scalarPSum_smul, abs_mul]
       exact mul_le_mul_of_nonneg_left (hg φ) (abs_nonneg _)
     refine hcost.trans_lt (lt_of_le_of_lt ?_ htr)
@@ -400,7 +400,7 @@ theorem majorantSeminorm_solid (p : Exponent) (hp : p.IsFinite)
     majorantSeminorm p hp f ≤ majorantSeminorm p hp g := by
   rw [majorantSeminorm_eq_cost p hp g]
   apply le_csInf
-  · obtain ⟨n, x, hx⟩ := g.2
+  · obtain ⟨n, x, hx⟩ := g.property
     exact ⟨_, n, x, rfl, hx⟩
   · rintro _ ⟨n, x, rfl, hx⟩
     exact majorantSeminorm_le p hp f x (fun φ => (hfg φ).trans (hx φ))
@@ -467,7 +467,7 @@ private theorem posHom_apply_bound {n : ℕ} (H : posHomFunctions n) (a : Fin n 
 /-- Evaluate a majorized function as a lattice homomorphism. -/
 def majorantEvaluation (p : Exponent) (hp : p.IsFinite) (φ : Dual E) :
     VecLatHom (MajorantSpace (E := E) p hp) ℝ where
-  toFun f := f.1 φ
+  toFun f := f.val φ
   map_add' := by intros; rfl
   map_smul' := by intros; rfl
   map_sup' := by intros; rfl
@@ -477,14 +477,14 @@ def majorantEvaluation (p : Exponent) (hp : p.IsFinite) (φ : Dual E) :
 def majorantCalculus (p : Exponent) (hp : p.IsFinite) {n : ℕ}
     (f : Fin n → MajorantSpace (E := E) p hp) :
     VecLatHom (posHomFunctions n) (MajorantSpace (E := E) p hp) where
-  toFun H := ⟨fun φ => H (fun i => (f i).1 φ), by
+  toFun H := ⟨fun φ => H (fun i => (f i).val φ), by
     let G : MajorantSpace (E := E) p hp := ‖H‖ • ∑ i, |f i|
-    apply (majorantIdeal p hp).mem_of_abs_le_abs G.2
+    apply (majorantIdeal p hp).mem_of_abs_le_abs G.property
     intro φ
-    have hbound := posHom_apply_bound H (fun i => (f i).1 φ)
-    change |H (fun i => (f i).1 φ)| ≤ |majorantEvaluation p hp φ G|
+    have hbound := posHom_apply_bound H (fun i => (f i).val φ)
+    change |H (fun i => (f i).val φ)| ≤ |majorantEvaluation p hp φ G|
     simp only [G, map_smul, map_sum, VecLatHom.map_abs, smul_eq_mul]
-    change |H (fun i => (f i).1 φ)| ≤ |‖H‖ * (∑ i, |(f i).1 φ|)|
+    change |H (fun i => (f i).val φ)| ≤ |‖H‖ * (∑ i, |(f i).val φ|)|
     rw [abs_of_nonneg (mul_nonneg (norm_nonneg _)
       (Finset.sum_nonneg (fun i _ => abs_nonneg _)))]
     exact hbound⟩
@@ -496,13 +496,13 @@ def majorantCalculus (p : Exponent) (hp : p.IsFinite) {n : ℕ}
 private theorem majorantSpace_near (p : Exponent) (hp : p.IsFinite)
     (f : MajorantSpace (E := E) p hp) (ε : ℝ) (hε : 0 < ε) :
     ∃ (n : ℕ) (x : Fin n → E), scalarPSum p (fun i => ‖x i‖) < ‖f‖ + ε ∧
-      ∀ φ, |f.1 φ| ≤ scalarPSum p (fun i => φ (x i)) := by
+      ∀ φ, |f.val φ| ≤ scalarPSum p (fun i => φ (x i)) := by
   have hne : {r : ℝ | ∃ (n : ℕ) (x : Fin n → E),
       r = scalarPSum p (fun i => ‖x i‖) ∧
-      ∀ φ, |f.1 φ| ≤ scalarPSum p (fun i => φ (x i))}.Nonempty := by
-    obtain ⟨n, x, hx⟩ := f.2
+      ∀ φ, |f.val φ| ≤ scalarPSum p (fun i => φ (x i))}.Nonempty := by
+    obtain ⟨n, x, hx⟩ := f.property
     exact ⟨_, n, x, rfl, hx⟩
-  have hlt : majorantCost p f.1 < ‖f‖ + ε := by
+  have hlt : majorantCost p f.val < ‖f‖ + ε := by
     rw [← majorantSeminorm_eq_cost p hp f]
     exact lt_add_of_pos_right _ hε
   obtain ⟨r, ⟨n, x, rfl, hx⟩, hr⟩ := exists_lt_of_csInf_lt hne hlt
@@ -514,13 +514,13 @@ private theorem scalarPSum_flatten (p : Exponent) (hp : p.IsFinite) {n : ℕ}
     scalarPSum p (fun j => a (e j).1 (e j).2) = scalarPSum p (fun i => scalarPSum p (a i)) := by
   classical
   dsimp only
-  have hp0 : 0 < p.1.toReal := ENNReal.toReal_pos
-    (ne_of_gt (zero_lt_one.trans_le p.2)) (ne_of_lt hp)
+  have hp0 : 0 < p.val.toReal := ENNReal.toReal_pos
+    (ne_of_gt (zero_lt_one.trans_le p.property)) (ne_of_lt hp)
   apply Real.rpow_left_injOn hp0.ne' (scalarPSum_nonneg ..) (scalarPSum_nonneg ..)
   simp only [scalarPSum_rpow p hp, abs_of_nonneg (scalarPSum_nonneg p _)]
   simpa only [Fintype.sum_sigma] using
     (Fintype.equivFin (Σ i, Fin (m i))).symm.sum_comp
-      (fun j => |a j.1 j.2| ^ p.1.toReal)
+      (fun j => |a j.1 j.2| ^ p.val.toReal)
 
 private theorem majorantCalculus_pSum_bound (p : Exponent) (hp : p.IsFinite) {n : ℕ}
     (f : Fin n → MajorantSpace (E := E) p hp) :
@@ -534,8 +534,8 @@ private theorem majorantCalculus_pSum_bound (p : Exponent) (hp : p.IsFinite) {n 
   let e := (Fintype.equivFin (Σ i, Fin (m i))).symm
   let z : Fin (Fintype.card (Σ i, Fin (m i))) → E := fun j => x (e j).1 (e j).2
   have hdom (φ : Dual E) :
-      |(majorantCalculus p hp f (pSumFunction p n)).1 φ| ≤ scalarPSum p (fun j => φ (z j)) := by
-    change |scalarPSum p (fun i => (f i).1 φ)| ≤ _
+      |(majorantCalculus p hp f (pSumFunction p n)).val φ| ≤ scalarPSum p (fun j => φ (z j)) := by
+    change |scalarPSum p (fun i => (f i).val φ)| ≤ _
     rw [abs_of_nonneg (scalarPSum_nonneg ..)]
     have heq := scalarPSum_flatten p hp m (fun i j => φ (x i j))
     change scalarPSum p (fun j => φ (z j)) = _ at heq
@@ -558,7 +558,8 @@ private theorem majorantCalculus_pSum_bound (p : Exponent) (hp : p.IsFinite) {n 
     _ ≤ scalarPSum p (fun i => ‖f i‖) + scalarPSum p (fun _ : Fin n => δ) :=
       scalarPSum_add_le p _ _
     _ ≤ scalarPSum p (fun i => ‖f i‖) + ε := by
-      have hle := scalarPSum_mono_exponent (show Exponent.one ≤ p from p.2) (fun _ : Fin n => δ)
+      have hle := scalarPSum_mono_exponent (show Exponent.one ≤ p from p.property)
+          (fun _ : Fin n => δ)
       have hid : (n : ℝ) * δ ≤ ε := by
         have : ((n : ℝ) + 1) * δ = ε := by dsimp [δ]; field_simp
         nlinarith
@@ -571,7 +572,7 @@ private theorem majorantCalculus_pSum_bound (p : Exponent) (hp : p.IsFinite) {n 
 def posHomReindex {n m : ℕ} (r : Fin n → Fin m) :
     VecLatHom (posHomFunctions n) (posHomFunctions m) where
   toFun H := ⟨⟨fun a => H (fun i => a (r i)),
-    H.1.continuous.comp (continuous_pi (fun i => continuous_apply (r i)))⟩, by
+    H.val.continuous.comp (continuous_pi (fun i => continuous_apply (r i)))⟩, by
       intro c hc a
       exact PosHomFunction.map_smul_of_nonneg H c hc (fun i => a (r i))⟩
   map_add' := by intros; rfl
@@ -606,15 +607,15 @@ private theorem latticePSum_abs_sub_le {X : Type u} [NormedAddCommGroup X] [Latt
     change |scalarPSum p (fun i => a (Fin.castAdd n i)) -
       scalarPSum p (fun i => a (Fin.natAdd n i))| ≤ _
     have hnorm := abs_norm_sub_norm_le
-      (WithLp.toLp p.1 (fun i => a (Fin.castAdd n i)))
-      (WithLp.toLp p.1 (fun i => a (Fin.natAdd n i)))
-    have hle := scalarPSum_mono_exponent (show Exponent.one ≤ p from p.2)
+      (WithLp.toLp p.val (fun i => a (Fin.castAdd n i)))
+      (WithLp.toLp p.val (fun i => a (Fin.natAdd n i)))
+    have hle := scalarPSum_mono_exponent (show Exponent.one ≤ p from p.property)
       (fun i => a (Fin.castAdd n i) - a (Fin.natAdd n i))
     rw [scalarPSum_eq_piLp_norm] at hle
     rw [scalarPSum_eq_piLp_norm, scalarPSum_eq_piLp_norm]
     refine hnorm.trans (hle.trans_eq ?_)
     simp only [AddSubmonoidClass.coe_finsetSum, ContinuousMap.toFun_eq_coe,
-      ContinuousMap.coe_sum, Finset.sum_apply]
+      FunLike.coe_sum, Finset.sum_apply]
     change scalarPSum Exponent.one
         (fun i => a (Fin.castAdd n i) - a (Fin.natAdd n i)) =
       ∑ i, |a (Fin.castAdd n i) - a (Fin.natAdd n i)|
@@ -686,7 +687,7 @@ private theorem majorantCompletion_pConvex (p : Exponent) (hp : p.IsFinite) :
     have hleft := ((latticePSum_continuous p n).norm.tendsto x).comp hz
     have hnorm : Tendsto (fun k i => ‖z k i‖) atTop (𝓝 (fun i => ‖x i‖)) :=
       tendsto_pi_nhds.mpr (fun i => (hf i).norm)
-    have hright := ((pSumFunction p n).1.continuous.tendsto (fun i => ‖x i‖)).comp hnorm
+    have hright := ((pSumFunction p n).val.continuous.tendsto (fun i => ‖x i‖)).comp hnorm
     rw [one_mul]
     refine le_of_tendsto_of_tendsto' hleft hright ?_
     intro k
@@ -759,7 +760,7 @@ private theorem finite_calculus_membership_proof (p : Exponent) (hp : p.IsFinite
   apply congrArg ENNReal.ofReal
   have hu : ‖g‖ ≤ majorantCost p (g : Dual E → ℝ) := by
     apply le_csInf
-    · have hG := (majorantCalculus p hp (fun i => majorantDelta p hp (x i)) H).2
+    · have hG := (majorantCalculus p hp (fun i => majorantDelta p hp (x i)) H).property
       obtain ⟨m, y, hy⟩ := hG
       refine ⟨_, m, y, rfl, ?_⟩
       intro φ
@@ -858,25 +859,25 @@ theorem majorant_norm (p : Exponent) (hp : p.IsFinite) (v : FVL E) :
   majorant_norm_proof p hp v
 
 /-- Conjugate exponent, including p'=infinity when p=1. -/
-def conjugate (p : Exponent) : Exponent := ⟨(1 - p.1⁻¹)⁻¹, ENNReal.one_le_inv.mpr tsub_le_self⟩
+def conjugate (p : Exponent) : Exponent := ⟨(1 - p.val⁻¹)⁻¹, ENNReal.one_le_inv.mpr tsub_le_self⟩
 
 /-- Equation (4.2): the image of the conjugate-exponent unit ball under the series map.
 Using `HasSum` records convergence, including for arbitrary input sequences. -/
 def diskOfSequence (p : Exponent) (x : ℕ → E) : Set E :=
-  {y | ∃ t : lp (fun _ : ℕ => ℝ) (conjugate p).1,
+  {y | ∃ t : lp (fun _ : ℕ => ℝ) (conjugate p).val,
     ‖t‖ ≤ 1 ∧ HasSum (fun n => t n • x n) y}
 
 /-- Section 4.1: summable disks for finite p; nonempty absolutely convex compact sets
 at the endpoint p = infinity. -/
 def IsPCompactDisk (p : Exponent) (K : Set E) : Prop :=
   (p.IsFinite ∧ ∃ x : ℕ → E,
-    Summable (fun n => ‖x n‖ ^ p.1.toReal) ∧ K = diskOfSequence p x) ∨
+    Summable (fun n => ‖x n‖ ^ p.val.toReal) ∧ K = diskOfSequence p x) ∨
   (p = Exponent.infinity ∧ K.Nonempty ∧ AbsConvex ℝ K ∧ IsCompact K)
 
 /-- For finite exponents, the revised definition retains the summable-sequence model. -/
 theorem isPCompactDisk_iff_of_finite (p : Exponent) (hp : p.IsFinite) (K : Set E) :
     IsPCompactDisk p K ↔ ∃ x : ℕ → E,
-      Summable (fun n => ‖x n‖ ^ p.1.toReal) ∧ K = diskOfSequence p x := by
+      Summable (fun n => ‖x n‖ ^ p.val.toReal) ∧ K = diskOfSequence p x := by
   constructor
   · rintro (⟨_, h⟩ | ⟨rfl, _⟩)
     · exact h
@@ -923,54 +924,54 @@ def IsRelativelyPCompact (p : Exponent) (A : Set E) : Prop :=
 
 /-- The scalar series norm used by equation (4.3). -/
 def seriesPSum (p : Exponent) (a : ℕ → ℝ) : ℝ :=
-  (∑' n, |a n| ^ p.1.toReal) ^ (1 / p.1.toReal)
+  (∑' n, |a n| ^ p.val.toReal) ^ (1 / p.val.toReal)
 
 /-- Section 4.1: summability justifies the disk's series formula. -/
 theorem disk_series_summable [CompleteSpace E] (p : Exponent) (hp : p.IsFinite)
-    (x : ℕ → E) (hx : Summable (fun n => ‖x n‖ ^ p.1.toReal))
-    (t : lp (fun _ : ℕ => ℝ) (conjugate p).1) :
+    (x : ℕ → E) (hx : Summable (fun n => ‖x n‖ ^ p.val.toReal))
+    (t : lp (fun _ : ℕ => ℝ) (conjugate p).val) :
     Summable (fun n => t n • x n) := by
-  have hp0 : 0 < p.1.toReal := ENNReal.toReal_pos
-    (ne_of_gt (zero_lt_one.trans_le p.2)) (ne_of_lt hp)
-  by_cases hp1 : p.1 = 1
+  have hp0 : 0 < p.val.toReal := ENNReal.toReal_pos
+    (ne_of_gt (zero_lt_one.trans_le p.property)) (ne_of_lt hp)
+  by_cases hp1 : p.val = 1
   · have hx' : Summable (fun n => ‖x n‖) := by simpa [hp1] using hx
     apply Summable.of_norm
     apply Summable.of_nonneg_of_le (fun n => norm_nonneg _) ?_ (hx'.mul_left ‖t‖)
     intro n
     rw [norm_smul]
     exact mul_le_mul_of_nonneg_right
-      (lp.norm_apply_le_norm (ne_of_gt (zero_lt_one.trans_le (conjugate p).2)) t n)
+      (lp.norm_apply_le_norm (ne_of_gt (zero_lt_one.trans_le (conjugate p).property)) t n)
       (norm_nonneg _)
-  · have hp1' : 1 < p.1.toReal := by
+  · have hp1' : 1 < p.val.toReal := by
       exact_mod_cast (ENNReal.toReal_lt_toReal ENNReal.one_ne_top (ne_of_lt hp)).mpr
-        (lt_of_le_of_ne p.2 (Ne.symm hp1))
-    have hconj : p.1.toReal.HolderConjugate (conjugate p).1.toReal :=
+        (lt_of_le_of_ne p.property (Ne.symm hp1))
+    have hconj : p.val.toReal.HolderConjugate (conjugate p).val.toReal :=
       (ENNReal.HolderConjugate.toReal_iff hp1').mpr
-        (ENNReal.HolderConjugate.inv_one_sub_inv' p.2)
-    let a : lp (fun _ : ℕ => ℝ) p.1 :=
+        (ENNReal.HolderConjugate.inv_one_sub_inv' p.property)
+    let a : lp (fun _ : ℕ => ℝ) p.val :=
       ⟨fun n => ‖x n‖, (memℓp_gen_iff hp0).mpr (by simpa using hx)⟩
     apply Summable.of_norm
     convert (lp.summable_mul hconj a t) using 1
     ext n
     simp [a, norm_smul, mul_comm]
 
-private theorem conjugate_holder (p : Exponent) (hp : p.IsFinite) (hp1 : p.1 ≠ 1) :
-    p.1.toReal.HolderConjugate (conjugate p).1.toReal := by
+private theorem conjugate_holder (p : Exponent) (hp : p.IsFinite) (hp1 : p.val ≠ 1) :
+    p.val.toReal.HolderConjugate (conjugate p).val.toReal := by
   apply ENNReal.HolderConjugate.toReal_iff _ |>.mpr
-    (ENNReal.HolderConjugate.inv_one_sub_inv' p.2)
+    (ENNReal.HolderConjugate.inv_one_sub_inv' p.property)
   exact_mod_cast (ENNReal.toReal_lt_toReal ENNReal.one_ne_top (ne_of_lt hp)).mpr
-    (lt_of_le_of_ne p.2 hp1.symm)
+    (lt_of_le_of_ne p.property hp1.symm)
 
 private theorem conjugate_mul_bound (p : Exponent) (hp : p.IsFinite)
-    (a : lp (fun _ : ℕ => ℝ) p.1) (t : lp (fun _ : ℕ => ℝ) (conjugate p).1) :
+    (a : lp (fun _ : ℕ => ℝ) p.val) (t : lp (fun _ : ℕ => ℝ) (conjugate p).val) :
     Summable (fun n => ‖t n‖ * ‖a n‖) ∧
       ∑' n, ‖t n‖ * ‖a n‖ ≤ ‖t‖ * ‖a‖ := by
-  by_cases hp1 : p.1 = 1
+  by_cases hp1 : p.val = 1
   · have ha : Summable (fun n => ‖a n‖) := by
       simpa [hp1] using (lp.memℓp a).summable (by simp [hp1])
     have hpoint (n : ℕ) : ‖t n‖ * ‖a n‖ ≤ ‖t‖ * ‖a n‖ :=
       mul_le_mul_of_nonneg_right
-        (lp.norm_apply_le_norm (ne_of_gt (zero_lt_one.trans_le (conjugate p).2)) t n)
+        (lp.norm_apply_le_norm (ne_of_gt (zero_lt_one.trans_le (conjugate p).property)) t n)
         (norm_nonneg _)
     refine ⟨Summable.of_nonneg_of_le (fun n => by positivity) hpoint (ha.mul_left ‖t‖), ?_⟩
     calc
@@ -985,19 +986,19 @@ private theorem conjugate_mul_bound (p : Exponent) (hp : p.IsFinite)
 
 /-- The unit ball of the conjugate sequence space, on the common sequence carrier. -/
 def coefficientBall (q : Exponent) : Set (ℕ → ℝ) :=
-  {t | ∃ a : lp (fun _ : ℕ => ℝ) q.1, ‖a‖ ≤ 1 ∧ ⇑a = t}
+  {t | ∃ a : lp (fun _ : ℕ => ℝ) q.val, ‖a‖ ≤ 1 ∧ ⇑a = t}
 
 private theorem coefficientBall_finite (q : Exponent) (hq : q.IsFinite) :
-    coefficientBall q = {t | ∀ s : Finset ℕ, ∑ i ∈ s, ‖t i‖ ^ q.1.toReal ≤ 1} := by
-  have hq0 : 0 < q.1.toReal := ENNReal.toReal_pos
-    (ne_of_gt (zero_lt_one.trans_le q.2)) (ne_of_lt hq)
+    coefficientBall q = {t | ∀ s : Finset ℕ, ∑ i ∈ s, ‖t i‖ ^ q.val.toReal ≤ 1} := by
+  have hq0 : 0 < q.val.toReal := ENNReal.toReal_pos
+    (ne_of_gt (zero_lt_one.trans_le q.property)) (ne_of_lt hq)
   ext t
   constructor
   · rintro ⟨a, ha, rfl⟩ s
     exact (lp.sum_rpow_le_norm_rpow hq0 a s).trans
       (by simpa using Real.rpow_le_rpow (norm_nonneg a) ha hq0.le)
   · intro ht
-    have hs : Summable (fun i => ‖t i‖ ^ q.1.toReal) :=
+    have hs : Summable (fun i => ‖t i‖ ^ q.val.toReal) :=
       summable_of_sum_le (fun i => Real.rpow_nonneg (norm_nonneg _) _) ht
     refine ⟨⟨t, (memℓp_gen_iff hq0).mpr hs⟩, ?_, rfl⟩
     exact lp.norm_le_of_forall_sum_le hq0 zero_le_one (by simpa using ht)
@@ -1016,7 +1017,7 @@ private theorem coefficientBall_infinity :
 
 private theorem coefficientBall_compact (q : Exponent) : IsCompact (coefficientBall q) := by
   have hclosed : IsClosed (coefficientBall q) := by
-    by_cases hq : q.1 = ⊤
+    by_cases hq : q.val = ⊤
     · have hq' : q = Exponent.infinity := Subtype.ext hq
       rw [hq', coefficientBall_infinity]
       simp_rw [ofPred_forall]
@@ -1031,25 +1032,26 @@ private theorem coefficientBall_compact (q : Exponent) : IsCompact (coefficientB
   apply (isCompact_pi_infinite (fun _ : ℕ =>
     isCompact_Icc (a := (-1 : ℝ)) (b := 1))).of_isClosed_subset hclosed
   rintro t ⟨a, ha, rfl⟩ i
-  exact abs_le.mp ((lp.norm_apply_le_norm (ne_of_gt (zero_lt_one.trans_le q.2)) a i).trans ha)
+  exact abs_le.mp ((lp.norm_apply_le_norm (ne_of_gt (zero_lt_one.trans_le q.property)) a i).trans
+      ha)
 
 section DiskSeries
 variable [CompleteSpace E]
 
 private theorem coefficient_series_bound (p : Exponent) (hp : p.IsFinite)
-    (x : lp (fun _ : ℕ => E) p.1) (t : coefficientBall (conjugate p)) :
-    Summable (fun n => t.1 n • x n) ∧ ‖∑' n, t.1 n • x n‖ ≤ ‖x‖ := by
-  obtain ⟨a, ha, hta⟩ := t.2
+    (x : lp (fun _ : ℕ => E) p.val) (t : coefficientBall (conjugate p)) :
+    Summable (fun n => t.val n • x n) ∧ ‖∑' n, t.val n • x n‖ ≤ ‖x‖ := by
+  obtain ⟨a, ha, hta⟩ := t.property
   have h := conjugate_mul_bound p hp (lp.toNorm x) a
   have hs : Summable (fun n => ‖a n • x n‖) := by
     simpa [norm_smul, lp.toNorm] using h.1
-  have htn : Summable (fun n => ‖t.1 n • x n‖) := by
+  have htn : Summable (fun n => ‖t.val n • x n‖) := by
     simpa only [hta] using hs
-  have htx : Summable (fun n => t.1 n • x n) := by
+  have htx : Summable (fun n => t.val n • x n) := by
     simpa only [hta] using hs.of_norm
   refine ⟨htx, ?_⟩
   calc
-    ‖∑' n, t.1 n • x n‖ ≤ ∑' n, ‖t.1 n • x n‖ := norm_tsum_le_tsum_norm htn
+    ‖∑' n, t.val n • x n‖ ≤ ∑' n, ‖t.val n • x n‖ := norm_tsum_le_tsum_norm htn
     _ ≤ ‖a‖ * ‖x‖ := by
       have h' := h.2
       rw [lp.norm_toNorm] at h'
@@ -1058,30 +1060,30 @@ private theorem coefficient_series_bound (p : Exponent) (hp : p.IsFinite)
 
 /-- Sum a sequence against a coefficient vector in the conjugate unit ball. -/
 def coefficientSeries (p : Exponent) (hp : p.IsFinite)
-    (t : coefficientBall (conjugate p)) : lp (fun _ : ℕ => E) p.1 →L[ℝ] E :=
+    (t : coefficientBall (conjugate p)) : lp (fun _ : ℕ => E) p.val →L[ℝ] E :=
   LinearMap.mkContinuous
-    { toFun := fun x => ∑' n, t.1 n • x n
+    { toFun := fun x => ∑' n, t.val n • x n
       map_add' := by
         intro x y
-        simpa only [lp.coeFn_add, Pi.add_apply, smul_add] using
+        simpa only [FunLike.coe_add, Pi.add_apply, smul_add] using
           ((coefficient_series_bound p hp x t).1.tsum_add
             (coefficient_series_bound p hp y t).1)
       map_smul' := by
         intro c x
-        change (∑' n, t.1 n • (c • x n)) = c • ∑' n, t.1 n • x n
+        change (∑' n, t.val n • (c • x n)) = c • ∑' n, t.val n • x n
         calc
-          _ = ∑' n, c • (t.1 n • x n) := tsum_congr (fun n => smul_comm ..)
+          _ = ∑' n, c • (t.val n • x n) := tsum_congr (fun n => smul_comm ..)
           _ = _ := (coefficient_series_bound p hp x t).1.tsum_const_smul c }
     1 (fun x => by
-      change ‖∑' n, t.1 n • x n‖ ≤ 1 * ‖x‖
+      change ‖∑' n, t.val n • x n‖ ≤ 1 * ‖x‖
       simpa only [one_mul] using (coefficient_series_bound p hp x t).2)
 
 private theorem coefficientSeries_single (p : Exponent) (hp : p.IsFinite)
     (t : coefficientBall (conjugate p)) (i : ℕ) (x : E) :
-    coefficientSeries p hp t (lp.single p.1 i x) = t.1 i • x := by
-  change (∑' n, t.1 n • (lp.single (E := fun _ : ℕ => E) p.1 i x) n) = _
-  have h : (fun n => t.1 n • (lp.single (E := fun _ : ℕ => E) p.1 i x) n) =
-      Pi.single i (t.1 i • x) := by
+    coefficientSeries p hp t (lp.single p.val i x) = t.val i • x := by
+  change (∑' n, t.val n • (lp.single (E := fun _ : ℕ => E) p.val i x) n) = _
+  have h : (fun n => t.val n • (lp.single (E := fun _ : ℕ => E) p.val i x) n) =
+      Pi.single i (t.val i • x) := by
     ext n
     by_cases hni : n = i
     · subst n
@@ -1091,17 +1093,17 @@ private theorem coefficientSeries_single (p : Exponent) (hp : p.IsFinite)
   rw [tsum_eq_single i (fun n hn => Pi.single_eq_of_ne hn _), Pi.single_eq_same]
 
 private theorem coefficientSeries_continuous (p : Exponent) (hp : p.IsFinite)
-    (x : lp (fun _ : ℕ => E) p.1) :
+    (x : lp (fun _ : ℕ => E) p.val) :
     Continuous (fun t : coefficientBall (conjugate p) => coefficientSeries p hp t x) := by
-  let xN (N : ℕ) : lp (fun _ : ℕ => E) p.1 :=
-    ∑ n ∈ Finset.range N, lp.single p.1 n (x n)
+  let xN (N : ℕ) : lp (fun _ : ℕ => E) p.val :=
+    ∑ n ∈ Finset.range N, lp.single p.val n (x n)
   have hlim : Tendsto xN atTop (𝓝 x) :=
     (lp.hasSum_single (ne_of_lt hp) x).tendsto_sum_nat
   have hcont (N : ℕ) : Continuous (fun t : coefficientBall (conjugate p) =>
       coefficientSeries p hp t (xN N)) := by
     simp only [xN, map_sum, coefficientSeries_single]
     exact continuous_finsetSum _ (fun n _ =>
-      ((continuous_apply n).comp continuous_subtype_val).smul continuous_const)
+      ((continuous_apply n).comp continuous_subtypeVal).smul continuous_const)
   have hu : TendstoUniformly (fun N (t : coefficientBall (conjugate p)) =>
       coefficientSeries p hp t (xN N)) (fun t => coefficientSeries p hp t x) atTop := by
     apply Metric.tendstoUniformly_iff.mpr
@@ -1122,9 +1124,9 @@ theorem summable_disk_compact [CompleteSpace E] (p : Exponent) (K : Set E)
   swap
   · exact hK
   obtain ⟨hp, x, hx, rfl⟩ := hK
-  have hp0 : 0 < p.1.toReal := ENNReal.toReal_pos
-    (ne_of_gt (zero_lt_one.trans_le p.2)) (ne_of_lt hp)
-  let a : lp (fun _ : ℕ => E) p.1 := ⟨x, (memℓp_gen_iff hp0).mpr hx⟩
+  have hp0 : 0 < p.val.toReal := ENNReal.toReal_pos
+    (ne_of_gt (zero_lt_one.trans_le p.property)) (ne_of_lt hp)
+  let a : lp (fun _ : ℕ => E) p.val := ⟨x, (memℓp_gen_iff hp0).mpr hx⟩
   have heq : diskOfSequence p x =
       range (fun t : coefficientBall (conjugate p) => coefficientSeries p hp t a) := by
     ext y
@@ -1133,9 +1135,9 @@ theorem summable_disk_compact [CompleteSpace E] (p : Exponent) (K : Set E)
       refine ⟨⟨t, t, ht, rfl⟩, ?_⟩
       exact hty.tsum_eq
     · rintro ⟨t, rfl⟩
-      obtain ⟨b, hb, hbt⟩ := t.2
+      obtain ⟨b, hb, hbt⟩ := t.property
       refine ⟨b, hb, ?_⟩
-      change HasSum (fun n => b n • a n) (∑' n, t.1 n • a n)
+      change HasSum (fun n => b n • a n) (∑' n, t.val n • a n)
       simpa only [hbt] using (coefficient_series_bound p hp a t).1.hasSum
   refine ⟨?_, ?_, ?_⟩
   · exact ⟨0, 0, by simp, by simp⟩
@@ -1145,7 +1147,7 @@ theorem summable_disk_compact [CompleteSpace E] (p : Exponent) (K : Set E)
       refine ⟨c • t, ?_, ?_⟩
       · simpa only [norm_smul, mul_one] using
           (mul_le_mul hc ht (norm_nonneg t) zero_le_one)
-      · simpa only [lp.coeFn_smul, Pi.smul_apply, smul_smul, smul_eq_mul] using htz.const_smul c
+      · simpa only [FunLike.coe_smul, Pi.smul_apply, smul_smul, smul_eq_mul] using htz.const_smul c
     · intro y hy z hz c d hc hd hcd
       obtain ⟨t, ht, hty⟩ := hy
       obtain ⟨s, hs, hsz⟩ := hz
@@ -1154,7 +1156,7 @@ theorem summable_disk_compact [CompleteSpace E] (p : Exponent) (K : Set E)
         rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
           abs_of_nonneg hc, abs_of_nonneg hd]
         nlinarith
-      · simpa only [lp.coeFn_add, lp.coeFn_smul, Pi.add_apply, Pi.smul_apply,
+      · simpa only [FunLike.coe_add, FunLike.coe_smul, Pi.add_apply, Pi.smul_apply,
           add_smul, smul_smul, smul_eq_mul] using (hty.const_smul c).add (hsz.const_smul d)
   · rw [heq]
     let : CompactSpace (coefficientBall (conjugate p)) :=
@@ -1162,14 +1164,14 @@ theorem summable_disk_compact [CompleteSpace E] (p : Exponent) (K : Set E)
     exact isCompact_range (coefficientSeries_continuous p hp a)
 
 private theorem exists_conjugate_norming (p : Exponent) (hp : p.IsFinite)
-    (a : lp (fun _ : ℕ => ℝ) p.1) :
-    ∃ t : lp (fun _ : ℕ => ℝ) (conjugate p).1,
+    (a : lp (fun _ : ℕ => ℝ) p.val) :
+    ∃ t : lp (fun _ : ℕ => ℝ) (conjugate p).val,
       ‖t‖ ≤ 1 ∧ ∑' n, t n * a n = ‖a‖ := by
   have hsign (r : ℝ) : ‖(SignType.sign r : ℝ)‖ ≤ 1 := by
     rcases lt_trichotomy r 0 with h | rfl | h <;> simp_all
-  by_cases hp1 : p.1 = 1
-  · have hq : (conjugate p).1 = ⊤ := by simp [conjugate, hp1]
-    let t : lp (fun _ : ℕ => ℝ) (conjugate p).1 :=
+  by_cases hp1 : p.val = 1
+  · have hq : (conjugate p).val = ⊤ := by simp [conjugate, hp1]
+    let t : lp (fun _ : ℕ => ℝ) (conjugate p).val :=
       ⟨fun n => (SignType.sign (a n) : ℝ), by
         change Memℓp (fun n => (SignType.sign (a n) : ℝ)) _
         rw [hq, memℓp_infty_iff]
@@ -1189,70 +1191,70 @@ private theorem exists_conjugate_norming (p : Exponent) (hp : p.IsFinite)
       exact ⟨0, by simp, by simp⟩
     have ha0 : 0 < ‖a‖ := norm_pos_iff.mpr ha
     have hpq := conjugate_holder p hp hp1
-    let b : lp (fun _ : ℕ => ℝ) p.1 := ‖a‖⁻¹ • a
+    let b : lp (fun _ : ℕ => ℝ) p.val := ‖a‖⁻¹ • a
     have hb : ‖b‖ = 1 := by
       simp [b, norm_smul, ha0.ne']
-    let f (n : ℕ) : ℝ := (SignType.sign (b n) : ℝ) * |b n| ^ (p.1.toReal - 1)
-    have hf (n : ℕ) : ‖f n‖ = ‖b n‖ ^ (p.1.toReal - 1) := by
+    let f (n : ℕ) : ℝ := (SignType.sign (b n) : ℝ) * |b n| ^ (p.val.toReal - 1)
+    have hf (n : ℕ) : ‖f n‖ = ‖b n‖ ^ (p.val.toReal - 1) := by
       rcases lt_trichotomy (b n) 0 with hn | hn | hn
       · simp [f, hn, abs_of_nonneg (Real.rpow_nonneg (abs_nonneg _) _)]
       · simp [f, hn, Real.zero_rpow (sub_pos.mpr hpq.lt).ne']
       · simp [f, hn, abs_of_nonneg (Real.rpow_nonneg (abs_nonneg _) _)]
-    have hfp (n : ℕ) : ‖f n‖ ^ (conjugate p).1.toReal = ‖b n‖ ^ p.1.toReal := by
+    have hfp (n : ℕ) : ‖f n‖ ^ (conjugate p).val.toReal = ‖b n‖ ^ p.val.toReal := by
       rw [hf, ← Real.rpow_mul (norm_nonneg _), hpq.sub_one_mul_conj]
-    let t : lp (fun _ : ℕ => ℝ) (conjugate p).1 :=
+    let t : lp (fun _ : ℕ => ℝ) (conjugate p).val :=
       ⟨f, (memℓp_gen_iff hpq.symm.pos).mpr (by
         simpa only [hfp] using (lp.memℓp b).summable hpq.pos)⟩
     have ht : ‖t‖ = 1 := by
       rw [lp.norm_eq_tsum_rpow hpq.symm.pos]
-      change (∑' n, ‖f n‖ ^ (conjugate p).1.toReal) ^ (1 / (conjugate p).1.toReal) = 1
+      change (∑' n, ‖f n‖ ^ (conjugate p).val.toReal) ^ (1 / (conjugate p).val.toReal) = 1
       simp_rw [hfp]
       rw [← lp.norm_rpow_eq_tsum hpq.pos b, hb]
       simp
     refine ⟨t, ht.le, ?_⟩
-    have hprod (n : ℕ) : t n * b n = ‖b n‖ ^ p.1.toReal := by
-      change ((SignType.sign (b n) : ℝ) * |b n| ^ (p.1.toReal - 1)) * b n = _
+    have hprod (n : ℕ) : t n * b n = ‖b n‖ ^ p.val.toReal := by
+      change ((SignType.sign (b n) : ℝ) * |b n| ^ (p.val.toReal - 1)) * b n = _
       rw [mul_right_comm, sign_mul_self, mul_comm]
       simpa only [sub_add_cancel, Real.norm_eq_abs] using
-        (Real.rpow_add_one' (y := p.1.toReal - 1) (abs_nonneg (b n))
+        (Real.rpow_add_one' (y := p.val.toReal - 1) (abs_nonneg (b n))
           (by simpa only [sub_add_cancel] using hpq.ne_zero)).symm
     have hab (n : ℕ) : a n = ‖a‖ * b n := by
-      simp [b, lp.coeFn_smul, smul_eq_mul, ha0.ne']
+      simp [b, smul_eq_mul, ha0.ne']
     calc
       _ = ∑' n, ‖a‖ * (t n * b n) := tsum_congr (fun n => by rw [hab n]; ring)
-      _ = ‖a‖ * (∑' n, ‖b n‖ ^ p.1.toReal) := by simp_rw [hprod]; rw [tsum_mul_left]
+      _ = ‖a‖ * (∑' n, ‖b n‖ ^ p.val.toReal) := by simp_rw [hprod]; rw [tsum_mul_left]
       _ = ‖a‖ := by rw [← lp.norm_rpow_eq_tsum hpq.pos b, hb]; simp
 
 /-- Apply a continuous dual functional coordinatewise to a p-summable vector sequence. -/
-def lpDualImage (p : Exponent) (x : lp (fun _ : ℕ => E) p.1) (φ : Dual E) :
-    lp (fun _ : ℕ => ℝ) p.1 :=
+def lpDualImage (p : Exponent) (x : lp (fun _ : ℕ => E) p.val) (φ : Dual E) :
+    lp (fun _ : ℕ => ℝ) p.val :=
   ⟨fun n => φ (x n), ((lp.memℓp x).norm.const_mul ‖φ‖).mono (fun n => φ.le_opNorm (x n))⟩
 
 private theorem lpSupport_freeNorm_le (p : Exponent) (hp : p.IsFinite)
-    (x : lp (fun _ : ℕ => E) p.1) :
+    (x : lp (fun _ : ℕ => E) p.val) :
     freeNormExt p (fun φ => ‖lpDualImage p x φ‖) ≤ ENNReal.ofReal ‖x‖ := by
-  have hp0 : 0 < p.1.toReal := ENNReal.toReal_pos
-    (ne_of_gt (zero_lt_one.trans_le p.2)) (ne_of_lt hp)
+  have hp0 : 0 < p.val.toReal := ENNReal.toReal_pos
+    (ne_of_gt (zero_lt_one.trans_le p.property)) (ne_of_lt hp)
   rw [freeNormExt, ite_eq_right (ne_of_lt hp)]
   refine iSup_le fun n => iSup_le fun φ => iSup_le fun hφ => ENNReal.ofReal_le_ofReal ?_
   apply (Real.rpow_le_rpow_iff (scalarPSum_nonneg ..) (norm_nonneg x) hp0).mp
   rw [scalarPSum_rpow p hp]
   simp only [abs_norm, lp.norm_rpow_eq_tsum hp0]
-  have hs (i : Fin n) : Summable (fun k => ‖lpDualImage p x (φ i) k‖ ^ p.1.toReal) :=
+  have hs (i : Fin n) : Summable (fun k => ‖lpDualImage p x (φ i) k‖ ^ p.val.toReal) :=
     (lp.memℓp (lpDualImage p x (φ i))).summable hp0
   rw [← Summable.tsum_finsetSum (fun i _ => hs i)]
   apply Summable.tsum_le_tsum ?_ (summable_sum (fun i _ => hs i)) ((lp.memℓp x).summable hp0)
   intro k
-  change (∑ i, |φ i (x k)| ^ p.1.toReal) ≤ ‖x k‖ ^ p.1.toReal
+  change (∑ i, |φ i (x k)| ^ p.val.toReal) ≤ ‖x k‖ ^ p.val.toReal
   rw [← scalarPSum_rpow p hp]
   exact Real.rpow_le_rpow (scalarPSum_nonneg ..)
     (normAdmissible_eval_le_norm p φ hφ (x k)) hp0.le
 
 private theorem support_disk_norm [CompleteSpace E] (p : Exponent) (hp : p.IsFinite)
-    (x : lp (fun _ : ℕ => E) p.1) (φ : Dual E) :
+    (x : lp (fun _ : ℕ => E) p.val) (φ : Dual E) :
     support (diskOfSequence p x) φ = ‖lpDualImage p x φ‖ := by
-  have hp0 : 0 < p.1.toReal := ENNReal.toReal_pos
-    (ne_of_gt (zero_lt_one.trans_le p.2)) (ne_of_lt hp)
+  have hp0 : 0 < p.val.toReal := ENNReal.toReal_pos
+    (ne_of_gt (zero_lt_one.trans_le p.property)) (ne_of_lt hp)
   have hx := (lp.memℓp x).summable hp0
   have hK := summable_disk_compact p (diskOfSequence p x) (Or.inl ⟨hp, x, hx, rfl⟩)
   apply le_antisymm
@@ -1275,12 +1277,13 @@ private theorem support_disk_norm [CompleteSpace E] (p : Exponent) (hp : p.IsFin
     have hy : (∑' n, t n • x n) ∈ diskOfSequence p x := ⟨t, ht, htx.hasSum⟩
     have hval : φ (∑' n, t n • x n) = ‖lpDualImage p x φ‖ := by
       rw [φ.map_tsum htx]
-      simpa only [map_smul, smul_eq_mul, lpDualImage] using hta
+      change (∑' n, t n * φ (x n)) = ‖lpDualImage p x φ‖ at hta
+      simpa only [map_smul, smul_eq_mul] using hta
     simpa only [hval, abs_of_nonneg (norm_nonneg _)] using
       le_support _ hK.2.2.isBounded φ hy
 
 /-- The homogeneous function given by the p-norm of a sequence’s dual evaluations. -/
-def lpSupport (p : Exponent) (hp : p.IsFinite) (x : lp (fun _ : ℕ => E) p.1) :
+def lpSupport (p : Exponent) (hp : p.IsFinite) (x : lp (fun _ : ℕ => E) p.val) :
     HP p E :=
   ⟨fun φ => ‖lpDualImage p x φ‖, by
     constructor
@@ -1293,7 +1296,7 @@ def lpSupport (p : Exponent) (hp : p.IsFinite) (x : lp (fun _ : ℕ => E) p.1) :
     · exact (lpSupport_freeNorm_le p hp x).trans_lt ENNReal.ofReal_lt_top⟩
 
 private theorem lpSupport_norm_le (p : Exponent) (hp : p.IsFinite)
-    (x : lp (fun _ : ℕ => E) p.1) : ‖lpSupport p hp x‖ ≤ ‖x‖ :=
+    (x : lp (fun _ : ℕ => E) p.val) : ‖lpSupport p hp x‖ ≤ ‖x‖ :=
   ENNReal.toReal_le_of_le_ofReal (norm_nonneg _) (lpSupport_freeNorm_le p hp x)
 
 private theorem lpSupport_lipschitz (p : Exponent) (hp : p.IsFinite) :
@@ -1313,48 +1316,48 @@ private theorem lpSupport_lipschitz (p : Exponent) (hp : p.IsFinite) :
   exact abs_norm_sub_norm_le _ _
 
 private theorem lpSupport_finite (p : Exponent) (hp : p.IsFinite) (x : ℕ → E) (N : ℕ) :
-    lpSupport p hp (∑ n ∈ Finset.range N, lp.single p.1 n (x n)) =
-      (latticePSum p (fun i : Fin N => delta p (x i))).1 := by
-  have hp0 : 0 < p.1.toReal := ENNReal.toReal_pos
-    (ne_of_gt (zero_lt_one.trans_le p.2)) (ne_of_lt hp)
+    lpSupport p hp (∑ n ∈ Finset.range N, lp.single p.val n (x n)) =
+      (latticePSum p (fun i : Fin N => delta p (x i))).val := by
+  have hp0 : 0 < p.val.toReal := ENNReal.toReal_pos
+    (ne_of_gt (zero_lt_one.trans_le p.property)) (ne_of_lt hp)
   apply Subtype.ext
   funext φ
-  change ‖lpDualImage p (∑ n ∈ Finset.range N, lp.single p.1 n (x n)) φ‖ = _
+  change ‖lpDualImage p (∑ n ∈ Finset.range N, lp.single p.val n (x n)) φ‖ = _
   rw [latticePSum_apply]
-  have heq : lpDualImage p (∑ n ∈ Finset.range N, lp.single p.1 n (x n)) φ =
-      ∑ n ∈ Finset.range N, lp.single p.1 n (φ (x n)) := by
+  have heq : lpDualImage p (∑ n ∈ Finset.range N, lp.single p.val n (x n)) φ =
+      ∑ n ∈ Finset.range N, lp.single p.val n (φ (x n)) := by
     ext k
-    change φ ((∑ n ∈ Finset.range N, lp.single p.1 n (x n)) k) = _
-    simp only [lp.coeFn_sum, lp.coeFn_single, Finset.sum_apply, Finset.sum_pi_single]
+    change φ ((∑ n ∈ Finset.range N, lp.single p.val n (x n)) k) = _
+    simp only [FunLike.coe_sum, lp.coeFn_single, Finset.sum_apply, Finset.sum_pi_single]
     split_ifs <;> simp
   rw [heq]
-  change ‖∑ n ∈ Finset.range N, lp.single p.1 n (φ (x n))‖ =
+  change ‖∑ n ∈ Finset.range N, lp.single p.val n (φ (x n))‖ =
     scalarPSum p (fun i : Fin N => φ (x i))
   apply Real.rpow_left_injOn hp0.ne' (norm_nonneg _) (scalarPSum_nonneg ..)
   dsimp only
   rw [lp.norm_sum_single hp0, scalarPSum_rpow p hp]
   simpa only [Real.norm_eq_abs] using
-    (Fin.sum_univ_eq_sum_range (fun n => |φ (x n)| ^ p.1.toReal) N).symm
+    (Fin.sum_univ_eq_sum_range (fun n => |φ (x n)| ^ p.val.toReal) N).symm
 
 /-- Equation (4.3), including the free norm estimate and norm convergence of finite p-sums. -/
 theorem summable_support [CompleteSpace E] (p : Exponent) (hp : p.IsFinite)
-    (x : ℕ → E) (hx : Summable (fun n => ‖x n‖ ^ p.1.toReal)) :
+    (x : ℕ → E) (hx : Summable (fun n => ‖x n‖ ^ p.val.toReal)) :
     ∃ h : Free p E,
       (∀ φ, h φ = support (diskOfSequence p x) φ ∧ h φ = seriesPSum p (fun n => φ (x n))) ∧
       ‖h‖ ≤ seriesPSum p (fun n => ‖x n‖) ∧
       Tendsto (fun N => latticePSum p (fun i : Fin N => delta p (x i))) atTop (𝓝 h) := by
-  have hp0 : 0 < p.1.toReal := ENNReal.toReal_pos
-    (ne_of_gt (zero_lt_one.trans_le p.2)) (ne_of_lt hp)
-  let a : lp (fun _ : ℕ => E) p.1 := ⟨x, (memℓp_gen_iff hp0).mpr hx⟩
+  have hp0 : 0 < p.val.toReal := ENNReal.toReal_pos
+    (ne_of_gt (zero_lt_one.trans_le p.property)) (ne_of_lt hp)
+  let a : lp (fun _ : ℕ => E) p.val := ⟨x, (memℓp_gen_iff hp0).mpr hx⟩
   have hlim : Tendsto
-      (fun N => (latticePSum p (fun i : Fin N => delta p (x i))).1)
+      (fun N => (latticePSum p (fun i : Fin N => delta p (x i))).val)
       atTop (𝓝 (lpSupport p hp a)) := by
     simp_rw [← lpSupport_finite p hp]
     exact (lpSupport_lipschitz p hp).continuous.tendsto a |>.comp
       ((lp.hasSum_single (ne_of_lt hp) a).tendsto_sum_nat)
   have hmem : lpSupport p hp a ∈ freeSublattice p E :=
     (VectorSublattice.isClosed_topologicalClosure _).mem_of_tendsto hlim
-      (Eventually.of_forall fun N => (latticePSum p (fun i : Fin N => delta p (x i))).2)
+      (Eventually.of_forall fun N => (latticePSum p (fun i : Fin N => delta p (x i))).property)
   let h : Free p E := ⟨lpSupport p hp a, hmem⟩
   refine ⟨h, ?_, ?_, ?_⟩
   · intro φ
@@ -1386,7 +1389,7 @@ theorem pCompactDisk_image [CompleteSpace F]
   apply Or.inl
   refine ⟨hp, fun n => T (x n), ?_, ?_⟩
   · apply Summable.of_nonneg_of_le (fun n => Real.rpow_nonneg (norm_nonneg _) _)
-      (fun n => ?_) (hx.mul_left (‖T‖ ^ p.1.toReal))
+      (fun n => ?_) (hx.mul_left (‖T‖ ^ p.val.toReal))
     simpa only [Real.mul_rpow (norm_nonneg T) (norm_nonneg (x n))] using
       Real.rpow_le_rpow (norm_nonneg _) (T.le_opNorm (x n)) ENNReal.toReal_nonneg
   · ext y
@@ -1403,10 +1406,10 @@ theorem pCompactDisk_image [CompleteSpace F]
 private theorem segment_summableDisk [CompleteSpace E] (p : Exponent) (hp : p.IsFinite) (x : E) :
     IsPCompactDisk p {y | ∃ t : ℝ, |t| ≤ 1 ∧ y = t • x} ∧
       ∀ φ, support {y | ∃ t : ℝ, |t| ≤ 1 ∧ y = t • x} φ = |φ x| := by
-  have hp0 : 0 < p.1.toReal := ENNReal.toReal_pos
-    (ne_of_gt (zero_lt_one.trans_le p.2)) (ne_of_lt hp)
-  have hq0 : 0 < (conjugate p).1 := zero_lt_one.trans_le (conjugate p).2
-  have hsum (t : lp (fun _ : ℕ => ℝ) (conjugate p).1) :
+  have hp0 : 0 < p.val.toReal := ENNReal.toReal_pos
+    (ne_of_gt (zero_lt_one.trans_le p.property)) (ne_of_lt hp)
+  have hq0 : 0 < (conjugate p).val := zero_lt_one.trans_le (conjugate p).property
+  have hsum (t : lp (fun _ : ℕ => ℝ) (conjugate p).val) :
       HasSum (fun n => t n • (Pi.single 0 x : ℕ → E) n) (t 0 • x) := by
     simpa using hasSum_single (f := fun n => t n • (Pi.single 0 x : ℕ → E) n) 0
       (fun n hn => by rw [Pi.single_eq_of_ne hn]; exact smul_zero _)
@@ -1416,12 +1419,12 @@ private theorem segment_summableDisk [CompleteSpace E] (p : Exponent) (hp : p.Is
     · rintro ⟨t, ht, hty⟩
       exact ⟨t 0, (lp.norm_apply_le_norm hq0.ne' t 0).trans ht, hty.unique (hsum t)⟩
     · rintro ⟨c, hc, rfl⟩
-      refine ⟨lp.single (conjugate p).1 0 c, ?_, ?_⟩
+      refine ⟨lp.single (conjugate p).val 0 c, ?_, ?_⟩
       · simpa only [lp.norm_single hq0, Real.norm_eq_abs] using hc
-      · simpa using hsum (lp.single (conjugate p).1 0 c)
+      · simpa using hsum (lp.single (conjugate p).val 0 c)
   have hK : IsPCompactDisk p {y | ∃ t : ℝ, |t| ≤ 1 ∧ y = t • x} := by
     refine Or.inl ⟨hp, Pi.single 0 x, ?_, heq.symm⟩
-    exact (lp.memℓp (lp.single (E := fun _ : ℕ => E) p.1 0 x)).summable hp0
+    exact (lp.memℓp (lp.single (E := fun _ : ℕ => E) p.val 0 x)).summable hp0
   refine ⟨hK, ?_⟩
   intro φ
   have hc := summable_disk_compact p _ hK
@@ -1444,11 +1447,11 @@ theorem segment_pCompactDisk [CompleteSpace E] (p : Exponent) (x : E) :
     exact ⟨(isPCompactDisk_infinity_iff _).mpr (summable_disk_compact _ _ hseg.1), hseg.2⟩
 
 private theorem support_disk_rpow [CompleteSpace E] (p : Exponent) (hp : p.IsFinite)
-    (x : ℕ → E) (hx : Summable (fun n => ‖x n‖ ^ p.1.toReal)) (φ : Dual E) :
-    support (diskOfSequence p x) φ ^ p.1.toReal = ∑' n, |φ (x n)| ^ p.1.toReal := by
-  have hp0 : 0 < p.1.toReal := ENNReal.toReal_pos
-    (ne_of_gt (zero_lt_one.trans_le p.2)) (ne_of_lt hp)
-  let b : lp (fun _ : ℕ => E) p.1 := ⟨x, (memℓp_gen_iff hp0).mpr hx⟩
+    (x : ℕ → E) (hx : Summable (fun n => ‖x n‖ ^ p.val.toReal)) (φ : Dual E) :
+    support (diskOfSequence p x) φ ^ p.val.toReal = ∑' n, |φ (x n)| ^ p.val.toReal := by
+  have hp0 : 0 < p.val.toReal := ENNReal.toReal_pos
+    (ne_of_gt (zero_lt_one.trans_le p.property)) (ne_of_lt hp)
+  let b : lp (fun _ : ℕ => E) p.val := ⟨x, (memℓp_gen_iff hp0).mpr hx⟩
   rw [show support (diskOfSequence p x) φ = ‖lpDualImage p b φ‖ from support_disk_norm p hp b φ,
     lp.norm_rpow_eq_tsum hp0]
   rfl
@@ -1459,8 +1462,8 @@ theorem pCompactDisk_support_combination [CompleteSpace E] (p : Exponent)
     (hK : ∀ i, IsPCompactDisk p (K i)) (a : Fin m → ℝ) (ha : ∀ i, 0 ≤ a i) :
     ∃ L : Set E, IsPCompactDisk p L ∧
       ∀ φ, support L φ = scalarPSum p (fun i => a i * support (K i) φ) := by
-  have hp0 : 0 < p.1.toReal := ENNReal.toReal_pos
-    (ne_of_gt (zero_lt_one.trans_le p.2)) (ne_of_lt hp)
+  have hp0 : 0 < p.val.toReal := ENNReal.toReal_pos
+    (ne_of_gt (zero_lt_one.trans_le p.property)) (ne_of_lt hp)
   cases m with
   | zero =>
     refine ⟨_, (segment_pCompactDisk p (0 : E)).1, ?_⟩
@@ -1471,11 +1474,11 @@ theorem pCompactDisk_support_combination [CompleteSpace E] (p : Exponent)
     choose x hx hKx using fun i => (isPCompactDisk_iff_of_finite p hp (K i)).mp (hK i)
     let e : ℕ ≃ Fin (m + 1) × ℕ := Classical.choice inferInstance
     let z (n : ℕ) : E := a (e n).1 • x (e n).1 (e n).2
-    have hrow (i : Fin (m + 1)) : Summable (fun n => ‖a i • x i n‖ ^ p.1.toReal) := by
+    have hrow (i : Fin (m + 1)) : Summable (fun n => ‖a i • x i n‖ ^ p.val.toReal) := by
       simpa only [norm_smul, Real.norm_eq_abs, abs_of_nonneg (ha i),
-        Real.mul_rpow (ha i) (norm_nonneg _)] using (hx i).mul_left (a i ^ p.1.toReal)
-    have hz : Summable (fun n => ‖z n‖ ^ p.1.toReal) := by
-      apply (e.summable_iff (f := fun k => ‖a k.1 • x k.1 k.2‖ ^ p.1.toReal)).mpr
+        Real.mul_rpow (ha i) (norm_nonneg _)] using (hx i).mul_left (a i ^ p.val.toReal)
+    have hz : Summable (fun n => ‖z n‖ ^ p.val.toReal) := by
+      apply (e.summable_iff (f := fun k => ‖a k.1 • x k.1 k.2‖ ^ p.val.toReal)).mpr
       exact (summable_prod_of_nonneg (fun _ => by positivity)).mpr
         ⟨hrow, (hasSum_fintype _).summable⟩
     refine ⟨diskOfSequence p z, (Or.inl ⟨hp, z, hz, rfl⟩), ?_⟩
@@ -1483,16 +1486,17 @@ theorem pCompactDisk_support_combination [CompleteSpace E] (p : Exponent)
     have hcomp := summable_disk_compact p (diskOfSequence p z) (Or.inl ⟨hp, z, hz, rfl⟩)
     apply Real.rpow_left_injOn hp0.ne'
       (apply_nonneg (supportSeminorm _ hcomp.1 hcomp.2.2.isBounded) φ) (scalarPSum_nonneg ..)
-    change support (diskOfSequence p z) φ ^ p.1.toReal =
-      (scalarPSum p (fun i => a i * support (K i) φ)) ^ p.1.toReal
+    change support (diskOfSequence p z) φ ^ p.val.toReal =
+      (scalarPSum p (fun i => a i * support (K i) φ)) ^ p.val.toReal
     rw [support_disk_rpow p hp z hz, scalarPSum_rpow p hp]
-    have hs : Summable (fun k : Fin (m + 1) × ℕ => |φ (a k.1 • x k.1 k.2)| ^ p.1.toReal) := by
+    have hs : Summable (fun k : Fin (m + 1) × ℕ => |φ (a k.1 • x k.1 k.2)| ^ p.val.toReal) := by
       apply e.summable_iff.mp
-      let b : lp (fun _ : ℕ => E) p.1 := ⟨z, (memℓp_gen_iff hp0).mpr hz⟩
-      simpa only [Function.comp_def, lpDualImage, Real.norm_eq_abs] using
-        (lp.memℓp (lpDualImage p b φ)).summable hp0
-    change (∑' n, |φ (a (e n).1 • x (e n).1 (e n).2)| ^ p.1.toReal) = _
-    rw [e.tsum_eq (fun k => |φ (a k.1 • x k.1 k.2)| ^ p.1.toReal), hs.tsum_prod, tsum_fintype]
+      let b : lp (fun _ : ℕ => E) p.val := ⟨z, (memℓp_gen_iff hp0).mpr hz⟩
+      have hsum := (lp.memℓp (lpDualImage p b φ)).summable hp0
+      change Summable (fun n => ‖φ (z n)‖ ^ p.val.toReal) at hsum
+      simpa only [Function.comp_def, z, Real.norm_eq_abs] using hsum
+    change (∑' n, |φ (a (e n).1 • x (e n).1 (e n).2)| ^ p.val.toReal) = _
+    rw [e.tsum_eq (fun k => |φ (a k.1 • x k.1 k.2)| ^ p.val.toReal), hs.tsum_prod, tsum_fintype]
     apply Finset.sum_congr rfl
     intro i _
     have hci := summable_disk_compact p (K i) (hK i)
@@ -1594,8 +1598,8 @@ theorem tauP_locallyConvex [CompleteSpace E] (p : Exponent) :
     IsTopologicalAddGroup (Dual E) ∧ ContinuousSMul ℝ (Dual E) ∧
       LocallyConvexSpace ℝ (Dual E) := by
   let q : SeminormFamily ℝ (Dual E) {K : Set E // IsPCompactDisk p K} :=
-    fun K => supportSeminorm K.1 (summable_disk_compact p K.1 K.2).1
-      (summable_disk_compact p K.1 K.2).2.2.isBounded
+    fun K => supportSeminorm K.val (summable_disk_compact p K.val K.property).1
+      (summable_disk_compact p K.val K.property).2.2.isBounded
   have heq : tauP p E = q.moduleFilterBasis.topology := by
     rw [← seminorm_generate_eq q]
     unfold tauP supportTopology
@@ -1605,19 +1609,19 @@ theorem tauP_locallyConvex [CompleteSpace E] (p : Exponent) :
     · rintro ⟨K, hK, φ, r, hr, rfl⟩
       exact ⟨⟨K, hK⟩, φ, r, hr, rfl⟩
     · rintro ⟨K, φ, r, hr, rfl⟩
-      exact ⟨K.1, K.2, φ, r, hr, rfl⟩
+      exact ⟨K.val, K.property, φ, r, hr, rfl⟩
   let : TopologicalSpace (Dual E) := tauP p E
   have hq : WithSeminorms q := ⟨heq⟩
   exact ⟨hq.isTopologicalAddGroup, hq.continuousSMul, hq.toLocallyConvexSpace⟩
 
 private theorem disk_dominates_finite_families [CompleteSpace E]
     (p : Exponent) (hp : p.IsFinite) (m : ℕ → ℕ) (x : ∀ n, Fin (m n) → E)
-    (hx : Summable (fun n => (scalarPSum p (fun i => ‖x n i‖)) ^ p.1.toReal)) :
+    (hx : Summable (fun n => (scalarPSum p (fun i => ‖x n i‖)) ^ p.val.toReal)) :
     ∃ K : Set E, IsPCompactDisk p K ∧
       ∀ n φ, scalarPSum p (fun i => φ (x n i)) ≤ support K φ := by
   classical
-  have hp0 : 0 < p.1.toReal := ENNReal.toReal_pos
-    (ne_of_gt (zero_lt_one.trans_le p.2)) (ne_of_lt hp)
+  have hp0 : 0 < p.val.toReal := ENNReal.toReal_pos
+    (ne_of_gt (zero_lt_one.trans_le p.property)) (ne_of_lt hp)
   let I := Σ n : ℕ, Fin (m n + 1)
   let y : I → E := fun a => Fin.lastCases 0 (x a.1) a.2
   let e : ℕ ≃ I := Classical.choice inferInstance
@@ -1626,39 +1630,39 @@ private theorem disk_dominates_finite_families [CompleteSpace E]
       (∑' j : Fin (m n + 1), f (y ⟨n, j⟩)) = ∑ i, f (x n i) := by
     simp only [tsum_fintype, Fin.sum_univ_castSucc, y, Fin.lastCases_castSucc,
       Fin.lastCases_last, hf, add_zero]
-  have hrow (n : ℕ) : (∑' j : Fin (m n + 1), ‖y ⟨n, j⟩‖ ^ p.1.toReal) =
-      scalarPSum p (fun i => ‖x n i‖) ^ p.1.toReal := by
-    rw [sum_padded (fun x => ‖x‖ ^ p.1.toReal)
+  have hrow (n : ℕ) : (∑' j : Fin (m n + 1), ‖y ⟨n, j⟩‖ ^ p.val.toReal) =
+      scalarPSum p (fun i => ‖x n i‖) ^ p.val.toReal := by
+    rw [sum_padded (fun x => ‖x‖ ^ p.val.toReal)
       (by rw [norm_zero, Real.zero_rpow hp0.ne']) n, scalarPSum_rpow p hp]
     simp only [abs_norm]
-  have hy : Summable (fun a : I => ‖y a‖ ^ p.1.toReal) := by
+  have hy : Summable (fun a : I => ‖y a‖ ^ p.val.toReal) := by
     apply (summable_sigma_of_nonneg (fun _ => by positivity)).mpr
     exact ⟨fun _ => (hasSum_fintype _).summable, by simpa only [hrow] using hx⟩
-  have hz : Summable (fun n => ‖z n‖ ^ p.1.toReal) := e.summable_iff.mpr hy
+  have hz : Summable (fun n => ‖z n‖ ^ p.val.toReal) := e.summable_iff.mpr hy
   have hK : IsPCompactDisk p (diskOfSequence p z) := (Or.inl ⟨hp, z, hz, rfl⟩)
   refine ⟨diskOfSequence p z, hK, ?_⟩
   intro n φ
   have hc := summable_disk_compact p _ hK
   apply (Real.rpow_le_rpow_iff (scalarPSum_nonneg ..)
     (apply_nonneg (supportSeminorm _ hc.1 hc.2.2.isBounded) φ) hp0).mp
-  change (scalarPSum p (fun i => φ (x n i))) ^ p.1.toReal ≤
-    support (diskOfSequence p z) φ ^ p.1.toReal
+  change (scalarPSum p (fun i => φ (x n i))) ^ p.val.toReal ≤
+    support (diskOfSequence p z) φ ^ p.val.toReal
   rw [support_disk_rpow p hp z hz]
-  let b : lp (fun _ : ℕ => E) p.1 := ⟨z, (memℓp_gen_iff hp0).mpr hz⟩
-  have hφ : Summable (fun k => |φ (z k)| ^ p.1.toReal) := by
+  let b : lp (fun _ : ℕ => E) p.val := ⟨z, (memℓp_gen_iff hp0).mpr hz⟩
+  have hφ : Summable (fun k => |φ (z k)| ^ p.val.toReal) := by
     have hsum := (lp.memℓp (lpDualImage p b φ)).summable hp0
-    change Summable (fun k => ‖φ (z k)‖ ^ p.1.toReal) at hsum
+    change Summable (fun k => ‖φ (z k)‖ ^ p.val.toReal) at hsum
     simpa only [Real.norm_eq_abs] using hsum
   let row : Fin (m n) ↪ ℕ :=
     Fin.castSuccEmb.trans ((Function.Embedding.sigmaMk n).trans e.symm.toEmbedding)
   rw [scalarPSum_rpow p hp]
-  change _ ≤ ∑' k, |φ (z k)| ^ p.1.toReal
+  change _ ≤ ∑' k, |φ (z k)| ^ p.val.toReal
   calc
-    _ = ∑ k ∈ Finset.univ.map row, |φ (z k)| ^ p.1.toReal := by
+    _ = ∑ k ∈ Finset.univ.map row, |φ (z k)| ^ p.val.toReal := by
       rw [Finset.sum_map]
       apply Finset.sum_congr rfl
       intro i _
-      change |φ (x n i)| ^ p.1.toReal = |φ (y (e (e.symm ⟨n, i.castSucc⟩)))| ^ p.1.toReal
+      change |φ (x n i)| ^ p.val.toReal = |φ (y (e (e.symm ⟨n, i.castSucc⟩)))| ^ p.val.toReal
       rw [e.apply_symm_apply]
       simp only [y, Fin.lastCases_castSucc]
     _ ≤ _ := hφ.sum_le_tsum _ (fun _ _ => Real.rpow_nonneg (abs_nonneg _) _)
@@ -1669,7 +1673,7 @@ theorem fvl_majorant_nonempty (p : Exponent) (hp : p.IsFinite) (v : FVL E) :
     {r : ℝ | ∃ (m : ℕ) (x : Fin m → E), r = scalarPSum p (fun i => ‖x i‖) ∧
       ∀ φ, |fvlFunction v φ| ≤ scalarPSum p (fun i => φ (x i))}.Nonempty := by
   obtain ⟨n, x, H, hf⟩ := fvl_finite_calculus p v
-  obtain ⟨m, y, hy⟩ := (majorantCalculus p hp (fun i => majorantDelta p hp (x i)) H).2
+  obtain ⟨m, y, hy⟩ := (majorantCalculus p hp (fun i => majorantDelta p hp (x i)) H).property
   refine ⟨_, m, y, rfl, ?_⟩
   intro φ
   rw [hf φ]
@@ -1729,8 +1733,8 @@ private theorem geometric_approximation [CompleteSpace E] (p : Exponent)
       _ ≤ (2 : ℝ) ^ (n + 1) * (1 / 4 : ℝ) ^ (n + 1) :=
         mul_le_mul_of_nonneg_left (hx n).le (by positivity)
       _ = _ := by rw [← mul_pow]; norm_num
-  have hp1 : 1 ≤ p.1.toReal := by exact_mod_cast ENNReal.toReal_mono (ne_of_lt hp) p.2
-  have hysum : Summable (fun n => scalarPSum p (fun i => ‖y n i‖) ^ p.1.toReal) := by
+  have hp1 : 1 ≤ p.val.toReal := by exact_mod_cast ENNReal.toReal_mono (ne_of_lt hp) p.property
+  have hysum : Summable (fun n => scalarPSum p (fun i => ‖y n i‖) ^ p.val.toReal) := by
     apply Summable.of_nonneg_of_le (fun n => Real.rpow_nonneg (scalarPSum_nonneg ..) _) ?_
       (summable_geometric_two.mul_right (1 / 2 : ℝ))
     intro n
@@ -1775,7 +1779,7 @@ private theorem geometric_approximation [CompleteSpace E] (p : Exponent)
 private theorem scalarPSum_coord_le (p : Exponent) {n : ℕ} (a : Fin n → ℝ) (i : Fin n) :
     |a i| ≤ scalarPSum p a := by
   rw [scalarPSum_eq_piLp_norm]
-  exact PiLp.norm_apply_le (WithLp.toLp p.1 a) i
+  exact PiLp.norm_apply_le (WithLp.toLp p.val a) i
 
 private theorem finite_family_pCompactDisk [CompleteSpace E] (p : Exponent) (hp : p.IsFinite)
     {n : ℕ} (x : Fin n → E) : ∃ K : Set E, IsPCompactDisk p K ∧
@@ -1794,7 +1798,7 @@ private theorem finite_calculus_local_control [CompleteSpace E] (p : Exponent) (
       ∀ φ, support K (φ - φ₀) < 1 → |fvlFunction v φ - fvlFunction v φ₀| < ε := by
   obtain ⟨n, x, H, hv⟩ := fvl_finite_calculus p v
   obtain ⟨δ, hδ, hH⟩ := Metric.continuousAt_iff.mp
-    (H.1.continuous.continuousAt (x := fun i => φ₀ (x i))) ε hε
+    (H.val.continuous.continuousAt (x := fun i => φ₀ (x i))) ε hε
   obtain ⟨K, hK, hsupport⟩ := finite_family_pCompactDisk p hp (fun i => δ⁻¹ • x i)
   refine ⟨K, hK, ?_⟩
   intro φ hφ
@@ -1964,8 +1968,8 @@ theorem summable_approximation [CompleteSpace E] (p : Exponent) (hp : p.IsFinite
         exact le_abs_self _
       exact hmono.trans_lt (by rw [freeNormExt_eq_norm]; exact ENNReal.ofReal_lt_top)
     let G : HP p E := ⟨g, hg, hfinite⟩
-    have hnorm (n : ℕ) : ‖G - (ofFVL p (E := E) (V n)).1‖ ≤ ε n * ‖h‖ := by
-      have hsolid : |G - (ofFVL p (E := E) (V n)).1| ≤ |ε n • h.1| := by
+    have hnorm (n : ℕ) : ‖G - (ofFVL p (E := E) (V n)).val‖ ≤ ε n * ‖h‖ := by
+      have hsolid : |G - (ofFVL p (E := E) (V n)).val| ≤ |ε n • h.val| := by
         intro φ
         change |g φ - fvlFunction (V n) φ| ≤ |ε n * h φ|
         rw [hh]
@@ -1973,14 +1977,14 @@ theorem summable_approximation [CompleteSpace E] (p : Exponent) (hp : p.IsFinite
       have hb := HasSolidNorm.solid hsolid
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos (hε n)] at hb
       exact hb
-    have hGlim : Tendsto (fun n => (ofFVL p (E := E) (V n)).1) atTop (𝓝 G) := by
+    have hGlim : Tendsto (fun n => (ofFVL p (E := E) (V n)).val) atTop (𝓝 G) := by
       apply tendsto_iff_norm_sub_tendsto_zero.mpr
       apply squeeze_zero (fun n => norm_nonneg _)
-        (fun n => (norm_sub_rev (ofFVL p (E := E) (V n)).1 G).trans_le (hnorm n))
+        (fun n => (norm_sub_rev (ofFVL p (E := E) (V n)).val G).trans_le (hnorm n))
       simpa only [zero_mul] using hlim.mul_const ‖h‖
     have hG : G ∈ freeSublattice p E :=
       (VectorSublattice.isClosed_topologicalClosure _).mem_of_tendsto hGlim
-        (Filter.Eventually.of_forall (fun n => (ofFVL p (E := E) (V n)).2))
+        (Filter.Eventually.of_forall (fun n => (ofFVL p (E := E) (V n)).property))
     exact ⟨⟨G, hG⟩, fun φ => rfl⟩
 
 /-- The final clause of Corollary 4.4: geometric errors may be prescribed. -/
@@ -2010,9 +2014,9 @@ theorem summable_global_domination [CompleteSpace E] (p : Exponent)
     rw [sub_zero, support_smul, abs_of_pos (inv_pos.mpr ht0)]
     exact (inv_mul_lt_one₀ ht0).mpr ht)
   have hg0 : g (0 : Dual E) = 0 := by
-    have h := g.1.2.1 0 (le_refl 0) (0 : Dual E)
+    have h := g.val.property.1 0 (le_refl 0) (0 : Dual E)
     simpa only [zero_smul, zero_mul] using h
-  rw [hg0, sub_zero, g.1.2.1 _ (inv_nonneg.mpr ht0.le), abs_mul,
+  rw [hg0, sub_zero, g.val.property.1 _ (inv_nonneg.mpr ht0.le), abs_mul,
     abs_of_pos (inv_pos.mpr ht0)] at hb
   exact (inv_mul_lt_one₀ ht0).mp hb
 
@@ -2045,12 +2049,12 @@ def patchMinorant [CompleteSpace E] (p : Exponent) (K : Set E) (hK : IsPCompactD
     by
       obtain ⟨h, hh⟩ := patch_function_inFree p K hK e φ₀ ε
       have heq : (fun ψ => ε * max (ψ e - support ((fun x : E => x - φ₀ x • e) '' K) ψ) 0) =
-          h.1.1 := funext (fun ψ => (hh ψ).symm)
+          h.val.val := funext (fun ψ => (hh ψ).symm)
       change PosHomogeneous _ ∧ freeNormExt p _ < ⊤
       rw [heq]
-      exact h.1.2⟩, by
+      exact h.val.property⟩, by
     obtain ⟨h, hh⟩ := patch_function_inFree p K hK e φ₀ ε
-    refine Eq.mpr (congrArg (fun f : HP p E => f ∈ freeSublattice p E) ?_) h.2
+    refine Eq.mpr (congrArg (fun f : HP p E => f ∈ freeSublattice p E) ?_) h.property
     exact Subtype.ext (funext (fun ψ => (hh ψ).symm))⟩
 
 /-- Proposition 4.6's constructive implication, with the claimed nonzero value. -/
@@ -2112,7 +2116,7 @@ theorem patchMinorant_properties [CompleteSpace E] (p : Exponent)
             rw [heq, abs_mul, abs_of_pos (inv_pos.mpr ht)]
             exact mul_le_mul_of_nonneg_left hb (inv_nonneg.mpr ht.le)
           _ < 1 := (inv_mul_lt_one₀ ht).mpr (by linarith)
-      have hhom := f.1.2.1 ((ψ e)⁻¹) (inv_nonneg.mpr ht.le) ψ
+      have hhom := f.val.property.1 ((ψ e)⁻¹) (inv_nonneg.mpr ht.le) ψ
       have hbound : ε * ψ e ≤ f ψ := by
         rw [hhom] at hpatch'
         have hh := mul_le_mul_of_nonneg_left hpatch' ht.le
@@ -2146,7 +2150,7 @@ theorem positive_patches [CompleteSpace E] (p : Exponent)
       intro hz
       obtain ⟨f, hf⟩ := hne
       have hb := hpatch f hf φ₀ (by simpa only [sub_self, support_zero] using zero_lt_one)
-      have hzero := f.1.2.1 0 (le_refl 0) (0 : Dual E)
+      have hzero := f.val.property.1 0 (le_refl 0) (0 : Dual E)
       rw [hz] at hb
       simp only [zero_smul, zero_mul] at hzero
       exact hε.not_ge (by simpa only [hzero] using hb)
@@ -2232,7 +2236,7 @@ theorem finite_family_disk_in_span (p : Exponent) (hp : p.IsFinite)
   obtain ⟨L, hL, hsupport⟩ := finite_family_pCompactDisk p hp y
   refine ⟨N.subtypeL '' L, pCompactDisk_image p L hL N.subtypeL, ?_, ?_⟩
   · rintro _ ⟨a, _, rfl⟩
-    exact a.2
+    exact a.property
   · intro φ
     rw [support, compactSupport, Set.image_image]
     exact hsupport (φ.comp N.subtypeL)
@@ -2275,18 +2279,18 @@ private theorem bounded_coordinates_finite_net {ι : Type*} {N : ℕ}
   exact (dist_le_pi_dist (f i) (f j) k).trans_lt hij
 
 private theorem coefficientSeries_eval_le [CompleteSpace E] (p : Exponent) (hp : p.IsFinite)
-    (x : lp (fun _ : ℕ => E) p.1) (t : coefficientBall (conjugate p)) (φ : Dual E) :
+    (x : lp (fun _ : ℕ => E) p.val) (t : coefficientBall (conjugate p)) (φ : Dual E) :
     |φ (coefficientSeries p hp t x)| ≤ lpSupport p hp x φ := by
-  have hp0 : 0 < p.1.toReal := ENNReal.toReal_pos
-    (ne_of_gt (zero_lt_one.trans_le p.2)) (ne_of_lt hp)
+  have hp0 : 0 < p.val.toReal := ENNReal.toReal_pos
+    (ne_of_gt (zero_lt_one.trans_le p.property)) (ne_of_lt hp)
   have hK := summable_disk_compact p (diskOfSequence p x)
     (Or.inl ⟨hp, x, (lp.memℓp x).summable hp0, rfl⟩)
   change |φ (coefficientSeries p hp t x)| ≤ ‖lpDualImage p x φ‖
   rw [← support_disk_norm p hp x φ]
   apply le_support _ hK.2.2.isBounded φ
-  obtain ⟨b, hb, hbt⟩ := t.2
+  obtain ⟨b, hb, hbt⟩ := t.property
   refine ⟨b, hb, ?_⟩
-  change HasSum (fun n => b n • x n) (∑' n, t.1 n • x n)
+  change HasSum (fun n => b n • x n) (∑' n, t.val n • x n)
   simpa only [hbt] using (coefficient_series_bound p hp x t).1.hasSum
 
 private theorem finite_subset_support_approx [CompleteSpace E] (p : Exponent) (hp : p.IsFinite)
@@ -2296,18 +2300,18 @@ private theorem finite_subset_support_approx [CompleteSpace E] (p : Exponent) (h
       ‖W‖ < ε ∧ ∀ φ, |support A φ - fvlFunction (finiteSupport B) φ| ≤ W φ := by
   classical
   obtain ⟨x, hx, rfl⟩ := (isPCompactDisk_iff_of_finite p hp K).mp hK
-  have hp0 : 0 < p.1.toReal := ENNReal.toReal_pos
-    (ne_of_gt (zero_lt_one.trans_le p.2)) (ne_of_lt hp)
-  let a : lp (fun _ : ℕ => E) p.1 := ⟨x, (memℓp_gen_iff hp0).mpr hx⟩
+  have hp0 : 0 < p.val.toReal := ENNReal.toReal_pos
+    (ne_of_gt (zero_lt_one.trans_le p.property)) (ne_of_lt hp)
+  let a : lp (fun _ : ℕ => E) p.val := ⟨x, (memℓp_gen_iff hp0).mpr hx⟩
   have hrep (b : A) : ∃ t : coefficientBall (conjugate p),
       coefficientSeries p hp t a = (b : E) := by
-    obtain ⟨t, ht, htb⟩ := hAK b.2
+    obtain ⟨t, ht, htb⟩ := hAK b.property
     exact ⟨⟨t, t, ht, rfl⟩, htb.tsum_eq⟩
   choose t ht using hrep
-  let aN (N : ℕ) : lp (fun _ : ℕ => E) p.1 := ∑ i : Fin N, lp.single p.1 i (a i)
+  let aN (N : ℕ) : lp (fun _ : ℕ => E) p.val := ∑ i : Fin N, lp.single p.val i (a i)
   have hlim : Tendsto aN atTop (𝓝 a) := by
-    have heq (N : ℕ) : aN N = ∑ i ∈ Finset.range N, lp.single p.1 i (a i) :=
-      Fin.sum_univ_eq_sum_range (fun i => lp.single p.1 i (a i)) N
+    have heq (N : ℕ) : aN N = ∑ i ∈ Finset.range N, lp.single p.val i (a i) :=
+      Fin.sum_univ_eq_sum_range (fun i => lp.single p.val i (a i)) N
     change Tendsto (fun N => aN N) atTop (𝓝 a)
     simp_rw [heq]
     exact (lp.hasSum_single (ne_of_lt hp) a).tendsto_sum_nat
@@ -2320,10 +2324,11 @@ private theorem finite_subset_support_approx [CompleteSpace E] (p : Exponent) (h
   let η := ε / (2 * (S + 1))
   have hη : 0 < η := div_pos hε (mul_pos (by norm_num) (by linarith))
   obtain ⟨B, hB⟩ := bounded_coordinates_finite_net
-    (fun b : A => fun i : Fin N => (t b).1 i) (fun b i => by
-      obtain ⟨c, hc, hct⟩ := (t b).2
+    (fun b : A => fun i : Fin N => (t b).val i) (fun b i => by
+      obtain ⟨c, hc, hct⟩ := (t b).property
       rw [← hct]
-      exact (lp.norm_apply_le_norm (ne_of_gt (zero_lt_one.trans_le (conjugate p).2)) c i).trans hc)
+      exact (lp.norm_apply_le_norm (ne_of_gt (zero_lt_one.trans_le (conjugate p).property)) c
+          i).trans hc)
     η hη
   have hBne : B.Nonempty := by
     obtain ⟨b, hb, _⟩ := hB ⟨hA.some, hA.some_mem⟩
@@ -2333,9 +2338,9 @@ private theorem finite_subset_support_approx [CompleteSpace E] (p : Exponent) (h
   have hCA : (↑C : Set E) ⊆ A := by
     rintro _ hc
     obtain ⟨b, _, rfl⟩ := Finset.mem_image.mp hc
-    exact b.2
+    exact b.property
   let U : Free p E := ∑ i : Fin N, |delta p (a i)|
-  let W : HP p E := η • U.1 + (2 : ℝ) • lpSupport p hp z
+  let W : HP p E := η • U.val + (2 : ℝ) • lpSupport p hp z
   refine ⟨C, hC, hCA, W, ?_, ?_⟩
   · have hU : ‖U‖ ≤ S := by
       calc
@@ -2344,11 +2349,11 @@ private theorem finite_subset_support_approx [CompleteSpace E] (p : Exponent) (h
     have hηS : η * S < ε / 2 := by
       have heq : η * (S + 1) = ε / 2 := by dsimp [η]; field_simp
       nlinarith
-    have hb := norm_add_le (η • U.1) ((2 : ℝ) • lpSupport p hp z)
+    have hb := norm_add_le (η • U.val) ((2 : ℝ) • lpSupport p hp z)
     rw [norm_smul, norm_smul, Real.norm_eq_abs, abs_of_pos hη] at hb
     have hz := lpSupport_norm_le p hp z
     change ‖z‖ < ε / 4 at hN
-    change ‖U.1‖ ≤ S at hU
+    change ‖U.val‖ ≤ S at hU
     norm_num only [Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 2)] at hb
     exact hb.trans_lt (by nlinarith [mul_le_mul_of_nonneg_left hU hη.le])
   · intro φ
@@ -2363,16 +2368,16 @@ private theorem finite_subset_support_approx [CompleteSpace E] (p : Exponent) (h
       change η * U φ + 2 * lpSupport p hp z φ = _
       rw [hU]
     have hdec (b : A) : φ (b : E) =
-        (∑ i : Fin N, (t b).1 i * φ (a i)) + φ (coefficientSeries p hp (t b) z) := by
+        (∑ i : Fin N, (t b).val i * φ (a i)) + φ (coefficientSeries p hp (t b) z) := by
       calc
         φ (b : E) = φ (coefficientSeries p hp (t b) (aN N + z)) := by
           rw [show aN N + z = a by dsimp [z]; abel, ht b]
         _ = _ := by
           simp only [map_add, aN, map_sum, coefficientSeries_single, map_smul, smul_eq_mul]
-    have hclose (b c : A) (hbc : ∀ i : Fin N, |(t b).1 i - (t c).1 i| < η) :
+    have hclose (b c : A) (hbc : ∀ i : Fin N, |(t b).val i - (t c).val i| < η) :
         |φ (b : E) - φ (c : E)| ≤ W φ := by
-      have hh : |(∑ i : Fin N, (t b).1 i * φ (a i)) -
-          (∑ i : Fin N, (t c).1 i * φ (a i))| ≤ η * ∑ i : Fin N, |φ (a i)| := by
+      have hh : |(∑ i : Fin N, (t b).val i * φ (a i)) -
+          (∑ i : Fin N, (t c).val i * φ (a i))| ≤ η * ∑ i : Fin N, |φ (a i)| := by
         rw [← Finset.sum_sub_distrib, Finset.mul_sum]
         apply (Finset.abs_sum_le_sum_abs _ _).trans
         apply Finset.sum_le_sum
@@ -2383,13 +2388,13 @@ private theorem finite_subset_support_approx [CompleteSpace E] (p : Exponent) (h
       have htc := coefficientSeries_eval_le p hp z (t c) φ
       rw [hdec b, hdec c, hW]
       have htri := abs_add_le
-        ((∑ i : Fin N, (t b).1 i * φ (a i)) - (∑ i : Fin N, (t c).1 i * φ (a i)))
+        ((∑ i : Fin N, (t b).val i * φ (a i)) - (∑ i : Fin N, (t c).val i * φ (a i)))
         (φ (coefficientSeries p hp (t b) z) - φ (coefficientSeries p hp (t c) z))
       have httri := abs_sub (φ (coefficientSeries p hp (t b) z))
         (φ (coefficientSeries p hp (t c) z))
-      have heq : ((∑ i : Fin N, (t b).1 i * φ (a i)) + φ (coefficientSeries p hp (t b) z)) -
-          ((∑ i : Fin N, (t c).1 i * φ (a i)) + φ (coefficientSeries p hp (t c) z)) =
-          ((∑ i : Fin N, (t b).1 i * φ (a i)) - (∑ i : Fin N, (t c).1 i * φ (a i))) +
+      have heq : ((∑ i : Fin N, (t b).val i * φ (a i)) + φ (coefficientSeries p hp (t b) z)) -
+          ((∑ i : Fin N, (t c).val i * φ (a i)) + φ (coefficientSeries p hp (t c) z)) =
+          ((∑ i : Fin N, (t b).val i * φ (a i)) - (∑ i : Fin N, (t c).val i * φ (a i))) +
           (φ (coefficientSeries p hp (t b) z) - φ (coefficientSeries p hp (t c) z)) := by ring
       rw [heq]
       linarith
@@ -2464,7 +2469,7 @@ theorem subsets_summable_disk [CompleteSpace E] (p : Exponent) (hp : p.IsFinite)
     change fvlFunction (finiteSupport (B n)) φ ≤ _
     rw [finiteSupport_apply _ (hBn n)]
     exact Finset.sup'_le _ _ (fun b hb => le_support A hbA φ (hBA n hb))
-  have hnorm (n : ℕ) : ‖G - (V n).1‖ < ε n := by
+  have hnorm (n : ℕ) : ‖G - (V n).val‖ < ε n := by
     apply lt_of_le_of_lt (b := ‖W n‖) ?_ (hW n)
     apply HasSolidNorm.solid
     intro φ
@@ -2476,13 +2481,13 @@ theorem subsets_summable_disk [CompleteSpace E] (p : Exponent) (hp : p.IsFinite)
       exact Finset.sup'_mono (f := fun c => |φ c|) (hCB n) (hC n)
     exact (sub_le_sub_left hCV _).trans ((le_abs_self _).trans
       ((happrox n φ).trans (le_abs_self _)))
-  have hlim : Tendsto (fun n => (V n).1) atTop (𝓝 G) := by
+  have hlim : Tendsto (fun n => (V n).val) atTop (𝓝 G) := by
     apply tendsto_iff_norm_sub_tendsto_zero.mpr
     apply squeeze_zero (fun n => norm_nonneg _) (fun n => ?_) hεlim
-    exact (norm_sub_rev (V n).1 G).trans_le (hnorm n).le
+    exact (norm_sub_rev (V n).val G).trans_le (hnorm n).le
   have hG : G ∈ freeSublattice p E :=
     (VectorSublattice.isClosed_topologicalClosure _).mem_of_tendsto hlim
-      (Eventually.of_forall (fun n => (V n).2))
+      (Eventually.of_forall (fun n => (V n).property))
   let g : Free p E := ⟨G, hG⟩
   have hVlim : Tendsto V atTop (𝓝 g) := tendsto_subtype_rng.mpr hlim
   let L := VectorSublattice.generated (delta p '' A)
@@ -2530,7 +2535,7 @@ private theorem compact_submodule_section (M : Submodule ℝ E) (hM : IsClosed (
   have heq : ((↑) : M → E) '' {x : M | (x : E) ∈ K} = K ∩ (M : Set E) := by
     ext x
     constructor
-    · rintro ⟨y, hy, rfl⟩; exact ⟨hy, y.2⟩
+    · rintro ⟨y, hy, rfl⟩; exact ⟨hy, y.property⟩
     · rintro ⟨hx, hm⟩; exact ⟨⟨x, hm⟩, hx, rfl⟩
   rw [heq]
   exact hk.inter_right hM
@@ -2572,7 +2577,7 @@ private theorem compact_support_extension_approx (M : Submodule ℝ E)
       refine ⟨k, hk, ?_⟩
       rw [← heq, dist_eq_norm, add_sub_cancel_left]
       simpa only [Metric.mem_ball, dist_zero_right] using hb
-    have hu : |θ m| < r := (hδU hnear).resolve_right (by exact not_not.mpr m.2)
+    have hu : |θ m| < r := (hδU hnear).resolve_right (by exact not_not.mpr m.property)
     rw [hθ m] at hu
     exact hu.le
   have hψ := seminorm_bound_of_unit_ball (q.comp M.subtype) ψ.toSeminorm r hr0 hunit
@@ -2828,7 +2833,8 @@ theorem finite_support_majorant [CompleteSpace E] (p : Exponent) (hp : p.IsFinit
     have hspan : Submodule.span ℝ L ≤ N.comap M.subtype :=
       Submodule.span_le.mpr (fun _ hm => hKN hm)
     let j : Submodule.span ℝ L →ₗ[ℝ] N :=
-      LinearMap.codRestrict N (M.subtype.comp (Submodule.span ℝ L).subtype) (fun a => hspan a.2)
+      LinearMap.codRestrict N (M.subtype.comp (Submodule.span ℝ L).subtype)
+          (fun a => hspan a.property)
     apply FiniteDimensional.of_injective j
     intro a b hab
     apply Subtype.ext
@@ -3017,14 +3023,16 @@ theorem seriesDisk_properties [CompleteSpace E] (K : ℕ → Set E) (c : ℕ →
     let (n : ℕ) : CompactSpace (K n) := isCompact_iff_compactSpace.mp (hK n).2.2
     let S : Z → E := fun z => ∑' n, (z n : E)
     have hS : Continuous S := continuous_tsum
-      (fun n => continuous_subtype_val.comp (continuous_apply n)) hs (fun n z => hb n _ (z n).2)
+      (fun n => continuous_subtypeVal.comp (continuous_apply n)) hs (fun n z => hb n _
+          (z n).property)
     have heq : seriesDisk K = Set.range S := by
       ext y
       constructor
       · rintro ⟨z, hz, hzy⟩
         exact ⟨fun n => ⟨z n, hz n⟩, hzy.tsum_eq⟩
       · rintro ⟨z, rfl⟩
-        exact ⟨fun n => (z n : E), fun n => (z n).2, (hsum _ (fun n => (z n).2)).hasSum⟩
+        exact ⟨fun n => (z n : E), fun n => (z n).property,
+            (hsum _ (fun n => (z n).property)).hasSum⟩
     rw [heq]
     exact isCompact_range hS
   refine ⟨hne, hac, hcompact, ?_⟩

@@ -184,10 +184,11 @@ theorem hilbertCharacterModulationOperator_fourier_schwartz (v : HilbertTwo)
   rw [hilbertCharacterModulationOperator_schwartz, SchwartzMap.toLp_fourier_eq,
     SchwartzMap.toLp_fourier_eq]
   apply Lp.ext
-  filter_upwards [(𝓕 (hilbertSchwartzModulation v f)).coeFn_toLp 2,
+  have htwo : (2 : ENNReal) ≠ 0 := by norm_num
+  filter_upwards [(𝓕 (hilbertSchwartzModulation v f)).coeFn_toLp htwo,
     hilbertFrequencyTranslation_ae v ((𝓕 f).toLp 2),
     (hilbertFrequencyTranslation_measurePreserving v).quasiMeasurePreserving.ae
-      ((𝓕 f).coeFn_toLp 2 (volume : Measure HilbertTwo))] with ξ h₁ h₂ h₃
+      ((𝓕 f).coeFn_toLp htwo (volume : Measure HilbertTwo))] with ξ h₁ h₂ h₃
   rw [h₁, h₂, h₃, hilbertSchwartzModulation_fourier_apply]
 
 theorem hilbertCharacterModulationOperator_fourier (v : HilbertTwo)
@@ -354,6 +355,7 @@ theorem planeFrequencyFibre_coeff (P : ℝ) (f : Vec 2 → E) (θ : Vec 2)
     (hθ : Memℓp (fun n : Fin 2 → ℤ => f (planeLatticeEmbedding P n + θ)) 2)
     (n : Fin 2 → ℤ) : planeFrequencyFibre P f θ n = f (planeLatticeEmbedding P n + θ) := by
   simp only [planeFrequencyFibre, dite_eq_left hθ]
+  rfl
 
 theorem planeFrequencyFibre_aestronglyMeasurable (a : Vec 2) (P : ℝ) (hP : 0 < P)
     (f : Vec 2 → E) (hf : MemLp f 2 volume) :
@@ -681,7 +683,7 @@ theorem planeFrequencyFibre_add_ae (a : Vec 2) (P : ℝ) (hP : 0 < P)
     Memℓp.add (f := fun n : Fin 2 → ℤ => f (planeLatticeEmbedding P n + θ))
       (g := fun n : Fin 2 → ℤ => g (planeLatticeEmbedding P n + θ)) hθf hθg
   simp only [planeFrequencyFibre, dite_eq_left hθsum, dite_eq_left hθf, dite_eq_left hθg]
-  apply Subtype.ext
+  apply lp.ext
   rfl
 
 variable [NormedSpace ℝ E]
@@ -694,7 +696,7 @@ theorem planeFrequencyFibre_smul_ae (a : Vec 2) (P : ℝ) (hP : 0 < P)
   have hθsmul : Memℓp (fun n : Fin 2 → ℤ => c • f (planeLatticeEmbedding P n + θ)) 2 :=
     Memℓp.const_smul (f := fun n : Fin 2 → ℤ => f (planeLatticeEmbedding P n + θ)) hθf c
   simp only [planeFrequencyFibre, dite_eq_left hθsmul, dite_eq_left hθf]
-  apply Subtype.ext
+  apply lp.ext
   rfl
 end
 
@@ -710,7 +712,7 @@ theorem lp_two_enorm_square (F : lp (fun _ : Fin 2 → ℤ => E) 2) :
       lp.norm_rpow_eq_tsum (by norm_num : 0 < (2 : ℝ≥0∞).toReal) F
   have hs : Summable (fun n : Fin 2 → ℤ => ‖F n‖ ^ 2) := by
     simpa only [ENNReal.toReal_ofNat, Real.rpow_two] using
-      F.property.summable (by norm_num : 0 < (2 : ℝ≥0∞).toReal)
+      F.memℓp.summable (by norm_num : 0 < (2 : ℝ≥0∞).toReal)
   have hh := congrArg ENNReal.ofReal hn
   rw [ENNReal.ofReal_tsum_of_nonneg (fun n => sq_nonneg _) hs] at hh
   simpa only [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm, ENNReal.rpow_two] using hh
@@ -736,15 +738,14 @@ theorem planeFrequencyFibre_square_integral (a : Vec 2) (P : ℝ) (hP : 0 < P)
 theorem planeFrequencyFibre_memLp (a : Vec 2) (P : ℝ) (hP : 0 < P)
     (f : Vec 2 → E) (hf : MemLp f 2 volume) :
     MemLp (planeFrequencyFibre P f) 2 (volume.restrict (planeFrequencyCell a P)) := by
-  change eLpNorm (planeFrequencyFibre P f) 2 (volume.restrict (planeFrequencyCell a P)) < ⊤
-  rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
+  rw [memLp_iff_lintegral_rpow_eNorm_lt_top
     (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)
     (planeFrequencyFibre_aestronglyMeasurable a P hP f hf)]
   simp only [ENNReal.toReal_ofNat]
   rw [planeFrequencyFibre_square_integral a P hP f hf]
   simpa only [ENNReal.toReal_ofNat] using
     lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top
-      (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) hf
+      (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) hf.eLpNorm_lt_top
 end
 
 end AVRegularity.CycleWords
@@ -944,15 +945,15 @@ theorem mFourier_parallel_half_shift (e : Fin 2) (n : Fin 2 → ℤ) (hn : n e �
     (y : UnitAddTorus (Fin 2)) :
     mFourier n (y + torusQuotient (((1 : ℝ) / 2 / (n e : ℝ)) • basisVec e)) =
       -mFourier n y := by
-  have h := fourier_add_half_inv_index hn (by norm_num : (0 : ℝ) < 1) (y e)
-  change (∏ i : Fin 2, fourier (n i) (y i +
+  have h := AddCircle.fourier_add_half_inv_index hn (by norm_num : (0 : ℝ) < 1) (y e)
+  change (∏ i : Fin 2, AddCircle.fourier (n i) (y i +
     ((((1 : ℝ) / 2 / (n e : ℝ)) * basisVec e i : ℝ) : UnitAddCircle))) =
-      -(∏ i : Fin 2, fourier (n i) (y i))
+      -(∏ i : Fin 2, AddCircle.fourier (n i) (y i))
   fin_cases e
   · simpa [Fin.prod_univ_two, basisVec_apply] using
-      congrArg (fun z : ℂ => z * fourier (n 1) (y 1)) h
+      congrArg (fun z : ℂ => z * AddCircle.fourier (n 1) (y 1)) h
   · simpa [Fin.prod_univ_two, basisVec_apply] using
-      congrArg (fun z : ℂ => fourier (n 0) (y 0) * z) h
+      congrArg (fun z : ℂ => AddCircle.fourier (n 0) (y 0) * z) h
 
 theorem mFourierCoeff_eq_zero_of_parallel_invariant
     (e : Fin 2) (b : UnitAddTorus (Fin 2) → ℂ)

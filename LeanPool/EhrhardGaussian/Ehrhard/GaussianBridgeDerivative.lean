@@ -105,21 +105,16 @@ theorem hasDerivAt_gaussian_bridge_integral {n : ℕ}
     simp
   have hboundInt : Integrable (fun η : Fin n → ℝ => K * (1 + ‖η‖) ^ (d + 1))
       (standardGaussianMeasure n) := by simpa using hpoly.const_mul K
+  have hinterval {r : ℝ} (hr : r ∈ Metric.ball t δ) : t / 2 < r ∧ r < (1 + t) / 2 := by
+    have hdist : |r - t| < δ := by simpa [Real.dist_eq] using Metric.mem_ball.mp hr
+    obtain ⟨hlower, hupper⟩ := abs_lt.mp hdist
+    exact ⟨by linarith [show δ ≤ t / 2 from min_le_left _ _],
+      by linarith [show δ ≤ (1 - t) / 2 from min_le_right _ _]⟩
   have hbound : ∀ᵐ η ∂(standardGaussianMeasure n), ∀ r ∈ Metric.ball t δ,
       ‖fderiv ℝ F (A r η) (A' r η)‖ ≤ K * (1 + ‖η‖) ^ (d + 1) := by
     apply ae_of_all
     intro η r hr
-    have hdist : |r - t| < δ := by simpa [Real.dist_eq] using Metric.mem_ball.mp hr
-    have hlow : t / 2 < r := by
-      dsimp [δ] at hdist
-      rw [abs_lt] at hdist
-      have hsmall : δ ≤ t / 2 := min_le_left _ _
-      linarith
-    have hupp : r < (1 + t) / 2 := by
-      dsimp [δ] at hdist
-      rw [abs_lt] at hdist
-      have hsmall : δ ≤ (1 - t) / 2 := min_le_right _ _
-      linarith
+    obtain ⟨hlow, hupp⟩ := hinterval hr
     have hlow1 : (1 - t) / 2 < 1 - r := by linarith
     have hrootr : Real.sqrt (t / 2) ≤ Real.sqrt r := Real.sqrt_le_sqrt hlow.le
     have hroot1r : Real.sqrt ((1 - t) / 2) ≤ Real.sqrt (1 - r) :=
@@ -233,17 +228,9 @@ theorem hasDerivAt_gaussian_bridge_integral {n : ℕ}
       HasDerivAt (fun q => F (A q η)) (fderiv ℝ F (A r η) (A' r η)) r := by
     apply ae_of_all
     intro η r hr
-    have hdist : |r - t| < δ := by simpa [Real.dist_eq] using Metric.mem_ball.mp hr
-    have hlt : 0 < r := by
-      dsimp [δ] at hdist
-      rw [abs_lt] at hdist
-      have hh := min_le_left (t / 2) ((1 - t) / 2)
-      linarith
-    have hlt1 : r < 1 := by
-      dsimp [δ] at hdist
-      rw [abs_lt] at hdist
-      have hh := min_le_right (t / 2) ((1 - t) / 2)
-      linarith
+    obtain ⟨hlow, hupp⟩ := hinterval hr
+    have hlt : 0 < r := by linarith
+    have hlt1 : r < 1 := by linarith
     have hA := hasDerivAt_gaussian_bridge_argument ξ η hlt hlt1
     have houter := (hF.1.differentiable_one (A r η)).hasFDerivAt
     have hcomp := houter.comp_hasDerivAt r hA

@@ -1178,6 +1178,155 @@ private theorem splitBoundaryFlags_eq (maxFace fsqP size offset : ℕ)
   cases heff : Nat.ble size (effSplitMaxFaceS7 maxFace fsqP) <;>
     cases outside <;> simp only [splitBoundaryFlags, heff, ↓reduceIte, Bool.false_eq_true]
 
+/-- The boundary prune test cannot succeed for a specification whose child embeds: a kill at `c0` or
+`c1` contradicts `hboost_kill`. -/
+private theorem splitBoundaryPrune_absurd {P : PeelState} {C : List ℕ} {holesRest : List (List ℕ)}
+    {m maxFace fsqP hRestGmp vclExc adjVcl : ℕ} {vclOk : Bool} {sp : PeelSpec}
+    (outside : ℕ → Bool) (hnv15 : P.nv ≤ 15)
+    (hh_eq : ∀ v < 16, permBitsGet hRestGmp v = vCountHolesAux v holesRest 0) :
+    let c0 : ℕ := natGet C 0
+    let c1 : ℕ := natGet C 1
+    let child : PeelState := applyPeelSpecFastC P C m holesRest c0 c1 sp
+    ∀ (_hout_absurd : outside (2 + (specInfo sp.contacts 1 0).2 + sp.pClose) = true → False),
+    ∀ (_hboost_kill : ∀ (v hCheck : ℕ),
+          v < P.nv →
+            v ∈ C →
+              vCountHoles child v = hCheck ∨ 1 ≤ hCheck ∧ hCheck ≤ vCountHoles child v →
+                checkPruneKnownS7 (effSplitMaxFaceS7 maxFace (faceSqSum child.finals))
+                      (faceSqSum child.finals +
+                        if (vclOk && adjBitZero adjVcl v) = true then vclExc else 0)
+                      (vCountFinals child v) hCheck =
+                    true →
+                  False),
+    let c0Ok : Bool := c0.blt P.nv
+    let c1Ok : Bool := c1.blt P.nv
+    let hRest0 : ℕ := permBitsGet hRestGmp c0
+    let hRest1 : ℕ := permBitsGet hRestGmp c1
+    let b0 : ℕ := if (vclOk && adjBitZero adjVcl c0) = true then vclExc else 0
+    let b1 : ℕ := if (vclOk && adjBitZero adjVcl c1) = true then vclExc else 0
+    ∀ (_hc0_memC : c0 ∈ C),
+    ∀ (_hc1_memC : c1 ∈ C),
+    ∀ (_hc0_occ : ∀ (hopen : Bool),
+          hopen = !(sp.pClose.beq 0 && m.beq ((specInfo sp.contacts 1 0).1 + 1)) →
+            natGet C 0 < P.nv →
+              (vCountHoles
+                    (applyPeelSpecFastC P C m holesRest (natGet C 0) (natGet C 1) sp)
+                    (natGet C 0) =
+                  if hopen = true then vCountHolesAux (natGet C 0) holesRest 0 + 1
+                  else vCountHolesAux (natGet C 0) holesRest 0) ∨
+                (1 ≤
+                    if hopen = true then vCountHolesAux (natGet C 0) holesRest 0 + 1
+                    else vCountHolesAux (natGet C 0) holesRest 0) ∧
+                  (if hopen = true then vCountHolesAux (natGet C 0) holesRest 0 + 1
+                    else vCountHolesAux (natGet C 0) holesRest 0) ≤
+                    vCountHoles
+                      (applyPeelSpecFastC P C m holesRest (natGet C 0) (natGet C 1) sp)
+                      (natGet C 0)),
+    ∀ (_hc1_occ : ∀ (hopen : Bool),
+          hopen = specC1Open m sp →
+            natGet C 1 < P.nv →
+              (vCountHoles
+                    (applyPeelSpecFastC P C m holesRest (natGet C 0) (natGet C 1) sp)
+                    (natGet C 1) =
+                  if hopen = true then vCountHolesAux (natGet C 1) holesRest 0 + 1
+                  else vCountHolesAux (natGet C 1) holesRest 0) ∨
+                (1 ≤
+                    if hopen = true then vCountHolesAux (natGet C 1) holesRest 0 + 1
+                    else vCountHolesAux (natGet C 1) holesRest 0) ∧
+                  (if hopen = true then vCountHolesAux (natGet C 1) holesRest 0 + 1
+                    else vCountHolesAux (natGet C 1) holesRest 0) ≤
+                    vCountHoles
+                      (applyPeelSpecFastC P C m holesRest (natGet C 0) (natGet C 1) sp)
+                      (natGet C 1)),
+    ∀ (foff : ℕ) (vc0 vc1 : VCountP) (heff_ok k0c k0o k1c k1o out : Bool),
+      (if heff_ok = true then
+            if outside (2 + (specInfo sp.contacts 1 0).2 + sp.pClose) = true then
+              (true, true, true, true, true)
+            else
+              (c0Ok &&
+                  checkPruneKnownS7 (effSplitMaxFaceS7 maxFace (fsqP + foff)) (fsqP + foff + b0)
+                    vc0 hRest0,
+                c0Ok &&
+                  checkPruneKnownS7 (effSplitMaxFaceS7 maxFace (fsqP + foff)) (fsqP + foff + b0)
+                    vc0 (hRest0 + 1),
+                c1Ok &&
+                  checkPruneKnownS7 (effSplitMaxFaceS7 maxFace (fsqP + foff)) (fsqP + foff + b1)
+                    vc1 hRest1,
+                c1Ok &&
+                  checkPruneKnownS7 (effSplitMaxFaceS7 maxFace (fsqP + foff)) (fsqP + foff + b1)
+                    vc1 (hRest1 + 1),
+                false)
+          else (false, false, false, false, false)) =
+          (k0c, k0o, k1c, k1o, out) →
+        faceSqSum child.finals = fsqP + foff →
+          (c0Ok = true → vCountFinals child c0 = vc0) →
+            (c1Ok = true → vCountFinals child c1 = vc1) →
+              ((if
+                        (!decide
+                              ((sp.pClose.beq 0 && m.beq ((specInfo sp.contacts 1 0).1 + 1)) =
+                                true)) =
+                          true then
+                      k0o
+                    else k0c) ||
+                    if specC1Open m sp = true then k1o else k1c) =
+                  true →
+                False := by
+  intro c0 c1 child hout_absurd hboost_kill c0Ok c1Ok hRest0 hRest1 b0 b1 hc0_memC hc1_memC hc0_occ
+    hc1_occ foff vc0 vc1 heff_ok k0c k0o k1c k1o out hp_eq hfsq_k hvc0_k hvc1_k h01_k
+  by_cases he : heff_ok = true
+  · by_cases ho : outside (2 + (specInfo sp.contacts 1 0).2 + sp.pClose) = true
+    · exact hout_absurd ho
+    · rw [ite_eq_left he, ite_eq_right ho] at hp_eq
+      obtain ⟨hk0c, hk0o, hk1c, hk1o, _⟩ := (by simpa only [Prod.mk.injEq] using hp_eq :
+        (c0Ok && checkPruneKnownS7 (effSplitMaxFaceS7 maxFace (fsqP + foff)) (fsqP + foff +
+          b0) vc0 hRest0) = k0c ∧
+        (c0Ok && checkPruneKnownS7 (effSplitMaxFaceS7 maxFace (fsqP + foff)) (fsqP + foff +
+          b0) vc0 (hRest0 + 1)) = k0o ∧
+        (c1Ok && checkPruneKnownS7 (effSplitMaxFaceS7 maxFace (fsqP + foff)) (fsqP + foff +
+          b1) vc1 hRest1) = k1c ∧
+        (c1Ok && checkPruneKnownS7 (effSplitMaxFaceS7 maxFace (fsqP + foff)) (fsqP + foff +
+          b1) vc1 (hRest1 + 1)) = k1o ∧
+        false = out)
+      subst hk0c; subst hk0o; subst hk1c; subst hk1o
+      rcases Bool.or_eq_true_iff.mp h01_k with h0' | h1'
+      · by_cases hc0b : (Nat.beq sp.pClose 0 && Nat.beq m ((specInfo sp.contacts 1 0).1 +
+        1)) = true
+        · simp only [hc0b, decide_true, Bool.not_true, Bool.false_eq_true,
+            ↓reduceIte] at h0'
+          obtain ⟨hc0lt_b, hck⟩ := Bool.and_eq_true_iff.mp h0'
+          have hc0lt := Nat.blt_eq.mp hc0lt_b
+          have hocc := hc0_occ false (by simp [hc0b]) hc0lt
+          dsimp only [hRest0] at hck
+          rw [hh_eq c0 (by omega)] at hck
+          apply hboost_kill c0 _ hc0lt hc0_memC
+          · simpa only [Bool.false_eq_true, ↓reduceIte] using hocc
+          · rwa [hfsq_k, hvc0_k hc0lt_b]
+        · have hc0f := Bool.eq_false_iff.mpr hc0b
+          rw [hc0f] at h0'
+          obtain ⟨hc0lt_b, hck⟩ := Bool.and_eq_true_iff.mp h0'
+          have hc0lt := Nat.blt_eq.mp hc0lt_b
+          have hocc := hc0_occ true (by simp [hc0f]) hc0lt
+          dsimp only [hRest0] at hck
+          rw [hh_eq c0 (by omega)] at hck
+          apply hboost_kill c0 _ hc0lt hc0_memC
+          · simpa only [↓reduceIte] using hocc
+          · rwa [hfsq_k, hvc0_k hc0lt_b]
+      · cases hc1o : specC1Open m sp <;> rw [hc1o] at h1'
+        all_goals
+          simp only [Bool.false_eq_true, ↓reduceIte] at h1'
+          obtain ⟨hc1lt_b, hck⟩ := Bool.and_eq_true_iff.mp h1'
+          have hc1lt := Nat.blt_eq.mp hc1lt_b
+          have hocc := hc1_occ _ hc1o.symm hc1lt
+          dsimp only [hRest1] at hck
+          rw [hh_eq c1 (by omega)] at hck
+          apply hboost_kill c1 _ hc1lt hc1_memC
+          · simpa only [Bool.false_eq_true, ↓reduceIte] using hocc
+          · rwa [hfsq_k, hvc1_k hc1lt_b]
+  · rw [ite_eq_right he] at hp_eq
+    obtain ⟨hk0c, hk0o, hk1c, hk1o, _⟩ := (by simpa only [Prod.mk.injEq] using hp_eq :
+      false = k0c ∧ false = k0o ∧ false = k1c ∧ false = k1o ∧ false = out)
+    subst hk0c; subst hk0o; subst hk1c; subst hk1o; simp at h01_k
+
 private theorem splitBoundaryPrune {P : PeelState} {C : List Nat} {holesRest : List (List Nat)}
     {m maxFace fsqP vc hRestGmp vclExc adjVcl : Nat} {vclOk : Bool}
     {sp : PeelSpec} {nf : List Nat} (outside : Nat → Bool)
@@ -1293,60 +1442,8 @@ private theorem splitBoundaryPrune {P : PeelState} {C : List Nat} {holesRest : L
       (h01_k : ((if !(Nat.beq sp.pClose 0 && Nat.beq m ((specInfo sp.contacts 1 0).1 + 1)) =
         true then k0o else k0c) ||
         (if specC1Open m sp = true then k1o else k1c)) = true), False := by
-    intro foff vc0 vc1 heff_ok k0c k0o k1c k1o out hp_eq hfsq_k hvc0_k hvc1_k h01_k
-    by_cases he : heff_ok = true
-    · by_cases ho : outside (2 + (specInfo sp.contacts 1 0).2 + sp.pClose) = true
-      · exact hout_absurd ho
-      · rw [ite_eq_left he, ite_eq_right ho] at hp_eq
-        obtain ⟨hk0c, hk0o, hk1c, hk1o, _⟩ := (by simpa only [Prod.mk.injEq] using hp_eq :
-          (c0Ok && checkPruneKnownS7 (effSplitMaxFaceS7 maxFace (fsqP + foff)) (fsqP + foff +
-            b0) vc0 hRest0) = k0c ∧
-          (c0Ok && checkPruneKnownS7 (effSplitMaxFaceS7 maxFace (fsqP + foff)) (fsqP + foff +
-            b0) vc0 (hRest0 + 1)) = k0o ∧
-          (c1Ok && checkPruneKnownS7 (effSplitMaxFaceS7 maxFace (fsqP + foff)) (fsqP + foff +
-            b1) vc1 hRest1) = k1c ∧
-          (c1Ok && checkPruneKnownS7 (effSplitMaxFaceS7 maxFace (fsqP + foff)) (fsqP + foff +
-            b1) vc1 (hRest1 + 1)) = k1o ∧
-          false = out)
-        subst hk0c; subst hk0o; subst hk1c; subst hk1o
-        rcases Bool.or_eq_true_iff.mp h01_k with h0' | h1'
-        · by_cases hc0b : (Nat.beq sp.pClose 0 && Nat.beq m ((specInfo sp.contacts 1 0).1 +
-          1)) = true
-          · simp only [hc0b, decide_true, Bool.not_true, Bool.false_eq_true,
-              ↓reduceIte] at h0'
-            obtain ⟨hc0lt_b, hck⟩ := Bool.and_eq_true_iff.mp h0'
-            have hc0lt := Nat.blt_eq.mp hc0lt_b
-            have hocc := hc0_occ false (by simp [hc0b]) hc0lt
-            dsimp only [hRest0] at hck
-            rw [hh_eq c0 (by omega)] at hck
-            apply hboost_kill c0 _ hc0lt hc0_memC
-            · simpa only [Bool.false_eq_true, ↓reduceIte] using hocc
-            · rwa [hfsq_k, hvc0_k hc0lt_b]
-          · have hc0f := Bool.eq_false_iff.mpr hc0b
-            rw [hc0f] at h0'
-            obtain ⟨hc0lt_b, hck⟩ := Bool.and_eq_true_iff.mp h0'
-            have hc0lt := Nat.blt_eq.mp hc0lt_b
-            have hocc := hc0_occ true (by simp [hc0f]) hc0lt
-            dsimp only [hRest0] at hck
-            rw [hh_eq c0 (by omega)] at hck
-            apply hboost_kill c0 _ hc0lt hc0_memC
-            · simpa only [↓reduceIte] using hocc
-            · rwa [hfsq_k, hvc0_k hc0lt_b]
-        · cases hc1o : specC1Open m sp <;> rw [hc1o] at h1'
-          all_goals
-            simp only [Bool.false_eq_true, ↓reduceIte] at h1'
-            obtain ⟨hc1lt_b, hck⟩ := Bool.and_eq_true_iff.mp h1'
-            have hc1lt := Nat.blt_eq.mp hc1lt_b
-            have hocc := hc1_occ _ hc1o.symm hc1lt
-            dsimp only [hRest1] at hck
-            rw [hh_eq c1 (by omega)] at hck
-            apply hboost_kill c1 _ hc1lt hc1_memC
-            · simpa only [Bool.false_eq_true, ↓reduceIte] using hocc
-            · rwa [hfsq_k, hvc1_k hc1lt_b]
-    · rw [ite_eq_right he] at hp_eq
-      obtain ⟨hk0c, hk0o, hk1c, hk1o, _⟩ := (by simpa only [Prod.mk.injEq] using hp_eq :
-        false = k0c ∧ false = k0o ∧ false = k1c ∧ false = k1o ∧ false = out)
-      subst hk0c; subst hk0o; subst hk1c; subst hk1o; simp at h01_k
+    exact splitBoundaryPrune_absurd outside hnv15 hh_eq hout_absurd hboost_kill hc0_memC
+      hc1_memC hc0_occ hc1_occ
   generalize hk_eq : 2 + (specInfo sp.contacts 1 0).2
     + sp.pClose = k at h01 hfsq_child hvc0_eq hvc1_eq hout_absurd hk_abs
   match k with
@@ -1966,6 +2063,50 @@ private theorem closeLoopBoundaryMask
       contactsRev [], p⟩ <;> rfl
   | 0 | 1 | 2 | _ + 7 => rfl
 
+/-- `n ≤ 12` and `n < 13` agree as Boolean tests. -/
+private theorem ble_twelve_eq_blt_thirteen (n : ℕ) : n.ble 12 = n.blt 13 := by
+  cases h1 : Nat.ble n 12 <;> cases h2 : Nat.blt n 13 <;> try rfl
+  · have := Nat.blt_eq.mp h2
+    have ht : Nat.ble n 12 = true := Nat.ble_eq.mpr (by omega)
+    rw [ht] at h1
+    cases h1
+  · have := Nat.ble_eq.mp h1
+    have ht : Nat.blt n 13 = true := Nat.blt_eq.mpr (by omega)
+    rw [ht] at h2
+    cases h2
+
+/-- The reversed contact check agrees with the forward check on a nonempty contact list. -/
+private theorem checkContactsKilledRevS7A_cons_eq (ctx : SplitCtxS7A) (C : List ℕ)
+    (lastCi curLen : ℕ)
+    (hinv : StateInv ctx.P ctx.nf ctx.fsq ctx.vc ctx.adj ctx.fmask)
+    (hc : ∀ (i : ℕ), cGet4S7A ctx.cBits i = natGet C i) (hm : ctx.m = listLenAux C 0)
+    (hvcl : ctx.vclOk = true → ctx.vcl < 16) (p : ℕ) :
+    let cInfos : List CVertInfo := buildCInfoList ctx.P.nv ctx.vc ctx.hRestGmp ctx.vclExc
+        (scanFinalsGmpAdj ctx.vcl ctx.P.finals).2.2 ctx.vclOk (dropFast 2 C)
+    ∀ (x : ℕ × ℕ),
+    ∀ (xs : List (ℕ × ℕ)),
+    ∀ (_hmem : ∀ cp ∈ revAccK (x :: xs) [], 1 < cp.1 ∧ cp.1 ≤ lastCi ∧ cp.1 < ctx.m),
+    checkContactsKilledRevS7A ctx (ctx.fsq + squanderFaceFast (2 + (curLen - 2) + p))
+        (effSplitMaxFaceS7 ctx.maxFace (ctx.fsq + squanderFaceFast (2 + (curLen - 2) + p)))
+        (2 + (curLen - 2) + p) (x :: xs) ctx.m (p.beq 0) =
+      checkContactsKilledS7A cInfos ctx.m p (2 + (curLen - 2) + p)
+        (ctx.fsq + squanderFaceFast (2 + (curLen - 2) + p))
+        (effSplitMaxFaceS7 ctx.maxFace (ctx.fsq + squanderFaceFast (2 + (curLen - 2) + p))) 1
+        (revAccK (x :: xs) []) := by
+  intro cInfos x xs hmem
+  have hmlen : ctx.m = C.length := by rw [hm, listLenAux_eq_len, Nat.zero_add]
+  have hcc := checkContactsKilledRevS7A_eq ctx C (ctx.fsq + squanderFaceFast (2 + (curLen
+    - 2) + p))
+    (effSplitMaxFaceS7 ctx.maxFace (ctx.fsq + squanderFaceFast (2 + (curLen - 2) + p))) (2
+      + (curLen - 2) + p) (x :: xs) ctx.m (Nat.beq p 0) hinv hc hmlen hvcl
+    (fun cp hm' => by
+      have hm'' := (revAccK_mem (x :: xs) [] cp).mpr (.inl hm')
+      exact ⟨(hmem cp hm'').1, (hmem cp hm'').2.2⟩)
+  rw [hcc]; cases hp0 : Nat.beq p 0
+  · exact checkContactsKilledS7A_pClose_congr _ ctx.m _ p _ _ _ (by rw [hp0]; rfl) 1
+      (revAccK (x :: xs) [])
+  · rw [Nat.eq_of_beq_eq_true hp0]; rfl
+
 private theorem closeLoopS7A_inv (ctx : SplitCtxS7A) (C : List Nat) (contactsRev : List (Nat × Nat))
     (isTop c1Open : Bool) (lastCi curLen count p : Nat) (acc : List DagFrameS7A)
     (k3_0c k3_0o k3_1c k3_1o k4_0c k4_0o k4_1c k4_1o k5_0c k5_0o k5_1c k5_1o k6_0c k6_0o k6_1c k6_1o
@@ -2110,18 +2251,7 @@ private theorem closeLoopS7A_inv (ctx : SplitCtxS7A) (C : List Nat) (contactsRev
           | nil => rfl
           | cons x xs =>
             dsimp only; rw [squanderFaceFastS7AK_eq, effSplitMaxFaceS7K_eq, hk_eq, nat_add_eq]
-            have hmlen : ctx.m = C.length := by rw [hm, listLenAux_eq_len, Nat.zero_add]
-            have hcc := checkContactsKilledRevS7A_eq ctx C (ctx.fsq + squanderFaceFast (2 + (curLen
-              - 2) + p))
-              (effSplitMaxFaceS7 ctx.maxFace (ctx.fsq + squanderFaceFast (2 + (curLen - 2) + p))) (2
-                + (curLen - 2) + p) (x :: xs) ctx.m (Nat.beq p 0) hinv hc hmlen hvcl
-              (fun cp hm' => by
-                have hm'' := (revAccK_mem (x :: xs) [] cp).mpr (.inl hm')
-                exact ⟨(hmem cp hm'').1, (hmem cp hm'').2.2⟩)
-            rw [hcc]; cases hp0 : Nat.beq p 0
-            · exact checkContactsKilledS7A_pClose_congr _ ctx.m _ p _ _ _ (by rw [hp0]; rfl) 1
-                (revAccK (x :: xs) [])
-            · rw [Nat.eq_of_beq_eq_true hp0]; rfl
+            exact checkContactsKilledRevS7A_cons_eq ctx C lastCi curLen hinv hc hm hvcl p x xs hmem
         have hm_ct : (match revAccK contactsRev [] with
             | [] => false
             | _ =>
@@ -2141,16 +2271,8 @@ private theorem closeLoopS7A_inv (ctx : SplitCtxS7A) (C : List Nat) (contactsRev
           dsimp only; rw [applyPeelSpecExtFastS7A_eq, hcext, hchild]
           let child := applyPeelSpecFastC ctx.P C ctx.m ctx.holesRest ctx.c0 ctx.c1 ⟨revAccK
             contactsRev [], p⟩
-          have h12 : Nat.ble child.nv 12 = Nat.blt child.nv 13 := by
-            cases h1 : Nat.ble child.nv 12 <;> cases h2 : Nat.blt child.nv 13 <;> try rfl
-            · have := Nat.blt_eq.mp h2
-              have ht : Nat.ble child.nv 12 = true := Nat.ble_eq.mpr (by omega)
-              rw [ht] at h1
-              cases h1
-            · have := Nat.ble_eq.mp h1
-              have ht : Nat.blt child.nv 13 = true := Nat.blt_eq.mpr (by omega)
-              rw [ht] at h2
-              cases h2
+          have h12 : Nat.ble child.nv 12 = Nat.blt child.nv 13 :=
+            ble_twelve_eq_blt_thirteen child.nv
           have h16 : Nat.ble 16 child.nv = Nat.blt 15 child.nv := nat_ble_succ_eq_blt 15 child.nv
           have hfin : child.finals = List.rec [] (fun f _ _ => f) child.finals :: ctx.P.finals := by
             dsimp only [child]
@@ -2844,14 +2966,12 @@ private theorem splitFast_effective_face (a b x : Nat) (bt : Bool) :
     subst this
     cases bt <;> rfl
 
-theorem runSplitS7AFast_imp (maxFace : Nat) (P : PeelState) (nf fsq vc adj fmask holeIdx rot vcl
-  veff veff2 : Nat)
-    (tailFrames : List DagFrameS7A) (res : List DagFrameS7A)
-    (hinv : StateInv P nf fsq vc adj fmask) (htail : FramesInv tailFrames)
-    (h : runSplitS7AFast maxFace P nf fsq vc adj fmask holeIdx rot vcl veff veff2 tailFrames = some
-      res) :
-    FramesInv res ∧ runSplitS7A maxFace P holeIdx rot vcl veff veff2 (mapFrameToSpec tailFrames) =
-      some (mapFrameToSpec res) := by
+theorem runSplitS7AFast_imp (maxFace : Nat) (P : PeelState)
+  (nf fsq vc adj fmask holeIdx rot vcl veff veff2 : Nat) (tailFrames : List DagFrameS7A)
+  (res : List DagFrameS7A) (hinv : StateInv P nf fsq vc adj fmask) (htail : FramesInv tailFrames)
+  (h : runSplitS7AFast maxFace P nf fsq vc adj fmask holeIdx rot vcl veff veff2 tailFrames = some
+  res) : FramesInv res ∧ runSplitS7A maxFace P holeIdx rot vcl veff veff2
+  (mapFrameToSpec tailFrames) = some (mapFrameToSpec res) := by
   unfold runSplitS7AFast at h
   rw [extractHoleScanS7A_eq P.holes holeIdx] at h
   cases hlt : Nat.blt holeIdx (listLenAux P.holes 0)
@@ -2859,9 +2979,8 @@ theorem runSplitS7AFast_imp (maxFace : Nat) (P : PeelState) (nf fsq vc adj fmask
   · rw [hlt] at h; simp only [↓reduceIte] at h
     rw [rotateFastS7AK_zero_guard, rotateFastS7AK_eq,
       packC4MaskLenS7A_eq, noListContainsBothK_eq] at h
-    obtain ⟨h0, hh0_rec⟩ : ∃ h0 : List Nat,
-        Option.rec (motive := fun _ => List Nat) [] (fun h => h) (listGetOpt P.holes holeIdx) = h0
-          := ⟨_, rfl⟩
+    obtain ⟨h0, hh0_rec⟩ : ∃ h0 : List Nat, Option.rec (motive := fun _ => List Nat) []
+        (fun h => h) (listGetOpt P.holes holeIdx) = h0 := ⟨_, rfl⟩
     rw [hh0_rec] at h
     let C := rotateFast h0 rot; let m := listLenAux C 0; let c0 := natGet C 0; let c1 := natGet C 1;
       let holesRest := eraseIdxFast P.holes holeIdx
@@ -3002,13 +3121,11 @@ theorem runSplitS7AFast_imp (maxFace : Nat) (P : PeelState) (nf fsq vc adj fmask
       simp only [kMask4Bits_eq15] at h
       have hout_l : ∀ cond b1 b2 b3 b4 : Bool, Bool.rec false ((b1 && b2) || (b3 && b4)) cond =
         (cond && ((b1 && b2) || (b3 && b4))) := fun c _ _ _ _ => by cases c <;> rfl
-      rw [splitFast_effective_face 6 5, splitFast_effective_face 5 4, splitFast_effective_face 4 3,
-        splitRowS7A_out maxFace fsq vc hRestGmp veff veff2 vclOk veffOk pairOk vclExc c0 c1 P.nv
-          adjVcl 4 2058 _ _,
-        splitRowS7A_out maxFace fsq vc hRestGmp veff veff2 vclOk veffOk pairOk vclExc c0 c1 P.nv
-          adjVcl 5 4819 _ _,
-        splitRowS7A_out maxFace fsq vc hRestGmp veff veff2 vclOk veffOk pairOk vclExc c0 c1 P.nv
-          adjVcl 6 7120 _ _, hout_l] at h
+      rw [splitFast_effective_face 6 5, splitFast_effective_face 5 4, splitFast_effective_face 4
+        3, splitRowS7A_out maxFace fsq vc hRestGmp veff veff2 vclOk veffOk pairOk vclExc c0 c1
+        P.nv adjVcl 4 2058 _ _, splitRowS7A_out maxFace fsq vc hRestGmp veff veff2 vclOk veffOk
+        pairOk vclExc c0 c1 P.nv adjVcl 5 4819 _ _, splitRowS7A_out maxFace fsq vc hRestGmp veff
+        veff2 vclOk veffOk pairOk vclExc c0 c1 P.nv adjVcl 6 7120 _ _, hout_l] at h
       change Bool.rec _ _ (Nat.beq eff3 3 && ((k3_0c && k3_0o) || (k3_1c && k3_1o))) = some res at h
       have hrun_eq := runSplitS7A_normalized maxFace P holeIdx rot vcl veff veff2 fsq vc h0
         hlt hh0_rec hscan_s
@@ -3018,18 +3135,16 @@ theorem runSplitS7AFast_imp (maxFace : Nat) (P : PeelState) (nf fsq vc adj fmask
           row4.1 row4.2.1 row4.2.2.1 row4.2.2.2.1) 4)
           (Nat.add (Nat.shiftLeft (kMask4Bits row5.1 row5.2.1 row5.2.2.1 row5.2.2.2.1) 8)
             (Nat.shiftLeft (kMask4Bits row6.1 row6.2.1 row6.2.2.1 row6.2.2.2.1) 12)))
-        have hres_eq : ∀ (e1 e2 : Nat) (x : SplitCtxS7A), e1 = eff3 → e2 = eff3 →
-            x = ⟨maxFace, P, nf, fsq, vc, adj, fmask, appendS7AK C [c0], cBits, m, holesRest, c0,
-              c1, hRestGmp, vclExc, vcl, vclOk, km⟩ →
-            validSpecsS7A e1 x e2 1 2 0 [] true true tailFrames = res →
-            FramesInv res ∧ runSplitS7A maxFace P holeIdx rot vcl veff veff2 (mapFrameToSpec
-              tailFrames) = some (mapFrameToSpec res) := by
+        have hres_eq : ∀ (e1 e2 : Nat) (x : SplitCtxS7A), e1 = eff3 → e2 = eff3 → x = ⟨maxFace, P,
+            nf, fsq, vc, adj, fmask, appendS7AK C [c0], cBits, m, holesRest, c0, c1, hRestGmp,
+            vclExc, vcl, vclOk, km⟩ → validSpecsS7A e1 x e2 1 2 0 [] true true tailFrames = res →
+            FramesInv res ∧ runSplitS7A maxFace P holeIdx rot vcl veff veff2
+            (mapFrameToSpec tailFrames) = some (mapFrameToSpec res) := by
           intro e1 e2 x he1 he2 hx hxr; rw [he1, he2, hx] at hxr; subst hxr
-          have hv := runSplitS7AFast_pack_some maxFace P nf fsq vc adj fmask C cBits m holesRest c0
-            c1 hRestGmp vclExc vcl vclOk eff3 tailFrames
-            k3_0c k3_0o k3_1c k3_1o row4.1 row4.2.1 row4.2.2.1 row4.2.2.2.1 row5.1 row5.2.1
-              row5.2.2.1 row5.2.2.2.1 row6.1 row6.2.1 row6.2.2.1 row6.2.2.2.1
-            hinv hpk rfl rfl rfl hvcl16 htail
+          have hv := runSplitS7AFast_pack_some maxFace P nf fsq vc adj fmask C cBits m holesRest
+            c0 c1 hRestGmp vclExc vcl vclOk eff3 tailFrames k3_0c k3_0o k3_1c k3_1o row4.1
+            row4.2.1 row4.2.2.1 row4.2.2.2.1 row5.1 row5.2.1 row5.2.2.1 row5.2.2.2.1 row6.1
+            row6.2.1 row6.2.2.1 row6.2.2.2.1 hinv hpk rfl rfl rfl hvcl16 htail
           refine ⟨hv.1, ?_⟩
           rw [hrun_eq, hk3]
           simp only [Bool.false_eq_true, ↓reduceIte]

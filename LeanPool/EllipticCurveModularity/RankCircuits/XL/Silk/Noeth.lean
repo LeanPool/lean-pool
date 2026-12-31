@@ -125,7 +125,7 @@ lemma mul (h : Noeth R M) (g : FG R N) (r : Box R) : Noeth R (M * N) :=
   mul_via (by rwa [show M * R = M by silk]) g r
 
 lemma ring_of_nonzero (h : Noeth R M) (r : Box R) (ne : M ≠ 0) : Noeth R R := by
-  obtain ⟨x,hx,nx⟩ := IsConcreteLE.not_le_iff_exists.mp (by silk : ¬M ≤ 0)
+  obtain ⟨x,hx,nx⟩ := not_le_iff_exists_mem_notMem.mp (by silk : ¬M ≤ 0)
   exact (h.mul_atom x⁻¹).sub r.over (by silk)
 
 lemma den {s : Set F} (h : Noeth R M) (d : Denom R s) :

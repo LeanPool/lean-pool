@@ -101,7 +101,7 @@ theorem ae_fluxCorrectedParentIdentification [NeZero d] (M : ABKModel d) (m : �
     ((originCube d m).scale - ((homK M : ℕ) : ℤ)) (recutParentScale m (homK M))]
     with omega homega L hL t
   rw [homega L hL t]
-  exact le_fluxCorrectedTwoScaleErrorObservableSup M m (homN M m) ⟨t.1, t.2.1⟩ omega hL
+  exact le_fluxCorrectedTwoScaleErrorObservableSup M m (homN M m) ⟨t.val, t.property.1⟩ omega hL
 
 end
 

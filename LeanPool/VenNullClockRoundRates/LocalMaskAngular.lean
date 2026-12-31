@@ -79,7 +79,7 @@ private theorem kernel_indep {Ω : Type} [TopologicalSpace Ω] [MeasurableSpace 
     rw [hf, hg]
     have ar : x i * (p.1 + a * j.val) + s i * (p.2 + t * a * j.val) =
         x i * p.1 + s i * p.2 + (j.val : ℝ) * (a * (x i + s i * t)) := by ring
-    rw [ar, Real.exp_add, Real.exp_nat_mul]
+    rw [ar, Real.exp_add, Real.exp_natCast_mul]
     simp [base, intercept, mul_assoc]
   have hz := Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero hinj heq
   funext i

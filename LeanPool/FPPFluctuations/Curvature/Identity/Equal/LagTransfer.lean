@@ -216,6 +216,187 @@ private theorem equal_siteR_of_nearby_values (μ : PtNorm 1) (t : ℝ) (L d n : 
     · simpa only [← hb] using hstrict y o.1 (by simp only [List.mem_cons, true_or])
     · simpa only [← hb] using hstrict y (o.1 + 1) (List.mem_cons_of_mem _ List.mem_cons_self)
 
+private theorem equal_siteR_at_lag_part1 (μ : PtNorm (1 : ℕ)) (t : ℝ) {L : ℕ} (hL : (2 : ℕ) ≤ L)
+    (d n : ℕ) (pr pr' : LayerProblem) (ω ω' : RSample) (o o' : Site) (bL : ℝ) (_hbL : (0 : ℝ) < bL)
+    (ho : (1 : ℕ) ≤ o.1) (ho' : (1 : ℕ) ≤ o'.1) (hm : o.1 < pr.m) (hm' : o'.1 < pr'.m)
+    (hgrp : ∀ (J : Cls), (pr.grp J).Nonempty) (hgrp' : ∀ (J : Cls), (pr'.grp J).Nonempty)
+    (hsp : ∀ y ∈ pr.grp Cls.A, ∀ w ∈ pr.grp Cls.B, y < w)
+    (hsp' : ∀ y ∈ pr'.grp Cls.A, ∀ w ∈ pr'.grp Cls.B, y < w)
+    (hcell : ∀ z ∈ siteCell d o.2, |(↑z : ℝ)| ≤ (↑n : ℝ) ^ (3 : ℕ))
+    (hcell' : ∀ z ∈ siteCell d o'.2, |(↑z : ℝ)| ≤ (↑n : ℝ) ^ (3 : ℕ))
+    (hbot : ∀ (J : Cls), levelMin μ t L pr J (primaryField ω) ≠ ⊥)
+    (hbot' : ∀ (J : Cls), levelMin μ t L pr' J (primaryField ω') ≠ ⊥) (a : Cls → ℝ)
+    (_hM : ∀ (J : Cls), levelMin μ t L pr' J (primaryField ω') = levelMin μ t L pr J (primaryField
+        ω) + (↑(a J) : EReal))
+    (_hOpt : ∀ (J : Cls) (κ : OptionKind), OptionKind.IsAdmissible (siteCell d o.2) κ → ∀ (y w :
+        ℤ), optionMin μ t L d pr J (primaryField ω) (auxField ω) o.1 κ y w < levelMin μ t L pr J
+        (primaryField ω) + (↑((4 : ℝ) * bL) : EReal) ∨ optionMin μ t L d pr' J (primaryField ω')
+        (auxField ω') o'.1 (OptionKind.shift ((o'.2 - o.2) * (↑d : ℤ)) κ) (y + (o'.2 - o.2) * (↑d
+        : ℤ)) (w + (o'.2 - o.2) * (↑d : ℤ)) < levelMin μ t L pr' J (primaryField ω') + (↑((4 : ℝ)
+        * bL) : EReal) → optionMin μ t L d pr' J (primaryField ω') (auxField ω') o'.1
+        (OptionKind.shift ((o'.2 - o.2) * (↑d : ℤ)) κ) (y + (o'.2 - o.2) * (↑d : ℤ)) (w + (o'.2 -
+        o.2) * (↑d : ℤ)) = optionMin μ t L d pr J (primaryField ω) (auxField ω) o.1 κ y w + (↑(a
+        J) : EReal)) (v : ℝ) (_hv : |v| ≤ bL)
+    (hstrict : ∀ (y : ℤ), ∀ c ∈ [o.1, o.1 + (1 : ℕ)], arrival μ t L pr Cls.A (primaryField ω) c y
+        ≠ arrival μ t L pr Cls.B (primaryField ω) c y + (↑(levelGap μ t L pr (primaryField ω) + v)
+        : EReal))
+    (hstrict' : ∀ (y : ℤ), ∀ c ∈ [o'.1, o'.1 + (1 : ℕ)], arrival μ t L pr' Cls.A (primaryField ω')
+        c y ≠ arrival μ t L pr' Cls.B (primaryField ω') c y + (↑(levelGap μ t L pr' (primaryField
+        ω') + v) : EReal)) :
+    let M : Cls → EReal := fun (J : Cls) ↦ levelMin μ t L pr J (primaryField ω)
+    let M' : Cls → EReal := fun (J : Cls) ↦ levelMin μ t L pr' J (primaryField ω')
+    let s : ℤ := (o'.2 - o.2) * (↑d : ℤ)
+    let b : ℝ := levelGap μ t L pr (primaryField ω) + v
+    let b' : ℝ := b + a Cls.A - a Cls.B
+    ∀ (_hMreal : ∀ (J : Cls), (↑(M J).toReal : EReal) = M J)
+      (_hM'real : ∀ (J : Cls), M' J = (↑((M J).toReal + a J) : EReal))
+      (_hb' : levelGap μ t L pr' (primaryField ω') + v = b'),
+    let V : EReal := lagMin μ t L pr (primaryField ω) b
+    let V' : EReal := lagMin μ t L pr' (primaryField ω') b'
+    ∀ (_hV : V' = V + (↑(a Cls.A) : EReal)),
+    let r : ℝ := min (M Cls.A).toReal ((M Cls.B).toReal + b)
+    ∀ (_hr : V = (↑r : EReal)) (_hr' : V' = (↑(r + a Cls.A) : EReal)),
+    let T : EReal := V + (↑((4 : ℝ) * bL) : EReal)
+    ∀ (_hTb : V + (↑bL : EReal) < V + (↑((4 : ℝ) * bL) : EReal))
+      (_hT2 : V + (↑((2 : ℝ) * bL) : EReal) < V + (↑((4 : ℝ) * bL) : EReal)),
+    let C : Cls → ℝ := fun (J : Cls) ↦ equalClassCharge b J
+    let C' : Cls → ℝ := fun (J : Cls) ↦ equalClassCharge b' J - a Cls.A
+    let F : Cls → OptionKind → ℤ → ℤ → EReal := fun (J : Cls) (κ : OptionKind) (y w : ℤ) ↦
+        optionMin μ t L d pr J (primaryField ω) (auxField ω) o.1 κ y w + (↑(C J) : EReal)
+    let G : Cls → OptionKind → ℤ → ℤ → EReal := fun (J : Cls) (κ : OptionKind) (y w : ℤ) ↦
+        optionMin μ t L d pr' J (primaryField ω') (auxField ω') o'.1 (OptionKind.shift s κ) (y +
+        s) (w + s) + (↑(C' J) : EReal)
+    ∀
+      (_hF : ∀ (J : Cls) (κ : OptionKind), OptionKind.IsAdmissible (siteCell d o.2) κ → ∀ (y w :
+          ℤ), F J κ y w < T ∨ G J κ y w < T → F J κ y w = G J κ y w)
+      (_hbound : ∀ (J : Cls), M J + (↑(C J) : EReal) + (↑bL : EReal) ≤ V + (↑((2 : ℝ) * bL) :
+          EReal))
+      (_hbound' : ∀ (J : Cls), M' J + (↑(C' J) : EReal) + (↑bL : EReal) = M J + (↑(C J) : EReal) +
+          (↑bL : EReal)),
+    let _K : OptionKind := { cut := none, dispCut := false, dispNext := false : OptionKind }
+    let D : Cls → ℤ → EReal := fun (J : Cls) (y : ℤ) ↦ arrival μ t L pr J (primaryField ω) o.1 y +
+        continuation μ t L pr (primaryField ω) o.1 y
+    let D' : Cls → ℤ → EReal := fun (J : Cls) (y : ℤ) ↦ arrival μ t L pr' J (primaryField ω') o'.1
+        (y + s) + continuation μ t L pr' (primaryField ω') o'.1 (y + s)
+    let A : Cls → ℤ → EReal := fun (J : Cls) (y : ℤ) ↦ D J y + (↑(C J) : EReal)
+    let A' : Cls → ℤ → EReal := fun (J : Cls) (y : ℤ) ↦ D' J y + (↑(C' J) : EReal)
+    ∀ (_hA : ∀ (J : Cls) (y : ℤ), A J y < T ∨ A' J y < T → A J y = A' J y)
+      (_hNear : ∀ (J : Cls) (y : ℤ), D J y ≤ M J + (↑bL : EReal) ↔ D' J y ≤ M' J + (↑bL : EReal)),
+    siteR μ t L d n pr' bL ω' o' v = siteR μ t L d n pr bL ω o v := by
+  intro M M' s b b' hMreal hM'real hb' V V' hV r hr hr' T hTb hT2 C C' F G hF hbound hbound' K D
+    D' A A' hA hNear
+  have hlabel (J : Cls) (y : ℤ) (hn : D J y ≤ M J + (bL : EReal) ∨
+      D' J y ≤ M' J + (bL : EReal)) :
+      equalLabelBit μ t L pr ω o.1 b y = true ↔
+        equalLabelBit μ t L pr' ω' o'.1 b' (y + s) = true := by
+    have hn' := hn.elim id (hNear J y).mpr
+    have hbnd : A J y < T := by
+      change D J y + (C J : EReal) < T
+      refine (add_le_add_left hn' (C J : EReal)).trans_lt ?_
+      rw [add_right_comm]
+      exact (hbound J).trans_lt hT2
+    have hmin : min (A .A y) (A .B y) < T := by
+      cases J
+      · exact (min_le_left _ _).trans_lt hbnd
+      · exact (min_le_right _ _).trans_lt hbnd
+    have he := (equal_min_and_label (hA .A y) (hA .B y) (Or.inl hmin)).2
+    rw [equal_labelBit_iff μ t L pr ω ho, equal_labelBit_iff μ t L pr' ω' ho']
+    have hsrc : A .A y < A .B y ↔
+        arrival μ t L pr .A (primaryField ω) o.1 y <
+          arrival μ t L pr .B (primaryField ω) o.1 y + (b : EReal) := by
+      simpa only [A, D, C, equalClassCharge, sub_zero] using
+        equal_add_charge_lt_add_charge_iff
+          (equal_continuation_ne_top μ t hL pr (primaryField ω) hm.le y)
+          (continuation_ne_bot_of_levelMin_ne_bot μ t L pr .A (primaryField ω) (hbot .A) _ _) b 0
+    exact hsrc.symm.trans (he.trans (equal_add_charge_lt_add_charge_iff
+        (equal_continuation_ne_top μ t hL pr' (primaryField ω') hm'.le (y + s))
+        (continuation_ne_bot_of_levelMin_ne_bot μ t L pr' .A (primaryField ω') (hbot' .A) _ _) b'
+          (a .A)))
+  have hcut (z : ℤ) (h₁ : D .A z ≤ M .A + (bL : EReal))
+      (h₂ : D .B (z + 1) ≤ M .B + (bL : EReal)) :
+      cutoff μ t L pr (primaryField ω) o.1 b = ((z : ℝ) : EReal) ↔
+        cutoff μ t L pr' (primaryField ω') o'.1 b' = (((z + s : ℤ) : ℝ) : EReal) := by
+    rw [equal_cutoff_iff_adjacent μ t hL pr hgrp hsp ω ho,
+      equal_cutoff_iff_adjacent μ t hL pr' hgrp' hsp' ω' ho', ne_eq, ne_eq,
+      hlabel .A z (Or.inl h₁), hlabel .B (z + 1) (Or.inl h₂), add_right_comm z 1 s]
+  let P := vPlus μ t L d pr ω o.1 b
+  let P' := vPlus μ t L d pr' ω' o'.1 b' + ((-a .A : ℝ) : EReal)
+  let Q := vMinus μ t L d n pr ω o.1 b
+  let Q' := vMinus μ t L d n pr' ω' o'.1 b' + ((-a .A : ℝ) : EReal)
+  have hplus (hh : P < T ∨ P' < T) : P = P' := by
+    let f (J : Cls) (w : ℤ) (e : Bool) := ⨅ y, F J ⟨none, false, e⟩ y w
+    let g (J : Cls) (w : ℤ) (e : Bool) := ⨅ y, G J ⟨none, false, e⟩ y w
+    let l w := equalLabelBit μ t L pr ω (o.1 + 1) b w
+    let l' (w : ℤ) := equalLabelBit μ t L pr' ω' (o'.1 + 1) b' (w + s)
+    have hp : P = ⨅ w, min (f .A w (l w)) (f .B w (l w)) := by
+      simpa only [P, f, F, C, l, sub_zero, neg_zero, EReal.coe_zero, add_zero] using
+        equal_vPlus_chargedInf μ t hL d pr ω hm b 0 hbot
+    have hp' : P' = ⨅ w, min (g .A w (l' w)) (g .B w (l' w)) := by
+      rw [show P' = _ from equal_vPlus_chargedInf μ t hL d pr' ω' hm' b' (a .A) hbot']
+      symm
+      conv_rhs => rw [← equal_iInf_translate_int _ s]
+      refine iInf_congr fun w => ?_
+      let T' (J : Cls) (y : ℤ) := optionMin μ t L d pr' J (primaryField ω') (auxField ω')
+        o'.1 ⟨none, false, l' w⟩ y (w + s) + (C' J : EReal)
+      exact congrArg₂ min (equal_iInf_translate_int (T' .A) s) (equal_iInf_translate_int (T' .B) s)
+    rw [hp, hp'] at hh ⊢
+    apply equal_chargedInf_of_lt _ _ hh
+    · intro J w e h
+      exact equal_iInf_of_lt (fun y => hF J ⟨none, false, e⟩ (Or.inl ⟨rfl, rfl⟩) y w) h
+    · intro w e
+      refine ⟨?_, ?_⟩
+      · simpa only [l, f, F, C, sub_zero] using
+          equal_labelBit_plus_iff μ t hL d pr ω hm b 0 hbot w e
+      · have ha (J : Cls) : g J w e = ⨅ y,
+            optionMin μ t L d pr' J (primaryField ω') (auxField ω') o'.1 ⟨none, false, e⟩ y (w + s)
+              +
+              (C' J : EReal) := by
+          exact equal_iInf_translate_int (fun y =>
+            optionMin μ t L d pr' J (primaryField ω') (auxField ω') o'.1 ⟨none, false, e⟩ y
+              (w + s) + (C' J : EReal)) s
+        rw [ha, ha]
+        exact equal_labelBit_plus_iff μ t hL d pr' ω' hm' b' (a .A) hbot' (w + s) e
+  have hminus (z : ℤ) (hz : z ∈ siteCell d o.2)
+      (hc : cutoff μ t L pr (primaryField ω) o.1 b = ((z : ℝ) : EReal))
+      (hc' : cutoff μ t L pr' (primaryField ω') o'.1 b' = (((z + s : ℤ) : ℝ) : EReal))
+      (hh : Q < T ∨ Q' < T) : Q = Q' := by
+    let kind (e : Bool) : OptionKind := ⟨some ((z : ℝ) : EReal), e, false⟩
+    let f (J : Cls) (yw : ℤ × ℤ) (e : Bool) := F J (kind e) yw.1 yw.2
+    let g (J : Cls) (yw : ℤ × ℤ) (e : Bool) := G J (kind e) yw.1 yw.2
+    let l (yw : ℤ × ℤ) := equalLabelBit μ t L pr ω o.1 b yw.1
+    let l' (yw : ℤ × ℤ) := equalLabelBit μ t L pr' ω' o'.1 b' (yw.1 + s)
+    have he (e : Bool) : (kind e).shift s = ⟨some (((z + s : ℤ) : ℝ) : EReal), e, false⟩ := by
+      simp only [kind, OptionKind.shift, Option.map_some, Int.cast_add, EReal.coe_add]
+    have htr : truncCut n (cutoff μ t L pr (primaryField ω) o.1 b) = ((z : ℝ) : EReal) :=
+      by rw [hc, equal_truncCut_eq n (hcell z hz)]
+    have hz' : z + s ∈ siteCell d o'.2 := (equal_siteCell_add_iff d o.2 o'.2 z).mpr hz
+    have htr' : truncCut n (cutoff μ t L pr' (primaryField ω') o'.1 b') =
+        (((z + s : ℤ) : ℝ) : EReal) := by
+      rw [hc', equal_truncCut_eq n (hcell' (z + s) hz')]
+    have hq : Q = ⨅ yw, min (f .A yw (l yw)) (f .B yw (l yw)) := by
+      simpa only [Q, f, F, C, l, kind, sub_zero, neg_zero, EReal.coe_zero, add_zero] using
+        equal_vMinus_chargedInf μ t L d n pr ω o.1 b 0 htr
+    have hq' : Q' = ⨅ yw, min (g .A yw (l' yw)) (g .B yw (l' yw)) := by
+      rw [show Q' = _ from equal_vMinus_chargedInf μ t L d n pr' ω' o'.1 b' (a .A) htr',
+        iInf_prod, iInf_prod]
+      symm
+      conv_rhs => rw [← equal_iInf_translate_int _ s]
+      refine iInf_congr fun y => ?_
+      conv_rhs => rw [← equal_iInf_translate_int _ s]
+      exact iInf_congr fun w => by simp only [g, G, l', he]; rfl
+    rw [hq, hq'] at hh ⊢
+    apply equal_chargedInf_of_lt _ _ hh
+    · intro J yw e h
+      exact hF J (kind e) (Or.inr ⟨z, hz, rfl, rfl⟩) yw.1 yw.2 h
+    · intro yw e
+      refine ⟨?_, ?_⟩
+      · simpa only [l, f, F, C, kind, sub_zero] using
+          equal_labelBit_minus_iff μ t hL d pr ω ho hm b 0 (hbot .A) z yw.1 yw.2 e
+      · simpa only [l', g, G, he] using equal_labelBit_minus_iff μ t hL d pr' ω' ho' hm' b'
+          (a .A) (hbot' .A) (z + s) (yw.1 + s) (yw.2 + s) e
+  exact equal_siteR_of_nearby_values μ t L d n pr pr' ω ω' o o' bL v b b' r (a .A) T
+    rfl hb' hr hr' hTb hstrict hstrict' hNear hcut hplus hminus
+
 theorem equal_siteR_at_lag (μ : PtNorm 1) (t : ℝ) {L : ℕ} (hL : 2 ≤ L) (d n : ℕ)
     (pr pr' : LayerProblem) (ω ω' : RSample) (o o' : Site) (bL : ℝ) (hbL : 0 < bL)
     (ho : 1 ≤ o.1) (ho' : 1 ≤ o'.1) (hm : o.1 < pr.m) (hm' : o'.1 < pr'.m)
@@ -332,117 +513,9 @@ theorem equal_siteR_at_lag (μ : PtNorm 1) (t : ℝ) {L : ℕ} (hL : 2 ≤ L) (d
     rw [h₁, h₂]
     exact ⟨fun h => hA J y (Or.inl (h.trans_lt hB)) ▸ h,
       fun h => (hA J y (Or.inr (h.trans_lt hB))).symm ▸ h⟩
-  have hlabel (J : Cls) (y : ℤ) (hn : D J y ≤ M J + (bL : EReal) ∨
-      D' J y ≤ M' J + (bL : EReal)) :
-      equalLabelBit μ t L pr ω o.1 b y = true ↔
-        equalLabelBit μ t L pr' ω' o'.1 b' (y + s) = true := by
-    have hn' := hn.elim id (hNear J y).mpr
-    have hbnd : A J y < T := by
-      change D J y + (C J : EReal) < T
-      refine (add_le_add_left hn' (C J : EReal)).trans_lt ?_
-      rw [add_right_comm]
-      exact (hbound J).trans_lt hT2
-    have hmin : min (A .A y) (A .B y) < T := by
-      cases J
-      · exact (min_le_left _ _).trans_lt hbnd
-      · exact (min_le_right _ _).trans_lt hbnd
-    have he := (equal_min_and_label (hA .A y) (hA .B y) (Or.inl hmin)).2
-    rw [equal_labelBit_iff μ t L pr ω ho, equal_labelBit_iff μ t L pr' ω' ho']
-    have hsrc : A .A y < A .B y ↔
-        arrival μ t L pr .A (primaryField ω) o.1 y <
-          arrival μ t L pr .B (primaryField ω) o.1 y + (b : EReal) := by
-      simpa only [A, D, C, equalClassCharge, sub_zero] using
-        equal_add_charge_lt_add_charge_iff
-          (equal_continuation_ne_top μ t hL pr (primaryField ω) hm.le y)
-          (continuation_ne_bot_of_levelMin_ne_bot μ t L pr .A (primaryField ω) (hbot .A) _ _) b 0
-    exact hsrc.symm.trans (he.trans (equal_add_charge_lt_add_charge_iff
-        (equal_continuation_ne_top μ t hL pr' (primaryField ω') hm'.le (y + s))
-        (continuation_ne_bot_of_levelMin_ne_bot μ t L pr' .A (primaryField ω') (hbot' .A) _ _) b'
-          (a .A)))
-  have hcut (z : ℤ) (h₁ : D .A z ≤ M .A + (bL : EReal))
-      (h₂ : D .B (z + 1) ≤ M .B + (bL : EReal)) :
-      cutoff μ t L pr (primaryField ω) o.1 b = ((z : ℝ) : EReal) ↔
-        cutoff μ t L pr' (primaryField ω') o'.1 b' = (((z + s : ℤ) : ℝ) : EReal) := by
-    rw [equal_cutoff_iff_adjacent μ t hL pr hgrp hsp ω ho,
-      equal_cutoff_iff_adjacent μ t hL pr' hgrp' hsp' ω' ho', ne_eq, ne_eq,
-      hlabel .A z (Or.inl h₁), hlabel .B (z + 1) (Or.inl h₂), add_right_comm z 1 s]
-  let P := vPlus μ t L d pr ω o.1 b
-  let P' := vPlus μ t L d pr' ω' o'.1 b' + ((-a .A : ℝ) : EReal)
-  let Q := vMinus μ t L d n pr ω o.1 b
-  let Q' := vMinus μ t L d n pr' ω' o'.1 b' + ((-a .A : ℝ) : EReal)
-  have hplus (hh : P < T ∨ P' < T) : P = P' := by
-    let f (J : Cls) (w : ℤ) (e : Bool) := ⨅ y, F J ⟨none, false, e⟩ y w
-    let g (J : Cls) (w : ℤ) (e : Bool) := ⨅ y, G J ⟨none, false, e⟩ y w
-    let l w := equalLabelBit μ t L pr ω (o.1 + 1) b w
-    let l' (w : ℤ) := equalLabelBit μ t L pr' ω' (o'.1 + 1) b' (w + s)
-    have hp : P = ⨅ w, min (f .A w (l w)) (f .B w (l w)) := by
-      simpa only [P, f, F, C, l, sub_zero, neg_zero, EReal.coe_zero, add_zero] using
-        equal_vPlus_chargedInf μ t hL d pr ω hm b 0 hbot
-    have hp' : P' = ⨅ w, min (g .A w (l' w)) (g .B w (l' w)) := by
-      rw [show P' = _ from equal_vPlus_chargedInf μ t hL d pr' ω' hm' b' (a .A) hbot']
-      symm
-      conv_rhs => rw [← equal_iInf_translate_int _ s]
-      refine iInf_congr fun w => ?_
-      let T' (J : Cls) (y : ℤ) := optionMin μ t L d pr' J (primaryField ω') (auxField ω')
-        o'.1 ⟨none, false, l' w⟩ y (w + s) + (C' J : EReal)
-      exact congrArg₂ min (equal_iInf_translate_int (T' .A) s) (equal_iInf_translate_int (T' .B) s)
-    rw [hp, hp'] at hh ⊢
-    apply equal_chargedInf_of_lt _ _ hh
-    · intro J w e h
-      exact equal_iInf_of_lt (fun y => hF J ⟨none, false, e⟩ (Or.inl ⟨rfl, rfl⟩) y w) h
-    · intro w e
-      refine ⟨?_, ?_⟩
-      · simpa only [l, f, F, C, sub_zero] using
-          equal_labelBit_plus_iff μ t hL d pr ω hm b 0 hbot w e
-      · have ha (J : Cls) : g J w e = ⨅ y,
-            optionMin μ t L d pr' J (primaryField ω') (auxField ω') o'.1 ⟨none, false, e⟩ y (w + s)
-              +
-              (C' J : EReal) := by
-          exact equal_iInf_translate_int (fun y =>
-            optionMin μ t L d pr' J (primaryField ω') (auxField ω') o'.1 ⟨none, false, e⟩ y
-              (w + s) + (C' J : EReal)) s
-        rw [ha, ha]
-        exact equal_labelBit_plus_iff μ t hL d pr' ω' hm' b' (a .A) hbot' (w + s) e
-  have hminus (z : ℤ) (hz : z ∈ siteCell d o.2)
-      (hc : cutoff μ t L pr (primaryField ω) o.1 b = ((z : ℝ) : EReal))
-      (hc' : cutoff μ t L pr' (primaryField ω') o'.1 b' = (((z + s : ℤ) : ℝ) : EReal))
-      (hh : Q < T ∨ Q' < T) : Q = Q' := by
-    let kind (e : Bool) : OptionKind := ⟨some ((z : ℝ) : EReal), e, false⟩
-    let f (J : Cls) (yw : ℤ × ℤ) (e : Bool) := F J (kind e) yw.1 yw.2
-    let g (J : Cls) (yw : ℤ × ℤ) (e : Bool) := G J (kind e) yw.1 yw.2
-    let l (yw : ℤ × ℤ) := equalLabelBit μ t L pr ω o.1 b yw.1
-    let l' (yw : ℤ × ℤ) := equalLabelBit μ t L pr' ω' o'.1 b' (yw.1 + s)
-    have he (e : Bool) : (kind e).shift s = ⟨some (((z + s : ℤ) : ℝ) : EReal), e, false⟩ := by
-      simp only [kind, OptionKind.shift, Option.map_some, Int.cast_add, EReal.coe_add]
-    have htr : truncCut n (cutoff μ t L pr (primaryField ω) o.1 b) = ((z : ℝ) : EReal) :=
-      by rw [hc, equal_truncCut_eq n (hcell z hz)]
-    have hz' : z + s ∈ siteCell d o'.2 := (equal_siteCell_add_iff d o.2 o'.2 z).mpr hz
-    have htr' : truncCut n (cutoff μ t L pr' (primaryField ω') o'.1 b') =
-        (((z + s : ℤ) : ℝ) : EReal) := by
-      rw [hc', equal_truncCut_eq n (hcell' (z + s) hz')]
-    have hq : Q = ⨅ yw, min (f .A yw (l yw)) (f .B yw (l yw)) := by
-      simpa only [Q, f, F, C, l, kind, sub_zero, neg_zero, EReal.coe_zero, add_zero] using
-        equal_vMinus_chargedInf μ t L d n pr ω o.1 b 0 htr
-    have hq' : Q' = ⨅ yw, min (g .A yw (l' yw)) (g .B yw (l' yw)) := by
-      rw [show Q' = _ from equal_vMinus_chargedInf μ t L d n pr' ω' o'.1 b' (a .A) htr',
-        iInf_prod, iInf_prod]
-      symm
-      conv_rhs => rw [← equal_iInf_translate_int _ s]
-      refine iInf_congr fun y => ?_
-      conv_rhs => rw [← equal_iInf_translate_int _ s]
-      exact iInf_congr fun w => by simp only [g, G, l', he]; rfl
-    rw [hq, hq'] at hh ⊢
-    apply equal_chargedInf_of_lt _ _ hh
-    · intro J yw e h
-      exact hF J (kind e) (Or.inr ⟨z, hz, rfl, rfl⟩) yw.1 yw.2 h
-    · intro yw e
-      refine ⟨?_, ?_⟩
-      · simpa only [l, f, F, C, kind, sub_zero] using
-          equal_labelBit_minus_iff μ t hL d pr ω ho hm b 0 (hbot .A) z yw.1 yw.2 e
-      · simpa only [l', g, G, he] using equal_labelBit_minus_iff μ t hL d pr' ω' ho' hm' b'
-          (a .A) (hbot' .A) (z + s) (yw.1 + s) (yw.2 + s) e
-  exact equal_siteR_of_nearby_values μ t L d n pr pr' ω ω' o o' bL v b b' r (a .A) T
-    rfl hb' hr hr' hTb hstrict hstrict' hNear hcut hplus hminus
+  exact equal_siteR_at_lag_part1 μ t hL d n pr pr' ω ω' o o' bL hbL ho ho' hm hm' hgrp hgrp' hsp
+    hsp' hcell hcell' hbot hbot' a hM hOpt v hv hstrict hstrict' hMreal hM'real hb' hV hr hr' hTb
+    hT2 hF hbound hbound' hA hNear
 
 theorem equal_siteX_and_abs (μ : PtNorm 1) (t : ℝ) {L : ℕ} (hL : 2 ≤ L) (d n : ℕ)
     (pr pr' : LayerProblem) (ω ω' : RSample) (o o' : Site) (bL : ℝ) (hbL : 0 < bL)

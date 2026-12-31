@@ -80,8 +80,8 @@ theorem exists_cap_orientation [Nonempty S] (hS : IsSurface S) (cap : IsCappedSu
   obtain ⟨x₀, hx₀⟩ : G.Nonempty := by
     have : Finite {Θ : Set S // Θ ∈ cuffs S} := (cuff_statement S hS).2.1
     obtain ⟨x, hx⟩ := nonempty_compl_iUnion hT (D := fun Θ : {Θ : Set S // Θ ∈ cuffs S} => closure
-      (cap.cuffDisc Θ.1)) (fun Θ => cap.cuffDisc_closedDisc Θ.1 Θ.2)
-      (fun Θ Θ' h => cap.cuffDisc_disjoint _ Θ.2 _ Θ'.2 fun he => h (Subtype.ext he))
+      (cap.cuffDisc Θ.val)) (fun Θ => cap.cuffDisc_closedDisc Θ.val Θ.property)
+      (fun Θ Θ' h => cap.cuffDisc_disjoint _ Θ.property _ Θ'.property fun he => h (Subtype.ext he))
     refine ⟨x, fun hu => hx ?_⟩
     obtain ⟨Θ, hΘ⟩ := mem_iUnion.mp hu
     obtain ⟨hΘ', hxΘ⟩ := mem_iUnion.mp hΘ

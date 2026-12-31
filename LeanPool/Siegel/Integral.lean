@@ -10,6 +10,7 @@ public import Mathlib.NumberTheory.LSeries.Dirichlet
 public import Mathlib.Analysis.MellinTransform
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import Mathlib.Analysis.Complex.Convex
+import Mathlib.Analysis.Analytic.Uniqueness
 public import Mathlib.MeasureTheory.Function.Floor
 public import LeanPool.Siegel.CharSum
 

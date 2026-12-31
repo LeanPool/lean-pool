@@ -72,7 +72,7 @@ theorem regularisedNoise_indistinguishable {Ω : Type*} [MeasurableSpace Ω]
   have h_eq_D : ∀ᵐ ω ∂P, ∀ z : D, ξ ω z = ξ' ω z :=
     ae_all_iff.2 fun z => h_eq z
   filter_upwards [h_eq_D] with ω hω
-  apply hD_dense.denseRange_val.equalizer
+  apply hD_dense.denseRange_subtypeVal.equalizer
     (Continuous.continuous_of_isSmoothOnSpaceTime (hξ.1 ω))
     (Continuous.continuous_of_isSmoothOnSpaceTime (hξ'.1 ω))
   funext z

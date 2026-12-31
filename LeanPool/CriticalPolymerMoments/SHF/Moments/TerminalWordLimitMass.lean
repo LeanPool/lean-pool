@@ -33,23 +33,23 @@ theorem eventually_wordTerminalTest_mass_le_of_potentialDomination
     (hn : Tendsto (fun N : ℕ => (nN N : ℝ) / N) atTop (𝓝 τ))
     (xN : ℕ → Fin h → Site) (x : Configuration h)
     (hx : ∀ i, Tendsto (fun N => latticeRepresentative N (xN N i)) atTop (𝓝 (x i)))
-    (hsep : x α.1.1 ≠ x α.1.2) :
+    (hsep : x α.val.1 ≠ x α.val.2) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop,
       wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) (α :: w) (nN N) (xN N)
         (fun _ => 1) ≤ C := by
   let T := τ + 1
-  let δ := ‖x α.1.2 - x α.1.1‖ / 2
+  let δ := ‖x α.val.2 - x α.val.1‖ / 2
   have hT : 0 < T := by dsimp [T]; linarith only [hτ]
-  have hgap : 0 < ‖x α.1.2 - x α.1.1‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hsep.symm)
+  have hgap : 0 < ‖x α.val.2 - x α.val.1‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hsep.symm)
   have hδ : 0 < δ := half_pos hgap
   obtain ⟨C, hC, hbound⟩ := eventually_wordTerminalTest_mass_le_uniform_of_potentialDomination
     ϑ hD T δ hT hδ α w hw
   have hgaplim : Tendsto
-      (fun N => latticeRepresentative N (xN N α.1.2 - xN N α.1.1)) atTop
-      (𝓝 (x α.1.2 - x α.1.1)) := by
-    simpa only [latticeRepresentative_sub] using (hx α.1.2).sub (hx α.1.1)
+      (fun N => latticeRepresentative N (xN N α.val.2 - xN N α.val.1)) atTop
+      (𝓝 (x α.val.2 - x α.val.1)) := by
+    simpa only [latticeRepresentative_sub] using (hx α.val.2).sub (hx α.val.1)
   have hseplim := hgaplim.norm.eventually
-    (Ioi_mem_nhds (show δ < ‖x α.1.2 - x α.1.1‖ by dsimp [δ]; linarith only [hgap]))
+    (Ioi_mem_nhds (show δ < ‖x α.val.2 - x α.val.1‖ by dsimp [δ]; linarith only [hgap]))
   have htimelim := hn.eventually (Iio_mem_nhds (show τ < T by dsimp [T]; linarith))
   refine ⟨C, hC, ?_⟩
   filter_upwards [hbound, hseplim, htimelim, eventually_gt_atTop 0] with N hboundN hsepN htimeN hN

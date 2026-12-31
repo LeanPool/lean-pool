@@ -93,7 +93,7 @@ theorem boundedSelfAdjointSpectralProjection_eq_cfcL_of_selector
     A hA s hs g fun w => ?_
   have hcoe := TauCeti.DavisKahanExt.coe_reCoord A hA w
   have hmem : ((TauCeti.BorelCalculus.reCoord w : ℝ) : ℂ) ∈ spectrum ℂ A := by
-    rw [hcoe]; exact w.2
+    rw [hcoe]; exact w.property
   have h1 : g w = spectralSelector s (TauCeti.BorelCalculus.reCoord w) := by
     rw [← hg (TauCeti.BorelCalculus.reCoord w) hmem]
     congr 1

@@ -384,7 +384,7 @@ theorem affine_stableClass_eq_bott {n : ℕ} (a₀ a₁ : Matrix (Fin n) (Fin n)
     classical
     change (∑' k : ℤ, (z : ℂ) ^ k •
       ((lp.single 1 0 x + lp.single 1 1 y : WienerLoop B) k)) = _
-    simp only [lp.coeFn_add, lp.coeFn_single, Pi.add_apply]
+    simp only [FunLike.coe_add, lp.coeFn_single, Pi.add_apply]
     rw [tsum_eq_sum (s := ({0, 1} : Finset ℤ))]
     · simp [Pi.single_apply]
     · intro k hk
@@ -513,7 +513,7 @@ theorem kZeroBottLoop_surjective : Function.Surjective (kZeroBottLoop A) := by
     have heval (z : Circle) : f.eval z = a₀ + (z : ℂ) • a₁ := by
       change (∑' k : ℤ, (z : ℂ) ^ k •
         ((lp.single 1 0 a₀ + lp.single 1 1 a₁ : WienerLoop _) k)) = _
-      simp only [lp.coeFn_add, lp.coeFn_single, Pi.add_apply]
+      simp only [FunLike.coe_add, lp.coeFn_single, Pi.add_apply]
       rw [tsum_eq_sum (s := ({0, 1} : Finset ℤ))]
       · simp [Pi.single_apply]
       · intro k hk

@@ -26,7 +26,7 @@ namespace StrongApprox
 theorem exp_half_le : Real.exp (1 / 2) ≤ 17 / 10 := by
   have h := Real.exp_one_lt_d9
   have h2 : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by
-    rw [← Real.exp_nat_mul]; norm_num
+    rw [← Real.exp_natCast_mul]; norm_num
   have h3 : 0 < Real.exp (1 / 2) := Real.exp_pos _
   nlinarith
 
@@ -55,7 +55,7 @@ theorem one_fifth_le_saphi {u : ℝ} (hu : |u| ≤ 1) : 1 / 5 ≤ saphi u := by
 theorem exp_neg_three_halves_ge : 2 / 9 ≤ Real.exp (-(3 / 2)) := by
   have h := Real.exp_one_lt_d9
   have h2 : Real.exp (3 / 2) ^ 2 = Real.exp 1 ^ 3 := by
-    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]; norm_num
+    rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul]; norm_num
   have h3 : 0 < Real.exp (3 / 2) := Real.exp_pos _
   have h4 : Real.exp (3 / 2) ≤ 9 / 2 := by
     have : Real.exp 1 ^ 3 < (27183 / 10000) ^ 3 := by

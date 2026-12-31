@@ -201,7 +201,8 @@ theorem coeffNorm1_le_mul_one_sub_X {s : MvPolynomial (Fin 1) ℝ} {d : ℕ}
         have := le_totalDegree hm
         rw [Finsupp.sum_fintype _ _ (by simp), Fin.sum_univ_one] at this
         exact this.trans_lt hs
-      rw [MvPolynomial.coeff_sub, X_pow_eq_monomial, coeff_monomial_mul']
+      rw [← lcoeff_apply, map_sub, lcoeff_apply, lcoeff_apply, X_pow_eq_monomial,
+        coeff_monomial_mul']
       simp [Finsupp.single_le_iff, not_le.2 hm']
     have hsupp : s.support ⊆ (s - X 0 ^ d * s).support := fun m hm ↦ by
       rw [mem_support_iff, hc m hm]

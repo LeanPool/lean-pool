@@ -75,7 +75,7 @@ theorem exists_open_localization {H : Set X} [BaireSpace H] (hH : H.Nonempty)
     ∃ (n : ℕ) (U : Set X), IsOpen U ∧ (H ∩ U).Nonempty ∧ H ∩ U ⊆ D n := by
   have : Nonempty H := hH.to_subtype
   have hc : ∀ n, IsClosed (Subtype.val ⁻¹' D n : Set H) :=
-    fun n ↦ (hD n).preimage continuous_subtype_val
+    fun n ↦ (hD n).preimage continuous_subtypeVal
   have hcov : (⋃ n, (Subtype.val ⁻¹' D n : Set H)) = univ := by
     apply eq_univ_of_forall
     intro x
@@ -496,7 +496,7 @@ theorem summable_tilt_terms (b : ℕ → BaseInterval) {w : ℕ → ℝ}
 theorem continuous_tilt (b : ℕ → BaseInterval) {w : ℕ → ℝ}
     (hw : ∀ j, 0 ≤ w j) (hs : Summable w) : Continuous (tilt b w) := by
   apply continuous_tsum (fun j ↦ continuous_const.mul
-    (continuous_signedRoot.comp (continuous_subtype_val.sub continuous_const))) hs
+    (continuous_signedRoot.comp (continuous_subtypeVal.sub continuous_const))) hs
   intro j x
   change ‖w j * signedRoot ((x : ℝ) - b j)‖ ≤ w j
   rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (hw j)]
@@ -1013,7 +1013,7 @@ theorem isClosed_completedRow {coord g : X → ℝ} (hc : Continuous coord) (hg 
     hc.prodMk (continuous_const.add hg)
   have hL := (lowerSemicontinuous_lowerHeight z ha hs).comp hrow
   have hU := (upperSemicontinuous_upperHeight z ha hs).comp hrow
-  exact hL.isClosed_epigraph.inter hU.IsClosed_hypograph
+  exact hL.isClosed_epigraph.inter hU.isClosed_hypograph
 
 /-- Every completed row over a compact base is compact. -/
 theorem isCompact_completedRow [CompactSpace X] {coord g : X → ℝ}
@@ -1146,7 +1146,7 @@ theorem tendsto_radial_tilt_right (b : ℕ → BaseInterval) {w : ℕ → ℝ}
       radialKernel ((x : ℝ) - b j) (tilt b w x - tilt b w (b j)))
       (𝓝[Ioi (b j)] (b j)) (𝓝 1) := by
   have hc : Continuous (fun x : BaseInterval ↦ Real.sqrt ((x : ℝ) - b j) / w j) :=
-    (Real.continuous_sqrt.comp (continuous_subtype_val.sub continuous_const)).div_const _
+    (Real.continuous_sqrt.comp (continuous_subtypeVal.sub continuous_const)).div_const _
   have hlim : Tendsto (fun x : BaseInterval ↦ Real.sqrt ((x : ℝ) - b j) / w j)
       (𝓝[Ioi (b j)] (b j)) (𝓝 0) := by
     simpa using (hc.tendsto (b j)).mono_left nhdsWithin_le_nhds
@@ -1165,7 +1165,7 @@ theorem tendsto_radial_tilt_left (b : ℕ → BaseInterval) {w : ℕ → ℝ}
       radialKernel ((x : ℝ) - b j) (tilt b w x - tilt b w (b j)))
       (𝓝[Iio (b j)] (b j)) (𝓝 (-1)) := by
   have hc : Continuous (fun x : BaseInterval ↦ Real.sqrt ((b j : ℝ) - x) / w j) :=
-    (Real.continuous_sqrt.comp (continuous_const.sub continuous_subtype_val)).div_const _
+    (Real.continuous_sqrt.comp (continuous_const.sub continuous_subtypeVal)).div_const _
   have hlim : Tendsto (fun x : BaseInterval ↦ Real.sqrt ((b j : ℝ) - x) / w j)
       (𝓝[Iio (b j)] (b j)) (𝓝 0) := by
     simpa using (hc.tendsto (b j)).mono_left nhdsWithin_le_nhds

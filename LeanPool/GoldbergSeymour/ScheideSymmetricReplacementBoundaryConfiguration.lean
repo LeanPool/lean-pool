@@ -413,7 +413,7 @@ theorem ScheideSymmetricReplacementBoundaryConfiguration {V E : Type*}
     (d : {delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T)})
     (R : ScheideReplacementData G k e0 phi T C D d) :
     let gamma := C.gamma (D.gammaIndex d)
-    let phiD := TwoColorComponentSwap G phi gamma d.1 (Sum.inl (D.v0 d))
+    let phiD := TwoColorComponentSwap G phi gamma d.val (Sum.inl (D.v0 d))
     let Xd := TreeSequenceVertexSet R.replacementTree
     let Z :=
       TreeSequenceVertexSet T \
@@ -432,7 +432,7 @@ theorem ScheideSymmetricReplacementBoundaryConfiguration {V E : Type*}
                           f = C.blockEdge (D.gammaIndex d) 1 := by
   classical
   let gamma := C.gamma (D.gammaIndex d)
-  let phiD := TwoColorComponentSwap G phi gamma d.1 (Sum.inl (D.v0 d))
+  let phiD := TwoColorComponentSwap G phi gamma d.val (Sum.inl (D.v0 d))
   let Xd := TreeSequenceVertexSet R.replacementTree
   let Z := TreeSequenceVertexSet T \
     {C.blockVertex (D.gammaIndex d) 0,
@@ -440,7 +440,7 @@ theorem ScheideSymmetricReplacementBoundaryConfiguration {V E : Type*}
   have hmax := ScheideReplacementMaximum G k e0 phi T C D d R
   dsimp [gamma, phiD, Xd, Z] at hmax ⊢
   have hproper : IsProperEdgeColoring G
-      (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1
+      (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val
         (Sum.inl (D.v0 d))) := hmax.1
   have horder := ScheideGlobalMaximumOrder G k e0 phi T C.globally_maximum
   have hclosed : ColoredVertexSetClosed G phi (TreeSequenceVertexSet T) :=

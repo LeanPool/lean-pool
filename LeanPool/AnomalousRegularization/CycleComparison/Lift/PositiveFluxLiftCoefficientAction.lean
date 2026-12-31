@@ -81,7 +81,7 @@ namespace AVRegularity.CycleComparison.Lift
 
 theorem unitProfileFourierCoeff_real_smul (f : ℝ → ℂ) (c : ℝ) (n : ℤ) :
     unitProfileFourierCoeff (fun x => c • f x) n = c • unitProfileFourierCoeff f n := by
-  have hh := fourierCoeffOn.const_smul f (c : ℂ) n (by norm_num : (0 : ℝ) < 1)
+  have hh := AddCircle.fourierCoeffOn_const_smul f (c : ℂ) n (by norm_num : (0 : ℝ) < 1)
   simpa only [unitProfileFourierCoeff, smul_eq_mul, Complex.real_smul] using! hh
 
 theorem profileModeResponse_real_smul (g : ℝ → ℝ) (f : ℝ → ℝ → ℂ)
@@ -946,14 +946,14 @@ theorem sourceFlux_zero_component_contDiff (edge : ConstituentEdges D h) (η t :
   apply ContDiff.sum
   intro d _
   have ht : ∀ γ ∈ edge v u d,
-      ContDiff ℝ 1 (fun z => ∑ α : DerivativeWord2 (d.1 - 1),
+      ContDiff ℝ 1 (fun z => ∑ α : DerivativeWord2 (d.val - 1),
         γ.coeff α t X z q • γ.map (orderedDerivative α (Φ X) z u)) := by
     intro γ hγ
     apply ContDiff.sum
     intro α _
-    have hd : 2 ≤ d.1 ∧ d.1 ≤ D := Finset.mem_Icc.mp d.2
+    have hd : 2 ≤ d.val ∧ d.val ≤ D := Finset.mem_Icc.mp d.property
     have hw : ContDiff ℝ 1 (orderedDerivative α (Φ X)) :=
-      orderedDerivative_contDiff α 1 (Φ X) (hf.of_le (by exact_mod_cast (show 1 + (d.1 - 1) ≤ D by
+      orderedDerivative_contDiff α 1 (Φ X) (hf.of_le (by exact_mod_cast (show 1 + (d.val - 1) ≤ D by
         omega)))
     have hcoeff : ContDiff ℝ 1 (fun z => γ.coeff α t X z q) :=
       (ContinuousLinearMap.proj q).contDiff.comp ((hc v u d γ hγ α).of_le (by exact_mod_cast (show
@@ -962,10 +962,10 @@ theorem sourceFlux_zero_component_contDiff (edge : ConstituentEdges D h) (η t :
       simpa only [Function.comp_def] using!
         (ContinuousLinearMap.proj u : (∀ i, h i) →L[ℝ] h u).contDiff.comp hw
     exact hcoeff.smul (γ.map.contDiff.comp hu)
-  have hl : ∀ l : List (Constituent d.1 (h u) (h v)),
-      (∀ γ ∈ l, ContDiff ℝ 1 (fun z => ∑ α : DerivativeWord2 (d.1 - 1),
+  have hl : ∀ l : List (Constituent d.val (h u) (h v)),
+      (∀ γ ∈ l, ContDiff ℝ 1 (fun z => ∑ α : DerivativeWord2 (d.val - 1),
         γ.coeff α t X z q • γ.map (orderedDerivative α (Φ X) z u))) →
-      ContDiff ℝ 1 (fun z => (l.map fun γ => ∑ α : DerivativeWord2 (d.1 - 1),
+      ContDiff ℝ 1 (fun z => (l.map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
         γ.coeff α t X z q • γ.map (orderedDerivative α (Φ X) z u)).sum) := by
     intro l
     induction l with

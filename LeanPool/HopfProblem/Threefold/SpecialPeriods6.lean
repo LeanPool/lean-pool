@@ -1118,7 +1118,7 @@ private theorem SpecialPeriods.Threefold.coordinateDiscForward_holomorphic {X : 
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (coordinateDiscForward e r) := by
   have hf :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (fun x : coordinateDisc e.toOpenPartialHomeomorph r => e (x : X)) :=
-    e.contMDiffOn.comp_contMDiff contMDiff_subtype_val (fun x => x.property.1)
+    e.contMDiffOn.comp_contMDiff contMDiff_subtypeVal (fun x => x.property.1)
   intro x
   have h :
     ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ω (fun y => (coordinateDiscForward e r y : ℂ)) x ↔
@@ -1131,7 +1131,7 @@ private theorem SpecialPeriods.Threefold.coordinateDiscInverse_holomorphic {X : 
     (hball : Metric.ball 0 r ⊆ e.target) :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (coordinateDiscInverse e r hball) := by
   have hf : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (fun z : coordinateBall r => e.symm (z : ℂ)) :=
-    e.symm.contMDiffOn.comp_contMDiff contMDiff_subtype_val (fun z => hball z.property)
+    e.symm.contMDiffOn.comp_contMDiff contMDiff_subtypeVal (fun z => hball z.property)
   intro z
   have h :
     ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) ω (fun w => (coordinateDiscInverse e r hball w : X)) z ↔

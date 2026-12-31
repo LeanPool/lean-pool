@@ -73,7 +73,7 @@ theorem nullMeasurable_passageTime {Ω : Type*} [MeasurableSpace Ω] [StandardBo
   let B : Set (BVCurves E × Ω) := {p | p.1.curve.toFun 0 = u ∧ p.1.curve.toFun 1 = v}
   have hm (t : ℝ) : Measurable (fun p : BVCurves E × Ω => p.1.curve.toFun t) := by
     exact (continuous_eval_const (projIcc 0 1 zero_le_one t)).measurable.comp
-      (measurable_subtype_coe.comp measurable_fst)
+      (measurable_subtypeVal.comp measurable_fst)
   have hB : MeasurableSet B :=
     (measurableSet_eq_fun (hm 0) measurable_const).inter
       (measurableSet_eq_fun (hm 1) measurable_const)

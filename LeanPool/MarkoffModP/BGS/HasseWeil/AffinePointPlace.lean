@@ -40,11 +40,11 @@ point's maximal ideal. -/
 theorem firstCoordinate_sub_mem_affinePlaneCurvePointMaximalIdeal
     (z : AffinePlaneCurvePoint f) :
     planeCurveCoordinate f 0 -
-        algebraMap K (PlaneCurveCoordinateRing f) z.1.1 ∈
+        algebraMap K (PlaneCurveCoordinateRing f) z.val.1 ∈
       (affinePlaneCurvePointMaximalIdeal f z).asIdeal := by
   change planeCurvePointEval f z
     (planeCurveCoordinate f 0 -
-      algebraMap K (PlaneCurveCoordinateRing f) z.1.1) = 0
+      algebraMap K (PlaneCurveCoordinateRing f) z.val.1) = 0
   simp
 
 /-- The second coordinate minus its value at an affine point belongs to the
@@ -52,11 +52,11 @@ point's maximal ideal. -/
 theorem secondCoordinate_sub_mem_affinePlaneCurvePointMaximalIdeal
     (z : AffinePlaneCurvePoint f) :
     planeCurveCoordinate f 1 -
-        algebraMap K (PlaneCurveCoordinateRing f) z.1.2 ∈
+        algebraMap K (PlaneCurveCoordinateRing f) z.val.2 ∈
       (affinePlaneCurvePointMaximalIdeal f z).asIdeal := by
   change planeCurvePointEval f z
     (planeCurveCoordinate f 1 -
-      algebraMap K (PlaneCurveCoordinateRing f) z.1.2) = 0
+      algebraMap K (PlaneCurveCoordinateRing f) z.val.2) = 0
   simp
 
 /-- A separating first coordinate cannot equal the constant first coordinate
@@ -67,7 +67,7 @@ theorem firstCoordinate_sub_affinePoint_ne_zero
     (z : AffinePlaneCurvePoint f) :
     letI := planeCurveCoordinateRing_isDomain hf
     planeCurveFunction f 0 -
-        algebraMap K (PlaneCurveFunctionField f) z.1.1 ≠ 0 := by
+        algebraMap K (PlaneCurveFunctionField f) z.val.1 ≠ 0 := by
   let : IsDomain (PlaneCurveCoordinateRing f) :=
     planeCurveCoordinateRing_isDomain hf
   have htrans : Transcendental K (planeCurveFunction f 0) :=
@@ -76,7 +76,7 @@ theorem firstCoordinate_sub_affinePoint_ne_zero
   intro hzero
   apply htrans
   rw [sub_eq_zero.mp hzero]
-  exact isAlgebraic_algebraMap z.1.1
+  exact isAlgebraic_algebraMap z.val.1
 
 /-- A separating second coordinate cannot equal the constant second
 coordinate of an affine point in the function field. -/
@@ -86,7 +86,7 @@ theorem secondCoordinate_sub_affinePoint_ne_zero
     (z : AffinePlaneCurvePoint f) :
     letI := planeCurveCoordinateRing_isDomain hf
     planeCurveFunction f 1 -
-        algebraMap K (PlaneCurveFunctionField f) z.1.2 ≠ 0 := by
+        algebraMap K (PlaneCurveFunctionField f) z.val.2 ≠ 0 := by
   let : IsDomain (PlaneCurveCoordinateRing f) :=
     planeCurveCoordinateRing_isDomain hf
   have htrans : Transcendental K (planeCurveFunction f 1) :=
@@ -95,7 +95,7 @@ theorem secondCoordinate_sub_affinePoint_ne_zero
   intro hzero
   apply htrans
   rw [sub_eq_zero.mp hzero]
-  exact isAlgebraic_algebraMap z.1.2
+  exact isAlgebraic_algebraMap z.val.2
 
 private theorem ratFuncSpecialization_X_sub_C
     {K E : Type*} [Field K] [Field E] [Algebra K E]
@@ -147,10 +147,10 @@ theorem exists_affinePoint_exhaustiveFinitePlace_orders_positive
           (affinePlaneCurvePointMaximalIdeal f z) ∧
         0 < finitePlaceOrder q
           (planeCurveFunction f 0 -
-            algebraMap K (PlaneCurveFunctionField f) z.1.1) ∧
+            algebraMap K (PlaneCurveFunctionField f) z.val.1) ∧
         0 < finitePlaceOrder q
           (planeCurveFunction f 1 -
-            algebraMap K (PlaneCurveFunctionField f) z.1.2) := by
+            algebraMap K (PlaneCurveFunctionField f) z.val.2) := by
   intro domain hx ratFuncAlgebra polynomialAlgebra scalarTower finiteDimension separable
     dedekind fraction
   let A := PlaneCurveCoordinateRing f
@@ -160,35 +160,35 @@ theorem exists_affinePoint_exhaustiveFinitePlace_orders_positive
   let hbase : ∀ P : Polynomial K,
       algebraMap (Polynomial K) E P ∈ (algebraMap A E).range :=
     polynomial_algebraMap_mem_planeCurveCoordinateRing_range hf hpartialSecond
-  let rfirst : A := planeCurveCoordinate f 0 - algebraMap K A z.1.1
-  let rsecond : A := planeCurveCoordinate f 1 - algebraMap K A z.1.2
-  let Pfirst : Polynomial K := Polynomial.X - Polynomial.C z.1.1
+  let rfirst : A := planeCurveCoordinate f 0 - algebraMap K A z.val.1
+  let rsecond : A := planeCurveCoordinate f 1 - algebraMap K A z.val.2
+  let Pfirst : Polynomial K := Polynomial.X - Polynomial.C z.val.1
   let bfirst : B := algebraMap (Polynomial K) B Pfirst
   have hfirstNonzero :
-      planeCurveFunction f 0 - algebraMap K E z.1.1 ≠ 0 :=
+      planeCurveFunction f 0 - algebraMap K E z.val.1 ≠ 0 :=
     firstCoordinate_sub_affinePoint_ne_zero hf hpartialSecond z
   have hsecondNonzero :
-      planeCurveFunction f 1 - algebraMap K E z.1.2 ≠ 0 :=
+      planeCurveFunction f 1 - algebraMap K E z.val.2 ≠ 0 :=
     secondCoordinate_sub_affinePoint_ne_zero hf hpartialFirst z
   have hrfirst : rfirst ∈ m.asIdeal :=
     firstCoordinate_sub_mem_affinePlaneCurvePointMaximalIdeal z
   have hrsecond : rsecond ∈ m.asIdeal :=
     secondCoordinate_sub_mem_affinePlaneCurvePointMaximalIdeal z
   have hrfirstMap : algebraMap A E rfirst =
-      planeCurveFunction f 0 - algebraMap K E z.1.1 := by
+      planeCurveFunction f 0 - algebraMap K E z.val.1 := by
     simp only [rfirst, map_sub]
     rfl
   have hrsecondMap : algebraMap A E rsecond =
-      planeCurveFunction f 1 - algebraMap K E z.1.2 := by
+      planeCurveFunction f 1 - algebraMap K E z.val.2 := by
     simp only [rsecond, map_sub]
     rfl
   have hPfirstMap : algebraMap (Polynomial K) E Pfirst =
-      planeCurveFunction f 0 - algebraMap K E z.1.1 := by
+      planeCurveFunction f 0 - algebraMap K E z.val.1 := by
     change ratFuncSpecialization (planeCurveFunction f 0) hx
       (algebraMap (Polynomial K) (RatFunc K) Pfirst) = _
-    exact ratFuncSpecialization_X_sub_C (planeCurveFunction f 0) hx z.1.1
+    exact ratFuncSpecialization_X_sub_C (planeCurveFunction f 0) hx z.val.1
   have hbfirstMap : algebraMap B E bfirst =
-      planeCurveFunction f 0 - algebraMap K E z.1.1 := by
+      planeCurveFunction f 0 - algebraMap K E z.val.1 := by
     rw [show algebraMap B E bfirst =
       algebraMap (Polynomial K) E Pfirst by
         exact IsScalarTower.algebraMap_apply (Polynomial K) B E Pfirst]
@@ -263,12 +263,12 @@ theorem affinePointExhaustiveFinitePlace_spec
         (affinePointExhaustiveFinitePlace
           hf hpartialFirst hpartialSecond z)
         (planeCurveFunction f 0 -
-          algebraMap K (PlaneCurveFunctionField f) z.1.1) ∧
+          algebraMap K (PlaneCurveFunctionField f) z.val.1) ∧
       0 < finitePlaceOrder
         (affinePointExhaustiveFinitePlace
           hf hpartialFirst hpartialSecond z)
         (planeCurveFunction f 1 -
-          algebraMap K (PlaneCurveFunctionField f) z.1.2) := by
+          algebraMap K (PlaneCurveFunctionField f) z.val.2) := by
   exact Classical.choose_spec
     (exists_affinePoint_exhaustiveFinitePlace_orders_positive
       hf hpartialFirst hpartialSecond z)

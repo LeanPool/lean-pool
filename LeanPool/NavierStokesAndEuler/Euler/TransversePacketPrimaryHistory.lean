@@ -90,7 +90,7 @@ theorem compact_wave_history (t : Icc (0 : ℝ) D.T) (x : LiftDomain period) :
   rw [velocityPath_eq_history B (initialData D δ hδ ξ hs) (field δ ξ)
     (smoothField_continuous period _ (field_smooth δ hδ ξ)) (terminal_ae δ hδ ξ)]
   change B.coefficients.labelVelocity x.1 (scalarField δ x • ξ) t = _
-  rw [map_smul,ContinuousMap.smul_apply]
+  rw [map_smul,smul_apply]
 
 end EulerPacketTerminalDatum
 

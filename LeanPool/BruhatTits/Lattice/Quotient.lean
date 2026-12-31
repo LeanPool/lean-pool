@@ -77,9 +77,9 @@ instance (priority := 9999999) (L : Lattice R) :
 
 instance (L : Lattice R) : IsScalarTower R (ResidueField R) L.quotient where
   smul_assoc r c x := by
-    refine Quotient.inductionOn' c ?_
+    refine Quotient.inductionOn c ?_
     intro c
-    refine Quotient.inductionOn' x ?_
+    refine Quotient.inductionOn x ?_
     intro x
     change Submodule.Quotient.mk ((r * c) • x) = Submodule.Quotient.mk (r • c • x)
     rw [mul_smul]
@@ -98,7 +98,7 @@ def _root_.Module.Basis.toQuotient [IsFractionRing R K] {L : Lattice R} (b : Bas
   let v (i : Fin 2) : L.quotient := L.toQuotient (b i)
   have hsp : ⊤ ≤ Submodule.span (ResidueField R) (Set.range v) := by
     rintro x -
-    refine Quotient.inductionOn' x (fun x ↦ ?_)
+    refine Quotient.inductionOn x (fun x ↦ ?_)
     have hx : x ∈ Submodule.span R (Set.range b) := by
       simp_all
     refine Submodule.span_induction ?_ ?_ ?_ ?_ hx
@@ -259,7 +259,7 @@ def _root_.BruhatTits.Lattice.mapIntermediateSubmodule
     toAddSubmonoid := M'.toAddSubmonoid
     smul_mem' := by
       intro c x hx
-      refine Quotient.inductionOn' c (fun c ↦ ?_)
+      refine Quotient.inductionOn c (fun c ↦ ?_)
       change c • x ∈ M'
       exact M'.smul_mem c hx
   }
@@ -367,7 +367,7 @@ lemma mapIntermediate_stdLine₀ [IsFractionRing R K] (b : Basis (Fin 2) K (Fin 
   · intro hx
     rw [Submodule.mem_span_singleton] at hx
     obtain ⟨a, rfl⟩ := hx
-    refine Quotient.inductionOn' a (fun a ↦ ?_)
+    refine Quotient.inductionOn a (fun a ↦ ?_)
     rw [Lattice.mem_mapIntermediate]
     refine ⟨a • b.restrictToLattice (R := R) 1, ?_, ?_⟩
     · change _ ∈ Submodule.span R _
@@ -416,7 +416,7 @@ lemma mapIntermediate_stdLine₁ [IsFractionRing R K] (b : Basis (Fin 2) K (Fin 
   · intro hx
     rw [Submodule.mem_span_singleton] at hx
     obtain ⟨a, rfl⟩ := hx
-    refine Quotient.inductionOn' a (fun a ↦ ?_)
+    refine Quotient.inductionOn a (fun a ↦ ?_)
     rw [Lattice.mem_mapIntermediate]
     refine ⟨a • b.restrictToLattice (R := R) 0, ?_, ?_⟩
     · change _ ∈ Submodule.span R _

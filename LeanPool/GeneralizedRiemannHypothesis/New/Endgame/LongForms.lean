@@ -60,10 +60,11 @@ lemma Data.heightLe_volume_rows {θ} (o : D.IsFitFamily θ) :
   refine (one_determinant D.Θ (by simp) J (by simpa) (fun _ ↦ norm_map_det_gram_le fun σ ↦
     Sum.comp_elim .. ▸ covolumeSq_elim_le (ez · ▸ normSqAt_goodProjTranslate_le ((hψ _).2 σ))
     (hV σ)) (by simp) (hγ θ o) he (fun _ j ↦ (integralForms ⟨j⟩).carrier) k (fun ι j _ a _ b ↦ ?_)
-    fun ι j ↦ (I _ ⟨j⟩ _ (o.1 ι)).imp' ((algebraMap ..).mapMatrix · |>.fromBlocks 0 0 ((γ (θ ι) /
+    fun ι j ↦ (I _ ⟨j⟩ _ (o.coprime ι)).imp' ((algebraMap ..).mapMatrix · |>.fromBlocks 0 0
+    ((γ (θ ι) /
     γ 1 : ℂ) • 1)) fun _ ↦ .imp (by grw [·]; simp [← RingHom.map_det, -RingHom.mapMatrix_apply])
     (by simpa [Matrix.one_apply] using! And.intro · fun a ↦ ez a ▸
-    goodProjTranslate_mem_integralForms ⟨j⟩ ((hψ a).1 _ _ ⟨j⟩ (o.1 ι)) 1)).mono (by
+    goodProjTranslate_mem_integralForms ⟨j⟩ ((hψ a).1 _ _ ⟨j⟩ (o.coprime ι)) 1)).mono (by
     rw [add_right_comm V, add_assoc]
     conv at hn => simp [c, field]
     conv => simp [c, field]

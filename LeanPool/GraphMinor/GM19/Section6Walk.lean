@@ -50,11 +50,11 @@ theorem paths_homotopic_of_contractible {Λ : Set T} (hc : ContractibleSpace Λ)
   let q' : Path (⟨a, ha⟩ : Λ) ⟨b, hb⟩ := ⟨⟨fun t => ⟨q t, hq ⟨t, rfl⟩⟩, by fun_prop⟩, by simp, by
     simp⟩
   have h : p'.Homotopic q' := SimplyConnectedSpace.paths_homotopic _ _
-  have h2 := h.map ⟨Subtype.val, continuous_subtype_val⟩
-  have e1 : p'.map continuous_subtype_val = p := by
+  have h2 := h.map ⟨Subtype.val, continuous_subtypeVal⟩
+  have e1 : p'.map continuous_subtypeVal = p := by
     ext t
     rfl
-  have e2 : q'.map continuous_subtype_val = q := by
+  have e2 : q'.map continuous_subtypeVal = q := by
     ext t
     rfl
   have e3 := h2
@@ -73,12 +73,12 @@ variable [T2Space T]
 omit [T2Space T] in
 /-- A step of a walk: an edge with the two ends, and a path along it. -/
 theorem exists_walk_step {G : Drawing T} (hl : LoopFree G) {a b : G.V}
-    (h : (G.adj.induce G.V).Adj a b) : ∃ e ∈ G.E, ∃ p : Path a.1 b.1, tilde e = {a.1, b.1} ∧
+    (h : (G.adj.induce G.V).Adj a b) : ∃ e ∈ G.E, ∃ p : Path a.val b.val, tilde e = {a.val, b.val} ∧
       IsLineWithEnds (closure e) a b ∧ range p = closure e ∧ Function.Injective p := by
-  have h' : G.adj.Adj a.1 b.1 := h
+  have h' : G.adj.Adj a.val b.val := h
   obtain ⟨hne, -, -, e, he, h1, h2⟩ := h'
   obtain ⟨u, v, huv, hti, hL⟩ := hl e he
-  have hti' : tilde e = {a.1, b.1} := by
+  have hti' : tilde e = {a.val, b.val} := by
     rw [hti] at h1 h2 ⊢
     rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2
     · exact absurd (h1.trans h2.symm) hne
@@ -93,11 +93,11 @@ theorem exists_walk_step {G : Drawing T} (hl : LoopFree G) {a b : G.V}
     · rw [mem_singleton_iff.mp h1, h2]; exact GraphMinor.GM11.IsLineWithEnds.symm hL
     · exact absurd ((mem_singleton_iff.mp h1).trans (mem_singleton_iff.mp h2).symm) hne
   obtain ⟨f, h0, h1'⟩ := id hLe
-  refine ⟨e, he, ⟨⟨fun t => (f t).1, by fun_prop⟩, h0, h1'⟩, hti', hLe, ?_, ?_⟩
+  refine ⟨e, he, ⟨⟨fun t => (f t).val, by fun_prop⟩, h0, h1'⟩, hti', hLe, ?_, ?_⟩
   · ext x
     constructor
     · rintro ⟨t, rfl⟩
-      exact (f t).2
+      exact (f t).property
     · intro hx
       exact ⟨f.symm ⟨x, hx⟩, by simp⟩
   · intro s t hst
@@ -109,7 +109,8 @@ noncomputable def stepE {G : Drawing T} (hl : LoopFree G) {a b : G.V}
 
 /-- The path along the edge of a step. -/
 noncomputable def stepP {G : Drawing T} (hl : LoopFree G) {a b : G.V}
-    (h : (G.adj.induce G.V).Adj a b) : Path a.1 b.1 := (exists_walk_step hl h).choose_spec.2.choose
+    (h : (G.adj.induce G.V).Adj a b) : Path a.val b.val :=
+        (exists_walk_step hl h).choose_spec.2.choose
 
 omit [T2Space T] in
 theorem stepE_mem {G : Drawing T} (hl : LoopFree G) {a b : G.V} (h : (G.adj.induce G.V).Adj a b) :
@@ -117,7 +118,7 @@ theorem stepE_mem {G : Drawing T} (hl : LoopFree G) {a b : G.V} (h : (G.adj.indu
 
 omit [T2Space T] in
 theorem stepE_tilde {G : Drawing T} (hl : LoopFree G) {a b : G.V} (h : (G.adj.induce G.V).Adj a b) :
-    tilde (stepE hl h) = {a.1, b.1} := (exists_walk_step hl h).choose_spec.2.choose_spec.1
+    tilde (stepE hl h) = {a.val, b.val} := (exists_walk_step hl h).choose_spec.2.choose_spec.1
 
 omit [T2Space T] in
 theorem stepE_line {G : Drawing T} (hl : LoopFree G) {a b : G.V} (h : (G.adj.induce G.V).Adj a b) :
@@ -136,14 +137,14 @@ theorem stepP_injective {G : Drawing T} (hl : LoopFree G) {a b : G.V}
 
 /-- The path that a walk traces. -/
 noncomputable def walkP {G : Drawing T} (hl : LoopFree G) :
-    ∀ {a b : G.V}, (G.adj.induce G.V).Walk a b → Path a.1 b.1
+    ∀ {a b : G.V}, (G.adj.induce G.V).Walk a b → Path a.val b.val
   | _, _, .nil => Path.refl _
   | _, _, .cons h p => (stepP hl h).trans (walkP hl p)
 
 /-- The set of points of a walk. -/
 noncomputable def walkU {G : Drawing T} (hl : LoopFree G) :
     ∀ {a b : G.V}, (G.adj.induce G.V).Walk a b → Set T
-  | a, _, .nil => {a.1}
+  | a, _, .nil => {a.val}
   | _, _, .cons h p => closure (stepE hl h) ∪ walkU hl p
 
 /-- The set of edges of a walk. -/
@@ -194,7 +195,7 @@ theorem walkU_inter_V {a b : G.V} (p : (G.adj.induce G.V).Walk a b) {x : T} (hx 
       rw [stepE_tilde] at hxt
       rcases hxt with hxt | hxt
       · exact .inl (Subtype.ext hxt)
-      · have hc : x = c.1 := hxt
+      · have hc : x = c.val := hxt
         refine .inr ?_
         have hm : c ∈ p.support := p.start_mem_support
         have : (⟨x, hxV⟩ : G.V) = c := Subtype.ext hc
@@ -251,7 +252,7 @@ theorem walkU_line {a b : G.V} (p : (G.adj.induce G.V).Walk a b) :
       rw [hsub]
       exact hLe
     · have hL := ih hp.1 hcb
-      have hcap : closure (stepE hl h) ∩ walkU hl p = {c.1} := by
+      have hcap : closure (stepE hl h) ∩ walkU hl p = {c.val} := by
         apply Subset.antisymm
         · rintro x ⟨hxe, hxq⟩
           by_cases hxV : x ∈ G.V
@@ -265,8 +266,8 @@ theorem walkU_line {a b : G.V} (p : (G.adj.induce G.V).Walk a b) :
             · exact hxt
           · obtain ⟨f, -, hfE, hsub, hxf⟩ := walkU_edge hl p hxq hxV
             have hef := edge_eq_of_mem G (stepE_mem hl h) hfE hxe hxf hxV
-            have ha : a.1 ∈ walkU hl p := hsub (hef ▸ hLe.left_mem)
-            exact absurd (walkU_inter_V hl p ha a.2) hp.2
+            have ha : a.val ∈ walkU hl p := hsub (hef ▸ hLe.left_mem)
+            exact absurd (walkU_inter_V hl p ha a.property) hp.2
         · rintro _ rfl
           exact ⟨hLe.right_mem, hL.left_mem⟩
       exact IsLineWithEnds.union hLe hL hcap
@@ -370,7 +371,7 @@ theorem exists_circuit_of_walk [ConnectedSpace T] {n : ℕ} {a : G.V}
     have hLe := stepE_line hl h
     have hL₂ : IsLineWithEnds (walkU hl r) y a₀ := walkU_line hl r hrp hay.symm
     have heE := stepE_mem hl h
-    have hcap : closure (stepE hl h) ∩ walkU hl r ⊆ {a₀.1, y.1} := by
+    have hcap : closure (stepE hl h) ∩ walkU hl r ⊆ {a₀.val, y.val} := by
       rintro x ⟨hxe, hxq⟩
       by_cases hxV : x ∈ G.V
       · rw [← stepE_tilde hl h, tilde_eq_inter_V G heE]
@@ -388,12 +389,12 @@ theorem exists_circuit_of_walk [ConnectedSpace T] {n : ℕ} {a : G.V}
     have hO : IsOArc F := isOArc_union hLe (GraphMinor.GM11.IsLineWithEnds.symm hL₂) hcap
     have hFU : F ⊆ G.U := union_subset (G.closure_subset_U heE) (walkU_subset_U hl r)
     obtain ⟨f₂, f₀, f₁⟩ := id hL₂
-    let q₂ : Path y.1 a₀.1 := ⟨⟨fun t => (f₂ t).1, by fun_prop⟩, f₀, f₁⟩
+    let q₂ : Path y.val a₀.val := ⟨⟨fun t => (f₂ t).val, by fun_prop⟩, f₀, f₁⟩
     have hq₂ : range q₂ = walkU hl r := by
       ext x
       constructor
       · rintro ⟨t, rfl⟩
-        exact (f₂ t).2
+        exact (f₂ t).property
       · intro hx
         exact ⟨f₂.symm ⟨x, hx⟩, by simp [q₂]⟩
     have hnF : ¬ IsNullHomotopicOArc F := by

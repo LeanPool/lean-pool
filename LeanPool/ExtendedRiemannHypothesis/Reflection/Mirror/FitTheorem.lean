@@ -235,7 +235,7 @@ private lemma selecting (hc : Stronger L U)
     · exact fun ⦃q⦄ h => ⟨h.1, (add_le_add le_rfl (le_add_of_nonneg_left (hf.1 q))).trans
         (h.2.trans (add_le_add le_rfl (min_le_right _ _)))⟩
   have : NeBot (iInf F) := iInf_neBot_of_directed' hd
-    fun i => principal_neBot_iff.mpr (approx hc hA hR hT i.1.2 i.2.2)
+    fun i => principal_neBot_iff.mpr (approx hc hA hR hT i.1.property i.2.property)
   obtain ⟨l, hl⟩ := (iInf F).exists_ultrafilter_le
   have ev {f} (hf : Penalty L U f) {ε : ℝ} (hε : 0 < ε) :
       ∀ᶠ q in (l : Filter (Price K S)), q A = R ∧ q T + f q ≤ M + ε :=

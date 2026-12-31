@@ -91,13 +91,14 @@ the Sobolev space `W^1_2(Ω)` of weak derivatives on `Ω`
 of Calderón and Stein (Stein 1970, Chapter VI;
 `Rd.BoundedLipschitzDomain.memSobolevOn_iff_memWeakSobolev`). -/
 def MemSobolevOn (f : Lp ℂ 2 (volume : Measure V)) : Prop :=
-  ∃ F : Lp ℂ 2 (volume : Measure V), MemSobolev 1 F ∧
+  ∃ F : Lp ℂ 2 (volume : Measure V), MemSobolev 1 (SeminormLp.ofLp F) ∧
     (F : V → ℂ) =ᵐ[volume.restrict Ω.carrier] f
 
 variable {Ω}
 
 /-- Every `f ∈ W^1_2(V)` lies in `H^1(Ω)`. -/
-theorem memSobolevOn_of_memSobolev {f : Lp ℂ 2 (volume : Measure V)} (hf : MemSobolev 1 f) :
+theorem memSobolevOn_of_memSobolev {f : Lp ℂ 2 (volume : Measure V)}
+    (hf : MemSobolev 1 (SeminormLp.ofLp f)) :
     Ω.MemSobolevOn f :=
   ⟨f, hf, Filter.EventuallyEq.rfl⟩
 
@@ -200,8 +201,9 @@ the definition of a boundary trace (`Rd.BoundedLipschitzDomain.IsBoundaryTrace`)
 `F`. -/
 theorem isBoundaryTrace_iff_forall_memSobolev (ψ : Ω.BoundaryPartition)
     (f : Lp ℂ 2 (volume : Measure V)) (g : V → ℂ) :
-    Ω.IsBoundaryTrace ψ two_ne_top 2 1 2 f g ↔ ∀ F : Lp ℂ 2 (volume : Measure V), MemSobolev 1 F →
-      (F : V → ℂ) =ᵐ[volume.restrict Ω.carrier] f →
+    Ω.IsBoundaryTrace ψ two_ne_top 2 1 2 f g ↔
+      ∀ F : Lp ℂ 2 (volume : Measure V), MemSobolev 1 (SeminormLp.ofLp F) →
+        (F : V → ℂ) =ᵐ[volume.restrict Ω.carrier] f →
         Ω.boundaryTrace ψ two_ne_top 2 F =ᶠ[Ω.aeBoundary] g := by
   unfold IsBoundaryTrace
   refine forall_congr' fun F => ?_

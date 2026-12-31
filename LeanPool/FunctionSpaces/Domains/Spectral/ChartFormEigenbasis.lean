@@ -118,7 +118,7 @@ noncomputable def toNeumannValueGradient (k : Fin A.n) :
 `O_I` are weak derivatives on `D_k ⊆ O_I` (`Rd.HasWeakLineDeriv.mono`). -/
 theorem toNeumannValueGradient_mem (k : Fin A.n) (u : A.chartSobolev μ) :
     A.toNeumannValueGradient μ k u ∈ Rd.neumannSpace (A.pieceDomain k).toOpens := fun j =>
-  ((u.2 (k, j)).mono (Rd.BesovDomain.toOpens_ballDomain_le (range I) _)).congr_ae
+  ((u.property (k, j)).mono (Rd.BesovDomain.toOpens_ballDomain_le (range I) _)).congr_ae
     (LpToLpRestrictCLM_coeFn ℂ _ _).symm (Rd.restrictSubsetLp_ae _ _ _).symm
 
 variable (μ) in

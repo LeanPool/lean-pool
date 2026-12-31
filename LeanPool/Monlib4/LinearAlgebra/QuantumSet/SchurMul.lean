@@ -137,7 +137,7 @@ theorem ket_tmul (a : B) (b : C) :
         (TensorProduct.lid 𝕜 _).symm.toLinearMap := by
   ext
   simp only [ContinuousLinearMap.coe_coe, ket_one_apply, LinearMap.coe_comp,
-    LinearEquiv.coe_coe, Function.comp_apply, TensorProduct.lid_symm_apply,
+    LinearEquiv.coe_toLinearMap, Function.comp_apply, TensorProduct.lid_symm_apply,
     TensorProduct.map_tmul]
 
 omit [FiniteDimensional 𝕜 B] [FiniteDimensional 𝕜 C] in

@@ -66,10 +66,10 @@ theorem diagonalIncrement_mono_of_cocycleSoutheastLE
 /-- The recovery recursion for diagonal increments, `eq:rec`. -/
 theorem recoveringCocycle_diagonalIncrement_recursion
     (ω : WeightEnvironment) (B : RecoveringCocycle ω) (x : Lattice) :
-    diagonalIncrement B.1 x =
+    diagonalIncrement B.val x =
       ω (x + e₁) - ω (x + e₂) +
-        max (diagonalIncrement B.1 (x + e₁)) 0 -
-        max (-diagonalIncrement B.1 (x + e₂)) 0 := by
+        max (diagonalIncrement B.val (x + e₁)) 0 -
+        max (-diagonalIncrement B.val (x + e₂)) 0 := by
   have hSwitch : x + e₂ + e₁ = x + e₁ + e₂ := add_right_comm x e₂ e₁
   simpa only [diagonalIncrement, hSwitch] using
     recovering_cocycle_diagonal_recursion ω B x

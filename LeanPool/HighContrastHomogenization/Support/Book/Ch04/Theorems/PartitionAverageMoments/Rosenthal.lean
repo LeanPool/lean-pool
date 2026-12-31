@@ -64,23 +64,23 @@ theorem integral_abs_finiteSum_pow_rpow_inv_le_rosenthal_descendantScaleColorCla
   let S : Finset (TriadicCube d) := descendantsAtScaleScaleColorClass Q k c
   by_cases hS : S.Nonempty
   · let Y : {R : TriadicCube d // R ∈ S} → RegCoeffField d → ℝ :=
-      fun R => X R.1
+      fun R => X R.val
     have h_indep : ProbabilityTheory.iIndepFun Y P := by
       exact iIndepFun_descendantsAtScaleScaleColorClass_of_restrictionUnitRangeDependentLaw
         (Q := Q) (k := k) (c := c) (P := P) hP
-        (fun R => hX_local R.1 R.2)
+        (fun R => hX_local R.val R.property)
     have hLp_int' :
         ∀ R ∈ S.attach, Integrable (fun a => |Y R a| ^ p) P := by
       intro R _hR
-      exact hLp_int R.1 R.2
+      exact hLp_int R.val R.property
     have h_mean' : ∀ R ∈ S.attach, ∫ a, Y R a ∂P = 0 := by
       intro R _hR
-      exact h_mean R.1 R.2
+      exact h_mean R.val R.property
     have hK' :
         ∀ R ∈ S.attach,
           (∫ a, |Y R a| ^ p ∂P) ^ (1 / (p : ℝ)) ≤ K := by
       intro R _hR
-      exact hK R.1 R.2
+      exact hK R.val R.property
     have hS_attach : S.attach.Nonempty := by
       simpa using hS
     have hsum_eq :
@@ -93,7 +93,7 @@ theorem integral_abs_finiteSum_pow_rpow_inv_le_rosenthal_descendantScaleColorCla
       integral_abs_finiteSum_pow_rpow_inv_le_rosenthal_uniform_polynomial
         (μ := P) (X := Y) (s := S.attach) (K := K)
         hS_attach hp hK_nonneg h_indep
-        (fun R => hX_aemeas R.1 R.2) hLp_int' h_mean' hK'
+        (fun R => hX_aemeas R.val R.property) hLp_int' h_mean' hK'
     have hleft :
         (∫ ω, |∑ i ∈ S.attach, Y i ω| ^ p ∂P) =
           ∫ a, |∑ R ∈ S, X R a| ^ p ∂P := by
@@ -303,26 +303,26 @@ theorem integral_abs_finiteSum_pow_rpow_inv_le_rosenthal_uniform_descendants
       intro c hc
       have h_attach_int :
           ∀ R ∈ (descendantsAtScaleScaleColorClass Q k c).attach,
-            Integrable (fun a => |X R.1 a| ^ p) P := by
+            Integrable (fun a => |X R.val a| ^ p) P := by
         intro R _hR
-        exact hLp_int R.1 (mem_descendantsAtScaleScaleColorClass_iff.mp R.2).1
+        exact hLp_int R.val (mem_descendantsAtScaleScaleColorClass_iff.mp R.property).1
       have h_sum :=
         memLp_finsetSum
           ((descendantsAtScaleScaleColorClass Q k c).attach)
           (fun R hR =>
             (integrable_norm_rpow_iff
-              ((hX_aemeas R.1
-                (mem_descendantsAtScaleScaleColorClass_iff.mp R.2).1).aestronglyMeasurable)
+              ((hX_aemeas R.val
+                (mem_descendantsAtScaleScaleColorClass_iff.mp R.property).1).aestronglyMeasurable)
               hp_ennreal_ne_zero hp_ennreal_top).1
                 (by simpa [Real.norm_eq_abs] using h_attach_int R hR))
       have h_sum_int :
           Integrable
             (fun a =>
-              |∑ R ∈ (descendantsAtScaleScaleColorClass Q k c).attach, X R.1 a| ^ p) P := by
+              |∑ R ∈ (descendantsAtScaleScaleColorClass Q k c).attach, X R.val a| ^ p) P := by
         simpa [Real.norm_eq_abs] using h_sum.integrable_norm_pow
           (Nat.pos_iff_ne_zero.mp (lt_of_lt_of_le zero_lt_one (show 1 ≤ p by omega)))
       have hsum_eq_attach :
-          (fun a => ∑ R ∈ (descendantsAtScaleScaleColorClass Q k c).attach, X R.1 a) =
+          (fun a => ∑ R ∈ (descendantsAtScaleScaleColorClass Q k c).attach, X R.val a) =
             Y c := by
         funext a
         simpa [Y] using
@@ -331,7 +331,7 @@ theorem integral_abs_finiteSum_pow_rpow_inv_le_rosenthal_uniform_descendants
       have hpow_eq :
           (fun a => |Y c a| ^ p) =
             (fun a => |∑ R ∈ (descendantsAtScaleScaleColorClass Q k c).attach,
-              X R.1 a| ^ p) := by
+              X R.val a| ^ p) := by
         funext a
         rw [← hsum_eq_attach]
       rw [hpow_eq]

@@ -60,12 +60,12 @@ theorem exists_last (hV : V = ft F 0 n ⁻¹' U) (Γ : Lifts D φ V (K n)) {ℓ 
       hℓ.1
         -- the lift starts in the primary disk at its start
   set i := D.hs ℓ.1
-  have hO : IsOpen ((R.prim hn i).1.2 ∩ ft F 0 n ⁻¹' Vt (K 0) P t i) :=
+  have hO : IsOpen ((R.prim hn i).val.2 ∩ ft F 0 n ⁻¹' Vt (K 0) P t i) :=
     (disk_open _).inter
       (((T.cov i).collar.nhd t H.pos
             (by linarith [H.thin.lt i, H.le_η, H.η_le, H.pos])).preimage
         (ft_cont' R.dbl 0 n))
-  have hKO : K n i ⊆ (R.prim hn i).1.2 ∩ ft F 0 n ⁻¹' Vt (K 0) P t i := fun z hz =>
+  have hKO : K n i ⊆ (R.prim hn i).val.2 ∩ ft F 0 n ⁻¹' Vt (K 0) P t i := fun z hz =>
     ⟨R.prim_sub hn i hz, .inl (by have := R.cyc.maps_ft n hz; rwa [hn, add_zero] at this)⟩
   obtain ⟨y₀, h1, h2⟩ :=
     (((Γ.start ℓ hℓ.1).eventually_mem (hO.mem_nhdsSet.2 hKO)).and

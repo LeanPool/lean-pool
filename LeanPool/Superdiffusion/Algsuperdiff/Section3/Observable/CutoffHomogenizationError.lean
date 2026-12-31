@@ -123,7 +123,7 @@ theorem cutoffHomogenizationErrorAtComparatorScale_ae_eq_raw {d : ℕ}
       (Annealed.sigmaBar M comparatorScale) =ᵐ[(Cutoff.cutoffSampleLaw M).toMeasure]
     cutoffHomogenizationErrorRaw M m m (s : ℝ)
       (Annealed.sigmaBar M comparatorScale)
-  exact (cutoffHomogenizationErrorRaw_ae_eq_representative M m m s.2
+  exact (cutoffHomogenizationErrorRaw_ae_eq_representative M m m s.property
     (Annealed.sigmaBar M comparatorScale)).symm
 
 /-- The public observable with a separate comparator scale is almost everywhere

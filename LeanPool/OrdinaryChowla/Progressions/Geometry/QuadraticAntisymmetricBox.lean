@@ -53,7 +53,7 @@ theorem exists_quadratic_antisymmetric_box :
     (pow_le_pow_left₀ (Real.exp_nonneg _) hpair 4).trans
       (norm_weighted_pair_mean_pow_four_le_box K a b ha hb)
   have hpower : Real.exp (-q) ^ 4 = Real.exp (-(4 * q)) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     norm_num
   rw [hpower] at hbox

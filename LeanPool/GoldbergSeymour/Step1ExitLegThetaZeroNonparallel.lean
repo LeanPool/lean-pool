@@ -257,7 +257,7 @@ private theorem helper_branch_197.{u_1, u_2} :
       have hab : StableColoring
           (P.ett.series.data.tree i.succ.castSucc)
           (TashkinovStoredColors P.ett.series.data i.castSucc)
-          left.1 right.1 := by simpa [left, right] using hstable
+          left.val right.val := by simpa [left, right] using hstable
       have hba := (sc2 G e0 (P.ett.series.data.tree i.succ.castSucc)
         (TashkinovStoredColors P.ett.series.data i.castSucc)).symm hab
       simpa [left, right] using hba

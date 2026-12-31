@@ -112,10 +112,7 @@ theorem shiftedHighBottomPairMeasure_le_softMax_of_pairBounds
         let K : ℝ := quenchedProbeEnvelopeConst d
         let x : ℝ :=
           αbad * ((m - q : ℕ) : ℝ) - t * ((m - n : ℕ) : ℝ)
-        let ell : ℕ :=
-          Nat.ceil
-            ((a * Real.log 3)⁻¹ *
-              (Real.log (max (2 * K) 1) + x * Real.log 3))
+        let ell : ℕ := Nat.ceil ((a * Real.log 3)⁻¹ * (Real.log (max (2 * K) 1) + x * Real.log 3))
         let N0 : ℕ :=
           annealedAlgebraicEntryScale P
             hΓ.toQuantitativeCoarseGrainedEllipticity Centry
@@ -128,10 +125,7 @@ theorem shiftedHighBottomPairMeasure_le_softMax_of_pairBounds
             (((N0 + n : ℕ) : ℤ))
         let S : Finset (NormalizedProbeIndex d) := Finset.univ
         let tau : ℝ := min σ 2
-        let scale : ℝ :=
-          Cfluct *
-            (3 : ℝ) ^
-              ((-(d : ℝ) / 2) * ((n - ell : ℕ) : ℝ)) *
+        let scale : ℝ := Cfluct * (3 : ℝ) ^ ((-(d : ℝ) / 2) * ((n - ell : ℕ) : ℝ)) *
             hΓ.thetaHat ^ (2 : ℕ)
         let T : ℝ := Real.rpow (3 : ℝ) (-x)
         let lam : ℝ := T / (2 * K * scale)
@@ -191,10 +185,7 @@ theorem shiftedHighBottomPairMeasure_le_softMax_of_pairBounds
               (b * (q : ℝ) - (b - t) * ((q - n : ℕ) : ℝ) +
                 (t - αbad) * ((m - q : ℕ) : ℝ) - b * (L + 1)) /
             (2 * K * Cfluct * hΓ.thetaHat ^ (2 : ℕ))
-        let crudeA : ℝ :=
-          (3 : ℝ) ^
-              (t * ((q - n : ℕ) : ℝ) +
-                (t - αbad) * ((m - q : ℕ) : ℝ)) /
+        let crudeA : ℝ := (3 : ℝ) ^ (t * ((q - n : ℕ) : ℝ) + (t - αbad) * ((m - q : ℕ) : ℝ)) /
             (K * Ccrude * hΓ.thetaHat ^ (2 : ℕ))
         n < m → q ≤ m → 0 < t → αbad < t →
         P.real (highBottomPairEvent Hshift K a t αbad q m n) ≤
@@ -230,10 +221,7 @@ theorem shiftedHighBottomPairMeasure_le_softMax_of_pairBounds
         (b * (q : ℝ) - (b - t) * ((q - n : ℕ) : ℝ) +
           (t - αbad) * ((m - q : ℕ) : ℝ) - b * (L + 1)) /
       (2 * K * Cfluct * hΓ.thetaHat ^ (2 : ℕ))
-  let crudeA : ℝ :=
-    (3 : ℝ) ^
-        (t * ((q - n : ℕ) : ℝ) +
-          (t - αbad) * ((m - q : ℕ) : ℝ)) /
+  let crudeA : ℝ := (3 : ℝ) ^ (t * ((q - n : ℕ) : ℝ) + (t - αbad) * ((m - q : ℕ) : ℝ)) /
       (K * Ccrude * hΓ.thetaHat ^ (2 : ℕ))
   by_cases hnq : n ≤ q
   · by_cases hell : selectedBadPairScale K a t αbad q m n < n
@@ -460,9 +448,7 @@ theorem shiftedHighBottomPairProbability_le_interpolatedWeightedRow_of_softMaxim
     (params : QuantitativeCoarseGrainedEllipticityParams d)
     (hCfluct : 0 < Cfluct) (hCcrude : 0 < Ccrude)
     (_hCentry : 0 < Centry) (ha : 0 < a)
-    (hpair :
-      ∀ {t αbad : ℝ},
-      ∀ {P : Ch04.RestrictionCoeffLaw d}
+    (hpair : ∀ {t αbad : ℝ}, ∀ {P : Ch04.RestrictionCoeffLaw d}
         (hP : Ch04.RestrictionLawCarrier P)
         (hStruct : Ch04.RestrictionStructuralLaw P)
         (hΓ : GammaSigmaCoarseGrainedEllipticity P hP hStruct),
@@ -475,24 +461,17 @@ theorem shiftedHighBottomPairProbability_le_interpolatedWeightedRow_of_softMaxim
         let Hshift : ℕ → ℕ → RegCoeffField d → ℝ :=
           fun M N aω =>
             quenchedProbeEnvelope hP hStruct (N0 + M) (N0 + N) aω
-        let D : Finset (TriadicCube d) :=
-          descendantsAtScale
-            (originCube d (((N0 + m : ℕ) : ℤ)))
+        let D : Finset (TriadicCube d) := descendantsAtScale (originCube d (((N0 + m : ℕ) : ℤ)))
             (((N0 + n : ℕ) : ℤ))
         let S : Finset (NormalizedProbeIndex d) := Finset.univ
         let b : ℝ := (d : ℝ) / 2
         let L : ℝ := (a * Real.log 3)⁻¹ * Real.log (max (2 * K) 1)
         let tau : ℝ := min σ 2
         let pref : ℝ := (S.card : ℝ) * (D.card : ℝ)
-        let highA : ℝ :=
-          (3 : ℝ) ^
-              (b * (q : ℝ) - (b - t) * ((q - n : ℕ) : ℝ) +
+        let highA : ℝ := (3 : ℝ) ^ (b * (q : ℝ) - (b - t) * ((q - n : ℕ) : ℝ) +
                 (t - αbad) * ((m - q : ℕ) : ℝ) - b * (L + 1)) /
             (2 * K * Cfluct * hΓ.thetaHat ^ (2 : ℕ))
-        let crudeA : ℝ :=
-          (3 : ℝ) ^
-              (t * ((q - n : ℕ) : ℝ) +
-                (t - αbad) * ((m - q : ℕ) : ℝ)) /
+        let crudeA : ℝ := (3 : ℝ) ^ (t * ((q - n : ℕ) : ℝ) + (t - αbad) * ((m - q : ℕ) : ℝ)) /
             (K * Ccrude * hΓ.thetaHat ^ (2 : ℕ))
         n < m → q ≤ m → 0 < t → αbad < t →
         P.real (highBottomPairEvent Hshift K a t αbad q m n) ≤
@@ -573,11 +552,7 @@ theorem shiftedHighBottomPairProbability_le_interpolatedWeightedRow_of_softMaxim
           (b * (q : ℝ) - (b - t) * ((q - n : ℕ) : ℝ) +
             (t - αbad) * ((m - q : ℕ) : ℝ) - b * (L + 1)) /
         Dhigh
-    let crudeA : ℝ :=
-      (3 : ℝ) ^
-          (t * ((q - n : ℕ) : ℝ) +
-            (t - αbad) * ((m - q : ℕ) : ℝ)) /
-        Dcrude
+    let crudeA : ℝ := (3 : ℝ) ^ (t * ((q - n : ℕ) : ℝ) + (t - αbad) * ((m - q : ℕ) : ℝ)) / Dcrude
     have hqm : q ≤ m := by
       dsimp [m]
       exact Nat.le_add_right q r
@@ -585,10 +560,7 @@ theorem shiftedHighBottomPairProbability_le_interpolatedWeightedRow_of_softMaxim
       hpair (t := t) (αbad := αbad)
         hP hStruct hΓ hσ_eq hparams (q := q) (m := m) (n := n)
     dsimp only at hx
-    have hfixed :
-        P.real (highBottomPairEvent Hshift K a t αbad q m n) ≤
-          max 1 pref *
-            Real.exp
+    have hfixed : P.real (highBottomPairEvent Hshift K a t αbad q m n) ≤ max 1 pref * Real.exp
               (1 - max ((max 1 highA) ^ τ) ((max 1 crudeA) ^ σ)) := by
       simpa [K, N0, Hshift, D, S, b, L, τ, pref, highA, crudeA,
         Dhigh, Dcrude] using!

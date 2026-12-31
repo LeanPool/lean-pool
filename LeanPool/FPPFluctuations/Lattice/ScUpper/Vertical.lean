@@ -67,7 +67,7 @@ private theorem sc_upper_vertical_error_le {B C D q : ℝ} (hB : 0 < B) (hC : 0 
 
 private theorem sc_upper_vertical_geometry (μ : PtNorm 1) (a b k : ℤ) :
     ‖point (vtx a (b + k)) - point (vtx a b)‖ = |(k : ℝ)| ∧
-    μ.1 (point (vtx a (b + k)) - point (vtx a b)) = μ.1 (pt2 0 1) * |(k : ℝ)| := by
+    μ.val (point (vtx a (b + k)) - point (vtx a b)) = μ.val (pt2 0 1) * |(k : ℝ)| := by
   rw [dirs_point_sub_pt2]
   simp only [vtx, sub_self, Int.cast_add, add_sub_cancel_left]
   refine ⟨?_, ?_⟩
@@ -83,7 +83,7 @@ theorem sc_upper_vertical_tendsto
     (hQ : Tendsto Q atTop atTop) (a b : ℕ → ℤ) (B : ℝ) (hB : 0 < B)
     (η : ℝ) (hη : 0 < η) :
     Tendsto (fun j => P {ω | ∃ k : ℤ, |(k : ℝ)| ≤ B * Q j ∧
-      μ.1 (pt2 0 1) * |(k : ℝ)| + η * Q j <
+      μ.val (pt2 0 1) * |(k : ℝ)| + η * Q j <
         (passageTime ω (vtx (a j) (b j)) (vtx (a j) (b j + k)) : ℝ)}) atTop (𝓝 0) := by
   obtain ⟨C, hC, hmean⟩ := integral_passageTime_sub_timeConstant_bounds F hW
   obtain ⟨D, hD, hconc⟩ := measure_abs_passageTime_sub_integral_gt_le F hW
@@ -103,7 +103,7 @@ theorem sc_upper_vertical_tendsto
       simpa only [mul_comm L, Function.comp_apply] using ((lt_div_iff₀ hL).1 hj).le) hq.le
   let R (j : ℕ) : ℤ := ⌈B * Q j⌉
   have hbound : ∀ᶠ j in atTop, P {ω | ∃ k : ℤ, |(k : ℝ)| ≤ B * Q j ∧
-      μ.1 (pt2 0 1) * |(k : ℝ)| + η * Q j <
+      μ.val (pt2 0 1) * |(k : ℝ)| + η * Q j <
         (passageTime ω (vtx (a j) (b j)) (vtx (a j) (b j + k)) : ℝ)} ≤
       ENNReal.ofReal ((2 * B + 3) * Q j * Real.exp (-(Q j ^ (1 / 4 : ℝ)))) := by
     filter_upwards [herr, hQ.eventually_ge_atTop 1] with j hj hjq
@@ -112,7 +112,7 @@ theorem sc_upper_vertical_tendsto
     let u := vtx (a j) (b j)
     let z (k : ℤ) := vtx (a j) (b j + k)
     let E (k : ℤ) := {ω | |(k : ℝ)| ≤ B * q ∧
-      μ.1 (pt2 0 1) * |(k : ℝ)| + η * q < (passageTime ω u (z k) : ℝ)}
+      μ.val (pt2 0 1) * |(k : ℝ)| + η * q < (passageTime ω u (z k) : ℝ)}
     have hq : 0 < q := zero_lt_one.trans_le hjq
     have hv : 1 ≤ v := Real.one_le_rpow hjq (by norm_num)
     have hE (k : ℤ) : P (E k) ≤ ENNReal.ofReal (Real.exp (-v)) := by
@@ -139,7 +139,7 @@ theorem sc_upper_vertical_tendsto
       have hω' := hω.2
       have hr' : ‖point (z k) - point u‖ ≤ B * q := hr.trans_le hk
       have hmean' : (∫ ω', (passageTime ω' u (z k) : ℝ) ∂P) ≤
-          μ.1 (pt2 0 1) * |(k : ℝ)| + C * Real.sqrt (B * q) * Real.log (2 + B * q) := by
+          μ.val (pt2 0 1) * |(k : ℝ)| + C * Real.sqrt (B * q) * Real.log (2 + B * q) := by
         refine hmb.trans ?_
         rw [hm]
         apply add_le_add_right

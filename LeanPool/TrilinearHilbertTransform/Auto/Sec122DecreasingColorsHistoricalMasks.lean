@@ -634,7 +634,7 @@ theorem roundCode_lt {Nv : ℕ} {t : Option (Fin K.d0 × V × ℤ)}
     have hg := h _ rfl
     simp only at hg ⊢
     have h1 : g.toNat ≤ K.d0 := by omega
-    have h2 : (ρ : ℕ) < K.d0 := ρ.2
+    have h2 : (ρ : ℕ) < K.d0 := ρ.isLt
     have : K.d0 * g.toNat ≤ K.d0 * K.d0 := Nat.mul_le_mul_left _ h1
     nlinarith only [h1, h2]
 
@@ -657,8 +657,8 @@ theorem roundCode_inj {t t' : Option (Fin K.d0 × V × ℤ)}
       have hg := h _ rfl
       have hg' := h' _ rfl
       simp only at hg hg' he ⊢
-      have hρ : (ρ : ℕ) < K.d0 := ρ.2
-      have hρ' : (ρ' : ℕ) < K.d0 := ρ'.2
+      have hρ : (ρ : ℕ) < K.d0 := ρ.isLt
+      have hρ' : (ρ' : ℕ) < K.d0 := ρ'.isLt
       have hρρ : (ρ : ℕ) = ρ' ∧ g.toNat = g'.toNat := by
         have e : g.toNat * K.d0 + ρ = g'.toNat * K.d0 + ρ' := by linarith
         exact (radix_step_inj hρ hρ' e).symm.imp_left (fun h => h) |>.symm |> fun ⟨a, b⟩ =>
@@ -2278,8 +2278,8 @@ def ofArrays {V : Type*} (dist : DepthDistance V) (d0 b1 b2 : ℕ)
   b2 := b2
   Dp := fun ρ v => ωp ρ v
   Dh := fun ρ v => ωh ρ v
-  Dp_le := fun ρ v => Nat.lt_succ_iff.mp (ωp ρ v).2
-  Dh_le := fun ρ v => Nat.lt_succ_iff.mp (ωh ρ v).2
+  Dp_le := fun ρ v => Nat.lt_succ_iff.mp (ωp ρ v).isLt
+  Dh_le := fun ρ v => Nat.lt_succ_iff.mp (ωh ρ v).isLt
 
 variable {V : Type*} [DecidableEq V] (K : ColorSetup V)
 
@@ -3054,7 +3054,7 @@ theorem pow_65_66_le {D : ℕ} (hD : 1 ≤ D) :
     have := Real.add_one_le_exp (-(1 / 66 : ℝ)); linarith only [this]
   have h2 : (65 / 66 : ℝ) ^ colorDegree D ≤ Real.exp (-(1 / 66)) ^ colorDegree D :=
     pow_le_pow_left₀ (by norm_num) h1 _
-  rw [← Real.exp_nat_mul] at h2
+  rw [← Real.exp_natCast_mul] at h2
   have hb := (colorDegree_bounds hD).1
   have hlog : 0 ≤ Real.log (2 * D) := Real.log_nonneg (by linarith only [hD'])
   have h3 : Real.exp ((colorDegree D : ℝ) * -(1 / 66)) ≤ Real.exp (-(15 * Real.log (2 * D))) :=
@@ -3855,11 +3855,11 @@ abbrev AdmCell := ↥(dyadicFiniteTree G R N)
 variable {G R N}
 
 theorem admCell_sub (I : AdmCell G R N) :
-    dyadicGridCell G I.1.1 I.1.2 ⊆ dyadicGridCell G R.1 R.2 :=
-  ((dyadicFiniteTree_mem_iff G R I.1 N).mp I.2).1
+    dyadicGridCell G I.val.1 I.val.2 ⊆ dyadicGridCell G R.1 R.2 :=
+  ((dyadicFiniteTree_mem_iff G R I.val N).mp I.property).1
 
-theorem admCell_depth_ge (I : AdmCell G R N) : R.1 ≤ I.1.1 :=
-  dyadicGridCell_depth_le_of_subset G I.1 R (admCell_sub I)
+theorem admCell_depth_ge (I : AdmCell G R N) : R.1 ≤ I.val.1 :=
+  dyadicGridCell_depth_le_of_subset G I.val R (admCell_sub I)
 
 /-- Two ancestors of one cell at the same depth coincide. -/
 theorem anc_eq_of_depth {I J J' : ℤ × ℤ} (hJ : dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G J.1 J.2)
@@ -3871,15 +3871,15 @@ theorem anc_eq_of_depth {I J J' : ℤ × ℤ} (hJ : dyadicGridCell G I.1 I.2 ⊆
   exact Prod.ext hd (dyadicGridCell_sameDepth_common_point G J'.1 J.2 J'.2 h1 h2)
 
 /-- The parent of a non-root cell lies in the tree. -/
-theorem admParent_mem (I : AdmCell G R N) (h : I.1 ≠ R) :
-    dyadicParent G I.1 ∈ dyadicFiniteTree G R N := by
+theorem admParent_mem (I : AdmCell G R N) (h : I.val ≠ R) :
+    dyadicParent G I.val ∈ dyadicFiniteTree G R N := by
   rw [dyadicFiniteTree_mem_iff]
   refine ⟨dyadicParent_subset_of_subset G (admCell_sub I) h, ?_⟩
-  have := ((dyadicFiniteTree_mem_iff G R I.1 N).mp I.2).2
+  have := ((dyadicFiniteTree_mem_iff G R I.val N).mp I.property).2
   simp only [dyadicParent]; omega
 
-theorem admCell_depth_gt (I : AdmCell G R N) (h : I.1 ≠ R) : R.1 < I.1.1 :=
-  dyadicGridCell_depth_lt_of_subset_ne G I.1 R (admCell_sub I) h
+theorem admCell_depth_gt (I : AdmCell G R N) (h : I.val ≠ R) : R.1 < I.val.1 :=
+  dyadicGridCell_depth_lt_of_subset_ne G I.val R (admCell_sub I) h
 
 variable {Λ : Type*} (av : ℤ × ℤ → Λ → Prop)
 
@@ -3887,31 +3887,32 @@ variable {Λ : Type*} (av : ℤ × ℤ → Λ → Prop)
 noncomputable def admAnc (I : AdmCell G R N) (v : Λ) : Finset (AdmCell G R N) := by
   classical
   exact Finset.univ.filter fun J =>
-    dyadicGridCell G I.1.1 I.1.2 ⊆ dyadicGridCell G J.1.1 J.1.2 ∧ av J.1 v
+    dyadicGridCell G I.val.1 I.val.2 ⊆ dyadicGridCell G J.val.1 J.val.2 ∧ av J.val v
 
 /-- The admission cell of a label along the path of `I`: its shallowest available ancestor. -/
 noncomputable def admCellOf (I : AdmCell G R N) (v : Λ) : AdmCell G R N := by
   classical
   exact if h : (admAnc av I v).Nonempty then
-    Classical.choose (Finset.exists_min_image (admAnc av I v) (fun J => J.1.1) h) else I
+    Classical.choose (Finset.exists_min_image (admAnc av I v) (fun J => J.val.1) h) else I
 
 theorem admCellOf_spec {I : AdmCell G R N} {v : Λ} (h : (admAnc av I v).Nonempty) :
     admCellOf av I v ∈ admAnc av I v ∧
-      ∀ J ∈ admAnc av I v, (admCellOf av I v).1.1 ≤ J.1.1 := by
+      ∀ J ∈ admAnc av I v, (admCellOf av I v).val.1 ≤ J.val.1 := by
   classical
   unfold admCellOf
   simp only [h, ↓reduceDIte]
-  exact Classical.choose_spec (Finset.exists_min_image (admAnc av I v) (fun J => J.1.1) h)
+  exact Classical.choose_spec (Finset.exists_min_image (admAnc av I v) (fun J => J.val.1) h)
 
 theorem mem_admAnc {I J : AdmCell G R N} {v : Λ} :
-    J ∈ admAnc av I v ↔ dyadicGridCell G I.1.1 I.1.2 ⊆ dyadicGridCell G J.1.1 J.1.2 ∧ av J.1 v := by
+    J ∈ admAnc av I v ↔ dyadicGridCell G I.val.1 I.val.2 ⊆ dyadicGridCell G J.val.1 J.val.2 ∧
+        av J.val v := by
   classical
   unfold admAnc
   simp only [Finset.mem_filter, Finset.mem_univ, true_and]
 
 /-- Characterization of the admission cell by minimality. -/
 theorem admCellOf_eq {I J : AdmCell G R N} {v : Λ} (hJ : J ∈ admAnc av I v)
-    (hmin : ∀ J' ∈ admAnc av I v, J.1.1 ≤ J'.1.1) : admCellOf av I v = J := by
+    (hmin : ∀ J' ∈ admAnc av I v, J.val.1 ≤ J'.val.1) : admCellOf av I v = J := by
   have hne : (admAnc av I v).Nonempty := ⟨J, hJ⟩
   obtain ⟨h1, h2⟩ := admCellOf_spec av hne
   have hle := h2 J hJ
@@ -3920,13 +3921,13 @@ theorem admCellOf_eq {I J : AdmCell G R N} {v : Λ} (hJ : J ∈ admAnc av I v)
     (le_antisymm hle hge))
 
 /-- The admission cell of a label at a cell persists at its children. -/
-theorem admCellOf_parent {I : AdmCell G R N} (hI : I.1 ≠ R) {v : Λ}
-    (h : (admAnc av ⟨dyadicParent G I.1, admParent_mem I hI⟩ v).Nonempty) :
+theorem admCellOf_parent {I : AdmCell G R N} (hI : I.val ≠ R) {v : Λ}
+    (h : (admAnc av ⟨dyadicParent G I.val, admParent_mem I hI⟩ v).Nonempty) :
     (admAnc av I v).Nonempty ∧
-      admCellOf av I v = admCellOf av ⟨dyadicParent G I.1, admParent_mem I hI⟩ v := by
-  set P : AdmCell G R N := ⟨dyadicParent G I.1, admParent_mem I hI⟩
-  have hIP : dyadicGridCell G I.1.1 I.1.2 ⊆ dyadicGridCell G P.1.1 P.1.2 :=
-    dyadicParent_subset G I.1
+      admCellOf av I v = admCellOf av ⟨dyadicParent G I.val, admParent_mem I hI⟩ v := by
+  set P : AdmCell G R N := ⟨dyadicParent G I.val, admParent_mem I hI⟩
+  have hIP : dyadicGridCell G I.val.1 I.val.2 ⊆ dyadicGridCell G P.val.1 P.val.2 :=
+    dyadicParent_subset G I.val
   have hsub : ∀ J, J ∈ admAnc av P v → J ∈ admAnc av I v := fun J hJ =>
     (mem_admAnc av).mpr ⟨hIP.trans ((mem_admAnc av).mp hJ).1, ((mem_admAnc av).mp hJ).2⟩
   obtain ⟨hP1, hP2⟩ := admCellOf_spec av h
@@ -3935,15 +3936,15 @@ theorem admCellOf_parent {I : AdmCell G R N} (hI : I.1 ≠ R) {v : Λ}
   obtain ⟨hI1, hI2⟩ := admCellOf_spec av hne
   -- the admission cell at `I` is a strict ancestor of `I`
   have hdepth := hI2 _ (hsub _ hP1)
-  have hPd : (admCellOf av P v).1.1 ≤ P.1.1 :=
-    dyadicGridCell_depth_le_of_subset G P.1 _ ((mem_admAnc av).mp hP1).1
-  have hPI : P.1.1 = I.1.1 - 1 := rfl
-  have hne' : (admCellOf av I v).1 ≠ I.1 := by
+  have hPd : (admCellOf av P v).val.1 ≤ P.val.1 :=
+    dyadicGridCell_depth_le_of_subset G P.val _ ((mem_admAnc av).mp hP1).1
+  have hPI : P.val.1 = I.val.1 - 1 := rfl
+  have hne' : (admCellOf av I v).val ≠ I.val := by
     intro heq
-    have : (admCellOf av I v).1.1 = I.1.1 := by rw [heq]
+    have : (admCellOf av I v).val.1 = I.val.1 := by rw [heq]
     omega
-  have hanc : dyadicGridCell G P.1.1 P.1.2 ⊆
-      dyadicGridCell G (admCellOf av I v).1.1 (admCellOf av I v).1.2 :=
+  have hanc : dyadicGridCell G P.val.1 P.val.2 ⊆
+      dyadicGridCell G (admCellOf av I v).val.1 (admCellOf av I v).val.2 :=
     dyadicParent_subset_of_subset G ((mem_admAnc av).mp hI1).1 (Ne.symm hne')
   have hmemP : admCellOf av I v ∈ admAnc av P v :=
     (mem_admAnc av).mpr ⟨hanc, ((mem_admAnc av).mp hI1).2⟩
@@ -3968,8 +3969,8 @@ theorem mem_admPresent [Fintype Λ] {I : AdmCell G R N} {x : AdmVertex (G := G) 
   · rintro ⟨hv, hx⟩; exact ⟨x.1, hv, Prod.ext rfl hx.symm⟩
 
 /-- The present vertices of the parent are present at the child. -/
-theorem admPresent_parent [Fintype Λ] {I : AdmCell G R N} (hI : I.1 ≠ R) :
-    admPresent av ⟨dyadicParent G I.1, admParent_mem I hI⟩ ⊆ admPresent av I := by
+theorem admPresent_parent [Fintype Λ] {I : AdmCell G R N} (hI : I.val ≠ R) :
+    admPresent av ⟨dyadicParent G I.val, admParent_mem I hI⟩ ⊆ admPresent av I := by
   intro x hx
   obtain ⟨hne, hx2⟩ := (mem_admPresent av).mp hx
   obtain ⟨hne', heq⟩ := admCellOf_parent av hI hne
@@ -3977,15 +3978,15 @@ theorem admPresent_parent [Fintype Λ] {I : AdmCell G R N} (hI : I.1 ≠ R) :
 
 /-- The admission key: admission depth first, then the label order. -/
 noncomputable def admKey [Fintype Λ] (x : AdmVertex (G := G) (R := R) (N := N) (Λ := Λ)) : ℕ :=
-  (x.2.1.1 - R.1).toNat * Fintype.card Λ + Fintype.equivFin Λ x.1
+  (x.2.val.1 - R.1).toNat * Fintype.card Λ + Fintype.equivFin Λ x.1
 
 theorem admKey_label [Fintype Λ] {x y : AdmVertex (G := G) (R := R) (N := N) (Λ := Λ)}
     (h : admKey x = admKey y) : x.1 = y.1 := by
   unfold admKey at h
-  have hx := (Fintype.equivFin Λ x.1).2
-  have hy := (Fintype.equivFin Λ y.1).2
-  have h1 : ((x.2.1.1 - R.1).toNat * Fintype.card Λ + Fintype.equivFin Λ x.1) % Fintype.card Λ =
-      ((y.2.1.1 - R.1).toNat * Fintype.card Λ + Fintype.equivFin Λ y.1) % Fintype.card Λ := by
+  have hx := (Fintype.equivFin Λ x.1).isLt
+  have hy := (Fintype.equivFin Λ y.1).isLt
+  have h1 : ((x.2.val.1 - R.1).toNat * Fintype.card Λ + Fintype.equivFin Λ x.1) % Fintype.card Λ =
+      ((y.2.val.1 - R.1).toNat * Fintype.card Λ + Fintype.equivFin Λ y.1) % Fintype.card Λ := by
     rw [h]
   rw [Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt hx, Nat.mul_add_mod_self_right,
     Nat.mod_eq_of_lt hy] at h1
@@ -4029,12 +4030,12 @@ theorem admPos_injOn [Fintype Λ] (I : AdmCell G R N) :
   · exact absurd hxy.symm (key y x hy h).ne
 
 /-- Positions of the parent's vertices are unchanged at the child. -/
-theorem admPos_parent [Fintype Λ] {I : AdmCell G R N} (hI : I.1 ≠ R)
+theorem admPos_parent [Fintype Λ] {I : AdmCell G R N} (hI : I.val ≠ R)
     {x : AdmVertex (G := G) (R := R) (N := N) (Λ := Λ)}
-    (hx : x ∈ admPresent av ⟨dyadicParent G I.1, admParent_mem I hI⟩) :
-    admPos av I x = admPos av ⟨dyadicParent G I.1, admParent_mem I hI⟩ x := by
+    (hx : x ∈ admPresent av ⟨dyadicParent G I.val, admParent_mem I hI⟩) :
+    admPos av I x = admPos av ⟨dyadicParent G I.val, admParent_mem I hI⟩ x := by
   classical
-  set P : AdmCell G R N := ⟨dyadicParent G I.1, admParent_mem I hI⟩
+  set P : AdmCell G R N := ⟨dyadicParent G I.val, admParent_mem I hI⟩
   unfold admPos
   apply congrArg Finset.card
   ext y
@@ -4045,29 +4046,29 @@ theorem admPos_parent [Fintype Λ] {I : AdmCell G R N} (hI : I.1 ≠ R)
     obtain ⟨hyne, hy2⟩ := (mem_admPresent av).mp hy
     obtain ⟨hxne, hx2⟩ := (mem_admPresent av).mp hx
     -- the admission depth of `y` is at most that of `x`, hence at most the parent's depth
-    have hdy : y.2.1.1 ≤ x.2.1.1 := by
+    have hdy : y.2.val.1 ≤ x.2.val.1 := by
       unfold admKey at hyx
       by_contra hc
       push Not at hc
-      have h1 : (x.2.1.1 - R.1).toNat + 1 ≤ (y.2.1.1 - R.1).toNat := by
+      have h1 : (x.2.val.1 - R.1).toNat + 1 ≤ (y.2.val.1 - R.1).toNat := by
         have := admCell_depth_ge x.2; have := admCell_depth_ge y.2; omega
-      have h2 := (Fintype.equivFin Λ x.1).2
-      have h3 : ((x.2.1.1 - R.1).toNat + 1) * Fintype.card Λ ≤
-          (y.2.1.1 - R.1).toNat * Fintype.card Λ := Nat.mul_le_mul_right _ h1
+      have h2 := (Fintype.equivFin Λ x.1).isLt
+      have h3 : ((x.2.val.1 - R.1).toNat + 1) * Fintype.card Λ ≤
+          (y.2.val.1 - R.1).toNat * Fintype.card Λ := Nat.mul_le_mul_right _ h1
       nlinarith
-    have hxP : x.2.1.1 ≤ P.1.1 := by
+    have hxP : x.2.val.1 ≤ P.val.1 := by
       rw [hx2]
       obtain ⟨h1, -⟩ := admCellOf_spec av hxne
-      exact dyadicGridCell_depth_le_of_subset G P.1 _ ((mem_admAnc av).mp h1).1
+      exact dyadicGridCell_depth_le_of_subset G P.val _ ((mem_admAnc av).mp h1).1
     obtain ⟨hy1, -⟩ := admCellOf_spec av hyne
     have hyI := ((mem_admAnc av).mp hy1).1
     -- `y`'s admission cell is an ancestor of the parent
-    have hyP : dyadicGridCell G P.1.1 P.1.2 ⊆ dyadicGridCell G y.2.1.1 y.2.1.2 := by
+    have hyP : dyadicGridCell G P.val.1 P.val.2 ⊆ dyadicGridCell G y.2.val.1 y.2.val.2 := by
       rw [hy2]
-      have hne' : I.1 ≠ (admCellOf av I y.1).1 := by
+      have hne' : I.val ≠ (admCellOf av I y.1).val := by
         intro heq
-        have h1 : (admCellOf av I y.1).1.1 = I.1.1 := by rw [← heq]
-        have h2 : P.1.1 = I.1.1 - 1 := rfl
+        have h1 : (admCellOf av I y.1).val.1 = I.val.1 := by rw [← heq]
+        have h2 : P.val.1 = I.val.1 - 1 := rfl
         rw [hy2] at hdy
         omega
       exact dyadicParent_subset_of_subset G hyI hne'
@@ -4082,7 +4083,7 @@ theorem admPos_parent [Fintype Λ] {I : AdmCell G R N} (hI : I.1 ≠ R)
 /-- The parent map of the admission tree (the top above the root is its own parent). -/
 noncomputable def admPar : Option (AdmCell G R N) → Option (AdmCell G R N)
   | none => none
-  | some I => if h : I.1 = R then none else some ⟨dyadicParent G I.1, admParent_mem I h⟩
+  | some I => if h : I.val = R then none else some ⟨dyadicParent G I.val, admParent_mem I h⟩
 
 /-- Blueprint lines 1677-1681: the admission tree of the finite tree below `R`: the present
 vertices along a path increase, with admission positions ordered by admission depth and then by
@@ -4093,21 +4094,21 @@ noncomputable def admTree [Fintype Λ] :
   par := admPar
   ht := fun c => match c with
     | none => 0
-    | some I => (I.1.1 - R.1).toNat + 1
+    | some I => (I.val.1 - R.1).toNat + 1
   ht_par := by
     intro c hc
     cases c with
     | none => exact absurd hc (lt_irrefl 0)
     | some I =>
       simp only [admPar]
-      by_cases h : I.1 = R
+      by_cases h : I.val = R
       · simp only [h, ↓reduceDIte, sub_self, Int.toNat_zero, zero_add]
       · simp only [h, ↓reduceDIte, dyadicParent]
         have := admCell_depth_gt I h
         omega
   depth := fun c => match c with
     | none => R.1 - 1
-    | some I => I.1.1
+    | some I => I.val.1
   X := fun c => match c with
     | none => ∅
     | some I => admPresent av I
@@ -4125,14 +4126,14 @@ noncomputable def admTree [Fintype Λ] :
     | none => exact AdmState.Le.refl _
     | some I =>
       simp only [admPar]
-      by_cases h : I.1 = R
+      by_cases h : I.val = R
       · simp only [h, ↓reduceDIte]
         refine ⟨?_, Finset.empty_subset _, fun v hv => absurd hv (Finset.notMem_empty v)⟩
         change R.1 - 1 ≤ R.1
         omega
       · simp only [h, ↓reduceDIte]
         refine ⟨?_, admPresent_parent av h, fun x hx => admPos_parent av h hx⟩
-        change I.1.1 - 1 ≤ I.1.1
+        change I.val.1 - 1 ≤ I.val.1
         omega
   wf := by
     intro c

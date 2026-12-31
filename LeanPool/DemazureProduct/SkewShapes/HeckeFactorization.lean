@@ -258,21 +258,22 @@ abbrev ShapeChain (S : SkewShape) : Type := {L : List SkewShape // IsShapeChain 
 factors. -/
 noncomputable def shapeChainEquiv (S : SkewShape) : ShapeChain S ≃ HeckeFactorization S :=
   Equiv.ofBijective
-    (fun L => ⟨L.1.map SkewShape.σ, fun α hα => by
+    (fun L => ⟨L.val.map SkewShape.σ, fun α hα => by
         obtain ⟨A, -, rfl⟩ := List.mem_map.mp hα
-        exact A.σ_shift, L.2.dprod⟩)
-    ⟨fun L L' hLL' => Subtype.ext (L.2.eq_of_map_σ_eq L'.2 (congrArg Subtype.val hLL')),
+        exact A.σ_shift, L.property.dprod⟩)
+    ⟨fun L L' hLL' =>
+        Subtype.ext (L.property.eq_of_map_σ_eq L'.property (congrArg Subtype.val hLL')),
       fun M =>
-        let ⟨L, hL, hLM⟩ := exists_isShapeChain M.1 M.2.1 M.2.2
+        let ⟨L, hL, hLM⟩ := exists_isShapeChain M.val M.property.1 M.property.2
         ⟨⟨L, hL⟩, Subtype.ext hLM⟩⟩
 
 @[simp] lemma shapeChainEquiv_apply (L : ShapeChain S) :
-    (shapeChainEquiv S L : List AspPerm) = L.1.map SkewShape.σ := rfl
+    (shapeChainEquiv S L : List AspPerm) = L.val.map SkewShape.σ := rfl
 
 /-- Shape chains of $S$ of length $n$ correspond bijectively to Hecke factorizations of
 $\sigma_S$ into $n$ shift-$0$ factors. -/
 noncomputable def shapeChainEquivOfLength (S : SkewShape) (n : ℕ) :
-    {L : ShapeChain S // L.1.length = n} ≃ {M : HeckeFactorization S // M.1.length = n} :=
+    {L : ShapeChain S // L.val.length = n} ≃ {M : HeckeFactorization S // M.val.length = n} :=
   (shapeChainEquiv S).subtypeEquiv fun L => by rw [shapeChainEquiv_apply, List.length_map]
 
 end LeanPool.DemazureProduct.SkewShapes

@@ -33,7 +33,7 @@ private theorem buGaussian_memLp_set_l2_finite
     (hf : MemLp f 2 volume) :
     (∫⁻ z in U, ‖f z‖ₑ ^ (2 : ℝ)) < ⊤ := by
   have hrestrict : MemLp f 2 (volume.restrict U) := hf.restrict U
-  have hfinite := (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
+  have hfinite := (memLp_iff_lintegral_rpow_eNorm_lt_top
     (p := (2 : ℝ≥0∞)) (μ := volume.restrict U) (by norm_num) (by norm_num)
     hrestrict.aestronglyMeasurable).1 hrestrict
   simpa using hfinite

@@ -226,7 +226,7 @@ lemma exterior (cl : OrbitDistanceControl s) (solo : ExteriorCompactness s e ρ)
   refine
     { good := good, elliptic := ell, openU := ?_, stable := ?_, free := ?_, compact := ?_ }
   · exact (exteriorDomain_all hs he cl (ρ := ρ)).preimage
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
   · intro t _
     exact stablePull _ _ _ (preserveE hs he cl t)
   · intro t x hx

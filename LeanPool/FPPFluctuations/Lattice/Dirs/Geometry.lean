@@ -99,9 +99,9 @@ theorem dirs_fst_pos_of_angle_le {t : ℝ} (ht : |t| ≤ 1) {w : Pt 1} (hw : w �
 
 private theorem dirs_support_all (μ : PtNorm 1) {s q : ℝ}
     (hq : ∀ t : ℝ, slopeCost μ s + q * (t - s) ≤ slopeCost μ t) (w : Pt 1) :
-    (slopeCost μ s - q * s) * w.fst + q * w.snd 0 ≤ μ.1 w := by
+    (slopeCost μ s - q * s) * w.fst + q * w.snd 0 ≤ μ.val w := by
   have hchart (u : Pt 1) (hu : 0 < u.fst) :
-      (slopeCost μ s - q * s) * u.fst + q * u.snd 0 ≤ μ.1 u := by
+      (slopeCost μ s - q * s) * u.fst + q * u.snd 0 ≤ μ.val u := by
     have h := mul_le_mul_of_nonneg_left (hq (u.snd 0 / u.fst)) hu.le
     have heq : u.fst • pt2 1 (u.snd 0 / u.fst) = u := by
       rw [apGeom_pt2_smul, mul_one, mul_comm u.fst, div_mul_cancel₀ _ hu.ne', dirs_pt2_coords]
@@ -118,9 +118,9 @@ private theorem dirs_support_all (μ : PtNorm 1) {s q : ℝ}
     dsimp [M]
     linarith only [neg_le_abs w.fst]
   have h := hchart _ hu
-  have hh := map_add_le_add μ.1 w (M • pt2 1 s)
+  have hh := map_add_le_add μ.val w (M • pt2 1 s)
   rw [map_smul_eq_mul, Real.norm_eq_abs, abs_of_pos hM] at hh
-  change μ.1 (w + M • pt2 1 s) ≤ μ.1 w + M * slopeCost μ s at hh
+  change μ.val (w + M • pt2 1 s) ≤ μ.val w + M * slopeCost μ s at hh
   change (slopeCost μ s - q * s) * (w.fst + M * 1) + q * (w.snd 0 + M * s) ≤ _ at h
   linarith only [h, hh]
 
@@ -134,7 +134,7 @@ theorem dirs_exists_angle_triangle_bound (μ : PtNorm 1) (t₀ : ℝ) (ht₀ : |
     ∃ B ε : ℝ, 0 < B ∧ 0 < ε ∧
       ∀ u w : Pt 1, u ≠ 0 → w ≠ 0 → angle w (pt2 1 t₀) ≤ ε →
         |w.snd 0| ≤ 2 * |w.fst| ∧
-        ∀ E : ℝ, 0 ≤ E → μ.1 u + μ.1 (w - u) - μ.1 w ≤ E →
+        ∀ E : ℝ, 0 ≤ E → μ.val u + μ.val (w - u) - μ.val w ≤ E →
           angle u (pt2 1 t₀) ≤
             B * ((angle w (pt2 1 t₀)) ^ δ + Real.sqrt (E / ‖u‖)) := by
   obtain ⟨c, hc, hangle⟩ := exists_mul_angle_sq_le_of_bounds μ t₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
@@ -173,7 +173,7 @@ theorem dirs_exists_angle_triangle_bound (μ : PtNorm 1) (t₀ : ℝ) (ht₀ : |
     have h := hslope (t - t₀) (hsmall.trans (min_le_left _ _)) q
     rw [show t₀ + (t - t₀) = t by ring] at h
     exact h hq
-  have htμ : μ.1 w = (slopeCost μ t - q * t) * w.fst + q * w.snd 0 := by
+  have htμ : μ.val w = (slopeCost μ t - q * t) * w.fst + q * w.snd 0 := by
     have hmul : t * w.fst = w.snd 0 := div_mul_cancel₀ _ ht.ne'
     have heq : w.fst • pt2 1 t = w := by
       rw [apGeom_pt2_smul, mul_one, mul_comm w.fst, hmul, dirs_pt2_coords]
@@ -183,7 +183,7 @@ theorem dirs_exists_angle_triangle_bound (μ : PtNorm 1) (t₀ : ℝ) (ht₀ : |
     ring
   have huμ := dirs_support_all μ hq (w - u)
   change (slopeCost μ t - q * t) * (w.fst - u.fst) + q * (w.snd 0 - u.snd 0) ≤ _ at huμ
-  have huδ : μ.1 u - ((slopeCost μ t - q * t) * u.fst + q * u.snd 0) ≤ E := by
+  have huδ : μ.val u - ((slopeCost μ t - q * t) * u.fst + q * u.snd 0) ≤ E := by
     rw [htμ] at htriangle
     linarith only [htriangle, huμ]
   have huangle := hangle u.fst (u.snd 0)

@@ -211,7 +211,7 @@ theorem exists_native_dependent_representative_family (s : ℕ) (hs : 1 ≤ s) :
       _ = ∏ d, (m d : ℝ) := by rw [Nat.cast_prod]
       _ ≤ ∏ _d : Fin s, Real.exp (L + ((L + 2) ^ 3 + (L + 2) ^ 36)) :=
         Finset.prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) (fun d _ => hmB d)
-      _ = _ := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← Real.exp_nat_mul]
+      _ = _ := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← Real.exp_natCast_mul]
   have hmM₀ (d : Fin s) : m d ∣ M₀ := Finset.dvd_prod_of_mem m (Finset.mem_univ d)
   have hnM : n ∣ n * M₀ := dvd_mul_right _ _
   have hmM (d : Fin s) : m d ∣ n * M₀ := (hmM₀ d).trans (dvd_mul_left _ _)

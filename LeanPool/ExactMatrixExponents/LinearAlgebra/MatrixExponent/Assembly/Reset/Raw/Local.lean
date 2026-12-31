@@ -249,12 +249,12 @@ abbrev End := GoodEnd U.Z.leaf (demands U.G).point U.Z.good (v, x)
 
 open scoped Classical in
 theorem end_root (q : U.End v x) : Scheme.side U.G q.val.1.val q.val.2 = v :=
-  (point_side ..).symm.trans (congrArg (fun y : Site U.G.V h => y.1) q.2)
+  (point_side ..).symm.trans (congrArg (fun y : Site U.G.V h => y.1) q.property)
 
 open scoped Classical in
 theorem end_group (q : U.End v x) :
     U.Z.group (U.G.ix q.val.1.val) = Site.group a (v, x) :=
-  (U.Z.group_end ..).symm.trans (congrArg (Site.group a) q.2)
+  (U.Z.group_end ..).symm.trans (congrArg (Site.group a) q.property)
 
 variable [NeZero Y] [NeZero w]
 
@@ -325,7 +325,7 @@ theorem Agree.end_map (p : U.End v x) :
     rw [he']
     apply Prod.ext
     · rfl
-    rw [← c.leaf _ hs, ← he, p.2]
+    rw [← c.leaf _ hs, ← he, p.property]
   exact ⟨⟨(⟨f, hf⟩, p.val.2), hleaf⟩, rfl, hr⟩
 
 open scoped Classical in

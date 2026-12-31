@@ -99,7 +99,7 @@ def serial : Links.Numbering src dst :=
 theorem serial_value {u v : Fin R} (x : Links.Between src dst u v) :
     ((c.serial u v).symm x).val =
       start (c.widthAt u v) (c.label x).1 + (c.label x).2.val :=
-  serial_rank _ _ (c.blockEquiv u v x)
+  serial_rank _ (Fintype.card_congr (c.blockEquiv u v).symm) (c.blockEquiv u v x)
 
 end Channels
 end MatrixMultiplicationAllFields.MatrixExponent.Processor

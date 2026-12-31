@@ -46,13 +46,13 @@ theorem restrict_eq_of_testFunction_integral_eq {U : Opens (ComplexModel n)}
   let νU : Measure U := ν.comap Subtype.val
   let _ : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
   have hval : MeasurableEmbedding (Subtype.val : U → ComplexModel n) :=
-    MeasurableEmbedding.subtype_coe U.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal U.isOpen.measurableSet
   have hfin (ρ : Measure (ComplexModel n)) (hρ : ∀ K, IsCompact K → K ⊆ U → ρ K < ⊤) :
       IsFiniteMeasureOnCompacts (ρ.comap (Subtype.val : U → ComplexModel n)) := ⟨by
     intro K hK
     rw [show ρ.comap Subtype.val K = ρ (Subtype.val '' K) by
-      exact comap_subtype_coe_apply U.isOpen.measurableSet ρ K]
-    exact hρ _ (hK.image continuous_subtype_val) (by rintro _ ⟨x, _, rfl⟩; exact x.2)⟩
+      exact comap_subtypeVal_apply U.isOpen.measurableSet ρ K]
+    exact hρ _ (hK.image continuous_subtypeVal) (by rintro _ ⟨x, _, rfl⟩; exact x.property)⟩
   let _ := hfin μ hμf
   let _ := hfin ν hνf
   let _ : IsLocallyFiniteMeasure μU := inferInstance

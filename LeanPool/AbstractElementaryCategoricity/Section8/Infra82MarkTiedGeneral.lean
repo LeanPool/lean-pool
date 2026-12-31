@@ -64,9 +64,9 @@ theorem infra_82_mark_tied_general {K : AbstractElementaryClass.{u}} {S : System
   obtain ⟨hT1, hT2⟩ := hTA A B fX hfX
   have hinf : ℵ₀ ≤ ν := W.eligible_infinite ν hν
   have hfin : Finite idx := Finite.of_equiv _ (eA.trans (P.arity hν A)).symm
-  have hidx : #idx < ν := (Cardinal.lt_aleph0_of_finite idx).trans_le hinf
+  have hidx : #idx < ν := (Cardinal.mk_lt_aleph0 idx).trans_le hinf
   have hfinA : Finite (P.assign hν A).idx := Finite.of_equiv _ (P.arity hν A).symm
-  have hidxA : #(P.assign hν A).idx < ν := (Cardinal.lt_aleph0_of_finite _).trans_le hinf
+  have hidxA : #(P.assign hν A).idx < ν := (Cardinal.mk_lt_aleph0 _).trans_le hinf
   -- `tp(bN∘σ / B) = p_B`, matched through `(eB.symm.trans σ.symm)`
   have hS : SameGaloisType (P.assign hμ B) (asTuple inclB hinclB (fun k =>
     bN (σ k))) (eB.symm.trans σ.symm) (Equiv.refl _) := by

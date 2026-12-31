@@ -86,7 +86,7 @@ theorem isClosed_plank_diagonal :
       exact ⟨fun h ↦ ⟨h.ge, h.le⟩, fun h ↦ le_antisymm h.2 h.1⟩
     rw [he]
     exact ((isOpen_ordinal_lt 1 2).union (isOpen_ordinal_lt 2 1)).isClosed_compl
-  exact hc.preimage continuous_subtype_val
+  exact hc.preimage continuous_subtypeVal
 
 /-- The strip's top edge is closed. -/
 theorem isClosed_plank_edge :
@@ -97,7 +97,7 @@ theorem isClosed_plank_edge :
     change ordinal (x.coord 2) = Ordinal.omega 2 ↔ x.coord 2 = c
     rw [← show ordinal c = Ordinal.omega 2 from ordinal_coordinate _ _ _]
     exact ordinal_injective.eq_iff
-  exact (he ▸ isClosed_coordinate_eq 2 c).preimage continuous_subtype_val
+  exact (he ▸ isClosed_coordinate_eq 2 c).preimage continuous_subtypeVal
 
 /-- The two closed subsets of the strip cannot be separated. -/
 theorem not_normalSpace_plank : ¬NormalSpace Plank := by

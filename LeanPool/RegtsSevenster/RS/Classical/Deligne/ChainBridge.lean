@@ -236,8 +236,7 @@ private theorem projStage_mul_leftLift
 /-- **The transition core**: the interchange followed by the
 power multiplications and the stage projection is the slotwise
 stage projection followed by the chain multiplication. -/
-theorem projStage_mul
-    [Category.{v} D] [MonoidalCategory D] [SymmetricCategory D]
+theorem projStage_mul [Category.{v} D] [MonoidalCategory D] [SymmetricCategory D]
     [Preadditive D] [MonoidalPreadditive D] [HasFiniteBiproducts D]
     [HasCoequalizers D] [Linear ℂ D] [MonoidalLinear ℂ D]
     [∀ Z : D, PreservesColimitsOfShape WalkingParallelPair (tensorLeft Z)]
@@ -246,22 +245,17 @@ theorem projStage_mul
     (k : ℕ) :
     interchange A (modPowMod A M.X k) (modPowMod A M'.X k)
         (modPowMod A M.X 0) (modPowMod A M'.X 0) ≫
-      modTensorMap A
-        (modTensorSwapMod A (modPowMod A M.X k)
-            (modPowMod A M.X 0) ≫
+      modTensorMap A (modTensorSwapMod A (modPowMod A M.X k) (modPowMod A M.X 0) ≫
           powMulMod A M.X 0 k ≫
-          modPowCastMod A M.X
-            (by omega : 0 + 1 + k + 1 = k + 2))
+          modPowCastMod A M.X (by omega : 0 + 1 + k + 1 = k + 2))
         (powMulMod A M'.X k 0) ≫
       projStage A M M' (k + 1) =
     (projStage A M M' k ⊗ₘ projStage A M M' 0) ≫
       chainMul A M M' k 0 := by
   have hF := projStage_mul_leftLift A M k
-  have hG : modTensorπ A (modPowMod A M'.X k)
-      (modPowMod A M'.X 0) ≫ (powMulMod A M'.X k 0).hom =
+  have hG : modTensorπ A (modPowMod A M'.X k) (modPowMod A M'.X 0) ≫ (powMulMod A M'.X k 0).hom =
     modPowMul A M'.X (k + 1) (0 + 1) := by
-    change modTensorπ A (modPowMod A M'.X k)
-      (modPowMod A M'.X 0) ≫ powMulDesc A M'.X k 0 = _
+    change modTensorπ A (modPowMod A M'.X k) (modPowMod A M'.X 0) ≫ powMulDesc A M'.X k 0 = _
     exact modTensorπ_powMulDesc A M'.X k 0
   have hslot :
       (β_ (modPow A M.X (k + 1)) (modPow A M.X (0 + 1))).hom ≫
@@ -281,9 +275,7 @@ theorem projStage_mul
       modTensorπ A (modPowMod A M.X 0) (modPowMod A M'.X 0)) ≫
       (interchange A (modPowMod A M.X k) (modPowMod A M'.X k)
           (modPowMod A M.X 0) (modPowMod A M'.X 0) ≫
-        modTensorMap A
-          (modTensorSwapMod A (modPowMod A M.X k)
-              (modPowMod A M.X 0) ≫
+        modTensorMap A (modTensorSwapMod A (modPowMod A M.X k) (modPowMod A M.X 0) ≫
             powMulMod A M.X 0 k ≫
             modPowCastMod A M.X
               (by omega : 0 + 1 + k + 1 = k + 2))
@@ -291,9 +283,7 @@ theorem projStage_mul
         projStage A M M' (k + 1)) =
     tensorμ (modPow A M.X (k + 1)) (modPow A M'.X (k + 1))
         (modPow A M.X (0 + 1)) (modPow A M'.X (0 + 1)) ≫
-      (((β_ (modPow A M.X (k + 1))
-            (modPow A M.X (0 + 1))).hom ≫
-          modPowMul A M.X (0 + 1) (k + 1) ≫
+      (((β_ (modPow A M.X (k + 1)) (modPow A M.X (0 + 1))).hom ≫ modPowMul A M.X (0 + 1) (k + 1) ≫
           modPowCast A M.X
             (by omega : 0 + 1 + k + 1 = k + 2)) ⊗ₘ
         modPowMul A M'.X (k + 1) (0 + 1)) ≫
@@ -306,9 +296,7 @@ theorem projStage_mul
     rfl
   have h3 : tensorμ (modPow A M.X (k + 1)) (modPow A M'.X (k + 1))
         (modPow A M.X (0 + 1)) (modPow A M'.X (0 + 1)) ≫
-      (((β_ (modPow A M.X (k + 1))
-            (modPow A M.X (0 + 1))).hom ≫
-          modPowMul A M.X (0 + 1) (k + 1) ≫
+      (((β_ (modPow A M.X (k + 1)) (modPow A M.X (0 + 1))).hom ≫ modPowMul A M.X (0 + 1) (k + 1) ≫
           modPowCast A M.X
             (by omega : 0 + 1 + k + 1 = k + 2)) ⊗ₘ
         modPowMul A M'.X (k + 1) (0 + 1)) ≫

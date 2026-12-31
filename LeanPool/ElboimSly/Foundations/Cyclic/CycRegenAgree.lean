@@ -80,7 +80,7 @@ theorem regen_agree_pos (hg : ∀ j, Good (ν j)) {t L : ℝ≥0}
         (ElboimSly.regenCount ν t)) (s : ℝ) =
       ElboimSly.regenWalk ν ((t : ℝ) + s) - ElboimSly.regenWalk ν t := by
   have hβ : 0 < β := Fact.out
-  have ht : (0 : ℝ) ≤ t := t.2
+  have ht : (0 : ℝ) ≤ t := t.val_nonneg
   set k := ElboimSly.regenCount ν t with hk
   have hkfin : ElboimSly.regenSigma ν k < ⊤ := regenSigma_count_lt_top ν ht
   have ha' : ElboimSly.regenStart ν t = (ElboimSly.regenSigma ν k).toReal := rfl
@@ -94,14 +94,14 @@ theorem regen_agree_pos (hg : ∀ j, Good (ν j)) {t L : ℝ≥0}
     intro r hr
     have hr' : ENNReal.ofReal ((t : ℝ) + r) ≤ ElboimSly.cycThit ν t :=
       (ENNReal.ofReal_le_ofReal (by have : (r : ℝ) ≤ (s : ℝ) := hr; linarith)).trans hs
-    have h1 := le_cycHatThit_of_le_cycThit hg ht hLpos (s := (r : ℝ)) r.2 hr'
+    have h1 := le_cycHatThit_of_le_cycThit hg ht hLpos (s := (r : ℝ)) r.val_nonneg hr'
     have h2 : (((L + r : ℝ≥0)) : ℝ≥0∞) ≤ cycHatThit β
         (fun r => ElboimSly.cycWalk (ν k) 0 0 r) (L : ℝ) := by
       rw [← hLd] at h1
       rwa [← ENNReal.ofReal_coe_nnreal, NNReal.coe_add]
     have := hit_agree (hg k) hν' L hag r h2
     rwa [hLw]
-  have hLs := ofReal_add_le_treg hg ht hLpos (s := (s : ℝ)) s.2 hs
+  have hLs := ofReal_add_le_treg hg ht hLpos (s := (s : ℝ)) s.val_nonneg hs
   rw [← hLd] at hLs
   have hμ0 : Good (ν'.map (hitPhi (ElboimSly.regenWalk ν t) (L : ℝ))) := good_map_hitPhi hν' _ _
   -- the first piece of `W'` does not close before `s`
@@ -127,7 +127,7 @@ theorem regen_agree_pos (hg : ∀ j, Good (ν j)) {t L : ℝ≥0}
       (k := (j : ℤ)) (by rw [hrR]; push_cast; ring) h2
     have hr' : ENNReal.ofReal ((t : ℝ) + r) ≤ ElboimSly.cycThit ν t :=
       (ENNReal.ofReal_le_ofReal (by have : (r : ℝ) ≤ (s : ℝ) := hjs; linarith)).trans hs
-    have h4 := ofReal_add_le_treg hg ht hLpos (s := (r : ℝ)) r.2 hr'
+    have h4 := ofReal_add_le_treg hg ht hLpos (s := (r : ℝ)) r.val_nonneg hr'
     rw [← hLd] at h4
     have h5 : ENNReal.ofReal (r : ℝ) < ENNReal.ofReal ((L : ℝ) + r) :=
       (ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 (by
@@ -162,7 +162,7 @@ theorem regen_agree_zero (hg : ∀ j, Good (ν j)) {t : ℝ≥0}
       ElboimSly.cycWalk (ν (ElboimSly.regenCount ν t)) 0 0 (u : ℝ)) (s : ℝ≥0) :
     ElboimSly.regenWalk (seqCons μ0 ν (ElboimSly.regenCount ν t)) (s : ℝ) =
       ElboimSly.regenWalk ν ((t : ℝ) + s) - ElboimSly.regenWalk ν t := by
-  have ht : (0 : ℝ) ≤ t := t.2
+  have ht : (0 : ℝ) ≤ t := t.val_nonneg
   set k := ElboimSly.regenCount ν t with hk
   have hkfin : ElboimSly.regenSigma ν k < ⊤ := regenSigma_count_lt_top ν ht
   have hz : ElboimSly.regenWalk ν t = 0 := by
@@ -182,7 +182,7 @@ theorem regen_agree_zero (hg : ∀ j, Good (ν j)) {t : ℝ≥0}
         ElboimSly.cycWalk (ν (k + (j + 1))) 0 0 (u : ℝ)
       rw [show k + (j + 1) = k + 1 + j by omega]
   have hσ : (ElboimSly.regenSigma ν k).toReal = (t : ℝ) := hL.symm
-  rw [hc, regenWalk_shift ν k hkfin (s := (s : ℝ)) s.2, hσ, hz, sub_zero]
+  rw [hc, regenWalk_shift ν k hkfin (s := (s : ℝ)) s.val_nonneg, hσ, hz, sub_zero]
 
 end ElboimSly.Cyclic
 

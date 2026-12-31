@@ -27,7 +27,7 @@ def Config (n : ℕ) : Type := {p : Fin n → E2 // Function.Injective p}
 namespace Config
 
 /-- The underlying point map of a configuration. -/
-def pts {n : ℕ} (p : Config n) : Fin n → E2 := p.1
+def pts {n : ℕ} (p : Config n) : Fin n → E2 := p.val
 
 end Config
 
@@ -52,12 +52,12 @@ def toFun {n : ℕ} (s : Config n) : Fin n → E2 := s.pts
 @[simp] theorem toFun_apply {n : ℕ} (s : Config n) (i : Fin n) : s.toFun i = s.pts i := rfl
 
 /-- The point map of a configuration is injective. -/
-theorem injective {n : ℕ} (s : Config n) : Function.Injective s.pts := s.2
+theorem injective {n : ℕ} (s : Config n) : Function.Injective s.pts := s.property
 
 /-- **Injectivity accessor for a configuration.** A configuration `s : Config n` bundles a site
 map `s.pts` together with a proof that it is injective; this exposes that proof under the name
 `injective_pts`, matching the requested configuration API. -/
-theorem injective_pts {n : ℕ} (s : Config n) : Function.Injective s.pts := s.2
+theorem injective_pts {n : ℕ} (s : Config n) : Function.Injective s.pts := s.property
 
 /-- The projection `Config.pts` is continuous for the induced topology (the induced-topology
 domain theorem). -/

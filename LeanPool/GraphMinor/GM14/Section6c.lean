@@ -47,21 +47,21 @@ theorem IsLineWithEnds.subset_closure_sdiff_pair {L : Set S} {a b : S}
   rw [mem_closure_iff]
   intro U hU hxU
   let t : 𝕀 := f.symm ⟨x, hxL⟩
-  have ht : (f t).1 = x := congrArg Subtype.val (f.apply_symm_apply ⟨x, hxL⟩)
-  have hcont : Continuous (fun s : 𝕀 => (f s).1) := continuous_subtype_val.comp f.continuous
-  have hOpen_pre : IsOpen ((fun s : 𝕀 => (f s).1) ⁻¹' U) := hU.preimage hcont
-  have ht_pre : t ∈ (fun s : 𝕀 => (f s).1) ⁻¹' U := by simp [ht, hxU]
+  have ht : (f t).val = x := congrArg Subtype.val (f.apply_symm_apply ⟨x, hxL⟩)
+  have hcont : Continuous (fun s : 𝕀 => (f s).val) := continuous_subtypeVal.comp f.continuous
+  have hOpen_pre : IsOpen ((fun s : 𝕀 => (f s).val) ⁻¹' U) := hU.preimage hcont
+  have ht_pre : t ∈ (fun s : 𝕀 => (f s).val) ⁻¹' U := by simp [ht, hxU]
   obtain ⟨V, hV_open, hV_eq⟩ := isOpen_induced_iff.mp hOpen_pre
-  have htV : t.1 ∈ V := by
+  have htV : t.val ∈ V := by
     have : t ∈ Subtype.val ⁻¹' V := hV_eq ▸ ht_pre
     exact this
-  have ht_cl : t.1 ∈ closure (Ioo (0 : ℝ) 1) := by
+  have ht_cl : t.val ∈ closure (Ioo (0 : ℝ) 1) := by
     rw [closure_Ioo (zero_ne_one' ℝ)]
-    exact t.2
+    exact t.property
   obtain ⟨r, hrV, hr_Ioo⟩ := mem_closure_iff.mp ht_cl V hV_open htV
   let s : 𝕀 := ⟨r, hr_Ioo.1.le, hr_Ioo.2.le⟩
-  have hs_pre : s ∈ (fun s : 𝕀 => (f s).1) ⁻¹' U := hV_eq ▸ hrV
-  refine ⟨(f s).1, hs_pre, (f s).2, ?_⟩
+  have hs_pre : s ∈ (fun s : 𝕀 => (f s).val) ⁻¹' U := hV_eq ▸ hrV
+  refine ⟨(f s).val, hs_pre, (f s).property, ?_⟩
   rintro (h1 | h2)
   · have : s = 0 := f.injective (Subtype.ext (h1.trans hf0.symm))
     exact hr_Ioo.1.ne (congrArg Subtype.val this).symm
@@ -107,11 +107,11 @@ private theorem two_le_ncard_inter_subBd (hS : IsClosedSurface S) {F Λ : Set S}
       exact h_empty
     obtain ⟨φ⟩ := hF
     have hF_pre : IsPreconnected F := by
-      have hEq : F = (fun w : Circle => (φ w).1) '' univ := by
+      have hEq : F = (fun w : Circle => (φ w).val) '' univ := by
         ext x
-        exact ⟨fun hx => ⟨φ.symm ⟨x, hx⟩, trivial, by simp⟩, fun ⟨w, _, hw⟩ => hw ▸ (φ w).2⟩
+        exact ⟨fun hx => ⟨φ.symm ⟨x, hx⟩, trivial, by simp⟩, fun ⟨w, _, hw⟩ => hw ▸ (φ w).property⟩
       rw [hEq]
-      exact isPreconnected_univ.image _ (continuous_subtype_val.comp φ.continuous).continuousOn
+      exact isPreconnected_univ.image _ (continuous_subtypeVal.comp φ.continuous).continuousOn
     rcases subset_or_disjoint_of_frontier isClosed_closure hF_pre hdis_fr with hsub | hdis
     · exact hx₂_out (hsub hx₂F)
     · exact disjoint_left.mp hdis hx₁F (subset_closure hx₁Λ)

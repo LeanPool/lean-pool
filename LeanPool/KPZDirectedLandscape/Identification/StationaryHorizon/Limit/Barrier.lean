@@ -200,7 +200,7 @@ theorem rows_one_point_tail :
         (W : Fin (n + 1) → Ω → C(ℝ, ℝ)), (∀ i, IsTwoSidedBrownianReal (W i) μ) →
         iIndepFun W μ → ∀ (T : ℝ≥0), 0 < T → ∀ m : ℝ, 0 ≤ m →
         μ.real {ω | m * (Real.sqrt (T : ℝ) * (n + 1 : ℝ) ^ (-(1 : ℝ) / 6)) ≤
-          |lastPassage (fun i => W i ω) (horizontalInterval T T.2) -
+          |lastPassage (fun i => W i ω) (horizontalInterval T T.val_nonneg) -
             2 * Real.sqrt ((n + 1 : ℝ) * (T : ℝ))|} ≤
           K * Real.exp (-c * m ^ ((3 : ℝ) / 2)) := by
   obtain ⟨K, c, hK, hc, ht⟩ := brownian_actual_rows_one_point_tail

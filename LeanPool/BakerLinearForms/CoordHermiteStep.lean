@@ -102,8 +102,8 @@ lemma slice_step {g : (ι → ℂ) → ℂ} (hg : ContDiff ℂ ω g) (i : ι) {E
     rw [T, hb ρ hρ, eval_finsetSum]
     refine Finset.sum_congr rfl fun x _ => ?_
     rw [eval_mul, eval_C, hjet x.1 x.2 ?_, iteratedDeriv_slice]
-    rw [Multiset.count_nsmul, Multiset.count_eq_one_of_mem E.nodup x.1.2, mul_one]
-    exact x.2.2
+    rw [Multiset.count_nsmul, Multiset.count_eq_one_of_mem E.nodup x.1.property, mul_one]
+    exact x.2.isLt
   obtain ⟨h1, h2⟩ := hbd (z i) (mem_closedBall_zero_iff.mpr ((norm_le_pi_norm z i).trans hz))
   refine ⟨q (z i), ?_, hT ▸ h1, h2⟩
   have h := hdiv (z i)
@@ -186,6 +186,6 @@ theorem coord_hermite_step {ι : Type*} [Fintype ι] [DecidableEq ι]
         fun j hj => by obtain ⟨t, rfl⟩ := List.mem_ofFn.mp hj; exact hv t]
     refine Finset.sum_eq_zero fun x _ => ?_
     rw [← pdList_replicate, ← pdList_append, ← List.ofFn_const, ← List.ofFn_fin_append,
-      pdList_ofFn hgC, hvan x.1 x.1.2 x.2 x.2.2, zero_mul]
+      pdList_ofFn hgC, hvan x.1 x.1.property x.2 x.2.isLt, zero_mul]
 
 end BakerLinearForms.Transcendence

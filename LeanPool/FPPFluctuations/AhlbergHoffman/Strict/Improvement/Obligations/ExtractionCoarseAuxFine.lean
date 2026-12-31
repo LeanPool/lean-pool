@@ -29,11 +29,11 @@ namespace AhlbergHoffman.Strict.Improvement.ExtractionCoarseAux
 
 
 /-- The endpoints of the maximal contact segment are extreme points of the unit ball. -/
-theorem extreme_of_contact (μ : PlaneNorm) (h : Plane →L[ℝ] ℝ) (hdom : ∀ x, h x ≤ μ.1 x) (a b :
+theorem extreme_of_contact (μ : PlaneNorm) (h : Plane →L[ℝ] ℝ) (hdom : ∀ x, h x ≤ μ.val x) (a b :
   Plane)
-    (hab : a ≠ b) (hc : {x : Plane | μ.1 x ≤ 1 ∧ h x = 1} = segment ℝ a b) :
-    a ∈ ({z : Plane | μ.1 z ≤ 1}).extremePoints ℝ := by
-  have haK : a ∈ {x : Plane | μ.1 x ≤ 1 ∧ h x = 1} := by
+    (hab : a ≠ b) (hc : {x : Plane | μ.val x ≤ 1 ∧ h x = 1} = segment ℝ a b) :
+    a ∈ ({z : Plane | μ.val z ≤ 1}).extremePoints ℝ := by
+  have haK : a ∈ {x : Plane | μ.val x ≤ 1 ∧ h x = 1} := by
     rw [hc]; exact left_mem_segment ℝ a b
   refine ⟨haK.1, ?_⟩
   intro x₁ hx₁ x₂ hx₂ hseg
@@ -86,7 +86,7 @@ theorem extreme_of_contact (μ : PlaneNorm) (h : Plane →L[ℝ] ℝ) (hdom : �
   rw [e1, hq1]; simp
 
 theorem flat_extreme (μ : PlaneNorm) (f : FlatFace μ) (e : Plane) (he : e = f.a ∨ e = f.b) :
-    e ∈ ({z : Plane | μ.1 z ≤ 1}).extremePoints ℝ := by
+    e ∈ ({z : Plane | μ.val z ≤ 1}).extremePoints ℝ := by
   rcases he with rfl | rfl
   · exact extreme_of_contact μ f.h f.dominated f.a f.b f.a_ne_b f.contact_eq
   · refine extreme_of_contact μ f.h f.dominated f.b f.a f.a_ne_b.symm ?_
@@ -140,14 +140,14 @@ theorem maxMarkedCells_mono {μ : PlaneNorm} {f : FlatFace μ} (g : RoadGeometry
 
 open Classical in
 theorem extreme_modulus' (μ : PlaneNorm) (a : Plane)
-    (ha : a ∈ Set.extremePoints ℝ {z : Plane | μ.1 z ≤ 1})
-    (U : Set Plane) (hU : ∃ V : Set Plane, IsOpen V ∧ U = V ∩ {z : Plane | μ.1 z = 1}) (haU : a ∈
+    (ha : a ∈ Set.extremePoints ℝ {z : Plane | μ.val z ≤ 1})
+    (U : Set Plane) (hU : ∃ V : Set Plane, IsOpen V ∧ U = V ∩ {z : Plane | μ.val z = 1}) (haU : a ∈
       U) :
     ∃ ω : ℝ → ℝ≥0∞, Tendsto ω (𝓝[≥] 0) (𝓝 0) ∧
       ∀ (N d₀ : ℝ), 0 < N → 0 ≤ d₀ → d₀ < 1 / 2 → ∀ (m : ℕ) (z : Fin m → Plane),
-        ‖(∑ i, z i) - N • a‖ ≤ d₀ * N → |(∑ i, μ.1 (z i)) - N| ≤ d₀ * N →
-          ENNReal.ofReal (∑ i ∈ Finset.univ.filter (fun i => z i ≠ 0 ∧ (μ.1 (z i))⁻¹ • z i ∉ U),
-            μ.1 (z i)) ≤
+        ‖(∑ i, z i) - N • a‖ ≤ d₀ * N → |(∑ i, μ.val (z i)) - N| ≤ d₀ * N →
+          ENNReal.ofReal (∑ i ∈ Finset.univ.filter (fun i => z i ≠ 0 ∧ (μ.val (z i))⁻¹ • z i ∉ U),
+            μ.val (z i)) ≤
             ENNReal.ofReal ((1 + d₀) * N) * ω (2 * (1 + ‖a‖) * d₀) := by
   have hem := extreme_modulus μ a ha U hU haU
   exact ⟨_, hem.1, hem.2⟩
@@ -236,17 +236,17 @@ theorem kappa_bounds (s ε : ℝ) (hs0 : 0 < s) (hs1 : s < 1 / 4) (hε0 : 0 ≤ 
   linarith
 
 theorem good_incr {μ : PlaneNorm} {f : FlatFace μ} (g : RoadGeometry f) (U : Set Plane) (ε_f η : ℝ)
-    (hdirg : ∀ z : Plane, z ≠ 0 → (μ.1 z)⁻¹ • z ∈ U →
+    (hdirg : ∀ z : Plane, z ≠ 0 → (μ.val z)⁻¹ • z ∈ U →
       0 ≤ uyCoord g z 0 ∧ |uyCoord g z 1| ≤ ε_f * uyCoord g z 0 ∧
-        ε_f * uyCoord g z 0 ≤ (1 / 2) * η * rowSpacing g * μ.1 z ∧ 0 ≤ abCoord g z 0 ∧
+        ε_f * uyCoord g z 0 ≤ (1 / 2) * η * rowSpacing g * μ.val z ∧ 0 ≤ abCoord g z 0 ∧
         |abCoord g z 1| ≤ ((g.s : ℝ) + (1 - (g.s : ℝ) ^ 2) * ε_f) * abCoord g z 0)
-    (w : Plane) (hw : ¬ (w ≠ 0 ∧ (μ.1 w)⁻¹ • w ∉ U)) :
+    (w : Plane) (hw : ¬ (w ≠ 0 ∧ (μ.val w)⁻¹ • w ∉ U)) :
     0 ≤ abCoord g w 0 ∧ |abCoord g w 1| ≤ ((g.s : ℝ) + (1 - (g.s : ℝ) ^ 2) * ε_f) * abCoord g w 0 ∧
-      |uyCoord g w 1| ≤ (1 / 2) * η * rowSpacing g * μ.1 w := by
+      |uyCoord g w 1| ≤ (1 / 2) * η * rowSpacing g * μ.val w := by
   by_cases h0 : w = 0
   · subst h0
     simp [abCoord, uyCoord]
-  · have hU : (μ.1 w)⁻¹ • w ∈ U := by
+  · have hU : (μ.val w)⁻¹ • w ∈ U := by
       by_contra hc
       exact hw ⟨h0, hc⟩
     obtain ⟨h1, h2, h3, h4, h5⟩ := hdirg w h0 hU
@@ -272,12 +272,13 @@ theorem fine_part (μ : PlaneNorm) (f : FlatFace μ) (e e' : Plane)
                   (∀ i, incr i = (1 / (n : ℝ)) • (toPlane (if i < rf then γ.support.getD (mf (i +
                     1)) 0 else z) -
                     toPlane (γ.support.getD (mf i) 0))) ∧
-                  (Bf ⊆ Finset.range (rf + 1) ∧ (Bf.card : ℝ) ≤ ε n * Nn ∧ ∑ i ∈ Bf, μ.1 (incr i) ≤
+                  (Bf ⊆ Finset.range (rf + 1) ∧ (Bf.card : ℝ) ≤ ε n * Nn ∧
+                      ∑ i ∈ Bf, μ.val (incr i) ≤
                     ε n * Nn ∧
-                    ∑ i ∈ Finset.range (rf + 1), μ.1 (incr i) ≤ 2 * Nn ∧ 0 ≤ κ ∧ κ ≤ 1 / 2 ∧
+                    ∑ i ∈ Finset.range (rf + 1), μ.val (incr i) ≤ 2 * Nn ∧ 0 ≤ κ ∧ κ ≤ 1 / 2 ∧
                     ∀ i, i ≤ rf → i ∉ Bf → 0 ≤ abCoord g (incr i) 0 ∧
                       |abCoord g (incr i) 1| ≤ κ * abCoord g (incr i) 0 ∧
-                      |uyCoord g (incr i) 1| ≤ (1 / 2) * η * rowSpacing g * μ.1 (incr i)) := by
+                      |uyCoord g (incr i) 1| ≤ (1 / 2) * η * rowSpacing g * μ.val (incr i)) := by
   classical
   obtain ⟨δ₀, hδ₀, hdn⟩ := directionNeighborhood μ f e e' hee
   refine ⟨δ₀, hδ₀, ?_⟩
@@ -372,8 +373,9 @@ theorem fine_part (μ : PlaneNorm) (f : FlatFace μ) (e e' : Plane)
   -- sums over `Fin` versus `range`
   have hfin1 : ∑ i : Fin (rf + 1), incr (i : ℕ) = ∑ i ∈ Finset.range (rf + 1), incr i :=
     Fin.sum_univ_eq_sum_range incr (rf + 1)
-  have hfin2 : ∑ i : Fin (rf + 1), μ.1 (incr (i : ℕ)) = ∑ i ∈ Finset.range (rf + 1), μ.1 (incr i) :=
-    Fin.sum_univ_eq_sum_range (fun i => μ.1 (incr i)) (rf + 1)
+  have hfin2 : ∑ i : Fin (rf + 1), μ.val (incr (i : ℕ)) = ∑ i ∈ Finset.range (rf +
+      1), μ.val (incr i) :=
+    Fin.sum_univ_eq_sum_range (fun i => μ.val (incr i)) (rf + 1)
   have hmain := hsum (Nn : ℝ) (dn n) hNpos (hdn0 n) hdn2 (rf + 1) (fun i : Fin (rf + 1) =>
     incr (i : ℕ))
     (by
@@ -381,31 +383,32 @@ theorem fine_part (μ : PlaneNorm) (f : FlatFace μ) (e e' : Plane)
       rw [hfin1]
       exact hsumv.trans hdNn)
     (by
-      show |(∑ i : Fin (rf + 1), μ.1 (incr (i : ℕ))) - (Nn : ℝ)| ≤ dn n * (Nn : ℝ)
+      show |(∑ i : Fin (rf + 1), μ.val (incr (i : ℕ))) - (Nn : ℝ)| ≤ dn n * (Nn : ℝ)
       rw [hfin2]
       exact hsumμ.trans hdNn)
   set Bf : Finset ℕ := (Finset.range (rf + 1)).filter
-    (fun i => incr i ≠ 0 ∧ (μ.1 (incr i))⁻¹ • incr i ∉ U) with hBf
+    (fun i => incr i ≠ 0 ∧ (μ.val (incr i))⁻¹ • incr i ∉ U) with hBf
   have hM : ∑ i ∈ Finset.univ.filter (fun i : Fin (rf + 1) =>
       (fun i : Fin (rf + 1) => incr (i : ℕ)) i ≠ 0 ∧
-        (μ.1 ((fun i : Fin (rf + 1) => incr (i : ℕ)) i))⁻¹ • (fun i : Fin (rf + 1) => incr (i : ℕ))
+        (μ.val ((fun i : Fin (rf + 1) => incr (i : ℕ)) i))⁻¹ • (fun i : Fin (rf +
+            1) => incr (i : ℕ))
           i ∉ U),
-      μ.1 ((fun i : Fin (rf + 1) => incr (i : ℕ)) i) = ∑ i ∈ Bf, μ.1 (incr i) :=
-    sum_fin_filter (fun i => μ.1 (incr i)) (fun i => incr i ≠ 0 ∧ (μ.1 (incr i))⁻¹ • incr i ∉ U)
+      μ.val ((fun i : Fin (rf + 1) => incr (i : ℕ)) i) = ∑ i ∈ Bf, μ.val (incr i) :=
+    sum_fin_filter (fun i => μ.val (incr i)) (fun i => incr i ≠ 0 ∧ (μ.val (incr i))⁻¹ • incr i ∉ U)
       (rf + 1)
   rw [hM] at hmain
   have hdn1 := hdn0 n
-  have hMle : ∑ i ∈ Bf, μ.1 (incr i) ≤ (1 + dn n) * (Nn : ℝ) * (W n).toReal :=
+  have hMle : ∑ i ∈ Bf, μ.val (incr i) ≤ (1 + dn n) * (Nn : ℝ) * (W n).toReal :=
     mass_le _ _ (W n) (by positivity) hWtop hmain
-  have hM0 : 0 ≤ ∑ i ∈ Bf, μ.1 (incr i) := Finset.sum_nonneg fun i _ => apply_nonneg _ _
+  have hM0 : 0 ≤ ∑ i ∈ Bf, μ.val (incr i) := Finset.sum_nonneg fun i _ => apply_nonneg _ _
   have hcp : 0 < c_μ * ϱ := mul_pos hcμ hϱ
-  have hcard := card_bad_le rf (fun i => μ.1 (incr i)) Bf (Finset.filter_subset _ _)
+  have hcard := card_bad_le rf (fun i => μ.val (incr i)) Bf (Finset.filter_subset _ _)
     (fun i => apply_nonneg _ _) (c_μ * ϱ) hcp (fun i hi => by simpa [mul_comm] using hμ i hi)
   have hWr0 : 0 ≤ (W n).toReal := ENNReal.toReal_nonneg
   have hPnn : 0 ≤ (1 + dn n) * (W n).toReal * (Nn : ℝ) := by positivity
   have hone : 1 ≤ (Nn : ℝ) / (n : ℝ) ^ 2 := by
     rw [le_div_iff₀ (by positivity)]; linarith
-  have hMle' : ∑ i ∈ Bf, μ.1 (incr i) ≤ (1 + dn n) * (W n).toReal * (Nn : ℝ) := by
+  have hMle' : ∑ i ∈ Bf, μ.val (incr i) ≤ (1 + dn n) * (W n).toReal * (Nn : ℝ) := by
     have := hMle
     calc _ ≤ _ := this
       _ = _ := by ring
@@ -427,7 +430,7 @@ theorem fine_part (μ : PlaneNorm) (f : FlatFace μ) (e e' : Plane)
   · exact (kappa_bounds (g.s : ℝ) ε_f hs0 hs1 hεf0.le hεf1).1
   · exact (kappa_bounds (g.s : ℝ) ε_f hs0 hs1 hεf0.le hεf1).2
   · intro i hi hiB
-    have hw : ¬ (incr i ≠ 0 ∧ (μ.1 (incr i))⁻¹ • incr i ∉ U) := by
+    have hw : ¬ (incr i ≠ 0 ∧ (μ.val (incr i))⁻¹ • incr i ∉ U) := by
       intro hcon
       exact hiB (Finset.mem_filter.2 ⟨Finset.mem_range.2 (Nat.lt_succ_of_le hi), hcon⟩)
     exact (fun ⟨a, b, c⟩ => ⟨a, b, c⟩) (good_incr g U ε_f η hdirg (incr i) hw)

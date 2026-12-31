@@ -43,12 +43,12 @@ their singleton odometers have no slope.
 def SubtileLatticeAdjacent (C₀ Cᵢ : BandCircle) (T₀ Tᵢ : ProtoTile)
     (h₀ hᵢ : PartialOdometer) : Prop :=
 -- BODY
-  TileOdometer C₀.1.1 T₀ h₀ ∧ TileOdometer Cᵢ.1.1 Tᵢ hᵢ ∧
+  TileOdometer C₀.val.val T₀ h₀ ∧ TileOdometer Cᵢ.val.val Tᵢ hᵢ ∧
     ∃ p₀ pᵢ : ℝ × ℝ,
       PartialOdometerSlope h₀ = some p₀ ∧
       PartialOdometerSlope hᵢ = some pᵢ ∧
       ∃ q : Fin 4 → CircleCoordinates, ∃ i : Fin 3, ∃ s : Fin 4,
-        ProperBandQuadruple q ∧ q 0 = C₀.1.1 ∧ q i.succ = Cᵢ.1.1 ∧
+        ProperBandQuadruple q ∧ q 0 = C₀.val.val ∧ q i.succ = Cᵢ.val.val ∧
         TileCentroid Tᵢ - TileCentroid T₀ =
           (1 / 2 : ℝ) • GaussianRealPoint
             ((⟨0, 1⟩ : GaussianInt) ^ s.val *

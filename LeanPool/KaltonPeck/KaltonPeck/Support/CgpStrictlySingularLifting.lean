@@ -471,7 +471,7 @@ theorem canonical_isStrictlySingular_of_inclusion_of_quotient
   have hFv (n : ℕ) : F (vt n) = 0 := by
     dsimp only [F]
     rw [ContinuousLinearMap.comp_apply, hJv]
-    apply Subtype.ext
+    apply lp.ext
     funext j
     rw [canonicalL2Quotient_apply, canonicalL2Inclusion_coordinates]
     rfl

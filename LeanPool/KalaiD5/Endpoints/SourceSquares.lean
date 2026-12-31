@@ -51,14 +51,14 @@ of type `A = Δ₃ × Δ₁`. For `X` centred at `0` both facets of `π` then ha
 (`CentralAt.isSourcePair_mk_iff`). -/
 def IsSourcePair (π : AntipodalPairs X 5) : Prop :=
   ∃ F : {F : Face X // F.rank = 5}, Quotient.mk _ F = π ∧
-    CombEquiv (F.1 : Set E) (simplexModel 3 ×ˢ simplexModel 1)
+    CombEquiv (F.val : Set E) (simplexModel 3 ×ˢ simplexModel 1)
 
 /-- **Source squares (b)**: the facet pair `π` *contains* the orbit `σ` of `2`-faces, and
 `σ` is a square orbit: some lift `C` of `σ` with four vertices lies in some facet `F` of `π`. -/
 def SquareIn (σ : AntipodalPairs X 3) (π : AntipodalPairs X 5) : Prop :=
   ∃ C : {C : Face X // C.rank = 3}, ∃ F : {F : Face X // F.rank = 5},
-    Quotient.mk _ C = σ ∧ Quotient.mk _ F = π ∧ (extremePoints ℝ (C.1 : Set E)).ncard = 4 ∧
-      C.1 ≤ F.1
+    Quotient.mk _ C = σ ∧ Quotient.mk _ F = π ∧ (extremePoints ℝ (C.val : Set E)).ncard = 4 ∧
+      C.val ≤ F.val
 
 /-- **Source squares (b)**: the source-square orbits `𝒪` of a selection `𝒜`: the square
 orbits contained in some selected pair. -/
@@ -87,7 +87,7 @@ noncomputable def facetMult (X Y : Set E) : ℕ :=
 (the chosen representative `Quotient.out σ`; independent of the lift by
 `CentralAt.orbitFacetMult_mk`). -/
 noncomputable def orbitFacetMult (σ : AntipodalPairs X 3) : ℕ :=
-  facetMult X ((Quotient.out σ).1 : Set E)
+  facetMult X ((Quotient.out σ).val : Set E)
 
 /-- **Source squares (c)**: `V_𝒮 = 2 ∑_{σ ∈ 𝒪, q_σ ≥ 4} (q_σ - 3)`, in `ℤ`. -/
 noncomputable def sourceSquareDefect (𝒜 : Set (AntipodalPairs X 5)) : ℤ :=
@@ -120,7 +120,7 @@ private theorem rank_negFace (hc : CentralAt 0 X) (G : Face X) : (negFace hc G).
 /-- The antipode of a face of rank `k`, as a member of `{G : Face X // G.rank = k}`. -/
 private def negRk (hc : CentralAt 0 X) {k : ℕ} (G : {G : Face X // G.rank = k}) :
     {G : Face X // G.rank = k} :=
-  ⟨negFace hc G.1, (rank_negFace hc G.1).trans G.2⟩
+  ⟨negFace hc G.val, (rank_negFace hc G.val).trans G.property⟩
 
 private theorem mk_negRk (hc : CentralAt 0 X) {k : ℕ} (G : {G : Face X // G.rank = k}) :
     (Quotient.mk (antipodalSetoid X k) (negRk hc G)) = Quotient.mk _ G :=
@@ -129,7 +129,7 @@ private theorem mk_negRk (hc : CentralAt 0 X) {k : ℕ} (G : {G : Face X // G.ra
 /-- Two members of the same antipodal pair are equal or antipodal as sets. -/
 private theorem coe_eq_or_eq_neg {k : ℕ} {G H : {G : Face X // G.rank = k}}
     (h : Quotient.mk (antipodalSetoid X k) G = Quotient.mk _ H) :
-    (G.1 : Set E) = H.1 ∨ (G.1 : Set E) = -(H.1 : Set E) :=
+    (G.val : Set E) = H.val ∨ (G.val : Set E) = -(H.val : Set E) :=
   Quotient.exact h.symm
 
 /-- **Source squares (c)**: `q_{-Y} = q_Y`: `H ↦ -H` maps the facets containing `Y` onto
@@ -142,7 +142,7 @@ theorem facetMult_neg (hc : CentralAt 0 X) (Y : Set E) : facetMult X (-Y) = face
 
 /-- `q_σ` is the number of facets containing any lift `C` of `σ`. -/
 theorem orbitFacetMult_mk (hc : CentralAt 0 X) (C : {C : Face X // C.rank = 3}) :
-    orbitFacetMult (Quotient.mk _ C) = facetMult X (C.1 : Set E) := by
+    orbitFacetMult (Quotient.mk _ C) = facetMult X (C.val : Set E) := by
   unfold orbitFacetMult
   rcases coe_eq_or_eq_neg (Quotient.out_eq (Quotient.mk (antipodalSetoid X 3) C)) with h | h
   · rw [h]
@@ -154,7 +154,7 @@ negation is an injective linear map, so `-F` has the type of `F`. The hypothesis
 `antipodalSetoid`). -/
 theorem isSourcePair_mk_iff (F : {F : Face X // F.rank = 5}) :
     IsSourcePair (Quotient.mk _ F) ↔
-      CombEquiv (F.1 : Set E) (simplexModel 3 ×ˢ simplexModel 1) := by
+      CombEquiv (F.val : Set E) (simplexModel 3 ×ˢ simplexModel 1) := by
   refine ⟨fun ⟨G, hG, hA⟩ ↦ ?_, fun hA ↦ ⟨F, rfl, hA⟩⟩
   rcases coe_eq_or_eq_neg hG.symm with h | h
   · rwa [h]
@@ -179,10 +179,10 @@ private theorem ncard_extremePoints_neg (C : Set E) :
 /-- The squares of a facet `F`, read as faces of the polytope `F`, map to the square orbits of
 `X` contained in `{F, -F}`. -/
 private def squareOrbit (F : {F : Face X // F.rank = 5})
-    (C : {C : Face (F.1 : Set E) // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4}) :
+    (C : {C : Face (F.val : Set E) // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4}) :
     {σ : AntipodalPairs X 3 // SquareIn σ (Quotient.mk _ F)} :=
-  ⟨Quotient.mk _ ⟨F.1.ofFace C.1, C.2.1⟩,
-    ⟨_, F, rfl, rfl, C.2.2, C.1.isFaceOf.isExtreme.subset⟩⟩
+  ⟨Quotient.mk _ ⟨F.val.ofFace C.val, C.property.1⟩,
+    ⟨_, F, rfl, rfl, C.property.2, C.val.isFaceOf.isExtreme.subset⟩⟩
 
 /-- **Source square (a)**: a source pair `π = {F, -F}` contains exactly six square orbits.
 `C ↦ {C, -C}` is a bijection from the six squares of `F` (product type faces (b)) onto the
@@ -194,30 +194,30 @@ theorem natCard_squareIn (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralA
   obtain ⟨F, rfl, hA⟩ := hπ
   have hd : finrank ℝ (vectorSpan ℝ X) = 5 := by
     rw [← direction_affineSpan, hfull, AffineSubspace.direction_top, finrank_top, h5]
-  have hFX := F.1.coe_ne_of_rank_eq_finrank (F.2.trans hd.symm) (by omega)
-  rw [← (CombEquiv.typeA_faces (F.1.isFaceOf.polytopeSet hX) hA).2.2.1.2]
+  have hFX := F.val.coe_ne_of_rank_eq_finrank (F.property.trans hd.symm) (by omega)
+  rw [← (CombEquiv.typeA_faces (F.val.isFaceOf.polytopeSet hX) hA).2.2.1.2]
   refine (Nat.card_eq_of_bijective (squareOrbit F) ⟨fun C C' h ↦ ?_, ?_⟩).symm
   · rcases coe_eq_or_eq_neg (congrArg Subtype.val h) with h' | h'
     · exact Subtype.ext (SetLike.coe_injective h')
-    · refine absurd ?_ (not_neg_subset hc hFX (C'.1.nonempty_of_rank_eq_add_one C'.2.1)
-        C'.1.isFaceOf.isExtreme.subset)
-      rw [← show ((C.1 : Set E)) = -((C'.1 : Set E)) from h']
-      exact C.1.isFaceOf.isExtreme.subset
+    · refine absurd ?_ (not_neg_subset hc hFX (C'.val.nonempty_of_rank_eq_add_one C'.property.1)
+        C'.val.isFaceOf.isExtreme.subset)
+      rw [← show ((C.val : Set E)) = -((C'.val : Set E)) from h']
+      exact C.val.isFaceOf.isExtreme.subset
   · rintro ⟨σ, C', F', rfl, hF', h4, hle⟩
     -- a lift of `σ` contained in `F`: `C'` itself, or `-C'` if `C' ⊆ -F`
     obtain ⟨D, hD, hDF, hD4⟩ : ∃ D : {C : Face X // C.rank = 3},
-        Quotient.mk (antipodalSetoid X 3) D = Quotient.mk _ C' ∧ (D.1 : Set E) ⊆ F.1 ∧
-          (extremePoints ℝ (D.1 : Set E)).ncard = 4 := by
+        Quotient.mk (antipodalSetoid X 3) D = Quotient.mk _ C' ∧ (D.val : Set E) ⊆ F.val ∧
+          (extremePoints ℝ (D.val : Set E)).ncard = 4 := by
       rcases coe_eq_or_eq_neg hF' with h | h
       · exact ⟨C', rfl, h ▸ hle, h4⟩
       · refine ⟨negRk hc C', mk_negRk hc C', ?_, ?_⟩
-        · change -(C'.1 : Set E) ⊆ F.1
-          rw [← neg_neg (F.1 : Set E), Set.neg_subset_neg, ← h]
+        · change -(C'.val : Set E) ⊆ F.val
+          rw [← neg_neg (F.val : Set E), Set.neg_subset_neg, ← h]
           exact hle
-        · change (extremePoints ℝ (-(C'.1 : Set E))).ncard = 4
+        · change (extremePoints ℝ (-(C'.val : Set E))).ncard = 4
           rw [ncard_extremePoints_neg, h4]
-    obtain ⟨D', hD'⟩ := Face.exists_ofFace_eq F.1 D.1 hDF
-    refine ⟨⟨D', by rw [← Face.rank_ofFace, hD', D.2], by rw [← Face.coe_ofFace, hD', hD4]⟩,
+    obtain ⟨D', hD'⟩ := Face.exists_ofFace_eq F.val D.val hDF
+    refine ⟨⟨D', by rw [← Face.rank_ofFace, hD', D.property], by rw [← Face.coe_ofFace, hD', hD4]⟩,
       Subtype.ext ((congrArg (Quotient.mk (antipodalSetoid X 3)) (Subtype.ext hD')).trans hD)⟩
 
 /-- The antipodal pairs of faces of rank `k` of a polytope are finitely many. -/
@@ -270,18 +270,18 @@ theorem squareMult_le_orbitFacetMult (hX : PolytopeSet X) (hc : CentralAt 0 X)
     (𝒜 : Set (AntipodalPairs X 5)) (σ : AntipodalPairs X 3) :
     squareMult 𝒜 σ ≤ orbitFacetMult σ := by
   have := hX.finite_face
-  let f : {H : Face X // ((Quotient.out σ).1 : Set E) ⊆ (H : Set E) ∧ H.rank = 5} →
-      AntipodalPairs X 5 := fun H ↦ Quotient.mk _ ⟨H.1, H.2.2⟩
+  let f : {H : Face X // ((Quotient.out σ).val : Set E) ⊆ (H : Set E) ∧ H.rank = 5} →
+      AntipodalPairs X 5 := fun H ↦ Quotient.mk _ ⟨H.val, H.property.2⟩
   have hsub : {π | π ∈ 𝒜 ∧ SquareIn σ π} ⊆ range f := by
     rintro π ⟨-, C', F', hC', rfl, -, hle⟩
     rw [← Quotient.out_eq σ] at hC'
     rcases coe_eq_or_eq_neg hC' with h | h
-    · exact ⟨⟨F'.1, h ▸ hle, F'.2⟩, rfl⟩
-    · refine ⟨⟨negFace hc F'.1, ?_, (rank_negFace hc F'.1).trans F'.2⟩, mk_negRk hc F'⟩
+    · exact ⟨⟨F'.val, h ▸ hle, F'.property⟩, rfl⟩
+    · refine ⟨⟨negFace hc F'.val, ?_, (rank_negFace hc F'.val).trans F'.property⟩, mk_negRk hc F'⟩
       rw [coe_negFace, ← Set.neg_subset_neg, neg_neg, ← h]
       exact hle
   calc squareMult 𝒜 σ ≤ (range f).ncard := Set.ncard_le_ncard hsub (Set.toFinite _)
-    _ ≤ (univ : Set {H : Face X // ((Quotient.out σ).1 : Set E) ⊆ (H : Set E) ∧
+    _ ≤ (univ : Set {H : Face X // ((Quotient.out σ).val : Set E) ⊆ (H : Set E) ∧
           H.rank = 5}).ncard := by
         rw [← Set.image_univ]
         exact Set.ncard_image_le (Set.toFinite _)
@@ -336,7 +336,7 @@ twice the sum over the orbits of `2`-faces of `(f₀ - 3)(q - 3)`
 (cnt V (b)), and the term of a square orbit is `q_σ - 3`. -/
 theorem two_mul_finsum_le_polygonDefect (hX : PolytopeSet X) (hfull : FullDim X)
     (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5) (𝒯 : Set (AntipodalPairs X 3))
-    (h𝒯 : ∀ σ ∈ 𝒯, ∃ C, Quotient.mk _ C = σ ∧ (extremePoints ℝ (C.1 : Set E)).ncard = 4) :
+    (h𝒯 : ∀ σ ∈ 𝒯, ∃ C, Quotient.mk _ C = σ ∧ (extremePoints ℝ (C.val : Set E)).ncard = 4) :
     0 ≤ 2 * ∑ᶠ σ ∈ 𝒯, ((orbitFacetMult σ : ℤ) - 3) ∧
       2 * ∑ᶠ σ ∈ 𝒯, ((orbitFacetMult σ : ℤ) - 3) ≤ polygonDefect X := by
   classical
@@ -351,8 +351,8 @@ theorem two_mul_finsum_le_polygonDefect (hX : PolytopeSet X) (hfull : FullDim X)
   -- every orbit term is nonnegative
   have hnn : ∀ π : AntipodalPairs X 3, 0 ≤ pairLift (defectTerm X) (defectTerm_neg hc) π := by
     refine Quotient.ind fun C ↦ ?_
-    have ha := hX.three_le_ncard_extremePoints_twoFace C.1 C.2
-    have hb := hX.three_le_natCard_facets_ge_twoFace h5 hcore C.1 C.2
+    have ha := hX.three_le_ncard_extremePoints_twoFace C.val C.property
+    have hb := hX.three_le_natCard_facets_ge_twoFace h5 hcore C.val C.property
     rw [pairLift_mk, defectTerm, facetMult_coe]
     exact mul_nonneg (by omega) (by omega)
   -- the term of a square orbit is `q_σ - 3`

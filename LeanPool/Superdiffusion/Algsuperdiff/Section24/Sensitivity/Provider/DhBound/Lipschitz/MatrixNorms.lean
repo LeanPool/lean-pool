@@ -156,20 +156,20 @@ theorem norm_le_sum_basisVec_apply {F : Type*} [NormedAddCommGroup F] [NormedSpa
 /-! ## The frozen first-derivative norm -/
 
 theorem matrixDerivativeNorm_range_bddAbove (D : Vec d →L[ℝ] Mat d) :
-    BddAbove (Set.range fun v : {v : Vec d // vecNorm v ≤ 1} => matrixNorm (D v.1)) := by
+    BddAbove (Set.range fun v : {v : Vec d // vecNorm v ≤ 1} => matrixNorm (D v.val)) := by
   refine ⟨(d : ℝ) ^ 2 * ‖D‖, ?_⟩
   rintro c ⟨v, rfl⟩
-  calc matrixNorm (D v.1) ≤ (d : ℝ) ^ 2 * ‖D v.1‖ := matrixNorm_le_sq_mul_norm _
-    _ ≤ (d : ℝ) ^ 2 * (‖D‖ * ‖v.1‖) :=
+  calc matrixNorm (D v.val) ≤ (d : ℝ) ^ 2 * ‖D v.val‖ := matrixNorm_le_sq_mul_norm _
+    _ ≤ (d : ℝ) ^ 2 * (‖D‖ * ‖v.val‖) :=
         mul_le_mul_of_nonneg_left (D.le_opNorm _) (sq_nonneg _)
     _ ≤ (d : ℝ) ^ 2 * (‖D‖ * 1) :=
         mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left ((norm_vec_le_vecNorm v.1).trans v.2) (norm_nonneg _))
+          (mul_le_mul_of_nonneg_left ((norm_vec_le_vecNorm v.val).trans v.property) (norm_nonneg _))
           (sq_nonneg _)
     _ = (d : ℝ) ^ 2 * ‖D‖ := by ring
 
 theorem matrixDerivativeNorm_range_nonempty (D : Vec d →L[ℝ] Mat d) :
-    (Set.range fun v : {v : Vec d // vecNorm v ≤ 1} => matrixNorm (D v.1)).Nonempty :=
+    (Set.range fun v : {v : Vec d // vecNorm v ≤ 1} => matrixNorm (D v.val)).Nonempty :=
   ⟨matrixNorm (D 0), ⟨⟨0, vecNorm_zero_le_one⟩, rfl⟩⟩
 
 /-- The frozen first-derivative norm dominates every Euclidean matrix norm on
@@ -196,12 +196,12 @@ theorem matrixDerivativeNorm_le_sq_mul_norm (D : Vec d →L[ℝ] Mat d) :
     matrixDerivativeNorm D ≤ (d : ℝ) ^ 2 * ‖D‖ := by
   refine csSup_le (matrixDerivativeNorm_range_nonempty D) ?_
   rintro c ⟨v, rfl⟩
-  calc matrixNorm (D v.1) ≤ (d : ℝ) ^ 2 * ‖D v.1‖ := matrixNorm_le_sq_mul_norm _
-    _ ≤ (d : ℝ) ^ 2 * (‖D‖ * ‖v.1‖) :=
+  calc matrixNorm (D v.val) ≤ (d : ℝ) ^ 2 * ‖D v.val‖ := matrixNorm_le_sq_mul_norm _
+    _ ≤ (d : ℝ) ^ 2 * (‖D‖ * ‖v.val‖) :=
         mul_le_mul_of_nonneg_left (D.le_opNorm _) (sq_nonneg _)
     _ ≤ (d : ℝ) ^ 2 * (‖D‖ * 1) :=
         mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left ((norm_vec_le_vecNorm v.1).trans v.2) (norm_nonneg _))
+          (mul_le_mul_of_nonneg_left ((norm_vec_le_vecNorm v.val).trans v.property) (norm_nonneg _))
           (sq_nonneg _)
     _ = (d : ℝ) ^ 2 * ‖D‖ := by ring
 
@@ -220,23 +220,23 @@ theorem matrixDerivativeNorm_le_sq_mul_sum (D : Vec d →L[ℝ] Mat d) :
 theorem matrixSecondDerivativeNorm_range_bddAbove
     (H : Vec d →L[ℝ] (Vec d →L[ℝ] Mat d)) :
     BddAbove (Set.range fun v : {v : Vec d // vecNorm v ≤ 1} =>
-      matrixDerivativeNorm (H v.1)) := by
+      matrixDerivativeNorm (H v.val)) := by
   refine ⟨(d : ℝ) ^ 2 * ‖H‖, ?_⟩
   rintro c ⟨v, rfl⟩
-  calc matrixDerivativeNorm (H v.1) ≤ (d : ℝ) ^ 2 * ‖H v.1‖ :=
+  calc matrixDerivativeNorm (H v.val) ≤ (d : ℝ) ^ 2 * ‖H v.val‖ :=
         matrixDerivativeNorm_le_sq_mul_norm _
-    _ ≤ (d : ℝ) ^ 2 * (‖H‖ * ‖v.1‖) :=
+    _ ≤ (d : ℝ) ^ 2 * (‖H‖ * ‖v.val‖) :=
         mul_le_mul_of_nonneg_left (H.le_opNorm _) (sq_nonneg _)
     _ ≤ (d : ℝ) ^ 2 * (‖H‖ * 1) :=
         mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left ((norm_vec_le_vecNorm v.1).trans v.2) (norm_nonneg H))
+          (mul_le_mul_of_nonneg_left ((norm_vec_le_vecNorm v.val).trans v.property) (norm_nonneg H))
           (sq_nonneg _)
     _ = (d : ℝ) ^ 2 * ‖H‖ := by ring
 
 theorem matrixSecondDerivativeNorm_range_nonempty
     (H : Vec d →L[ℝ] (Vec d →L[ℝ] Mat d)) :
     (Set.range fun v : {v : Vec d // vecNorm v ≤ 1} =>
-      matrixDerivativeNorm (H v.1)).Nonempty :=
+      matrixDerivativeNorm (H v.val)).Nonempty :=
   ⟨matrixDerivativeNorm (H 0), ⟨⟨0, vecNorm_zero_le_one⟩, rfl⟩⟩
 
 theorem matrixDerivativeNorm_apply_le_matrixSecondDerivativeNorm
@@ -271,13 +271,13 @@ theorem matrixSecondDerivativeNorm_le_sq_mul_sum (H : Vec d →L[ℝ] (Vec d →
     exact Finset.sum_le_sum fun k _ => norm_mat_le_sum_abs_entries _
   refine csSup_le (matrixSecondDerivativeNorm_range_nonempty H) ?_
   rintro c ⟨v, rfl⟩
-  calc matrixDerivativeNorm (H v.1) ≤ (d : ℝ) ^ 2 * ‖H v.1‖ :=
+  calc matrixDerivativeNorm (H v.val) ≤ (d : ℝ) ^ 2 * ‖H v.val‖ :=
         matrixDerivativeNorm_le_sq_mul_norm _
-    _ ≤ (d : ℝ) ^ 2 * (‖H‖ * ‖v.1‖) :=
+    _ ≤ (d : ℝ) ^ 2 * (‖H‖ * ‖v.val‖) :=
         mul_le_mul_of_nonneg_left (H.le_opNorm _) (sq_nonneg _)
     _ ≤ (d : ℝ) ^ 2 * (‖H‖ * 1) :=
         mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left ((norm_vec_le_vecNorm v.1).trans v.2) (norm_nonneg H))
+          (mul_le_mul_of_nonneg_left ((norm_vec_le_vecNorm v.val).trans v.property) (norm_nonneg H))
           (sq_nonneg _)
     _ = (d : ℝ) ^ 2 * ‖H‖ := by ring
     _ ≤ (d : ℝ) ^ 2 * ∑ l : Fin d, ∑ k : Fin d, ∑ i : Fin d, ∑ j : Fin d,

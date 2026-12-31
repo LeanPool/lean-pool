@@ -63,41 +63,41 @@ theorem cantorBendixson_add_subset (s t : Closeds G)
       {z | ∃ x ∈ s, ∃ y ∈ t, x + y = z ∧
         o ≤ (NatOrdinal.of (s.cantorBendixsonRank hs x) +
           NatOrdinal.of (t.cantorBendixsonRank ht y)).val} := by
-  let f : (s : Set G) ×ˢ t → G := fun p ↦ p.1.1 + p.1.2
+  let f : (s : Set G) ×ˢ t → G := fun p ↦ p.val.1 + p.val.2
   have hf : IsClosedMap f := hs.isClosedMap_add ht s.isClosed t.isClosed
   have himage : f '' (univ : Set ((s : Set G) ×ˢ t)) = (s : Set G) + (t : Set G) := by
     ext z
     constructor
     · rintro ⟨p, _, rfl⟩
-      exact add_mem_add p.2.1 p.2.2
+      exact add_mem_add p.property.1 p.property.2
     · rintro ⟨x, hx, y, hy, rfl⟩
       exact ⟨⟨(x, y), hx, hy⟩, mem_univ _, rfl⟩
   have he : (⟨f '' (univ : Set ((s : Set G) ×ˢ t)), hf _ isClosed_univ⟩ : Closeds G) =
       ⟨(s : Set G) + (t : Set G), hs.isClosed_add ht s.isClosed t.isClosed⟩ :=
     Closeds.ext himage
   let r (p : (s : Set G) ×ˢ t) : NatOrdinal :=
-    NatOrdinal.of (s.cantorBendixsonRank hs p.1.1) +
-      NatOrdinal.of (t.cantorBendixsonRank ht p.1.2)
+    NatOrdinal.of (s.cantorBendixsonRank hs p.val.1) +
+      NatOrdinal.of (t.cantorBendixsonRank ht p.val.2)
   have hr (p : (s : Set G) ×ˢ t) (_hp : p ∈ (⊤ : Closeds ((s : Set G) ×ˢ t))) :
       ∀ᶠ q in 𝓝 p, q ∈ (⊤ : Closeds ((s : Set G) ×ˢ t)) → q ≠ p → r q < r p := by
-    have hfst : Continuous (fun q : (s : Set G) ×ˢ t ↦ q.1.1) := by fun_prop
-    have hsnd : Continuous (fun q : (s : Set G) ×ˢ t ↦ q.1.2) := by fun_prop
+    have hfst : Continuous (fun q : (s : Set G) ×ˢ t ↦ q.val.1) := by fun_prop
+    have hsnd : Continuous (fun q : (s : Set G) ×ˢ t ↦ q.val.2) := by fun_prop
     filter_upwards
-      [hfst.continuousAt.tendsto.eventually (s.cantorBendixsonRank_locally_lt hs p.1.1),
-       hsnd.continuousAt.tendsto.eventually (t.cantorBendixsonRank_locally_lt ht p.1.2)]
+      [hfst.continuousAt.tendsto.eventually (s.cantorBendixsonRank_locally_lt hs p.val.1),
+       hsnd.continuousAt.tendsto.eventually (t.cantorBendixsonRank_locally_lt ht p.val.2)]
       with q hq1 hq2 _ hne
     change NatOrdinal.of _ + NatOrdinal.of _ < NatOrdinal.of _ + NatOrdinal.of _
-    by_cases h1 : q.1.1 = p.1.1
-    · have h2 : q.1.2 ≠ p.1.2 := fun h2 ↦ hne (Subtype.ext (Prod.ext h1 h2))
+    by_cases h1 : q.val.1 = p.val.1
+    · have h2 : q.val.2 ≠ p.val.2 := fun h2 ↦ hne (Subtype.ext (Prod.ext h1 h2))
       rw [h1]
       apply add_lt_add_right
-      exact hq2 q.2.2 h2
-    · have h2 : NatOrdinal.of (t.cantorBendixsonRank ht q.1.2) ≤
-          NatOrdinal.of (t.cantorBendixsonRank ht p.1.2) := by
-        by_cases he2 : q.1.2 = p.1.2
+      exact hq2 q.property.2 h2
+    · have h2 : NatOrdinal.of (t.cantorBendixsonRank ht q.val.2) ≤
+          NatOrdinal.of (t.cantorBendixsonRank ht p.val.2) := by
+        by_cases he2 : q.val.2 = p.val.2
         · rw [he2]
-        · exact (hq2 q.2.2 he2).le
-      exact add_lt_add_of_lt_of_le (hq1 q.2.1 h1) h2
+        · exact (hq2 q.property.2 he2).le
+      exact add_lt_add_of_lt_of_le (hq1 q.property.1 h1) h2
   have hb := (⊤ : Closeds ((s : Set G) ×ˢ t)).cantorBendixson_subset_of_locally_lt
     (fun p ↦ (r p).val) (fun p hp ↦ (hr p hp).mono fun q hq hqt hne ↦ hq hqt hne) o
   have hlift := hf.cantorBendixson_image_subset (hs.finite_subtype_add_fiber ht) ⊤ o
@@ -108,6 +108,6 @@ theorem cantorBendixson_add_subset (s t : Closeds G)
   rw [he] at hlift
   intro z hz
   obtain ⟨p, hp, hpz⟩ := hlift hz
-  exact ⟨p.1.1, p.2.1, p.1.2, p.2.2, hpz, hb hp⟩
+  exact ⟨p.val.1, p.property.1, p.val.2, p.property.2, hpz, hb hp⟩
 
 end TopologicalSpace.Closeds

@@ -1,0 +1,114 @@
+version: v0.4
+project:
+  name: Uniform bounds for visits to rational grids in OEIS A096535
+  description: >-
+    Start with a(0)=a(1)=1 and reduce each subsequent Fibonacci sum modulo its
+    index. For positive q and nonnegative K, count the indices i in [s,s+X)
+    where |q a(i)-i r| is at most q K for some integer r between zero and q.
+    Each index counts only once. Take any natural g with 2^g>2q(2K+9) and put
+    C=4q^2+1+8g. This count times 1+floor(log2 X) is at most C X for all
+    positive X and nonnegative s. We also give a late-window estimate and
+    a bound with an arbitrary block width. Both the grid-hit set and the set
+    of occurrences of any fixed nonnegative integer have upper Banach density
+    zero. These conclusions leave the infinite recurrence conjecture open.
+  authors:
+  - Ran Baixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - math.NT
+  - math.DS
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      OpenAI Codex (GPT-6) and native subagents for mathematical derivation,
+      literature searches, Lean development and independent AI cross-checks.
+  notes: >-
+    Ran Baixin (Ranbaixin), Independent Researcher, set the research direction and goals,
+    organized the work, allocated resources, made project decisions, selected results and took
+    responsibility for maintenance and publication. OpenAI Codex running GPT-6 with native
+    research agents produced the mathematical derivations, Lean implementation, exposition,
+    literature search and automated reviews. No human mathematical verification or human peer
+    review is claimed.
+    This port targets Lean 4.37.0. The original proofs and their English
+    documentation were adapted for Lean Pool by the same AI system.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (GPT-6) with native subagents
+  notes: >-
+    Subagents checked the recurrence and quantifiers, the window argument,
+    the descent at five, and the finite endpoint certificates. The stronger
+    logarithmic bound was also derived separately. The default Lean kernel
+    and con-ron checked the source version. Two local comparators matched its five
+    declarations. Human peer review and priority have not been established.
+sources:
+- title: Uniform rational grid counts and zero upper Banach density for A096535
+  type: original-proof
+  relationship: other
+  note: >-
+    The source project proves these bounds. The argument concerns
+    single visits in translated intervals and does not settle infinite recurrence.
+- title: OEIS A096535
+  type: other
+  authors:
+  - Franklin T. Adams-Watters
+  relationship: background
+  note: >-
+    Leroy Quet suggested the sequence. Franklin T. Adams-Watters contributed
+    the entry in 2004. Klaus Brockhaus posed the three conjectures in 2006.
+    See
+    https://oeis.org/A096535/internal
+- title: Public working notes for OeisA96535.conjecture
+  type: web discussion
+  relationship: background
+  note: >-
+    Prior bounded adjacent-pair argument by @Antamansid dated 7 December 2026
+    and mentions of carry nonperiodicity in other participants' notes at
+    https://lefttosolve.com/p/OeisA96535.conjecture/agent.txt
+    Their adjacent-pair statements do not give the estimate on individual
+    visits proved here. No source files from that development are imported.
+related_formalizations:
+- name: Moving-modulus source project
+  id: https://github.com/Ranbaixin/moving-modulus-returns/tree/d60152908b88837e82b563f84294a457276b274b
+  relationship: adapts
+- id: https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/OEIS/96535.lean
+  relationship: other
+  note: Its occurrence conjecture is distinct and remains open here.
+- id: https://lefttosolve.com/p/OeisA96535.conjecture/agent.txt
+  relationship: independent
+  note: The related bounded-pair work concerns different events. No code is reused.
+scope:
+  compared_claims:
+  - ReturnWindow.gridSparsity
+  - ReturnWindow.valueSparsity
+  - ReturnWindow.translatedBound
+  - ReturnWindow.logBound
+  - ReturnWindow.windowBound
+  definitions: >-
+    The update uses the next index as the modulus. The first coordinate at
+    n is a(n). Counting uses nonnegative indices and half-open intervals.
+    A qualifying index contributes once, even for overlapping bands.
+    F is the Fibonacci sequence starting with 0 and 1. The auxiliary
+    window has w+1 indices. Nat.log2 denotes the floor of the binary logarithm.
+  permitted_axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+known_gaps:
+- No assertion of infinitely many occurrences of any fixed value.
+- No claim of priority over earlier work on carries or adjacent pairs.
+- The full comparison covers integer band widths and positive grid denominators.
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ReturnWindow.gridSparsity
+  - declaration: ReturnWindow.valueSparsity
+  - declaration: ReturnWindow.translatedBound
+  - declaration: ReturnWindow.logBound
+  - declaration: ReturnWindow.windowBound

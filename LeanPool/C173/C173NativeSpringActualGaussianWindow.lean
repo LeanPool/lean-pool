@@ -44,7 +44,7 @@ theorem actual_bright_finite_window_gaussian_psd
   obtain ⟨hps, m⟩ := C173.native_harmonic_mode_law_and_covariance
     K (harmonicGraphMatrix_posDef G hα hκ) hT path hind hH
     (fun _ : J => (1 : ι → ℝ)) (fun _ => α) (fun j => (d j : ℝ))
-    (fun _ => hOne) (fun _ => hα) (fun j => (d j).2)
+    (fun _ => hOne) (fun _ => hα) (fun j => (d j).property)
   have hc : C173.harmonicModeCovariance T (fun _ : J => (1 : ι → ℝ)) (fun _ => α)
       (fun j => (d j : ℝ)) =
       Matrix.of (fun i j => brightOUCovariance α T (d i : ℝ) (d j : ℝ)) := by
@@ -57,10 +57,10 @@ theorem actual_bright_finite_window_gaussian_psd
   filter_upwards [path.stateSegment_ae_extend hHp] with w hw
   congr 1
   funext j
-  have hj := hw (d j).1 (d j).2
-  simp only [extendPath, projIcc_of_mem hHp.le (d j).2] at hj
+  have hj := hw (d j).val (d j).property
+  simp only [extendPath, projIcc_of_mem hHp.le (d j).property] at hj
   change (∑ i, path.stateSegment H w (d j) i) =
-    C173.Call27.linearMode 1 (path.state (d j).1 w)
+    C173.Call27.linearMode 1 (path.state (d j).val w)
   rw [hj]
   simp only [C173.Call27.linearMode, Pi.one_apply, one_mul]
 

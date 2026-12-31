@@ -57,10 +57,10 @@ local instance finitePrincipalPartsConstantTower :
 divisor. -/
 abbrev finiteExtensionPrincipalPartAt
     (D : FiniteExtensionDivisor K L) (P : ↥D.support) :=
-  finiteExtensionLocalPoleSpace K L P.1 (D P.1).toNat ⧸
+  finiteExtensionLocalPoleSpace K L P.val (D P.val).toNat ⧸
     relativeSubmodule
-      (finiteExtensionLocalPoleSpace K L P.1 0)
-      (finiteExtensionLocalPoleSpace K L P.1 (D P.1).toNat)
+      (finiteExtensionLocalPoleSpace K L P.val 0)
+      (finiteExtensionLocalPoleSpace K L P.val (D P.val).toNat)
 
 /-- The finite product of local principal parts supported by `D`. -/
 abbrev finiteExtensionPrincipalPartsSpace
@@ -71,7 +71,7 @@ abbrev finiteExtensionPrincipalPartsSpace
 def finiteExtensionEffectiveDivisorNatDegree
     (D : FiniteExtensionDivisor K L) : ℕ :=
   ∑ P : ↥D.support,
-    (D P.1).toNat * finiteExtensionPlaceDegree K L P.1
+    (D P.val).toNat * finiteExtensionPlaceDegree K L P.val
 
 omit [Fintype K] [DecidableEq K] [FiniteDimensional (RatFunc K) L]
   [Algebra.IsSeparable (RatFunc K) L] in
@@ -79,10 +79,10 @@ omit [Fintype K] [DecidableEq K] [FiniteDimensional (RatFunc K) L]
 theorem finiteExtensionDivisor_toNat_pos_of_mem_support
     (D : FiniteExtensionDivisor K L) (hD : ∀ P, 0 ≤ D P)
     (P : ↥D.support) :
-    0 < (D P.1).toNat := by
+    0 < (D P.val).toNat := by
   rw [← Int.pos_iff_toNat_pos]
-  have hne : D P.1 ≠ 0 := Finsupp.mem_support_iff.mp P.2
-  exact lt_of_le_of_ne (hD P.1) (Ne.symm hne)
+  have hne : D P.val ≠ 0 := Finsupp.mem_support_iff.mp P.property
+  exact lt_of_le_of_ne (hD P.val) (Ne.symm hne)
 
 /-- Each supported local principal-part quotient is finite-dimensional. -/
 theorem finiteExtensionPrincipalPartAt_moduleFinite
@@ -90,11 +90,11 @@ theorem finiteExtensionPrincipalPartAt_moduleFinite
     (P : ↥D.support) :
     Module.Finite K (finiteExtensionPrincipalPartAt K L D P) := by
   apply Module.finite_of_finrank_pos
-  rw [finiteExtensionLocalPoleSpace_cumulative_finrank K L P.1
-    (D P.1).toNat]
+  rw [finiteExtensionLocalPoleSpace_cumulative_finrank K L P.val
+    (D P.val).toNat]
   exact Nat.mul_pos
     (finiteExtensionDivisor_toNat_pos_of_mem_support K L D hD P)
-    (finiteExtensionPlaceDegree_pos K L P.1)
+    (finiteExtensionPlaceDegree_pos K L P.val)
 
 /-- The supported product of local principal parts is finite-dimensional. -/
 theorem finiteExtensionPrincipalPartsSpace_moduleFinite
@@ -120,8 +120,8 @@ theorem finiteExtensionPrincipalPartsSpace_finrank
   rw [Module.finrank_pi_fintype]
   apply Finset.sum_congr rfl
   intro P _
-  exact finiteExtensionLocalPoleSpace_cumulative_finrank K L P.1
-    (D P.1).toNat
+  exact finiteExtensionLocalPoleSpace_cumulative_finrank K L P.val
+    (D P.val).toNat
 
 omit [Fintype K] [FiniteDimensional (RatFunc K) L]
   [Algebra.IsSeparable (RatFunc K) L] in
@@ -136,8 +136,8 @@ theorem finiteExtensionEffectiveDivisorNatDegree_cast
   push_cast
   calc
     (∑ P : ↥D.support,
-        ((D P.1).toNat : ℤ) *
-          (finiteExtensionPlaceDegree K L P.1 : ℤ)) =
+        ((D P.val).toNat : ℤ) *
+          (finiteExtensionPlaceDegree K L P.val : ℤ)) =
         ∑ P ∈ D.support,
           ((D P).toNat : ℤ) *
             (finiteExtensionPlaceDegree K L P : ℤ) :=
@@ -174,10 +174,10 @@ def finiteExtensionRiemannPrincipalPartsDiagonalMap
       finiteExtensionPrincipalPartsSpace K L D :=
   LinearMap.pi fun P =>
     (relativeSubmodule
-      (finiteExtensionLocalPoleSpace K L P.1 0)
-      (finiteExtensionLocalPoleSpace K L P.1 (D P.1).toNat)).mkQ.comp
+      (finiteExtensionLocalPoleSpace K L P.val 0)
+      (finiteExtensionLocalPoleSpace K L P.val (D P.val).toNat)).mkQ.comp
       (Submodule.inclusion
-        (finiteExtensionRiemannSpace_le_localPoleSpace K L D hD P.1))
+        (finiteExtensionRiemannSpace_le_localPoleSpace K L D hD P.val))
 
 /-- The kernel of the diagonal map is the copy of `L(0)` inside `L(D)`. -/
 theorem finiteExtensionRiemannPrincipalPartsDiagonalMap_ker
@@ -192,7 +192,7 @@ theorem finiteExtensionRiemannPrincipalPartsDiagonalMap_ker
   constructor
   · intro hxker
     rw [mem_finiteExtensionRiemannSpace]
-    have hxD := x.2
+    have hxD := x.property
     rw [mem_finiteExtensionRiemannSpace] at hxD
     rcases hxD with hx0 | ⟨hx0, hxorders⟩
     · exact Or.inl hx0
@@ -222,15 +222,15 @@ theorem finiteExtensionRiemannPrincipalPartsDiagonalMap_ker
     change Submodule.Quotient.mk
         (Submodule.inclusion
           (finiteExtensionRiemannSpace_le_localPoleSpace
-            K L D hD P.1) x) = 0
+            K L D hD P.val) x) = 0
     rw [Submodule.Quotient.mk_eq_zero]
     change (x : L) ∈
-      finiteExtensionLocalPoleSpace K L P.1 0
+      finiteExtensionLocalPoleSpace K L P.val 0
     rw [mem_finiteExtensionRiemannSpace] at hxzero
     rw [mem_finiteExtensionLocalPoleSpace_iff]
     rcases hxzero with hxzero | ⟨hx0, hxorders⟩
     · exact Or.inl hxzero
-    · exact Or.inr ⟨hx0, by simpa using hxorders P.1⟩
+    · exact Or.inr ⟨hx0, by simpa using hxorders P.val⟩
 
 /-- The diagonal map descends injectively from `L(D) / L(0)`. -/
 def finiteExtensionRiemannPrincipalPartsQuotientMap

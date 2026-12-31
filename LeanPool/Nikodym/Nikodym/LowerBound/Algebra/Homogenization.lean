@@ -214,12 +214,12 @@ noncomputable def dehomEquiv (t : ℕ) :
       rw [LinearMap.comp_apply, LinearMap.restrict_apply, LinearMap.restrict_apply,
         LinearMap.id_apply, Subtype.coe_mk, Subtype.coe_mk, AlgHom.toLinearMap_apply,
         homogenizeToₗ_apply]
-      exact dehom_homogenizeTo t F.1))
+      exact dehom_homogenizeTo t F.val))
     (LinearMap.ext fun G ↦ Subtype.ext (by
       rw [LinearMap.comp_apply, LinearMap.restrict_apply, LinearMap.restrict_apply,
         LinearMap.id_apply, Subtype.coe_mk, Subtype.coe_mk, AlgHom.toLinearMap_apply,
         homogenizeToₗ_apply]
-      exact homogenizeTo_dehom ((mem_homogeneousSubmodule _ _).mp G.2)))
+      exact homogenizeTo_dehom ((mem_homogeneousSubmodule _ _).mp G.property)))
 
 @[simp]
 theorem coe_dehomEquiv_apply (t : ℕ) (G : homogeneousSubmodule (Fin (d + 1)) K t) :
@@ -242,7 +242,7 @@ section Homogenization
 of `I`. -/
 noncomputable def homogenization (I : Ideal (MvPolynomial (Fin d) K)) :
     Ideal (MvPolynomial (Fin (d + 1)) K) :=
-  ((I.comap dehom).homogeneousCore (homogeneousSubmodule (Fin (d + 1)) K)).toIdeal
+  ((I.comap dehom.toRingHom).homogeneousCore (homogeneousSubmodule (Fin (d + 1)) K)).toIdeal
 
 variable (I : Ideal (MvPolynomial (Fin d) K))
 
@@ -252,7 +252,7 @@ theorem homogenization_isHomogeneous :
   HomogeneousIdeal.isHomogeneous _
 
 /-- Blueprint A05: `Iʰ ≤ dehom⁻¹(I)`. -/
-theorem homogenization_le_comap : homogenization I ≤ I.comap dehom :=
+theorem homogenization_le_comap : homogenization I ≤ I.comap dehom.toRingHom :=
   Ideal.toIdeal_homogeneousCore_le _ _
 
 /-- Blueprint A05: `dehom G ∈ I` for `G ∈ Iʰ`. -/
@@ -282,12 +282,12 @@ theorem homogenizeTo_mem_homogenization {F : MvPolynomial (Fin d) K} (hF : F ∈
   (homogenizeTo_mem_homogenization_iff le_rfl I).mpr hF
 
 /-- Blueprint A05: `dehom (Iʰ) = I`. -/
-theorem map_dehom_homogenization : (homogenization I).map dehom = I := by
+theorem map_dehom_homogenization : (homogenization I).map dehom.toRingHom = I := by
   apply le_antisymm
   · exact Ideal.map_le_iff_le_comap.mpr (homogenization_le_comap I)
   · intro F hF
-    have h := Ideal.mem_map_of_mem dehom (homogenizeTo_mem_homogenization I hF)
-    rwa [dehom_homogenizeTo] at h
+    have h := Ideal.mem_map_of_mem dehom.toRingHom (homogenizeTo_mem_homogenization I hF)
+    simpa [dehom_homogenizeTo] using h
 
 /-- Blueprint A05: homogenization is monotone. -/
 theorem homogenization_mono : Monotone (homogenization (K := K) (d := d)) := fun _ _ h ↦
@@ -300,7 +300,7 @@ theorem homogenization_injective : Function.Injective (homogenization (K := K) (
 
 /-- Blueprint A05: the homogenization of a prime ideal is prime. -/
 instance homogenization_isPrime [I.IsPrime] : (homogenization I).IsPrime :=
-  Ideal.IsPrime.homogeneousCore (Ideal.IsPrime.comap dehom)
+  Ideal.IsPrime.homogeneousCore (Ideal.IsPrime.comap dehom.toRingHom)
 
 /-- Blueprint A05: `X₀ ∉ Iʰ` for a proper ideal `I`. -/
 theorem X_zero_notMem_homogenization (hI : I ≠ ⊤) : X 0 ∉ homogenization I := by
@@ -335,8 +335,8 @@ theorem map_dehomEquiv_comap_homogenization (t : ℕ) :
   rw [Submodule.map_equiv_eq_comap_symm]
   ext F
   simp only [Submodule.mem_comap, Submodule.restrictScalars_mem, Submodule.subtype_apply,
-    LinearEquiv.coe_coe, coe_dehomEquiv_symm_apply]
-  exact homogenizeTo_mem_homogenization_iff (mem_restrictTotalDegree_iff.mp F.2) I
+    LinearEquiv.coe_toLinearMap, coe_dehomEquiv_symm_apply]
+  exact homogenizeTo_mem_homogenization_iff (mem_restrictTotalDegree_iff.mp F.property) I
 
 /-- Blueprint A05: **the homogeneous Hilbert function of `Iʰ` is the affine Hilbert function of
 `I`**: `homHilbert (homogenization I) t = hilbert I t`. -/
@@ -378,28 +378,27 @@ theorem dehom_eq_evalRingHom_comp_finSuccEquiv :
 
 /-- Blueprint A05: `ker dehom = (X₀ - 1)`. -/
 theorem ker_dehom :
-    RingHom.ker (dehom : MvPolynomial (Fin (d + 1)) K →ₐ[K] MvPolynomial (Fin d) K) =
+    RingHom.ker (dehom (K := K) (d := d)).toRingHom =
       Ideal.span {X 0 - 1} := by
-  have h : RingHom.ker (dehom : MvPolynomial (Fin (d + 1)) K →ₐ[K] MvPolynomial (Fin d) K) =
-      RingHom.ker (dehom (K := K) (d := d)).toRingHom := rfl
-  rw [h, dehom_eq_evalRingHom_comp_finSuccEquiv, ← RingHom.comap_ker, Polynomial.ker_evalRingHom]
-  change Ideal.comap (finSuccEquiv K d).toRingEquiv _ = _
+  rw [dehom_eq_evalRingHom_comp_finSuccEquiv, ← RingHom.comap_ker, Polynomial.ker_evalRingHom]
+  change Ideal.comap ((finSuccEquiv K d).toRingEquiv :
+    MvPolynomial (Fin (d + 1)) K →+* Polynomial (MvPolynomial (Fin d) K)) _ = _
   rw [← Ideal.map_symm (finSuccEquiv K d).toRingEquiv, Ideal.map_span, Set.image_singleton]
   congr 2
   apply (finSuccEquiv K d).toRingEquiv.injective
-  rw [RingEquiv.apply_symm_apply]
   simp [finSuccEquiv_X_zero]
 
 /-- Blueprint A05: `dehom⁻¹(I) = Iʰ + (X₀ - 1)`. -/
 theorem comap_dehom_eq (I : Ideal (MvPolynomial (Fin d) K)) :
-    I.comap dehom = homogenization I ⊔ Ideal.span {X 0 - 1} := by
+    I.comap dehom.toRingHom = homogenization I ⊔ Ideal.span {X 0 - 1} := by
   apply le_antisymm
   · intro G hG
     rw [Ideal.mem_comap] at hG
     have h1 : homogenizeTo (dehom G).totalDegree (dehom G) ∈ homogenization I :=
       homogenizeTo_mem_homogenization I hG
     have h2 : G - homogenizeTo (dehom G).totalDegree (dehom G) ∈ Ideal.span {X 0 - 1} := by
-      rw [← ker_dehom, RingHom.mem_ker, map_sub, dehom_homogenizeTo, sub_self]
+      rw [← ker_dehom, RingHom.mem_ker]
+      simp [dehom_homogenizeTo]
     have := Submodule.add_mem_sup h1 h2
     rwa [add_sub_cancel] at this
   · refine sup_le (homogenization_le_comap I) ?_
@@ -411,7 +410,8 @@ theorem comap_dehom_eq (I : Ideal (MvPolynomial (Fin d) K)) :
 
 /-- Blueprint A05: `P̂ ⧸ dehom⁻¹(I) ≃ P ⧸ I`. -/
 noncomputable def quotientComapDehomEquiv (I : Ideal (MvPolynomial (Fin d) K)) :
-    (MvPolynomial (Fin (d + 1)) K ⧸ I.comap dehom) ≃ₐ[K] MvPolynomial (Fin d) K ⧸ I :=
+    (MvPolynomial (Fin (d + 1)) K ⧸ I.comap dehom.toRingHom) ≃ₐ[K]
+      MvPolynomial (Fin d) K ⧸ I :=
   (Ideal.quotientEquivAlgOfEq K (by
       ext G
       simp [RingHom.mem_ker, Ideal.Quotient.eq_zero_iff_mem])).trans
@@ -430,14 +430,14 @@ theorem ringKrullDim_quotient_homogenization (I : Ideal (MvPolynomial (Fin d) K)
     intro h
     exact homogenization_ne_top I hI ((Ideal.eq_top_iff_one _).mpr
       (one_mem_of_isHomogeneous_of_X_sub_one_mem (homogenization_isHomogeneous I) h))
-  have hQ : (I.comap dehom).map (Ideal.Quotient.mk (homogenization I)) =
+  have hQ : (I.comap dehom.toRingHom).map (Ideal.Quotient.mk (homogenization I)) =
       Ideal.span {Ideal.Quotient.mk (homogenization I) (X 0 - 1)} := by
     rw [comap_dehom_eq, Ideal.map_sup, Ideal.map_quotient_self, bot_sup_eq, Ideal.map_span,
       Set.image_singleton]
-  have : ((I.comap dehom).map (Ideal.Quotient.mk (homogenization I))).IsPrime :=
+  have : ((I.comap dehom.toRingHom).map (Ideal.Quotient.mk (homogenization I))).IsPrime :=
     Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective
       (by rw [Ideal.mk_ker]; exact homogenization_le_comap I)
-  have hmin : (I.comap dehom).map (Ideal.Quotient.mk (homogenization I)) ∈
+  have hmin : (I.comap dehom.toRingHom).map (Ideal.Quotient.mk (homogenization I)) ∈
       (Ideal.span {Ideal.Quotient.mk (homogenization I) (X 0 - 1)}).minimalPrimes := by
     rw [← hQ, Ideal.minimalPrimes_eq_subsingleton_self]
     exact Set.mem_singleton _

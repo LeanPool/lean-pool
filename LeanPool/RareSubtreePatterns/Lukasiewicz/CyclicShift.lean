@@ -47,7 +47,7 @@ theorem finite_length_eq_of_mem {s : Set ℤ} (hs : s.Finite) (n : ℕ) :
   have := hs.to_subtype
   refine ((List.finite_length_eq s n).image (List.map Subtype.val)).subset ?_
   rintro x ⟨hl, hx⟩
-  refine ⟨x.attach.map fun a => ⟨a.1, hx a.1 a.2⟩, by simp [hl], ?_⟩
+  refine ⟨x.attach.map fun a => ⟨a.val, hx a.val a.property⟩, by simp [hl], ?_⟩
   simp [List.map_map, Function.comp_def]
 
 /-- Every entry of a bridge sequence of length `n` is at most `n`. -/
@@ -115,12 +115,12 @@ instance (n : ℕ) : Finite {T : PlaneTree // T.vertexCount = n} :=
 
 /-- The cyclic-shift map `(T, i) ↦ 𝐱^{(i)}(T)` on trees with `n` vertices. -/
 def shiftMap (n : ℕ) : {T : PlaneTree // T.vertexCount = n} × Fin n → bridgeSet n :=
-  fun p => ⟨p.1.1.dfsSeq.rotate p.2, by
-    have := rotate_dfsSeq_mem_bridgeSet p.1.1 p.2
-    rwa [p.1.2] at this⟩
+  fun p => ⟨p.1.val.dfsSeq.rotate p.2, by
+    have := rotate_dfsSeq_mem_bridgeSet p.1.val p.2
+    rwa [p.1.property] at this⟩
 
 @[simp] theorem coe_shiftMap (n : ℕ) (p : {T : PlaneTree // T.vertexCount = n} × Fin n) :
-    (shiftMap n p : List ℤ) = p.1.1.dfsSeq.rotate p.2 := rfl
+    (shiftMap n p : List ℤ) = p.1.val.dfsSeq.rotate p.2 := rfl
 
 /-- **Cyclic shifts and the walk bridge.** `(T, i) ↦ 𝐱^{(i)}(T)` is a bijection from
 `{T : |T| = n} × {0, …, n-1}` onto the sequences in `ℤ_{≥ -1}^n` with sum `-1`. -/
@@ -128,16 +128,16 @@ theorem shiftMap_bijective (n : ℕ) : Function.Bijective (shiftMap n) := by
   constructor
   · rintro ⟨⟨T, hT⟩, i⟩ ⟨⟨U, hU⟩, j⟩ h
     have h' : T.dfsSeq.rotate i = U.dfsSeq.rotate j := congrArg Subtype.val h
-    have hn : 1 ≤ n := Nat.lt_of_le_of_lt (Nat.zero_le _) i.2
+    have hn : 1 ≤ n := Nat.lt_of_le_of_lt (Nat.zero_le _) i.isLt
     set x := T.dfsSeq.rotate i with hx
     have hTl : T.dfsSeq.length = n := by rw [length_dfsSeq, hT]
     have hUl : U.dfsSeq.length = n := by rw [length_dfsSeq, hU]
     have hxl : x.length = n := by rw [hx, List.length_rotate, hTl]
     have hxT : x.rotate ((n - i) % n) = T.dfsSeq := by
-      have := rotate_rotate_sub_mod T.dfsSeq (i := i) (by rw [hTl]; exact i.2)
+      have := rotate_rotate_sub_mod T.dfsSeq (i := i) (by rw [hTl]; exact i.isLt)
       rwa [hTl] at this
     have hxU : x.rotate ((n - j) % n) = U.dfsSeq := by
-      have := rotate_rotate_sub_mod U.dfsSeq (i := j) (by rw [hUl]; exact j.2)
+      have := rotate_rotate_sub_mod U.dfsSeq (i := j) (by rw [hUl]; exact j.isLt)
       rw [hUl] at this
       rw [h', this]
     have hmem := rotate_dfsSeq_mem_bridgeSet T i
@@ -149,7 +149,7 @@ theorem shiftMap_bijective (n : ℕ) : Function.Bijective (shiftMap n) := by
     have hj' := huniq ((n - j) % n)
       ⟨by rw [hxl]; exact Nat.mod_lt _ (by omega), by rw [hxU, zeta_dfsSeq, hU, hxl]⟩
     have hij : (i : ℕ) = j := by
-      rw [← sub_mod_sub_mod i.2, ← sub_mod_sub_mod j.2, hi', hj']
+      rw [← sub_mod_sub_mod i.isLt, ← sub_mod_sub_mod j.isLt, hi', hj']
     have hTU : T = U := dfsSeq_injective (by rw [← hxT, ← hxU, hi', hj'])
     subst hTU
     exact Prod.ext rfl (Fin.ext hij)
@@ -171,7 +171,7 @@ noncomputable def shiftEquiv (n : ℕ) :
   Equiv.ofBijective _ (shiftMap_bijective n)
 
 @[simp] theorem coe_shiftEquiv_apply (n : ℕ) (p : {T : PlaneTree // T.vertexCount = n} × Fin n) :
-    (shiftEquiv n p : List ℤ) = p.1.1.dfsSeq.rotate p.2 := rfl
+    (shiftEquiv n p : List ℤ) = p.1.val.dfsSeq.rotate p.2 := rfl
 
 /-- The Bienaymé weight is the product of the step masses `P(X = x) = μ_{x+1}` along the DFS
 sequence. -/
@@ -190,8 +190,8 @@ theorem weight_eq_prod_rotate (μ : PMF ℕ) (T : PlaneTree) (i : ℕ) :
 `P(X_1 = x_1, …, X_n = x_n) g(𝐱)` over sequences `𝐱 ∈ ℤ_{≥ -1}^n` with sum `-1`. -/
 theorem tsum_sum_weight_mul_rotate (μ : PMF ℕ) (n : ℕ) (g : List ℤ → ℝ≥0∞) :
     ∑' T : {T : PlaneTree // T.vertexCount = n}, ∑ i : Fin n,
-        weight μ T.1 * g (T.1.dfsSeq.rotate i) =
-      ∑' x : bridgeSet n, (x.1.map fun a => μ (a + 1).toNat).prod * g x.1 := by
+        weight μ T.val * g (T.val.dfsSeq.rotate i) =
+      ∑' x : bridgeSet n, (x.val.map fun a => μ (a + 1).toNat).prod * g x.val := by
   rw [← (shiftEquiv n).tsum_eq]
   simp_rw [← tsum_fintype (L := SummationFilter.unconditional (Fin n))]
   rw [← tsum_prod]
@@ -201,7 +201,7 @@ theorem tsum_sum_weight_mul_rotate (μ : PMF ℕ) (n : ℕ) (g : List ℤ → �
 /-- **Kemperman / Dwass identity** (`n · P(|𝒯| = n) = P(S_n = -1)`), in terms of weights. -/
 theorem natCast_mul_tsum_weight_eq (μ : PMF ℕ) (n : ℕ) :
     (n : ℝ≥0∞) * ∑' T : PlaneTree, (if T.vertexCount = n then weight μ T else 0) =
-      ∑' x : bridgeSet n, (x.1.map fun a => μ (a + 1).toNat).prod := by
+      ∑' x : bridgeSet n, (x.val.map fun a => μ (a + 1).toNat).prod := by
   have h := tsum_sum_weight_mul_rotate μ n (fun _ => 1)
   simp only [mul_one, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
     ENNReal.tsum_mul_left] at h

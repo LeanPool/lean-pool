@@ -34,12 +34,12 @@ theorem _root_.GraphMinor.Surface.IsLineWithEnds.exists_arcMap {L : Set T} {s t 
   (h : IsLineWithEnds L s t) :
     ∃ a : unitInterval → T, IsArcMap a ∧ range a = L ∧ a 0 = s ∧ a 1 = t := by
   obtain ⟨f, h0, h1⟩ := h
-  refine ⟨fun x ↦ (f x).1, ⟨continuous_subtype_val.comp f.continuous,
+  refine ⟨fun x ↦ (f x).val, ⟨continuous_subtypeVal.comp f.continuous,
     fun x y hxy ↦ f.injective (Subtype.ext hxy)⟩, ?_, h0, h1⟩
   ext y
   constructor
   · rintro ⟨x, rfl⟩
-    exact (f x).2
+    exact (f x).property
   · intro hy
     exact ⟨f.symm ⟨y, hy⟩, by simp⟩
 

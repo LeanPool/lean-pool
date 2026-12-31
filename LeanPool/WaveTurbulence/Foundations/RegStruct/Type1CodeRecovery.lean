@@ -30,7 +30,7 @@ theorem type1_miniCode_unique (c d : MiniCplCode) (r g b r' g' b' : RegCpl)
   let A := type1FirstNode c r g b 0
   let B := type1SecondNode c r g b 0
   have hC : ((1 : Fin 2),[d.partner 0]).2 ∈ (G.tree (1 : Fin 2)).nodes := by
-    have hv := (type1SecondNode d r' g' b' 0).2
+    have hv := (type1SecondNode d r' g' b' 0).property
     change [d.partner 0] ∈ ((decodedCouple (.type1 d r' g' b')).tree 1).nodes at hv
     change [d.partner 0] ∈ ((decodedCouple (.type1 c r g b)).tree 1).nodes
     rw [he]
@@ -38,9 +38,9 @@ theorem type1_miniCode_unique (c d : MiniCplCode) (r g b r' g' b' : RegCpl)
   let C : GNode G.tree := ⟨(1,[d.partner 0]),hC⟩
   have hAC : Comb.IsSubCouple G A C := by
     have ht : ∀ a b : GNode G.tree,
-        a.1 = (type1Frame d 0).1 → b.1 = (type1Frame d 0).2 → Comb.IsSubCouple G a b := by
+        a.val = (type1Frame d 0).1 → b.val = (type1Frame d 0).2 → Comb.IsSubCouple G a b := by
       change ∀ a' b' : GNode (decodedCouple (.type1 c r g b)).tree,
-        a'.1 = (type1Frame d 0).1 → b'.1 = (type1Frame d 0).2 →
+        a'.val = (type1Frame d 0).1 → b'.val = (type1Frame d 0).2 →
         Comb.IsSubCouple (decodedCouple (.type1 c r g b)) a' b'
       rw [he]
       intro a b ha hb

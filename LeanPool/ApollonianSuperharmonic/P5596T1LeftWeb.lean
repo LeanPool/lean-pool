@@ -40,10 +40,10 @@ private theorem hdata :
         ∀ (C : BandCircle),
           ∀ (T₁ : ProtoTile),
             ∀ (T₂ : ProtoTile),
-              C.1.1.1 = (1 : ℤ) →
+              C.val.val.1 = (1 : ℤ) →
                 ∀ (p₁ : ℝ × ℝ),
                   ∀ (p₂ : ℝ × ℝ),
-                    ((C.1.1.1 = (1 : ℤ) ∧
+                    ((C.val.val.1 = (1 : ℤ) ∧
                           ∃ (orientation : Bool) (v : GaussianInt),
                             UnitTriangularStep orientation v ∧
                               TileCentroid T₂ - TileCentroid T₁ = GaussianRealPoint v ∧
@@ -60,7 +60,7 @@ private theorem hdata :
                         ∃ (q : Fin (4 : ℕ) → CircleCoordinates) (i : Fin (3 : ℕ)) (e :
                           Bool),
                           ProperBandQuadruple q ∧
-                            q (0 : Fin (4 : ℕ)) = C.1.1 ∧
+                            q (0 : Fin (4 : ℕ)) = C.val.val ∧
                               TileCentroid T₂ - TileCentroid T₁ =
                                 (if e = true then (1 : ℝ) else (-1 : ℝ)) •
                                 GaussianRealPoint
@@ -97,14 +97,14 @@ private theorem hmatrixAt187 :
     (by
       classical
       exact
-        ∀ (C : BandCircle), ∀ (z : GaussianInt), (C.1.1 = ((1 : ℤ), (1 : GaussianInt) + (2 :
+        ∀ (C : BandCircle), ∀ (z : GaussianInt), (C.val.val = ((1 : ℤ), (1 : GaussianInt) + (2 :
             GaussianInt) * z)) → (CircleMatrix C = ![![((1+z.re : ℤ) : ℝ), (z.im : ℝ)], ![(z.im :
             ℝ), (-z.re : ℝ)]]) ) := by
   classical
   intro C z hz
   unfold CircleMatrix BandCircleEuclideanData
-  simp only [show C.1.1.1 = 1 by rw [hz],
-    show C.1.1.2 = 1+2*z by rw [hz]]
+  simp only [show C.val.val.1 = 1 by rw [hz],
+    show C.val.val.2 = 1+2*z by rw [hz]]
   ext i j; fin_cases i <;> fin_cases j
   all_goals simp only [
     Complex.div_re, Complex.div_im, GaussianInt.toComplex_def,
@@ -523,13 +523,13 @@ private theorem hmatrixAt529 :
             q), ∀ (hpos : 0 < (q i.succ).1),
         let Ci : BandCircle :=
           ⟨⟨q i.succ, Or.inl hpos, q, hq.1, i.succ, rfl⟩, hpos⟩
-        ∀ (z : GaussianInt), (Ci.1.1 = ((1 : ℤ), (1 : GaussianInt) + (2 : GaussianInt) * z)) →
-            ((Ci.1.1.1 = 1) → (CircleMatrix Ci = ![![((1+z.re : ℤ) : ℝ), (z.im : ℝ)], ![(z.im :
+        ∀ (z : GaussianInt), (Ci.val.val = ((1 : ℤ), (1 : GaussianInt) + (2 : GaussianInt) * z)) →
+            ((Ci.val.val.1 = 1) → (CircleMatrix Ci = ![![((1+z.re : ℤ) : ℝ), (z.im : ℝ)], ![(z.im :
             ℝ), (-z.re : ℝ)]])) ) := by
   classical
   intro q i hq hpos Ci z hz hCiunit
   unfold CircleMatrix BandCircleEuclideanData
-  simp only [hCiunit, show Ci.1.1.2 = 1+2*z by rw [hz]]
+  simp only [hCiunit, show Ci.val.val.2 = 1+2*z by rw [hz]]
   ext j k; fin_cases j <;> fin_cases k
   all_goals simp only [
     Complex.div_re, Complex.div_im,
@@ -581,7 +581,8 @@ private theorem hgf :
             < (q i.succ).1),
         let Ci : BandCircle :=
           ⟨⟨q i.succ, Or.inl hpos, q, hq.1, i.succ, rfl⟩, hpos⟩
-        ∀ (U : ProtoTile), ∀ (f : PartialOdometer), (AncestorOdometer Ci.1.1 C.1.1 U T₁ f h₁) →
+        ∀ (U : ProtoTile), ∀ (f : PartialOdometer), (AncestorOdometer Ci.val.val
+          C.val.val U T₁ f h₁) →
             (GlobalOdometerExtends g f)) ) := by
   classical
   intro C T₁ h₁ g hg₁ q i hq hpos Ci U f ha
@@ -597,18 +598,19 @@ private theorem hbelow :
     (by
       classical
       exact
-        ∀ (C : BandCircle), ∀ (n : ℕ), (C.1.1.1.toNat = n) → ((¬C.1.1.1 = (1 : ℤ)) → (∀ (q : Fin
+        ∀ (C : BandCircle), ∀ (n : ℕ), (C.val.val.1.toNat = n) → ((¬C.val.val.1 =
+          (1 : ℤ)) → (∀ (q : Fin
             (4 : ℕ) → CircleCoordinates), ∀ (i : Fin (3 : ℕ)), ∀ (hq : ProperBandQuadruple q), (q
-            (0 : Fin (4 : ℕ)) = C.1.1) → ((¬(q i.succ).1 = (1 : ℤ)) → ((¬(q i.succ).1 = (0 : ℤ))
+            (0 : Fin (4 : ℕ)) = C.val.val) → ((¬(q i.succ).1 = (1 : ℤ)) → ((¬(q i.succ).1 = (0 : ℤ))
             → (∀ (hpos : 0 < (q i.succ).1),
         let Ci : BandCircle :=
           ⟨⟨q i.succ, Or.inl hpos, q, hq.1, i.succ, rfl⟩, hpos⟩
-        Ci.1.1.1.toNat < n))))) ) := by
+        Ci.val.val.1.toNat < n))))) ) := by
   classical
   intro C n hn hc q i hq hqC hunit hzero hpos Ci
   have hlt := hq.2 i
   rw [hqC] at hlt
-  have hCpos := C.2
+  have hCpos := C.property
   change (q i.succ).1.toNat < n
   omega
 
@@ -626,7 +628,7 @@ private theorem positiveStep :
               ∀ (q : Fin (4 : ℕ) → CircleCoordinates),
                 ∀ (i : Fin (3 : ℕ)),
                   ProperBandQuadruple q →
-                    q (0 : Fin (4 : ℕ)) = C.1.1 →
+                    q (0 : Fin (4 : ℕ)) = C.val.val →
                       (q i.succ).1 = (1 : ℤ) →
                         0 < (q i.succ).1 →
                           ∀ (U : ProtoTile),
@@ -635,8 +637,8 @@ private theorem positiveStep :
                                 ∀ (k : PartialOdometer),
                                 ∀ (p : Real × Real),
                                 ∀ (p' : Real × Real),
-                                TileOdometer C.1.1 U f →
-                                TileOdometer C.1.1 V k →
+                                TileOdometer C.val.val U f →
+                                TileOdometer C.val.val V k →
                                 PartialOdometerSlope f = some p →
                                 PartialOdometerSlope k = some p' →
                                 TileCentroid V - TileCentroid U =
@@ -763,14 +765,14 @@ private theorem positiveStep :
     rw [hgeomU.2.1]
     have positive := (ProperBandCurvatureStructure q hq).1
     omega
-  have hVn : V.cells.Nonempty := Finset.nonempty_iff_ne_empty.mpr hnV
+  have hVn : V.cells.Nonempty := Finset.ne_empty_iff_nonempty.symm.mpr hnV
   have hselection := P5589T1UnitInterfaceSelection C Ci hunit orientation
     base Rminus Rplus U V tiles reverseTiles hs reverseHs hminus hplus f k
     hOf hOk hUn hVn hrespect hreverseRespect hhead hlast hRS hnadj
     hancestors hreverseAncestors Eminus Eplus htouchMinus htouchPlus
     hCrossLast x hxf hxk
   obtain ⟨z,hz⟩ := CurvatureOneBandCircleClassification Ci hunit
-  have hCiunit : Ci.1.1.1 = 1 := hunit
+  have hCiunit : Ci.val.val.1 = 1 := hunit
   obtain ⟨A,B,hvalues⟩ := P5589T1LinkedUnitValues C Ci z hz orientation
     base Rminus Rplus U V tiles reverseTiles hs reverseHs hminus hplus f k
     g x hrespect hreverseRespect hhead hlast hreverseLast hgf hgk hxf hxk
@@ -813,7 +815,7 @@ theorem P5596T1LeftWeb
   have left : ∀ n : Nat,
       ∀ (C : BandCircle) (T₁ T₂ : ProtoTile) (h₁ h₂ : PartialOdometer)
         (g : IntegerLatticeFunction) (x : GaussianInt),
-      C.1.1.1.toNat = n →
+      C.val.val.1.toNat = n →
       OdometerCompatibility h₁ h₂ →
       GlobalOdometerExtends g h₁ → GlobalOdometerExtends g h₂ →
       x ∈ h₁.domain → x ∈ h₂.domain →
@@ -825,7 +827,7 @@ theorem P5596T1LeftWeb
     induction n using Nat.strong_induction_on with
     | ind n ih =>
       intro C T₁ T₂ h₁ h₂ g x hn hcompat hg₁ hg₂ hx₁ hx₂ hstar hleft
-      by_cases hc : C.1.1.1 = 1
+      by_cases hc : C.val.val.1 = 1
       · obtain ⟨z, hz⟩ := CurvatureOneBandCircleClassification C hc
         obtain ⟨ht₁, ht₂, p₁, p₂, hp₁, hp₂, hstep⟩ := hleft
         have hdata := LeftWebGeometry.hdata C T₁ T₂ hc p₁ p₂ hstep
@@ -886,7 +888,7 @@ theorem P5596T1LeftWeb
               ⟨⟨q i.succ, Or.inl hpos, q, hq.1, i.succ, rfl⟩, hpos⟩
             have positiveStep (U V : ProtoTile) (f k : PartialOdometer)
                 (p p' : Real × Real)
-                (hOf : TileOdometer C.1.1 U f) (hOk : TileOdometer C.1.1 V k)
+                (hOf : TileOdometer C.val.val U f) (hOk : TileOdometer C.val.val V k)
                 (hpf : PartialOdometerSlope f = some p)
                 (hpk : PartialOdometerSlope k = some p')
                 (hcUV : TileCentroid V - TileCentroid U =
@@ -940,7 +942,7 @@ theorem P5596T1LeftWeb
             · have hpos : 0 < (q i.succ).1 := LeftWebGeometry.hposAt619 q i hq hzero
               let Ci : BandCircle :=
                 ⟨⟨q i.succ, Or.inl hpos, q, hq.1, i.succ, rfl⟩, hpos⟩
-              have hlarge : 1 < Ci.1.1.1 := by change 1 < (q i.succ).1; omega
+              have hlarge : 1 < Ci.val.val.1 := by change 1 < (q i.succ).1; omega
               obtain ⟨U, V, f, k, ha, hb, hadj, hxf, hxk, hcover⟩ :=
                 (LeftAdjacentOdometerCompatibility C T₁ T₂ h₁ h₂ horiginal).2
                   q hq i e Ci hqC rfl hlarge hcent x hx₁ hx₂ hstar
@@ -948,11 +950,11 @@ theorem P5596T1LeftWeb
                   hpos U f ha
               have hgk : GlobalOdometerExtends g k := LeftWebGeometry.hgk C T₂ h₂ g hg₂ q i hq
                   hpos V k hb
-              exact ih Ci.1.1.1.toNat (LeftWebGeometry.hbelow C n hn hc q i hq hqC hunit hzero
+              exact ih Ci.val.val.1.toNat (LeftWebGeometry.hbelow C n hn hc q i hq hqC hunit hzero
                   hpos) Ci U V f k g x rfl
                 (LeftAdjacentOdometerCompatibility Ci U V f k hadj).1
                 hgf hgk hxf hxk hcover hadj
-  exact left C.1.1.1.toNat C T₁ T₂ h₁ h₂ g x rfl
+  exact left C.val.val.1.toNat C T₁ T₂ h₁ h₂ g x rfl
     hcompat hg₁ hg₂ hx₁ hx₂ hstar hleft
 
 end ApollonianSuperharmonic

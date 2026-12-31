@@ -164,13 +164,13 @@ theorem realize_satKernel {A : Type} [Language.sat.Structure A]
     (@Sentence.Realize satSOLang A
         (@sumStructure _ _ A _ (satAssignBlock.structure ρ)) satKernel) ↔
       ∀ c : A, RelMap satIsClause ![c] → ∃ x : A,
-        (RelMap satPosIn ![c, x] ∧ ρ satNuSym.1 fun _ => x) ∨
-          (RelMap satNegIn ![c, x] ∧ ¬ρ satNuSym.1 fun _ => x) := by
+        (RelMap satPosIn ![c, x] ∧ ρ satNuSym.val fun _ => x) ∨
+          (RelMap satNegIn ![c, x] ∧ ¬ρ satNuSym.val fun _ => x) := by
   let := satAssignBlock.structure ρ
   have hsub : ∀ (w : Fin 1 → A),
-      RelMap (L := satSOLang) (M := A) kNuSym w ↔ ρ satNuSym.1 fun _ => w 0 := by
+      RelMap (L := satSOLang) (M := A) kNuSym w ↔ ρ satNuSym.val fun _ => w 0 := by
     intro w
-    change ρ satNuSym.1 _ ↔ ρ satNuSym.1 _
+    change ρ satNuSym.val _ ↔ ρ satNuSym.val _
     exact iff_of_eq (congrArg _ (funext fun j => congrArg w (Subsingleton.elim _ _)))
   rw [satKernel]
   simp only [Sentence.Realize, Formula.realize_iAlls, Formula.realize_imp,
@@ -202,7 +202,7 @@ theorem sat_sigmaSODefinable : SigmaSODefinable 1 SAT := by
     exact ⟨fun _ x => ν (x ⟨0, Nat.one_pos⟩),
       (realize_satKernel _).mpr fun c hc => hν c hc⟩
   · rintro ⟨ρ, hρ⟩
-    exact ⟨fun a => ρ satNuSym.1 fun _ => a, fun c hc => (realize_satKernel ρ).mp hρ c hc⟩
+    exact ⟨fun a => ρ satNuSym.val fun _ => a, fun c hc => (realize_satKernel ρ).mp hρ c hc⟩
 
 end SigmaOne
 

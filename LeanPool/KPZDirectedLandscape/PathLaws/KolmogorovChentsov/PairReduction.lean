@@ -40,9 +40,9 @@ theorem lintegral_iSup_pairs_rpow_le {T E Ω : Type*} [PseudoEMetricSpace T]
       (⨆ (s : M) (t : {t : M // edist s t ≤ c}), edist (X s ω) (X t ω)) ^ ν ≤
         2 ^ ν * ∑ p ∈ K, edist (X p.1 ω) (X p.2 ω) ^ ν := by
     calc
-      _ ≤ (2 * ⨆ p : K, edist (X p.1.1 ω) (X p.1.2 ω)) ^ ν :=
+      _ ≤ (2 * ⨆ p : K, edist (X p.val.1 ω) (X p.val.2 ω)) ^ ν :=
         ENNReal.rpow_le_rpow (hsup (fun t => X t ω)) hν.le
-      _ = 2 ^ ν * (⨆ p : K, edist (X p.1.1 ω) (X p.1.2 ω)) ^ ν :=
+      _ = 2 ^ ν * (⨆ p : K, edist (X p.val.1 ω) (X p.val.2 ω)) ^ ν :=
         ENNReal.mul_rpow_of_nonneg _ _ hν.le
       _ ≤ _ := by
         apply mul_le_mul_right

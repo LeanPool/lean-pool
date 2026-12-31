@@ -47,9 +47,9 @@ private theorem habAt289 :
 
 private theorem bm :
     ∀ (K : DiamondParameter), ∀ (F : ℤ → ℤ → ℤ), ∀ (g : IntegerLatticeFunction), (∀ (x :
-        GaussianInt), g (x + ⟨(↑K.1 : ℤ) + (1 : ℤ), (↑K.1 : ℤ)⟩) = g x + (↑K.1 : ℤ) * x.re + x.im
-        + (↑K.1 : ℤ) * ((↑K.1 : ℤ) + (1 : ℤ)) / (2 : ℤ)) → (
-    let k : Int := K.1
+        GaussianInt), g (x + ⟨(↑K.val : ℤ) + (1 : ℤ), (↑K.val : ℤ)⟩) =
+          g x + (↑K.val : ℤ) * x.re + x.im + (↑K.val : ℤ) * ((↑K.val : ℤ) + (1 : ℤ)) / (2 : ℤ)) → (
+    let k : Int := K.val
     let C : Int := k*(k+1)/2
     (∀ (p : Int), ∀ (q : Int), (|p| ≤ k ∧ |q-k| ≤ k ∧ |p|+|q-k| ≤ k+1) → (g ⟨p,q⟩ = F p q)) → (∀
         (p : ℤ), ∀ (q : ℤ), ∀ (e : ℤ), |p + k + (1 : ℤ)| ≤ k ∧ |q| ≤ k ∧ |p + k + (1 : ℤ)| + |q|
@@ -67,9 +67,9 @@ private theorem bm :
 
 private theorem cm :
     ∀ (K : DiamondParameter), ∀ (F : ℤ → ℤ → ℤ), ∀ (g : IntegerLatticeFunction), (∀ (x :
-        GaussianInt), g (x + ⟨-(↑K.1 : ℤ) - (1 : ℤ), (↑K.1 : ℤ)⟩) = g x - (↑K.1 : ℤ) * x.im -
-        (↑K.1 : ℤ) * ((↑K.1 : ℤ) + (1 : ℤ)) / (2 : ℤ)) → (
-    let k : Int := K.1
+        GaussianInt), g (x + ⟨-(↑K.val : ℤ) - (1 : ℤ), (↑K.val : ℤ)⟩) = g x - (↑K.val : ℤ) * x.im -
+        (↑K.val : ℤ) * ((↑K.val : ℤ) + (1 : ℤ)) / (2 : ℤ)) → (
+    let k : Int := K.val
     let C : Int := k*(k+1)/2
     (∀ (p : Int), ∀ (q : Int), (|p| ≤ k ∧ |q-k| ≤ k ∧ |p|+|q-k| ≤ k+1) → (g ⟨p,q⟩ = F p q)) → (∀
         (p : ℤ), ∀ (q : ℤ), ∀ (e : ℤ), |p - k - (1 : ℤ)| ≤ k ∧ |q| ≤ k ∧ |p - k - (1 : ℤ)| + |q|
@@ -87,9 +87,9 @@ private theorem cm :
 
 private theorem bp :
     ∀ (K : DiamondParameter), ∀ (F : ℤ → ℤ → ℤ), ∀ (g : IntegerLatticeFunction), (∀ (x :
-        GaussianInt), g (x + ⟨(↑K.1 : ℤ) + (1 : ℤ), (↑K.1 : ℤ)⟩) = g x + (↑K.1 : ℤ) * x.re + x.im
-        + (↑K.1 : ℤ) * ((↑K.1 : ℤ) + (1 : ℤ)) / (2 : ℤ)) → (
-    let k : Int := K.1
+        GaussianInt), g (x + ⟨(↑K.val : ℤ) + (1 : ℤ), (↑K.val : ℤ)⟩) =
+          g x + (↑K.val : ℤ) * x.re + x.im + (↑K.val : ℤ) * ((↑K.val : ℤ) + (1 : ℤ)) / (2 : ℤ)) → (
+    let k : Int := K.val
     let C : Int := k*(k+1)/2
     (∀ (p : Int), ∀ (q : Int), (|p| ≤ k ∧ |q-k| ≤ k ∧ |p|+|q-k| ≤ k+1) → (g ⟨p,q⟩ = F p q)) → (∀
         (p : ℤ), ∀ (q : ℤ), ∀ (e : ℤ), |p - k - (1 : ℤ)| ≤ k ∧ |q - (2 : ℤ) * k| ≤ k ∧ |p - k -
@@ -109,9 +109,9 @@ private theorem bp :
 
 private theorem cp :
     ∀ (K : DiamondParameter), ∀ (F : ℤ → ℤ → ℤ), ∀ (g : IntegerLatticeFunction), (∀ (x :
-        GaussianInt), g (x + ⟨-(↑K.1 : ℤ) - (1 : ℤ), (↑K.1 : ℤ)⟩) = g x - (↑K.1 : ℤ) * x.im -
-        (↑K.1 : ℤ) * ((↑K.1 : ℤ) + (1 : ℤ)) / (2 : ℤ)) → (
-    let k : Int := K.1
+        GaussianInt), g (x + ⟨-(↑K.val : ℤ) - (1 : ℤ), (↑K.val : ℤ)⟩) = g x - (↑K.val : ℤ) * x.im -
+        (↑K.val : ℤ) * ((↑K.val : ℤ) + (1 : ℤ)) / (2 : ℤ)) → (
+    let k : Int := K.val
     let C : Int := k*(k+1)/2
     (∀ (p : Int), ∀ (q : Int), (|p| ≤ k ∧ |q-k| ≤ k ∧ |p|+|q-k| ≤ k+1) → (g ⟨p,q⟩ = F p q)) → (∀
         (p : ℤ), ∀ (q : ℤ), ∀ (e : ℤ), |p + k + (1 : ℤ)| ≤ k ∧ |q - (2 : ℤ) * k| ≤ k ∧ |p + k +
@@ -131,9 +131,9 @@ private theorem cp :
 
 private theorem am :
     ∀ (K : DiamondParameter), ∀ (F : ℤ → ℤ → ℤ), ∀ (g : IntegerLatticeFunction), (∀ (x :
-        GaussianInt), g (x + ⟨(0 : ℤ), -((2 : ℤ) * (↑K.1 : ℤ))⟩) = g x + -(↑K.1 : ℤ) * x.re +
-        ((↑K.1 : ℤ) - (1 : ℤ)) * x.im - (↑K.1 : ℤ) * ((↑K.1 : ℤ) - (2 : ℤ))) → (
-    let k : Int := K.1
+        GaussianInt), g (x + ⟨(0 : ℤ), -((2 : ℤ) * (↑K.val : ℤ))⟩) = g x + -(↑K.val : ℤ) * x.re +
+        ((↑K.val : ℤ) - (1 : ℤ)) * x.im - (↑K.val : ℤ) * ((↑K.val : ℤ) - (2 : ℤ))) → (
+    let k : Int := K.val
     (∀ (p : Int), ∀ (q : Int), (|p| ≤ k ∧ |q-k| ≤ k ∧ |p|+|q-k| ≤ k+1) → (g ⟨p,q⟩ = F p q)) → (∀
         (p : ℤ), ∀ (q : ℤ), ∀ (e : ℤ), |p| ≤ k ∧ |q + k| ≤ k ∧ |p| + |q + k| ≤ k + (1 : ℤ) → F p
         (q + (2 : ℤ) * k) - k * p + (k - (1 : ℤ)) * (q + (2 : ℤ) * k) - k * (k - (2 : ℤ)) = F p q
@@ -152,9 +152,9 @@ private theorem am :
 
 private theorem ap :
     ∀ (K : DiamondParameter), ∀ (F : ℤ → ℤ → ℤ), ∀ (g : IntegerLatticeFunction), (∀ (x :
-        GaussianInt), g (x + ⟨(0 : ℤ), -((2 : ℤ) * (↑K.1 : ℤ))⟩) = g x + -(↑K.1 : ℤ) * x.re +
-        ((↑K.1 : ℤ) - (1 : ℤ)) * x.im - (↑K.1 : ℤ) * ((↑K.1 : ℤ) - (2 : ℤ))) → (
-    let k : Int := K.1
+        GaussianInt), g (x + ⟨(0 : ℤ), -((2 : ℤ) * (↑K.val : ℤ))⟩) = g x + -(↑K.val : ℤ) * x.re +
+        ((↑K.val : ℤ) - (1 : ℤ)) * x.im - (↑K.val : ℤ) * ((↑K.val : ℤ) - (2 : ℤ))) → (
+    let k : Int := K.val
     (∀ (p : Int), ∀ (q : Int), (|p| ≤ k ∧ |q-k| ≤ k ∧ |p|+|q-k| ≤ k+1) → (g ⟨p,q⟩ = F p q)) → (∀
         (p : ℤ), ∀ (q : ℤ), ∀ (e : ℤ), |p| ≤ k ∧ |q - (3 : ℤ) * k| ≤ k ∧ |p| + |q - (3 : ℤ) * k|
         ≤ k + (1 : ℤ) → F p (q - (2 : ℤ) * k) + k * p - (k - (1 : ℤ)) * q + k * (k - (2 : ℤ)) = F
@@ -173,12 +173,384 @@ private theorem ap :
 
 end DiamondLaplacianProof
 
+namespace DiamondLaplacianTable
+
+theorem tri (a : Int) : 2 * (a * (a - 1) / 2) = a * (a - 1) := by
+  have h := Int.emod_two_eq_zero_or_one a
+  rcases h with h | h
+  · have ha : a = 2 * (a / 2) := by omega
+    rw [ha]
+    have he : 2 * (a / 2) * (2 * (a / 2) - 1) =
+        2 * ((a / 2) * (2 * (a / 2) - 1)) := by ring
+    rw [he, Int.mul_ediv_cancel_left _ (by norm_num : (2 : Int) ≠ 0)]
+  · have ha : a = 2 * (a / 2) + 1 := by omega
+    rw [ha]
+    have he : (2 * (a / 2) + 1) * (2 * (a / 2) + 1 - 1) =
+        2 * ((2 * (a / 2) + 1) * (a / 2)) := by ring
+    rw [he, Int.mul_ediv_cancel_left _ (by norm_num : (2 : Int) ≠ 0)]
+
+theorem square (d : Int) : 4 * (d ^ 2 / 4) = d ^ 2 - d % 2 := by
+  rcases Int.emod_two_eq_zero_or_one d with h | h
+  · have hd : d = 2 * (d / 2) := by omega
+    have he : d^2 = 4 * (d/2)^2 := by
+      conv_lhs => rw [hd]
+      ring
+    rw [he, Int.mul_ediv_cancel_left _ (by norm_num : (4 : Int) ≠ 0), h]
+    ring
+  · have hd : d = 2 * (d / 2) + 1 := by omega
+    have he : d^2 = 4 * ((d/2)^2 + d/2) + 1 := by
+      conv_lhs => rw [hd]
+      ring
+    rw [he, h]
+    omega
+
+theorem scaled (p q : Int) :
+    4 * (fun (p q : Int) => (Int.natAbs p : Int) * ((Int.natAbs p : Int) - 1) / 2 -
+      (p - q) ^ 2 / 4) p q = 2 * p ^ 2 - 2 * |p| - (p - q) ^ 2 + (p - q) % 2 := by
+  let F (p q : Int) : Int :=
+    (Int.natAbs p : Int) * ((Int.natAbs p : Int) - 1) / 2 - (p-q)^2 / 4
+  change 4*F p q = 2*p^2-2*|p|-(p-q)^2+(p-q)%2
+  have ht := tri (Int.natAbs p : Int)
+  have hs := square (p-q)
+  have hab : (Int.natAbs p : Int)^2 = p^2 := by
+    rw [Int.natCast_natAbs, sq_abs]
+  unfold F
+  rw [Int.natCast_natAbs] at ht hab ⊢
+  nlinarith only [ht, hs, hab]
+
+theorem domain (K : DiamondParameter) (p q : Int)
+    (h : |p| ≤ (K.val : Int) ∧ |q - K.val| ≤ (K.val : Int) ∧
+      |p| + |q - K.val| ≤ (K.val : Int) + 1) :
+    (⟨p, q⟩ : GaussianInt) ∈ DiamondVertexDomains K false := by
+  change max (Int.natAbs p) (max (Int.natAbs (q-K.val))
+    (Int.natAbs p + Int.natAbs (q-K.val) - 1)) ≤ K.val
+  rw [max_le_iff, max_le_iff]
+  have hp := Int.natCast_natAbs p
+  have hq := Int.natCast_natAbs (q-K.val)
+  omega
+
+theorem periodic (g : IntegerLatticeFunction) (v : GaussianInt)
+    (a b c : Int)
+    (h : ∀ x, g (x + v) = g x + a * x.re + b * x.im + c) :
+    ∀ x, FourNeighborLaplacian g (x + v) = FourNeighborLaplacian g x := by
+  intro x
+  unfold FourNeighborLaplacian
+  rw [show x+v+1 = (x+1)+v by abel,
+    show x+v-1 = (x-1)+v by abel,
+    show x+v+⟨0,1⟩ = (x+⟨0,1⟩)+v by abel,
+    show x+v-⟨0,1⟩ = (x-⟨0,1⟩)+v by abel]
+  rw [h, h, h, h, h]
+  simp only [Zsqrtd.re_add, Zsqrtd.im_add, Zsqrtd.re_sub,
+    Zsqrtd.im_sub, Zsqrtd.re_one, Zsqrtd.im_one]
+  ring
+
+theorem formalLap (F : Int → Int → Int)
+    (hscale : ∀ p q, 4 * F p q = 2 * p ^ 2 - 2 * |p| - (p - q) ^ 2 + (p - q) % 2) (p q : Int) :
+    F (p + 1) q + F (p - 1) q + F p (q + 1) + F p (q - 1) - 4 * F p q =
+      1 - 2 * ((p - q) % 2) - (if p = 0 then 1 else 0) := by
+  have h1 := hscale (p+1) q
+  have h2 := hscale (p-1) q
+  have h3 := hscale p (q+1)
+  have h4 := hscale p (q-1)
+  have h0 := hscale p q
+  have hm : (p+1-q)%2 + (p-1-q)%2 + (p-(q+1))%2 + (p-(q-1))%2 =
+      4 - 4*((p-q)%2) := by omega
+  have hab : |p+1| + |p-1| - 2*|p| = (if p=0 then 2 else 0) := DiamondLaplacianProof.habAt289 F
+      p q h0
+  split_ifs at hab ⊢
+  all_goals
+    apply mul_left_cancel₀ (by norm_num : (4 : Int) ≠ 0)
+    linear_combination h1+h2+h3+h4-4*h0-2*hab+hm
+
+theorem shellErrors (k p q : Int) (hk : 1 ≤ k)
+    (hp : |p| ≤ k) (hq : |q - k| ≤ k)
+    (ht : k ≤ |p| + |q - k| ∧ |p| + |q - k| ≤ k + 1) :
+    (fun (k p q : Int) => if |p| ≤ k ∧ |q - k| ≤ k ∧ |p| + |q - k| ≤ k + 1 then 0
+  else if q = k then 0 else 1) k (p + 1) q + (fun (k p q : Int) => if |p| ≤ k ∧ |q - k| ≤ k ∧
+      |p| + |q - k| ≤ k + 1 then 0
+  else if q = k then 0 else 1) k (p - 1) q + (fun (k p q : Int) => if |p| ≤ k ∧ |q - k| ≤ k ∧
+      |p| + |q - k| ≤ k + 1 then 0
+  else if q = k then 0 else 1) k p (q + 1) + (fun (k p q : Int) => if |p| ≤ k ∧ |q - k| ≤ k ∧
+      |p| + |q - k| ≤ k + 1 then 0
+  else if q = k then 0 else 1) k p (q - 1) = 2 * ((p - q) % 2) + (if p = 0 then 1 else 0) := by
+  let E (k p q : Int) : Int :=
+    if |p| ≤ k ∧ |q-k| ≤ k ∧ |p|+|q-k| ≤ k+1 then 0
+    else if q=k then 0 else 1
+  change E k (p+1) q+E k (p-1) q+E k p (q+1)+E k p (q-1) =
+    2*((p-q)%2)+(if p=0 then 1 else 0)
+  by_cases hp0 : p=0
+  · subst p
+    have cases : q=0 ∨ q=2*k := by
+      simp only [abs_eq_max_neg] at hp hq ht
+      omega
+    rcases cases with rfl | rfl
+    all_goals
+      simp only [abs_eq_max_neg] at hp hq ht
+      simp (disch := omega) only [E, abs_eq_max_neg, max_eq_left,
+        max_eq_right, ite_eq_left, ite_eq_right]
+      simp
+  by_cases hq0 : q=k
+  · subst q
+    have cases : p = -k ∨ p=k := by
+      simp only [abs_eq_max_neg] at hp hq ht
+      omega
+    have hmod : (p - k) % 2 = 0 := by
+      rcases cases with h | h
+      · rw [h, show -k - k = 2 * (-k) by ring]
+        omega
+      · simp [h]
+    rw [hmod]
+    rcases cases with rfl | rfl
+    all_goals
+      simp only [abs_eq_max_neg] at hp hq ht
+      simp (disch := omega) only [E, abs_eq_max_neg, max_eq_left,
+        max_eq_right, ite_eq_left, ite_eq_right]
+      simp
+  have cases : |p|+|q-k|=k ∨ |p|+|q-k|=k+1 := by omega
+  rcases cases with ht0 | ht0 <;>
+    rcases lt_or_gt_of_ne hp0 with hsign | hsign <;>
+    rcases lt_or_gt_of_ne hq0 with hside | hside
+  all_goals
+    simp only [abs_eq_max_neg] at hp hq ht ht0
+    simp (disch := omega) only [E, abs_eq_max_neg, max_eq_left,
+      max_eq_right, ite_eq_left, ite_eq_right]
+    omega
+
+theorem extended (F : Int → Int → Int)
+    (hscale : ∀ p q, 4 * F p q = 2 * p ^ 2 - 2 * |p| - (p - q) ^ 2 + (p - q) % 2)
+    (K : DiamondParameter) (g : IntegerLatticeFunction)
+    (ha : ∀ x, g (x + ⟨0, -(2 * K.val : Int)⟩) =
+      g x + (-(K.val : Int)) * x.re + ((K.val : Int) - 1) * x.im -
+        (K.val : Int) * ((K.val : Int) - 2))
+    (hb : ∀ x, g (x + ⟨(K.val + 1 : Int), (K.val : Int)⟩) =
+      g x + (K.val : Int) * x.re + x.im + (K.val : Int) * (K.val + 1) / 2)
+    (hc : ∀ x, g (x + ⟨-(K.val : Int) - 1, (K.val : Int)⟩) =
+      g x - (K.val : Int) * x.im - (K.val : Int) * (K.val + 1) / 2)
+    (hf : ∀ x, x ∈ DiamondVertexDomains K false → g x = F x.re x.im)
+    (p q : Int) (hp : |p| ≤ (K.val : Int) + 1)
+    (hq : |q - K.val| ≤ (K.val : Int) + 1)
+    (ht : |p| + |q - K.val| ≤ (K.val : Int) + 2) :
+    g ⟨p, q⟩ = F p q + (fun (k p q : Int) =>
+      if |p| ≤ k ∧ |q - k| ≤ k ∧ |p| + |q - k| ≤ k + 1 then 0
+      else if q = k then 0 else 1) K.val p q := by
+  let E (k p q : Int) : Int :=
+    if |p| ≤ k ∧ |q-k| ≤ k ∧ |p|+|q-k| ≤ k+1 then 0
+    else if q=k then 0 else 1
+  change ∀ x, x ∈ DiamondVertexDomains K false → g x=F x.re x.im at hf
+  change g ⟨p,q⟩=F p q+E K.val p q
+  let k : Int := K.val
+  let C : Int := k*(k+1)/2
+  have hk : 1 ≤ k := by dsimp [k]; exact_mod_cast K.property
+  change |p| ≤ k+1 at hp
+  change |q-k| ≤ k+1 at hq
+  change |p|+|q-k| ≤ k+2 at ht
+  change g ⟨p,q⟩ = F p q + E k p q
+  have closed (p q : Int) (hd : |p| ≤ k ∧ |q-k| ≤ k ∧ |p|+|q-k| ≤ k+1) :
+      g ⟨p,q⟩ = F p q := hf _ (domain K p q hd)
+  have bm (p q e : Int)
+      (hd : |p+k+1| ≤ k ∧ |q| ≤ k ∧ |p+k+1|+|q| ≤ k+1)
+      (he : F (p+k+1) (q+k) - k*p-q-C = F p q+e) :
+      g ⟨p,q⟩ = F p q+e := DiamondLaplacianProof.bm K F g hb closed p q e hd he
+  have cm (p q e : Int)
+      (hd : |p-k-1| ≤ k ∧ |q| ≤ k ∧ |p-k-1|+|q| ≤ k+1)
+      (he : F (p-k-1) (q+k) + k*q+C = F p q+e) :
+      g ⟨p,q⟩ = F p q+e := DiamondLaplacianProof.cm K F g hc closed p q e hd he
+  have bp (p q e : Int)
+      (hd : |p-k-1| ≤ k ∧ |q-2*k| ≤ k ∧ |p-k-1|+|q-2*k| ≤ k+1)
+      (he : F (p-k-1) (q-k) + k*(p-k-1)+(q-k)+C = F p q+e) :
+      g ⟨p,q⟩ = F p q+e := DiamondLaplacianProof.bp K F g hb closed p q e hd he
+  have cp (p q e : Int)
+      (hd : |p+k+1| ≤ k ∧ |q-2*k| ≤ k ∧ |p+k+1|+|q-2*k| ≤ k+1)
+      (he : F (p+k+1) (q-k) - k*(q-k)-C = F p q+e) :
+      g ⟨p,q⟩ = F p q+e := DiamondLaplacianProof.cp K F g hc closed p q e hd he
+  have am (p q e : Int)
+      (hd : |p| ≤ k ∧ |q+k| ≤ k ∧ |p|+|q+k| ≤ k+1)
+      (he : F p (q+2*k) - k*p+(k-1)*(q+2*k)-k*(k-2) = F p q+e) :
+      g ⟨p,q⟩ = F p q+e := DiamondLaplacianProof.am K F g ha closed p q e hd he
+  have ap (p q e : Int)
+      (hd : |p| ≤ k ∧ |q-3*k| ≤ k ∧ |p|+|q-3*k| ≤ k+1)
+      (he : F p (q-2*k) + k*p-(k-1)*q+k*(k-2) = F p q+e) :
+      g ⟨p,q⟩ = F p q+e := DiamondLaplacianProof.ap K F g ha closed p q e hd he
+  by_cases hd : |p| ≤ k ∧ |q-k| ≤ k ∧ |p|+|q-k| ≤ k+1
+  · simp only [E, ite_eq_left hd, add_zero]
+    exact closed p q hd
+  simp only [E, ite_eq_right hd]
+  have hC : 2*C = k*(k+1) := by
+    dsimp [C]
+    have he : k*(k+1) = (k+1)*((k+1)-1) := by ring
+    rw [he]
+    exact tri (k+1)
+  by_cases hzero : p=0
+  · subst p
+    have cases : q = -1 ∨ q = 2*k+1 := by
+      simp only [abs_eq_max_neg] at hp hq ht hd
+      omega
+    rcases cases with rfl | rfl
+    · rw [ite_eq_right (by omega : (-1 : Int) ≠ k)]
+      apply am 0 (-1) 1
+      · simp only [abs_eq_max_neg]; omega
+      · have hy := hscale 0 (-1)
+        have hz := hscale 0 (-1+2*k)
+        have hm : (0-(-1+2*k))%2=1 := by omega
+        simp only [abs_zero, hm] at hy hz
+        have my : (0-(-1 : Int))%2=1 := by norm_num
+        rw [my] at hy
+        apply mul_left_cancel₀ (by norm_num : (4 : Int) ≠ 0)
+        linear_combination hz-hy
+    · rw [ite_eq_right (by omega : 2*k+1 ≠ k)]
+      apply ap 0 (2*k+1) 1
+      · simp only [abs_eq_max_neg]; omega
+      · have hy := hscale 0 (2*k+1)
+        have hz := hscale 0 (2*k+1-2*k)
+        have hm : (0-(2*k+1))%2=1 := by omega
+        have hmz : (0-(2*k+1-2*k))%2=1 := by omega
+        simp only [abs_zero, hm, hmz] at hy hz
+        apply mul_left_cancel₀ (by norm_num : (4 : Int) ≠ 0)
+        linear_combination hz-hy
+  by_cases hmid : q=k
+  · rw [ite_eq_left hmid]
+    subst q
+    have cases : p = -k-1 ∨ p = k+1 := by
+      simp only [abs_eq_max_neg] at hp hq ht hd
+      omega
+    rcases cases with rfl | rfl
+    · apply bm (-k-1) k 0
+      · simp only [abs_eq_max_neg]; omega
+      · have hy := hscale (-k-1) k
+        have hz := hscale (-k-1+k+1) (k+k)
+        have ay : |-k-1|=k+1 := by simp only [abs_eq_max_neg]; omega
+        have az : |-k-1+k+1|=0 := by simp only [abs_eq_max_neg]; omega
+        have my : (-k-1-k)%2=1 := by omega
+        have mz : (-k-1+k+1-(k+k))%2=0 := by omega
+        rw [ay, my] at hy
+        rw [az, mz] at hz
+        apply mul_left_cancel₀ (by norm_num : (4 : Int) ≠ 0)
+        linear_combination hz-hy-2*hC
+    · apply bp (k+1) k 0
+      · simp only [abs_eq_max_neg]; omega
+      · have hy := hscale (k+1) k
+        have hz := hscale (k+1-k-1) (k-k)
+        have ay : |k+1|=k+1 := by simp only [abs_eq_max_neg]; omega
+        have az : |k+1-k-1|=0 := by simp only [abs_eq_max_neg]; omega
+        have my : (k+1-k)%2=1 := by omega
+        have mz : (k+1-k-1-(k-k))%2=0 := by omega
+        rw [ay, my] at hy
+        rw [az, mz] at hz
+        apply mul_left_cancel₀ (by norm_num : (4 : Int) ≠ 0)
+        linear_combination hz-hy+2*hC
+  rw [ite_eq_right hmid]
+  have hout : |p|+|q-k|=k+2 := by
+    simp only [abs_eq_max_neg] at hp hq ht hd ⊢
+    omega
+  rcases lt_or_gt_of_ne hzero with hsign | hsign <;>
+    rcases lt_or_gt_of_ne hmid with hside | hside
+  · have heq : q = -p-2 := by
+      simp only [abs_eq_max_neg] at hout
+      omega
+    rw [heq]
+    apply bm p (-p-2) 1
+    · simp only [abs_eq_max_neg] at hp hq ht ⊢; omega
+    · have hy := hscale p (-p-2)
+      have hz := hscale (p+k+1) ((-p-2)+k)
+      have ay : |p| = -p := by simp only [abs_eq_max_neg]; omega
+      have az : |p+k+1| = p+k+1 := by simp only [abs_eq_max_neg] at hp ⊢; omega
+      have my : (p-(-p-2))%2=0 := by omega
+      have mz : (p+k+1-((-p-2)+k))%2=1 := by omega
+      rw [ay, my] at hy
+      rw [az, mz] at hz
+      apply mul_left_cancel₀ (by norm_num : (4 : Int) ≠ 0)
+      linear_combination hz-hy-2*hC
+  · have heq : q = p+2*k+2 := by
+      simp only [abs_eq_max_neg] at hout
+      omega
+    rw [heq]
+    apply cp p (p+2*k+2) 1
+    · simp only [abs_eq_max_neg] at hp hq ht ⊢; omega
+    · have hy := hscale p (p+2*k+2)
+      have hz := hscale (p+k+1) ((p+2*k+2)-k)
+      have ay : |p| = -p := by simp only [abs_eq_max_neg]; omega
+      have az : |p+k+1| = p+k+1 := by simp only [abs_eq_max_neg] at hp ⊢; omega
+      have my : (p-(p+2*k+2))%2=0 := by omega
+      have mz : (p+k+1-((p+2*k+2)-k))%2=1 := by omega
+      rw [ay, my] at hy
+      rw [az, mz] at hz
+      apply mul_left_cancel₀ (by norm_num : (4 : Int) ≠ 0)
+      linear_combination hz-hy-2*hC
+  · have heq : q = p-2 := by
+      simp only [abs_eq_max_neg] at hout
+      omega
+    rw [heq]
+    apply cm p (p-2) 1
+    · simp only [abs_eq_max_neg] at hp hq ht ⊢; omega
+    · have hy := hscale p (p-2)
+      have hz := hscale (p-k-1) ((p-2)+k)
+      have ay : |p| = p := by simp only [abs_eq_max_neg]; omega
+      have az : |p-k-1| = -(p-k-1) := by simp only [abs_eq_max_neg] at hp ⊢; omega
+      have my : (p-(p-2))%2=0 := by omega
+      have mz : (p-k-1-((p-2)+k))%2=1 := by omega
+      rw [ay, my] at hy
+      rw [az, mz] at hz
+      apply mul_left_cancel₀ (by norm_num : (4 : Int) ≠ 0)
+      linear_combination hz-hy+2*hC
+  · have heq : q = 2*k+2-p := by
+      simp only [abs_eq_max_neg] at hout
+      omega
+    rw [heq]
+    apply bp p (2*k+2-p) 1
+    · simp only [abs_eq_max_neg] at hp hq ht ⊢; omega
+    · have hy := hscale p (2*k+2-p)
+      have hz := hscale (p-k-1) ((2*k+2-p)-k)
+      have ay : |p| = p := by simp only [abs_eq_max_neg]; omega
+      have az : |p-k-1| = -(p-k-1) := by simp only [abs_eq_max_neg] at hp ⊢; omega
+      have my : (p-(2*k+2-p))%2=0 := by omega
+      have mz : (p-k-1-((2*k+2-p)-k))%2=1 := by omega
+      rw [ay, my] at hy
+      rw [az, mz] at hz
+      apply mul_left_cancel₀ (by norm_num : (4 : Int) ≠ 0)
+      linear_combination hz-hy+2*hC
+
+theorem bounds (K : DiamondParameter) (p q : Int)
+    (h : (⟨p, q⟩ : GaussianInt) ∈ DiamondVertexDomains K false) :
+    |p| ≤ (K.val : Int) ∧ |q - K.val| ≤ (K.val : Int) ∧
+      |p| + |q - K.val| ≤ (K.val : Int) + 1 := by
+  change max (Int.natAbs p) (max (Int.natAbs (q-K.val))
+    (Int.natAbs p + Int.natAbs (q-K.val) - 1)) ≤ K.val at h
+  rw [max_le_iff, max_le_iff] at h
+  have hp := Int.natCast_natAbs p
+  have hq := Int.natCast_natAbs (q-K.val)
+  omega
+
+theorem stencil (F : Int → Int → Int)
+    (hscale : ∀ p q, 4 * F p q = 2 * p ^ 2 - 2 * |p| - (p - q) ^ 2 + (p - q) % 2)
+    (g : IntegerLatticeFunction) (p q e1 e2 e3 e4 : Int)
+    (h0 : g ⟨p, q⟩ = F p q)
+    (h1 : g ⟨p + 1, q⟩ = F (p + 1) q + e1)
+    (h2 : g ⟨p - 1, q⟩ = F (p - 1) q + e2)
+    (h3 : g ⟨p, q + 1⟩ = F p (q + 1) + e3)
+    (h4 : g ⟨p, q - 1⟩ = F p (q - 1) + e4) :
+    FourNeighborLaplacian g ⟨p, q⟩ =
+      1 - 2 * ((p - q) % 2) - (if p = 0 then 1 else 0) + e1 + e2 + e3 + e4 := by
+  change g ⟨p,q⟩=F p q at h0
+  change g ⟨p+1,q⟩=F (p+1) q+e1 at h1
+  change g ⟨p-1,q⟩=F (p-1) q+e2 at h2
+  change g ⟨p,q+1⟩=F p (q+1)+e3 at h3
+  change g ⟨p,q-1⟩=F p (q-1)+e4 at h4
+  have a : (⟨p,q⟩ : GaussianInt)+1 = ⟨p+1,q⟩ := by ext <;> simp
+  have b : (⟨p,q⟩ : GaussianInt)-1 = ⟨p-1,q⟩ := by ext <;> simp
+  have c : (⟨p,q⟩ : GaussianInt)+⟨0,1⟩ = ⟨p,q+1⟩ := by ext <;> simp
+  have d : (⟨p,q⟩ : GaussianInt)-⟨0,1⟩ = ⟨p,q-1⟩ := by ext <;> simp
+  rw [FourNeighborLaplacian, a, b, c, d, h0, h1, h2, h3, h4]
+  linarith only [formalLap F hscale p q]
+
+end DiamondLaplacianTable
+
+open DiamondLaplacianTable in
 theorem DiamondLaplacianTable (K : DiamondParameter) :
     (∀ x, FourNeighborLaplacian (DiamondOdometer K)
-        (x + ⟨0, (2 * K.1 : Int)⟩) =
+        (x + ⟨0, (2 * K.val : Int)⟩) =
           FourNeighborLaplacian (DiamondOdometer K) x ∧
       FourNeighborLaplacian (DiamondOdometer K)
-        (x + ⟨(K.1 + 1 : Int), (K.1 : Int)⟩) =
+        (x + ⟨(K.val + 1 : Int), (K.val : Int)⟩) =
           FourNeighborLaplacian (DiamondOdometer K) x) ∧
     (∀ x, x ∈ DiamondVertexDomains K false ->
       x ∉ DiamondVertexDomains K true ->
@@ -196,8 +568,8 @@ theorem DiamondLaplacianTable (K : DiamondParameter) :
   have hscale : ∀ p q, 4*F p q=2*p^2-2*|p|-(p-q)^2+(p-q)%2 := scaled
   obtain ⟨ha, hb, hc, hf⟩ :=
     (Classical.choose_spec (DiamondOdometerExistsUnique K)).1
-  let k : Int := K.1
-  have hk : 1 ≤ k := by dsimp [k]; exact_mod_cast K.2
+  let k : Int := K.val
+  have hk : 1 ≤ k := by dsimp [k]; exact_mod_cast K.property
   have hF : ∀ x, x ∈ DiamondVertexDomains K false →
       DiamondOdometer K x = F x.re x.im := hf
   have hpa := periodic (DiamondOdometer K) ⟨0,-(2*k)⟩
@@ -224,7 +596,7 @@ theorem DiamondLaplacianTable (K : DiamondParameter) :
     · exact hpb x
   · rintro ⟨p,q⟩ hx hi
     have hd := bounds K p q hx
-    change ¬ Int.natAbs p + Int.natAbs (q-k) ≤ K.1-1 at hi
+    change ¬ Int.natAbs p + Int.natAbs (q-k) ≤ K.val-1 at hi
     have hpabs := Int.natCast_natAbs p
     have hqabs := Int.natCast_natAbs (q-k)
     have hshell : k ≤ |p|+|q-k| ∧ |p|+|q-k| ≤ k+1 := by
@@ -250,7 +622,7 @@ theorem DiamondLaplacianTable (K : DiamondParameter) :
         E k (p+1) q+E k (p-1) q+E k p (q+1)+E k p (q-1) at hl
     linarith only [hl, he]
   · rintro ⟨p,q⟩ hx
-    change Int.natAbs p + Int.natAbs (q-k) ≤ K.1-1 at hx
+    change Int.natAbs p + Int.natAbs (q-k) ≤ K.val-1 at hx
     have hpabs := Int.natCast_natAbs p
     have hqabs := Int.natCast_natAbs (q-k)
     have hi : |p|+|q-k| ≤ k-1 := by omega
@@ -274,363 +646,6 @@ theorem DiamondLaplacianTable (K : DiamondParameter) :
       (if Even (p+q) then 1 else -1) - (if p=0 then 1 else 0)
     rw [hpar]
     simpa using hl
-where
-  tri (a : Int) : 2 * (a * (a-1) / 2) = a * (a-1) := by
-    have h := Int.emod_two_eq_zero_or_one a
-    rcases h with h | h
-    · have ha : a = 2 * (a / 2) := by omega
-      rw [ha]
-      have he : 2 * (a / 2) * (2 * (a / 2) - 1) =
-          2 * ((a / 2) * (2 * (a / 2) - 1)) := by ring
-      rw [he, Int.mul_ediv_cancel_left _ (by norm_num : (2 : Int) ≠ 0)]
-    · have ha : a = 2 * (a / 2) + 1 := by omega
-      rw [ha]
-      have he : (2 * (a / 2) + 1) * (2 * (a / 2) + 1 - 1) =
-          2 * ((2 * (a / 2) + 1) * (a / 2)) := by ring
-      rw [he, Int.mul_ediv_cancel_left _ (by norm_num : (2 : Int) ≠ 0)]
-  square (d : Int) : 4 * (d^2 / 4) = d^2 - d % 2 := by
-    rcases Int.emod_two_eq_zero_or_one d with h | h
-    · have hd : d = 2 * (d / 2) := by omega
-      have he : d^2 = 4 * (d/2)^2 := by
-        conv_lhs => rw [hd]
-        ring
-      rw [he, Int.mul_ediv_cancel_left _ (by norm_num : (4 : Int) ≠ 0), h]
-      ring
-    · have hd : d = 2 * (d / 2) + 1 := by omega
-      have he : d^2 = 4 * ((d/2)^2 + d/2) + 1 := by
-        conv_lhs => rw [hd]
-        ring
-      rw [he, h]
-      omega
-  scaled (p q : Int) :
-      4 * (fun (p q : Int) => (Int.natAbs p : Int) * ((Int.natAbs p : Int) - 1) / 2 - (p-q)^2 /
-          4) p q = 2*p^2 - 2*|p| - (p-q)^2 + (p-q)%2 := by
-    let F (p q : Int) : Int :=
-      (Int.natAbs p : Int) * ((Int.natAbs p : Int) - 1) / 2 - (p-q)^2 / 4
-    change 4*F p q = 2*p^2-2*|p|-(p-q)^2+(p-q)%2
-    have ht := tri (Int.natAbs p : Int)
-    have hs := square (p-q)
-    have hab : (Int.natAbs p : Int)^2 = p^2 := by
-      rw [Int.natCast_natAbs, sq_abs]
-    unfold F
-    rw [Int.natCast_natAbs] at ht hab ⊢
-    nlinarith only [ht, hs, hab]
-  domain (K : DiamondParameter) (p q : Int)
-      (h : |p| ≤ (K.1 : Int) ∧ |q-K.1| ≤ (K.1 : Int) ∧
-        |p| + |q-K.1| ≤ (K.1 : Int)+1) :
-      (⟨p,q⟩ : GaussianInt) ∈ DiamondVertexDomains K false := by
-    change max (Int.natAbs p) (max (Int.natAbs (q-K.1))
-      (Int.natAbs p + Int.natAbs (q-K.1) - 1)) ≤ K.1
-    rw [max_le_iff, max_le_iff]
-    have hp := Int.natCast_natAbs p
-    have hq := Int.natCast_natAbs (q-K.1)
-    omega
-  periodic (g : IntegerLatticeFunction) (v : GaussianInt)
-      (a b c : Int)
-      (h : ∀ x, g (x+v) = g x + a*x.re + b*x.im + c) :
-      ∀ x, FourNeighborLaplacian g (x+v) = FourNeighborLaplacian g x := by
-    intro x
-    unfold FourNeighborLaplacian
-    rw [show x+v+1 = (x+1)+v by abel,
-      show x+v-1 = (x-1)+v by abel,
-      show x+v+⟨0,1⟩ = (x+⟨0,1⟩)+v by abel,
-      show x+v-⟨0,1⟩ = (x-⟨0,1⟩)+v by abel]
-    rw [h, h, h, h, h]
-    simp only [Zsqrtd.re_add, Zsqrtd.im_add, Zsqrtd.re_sub,
-      Zsqrtd.im_sub, Zsqrtd.re_one, Zsqrtd.im_one]
-    ring
-  formalLap (F : Int → Int → Int)
-      (hscale : ∀ p q, 4*F p q=2*p^2-2*|p|-(p-q)^2+(p-q)%2) (p q : Int) :
-      F (p+1) q + F (p-1) q + F p (q+1) + F p (q-1) - 4*F p q =
-      1 - 2*((p-q)%2) - (if p=0 then 1 else 0) := by
-    have h1 := hscale (p+1) q
-    have h2 := hscale (p-1) q
-    have h3 := hscale p (q+1)
-    have h4 := hscale p (q-1)
-    have h0 := hscale p q
-    have hm : (p+1-q)%2 + (p-1-q)%2 + (p-(q+1))%2 + (p-(q-1))%2 =
-        4 - 4*((p-q)%2) := by omega
-    have hab : |p+1| + |p-1| - 2*|p| = (if p=0 then 2 else 0) := DiamondLaplacianProof.habAt289 F
-        p q h0
-    split_ifs at hab ⊢
-    all_goals
-      apply mul_left_cancel₀ (by norm_num : (4 : Int) ≠ 0)
-      linear_combination h1+h2+h3+h4-4*h0-2*hab+hm
-  shellErrors (k p q : Int) (hk : 1 ≤ k)
-      (hp : |p| ≤ k) (hq : |q-k| ≤ k)
-      (ht : k ≤ |p|+|q-k| ∧ |p|+|q-k| ≤ k+1) :
-      (fun (k p q : Int) => if |p| ≤ k ∧ |q-k| ≤ k ∧ |p|+|q-k| ≤ k+1 then 0
-    else if q=k then 0 else 1) k (p+1) q + (fun (k p q : Int) => if |p| ≤ k ∧ |q-k| ≤ k ∧
-        |p|+|q-k| ≤ k+1 then 0
-    else if q=k then 0 else 1) k (p-1) q + (fun (k p q : Int) => if |p| ≤ k ∧ |q-k| ≤ k ∧
-        |p|+|q-k| ≤ k+1 then 0
-    else if q=k then 0 else 1) k p (q+1) + (fun (k p q : Int) => if |p| ≤ k ∧ |q-k| ≤ k ∧
-        |p|+|q-k| ≤ k+1 then 0
-    else if q=k then 0 else 1) k p (q-1) =
-        2*((p-q)%2) + (if p=0 then 1 else 0) := by
-    let E (k p q : Int) : Int :=
-      if |p| ≤ k ∧ |q-k| ≤ k ∧ |p|+|q-k| ≤ k+1 then 0
-      else if q=k then 0 else 1
-    change E k (p+1) q+E k (p-1) q+E k p (q+1)+E k p (q-1) =
-      2*((p-q)%2)+(if p=0 then 1 else 0)
-    by_cases hp0 : p=0
-    · subst p
-      have cases : q=0 ∨ q=2*k := by
-        simp only [abs_eq_max_neg] at hp hq ht
-        omega
-      rcases cases with rfl | rfl
-      all_goals
-        simp only [abs_eq_max_neg] at hp hq ht
-        simp (disch := omega) only [E, abs_eq_max_neg, max_eq_left,
-          max_eq_right, ite_eq_left, ite_eq_right]
-        simp
-    by_cases hq0 : q=k
-    · subst q
-      have cases : p = -k ∨ p=k := by
-        simp only [abs_eq_max_neg] at hp hq ht
-        omega
-      have hmod : (p - k) % 2 = 0 := by
-        rcases cases with h | h
-        · rw [h, show -k - k = 2 * (-k) by ring]
-          omega
-        · simp [h]
-      rw [hmod]
-      rcases cases with rfl | rfl
-      all_goals
-        simp only [abs_eq_max_neg] at hp hq ht
-        simp (disch := omega) only [E, abs_eq_max_neg, max_eq_left,
-          max_eq_right, ite_eq_left, ite_eq_right]
-        simp
-    have cases : |p|+|q-k|=k ∨ |p|+|q-k|=k+1 := by omega
-    rcases cases with ht0 | ht0 <;>
-      rcases lt_or_gt_of_ne hp0 with hsign | hsign <;>
-      rcases lt_or_gt_of_ne hq0 with hside | hside
-    all_goals
-      simp only [abs_eq_max_neg] at hp hq ht ht0
-      simp (disch := omega) only [E, abs_eq_max_neg, max_eq_left,
-        max_eq_right, ite_eq_left, ite_eq_right]
-      omega
-  extended (F : Int → Int → Int)
-      (hscale : ∀ p q, 4*F p q=2*p^2-2*|p|-(p-q)^2+(p-q)%2) (K : DiamondParameter) (g :
-          IntegerLatticeFunction)
-      (ha : ∀ x, g (x + ⟨0, -(2 * K.1 : Int)⟩) = g x +
-        (-(K.1 : Int))*x.re + ((K.1 : Int)-1)*x.im - (K.1 : Int)*((K.1 : Int)-2))
-      (hb : ∀ x, g (x + ⟨(K.1+1 : Int), (K.1 : Int)⟩) = g x +
-        (K.1 : Int)*x.re + x.im + (K.1 : Int)*(K.1+1)/2)
-      (hc : ∀ x, g (x + ⟨-(K.1 : Int)-1, (K.1 : Int)⟩) = g x -
-        (K.1 : Int)*x.im - (K.1 : Int)*(K.1+1)/2)
-      (hf : ∀ x, x ∈ DiamondVertexDomains K false → g x = F x.re x.im)
-      (p q : Int) (hp : |p| ≤ (K.1 : Int)+1)
-      (hq : |q-K.1| ≤ (K.1 : Int)+1)
-      (ht : |p|+|q-K.1| ≤ (K.1 : Int)+2) :
-      g ⟨p,q⟩ = F p q + (fun (k p q : Int) => if |p| ≤ k ∧ |q-k| ≤ k ∧ |p|+|q-k| ≤ k+1 then 0
-    else if q=k then 0 else 1) K.1 p q := by
-    let E (k p q : Int) : Int :=
-      if |p| ≤ k ∧ |q-k| ≤ k ∧ |p|+|q-k| ≤ k+1 then 0
-      else if q=k then 0 else 1
-    change ∀ x, x ∈ DiamondVertexDomains K false → g x=F x.re x.im at hf
-    change g ⟨p,q⟩=F p q+E K.1 p q
-    let k : Int := K.1
-    let C : Int := k*(k+1)/2
-    have hk : 1 ≤ k := by dsimp [k]; exact_mod_cast K.2
-    change |p| ≤ k+1 at hp
-    change |q-k| ≤ k+1 at hq
-    change |p|+|q-k| ≤ k+2 at ht
-    change g ⟨p,q⟩ = F p q + E k p q
-    have closed (p q : Int) (hd : |p| ≤ k ∧ |q-k| ≤ k ∧ |p|+|q-k| ≤ k+1) :
-        g ⟨p,q⟩ = F p q := hf _ (domain K p q hd)
-    have bm (p q e : Int)
-        (hd : |p+k+1| ≤ k ∧ |q| ≤ k ∧ |p+k+1|+|q| ≤ k+1)
-        (he : F (p+k+1) (q+k) - k*p-q-C = F p q+e) :
-        g ⟨p,q⟩ = F p q+e := DiamondLaplacianProof.bm K F g hb closed p q e hd he
-    have cm (p q e : Int)
-        (hd : |p-k-1| ≤ k ∧ |q| ≤ k ∧ |p-k-1|+|q| ≤ k+1)
-        (he : F (p-k-1) (q+k) + k*q+C = F p q+e) :
-        g ⟨p,q⟩ = F p q+e := DiamondLaplacianProof.cm K F g hc closed p q e hd he
-    have bp (p q e : Int)
-        (hd : |p-k-1| ≤ k ∧ |q-2*k| ≤ k ∧ |p-k-1|+|q-2*k| ≤ k+1)
-        (he : F (p-k-1) (q-k) + k*(p-k-1)+(q-k)+C = F p q+e) :
-        g ⟨p,q⟩ = F p q+e := DiamondLaplacianProof.bp K F g hb closed p q e hd he
-    have cp (p q e : Int)
-        (hd : |p+k+1| ≤ k ∧ |q-2*k| ≤ k ∧ |p+k+1|+|q-2*k| ≤ k+1)
-        (he : F (p+k+1) (q-k) - k*(q-k)-C = F p q+e) :
-        g ⟨p,q⟩ = F p q+e := DiamondLaplacianProof.cp K F g hc closed p q e hd he
-    have am (p q e : Int)
-        (hd : |p| ≤ k ∧ |q+k| ≤ k ∧ |p|+|q+k| ≤ k+1)
-        (he : F p (q+2*k) - k*p+(k-1)*(q+2*k)-k*(k-2) = F p q+e) :
-        g ⟨p,q⟩ = F p q+e := DiamondLaplacianProof.am K F g ha closed p q e hd he
-    have ap (p q e : Int)
-        (hd : |p| ≤ k ∧ |q-3*k| ≤ k ∧ |p|+|q-3*k| ≤ k+1)
-        (he : F p (q-2*k) + k*p-(k-1)*q+k*(k-2) = F p q+e) :
-        g ⟨p,q⟩ = F p q+e := DiamondLaplacianProof.ap K F g ha closed p q e hd he
-    by_cases hd : |p| ≤ k ∧ |q-k| ≤ k ∧ |p|+|q-k| ≤ k+1
-    · simp only [E, ite_eq_left hd, add_zero]
-      exact closed p q hd
-    simp only [E, ite_eq_right hd]
-    have hC : 2*C = k*(k+1) := by
-      dsimp [C]
-      have he : k*(k+1) = (k+1)*((k+1)-1) := by ring
-      rw [he]
-      exact tri (k+1)
-    by_cases hzero : p=0
-    · subst p
-      have cases : q = -1 ∨ q = 2*k+1 := by
-        simp only [abs_eq_max_neg] at hp hq ht hd
-        omega
-      rcases cases with rfl | rfl
-      · rw [ite_eq_right (by omega : (-1 : Int) ≠ k)]
-        apply am 0 (-1) 1
-        · simp only [abs_eq_max_neg]; omega
-        · have hy := hscale 0 (-1)
-          have hz := hscale 0 (-1+2*k)
-          have hm : (0-(-1+2*k))%2=1 := by omega
-          simp only [abs_zero, hm] at hy hz
-          have my : (0-(-1 : Int))%2=1 := by norm_num
-          rw [my] at hy
-          apply mul_left_cancel₀ (by norm_num : (4 : Int) ≠ 0)
-          linear_combination hz-hy
-      · rw [ite_eq_right (by omega : 2*k+1 ≠ k)]
-        apply ap 0 (2*k+1) 1
-        · simp only [abs_eq_max_neg]; omega
-        · have hy := hscale 0 (2*k+1)
-          have hz := hscale 0 (2*k+1-2*k)
-          have hm : (0-(2*k+1))%2=1 := by omega
-          have hmz : (0-(2*k+1-2*k))%2=1 := by omega
-          simp only [abs_zero, hm, hmz] at hy hz
-          apply mul_left_cancel₀ (by norm_num : (4 : Int) ≠ 0)
-          linear_combination hz-hy
-    by_cases hmid : q=k
-    · rw [ite_eq_left hmid]
-      subst q
-      have cases : p = -k-1 ∨ p = k+1 := by
-        simp only [abs_eq_max_neg] at hp hq ht hd
-        omega
-      rcases cases with rfl | rfl
-      · apply bm (-k-1) k 0
-        · simp only [abs_eq_max_neg]; omega
-        · have hy := hscale (-k-1) k
-          have hz := hscale (-k-1+k+1) (k+k)
-          have ay : |-k-1|=k+1 := by simp only [abs_eq_max_neg]; omega
-          have az : |-k-1+k+1|=0 := by simp only [abs_eq_max_neg]; omega
-          have my : (-k-1-k)%2=1 := by omega
-          have mz : (-k-1+k+1-(k+k))%2=0 := by omega
-          rw [ay, my] at hy
-          rw [az, mz] at hz
-          apply mul_left_cancel₀ (by norm_num : (4 : Int) ≠ 0)
-          linear_combination hz-hy-2*hC
-      · apply bp (k+1) k 0
-        · simp only [abs_eq_max_neg]; omega
-        · have hy := hscale (k+1) k
-          have hz := hscale (k+1-k-1) (k-k)
-          have ay : |k+1|=k+1 := by simp only [abs_eq_max_neg]; omega
-          have az : |k+1-k-1|=0 := by simp only [abs_eq_max_neg]; omega
-          have my : (k+1-k)%2=1 := by omega
-          have mz : (k+1-k-1-(k-k))%2=0 := by omega
-          rw [ay, my] at hy
-          rw [az, mz] at hz
-          apply mul_left_cancel₀ (by norm_num : (4 : Int) ≠ 0)
-          linear_combination hz-hy+2*hC
-    rw [ite_eq_right hmid]
-    have hout : |p|+|q-k|=k+2 := by
-      simp only [abs_eq_max_neg] at hp hq ht hd ⊢
-      omega
-    rcases lt_or_gt_of_ne hzero with hsign | hsign <;>
-      rcases lt_or_gt_of_ne hmid with hside | hside
-    · have heq : q = -p-2 := by
-        simp only [abs_eq_max_neg] at hout
-        omega
-      rw [heq]
-      apply bm p (-p-2) 1
-      · simp only [abs_eq_max_neg] at hp hq ht ⊢; omega
-      · have hy := hscale p (-p-2)
-        have hz := hscale (p+k+1) ((-p-2)+k)
-        have ay : |p| = -p := by simp only [abs_eq_max_neg]; omega
-        have az : |p+k+1| = p+k+1 := by simp only [abs_eq_max_neg] at hp ⊢; omega
-        have my : (p-(-p-2))%2=0 := by omega
-        have mz : (p+k+1-((-p-2)+k))%2=1 := by omega
-        rw [ay, my] at hy
-        rw [az, mz] at hz
-        apply mul_left_cancel₀ (by norm_num : (4 : Int) ≠ 0)
-        linear_combination hz-hy-2*hC
-    · have heq : q = p+2*k+2 := by
-        simp only [abs_eq_max_neg] at hout
-        omega
-      rw [heq]
-      apply cp p (p+2*k+2) 1
-      · simp only [abs_eq_max_neg] at hp hq ht ⊢; omega
-      · have hy := hscale p (p+2*k+2)
-        have hz := hscale (p+k+1) ((p+2*k+2)-k)
-        have ay : |p| = -p := by simp only [abs_eq_max_neg]; omega
-        have az : |p+k+1| = p+k+1 := by simp only [abs_eq_max_neg] at hp ⊢; omega
-        have my : (p-(p+2*k+2))%2=0 := by omega
-        have mz : (p+k+1-((p+2*k+2)-k))%2=1 := by omega
-        rw [ay, my] at hy
-        rw [az, mz] at hz
-        apply mul_left_cancel₀ (by norm_num : (4 : Int) ≠ 0)
-        linear_combination hz-hy-2*hC
-    · have heq : q = p-2 := by
-        simp only [abs_eq_max_neg] at hout
-        omega
-      rw [heq]
-      apply cm p (p-2) 1
-      · simp only [abs_eq_max_neg] at hp hq ht ⊢; omega
-      · have hy := hscale p (p-2)
-        have hz := hscale (p-k-1) ((p-2)+k)
-        have ay : |p| = p := by simp only [abs_eq_max_neg]; omega
-        have az : |p-k-1| = -(p-k-1) := by simp only [abs_eq_max_neg] at hp ⊢; omega
-        have my : (p-(p-2))%2=0 := by omega
-        have mz : (p-k-1-((p-2)+k))%2=1 := by omega
-        rw [ay, my] at hy
-        rw [az, mz] at hz
-        apply mul_left_cancel₀ (by norm_num : (4 : Int) ≠ 0)
-        linear_combination hz-hy+2*hC
-    · have heq : q = 2*k+2-p := by
-        simp only [abs_eq_max_neg] at hout
-        omega
-      rw [heq]
-      apply bp p (2*k+2-p) 1
-      · simp only [abs_eq_max_neg] at hp hq ht ⊢; omega
-      · have hy := hscale p (2*k+2-p)
-        have hz := hscale (p-k-1) ((2*k+2-p)-k)
-        have ay : |p| = p := by simp only [abs_eq_max_neg]; omega
-        have az : |p-k-1| = -(p-k-1) := by simp only [abs_eq_max_neg] at hp ⊢; omega
-        have my : (p-(2*k+2-p))%2=0 := by omega
-        have mz : (p-k-1-((2*k+2-p)-k))%2=1 := by omega
-        rw [ay, my] at hy
-        rw [az, mz] at hz
-        apply mul_left_cancel₀ (by norm_num : (4 : Int) ≠ 0)
-        linear_combination hz-hy+2*hC
-  bounds (K : DiamondParameter) (p q : Int)
-      (h : (⟨p,q⟩ : GaussianInt) ∈ DiamondVertexDomains K false) :
-      |p| ≤ (K.1 : Int) ∧ |q-K.1| ≤ (K.1 : Int) ∧
-        |p|+|q-K.1| ≤ (K.1 : Int)+1 := by
-    change max (Int.natAbs p) (max (Int.natAbs (q-K.1))
-      (Int.natAbs p + Int.natAbs (q-K.1) - 1)) ≤ K.1 at h
-    rw [max_le_iff, max_le_iff] at h
-    have hp := Int.natCast_natAbs p
-    have hq := Int.natCast_natAbs (q-K.1)
-    omega
-  stencil (F : Int → Int → Int)
-      (hscale : ∀ p q, 4*F p q=2*p^2-2*|p|-(p-q)^2+(p-q)%2) (g : IntegerLatticeFunction) (p q e1
-          e2 e3 e4 : Int)
-      (h0 : g ⟨p,q⟩ = F p q)
-      (h1 : g ⟨p+1,q⟩ = F (p+1) q+e1)
-      (h2 : g ⟨p-1,q⟩ = F (p-1) q+e2)
-      (h3 : g ⟨p,q+1⟩ = F p (q+1)+e3)
-      (h4 : g ⟨p,q-1⟩ = F p (q-1)+e4) :
-      FourNeighborLaplacian g ⟨p,q⟩ =
-        1 - 2*((p-q)%2) - (if p=0 then 1 else 0) + e1+e2+e3+e4 := by
-    change g ⟨p,q⟩=F p q at h0
-    change g ⟨p+1,q⟩=F (p+1) q+e1 at h1
-    change g ⟨p-1,q⟩=F (p-1) q+e2 at h2
-    change g ⟨p,q+1⟩=F p (q+1)+e3 at h3
-    change g ⟨p,q-1⟩=F p (q-1)+e4 at h4
-    have a : (⟨p,q⟩ : GaussianInt)+1 = ⟨p+1,q⟩ := by ext <;> simp
-    have b : (⟨p,q⟩ : GaussianInt)-1 = ⟨p-1,q⟩ := by ext <;> simp
-    have c : (⟨p,q⟩ : GaussianInt)+⟨0,1⟩ = ⟨p,q+1⟩ := by ext <;> simp
-    have d : (⟨p,q⟩ : GaussianInt)-⟨0,1⟩ = ⟨p,q-1⟩ := by ext <;> simp
-    rw [FourNeighborLaplacian, a, b, c, d, h0, h1, h2, h3, h4]
-    linarith only [formalLap F hscale p q]
 
 end ApollonianSuperharmonic
 

@@ -210,6 +210,43 @@ private theorem southwest_constant_of_adjacent {T : Finset Lattice} {N : ℤ →
           exact ih (a.toNat + (b - 1).toNat) (by simp only at hpq hxq hk; omega) _ _ hp' rfl
   exact fun x hx => key _ x.1 x.2 hx rfl
 
+private theorem crossing_sum_hits_both_sides {m : ℕ} (v : Fin (m + 1) → Lattice)
+    (hclosed : v 0 = v (Fin.last m))
+    (hstep : ∀ i : Fin m, IsDualUnitEdge (v i.castSucc, v i.succ))
+    (a b : ℤ)
+    (hNab : (∑ i : Fin m, signedBandCrossing b (fun x => a + 1 ≤ x)
+      (v i.castSucc) (v i.succ)) = 1) :
+    ((∃ p, (v p).1 ≤ a) ∧ ∃ q, a + 1 ≤ (v q).1) ∧
+      ((∃ r, (v r).2 ≤ b) ∧ ∃ s, b + 1 ≤ (v s).2) := by
+  classical
+  let N (a b : ℤ) := ∑ i : Fin m,
+    signedBandCrossing b (fun x => a + 1 ≤ x) (v i.castSucc) (v i.succ)
+  change N a b = 1 at hNab
+  have hsplit : N a b +
+      ∑ i : Fin m, signedBandCrossing b (fun x => x ≤ a) (v i.castSucc) (v i.succ) =
+        0 := by
+    rw [← Finset.sum_add_distrib,
+      ← sum_telescope_closed v hclosed (fun u => if b + 1 ≤ u.2 then (1 : ℤ) else 0)]
+    exact Finset.sum_congr rfl fun i _ => cross_split (hstep i) a b
+  have hL :
+      ∑ i : Fin m, signedBandCrossing b (fun x => x ≤ a) (v i.castSucc) (v i.succ) ≠ 0 := by
+    omega
+  obtain ⟨i, _, hi⟩ := Finset.exists_ne_zero_of_sum_ne_zero (show N a b ≠ 0 by omega)
+  obtain ⟨j, _, hj⟩ := Finset.exists_ne_zero_of_sum_ne_zero hL
+  have hi' : ((v i.castSucc).2 = b ∧ (v i.succ).2 = b + 1 ∨
+      (v i.castSucc).2 = b + 1 ∧ (v i.succ).2 = b) ∧ a + 1 ≤ (v i.castSucc).1 := by
+    unfold signedBandCrossing at hi
+    split_ifs at hi with h1 h2
+    exacts [⟨Or.inl ⟨h1.1, h1.2.1⟩, h1.2.2⟩, ⟨Or.inr ⟨h2.1, h2.2.1⟩, h2.2.2⟩, absurd rfl hi]
+  have hj' : (v j.castSucc).1 ≤ a := by
+    unfold signedBandCrossing at hj
+    split_ifs at hj with h1 h2
+    exacts [h1.2.2, h2.2.2, absurd rfl hj]
+  refine ⟨⟨⟨j.castSucc, hj'⟩, ⟨i.castSucc, hi'.2⟩⟩, ?_⟩
+  rcases hi'.1 with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · exact ⟨⟨i.castSucc, h1.le⟩, ⟨i.succ, h2.ge⟩⟩
+  · exact ⟨⟨i.succ, h2.le⟩, ⟨i.castSucc, h1.ge⟩⟩
+
 /-- A countable cover of the boundary circuits of finite connected cell sets by labelled walks;
 every such set has a circuit of length `m` with `16 |T| ≤ m ^ 2`, whose left cells lie in the set
 with an exit outside it, and whose right cells lie outside it next to a cell of the set. -/
@@ -284,31 +321,7 @@ theorem exists_cell_set_contour_cover :
     have hN := southwest_constant_of_adjacent hq hconn hN00 hNh hNv
     have hhit : ∀ a b : ℤ, N a b = 1 → ((∃ p, (v p).1 ≤ a) ∧ ∃ q, a + 1 ≤ (v q).1) ∧
         ((∃ r, (v r).2 ≤ b) ∧ ∃ s, b + 1 ≤ (v s).2) := by
-      intro a b hNab
-      have hsplit : N a b +
-          ∑ i : Fin m, signedBandCrossing b (fun x => x ≤ a) (v i.castSucc) (v i.succ) =
-            0 := by
-        rw [← Finset.sum_add_distrib,
-          ← sum_telescope_closed v hclosed (fun u => if b + 1 ≤ u.2 then (1 : ℤ) else 0)]
-        exact Finset.sum_congr rfl fun i _ => cross_split (hstep i) a b
-      have hL :
-          ∑ i : Fin m, signedBandCrossing b (fun x => x ≤ a) (v i.castSucc) (v i.succ) ≠ 0 := by
-        omega
-      obtain ⟨i, _, hi⟩ := Finset.exists_ne_zero_of_sum_ne_zero (show N a b ≠ 0 by omega)
-      obtain ⟨j, _, hj⟩ := Finset.exists_ne_zero_of_sum_ne_zero hL
-      have hi' : ((v i.castSucc).2 = b ∧ (v i.succ).2 = b + 1 ∨
-          (v i.castSucc).2 = b + 1 ∧ (v i.succ).2 = b) ∧ a + 1 ≤ (v i.castSucc).1 := by
-        unfold signedBandCrossing at hi
-        split_ifs at hi with h1 h2
-        exacts [⟨Or.inl ⟨h1.1, h1.2.1⟩, h1.2.2⟩, ⟨Or.inr ⟨h2.1, h2.2.1⟩, h2.2.2⟩, absurd rfl hi]
-      have hj' : (v j.castSucc).1 ≤ a := by
-        unfold signedBandCrossing at hj
-        split_ifs at hj with h1 h2
-        exacts [h1.2.2, h2.2.2, absurd rfl hj]
-      refine ⟨⟨⟨j.castSucc, hj'⟩, ⟨i.castSucc, hi'.2⟩⟩, ?_⟩
-      rcases hi'.1 with ⟨h1, h2⟩ | ⟨h1, h2⟩
-      · exact ⟨⟨i.castSucc, h1.le⟩, ⟨i.succ, h2.ge⟩⟩
-      · exact ⟨⟨i.succ, h2.le⟩, ⟨i.castSucc, h1.ge⟩⟩
+      exact fun a b hNab => crossing_sum_hits_both_sides v hclosed hstep a b hNab
     let mh : ℤ := ∑ i : Fin m, |(v i.succ).1 - (v i.castSucc).1|
     let mv : ℤ := ∑ i : Fin m, |(v i.succ).2 - (v i.castSucc).2|
     have hm : mh + mv = m := by

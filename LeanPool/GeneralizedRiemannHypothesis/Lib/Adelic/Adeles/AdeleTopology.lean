@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Data.Finsupp.Encodable
 public import Mathlib.RingTheory.Henselian
 public import Mathlib.Topology.Algebra.Group.SubmonoidClosure
 public import Mathlib.Topology.Algebra.Valued.LocallyCompact
@@ -35,12 +36,13 @@ lemma residue_eq_iff_valuation_sub_lt_one {F Γ} [Field F] [LinearOrderedCommGro
   Valuation F Γ} {a b : v.valuationSubring} :
   residue _ a = residue _ b ↔ v (a - b) < 1 := Ideal.Quotient.eq.trans v.mem_maximalIdeal_iff
 
-@[simp] lemma algebraMap_ResField_eq_zero {w x} : algebraMap (𝓞 E) (ResField w) x = 0 ↔ x ∈ w.1 :=
+@[simp] lemma algebraMap_ResField_eq_zero {w x} :
+    algebraMap (𝓞 E) (ResField w) x = 0 ↔ x ∈ w.asIdeal :=
   residue_eq_iff_valuation_sub_lt_one.trans (by simp [valuation_lt_one_iff_mem])
 
 lemma isOpen_v_lt γ : IsOpen {x : LocField w | v x < γ} := isOpen_lt continuous_v (by fun_prop)
 
-lemma exists_int_approx (x : LocInt w) n : ∃ a : 𝓞 E, v (algebraMap E _ a - x.1) < exp n := by
+lemma exists_int_approx (x : LocInt w) n : ∃ a : 𝓞 E, v (algebraMap E _ a - x.val) < exp n := by
   have ⟨y, hy, h⟩ := (w.denseRange_algebraMap E).exists_mem_open (((isOpen_v_lt w (exp n)).preimage
     (continuous_sub_right ↑x)).inter (isOpen_integer _)) ⟨x, by aesop⟩
   obtain ⟨a, close⟩ :=
@@ -56,7 +58,8 @@ lemma card_ResField : .card (ResField w) = w.q := by
     exact algebraMap_ResField_eq_zero
   calc
     _ = Nat.card (𝓞 E ⧸ RingHom.ker (algebraMap (𝓞 E) (ResField w))) :=
-      (card_congr (RingHom.quotientKerEquivOfSurjective (algebraMap_ResField_surjective w)).1).symm
+      (card_congr
+        (RingHom.quotientKerEquivOfSurjective (algebraMap_ResField_surjective w)).toEquiv).symm
     _ = _ := by rw [kernel, ← Ideal.absNorm_eq_natCard]
 
 instance instFiniteResField : Finite (ResField w) :=
@@ -76,7 +79,7 @@ instance : CharZero (LocField w) := algebraRat.charZero _
 
 deriving instance PolishSpace for LocField
 
-instance (priority := low) : Countable E := (integralBasis E).1.injective.countable
+instance (priority := low) : Countable E := (integralBasis E).repr.injective.countable
 
 instance : Countable (FinPlace E) := .of_preimage_singleton
     (Ring.HasFiniteQuotients.finite_absNorm_eq · |>.countable.preimage asIdeal_injective)
@@ -111,7 +114,7 @@ lemma isOpen_Ô : IsOpen (Ô E : Set (𝔸f E)) := by
 @[simp] lemma algebraMap_mem_Ô {x : E} : ↑x ∈ Ô E ↔ IsIntegral ℤ x := by simpa [mem_Ô] using
   ⟨isIntegral_iff.2 ∘ mem_integers_of_valuation_le_one E x, fun h w ↦ w.valuation_le_one ⟨x, h⟩⟩
 
-lemma coe_mem_Ô (a : 𝓞 E) : ↑a ∈ Ô E := by simpa using! a.2
+lemma coe_mem_Ô (a : 𝓞 E) : ↑a ∈ Ô E := by simpa using! a.property
 
 lemma isUnit_natCast_finAdele {d : ℕ} (hd : d ≠ 0) :
     IsUnit (d : 𝔸f E) := mod_cast (cast_ne_zero.2 hd).isUnit.map (algebraMap E _)
@@ -140,17 +143,18 @@ every finite place w. -/
 lemma exists_eq_mul_iff_v_le {x c} : (∃ y ∈ Ô E, x = c * y) ↔ ∀ w, v (x w) ≤ v (c w) :=
     ⟨by simp_all [mul_le_of_le_one_right, mem_Ô], fun h ↦ by
     choose a e using (v.isEquiv_valuation_valuationSubring .. |>.1 <| h ·)
-    use structureMap _ _ _ a, mem_Ô.2 (a · |>.2), RestrictedProduct.ext _ _ (e · ▸ mul_comm ..)⟩
+    use structureMap _ _ _ a, mem_Ô.2 (a · |>.property),
+      RestrictedProduct.ext _ _ (e · ▸ mul_comm ..)⟩
 
 noncomputable instance : Algebra (𝓞 E) (Ô E) := ((algebraMap ..).codRestrict _ coe_mem_Ô).toAlgebra
 
-@[simp] lemma coe_algebraMap_Ô x : (algebraMap (𝓞 E) (Ô E) x).1 = x := rfl
+@[simp] lemma coe_algebraMap_Ô x : (algebraMap (𝓞 E) (Ô E) x).val = x := rfl
 
 /-- For a nonzero a in O_E, every integral finite adele x in Ô is congruent modulo aÔ to an
 element of O_E (Chinese remainder theorem). -/
 lemma exists_dvd_sub_algebraMap (h : a ≠ 0) x : ∃ b,
   algebraMap _ (Ô E) a ∣ algebraMap (𝓞 E) _ b - x := by
-  choose c A using (exists_int_approx _ ⟨_, mem_Ô.1 x.2 ·⟩ _)
+  choose c A using (exists_int_approx _ ⟨_, mem_Ô.1 x.property ·⟩ _)
   obtain ⟨b, hb⟩ := IsDedekindDomain.exists_forall_sub_mem_ideal
     (s := (Ideal.finite_factors (I := .span {a}) (by simpa)).toFinset)
     asIdeal _ (by simp [prime]) (by grind +extAll) (c ·)

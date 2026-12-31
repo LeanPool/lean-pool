@@ -73,31 +73,31 @@ theorem corActivate_measure_pair_translate {F : Measure ℝ≥0} [IsProbabilityM
     (s := E) (measurableSet_corCheapPair ..).nullMeasurableSet]
   apply measure_mono
   rintro ω ⟨u, v, w, t, γ, δ, hγ, hδ, _, _, hdis, hγcost, hδcost⟩
-  let pull (u : {v | v - a ∈ corTube k z h}) : corTube k z h := ⟨u.1 - a, u.2⟩
-  have hback (u : {v | v - a ∈ corTube k z h}) : latticeShift a (pull u).1 = u.1 :=
+  let pull (u : {v | v - a ∈ corTube k z h}) : corTube k z h := ⟨u.val - a, u.property⟩
+  have hback (u : {v | v - a ∈ corTube k z h}) : latticeShift a (pull u).val = u.val :=
     sub_add_cancel _ _
-  let pre (u v : {v | v - a ∈ corTube k z h}) (p : (latticeGraph 1).Walk u.1 v.1) :=
-    (walkShiftEquiv a (pull u).1 (pull v).1).symm (p.copy (hback u).symm (hback v).symm)
-  have hmap (u v : {v | v - a ∈ corTube k z h}) (p : (latticeGraph 1).Walk u.1 v.1) :
+  let pre (u v : {v | v - a ∈ corTube k z h}) (p : (latticeGraph 1).Walk u.val v.val) :=
+    (walkShiftEquiv a (pull u).val (pull v).val).symm (p.copy (hback u).symm (hback v).symm)
+  have hmap (u v : {v | v - a ∈ corTube k z h}) (p : (latticeGraph 1).Walk u.val v.val) :
       (pre u v p).map (latticeShift a).toHom = p.copy (hback u).symm (hback v).symm :=
-    (walkShiftEquiv a (pull u).1 (pull v).1).apply_symm_apply _
-  have hp (u v : {v | v - a ∈ corTube k z h}) {p : (latticeGraph 1).Walk u.1 v.1}
+    (walkShiftEquiv a (pull u).val (pull v).val).apply_symm_apply _
+  have hp (u v : {v | v - a ∈ corTube k z h}) {p : (latticeGraph 1).Walk u.val v.val}
       (hpath : p.IsPath) : (pre u v p).IsPath := by
     apply Walk.IsPath.of_map (f := (latticeShift a).toHom)
     rw [hmap, Walk.isPath_copy]
     exact hpath
-  have hc (u v : {v | v - a ∈ corTube k z h}) {p : (latticeGraph 1).Walk u.1 v.1}
-      (h : (walkCost ω p : ℝ) ≤ μ.1 (point (v.1 - u.1)) - cost) :
+  have hc (u v : {v | v - a ∈ corTube k z h}) {p : (latticeGraph 1).Walk u.val v.val}
+      (h : (walkCost ω p : ℝ) ≤ μ.val (point (v.val - u.val)) - cost) :
       (walkCost (translate a ω) (pre u v p) : ℝ) ≤
-        μ.1 (point ((pull v).1 - (pull u).1)) - cost := by
+        μ.val (point ((pull v).val - (pull u).val)) - cost := by
     rw [← walkCost_map_latticeShift, hmap, Infra.Geodesics.walkCost_copy]
-    change _ ≤ μ.1 (point ((v.1 - a) - (u.1 - a))) - cost
+    change _ ≤ μ.val (point ((v.val - a) - (u.val - a))) - cost
     rwa [sub_sub_sub_cancel_right]
   change translate a ω ∈ E
   refine ⟨pull u, pull v, pull w, pull t, pre u v γ, pre w t δ, hp u v hγ, hp w t hδ,
     (fun _ _ => mem_univ _), (fun _ _ => mem_univ _), ?_, hc u v hγcost, hc w t hδcost⟩
   intro e he hf
-  have hmem {u v : {v | v - a ∈ corTube k z h}} (p : (latticeGraph 1).Walk u.1 v.1)
+  have hmem {u v : {v | v - a ∈ corTube k z h}} (p : (latticeGraph 1).Walk u.val v.val)
       (hm : e ∈ (pre u v p).edges) : Sym2.map (latticeShift a) e ∈ p.edges := by
     have H := List.mem_map_of_mem (f := Sym2.map (latticeShift a).toHom) hm
     rwa [← Walk.edges_map (f := (latticeShift a).toHom) (p := pre u v p), hmap,

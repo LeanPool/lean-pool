@@ -731,7 +731,7 @@ def test_site_has_no_page_of_a_project_left_out_and_reports_it(
     }
     assert documentation.prune_modules(build, kept) == modules[:2]
     site = build / "doc"
-    for name in ("index.html", "declarations/declaration-data.bmp", "LeanPool.html"):
+    for name in ("index.html", *documentation.PARTS, "LeanPool.html"):
         (site / name).parent.mkdir(parents=True, exist_ok=True)
         (site / name).write_text("content")
     (site / "LeanPool").mkdir()
@@ -1111,7 +1111,7 @@ def test_changed_project_discards_its_partial_progress(
 def test_site_requires_every_module_and_excludes_dependencies(repository: Path) -> None:
     """A root-only site or accidental Mathlib tree cannot pass publication checks."""
     site = repository / "docbuild" / ".lake" / "build" / "doc"
-    for name in ("index.html", "declarations/declaration-data.bmp", "LeanPool.html"):
+    for name in ("index.html", *documentation.PARTS, "LeanPool.html"):
         path = site / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("content")

@@ -96,8 +96,8 @@ theorem lintegral_indicator_mul_sum_le {Ω : Type*} [MeasurableSpace Ω] (ν : M
 /-- The number of interior indices of a cut pair is at most `b + a₁ = 36 L`. -/
 theorem card_Ioo_pairEnds_le (L : ℕ) (m : ℤ) (c : Fin 4) :
     (Finset.Ioo ((pairEnds L m c).1 + blockR L) ((pairEnds L m c).2 - blockR L)).card ≤ 36 * L := by
-  have h1 : (c.1 / 2 : ℕ) = 0 ∨ (c.1 / 2 : ℕ) = 1 := by have := c.2; omega
-  have h2 : (c.1 % 2 : ℕ) = 0 ∨ (c.1 % 2 : ℕ) = 1 := by omega
+  have h1 : (c.val / 2 : ℕ) = 0 ∨ (c.val / 2 : ℕ) = 1 := by have := c.isLt; omega
+  have h2 : (c.val % 2 : ℕ) = 0 ∨ (c.val % 2 : ℕ) = 1 := by omega
   have e : (m + 1) * (24 * (L : ℤ)) = m * (24 * L) + 24 * L := by ring
   rw [Int.card_Ioo]
   unfold pairEnds blockLength blockShift blockR

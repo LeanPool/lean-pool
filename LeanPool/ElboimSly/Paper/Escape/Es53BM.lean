@@ -156,29 +156,29 @@ theorem lawW_G_ge (hk : 3 ≤ k) {n : ℕ} (hn53 : n53 (k + 2) ≤ n) (u : Fin (
     with hE
   set H : Set (WalkPath (k + 2) Tn × C(ℝ≥0, Fin (k + 2) → ℝ)) :=
     {p | ENNReal.ofReal ε ≤ ⨆ t : Set.Icc (0 : ℝ≥0) Tn,
-      ENNReal.ofReal ‖(fun c => ((p.1.1 t c : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖} with hH
+      ENNReal.ofReal ‖(fun c => ((p.1.val t c : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖} with hH
   have hmapset : lawW (GsetW n (escJ n) (escIstar n (escJ n)) u i Tn) =
-      Q ((fun p : WalkPath (k + 2) Tn × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.1) ⁻¹'
+      Q ((fun p : WalkPath (k + 2) Tn × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.val) ⁻¹'
         (GsetW n (escJ n) (escIstar n (escJ n)) u i Tn)) := by
     rw [← hlaw]
-    exact Measure.map_apply (f := fun p : WalkPath (k + 2) Tn × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.1)
-      (measurable_subtype_coe.comp measurable_fst) (measurableSet_GsetW _ _ _ _ _ _)
-  have hsubset : E ∩ Hᶜ ⊆ (fun p : WalkPath (k + 2) Tn × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.1) ⁻¹'
+    exact Measure.map_apply (f := fun p : WalkPath (k + 2) Tn × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.val)
+      (measurable_subtypeVal.comp measurable_fst) (measurableSet_GsetW _ _ _ _ _ _)
+  have hsubset : E ∩ Hᶜ ⊆ (fun p : WalkPath (k + 2) Tn × C(ℝ≥0, Fin (k + 2) → ℝ) => p.1.val) ⁻¹'
       (GsetW n (escJ n) (escIstar n (escJ n)) u i Tn) := by
     rintro p ⟨hpE, hpH⟩ ⟨q, hq, hqT, hbad⟩
     have hpE' := hsub hpE
     rw [heq] at hpE'
     simp only [mem_ofPred_eq] at hpE'
     have hpH' : ∀ t : Set.Icc (0 : ℝ≥0) Tn,
-        ‖(fun c => ((p.1.1 t c : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖ < ε := by
+        ‖(fun c => ((p.1.val t c : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖ < ε := by
       intro t
       simp only [hH, mem_compl_iff, mem_ofPred_eq, not_le] at hpH
       have := lt_of_le_of_lt (le_iSup (fun t : Set.Icc (0 : ℝ≥0) Tn =>
-        ENNReal.ofReal ‖(fun c => ((p.1.1 t c : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖) t) hpH
+        ENNReal.ofReal ‖(fun c => ((p.1.val t c : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖) t) hpH
       exact (ENNReal.ofReal_lt_ofReal_iff hε0).1 this
     have := hpE' q
     refine not_gBad_of_close n (escJ n) (escIstar n (escJ n)) hj2 u hε1 hε2 hIn
-      (σ • B q p) (p.1.1 ⟨q, ⟨bot_le, hqT⟩⟩) this.1 this.2 (hpH' ⟨q, ⟨bot_le, hqT⟩⟩) hbad
+      (σ • B q p) (p.1.val ⟨q, ⟨bot_le, hqT⟩⟩) this.1 this.2 (hpH' ⟨q, ⟨bot_le, hqT⟩⟩) hbad
   have hQE : ENNReal.ofReal (cline (k + 2)) ≤ Q E := hprob
   have hQH : Q H ≤ ENNReal.ofReal η := hbd
   have h1 : Q E ≤ Q (E ∩ Hᶜ) + Q H := by

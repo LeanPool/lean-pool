@@ -205,7 +205,7 @@ theorem exists_iteratedDeriv_presentation_of_exp_factor_main (x₁ x₂ y₁ y�
       (sz_mono
           (exists_iteratedDeriv_presentation_of_exp_factor_sz_lin (hG0 0) (hG0 1) a b)
         (by rw [hK]; exact Nat.mul_le_mul_right c₀ (by omega)) le_rfl)
-      ⟨hUl j k, hUx j k, hUy j k⟩ i.2 (by have := i.2; omega)
+      ⟨hUl j k, hUx j k, hUy j k⟩ i.isLt (by have := i.isLt; omega)
   refine ⟨fun i j k => existsIteratedDerivPresentationOfExpFactorPpol D E G (U j k) S a b m i
       j k, fun i j k => ?_,
     fun i j k r => ((hsz i j k).2.1 r).trans hdeg, fun i j k => (hsz i j k).2.2.trans hdeg,
@@ -232,7 +232,7 @@ theorem exists_iteratedDeriv_presentation_of_exp_factor_main (x₁ x₂ y₁ y�
         (lin_eval φ (u := x₁) (v :=
             x₂) (hE 0) (hE 1) (j : ℕ) (k : ℕ))
       (lin_eval φ (u := y₁) (v :=
-          y₂) (hG 0) (hG 1) a b) (hU j k) i.2]
+          y₂) (hG 0) (hG 1) a b) (hU j k) i.isLt]
     exact mul_left_comm _ _ _
 
 end ExistsIteratedDerivPresentationOfExpFactor

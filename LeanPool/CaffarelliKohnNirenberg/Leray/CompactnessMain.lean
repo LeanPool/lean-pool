@@ -68,16 +68,16 @@ theorem lem_compactness
       Measurable g ∧
       (∀ t : I, ∀ C : Set Vec3, IsCompact C → C ⊆ U →
         ∃ hs : ∀ k, MemLp
-          (fun x : Vec3 => (WithLp.toLp 2 (u (σ k) (x,t.1)) : L2Vec3))
+          (fun x : Vec3 => (WithLp.toLp 2 (u (σ k) (x,t.val)) : L2Vec3))
           2 (volume.restrict C),
         ∃ hl : MemLp
-          (fun x : Vec3 => (WithLp.toLp 2 (v (x,t.1)) : L2Vec3))
+          (fun x : Vec3 => (WithLp.toLp 2 (v (x,t.val)) : L2Vec3))
           2 (volume.restrict C),
           ∀ w : Lp L2Vec3 2 (volume.restrict C),
             Tendsto (fun k => inner ℝ ((hs k).toLp
-              (fun x => (WithLp.toLp 2 (u (σ k) (x,t.1)) : L2Vec3))) w)
+              (fun x => (WithLp.toLp 2 (u (σ k) (x,t.val)) : L2Vec3))) w)
               atTop (nhds (inner ℝ (hl.toLp
-                (fun x => (WithLp.toLp 2 (v (x,t.1)) : L2Vec3))) w))) ∧
+                (fun x => (WithLp.toLp 2 (v (x,t.val)) : L2Vec3))) w))) ∧
       (∀ Q : Set (Vec3 × ℝ), IsCompact Q → Q ⊆ U ×ˢ I →
         Tendsto (fun k => eLpNorm
           ((fun z => (WithLp.toLp 2 (u (σ k) z) : L2Vec3)) -
@@ -98,7 +98,7 @@ theorem lem_compactness
       (∀ C : Set Vec3, IsCompact C → C ⊆ U →
         ∀ w : Lp L2Vec3 2 (volume.restrict C),
           Continuous (fun t : I =>
-            ∫ x in C, ∑ i : Fin 3, v (x,t.1) i * w x i)) ∧
+            ∫ x in C, ∑ i : Fin 3, v (x,t.val) i * w x i)) ∧
       (∀ C : Set Vec3, IsCompact C → C ⊆ U →
         ∀ a b : ℝ, Icc a b ⊆ I →
         ∀ M : ℝ≥0∞, M < ⊤ →

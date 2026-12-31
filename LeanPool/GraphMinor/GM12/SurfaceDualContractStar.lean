@@ -39,13 +39,13 @@ omit [T2Space S] [ConnectedSpace S] in
 theorem exists_inj_param {L : Set S} {a b : S} (hL : IsLineWithEnds L a b) :
     ∃ p : I → S, Continuous p ∧ Function.Injective p ∧ p 0 = a ∧ p 1 = b ∧ range p = L := by
   obtain ⟨φ, h₀, h₁⟩ := hL
-  have hinj : Function.Injective fun t : I => (φ t).1 :=
+  have hinj : Function.Injective fun t : I => (φ t).val :=
     fun t t' h' => φ.injective (Subtype.ext h')
-  refine ⟨fun t => (φ t).1, by fun_prop, hinj, h₀, h₁, ?_⟩
+  refine ⟨fun t => (φ t).val, by fun_prop, hinj, h₀, h₁, ?_⟩
   ext z
   constructor
   · rintro ⟨t, rfl⟩
-    exact (φ t).2
+    exact (φ t).property
   · intro hz
     obtain ⟨t, ht⟩ := φ.surjective ⟨z, hz⟩
     exact ⟨t, congrArg Subtype.val ht⟩

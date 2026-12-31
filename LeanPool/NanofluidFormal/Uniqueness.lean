@@ -686,7 +686,7 @@ theorem Hst_bdd (hε : 0 < ε) (hHs : IsSol (fun ξ => ξ + 0) ε μ Hs Hs') (hs
     have hsq : Hst ε μ Hs t ξ ^ 2 ≤ (K₀ * exp (-(9 * ε / 32 * ξ ^ 2))) ^ 2 := by
       rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (hpt ξ hξ) 2
     have e1 : exp (-(9 * ε / 32 * ξ ^ 2)) ^ 2 = exp (-(9 * ε / 16 * ξ ^ 2)) := by
-      rw [← exp_nat_mul]; ring_nf
+      rw [← exp_natCast_mul]; ring_nf
     have e2 : exp (ε / 2 * ξ ^ 2) * exp (-(9 * ε / 16 * ξ ^ 2)) = exp (-ξ ^ 2 / (16 / ε)) := by
       rw [← exp_add]; congr 1; field_simp; ring
     calc exp (ε / 2 * ξ ^ 2) * Hst ε μ Hs t ξ ^ 2

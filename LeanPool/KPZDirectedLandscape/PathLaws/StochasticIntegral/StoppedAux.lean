@@ -154,7 +154,7 @@ theorem mem_closedSubmodule_of_stronglyMeasurable
       exact D.add_mem hf hg
     · exact hD.preimage L.continuous
   have htrim : @MemLp X ℝ m' _ _ F 2 ν := by
-    rw [MemLp, eLpNorm_trim hm hF]
+    rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero, eLpNorm_trim hm hF]
     exact hmem.eLpNorm_lt_top
   have heq : L (htrim.toLp F) = hmem.toLp F := by
     apply Lp.ext
@@ -354,10 +354,10 @@ theorem integral_at_stop_of_input
     {f : elementaryIntegralDomain ℱ T P} {I : Set.Iic T → Ω → ℝ}
     (hI : IsContinuousBrownianIntegral hB i f I)
     (τ : Ω → Set.Iic T)
-    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).1 : WithTop ℝ≥0)))
+    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).val : WithTop ℝ≥0)))
     (g : elementaryIntegralDomain ℱ T P)
     (hg : ∀ᵐ z ∂timeProbabilityMeasure T P,
-      g.1 z = if z.1 ≤ (τ z.2).1 then f.1 z else 0) :
+      g.val z = if z.1 ≤ (τ z.2).val then f.val z else 0) :
     (brownianIntegralL2 hB i ⟨T, le_rfl⟩ g : Ω → ℝ) =ᵐ[P]
       (fun ω => I (τ ω) ω) := by
   obtain ⟨d, hd, he⟩ := hI.stopped_input τ hτ
@@ -373,8 +373,8 @@ almost surely continuous adapted input, in time and probability; [BI-3.4a]. -/
 theorem aestronglyMeasurable_predictable_of_continuous_adapted
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ}
     {T : ℝ≥0} {P : Measure Ω} [IsProbabilityMeasure P] {H : ℝ≥0 → Ω → ℝ}
-    (hH : (∀ u : Set.Iic T, Measurable[ℱ u.1] (H u.1)) ∧
-      (∀ᵐ ω ∂P, Continuous (fun u : Set.Iic T => H u.1 ω))) :
+    (hH : (∀ u : Set.Iic T, Measurable[ℱ u.val] (H u.val)) ∧
+      (∀ᵐ ω ∂P, Continuous (fun u : Set.Iic T => H u.val ω))) :
     AEStronglyMeasurable[ℱ.predictable] (fun z : ℝ≥0 × Ω => H z.1 z.2)
       (timeProbabilityMeasure T P) := by
   classical
@@ -433,7 +433,7 @@ theorem aestronglyMeasurable_predictable_of_continuous_adapted
   have hlim : ∀ᵐ z ∂timeProbabilityMeasure T P,
       Tendsto (fun n => F n z) atTop (𝓝 (H z.1 z.2)) := by
     have hc : ∀ᵐ z ∂timeProbabilityMeasure T P,
-        Continuous (fun u : Set.Iic T => H u.1 z.2) :=
+        Continuous (fun u : Set.Iic T => H u.val z.2) :=
       Measure.quasiMeasurePreserving_snd.tendsto_ae hH.2
     filter_upwards [ae_timeProbabilityMeasure_mem_Ioc T P, hc] with z hz hzc
     obtain ⟨k, hk, hkt⟩ := hsamp z.1 hz

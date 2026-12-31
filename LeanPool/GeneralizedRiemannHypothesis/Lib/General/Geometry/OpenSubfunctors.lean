@@ -40,21 +40,25 @@ structure HodgeTest where
 attribute [instance] HodgeTest.fintypeIndex HodgeTest.linearOrderIndex
 
 /-- Affine d-space: the functor A ↦ A^d on k-algebras. -/
-def affineSpace : CommAlg k ⥤ Type 1 := .mk (ULift <| Fin d → ·) fun f ↦ ↾(⟨f ∘ ·.1⟩)
+def affineSpace : CommAlg k ⥤ Type 1 := .mk (ULift <| Fin d → ·) fun f ↦ ↾(⟨f ∘ ·.down⟩)
 
 variable {k} {X Y : CommAlg k ⥤ Type 1} (V : Subfunctor X) {A B : CommAlg k} (P : ∀ K, X K → _)
 
 /-- The subfunctor of affine d-space of vectors whose entries generate the unit ideal: the
 complement of the origin. -/
 def unimodular {d} : Subfunctor (affineSpace k d) :=
-  ⟨fun _ ↦ {v | span (range v.1) = ⊤}, by delta affineSpace; simp_all⟩
+  ⟨fun _ ↦ {v | span (range v.down) = ⊤}, fun i v h ↦ by
+    change span (range (i.hom ∘ v.down)) = ⊤
+    rw [Set.range_comp]
+    exact (Ideal.map_span i.hom.toRingHom _).symm.trans
+      ((congrArg (Ideal.map i.hom.toRingHom) h).trans (Ideal.map_top _))⟩
 
 /-- The structure map k → A of a k-algebra A. -/
 @[simp] abbrev structureMap : of k k ⟶ A := ofHom (Algebra.ofId ..)
 
 /-- The subfunctor of points x in X(A) whose image in X(K) satisfies P for every map from A to a
 field K. -/
-def fieldLocus : Subfunctor X := ⟨fun _ ↦ {x | ∀ K φ, IsField K.1 → P K (X.map φ x)},
+def fieldLocus : Subfunctor X := ⟨fun _ ↦ {x | ∀ K φ, IsField K.carrier → P K (X.map φ x)},
   by grind [=_ X.map_comp_apply]⟩
 
 /-- For a set s of k-points of X and a k-algebra K, the point x of X(K) is the image of some
@@ -67,13 +71,14 @@ def offPoints s := @fieldLocus k _ X (¬ComesFromPoints s · ·)
 
 /-- V is an open subfunctor of X: each x ∈ X(A) has an ideal I of A such that, for φ: A → B,
 φ(x) ∈ V(B) iff φ(I)B = B. -/
-def IsOpenSub := ∀ A x, ∃ I, ∀ B φ, @X.map A B φ x ∈ V B ↔ map φ.hom I = ⊤
+def IsOpenSub := ∀ A x, ∃ I, ∀ B φ, @X.map A B φ x ∈ V B ↔ map φ.hom.toRingHom I = ⊤
 
 variable (X) (ι : C ⥤ CommAlg k)
 
 /-- X is separated: for x, y in X(A) there is an ideal J of A such that φ: A → B makes x and y
 equal exactly when φ kills J. -/
-class IsSepFunctor where exists_ideal A x y : ∃ J, ∀ B φ, @X.map A B φ x = X.map φ y ↔ J ≤ ker φ.hom
+class IsSepFunctor where
+  exists_ideal A x y : ∃ J, ∀ B φ, @X.map A B φ x = X.map φ y ↔ J ≤ ker φ.hom.toRingHom
 
 /-- The functor X on k-algebras is separated, and for some k-algebra B and y in X(B) the map h_B
 → X given by y is onto at every algebra ι(c). -/
@@ -99,14 +104,14 @@ structure EtaleChart where
   point : X R
   /-- The elements defining the étale map from the polynomial ring. -/
   coordinate : Fin d → R
-  etale : (MvPolynomial.aeval (R := k) coordinate).1.Etale
+  etale : (MvPolynomial.aeval (R := k) coordinate).toRingHom.Etale
   injective A : Injective (@X.map R A · point)
   isOpenSub : IsOpenSub (.range (pointMap point))
 
 variable {X P d V} (a : EtaleChart d X) (I : Ideal A) (φ : A ⟶ B) {v : Fin d → A}
 
 /-- φ: A → B is a square-zero extension: surjective, with kernel of square zero. -/
-def IsSquareZero := Surjective φ ∧ ker φ.hom ^ 2 = ⊥
+def IsSquareZero := Surjective φ ∧ ker φ.hom.toRingHom ^ 2 = ⊥
 
 /-- For a chart (R,y) of X, the open subfunctor that is the image of Spec R → X, φ ↦ φ(y). -/
 abbrev EtaleChart.locus := Subfunctor.range (pointMap a.point)
@@ -120,8 +125,8 @@ lemma EtaleChart.eq_comp_of_map_point_eq {ψ χ} (e : X.map χ a.point = X.map �
 lemma projSpace.span_eq_top_of_isUnit i : IsUnit (v i) → span (range v) = ⊤ :=
   eq_top_of_isUnit_mem _ (by bound)
 
-lemma map_eq_top_iff_fields : I.map φ.hom = ⊤ ↔ ∀ K (ψ : B ⟶ K), IsField K → ¬I ≤
-  ker (φ ≫ ψ).hom := by simpa using ⟨by aesop, (ne_top_iff_exists_maximal.not_right.2
+lemma map_eq_top_iff_fields : I.map φ.hom.toRingHom = ⊤ ↔ ∀ K (ψ : B ⟶ K), IsField K → ¬I ≤
+  ker (φ ≫ ψ).hom.toRingHom := by simpa using ⟨by aesop, (ne_top_iff_exists_maximal.not_right.2
   fun ⟨m, _, l⟩ ↦ · _ (ofHom (mkₐ ..)) (Quotient.field m).toIsField (map_mk_eq_bot_of_le l))⟩
 
 lemma IsOpenSub.fieldLocus_le : IsOpenSub V → fieldLocus (fun K x ↦ x ∈ V K) ≤ V := by
@@ -135,23 +140,28 @@ lemma IsOpenSub.fieldLocus_le : IsOpenSub V → fieldLocus (fun K x ↦ x ∈ V 
 
 lemma IsOpenSub.exists_basicOpen (h : IsOpenSub V) x (k : IsField B) (e : X.map φ x ∈ V B) : ∃ f,
   φ f ≠ 0 ∧ ∀ B ψ, IsUnit (ψ f) → X.map ψ x ∈ V B := (h A x).elim fun I _ ↦ (not_subset.1
-  (by aesop : ¬I ≤ ker φ.hom)).imp (by aesop (add safe [eq_top_of_isUnit_mem, mem_map_of_mem]))
+  (by aesop : ¬I ≤ ker φ.hom.toRingHom)).imp
+  (by aesop (add safe [eq_top_of_isUnit_mem, mem_map_of_mem]))
 
-lemma isOpenSub_fieldLocus (h : ∀ A x, ∃ J, ∀ K φ, IsField K.1 →
-  (P K (@X.map A K φ x) ↔ ¬J ≤ ker φ.hom)) :
+lemma isOpenSub_fieldLocus (h : ∀ A x, ∃ J, ∀ K φ, IsField K.carrier →
+  (P K (@X.map A K φ x) ↔ ¬J ≤ ker φ.hom.toRingHom)) :
   IsOpenSub (fieldLocus P) := by
   intro A x
   obtain ⟨J, hJ⟩ := h A x
   refine ⟨J, fun B φ ↦ ?_⟩
-  change (∀ K ψ, IsField K.1 → P K (X.map ψ (X.map φ x))) ↔ _
+  change (∀ K ψ, IsField K.carrier → P K (X.map ψ (X.map φ x))) ↔ _
   rw [map_eq_top_iff_fields]
   refine forall_congr' fun K ↦ forall_congr' fun ψ ↦ imp_congr_right fun hK ↦ ?_
   rw [← X.map_comp_apply]
   exact hJ K (φ ≫ ψ) hK
 
 lemma IsOpenSub.mem_of_isSquareZero (h : IsOpenSub V) (s : IsSquareZero φ) x : X.map φ x ∈ V B →
-  x ∈ V A := (h A x).elim
-  fun I h _ ↦ by simpa [← s.2 ▸ I.sup_pow_eq_top (by simp_all [IsSquareZero])] using h _ (𝟙 _)
+  x ∈ V A := (h A x).elim fun I h m ↦ by
+  have sum : I ⊔ ker φ.hom.toRingHom = ⊤ := by
+    rw [← comap_map_of_surjective' _ s.1, (h _ φ).1 m, comap_top]
+  have full := I.sup_pow_eq_top (n := 2) sum
+  rw [show ker φ.hom.toRingHom ^ 2 = ⊥ from s.2, sup_bot_eq] at full
+  simpa [full] using h _ (𝟙 A)
 
 lemma IsOpenSub.inf {W} (h : IsOpenSub V) (h' : IsOpenSub W) : IsOpenSub (V ⊓ W) := fun _ x ↦
   (h _ x).elim fun I _ ↦ (h' _ x).imp' (I * ·) (by simp_all [I.map_mul, ← one_eq_top])
@@ -171,7 +181,7 @@ lemma isOpenSub_offPoints [IsSepFunctor X] {s : Set _} [Finite s] :
   let _ := hK.toField
   change (¬ ∃ z ∈ s, X.map φ x = X.map structureMap z) ↔ _
   simp only [← map_map_structureMap φ, hJ]
-  rw [(ker_isPrime φ.hom).inf_le']
+  rw [(ker_isPrime φ.hom.toRingHom).inf_le']
   simp only [Set.Finite.mem_toFinset]
 
 lemma isOpenSub_offDiagonal [IsSepFunctor X] : IsOpenSub (offDiagonal X) :=
@@ -186,7 +196,7 @@ lemma mem_offDiagonal_of_ne [IsSepFunctor X] (k : IsField A) {x y} (e : x ≠ y)
 /-- Let Θ: C → k-algebras and T ⊂ X∘Θ be such that each field point of X lies in an open O with
 O∘Θ ⊂ T. Then for y in X(Θc) and m maximal in Θc, some f ∉ m has y in T wherever f becomes a
 unit. -/
-lemma isLocallyEverything_of_open_cover {Θ : C ⥤ _} {T} (H : ∀ K, IsField K.1 → ∀ x, ∃ O,
+lemma isLocallyEverything_of_open_cover {Θ : C ⥤ _} {T} (H : ∀ K, IsField K.carrier → ∀ x, ∃ O,
   @IsOpenSub _ _ X O ∧ x ∈ O K ∧ O.whisker Θ ≤ T) : IsLocallyEverything (Θ ⋙ forget₂ ..) T :=
   fun _ y m _ ↦ have := (Quotient.field m).toIsField
   (H _ this _).elim fun _ ⟨o, p, _⟩ ↦ (o.exists_basicOpen (ofHom (mkₐ ..)) y this p).imp (by aesop)
@@ -195,12 +205,13 @@ variable (d X)
 
 /-- X is covered by charts with d étale coordinates: every point of X with values in a k-algebra
 that is a field lies in such a chart. -/
-class IsChartCovered where exists_chart K : IsField K.1 → ∀ x, ∃ a : EtaleChart d X, x ∈ a.locus K
+class IsChartCovered where
+  exists_chart K : IsField K.carrier → ∀ x, ∃ a : EtaleChart d X, x ∈ a.locus K
 
 /-- X is separated and has finitely many charts, each with exactly d étale coordinates, that
 contain every field-valued point. -/
 class HasAtlas extends IsSepFunctor X where
-  exists_finite_charts : ∃ n, ∃ (a : Fin n → EtaleChart d X), ∀ K, IsField K.1 → ∀ x, ∃ i,
+  exists_finite_charts : ∃ n, ∃ (a : Fin n → EtaleChart d X), ∀ K, IsField K.carrier → ∀ x, ∃ i,
     x ∈ (a i).locus K
 
 end GRH

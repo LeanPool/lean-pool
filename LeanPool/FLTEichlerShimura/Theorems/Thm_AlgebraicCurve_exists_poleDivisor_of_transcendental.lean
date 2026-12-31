@@ -80,7 +80,7 @@ theorem solution
   obtain ⟨P, hP, -⟩ := HasPrincipalDivisors.exists_divisor (K := K) (F := F) x hx0
   refine ⟨(-P) ⊔ 0, fun v => ?_⟩
   change max ((-P) v) ((0 : Divisor K F) v) = max 0 (-v.ord x)
-  rw [Finsupp.neg_apply, hP v, Finsupp.coe_zero, Pi.zero_apply, max_comm]
+  rw [neg_apply, hP v, FunLike.coe_zero, Pi.zero_apply, max_comm]
 
 end S_AlgebraicCurve_exists_poleDivisor_of_transcendental
 end P2MW

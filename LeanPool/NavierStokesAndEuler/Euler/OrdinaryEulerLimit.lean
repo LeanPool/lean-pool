@@ -48,7 +48,7 @@ theorem field_integral_equation (hpos : 0 < T) (M : ℝ)
   have he (k : ℕ) : ((V k).velocity t).toLp=((V k).velocity ⟨0,le_rfl,hT⟩).toLp +
       integral T hT (projectedRhsPath (V k).velocity (V k).velocity_continuous) t := by
     have h := congrArg (fun p : C(Icc (0 : ℝ) T,L2) => p t) ((V k).velocity_integral_equation hpos)
-    simpa only [Evolution.velocityPath_apply,ContinuousMap.add_apply,ContinuousMap.const_apply,
+    simpa only [Evolution.velocityPath_apply,add_apply,ContinuousMap.const_apply,
       Evolution.projectedPath,projectedRhsPath] using h
   exact tendsto_nhds_unique (L.toLp_convergence t) (hsum.congr (fun k => (he k).symm))
 

@@ -487,13 +487,13 @@ theorem lps_slice_pairing_ae_tendsto_slope {t₀ T : ℝ} (hT : t₀ < T)
   have : Fact ((2 : ℝ≥0∞) ≠ ⊤) := ⟨by simp⟩
   -- a countable family of tests, dense in `L²` among all tests
   let 𝒯 : Type := {ψ : Vec3 → ℝ // ContDiff ℝ (⊤ : ℕ∞) ψ ∧ HasCompactSupport ψ}
-  have hmem : ∀ ψ : 𝒯, MemLp ψ.1 2 volume := fun ψ =>
-    ψ.2.1.continuous.memLp_of_hasCompactSupport ψ.2.2
-  let ιL : 𝒯 → Lp ℝ 2 (volume : Measure Vec3) := fun ψ => (hmem ψ).toLp ψ.1
+  have hmem : ∀ ψ : 𝒯, MemLp ψ.val 2 volume := fun ψ =>
+    ψ.property.1.continuous.memLp_of_hasCompactSupport ψ.property.2
+  let ιL : 𝒯 → Lp ℝ 2 (volume : Measure Vec3) := fun ψ => (hmem ψ).toLp ψ.val
   have hR : TopologicalSpace.IsSeparable (Set.range ιL) :=
     TopologicalSpace.IsSeparable.of_separableSpace _
   obtain ⟨C, hCR, hCcount, hCdense⟩ := hR.exists_countable_dense_subset
-  choose ψc hψc using fun c : C => hCR c.2
+  choose ψc hψc using fun c : C => hCR c.property
   have : Countable C := hCcount.to_subtype
   -- time integrability of the paired derivative and of its spatial norm
   have hgpI : ∀ ψ : Vec3 → ℝ, MemLp ψ 2 volume → ∀ i : Fin 3,
@@ -506,7 +506,7 @@ theorem lps_slice_pairing_ae_tendsto_slope {t₀ T : ℝ} (hT : t₀ < T)
       (lps_twj_sqrt_slice_integrableOn (hDt.eval i) le_rfl le_rfl)
   -- Lebesgue points
   have hLeb := fun (c : C) (i : Fin 3) =>
-    (hgpI (ψc c).1 (hmem (ψc c)) i).ae_hasDerivAt_integral
+    (hgpI (ψc c).val (hmem (ψc c)) i).ae_hasDerivAt_integral
   have hLebR := fun (i : Fin 3) => (hRI i).ae_hasDerivAt_integral
   have hsl : ∀ i : Fin 3, ∀ᵐ τ ∂volume, τ ∈ Ioc t₀ T →
       MemLp (fun x => Dtu (x, τ) i) 2 volume :=
@@ -539,7 +539,7 @@ theorem lps_slice_pairing_ae_tendsto_slope {t₀ T : ℝ} (hT : t₀ < T)
     field_simp
   let ψT : 𝒯 := ⟨ψ, hψ, hψK⟩
   obtain ⟨c, hcC, hdist⟩ := Metric.mem_closure_iff.1 (hCdense ⟨ψT, rfl⟩) δ hδ
-  set φ : Vec3 → ℝ := (ψc ⟨c, hcC⟩).1 with hφdef
+  set φ : Vec3 → ℝ := (ψc ⟨c, hcC⟩).val with hφdef
   have hφL : MemLp φ 2 volume := hmem (ψc ⟨c, hcC⟩)
   have hD : Real.sqrt (∫ x, (ψ x - φ x) ^ 2) < δ := by
     have hm : MemLp (fun x => ψ x - φ x) 2 volume := hψL.sub hφL

@@ -38,7 +38,8 @@ namespace GRH
 open NumberField InfinitePlace AddChar QZChar DFunLike DiscreteModule Finset Fint Function IsGalois
   Module MulSemiringAction NeZero QuotientGroup SUnit Subgroup IsDedekindDomain.HeightOneSpectrum
 
-instance {K L} [Field K] [Field L] [Algebra K L] (w : FinPlace L) : w.1.LiesOver (w.below K).1 :=
+instance {K L} [Field K] [Field L] [Algebra K L] (w : FinPlace L) : w.asIdeal.LiesOver
+    (w.below K).asIdeal :=
   ⟨rfl⟩
 
 variable {K L} [Field K] [Field L] [NumberField K] [NumberField L] {W : Subgroup (𝔸f K)ˣ}
@@ -47,11 +48,12 @@ variable {K L} [Field K] [Field L] [NumberField K] [NumberField L] {W : Subgroup
 number of primes of L over the same prime of K, times e(w)f(w), equals [L:K]. -/
 lemma FinPlace.ncard_above_mul_ef_eq_finrank [Algebra K L] (w : FinPlace L) [IsGalois K L] :
   {u : FinPlace L | u.below K = w.below
-  K}.ncard * (w.1.ramificationIdx (𝓞 K) * w.1.inertiaDeg (𝓞 K)) = finrank K L := by
-  rw [← card_aut_eq_finrank, ← (w.below K).1.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn
+  K}.ncard * (w.asIdeal.ramificationIdx (𝓞 K) * w.asIdeal.inertiaDeg (𝓞 K)) = finrank K L := by
+  rw [← card_aut_eq_finrank,
+      ← (w.below K).asIdeal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn
     (𝓞 L), Ideal.ramificationIdxIn_eq_ramificationIdx _ w Gal(L/K), Ideal.inertiaDegIn_eq_inertiaDeg
     _ w Gal(L/K), ← Set.ncard_congr' (.trans (.subtypeEquivRight _) (equivPrimesOver _ (ne_bot _)))]
-  simp [← Ideal.liesOver_iff_dvd_map (isPrime _).1, Ideal.liesOver_iff,
+  simp [← Ideal.liesOver_iff_dvd_map (isPrime _).ne_top', Ideal.liesOver_iff,
     IsDedekindDomain.HeightOneSpectrum.ext_iff]; tauto
 
 /-- Let ψ and finitely many c_i be homomorphisms from a monoid to ℂ, with ψ(x) = 1 whenever no
@@ -63,12 +65,13 @@ lemma exists_mul_prod_eq_one {G ι} [Monoid G] [Finite ι] (ψ : G →* ℂ) c
     simp [funext_iff, ← mul_sum, ← powerset_univ, ← prod_one_add]; grind [prod_eq_zero_iff]) : ∑ T,
     .single (Finset.prod T c) 1 = ∑ T, .single (ψ * Finset.prod T c) 1) 1
   have nonempty : ∅ ∈ univ.filter (fun T : Finset ι ↦ T.prod c = 1) := by simp
-  simpa [Finsupp.single_apply, this] using Finset.card_ne_zero_of_mem nonempty
+  simpa [Finsupp.single_apply, this, eq_comm (a := (1 : G →* ℂ))] using
+    Finset.card_ne_zero_of_mem nonempty
 
 /-- Let W be an open subgroup of the finite ideles containing the totally positive elements of
 K, f a complex character of the quotient. The f(ϖ_v) have density 1 − m (f trivial) or −m
 (otherwise), for some m ≥ 0. -/
-lemma exists_hasPrimeDensity_ray_char (h : W.IsOpen) (h' : ∀ x, IsTotallyPositive x.1 →
+lemma exists_hasPrimeDensity_ray_char (h : W.IsOpen) (h' : ∀ x, IsTotallyPositive x.val →
   principalIdele (x : Kˣ) ∈ W) (f : AddChar (Additive (_ ⧸ W)) ℂ) : ∃ m : ℕ,
   HasPrimeDensity (fun v ↦ f (.ofMul ⟦locIdele v (uniformizer v)⟧)) (ite (f = 0) 1 0 - m) := by
   split
@@ -76,7 +79,7 @@ lemma exists_hasPrimeDensity_ray_char (h : W.IsOpen) (h' : ∀ x, IsTotallyPosit
   let ψ := f.toMonoidHom.comp (mk' W)
   have l := le_comap_mk' W f.toMonoidHom.ker
   cases exists_mul_prod_eq_one (ψ.comp principalIdele) (fun w ↦
-    ⟨⟨fun x ↦ Φ w x.1 / ‖Φ w x‖, by simp⟩, by simp [field]⟩) fun x H ↦ l (h' x fun φ ↦ not_le.1
+    ⟨⟨fun x ↦ Φ w x.val / ‖Φ w x‖, by simp⟩, by simp [field]⟩) fun x H ↦ l (h' x fun φ ↦ not_le.1
     (H (.mk (Complex.ofRealHom.comp φ)) <| by simp [Φ, abs_of_nonpos ·, IsSelfAdjoint, ext_iff]))
   exact (IsHeckeOfType.exists_hasPrimeDensity (n := piecewise ‹_› 1 0)
     ⟨ψ.ker_toHomUnits.substr (isOpen_mono l h), by simp_all [piecewise, ext_iff]⟩ Set.finite_empty
@@ -86,7 +89,7 @@ lemma exists_hasPrimeDensity_ray_char (h : W.IsOpen) (h' : ∀ x, IsTotallyPosit
 totally positive elements and norms from L has finite index at most [L:K], and every coset
 contains ϖ_v for infinitely many v of prime norm. -/
 lemma second_inequality L [Field L] [NumberField L] [Algebra K L] [IsGalois K L] (h : W.IsOpen)
-    (h' : ∀ x, IsTotallyPositive x.1 → principalIdele (x : Kˣ) ∈ W) (h₁ : ∀ y,
+    (h' : ∀ x, IsTotallyPositive x.val → principalIdele (x : Kˣ) ∈ W) (h₁ : ∀ y,
   .map (adeleNorm K L) y ∈ W) : FiniteIndex W ∧ W.index ≤ finrank K L ∧ ∀ a, ∃ᶠ v in .cofinite,
   v.q.Prime ∧ locIdele v (uniformizer v) / a ∈ W := by
   choose _ m hm using
@@ -132,7 +135,8 @@ in Gal(L/K). -/
 lemma IsPlaceOver.split_completely (H : decompGroup Γ A ≤ U) (u : FinPlace L) (k :
   FinPlace.below K u = v) : u.q = v.q ∧ ∀ σ ≠ (1 : Gal(L/K)), u.comap σ ≠
   u := have e := (U.relIndex_eq_one.2 H ▸ mul_one _).symm.trans (h.ncard_above_mul_relIndex U)
-  have := k ▸ u.ncard_above_mul_ef_eq_finrank; ⟨by simp_all [← (u.below K).1.absNorm_pow_inertiaDeg,
+  have := k ▸ u.ncard_above_mul_ef_eq_finrank; ⟨by
+      simp_all [← (u.below K).asIdeal.absNorm_pow_inertiaDeg,
     finrank_pos.ne'], fun σ ↦ ((Set.rangeFactorization_surjective.bijective_of_nat_card_le
     ((e ▸ card_aut_eq_finrank ..).trans_le (Set.ncard_le_ncard fun _ ↦
     FinPlace.exists_gal_comap_eq ∘ by grind))).1 <| Subtype.ext ·).mt⟩
@@ -143,14 +147,15 @@ lemma IsPlaceOver.range_abelianLift_artinAt : ((abelianLift χ).comp (artinAt Γ
   (decompGroup Γ A).map (toHom χ) :=
   le_antisymm (fun _ ⟨_, e⟩ ↦ e ▸ ⟨_, by simp, congr(abelianLift χ $((h.artinAt_eq_of_localArtin_eq
   (Quot.out_eq _).symm).symm))⟩) (Set.forall_mem_image.2 (h.denseRange_localArtin.exists_mem_open
-  ((continuous_abelianLift _).1 {_} ⟨⟩) ⟨⟦⟨·, ·⟩⟧, rfl⟩ |>.imp (h.abelianLift_artinAt χ · ▸ ·)))
+  ((continuous_abelianLift _).isOpen_preimage {_} ⟨⟩) ⟨⟦⟨·, ·⟩⟧,
+  rfl⟩ |>.imp (h.abelianLift_artinAt χ · ▸ ·)))
 
 lemma IsPlaceOver.artinAt_trivial_iff_decompGroup_le : (∀ x, abelianLift χ (artinAt Γ v x) = 1) ↔
   decompGroup Γ A ≤ ker χ := by
   simp [← Subgroup.map_eq_bot_iff, ← h.range_abelianLift_artinAt, SetLike.ext'_iff]
 
 lemma IsPlaceOver.artinAt_units_trivial_iff_unramified :
-  (∀ x, Valued.v x.1 = 1 → abelianLift χ (artinAt Γ v x) = 1) ↔ inertiaGroup Γ A ≤ ker
+  (∀ x, Valued.v x.val = 1 → abelianLift χ (artinAt Γ v x) = 1) ↔ inertiaGroup Γ A ≤ ker
   χ := ⟨fun H g a ↦ (h.exists_localArtin_eq (inv_mem a) 0).elim fun x ⟨b, e⟩ ↦
   (h.artinAt_eq_of_localArtin_eq e ▸ H x b :), fun H _ a ↦ (h.exists_inertia_eq_localArtin a).elim
   fun _ e ↦ (h.artinAt_eq_of_localArtin_eq e.2).substr (by tauto)⟩
@@ -159,7 +164,7 @@ lemma IsPlaceOver.artinAt_units_trivial_iff_unramified :
 Then χ(Art_v x) = −ord_v(x)·χ(φ) for x ∈ K^×. -/
 lemma IsPlaceOver.abelianLift_artinAt_of_unramified (c : inertiaGroup Γ A ≤ ker χ) {φ} (hφ :
   IsFrob A v.q φ) x : abelianLift χ (artinAt Γ v (ideleAt v (principalIdele x))) =
-  .ofAdd (-(-(v.valuation K x).log • χ.1 φ)) := (h.exists_localArtin_eq (inv_inv φ ▸ hφ) 1).elim
+  .ofAdd (-(-(v.valuation K x).log • χ.val φ)) := (h.exists_localArtin_eq (inv_inv φ ▸ hφ) 1).elim
   fun z F ↦ by simpa [h.artinAt_eq_of_localArtin_eq F.2, mul_inv_eq_one] using
   ((h.artinAt_units_trivial_iff_unramified χ).2 c (_ * z ^ (_ : ℤ))
     (by simp_all [ideleAt, WithZero.exp_neg, -WithZero.inv_exp]))
@@ -187,7 +192,8 @@ over the finite places v of χ(Art_v a_v). -/
 
 /-- The global Artin map from the finite ideles of K to the abelianisation of Γ is continuous. -/
 @[fun_prop] lemma continuous_artinMap : Continuous (artinMap Γ) := continuous_iff_isOpen_ker.2
-  fun χ ↦ isOpen_of_mem_nhds _ ((nhds 1).3 (eventually_artinAt_eq_one χ) (by aesop_cat))
+  fun χ ↦ isOpen_of_mem_nhds _ ((nhds 1).sets_of_superset (eventually_artinAt_eq_one χ) (by
+      aesop_cat))
 
 /-- The global Artin map sends the idele with the single component x at v to the local Artin
 symbol Art_v x. -/
@@ -203,7 +209,8 @@ lemma artinMap_adeleNorm {L} [Field L] [EmbeddedNumberField L] [Algebra K L] [Mu
   [IsProGalois Γ' L Ω] {y} {g : Γ} {g' : Γ'} (hy : artinMap Γ' y = g') (j : Ω →+* Ω := 1) (hj : ∀ x,
   j (algebraMap K Ω x) = algebraMap L Ω (algebraMap K L x) := by simp) (h : ∀ z, j (g • z) =
   g' • j z := by tauto) : artinMap Γ (y.map (adeleNorm K L)) = g := (exists_galois_restrict ..).elim
-  fun φ hφ ↦ G.faithful.1 (j.injective <| h _ ▸ hφ _ ·) ▸ abelianization_ext fun χ ↦ .trans
+  fun φ hφ ↦ G.faithful.eq_of_smul_eq_smul (j.injective <| h _ ▸ hφ _ ·) ▸
+      abelianization_ext fun χ ↦ .trans
   (mem_of_locIdele_mem (H := ((abelianLift χ).comp (.comp ..)).eqLocus ((abelianLift (QZChar.comap φ
   _)).comp _)) (by apply isClosed_eq <;> simp only [MonoidHom.coe_comp] <;> fun_prop)
   (FinPlace.isPlaceOver_placeOver · |> fun h ↦ congr(id $(by
@@ -226,7 +233,7 @@ variable {Γ K L : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [NumberField
 
 /-- Let the continuous character χ : Γ → ℚ/ℤ cut out the finite extension L of K. If u ∈ K_v^×
 is a limit in K_v of norms from L to K, then χ vanishes on the local Artin symbol Art_v(u). -/
-lemma abelianLift_artinAt_of_mem_closure {v : FinPlace K} {u} (h : u.1 ∈ _root_.closure
+lemma abelianLift_artinAt_of_mem_closure {v : FinPlace K} {u} (h : u.val ∈ _root_.closure
     (.range (algebraMap K _ <| Algebra.norm K (S := L) ·)) := by exact adeleNorm_mem_closure) :
   abelianLift χ (artinAt Γ v u) = 1 := by
   let character : (LocField v)ˣ → _ := fun w ↦ abelianLift χ (artinAt Γ v w)
@@ -269,7 +276,7 @@ private lemma albert_brauer_hasse_noether_prime α
       IsPlaceOver A v → (unitsModule Γ).resH2 (decompGroup Γ A) α = 0)
     (U : OpenSubgroup Γ) (c : ∀ c, IsComplexConj c → c ∈ U)
     (e : resH2 _ U α = 0) (H : U.Normal ∧ Fact U.index.Prime) : α = 0 := by
-  obtain ⟨_, l⟩ := finrank_fixedFieldOf U.1 ▸ H
+  obtain ⟨_, l⟩ := finrank_fixedFieldOf U.toSubgroup ▸ H
   obtain ⟨⟨⟩, χ, rfl⟩ := U,
     exists_ker_eq_of_isCyclic U (isCyclic_of_prime_card (finrank_fixedFieldOf _).symm)
   set L := fixedFieldOf (ker χ)
@@ -282,10 +289,9 @@ private lemma albert_brauer_hasse_noether_prime α
   have vK {w : FinPlace L} (h : w.below K ∉ S) := by
     simpa [(w.isPlaceOver_placeOver.isPlaceOver_below.ramification_in_tower _
       w.isPlaceOver_placeOver).2.1 ((m _ h).1.2 _ w.isPlaceOver_placeOver.isPlaceOver_below),
-      (w.comap _).3,
-    Ideal.ramificationIdx'_eq_ramificationIdx] using (w.below K).valuation_liesOver L (K := K) w
+      (w.comap _).ne_bot] using (w.below K).valuation_liesOver L (K := K) w
   let t := MonoidHom.pi fun v : S ↦
-    ((abelianLift χ).comp (artinAt Γ v.1)).rangeRestrict.comp (ideleAt _)
+    ((abelianLift χ).comp (artinAt Γ v.val)).rangeRestrict.comp (ideleAt _)
   have N y : t (.map (adeleNorm K L) y) = 1 := by ext; use abelianLift_artinAt_of_mem_closure
   obtain ⟨⟨S, rfl⟩, ⟨_, eT⟩, ⟨_, eS⟩, C⟩ := F.exists_finset_coe, dirichlet_unit_theorem T,
     dirichlet_unit_theorem F, second_inequality L ((principalIdele.range ⊔ t.ker ⊓ idelesUnitOff
@@ -305,12 +311,13 @@ private lemma albert_brauer_hasse_noether_prime α
     (exists_valuation_eq_of_mem_sup (G ▸ mem_top a)).imp fun x hx w h ↦ by simp [← vK h,
     hx _ h, vK h, ha, Algebra.norm_eq_prod_automorphisms, (by simpa [div_eq_iff] using hz · w h)])
   norm_cast at *
-  have E := le_of_mul_le_mul_right (((pow_left_inj l.1.pred_pos.ne').1 (mul_right_cancel₀ out (by
-    erw [mul_pow, mul_mul_mul_comm, key, pow_right_comm, pow_sub_one_mul l.1.ne_zero, ← pow_succ,
+  have E := le_of_mul_le_mul_right (((pow_left_inj l.out.pred_pos.ne').1 (mul_right_cancel₀ out (by
+    erw [mul_pow, mul_mul_mul_comm, key, pow_right_comm, pow_sub_one_mul l.out.ne_zero, ← pow_succ,
     eS, ← pow_succ, eT, relIndex_ker, Nat.card_congr (.subtypeUnivEquiv fun a ↦
-      pi_mem_of_mulSingle_mem a fun v ↦ (a v).2.imp' (locIdele _) (by
+      pi_mem_of_mulSingle_mem a fun v ↦ (a v).property.imp' (locIdele _) (by
       simp +contextual only [MonoidHom.coe_comp, comp_apply, SetLike.mem_coe, mem_idelesUnitOff,
-        ← and_forall_ne v.1, SetLike.coe_mem, not_true_eq_false, locIdele_same, IsEmpty.forall_iff,
+        ← and_forall_ne v.val, SetLike.coe_mem, not_true_eq_false, locIdele_same,
+        IsEmpty.forall_iff,
         ne_eq, not_false_eq_true, locIdele_of_ne, map_one, implies_true, and_self,
         SetLike.coe_sort_coe, Pi.mulSingle, eq_update_iff, MonoidHom.pi_apply, ideleAt_locIdele,
         SetLike.coe_eq_coe, ideleAt_locIdele_of_ne, Pi.one_apply, and_true, true_and, t]
@@ -322,19 +329,20 @@ private lemma albert_brauer_hasse_noether_prime α
     mul_assoc, ← Nat.card_coe_set_eq, card_preimage_eq_sum_card_image_eq fun _ _ ↦ T.subset (by
     aesop_cat), ← sum_attach, ← prod_pow, ← prod_pow_eq_pow_sum, univ_eq_attach, ← prod_mul_distrib,
     prod_eq_pow_card fun v _ ↦ ?_, card_attach]
-    rw [v.1.isPlaceOver_placeOver.range_abelianLift_artinAt, ← relIndex_ker,
-      ← v.1.isPlaceOver_placeOver.ncard_above_mul_relIndex (ker χ)] at *
-    rcases Nat.prime_mul_iff.1 l.1 with split | inert
+    rw [v.val.isPlaceOver_placeOver.range_abelianLift_artinAt, ← relIndex_ker,
+      ← v.val.isPlaceOver_placeOver.ncard_above_mul_relIndex (ker χ)] at *
+    rcases Nat.prime_mul_iff.1 l.out with split | inert
     · simp [*, L, ← Set.coe_ofPred _]
     · simpa [*, L, ← Set.coe_ofPred _] using
-        (pow_sub_one_mul (a := (ker χ).relIndex (decompGroup Γ (placeOver v.1)))
+        (pow_sub_one_mul (a := (ker χ).relIndex (decompGroup Γ (placeOver v.val)))
           inert.1.ne_zero)))).trans_le
-    (relIndex_mul_index_sup G principalIdele_mem_idelesUnitOff ▸ mul_le_mul_right C.2.1 _)) l.1.pos
+    (relIndex_mul_index_sup G principalIdele_mem_idelesUnitOff ▸ mul_le_mul_right C.2.1 _))
+    l.out.pos
   exact (cyclicClass_eq_zero_iff_norm _).2 ((not_and_not_right.1 (E.not_gt <|
-    @index_strictAnti _ _ _ _ · ⟨(by simp [relIndex, ·, l.1.one_lt, ne'] at key)⟩)
+    @index_strictAnti _ _ _ _ · ⟨(by simp [relIndex, ·, l.out.one_lt, ne'] at key)⟩)
     (comap_mono (by simp [LE.le, ← map_adeleNorm_principalIdele, N])) (x := ⟨x, (m · · |>.2)⟩) (by
-    ext v; apply v.1.isPlaceOver_placeOver.abelianLift_artinAt_eq_one_iff.2
-      (h v.1.isPlaceOver_placeOver))).elim (⟨·, ·.2⟩))
+    ext v; apply v.val.isPlaceOver_placeOver.abelianLift_artinAt_eq_one_iff.2
+      (h v.val.isPlaceOver_placeOver))).elim (⟨·, ·.2⟩))
 
 omit [NumberField K] in
 private lemma resH2_decompGroup_subgroupOf_eq_zero {U : OpenSubgroup Γ}
@@ -360,8 +368,8 @@ lemma albert_brauer_hasse_noether α (h : ∀ {A : ClosurePlace} {v : FinPlace K
     isOpen_of_isClosed_of_finiteIndex _ (normalCore_isClosed _ U.isClosed)⟩
   have coreVanishing : resH2 _ core α = 0 := by
     let restrictCore : core →ₜ* U := ⟨inclusion U.normalCore_le,
-      continuous_subtype_val.subtype_mk _⟩
-    exact α.ind' (fun _ ↦ (pairMapH2 restrictCore LinearMap.id (fun _ _ ↦ rfl)).congr_arg) e
+      continuous_subtypeVal.subtype_mk _⟩
+    exact α.inductionOn (fun _ ↦ (pairMapH2 restrictCore LinearMap.id (fun _ _ ↦ rfl)).congr_arg) e
   apply AddSubgroup.mem_bot.mp
   refine mem_of_prime_step (M := unitsModule Γ) ⊥ (W := core) coreVanishing ?_
   intro U' V normal _ contains prime s memBottom restricted

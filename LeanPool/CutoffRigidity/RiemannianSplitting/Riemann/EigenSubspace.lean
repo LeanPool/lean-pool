@@ -56,9 +56,9 @@ theorem mem_eigenSub {μ : Measure M} {V : M → ℝ} {lam : ℝ} {f : M → ℝ
 /-- The map taking smooth eigenfunctions to their almost-everywhere classes. -/
 def eigenSubToLp (μ : Measure M) (V : M → ℝ) (lam : ℝ) :
     eigenSub F μ V lam →ₗ[ℝ] (M →₂[μ] ℝ) where
-  toFun f := f.2.2.1.toLp f.1
-  map_add' f g := MemLp.toLp_add f.2.2.1 g.2.2.1
-  map_smul' c f := MemLp.toLp_const_smul c f.2.2.1
+  toFun f := f.property.2.1.toLp f.val
+  map_add' f g := MemLp.toLp_add f.property.2.1 g.property.2.1
+  map_smul' c f := MemLp.toLp_const_smul c f.property.2.1
 
 omit [MeasurableSpace F] [BorelSpace F] in
 theorem eigenClasses_carrier_eq (μ : Measure M) (V : M → ℝ) (lam : ℝ) :
@@ -71,7 +71,7 @@ theorem eigenClasses_carrier_eq (μ : Measure M) (V : M → ℝ) (lam : ℝ) :
     change hf.2.1.toLp f = u
     exact Lp.ext ((MemLp.coeFn_toLp hf.2.1).trans hfu)
   · rintro ⟨f, rfl⟩
-    exact ⟨f.1, f.2, (MemLp.coeFn_toLp f.2.2.1).symm⟩
+    exact ⟨f.val, f.property, (MemLp.coeFn_toLp f.property.2.1).symm⟩
 
 /-- The `L²` classes of eigenfunctions, as a subspace of `L²(μ)`. -/
 def eigenClasses (μ : Measure M) (V : M → ℝ) (lam : ℝ) : Submodule ℝ (M →₂[μ] ℝ) :=

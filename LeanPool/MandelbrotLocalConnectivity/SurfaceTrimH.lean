@@ -135,18 +135,18 @@ def vel (F : ℂ → ℂ) (n : ℕ) {m : ℕ} (q : Fin m → ℂ → ℂ) (ℓ :
   fderiv ℝ F^[n] (lp q (ℓ, y)) (deriv (q ℓ.1) (ℓ.2 + y * I) * I)
 
 lemma lift_deriv (hF : ContDiff ℝ (⊤ : ℕ∞) F) {ℓ : Fin D.m × ℝ} (hℓ : ℓ ∈ Lv D.XH)
-    {Q : R.Disk → ℂ → ℂ} (hQ : ∀ Y, ∀ z ∈ S (h Y.1.1), F^[n] (Q Y z) = P Y.1.1 z)
+    {Q : R.Disk → ℂ → ℂ} (hQ : ∀ Y, ∀ z ∈ S (h Y.val.1), F^[n] (Q Y z) = P Y.val.1 z)
     {Y : R.Disk} {J : Set ℝ} (hJ : IsOpen J) (hJ' : J ⊆ Ioo 0 1) {φ : ℝ → ℂ}
     (hφ : LiftOn h Q Y (fun y => lp D.qh (ℓ, y)) J φ) :
-    (∀ y ∈ J, HasDerivAt φ (vel F n D.qh ℓ y / deriv (P Y.1.1) (φ y)) y) ∧
-      ContinuousOn (fun y => vel F n D.qh ℓ y / deriv (P Y.1.1) (φ y)) J ∧
+    (∀ y ∈ J, HasDerivAt φ (vel F n D.qh ℓ y / deriv (P Y.val.1) (φ y)) y) ∧
+      ContinuousOn (fun y => vel F n D.qh ℓ y / deriv (P Y.val.1) (φ y)) J ∧
         ∀ y ∈ J,
-          ENNReal.ofReal ‖deriv (P Y.1.1) (φ y)‖ *
-              ENNReal.ofReal ‖vel F n D.qh ℓ y / deriv (P Y.1.1) (φ y)‖ =
+          ENNReal.ofReal ‖deriv (P Y.val.1) (φ y)‖ *
+              ENNReal.ofReal ‖vel F n D.qh ℓ y / deriv (P Y.val.1) (φ y)‖ =
             ENNReal.ofReal ‖vel F n D.qh ℓ y‖ :=
   by
   have hs : ContDiff ℝ (⊤ : ℕ∞) F^[n] := contDiff_iter hF n
-  have hne : ∀ y ∈ J, deriv (P Y.1.1) (φ y) ≠ 0 := fun y hy => T.P_deriv _ (hφ.mem y hy)
+  have hne : ∀ y ∈ J, deriv (P Y.val.1) (φ y) ≠ 0 := fun y hy => T.P_deriv _ (hφ.mem y hy)
   refine ⟨fun y hy => ?_, ?_, fun y hy => ?_⟩
   · refine
       hasDerivAt_lift (μ := fun y => F^[n] (lp D.qh (ℓ, y)))
@@ -160,7 +160,7 @@ lemma lift_deriv (hF : ContDiff ℝ (⊤ : ℕ∞) F) {ℓ : Fin D.m × ℝ} (h�
       rw [← hQ Y _ (hφ.mem s hs), hφ.eq s hs]
   · refine
       ContinuousOn.div ?_
-        ((((T.cov Y.1.1).holo.deriv (isOpen_S _)).continuousOn).comp hφ.cont hφ.mem) hne
+        ((((T.cov Y.val.1).holo.deriv (isOpen_S _)).continuousOn).comp hφ.cont hφ.mem) hne
     have h1 : ContinuousOn (fun y : ℝ => deriv (D.qh ℓ.1) (ℓ.2 + y * I) * I) J :=
       ((((D.rh.hol ℓ.1).deriv (isOpen_Bx _)).continuousOn).comp (by fun_prop) fun y hy =>
             leaf_mem hℓ (hJ' hy)).mul
@@ -222,9 +222,9 @@ project.
 lemma good_end :
     ∃ d' ∈ Ioc (Z.c ℓ i) (Z.d ℓ i),
       Icc (Z.c ℓ i) d' ⊆ Z.J ℓ i ∧
-        h (Z.src ℓ i).1.1 - η ≤ (Z.lift ℓ i d').im ∧
+        h (Z.src ℓ i).val.1 - η ≤ (Z.lift ℓ i d').im ∧
           ∀ α,
-            D.src α = (Z.src ℓ i).1.1 →
+            D.src α = (Z.src ℓ i).val.1 →
               Z.proj (Z.cls ℓ i) ≠ some α → ∀ m : ℤ, t₀ ≤ (E.M' α (Z.lift ℓ i d' - m)).im :=
   by
   have hcd := Z.c_lt_d ℓ hℓ i hi
@@ -235,7 +235,7 @@ lemma good_end :
     obtain ⟨h2, h3, h4⟩ := Z.tgt_none ℓ hℓ i hi h1
     have hη : 0 < η := by linarith [H.pos, H.le_η]
     obtain ⟨C, hC, hCU, hC1, hC2⟩ :=
-      compact_part T H.thin (Z.src ℓ i).1.1 (r := h (Z.src ℓ i).1.1 - η) (by linarith)
+      compact_part T H.thin (Z.src ℓ i).val.1 (r := h (Z.src ℓ i).val.1 - η) (by linarith)
     have hbI : Z.b ℓ ∈ Ioo (0 : ℝ) 1 :=
       ⟨(Z.trim ℓ hℓ).a_pos.trans (Z.trim ℓ hℓ).lt, (Z.trim ℓ hℓ).b_lt⟩
     have hγ : ContinuousAt (fun y => F^[n] (lp D.qh (ℓ, y))) (Z.b ℓ) :=
@@ -250,7 +250,7 @@ lemma good_end :
             Ioo_mem_nhdsLT hcd)).exists
     have hyJ : y ∈ Z.J ℓ i := hJ ⟨hy.1.le, hy.2⟩
     have hφ := hlift.mem y hyJ
-    have h7 : P (Z.src ℓ i).1.1 (Z.lift ℓ i y) = F^[n] (lp D.qh (ℓ, y)) := by
+    have h7 : P (Z.src ℓ i).val.1 (Z.lift ℓ i y) = F^[n] (lp D.qh (ℓ, y)) := by
       rw [← Z.g_Q _ _ hφ, hlift.eq y hyJ]
     rw [← h7] at h6
     refine
@@ -259,10 +259,10 @@ lemma good_end :
         le_of_not_gt fun h8 => h6 ?_⟩
     have hw : Z.lift ℓ i y - m ∈ S (h (D.src α)) :=
       by rw [hα]; simpa [sub_eq_add_neg] using add_S hφ (-m)
-    have h9 : P (Z.src ℓ i).1.1 (Z.lift ℓ i y) = P (D.tgt α) (E.M' α (Z.lift ℓ i y - m)) :=
+    have h9 : P (Z.src ℓ i).val.1 (Z.lift ℓ i y) = P (D.tgt α) (E.M' α (Z.lift ℓ i y - m)) :=
       by
       rw [E.P_M' α hw, hα]
-      have h10 := T.P_int (Z.src ℓ i).1.1 hφ (-m)
+      have h10 := T.P_int (Z.src ℓ i).val.1 hφ (-m)
       rw [Int.cast_neg, ← sub_eq_add_neg] at h10
       exact h10.symm
     rw [h9]
@@ -284,7 +284,7 @@ lemma good_end :
                 (Z.src ℓ i,
                   some
                     (orb (Z.k (Z.src ℓ i))
-                      (Cmp h K P t (Z.src ℓ i).1.1 (Z.lift ℓ i (Z.d ℓ i))))) :=
+                      (Cmp h K P t (Z.src ℓ i).val.1 (Z.lift ℓ i (Z.d ℓ i))))) :=
               by rw [cls, h1]; rfl
             rw [h7]; exact Z.proj_eq T H hα h6)
       refine high_CC T H E ?_ h5
@@ -295,13 +295,13 @@ omit H in
 lemma len_le (hF : ContDiff ℝ (⊤ : ℕ∞) F) {d' : ℝ} (hd : d' ∈ Ioc (Z.c ℓ i) (Z.d ℓ i))
     (hJ : Icc (Z.c ℓ i) d' ⊆ Z.J ℓ i) {ρ σ τ : ℂ → ℝ≥0∞} {A : Set ℂ}
     (hρ :
-      ∀ z ∈ A, τ z ≤ ρ (Z.Q (Z.src ℓ i) z) * ENNReal.ofReal ‖deriv (P (Z.src ℓ i).1.1) z‖)
+      ∀ z ∈ A, τ z ≤ ρ (Z.Q (Z.src ℓ i) z) * ENNReal.ofReal ‖deriv (P (Z.src ℓ i).val.1) z‖)
     (hσ :
-      ∀ z ∈ S (h (Z.src ℓ i).1.1),
+      ∀ z ∈ S (h (Z.src ℓ i).val.1),
         ∃ m : ℤ, z + Z.k (Z.src ℓ i) * m ∈ A ∧ σ z = τ (z + Z.k (Z.src ℓ i) * m)) :
     ∫⁻ y in Ioc (Z.c ℓ i) d',
         σ (Z.lift ℓ i y) *
-          ENNReal.ofReal ‖vel F n D.qh ℓ y / deriv (P (Z.src ℓ i).1.1) (Z.lift ℓ i y)‖ ≤
+          ENNReal.ofReal ‖vel F n D.qh ℓ y / deriv (P (Z.src ℓ i).val.1) (Z.lift ℓ i y)‖ ≤
       ∫⁻ y in Ioo (Z.c ℓ i) (Z.d ℓ i),
         ρ (lp D.qh (ℓ, y)) * ENNReal.ofReal ‖vel F n D.qh ℓ y‖ :=
   by
@@ -317,7 +317,7 @@ lemma len_le (hF : ContDiff ℝ (⊤ : ℕ∞) F) {d' : ℝ} (hd : d' ∈ Ioc (Z
   obtain ⟨m, h2, h3⟩ := hσ _ hφ
   rw [← h1 y hyJ, ← mul_assoc, h3]
   refine mul_le_mul_left ((hρ _ h2).trans ?_) _
-  have h4 := deriv_int T (Z.src ℓ i).1.1 hφ (Z.k (Z.src ℓ i) * m)
+  have h4 := deriv_int T (Z.src ℓ i).val.1 hφ (Z.k (Z.src ℓ i) * m)
   push_cast at h4
   rw [Z.period _ m _ hφ, hlift.eq y hyJ, h4]
 
@@ -325,12 +325,12 @@ omit H hℓ hi in
 /-- a metric on the strip, pushed to `U_N` by the annular cover -/
 lemma push_Q (hF : ContDiff ℝ (⊤ : ℕ∞) F)
     (hdet : ∀ w ∈ F^[n] ⁻¹' U, 0 ≤ (fderiv ℝ F^[n] w).det) (Y : R.Disk) {B : Set ℂ}
-    (hB : MeasurableSet B) (hBS : B ⊆ S (h Y.1.1)) {σ : ℂ → ℝ≥0∞} (hσ : Measurable σ) :
+    (hB : MeasurableSet B) (hBS : B ⊆ S (h Y.val.1)) {σ : ℂ → ℝ≥0∞} (hσ : Measurable σ) :
     ∃ ρ : ℂ → ℝ≥0∞,
       Measurable ρ ∧
         ∫⁻ y, ρ y ^ 2 ∂(AN F^[n] (F^[n] ⁻¹' U)) ≤ ∫⁻ z in B, σ z ^ 2 ∧
-          ∀ z ∈ B, σ z ≤ ρ (Z.Q Y z) * ENNReal.ofReal ‖deriv (P Y.1.1) z‖ :=
-  push (isOpen_S (h Y.1.1)) (T.cov Y.1.1).holo (fun z hz => T.P_deriv _ hz) (Z.cont Y)
+          ∀ z ∈ B, σ z ≤ ρ (Z.Q Y z) * ENNReal.ofReal ‖deriv (P Y.val.1) z‖ :=
+  push (isOpen_S (h Y.val.1)) (T.cov Y.val.1).holo (fun z hz => T.P_deriv _ hz) (Z.cont Y)
     (Z.g_Q Y) (fun w _ => (contDiff_iter hF n).differentiable (by simp) w) hdet hB hBS
     (T.hU.preimage (R.dbl.cont.iterate n)).measurableSet
     (fun z hz => by rw [mem_preimage, Z.g_Q Y z (hBS hz)]; exact (T.maps _ (hBS hz)).1) hσ
@@ -363,7 +363,7 @@ lemma lift_CC {α : Fin D.m × Bool} {Y : R.Disk} {m : ℤ}
   have h4 :
     (Z.tgt ℓ i).map
         (fun _ =>
-          orb (Z.k (Z.src ℓ i)) (Cmp h K P t (Z.src ℓ i).1.1 (Z.lift ℓ i (Z.d ℓ i)))) =
+          orb (Z.k (Z.src ℓ i)) (Cmp h K P t (Z.src ℓ i).val.1 (Z.lift ℓ i (Z.d ℓ i)))) =
       some (orb (Z.k (Z.src ℓ i)) ((fun z : ℂ => z + m) '' CC E t α)) :=
     congrArg Prod.snd hcls
   have h5 : (Z.tgt ℓ i).isSome := by
@@ -374,7 +374,7 @@ lemma lift_CC {α : Fin D.m × Bool} {Y : R.Disk} {m : ℤ}
   have h6 := Z.end_Pre H hℓ hi h5
   have h7 :
     Z.lift ℓ i (Z.d ℓ i) ∈
-      orb (Z.k (Z.src ℓ i)) (Cmp h K P t (Z.src ℓ i).1.1 (Z.lift ℓ i (Z.d ℓ i))) :=
+      orb (Z.k (Z.src ℓ i)) (Cmp h K P t (Z.src ℓ i).val.1 (Z.lift ℓ i (Z.d ℓ i))) :=
     ⟨0, by simpa using mem_connectedComponentIn h6⟩
   rw [Option.some.inj h4] at h7
   obtain ⟨l, u, hu, h8⟩ := h7
@@ -386,12 +386,12 @@ omit hℓ hi in
 /-- **The metric at an end** ([Jas26a, Lemma 3.2 and its proof]). -/
 theorem end_metric (hF : ContDiff ℝ (⊤ : ℕ∞) F)
     (hdet : ∀ w ∈ F^[n] ⁻¹' U, 0 ≤ (fderiv ℝ F^[n] w).det) (Tu : Tuned E t₀ η) (Y : R.Disk)
-    (A : Finset (Fin D.m × Bool)) (hA : ∀ α ∈ A, D.src α = Y.1.1) :
+    (A : Finset (Fin D.m × Bool)) (hA : ∀ α ∈ A, D.src α = Y.val.1) :
     ∃ ρ : ℂ → ℝ≥0∞,
       Measurable ρ ∧
         ∫⁻ y, ρ y ^ 2 ∂(AN F^[n] (F^[n] ⁻¹' U)) ≤
             ENNReal.ofReal
-              (R.tow.deg n (R.comp Y) * (lw Y.1.1 - ∑ α ∈ A, D.XH α.1 + 2 * A.card + 2)) ∧
+              (R.tow.deg n (R.comp Y) * (lw Y.val.1 - ∑ α ∈ A, D.XH α.1 + 2 * A.card + 2)) ∧
           ∀ ℓ ∈ Z.L,
             ∀ i < Z.N ℓ,
               Z.src ℓ i = Y →
@@ -400,12 +400,12 @@ theorem end_metric (hF : ContDiff ℝ (⊤ : ℕ∞) F)
                     ∫⁻ y in Ioo (Z.c ℓ i) (Z.d ℓ i),
                       ρ (lp D.qh (ℓ, y)) * ENNReal.ofReal ‖vel F n D.qh ℓ y‖ :=
   by
-  obtain ⟨σ, hσ, hσp, ⟨b, hb⟩, h1⟩ := Tu.ends Y.1.1 A hA
+  obtain ⟨σ, hσ, hσp, ⟨b, hb⟩, h1⟩ := Tu.ends Y.val.1 A hA
   have hk := Z.k_pos Y
   have hkR : (0 : ℝ) < Z.k Y := by exact_mod_cast hk
   have hs : ContDiff ℝ (⊤ : ℕ∞) F^[n] := contDiff_iter hF n
-  set B : Set ℂ := Ico b (b + Z.k Y) ×ℂ Ioo 0 (h Y.1.1)
-  have hBS : B ⊆ S (h Y.1.1) := fun z hz => hz.2
+  set B : Set ℂ := Ico b (b + Z.k Y) ×ℂ Ioo 0 (h Y.val.1)
+  have hBS : B ⊆ S (h Y.val.1) := fun z hz => hz.2
   obtain ⟨ρ, hρ, h2, h3⟩ :=
     Z.push_Q T hF hdet Y (B := B)
       ((measurableSet_Ico.preimage measurable_re).inter
@@ -435,7 +435,7 @@ theorem end_metric (hF : ContDiff ℝ (⊤ : ℕ∞) F)
     Z.len_le T hℓ hi hF hd hJ (A := B) h3 fun z hz =>
       ?_
         -- translation into the fundamental domain
-  have h' : 0 < z.im ∧ z.im < h (Z.src ℓ i).1.1 := hz
+  have h' : 0 < z.im ∧ z.im < h (Z.src ℓ i).val.1 := hz
   refine ⟨-⌊(z.re - b) / Z.k (Z.src ℓ i)⌋, ⟨⟨?_, ?_⟩, by simpa using h'⟩, ?_⟩
   · have := (le_div_iff₀ hkR).1 (Int.floor_le ((z.re - b) / Z.k (Z.src ℓ i)))
     simp; linarith
@@ -451,14 +451,14 @@ lemma test_len (hF : ContDiff ℝ (⊤ : ℕ∞) F) (h5 : (Z.tgt ℓ i).isSome) 
         c ≤ d →
           (∀ y ∈ Icc c d, HasDerivAt φ (φ' y) y) →
             ContinuousOn φ' (Icc c d) →
-              (∀ y ∈ Icc c d, φ y ∈ S (h (Z.src ℓ i).1.1)) →
+              (∀ y ∈ Icc c d, φ y ∈ S (h (Z.src ℓ i).val.1)) →
                 (φ c).im ≤ η →
                   (E.M' α (φ d)).im ≤ η →
                     1 ≤ ∫⁻ y in Ioc c d, σ (φ y) * ENNReal.ofReal ‖φ' y‖)
     (hl : Z.lift ℓ i (Z.d ℓ i) + Z.k (Z.src ℓ i) * l - m ∈ CC E t α)
     (h3 :
-      ∀ z ∈ S (h (Z.src ℓ i).1.1),
-        σ (z - m) ≤ ρ (Z.Q (Z.src ℓ i) z) * ENNReal.ofReal ‖deriv (P (Z.src ℓ i).1.1) z‖) :
+      ∀ z ∈ S (h (Z.src ℓ i).val.1),
+        σ (z - m) ≤ ρ (Z.Q (Z.src ℓ i) z) * ENNReal.ofReal ‖deriv (P (Z.src ℓ i).val.1) z‖) :
     1 ≤
       ∫⁻ y in Ioo (Z.c ℓ i) (Z.d ℓ i),
         ρ (lp D.qh (ℓ, y)) * ENNReal.ofReal ‖vel F n D.qh ℓ y‖ :=
@@ -486,7 +486,7 @@ lemma test_len (hF : ContDiff ℝ (⊤ : ℕ∞) F) (h5 : (Z.tgt ℓ i).isSome) 
       (((mem_CC H E (CC_sub_Pre H E hl).1).1 hl).le.trans H.le_η)
   refine
     h9.trans
-      (Z.len_le T hℓ hi hF ⟨hcd, le_rfl⟩ hJ (A := S (h (Z.src ℓ i).1.1)) (τ := fun z =>
+      (Z.len_le T hℓ hi hF ⟨hcd, le_rfl⟩ hJ (A := S (h (Z.src ℓ i).val.1)) (τ := fun z =>
         σ (z - m)) h3 (σ := fun z => σ (z + v)) fun z hz => ⟨l, ?_, by rw [hv]⟩)
   have := add_S hz (Z.k (Z.src ℓ i) * l); push_cast at this; exact this
 
@@ -513,7 +513,7 @@ theorem test_metric (hF : ContDiff ℝ (⊤ : ℕ∞) F)
   rw [hsrc] at hσ' h1
   have hτ : Measurable fun z : ℂ => σ (z - m) := hσ.comp (measurable_id.sub_const _)
   obtain ⟨ρ, hρ, h2, h3⟩ :=
-    Z.push_Q T hF hdet Y (isOpen_S (h Y.1.1)).measurableSet subset_rfl hτ
+    Z.push_Q T hF hdet Y (isOpen_S (h Y.val.1)).measurableSet subset_rfl hτ
   refine ⟨ρ, hρ, h2.trans ((vol_shift _ σ m).le.trans hσ'), fun ℓ hℓ i hi hcls => ?_⟩
   obtain ⟨rfl, h5, l, hl⟩ := Z.lift_CC H hℓ hi hcls
   exact Z.test_len T H hℓ hi hF h5 h1 hl h3

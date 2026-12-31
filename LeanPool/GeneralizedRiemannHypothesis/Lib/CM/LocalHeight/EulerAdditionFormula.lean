@@ -30,7 +30,7 @@ attribute [scoped simp low] sum_univ_four PowerSeries.coe_substAlgHom
 /-- The ring 𝔬[[φ(μ_i)]] of series over ℂ_p: integral power series in the series φ(∑_x μ_{i,x}
 z_x), i ∈ I. -/
 noncomputable def multiPhiRing := ((substAlgHom (a := (taylorVia ιₚ C.translatedWpDeriv).subst ∘
-  linearSeries ∘ μ) (by simp)).1.comp (@seriesToCp p ..)).range
+  linearSeries ∘ μ) (by simp)).toRingHom.comp (@seriesToCp p ..)).range
 
 omit [PrimeSevenModEight d] in
 lemma subst_mem_multiPhiRing {v} : v ∈ C.phiSeriesRing → ∀ i,
@@ -48,10 +48,11 @@ lemma translatedWpDeriv_add_mem_multiPhiRing :
   let a : ?S := ⟨_, .C ⟨_, C.norm_a₁_le_one⟩, rfl⟩
   have (i : Fin 2) := congr(($(C.taylorVia_curve_eq ιₚ)).toMvPowerSeries i)
   let m := univ.prod x
-  have ⟨u, hu⟩ := (@IsLocalRing.isUnit_one_sub_self_of_mem_nonunits ?S _ (LocalSubring.range _).2
+  have ⟨u, hu⟩ :=
+      (@IsLocalRing.isUnit_one_sub_self_of_mem_nonunits ?S _ (LocalSubring.range _).isLocalRing
     m (by simpa [m, x, translatedWp] using ·.map (constantCoeff.domRestrict _))).exists_left_inv
   convert ((1 + m * u) ^ 2 * ((1 + m) * 1 ⬝ᵥ y - a * univ.prod y) + u ^ 3 * ((1 + 1 + 1 + m) *
-    1 ⬝ᵥ x + a * a * m) * (x ⬝ᵥ y ∘ rev + a * m)).2
+    1 ⬝ᵥ x + a * a * m) * (x ⬝ᵥ y ∘ rev + a * m)).property
   apply_fun fun E ↦ (E.pderiv 0 - E.pderiv 1, E.rescale (↑))
   on_goal 1 => ext1
   on_goal 3 =>
@@ -84,7 +85,7 @@ lemma translatedWpDeriv_add_mem_multiPhiRing :
       SubmonoidClass.coe_pow, Derivation.leibniz, map_sub, mul_zero, sum_const_zero, smul_eq_mul,
       Derivation.map_one_eq_zero, derivative_taylorVia_translatedWp, pderiv_C,
       Derivation.leibniz_pow, Nat.add_one_sub_one, pow_one, Derivation.leibniz_of_mul_eq_one _
-      congr(($hu).1), zero_sub, mul_neg, neg_mul, neg_neg, nsmul_eq_mul, Nat.cast_ofNat] at *
+      congr(($hu).val), zero_sub, mul_neg, neg_mul, neg_neg, nsmul_eq_mul, Nat.cast_ofNat] at *
   · simp_all [← PowerSeries.subst.eq_def, ← PowerSeries.toMvPowerSeries_eq_subst, map_ofNat]
     grind
   · simp [rescale_eq_subst, subst_comp_subst_apply, ← Pi.zero_def, translatedWp, subst_add]

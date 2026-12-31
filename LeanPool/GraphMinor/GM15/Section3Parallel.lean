@@ -12,6 +12,7 @@ import LeanPool.GraphMinor.GM12.Section79
 
 public import LeanPool.GraphMinor.GM15.Section3Crosscap
 public import LeanPool.GraphMinor.GM14.Section9a
+public import LeanPool.GraphMinor.GM10.Section12
 import LeanPool.GraphMinor.Surface.Collar
 
 import LeanPool.GraphMinor.GM12.Section6
@@ -132,7 +133,7 @@ variable {S : Type w} [TopologicalSpace S]
 a chart `IsChart Δ h g` such that `g w = (p w).1` for every `w : Circle`. -/
 theorem exists_isChart_with_bd {Δ : Set S} (hΔ : IsClosedDisc Δ)
     (p : Circle ≃ₜ discBd Δ) :
-    ∃ h g, IsChart Δ h g ∧ ∀ w : Circle, g w = (p w).1 := by
+    ∃ h g, IsChart Δ h g ∧ ∀ w : Circle, g w = (p w).val := by
   obtain ⟨h', g', cD⟩ := hΔ.exists_isChart
   have hbdΔ : discBd Δ ⊆ Δ := Surface.discBd_subset Δ
   obtain ⟨r, hr⟩ := exists_homeomorph_image (cD.hc.mono hbdΔ)
@@ -150,17 +151,17 @@ theorem exists_isChart_with_bd {Δ : Set S} (hΔ : IsClosedDisc Δ)
     rw [← hΨi] at hw
     obtain ⟨z, hz, rfl⟩ := hw
     simpa using hz
-  have hh₀ : ∀ w : Circle, h₀ w = h' (p w).1 := fun w => by
+  have hh₀ : ∀ w : Circle, h₀ w = h' (p w).val := fun w => by
     have h1 := hv₀ (o w)
     rw [ho w] at h1
     rw [h1]
     simp [hr]
   let h : S → ℂ := fun x => Ψ.symm (h' x)
   let g : ℂ → S := fun z => g' (Ψ z)
-  have hg_w : ∀ w : Circle, g w = (p w).1 := fun w => by
+  have hg_w : ∀ w : Circle, g w = (p w).val := fun w => by
     have hw : (w : ℂ) ∈ sphere (0 : ℂ) 1 := mem_sphere_zero_iff_norm.mpr (Circle.norm_coe w)
-    change g' (Ψ w) = (p w).1
-    rw [hΨ hw, hh₀ w, cD.gh (hbdΔ (p w).2)]
+    change g' (Ψ w) = (p w).val
+    rw [hΨ hw, hh₀ w, cD.gh (hbdΔ (p w).property)]
   have h_left : LeftInvOn h g (closedBall (0 : ℂ) 1) := fun z hz => by
     change Ψ.symm (h' (g' (Ψ z))) = z
     rw [cD.hg (hΨ_maps hz), Ψ.symm_apply_apply]
@@ -169,7 +170,7 @@ theorem exists_isChart_with_bd {Δ : Set S} (hΔ : IsClosedDisc Δ)
     constructor
     · rintro ⟨z, hz, rfl⟩
       let w : Circle := ⟨z, by simpa [Submonoid.unitSphere] using hz⟩
-      exact hg_w w ▸ (p w).2
+      exact hg_w w ▸ (p w).property
     · intro hx
       obtain ⟨w, hw⟩ := p.surjective ⟨x, hx⟩
       exact ⟨w, mem_sphere_zero_iff_norm.mpr (Circle.norm_coe w),
@@ -263,46 +264,36 @@ private theorem angle_lt_full_turn_of_injective_lift
 match `g_circ (Circle.exp θ₀)`, `g_circ (Circle.exp θ₁)`, `g_circ (Circle.exp θ₂)` with
 `θ₀ < θ₁ < θ₂ < θ₀ + 2π`, there exists a strictly increasing sequence `Θ : ℕ → ℝ` with
 `Θ 0 = θ₀`, `Θ i < θ₀ + 2π` for `i < l.length`, and `(g_circ (Circle.exp (Θ i))).1 = l[i]`. -/
-theorem exists_increasing_angles_of_isListedInOrderOn
-    {C : Set S} (g_circ : Circle ≃ₜ C) {l : List S}
-    (hl_ord : GM12.IsListedInOrderOn C l)
-    {θ₀ θ₁ θ₂ : ℝ} {idx₂ : ℕ}
-    (hidx₁ : 1 < idx₂) (hidx₂ : idx₂ < l.length)
-    (hθ₀₁ : θ₀ < θ₁) (hθ₁₂ : θ₁ < θ₂) (hθ₂_bd : θ₂ < θ₀ + 2 * Real.pi)
-    (hl0 : (g_circ (Circle.exp θ₀)).1 = l[0]'(by omega))
-    (hl1 : (g_circ (Circle.exp θ₁)).1 = l[1]'(by omega))
-    (hl2 : (g_circ (Circle.exp θ₂)).1 = l[idx₂]'hidx₂) :
-    ∃ Θ : ℕ → ℝ,
-      StrictMono Θ ∧
-      Θ 0 = θ₀ ∧
-      (∀ i < l.length, Θ i < θ₀ + 2 * Real.pi) ∧
-      (∀ (i : ℕ) (hi : i < l.length), (g_circ (Circle.exp (Θ i))).1 = l[i]'hi) ∧
-      (∀ (i : ℕ) (hi : i < l.length) (θ : ℝ),
-        θ ∈ Ico θ₀ (θ₀ + 2 * Real.pi) → (g_circ (Circle.exp θ)).1 = l[i]'hi → Θ i = θ) := by
+theorem exists_increasing_angles_of_isListedInOrderOn {C : Set S} (g_circ : Circle ≃ₜ C)
+    {l : List S} (hl_ord : GM12.IsListedInOrderOn C l) {θ₀ θ₁ θ₂ : ℝ} {idx₂ : ℕ} (hidx₁ : 1 <
+    idx₂) (hidx₂ : idx₂ < l.length) (hθ₀₁ : θ₀ < θ₁) (hθ₁₂ : θ₁ < θ₂) (hθ₂_bd : θ₂ < θ₀ + 2 *
+    Real.pi) (hl0 : (g_circ (Circle.exp θ₀)).val = l[0]'(by omega)) (hl1 : (g_circ (Circle.exp
+    θ₁)).val = l[1]'(by omega)) (hl2 : (g_circ (Circle.exp θ₂)).val = l[idx₂]'hidx₂) : ∃ Θ : ℕ →
+    ℝ, StrictMono Θ ∧ Θ 0 = θ₀ ∧ (∀ i < l.length, Θ i < θ₀ + 2 * Real.pi) ∧ (∀ (i : ℕ) (hi : i <
+    l.length), (g_circ (Circle.exp (Θ i))).val = l[i]'hi) ∧ (∀ (i : ℕ) (hi : i < l.length) (θ :
+    ℝ), θ ∈ Ico θ₀ (θ₀ + 2 * Real.pi) → (g_circ (Circle.exp θ)).val = l[i]'hi → Θ i = θ) := by
   have hpi : 0 < 2 * Real.pi := by positivity
   obtain ⟨f_l, t_l, ht_l_mono, ht_l_bd, ht_l_val⟩ := hl_ord
   let h_rel : Circle ≃ₜ Circle := f_l.trans g_circ.symm
   have hh_rel_val : ∀ (i : ℕ) (hi : i < l.length),
-      (g_circ (h_rel (Circle.exp (t_l i)))).1 = l[i]'hi := by
+      (g_circ (h_rel (Circle.exp (t_l i)))).val = l[i]'hi := by
     intro i hi
-    change (g_circ (g_circ.symm (f_l (Circle.exp (t_l i))))).1 = l[i]'hi
+    change (g_circ (g_circ.symm (f_l (Circle.exp (t_l i))))).val = l[i]'hi
     rw [Homeomorph.apply_symm_apply]
     exact ht_l_val i hi
   have hh_rel_eq : ∀ (i : ℕ) (hi : i < l.length) (θ : ℝ),
-      (g_circ (Circle.exp θ)).1 = l[i]'hi → h_rel (Circle.exp (t_l i)) = Circle.exp θ := by
+      (g_circ (Circle.exp θ)).val = l[i]'hi → h_rel (Circle.exp (t_l i)) = Circle.exp θ := by
     intro i hi θ hθ
     apply g_circ.injective
     apply Subtype.ext
     rw [hh_rel_val i hi, hθ]
-  let γ : C(unitInterval, Circle) :=
-    ⟨fun u => h_rel (Circle.exp (t_l 0 + 2 * Real.pi * (u : ℝ))),
+  let γ : C(unitInterval, Circle) := ⟨fun u => h_rel (Circle.exp (t_l 0 + 2 * Real.pi * (u : ℝ))),
       h_rel.continuous.comp (Circle.exp.continuous.comp (by fun_prop))⟩
   have hγ0 : γ 0 = Circle.exp θ₀ := by
     change h_rel (Circle.exp (t_l 0 + 2 * Real.pi * 0)) = Circle.exp θ₀
     rw [mul_zero, add_zero]
     exact hh_rel_eq 0 (by omega) θ₀ hl0
-  obtain ⟨Γ, hΓ_exp, hΓ0⟩ :=
-    Circle.isCoveringMap_exp.exists_path_lifts γ θ₀ hγ0
+  obtain ⟨Γ, hΓ_exp, hΓ0⟩ := Circle.isCoveringMap_exp.exists_path_lifts γ θ₀ hγ0
   let P : ℝ → unitInterval := projIcc 0 1 zero_le_one
   let m : ℝ → ℝ := fun u => Γ (P u) / (2 * Real.pi)
   have hm_cont : ContinuousOn m (Icc 0 1) :=
@@ -321,9 +312,8 @@ theorem exists_increasing_angles_of_isListedInOrderOn
     dsimp at heq
     rw [hm_ee u₁ ⟨hu₁.1, hu₁.2.le⟩, hm_ee u₂ ⟨hu₂.1, hu₂.2.le⟩] at heq
     have h_exp_eq := h_rel.injective heq
-    have h_eq := eq_of_circle_exp_eq_of_mem_Ico (θ₀ := t_l 0)
-      ⟨by nlinarith [hu₁.1], by nlinarith [hu₁.2]⟩
-      ⟨by nlinarith [hu₂.1], by nlinarith [hu₂.2]⟩ h_exp_eq
+    have h_eq := eq_of_circle_exp_eq_of_mem_Ico (θ₀ := t_l 0) ⟨by nlinarith [hu₁.1], by nlinarith
+      [hu₁.2]⟩ ⟨by nlinarith [hu₂.1], by nlinarith [hu₂.2]⟩ h_exp_eq
     nlinarith
   let Γ_R : ℝ → ℝ := fun u => Γ (P u)
   have hΓ_R_cont : ContinuousOn Γ_R (Icc 0 1) :=
@@ -399,8 +389,7 @@ theorem exists_increasing_angles_of_isListedInOrderOn
           linarith
         · simp only [hi, hj, ↓reduceIte]
           have hsub : i - l.length < j - l.length := by omega
-          have hcast : ((i - l.length : ℕ) : ℝ) < ((j - l.length : ℕ) : ℝ) :=
-            Nat.cast_lt.mpr hsub
+          have hcast : ((i - l.length : ℕ) : ℝ) < ((j - l.length : ℕ) : ℝ) := Nat.cast_lt.mpr hsub
           linarith
     have hΘ_0 : Θ 0 = θ₀ := by
       dsimp [Θ]
@@ -411,7 +400,7 @@ theorem exists_increasing_angles_of_isListedInOrderOn
       dsimp [Θ]
       simp only [hi, ↓reduceIte]
       exact (hΓ_mem_Ico (u_idx i) (hu_idx_mem i hi)).2
-    have hΘ_val : ∀ (i : ℕ) (hi : i < l.length), (g_circ (Circle.exp (Θ i))).1 = l[i]'hi := by
+    have hΘ_val : ∀ (i : ℕ) (hi : i < l.length), (g_circ (Circle.exp (Θ i))).val = l[i]'hi := by
       intro i hi
       dsimp [Θ]
       simp only [hi, ↓reduceIte]
@@ -439,8 +428,7 @@ theorem exists_increasing_angles_of_isListedInOrderOn
       by_contra hle
       push Not at hle
       obtain ⟨v, hv_Icc, hv_eq⟩ := intermediate_value_Icc' hu.1
-        (hΓ_R_cont.mono (Icc_subset_Icc_right hu.2.le))
-        ⟨hle, by rw [hΓ_R_0]; linarith⟩
+        (hΓ_R_cont.mono (Icc_subset_Icc_right hu.2.le)) ⟨hle, by rw [hΓ_R_0]; linarith⟩
       have hv_Ico : v ∈ Ico (0 : ℝ) 1 := ⟨hv_Icc.1, hv_Icc.2.trans_lt hu.2⟩
       have hv_exp : Circle.exp (Γ_R v) = Circle.exp (Γ_R 0) := by
         rw [hv_eq, hΓ_R_0, sub_eq_add_neg, Circle.exp_add, Circle.exp_neg,
@@ -544,19 +532,19 @@ theorem parallelModelAngle_two_k_sub_one {k : ℕ} (hk : 1 ≤ k) :
 
 /-- Horizontal coordinate `x_j = cos(π(j+1)/k)` of the `j`-th vertical chord. -/
 noncomputable def parallelX (k : ℕ) (j : Fin (k - 1)) : ℝ :=
-  Real.cos (parallelModelAngle k j.1)
+  Real.cos (parallelModelAngle k j.val)
 
 /-- Vertical half-height `y_j = sin(π(j+1)/k)` of the `j`-th vertical chord. -/
 noncomputable def parallelY (k : ℕ) (j : Fin (k - 1)) : ℝ :=
-  Real.sin (parallelModelAngle k j.1)
+  Real.sin (parallelModelAngle k j.val)
 
 theorem parallelY_pos {k : ℕ} (j : Fin (k - 1)) : 0 < parallelY k j := by
-  obtain ⟨h0, hpi⟩ := parallelModelAngle_mem_Ioo_pi j.2
+  obtain ⟨h0, hpi⟩ := parallelModelAngle_mem_Ioo_pi j.isLt
   exact Real.sin_pos_of_pos_of_lt_pi h0 hpi
 
 theorem parallelX_sq_add_parallelY_sq {k : ℕ} (j : Fin (k - 1)) :
     parallelX k j ^ 2 + parallelY k j ^ 2 = 1 :=
-  Real.cos_sq_add_sin_sq (parallelModelAngle k j.1)
+  Real.cos_sq_add_sin_sq (parallelModelAngle k j.val)
 
 theorem parallelX_mem_Ioo {k : ℕ} (j : Fin (k - 1)) :
     -1 < parallelX k j ∧ parallelX k j < 1 := by
@@ -568,8 +556,8 @@ theorem parallelX_mem_Ioo {k : ℕ} (j : Fin (k - 1)) :
 theorem strictAnti_parallelX {k : ℕ} (hk : 1 ≤ k) :
     StrictAnti (parallelX k) := by
   intro j₁ j₂ hj
-  obtain ⟨h0₁, hpi₁⟩ := parallelModelAngle_mem_Ioo_pi j₁.2
-  obtain ⟨h0₂, hpi₂⟩ := parallelModelAngle_mem_Ioo_pi j₂.2
+  obtain ⟨h0₁, hpi₁⟩ := parallelModelAngle_mem_Ioo_pi j₁.isLt
+  obtain ⟨h0₂, hpi₂⟩ := parallelModelAngle_mem_Ioo_pi j₂.isLt
   exact Real.strictAntiOn_cos ⟨h0₁.le, hpi₁.le⟩ ⟨h0₂.le, hpi₂.le⟩
     (strictMono_parallelModelAngle hk hj)
 
@@ -580,16 +568,16 @@ theorem circle_exp_coe_eq_mk (θ : ℝ) :
   · simp [Circle.coe_exp, Complex.exp_ofReal_mul_I_im]
 
 theorem circle_exp_parallelModelAngle_top {k : ℕ} (j : Fin (k - 1)) :
-    (Circle.exp (parallelModelAngle k j.1) : ℂ) = ⟨parallelX k j, parallelY k j⟩ :=
-  circle_exp_coe_eq_mk (parallelModelAngle k j.1)
+    (Circle.exp (parallelModelAngle k j.val) : ℂ) = ⟨parallelX k j, parallelY k j⟩ :=
+  circle_exp_coe_eq_mk (parallelModelAngle k j.val)
 
 theorem circle_exp_parallelModelAngle_bot {k : ℕ} (j : Fin (k - 1)) :
-    (Circle.exp (parallelModelAngle k (2 * k - 2 - j.1)) : ℂ) =
+    (Circle.exp (parallelModelAngle k (2 * k - 2 - j.val)) : ℂ) =
       ⟨parallelX k j, -parallelY k j⟩ := by
-  rw [parallelModelAngle_partner j.2, circle_exp_coe_eq_mk]
+  rw [parallelModelAngle_partner j.isLt, circle_exp_coe_eq_mk]
   unfold parallelX parallelY
-  have hsub : 2 * Real.pi - parallelModelAngle k j.1 =
-      -(parallelModelAngle k j.1 - 2 * Real.pi) := by ring
+  have hsub : 2 * Real.pi - parallelModelAngle k j.val =
+      -(parallelModelAngle k j.val - 2 * Real.pi) := by ring
   congr 1
   · rw [hsub, Real.cos_neg, Real.cos_sub_two_pi]
   · rw [hsub, Real.sin_neg, Real.sin_sub_two_pi]
@@ -664,8 +652,8 @@ theorem range_vertChordMap {r y : ℝ} (hry : r ^ 2 + y ^ 2 = 1) (hy : 0 < y) :
   · rintro ⟨t, rfl⟩
     dsimp [vertChordMap]
     refine ⟨?_, rfl⟩
-    have ht0 : 0 ≤ (t : ℝ) := t.2.1
-    have ht1 : (t : ℝ) ≤ 1 := t.2.2
+    have ht0 : 0 ≤ (t : ℝ) := t.property.1
+    have ht1 : (t : ℝ) ≤ 1 := t.property.2
     have h_abs : (1 - 2 * (t : ℝ)) ^ 2 ≤ 1 := by nlinarith
     nlinarith
   · rintro ⟨h_le, rfl⟩
@@ -769,11 +757,11 @@ theorem oArc_and_occurInCircuitOrder_of_two_arcs {S : Type w} [TopologicalSpace 
     constructor <;> linarith [this.1, this.2]⟩
   have hτ : Continuous τ := by
     refine Continuous.subtype_mk ?_ _
-    have : Continuous fun w : Circle => (w : ℂ) := continuous_subtype_val
+    have : Continuous fun w : Circle => (w : ℂ) := continuous_subtypeVal
     exact ((continuous_const.sub (Complex.continuous_re.comp this)).div_const 2)
   let g_loop : Circle → S := fun w => if 0 ≤ (w : ℂ).im then a (τ w) else b (τ w)
   have him : Continuous fun w : Circle => (w : ℂ).im :=
-    Complex.continuous_im.comp continuous_subtype_val
+    Complex.continuous_im.comp continuous_subtypeVal
   have hsq : ∀ w : Circle, (w : ℂ).re * (w : ℂ).re + (w : ℂ).im * (w : ℂ).im = 1 := fun w => by
     have h := Complex.sq_norm (w : ℂ)
     rw [Circle.norm_coe, Complex.normSq_apply] at h
@@ -850,11 +838,12 @@ theorem oArc_and_occurInCircuitOrder_of_two_arcs {S : Type w} [TopologicalSpace 
       · exact Or.inl ⟨τ w, rfl⟩
       · exact Or.inr ⟨τ w, rfl⟩
     · rintro (⟨t, rfl⟩ | ⟨t, rfl⟩)
-      · have ht : |(1 - 2 * (t : ℝ))| ≤ 1 := abs_le.mpr ⟨by linarith [t.2.2], by linarith [t.2.1]⟩
+      · have ht : |(1 - 2 * (t : ℝ))| ≤ 1 := abs_le.mpr ⟨by linarith [t.property.2],
+            by linarith [t.property.1]⟩
         let y := Real.sqrt (1 - (1 - 2 * (t : ℝ)) ^ 2)
         have hy : 0 ≤ y := Real.sqrt_nonneg _
         have hsq' : (1 - 2 * (t : ℝ)) ^ 2 + y ^ 2 = 1 := by
-          have : 0 ≤ 1 - (1 - 2 * (t : ℝ)) ^ 2 := by nlinarith [t.2.1, t.2.2]
+          have : 0 ≤ 1 - (1 - 2 * (t : ℝ)) ^ 2 := by nlinarith [t.property.1, t.property.2]
           rw [Real.sq_sqrt this]; ring
         let w : Circle := ⟨⟨1 - 2 * (t : ℝ), y⟩, by
           change (⟨1 - 2 * (t : ℝ), y⟩ : ℂ) ∈ sphere (0 : ℂ) 1
@@ -880,8 +869,9 @@ theorem oArc_and_occurInCircuitOrder_of_two_arcs {S : Type w} [TopologicalSpace 
             split_ifs
             rw [hτ1, h1]
         · push Not at ht01
-          have ht0 : 0 < (t : ℝ) := lt_of_le_of_ne t.2.1 (fun h => ht01.1 (Subtype.ext h.symm))
-          have ht1 : (t : ℝ) < 1 := lt_of_le_of_ne t.2.2 (fun h => ht01.2 (Subtype.ext h))
+          have ht0 : 0 < (t : ℝ) :=
+              lt_of_le_of_ne t.property.1 (fun h => ht01.1 (Subtype.ext h.symm))
+          have ht1 : (t : ℝ) < 1 := lt_of_le_of_ne t.property.2 (fun h => ht01.2 (Subtype.ext h))
           have hpos : 0 < 1 - (1 - 2 * (t : ℝ)) ^ 2 := by nlinarith
           let y := -Real.sqrt (1 - (1 - 2 * (t : ℝ)) ^ 2)
           have hy : y < 0 := neg_lt_zero.mpr (Real.sqrt_pos.mpr hpos)
@@ -903,10 +893,10 @@ theorem oArc_and_occurInCircuitOrder_of_two_arcs {S : Type w} [TopologicalSpace 
   refine ⟨hOArc, fun {C} hCU {s₁ s₂ s₃ s₄} hs12 hs23 hs34 => ?_⟩
   let φ : Circle ≃ₜ C.U :=
     hEmb.toHomeomorph.trans (Homeomorph.setCongr (hg_range.trans hCU.symm))
-  have hφ_coe : ∀ w : Circle, (φ w).1 = g_loop w := fun _ => rfl
+  have hφ_coe : ∀ w : Circle, (φ w).val = g_loop w := fun _ => rfl
   let ang : unitInterval → ℝ := fun s => Real.arccos (1 - 2 * (s : ℝ))
   have hang_mem_Icc : ∀ s : unitInterval, 1 - 2 * (s : ℝ) ∈ Icc (-1 : ℝ) 1 := fun s =>
-    ⟨by linarith [s.2.2], by linarith [s.2.1]⟩
+    ⟨by linarith [s.property.2], by linarith [s.property.1]⟩
   have hang_bounds : ∀ s : unitInterval, 0 ≤ ang s ∧ ang s ≤ Real.pi := fun s =>
     ⟨Real.arccos_nonneg _, Real.arccos_le_pi _⟩
   have hang_mono : StrictMono ang := by
@@ -915,7 +905,7 @@ theorem oArc_and_occurInCircuitOrder_of_two_arcs {S : Type w} [TopologicalSpace 
       have : (u₁ : ℝ) < (u₂ : ℝ) := hu
       linarith
     exact Real.strictAntiOn_arccos (hang_mem_Icc u₂) (hang_mem_Icc u₁) hlt
-  have hφ_ang : ∀ s : unitInterval, (φ (Circle.exp (ang s))).1 = a s := by
+  have hφ_ang : ∀ s : unitInterval, (φ (Circle.exp (ang s))).val = a s := by
     intro s
     rw [hφ_coe]
     change (if 0 ≤ (Circle.exp (ang s) : ℂ).im then a (τ (Circle.exp (ang s)))
@@ -1105,15 +1095,15 @@ theorem isArcMap_leftSphereArcMap {θ₀ : ℝ} (h0 : 0 < θ₀) (hpi : θ₀ < 
     IsArcMap (leftSphereArcMap θ₀) := by
   refine ⟨?_, ?_⟩
   · unfold leftSphereArcMap
-    exact continuous_subtype_val.comp (Circle.exp.continuous.comp (by fun_prop))
+    exact continuous_subtypeVal.comp (Circle.exp.continuous.comp (by fun_prop))
   · intro s₁ s₂ h
     have h_exp : Circle.exp (θ₀ + (2 * Real.pi - 2 * θ₀) * (s₁ : ℝ)) =
         Circle.exp (θ₀ + (2 * Real.pi - 2 * θ₀) * (s₂ : ℝ)) :=
       Subtype.ext h
     have hs1 : θ₀ + (2 * Real.pi - 2 * θ₀) * (s₁ : ℝ) ∈ Ico θ₀ (θ₀ + 2 * Real.pi) :=
-      ⟨by nlinarith [s₁.2.1], by nlinarith [s₁.2.2]⟩
+      ⟨by nlinarith [s₁.property.1], by nlinarith [s₁.property.2]⟩
     have hs2 : θ₀ + (2 * Real.pi - 2 * θ₀) * (s₂ : ℝ) ∈ Ico θ₀ (θ₀ + 2 * Real.pi) :=
-      ⟨by nlinarith [s₂.2.1], by nlinarith [s₂.2.2]⟩
+      ⟨by nlinarith [s₂.property.1], by nlinarith [s₂.property.2]⟩
     have heq := eq_of_circle_exp_eq_of_mem_Ico hs1 hs2 h_exp
     apply Subtype.ext
     nlinarith
@@ -1122,17 +1112,17 @@ theorem isArcMap_rightSphereArcMap {θ₀ : ℝ} (h0 : 0 < θ₀) (hpi : θ₀ <
     IsArcMap (rightSphereArcMap θ₀) := by
   refine ⟨?_, ?_⟩
   · unfold rightSphereArcMap
-    exact continuous_subtype_val.comp (Circle.exp.continuous.comp (by fun_prop))
+    exact continuous_subtypeVal.comp (Circle.exp.continuous.comp (by fun_prop))
   · intro s₁ s₂ h
     have h_exp : Circle.exp ((2 * Real.pi - θ₀) + 2 * θ₀ * (s₁ : ℝ)) =
         Circle.exp ((2 * Real.pi - θ₀) + 2 * θ₀ * (s₂ : ℝ)) :=
       Subtype.ext h
     have hs1 : (2 * Real.pi - θ₀) + 2 * θ₀ * (s₁ : ℝ) ∈
         Ico (2 * Real.pi - θ₀) ((2 * Real.pi - θ₀) + 2 * Real.pi) :=
-      ⟨by nlinarith [s₁.2.1], by nlinarith [s₁.2.2]⟩
+      ⟨by nlinarith [s₁.property.1], by nlinarith [s₁.property.2]⟩
     have hs2 : (2 * Real.pi - θ₀) + 2 * θ₀ * (s₂ : ℝ) ∈
         Ico (2 * Real.pi - θ₀) ((2 * Real.pi - θ₀) + 2 * Real.pi) :=
-      ⟨by nlinarith [s₂.2.1], by nlinarith [s₂.2.2]⟩
+      ⟨by nlinarith [s₂.property.1], by nlinarith [s₂.property.2]⟩
     have heq := eq_of_circle_exp_eq_of_mem_Ico hs1 hs2 h_exp
     apply Subtype.ext
     nlinarith
@@ -1148,8 +1138,8 @@ theorem range_leftSphereArcMap {θ₀ : ℝ} (h0 : 0 < θ₀) (hpi : θ₀ < Rea
     rw [circle_exp_coe_eq_mk]
     dsimp
     let θ := θ₀ + (2 * Real.pi - 2 * θ₀) * (s : ℝ)
-    have hθ_lo : θ₀ ≤ θ := by dsimp [θ]; nlinarith [s.2.1]
-    have hθ_hi : θ ≤ 2 * Real.pi - θ₀ := by dsimp [θ]; nlinarith [s.2.2]
+    have hθ_lo : θ₀ ≤ θ := by dsimp [θ]; nlinarith [s.property.1]
+    have hθ_hi : θ ≤ 2 * Real.pi - θ₀ := by dsimp [θ]; nlinarith [s.property.2]
     rcases le_total θ Real.pi with hle | hge
     · exact Real.strictAntiOn_cos.antitoneOn ⟨h0.le, hpi.le⟩ ⟨h0.le.trans hθ_lo, hle⟩ hθ_lo
     · have hsub : 2 * Real.pi - θ = -(θ - 2 * Real.pi) := by ring
@@ -1216,8 +1206,8 @@ theorem range_rightSphereArcMap {θ₀ : ℝ} (h0 : 0 < θ₀) (hpi : θ₀ < Re
     rw [circle_exp_coe_eq_mk]
     dsimp
     let θ := (2 * Real.pi - θ₀) + 2 * θ₀ * (s : ℝ)
-    have hθ_lo : 2 * Real.pi - θ₀ ≤ θ := by dsimp [θ]; nlinarith [s.2.1]
-    have hθ_hi : θ ≤ 2 * Real.pi + θ₀ := by dsimp [θ]; nlinarith [s.2.2]
+    have hθ_lo : 2 * Real.pi - θ₀ ≤ θ := by dsimp [θ]; nlinarith [s.property.1]
+    have hθ_hi : θ ≤ 2 * Real.pi + θ₀ := by dsimp [θ]; nlinarith [s.property.2]
     rcases le_total θ (2 * Real.pi) with hle | hge
     · have hsub : 2 * Real.pi - θ = -(θ - 2 * Real.pi) := by ring
       have hcos : Real.cos θ = Real.cos (2 * Real.pi - θ) := by
@@ -1442,7 +1432,7 @@ theorem pinchVertHomeo_apply_of_re_eq {k : ℕ} (hk : 3 ≤ k) {z : ℂ} (j : Fi
   have hj_le : j ≤ (⟨k - 2, by omega⟩ : Fin (k - 1)) := by
     rw [Fin.le_def]
     dsimp
-    have := j.2
+    have := j.isLt
     omega
   have hj_lo : parallelX k ⟨k - 2, by omega⟩ ≤ parallelX k j := hanti hj_le
   have hj_hi : parallelX k j ≤ parallelX k ⟨0, by omega⟩ :=
@@ -1828,8 +1818,8 @@ theorem no_both_ends_in_bd_path {S : Type w} [TopologicalSpace S] [T2Space S]
     (hv_H'V : ∀ i : Fin (2 * k), v i ∈ H'.V)
     {i_k i_last : Fin (2 * k)}
     (hg_ik : g ⟨-1, 0⟩ = v i_k) (hg_ilast : g ⟨1, 0⟩ = v i_last)
-    (hg_a : ∀ j : Fin (k - 1), g ⟨parallelX k j, parallelY k j⟩ = v ⟨j.1, by omega⟩)
-    (hg_b : ∀ j : Fin (k - 1), g ⟨parallelX k j, -parallelY k j⟩ = v ⟨2 * k - 2 - j.1, by omega⟩)
+    (hg_a : ∀ j : Fin (k - 1), g ⟨parallelX k j, parallelY k j⟩ = v ⟨j.val, by omega⟩)
+    (hg_b : ∀ j : Fin (k - 1), g ⟨parallelX k j, -parallelY k j⟩ = v ⟨2 * k - 2 - j.val, by omega⟩)
     {u₀ v₀ : S} {P_bd : Drawing S}
     (hP_sub : P_bd.IsSubdrawing H')
     (hPU_bd : P_bd.U ⊆ discBd (closure Λ))
@@ -1893,9 +1883,9 @@ theorem no_both_ends_in_bd_path {S : Type w} [TopologicalSpace S] [T2Space S]
   have hz_PV : z ∈ P_bd.V :=
     (isSubdrawing_U_inter_V hP_sub) ▸ ⟨hz_PU, hz_X_H'V.2⟩
   have ha_mem : a_j ∈ P_bd.V ∩ range v :=
-    ⟨ha_PV, ⟨⟨j.1, by omega⟩, (hg_a j).symm⟩⟩
+    ⟨ha_PV, ⟨⟨j.val, by omega⟩, (hg_a j).symm⟩⟩
   have hb_mem : b_j ∈ P_bd.V ∩ range v :=
-    ⟨hb_PV, ⟨⟨2 * k - 2 - j.1, by omega⟩, (hg_b j).symm⟩⟩
+    ⟨hb_PV, ⟨⟨2 * k - 2 - j.val, by omega⟩, (hg_b j).symm⟩⟩
   have hz_mem : z ∈ P_bd.V ∩ range v := ⟨hz_PV, hz_X_H'V.1⟩
   have hab_ne : a_j ≠ b_j := fun heq => by
     have := congrArg im_h heq
@@ -1925,11 +1915,11 @@ theorem isListedInOrderOn_pinched_bd {S : Type w} [TopologicalSpace S] [T2Space 
     (c : IsChart (closure Λ) h g)
     {k : ℕ} (hk : 3 ≤ k) {v : Fin (2 * k) → S}
     (p_circ : Circle ≃ₜ ↥(subBd Λ))
-    (hp_circ_v : ∀ i : Fin (2 * k), (p_circ (Circle.exp (parallelModelAngle k i.1))).1 = v i)
-    (hg_circ : ∀ w : Circle, g w = (p_circ w).1)
+    (hp_circ_v : ∀ i : Fin (2 * k), (p_circ (Circle.exp (parallelModelAngle k i.val))).val = v i)
+    (hg_circ : ∀ w : Circle, g w = (p_circ w).val)
     {Δ : Set S} (hΔ_subBd : subBd Δ = g '' (pinchVertHomeo k hk '' sphere (0 : ℂ) 1)) :
-    let a : Fin (k - 1) → S := fun j => v ⟨j.1, by omega⟩
-    let b : Fin (k - 1) → S := fun j => v ⟨2 * k - 2 - j.1, by omega⟩
+    let a : Fin (k - 1) → S := fun j => v ⟨j.val, by omega⟩
+    let b : Fin (k - 1) → S := fun j => v ⟨2 * k - 2 - j.val, by omega⟩
     (List.ofFn a ++ (List.ofFn b).reverse).Nodup ∧
       GM12.IsListedInOrderOn (subBd Δ) (List.ofFn a ++ (List.ofFn b).reverse) := by
   intro a b
@@ -1963,7 +1953,7 @@ theorem isListedInOrderOn_pinched_bd {S : Type w} [TopologicalSpace S] [T2Space 
       exact ⟨Ψ w, ⟨w, mem_sphere_zero_iff_norm.mpr (Circle.norm_coe w), rfl⟩, rfl⟩⟩
   have hφ_cont : Continuous φ_map := by
     refine Continuous.subtype_mk ?_ _
-    have h1 : Continuous (fun w : Circle => Ψ w) := Ψ.continuous.comp continuous_subtype_val
+    have h1 : Continuous (fun w : Circle => Ψ w) := Ψ.continuous.comp continuous_subtypeVal
     have h2 : ∀ w : Circle, Ψ w ∈ closedBall (0 : ℂ) 1 :=
       fun w => hΨ_cb (sphere_subset_closedBall (mem_sphere_zero_iff_norm.mpr (Circle.norm_coe w)))
     exact c.gc.comp_continuous h1 h2
@@ -1980,7 +1970,7 @@ theorem isListedInOrderOn_pinched_bd {S : Type w} [TopologicalSpace S] [T2Space 
       exact ⟨⟨z, hz_sph⟩, Subtype.ext rfl⟩
   let f_Δ : Circle ≃ₜ ↥(subBd Δ) :=
     hφ_cont.homeoOfEquivCompactToT2 (f := Equiv.ofBijective φ_map hφ_bij)
-  have hf_Δ_val : ∀ w : Circle, (f_Δ w).1 = g (Ψ w) := fun _ => rfl
+  have hf_Δ_val : ∀ w : Circle, (f_Δ w).val = g (Ψ w) := fun _ => rfl
   have hk1 : 1 ≤ k := by omega
   let t_ab : ℕ → ℝ := fun m =>
     if m < k - 1 then parallelModelAngle k m
@@ -2015,7 +2005,7 @@ theorem isListedInOrderOn_pinched_bd {S : Type w} [TopologicalSpace S] [T2Space 
     · exact parallelModelAngle_lt_add_two_pi hk1 m (by omega)
     · exact parallelModelAngle_lt_add_two_pi hk1 (m + 1) (by omega)
   have ht_val : ∀ (m : ℕ) (hm : m < (List.ofFn a ++ (List.ofFn b).reverse).length),
-      (f_Δ (Circle.exp (t_ab m))).1 = (List.ofFn a ++ (List.ofFn b).reverse)[m]'hm := by
+      (f_Δ (Circle.exp (t_ab m))).val = (List.ofFn a ++ (List.ofFn b).reverse)[m]'hm := by
     intro m hm
     rw [hlist_get m hm, hf_Δ_val]
     have hlen : (List.ofFn a ++ (List.ofFn b).reverse).length = 2 * (k - 1) := by
@@ -2028,22 +2018,22 @@ theorem isListedInOrderOn_pinched_bd {S : Type w} [TopologicalSpace S] [T2Space 
         dsimp [idx]; rw [dite_eq_left hm1]
       rw [ht_m, hidx_m]
       let j : Fin (k - 1) := ⟨m, hm1⟩
-      have hexp : (Circle.exp (parallelModelAngle k j.1) : ℂ) = ⟨parallelX k j, parallelY k j⟩ :=
+      have hexp : (Circle.exp (parallelModelAngle k j.val) : ℂ) = ⟨parallelX k j, parallelY k j⟩ :=
         circle_exp_parallelModelAngle_top j
-      have hΨ_fix : Ψ (Circle.exp (parallelModelAngle k j.1)) =
-          Circle.exp (parallelModelAngle k j.1) := by
+      have hΨ_fix : Ψ (Circle.exp (parallelModelAngle k j.val)) =
+          Circle.exp (parallelModelAngle k j.val) := by
         rw [hexp]
         exact pinchVertHomeo_apply_of_re_eq hk j rfl
-      change g (Ψ (Circle.exp (parallelModelAngle k j.1))) = v ⟨j.1, by omega⟩
+      change g (Ψ (Circle.exp (parallelModelAngle k j.val))) = v ⟨j.val, by omega⟩
       rw [hΨ_fix, hg_circ]
-      exact hp_circ_v ⟨j.1, by omega⟩
+      exact hp_circ_v ⟨j.val, by omega⟩
     · have ht_m : t_ab m = parallelModelAngle k (m + 1) := by
         dsimp [t_ab]; rw [ite_eq_right hm1, ite_eq_left hm_lt]
       have hidx_m : idx m = ⟨m + 1, by omega⟩ := by
         dsimp [idx]; rw [dite_eq_right hm1, dite_eq_left hm_lt]
       rw [ht_m, hidx_m]
       let j : Fin (k - 1) := ⟨2 * k - 3 - m, by omega⟩
-      have hj_sub : 2 * k - 2 - j.1 = m + 1 := by dsimp [j]; omega
+      have hj_sub : 2 * k - 2 - j.val = m + 1 := by dsimp [j]; omega
       have hexp : (Circle.exp (parallelModelAngle k (m + 1)) : ℂ) =
           ⟨parallelX k j, -parallelY k j⟩ := by
         rw [← hj_sub]
@@ -2140,31 +2130,24 @@ theorem rightSphereArcMap_one (θ₀ : ℝ) :
 `w₁, w₂, w₃, w₄ ∈ H.V ∩ subBd Λ` appearing in circular order between `v ⟨k - 2, _⟩` and
 `v ⟨k, _⟩` on `subBd Λ` occur in circuit order on `H'.interSet (subBd r₁)`. -/
 theorem occurInCircuitOrder_leftCap {S : Type w} [TopologicalSpace S] [T2Space S]
-    {H H' : Drawing S} {Λ r₁ : Set S} {h : S → ℂ} {g : ℂ → S}
-    (c : IsChart (closure Λ) h g)
-    {k : ℕ} (hk : 3 ≤ k) {v : Fin (2 * k) → S}
-    (p_circ : Circle ≃ₜ ↥(subBd Λ))
-    (hp_circ_v : ∀ i : Fin (2 * k), (p_circ (Circle.exp (parallelModelAngle k i.1))).1 = v i)
-    (hg_circ : ∀ w : Circle, g w = (p_circ w).1)
-    (hSub_H : H.IsSubdrawing H')
-    (hr₁_bd : subBd r₁ =
-      g '' leftSphereArc (parallelX k ⟨k - 2, by omega⟩) ∪
+    {H H' : Drawing S} {Λ r₁ : Set S} {h : S → ℂ} {g : ℂ → S} (c : IsChart (closure Λ) h g)
+    {k : ℕ} (hk : 3 ≤ k) {v : Fin (2 * k) → S} (p_circ : Circle ≃ₜ ↥(subBd Λ))
+    (hp_circ_v : ∀ i : Fin (2 * k), (p_circ (Circle.exp (parallelModelAngle k i.val))).val = v i)
+    (hg_circ : ∀ w : Circle, g w = (p_circ w).val) (hSub_H : H.IsSubdrawing H')
+    (hr₁_bd : subBd r₁ = g '' leftSphereArc (parallelX k ⟨k - 2, by omega⟩) ∪
         g '' vertChord (parallelX k ⟨k - 2, by omega⟩)) :
-    IsOArc (subBd r₁) ∧
-      ((H'.interSet (subBd r₁)).U = subBd r₁ →
-       ∀ w₁ w₂ w₃ w₄ : S,
-        w₁ ∈ H.V ∩ subBd Λ → w₂ ∈ H.V ∩ subBd Λ →
-        w₃ ∈ H.V ∩ subBd Λ → w₄ ∈ H.V ∩ subBd Λ →
+    IsOArc (subBd r₁) ∧ ((H'.interSet (subBd r₁)).U = subBd r₁ → ∀ w₁ w₂ w₃ w₄ : S,
+        w₁ ∈ H.V ∩ subBd Λ → w₂ ∈ H.V ∩ subBd Λ → w₃ ∈ H.V ∩ subBd Λ → w₄ ∈ H.V ∩ subBd Λ →
         GM12.IsListedInOrderOn (subBd Λ)
-          (List.ofFn (fun j : Fin (k - 1) => v ⟨j.1, by omega⟩) ++ [w₁, w₂, w₃, w₄] ++
-            List.ofFn (fun j : Fin k => v ⟨k + j.1, by omega⟩)) →
+          (List.ofFn (fun j : Fin (k - 1) => v ⟨j.val, by omega⟩) ++ [w₁, w₂, w₃, w₄] ++
+            List.ofFn (fun j : Fin k => v ⟨k + j.val, by omega⟩)) →
         w₁ ∈ (H'.interSet (subBd r₁)).V ∧ w₂ ∈ (H'.interSet (subBd r₁)).V ∧
         w₃ ∈ (H'.interSet (subBd r₁)).V ∧ w₄ ∈ (H'.interSet (subBd r₁)).V ∧
         OccurInCircuitOrder (H'.interSet (subBd r₁)) w₁ w₂ w₃ w₄) := by
   have hk1 : 1 ≤ k := by omega
   let j_last : Fin (k - 1) := ⟨k - 2, by omega⟩
-  let θ_last : ℝ := parallelModelAngle k j_last.1
-  obtain ⟨hθ_last_pos, hθ_last_pi⟩ := parallelModelAngle_mem_Ioo_pi j_last.2
+  let θ_last : ℝ := parallelModelAngle k j_last.val
+  obtain ⟨hθ_last_pos, hθ_last_pi⟩ := parallelModelAngle_mem_Ioo_pi j_last.isLt
   let x_last : ℝ := parallelX k j_last
   let y_last : ℝ := parallelY k j_last
   let a_last : S := g ⟨x_last, y_last⟩
@@ -2176,8 +2159,7 @@ theorem occurInCircuitOrder_leftCap {S : Type w} [TopologicalSpace S] [T2Space S
     range_leftSphereArcMap hθ_last_pos hθ_last_pi
   have hLeft_cb : leftSphereArc x_last ⊆ closedBall (0 : ℂ) 1 :=
     (leftSphereArc_subset_sphere x_last).trans sphere_subset_closedBall
-  have hmaps_left : ∀ t : unitInterval,
-      leftSphereArcMap θ_last t ∈ closedBall (0 : ℂ) 1 :=
+  have hmaps_left : ∀ t : unitInterval, leftSphereArcMap θ_last t ∈ closedBall (0 : ℂ) 1 :=
     fun t => hLeft_cb (hRange_left ▸ ⟨t, rfl⟩)
   have ha₁_arc : IsArcMap a₁ := by
     refine ⟨c.gc.comp_continuous hArc_left.1 hmaps_left, fun t₁ t₂ heq => ?_⟩
@@ -2190,7 +2172,7 @@ theorem occurInCircuitOrder_leftCap {S : Type w} [TopologicalSpace S] [T2Space S
     exact congrArg g (circle_exp_parallelModelAngle_top j_last)
   have ha₁_1 : a₁ 1 = b_last := by
     change g (leftSphereArcMap θ_last 1) = b_last
-    rw [leftSphereArcMap_one, ← parallelModelAngle_partner j_last.2]
+    rw [leftSphereArcMap_one, ← parallelModelAngle_partner j_last.isLt]
     exact congrArg g (circle_exp_parallelModelAngle_bot j_last)
   have hL_line : IsLineWithEnds (g '' vertChord x_last) a_last b_last :=
     (isLineWithEnds_image_vertChord c (parallelX_sq_add_parallelY_sq j_last)
@@ -2217,14 +2199,14 @@ theorem occurInCircuitOrder_leftCap {S : Type w} [TopologicalSpace S] [T2Space S
   have htwo := oArc_and_occurInCircuitOrder_of_two_arcs ha₁_arc ha₂_arc
     (ha₁_0.trans ha₂_0.symm) (ha₁_1.trans ha₂_1.symm) h01
   refine ⟨hsubBd_union ▸ htwo.1, fun hU_r₁ w₁ w₂ w₃ w₄ hw₁ hw₂ hw₃ hw₄ hl₁_ord => ?_⟩
-  let A_list := List.ofFn (fun j : Fin (k - 1) => v ⟨j.1, by omega⟩)
-  let B_list := List.ofFn (fun j : Fin k => v ⟨k + j.1, by omega⟩)
+  let A_list := List.ofFn (fun j : Fin (k - 1) => v ⟨j.val, by omega⟩)
+  let B_list := List.ofFn (fun j : Fin k => v ⟨k + j.val, by omega⟩)
   set l₁ := A_list ++ [w₁, w₂, w₃, w₄] ++ B_list
   have hlen_A : A_list.length = k - 1 := List.length_ofFn
   have hlen_B : B_list.length = k := List.length_ofFn
   have hlen_l₁ : l₁.length = 2 * k + 3 := by
     simp [l₁, A_list, B_list]; omega
-  have hl₁_0 : (p_circ (Circle.exp (parallelModelAngle k 0))).1 = l₁[0]'(by omega) := by
+  have hl₁_0 : (p_circ (Circle.exp (parallelModelAngle k 0))).val = l₁[0]'(by omega) := by
     have hget0 : l₁[0]'(by omega) = v ⟨0, by omega⟩ := by
       dsimp [l₁]
       rw [List.getElem_append_left (by simp [A_list]),
@@ -2232,7 +2214,7 @@ theorem occurInCircuitOrder_leftCap {S : Type w} [TopologicalSpace S] [T2Space S
       simp [A_list]
     rw [hget0]
     exact hp_circ_v ⟨0, by omega⟩
-  have hl₁_1 : (p_circ (Circle.exp (parallelModelAngle k 1))).1 = l₁[1]'(by omega) := by
+  have hl₁_1 : (p_circ (Circle.exp (parallelModelAngle k 1))).val = l₁[1]'(by omega) := by
     have hget1 : l₁[1]'(by omega) = v ⟨1, by omega⟩ := by
       dsimp [l₁]
       rw [List.getElem_append_left (by simp [A_list]),
@@ -2240,7 +2222,7 @@ theorem occurInCircuitOrder_leftCap {S : Type w} [TopologicalSpace S] [T2Space S
       simp [A_list]
     rw [hget1]
     exact hp_circ_v ⟨1, by omega⟩
-  have hl₁_kp3 : (p_circ (Circle.exp (parallelModelAngle k k))).1 = l₁[k + 3]'(by omega) := by
+  have hl₁_kp3 : (p_circ (Circle.exp (parallelModelAngle k k))).val = l₁[k + 3]'(by omega) := by
     have hget : l₁[k + 3]'(by omega) = v ⟨k, by omega⟩ := by
       dsimp [l₁]
       rw [List.getElem_append_right (by simp [A_list]; omega)]
@@ -2288,11 +2270,10 @@ theorem occurInCircuitOrder_leftCap {S : Type w} [TopologicalSpace S] [T2Space S
   have hlt2 : θ (k - 1) < θ k := hθ_mono (by omega)
   have hlt3 : θ k < θ (k + 1) := hθ_mono (by omega)
   have hlt4 : θ (k + 1) < θ (k + 2) := hθ_mono (by omega)
-  have hlt5 : θ (k + 2) < parallelModelAngle k k :=
-    hθ_kp3 ▸ hθ_mono (by omega : k + 2 < k + 3)
+  have hlt5 : θ (k + 2) < parallelModelAngle k k := hθ_kp3 ▸ hθ_mono (by omega : k + 2 < k + 3)
   have h_partner_k : parallelModelAngle k k = 2 * Real.pi - θ_last := by
-    have h := parallelModelAngle_partner j_last.2
-    have hsub : 2 * k - 2 - j_last.1 = k := by dsimp [j_last]; omega
+    have h := parallelModelAngle_partner j_last.isLt
+    have hsub : 2 * k - 2 - j_last.val = k := by dsimp [j_last]; omega
     rwa [hsub] at h
   let Δθ : ℝ := 2 * Real.pi - 2 * θ_last
   have hΔθ_eq : Δθ = parallelModelAngle k k - parallelModelAngle k (k - 2) := by
@@ -2341,8 +2322,7 @@ theorem occurInCircuitOrder_leftCap {S : Type w} [TopologicalSpace S] [T2Space S
     exact Or.inl ⟨s, has⟩
   refine ⟨hw_V hw₁ hs₁_val, hw_V hw₂ hs₂_val, hw_V hw₃ hs₃_val, hw_V hw₄ hs₄_val, ?_⟩
   rw [← hs₁_val, ← hs₂_val, ← hs₃_val, ← hs₄_val]
-  exact htwo.2 (hU_r₁.trans hsubBd_union)
-    (show s₁ < s₂ from hs_ord.2.1)
+  exact htwo.2 (hU_r₁.trans hsubBd_union) (show s₁ < s₂ from hs_ord.2.1)
     (show s₂ < s₃ from hs_ord.2.2.1)
     (show s₃ < s₄ from hs_ord.2.2.2.1)
 
@@ -2354,8 +2334,8 @@ theorem occurInCircuitOrder_rightCap {S : Type w} [TopologicalSpace S] [T2Space 
     (c : IsChart (closure Λ) h g)
     {k : ℕ} (hk : 3 ≤ k) {v : Fin (2 * k) → S}
     (p_circ : Circle ≃ₜ ↥(subBd Λ))
-    (hp_circ_v : ∀ i : Fin (2 * k), (p_circ (Circle.exp (parallelModelAngle k i.1))).1 = v i)
-    (hg_circ : ∀ w : Circle, g w = (p_circ w).1)
+    (hp_circ_v : ∀ i : Fin (2 * k), (p_circ (Circle.exp (parallelModelAngle k i.val))).val = v i)
+    (hg_circ : ∀ w : Circle, g w = (p_circ w).val)
     (hSub_H : H.IsSubdrawing H')
     (hr₂_bd : subBd r₂ =
       g '' rightSphereArc (parallelX k ⟨0, by omega⟩) ∪
@@ -2366,14 +2346,14 @@ theorem occurInCircuitOrder_rightCap {S : Type w} [TopologicalSpace S] [T2Space 
         u₁ ∈ H.V ∩ subBd Λ → u₂ ∈ H.V ∩ subBd Λ →
         u₃ ∈ H.V ∩ subBd Λ → u₄ ∈ H.V ∩ subBd Λ →
         GM12.IsListedInOrderOn (subBd Λ)
-          (List.ofFn (fun j : Fin (2 * k - 1) => v ⟨j.1, by omega⟩) ++ [u₁, u₂, u₃, u₄]) →
+          (List.ofFn (fun j : Fin (2 * k - 1) => v ⟨j.val, by omega⟩) ++ [u₁, u₂, u₃, u₄]) →
         u₁ ∈ (H'.interSet (subBd r₂)).V ∧ u₂ ∈ (H'.interSet (subBd r₂)).V ∧
         u₃ ∈ (H'.interSet (subBd r₂)).V ∧ u₄ ∈ (H'.interSet (subBd r₂)).V ∧
         OccurInCircuitOrder (H'.interSet (subBd r₂)) u₁ u₂ u₃ u₄) := by
   have hk1 : 1 ≤ k := by omega
   let j_first : Fin (k - 1) := ⟨0, by omega⟩
-  let θ_first : ℝ := parallelModelAngle k j_first.1
-  obtain ⟨hθ_first_pos, hθ_first_pi⟩ := parallelModelAngle_mem_Ioo_pi j_first.2
+  let θ_first : ℝ := parallelModelAngle k j_first.val
+  obtain ⟨hθ_first_pos, hθ_first_pi⟩ := parallelModelAngle_mem_Ioo_pi j_first.isLt
   let x_first : ℝ := parallelX k j_first
   let y_first : ℝ := parallelY k j_first
   let a_first : S := g ⟨x_first, y_first⟩
@@ -2395,7 +2375,7 @@ theorem occurInCircuitOrder_rightCap {S : Type w} [TopologicalSpace S] [T2Space 
     rw [range_comp, hRange_right]
   have ha₁_0 : a₁ 0 = b_first := by
     change g (rightSphereArcMap θ_first 0) = b_first
-    rw [rightSphereArcMap_zero, ← parallelModelAngle_partner j_first.2]
+    rw [rightSphereArcMap_zero, ← parallelModelAngle_partner j_first.isLt]
     exact congrArg g (circle_exp_parallelModelAngle_bot j_first)
   have ha₁_1 : a₁ 1 = a_first := by
     change g (rightSphereArcMap θ_first 1) = a_first
@@ -2427,26 +2407,26 @@ theorem occurInCircuitOrder_rightCap {S : Type w} [TopologicalSpace S] [T2Space 
   have htwo := oArc_and_occurInCircuitOrder_of_two_arcs ha₁_arc ha₂_arc
     (ha₁_0.trans ha₂_0.symm) (ha₁_1.trans ha₂_1.symm) h01
   refine ⟨hsubBd_union ▸ htwo.1, fun hU_r₂ u₁ u₂ u₃ u₄ hu₁ hu₂ hu₃ hu₄ hl₂_ord => ?_⟩
-  let A_list := List.ofFn (fun j : Fin (2 * k - 1) => v ⟨j.1, by omega⟩)
+  let A_list := List.ofFn (fun j : Fin (2 * k - 1) => v ⟨j.val, by omega⟩)
   set l₂ := A_list ++ [u₁, u₂, u₃, u₄]
   have hlen_A : A_list.length = 2 * k - 1 := List.length_ofFn
   have hlen_l₂ : l₂.length = 2 * k + 3 := by
     simp [l₂, A_list]; omega
-  have hl₂_0 : (p_circ (Circle.exp (parallelModelAngle k 0))).1 = l₂[0]'(by omega) := by
+  have hl₂_0 : (p_circ (Circle.exp (parallelModelAngle k 0))).val = l₂[0]'(by omega) := by
     have hget0 : l₂[0]'(by omega) = v ⟨0, by omega⟩ := by
       dsimp [l₂]
       rw [List.getElem_append_left (by simp [A_list]; omega)]
       simp [A_list]
     rw [hget0]
     exact hp_circ_v ⟨0, by omega⟩
-  have hl₂_1 : (p_circ (Circle.exp (parallelModelAngle k 1))).1 = l₂[1]'(by omega) := by
+  have hl₂_1 : (p_circ (Circle.exp (parallelModelAngle k 1))).val = l₂[1]'(by omega) := by
     have hget1 : l₂[1]'(by omega) = v ⟨1, by omega⟩ := by
       dsimp [l₂]
       rw [List.getElem_append_left (by simp [A_list]; omega)]
       simp [A_list]
     rw [hget1]
     exact hp_circ_v ⟨1, by omega⟩
-  have hl₂_2 : (p_circ (Circle.exp (parallelModelAngle k 2))).1 = l₂[2]'(by omega) := by
+  have hl₂_2 : (p_circ (Circle.exp (parallelModelAngle k 2))).val = l₂[2]'(by omega) := by
     have hget2 : l₂[2]'(by omega) = v ⟨2, by omega⟩ := by
       dsimp [l₂]
       rw [List.getElem_append_left (by simp [A_list]; omega)]
@@ -2492,8 +2472,8 @@ theorem occurInCircuitOrder_rightCap {S : Type w} [TopologicalSpace S] [T2Space 
   have hlt5 : θ (2 * k + 2) < parallelModelAngle k 0 + 2 * Real.pi :=
     hθ_bd (2 * k + 2) (by omega)
   have h_partner_0 : parallelModelAngle k (2 * k - 2) = 2 * Real.pi - θ_first := by
-    have h := parallelModelAngle_partner j_first.2
-    have hsub : 2 * k - 2 - j_first.1 = 2 * k - 2 := rfl
+    have h := parallelModelAngle_partner j_first.isLt
+    have hsub : 2 * k - 2 - j_first.val = 2 * k - 2 := rfl
     rwa [hsub] at h
   let Δθ : ℝ := 2 * θ_first
   have hΔθ_eq : Δθ = parallelModelAngle k 0 + 2 * Real.pi - parallelModelAngle k (2 * k - 2) := by
@@ -2593,8 +2573,8 @@ private theorem rigid_gluing_of_parallel_chords
     (hCD : IsClosedDisc (closure Λ))
     (hdiscBd : discBd (closure Λ) = subBd Λ)
     (hHU_compl : H.U ⊆ univ \ Λ) :
-    let a : Fin (k - 1) → S := fun j => v ⟨j.1, by omega⟩
-    let b : Fin (k - 1) → S := fun j => v ⟨2 * k - 2 - j.1, by omega⟩
+    let a : Fin (k - 1) → S := fun j => v ⟨j.val, by omega⟩
+    let b : Fin (k - 1) → S := fun j => v ⟨2 * k - 2 - j.val, by omega⟩
     (∀ (j : Fin (k - 1)), g { re := parallelX k j, im := parallelY k j } = a j) →
     (∀ (j : Fin (k - 1)), g { re := parallelX k j, im := -parallelY k j } = b j) →
     (g { re := -1, im := 0 } = v i_k) →
@@ -2730,72 +2710,53 @@ private theorem normal_boundary_of_glued_chords
     · exact Or.inl ⟨j, rfl⟩
     · exact Or.inr ⟨j, rfl⟩
 
-private theorem parallel_chord_cap_regions
-    {S : Type w}
-    [TopologicalSpace S]
-    [T2Space S]
-    {α : Type u}
-    {β : Type v}
-    (G : Graph α β)
-    (H : Drawing S)
-    (θ_star : ℕ)
-    (θ : ℕ)
-    (k : ℕ)
-    (T_star : Set (Hypergraph α β × Hypergraph α β))
-    (T : Set (Hypergraph S (Set S) × Hypergraph S (Set S)))
-    (d : Set S → Set S → ℕ)
-    (Λ : Set S)
-    (v : Fin (2 * k) → S)
-    (i_k : Fin (2 * k))
-    (i_last : Fin (2 * k))
-    (hOArc : IsOArc (subBd Λ))
-    (hk : 3 ≤ k)
-    (hv_mem : ∀ (i : Fin (2 * k)), v i ∈ H.V ∩ subBd Λ)
-    (hFree_v : IsFreeSet H.toHypergraph T θ (range v))
-    (hik : ↑i_k = k - 1)
-    (hilast : ↑i_last = 2 * k - 1)
-    (p_circ : Circle ≃ₜ ↑(subBd Λ))
+private theorem exists_edge_of_isPathBetween {S : Type w} [TopologicalSpace S] {P : Drawing S}
+    {a b : S} (hP : P.IsPathBetween a b) (hne : a ≠ b) : ∃ e, e ∈ P.E := by
+  obtain ⟨W, _, _, hWE⟩ := hP
+  cases W with
+  | nil => exact (hne rfl).elim
+  | cons h r =>
+    exact ⟨_, hWE.ge (show _ ∈ (GraphWalk.cons h r).edges from List.mem_cons_self)⟩
+
+section
+
+variable
+    {S : Type w} [TopologicalSpace S] [T2Space S] {α : Type u} {β : Type v} (G : Graph α β)
+    (H : Drawing S) (θ_star : ℕ) (θ : ℕ) (k : ℕ) (T_star : Set (Hypergraph α β × Hypergraph α β))
+    (T : Set (Hypergraph S (Set S) × Hypergraph S (Set S))) (d : Set S → Set S → ℕ) (Λ : Set S)
+    (v : Fin (2 * k) → S) (i_k : Fin (2 * k)) (i_last : Fin (2 * k)) (hOArc : IsOArc (subBd Λ))
+    (hk : 3 ≤ k) (hv_mem : ∀ (i : Fin (2 * k)), v i ∈ H.V ∩ subBd Λ)
+    (hFree_v : IsFreeSet H.toHypergraph T θ (range v)) (hik : ↑i_k = k - 1)
+    (hilast : ↑i_last = 2 * k - 1) (p_circ : Circle ≃ₜ ↑(subBd Λ))
     (hp_circ_v : ∀ (i : Fin (2 * k)), ↑(p_circ (Circle.exp (parallelModelAngle k ↑i))) = v i)
-    {h : S → ℂ}
-    {g : ℂ → S}
-    (c : IsChart (closure Λ) h g)
-    (hg_circ : ∀ (w : Circle), g ↑w = ↑(p_circ w))
-    (H' : Drawing S)
-    (η' : SpanEmbedding H' G)
-    (P' : Fin (k - 1) → Drawing S)
-    (hH'_V : H'.V = H.V ∪ ⋃ j, (P' j).V)
-    (hH'_E : H'.E = H.E ∪ ⋃ j, (P' j).E)
-    (hSub_H : H.IsSubdrawing H')
-    (hP'_disj : Pairwise fun i j => Disjoint (P' i).U (P' j).U)
-    (hS : IsClosedSurface S)
-    [hConn : ConnectedSpace S]
-    (hResp_H : IsRespectfulDrawingTangle H θ T)
-    (hT : IsTangle H.toHypergraph θ T)
-    (h2k_le : 2 * k ≤ θ)
-    (hk1 : 1 ≤ k)
-    (hΛ_open : IsOpen Λ)
-    (hout : ∀ x ∈ closure Λ \ Λ, x ∈ closure (closure Λ)ᶜ)
-    (hCD : IsClosedDisc (closure Λ))
-    (hdiscBd : discBd (closure Λ) = subBd Λ)
-    (hsubBd_sub_HU : subBd Λ ⊆ H.U)
-    (hHU_compl : H.U ⊆ univ \ Λ) :
-    let a : Fin (k - 1) → S := fun j => v ⟨j.1, by omega⟩
-    let b : Fin (k - 1) → S := fun j => v ⟨2 * k - 2 - j.1, by omega⟩
+    {h : S → ℂ} {g : ℂ → S} (c : IsChart (closure Λ) h g)
+    (hg_circ : ∀ (w : Circle), g ↑w = ↑(p_circ w)) (H' : Drawing S) (η' : SpanEmbedding H' G)
+    (P' : Fin (k - 1) → Drawing S) (hH'_V : H'.V = H.V ∪ ⋃ j, (P' j).V)
+    (hH'_E : H'.E = H.E ∪ ⋃ j, (P' j).E) (hSub_H : H.IsSubdrawing H')
+    (hP'_disj : Pairwise fun i j => Disjoint (P' i).U (P' j).U) (hS : IsClosedSurface S)
+    [hConn : ConnectedSpace S] (hResp_H : IsRespectfulDrawingTangle H θ T)
+    (hT : IsTangle H.toHypergraph θ T) (h2k_le : 2 * k ≤ θ) (hk1 : 1 ≤ k) (hΛ_open : IsOpen Λ)
+    (hout : ∀ x ∈ closure Λ \ Λ, x ∈ closure (closure Λ)ᶜ) (hCD : IsClosedDisc (closure Λ))
+    (hdiscBd : discBd (closure Λ) = subBd Λ) (hsubBd_sub_HU : subBd Λ ⊆ H.U)
+    (hHU_compl : H.U ⊆ univ \ Λ)
+
+include S α β G H θ_star θ k T_star T d Λ v i_k i_last hOArc hk hv_mem hFree_v hik hilast p_circ
+  hp_circ_v h g c hg_circ H' η' P' hH'_V hH'_E hSub_H hP'_disj hS hResp_H hT h2k_le hk1 hΛ_open
+  hout hCD hdiscBd hsubBd_sub_HU hHU_compl
+
+private theorem parallel_chord_cap_regions :
+    let a : Fin (k - 1) → S := fun j => v ⟨j.val, by omega⟩
+    let b : Fin (k - 1) → S := fun j => v ⟨2 * k - 2 - j.val, by omega⟩
     (∀ (j : Fin (k - 1)), g { re := parallelX k j, im := parallelY k j } = a j) →
     (∀ (j : Fin (k - 1)), g { re := parallelX k j, im := -parallelY k j } = b j) →
-    ∀ (hik_eq : i_k = ⟨k - 1, by omega⟩),
-    (g { re := -1, im := 0 } = v i_k) →
+    ∀ (hik_eq : i_k = ⟨k - 1, by omega⟩), (g { re := -1, im := 0 } = v i_k) →
     (g { re := 1, im := 0 } = v i_last) →
     let L : Fin (k - 1) → Set S := fun j => g '' vertChord (parallelX k j)
     (∀ (j : Fin (k - 1)), (P' j).U = L j ∧ (P' j).IsPathBetween (a j) (b j) ∧ (P'
       j).IsSubdrawing H' ∧ a j ∈ (P' j).V ∧ b j ∈ (P' j).V) →
-    (H'.U = H.U ∪ ⋃ j, L j) →
-    (∀ (j : Fin (k - 1)), IsLineWithEnds (L j) (a j) (b j)) →
-    (∀ (j : Fin (k - 1)), a j ∈ H.V) →
-    (∀ (j : Fin (k - 1)), b j ∈ H.V) →
-    (H'.interSet (univ \ Λ) = H) →
-    (H'.U \ Λ = H.U) →
-    ((PaintingOrDrawing.drawing H').IsTwoCell) →
+    (H'.U = H.U ∪ ⋃ j, L j) → (∀ (j : Fin (k - 1)), IsLineWithEnds (L j) (a j) (b j)) →
+    (∀ (j : Fin (k - 1)), a j ∈ H.V) → (∀ (j : Fin (k - 1)), b j ∈ H.V) →
+    (H'.interSet (univ \ Λ) = H) → (H'.U \ Λ = H.U) → ((PaintingOrDrawing.drawing H').IsTwoCell) →
     (inducedTangle H'.toHypergraph H.toHypergraph T θ = inducedBySubgraph
       H'.toHypergraph H.toHypergraph θ T) →
     (IsSigmaSpan G H' η' θ_star θ T_star (GM10.inducedTangle H'.toHypergraph
@@ -2810,15 +2771,15 @@ private theorem parallel_chord_cap_regions
       y) ∧ IsOArc (subBd r₁) ∧ IsOArc (subBd r₂) ∧ (H'.interSet (subBd r₁)).IsCircuit ∧
       (H'.interSet (subBd r₂)).IsCircuit ∧ v i_k ∈ subBd r₁ ∧ v i_last ∈ subBd r₂ ∧ (∀ w₁ w₂ w₃ w₄
       : S, w₁ ∈ H.V ∩ subBd Λ → w₂ ∈ H.V ∩ subBd Λ → w₃ ∈ H.V ∩ subBd Λ → w₄ ∈ H.V ∩ subBd Λ →
-      (List.ofFn (fun j : Fin (k - 1) => v ⟨j.1, by omega⟩) ++ [w₁, w₂, w₃, w₄] ++ List.ofFn (fun
-      j : Fin k => v ⟨k + j.1, by omega⟩)).Nodup → GM12.IsListedInOrderOn (subBd Λ) (List.ofFn
-      (fun j : Fin (k - 1) => v ⟨j.1, by omega⟩) ++ [w₁, w₂, w₃, w₄] ++ List.ofFn (fun j : Fin k
-      => v ⟨k + j.1, by omega⟩)) → w₁ ∈ (H'.interSet (subBd r₁)).V ∧ w₂ ∈ (H'.interSet (subBd
+      (List.ofFn (fun j : Fin (k - 1) => v ⟨j.val, by omega⟩) ++ [w₁, w₂, w₃, w₄] ++ List.ofFn (fun
+      j : Fin k => v ⟨k + j.val, by omega⟩)).Nodup → GM12.IsListedInOrderOn (subBd Λ) (List.ofFn
+      (fun j : Fin (k - 1) => v ⟨j.val, by omega⟩) ++ [w₁, w₂, w₃, w₄] ++ List.ofFn (fun j : Fin k
+      => v ⟨k + j.val, by omega⟩)) → w₁ ∈ (H'.interSet (subBd r₁)).V ∧ w₂ ∈ (H'.interSet (subBd
       r₁)).V ∧ w₃ ∈ (H'.interSet (subBd r₁)).V ∧ w₄ ∈ (H'.interSet (subBd r₁)).V ∧
       OccurInCircuitOrder (H'.interSet (subBd r₁)) w₁ w₂ w₃ w₄) ∧ (∀ u₁ u₂ u₃ u₄ : S, u₁ ∈ H.V ∩
       subBd Λ → u₂ ∈ H.V ∩ subBd Λ → u₃ ∈ H.V ∩ subBd Λ → u₄ ∈ H.V ∩ subBd Λ → (List.ofFn (fun j :
-      Fin (2 * k - 1) => v ⟨j.1, by omega⟩) ++ [u₁, u₂, u₃, u₄]).Nodup → GM12.IsListedInOrderOn
-      (subBd Λ) (List.ofFn (fun j : Fin (2 * k - 1) => v ⟨j.1, by omega⟩) ++ [u₁, u₂, u₃, u₄]) →
+      Fin (2 * k - 1) => v ⟨j.val, by omega⟩) ++ [u₁, u₂, u₃, u₄]).Nodup → GM12.IsListedInOrderOn
+      (subBd Λ) (List.ofFn (fun j : Fin (2 * k - 1) => v ⟨j.val, by omega⟩) ++ [u₁, u₂, u₃, u₄]) →
       u₁ ∈ (H'.interSet (subBd r₂)).V ∧ u₂ ∈ (H'.interSet (subBd r₂)).V ∧ u₃ ∈ (H'.interSet (subBd
       r₂)).V ∧ u₄ ∈ (H'.interSet (subBd r₂)).V ∧ OccurInCircuitOrder (H'.interSet (subBd r₂)) u₁
       u₂ u₃ u₄) ∧ 2 * k - 6 ≤ d' r₁ r₂ ∧ 2 * k - 8 ≤ d' {v i_k} {v i_last} := by
@@ -2865,24 +2826,16 @@ private theorem parallel_chord_cap_regions
   have hLj_sub_H'U : ∀ j : Fin (k - 1), L j ⊆ H'.U := fun j => by
     rw [hH'_U]
     exact (subset_iUnion L j).trans subset_union_right
+  have hsphere_sub : g '' sphere (0 : ℂ) 1 ⊆ H'.U :=
+    (c.g_sphere.trans hdiscBd).subset.trans (hsubBd_sub_HU.trans (isSubdrawing_U_subset hSub_H))
   have hr₁_bd_U : subBd r₁ ⊆ H'.U := by
     rw [hr₁_bd]
-    refine union_subset ?_ (hLj_sub_H'U j_last)
-    calc g '' leftSphereArc x_last
-        ⊆ g '' sphere (0 : ℂ) 1 := image_mono (leftSphereArc_subset_sphere x_last)
-      _ = discBd (closure Λ) := c.g_sphere
-      _ = subBd Λ := hdiscBd
-      _ ⊆ H.U := hsubBd_sub_HU
-      _ ⊆ H'.U := isSubdrawing_U_subset hSub_H
+    exact union_subset ((image_mono (leftSphereArc_subset_sphere x_last)).trans hsphere_sub)
+      (hLj_sub_H'U j_last)
   have hr₂_bd_U : subBd r₂ ⊆ H'.U := by
     rw [hr₂_bd]
-    refine union_subset ?_ (hLj_sub_H'U j_first)
-    calc g '' rightSphereArc x_first
-        ⊆ g '' sphere (0 : ℂ) 1 := image_mono (rightSphereArc_subset_sphere x_first)
-      _ = discBd (closure Λ) := c.g_sphere
-      _ = subBd Λ := hdiscBd
-      _ ⊆ H.U := hsubBd_sub_HU
-      _ ⊆ H'.U := isSubdrawing_U_subset hSub_H
+    exact union_subset ((image_mono (rightSphereArc_subset_sphere x_first)).trans hsphere_sub)
+      (hLj_sub_H'U j_first)
   have hr₁_disj : Disjoint r₁ H'.U := by
     refine image_disjoint_of_avoids_parallel_chords c hHU_compl hH'_U
       (fun _ hz => hz.1) hr₁_sub_Λ ?_
@@ -2951,20 +2904,10 @@ private theorem parallel_chord_cap_regions
       hchord_inter_compl hHU_inter_Δ hab_sub_FΔ hFΔ_sub_Δ hFΔ_sub_cl_compl
   obtain ⟨hNodup_ab, hOrder_ab⟩ :=
     isListedInOrderOn_pinched_bd c hk p_circ hp_circ_v hg_circ hΔ_subBd
-  have hex_e_path : ∀ j : Fin (k - 1), ∃ e, e ∈ (P' j).E := by
-    intro j
+  have hex_e_path : ∀ j : Fin (k - 1), ∃ e, e ∈ (P' j).E := fun j => by
     obtain ⟨ψ_j, hψ_j0, hψ_j1⟩ := hL_line j
-    have hab_ne : a j ≠ b j := fun heq => zero_ne_one
+    exact exists_edge_of_isPathBetween (hP' j).2.1 fun heq => zero_ne_one
       (ψ_j.injective (Subtype.ext (hψ_j0.trans (heq.trans hψ_j1.symm))))
-    have h_walk_edge : ∀ {u w : S} (W : GraphWalk (P' j).toGraph u w), u ≠ w → ∃ e, e ∈ W.edges
-      := by
-      intro u w W hne
-      cases W with
-      | nil => exact (hne rfl).elim
-      | cons _ _ => exact ⟨_, List.mem_cons_self⟩
-    obtain ⟨W, _, _, hWE⟩ := (hP' j).2.1
-    obtain ⟨e, heW⟩ := h_walk_edge W hab_ne
-    exact ⟨e, hWE ▸ heW⟩
   choose e_path he_path using hex_e_path
   have hFree_FΔ : IsFreeSet (H'.interSet (closure (univ \ Δ))).toHypergraph T θ
       (F_Δ ∩ (H'.interSet (closure (univ \ Δ))).V) := by
@@ -2974,60 +2917,47 @@ private theorem parallel_chord_cap_regions
       have hx_ab : x ∈ range a ∪ range b :=
         hNorm_and_V_FΔ.2 ▸ ⟨hSub_H.1 hxHV, hxF⟩
       rcases hx_ab with ⟨j, rfl⟩ | ⟨j, rfl⟩
-      · exact ⟨⟨j.1, by omega⟩, rfl⟩
-      · exact ⟨⟨2 * k - 2 - j.1, by omega⟩, rfl⟩
-    have hcard_le : (F_Δ ∩ H.V).ncard ≤ θ :=
-      le_trans (Set.ncard_le_ncard hsub_v (Set.finite_range v)) hFree_v.2.1
-    have hFree_trunc := theorem_3_3_claim_2 hT hFree_v hsub_v hcard_le
-    exact ⟨hFree_trunc.1, hFree_trunc.2.1,
-      fun A B hAB hXA => hFree_trunc.2.2 ⟨hAB, hT.order_lt hAB⟩ hXA⟩
+      · exact ⟨⟨j.val, by omega⟩, rfl⟩
+      · exact ⟨⟨2 * k - 2 - j.val, by omega⟩, rfl⟩
+    exact IsFreeSet.subset hT hFree_v hsub_v
   have hdist_61 : 2 * (k - 1) ≤ d' (e_path j_first) (e_path j_last) :=
     GraphMinor.GM12.theorem_6_1_proof.{w} H' F_Δ Δ (k - 1) θ T d' a b P' e_path j_first j_last
-      hS hConn (by omega) (by omega)
-      h2Cell_H' hΔ_oArc hNorm_and_V_FΔ.1 hΔ_disc rfl
-      hNodup_ab hOrder_ab (by rw [Set.inter_comm]; exact hNorm_and_V_FΔ.2.symm)
-      (fun j => ⟨(hP' j).2.1, hP'_sub_Δ j⟩)
-      hP'_disj hInter_Δ_U he_path
-      (hInter_cl_compl.symm ▸ hResp_H.1)
-      (hInter_cl_compl.symm ▸ hResp_H)
-      (by rw [hInter_cl_compl, ← hT'_eq]; exact hd')
-      hFree_FΔ rfl rfl
-  have he₁_sub_r₂ : e_path j_first ⊆ closure r₂ := by
-    intro x hx
+      hS hConn (by omega) (by omega) h2Cell_H' hΔ_oArc hNorm_and_V_FΔ.1 hΔ_disc rfl hNodup_ab
+      hOrder_ab (by rw [Set.inter_comm]; exact hNorm_and_V_FΔ.2.symm)
+      (fun j => ⟨(hP' j).2.1, hP'_sub_Δ j⟩) hP'_disj hInter_Δ_U he_path
+      (hInter_cl_compl.symm ▸ hResp_H.1) (hInter_cl_compl.symm ▸ hResp_H)
+      (by rw [hInter_cl_compl, ← hT'_eq]; exact hd') hFree_FΔ rfl rfl
+  have he₁_sub_r₂ : e_path j_first ⊆ closure r₂ := fun x hx => by
     have hxL : x ∈ L j_first := (hP' j_first).1 ▸ ((he_path j_first).2.1 hx).1
-    have hx_bd : x ∈ subBd r₂ := hr₂_bd ▸ Or.inr hxL
-    exact hx_bd.1
-  have he₂_sub_r₁ : e_path j_last ⊆ closure r₁ := by
-    intro x hx
+    exact (hr₂_bd ▸ Or.inr hxL : x ∈ subBd r₂).1
+  have he₂_sub_r₁ : e_path j_last ⊆ closure r₁ := fun x hx => by
     have hxL : x ∈ L j_last := (hP' j_last).1 ▸ ((he_path j_last).2.1 hx).1
-    have hx_bd : x ∈ subBd r₁ := hr₁_bd ▸ Or.inr hxL
-    exact hx_bd.1
+    exact (hr₁_bd ▸ Or.inr hxL : x ∈ subBd r₁).1
   obtain ⟨hd'_r₁_r₂, hd'_vk_vlast⟩ :=
     tangleMetric_bounds_of_parallel_paths hS hd' hr₁_R hr₂_R
-      ((hP' j_first).2.2.1.2 (he_path j_first))
-      ((hP' j_last).2.2.1.2 (he_path j_last))
-      he₁_sub_r₂ he₂_sub_r₁
-      (hSub_H.1 (hv_mem i_k).1) (hSub_H.1 (hv_mem i_last).1)
+      ((hP' j_first).2.2.1.2 (he_path j_first)) ((hP' j_last).2.2.1.2 (he_path j_last))
+      he₁_sub_r₂ he₂_sub_r₁ (hSub_H.1 (hv_mem i_k).1) (hSub_H.1 (hv_mem i_last).1)
       hv_ik_r₁.1 hv_ilast_r₂.1 hdist_61
-  refine ⟨T', d', r₁, r₂,
-    hSpan', hd', hr₁_R, hr₂_R, hr₁_sub_Λ, hr₂_sub_Λ,
+  refine ⟨T', d', r₁, r₂, hSpan', hd', hr₁_R, hr₂_R, hr₁_sub_Λ, hr₂_sub_Λ,
     hInter_compl, hH'U_sdiff_Λ, rfl, hd_le_d',
     hOArc_r₁, hOArc_r₂, hCirc_r₁, hCirc_r₂, hv_ik_r₁, hv_ilast_r₂,
     fun w₁ w₂ w₃ w₄ hw₁ hw₂ hw₃ hw₄ _ hOrd_w => hOrd_r₁ hU_r₁ w₁ w₂ w₃ w₄ hw₁ hw₂ hw₃ hw₄ hOrd_w,
     fun u₁ u₂ u₃ u₄ hu₁ hu₂ hu₃ hu₄ _ hOrd_u => hOrd_r₂ hU_r₂ u₁ u₂ u₃ u₄ hu₁ hu₂ hu₃ hu₄ hOrd_u,
     hd'_r₁_r₂, hd'_vk_vlast⟩
 
+end
+
 /-- The circle parametrization identifies both ends of each indexed vertical chord. -/
 theorem parallelChart_endpoints {S : Type w} {Λ : Set S} [TopologicalSpace S]
     {k : ℕ} {v : Fin (2 * k) → S} {p : Circle ≃ₜ ↥(subBd Λ)} {g : ℂ → S}
-    (hg : ∀ z : Circle, g z = (p z).1)
-    (hp : ∀ i : Fin (2 * k), (p (Circle.exp (parallelModelAngle k i.1))).1 = v i)
+    (hg : ∀ z : Circle, g z = (p z).val)
+    (hp : ∀ i : Fin (2 * k), (p (Circle.exp (parallelModelAngle k i.val))).val = v i)
     (j : Fin (k - 1)) :
-    g ⟨parallelX k j, parallelY k j⟩ = v ⟨j.1, by omega⟩ ∧
-      g ⟨parallelX k j, -parallelY k j⟩ = v ⟨2 * k - 2 - j.1, by omega⟩ := by
+    g ⟨parallelX k j, parallelY k j⟩ = v ⟨j.val, by omega⟩ ∧
+      g ⟨parallelX k j, -parallelY k j⟩ = v ⟨2 * k - 2 - j.val, by omega⟩ := by
   constructor
-  · rw [← circle_exp_parallelModelAngle_top j, hg, hp ⟨j.1, by omega⟩]
-  · rw [← circle_exp_parallelModelAngle_bot j, hg, hp ⟨2 * k - 2 - j.1, by omega⟩]
+  · rw [← circle_exp_parallelModelAngle_top j, hg, hp ⟨j.val, by omega⟩]
+  · rw [← circle_exp_parallelModelAngle_bot j, hg, hp ⟨2 * k - 2 - j.val, by omega⟩]
 
 /-- A chart chord meets the region boundary and the original drawing at its two endpoints. -/
 theorem parallelChart_chord_data {S : Type w} [TopologicalSpace S] [T2Space S]
@@ -3064,66 +2994,43 @@ circle onto $bd(\Lambda)$ by `p_circ`, with $v_i$ at the angle `parallelModelAng
 `theorem_3_4_proof` (`GraphMinor/GM15/Section3Given.lean`) moves any paths across $\Lambda$ onto
 these chords and then applies this. -/
 theorem theorem_3_4_of_chart {S : Type w} [TopologicalSpace S] [T2Space S] {α : Type u}
-    {β : Type v} (G : Graph α β) (H : Drawing S) (η : SpanEmbedding H G)
-    (θ_star θ k : ℕ) (T_star : Set (Hypergraph α β × Hypergraph α β))
-    (T : Set (Hypergraph S (Set S) × Hypergraph S (Set S)))
-    (d : Set S → Set S → ℕ) (Λ : Set S) (v : Fin (2 * k) → S) (i_k i_last : Fin (2 * k))
-    (hSpan : IsSigmaSpan G H η θ_star θ T_star T) (hd : HasTangleMetric H θ T d)
-    (hΛ : Λ ∈ H.R) (hOArc : IsOArc (subBd Λ)) (hk : 3 ≤ k)
-    (hNodup_v : (List.ofFn v).Nodup) (hv_mem : ∀ i : Fin (2 * k), v i ∈ H.V ∩ subBd Λ)
-    (hFree_v : IsFreeSet H.toHypergraph T θ (range v))
-    (hik : i_k.1 = k - 1) (hilast : i_last.1 = 2 * k - 1)
-    (p_circ : Circle ≃ₜ ↥(subBd Λ))
-    (hp_circ_v : ∀ i : Fin (2 * k), (p_circ (Circle.exp (parallelModelAngle k i.1))).1 = v i)
-    {h : S → ℂ} {g : ℂ → S} (c : IsChart (closure Λ) h g)
-    (hg_circ : ∀ w : Circle, g w = (p_circ w).1)
-    (H' : Drawing S) (η' : SpanEmbedding H' G) (P' : Fin (k - 1) → Drawing S)
-    (hH'_U : H'.U = H.U ∪ ⋃ j : Fin (k - 1), g '' vertChord (parallelX k j))
-    (hH'_V : H'.V = H.V ∪ ⋃ j : Fin (k - 1), (P' j).V)
-    (hH'_E : H'.E = H.E ∪ ⋃ j : Fin (k - 1), (P' j).E)
-    (hSub_H : H.IsSubdrawing H')
-    (hP' : ∀ j : Fin (k - 1), (P' j).U = g '' vertChord (parallelX k j) ∧
-      (P' j).IsPathBetween (v ⟨j.1, by omega⟩) (v ⟨2 * k - 2 - j.1, by omega⟩) ∧
-      (P' j).IsSubdrawing H' ∧ v ⟨j.1, by omega⟩ ∈ (P' j).V ∧
-      v ⟨2 * k - 2 - j.1, by omega⟩ ∈ (P' j).V)
-    (hP'_disj : Pairwise (fun i j => Disjoint (P' i).U (P' j).U))
-    (hvm_H : ∀ x ∈ H.V, η'.vMap x = η.vMap x) (hem_H : ∀ e ∈ H.E, η'.eMap e = η.eMap e) :
-    ∃ (T' : Set (Hypergraph S (Set S) × Hypergraph S (Set S)))
-      (d' : Set S → Set S → ℕ) (r₁ r₂ : Set S),
-      IsSigmaSpan G H' η' θ_star θ T_star T' ∧
-      HasTangleMetric H' θ T' d' ∧
-      r₁ ∈ H'.R ∧ r₂ ∈ H'.R ∧ r₁ ⊆ Λ ∧ r₂ ⊆ Λ ∧
-      H'.interSet (univ \ Λ) = H ∧
-      H'.U \ Λ = H.U ∧
-      T' = GM10.inducedTangle H'.toHypergraph H.toHypergraph T θ ∧
-      (∀ x ∈ H.A, ∀ y ∈ H.A, d x y ≤ d' x y) ∧
-      IsOArc (subBd r₁) ∧ IsOArc (subBd r₂) ∧
-      (H'.interSet (subBd r₁)).IsCircuit ∧ (H'.interSet (subBd r₂)).IsCircuit ∧
-      v i_k ∈ subBd r₁ ∧ v i_last ∈ subBd r₂ ∧
-      (∀ w₁ w₂ w₃ w₄ : S,
-        w₁ ∈ H.V ∩ subBd Λ → w₂ ∈ H.V ∩ subBd Λ →
-        w₃ ∈ H.V ∩ subBd Λ → w₄ ∈ H.V ∩ subBd Λ →
-        (List.ofFn (fun j : Fin (k - 1) => v ⟨j.1, by omega⟩) ++ [w₁, w₂, w₃, w₄] ++
-          List.ofFn (fun j : Fin k => v ⟨k + j.1, by omega⟩)).Nodup →
-        GM12.IsListedInOrderOn (subBd Λ)
-          (List.ofFn (fun j : Fin (k - 1) => v ⟨j.1, by omega⟩) ++ [w₁, w₂, w₃, w₄] ++
-            List.ofFn (fun j : Fin k => v ⟨k + j.1, by omega⟩)) →
-        w₁ ∈ (H'.interSet (subBd r₁)).V ∧ w₂ ∈ (H'.interSet (subBd r₁)).V ∧
-        w₃ ∈ (H'.interSet (subBd r₁)).V ∧ w₄ ∈ (H'.interSet (subBd r₁)).V ∧
-        OccurInCircuitOrder (H'.interSet (subBd r₁)) w₁ w₂ w₃ w₄) ∧
-      (∀ u₁ u₂ u₃ u₄ : S,
-        u₁ ∈ H.V ∩ subBd Λ → u₂ ∈ H.V ∩ subBd Λ →
-        u₃ ∈ H.V ∩ subBd Λ → u₄ ∈ H.V ∩ subBd Λ →
-        (List.ofFn (fun j : Fin (2 * k - 1) => v ⟨j.1, by omega⟩) ++ [u₁, u₂, u₃, u₄]).Nodup →
-        GM12.IsListedInOrderOn (subBd Λ)
-          (List.ofFn (fun j : Fin (2 * k - 1) => v ⟨j.1, by omega⟩) ++ [u₁, u₂, u₃, u₄]) →
-        u₁ ∈ (H'.interSet (subBd r₂)).V ∧ u₂ ∈ (H'.interSet (subBd r₂)).V ∧
-        u₃ ∈ (H'.interSet (subBd r₂)).V ∧ u₄ ∈ (H'.interSet (subBd r₂)).V ∧
-        OccurInCircuitOrder (H'.interSet (subBd r₂)) u₁ u₂ u₃ u₄) ∧
-      2 * k - 6 ≤ d' r₁ r₂ ∧ 2 * k - 8 ≤ d' {v i_k} {v i_last} := by
+    {β : Type v} (G : Graph α β) (H : Drawing S) (η : SpanEmbedding H G) (θ_star θ k : ℕ) (T_star
+    : Set (Hypergraph α β × Hypergraph α β)) (T : Set (Hypergraph S (Set S) × Hypergraph S (Set
+    S))) (d : Set S → Set S → ℕ) (Λ : Set S) (v : Fin (2 * k) → S) (i_k i_last : Fin (2 * k))
+    (hSpan : IsSigmaSpan G H η θ_star θ T_star T) (hd : HasTangleMetric H θ T d) (hΛ : Λ ∈ H.R)
+    (hOArc : IsOArc (subBd Λ)) (hk : 3 ≤ k) (hNodup_v : (List.ofFn v).Nodup) (hv_mem : ∀ i : Fin
+    (2 * k), v i ∈ H.V ∩ subBd Λ) (hFree_v : IsFreeSet H.toHypergraph T θ (range v)) (hik :
+    i_k.val = k - 1) (hilast : i_last.val = 2 * k - 1) (p_circ : Circle ≃ₜ ↥(subBd Λ)) (hp_circ_v
+    : ∀ i : Fin (2 * k), (p_circ (Circle.exp (parallelModelAngle k i.val))).val = v i) {h : S → ℂ}
+    {g : ℂ → S} (c : IsChart (closure Λ) h g) (hg_circ : ∀ w : Circle, g w = (p_circ w).val) (H' :
+    Drawing S) (η' : SpanEmbedding H' G) (P' : Fin (k - 1) → Drawing S) (hH'_U : H'.U = H.U ∪ ⋃ j
+    : Fin (k - 1), g '' vertChord (parallelX k j)) (hH'_V : H'.V = H.V ∪ ⋃ j : Fin (k - 1), (P'
+    j).V) (hH'_E : H'.E = H.E ∪ ⋃ j : Fin (k - 1), (P' j).E) (hSub_H : H.IsSubdrawing H') (hP' : ∀
+    j : Fin (k - 1), (P' j).U = g '' vertChord (parallelX k j) ∧ (P' j).IsPathBetween (v ⟨j.val,
+    by omega⟩) (v ⟨2 * k - 2 - j.val, by omega⟩) ∧ (P' j).IsSubdrawing H' ∧ v ⟨j.val, by omega⟩ ∈
+    (P' j).V ∧ v ⟨2 * k - 2 - j.val, by omega⟩ ∈ (P' j).V) (hP'_disj : Pairwise (fun i j =>
+    Disjoint (P' i).U (P' j).U)) (hvm_H : ∀ x ∈ H.V, η'.vMap x = η.vMap x) (hem_H : ∀ e ∈ H.E,
+    η'.eMap e = η.eMap e) : ∃ (T' : Set (Hypergraph S (Set S) × Hypergraph S (Set S))) (d' : Set S
+    → Set S → ℕ) (r₁ r₂ : Set S), IsSigmaSpan G H' η' θ_star θ T_star T' ∧ HasTangleMetric H' θ T'
+    d' ∧ r₁ ∈ H'.R ∧ r₂ ∈ H'.R ∧ r₁ ⊆ Λ ∧ r₂ ⊆ Λ ∧ H'.interSet (univ \ Λ) = H ∧ H'.U \ Λ = H.U ∧
+    T' = GM10.inducedTangle H'.toHypergraph H.toHypergraph T θ ∧ (∀ x ∈ H.A, ∀ y ∈ H.A, d x y ≤ d'
+    x y) ∧ IsOArc (subBd r₁) ∧ IsOArc (subBd r₂) ∧ (H'.interSet (subBd r₁)).IsCircuit ∧
+    (H'.interSet (subBd r₂)).IsCircuit ∧ v i_k ∈ subBd r₁ ∧ v i_last ∈ subBd r₂ ∧ (∀ w₁ w₂ w₃ w₄ :
+    S, w₁ ∈ H.V ∩ subBd Λ → w₂ ∈ H.V ∩ subBd Λ → w₃ ∈ H.V ∩ subBd Λ → w₄ ∈ H.V ∩ subBd Λ →
+    (List.ofFn (fun j : Fin (k - 1) => v ⟨j.val, by omega⟩) ++ [w₁, w₂, w₃, w₄] ++ List.ofFn (fun
+    j : Fin k => v ⟨k + j.val, by omega⟩)).Nodup → GM12.IsListedInOrderOn (subBd Λ) (List.ofFn
+    (fun j : Fin (k - 1) => v ⟨j.val, by omega⟩) ++ [w₁, w₂, w₃, w₄] ++ List.ofFn (fun j : Fin k
+    => v ⟨k + j.val, by omega⟩)) → w₁ ∈ (H'.interSet (subBd r₁)).V ∧ w₂ ∈ (H'.interSet (subBd
+    r₁)).V ∧ w₃ ∈ (H'.interSet (subBd r₁)).V ∧ w₄ ∈ (H'.interSet (subBd r₁)).V ∧
+    OccurInCircuitOrder (H'.interSet (subBd r₁)) w₁ w₂ w₃ w₄) ∧ (∀ u₁ u₂ u₃ u₄ : S, u₁ ∈ H.V ∩
+    subBd Λ → u₂ ∈ H.V ∩ subBd Λ → u₃ ∈ H.V ∩ subBd Λ → u₄ ∈ H.V ∩ subBd Λ → (List.ofFn (fun j :
+    Fin (2 * k - 1) => v ⟨j.val, by omega⟩) ++ [u₁, u₂, u₃, u₄]).Nodup → GM12.IsListedInOrderOn
+    (subBd Λ) (List.ofFn (fun j : Fin (2 * k - 1) => v ⟨j.val, by omega⟩) ++ [u₁, u₂, u₃, u₄]) →
+    u₁ ∈ (H'.interSet (subBd r₂)).V ∧ u₂ ∈ (H'.interSet (subBd r₂)).V ∧ u₃ ∈ (H'.interSet (subBd
+    r₂)).V ∧ u₄ ∈ (H'.interSet (subBd r₂)).V ∧ OccurInCircuitOrder (H'.interSet (subBd r₂)) u₁ u₂
+    u₃ u₄) ∧ 2 * k - 6 ≤ d' r₁ r₂ ∧ 2 * k - 8 ≤ d' {v i_k} {v i_last} := by
   classical
-  have hS : IsClosedSurface S :=
-    ⟨hSpan.isSurface.1, hSpan.isSurface.2.1, fun x =>
+  have hS : IsClosedSurface S := ⟨hSpan.isSurface.1, hSpan.isSurface.2.1, fun x =>
       by_contra fun hx => Set.eq_empty_iff_forall_notMem.mp hSpan.bd_empty x hx⟩
   have hConn : ConnectedSpace S := hSpan.isConnected
   have : LocallyConnectedSpace S := IsClosedSurface.locallyConnectedSpace hS
@@ -3144,14 +3051,13 @@ theorem theorem_3_4_of_chart {S : Type w} [TopologicalSpace S] [T2Space S] {α :
   obtain ⟨_, hU_bdΛ, _⟩ := interSet_subBd_isCircuit_and_U_eq hS hΛ hOArc
   have hsubBd_sub_HU : subBd Λ ⊆ H.U := by
     have hcl : IsClosed (subBd Λ) := isClosed_closure.inter isClosed_closure
-    rw [← hU_bdΛ, (H.interSet (subBd Λ)).U_eq,
-      interSet_V_of_isClosed H hcl, interSet_E]
+    rw [← hU_bdΛ, (H.interSet (subBd Λ)).U_eq, interSet_V_of_isClosed H hcl, interSet_E]
     exact union_subset (inter_subset_left.trans H.V_subset_U)
       (iUnion₂_subset fun e he => H.closure_subset_U he.1)
   have hHU_compl : H.U ⊆ univ \ Λ :=
     fun x hxU => ⟨mem_univ x, fun hxΛ => GM11.region_subset hΛ hxΛ hxU⟩
-  let a : Fin (k - 1) → S := fun j => v ⟨j.1, by omega⟩
-  let b : Fin (k - 1) → S := fun j => v ⟨2 * k - 2 - j.1, by omega⟩
+  let a : Fin (k - 1) → S := fun j => v ⟨j.val, by omega⟩
+  let b : Fin (k - 1) → S := fun j => v ⟨2 * k - 2 - j.val, by omega⟩
   have hg_a : ∀ j : Fin (k - 1), g ⟨parallelX k j, parallelY k j⟩ = a j :=
     fun j => (parallelChart_endpoints hg_circ hp_circ_v j).1
   have hg_b : ∀ j : Fin (k - 1), g ⟨parallelX k j, -parallelY k j⟩ = b j :=
@@ -3175,18 +3081,15 @@ theorem theorem_3_4_of_chart {S : Type w} [TopologicalSpace S] [T2Space S] {α :
     simp only [mem_inter_iff, mem_sdiff, mem_univ, true_and]
   have hL_props := fun j : Fin (k - 1) =>
     parallelChart_chord_data c hdiscBd hcl_inter_compl hHU_compl hsubBd_sub_HU j (hg_a j) (hg_b j)
-  have hL_line : ∀ j : Fin (k - 1), IsLineWithEnds (L j) (a j) (b j) :=
-    fun j => (hL_props j).1
-  have hL_sub_cl : ∀ j : Fin (k - 1), L j ⊆ closure Λ :=
-    fun j => (hL_props j).2.1
+  have hL_line : ∀ j : Fin (k - 1), IsLineWithEnds (L j) (a j) (b j) := fun j => (hL_props j).1
+  have hL_sub_cl : ∀ j : Fin (k - 1), L j ⊆ closure Λ := fun j => (hL_props j).2.1
   have hL_inter_discBd : ∀ j : Fin (k - 1), L j ∩ discBd (closure Λ) = {a j, b j} :=
     fun j => (hL_props j).2.2.1
   have hL_inter_compl : ∀ j : Fin (k - 1), L j ∩ (univ \ Λ) = {a j, b j} :=
     fun j => (hL_props j).2.2.2.1
-  have hL_inter_HU : ∀ j : Fin (k - 1), L j ∩ H.U = {a j, b j} :=
-    fun j => (hL_props j).2.2.2.2
-  have ha_mem : ∀ j : Fin (k - 1), a j ∈ H.V ∩ subBd Λ := fun j => hv_mem ⟨j.1, by omega⟩
-  have hb_mem : ∀ j : Fin (k - 1), b j ∈ H.V ∩ subBd Λ := fun j => hv_mem ⟨2 * k - 2 - j.1, by
+  have hL_inter_HU : ∀ j : Fin (k - 1), L j ∩ H.U = {a j, b j} := fun j => (hL_props j).2.2.2.2
+  have ha_mem : ∀ j : Fin (k - 1), a j ∈ H.V ∩ subBd Λ := fun j => hv_mem ⟨j.val, by omega⟩
+  have hb_mem : ∀ j : Fin (k - 1), b j ∈ H.V ∩ subBd Λ := fun j => hv_mem ⟨2 * k - 2 - j.val, by
     omega⟩
   have ha_V : ∀ j : Fin (k - 1), a j ∈ H.V := fun j => (ha_mem j).1
   have hb_V : ∀ j : Fin (k - 1), b j ∈ H.V := fun j => (hb_mem j).1
@@ -3194,8 +3097,7 @@ theorem theorem_3_4_of_chart {S : Type w} [TopologicalSpace S] [T2Space S] {α :
   obtain ⟨hU_compl, hV_compl, hInter_compl⟩ :=
     glued_interSet_base_eq (isClosed_univ.sdiff hΛ_open) ha_V hb_V hHU_compl
       hL_inter_compl hH'_U hH'_V hH'_E hP'
-  have hH'U_sdiff_Λ : H'.U \ Λ = H.U := by
-    rw [← hU_compl, sdiff_eq, compl_eq_univ_sdiff]
+  have hH'U_sdiff_Λ : H'.U \ Λ = H.U := by rw [← hU_compl, sdiff_eq, compl_eq_univ_sdiff]
   -- Step 4: Prove `IsRigid H'` via `theorem_3_2_proof` on the single-region split `(univ \ Λ,
   -- closure Λ)`.
   have hSplit_Λ : GM12.IsCappedSplit (fun _ : Fin 1 => subBd Λ) (univ \ Λ) (closure Λ)
@@ -3205,8 +3107,7 @@ theorem theorem_3_4_of_chart {S : Type w} [TopologicalSpace S] [T2Space S] {α :
     refine ⟨?_, ?_⟩
     · rw [Subtype.image_preimage_coe, Set.inter_comm, hU_compl]
     · rw [Subtype.image_preimage_coe, Set.inter_comm, hV_compl]
-  have hSplit_inter_eq : (univ \ Λ) ∩ closure Λ = subBd Λ := by
-    rw [hSplit_Λ.inter, iUnion_const]
+  have hSplit_inter_eq : (univ \ Λ) ∩ closure Λ = subBd Λ := by rw [hSplit_Λ.inter, iUnion_const]
   have hInterU_Λ : (univ \ Λ) ∩ closure Λ ⊆ H'.U := by
     rw [hSplit_inter_eq]
     exact hsubBd_sub_HU.trans (isSubdrawing_U_subset hSub_H)
@@ -3254,53 +3155,37 @@ theorem theorem_3_4_of_chart {S : Type w} [TopologicalSpace S] [T2Space S] {α :
   obtain ⟨ins', hins'⟩ := exists_derivedSlope hRDT' hK'.2.1
   let d' : Set S → Set S → ℕ := fun x y =>
     if x ∈ H'.A ∧ y ∈ H'.A then tangleMetric H' K' ins' θ x y else d x y
-  have hd' : HasTangleMetric H' θ T' d' :=
-    ⟨hRDT', K', ins', hK', hins', fun x hx y hy => by
+  have hd' : HasTangleMetric H' θ T' d' := ⟨hRDT', K', ins', hK', hins', fun x hx y hy => by
       dsimp [d']
       rw [ite_eq_left ⟨hx, hy⟩]⟩
   have hd_le_d' : ∀ x ∈ H.A, ∀ y ∈ H.A, d x y ≤ d' x y := by
     intro x hx y hy
     by_cases hxy : x ∈ H'.A ∧ y ∈ H'.A
     · exact (GraphMinor.GM12.gm15_theorem_7_7.{w} H' H θ θ T' T d' d hS hConn hd' hSub_H hResp_H.1
-        le_rfl hd).2
-        rfl hT'_eq x hxy.1 y hxy.2 x hx y hy Subset.rfl Subset.rfl
+        le_rfl hd).2 rfl hT'_eq x hxy.1 y hxy.2 x hx y hy Subset.rfl Subset.rfl
     · dsimp [d']
       rw [ite_eq_right hxy]
   -- Step 6: Cap regions `r₁, r₂ ⊆ Λ` and their boundary circuits.
-  have extreme_regions :
-      ∃ (T' : Set (Hypergraph S (Set S) × Hypergraph S (Set S)))
-        (d' : Set S → Set S → ℕ) (r₁ r₂ : Set S),
-        IsSigmaSpan G H' η' θ_star θ T_star T' ∧
-        HasTangleMetric H' θ T' d' ∧
-        r₁ ∈ H'.R ∧ r₂ ∈ H'.R ∧ r₁ ⊆ Λ ∧ r₂ ⊆ Λ ∧
-        H'.interSet (univ \ Λ) = H ∧
-        H'.U \ Λ = H.U ∧
-        T' = GM10.inducedTangle H'.toHypergraph H.toHypergraph T θ ∧
-        (∀ x ∈ H.A, ∀ y ∈ H.A, d x y ≤ d' x y) ∧
-        IsOArc (subBd r₁) ∧ IsOArc (subBd r₂) ∧
-        (H'.interSet (subBd r₁)).IsCircuit ∧ (H'.interSet (subBd r₂)).IsCircuit ∧
-        v i_k ∈ subBd r₁ ∧ v i_last ∈ subBd r₂ ∧
-        (∀ w₁ w₂ w₃ w₄ : S,
-          w₁ ∈ H.V ∩ subBd Λ → w₂ ∈ H.V ∩ subBd Λ →
-          w₃ ∈ H.V ∩ subBd Λ → w₄ ∈ H.V ∩ subBd Λ →
-          (List.ofFn (fun j : Fin (k - 1) => v ⟨j.1, by omega⟩) ++ [w₁, w₂, w₃, w₄] ++
-            List.ofFn (fun j : Fin k => v ⟨k + j.1, by omega⟩)).Nodup →
-          GM12.IsListedInOrderOn (subBd Λ)
-            (List.ofFn (fun j : Fin (k - 1) => v ⟨j.1, by omega⟩) ++ [w₁, w₂, w₃, w₄] ++
-              List.ofFn (fun j : Fin k => v ⟨k + j.1, by omega⟩)) →
-          w₁ ∈ (H'.interSet (subBd r₁)).V ∧ w₂ ∈ (H'.interSet (subBd r₁)).V ∧
-          w₃ ∈ (H'.interSet (subBd r₁)).V ∧ w₄ ∈ (H'.interSet (subBd r₁)).V ∧
-          OccurInCircuitOrder (H'.interSet (subBd r₁)) w₁ w₂ w₃ w₄) ∧
-        (∀ u₁ u₂ u₃ u₄ : S,
-          u₁ ∈ H.V ∩ subBd Λ → u₂ ∈ H.V ∩ subBd Λ →
-          u₃ ∈ H.V ∩ subBd Λ → u₄ ∈ H.V ∩ subBd Λ →
-          (List.ofFn (fun j : Fin (2 * k - 1) => v ⟨j.1, by omega⟩) ++ [u₁, u₂, u₃, u₄]).Nodup →
-          GM12.IsListedInOrderOn (subBd Λ)
-            (List.ofFn (fun j : Fin (2 * k - 1) => v ⟨j.1, by omega⟩) ++ [u₁, u₂, u₃, u₄]) →
-          u₁ ∈ (H'.interSet (subBd r₂)).V ∧ u₂ ∈ (H'.interSet (subBd r₂)).V ∧
-          u₃ ∈ (H'.interSet (subBd r₂)).V ∧ u₄ ∈ (H'.interSet (subBd r₂)).V ∧
-          OccurInCircuitOrder (H'.interSet (subBd r₂)) u₁ u₂ u₃ u₄) ∧
-        2 * k - 6 ≤ d' r₁ r₂ ∧ 2 * k - 8 ≤ d' {v i_k} {v i_last} := by
+  have extreme_regions : ∃ (T' : Set (Hypergraph S (Set S) × Hypergraph S (Set S))) (d' : Set S →
+      Set S → ℕ) (r₁ r₂ : Set S), IsSigmaSpan G H' η' θ_star θ T_star T' ∧ HasTangleMetric H' θ T'
+      d' ∧ r₁ ∈ H'.R ∧ r₂ ∈ H'.R ∧ r₁ ⊆ Λ ∧ r₂ ⊆ Λ ∧ H'.interSet (univ \ Λ) = H ∧ H'.U \ Λ = H.U ∧
+      T' = GM10.inducedTangle H'.toHypergraph H.toHypergraph T θ ∧ (∀ x ∈ H.A, ∀ y ∈ H.A, d x y ≤
+      d' x y) ∧ IsOArc (subBd r₁) ∧ IsOArc (subBd r₂) ∧ (H'.interSet (subBd r₁)).IsCircuit ∧
+      (H'.interSet (subBd r₂)).IsCircuit ∧ v i_k ∈ subBd r₁ ∧ v i_last ∈ subBd r₂ ∧ (∀ w₁ w₂ w₃ w₄
+      : S, w₁ ∈ H.V ∩ subBd Λ → w₂ ∈ H.V ∩ subBd Λ → w₃ ∈ H.V ∩ subBd Λ → w₄ ∈ H.V ∩ subBd Λ →
+      (List.ofFn (fun j : Fin (k - 1) => v ⟨j.val, by omega⟩) ++ [w₁, w₂, w₃, w₄] ++ List.ofFn
+      (fun j : Fin k => v ⟨k + j.val, by omega⟩)).Nodup → GM12.IsListedInOrderOn (subBd Λ)
+      (List.ofFn (fun j : Fin (k - 1) => v ⟨j.val, by omega⟩) ++ [w₁, w₂, w₃, w₄] ++ List.ofFn
+      (fun j : Fin k => v ⟨k + j.val, by omega⟩)) → w₁ ∈ (H'.interSet (subBd r₁)).V ∧ w₂ ∈
+      (H'.interSet (subBd r₁)).V ∧ w₃ ∈ (H'.interSet (subBd r₁)).V ∧ w₄ ∈ (H'.interSet (subBd
+      r₁)).V ∧ OccurInCircuitOrder (H'.interSet (subBd r₁)) w₁ w₂ w₃ w₄) ∧ (∀ u₁ u₂ u₃ u₄ : S, u₁
+      ∈ H.V ∩ subBd Λ → u₂ ∈ H.V ∩ subBd Λ → u₃ ∈ H.V ∩ subBd Λ → u₄ ∈ H.V ∩ subBd Λ → (List.ofFn
+      (fun j : Fin (2 * k - 1) => v ⟨j.val, by omega⟩) ++ [u₁, u₂, u₃, u₄]).Nodup →
+      GM12.IsListedInOrderOn (subBd Λ) (List.ofFn (fun j : Fin (2 * k - 1) => v ⟨j.val, by omega⟩)
+      ++ [u₁, u₂, u₃, u₄]) → u₁ ∈ (H'.interSet (subBd r₂)).V ∧ u₂ ∈ (H'.interSet (subBd r₂)).V ∧
+      u₃ ∈ (H'.interSet (subBd r₂)).V ∧ u₄ ∈ (H'.interSet (subBd r₂)).V ∧ OccurInCircuitOrder
+      (H'.interSet (subBd r₂)) u₁ u₂ u₃ u₄) ∧ 2 * k - 6 ≤ d' r₁ r₂ ∧ 2 * k - 8 ≤ d' {v i_k}
+      {v i_last} := by
     exact parallel_chord_cap_regions (S := S) (α := α) (β := β) G H θ_star θ k T_star T d Λ v i_k
       i_last hOArc hk hv_mem hFree_v hik hilast p_circ hp_circ_v (h := h) (g := g) c hg_circ H' η'
       P' hH'_V hH'_E hSub_H hP'_disj hS hResp_H hT h2k_le hk1 hΛ_open hout hCD hdiscBd

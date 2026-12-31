@@ -57,7 +57,7 @@ theorem sourceFlux_epsPoly_r {c : Prop} {r : ℕ} (edge : ConstituentEdges D h) 
   simp only [sourceFlux]
   refine EpsPoly.sum _ fun u _ => EpsPoly.sum _ fun d _ => EpsPoly.list_sum _ fun γ hγ =>
     EpsPoly.sum _ fun α _ => ?_
-  have hd := Finset.mem_Icc.mp d.2
+  have hd := Finset.mem_Icc.mp d.property
   exact sourceTerm_epsPoly_r hd.1 hd.2 η t γ α (hquiet v u d γ hγ α) (hsm v u d γ hγ α) hΦ k
 
 omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
@@ -234,17 +234,17 @@ theorem sourceFlux_fsum (edge : ConstituentEdges D h) (η ε t : ℝ) (s : Finse
     {Φ : κ → Vec 2 → Vec 2 → ∀ i, h i} (hΦ : ∀ k ∈ s, GoodField D (Φ k)) (k' : Fin 2) :
     sourceFlux edge η ε t (fun X z => ∑ j ∈ s, c j • Φ j X z) k' =
       fun X z => ∑ j ∈ s, c j • sourceFlux edge η ε t (Φ j) k' X z := by
-  have key : ∀ d : Finset.Icc 2 D, ∀ α : DerivativeWord2 (d.1 - 1),
+  have key : ∀ d : Finset.Icc 2 D, ∀ α : DerivativeWord2 (d.val - 1),
       dEpsWord η ε α (fun X z => ∑ j ∈ s, c j • Φ j X z) =
         fun X z => ∑ j ∈ s, c j • dEpsWord η ε α (Φ j) X z := fun d α =>
     dEpsWord_fsum η ε s c α fun k hk => (hΦ k hk).mono (by
-      have := (Finset.mem_Icc.mp d.2).2; omega)
+      have := (Finset.mem_Icc.mp d.property).2; omega)
   funext X z v
   simp only [sourceFlux, key]
-  have hterm : ∀ (u : ι) (d : Finset.Icc 2 D) (γ : Constituent d.1 (h u) (h v)),
-      (∑ α : DerivativeWord2 (d.1 - 1), (γ.coeff α t X z k') •
+  have hterm : ∀ (u : ι) (d : Finset.Icc 2 D) (γ : Constituent d.val (h u) (h v)),
+      (∑ α : DerivativeWord2 (d.val - 1), (γ.coeff α t X z k') •
         γ.map ((∑ j ∈ s, c j • dEpsWord η ε α (Φ j) X z) u)) =
-      ∑ j ∈ s, c j • ∑ α : DerivativeWord2 (d.1 - 1), (γ.coeff α t X z k') •
+      ∑ j ∈ s, c j • ∑ α : DerivativeWord2 (d.val - 1), (γ.coeff α t X z k') •
         γ.map (dEpsWord η ε α (Φ j) X z u) := by
     intro u d γ
     simp only [Finset.sum_apply, Pi.smul_apply, map_sum, map_smul, Finset.smul_sum]

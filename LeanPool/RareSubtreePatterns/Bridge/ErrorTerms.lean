@@ -103,12 +103,12 @@ theorem card_cycNbhd_le (n M : ℕ) (i : Fin n) : (cycNbhd n M i).card ≤ 2 * M
     rw [Finset.mem_coe, mem_cycNbhd] at hj
     simp only [Finset.coe_union, Finset.coe_range, Finset.coe_Ioo, Set.mem_union, Set.mem_Iio,
       Set.mem_Ioo]
-    have := i.2
-    have := j.2
+    have := i.isLt
+    have := j.isLt
     unfold cycGap cycDist at *
     split_ifs <;> omega
   have hinj : Set.InjOn (fun j : Fin n => cycGap n i j) ↑(cycNbhd n M i) :=
-    fun j _ j' _ h => Fin.ext (cycGap_inj_right i.2 j.2 j'.2 h)
+    fun j _ j' _ h => Fin.ext (cycGap_inj_right i.isLt j.isLt j'.isLt h)
   calc (cycNbhd n M i).card ≤ (Finset.range M ∪ Finset.Ioo (n - M) n).card :=
         Finset.card_le_card_of_injOn _ hmaps hinj
     _ ≤ (Finset.range M).card + (Finset.Ioo (n - M) n).card := Finset.card_union_le _ _
@@ -298,7 +298,7 @@ theorem bridgeLaw_real_cycEvent_inter (μ : PMF ℕ) (G : PlaneTree → Prop) (M
   congr 2
   ext ω
   simp only [cycEvent, Set.mem_inter_iff, Set.mem_ofPred_eq]
-  rw [rotate_rotate_cycGap (List.length_ofFn) i.2 j.2]
+  rw [rotate_rotate_cycGap (List.length_ofFn) i.isLt j.isLt]
 
 /-- `b_2 ≤ 2 n ∑_{ℓ=1}^{M-1} E[I_1^{(M)} I_{1+ℓ}^{(M)} | S_n = -1]` (cyclic exchangeability;
 the pairs at cyclic distance `ℓ` are at forward gap `ℓ` or `n - ℓ`). -/
@@ -317,21 +317,21 @@ theorem errorB2_le (μ : PMF ℕ) (G : PlaneTree → Prop) (M n : ℕ) :
     fun _ _ => measureReal_nonneg
   refine add_le_add ?_ ?_
   · refine Finset.sum_le_sum_of_injOn (fun j : Fin n => cycGap n i j)
-      (fun j _ j' _ h => Fin.ext (cycGap_inj_right i.2 j.2 j'.2 h)) ?_
+      (fun j _ j' _ h => Fin.ext (cycGap_inj_right i.isLt j.isLt j'.isLt h)) ?_
       (fun j _ => (bridgeLaw_real_cycEvent_inter μ G M n i j).le) (fun ℓ hℓ _ => hnn ℓ hℓ)
     intro ℓ hℓ
     rw [Finset.mem_image] at hℓ
     obtain ⟨j, hj, rfl⟩ := hℓ
     exact (Finset.mem_filter.mp hj).2
   · refine Finset.sum_le_sum_of_injOn (fun j : Fin n => cycGap n j i)
-      (fun j _ j' _ h => Fin.ext (cycGap_inj_left j.2 j'.2 h)) ?_
+      (fun j _ j' _ h => Fin.ext (cycGap_inj_left j.isLt j'.isLt h)) ?_
       (fun j _ => ?_) (fun ℓ hℓ _ => hnn ℓ hℓ)
     · intro ℓ hℓ
       rw [Finset.mem_image] at hℓ
       obtain ⟨j, hj, rfl⟩ := hℓ
       rw [Finset.mem_filter, Finset.mem_sdiff, Finset.mem_singleton, mem_cycNbhd] at hj
       obtain ⟨⟨hjB, hji⟩, hnot⟩ := hj
-      exact (cycGap_mem_Icc_or i.2 j.2 (fun h => hji (Fin.ext h)) hjB).resolve_left hnot
+      exact (cycGap_mem_Icc_or i.isLt j.isLt (fun h => hji (Fin.ext h)) hjB).resolve_left hnot
     · rw [Set.inter_comm]
       exact (bridgeLaw_real_cycEvent_inter μ G M n j i).le
 

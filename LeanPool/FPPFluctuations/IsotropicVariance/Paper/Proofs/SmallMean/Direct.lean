@@ -212,7 +212,7 @@ theorem excess_le_at_scale (hm : 1 ≤ m) (X : Setting.{u} m) (hX : X.IsNormaliz
         0 ≤ X.slabTime b sl ω x y - X.passTime ω x y) ∧
       Cited.IsOs X.P 1 (Csl * Real.log (2 + sl.width) ^ 2) (fun ω =>
         ⨆ p : {p : Pt m × Pt m // Contracts.IsSlabPair sl z p.1 p.2},
-          (X.slabTime b sl ω p.1.1 p.1.2 - X.passTime ω p.1.1 p.1.2)))
+          (X.slabTime b sl ω p.val.1 p.val.2 - X.passTime ω p.val.1 p.val.2)))
     (hcol : ∀ (M : ℕ) (s : ℝ) (τ : Pt m), 1 ≤ M → 2 < s →
       (∀ ω, 0 ≤ X.F b M s τ ω - X.passTime ω τ (τ + ((M : ℝ) * s) • e₁)) ∧
       Cited.IsOs X.P 1 (Csl * M * Real.log (2 + M * s) ^ 2) (fun ω =>

@@ -106,16 +106,16 @@ slice. -/
 noncomputable def canonicalAEEMuCoeffOperatorData
     {d : ℕ} (Q : TriadicCube d) (k : ℕ)
     (a : {a : CoeffField d // AEEQuantitativeEllipticSlice (cubeSet Q) k a}) :
-    AEEMuCoeffOperatorData (cubeSet Q) a.1 :=
+    AEEMuCoeffOperatorData (cubeSet Q) a.val :=
   AEEMuCoeffOperatorData.ofIsAEEllipticFieldOn
-    (U := cubeSet Q) (a := a.1) a.2 (volume_cubeSet_toReal_pos Q)
+    (U := cubeSet Q) (a := a.val) a.property (volume_cubeSet_toReal_pos Q)
 
 /-- Canonical AEE doubled operator system on one quantitative AEE cube slice. -/
 @[expose]
 noncomputable def canonicalAEEMuOperatorSystemData
     {d : ℕ} (Q : TriadicCube d) (k : ℕ)
     (a : {a : CoeffField d // AEEQuantitativeEllipticSlice (cubeSet Q) k a}) :
-    AEEMuOperatorSystemData (cubeSet Q) a.1 where
+    AEEMuOperatorSystemData (cubeSet Q) a.val where
   correctionSpace := canonicalAEEMuCorrectionSpaceData Q
   coeffOperatorData := canonicalAEEMuCoeffOperatorData Q k a
 
@@ -142,11 +142,11 @@ theorem canonicalAEEMuOperatorSystemData_energyBilin_generator_eq_blockPairingAv
     ((canonicalAEEMuOperatorSystemData Q k a).toMuHilbertRealization).energyBilin
         (canonicalMuCorrectionGeneratorEmbedding (cubeSet Q) Y)
         (canonicalMuCorrectionGeneratorEmbedding (cubeSet Q) Z) =
-      blockPairingAverage (cubeSet Q) a.1
+      blockPairingAverage (cubeSet Q) a.val
         (canonicalMuGeneratorAffineField (U := cubeSet Q) (0 : BlockVec d) Z)
         (canonicalMuGeneratorAffineField (U := cubeSet Q) (0 : BlockVec d) Y) := by
   let U : Set (Vec d) := cubeSet Q
-  let system : AEEMuOperatorSystemData U a.1 := canonicalAEEMuOperatorSystemData Q k a
+  let system : AEEMuOperatorSystemData U a.val := canonicalAEEMuOperatorSystemData Q k a
   let HY : MemBlockL2 U
       (canonicalMuGeneratorAffineField (U := U) (0 : BlockVec d) Y).eval :=
     canonicalMuGeneratorAffineField_memBlockL2 (U := U) (0 : BlockVec d) Y
@@ -172,7 +172,7 @@ theorem canonicalAEEMuOperatorSystemData_energyBilin_generator_eq_blockPairingAv
           simp [U, system, AEEMuOperatorSystemData.toMuHilbertRealization,
             MuOperatorRealization.toMuHilbertRealization, MuHilbertRealization.ofOperator,
             hY, hZ]
-    _ = blockPairingAverage U a.1
+    _ = blockPairingAverage U a.val
         (canonicalMuGeneratorAffineField (U := U) (0 : BlockVec d) Z)
         (canonicalMuGeneratorAffineField (U := U) (0 : BlockVec d) Y) := by
           exact
@@ -192,12 +192,12 @@ theorem canonicalAEEMuOperatorSystemData_energyBilin_const_generator_eq_blockPai
     ((canonicalAEEMuOperatorSystemData Q k a).toMuHilbertRealization).energyBilin
         (((canonicalAEEMuOperatorSystemData Q k a).toMuHilbertRealization).constantField P)
         (canonicalMuCorrectionGeneratorEmbedding (cubeSet Q) Y) =
-      blockPairingAverage (cubeSet Q) a.1
+      blockPairingAverage (cubeSet Q) a.val
         (canonicalMuGeneratorAffineField (U := cubeSet Q) (0 : BlockVec d) Y)
         (canonicalMuGeneratorAffineField
           (U := cubeSet Q) P (0 : canonicalMuBlockCorrectionGeneratorSubmodule (cubeSet Q))) := by
   let U : Set (Vec d) := cubeSet Q
-  let system : AEEMuOperatorSystemData U a.1 := canonicalAEEMuOperatorSystemData Q k a
+  let system : AEEMuOperatorSystemData U a.val := canonicalAEEMuOperatorSystemData Q k a
   let HP : MemBlockL2 U
       (canonicalMuGeneratorAffineField
         (U := U) P (0 : canonicalMuBlockCorrectionGeneratorSubmodule U)).eval :=
@@ -225,7 +225,7 @@ theorem canonicalAEEMuOperatorSystemData_energyBilin_const_generator_eq_blockPai
           simp [U, system, AEEMuOperatorSystemData.toMuHilbertRealization,
             MuOperatorRealization.toMuHilbertRealization, MuHilbertRealization.ofOperator,
             hP, hY]
-    _ = blockPairingAverage U a.1
+    _ = blockPairingAverage U a.val
         (canonicalMuGeneratorAffineField (U := U) (0 : BlockVec d) Y)
         (canonicalMuGeneratorAffineField
           (U := U) P (0 : canonicalMuBlockCorrectionGeneratorSubmodule U)) := by
@@ -242,11 +242,11 @@ theorem mu_eq_canonicalAEEMuCandidate
     {d : ℕ} (Q : TriadicCube d) (k : ℕ)
     (a : {a : CoeffField d // AEEQuantitativeEllipticSlice (cubeSet Q) k a})
     (P0 : BlockVec d) :
-    Mu (cubeSet Q) P0 a.1 =
+    Mu (cubeSet Q) P0 a.val =
       ((canonicalAEEMuOperatorSystemData Q k a).toMuHilbertRealization).muCandidate P0 := by
   let U : Set (Vec d) := cubeSet Q
-  let system : AEEMuOperatorSystemData U a.1 := canonicalAEEMuOperatorSystemData Q k a
-  let H : MuHilbertRealization U a.1 := system.toMuHilbertRealization
+  let system : AEEMuOperatorSystemData U a.val := canonicalAEEMuOperatorSystemData Q k a
+  let H : MuHilbertRealization U a.val := system.toMuHilbertRealization
   let gen : canonicalMuBlockCorrectionGeneratorSubmodule U →
       H.correctionSpace.correctionSpace.toSubmodule := by
     intro Y
@@ -265,7 +265,7 @@ theorem mu_eq_canonicalAEEMuCandidate
       H.muCandidate_eq_sInf_quadraticEnergy_denseRange P0 gen hgen_dense
   have hCandidateLe :
       ∀ X : BlockState d, IsBlockMuAdmissible U P0 X →
-        H.muCandidate P0 ≤ blockEnergyAverage U a.1 X := by
+        H.muCandidate P0 ≤ blockEnergyAverage U a.val X := by
     intro X hX
     have hXmem : MemBlockL2 U X.eval := hX.memBlockL2_eval
     have hcorr_mem :
@@ -287,21 +287,21 @@ theorem mu_eq_canonicalAEEMuCandidate
     calc
       H.muCandidate P0 ≤
           quadraticEnergy H.energyBilin (toHilbertBlockL2OfBlockField (U := U) hXmem) := hmin
-      _ = blockEnergyAverage U a.1 X := by
+      _ = blockEnergyAverage U a.val X := by
         simpa [H, system, AEEMuOperatorSystemData.toMuHilbertRealization,
           MuOperatorRealization.toMuHilbertRealization, MuHilbertRealization.ofOperator] using
           system.toMuOperatorRealization.quadraticEnergy_eq_blockEnergyAverage_of_blockState
             (X := X) hXmem
-  have hBddBelow : BddBelow (muValueSet U P0 a.1) := by
+  have hBddBelow : BddBelow (muValueSet U P0 a.val) := by
     refine ⟨H.muCandidate P0, ?_⟩
     intro m hm
     rcases hm with ⟨X, hX, rfl⟩
     simpa [blockEnergyAverage] using hCandidateLe X hX
-  have hCandidate_le_Mu : H.muCandidate P0 ≤ Mu U P0 a.1 := by
+  have hCandidate_le_Mu : H.muCandidate P0 ≤ Mu U P0 a.val := by
     apply le_Mu_of_forall_isBlockMuAdmissible
     intro X hX
     simpa [blockEnergyAverage] using hCandidateLe X hX
-  have hs_subset_mu : s ⊆ muValueSet U P0 a.1 := by
+  have hs_subset_mu : s ⊆ muValueSet U P0 a.val := by
     intro m hm
     rcases hm with ⟨Y, rfl⟩
     rcases Y.property with ⟨f, g, hf, hg, hY, hpot, hsol⟩
@@ -362,7 +362,7 @@ theorem mu_eq_canonicalAEEMuCandidate
                 MuOperatorRealization.toMuHilbertRealization, MuHilbertRealization.ofOperator]
     have hEnergy :
         quadraticEnergy H.energyBilin (H.constantField P0 + (gen Y : HilbertBlockL2 U)) =
-          blockEnergyAverage U a.1 X := by
+          blockEnergyAverage U a.val X := by
       rw [← hsplit]
       simpa [H, system, AEEMuOperatorSystemData.toMuHilbertRealization,
         MuOperatorRealization.toMuHilbertRealization, MuHilbertRealization.ofOperator] using
@@ -373,15 +373,15 @@ theorem mu_eq_canonicalAEEMuCandidate
   have hs_nonempty : s.Nonempty := by
     refine ⟨quadraticEnergy H.energyBilin (H.constantField P0 + (gen 0 : HilbertBlockL2 U)), ?_⟩
     exact ⟨0, rfl⟩
-  have hMu_le_sInf : Mu U P0 a.1 ≤ sInf s := by
+  have hMu_le_sInf : Mu U P0 a.val ≤ sInf s := by
     apply le_csInf hs_nonempty
     intro m hm
     exact csInf_le hBddBelow (hs_subset_mu hm)
-  have hMu_le_candidate : Mu U P0 a.1 ≤ H.muCandidate P0 := by
+  have hMu_le_candidate : Mu U P0 a.val ≤ H.muCandidate P0 := by
     calc
-      Mu U P0 a.1 ≤ sInf s := hMu_le_sInf
+      Mu U P0 a.val ≤ sInf s := hMu_le_sInf
       _ = H.muCandidate P0 := hCandidate_sInf.symm
-  have hEq : Mu U P0 a.1 = H.muCandidate P0 :=
+  have hEq : Mu U P0 a.val = H.muCandidate P0 :=
     le_antisymm hMu_le_candidate hCandidate_le_Mu
   simpa [H, system, U] using hEq
 
@@ -396,13 +396,13 @@ theorem mu_eq_iInf_blockEnergyAverage_canonicalAEEMuGenerator_denseSeq
     (P0 : BlockVec d)
     (ξ : ℕ → canonicalMuBlockCorrectionGeneratorSubmodule (cubeSet Q))
     (hξ : DenseRange ξ) :
-    Mu (cubeSet Q) P0 a.1 =
+    Mu (cubeSet Q) P0 a.val =
       ⨅ n : ℕ,
-        blockEnergyAverage (cubeSet Q) a.1
+        blockEnergyAverage (cubeSet Q) a.val
           (canonicalMuGeneratorAffineField (U := cubeSet Q) P0 (ξ n)) := by
   let U : Set (Vec d) := cubeSet Q
-  let system : AEEMuOperatorSystemData U a.1 := canonicalAEEMuOperatorSystemData Q k a
-  let H : MuHilbertRealization U a.1 := system.toMuHilbertRealization
+  let system : AEEMuOperatorSystemData U a.val := canonicalAEEMuOperatorSystemData Q k a
+  let H : MuHilbertRealization U a.val := system.toMuHilbertRealization
   let gen : ℕ → H.correctionSpace.correctionSpace.toSubmodule := fun n =>
     canonicalMuCorrectionGeneratorEmbedding U (ξ n)
   have hgen_dense : DenseRange gen := by
@@ -428,7 +428,7 @@ theorem mu_eq_iInf_blockEnergyAverage_canonicalAEEMuGenerator_denseSeq
   have hEnergy :
       ∀ n : ℕ,
         quadraticEnergy H.energyBilin (H.constantField P0 + (gen n : HilbertBlockL2 U)) =
-          blockEnergyAverage U a.1
+          blockEnergyAverage U a.val
             (canonicalMuGeneratorAffineField (U := U) P0 (ξ n)) := by
     intro n
     have hsplit :
@@ -444,7 +444,7 @@ theorem mu_eq_iInf_blockEnergyAverage_canonicalAEEMuGenerator_denseSeq
               (toHilbertBlockL2OfBlockField (U := U)
                 (canonicalMuGeneratorAffineField_memBlockL2 (U := U) P0 (ξ n))) := by
             rw [hsplit]
-      _ = blockEnergyAverage U a.1
+      _ = blockEnergyAverage U a.val
             (canonicalMuGeneratorAffineField (U := U) P0 (ξ n)) := by
             simpa [H, system, AEEMuOperatorSystemData.toMuHilbertRealization,
               MuOperatorRealization.toMuHilbertRealization, MuHilbertRealization.ofOperator] using
@@ -452,13 +452,13 @@ theorem mu_eq_iInf_blockEnergyAverage_canonicalAEEMuGenerator_denseSeq
                 (X := canonicalMuGeneratorAffineField (U := U) P0 (ξ n))
                 (canonicalMuGeneratorAffineField_memBlockL2 (U := U) P0 (ξ n))
   calc
-    Mu (cubeSet Q) P0 a.1 = H.muCandidate P0 := by
+    Mu (cubeSet Q) P0 a.val = H.muCandidate P0 := by
       simpa [H, system, U] using mu_eq_canonicalAEEMuCandidate Q k a P0
     _ = ⨅ n : ℕ,
           quadraticEnergy H.energyBilin (H.constantField P0 + (gen n : HilbertBlockL2 U)) := by
       rw [hCandidate, sInf_range]
     _ = ⨅ n : ℕ,
-          blockEnergyAverage U a.1
+          blockEnergyAverage U a.val
             (canonicalMuGeneratorAffineField (U := U) P0 (ξ n)) :=
       iInf_congr hEnergy
 
@@ -475,11 +475,11 @@ theorem canonicalAEEMuOperatorSystemData_quadraticEnergy_generatorAffine_eq_bloc
         (H.constantField P0 +
           (canonicalMuCorrectionGeneratorEmbedding (cubeSet Q) Y :
             HilbertBlockL2 (cubeSet Q))) =
-      blockEnergyAverage (cubeSet Q) a.1
+      blockEnergyAverage (cubeSet Q) a.val
         (canonicalMuGeneratorAffineField (U := cubeSet Q) P0 Y) := by
   let U : Set (Vec d) := cubeSet Q
-  let system : AEEMuOperatorSystemData U a.1 := canonicalAEEMuOperatorSystemData Q k a
-  let H : MuHilbertRealization U a.1 := system.toMuHilbertRealization
+  let system : AEEMuOperatorSystemData U a.val := canonicalAEEMuOperatorSystemData Q k a
+  let H : MuHilbertRealization U a.val := system.toMuHilbertRealization
   have hsplit :
       toHilbertBlockL2OfBlockField (U := U)
           (canonicalMuGeneratorAffineField_memBlockL2 (U := U) P0 Y) =
@@ -496,7 +496,7 @@ theorem canonicalAEEMuOperatorSystemData_quadraticEnergy_generatorAffine_eq_bloc
             (toHilbertBlockL2OfBlockField (U := U)
               (canonicalMuGeneratorAffineField_memBlockL2 (U := U) P0 Y)) := by
           rw [hsplit]
-    _ = blockEnergyAverage U a.1
+    _ = blockEnergyAverage U a.val
           (canonicalMuGeneratorAffineField (U := U) P0 Y) := by
           simpa [H, system, AEEMuOperatorSystemData.toMuHilbertRealization,
             MuOperatorRealization.toMuHilbertRealization, MuHilbertRealization.ofOperator] using
@@ -511,9 +511,9 @@ theorem mu_eq_iInf_blockEnergyAverage_canonicalAEEMuGenerator
     {d : ℕ} (Q : TriadicCube d) (k : ℕ)
     (a : {a : CoeffField d // AEEQuantitativeEllipticSlice (cubeSet Q) k a})
     (P0 : BlockVec d) :
-    Mu (cubeSet Q) P0 a.1 =
+    Mu (cubeSet Q) P0 a.val =
       ⨅ n : ℕ,
-        blockEnergyAverage (cubeSet Q) a.1
+        blockEnergyAverage (cubeSet Q) a.val
           (canonicalMuGeneratorAffineField (U := cubeSet Q) P0
             (TopologicalSpace.denseSeq
               (canonicalMuBlockCorrectionGeneratorSubmodule (cubeSet Q)) n)) := by

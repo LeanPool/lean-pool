@@ -410,8 +410,8 @@ theorem sum_sum_cycEvent_inter_le (μ : PMF ℕ) (G : PlaneTree → Prop) {M n :
     intro i j hj
     rw [mem_cycNbhd, not_lt] at hj
     rw [bridgeLaw_real_cycEvent_inter]
-    have hi := i.2
-    have hj' := j.2
+    have hi := i.isLt
+    have hj' := j.isLt
     apply hS
     · unfold cycGap
       unfold cycDist at hj

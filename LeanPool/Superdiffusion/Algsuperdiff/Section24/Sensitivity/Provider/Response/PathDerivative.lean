@@ -62,7 +62,7 @@ theorem hasDerivAt_responseJ_perturbCoeffOn_pair (dimension : 2 ≤ d) (U : Doma
     HasDerivAt (fun τ => responseJ U (perturbCoeffOn U a h τ) p q)
       ((1 / 2 : ℝ) * blockVecDot (p, -q)
         (blockMatVecMul
-          (coarseMatrixDerivative U (perturbCoeffOn U a h t) h.1) (p, -q))) t := by
+          (coarseMatrixDerivative U (perturbCoeffOn U a h t) h.val) (p, -q))) t := by
   have hbase := responseJ_derivative dimension U (perturbCoeffOn U a h t) h p q
   have hcongr : (fun s => responseJ U
         (perturbCoeffOn U (perturbCoeffOn U a h t) h s) p q) =
@@ -72,7 +72,7 @@ theorem hasDerivAt_responseJ_perturbCoeffOn_pair (dimension : 2 ≤ d) (U : Doma
   rw [hcongr] at hbase
   have hbase' : HasDerivAt (fun s => responseJ U (perturbCoeffOn U a h (t + s)) p q)
       ((1 / 2 : ℝ) * blockVecDot (p, -q)
-        (blockMatVecMul (coarseMatrixDerivative U (perturbCoeffOn U a h t) h.1)
+        (blockMatVecMul (coarseMatrixDerivative U (perturbCoeffOn U a h t) h.val)
           (p, -q))) (-t + t) := by
     simpa using hbase
   have hcomp := hbase'.comp_const_add (-t) t

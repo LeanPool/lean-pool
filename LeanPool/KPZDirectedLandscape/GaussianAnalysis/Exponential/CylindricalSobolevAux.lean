@@ -106,7 +106,7 @@ theorem tendsto_eLpNorm_two_of_dominated {Ω E : Type*} [MeasurableSpace Ω]
         ENNReal.rpow_le_rpow (eNorm_le_iff_norm_le.mpr hs) (by norm_num))
       (by simpa only [ENNReal.toReal_ofNat] using
         (lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top
-          (by norm_num : (2 : ℝ≥0∞) ≠ 0) ENNReal.ofNat_ne_top hG).ne)
+          (by norm_num : (2 : ℝ≥0∞) ≠ 0) ENNReal.ofNat_ne_top hG.eLpNorm_lt_top).ne)
       hpoint
   have hroot := ht.ennrpow_const (1 / 2 : ℝ)
   simpa only [eLpNorm_eq_lintegral_rpow_eNorm_toReal

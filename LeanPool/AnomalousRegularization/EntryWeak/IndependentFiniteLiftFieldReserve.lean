@@ -309,13 +309,13 @@ theorem weakPath_isLiftSequenceOn_effective_order (G : GenStage D hr Dm bw j₀)
     (p : OddSlot) (c : StageCtx D bw j₀ G.level p) (ρ : ℝ)
     (Ω : Set (Vec 2)) (sX sZ N R : ℕ) (hNK : N ≤ K) (a b : ℝ)
     (Cc : ℕ → ℕ → LiftCoeff (Fin (h + 1)) (fun _ => ℝ))
-    (hc : IsLiftSequenceOn Ω (familyLiftData D G.level p.1 c.1 ρ (pathEdges G π p c))
+    (hc : IsLiftSequenceOn Ω (familyLiftData D G.level p.val c.val ρ (pathEdges G π p c))
       sX sZ a b N R Cc) :
     IsLiftSequenceOn Ω
-      (familyLiftData D G.level p.1 c.1 ρ (restrictConstituentEdges K hKD (pathEdges G π p c)))
+      (familyLiftData D G.level p.val c.val ρ (restrictConstituentEdges K hKD (pathEdges G π p c)))
       sX sZ a b N R Cc := by
   have hh := isLiftSequenceOn_restrict_effective_order Ω K hKD
-    (familyLiftData D G.level p.1 c.1 ρ (pathEdges G π p c))
+    (familyLiftData D G.level p.val c.val ρ (pathEdges G π p c))
     (weakFamilyPathEdges_nil_above_stage_order G K hK π p c ρ)
     sX sZ N R hNK a b Cc hc
   rw [restrict_familyLiftData] at hh
@@ -360,12 +360,13 @@ theorem weakPath_pathMeanFlux_effective_order (G : GenStage D hr Dm bw j₀)
     (p : OddSlot) (c : StageCtx D bw j₀ G.level p) (ρ : ℝ)
     (Cc : ℕ → ℕ → LiftCoeff (Fin (hh + 1)) (fun _ => ℝ))
     (n : ℕ) (hn : n ≤ K) (t : ℝ) :
-    pathMeanFlux D G.level ρ (familyLiftData D G.level p.1 c.1 ρ (pathEdges G π p c)) Cc n t =
+    pathMeanFlux D G.level ρ (familyLiftData D G.level p.val c.val ρ (pathEdges G π p c)) Cc n t =
       pathMeanFlux D G.level ρ
-        (familyLiftData D G.level p.1 c.1 ρ (restrictConstituentEdges K hKD (pathEdges G π p c)))
+        (familyLiftData D G.level p.val c.val ρ (restrictConstituentEdges K hKD
+          (pathEdges G π p c)))
           Cc n t := by
   have he := pathMeanFlux_restrict_effective_order D G.level ρ K hKD
-    (familyLiftData D G.level p.1 c.1 ρ (pathEdges G π p c))
+    (familyLiftData D G.level p.val c.val ρ (pathEdges G π p c))
     (weakFamilyPathEdges_nil_above_stage_order G K hK π p c ρ) Cc n hn t
   rw [restrict_familyLiftData] at he
   exact he

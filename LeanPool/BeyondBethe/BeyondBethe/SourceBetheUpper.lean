@@ -77,7 +77,7 @@ theorem permanent_le_sqrtTwo_pow_mul_bethePermanent_of_positive
   have hsqrt : 0 < Real.sqrt 2 := Real.sqrt_pos.2 (by norm_num)
   have hfactor : Real.exp (n * (Real.log 2 / 2)) =
       (Real.sqrt 2) ^ n := by
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     congr 1
     rw [← Real.exp_log hsqrt, Real.log_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
   have hbethe : bethePermanent A = Real.exp (betheLogValue A) := by

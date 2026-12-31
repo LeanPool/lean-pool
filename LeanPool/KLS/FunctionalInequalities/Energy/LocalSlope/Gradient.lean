@@ -70,7 +70,7 @@ theorem apply_eq_norm_gradient
       _ = ENNReal.ofReal ‖fderiv ℝ f x‖ + ε := by
         have hadd (a : ℝ) (ha : 0 ≤ a) :
             ENNReal.ofReal (a + (ε : ℝ)) = ENNReal.ofReal a + (ε : ENNReal) := by
-          convert! ENNReal.ofReal_add ha ε.2 using 1
+          convert! ENNReal.ofReal_add ha ε.val_nonneg using 1
           simp
         exact hadd _ (by positivity)
   · unfold apply
@@ -129,7 +129,8 @@ theorem admissible_iff_memLp_gradient (hν : (ν : Measure E) ≪ m) (f : E → 
       LocallyLipschitz f ∧ MemLp f 2 (ν : Measure E) ∧ MemLp (gradient f) 2 (ν : Measure E) := by
   have hmem : MemLp (gradient f) 2 (ν : Measure E) ↔
       (∫⁻ x, (ENNReal.ofReal ‖gradient f x‖) ^ 2 ∂(ν : Measure E)) ≠ ⊤ := by
-    rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0),
+      eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)
       (Energy.Euclidean.LipschitzApproximation.aestronglyMeasurable_gradient f _)]
     simp [← ofReal_norm, lt_top_iff_ne_top]
   constructor

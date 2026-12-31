@@ -86,7 +86,7 @@ private theorem false_of_three_facets (hX : PolytopeSet X) (h4 : finrank ℝ (ve
     {C A B D : Face X} (hC : C.rank = 3) (hA : A.rank = 4) (hB : B.rank = 4) (hD : D.rank = 4)
     (hCA : C ≤ A) (hCB : C ≤ B) (hCD : C ≤ D) (hAB : A ≠ B) (hAD : A ≠ D) (hBD : B ≠ D) :
     False := by
-  have hne : X.Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hne : X.Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     rw [h0, vectorSpan_empty, finrank_bot] at h4
     exact absurd h4 (by norm_num)
   have htop : (⟨X, IsFaceOf.self hX.convex⟩ : Face X).rank = 5 := by
@@ -126,10 +126,10 @@ private theorem exists_square_le_pyramid (hX : PolytopeSet X) {Q : Face X} (hQ :
   have := hQP.finite_face
   have : Fintype {K : Face (Q : Set E) // K.rank = 3} := Fintype.ofFinite _
   set f : {K : Face (Q : Set E) // K.rank = 3} → ℤ :=
-    fun K ↦ ((extremePoints ℝ (K.1 : Set E)).ncard : ℤ) - 3 with hf
+    fun K ↦ ((extremePoints ℝ (K.val : Set E)).ncard : ℤ) - 3 with hf
   have hnonneg : ∀ K, 0 ≤ f K := fun K ↦ by
-    have := rank_le_ncard_extremePoints hQP K.1
-    have h3 := K.2
+    have := rank_le_ncard_extremePoints hQP K.val
+    have h3 := K.property
     simp only [hf]
     omega
   have hsum : ∑ K, f K = 1 := by
@@ -139,9 +139,9 @@ private theorem exists_square_le_pyramid (hX : PolytopeSet X) {Q : Face X} (hQ :
   have hle : f K ≤ ∑ K, f K :=
     Finset.single_le_sum (fun K _ ↦ hnonneg K) (Finset.mem_univ K)
   have hK1 : f K = 1 := by have := hnonneg K; omega
-  refine ⟨Q.ofFace K.1, by simpa using K.2, ?_, K.1.isFaceOf.isExtreme.subset⟩
+  refine ⟨Q.ofFace K.val, by simpa using K.property, ?_, K.val.isFaceOf.isExtreme.subset⟩
   simp only [hf] at hK1
-  change (extremePoints ℝ (K.1 : Set E)).ncard = 4
+  change (extremePoints ℝ (K.val : Set E)).ncard = 4
   omega
 
 /-- At most `Δ₂(R)` faces of rank `3` of a polytope `R` have four vertices: every face of rank `3`
@@ -194,7 +194,7 @@ private theorem exists_square_of_pyramid (hY : PolytopeSet X)
     ∃ B : Face (R : Set E), B.rank = 3 ∧ (extremePoints ℝ (B : Set E)).ncard = 4 ∧
       (B : Set E) ⊆ Q := by
   obtain ⟨C, hC, hC4, hCQ⟩ := exists_square_le_pyramid hY hQ hQS
-  have hne : X.Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hne : X.Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     rw [h0, vectorSpan_empty, finrank_bot] at hYd
     exact absurd hYd (by norm_num)
   have htop : (⟨X, IsFaceOf.self hY.convex⟩ : Face X).rank = 5 := by

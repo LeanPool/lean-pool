@@ -133,7 +133,7 @@ theorem isPreconnected_sdiff_disc (hT : IsClosedSurface T) {G Δ : Set T} (hG : 
   by_cases hemp : G \ Δ = ∅
   · rw [hemp]
     exact isPreconnected_empty
-  obtain ⟨y, hy⟩ := nonempty_iff_ne_empty.mpr hemp
+  obtain ⟨y, hy⟩ := ne_empty_iff_nonempty.mp hemp
   have hall : G \ Δ ⊆ connectedComponentIn (G \ Δ) y := by
     intro z hz
     obtain ⟨t₁, ht₁, ht₁N⟩ := key y hy

@@ -129,7 +129,7 @@ def bakryEmeryLangevinPath (W : E → ℝ) (κ : ℝ)
     (T : ℝ) (hT : 0 ≤ T) (p : E × C(Icc 0 T, E)) : C(Icc 0 T, E) where
   toFun t := bakryEmeryLangevinStateOn W κ hκ hW hc p.1 T hT p.2 t
   continuous_toFun := (bakryEmeryLangevinStateOn_spec W κ hκ hW hc p.1 T hT p.2).1.comp
-    continuous_subtype_val
+    continuous_subtypeVal
 
 /-- The selected measurable path solves the original state Volterra equation. -/
 theorem bakryEmeryLangevinPath_equation (W : E → ℝ) (κ : ℝ)
@@ -179,7 +179,7 @@ lemma bakryEmeryLangevinPath_lipschitzOn_bounded (W : E → ℝ) (κ : ℝ)
     (by
       intro s hs
       have hn := (p.2-q.2).norm_coe_le_norm (projIcc 0 T hT s)
-      simp only [ContinuousMap.sub_apply] at hn
+      simp only [sub_apply] at hn
       have hh := norm_add_le (p.1-q.1)
         (bkWeightedExtension T hT p.2 s-bkWeightedExtension T hT q.2 s)
       rw [show p.1+bkWeightedExtension T hT p.2 s-(q.1+bkWeightedExtension T hT q.2 s) =

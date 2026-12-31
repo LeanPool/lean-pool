@@ -188,8 +188,8 @@ theorem blockVecNormSum_blockGaugeUp_le_gaugeRatio (sigmaLow sigmaTop : Positive
     blockVecNormSum (blockGaugeUp (sigmaTop : ℝ) P) ≤
       Real.sqrt (2 * gaugeRatio sigmaLow sigmaTop) *
         Real.sqrt (annealedSqrtNormSq sigmaLow P) := by
-  have hLow : (0 : ℝ) < (sigmaLow : ℝ) := sigmaLow.2
-  have hTop : (0 : ℝ) < (sigmaTop : ℝ) := sigmaTop.2
+  have hLow : (0 : ℝ) < (sigmaLow : ℝ) := sigmaLow.property
+  have hTop : (0 : ℝ) < (sigmaTop : ℝ) := sigmaTop.property
   set a : ℝ := vecNorm P.1 with ha
   set b : ℝ := vecNorm P.2 with hb
   have ha0 : 0 ≤ a := vecNorm_nonneg _
@@ -292,7 +292,7 @@ theorem meshFluctuationCellIntegrand_le_closureFold [NeZero d] (M : ABKModel d)
     unfold gammaTenBesovExponent; linarith
   have hs1 : gammaTenBesovExponent < 1 := by unfold gammaTenBesovExponent; norm_num
   have hsig0 : (0 : ℝ) < (Annealed.sigmaBar M (n + (h : ℤ) - 1) : ℝ) :=
-    (Annealed.sigmaBar M (n + (h : ℤ) - 1)).2
+    (Annealed.sigmaBar M (n + (h : ℤ) - 1)).property
   have hsc : R.scale =
       recurrenceMesoScale recurrenceGapMultiplier M.gamma (n + (h : ℤ)) (h : ℤ) := by
     have := scale_eq_sub_of_mem_descendantsAtDepth hR

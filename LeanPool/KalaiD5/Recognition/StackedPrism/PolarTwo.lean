@@ -141,8 +141,8 @@ private theorem card_polarPairsOn_le (hQ : PolytopeSet Q)
   have hV : Finite (extremePoints ℝ Q) := hQ.extremePoints_finite.to_subtype
   have hfin : Finite {p : V × V // p.1 ∈ extremePoints ℝ Q ∧ p.2 ∈ extremePoints ℝ Q ∧
       p.1 ≠ p.2 ∧ {l | p.1 ∉ G l} ∩ {l | p.2 ∉ G l} = ↑J} :=
-    Finite.of_injective (fun p ↦ ((⟨p.1.1, p.2.1⟩ : extremePoints ℝ Q),
-        (⟨p.1.2, p.2.2.1⟩ : extremePoints ℝ Q)))
+    Finite.of_injective (fun p ↦ ((⟨p.val.1, p.property.1⟩ : extremePoints ℝ Q),
+        (⟨p.val.2, p.property.2.1⟩ : extremePoints ℝ Q)))
       fun p p' h ↦ Subtype.ext (Prod.ext (congrArg (fun x ↦ (x.1 : V)) h)
         (congrArg (fun x ↦ (x.2 : V)) h))
   have hs : ∀ q ∈ polarPairsOn J, q.1 ≠ q.2 ∧
@@ -150,13 +150,13 @@ private theorem card_polarPairsOn_le (hQ : PolytopeSet Q)
     simpa [polarPairsOn] using hq
   rw [← Nat.card_eq_finsetCard]
   refine Nat.card_le_card_of_injective
-    (fun q ↦ ⟨((ev q.1.1 : V), (ev q.1.2 : V)), (ev q.1.1).2, (ev q.1.2).2,
-      fun h ↦ (hs q.1 q.2).1 (ev.injective (Subtype.ext h)), Set.ext fun u ↦ by
+    (fun q ↦ ⟨((ev q.val.1 : V), (ev q.val.2 : V)), (ev q.val.1).property, (ev q.val.2).property,
+      fun h ↦ (hs q.val q.property).1 (ev.injective (Subtype.ext h)), Set.ext fun u ↦ by
         simp only [mem_inter_iff, mem_ofPred_eq, hinc, Finset.mem_coe]
-        exact (hs q.1 q.2).2 u⟩) ?_
+        exact (hs q.val q.property).2 u⟩) ?_
   intro q q' h
-  have h1 : (ev q.1.1 : V) = ev q'.1.1 := congrArg (fun x ↦ x.1.1) h
-  have h2 : (ev q.1.2 : V) = ev q'.1.2 := congrArg (fun x ↦ x.1.2) h
+  have h1 : (ev q.val.1 : V) = ev q'.val.1 := congrArg (fun x ↦ x.val.1) h
+  have h2 : (ev q.val.2 : V) = ev q'.val.2 := congrArg (fun x ↦ x.val.2) h
   exact Subtype.ext (Prod.ext (ev.injective (Subtype.ext h1)) (ev.injective (Subtype.ext h2)))
 
 variable {W : Type*} [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
@@ -190,7 +190,7 @@ theorem twenty_eight_le_natCard_isStrictlyAntipodal_polar_of_stackedPrism_two {F
   -- every missing set is a minimal positive circuit of the coordinate normals
   have hmin : ∀ k, Minimal (IsPosCircuit γ) {u | ¬ stackedPrismInc 1 u k} := fun k ↦
     (minimal_isPosCircuit_depCoord_iff e hQ h0Q _).2
-      ⟨ev k, (ev k).2, Set.ext fun u ↦ (hinc' k u).not.symm⟩
+      ⟨ev k, (ev k).property, Set.ext fun u ↦ (hinc' k u).not.symm⟩
   have hS : ∀ t : Fin 4, IsPosCircuit γ {some (.inl t), some (.inr 0), some (.inr 1)} :=
     fun t ↦ by
       have := (hmin (some (true, t))).prop

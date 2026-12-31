@@ -49,7 +49,7 @@ private theorem exploration_continuous_cellDist {m M n : ℝ} {ρ : Pt 1 → ℝ
       ((strip_eq_set n) ▸ hz) ((strip_eq_set n) ▸ x.property.2)
   simp_rw [he]
   exact (Measurability.lipschitzWith_passageTime hα hb).continuous.comp
-    (continuous_const.prodMk continuous_subtype_val)
+    (continuous_const.prodMk continuous_subtypeVal)
 
 theorem exploration_cellTime_attain {m M n : ℝ} {ρ : Pt 1 → ℝ} (hρ : DensityBounds m M ρ)
     (z : Pt 1) (hz : z ∈ strip n) {i : ℤ × ℤ} (hi : relevantCell n i) :

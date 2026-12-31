@@ -49,7 +49,7 @@ structure IsGaExtension {A B : Type u} [CommRing A] [HopfAlgebra k A] [CommRing 
   faithfullyFlat : (i : B →+* A).FaithfullyFlat
   surjective : Function.Surjective q
   ker_eq : RingHom.ker (q : A →+* SymmetricAlgebra k k) =
-    (RingHom.ker (Bialgebra.counitAlgHom k B)).map (i : B →+* A)
+    (RingHom.ker (Bialgebra.counitAlgHom k B : B →+* k)).map (i : B →+* A)
 
 /-- The Hopf algebras of the successive extensions of groups `𝔾_a`: the smallest class which
 contains the trivial group, is stable under isomorphisms, and contains `Spec A` if there is an
@@ -287,19 +287,19 @@ theorem isDomain_of_connectedSpace [IsAlgClosed k] [Algebra.FiniteType k A] [IsR
     exact (hT.1 hq).1 (le_antisymm hqp (hp.2 ⟨(hT.1 hq).2.isPrime, bot_le⟩ hqp)))
   obtain ⟨y, -, hyf⟩ := exists_algHom_apply_ne_zero_of_notMem_radical (k := k) (K := k) p
     (hprime.radical.symm ▸ hfp)
-  have hy (q : Ideal A) (hq : q ∈ minimalPrimes A) (h : q ≤ RingHom.ker y) : q = p := by
+  have hy (q : Ideal A) (hq : q ∈ minimalPrimes A) (h : q ≤ RingHom.ker (y : A →+* k)) : q = p := by
     by_contra hqp
     exact hyf (h (Finset.inf_le (f := id) (hT.2 ⟨hqp, hq⟩) hf))
   -- by translation, this holds for all points
-  have hx (x : A →ₐ[k] k) (q : Ideal A) (hq : q ∈ minimalPrimes A) (h : q ≤ RingHom.ker x)
-      (h' : p ≤ RingHom.ker x) : q = p := by
-    let τ := HopfAlgebra.rightTranslationAlgEquiv ((WithConv.toConv x)⁻¹ * WithConv.toConv y)
+  have hx (x : A →ₐ[k] k) (q : Ideal A) (hq : q ∈ minimalPrimes A)
+      (h : q ≤ RingHom.ker (x : A →+* k)) (h' : p ≤ RingHom.ker (x : A →+* k)) : q = p := by
+    let τ := HopfAlgebra.rightTranslationAlgAut ((WithConv.toConv x)⁻¹ * WithConv.toConv y)
     have hτ (a : A) : x (τ a) = y a := by
       refine (congrArg x (DFunLike.congr_fun
-        (HopfAlgebra.rightTranslationAlgEquiv_toAlgHom _) a)).trans
+        (HopfAlgebra.rightTranslationAlgAut_toAlgHom _) a)).trans
         ((HopfAlgebra.ofConv_rightTranslationAlgHom (WithConv.toConv x) _ a).trans ?_)
       rw [mul_inv_cancel_left]
-    have h1 (q : Ideal A) (hq : q ∈ minimalPrimes A) (h : q ≤ RingHom.ker x) :
+    have h1 (q : Ideal A) (hq : q ∈ minimalPrimes A) (h : q ≤ RingHom.ker (x : A →+* k)) :
         q.comap (τ : A →+* A) = p := by
       refine hy _ ?_ fun a ha ↦ (hτ a).symm.trans (h ha)
       have := Ideal.minimalPrimes_comap_of_surjective (f := (τ : A →+* A)) τ.surjective hq

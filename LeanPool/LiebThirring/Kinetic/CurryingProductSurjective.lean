@@ -56,6 +56,7 @@ theorem l2CurryLinearIsometry_surjective : Function.Surjective
       rw [lintegral_indicator hA, setLIntegral_const]
       exact mul_comm _ _
     have hFLp : MemLp F 2 (μ.prod ν) := by
+      rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
       apply (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
         (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)
         hFsm.aestronglyMeasurable).mpr

@@ -688,8 +688,8 @@ theorem rd_cj_reps5 {X : Ctx (groupSig D)} (hO : MeetsContractOn DV deriveOps X.
     have hcl' := hcllt c hc
     rw [rebaseHom_ge hn hstr hw hbs hGb g (show n ≤ u.val by omega)]
     refine List.mem_map.2 ⟨_, ?_, rfl⟩
-    have hgc := (dv_labJU_equivar hS hJv hK g.2 hu₀ hu₀N _).2 ⟨c, hc, rfl⟩
-    have hgu₀ : (g.1 ⟨u₀, hu₀N⟩).val ∈ O := hS.oinv g.1 g.2 ⟨u₀, hu₀N⟩ hu₀
+    have hgc := (dv_labJU_equivar hS hJv hK g.property hu₀ hu₀N _).2 ⟨c, hc, rfl⟩
+    have hgu₀ : (g.val ⟨u₀, hu₀N⟩).val ∈ O := hS.oinv g.val g.property ⟨u₀, hu₀N⟩ hu₀
     rw [show u.val - n = c by omega]
     refine (hconst _ hgu₀ _ ?_).1 hgc
     exact ((dv_mem_labJU hS hJv hgu₀ _).1 hgc).1
@@ -934,7 +934,7 @@ theorem rd_sem3 (hO : MeetsContractOn DV rdOps X.O)
     (hinv : IsInvariant (GensData.denote N' gs') ((WinData.ofPoints N' O).denote N'))
     (hiso : ∃ θ : ↥(GensData.denote N₁ Rgs) ≃* ↥(GensData.denote N' gs'),
       ∀ (g : ↥(GensData.denote N₁ Rgs)) (j : ℕ) (hj : j < N₁) (hj' : j < N'), j < n →
-        ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.1 ⟨j, hj⟩).val)
+        ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.val ⟨j, hj⟩).val)
     (hhint : ∀ wO : WinData, (∀ i ∈ wO.1, i ∈ O) → wO.1 ≠ [] →
       IsInvariant (GensData.denote N₁ Rgs) (wO.denote N₁) → HintValid n N' gs' wO L')
     (hN₁ : N₁ ≤ N) (hRs : Rgs.length ≤ sIn) (hgs' : gs'.length ≤ sIn)
@@ -1043,7 +1043,7 @@ string positions `[0, n)` and `K` keeps its base invariant, so does `P`. -/
 theorem rd_base_inv_of_iso {N N' n : ℕ} {K : Subgroup (Perm (Fin N))}
     {P : Subgroup (Perm (Fin N'))} (θ : ↥K ≃* ↥P)
     (hθ : ∀ (g : ↥K) (j : ℕ) (hj : j < N) (hj' : j < N'), j < n →
-      ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.1 ⟨j, hj⟩).val)
+      ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.val ⟨j, hj⟩).val)
     (hK : IsInvariant K (baseSet n N)) (hn : n ≤ N) : IsInvariant P (baseSet n N') := by
   intro p hp u hu
   change n ≤ u.val at hu
@@ -1052,7 +1052,7 @@ theorem rd_base_inv_of_iso {N N' n : ℕ} {K : Subgroup (Perm (Fin N))}
   have hlt' : (p u).val < n := Nat.lt_of_not_le hlt
   set j := (p u).val with hj
   have hjN : j < N := by omega
-  have hjN' : j < N' := (p u).2
+  have hjN' : j < N' := (p u).isLt
   set g := θ.symm ⟨p⁻¹, P.inv_mem hp⟩ with hg
   have e := hθ g j hjN hjN' hlt'
   have h1 : ((θ g : ↥P) : Perm (Fin N')) = p⁻¹ := by
@@ -1062,8 +1062,8 @@ theorem rd_base_inv_of_iso {N N' n : ℕ} {K : Subgroup (Perm (Fin N))}
     rw [this]
     exact p.symm_apply_apply u
   rw [h1, h2] at e
-  have hs := isInvariant_strSet hK g.1 g.2 ⟨j, hjN⟩ hlt'
-  change (g.1 ⟨j, hjN⟩).val < n at hs
+  have hs := isInvariant_strSet hK g.val g.property ⟨j, hjN⟩ hlt'
+  change (g.val ⟨j, hjN⟩).val < n at hs
   omega
 
 /-- **Tag `5`** (the Johnson fallback): through the group `P` re-based onto the cells, a branch
@@ -1084,7 +1084,7 @@ theorem rd_sem5 (hO : MeetsContractOn DV rdOps X.O)
     (hPinv : IsInvariant (GensData.denote N' Pgs) ((WinData.ofPoints N' O).denote N'))
     (hPiso : ∃ θ : ↥(GensData.denote N gs) ≃* ↥(GensData.denote N' Pgs),
       ∀ (g : ↥(GensData.denote N gs)) (j : ℕ) (hj : j < N) (hj' : j < N'), j < n →
-        ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.1 ⟨j, hj⟩).val)
+        ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.val ⟨j, hj⟩).val)
     (hR : GroupValid DV N' Rgs Rd) (hRP : GensData.denote N' Rgs ≤ GensData.denote N' Pgs)
     (hreps : ∀ r ∈ reps, PermData.Valid N' r)
     (hcov : IsLeftCover (GensData.denote N' Pgs) (GensData.denote N' Rgs)

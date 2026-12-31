@@ -1,0 +1,56 @@
+slug: c19-jeans-instability
+title: Density instability and the cold-wave Jeans cutoff on a cubic lattice
+summary: >-
+  On a prepared polarized orbit of the exact centered two-field cubic-lattice
+  update, the density first variation grows for a longer ripple and oscillates
+  for a shorter ripple. A polynomial characterizes the real growing branch.
+  In the weak-occupation limit, the rescaled temporal parameters of exact roots
+  can approach the cold coherent-wave Jeans dispersion at nonzero resolved axis
+  wave numbers.
+branch: mathematical physics
+entry_module: LeanPool.C19JeansInstability
+authors:
+- G. D. Partin
+source:
+  title: LeanJeansDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanJeansDerivation/tree/2e951cf3c679f26bfd233023913093be4ff5c7f7
+  github_repo: gpartin/LeanJeansDerivation
+  commit: 2e951cf3c679f26bfd233023913093be4ff5c7f7
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  G. D. Partin directed the choice and scope of the investigation.
+  AI assistants wrote the Lean implementation and downstream port.
+main_declarations:
+- C19Jeans.native_jeans_pair
+- C19Jeans.unstable_below_unique_cutoff
+- C19Jeans.resolved_occupied_roots_close
+- C19Jeans.standard_wave_form
+main_results:
+- declaration: C19Jeans.native_jeans_pair
+  informal: On one exact orbit of a periodic 12 × 12 × 12 lattice, the longer density
+    ripple grows and the shorter density ripple oscillates with bounded amplitude.
+- declaration: C19Jeans.unstable_below_unique_cutoff
+  informal: On an admissible occupied background with well slope below one,
+    the determinant has a positive real temporal root exactly when the positive
+    spatial stencil symbol is below the unique positive cutoff.
+- declaration: C19Jeans.resolved_occupied_roots_close
+  informal: For each nonzero resolved axis wave number and each positive tolerance,
+    all sufficiently weak occupations in the admissible family have an exact centered
+    determinant root whose temporal parameter, divided by the squared matter amplitude,
+    lies within that tolerance of the cold-wave spectral parameter.
+- declaration: C19Jeans.standard_wave_form
+  informal: The limiting squared frequency is (48/361) ξ⁴ − 4/3 at resolved axis wave
+    number ξ.
+tags:
+- mathematical-physics
+- continuum-limit
+- difference-equations
+- spectral-theory
+msc:
+- 37M05
+- 39A30
+- 35Q55

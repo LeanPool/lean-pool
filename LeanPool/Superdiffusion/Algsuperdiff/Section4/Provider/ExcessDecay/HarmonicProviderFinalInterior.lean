@@ -236,12 +236,12 @@ theorem exists_interiorClause_anchorShape (d : ℕ) :
       exact Algsuperdiff.Section4.Support.fluxCorrectedErrorRepresentative_nonneg _ _ _ _ _
     · refine mul_nonneg (mul_nonneg (mul_nonneg hCpos.le (Real.rpow_nonneg hs.le _)) ?_)
         (Real.rpow_nonneg (by norm_num) _)
-      exact inv_nonneg.mpr (Annealed.sigmaBar M n).2.le
+      exact inv_nonneg.mpr (Annealed.sigmaBar M n).property.le
     · refine hreal.trans ?_
       refine interior_constant_absorb hCfin.le (Real.rpow_nonneg hs.le _)
         (Algsuperdiff.Section4.Support.fluxCorrectedErrorRepresentative_nonneg _ _ _ _ _)
         ENNReal.toReal_nonneg (Real.rpow_nonneg hs.le _)
-        (inv_nonneg.mpr (Annealed.sigmaBar M n).2.le) (Real.rpow_nonneg (by norm_num) _)
+        (inv_nonneg.mpr (Annealed.sigmaBar M n).property.le) (Real.rpow_nonneg (by norm_num) _)
         ENNReal.toReal_nonneg hratio hfin1 hle4
   · filter_upwards with omega
     intro u _hdat _g _hsol _hgL2 _hgW _hhW _v _w _hharm _hval _hgrad hgate

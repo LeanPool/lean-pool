@@ -43,7 +43,7 @@ theorem regLocal_point_sub_eq_pt2 (x y : Vertex 1) :
 
 theorem regLocal_norm_eq_slope (μ : PtNorm 1) (x y : Vertex 1)
     (h : 0 < (y.1 : ℝ) - (x.1 : ℝ)) :
-    μ.1 (point y - point x) = ((y.1 : ℝ) - (x.1 : ℝ)) *
+    μ.val (point y - point x) = ((y.1 : ℝ) - (x.1 : ℝ)) *
       slopeCost μ (((y.2 0 : ℝ) - (x.2 0 : ℝ)) / ((y.1 : ℝ) - (x.1 : ℝ))) := by
   rw [regLocal_point_sub_eq_pt2]
   let n : ℝ := (y.1 : ℝ) - (x.1 : ℝ)
@@ -54,7 +54,7 @@ theorem regLocal_norm_eq_slope (μ : PtNorm 1) (x y : Vertex 1)
       apply Prod.ext <;> rfl
     rw [← hprod, mul_one]
     rw [mul_div_cancel₀ _ (ne_of_gt h)]
-  change μ.1 (pt2 n d) = n * slopeCost μ (d / n)
+  change μ.val (pt2 n d) = n * slopeCost μ (d / n)
   rw [he, map_smul_eq_mul, Real.norm_eq_abs, abs_of_pos h]
   rfl
 
@@ -76,7 +76,7 @@ private theorem regLocal_short_pair (F : Measure ℝ≥0) [IsProbabilityMeasure 
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (L : ℝ) (hL : 0 ≤ L) :
     ∃ B : ℝ, 0 < B ∧ ∀ x y : Vertex 1, x ≠ y → ‖point y - point x‖ ≤ L →
       ∀ v : ℝ, 1 ≤ v →
-        P {ω | B * v ^ 2 < |(passageTime ω x y : ℝ) - μ.1 (point y - point x)|} ≤
+        P {ω | B * v ^ 2 < |(passageTime ω x y : ℝ) - μ.val (point y - point x)|} ≤
           ENNReal.ofReal (Real.exp (-v)) := by
   obtain ⟨C, hC, htail⟩ := measure_abs_passageTime_sub_integral_gt_le F hW
   obtain ⟨K, hK, hmean⟩ := integral_passageTime_sub_timeConstant_bounds F hW
@@ -86,7 +86,7 @@ private theorem regLocal_short_pair (F : Measure ℝ≥0) [IsProbabilityMeasure 
   let R := ‖point y - point x‖
   let E := ∫ ω, (passageTime ω x y : ℝ) ∂P
   obtain ⟨hlo, hhi⟩ := hmean P hP μ hμ x y hxy
-  have hm : |E - μ.1 (point y - point x)| ≤ K * Real.sqrt L * Real.log (2 + L) := by
+  have hm : |E - μ.val (point y - point x)| ≤ K * Real.sqrt L * Real.log (2 + L) := by
     rw [abs_of_nonneg (sub_nonneg.mpr hlo)]
     refine (sub_le_iff_le_add'.2 hhi).trans ?_
     have hlog : 0 ≤ Real.log (2 + R) := Real.log_nonneg (by dsimp [R]; linarith [norm_nonneg (point
@@ -102,8 +102,8 @@ private theorem regLocal_short_pair (F : Measure ℝ≥0) [IsProbabilityMeasure 
   refine (measure_mono ?_).trans (htail P hP x y hxy v hv)
   intro ω hω
   change _ < |(passageTime ω x y : ℝ) - E|
-  change _ < |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| at hω
-  have htriangle := abs_sub_le (passageTime ω x y : ℝ) E (μ.1 (point y - point x))
+  change _ < |(passageTime ω x y : ℝ) - μ.val (point y - point x)| at hω
+  have htriangle := abs_sub_le (passageTime ω x y : ℝ) E (μ.val (point y - point x))
   have hconc : C * (Real.sqrt (R * v) + v) ≤ C * (Real.sqrt L + 1) * v ^ 2 := by
     calc _ ≤ C * (Real.sqrt L * v + v) := by gcongr
       _ = C * (Real.sqrt L + 1) * v := by ring
@@ -155,7 +155,7 @@ theorem reg_measure_point_test_of_atom_lt_half_of_inputs
       ∀ v : ℝ, 1 ≤ v →
         let Q := scaleR μ m t
         P {ω | C * v ^ 2 * (r ^ (1 / 10 : ℝ) + Real.sqrt (|regTransverse t x y| / Q ^ 2)) * Q <
-          |(passageTime ω x y : ℝ) - μ.1 (point y - point x)|} ≤ ENNReal.ofReal (Real.exp (-v)) :=
+          |(passageTime ω x y : ℝ) - μ.val (point y - point x)|} ≤ ENNReal.ofReal (Real.exp (-v)) :=
             by
   obtain ⟨c, K, ξ, hc, _, _, _, hscale⟩ :=
     h_reg_scaleR_bounds_wide_chart F hexp hatom P hP μ hμ
@@ -206,7 +206,7 @@ theorem reg_measure_point_test_of_atom_lt_half_of_inputs
           le_mul_of_one_le_right hc.le h₄
       _ = r ^ (1 / 10 : ℝ) * (c * (m : ℝ) ^ (1 / 10 : ℝ)) := by ring
       _ ≤ _ := h₃
-  have hnorm : μ.1 (point y - point x) = n * slopeCost μ u := by
+  have hnorm : μ.val (point y - point x) = n * slopeCost μ u := by
     rw [regLocal_norm_eq_slope μ x y hdx, ← hmr, ← hnR, ← hz]
   have hv₀ : 0 ≤ v ^ 2 := sq_nonneg _
   by_cases hlarge : n₀ ≤ n
@@ -303,7 +303,7 @@ theorem reg_measure_point_test_of_atom_lt_half_of_inputs
       exact hnorm'.trans (mul_le_mul_of_nonneg_left hn₀ (by norm_num))
     refine (measure_mono ?_).trans (hshort x y hxy hlen v hv)
     intro ω hω
-    change _ < |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| at hω ⊢
+    change _ < |(passageTime ω x y : ℝ) - μ.val (point y - point x)| at hω ⊢
     apply lt_of_le_of_lt _ hω
     calc B * v ^ 2 = (B / c) * v ^ 2 * c := by field_simp
       _ ≤ A * v ^ 2 * (r ^ (1 / 10 : ℝ) * q) := by

@@ -65,9 +65,9 @@ theorem corSavings_exists_rounded_block
     ∃ L : ℝ, 0 < L ∧ ∀ (k : ℤ), |k| ≤ 1 → ∀ z : {z : Vertex 1 // z ≠ 0},
       ∀ n : ℕ+, 8 ≤ n.val → ∃ w : Vertex 1,
         (n.val : ℝ) / 4 ≤ ‖point w‖ ∧ ‖point w‖ ≤ 4 * (n.val : ℝ) ∧
-        μ.1 (point w) ≤ (n.val : ℝ) / corRadius k z.1 * μ.1 (point z.1) + L ∧
+        μ.val (point w) ≤ (n.val : ℝ) / corRadius k z.val * μ.val (point z.val) + L ∧
         (2 : ℝ≥0∞)⁻¹ ≤ P (corFreeEvent 0
-          (n.val • z.1 - corRadius k z.1 • w) ((corRadius k z.1 : ℝ) * L)) := by
+          (n.val • z.val - corRadius k z.val • w) ((corRadius k z.val : ℝ) * L)) := by
   obtain ⟨b, hb, hmoment⟩ := hexp
   have hI := integrable_coe_of_exp hb hmoment
   have hT := IsIIDWeights.measurePreserving_translate hP
@@ -76,33 +76,33 @@ theorem corSavings_exists_rounded_block
   have hmean₀ := weightMean_nonneg F
   have hL : 0 < L := by dsimp [L]; linarith
   refine ⟨L, hL, fun k hk z n hn => ?_⟩
-  let r := corRadius k z.1
-  have hr : 0 < r := corRadius_pos k z.2
+  let r := corRadius k z.val
+  have hr : 0 < r := corRadius_pos k z.property
   have hr' : 0 < (r : ℝ) := by exact_mod_cast hr
   have hn' : 8 ≤ (n.val : ℝ) := by exact_mod_cast hn
-  obtain ⟨w, hw⟩ := corSavings_round_length n.val r hr z.1
-  let q := n.val • z.1 - r • w
-  have he : point q = (n.val : ℝ) • point z.1 - (r : ℝ) • point w := by
+  obtain ⟨w, hw⟩ := corSavings_round_length n.val r hr z.val
+  let q := n.val • z.val - r • w
+  have he : point q = (n.val : ℝ) • point z.val - (r : ℝ) • point w := by
     simp only [q, point_sub, point_nsmul]
   have hq : ‖point q‖ ≤ 2 * (r : ℝ) := by
     obtain ⟨p, _, hp⟩ := exists_isPath_length_eq_l1Dist 0 q
     have hh := norm_point_sub_le_length p
     rw [point_zero, zero_sub, norm_neg, hp] at hh
     exact hh.trans (by exact_mod_cast hw)
-  have hlo : (r : ℝ) ≤ 2 * ‖point z.1‖ := by
-    have hf := stripCompare_abs_fst_le_norm (point z.1)
-    have hg := stripCompare_abs_snd_le_norm (point z.1)
+  have hlo : (r : ℝ) ≤ 2 * ‖point z.val‖ := by
+    have hf := stripCompare_abs_fst_le_norm (point z.val)
+    have hg := stripCompare_abs_snd_le_norm (point z.val)
     have hk' : |(k : ℝ)| ≤ 1 := by exact_mod_cast hk
     rw [← corPointRadius_point]
     apply max_le
     · refine (abs_add_le ..).trans ?_
       rw [abs_mul]
-      have h := mul_le_of_le_one_left (abs_nonneg ((point z.1).snd 0)) hk'
+      have h := mul_le_of_le_one_left (abs_nonneg ((point z.val).snd 0)) hk'
       linarith only [h, hf, hg]
-    · linarith only [hg, norm_nonneg (point z.1)]
-  have hhi := corRate_norm_point_le_radius hk z.1
-  have hdiff := norm_sub_norm_le ((n.val : ℝ) • point z.1) ((r : ℝ) • point w)
-  have hdiff' := norm_sub_norm_le ((r : ℝ) • point w) ((n.val : ℝ) • point z.1)
+    · linarith only [hg, norm_nonneg (point z.val)]
+  have hhi := corRate_norm_point_le_radius hk z.val
+  have hdiff := norm_sub_norm_le ((n.val : ℝ) • point z.val) ((r : ℝ) • point w)
+  have hdiff' := norm_sub_norm_le ((r : ℝ) • point w) ((n.val : ℝ) • point z.val)
   rw [← he] at hdiff
   rw [norm_sub_rev, ← he] at hdiff'
   simp only [norm_smul, Real.norm_natCast] at hdiff hdiff'
@@ -119,12 +119,12 @@ theorem corSavings_exists_rounded_block
   have hmean : meanTime P q ≤ 2 * (r : ℝ) * weightMean F :=
     hm.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast hw) hmean₀)
   have hμq := (le_meanTime hT hpass hμ q).trans hmean
-  have hμd := μ.1.norm_sub_map_le_sub ((n.val : ℝ) • point z.1) ((r : ℝ) • point w)
+  have hμd := μ.val.norm_sub_map_le_sub ((n.val : ℝ) • point z.val) ((r : ℝ) • point w)
   rw [← he, map_smul_eq_mul, map_smul_eq_mul, Real.norm_natCast, Real.norm_natCast] at hμd
-  have hμw : μ.1 (point w) ≤ (n.val : ℝ) / r * μ.1 (point z.1) + L := by
+  have hμw : μ.val (point w) ≤ (n.val : ℝ) / r * μ.val (point z.val) + L := by
     apply le_of_mul_le_mul_left _ hr'
-    have hh : (r : ℝ) * ((n.val : ℝ) / r * μ.1 (point z.1) + L) =
-        n.val * μ.1 (point z.1) + r * L := by field_simp
+    have hh : (r : ℝ) * ((n.val : ℝ) / r * μ.val (point z.val) + L) =
+        n.val * μ.val (point z.val) + r * L := by field_simp
     rw [hh]
     have hdiffμ := (neg_le_abs _).trans (hμd.trans hμq)
     dsimp only [L]

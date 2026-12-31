@@ -166,7 +166,7 @@ variable {V : Type} [DecidableEq V]
 theorem prod_updateFinset (h : V → ℝ → ℂ) (A : Finset V) (α₀ : V → ℝ) (y : ↥A → ℝ) :
     ∏ w ∈ A, h w (updateFinset α₀ A y w) = ∏ i : ↥A, h i (y i) := by
   rw [← Finset.prod_coe_sort]
-  exact Finset.prod_congr rfl fun i _ => by simp [updateFinset, i.2]
+  exact Finset.prod_congr rfl fun i _ => by simp [updateFinset, i.property]
 
 theorem mInt_prod {A : Finset V} {h : V → ℝ → ℂ} (hh : ∀ w, Integrable (h w)) (α₀ : V → ℝ) :
     MInt A (fun α => ∏ w ∈ A, h w (α w)) α₀ := by

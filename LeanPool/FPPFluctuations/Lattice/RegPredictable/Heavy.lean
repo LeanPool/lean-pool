@@ -33,7 +33,7 @@ theorem reg_measurableSet_heavyEvent {u z : Vertex 1}
     (v : ℝ≥0) (e : Edge 1) : MeasurableSet (regHeavyEvent γ v e) := by
   let W := {w : (latticeGraph 1).Walk u z | e ∈ walkEdgeFinset w}
   have heq : regHeavyEvent γ v e =
-      (⋃ w : W, {ω | γ ω = w.1}) ∩ {ω | v ≤ ω e} := by
+      (⋃ w : W, {ω | γ ω = w.val}) ∩ {ω | v ≤ ω e} := by
     ext ω
     simp only [regHeavyEvent, mem_ofPred_eq, mem_inter_iff, mem_iUnion, Subtype.exists, W]
     constructor
@@ -41,7 +41,7 @@ theorem reg_measurableSet_heavyEvent {u z : Vertex 1}
     · rintro ⟨⟨w, hw, heq⟩, hv⟩
       exact ⟨heq.symm ▸ hw, hv⟩
   rw [heq]
-  exact (MeasurableSet.iUnion fun w : W => hγ w.1).inter
+  exact (MeasurableSet.iUnion fun w : W => hγ w.val).inter
     (measurableSet_le measurable_const (measurable_pi_apply e))
 
 theorem reg_heavyIn_eq_sum_indicator {u z : Vertex 1}

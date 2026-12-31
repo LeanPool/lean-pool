@@ -152,7 +152,7 @@ private theorem identify_strong_sobolev_limit (hb : Bornology.IsBounded (Ω : Se
   let z₀ := WithLp.toLp sr (hu.toLp u, hG.toLp H)
   have hz (j : ℕ) : z j ∈ sobolevSubmodule Ω s := by
     change HasWeakGradient Ω (⇑((hv j).toLp (v j))) (fun x i => (hg j).toLp (g j) x i)
-    refine hasWeakGradient_congr_of_aeEq (U j).2 (hv j).coeFn_toLp.symm ?_
+    refine hasWeakGradient_congr_of_aeEq (U j).property (hv j).coeFn_toLp.symm ?_
     filter_upwards [(hg j).coeFn_toLp] with x hx
     exact congrArg WithLp.ofLp hx.symm
   have hV := (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' v hv u hu).2 hval
@@ -203,7 +203,8 @@ private theorem strong_gradient_convergence (hb : Bornology.IsBounded (Ω : Set 
   have hn (j : ℕ) (x : X) : len (ξ j x - G x) = ‖(U j).grad x - G' x‖ := by
     rw [← norm_toLp_eq_len, WithLp.toLp_sub]
   refine ⟨?_, hStrong.congr fun j => ?_⟩
-  · rw [memLp_iff, ← eLpNorm_norm _ hG'm]
+  · rw [memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (by linarith)),
+      ← eLpNorm_norm _ hG'm]
     simpa only [G', norm_toLp_eq_len] using hGm.2.eLpNorm_lt_top
   · simp only [hn]
     exact eLpNorm_norm _ ((Lp.aestronglyMeasurable (U j).grad).sub hG'm)

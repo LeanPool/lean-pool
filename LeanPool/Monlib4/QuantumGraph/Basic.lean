@@ -224,7 +224,7 @@ theorem QuantumSet.comm_op_modAut_map_comul_one_eq_Psi (r : ℝ) (f : A →ₗ[�
     nth_rw 2 [← LinearMap.id_apply (R := ℂ) x]
     revert x
     rw [← LinearMap.ext_iff, TensorProduct.ext_iff']
-    simp_all only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    simp_all only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       LinearEquiv.trans_apply, TensorProduct.comm_tmul, LinearEquiv.TensorProduct.map_apply,
       TensorProduct.map_tmul, unop_apply, op_apply, MulOpposite.op_unop, MulOpposite.unop_op,
       LinearMap.id_coe, id_eq, implies_true]
@@ -284,12 +284,12 @@ lemma isReal_iff_Psi_isSelfAdjoint (f : A →ₗ[ℂ] B) :
 
 theorem real_Upsilon_toBimodule {f : A →ₗ[ℂ] B} (gns₁ : hA.k = 0)
   (gns₂ : hB.k = 0) :
-  (Upsilon f.real).toIsBimoduleMap.1
+  (Upsilon f.real).toIsBimoduleMap.val
     = LinearMap.adjoint
-      (Upsilon f).toIsBimoduleMap.1 := by
+      (Upsilon f).toIsBimoduleMap.val := by
   have : ∀ (a : B) (b : A),
-    (Upsilon (rankOne ℂ a b).toLinearMap.real).toIsBimoduleMap.1
-    = LinearMap.adjoint (Upsilon (rankOne ℂ a b).toLinearMap).toIsBimoduleMap.1 := by
+    (Upsilon (rankOne ℂ a b).toLinearMap.real).toIsBimoduleMap.val
+    = LinearMap.adjoint (Upsilon (rankOne ℂ a b).toLinearMap).toIsBimoduleMap.val := by
     intro a b
     simp_rw [Upsilon_rankOne, LinearEquiv.trans_apply, QuantumSet.Psi_apply,
       rankOne_real, QuantumSet.PsiToFun_apply,
@@ -301,7 +301,8 @@ theorem real_Upsilon_toBimodule {f : A →ₗ[ℂ] B} (gns₁ : hA.k = 0)
       rmul_adjoint, QuantumSet.modAut_star, QuantumSet.modAut_apply_modAut,
       lmul_adjoint,]
     simp_all only [zero_add, mul_zero, neg_zero, zero_sub, neg_neg, neg_add_cancel,
-      starAlgebra.modAut_zero, star_star, AlgEquiv.one_apply, LinearEquiv.coe_coe, unop_apply,
+      starAlgebra.modAut_zero, star_star, AlgEquiv.one_apply, LinearEquiv.coe_toLinearMap,
+          unop_apply,
       MulOpposite.unop_op, op_apply, MulOpposite.op_star, MulOpposite.unop_star]
   obtain ⟨α, β, rfl⟩ := LinearMap.exists_sum_rankOne f
   simp only [map_sum, LinearMap.real_sum, Submodule.coe_sum, this]
@@ -318,7 +319,7 @@ class schurProjection (f : A →ₗ[ℂ] B) :
 theorem Coalgebra.comul_mul_of_gns (gns : k A = 0) (a b : A) :
   Coalgebra.comul (R := ℂ) (a * b) = ∑ i, (a * onb i) ⊗ₜ[ℂ] (star (onb i) * b) := by
   calc (Coalgebra.comul (R := ℂ) ∘ₗ LinearMap.mul' ℂ A) (a ⊗ₜ b)
-    = (PhiMap (LinearMap.id : A →ₗ[ℂ] A)).1 (a ⊗ₜ b) := by
+    = (PhiMap (LinearMap.id : A →ₗ[ℂ] A)).val (a ⊗ₜ b) := by
         congr
         simp_rw [PhiMap_apply, TensorProduct.toIsBimoduleMap_apply_coe,
           rmulMapLmul_apply_Upsilon_eq, LinearMap.lTensor_id,
@@ -551,7 +552,7 @@ class QuantumGraph.Real (A : Type*) [starAlgebra A] [hA : QuantumSet A] [Coalgeb
 theorem QuantumGraph.real_iff {A : Type*} [starAlgebra A] [QuantumSet A] [CoalgebraStruct ℂ A]
     {f : A →ₗ[ℂ] A} :
   QuantumGraph.Real A f ↔ f •ₛ f = f ∧ LinearMap.IsReal f :=
-⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
+⟨fun h => ⟨h.isIdempotentElem, h.isReal⟩, fun h => ⟨h.1, h.2⟩⟩
 
 theorem quantumGraphReal_iff_schurProjection {f : A →ₗ[ℂ] A} :
   QuantumGraph.Real A f ↔ schurProjection f :=
@@ -567,15 +568,15 @@ theorem quantumGraphReal_iff_Psi_isIdempotentElem_and_isSelfAdjoint {f : A →�
   (IsIdempotentElem (hA.Psi 0 (hA.k + 1/2) f) ∧
     IsSelfAdjoint (hA.Psi 0 (hA.k + 1/2) f)) := by
   rw [← schurIdempotent_iff_Psi_isIdempotentElem, ← isReal_iff_Psi_isSelfAdjoint]
-  exact ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
+  exact ⟨fun h => ⟨h.isIdempotentElem, h.isReal⟩, fun h => ⟨h.1, h.2⟩⟩
 
 theorem schurMul_Upsilon_toBimodule {f g : A →ₗ[ℂ] B} :
-  (Upsilon (f •ₛ g)).toIsBimoduleMap.1
-    = (Upsilon f).toIsBimoduleMap.1 * (Upsilon g).toIsBimoduleMap.1 := by
+  (Upsilon (f •ₛ g)).toIsBimoduleMap.val
+    = (Upsilon f).toIsBimoduleMap.val * (Upsilon g).toIsBimoduleMap.val := by
   have : ∀ (a c : B) (b d : A),
-    (Upsilon ((rankOne ℂ a b).toLinearMap •ₛ (rankOne ℂ c d).toLinearMap)).toIsBimoduleMap.1
-    = (Upsilon (rankOne ℂ a b).toLinearMap).toIsBimoduleMap.1
-      * (Upsilon (rankOne ℂ c d).toLinearMap).toIsBimoduleMap.1 := by
+    (Upsilon ((rankOne ℂ a b).toLinearMap •ₛ (rankOne ℂ c d).toLinearMap)).toIsBimoduleMap.val
+    = (Upsilon (rankOne ℂ a b).toLinearMap).toIsBimoduleMap.val
+      * (Upsilon (rankOne ℂ c d).toLinearMap).toIsBimoduleMap.val := by
     intro a c b d
     simp_rw [schurMul.apply_rankOne, Upsilon_rankOne, TensorProduct.toIsBimoduleMap_apply_coe,
       rmulMapLmul_apply, ← TensorProduct.map_mul,
@@ -591,14 +592,14 @@ theorem quantumGraphReal_iff_Upsilon_toBimodule_orthogonalProjection
   QuantumGraph.Real A f ↔
   ContinuousLinearMap.IsOrthogonalProjection
   (LinearMap.toContinuousLinearMap
-    (Upsilon f).toIsBimoduleMap.1) := by
+    (Upsilon f).toIsBimoduleMap.val) := by
   rw [LinearMap.isOrthogonalProjection_iff,
     IsIdempotentElem, ← schurMul_Upsilon_toBimodule,
     isSelfAdjoint_iff, LinearMap.star_eq_adjoint,
     ← real_Upsilon_toBimodule gns gns]
   simp_rw [Subtype.val_inj, (LinearEquiv.injective _).eq_iff,
     ← LinearMap.isReal_iff]
-  exact ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
+  exact ⟨fun h => ⟨h.isIdempotentElem, h.isReal⟩, fun h => ⟨h.1, h.2⟩⟩
 
 section
 
@@ -619,7 +620,7 @@ theorem QuantumGraph.Real_conj_starAlgEquiv
   QuantumGraph.Real _ (f.toLinearMap ∘ₗ x ∘ₗ (LinearMap.adjoint f.toLinearMap)) := by
   constructor
   · rw [← StarAlgEquiv.toAlgEquiv_toAlgHom_toLinearMap,
-      QuantumSet.schurMul_algHom_comp_algHom_adjoint, hx.1]
+      QuantumSet.schurMul_algHom_comp_algHom_adjoint, hx.isIdempotentElem]
   · suffices LinearMap.adjoint f.toLinearMap = f.symm.toLinearMap from ?_
     · simp_rw [this]
       change LinearMap.IsReal
@@ -680,7 +681,7 @@ instance
    StarAlgEquivClass.instLinearMapClass
   {R A B : Type*} [Semiring R] [AddCommMonoid A] [AddCommMonoid B]
   [Mul A] [Mul B] [Module R A] [Module R B]
-  {F : Type*} [EquivLike F A B] [NonUnitalAlgEquivClass F R A B] :
+  {F : Type*} [EquivLike F A B] [AlgEquivClass F R A B] :
   LinearMapClass F R A B :=
 SemilinearMapClass.mk
 
@@ -739,7 +740,7 @@ theorem QuantumGraph.Real.upsilonOrthogonalProjection {f : A →ₗ[ℂ] A}
   (hf : QuantumGraph.Real A f) :
   orthogonalProjection' (upsilonSubmodule gns hf)
     = LinearMap.toContinuousLinearMap
-      ((TensorProduct.toIsBimoduleMap (Upsilon f)).1) := by
+      ((TensorProduct.toIsBimoduleMap (Upsilon f)).val) := by
   unfold upsilonSubmodule
   exact Classical.choose_spec
     (orthogonal_projection_iff.mpr
@@ -1026,7 +1027,7 @@ theorem Upsilon_apply_comp {C D : Type*} [starAlgebra C] [QuantumSet C]
     rw [← LinearMap.comp_apply, ← LinearMap.comp_apply]
     congr
     rw [TensorProduct.ext_iff']
-    simp_all only [LinearEquiv.coe_coe, symmMap_symm_apply, LinearEquiv.coe_lTensor,
+    simp_all only [LinearEquiv.coe_toLinearMap, symmMap_symm_apply, LinearEquiv.coe_lTensor,
       LinearMap.map_comp_lTensor, LinearMap.coe_comp, Function.comp_apply,
       LinearEquiv.TensorProduct.map_apply, TensorProduct.map_tmul, unop_apply, op_apply,
       LinearMap.real_apply, MulOpposite.coe_opLinearEquiv_symm, MulOpposite.unop_op,
@@ -1041,10 +1042,10 @@ theorem TensorProduct.toIsBimoduleMap_comp
   [Algebra R H₃] [Algebra R H₄]
   {f : H₁ ≃ₐ[R] H₃} {g : H₂ ≃ₐ[R] H₄} {x : H₁ ⊗[R] H₂} :
   (TensorProduct.toIsBimoduleMap
-    ((AlgEquiv.TensorProduct.map f g) x)).1
+    ((AlgEquiv.TensorProduct.map f g) x)).val
     =
     (AlgEquiv.TensorProduct.map f g).toLinearMap
-      ∘ₗ (TensorProduct.toIsBimoduleMap x).1
+      ∘ₗ (TensorProduct.toIsBimoduleMap x).val
       ∘ₗ (AlgEquiv.TensorProduct.map f.symm g.symm).toLinearMap := by
   induction x with
   | tmul _ _ =>
@@ -1077,11 +1078,11 @@ theorem QuantumGraph.Real.upsilon_starAlgEquiv_conj_submodule
   rw [Upsilon_apply_comp]
   · rw [symmMap_symm_apply, LinearMap.adjoint_adjoint,
       (LinearMap.isReal_iff _).mp (StarAlgEquiv.isReal _)]
-    calc (TensorProduct.toIsBimoduleMap ((φ.toLinearMap ⊗ₘ φ.toLinearMap) (Upsilon f))).1
+    calc (TensorProduct.toIsBimoduleMap ((φ.toLinearMap ⊗ₘ φ.toLinearMap) (Upsilon f))).val
         = (TensorProduct.toIsBimoduleMap ((AlgEquiv.TensorProduct.map φ.toAlgEquiv
-          φ.toAlgEquiv) (Upsilon f))).1 := rfl
+          φ.toAlgEquiv) (Upsilon f))).val := rfl
       _ = (AlgEquiv.TensorProduct.map φ.toAlgEquiv φ.toAlgEquiv).toLinearMap
-        ∘ₗ (TensorProduct.toIsBimoduleMap (Upsilon f)).1
+        ∘ₗ (TensorProduct.toIsBimoduleMap (Upsilon f)).val
         ∘ₗ (AlgEquiv.TensorProduct.map φ.toAlgEquiv.symm φ.toAlgEquiv.symm).toLinearMap :=
            TensorProduct.toIsBimoduleMap_comp
   · simp only [gns, gns₂]
@@ -1092,12 +1093,12 @@ theorem QuantumGraph.Real.upsilon_starAlgEquiv_conj_submodule
     exact this
 
 theorem PhiMap.apply_real (gns : k B = 0) (A : B →ₗ[ℂ] B) :
-  (PhiMap (LinearMap.real A)).1
-    = LinearMap.adjoint (PhiMap A).1 :=
+  (PhiMap (LinearMap.real A)).val
+    = LinearMap.adjoint (PhiMap A).val :=
 real_Upsilon_toBimodule gns gns
 
 theorem PhiMap_rankOne (x y : B) :
-  (PhiMap (rankOne ℂ x y)).1 =
+  (PhiMap (rankOne ℂ x y)).val =
     TensorProduct.map (LinearMap.adjoint (rmul y)) (lmul x) := by
   rw [PhiMap_apply, Upsilon_rankOne, TensorProduct.toIsBimoduleMap_apply_coe,
     rmulMapLmul_apply, ← rmul_adjoint]
@@ -1110,7 +1111,7 @@ theorem lTensor_counit_PhiMap_rTensor_algebraLinearMap (x : B →ₗ[ℂ] B) :
   (modAut (-k B)).toLinearMap
     ∘ₗ (TensorProduct.rid ℂ _).toLinearMap
     ∘ₗ (LinearMap.lTensor _ Coalgebra.counit)
-    ∘ₗ (PhiMap x).1
+    ∘ₗ (PhiMap x).val
     ∘ₗ (LinearMap.rTensor _ (Algebra.linearMap ℂ _))
     ∘ₗ (TensorProduct.lid ℂ _).symm.toLinearMap
     ∘ₗ (modAut (k B)).toLinearMap
@@ -1123,7 +1124,7 @@ theorem lTensor_counit_PhiMap_rTensor_algebraLinearMap (x : B →ₗ[ℂ] B) :
 noncomputable def QuantumGraph.NumOfEdges {A : Type*} [starAlgebra A] [QuantumSet A] :
     (A →ₗ[ℂ] A) →ₗ[ℂ] ℂ where
   toFun f := ⟪1, f 1⟫_ℂ
-  map_add' _ _ := by simp only [LinearMap.add_apply, inner_add_right]
-  map_smul' _ _ := by simp only [LinearMap.smul_apply, inner_smul_right]; rfl
+  map_add' f g := inner_add_right 1 (f 1) (g 1)
+  map_smul' c f := inner_smul_right 1 (f 1) c
 
 end

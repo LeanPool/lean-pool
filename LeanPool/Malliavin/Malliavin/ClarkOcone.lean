@@ -589,7 +589,7 @@ structure ClarkOconeFamily (B : ℝ≥0 → W → ℝ) (P : Measure W) [IsGaussi
   time derivative `Dₜ` is the one constructed in `TimeDerivative.lean` from the Brownian
   coordinates (`Malliavin.timeDerivative`): `J₁⁻¹` pointwise, then the Fubini lift. -/
   malliavinItoDuality : ∀ (F : D12 P) u,
-    inner ℝ (F.1 - expectationL2 F.1) (itoIntegral u) =
+    inner ℝ (F.val - expectationL2 F.val) (itoIntegral u) =
       inner ℝ (predictableProjection 𝓕
         (Malliavin.timeDerivative isPreBrownian coordinate coordinate_apply generated
           (mderivD12 P F))) u
@@ -1043,20 +1043,20 @@ derivative. -/
 theorem eq_predictableDerivative_of_representation
     {𝓕 : Filtration ℝ≥0 ‹MeasurableSpace W›}
     (C : ClarkOconeFamily B P 𝓕) (F : D12 P) (u : PredictableProcessL2 𝓕 P)
-    (hu : F.1 = expectationL2 F.1 + C.itoIntegral u) :
+    (hu : F.val = expectationL2 F.val + C.itoIntegral u) :
     u = predictableDerivative C F := by
-  have hcenter : F.1 - expectationL2 F.1 = C.itoIntegral u := by
+  have hcenter : F.val - expectationL2 F.val = C.itoIntegral u := by
     calc
-      F.1 - expectationL2 F.1 =
-          (expectationL2 F.1 + C.itoIntegral u) - expectationL2 F.1 :=
-        congrArg (fun X : RandomL2 P => X - expectationL2 F.1) hu
+      F.val - expectationL2 F.val =
+          (expectationL2 F.val + C.itoIntegral u) - expectationL2 F.val :=
+        congrArg (fun X : RandomL2 P => X - expectationL2 F.val) hu
       _ = C.itoIntegral u := by abel
   apply ext_inner_right ℝ
   intro v
   calc
     inner ℝ u v = inner ℝ (C.itoIntegral u) (C.itoIntegral v) :=
       (C.inner_itoIntegral u v).symm
-    _ = inner ℝ (F.1 - expectationL2 F.1) (C.itoIntegral v) := by rw [hcenter]
+    _ = inner ℝ (F.val - expectationL2 F.val) (C.itoIntegral v) := by rw [hcenter]
     _ = inner ℝ (predictableDerivative C F) v := C.malliavinItoDuality F v
 
 /-- **Abstract Clark--Ocone representation** supplied by `C`:
@@ -1067,31 +1067,31 @@ corresponding Brownian stochastic integral, requires compatibility theorems not 
 `ClarkOconeFamily`. -/
 theorem clarkOcone {𝓕 : Filtration ℝ≥0 ‹MeasurableSpace W›}
     (C : ClarkOconeFamily B P 𝓕) (F : D12 P) :
-    F.1 = expectationL2 F.1 + clarkOconeIntegral C F :=
+    F.val = expectationL2 F.val + clarkOconeIntegral C F :=
   by
-    obtain ⟨u, hu⟩ := C.martingaleRepresentation F.1
+    obtain ⟨u, hu⟩ := C.martingaleRepresentation F.val
     have hu_eq := eq_predictableDerivative_of_representation C F u hu
     calc
-      F.1 = expectationL2 F.1 + C.itoIntegral u := hu
-      _ = expectationL2 F.1 + C.itoIntegral (predictableDerivative C F) := by rw [hu_eq]
-      _ = expectationL2 F.1 + clarkOconeIntegral C F := rfl
+      F.val = expectationL2 F.val + C.itoIntegral u := hu
+      _ = expectationL2 F.val + C.itoIntegral (predictableDerivative C F) := by rw [hu_eq]
+      _ = expectationL2 F.val + clarkOconeIntegral C F := rfl
 
 /-- Centered form of the abstract `ClarkOconeFamily` representation. -/
 theorem sub_expectationL2_eq_clarkOconeIntegral
     {𝓕 : Filtration ℝ≥0 ‹MeasurableSpace W›}
     (C : ClarkOconeFamily B P 𝓕) (F : D12 P) :
-    F.1 - expectationL2 F.1 = clarkOconeIntegral C F := by
+    F.val - expectationL2 F.val = clarkOconeIntegral C F := by
   calc
-    F.1 - expectationL2 F.1 =
-        (expectationL2 F.1 + clarkOconeIntegral C F) - expectationL2 F.1 :=
-      congrArg (fun X : RandomL2 P => X - expectationL2 F.1)
+    F.val - expectationL2 F.val =
+        (expectationL2 F.val + clarkOconeIntegral C F) - expectationL2 F.val :=
+      congrArg (fun X : RandomL2 P => X - expectationL2 F.val)
         (clarkOcone C F)
     _ = clarkOconeIntegral C F := by abel
 
 /-- Isometric norm identity for the centered abstract representation. -/
 theorem norm_sub_expectationL2 {𝓕 : Filtration ℝ≥0 ‹MeasurableSpace W›}
     (C : ClarkOconeFamily B P 𝓕) (F : D12 P) :
-    ‖F.1 - expectationL2 F.1‖ = ‖predictableDerivative C F‖ := by
+    ‖F.val - expectationL2 F.val‖ = ‖predictableDerivative C F‖ := by
   rw [sub_expectationL2_eq_clarkOconeIntegral C F]
   exact C.norm_itoIntegral _
 
@@ -1100,7 +1100,7 @@ contract. -/
 theorem norm_sub_expectationL2_le_mderivD12
     {𝓕 : Filtration ℝ≥0 ‹MeasurableSpace W›}
     (C : ClarkOconeFamily B P 𝓕) (F : D12 P) :
-    ‖F.1 - expectationL2 F.1‖ ≤ ‖mderivD12 P F‖ := by
+    ‖F.val - expectationL2 F.val‖ ≤ ‖mderivD12 P F‖ := by
   rw [norm_sub_expectationL2 C F]
   exact norm_predictableDerivative_le C F
 

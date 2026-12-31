@@ -161,7 +161,7 @@ theorem isAddFundamentalDomain_sq [NeZero n] (c : ℂ) :
       obtain ⟨z, hz, hzy⟩ := hx2
       have hne : (g : ℂ) - g' ≠ 0 := by
         rw [sub_ne_zero]; exact fun h => hgg' (Subtype.ext h)
-      have hmem : (g : ℂ) - g' ∈ squareLattice n := (squareLattice n).sub_mem g.2 g'.2
+      have hmem : (g : ℂ) - g' ∈ squareLattice n := (squareLattice n).sub_mem g.property g'.property
       refine add_notMem_sq_of_mem_interior hy hmem hne ?_
       have : y + ((g : ℂ) - g') = z := by linear_combination hzy.symm
       rw [this]; exact hz

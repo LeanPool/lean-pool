@@ -133,14 +133,15 @@ theorem pderiv_mem_span_varsOfFinitePart_of_forall_lt
   -- the evaluated partial derivatives at the variables carrying the finite part
   obtain ⟨lam, hlam⟩ : ∃ lam : ↥(varsOfFinitePart wt F δ) → NatOrdinal.{z},
       ∀ t, lam t + wt t = δ :=
-    ⟨_, fun t ↦ (exists_add_wt_eq_of_mem_vars hF (mem_varsOfFinitePart_iff.mp t.2).1).choose_spec⟩
+    ⟨_, fun t ↦
+      (exists_add_wt_eq_of_mem_vars hF (mem_varsOfFinitePart_iff.mp t.property).1).choose_spec⟩
   obtain ⟨q, hqdef⟩ : ∃ q : ↥(varsOfFinitePart wt F δ) → R,
       ∀ t, q t = aeval x (pderiv (t : ι) F) := ⟨_, fun _ ↦ rfl⟩
   have hq : ∀ t, q t ∈ A (lam t) := fun t ↦ by
     rw [hqdef]
     exact aeval_mem_of_forall_mem hx.mem (isWeightedHomogeneous_pderiv_of_add_wt_eq hF (hlam t))
   have hc : ∀ t, (lam t).constantCoeff = 0 := fun t ↦
-    NatOrdinal.constantCoeff_eq_zero_of_add_eq (mem_varsOfFinitePart_iff.mp t.2).2 (hlam t)
+    NatOrdinal.constantCoeff_eq_zero_of_add_eq (mem_varsOfFinitePart_iff.mp t.property).2 (hlam t)
   -- the degree of `∂F/∂X_j`: a successor below `δ`
   obtain ⟨β, hβ⟩ := exists_add_wt_eq_of_mem_vars hF hj
   have hΘ : IsWeightedHomogeneous wt (pderiv j F) β := isWeightedHomogeneous_pderiv wt hF j hβ
@@ -206,7 +207,7 @@ theorem pderiv_mem_span_varsOfFinitePart_of_forall_lt
   obtain hzero := (injectiveAt_iff _).mp (hinj β hβlt) _ hG hG0
   rw [sub_eq_zero] at hzero
   rw [hzero]
-  exact Ideal.sum_mem _ fun t _ ↦ Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨t, t.2, rfl⟩)
+  exact Ideal.sum_mem _ fun t _ ↦ Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨t, t.property, rfl⟩)
 
 open Classical in
 /-- Under evaluation injective below `δ`, every partial derivative of a relation at a variable of

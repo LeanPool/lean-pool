@@ -53,7 +53,7 @@ def mark (i : Fin n) : C(I,I) where
   toFun t := ⟨((i.val : ℝ) + (t : ℝ)) / n,by
     have pos : 0 < (n : ℝ) := by exact_mod_cast (Nat.zero_lt_of_lt i.isLt)
     have bound : (i.val : ℝ) + 1 ≤ n := by exact_mod_cast i.isLt
-    exact ⟨by have := t.2.1; positivity,(div_le_iff₀ pos).mpr (by linarith [t.2.2])⟩⟩
+    exact ⟨by have := t.property.1; positivity,(div_le_iff₀ pos).mpr (by linarith [t.property.2])⟩⟩
   continuous_toFun := by fun_prop
 
 theorem mark_mul (i : Fin n) (t : I) :
@@ -85,12 +85,12 @@ private theorem end_unique {i j : Fin n} {s t : I}
   rw [mark_eq,Set.Icc.coe_zero,zero_mul] at hj
   have bound : (i.val : ℝ) + 1 ≤ n := by exact_mod_cast i.isLt
   have h₁ : i.val + 1 = n := by
-    exact_mod_cast (show (i.val : ℝ) + 1 = n by linarith [s.2.2])
+    exact_mod_cast (show (i.val : ℝ) + 1 = n by linarith [s.property.2])
   have h₀ : j.val = 0 := by
-    exact_mod_cast (show (j.val : ℝ) = 0 by linarith [t.2.1,Nat.cast_nonneg (α := ℝ) j.val])
+    exact_mod_cast (show (j.val : ℝ) = 0 by linarith [t.property.1,Nat.cast_nonneg (α := ℝ) j.val])
   refine ⟨next_of_last h₁ h₀,Subtype.ext ?_,Subtype.ext ?_⟩
   · rw [Set.Icc.coe_one]
-    linarith [s.2.2]
+    linarith [s.property.2]
   · rw [h₀,Nat.cast_zero,zero_add] at hj
     exact hj
 
@@ -98,12 +98,12 @@ private theorem adj {i j : Fin n} {s t : I} (ij : i.val < j.val)
     (e : (i.val : ℝ) + (s : ℝ) = (j.val : ℝ) + (t : ℝ)) :
     finRotate n i = j ∧ s = 1 ∧ t = 0 := by
   have bound : (i.val : ℝ) + 1 ≤ j.val := by exact_mod_cast ij
-  have h : (i.val : ℝ) + 1 = j.val := by linarith [s.2.2,t.2.1]
+  have h : (i.val : ℝ) + 1 = j.val := by linarith [s.property.2,t.property.1]
   refine ⟨next_of_succ (by exact_mod_cast h),Subtype.ext ?_,Subtype.ext ?_⟩
   · rw [Set.Icc.coe_one]
-    linarith [s.2.2,t.2.1]
+    linarith [s.property.2,t.property.1]
   · rw [Set.Icc.coe_zero]
-    linarith [s.2.2,t.2.1]
+    linarith [s.property.2,t.property.1]
 
 theorem arc_unique (i j : Fin n) (s t : I)
     (e : clock (mark i s) = clock (mark j t)) :
@@ -128,7 +128,7 @@ theorem arc_onto (hn : 3 ≤ n) (z : S) :
     exact ⟨i,0,by rw [e,ht,clock_join]⟩
   have pos : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
   let r := (t : ℝ) * n
-  have nn : 0 ≤ r := mul_nonneg t.2.1 pos.le
+  have nn : 0 ≤ r := mul_nonneg t.property.1 pos.le
   have small : r < n := mul_lt_of_lt_one_left pos (unitInterval.lt_one_iff_ne_one.mpr ht)
   let i : Fin n := ⟨⌊r⌋₊,(Nat.floor_lt nn).mpr small⟩
   let s : I := ⟨r - ⌊r⌋₊,sub_nonneg.mpr (Nat.floor_le nn),
@@ -151,6 +151,6 @@ theorem mark_close (i : Fin n) (s t : I) {δ : ℝ} (h : 1 < (n : ℝ) * δ) :
   have pos : 0 < (n : ℝ) := by exact_mod_cast Nat.zero_lt_of_lt i.isLt
   rw [Subtype.dist_eq,Real.dist_eq,abs_lt]
   constructor <;> apply (mul_lt_mul_iff_left₀ pos).mp <;>
-    linarith [mark_mul i s,mark_mul i t,s.2.1,s.2.2,t.2.1,t.2.2]
+    linarith [mark_mul i s,mark_mul i t,s.property.1,s.property.2,t.property.1,t.property.2]
 
 end WhiteheadDirect.RimGrid

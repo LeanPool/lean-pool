@@ -97,14 +97,12 @@ private lemma arc_end_thresholds (m₀ m₁ : ℝ) :
 
 /-- **The alternative**: an arc between the disks is homotopic to an arc whose interior avoids all
 rays, or it cannot be made disjoint from one of the rays. -/
-theorem Rays.main {C : Type*} [TopologicalSpace C] {e : C × ℝ → ℂ} {ϑ : ℂ → C} {r : ℂ → ℝ}
-    (Z : Collar D N e ϑ r) (hDc : IsPreconnected Dᶜ)
-    (hfoot : ∀ w ∈ N \ D, ∃ θ ∈ Θ, JoinedIn (N \ D) w (Ψ (pt κ θ))) {b : C(unitInterval, ℂ)}
-        (hb : Proper D b) :
-    (∃ b' : C(unitInterval, ℂ), Proper D b' ∧ OHom D (op b) (op b') ∧ ∀ t ∈ Ioo (0 : ℝ) 1,
-        op b' t ∉ RR Ψ Θ) ∨
-    ∃ θ ∈ Θ, ∀ b₁ : ℝ → ℂ, OHom D (op b) b₁ → ∀ Hc, VO D Hc → (∀ t ∈ Ioo (0 : ℝ) 1, Hc (0, t) =
-        Ψ (pt (t / (1 - t)) θ)) → ∃ t ∈ Ioo (0 : ℝ) 1, ∃ u ∈ Ioo (0 : ℝ) 1, b₁ t = Hc (1, u) := by
+theorem Rays.main {C : Type*} [TopologicalSpace C] {e : C × ℝ → ℂ} {ϑ : ℂ → C} {r : ℂ → ℝ} (Z :
+    Collar D N e ϑ r) (hDc : IsPreconnected Dᶜ) (hfoot : ∀ w ∈ N \ D, ∃ θ ∈ Θ, JoinedIn (N \ D) w
+    (Ψ (pt κ θ))) {b : C(unitInterval, ℂ)} (hb : Proper D b) : (∃ b' : C(unitInterval, ℂ), Proper
+    D b' ∧ OHom D (op b) (op b') ∧ ∀ t ∈ Ioo (0 : ℝ) 1, op b' t ∉ RR Ψ Θ) ∨ ∃ θ ∈ Θ, ∀ b₁ : ℝ → ℂ,
+    OHom D (op b) b₁ → ∀ Hc, VO D Hc → (∀ t ∈ Ioo (0 : ℝ) 1, Hc (0, t) = Ψ (pt (t / (1 - t)) θ)) →
+    ∃ t ∈ Ioo (0 : ℝ) 1, ∃ u ∈ Ioo (0 : ℝ) 1, b₁ t = Hc (1, u) := by
   have Pc := Y.univ.diff.continuousOn
   obtain ⟨A, hA, mA, lA⟩ := Y.exists_arc_lift hDc hb
   obtain ⟨u₀, u₁, n⟩ := Z.near (opath_op hb).const
@@ -145,18 +143,16 @@ theorem Rays.main {C : Type*} [TopologicalSpace C] {e : C × ℝ → ℂ} {ϑ : 
     exact isCompact_Icc.image (by fun_prop)
   have hF := Y.fin_lines hcs hseg
   have hj : JoinedIn {z | z ∈ ball (0 : ℂ) 1 ∧ ∀ ℓ, IsLine P Ψ Θ ℓ → ℓ ∉ {ℓ | IsLine P Ψ Θ ℓ ∧ (ℓ
-      ∩ segment ℝ f₀ f₁).Nonempty} → z ∉ ℓ} f₀ f₁ :=
-    (JoinedIn.of_segment_subset subset_rfl).mono fun z hz => ⟨hseg hz, fun ℓ h1 h2 h3 => h2 ⟨h1,
-        z, h3, hz⟩⟩
+    ∩ segment ℝ f₀ f₁).Nonempty} → z ∉ ℓ} f₀ f₁ := (JoinedIn.of_segment_subset subset_rfl).mono
+    fun z hz => ⟨hseg hz, fun ℓ h1 h2 h3 => h2 ⟨h1, z, h3, hz⟩⟩
   -- the ends of the new arcs
   have ends : ∀ {e₀ f₀ : ℂ} {χ : ℂ → ℂ} {θ σ : ℝ} {ζ : ℂ}, St P Ψ χ → θ ∈ Θ → (σ = 1 ∨ σ = -1)
       → f₀ = χ (pt κ (θ + σ * κ)) → JoinedIn (ball 0 1 ∩ P ⁻¹' (N \ D)) e₀ f₀ → ζ ∈ Bx θ κ →
       JoinedIn (ball 0 1 ∩ P ⁻¹' (N \ D)) e₀ (χ ζ) := fun {e₀ f₀ χ θ σ ζ} c hθ hσ hf h hζ => (hf ▸
           h).trans (c.join (Bx_convex θ κ) (fun _ h => h.1) (Y.bx_col c hθ) (Y.corner_bx hσ) hζ)
   rcases Y.dich _ _ hF rfl f₀ f₁ h₀ h₁ hj with ⟨g₀, g₁, ⟨χ₀, θ₀, σ₀, c₀, hθ₀, hσ₀, e₀, j₀⟩, ⟨χ₁,
-      θ₁, σ₁, c₁, hθ₁, hσ₁, e₁, j₁⟩, γ, hγ⟩ |
-      ⟨g₀, g₁, χ, θ, σ, ⟨χ₀, θ₀, σ₀, c₀, hθ₀, hσ₀, e₀, j₀⟩, ⟨χ₁, θ₁, σ₁, c₁, hθ₁, hσ₁, e₁, j₁⟩, c,
-          hθ, hσ, ⟨γ, hγ⟩, ⟨γ', hγ'⟩, D0, D1⟩
+      θ₁, σ₁, c₁, hθ₁, hσ₁, e₁, j₁⟩, γ, hγ⟩ | ⟨g₀, g₁, χ, θ, σ, ⟨χ₀, θ₀, σ₀, c₀, hθ₀, hσ₀, e₀,
+      j₀⟩, ⟨χ₁, θ₁, σ₁, c₁, hθ₁, hσ₁, e₁, j₁⟩, c, hθ, hσ, ⟨γ, hγ⟩, ⟨γ', hγ'⟩, D0, D1⟩
   · -- no ray
     have γm : ∀ t, γ.extend t ∈ Free P Ψ Θ := fun t => hγ _
     obtain ⟨B, b1, b2, b3, b4, b5, b', b6, b7⟩ := Y.mk_arc c₀ c₁ hθ₀ hθ₁ hσ₀ hσ₁ (m :=
@@ -246,15 +242,14 @@ theorem Rays.main {C : Type*} [TopologicalSpace C] {e : C × ℝ → ℂ} {ϑ : 
       simpa [w₀, Real.exp_log Y.pos] using h2
     obtain ⟨ρ, r1, r2⟩ := Metric.eventually_nhds_iff_ball.1 (ab.eventually hd')
     refine linked Y.univ Y.cpt o1 o2 (fun w hw => ⟨(o3 w hw).1, hw.2⟩) b1 Ec b2 (fun x => c.maps
-        (Real.exp_pos x)) s1 hHc (fun t ht => by rw [s2 t ht, b7, sg_lt ht])
+      (Real.exp_pos x)) s1 hHc (fun t ht => by rw [s2 t ht, b7, sg_lt ht])
       (fun t ht => by rw [ec t ht, ← exp_lt ht]; exact (c.lift (pt (Real.exp (lt t)) θ)
-          (Real.exp_pos _)).symm) (fun t ht u hu => by rw [s3 t ht]; exact hdis t ht u hu) (m :=
-          min (-2) (Real.log κ)) (fun x hx y hy hj => ?_) (w₀ := w₀) (fun x y h => ?_)
-      (k := deriv χ (pt κ θ)) (g := fun w => pt (Real.exp w.re) θ - pt κ (θ - σ * κ * w.im)) (r :=
-          min (ρ / 2) 1) (by positivity) hd0
-      ((pt_cont.comp (by fun_prop : Continuous fun w : ℂ => (Real.exp w.re, θ))).sub (pt_cont.comp
-          (by fun_prop : Continuous fun w : ℂ => (κ, θ - σ * κ * w.im)))) (fun w hw => ?_)
-          (Y.sign hσ)
+      (Real.exp_pos _)).symm) (fun t ht u hu => by rw [s3 t ht]; exact hdis t ht u hu) (m := min
+      (-2) (Real.log κ)) (fun x hx y hy hj => ?_) (w₀ := w₀) (fun x y h => ?_) (k := deriv χ (pt κ
+      θ)) (g := fun w => pt (Real.exp w.re) θ - pt κ (θ - σ * κ * w.im)) (r := min (ρ / 2) 1) (by
+      positivity) hd0 ((pt_cont.comp (by fun_prop : Continuous fun w : ℂ => (Real.exp w.re, θ))).sub
+      (pt_cont.comp (by fun_prop : Continuous fun w : ℂ => (κ, θ - σ * κ * w.im)))) (fun w hw => ?_)
+      (Y.sign hσ)
     · -- different components
       have hx' := lt_min_iff.1 hx
       have h1 : JoinedIn (ball 0 1 ∩ P ⁻¹' (N \ D)) (E x) (χ (pt κ θ)) := c.join (Bx_convex θ κ)

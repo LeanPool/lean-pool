@@ -236,7 +236,7 @@ theorem IsCompleteGraphOn.edgeSet_finite {K : Graph α β} {W : Set α}
   classical
   have : Fintype W := hW.fintype
   let f : W × W → Option β := fun p =>
-    if h : ∃ e, K.IsLink e p.1.1 p.2.1 then some h.choose else none
+    if h : ∃ e, K.IsLink e p.1.val p.2.val then some h.choose else none
   have hsub : Option.some '' E(K) ⊆ Set.range f := by
     rintro _ ⟨e, he, rfl⟩
     obtain ⟨x, y, hlink⟩ := exists_isLink_of_mem_edgeSet he
@@ -349,7 +349,7 @@ private theorem exists_torso_clique_extension {ι : Type*} [Finite ι]
     omega
   let enc := Fintype.equivFin (Sym2 ι × Sym2 V(G))
   let freshEdge (eT : Sym2 ι) (x y : V(G)) : β ⊕ ℕ :=
-    Sum.inr (B₀ + (enc (eT, s(x, y))).1)
+    Sum.inr (B₀ + (enc (eT, s(x, y))).val)
   have hfresh_symm : ∀ (eT : Sym2 ι) (x y : V(G)), freshEdge eT x y = freshEdge eT y x := by
     intro eT x y
     dsimp [freshEdge]
@@ -361,7 +361,7 @@ private theorem exists_torso_clique_extension {ι : Type*} [Finite ι]
     intro eT₁ eT₂ x₁ y₁ x₂ y₂
     constructor
     · intro h
-      have h1 : B₀ + (enc (eT₁, s(x₁, y₁))).1 = B₀ + (enc (eT₂, s(x₂, y₂))).1 :=
+      have h1 : B₀ + (enc (eT₁, s(x₁, y₁))).val = B₀ + (enc (eT₂, s(x₂, y₂))).val :=
         Sum.inr.inj h
       have h2 : enc (eT₁, s(x₁, y₁)) = enc (eT₂, s(x₂, y₂)) :=
         Fin.ext (Nat.add_left_cancel h1)
@@ -593,17 +593,17 @@ private theorem leaf_decomposition_removal {ι : Type*} [Fintype ι] [DecidableE
     (x₀ x₁ : s) (hdeg : ((T.induce (s : Set ι)).neighborSet x₀).ncard = 1)
     (hadj_ind : (T.induce (s : Set ι)).Adj x₀ x₁)
     (hx₁_uniq : ∀ u, (T.induce (s : Set ι)).Adj x₀ u → u = x₁) :
-    let s' := s.erase x₀.1
+    let s' := s.erase x₀.val
     (T.induce (s' : Set ι)).IsTree ∧
-      V(τ x₀.1) ∩ (⋃ t ∈ s', V(τ t)) = V(τ x₀.1) ∩ V(τ x₁.1) := by
+      V(τ x₀.val) ∩ (⋃ t ∈ s', V(τ t)) = V(τ x₀.val) ∩ V(τ x₁.val) := by
   classical
   intro s'
   have hdeg1 : (T.induce (s : Set ι)).degree x₀ = 1 :=
     (SimpleGraph.ncard_neighborSet _ _).symm.trans hdeg
-  let t₀ := x₀.1
-  let t₁ := x₁.1
+  let t₀ := x₀.val
+  let t₁ := x₁.val
   have hadj_t₀t₁ : T.Adj t₀ t₁ := hadj_ind
-  have ht₁_s' : t₁ ∈ s' := Finset.mem_erase.mpr ⟨hadj_t₀t₁.ne.symm, x₁.2⟩
+  have ht₁_s' : t₁ ∈ s' := Finset.mem_erase.mpr ⟨hadj_t₀t₁.ne.symm, x₁.property⟩
   -- Show `(T.induce (s' : Set ι)).IsTree`
   have hs'_tree : (T.induce (s' : Set ι)).IsTree := by
     have hconn_compl : ((T.induce (s : Set ι)).induce {x₀}ᶜ).Connected :=
@@ -612,10 +612,10 @@ private theorem leaf_decomposition_removal {ι : Type*} [Fintype ι] [DecidableE
       ⟨hconn_compl, hs_tree.isAcyclic.induce {x₀}ᶜ⟩
     let e_equiv : (s' : Set ι) ≃ ({x₀}ᶜ : Set (s : Set ι)) :=
       { toFun := fun y =>
-          ⟨⟨y.1, Finset.mem_of_mem_erase y.2⟩,
-            fun h => (Finset.ne_of_mem_erase y.2) (congrArg Subtype.val h)⟩
+          ⟨⟨y.val, Finset.mem_of_mem_erase y.property⟩,
+            fun h => (Finset.ne_of_mem_erase y.property) (congrArg Subtype.val h)⟩
         invFun := fun z =>
-          ⟨z.1.1, Finset.mem_erase.mpr ⟨fun h => z.2 (Subtype.ext h), z.1.2⟩⟩
+          ⟨z.val.val, Finset.mem_erase.mpr ⟨fun h => z.property (Subtype.ext h), z.val.property⟩⟩
         left_inv := fun _ => Subtype.ext rfl
         right_inv := fun _ => Subtype.ext (Subtype.ext rfl) }
     let iso_ind : T.induce (s' : Set ι) ≃g (T.induce (s : Set ι)).induce {x₀}ᶜ :=
@@ -654,8 +654,7 @@ contains the design of $t$ in $(T, \tau)$ for each $t \in V(T)$, then $G$ is a t
 $\mathscr{D}'$." -/
 theorem theorem_2_2_proof {ι : Type*} [Fintype ι] {G : Graph α (β ⊕ ℕ)}
     {𝒟 : Set (GraphDesign α (β ⊕ ℕ))} {T : SimpleGraph ι} {τ : ι → Graph α (β ⊕ ℕ)}
-    (hV : V(G).Finite) (hE : E(G).Finite)
-    (hover : IsGraphTreeDecompositionOver G 𝒟 T τ) :
+    (hV : V(G).Finite) (hE : E(G).Finite) (hover : IsGraphTreeDecompositionOver G 𝒟 T τ) :
     HasTreeStructureOver (torsosOfClass 𝒟) G := by
   classical
   have hTD := hover.1
@@ -667,10 +666,8 @@ theorem theorem_2_2_proof {ι : Type*} [Fintype ι] {G : Graph α (β ⊕ ℕ)}
     ext v
     simp only [adhesionSet, mem_ofPred_eq, Sym2.mem_iff, forall_eq_or_imp, forall_eq, mem_inter_iff]
     exact ⟨fun h => h.2, fun h => ⟨(hTD.le_G t₁).vertexSet_mono h.1, h⟩⟩
-  have hW_K (eT : Sym2 ι) : adhesionSet eT ⊆ V(G_full) :=
-    fun _ h => hV_full.symm ▸ h.1
-  let K (eT : Sym2 ι) : Graph α (β ⊕ ℕ) :=
-    subgraphOfVE G_full (adhesionSet eT) (cliqueEdges eT)
+  have hW_K (eT : Sym2 ι) : adhesionSet eT ⊆ V(G_full) := fun _ h => hV_full.symm ▸ h.1
+  let K (eT : Sym2 ι) : Graph α (β ⊕ ℕ) := subgraphOfVE G_full (adhesionSet eT) (cliqueEdges eT)
   have hK_le (eT : Sym2 ι) : K eT ≤ G_full := subgraphOfVE_le (hW_K eT)
   have hK_E (eT : Sym2 ι) : E(K eT) = cliqueEdges eT := edgeSet_subgraphOfVE (hF_K eT)
   let boundaryEdges (s : Finset ι) : Set (Sym2 ι) :=
@@ -687,8 +684,7 @@ theorem theorem_2_2_proof {ι : Type*} [Fintype ι] {G : Graph α (β ⊕ ℕ)}
     · obtain ⟨t, hts, het⟩ := mem_iUnion₂.mp he_tau
       obtain ⟨u, v, hlink⟩ := exists_isLink_of_mem_edgeSet het
       exact ⟨u, mem_iUnion₂.mpr ⟨t, hts, hlink.left_mem⟩,
-        v, mem_iUnion₂.mpr ⟨t, hts, hlink.right_mem⟩,
-        hlink.mono ((hTD.le_G t).trans hG_le_full)⟩
+        v, mem_iUnion₂.mpr ⟨t, hts, hlink.right_mem⟩, hlink.mono ((hTD.le_G t).trans hG_le_full)⟩
     · obtain ⟨eT, ⟨t₁, ht₁s, t₂, _, _, rfl⟩, heK⟩ := mem_iUnion₂.mp he_bd
       obtain ⟨u, hu, v, hv, hlink⟩ := hF_K s(t₁, t₂) e heK
       change u ∈ adhesionSet s(t₁, t₂) at hu
@@ -696,10 +692,8 @@ theorem theorem_2_2_proof {ι : Type*} [Fintype ι] {G : Graph α (β ⊕ ℕ)}
       rw [hadhesion_mk] at hu hv
       have hu_t₁ : u ∈ V(τ t₁) := hu.1
       have hv_t₁ : v ∈ V(τ t₁) := hv.1
-      exact ⟨u, mem_iUnion₂.mpr ⟨t₁, ht₁s, hu_t₁⟩,
-        v, mem_iUnion₂.mpr ⟨t₁, ht₁s, hv_t₁⟩, hlink⟩
-  let subPiece (s : Finset ι) : Graph α (β ⊕ ℕ) :=
-    subgraphOfVE G_full (pieceV s) (pieceE s)
+      exact ⟨u, mem_iUnion₂.mpr ⟨t₁, ht₁s, hu_t₁⟩, v, mem_iUnion₂.mpr ⟨t₁, ht₁s, hv_t₁⟩, hlink⟩
+  let subPiece (s : Finset ι) : Graph α (β ⊕ ℕ) := subgraphOfVE G_full (pieceV s) (pieceE s)
   have hsubPiece_singleton_torso (t₀ : ι) :
       IsTorsoOfDesign (graphVertexDesign T τ t₀) (subPiece {t₀}) :=
     singleton_piece_is_torso hadhesion_mk
@@ -726,10 +720,10 @@ theorem theorem_2_2_proof {ι : Type*} [Fintype ι] {G : Graph α (β ⊕ ℕ)}
         obtain ⟨x₁, hadj_ind, hx₁_uniq⟩ :=
           (SimpleGraph.degree_eq_one_iff_existsUnique_adj (G := T.induce (s : Set ι))
             (v := x₀)).mp hdeg1
-        let t₀ : ι := x₀.1
-        let t₁ : ι := x₁.1
-        have ht₀_s : t₀ ∈ s := x₀.2
-        have ht₁_s : t₁ ∈ s := x₁.2
+        let t₀ : ι := x₀.val
+        let t₁ : ι := x₁.val
+        have ht₀_s : t₀ ∈ s := x₀.property
+        have ht₁_s : t₁ ∈ s := x₁.property
         have hadj_t₀t₁ : T.Adj t₀ t₁ := hadj_ind
         have ht₀_ne_t₁ : t₀ ≠ t₁ := hadj_t₀t₁.ne
         have ht₁_uniq : ∀ u ∈ s, T.Adj t₀ u → u = t₁ := by
@@ -738,8 +732,7 @@ theorem theorem_2_2_proof {ι : Type*} [Fintype ι] {G : Graph α (β ⊕ ℕ)}
         let s' : Finset ι := s.erase t₀
         have ht₁_s' : t₁ ∈ s' := Finset.mem_erase.mpr ⟨ht₀_ne_t₁.symm, ht₁_s⟩
         have hs'_insert : insert t₀ s' = s := Finset.insert_erase ht₀_s
-        obtain ⟨hs'_tree, hV_inter⟩ :=
-          leaf_decomposition_removal hTD hs_tree x₀ x₁
+        obtain ⟨hs'_tree, hV_inter⟩ := leaf_decomposition_removal hTD hs_tree x₀ x₁
             ((SimpleGraph.ncard_neighborSet _ _).trans hdeg1) hadj_ind hx₁_uniq
         -- Decompose `boundaryEdges` around `e₀ := s(t₀, t₁)`
         let e₀ : Sym2 ι := s(t₀, t₁)
@@ -832,8 +825,8 @@ theorem theorem_2_2_proof {ι : Type*} [Fintype ι] {G : Graph α (β ⊕ ℕ)}
         have htree_t₀ : (T.induce (({t₀} : Finset ι) : Set ι)).IsTree := by
           have : Nonempty (({t₀} : Finset ι) : Set ι) := ⟨⟨t₀, Finset.mem_singleton_self t₀⟩⟩
           have : Subsingleton (({t₀} : Finset ι) : Set ι) :=
-            ⟨fun a b => Subtype.ext ((Finset.mem_singleton.mp a.2).trans
-              (Finset.mem_singleton.mp b.2).symm)⟩
+            ⟨fun a b => Subtype.ext ((Finset.mem_singleton.mp a.property).trans
+              (Finset.mem_singleton.mp b.property).symm)⟩
           exact SimpleGraph.IsTree.of_subsingleton
         exact HasTreeStructureOver.cliqueSum hsum
           (ih 1 (by omega) {t₀} (Finset.card_singleton t₀) htree_t₀)

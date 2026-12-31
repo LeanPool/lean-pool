@@ -164,7 +164,7 @@ theorem satCharts {T : TuningData} {rot : T.P → ℝ} (F : SizeFacts T) {κ : �
     hi := by
     obtain ⟨h1, h2, h3, h4, h5⟩ := hM w i hw hi
     have hcont : Continuous fun x : M => ((T.comp (w ++ [i]) x : M) : ℂ) :=
-      continuous_subtype_val.comp (comp_cont T _)
+      continuous_subtypeVal.comp (comp_cont T _)
     have hc :
       Subtype.val '' T.copy (w ++ [i]) =
         range fun x : M => ((T.comp (w ++ [i]) x : M) : ℂ) :=

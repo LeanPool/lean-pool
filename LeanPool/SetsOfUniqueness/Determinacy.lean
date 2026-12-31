@@ -46,11 +46,11 @@ private theorem exists_strategy_fun {α : Type} [Inhabited α] (T : tree α) (p 
         (∀ n, n % 2 = p.toNat → x.get n = σ (seg (fun i => x.get i) n)) →
           x ∈ body S.pre.subtree := by
   let σ : List α → α := fun l =>
-    if h : l ∈ T ∧ l.length % 2 = p.toNat then (S ⟨l, h.1⟩ h.2).1 else default
-  have hσ : ∀ (l : List α) (h1 : l ∈ T) (h2 : l.length % 2 = p.toNat), σ l = (S ⟨l, h1⟩ h2).1 :=
+    if h : l ∈ T ∧ l.length % 2 = p.toNat then (S ⟨l, h.1⟩ h.2).val else default
+  have hσ : ∀ (l : List α) (h1 : l ∈ T) (h2 : l.length % 2 = p.toNat), σ l = (S ⟨l, h1⟩ h2).val :=
     fun l h1 h2 => dite_eq_left ⟨h1, h2⟩
   refine ⟨σ, fun l h1 h2 => ?_, fun x hx hf l hl => ?_⟩
-  · rw [hσ l h1 h2]; exact (S ⟨l, h1⟩ h2).2
+  · rw [hσ l h1 h2]; exact (S ⟨l, h1⟩ h2).property
   · have hl : x.take l.length = l := ((principalOpen_iff_restrict _ _).mp hl).symm
     have hlT : l ∈ T := by rw [← hl, ← seg_eq_take]; exact hx _
     refine ⟨hlT, fun {y a} hpr hpo => ?_⟩
@@ -67,7 +67,7 @@ private theorem exists_strategy_fun {α : Type} [Inhabited α] (T : tree α) (p 
     obtain ⟨h3, h4⟩ := List.append_inj' (hy1.trans hy2) rfl
     have h4 : a = x.get y.length := by simpa using h4
     have hyT : y ∈ T := mem_of_append (mem_of_prefix hpr hlT)
-    have h5 : a = (S ⟨y, hyT⟩ hpo).1 := by
+    have h5 : a = (S ⟨y, hyT⟩ hpo).val := by
       rw [h4, hf y.length hpo, ← h3, hσ y hyT hpo]
     exact Subtype.ext h5
 
@@ -85,28 +85,28 @@ theorem borel_determinacy_interface {α : Type} (T : Set (List α)) (hnil : [] �
   obtain ⟨a₀, -⟩ := hext [] hnil
   have : Inhabited α := ⟨a₀⟩
   let T' : tree α := ⟨T, fun l a h => hpre l a h⟩
-  let G : Game α := ⟨T', {x | (x.1 : ℕ → α) ∈ W}⟩
+  let G : Game α := ⟨T', {x | (x.val : ℕ → α) ∈ W}⟩
   have hB : MeasurableSet[borel _] G.payoff := by
     let m1 : MeasurableSpace (Stream' α) := borel _
     have : BorelSpace (Stream' α) := ⟨rfl⟩
     let m2 : MeasurableSpace (body T') := borel _
     have : BorelSpace (body T') := ⟨rfl⟩
-    have hc : Continuous (Subtype.val : body T' → Stream' α) := continuous_subtype_val
+    have hc : Continuous (Subtype.val : body T' → Stream' α) := continuous_subtypeVal
     exact hc.measurable hW
   have hP : IsPruned G.tree := fun x => by
-    obtain ⟨a, ha⟩ := hext x.1 x.2; exact ⟨⟨a, ha⟩⟩
+    obtain ⟨a, ha⟩ := hext x.val x.property; exact ⟨⟨a, ha⟩⟩
   obtain ⟨p, S, hS⟩ := borel_determinacy hB hP
   obtain ⟨σ, h1, h2⟩ := exists_strategy_fun T' p S
   cases p with
   | zero =>
     refine Or.inl ⟨σ, fun l hl he => h1 l hl (Nat.even_iff.mp he), fun x hx hf => ?_⟩
     obtain ⟨y, hy, hyx⟩ := hS (h2 (show Stream' α from x) hx fun n hn => hf n (Nat.even_iff.mpr hn))
-    have hy : (y.1 : ℕ → α) ∈ W := hy
+    have hy : (y.val : ℕ → α) ∈ W := hy
     rw [hyx] at hy; exact hy
   | one =>
     refine Or.inr ⟨σ, fun l hl he => h1 l hl (Nat.odd_iff.mp he), fun x hx hf => ?_⟩
     obtain ⟨y, hy, hyx⟩ := hS (h2 (show Stream' α from x) hx fun n hn => hf n (Nat.odd_iff.mpr hn))
-    have hy : (y.1 : ℕ → α) ∉ W := hy
+    have hy : (y.val : ℕ → α) ∉ W := hy
     rw [hyx] at hy; exact hy
 
 end Uniq

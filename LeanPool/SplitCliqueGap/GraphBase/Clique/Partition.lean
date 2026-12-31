@@ -104,13 +104,13 @@ theorem exists_isCliquePartition_card_eq_edgeFinset (G : SimpleGraph V) [Decidab
   · simp only [Finset.mem_image, mem_edgeFinset]
     rintro s ⟨e, he, rfl⟩
     induction e using Sym2.ind with
-    | h a b =>
+    | mk a b =>
       rw [mem_edgeSet] at he
       rw [Sym2.toFinset_mk_eq, Finset.card_pair he.ne]
   · simp only [Finset.mem_image, mem_edgeFinset]
     rintro s ⟨e, he, rfl⟩
     induction e using Sym2.ind with
-    | h a b =>
+    | mk a b =>
       rw [mem_edgeSet] at he
       rw [Sym2.toFinset_mk_eq, Finset.coe_pair]
       exact isClique_pair.mpr (fun _ => he)
@@ -125,7 +125,7 @@ theorem exists_isCliquePartition_card_eq_edgeFinset (G : SimpleGraph V) [Decidab
     intro e he e' _ h
     simp only [mem_edgeFinset, Finset.mem_coe] at he
     induction e using Sym2.ind with
-    | h a b =>
+    | mk a b =>
       have hab := (mem_edgeSet G).mp he
       have ha : a ∈ e'.toFinset := by rw [← h]; simp
       have hb : b ∈ e'.toFinset := by rw [← h]; simp

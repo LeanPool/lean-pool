@@ -47,7 +47,7 @@ theorem lintegral_le_of_eLpNorm_le {f : Ω → ℝ} {q : ℕ} (hq : 1 ≤ q)
     (hf : AEStronglyMeasurable f P) {b : ENNReal}
     (h : eLpNorm f (q : ENNReal) P ≤ b) : ∫⁻ ω, ‖f ω‖ₑ ^ q ∂P ≤ b ^ q := by
   rw [← eLpNorm_nat_pow_eq_lintegral hq hf]
-  exact pow_le_pow_left' h q
+  exact pow_le_pow_left h q
 
 /-- **Minkowski for sums.** -/
 theorem lintegral_enorm_pow_add_le {f g : Ω → ℝ} {q : ℕ} (hq : 1 ≤ q)
@@ -129,12 +129,12 @@ theorem lintegral_enorm_pow_mul_le {f g : Ω → ℝ} {q : ℕ}
 theorem lintegral_enorm_pow_mono {f : Ω → ℝ} {q : ℕ} {a b : ℝ}
     (h : ∫⁻ ω, ‖f ω‖ₑ ^ q ∂P ≤ ENNReal.ofReal a ^ q) (hab : a ≤ b) :
     ∫⁻ ω, ‖f ω‖ₑ ^ q ∂P ≤ ENNReal.ofReal b ^ q :=
-  h.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal hab) q)
+  h.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal hab) q)
 
 /-- Monotonicity in the bound, for any enormous left side. -/
 theorem le_ofReal_pow_mono {X : ENNReal} {q : ℕ} {a b : ℝ} (h : X ≤ ENNReal.ofReal a ^ q)
     (hab : a ≤ b) : X ≤ ENNReal.ofReal b ^ q :=
-  h.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal hab) q)
+  h.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal hab) q)
 
 end RegularityStructures.Phi43
 

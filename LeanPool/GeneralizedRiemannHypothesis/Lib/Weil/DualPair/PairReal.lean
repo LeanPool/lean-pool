@@ -45,8 +45,8 @@ def pairHomInf := blockU.comp (.pi fun w ↦ (pairHom ..).comp ((Pi.evalMonoidHo
 
 /-- The real Weil representation of the pair with weights γ, γ′: (x, y) acts by ∏_w (det
 y_w)^{γ_w} (det x_w)^{−γ′_w} times the Fock operator of z ↦ y z x⁻¹. -/
-@[simps! -isSimp apply_apply] def realPairWeil := (⟨⟨fun p ↦ (∏ w, (p.2 w).1.1.det ^ γ w *
-  (p.1 w).1.1.det ^ (-γ' w)) • realWeil (pairHomInf p), by simp⟩, by
+@[simps! -isSimp apply_apply] def realPairWeil := (⟨⟨fun p ↦ (∏ w, (p.2 w).val.val.det ^ γ w *
+  (p.1 w).val.val.det ^ (-γ' w)) • realWeil (pairHomInf p), by simp⟩, by
   simp_intro .. [mul_zpow]; module⟩ : _ →* PairFock E s s' →L[ℂ] PairFock ..)
 
 @[fun_prop] lemma continuous_realPairWeil : Continuous fun q : _ × PairFock E s s' ↦
@@ -63,7 +63,7 @@ y_w)^{γ_w} (det x_w)^{−γ′_w} times the Fock operator of z ↦ y z x⁻¹. 
 
 attribute [simp] principalMinor_of_forall principalMinor_of_forall_not
 
-lemma det_eq_prod_principalMinor {u : USign s} (h : ↑u ∈ blockDiagAlg s) : u.1.1.det = ∏ σ,
+lemma det_eq_prod_principalMinor {u : USign s} (h : ↑u ∈ blockDiagAlg s) : u.val.val.det = ∏ σ,
   principalMinor u (s · = σ) := by
   simpa using! BlockTriangular.det_fintype (mem_blockDiagAlg.1 h · · ·.ne')
 
@@ -74,8 +74,9 @@ lemma realPairWeil_polyVector (hx : ∀ w, ↑(x w) ∈ blockDiagAlg s) (hy : �
   ↑(y w) ∈ blockDiagAlg s') P : realPairWeil γ γ' (x, y) (polyVector _ P) =
   (∏ w, ∏ σ ∈ {1, -1}, principalMinor (y w) (s' · = σ) ^ (γ w - Nat.card {i //
   s i = -σ}) * principalMinor (x w) (s · = σ) ^ (Nat.card {i // s' i = -σ} - γ' w)) •
-  polyVector _ (aeval (fun c ↦ ∑ i, ∑ j, ite (s' c.2.1 = s c.2.2) ((y c.1).1.1 i c.2.1 *
-  (x c.1)⁻¹.1.1 c.2.2 j) ((y c.1)⁻¹.1.1 c.2.1 i * (x c.1).1.1 j c.2.2) • X (c.1, i, j)) P) := by
+  polyVector _ (aeval (fun c ↦ ∑ i, ∑ j, ite (s' c.2.1 = s c.2.2) ((y c.1).val.val i c.2.1 *
+  (x c.1)⁻¹.val.val c.2.2 j) ((y c.1)⁻¹.val.val c.2.1 i * (x c.1).val.val j c.2.2) • X (c.1, i,
+  j)) P) := by
   have e := maxCompactU.coe_inv ⟨pairHomInf (x, y), ?_⟩
   focus
     erw [_root_.smul_apply, weilRep_eq_integral, ← integrated_vacElem (polyVector _ (aeval _ P)),
@@ -89,10 +90,16 @@ lemma realPairWeil_polyVector (hx : ∀ w, ↑(x w) ∈ blockDiagAlg s) (hy : �
   focus
     simp only [unitary_smul_eq_mulVec, InvMemClass.coe_inv, coe_units_inv, polyVector_apply,
       realVac, star_mulVec_dotProduct, conjTranspose_conjTranspose, mulVec_mulVec, ite_smul,
-      sum_ite_irrel, aeval_eq_bind₁, RingHom.id_apply, e]
+      sum_ite_irrel, RingHom.id_apply, e]
     simp only [← e, isUnit_iff_ne_zero, ne_eq, GeneralLinearGroup.det_ne_zero, not_false_eq_true,
       mul_nonsing_inv, one_mulVec, mul_eq_mul_right_iff, Complex.exp_ne_zero, or_false]
-    convert! (eval₂Hom_bind₁ ..).symm
+    convert! (map_aeval ..).symm
+    · rename_i v
+      have constants : (eval (holCoord (realSigns E (homSigns s s')) v)).comp
+          (algebraMap ℂ (MvPolynomial (NumberField.InfinitePlace E × n' × n) ℂ)) =
+          RingHom.id ℂ := by ext; simp [algebraMap_eq]
+      rw [constants]
+      rfl
     nth_rw 1 [holCoord_eq, e]; norm_cast
   · simp only [pairSign, one_mul, mul_eq_one_iff_eq_inv, Int.units_inv_eq_self, pairHomInf, pairHom,
       MonoidHom.coe_comp, Function.comp_apply, val_blockU_apply_coe, MonoidHom.pi_apply,
@@ -109,7 +116,7 @@ lemma realPairWeil_polyVector (hx : ∀ w, ↑(x w) ∈ blockDiagAlg s) (hy : �
       RingHomCompTriple.comp_apply,
       RingHom.id_apply, ← map_inv, Prod.inv_mk, Pi.inv_apply, InvMemClass.coe_inv, coe_units_inv,
       inv_inv_of_invertible,
-      holCoord_eq, apply_ite, map_sum, eval₂Hom_smul, eval₂Hom_X', smul_eq_mul]
+      holCoord_eq, apply_ite, map_sum, smul_eval, eval_X]
     split <;> grind [mul_eq_zero, mem_blockDiagAlg, → blockDiagAlg.inv_mem]
   · simp only [det_eq_prod_principalMinor, UnitsInt.univ, mem_singleton, units_ne_neg_self,
       not_false_eq_true,

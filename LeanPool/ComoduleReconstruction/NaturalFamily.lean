@@ -57,7 +57,7 @@ theorem tensor_ext_functional {M : Type*} [AddCommMonoid M] [Module k M]
       TensorProduct.lid k W ((b.coord i).rTensor W z) := fun z i => by
     induction z with
     | tmul m v => simp
-    | add z z' hz hz' => simp only [map_add, Finsupp.add_apply, hz, hz']
+    | add z z' hz hz' => simp only [map_add, add_apply, hz, hz']
   apply (TensorProduct.equivFinsuppOfBasisLeft b).injective
   ext i
   rw [key, key, h]
@@ -99,39 +99,39 @@ abbrev FiniteRegular : Set (Subcomodule k C C) :=
 /-- A finite-dimensional subcomodule of `C` as an object of the category of finite-dimensional
 comodules. -/
 noncomputable abbrev regularObject (N : FiniteRegular k C) : FGComoduleCat.{u, v, v} k C :=
-  ⟨ComoduleCat.of k C N.1, Subcomodule.mem_finiteSubcomodules.mp N.2⟩
+  ⟨ComoduleCat.of k C N.val, Subcomodule.mem_finiteSubcomodules.mp N.property⟩
 
 /-- The counit restricted to a finite-dimensional subcomodule of `C`. -/
 noncomputable abbrev regularCounit (N : FiniteRegular k C) : regularObject N →ₗ[k] k :=
-  Coalgebra.counit (R := k) (A := C) ∘ₗ SMulMemClass.subtype N.1
+  Coalgebra.counit (R := k) (A := C) ∘ₗ SMulMemClass.subtype N.val
 
 /-- The inclusion of a finite-dimensional subcomodule of `C` in a larger one. -/
-noncomputable def regularInclusion {N Q : FiniteRegular k C} (h : N.1 ≤ Q.1) :
+noncomputable def regularInclusion {N Q : FiniteRegular k C} (h : N.val ≤ Q.val) :
     regularObject N ⟶ regularObject Q :=
   ObjectProperty.homMk (ComoduleCat.ofHom (R := k) (C := C)
-    ((Subcomodule.subtype N.1).codRestrict Q.1 fun n => by
+    ((Subcomodule.subtype N.val).codRestrict Q.val fun n => by
       rw [Subcomodule.subtype_apply]
-      exact h n.2))
+      exact h n.property))
 
-theorem regularInclusion_toLinearMap {N Q : FiniteRegular k C} (h : N.1 ≤ Q.1) :
+theorem regularInclusion_toLinearMap {N Q : FiniteRegular k C} (h : N.val ≤ Q.val) :
     (regularInclusion h).hom.toLinearMap = Submodule.inclusion h :=
   LinearMap.ext fun n => Subtype.ext <|
-    (Comodule.Hom.codRestrict_apply (Subcomodule.subtype N.1) Q.1 _ n).trans
-      (Subcomodule.subtype_apply N.1 n)
+    (Comodule.Hom.codRestrict_apply (Subcomodule.subtype N.val) Q.val _ n).trans
+      (Subcomodule.subtype_apply N.val n)
 
 /-- The value of a natural family on a finite-dimensional subcomodule of `C`, read through the
 counit. -/
-noncomputable def localValue (η : NaturalFamily k C V) (N : FiniteRegular k C) : N.1 →ₗ[k] V :=
-  (TensorProduct.lid k V).toLinearMap ∘ₗ (regularCounit N).rTensor V ∘ₗ η.1 (regularObject N)
+noncomputable def localValue (η : NaturalFamily k C V) (N : FiniteRegular k C) : N.val →ₗ[k] V :=
+  (TensorProduct.lid k V).toLinearMap ∘ₗ (regularCounit N).rTensor V ∘ₗ η.val (regularObject N)
 
-theorem localValue_apply (η : NaturalFamily k C V) (N : FiniteRegular k C) (n : N.1) :
+theorem localValue_apply (η : NaturalFamily k C V) (N : FiniteRegular k C) (n : N.val) :
     localValue η N n =
-      TensorProduct.lid k V ((regularCounit N).rTensor V (η.1 (regularObject N) n)) := rfl
+      TensorProduct.lid k V ((regularCounit N).rTensor V (η.val (regularObject N) n)) := rfl
 
 theorem localValue_inclusion (η : NaturalFamily k C V) (N Q : FiniteRegular k C)
-    (h : N.1 ≤ Q.1) : localValue η N = localValue η Q ∘ₗ Submodule.inclusion h := by
+    (h : N.val ≤ Q.val) : localValue η N = localValue η Q ∘ₗ Submodule.inclusion h := by
   refine LinearMap.ext fun n => ?_
-  have hn := η.2 (regularInclusion h) n
+  have hn := η.property (regularInclusion h) n
   rw [regularInclusion_toLinearMap] at hn
   rw [LinearMap.comp_apply, localValue_apply, localValue_apply]
   refine Eq.trans ?_ (congrArg (fun z => TensorProduct.lid k V
@@ -147,7 +147,7 @@ noncomputable def linearOfFamily (η : NaturalFamily k C V) : C →ₗ[k] V :=
 coefficients for a functional `φ`. -/
 theorem exists_regular_hom (M : FGComoduleCat.{u, v, v} k C) (φ : M →ₗ[k] k) :
     ∃ (N : FiniteRegular k C) (f : M ⟶ regularObject N),
-      (∀ m : M, SMulMemClass.subtype N.1 (f.hom.toLinearMap m) =
+      (∀ m : M, SMulMemClass.subtype N.val (f.hom.toLinearMap m) =
         matrixCoefficient (R := k) (C := C) φ m) ∧
       regularCounit N ∘ₗ f.hom.toLinearMap = φ := by
   let c := matrixCoefficientHom (R := k) (C := C) (M := M) φ
@@ -156,7 +156,7 @@ theorem exists_regular_hom (M : FGComoduleCat.{u, v, v} k C) (φ : M →ₗ[k] k
   let f : M ⟶ regularObject N :=
     ObjectProperty.homMk
       (ComoduleCat.ofHom (R := k) (C := C) (c.codRestrict c.range c.mem_range_self))
-  have hf : ∀ m : M, SMulMemClass.subtype N.1 (f.hom.toLinearMap m) =
+  have hf : ∀ m : M, SMulMemClass.subtype N.val (f.hom.toLinearMap m) =
       matrixCoefficient (R := k) (C := C) φ m := fun m =>
     (Comodule.Hom.codRestrict_apply c c.range c.mem_range_self m).trans
       (matrixCoefficientHom_apply φ m)
@@ -168,16 +168,16 @@ theorem exists_regular_hom (M : FGComoduleCat.{u, v, v} k C) (φ : M →ₗ[k] k
 theorem linearOfFamily_matrixCoefficient (η : NaturalFamily k C V)
     (M : FGComoduleCat.{u, v, v} k C) (φ : M →ₗ[k] k) (m : M) :
     linearOfFamily η (matrixCoefficient (R := k) (C := C) φ m) =
-      TensorProduct.lid k V (φ.rTensor V (η.1 M m)) := by
+      TensorProduct.lid k V (φ.rTensor V (η.val M m)) := by
   obtain ⟨N, f, hf, hφ⟩ := exists_regular_hom M φ
   rw [← hf m]
   refine (Subcomodule.finiteSubcomoduleLift_apply (localValue η) (localValue_inclusion η) N
     (f.hom.toLinearMap m)).trans ?_
   rw [localValue_apply]
   refine (congrArg (fun z => TensorProduct.lid k V
-    ((regularCounit N).rTensor V z)) (η.2 f m)).trans ?_
+    ((regularCounit N).rTensor V z)) (η.property f m)).trans ?_
   rw [← LinearMap.rTensor_comp_apply]
-  exact congrArg (fun ψ : M →ₗ[k] k => TensorProduct.lid k V (ψ.rTensor V (η.1 M m))) hφ
+  exact congrArg (fun ψ : M →ₗ[k] k => TensorProduct.lid k V (ψ.rTensor V (η.val M m))) hφ
 
 /-- Every element of `C` is a matrix coefficient of a finite-dimensional comodule. -/
 theorem exists_matrixCoefficient_eq (c : C) :
@@ -207,8 +207,8 @@ theorem naturalFamilyEquiv_coe (s : C →ₗ[k] V) (M : FGComoduleCat.{u, v, v} 
 
 /-- The components of a natural family are the contractions with its linear map. -/
 theorem coactAlong_naturalFamilyEquiv_symm (η : NaturalFamily k C V)
-    (M : FGComoduleCat.{u, v, v} k C) : coactAlong M (naturalFamilyEquiv.symm η) = η.1 M :=
-  congrArg (fun θ : NaturalFamily k C V => θ.1 M) (naturalFamilyEquiv.apply_symm_apply η)
+    (M : FGComoduleCat.{u, v, v} k C) : coactAlong M (naturalFamilyEquiv.symm η) = η.val M :=
+  congrArg (fun θ : NaturalFamily k C V => θ.val M) (naturalFamilyEquiv.apply_symm_apply η)
 
 /-- A linear map on `C` is determined by its contractions with the finite-dimensional
 comodules. -/
@@ -249,7 +249,7 @@ noncomputable def familyOfEndomorphism (η : End (fibreFunctor k C)) : NaturalFa
     have h := LinearMap.congr_fun (congrArg SemimoduleCat.Hom.hom (η.asHom.naturality f)) m
     change (TensorProduct.rid k N).symm ((η.asHom.app N).hom (f.hom.toLinearMap m)) = _
     refine (congrArg (TensorProduct.rid k N).symm h).trans ?_
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, TensorProduct.rid_symm_apply,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, TensorProduct.rid_symm_apply,
       LinearMap.rTensor_tmul]
     rfl⟩
 

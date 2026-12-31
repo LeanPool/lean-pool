@@ -76,7 +76,7 @@ theorem piHalf_lintegral_mul_pow_le_of_bound
   calc ∫⁻ ω, (a ω * b ω) ^ p ∂P ≤ ∫⁻ ω, ENNReal.ofReal A ^ p * b ω ^ p ∂P :=
         lintegral_mono fun ω => by
           rw [mul_pow]
-          exact mul_le_mul_of_nonneg_right (pow_le_pow_left' (hA ω) p) zero_le
+          exact mul_le_mul_of_nonneg_right (pow_le_pow_left (hA ω) p) zero_le
     _ = ENNReal.ofReal A ^ p * ∫⁻ ω, b ω ^ p ∂P :=
         lintegral_const_mul' _ _ (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
     _ ≤ ENNReal.ofReal A ^ p * ENNReal.ofReal B ^ p := mul_le_mul_of_nonneg_left hb zero_le
@@ -85,7 +85,7 @@ theorem piHalf_lintegral_mul_pow_le_of_bound
 
 theorem piHalf_ofReal_pow_le {x y : ℝ} (h : x ≤ y) (p : ℕ) :
     ENNReal.ofReal x ^ p ≤ ENNReal.ofReal y ^ p :=
-  pow_le_pow_left' (ENNReal.ofReal_le_ofReal h) p
+  pow_le_pow_left (ENNReal.ofReal_le_ofReal h) p
 
 /-- The scalar bookkeeping behind the three cases: `A * B ≤ max 1 C * C * s^β * d^α`. -/
 theorem piHalf_case_const_le {C a b : ℝ} (hC : 0 ≤ C) (ha : 0 ≤ a) (hb : 0 ≤ b) :

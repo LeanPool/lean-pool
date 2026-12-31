@@ -180,117 +180,84 @@ private theorem helper_targetEdgeOutside_444.{u_1, u_2} :
 
 private theorem helper_continuation_618.{u_1, u_2} :
     open scoped Classical in
-    ∀ {V : Type u_1} {E : Type u_2} [ Fintype V] [ Fintype E] [ DecidableEq E] (G :
-        LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k) (T :
-        TreeSequence G e0) (generating : PartialEdgeColoring E k) (ett : ExtendedTashkinovTree G k
-        e0 input T generating) (hpositive : (0 : ℕ) < ett.rounds), LowerRoundInductionHypothesis G
-        k e0 ett.rounds → (
-    ∀ {A B : TreeSequence G e0}, TreeSequenceInitialSegment A B →
-    ∀ (u w : V), TreeVertexOrder A u w → TreeVertexOrder B u w) →
+    ∀ {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] [DecidableEq E]
+      (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k)
+      (T : TreeSequence G e0) (generating : PartialEdgeColoring E k)
+      (ett : ExtendedTashkinovTree G k e0 input T generating) (hpositive : (0 : ℕ) < ett.rounds),
+    LowerRoundInductionHypothesis G k e0 ett.rounds →
+    (∀ {A B : TreeSequence G e0}, TreeSequenceInitialSegment A B → ∀ (u w : V), TreeVertexOrder A
+      u w → TreeVertexOrder B u w) →
     ∀ (sigma : PartialEdgeColoring E k) (delta : Fin k) (v : V) (_ : v ∈ TreeSequenceVertexSet T)
-        (q : Fin ett.rounds) (vi : V), ett.series.data.kind q.succ = some
-        TashkinovExtensionKind.PE ∨ ett.series.data.kind q.succ = some TashkinovExtensionKind.SE →
-        ett.series.data.chosenVertex q.succ = some vi → v ∈ TreeSequenceVertexSet
-        (ett.series.data.tree (Fin.last ett.rounds).castSucc) →
-    ∀ (w : V), ett.series.data.tree (Fin.last ett.rounds : Fin (ett.rounds + (1 : ℕ))).castSucc =
-        ett.series.data.tree (⟨ett.rounds,
-    by omega
-    ⟩ : Fin (ett.rounds + (2 : ℕ))) →
-    ∀ (gamma : Fin k) (choice : MaximumDefectiveChoice G e0 (ett.series.data.tree ((⟨ett.rounds -
-        (1 : ℕ),
-    by omega
-    ⟩ : Fin ett.rounds) : Fin ett.rounds).succ.castSucc) (TashkinovStoredColors ett.series.data
-        ((⟨ett.rounds - (1 : ℕ),
-    by omega
-    ⟩ : Fin ett.rounds) : Fin ett.rounds).castSucc) (ett.series.data.coloring ((⟨ett.rounds - (1 :
-        ℕ),
-    by omega
-    ⟩ : Fin ett.rounds) : Fin ett.rounds).castSucc)), IsProperEdgeColoring G
-        (TwoColorComponentSwap G sigma gamma choice.color (Sum.inl choice.vertex) :
-        PartialEdgeColoring E k) → IsOneEdgeUncolored (TwoColorComponentSwap G sigma gamma
-        choice.color (Sum.inl choice.vertex) : PartialEdgeColoring E k) e0 → StableColoring
-        (ett.series.data.tree (Fin.last ett.rounds : Fin (ett.rounds + (1 : ℕ))).castSucc)
-        (TashkinovStoredColors ett.series.data ((⟨ett.rounds - (1 : ℕ),
-    by omega
-    ⟩ : Fin ett.rounds) : Fin ett.rounds).castSucc) (ett.series.data.coloring ((⟨ett.rounds - (1 :
-        ℕ),
-    by omega
-    ⟩ : Fin ett.rounds) : Fin ett.rounds).castSucc) (TwoColorComponentSwap G sigma gamma
-        choice.color (Sum.inl choice.vertex) : PartialEdgeColoring E k) →
-    ∀ (hqBefore : (↑q : ℕ) + (1 : ℕ) < ett.rounds), (1 : ℕ) ≤ (ett.rounds - (1 : ℕ) : ℕ) →
-    ∀ (hrBefore : (ett.rounds - (1 : ℕ) : ℕ) < ett.rounds), v ∈ TreeSequenceVertexSet
-        (ett.series.data.tree (⟨(↑q : ℕ) + (1 : ℕ),
-    by omega
-    ⟩ : Fin (ett.rounds + (2 : ℕ)))) → TreeSequenceInitialSegment (ett.series.data.tree
-        (⟨(ett.rounds - (1 : ℕ) : ℕ),
-    by omega
-    ⟩ : Fin (ett.rounds + (2 : ℕ)))) (ett.series.data.tree (Fin.last ett.rounds : Fin (ett.rounds
-        + (1 : ℕ))).castSucc) → TreeVertexOrder (ett.series.data.tree (⟨(ett.rounds - (1 : ℕ) :
-        ℕ),
-    by omega
-    ⟩ : Fin (ett.rounds + (2 : ℕ)))) w v → DefectiveColor G (TwoColorComponentSwap G sigma gamma
-        choice.color (Sum.inl choice.vertex) : PartialEdgeColoring E k) (TreeSequenceVertexSet
-        (ett.series.data.tree (⟨(ett.rounds - (1 : ℕ) : ℕ),
-    by omega
-    ⟩ : Fin (ett.rounds + (2 : ℕ))))) delta → BoundaryColorVertex G (TwoColorComponentSwap G sigma
-        gamma choice.color (Sum.inl choice.vertex) : PartialEdgeColoring E k)
-        (TreeSequenceVertexSet (ett.series.data.tree (⟨(ett.rounds - (1 : ℕ) : ℕ),
-    by omega
-    ⟩ : Fin (ett.rounds + (2 : ℕ))))) delta v → BoundaryColorVertex G (TwoColorComponentSwap G
-        sigma gamma choice.color (Sum.inl choice.vertex) : PartialEdgeColoring E k)
-        (TreeSequenceVertexSet (ett.series.data.tree (⟨(ett.rounds - (1 : ℕ) : ℕ),
-    by omega
-    ⟩ : Fin (ett.rounds + (2 : ℕ))))) delta w →
+      (q : Fin ett.rounds) (vi : V),
+    ett.series.data.kind q.succ = some TashkinovExtensionKind.PE ∨ ett.series.data.kind q.succ =
+      some TashkinovExtensionKind.SE →
+    ett.series.data.chosenVertex q.succ = some vi →
+    v ∈ TreeSequenceVertexSet (ett.series.data.tree (Fin.last ett.rounds).castSucc) →
+    ∀ (w : V),
+    ett.series.data.tree (Fin.last ett.rounds : Fin (ett.rounds + (1 : ℕ))).castSucc =
+      ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ))) →
+    ∀ (gamma : Fin k)
+      (choice : MaximumDefectiveChoice G e0 (ett.series.data.tree ((⟨ett.rounds - (1 : ℕ),
+        by omega⟩ : Fin ett.rounds) : Fin ett.rounds).succ.castSucc) (TashkinovStoredColors
+        ett.series.data ((⟨ett.rounds - (1 : ℕ), by omega⟩ : Fin ett.rounds) : Fin
+        ett.rounds).castSucc) (ett.series.data.coloring ((⟨ett.rounds - (1 : ℕ), by omega⟩ : Fin
+        ett.rounds) : Fin ett.rounds).castSucc)),
+    IsProperEdgeColoring G (TwoColorComponentSwap G sigma gamma choice.color (Sum.inl
+      choice.vertex) : PartialEdgeColoring E k) →
+    IsOneEdgeUncolored (TwoColorComponentSwap G sigma gamma choice.color (Sum.inl choice.vertex) :
+      PartialEdgeColoring E k) e0 →
+    StableColoring (ett.series.data.tree (Fin.last ett.rounds : Fin (ett.rounds + (1 :
+      ℕ))).castSucc) (TashkinovStoredColors ett.series.data ((⟨ett.rounds - (1 : ℕ), by omega⟩ :
+      Fin ett.rounds) : Fin ett.rounds).castSucc) (ett.series.data.coloring ((⟨ett.rounds - (1 :
+      ℕ), by omega⟩ : Fin ett.rounds) : Fin ett.rounds).castSucc) (TwoColorComponentSwap G sigma
+      gamma choice.color (Sum.inl choice.vertex) : PartialEdgeColoring E k) →
+    ∀ (hqBefore : (↑q : ℕ) + (1 : ℕ) < ett.rounds),
+    (1 : ℕ) ≤ (ett.rounds - (1 : ℕ) : ℕ) →
+    ∀ (hrBefore : (ett.rounds - (1 : ℕ) : ℕ) < ett.rounds),
+    v ∈ TreeSequenceVertexSet (ett.series.data.tree (⟨(↑q : ℕ) + (1 : ℕ), by omega⟩ : Fin
+      (ett.rounds + (2 : ℕ)))) →
+    TreeSequenceInitialSegment (ett.series.data.tree (⟨(ett.rounds - (1 : ℕ) : ℕ), by omega⟩ : Fin
+      (ett.rounds + (2 : ℕ)))) (ett.series.data.tree (Fin.last ett.rounds : Fin (ett.rounds + (1 :
+      ℕ))).castSucc) →
+    TreeVertexOrder (ett.series.data.tree (⟨(ett.rounds - (1 : ℕ) : ℕ), by omega⟩ : Fin
+      (ett.rounds + (2 : ℕ)))) w v →
+    DefectiveColor G (TwoColorComponentSwap G sigma gamma choice.color (Sum.inl choice.vertex) :
+      PartialEdgeColoring E k) (TreeSequenceVertexSet (ett.series.data.tree (⟨(ett.rounds - (1 :
+      ℕ) : ℕ), by omega⟩ : Fin (ett.rounds + (2 : ℕ))))) delta →
+    BoundaryColorVertex G (TwoColorComponentSwap G sigma gamma choice.color (Sum.inl
+      choice.vertex) : PartialEdgeColoring E k) (TreeSequenceVertexSet (ett.series.data.tree
+      (⟨(ett.rounds - (1 : ℕ) : ℕ), by omega⟩ : Fin (ett.rounds + (2 : ℕ))))) delta v →
+    BoundaryColorVertex G (TwoColorComponentSwap G sigma gamma choice.color (Sum.inl
+      choice.vertex) : PartialEdgeColoring E k) (TreeSequenceVertexSet (ett.series.data.tree
+      (⟨(ett.rounds - (1 : ℕ) : ℕ), by omega⟩ : Fin (ett.rounds + (2 : ℕ))))) delta w →
     ∀ (lower : ExtendedTashkinovTree G k e0 input (ett.series.data.tree (⟨(ett.rounds - (1 : ℕ) :
-        ℕ) + (1 : ℕ),
-    by omega
-    ⟩ : Fin (ett.rounds + (2 : ℕ)))) (ett.series.data.coloring (⟨(ett.rounds - (1 : ℕ) : ℕ),
-    by omega
-    ⟩ : Fin (ett.rounds + (1 : ℕ))))) (hr : lower.rounds = (ett.rounds - (1 : ℕ) : ℕ)),
-        MaximumProperty lower → (
-    ∀ (i : Fin (lower.rounds + (2 : ℕ))), lower.series.data.tree i = ett.series.data.tree
-        (Fin.castLE (
-    by omega
-    ) i)) → (
-    ∀ (i : Fin (lower.rounds + (1 : ℕ))), lower.series.data.coloring i = ett.series.data.coloring
-        (Fin.castLE (
-    by omega
-    ) i) ∧ lower.series.data.stored i = ett.series.data.stored (Fin.castLE (
-    by omega
-    ) i) ∧ lower.series.data.connectingEdges i = ett.series.data.connectingEdges (Fin.castLE (
-    by omega
-    ) i) ∧ lower.series.data.kind i = ett.series.data.kind (Fin.castLE (
-    by omega
-    ) i) ∧ lower.series.data.chosenVertex i = ett.series.data.chosenVertex (Fin.castLE (
-    by omega
-    ) i) ∧ lower.series.data.outsideVertex i = ett.series.data.outsideVertex (Fin.castLE (
-    by omega
-    ) i) ∧ lower.series.data.delta i = ett.series.data.delta (Fin.castLE (
-    by omega
-    ) i) ∧ lower.series.data.gamma i = ett.series.data.gamma (Fin.castLE (
-    by omega
-    ) i) ∧ TashkinovStoredColors lower.series.data i = TashkinovStoredColors ett.series.data
-        (Fin.castLE (
-    by omega
-    ) i) ∧ lower.series.certified i ≍ ett.series.certified (Fin.castLE (
-    by omega
-    ) i)) → Fin.castLE (Decidable.byContradiction fun (a : ¬lower.rounds + (1 : ℕ) ≤ ett.rounds +
-        (1 : ℕ)) ↦
-    by omega
-    ) (Fin.last lower.rounds : Fin (lower.rounds + (1 : ℕ))) = ((⟨ett.rounds - (1 : ℕ),
-    by omega
-    ⟩ : Fin ett.rounds) : Fin ett.rounds).castSucc → Fin.castLE (Decidable.byContradiction fun (a
-        : ¬lower.rounds + (1 : ℕ) + (1 : ℕ) ≤ ett.rounds + (1 : ℕ) + (1 : ℕ)) ↦
-    by omega
-    ) (Fin.last lower.rounds : Fin (lower.rounds + (1 : ℕ))).castSucc = ((⟨ett.rounds - (1 : ℕ),
-    by omega
-    ⟩ : Fin ett.rounds) : Fin ett.rounds).castSucc.castSucc → v = vi ∨ TreeVertexOrder T v vi := by
+        ℕ) + (1 : ℕ), by omega⟩ : Fin (ett.rounds + (2 : ℕ)))) (ett.series.data.coloring
+        (⟨(ett.rounds - (1 : ℕ) : ℕ), by omega⟩ : Fin (ett.rounds + (1 : ℕ)))))
+      (hr : lower.rounds = (ett.rounds - (1 : ℕ) : ℕ)),
+    MaximumProperty lower →
+    (∀ (i : Fin (lower.rounds + (2 : ℕ))), lower.series.data.tree i = ett.series.data.tree
+      (Fin.castLE (by omega) i)) →
+    (∀ (i : Fin (lower.rounds + (1 : ℕ))), lower.series.data.coloring i = ett.series.data.coloring
+      (Fin.castLE (by omega) i) ∧ lower.series.data.stored i = ett.series.data.stored (Fin.castLE
+      (by omega) i) ∧ lower.series.data.connectingEdges i = ett.series.data.connectingEdges
+      (Fin.castLE (by omega) i) ∧ lower.series.data.kind i = ett.series.data.kind (Fin.castLE
+      (by omega) i) ∧ lower.series.data.chosenVertex i = ett.series.data.chosenVertex (Fin.castLE
+      (by omega) i) ∧ lower.series.data.outsideVertex i = ett.series.data.outsideVertex
+      (Fin.castLE (by omega) i) ∧ lower.series.data.delta i = ett.series.data.delta (Fin.castLE
+      (by omega) i) ∧ lower.series.data.gamma i = ett.series.data.gamma (Fin.castLE (by omega) i)
+      ∧ TashkinovStoredColors lower.series.data i = TashkinovStoredColors ett.series.data
+      (Fin.castLE (by omega) i) ∧ lower.series.certified i ≍ ett.series.certified (Fin.castLE
+      (by omega) i)) →
+    Fin.castLE (by omega) (Fin.last lower.rounds : Fin (lower.rounds + (1 : ℕ))) = ((⟨ett.rounds -
+      (1 : ℕ), by omega⟩ : Fin ett.rounds) : Fin ett.rounds).castSucc →
+    Fin.castLE (by omega) (Fin.last lower.rounds : Fin (lower.rounds + (1 : ℕ))).castSucc =
+      ((⟨ett.rounds - (1 : ℕ), by omega⟩ : Fin ett.rounds) : Fin ett.rounds).castSucc.castSucc →
+    v = vi ∨ TreeVertexOrder T v vi := by
   classical
   intro V E _ _ _ G k e0 input T generating ett hpositive hlower orderTransfer sigma delta v hvFinal
       q vi hkind hchosen hvN w
   set terminal : Fin (ett.rounds + (1 : ℕ)) := Fin.last ett.rounds
-  set previous : Fin ett.rounds := (⟨ett.rounds - (1 : ℕ), by omega⟩ :
-                        Fin ett.rounds)
+  set previous : Fin ett.rounds := (⟨ett.rounds - (1 : ℕ), by omega⟩ : Fin ett.rounds)
   intro htreeTerminal gamma choice
   set recovered : PartialEdgeColoring E k := TwoColorComponentSwap G sigma gamma choice.color
       (Sum.inl choice.vertex)
@@ -311,12 +278,10 @@ private theorem helper_continuation_618.{u_1, u_2} :
     apply Fin.ext
     simp [r, terminal]
     omega
-  have hvLower : v ∈ TreeSequenceVertexSet
-      (ett.series.data.tree ⟨r + 1, by omega⟩) := by
+  have hvLower : v ∈ TreeSequenceVertexSet (ett.series.data.tree ⟨r + 1, by omega⟩) := by
     rw [hdisplay]
     exact hvN
-  rcases hdata nLower with
-    ⟨hnColor, hnRawStored, hnEdges, hnKind, hnVertex, hnOutside,
+  rcases hdata nLower with ⟨hnColor, hnRawStored, hnEdges, hnKind, hnVertex, hnOutside,
       hnDelta, hnGamma, hnStored, hnCert⟩
   have hnColor' : lower.series.data.coloring nLower =
       ett.series.data.coloring previous.castSucc := by
@@ -324,13 +289,11 @@ private theorem helper_continuation_618.{u_1, u_2} :
   have hnStored' : TashkinovStoredColors lower.series.data nLower =
       TashkinovStoredColors ett.series.data previous.castSucc := by
     rw [hnStored, hnCast]
-  have hnTree' : lower.series.data.tree nLower.castSucc =
-      ett.series.data.tree ⟨r, by omega⟩ := by
+  have hnTree' : lower.series.data.tree nLower.castSucc = ett.series.data.tree ⟨r, by omega⟩ := by
     rw [htree nLower.castSucc, hnTreeCast, ← hrTree]
   have hstableR := hrecoveredStable.mono hRTerminal.vertexSet_subset
     (fun _ membership => membership)
-  have hstableLower : StableColoring
-      (lower.series.data.tree nLower.castSucc)
+  have hstableLower : StableColoring (lower.series.data.tree nLower.castSucc)
       (TashkinovStoredColors lower.series.data nLower)
       (lower.series.data.coloring nLower) recovered := by
     rw [hnTree', hnStored', hnColor']
@@ -339,12 +302,9 @@ private theorem helper_continuation_618.{u_1, u_2} :
   have hqCast : Fin.castLE (by omega) qLower.succ = q.succ := by
     apply Fin.ext
     rfl
-  rcases hdata qLower.succ with
-    ⟨_, _, _, hqKind, hqVertex, _, _, _, _, _⟩
-  have hkindLower : lower.series.data.kind qLower.succ =
-        some TashkinovExtensionKind.PE ∨
-      lower.series.data.kind qLower.succ =
-        some TashkinovExtensionKind.SE := by
+  rcases hdata qLower.succ with ⟨_, _, _, hqKind, hqVertex, _, _, _, _, _⟩
+  have hkindLower : lower.series.data.kind qLower.succ = some TashkinovExtensionKind.PE ∨
+      lower.series.data.kind qLower.succ = some TashkinovExtensionKind.SE := by
     rw [hqKind, hqCast]
     exact hkind
   have hchosenLower : lower.series.data.chosenVertex qLower.succ =
@@ -374,21 +334,17 @@ private theorem helper_continuation_618.{u_1, u_2} :
       delta w := by
     rw [hnTree']
     exact hwBoundaryR
-  have hwvLower : TreeVertexOrder
-      (lower.series.data.tree nLower.castSucc) w v := by
+  have hwvLower : TreeVertexOrder (lower.series.data.tree nLower.castSucc) w v := by
     rw [hnTree']
     exact hwvR
-  have hlowerFive :=
-    (hlower lower (by omega) (by omega) hmaxLower).2.2.2.2.1
+  have hlowerFive := (hlower lower (by omega) (by omega) hmaxLower).2.2.2.2.1
   have hresult := hlowerFive recovered hrecoveredProper hrecoveredOne
     hstableLower delta hdefectiveLower v hvBoundaryLower
-    ⟨w, hwBoundaryLower, hwvLower⟩ hvLower qLower vi hkindLower
-    hchosenLower hfirstLower
+    ⟨w, hwBoundaryLower, hwvLower⟩ hvLower qLower vi hkindLower hchosenLower hfirstLower
   rcases hresult with heq | horder
   · exact Or.inl heq
   · apply Or.inr
-    have hdisplayToT : TreeSequenceInitialSegment
-        (ett.series.data.tree ⟨r + 1, by omega⟩) T := by
+    have hdisplayToT : TreeSequenceInitialSegment (ett.series.data.tree ⟨r + 1, by omega⟩) T := by
       rw [hdisplay]
       rw [htreeTerminal]
       exact ett.abovePenultimate

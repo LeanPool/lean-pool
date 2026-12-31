@@ -35,8 +35,8 @@ noncomputable def regLast (ν : Measure (ℕ × RingSpace d β)) (t : ℝ≥0) :
 
 theorem regLast_coe (t : ℝ≥0) :
     (regLast ν t : ℝ) = (t : ℝ) - ElboimSly.regenStart (slices ν) (t : ℝ) := by
-  have hle := (regenSigma_count (slices ν) t.2).1
-  have hfin := regenSigma_count_lt_top (slices ν) t.2
+  have hle := (regenSigma_count (slices ν) t.val_nonneg).1
+  have hfin := regenSigma_count_lt_top (slices ν) t.val_nonneg
   have :
     (ElboimSly.regenSigma (slices ν) (ElboimSly.regenCount (slices ν) (t : ℝ))).toNNReal ≤ t := by
     have h2 : ElboimSly.regenSigma (slices ν) (ElboimSly.regenCount (slices ν) (t : ℝ)) ≤ t := by
@@ -49,11 +49,11 @@ theorem regLast_coe (t : ℝ≥0) :
 theorem coe_sub_sigma (t : ℝ≥0) :
     (t : ℝ≥0∞) - ElboimSly.regenSigma (slices ν) (ElboimSly.regenCount (slices ν) (t : ℝ)) =
       (regLast ν t : ℝ≥0∞) := by
-  have hfin := regenSigma_count_lt_top (slices ν) t.2
+  have hfin := regenSigma_count_lt_top (slices ν) t.val_nonneg
   have hle :
     (ElboimSly.regenSigma (slices ν) (ElboimSly.regenCount (slices ν) (t : ℝ))).toNNReal ≤ t := by
     have h2 : ElboimSly.regenSigma (slices ν) (ElboimSly.regenCount (slices ν) (t : ℝ)) ≤ t := by
-      simpa using (regenSigma_count (slices ν) t.2).1
+      simpa using (regenSigma_count (slices ν) t.val_nonneg).1
     simpa using ENNReal.toNNReal_mono ENNReal.coe_ne_top h2
   unfold regLast
   rw [ENNReal.coe_sub]
@@ -63,7 +63,7 @@ theorem coe_sub_sigma (t : ℝ≥0) :
 theorem regLast_le_treg (t : ℝ≥0) :
     (regLast ν t : ℝ≥0∞) ≤
       ElboimSly.cycTreg (cycSlice (ElboimSly.regenCount (slices ν) (t : ℝ)) ν) := by
-  have h := ofReal_sub_regenStart_lt (slices ν) t.2
+  have h := ofReal_sub_regenStart_lt (slices ν) t.val_nonneg
   have h2 : ENNReal.ofReal (regLast ν t : ℝ) <
       ElboimSly.cycTreg (slices ν (ElboimSly.regenCount (slices ν) (t : ℝ))) := by
     rw [regLast_coe]; exact h

@@ -99,7 +99,7 @@ theorem nativeProfile_four_visible_tagged_reindex
     sumRows F ((coloredRows xs.length xs).filter (fun r ↦
       @decide (nativeProfileFourVisibleTagged r) (Classical.propDecidable _))) =
       ∑ ρ : NativeProfileForceRecipients, F (nativeProfileForceTaggedRow
-        (nativeProfileForceRecipientEquiv ρ).1) := by
+        (nativeProfileForceRecipientEquiv ρ).val) := by
   classical
   dsimp only
   rw [nativeProfile_force_coloredRows_lift, List.filter_map]
@@ -132,8 +132,8 @@ theorem nativeProfile_four_visible_tagged_reindex
   calc
     _ = sumRows V raw := by simp only [sumRows, List.map_map, V, Function.comp_def]
     _ = ∑ r ∈ raw.toFinset, V r := profile_sumRows_nodup V raw hND
-    _ = ∑ r : NativeProfileForceSelectedRow, V r.1 := by
+    _ = ∑ r : NativeProfileForceSelectedRow, V r.val := by
       exact (Finset.sum_subtype raw.toFinset (fun r ↦ (List.mem_toFinset).trans (hMem r)) V)
-    _ = _ := (nativeProfileForceRecipientEquiv.sum_comp (fun r ↦ V r.1)).symm
+    _ = _ := (nativeProfileForceRecipientEquiv.sum_comp (fun r ↦ V r.val)).symm
 
 end C173.Call47

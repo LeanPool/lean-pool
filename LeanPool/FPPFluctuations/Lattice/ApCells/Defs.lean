@@ -90,7 +90,7 @@ noncomputable def ApertureChart.reduced (c : ApertureChart) (μ : PtNorm 1)
 /-- The exact homogeneous reduced shape, including zero and negative time displacements. -/
 noncomputable def ApertureChart.shape (c : ApertureChart) (μ : PtNorm 1) (b : ℝ)
     (z : ℝ × ℝ) : ℝ :=
-  (μ.1 (pt2 (c.length * z.1) (c.slope * c.length * z.1 + c.width μ * z.2)) -
+  (μ.val (pt2 (c.length * z.1) (c.slope * c.length * z.1 + c.width μ * z.2)) -
     (c.length * z.1 * slopeCost μ c.slope + b * c.width μ * z.2)) / c.Q
 
 /-- Physical displacement at record `j` corresponding to its normalized spatial coordinate. -/
@@ -126,7 +126,7 @@ noncomputable def ApertureRecordSeq.chart {P : Measure (Config 1)} {μ : PtNorm 
   slope := (S.y j : ℝ) / S.n j
 
 private theorem apCells_norm_eq_mul_slope (μ : PtNorm 1) {x : ℝ} (hx : 0 < x) (t : ℝ) :
-    μ.1 (pt2 x (x * t)) = x * slopeCost μ t := by
+    μ.val (pt2 x (x * t)) = x * slopeCost μ t := by
   have he : x • pt2 1 t = pt2 x (x * t) := by rw [apGeom_pt2_smul, mul_one]
   rw [← he, map_smul_eq_mul, Real.norm_eq_abs, abs_of_pos hx, slopeCost]
 
@@ -141,7 +141,7 @@ private theorem apCells_pt2_add (x y u v : ℝ) :
 
 private theorem apCells_support_le_norm (μ : PtNorm 1) (t b : ℝ)
     (hb : ∀ s : ℝ, slopeCost μ t + b * (s - t) ≤ slopeCost μ s)
-    (x y : ℝ) : x * slopeCost μ t + b * (y - t * x) ≤ μ.1 (pt2 x y) := by
+    (x y : ℝ) : x * slopeCost μ t + b * (y - t * x) ≤ μ.val (pt2 x y) := by
   -- Adding a positive multiple of the supporting ray puts the point in the slope chart.
   let k := |x| + 1
   have hk : 0 < k := by dsimp [k]; positivity
@@ -154,7 +154,7 @@ private theorem apCells_support_le_norm (μ : PtNorm 1) (t b : ℝ)
     rw [mul_add, mul_left_comm (x + k) b, mul_sub, hratio]
     ring
   rw [he, ← apCells_norm_eq_mul_slope μ hxk, hratio, ← apCells_pt2_add] at hu
-  have htri := map_add_le_add μ.1 (pt2 x y) (pt2 k (k * t))
+  have htri := map_add_le_add μ.val (pt2 x y) (pt2 k (k * t))
   rw [apCells_norm_eq_mul_slope μ hk] at htri
   linarith only [hu, htri]
 

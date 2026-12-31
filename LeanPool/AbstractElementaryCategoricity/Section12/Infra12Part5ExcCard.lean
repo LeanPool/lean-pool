@@ -53,20 +53,20 @@ theorem infra_12_5_exc_card {J₀ L : Type u} [LinearOrder J₀] [LinearOrder L]
       · exact Or.inl fun q q' => lt_of _ _ _ _ _ _ (Or.inr ⟨rfl, hh⟩)
       · exact Or.inr fun q q' => lt_of _ _ _ _ _ _ (Or.inr ⟨rfl, hh⟩)
     · exact Or.inr fun q q' => lt_of _ _ _ _ _ _ (Or.inl hi)
-  choose q q' s hs hle hlt using fun p : {p : Σ i, H i // TiledTesting.Exc e S p} => p.2
+  choose q q' s hs hle hlt using fun p : {p : Σ i, H i // TiledTesting.Exc e S p} => p.property
   let f : {p : Σ i, H i // TiledTesting.Exc e S p} → S := fun p => ⟨s p, hs p⟩
   have hf : Function.Injective f := by
     intro a b hab
     have hab' : s a = s b := congrArg Subtype.val hab
     by_contra hne
-    have hne' : a.1 ≠ b.1 := fun h => hne (Subtype.ext h)
+    have hne' : a.val ≠ b.val := fun h => hne (Subtype.ext h)
     have ha := hlt a
     have hb := hle b
     rw [hab'] at ha
     have ha' := hle a
     have hb' := hlt b
     rw [hab'] at ha'
-    rcases sep a.1 b.1 hne' with h | h
+    rcases sep a.val b.val hne' with h | h
     · exact absurd ((e.lt_iff_lt.mpr (h (q' a) (q b))).trans_le hb |>.trans ha) (lt_irrefl _)
     · exact absurd ((e.lt_iff_lt.mpr (h (q a) (q' b))).trans_le ha' |>.trans hb') (lt_irrefl _)
   exact Cardinal.mk_le_of_injective hf

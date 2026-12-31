@@ -74,7 +74,7 @@ theorem vectorNormalState_mem_closure_dominated (M : VonNeumannAlgebra H)
     (χ : H) (hχ : ‖χ‖ = 1) :
     vectorNormalState M χ hχ ∈ closure {φ : HC00.NormalStateSpace M |
       ∃ t : ℝ, 0 < t ∧ t < 1 ∧ ∀ T : M.toStarSubalgebra,
-        0 ≤ T → t • φ.1 T ≤ (vectorNormalState M Ω hΩ).1 T} := by
+        0 ≤ T → t • φ.val T ≤ (vectorNormalState M Ω hΩ).val T} := by
   apply Metric.mem_closure_iff.mpr
   intro ε hε
   obtain ⟨S, hS, hn, hd, t, ht, ht1, hdom⟩ :=

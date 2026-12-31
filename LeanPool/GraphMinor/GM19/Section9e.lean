@@ -40,11 +40,12 @@ theorem IsWQO.exists_mono_subseq {Ω : QuasiOrder β} (h : Ω.IsWQO) (f : ℕ �
     (hf : ∀ i, f i ∈ Ω.E) :
     ∃ g : ℕ → ℕ, StrictMono g ∧ ∀ m n, m ≤ n → Ω.le (f (g m)) (f (g n)) := by
   let : Preorder {x // x ∈ Ω.E} :=
-    { le := fun a b ↦ Ω.le a.1 b.1
-      le_refl := fun a ↦ Ω.refl a.1 a.2
-      le_trans := fun a b c h₁ h₂ ↦ Ω.trans a.1 a.2 b.1 b.2 c.1 c.2 h₁ h₂ }
-  have hw : WellQuasiOrdered (α := {x // x ∈ Ω.E}) (· ≤ ·) := fun F ↦ h (fun n ↦ (F n).1) fun n ↦
-    (F n).2
+    { le := fun a b ↦ Ω.le a.val b.val
+      le_refl := fun a ↦ Ω.refl a.val a.property
+      le_trans := fun a b c h₁ h₂ ↦ Ω.trans a.val a.property b.val b.property c.val c.property h₁ h₂
+          }
+  have hw : WellQuasiOrdered (α := {x // x ∈ Ω.E}) (· ≤ ·) := fun F ↦ h (fun n ↦ (F n).val) fun n ↦
+    (F n).property
   obtain ⟨g, hg⟩ := hw.exists_monotone_subseq (fun n ↦ ⟨f n, hf n⟩)
   exact ⟨g, g.strictMono, fun m n hmn ↦ hg m n hmn⟩
 
@@ -153,9 +154,9 @@ theorem theorem_9_3_proof {Pl : Set (Place χ)} (πL : Place χ → List S)
   have hg₀l : ∀ i, l (g₀ i) = l₀ := fun i ↦ Nat.nth_mem_of_infinite hI i
   have hlval : ∀ i, l i = ⟨(as i).map (code i), by simpa using has_len i⟩ := fun i ↦
     Subtype.ext (List.take_of_length_le (by simpa using has_len i))
-  let k := l₀.1.length
+  let k := l₀.val.length
   have hlen : ∀ i, (as (g₀ i)).length = k := fun i ↦ by
-    have h := congrArg (fun c : Lst ↦ c.1.length) ((hlval _).symm.trans (hg₀l i))
+    have h := congrArg (fun c : Lst ↦ c.val.length) ((hlval _).symm.trans (hg₀l i))
     simpa using h
   let y₀ : β := ξ 0 (Arm.top _)
   let x : ℕ → ℕ → β := fun i t ↦
@@ -375,7 +376,7 @@ theorem IsSubInflationIn.image {X₁ X₂ Y₁ Y₂ : Place χ} {f₁ f₂ : S �
     obtain ⟨v₀, hv₀, rfl⟩ := hv
     rw [imgV_image]
     let F : X₂.P.Γ.skAdj.induce (σv v₀) →g Y₂.P.Γ.skAdj.induce (f₂ '' σv v₀) :=
-      ⟨fun x ↦ ⟨f₂ x.1, mem_image_of_mem _ x.2⟩, fun hxy ↦ skAdj_image I₂ hxy⟩
+      ⟨fun x ↦ ⟨f₂ x.val, mem_image_of_mem _ x.property⟩, fun hxy ↦ skAdj_image I₂ hxy⟩
     refine (h.vertex_connected v₀ hv₀).map F ?_
     rintro ⟨_, x, hx, rfl⟩
     exact ⟨⟨x, hx⟩, rfl⟩

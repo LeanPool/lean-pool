@@ -44,7 +44,7 @@ theorem dirs_exists_strip_chord_upper (μ : PtNorm 1) (v : ℝ≥0) (θ aS C c�
         ‖point x - point p‖ ≤ R → ‖point y - point p‖ ≤ R →
         InStrip 0 N x → InStrip 0 N y →
         |((y.2 0 - x.2 0 : ℤ) : ℝ)| ≤ 2 * |((y.1 - x.1 : ℤ) : ℝ)| →
-        (stripTime 0 N ω x y).toReal ≤ μ.1 (point y - point x) + B * R ^ a := by
+        (stripTime 0 N ω x y).toReal ≤ μ.val (point y - point x) + B * R ^ a := by
   obtain ⟨A, T, hA, hT, hloc⟩ :=
     exists_regAbove_estimates μ v θ aS C c₁ Cs hθ haS haS₁ hC hc₁ hCs
   obtain ⟨D, hD, hμ⟩ := dirs_exists_norm_upper μ
@@ -82,7 +82,7 @@ theorem dirs_exists_strip_chord_upper (μ : PtNorm 1) (v : ℝ≥0) (θ aS C c�
       (hv : ‖point v' - point p‖ ≤ 2 * R) :
       ∃ γ : (latticeGraph 1).Walk u v', (γ.length : ℝ) ≤ A * (‖point v' - point u‖ + s) ∧
         walkCost ω γ = passageTime ω u v' ∧
-        (passageTime ω u v' : ℝ) ≤ μ.1 (point v' - point u) + s := by
+        (passageTime ω u v' : ℝ) ≤ μ.val (point v' - point u) + s := by
     obtain ⟨γ, hp, he⟩ := dirs_exists_free_geodesic haS₀ (by linarith) hc₁ hCs hreg u v'
     have hh := hloc N hN p l hTl ω hreg (2 * R) (by linarith) u v' hu hv
     have hpow := hscale (by positivity : 0 ≤ 2 * R) (by linarith : 2 * R ≤ 4 * R)

@@ -130,7 +130,7 @@ theorem noise_lintegral_periodise_slice_mul_le (ρ : ℝ × (Fin 3 → ℝ) → 
         funext y
         congr 1
         funext i
-        change (integerLatticeAddEquiv k).1 i + y i = y i + (k i : ℝ)
+        change (integerLatticeAddEquiv k).val i + y i = y i + (k i : ℝ)
         rw [integerLatticeAddEquiv_apply]
         ring
       calc

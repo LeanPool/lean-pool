@@ -131,8 +131,7 @@ public theorem problem_comap_eq_of_flat.{u_1, u_2, u_3} :
         Eq.{u_2 + 1} (Submodule.restrictScalars.{u_1, u_3, u_2} A N)
             (HSMul.hSMul.{u_1, u_2, u_2} (β := Submodule.{u_1, u_2} A F) p Top.top.{u_2}) →
           Eq.{u_1 + 1}
-            (Ideal.comap.{u_1, u_3, max u_1 u_3} (F := RingHom.{u_1, u_3} A B)
-              (Algebra.algebraMap.{u_1, u_3} A B) P)
+            (Ideal.comap.{u_1, u_3} (Algebra.algebraMap.{u_1, u_3} A B) P)
             p :=
   _root_.Submodule.IsAssociatedPrime.comap_eq_of_flat
 

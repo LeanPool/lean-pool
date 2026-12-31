@@ -153,9 +153,9 @@ private theorem aemeasurable_uncurry_of_continuous_of_aemeasurable
     AEMeasurable (Function.uncurry f) (ν.prod μ) := by
   classical
   let q : ℕ → SimpleFunc Plane Plane := stronglyMeasurable_id.approx
-  let g (n : ℕ) (i : (q n).range) : α → ℂ := (hf i.1).mk (f i.1)
+  let g (n : ℕ) (i : (q n).range) : α → ℂ := (hf i.val).mk (f i.val)
   have hg (n : ℕ) (i : (q n).range) : Measurable (g n i) :=
-    (hf i.1).measurable_mk
+    (hf i.val).measurable_mk
   let G (n : ℕ) (z : Plane × α) : ℂ :=
     g n ⟨q n z.1, SimpleFunc.mem_range_self _ _⟩ z.2
   have hG (n : ℕ) : Measurable (G n) := by
@@ -172,21 +172,21 @@ private theorem aemeasurable_uncurry_of_continuous_of_aemeasurable
         ((⟨q n z.1, SimpleFunc.mem_range_self _ _⟩ : (q n).range), z.2)) := by
       exact (hfst.comp measurable_fst).prodMk measurable_snd
     exact hH'.comp hmap
-  have hω' (n : ℕ) : ∀ᵐ x ∂μ, ∀ i : (q n).range, g n i x = f i.1 x := by
+  have hω' (n : ℕ) : ∀ᵐ x ∂μ, ∀ i : (q n).range, g n i x = f i.val x := by
     rw [ae_all_iff]
     intro i
-    exact (hf i.1).ae_eq_mk.symm
-  have hω : ∀ᵐ x ∂μ, ∀ n, ∀ i : (q n).range, g n i x = f i.1 x := by
+    exact (hf i.val).ae_eq_mk.symm
+  have hω : ∀ᵐ x ∂μ, ∀ n, ∀ i : (q n).range, g n i x = f i.val x := by
     rw [ae_all_iff]
     exact hω'
-  let S : Set α := {x | ∀ n, ∀ i : (q n).range, g n i x = f i.1 x}
+  let S : Set α := {x | ∀ n, ∀ i : (q n).range, g n i x = f i.val x}
   have hS : S =ᵐ[μ] univ := by
     filter_upwards [hω] with x hx
     simp [S, hx]
   have hωprodSet :=
     (Measure.quasiMeasurePreserving_snd (μ := ν) (ν := μ)).preimage_ae_eq hS
   have hωprod : ∀ᵐ z ∂ν.prod μ, ∀ n, ∀ i : (q n).range,
-      g n i z.2 = f i.1 z.2 := by
+      g n i z.2 = f i.val z.2 := by
     filter_upwards [hωprodSet] with z hz
     have hzS : z.2 ∈ S := hz.mpr (Set.mem_univ z.2)
     simpa [S] using hzS

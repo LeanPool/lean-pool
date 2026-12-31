@@ -150,7 +150,7 @@ theorem lintegral_stochasticIntegralBrownian_pow_four_le_Ioc
       refine hstep.trans ?_
       rw [(G0 n).truncate_eval hC0 s ω, abs_sub_comm (F ω s)]
       exact abs_clamp_sub_le hC0 (hCF ω s)
-    exact pow_le_pow_left' (ENNReal.coe_le_coe.mpr hle) 2
+    exact pow_le_pow_left (ENNReal.coe_le_coe.mpr hle) 2
   have htol : Filter.Tendsto (fun n : ℕ => ((n : ℝ≥0∞) + 1)⁻¹) Filter.atTop (nhds 0) := by
     have hg : Filter.Tendsto (fun n : ℕ => n + 1) Filter.atTop Filter.atTop :=
       Filter.tendsto_atTop_mono (fun n => Nat.le_succ n) Filter.tendsto_id
@@ -254,7 +254,7 @@ theorem lintegral_sq_indicator_Ioc_mul_lt_top {P : Measure Ω}
   intro T hT
   refine lt_of_le_of_lt ?_ (hq T hT)
   refine lintegral_mono fun ω => lintegral_mono fun s => ?_
-  refine pow_le_pow_left' (ENNReal.coe_le_coe.mpr ?_) 2
+  refine pow_le_pow_left (ENNReal.coe_le_coe.mpr ?_) 2
   rw [← NNReal.coe_le_coe]
   simpa [Real.norm_eq_abs] using abs_indicator_Ioc_mul_le H a b ω s
 
@@ -351,7 +351,7 @@ theorem lintegral_stochasticIntegralBrownian_sub_sq_le
           refine ENNReal.coe_le_coe.mpr ?_
           rw [← NNReal.coe_le_coe]
           simpa [Real.norm_eq_abs] using hCH ω s
-        calc (‖H ω s‖₊ : ℝ≥0∞) ^ 2 ≤ ENNReal.ofReal C ^ 2 := pow_le_pow_left' h1 2
+        calc (‖H ω s‖₊ : ℝ≥0∞) ^ 2 ≤ ENNReal.ofReal C ^ 2 := pow_le_pow_left h1 2
           _ = ENNReal.ofReal (C ^ 2) := (ENNReal.ofReal_pow hC0 2).symm
       · rw [Set.indicator_of_notMem hs, Set.indicator_of_notMem hs, zero_mul]
         simp
