@@ -290,7 +290,7 @@ theorem isLocalHomeomorph (h : ∀ x, HolIsoAt f x) : IsLocalHomeomorph f := by
 
 theorem subtype_val {s : Set X} {p : s} (h : s ∈ 𝓝 (p : X)) :
     HolIsoAt Subtype.val p :=
-  (Chart.subtype s ⟨_,p.2⟩).holIsoAt (mem_interior_iff_mem_nhds.mpr h)
+  (Chart.subtype s ⟨_,p.property⟩).holIsoAt (mem_interior_iff_mem_nhds.mpr h)
 
 theorem ofHomeomorph (e : X ≃ₜ Y) (he : HolAt e x) (hs : HolAt e.symm (e x)) :
     HolIsoAt e x :=
@@ -300,7 +300,7 @@ end HolIsoAt
 
 theorem HolEmbedding.subtype_val {s : Set X} (hs : IsOpen s) :
     HolEmbedding (Subtype.val : s → X) :=
-  ⟨fun p => (HolIsoAt.subtype_val (hs.mem_nhds p.2)).holImmersionAt, .subtypeVal⟩
+  ⟨fun p => (HolIsoAt.subtype_val (hs.mem_nhds p.property)).holImmersionAt, .subtypeVal⟩
 
 theorem HolEmbedding.ofHomeomorph (e : X ≃ₜ Y) (he : ∀ x, HolAt e x)
     (hs : ∀ y, HolAt e.symm y) : HolEmbedding e :=
