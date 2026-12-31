@@ -316,9 +316,11 @@ private lemma curve_total (i : Circles A R) (hz : z ∈ (curve T i).rim)
     gcongr; linarith [P.exp_two, Real.exp_pos T]
   refine (D.total_bound (Real.exp_pos _)
     ((ball_subset_ball r).trans (P.curve_margin i hz)) hR hzu hd).trans ?_
-  rw [mul_comm C, Real.exp_natCast_mul, ← Real.exp_natCast_mul u, ← Real.exp_natCast_mul d,
+  rw [mul_comm C]
+  rw [← Real.exp_natCast_mul (100 * (A.card + 2)) u, ← Real.exp_natCast_mul 20 d,
     ← Real.exp_add, ← Real.exp_sub, sub_neg_eq_add]
   push_cast
+  rw [← Real.exp_natCast_mul h]
   gcongr
   refine le_trans ?_ hc
   gcongr ?_ * _ + _ + _

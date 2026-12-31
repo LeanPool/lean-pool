@@ -37,7 +37,7 @@ variable {k A K : Type*} [Field k] [Field K] [IsAlgClosed K]
   [CommRing A] [Algebra k A] [Algebra.FiniteType k A]
 
 theorem Sol.exists_over_maximal (ι : k →+* K) (m : Ideal A) [m.IsMaximal] :
-    ∃ x : Sol ι A, RingHom.ker x = m := by
+    ∃ x : Sol ι A, RingHom.ker x.toRingHom = m := by
   let := ι.toAlgebra
   let := Ideal.Quotient.field m
   have := finite_of_finite_type_of_isJacobsonRing k (A ⧸ m)
@@ -56,7 +56,8 @@ theorem Sol.eq_of_forall [IsReduced A] (ι : k →+* K) {a b : A}
   refine Ideal.mem_sInf.mpr fun m hm => ?_
   have : m.IsMaximal := hm.2
   obtain ⟨x, rfl⟩ := Sol.exists_over_maximal ι m
-  exact RingHom.mem_ker.mpr (by rw [map_sub, h x, sub_self])
+  have hx : x.toRingHom a = x.toRingHom b := h x
+  exact RingHom.mem_ker.mpr (by rw [map_sub, hx, sub_self])
 
 theorem Sol.coprime_of_forall (ι : k →+* K) {a b : A}
     (h : ∀ x : Sol ι A, x a = 0 → x b ≠ 0) : IsCoprime a b := by
@@ -298,7 +299,7 @@ lemma exists_through (S : Finset (Sol ι A)) :
     ∃ T : Pair k A, ∀ x ∈ S, ∃ y : Sol ι T.R, y.restrict A = x := by
   classical
   have : CharZero k := ι.charZero
-  let pt (x : Sol ι A) : PrimeSpectrum A := ⟨RingHom.ker x, RingHom.ker_isPrime _⟩
+  let pt (x : Sol ι A) : PrimeSpectrum A := ⟨RingHom.ker x.toRingHom, RingHom.ker_isPrime _⟩
   obtain ⟨P, hP⟩ := projection_at k (S.image pt)
   have hf := P.finite_compl ι
   rw [Sol.range_restrict_away P.s] at hf
