@@ -299,12 +299,71 @@ private structure ConvertedModule where
   file : System.FilePath
   sections : Array Section
 
+private def cutPartRoot (name : String) : Option String :=
+  match name.splitOn "_part_" with
+  | [batch, suffix] =>
+      if suffix.toNat?.isSome && batch.endsWith "Batch" then
+        some (batch.dropEnd 5).toString
+      else none
+  | _ => none
+
+private def generatedHelper (name : String) : Bool :=
+  ["_part_", "_entry_", "_hex_"].any (fun pattern => name.contains pattern)
+
+private def generatedPrefixFromTokens : List String → Option String
+  | [] => none
+  | token :: rest =>
+      if generatedHelper token then
+        (if token.contains "_part_" then token.splitOn "_part_"
+        else if token.contains "_entry_" then token.splitOn "_entry_"
+        else token.splitOn "_hex_").head?
+      else generatedPrefixFromTokens rest
+
+private def generatedPrefix (source : String) : Option String :=
+  generatedPrefixFromTokens (words source)
+
+private def cutPartSource (numbers : Array String) : String :=
+  "leaf " ++ String.intercalate " " numbers.toList
+
+private def observeGenerated (name source : String) (parts : Array Fragment)
+    (hexHelpers : Std.HashMap String Unit) (initial : Std.HashMap String String) :
+    IO (Std.HashMap String String) := do
+  let numbers := originalNumbers source
+  let mut index := 0
+  let mut masks := initial
+  for part in parts do
+    match part with
+    | .text text =>
+      for token in words text do
+        if hexHelpers.contains token then
+          discard (takeNumber numbers index name)
+          index := index + 1
+    | .number layout =>
+      let value ← takeNumber numbers index name
+      discard (numberFor layout value)
+      index := index + 1
+    | .packed layout =>
+      let value ← takeNumber numbers index name
+      discard (renderMask layout value)
+      index := index + 1
+    | .reference key =>
+      let value ← takeNumber numbers index name
+      if let some earlier := masks[key]? then
+        require (value == earlier) s!"Two upstream values assigned to {key}"
+      masks := masks.insert key value
+      index := index + 1
+  require (index == numbers.size) s!"Missing generated values in {name}: {index}/{numbers.size}"
+  return masks
+
 private def convert (moduleName : String) (templates : Array System.FilePath)
     (bindings : Std.HashMap String String) :
     IO (Array ConvertedModule × Std.HashMap String String) := do
   let mut converted := #[]
   let mut masks := {}
   let mut seen : Std.HashMap String Unit := {}
+  let mut cutPositions : Std.HashMap String Nat := {}
+  let mut helperParts : Std.HashMap String (Array Fragment) := {}
+  let mut hexHelpers : Std.HashMap String Unit := {}
   for file in templates do
     let mut updated := #[]
     for block in sections (← IO.FS.readFile file) do
@@ -314,8 +373,45 @@ private def convert (moduleName : String) (templates : Array System.FilePath)
       if portName.startsWith "certificate" then
         updated := updated.push block
       else
-        let name := localName moduleName portName
         let (header, layout) ← bindingParts contents
+        if let some cutName := cutPartRoot portName then
+          let some source := bindings[cutName]?
+            | throw (IO.userError s!"Missing original cut list for {portName}")
+          let numbers := originalNumbers source
+          let position := cutPositions[cutName]?.getD 0
+          let count := (originalNumbers layout).size
+          require (position + count ≤ numbers.size)
+            s!"Too many cut values in {portName}: {position + count}/{numbers.size}"
+          let values := numbers.extract position (position + count)
+          let body ← if count == 0 then pure layout else do
+            let (body, _) ← renderBody s!"{moduleName}.{portName}" (cutPartSource values) layout {}
+            pure body
+          cutPositions := cutPositions.insert cutName (position + count)
+          updated := updated.push (.binding portName (header ++ body))
+          continue
+        if generatedHelper portName then
+          let some helperPrefix := generatedPrefix portName
+            | throw (IO.userError s!"Missing generated helper prefix for {portName}")
+          let parts ← fragments layout
+          let previous := helperParts[helperPrefix]?.getD #[]
+          helperParts := helperParts.insert helperPrefix (previous ++ parts)
+          if portName.contains "_hex_" then
+            hexHelpers := hexHelpers.insert portName ()
+          updated := updated.push block
+          continue
+        if generatedHelper layout then
+          let name := localName moduleName portName
+          if bindings.contains name then
+            let some helperPrefix := generatedPrefix layout
+              | throw (IO.userError s!"Missing generated root prefix for {portName}")
+            let some source := bindings[name]?
+              | throw (IO.userError s!"Missing generated source for {portName}")
+            let parts := helperParts[helperPrefix]?.getD #[]
+            masks := (← observeGenerated s!"{moduleName}.{name}" source parts hexHelpers masks)
+            seen := seen.insert name ()
+          updated := updated.push block
+          continue
+        let name := localName moduleName portName
         if layout.trimAsciiEnd.toString.endsWith ".toList" && bindings.contains name then
           require (layout.trimAscii.toString == portName ++ "Batch.toList")
             s!"Cut alias {portName} does not refer to its own checked batch"
@@ -326,7 +422,10 @@ private def convert (moduleName : String) (templates : Array System.FilePath)
             | throw (IO.userError s!"Missing original cut list for {portName}")
           let data := originalNumbers source
           require (data.size > 100) s!"Unexpected balanced cut list {portName}"
-          updated := updated.push (.binding portName (header ++ "\n" ++ renderCuts data))
+          if layout.trimAscii.toString.contains (portName ++ "_part_") then
+            updated := updated.push block
+          else
+            updated := updated.push (.binding portName (header ++ "\n" ++ renderCuts data))
         else
           let some source := bindings[name]?
             | throw (IO.userError s!"Missing original data declaration {moduleName}.{name}")
@@ -335,6 +434,11 @@ private def convert (moduleName : String) (templates : Array System.FilePath)
           seen := seen.insert name ()
           updated := updated.push (.binding portName (header ++ body))
     converted := converted.push ⟨file, updated⟩
+  for (name, position) in cutPositions.toList do
+    let some source := bindings[name]?
+      | throw (IO.userError s!"Missing original cut list for {name}")
+    require (position == (originalNumbers source).size)
+      s!"Missing cut values for {name}: {position}/{(originalNumbers source).size}"
   require (seen.size == bindings.size) s!"Missing original definitions in {moduleName}"
   return (converted, masks)
 
@@ -582,7 +686,13 @@ private def tripleFile (file output : System.FilePath)
   for block in sections (← IO.FS.readFile file) do
     match block with
     | .binding name definition =>
+      if generatedHelper name then
+        rendered := rendered.push definition
+        continue
       let (header, layout) ← bindingParts definition
+      if generatedHelper layout then
+        rendered := rendered.push definition
+        continue
       let some raw := data[name]? | throw (IO.userError s!"Missing original triple tree {name}")
       rendered := rendered.push (header ++
         (← restoreTree 'o' name (treeTokens 'o' raw) layout))
@@ -593,7 +703,8 @@ private def tripleFile (file output : System.FilePath)
       let (body, _) ← renderBody name raw statement {}
       let some prime := (originalNumbers raw)[0]?
         | throw (IO.userError s!"Missing triple modulus in {name}")
-      rendered := rendered.push (body ++ s!":= by\n  rw [← fastCovered_eq masks{prime}_checked]" ++
+      rendered := rendered.push (body ++
+        s!":= by\n  rw [← fastCovered_eq masks{prime}_checked]" ++
         "\n  decide +kernel")
     | .plain line => rendered := rendered.push line
   writeReplay file output (String.intercalate "\n" rendered.toList)
@@ -658,34 +769,60 @@ private def groupProof (row name contents : String) (index size : Nat) : IO Stri
   return statement ++ s!":= by\n  simp only [{group}, removed_append,\n" ++
     wrapped commaChecks 4 91 ++ s!"]\n  unfold {group}Mask\n  decide +kernel"
 
-private def pruningBlock (cuts : Array String) (block : Section) : IO String := do
+private def pruningBlock (cuts : Array String) (bindings : Std.HashMap String String)
+    (positions : Std.HashMap String Nat) (block : Section) : IO (String × Std.HashMap String Nat) := do
   match block with
-  | .plain line => pure line
+  | .plain line => pure (line, positions)
   | .binding name contents =>
-    if let some (_, index) := indexedSuffix "Chunk" name then
+    if let some root := cutPartRoot name then
+      let some source := bindings[root]?
+        | throw (IO.userError s!"Missing original cut list for {name}")
+      let numbers := originalNumbers source
+      let position := positions[root]?.getD 0
+      let (header, layout) ← bindingParts contents
+      let count := (originalNumbers layout).size
+      require (position + count ≤ numbers.size)
+        s!"Too many cut values in {name}: {position + count}/{numbers.size}"
+      let values := numbers.extract position (position + count)
+      let body ← if count == 0 then pure layout else do
+        let (body, _) ← renderBody name (cutPartSource values) layout {}
+        pure body
+      pure (header ++ body, positions.insert root (position + count))
+    else if let some (_, index) := indexedSuffix "Chunk" name then
       let chunk := chunkEntries cuts index
       require (!chunk.isEmpty) s!"Empty or missing cut chunk {name}"
-      restoreNumericDefinition name contents (String.intercalate ", " chunk.toList)
+      pure ((← restoreNumericDefinition name contents (String.intercalate ", " chunk.toList)), positions)
     else if name.endsWith "Mask" then
       let some (_, index) := indexedSuffix "Group" (name.dropEnd 4).toString
         | throw (IO.userError s!"Missing cut group for {name}")
       let group := cuts.extract (index * 120) ((index + 1) * 120)
-      restoreNumericDefinition name contents (asHex (← removedMask group))
-    else pure contents
+      pure ((← restoreNumericDefinition name contents (asHex (← removedMask group))), positions)
+    else pure (contents, positions)
   | .proof name contents =>
     let base := (name.dropEnd "_checked".length).toString
     if let some (_, index) := indexedSuffix "Chunk" base then
       let replaced ← restoreCheckMask contents (← removedMask (chunkEntries cuts index))
       let (statement, _) ← proved replaced
-      return statement ++ ":= by\n  decide +kernel"
+      return (statement ++ ":= by\n  decide +kernel", positions)
     else if let some (row, index) := indexedSuffix "Group" base then
       let count := min 120 (cuts.size - index * 120)
-      groupProof row name contents index ((count + 23) / 24)
-    else pure contents
+      return (← groupProof row name contents index ((count + 23) / 24), positions)
+    else pure (contents, positions)
 
-private def partitionedPruning (file output : System.FilePath) (cuts : Array String) : IO Unit := do
+private def partitionedPruning (file output : System.FilePath) (cuts : Array String)
+    (bindings : Std.HashMap String String) : IO Unit := do
   let blocks := sections (← IO.FS.readFile file)
-  let rendered ← blocks.mapM (pruningBlock cuts)
+  let mut positions : Std.HashMap String Nat := {}
+  let mut rendered := #[]
+  for block in blocks do
+    let (body, next) ← pruningBlock cuts bindings positions block
+    rendered := rendered.push body
+    positions := next
+  for (name, position) in positions.toList do
+    let some source := bindings[name]?
+      | throw (IO.userError s!"Missing original cut list for {name}")
+    require (position == (originalNumbers source).size)
+      s!"Missing cut values for {name}: {position}/{(originalNumbers source).size}"
   writeReplay file output (String.intercalate "\n" rendered.toList)
 
 private def allBits (width : Nat) : Nat := (1 <<< width) - 1
@@ -834,8 +971,11 @@ private def tripleMaskFile (upstream templates output : System.FilePath) (prime 
     repeatStripe width 7 (stripe 1 pairs index)
   let values := (masks₁ ++ masks₂ ++ masks₃).toList.map fun n =>
     if n < 100000 then toString n else asHex n
-  let fields := ({} : Std.HashMap String String).insert s!"masks{prime}"
-    (String.intercalate " " values)
+  let fields := (Array.range values.length).foldl (fun result index =>
+    let suffix := String.ofList
+      (List.replicate (3 - (toString index).length) '0' ++ (toString index).toList)
+    result.insert s!"masks{prime}_entry_{suffix}" values[index]!)
+    ({} : Std.HashMap String String)
   restoreValues (templates / s!"A273568TripleMasks{prime}.lean") output fields
     (fun name _ => pure
       (s!"theorem {name} : checkMasks dirs{prime} masks{prime} = true := by decide +kernel"))
@@ -933,11 +1073,11 @@ private def pruningModules (name row : String) (files : Array IO.FS.DirEntry)
             require (!used.contains index && !(chunkEntries cuts index).isEmpty)
               s!"Duplicate or out-of-range cut chunk {label}"
             used := used.insert index ()
-      partitionedPruning batch.path output cuts
+      partitionedPruning batch.path output cuts bindings
     require (used.size == (cuts.size + 23) / 24) s!"Missing original cuts for {name}"
     for group in groups do
-      partitionedPruning group.path output cuts
-    partitionedPruning target output cuts
+      partitionedPruning group.path output cuts bindings
+    partitionedPruning target output cuts bindings
     return 1 + batches.size + groups.size
 
 private def witnessProof (name contents : String) : IO String :=
