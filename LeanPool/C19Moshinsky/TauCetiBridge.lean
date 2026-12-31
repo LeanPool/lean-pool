@@ -6,7 +6,8 @@ Authors: G. D. Partin
 
 /-
 Adapted from gpartin/LeanMoshinskyDerivation at signed source checkpoint
-aee197ad3d3644daf1c0f07f2a841be6f7a9319f. Exact public source and MIT notice are on the project entry.
+aee197ad3d3644daf1c0f07f2a841be6f7a9319f.
+Exact public source and MIT notice are on the project entry.
 The independent Tau Ceti Fresnel functions are imported from the existing library.
 -/
 
