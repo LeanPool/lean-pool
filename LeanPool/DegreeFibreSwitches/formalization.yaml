@@ -1,0 +1,200 @@
+version: v0.4
+project:
+  name: Switch distances and the first disconnected layer in integer boxes
+  description: >-
+    Give each pair of labels lower and upper bounds on its multiplicity.
+    Preserve all labelled degrees using unit switches on simple four-cycles.
+    We characterize when every equal-degree pair attains the unrestricted
+    switch distance inside the box, even when only some bounds are finite.
+    The distance is the number of residual copies of one colour minus
+    the largest number of alternating closed trails in a partition of
+    the residual copies. Two obstructions suffice. One is a simple even
+    cycle of length at least six with no odd-distance chord. The other is
+    a pair of odd closed trails meeting only at a root with no support edge
+    between the other vertices of the two trails. Truncating widths at two
+    preserves the tests. For finite bounds the least full discrepancy of
+    any disconnected pair over all degree vectors is exactly the minimum
+    obstruction length at the truncated widths, with infinity for the
+    empty minimum. We also distinguish the states in Figure 1 of Ogawa,
+    Hara and Takemura from a disconnected pair on the same support.
+  authors:
+  - Ran Baixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - math.CO
+automation:
+  methods:
+  - method: agent
+    tool_setup: OpenAI Codex GPT-6 with native subagents
+  notes: >-
+    Ran Baixin (Ranbaixin), Independent Researcher, set the research direction and goals,
+    organized the work, allocated resources, made project decisions, selected results and took
+    responsibility for maintenance and publication. OpenAI Codex running GPT-6 with native
+    research agents produced the mathematical derivations, Lean implementation, exposition,
+    literature search and automated reviews. No human mathematical verification or human peer
+    review is claimed.
+    The same AI system ported these results to Lean Pool on Lean 4.37.0.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (GPT-6) with native subagents
+  notes: >-
+    For the source project, the independent challenge and mathematical arguments were checked
+    separately. The joint paper states the nonempty condition on the
+    alternating trails explicitly. We compared the edge lists with both
+    published drawings. All five source targets passed local theorem comparison,
+    axiom checks, Lean kernel replay and con-ron replay and comparison.
+    Independent finite enumeration checks the two transcribed examples.
+sources:
+- title: Switch distances and the first disconnected layer in integer boxes
+  type: paper
+  authors:
+  - Ran Baixin
+  relationship: formalizes
+  note: >-
+    Theorem.md in the pinned source repository. Theorem 1 covers finite and mixed
+    boxes. Theorem 2, its consequences and the two examples in Section 5
+    concern finite boxes. The paper and Lean code belong to one project.
+    Section 7 and AUTHORS.md describe the human and AI contributions.
+- title: Degree-preserving switches in integer boxes and the complexity of attaining unrestricted distance
+  type: paper
+  relationship: formalizes
+  note: >-
+    Our unpublished project manuscript without a separate byline or public
+    identifier. Theorem 1 covers finite and mixed upper bounds.
+    The unified proof splits a trail at feasible intermediate states.
+    Decision complexity and signed orderings are outside the comparison.
+- title: The first disconnected layer of four-cycle switches in a finite integer box
+  type: paper
+  authors:
+  - Ran Baixin
+  relationship: formalizes
+  note: >-
+    Our unpublished companion, Theorem 1 and the examples in Section 4.
+    The finite connectivity criterion overlaps the first two comparisons.
+    The two earlier local implementations share modules in this package.
+- title: Counting edge doublings at fixed thresholds for switch disconnection and separated odd trails
+  type: paper
+  relationship: formalizes
+  note: >-
+    Our unpublished companion without a separate byline, Part I, Lemma 2,
+    includes the same minimum
+    formula in residual coordinates. We treat this as one mathematical
+    result. Neither counting theorem is included here. The companion has
+    no public identifier.
+- title: Graver basis for an undirected graph and its application to testing the beta model of random graphs
+  type: paper
+  authors:
+  - Mitsunori Ogawa
+  - Hisayuki Hara
+  - Akimichi Takemura
+  relationship: adapts
+  note: >-
+    Figure 1 and the accessibility assertion on pages 194 and 195 of
+    Annals of the Institute of Statistical Mathematics 65 (2013), also
+    page 4 of arXiv:1102.2583v3. On the indicated host the two printed
+    binary states are connected by three simple four-cycle switches.
+    We keep their alternating difference and replace the common edges
+    by a full triangle to obtain a disconnected pair. This correction
+    concerns the specific illustration. The primitive walk theory is
+    background. https://doi.org/10.1007/s10463-012-0367-8
+    https://arxiv.org/pdf/1102.2583v3#page=4
+- title: Constructing, sampling and counting graphical realizations of restricted degree sequences
+  type: paper
+  authors:
+  - P. L. Erdős
+  - S. Z. Kiss
+  - I. Miklós
+  - L. Soukup
+  relationship: adapts
+  note: >-
+    Lemma 2.2 and Theorem 2.3 use the occupancy of an allowed pair to
+    split a circuit. We change to bounded multiplicities, keep each
+    intermediate state feasible and use only simple four-cycle switches.
+    Theorem 2.5 allows weighted longer swaps for restricted simple graphs.
+    https://arxiv.org/pdf/1301.7523v3#page=7
+- title: Counting perfect matchings and the switch chain
+  type: paper
+  authors:
+  - M. Dyer
+  - H. Müller
+  relationship: adapts
+  note: >-
+    Lemmas 3 and 7 on perfect matchings and odd chordality. Section 4.3
+    adapts their matching obstruction and proves a distance loss via
+    restoration of balanced parts on a general degree fibre.
+    https://arxiv.org/pdf/1705.05790v4#page=8
+- title: Reconfiguration of graphs with connectivity constraints
+  type: paper
+  authors:
+  - N. Bousquet
+  - A. Mary
+  relationship: adapts
+  note: >-
+    The unrestricted distance formula in Appendix A, Theorem 22, is a
+    known benchmark. We give a proof with cancellation and characterize
+    exactly when it holds universally in a prescribed box.
+    https://arxiv.org/pdf/1809.05443v1#page=17
+- title: Alternating cycles and realizations of a degree sequence
+  type: paper
+  authors:
+  - Z. Majcher
+  relationship: background
+  note: >-
+    Theorem 3 and Algorithm 2 include the case of a common multiplicity
+    bound. See Theorem.md Section 6 for the other special cases.
+    https://dml.cz/bitstream/handle/10338.dmlcz/106561/CommentatMathUnivCarol_028-1987-3_10.pdf#page=11
+related_formalizations:
+- id: https://github.com/Ranbaixin/degree-fibre-switches/tree/684774d1f8b96139e5ce5180602fb509eaecc5d9
+  relationship: adapts
+  note: Port of the original integer-box formalization at this commit.
+- id: https://github.com/Ranbaixin/signed-switch-choices/tree/44628daabf2d4ae7679f77f2c47c0891dacd2199
+  relationship: builds-on
+  note: >-
+    BoxExtract.lean adapts the two-step degree invariant of finishChain
+    in TraceCounterExtract.lean to repeated copies with two independent
+    permutations. There is no build-time import from the earlier project.
+- id: https://github.com/TauCetiProject/TauCeti/blob/301569e5a4701de7424ab19826b61b2d1971270b/TauCeti/RingTheory/MvPolynomial/ToricIdeal/Graver/MarkovBasis.lean
+  relationship: other
+  note: >-
+    Comparison only. That result concerns Graver moves as a Markov basis.
+    No code or theorem from that project is used here.
+scope:
+  compared_claims:
+  - DegreeBox.finite_isometry
+  - DegreeBox.mixed_isometry
+  - DegreeBox.first_disconnection
+  - DegreeBox.layer_consequences
+  - DegreeBox.Figure.figure_one
+  definitions: >-
+    Increasing pairs of Fin n label the loopless edges. Lists store a
+    separate copy for each unit of multiplicity. A multiset gives the
+    lower bounds. Widths are finite or unbounded. Permutations cost no
+    switch. The maximum counts nonempty cyclically alternating closed
+    trails after cancellation of every common copy. In the finite
+    budget statements the discrepancy is the full sum of absolute
+    differences over all unordered pairs. The first layer index is
+    half the least finite discrepancy. Figure examples use Fin 6 in
+    clockwise order from the top with label i at index i minus one.
+  permitted_axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+known_gaps:
+- The equivalence with connectivity alone is asserted for finite widths only.
+- The last comparison starts from explicit edge lists. Transcription of the drawing and exact fibre sizes are outside Lean.
+- Three legal switches prove accessibility. Their optimality is not asserted.
+- The comparisons exclude complexity, signed ordering, polynomial ideal identities and counting theorems.
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: DegreeBox.finite_isometry
+  - declaration: DegreeBox.mixed_isometry
+  - declaration: DegreeBox.first_disconnection
+  - declaration: DegreeBox.layer_consequences
+  - declaration: DegreeBox.Figure.figure_one
