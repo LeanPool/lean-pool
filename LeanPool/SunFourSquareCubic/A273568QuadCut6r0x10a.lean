@@ -100,219 +100,263 @@ noncomputable def cutsR0X10T0Batch : CutBatch :=
 /-- Ordered certificate data `cutsR0X10T0` for the quad cut6r0x10a case. -/
 noncomputable def cutsR0X10T0 : List Nat := cutsR0X10T0Batch.toList
 /-- Balanced list of cuts `cutsR0X10T1Batch` for the quad cut6r0x10a case. -/
-noncomputable def cutsR0X10T1Batch : CutBatch :=
-  (.branch
-    (.branch
-      (.branch
-        (.branch
-          (.branch
-            (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0000 : CutBatch := (.leaf [
               6081796, 761284, 1822308, 1887844, 1891940, 1678564, 628999, 564676, 197159,
               3577347, 3773955, 762376, 773640, 843272, 2332169, 3413513, 3773961, 3806729,
               3970569, 3415561, 2727433, 3809801, 1822248, 2727465, 4824624, 4955696, 4967984,
               1822312])
-            (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0001 : CutBatch := (.leaf [
               1891944, 974440, 976488, 3821161, 3986025, 5715568, 4831856, 4864624, 4962928,
               5028464, 3821168, 3986032, 3809737, 5538339, 3777923, 3787145, 4826659, 2729516,
               3909164, 773676, 3821164, 773740, 774764, 3808878, 5033352, 3983753, 6081929,
-              6082953]))
-          (.branch
-            (.leaf [
+              6082953])
+noncomputable def cutsR0X10T1Batch_part_0002 : CutBatch := (.branch cutsR0X10T1Batch_part_0000
+    cutsR0X10T1Batch_part_0001)
+noncomputable def cutsR0X10T1Batch_part_0003 : CutBatch := (.leaf [
               773580, 2399788, 5873196, 5873198, 4967982, 6004332, 2924140, 5037676, 955843,
               3413449, 3806665, 974446, 5983857, 2873969, 1351012, 1678692, 1744228, 2794852,
               688683, 2727137, 3774721, 2727169, 401665, 635137, 962817, 3777985, 3415553,
               2727425])
-            (.branch
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0004 : CutBatch := (.leaf [
                 4661761, 4825601, 2737667, 3415560, 2629128, 3678728, 2730510, 2005537,
                 1485360, 1616432, 5813808, 3413569, 4629072, 3578449])
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0005 : CutBatch := (.leaf [
                 1352289, 4104801, 2008673, 4104808, 3580528, 3580530, 2663619, 5543139,
-                6202598, 5157126, 5543239, 3483078, 3548614, 3549638, 3546625]))))
-        (.branch
-          (.branch
-            (.leaf [
+                6202598, 5157126, 5543239, 3483078, 3548614, 3549638, 3546625])
+noncomputable def cutsR0X10T1Batch_part_0006 : CutBatch := (.branch cutsR0X10T1Batch_part_0004
+    cutsR0X10T1Batch_part_0005)
+noncomputable def cutsR0X10T1Batch_part_0007 : CutBatch := (.branch cutsR0X10T1Batch_part_0003
+    cutsR0X10T1Batch_part_0006)
+noncomputable def cutsR0X10T1Batch_part_0008 : CutBatch := (.branch cutsR0X10T1Batch_part_0002
+    cutsR0X10T1Batch_part_0007)
+noncomputable def cutsR0X10T1Batch_part_0009 : CutBatch := (.leaf [
               4108806, 2568712, 4108808, 2636296, 5159432, 5162534, 5708328, 5159464, 3544641,
               3545665, 3545672, 3060304, 201825, 628833, 956513, 3056835, 2016451, 4826339,
               628995, 956675, 471302, 964870, 3311937, 628033, 628035, 3311943, 5540167,
               628039])
-            (.branch
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0010 : CutBatch := (.leaf [
                 4826439, 2727361, 3777987, 5545415, 3777991, 3777994, 635393, 963073, 573955,
                 968195, 403974, 469510, 567814, 961030])
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0011 : CutBatch := (.leaf [
                 471558, 569862, 4766214, 5159430, 3546632, 5709320, 635400, 2734600, 970248,
-                2004545, 956993, 202307, 2004547, 956995, 5681744])))
-          (.branch
-            (.leaf [
+                2004545, 956993, 202307, 2004547, 956995, 5681744])
+noncomputable def cutsR0X10T1Batch_part_0012 : CutBatch := (.branch cutsR0X10T1Batch_part_0010
+    cutsR0X10T1Batch_part_0011)
+noncomputable def cutsR0X10T1Batch_part_0013 : CutBatch := (.branch cutsR0X10T1Batch_part_0009
+    cutsR0X10T1Batch_part_0012)
+noncomputable def cutsR0X10T1Batch_part_0014 : CutBatch := (.leaf [
               5158480, 2729582, 398593, 529667, 6202982, 4763845, 5157061, 6210757, 962821,
               537093, 963077, 5157445, 4728035, 3056867, 966883, 3381697, 967175, 5812806,
               5162566, 3380321, 235976, 5873032, 3874312, 3880456, 3886600, 2328078, 3769870,
               3769865])
-            (.branch
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0015 : CutBatch := (.leaf [
                 675112, 662920, 675208, 3808872, 3821160, 3808876, 3821166, 5709424, 3808880,
                 2163015, 196935, 229703, 3440967, 2720071])
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0016 : CutBatch := (.leaf [
                 1868103, 198983, 231751, 3967303, 235847, 301383, 629063, 825671, 302407,
-                630087, 826695, 5023047, 3984711, 3916291, 5767687])))))
-      (.branch
-        (.branch
-          (.branch
-            (.leaf [
+                630087, 826695, 5023047, 3984711, 3916291, 5767687])
+noncomputable def cutsR0X10T1Batch_part_0017 : CutBatch := (.branch cutsR0X10T1Batch_part_0015
+    cutsR0X10T1Batch_part_0016)
+noncomputable def cutsR0X10T1Batch_part_0018 : CutBatch := (.branch cutsR0X10T1Batch_part_0014
+    cutsR0X10T1Batch_part_0017)
+noncomputable def cutsR0X10T1Batch_part_0019 : CutBatch := (.branch cutsR0X10T1Batch_part_0013
+    cutsR0X10T1Batch_part_0018)
+noncomputable def cutsR0X10T1Batch_part_0020 : CutBatch := (.branch cutsR0X10T1Batch_part_0008
+    cutsR0X10T1Batch_part_0019)
+noncomputable def cutsR0X10T1Batch_part_0021 : CutBatch := (.leaf [
               2720263, 5774855, 4833799, 2933255, 229898, 426506, 1868298, 433674, 630282,
               826890, 636426, 833034, 2936330, 2860643, 232042, 4491882, 428650, 4819562,
               302698, 433770, 630378, 435818, 636522, 1650720, 831520, 837664, 2023521,
               2928832])
-            (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0022 : CutBatch := (.leaf [
               831681, 843969, 3072193, 2024641, 2860227, 1844419, 1858755, 5168323, 2023619,
               2860355, 2925894, 1891654, 1485312, 1878528, 806401, 1920513, 844289, 4022785,
               975361, 878081, 4123137, 2023939, 6014470, 2934278, 2907654, 2940422, 5168646,
-              2941446]))
-          (.branch
-            (.leaf [
+              2941446])
+noncomputable def cutsR0X10T1Batch_part_0023 : CutBatch := (.branch cutsR0X10T1Batch_part_0021
+    cutsR0X10T1Batch_part_0022)
+noncomputable def cutsR0X10T1Batch_part_0024 : CutBatch := (.leaf [
               3073542, 1891850, 3910158, 1802762, 1822218, 1804906, 761450, 1822314, 436848,
               3779184, 2861680, 956641, 2923745, 969953, 976097, 1343718, 1507558, 1868006,
               950502, 1516774, 1877222, 1882342, 964838, 976102, 1870145, 1887553, 1343814,
               1868102])
-            (.branch
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0025 : CutBatch := (.leaf [
                 770499, 531911, 639431, 2924033, 832001, 393734, 1507846, 1606150, 1802758,
                 1868294, 1999366, 766470, 832006, 2865670])
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0026 : CutBatch := (.leaf [
                 1882630, 950791, 5782023, 965127, 970247, 976391, 531982, 535054, 639502,
-                770574, 531980, 639500, 1673443, 3972359, 3775783]))))
-        (.branch
-          (.branch
-            (.leaf [
+                770574, 531980, 639500, 1673443, 3972359, 3775783])
+noncomputable def cutsR0X10T1Batch_part_0027 : CutBatch := (.branch cutsR0X10T1Batch_part_0025
+    cutsR0X10T1Batch_part_0026)
+noncomputable def cutsR0X10T1Batch_part_0028 : CutBatch := (.branch cutsR0X10T1Batch_part_0024
+    cutsR0X10T1Batch_part_0027)
+noncomputable def cutsR0X10T1Batch_part_0029 : CutBatch := (.branch cutsR0X10T1Batch_part_0023
+    cutsR0X10T1Batch_part_0028)
+noncomputable def cutsR0X10T1Batch_part_0030 : CutBatch := (.leaf [
               4857127, 5020967, 3775784, 2923816, 5905863, 5918151, 2727369, 2858441, 1823177,
               2924040, 597513, 2858505, 3787273, 674313, 772617, 1886729, 1823241, 2940425,
               2770446, 1711719, 826983, 3821159, 1887847, 840295, 2924136, 2727529, 663145,
               2858601])
-            (.branch
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0031 : CutBatch := (.leaf [
                 826985, 1823337, 2940521, 3971329, 2923777, 773379, 235783, 465159, 825607,
                 466183, 637191, 833799, 655687, 3803463])
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0032 : CutBatch := (.leaf [
                 664903, 3820871, 763331, 3810759, 761288, 773576, 3810762, 2772426, 761352,
-                768520, 834056, 567822, 763502, 230913, 427521])))
-          (.branch
-            (.leaf [
+                768520, 834056, 567822, 763502, 230913, 427521])
+noncomputable def cutsR0X10T1Batch_part_0033 : CutBatch := (.branch cutsR0X10T1Batch_part_0031
+    cutsR0X10T1Batch_part_0032)
+noncomputable def cutsR0X10T1Batch_part_0034 : CutBatch := (.branch cutsR0X10T1Batch_part_0030
+    cutsR0X10T1Batch_part_0033)
+noncomputable def cutsR0X10T1Batch_part_0035 : CutBatch := (.leaf [
               624129, 820737, 951809, 2930177, 2012673, 655879, 672263, 4628065, 2727521,
               2006625, 958064, 974448, 300129, 631905, 959585, 3606753, 5706977, 824545,
               5709025, 4831457, 833761, 827649, 976129, 234785, 267553, 628001, 824609, 955681])
-            (.branch
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0036 : CutBatch := (.leaf [
                 269601, 2727201, 2923809, 4103457, 631073, 827681, 958753, 6212897, 4121889,
                 955683, 6212899, 234791, 628007, 660775])
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0037 : CutBatch := (.leaf [
                 824615, 269608, 957736, 958760, 970024, 976168, 231745, 297281, 461121,
-                234817, 300353, 464193, 302401, 466241, 630081]))))))
-    (.branch
-      (.branch
-        (.branch
-          (.branch
-            (.leaf [
+                234817, 300353, 464193, 302401, 466241, 630081])
+noncomputable def cutsR0X10T1Batch_part_0038 : CutBatch := (.branch cutsR0X10T1Batch_part_0036
+    cutsR0X10T1Batch_part_0037)
+noncomputable def cutsR0X10T1Batch_part_0039 : CutBatch := (.branch cutsR0X10T1Batch_part_0035
+    cutsR0X10T1Batch_part_0038)
+noncomputable def cutsR0X10T1Batch_part_0040 : CutBatch := (.branch cutsR0X10T1Batch_part_0034
+    cutsR0X10T1Batch_part_0039)
+noncomputable def cutsR0X10T1Batch_part_0041 : CutBatch := (.branch cutsR0X10T1Batch_part_0029
+    cutsR0X10T1Batch_part_0040)
+noncomputable def cutsR0X10T1Batch_part_0042 : CutBatch := (.branch cutsR0X10T1Batch_part_0020
+    cutsR0X10T1Batch_part_0041)
+noncomputable def cutsR0X10T1Batch_part_0043 : CutBatch := (.leaf [
               468289, 632129, 637249, 461127, 234823, 464199, 660807, 466247, 662855, 637255,
               670023, 630088, 234825, 628041, 660809, 630089, 662857, 675145, 302529, 302538,
               630218, 662986, 827905, 958977, 834049, 965121, 958984, 836104])
-            (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0044 : CutBatch := (.leaf [
               976392, 433673, 2006537, 434697, 958985, 636425, 669193, 833033, 964105,
               2018825, 971273, 2024969, 466442, 663050, 637450, 670218, 675338, 636521,
               964201, 6213225, 2493824, 2690432, 3748224, 3246688, 2690656, 3246694, 2493536,
-              2690144]))
-          (.branch
-            (.leaf [
+              2690144])
+noncomputable def cutsR0X10T1Batch_part_0045 : CutBatch := (.branch cutsR0X10T1Batch_part_0043
+    cutsR0X10T1Batch_part_0044)
+noncomputable def cutsR0X10T1Batch_part_0046 : CutBatch := (.leaf [
               4590979, 2788544, 2919808, 2935168, 4294752, 4589664, 4786272, 2918496, 2919520,
               2928736, 2934880, 2296000, 3836096, 2297024, 2791616, 3246464, 2296192, 4589952,
               3737984, 2918784, 2297216, 2496896, 2693504, 2922880, 2929024, 3246467, 4589955,
               3737987])
-            (.branch
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0047 : CutBatch := (.leaf [
                 2918787, 4787587, 3968387, 3748227, 5026179, 2935171, 3246470, 2903593,
                 1873513, 2561646, 1213736, 2701935, 2925955, 2721064])
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0048 : CutBatch := (.leaf [
                 2328104, 2721320, 3751301, 6081993, 2923980, 3966505, 3984937, 2924076,
-                3989036, 2924078, 3984942, 2924142, 2924145, 2936433, 2940529]))))
-        (.branch
-          (.branch
-            (.leaf [
+                3989036, 2924078, 3984942, 2924142, 2924145, 2936433, 2940529])
+noncomputable def cutsR0X10T1Batch_part_0049 : CutBatch := (.branch cutsR0X10T1Batch_part_0047
+    cutsR0X10T1Batch_part_0048)
+noncomputable def cutsR0X10T1Batch_part_0050 : CutBatch := (.branch cutsR0X10T1Batch_part_0046
+    cutsR0X10T1Batch_part_0049)
+noncomputable def cutsR0X10T1Batch_part_0051 : CutBatch := (.branch cutsR0X10T1Batch_part_0045
+    cutsR0X10T1Batch_part_0050)
+noncomputable def cutsR0X10T1Batch_part_0052 : CutBatch := (.leaf [
               2869740, 1516014, 1810926, 3914222, 2935404, 496930, 2725154, 2735394, 5848549,
               1648108, 497250, 497257, 1516143, 1548911, 1647215, 2603631, 3646850, 4957570,
               3915138, 2598380, 4957676, 2866668, 4785349, 1770757, 1541445, 1770789, 2701930,
               2735266])
-            (.branch
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0053 : CutBatch := (.leaf [
                 492770, 2735397, 492839, 5735746, 492871, 5997895, 769351, 2603626, 2702954,
                 2837797, 2720003, 4818377, 773644, 229634])
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0054 : CutBatch := (.leaf [
                 3054978, 5971368, 957954, 974338, 957964, 970252, 3874317, 622690, 32930,
-                491682, 33026, 622850, 3376386, 3769602, 2727170])))
-          (.branch
-            (.leaf [
+                491682, 33026, 622850, 3376386, 3769602, 2727170])
+noncomputable def cutsR0X10T1Batch_part_0055 : CutBatch := (.branch cutsR0X10T1Batch_part_0053
+    cutsR0X10T1Batch_part_0054)
+noncomputable def cutsR0X10T1Batch_part_0056 : CutBatch := (.branch cutsR0X10T1Batch_part_0052
+    cutsR0X10T1Batch_part_0055)
+noncomputable def cutsR0X10T1Batch_part_0057 : CutBatch := (.leaf [
               33029, 3736869, 329000, 3071362, 4425122, 3638690, 3644834, 3638693, 2327976,
               3868072, 2727522, 2870882, 3645026, 3915362, 6180451, 499309, 229474, 295010,
               1350754, 229635, 641219, 936131, 937155, 936133, 740614, 4081955, 4081957,
               936230])
-            (.branch
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0058 : CutBatch := (.leaf [
                 599523, 4072931, 936419, 936421, 936422, 3033577, 937574, 3038831, 3885315,
                 6047907, 2973859, 6048003, 2906371, 805125])
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0059 : CutBatch := (.leaf [
                 4829571, 1782179, 3870118, 1445292, 2837096, 1773165, 4920515, 592227, 788835,
-                3950947, 3950949, 395427, 592035, 602275, 592229])))))
-      (.branch
-        (.branch
-          (.branch
-            (.leaf [
+                3950947, 3950949, 395427, 592035, 602275, 592229])
+noncomputable def cutsR0X10T1Batch_part_0060 : CutBatch := (.branch cutsR0X10T1Batch_part_0058
+    cutsR0X10T1Batch_part_0059)
+noncomputable def cutsR0X10T1Batch_part_0061 : CutBatch := (.branch cutsR0X10T1Batch_part_0057
+    cutsR0X10T1Batch_part_0060)
+noncomputable def cutsR0X10T1Batch_part_0062 : CutBatch := (.branch cutsR0X10T1Batch_part_0056
+    cutsR0X10T1Batch_part_0061)
+noncomputable def cutsR0X10T1Batch_part_0063 : CutBatch := (.branch cutsR0X10T1Batch_part_0051
+    cutsR0X10T1Batch_part_0062)
+noncomputable def cutsR0X10T1Batch_part_0064 : CutBatch := (.leaf [
               788837, 604517, 2834021, 1519209, 1555049, 2458917, 2698853, 165059, 722115,
               165123, 722179, 1213702, 591139, 918819, 605477, 933157, 492838, 605801, 857347,
               874755, 870691, 853288, 3034401, 639329, 934241, 937313, 1654117, 638313])
-            (.branch
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0065 : CutBatch := (.leaf [
                 1981801, 937321, 495211, 506475, 605803, 606565, 460171, 2897387, 2884143,
                 5997093, 2903401, 2885161, 3932651, 4063723])
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0066 : CutBatch := (.leaf [
                 4088299, 798180, 798189, 798255, 765508, 470605, 4995693, 1825093, 2884937,
-                4982314, 1771113, 4916842, 3878178, 2822466, 2822754])))
-          (.branch
-            (.leaf [
+                4982314, 1771113, 4916842, 3878178, 2822466, 2822754])
+noncomputable def cutsR0X10T1Batch_part_0067 : CutBatch := (.branch cutsR0X10T1Batch_part_0065
+    cutsR0X10T1Batch_part_0066)
+noncomputable def cutsR0X10T1Batch_part_0068 : CutBatch := (.branch cutsR0X10T1Batch_part_0064
+    cutsR0X10T1Batch_part_0067)
+noncomputable def cutsR0X10T1Batch_part_0069 : CutBatch := (.leaf [
               732777, 3871338, 2884930, 3956036, 724293, 724581, 4294250, 4327018, 2873925,
               765521, 798289, 5004881, 470642, 732786, 798322, 810148, 809285, 461221, 788901,
               801189, 365034, 791018, 798186, 365103, 735813, 768581, 801349, 809541])
-            (.branch
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0070 : CutBatch := (.leaf [
                 810565, 461413, 789093, 801381, 1412714, 3935850, 363117, 461421, 789101,
                 2567789, 365167, 791151, 798319, 3935858])
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0071 : CutBatch := (.leaf [
                 2886978, 2884994, 590252, 364034, 790018, 798210, 810500, 790026, 362018,
-                788002, 798242, 33324, 788012, 459309, 470573]))))
-        (.branch
-          (.branch
-            (.leaf [
+                788002, 798242, 33324, 788012, 459309, 470573])
+noncomputable def cutsR0X10T1Batch_part_0072 : CutBatch := (.branch cutsR0X10T1Batch_part_0070
+    cutsR0X10T1Batch_part_0071)
+noncomputable def cutsR0X10T1Batch_part_0073 : CutBatch := (.branch cutsR0X10T1Batch_part_0069
+    cutsR0X10T1Batch_part_0072)
+noncomputable def cutsR0X10T1Batch_part_0074 : CutBatch := (.branch cutsR0X10T1Batch_part_0068
+    cutsR0X10T1Batch_part_0073)
+noncomputable def cutsR0X10T1Batch_part_0075 : CutBatch := (.leaf [
               765488, 798256, 810544, 99938, 2885218, 364130, 790114, 364144, 790128, 798320,
               460401, 463473, 470641, 801393, 765444, 798212, 364042, 798218, 798221, 757328,
               790096, 810576, 787052, 459373, 131697, 361073, 787057, 201263])
-            (.branch
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0076 : CutBatch := (.leaf [
                 2464303, 793135, 3072612, 201327, 793199, 197233, 201329, 793201, 728554,
                 796268, 960108, 2024044, 301679, 2464367])
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0077 : CutBatch := (.leaf [
                 370287, 4561521, 1846402, 2023810, 1837474, 962082, 1838658, 1858114, 2460898,
-                4918498, 1183047, 1772871, 1773895, 363650, 330978])))
-          (.branch
-            (.leaf [
+                4918498, 1183047, 1772871, 1773895, 363650, 330978])
+noncomputable def cutsR0X10T1Batch_part_0078 : CutBatch := (.branch cutsR0X10T1Batch_part_0076
+    cutsR0X10T1Batch_part_0077)
+noncomputable def cutsR0X10T1Batch_part_0079 : CutBatch := (.branch cutsR0X10T1Batch_part_0075
+    cutsR0X10T1Batch_part_0078)
+noncomputable def cutsR0X10T1Batch_part_0080 : CutBatch := (.leaf [
               4623586, 370914, 436450, 363748, 789732, 371170, 436706, 437730, 371175, 436711,
               437735, 363042, 821794, 1879586, 363053, 1890882, 168162, 364770, 2462946,
               365159, 809090, 1213826, 1840514, 366082, 792066, 792076, 787044, 1484992])
-            (.branch
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0081 : CutBatch := (.leaf [
                 829632, 1487040, 1881280, 3615174, 1817030, 1619462, 1816070, 1848838,
                 2012678, 4116048, 337510, 764518, 2730606, 3910254])
-              (.leaf [
+noncomputable def cutsR0X10T1Batch_part_0082 : CutBatch := (.leaf [
                 4598342, 3058246, 870432, 804033, 2697664, 596417, 804353, 567878, 766214,
-                974086, 1819974, 538124, 2723200, 2788448, 3837123])))))))
+                974086, 1819974, 538124, 2723200, 2788448, 3837123])
+noncomputable def cutsR0X10T1Batch_part_0083 : CutBatch := (.branch cutsR0X10T1Batch_part_0081
+    cutsR0X10T1Batch_part_0082)
+noncomputable def cutsR0X10T1Batch_part_0084 : CutBatch := (.branch cutsR0X10T1Batch_part_0080
+    cutsR0X10T1Batch_part_0083)
+noncomputable def cutsR0X10T1Batch_part_0085 : CutBatch := (.branch cutsR0X10T1Batch_part_0079
+    cutsR0X10T1Batch_part_0084)
+noncomputable def cutsR0X10T1Batch_part_0086 : CutBatch := (.branch cutsR0X10T1Batch_part_0074
+    cutsR0X10T1Batch_part_0085)
+noncomputable def cutsR0X10T1Batch_part_0087 : CutBatch := (.branch cutsR0X10T1Batch_part_0063
+    cutsR0X10T1Batch_part_0086)
+noncomputable def cutsR0X10T1Batch_part_0088 : CutBatch := (.branch cutsR0X10T1Batch_part_0042
+    cutsR0X10T1Batch_part_0087)
 
+noncomputable def cutsR0X10T1Batch : CutBatch := cutsR0X10T1Batch_part_0088
 /-- Ordered certificate data `cutsR0X10T1` for the quad cut6r0x10a case. -/
 noncomputable def cutsR0X10T1 : List Nat := cutsR0X10T1Batch.toList
 /-- Balanced list of cuts `cutsR0X10T2Batch` for the quad cut6r0x10a case. -/
