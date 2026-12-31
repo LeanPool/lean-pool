@@ -1,0 +1,33 @@
+slug: cubic-lattice-bessel-profile
+title: Finite-width Bessel profile from a cubic-lattice wave packet
+summary: "A nonzero narrow forward ring prepared for the free transverse C19 centered update has an initial transverse J0 profile with explicit finite-width and chart errors for every dt and cubic site. Positive axial center travel is proved under StableStep dt at positive tick index. The profile coefficient is positive; later shape persistence and Maxwell identification remain open."
+branch: mathematical physics
+entry_module: LeanPool.C19Bessel
+authors:
+- G. D. Partin
+source:
+  title: LeanBesselDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanBesselDerivation/tree/a77e4f92eca3e7e9e5972b2df236b1b31beca8f3
+  github_repo: gpartin/LeanBesselDerivation
+  commit: a77e4f92eca3e7e9e5972b2df236b1b31beca8f3
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the research. AI assistance produced the Lean proofs and their downstream port.
+main_declarations:
+- C19Bessel.prepared_native_ring_J0_profile
+- C19Bessel.prepared_radial_mass_pos
+main_results:
+- declaration: C19Bessel.prepared_native_ring_J0_profile
+  informal: "The actual prepared narrow-forward-ring packet has an initial J0 transverse profile with explicit chart and finite-width errors."
+- declaration: C19Bessel.prepared_radial_mass_pos
+  informal: "The smooth radial mass in the profile comparison is strictly positive."
+tags:
+- mathematical-physics
+- quantum-dynamics
+- bessel-functions
+msc:
+- 81Q05
+- 33C10

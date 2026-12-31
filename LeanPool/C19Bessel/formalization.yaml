@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Finite-width Bessel profile from a cubic-lattice wave packet
+  description: "A nonzero narrow forward ring prepared for the free transverse C19 centered update has an initial transverse J0 profile with explicit finite-width and chart errors for every dt and cubic site. Positive axial center travel is proved under StableStep dt at positive tick index. The profile coefficient is positive; later shape persistence and Maxwell identification remain open."
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 81Q05
+  - 33C10
+sources:
+- title: NIST Digital Library of Mathematical Functions, Bessel integral representations
+  id: https://dlmf.nist.gov/10.9
+  relationship: other
+  note: Classical angular representation for J0.
+- title: Tau Ceti full-angle Bessel integral theorem
+  id: https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Analysis/SpecialFunctions/Bessel/J/Basic.lean
+  relationship: other
+  note: The local order-zero theorem specializes the pinned complex full-angle integral.
+- title: LeanBesselDerivation
+  id: https://github.com/gpartin/LeanBesselDerivation/tree/a77e4f92eca3e7e9e5972b2df236b1b31beca8f3
+  relationship: other
+  note: Exact source revision of this Lean Pool port; includes third-party notices.
+related_formalizations:
+- name: gpartin/LeanBesselDerivation
+  id: https://github.com/gpartin/LeanBesselDerivation/tree/a77e4f92eca3e7e9e5972b2df236b1b31beca8f3
+  relationship: adapts
+  note: Imports accepted cubic-lattice Airy and Ehrenfest projects.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19Bessel.prepared_native_ring_J0_profile
+  - declaration: C19Bessel.prepared_radial_mass_pos
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the project card.
