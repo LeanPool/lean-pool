@@ -179,8 +179,14 @@ lemma Representable.restrict (hf : Representable coord d f) (g : β → α)
     · exact ⟨X j, by simp [h]⟩
   choose p hd hn hp using H
   obtain ⟨q,dq,nq,hq⟩ := hf
-  exact ⟨bind₁ p q, le_trans (by simpa using totalDegree_bind₁_le hd q) dq,
-    (norm_bind₁_le hn q).trans nq, fun y => by simp [aeval_bind₁, hp, hq]⟩
+  exact ⟨aeval p q, le_trans (by simpa using totalDegree_bind₁_le hd q) dq,
+    (norm_bind₁_le hn q).trans nq, fun y => by
+      change (aeval (coord' y)) ((aeval p) q) = f (g y)
+      rw [← hq (g y), MvPolynomial.comp_aeval_apply]
+      have hcoord : (fun i => (aeval (coord' y)) (p i)) = coord (g y) := by
+        funext i
+        exact hp i y
+      rw [hcoord]⟩
 
 lemma Representable.bound (hf : Representable coord d f) {x : α} {b : ℝ}
     (hb : 0 ≤ b) (hx : ∀ i, ‖coord x i‖ ≤ Real.exp b) :
@@ -258,7 +264,7 @@ lemma Vertex.bound_shift (V : Vertex K ι) :
     ∃ c : ℝ, 1 ≤ c ∧
       ∀ {W : Type} [DecidableEq W] [Fintype W] {ρ : AGL ι ℂ →* Matrix W W ℂ}
         {D A : ℕ}, SmallRep D ρ → ∀ a : Cube ι A,
-          MatrixApprox.MatSmall (D * (1 + c * A)) (ρ (V.dR (AGL.shift a.1))) := by
+          MatrixApprox.MatSmall (D * (1 + c * A)) (ρ (V.dR (AGL.shift a.val))) := by
   obtain ⟨c,hc⟩ := (Set.finite_range (fun i => ∑ j, ‖V.P.val i j‖)).bddAbove
   have c0 : 0 ≤ max 1 c := zero_le_one.trans (le_max_left ..)
   refine ⟨_, le_max_left 1 c, ?_⟩
@@ -271,7 +277,7 @@ lemma Vertex.bound_shift (V : Vertex K ι) :
     _ ≤ ∑ j, ‖V.P.val i j‖ * A := (norm_sum_le ..).trans
       (Finset.sum_le_sum fun j _ => by
         rw [norm_mul, Complex.norm_intCast, ← Int.cast_abs, ← Nat.cast_natAbs]
-        exact mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (a.2 j)) (norm_nonneg _))
+        exact mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (a.property j)) (norm_nonneg _))
     _ ≤ max 1 c * A := by
       rw [← Finset.sum_mul]
       exact mul_le_mul_of_nonneg_right ((hc (Set.mem_range_self i)).trans
@@ -322,16 +328,16 @@ variable {A : ℕ}
 
 /-- Restrict a cube to a block. -/
 def Cube.project (a : Cube ι A) (j : J) : Cube (d j) A :=
-  ⟨fun i => a.1 (e ⟨j,i⟩), fun _ => a.2 _⟩
+  ⟨fun i => a.val (e ⟨j,i⟩), fun _ => a.property _⟩
 
 /-- Keep one block, zero others. -/
 def Cube.part (a : Cube ι A) (j : J) : ι → ℤ :=
-  AGL.vecBlock e (Pi.single j (a.project e j).1)
+  AGL.vecBlock e (Pi.single j (a.project e j).val)
 
 lemma Cube.sum_part (a : Cube ι A) :
-    ∑ j, a.part e j = a.1 := by
+    ∑ j, a.part e j = a.val := by
   unfold part
-  rw [← map_sum, Finset.univ_sum_single (fun j => (a.project e j).1)]
+  rw [← map_sum, Finset.univ_sum_single (fun j => (a.project e j).val)]
   funext i
   obtain ⟨⟨j,i⟩, rfl⟩ := e.surjective i
   rw [AGL.vecBlock_apply]
@@ -340,7 +346,7 @@ lemma Cube.sum_part (a : Cube ι A) :
 end
 
 lemma Cube.shift_part {A : ℕ} (a : Cube ι A) (j : J) :
-    AGL.shift (a.part e j) = AGL.onBlock e j (AGL.shift (a.project e j).1) := by
+    AGL.shift (a.part e j) = AGL.onBlock e j (AGL.shift (a.project e j).val) := by
   rw [part, AGL.onBlock_eq, ← AGL.block_shift]
   congr 1
   funext i

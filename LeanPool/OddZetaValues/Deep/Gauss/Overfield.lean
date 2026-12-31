@@ -13,6 +13,7 @@ public import Mathlib.Analysis.Normed.Algebra.Basic
 import Mathlib.Analysis.Normed.Field.Dense
 import Mathlib.Analysis.Normed.Field.Instances
 import Mathlib.Analysis.Normed.Module.Completion
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
 # Existence of Gauss fields
@@ -260,7 +261,7 @@ private theorem IsGraph.range {s : Set (L × ℝ)} (h : IsGraph s) :
       rintro _ _ ⟨_, hx⟩ ⟨_, hy⟩
       obtain ⟨c, _, hc⟩ := (h.step hx hy).add
       exact ⟨c, hc⟩ }
-  choose f hf using show ∀ x : K, ∃ a, ((x : L), a) ∈ s from fun x ↦ x.2
+  choose f hf using show ∀ x : K, ∃ a, ((x : L), a) ∈ s from fun x ↦ x.property
   have st (x y : K) := h.step (hf x) (hf y)
   have he (x : K) {a : ℝ} (ha : ((x : L), a) ∈ s) : f x = a :=
     (h.step (hf x) ha).unique rfl
@@ -408,7 +409,7 @@ def evalClosed : RatFunc k →+* hx.closedField :=
 
 theorem dense_evalClosed : DenseRange hx.evalClosed := by
   intro a
-  refine closure_subtype.mpr (closure_mono ?_ (hx.mem_closedField.mp a.2))
+  refine closure_subtype.mpr (closure_mono ?_ (hx.mem_closedField.mp a.property))
   rintro _ ⟨f, rfl⟩
   exact ⟨_, Set.mem_range_self f, rfl⟩
 
@@ -438,7 +439,7 @@ variable {n : ℕ} (hn : 0 < n)
 
 theorem norm_component_smul_le (g : Fin n → (hx.pow hn).closedField) (i : Fin n) :
     ‖g i‖ ≤ ‖∑ j, g j • (x ^ (j : ℕ))‖ :=
-  hx.norm_component_le hn (fun j ↦ g j) (fun j ↦ (g j).2) i
+  hx.norm_component_le hn (fun j ↦ g j) (fun j ↦ (g j).property) i
 
 theorem linearIndependent_pow :
     LinearIndependent (hx.pow hn).closedField (fun i : Fin n ↦ x ^ (i : ℕ)) := by
@@ -464,7 +465,7 @@ theorem finrank_pow [CompleteSpace Ω] (hd : DenseRange hx.evalRat) :
       let : NontriviallyNormedField (↥K) :=
         { non_trivial := ⟨⟨_, (hx.pow hn).const_mem a⟩, hz.trans_eq ha⟩ }
       have : FiniteDimensional (↥K) S.toSubmodule := adjoin.finiteDimensional hi
-      exact S.toSubmodule.isClosed_of_finiteDimensional
+      exact _root_.Submodule.isClosed_of_finiteDimensional S.toSubmodule
     · push Not at h
       have : DiscreteTopology Ω := by
         refine DiscreteTopology.of_forall_le_dist zero_lt_one fun a b hab ↦ ?_
