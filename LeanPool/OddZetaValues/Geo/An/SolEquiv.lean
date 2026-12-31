@@ -74,13 +74,13 @@ theorem ofPt_pt (x : Sol ι A) : ofPt x.pt x.pt_over = x :=
   pt_injective (pt_ofPt _ _)
 
 /--
-The `Sol` construction `ptEquiv` with data `⟨x.pt, x.pt_over⟩ invFun x := ofPt x.1 x.2 left_inv :=
+The `Sol` construction `ptEquiv` with data `⟨x.pt, x.pt_over⟩ invFun x := ofPt x.val x.property left_inv :=
 ofPt_pt right_inv _ := Subtype.ext (pt_ofPt _ _)`.
 -/
 def ptEquiv (ι : R →+* C) (A : Type u) [CommRing A] [Algebra R A] :
     Sol ι A ≃ {x : (Sp A).pt C // (Sp.map (algebraMap R A)).pt x = Sp.pt ι} where
   toFun x := ⟨x.pt, x.pt_over⟩
-  invFun x := ofPt x.1 x.2
+  invFun x := ofPt x.val x.property
   left_inv := ofPt_pt
   right_inv _ := Subtype.ext (pt_ofPt _ _)
 

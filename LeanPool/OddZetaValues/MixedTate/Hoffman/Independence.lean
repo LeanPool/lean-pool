@@ -142,7 +142,7 @@ theorem transfer_value (s : Γ) (v : I → List Bool) (p : MvPolynomial I ℚ)
 expression without constant term. -/
 theorem exists_poly {E : Type*} [Field E] [Algebra E ℂ] {z : ℂ}
     {g : I → ℂ} {d : I → ℕ} (hn : n ≠ 0)
-    (hz : z ∈ Submodule.span E (Set.range (fun b : Exponents d n => Hoffman.monomial g b.1))) :
+    (hz : z ∈ Submodule.span E (Set.range (fun b : Exponents d n => Hoffman.monomial g b.val))) :
     ∃ p : MvPolynomial I E, z = aeval g p ∧ constantCoeff p = 0 := by
   classical
   induction hz using Submodule.span_induction with
@@ -167,12 +167,12 @@ abbrev Through (n : ℕ) := {l // degLy l ≤ n}
 are free through weight n, all weight n coordinates are polynomial
 expressions in them. -/
 theorem expression (hn : n ≠ 0)
-    (len : ∀ l, (L l).length = degLy l) (hr : ∀ i : Through n, a.Rich L i.1)
+    (len : ∀ l, (L l).length = degLy l) (hr : ∀ i : Through n, a.Rich L i.val)
     {w : List Bool} (h : w.length = n) :
     ∃ p : MvPolynomial (Through n) ℚ,
-      (∀ s, a.Z s w = aeval (fun i => a.Z s (L i.1)) p) ∧ constantCoeff p = 0 := by
-  let g (i : Through n) := A (L i.1)
-  have hg (i) : g i ∈ hoffSpan ℚ (degLy i.1) := by
+      (∀ s, a.Z s w = aeval (fun i => a.Z s (L i.val)) p) ∧ constantCoeff p = 0 := by
+  let g (i : Through n) := A (L i.val)
+  have hg (i) : g i ∈ hoffSpan ℚ (degLy i.val) := by
     rw [← a.kz.spanning ℚ]
     exact coeff_mem (len _)
   have eq := span_monomials (a.kz.hoffSpans ℚ).toHoffMul n hg
@@ -180,19 +180,19 @@ theorem expression (hn : n ≠ 0)
     (fun x hx => ⟨⟨x,hx⟩,rfl⟩)
   rw [← a.kz.spanning ℚ] at eq
   obtain ⟨p,hp,hc⟩ := exists_poly hn (eq.le (coeff_mem h))
-  exact ⟨p,fun s => a.transfer_value s (fun i : Through n => L i.1) p w hp,hc⟩
+  exact ⟨p,fun s => a.transfer_value s (fun i : Through n => L i.val) p w hp,hc⟩
 
-theorem detection (hn : n ≠ 0) (hr : ∀ i : Through n, a.Rich ordinary i.1) :
+theorem detection (hn : n ≠ 0) (hr : ∀ i : Through n, a.Rich ordinary i.val) :
     a.Detection n := by
   intro s hs he
-  have zero (i : Through n) : a.delta s (ordinary i.1) = 0 := by
-    rcases i.2.lt_or_eq with h|h
+  have zero (i : Through n) : a.delta s (ordinary i.val) = 0 := by
+    rcases i.property.lt_or_eq with h|h
     · exact hs.ord _ (by rwa [ordinary_length])
     · exact he _ h
-  have same : (fun i : Through n => a.Z s (ordinary i.1)) = fun i => a.Z 1 (ordinary i.1) := by
+  have same : (fun i : Through n => a.Z s (ordinary i.val)) = fun i => a.Z 1 (ordinary i.val) := by
     funext i
     rw [Z_one,← sub_eq_zero,
-      a.displacement hs.ord ((ordinary_length _).trans_le i.2),zero,
+      a.displacement hs.ord ((ordinary_length _).trans_le i.property),zero,
       map_zero,mul_zero]
   refine ⟨hs.ker,next hs.ord ?_⟩
   intro w hw
@@ -204,7 +204,7 @@ theorem detection (hn : n ≠ 0) (hr : ∀ i : Through n, a.Rich ordinary i.1) :
 
 theorem two_unique {l : Ly} (h : degLy l ≤ 2) : l = twoLetter := by
   by_contra hne
-  exact Nat.not_lt.mpr h (ge_three l.2 (fun e => hne (Subtype.ext e)))
+  exact Nat.not_lt.mpr h (ge_three l.property (fun e => hne (Subtype.ext e)))
 
 theorem rich_two (h : L twoLetter = [false, true]) : a.Rich L twoLetter := by
   let f (k : ℕ) := a.Z (a.g ^ k) (L twoLetter)
@@ -257,8 +257,8 @@ theorem layer (n : ℕ) (hn : 3 ≤ n) : a.Tests n ∧ a.Detection n := by
   induction n using Nat.strong_induction_on with
   | ind n ih =>
     have ht : a.Tests n := tests_step hn (fun d hd hdn => ih d hdn hd)
-    refine ⟨ht, a.detection (by omega) (fun i => a.ordinary_step i.1 (fun hi => ?_))⟩
-    rcases i.2.lt_or_eq with h|h
+    refine ⟨ht, a.detection (by omega) (fun i => a.ordinary_step i.val (fun hi => ?_))⟩
+    rcases i.property.lt_or_eq with h|h
     · exact (ih _ h hi).1
     · rwa [h]
 
@@ -277,7 +277,7 @@ theorem exists_move {w : List Bool} (hw : w.length ≠ 0) (hne : A w ≠ 0) :
     ∃ s, a.move w s ≠ 0 := by
   by_contra! hf
   obtain ⟨p,hp,hc⟩ := a.expression hw ordinary_length (fun i => a.ordinary_rich _) rfl
-  have h (s : Γ) : aeval (fun i => a.Z s (ordinary i.1)) p = A w :=
+  have h (s : Γ) : aeval (fun i => a.Z s (ordinary i.val)) p = A w :=
     (hp s).symm.trans (sub_eq_zero.mp (hf s))
   have := a.constant_all Subtype.val Subtype.val_injective (fun i => a.ordinary_rich _)
     p (A w) h 0
@@ -286,7 +286,7 @@ theorem exists_move {w : List Bool} (hw : w.length ≠ 0) (hne : A w ≠ 0) :
 
 private theorem not_several {l : Ly} (h : ¬Several l) (hl : 3 ≤ degLy l) :
     ∃ k, l = oneThree k := by
-  rcases l.2.cases with he|⟨k,he⟩|he
+  rcases l.property.cases with he|⟨k,he⟩|he
   · simp [degLy,he] at hl
   · exact ⟨k,Subtype.ext he⟩
   · exact (h he).elim

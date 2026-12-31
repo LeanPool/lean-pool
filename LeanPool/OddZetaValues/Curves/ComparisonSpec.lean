@@ -161,7 +161,7 @@ def mk (f : πpath x x → ℂ) (h : ∀ p q, f (p.trans q) = f p + f q) : LoopC
 
 @[simp] lemma mk_apply (f : πpath x x → ℂ) (h) (p) : mk f h p = f p := rfl
 
-@[simp] lemma trans (f : LoopChar x) (p q) : f (p.trans q) = f p + f q := f.2 p q
+@[simp] lemma trans (f : LoopChar x) (p q) : f (p.trans q) = f p + f q := f.property p q
 
 @[simp] lemma refl (f : LoopChar x) : f (.refl x) = 0 := by
   simpa only [Path.Homotopic.Quotient.refl_trans, left_eq_add] using f.trans (.refl x) (.refl x)
