@@ -43,7 +43,7 @@ def family (h : Dense (K : Set ℂ)) : Family A α Unit where
   restrict _ _ := rfl
   dense :=
     (Homeomorph.funUnique Unit ℂ).symm.surjective.denseRange.comp
-      h.denseRange_val (Homeomorph.funUnique Unit ℂ).symm.continuous
+      h.denseRange_subtypeVal (Homeomorph.funUnique Unit ℂ).symm.continuous
   ω := F.ω
   basis := F.basis
   b _ := F.b
