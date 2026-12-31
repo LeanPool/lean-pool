@@ -89,7 +89,7 @@ theorem exteriorSignedSubspace_eq_span (w : ℤ) :
     f '' {t | D.exteriorSignSum n t 1 = w})
   funext t
   unfold CMDecomposition.complexExteriorEmbeddingBasis
-  simp only [Module.Basis.map_apply, LinearEquiv.coe_coe]
+  simp only [Module.Basis.map_apply, LinearEquiv.coe_toLinearMap]
 
 /-- Induced `(p,p)` exterior Hodge type is exactly the diagonal balanced subspace. -/
 theorem exteriorPureSubspace_self_eq_balanced (p : ℕ) :

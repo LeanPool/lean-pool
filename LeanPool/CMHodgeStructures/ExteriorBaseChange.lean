@@ -116,7 +116,7 @@ theorem exteriorBaseChange_repr (x : K ⊗[ℚ] (⋀[ℚ]^n U)) (s : Set.powerse
       ((b.exteriorPower n).baseChange K).repr x s := by
   rw [exteriorBaseChange_eq_basisEquiv K U n b]
   simp only [Module.Basis.equiv, Equiv.refl_symm, Module.Basis.reindex_refl,
-    LinearEquiv.coe_coe, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply]
+    LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply]
 
 open Classical in
 /-- Coefficient extension commutes with exterior powers in every degree. -/

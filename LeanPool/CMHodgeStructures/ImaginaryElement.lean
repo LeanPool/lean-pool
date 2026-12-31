@@ -66,10 +66,10 @@ theorem CMEmbeddingType.norm_placeEmbedding (v : InfinitePlace E) (x : E) :
 
 /-- Continuity in the topology of the corresponding infinite place. -/
 theorem CMEmbeddingType.placeEmbedding_isometry (v : InfinitePlace E) :
-    Isometry ((ε.placeEmbedding v).toRingHom.comp (WithAbs.equiv v.1).toRingHom) :=
+    Isometry ((ε.placeEmbedding v).toRingHom.comp (WithAbs.equiv v.val).toRingHom) :=
   AddMonoidHomClass.isometry_of_norm _ (fun x => by
-    change ‖ε.placeEmbedding v (WithAbs.equiv v.1 x)‖ = v (WithAbs.equiv v.1 x)
-    exact ε.norm_placeEmbedding v (WithAbs.equiv v.1 x))
+    change ‖ε.placeEmbedding v (WithAbs.equiv v.val x)‖ = v (WithAbs.equiv v.val x)
+    exact ε.norm_placeEmbedding v (WithAbs.equiv v.val x))
 
 /-- At a positively selected embedding, choosing its infinite place recovers that embedding. -/
 theorem CMEmbeddingType.placeEmbedding_mk (σ : E →ₐ[ℚ] ℂ) (hσ : ε.val σ = true) :
@@ -105,8 +105,8 @@ theorem CMEmbeddingType.exists_positive_im (σ : E →ₐ[ℚ] ℂ) : ∃ x : E,
 /-- Weak approximation simultaneously makes all selected imaginary parts positive. -/
 theorem CMEmbeddingType.exists_positive_im_all : ∃ x : E, ∀ σ : E →ₐ[ℚ] ℂ,
     ε.val σ = true → 0 < (σ x).im := by
-  let O : Set ((v : InfinitePlace E) → WithAbs v.1) :=
-    {x | ∀ v, 0 < (ε.placeEmbedding v (WithAbs.equiv v.1 (x v))).im}
+  let O : Set ((v : InfinitePlace E) → WithAbs v.val) :=
+    {x | ∀ v, 0 < (ε.placeEmbedding v (WithAbs.equiv v.val (x v))).im}
   have ho : IsOpen O := by
     dsimp only [O]
     simp only [Set.ofPred_forall]
@@ -118,7 +118,7 @@ theorem CMEmbeddingType.exists_positive_im_all : ∃ x : E, ∀ σ : E →ₐ[�
   have hn : O.Nonempty := by
     choose a ha using (fun v : InfinitePlace E => CMEmbeddingType.exists_positive_im
     (ε.placeEmbedding v))
-    refine ⟨fun v => (WithAbs.equiv v.1).symm (a v), ?_⟩
+    refine ⟨fun v => (WithAbs.equiv v.val).symm (a v), ?_⟩
     intro v
     simpa only [RingEquiv.apply_symm_apply] using ha v
   obtain ⟨x, hx⟩ := (InfinitePlace.denseRange_algebraMap_pi E).exists_mem_open ho hn

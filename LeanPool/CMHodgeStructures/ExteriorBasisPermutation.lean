@@ -51,7 +51,7 @@ theorem permutedExteriorVector_eq_map (s : Set.powersetCard ι n) :
   rw [exteriorPower.basis_apply, exteriorPower.ιMulti_family, exteriorPower.map_apply_ιMulti]
   apply congrArg (exteriorPower.ιMulti K n)
   funext i
-  simp only [Function.comp_apply, LinearEquiv.coe_coe, Module.Basis.equiv_apply]
+  simp only [Function.comp_apply, LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply]
 
 /-- Permuting independent wedge factors cannot annihilate their exterior product. -/
 theorem permutedExteriorVector_ne_zero (s : Set.powersetCard ι n) :
