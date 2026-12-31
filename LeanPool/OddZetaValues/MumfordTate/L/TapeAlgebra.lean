@@ -76,7 +76,9 @@ theorem coeff_unpack (M : Matrix (Fin n × I) J K) (i j) (k : ℕ) :
   split
   · next h =>
       have (x : Fin n) : x.val = k ↔ x = ⟨k,h⟩ := by rw [Fin.ext_iff]
-      simp [this]
+      have hx (x : Fin n) : k = x.val ↔ (⟨k,h⟩ : Fin n) = x := by
+        rw [eq_comm, this, eq_comm]
+      simp only [hx, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   · exact Finset.sum_eq_zero fun _ _ => ite_eq_right (by omega)
 
 theorem degree_unpack (M : Matrix (Fin n × I) J K) (i j) :

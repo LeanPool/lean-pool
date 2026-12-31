@@ -40,7 +40,7 @@ private lemma comb_single {ι A : Type*} [Fintype ι] [DecidableEq ι] [CommRing
 private lemma relations (hs : Specialization) (k : Type) [Field k] [Algebra k ℂ_[p]]
     (hk : ∀ x : k, IsAlgebraic ℚ (algebraMap k ℂ_[p] x))
     {ι : Type} [Fintype ι] (L : ι → ℂ_[p]) (hL : ∀ i, L i ∈ logs p) :
-    RingHom.ker (aeval (R := k) L) =
+    RingHom.ker (aeval (R := k) L).toRingHom =
       Ideal.span {A | ∃ n : ι → ℤ, A = comb X n ∧ comb L n = 0} := by
   classical
   refine le_antisymm ?_ (Ideal.span_le.mpr ?_)

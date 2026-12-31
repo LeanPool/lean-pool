@@ -40,7 +40,7 @@ theorem isRationalPoint_iff {z : ℂ} :
 theorem isRationalPoint_iff_mem {F : IntermediateField K ℂ} {z : ℂ} :
     IsRationalPoint F z ↔ z ∈ F := by
   rw [isRationalPoint_iff]
-  exact ⟨by rintro ⟨x,rfl⟩; exact x.2, fun h => ⟨⟨_,h⟩, rfl⟩⟩
+  exact ⟨by rintro ⟨x,rfl⟩; exact x.property, fun h => ⟨⟨_,h⟩, rfl⟩⟩
 
 variable {m n : Type}
 
@@ -90,7 +90,15 @@ theorem exists_leftInverse [DecidableEq n]
   obtain ⟨f, hf⟩ := LinearMap.exists_leftInverse_of_injective _
     (LinearMap.ker_eq_bot.mpr hi)
   obtain ⟨B,rfl⟩ := toLin'.surjective f
-  have he : B * A = 1 := toLin'.injective (by rw [toLin'_mul, hf, toLin'_one])
+  have he : B * A = 1 := by
+    apply toLin'.injective
+    apply LinearMap.ext
+    intro v
+    change (B * A) *ᵥ v = (1 : Matrix n n K) *ᵥ v
+    rw [← Matrix.mulVec_mulVec, Matrix.one_mulVec]
+    have hv := LinearMap.congr_fun hf v
+    change B *ᵥ (A *ᵥ v) = v at hv
+    exact hv
   refine ⟨B.map (algebraMap K ℂ), isRationalPoint_matrix_iff_range.mpr ⟨_,rfl⟩, ?_⟩
   rw [← Matrix.map_mul, he, Matrix.map_one] <;> simp
 

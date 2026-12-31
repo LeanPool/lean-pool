@@ -68,20 +68,25 @@ theorem MatSmall.warp [NormedField F]
 
 variable [Fintype A'] [Fintype M] [Fintype M']
 
-omit [Fintype M'] in
-theorem LowRank.warp [Finite M'] [Field F] (g : LowRank r T) (L : Matrix C' C F) (R
+omit [Fintype M] [Fintype M'] [Fintype A'] in
+theorem LowRank.warp [Finite M] [Finite M'] [Finite A'] [Field F]
+    (g : LowRank r T) (L : Matrix C' C F) (R
     : Matrix A A' F) :
     LowRank r (warp L R T) := by
   let := Fintype.ofFinite M'
+  let := Fintype.ofFinite M
+  let := Fintype.ofFinite A'
   classical
   rw [warp_eq_kron]
   exact (g.mul_left _).mul_right _
 
-omit [Fintype M'] in
-theorem Near.warp [Finite M'] [NormedField F]
+omit [Fintype M] [Fintype M'] [Fintype A'] in
+theorem Near.warp [Finite M] [Finite M'] [Finite A'] [NormedField F]
     (g : Near r h T U) (l : MatSmall a L) (m : MatSmall b R) :
     Near r (h + a + b + Real.log (card C) + Real.log (card A)) (warp L R T) (warp L R U) := by
   let := Fintype.ofFinite M'
+  let := Fintype.ofFinite M
+  let := Fintype.ofFinite A'
   obtain ⟨X, low, small⟩ := g
   exact ⟨_, low.warp L R, by simpa only [warp_sub] using small.warp l m⟩
 
@@ -97,18 +102,24 @@ theorem MatSmall.stack [NormedField F] (g : ∀ x, MatSmall h (P x)) :
 
 variable [Fintype X] [Fintype A] [Fintype C] [Fintype M] [Fintype M']
 
-omit [Fintype C] [Fintype M'] in
-theorem LowRank.stack [Finite M'] [Finite C] [Field F] (g : ∀ x, LowRank (d x) (P x)) :
+omit [Fintype A] [Fintype M] [Fintype C] [Fintype M'] in
+theorem LowRank.stack [Finite A] [Finite M] [Finite M'] [Finite C] [Field F]
+    (g : ∀ x, LowRank (d x) (P x)) :
     LowRank (∑ x, d x) (stack P) := by
   let := Fintype.ofFinite C
   let := Fintype.ofFinite M'
+  let := Fintype.ofFinite A
+  let := Fintype.ofFinite M
   exact (LowRank.blockDiagonal g).submatrix _ _
 
-omit [Fintype C] [Fintype M'] in
-theorem Near.stack [Finite M'] [Finite C] [NormedField F] (g : ∀ x, Near (d x) h (P x) (Q x)) :
+omit [Fintype A] [Fintype M] [Fintype C] [Fintype M'] in
+theorem Near.stack [Finite A] [Finite M] [Finite M'] [Finite C] [NormedField F]
+    (g : ∀ x, Near (d x) h (P x) (Q x)) :
     Near (∑ x, d x) h (stack P) (stack Q) := by
   let := Fintype.ofFinite C
   let := Fintype.ofFinite M'
+  let := Fintype.ofFinite A
+  let := Fintype.ofFinite M
   exact (Near.blockDiagonal g).submatrix _ _
 
 end MatrixApprox
@@ -309,21 +320,30 @@ theorem ready_iff :
   · rintro ⟨_,⟨_,_,n⟩,s,r⟩
     exact ⟨_,_,_,n.symm,s,r⟩
 
-theorem Ready.mono {pick' : Z → (B → ℂ) → Prop}
+omit [Fintype Y] [Fintype M] in
+theorem Ready.mono [Finite Y] [Finite M] {pick' : Z → (B → ℂ) → Prop}
     (g : p.Ready e pick T) (sub : ∀ i w, pick' i w → pick i w) :
     p.Ready e pick' T := by
+  let := Fintype.ofFinite Y
+  let := Fintype.ofFinite M
   obtain ⟨_,_,_,n,s,r⟩ := g
   exact ⟨_,_,_,n,s,fun i w h => r i w (sub i w h)⟩
 
-theorem Ready.of_warp (g : p.Ready e pick T)
+omit [Fintype Y] [Fintype M] in
+theorem Ready.of_warp [Finite Y] [Finite M] (g : p.Ready e pick T)
     {L : Matrix C C' ℂ} {R : Matrix A' A ℂ} (eq : T = warp L R T') :
     p.Ready e pick T' := by
+  let := Fintype.ofFinite Y
+  let := Fintype.ofFinite M
   obtain ⟨_,n,s,r⟩ := ready_iff.mp g
   exact ready_iff.mpr ⟨_, n.trans_exact eq, s, r⟩
 
-theorem Ready.stack {pick : X → Z → (B → ℂ) → Prop}
+omit [Fintype Y] [Fintype M] in
+theorem Ready.stack [Finite Y] [Finite M] {pick : X → Z → (B → ℂ) → Prop}
     (g : ∀ x, p.Ready e (pick x) (F x)) :
     p.Ready e (fun z : X × Z => pick z.1 z.2) (stack F) := by
+  let := Fintype.ofFinite Y
+  let := Fintype.ofFinite M
   choose U ne s r using fun x => ready_iff.mp (g x)
   refine ready_iff.mpr ⟨Compiler.stack U, ?_, ?_, fun i w h =>
     Reads.stack (r i.1 i.2 w h)⟩
@@ -347,30 +367,41 @@ theorem ends_iff :
   · rintro ⟨_,a,_,_,n⟩
     exact ⟨_,_,_,a,n⟩
 
+omit [Fintype M] [Fintype A] in
 theorem Ends.mono (g : p.Ends h P K w T) (le : Q ≤ P) : p.Ends h Q K w T := by
   obtain ⟨_,_,_,a,n⟩ := g
   exact ⟨_,_,_,a,n.mono le_rfl (neg_le_neg le)⟩
 
-theorem Ends.submatrix (g : p.Ends h P K w T) (f : C' → C) (j : A' → A) :
+omit [Fintype M] [Fintype A] [Fintype A'] in
+theorem Ends.submatrix [Finite A] [Finite M] [Finite A']
+    (g : p.Ends h P K w T) (f : C' → C) (j : A' → A) :
     p.Ends h P K w (T.submatrix (Prod.map f id) (Prod.map j id)) := by
+  let := Fintype.ofFinite A
+  let := Fintype.ofFinite M
+  let := Fintype.ofFinite A'
   obtain ⟨_,a,n⟩ := ends_iff.mp g
   exact ends_iff.mpr ⟨_, a, n.submatrix f j⟩
 
 variable [Fintype M'] [Fintype C]
 
-omit [Fintype M'] in
-theorem Ends.warp [Finite M'] (g : p.Ends h P K w T)
+omit [Fintype A'] [Fintype M] [Fintype M'] in
+theorem Ends.warp [Finite A'] [Finite M'] [Finite M] (g : p.Ends h P K w T)
     {L : Matrix C' C ℂ} {R : Matrix A A' ℂ}
     {a b : ℝ} (l : MatSmall a L) (m : MatSmall b R)
     (le : Q + a + b + Real.log (card C) + Real.log (card A) ≤ P) :
     p.Ends h Q K w (warp L R T) := by
+  let := Fintype.ofFinite M
+  let := Fintype.ofFinite A'
   let := Fintype.ofFinite M'
   obtain ⟨_,e,n⟩ := ends_iff.mp g
   exact ends_iff.mpr ⟨_, e, (n.warp l m).mono le_rfl (by linarith only [le])⟩
 
-omit [Fintype M'] [Fintype C] in
-theorem Ends.stack [Finite C] [Finite M'] {w : X → Z → B → ℂ} (g : ∀ x, p.Ends h P K (w x) (F x)) :
+omit [Fintype A] [Fintype C] [Fintype M] [Fintype M'] in
+theorem Ends.stack [Finite C] [Finite M'] [Finite A] [Finite M]
+    {w : X → Z → B → ℂ} (g : ∀ x, p.Ends h P K (w x) (F x)) :
     p.Ends h P K (fun z : X × Z => w z.1 z.2) (stack F) := by
+  let := Fintype.ofFinite A
+  let := Fintype.ofFinite M
   let := Fintype.ofFinite M'
   let := Fintype.ofFinite C
   choose U a ne using fun x => ends_iff.mp (g x)

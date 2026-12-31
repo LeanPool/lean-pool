@@ -76,11 +76,12 @@ lemma small_copied {A : Matrix (I × V) (I × U) K}
   · exact h _ _
   · exact small_z
 
-lemma near_copied [Fintype S] [Fintype I] [Fintype U] [Finite V]
+lemma near_copied [Fintype S] [Finite I] [Finite U] [Finite V]
     {A B : Matrix (I × V) (I × U) K}
-    (h : Near a b A B) : Near (Fintype.card S * a) b (copied (S := by
+    (h : Near a b A B) : Near (Fintype.card S * a) b (copied (S := S) A) (copied B) := by
+  let := Fintype.ofFinite I
+  let := Fintype.ofFinite U
   let := Fintype.ofFinite V
-  exact S) A) (copied B) := by
   rw [copied_kron, copied_kron, ← zero_add b]
   exact (h.kronecker_left MatSmall.one).submatrix _ _
 

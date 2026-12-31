@@ -122,7 +122,7 @@ private theorem lift_near (hx : Transcendental F x) [Algebra.IsAlgebraic F⟮x�
       simp_rw [map_inv₀]
       exact ih.inv₀ h
   obtain ⟨τ, hτ⟩ := limit_equiv (F := F⟮x⟯) l
-    (fun n => (σ n).toRingEquiv.toRingHom) (fun a => hlim _ a.2)
+    (fun n => (σ n).toRingEquiv.toRingHom) (fun a => hlim _ a.property)
   have he : Tendsto (fun n y => σ n (τ.symm y)) l (𝓝 id) := by
     refine tendsto_pi_nhds.mpr fun y => ?_
     have h := hτ (τ.symm y)

@@ -248,7 +248,7 @@ lemma finite_generators {F K κ : Type} [Field F] [Field K] [Algebra F K] [Finit
     simpa only [adjoinSet_bot, mem_acl] using mem_acl_adjoinSet_range.mp h
   choose t ht using each
   let r := Finset.univ.biUnion t
-  refine ⟨r, inferInstance, fun i ↦ u i, fun i ↦ i.1.2, fun j ↦ (ht j).mono_base
+  refine ⟨r, inferInstance, fun i ↦ u i, fun i ↦ i.val.property, fun j ↦ (ht j).mono_base
     (adjoin.mono F _ _ ?_)⟩
   rintro _ ⟨i, hi, rfl⟩
   exact ⟨⟨i, Finset.mem_biUnion.mpr ⟨j, Finset.mem_univ j, hi⟩⟩, rfl⟩

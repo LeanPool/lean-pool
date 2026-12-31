@@ -34,6 +34,7 @@ private lemma arch_centered_unit (σ : F →ₐ[ℚ] ℂ) (u : (𝓞 F)ˣ) :
   rcases (abs_eq (by norm_num)).mp hu with he | he <;> simp [he]
 
 /-- Compare ranks on families of units, using all embeddings. -/
+omit [Fintype ι] in
 private lemma rank_arch_le (hs : Specialization) (p : ℕ) [Fact p.Prime]
     [Fintype ι] (ε : ι → (𝓞 F)ˣ) :
     (Matrix.of fun (σ : F →ₐ[ℚ] ℂ) i => Real.log ‖σ (ε i)‖).rank ≤
@@ -82,7 +83,7 @@ private lemma dirichlet_independent
 private lemma rank_of_dirichlet_independent [Fintype ι] (ε : ι → (𝓞 F)ˣ)
     (hli : LinearIndependent ℝ (fun i => logEmbedding F (Additive.ofMul (ε i)))) :
     (Matrix.of fun (σ : F →ₐ[ℚ] ℂ) i => Real.log ‖σ (ε i)‖).rank = Fintype.card ι := by
-  rw [Matrix.rank_eq_finrank_span_cols]
+  rw [← Matrix.finrank_span_range_col]
   symm
   refine linearIndependent_iff_card_eq_finrank_span.mp ?_
   let T : ((F →ₐ[ℚ] ℂ) → ℝ) →ₗ[ℝ] logSpace F :=

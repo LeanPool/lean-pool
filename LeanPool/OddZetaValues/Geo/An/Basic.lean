@@ -126,16 +126,16 @@ variable (f : X ⟶ Y) {π : X ⟶ S} {s : S.pt ℂ}
 
 /-- Induced map on analytifications; `an` and `anSq` are common specializations. -/
 def anOf {π' : Y ⟶ S'} {s' : S'.pt ℂ}
-    (h : ∀ x : π.An s, π'.pt (f.pt x.1) = s') : π.An s → π'.An s' :=
-  fun x => ⟨f.pt x.1, h x⟩
+    (h : ∀ x : π.An s, π'.pt (f.pt x.val) = s') : π.An s → π'.An s' :=
+  fun x => ⟨f.pt x.val, h x⟩
 
 section Square
 
 variable {π' : Y ⟶ S'} {s' : S'.pt ℂ}
-  (h : ∀ x : π.An s, π'.pt (f.pt x.1) = s')
+  (h : ∀ x : π.An s, π'.pt (f.pt x.val) = s')
 
 @[simp]
-theorem anOf_val (x : π.An s) : (f.anOf h x).1 = f.pt x.1 := rfl
+theorem anOf_val (x : π.An s) : (f.anOf h x).val = f.pt x.val := rfl
 
 @[fun_prop]
 theorem continuous_anOf : Continuous (f.anOf h) :=
@@ -145,10 +145,10 @@ variable (k : S ⟶ S') (w : f ≫ π' = π ≫ k) (hs : k.pt s = s')
 
 /-- Map on analytifications induced by a commutative square. -/
 def anSq (w : f ≫ π' = π ≫ k) (hs : k.pt s = s') : π.An s → π'.An s' :=
-  f.anOf (fun x => by rw [← pt.pt_comp, w, pt.pt_comp, x.2, hs])
+  f.anOf (fun x => by rw [← pt.pt_comp, w, pt.pt_comp, x.property, hs])
 
 @[simp]
-theorem anSq_val (x : π.An s) : (f.anSq k w hs x).1 = f.pt x.1 := rfl
+theorem anSq_val (x : π.An s) : (f.anSq k w hs x).val = f.pt x.val := rfl
 
 @[fun_prop]
 theorem continuous_anSq : Continuous (f.anSq k w hs) :=
@@ -162,10 +162,10 @@ variable {π' : Y ⟶ S} (w : f ≫ π' = π)
 
 /-- Map on analytifications for an S-morphism. -/
 def an (w : f ≫ π' = π) : π.An s → π'.An s :=
-  f.anOf (fun x => by rw [← pt.pt_comp, w, x.2])
+  f.anOf (fun x => by rw [← pt.pt_comp, w, x.property])
 
 @[simp]
-theorem an_val (x : π.An s) : (f.an w x).1 = f.pt x.1 := rfl
+theorem an_val (x : π.An s) : (f.an w x).val = f.pt x.val := rfl
 
 @[fun_prop]
 theorem continuous_an : Continuous (f.an (s := s) w) :=

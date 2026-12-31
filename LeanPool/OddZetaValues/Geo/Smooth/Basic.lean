@@ -9,6 +9,8 @@ module
 
 public import LeanPool.OddZetaValues.Geo.Smooth.Defs
 public import LeanPool.OddZetaValues.Geo.Smooth.RingBasic
+import Mathlib.RingTheory.RingHom.FinitePresentation
+import Mathlib.RingTheory.RingHom.EssFiniteType
 
 /-! # Smoothness and coordinates on schemes: basics
 
@@ -38,8 +40,9 @@ lemma locallyOfFinitePresentation_of_comp_ft (f : X ⟶ Y) (g : Y ⟶ Z)
     [LocallyOfFinitePresentation (f ≫ g)] [LocallyOfFiniteType g] :
     LocallyOfFinitePresentation f := by
   refine (HasRingHomProperty.iff_exists_appLE (P := @LocallyOfFinitePresentation)
-    ((RingHom.finitePresentation_stableUnderComposition.stableUnderCompositionWithLocalizationAway
-      RingHom.finitePresentation_holdsForLocalizationAway).left)).mpr fun x ↦ ?_
+    (_root_.RingHom.StableUnderComposition.stableUnderCompositionWithLocalizationAway
+      _root_.RingHom.finitePresentation_stableUnderComposition
+      _root_.RingHom.finitePresentation_holdsForLocalizationAway).left).mpr fun x ↦ ?_
   obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset
     (show g (f x) ∈ (⊤ : Z.Opens) from trivial)
   obtain ⟨V, hV, hxV, leV⟩ := exists_isAffineOpen_mem_and_subset
@@ -415,7 +418,7 @@ lemma FPAt.essFiniteType (h : f.FPAt x) : (f.mapOs x).EssFiniteType := by
       (f.stalkMap (j z)).hom.EssFiniteType := by
     have : IsIso (j.stalkMap z) :=
       (IsOpenImmersion.iff_isIso_stalkMap.mp (inferInstance : IsOpenImmersion j)).2 z
-    apply (RingHom.EssFiniteType.respectsIso.cancel_right_isIso
+    apply (_root_.RingHom.RespectsIso.cancel_right_isIso _root_.RingHom.EssFiniteType.respectsIso
       (f.stalkMap (j z)) (j.stalkMap z)).mp
     rw [← CommRingCat.hom_comp, ← j.stalkMap_comp f z]
     exact LocallyOfFiniteType.stalkMap (j ≫ f) z

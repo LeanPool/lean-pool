@@ -151,7 +151,7 @@ lemma room (k b : ℕ) :
     rw [alphabet_def, ← pow_mul, ← pow_mul]
     exact lt_of_lt_of_le
       (Nat.pow_lt_pow_right (by decide) (Nat.lt_sub_iff_add_lt'.mpr h))
-      (Nat.pow_le_pow_left p.2.two_le _)
+      (Nat.pow_le_pow_left p.property.two_le _)
   rw [digits_def]
   have h : 10000 + 1 ≤ (20000 : ℕ) := by decide
   generalize 10000 = a at h ⊢

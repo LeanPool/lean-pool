@@ -213,7 +213,7 @@ def Deploy (b : ι → ℕ) (Q : Prop) (y x : Vertex K ι) (w : Move ι) : Prop 
       Scale N d A c m → t ≤ m → SmallRep d ρ → budget N d A c m ≤ H →
       ∀ {n : ℕ} (F : Plan K ι n N), Stable b p A c F.tiles →
       ∀ e : Engine F.base F.deck ρ p A m H,
-        e.Run l (F.station y) (F.station x) (fun a => F.cmd (w a.1))
+        e.Run l (F.station y) (F.station x) (fun a => F.cmd (w a.val))
 
 variable {b : ι → ℕ} {Q : Prop} {x y z : Vertex K ι}
 

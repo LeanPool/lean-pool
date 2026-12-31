@@ -11,7 +11,10 @@ public import LeanPool.OddZetaValues.Curves.Localization.Schottky
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Analysis.Analytic.Basic
+import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+
 
 /-!
 # Uniformization of open sets omitting two points, for localization
@@ -435,8 +438,9 @@ public theorem Cover.lift_unique (h : Cover U x V f)
     (e : EqOn (f ∘ s) (f ∘ t) (ball c r))
     (hy : y ∈ ball c r) (sy : s y ∈ V) (eq : s y = t y) :
     EqOn s t (ball c r) := by
-  refine (sd.analyticOnNhd isOpen_ball).eqOn_of_preconnected_of_eventuallyEq
-    (td.analyticOnNhd isOpen_ball) (convex_ball _ _).isPreconnected hy ?_
+  refine _root_.AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq
+    (sd.analyticOnNhd isOpen_ball) (td.analyticOnNhd isOpen_ball)
+    (convex_ball _ _).isPreconnected hy ?_
   have li := (h.diff.analyticOnNhd h.open_source _ sy).hasStrictDerivAt.eventually_left_inverse
     (h.deriv_ne_zero sy)
   have nh := isOpen_ball.mem_nhds hy

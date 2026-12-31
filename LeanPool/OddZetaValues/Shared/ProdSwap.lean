@@ -106,16 +106,16 @@ open Matrix
 open Real (log)
 variable [NormedField R] {A B : Matrix (m × p) (n × q) R} {a b : ℝ}
 
-theorem Near.prodSwap (h : Near a b A B) :
+theorem Near.prodSwap [Finite n] [Finite q] (h : Near a b A B) :
     Near a b A.prodSwap B.prodSwap :=
   h.submatrix _ _
 
 namespace MatSmall
 
-theorem prodSwap (h : MatSmall a A) : MatSmall a A.prodSwap :=
+theorem prodSwap [Finite n] [Finite q] (h : MatSmall a A) : MatSmall a A.prodSwap :=
   h.submatrix _ _
 
-theorem prodSwap_iff : MatSmall a A.prodSwap ↔ MatSmall a A :=
+theorem prodSwap_iff [Finite n] [Finite q] : MatSmall a A.prodSwap ↔ MatSmall a A :=
   ⟨fun h => h.prodSwap, prodSwap⟩
 
 theorem prodBlock (h : MatSmall a A) (i j) : MatSmall a (A.prodBlock i j) :=
@@ -138,13 +138,13 @@ theorem one_kron_mul [Fintype m] [Fintype p] [DecidableEq m]
   rw [prodBlock_one_kron_mul]
   exact hc.mul (h.prodBlock i j)
 
-theorem mul_kron_one [Fintype n] [Fintype q] [DecidableEq q]
+theorem mul_kron_one [Fintype n] [Fintype q] [Finite k] [DecidableEq q]
     {c : Matrix n k R} (h : MatSmall a A) (hc : MatSmall b c) :
     MatSmall (a+b + log (Fintype.card n)) (A * (c ⊗ₖ (1 : Matrix q q R))) := by
   rw [← prodSwap_iff, prodSwap_mul, prodSwap_kron]
   exact h.prodSwap.mul_one_kron hc
 
-theorem kron_one_mul [Fintype m] [Fintype p] [DecidableEq p]
+theorem kron_one_mul [Fintype m] [Fintype p] [Finite n] [Finite q] [DecidableEq p]
     {c : Matrix k m R} (hc : MatSmall b c) (h : MatSmall a A) :
     MatSmall (b+a + log (Fintype.card m)) ((c ⊗ₖ (1 : Matrix p p R)) * A) := by
   rw [← prodSwap_iff, prodSwap_mul, prodSwap_kron]

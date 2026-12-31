@@ -37,7 +37,7 @@ variable {U : Opens X} {ι : Type*}
 /-- A frame identifies the covering over an open with a product. -/
 def Frame.homeo [TopologicalSpace ι] [DiscreteTopology ι] (e : a.Frame U ι) :
     (Total.base (a := a) ⁻¹' (U : Set X)) ≃ₜ U × ι where
-  toFun z := (⟨z.1.base, z.2⟩, (e z.1.base ⟨z.2⟩).symm z.1.fiber)
+  toFun z := (⟨z.val.base, z.property⟩, (e z.val.base ⟨z.property⟩).symm z.val.fiber)
   invFun p := ⟨⟨p.1, e p.1 ⟨p.1.prop⟩ p.2⟩, p.1.prop⟩
   left_inv := by intro z; simp
   right_inv := by intro p; simp
@@ -134,7 +134,7 @@ theorem tr_iff (ha : a.IsLocal) {g : Path x y} {v : A x} {w : A y} :
       ∃ l : I → a.Total, Continuous l ∧ (∀ t, (l t).base = g t) ∧
         l 0 = ⟨x, v⟩ ∧ l 1 = ⟨y, w⟩ := by
   rw [← (Total.fiberEquiv a y).injective.eq_iff, Subtype.ext_iff, tr_eq]
-  refine (exists_eq_left (a' := ⇑(ha.covering.liftPath g ⟨x,v⟩ g.source))
+  refine (exists_eq_left (a' := ⇑(ha.covering.liftPath g.toContinuousMap ⟨x,v⟩ g.source))
     (p := fun l => l 1 = ⟨y, w⟩)).symm.trans ?_
   exact exists_congr fun l => by
     rw [IsCoveringMap.eq_liftPath_iff, and_assoc, and_assoc, funext_iff]
@@ -176,8 +176,8 @@ theorem tr_of_fiber {Z : Type*} [TopologicalSpace Z] {p : Z → X} (hp : IsCover
   induction g using Path.Homotopic.Quotient.ind with | mk g =>
   apply ((isLocal_ofFiber hp).tr_iff).mpr
   refine ⟨_, (totalFiber hp.isLocalHomeomorph).symm.continuous.comp
-    (hp.liftPath g v (g.source.trans v.prop.symm)).continuous,
-    congr_fun (hp.liftPath_lifts ..), ?_, ?_⟩ <;>
+    (hp.liftPath g.toContinuousMap v (g.source.trans v.prop.symm)).continuous,
+    congr_fun (hp.liftPath_lifts g.toContinuousMap v (g.source.trans v.prop.symm)), ?_, ?_⟩ <;>
     rw [Function.comp_apply, Homeomorph.symm_apply_eq]
   · exact hp.liftPath_zero ..
   · rfl

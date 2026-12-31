@@ -210,7 +210,7 @@ theorem exp_add (hx : Small x) (hy : Small y) : exp (x+y) = exp x * exp y :=
   LogTheory.exp_add hx.lt hy.lt
 
 theorem exp_natCast_mul (h : Small x) (n : ℕ) : exp (n*x) = exp x ^ n :=
-  LogTheory.exp_natCast_mul h.lt n
+  LogTheory.exp_nat_mul h.lt n
 
 theorem mul_exp_neg (h : Small x) : exp x * exp (-x) = 1 := by
   rw [← h.exp_add h.neg, add_neg_cancel, NormedSpace.exp_zero]

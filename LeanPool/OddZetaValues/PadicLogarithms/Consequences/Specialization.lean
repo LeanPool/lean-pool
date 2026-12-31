@@ -41,28 +41,28 @@ public lemma Independence.base (hi : Independence) (k : Type) [Field k] [Algebra
   exact (hi p _ a hne halg hli).restrictScalars i.injective
 
 private lemma extend_additive {G E A : Type*} [AddCommGroup G] [AddCommGroup E]
-    [AddCommGroup A] [DivisibleBy A ℤ] (g : G →+ E) (h : G →+ A)
+    [AddCommGroup A] [IsDivisibleBy A ℕ] (g : G →+ E) (h : G →+ A)
     (hk : ∀ x, g x = 0 → h x = 0) :
     ∃ f : E →+ A, ∀ x, f (g x) = h x := by
   have hk' : g.rangeRestrict.ker ≤ h.ker := fun x hx =>
     hk x (congrArg Subtype.val (show g.rangeRestrict x = 0 from hx))
   let k := g.rangeRestrict.liftOfSurjective g.rangeRestrict_surjective ⟨h, hk'⟩
-  obtain ⟨f, hf⟩ := (Module.Baer.of_divisible A).extension_property_addMonoidHom
+  obtain ⟨f, hf⟩ := (Module.Baer.of_isDivisibleBy A).extension_property_addMonoidHom
     g.range.subtype Subtype.val_injective k
   refine ⟨f, fun x => (DFunLike.congr_fun hf (g.rangeRestrict x)).trans ?_⟩
   simp [k]
 
-private abbrev divByInt (A : Type*) [AddCommGroup A] [Module ℚ A] : DivisibleBy A ℤ where
-  div a n := (n : ℚ)⁻¹ • a
-  div_zero := by simp
-  div_cancel {n} a hn := by
-    rw [← Int.cast_smul_eq_zsmul ℚ, smul_smul, mul_inv_cancel₀ (Int.cast_ne_zero.mpr hn), one_smul]
+private abbrev divByNat (A : Type*) [AddCommGroup A] [Module ℚ A] : IsDivisibleBy A ℕ where
+  exists_div := by
+    intro a n hn
+    refine ⟨(n : ℚ)⁻¹ • a, ?_⟩
+    rw [← Nat.cast_smul_eq_nsmul ℚ, smul_smul, mul_inv_cancel₀ (Nat.cast_ne_zero.mpr hn), one_smul]
 
 public theorem Specialization.assemblyStep : Independence → Specialization := by
   intro hi p hp k _ _ hk G _ A _ _ g h hker
   have := (algebraMap k ℂ_[p]).charZero
   let : Algebra ℚ A := RestrictScalars.algebra ℚ k A
-  let := divByInt A
+  let := divByNat A
   obtain ⟨f, hf⟩ := extend_additive g h hker
   obtain ⟨b, hb, hspan, hli⟩ := exists_linearIndependent ℚ (logs p)
   let x : b → ℂ_[p] := Subtype.val
