@@ -61,7 +61,7 @@ def smoothRingAxisSmooth (lower inner outer : ℝ) :
   change AxisSmooth 2 (chartAperture (fun _ => inner) (fun _ => outer) *
     radialGateSpectrum lower inner)
   exact spectrumMulAxisSmooth
-    (chartApertureAxisSmooth (fun _ => inner) (fun _ => outer) 2)
+    (chartApertureSmooth (fun _ => inner) (fun _ => outer) 2)
     (radialGateAxisSmooth lower inner)
 
 /-- A smooth positive-axial-momentum selector. It is only part of the
