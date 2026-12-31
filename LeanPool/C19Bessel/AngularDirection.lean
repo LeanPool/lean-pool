@@ -78,7 +78,7 @@ theorem full_angle_direction_eq_cosine (r m n : ℝ) :
           (a := (0 : ℝ)) (b := 2 * Real.pi) f (-Complex.arg z))
     _ = ∫ θ in (0 : ℝ)..(2 * Real.pi), f θ := by
       convert hperiod.intervalIntegral_add_eq (-Complex.arg z) 0 using 1 <;>
-        ring
+        ring_nf
     _ = fullAngleCosineExponentialKernel (r*‖z‖) := by
       unfold fullAngleCosineExponentialKernel f C19Airy.phase
       rfl
@@ -111,7 +111,7 @@ theorem polar_angle_direction_eq_besselJZero (r m n : ℝ) :
     (∫ θ in -Real.pi..Real.pi, f θ) =
         ∫ θ in (0 : ℝ)..2 * Real.pi, f θ := by
       convert hper.intervalIntegral_add_eq (-Real.pi) 0 using 1 <;>
-        ring
+        ring_nf
     _ = _ := full_angle_direction_eq_besselJZero r m n
 
 end C19Bessel

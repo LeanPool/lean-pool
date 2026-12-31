@@ -39,6 +39,6 @@ theorem ideal_radial_plane_polar (w : ℝ → ℝ) (m n : ℝ) :
     nlinarith [Real.sin_sq_add_cos_sq p.2]
   rw [hsq]
   congr 2
-  ring
+  ring_nf
 
 end C19Bessel
