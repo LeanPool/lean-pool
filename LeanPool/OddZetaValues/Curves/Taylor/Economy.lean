@@ -133,7 +133,7 @@ theorem partial_lift {m : ℕ} (hm : m ≤ D) :
       change j c (2*D) y (i.1, ⟨i.2,by omega⟩) = 0
       rw [eq, h.tri k (inject k w) 0 (fun u hu => ite_eq_right hu.ne), map_zero]
       · rfl
-      · exact i.2.2
+      · exact i.2.isLt
     obtain ⟨x,hx,rfl⟩ := (B.frame.jets_zero_iff (B.isSplitting h.ok) hy).mp hz
     rw [show (D : ℤ)-k = m by omega] at hx
     refine ⟨x,hx,funext fun i => ?_⟩

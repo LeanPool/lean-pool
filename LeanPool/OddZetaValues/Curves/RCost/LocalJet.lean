@@ -107,11 +107,11 @@ theorem witness_sum (hd : ∀ i,
 
 private theorem reconstruct (hs : Ordinary A c)
     (z : Sheet A c → k⟦X⟧) (p : Sheet A c) :
-    ∑ i, (∑ q : Sheet A c, z q * A.taylor q.1 (F i)) *
-      A.taylor p.1 (A.traceDual F.toBasis i) = z p := by
+    ∑ i, (∑ q : Sheet A c, z q * A.taylor q.val (F i)) *
+      A.taylor p.val (A.traceDual F.toBasis i) = z p := by
   classical
   have h (q : Sheet A c) :
-      ∑ i, A.taylor q.1 (F i) * A.taylor p.1 (A.traceDual F.toBasis i) =
+      ∑ i, A.taylor q.val (F i) * A.taylor p.val (A.traceDual F.toBasis i) =
         if q = p then 1 else 0 :=
     hs.taylor.dot F.toBasis q p
   simp_rw [Finset.sum_mul, mul_assoc]
@@ -126,10 +126,10 @@ under the residue pairing. -/
 theorem witnesses (hs : Ordinary A c) (hF : Framed A)
     {m : ℕ} {z : Sheet A c → k⟦X⟧}
     (h : ∀ f ∈ A.W (m - 1 : ℤ),
-      coeff m (∑ p, z p * A.taylor p.1 f) = 0) :
+      coeff m (∑ p, z p * A.taylor p.val f) = 0) :
     ∃ g : A, Witness g ∧ ∀ p i, i ≤ m → jet p i g = coeff i (z p) := by
   obtain ⟨F, _, hd⟩ := hF
-  let b (i : Fin A.deg) := ∑ p, z p * A.taylor p.1 (F i)
+  let b (i : Fin A.deg) := ∑ p, z p * A.taylor p.val (F i)
   let r (i : Fin A.deg) := Polynomial.taylor (-c) (trunc (m+1) (b i))
   refine ⟨_, witness_sum F r hd ?_, ?_⟩
   · intro i
@@ -156,7 +156,7 @@ theorem witnesses (hs : Ordinary A c) (hF : Framed A)
 
 theorem Witness.zero_coeff (hs : Ordinary A c) {g : A} (hg : Witness g)
     {f : A} {n : ℕ} (hf : f ∈ A.W (n - 1 : ℤ)) :
-    coeff n (∑ p : Sheet A c, A.taylor p.1 f * A.taylor p.1 g) = 0 := by
+    coeff n (∑ p : Sheet A c, A.taylor p.val f * A.taylor p.val g) = 0 := by
   obtain ⟨r, hr, e⟩ := L.mem_Bdd.mp (hg.test hf)
   simp_rw [← map_mul]
   rw [← hs.trace_taylor_poly e, Polynomial.map_id, Polynomial.coeff_coe]
@@ -210,7 +210,7 @@ theorem witness_row (hs : Ordinary A c) (hF : Framed A)
     rw [map_sum, ← h f hf, dotProduct, Fintype.sum_prod_type]
     refine Finset.sum_congr rfl (fun p _ => ?_)
     rw [mul_comm]
-    simpa [hz, jets_apply] using coeff_mul_split (A.taylor p.1 f) (z p) m 0)
+    simpa [hz, jets_apply] using coeff_mul_split (A.taylor p.val f) (z p) m 0)
   refine ⟨g, hg, ?_⟩
   funext ⟨p, i⟩
   exact (e p _ (Nat.sub_le m i.val)).trans (hz p i)
@@ -326,7 +326,7 @@ theorem of_row {m : ℕ} (hf : ∀ i, α (row c m f i) ≤ M) : ShortJet α c (m
   exact hf (p, ⟨m-i, by omega⟩)
 
 theorem ps (hf : ShortJet α c l f M) (p : Sheet A c) :
-    ShortPS α l (A.taylor p.1 f) M :=
+    ShortPS α l (A.taylor p.val f) M :=
   hf p
 
 theorem shift {l' : ℕ} (hf : ShortJet α c l f M) (hM : 0 ≤ M) (j : ℕ)
@@ -351,7 +351,7 @@ def boundary (L : Line k) (c a : k) : k⟦X⟧ :=
   C a * (Polynomial.taylor c L.d : k⟦X⟧)
 
 theorem taylor_boundary (p : Sheet A c) (a : k) (f : A) :
-    A.taylor p.1 (a • L.d • f) = boundary L c a * A.taylor p.1 f := by
+    A.taylor p.val (a • L.d • f) = boundary L c a * A.taylor p.val f := by
   rw [Algebra.smul_def, Algebra.smul_def, map_mul, map_mul,
     taylor_algebraMap, fiber_taylor_poly, RingHom.id_apply, ← mul_assoc]
   rfl

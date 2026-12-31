@@ -191,12 +191,12 @@ lemma localized {B : ℕ} {M : Matrix ((D i).State m J) ((D i).State m J) ℂ}
 lemma move_part (hm : ∀ k, (D k).move 0 = 1)
     (a : Cube ι A) (h' h : (D').H) :
     h' = (D').move (a.part e i) h ↔
-      (∀ k, k ≠ i → h' k = h k) ∧ h' i = (D i).move (a.project e i).1 (h i) := by
+      (∀ k, k ≠ i → h' k = h k) ∧ h' i = (D i).move (a.project e i).val (h i) := by
   let g := (D').move (a.part e i) h
-  have hg (k) : g k = (D k).move ((Pi.single i (a.project e i).1 : ∀ k, κ k → ℤ) k) (h k) := by
+  have hg (k) : g k = (D k).move ((Pi.single i (a.project e i).val : ∀ k, κ k → ℤ) k) (h k) := by
     change (D k).move (fun j => a.part e i (e ⟨k,j⟩)) (h k) = _
     simp only [Cube.part, AGL.vecBlock_apply]
-  have hi : g i = (D i).move (a.project e i).1 (h i) := by simp [hg]
+  have hi : g i = (D i).move (a.project e i).val (h i) := by simp [hg]
   have hk : ∀ k, k ≠ i → g k = h k := fun k hki => by simp [hg, hki, hm]
   change h' = g ↔ _
   constructor
@@ -212,7 +212,7 @@ variable (e V p D ρ i)
 lemma ideal (hm : ∀ k, (D k).move 0 = 1) (a : Cube ι A) :
     aimed ρ τ τ m ((D').shift (a.part e i)) =
       withSpectator (split e p D i)
-        ((D i).ideal (V i) (ρ.comp (AGL.onBlock e i)) m (a.project e i).1) := by
+        ((D i).ideal (V i) (ρ.comp (AGL.onBlock e i)) m (a.project e i).val) := by
   rw [aimed_shift]
   ext ⟨⟨h', b'⟩, j'⟩ ⟨⟨h, b⟩, j⟩
   rw [entry]
@@ -228,17 +228,17 @@ lemma part_bound (a : Cube ι A) (x : ι) : (a.part e i x).natAbs ≤ A := by
   rw [Cube.part, AGL.vecBlock_apply]
   rcases eq_or_ne k i with rfl|h
   · rw [Pi.single_eq_same]
-    exact (a.project e k).2 j
+    exact (a.project e k).property j
   · simp [h]
 
 lemma run_one {H : ℝ} {cost : ℕ} (eng : Engine V' D' ρ p A m H)
     (hm : ∀ k, (D k).move 0 = 1)
-    (hsize : ∀ a : Cube ι A, MatSmall ((m : ℝ)-1) (ρ ((V').dR (AGL.shift a.1))))
+    (hsize : ∀ a : Cube ι A, MatSmall ((m : ℝ)-1) (ρ ((V').dR (AGL.shift a.val))))
     (hcost : cost * m * Real.log ((n : ℝ) * d * ↑(p*A)) ≤ H)
     (g : Gate (V i) (D i) (ρ.comp (AGL.onBlock e i)) p cost (p*A) d m) :
     eng.Shifts 1 (fun a => a.part e i) := by
   let f (a : Cube ι A) : Cube (κ i) (p*A) :=
-    ⟨(a.project e i).1, fun j => ((a.project e i).2 j).trans (enlarged eng.p_one A)⟩
+    ⟨(a.project e i).val, fun j => ((a.project e i).property j).trans (enlarged eng.p_one A)⟩
   refine eng.atom (fun a => withSpectator (split e p D i) (g.mat (f a)))
     (fun _ => covariant (g.invariant _)) ?_ ?_ ?_ ?_
   · apply withSpectator_height
@@ -259,12 +259,12 @@ lemma run_one {H : ℝ} {cost : ℕ} (eng : Engine V' D' ρ p A m H)
 
 lemma run_all {Q : Prop} [NeZero n]
     (s : Scale n d A C m) (hc : (p + 1) * (∑ i, c i) ≤ C)
-    (hsize : ∀ a : Cube ι A, MatSmall ((m : ℝ)-1) (ρ ((V').dR (AGL.shift a.1))))
+    (hsize : ∀ a : Cube ι A, MatSmall ((m : ℝ)-1) (ρ ((V').dR (AGL.shift a.val))))
     (works : ∀ i, (D i).Works (V i) Q p (c i) (p*A))
     (ht : (D').threshold ≤ m) (hρ : SmallRep d ρ)
     (eng : Engine V' D' ρ p A m (budget n d A C m)) :
-    eng.Shifts ((1+1) * Fintype.card I) (fun a => a.1) := by
-  simp_rw [show (fun a : Cube ι A => a.1) = (fun a => ∑ i, a.part e i) from
+    eng.Shifts ((1+1) * Fintype.card I) (fun a => a.val) := by
+  simp_rw [show (fun a : Cube ι A => a.val) = (fun a => ∑ i, a.part e i) from
     funext fun a => (a.sum_part e).symm]
   refine Engine.shifts_sum (u := fun i a => a.part e i) (fun i => ?_)
   have hy := widen p s.two
