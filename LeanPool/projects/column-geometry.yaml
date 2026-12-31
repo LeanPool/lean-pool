@@ -10,6 +10,8 @@ summary: For eight-dimensional binary linear codes of length 48 with nonzero wei
   hierarchies admit nested minimizing flags that agree through rank six. For every binary linear
   code of length 48 and dimension eight with nonzero weights in {20, 24, 28}, two identities
   count triples of positions whose column labels sum to a specified additive functional.
+  For the same codes, pair sums satisfy upper bounds at each nonzero target
+  and over each two-dimensional subspace of the dual.
 branch: coding theory
 entry_module: LeanPool.ColumnGeometry
 authors:
@@ -29,6 +31,7 @@ provenance_note: OpenAI Codex wrote most of the Lean proofs and assisted with ma
   exploration and auxiliary checks involved DeepSeek Flash, MiMo V2.6 Flash and MiMo V2.6 Pro. No
   model output is a proof premise. Codex also adapted the translated triple proof to the shared
   character sums and checked both counts by direct enumeration on the existing eight-row example.
+  Codex adapted the pair bounds to the same columns and characters.
 main_declarations:
 - LeanPool.ColumnGeometry.collisionExtrema
 - LeanPool.ColumnGeometry.planeMaximum
@@ -36,6 +39,8 @@ main_declarations:
 - LeanPool.ColumnGeometry.lineMaximum
 - Flag48.two_flags
 - Triple48.totals
+- LeanPool.ColumnGeometry.PairEnergy.oneLabel
+- LeanPool.ColumnGeometry.PairEnergy.fourLabels
 main_results:
 - declaration: LeanPool.ColumnGeometry.collisionExtrema
   informal: For every binary linear code of length 48 and dimension eight with nonzero weights restricted
@@ -79,6 +84,20 @@ main_results:
     repeated positions. Six times the number of triples i < j < k with sum u and none of their labels
     equal to u is 420 - 80m - 6mp + 2m^3. The statement allows repeated and zero labels.
   source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/a9e42d8936228455bd95b872dfe47c54418d71a0/results/triple-count/TranslateSolution.lean#L14
+- declaration: LeanPool.ColumnGeometry.PairEnergy.oneLabel
+  informal: Let C be a binary linear code of length 48 and dimension eight with nonzero
+    weights in {20, 24, 28}. For any additive functional t on C with values in the field
+    of two elements, let s(t) count pairs of positions i < j whose evaluation maps sum to t.
+    For each nonzero a, we have s(0) - 8 ≤ s(a) and s(a) + s(0) ≤ 16.
+    Zero and repeated columns are allowed.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/65cef70985da4de3a410b1ee483a101c30137399/Solution.lean#L11
+- declaration: LeanPool.ColumnGeometry.PairEnergy.fourLabels
+  informal: Let C be a binary linear code of length 48 and dimension eight with nonzero
+    weights in {20, 24, 28}. Label each position by its evaluation map on C. For distinct
+    nonzero additive maps a and b from C to the field of two elements, at most 25 pairs of
+    positions i < j have label sum in {0, a, b, a + b}. This includes all pairs of equal
+    columns. Zero and repeated columns are allowed.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/65cef70985da4de3a410b1ee483a101c30137399/Solution.lean#L16
 tags:
 - coding-theory
 - binary-linear-codes
