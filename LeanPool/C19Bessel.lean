@@ -1,18 +1,7 @@
 /-
 Copyright (c) 2026 G. D. Partin. All rights reserved.
-Released under MIT license as described in the upstream LICENSE.
+Released under MIT license as described in the file LICENSE.
 Authors: G. D. Partin
--/
-
-/-!
-# Finite-width Bessel profile from a cubic-lattice wave packet
-
-Source: url:https://github.com/gpartin/LeanBesselDerivation/tree/deb00482a19b94d6de27d4c5ed59d5cee9ef1925
-Authors: G. D. Partin
-Status: verified
-Main declarations: `C19Bessel.prepared_native_ring_J0_profile`, `C19Bessel.prepared_radial_mass_pos`
-Tags: mathematical-physics, quantum-dynamics, bessel-functions
-MSC: 81Q05, 33C10
 -/
 
 module
@@ -41,6 +30,18 @@ public import LeanPool.C19Bessel.AngularDirection
 public import LeanPool.C19Bessel.PolarProfile
 public import LeanPool.C19Bessel.RadialProfile
 public import LeanPool.C19Bessel.PreparedJ0Profile
+
+/-!
+# Finite-width Bessel profile from a cubic-lattice wave packet
+
+Source: url:https://github.com/gpartin/LeanBesselDerivation/tree/deb00482a19b94d6de27d4c5ed59d5cee9ef1925
+Authors: G. D. Partin
+Status: verified
+Main declarations: `C19Bessel.prepared_native_ring_J0_profile`, `C19Bessel.prepared_radial_mass_pos`
+Tags: mathematical-physics, quantum-dynamics, bessel-functions
+MSC: 81Q05, 33C10
+-/
+
 
 /-! # Finite-width Bessel profile from a cubic-lattice wave packet
 
