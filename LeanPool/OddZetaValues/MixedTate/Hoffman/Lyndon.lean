@@ -137,7 +137,7 @@ abbrev Ly := {w : List Bool // Lyndon w}
 /-- Descending factorization, also tracking a lower bound on factors. -/
 private theorem exists_desc_aux (w : List Bool) (t : List Bool)
     (ht : ∀ v, v <:+ w → v ≠ [] → t ≤ v) :
-    ∃ ws : List Ly, ws.Pairwise (· ≥ ·) ∧ (∀ x ∈ ws, t ≤ x.1) ∧
+    ∃ ws : List Ly, ws.Pairwise (· ≥ ·) ∧ (∀ x ∈ ws, t ≤ x.val) ∧
       ws.flatMap Subtype.val = w := by
   by_cases hw : w = []
   · exact ⟨[], by simp [hw]⟩
@@ -287,8 +287,8 @@ def twoLetter : Ly := ⟨[true], Lyndon_singleton true⟩
 /-- The `Hoffman` construction `oneThree` with data `⟨singleThree k, singleThree_lyndon k⟩`. -/
 def oneThree (k : ℕ) : Ly := ⟨singleThree k, singleThree_lyndon k⟩
 
-/-- The `Multi` construction `ly` with data `⟨w.1, w.2.1⟩`. -/
-def Multi.ly (w : Multi) : Ly := ⟨w.1, w.2.1⟩
+/-- The `Multi` construction `ly` with data `⟨w.val, w.property.1⟩`. -/
+def Multi.ly (w : Multi) : Ly := ⟨w.val, w.property.1⟩
 
 /--
 The `Hoffman` construction `generatorLy`, with type `Option (ℕ ⊕ Multi) → Ly | none => twoLetter |
@@ -300,7 +300,7 @@ def generatorLy : Option (ℕ ⊕ Multi) → Ly
   | some (.inr w) => w.ly
 
 theorem weight_generatorLy (g : Option (ℕ ⊕ Multi)) :
-    weight (generatorLy g).1 = generatorsWeight g := by
+    weight (generatorLy g).val = generatorsWeight g := by
   rcases g with _ | (k | w)
   · rfl
   · exact singleThree_weight _
@@ -311,12 +311,12 @@ theorem oneThree_ne_two (k : ℕ) : oneThree k ≠ twoLetter := by
 
 theorem Multi.ne_two (w : Multi) : w.ly ≠ twoLetter := by
   intro h
-  have ge : 2 ≤ w.ly.1.count false := w.2.2
+  have ge : 2 ≤ w.ly.val.count false := w.property.2
   simp [h, twoLetter] at ge
 
 theorem Multi.ne_oneThree (w : Multi) (k : ℕ) : w.ly ≠ oneThree k := by
   intro h
-  have ge : 2 ≤ w.ly.1.count false := w.2.2
+  have ge : 2 ≤ w.ly.val.count false := w.property.2
   simp [h, oneThree] at ge
 
 theorem generatorLy_bijective : Function.Bijective generatorLy := by
@@ -424,7 +424,7 @@ abbrev Exponents (d : I → ℕ) (n : ℕ) :=
   {a : I →₀ ℕ // Finsupp.weight d a = n}
 
 private theorem liftWords
-    (π : I → Ly) (hsurj : ∀ x : Ly, weight x.1 ≤ n → ∃ i, π i = x)
+    (π : I → Ly) (hsurj : ∀ x : Ly, weight x.val ≤ n → ∃ i, π i = x)
     (ws : List Ly) (hn : weight (ws.flatMap Subtype.val) ≤ n) :
     ∃ is : List I, is.map π = ws := by
   induction ws with
@@ -438,14 +438,14 @@ private theorem liftWords
 /-- There are at least as many monomials in Lyndon-indexed variables as
 Hoffman words of equal weight. Only variables up to that weight are needed. -/
 theorem count_lower (d : I → ℕ)
-    (π : I → Ly) (hw : ∀ i, weight (π i).1 = d i)
-    (hsurj : ∀ x : Ly, weight x.1 ≤ n → ∃ i, π i = x) :
+    (π : I → Ly) (hw : ∀ i, weight (π i).val = d i)
+    (hsurj : ∀ x : Ly, weight x.val ≤ n → ∃ i, π i = x) :
     Nonempty (HWords n ↪ Exponents d n) := by
   classical
   have decomp (w : HWords n) : ∃ is : List I,
-      (is.map π).Pairwise (· ≥ ·) ∧ (is.map π).flatMap Subtype.val = w.1 := by
-    obtain ⟨ws, sorted, e⟩ := exists_desc w.1
-    obtain ⟨is,rfl⟩ := liftWords π hsurj ws (by rw [e, w.2])
+      (is.map π).Pairwise (· ≥ ·) ∧ (is.map π).flatMap Subtype.val = w.val := by
+    obtain ⟨ws, sorted, e⟩ := exists_desc w.val
+    obtain ⟨is,rfl⟩ := liftWords π hsurj ws (by rw [e, w.property])
     exact ⟨is, sorted, e⟩
   choose dec sorted flat using decomp
   have degree (is : List I) :
@@ -457,7 +457,7 @@ theorem count_lower (d : I → ℕ)
       rw [show (↑(i :: is) : Multiset I) = {i} + (is : Multiset I) by rfl,
         map_add, map_add, ih, List.map_cons, List.flatMap_cons, weight_append, hw]
       simp [Finsupp.weight_single]
-  refine ⟨⟨fun w => ⟨Multiset.toFinsupp (dec w), by rw [degree, flat, w.2]⟩, ?_⟩⟩
+  refine ⟨⟨fun w => ⟨Multiset.toFinsupp (dec w), by rw [degree, flat, w.property]⟩, ?_⟩⟩
   intro u v h
   have e : (dec u : Multiset I) = ↑(dec v) :=
     Multiset.toFinsupp.injective (congrArg Subtype.val h)
@@ -534,17 +534,17 @@ generators of weight any higher. -/
 theorem span_monomials (hm : HoffMul E) (n : ℕ)
     (hg : ∀ i, g i ∈ hoffSpan E (d i))
     (hai : AlgebraicIndependent E g)
-    (π : I → Ly) (hw : ∀ i, weight (π i).1 = d i)
-    (hsurj : ∀ x : Ly, weight x.1 ≤ n → ∃ i, π i = x) :
+    (π : I → Ly) (hw : ∀ i, weight (π i).val = d i)
+    (hsurj : ∀ x : Ly, weight x.val ≤ n → ∃ i, π i = x) :
     hoffSpan E n = Submodule.span E
-      (Set.range (fun a : Exponents d n => monomial g a.1)) := by
+      (Set.range (fun a : Exponents d n => monomial g a.val)) := by
   obtain ⟨e⟩ := count_lower d π hw hsurj
-  have mem (a : Exponents d n) : monomial g a.1 ∈ hoffSpan E n := by
-    simpa only [a.2] using hm.monomial_mem hg a.1
+  have mem (a : Exponents d n) : monomial g a.val ∈ hoffSpan E n := by
+    simpa only [a.property] using hm.monomial_mem hg a.val
   apply le_antisymm
   · have h := same_count (E := E)
-      (fun w : HWords n => monomial g (e w).1)
-      (fun w => hoffman w.1)
+      (fun w : HWords n => monomial g (e w).val)
+      (fun w => hoffman w.val)
       (Submodule.span_le.mpr (Set.range_subset_iff.mpr (fun w => mem (e w))))
       ((monomials_independent hai).comp _ (Subtype.val_injective.comp e.injective))
     rw [hoffSpan, ← h.2]
@@ -555,13 +555,13 @@ theorem span_monomials (hm : HoffMul E) (n : ℕ)
 theorem hoffman_independent (hm : HoffMul E)
     (hg : ∀ i, g i ∈ hoffSpan E (d i))
     (hai : AlgebraicIndependent E g)
-    (π : I → Ly) (hw : ∀ i, weight (π i).1 = d i)
+    (π : I → Ly) (hw : ∀ i, weight (π i).val = d i)
     (hsurj : Function.Surjective π) :
     LinearIndependent E hoffman := by
   let e (m) := Classical.choice (count_lower (n:=m) d π hw (fun x _ => hsurj x))
-  let k (w) := (e (weight w) ⟨w, rfl⟩).1
-  have kw (w) : Finsupp.weight d (k w) = weight w := (e _ ⟨w,rfl⟩).2
-  have ke (w) (n) (h : weight w = n) : k w = (e n ⟨w,h⟩).1 := by subst n; rfl
+  let k (w) := (e (weight w) ⟨w, rfl⟩).val
+  have kw (w) : Finsupp.weight d (k w) = weight w := (e _ ⟨w,rfl⟩).property
+  have ke (w) (n) (h : weight w = n) : k w = (e n ⟨w,h⟩).val := by subst n; rfl
   have kinj : Function.Injective k := by
     intro u v h
     have huv : weight u = weight v := by rw [← kw u, ← kw v, h]
@@ -576,13 +576,13 @@ theorem hoffman_independent (hm : HoffMul E)
   apply linearIndepOn_iUnion_of_directed hs.directed_le
   intro n
   let : Finite (S n) := Set.finite_coe_iff.mpr (weight_le_finite n)
-  have mem (w : S n) : monomial g (k w.1) ∈
-      Submodule.span E (Set.range (fun v : S n => hoffman v.1)) := by
-    have := hm.monomial_mem hg (k w.1)
+  have mem (w : S n) : monomial g (k w.val) ∈
+      Submodule.span E (Set.range (fun v : S n => hoffman v.val)) := by
+    have := hm.monomial_mem hg (k w.val)
     rw [kw] at this
     refine Submodule.span_mono (Set.range_subset_iff.mpr ?_) this
     intro v
-    exact ⟨⟨v.1, v.2.trans_le w.2⟩, rfl⟩
+    exact ⟨⟨v.val, v.property.trans_le w.property⟩, rfl⟩
   exact (same_count _ _
     (Submodule.span_le.mpr (Set.range_subset_iff.mpr mem))
     ((monomials_independent hai).comp _ (kinj.comp Subtype.val_injective))).1
@@ -652,7 +652,7 @@ theorem HoffSpans.basis (hs : HoffSpans E) (hai : AlgebraicIndependent E generat
     rintro ⟨w,h,rfl⟩
     exact ⟨⟨w,h⟩,rfl⟩
   · let := Fintype.ofFinite (HWords n)
-    have lin : LinearIndependent E (fun w : HWords n => hoffman w.1) :=
+    have lin : LinearIndependent E (fun w : HWords n => hoffman w.val) :=
       li.comp _ Subtype.val_injective
     have dim : Module.finrank E (hoffSpan E n) = Fintype.card (HWords n) :=
       (linearIndependent_iff_card_eq_finrank_span.mp lin).symm
@@ -677,7 +677,7 @@ theorem HoffSpans.free (hs : HoffSpans E) (hai : AlgebraicIndependent E generato
     · refine Algebra.adjoin_le (Set.range_subset_iff.mpr ?_)
       intro i
       have sub : hoffSpan E (generatorsWeight i) ≤ (mzvAlgebra E).toSubmodule :=
-        Submodule.span_le.mpr (Set.range_subset_iff.mpr (fun w => hoffman_mem_alg w.1))
+        Submodule.span_le.mpr (Set.range_subset_iff.mpr (fun w => hoffman_mem_alg w.val))
       exact sub (hs.gen i)
   · rw [hs.space, sp]
     congr 1

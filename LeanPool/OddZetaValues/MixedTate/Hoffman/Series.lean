@@ -57,7 +57,7 @@ theorem tendsto_box (d : ℕ) : Tendsto (box d) atTop atTop := by
 
 theorem mem_box_succ {m : Tuple (d + 1)} {n : ℕ} :
     m ∈ box (d+1) n ↔ m.val (Fin.last d) < n :=
-  mem_box.trans ⟨fun h => h _, fun h _ => (m.2.monotone (Fin.le_last _)).trans_lt h⟩
+  mem_box.trans ⟨fun h => h _, fun h _ => (m.property.monotone (Fin.le_last _)).trans_lt h⟩
 
 theorem box_zero (d : ℕ) : box (d+1) 0 = ∅ := by ext; simp [mem_box_succ]
 
@@ -66,10 +66,11 @@ theorem mem_box_diff {m : Tuple (d + 1)} {n : ℕ} :
   rw [Finset.mem_sdiff, mem_box_succ, mem_box_succ]; omega
 
 /--
-The `SeriesProof` construction `init` with data `⟨fun i => m.val i.castSucc, fun _ _ h => m.2 h⟩`.
+The `SeriesProof` construction `init` uses `m.val i.castSucc`
+with the monotonicity proof from `m.property`.
 -/
 def init (m : Tuple (d + 1)) : Tuple d :=
-  ⟨fun i => m.val i.castSucc, fun _ _ h => m.2 h⟩
+  ⟨fun i => m.val i.castSucc, fun _ _ h => m.property h⟩
 
 /--
 The `SeriesProof` construction `snoc` with data `⟨Fin.snoc m.val n, by intro i j h cases i using
@@ -83,7 +84,7 @@ def snoc {n : ℕ} (m : Tuple d) (hm : m ∈ box d n) : Tuple (d+1) :=
     | cast i =>
       cases j using Fin.lastCases with
       | last => simpa using mem_box.mp hm i
-      | cast j => simpa using m.2 (show i < j from h)⟩
+      | cast j => simpa using m.property (show i < j from h)⟩
 
 /--
 The `SeriesProof` value assembled from `∑ m ∈ box d n, ∏ i : Fin d, 1 / ((m.val i : ℝ) + 1) ^ s i`.
@@ -98,7 +99,7 @@ theorem partialValue_diff (s : Fin (d + 1) → ℕ) (n : ℕ) :
   rw [← sum_sdiff_eq_sub (mono_box _ (Nat.le_succ n)), sum_div]
   refine sum_bij' (fun x _ => init x) snoc ?_ ?_ ?_ ?_ ?_
   · intro x hx
-    exact mem_box.mpr fun i => (x.2 (Fin.castSucc_lt_last i)).trans_eq (mem_box_diff.mp hx)
+    exact mem_box.mpr fun i => (x.property (Fin.castSucc_lt_last i)).trans_eq (mem_box_diff.mp hx)
   · intro y hy
     rw [mem_box_diff]
     simp [snoc]
