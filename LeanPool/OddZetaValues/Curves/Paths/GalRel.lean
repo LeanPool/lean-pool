@@ -490,7 +490,8 @@ theorem Conj.of_galRes_eq (hx : x.Algebraic)
 theorem algebraic_extend {k : Type*} [Field k] [NumberField k] [Algebra k A]
     (x : Sol (RingHom.id k) A) (ι : k →+* ℂ) : (x.extend ι).Algebraic :=
   fun a => mem_algebraicClosure_iff.mpr
-    ((Algebra.IsAlgebraic.isAlgebraic (x a)).algHom ⟨ι, fun r => by simp⟩)
+    ((Algebra.IsAlgebraic.isAlgebraic (x a)).algHom
+      { toRingHom := ι, commutes' := fun r => by simp })
 
 theorem conj_extend_fixed
     {K : IntermediateField ℚ ℂ} [NumberField K] [Algebra K A]

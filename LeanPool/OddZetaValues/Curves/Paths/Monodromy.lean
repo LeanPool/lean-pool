@@ -472,11 +472,11 @@ theorem monodromy_unit (γ : πpath x y) (a : (unit L).Fiber ι x) :
 
 theorem lift_unit (γ : πpath x y) :
     (unit L).lift γ (sheet x) =
-      (γ.map ((L.solEquiv ι).symm : C(U (L.poles ι), Sol ι L.R))).cast rfl
+      (γ.map (L.solEquiv ι).symm.toContinuousMap).cast rfl
         (congrArg Subtype.val (monodromy_unit γ _)) := by
   refine (unit L).lift_unique γ _ (sheet y) _ ?_
   erw [← Path.Homotopic.Quotient.map_comp, πpath.map_congr _
-    (f := ((unit L).projC ι).comp ((L.solEquiv ι).symm : C(U (L.poles ι), Sol ι L.R))) (g := .id _)
+    (f := ((unit L).projC ι).comp (L.solEquiv ι).symm.toContinuousMap) (g := .id _)
     ((L.solEquiv ι).apply_symm_apply), πpath.map_id]
   rfl
 
@@ -486,11 +486,11 @@ theorem proMonodromy_unit (γ : ProPath x y) (a : (unit L).Fiber ι x) :
 
 theorem proLift_unit (γ : ProPath x y) :
     (unit L).proLift γ (sheet x) =
-      (γ.map ((L.solEquiv ι).symm : C(U (L.poles ι), Sol ι L.R))).cast rfl
+      (γ.map (L.solEquiv ι).symm.toContinuousMap).cast rfl
         (congrArg Subtype.val (proMonodromy_unit γ _)) := by
   refine (unit L).proLift_unique γ _ (sheet y) _ ?_
   erw [← ProPath.map_comp, ProPath.map_congr _
-    (f := ((unit L).projC ι).comp ((L.solEquiv ι).symm : C(U (L.poles ι), Sol ι L.R))) (g := .id _)
+    (f := ((unit L).projC ι).comp (L.solEquiv ι).symm.toContinuousMap) (g := .id _)
     ((L.solEquiv ι).apply_symm_apply), ProPath.map_id]
   rfl
 

@@ -46,7 +46,7 @@ theorem li_invariants [AddCommGroup V] [Module F V] [Module K V] [IsScalarTower 
     (f : ∀ s, V →ₛₗ[g s] V)
     (v : I → V) (hv : ∀ s i, f s (v i) = v i)
     (h : LinearIndependent F v) : LinearIndependent K v := by
-  rw [linearIndependent_iff_finset_linearIndependent] at h ⊢
+  rw [linearIndependent_iff_linearIndepOn_finset] at h ⊢
   intro t
   let P : Submodule K (t → K) := {
     carrier := {a | ∑ i : t, a i • v i = 0}
