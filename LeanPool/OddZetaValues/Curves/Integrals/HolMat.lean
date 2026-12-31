@@ -74,9 +74,9 @@ variable {R : Type*} [CommRing R] {n : ℕ} [Finite α] [DecidableEq α]
 
 theorem leftMatrix_eq_of_append {v w : Word α n} {l : List α} (h : l ++ w.val = v.val) :
     leftMatrix F v w = F l := by
-  rw [leftMatrix_apply, mul_apply _ _ v.2]
+  rw [leftMatrix_apply, mul_apply _ _ v.isLe]
   rw [Finset.sum_eq_single_of_mem (l, w.val) (by simpa)]
-  · rw [W_apply, ite_eq_left ⟨rfl, w.2⟩, mul_one]
+  · rw [W_apply, ite_eq_left ⟨rfl, w.isLe⟩, mul_one]
   · rintro ⟨u, j⟩ hj hne
     rw [W_apply, ite_eq_right, mul_zero]
     rintro ⟨rfl, _⟩
@@ -84,7 +84,7 @@ theorem leftMatrix_eq_of_append {v w : Word α n} {l : List α} (h : l ++ w.val 
 
 theorem leftMatrix_eq_of_non_suffix {v w : Word α n}
     (h : ¬ w.val <:+ v.val) : leftMatrix F v w = 0 := by
-  rw [leftMatrix_apply, mul_apply _ _ v.2]
+  rw [leftMatrix_apply, mul_apply _ _ v.isLe]
   refine Finset.sum_eq_zero ?_
   rintro ⟨u, j⟩ hj
   rw [W_apply, ite_eq_right, mul_zero]
@@ -344,7 +344,7 @@ theorem holMat_growth [Finite α] [DecidableEq α] (ι : k →+* ℂ) :
     ∃ N : ℕ, ∀ R : ℝ, 2 ≤ R → ∀ x y : U (L.poles ι), Edge R x y →
       ∀ (a : A.Fiber ι x) i j,
         ‖(holMat w n (A.lift (direct x y) a)).val i j‖ ≤ R^N := by
-  choose N h using fun l : Word α n => A.directHol_growth w n ι l.val l.2
+  choose N h using fun l : Word α n => A.directHol_growth w n ι l.val l.isLe
   obtain ⟨M, hM⟩ := (Set.finite_range N).bddAbove
   refine ⟨M, fun R hR x y e a i j => ?_⟩
   rw [← forward_coe, forward_val]
@@ -352,7 +352,7 @@ theorem holMat_growth [Finite α] [DecidableEq α] (ι : k →+* ℂ) :
   · obtain ⟨l, he⟩ := he
     rw [Series.leftMatrix_eq_of_append _ he]
     have hl : l.length ≤ n := le_trans (by rw [←he, List.length_append]; omega)
-      (show i.val.length ≤ n from i.2)
+      (show i.val.length ≤ n from i.isLe)
     exact (h ⟨l, hl⟩ R hR x y e a y (right_mem_segment ..)).trans
       (pow_le_pow_right₀ (by linarith) (hM (mem_range_self _)))
   · rw [Series.leftMatrix_eq_of_non_suffix _ he, norm_zero]
