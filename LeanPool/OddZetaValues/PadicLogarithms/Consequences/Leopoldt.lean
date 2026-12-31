@@ -34,11 +34,11 @@ private lemma arch_centered_unit (σ : F →ₐ[ℚ] ℂ) (u : (𝓞 F)ˣ) :
   rcases (abs_eq (by norm_num)).mp hu with he | he <;> simp [he]
 
 /-- Compare ranks on families of units, using all embeddings. -/
-omit [Fintype ι] in
 private lemma rank_arch_le (hs : Specialization) (p : ℕ) [Fact p.Prime]
-    (ε : ι → (𝓞 F)ˣ) :
+    [Finite ι] (ε : ι → (𝓞 F)ˣ) :
     (Matrix.of fun (σ : F →ₐ[ℚ] ℂ) i => Real.log ‖σ (ε i)‖).rank ≤
     (Matrix.of fun (τ : F →ₐ[ℚ] ℂ_[p]) i => log (τ (ε i))).rank := by
+  let := Fintype.ofFinite ι
   let j : qbar →ₐ[ℚ] ℂ_[p] := IsAlgClosed.lift
   let σbar (σ : F →ₐ[ℚ] ℂ) : F →+* qbar :=
     σ.toRingHom.codRestrict qbar (fun x =>

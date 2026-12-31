@@ -12,6 +12,7 @@ public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Analysis.Complex.RemovableSingularity
 import Mathlib.Analysis.Complex.Liouville
+import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
@@ -293,7 +294,11 @@ protected lemma deriv (hP : Poly n P) : Poly (n - 1) (deriv P) := by
   have h (z) : deriv P z =
       ∑ i ∈ Finset.range (n + 1), (↑i * z ^ (i - 1)) • f i := by
     rw [funext hf]
-    exact (HasDerivAt.fun_sum (fun i _ => (hasDerivAt_pow i z).smul_const (f i))).deriv
+    have hd (i : ℕ) : HasDerivAt (fun x : ℂ => x ^ i • f i)
+        ((↑i * z ^ (i - 1)) • f i) z := by
+      convert (HasDerivAt.pow (hasDerivAt_id z) i).smul_const (f i) using 1 <;>
+        simp [Function.id_def]
+    exact (HasDerivAt.fun_sum (u := Finset.range (n + 1)) (fun i _ => hd i)).deriv
   rw [funext h]
   refine sum _ fun i hi => ?_
   exact (((pow_id _).mono (Nat.sub_le_sub_right

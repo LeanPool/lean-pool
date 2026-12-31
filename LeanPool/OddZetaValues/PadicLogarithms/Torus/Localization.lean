@@ -113,7 +113,7 @@ theorem digit_sub {j k : ZMod n} (hk : ¬ bad K R k) {b : ℤ} (hb : b ∈ band 
   have hval : (j.val:ℤ) = b + k.val := by
     have : j = ((b + k.val:ℤ):ZMod n) := by simp [sub_eq_iff_eq_add.mp h]
     rw [this, ZMod.val_intCast, Int.emod_eq_of_lt] <;> omega
-  rw [digit, hval, ← Int.add_emod_emod, digit, ← Int.natCast_mod, Int.emod_eq_of_lt]
+  rw [digit, hval, ← Int.add_emod_emod, digit, ← Int.natCast_emod, Int.emod_eq_of_lt]
     <;> omega
 
 end

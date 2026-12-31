@@ -9,6 +9,7 @@ module
 
 public import LeanPool.OddZetaValues.Curves.Continuation.Tau
 public import LeanPool.OddZetaValues.Shared.TaylorShift
+import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-!
 # Accuracy of scalar continuation
@@ -171,7 +172,8 @@ theorem Trail.monomial (hf : Trail k h t z f) (hk : 1 ≤ k)
     Trail k (j * (k+1) + h) t z (fun i w => (w-a)^j • f i w) := by
   refine ⟨fun i hi => ⟨?_, ?_⟩, hf.step,
     fun i hi => (hf.germ i hi).mono fun _ he => congrArg (_ • ·) he⟩
-  · exact ((differentiable_id.sub_const a).pow j).diffContOnCl.smul (hf.disk i hi).diff
+  · exact (Differentiable.pow (differentiable_id.sub_const a) j).diffContOnCl.smul
+      (hf.disk i hi).diff
   intro w hw
   have hwa : ‖w - a‖ ≤ exp (k+1) := by
     rw [← sub_add_sub_cancel w (z i) a]

@@ -88,10 +88,12 @@ lemma coeffVec_series (x : σ → ℂ) (m : Mon σ d) :
 end
 
 lemma bind_series (g : GL ι ℂ) :
-    bind₁ (affine (glCopies ι g).val 0)
+    MvPolynomial.aeval (R := ℂ) (S₁ := MvPolynomial (ι × ι) ℂ)
+        (affine (glCopies ι g).val 0)
       (series d (fun i => if i.1 = i.2 then 1 else 0)) =
     series d (fun i => g.val i.1 i.2) := by
-  have tr : bind₁ (affine (glCopies ι g).val 0)
+  have tr : MvPolynomial.aeval (R := ℂ) (S₁ := MvPolynomial (ι × ι) ℂ)
+      (affine (glCopies ι g).val 0)
       (∑ i : ι × ι, (if i.1 = i.2 then (1:ℂ) else 0) • X i)
       = ∑ i : ι × ι, g.val i.1 i.2 • X i := by
     simp [Fintype.sum_prod_type, ite_smul]

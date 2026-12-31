@@ -94,7 +94,7 @@ theorem analytic_direct (h : segment ℝ (x : ℂ) y ⊆ U A) :
 theorem continuous_direct (h : segment ℝ (x : ℂ) y ⊆ U A) :
     ContinuousAt (fun p : U A × U A => s.T (direct p.1 p.2)) (x,y) := by
   have ht : ContinuousAt (fun p : U A × U A => ((p.1 : ℂ), (p.2 : ℂ))) (x,y) :=
-    (continuous_fst.subtype_val.prodMk continuous_snd.subtype_val).continuousAt
+    (continuous_fst.subtypeVal.prodMk continuous_snd.subtypeVal).continuousAt
   refine ((s.analytic_direct h).continuousAt.comp_of_eq ht rfl).congr ?_
   exact .of_forall fun p => by simp only [Function.comp_apply]; rw [toU_coe, toU_coe]
 
