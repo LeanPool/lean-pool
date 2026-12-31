@@ -62,7 +62,7 @@ def chartAperture (radius edge : Fin 3 → ℝ) : Spectrum :=
     continuous_finsetProd _ fun a _ => Complex.continuous_ofReal.comp
       ((chartGate_continuous (radius a) (edge a)).comp (axisCharacter a).continuous)⟩
 
-private theorem axisCharacter_neg (a : Fin 3) (x : Torus) :
+theorem axisCharacter_neg (a : Fin 3) (x : Torus) :
     axisCharacter a (-x) = conj (axisCharacter a x) := by
   obtain ⟨u, rfl⟩ := torus_lift_surjective x
   have hn : -toTorus u = toTorus (-u) := by
@@ -79,21 +79,21 @@ theorem chartAperture_even (radius edge : Fin 3 → ℝ) (x : Torus) :
   simp_rw [axisCharacter_neg, chartGate_conj]
   rfl
 
-private theorem smooth_transition_derivative :
+theorem smooth_transition_derivative :
     Continuous (deriv Real.smoothTransition) := by
   exact (Real.smoothTransition.contDiff (n := 1)).continuous_deriv_one
 
-private def characterRate (a b : Fin 3) : ℂ :=
+def characterRate (a b : Fin 3) : ℂ :=
   Complex.I * ((2 * Real.pi * (((Pi.single a (1 : ℤ) : Fin 3 → ℤ) b : ℤ) : ℝ) : ℝ) : ℂ)
 
-private def chartGateSlope (radius edge : ℝ) (z dz : ℂ) : ℝ :=
+def chartGateSlope (radius edge : ℝ) (z dz : ℂ) : ℝ :=
   deriv Real.smoothTransition (2 * z.re) * (2 * dz.re) *
     Real.smoothTransition ((edge ^ 2 - z.im ^ 2) / (edge ^ 2 - radius ^ 2)) +
   Real.smoothTransition (2 * z.re) *
     (deriv Real.smoothTransition ((edge ^ 2 - z.im ^ 2) / (edge ^ 2 - radius ^ 2)) *
       (-(2 * z.im * dz.im) / (edge ^ 2 - radius ^ 2)))
 
-private theorem gate_slope_continuous (radius edge : ℝ) :
+theorem gate_slope_continuous (radius edge : ℝ) :
     Continuous (fun (z : ℂ × ℂ) => chartGateSlope radius edge z.1 z.2) := by
   unfold chartGateSlope
   have hr := Complex.continuous_re.comp (continuous_fst : Continuous (Prod.fst : ℂ × ℂ → ℂ))
@@ -109,7 +109,7 @@ private theorem gate_slope_continuous (radius edge : ℝ) :
       ((smooth_transition_derivative.comp hu).mul
         (((continuous_const.mul hi).mul hdi).neg.div_const _)))
 
-private theorem chartGate_along (radius edge : ℝ) (a b : Fin 3) (x : Torus) (t : ℝ) :
+theorem chartGate_along (radius edge : ℝ) (a b : Fin 3) (x : Torus) (t : ℝ) :
     HasDerivAt (fun u => chartGate radius edge (axisCharacter a (axisShift b u x)))
       (chartGateSlope radius edge (axisCharacter a (axisShift b t x))
         (axisCharacter a (axisShift b t x) * characterRate a b)) t := by
@@ -129,12 +129,12 @@ private theorem chartGate_along (radius edge : ℝ) (a b : Fin 3) (x : Torus) (t
     ((Real.smoothTransition.contDiff (n := 1)).differentiable (by norm_num) x).hasDerivAt
   exact ((hd _).comp t hl).mul ((hd _).comp t hu)
 
-private def apertureFactor (radius edge : ℝ) (a : Fin 3) : Spectrum :=
+def apertureFactor (radius edge : ℝ) (a : Fin 3) : Spectrum :=
   ⟨fun x => (chartGate radius edge (axisCharacter a x) : ℂ),
     Complex.continuous_ofReal.comp ((chartGate_continuous radius edge).comp
       (axisCharacter a).continuous)⟩
 
-private def apertureFactor_smooth (radius edge : ℝ) (a b : Fin 3) :
+def apertureFactor_smooth (radius edge : ℝ) (a b : Fin 3) :
     AxisSmooth b (apertureFactor radius edge a) := by
   let k := fun x : Torus => (axisCharacter a x, axisCharacter a x * characterRate a b)
   let L := fun z : ℂ × ℂ => (chartGateSlope radius edge z.1 z.2 : ℂ)
@@ -146,11 +146,11 @@ private def apertureFactor_smooth (radius edge : ℝ) (a b : Fin 3) :
   intro x t
   exact (chartGate_along radius edge a b x t).ofReal_comp
 
-private def smooth_mul (a : Fin 3) {F G : Spectrum} (hF : AxisSmooth a F)
+def smooth_mul (a : Fin 3) {F G : Spectrum} (hF : AxisSmooth a F)
     (hG : AxisSmooth a G) : AxisSmooth a (F * G) :=
   ⟨hF.slope * G + F * hG.slope, fun x t => (hF.along x t).mul (hG.along x t)⟩
 
-private def chartAperture_smooth (radius edge : Fin 3 → ℝ) (a : Fin 3) :
+def chartAperture_smooth (radius edge : Fin 3 → ℝ) (a : Fin 3) :
     AxisSmooth a (chartAperture radius edge) := by
   let f := fun b => apertureFactor (radius b) (edge b) b
   have h : chartAperture radius edge = f 0 * f 1 * f 2 := by
