@@ -155,7 +155,7 @@ theorem regularHolonomy_apply {b : Bound} (ω : α → Ω[A⁄k]) (γ : πpath x
 theorem regularHolonomy_coeff (ω : α → Ω[A⁄k]) (n : ℕ)
     (γ : πpath x y) (w : Word α n) :
     (regularHolonomy ω (.fin n) γ).coeff w = regularWord γ (w.val.map ω) := by
-  rw [Series.coeff_eq, regularHolonomy_apply _ _ w.2]
+    rw [Series.coeff_eq, regularHolonomy_apply _ _ w.isLe]
 
 namespace PathBasis
 
@@ -290,7 +290,7 @@ theorem compGL_leading (h : IsFormBasis ω) (n : ℕ) (x y : Sol ι A)
   cases n with
   | zero =>
     have : v.val = [] := by
-      have : v.val.length ≤ 0 := v.2
+      have : v.val.length ≤ 0 := v.isLe
       simpa
     rw [this]
     rfl
@@ -312,7 +312,7 @@ theorem compGL_row_mem (h : IsFormBasis ω) (n : ℕ) (x y : Sol ι A) (v : Word
       add_mem' := fun h g => add_mem h g
       smul_mem' := fun _ _ h => zsmul_mem h _ }
   rw [b.compGL_val (perfectComparison := perfectComparison) h]
-  simp_rw [Series.toMatrix_apply, ← regularHolonomy_apply ω _ v.2, regularHolonomy,
+  simp_rw [Series.toMatrix_apply, ← regularHolonomy_apply ω _ v.isLe, regularHolonomy,
     ← b.comparison_betti]
   let F := L.comp ((b.comparison n (oneForm ι ∘ ω) x y).restrictScalars ℤ)
   simpa only [Submodule.span_le, Set.range_subset_iff] using!

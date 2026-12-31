@@ -36,7 +36,7 @@ def _root_.CategoryTheory.IsPullback.ptHomeomorph :
   h.isEmbedding_pt.toHomeomorph.trans (.setCongr h.range_pt)
 
 theorem _root_.CategoryTheory.IsPullback.ptHomeomorph_val (z : P.pt ℂ) :
-    (h.ptHomeomorph z).1 = (a.pt z, b.pt z) := rfl
+    (h.ptHomeomorph z).val = (a.pt z, b.pt z) := rfl
 
 variable {k : Reg}
 
@@ -48,7 +48,7 @@ theorem _root_.CategoryTheory.IsPullback.regAt_ptHomeomorph_symm
     (w : Function.Pullback (f.pt : X.pt ℂ → _) g.pt) :
     RegAt k h.ptHomeomorph.symm w := by
   rw [h.regAt_pt_iff]
-  refine (regAt_prod (h := fun p => (h.ptHomeomorph (h.ptHomeomorph.symm p)).1)).mp ?_
+  refine (regAt_prod (h := fun p => (h.ptHomeomorph (h.ptHomeomorph.symm p)).val)).mp ?_
   exact regAt_subtype_val.congr (.of_forall fun p =>
     congrArg Subtype.val (h.ptHomeomorph.apply_symm_apply p).symm)
 
@@ -80,7 +80,7 @@ theorem isSeparatedMap_an (w : f ≫ π' = π) : IsSeparatedMap (f.an (s := s) w
 
 instance t2Space_an (y : Y.pt ℂ) : T2Space (f.An y) where
   t2 x x' := f.isSeparatedMap_pt.comp_right continuous_subtypeVal Subtype.val_injective x x'
-    (x.2.trans x'.2.symm)
+    (x.property.trans x'.property.symm)
 
 end
 
@@ -104,7 +104,7 @@ theorem isLocallyInjective_an (w : f ≫ π' = π) : IsLocallyInjective (f.an (s
 
 theorem discreteTopology_an (y : Y.pt ℂ) : DiscreteTopology (f.An y) := by
   rw [discreteTopology_iff_locallyInjective y,
-    ← show f.pt ∘ (@Subtype.val _ _ : f.An y → _) = _ from funext (fun x => x.2)]
+    ← show f.pt ∘ (@Subtype.val _ _ : f.An y → _) = _ from funext (fun x => x.property)]
   exact f.isLocallyInjective_pt.comp_right continuous_subtypeVal Subtype.val_injective
 
 end
