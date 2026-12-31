@@ -35,8 +35,8 @@ horizontal = cell direction (pull back by matrix entries),
 vertical sign `(-1)^(A.deg i)`.
 
 API:
-* Notation `X ⟶ℤ Y` = `FreeAbelianGroup (X ⟶ Y)`, generators
-  `FreeAbelianGroup.of`; `ZArrow.comp` for composition. No
+* Notation `X ⟶ℤ Y` = `FreeAddCommGroup (X ⟶ Y)`, generators
+  `FreeAddCommGroup.of`; `ZArrow.comp` for composition. No
   preadditive structure on `C` needed.
 * `Cell C` is a preadditive category. Objects `A : Cell C`, matrix
   maps `f : A ⟶ B`; entries `f.f i j : A.X i ⟶ℤ B.X j`.
@@ -64,11 +64,11 @@ universe v u w
 variable {C : Type u} [Category.{v} C]
 
 /-- Formal integral sums of arrows. -/
-scoped notation:10 X:10 " ⟶ℤ " Y:11 => FreeAbelianGroup (X ⟶ Y)
+scoped notation:10 X:10 " ⟶ℤ " Y:11 => FreeAddCommGroup (X ⟶ Y)
 
 namespace ZArrow
 
-open FreeAbelianGroup
+open FreeAddCommGroup
 
 variable {W X Y Z : C}
 
@@ -138,17 +138,17 @@ lemma comp_sum {ι : Type*} (s : Finset ι) (g : X ⟶ℤ Y) (f : ι → (Y ⟶�
   map_sum (compAdd g) f s
 
 @[simp] lemma id_comp (f : X ⟶ℤ Y) : comp (of (𝟙 X)) f = f := by
-  induction f using FreeAbelianGroup.induction_on <;> simp [*]
+  induction f using FreeAddCommGroup.induction_on <;> simp [*]
 
 @[simp] lemma comp_id (f : X ⟶ℤ Y) : comp f (of (𝟙 Y)) = f := by
-  induction f using FreeAbelianGroup.induction_on <;> simp [*]
+  induction f using FreeAddCommGroup.induction_on <;> simp [*]
 
 lemma assoc (f : W ⟶ℤ X) (g : X ⟶ℤ Y) (h : Y ⟶ℤ Z) :
     comp (comp f g) h = comp f (comp g h) := by
-  induction f using FreeAbelianGroup.induction_on <;> try solve | simp [*]
-  induction g using FreeAbelianGroup.induction_on <;> try solve | simp [-of_comp_of, *]
+  induction f using FreeAddCommGroup.induction_on <;> try solve | simp [*]
+  induction g using FreeAddCommGroup.induction_on <;> try solve | simp [-of_comp_of, *]
   rw [of_comp_of]
-  induction h using FreeAbelianGroup.induction_on <;> simp_all
+  induction h using FreeAddCommGroup.induction_on <;> simp_all
 
 lemma massoc {ι κ : Type*} [Fintype ι] [Fintype κ] {X : ι → C} {Y : κ → C}
     (f : ∀ i, W ⟶ℤ X i) (g : ∀ i j, X i ⟶ℤ Y j) (h : ∀ j, Y j ⟶ℤ Z) :
@@ -320,7 +320,7 @@ end Cell
 open Opposite
 
 namespace ZArrow
-open FreeAbelianGroup
+open FreeAddCommGroup
 
 -- Evaluation of formal arrows on contravariant cochains
 variable (P : Cᵒᵖ ⥤ Cx) {X Y Z : C}
@@ -334,9 +334,9 @@ def act : (X ⟶ℤ Y) →+ (P.obj (op Y) ⟶ P.obj (op X)) :=
 
 @[simp] lemma act_comp (f : X ⟶ℤ Y) (g : Y ⟶ℤ Z) :
     act P (comp f g) = act P g ≫ act P f := by
-  induction f using FreeAbelianGroup.induction_on <;> try solve
+  induction f using FreeAddCommGroup.induction_on <;> try solve
     | simp [*, Preadditive.comp_add]
-  induction g using FreeAbelianGroup.induction_on <;> simp_all [Preadditive.add_comp]
+  induction g using FreeAddCommGroup.induction_on <;> simp_all [Preadditive.add_comp]
 
 lemma act_comp_apply (f : X ⟶ℤ Y) (g : Y ⟶ℤ Z) (q : ℤ) (x : (P.obj (op Z)).E q) :
     (act P (comp f g)).f q x = (act P f).f q ((act P g).f q x) := by simp
