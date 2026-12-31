@@ -1,4 +1,10 @@
 /-
+Copyright (c) 2026 Eugene Joseph M. Ragasa and G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Eugene Joseph M. Ragasa, naok1, G. D. Partin
+-/
+
+/-
 Copyright (c) 2026 Eugene Joseph M. Ragasa.
 SPDX-License-Identifier: Apache-2.0
 Author: Eugene Joseph M. Ragasa
