@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Madelung dynamics and moving Choquard convergence on a cubic lattice
+  description: >-
+    Exact polarized lattice momentum balance, continuum Madelung stress,
+    and live convergence to an axially boosted Choquard profile.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 35Q55
+  - 35Q40
+sources:
+- title: LeanMadelungDerivation
+  id: https://github.com/gpartin/LeanMadelungDerivation/tree/6bccaa6d2096b5b45ddb7fbe34dbb6535e8d8635
+  relationship: other
+  note: Exact owner source of this downstream port.
+related_formalizations:
+- name: gpartin/LeanMadelungDerivation
+  id: https://github.com/gpartin/LeanMadelungDerivation/tree/6bccaa6d2096b5b45ddb7fbe34dbb6535e8d8635
+  relationship: adapts
+  note: Exact owner source revision.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19Madelung.Launch.live_local_momentum_balance
+  - declaration: C19Madelung.MatterJet.stress_madelung
+  - declaration: C19Madelung.exists_live_moving_choquard
+automation:
+  methods:
+  - method: other
+  notes: Predominantly AI-generated Lean proofs under research direction by G. D. Partin.
+review:
+  status: agent-reviewed
+  notes: Audited the native, continuum, and comparison-history scopes.

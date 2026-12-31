@@ -1,0 +1,46 @@
+/-
+Copyright (c) 2026 Lean Pool contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Lean Pool contributors
+-/
+module  -- shake: keep-all --deprecated_module: ignore
+
+-- Generated project imports; run `lake exe mk_all`.
+public import LeanPool.MadelungChoquardConvergence
+public import LeanPool.MadelungChoquardConvergence.BoostedAlignment
+public import LeanPool.MadelungChoquardConvergence.BoostedConsistency
+public import LeanPool.MadelungChoquardConvergence.BoostedJetWeights
+public import LeanPool.MadelungChoquardConvergence.BoostedLattice
+public import LeanPool.MadelungChoquardConvergence.BoostedPhase
+public import LeanPool.MadelungChoquardConvergence.BoostedProductRays
+public import LeanPool.MadelungChoquardConvergence.BoostedProfileResidual
+public import LeanPool.MadelungChoquardConvergence.BoostedRays
+public import LeanPool.MadelungChoquardConvergence.BoostedSpatial
+public import LeanPool.MadelungChoquardConvergence.BoostedStencilSecond
+public import LeanPool.MadelungChoquardConvergence.BoostedTime
+public import LeanPool.MadelungChoquardConvergence.BoostedWeightTransfer
+public import LeanPool.MadelungChoquardConvergence.BoostedWeightedRays
+public import LeanPool.MadelungChoquardConvergence.BoostedWeightedTime
+public import LeanPool.MadelungChoquardConvergence.BoostedWitness
+public import LeanPool.MadelungChoquardConvergence.ContinuumReadout
+public import LeanPool.MadelungChoquardConvergence.ContinuumStress
+public import LeanPool.MadelungChoquardConvergence.LiveNeighborWindow
+public import LeanPool.MadelungChoquardConvergence.MovingAmplitudeBudget
+public import LeanPool.MadelungChoquardConvergence.MovingAreaNorm
+public import LeanPool.MadelungChoquardConvergence.MovingBondNorms
+public import LeanPool.MadelungChoquardConvergence.MovingChoquardConvergence
+public import LeanPool.MadelungChoquardConvergence.MovingJointResidual
+public import LeanPool.MadelungChoquardConvergence.MovingRadialSummation
+public import LeanPool.MadelungChoquardConvergence.MovingTemporalCertificate
+public import LeanPool.MadelungChoquardConvergence.MovingTemporalNorms
+public import LeanPool.MadelungChoquardConvergence.MovingWindow
+public import LeanPool.MadelungChoquardConvergence.MovingWork
+public import LeanPool.MadelungChoquardConvergence.NativeMomentum
+public import LeanPool.MadelungChoquardConvergence.NeighborMomentum
+public import LeanPool.MadelungChoquardConvergence.RateError
+public import LeanPool.MadelungChoquardConvergence.SlowMomentum
+public import LeanPool.MadelungChoquardConvergence.StandingMadelung
+public import LeanPool.MadelungChoquardConvergence.Submission
+public import LeanPool.MadelungChoquardConvergence.TravelingReference
+public import LeanPool.MadelungChoquardConvergence.TravelingSamples
+public import LeanPool.MadelungChoquardConvergence.WeakCurrentLimit
