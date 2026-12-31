@@ -41,7 +41,7 @@ theorem scaled_radial_sample_apply (sites : Finset CubicSite) (s k b : ℝ)
     (i : CubicSite) (hi : i ∈ sites) :
     scaledRadialSample sites s k b i = (((s * Real.sqrt s) * radialShape k b s i : ℝ) : ℂ) := by
   have sample : radialSample sites s k b i = (radialShape k b s i : ℂ) := by
-    rw [radialSample, lp.coeFn_sum, Finset.sum_apply, Finset.sum_eq_single_of_mem i hi]
+    rw [radialSample, FunLike.coe_sum, Finset.sum_apply, Finset.sum_eq_single_of_mem i hi]
     · exact lp.single_apply_self _ _ _
     · intro j _ hj
       exact lp.single_apply_ne 2 j _ (Ne.symm hj)
@@ -65,7 +65,7 @@ theorem raw_radial_residual_matches_samples {s : ℝ} (bg : PacketSource s) (n :
   have ha (j : CubicSite) (uj : u j = ((a * f j : ℝ) : ℂ)) :
       localArea j = ((dentRadius s j * (a * f j) : ℝ) : ℂ) := by
     unfold localArea Native.area
-    simp only [lp.coeFn_zero, Pi.zero_apply, mul_zero, sub_zero, r, radialProfile]
+    simp only [FunLike.coe_zero, Pi.zero_apply, mul_zero, sub_zero, r, radialProfile]
     simp only [uj, Complex.ofReal_mul]
   have layer : Native.stencil localArea i =
       ((a * ∑ d : C19Neighbor, c19Weight d * (dentRadius s i * f i -

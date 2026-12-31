@@ -538,7 +538,7 @@ theorem packet_response_sites {s : ℝ} (bg : PacketSource s) (n : ℕ) (u : Pac
     unfold pointPopulation w pinRate
     norm_num
   constructor
-  · simp only [packetResponse, lp.coeFn_add, lp.coeFn_smul, Pi.add_apply, Pi.smul_apply,
+  · simp only [packetResponse, FunLike.coe_add, FunLike.coe_smul, Pi.add_apply, Pi.smul_apply,
       Complex.real_smul, multiply_apply, stencil_op_native, Native.matter,
         rotating_resident_density bg,
       radiusNorm, realRadius, matterShift, area_op_profile]
@@ -546,7 +546,7 @@ theorem packet_response_sites {s : ℝ} (bg : PacketSource s) (n : ℕ) (u : Pac
     push_cast
     norm_num
     ring
-  · simp only [packetResponse, lp.coeFn_add, lp.coeFn_sub, lp.coeFn_smul, Pi.add_apply,
+  · simp only [packetResponse, FunLike.coe_add, FunLike.coe_sub, FunLike.coe_smul, Pi.add_apply,
     Pi.sub_apply,
       Pi.smul_apply, Complex.real_smul, multiply_apply, stencil_op_native, Native.restoring,
       rotating_resident_density bg, radiusNorm, onsite, sourcePin, area_op_profile]

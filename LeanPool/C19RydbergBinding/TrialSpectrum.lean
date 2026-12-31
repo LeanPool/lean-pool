@@ -47,7 +47,7 @@ theorem radial_sample_nonzero (sites : Finset CubicSite) (origin : 0 ∈ sites) 
   have zeroFn : (fun j : Fin 3 => ((0 : CubicSite) j : ℝ)) = 0 := by funext j; simp
   have radius : latticeRadius 0 = 0 := by unfold latticeRadius; rw [zeroFn]; simp
   have h : radialSample sites s k b 0 = 1 := by
-    rw [radialSample, lp.coeFn_sum, Finset.sum_apply, Finset.sum_eq_single_of_mem (0 : CubicSite)
+    rw [radialSample, FunLike.coe_sum, Finset.sum_apply, Finset.sum_eq_single_of_mem (0 : CubicSite)
       origin]
     · simp [radius]
     · intro i _ hi

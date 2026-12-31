@@ -198,7 +198,7 @@ theorem accumulate_on_binding_interval (f : ℕ → ℝ) (s T drift drive : ℝ)
   have expBound : a ^ N ≤ Real.exp (drift * T * s) := by
     calc
       _ ≤ Real.exp (drift * s ^ 3) ^ N := pow_le_pow_left₀ (zero_le_one.trans ha) aExp _
-      _ = Real.exp ((N : ℝ) * (drift * s ^ 3)) := by rw [Real.exp_nat_mul]
+      _ = Real.exp ((N : ℝ) * (drift * s ^ 3)) := by rw [Real.exp_natCast_mul]
       _ ≤ _ := Real.exp_le_exp.mpr driftTime
   have impulse : (N : ℝ) * b ≤ drive * T * s := by
     dsimp [b]

@@ -215,7 +215,7 @@ theorem regulator_test_split {s : ℝ} (bg : PacketSource s) (n : ℕ) (v : L2) 
   by_cases h : i = 0
   · subst i
     simp [exterior_regulator_test_apply]
-  · rw [lp.coeFn_add, Pi.add_apply, lp.single_apply_ne _ _ _ h, zero_add,
+  · rw [FunLike.coe_add, Pi.add_apply, lp.single_apply_ne _ _ _ h, zero_add,
     exterior_regulator_test_apply,
       ite_eq_right h]
     rfl
@@ -293,7 +293,7 @@ theorem trial_bond_from_scalar_defect {s : ℝ} (bg : PacketSource s) (n : ℕ)
     trialBondPart bg n trial i =
       scalarTrialDefect bg n trial q i + ((q - matterRate s i : ℝ) : ℂ) * trial i := by
   unfold trialBondPart scalarTrialDefect matterShift
-  simp only [lp.coeFn_sub, Pi.sub_apply, multiply_apply, lp.coeFn_smul, Pi.smul_apply,
+  simp only [FunLike.coe_sub, Pi.sub_apply, multiply_apply, FunLike.coe_smul, Pi.smul_apply,
     Complex.real_smul,
     shiftedRate, Complex.ofReal_sub]
   ring
@@ -322,7 +322,7 @@ theorem radial_trial_uniform_detuning (k : ℝ) :
 private theorem trial_bond_part_apply {s : ℝ} (bg : PacketSource s) (n : ℕ) (u : L2)
     (i : CubicSite) : trialBondPart bg n u i =
       (2 / 361 : ℂ) * (dentRadius s i : ℂ) * stencilOp (areaOp bg n (u, 0)) i := by
-  simp only [trialBondPart, packetResponse, add_sub_cancel_left, lp.coeFn_smul, Pi.smul_apply,
+  simp only [trialBondPart, packetResponse, add_sub_cancel_left, FunLike.coe_smul, Pi.smul_apply,
     Complex.real_smul, multiply_apply, radialProfile]
   norm_num
   ring
@@ -331,8 +331,8 @@ private theorem regulator_row_apply {s : ℝ} (bg : PacketSource s) (n : ℕ) (u
     (i : CubicSite) :
     (packetResponse bg n (u, 0)).2 i =
       -(2 / 361 : ℂ) * conj (rotatingResident s n i) * stencilOp (areaOp bg n (u, 0)) i := by
-  simp only [packetResponse, map_zero, smul_zero, add_zero, zero_sub, lp.coeFn_neg, Pi.neg_apply,
-    lp.coeFn_smul, Pi.smul_apply, Complex.real_smul, multiply_apply]
+  simp only [packetResponse, map_zero, smul_zero, add_zero, zero_sub, FunLike.coe_neg, Pi.neg_apply,
+    FunLike.coe_smul, Pi.smul_apply, Complex.real_smul, multiply_apply]
   norm_num
   ring
 
@@ -352,7 +352,7 @@ theorem regulator_pairing_exact {s : ℝ} (bg : PacketSource s) (n : ℕ) (trial
     regulatorTest bg n v i * conj ((-trialBondPart bg n trial) i)
   simp only [regulatorTest, multiply_apply, residentRatio, trial_bond_part_apply,
     regulator_row_apply,
-    lp.coeFn_neg, Pi.neg_apply, map_neg, map_mul, Complex.conj_conj, Complex.conj_ofReal]
+    FunLike.coe_neg, Pi.neg_apply, map_neg, map_mul, Complex.conj_conj, Complex.conj_ofReal]
   field_simp [radius]
 
 theorem live_regulator_pairing_split {s : ℝ} (bg : PacketSource s) (n : ℕ) (trial v : L2) :

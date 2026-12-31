@@ -118,7 +118,7 @@ private theorem geometric_decay_bound (a : ℝ) (ha : 0 < a) :
   have h : HasSum (fun n : ℕ => Real.exp (-a * n)) (1 - q)⁻¹ := by
     convert geom using 1
     funext n
-    rw [mul_comm, Real.exp_nat_mul]
+    rw [mul_comm, Real.exp_natCast_mul]
   refine ⟨h.summable, ?_⟩
   rw [h.tsum_eq]
   have mulq : (1 + a) * q ≤ 1 := by
@@ -189,7 +189,7 @@ theorem radial_decay_sum (a : ℝ) (ha : 0 < a) (small : a ≤ 1) :
     have ht : 0 ≤ t := by dsimp [t]; positivity
     have hte := (show t ≤ t + 1 by linarith).trans (Real.add_one_le_exp t)
     have hs := pow_le_pow_left₀ ht hte 2
-    rw [← Real.exp_nat_mul] at hs
+    rw [← Real.exp_natCast_mul] at hs
     have middle : (n + 1 : ℝ) ^ 2 ≤ (16 / a ^ 2) * Real.exp (a * (n + 1) / 2) := by
       have h := mul_le_mul_of_nonneg_left hs (by positivity : 0 ≤ 16 / a ^ 2)
       dsimp [t] at h

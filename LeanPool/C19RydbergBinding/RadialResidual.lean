@@ -182,7 +182,7 @@ theorem full_radial_scalar_residual_apply {s : â„} (bg : PacketSource s) (n : â
   let u := fullRadialSample s k b bg.strength.1 hk fine
   have h := raw_radial_residual_matches_samples bg n u k b i rfl (fun _ => rfl)
   unfold scalarTrialDefect
-  simp only [lp.coeFn_sub, Pi.sub_apply, lp.coeFn_smul, Pi.smul_apply, Complex.real_smul]
+  simp only [FunLike.coe_sub, Pi.sub_apply, FunLike.coe_smul, Pi.smul_apply, Complex.real_smul]
   exact h
 
 /-- The exact spatial residual of a full packet in the native matter

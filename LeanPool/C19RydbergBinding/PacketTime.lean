@@ -92,7 +92,7 @@ theorem centered_residual_sites {s : ℝ} (bg : PacketSource s) (n : ℕ)
           y.2 i := by
   obtain ⟨hm, hc⟩ := packet_response_sites bg n y i
   constructor
-  · simp only [centeredResidual, lp.coeFn_add, lp.coeFn_sub, lp.coeFn_smul, Pi.add_apply,
+  · simp only [centeredResidual, FunLike.coe_add, FunLike.coe_sub, FunLike.coe_smul, Pi.add_apply,
     Pi.sub_apply,
       Pi.smul_apply, Complex.real_smul, skewMap, multiply_apply, skewFactor, hm,
         rotating_temporal_split]
@@ -100,7 +100,7 @@ theorem centered_residual_sites {s : ℝ} (bg : PacketSource s) (n : ℕ)
     push_cast at phase
     norm_num at phase ⊢
     linear_combination (y.1 i) * phase
-  · simp only [centeredResidual, lp.coeFn_add, lp.coeFn_sub, lp.coeFn_smul, Pi.add_apply,
+  · simp only [centeredResidual, FunLike.coe_add, FunLike.coe_sub, FunLike.coe_smul, Pi.add_apply,
     Pi.sub_apply,
       Pi.smul_apply, Complex.real_smul, hc]
     norm_num
@@ -276,7 +276,7 @@ theorem live_packet_binding_stability :
     calc
       a ^ N ≤ (Real.exp δ) ^ N := pow_le_pow_left₀ (zero_le_one.trans ha)
         (by simpa [a, add_comm] using Real.add_one_le_exp δ) _
-      _ = Real.exp ((N : ℝ) * δ) := (Real.exp_nat_mul _ _).symm
+      _ = Real.exp ((N : ℝ) * δ) := (Real.exp_natCast_mul _ _).symm
       _ ≤ _ := Real.exp_le_exp.mpr expRate
   exact (all N le_rfl).trans
     (mul_le_mul_of_nonneg_left expBound (add_nonneg (Real.sqrt_nonneg _) (by positivity)))
@@ -370,14 +370,14 @@ theorem next_rotating_packet_exact {s : ℝ} (bg : PacketSource s) (n : ℕ) (ol
       change z * (nextRotatingPacket bg n old now).1 i - 2 * now.1 i + conj z * old.1 i+
         ((1 / 19 : ℝ) ^ 2 : ℂ) * Native.matter (rotatingResident s n) (radialProfile s) now.1
           now.2 i = 0
-      simp only [nextRotatingPacket, lp.coeFn_smul, lp.coeFn_add, lp.coeFn_sub, Pi.smul_apply,
+      simp only [nextRotatingPacket, FunLike.coe_smul, FunLike.coe_add, FunLike.coe_sub, Pi.smul_apply,
         Pi.add_apply, Pi.sub_apply, Complex.real_smul, smul_eq_mul, hm]
       change z * (conj z * _) - 2 * now.1 i + conj z * old.1 i + _ = 0
       rw [← mul_assoc z (conj z), inverse, one_mul, sub_add_cancel]
       norm_num
       ring
     · rw [h₂]
-      simp only [nextRotatingPacket, lp.coeFn_sub, lp.coeFn_smul, Pi.sub_apply, Pi.smul_apply,
+      simp only [nextRotatingPacket, FunLike.coe_sub, FunLike.coe_smul, Pi.sub_apply, Pi.smul_apply,
         Complex.real_smul, hv]
       norm_num
       ring

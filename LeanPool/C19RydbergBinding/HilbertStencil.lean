@@ -167,7 +167,7 @@ def stencilOp : L2 →ₗ[ℝ] L2 :=
 theorem stencil_op_native (u : L2) (i : CubicSite) : stencilOp u i = Native.stencil u i := by
   unfold stencilOp Native.stencil scalarC19Laplacian
   simp only [LinearMap.sum_apply, LinearMap.smul_apply, LinearMap.sub_apply, LinearMap.id_apply,
-    lp.coeFn_sum, Finset.sum_apply, lp.coeFn_smul, Pi.smul_apply, lp.coeFn_sub,
+    FunLike.coe_sum, Finset.sum_apply, FunLike.coe_smul, Pi.smul_apply, FunLike.coe_sub,
     Pi.sub_apply, shift_apply, Complex.real_smul]
 
 /-- Quadratic bond energy of the unperturbed regulator spring. -/
@@ -236,7 +236,7 @@ private theorem directed_form_eq (u : L2) (sites : Finset CubicSite) :
   unfold directedBondForm
   rw [Finset.sum_comm]
   simp only [Finset.mul_sum, Complex.normSq_eq_norm_sq, delta, LinearMap.sub_apply,
-    LinearMap.id_apply, lp.coeFn_sub, Pi.sub_apply, shift_apply]
+    LinearMap.id_apply, FunLike.coe_sub, Pi.sub_apply, shift_apply]
 
 theorem directed_form_le_spring (u : L2) (sites : Finset CubicSite) :
     directedBondForm u sites ≤ springWork u u := by

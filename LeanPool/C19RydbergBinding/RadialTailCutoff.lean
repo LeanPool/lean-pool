@@ -62,8 +62,8 @@ theorem native_scalar_trial_norm_bound {s : ℝ} (bg : PacketSource s) (n : ℕ)
       simp [r, radialProfile, Complex.normSq_ofReal, pow_two]
     have realR : conj (r i) = r i := by simp [r, radialProfile]
     unfold scalarTrialDefect
-    simp only [lp.coeFn_sub, Pi.sub_apply, lp.coeFn_smul, Pi.smul_apply, Complex.real_smul,
-      lp.coeFn_add, Pi.add_apply, mU, rLU, multiply_apply, lU, law, Native.matter,
+    simp only [FunLike.coe_sub, Pi.sub_apply, FunLike.coe_smul, Pi.smul_apply, Complex.real_smul,
+      FunLike.coe_add, Pi.add_apply, mU, rLU, multiply_apply, lU, law, Native.matter,
       rotating_resident_density bg n i, radius, realR, area, ← stencil_op_native]
     simp only [m, matterRate, Complex.ofReal_sub, Complex.ofReal_add, Complex.ofReal_div,
       Complex.ofReal_ofNat]
@@ -104,7 +104,7 @@ theorem native_tail_binding_bound (k : ℝ) (hk : 0 < k) :
   have decay : Real.exp (-k * bindingCutoffRadius s k / 2) = s ^ 6 := by
     rw [show -k * bindingCutoffRadius s k / 2 = (6 : ℕ) * Real.log s by
       unfold bindingCutoffRadius; push_cast; field_simp [hk.ne']; ring,
-      Real.exp_nat_mul, Real.exp_log hs]
+      Real.exp_natCast_mul, Real.exp_log hs]
   rw [decay] at tail
   have joined := force.trans (mul_le_mul_of_nonneg_left tail (sq_nonneg (D + 96)))
   refine (div_le_div_of_nonneg_right joined (pow_nonneg hs.le _)).trans_eq ?_

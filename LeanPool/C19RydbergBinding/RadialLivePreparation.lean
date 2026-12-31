@@ -128,7 +128,7 @@ theorem full_radial_trial_bond_bounds {s : ℝ} (bg : PacketSource s) (k b : ℝ
   let bounded : BoundedField f := ⟨(D * s) ^ 2, sq_nonneg _, hf⟩
   have row : trialBondPart bg n u = e + multiply f bounded u := by
     ext i
-    rw [lp.coeFn_add, Pi.add_apply, multiply_apply]
+    rw [FunLike.coe_add, Pi.add_apply, multiply_apply]
     exact trial_bond_from_scalar_defect bg n u (trialRate k s) i
   have small : s ^ 2 ≤ s := by nlinarith only [mul_nonneg hs (sub_nonneg.mpr bg.strength.2)]
   change ‖trialBondPart bg n u‖ ≤ _ ∧ ‖trialBondPart bg n u 0‖ ≤ _
