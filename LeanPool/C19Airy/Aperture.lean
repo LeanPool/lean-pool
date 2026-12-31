@@ -164,7 +164,7 @@ private def chartAperture_smooth (radius edge : Fin 3 → ℝ) (a : Fin 3) :
     (apertureFactor_smooth _ _ 1 a)) (apertureFactor_smooth _ _ 2 a)
 
 /-- Smoothness of the existing compact chart aperture along each torus axis. -/
-theorem chartApertureAxisSmooth (radius edge : Fin 3 → ℝ) (a : Fin 3) :
+def chartApertureAxisSmooth (radius edge : Fin 3 → ℝ) (a : Fin 3) :
     AxisSmooth a (chartAperture radius edge) :=
   chartAperture_smooth radius edge a
 
