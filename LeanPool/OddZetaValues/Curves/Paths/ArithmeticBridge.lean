@@ -10,6 +10,7 @@ module
 public import LeanPool.OddZetaValues.Curves.Paths.GalExists
 public import LeanPool.OddZetaValues.Deep.Lisse.EtGalois
 public import LeanPool.EllipticCurveModularity.Transcendence.Fields.Automorphism
+public import Mathlib.RingTheory.Finiteness.Nakayama
 
 /-!
 # Arithmetic monodromy via idempotents
@@ -85,12 +86,13 @@ private lemma saturated [Algebra.FiniteType k A] (e : ℂ ⊗[k] A) (he : IsIdem
     rintro _ ⟨σ, rfl⟩
     change twist σ e ∈ satIdeal e * satIdeal e
     exact (he.map (twist σ)).eq ▸ Ideal.mul_mem_mul (mem σ) (mem σ)
-  have := Algebra.FiniteType.isNoetherianRing ℂ (ℂ ⊗[k] A)
-  obtain ⟨r, hr, g⟩ := Submodule.exists_mem_and_smul_eq_self_of_fg_of_le_smul _ _
-    (IsNoetherian.noetherian _) h
+  have hfg : (satIdeal e).FG :=
+    (isNoetherianRing_iff_ideal_fg (ℂ ⊗[k] A)).mp
+      (Algebra.FiniteType.isNoetherianRing ℂ (ℂ ⊗[k] A)) _
+  obtain ⟨r, hr, g⟩ := Submodule.exists_mem_and_smul_eq_self_of_fg_of_le_smul _ _ hfg h
   simp only [smul_eq_mul] at g
   have t (σ) : twist σ r ∈ satIdeal e := by
-    have : satIdeal e ≤ Ideal.comap (twist σ) (satIdeal e) := by
+    have : satIdeal e ≤ Ideal.comap (twist σ).toRingHom (satIdeal e) := by
       apply Ideal.span_le.mpr
       rintro _ ⟨τ, rfl⟩
       change twist σ (twist τ e) ∈ satIdeal e
@@ -292,6 +294,7 @@ lemma realize {I : Type} [Finite I] (r : Γ x →* Equiv.Perm I) (hc : IsLocally
   refine ⟨B, (e.trans (cmp x B)).symm, fun g u => ?_⟩
   change e.symm (g.trSol _) = r g (e.symm ((cmp x B).symm u))
   erw [Equiv.symm_apply_eq, ← h, Equiv.apply_symm_apply]
+  rfl
 
 end Et
 
@@ -436,6 +439,7 @@ lemma move_mul (g h : Pair x) (B) :
       (Sol.conj g.σ g.fix (Sol.conj h.σ h.fix u)) =
     B.tr g.p (Sol.conj g.σ g.fix (B.tr h.p _))
   rw [B.tr_trans, (ProPath.galRel (galois := galois) ..).tr_conj]
+  rfl
 
 end Pair
 

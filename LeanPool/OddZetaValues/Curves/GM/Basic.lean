@@ -128,17 +128,11 @@ def expPath (ℓ : ℂ) (h : exp ℓ = y (t k) / x (t k)) : Path x y where
   pt_t _ _ (by simp)
 
 theorem single_expPath (ℓ : ℂ) (h : exp ℓ = y (t k) / x (t k)) :
-    iteratedIntegral ((Path.Homotopic.Quotient.mk (expPath ℓ h)).map
-      (poleEquiv (puncture k) ι).toContinuousMap)
+    iteratedIntegral ((Path.Homotopic.Quotient.mk (expPath ℓ h)).map (poleEquiv (puncture k) ι).toContinuousMap)
       [poleForm (poleMap (puncture k) ι) ()] = ℓ := by
   have H := single_pole_log (poleMap (puncture k) ι) ()
-    ((expPath ℓ h).map (poleEquiv (puncture k) ι).toContinuousMap)
-    (fun s => ℓ * (s : ℝ)) (by fun_prop) (by
-      intro a ha hqa
-      change cexp (ℓ * (a : ℝ) - ℓ * (0 : ℝ)) =
-        ((poleEquiv (puncture k) ι) ((expPath ℓ h) a) - (poleMap (puncture k) ι) ()) /
-          ((poleEquiv (puncture k) ι) ((expPath ℓ h) 0) - (poleMap (puncture k) ι) ())
-      simp [expPath_val, poleEquiv_apply, h])
+    ((expPath ℓ h).map (poleEquiv (puncture k) ι).continuous)
+    (fun s => ℓ * (s : ℝ)) (by fun_prop) (by simp [poleEquiv_apply])
   simpa using! H
 
 section

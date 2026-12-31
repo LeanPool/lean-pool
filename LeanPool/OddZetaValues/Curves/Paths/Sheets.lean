@@ -188,20 +188,20 @@ variable {ι : k →+* ℂ} {x y : Sol ι L.R} {z w : U (L.poles ι)}
 
 theorem fiberOfSolEq_tr (hx : x L.t = z) (hy : y L.t = w)
     (p : ProPath x y) (q : ProPath z w)
-    (h : q = (p.map (L.solEquiv ι : C(Sol ι L.R, U (L.poles ι)))).cast
+    (h : q = (p.map (L.solEquiv ι).toContinuousMap).cast
       (Subtype.ext hx.symm) (Subtype.ext hy.symm))
     (u : E.asFinEt.Fiber x) :
     E.fiberOfSolEq y w hy (E.asFinEt.tr p u) =
       E.proMonodromy q (E.fiberOfSolEq x z hx u) := by
   obtain ⟨r, hr⟩ := (E.asFinEt.tr_eq_iff p u _).mp rfl
   refine (E.proMonodromy_eq q _ _ r ?_).symm
-  erw [ProPath.map_comp r (E.asFinEt.proj ι) (L.solEquiv ι : C(Sol ι L.R, U (L.poles ι))),
+  erw [ProPath.map_comp r (E.asFinEt.proj ι) (L.solEquiv ι).toContinuousMap,
     hr, ProPath.map_cast, h, ProPath.cast_cast]
   rfl
 
 theorem fiberOfSol_tr (p : ProPath x y) (u : E.asFinEt.Fiber x) :
     E.fiberOfSol y (E.asFinEt.tr p u) =
-      E.proMonodromy (p.map (L.solEquiv ι : C(Sol ι L.R, U (L.poles ι)))) (E.fiberOfSol x u) :=
+      E.proMonodromy (p.map (L.solEquiv ι).toContinuousMap) (E.fiberOfSol x u) :=
   E.fiberOfSolEq_tr (z := L.solEquiv ι x) (w := L.solEquiv ι y) rfl rfl p _ rfl u
 
 theorem card_asFinEt_fiber (x : Sol ι L.R) :
