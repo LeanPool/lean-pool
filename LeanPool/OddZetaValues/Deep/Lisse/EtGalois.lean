@@ -11,6 +11,7 @@ public import LeanPool.OddZetaValues.Deep.Lisse.Affine
 public import LeanPool.OddZetaValues.Deep.Et.Map
 import LeanPool.OddZetaValues.Deep.Et.EtO
 import Mathlib.RingTheory.Etale.StandardEtale
+public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 
 /-!
 # Étale Galois theory
@@ -579,7 +580,7 @@ def Moves (g : EtPath x y) (u : x.Ω) (v : y.Ω) : Prop :=
 
 theorem moves_tr (g : EtPath x y) (u : P.Roots x) :
     P.Moves g u (P.tr g u) :=
-  ⟨(P.equiv _).symm u, (P.lift_root _ _ u.2).symm, rfl⟩
+  ⟨(P.equiv _).symm u, (P.lift_root _ _ u.property).symm, rfl⟩
 
 variable {P} {g : EtPath x y} {u : x.Ω} {v : y.Ω}
 

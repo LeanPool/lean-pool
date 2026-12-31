@@ -165,7 +165,10 @@ lemma ev_ext [Finite τ] [Finite σ] [Field K] [Infinite K] {A B : Matrix I (Mon
     apply LinearMap.ext_on (span_evalVec (a+b))
     rintro _ ⟨x, rfl⟩
     rw [← Sum.elim_comp_inl_inr x]
-    simp only [Matrix.mulVecLin_apply, ← mulVec_mulVec, select_fuse_evalVec]
+    change (A * select K (fuse le_rfl)) *ᵥ evalVec (a + b) (Sum.elim (x ∘ Sum.inl) (x ∘ Sum.inr)) =
+      (B * select K (fuse le_rfl)) *ᵥ evalVec (a + b) (Sum.elim (x ∘ Sum.inl) (x ∘ Sum.inr))
+    rw [← mulVec_mulVec, ← mulVec_mulVec]
+    rw [select_fuse_evalVec]
     exact h _ _
   ext
   rw [← mul_select_apply A (fuse le_rfl), this, mul_select_apply]

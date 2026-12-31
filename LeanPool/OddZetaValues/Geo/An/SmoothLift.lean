@@ -66,10 +66,14 @@ theorem RingHom.Smooth.exists_lift_henselian {R S A k : Type*}
       obtain ⟨a,rfl⟩ := hp z; exact ⟨_,hpres a⟩⟩
   have hc (r : R) : e (algebraMap R (ResidueField A) r) = x (f r) :=
     DFunLike.congr_fun he.symm r
-  obtain ⟨g,hg⟩ := OAI.NumberTheory.Transcendence.Hensel.smooth_lift (A := R)
-    (.mk (e.symm.toRingHom.comp x) (fun r => e.symm_apply_eq.mpr (hc r).symm))
-  exact ⟨g.toRingHom, RingHom.ext fun s =>
-    (e.eq_symm_apply.mp (hg s)), g.comp_algebraMap⟩
+  let f' : S →ₐ[R] ResidueField A :=
+    { e.symm.toRingHom.comp x with
+      commutes' := fun r => e.symm_apply_eq.mpr (hc r).symm }
+  obtain ⟨g,hg⟩ := OAI.NumberTheory.Transcendence.Hensel.smooth_lift (A := R) f'
+  exact ⟨g.toRingHom, RingHom.ext fun s => by
+    change p (g s) = x s
+    rw [← hpres (g s)]
+    exact e.eq_symm_apply.mp (hg s), g.comp_algebraMap⟩
 
 namespace AlgebraicGeometry.Scheme.Hom
 

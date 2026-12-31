@@ -36,7 +36,7 @@ private lemma arch_centered_unit (σ : F →ₐ[ℚ] ℂ) (u : (𝓞 F)ˣ) :
 /-- Compare ranks on families of units, using all embeddings. -/
 omit [Fintype ι] in
 private lemma rank_arch_le (hs : Specialization) (p : ℕ) [Fact p.Prime]
-    [Fintype ι] (ε : ι → (𝓞 F)ˣ) :
+    (ε : ι → (𝓞 F)ˣ) :
     (Matrix.of fun (σ : F →ₐ[ℚ] ℂ) i => Real.log ‖σ (ε i)‖).rank ≤
     (Matrix.of fun (τ : F →ₐ[ℚ] ℂ_[p]) i => log (τ (ε i))).rank := by
   let j : qbar →ₐ[ℚ] ℂ_[p] := IsAlgClosed.lift

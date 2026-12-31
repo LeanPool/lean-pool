@@ -128,9 +128,9 @@ lemma πpath.eq_of_segment {x y : s} (p q : Path x y)
   }⟩
   · exact Continuous.subtype_mk (by
       simp only [f, Path.segment_apply, AffineMap.lineMap_apply_module]
-      exact ((continuous_const.sub continuous_fst.subtype_val).smul
-        (p.continuous.subtype_val.comp continuous_snd)).add
-        (continuous_fst.subtype_val.smul (q.continuous.subtype_val.comp continuous_snd))) _
+      exact ((continuous_const.sub continuous_fst.subtypeVal).smul
+        (p.continuous.subtypeVal.comp continuous_snd)).add
+        (continuous_fst.subtypeVal.smul (q.continuous.subtypeVal.comp continuous_snd))) _
   · intro b
     apply Subtype.ext
     exact Path.source _

@@ -237,7 +237,7 @@ theorem response (w x : s.XGrid) (y : s.YGrid) (z : s.ZGrid) (t : s.YGrid) :
         eval (Sum.elim (s.zNode z - u) (s.node t)) (s.ask x y) := by
   let f : s.B ⊕ s.H → MvPolynomial s.B ℂ :=
     Sum.elim (fun i => C (s.zNode z i) - X i) (fun i => C (s.node t i))
-  refine ⟨s.pin w * bind₁ f (s.ask x y), ?_, fun u => ?_⟩
+  refine ⟨s.pin w * MvPolynomial.aeval f (s.ask x y), ?_, fun u => ?_⟩
   · have hf (i) : (f i).totalDegree ≤ 1 := by
       cases i with
       | inl => exact (totalDegree_sub _ _).trans (by simp)
@@ -249,8 +249,16 @@ theorem response (w x : s.XGrid) (y : s.YGrid) (z : s.ZGrid) (t : s.YGrid) :
   · have e : Sum.elim (s.zNode z - u) (s.node t) = fun i => eval u (f i) := by
       funext i
       cases i <;> simp [f]
-    rw [map_mul, e]
-    exact congrArg (_ * ·) (eval₂Hom_bind₁ (.id ℂ) u f _)
+    have he (u) : eval u (MvPolynomial.aeval f (s.ask x y)) =
+        eval (fun i => eval u (f i)) (s.ask x y) := by
+      have hcomp : (eval u).comp (algebraMap ℂ (MvPolynomial s.B ℂ)) =
+          RingHom.id ℂ := by
+        ext c
+        simp
+      have hm := MvPolynomial.map_aeval f (eval u) (s.ask x y)
+      rw [hcomp] at hm
+      simpa only [MvPolynomial.eval, RingHom.id_comp] using hm
+    rw [map_mul, he, e]
 
 namespace Valid
 

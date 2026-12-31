@@ -214,8 +214,9 @@ namespace IsSub
 lemma exists_domain (h : Y.IsSub f.mulVecLin.range)
     (hr : IsRationalPoint ℚ f) (hi : Injective f.mulVec) :
     ∃ X : RSys K I n, X.IsHom Y f := by
-  have hd : finrank ℂ (Y.dRSub f.mulVecLin.range) = Fintype.card n :=
-    (Y.finrank_dRSub _).trans ((injective_mulVec_iff_rank f).mp hi)
+  have hd : finrank ℂ (Y.dRSub f.mulVecLin.range) = Fintype.card n := by
+    rw [Y.finrank_dRSub, Matrix.finrank_range_mulVecLin]
+    exact (injective_mulVec_iff_rank f).mp hi
   obtain ⟨d, hr', hi', he⟩ := h.defined_dR.exists_minj_range hd
   obtain ⟨X, hX, _⟩ := exists_mono_dR hr hr' hi hi' he.symm h.stable
   exact ⟨X, hX⟩

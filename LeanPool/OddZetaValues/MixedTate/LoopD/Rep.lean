@@ -99,19 +99,17 @@ lemma lin_reader (g : GL ι R) (v : Mon ι d → R) :
   change (rep d (AGL.linear g)).val 0 ⬝ᵥ v = _
   rw [rep_read, ← map_inv, AGL.offset_linear, evalVec_zero, single_dotProduct, one_mul]
 
-open MvPolynomial (bind₁)
-
 /-- Action is pullback by the inverse. -/
 lemma rep_mulVec_coeffVec (g : AGL ι R) {p : MvPolynomial ι R}
     (hp : p.totalDegree ≤ d) :
     (rep d g).val *ᵥ coeffVec d p =
-      coeffVec d (bind₁ (affine g⁻¹.lin.val g⁻¹.offset) p) := by
+      coeffVec d (MvPolynomial.aeval (affine g⁻¹.lin.val g⁻¹.offset) p) := by
   rw [val_rep, AGL.val_sym, mulVec_transpose, coeffVec_bind₁_affine _ _ hp]
 
 lemma rho_mulVec_coeffVec (g : GL ι R) {p : MvPolynomial (ι × ι) R}
     (hp : p.totalDegree ≤ d) :
     (rho d g).val *ᵥ coeffVec d p =
-      coeffVec d (bind₁ (affine (glCopies ι g⁻¹).val 0) p) := by
+      coeffVec d (MvPolynomial.aeval (affine (glCopies ι g⁻¹).val 0) p) := by
   rw [val_rho, mulVec_transpose, coeffVec_bind₁_affine _ _ hp]
 
 end OAI.NumberTheory.Transcendence.LoopD

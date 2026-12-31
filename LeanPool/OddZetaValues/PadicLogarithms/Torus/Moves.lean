@@ -496,7 +496,7 @@ theorem Model.integral [DecidableEq I] [Fintype I] [CharZero R] [NeZero c.n]
     refine PCong.Mat.refl ?_
     exact Kernel.block_mem _ of_pow_mem_integers (fun _ => hu _) (h i)
       (by rw [← map_pow, twist_pow]) _ _
-  exact (run_pCong hx j' k').1
+  exact (run_pCong hx j' k').le
 
 end
 
@@ -661,7 +661,7 @@ theorem Model.splits [NeZero c.n] [Fintype I] [DecidableEq I]
   rw [part_sub, part_kron_mul, part_mul_kron]
   intro z z'
   rw [Matrix.sub_apply]
-  exact (split_with_gauge σ hu hu' v a j k z z').2.trans (Real.exp_le_exp.mpr (neg_le_neg hp))
+  exact (split_with_gauge σ hu hu' v a j k z z').error.trans (Real.exp_le_exp.mpr (neg_le_neg hp))
 
 /-! ### Betti paths and ideal action -/
 

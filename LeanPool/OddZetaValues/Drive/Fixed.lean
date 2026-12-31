@@ -118,7 +118,7 @@ lemma Fixed.deploy (hv : Fixed x v) (i : ι) :
   intro N A _ _ _
   refine ⟨0, fun _ => rfl, ?_⟩
   intro J _ _ ρ d m H s _ hρ _ n F stable e
-  have size (a : Cube ι A) : MatSmall ((m:ℝ)-1) (ρ (x.dR (AGL.shift (a.1 i • v)))) := by
+  have size (a : Cube ι A) : MatSmall ((m:ℝ)-1) (ρ (x.dR (AGL.shift (a.val i • v)))) := by
     rw [(hv.smul _).shift_dR, AGL.map_shift]
     refine (hρ.bound_shift (by positivity) ?_).mono (s.shift_room le_rfl le_rfl)
     intro j
@@ -126,7 +126,7 @@ lemma Fixed.deploy (hv : Fixed x v) (i : ι) :
       ← Int.cast_abs, ← Nat.cast_natAbs]
     apply le_trans _ (Real.add_one_le_exp _)
     apply le_trans _ (le_add_of_nonneg_right zero_le_one)
-    exact_mod_cast bound (a.2 i) j
+    exact_mod_cast bound (a.property i) j
   choose M mapM cov htM using (fun a => (hv.smul _).exact_gate (m := m) F hρ (size a))
   refine e.atom M cov ?_ size ?_ ?_
   · have hm : (1 : ℝ) ≤ m := by exact_mod_cast e.m_one
@@ -137,7 +137,7 @@ lemma Fixed.deploy (hv : Fixed x v) (i : ι) :
     exact MatSmall.zero
   · intro a B hB hBA ha
     rw [mapM]
-    have hs : Short b (B^(t+2)) (AGL.shift (a.1 i • v)) := by
+    have hs : Short b (B^(t+2)) (AGL.shift (a.val i • v)) := by
       refine short_shift _ (Nat.one_le_pow _ _ (by omega)) fun j => ?_
       exact (bound (ha i) j).trans ((two_pow_expand t hB).trans
         (Nat.pow_le_pow_right (by omega) (by omega)))

@@ -8,6 +8,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.OddZetaValues.PadicLogarithms.Trial
+import Mathlib.LinearAlgebra.Matrix.Dual
 
 /-!
 # Horizontal directions
