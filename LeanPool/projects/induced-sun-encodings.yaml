@@ -1,0 +1,41 @@
+slug: induced-sun-encodings
+title: Encoding satisfying assignments by induced sun vertex sets in weakly chordal graphs
+summary: >-
+  Satisfying assignments of a formula with three signed occurrences per
+  clause correspond bijectively to all vertex sets inducing suns in a
+  weakly chordal graph. Membership of marked vertices recovers the bits.
+  A second graph enforces a common sun size, even with repeated literals.
+branch: combinatorics
+entry_module: LeanPool.InducedSunEncodings
+authors:
+- Ran Baixin
+source:
+  title: Encoding satisfying assignments by induced sun vertex sets in weakly chordal graphs
+  url: https://github.com/Ranbaixin/induced-sun-encodings/tree/bd1a763a7ce0ba7dfb5c34e5a2de579b4fde58e8
+  github_repo: Ranbaixin/induced-sun-encodings
+  commit: bd1a763a7ce0ba7dfb5c34e5a2de579b4fde58e8
+  provenance_url: https://github.com/Ranbaixin/induced-sun-encodings/blob/bd1a763a7ce0ba7dfb5c34e5a2de579b4fde58e8/README.md
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Ran Baixin (Ranbaixin) directed and managed the research. OpenAI Codex
+  (GPT-6) and its native agents derived the proofs and wrote the Lean code.
+  No human peer review or determination of priority is claimed.
+main_declarations:
+- SunCoding.inducedSunCoding
+- SunCoding.uniformSunCoding
+main_results:
+- declaration: SunCoding.inducedSunCoding
+  informal: "For any ordered list of r clauses with three signed occurrences each on q Boolean variables, there is a weakly chordal graph on 11q + 76r + 6 vertices, whose vertices split into a clique and a set inducing a graph of maximum degree at most one. The satisfying assignments are in bijection with all vertex sets inducing suns. Membership of a fixed vertex per variable recovers that variable."
+  source_ref: https://github.com/Ranbaixin/induced-sun-encodings/blob/bd1a763a7ce0ba7dfb5c34e5a2de579b4fde58e8/SunCoding.lean (SunCoding.inducedSunCoding)
+- declaration: SunCoding.uniformSunCoding
+  informal: "For the same input there is a weakly chordal graph with the same type of partition on 11q + 228r + 6 vertices. It gives the same correspondence and bit recovery, with exactly 3q + 43r + 3 centers in every induced sun. The count is by vertex set, including when clauses have repeated literals."
+  source_ref: https://github.com/Ranbaixin/induced-sun-encodings/blob/bd1a763a7ce0ba7dfb5c34e5a2de579b4fde58e8/SunTable.lean (SunCoding.uniformSunCoding)
+tags:
+- graph-theory
+- weakly-chordal-graphs
+- satisfiability
+msc:
+- 05C75
+- 05C30

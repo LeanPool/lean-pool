@@ -1,0 +1,102 @@
+version: v0.4
+project:
+  name: Encoding satisfying assignments by induced sun vertex sets in weakly chordal graphs
+  description: For any ordered list of r three-literal clauses on q Boolean variables, we construct
+    a weakly chordal graph on 11q + 76r + 6 vertices. A second construction uses 11q + 228r + 6
+    vertices and forces every induced sun to have 3q + 43r + 3 centers. In both cases a clique
+    and an induced matching with possible isolated vertices partition the graph. Satisfying assignments
+    correspond bijectively to unordered vertex sets inducing suns. Each input bit is read by testing
+    one fixed vertex for membership. Empty instances, unused variables and repeated literals are
+    allowed. The compared theorems concern exact finite encodings. Complexity classifications are
+    outside the formal statement. Priority is unknown.
+  authors:
+  - Ran Baixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - math.CO
+automation:
+  methods:
+  - method: agent
+    tool_setup: OpenAI Codex (GPT-6), with native subagents conducting mathematical exploration,
+      independent derivations, adversarial checks, literature searches, Lean proof development
+      and submission drafting.
+  notes: Ran Baixin (Ranbaixin), Independent Researcher, set the research direction and goals,
+    organized the work, allocated resources, made project decisions, selected results and took
+    responsibility for maintenance and publication. OpenAI Codex running GPT-6 with native research
+    agents produced the mathematical derivations, Lean implementation, exposition, literature search
+    and automated reviews. No human mathematical verification or human peer review is claimed.
+    This port uses Lean 4.36.0. Both original comparison targets are retained.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (GPT-6), with independent native research agents
+  notes: Separate agents examined the induced-copy condition, the bit projection, weak chordality,
+    the encoding counts, and the equal-length construction. The two target statements were checked
+    locally against the solution. No human mathematical verification or peer review is claimed.
+sources:
+- title: Finding a sun in building-free graphs
+  type: paper
+  authors:
+  - Elaine M. Eschen
+  - Chinh T. Hoàng
+  - Jeremy P. Spinrad
+  - R. Sritharan
+  relationship: background
+  note: The recognition questions on weakly chordal and perfect inputs motivate this construction.
+    See page 21. https://arxiv.org/abs/0910.1808v1
+- title: On the complexity of finding a sun in a graph
+  type: paper
+  authors:
+  - Chinh T. Hoàng
+  relationship: adapts
+  note: >-
+    We extend the existence encoding in Claim 1 (p. 5) to a different input and a
+    restricted host class. Hoàng relates existence of a k-vertex stable set to
+    existence of a sun. Here the inputs are Boolean formulas and the graphs are
+    weakly chordal. We obtain a bijection with the full set of induced sun images,
+    with uniform size in the second construction. The graph construction and proofs
+    differ. We do not formalize the source's NP-completeness theorem or claim
+    priority. https://arxiv.org/pdf/0807.0462v1#page=5
+- title: Finding shortest contractible and shortest separating cycles in embedded graphs
+  type: paper
+  authors:
+  - Sergio Cabello
+  relationship: background
+  note: A related construction with cycles and conflicting pairs appears in Section 5. https://users.fmf.uni-lj.si/cabello/publications/cabello-shortestcontractible-2008.pdf
+- title: Constrained path-finding and structure from acyclicity
+  type: paper
+  authors:
+  - Lê Thành Dũng Nguyên
+  relationship: background
+  note: Lemma 5.6 concerns rainbow paths. https://arxiv.org/abs/1901.07028v2
+related_formalizations:
+- name: Original induced sun encodings
+  id: https://github.com/Ranbaixin/induced-sun-encodings/tree/bd1a763a7ce0ba7dfb5c34e5a2de579b4fde58e8
+  relationship: adapts
+scope:
+  compared_claims:
+  - SunCoding.inducedSunCoding
+  - SunCoding.uniformSunCoding
+  definitions: Each variable is Boolean. A clause has three ordered signed occurrences, with repetition
+    permitted. An induced sun consists of a clique of k centers and k independent tips with the
+    exact cyclic incidence pattern, for k at least three. Each vertex subset counts once. The graph
+    and its complement have no induced cycle of length at least five.
+  permitted_axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+known_gaps:
+- The targets use exactly three ordered literal occurrences per clause, allowing repetitions.
+- The proof establishes finite correspondences without a complexity class or polynomial-time assertion
+  in Lean.
+- We make no priority claim. Prior constructions and the first-true rule are discussed in the original repository README.
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: SunCoding.inducedSunCoding
+  - declaration: SunCoding.uniformSunCoding
