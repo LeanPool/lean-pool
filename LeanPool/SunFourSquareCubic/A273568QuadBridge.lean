@@ -68,7 +68,9 @@ theorem branch (h : prev ||| accum p q D E x b r vs = post)
   obtain ⟨d,hd⟩ := hd
   obtain ⟨e,he⟩ := he
   refine ⟨.split (vs.map unpack) a c d e, ?_⟩
-  rw [verify, ← accum_eq, h, ha, hc, hd, he]
+  rw [verify]
+  dsimp
+  rw [← accum_eq, h, ha, hc, hd, he]
   rfl
 
 end Sun273568.Quad

@@ -2597,8 +2597,8 @@ open Sun273568.Quad
 
 
 /-- Geometric exceptions `union` for the quad geo8r02tab case. -/
-noncomputable def union : Exceptions :=
-[[[1281, 1300, 2013, 2320, 2426, 2430, 2558, 2619, 2671, 2673, 2795, 2959, 2995, 3006, 3247, 3270,
+noncomputable abbrev geo_union_part_000 : Exceptions := [
+  [[1281, 1300, 2013, 2320, 2426, 2430, 2558, 2619, 2671, 2673, 2795, 2959, 2995, 3006, 3247, 3270,
   4235, 4389, 4554, 4578, 4632, 5039, 5349, 5468, 5640, 5838, 5865, 6037, 6096, 6166, 6646, 6859,
   6860, 7342, 7432, 7435, 7579, 7622, 7634, 7736, 8378, 8611, 8979, 9251, 9381, 9889, 10072,
   10132, 10178, 10441, 10648, 11224, 11244, 11622, 11734, 12167, 12216, 12396, 12789, 12826,
@@ -2697,8 +2697,10 @@ noncomputable def union : Exceptions :=
   3823], [689, 761, 789, 912, 1306, 1330, 1805, 1807, 1857, 1909, 1935, 2118, 2590, 2681, 2742,
   2935, 3247], [118, 437, 662, 789, 840, 1281, 1333, 1425, 1440, 2001, 2013, 2377, 2589, 2619,
   2671, 2675], [137, 304, 411, 438, 601, 653, 1556, 1783, 1799, 1806, 1821, 2013, 2069, 2094],
-  [79, 304, 387, 437, 449, 1170], [30, 247, 437, 449, 943], [227, 383]],
-[[417, 443, 587, 653, 702, 714, 746, 993, 1015, 1060, 1076, 1584, 1765, 1769, 2145, 2430, 2587,
+  [79, 304, 387, 437, 449, 1170], [30, 247, 437, 449, 943], [227, 383]]
+]
+def geo_union_part_001 : Exceptions := [
+  [[417, 443, 587, 653, 702, 714, 746, 993, 1015, 1060, 1076, 1584, 1765, 1769, 2145, 2430, 2587,
   2957, 2998, 3466, 3552, 3743, 3822, 3930, 4452, 4475, 4498, 4546, 4552, 4554, 4676, 5024, 5126,
   5380, 5632, 6021, 6244, 6763, 6802, 6857, 7114, 7183, 7230, 7658, 7862, 8359, 8984, 9087, 9437,
   9562, 9865, 9988, 10516, 10564, 10608, 10640, 10688, 11092, 11216, 11348, 11443, 11844, 11952,
@@ -2792,8 +2794,10 @@ noncomputable def union : Exceptions :=
   1809, 1817, 1918, 2100, 2343, 2692, 2781, 2812, 2886], [221, 237, 455, 666, 714, 832, 853, 1056,
   1225, 1238, 1281, 1307, 1440, 1569, 1951], [82, 86, 195, 310, 387, 657, 780, 961, 965, 971,
   1019, 1164, 1330, 1757, 1828, 2093], [86, 411, 443, 473, 662, 777, 853, 890, 1330, 1562], [391,
-  510, 780, 899, 1008], [178, 293]],
-[[345, 426, 746, 762, 897, 911, 1194, 1353, 1795, 2527, 2740, 2897, 2909, 2937, 3473, 3791, 3854,
+  510, 780, 899, 1008], [178, 293]]
+]
+def geo_union_part_002 : Exceptions := [
+  [[345, 426, 746, 762, 897, 911, 1194, 1353, 1795, 2527, 2740, 2897, 2909, 2937, 3473, 3791, 3854,
   3876, 4380, 4452, 4482, 4500, 4523, 4680, 4684, 4756, 4775, 5076, 5793, 5965, 5981, 6244, 6252,
   6574, 6580, 6950, 7238, 7275, 7287, 7359, 7545, 7634, 7883, 7959, 8299, 8457, 8859, 9012, 9107,
   9420, 9453, 10008, 10384, 10414, 10485, 10486, 10621, 10736, 11121, 11282, 11307, 11312, 11736,
@@ -2877,8 +2881,10 @@ noncomputable def union : Exceptions :=
   638, 639, 713, 768, 818, 1015, 1053, 1338, 1432, 1478, 1652, 1809, 2693, 2740, 2768, 2908, 2956,
   3040, 3137], [62, 314, 665, 762, 834, 945, 1643, 2025, 2562, 2695], [39, 328, 419, 601, 625,
   746, 813, 860, 984, 1378, 1478, 1487, 1813, 1991, 2046, 2069, 2116], [259, 318, 491, 911, 1376],
-  [436, 451, 822], []],
-[[33, 897, 1329, 1340, 1565, 1905, 1933, 2523, 2699, 3546, 4221, 4916, 5060, 5371, 5373, 5536,
+  [436, 451, 822], []]
+]
+def geo_union_part_003 : Exceptions := [
+  [[33, 897, 1329, 1340, 1565, 1905, 1933, 2523, 2699, 3546, 4221, 4916, 5060, 5371, 5373, 5536,
   5540, 5793, 5965, 6574, 6611, 6761, 6763, 6811, 7011, 7046, 7142, 7162, 7387, 7587, 7677, 8746,
   9949, 9984, 10041, 10159, 10232, 10437, 10525, 10560, 10640, 10656, 11410, 11523, 11544, 11640,
   11833, 12107, 12145, 12153, 12839, 13537, 13576, 13617, 13633, 13718, 13959, 14178, 14402,
@@ -2960,8 +2966,10 @@ noncomputable def union : Exceptions :=
   1174, 1206, 1286, 1308, 1769, 1872, 1905, 2083, 2101, 2145, 2321, 2488, 2957], [39, 134, 135,
   214, 389, 442, 448, 662, 757, 1229, 1286, 1488, 1489, 1889, 1905, 1916, 2001, 2523, 2671], [134,
   304, 315, 684, 888, 1340, 1576, 1591, 1732, 1805, 1960], [21, 52, 60, 312, 377, 398, 473, 744,
-  888, 1174, 1229], [214, 315, 414, 439, 679], [251]],
-[[75, 345, 714, 956, 2454, 2523, 2574, 2675, 2699, 3030, 3150, 3205, 3506, 3600, 3743, 3894, 3902,
+  888, 1174, 1229], [214, 315, 414, 439, 679], [251]]
+]
+def geo_union_part_004 : Exceptions := [
+  [[75, 345, 714, 956, 2454, 2523, 2574, 2675, 2699, 3030, 3150, 3205, 3506, 3600, 3743, 3894, 3902,
   4173, 4266, 4475, 4610, 4944, 4955, 5036, 5349, 5400, 5419, 5432, 5788, 5889, 6763, 6994, 7022,
   7150, 7312, 7526, 7557, 7642, 8931, 9256, 9405, 9868, 9913, 9914, 9918, 10112, 10688, 10752,
   11827, 11940, 12171, 12189, 12859, 12911, 12912, 12946, 13044, 13342, 13593, 13886, 13946,
@@ -3049,8 +3057,10 @@ noncomputable def union : Exceptions :=
   1354, 1382, 1600, 1765, 1836, 1840, 1933, 2053, 2472, 2740, 2934, 3054], [328, 698, 714, 1020,
   1209, 1764, 1769, 1772, 1821, 1831, 1999, 2363, 2494, 2523], [237, 304, 381, 601, 698, 817, 901,
   948, 1330, 1432, 1436], [286, 443, 449, 893], [114, 184, 235, 412, 435, 655], [227, 235, 331,
-  412]],
-[[93, 179, 363, 377, 609, 635, 897, 971, 1425, 2001, 2093, 2446, 2539, 2675, 3030, 3218, 3750,
+  412]]
+]
+def geo_union_part_005 : Exceptions := [
+  [[93, 179, 363, 377, 609, 635, 897, 971, 1425, 2001, 2093, 2446, 2539, 2675, 3030, 3218, 3750,
   4389, 4684, 4817, 5324, 5536, 5537, 5559, 5865, 5973, 6112, 6436, 6646, 6707, 6761, 6763, 7114,
   7142, 7287, 7706, 7718, 8693, 8842, 9897, 10034, 10136, 10202, 10465, 10528, 10565, 10608,
   12265, 12325, 12375, 12455, 12469, 12782, 12807, 12901, 12922, 13031, 13045, 13923, 13961,
@@ -3125,8 +3135,10 @@ noncomputable def union : Exceptions :=
   2418, 2577, 2612, 3164, 3758], [93, 111, 304, 307, 684, 755, 936, 1330, 1774, 1956, 2001, 2469,
   2679, 3076, 3093, 3145], [35, 179, 402, 639, 762, 853, 864, 1238, 1772, 1774, 2025, 2387, 2418,
   2669], [83, 156, 237, 400, 402, 684, 861, 1436, 1495, 1576, 1757], [117, 377, 669, 687, 965,
-  1174, 1277], [391, 607, 771, 861, 883, 937], [83, 400, 402]],
-[[59, 195, 611, 617, 697, 948, 956, 1448, 2590, 2694, 3270, 3474, 3552, 4649, 4794, 4958, 5324,
+  1174, 1277], [391, 607, 771, 861, 883, 937], [83, 400, 402]]
+]
+def geo_union_part_006 : Exceptions := [
+  [[59, 195, 611, 617, 697, 948, 956, 1448, 2590, 2694, 3270, 3474, 3552, 4649, 4794, 4958, 5324,
   5372, 5467, 6646, 6994, 7012, 7015, 7062, 7107, 7142, 7716, 8168, 8403, 8470, 9032, 9325, 9349,
   9562, 9816, 9865, 10034, 10036, 10038, 10178, 10392, 10441, 10453, 10525, 10709, 10710, 11049,
   11557, 11658, 11689, 11699, 12108, 12109, 12309, 12456, 12685, 12733, 12826, 12859, 12961,
@@ -3200,8 +3212,10 @@ noncomputable def union : Exceptions :=
   1936, 2310, 2590, 2983, 3085, 3161, 3539, 3858, 3862], [283, 713, 930, 1306, 1382, 1432, 1532,
   1765, 2069, 2410, 2886, 3209], [398, 399, 605, 666, 840, 930, 956, 1734, 1831, 1951, 2024],
   [219, 818, 888, 1408, 1426, 1448, 1734, 1901, 2069, 2085], [156, 259, 772, 807, 840, 1176, 1193,
-  1210], [28, 103, 115, 209, 271, 283, 617], [58, 341, 386, 402, 407]],
-[[227, 339, 587, 764, 779, 1244, 1353, 1425, 2001, 3498, 3734, 4074, 4306, 4847, 5534, 5863, 5908,
+  1210], [28, 103, 115, 209, 271, 283, 617], [58, 341, 386, 402, 407]]
+]
+def geo_union_part_007 : Exceptions := [
+  [[227, 339, 587, 764, 779, 1244, 1353, 1425, 2001, 3498, 3734, 4074, 4306, 4847, 5534, 5863, 5908,
   6436, 6950, 7275, 7658, 8299, 8859, 9816, 9988, 10079, 10136, 10148, 10656, 10693, 10979, 10991,
   11120, 11255, 11534, 11544, 11700, 11755, 11808, 11877, 12183, 12276, 12277, 12764, 12853,
   12941, 12943, 12961, 13304, 13519, 13549, 13923, 13937, 14006, 14026, 14105, 14201, 14459,
@@ -3270,8 +3284,10 @@ noncomputable def union : Exceptions :=
   758, 829, 864, 1242, 1354, 1901, 1957, 2078, 2416, 2635, 2889, 2969, 3764, 3839], [93, 664, 689,
   698, 758, 1352, 1354, 1748, 1774, 1929, 1956, 2089, 2926, 3028, 3220], [673, 714, 813, 906,
   1297, 2001], [234, 804, 1741, 1901], [21, 67, 893, 1422, 1506], [234, 247, 590, 751, 926], [227,
-  347, 354, 383]],
-[[129, 1492, 2036, 2478, 2585, 3513, 3518, 3545, 3548, 3549, 3740, 4746, 4842, 4843, 4847, 4867,
+  347, 354, 383]]
+]
+def geo_union_part_008 : Exceptions := [
+  [[129, 1492, 2036, 2478, 2585, 3513, 3518, 3545, 3548, 3549, 3740, 4746, 4842, 4843, 4847, 4867,
   4958, 5789, 5795, 5903, 6100, 6581, 6681, 7014, 7015, 7022, 7126, 7162, 7553, 7634, 7646, 8162,
   8242, 8676, 8779, 8984, 9856, 9988, 10034, 10080, 10656, 11232, 11703, 11736, 12109, 12685,
   12788, 12826, 13462, 13594, 14464, 14552, 14680, 14728, 14997, 15062, 15650, 15841, 16218,
@@ -3323,8 +3339,10 @@ noncomputable def union : Exceptions :=
   239, 814, 1216, 1360, 1472, 1496, 1750, 2940, 3112, 3137, 3197], [3, 19, 605, 710, 719, 1216,
   1219, 1286, 1420, 1832, 1840, 1873, 1885, 1902, 1933, 1968, 2613, 3055], [171, 208, 328, 1273,
   1392, 1769, 2418, 2613], [94, 195, 203, 304, 328, 674, 805, 816, 1340, 1824, 2036], [605, 674,
-  1318], [28, 751], [293]],
-[[74, 190, 678, 753, 844, 876, 1409, 1448, 1905, 2032, 2352, 2454, 2459, 2537, 2572, 3015, 3030,
+  1318], [28, 751], [293]]
+]
+def geo_union_part_009 : Exceptions := [
+  [[74, 190, 678, 753, 844, 876, 1409, 1448, 1905, 2032, 2352, 2454, 2459, 2537, 2572, 3015, 3030,
   3720, 4306, 4612, 4718, 5831, 5862, 5990, 6574, 6611, 7062, 7107, 7126, 7186, 7230, 7762, 8096,
   8162, 8644, 8744, 8746, 9405, 9492, 9856, 9897, 10453, 10456, 10472, 10513, 11690, 12135, 12203,
   12265, 12704, 12839, 12956, 13938, 14115, 14402, 14440, 14441, 14459, 14642, 14644, 14683,
@@ -3387,8 +3405,10 @@ noncomputable def union : Exceptions :=
   807, 1182, 1256, 1420, 1472, 1785, 1909, 1946, 2310, 2318, 2352, 2416, 2418, 2481, 3156, 3522,
   3741, 3764], [710, 813, 1829, 1878, 1905, 1909, 2001, 2910, 2934, 3150], [166, 314, 612, 666,
   757, 816, 1268, 2024, 2310, 2318, 2573], [146, 304, 692, 746, 757, 1255, 1340, 1448, 1811, 1876,
-  1901], [4, 100, 179, 762, 852, 1421, 1448], [7, 201, 674], []],
-[[203, 807, 2401, 2430, 2889, 3107, 3527, 3740, 3750, 3761, 4270, 4775, 4817, 5279, 5371, 5372,
+  1901], [4, 100, 179, 762, 852, 1421, 1448], [7, 201, 674], []]
+]
+def geo_union_part_010 : Exceptions := [
+  [[203, 807, 2401, 2430, 2889, 3107, 3527, 3740, 3750, 3761, 4270, 4775, 4817, 5279, 5371, 5372,
   5848, 6015, 6438, 6499, 7011, 7014, 7646, 7689, 8222, 8283, 8666, 8735, 9816, 9848, 9913, 9914,
   10392, 10556, 10612, 10621, 10995, 11120, 11132, 11183, 11636, 11736, 12191, 12926, 13477,
   13920, 14109, 14402, 14490, 14538, 14602, 14658, 14673, 14685, 14995, 15110, 15212, 15234,
@@ -3449,8 +3469,10 @@ noncomputable def union : Exceptions :=
   3762], [635, 1164, 1168, 1171, 1286, 1408, 1776, 1805, 1878, 2417, 2956], [209, 666, 803, 834,
   852, 860, 876, 1225, 1245, 1286, 1305, 1782, 1799, 2450], [94, 134, 244, 697, 1350, 1408, 1799,
   1805, 1821], [60, 134, 234, 259, 744, 1204, 1232, 1270], [7, 145, 209, 271, 601, 662], [29, 134,
-  196, 209]],
-[[2, 75, 129, 134, 138, 609, 701, 834, 1329, 1857, 1905, 1978, 2525, 2574, 3005, 3046, 3150, 3473,
+  196, 209]]
+]
+def geo_union_part_011 : Exceptions := [
+  [[2, 75, 129, 134, 138, 609, 701, 834, 1329, 1857, 1905, 1978, 2525, 2574, 3005, 3046, 3150, 3473,
   4306, 4656, 4730, 4750, 4752, 5878, 6581, 7101, 7622, 8744, 8779, 9237, 9848, 9868, 9914, 9918,
   10008, 10014, 10532, 11545, 11695, 12181, 12325, 12704, 12743, 12901, 12911, 12912, 13386,
   13398, 13877, 13879, 14067, 14421, 14477, 14518, 14642, 14658, 14666, 14680, 14997, 15218,
@@ -3504,8 +3526,10 @@ noncomputable def union : Exceptions :=
   4207], [228, 247, 837, 1270, 1408, 1420, 1432, 1737, 1741, 1805, 1884, 1978, 2483, 3040, 3156,
   3533], [12, 111, 182, 821, 1270, 1432, 1905, 2417, 2440, 2886], [244, 585, 816, 1281, 1737,
   1831, 1905, 2401], [203, 698, 750, 1204, 1326, 1329, 1748, 1805, 1828], [244, 714, 821], [247,
-  750, 751], [59]],
-[[195, 1174, 1175, 1750, 1795, 3525, 3564, 4649, 4764, 5419, 5433, 5788, 5878, 6449, 6499, 7603,
+  750, 751], [59]]
+]
+def geo_union_part_012 : Exceptions := [
+  [[195, 1174, 1175, 1750, 1795, 3525, 3564, 4649, 4764, 5419, 5433, 5788, 5878, 6449, 6499, 7603,
   8299, 9420, 9847, 10384, 10424, 10521, 10560, 10564, 10565, 11136, 11639, 12263, 13856, 13923,
   14034, 14061, 14072, 14421, 14637, 14642, 15062, 15120, 15655, 16352], [90, 134, 684, 1174,
   1302, 1305, 1318, 1731, 1741, 1742, 1868, 1904, 2363, 2886, 3505, 4038, 4042, 4134, 4146, 4228,
@@ -3554,8 +3578,10 @@ noncomputable def union : Exceptions :=
   3471, 4146, 4290], [127, 744, 1214, 1242, 1287, 1302, 1314, 1785, 1795, 1836, 1884, 2459, 2885,
   2886, 2962, 3020, 3502, 3527, 3683], [638, 701, 703, 768, 813, 1354, 1378, 1872, 2428, 2880,
   2963, 2970], [90, 214, 684, 1238, 1868, 2387, 2389, 2450], [86, 161, 653, 713, 1408, 1966], [86,
-  137, 144, 1194, 1198, 1376], [114, 123, 206, 780], [29, 90]],
-[[3, 19, 129, 635, 2939, 2957, 3591, 4126, 4656, 4657, 6950, 7150, 7579, 7597, 8117, 8676, 8731,
+  137, 144, 1194, 1198, 1376], [114, 123, 206, 780], [29, 90]]
+]
+def geo_union_part_013 : Exceptions := [
+  [[3, 19, 129, 635, 2939, 2957, 3591, 4126, 4656, 4657, 6950, 7150, 7579, 7597, 8117, 8676, 8731,
   11077, 11758, 12107, 12120, 12170, 12183, 12277, 12696, 12813, 12853, 13304, 13342, 13382,
   13856, 14440, 14463, 15650, 16214], [11, 188, 685, 777, 1283, 1318, 2333, 4102, 4152, 4228,
   4236, 5199, 5259, 5260, 5263, 5276, 5781, 5910, 6541, 7544, 7626, 7652, 8121, 8193, 8219, 8700,
@@ -3599,8 +3625,10 @@ noncomputable def union : Exceptions :=
   4769], [11, 777, 1170, 1208, 1310, 1318, 1352, 2332, 2395, 2414, 2939, 4145], [118, 134, 196,
   703, 768, 1379, 1946, 3470, 3485, 3522, 3539, 3572], [762, 789, 1300, 1330, 1765, 1831, 2343,
   2926], [62, 754, 2333, 2452, 2539], [32, 51, 137, 761, 1805, 1807, 1885, 1901], [62, 137, 144,
-  595, 1170], [103, 115], [83]],
-[[59, 89, 609, 611, 1163, 1224, 1240, 1765, 3494, 3542, 3600, 4109, 4122, 4632, 4678, 4680, 4704,
+  595, 1170], [103, 115], [83]]
+]
+def geo_union_part_014 : Exceptions := [
+  [[59, 89, 609, 611, 1163, 1224, 1240, 1765, 3494, 3542, 3600, 4109, 4122, 4632, 4678, 4680, 4704,
   6950, 7101, 7107, 7534, 7640, 7642, 10392, 10525, 10555, 10564, 11017, 11053, 11083, 11714,
   11734, 12100, 12108, 12109, 12685, 12789, 14024, 14586, 14600, 15027, 15649, 15729, 16330,
   16342], [64, 86, 94, 633, 638, 671, 1250, 1306, 1737, 1816, 1828, 2889, 2957, 2970, 3474, 4677,
@@ -3639,8 +3667,10 @@ noncomputable def union : Exceptions :=
   4697, 5263], [77, 588, 1306, 1308, 2410, 3535, 4109, 4745], [117, 1184, 1776, 1924, 2323, 2371,
   2386, 2458, 2988, 3599], [117, 118, 156, 1352, 2957, 2962, 2969, 3535, 3551], [638, 1306, 1352,
   1807, 2321, 2980], [1355, 2483], [588, 1807, 1808, 1823, 1828], [134, 143, 665, 741, 1174], [54,
-  77, 82, 89, 671], []],
-[[33, 587, 609, 1163, 2898, 3626, 4764, 6357, 7542, 9848, 11029, 11545, 12135, 12191, 12241,
+  77, 82, 89, 671], []]
+]
+def geo_union_part_015 : Exceptions := [
+  [[33, 587, 609, 1163, 2898, 3626, 4764, 6357, 7542, 9848, 11029, 11545, 12135, 12191, 12241,
   12788, 12850, 13962, 13976, 14409, 14991, 15605, 15609, 15688], [33, 587, 1840, 1872, 2934,
   4146, 4172, 5260, 5862, 6371, 6373, 6915, 7578, 8227, 8253, 9253, 9860, 10424, 10947, 11602,
   11616, 12120, 13880, 13958, 14414, 15065, 15086, 15146, 15558, 15567], [741, 1326, 1799, 1829,
@@ -3669,8 +3699,10 @@ noncomputable def union : Exceptions :=
   615, 629, 721, 763, 1196, 1308, 2889], [592, 655, 677, 1302, 1813, 1855, 1866, 2387, 3024], [51,
   101, 116, 577, 655, 741, 759, 1170, 1322, 1835, 2442, 3527], [622, 629, 703, 1166, 1174, 1192,
   1216, 1872, 2321, 2428, 2959, 3028], [142, 686, 2383], [130, 643, 721, 1159, 1255, 1732, 1783,
-  1799], [152, 1181, 1277], [30, 77, 89], []],
-[[2, 111, 1196, 1224, 1817, 2405, 2454, 2957, 3030, 3468, 3552, 4610, 4718, 5300, 5863, 5908,
+  1799], [152, 1181, 1277], [30, 77, 89], []]
+]
+def geo_union_part_016 : Exceptions := [
+  [[2, 111, 1196, 1224, 1817, 2405, 2454, 2957, 3030, 3468, 3552, 4610, 4718, 5300, 5863, 5908,
   6439, 6452, 6499, 7062, 7547, 8121, 8676, 8697, 9275, 9847, 10516, 11544, 11638, 12100, 12191,
   12241, 12782, 12826, 13920, 13976, 14516, 14522, 14538, 14552, 15088, 15578, 15649, 16128,
   16130, 16140, 16142], [588, 673, 1283, 1302, 2323, 2443, 2454, 4040, 4042, 4629, 4756, 5781,
@@ -3709,8 +3741,10 @@ noncomputable def union : Exceptions :=
   2957, 3495, 3572, 4128, 4146, 4608, 4723], [103, 159, 588, 629, 710, 1196, 1225, 2963, 2992,
   3030, 3477, 4608], [653, 655, 1204, 1805, 2323, 2332, 2387, 2414, 2981, 3470, 3495, 3500, 4122],
   [127, 578, 631, 701, 1764, 2418, 2880, 2904, 3470, 3573], [2, 62, 605, 1302, 1829, 1873], [1283,
-  1772], [1813], [6, 86, 101], [], [90]],
-[[75, 609, 1266, 1776, 3494, 3495, 4102, 4122, 4657, 6452, 9247, 9848, 9914, 13891, 13923, 14490,
+  1772], [1813], [6, 86, 101], [], [90]]
+]
+def geo_union_part_017 : Exceptions := [
+  [[75, 609, 1266, 1776, 3494, 3495, 4102, 4122, 4657, 6452, 9247, 9848, 9914, 13891, 13923, 14490,
   14522, 15557, 15561, 16128], [635, 1182, 1741, 1805, 2885, 2886, 2893, 2898, 4072, 4094, 8099,
   8123, 8193, 8666, 8702, 9826, 9860, 9930, 10391, 10405, 10472, 11554, 11604, 12120, 12167,
   12186, 12728, 14976, 15063, 15592, 15629], [7, 129, 659, 1166, 1737, 1741, 1799, 3472, 4071,
@@ -3739,8 +3773,10 @@ noncomputable def union : Exceptions :=
   4652, 4698], [77, 629, 2334, 2880, 2963, 3477, 3495, 3593, 4037, 4038, 4122], [107, 692, 1211,
   1776, 1816, 2387, 2885, 2957, 3599], [577, 581, 658, 1182, 1764, 2880, 2885, 2886, 2889, 2897],
   [1765, 1805, 2391, 2428, 2908], [666, 1737, 2345], [82, 713, 1805, 1821], [5, 137, 143], [5, 7,
-  103, 123], []],
-[[0, 11, 1174, 1246, 1769, 1792, 3472, 3518, 4109, 4122, 4718, 5788, 7002, 7011, 8691, 8744,
+  103, 123], []]
+]
+def geo_union_part_018 : Exceptions := [
+  [[0, 11, 1174, 1246, 1769, 1792, 3472, 3518, 4109, 4122, 4718, 5788, 7002, 7011, 8691, 8744,
   10957, 10991, 11533, 11544, 13262, 13891, 14402, 14440, 14498, 14516, 15557], [585, 2323, 2339,
   2343, 2957, 5850, 6977, 7570, 8073, 9239, 10389, 10448, 10466, 10957, 12752, 13276, 13364,
   13862, 14448, 15065], [669, 1256, 1769, 2394, 2397, 2957, 2979, 4060, 4137, 5249, 5294, 5850,
@@ -3761,8 +3797,10 @@ noncomputable def union : Exceptions :=
   1752, 2386, 2410, 4060, 4094, 5302], [54, 111, 1176, 2336, 2367, 2418, 2940, 4121, 4122], [615,
   2397, 2984, 4098, 4685], [662, 1196, 1795, 2368, 2901, 3495, 3503, 4109, 4121], [576, 1212,
   1792, 1795, 1826, 2386, 2394, 4146], [14, 669, 1250, 1256, 1810, 1822, 1826, 2343, 2940, 2957,
-  3535], [11, 14, 1246, 2956], [1752, 2416], [1732], [], [54, 662, 691], []],
-[[11, 583, 2344, 2926, 3468, 3472, 3542, 4122, 7002, 9816, 9828, 9848, 10435, 14402, 15029], [59,
+  3535], [11, 14, 1246, 2956], [1752, 2416], [1732], [], [54, 662, 691], []]
+]
+def geo_union_part_019 : Exceptions := [
+  [[11, 583, 2344, 2926, 3468, 3472, 3542, 4122, 7002, 9816, 9828, 9848, 10435, 14402, 15029], [59,
   576, 587, 596, 1181, 1186, 1192, 1211, 3477, 3542, 4609, 5234, 5799, 8064, 8123, 8696, 9817,
   10392, 10442, 12760, 13260, 13336, 13860], [11, 1192, 1741, 4615, 4696, 6916, 6924, 8085, 8098,
   8696, 9216, 9816, 10387, 11560, 12107, 12148, 12692, 12748, 14978], [1768, 3540, 4698, 5792,
@@ -3779,8 +3817,10 @@ noncomputable def union : Exceptions :=
   [1181, 1211, 4696, 5782], [74, 1192, 2920, 3527, 4650, 5234, 5799, 6430], [29, 1163, 1753, 1776,
   2344, 4071, 4089, 4097, 5228, 5237, 5782, 5807], [74, 588, 628, 1208, 2371, 2386, 3545], [59,
   1192, 4114, 4608, 4698], [1163, 1208, 2343, 2363, 3502], [628, 2926, 3501], [1211, 2343, 2909,
-  2910], [633, 665, 2363], [588], [628, 629, 1204, 1211], [30, 596], [29, 59]],
-[[2, 1194, 2320, 3506, 4610, 5237, 5788, 6971, 9248, 10946, 10988, 11582, 12109, 12145, 12685,
+  2910], [633, 665, 2363], [588], [628, 629, 1204, 1211], [30, 596], [29, 59]]
+]
+def geo_union_part_020 : Exceptions := [
+  [[2, 1194, 2320, 3506, 4610, 5237, 5788, 6971, 9248, 10946, 10988, 11582, 12109, 12145, 12685,
   13313, 14436, 14464, 14993, 15001], [1192, 2909, 4036, 4052, 5212, 7544, 8121, 10400, 10957,
   10972, 11552, 13880, 15572, 15611], [37, 1208, 4060, 5196, 5199, 7539, 9237, 10387, 10430,
   10957, 12102, 13889, 14429], [643, 1786, 1790, 4060, 4094, 4609, 5817, 5819, 7527, 9823, 10957,
@@ -3795,8 +3835,10 @@ noncomputable def union : Exceptions :=
   6913, 7548, 8130], [612, 615, 3469, 5228, 5812], [1184, 1799, 3469, 6365], [62, 578, 639, 1790,
   3468, 3522, 4042, 5820], [2, 28, 578, 2344, 2937, 4609, 5204], [2, 50, 1765, 3485, 4085, 4086,
   4091], [28, 62, 1204, 1220, 2896, 4052], [2320], [37, 1216, 3522], [605, 1204, 1216, 1748],
-  [601, 612], [601, 1748], [605, 1194], [], []],
-[[3, 587, 4072, 5212, 5788, 5793, 6375, 6951, 8083, 10396, 11523, 13865, 14402, 14988, 15557],
+  [601, 612], [601, 1748], [605, 1194], [], []]
+]
+def geo_union_part_021 : Exceptions := [
+  [[3, 587, 4072, 5212, 5788, 5793, 6375, 6951, 8083, 10396, 11523, 13865, 14402, 14988, 15557],
   [592, 1182, 1192, 1728, 2885, 4060, 4636, 5191, 5212, 6375, 10948, 10964, 10972, 11554, 12712,
   13288, 14439], [4048, 4051, 4060, 4636, 8651, 10379, 12107, 13288, 13839], [576, 1744, 1768,
   4060, 5779, 8110, 8659, 9252, 11564, 12134, 12693], [595, 4650, 5771, 5779, 6364, 7534, 8083,
@@ -3807,515 +3849,2220 @@ noncomputable def union : Exceptions :=
   [595, 1163, 1764], [587, 595, 1185, 2323, 5771, 5779, 6364, 6374], [4, 11, 2334, 4648, 5225,
   5788, 6376, 6931], [7, 2338, 4072, 5212, 5225], [1764, 4648, 5781], [11, 595, 1737, 2338, 2344,
   4042, 4060, 4072, 5188], [579], [3, 579, 588, 1768, 2344, 4037], [3, 11, 28, 2332, 4037], [11,
-  2885], [587, 595, 2323, 2885], [], [], [615], [4, 1170], [7, 30, 596], []],
-[[3473, 9216, 14402, 15557], [2893, 8073, 8085, 9792, 9810, 10948], [4051, 9216, 10380, 14412],
+  2885], [587, 595, 2323, 2885], [], [], [615], [4, 1170], [7, 30, 596], []]
+]
+def geo_union_part_022 : Exceptions := [
+  [[3473, 9216, 14402, 15557], [2893, 8073, 8085, 9792, 9810, 10948], [4051, 9216, 10380, 14412],
   [1736, 1741, 7502, 8659], [2901, 5779, 10946, 11522], [4045, 4624, 6931, 7490, 11522, 12101],
   [3470, 4038, 10370, 12101, 12106], [1163, 3473, 3474, 5781, 7502, 10370, 10385, 10387], [595,
   5779], [1741, 3478], [4042, 4050, 7490, 9225, 9812], [4051, 6914, 8080], [2901, 6914], [595,
   4042, 5771, 6914, 6931, 8070], [3470], [1154, 1728], [], [595, 3468, 4624, 5772], [1163], [2320,
-  4037], [4, 4037, 4038, 4042], [3471], [], [], [], [1743], [], [], []]]
+  4037], [4, 4037, 4038, 4042], [3471], [], [], [], [1743], [], [], []]
+]
+
+noncomputable def union : Exceptions := geo_union_part_000 ++ geo_union_part_001 ++
+    geo_union_part_002 ++ geo_union_part_003 ++ geo_union_part_004 ++ geo_union_part_005 ++
+    geo_union_part_006 ++ geo_union_part_007 ++ geo_union_part_008 ++ geo_union_part_009 ++
+    geo_union_part_010 ++ geo_union_part_011 ++ geo_union_part_012 ++ geo_union_part_013 ++
+    geo_union_part_014 ++ geo_union_part_015 ++ geo_union_part_016 ++ geo_union_part_017 ++
+    geo_union_part_018 ++ geo_union_part_019 ++ geo_union_part_020 ++ geo_union_part_021 ++
+    geo_union_part_022
 
 /-- Indexed certificate table `flagTab` for the quad geo8r02tab case. -/
-noncomputable def flagTab : BTree Nat :=
-  (.node (.node (.node (.node (.node (.node (.node (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask0) (.leaf certificateQuadGeo8R02TabMask1)) (.node (.leaf
-    certificateQuadGeo8R02TabMask2) (.leaf certificateQuadGeo8R02TabMask3))) (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask4) (.leaf certificateQuadGeo8R02TabMask5)) (.node (.leaf
-    certificateQuadGeo8R02TabMask6) (.leaf certificateQuadGeo8R02TabMask7)))) (.node (.node
-    (.node (.leaf certificateQuadGeo8R02TabMask8) (.leaf certificateQuadGeo8R02TabMask9)) (.node
-    (.leaf certificateQuadGeo8R02TabMask10) (.leaf certificateQuadGeo8R02TabMask11))) (.node
-    (.node (.leaf certificateQuadGeo8R02TabMask12) (.leaf certificateQuadGeo8R02TabMask13))
-    (.node (.leaf certificateQuadGeo8R02TabMask14) (.leaf certificateQuadGeo8R02TabMask15)))))
-    (.node (.node (.node (.node (.leaf certificateQuadGeo8R02TabMask16) (.leaf
-    certificateQuadGeo8R02TabMask17)) (.node (.leaf certificateQuadGeo8R02TabMask18) (.leaf
-    certificateQuadGeo8R02TabMask19))) (.node (.node (.leaf certificateQuadGeo8R02TabMask20)
-    (.leaf certificateQuadGeo8R02TabMask21)) (.node (.leaf certificateQuadGeo8R02TabMask22)
-    (.leaf certificateQuadGeo8R02TabMask23)))) (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask24) (.leaf certificateQuadGeo8R02TabMask25)) (.node (.leaf
-    (sunMask% ["4z179/2002z12/8z19/1z56/8z19/"])) (.leaf (sunMask%
-    ["8z122/2002z47/8z53/40000000"])))) (.node (.node (.leaf (sunMask% ["8z38/8z56/"])) (.leaf
-    0x0)) (.node (.leaf 0x0) (.leaf 0x0)))))) (.node (.node (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask26) (.leaf certificateQuadGeo8R02TabMask27)) (.node (.leaf
-    certificateQuadGeo8R02TabMask28) (.leaf certificateQuadGeo8R02TabMask29))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask30) (.leaf certificateQuadGeo8R02TabMask31)) (.node
-    (.leaf certificateQuadGeo8R02TabMask32) (.leaf certificateQuadGeo8R02TabMask33)))) (.node
-    (.node (.node (.leaf certificateQuadGeo8R02TabMask34) (.leaf
-    certificateQuadGeo8R02TabMask35)) (.node (.leaf certificateQuadGeo8R02TabMask36) (.leaf
-    certificateQuadGeo8R02TabMask37))) (.node (.node (.leaf certificateQuadGeo8R02TabMask38)
-    (.leaf certificateQuadGeo8R02TabMask39)) (.node (.leaf certificateQuadGeo8R02TabMask40)
-    (.leaf certificateQuadGeo8R02TabMask41))))) (.node (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask42) (.leaf certificateQuadGeo8R02TabMask43)) (.node (.leaf
-    certificateQuadGeo8R02TabMask44) (.leaf certificateQuadGeo8R02TabMask45))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask46) (.leaf certificateQuadGeo8R02TabMask47)) (.node
-    (.leaf certificateQuadGeo8R02TabMask48) (.leaf certificateQuadGeo8R02TabMask49)))) (.node
-    (.node (.node (.leaf certificateQuadGeo8R02TabMask50) (.leaf
-    certificateQuadGeo8R02TabMask51)) (.node (.leaf (sunMask%
-    ["4z57/4z109/4000000002z18/2z28/4z46/20000000800000008z80/4z21/"])) (.leaf (sunMask%
-    ["1z27/8z28/1z67/4z29/8z97/"])))) (.node (.node (.leaf
-    0x20000000000000000000000000000400000000000000000000000000000000000000000000) (.leaf 0x0))
-    (.node (.leaf 0x0) (.leaf 0x0))))))) (.node (.node (.node (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask52) (.leaf certificateQuadGeo8R02TabMask53)) (.node (.leaf
-    certificateQuadGeo8R02TabMask54) (.leaf certificateQuadGeo8R02TabMask55))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask56) (.leaf certificateQuadGeo8R02TabMask57)) (.node
-    (.leaf certificateQuadGeo8R02TabMask58) (.leaf certificateQuadGeo8R02TabMask59)))) (.node
-    (.node (.node (.leaf certificateQuadGeo8R02TabMask60) (.leaf
-    certificateQuadGeo8R02TabMask61)) (.node (.leaf certificateQuadGeo8R02TabMask62) (.leaf
-    certificateQuadGeo8R02TabMask63))) (.node (.node (.leaf certificateQuadGeo8R02TabMask64)
-    (.leaf certificateQuadGeo8R02TabMask65)) (.node (.leaf certificateQuadGeo8R02TabMask66)
-    (.leaf certificateQuadGeo8R02TabMask67))))) (.node (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask68) (.leaf certificateQuadGeo8R02TabMask69)) (.node (.leaf
-    certificateQuadGeo8R02TabMask70) (.leaf certificateQuadGeo8R02TabMask71))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask72) (.leaf certificateQuadGeo8R02TabMask73)) (.node
-    (.leaf certificateQuadGeo8R02TabMask74) (.leaf certificateQuadGeo8R02TabMask75)))) (.node
-    (.node (.node (.leaf (sunMask% ["8z32/4z133/2z95/8z173/2z27/4z17/4z23/2z87/4z62/4z15/"]))
-    (.leaf certificateQuadGeo8R02TabMask76)) (.node (.leaf (sunMask%
-    ["1z116/8z104/8z42/4z14/8z64/"])) (.leaf (sunMask% ["4z92/8001z109/"])))) (.node (.node
-    (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))))) (.node (.node (.node (.node
-    (.node (.leaf certificateQuadGeo8R02TabMask77) (.leaf certificateQuadGeo8R02TabMask78))
-    (.node (.leaf certificateQuadGeo8R02TabMask79) (.leaf certificateQuadGeo8R02TabMask80)))
-    (.node (.node (.leaf certificateQuadGeo8R02TabMask81) (.leaf
-    certificateQuadGeo8R02TabMask82)) (.node (.leaf certificateQuadGeo8R02TabMask83) (.leaf
-    certificateQuadGeo8R02TabMask84)))) (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask85) (.leaf certificateQuadGeo8R02TabMask86)) (.node (.leaf
-    certificateQuadGeo8R02TabMask87) (.leaf certificateQuadGeo8R02TabMask88))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask89) (.leaf certificateQuadGeo8R02TabMask90)) (.node
-    (.leaf certificateQuadGeo8R02TabMask91) (.leaf certificateQuadGeo8R02TabMask92))))) (.node
-    (.node (.node (.node (.leaf certificateQuadGeo8R02TabMask93) (.leaf
-    certificateQuadGeo8R02TabMask94)) (.node (.leaf certificateQuadGeo8R02TabMask95) (.leaf
-    certificateQuadGeo8R02TabMask96))) (.node (.node (.leaf certificateQuadGeo8R02TabMask97)
-    (.leaf certificateQuadGeo8R02TabMask98)) (.node (.leaf certificateQuadGeo8R02TabMask99)
-    (.leaf certificateQuadGeo8R02TabMask100)))) (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask101) (.leaf (sunMask%
-    ["1z38/2z17/1z35/8001z58/1z112/1z50/1z92/801z42/4z33/"]))) (.node (.leaf (sunMask%
-    ["2z13/4z70/1z35/1z67/2z18/400002z15/1z62/1010000000200000"])) (.leaf (sunMask%
-    ["8z59/8000004z24/8z24/4z53/"])))) (.node (.node (.leaf
-    0x800000000000000000000000000000000000000000000000000000000000000) (.leaf 0x0)) (.node (.leaf
-    0x0) (.leaf 0x0)))))))) (.node (.node (.node (.node (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask102) (.leaf certificateQuadGeo8R02TabMask103)) (.node (.leaf
-    certificateQuadGeo8R02TabMask104) (.leaf certificateQuadGeo8R02TabMask105))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask106) (.leaf certificateQuadGeo8R02TabMask107)) (.node
-    (.leaf certificateQuadGeo8R02TabMask108) (.leaf certificateQuadGeo8R02TabMask109)))) (.node
-    (.node (.node (.leaf certificateQuadGeo8R02TabMask110) (.leaf
-    certificateQuadGeo8R02TabMask111)) (.node (.leaf certificateQuadGeo8R02TabMask112) (.leaf
-    certificateQuadGeo8R02TabMask113))) (.node (.node (.leaf certificateQuadGeo8R02TabMask114)
-    (.leaf certificateQuadGeo8R02TabMask115)) (.node (.leaf certificateQuadGeo8R02TabMask116)
-    (.leaf certificateQuadGeo8R02TabMask117))))) (.node (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask118) (.leaf certificateQuadGeo8R02TabMask119)) (.node (.leaf
-    certificateQuadGeo8R02TabMask120) (.leaf certificateQuadGeo8R02TabMask121))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask122) (.leaf certificateQuadGeo8R02TabMask123)) (.node
-    (.leaf certificateQuadGeo8R02TabMask124) (.leaf certificateQuadGeo8R02TabMask125)))) (.node
-    (.node (.node (.leaf (sunMask%
-    ["80000004z32/8z90/8z41/802z11/121z138/2z46/1z76/40004z91/1z82/"])) (.leaf (sunMask%
-    ["11z25/4z94/1z11/2z20/2z29/4z23/2z54/2z18/1z16/2z59/"]))) (.node (.leaf (sunMask%
-    ["2z110/208z38/4z71/"])) (.leaf (sunMask% ["8z54/800001z44/8z11/1z17/4z28/"])))) (.node
-    (.node (.leaf (sunMask% ["1z20/8z23/808z56/"])) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf
-    0x0)))))) (.node (.node (.node (.node (.node (.leaf certificateQuadGeo8R02TabMask126) (.leaf
-    certificateQuadGeo8R02TabMask127)) (.node (.leaf certificateQuadGeo8R02TabMask128) (.leaf
-    certificateQuadGeo8R02TabMask129))) (.node (.node (.leaf certificateQuadGeo8R02TabMask130)
-    (.leaf certificateQuadGeo8R02TabMask131)) (.node (.leaf certificateQuadGeo8R02TabMask132)
-    (.leaf certificateQuadGeo8R02TabMask133)))) (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask134) (.leaf certificateQuadGeo8R02TabMask135)) (.node (.leaf
-    certificateQuadGeo8R02TabMask136) (.leaf certificateQuadGeo8R02TabMask137))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask138) (.leaf certificateQuadGeo8R02TabMask139)) (.node
-    (.leaf certificateQuadGeo8R02TabMask140) (.leaf certificateQuadGeo8R02TabMask141))))) (.node
-    (.node (.node (.node (.leaf certificateQuadGeo8R02TabMask142) (.leaf
-    certificateQuadGeo8R02TabMask143)) (.node (.leaf certificateQuadGeo8R02TabMask144) (.leaf
-    certificateQuadGeo8R02TabMask145))) (.node (.node (.leaf certificateQuadGeo8R02TabMask146)
-    (.leaf certificateQuadGeo8R02TabMask147)) (.node (.leaf certificateQuadGeo8R02TabMask148)
-    (.leaf certificateQuadGeo8R02TabMask149)))) (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask150) (.leaf (sunMask%
-    ["2z44/1z20/8z13/1z143/2z43/1z70/5z40/2z19/1z18/8z20/"]))) (.node (.leaf (sunMask%
-    ["2z25/4z51/2z69/80002z72/2z64/2z29/"])) (.leaf (sunMask%
-    ["2z13/800002z22/8z40/8z53/8z97/"])))) (.node (.node (.leaf (sunMask% ["5z79/8z20/"])) (.leaf
-    0x0)) (.node (.leaf 0x0) (.leaf 0x0))))))) (.node (.node (.node (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask151) (.leaf certificateQuadGeo8R02TabMask152)) (.node (.leaf
-    certificateQuadGeo8R02TabMask153) (.leaf certificateQuadGeo8R02TabMask154))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask155) (.leaf certificateQuadGeo8R02TabMask156)) (.node
-    (.leaf certificateQuadGeo8R02TabMask157) (.leaf certificateQuadGeo8R02TabMask158)))) (.node
-    (.node (.node (.leaf certificateQuadGeo8R02TabMask159) (.leaf
-    certificateQuadGeo8R02TabMask160)) (.node (.leaf certificateQuadGeo8R02TabMask161) (.leaf
-    certificateQuadGeo8R02TabMask162))) (.node (.node (.leaf certificateQuadGeo8R02TabMask163)
-    (.leaf certificateQuadGeo8R02TabMask164)) (.node (.leaf certificateQuadGeo8R02TabMask165)
-    (.leaf certificateQuadGeo8R02TabMask166))))) (.node (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask167) (.leaf certificateQuadGeo8R02TabMask168)) (.node (.leaf
-    certificateQuadGeo8R02TabMask169) (.leaf certificateQuadGeo8R02TabMask170))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask171) (.leaf certificateQuadGeo8R02TabMask172)) (.node
-    (.leaf certificateQuadGeo8R02TabMask173) (.leaf (sunMask%
-    ["2z80/4z118/4z84/2z75/2z57/1z24/1z12/4z18/4z93/4z53/2z107/8z70/"]))))) (.node (.node (.node
-    (.leaf (sunMask% ["1z18/8z29/8z23/4z193/10000004z21/1z43/4z14/2z51/cz99/"])) (.leaf (sunMask%
-    ["20002z41/2z41/4z70/10000040001z129/1z17/4z149/8z54/"]))) (.node (.leaf (sunMask%
-    ["400020001z83/100000000800000001z128/8z24/1z39/"])) (.leaf (sunMask%
-    ["2z83/8008z14/2z23/8008z17/10000000"])))) (.node (.node (.leaf (sunMask%
-    ["840004z10/2z70/4z14/"])) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))))) (.node (.node
-    (.node (.node (.node (.leaf certificateQuadGeo8R02TabMask174) (.leaf
-    certificateQuadGeo8R02TabMask175)) (.node (.leaf certificateQuadGeo8R02TabMask176) (.leaf
-    certificateQuadGeo8R02TabMask177))) (.node (.node (.leaf certificateQuadGeo8R02TabMask178)
-    (.leaf certificateQuadGeo8R02TabMask179)) (.node (.leaf certificateQuadGeo8R02TabMask180)
-    (.leaf certificateQuadGeo8R02TabMask181)))) (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask182) (.leaf certificateQuadGeo8R02TabMask183)) (.node (.leaf
-    certificateQuadGeo8R02TabMask184) (.leaf certificateQuadGeo8R02TabMask185))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask186) (.leaf certificateQuadGeo8R02TabMask187)) (.node
-    (.leaf certificateQuadGeo8R02TabMask188) (.leaf certificateQuadGeo8R02TabMask189))))) (.node
-    (.node (.node (.node (.leaf certificateQuadGeo8R02TabMask190) (.leaf
-    certificateQuadGeo8R02TabMask191)) (.node (.leaf certificateQuadGeo8R02TabMask192) (.leaf
-    certificateQuadGeo8R02TabMask193))) (.node (.node (.leaf certificateQuadGeo8R02TabMask194)
-    (.leaf certificateQuadGeo8R02TabMask195)) (.node (.leaf certificateQuadGeo8R02TabMask196)
-    (.leaf certificateQuadGeo8R02TabMask197)))) (.node (.node (.node (.leaf (sunMask%
-    ["2z175/2z97/4z22/2z24/40000000002z168/"])) (.leaf (sunMask% ["2z39/2z233/1z142/4z58/"])))
-    (.node (.leaf (sunMask% ["4z20/4z131/2z206/8z10/200000"])) (.leaf (sunMask%
-    ["4z43/8z39/4z85/8004z58/"])))) (.node (.node (.leaf (sunMask% ["8000000408z29/8z56/"]))
-    (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))))))))) (.node (.node (.node (.node (.node (.node
-    (.node (.node (.leaf certificateQuadGeo8R02TabMask198) (.leaf
-    certificateQuadGeo8R02TabMask199)) (.node (.leaf certificateQuadGeo8R02TabMask200) (.leaf
-    certificateQuadGeo8R02TabMask201))) (.node (.node (.leaf certificateQuadGeo8R02TabMask202)
-    (.leaf certificateQuadGeo8R02TabMask203)) (.node (.leaf certificateQuadGeo8R02TabMask204)
-    (.leaf certificateQuadGeo8R02TabMask205)))) (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask206) (.leaf certificateQuadGeo8R02TabMask207)) (.node (.leaf
-    certificateQuadGeo8R02TabMask208) (.leaf certificateQuadGeo8R02TabMask209))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask210) (.leaf certificateQuadGeo8R02TabMask211)) (.node
-    (.leaf certificateQuadGeo8R02TabMask212) (.leaf certificateQuadGeo8R02TabMask213))))) (.node
-    (.node (.node (.node (.leaf certificateQuadGeo8R02TabMask214) (.leaf
-    certificateQuadGeo8R02TabMask215)) (.node (.leaf certificateQuadGeo8R02TabMask216) (.leaf
-    certificateQuadGeo8R02TabMask217))) (.node (.node (.leaf (sunMask%
-    ["2z190/8z118/1z236/5z48/4z255/1z181/1000000002z78/8400004z72/"])) (.leaf
-    certificateQuadGeo8R02TabMask218)) (.node (.leaf certificateQuadGeo8R02TabMask219) (.leaf
-    certificateQuadGeo8R02TabMask220)))) (.node (.node (.node (.leaf (sunMask%
-    ["2z48/4z161/2z93/1z29/2z235/1z29/10000000008z42/"])) (.leaf (sunMask%
-    ["1z52/1z120/1z130/1002z32/4z85/1000001z25/808z24/4z23/"]))) (.node (.leaf (sunMask%
-    ["4z160/4z16/2z151/"])) (.leaf (sunMask% ["8z179/10000000"])))) (.node (.node (.leaf
-    0x20000000000000000000000000000000000000000000000000000000000000000000000000) (.leaf 0x0))
-    (.node (.leaf 0x0) (.leaf 0x0)))))) (.node (.node (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask221) (.leaf certificateQuadGeo8R02TabMask222)) (.node (.leaf
-    certificateQuadGeo8R02TabMask223) (.leaf certificateQuadGeo8R02TabMask224))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask225) (.leaf certificateQuadGeo8R02TabMask226)) (.node
-    (.leaf certificateQuadGeo8R02TabMask227) (.leaf certificateQuadGeo8R02TabMask228)))) (.node
-    (.node (.node (.leaf certificateQuadGeo8R02TabMask229) (.leaf
-    certificateQuadGeo8R02TabMask230)) (.node (.leaf certificateQuadGeo8R02TabMask231) (.leaf
-    certificateQuadGeo8R02TabMask232))) (.node (.node (.leaf certificateQuadGeo8R02TabMask233)
-    (.leaf certificateQuadGeo8R02TabMask234)) (.node (.leaf certificateQuadGeo8R02TabMask235)
-    (.leaf certificateQuadGeo8R02TabMask236))))) (.node (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask237) (.leaf certificateQuadGeo8R02TabMask238)) (.node (.leaf
-    certificateQuadGeo8R02TabMask239) (.leaf certificateQuadGeo8R02TabMask240))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask241) (.leaf certificateQuadGeo8R02TabMask242)) (.node
-    (.leaf certificateQuadGeo8R02TabMask243) (.leaf (sunMask%
-    ["4z53/4000004z226/2z22/220000004z11/2z253/2z25/4z177/"]))))) (.node (.node (.node (.leaf
-    (sunMask% ["2z63/404z70/1z188/1z112/1z14/2z22/4z12/1z74/4z36/4z41/"])) (.leaf (sunMask%
-    ["2000001z16/8z89/1z26/1z21/8z123/2004z12/1z96/1z39/4z36/"]))) (.node (.leaf (sunMask%
-    ["10000002z141/1z22/4z145/8z18/1z23/10"])) (.leaf (sunMask% ["4z117/2z48/80"])))) (.node
-    (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))))))) (.node (.node (.node
-    (.node (.node (.node (.leaf certificateQuadGeo8R02TabMask244) (.leaf
-    certificateQuadGeo8R02TabMask245)) (.node (.leaf certificateQuadGeo8R02TabMask246) (.leaf
-    certificateQuadGeo8R02TabMask247))) (.node (.node (.leaf certificateQuadGeo8R02TabMask248)
-    (.leaf certificateQuadGeo8R02TabMask249)) (.node (.leaf certificateQuadGeo8R02TabMask250)
-    (.leaf certificateQuadGeo8R02TabMask251)))) (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask252) (.leaf certificateQuadGeo8R02TabMask253)) (.node (.leaf
-    certificateQuadGeo8R02TabMask254) (.leaf certificateQuadGeo8R02TabMask255))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask256) (.leaf certificateQuadGeo8R02TabMask257)) (.node
-    (.leaf certificateQuadGeo8R02TabMask258) (.leaf certificateQuadGeo8R02TabMask259))))) (.node
-    (.node (.node (.node (.leaf certificateQuadGeo8R02TabMask260) (.leaf
-    certificateQuadGeo8R02TabMask261)) (.node (.leaf certificateQuadGeo8R02TabMask262) (.leaf
-    certificateQuadGeo8R02TabMask263))) (.node (.node (.leaf certificateQuadGeo8R02TabMask264)
-    (.leaf certificateQuadGeo8R02TabMask265)) (.node (.leaf certificateQuadGeo8R02TabMask266)
-    (.leaf (sunMask% ["1z134/2z134/4z17/20000001z91/1z30/4z28/91z132/8z158/"]))))) (.node (.node
-    (.node (.leaf certificateQuadGeo8R02TabMask267) (.leaf (sunMask%
-    ["2000208z96/1z14/4z162/2z112/1z27/40000000004z23/"]))) (.node (.leaf (sunMask%
-    ["40000000010000001z114/1z121/8000004z24/4z17/1z15/"])) (.leaf (sunMask%
-    ["4z14/2z82/8z14/2z15/2z34/80"])))) (.node (.node (.leaf
-    0x20010000000000000004000000000000000000000000020000000) (.leaf 0x0)) (.node (.leaf 0x0)
-    (.leaf 0x0)))))) (.node (.node (.node (.node (.node (.leaf certificateQuadGeo8R02TabMask268)
-    (.leaf certificateQuadGeo8R02TabMask269)) (.node (.leaf certificateQuadGeo8R02TabMask270)
-    (.leaf certificateQuadGeo8R02TabMask271))) (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask272) (.leaf certificateQuadGeo8R02TabMask273)) (.node (.leaf
-    certificateQuadGeo8R02TabMask274) (.leaf certificateQuadGeo8R02TabMask275)))) (.node (.node
-    (.node (.leaf certificateQuadGeo8R02TabMask276) (.leaf certificateQuadGeo8R02TabMask277))
-    (.node (.leaf certificateQuadGeo8R02TabMask278) (.leaf certificateQuadGeo8R02TabMask279)))
-    (.node (.node (.leaf certificateQuadGeo8R02TabMask280) (.leaf
-    certificateQuadGeo8R02TabMask281)) (.node (.leaf certificateQuadGeo8R02TabMask282) (.leaf
-    certificateQuadGeo8R02TabMask283))))) (.node (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask284) (.leaf certificateQuadGeo8R02TabMask285)) (.node (.leaf
-    certificateQuadGeo8R02TabMask286) (.leaf certificateQuadGeo8R02TabMask287))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask288) (.leaf certificateQuadGeo8R02TabMask289)) (.node
-    (.leaf certificateQuadGeo8R02TabMask290) (.leaf (sunMask%
-    ["4z110/1000002z127/2z117/1z40/4z111/2z159/4z17/8z23/1000"]))))) (.node (.node (.node (.leaf
-    (sunMask% ["2z123/2z18/8z22/2z113/2z115/1z57/2z84/1z61/"])) (.leaf (sunMask%
-    ["1000002z13/1z104/24z29/1z113/4z12/4z123/8z50/"]))) (.node (.leaf (sunMask%
-    ["2z26/4z116/1z61/"])) (.leaf (sunMask% ["cz125/8z61/"])))) (.node (.node (.leaf
-    0x800000000000000) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))))))) (.node (.node (.node
-    (.node (.node (.node (.node (.leaf certificateQuadGeo8R02TabMask291) (.leaf
-    certificateQuadGeo8R02TabMask292)) (.node (.leaf certificateQuadGeo8R02TabMask293) (.leaf
-    certificateQuadGeo8R02TabMask294))) (.node (.node (.leaf certificateQuadGeo8R02TabMask295)
-    (.leaf certificateQuadGeo8R02TabMask296)) (.node (.leaf certificateQuadGeo8R02TabMask297)
-    (.leaf certificateQuadGeo8R02TabMask298)))) (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask299) (.leaf certificateQuadGeo8R02TabMask300)) (.node (.leaf
-    certificateQuadGeo8R02TabMask301) (.leaf certificateQuadGeo8R02TabMask302))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask303) (.leaf certificateQuadGeo8R02TabMask304)) (.node
-    (.leaf certificateQuadGeo8R02TabMask305) (.leaf certificateQuadGeo8R02TabMask306))))) (.node
-    (.node (.node (.node (.leaf certificateQuadGeo8R02TabMask307) (.leaf
-    certificateQuadGeo8R02TabMask308)) (.node (.leaf certificateQuadGeo8R02TabMask309) (.leaf
-    certificateQuadGeo8R02TabMask310))) (.node (.node (.leaf certificateQuadGeo8R02TabMask311)
-    (.leaf certificateQuadGeo8R02TabMask312)) (.node (.leaf certificateQuadGeo8R02TabMask313)
-    (.leaf (sunMask% ["408z19/1z112/1z138/1z123/4000004z134/2z10/1z16/az15/4z159/"]))))) (.node
-    (.node (.node (.leaf (sunMask% ["4z14/28z128/1z157/4z137/1z117/4z30/4z22/"])) (.leaf
-    (sunMask% ["4z138/1z173/2z14/2z122/2z18/4z21/"]))) (.node (.leaf (sunMask%
-    ["1z44/44z261/102z12/4z21/"])) (.leaf (sunMask% ["1z143/4z20/804z28/"])))) (.node (.node
-    (.leaf 0x40000000000000020000000) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))))) (.node
-    (.node (.node (.node (.node (.leaf certificateQuadGeo8R02TabMask314) (.leaf
-    certificateQuadGeo8R02TabMask315)) (.node (.leaf certificateQuadGeo8R02TabMask316) (.leaf
-    certificateQuadGeo8R02TabMask317))) (.node (.node (.leaf certificateQuadGeo8R02TabMask318)
-    (.leaf certificateQuadGeo8R02TabMask319)) (.node (.leaf certificateQuadGeo8R02TabMask320)
-    (.leaf certificateQuadGeo8R02TabMask321)))) (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask322) (.leaf certificateQuadGeo8R02TabMask323)) (.node (.leaf
-    certificateQuadGeo8R02TabMask324) (.leaf certificateQuadGeo8R02TabMask325))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask326) (.leaf certificateQuadGeo8R02TabMask327)) (.node
-    (.leaf certificateQuadGeo8R02TabMask328) (.leaf certificateQuadGeo8R02TabMask329))))) (.node
-    (.node (.node (.node (.leaf certificateQuadGeo8R02TabMask330) (.leaf
-    certificateQuadGeo8R02TabMask331)) (.node (.leaf certificateQuadGeo8R02TabMask332) (.leaf
-    certificateQuadGeo8R02TabMask333))) (.node (.node (.leaf certificateQuadGeo8R02TabMask334)
-    (.leaf certificateQuadGeo8R02TabMask335)) (.node (.leaf certificateQuadGeo8R02TabMask336)
-    (.leaf (sunMask% ["4z145/8z127/8z15/2z108/40000001z127/20000004z190/"]))))) (.node (.node
-    (.node (.leaf (sunMask% ["8z20/1z29/2z394/4z172/4z15/"])) (.leaf (sunMask%
-    ["20002z19/az260/2z155/2z21/8000100000000"]))) (.node (.leaf (sunMask%
-    ["4z143/8z111/102z18/4z15/"])) (.leaf 0x80080000000000000000000000000))) (.node (.node (.leaf
-    0x800000000000000000000) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))))))) (.node (.node
-    (.node (.node (.node (.node (.leaf certificateQuadGeo8R02TabMask337) (.leaf
-    certificateQuadGeo8R02TabMask338)) (.node (.leaf certificateQuadGeo8R02TabMask339) (.leaf
-    certificateQuadGeo8R02TabMask340))) (.node (.node (.leaf certificateQuadGeo8R02TabMask341)
-    (.leaf certificateQuadGeo8R02TabMask342)) (.node (.leaf certificateQuadGeo8R02TabMask343)
-    (.leaf certificateQuadGeo8R02TabMask344)))) (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask345) (.leaf certificateQuadGeo8R02TabMask346)) (.node (.leaf
-    certificateQuadGeo8R02TabMask347) (.leaf certificateQuadGeo8R02TabMask348))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask349) (.leaf certificateQuadGeo8R02TabMask350)) (.node
-    (.leaf certificateQuadGeo8R02TabMask351) (.leaf certificateQuadGeo8R02TabMask352))))) (.node
-    (.node (.node (.node (.leaf (sunMask% ["1z246/2z149/1z20/100008z687/8z39/8z384/1z195/"]))
-    (.leaf certificateQuadGeo8R02TabMask353)) (.node (.leaf certificateQuadGeo8R02TabMask354)
-    (.leaf (sunMask% ["8z140/2002z146/4z296/4z101/1z312/4z15/4z148/1z107/1z39/"])))) (.node
-    (.node (.leaf (sunMask% ["2z158/2z143/8z280/4z274/14z178/1z127/2z19/"])) (.leaf (sunMask%
-    ["8z151/1z132/4z17/40008z11/8z98/1z36/1z147/1z266/2z29/"]))) (.node (.leaf (sunMask%
-    ["80008z140/2042z400/1z298/10000000006z29/"])) (.leaf (sunMask%
-    ["1z164/2z128/8z112/1z11/4z166/4z159/"]))))) (.node (.node (.node (.leaf (sunMask%
-    ["8z281/8z338/"])) (.leaf (sunMask% ["1080018z303/1z147/"]))) (.node (.leaf (sunMask%
-    ["4z107/2z18/2z130/804z33/"])) (.leaf (sunMask% ["8z144/2042000004z13/"])))) (.node (.node
-    (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))))) (.node (.node (.node (.node
-    (.node (.leaf certificateQuadGeo8R02TabMask355) (.leaf certificateQuadGeo8R02TabMask356))
-    (.node (.leaf certificateQuadGeo8R02TabMask357) (.leaf certificateQuadGeo8R02TabMask358)))
-    (.node (.node (.leaf certificateQuadGeo8R02TabMask359) (.leaf
-    certificateQuadGeo8R02TabMask360)) (.node (.leaf certificateQuadGeo8R02TabMask361) (.leaf
-    certificateQuadGeo8R02TabMask362)))) (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask363) (.leaf certificateQuadGeo8R02TabMask364)) (.node (.leaf
-    certificateQuadGeo8R02TabMask365) (.leaf certificateQuadGeo8R02TabMask366))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask367) (.leaf certificateQuadGeo8R02TabMask368)) (.node
-    (.leaf certificateQuadGeo8R02TabMask369) (.leaf certificateQuadGeo8R02TabMask370))))) (.node
-    (.node (.node (.node (.leaf certificateQuadGeo8R02TabMask371) (.leaf
-    certificateQuadGeo8R02TabMask372)) (.node (.leaf certificateQuadGeo8R02TabMask373) (.leaf
-    (sunMask% ["2z151/82z151/4z126/8z19/2z104/2z156/1z128/1z141/8z21/2z134/2z32/"])))) (.node
-    (.node (.leaf (sunMask% ["2z394/1z27/1z108/80000000002z22/20008z107/4z45/"])) (.leaf
-    (sunMask% ["1z159/8z129/40080000000002z127/4z155/2000008z14/1z148/"]))) (.node (.leaf
-    (sunMask% ["8z270/4z151/8z127/4z37/4z102/80002z21/8z18/2z114/10002z12/8z12/"])) (.leaf
-    (sunMask% ["1z17/8z131/1z26/2z111/1z163/10000010000404z115/8z17/204z155/"]))))) (.node (.node
-    (.node (.leaf (sunMask% ["8z423/4z135/4z35/"])) (.leaf (sunMask%
-    ["80008z11/1z119/8z23/8z108/2z19/8z127/4z32/"]))) (.node (.leaf (sunMask%
-    ["2z23/2z256/1z38/"])) (.leaf 0x20020000000000040000000))) (.node (.node (.leaf 0x0) (.leaf
-    0x0)) (.node (.leaf 0x0) (.leaf 0x0)))))))))) (.node (.node (.node (.node (.node (.node
-    (.node (.node (.node (.leaf certificateQuadGeo8R02TabMask374) (.leaf
-    certificateQuadGeo8R02TabMask375)) (.node (.leaf certificateQuadGeo8R02TabMask376) (.leaf
-    certificateQuadGeo8R02TabMask377))) (.node (.node (.leaf certificateQuadGeo8R02TabMask378)
-    (.leaf certificateQuadGeo8R02TabMask379)) (.node (.leaf certificateQuadGeo8R02TabMask380)
-    (.leaf certificateQuadGeo8R02TabMask381)))) (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask382) (.leaf certificateQuadGeo8R02TabMask383)) (.node (.leaf
-    certificateQuadGeo8R02TabMask384) (.leaf certificateQuadGeo8R02TabMask385))) (.node (.node
-    (.leaf certificateQuadGeo8R02TabMask386) (.leaf certificateQuadGeo8R02TabMask387)) (.node
-    (.leaf certificateQuadGeo8R02TabMask388) (.leaf certificateQuadGeo8R02TabMask389))))) (.node
-    (.node (.node (.node (.leaf certificateQuadGeo8R02TabMask390) (.leaf
-    certificateQuadGeo8R02TabMask391)) (.node (.leaf certificateQuadGeo8R02TabMask392) (.leaf
-    certificateQuadGeo8R02TabMask393))) (.node (.node (.leaf certificateQuadGeo8R02TabMask394)
-    (.leaf (sunMask% ["4z154/108000004z121/2z141/40000008z12/1008z128/2z149/1z137/az163/"])))
-    (.node (.leaf (sunMask% ["2z25/4z140/1000001z115/4z162/1z265/2z17/8z12/4z112/8z31/"])) (.leaf
-    (sunMask% ["2z10/2z131/4z173/2z135/4z14/4"]))))) (.node (.node (.node (.leaf (sunMask%
-    ["1z122/8z320/"])) (.leaf (sunMask% ["2z453/"]))) (.node (.leaf 0x20004000000000000000000040)
-    (.leaf 0x0))) (.node (.node (.leaf 0x40000000000000000000000) (.leaf 0x0)) (.node (.leaf 0x0)
-    (.leaf 0x0)))))) (.node (.node (.node (.node (.node (.leaf certificateQuadGeo8R02TabMask395)
-    (.leaf certificateQuadGeo8R02TabMask396)) (.node (.leaf certificateQuadGeo8R02TabMask397)
-    (.leaf certificateQuadGeo8R02TabMask398))) (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask399) (.leaf certificateQuadGeo8R02TabMask400)) (.node (.leaf
-    certificateQuadGeo8R02TabMask401) (.leaf certificateQuadGeo8R02TabMask402)))) (.node (.node
-    (.node (.leaf certificateQuadGeo8R02TabMask403) (.leaf certificateQuadGeo8R02TabMask404))
-    (.node (.leaf certificateQuadGeo8R02TabMask405) (.leaf certificateQuadGeo8R02TabMask406)))
-    (.node (.node (.leaf certificateQuadGeo8R02TabMask407) (.leaf
-    certificateQuadGeo8R02TabMask408)) (.node (.leaf certificateQuadGeo8R02TabMask409) (.leaf
-    certificateQuadGeo8R02TabMask410))))) (.node (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask411) (.leaf (sunMask%
-    ["4z296/4z150/4z155/1z401/4z15/8z10/1z118/400001z151/8z162/"]))) (.node (.leaf (sunMask%
-    ["8z132/2000000001z146/404001z854/1z170/"])) (.leaf certificateQuadGeo8R02TabMask412)))
-    (.node (.node (.leaf (sunMask% ["4z20/6z110/2z24/80002z128/8z19/1z136/4z425/2z137/2z19/"]))
-    (.leaf (sunMask% ["8z159/2z17/2z124/8z141/10000000001z141/8z128/1z146/8z26/"]))) (.node
-    (.leaf (sunMask% ["20261z278/1z145/4z130/4z18/22z144/"])) (.leaf (sunMask%
-    ["1z119/10000000008z145/20000000002z441/"]))))) (.node (.node (.node (.leaf (sunMask%
-    ["2z151/2z267/4z166/"])) (.leaf (sunMask% ["20002z272/2z157/4z20/"]))) (.node (.leaf
-    0x820000000000000000000000000000000020) (.leaf 0x80000800000000000000000000000a0))) (.node
-    (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))))))) (.node (.node (.node
-    (.node (.node (.node (.leaf certificateQuadGeo8R02TabMask413) (.leaf
-    certificateQuadGeo8R02TabMask414)) (.node (.leaf certificateQuadGeo8R02TabMask415) (.leaf
-    certificateQuadGeo8R02TabMask416))) (.node (.node (.leaf certificateQuadGeo8R02TabMask417)
-    (.leaf certificateQuadGeo8R02TabMask418)) (.node (.leaf certificateQuadGeo8R02TabMask419)
-    (.leaf certificateQuadGeo8R02TabMask420)))) (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask421) (.leaf certificateQuadGeo8R02TabMask422)) (.node (.leaf
-    (sunMask% ["4z292/41z129/4z459/4z699/4z10/9z564/40000004z13/"])) (.leaf
-    certificateQuadGeo8R02TabMask423))) (.node (.node (.leaf certificateQuadGeo8R02TabMask424)
-    (.leaf certificateQuadGeo8R02TabMask425)) (.node (.leaf certificateQuadGeo8R02TabMask426)
-    (.leaf (sunMask% ["1z11/1z129/400000008000002z290/1z289/2z140/8z148/8z435/"])))))) (.node
-    (.node (.node (.node (.leaf (sunMask% ["4z276/4z288/2z592/1z123/1z10/1z301/20"])) (.leaf
-    (sunMask% ["4z301/400000001z412/4000004z157/1z123/1z19/1z294/"]))) (.node (.leaf (sunMask%
-    ["6z294/1z130/4z12/80000001z289/1z266/8z13/4z13/"])) (.leaf (sunMask%
-    ["2z146/4z277/1z146/2z445/8z153/"])))) (.node (.node (.leaf (sunMask%
-    ["2002z151/808z147/2z132/1z143/8z148/1z133/4z165/"])) (.leaf (sunMask%
-    ["4z437/404z139/400000009z144/1z158/1z144/"]))) (.node (.leaf (sunMask%
-    ["8z143/20001z149/8z128/44004z137/104z144/2z163/4000"])) (.leaf (sunMask%
-    ["1z427/4z307/4800"]))))) (.node (.node (.node (.leaf (sunMask% ["1z165/1z438/"])) (.leaf
-    (sunMask% ["1z433/"]))) (.node (.leaf 0x0) (.leaf (sunMask% ["80000004z151/4z13/"])))) (.node
-    (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))))) (.node (.node (.node
-    (.node (.node (.leaf certificateQuadGeo8R02TabMask427) (.leaf
-    certificateQuadGeo8R02TabMask428)) (.node (.leaf certificateQuadGeo8R02TabMask429) (.leaf
-    certificateQuadGeo8R02TabMask430))) (.node (.node (.leaf (sunMask%
-    ["1z431/4z272/4z582/1z587/8z410/4z720/4z286/2z21/5z136/20000000"])) (.leaf
-    certificateQuadGeo8R02TabMask431)) (.node (.leaf certificateQuadGeo8R02TabMask432) (.leaf
-    (sunMask% ["4z158/8z139/8z134/4z283/1z1028/8z560/80000008z282/8z296/200000"]))))) (.node
-    (.node (.node (.leaf (sunMask% ["10002z134/2z143/1z442/101z862/1z576/8z142/8z146/"])) (.leaf
-    certificateQuadGeo8R02TabMask433)) (.node (.leaf certificateQuadGeo8R02TabMask434) (.leaf
-    (sunMask% ["104z139/202z137/4z728/2z849/8000004z296/"])))) (.node (.node (.leaf (sunMask%
-    ["1z137/200000001z716/1z572/2z290/4z281/10001z279/8z18/"])) (.leaf (sunMask%
-    ["2z712/2z134/8z156/2z132/8z12/8z141/1z142/20000"]))) (.node (.leaf
-    certificateQuadGeo8R02TabMask435) (.leaf (sunMask%
-    ["8z140/4z136/5z306/2z131/2z423/40000000001z283/9z287/8z14/"])))))) (.node (.node (.node
-    (.node (.leaf (sunMask% ["4z270/1z871/80000002z295/"])) (.leaf (sunMask%
-    ["4z157/8z140/4z145/4z280/8z150/1z431/1z279/4z18/"]))) (.node (.leaf (sunMask%
-    ["8000004z135/201z282/20200008z430/1z141/1000002z147/8z282/20000000"])) (.leaf (sunMask%
-    ["2z289/40008z289/1z144/10000000001z128/4z18/"])))) (.node (.node (.leaf (sunMask%
-    ["4z21/1z123/4z729/1z283/8z14/"])) (.leaf (sunMask% ["4z284/800008z282/1z11/8z290/"])))
-    (.node (.leaf (sunMask% ["2z143/4z573/1z157/"])) (.leaf (sunMask% ["6z141/8z282/8z302/"])))))
-    (.node (.node (.node (.leaf (sunMask% ["8z423/200000002z158/"])) (.leaf (sunMask%
-    ["1z147/"]))) (.node (.leaf (sunMask% ["81z143/3z157/"])) (.leaf (sunMask%
-    ["1z141/40000000"])))) (.node (.node (.leaf 0x800000020000000) (.leaf 0x0)) (.node (.leaf
-    0x0) (.leaf 0x0)))))))) (.node (.node (.node (.node (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask436) (.leaf certificateQuadGeo8R02TabMask437)) (.node (.leaf
-    certificateQuadGeo8R02TabMask438) (.leaf certificateQuadGeo8R02TabMask439))) (.node (.node
-    (.leaf (sunMask% ["4z580/4z434/402z135/2z1007/2z442/2z129/2z737/"])) (.leaf
-    certificateQuadGeo8R02TabMask440)) (.node (.leaf certificateQuadGeo8R02TabMask441) (.leaf
-    certificateQuadGeo8R02TabMask442)))) (.node (.node (.node (.leaf (sunMask%
-    ["2z425/1402z279/2z441/81z708/az1021/4"])) (.leaf (sunMask%
-    ["1z136/4z288/4z143/4000000090002z566/4z285/3z582/1z151/"]))) (.node (.leaf
-    certificateQuadGeo8R02TabMask443) (.leaf (sunMask%
-    ["8z287/20000004z149/2z285/10101z144/6z283/8z426/1z138/8z148/8z153/"])))) (.node (.node
-    (.leaf (sunMask% ["1z1284/4z151/42z129/2z11/8z422/1z302/"])) (.leaf (sunMask%
-    ["2z288/4z575/400000000010045z132/4z433/4z145/1z296/"]))) (.node (.leaf (sunMask%
-    ["4z144/1z158/2z860/2z570/9z288/10000010"])) (.leaf (sunMask%
-    ["1z145/1z439/2z713/9z153/"])))))) (.node (.node (.node (.node (.leaf (sunMask%
-    ["2z723/2z417/8z152/1z296/"])) (.leaf (sunMask%
-    ["1z444/4z129/4z12/1z419/4z287/8z14/4z128/4z15/"]))) (.node (.leaf (sunMask%
-    ["1z148/2z417/2z147/1z441/4z136/10000004"])) (.leaf (sunMask%
-    ["86z149/2z429/2z428/4z11/4"])))) (.node (.node (.leaf (sunMask%
-    ["1z288/1z418/10001z285/4000000010000000"])) (.leaf (sunMask% ["1z580/"]))) (.node (.leaf
-    (sunMask% ["4z575/1z294/2000000000"])) (.leaf (sunMask% ["1z132/1001z149/2z151/"]))))) (.node
-    (.node (.node (.leaf (sunMask% ["1002z150/"])) (.leaf (sunMask% ["1z286/2z150/"]))) (.node
-    (.leaf (sunMask% ["4z146/2z151/"])) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0))
-    (.node (.leaf 0x0) (.leaf 0x0)))))) (.node (.node (.node (.node (.node (.leaf
-    certificateQuadGeo8R02TabMask444) (.leaf certificateQuadGeo8R02TabMask445)) (.node (.leaf
-    (sunMask% ["8z136/1z295/8z431/8z431/8z1002/1z143/1009z1012/"])) (.leaf
-    certificateQuadGeo8R02TabMask446))) (.node (.node (.leaf (sunMask%
-    ["408z148/8z137/1z291/1z289/8z136/4z291/1z146/808z279/4z1013/8z148/"])) (.leaf (sunMask%
-    ["18z429/8z284/1z147/101z1148/9z148/"]))) (.node (.leaf certificateQuadGeo8R02TabMask447)
-    (.leaf (sunMask% ["8z857/4z438/8z282/1z146/8z431/8z281/100000008z290/"]))))) (.node (.node
-    (.node (.leaf certificateQuadGeo8R02TabMask448) (.leaf (sunMask%
-    ["8z575/4z144/1002z1442/800"]))) (.node (.leaf (sunMask% ["8z422/4z1019/"])) (.leaf (sunMask%
-    ["800000001z277/4z288/1z151/8z142/1z286/8z1012/"])))) (.node (.node (.leaf (sunMask%
-    ["1z150/8z141/8z148/"])) (.leaf (sunMask% ["401z146/808z861/8z283/2z147/808z146/"]))) (.node
-    (.leaf (sunMask% ["8z137/1z146/1z140/2z143/1z578/4z580/810"])) (.leaf (sunMask%
-    ["2001z284/1z433/4z582/80"])))))) (.node (.node (.node (.node (.leaf (sunMask%
-    ["2z282/1z720/1z441/"])) (.leaf (sunMask% ["1z278/100100004z423/104z149/2z285/8z145/800"])))
-    (.node (.leaf (sunMask% ["8z144/"])) (.leaf (sunMask% ["2z422/1z143/1z294/1008z143/8"]))))
-    (.node (.node (.leaf (sunMask% ["2z425/1z575/10000808"])) (.leaf (sunMask% ["2z718/800"])))
-    (.node (.leaf (sunMask% ["2z140/8z431/808z146/"])) (.leaf 0x0)))) (.node (.node (.node (.leaf
-    0x0) (.leaf (sunMask% ["8z153/"]))) (.node (.leaf (sunMask% ["4z290/10"])) (.leaf (sunMask%
-    ["1z141/40000080"])))) (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf
-    0x0))))))) (.node (.node (.node (.node (.node (.node (.leaf (sunMask%
-    ["2z288/4z1295/1z1435/2z868/"])) (.leaf (sunMask% ["1z284/40001z426/2002z1294/2z723/"])))
-    (.node (.leaf (sunMask% ["1z1007/1z290/1z1291/8z1012/"])) (.leaf (sunMask%
-    ["8z288/4z1439/21z434/"])))) (.node (.node (.leaf (sunMask% ["4z143/4z1291/8z718/2z725/"]))
-    (.leaf (sunMask% ["2z144/4z1007/4z139/8z575/1z144/2z1011/"]))) (.node (.leaf (sunMask%
-    ["42z432/4z1582/4z141/4z867/"])) (.leaf (sunMask% ["a0004z716/4z429/2z576/6z577/8z290/"])))))
-    (.node (.node (.node (.leaf (sunMask% ["8z1295/8z148/"])) (.leaf (sunMask%
-    ["4z433/2z435/"]))) (.node (.leaf (sunMask% ["1z146/2z433/4z859/404z1010/"])) (.leaf
-    (sunMask% ["1z291/4z715/8z1012/"])))) (.node (.node (.leaf (sunMask% ["4z1002/2z725/"]))
-    (.leaf (sunMask% ["4z284/80004z285/8z431/4z861/8z148/"]))) (.node (.leaf (sunMask%
-    ["4z867/"])) (.leaf (sunMask% ["1z143/4z288/"])))))) (.node (.node (.node (.node (.leaf 0x0)
-    (.leaf (sunMask% ["1z286/1z288/1z718/8z148/"]))) (.node (.leaf (sunMask% ["8z290/"])) (.leaf
-    (sunMask% ["2z428/1z580/"])))) (.node (.node (.leaf (sunMask% ["46z1007/10"])) (.leaf
-    (sunMask% ["8z867/"]))) (.node (.leaf 0x0) (.leaf 0x0)))) (.node (.node (.node (.leaf 0x0)
-    (.leaf (sunMask% ["8z435/"]))) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0)
-    (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))))) (.node (.node (.node (.node (.node (.leaf
-    0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0))
-    (.node (.leaf 0x0) (.leaf 0x0)))) (.node (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf
-    0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))))
-    (.node (.node (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node
-    (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))) (.node (.node (.node (.leaf
-    0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0))
-    (.node (.leaf 0x0) (.leaf 0x0))))))))) (.node (.node (.node (.node (.node (.node (.node
-    (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0)
-    (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))) (.node (.node (.node (.leaf 0x0) (.leaf 0x0))
-    (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0)
-    (.leaf 0x0))))) (.node (.node (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0)
-    (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))) (.node
-    (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf
-    0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))))) (.node (.node (.node (.node (.node
-    (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf
-    0x0)) (.node (.leaf 0x0) (.leaf 0x0)))) (.node (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node
-    (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf
-    0x0))))) (.node (.node (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf
-    0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))) (.node (.node
-    (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0)
-    (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))))))) (.node (.node (.node (.node (.node (.node
-    (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf
-    0x0)) (.node (.leaf 0x0) (.leaf 0x0)))) (.node (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node
-    (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf
-    0x0))))) (.node (.node (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf
-    0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))) (.node (.node
-    (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0)
-    (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))))) (.node (.node (.node (.node (.node (.leaf
-    0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0))
-    (.node (.leaf 0x0) (.leaf 0x0)))) (.node (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf
-    0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))))
-    (.node (.node (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node
-    (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))) (.node (.node (.node (.leaf
-    0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0))
-    (.node (.leaf 0x0) (.leaf 0x0)))))))) (.node (.node (.node (.node (.node (.node (.node (.leaf
-    0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0))
-    (.node (.leaf 0x0) (.leaf 0x0)))) (.node (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf
-    0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))))
-    (.node (.node (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node
-    (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))) (.node (.node (.node (.leaf
-    0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0))
-    (.node (.leaf 0x0) (.leaf 0x0)))))) (.node (.node (.node (.node (.node (.leaf 0x0) (.leaf
-    0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf
-    0x0) (.leaf 0x0)))) (.node (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf
-    0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))))) (.node
-    (.node (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node
-    (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))) (.node (.node (.node (.leaf 0x0)
-    (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node
-    (.leaf 0x0) (.leaf 0x0))))))) (.node (.node (.node (.node (.node (.node (.leaf 0x0) (.leaf
-    0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf
-    0x0) (.leaf 0x0)))) (.node (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf
-    0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))))) (.node
-    (.node (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node
-    (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))) (.node (.node (.node (.leaf 0x0)
-    (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node
-    (.leaf 0x0) (.leaf 0x0)))))) (.node (.node (.node (.node (.node (.leaf 0x0) (.leaf 0x0))
-    (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0)
-    (.leaf 0x0)))) (.node (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))
-    (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))))) (.node (.node
-    (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf
-    0x0) (.leaf 0x0)) (.node (.leaf 0x0) (.leaf 0x0)))) (.node (.node (.node (.leaf 0x0) (.leaf
-    0x0)) (.node (.leaf 0x0) (.leaf 0x0))) (.node (.node (.leaf 0x0) (.leaf 0x0)) (.node (.leaf
-    0x0) (.leaf 0x0)))))))))))
+noncomputable abbrev geo_flag_part_0000 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask0)
+noncomputable abbrev geo_flag_part_0001 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask1)
+noncomputable abbrev geo_flag_part_0002 : BTree Nat := (.node geo_flag_part_0000 geo_flag_part_0001)
+noncomputable abbrev geo_flag_part_0003 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask2)
+noncomputable abbrev geo_flag_part_0004 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask3)
+noncomputable abbrev geo_flag_part_0005 : BTree Nat := (.node geo_flag_part_0003 geo_flag_part_0004)
+noncomputable abbrev geo_flag_part_0006 : BTree Nat := (.node geo_flag_part_0002 geo_flag_part_0005)
+noncomputable abbrev geo_flag_part_0007 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask4)
+noncomputable abbrev geo_flag_part_0008 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask5)
+noncomputable abbrev geo_flag_part_0009 : BTree Nat := (.node geo_flag_part_0007 geo_flag_part_0008)
+noncomputable abbrev geo_flag_part_0010 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask6)
+noncomputable abbrev geo_flag_part_0011 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask7)
+noncomputable abbrev geo_flag_part_0012 : BTree Nat := (.node geo_flag_part_0010 geo_flag_part_0011)
+noncomputable abbrev geo_flag_part_0013 : BTree Nat := (.node geo_flag_part_0009 geo_flag_part_0012)
+noncomputable abbrev geo_flag_part_0014 : BTree Nat := (.node geo_flag_part_0006 geo_flag_part_0013)
+noncomputable abbrev geo_flag_part_0015 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask8)
+noncomputable abbrev geo_flag_part_0016 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask9)
+noncomputable abbrev geo_flag_part_0017 : BTree Nat := (.node geo_flag_part_0015 geo_flag_part_0016)
+noncomputable abbrev geo_flag_part_0018 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask10)
+noncomputable abbrev geo_flag_part_0019 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask11)
+noncomputable abbrev geo_flag_part_0020 : BTree Nat := (.node geo_flag_part_0018 geo_flag_part_0019)
+noncomputable abbrev geo_flag_part_0021 : BTree Nat := (.node geo_flag_part_0017 geo_flag_part_0020)
+noncomputable abbrev geo_flag_part_0022 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask12)
+noncomputable abbrev geo_flag_part_0023 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask13)
+noncomputable abbrev geo_flag_part_0024 : BTree Nat := (.node geo_flag_part_0022 geo_flag_part_0023)
+noncomputable abbrev geo_flag_part_0025 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask14)
+noncomputable abbrev geo_flag_part_0026 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask15)
+noncomputable abbrev geo_flag_part_0027 : BTree Nat := (.node geo_flag_part_0025 geo_flag_part_0026)
+noncomputable abbrev geo_flag_part_0028 : BTree Nat := (.node geo_flag_part_0024 geo_flag_part_0027)
+noncomputable abbrev geo_flag_part_0029 : BTree Nat := (.node geo_flag_part_0021 geo_flag_part_0028)
+noncomputable abbrev geo_flag_part_0030 : BTree Nat := (.node geo_flag_part_0014 geo_flag_part_0029)
+noncomputable abbrev geo_flag_part_0031 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask16)
+noncomputable abbrev geo_flag_part_0032 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask17)
+noncomputable abbrev geo_flag_part_0033 : BTree Nat := (.node geo_flag_part_0031 geo_flag_part_0032)
+noncomputable abbrev geo_flag_part_0034 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask18)
+noncomputable abbrev geo_flag_part_0035 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask19)
+noncomputable abbrev geo_flag_part_0036 : BTree Nat := (.node geo_flag_part_0034 geo_flag_part_0035)
+noncomputable abbrev geo_flag_part_0037 : BTree Nat := (.node geo_flag_part_0033 geo_flag_part_0036)
+noncomputable abbrev geo_flag_part_0038 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask20)
+noncomputable abbrev geo_flag_part_0039 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask21)
+noncomputable abbrev geo_flag_part_0040 : BTree Nat := (.node geo_flag_part_0038 geo_flag_part_0039)
+noncomputable abbrev geo_flag_part_0041 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask22)
+noncomputable abbrev geo_flag_part_0042 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask23)
+noncomputable abbrev geo_flag_part_0043 : BTree Nat := (.node geo_flag_part_0041 geo_flag_part_0042)
+noncomputable abbrev geo_flag_part_0044 : BTree Nat := (.node geo_flag_part_0040 geo_flag_part_0043)
+noncomputable abbrev geo_flag_part_0045 : BTree Nat := (.node geo_flag_part_0037 geo_flag_part_0044)
+noncomputable abbrev geo_flag_part_0046 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask24)
+noncomputable abbrev geo_flag_part_0047 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask25)
+noncomputable abbrev geo_flag_part_0048 : BTree Nat := (.node geo_flag_part_0046 geo_flag_part_0047)
+noncomputable abbrev geo_flag_part_0049 : BTree Nat := (.leaf (sunMask%
+    ["4z179/2002z12/8z19/1z56/8z19/"]))
+noncomputable abbrev geo_flag_part_0050 : BTree Nat := (.leaf (sunMask%
+    ["8z122/2002z47/8z53/40000000"]))
+noncomputable abbrev geo_flag_part_0051 : BTree Nat := (.node geo_flag_part_0049 geo_flag_part_0050)
+noncomputable abbrev geo_flag_part_0052 : BTree Nat := (.node geo_flag_part_0048 geo_flag_part_0051)
+noncomputable abbrev geo_flag_part_0053 : BTree Nat := (.leaf (sunMask% ["8z38/8z56/"]))
+noncomputable abbrev geo_flag_part_0054 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0055 : BTree Nat := (.node geo_flag_part_0053 geo_flag_part_0054)
+noncomputable abbrev geo_flag_part_0056 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0057 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0058 : BTree Nat := (.node geo_flag_part_0056 geo_flag_part_0057)
+noncomputable abbrev geo_flag_part_0059 : BTree Nat := (.node geo_flag_part_0055 geo_flag_part_0058)
+noncomputable abbrev geo_flag_part_0060 : BTree Nat := (.node geo_flag_part_0052 geo_flag_part_0059)
+noncomputable abbrev geo_flag_part_0061 : BTree Nat := (.node geo_flag_part_0045 geo_flag_part_0060)
+noncomputable abbrev geo_flag_part_0062 : BTree Nat := (.node geo_flag_part_0030 geo_flag_part_0061)
+noncomputable abbrev geo_flag_part_0063 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask26)
+noncomputable abbrev geo_flag_part_0064 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask27)
+noncomputable abbrev geo_flag_part_0065 : BTree Nat := (.node geo_flag_part_0063 geo_flag_part_0064)
+noncomputable abbrev geo_flag_part_0066 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask28)
+noncomputable abbrev geo_flag_part_0067 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask29)
+noncomputable abbrev geo_flag_part_0068 : BTree Nat := (.node geo_flag_part_0066 geo_flag_part_0067)
+noncomputable abbrev geo_flag_part_0069 : BTree Nat := (.node geo_flag_part_0065 geo_flag_part_0068)
+noncomputable abbrev geo_flag_part_0070 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask30)
+noncomputable abbrev geo_flag_part_0071 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask31)
+noncomputable abbrev geo_flag_part_0072 : BTree Nat := (.node geo_flag_part_0070 geo_flag_part_0071)
+noncomputable abbrev geo_flag_part_0073 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask32)
+noncomputable abbrev geo_flag_part_0074 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask33)
+noncomputable abbrev geo_flag_part_0075 : BTree Nat := (.node geo_flag_part_0073 geo_flag_part_0074)
+noncomputable abbrev geo_flag_part_0076 : BTree Nat := (.node geo_flag_part_0072 geo_flag_part_0075)
+noncomputable abbrev geo_flag_part_0077 : BTree Nat := (.node geo_flag_part_0069 geo_flag_part_0076)
+noncomputable abbrev geo_flag_part_0078 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask34)
+noncomputable abbrev geo_flag_part_0079 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask35)
+noncomputable abbrev geo_flag_part_0080 : BTree Nat := (.node geo_flag_part_0078 geo_flag_part_0079)
+noncomputable abbrev geo_flag_part_0081 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask36)
+noncomputable abbrev geo_flag_part_0082 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask37)
+noncomputable abbrev geo_flag_part_0083 : BTree Nat := (.node geo_flag_part_0081 geo_flag_part_0082)
+noncomputable abbrev geo_flag_part_0084 : BTree Nat := (.node geo_flag_part_0080 geo_flag_part_0083)
+noncomputable abbrev geo_flag_part_0085 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask38)
+noncomputable abbrev geo_flag_part_0086 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask39)
+noncomputable abbrev geo_flag_part_0087 : BTree Nat := (.node geo_flag_part_0085 geo_flag_part_0086)
+noncomputable abbrev geo_flag_part_0088 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask40)
+noncomputable abbrev geo_flag_part_0089 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask41)
+noncomputable abbrev geo_flag_part_0090 : BTree Nat := (.node geo_flag_part_0088 geo_flag_part_0089)
+noncomputable abbrev geo_flag_part_0091 : BTree Nat := (.node geo_flag_part_0087 geo_flag_part_0090)
+noncomputable abbrev geo_flag_part_0092 : BTree Nat := (.node geo_flag_part_0084 geo_flag_part_0091)
+noncomputable abbrev geo_flag_part_0093 : BTree Nat := (.node geo_flag_part_0077 geo_flag_part_0092)
+noncomputable abbrev geo_flag_part_0094 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask42)
+noncomputable abbrev geo_flag_part_0095 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask43)
+noncomputable abbrev geo_flag_part_0096 : BTree Nat := (.node geo_flag_part_0094 geo_flag_part_0095)
+noncomputable abbrev geo_flag_part_0097 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask44)
+noncomputable abbrev geo_flag_part_0098 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask45)
+noncomputable abbrev geo_flag_part_0099 : BTree Nat := (.node geo_flag_part_0097 geo_flag_part_0098)
+noncomputable abbrev geo_flag_part_0100 : BTree Nat := (.node geo_flag_part_0096 geo_flag_part_0099)
+noncomputable abbrev geo_flag_part_0101 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask46)
+noncomputable abbrev geo_flag_part_0102 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask47)
+noncomputable abbrev geo_flag_part_0103 : BTree Nat := (.node geo_flag_part_0101 geo_flag_part_0102)
+noncomputable abbrev geo_flag_part_0104 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask48)
+noncomputable abbrev geo_flag_part_0105 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask49)
+noncomputable abbrev geo_flag_part_0106 : BTree Nat := (.node geo_flag_part_0104 geo_flag_part_0105)
+noncomputable abbrev geo_flag_part_0107 : BTree Nat := (.node geo_flag_part_0103 geo_flag_part_0106)
+noncomputable abbrev geo_flag_part_0108 : BTree Nat := (.node geo_flag_part_0100 geo_flag_part_0107)
+noncomputable abbrev geo_flag_part_0109 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask50)
+noncomputable abbrev geo_flag_part_0110 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask51)
+noncomputable abbrev geo_flag_part_0111 : BTree Nat := (.node geo_flag_part_0109 geo_flag_part_0110)
+noncomputable abbrev geo_flag_part_0112 : BTree Nat := (.leaf (sunMask%
+    ["4z57/4z109/4000000002z18/2z28/4z46/20000000800000008z80/4z21/"]))
+noncomputable abbrev geo_flag_part_0113 : BTree Nat := (.leaf (sunMask%
+    ["1z27/8z28/1z67/4z29/8z97/"]))
+noncomputable abbrev geo_flag_part_0114 : BTree Nat := (.node geo_flag_part_0112 geo_flag_part_0113)
+noncomputable abbrev geo_flag_part_0115 : BTree Nat := (.node geo_flag_part_0111 geo_flag_part_0114)
+noncomputable abbrev geo_flag_part_0116 : BTree Nat := (.leaf
+    0x20000000000000000000000000000400000000000000000000000000000000000000000000)
+noncomputable abbrev geo_flag_part_0117 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0118 : BTree Nat := (.node geo_flag_part_0116 geo_flag_part_0117)
+noncomputable abbrev geo_flag_part_0119 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0120 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0121 : BTree Nat := (.node geo_flag_part_0119 geo_flag_part_0120)
+noncomputable abbrev geo_flag_part_0122 : BTree Nat := (.node geo_flag_part_0118 geo_flag_part_0121)
+noncomputable abbrev geo_flag_part_0123 : BTree Nat := (.node geo_flag_part_0115 geo_flag_part_0122)
+noncomputable abbrev geo_flag_part_0124 : BTree Nat := (.node geo_flag_part_0108 geo_flag_part_0123)
+noncomputable abbrev geo_flag_part_0125 : BTree Nat := (.node geo_flag_part_0093 geo_flag_part_0124)
+noncomputable abbrev geo_flag_part_0126 : BTree Nat := (.node geo_flag_part_0062 geo_flag_part_0125)
+noncomputable abbrev geo_flag_part_0127 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask52)
+noncomputable abbrev geo_flag_part_0128 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask53)
+noncomputable abbrev geo_flag_part_0129 : BTree Nat := (.node geo_flag_part_0127 geo_flag_part_0128)
+noncomputable abbrev geo_flag_part_0130 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask54)
+noncomputable abbrev geo_flag_part_0131 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask55)
+noncomputable abbrev geo_flag_part_0132 : BTree Nat := (.node geo_flag_part_0130 geo_flag_part_0131)
+noncomputable abbrev geo_flag_part_0133 : BTree Nat := (.node geo_flag_part_0129 geo_flag_part_0132)
+noncomputable abbrev geo_flag_part_0134 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask56)
+noncomputable abbrev geo_flag_part_0135 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask57)
+noncomputable abbrev geo_flag_part_0136 : BTree Nat := (.node geo_flag_part_0134 geo_flag_part_0135)
+noncomputable abbrev geo_flag_part_0137 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask58)
+noncomputable abbrev geo_flag_part_0138 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask59)
+noncomputable abbrev geo_flag_part_0139 : BTree Nat := (.node geo_flag_part_0137 geo_flag_part_0138)
+noncomputable abbrev geo_flag_part_0140 : BTree Nat := (.node geo_flag_part_0136 geo_flag_part_0139)
+noncomputable abbrev geo_flag_part_0141 : BTree Nat := (.node geo_flag_part_0133 geo_flag_part_0140)
+noncomputable abbrev geo_flag_part_0142 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask60)
+noncomputable abbrev geo_flag_part_0143 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask61)
+noncomputable abbrev geo_flag_part_0144 : BTree Nat := (.node geo_flag_part_0142 geo_flag_part_0143)
+noncomputable abbrev geo_flag_part_0145 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask62)
+noncomputable abbrev geo_flag_part_0146 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask63)
+noncomputable abbrev geo_flag_part_0147 : BTree Nat := (.node geo_flag_part_0145 geo_flag_part_0146)
+noncomputable abbrev geo_flag_part_0148 : BTree Nat := (.node geo_flag_part_0144 geo_flag_part_0147)
+noncomputable abbrev geo_flag_part_0149 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask64)
+noncomputable abbrev geo_flag_part_0150 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask65)
+noncomputable abbrev geo_flag_part_0151 : BTree Nat := (.node geo_flag_part_0149 geo_flag_part_0150)
+noncomputable abbrev geo_flag_part_0152 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask66)
+noncomputable abbrev geo_flag_part_0153 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask67)
+noncomputable abbrev geo_flag_part_0154 : BTree Nat := (.node geo_flag_part_0152 geo_flag_part_0153)
+noncomputable abbrev geo_flag_part_0155 : BTree Nat := (.node geo_flag_part_0151 geo_flag_part_0154)
+noncomputable abbrev geo_flag_part_0156 : BTree Nat := (.node geo_flag_part_0148 geo_flag_part_0155)
+noncomputable abbrev geo_flag_part_0157 : BTree Nat := (.node geo_flag_part_0141 geo_flag_part_0156)
+noncomputable abbrev geo_flag_part_0158 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask68)
+noncomputable abbrev geo_flag_part_0159 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask69)
+noncomputable abbrev geo_flag_part_0160 : BTree Nat := (.node geo_flag_part_0158 geo_flag_part_0159)
+noncomputable abbrev geo_flag_part_0161 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask70)
+noncomputable abbrev geo_flag_part_0162 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask71)
+noncomputable abbrev geo_flag_part_0163 : BTree Nat := (.node geo_flag_part_0161 geo_flag_part_0162)
+noncomputable abbrev geo_flag_part_0164 : BTree Nat := (.node geo_flag_part_0160 geo_flag_part_0163)
+noncomputable abbrev geo_flag_part_0165 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask72)
+noncomputable abbrev geo_flag_part_0166 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask73)
+noncomputable abbrev geo_flag_part_0167 : BTree Nat := (.node geo_flag_part_0165 geo_flag_part_0166)
+noncomputable abbrev geo_flag_part_0168 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask74)
+noncomputable abbrev geo_flag_part_0169 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask75)
+noncomputable abbrev geo_flag_part_0170 : BTree Nat := (.node geo_flag_part_0168 geo_flag_part_0169)
+noncomputable abbrev geo_flag_part_0171 : BTree Nat := (.node geo_flag_part_0167 geo_flag_part_0170)
+noncomputable abbrev geo_flag_part_0172 : BTree Nat := (.node geo_flag_part_0164 geo_flag_part_0171)
+noncomputable abbrev geo_flag_part_0173 : BTree Nat := (.leaf (sunMask%
+    ["8z32/4z133/2z95/8z173/2z27/4z17/4z23/2z87/4z62/4z15/"]))
+noncomputable abbrev geo_flag_part_0174 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask76)
+noncomputable abbrev geo_flag_part_0175 : BTree Nat := (.node geo_flag_part_0173 geo_flag_part_0174)
+noncomputable abbrev geo_flag_part_0176 : BTree Nat := (.leaf (sunMask%
+    ["1z116/8z104/8z42/4z14/8z64/"]))
+noncomputable abbrev geo_flag_part_0177 : BTree Nat := (.leaf (sunMask% ["4z92/8001z109/"]))
+noncomputable abbrev geo_flag_part_0178 : BTree Nat := (.node geo_flag_part_0176 geo_flag_part_0177)
+noncomputable abbrev geo_flag_part_0179 : BTree Nat := (.node geo_flag_part_0175 geo_flag_part_0178)
+noncomputable abbrev geo_flag_part_0180 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0181 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0182 : BTree Nat := (.node geo_flag_part_0180 geo_flag_part_0181)
+noncomputable abbrev geo_flag_part_0183 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0184 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0185 : BTree Nat := (.node geo_flag_part_0183 geo_flag_part_0184)
+noncomputable abbrev geo_flag_part_0186 : BTree Nat := (.node geo_flag_part_0182 geo_flag_part_0185)
+noncomputable abbrev geo_flag_part_0187 : BTree Nat := (.node geo_flag_part_0179 geo_flag_part_0186)
+noncomputable abbrev geo_flag_part_0188 : BTree Nat := (.node geo_flag_part_0172 geo_flag_part_0187)
+noncomputable abbrev geo_flag_part_0189 : BTree Nat := (.node geo_flag_part_0157 geo_flag_part_0188)
+noncomputable abbrev geo_flag_part_0190 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask77)
+noncomputable abbrev geo_flag_part_0191 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask78)
+noncomputable abbrev geo_flag_part_0192 : BTree Nat := (.node geo_flag_part_0190 geo_flag_part_0191)
+noncomputable abbrev geo_flag_part_0193 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask79)
+noncomputable abbrev geo_flag_part_0194 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask80)
+noncomputable abbrev geo_flag_part_0195 : BTree Nat := (.node geo_flag_part_0193 geo_flag_part_0194)
+noncomputable abbrev geo_flag_part_0196 : BTree Nat := (.node geo_flag_part_0192 geo_flag_part_0195)
+noncomputable abbrev geo_flag_part_0197 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask81)
+noncomputable abbrev geo_flag_part_0198 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask82)
+noncomputable abbrev geo_flag_part_0199 : BTree Nat := (.node geo_flag_part_0197 geo_flag_part_0198)
+noncomputable abbrev geo_flag_part_0200 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask83)
+noncomputable abbrev geo_flag_part_0201 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask84)
+noncomputable abbrev geo_flag_part_0202 : BTree Nat := (.node geo_flag_part_0200 geo_flag_part_0201)
+noncomputable abbrev geo_flag_part_0203 : BTree Nat := (.node geo_flag_part_0199 geo_flag_part_0202)
+noncomputable abbrev geo_flag_part_0204 : BTree Nat := (.node geo_flag_part_0196 geo_flag_part_0203)
+noncomputable abbrev geo_flag_part_0205 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask85)
+noncomputable abbrev geo_flag_part_0206 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask86)
+noncomputable abbrev geo_flag_part_0207 : BTree Nat := (.node geo_flag_part_0205 geo_flag_part_0206)
+noncomputable abbrev geo_flag_part_0208 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask87)
+noncomputable abbrev geo_flag_part_0209 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask88)
+noncomputable abbrev geo_flag_part_0210 : BTree Nat := (.node geo_flag_part_0208 geo_flag_part_0209)
+noncomputable abbrev geo_flag_part_0211 : BTree Nat := (.node geo_flag_part_0207 geo_flag_part_0210)
+noncomputable abbrev geo_flag_part_0212 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask89)
+noncomputable abbrev geo_flag_part_0213 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask90)
+noncomputable abbrev geo_flag_part_0214 : BTree Nat := (.node geo_flag_part_0212 geo_flag_part_0213)
+noncomputable abbrev geo_flag_part_0215 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask91)
+noncomputable abbrev geo_flag_part_0216 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask92)
+noncomputable abbrev geo_flag_part_0217 : BTree Nat := (.node geo_flag_part_0215 geo_flag_part_0216)
+noncomputable abbrev geo_flag_part_0218 : BTree Nat := (.node geo_flag_part_0214 geo_flag_part_0217)
+noncomputable abbrev geo_flag_part_0219 : BTree Nat := (.node geo_flag_part_0211 geo_flag_part_0218)
+noncomputable abbrev geo_flag_part_0220 : BTree Nat := (.node geo_flag_part_0204 geo_flag_part_0219)
+noncomputable abbrev geo_flag_part_0221 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask93)
+noncomputable abbrev geo_flag_part_0222 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask94)
+noncomputable abbrev geo_flag_part_0223 : BTree Nat := (.node geo_flag_part_0221 geo_flag_part_0222)
+noncomputable abbrev geo_flag_part_0224 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask95)
+noncomputable abbrev geo_flag_part_0225 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask96)
+noncomputable abbrev geo_flag_part_0226 : BTree Nat := (.node geo_flag_part_0224 geo_flag_part_0225)
+noncomputable abbrev geo_flag_part_0227 : BTree Nat := (.node geo_flag_part_0223 geo_flag_part_0226)
+noncomputable abbrev geo_flag_part_0228 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask97)
+noncomputable abbrev geo_flag_part_0229 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask98)
+noncomputable abbrev geo_flag_part_0230 : BTree Nat := (.node geo_flag_part_0228 geo_flag_part_0229)
+noncomputable abbrev geo_flag_part_0231 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask99)
+noncomputable abbrev geo_flag_part_0232 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask100)
+noncomputable abbrev geo_flag_part_0233 : BTree Nat := (.node geo_flag_part_0231 geo_flag_part_0232)
+noncomputable abbrev geo_flag_part_0234 : BTree Nat := (.node geo_flag_part_0230 geo_flag_part_0233)
+noncomputable abbrev geo_flag_part_0235 : BTree Nat := (.node geo_flag_part_0227 geo_flag_part_0234)
+noncomputable abbrev geo_flag_part_0236 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask101)
+noncomputable abbrev geo_flag_part_0237 : BTree Nat := (.leaf (sunMask%
+    ["1z38/2z17/1z35/8001z58/1z112/1z50/1z92/801z42/4z33/"]))
+noncomputable abbrev geo_flag_part_0238 : BTree Nat := (.node geo_flag_part_0236 geo_flag_part_0237)
+noncomputable abbrev geo_flag_part_0239 : BTree Nat := (.leaf (sunMask%
+    ["2z13/4z70/1z35/1z67/2z18/400002z15/1z62/1010000000200000"]))
+noncomputable abbrev geo_flag_part_0240 : BTree Nat := (.leaf (sunMask%
+    ["8z59/8000004z24/8z24/4z53/"]))
+noncomputable abbrev geo_flag_part_0241 : BTree Nat := (.node geo_flag_part_0239 geo_flag_part_0240)
+noncomputable abbrev geo_flag_part_0242 : BTree Nat := (.node geo_flag_part_0238 geo_flag_part_0241)
+noncomputable abbrev geo_flag_part_0243 : BTree Nat := (.leaf
+    0x800000000000000000000000000000000000000000000000000000000000000)
+noncomputable abbrev geo_flag_part_0244 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0245 : BTree Nat := (.node geo_flag_part_0243 geo_flag_part_0244)
+noncomputable abbrev geo_flag_part_0246 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0247 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0248 : BTree Nat := (.node geo_flag_part_0246 geo_flag_part_0247)
+noncomputable abbrev geo_flag_part_0249 : BTree Nat := (.node geo_flag_part_0245 geo_flag_part_0248)
+noncomputable abbrev geo_flag_part_0250 : BTree Nat := (.node geo_flag_part_0242 geo_flag_part_0249)
+noncomputable abbrev geo_flag_part_0251 : BTree Nat := (.node geo_flag_part_0235 geo_flag_part_0250)
+noncomputable abbrev geo_flag_part_0252 : BTree Nat := (.node geo_flag_part_0220 geo_flag_part_0251)
+noncomputable abbrev geo_flag_part_0253 : BTree Nat := (.node geo_flag_part_0189 geo_flag_part_0252)
+noncomputable abbrev geo_flag_part_0254 : BTree Nat := (.node geo_flag_part_0126 geo_flag_part_0253)
+noncomputable abbrev geo_flag_part_0255 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask102)
+noncomputable abbrev geo_flag_part_0256 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask103)
+noncomputable abbrev geo_flag_part_0257 : BTree Nat := (.node geo_flag_part_0255 geo_flag_part_0256)
+noncomputable abbrev geo_flag_part_0258 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask104)
+noncomputable abbrev geo_flag_part_0259 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask105)
+noncomputable abbrev geo_flag_part_0260 : BTree Nat := (.node geo_flag_part_0258 geo_flag_part_0259)
+noncomputable abbrev geo_flag_part_0261 : BTree Nat := (.node geo_flag_part_0257 geo_flag_part_0260)
+noncomputable abbrev geo_flag_part_0262 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask106)
+noncomputable abbrev geo_flag_part_0263 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask107)
+noncomputable abbrev geo_flag_part_0264 : BTree Nat := (.node geo_flag_part_0262 geo_flag_part_0263)
+noncomputable abbrev geo_flag_part_0265 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask108)
+noncomputable abbrev geo_flag_part_0266 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask109)
+noncomputable abbrev geo_flag_part_0267 : BTree Nat := (.node geo_flag_part_0265 geo_flag_part_0266)
+noncomputable abbrev geo_flag_part_0268 : BTree Nat := (.node geo_flag_part_0264 geo_flag_part_0267)
+noncomputable abbrev geo_flag_part_0269 : BTree Nat := (.node geo_flag_part_0261 geo_flag_part_0268)
+noncomputable abbrev geo_flag_part_0270 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask110)
+noncomputable abbrev geo_flag_part_0271 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask111)
+noncomputable abbrev geo_flag_part_0272 : BTree Nat := (.node geo_flag_part_0270 geo_flag_part_0271)
+noncomputable abbrev geo_flag_part_0273 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask112)
+noncomputable abbrev geo_flag_part_0274 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask113)
+noncomputable abbrev geo_flag_part_0275 : BTree Nat := (.node geo_flag_part_0273 geo_flag_part_0274)
+noncomputable abbrev geo_flag_part_0276 : BTree Nat := (.node geo_flag_part_0272 geo_flag_part_0275)
+noncomputable abbrev geo_flag_part_0277 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask114)
+noncomputable abbrev geo_flag_part_0278 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask115)
+noncomputable abbrev geo_flag_part_0279 : BTree Nat := (.node geo_flag_part_0277 geo_flag_part_0278)
+noncomputable abbrev geo_flag_part_0280 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask116)
+noncomputable abbrev geo_flag_part_0281 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask117)
+noncomputable abbrev geo_flag_part_0282 : BTree Nat := (.node geo_flag_part_0280 geo_flag_part_0281)
+noncomputable abbrev geo_flag_part_0283 : BTree Nat := (.node geo_flag_part_0279 geo_flag_part_0282)
+noncomputable abbrev geo_flag_part_0284 : BTree Nat := (.node geo_flag_part_0276 geo_flag_part_0283)
+noncomputable abbrev geo_flag_part_0285 : BTree Nat := (.node geo_flag_part_0269 geo_flag_part_0284)
+noncomputable abbrev geo_flag_part_0286 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask118)
+noncomputable abbrev geo_flag_part_0287 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask119)
+noncomputable abbrev geo_flag_part_0288 : BTree Nat := (.node geo_flag_part_0286 geo_flag_part_0287)
+noncomputable abbrev geo_flag_part_0289 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask120)
+noncomputable abbrev geo_flag_part_0290 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask121)
+noncomputable abbrev geo_flag_part_0291 : BTree Nat := (.node geo_flag_part_0289 geo_flag_part_0290)
+noncomputable abbrev geo_flag_part_0292 : BTree Nat := (.node geo_flag_part_0288 geo_flag_part_0291)
+noncomputable abbrev geo_flag_part_0293 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask122)
+noncomputable abbrev geo_flag_part_0294 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask123)
+noncomputable abbrev geo_flag_part_0295 : BTree Nat := (.node geo_flag_part_0293 geo_flag_part_0294)
+noncomputable abbrev geo_flag_part_0296 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask124)
+noncomputable abbrev geo_flag_part_0297 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask125)
+noncomputable abbrev geo_flag_part_0298 : BTree Nat := (.node geo_flag_part_0296 geo_flag_part_0297)
+noncomputable abbrev geo_flag_part_0299 : BTree Nat := (.node geo_flag_part_0295 geo_flag_part_0298)
+noncomputable abbrev geo_flag_part_0300 : BTree Nat := (.node geo_flag_part_0292 geo_flag_part_0299)
+noncomputable abbrev geo_flag_part_0301 : BTree Nat := (.leaf (sunMask%
+    ["80000004z32/8z90/8z41/802z11/121z138/2z46/1z76/40004z91/1z82/"]))
+noncomputable abbrev geo_flag_part_0302 : BTree Nat := (.leaf (sunMask%
+    ["11z25/4z94/1z11/2z20/2z29/4z23/2z54/2z18/1z16/2z59/"]))
+noncomputable abbrev geo_flag_part_0303 : BTree Nat := (.node geo_flag_part_0301 geo_flag_part_0302)
+noncomputable abbrev geo_flag_part_0304 : BTree Nat := (.leaf (sunMask%
+    ["2z110/208z38/4z71/"]))
+noncomputable abbrev geo_flag_part_0305 : BTree Nat := (.leaf (sunMask%
+    ["8z54/800001z44/8z11/1z17/4z28/"]))
+noncomputable abbrev geo_flag_part_0306 : BTree Nat := (.node geo_flag_part_0304 geo_flag_part_0305)
+noncomputable abbrev geo_flag_part_0307 : BTree Nat := (.node geo_flag_part_0303 geo_flag_part_0306)
+noncomputable abbrev geo_flag_part_0308 : BTree Nat := (.leaf (sunMask% ["1z20/8z23/808z56/"]))
+noncomputable abbrev geo_flag_part_0309 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0310 : BTree Nat := (.node geo_flag_part_0308 geo_flag_part_0309)
+noncomputable abbrev geo_flag_part_0311 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0312 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0313 : BTree Nat := (.node geo_flag_part_0311 geo_flag_part_0312)
+noncomputable abbrev geo_flag_part_0314 : BTree Nat := (.node geo_flag_part_0310 geo_flag_part_0313)
+noncomputable abbrev geo_flag_part_0315 : BTree Nat := (.node geo_flag_part_0307 geo_flag_part_0314)
+noncomputable abbrev geo_flag_part_0316 : BTree Nat := (.node geo_flag_part_0300 geo_flag_part_0315)
+noncomputable abbrev geo_flag_part_0317 : BTree Nat := (.node geo_flag_part_0285 geo_flag_part_0316)
+noncomputable abbrev geo_flag_part_0318 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask126)
+noncomputable abbrev geo_flag_part_0319 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask127)
+noncomputable abbrev geo_flag_part_0320 : BTree Nat := (.node geo_flag_part_0318 geo_flag_part_0319)
+noncomputable abbrev geo_flag_part_0321 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask128)
+noncomputable abbrev geo_flag_part_0322 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask129)
+noncomputable abbrev geo_flag_part_0323 : BTree Nat := (.node geo_flag_part_0321 geo_flag_part_0322)
+noncomputable abbrev geo_flag_part_0324 : BTree Nat := (.node geo_flag_part_0320 geo_flag_part_0323)
+noncomputable abbrev geo_flag_part_0325 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask130)
+noncomputable abbrev geo_flag_part_0326 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask131)
+noncomputable abbrev geo_flag_part_0327 : BTree Nat := (.node geo_flag_part_0325 geo_flag_part_0326)
+noncomputable abbrev geo_flag_part_0328 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask132)
+noncomputable abbrev geo_flag_part_0329 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask133)
+noncomputable abbrev geo_flag_part_0330 : BTree Nat := (.node geo_flag_part_0328 geo_flag_part_0329)
+noncomputable abbrev geo_flag_part_0331 : BTree Nat := (.node geo_flag_part_0327 geo_flag_part_0330)
+noncomputable abbrev geo_flag_part_0332 : BTree Nat := (.node geo_flag_part_0324 geo_flag_part_0331)
+noncomputable abbrev geo_flag_part_0333 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask134)
+noncomputable abbrev geo_flag_part_0334 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask135)
+noncomputable abbrev geo_flag_part_0335 : BTree Nat := (.node geo_flag_part_0333 geo_flag_part_0334)
+noncomputable abbrev geo_flag_part_0336 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask136)
+noncomputable abbrev geo_flag_part_0337 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask137)
+noncomputable abbrev geo_flag_part_0338 : BTree Nat := (.node geo_flag_part_0336 geo_flag_part_0337)
+noncomputable abbrev geo_flag_part_0339 : BTree Nat := (.node geo_flag_part_0335 geo_flag_part_0338)
+noncomputable abbrev geo_flag_part_0340 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask138)
+noncomputable abbrev geo_flag_part_0341 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask139)
+noncomputable abbrev geo_flag_part_0342 : BTree Nat := (.node geo_flag_part_0340 geo_flag_part_0341)
+noncomputable abbrev geo_flag_part_0343 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask140)
+noncomputable abbrev geo_flag_part_0344 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask141)
+noncomputable abbrev geo_flag_part_0345 : BTree Nat := (.node geo_flag_part_0343 geo_flag_part_0344)
+noncomputable abbrev geo_flag_part_0346 : BTree Nat := (.node geo_flag_part_0342 geo_flag_part_0345)
+noncomputable abbrev geo_flag_part_0347 : BTree Nat := (.node geo_flag_part_0339 geo_flag_part_0346)
+noncomputable abbrev geo_flag_part_0348 : BTree Nat := (.node geo_flag_part_0332 geo_flag_part_0347)
+noncomputable abbrev geo_flag_part_0349 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask142)
+noncomputable abbrev geo_flag_part_0350 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask143)
+noncomputable abbrev geo_flag_part_0351 : BTree Nat := (.node geo_flag_part_0349 geo_flag_part_0350)
+noncomputable abbrev geo_flag_part_0352 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask144)
+noncomputable abbrev geo_flag_part_0353 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask145)
+noncomputable abbrev geo_flag_part_0354 : BTree Nat := (.node geo_flag_part_0352 geo_flag_part_0353)
+noncomputable abbrev geo_flag_part_0355 : BTree Nat := (.node geo_flag_part_0351 geo_flag_part_0354)
+noncomputable abbrev geo_flag_part_0356 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask146)
+noncomputable abbrev geo_flag_part_0357 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask147)
+noncomputable abbrev geo_flag_part_0358 : BTree Nat := (.node geo_flag_part_0356 geo_flag_part_0357)
+noncomputable abbrev geo_flag_part_0359 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask148)
+noncomputable abbrev geo_flag_part_0360 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask149)
+noncomputable abbrev geo_flag_part_0361 : BTree Nat := (.node geo_flag_part_0359 geo_flag_part_0360)
+noncomputable abbrev geo_flag_part_0362 : BTree Nat := (.node geo_flag_part_0358 geo_flag_part_0361)
+noncomputable abbrev geo_flag_part_0363 : BTree Nat := (.node geo_flag_part_0355 geo_flag_part_0362)
+noncomputable abbrev geo_flag_part_0364 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask150)
+noncomputable abbrev geo_flag_part_0365 : BTree Nat := (.leaf (sunMask%
+    ["2z44/1z20/8z13/1z143/2z43/1z70/5z40/2z19/1z18/8z20/"]))
+noncomputable abbrev geo_flag_part_0366 : BTree Nat := (.node geo_flag_part_0364 geo_flag_part_0365)
+noncomputable abbrev geo_flag_part_0367 : BTree Nat := (.leaf (sunMask%
+    ["2z25/4z51/2z69/80002z72/2z64/2z29/"]))
+noncomputable abbrev geo_flag_part_0368 : BTree Nat := (.leaf (sunMask%
+    ["2z13/800002z22/8z40/8z53/8z97/"]))
+noncomputable abbrev geo_flag_part_0369 : BTree Nat := (.node geo_flag_part_0367 geo_flag_part_0368)
+noncomputable abbrev geo_flag_part_0370 : BTree Nat := (.node geo_flag_part_0366 geo_flag_part_0369)
+noncomputable abbrev geo_flag_part_0371 : BTree Nat := (.leaf (sunMask% ["5z79/8z20/"]))
+noncomputable abbrev geo_flag_part_0372 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0373 : BTree Nat := (.node geo_flag_part_0371 geo_flag_part_0372)
+noncomputable abbrev geo_flag_part_0374 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0375 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0376 : BTree Nat := (.node geo_flag_part_0374 geo_flag_part_0375)
+noncomputable abbrev geo_flag_part_0377 : BTree Nat := (.node geo_flag_part_0373 geo_flag_part_0376)
+noncomputable abbrev geo_flag_part_0378 : BTree Nat := (.node geo_flag_part_0370 geo_flag_part_0377)
+noncomputable abbrev geo_flag_part_0379 : BTree Nat := (.node geo_flag_part_0363 geo_flag_part_0378)
+noncomputable abbrev geo_flag_part_0380 : BTree Nat := (.node geo_flag_part_0348 geo_flag_part_0379)
+noncomputable abbrev geo_flag_part_0381 : BTree Nat := (.node geo_flag_part_0317 geo_flag_part_0380)
+noncomputable abbrev geo_flag_part_0382 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask151)
+noncomputable abbrev geo_flag_part_0383 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask152)
+noncomputable abbrev geo_flag_part_0384 : BTree Nat := (.node geo_flag_part_0382 geo_flag_part_0383)
+noncomputable abbrev geo_flag_part_0385 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask153)
+noncomputable abbrev geo_flag_part_0386 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask154)
+noncomputable abbrev geo_flag_part_0387 : BTree Nat := (.node geo_flag_part_0385 geo_flag_part_0386)
+noncomputable abbrev geo_flag_part_0388 : BTree Nat := (.node geo_flag_part_0384 geo_flag_part_0387)
+noncomputable abbrev geo_flag_part_0389 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask155)
+noncomputable abbrev geo_flag_part_0390 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask156)
+noncomputable abbrev geo_flag_part_0391 : BTree Nat := (.node geo_flag_part_0389 geo_flag_part_0390)
+noncomputable abbrev geo_flag_part_0392 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask157)
+noncomputable abbrev geo_flag_part_0393 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask158)
+noncomputable abbrev geo_flag_part_0394 : BTree Nat := (.node geo_flag_part_0392 geo_flag_part_0393)
+noncomputable abbrev geo_flag_part_0395 : BTree Nat := (.node geo_flag_part_0391 geo_flag_part_0394)
+noncomputable abbrev geo_flag_part_0396 : BTree Nat := (.node geo_flag_part_0388 geo_flag_part_0395)
+noncomputable abbrev geo_flag_part_0397 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask159)
+noncomputable abbrev geo_flag_part_0398 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask160)
+noncomputable abbrev geo_flag_part_0399 : BTree Nat := (.node geo_flag_part_0397 geo_flag_part_0398)
+noncomputable abbrev geo_flag_part_0400 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask161)
+noncomputable abbrev geo_flag_part_0401 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask162)
+noncomputable abbrev geo_flag_part_0402 : BTree Nat := (.node geo_flag_part_0400 geo_flag_part_0401)
+noncomputable abbrev geo_flag_part_0403 : BTree Nat := (.node geo_flag_part_0399 geo_flag_part_0402)
+noncomputable abbrev geo_flag_part_0404 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask163)
+noncomputable abbrev geo_flag_part_0405 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask164)
+noncomputable abbrev geo_flag_part_0406 : BTree Nat := (.node geo_flag_part_0404 geo_flag_part_0405)
+noncomputable abbrev geo_flag_part_0407 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask165)
+noncomputable abbrev geo_flag_part_0408 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask166)
+noncomputable abbrev geo_flag_part_0409 : BTree Nat := (.node geo_flag_part_0407 geo_flag_part_0408)
+noncomputable abbrev geo_flag_part_0410 : BTree Nat := (.node geo_flag_part_0406 geo_flag_part_0409)
+noncomputable abbrev geo_flag_part_0411 : BTree Nat := (.node geo_flag_part_0403 geo_flag_part_0410)
+noncomputable abbrev geo_flag_part_0412 : BTree Nat := (.node geo_flag_part_0396 geo_flag_part_0411)
+noncomputable abbrev geo_flag_part_0413 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask167)
+noncomputable abbrev geo_flag_part_0414 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask168)
+noncomputable abbrev geo_flag_part_0415 : BTree Nat := (.node geo_flag_part_0413 geo_flag_part_0414)
+noncomputable abbrev geo_flag_part_0416 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask169)
+noncomputable abbrev geo_flag_part_0417 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask170)
+noncomputable abbrev geo_flag_part_0418 : BTree Nat := (.node geo_flag_part_0416 geo_flag_part_0417)
+noncomputable abbrev geo_flag_part_0419 : BTree Nat := (.node geo_flag_part_0415 geo_flag_part_0418)
+noncomputable abbrev geo_flag_part_0420 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask171)
+noncomputable abbrev geo_flag_part_0421 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask172)
+noncomputable abbrev geo_flag_part_0422 : BTree Nat := (.node geo_flag_part_0420 geo_flag_part_0421)
+noncomputable abbrev geo_flag_part_0423 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask173)
+noncomputable abbrev geo_flag_part_0424 : BTree Nat := (.leaf (sunMask%
+    ["2z80/4z118/4z84/2z75/2z57/1z24/1z12/4z18/4z93/4z53/2z107/8z70/"]))
+noncomputable abbrev geo_flag_part_0425 : BTree Nat := (.node geo_flag_part_0423 geo_flag_part_0424)
+noncomputable abbrev geo_flag_part_0426 : BTree Nat := (.node geo_flag_part_0422 geo_flag_part_0425)
+noncomputable abbrev geo_flag_part_0427 : BTree Nat := (.node geo_flag_part_0419 geo_flag_part_0426)
+noncomputable abbrev geo_flag_part_0428 : BTree Nat := (.leaf (sunMask%
+    ["1z18/8z29/8z23/4z193/10000004z21/1z43/4z14/2z51/cz99/"]))
+noncomputable abbrev geo_flag_part_0429 : BTree Nat := (.leaf (sunMask%
+    ["20002z41/2z41/4z70/10000040001z129/1z17/4z149/8z54/"]))
+noncomputable abbrev geo_flag_part_0430 : BTree Nat := (.node geo_flag_part_0428 geo_flag_part_0429)
+noncomputable abbrev geo_flag_part_0431 : BTree Nat := (.leaf (sunMask%
+    ["400020001z83/100000000800000001z128/8z24/1z39/"]))
+noncomputable abbrev geo_flag_part_0432 : BTree Nat := (.leaf (sunMask%
+    ["2z83/8008z14/2z23/8008z17/10000000"]))
+noncomputable abbrev geo_flag_part_0433 : BTree Nat := (.node geo_flag_part_0431 geo_flag_part_0432)
+noncomputable abbrev geo_flag_part_0434 : BTree Nat := (.node geo_flag_part_0430 geo_flag_part_0433)
+noncomputable abbrev geo_flag_part_0435 : BTree Nat := (.leaf (sunMask%
+    ["840004z10/2z70/4z14/"]))
+noncomputable abbrev geo_flag_part_0436 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0437 : BTree Nat := (.node geo_flag_part_0435 geo_flag_part_0436)
+noncomputable abbrev geo_flag_part_0438 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0439 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0440 : BTree Nat := (.node geo_flag_part_0438 geo_flag_part_0439)
+noncomputable abbrev geo_flag_part_0441 : BTree Nat := (.node geo_flag_part_0437 geo_flag_part_0440)
+noncomputable abbrev geo_flag_part_0442 : BTree Nat := (.node geo_flag_part_0434 geo_flag_part_0441)
+noncomputable abbrev geo_flag_part_0443 : BTree Nat := (.node geo_flag_part_0427 geo_flag_part_0442)
+noncomputable abbrev geo_flag_part_0444 : BTree Nat := (.node geo_flag_part_0412 geo_flag_part_0443)
+noncomputable abbrev geo_flag_part_0445 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask174)
+noncomputable abbrev geo_flag_part_0446 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask175)
+noncomputable abbrev geo_flag_part_0447 : BTree Nat := (.node geo_flag_part_0445 geo_flag_part_0446)
+noncomputable abbrev geo_flag_part_0448 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask176)
+noncomputable abbrev geo_flag_part_0449 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask177)
+noncomputable abbrev geo_flag_part_0450 : BTree Nat := (.node geo_flag_part_0448 geo_flag_part_0449)
+noncomputable abbrev geo_flag_part_0451 : BTree Nat := (.node geo_flag_part_0447 geo_flag_part_0450)
+noncomputable abbrev geo_flag_part_0452 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask178)
+noncomputable abbrev geo_flag_part_0453 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask179)
+noncomputable abbrev geo_flag_part_0454 : BTree Nat := (.node geo_flag_part_0452 geo_flag_part_0453)
+noncomputable abbrev geo_flag_part_0455 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask180)
+noncomputable abbrev geo_flag_part_0456 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask181)
+noncomputable abbrev geo_flag_part_0457 : BTree Nat := (.node geo_flag_part_0455 geo_flag_part_0456)
+noncomputable abbrev geo_flag_part_0458 : BTree Nat := (.node geo_flag_part_0454 geo_flag_part_0457)
+noncomputable abbrev geo_flag_part_0459 : BTree Nat := (.node geo_flag_part_0451 geo_flag_part_0458)
+noncomputable abbrev geo_flag_part_0460 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask182)
+noncomputable abbrev geo_flag_part_0461 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask183)
+noncomputable abbrev geo_flag_part_0462 : BTree Nat := (.node geo_flag_part_0460 geo_flag_part_0461)
+noncomputable abbrev geo_flag_part_0463 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask184)
+noncomputable abbrev geo_flag_part_0464 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask185)
+noncomputable abbrev geo_flag_part_0465 : BTree Nat := (.node geo_flag_part_0463 geo_flag_part_0464)
+noncomputable abbrev geo_flag_part_0466 : BTree Nat := (.node geo_flag_part_0462 geo_flag_part_0465)
+noncomputable abbrev geo_flag_part_0467 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask186)
+noncomputable abbrev geo_flag_part_0468 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask187)
+noncomputable abbrev geo_flag_part_0469 : BTree Nat := (.node geo_flag_part_0467 geo_flag_part_0468)
+noncomputable abbrev geo_flag_part_0470 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask188)
+noncomputable abbrev geo_flag_part_0471 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask189)
+noncomputable abbrev geo_flag_part_0472 : BTree Nat := (.node geo_flag_part_0470 geo_flag_part_0471)
+noncomputable abbrev geo_flag_part_0473 : BTree Nat := (.node geo_flag_part_0469 geo_flag_part_0472)
+noncomputable abbrev geo_flag_part_0474 : BTree Nat := (.node geo_flag_part_0466 geo_flag_part_0473)
+noncomputable abbrev geo_flag_part_0475 : BTree Nat := (.node geo_flag_part_0459 geo_flag_part_0474)
+noncomputable abbrev geo_flag_part_0476 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask190)
+noncomputable abbrev geo_flag_part_0477 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask191)
+noncomputable abbrev geo_flag_part_0478 : BTree Nat := (.node geo_flag_part_0476 geo_flag_part_0477)
+noncomputable abbrev geo_flag_part_0479 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask192)
+noncomputable abbrev geo_flag_part_0480 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask193)
+noncomputable abbrev geo_flag_part_0481 : BTree Nat := (.node geo_flag_part_0479 geo_flag_part_0480)
+noncomputable abbrev geo_flag_part_0482 : BTree Nat := (.node geo_flag_part_0478 geo_flag_part_0481)
+noncomputable abbrev geo_flag_part_0483 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask194)
+noncomputable abbrev geo_flag_part_0484 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask195)
+noncomputable abbrev geo_flag_part_0485 : BTree Nat := (.node geo_flag_part_0483 geo_flag_part_0484)
+noncomputable abbrev geo_flag_part_0486 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask196)
+noncomputable abbrev geo_flag_part_0487 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask197)
+noncomputable abbrev geo_flag_part_0488 : BTree Nat := (.node geo_flag_part_0486 geo_flag_part_0487)
+noncomputable abbrev geo_flag_part_0489 : BTree Nat := (.node geo_flag_part_0485 geo_flag_part_0488)
+noncomputable abbrev geo_flag_part_0490 : BTree Nat := (.node geo_flag_part_0482 geo_flag_part_0489)
+noncomputable abbrev geo_flag_part_0491 : BTree Nat := (.leaf (sunMask%
+    ["2z175/2z97/4z22/2z24/40000000002z168/"]))
+noncomputable abbrev geo_flag_part_0492 : BTree Nat := (.leaf (sunMask% ["2z39/2z233/1z142/4z58/"]))
+noncomputable abbrev geo_flag_part_0493 : BTree Nat := (.node geo_flag_part_0491 geo_flag_part_0492)
+noncomputable abbrev geo_flag_part_0494 : BTree Nat := (.leaf (sunMask%
+    ["4z20/4z131/2z206/8z10/200000"]))
+noncomputable abbrev geo_flag_part_0495 : BTree Nat := (.leaf (sunMask%
+    ["4z43/8z39/4z85/8004z58/"]))
+noncomputable abbrev geo_flag_part_0496 : BTree Nat := (.node geo_flag_part_0494 geo_flag_part_0495)
+noncomputable abbrev geo_flag_part_0497 : BTree Nat := (.node geo_flag_part_0493 geo_flag_part_0496)
+noncomputable abbrev geo_flag_part_0498 : BTree Nat := (.leaf (sunMask% ["8000000408z29/8z56/"]))
+noncomputable abbrev geo_flag_part_0499 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0500 : BTree Nat := (.node geo_flag_part_0498 geo_flag_part_0499)
+noncomputable abbrev geo_flag_part_0501 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0502 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0503 : BTree Nat := (.node geo_flag_part_0501 geo_flag_part_0502)
+noncomputable abbrev geo_flag_part_0504 : BTree Nat := (.node geo_flag_part_0500 geo_flag_part_0503)
+noncomputable abbrev geo_flag_part_0505 : BTree Nat := (.node geo_flag_part_0497 geo_flag_part_0504)
+noncomputable abbrev geo_flag_part_0506 : BTree Nat := (.node geo_flag_part_0490 geo_flag_part_0505)
+noncomputable abbrev geo_flag_part_0507 : BTree Nat := (.node geo_flag_part_0475 geo_flag_part_0506)
+noncomputable abbrev geo_flag_part_0508 : BTree Nat := (.node geo_flag_part_0444 geo_flag_part_0507)
+noncomputable abbrev geo_flag_part_0509 : BTree Nat := (.node geo_flag_part_0381 geo_flag_part_0508)
+noncomputable abbrev geo_flag_part_0510 : BTree Nat := (.node geo_flag_part_0254 geo_flag_part_0509)
+noncomputable abbrev geo_flag_part_0511 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask198)
+noncomputable abbrev geo_flag_part_0512 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask199)
+noncomputable abbrev geo_flag_part_0513 : BTree Nat := (.node geo_flag_part_0511 geo_flag_part_0512)
+noncomputable abbrev geo_flag_part_0514 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask200)
+noncomputable abbrev geo_flag_part_0515 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask201)
+noncomputable abbrev geo_flag_part_0516 : BTree Nat := (.node geo_flag_part_0514 geo_flag_part_0515)
+noncomputable abbrev geo_flag_part_0517 : BTree Nat := (.node geo_flag_part_0513 geo_flag_part_0516)
+noncomputable abbrev geo_flag_part_0518 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask202)
+noncomputable abbrev geo_flag_part_0519 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask203)
+noncomputable abbrev geo_flag_part_0520 : BTree Nat := (.node geo_flag_part_0518 geo_flag_part_0519)
+noncomputable abbrev geo_flag_part_0521 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask204)
+noncomputable abbrev geo_flag_part_0522 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask205)
+noncomputable abbrev geo_flag_part_0523 : BTree Nat := (.node geo_flag_part_0521 geo_flag_part_0522)
+noncomputable abbrev geo_flag_part_0524 : BTree Nat := (.node geo_flag_part_0520 geo_flag_part_0523)
+noncomputable abbrev geo_flag_part_0525 : BTree Nat := (.node geo_flag_part_0517 geo_flag_part_0524)
+noncomputable abbrev geo_flag_part_0526 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask206)
+noncomputable abbrev geo_flag_part_0527 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask207)
+noncomputable abbrev geo_flag_part_0528 : BTree Nat := (.node geo_flag_part_0526 geo_flag_part_0527)
+noncomputable abbrev geo_flag_part_0529 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask208)
+noncomputable abbrev geo_flag_part_0530 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask209)
+noncomputable abbrev geo_flag_part_0531 : BTree Nat := (.node geo_flag_part_0529 geo_flag_part_0530)
+noncomputable abbrev geo_flag_part_0532 : BTree Nat := (.node geo_flag_part_0528 geo_flag_part_0531)
+noncomputable abbrev geo_flag_part_0533 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask210)
+noncomputable abbrev geo_flag_part_0534 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask211)
+noncomputable abbrev geo_flag_part_0535 : BTree Nat := (.node geo_flag_part_0533 geo_flag_part_0534)
+noncomputable abbrev geo_flag_part_0536 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask212)
+noncomputable abbrev geo_flag_part_0537 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask213)
+noncomputable abbrev geo_flag_part_0538 : BTree Nat := (.node geo_flag_part_0536 geo_flag_part_0537)
+noncomputable abbrev geo_flag_part_0539 : BTree Nat := (.node geo_flag_part_0535 geo_flag_part_0538)
+noncomputable abbrev geo_flag_part_0540 : BTree Nat := (.node geo_flag_part_0532 geo_flag_part_0539)
+noncomputable abbrev geo_flag_part_0541 : BTree Nat := (.node geo_flag_part_0525 geo_flag_part_0540)
+noncomputable abbrev geo_flag_part_0542 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask214)
+noncomputable abbrev geo_flag_part_0543 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask215)
+noncomputable abbrev geo_flag_part_0544 : BTree Nat := (.node geo_flag_part_0542 geo_flag_part_0543)
+noncomputable abbrev geo_flag_part_0545 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask216)
+noncomputable abbrev geo_flag_part_0546 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask217)
+noncomputable abbrev geo_flag_part_0547 : BTree Nat := (.node geo_flag_part_0545 geo_flag_part_0546)
+noncomputable abbrev geo_flag_part_0548 : BTree Nat := (.node geo_flag_part_0544 geo_flag_part_0547)
+noncomputable abbrev geo_flag_part_0549 : BTree Nat := (.leaf (sunMask%
+    ["2z190/8z118/1z236/5z48/4z255/1z181/1000000002z78/8400004z72/"]))
+noncomputable abbrev geo_flag_part_0550 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask218)
+noncomputable abbrev geo_flag_part_0551 : BTree Nat := (.node geo_flag_part_0549 geo_flag_part_0550)
+noncomputable abbrev geo_flag_part_0552 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask219)
+noncomputable abbrev geo_flag_part_0553 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask220)
+noncomputable abbrev geo_flag_part_0554 : BTree Nat := (.node geo_flag_part_0552 geo_flag_part_0553)
+noncomputable abbrev geo_flag_part_0555 : BTree Nat := (.node geo_flag_part_0551 geo_flag_part_0554)
+noncomputable abbrev geo_flag_part_0556 : BTree Nat := (.node geo_flag_part_0548 geo_flag_part_0555)
+noncomputable abbrev geo_flag_part_0557 : BTree Nat := (.leaf (sunMask%
+    ["2z48/4z161/2z93/1z29/2z235/1z29/10000000008z42/"]))
+noncomputable abbrev geo_flag_part_0558 : BTree Nat := (.leaf (sunMask%
+    ["1z52/1z120/1z130/1002z32/4z85/1000001z25/808z24/4z23/"]))
+noncomputable abbrev geo_flag_part_0559 : BTree Nat := (.node geo_flag_part_0557 geo_flag_part_0558)
+noncomputable abbrev geo_flag_part_0560 : BTree Nat := (.leaf (sunMask%
+    ["4z160/4z16/2z151/"]))
+noncomputable abbrev geo_flag_part_0561 : BTree Nat := (.leaf (sunMask% ["8z179/10000000"]))
+noncomputable abbrev geo_flag_part_0562 : BTree Nat := (.node geo_flag_part_0560 geo_flag_part_0561)
+noncomputable abbrev geo_flag_part_0563 : BTree Nat := (.node geo_flag_part_0559 geo_flag_part_0562)
+noncomputable abbrev geo_flag_part_0564 : BTree Nat := (.leaf
+    0x20000000000000000000000000000000000000000000000000000000000000000000000000)
+noncomputable abbrev geo_flag_part_0565 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0566 : BTree Nat := (.node geo_flag_part_0564 geo_flag_part_0565)
+noncomputable abbrev geo_flag_part_0567 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0568 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0569 : BTree Nat := (.node geo_flag_part_0567 geo_flag_part_0568)
+noncomputable abbrev geo_flag_part_0570 : BTree Nat := (.node geo_flag_part_0566 geo_flag_part_0569)
+noncomputable abbrev geo_flag_part_0571 : BTree Nat := (.node geo_flag_part_0563 geo_flag_part_0570)
+noncomputable abbrev geo_flag_part_0572 : BTree Nat := (.node geo_flag_part_0556 geo_flag_part_0571)
+noncomputable abbrev geo_flag_part_0573 : BTree Nat := (.node geo_flag_part_0541 geo_flag_part_0572)
+noncomputable abbrev geo_flag_part_0574 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask221)
+noncomputable abbrev geo_flag_part_0575 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask222)
+noncomputable abbrev geo_flag_part_0576 : BTree Nat := (.node geo_flag_part_0574 geo_flag_part_0575)
+noncomputable abbrev geo_flag_part_0577 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask223)
+noncomputable abbrev geo_flag_part_0578 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask224)
+noncomputable abbrev geo_flag_part_0579 : BTree Nat := (.node geo_flag_part_0577 geo_flag_part_0578)
+noncomputable abbrev geo_flag_part_0580 : BTree Nat := (.node geo_flag_part_0576 geo_flag_part_0579)
+noncomputable abbrev geo_flag_part_0581 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask225)
+noncomputable abbrev geo_flag_part_0582 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask226)
+noncomputable abbrev geo_flag_part_0583 : BTree Nat := (.node geo_flag_part_0581 geo_flag_part_0582)
+noncomputable abbrev geo_flag_part_0584 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask227)
+noncomputable abbrev geo_flag_part_0585 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask228)
+noncomputable abbrev geo_flag_part_0586 : BTree Nat := (.node geo_flag_part_0584 geo_flag_part_0585)
+noncomputable abbrev geo_flag_part_0587 : BTree Nat := (.node geo_flag_part_0583 geo_flag_part_0586)
+noncomputable abbrev geo_flag_part_0588 : BTree Nat := (.node geo_flag_part_0580 geo_flag_part_0587)
+noncomputable abbrev geo_flag_part_0589 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask229)
+noncomputable abbrev geo_flag_part_0590 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask230)
+noncomputable abbrev geo_flag_part_0591 : BTree Nat := (.node geo_flag_part_0589 geo_flag_part_0590)
+noncomputable abbrev geo_flag_part_0592 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask231)
+noncomputable abbrev geo_flag_part_0593 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask232)
+noncomputable abbrev geo_flag_part_0594 : BTree Nat := (.node geo_flag_part_0592 geo_flag_part_0593)
+noncomputable abbrev geo_flag_part_0595 : BTree Nat := (.node geo_flag_part_0591 geo_flag_part_0594)
+noncomputable abbrev geo_flag_part_0596 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask233)
+noncomputable abbrev geo_flag_part_0597 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask234)
+noncomputable abbrev geo_flag_part_0598 : BTree Nat := (.node geo_flag_part_0596 geo_flag_part_0597)
+noncomputable abbrev geo_flag_part_0599 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask235)
+noncomputable abbrev geo_flag_part_0600 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask236)
+noncomputable abbrev geo_flag_part_0601 : BTree Nat := (.node geo_flag_part_0599 geo_flag_part_0600)
+noncomputable abbrev geo_flag_part_0602 : BTree Nat := (.node geo_flag_part_0598 geo_flag_part_0601)
+noncomputable abbrev geo_flag_part_0603 : BTree Nat := (.node geo_flag_part_0595 geo_flag_part_0602)
+noncomputable abbrev geo_flag_part_0604 : BTree Nat := (.node geo_flag_part_0588 geo_flag_part_0603)
+noncomputable abbrev geo_flag_part_0605 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask237)
+noncomputable abbrev geo_flag_part_0606 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask238)
+noncomputable abbrev geo_flag_part_0607 : BTree Nat := (.node geo_flag_part_0605 geo_flag_part_0606)
+noncomputable abbrev geo_flag_part_0608 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask239)
+noncomputable abbrev geo_flag_part_0609 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask240)
+noncomputable abbrev geo_flag_part_0610 : BTree Nat := (.node geo_flag_part_0608 geo_flag_part_0609)
+noncomputable abbrev geo_flag_part_0611 : BTree Nat := (.node geo_flag_part_0607 geo_flag_part_0610)
+noncomputable abbrev geo_flag_part_0612 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask241)
+noncomputable abbrev geo_flag_part_0613 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask242)
+noncomputable abbrev geo_flag_part_0614 : BTree Nat := (.node geo_flag_part_0612 geo_flag_part_0613)
+noncomputable abbrev geo_flag_part_0615 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask243)
+noncomputable abbrev geo_flag_part_0616 : BTree Nat := (.leaf (sunMask%
+    ["4z53/4000004z226/2z22/220000004z11/2z253/2z25/4z177/"]))
+noncomputable abbrev geo_flag_part_0617 : BTree Nat := (.node geo_flag_part_0615 geo_flag_part_0616)
+noncomputable abbrev geo_flag_part_0618 : BTree Nat := (.node geo_flag_part_0614 geo_flag_part_0617)
+noncomputable abbrev geo_flag_part_0619 : BTree Nat := (.node geo_flag_part_0611 geo_flag_part_0618)
+noncomputable abbrev geo_flag_part_0620 : BTree Nat := (.leaf (sunMask%
+    ["2z63/404z70/1z188/1z112/1z14/2z22/4z12/1z74/4z36/4z41/"]))
+noncomputable abbrev geo_flag_part_0621 : BTree Nat := (.leaf (sunMask%
+    ["2000001z16/8z89/1z26/1z21/8z123/2004z12/1z96/1z39/4z36/"]))
+noncomputable abbrev geo_flag_part_0622 : BTree Nat := (.node geo_flag_part_0620 geo_flag_part_0621)
+noncomputable abbrev geo_flag_part_0623 : BTree Nat := (.leaf (sunMask%
+    ["10000002z141/1z22/4z145/8z18/1z23/10"]))
+noncomputable abbrev geo_flag_part_0624 : BTree Nat := (.leaf (sunMask% ["4z117/2z48/80"]))
+noncomputable abbrev geo_flag_part_0625 : BTree Nat := (.node geo_flag_part_0623 geo_flag_part_0624)
+noncomputable abbrev geo_flag_part_0626 : BTree Nat := (.node geo_flag_part_0622 geo_flag_part_0625)
+noncomputable abbrev geo_flag_part_0627 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0628 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0629 : BTree Nat := (.node geo_flag_part_0627 geo_flag_part_0628)
+noncomputable abbrev geo_flag_part_0630 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0631 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0632 : BTree Nat := (.node geo_flag_part_0630 geo_flag_part_0631)
+noncomputable abbrev geo_flag_part_0633 : BTree Nat := (.node geo_flag_part_0629 geo_flag_part_0632)
+noncomputable abbrev geo_flag_part_0634 : BTree Nat := (.node geo_flag_part_0626 geo_flag_part_0633)
+noncomputable abbrev geo_flag_part_0635 : BTree Nat := (.node geo_flag_part_0619 geo_flag_part_0634)
+noncomputable abbrev geo_flag_part_0636 : BTree Nat := (.node geo_flag_part_0604 geo_flag_part_0635)
+noncomputable abbrev geo_flag_part_0637 : BTree Nat := (.node geo_flag_part_0573 geo_flag_part_0636)
+noncomputable abbrev geo_flag_part_0638 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask244)
+noncomputable abbrev geo_flag_part_0639 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask245)
+noncomputable abbrev geo_flag_part_0640 : BTree Nat := (.node geo_flag_part_0638 geo_flag_part_0639)
+noncomputable abbrev geo_flag_part_0641 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask246)
+noncomputable abbrev geo_flag_part_0642 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask247)
+noncomputable abbrev geo_flag_part_0643 : BTree Nat := (.node geo_flag_part_0641 geo_flag_part_0642)
+noncomputable abbrev geo_flag_part_0644 : BTree Nat := (.node geo_flag_part_0640 geo_flag_part_0643)
+noncomputable abbrev geo_flag_part_0645 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask248)
+noncomputable abbrev geo_flag_part_0646 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask249)
+noncomputable abbrev geo_flag_part_0647 : BTree Nat := (.node geo_flag_part_0645 geo_flag_part_0646)
+noncomputable abbrev geo_flag_part_0648 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask250)
+noncomputable abbrev geo_flag_part_0649 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask251)
+noncomputable abbrev geo_flag_part_0650 : BTree Nat := (.node geo_flag_part_0648 geo_flag_part_0649)
+noncomputable abbrev geo_flag_part_0651 : BTree Nat := (.node geo_flag_part_0647 geo_flag_part_0650)
+noncomputable abbrev geo_flag_part_0652 : BTree Nat := (.node geo_flag_part_0644 geo_flag_part_0651)
+noncomputable abbrev geo_flag_part_0653 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask252)
+noncomputable abbrev geo_flag_part_0654 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask253)
+noncomputable abbrev geo_flag_part_0655 : BTree Nat := (.node geo_flag_part_0653 geo_flag_part_0654)
+noncomputable abbrev geo_flag_part_0656 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask254)
+noncomputable abbrev geo_flag_part_0657 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask255)
+noncomputable abbrev geo_flag_part_0658 : BTree Nat := (.node geo_flag_part_0656 geo_flag_part_0657)
+noncomputable abbrev geo_flag_part_0659 : BTree Nat := (.node geo_flag_part_0655 geo_flag_part_0658)
+noncomputable abbrev geo_flag_part_0660 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask256)
+noncomputable abbrev geo_flag_part_0661 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask257)
+noncomputable abbrev geo_flag_part_0662 : BTree Nat := (.node geo_flag_part_0660 geo_flag_part_0661)
+noncomputable abbrev geo_flag_part_0663 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask258)
+noncomputable abbrev geo_flag_part_0664 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask259)
+noncomputable abbrev geo_flag_part_0665 : BTree Nat := (.node geo_flag_part_0663 geo_flag_part_0664)
+noncomputable abbrev geo_flag_part_0666 : BTree Nat := (.node geo_flag_part_0662 geo_flag_part_0665)
+noncomputable abbrev geo_flag_part_0667 : BTree Nat := (.node geo_flag_part_0659 geo_flag_part_0666)
+noncomputable abbrev geo_flag_part_0668 : BTree Nat := (.node geo_flag_part_0652 geo_flag_part_0667)
+noncomputable abbrev geo_flag_part_0669 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask260)
+noncomputable abbrev geo_flag_part_0670 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask261)
+noncomputable abbrev geo_flag_part_0671 : BTree Nat := (.node geo_flag_part_0669 geo_flag_part_0670)
+noncomputable abbrev geo_flag_part_0672 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask262)
+noncomputable abbrev geo_flag_part_0673 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask263)
+noncomputable abbrev geo_flag_part_0674 : BTree Nat := (.node geo_flag_part_0672 geo_flag_part_0673)
+noncomputable abbrev geo_flag_part_0675 : BTree Nat := (.node geo_flag_part_0671 geo_flag_part_0674)
+noncomputable abbrev geo_flag_part_0676 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask264)
+noncomputable abbrev geo_flag_part_0677 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask265)
+noncomputable abbrev geo_flag_part_0678 : BTree Nat := (.node geo_flag_part_0676 geo_flag_part_0677)
+noncomputable abbrev geo_flag_part_0679 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask266)
+noncomputable abbrev geo_flag_part_0680 : BTree Nat := (.leaf (sunMask%
+    ["1z134/2z134/4z17/20000001z91/1z30/4z28/91z132/8z158/"]))
+noncomputable abbrev geo_flag_part_0681 : BTree Nat := (.node geo_flag_part_0679 geo_flag_part_0680)
+noncomputable abbrev geo_flag_part_0682 : BTree Nat := (.node geo_flag_part_0678 geo_flag_part_0681)
+noncomputable abbrev geo_flag_part_0683 : BTree Nat := (.node geo_flag_part_0675 geo_flag_part_0682)
+noncomputable abbrev geo_flag_part_0684 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask267)
+noncomputable abbrev geo_flag_part_0685 : BTree Nat := (.leaf (sunMask%
+    ["2000208z96/1z14/4z162/2z112/1z27/40000000004z23/"]))
+noncomputable abbrev geo_flag_part_0686 : BTree Nat := (.node geo_flag_part_0684 geo_flag_part_0685)
+noncomputable abbrev geo_flag_part_0687 : BTree Nat := (.leaf (sunMask%
+    ["40000000010000001z114/1z121/8000004z24/4z17/1z15/"]))
+noncomputable abbrev geo_flag_part_0688 : BTree Nat := (.leaf (sunMask%
+    ["4z14/2z82/8z14/2z15/2z34/80"]))
+noncomputable abbrev geo_flag_part_0689 : BTree Nat := (.node geo_flag_part_0687 geo_flag_part_0688)
+noncomputable abbrev geo_flag_part_0690 : BTree Nat := (.node geo_flag_part_0686 geo_flag_part_0689)
+noncomputable abbrev geo_flag_part_0691 : BTree Nat := (.leaf
+    0x20010000000000000004000000000000000000000000020000000)
+noncomputable abbrev geo_flag_part_0692 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0693 : BTree Nat := (.node geo_flag_part_0691 geo_flag_part_0692)
+noncomputable abbrev geo_flag_part_0694 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0695 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0696 : BTree Nat := (.node geo_flag_part_0694 geo_flag_part_0695)
+noncomputable abbrev geo_flag_part_0697 : BTree Nat := (.node geo_flag_part_0693 geo_flag_part_0696)
+noncomputable abbrev geo_flag_part_0698 : BTree Nat := (.node geo_flag_part_0690 geo_flag_part_0697)
+noncomputable abbrev geo_flag_part_0699 : BTree Nat := (.node geo_flag_part_0683 geo_flag_part_0698)
+noncomputable abbrev geo_flag_part_0700 : BTree Nat := (.node geo_flag_part_0668 geo_flag_part_0699)
+noncomputable abbrev geo_flag_part_0701 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask268)
+noncomputable abbrev geo_flag_part_0702 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask269)
+noncomputable abbrev geo_flag_part_0703 : BTree Nat := (.node geo_flag_part_0701 geo_flag_part_0702)
+noncomputable abbrev geo_flag_part_0704 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask270)
+noncomputable abbrev geo_flag_part_0705 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask271)
+noncomputable abbrev geo_flag_part_0706 : BTree Nat := (.node geo_flag_part_0704 geo_flag_part_0705)
+noncomputable abbrev geo_flag_part_0707 : BTree Nat := (.node geo_flag_part_0703 geo_flag_part_0706)
+noncomputable abbrev geo_flag_part_0708 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask272)
+noncomputable abbrev geo_flag_part_0709 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask273)
+noncomputable abbrev geo_flag_part_0710 : BTree Nat := (.node geo_flag_part_0708 geo_flag_part_0709)
+noncomputable abbrev geo_flag_part_0711 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask274)
+noncomputable abbrev geo_flag_part_0712 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask275)
+noncomputable abbrev geo_flag_part_0713 : BTree Nat := (.node geo_flag_part_0711 geo_flag_part_0712)
+noncomputable abbrev geo_flag_part_0714 : BTree Nat := (.node geo_flag_part_0710 geo_flag_part_0713)
+noncomputable abbrev geo_flag_part_0715 : BTree Nat := (.node geo_flag_part_0707 geo_flag_part_0714)
+noncomputable abbrev geo_flag_part_0716 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask276)
+noncomputable abbrev geo_flag_part_0717 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask277)
+noncomputable abbrev geo_flag_part_0718 : BTree Nat := (.node geo_flag_part_0716 geo_flag_part_0717)
+noncomputable abbrev geo_flag_part_0719 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask278)
+noncomputable abbrev geo_flag_part_0720 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask279)
+noncomputable abbrev geo_flag_part_0721 : BTree Nat := (.node geo_flag_part_0719 geo_flag_part_0720)
+noncomputable abbrev geo_flag_part_0722 : BTree Nat := (.node geo_flag_part_0718 geo_flag_part_0721)
+noncomputable abbrev geo_flag_part_0723 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask280)
+noncomputable abbrev geo_flag_part_0724 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask281)
+noncomputable abbrev geo_flag_part_0725 : BTree Nat := (.node geo_flag_part_0723 geo_flag_part_0724)
+noncomputable abbrev geo_flag_part_0726 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask282)
+noncomputable abbrev geo_flag_part_0727 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask283)
+noncomputable abbrev geo_flag_part_0728 : BTree Nat := (.node geo_flag_part_0726 geo_flag_part_0727)
+noncomputable abbrev geo_flag_part_0729 : BTree Nat := (.node geo_flag_part_0725 geo_flag_part_0728)
+noncomputable abbrev geo_flag_part_0730 : BTree Nat := (.node geo_flag_part_0722 geo_flag_part_0729)
+noncomputable abbrev geo_flag_part_0731 : BTree Nat := (.node geo_flag_part_0715 geo_flag_part_0730)
+noncomputable abbrev geo_flag_part_0732 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask284)
+noncomputable abbrev geo_flag_part_0733 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask285)
+noncomputable abbrev geo_flag_part_0734 : BTree Nat := (.node geo_flag_part_0732 geo_flag_part_0733)
+noncomputable abbrev geo_flag_part_0735 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask286)
+noncomputable abbrev geo_flag_part_0736 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask287)
+noncomputable abbrev geo_flag_part_0737 : BTree Nat := (.node geo_flag_part_0735 geo_flag_part_0736)
+noncomputable abbrev geo_flag_part_0738 : BTree Nat := (.node geo_flag_part_0734 geo_flag_part_0737)
+noncomputable abbrev geo_flag_part_0739 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask288)
+noncomputable abbrev geo_flag_part_0740 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask289)
+noncomputable abbrev geo_flag_part_0741 : BTree Nat := (.node geo_flag_part_0739 geo_flag_part_0740)
+noncomputable abbrev geo_flag_part_0742 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask290)
+noncomputable abbrev geo_flag_part_0743 : BTree Nat := (.leaf (sunMask%
+    ["4z110/1000002z127/2z117/1z40/4z111/2z159/4z17/8z23/1000"]))
+noncomputable abbrev geo_flag_part_0744 : BTree Nat := (.node geo_flag_part_0742 geo_flag_part_0743)
+noncomputable abbrev geo_flag_part_0745 : BTree Nat := (.node geo_flag_part_0741 geo_flag_part_0744)
+noncomputable abbrev geo_flag_part_0746 : BTree Nat := (.node geo_flag_part_0738 geo_flag_part_0745)
+noncomputable abbrev geo_flag_part_0747 : BTree Nat := (.leaf (sunMask%
+    ["2z123/2z18/8z22/2z113/2z115/1z57/2z84/1z61/"]))
+noncomputable abbrev geo_flag_part_0748 : BTree Nat := (.leaf (sunMask%
+    ["1000002z13/1z104/24z29/1z113/4z12/4z123/8z50/"]))
+noncomputable abbrev geo_flag_part_0749 : BTree Nat := (.node geo_flag_part_0747 geo_flag_part_0748)
+noncomputable abbrev geo_flag_part_0750 : BTree Nat := (.leaf (sunMask%
+    ["2z26/4z116/1z61/"]))
+noncomputable abbrev geo_flag_part_0751 : BTree Nat := (.leaf (sunMask% ["cz125/8z61/"]))
+noncomputable abbrev geo_flag_part_0752 : BTree Nat := (.node geo_flag_part_0750 geo_flag_part_0751)
+noncomputable abbrev geo_flag_part_0753 : BTree Nat := (.node geo_flag_part_0749 geo_flag_part_0752)
+noncomputable abbrev geo_flag_part_0754 : BTree Nat := (.leaf 0x800000000000000)
+noncomputable abbrev geo_flag_part_0755 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0756 : BTree Nat := (.node geo_flag_part_0754 geo_flag_part_0755)
+noncomputable abbrev geo_flag_part_0757 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0758 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0759 : BTree Nat := (.node geo_flag_part_0757 geo_flag_part_0758)
+noncomputable abbrev geo_flag_part_0760 : BTree Nat := (.node geo_flag_part_0756 geo_flag_part_0759)
+noncomputable abbrev geo_flag_part_0761 : BTree Nat := (.node geo_flag_part_0753 geo_flag_part_0760)
+noncomputable abbrev geo_flag_part_0762 : BTree Nat := (.node geo_flag_part_0746 geo_flag_part_0761)
+noncomputable abbrev geo_flag_part_0763 : BTree Nat := (.node geo_flag_part_0731 geo_flag_part_0762)
+noncomputable abbrev geo_flag_part_0764 : BTree Nat := (.node geo_flag_part_0700 geo_flag_part_0763)
+noncomputable abbrev geo_flag_part_0765 : BTree Nat := (.node geo_flag_part_0637 geo_flag_part_0764)
+noncomputable abbrev geo_flag_part_0766 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask291)
+noncomputable abbrev geo_flag_part_0767 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask292)
+noncomputable abbrev geo_flag_part_0768 : BTree Nat := (.node geo_flag_part_0766 geo_flag_part_0767)
+noncomputable abbrev geo_flag_part_0769 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask293)
+noncomputable abbrev geo_flag_part_0770 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask294)
+noncomputable abbrev geo_flag_part_0771 : BTree Nat := (.node geo_flag_part_0769 geo_flag_part_0770)
+noncomputable abbrev geo_flag_part_0772 : BTree Nat := (.node geo_flag_part_0768 geo_flag_part_0771)
+noncomputable abbrev geo_flag_part_0773 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask295)
+noncomputable abbrev geo_flag_part_0774 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask296)
+noncomputable abbrev geo_flag_part_0775 : BTree Nat := (.node geo_flag_part_0773 geo_flag_part_0774)
+noncomputable abbrev geo_flag_part_0776 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask297)
+noncomputable abbrev geo_flag_part_0777 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask298)
+noncomputable abbrev geo_flag_part_0778 : BTree Nat := (.node geo_flag_part_0776 geo_flag_part_0777)
+noncomputable abbrev geo_flag_part_0779 : BTree Nat := (.node geo_flag_part_0775 geo_flag_part_0778)
+noncomputable abbrev geo_flag_part_0780 : BTree Nat := (.node geo_flag_part_0772 geo_flag_part_0779)
+noncomputable abbrev geo_flag_part_0781 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask299)
+noncomputable abbrev geo_flag_part_0782 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask300)
+noncomputable abbrev geo_flag_part_0783 : BTree Nat := (.node geo_flag_part_0781 geo_flag_part_0782)
+noncomputable abbrev geo_flag_part_0784 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask301)
+noncomputable abbrev geo_flag_part_0785 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask302)
+noncomputable abbrev geo_flag_part_0786 : BTree Nat := (.node geo_flag_part_0784 geo_flag_part_0785)
+noncomputable abbrev geo_flag_part_0787 : BTree Nat := (.node geo_flag_part_0783 geo_flag_part_0786)
+noncomputable abbrev geo_flag_part_0788 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask303)
+noncomputable abbrev geo_flag_part_0789 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask304)
+noncomputable abbrev geo_flag_part_0790 : BTree Nat := (.node geo_flag_part_0788 geo_flag_part_0789)
+noncomputable abbrev geo_flag_part_0791 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask305)
+noncomputable abbrev geo_flag_part_0792 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask306)
+noncomputable abbrev geo_flag_part_0793 : BTree Nat := (.node geo_flag_part_0791 geo_flag_part_0792)
+noncomputable abbrev geo_flag_part_0794 : BTree Nat := (.node geo_flag_part_0790 geo_flag_part_0793)
+noncomputable abbrev geo_flag_part_0795 : BTree Nat := (.node geo_flag_part_0787 geo_flag_part_0794)
+noncomputable abbrev geo_flag_part_0796 : BTree Nat := (.node geo_flag_part_0780 geo_flag_part_0795)
+noncomputable abbrev geo_flag_part_0797 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask307)
+noncomputable abbrev geo_flag_part_0798 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask308)
+noncomputable abbrev geo_flag_part_0799 : BTree Nat := (.node geo_flag_part_0797 geo_flag_part_0798)
+noncomputable abbrev geo_flag_part_0800 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask309)
+noncomputable abbrev geo_flag_part_0801 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask310)
+noncomputable abbrev geo_flag_part_0802 : BTree Nat := (.node geo_flag_part_0800 geo_flag_part_0801)
+noncomputable abbrev geo_flag_part_0803 : BTree Nat := (.node geo_flag_part_0799 geo_flag_part_0802)
+noncomputable abbrev geo_flag_part_0804 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask311)
+noncomputable abbrev geo_flag_part_0805 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask312)
+noncomputable abbrev geo_flag_part_0806 : BTree Nat := (.node geo_flag_part_0804 geo_flag_part_0805)
+noncomputable abbrev geo_flag_part_0807 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask313)
+noncomputable abbrev geo_flag_part_0808 : BTree Nat := (.leaf (sunMask%
+    ["408z19/1z112/1z138/1z123/4000004z134/2z10/1z16/az15/4z159/"]))
+noncomputable abbrev geo_flag_part_0809 : BTree Nat := (.node geo_flag_part_0807 geo_flag_part_0808)
+noncomputable abbrev geo_flag_part_0810 : BTree Nat := (.node geo_flag_part_0806 geo_flag_part_0809)
+noncomputable abbrev geo_flag_part_0811 : BTree Nat := (.node geo_flag_part_0803 geo_flag_part_0810)
+noncomputable abbrev geo_flag_part_0812 : BTree Nat := (.leaf (sunMask%
+    ["4z14/28z128/1z157/4z137/1z117/4z30/4z22/"]))
+noncomputable abbrev geo_flag_part_0813 : BTree Nat := (.leaf (sunMask%
+    ["4z138/1z173/2z14/2z122/2z18/4z21/"]))
+noncomputable abbrev geo_flag_part_0814 : BTree Nat := (.node geo_flag_part_0812 geo_flag_part_0813)
+noncomputable abbrev geo_flag_part_0815 : BTree Nat := (.leaf (sunMask%
+    ["1z44/44z261/102z12/4z21/"]))
+noncomputable abbrev geo_flag_part_0816 : BTree Nat := (.leaf (sunMask% ["1z143/4z20/804z28/"]))
+noncomputable abbrev geo_flag_part_0817 : BTree Nat := (.node geo_flag_part_0815 geo_flag_part_0816)
+noncomputable abbrev geo_flag_part_0818 : BTree Nat := (.node geo_flag_part_0814 geo_flag_part_0817)
+noncomputable abbrev geo_flag_part_0819 : BTree Nat := (.leaf 0x40000000000000020000000)
+noncomputable abbrev geo_flag_part_0820 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0821 : BTree Nat := (.node geo_flag_part_0819 geo_flag_part_0820)
+noncomputable abbrev geo_flag_part_0822 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0823 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0824 : BTree Nat := (.node geo_flag_part_0822 geo_flag_part_0823)
+noncomputable abbrev geo_flag_part_0825 : BTree Nat := (.node geo_flag_part_0821 geo_flag_part_0824)
+noncomputable abbrev geo_flag_part_0826 : BTree Nat := (.node geo_flag_part_0818 geo_flag_part_0825)
+noncomputable abbrev geo_flag_part_0827 : BTree Nat := (.node geo_flag_part_0811 geo_flag_part_0826)
+noncomputable abbrev geo_flag_part_0828 : BTree Nat := (.node geo_flag_part_0796 geo_flag_part_0827)
+noncomputable abbrev geo_flag_part_0829 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask314)
+noncomputable abbrev geo_flag_part_0830 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask315)
+noncomputable abbrev geo_flag_part_0831 : BTree Nat := (.node geo_flag_part_0829 geo_flag_part_0830)
+noncomputable abbrev geo_flag_part_0832 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask316)
+noncomputable abbrev geo_flag_part_0833 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask317)
+noncomputable abbrev geo_flag_part_0834 : BTree Nat := (.node geo_flag_part_0832 geo_flag_part_0833)
+noncomputable abbrev geo_flag_part_0835 : BTree Nat := (.node geo_flag_part_0831 geo_flag_part_0834)
+noncomputable abbrev geo_flag_part_0836 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask318)
+noncomputable abbrev geo_flag_part_0837 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask319)
+noncomputable abbrev geo_flag_part_0838 : BTree Nat := (.node geo_flag_part_0836 geo_flag_part_0837)
+noncomputable abbrev geo_flag_part_0839 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask320)
+noncomputable abbrev geo_flag_part_0840 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask321)
+noncomputable abbrev geo_flag_part_0841 : BTree Nat := (.node geo_flag_part_0839 geo_flag_part_0840)
+noncomputable abbrev geo_flag_part_0842 : BTree Nat := (.node geo_flag_part_0838 geo_flag_part_0841)
+noncomputable abbrev geo_flag_part_0843 : BTree Nat := (.node geo_flag_part_0835 geo_flag_part_0842)
+noncomputable abbrev geo_flag_part_0844 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask322)
+noncomputable abbrev geo_flag_part_0845 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask323)
+noncomputable abbrev geo_flag_part_0846 : BTree Nat := (.node geo_flag_part_0844 geo_flag_part_0845)
+noncomputable abbrev geo_flag_part_0847 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask324)
+noncomputable abbrev geo_flag_part_0848 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask325)
+noncomputable abbrev geo_flag_part_0849 : BTree Nat := (.node geo_flag_part_0847 geo_flag_part_0848)
+noncomputable abbrev geo_flag_part_0850 : BTree Nat := (.node geo_flag_part_0846 geo_flag_part_0849)
+noncomputable abbrev geo_flag_part_0851 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask326)
+noncomputable abbrev geo_flag_part_0852 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask327)
+noncomputable abbrev geo_flag_part_0853 : BTree Nat := (.node geo_flag_part_0851 geo_flag_part_0852)
+noncomputable abbrev geo_flag_part_0854 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask328)
+noncomputable abbrev geo_flag_part_0855 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask329)
+noncomputable abbrev geo_flag_part_0856 : BTree Nat := (.node geo_flag_part_0854 geo_flag_part_0855)
+noncomputable abbrev geo_flag_part_0857 : BTree Nat := (.node geo_flag_part_0853 geo_flag_part_0856)
+noncomputable abbrev geo_flag_part_0858 : BTree Nat := (.node geo_flag_part_0850 geo_flag_part_0857)
+noncomputable abbrev geo_flag_part_0859 : BTree Nat := (.node geo_flag_part_0843 geo_flag_part_0858)
+noncomputable abbrev geo_flag_part_0860 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask330)
+noncomputable abbrev geo_flag_part_0861 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask331)
+noncomputable abbrev geo_flag_part_0862 : BTree Nat := (.node geo_flag_part_0860 geo_flag_part_0861)
+noncomputable abbrev geo_flag_part_0863 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask332)
+noncomputable abbrev geo_flag_part_0864 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask333)
+noncomputable abbrev geo_flag_part_0865 : BTree Nat := (.node geo_flag_part_0863 geo_flag_part_0864)
+noncomputable abbrev geo_flag_part_0866 : BTree Nat := (.node geo_flag_part_0862 geo_flag_part_0865)
+noncomputable abbrev geo_flag_part_0867 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask334)
+noncomputable abbrev geo_flag_part_0868 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask335)
+noncomputable abbrev geo_flag_part_0869 : BTree Nat := (.node geo_flag_part_0867 geo_flag_part_0868)
+noncomputable abbrev geo_flag_part_0870 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask336)
+noncomputable abbrev geo_flag_part_0871 : BTree Nat := (.leaf (sunMask%
+    ["4z145/8z127/8z15/2z108/40000001z127/20000004z190/"]))
+noncomputable abbrev geo_flag_part_0872 : BTree Nat := (.node geo_flag_part_0870 geo_flag_part_0871)
+noncomputable abbrev geo_flag_part_0873 : BTree Nat := (.node geo_flag_part_0869 geo_flag_part_0872)
+noncomputable abbrev geo_flag_part_0874 : BTree Nat := (.node geo_flag_part_0866 geo_flag_part_0873)
+noncomputable abbrev geo_flag_part_0875 : BTree Nat := (.leaf (sunMask%
+    ["8z20/1z29/2z394/4z172/4z15/"]))
+noncomputable abbrev geo_flag_part_0876 : BTree Nat := (.leaf (sunMask%
+    ["20002z19/az260/2z155/2z21/8000100000000"]))
+noncomputable abbrev geo_flag_part_0877 : BTree Nat := (.node geo_flag_part_0875 geo_flag_part_0876)
+noncomputable abbrev geo_flag_part_0878 : BTree Nat := (.leaf (sunMask%
+    ["4z143/8z111/102z18/4z15/"]))
+noncomputable abbrev geo_flag_part_0879 : BTree Nat := (.leaf 0x80080000000000000000000000000)
+noncomputable abbrev geo_flag_part_0880 : BTree Nat := (.node geo_flag_part_0878 geo_flag_part_0879)
+noncomputable abbrev geo_flag_part_0881 : BTree Nat := (.node geo_flag_part_0877 geo_flag_part_0880)
+noncomputable abbrev geo_flag_part_0882 : BTree Nat := (.leaf 0x800000000000000000000)
+noncomputable abbrev geo_flag_part_0883 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0884 : BTree Nat := (.node geo_flag_part_0882 geo_flag_part_0883)
+noncomputable abbrev geo_flag_part_0885 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0886 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0887 : BTree Nat := (.node geo_flag_part_0885 geo_flag_part_0886)
+noncomputable abbrev geo_flag_part_0888 : BTree Nat := (.node geo_flag_part_0884 geo_flag_part_0887)
+noncomputable abbrev geo_flag_part_0889 : BTree Nat := (.node geo_flag_part_0881 geo_flag_part_0888)
+noncomputable abbrev geo_flag_part_0890 : BTree Nat := (.node geo_flag_part_0874 geo_flag_part_0889)
+noncomputable abbrev geo_flag_part_0891 : BTree Nat := (.node geo_flag_part_0859 geo_flag_part_0890)
+noncomputable abbrev geo_flag_part_0892 : BTree Nat := (.node geo_flag_part_0828 geo_flag_part_0891)
+noncomputable abbrev geo_flag_part_0893 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask337)
+noncomputable abbrev geo_flag_part_0894 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask338)
+noncomputable abbrev geo_flag_part_0895 : BTree Nat := (.node geo_flag_part_0893 geo_flag_part_0894)
+noncomputable abbrev geo_flag_part_0896 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask339)
+noncomputable abbrev geo_flag_part_0897 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask340)
+noncomputable abbrev geo_flag_part_0898 : BTree Nat := (.node geo_flag_part_0896 geo_flag_part_0897)
+noncomputable abbrev geo_flag_part_0899 : BTree Nat := (.node geo_flag_part_0895 geo_flag_part_0898)
+noncomputable abbrev geo_flag_part_0900 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask341)
+noncomputable abbrev geo_flag_part_0901 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask342)
+noncomputable abbrev geo_flag_part_0902 : BTree Nat := (.node geo_flag_part_0900 geo_flag_part_0901)
+noncomputable abbrev geo_flag_part_0903 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask343)
+noncomputable abbrev geo_flag_part_0904 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask344)
+noncomputable abbrev geo_flag_part_0905 : BTree Nat := (.node geo_flag_part_0903 geo_flag_part_0904)
+noncomputable abbrev geo_flag_part_0906 : BTree Nat := (.node geo_flag_part_0902 geo_flag_part_0905)
+noncomputable abbrev geo_flag_part_0907 : BTree Nat := (.node geo_flag_part_0899 geo_flag_part_0906)
+noncomputable abbrev geo_flag_part_0908 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask345)
+noncomputable abbrev geo_flag_part_0909 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask346)
+noncomputable abbrev geo_flag_part_0910 : BTree Nat := (.node geo_flag_part_0908 geo_flag_part_0909)
+noncomputable abbrev geo_flag_part_0911 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask347)
+noncomputable abbrev geo_flag_part_0912 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask348)
+noncomputable abbrev geo_flag_part_0913 : BTree Nat := (.node geo_flag_part_0911 geo_flag_part_0912)
+noncomputable abbrev geo_flag_part_0914 : BTree Nat := (.node geo_flag_part_0910 geo_flag_part_0913)
+noncomputable abbrev geo_flag_part_0915 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask349)
+noncomputable abbrev geo_flag_part_0916 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask350)
+noncomputable abbrev geo_flag_part_0917 : BTree Nat := (.node geo_flag_part_0915 geo_flag_part_0916)
+noncomputable abbrev geo_flag_part_0918 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask351)
+noncomputable abbrev geo_flag_part_0919 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask352)
+noncomputable abbrev geo_flag_part_0920 : BTree Nat := (.node geo_flag_part_0918 geo_flag_part_0919)
+noncomputable abbrev geo_flag_part_0921 : BTree Nat := (.node geo_flag_part_0917 geo_flag_part_0920)
+noncomputable abbrev geo_flag_part_0922 : BTree Nat := (.node geo_flag_part_0914 geo_flag_part_0921)
+noncomputable abbrev geo_flag_part_0923 : BTree Nat := (.node geo_flag_part_0907 geo_flag_part_0922)
+noncomputable abbrev geo_flag_part_0924 : BTree Nat := (.leaf (sunMask%
+    ["1z246/2z149/1z20/100008z687/8z39/8z384/1z195/"]))
+noncomputable abbrev geo_flag_part_0925 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask353)
+noncomputable abbrev geo_flag_part_0926 : BTree Nat := (.node geo_flag_part_0924 geo_flag_part_0925)
+noncomputable abbrev geo_flag_part_0927 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask354)
+noncomputable abbrev geo_flag_part_0928 : BTree Nat := (.leaf (sunMask%
+    ["8z140/2002z146/4z296/4z101/1z312/4z15/4z148/1z107/1z39/"]))
+noncomputable abbrev geo_flag_part_0929 : BTree Nat := (.node geo_flag_part_0927 geo_flag_part_0928)
+noncomputable abbrev geo_flag_part_0930 : BTree Nat := (.node geo_flag_part_0926 geo_flag_part_0929)
+noncomputable abbrev geo_flag_part_0931 : BTree Nat := (.leaf (sunMask%
+    ["2z158/2z143/8z280/4z274/14z178/1z127/2z19/"]))
+noncomputable abbrev geo_flag_part_0932 : BTree Nat := (.leaf (sunMask%
+    ["8z151/1z132/4z17/40008z11/8z98/1z36/1z147/1z266/2z29/"]))
+noncomputable abbrev geo_flag_part_0933 : BTree Nat := (.node geo_flag_part_0931 geo_flag_part_0932)
+noncomputable abbrev geo_flag_part_0934 : BTree Nat := (.leaf (sunMask%
+    ["80008z140/2042z400/1z298/10000000006z29/"]))
+noncomputable abbrev geo_flag_part_0935 : BTree Nat := (.leaf (sunMask%
+    ["1z164/2z128/8z112/1z11/4z166/4z159/"]))
+noncomputable abbrev geo_flag_part_0936 : BTree Nat := (.node geo_flag_part_0934 geo_flag_part_0935)
+noncomputable abbrev geo_flag_part_0937 : BTree Nat := (.node geo_flag_part_0933 geo_flag_part_0936)
+noncomputable abbrev geo_flag_part_0938 : BTree Nat := (.node geo_flag_part_0930 geo_flag_part_0937)
+noncomputable abbrev geo_flag_part_0939 : BTree Nat := (.leaf (sunMask%
+    ["8z281/8z338/"]))
+noncomputable abbrev geo_flag_part_0940 : BTree Nat := (.leaf (sunMask% ["1080018z303/1z147/"]))
+noncomputable abbrev geo_flag_part_0941 : BTree Nat := (.node geo_flag_part_0939 geo_flag_part_0940)
+noncomputable abbrev geo_flag_part_0942 : BTree Nat := (.leaf (sunMask%
+    ["4z107/2z18/2z130/804z33/"]))
+noncomputable abbrev geo_flag_part_0943 : BTree Nat := (.leaf (sunMask% ["8z144/2042000004z13/"]))
+noncomputable abbrev geo_flag_part_0944 : BTree Nat := (.node geo_flag_part_0942 geo_flag_part_0943)
+noncomputable abbrev geo_flag_part_0945 : BTree Nat := (.node geo_flag_part_0941 geo_flag_part_0944)
+noncomputable abbrev geo_flag_part_0946 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0947 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0948 : BTree Nat := (.node geo_flag_part_0946 geo_flag_part_0947)
+noncomputable abbrev geo_flag_part_0949 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0950 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_0951 : BTree Nat := (.node geo_flag_part_0949 geo_flag_part_0950)
+noncomputable abbrev geo_flag_part_0952 : BTree Nat := (.node geo_flag_part_0948 geo_flag_part_0951)
+noncomputable abbrev geo_flag_part_0953 : BTree Nat := (.node geo_flag_part_0945 geo_flag_part_0952)
+noncomputable abbrev geo_flag_part_0954 : BTree Nat := (.node geo_flag_part_0938 geo_flag_part_0953)
+noncomputable abbrev geo_flag_part_0955 : BTree Nat := (.node geo_flag_part_0923 geo_flag_part_0954)
+noncomputable abbrev geo_flag_part_0956 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask355)
+noncomputable abbrev geo_flag_part_0957 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask356)
+noncomputable abbrev geo_flag_part_0958 : BTree Nat := (.node geo_flag_part_0956 geo_flag_part_0957)
+noncomputable abbrev geo_flag_part_0959 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask357)
+noncomputable abbrev geo_flag_part_0960 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask358)
+noncomputable abbrev geo_flag_part_0961 : BTree Nat := (.node geo_flag_part_0959 geo_flag_part_0960)
+noncomputable abbrev geo_flag_part_0962 : BTree Nat := (.node geo_flag_part_0958 geo_flag_part_0961)
+noncomputable abbrev geo_flag_part_0963 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask359)
+noncomputable abbrev geo_flag_part_0964 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask360)
+noncomputable abbrev geo_flag_part_0965 : BTree Nat := (.node geo_flag_part_0963 geo_flag_part_0964)
+noncomputable abbrev geo_flag_part_0966 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask361)
+noncomputable abbrev geo_flag_part_0967 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask362)
+noncomputable abbrev geo_flag_part_0968 : BTree Nat := (.node geo_flag_part_0966 geo_flag_part_0967)
+noncomputable abbrev geo_flag_part_0969 : BTree Nat := (.node geo_flag_part_0965 geo_flag_part_0968)
+noncomputable abbrev geo_flag_part_0970 : BTree Nat := (.node geo_flag_part_0962 geo_flag_part_0969)
+noncomputable abbrev geo_flag_part_0971 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask363)
+noncomputable abbrev geo_flag_part_0972 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask364)
+noncomputable abbrev geo_flag_part_0973 : BTree Nat := (.node geo_flag_part_0971 geo_flag_part_0972)
+noncomputable abbrev geo_flag_part_0974 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask365)
+noncomputable abbrev geo_flag_part_0975 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask366)
+noncomputable abbrev geo_flag_part_0976 : BTree Nat := (.node geo_flag_part_0974 geo_flag_part_0975)
+noncomputable abbrev geo_flag_part_0977 : BTree Nat := (.node geo_flag_part_0973 geo_flag_part_0976)
+noncomputable abbrev geo_flag_part_0978 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask367)
+noncomputable abbrev geo_flag_part_0979 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask368)
+noncomputable abbrev geo_flag_part_0980 : BTree Nat := (.node geo_flag_part_0978 geo_flag_part_0979)
+noncomputable abbrev geo_flag_part_0981 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask369)
+noncomputable abbrev geo_flag_part_0982 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask370)
+noncomputable abbrev geo_flag_part_0983 : BTree Nat := (.node geo_flag_part_0981 geo_flag_part_0982)
+noncomputable abbrev geo_flag_part_0984 : BTree Nat := (.node geo_flag_part_0980 geo_flag_part_0983)
+noncomputable abbrev geo_flag_part_0985 : BTree Nat := (.node geo_flag_part_0977 geo_flag_part_0984)
+noncomputable abbrev geo_flag_part_0986 : BTree Nat := (.node geo_flag_part_0970 geo_flag_part_0985)
+noncomputable abbrev geo_flag_part_0987 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask371)
+noncomputable abbrev geo_flag_part_0988 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask372)
+noncomputable abbrev geo_flag_part_0989 : BTree Nat := (.node geo_flag_part_0987 geo_flag_part_0988)
+noncomputable abbrev geo_flag_part_0990 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask373)
+noncomputable abbrev geo_flag_part_0991 : BTree Nat := (.leaf (sunMask%
+    ["2z151/82z151/4z126/8z19/2z104/2z156/1z128/1z141/8z21/2z134/2z32/"]))
+noncomputable abbrev geo_flag_part_0992 : BTree Nat := (.node geo_flag_part_0990 geo_flag_part_0991)
+noncomputable abbrev geo_flag_part_0993 : BTree Nat := (.node geo_flag_part_0989 geo_flag_part_0992)
+noncomputable abbrev geo_flag_part_0994 : BTree Nat := (.leaf (sunMask%
+    ["2z394/1z27/1z108/80000000002z22/20008z107/4z45/"]))
+noncomputable abbrev geo_flag_part_0995 : BTree Nat := (.leaf (sunMask%
+    ["1z159/8z129/40080000000002z127/4z155/2000008z14/1z148/"]))
+noncomputable abbrev geo_flag_part_0996 : BTree Nat := (.node geo_flag_part_0994 geo_flag_part_0995)
+noncomputable abbrev geo_flag_part_0997 : BTree Nat := (.leaf (sunMask%
+    ["8z270/4z151/8z127/4z37/4z102/80002z21/8z18/2z114/10002z12/8z12/"]))
+noncomputable abbrev geo_flag_part_0998 : BTree Nat := (.leaf (sunMask%
+    ["1z17/8z131/1z26/2z111/1z163/10000010000404z115/8z17/204z155/"]))
+noncomputable abbrev geo_flag_part_0999 : BTree Nat := (.node geo_flag_part_0997 geo_flag_part_0998)
+noncomputable abbrev geo_flag_part_1000 : BTree Nat := (.node geo_flag_part_0996 geo_flag_part_0999)
+noncomputable abbrev geo_flag_part_1001 : BTree Nat := (.node geo_flag_part_0993 geo_flag_part_1000)
+noncomputable abbrev geo_flag_part_1002 : BTree Nat := (.leaf (sunMask% ["8z423/4z135/4z35/"]))
+noncomputable abbrev geo_flag_part_1003 : BTree Nat := (.leaf (sunMask%
+    ["80008z11/1z119/8z23/8z108/2z19/8z127/4z32/"]))
+noncomputable abbrev geo_flag_part_1004 : BTree Nat := (.node geo_flag_part_1002 geo_flag_part_1003)
+noncomputable abbrev geo_flag_part_1005 : BTree Nat := (.leaf (sunMask%
+    ["2z23/2z256/1z38/"]))
+noncomputable abbrev geo_flag_part_1006 : BTree Nat := (.leaf 0x20020000000000040000000)
+noncomputable abbrev geo_flag_part_1007 : BTree Nat := (.node geo_flag_part_1005 geo_flag_part_1006)
+noncomputable abbrev geo_flag_part_1008 : BTree Nat := (.node geo_flag_part_1004 geo_flag_part_1007)
+noncomputable abbrev geo_flag_part_1009 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1010 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1011 : BTree Nat := (.node geo_flag_part_1009 geo_flag_part_1010)
+noncomputable abbrev geo_flag_part_1012 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1013 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1014 : BTree Nat := (.node geo_flag_part_1012 geo_flag_part_1013)
+noncomputable abbrev geo_flag_part_1015 : BTree Nat := (.node geo_flag_part_1011 geo_flag_part_1014)
+noncomputable abbrev geo_flag_part_1016 : BTree Nat := (.node geo_flag_part_1008 geo_flag_part_1015)
+noncomputable abbrev geo_flag_part_1017 : BTree Nat := (.node geo_flag_part_1001 geo_flag_part_1016)
+noncomputable abbrev geo_flag_part_1018 : BTree Nat := (.node geo_flag_part_0986 geo_flag_part_1017)
+noncomputable abbrev geo_flag_part_1019 : BTree Nat := (.node geo_flag_part_0955 geo_flag_part_1018)
+noncomputable abbrev geo_flag_part_1020 : BTree Nat := (.node geo_flag_part_0892 geo_flag_part_1019)
+noncomputable abbrev geo_flag_part_1021 : BTree Nat := (.node geo_flag_part_0765 geo_flag_part_1020)
+noncomputable abbrev geo_flag_part_1022 : BTree Nat := (.node geo_flag_part_0510 geo_flag_part_1021)
+noncomputable abbrev geo_flag_part_1023 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask374)
+noncomputable abbrev geo_flag_part_1024 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask375)
+noncomputable abbrev geo_flag_part_1025 : BTree Nat := (.node geo_flag_part_1023 geo_flag_part_1024)
+noncomputable abbrev geo_flag_part_1026 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask376)
+noncomputable abbrev geo_flag_part_1027 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask377)
+noncomputable abbrev geo_flag_part_1028 : BTree Nat := (.node geo_flag_part_1026 geo_flag_part_1027)
+noncomputable abbrev geo_flag_part_1029 : BTree Nat := (.node geo_flag_part_1025 geo_flag_part_1028)
+noncomputable abbrev geo_flag_part_1030 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask378)
+noncomputable abbrev geo_flag_part_1031 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask379)
+noncomputable abbrev geo_flag_part_1032 : BTree Nat := (.node geo_flag_part_1030 geo_flag_part_1031)
+noncomputable abbrev geo_flag_part_1033 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask380)
+noncomputable abbrev geo_flag_part_1034 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask381)
+noncomputable abbrev geo_flag_part_1035 : BTree Nat := (.node geo_flag_part_1033 geo_flag_part_1034)
+noncomputable abbrev geo_flag_part_1036 : BTree Nat := (.node geo_flag_part_1032 geo_flag_part_1035)
+noncomputable abbrev geo_flag_part_1037 : BTree Nat := (.node geo_flag_part_1029 geo_flag_part_1036)
+noncomputable abbrev geo_flag_part_1038 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask382)
+noncomputable abbrev geo_flag_part_1039 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask383)
+noncomputable abbrev geo_flag_part_1040 : BTree Nat := (.node geo_flag_part_1038 geo_flag_part_1039)
+noncomputable abbrev geo_flag_part_1041 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask384)
+noncomputable abbrev geo_flag_part_1042 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask385)
+noncomputable abbrev geo_flag_part_1043 : BTree Nat := (.node geo_flag_part_1041 geo_flag_part_1042)
+noncomputable abbrev geo_flag_part_1044 : BTree Nat := (.node geo_flag_part_1040 geo_flag_part_1043)
+noncomputable abbrev geo_flag_part_1045 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask386)
+noncomputable abbrev geo_flag_part_1046 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask387)
+noncomputable abbrev geo_flag_part_1047 : BTree Nat := (.node geo_flag_part_1045 geo_flag_part_1046)
+noncomputable abbrev geo_flag_part_1048 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask388)
+noncomputable abbrev geo_flag_part_1049 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask389)
+noncomputable abbrev geo_flag_part_1050 : BTree Nat := (.node geo_flag_part_1048 geo_flag_part_1049)
+noncomputable abbrev geo_flag_part_1051 : BTree Nat := (.node geo_flag_part_1047 geo_flag_part_1050)
+noncomputable abbrev geo_flag_part_1052 : BTree Nat := (.node geo_flag_part_1044 geo_flag_part_1051)
+noncomputable abbrev geo_flag_part_1053 : BTree Nat := (.node geo_flag_part_1037 geo_flag_part_1052)
+noncomputable abbrev geo_flag_part_1054 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask390)
+noncomputable abbrev geo_flag_part_1055 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask391)
+noncomputable abbrev geo_flag_part_1056 : BTree Nat := (.node geo_flag_part_1054 geo_flag_part_1055)
+noncomputable abbrev geo_flag_part_1057 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask392)
+noncomputable abbrev geo_flag_part_1058 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask393)
+noncomputable abbrev geo_flag_part_1059 : BTree Nat := (.node geo_flag_part_1057 geo_flag_part_1058)
+noncomputable abbrev geo_flag_part_1060 : BTree Nat := (.node geo_flag_part_1056 geo_flag_part_1059)
+noncomputable abbrev geo_flag_part_1061 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask394)
+noncomputable abbrev geo_flag_part_1062 : BTree Nat := (.leaf (sunMask%
+    ["4z154/108000004z121/2z141/40000008z12/1008z128/2z149/1z137/az163/"]))
+noncomputable abbrev geo_flag_part_1063 : BTree Nat := (.node geo_flag_part_1061 geo_flag_part_1062)
+noncomputable abbrev geo_flag_part_1064 : BTree Nat := (.leaf (sunMask%
+    ["2z25/4z140/1000001z115/4z162/1z265/2z17/8z12/4z112/8z31/"]))
+noncomputable abbrev geo_flag_part_1065 : BTree Nat := (.leaf (sunMask%
+    ["2z10/2z131/4z173/2z135/4z14/4"]))
+noncomputable abbrev geo_flag_part_1066 : BTree Nat := (.node geo_flag_part_1064 geo_flag_part_1065)
+noncomputable abbrev geo_flag_part_1067 : BTree Nat := (.node geo_flag_part_1063 geo_flag_part_1066)
+noncomputable abbrev geo_flag_part_1068 : BTree Nat := (.node geo_flag_part_1060 geo_flag_part_1067)
+noncomputable abbrev geo_flag_part_1069 : BTree Nat := (.leaf (sunMask%
+    ["1z122/8z320/"]))
+noncomputable abbrev geo_flag_part_1070 : BTree Nat := (.leaf (sunMask% ["2z453/"]))
+noncomputable abbrev geo_flag_part_1071 : BTree Nat := (.node geo_flag_part_1069 geo_flag_part_1070)
+noncomputable abbrev geo_flag_part_1072 : BTree Nat := (.leaf 0x20004000000000000000000040)
+noncomputable abbrev geo_flag_part_1073 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1074 : BTree Nat := (.node geo_flag_part_1072 geo_flag_part_1073)
+noncomputable abbrev geo_flag_part_1075 : BTree Nat := (.node geo_flag_part_1071 geo_flag_part_1074)
+noncomputable abbrev geo_flag_part_1076 : BTree Nat := (.leaf 0x40000000000000000000000)
+noncomputable abbrev geo_flag_part_1077 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1078 : BTree Nat := (.node geo_flag_part_1076 geo_flag_part_1077)
+noncomputable abbrev geo_flag_part_1079 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1080 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1081 : BTree Nat := (.node geo_flag_part_1079 geo_flag_part_1080)
+noncomputable abbrev geo_flag_part_1082 : BTree Nat := (.node geo_flag_part_1078 geo_flag_part_1081)
+noncomputable abbrev geo_flag_part_1083 : BTree Nat := (.node geo_flag_part_1075 geo_flag_part_1082)
+noncomputable abbrev geo_flag_part_1084 : BTree Nat := (.node geo_flag_part_1068 geo_flag_part_1083)
+noncomputable abbrev geo_flag_part_1085 : BTree Nat := (.node geo_flag_part_1053 geo_flag_part_1084)
+noncomputable abbrev geo_flag_part_1086 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask395)
+noncomputable abbrev geo_flag_part_1087 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask396)
+noncomputable abbrev geo_flag_part_1088 : BTree Nat := (.node geo_flag_part_1086 geo_flag_part_1087)
+noncomputable abbrev geo_flag_part_1089 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask397)
+noncomputable abbrev geo_flag_part_1090 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask398)
+noncomputable abbrev geo_flag_part_1091 : BTree Nat := (.node geo_flag_part_1089 geo_flag_part_1090)
+noncomputable abbrev geo_flag_part_1092 : BTree Nat := (.node geo_flag_part_1088 geo_flag_part_1091)
+noncomputable abbrev geo_flag_part_1093 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask399)
+noncomputable abbrev geo_flag_part_1094 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask400)
+noncomputable abbrev geo_flag_part_1095 : BTree Nat := (.node geo_flag_part_1093 geo_flag_part_1094)
+noncomputable abbrev geo_flag_part_1096 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask401)
+noncomputable abbrev geo_flag_part_1097 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask402)
+noncomputable abbrev geo_flag_part_1098 : BTree Nat := (.node geo_flag_part_1096 geo_flag_part_1097)
+noncomputable abbrev geo_flag_part_1099 : BTree Nat := (.node geo_flag_part_1095 geo_flag_part_1098)
+noncomputable abbrev geo_flag_part_1100 : BTree Nat := (.node geo_flag_part_1092 geo_flag_part_1099)
+noncomputable abbrev geo_flag_part_1101 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask403)
+noncomputable abbrev geo_flag_part_1102 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask404)
+noncomputable abbrev geo_flag_part_1103 : BTree Nat := (.node geo_flag_part_1101 geo_flag_part_1102)
+noncomputable abbrev geo_flag_part_1104 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask405)
+noncomputable abbrev geo_flag_part_1105 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask406)
+noncomputable abbrev geo_flag_part_1106 : BTree Nat := (.node geo_flag_part_1104 geo_flag_part_1105)
+noncomputable abbrev geo_flag_part_1107 : BTree Nat := (.node geo_flag_part_1103 geo_flag_part_1106)
+noncomputable abbrev geo_flag_part_1108 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask407)
+noncomputable abbrev geo_flag_part_1109 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask408)
+noncomputable abbrev geo_flag_part_1110 : BTree Nat := (.node geo_flag_part_1108 geo_flag_part_1109)
+noncomputable abbrev geo_flag_part_1111 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask409)
+noncomputable abbrev geo_flag_part_1112 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask410)
+noncomputable abbrev geo_flag_part_1113 : BTree Nat := (.node geo_flag_part_1111 geo_flag_part_1112)
+noncomputable abbrev geo_flag_part_1114 : BTree Nat := (.node geo_flag_part_1110 geo_flag_part_1113)
+noncomputable abbrev geo_flag_part_1115 : BTree Nat := (.node geo_flag_part_1107 geo_flag_part_1114)
+noncomputable abbrev geo_flag_part_1116 : BTree Nat := (.node geo_flag_part_1100 geo_flag_part_1115)
+noncomputable abbrev geo_flag_part_1117 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask411)
+noncomputable abbrev geo_flag_part_1118 : BTree Nat := (.leaf (sunMask%
+    ["4z296/4z150/4z155/1z401/4z15/8z10/1z118/400001z151/8z162/"]))
+noncomputable abbrev geo_flag_part_1119 : BTree Nat := (.node geo_flag_part_1117 geo_flag_part_1118)
+noncomputable abbrev geo_flag_part_1120 : BTree Nat := (.leaf (sunMask%
+    ["8z132/2000000001z146/404001z854/1z170/"]))
+noncomputable abbrev geo_flag_part_1121 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask412)
+noncomputable abbrev geo_flag_part_1122 : BTree Nat := (.node geo_flag_part_1120 geo_flag_part_1121)
+noncomputable abbrev geo_flag_part_1123 : BTree Nat := (.node geo_flag_part_1119 geo_flag_part_1122)
+noncomputable abbrev geo_flag_part_1124 : BTree Nat := (.leaf (sunMask%
+    ["4z20/6z110/2z24/80002z128/8z19/1z136/4z425/2z137/2z19/"]))
+noncomputable abbrev geo_flag_part_1125 : BTree Nat := (.leaf (sunMask%
+    ["8z159/2z17/2z124/8z141/10000000001z141/8z128/1z146/8z26/"]))
+noncomputable abbrev geo_flag_part_1126 : BTree Nat := (.node geo_flag_part_1124 geo_flag_part_1125)
+noncomputable abbrev geo_flag_part_1127 : BTree Nat := (.leaf (sunMask%
+    ["20261z278/1z145/4z130/4z18/22z144/"]))
+noncomputable abbrev geo_flag_part_1128 : BTree Nat := (.leaf (sunMask%
+    ["1z119/10000000008z145/20000000002z441/"]))
+noncomputable abbrev geo_flag_part_1129 : BTree Nat := (.node geo_flag_part_1127 geo_flag_part_1128)
+noncomputable abbrev geo_flag_part_1130 : BTree Nat := (.node geo_flag_part_1126 geo_flag_part_1129)
+noncomputable abbrev geo_flag_part_1131 : BTree Nat := (.node geo_flag_part_1123 geo_flag_part_1130)
+noncomputable abbrev geo_flag_part_1132 : BTree Nat := (.leaf (sunMask%
+    ["2z151/2z267/4z166/"]))
+noncomputable abbrev geo_flag_part_1133 : BTree Nat := (.leaf (sunMask% ["20002z272/2z157/4z20/"]))
+noncomputable abbrev geo_flag_part_1134 : BTree Nat := (.node geo_flag_part_1132 geo_flag_part_1133)
+noncomputable abbrev geo_flag_part_1135 : BTree Nat := (.leaf
+    0x820000000000000000000000000000000020)
+noncomputable abbrev geo_flag_part_1136 : BTree Nat := (.leaf 0x80000800000000000000000000000a0)
+noncomputable abbrev geo_flag_part_1137 : BTree Nat := (.node geo_flag_part_1135 geo_flag_part_1136)
+noncomputable abbrev geo_flag_part_1138 : BTree Nat := (.node geo_flag_part_1134 geo_flag_part_1137)
+noncomputable abbrev geo_flag_part_1139 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1140 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1141 : BTree Nat := (.node geo_flag_part_1139 geo_flag_part_1140)
+noncomputable abbrev geo_flag_part_1142 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1143 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1144 : BTree Nat := (.node geo_flag_part_1142 geo_flag_part_1143)
+noncomputable abbrev geo_flag_part_1145 : BTree Nat := (.node geo_flag_part_1141 geo_flag_part_1144)
+noncomputable abbrev geo_flag_part_1146 : BTree Nat := (.node geo_flag_part_1138 geo_flag_part_1145)
+noncomputable abbrev geo_flag_part_1147 : BTree Nat := (.node geo_flag_part_1131 geo_flag_part_1146)
+noncomputable abbrev geo_flag_part_1148 : BTree Nat := (.node geo_flag_part_1116 geo_flag_part_1147)
+noncomputable abbrev geo_flag_part_1149 : BTree Nat := (.node geo_flag_part_1085 geo_flag_part_1148)
+noncomputable abbrev geo_flag_part_1150 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask413)
+noncomputable abbrev geo_flag_part_1151 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask414)
+noncomputable abbrev geo_flag_part_1152 : BTree Nat := (.node geo_flag_part_1150 geo_flag_part_1151)
+noncomputable abbrev geo_flag_part_1153 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask415)
+noncomputable abbrev geo_flag_part_1154 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask416)
+noncomputable abbrev geo_flag_part_1155 : BTree Nat := (.node geo_flag_part_1153 geo_flag_part_1154)
+noncomputable abbrev geo_flag_part_1156 : BTree Nat := (.node geo_flag_part_1152 geo_flag_part_1155)
+noncomputable abbrev geo_flag_part_1157 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask417)
+noncomputable abbrev geo_flag_part_1158 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask418)
+noncomputable abbrev geo_flag_part_1159 : BTree Nat := (.node geo_flag_part_1157 geo_flag_part_1158)
+noncomputable abbrev geo_flag_part_1160 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask419)
+noncomputable abbrev geo_flag_part_1161 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask420)
+noncomputable abbrev geo_flag_part_1162 : BTree Nat := (.node geo_flag_part_1160 geo_flag_part_1161)
+noncomputable abbrev geo_flag_part_1163 : BTree Nat := (.node geo_flag_part_1159 geo_flag_part_1162)
+noncomputable abbrev geo_flag_part_1164 : BTree Nat := (.node geo_flag_part_1156 geo_flag_part_1163)
+noncomputable abbrev geo_flag_part_1165 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask421)
+noncomputable abbrev geo_flag_part_1166 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask422)
+noncomputable abbrev geo_flag_part_1167 : BTree Nat := (.node geo_flag_part_1165 geo_flag_part_1166)
+noncomputable abbrev geo_flag_part_1168 : BTree Nat := (.leaf (sunMask%
+    ["4z292/41z129/4z459/4z699/4z10/9z564/40000004z13/"]))
+noncomputable abbrev geo_flag_part_1169 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask423)
+noncomputable abbrev geo_flag_part_1170 : BTree Nat := (.node geo_flag_part_1168 geo_flag_part_1169)
+noncomputable abbrev geo_flag_part_1171 : BTree Nat := (.node geo_flag_part_1167 geo_flag_part_1170)
+noncomputable abbrev geo_flag_part_1172 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask424)
+noncomputable abbrev geo_flag_part_1173 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask425)
+noncomputable abbrev geo_flag_part_1174 : BTree Nat := (.node geo_flag_part_1172 geo_flag_part_1173)
+noncomputable abbrev geo_flag_part_1175 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask426)
+noncomputable abbrev geo_flag_part_1176 : BTree Nat := (.leaf (sunMask%
+    ["1z11/1z129/400000008000002z290/1z289/2z140/8z148/8z435/"]))
+noncomputable abbrev geo_flag_part_1177 : BTree Nat := (.node geo_flag_part_1175 geo_flag_part_1176)
+noncomputable abbrev geo_flag_part_1178 : BTree Nat := (.node geo_flag_part_1174 geo_flag_part_1177)
+noncomputable abbrev geo_flag_part_1179 : BTree Nat := (.node geo_flag_part_1171 geo_flag_part_1178)
+noncomputable abbrev geo_flag_part_1180 : BTree Nat := (.node geo_flag_part_1164 geo_flag_part_1179)
+noncomputable abbrev geo_flag_part_1181 : BTree Nat := (.leaf (sunMask%
+    ["4z276/4z288/2z592/1z123/1z10/1z301/20"]))
+noncomputable abbrev geo_flag_part_1182 : BTree Nat := (.leaf (sunMask%
+    ["4z301/400000001z412/4000004z157/1z123/1z19/1z294/"]))
+noncomputable abbrev geo_flag_part_1183 : BTree Nat := (.node geo_flag_part_1181 geo_flag_part_1182)
+noncomputable abbrev geo_flag_part_1184 : BTree Nat := (.leaf (sunMask%
+    ["6z294/1z130/4z12/80000001z289/1z266/8z13/4z13/"]))
+noncomputable abbrev geo_flag_part_1185 : BTree Nat := (.leaf (sunMask%
+    ["2z146/4z277/1z146/2z445/8z153/"]))
+noncomputable abbrev geo_flag_part_1186 : BTree Nat := (.node geo_flag_part_1184 geo_flag_part_1185)
+noncomputable abbrev geo_flag_part_1187 : BTree Nat := (.node geo_flag_part_1183 geo_flag_part_1186)
+noncomputable abbrev geo_flag_part_1188 : BTree Nat := (.leaf (sunMask%
+    ["2002z151/808z147/2z132/1z143/8z148/1z133/4z165/"]))
+noncomputable abbrev geo_flag_part_1189 : BTree Nat := (.leaf (sunMask%
+    ["4z437/404z139/400000009z144/1z158/1z144/"]))
+noncomputable abbrev geo_flag_part_1190 : BTree Nat := (.node geo_flag_part_1188 geo_flag_part_1189)
+noncomputable abbrev geo_flag_part_1191 : BTree Nat := (.leaf (sunMask%
+    ["8z143/20001z149/8z128/44004z137/104z144/2z163/4000"]))
+noncomputable abbrev geo_flag_part_1192 : BTree Nat := (.leaf (sunMask%
+    ["1z427/4z307/4800"]))
+noncomputable abbrev geo_flag_part_1193 : BTree Nat := (.node geo_flag_part_1191 geo_flag_part_1192)
+noncomputable abbrev geo_flag_part_1194 : BTree Nat := (.node geo_flag_part_1190 geo_flag_part_1193)
+noncomputable abbrev geo_flag_part_1195 : BTree Nat := (.node geo_flag_part_1187 geo_flag_part_1194)
+noncomputable abbrev geo_flag_part_1196 : BTree Nat := (.leaf (sunMask% ["1z165/1z438/"]))
+noncomputable abbrev geo_flag_part_1197 : BTree Nat := (.leaf (sunMask% ["1z433/"]))
+noncomputable abbrev geo_flag_part_1198 : BTree Nat := (.node geo_flag_part_1196 geo_flag_part_1197)
+noncomputable abbrev geo_flag_part_1199 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1200 : BTree Nat := (.leaf (sunMask% ["80000004z151/4z13/"]))
+noncomputable abbrev geo_flag_part_1201 : BTree Nat := (.node geo_flag_part_1199 geo_flag_part_1200)
+noncomputable abbrev geo_flag_part_1202 : BTree Nat := (.node geo_flag_part_1198 geo_flag_part_1201)
+noncomputable abbrev geo_flag_part_1203 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1204 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1205 : BTree Nat := (.node geo_flag_part_1203 geo_flag_part_1204)
+noncomputable abbrev geo_flag_part_1206 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1207 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1208 : BTree Nat := (.node geo_flag_part_1206 geo_flag_part_1207)
+noncomputable abbrev geo_flag_part_1209 : BTree Nat := (.node geo_flag_part_1205 geo_flag_part_1208)
+noncomputable abbrev geo_flag_part_1210 : BTree Nat := (.node geo_flag_part_1202 geo_flag_part_1209)
+noncomputable abbrev geo_flag_part_1211 : BTree Nat := (.node geo_flag_part_1195 geo_flag_part_1210)
+noncomputable abbrev geo_flag_part_1212 : BTree Nat := (.node geo_flag_part_1180 geo_flag_part_1211)
+noncomputable abbrev geo_flag_part_1213 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask427)
+noncomputable abbrev geo_flag_part_1214 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask428)
+noncomputable abbrev geo_flag_part_1215 : BTree Nat := (.node geo_flag_part_1213 geo_flag_part_1214)
+noncomputable abbrev geo_flag_part_1216 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask429)
+noncomputable abbrev geo_flag_part_1217 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask430)
+noncomputable abbrev geo_flag_part_1218 : BTree Nat := (.node geo_flag_part_1216 geo_flag_part_1217)
+noncomputable abbrev geo_flag_part_1219 : BTree Nat := (.node geo_flag_part_1215 geo_flag_part_1218)
+noncomputable abbrev geo_flag_part_1220 : BTree Nat := (.leaf (sunMask%
+    ["1z431/4z272/4z582/1z587/8z410/4z720/4z286/2z21/5z136/20000000"]))
+noncomputable abbrev geo_flag_part_1221 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask431)
+noncomputable abbrev geo_flag_part_1222 : BTree Nat := (.node geo_flag_part_1220 geo_flag_part_1221)
+noncomputable abbrev geo_flag_part_1223 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask432)
+noncomputable abbrev geo_flag_part_1224 : BTree Nat := (.leaf (sunMask%
+    ["4z158/8z139/8z134/4z283/1z1028/8z560/80000008z282/8z296/200000"]))
+noncomputable abbrev geo_flag_part_1225 : BTree Nat := (.node geo_flag_part_1223 geo_flag_part_1224)
+noncomputable abbrev geo_flag_part_1226 : BTree Nat := (.node geo_flag_part_1222 geo_flag_part_1225)
+noncomputable abbrev geo_flag_part_1227 : BTree Nat := (.node geo_flag_part_1219 geo_flag_part_1226)
+noncomputable abbrev geo_flag_part_1228 : BTree Nat := (.leaf (sunMask%
+    ["10002z134/2z143/1z442/101z862/1z576/8z142/8z146/"]))
+noncomputable abbrev geo_flag_part_1229 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask433)
+noncomputable abbrev geo_flag_part_1230 : BTree Nat := (.node geo_flag_part_1228 geo_flag_part_1229)
+noncomputable abbrev geo_flag_part_1231 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask434)
+noncomputable abbrev geo_flag_part_1232 : BTree Nat := (.leaf (sunMask%
+    ["104z139/202z137/4z728/2z849/8000004z296/"]))
+noncomputable abbrev geo_flag_part_1233 : BTree Nat := (.node geo_flag_part_1231 geo_flag_part_1232)
+noncomputable abbrev geo_flag_part_1234 : BTree Nat := (.node geo_flag_part_1230 geo_flag_part_1233)
+noncomputable abbrev geo_flag_part_1235 : BTree Nat := (.leaf (sunMask%
+    ["1z137/200000001z716/1z572/2z290/4z281/10001z279/8z18/"]))
+noncomputable abbrev geo_flag_part_1236 : BTree Nat := (.leaf (sunMask%
+    ["2z712/2z134/8z156/2z132/8z12/8z141/1z142/20000"]))
+noncomputable abbrev geo_flag_part_1237 : BTree Nat := (.node geo_flag_part_1235 geo_flag_part_1236)
+noncomputable abbrev geo_flag_part_1238 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask435)
+noncomputable abbrev geo_flag_part_1239 : BTree Nat := (.leaf (sunMask%
+    ["8z140/4z136/5z306/2z131/2z423/40000000001z283/9z287/8z14/"]))
+noncomputable abbrev geo_flag_part_1240 : BTree Nat := (.node geo_flag_part_1238 geo_flag_part_1239)
+noncomputable abbrev geo_flag_part_1241 : BTree Nat := (.node geo_flag_part_1237 geo_flag_part_1240)
+noncomputable abbrev geo_flag_part_1242 : BTree Nat := (.node geo_flag_part_1234 geo_flag_part_1241)
+noncomputable abbrev geo_flag_part_1243 : BTree Nat := (.node geo_flag_part_1227 geo_flag_part_1242)
+noncomputable abbrev geo_flag_part_1244 : BTree Nat := (.leaf (sunMask%
+    ["4z270/1z871/80000002z295/"]))
+noncomputable abbrev geo_flag_part_1245 : BTree Nat := (.leaf (sunMask%
+    ["4z157/8z140/4z145/4z280/8z150/1z431/1z279/4z18/"]))
+noncomputable abbrev geo_flag_part_1246 : BTree Nat := (.node geo_flag_part_1244 geo_flag_part_1245)
+noncomputable abbrev geo_flag_part_1247 : BTree Nat := (.leaf (sunMask%
+    ["8000004z135/201z282/20200008z430/1z141/1000002z147/8z282/20000000"]))
+noncomputable abbrev geo_flag_part_1248 : BTree Nat := (.leaf (sunMask%
+    ["2z289/40008z289/1z144/10000000001z128/4z18/"]))
+noncomputable abbrev geo_flag_part_1249 : BTree Nat := (.node geo_flag_part_1247 geo_flag_part_1248)
+noncomputable abbrev geo_flag_part_1250 : BTree Nat := (.node geo_flag_part_1246 geo_flag_part_1249)
+noncomputable abbrev geo_flag_part_1251 : BTree Nat := (.leaf (sunMask%
+    ["4z21/1z123/4z729/1z283/8z14/"]))
+noncomputable abbrev geo_flag_part_1252 : BTree Nat := (.leaf (sunMask%
+    ["4z284/800008z282/1z11/8z290/"]))
+noncomputable abbrev geo_flag_part_1253 : BTree Nat := (.node geo_flag_part_1251 geo_flag_part_1252)
+noncomputable abbrev geo_flag_part_1254 : BTree Nat := (.leaf (sunMask% ["2z143/4z573/1z157/"]))
+noncomputable abbrev geo_flag_part_1255 : BTree Nat := (.leaf (sunMask% ["6z141/8z282/8z302/"]))
+noncomputable abbrev geo_flag_part_1256 : BTree Nat := (.node geo_flag_part_1254 geo_flag_part_1255)
+noncomputable abbrev geo_flag_part_1257 : BTree Nat := (.node geo_flag_part_1253 geo_flag_part_1256)
+noncomputable abbrev geo_flag_part_1258 : BTree Nat := (.node geo_flag_part_1250 geo_flag_part_1257)
+noncomputable abbrev geo_flag_part_1259 : BTree Nat := (.leaf (sunMask% ["8z423/200000002z158/"]))
+noncomputable abbrev geo_flag_part_1260 : BTree Nat := (.leaf (sunMask%
+    ["1z147/"]))
+noncomputable abbrev geo_flag_part_1261 : BTree Nat := (.node geo_flag_part_1259 geo_flag_part_1260)
+noncomputable abbrev geo_flag_part_1262 : BTree Nat := (.leaf (sunMask% ["81z143/3z157/"]))
+noncomputable abbrev geo_flag_part_1263 : BTree Nat := (.leaf (sunMask%
+    ["1z141/40000000"]))
+noncomputable abbrev geo_flag_part_1264 : BTree Nat := (.node geo_flag_part_1262 geo_flag_part_1263)
+noncomputable abbrev geo_flag_part_1265 : BTree Nat := (.node geo_flag_part_1261 geo_flag_part_1264)
+noncomputable abbrev geo_flag_part_1266 : BTree Nat := (.leaf 0x800000020000000)
+noncomputable abbrev geo_flag_part_1267 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1268 : BTree Nat := (.node geo_flag_part_1266 geo_flag_part_1267)
+noncomputable abbrev geo_flag_part_1269 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1270 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1271 : BTree Nat := (.node geo_flag_part_1269 geo_flag_part_1270)
+noncomputable abbrev geo_flag_part_1272 : BTree Nat := (.node geo_flag_part_1268 geo_flag_part_1271)
+noncomputable abbrev geo_flag_part_1273 : BTree Nat := (.node geo_flag_part_1265 geo_flag_part_1272)
+noncomputable abbrev geo_flag_part_1274 : BTree Nat := (.node geo_flag_part_1258 geo_flag_part_1273)
+noncomputable abbrev geo_flag_part_1275 : BTree Nat := (.node geo_flag_part_1243 geo_flag_part_1274)
+noncomputable abbrev geo_flag_part_1276 : BTree Nat := (.node geo_flag_part_1212 geo_flag_part_1275)
+noncomputable abbrev geo_flag_part_1277 : BTree Nat := (.node geo_flag_part_1149 geo_flag_part_1276)
+noncomputable abbrev geo_flag_part_1278 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask436)
+noncomputable abbrev geo_flag_part_1279 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask437)
+noncomputable abbrev geo_flag_part_1280 : BTree Nat := (.node geo_flag_part_1278 geo_flag_part_1279)
+noncomputable abbrev geo_flag_part_1281 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask438)
+noncomputable abbrev geo_flag_part_1282 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask439)
+noncomputable abbrev geo_flag_part_1283 : BTree Nat := (.node geo_flag_part_1281 geo_flag_part_1282)
+noncomputable abbrev geo_flag_part_1284 : BTree Nat := (.node geo_flag_part_1280 geo_flag_part_1283)
+noncomputable abbrev geo_flag_part_1285 : BTree Nat := (.leaf (sunMask%
+    ["4z580/4z434/402z135/2z1007/2z442/2z129/2z737/"]))
+noncomputable abbrev geo_flag_part_1286 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask440)
+noncomputable abbrev geo_flag_part_1287 : BTree Nat := (.node geo_flag_part_1285 geo_flag_part_1286)
+noncomputable abbrev geo_flag_part_1288 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask441)
+noncomputable abbrev geo_flag_part_1289 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask442)
+noncomputable abbrev geo_flag_part_1290 : BTree Nat := (.node geo_flag_part_1288 geo_flag_part_1289)
+noncomputable abbrev geo_flag_part_1291 : BTree Nat := (.node geo_flag_part_1287 geo_flag_part_1290)
+noncomputable abbrev geo_flag_part_1292 : BTree Nat := (.node geo_flag_part_1284 geo_flag_part_1291)
+noncomputable abbrev geo_flag_part_1293 : BTree Nat := (.leaf (sunMask%
+    ["2z425/1402z279/2z441/81z708/az1021/4"]))
+noncomputable abbrev geo_flag_part_1294 : BTree Nat := (.leaf (sunMask%
+    ["1z136/4z288/4z143/4000000090002z566/4z285/3z582/1z151/"]))
+noncomputable abbrev geo_flag_part_1295 : BTree Nat := (.node geo_flag_part_1293 geo_flag_part_1294)
+noncomputable abbrev geo_flag_part_1296 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask443)
+noncomputable abbrev geo_flag_part_1297 : BTree Nat := (.leaf (sunMask%
+    ["8z287/20000004z149/2z285/10101z144/6z283/8z426/1z138/8z148/8z153/"]))
+noncomputable abbrev geo_flag_part_1298 : BTree Nat := (.node geo_flag_part_1296 geo_flag_part_1297)
+noncomputable abbrev geo_flag_part_1299 : BTree Nat := (.node geo_flag_part_1295 geo_flag_part_1298)
+noncomputable abbrev geo_flag_part_1300 : BTree Nat := (.leaf (sunMask%
+    ["1z1284/4z151/42z129/2z11/8z422/1z302/"]))
+noncomputable abbrev geo_flag_part_1301 : BTree Nat := (.leaf (sunMask%
+    ["2z288/4z575/400000000010045z132/4z433/4z145/1z296/"]))
+noncomputable abbrev geo_flag_part_1302 : BTree Nat := (.node geo_flag_part_1300 geo_flag_part_1301)
+noncomputable abbrev geo_flag_part_1303 : BTree Nat := (.leaf (sunMask%
+    ["4z144/1z158/2z860/2z570/9z288/10000010"]))
+noncomputable abbrev geo_flag_part_1304 : BTree Nat := (.leaf (sunMask%
+    ["1z145/1z439/2z713/9z153/"]))
+noncomputable abbrev geo_flag_part_1305 : BTree Nat := (.node geo_flag_part_1303 geo_flag_part_1304)
+noncomputable abbrev geo_flag_part_1306 : BTree Nat := (.node geo_flag_part_1302 geo_flag_part_1305)
+noncomputable abbrev geo_flag_part_1307 : BTree Nat := (.node geo_flag_part_1299 geo_flag_part_1306)
+noncomputable abbrev geo_flag_part_1308 : BTree Nat := (.node geo_flag_part_1292 geo_flag_part_1307)
+noncomputable abbrev geo_flag_part_1309 : BTree Nat := (.leaf (sunMask%
+    ["2z723/2z417/8z152/1z296/"]))
+noncomputable abbrev geo_flag_part_1310 : BTree Nat := (.leaf (sunMask%
+    ["1z444/4z129/4z12/1z419/4z287/8z14/4z128/4z15/"]))
+noncomputable abbrev geo_flag_part_1311 : BTree Nat := (.node geo_flag_part_1309 geo_flag_part_1310)
+noncomputable abbrev geo_flag_part_1312 : BTree Nat := (.leaf (sunMask%
+    ["1z148/2z417/2z147/1z441/4z136/10000004"]))
+noncomputable abbrev geo_flag_part_1313 : BTree Nat := (.leaf (sunMask%
+    ["86z149/2z429/2z428/4z11/4"]))
+noncomputable abbrev geo_flag_part_1314 : BTree Nat := (.node geo_flag_part_1312 geo_flag_part_1313)
+noncomputable abbrev geo_flag_part_1315 : BTree Nat := (.node geo_flag_part_1311 geo_flag_part_1314)
+noncomputable abbrev geo_flag_part_1316 : BTree Nat := (.leaf (sunMask%
+    ["1z288/1z418/10001z285/4000000010000000"]))
+noncomputable abbrev geo_flag_part_1317 : BTree Nat := (.leaf (sunMask% ["1z580/"]))
+noncomputable abbrev geo_flag_part_1318 : BTree Nat := (.node geo_flag_part_1316 geo_flag_part_1317)
+noncomputable abbrev geo_flag_part_1319 : BTree Nat := (.leaf (sunMask% ["4z575/1z294/2000000000"]))
+noncomputable abbrev geo_flag_part_1320 : BTree Nat := (.leaf (sunMask% ["1z132/1001z149/2z151/"]))
+noncomputable abbrev geo_flag_part_1321 : BTree Nat := (.node geo_flag_part_1319 geo_flag_part_1320)
+noncomputable abbrev geo_flag_part_1322 : BTree Nat := (.node geo_flag_part_1318 geo_flag_part_1321)
+noncomputable abbrev geo_flag_part_1323 : BTree Nat := (.node geo_flag_part_1315 geo_flag_part_1322)
+noncomputable abbrev geo_flag_part_1324 : BTree Nat := (.leaf (sunMask% ["1002z150/"]))
+noncomputable abbrev geo_flag_part_1325 : BTree Nat := (.leaf (sunMask% ["1z286/2z150/"]))
+noncomputable abbrev geo_flag_part_1326 : BTree Nat := (.node geo_flag_part_1324 geo_flag_part_1325)
+noncomputable abbrev geo_flag_part_1327 : BTree Nat := (.leaf (sunMask% ["4z146/2z151/"]))
+noncomputable abbrev geo_flag_part_1328 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1329 : BTree Nat := (.node geo_flag_part_1327 geo_flag_part_1328)
+noncomputable abbrev geo_flag_part_1330 : BTree Nat := (.node geo_flag_part_1326 geo_flag_part_1329)
+noncomputable abbrev geo_flag_part_1331 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1332 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1333 : BTree Nat := (.node geo_flag_part_1331 geo_flag_part_1332)
+noncomputable abbrev geo_flag_part_1334 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1335 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1336 : BTree Nat := (.node geo_flag_part_1334 geo_flag_part_1335)
+noncomputable abbrev geo_flag_part_1337 : BTree Nat := (.node geo_flag_part_1333 geo_flag_part_1336)
+noncomputable abbrev geo_flag_part_1338 : BTree Nat := (.node geo_flag_part_1330 geo_flag_part_1337)
+noncomputable abbrev geo_flag_part_1339 : BTree Nat := (.node geo_flag_part_1323 geo_flag_part_1338)
+noncomputable abbrev geo_flag_part_1340 : BTree Nat := (.node geo_flag_part_1308 geo_flag_part_1339)
+noncomputable abbrev geo_flag_part_1341 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask444)
+noncomputable abbrev geo_flag_part_1342 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask445)
+noncomputable abbrev geo_flag_part_1343 : BTree Nat := (.node geo_flag_part_1341 geo_flag_part_1342)
+noncomputable abbrev geo_flag_part_1344 : BTree Nat := (.leaf (sunMask%
+    ["8z136/1z295/8z431/8z431/8z1002/1z143/1009z1012/"]))
+noncomputable abbrev geo_flag_part_1345 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask446)
+noncomputable abbrev geo_flag_part_1346 : BTree Nat := (.node geo_flag_part_1344 geo_flag_part_1345)
+noncomputable abbrev geo_flag_part_1347 : BTree Nat := (.node geo_flag_part_1343 geo_flag_part_1346)
+noncomputable abbrev geo_flag_part_1348 : BTree Nat := (.leaf (sunMask%
+    ["408z148/8z137/1z291/1z289/8z136/4z291/1z146/808z279/4z1013/8z148/"]))
+noncomputable abbrev geo_flag_part_1349 : BTree Nat := (.leaf (sunMask%
+    ["18z429/8z284/1z147/101z1148/9z148/"]))
+noncomputable abbrev geo_flag_part_1350 : BTree Nat := (.node geo_flag_part_1348 geo_flag_part_1349)
+noncomputable abbrev geo_flag_part_1351 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask447)
+noncomputable abbrev geo_flag_part_1352 : BTree Nat := (.leaf (sunMask%
+    ["8z857/4z438/8z282/1z146/8z431/8z281/100000008z290/"]))
+noncomputable abbrev geo_flag_part_1353 : BTree Nat := (.node geo_flag_part_1351 geo_flag_part_1352)
+noncomputable abbrev geo_flag_part_1354 : BTree Nat := (.node geo_flag_part_1350 geo_flag_part_1353)
+noncomputable abbrev geo_flag_part_1355 : BTree Nat := (.node geo_flag_part_1347 geo_flag_part_1354)
+noncomputable abbrev geo_flag_part_1356 : BTree Nat := (.leaf certificateQuadGeo8R02TabMask448)
+noncomputable abbrev geo_flag_part_1357 : BTree Nat := (.leaf (sunMask%
+    ["8z575/4z144/1002z1442/800"]))
+noncomputable abbrev geo_flag_part_1358 : BTree Nat := (.node geo_flag_part_1356 geo_flag_part_1357)
+noncomputable abbrev geo_flag_part_1359 : BTree Nat := (.leaf (sunMask% ["8z422/4z1019/"]))
+noncomputable abbrev geo_flag_part_1360 : BTree Nat := (.leaf (sunMask%
+    ["800000001z277/4z288/1z151/8z142/1z286/8z1012/"]))
+noncomputable abbrev geo_flag_part_1361 : BTree Nat := (.node geo_flag_part_1359 geo_flag_part_1360)
+noncomputable abbrev geo_flag_part_1362 : BTree Nat := (.node geo_flag_part_1358 geo_flag_part_1361)
+noncomputable abbrev geo_flag_part_1363 : BTree Nat := (.leaf (sunMask%
+    ["1z150/8z141/8z148/"]))
+noncomputable abbrev geo_flag_part_1364 : BTree Nat := (.leaf (sunMask%
+    ["401z146/808z861/8z283/2z147/808z146/"]))
+noncomputable abbrev geo_flag_part_1365 : BTree Nat := (.node geo_flag_part_1363 geo_flag_part_1364)
+noncomputable abbrev geo_flag_part_1366 : BTree Nat := (.leaf (sunMask%
+    ["8z137/1z146/1z140/2z143/1z578/4z580/810"]))
+noncomputable abbrev geo_flag_part_1367 : BTree Nat := (.leaf (sunMask%
+    ["2001z284/1z433/4z582/80"]))
+noncomputable abbrev geo_flag_part_1368 : BTree Nat := (.node geo_flag_part_1366 geo_flag_part_1367)
+noncomputable abbrev geo_flag_part_1369 : BTree Nat := (.node geo_flag_part_1365 geo_flag_part_1368)
+noncomputable abbrev geo_flag_part_1370 : BTree Nat := (.node geo_flag_part_1362 geo_flag_part_1369)
+noncomputable abbrev geo_flag_part_1371 : BTree Nat := (.node geo_flag_part_1355 geo_flag_part_1370)
+noncomputable abbrev geo_flag_part_1372 : BTree Nat := (.leaf (sunMask%
+    ["2z282/1z720/1z441/"]))
+noncomputable abbrev geo_flag_part_1373 : BTree Nat := (.leaf (sunMask%
+    ["1z278/100100004z423/104z149/2z285/8z145/800"]))
+noncomputable abbrev geo_flag_part_1374 : BTree Nat := (.node geo_flag_part_1372 geo_flag_part_1373)
+noncomputable abbrev geo_flag_part_1375 : BTree Nat := (.leaf (sunMask% ["8z144/"]))
+noncomputable abbrev geo_flag_part_1376 : BTree Nat := (.leaf (sunMask%
+    ["2z422/1z143/1z294/1008z143/8"]))
+noncomputable abbrev geo_flag_part_1377 : BTree Nat := (.node geo_flag_part_1375 geo_flag_part_1376)
+noncomputable abbrev geo_flag_part_1378 : BTree Nat := (.node geo_flag_part_1374 geo_flag_part_1377)
+noncomputable abbrev geo_flag_part_1379 : BTree Nat := (.leaf (sunMask% ["2z425/1z575/10000808"]))
+noncomputable abbrev geo_flag_part_1380 : BTree Nat := (.leaf (sunMask% ["2z718/800"]))
+noncomputable abbrev geo_flag_part_1381 : BTree Nat := (.node geo_flag_part_1379 geo_flag_part_1380)
+noncomputable abbrev geo_flag_part_1382 : BTree Nat := (.leaf (sunMask% ["2z140/8z431/808z146/"]))
+noncomputable abbrev geo_flag_part_1383 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1384 : BTree Nat := (.node geo_flag_part_1382 geo_flag_part_1383)
+noncomputable abbrev geo_flag_part_1385 : BTree Nat := (.node geo_flag_part_1381 geo_flag_part_1384)
+noncomputable abbrev geo_flag_part_1386 : BTree Nat := (.node geo_flag_part_1378 geo_flag_part_1385)
+noncomputable abbrev geo_flag_part_1387 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1388 : BTree Nat := (.leaf (sunMask% ["8z153/"]))
+noncomputable abbrev geo_flag_part_1389 : BTree Nat := (.node geo_flag_part_1387 geo_flag_part_1388)
+noncomputable abbrev geo_flag_part_1390 : BTree Nat := (.leaf (sunMask% ["4z290/10"]))
+noncomputable abbrev geo_flag_part_1391 : BTree Nat := (.leaf (sunMask%
+    ["1z141/40000080"]))
+noncomputable abbrev geo_flag_part_1392 : BTree Nat := (.node geo_flag_part_1390 geo_flag_part_1391)
+noncomputable abbrev geo_flag_part_1393 : BTree Nat := (.node geo_flag_part_1389 geo_flag_part_1392)
+noncomputable abbrev geo_flag_part_1394 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1395 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1396 : BTree Nat := (.node geo_flag_part_1394 geo_flag_part_1395)
+noncomputable abbrev geo_flag_part_1397 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1398 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1399 : BTree Nat := (.node geo_flag_part_1397 geo_flag_part_1398)
+noncomputable abbrev geo_flag_part_1400 : BTree Nat := (.node geo_flag_part_1396 geo_flag_part_1399)
+noncomputable abbrev geo_flag_part_1401 : BTree Nat := (.node geo_flag_part_1393 geo_flag_part_1400)
+noncomputable abbrev geo_flag_part_1402 : BTree Nat := (.node geo_flag_part_1386 geo_flag_part_1401)
+noncomputable abbrev geo_flag_part_1403 : BTree Nat := (.node geo_flag_part_1371 geo_flag_part_1402)
+noncomputable abbrev geo_flag_part_1404 : BTree Nat := (.node geo_flag_part_1340 geo_flag_part_1403)
+noncomputable abbrev geo_flag_part_1405 : BTree Nat := (.leaf (sunMask%
+    ["2z288/4z1295/1z1435/2z868/"]))
+noncomputable abbrev geo_flag_part_1406 : BTree Nat := (.leaf (sunMask%
+    ["1z284/40001z426/2002z1294/2z723/"]))
+noncomputable abbrev geo_flag_part_1407 : BTree Nat := (.node geo_flag_part_1405 geo_flag_part_1406)
+noncomputable abbrev geo_flag_part_1408 : BTree Nat := (.leaf (sunMask%
+    ["1z1007/1z290/1z1291/8z1012/"]))
+noncomputable abbrev geo_flag_part_1409 : BTree Nat := (.leaf (sunMask%
+    ["8z288/4z1439/21z434/"]))
+noncomputable abbrev geo_flag_part_1410 : BTree Nat := (.node geo_flag_part_1408 geo_flag_part_1409)
+noncomputable abbrev geo_flag_part_1411 : BTree Nat := (.node geo_flag_part_1407 geo_flag_part_1410)
+noncomputable abbrev geo_flag_part_1412 : BTree Nat := (.leaf (sunMask%
+    ["4z143/4z1291/8z718/2z725/"]))
+noncomputable abbrev geo_flag_part_1413 : BTree Nat := (.leaf (sunMask%
+    ["2z144/4z1007/4z139/8z575/1z144/2z1011/"]))
+noncomputable abbrev geo_flag_part_1414 : BTree Nat := (.node geo_flag_part_1412 geo_flag_part_1413)
+noncomputable abbrev geo_flag_part_1415 : BTree Nat := (.leaf (sunMask%
+    ["42z432/4z1582/4z141/4z867/"]))
+noncomputable abbrev geo_flag_part_1416 : BTree Nat := (.leaf (sunMask%
+    ["a0004z716/4z429/2z576/6z577/8z290/"]))
+noncomputable abbrev geo_flag_part_1417 : BTree Nat := (.node geo_flag_part_1415 geo_flag_part_1416)
+noncomputable abbrev geo_flag_part_1418 : BTree Nat := (.node geo_flag_part_1414 geo_flag_part_1417)
+noncomputable abbrev geo_flag_part_1419 : BTree Nat := (.node geo_flag_part_1411 geo_flag_part_1418)
+noncomputable abbrev geo_flag_part_1420 : BTree Nat := (.leaf (sunMask% ["8z1295/8z148/"]))
+noncomputable abbrev geo_flag_part_1421 : BTree Nat := (.leaf (sunMask%
+    ["4z433/2z435/"]))
+noncomputable abbrev geo_flag_part_1422 : BTree Nat := (.node geo_flag_part_1420 geo_flag_part_1421)
+noncomputable abbrev geo_flag_part_1423 : BTree Nat := (.leaf (sunMask%
+    ["1z146/2z433/4z859/404z1010/"]))
+noncomputable abbrev geo_flag_part_1424 : BTree Nat := (.leaf (sunMask% ["1z291/4z715/8z1012/"]))
+noncomputable abbrev geo_flag_part_1425 : BTree Nat := (.node geo_flag_part_1423 geo_flag_part_1424)
+noncomputable abbrev geo_flag_part_1426 : BTree Nat := (.node geo_flag_part_1422 geo_flag_part_1425)
+noncomputable abbrev geo_flag_part_1427 : BTree Nat := (.leaf (sunMask% ["4z1002/2z725/"]))
+noncomputable abbrev geo_flag_part_1428 : BTree Nat := (.leaf (sunMask%
+    ["4z284/80004z285/8z431/4z861/8z148/"]))
+noncomputable abbrev geo_flag_part_1429 : BTree Nat := (.node geo_flag_part_1427 geo_flag_part_1428)
+noncomputable abbrev geo_flag_part_1430 : BTree Nat := (.leaf (sunMask%
+    ["4z867/"]))
+noncomputable abbrev geo_flag_part_1431 : BTree Nat := (.leaf (sunMask% ["1z143/4z288/"]))
+noncomputable abbrev geo_flag_part_1432 : BTree Nat := (.node geo_flag_part_1430 geo_flag_part_1431)
+noncomputable abbrev geo_flag_part_1433 : BTree Nat := (.node geo_flag_part_1429 geo_flag_part_1432)
+noncomputable abbrev geo_flag_part_1434 : BTree Nat := (.node geo_flag_part_1426 geo_flag_part_1433)
+noncomputable abbrev geo_flag_part_1435 : BTree Nat := (.node geo_flag_part_1419 geo_flag_part_1434)
+noncomputable abbrev geo_flag_part_1436 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1437 : BTree Nat := (.leaf (sunMask%
+    ["1z286/1z288/1z718/8z148/"]))
+noncomputable abbrev geo_flag_part_1438 : BTree Nat := (.node geo_flag_part_1436 geo_flag_part_1437)
+noncomputable abbrev geo_flag_part_1439 : BTree Nat := (.leaf (sunMask% ["8z290/"]))
+noncomputable abbrev geo_flag_part_1440 : BTree Nat := (.leaf (sunMask% ["2z428/1z580/"]))
+noncomputable abbrev geo_flag_part_1441 : BTree Nat := (.node geo_flag_part_1439 geo_flag_part_1440)
+noncomputable abbrev geo_flag_part_1442 : BTree Nat := (.node geo_flag_part_1438 geo_flag_part_1441)
+noncomputable abbrev geo_flag_part_1443 : BTree Nat := (.leaf (sunMask% ["46z1007/10"]))
+noncomputable abbrev geo_flag_part_1444 : BTree Nat := (.leaf (sunMask% ["8z867/"]))
+noncomputable abbrev geo_flag_part_1445 : BTree Nat := (.node geo_flag_part_1443 geo_flag_part_1444)
+noncomputable abbrev geo_flag_part_1446 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1447 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1448 : BTree Nat := (.node geo_flag_part_1446 geo_flag_part_1447)
+noncomputable abbrev geo_flag_part_1449 : BTree Nat := (.node geo_flag_part_1445 geo_flag_part_1448)
+noncomputable abbrev geo_flag_part_1450 : BTree Nat := (.node geo_flag_part_1442 geo_flag_part_1449)
+noncomputable abbrev geo_flag_part_1451 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1452 : BTree Nat := (.leaf (sunMask% ["8z435/"]))
+noncomputable abbrev geo_flag_part_1453 : BTree Nat := (.node geo_flag_part_1451 geo_flag_part_1452)
+noncomputable abbrev geo_flag_part_1454 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1455 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1456 : BTree Nat := (.node geo_flag_part_1454 geo_flag_part_1455)
+noncomputable abbrev geo_flag_part_1457 : BTree Nat := (.node geo_flag_part_1453 geo_flag_part_1456)
+noncomputable abbrev geo_flag_part_1458 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1459 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1460 : BTree Nat := (.node geo_flag_part_1458 geo_flag_part_1459)
+noncomputable abbrev geo_flag_part_1461 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1462 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1463 : BTree Nat := (.node geo_flag_part_1461 geo_flag_part_1462)
+noncomputable abbrev geo_flag_part_1464 : BTree Nat := (.node geo_flag_part_1460 geo_flag_part_1463)
+noncomputable abbrev geo_flag_part_1465 : BTree Nat := (.node geo_flag_part_1457 geo_flag_part_1464)
+noncomputable abbrev geo_flag_part_1466 : BTree Nat := (.node geo_flag_part_1450 geo_flag_part_1465)
+noncomputable abbrev geo_flag_part_1467 : BTree Nat := (.node geo_flag_part_1435 geo_flag_part_1466)
+noncomputable abbrev geo_flag_part_1468 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1469 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1470 : BTree Nat := (.node geo_flag_part_1468 geo_flag_part_1469)
+noncomputable abbrev geo_flag_part_1471 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1472 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1473 : BTree Nat := (.node geo_flag_part_1471 geo_flag_part_1472)
+noncomputable abbrev geo_flag_part_1474 : BTree Nat := (.node geo_flag_part_1470 geo_flag_part_1473)
+noncomputable abbrev geo_flag_part_1475 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1476 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1477 : BTree Nat := (.node geo_flag_part_1475 geo_flag_part_1476)
+noncomputable abbrev geo_flag_part_1478 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1479 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1480 : BTree Nat := (.node geo_flag_part_1478 geo_flag_part_1479)
+noncomputable abbrev geo_flag_part_1481 : BTree Nat := (.node geo_flag_part_1477 geo_flag_part_1480)
+noncomputable abbrev geo_flag_part_1482 : BTree Nat := (.node geo_flag_part_1474 geo_flag_part_1481)
+noncomputable abbrev geo_flag_part_1483 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1484 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1485 : BTree Nat := (.node geo_flag_part_1483 geo_flag_part_1484)
+noncomputable abbrev geo_flag_part_1486 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1487 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1488 : BTree Nat := (.node geo_flag_part_1486 geo_flag_part_1487)
+noncomputable abbrev geo_flag_part_1489 : BTree Nat := (.node geo_flag_part_1485 geo_flag_part_1488)
+noncomputable abbrev geo_flag_part_1490 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1491 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1492 : BTree Nat := (.node geo_flag_part_1490 geo_flag_part_1491)
+noncomputable abbrev geo_flag_part_1493 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1494 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1495 : BTree Nat := (.node geo_flag_part_1493 geo_flag_part_1494)
+noncomputable abbrev geo_flag_part_1496 : BTree Nat := (.node geo_flag_part_1492 geo_flag_part_1495)
+noncomputable abbrev geo_flag_part_1497 : BTree Nat := (.node geo_flag_part_1489 geo_flag_part_1496)
+noncomputable abbrev geo_flag_part_1498 : BTree Nat := (.node geo_flag_part_1482 geo_flag_part_1497)
+noncomputable abbrev geo_flag_part_1499 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1500 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1501 : BTree Nat := (.node geo_flag_part_1499 geo_flag_part_1500)
+noncomputable abbrev geo_flag_part_1502 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1503 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1504 : BTree Nat := (.node geo_flag_part_1502 geo_flag_part_1503)
+noncomputable abbrev geo_flag_part_1505 : BTree Nat := (.node geo_flag_part_1501 geo_flag_part_1504)
+noncomputable abbrev geo_flag_part_1506 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1507 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1508 : BTree Nat := (.node geo_flag_part_1506 geo_flag_part_1507)
+noncomputable abbrev geo_flag_part_1509 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1510 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1511 : BTree Nat := (.node geo_flag_part_1509 geo_flag_part_1510)
+noncomputable abbrev geo_flag_part_1512 : BTree Nat := (.node geo_flag_part_1508 geo_flag_part_1511)
+noncomputable abbrev geo_flag_part_1513 : BTree Nat := (.node geo_flag_part_1505 geo_flag_part_1512)
+noncomputable abbrev geo_flag_part_1514 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1515 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1516 : BTree Nat := (.node geo_flag_part_1514 geo_flag_part_1515)
+noncomputable abbrev geo_flag_part_1517 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1518 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1519 : BTree Nat := (.node geo_flag_part_1517 geo_flag_part_1518)
+noncomputable abbrev geo_flag_part_1520 : BTree Nat := (.node geo_flag_part_1516 geo_flag_part_1519)
+noncomputable abbrev geo_flag_part_1521 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1522 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1523 : BTree Nat := (.node geo_flag_part_1521 geo_flag_part_1522)
+noncomputable abbrev geo_flag_part_1524 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1525 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1526 : BTree Nat := (.node geo_flag_part_1524 geo_flag_part_1525)
+noncomputable abbrev geo_flag_part_1527 : BTree Nat := (.node geo_flag_part_1523 geo_flag_part_1526)
+noncomputable abbrev geo_flag_part_1528 : BTree Nat := (.node geo_flag_part_1520 geo_flag_part_1527)
+noncomputable abbrev geo_flag_part_1529 : BTree Nat := (.node geo_flag_part_1513 geo_flag_part_1528)
+noncomputable abbrev geo_flag_part_1530 : BTree Nat := (.node geo_flag_part_1498 geo_flag_part_1529)
+noncomputable abbrev geo_flag_part_1531 : BTree Nat := (.node geo_flag_part_1467 geo_flag_part_1530)
+noncomputable abbrev geo_flag_part_1532 : BTree Nat := (.node geo_flag_part_1404 geo_flag_part_1531)
+noncomputable abbrev geo_flag_part_1533 : BTree Nat := (.node geo_flag_part_1277 geo_flag_part_1532)
+noncomputable abbrev geo_flag_part_1534 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1535 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1536 : BTree Nat := (.node geo_flag_part_1534 geo_flag_part_1535)
+noncomputable abbrev geo_flag_part_1537 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1538 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1539 : BTree Nat := (.node geo_flag_part_1537 geo_flag_part_1538)
+noncomputable abbrev geo_flag_part_1540 : BTree Nat := (.node geo_flag_part_1536 geo_flag_part_1539)
+noncomputable abbrev geo_flag_part_1541 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1542 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1543 : BTree Nat := (.node geo_flag_part_1541 geo_flag_part_1542)
+noncomputable abbrev geo_flag_part_1544 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1545 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1546 : BTree Nat := (.node geo_flag_part_1544 geo_flag_part_1545)
+noncomputable abbrev geo_flag_part_1547 : BTree Nat := (.node geo_flag_part_1543 geo_flag_part_1546)
+noncomputable abbrev geo_flag_part_1548 : BTree Nat := (.node geo_flag_part_1540 geo_flag_part_1547)
+noncomputable abbrev geo_flag_part_1549 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1550 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1551 : BTree Nat := (.node geo_flag_part_1549 geo_flag_part_1550)
+noncomputable abbrev geo_flag_part_1552 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1553 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1554 : BTree Nat := (.node geo_flag_part_1552 geo_flag_part_1553)
+noncomputable abbrev geo_flag_part_1555 : BTree Nat := (.node geo_flag_part_1551 geo_flag_part_1554)
+noncomputable abbrev geo_flag_part_1556 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1557 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1558 : BTree Nat := (.node geo_flag_part_1556 geo_flag_part_1557)
+noncomputable abbrev geo_flag_part_1559 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1560 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1561 : BTree Nat := (.node geo_flag_part_1559 geo_flag_part_1560)
+noncomputable abbrev geo_flag_part_1562 : BTree Nat := (.node geo_flag_part_1558 geo_flag_part_1561)
+noncomputable abbrev geo_flag_part_1563 : BTree Nat := (.node geo_flag_part_1555 geo_flag_part_1562)
+noncomputable abbrev geo_flag_part_1564 : BTree Nat := (.node geo_flag_part_1548 geo_flag_part_1563)
+noncomputable abbrev geo_flag_part_1565 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1566 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1567 : BTree Nat := (.node geo_flag_part_1565 geo_flag_part_1566)
+noncomputable abbrev geo_flag_part_1568 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1569 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1570 : BTree Nat := (.node geo_flag_part_1568 geo_flag_part_1569)
+noncomputable abbrev geo_flag_part_1571 : BTree Nat := (.node geo_flag_part_1567 geo_flag_part_1570)
+noncomputable abbrev geo_flag_part_1572 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1573 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1574 : BTree Nat := (.node geo_flag_part_1572 geo_flag_part_1573)
+noncomputable abbrev geo_flag_part_1575 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1576 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1577 : BTree Nat := (.node geo_flag_part_1575 geo_flag_part_1576)
+noncomputable abbrev geo_flag_part_1578 : BTree Nat := (.node geo_flag_part_1574 geo_flag_part_1577)
+noncomputable abbrev geo_flag_part_1579 : BTree Nat := (.node geo_flag_part_1571 geo_flag_part_1578)
+noncomputable abbrev geo_flag_part_1580 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1581 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1582 : BTree Nat := (.node geo_flag_part_1580 geo_flag_part_1581)
+noncomputable abbrev geo_flag_part_1583 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1584 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1585 : BTree Nat := (.node geo_flag_part_1583 geo_flag_part_1584)
+noncomputable abbrev geo_flag_part_1586 : BTree Nat := (.node geo_flag_part_1582 geo_flag_part_1585)
+noncomputable abbrev geo_flag_part_1587 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1588 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1589 : BTree Nat := (.node geo_flag_part_1587 geo_flag_part_1588)
+noncomputable abbrev geo_flag_part_1590 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1591 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1592 : BTree Nat := (.node geo_flag_part_1590 geo_flag_part_1591)
+noncomputable abbrev geo_flag_part_1593 : BTree Nat := (.node geo_flag_part_1589 geo_flag_part_1592)
+noncomputable abbrev geo_flag_part_1594 : BTree Nat := (.node geo_flag_part_1586 geo_flag_part_1593)
+noncomputable abbrev geo_flag_part_1595 : BTree Nat := (.node geo_flag_part_1579 geo_flag_part_1594)
+noncomputable abbrev geo_flag_part_1596 : BTree Nat := (.node geo_flag_part_1564 geo_flag_part_1595)
+noncomputable abbrev geo_flag_part_1597 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1598 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1599 : BTree Nat := (.node geo_flag_part_1597 geo_flag_part_1598)
+noncomputable abbrev geo_flag_part_1600 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1601 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1602 : BTree Nat := (.node geo_flag_part_1600 geo_flag_part_1601)
+noncomputable abbrev geo_flag_part_1603 : BTree Nat := (.node geo_flag_part_1599 geo_flag_part_1602)
+noncomputable abbrev geo_flag_part_1604 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1605 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1606 : BTree Nat := (.node geo_flag_part_1604 geo_flag_part_1605)
+noncomputable abbrev geo_flag_part_1607 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1608 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1609 : BTree Nat := (.node geo_flag_part_1607 geo_flag_part_1608)
+noncomputable abbrev geo_flag_part_1610 : BTree Nat := (.node geo_flag_part_1606 geo_flag_part_1609)
+noncomputable abbrev geo_flag_part_1611 : BTree Nat := (.node geo_flag_part_1603 geo_flag_part_1610)
+noncomputable abbrev geo_flag_part_1612 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1613 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1614 : BTree Nat := (.node geo_flag_part_1612 geo_flag_part_1613)
+noncomputable abbrev geo_flag_part_1615 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1616 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1617 : BTree Nat := (.node geo_flag_part_1615 geo_flag_part_1616)
+noncomputable abbrev geo_flag_part_1618 : BTree Nat := (.node geo_flag_part_1614 geo_flag_part_1617)
+noncomputable abbrev geo_flag_part_1619 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1620 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1621 : BTree Nat := (.node geo_flag_part_1619 geo_flag_part_1620)
+noncomputable abbrev geo_flag_part_1622 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1623 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1624 : BTree Nat := (.node geo_flag_part_1622 geo_flag_part_1623)
+noncomputable abbrev geo_flag_part_1625 : BTree Nat := (.node geo_flag_part_1621 geo_flag_part_1624)
+noncomputable abbrev geo_flag_part_1626 : BTree Nat := (.node geo_flag_part_1618 geo_flag_part_1625)
+noncomputable abbrev geo_flag_part_1627 : BTree Nat := (.node geo_flag_part_1611 geo_flag_part_1626)
+noncomputable abbrev geo_flag_part_1628 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1629 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1630 : BTree Nat := (.node geo_flag_part_1628 geo_flag_part_1629)
+noncomputable abbrev geo_flag_part_1631 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1632 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1633 : BTree Nat := (.node geo_flag_part_1631 geo_flag_part_1632)
+noncomputable abbrev geo_flag_part_1634 : BTree Nat := (.node geo_flag_part_1630 geo_flag_part_1633)
+noncomputable abbrev geo_flag_part_1635 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1636 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1637 : BTree Nat := (.node geo_flag_part_1635 geo_flag_part_1636)
+noncomputable abbrev geo_flag_part_1638 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1639 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1640 : BTree Nat := (.node geo_flag_part_1638 geo_flag_part_1639)
+noncomputable abbrev geo_flag_part_1641 : BTree Nat := (.node geo_flag_part_1637 geo_flag_part_1640)
+noncomputable abbrev geo_flag_part_1642 : BTree Nat := (.node geo_flag_part_1634 geo_flag_part_1641)
+noncomputable abbrev geo_flag_part_1643 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1644 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1645 : BTree Nat := (.node geo_flag_part_1643 geo_flag_part_1644)
+noncomputable abbrev geo_flag_part_1646 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1647 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1648 : BTree Nat := (.node geo_flag_part_1646 geo_flag_part_1647)
+noncomputable abbrev geo_flag_part_1649 : BTree Nat := (.node geo_flag_part_1645 geo_flag_part_1648)
+noncomputable abbrev geo_flag_part_1650 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1651 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1652 : BTree Nat := (.node geo_flag_part_1650 geo_flag_part_1651)
+noncomputable abbrev geo_flag_part_1653 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1654 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1655 : BTree Nat := (.node geo_flag_part_1653 geo_flag_part_1654)
+noncomputable abbrev geo_flag_part_1656 : BTree Nat := (.node geo_flag_part_1652 geo_flag_part_1655)
+noncomputable abbrev geo_flag_part_1657 : BTree Nat := (.node geo_flag_part_1649 geo_flag_part_1656)
+noncomputable abbrev geo_flag_part_1658 : BTree Nat := (.node geo_flag_part_1642 geo_flag_part_1657)
+noncomputable abbrev geo_flag_part_1659 : BTree Nat := (.node geo_flag_part_1627 geo_flag_part_1658)
+noncomputable abbrev geo_flag_part_1660 : BTree Nat := (.node geo_flag_part_1596 geo_flag_part_1659)
+noncomputable abbrev geo_flag_part_1661 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1662 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1663 : BTree Nat := (.node geo_flag_part_1661 geo_flag_part_1662)
+noncomputable abbrev geo_flag_part_1664 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1665 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1666 : BTree Nat := (.node geo_flag_part_1664 geo_flag_part_1665)
+noncomputable abbrev geo_flag_part_1667 : BTree Nat := (.node geo_flag_part_1663 geo_flag_part_1666)
+noncomputable abbrev geo_flag_part_1668 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1669 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1670 : BTree Nat := (.node geo_flag_part_1668 geo_flag_part_1669)
+noncomputable abbrev geo_flag_part_1671 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1672 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1673 : BTree Nat := (.node geo_flag_part_1671 geo_flag_part_1672)
+noncomputable abbrev geo_flag_part_1674 : BTree Nat := (.node geo_flag_part_1670 geo_flag_part_1673)
+noncomputable abbrev geo_flag_part_1675 : BTree Nat := (.node geo_flag_part_1667 geo_flag_part_1674)
+noncomputable abbrev geo_flag_part_1676 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1677 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1678 : BTree Nat := (.node geo_flag_part_1676 geo_flag_part_1677)
+noncomputable abbrev geo_flag_part_1679 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1680 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1681 : BTree Nat := (.node geo_flag_part_1679 geo_flag_part_1680)
+noncomputable abbrev geo_flag_part_1682 : BTree Nat := (.node geo_flag_part_1678 geo_flag_part_1681)
+noncomputable abbrev geo_flag_part_1683 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1684 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1685 : BTree Nat := (.node geo_flag_part_1683 geo_flag_part_1684)
+noncomputable abbrev geo_flag_part_1686 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1687 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1688 : BTree Nat := (.node geo_flag_part_1686 geo_flag_part_1687)
+noncomputable abbrev geo_flag_part_1689 : BTree Nat := (.node geo_flag_part_1685 geo_flag_part_1688)
+noncomputable abbrev geo_flag_part_1690 : BTree Nat := (.node geo_flag_part_1682 geo_flag_part_1689)
+noncomputable abbrev geo_flag_part_1691 : BTree Nat := (.node geo_flag_part_1675 geo_flag_part_1690)
+noncomputable abbrev geo_flag_part_1692 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1693 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1694 : BTree Nat := (.node geo_flag_part_1692 geo_flag_part_1693)
+noncomputable abbrev geo_flag_part_1695 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1696 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1697 : BTree Nat := (.node geo_flag_part_1695 geo_flag_part_1696)
+noncomputable abbrev geo_flag_part_1698 : BTree Nat := (.node geo_flag_part_1694 geo_flag_part_1697)
+noncomputable abbrev geo_flag_part_1699 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1700 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1701 : BTree Nat := (.node geo_flag_part_1699 geo_flag_part_1700)
+noncomputable abbrev geo_flag_part_1702 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1703 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1704 : BTree Nat := (.node geo_flag_part_1702 geo_flag_part_1703)
+noncomputable abbrev geo_flag_part_1705 : BTree Nat := (.node geo_flag_part_1701 geo_flag_part_1704)
+noncomputable abbrev geo_flag_part_1706 : BTree Nat := (.node geo_flag_part_1698 geo_flag_part_1705)
+noncomputable abbrev geo_flag_part_1707 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1708 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1709 : BTree Nat := (.node geo_flag_part_1707 geo_flag_part_1708)
+noncomputable abbrev geo_flag_part_1710 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1711 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1712 : BTree Nat := (.node geo_flag_part_1710 geo_flag_part_1711)
+noncomputable abbrev geo_flag_part_1713 : BTree Nat := (.node geo_flag_part_1709 geo_flag_part_1712)
+noncomputable abbrev geo_flag_part_1714 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1715 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1716 : BTree Nat := (.node geo_flag_part_1714 geo_flag_part_1715)
+noncomputable abbrev geo_flag_part_1717 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1718 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1719 : BTree Nat := (.node geo_flag_part_1717 geo_flag_part_1718)
+noncomputable abbrev geo_flag_part_1720 : BTree Nat := (.node geo_flag_part_1716 geo_flag_part_1719)
+noncomputable abbrev geo_flag_part_1721 : BTree Nat := (.node geo_flag_part_1713 geo_flag_part_1720)
+noncomputable abbrev geo_flag_part_1722 : BTree Nat := (.node geo_flag_part_1706 geo_flag_part_1721)
+noncomputable abbrev geo_flag_part_1723 : BTree Nat := (.node geo_flag_part_1691 geo_flag_part_1722)
+noncomputable abbrev geo_flag_part_1724 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1725 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1726 : BTree Nat := (.node geo_flag_part_1724 geo_flag_part_1725)
+noncomputable abbrev geo_flag_part_1727 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1728 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1729 : BTree Nat := (.node geo_flag_part_1727 geo_flag_part_1728)
+noncomputable abbrev geo_flag_part_1730 : BTree Nat := (.node geo_flag_part_1726 geo_flag_part_1729)
+noncomputable abbrev geo_flag_part_1731 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1732 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1733 : BTree Nat := (.node geo_flag_part_1731 geo_flag_part_1732)
+noncomputable abbrev geo_flag_part_1734 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1735 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1736 : BTree Nat := (.node geo_flag_part_1734 geo_flag_part_1735)
+noncomputable abbrev geo_flag_part_1737 : BTree Nat := (.node geo_flag_part_1733 geo_flag_part_1736)
+noncomputable abbrev geo_flag_part_1738 : BTree Nat := (.node geo_flag_part_1730 geo_flag_part_1737)
+noncomputable abbrev geo_flag_part_1739 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1740 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1741 : BTree Nat := (.node geo_flag_part_1739 geo_flag_part_1740)
+noncomputable abbrev geo_flag_part_1742 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1743 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1744 : BTree Nat := (.node geo_flag_part_1742 geo_flag_part_1743)
+noncomputable abbrev geo_flag_part_1745 : BTree Nat := (.node geo_flag_part_1741 geo_flag_part_1744)
+noncomputable abbrev geo_flag_part_1746 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1747 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1748 : BTree Nat := (.node geo_flag_part_1746 geo_flag_part_1747)
+noncomputable abbrev geo_flag_part_1749 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1750 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1751 : BTree Nat := (.node geo_flag_part_1749 geo_flag_part_1750)
+noncomputable abbrev geo_flag_part_1752 : BTree Nat := (.node geo_flag_part_1748 geo_flag_part_1751)
+noncomputable abbrev geo_flag_part_1753 : BTree Nat := (.node geo_flag_part_1745 geo_flag_part_1752)
+noncomputable abbrev geo_flag_part_1754 : BTree Nat := (.node geo_flag_part_1738 geo_flag_part_1753)
+noncomputable abbrev geo_flag_part_1755 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1756 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1757 : BTree Nat := (.node geo_flag_part_1755 geo_flag_part_1756)
+noncomputable abbrev geo_flag_part_1758 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1759 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1760 : BTree Nat := (.node geo_flag_part_1758 geo_flag_part_1759)
+noncomputable abbrev geo_flag_part_1761 : BTree Nat := (.node geo_flag_part_1757 geo_flag_part_1760)
+noncomputable abbrev geo_flag_part_1762 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1763 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1764 : BTree Nat := (.node geo_flag_part_1762 geo_flag_part_1763)
+noncomputable abbrev geo_flag_part_1765 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1766 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1767 : BTree Nat := (.node geo_flag_part_1765 geo_flag_part_1766)
+noncomputable abbrev geo_flag_part_1768 : BTree Nat := (.node geo_flag_part_1764 geo_flag_part_1767)
+noncomputable abbrev geo_flag_part_1769 : BTree Nat := (.node geo_flag_part_1761 geo_flag_part_1768)
+noncomputable abbrev geo_flag_part_1770 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1771 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1772 : BTree Nat := (.node geo_flag_part_1770 geo_flag_part_1771)
+noncomputable abbrev geo_flag_part_1773 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1774 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1775 : BTree Nat := (.node geo_flag_part_1773 geo_flag_part_1774)
+noncomputable abbrev geo_flag_part_1776 : BTree Nat := (.node geo_flag_part_1772 geo_flag_part_1775)
+noncomputable abbrev geo_flag_part_1777 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1778 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1779 : BTree Nat := (.node geo_flag_part_1777 geo_flag_part_1778)
+noncomputable abbrev geo_flag_part_1780 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1781 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1782 : BTree Nat := (.node geo_flag_part_1780 geo_flag_part_1781)
+noncomputable abbrev geo_flag_part_1783 : BTree Nat := (.node geo_flag_part_1779 geo_flag_part_1782)
+noncomputable abbrev geo_flag_part_1784 : BTree Nat := (.node geo_flag_part_1776 geo_flag_part_1783)
+noncomputable abbrev geo_flag_part_1785 : BTree Nat := (.node geo_flag_part_1769 geo_flag_part_1784)
+noncomputable abbrev geo_flag_part_1786 : BTree Nat := (.node geo_flag_part_1754 geo_flag_part_1785)
+noncomputable abbrev geo_flag_part_1787 : BTree Nat := (.node geo_flag_part_1723 geo_flag_part_1786)
+noncomputable abbrev geo_flag_part_1788 : BTree Nat := (.node geo_flag_part_1660 geo_flag_part_1787)
+noncomputable abbrev geo_flag_part_1789 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1790 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1791 : BTree Nat := (.node geo_flag_part_1789 geo_flag_part_1790)
+noncomputable abbrev geo_flag_part_1792 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1793 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1794 : BTree Nat := (.node geo_flag_part_1792 geo_flag_part_1793)
+noncomputable abbrev geo_flag_part_1795 : BTree Nat := (.node geo_flag_part_1791 geo_flag_part_1794)
+noncomputable abbrev geo_flag_part_1796 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1797 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1798 : BTree Nat := (.node geo_flag_part_1796 geo_flag_part_1797)
+noncomputable abbrev geo_flag_part_1799 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1800 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1801 : BTree Nat := (.node geo_flag_part_1799 geo_flag_part_1800)
+noncomputable abbrev geo_flag_part_1802 : BTree Nat := (.node geo_flag_part_1798 geo_flag_part_1801)
+noncomputable abbrev geo_flag_part_1803 : BTree Nat := (.node geo_flag_part_1795 geo_flag_part_1802)
+noncomputable abbrev geo_flag_part_1804 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1805 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1806 : BTree Nat := (.node geo_flag_part_1804 geo_flag_part_1805)
+noncomputable abbrev geo_flag_part_1807 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1808 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1809 : BTree Nat := (.node geo_flag_part_1807 geo_flag_part_1808)
+noncomputable abbrev geo_flag_part_1810 : BTree Nat := (.node geo_flag_part_1806 geo_flag_part_1809)
+noncomputable abbrev geo_flag_part_1811 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1812 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1813 : BTree Nat := (.node geo_flag_part_1811 geo_flag_part_1812)
+noncomputable abbrev geo_flag_part_1814 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1815 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1816 : BTree Nat := (.node geo_flag_part_1814 geo_flag_part_1815)
+noncomputable abbrev geo_flag_part_1817 : BTree Nat := (.node geo_flag_part_1813 geo_flag_part_1816)
+noncomputable abbrev geo_flag_part_1818 : BTree Nat := (.node geo_flag_part_1810 geo_flag_part_1817)
+noncomputable abbrev geo_flag_part_1819 : BTree Nat := (.node geo_flag_part_1803 geo_flag_part_1818)
+noncomputable abbrev geo_flag_part_1820 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1821 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1822 : BTree Nat := (.node geo_flag_part_1820 geo_flag_part_1821)
+noncomputable abbrev geo_flag_part_1823 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1824 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1825 : BTree Nat := (.node geo_flag_part_1823 geo_flag_part_1824)
+noncomputable abbrev geo_flag_part_1826 : BTree Nat := (.node geo_flag_part_1822 geo_flag_part_1825)
+noncomputable abbrev geo_flag_part_1827 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1828 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1829 : BTree Nat := (.node geo_flag_part_1827 geo_flag_part_1828)
+noncomputable abbrev geo_flag_part_1830 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1831 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1832 : BTree Nat := (.node geo_flag_part_1830 geo_flag_part_1831)
+noncomputable abbrev geo_flag_part_1833 : BTree Nat := (.node geo_flag_part_1829 geo_flag_part_1832)
+noncomputable abbrev geo_flag_part_1834 : BTree Nat := (.node geo_flag_part_1826 geo_flag_part_1833)
+noncomputable abbrev geo_flag_part_1835 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1836 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1837 : BTree Nat := (.node geo_flag_part_1835 geo_flag_part_1836)
+noncomputable abbrev geo_flag_part_1838 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1839 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1840 : BTree Nat := (.node geo_flag_part_1838 geo_flag_part_1839)
+noncomputable abbrev geo_flag_part_1841 : BTree Nat := (.node geo_flag_part_1837 geo_flag_part_1840)
+noncomputable abbrev geo_flag_part_1842 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1843 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1844 : BTree Nat := (.node geo_flag_part_1842 geo_flag_part_1843)
+noncomputable abbrev geo_flag_part_1845 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1846 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1847 : BTree Nat := (.node geo_flag_part_1845 geo_flag_part_1846)
+noncomputable abbrev geo_flag_part_1848 : BTree Nat := (.node geo_flag_part_1844 geo_flag_part_1847)
+noncomputable abbrev geo_flag_part_1849 : BTree Nat := (.node geo_flag_part_1841 geo_flag_part_1848)
+noncomputable abbrev geo_flag_part_1850 : BTree Nat := (.node geo_flag_part_1834 geo_flag_part_1849)
+noncomputable abbrev geo_flag_part_1851 : BTree Nat := (.node geo_flag_part_1819 geo_flag_part_1850)
+noncomputable abbrev geo_flag_part_1852 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1853 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1854 : BTree Nat := (.node geo_flag_part_1852 geo_flag_part_1853)
+noncomputable abbrev geo_flag_part_1855 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1856 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1857 : BTree Nat := (.node geo_flag_part_1855 geo_flag_part_1856)
+noncomputable abbrev geo_flag_part_1858 : BTree Nat := (.node geo_flag_part_1854 geo_flag_part_1857)
+noncomputable abbrev geo_flag_part_1859 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1860 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1861 : BTree Nat := (.node geo_flag_part_1859 geo_flag_part_1860)
+noncomputable abbrev geo_flag_part_1862 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1863 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1864 : BTree Nat := (.node geo_flag_part_1862 geo_flag_part_1863)
+noncomputable abbrev geo_flag_part_1865 : BTree Nat := (.node geo_flag_part_1861 geo_flag_part_1864)
+noncomputable abbrev geo_flag_part_1866 : BTree Nat := (.node geo_flag_part_1858 geo_flag_part_1865)
+noncomputable abbrev geo_flag_part_1867 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1868 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1869 : BTree Nat := (.node geo_flag_part_1867 geo_flag_part_1868)
+noncomputable abbrev geo_flag_part_1870 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1871 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1872 : BTree Nat := (.node geo_flag_part_1870 geo_flag_part_1871)
+noncomputable abbrev geo_flag_part_1873 : BTree Nat := (.node geo_flag_part_1869 geo_flag_part_1872)
+noncomputable abbrev geo_flag_part_1874 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1875 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1876 : BTree Nat := (.node geo_flag_part_1874 geo_flag_part_1875)
+noncomputable abbrev geo_flag_part_1877 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1878 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1879 : BTree Nat := (.node geo_flag_part_1877 geo_flag_part_1878)
+noncomputable abbrev geo_flag_part_1880 : BTree Nat := (.node geo_flag_part_1876 geo_flag_part_1879)
+noncomputable abbrev geo_flag_part_1881 : BTree Nat := (.node geo_flag_part_1873 geo_flag_part_1880)
+noncomputable abbrev geo_flag_part_1882 : BTree Nat := (.node geo_flag_part_1866 geo_flag_part_1881)
+noncomputable abbrev geo_flag_part_1883 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1884 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1885 : BTree Nat := (.node geo_flag_part_1883 geo_flag_part_1884)
+noncomputable abbrev geo_flag_part_1886 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1887 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1888 : BTree Nat := (.node geo_flag_part_1886 geo_flag_part_1887)
+noncomputable abbrev geo_flag_part_1889 : BTree Nat := (.node geo_flag_part_1885 geo_flag_part_1888)
+noncomputable abbrev geo_flag_part_1890 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1891 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1892 : BTree Nat := (.node geo_flag_part_1890 geo_flag_part_1891)
+noncomputable abbrev geo_flag_part_1893 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1894 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1895 : BTree Nat := (.node geo_flag_part_1893 geo_flag_part_1894)
+noncomputable abbrev geo_flag_part_1896 : BTree Nat := (.node geo_flag_part_1892 geo_flag_part_1895)
+noncomputable abbrev geo_flag_part_1897 : BTree Nat := (.node geo_flag_part_1889 geo_flag_part_1896)
+noncomputable abbrev geo_flag_part_1898 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1899 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1900 : BTree Nat := (.node geo_flag_part_1898 geo_flag_part_1899)
+noncomputable abbrev geo_flag_part_1901 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1902 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1903 : BTree Nat := (.node geo_flag_part_1901 geo_flag_part_1902)
+noncomputable abbrev geo_flag_part_1904 : BTree Nat := (.node geo_flag_part_1900 geo_flag_part_1903)
+noncomputable abbrev geo_flag_part_1905 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1906 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1907 : BTree Nat := (.node geo_flag_part_1905 geo_flag_part_1906)
+noncomputable abbrev geo_flag_part_1908 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1909 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1910 : BTree Nat := (.node geo_flag_part_1908 geo_flag_part_1909)
+noncomputable abbrev geo_flag_part_1911 : BTree Nat := (.node geo_flag_part_1907 geo_flag_part_1910)
+noncomputable abbrev geo_flag_part_1912 : BTree Nat := (.node geo_flag_part_1904 geo_flag_part_1911)
+noncomputable abbrev geo_flag_part_1913 : BTree Nat := (.node geo_flag_part_1897 geo_flag_part_1912)
+noncomputable abbrev geo_flag_part_1914 : BTree Nat := (.node geo_flag_part_1882 geo_flag_part_1913)
+noncomputable abbrev geo_flag_part_1915 : BTree Nat := (.node geo_flag_part_1851 geo_flag_part_1914)
+noncomputable abbrev geo_flag_part_1916 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1917 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1918 : BTree Nat := (.node geo_flag_part_1916 geo_flag_part_1917)
+noncomputable abbrev geo_flag_part_1919 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1920 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1921 : BTree Nat := (.node geo_flag_part_1919 geo_flag_part_1920)
+noncomputable abbrev geo_flag_part_1922 : BTree Nat := (.node geo_flag_part_1918 geo_flag_part_1921)
+noncomputable abbrev geo_flag_part_1923 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1924 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1925 : BTree Nat := (.node geo_flag_part_1923 geo_flag_part_1924)
+noncomputable abbrev geo_flag_part_1926 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1927 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1928 : BTree Nat := (.node geo_flag_part_1926 geo_flag_part_1927)
+noncomputable abbrev geo_flag_part_1929 : BTree Nat := (.node geo_flag_part_1925 geo_flag_part_1928)
+noncomputable abbrev geo_flag_part_1930 : BTree Nat := (.node geo_flag_part_1922 geo_flag_part_1929)
+noncomputable abbrev geo_flag_part_1931 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1932 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1933 : BTree Nat := (.node geo_flag_part_1931 geo_flag_part_1932)
+noncomputable abbrev geo_flag_part_1934 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1935 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1936 : BTree Nat := (.node geo_flag_part_1934 geo_flag_part_1935)
+noncomputable abbrev geo_flag_part_1937 : BTree Nat := (.node geo_flag_part_1933 geo_flag_part_1936)
+noncomputable abbrev geo_flag_part_1938 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1939 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1940 : BTree Nat := (.node geo_flag_part_1938 geo_flag_part_1939)
+noncomputable abbrev geo_flag_part_1941 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1942 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1943 : BTree Nat := (.node geo_flag_part_1941 geo_flag_part_1942)
+noncomputable abbrev geo_flag_part_1944 : BTree Nat := (.node geo_flag_part_1940 geo_flag_part_1943)
+noncomputable abbrev geo_flag_part_1945 : BTree Nat := (.node geo_flag_part_1937 geo_flag_part_1944)
+noncomputable abbrev geo_flag_part_1946 : BTree Nat := (.node geo_flag_part_1930 geo_flag_part_1945)
+noncomputable abbrev geo_flag_part_1947 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1948 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1949 : BTree Nat := (.node geo_flag_part_1947 geo_flag_part_1948)
+noncomputable abbrev geo_flag_part_1950 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1951 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1952 : BTree Nat := (.node geo_flag_part_1950 geo_flag_part_1951)
+noncomputable abbrev geo_flag_part_1953 : BTree Nat := (.node geo_flag_part_1949 geo_flag_part_1952)
+noncomputable abbrev geo_flag_part_1954 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1955 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1956 : BTree Nat := (.node geo_flag_part_1954 geo_flag_part_1955)
+noncomputable abbrev geo_flag_part_1957 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1958 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1959 : BTree Nat := (.node geo_flag_part_1957 geo_flag_part_1958)
+noncomputable abbrev geo_flag_part_1960 : BTree Nat := (.node geo_flag_part_1956 geo_flag_part_1959)
+noncomputable abbrev geo_flag_part_1961 : BTree Nat := (.node geo_flag_part_1953 geo_flag_part_1960)
+noncomputable abbrev geo_flag_part_1962 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1963 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1964 : BTree Nat := (.node geo_flag_part_1962 geo_flag_part_1963)
+noncomputable abbrev geo_flag_part_1965 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1966 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1967 : BTree Nat := (.node geo_flag_part_1965 geo_flag_part_1966)
+noncomputable abbrev geo_flag_part_1968 : BTree Nat := (.node geo_flag_part_1964 geo_flag_part_1967)
+noncomputable abbrev geo_flag_part_1969 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1970 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1971 : BTree Nat := (.node geo_flag_part_1969 geo_flag_part_1970)
+noncomputable abbrev geo_flag_part_1972 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1973 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1974 : BTree Nat := (.node geo_flag_part_1972 geo_flag_part_1973)
+noncomputable abbrev geo_flag_part_1975 : BTree Nat := (.node geo_flag_part_1971 geo_flag_part_1974)
+noncomputable abbrev geo_flag_part_1976 : BTree Nat := (.node geo_flag_part_1968 geo_flag_part_1975)
+noncomputable abbrev geo_flag_part_1977 : BTree Nat := (.node geo_flag_part_1961 geo_flag_part_1976)
+noncomputable abbrev geo_flag_part_1978 : BTree Nat := (.node geo_flag_part_1946 geo_flag_part_1977)
+noncomputable abbrev geo_flag_part_1979 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1980 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1981 : BTree Nat := (.node geo_flag_part_1979 geo_flag_part_1980)
+noncomputable abbrev geo_flag_part_1982 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1983 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1984 : BTree Nat := (.node geo_flag_part_1982 geo_flag_part_1983)
+noncomputable abbrev geo_flag_part_1985 : BTree Nat := (.node geo_flag_part_1981 geo_flag_part_1984)
+noncomputable abbrev geo_flag_part_1986 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1987 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1988 : BTree Nat := (.node geo_flag_part_1986 geo_flag_part_1987)
+noncomputable abbrev geo_flag_part_1989 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1990 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1991 : BTree Nat := (.node geo_flag_part_1989 geo_flag_part_1990)
+noncomputable abbrev geo_flag_part_1992 : BTree Nat := (.node geo_flag_part_1988 geo_flag_part_1991)
+noncomputable abbrev geo_flag_part_1993 : BTree Nat := (.node geo_flag_part_1985 geo_flag_part_1992)
+noncomputable abbrev geo_flag_part_1994 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1995 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1996 : BTree Nat := (.node geo_flag_part_1994 geo_flag_part_1995)
+noncomputable abbrev geo_flag_part_1997 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1998 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_1999 : BTree Nat := (.node geo_flag_part_1997 geo_flag_part_1998)
+noncomputable abbrev geo_flag_part_2000 : BTree Nat := (.node geo_flag_part_1996 geo_flag_part_1999)
+noncomputable abbrev geo_flag_part_2001 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_2002 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_2003 : BTree Nat := (.node geo_flag_part_2001 geo_flag_part_2002)
+noncomputable abbrev geo_flag_part_2004 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_2005 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_2006 : BTree Nat := (.node geo_flag_part_2004 geo_flag_part_2005)
+noncomputable abbrev geo_flag_part_2007 : BTree Nat := (.node geo_flag_part_2003 geo_flag_part_2006)
+noncomputable abbrev geo_flag_part_2008 : BTree Nat := (.node geo_flag_part_2000 geo_flag_part_2007)
+noncomputable abbrev geo_flag_part_2009 : BTree Nat := (.node geo_flag_part_1993 geo_flag_part_2008)
+noncomputable abbrev geo_flag_part_2010 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_2011 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_2012 : BTree Nat := (.node geo_flag_part_2010 geo_flag_part_2011)
+noncomputable abbrev geo_flag_part_2013 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_2014 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_2015 : BTree Nat := (.node geo_flag_part_2013 geo_flag_part_2014)
+noncomputable abbrev geo_flag_part_2016 : BTree Nat := (.node geo_flag_part_2012 geo_flag_part_2015)
+noncomputable abbrev geo_flag_part_2017 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_2018 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_2019 : BTree Nat := (.node geo_flag_part_2017 geo_flag_part_2018)
+noncomputable abbrev geo_flag_part_2020 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_2021 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_2022 : BTree Nat := (.node geo_flag_part_2020 geo_flag_part_2021)
+noncomputable abbrev geo_flag_part_2023 : BTree Nat := (.node geo_flag_part_2019 geo_flag_part_2022)
+noncomputable abbrev geo_flag_part_2024 : BTree Nat := (.node geo_flag_part_2016 geo_flag_part_2023)
+noncomputable abbrev geo_flag_part_2025 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_2026 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_2027 : BTree Nat := (.node geo_flag_part_2025 geo_flag_part_2026)
+noncomputable abbrev geo_flag_part_2028 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_2029 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_2030 : BTree Nat := (.node geo_flag_part_2028 geo_flag_part_2029)
+noncomputable abbrev geo_flag_part_2031 : BTree Nat := (.node geo_flag_part_2027 geo_flag_part_2030)
+noncomputable abbrev geo_flag_part_2032 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_2033 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_2034 : BTree Nat := (.node geo_flag_part_2032 geo_flag_part_2033)
+noncomputable abbrev geo_flag_part_2035 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_2036 : BTree Nat := (.leaf 0x0)
+noncomputable abbrev geo_flag_part_2037 : BTree Nat := (.node geo_flag_part_2035 geo_flag_part_2036)
+noncomputable abbrev geo_flag_part_2038 : BTree Nat := (.node geo_flag_part_2034 geo_flag_part_2037)
+noncomputable abbrev geo_flag_part_2039 : BTree Nat := (.node geo_flag_part_2031 geo_flag_part_2038)
+noncomputable abbrev geo_flag_part_2040 : BTree Nat := (.node geo_flag_part_2024 geo_flag_part_2039)
+noncomputable abbrev geo_flag_part_2041 : BTree Nat := (.node geo_flag_part_2009 geo_flag_part_2040)
+noncomputable abbrev geo_flag_part_2042 : BTree Nat := (.node geo_flag_part_1978 geo_flag_part_2041)
+noncomputable abbrev geo_flag_part_2043 : BTree Nat := (.node geo_flag_part_1915 geo_flag_part_2042)
+noncomputable abbrev geo_flag_part_2044 : BTree Nat := (.node geo_flag_part_1788 geo_flag_part_2043)
+noncomputable abbrev geo_flag_part_2045 : BTree Nat := (.node geo_flag_part_1533 geo_flag_part_2044)
+noncomputable abbrev geo_flag_part_2046 : BTree Nat := (.node geo_flag_part_1022 geo_flag_part_2045)
 
+noncomputable def flagTab : BTree Nat := geo_flag_part_2046
 private theorem ft_a0 : (List.range (30 - 1)).all (fun b0 => flagTab.get 10 (0 * 32 + b0) == flags
   (bucket union (0 + 1) (b0 + 1))) = true := by decide +kernel
 private theorem ft_a1 : (List.range (30 - 1)).all (fun b0 => flagTab.get 10 (1 * 32 + b0) == flags

@@ -14,6 +14,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import Mathlib.NumberTheory.LSeries.PrimesInAP
 public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 public import Mathlib.NumberTheory.SumTwoSquares
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.LinearCombination
@@ -204,7 +205,8 @@ lemma mink (m Q : ℕ) (b : ℤ) (hm0 : 0 < m) (hQ0 : 0 < Q) :
     ring
   let f : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ) := Matrix.toLin' M
   have hfdet : LinearMap.det f = a * c * m * Q := by
-    rw [LinearMap.det_toLin', hdet]
+    change LinearMap.det (M.mulVecLin) = _
+    rw [Matrix.det_mulVecLin, hdet]
   have hdpos : 0 < a * c * m * Q := by positivity
   let g : (Fin 3 → ℝ) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3) :=
     (WithLp.linearEquiv 2 ℝ (Fin 3 → ℝ)).symm.toLinearMap
@@ -269,7 +271,7 @@ lemma mink (m Q : ℕ) (b : ℤ) (hm0 : 0 < m) (hQ0 : 0 < Q) :
     infer_instance
   obtain ⟨x, hx0, hxs⟩ :=
     exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure fund h_symm h_conv hvol
-  have hxmem := x.2
+  have hxmem := x.property
   have hint := ((Pi.basisFun ℝ (Fin 3)).mem_span_iff_repr_mem ℤ (x : Fin 3 → ℝ)).mp hxmem
   obtain ⟨n0, hn0⟩ := hint 0
   obtain ⟨n1, hn1⟩ := hint 1

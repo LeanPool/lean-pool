@@ -142,29 +142,198 @@ namespace Sun273568.Quad.Geo5
 open Sun273568.Quad Sun273568.Field
 
 /-- Indexed geometric entry pool `pool` for the quad geo pool5 case. -/
-noncomputable def pool : BasePool :=
-  (.node (.node (.node (.node (.node (.node (.node pool0 pool1) (.node pool2 pool3)) (.node (.node
-    pool4 pool5) (.node pool6 pool7))) (.node (.node (.node pool8 pool9) (.node pool10 pool11))
-    (.node (.node pool12 pool13) (.node pool14 pool15)))) (.node (.node (.node (.node pool16
-    pool17) (.node pool18 pool19)) (.node (.node pool20 pool21) (.node pool22 pool23))) (.node
-    (.node (.node pool24 pool25) (.node pool26 pool27)) (.node (.node pool28 pool29) (.node pool30
-    pool31))))) (.node (.node (.node (.node (.node pool32 pool33) (.node pool34 pool35)) (.node
-    (.node pool36 pool37) (.node pool38 pool39))) (.node (.node (.node pool40 pool41) (.node
-    pool42 pool43)) (.node (.node pool44 pool45) (.node pool46 pool47)))) (.node (.node (.node
-    (.node pool48 pool49) (.node pool50 pool51)) (.node (.node pool52 pool53) (.node pool54
-    pool55))) (.node (.node (.node pool56 pool57) (.node pool58 pool59)) (.node (.node pool60
-    pool61) (.node pool62 pool63)))))) (.node (.node (.node (.node (.node (.node pool64 pool65)
-    (.node pool66 pool67)) (.node (.node pool68 pool69) (.node pool70 pool71))) (.node (.node
-    (.node pool72 pool73) (.node pool74 pool75)) (.node (.node pool76 pool77) (.node pool78
-    pool79)))) (.node (.node (.node (.node pool80 pool81) (.node pool82 pool83)) (.node (.node
-    pool84 pool85) (.node pool86 pool87))) (.node (.node (.node pool88 pool89) (.node pool90
-    pool91)) (.node (.node pool92 pool93) (.node pool94 pool95))))) (.node (.node (.node (.node
-    (.node pool96 pool97) (.node pool98 pool99)) (.node (.node pool100 pool101) (.node pool102
-    pool103))) (.node (.node (.node pool104 pool105) (.node pool106 pool107)) (.node (.node
-    pool108 pool109) (.node pool110 pool111)))) (.node (.node (.node (.node pool112 pool113)
-    (.node pool114 pool115)) (.node (.node pool116 pool117) (.node pool118 pool119))) (.node
-    (.node (.node pool120 pool121) (.node pool122 pool123)) (.node (.node pool124 pool125) (.node
-    pool126 pool127)))))))
+noncomputable abbrev gPool5_pool_part_0000 : BasePool := (.node pool0 pool1)
+noncomputable abbrev gPool5_pool_part_0001 : BasePool := (.node pool2 pool3)
+noncomputable abbrev gPool5_pool_part_0002 : BasePool := (.node gPool5_pool_part_0000
+    gPool5_pool_part_0001)
+noncomputable abbrev gPool5_pool_part_0003 : BasePool := (.node pool4 pool5)
+noncomputable abbrev gPool5_pool_part_0004 : BasePool := (.node pool6 pool7)
+noncomputable abbrev gPool5_pool_part_0005 : BasePool := (.node gPool5_pool_part_0003
+    gPool5_pool_part_0004)
+noncomputable abbrev gPool5_pool_part_0006 : BasePool := (.node gPool5_pool_part_0002
+    gPool5_pool_part_0005)
+noncomputable abbrev gPool5_pool_part_0007 : BasePool := (.node pool8 pool9)
+noncomputable abbrev gPool5_pool_part_0008 : BasePool := (.node pool10 pool11)
+noncomputable abbrev gPool5_pool_part_0009 : BasePool := (.node gPool5_pool_part_0007
+    gPool5_pool_part_0008)
+noncomputable abbrev gPool5_pool_part_0010 : BasePool := (.node pool12 pool13)
+noncomputable abbrev gPool5_pool_part_0011 : BasePool := (.node pool14 pool15)
+noncomputable abbrev gPool5_pool_part_0012 : BasePool := (.node gPool5_pool_part_0010
+    gPool5_pool_part_0011)
+noncomputable abbrev gPool5_pool_part_0013 : BasePool := (.node gPool5_pool_part_0009
+    gPool5_pool_part_0012)
+noncomputable abbrev gPool5_pool_part_0014 : BasePool := (.node gPool5_pool_part_0006
+    gPool5_pool_part_0013)
+noncomputable abbrev gPool5_pool_part_0015 : BasePool := (.node pool16 pool17)
+noncomputable abbrev gPool5_pool_part_0016 : BasePool := (.node pool18 pool19)
+noncomputable abbrev gPool5_pool_part_0017 : BasePool := (.node gPool5_pool_part_0015
+    gPool5_pool_part_0016)
+noncomputable abbrev gPool5_pool_part_0018 : BasePool := (.node pool20 pool21)
+noncomputable abbrev gPool5_pool_part_0019 : BasePool := (.node pool22 pool23)
+noncomputable abbrev gPool5_pool_part_0020 : BasePool := (.node gPool5_pool_part_0018
+    gPool5_pool_part_0019)
+noncomputable abbrev gPool5_pool_part_0021 : BasePool := (.node gPool5_pool_part_0017
+    gPool5_pool_part_0020)
+noncomputable abbrev gPool5_pool_part_0022 : BasePool := (.node pool24 pool25)
+noncomputable abbrev gPool5_pool_part_0023 : BasePool := (.node pool26 pool27)
+noncomputable abbrev gPool5_pool_part_0024 : BasePool := (.node gPool5_pool_part_0022
+    gPool5_pool_part_0023)
+noncomputable abbrev gPool5_pool_part_0025 : BasePool := (.node pool28 pool29)
+noncomputable abbrev gPool5_pool_part_0026 : BasePool := (.node pool30 pool31)
+noncomputable abbrev gPool5_pool_part_0027 : BasePool := (.node gPool5_pool_part_0025
+    gPool5_pool_part_0026)
+noncomputable abbrev gPool5_pool_part_0028 : BasePool := (.node gPool5_pool_part_0024
+    gPool5_pool_part_0027)
+noncomputable abbrev gPool5_pool_part_0029 : BasePool := (.node gPool5_pool_part_0021
+    gPool5_pool_part_0028)
+noncomputable abbrev gPool5_pool_part_0030 : BasePool := (.node gPool5_pool_part_0014
+    gPool5_pool_part_0029)
+noncomputable abbrev gPool5_pool_part_0031 : BasePool := (.node pool32 pool33)
+noncomputable abbrev gPool5_pool_part_0032 : BasePool := (.node pool34 pool35)
+noncomputable abbrev gPool5_pool_part_0033 : BasePool := (.node gPool5_pool_part_0031
+    gPool5_pool_part_0032)
+noncomputable abbrev gPool5_pool_part_0034 : BasePool := (.node pool36 pool37)
+noncomputable abbrev gPool5_pool_part_0035 : BasePool := (.node pool38 pool39)
+noncomputable abbrev gPool5_pool_part_0036 : BasePool := (.node gPool5_pool_part_0034
+    gPool5_pool_part_0035)
+noncomputable abbrev gPool5_pool_part_0037 : BasePool := (.node gPool5_pool_part_0033
+    gPool5_pool_part_0036)
+noncomputable abbrev gPool5_pool_part_0038 : BasePool := (.node pool40 pool41)
+noncomputable abbrev gPool5_pool_part_0039 : BasePool := (.node pool42 pool43)
+noncomputable abbrev gPool5_pool_part_0040 : BasePool := (.node gPool5_pool_part_0038
+    gPool5_pool_part_0039)
+noncomputable abbrev gPool5_pool_part_0041 : BasePool := (.node pool44 pool45)
+noncomputable abbrev gPool5_pool_part_0042 : BasePool := (.node pool46 pool47)
+noncomputable abbrev gPool5_pool_part_0043 : BasePool := (.node gPool5_pool_part_0041
+    gPool5_pool_part_0042)
+noncomputable abbrev gPool5_pool_part_0044 : BasePool := (.node gPool5_pool_part_0040
+    gPool5_pool_part_0043)
+noncomputable abbrev gPool5_pool_part_0045 : BasePool := (.node gPool5_pool_part_0037
+    gPool5_pool_part_0044)
+noncomputable abbrev gPool5_pool_part_0046 : BasePool := (.node pool48 pool49)
+noncomputable abbrev gPool5_pool_part_0047 : BasePool := (.node pool50 pool51)
+noncomputable abbrev gPool5_pool_part_0048 : BasePool := (.node gPool5_pool_part_0046
+    gPool5_pool_part_0047)
+noncomputable abbrev gPool5_pool_part_0049 : BasePool := (.node pool52 pool53)
+noncomputable abbrev gPool5_pool_part_0050 : BasePool := (.node pool54 pool55)
+noncomputable abbrev gPool5_pool_part_0051 : BasePool := (.node gPool5_pool_part_0049
+    gPool5_pool_part_0050)
+noncomputable abbrev gPool5_pool_part_0052 : BasePool := (.node gPool5_pool_part_0048
+    gPool5_pool_part_0051)
+noncomputable abbrev gPool5_pool_part_0053 : BasePool := (.node pool56 pool57)
+noncomputable abbrev gPool5_pool_part_0054 : BasePool := (.node pool58 pool59)
+noncomputable abbrev gPool5_pool_part_0055 : BasePool := (.node gPool5_pool_part_0053
+    gPool5_pool_part_0054)
+noncomputable abbrev gPool5_pool_part_0056 : BasePool := (.node pool60 pool61)
+noncomputable abbrev gPool5_pool_part_0057 : BasePool := (.node pool62 pool63)
+noncomputable abbrev gPool5_pool_part_0058 : BasePool := (.node gPool5_pool_part_0056
+    gPool5_pool_part_0057)
+noncomputable abbrev gPool5_pool_part_0059 : BasePool := (.node gPool5_pool_part_0055
+    gPool5_pool_part_0058)
+noncomputable abbrev gPool5_pool_part_0060 : BasePool := (.node gPool5_pool_part_0052
+    gPool5_pool_part_0059)
+noncomputable abbrev gPool5_pool_part_0061 : BasePool := (.node gPool5_pool_part_0045
+    gPool5_pool_part_0060)
+noncomputable abbrev gPool5_pool_part_0062 : BasePool := (.node gPool5_pool_part_0030
+    gPool5_pool_part_0061)
+noncomputable abbrev gPool5_pool_part_0063 : BasePool := (.node pool64 pool65)
+noncomputable abbrev gPool5_pool_part_0064 : BasePool := (.node pool66 pool67)
+noncomputable abbrev gPool5_pool_part_0065 : BasePool := (.node gPool5_pool_part_0063
+    gPool5_pool_part_0064)
+noncomputable abbrev gPool5_pool_part_0066 : BasePool := (.node pool68 pool69)
+noncomputable abbrev gPool5_pool_part_0067 : BasePool := (.node pool70 pool71)
+noncomputable abbrev gPool5_pool_part_0068 : BasePool := (.node gPool5_pool_part_0066
+    gPool5_pool_part_0067)
+noncomputable abbrev gPool5_pool_part_0069 : BasePool := (.node gPool5_pool_part_0065
+    gPool5_pool_part_0068)
+noncomputable abbrev gPool5_pool_part_0070 : BasePool := (.node pool72 pool73)
+noncomputable abbrev gPool5_pool_part_0071 : BasePool := (.node pool74 pool75)
+noncomputable abbrev gPool5_pool_part_0072 : BasePool := (.node gPool5_pool_part_0070
+    gPool5_pool_part_0071)
+noncomputable abbrev gPool5_pool_part_0073 : BasePool := (.node pool76 pool77)
+noncomputable abbrev gPool5_pool_part_0074 : BasePool := (.node pool78 pool79)
+noncomputable abbrev gPool5_pool_part_0075 : BasePool := (.node gPool5_pool_part_0073
+    gPool5_pool_part_0074)
+noncomputable abbrev gPool5_pool_part_0076 : BasePool := (.node gPool5_pool_part_0072
+    gPool5_pool_part_0075)
+noncomputable abbrev gPool5_pool_part_0077 : BasePool := (.node gPool5_pool_part_0069
+    gPool5_pool_part_0076)
+noncomputable abbrev gPool5_pool_part_0078 : BasePool := (.node pool80 pool81)
+noncomputable abbrev gPool5_pool_part_0079 : BasePool := (.node pool82 pool83)
+noncomputable abbrev gPool5_pool_part_0080 : BasePool := (.node gPool5_pool_part_0078
+    gPool5_pool_part_0079)
+noncomputable abbrev gPool5_pool_part_0081 : BasePool := (.node pool84 pool85)
+noncomputable abbrev gPool5_pool_part_0082 : BasePool := (.node pool86 pool87)
+noncomputable abbrev gPool5_pool_part_0083 : BasePool := (.node gPool5_pool_part_0081
+    gPool5_pool_part_0082)
+noncomputable abbrev gPool5_pool_part_0084 : BasePool := (.node gPool5_pool_part_0080
+    gPool5_pool_part_0083)
+noncomputable abbrev gPool5_pool_part_0085 : BasePool := (.node pool88 pool89)
+noncomputable abbrev gPool5_pool_part_0086 : BasePool := (.node pool90 pool91)
+noncomputable abbrev gPool5_pool_part_0087 : BasePool := (.node gPool5_pool_part_0085
+    gPool5_pool_part_0086)
+noncomputable abbrev gPool5_pool_part_0088 : BasePool := (.node pool92 pool93)
+noncomputable abbrev gPool5_pool_part_0089 : BasePool := (.node pool94 pool95)
+noncomputable abbrev gPool5_pool_part_0090 : BasePool := (.node gPool5_pool_part_0088
+    gPool5_pool_part_0089)
+noncomputable abbrev gPool5_pool_part_0091 : BasePool := (.node gPool5_pool_part_0087
+    gPool5_pool_part_0090)
+noncomputable abbrev gPool5_pool_part_0092 : BasePool := (.node gPool5_pool_part_0084
+    gPool5_pool_part_0091)
+noncomputable abbrev gPool5_pool_part_0093 : BasePool := (.node gPool5_pool_part_0077
+    gPool5_pool_part_0092)
+noncomputable abbrev gPool5_pool_part_0094 : BasePool := (.node pool96 pool97)
+noncomputable abbrev gPool5_pool_part_0095 : BasePool := (.node pool98 pool99)
+noncomputable abbrev gPool5_pool_part_0096 : BasePool := (.node gPool5_pool_part_0094
+    gPool5_pool_part_0095)
+noncomputable abbrev gPool5_pool_part_0097 : BasePool := (.node pool100 pool101)
+noncomputable abbrev gPool5_pool_part_0098 : BasePool := (.node pool102 pool103)
+noncomputable abbrev gPool5_pool_part_0099 : BasePool := (.node gPool5_pool_part_0097
+    gPool5_pool_part_0098)
+noncomputable abbrev gPool5_pool_part_0100 : BasePool := (.node gPool5_pool_part_0096
+    gPool5_pool_part_0099)
+noncomputable abbrev gPool5_pool_part_0101 : BasePool := (.node pool104 pool105)
+noncomputable abbrev gPool5_pool_part_0102 : BasePool := (.node pool106 pool107)
+noncomputable abbrev gPool5_pool_part_0103 : BasePool := (.node gPool5_pool_part_0101
+    gPool5_pool_part_0102)
+noncomputable abbrev gPool5_pool_part_0104 : BasePool := (.node pool108 pool109)
+noncomputable abbrev gPool5_pool_part_0105 : BasePool := (.node pool110 pool111)
+noncomputable abbrev gPool5_pool_part_0106 : BasePool := (.node gPool5_pool_part_0104
+    gPool5_pool_part_0105)
+noncomputable abbrev gPool5_pool_part_0107 : BasePool := (.node gPool5_pool_part_0103
+    gPool5_pool_part_0106)
+noncomputable abbrev gPool5_pool_part_0108 : BasePool := (.node gPool5_pool_part_0100
+    gPool5_pool_part_0107)
+noncomputable abbrev gPool5_pool_part_0109 : BasePool := (.node pool112 pool113)
+noncomputable abbrev gPool5_pool_part_0110 : BasePool := (.node pool114 pool115)
+noncomputable abbrev gPool5_pool_part_0111 : BasePool := (.node gPool5_pool_part_0109
+    gPool5_pool_part_0110)
+noncomputable abbrev gPool5_pool_part_0112 : BasePool := (.node pool116 pool117)
+noncomputable abbrev gPool5_pool_part_0113 : BasePool := (.node pool118 pool119)
+noncomputable abbrev gPool5_pool_part_0114 : BasePool := (.node gPool5_pool_part_0112
+    gPool5_pool_part_0113)
+noncomputable abbrev gPool5_pool_part_0115 : BasePool := (.node gPool5_pool_part_0111
+    gPool5_pool_part_0114)
+noncomputable abbrev gPool5_pool_part_0116 : BasePool := (.node pool120 pool121)
+noncomputable abbrev gPool5_pool_part_0117 : BasePool := (.node pool122 pool123)
+noncomputable abbrev gPool5_pool_part_0118 : BasePool := (.node gPool5_pool_part_0116
+    gPool5_pool_part_0117)
+noncomputable abbrev gPool5_pool_part_0119 : BasePool := (.node pool124 pool125)
+noncomputable abbrev gPool5_pool_part_0120 : BasePool := (.node pool126 pool127)
+noncomputable abbrev gPool5_pool_part_0121 : BasePool := (.node gPool5_pool_part_0119
+    gPool5_pool_part_0120)
+noncomputable abbrev gPool5_pool_part_0122 : BasePool := (.node gPool5_pool_part_0118
+    gPool5_pool_part_0121)
+noncomputable abbrev gPool5_pool_part_0123 : BasePool := (.node gPool5_pool_part_0115
+    gPool5_pool_part_0122)
+noncomputable abbrev gPool5_pool_part_0124 : BasePool := (.node gPool5_pool_part_0108
+    gPool5_pool_part_0123)
+noncomputable abbrev gPool5_pool_part_0125 : BasePool := (.node gPool5_pool_part_0093
+    gPool5_pool_part_0124)
+noncomputable abbrev gPool5_pool_part_0126 : BasePool := (.node gPool5_pool_part_0062
+    gPool5_pool_part_0125)
+
+noncomputable def pool : BasePool := gPool5_pool_part_0126
 
 theorem pool_ok : poolValid 19 23 dirs19 dirs23 pool = true := by
   simp only [pool, poolValid, pool0_ok, pool1_ok, pool2_ok, pool3_ok, pool4_ok, pool5_ok,

@@ -17,185 +17,641 @@ namespace Sun273568.Quad.Prune3
 open Sun273568.Quad Sun273568.Quad.Lite
 
 /-- Four-prime pruning layer `L1` for the quad layers3layer1 case. -/
-noncomputable def L1 : QuadLayer :=
-  (.node (.node (.node (.node (.node (.node (.node (.node (.node (.leaf (sunMask%
-    ["2z4841/4z6886/4z132/2z3940/"])) (.leaf certificateQuadLayers3Mask288)) (.node (.leaf
-    certificateQuadLayers3Mask289) (.leaf certificateQuadLayers3Mask290))) (.node (.node (.leaf
-    certificateQuadLayers3Mask291) (.leaf certificateQuadLayers3Mask292)) (.node (.leaf
-    certificateQuadLayers3Mask293) (.leaf (sunMask% ["8z2821/4z4143/2z238/2z4632/"]))))) (.node
-    (.node (.node (.leaf (sunMask% ["2z2522/2z4757/8z2615/8z3137/"])) (.leaf
-    certificateQuadLayers3Mask294)) (.node (.leaf certificateQuadLayers3Mask295) (.leaf
-    certificateQuadLayers3Mask296))) (.node (.node (.leaf certificateQuadLayers3Mask297) (.leaf
-    certificateQuadLayers3Mask298)) (.node (.leaf certificateQuadLayers3Mask299) (.leaf (sunMask%
-    ["2z5418/1z673/8z53/1z10203/"])))))) (.node (.node (.node (.node (.leaf (sunMask%
-    ["1z250/2z1748/12z36/8z3905/2z1543/1z36/8z5998/1z2931/"])) (.leaf (sunMask%
-    ["8z1519/8z1689/1z840/2z543/4z51/4z421/4z1051/2z10511/"]))) (.node (.leaf (sunMask%
-    ["1z1629/2z1908/8z3683/1z4778/2z875/1z23/1z444/1z3287/"])) (.leaf (sunMask%
-    ["1z184/8z1345/10008002z8595/4z82/4z1028/2z2462/4z2169/"])))) (.node (.node (.leaf
-    certificateQuadLayers3Mask300) (.leaf certificateQuadLayers3Mask301)) (.node (.leaf
-    certificateQuadLayers3Mask302) (.leaf certificateQuadLayers3Mask303)))) (.node (.node (.node
-    (.leaf certificateQuadLayers3Mask304) (.leaf certificateQuadLayers3Mask305)) (.node (.leaf
-    (sunMask% ["2z1978/4z5676/1z1040/4z760/2z4650/1z679/"])) (.leaf
-    certificateQuadLayers3Mask306))) (.node (.node (.leaf certificateQuadLayers3Mask307) (.leaf
-    (sunMask% ["2z5455/8z946/2z371/2z6043/1z2684/4z799/"]))) (.node (.leaf
-    certificateQuadLayers3Mask308) (.leaf certificateQuadLayers3Mask309)))))) (.node (.node
-    (.node (.node (.node (.leaf certificateQuadLayers3Mask310) (.leaf
-    certificateQuadLayers3Mask311)) (.node (.leaf (sunMask%
-    ["8z3527/4z260/4z1132/8z6805/8z1728/4z2521/"])) (.leaf certificateQuadLayers3Mask312)))
-    (.node (.node (.leaf certificateQuadLayers3Mask313) (.leaf (sunMask%
-    ["8z4169/2z598/2z1848/4z501/1z4266/4z2640/"]))) (.node (.leaf certificateQuadLayers3Mask314)
-    (.leaf certificateQuadLayers3Mask315)))) (.node (.node (.node (.leaf
-    certificateQuadLayers3Mask316) (.leaf certificateQuadLayers3Mask317)) (.node (.leaf
-    certificateQuadLayers3Mask318) (.leaf certificateQuadLayers3Mask319))) (.node (.node (.leaf
-    certificateQuadLayers3Mask320) (.leaf certificateQuadLayers3Mask321)) (.node (.leaf
-    certificateQuadLayers3Mask322) (.leaf certificateQuadLayers3Mask323))))) (.node (.node (.node
-    (.node (.leaf certificateQuadLayers3Mask324) (.leaf certificateQuadLayers3Mask325)) (.node
-    (.leaf certificateQuadLayers3Mask326) (.leaf certificateQuadLayers3Mask327))) (.node (.node
-    (.leaf certificateQuadLayers3Mask328) (.leaf certificateQuadLayers3Mask329)) (.node (.leaf
-    certificateQuadLayers3Mask330) (.leaf certificateQuadLayers3Mask331)))) (.node (.node (.node
-    (.leaf certificateQuadLayers3Mask332) (.leaf certificateQuadLayers3Mask333)) (.node (.leaf
-    certificateQuadLayers3Mask334) (.leaf certificateQuadLayers3Mask335))) (.node (.node (.leaf
-    certificateQuadLayers3Mask336) (.leaf certificateQuadLayers3Mask337)) (.node (.leaf
-    certificateQuadLayers3Mask338) (.leaf certificateQuadLayers3Mask339))))))) (.node (.node
-    (.node (.node (.node (.node (.leaf certificateQuadLayers3Mask340) (.leaf
-    certificateQuadLayers3Mask341)) (.node (.leaf certificateQuadLayers3Mask342) (.leaf
-    certificateQuadLayers3Mask343))) (.node (.node (.leaf certificateQuadLayers3Mask344) (.leaf
-    certificateQuadLayers3Mask345)) (.node (.leaf certificateQuadLayers3Mask346) (.leaf
-    certificateQuadLayers3Mask347)))) (.node (.node (.node (.leaf certificateQuadLayers3Mask348)
-    (.leaf certificateQuadLayers3Mask349)) (.node (.leaf (sunMask%
-    ["2z2232/1z4532/1z3258/8z3374/2z300/2z776/"])) (.leaf certificateQuadLayers3Mask350))) (.node
-    (.node (.leaf (sunMask% ["1z1282/4z8085/1z3196/4z1647/1z1608/"])) (.leaf
-    certificateQuadLayers3Mask351)) (.node (.leaf certificateQuadLayers3Mask352) (.leaf (sunMask%
-    ["1z117/2z39/8z2304/1z5583/800004z48/8z5864/1z126/8z678/2z1402/"])))))) (.node (.node (.node
-    (.node (.leaf certificateQuadLayers3Mask353) (.leaf certificateQuadLayers3Mask354)) (.node
-    (.leaf certificateQuadLayers3Mask355) (.leaf certificateQuadLayers3Mask356))) (.node (.node
-    (.leaf (sunMask% ["4z4118/2z3212/4z726/1z2529/"])) (.leaf (sunMask%
-    ["8z2076/4z2360/1z761/8z1412/1z5935/4z120/4z3132/100"]))) (.node (.leaf
-    certificateQuadLayers3Mask357) (.leaf certificateQuadLayers3Mask358)))) (.node (.node (.node
-    (.leaf certificateQuadLayers3Mask359) (.leaf certificateQuadLayers3Mask360)) (.node (.leaf
-    certificateQuadLayers3Mask361) (.leaf certificateQuadLayers3Mask362))) (.node (.node (.leaf
-    (sunMask% ["8z27/8z24/4z734/1z297/4z43/8z1587/4z1564/1z10445/"])) (.leaf
-    certificateQuadLayers3Mask363)) (.node (.leaf certificateQuadLayers3Mask364) (.leaf (sunMask%
-    ["10004z1227/2z15236/"]))))))) (.node (.node (.node (.node (.node (.leaf
-    certificateQuadLayers3Mask365) (.leaf certificateQuadLayers3Mask366)) (.node (.leaf
-    certificateQuadLayers3Mask367) (.leaf certificateQuadLayers3Mask368))) (.node (.node (.leaf
-    certificateQuadLayers3Mask369) (.leaf (sunMask%
-    ["2z601/8000001z2172/2z2885/1z866/2z376/2z152/1z1151/2z7947/"]))) (.node (.leaf
-    certificateQuadLayers3Mask370) (.leaf certificateQuadLayers3Mask371)))) (.node (.node (.node
-    (.leaf certificateQuadLayers3Mask372) (.leaf certificateQuadLayers3Mask373)) (.node (.leaf
-    certificateQuadLayers3Mask374) (.leaf certificateQuadLayers3Mask375))) (.node (.node (.leaf
-    certificateQuadLayers3Mask376) (.leaf certificateQuadLayers3Mask377)) (.node (.leaf
-    certificateQuadLayers3Mask378) (.leaf certificateQuadLayers3Mask379))))) (.node (.node (.node
-    (.node (.leaf certificateQuadLayers3Mask380) (.leaf certificateQuadLayers3Mask381)) (.node
-    (.leaf (sunMask% ["4z5684/8z6790/8z2410/4z885/"])) (.leaf (sunMask%
-    ["1z3947/8z180/4z2102/8z2779/28z10/4z14/4z2065/2z814/1z1574/4z1568/"])))) (.node (.node
-    (.leaf certificateQuadLayers3Mask382) (.leaf certificateQuadLayers3Mask383)) (.node (.leaf
-    certificateQuadLayers3Mask384) (.leaf certificateQuadLayers3Mask385)))) (.node (.node (.node
-    (.leaf certificateQuadLayers3Mask386) (.leaf certificateQuadLayers3Mask387)) (.node (.leaf
-    certificateQuadLayers3Mask388) (.leaf certificateQuadLayers3Mask389))) (.node (.node (.leaf
-    certificateQuadLayers3Mask390) (.leaf certificateQuadLayers3Mask391)) (.node (.leaf
-    certificateQuadLayers3Mask392) (.leaf certificateQuadLayers3Mask393)))))))) (.node (.node
-    (.node (.node (.node (.node (.node (.leaf certificateQuadLayers3Mask394) (.leaf
-    certificateQuadLayers3Mask395)) (.node (.leaf (sunMask%
-    ["2z6293/8z1108/4z1233/4z266/2z162/1z1141/2z387/"])) (.leaf certificateQuadLayers3Mask396)))
-    (.node (.node (.leaf certificateQuadLayers3Mask397) (.leaf (sunMask%
-    ["1z863/1z1661/1z2841/4z769/4z61/8z977/1z269/"]))) (.node (.leaf
-    certificateQuadLayers3Mask398) (.leaf certificateQuadLayers3Mask399)))) (.node (.node (.node
-    (.leaf (sunMask% ["1z3976/8z6226/2z3477/"])) (.leaf certificateQuadLayers3Mask400)) (.node
-    (.leaf certificateQuadLayers3Mask401) (.leaf certificateQuadLayers3Mask402))) (.node (.node
-    (.leaf (sunMask% ["1z2536/2z7764/4z5209/"])) (.leaf certificateQuadLayers3Mask403)) (.node
-    (.leaf certificateQuadLayers3Mask404) (.leaf certificateQuadLayers3Mask405))))) (.node (.node
-    (.node (.node (.leaf certificateQuadLayers3Mask406) (.leaf certificateQuadLayers3Mask407))
-    (.node (.leaf certificateQuadLayers3Mask408) (.leaf certificateQuadLayers3Mask409))) (.node
-    (.node (.leaf (sunMask% ["1z564/2z6107/8z860/1z673/"])) (.leaf (sunMask%
-    ["1z12/2z1019/8z146/2z3415/1z62/1z789/1z1315/"]))) (.node (.leaf (sunMask%
-    ["2z7007/2z2635/4z945/8z2002/"])) (.leaf (sunMask%
-    ["4z33/8z1249/8z143/2z5127/2z352/1z77/2z2083/"]))))) (.node (.node (.node (.leaf
-    certificateQuadLayers3Mask410) (.leaf certificateQuadLayers3Mask411)) (.node (.leaf
-    certificateQuadLayers3Mask412) (.leaf certificateQuadLayers3Mask413))) (.node (.node (.leaf
-    certificateQuadLayers3Mask414) (.leaf certificateQuadLayers3Mask415)) (.node (.leaf
-    certificateQuadLayers3Mask416) (.leaf certificateQuadLayers3Mask417)))))) (.node (.node
-    (.node (.node (.node (.leaf certificateQuadLayers3Mask418) (.leaf
-    certificateQuadLayers3Mask419)) (.node (.leaf certificateQuadLayers3Mask420) (.leaf (sunMask%
-    ["8z539/2z319/8z4513/8z2533/48z101/84z543/1z3055/4z1312/2z2931/"])))) (.node (.node (.leaf
-    certificateQuadLayers3Mask421) (.leaf (sunMask%
-    ["1z974/1z494/2z1831/4z5988/48z108/802z325/8z1178/4z902/8z2923/"]))) (.node (.leaf
-    certificateQuadLayers3Mask422) (.leaf certificateQuadLayers3Mask423)))) (.node (.node (.node
-    (.leaf certificateQuadLayers3Mask424) (.leaf (sunMask%
-    ["4108z32/108000004z4584/2z4496/1z92/2z2810/1z243/8z1589/4z443/"]))) (.node (.leaf
-    certificateQuadLayers3Mask425) (.leaf certificateQuadLayers3Mask426))) (.node (.node (.leaf
-    certificateQuadLayers3Mask427) (.leaf (sunMask% ["21z1469/4z3374/8z38/1z3618/2z1562/"])))
-    (.node (.leaf certificateQuadLayers3Mask428) (.leaf (sunMask%
-    ["1z479/2000000001z1620/1z1407/4z3786/1z3477/4z2919/4z806/4z591/"])))))) (.node (.node (.node
-    (.node (.leaf certificateQuadLayers3Mask429) (.leaf certificateQuadLayers3Mask430)) (.node
-    (.leaf certificateQuadLayers3Mask431) (.leaf (sunMask% ["400000002z1166/8z7639/8z2438/"]))))
-    (.node (.node (.leaf certificateQuadLayers3Mask432) (.leaf certificateQuadLayers3Mask433))
-    (.node (.leaf certificateQuadLayers3Mask434) (.leaf certificateQuadLayers3Mask435)))) (.node
-    (.node (.node (.leaf certificateQuadLayers3Mask436) (.leaf certificateQuadLayers3Mask437))
-    (.node (.leaf certificateQuadLayers3Mask438) (.leaf certificateQuadLayers3Mask439))) (.node
-    (.node (.leaf certificateQuadLayers3Mask440) (.leaf (sunMask%
-    ["2z2701/8z901/2z2280/1z44/1z1921/8z20/4z4011/8z2609/1z928/"]))) (.node (.leaf
-    certificateQuadLayers3Mask441) (.leaf certificateQuadLayers3Mask442))))))) (.node (.node
-    (.node (.node (.node (.node (.leaf certificateQuadLayers3Mask443) (.leaf
-    certificateQuadLayers3Mask444)) (.node (.leaf (sunMask%
-    ["1z937/4z6259/2z434/2z1013/1z3128/8z154/1z327/1z1268/8z955/1z1957/"])) (.leaf
-    certificateQuadLayers3Mask445))) (.node (.node (.leaf certificateQuadLayers3Mask446) (.leaf
-    certificateQuadLayers3Mask447)) (.node (.leaf certificateQuadLayers3Mask448) (.leaf
-    certificateQuadLayers3Mask449)))) (.node (.node (.node (.leaf (sunMask%
-    ["1z910/1z211/4z329/8z1051/2z1349/81z41/1z7565/2z4183/2z51/"])) (.leaf (sunMask%
-    ["1z893/1z5420/2z1950/1z7433/"]))) (.node (.leaf (sunMask%
-    ["2z333/1z202/2z739/1z337/1z2855/4z7709/2004z13/8z3485/4z520/"])) (.leaf (sunMask%
-    ["1z1197/2z2273/4z5975/1z5141/"])))) (.node (.node (.leaf (sunMask%
-    ["8z512/8z1292/4z305/4z239/1z5202/1z217/4z580/1z2803/8z1943/8z969/"])) (.leaf
-    certificateQuadLayers3Mask450)) (.node (.leaf certificateQuadLayers3Mask451) (.leaf
-    certificateQuadLayers3Mask452))))) (.node (.node (.node (.node (.leaf
-    certificateQuadLayers3Mask453) (.leaf certificateQuadLayers3Mask454)) (.node (.leaf
-    certificateQuadLayers3Mask455) (.leaf (sunMask% ["1z4073/8z7718/4z1055/1z1740/"])))) (.node
-    (.node (.leaf certificateQuadLayers3Mask456) (.leaf (sunMask%
-    ["1z11829/4z1629/4z1476/2z762/"]))) (.node (.leaf certificateQuadLayers3Mask457) (.leaf
-    certificateQuadLayers3Mask458)))) (.node (.node (.node (.leaf certificateQuadLayers3Mask459)
-    (.leaf certificateQuadLayers3Mask460)) (.node (.leaf certificateQuadLayers3Mask461) (.leaf
-    certificateQuadLayers3Mask462))) (.node (.node (.leaf certificateQuadLayers3Mask463) (.leaf
-    certificateQuadLayers3Mask464)) (.node (.leaf certificateQuadLayers3Mask465) (.leaf
-    certificateQuadLayers3Mask466)))))) (.node (.node (.node (.node (.node (.leaf
-    certificateQuadLayers3Mask467) (.leaf certificateQuadLayers3Mask468)) (.node (.leaf
-    certificateQuadLayers3Mask469) (.leaf certificateQuadLayers3Mask470))) (.node (.node (.leaf
-    certificateQuadLayers3Mask471) (.leaf certificateQuadLayers3Mask472)) (.node (.leaf
-    certificateQuadLayers3Mask473) (.leaf certificateQuadLayers3Mask474)))) (.node (.node (.node
-    (.leaf (sunMask% ["8z982/2z9218/8z697/8z5712/"])) (.leaf (sunMask%
-    ["1z1158/8z3098/2z53/4z13/1z6326/8z2961/4z636/1z434/1z100/"]))) (.node (.leaf
-    certificateQuadLayers3Mask475) (.leaf certificateQuadLayers3Mask476))) (.node (.node (.leaf
-    certificateQuadLayers3Mask477) (.leaf certificateQuadLayers3Mask478)) (.node (.leaf
-    certificateQuadLayers3Mask479) (.leaf certificateQuadLayers3Mask480))))) (.node (.node (.node
-    (.node (.leaf certificateQuadLayers3Mask481) (.leaf certificateQuadLayers3Mask482)) (.node
-    (.leaf (sunMask% ["8z72/4z198/2z490/8z3966/4z2474/4z1795/2z15/2z4007/"])) (.leaf
-    certificateQuadLayers3Mask483))) (.node (.node (.leaf certificateQuadLayers3Mask484) (.leaf
-    certificateQuadLayers3Mask485)) (.node (.leaf certificateQuadLayers3Mask486) (.leaf
-    certificateQuadLayers3Mask487)))) (.node (.node (.node (.leaf (sunMask%
-    ["4z8488/4z2321/2z140/1z1408/8z46/1z2284/"])) (.leaf certificateQuadLayers3Mask488)) (.node
-    (.leaf certificateQuadLayers3Mask489) (.leaf certificateQuadLayers3Mask490))) (.node (.node
-    (.leaf certificateQuadLayers3Mask491) (.leaf certificateQuadLayers3Mask492)) (.node (.leaf
-    certificateQuadLayers3Mask493) (.leaf certificateQuadLayers3Mask494))))))))) (.node (.node
-    (.node (.node (.node (.node (.node (.node (.leaf certificateQuadLayers3Mask495) (.leaf
-    (sunMask% ["4z294/1z46/8z2160/8z472/8z2572/1z478/8z256/1z1323/8z1784/"]))) (.node (.leaf
-    certificateQuadLayers3Mask496) (.leaf certificateQuadLayers3Mask497))) (.node (.node (.leaf
-    certificateQuadLayers3Mask498) (.leaf certificateQuadLayers3Mask499)) (.node (.leaf
-    certificateQuadLayers3Mask500) (.leaf certificateQuadLayers3Mask501)))) (.node (.node (.node
-    (.leaf certificateQuadLayers3Mask502) (.leaf certificateQuadLayers3Mask503)) (.node (.leaf
-    certificateQuadLayers3Mask504) (.leaf certificateQuadLayers3Mask505))) (.node (.node (.leaf
-    certificateQuadLayers3Mask506) (.leaf certificateQuadLayers3Mask507)) (.node (.leaf
-    certificateQuadLayers3Mask508) (.leaf certificateQuadLayers3Mask509))))) (.node (.node (.node
-    (.node (.leaf (sunMask% ["4z106/2z10559/2z608/8z897/4z3845/"])) (.leaf (sunMask%
-    ["2z10127/"]))) (.node (.leaf certificateQuadLayers3Mask510) (.leaf (sunMask%
-    ["1z1679/4z8648/"])))) (.node (.node (.leaf (sunMask%
-    ["8z641/2z5938/8z2341/8z2184/1z3497/"])) (.leaf certificateQuadLayers3Mask511)) (.node (.leaf
-    (sunMask% ["1z6323/"])) (.leaf (sunMask% ["1z5195/4z6296/"]))))) (.node (.node (.node (.leaf
-    certificateQuadLayers3Mask512) (.leaf certificateQuadLayers3Mask513)) (.node (.leaf
-    certificateQuadLayers3Mask514) (.leaf (sunMask%
-    ["3z6067/1z252/8z4356/4z1603/2z27/8004z903/2z1544/1z274/"])))) (.node (.node (.leaf
-    certificateQuadLayers3Mask515) (.leaf certificateQuadLayers3Mask516)) (.node (.leaf
-    certificateQuadLayers3Mask517) (.leaf (sunMask%
-    ["22z1500/1z159/2z4138/1z4853/4z38/cz1542/1z781/4z398/"]))))))) (.leaf 0)) (.leaf 0)) (.leaf
-    0)))
+noncomputable def layer3_1_part_0000 : QuadLayer := (.leaf (sunMask%
+    ["2z4841/4z6886/4z132/2z3940/"]))
+noncomputable def layer3_1_part_0001 : QuadLayer := (.leaf certificateQuadLayers3Mask288)
+noncomputable def layer3_1_part_0002 : QuadLayer := (.node layer3_1_part_0000 layer3_1_part_0001)
+noncomputable def layer3_1_part_0003 : QuadLayer := (.leaf certificateQuadLayers3Mask289)
+noncomputable def layer3_1_part_0004 : QuadLayer := (.leaf certificateQuadLayers3Mask290)
+noncomputable def layer3_1_part_0005 : QuadLayer := (.node layer3_1_part_0003 layer3_1_part_0004)
+noncomputable def layer3_1_part_0006 : QuadLayer := (.node layer3_1_part_0002 layer3_1_part_0005)
+noncomputable def layer3_1_part_0007 : QuadLayer := (.leaf certificateQuadLayers3Mask291)
+noncomputable def layer3_1_part_0008 : QuadLayer := (.leaf certificateQuadLayers3Mask292)
+noncomputable def layer3_1_part_0009 : QuadLayer := (.node layer3_1_part_0007 layer3_1_part_0008)
+noncomputable def layer3_1_part_0010 : QuadLayer := (.leaf certificateQuadLayers3Mask293)
+noncomputable def layer3_1_part_0011 : QuadLayer := (.leaf (sunMask%
+    ["8z2821/4z4143/2z238/2z4632/"]))
+noncomputable def layer3_1_part_0012 : QuadLayer := (.node layer3_1_part_0010 layer3_1_part_0011)
+noncomputable def layer3_1_part_0013 : QuadLayer := (.node layer3_1_part_0009 layer3_1_part_0012)
+noncomputable def layer3_1_part_0014 : QuadLayer := (.node layer3_1_part_0006 layer3_1_part_0013)
+noncomputable def layer3_1_part_0015 : QuadLayer := (.leaf (sunMask%
+    ["2z2522/2z4757/8z2615/8z3137/"]))
+noncomputable def layer3_1_part_0016 : QuadLayer := (.leaf certificateQuadLayers3Mask294)
+noncomputable def layer3_1_part_0017 : QuadLayer := (.node layer3_1_part_0015 layer3_1_part_0016)
+noncomputable def layer3_1_part_0018 : QuadLayer := (.leaf certificateQuadLayers3Mask295)
+noncomputable def layer3_1_part_0019 : QuadLayer := (.leaf certificateQuadLayers3Mask296)
+noncomputable def layer3_1_part_0020 : QuadLayer := (.node layer3_1_part_0018 layer3_1_part_0019)
+noncomputable def layer3_1_part_0021 : QuadLayer := (.node layer3_1_part_0017 layer3_1_part_0020)
+noncomputable def layer3_1_part_0022 : QuadLayer := (.leaf certificateQuadLayers3Mask297)
+noncomputable def layer3_1_part_0023 : QuadLayer := (.leaf certificateQuadLayers3Mask298)
+noncomputable def layer3_1_part_0024 : QuadLayer := (.node layer3_1_part_0022 layer3_1_part_0023)
+noncomputable def layer3_1_part_0025 : QuadLayer := (.leaf certificateQuadLayers3Mask299)
+noncomputable def layer3_1_part_0026 : QuadLayer := (.leaf (sunMask%
+    ["2z5418/1z673/8z53/1z10203/"]))
+noncomputable def layer3_1_part_0027 : QuadLayer := (.node layer3_1_part_0025 layer3_1_part_0026)
+noncomputable def layer3_1_part_0028 : QuadLayer := (.node layer3_1_part_0024 layer3_1_part_0027)
+noncomputable def layer3_1_part_0029 : QuadLayer := (.node layer3_1_part_0021 layer3_1_part_0028)
+noncomputable def layer3_1_part_0030 : QuadLayer := (.node layer3_1_part_0014 layer3_1_part_0029)
+noncomputable def layer3_1_part_0031 : QuadLayer := (.leaf (sunMask%
+    ["1z250/2z1748/12z36/8z3905/2z1543/1z36/8z5998/1z2931/"]))
+noncomputable def layer3_1_part_0032 : QuadLayer := (.leaf (sunMask%
+    ["8z1519/8z1689/1z840/2z543/4z51/4z421/4z1051/2z10511/"]))
+noncomputable def layer3_1_part_0033 : QuadLayer := (.node layer3_1_part_0031 layer3_1_part_0032)
+noncomputable def layer3_1_part_0034 : QuadLayer := (.leaf (sunMask%
+    ["1z1629/2z1908/8z3683/1z4778/2z875/1z23/1z444/1z3287/"]))
+noncomputable def layer3_1_part_0035 : QuadLayer := (.leaf (sunMask%
+    ["1z184/8z1345/10008002z8595/4z82/4z1028/2z2462/4z2169/"]))
+noncomputable def layer3_1_part_0036 : QuadLayer := (.node layer3_1_part_0034 layer3_1_part_0035)
+noncomputable def layer3_1_part_0037 : QuadLayer := (.node layer3_1_part_0033 layer3_1_part_0036)
+noncomputable def layer3_1_part_0038 : QuadLayer := (.leaf certificateQuadLayers3Mask300)
+noncomputable def layer3_1_part_0039 : QuadLayer := (.leaf certificateQuadLayers3Mask301)
+noncomputable def layer3_1_part_0040 : QuadLayer := (.node layer3_1_part_0038 layer3_1_part_0039)
+noncomputable def layer3_1_part_0041 : QuadLayer := (.leaf certificateQuadLayers3Mask302)
+noncomputable def layer3_1_part_0042 : QuadLayer := (.leaf certificateQuadLayers3Mask303)
+noncomputable def layer3_1_part_0043 : QuadLayer := (.node layer3_1_part_0041 layer3_1_part_0042)
+noncomputable def layer3_1_part_0044 : QuadLayer := (.node layer3_1_part_0040 layer3_1_part_0043)
+noncomputable def layer3_1_part_0045 : QuadLayer := (.node layer3_1_part_0037 layer3_1_part_0044)
+noncomputable def layer3_1_part_0046 : QuadLayer := (.leaf certificateQuadLayers3Mask304)
+noncomputable def layer3_1_part_0047 : QuadLayer := (.leaf certificateQuadLayers3Mask305)
+noncomputable def layer3_1_part_0048 : QuadLayer := (.node layer3_1_part_0046 layer3_1_part_0047)
+noncomputable def layer3_1_part_0049 : QuadLayer := (.leaf (sunMask%
+    ["2z1978/4z5676/1z1040/4z760/2z4650/1z679/"]))
+noncomputable def layer3_1_part_0050 : QuadLayer := (.leaf certificateQuadLayers3Mask306)
+noncomputable def layer3_1_part_0051 : QuadLayer := (.node layer3_1_part_0049 layer3_1_part_0050)
+noncomputable def layer3_1_part_0052 : QuadLayer := (.node layer3_1_part_0048 layer3_1_part_0051)
+noncomputable def layer3_1_part_0053 : QuadLayer := (.leaf certificateQuadLayers3Mask307)
+noncomputable def layer3_1_part_0054 : QuadLayer := (.leaf (sunMask%
+    ["2z5455/8z946/2z371/2z6043/1z2684/4z799/"]))
+noncomputable def layer3_1_part_0055 : QuadLayer := (.node layer3_1_part_0053 layer3_1_part_0054)
+noncomputable def layer3_1_part_0056 : QuadLayer := (.leaf certificateQuadLayers3Mask308)
+noncomputable def layer3_1_part_0057 : QuadLayer := (.leaf certificateQuadLayers3Mask309)
+noncomputable def layer3_1_part_0058 : QuadLayer := (.node layer3_1_part_0056 layer3_1_part_0057)
+noncomputable def layer3_1_part_0059 : QuadLayer := (.node layer3_1_part_0055 layer3_1_part_0058)
+noncomputable def layer3_1_part_0060 : QuadLayer := (.node layer3_1_part_0052 layer3_1_part_0059)
+noncomputable def layer3_1_part_0061 : QuadLayer := (.node layer3_1_part_0045 layer3_1_part_0060)
+noncomputable def layer3_1_part_0062 : QuadLayer := (.node layer3_1_part_0030 layer3_1_part_0061)
+noncomputable def layer3_1_part_0063 : QuadLayer := (.leaf certificateQuadLayers3Mask310)
+noncomputable def layer3_1_part_0064 : QuadLayer := (.leaf certificateQuadLayers3Mask311)
+noncomputable def layer3_1_part_0065 : QuadLayer := (.node layer3_1_part_0063 layer3_1_part_0064)
+noncomputable def layer3_1_part_0066 : QuadLayer := (.leaf (sunMask%
+    ["8z3527/4z260/4z1132/8z6805/8z1728/4z2521/"]))
+noncomputable def layer3_1_part_0067 : QuadLayer := (.leaf certificateQuadLayers3Mask312)
+noncomputable def layer3_1_part_0068 : QuadLayer := (.node layer3_1_part_0066 layer3_1_part_0067)
+noncomputable def layer3_1_part_0069 : QuadLayer := (.node layer3_1_part_0065 layer3_1_part_0068)
+noncomputable def layer3_1_part_0070 : QuadLayer := (.leaf certificateQuadLayers3Mask313)
+noncomputable def layer3_1_part_0071 : QuadLayer := (.leaf (sunMask%
+    ["8z4169/2z598/2z1848/4z501/1z4266/4z2640/"]))
+noncomputable def layer3_1_part_0072 : QuadLayer := (.node layer3_1_part_0070 layer3_1_part_0071)
+noncomputable def layer3_1_part_0073 : QuadLayer := (.leaf certificateQuadLayers3Mask314)
+noncomputable def layer3_1_part_0074 : QuadLayer := (.leaf certificateQuadLayers3Mask315)
+noncomputable def layer3_1_part_0075 : QuadLayer := (.node layer3_1_part_0073 layer3_1_part_0074)
+noncomputable def layer3_1_part_0076 : QuadLayer := (.node layer3_1_part_0072 layer3_1_part_0075)
+noncomputable def layer3_1_part_0077 : QuadLayer := (.node layer3_1_part_0069 layer3_1_part_0076)
+noncomputable def layer3_1_part_0078 : QuadLayer := (.leaf certificateQuadLayers3Mask316)
+noncomputable def layer3_1_part_0079 : QuadLayer := (.leaf certificateQuadLayers3Mask317)
+noncomputable def layer3_1_part_0080 : QuadLayer := (.node layer3_1_part_0078 layer3_1_part_0079)
+noncomputable def layer3_1_part_0081 : QuadLayer := (.leaf certificateQuadLayers3Mask318)
+noncomputable def layer3_1_part_0082 : QuadLayer := (.leaf certificateQuadLayers3Mask319)
+noncomputable def layer3_1_part_0083 : QuadLayer := (.node layer3_1_part_0081 layer3_1_part_0082)
+noncomputable def layer3_1_part_0084 : QuadLayer := (.node layer3_1_part_0080 layer3_1_part_0083)
+noncomputable def layer3_1_part_0085 : QuadLayer := (.leaf certificateQuadLayers3Mask320)
+noncomputable def layer3_1_part_0086 : QuadLayer := (.leaf certificateQuadLayers3Mask321)
+noncomputable def layer3_1_part_0087 : QuadLayer := (.node layer3_1_part_0085 layer3_1_part_0086)
+noncomputable def layer3_1_part_0088 : QuadLayer := (.leaf certificateQuadLayers3Mask322)
+noncomputable def layer3_1_part_0089 : QuadLayer := (.leaf certificateQuadLayers3Mask323)
+noncomputable def layer3_1_part_0090 : QuadLayer := (.node layer3_1_part_0088 layer3_1_part_0089)
+noncomputable def layer3_1_part_0091 : QuadLayer := (.node layer3_1_part_0087 layer3_1_part_0090)
+noncomputable def layer3_1_part_0092 : QuadLayer := (.node layer3_1_part_0084 layer3_1_part_0091)
+noncomputable def layer3_1_part_0093 : QuadLayer := (.node layer3_1_part_0077 layer3_1_part_0092)
+noncomputable def layer3_1_part_0094 : QuadLayer := (.leaf certificateQuadLayers3Mask324)
+noncomputable def layer3_1_part_0095 : QuadLayer := (.leaf certificateQuadLayers3Mask325)
+noncomputable def layer3_1_part_0096 : QuadLayer := (.node layer3_1_part_0094 layer3_1_part_0095)
+noncomputable def layer3_1_part_0097 : QuadLayer := (.leaf certificateQuadLayers3Mask326)
+noncomputable def layer3_1_part_0098 : QuadLayer := (.leaf certificateQuadLayers3Mask327)
+noncomputable def layer3_1_part_0099 : QuadLayer := (.node layer3_1_part_0097 layer3_1_part_0098)
+noncomputable def layer3_1_part_0100 : QuadLayer := (.node layer3_1_part_0096 layer3_1_part_0099)
+noncomputable def layer3_1_part_0101 : QuadLayer := (.leaf certificateQuadLayers3Mask328)
+noncomputable def layer3_1_part_0102 : QuadLayer := (.leaf certificateQuadLayers3Mask329)
+noncomputable def layer3_1_part_0103 : QuadLayer := (.node layer3_1_part_0101 layer3_1_part_0102)
+noncomputable def layer3_1_part_0104 : QuadLayer := (.leaf certificateQuadLayers3Mask330)
+noncomputable def layer3_1_part_0105 : QuadLayer := (.leaf certificateQuadLayers3Mask331)
+noncomputable def layer3_1_part_0106 : QuadLayer := (.node layer3_1_part_0104 layer3_1_part_0105)
+noncomputable def layer3_1_part_0107 : QuadLayer := (.node layer3_1_part_0103 layer3_1_part_0106)
+noncomputable def layer3_1_part_0108 : QuadLayer := (.node layer3_1_part_0100 layer3_1_part_0107)
+noncomputable def layer3_1_part_0109 : QuadLayer := (.leaf certificateQuadLayers3Mask332)
+noncomputable def layer3_1_part_0110 : QuadLayer := (.leaf certificateQuadLayers3Mask333)
+noncomputable def layer3_1_part_0111 : QuadLayer := (.node layer3_1_part_0109 layer3_1_part_0110)
+noncomputable def layer3_1_part_0112 : QuadLayer := (.leaf certificateQuadLayers3Mask334)
+noncomputable def layer3_1_part_0113 : QuadLayer := (.leaf certificateQuadLayers3Mask335)
+noncomputable def layer3_1_part_0114 : QuadLayer := (.node layer3_1_part_0112 layer3_1_part_0113)
+noncomputable def layer3_1_part_0115 : QuadLayer := (.node layer3_1_part_0111 layer3_1_part_0114)
+noncomputable def layer3_1_part_0116 : QuadLayer := (.leaf certificateQuadLayers3Mask336)
+noncomputable def layer3_1_part_0117 : QuadLayer := (.leaf certificateQuadLayers3Mask337)
+noncomputable def layer3_1_part_0118 : QuadLayer := (.node layer3_1_part_0116 layer3_1_part_0117)
+noncomputable def layer3_1_part_0119 : QuadLayer := (.leaf certificateQuadLayers3Mask338)
+noncomputable def layer3_1_part_0120 : QuadLayer := (.leaf certificateQuadLayers3Mask339)
+noncomputable def layer3_1_part_0121 : QuadLayer := (.node layer3_1_part_0119 layer3_1_part_0120)
+noncomputable def layer3_1_part_0122 : QuadLayer := (.node layer3_1_part_0118 layer3_1_part_0121)
+noncomputable def layer3_1_part_0123 : QuadLayer := (.node layer3_1_part_0115 layer3_1_part_0122)
+noncomputable def layer3_1_part_0124 : QuadLayer := (.node layer3_1_part_0108 layer3_1_part_0123)
+noncomputable def layer3_1_part_0125 : QuadLayer := (.node layer3_1_part_0093 layer3_1_part_0124)
+noncomputable def layer3_1_part_0126 : QuadLayer := (.node layer3_1_part_0062 layer3_1_part_0125)
+noncomputable def layer3_1_part_0127 : QuadLayer := (.leaf certificateQuadLayers3Mask340)
+noncomputable def layer3_1_part_0128 : QuadLayer := (.leaf certificateQuadLayers3Mask341)
+noncomputable def layer3_1_part_0129 : QuadLayer := (.node layer3_1_part_0127 layer3_1_part_0128)
+noncomputable def layer3_1_part_0130 : QuadLayer := (.leaf certificateQuadLayers3Mask342)
+noncomputable def layer3_1_part_0131 : QuadLayer := (.leaf certificateQuadLayers3Mask343)
+noncomputable def layer3_1_part_0132 : QuadLayer := (.node layer3_1_part_0130 layer3_1_part_0131)
+noncomputable def layer3_1_part_0133 : QuadLayer := (.node layer3_1_part_0129 layer3_1_part_0132)
+noncomputable def layer3_1_part_0134 : QuadLayer := (.leaf certificateQuadLayers3Mask344)
+noncomputable def layer3_1_part_0135 : QuadLayer := (.leaf certificateQuadLayers3Mask345)
+noncomputable def layer3_1_part_0136 : QuadLayer := (.node layer3_1_part_0134 layer3_1_part_0135)
+noncomputable def layer3_1_part_0137 : QuadLayer := (.leaf certificateQuadLayers3Mask346)
+noncomputable def layer3_1_part_0138 : QuadLayer := (.leaf certificateQuadLayers3Mask347)
+noncomputable def layer3_1_part_0139 : QuadLayer := (.node layer3_1_part_0137 layer3_1_part_0138)
+noncomputable def layer3_1_part_0140 : QuadLayer := (.node layer3_1_part_0136 layer3_1_part_0139)
+noncomputable def layer3_1_part_0141 : QuadLayer := (.node layer3_1_part_0133 layer3_1_part_0140)
+noncomputable def layer3_1_part_0142 : QuadLayer := (.leaf certificateQuadLayers3Mask348)
+noncomputable def layer3_1_part_0143 : QuadLayer := (.leaf certificateQuadLayers3Mask349)
+noncomputable def layer3_1_part_0144 : QuadLayer := (.node layer3_1_part_0142 layer3_1_part_0143)
+noncomputable def layer3_1_part_0145 : QuadLayer := (.leaf (sunMask%
+    ["2z2232/1z4532/1z3258/8z3374/2z300/2z776/"]))
+noncomputable def layer3_1_part_0146 : QuadLayer := (.leaf certificateQuadLayers3Mask350)
+noncomputable def layer3_1_part_0147 : QuadLayer := (.node layer3_1_part_0145 layer3_1_part_0146)
+noncomputable def layer3_1_part_0148 : QuadLayer := (.node layer3_1_part_0144 layer3_1_part_0147)
+noncomputable def layer3_1_part_0149 : QuadLayer := (.leaf (sunMask%
+    ["1z1282/4z8085/1z3196/4z1647/1z1608/"]))
+noncomputable def layer3_1_part_0150 : QuadLayer := (.leaf certificateQuadLayers3Mask351)
+noncomputable def layer3_1_part_0151 : QuadLayer := (.node layer3_1_part_0149 layer3_1_part_0150)
+noncomputable def layer3_1_part_0152 : QuadLayer := (.leaf certificateQuadLayers3Mask352)
+noncomputable def layer3_1_part_0153 : QuadLayer := (.leaf (sunMask%
+    ["1z117/2z39/8z2304/1z5583/800004z48/8z5864/1z126/8z678/2z1402/"]))
+noncomputable def layer3_1_part_0154 : QuadLayer := (.node layer3_1_part_0152 layer3_1_part_0153)
+noncomputable def layer3_1_part_0155 : QuadLayer := (.node layer3_1_part_0151 layer3_1_part_0154)
+noncomputable def layer3_1_part_0156 : QuadLayer := (.node layer3_1_part_0148 layer3_1_part_0155)
+noncomputable def layer3_1_part_0157 : QuadLayer := (.node layer3_1_part_0141 layer3_1_part_0156)
+noncomputable def layer3_1_part_0158 : QuadLayer := (.leaf certificateQuadLayers3Mask353)
+noncomputable def layer3_1_part_0159 : QuadLayer := (.leaf certificateQuadLayers3Mask354)
+noncomputable def layer3_1_part_0160 : QuadLayer := (.node layer3_1_part_0158 layer3_1_part_0159)
+noncomputable def layer3_1_part_0161 : QuadLayer := (.leaf certificateQuadLayers3Mask355)
+noncomputable def layer3_1_part_0162 : QuadLayer := (.leaf certificateQuadLayers3Mask356)
+noncomputable def layer3_1_part_0163 : QuadLayer := (.node layer3_1_part_0161 layer3_1_part_0162)
+noncomputable def layer3_1_part_0164 : QuadLayer := (.node layer3_1_part_0160 layer3_1_part_0163)
+noncomputable def layer3_1_part_0165 : QuadLayer := (.leaf (sunMask%
+    ["4z4118/2z3212/4z726/1z2529/"]))
+noncomputable def layer3_1_part_0166 : QuadLayer := (.leaf (sunMask%
+    ["8z2076/4z2360/1z761/8z1412/1z5935/4z120/4z3132/100"]))
+noncomputable def layer3_1_part_0167 : QuadLayer := (.node layer3_1_part_0165 layer3_1_part_0166)
+noncomputable def layer3_1_part_0168 : QuadLayer := (.leaf certificateQuadLayers3Mask357)
+noncomputable def layer3_1_part_0169 : QuadLayer := (.leaf certificateQuadLayers3Mask358)
+noncomputable def layer3_1_part_0170 : QuadLayer := (.node layer3_1_part_0168 layer3_1_part_0169)
+noncomputable def layer3_1_part_0171 : QuadLayer := (.node layer3_1_part_0167 layer3_1_part_0170)
+noncomputable def layer3_1_part_0172 : QuadLayer := (.node layer3_1_part_0164 layer3_1_part_0171)
+noncomputable def layer3_1_part_0173 : QuadLayer := (.leaf certificateQuadLayers3Mask359)
+noncomputable def layer3_1_part_0174 : QuadLayer := (.leaf certificateQuadLayers3Mask360)
+noncomputable def layer3_1_part_0175 : QuadLayer := (.node layer3_1_part_0173 layer3_1_part_0174)
+noncomputable def layer3_1_part_0176 : QuadLayer := (.leaf certificateQuadLayers3Mask361)
+noncomputable def layer3_1_part_0177 : QuadLayer := (.leaf certificateQuadLayers3Mask362)
+noncomputable def layer3_1_part_0178 : QuadLayer := (.node layer3_1_part_0176 layer3_1_part_0177)
+noncomputable def layer3_1_part_0179 : QuadLayer := (.node layer3_1_part_0175 layer3_1_part_0178)
+noncomputable def layer3_1_part_0180 : QuadLayer := (.leaf (sunMask%
+    ["8z27/8z24/4z734/1z297/4z43/8z1587/4z1564/1z10445/"]))
+noncomputable def layer3_1_part_0181 : QuadLayer := (.leaf certificateQuadLayers3Mask363)
+noncomputable def layer3_1_part_0182 : QuadLayer := (.node layer3_1_part_0180 layer3_1_part_0181)
+noncomputable def layer3_1_part_0183 : QuadLayer := (.leaf certificateQuadLayers3Mask364)
+noncomputable def layer3_1_part_0184 : QuadLayer := (.leaf (sunMask%
+    ["10004z1227/2z15236/"]))
+noncomputable def layer3_1_part_0185 : QuadLayer := (.node layer3_1_part_0183 layer3_1_part_0184)
+noncomputable def layer3_1_part_0186 : QuadLayer := (.node layer3_1_part_0182 layer3_1_part_0185)
+noncomputable def layer3_1_part_0187 : QuadLayer := (.node layer3_1_part_0179 layer3_1_part_0186)
+noncomputable def layer3_1_part_0188 : QuadLayer := (.node layer3_1_part_0172 layer3_1_part_0187)
+noncomputable def layer3_1_part_0189 : QuadLayer := (.node layer3_1_part_0157 layer3_1_part_0188)
+noncomputable def layer3_1_part_0190 : QuadLayer := (.leaf certificateQuadLayers3Mask365)
+noncomputable def layer3_1_part_0191 : QuadLayer := (.leaf certificateQuadLayers3Mask366)
+noncomputable def layer3_1_part_0192 : QuadLayer := (.node layer3_1_part_0190 layer3_1_part_0191)
+noncomputable def layer3_1_part_0193 : QuadLayer := (.leaf certificateQuadLayers3Mask367)
+noncomputable def layer3_1_part_0194 : QuadLayer := (.leaf certificateQuadLayers3Mask368)
+noncomputable def layer3_1_part_0195 : QuadLayer := (.node layer3_1_part_0193 layer3_1_part_0194)
+noncomputable def layer3_1_part_0196 : QuadLayer := (.node layer3_1_part_0192 layer3_1_part_0195)
+noncomputable def layer3_1_part_0197 : QuadLayer := (.leaf certificateQuadLayers3Mask369)
+noncomputable def layer3_1_part_0198 : QuadLayer := (.leaf (sunMask%
+    ["2z601/8000001z2172/2z2885/1z866/2z376/2z152/1z1151/2z7947/"]))
+noncomputable def layer3_1_part_0199 : QuadLayer := (.node layer3_1_part_0197 layer3_1_part_0198)
+noncomputable def layer3_1_part_0200 : QuadLayer := (.leaf certificateQuadLayers3Mask370)
+noncomputable def layer3_1_part_0201 : QuadLayer := (.leaf certificateQuadLayers3Mask371)
+noncomputable def layer3_1_part_0202 : QuadLayer := (.node layer3_1_part_0200 layer3_1_part_0201)
+noncomputable def layer3_1_part_0203 : QuadLayer := (.node layer3_1_part_0199 layer3_1_part_0202)
+noncomputable def layer3_1_part_0204 : QuadLayer := (.node layer3_1_part_0196 layer3_1_part_0203)
+noncomputable def layer3_1_part_0205 : QuadLayer := (.leaf certificateQuadLayers3Mask372)
+noncomputable def layer3_1_part_0206 : QuadLayer := (.leaf certificateQuadLayers3Mask373)
+noncomputable def layer3_1_part_0207 : QuadLayer := (.node layer3_1_part_0205 layer3_1_part_0206)
+noncomputable def layer3_1_part_0208 : QuadLayer := (.leaf certificateQuadLayers3Mask374)
+noncomputable def layer3_1_part_0209 : QuadLayer := (.leaf certificateQuadLayers3Mask375)
+noncomputable def layer3_1_part_0210 : QuadLayer := (.node layer3_1_part_0208 layer3_1_part_0209)
+noncomputable def layer3_1_part_0211 : QuadLayer := (.node layer3_1_part_0207 layer3_1_part_0210)
+noncomputable def layer3_1_part_0212 : QuadLayer := (.leaf certificateQuadLayers3Mask376)
+noncomputable def layer3_1_part_0213 : QuadLayer := (.leaf certificateQuadLayers3Mask377)
+noncomputable def layer3_1_part_0214 : QuadLayer := (.node layer3_1_part_0212 layer3_1_part_0213)
+noncomputable def layer3_1_part_0215 : QuadLayer := (.leaf certificateQuadLayers3Mask378)
+noncomputable def layer3_1_part_0216 : QuadLayer := (.leaf certificateQuadLayers3Mask379)
+noncomputable def layer3_1_part_0217 : QuadLayer := (.node layer3_1_part_0215 layer3_1_part_0216)
+noncomputable def layer3_1_part_0218 : QuadLayer := (.node layer3_1_part_0214 layer3_1_part_0217)
+noncomputable def layer3_1_part_0219 : QuadLayer := (.node layer3_1_part_0211 layer3_1_part_0218)
+noncomputable def layer3_1_part_0220 : QuadLayer := (.node layer3_1_part_0204 layer3_1_part_0219)
+noncomputable def layer3_1_part_0221 : QuadLayer := (.leaf certificateQuadLayers3Mask380)
+noncomputable def layer3_1_part_0222 : QuadLayer := (.leaf certificateQuadLayers3Mask381)
+noncomputable def layer3_1_part_0223 : QuadLayer := (.node layer3_1_part_0221 layer3_1_part_0222)
+noncomputable def layer3_1_part_0224 : QuadLayer := (.leaf (sunMask%
+    ["4z5684/8z6790/8z2410/4z885/"]))
+noncomputable def layer3_1_part_0225 : QuadLayer := (.leaf (sunMask%
+    ["1z3947/8z180/4z2102/8z2779/28z10/4z14/4z2065/2z814/1z1574/4z1568/"]))
+noncomputable def layer3_1_part_0226 : QuadLayer := (.node layer3_1_part_0224 layer3_1_part_0225)
+noncomputable def layer3_1_part_0227 : QuadLayer := (.node layer3_1_part_0223 layer3_1_part_0226)
+noncomputable def layer3_1_part_0228 : QuadLayer := (.leaf certificateQuadLayers3Mask382)
+noncomputable def layer3_1_part_0229 : QuadLayer := (.leaf certificateQuadLayers3Mask383)
+noncomputable def layer3_1_part_0230 : QuadLayer := (.node layer3_1_part_0228 layer3_1_part_0229)
+noncomputable def layer3_1_part_0231 : QuadLayer := (.leaf certificateQuadLayers3Mask384)
+noncomputable def layer3_1_part_0232 : QuadLayer := (.leaf certificateQuadLayers3Mask385)
+noncomputable def layer3_1_part_0233 : QuadLayer := (.node layer3_1_part_0231 layer3_1_part_0232)
+noncomputable def layer3_1_part_0234 : QuadLayer := (.node layer3_1_part_0230 layer3_1_part_0233)
+noncomputable def layer3_1_part_0235 : QuadLayer := (.node layer3_1_part_0227 layer3_1_part_0234)
+noncomputable def layer3_1_part_0236 : QuadLayer := (.leaf certificateQuadLayers3Mask386)
+noncomputable def layer3_1_part_0237 : QuadLayer := (.leaf certificateQuadLayers3Mask387)
+noncomputable def layer3_1_part_0238 : QuadLayer := (.node layer3_1_part_0236 layer3_1_part_0237)
+noncomputable def layer3_1_part_0239 : QuadLayer := (.leaf certificateQuadLayers3Mask388)
+noncomputable def layer3_1_part_0240 : QuadLayer := (.leaf certificateQuadLayers3Mask389)
+noncomputable def layer3_1_part_0241 : QuadLayer := (.node layer3_1_part_0239 layer3_1_part_0240)
+noncomputable def layer3_1_part_0242 : QuadLayer := (.node layer3_1_part_0238 layer3_1_part_0241)
+noncomputable def layer3_1_part_0243 : QuadLayer := (.leaf certificateQuadLayers3Mask390)
+noncomputable def layer3_1_part_0244 : QuadLayer := (.leaf certificateQuadLayers3Mask391)
+noncomputable def layer3_1_part_0245 : QuadLayer := (.node layer3_1_part_0243 layer3_1_part_0244)
+noncomputable def layer3_1_part_0246 : QuadLayer := (.leaf certificateQuadLayers3Mask392)
+noncomputable def layer3_1_part_0247 : QuadLayer := (.leaf certificateQuadLayers3Mask393)
+noncomputable def layer3_1_part_0248 : QuadLayer := (.node layer3_1_part_0246 layer3_1_part_0247)
+noncomputable def layer3_1_part_0249 : QuadLayer := (.node layer3_1_part_0245 layer3_1_part_0248)
+noncomputable def layer3_1_part_0250 : QuadLayer := (.node layer3_1_part_0242 layer3_1_part_0249)
+noncomputable def layer3_1_part_0251 : QuadLayer := (.node layer3_1_part_0235 layer3_1_part_0250)
+noncomputable def layer3_1_part_0252 : QuadLayer := (.node layer3_1_part_0220 layer3_1_part_0251)
+noncomputable def layer3_1_part_0253 : QuadLayer := (.node layer3_1_part_0189 layer3_1_part_0252)
+noncomputable def layer3_1_part_0254 : QuadLayer := (.node layer3_1_part_0126 layer3_1_part_0253)
+noncomputable def layer3_1_part_0255 : QuadLayer := (.leaf certificateQuadLayers3Mask394)
+noncomputable def layer3_1_part_0256 : QuadLayer := (.leaf certificateQuadLayers3Mask395)
+noncomputable def layer3_1_part_0257 : QuadLayer := (.node layer3_1_part_0255 layer3_1_part_0256)
+noncomputable def layer3_1_part_0258 : QuadLayer := (.leaf (sunMask%
+    ["2z6293/8z1108/4z1233/4z266/2z162/1z1141/2z387/"]))
+noncomputable def layer3_1_part_0259 : QuadLayer := (.leaf certificateQuadLayers3Mask396)
+noncomputable def layer3_1_part_0260 : QuadLayer := (.node layer3_1_part_0258 layer3_1_part_0259)
+noncomputable def layer3_1_part_0261 : QuadLayer := (.node layer3_1_part_0257 layer3_1_part_0260)
+noncomputable def layer3_1_part_0262 : QuadLayer := (.leaf certificateQuadLayers3Mask397)
+noncomputable def layer3_1_part_0263 : QuadLayer := (.leaf (sunMask%
+    ["1z863/1z1661/1z2841/4z769/4z61/8z977/1z269/"]))
+noncomputable def layer3_1_part_0264 : QuadLayer := (.node layer3_1_part_0262 layer3_1_part_0263)
+noncomputable def layer3_1_part_0265 : QuadLayer := (.leaf certificateQuadLayers3Mask398)
+noncomputable def layer3_1_part_0266 : QuadLayer := (.leaf certificateQuadLayers3Mask399)
+noncomputable def layer3_1_part_0267 : QuadLayer := (.node layer3_1_part_0265 layer3_1_part_0266)
+noncomputable def layer3_1_part_0268 : QuadLayer := (.node layer3_1_part_0264 layer3_1_part_0267)
+noncomputable def layer3_1_part_0269 : QuadLayer := (.node layer3_1_part_0261 layer3_1_part_0268)
+noncomputable def layer3_1_part_0270 : QuadLayer := (.leaf (sunMask% ["1z3976/8z6226/2z3477/"]))
+noncomputable def layer3_1_part_0271 : QuadLayer := (.leaf certificateQuadLayers3Mask400)
+noncomputable def layer3_1_part_0272 : QuadLayer := (.node layer3_1_part_0270 layer3_1_part_0271)
+noncomputable def layer3_1_part_0273 : QuadLayer := (.leaf certificateQuadLayers3Mask401)
+noncomputable def layer3_1_part_0274 : QuadLayer := (.leaf certificateQuadLayers3Mask402)
+noncomputable def layer3_1_part_0275 : QuadLayer := (.node layer3_1_part_0273 layer3_1_part_0274)
+noncomputable def layer3_1_part_0276 : QuadLayer := (.node layer3_1_part_0272 layer3_1_part_0275)
+noncomputable def layer3_1_part_0277 : QuadLayer := (.leaf (sunMask% ["1z2536/2z7764/4z5209/"]))
+noncomputable def layer3_1_part_0278 : QuadLayer := (.leaf certificateQuadLayers3Mask403)
+noncomputable def layer3_1_part_0279 : QuadLayer := (.node layer3_1_part_0277 layer3_1_part_0278)
+noncomputable def layer3_1_part_0280 : QuadLayer := (.leaf certificateQuadLayers3Mask404)
+noncomputable def layer3_1_part_0281 : QuadLayer := (.leaf certificateQuadLayers3Mask405)
+noncomputable def layer3_1_part_0282 : QuadLayer := (.node layer3_1_part_0280 layer3_1_part_0281)
+noncomputable def layer3_1_part_0283 : QuadLayer := (.node layer3_1_part_0279 layer3_1_part_0282)
+noncomputable def layer3_1_part_0284 : QuadLayer := (.node layer3_1_part_0276 layer3_1_part_0283)
+noncomputable def layer3_1_part_0285 : QuadLayer := (.node layer3_1_part_0269 layer3_1_part_0284)
+noncomputable def layer3_1_part_0286 : QuadLayer := (.leaf certificateQuadLayers3Mask406)
+noncomputable def layer3_1_part_0287 : QuadLayer := (.leaf certificateQuadLayers3Mask407)
+noncomputable def layer3_1_part_0288 : QuadLayer := (.node layer3_1_part_0286 layer3_1_part_0287)
+noncomputable def layer3_1_part_0289 : QuadLayer := (.leaf certificateQuadLayers3Mask408)
+noncomputable def layer3_1_part_0290 : QuadLayer := (.leaf certificateQuadLayers3Mask409)
+noncomputable def layer3_1_part_0291 : QuadLayer := (.node layer3_1_part_0289 layer3_1_part_0290)
+noncomputable def layer3_1_part_0292 : QuadLayer := (.node layer3_1_part_0288 layer3_1_part_0291)
+noncomputable def layer3_1_part_0293 : QuadLayer := (.leaf (sunMask% ["1z564/2z6107/8z860/1z673/"]))
+noncomputable def layer3_1_part_0294 : QuadLayer := (.leaf (sunMask%
+    ["1z12/2z1019/8z146/2z3415/1z62/1z789/1z1315/"]))
+noncomputable def layer3_1_part_0295 : QuadLayer := (.node layer3_1_part_0293 layer3_1_part_0294)
+noncomputable def layer3_1_part_0296 : QuadLayer := (.leaf (sunMask%
+    ["2z7007/2z2635/4z945/8z2002/"]))
+noncomputable def layer3_1_part_0297 : QuadLayer := (.leaf (sunMask%
+    ["4z33/8z1249/8z143/2z5127/2z352/1z77/2z2083/"]))
+noncomputable def layer3_1_part_0298 : QuadLayer := (.node layer3_1_part_0296 layer3_1_part_0297)
+noncomputable def layer3_1_part_0299 : QuadLayer := (.node layer3_1_part_0295 layer3_1_part_0298)
+noncomputable def layer3_1_part_0300 : QuadLayer := (.node layer3_1_part_0292 layer3_1_part_0299)
+noncomputable def layer3_1_part_0301 : QuadLayer := (.leaf certificateQuadLayers3Mask410)
+noncomputable def layer3_1_part_0302 : QuadLayer := (.leaf certificateQuadLayers3Mask411)
+noncomputable def layer3_1_part_0303 : QuadLayer := (.node layer3_1_part_0301 layer3_1_part_0302)
+noncomputable def layer3_1_part_0304 : QuadLayer := (.leaf certificateQuadLayers3Mask412)
+noncomputable def layer3_1_part_0305 : QuadLayer := (.leaf certificateQuadLayers3Mask413)
+noncomputable def layer3_1_part_0306 : QuadLayer := (.node layer3_1_part_0304 layer3_1_part_0305)
+noncomputable def layer3_1_part_0307 : QuadLayer := (.node layer3_1_part_0303 layer3_1_part_0306)
+noncomputable def layer3_1_part_0308 : QuadLayer := (.leaf certificateQuadLayers3Mask414)
+noncomputable def layer3_1_part_0309 : QuadLayer := (.leaf certificateQuadLayers3Mask415)
+noncomputable def layer3_1_part_0310 : QuadLayer := (.node layer3_1_part_0308 layer3_1_part_0309)
+noncomputable def layer3_1_part_0311 : QuadLayer := (.leaf certificateQuadLayers3Mask416)
+noncomputable def layer3_1_part_0312 : QuadLayer := (.leaf certificateQuadLayers3Mask417)
+noncomputable def layer3_1_part_0313 : QuadLayer := (.node layer3_1_part_0311 layer3_1_part_0312)
+noncomputable def layer3_1_part_0314 : QuadLayer := (.node layer3_1_part_0310 layer3_1_part_0313)
+noncomputable def layer3_1_part_0315 : QuadLayer := (.node layer3_1_part_0307 layer3_1_part_0314)
+noncomputable def layer3_1_part_0316 : QuadLayer := (.node layer3_1_part_0300 layer3_1_part_0315)
+noncomputable def layer3_1_part_0317 : QuadLayer := (.node layer3_1_part_0285 layer3_1_part_0316)
+noncomputable def layer3_1_part_0318 : QuadLayer := (.leaf certificateQuadLayers3Mask418)
+noncomputable def layer3_1_part_0319 : QuadLayer := (.leaf certificateQuadLayers3Mask419)
+noncomputable def layer3_1_part_0320 : QuadLayer := (.node layer3_1_part_0318 layer3_1_part_0319)
+noncomputable def layer3_1_part_0321 : QuadLayer := (.leaf certificateQuadLayers3Mask420)
+noncomputable def layer3_1_part_0322 : QuadLayer := (.leaf (sunMask%
+    ["8z539/2z319/8z4513/8z2533/48z101/84z543/1z3055/4z1312/2z2931/"]))
+noncomputable def layer3_1_part_0323 : QuadLayer := (.node layer3_1_part_0321 layer3_1_part_0322)
+noncomputable def layer3_1_part_0324 : QuadLayer := (.node layer3_1_part_0320 layer3_1_part_0323)
+noncomputable def layer3_1_part_0325 : QuadLayer := (.leaf certificateQuadLayers3Mask421)
+noncomputable def layer3_1_part_0326 : QuadLayer := (.leaf (sunMask%
+    ["1z974/1z494/2z1831/4z5988/48z108/802z325/8z1178/4z902/8z2923/"]))
+noncomputable def layer3_1_part_0327 : QuadLayer := (.node layer3_1_part_0325 layer3_1_part_0326)
+noncomputable def layer3_1_part_0328 : QuadLayer := (.leaf certificateQuadLayers3Mask422)
+noncomputable def layer3_1_part_0329 : QuadLayer := (.leaf certificateQuadLayers3Mask423)
+noncomputable def layer3_1_part_0330 : QuadLayer := (.node layer3_1_part_0328 layer3_1_part_0329)
+noncomputable def layer3_1_part_0331 : QuadLayer := (.node layer3_1_part_0327 layer3_1_part_0330)
+noncomputable def layer3_1_part_0332 : QuadLayer := (.node layer3_1_part_0324 layer3_1_part_0331)
+noncomputable def layer3_1_part_0333 : QuadLayer := (.leaf certificateQuadLayers3Mask424)
+noncomputable def layer3_1_part_0334 : QuadLayer := (.leaf (sunMask%
+    ["4108z32/108000004z4584/2z4496/1z92/2z2810/1z243/8z1589/4z443/"]))
+noncomputable def layer3_1_part_0335 : QuadLayer := (.node layer3_1_part_0333 layer3_1_part_0334)
+noncomputable def layer3_1_part_0336 : QuadLayer := (.leaf certificateQuadLayers3Mask425)
+noncomputable def layer3_1_part_0337 : QuadLayer := (.leaf certificateQuadLayers3Mask426)
+noncomputable def layer3_1_part_0338 : QuadLayer := (.node layer3_1_part_0336 layer3_1_part_0337)
+noncomputable def layer3_1_part_0339 : QuadLayer := (.node layer3_1_part_0335 layer3_1_part_0338)
+noncomputable def layer3_1_part_0340 : QuadLayer := (.leaf certificateQuadLayers3Mask427)
+noncomputable def layer3_1_part_0341 : QuadLayer := (.leaf (sunMask%
+    ["21z1469/4z3374/8z38/1z3618/2z1562/"]))
+noncomputable def layer3_1_part_0342 : QuadLayer := (.node layer3_1_part_0340 layer3_1_part_0341)
+noncomputable def layer3_1_part_0343 : QuadLayer := (.leaf certificateQuadLayers3Mask428)
+noncomputable def layer3_1_part_0344 : QuadLayer := (.leaf (sunMask%
+    ["1z479/2000000001z1620/1z1407/4z3786/1z3477/4z2919/4z806/4z591/"]))
+noncomputable def layer3_1_part_0345 : QuadLayer := (.node layer3_1_part_0343 layer3_1_part_0344)
+noncomputable def layer3_1_part_0346 : QuadLayer := (.node layer3_1_part_0342 layer3_1_part_0345)
+noncomputable def layer3_1_part_0347 : QuadLayer := (.node layer3_1_part_0339 layer3_1_part_0346)
+noncomputable def layer3_1_part_0348 : QuadLayer := (.node layer3_1_part_0332 layer3_1_part_0347)
+noncomputable def layer3_1_part_0349 : QuadLayer := (.leaf certificateQuadLayers3Mask429)
+noncomputable def layer3_1_part_0350 : QuadLayer := (.leaf certificateQuadLayers3Mask430)
+noncomputable def layer3_1_part_0351 : QuadLayer := (.node layer3_1_part_0349 layer3_1_part_0350)
+noncomputable def layer3_1_part_0352 : QuadLayer := (.leaf certificateQuadLayers3Mask431)
+noncomputable def layer3_1_part_0353 : QuadLayer := (.leaf (sunMask%
+    ["400000002z1166/8z7639/8z2438/"]))
+noncomputable def layer3_1_part_0354 : QuadLayer := (.node layer3_1_part_0352 layer3_1_part_0353)
+noncomputable def layer3_1_part_0355 : QuadLayer := (.node layer3_1_part_0351 layer3_1_part_0354)
+noncomputable def layer3_1_part_0356 : QuadLayer := (.leaf certificateQuadLayers3Mask432)
+noncomputable def layer3_1_part_0357 : QuadLayer := (.leaf certificateQuadLayers3Mask433)
+noncomputable def layer3_1_part_0358 : QuadLayer := (.node layer3_1_part_0356 layer3_1_part_0357)
+noncomputable def layer3_1_part_0359 : QuadLayer := (.leaf certificateQuadLayers3Mask434)
+noncomputable def layer3_1_part_0360 : QuadLayer := (.leaf certificateQuadLayers3Mask435)
+noncomputable def layer3_1_part_0361 : QuadLayer := (.node layer3_1_part_0359 layer3_1_part_0360)
+noncomputable def layer3_1_part_0362 : QuadLayer := (.node layer3_1_part_0358 layer3_1_part_0361)
+noncomputable def layer3_1_part_0363 : QuadLayer := (.node layer3_1_part_0355 layer3_1_part_0362)
+noncomputable def layer3_1_part_0364 : QuadLayer := (.leaf certificateQuadLayers3Mask436)
+noncomputable def layer3_1_part_0365 : QuadLayer := (.leaf certificateQuadLayers3Mask437)
+noncomputable def layer3_1_part_0366 : QuadLayer := (.node layer3_1_part_0364 layer3_1_part_0365)
+noncomputable def layer3_1_part_0367 : QuadLayer := (.leaf certificateQuadLayers3Mask438)
+noncomputable def layer3_1_part_0368 : QuadLayer := (.leaf certificateQuadLayers3Mask439)
+noncomputable def layer3_1_part_0369 : QuadLayer := (.node layer3_1_part_0367 layer3_1_part_0368)
+noncomputable def layer3_1_part_0370 : QuadLayer := (.node layer3_1_part_0366 layer3_1_part_0369)
+noncomputable def layer3_1_part_0371 : QuadLayer := (.leaf certificateQuadLayers3Mask440)
+noncomputable def layer3_1_part_0372 : QuadLayer := (.leaf (sunMask%
+    ["2z2701/8z901/2z2280/1z44/1z1921/8z20/4z4011/8z2609/1z928/"]))
+noncomputable def layer3_1_part_0373 : QuadLayer := (.node layer3_1_part_0371 layer3_1_part_0372)
+noncomputable def layer3_1_part_0374 : QuadLayer := (.leaf certificateQuadLayers3Mask441)
+noncomputable def layer3_1_part_0375 : QuadLayer := (.leaf certificateQuadLayers3Mask442)
+noncomputable def layer3_1_part_0376 : QuadLayer := (.node layer3_1_part_0374 layer3_1_part_0375)
+noncomputable def layer3_1_part_0377 : QuadLayer := (.node layer3_1_part_0373 layer3_1_part_0376)
+noncomputable def layer3_1_part_0378 : QuadLayer := (.node layer3_1_part_0370 layer3_1_part_0377)
+noncomputable def layer3_1_part_0379 : QuadLayer := (.node layer3_1_part_0363 layer3_1_part_0378)
+noncomputable def layer3_1_part_0380 : QuadLayer := (.node layer3_1_part_0348 layer3_1_part_0379)
+noncomputable def layer3_1_part_0381 : QuadLayer := (.node layer3_1_part_0317 layer3_1_part_0380)
+noncomputable def layer3_1_part_0382 : QuadLayer := (.leaf certificateQuadLayers3Mask443)
+noncomputable def layer3_1_part_0383 : QuadLayer := (.leaf certificateQuadLayers3Mask444)
+noncomputable def layer3_1_part_0384 : QuadLayer := (.node layer3_1_part_0382 layer3_1_part_0383)
+noncomputable def layer3_1_part_0385 : QuadLayer := (.leaf (sunMask%
+    ["1z937/4z6259/2z434/2z1013/1z3128/8z154/1z327/1z1268/8z955/1z1957/"]))
+noncomputable def layer3_1_part_0386 : QuadLayer := (.leaf certificateQuadLayers3Mask445)
+noncomputable def layer3_1_part_0387 : QuadLayer := (.node layer3_1_part_0385 layer3_1_part_0386)
+noncomputable def layer3_1_part_0388 : QuadLayer := (.node layer3_1_part_0384 layer3_1_part_0387)
+noncomputable def layer3_1_part_0389 : QuadLayer := (.leaf certificateQuadLayers3Mask446)
+noncomputable def layer3_1_part_0390 : QuadLayer := (.leaf certificateQuadLayers3Mask447)
+noncomputable def layer3_1_part_0391 : QuadLayer := (.node layer3_1_part_0389 layer3_1_part_0390)
+noncomputable def layer3_1_part_0392 : QuadLayer := (.leaf certificateQuadLayers3Mask448)
+noncomputable def layer3_1_part_0393 : QuadLayer := (.leaf certificateQuadLayers3Mask449)
+noncomputable def layer3_1_part_0394 : QuadLayer := (.node layer3_1_part_0392 layer3_1_part_0393)
+noncomputable def layer3_1_part_0395 : QuadLayer := (.node layer3_1_part_0391 layer3_1_part_0394)
+noncomputable def layer3_1_part_0396 : QuadLayer := (.node layer3_1_part_0388 layer3_1_part_0395)
+noncomputable def layer3_1_part_0397 : QuadLayer := (.leaf (sunMask%
+    ["1z910/1z211/4z329/8z1051/2z1349/81z41/1z7565/2z4183/2z51/"]))
+noncomputable def layer3_1_part_0398 : QuadLayer := (.leaf (sunMask%
+    ["1z893/1z5420/2z1950/1z7433/"]))
+noncomputable def layer3_1_part_0399 : QuadLayer := (.node layer3_1_part_0397 layer3_1_part_0398)
+noncomputable def layer3_1_part_0400 : QuadLayer := (.leaf (sunMask%
+    ["2z333/1z202/2z739/1z337/1z2855/4z7709/2004z13/8z3485/4z520/"]))
+noncomputable def layer3_1_part_0401 : QuadLayer := (.leaf (sunMask%
+    ["1z1197/2z2273/4z5975/1z5141/"]))
+noncomputable def layer3_1_part_0402 : QuadLayer := (.node layer3_1_part_0400 layer3_1_part_0401)
+noncomputable def layer3_1_part_0403 : QuadLayer := (.node layer3_1_part_0399 layer3_1_part_0402)
+noncomputable def layer3_1_part_0404 : QuadLayer := (.leaf (sunMask%
+    ["8z512/8z1292/4z305/4z239/1z5202/1z217/4z580/1z2803/8z1943/8z969/"]))
+noncomputable def layer3_1_part_0405 : QuadLayer := (.leaf certificateQuadLayers3Mask450)
+noncomputable def layer3_1_part_0406 : QuadLayer := (.node layer3_1_part_0404 layer3_1_part_0405)
+noncomputable def layer3_1_part_0407 : QuadLayer := (.leaf certificateQuadLayers3Mask451)
+noncomputable def layer3_1_part_0408 : QuadLayer := (.leaf certificateQuadLayers3Mask452)
+noncomputable def layer3_1_part_0409 : QuadLayer := (.node layer3_1_part_0407 layer3_1_part_0408)
+noncomputable def layer3_1_part_0410 : QuadLayer := (.node layer3_1_part_0406 layer3_1_part_0409)
+noncomputable def layer3_1_part_0411 : QuadLayer := (.node layer3_1_part_0403 layer3_1_part_0410)
+noncomputable def layer3_1_part_0412 : QuadLayer := (.node layer3_1_part_0396 layer3_1_part_0411)
+noncomputable def layer3_1_part_0413 : QuadLayer := (.leaf certificateQuadLayers3Mask453)
+noncomputable def layer3_1_part_0414 : QuadLayer := (.leaf certificateQuadLayers3Mask454)
+noncomputable def layer3_1_part_0415 : QuadLayer := (.node layer3_1_part_0413 layer3_1_part_0414)
+noncomputable def layer3_1_part_0416 : QuadLayer := (.leaf certificateQuadLayers3Mask455)
+noncomputable def layer3_1_part_0417 : QuadLayer := (.leaf (sunMask%
+    ["1z4073/8z7718/4z1055/1z1740/"]))
+noncomputable def layer3_1_part_0418 : QuadLayer := (.node layer3_1_part_0416 layer3_1_part_0417)
+noncomputable def layer3_1_part_0419 : QuadLayer := (.node layer3_1_part_0415 layer3_1_part_0418)
+noncomputable def layer3_1_part_0420 : QuadLayer := (.leaf certificateQuadLayers3Mask456)
+noncomputable def layer3_1_part_0421 : QuadLayer := (.leaf (sunMask%
+    ["1z11829/4z1629/4z1476/2z762/"]))
+noncomputable def layer3_1_part_0422 : QuadLayer := (.node layer3_1_part_0420 layer3_1_part_0421)
+noncomputable def layer3_1_part_0423 : QuadLayer := (.leaf certificateQuadLayers3Mask457)
+noncomputable def layer3_1_part_0424 : QuadLayer := (.leaf certificateQuadLayers3Mask458)
+noncomputable def layer3_1_part_0425 : QuadLayer := (.node layer3_1_part_0423 layer3_1_part_0424)
+noncomputable def layer3_1_part_0426 : QuadLayer := (.node layer3_1_part_0422 layer3_1_part_0425)
+noncomputable def layer3_1_part_0427 : QuadLayer := (.node layer3_1_part_0419 layer3_1_part_0426)
+noncomputable def layer3_1_part_0428 : QuadLayer := (.leaf certificateQuadLayers3Mask459)
+noncomputable def layer3_1_part_0429 : QuadLayer := (.leaf certificateQuadLayers3Mask460)
+noncomputable def layer3_1_part_0430 : QuadLayer := (.node layer3_1_part_0428 layer3_1_part_0429)
+noncomputable def layer3_1_part_0431 : QuadLayer := (.leaf certificateQuadLayers3Mask461)
+noncomputable def layer3_1_part_0432 : QuadLayer := (.leaf certificateQuadLayers3Mask462)
+noncomputable def layer3_1_part_0433 : QuadLayer := (.node layer3_1_part_0431 layer3_1_part_0432)
+noncomputable def layer3_1_part_0434 : QuadLayer := (.node layer3_1_part_0430 layer3_1_part_0433)
+noncomputable def layer3_1_part_0435 : QuadLayer := (.leaf certificateQuadLayers3Mask463)
+noncomputable def layer3_1_part_0436 : QuadLayer := (.leaf certificateQuadLayers3Mask464)
+noncomputable def layer3_1_part_0437 : QuadLayer := (.node layer3_1_part_0435 layer3_1_part_0436)
+noncomputable def layer3_1_part_0438 : QuadLayer := (.leaf certificateQuadLayers3Mask465)
+noncomputable def layer3_1_part_0439 : QuadLayer := (.leaf certificateQuadLayers3Mask466)
+noncomputable def layer3_1_part_0440 : QuadLayer := (.node layer3_1_part_0438 layer3_1_part_0439)
+noncomputable def layer3_1_part_0441 : QuadLayer := (.node layer3_1_part_0437 layer3_1_part_0440)
+noncomputable def layer3_1_part_0442 : QuadLayer := (.node layer3_1_part_0434 layer3_1_part_0441)
+noncomputable def layer3_1_part_0443 : QuadLayer := (.node layer3_1_part_0427 layer3_1_part_0442)
+noncomputable def layer3_1_part_0444 : QuadLayer := (.node layer3_1_part_0412 layer3_1_part_0443)
+noncomputable def layer3_1_part_0445 : QuadLayer := (.leaf certificateQuadLayers3Mask467)
+noncomputable def layer3_1_part_0446 : QuadLayer := (.leaf certificateQuadLayers3Mask468)
+noncomputable def layer3_1_part_0447 : QuadLayer := (.node layer3_1_part_0445 layer3_1_part_0446)
+noncomputable def layer3_1_part_0448 : QuadLayer := (.leaf certificateQuadLayers3Mask469)
+noncomputable def layer3_1_part_0449 : QuadLayer := (.leaf certificateQuadLayers3Mask470)
+noncomputable def layer3_1_part_0450 : QuadLayer := (.node layer3_1_part_0448 layer3_1_part_0449)
+noncomputable def layer3_1_part_0451 : QuadLayer := (.node layer3_1_part_0447 layer3_1_part_0450)
+noncomputable def layer3_1_part_0452 : QuadLayer := (.leaf certificateQuadLayers3Mask471)
+noncomputable def layer3_1_part_0453 : QuadLayer := (.leaf certificateQuadLayers3Mask472)
+noncomputable def layer3_1_part_0454 : QuadLayer := (.node layer3_1_part_0452 layer3_1_part_0453)
+noncomputable def layer3_1_part_0455 : QuadLayer := (.leaf certificateQuadLayers3Mask473)
+noncomputable def layer3_1_part_0456 : QuadLayer := (.leaf certificateQuadLayers3Mask474)
+noncomputable def layer3_1_part_0457 : QuadLayer := (.node layer3_1_part_0455 layer3_1_part_0456)
+noncomputable def layer3_1_part_0458 : QuadLayer := (.node layer3_1_part_0454 layer3_1_part_0457)
+noncomputable def layer3_1_part_0459 : QuadLayer := (.node layer3_1_part_0451 layer3_1_part_0458)
+noncomputable def layer3_1_part_0460 : QuadLayer := (.leaf (sunMask%
+    ["8z982/2z9218/8z697/8z5712/"]))
+noncomputable def layer3_1_part_0461 : QuadLayer := (.leaf (sunMask%
+    ["1z1158/8z3098/2z53/4z13/1z6326/8z2961/4z636/1z434/1z100/"]))
+noncomputable def layer3_1_part_0462 : QuadLayer := (.node layer3_1_part_0460 layer3_1_part_0461)
+noncomputable def layer3_1_part_0463 : QuadLayer := (.leaf certificateQuadLayers3Mask475)
+noncomputable def layer3_1_part_0464 : QuadLayer := (.leaf certificateQuadLayers3Mask476)
+noncomputable def layer3_1_part_0465 : QuadLayer := (.node layer3_1_part_0463 layer3_1_part_0464)
+noncomputable def layer3_1_part_0466 : QuadLayer := (.node layer3_1_part_0462 layer3_1_part_0465)
+noncomputable def layer3_1_part_0467 : QuadLayer := (.leaf certificateQuadLayers3Mask477)
+noncomputable def layer3_1_part_0468 : QuadLayer := (.leaf certificateQuadLayers3Mask478)
+noncomputable def layer3_1_part_0469 : QuadLayer := (.node layer3_1_part_0467 layer3_1_part_0468)
+noncomputable def layer3_1_part_0470 : QuadLayer := (.leaf certificateQuadLayers3Mask479)
+noncomputable def layer3_1_part_0471 : QuadLayer := (.leaf certificateQuadLayers3Mask480)
+noncomputable def layer3_1_part_0472 : QuadLayer := (.node layer3_1_part_0470 layer3_1_part_0471)
+noncomputable def layer3_1_part_0473 : QuadLayer := (.node layer3_1_part_0469 layer3_1_part_0472)
+noncomputable def layer3_1_part_0474 : QuadLayer := (.node layer3_1_part_0466 layer3_1_part_0473)
+noncomputable def layer3_1_part_0475 : QuadLayer := (.node layer3_1_part_0459 layer3_1_part_0474)
+noncomputable def layer3_1_part_0476 : QuadLayer := (.leaf certificateQuadLayers3Mask481)
+noncomputable def layer3_1_part_0477 : QuadLayer := (.leaf certificateQuadLayers3Mask482)
+noncomputable def layer3_1_part_0478 : QuadLayer := (.node layer3_1_part_0476 layer3_1_part_0477)
+noncomputable def layer3_1_part_0479 : QuadLayer := (.leaf (sunMask%
+    ["8z72/4z198/2z490/8z3966/4z2474/4z1795/2z15/2z4007/"]))
+noncomputable def layer3_1_part_0480 : QuadLayer := (.leaf certificateQuadLayers3Mask483)
+noncomputable def layer3_1_part_0481 : QuadLayer := (.node layer3_1_part_0479 layer3_1_part_0480)
+noncomputable def layer3_1_part_0482 : QuadLayer := (.node layer3_1_part_0478 layer3_1_part_0481)
+noncomputable def layer3_1_part_0483 : QuadLayer := (.leaf certificateQuadLayers3Mask484)
+noncomputable def layer3_1_part_0484 : QuadLayer := (.leaf certificateQuadLayers3Mask485)
+noncomputable def layer3_1_part_0485 : QuadLayer := (.node layer3_1_part_0483 layer3_1_part_0484)
+noncomputable def layer3_1_part_0486 : QuadLayer := (.leaf certificateQuadLayers3Mask486)
+noncomputable def layer3_1_part_0487 : QuadLayer := (.leaf certificateQuadLayers3Mask487)
+noncomputable def layer3_1_part_0488 : QuadLayer := (.node layer3_1_part_0486 layer3_1_part_0487)
+noncomputable def layer3_1_part_0489 : QuadLayer := (.node layer3_1_part_0485 layer3_1_part_0488)
+noncomputable def layer3_1_part_0490 : QuadLayer := (.node layer3_1_part_0482 layer3_1_part_0489)
+noncomputable def layer3_1_part_0491 : QuadLayer := (.leaf (sunMask%
+    ["4z8488/4z2321/2z140/1z1408/8z46/1z2284/"]))
+noncomputable def layer3_1_part_0492 : QuadLayer := (.leaf certificateQuadLayers3Mask488)
+noncomputable def layer3_1_part_0493 : QuadLayer := (.node layer3_1_part_0491 layer3_1_part_0492)
+noncomputable def layer3_1_part_0494 : QuadLayer := (.leaf certificateQuadLayers3Mask489)
+noncomputable def layer3_1_part_0495 : QuadLayer := (.leaf certificateQuadLayers3Mask490)
+noncomputable def layer3_1_part_0496 : QuadLayer := (.node layer3_1_part_0494 layer3_1_part_0495)
+noncomputable def layer3_1_part_0497 : QuadLayer := (.node layer3_1_part_0493 layer3_1_part_0496)
+noncomputable def layer3_1_part_0498 : QuadLayer := (.leaf certificateQuadLayers3Mask491)
+noncomputable def layer3_1_part_0499 : QuadLayer := (.leaf certificateQuadLayers3Mask492)
+noncomputable def layer3_1_part_0500 : QuadLayer := (.node layer3_1_part_0498 layer3_1_part_0499)
+noncomputable def layer3_1_part_0501 : QuadLayer := (.leaf certificateQuadLayers3Mask493)
+noncomputable def layer3_1_part_0502 : QuadLayer := (.leaf certificateQuadLayers3Mask494)
+noncomputable def layer3_1_part_0503 : QuadLayer := (.node layer3_1_part_0501 layer3_1_part_0502)
+noncomputable def layer3_1_part_0504 : QuadLayer := (.node layer3_1_part_0500 layer3_1_part_0503)
+noncomputable def layer3_1_part_0505 : QuadLayer := (.node layer3_1_part_0497 layer3_1_part_0504)
+noncomputable def layer3_1_part_0506 : QuadLayer := (.node layer3_1_part_0490 layer3_1_part_0505)
+noncomputable def layer3_1_part_0507 : QuadLayer := (.node layer3_1_part_0475 layer3_1_part_0506)
+noncomputable def layer3_1_part_0508 : QuadLayer := (.node layer3_1_part_0444 layer3_1_part_0507)
+noncomputable def layer3_1_part_0509 : QuadLayer := (.node layer3_1_part_0381 layer3_1_part_0508)
+noncomputable def layer3_1_part_0510 : QuadLayer := (.node layer3_1_part_0254 layer3_1_part_0509)
+noncomputable def layer3_1_part_0511 : QuadLayer := (.leaf certificateQuadLayers3Mask495)
+noncomputable def layer3_1_part_0512 : QuadLayer := (.leaf (sunMask%
+    ["4z294/1z46/8z2160/8z472/8z2572/1z478/8z256/1z1323/8z1784/"]))
+noncomputable def layer3_1_part_0513 : QuadLayer := (.node layer3_1_part_0511 layer3_1_part_0512)
+noncomputable def layer3_1_part_0514 : QuadLayer := (.leaf certificateQuadLayers3Mask496)
+noncomputable def layer3_1_part_0515 : QuadLayer := (.leaf certificateQuadLayers3Mask497)
+noncomputable def layer3_1_part_0516 : QuadLayer := (.node layer3_1_part_0514 layer3_1_part_0515)
+noncomputable def layer3_1_part_0517 : QuadLayer := (.node layer3_1_part_0513 layer3_1_part_0516)
+noncomputable def layer3_1_part_0518 : QuadLayer := (.leaf certificateQuadLayers3Mask498)
+noncomputable def layer3_1_part_0519 : QuadLayer := (.leaf certificateQuadLayers3Mask499)
+noncomputable def layer3_1_part_0520 : QuadLayer := (.node layer3_1_part_0518 layer3_1_part_0519)
+noncomputable def layer3_1_part_0521 : QuadLayer := (.leaf certificateQuadLayers3Mask500)
+noncomputable def layer3_1_part_0522 : QuadLayer := (.leaf certificateQuadLayers3Mask501)
+noncomputable def layer3_1_part_0523 : QuadLayer := (.node layer3_1_part_0521 layer3_1_part_0522)
+noncomputable def layer3_1_part_0524 : QuadLayer := (.node layer3_1_part_0520 layer3_1_part_0523)
+noncomputable def layer3_1_part_0525 : QuadLayer := (.node layer3_1_part_0517 layer3_1_part_0524)
+noncomputable def layer3_1_part_0526 : QuadLayer := (.leaf certificateQuadLayers3Mask502)
+noncomputable def layer3_1_part_0527 : QuadLayer := (.leaf certificateQuadLayers3Mask503)
+noncomputable def layer3_1_part_0528 : QuadLayer := (.node layer3_1_part_0526 layer3_1_part_0527)
+noncomputable def layer3_1_part_0529 : QuadLayer := (.leaf certificateQuadLayers3Mask504)
+noncomputable def layer3_1_part_0530 : QuadLayer := (.leaf certificateQuadLayers3Mask505)
+noncomputable def layer3_1_part_0531 : QuadLayer := (.node layer3_1_part_0529 layer3_1_part_0530)
+noncomputable def layer3_1_part_0532 : QuadLayer := (.node layer3_1_part_0528 layer3_1_part_0531)
+noncomputable def layer3_1_part_0533 : QuadLayer := (.leaf certificateQuadLayers3Mask506)
+noncomputable def layer3_1_part_0534 : QuadLayer := (.leaf certificateQuadLayers3Mask507)
+noncomputable def layer3_1_part_0535 : QuadLayer := (.node layer3_1_part_0533 layer3_1_part_0534)
+noncomputable def layer3_1_part_0536 : QuadLayer := (.leaf certificateQuadLayers3Mask508)
+noncomputable def layer3_1_part_0537 : QuadLayer := (.leaf certificateQuadLayers3Mask509)
+noncomputable def layer3_1_part_0538 : QuadLayer := (.node layer3_1_part_0536 layer3_1_part_0537)
+noncomputable def layer3_1_part_0539 : QuadLayer := (.node layer3_1_part_0535 layer3_1_part_0538)
+noncomputable def layer3_1_part_0540 : QuadLayer := (.node layer3_1_part_0532 layer3_1_part_0539)
+noncomputable def layer3_1_part_0541 : QuadLayer := (.node layer3_1_part_0525 layer3_1_part_0540)
+noncomputable def layer3_1_part_0542 : QuadLayer := (.leaf (sunMask%
+    ["4z106/2z10559/2z608/8z897/4z3845/"]))
+noncomputable def layer3_1_part_0543 : QuadLayer := (.leaf (sunMask%
+    ["2z10127/"]))
+noncomputable def layer3_1_part_0544 : QuadLayer := (.node layer3_1_part_0542 layer3_1_part_0543)
+noncomputable def layer3_1_part_0545 : QuadLayer := (.leaf certificateQuadLayers3Mask510)
+noncomputable def layer3_1_part_0546 : QuadLayer := (.leaf (sunMask%
+    ["1z1679/4z8648/"]))
+noncomputable def layer3_1_part_0547 : QuadLayer := (.node layer3_1_part_0545 layer3_1_part_0546)
+noncomputable def layer3_1_part_0548 : QuadLayer := (.node layer3_1_part_0544 layer3_1_part_0547)
+noncomputable def layer3_1_part_0549 : QuadLayer := (.leaf (sunMask%
+    ["8z641/2z5938/8z2341/8z2184/1z3497/"]))
+noncomputable def layer3_1_part_0550 : QuadLayer := (.leaf certificateQuadLayers3Mask511)
+noncomputable def layer3_1_part_0551 : QuadLayer := (.node layer3_1_part_0549 layer3_1_part_0550)
+noncomputable def layer3_1_part_0552 : QuadLayer := (.leaf (sunMask% ["1z6323/"]))
+noncomputable def layer3_1_part_0553 : QuadLayer := (.leaf (sunMask% ["1z5195/4z6296/"]))
+noncomputable def layer3_1_part_0554 : QuadLayer := (.node layer3_1_part_0552 layer3_1_part_0553)
+noncomputable def layer3_1_part_0555 : QuadLayer := (.node layer3_1_part_0551 layer3_1_part_0554)
+noncomputable def layer3_1_part_0556 : QuadLayer := (.node layer3_1_part_0548 layer3_1_part_0555)
+noncomputable def layer3_1_part_0557 : QuadLayer := (.leaf certificateQuadLayers3Mask512)
+noncomputable def layer3_1_part_0558 : QuadLayer := (.leaf certificateQuadLayers3Mask513)
+noncomputable def layer3_1_part_0559 : QuadLayer := (.node layer3_1_part_0557 layer3_1_part_0558)
+noncomputable def layer3_1_part_0560 : QuadLayer := (.leaf certificateQuadLayers3Mask514)
+noncomputable def layer3_1_part_0561 : QuadLayer := (.leaf (sunMask%
+    ["3z6067/1z252/8z4356/4z1603/2z27/8004z903/2z1544/1z274/"]))
+noncomputable def layer3_1_part_0562 : QuadLayer := (.node layer3_1_part_0560 layer3_1_part_0561)
+noncomputable def layer3_1_part_0563 : QuadLayer := (.node layer3_1_part_0559 layer3_1_part_0562)
+noncomputable def layer3_1_part_0564 : QuadLayer := (.leaf certificateQuadLayers3Mask515)
+noncomputable def layer3_1_part_0565 : QuadLayer := (.leaf certificateQuadLayers3Mask516)
+noncomputable def layer3_1_part_0566 : QuadLayer := (.node layer3_1_part_0564 layer3_1_part_0565)
+noncomputable def layer3_1_part_0567 : QuadLayer := (.leaf certificateQuadLayers3Mask517)
+noncomputable def layer3_1_part_0568 : QuadLayer := (.leaf (sunMask%
+    ["22z1500/1z159/2z4138/1z4853/4z38/cz1542/1z781/4z398/"]))
+noncomputable def layer3_1_part_0569 : QuadLayer := (.node layer3_1_part_0567 layer3_1_part_0568)
+noncomputable def layer3_1_part_0570 : QuadLayer := (.node layer3_1_part_0566 layer3_1_part_0569)
+noncomputable def layer3_1_part_0571 : QuadLayer := (.node layer3_1_part_0563 layer3_1_part_0570)
+noncomputable def layer3_1_part_0572 : QuadLayer := (.node layer3_1_part_0556 layer3_1_part_0571)
+noncomputable def layer3_1_part_0573 : QuadLayer := (.node layer3_1_part_0541 layer3_1_part_0572)
+noncomputable def layer3_1_part_0574 : QuadLayer := (.leaf 0)
+noncomputable def layer3_1_part_0575 : QuadLayer := (.node layer3_1_part_0573 layer3_1_part_0574)
+noncomputable def layer3_1_part_0576 : QuadLayer := (.leaf 0)
+noncomputable def layer3_1_part_0577 : QuadLayer := (.node layer3_1_part_0575 layer3_1_part_0576)
+noncomputable def layer3_1_part_0578 : QuadLayer := (.leaf 0)
+noncomputable def layer3_1_part_0579 : QuadLayer := (.node layer3_1_part_0577 layer3_1_part_0578)
+noncomputable def layer3_1_part_0580 : QuadLayer := (.node layer3_1_part_0510 layer3_1_part_0579)
+
+noncomputable def L1 : QuadLayer := layer3_1_part_0580
 
 end Sun273568.Quad.Prune3

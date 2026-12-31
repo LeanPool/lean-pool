@@ -386,7 +386,9 @@ theorem fastBranch {p q P Q : Nat} {H : Int} {D E : List Vec} {mt : MaskTable}
   obtain ⟨d, hd⟩ := hd
   obtain ⟨e, he⟩ := he
   refine ⟨.split (codes.map (decodeEntry depth pool)) a c d e, ?_⟩
-  rw [verify, ← fastAccum_eq hmt hp, h, ha, hc, hd, he]
+  rw [verify]
+  dsimp
+  rw [← fastAccum_eq hmt hp, h, ha, hc, hd, he]
   rfl
 
 theorem fastChain {H : Int} {mt : MaskTable} {depth : Nat} {pool : BasePool} {x b r : Vec}

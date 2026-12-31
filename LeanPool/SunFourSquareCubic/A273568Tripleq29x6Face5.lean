@@ -18,257 +18,403 @@ open Sun273568.Field
 
 
 /-- Subdivision tree `q29x6f5` for the tripleq29x6face5 case. -/
-noncomputable def q29x6f5 : Tree :=
-  (.split [] (.split [o29x6964, o29x5345, o29x7130, o29x7512, o29x7143, o29x5053, o29x5018,
-    o29x7069, o29x5201, o29x7103, o29x4959, o29x7513, o29x5372, o29x5163, o29x6890, o29x7337,
-    o29x5311, o29x7263, o29x7016, o29x5370, o29x7136, o29x5387, o29x6131, o29x7127, o29x7514,
-    o29x5821, o29x7061, o29x7286, o29x7124, o29x5250, o29x7281, o29x5256, o29x7093, o29x5914,
-    o29x5881, o29x5677, o29x7062, o29x7515, o29x6137, o29x6139, o29x6140, o29x5841, o29x7122,
-    o29x7025, o29x7139, o29x5074, o29x5260, o29x5067, o29x7340, o29x7180, o29x7516, o29x6944]
-    (.split [o29x5006, o29x7276, o29x7022, o29x7026, o29x5204, o29x7013, o29x5073, o29x6918,
+noncomputable def q29x6f5_part_0000 : Tree := (.leaf [])
+noncomputable def q29x6f5_part_0001 : Tree := (.leaf [o29x7145,o29x7517])
+noncomputable def q29x6f5_part_0002 : Tree := (.leaf [])
+noncomputable def q29x6f5_part_0003 : Tree := (.leaf [o29x7517])
+noncomputable def q29x6f5_part_0004 : Tree := (.split [o29x6948, o29x7029, o29x4942,
+    o29x5388, o29x5897, o29x5066] q29x6f5_part_0000 q29x6f5_part_0001 q29x6f5_part_0002
+    q29x6f5_part_0003)
+noncomputable def q29x6f5_part_0005 : Tree := (.leaf [o29x4942, o29x5897])
+noncomputable def q29x6f5_part_0006 : Tree := (.leaf [o29x6917,o29x5388])
+noncomputable def q29x6f5_part_0007 : Tree := (.leaf [o29x4942,o29x5388,o29x5897])
+noncomputable def q29x6f5_part_0008 : Tree := (.leaf [o29x5388,o29x5897,o29x7287])
+noncomputable def q29x6f5_part_0009 : Tree := (.split [o29x6948, o29x5266, o29x7074,
+    o29x6041, o29x4961, o29x5347, o29x5173, o29x7138,
+   o29x7145, o29x7005, o29x7517] q29x6f5_part_0005 q29x6f5_part_0006 q29x6f5_part_0007
+    q29x6f5_part_0008)
+noncomputable def q29x6f5_part_0010 : Tree := (.leaf [o29x6948])
+noncomputable def q29x6f5_part_0011 : Tree := (.leaf [o29x6948,o29x7517])
+noncomputable def q29x6f5_part_0012 : Tree := (.leaf [o29x5924,o29x7145])
+noncomputable def q29x6f5_part_0013 : Tree := (.leaf [o29x7060,o29x7145,o29x7517])
+noncomputable def q29x6f5_part_0014 : Tree := (.split
+    [o29x7029,o29x4942,o29x7285,o29x5388,o29x5897,o29x5066] q29x6f5_part_0010 q29x6f5_part_0011
+    q29x6f5_part_0012 q29x6f5_part_0013)
+noncomputable def q29x6f5_part_0015 : Tree := (.leaf [o29x6948, o29x4942])
+noncomputable def q29x6f5_part_0016 : Tree := (.leaf [o29x6948,o29x7138,o29x7145,o29x7005])
+noncomputable def q29x6f5_part_0017 : Tree := (.leaf [o29x4942,o29x7145])
+noncomputable def q29x6f5_part_0018 : Tree := (.leaf [o29x7279,o29x5545,o29x7138,o29x7145])
+noncomputable def q29x6f5_part_0019 : Tree := (.split [o29x5266, o29x7074, o29x6041,
+    o29x7048, o29x5212, o29x7060, o29x7117, o29x5173,
+   o29x5938, o29x7285, o29x5388, o29x5897, o29x7287, o29x5086] q29x6f5_part_0015 q29x6f5_part_0016
+    q29x6f5_part_0017 q29x6f5_part_0018)
+noncomputable def q29x6f5_part_0020 : Tree := (.split [o29x5006, o29x7276, o29x7022,
+    o29x7026, o29x5204, o29x7013, o29x5073, o29x6918,
     o29x5305, o29x7066, o29x6993, o29x7141, o29x5601, o29x5830, o29x6971, o29x7014, o29x5150,
     o29x7144, o29x7284, o29x5368, o29x5104, o29x6988, o29x5362, o29x6894, o29x5893, o29x5339,
     o29x5356, o29x7023, o29x7137, o29x7260, o29x5967, o29x7135, o29x5400, o29x5199, o29x5087,
     o29x6957, o29x7142, o29x5410, o29x5200, o29x7423, o29x4998, o29x7027, o29x5048, o29x5443,
-    o29x5177] (.split [o29x6948, o29x7029, o29x4942, o29x5388, o29x5897, o29x5066] (.leaf [])
- (.leaf [o29x7145,o29x7517])
- (.leaf [])
- (.leaf [o29x7517]))
- (.split [o29x6948, o29x5266, o29x7074, o29x6041, o29x4961, o29x5347, o29x5173, o29x7138,
-   o29x7145, o29x7005, o29x7517] (.leaf [o29x4942, o29x5897])
- (.leaf [o29x6917,o29x5388])
- (.leaf [o29x4942,o29x5388,o29x5897])
- (.leaf [o29x5388,o29x5897,o29x7287]))
- (.split [o29x7029,o29x4942,o29x7285,o29x5388,o29x5897,o29x5066] (.leaf [o29x6948])
- (.leaf [o29x6948,o29x7517])
- (.leaf [o29x5924,o29x7145])
- (.leaf [o29x7060,o29x7145,o29x7517]))
- (.split [o29x5266, o29x7074, o29x6041, o29x7048, o29x5212, o29x7060, o29x7117, o29x5173,
-   o29x5938, o29x7285, o29x5388, o29x5897, o29x7287, o29x5086] (.leaf [o29x6948, o29x4942])
- (.leaf [o29x6948,o29x7138,o29x7145,o29x7005])
- (.leaf [o29x4942,o29x7145])
- (.leaf [o29x7279,o29x5545,o29x7138,o29x7145])))
- (.split [o29x5006, o29x5266, o29x7074, o29x7026, o29x5204, o29x7013, o29x6918, o29x5305,
+    o29x5177] q29x6f5_part_0004 q29x6f5_part_0009 q29x6f5_part_0014 q29x6f5_part_0019)
+noncomputable def q29x6f5_part_0021 : Tree := (.leaf [o29x6917, o29x5410, o29x7005,
+    o29x7027])
+noncomputable def q29x6f5_part_0022 : Tree := (.leaf [o29x6917,o29x7005])
+noncomputable def q29x6f5_part_0023 : Tree := (.leaf [o29x7144,o29x5410,o29x7005,o29x7027])
+noncomputable def q29x6f5_part_0024 : Tree := (.leaf [o29x6917,o29x7060,o29x7051,o29x7027])
+noncomputable def q29x6f5_part_0025 : Tree := (.split [o29x6992, o29x7276, o29x6948,
+    o29x5073, o29x5601, o29x5150, o29x5368, o29x5347,
+   o29x5967, o29x5199, o29x6957] q29x6f5_part_0021 q29x6f5_part_0022 q29x6f5_part_0023
+    q29x6f5_part_0024)
+noncomputable def q29x6f5_part_0026 : Tree := (.leaf [o29x5099, o29x7030, o29x5601,
+    o29x5347, o29x5199,
+   o29x6957])
+noncomputable def q29x6f5_part_0027 : Tree := (.leaf
+    [o29x5099,o29x7030,o29x5347,o29x5199,o29x6957])
+noncomputable def q29x6f5_part_0028 : Tree := (.leaf
+    [o29x5601,o29x5368,o29x5347,o29x5199,o29x6957,o29x5048])
+noncomputable def q29x6f5_part_0029 : Tree := (.leaf [o29x5295,o29x7030,o29x5601,o29x5199])
+noncomputable def q29x6f5_part_0030 : Tree := (.split [o29x6992, o29x6948, o29x5284,
+    o29x5073, o29x6917, o29x5238, o29x5150, o29x5343,
+   o29x7060, o29x7051, o29x5344] q29x6f5_part_0026 q29x6f5_part_0027 q29x6f5_part_0028
+    q29x6f5_part_0029)
+noncomputable def q29x6f5_part_0031 : Tree := (.leaf [o29x7276, o29x6948, o29x6988,
+    o29x7285, o29x7005])
+noncomputable def q29x6f5_part_0032 : Tree := (.leaf [o29x5170,o29x6994,o29x6988])
+noncomputable def q29x6f5_part_0033 : Tree := (.leaf
+    [o29x7095,o29x5545,o29x5938,o29x5897,o29x7142,o29x7054])
+noncomputable def q29x6f5_part_0034 : Tree := (.leaf
+    [o29x7095,o29x6994,o29x5545,o29x6008,o29x6031,o29x6911])
+noncomputable def q29x6f5_part_0035 : Tree := (.split [o29x5073, o29x5342, o29x5601,
+    o29x5830, o29x5150, o29x7144, o29x7284, o29x5368,
+   o29x7048, o29x7060, o29x5967, o29x5199, o29x6144, o29x7369, o29x6957, o29x5410, o29x7027,
+   o29x5048] q29x6f5_part_0031 q29x6f5_part_0032 q29x6f5_part_0033 q29x6f5_part_0034)
+noncomputable def q29x6f5_part_0036 : Tree := (.leaf [o29x5284, o29x5073, o29x5150,
+    o29x5368, o29x5199, o29x5048])
+noncomputable def q29x6f5_part_0037 : Tree := (.leaf [o29x5295,o29x5284,o29x5073])
+noncomputable def q29x6f5_part_0038 : Tree := (.leaf [o29x5073,o29x5545,o29x5368,o29x7027])
+noncomputable def q29x6f5_part_0039 : Tree := (.leaf [o29x5295,o29x6150])
+noncomputable def q29x6f5_part_0040 : Tree := (.split [o29x5170, o29x5342, o29x7095,
+    o29x6994, o29x5601, o29x7284, o29x7048, o29x5343,
+   o29x7043, o29x7100, o29x7060, o29x5979, o29x5967, o29x7519, o29x6031, o29x5344] q29x6f5_part_0036
+    q29x6f5_part_0037 q29x6f5_part_0038 q29x6f5_part_0039)
+noncomputable def q29x6f5_part_0041 : Tree := (.split [o29x5006, o29x5266, o29x7074,
+    o29x7026, o29x5204, o29x7013, o29x6918, o29x5305,
    o29x7066, o29x6993, o29x7141, o29x5282, o29x6041, o29x7046, o29x6971, o29x7014, o29x4954,
    o29x6889, o29x7123, o29x5212, o29x7518, o29x5109, o29x5151, o29x6102, o29x7458, o29x5173,
    o29x5408, o29x5249, o29x5339, o29x7023, o29x7137, o29x5176, o29x5388, o29x7138, o29x5377,
    o29x5400, o29x7052, o29x6147, o29x5258, o29x5087, o29x7098, o29x7145, o29x7287, o29x7517]
-   (.split [o29x6992, o29x7276, o29x6948, o29x5073, o29x5601, o29x5150, o29x5368, o29x5347,
-   o29x5967, o29x5199, o29x6957] (.leaf [o29x6917, o29x5410, o29x7005, o29x7027])
- (.leaf [o29x6917,o29x7005])
- (.leaf [o29x7144,o29x5410,o29x7005,o29x7027])
- (.leaf [o29x6917,o29x7060,o29x7051,o29x7027]))
- (.split [o29x6992, o29x6948, o29x5284, o29x5073, o29x6917, o29x5238, o29x5150, o29x5343,
-   o29x7060, o29x7051, o29x5344] (.leaf [o29x5099, o29x7030, o29x5601, o29x5347, o29x5199,
-   o29x6957])
- (.leaf [o29x5099,o29x7030,o29x5347,o29x5199,o29x6957])
- (.leaf [o29x5601,o29x5368,o29x5347,o29x5199,o29x6957,o29x5048])
- (.leaf [o29x5295,o29x7030,o29x5601,o29x5199]))
- (.split [o29x5073, o29x5342, o29x5601, o29x5830, o29x5150, o29x7144, o29x7284, o29x5368,
-   o29x7048, o29x7060, o29x5967, o29x5199, o29x6144, o29x7369, o29x6957, o29x5410, o29x7027,
-   o29x5048] (.leaf [o29x7276, o29x6948, o29x6988, o29x7285, o29x7005])
- (.leaf [o29x5170,o29x6994,o29x6988])
- (.leaf [o29x7095,o29x5545,o29x5938,o29x5897,o29x7142,o29x7054])
- (.leaf [o29x7095,o29x6994,o29x5545,o29x6008,o29x6031,o29x6911]))
- (.split [o29x5170, o29x5342, o29x7095, o29x6994, o29x5601, o29x7284, o29x7048, o29x5343,
-   o29x7043, o29x7100, o29x7060, o29x5979, o29x5967, o29x7519, o29x6031, o29x5344] (.leaf
-   [o29x5284, o29x5073, o29x5150, o29x5368, o29x5199, o29x5048])
- (.leaf [o29x5295,o29x5284,o29x5073])
- (.leaf [o29x5073,o29x5545,o29x5368,o29x7027])
- (.leaf [o29x5295,o29x6150])))
- (.split [o29x7026, o29x7303, o29x7279, o29x5305, o29x7066, o29x7395, o29x6956, o29x6993,
+    q29x6f5_part_0025 q29x6f5_part_0030 q29x6f5_part_0035 q29x6f5_part_0040)
+noncomputable def q29x6f5_part_0042 : Tree := (.leaf [o29x5073, o29x5400, o29x5424])
+noncomputable def q29x6f5_part_0043 : Tree := (.leaf [o29x5073,o29x5400,o29x5424])
+noncomputable def q29x6f5_part_0044 : Tree := (.leaf [o29x5541,o29x5073,o29x5834])
+noncomputable def q29x6f5_part_0045 : Tree := (.leaf
+    [o29x5073,o29x7095,o29x7230,o29x5834,o29x5400])
+noncomputable def q29x6f5_part_0046 : Tree := (.split [o29x5482, o29x4941, o29x7029,
+    o29x4942, o29x5924, o29x7023, o29x7137, o29x5199, o29x6905] q29x6f5_part_0042 q29x6f5_part_0043
+    q29x6f5_part_0044 q29x6f5_part_0045)
+noncomputable def q29x6f5_part_0047 : Tree := (.leaf [o29x5099, o29x5073,
+   o29x6988, o29x5066, o29x7241])
+noncomputable def q29x6f5_part_0048 : Tree := (.leaf
+    [o29x5266,o29x7074,o29x5073,o29x6041,o29x5109,o29x5173,o29x7369])
+noncomputable def q29x6f5_part_0049 : Tree := (.leaf
+    [o29x5482,o29x7029,o29x5073,o29x7230,o29x6169,o29x7241])
+noncomputable def q29x6f5_part_0050 : Tree := (.leaf
+    [o29x5073,o29x7075,o29x7230,o29x6041,o29x5109,o29x5496,o29x6169,o29x7369,o29x7241])
+noncomputable def q29x6f5_part_0051 : Tree := (.split [o29x4941, o29x7022, o29x5204,
+    o29x7013, o29x6918, o29x7095, o29x5104, o29x6889,
+   o29x7123, o29x7060, o29x5339, o29x5356, o29x6155, o29x7023, o29x7137, o29x5400, o29x7052,
+   o29x7524, o29x6905, o29x5443, o29x5086, o29x6160, o29x7056] q29x6f5_part_0047 q29x6f5_part_0048
+    q29x6f5_part_0049 q29x6f5_part_0050)
+noncomputable def q29x6f5_part_0052 : Tree := (.leaf [o29x4941, o29x6905])
+noncomputable def q29x6f5_part_0053 : Tree := (.leaf [o29x4941,o29x6905])
+noncomputable def q29x6f5_part_0054 : Tree := (.leaf [o29x6921,o29x5500,o29x7294])
+noncomputable def q29x6f5_part_0055 : Tree := (.leaf [o29x6921,o29x5500])
+noncomputable def q29x6f5_part_0056 : Tree := (.split [o29x5482, o29x5541, o29x7029,
+    o29x7095, o29x5014, o29x5489, o29x5924, o29x5834,
+   o29x7197, o29x5772, o29x7291, o29x7292] q29x6f5_part_0052 q29x6f5_part_0053 q29x6f5_part_0054
+    q29x6f5_part_0055)
+noncomputable def q29x6f5_part_0057 : Tree := (.leaf [o29x5482, o29x4941,
+   o29x7029, o29x7013, o29x7292])
+noncomputable def q29x6f5_part_0058 : Tree := (.leaf [o29x4941, o29x7188, o29x6041,
+    o29x5847, o29x5104, o29x5109, o29x5500, o29x6155,
+   o29x5400, o29x5086, o29x5471])
+noncomputable def q29x6f5_part_0059 : Tree := (.leaf
+    [o29x5482,o29x5541,o29x4941,o29x7029,o29x5847,o29x5500])
+noncomputable def q29x6f5_part_0060 : Tree := (.leaf [o29x7188, o29x6041, o29x5847,
+    o29x5104, o29x7527, o29x5109, o29x7060, o29x5500,
+   o29x6155, o29x5772, o29x7291, o29x5678, o29x5086, o29x5471])
+noncomputable def q29x6f5_part_0061 : Tree := (.split [o29x5204, o29x7095, o29x7075,
+    o29x5489, o29x5924, o29x7230, o29x6889, o29x7123,
+   o29x5307, o29x5029, o29x6169, o29x7410, o29x5834, o29x7525, o29x7197, o29x5339, o29x6153,
+   o29x5771, o29x7526, o29x7524, o29x6905, o29x7241, o29x6160] q29x6f5_part_0057 q29x6f5_part_0058
+    q29x6f5_part_0059 q29x6f5_part_0060)
+noncomputable def q29x6f5_part_0062 : Tree := (.split [o29x7026, o29x7303, o29x7279,
+    o29x5305, o29x7066, o29x7395, o29x6956, o29x6993,
    o29x5545, o29x6150, o29x7141, o29x5830, o29x5150, o29x7144, o29x5798, o29x7284, o29x5277,
    o29x5609, o29x6973, o29x5368, o29x7231, o29x6926, o29x7288, o29x7289, o29x7258, o29x6892,
    o29x5783, o29x5671, o29x5362, o29x7261, o29x5893, o29x7520, o29x5938, o29x7521, o29x7260,
    o29x5673, o29x5967, o29x5388, o29x6191, o29x7135, o29x6144, o29x6175, o29x7522, o29x7293,
    o29x6938, o29x6957, o29x7142, o29x5410, o29x5898, o29x7283, o29x5200, o29x6941, o29x7523,
-   o29x7145, o29x7027, o29x5048, o29x7287, o29x7517, o29x5177, o29x5905, o29x5802] (.split
-   [o29x5482, o29x4941, o29x7029, o29x4942, o29x5924, o29x7023, o29x7137, o29x5199, o29x6905]
-   (.leaf [o29x5073, o29x5400, o29x5424])
- (.leaf [o29x5073,o29x5400,o29x5424])
- (.leaf [o29x5541,o29x5073,o29x5834])
- (.leaf [o29x5073,o29x7095,o29x7230,o29x5834,o29x5400]))
- (.split [o29x4941, o29x7022, o29x5204, o29x7013, o29x6918, o29x7095, o29x5104, o29x6889,
-   o29x7123, o29x7060, o29x5339, o29x5356, o29x6155, o29x7023, o29x7137, o29x5400, o29x7052,
-   o29x7524, o29x6905, o29x5443, o29x5086, o29x6160, o29x7056] (.leaf [o29x5099, o29x5073,
-   o29x6988, o29x5066, o29x7241])
- (.leaf [o29x5266,o29x7074,o29x5073,o29x6041,o29x5109,o29x5173,o29x7369])
- (.leaf [o29x5482,o29x7029,o29x5073,o29x7230,o29x6169,o29x7241])
- (.leaf [o29x5073,o29x7075,o29x7230,o29x6041,o29x5109,o29x5496,o29x6169,o29x7369,o29x7241]))
- (.split [o29x5482, o29x5541, o29x7029, o29x7095, o29x5014, o29x5489, o29x5924, o29x5834,
-   o29x7197, o29x5772, o29x7291, o29x7292] (.leaf [o29x4941, o29x6905])
- (.leaf [o29x4941,o29x6905])
- (.leaf [o29x6921,o29x5500,o29x7294])
- (.leaf [o29x6921,o29x5500]))
- (.split [o29x5204, o29x7095, o29x7075, o29x5489, o29x5924, o29x7230, o29x6889, o29x7123,
-   o29x5307, o29x5029, o29x6169, o29x7410, o29x5834, o29x7525, o29x7197, o29x5339, o29x6153,
-   o29x5771, o29x7526, o29x7524, o29x6905, o29x7241, o29x6160] (.leaf [o29x5482, o29x4941,
-   o29x7029, o29x7013, o29x7292])
- (.leaf [o29x4941, o29x7188, o29x6041, o29x5847, o29x5104, o29x5109, o29x5500, o29x6155,
-   o29x5400, o29x5086, o29x5471])
- (.leaf [o29x5482,o29x5541,o29x4941,o29x7029,o29x5847,o29x5500])
- (.leaf [o29x7188, o29x6041, o29x5847, o29x5104, o29x7527, o29x5109, o29x7060, o29x5500,
-   o29x6155, o29x5772, o29x7291, o29x5678, o29x5086, o29x5471])))
- (.split [o29x7026, o29x5204, o29x5342, o29x7066, o29x7395, o29x6993, o29x7095, o29x5545,
+   o29x7145, o29x7027, o29x5048, o29x7287, o29x7517, o29x5177, o29x5905, o29x5802] q29x6f5_part_0046
+    q29x6f5_part_0051 q29x6f5_part_0056 q29x6f5_part_0061)
+noncomputable def q29x6f5_part_0063 : Tree := (.leaf [o29x5006, o29x5266, o29x7022,
+    o29x7013, o29x5073, o29x5408, o29x7260,
+   o29x7138, o29x6144, o29x7522, o29x5087, o29x7142])
+noncomputable def q29x6f5_part_0064 : Tree := (.leaf [o29x5006, o29x5266, o29x7013,
+    o29x5073, o29x6994, o29x7075, o29x7046, o29x5212,
+   o29x6102, o29x6008, o29x5087, o29x6911])
+noncomputable def q29x6f5_part_0065 : Tree := (.leaf [o29x7022, o29x7013, o29x7279,
+    o29x7075, o29x5496, o29x6169, o29x7410, o29x5783,
+   o29x7260, o29x6144, o29x7522, o29x7142, o29x7523, o29x5471, o29x5802])
+noncomputable def q29x6f5_part_0066 : Tree := (.leaf [o29x7075, o29x7188, o29x5847,
+    o29x5343, o29x5496, o29x6008, o29x7410, o29x5676,
+   o29x5678, o29x7523, o29x5471, o29x7532, o29x5802])
+noncomputable def q29x6f5_part_0067 : Tree := (.split [o29x4941, o29x7074,
+   o29x6918, o29x5305, o29x6956, o29x6971, o29x5150, o29x7144, o29x5368, o29x5173, o29x5938,
+   o29x7023, o29x7369, o29x5410, o29x6905, o29x6906, o29x5200, o29x6941, o29x7027, o29x5048,
+   o29x7056] q29x6f5_part_0063 q29x6f5_part_0064 q29x6f5_part_0065 q29x6f5_part_0066)
+noncomputable def q29x6f5_part_0068 : Tree := (.leaf [o29x5006, o29x7013, o29x6102])
+noncomputable def q29x6f5_part_0069 : Tree := (.leaf [o29x7073,o29x7188])
+noncomputable def q29x6f5_part_0070 : Tree := (.leaf [o29x7188])
+noncomputable def q29x6f5_part_0071 : Tree := (.leaf [o29x7073,o29x7188])
+noncomputable def q29x6f5_part_0072 : Tree := (.split [o29x5295, o29x5305, o29x6994,
+    o29x7075, o29x5178, o29x7043, o29x6006, o29x7023,
+   o29x7519, o29x5678] q29x6f5_part_0068 q29x6f5_part_0069 q29x6f5_part_0070 q29x6f5_part_0071)
+noncomputable def q29x6f5_part_0073 : Tree := (.leaf [o29x4941, o29x7279, o29x5305,
+   o29x7230, o29x7023, o29x7369, o29x7522, o29x6905, o29x6941, o29x7241, o29x5048, o29x7056])
+noncomputable def q29x6f5_part_0074 : Tree := (.leaf
+    [o29x5305,o29x7258,o29x5998,o29x5408,o29x7533,o29x7374,o29x7369,o29x6905])
+noncomputable def q29x6f5_part_0075 : Tree := (.leaf [o29x5481])
+noncomputable def q29x6f5_part_0076 : Tree := (.leaf [o29x5481])
+noncomputable def q29x6f5_part_0077 : Tree := (.split [o29x7074, o29x6956, o29x7075,
+    o29x7188, o29x6987, o29x5150, o29x7144, o29x5847,
+   o29x5368, o29x5496, o29x6008, o29x6169, o29x7410, o29x7288, o29x7289, o29x5500, o29x7197,
+   o29x6153, o29x5673, o29x5676, o29x5410, o29x5678, o29x5200, o29x7523, o29x7027, o29x5659,
+   o29x5471, o29x7532, o29x5905, o29x6167, o29x5802] q29x6f5_part_0073 q29x6f5_part_0074
+    q29x6f5_part_0075 q29x6f5_part_0076)
+noncomputable def q29x6f5_part_0078 : Tree := (.leaf [o29x5305])
+noncomputable def q29x6f5_part_0079 : Tree := (.leaf [o29x5297])
+noncomputable def q29x6f5_part_0080 : Tree := (.leaf [o29x5481])
+noncomputable def q29x6f5_part_0081 : Tree := (.leaf [o29x5481])
+noncomputable def q29x6f5_part_0082 : Tree := (.split [o29x5295, o29x7075, o29x5924,
+    o29x7188, o29x5178, o29x5847, o29x7289, o29x7197,
+   o29x5678, o29x7534] q29x6f5_part_0078 q29x6f5_part_0079 q29x6f5_part_0080 q29x6f5_part_0081)
+noncomputable def q29x6f5_part_0083 : Tree := (.split [o29x7026, o29x5204, o29x5342,
+    o29x7066, o29x7395, o29x6993, o29x7095, o29x5545,
    o29x6150, o29x7141, o29x5282, o29x5601, o29x5830, o29x6041, o29x7284, o29x5609, o29x7048,
    o29x5104, o29x7231, o29x7123, o29x5109, o29x5307, o29x7060, o29x5902, o29x5339, o29x7528,
    o29x6155, o29x7393, o29x5967, o29x5388, o29x7375, o29x5377, o29x5400, o29x7052, o29x6179,
    o29x7524, o29x6957, o29x5598, o29x7423, o29x7145, o29x7529, o29x7287, o29x6031, o29x7517,
-   o29x5086, o29x6160, o29x6163, o29x7530, o29x5973, o29x7531] (.split [o29x4941, o29x7074,
-   o29x6918, o29x5305, o29x6956, o29x6971, o29x5150, o29x7144, o29x5368, o29x5173, o29x5938,
-   o29x7023, o29x7369, o29x5410, o29x6905, o29x6906, o29x5200, o29x6941, o29x7027, o29x5048,
-   o29x7056] (.leaf [o29x5006, o29x5266, o29x7022, o29x7013, o29x5073, o29x5408, o29x7260,
-   o29x7138, o29x6144, o29x7522, o29x5087, o29x7142])
- (.leaf [o29x5006, o29x5266, o29x7013, o29x5073, o29x6994, o29x7075, o29x7046, o29x5212,
-   o29x6102, o29x6008, o29x5087, o29x6911])
- (.leaf [o29x7022, o29x7013, o29x7279, o29x7075, o29x5496, o29x6169, o29x7410, o29x5783,
-   o29x7260, o29x6144, o29x7522, o29x7142, o29x7523, o29x5471, o29x5802])
- (.leaf [o29x7075, o29x7188, o29x5847, o29x5343, o29x5496, o29x6008, o29x7410, o29x5676,
-   o29x5678, o29x7523, o29x5471, o29x7532, o29x5802]))
- (.split [o29x5295, o29x5305, o29x6994, o29x7075, o29x5178, o29x7043, o29x6006, o29x7023,
-   o29x7519, o29x5678] (.leaf [o29x5006, o29x7013, o29x6102])
- (.leaf [o29x7073,o29x7188])
- (.leaf [o29x7188])
- (.leaf [o29x7073,o29x7188]))
- (.split [o29x7074, o29x6956, o29x7075, o29x7188, o29x6987, o29x5150, o29x7144, o29x5847,
-   o29x5368, o29x5496, o29x6008, o29x6169, o29x7410, o29x7288, o29x7289, o29x5500, o29x7197,
-   o29x6153, o29x5673, o29x5676, o29x5410, o29x5678, o29x5200, o29x7523, o29x7027, o29x5659,
-   o29x5471, o29x7532, o29x5905, o29x6167, o29x5802] (.leaf [o29x4941, o29x7279, o29x5305,
-   o29x7230, o29x7023, o29x7369, o29x7522, o29x6905, o29x6941, o29x7241, o29x5048, o29x7056])
- (.leaf [o29x5305,o29x7258,o29x5998,o29x5408,o29x7533,o29x7374,o29x7369,o29x6905])
- (.leaf [o29x5481])
- (.leaf [o29x5481]))
- (.split [o29x5295, o29x7075, o29x5924, o29x7188, o29x5178, o29x5847, o29x7289, o29x7197,
-   o29x5678, o29x7534] (.leaf [o29x5305])
- (.leaf [o29x5297])
- (.leaf [o29x5481])
- (.leaf [o29x5481]))))
- (.split [o29x5295, o29x7073, o29x5342, o29x7129, o29x5330, o29x6994, o29x5178, o29x7069,
-   o29x7048, o29x5343, o29x7043, o29x5109, o29x7100, o29x7060, o29x5979, o29x5151, o29x5311,
-   o29x7080, o29x5998, o29x5077, o29x7196, o29x5175, o29x7393, o29x7015, o29x5388, o29x7138,
-   o29x7535, o29x7375, o29x6045, o29x7536, o29x6996, o29x7119, o29x7174, o29x5304, o29x5252,
-   o29x7537, o29x5090, o29x5119, o29x5188, o29x6172, o29x5205, o29x5889, o29x5377, o29x6174,
-   o29x5400, o29x7011, o29x6175, o29x7538, o29x7091, o29x6147, o29x7364, o29x5378] (.split
-   [o29x7007, o29x7301, o29x7074, o29x5297, o29x5204, o29x5284, o29x5170, o29x7066, o29x7094,
+   o29x5086, o29x6160, o29x6163, o29x7530, o29x5973, o29x7531] q29x6f5_part_0067 q29x6f5_part_0072
+    q29x6f5_part_0077 q29x6f5_part_0082)
+noncomputable def q29x6f5_part_0084 : Tree := (.split [o29x6964, o29x5345, o29x7130,
+    o29x7512, o29x7143, o29x5053, o29x5018,
+    o29x7069, o29x5201, o29x7103, o29x4959, o29x7513, o29x5372, o29x5163, o29x6890, o29x7337,
+    o29x5311, o29x7263, o29x7016, o29x5370, o29x7136, o29x5387, o29x6131, o29x7127, o29x7514,
+    o29x5821, o29x7061, o29x7286, o29x7124, o29x5250, o29x7281, o29x5256, o29x7093, o29x5914,
+    o29x5881, o29x5677, o29x7062, o29x7515, o29x6137, o29x6139, o29x6140, o29x5841, o29x7122,
+    o29x7025, o29x7139, o29x5074, o29x5260, o29x5067, o29x7340, o29x7180, o29x7516, o29x6944]
+    q29x6f5_part_0020 q29x6f5_part_0041 q29x6f5_part_0062 q29x6f5_part_0083)
+noncomputable def q29x6f5_part_0085 : Tree := (.leaf [o29x6992, o29x5073, o29x7047,
+    o29x6006, o29x7057])
+noncomputable def q29x6f5_part_0086 : Tree := (.leaf
+    [o29x5296,o29x5073,o29x7095,o29x7047,o29x6006,o29x7057])
+noncomputable def q29x6f5_part_0087 : Tree := (.leaf [o29x6964,o29x5073,o29x7095,o29x7057])
+noncomputable def q29x6f5_part_0088 : Tree := (.leaf
+    [o29x7095,o29x7047,o29x7079,o29x6006,o29x7057,o29x7086])
+noncomputable def q29x6f5_part_0089 : Tree := (.split [o29x5236, o29x5099, o29x7013,
+    o29x5161, o29x7030, o29x6993, o29x7045, o29x7103, o29x5163,
+   o29x5176, o29x7104] q29x6f5_part_0085 q29x6f5_part_0086 q29x6f5_part_0087 q29x6f5_part_0088)
+noncomputable def q29x6f5_part_0090 : Tree := (.leaf [o29x5161, o29x5338, o29x7099])
+noncomputable def q29x6f5_part_0091 : Tree := (.leaf [o29x5161,o29x7067,o29x5272,o29x5327])
+noncomputable def q29x6f5_part_0092 : Tree := (.leaf [o29x5161,o29x5163,o29x5176,o29x5327])
+noncomputable def q29x6f5_part_0093 : Tree := (.leaf [o29x5608,o29x7067,o29x5272,o29x5327])
+noncomputable def q29x6f5_part_0094 : Tree := (.split [o29x5296, o29x5236, o29x5099,
+    o29x7030, o29x7095, o29x7045, o29x7047, o29x7079,
+   o29x6006, o29x7057, o29x7089] q29x6f5_part_0090 q29x6f5_part_0091 q29x6f5_part_0092
+    q29x6f5_part_0093)
+noncomputable def q29x6f5_part_0095 : Tree := (.leaf [o29x6964, o29x7013, o29x7030])
+noncomputable def q29x6f5_part_0096 : Tree := (.leaf
+    [o29x7013,o29x7030,o29x7045,o29x7079,o29x7057,o29x7086])
+noncomputable def q29x6f5_part_0097 : Tree := (.leaf [o29x6964,o29x7396])
+noncomputable def q29x6f5_part_0098 : Tree := (.leaf [o29x7030,o29x7188,o29x7079,o29x5327])
+noncomputable def q29x6f5_part_0099 : Tree := (.split [o29x6918, o29x7095, o29x7512,
+    o29x5601, o29x5018, o29x5201, o29x7103, o29x4959,
+   o29x5372, o29x5163, o29x7337, o29x6008, o29x7540, o29x7104, o29x7541, o29x7089] q29x6f5_part_0095
+    q29x6f5_part_0096 q29x6f5_part_0097 q29x6f5_part_0098)
+noncomputable def q29x6f5_part_0100 : Tree := (.leaf [o29x6918, o29x5018, o29x5242])
+noncomputable def q29x6f5_part_0101 : Tree := (.leaf
+    [o29x5296,o29x5236,o29x5242,o29x5272,o29x5527])
+noncomputable def q29x6f5_part_0102 : Tree := (.leaf
+    [o29x5601,o29x5018,o29x7188,o29x7284,o29x7541,o29x4982])
+noncomputable def q29x6f5_part_0103 : Tree := (.leaf
+    [o29x5601,o29x7188,o29x5325,o29x7092,o29x4985,o29x7433])
+noncomputable def q29x6f5_part_0104 : Tree := (.split [o29x7030, o29x7095, o29x7075,
+    o29x5608, o29x7045, o29x7512, o29x5201, o29x5163,
+   o29x6008, o29x7079, o29x6006, o29x7067, o29x7146, o29x5449, o29x7057, o29x5327, o29x7086,
+   o29x7089] q29x6f5_part_0100 q29x6f5_part_0101 q29x6f5_part_0102 q29x6f5_part_0103)
+noncomputable def q29x6f5_part_0105 : Tree := (.split [o29x7007, o29x7301, o29x7074,
+    o29x5297, o29x5204, o29x5284, o29x5170, o29x7066, o29x7094,
    o29x5171, o29x4949, o29x5093, o29x6886, o29x5282, o29x7076, o29x5238, o29x5321, o29x6924,
    o29x5172, o29x7513, o29x5212, o29x7518, o29x5307, o29x6890, o29x6102, o29x7458, o29x5249,
    o29x5339, o29x7514, o29x7023, o29x7137, o29x7061, o29x7281, o29x5314, o29x6143, o29x5385,
-   o29x7051, o29x7093, o29x5914, o29x7052, o29x5258, o29x5087, o29x7539, o29x7098] (.split
-   [o29x5236, o29x5099, o29x7013, o29x5161, o29x7030, o29x6993, o29x7045, o29x7103, o29x5163,
-   o29x5176, o29x7104] (.leaf [o29x6992, o29x5073, o29x7047, o29x6006, o29x7057])
- (.leaf [o29x5296,o29x5073,o29x7095,o29x7047,o29x6006,o29x7057])
- (.leaf [o29x6964,o29x5073,o29x7095,o29x7057])
- (.leaf [o29x7095,o29x7047,o29x7079,o29x6006,o29x7057,o29x7086]))
- (.split [o29x5296, o29x5236, o29x5099, o29x7030, o29x7095, o29x7045, o29x7047, o29x7079,
-   o29x6006, o29x7057, o29x7089] (.leaf [o29x5161, o29x5338, o29x7099])
- (.leaf [o29x5161,o29x7067,o29x5272,o29x5327])
- (.leaf [o29x5161,o29x5163,o29x5176,o29x5327])
- (.leaf [o29x5608,o29x7067,o29x5272,o29x5327]))
- (.split [o29x6918, o29x7095, o29x7512, o29x5601, o29x5018, o29x5201, o29x7103, o29x4959,
-   o29x5372, o29x5163, o29x7337, o29x6008, o29x7540, o29x7104, o29x7541, o29x7089] (.leaf
-   [o29x6964, o29x7013, o29x7030])
- (.leaf [o29x7013,o29x7030,o29x7045,o29x7079,o29x7057,o29x7086])
- (.leaf [o29x6964,o29x7396])
- (.leaf [o29x7030,o29x7188,o29x7079,o29x5327]))
- (.split [o29x7030, o29x7095, o29x7075, o29x5608, o29x7045, o29x7512, o29x5201, o29x5163,
-   o29x6008, o29x7079, o29x6006, o29x7067, o29x7146, o29x5449, o29x7057, o29x5327, o29x7086,
-   o29x7089] (.leaf [o29x6918, o29x5018, o29x5242])
- (.leaf [o29x5296,o29x5236,o29x5242,o29x5272,o29x5527])
- (.leaf [o29x5601,o29x5018,o29x7188,o29x7284,o29x7541,o29x4982])
- (.leaf [o29x5601,o29x7188,o29x5325,o29x7092,o29x4985,o29x7433])))
- (.split [o29x7007, o29x5296, o29x7074, o29x5297, o29x5606, o29x5284, o29x5170, o29x7030,
+   o29x7051, o29x7093, o29x5914, o29x7052, o29x5258, o29x5087, o29x7539, o29x7098] q29x6f5_part_0089
+    q29x6f5_part_0094 q29x6f5_part_0099 q29x6f5_part_0104)
+noncomputable def q29x6f5_part_0106 : Tree := (.leaf [o29x5161, o29x7093])
+noncomputable def q29x6f5_part_0107 : Tree := (.leaf [o29x7010,o29x7092])
+noncomputable def q29x6f5_part_0108 : Tree := (.leaf [o29x7092,o29x5385,o29x7093])
+noncomputable def q29x6f5_part_0109 : Tree := (.leaf [o29x7010,o29x7092,o29x7093])
+noncomputable def q29x6f5_part_0110 : Tree := (.split [o29x5236, o29x7301, o29x5204,
+    o29x7094, o29x6924, o29x4960, o29x7078,
+   o29x5314, o29x6143, o29x5272, o29x5914] q29x6f5_part_0106 q29x6f5_part_0107 q29x6f5_part_0108
+    q29x6f5_part_0109)
+noncomputable def q29x6f5_part_0111 : Tree := (.leaf [o29x5314,o29x6143])
+noncomputable def q29x6f5_part_0112 : Tree := (.leaf [])
+noncomputable def q29x6f5_part_0113 : Tree := (.leaf [o29x5314])
+noncomputable def q29x6f5_part_0114 : Tree := (.leaf [])
+noncomputable def q29x6f5_part_0115 : Tree := (.split
+    [o29x5236,o29x7010,o29x5329,o29x7092,o29x7090,o29x7093] q29x6f5_part_0111 q29x6f5_part_0112
+    q29x6f5_part_0113 q29x6f5_part_0114)
+noncomputable def q29x6f5_part_0116 : Tree := (.leaf [o29x5236, o29x6143,
+   o29x5272, o29x5914])
+noncomputable def q29x6f5_part_0117 : Tree := (.leaf [o29x5236,o29x7010])
+noncomputable def q29x6f5_part_0118 : Tree := (.leaf [o29x5547,o29x7188,o29x6143,o29x5914])
+noncomputable def q29x6f5_part_0119 : Tree := (.leaf [o29x7010,o29x6143])
+noncomputable def q29x6f5_part_0120 : Tree := (.split [o29x7301, o29x5204, o29x7094,
+    o29x6924, o29x5201, o29x7518, o29x5163, o29x4962,
+   o29x7092, o29x5314, o29x7161, o29x5385, o29x7093, o29x5527] q29x6f5_part_0116 q29x6f5_part_0117
+    q29x6f5_part_0118 q29x6f5_part_0119)
+noncomputable def q29x6f5_part_0121 : Tree := (.leaf [o29x5236,o29x5314])
+noncomputable def q29x6f5_part_0122 : Tree := (.leaf [o29x5236])
+noncomputable def q29x6f5_part_0123 : Tree := (.leaf [o29x5163,o29x5314,o29x6143])
+noncomputable def q29x6f5_part_0124 : Tree := (.leaf [o29x7395,o29x6143])
+noncomputable def q29x6f5_part_0125 : Tree := (.split
+    [o29x7010,o29x5329,o29x7092,o29x7090,o29x7093,o29x5527] q29x6f5_part_0121 q29x6f5_part_0122
+    q29x6f5_part_0123 q29x6f5_part_0124)
+noncomputable def q29x6f5_part_0126 : Tree := (.split [o29x7007, o29x5296, o29x7074,
+    o29x5297, o29x5606, o29x5284, o29x5170, o29x7030,
    o29x7095, o29x7075, o29x4949, o29x5093, o29x5608, o29x7045, o29x5282, o29x7076, o29x5238,
    o29x5321, o29x7001, o29x5242, o29x6008, o29x7079, o29x5415, o29x7081, o29x5325, o29x6006,
    o29x7067, o29x7137, o29x5326, o29x7057, o29x7281, o29x7083, o29x6178, o29x7085, o29x6953,
    o29x7121, o29x5327, o29x7086, o29x4985, o29x7089, o29x7052, o29x5258, o29x5614, o29x5087,
-   o29x7394] (.split [o29x5236, o29x7301, o29x5204, o29x7094, o29x6924, o29x4960, o29x7078,
-   o29x5314, o29x6143, o29x5272, o29x5914] (.leaf [o29x5161, o29x7093])
- (.leaf [o29x7010,o29x7092])
- (.leaf [o29x7092,o29x5385,o29x7093])
- (.leaf [o29x7010,o29x7092,o29x7093]))
- (.split [o29x5236,o29x7010,o29x5329,o29x7092,o29x7090,o29x7093] (.leaf [o29x5314,o29x6143])
- (.leaf [])
- (.leaf [o29x5314])
- (.leaf []))
- (.split [o29x7301, o29x5204, o29x7094, o29x6924, o29x5201, o29x7518, o29x5163, o29x4962,
-   o29x7092, o29x5314, o29x7161, o29x5385, o29x7093, o29x5527] (.leaf [o29x5236, o29x6143,
-   o29x5272, o29x5914])
- (.leaf [o29x5236,o29x7010])
- (.leaf [o29x5547,o29x7188,o29x6143,o29x5914])
- (.leaf [o29x7010,o29x6143]))
- (.split [o29x7010,o29x5329,o29x7092,o29x7090,o29x7093,o29x5527] (.leaf [o29x5236,o29x5314])
- (.leaf [o29x5236])
- (.leaf [o29x5163,o29x5314,o29x6143])
- (.leaf [o29x7395,o29x6143])))
- (.split [o29x7074, o29x5297, o29x7066, o29x7095, o29x7075, o29x7094, o29x7512, o29x5282,
+   o29x7394] q29x6f5_part_0110 q29x6f5_part_0115 q29x6f5_part_0120 q29x6f5_part_0125)
+noncomputable def q29x6f5_part_0127 : Tree := (.leaf [o29x5345, o29x5545])
+noncomputable def q29x6f5_part_0128 : Tree := (.leaf [o29x7007,o29x5284,o29x7458])
+noncomputable def q29x6f5_part_0129 : Tree := (.leaf [o29x5345,o29x5545])
+noncomputable def q29x6f5_part_0130 : Tree := (.leaf [o29x5545])
+noncomputable def q29x6f5_part_0131 : Tree := (.split [o29x6964, o29x7130,
+   o29x7076, o29x5018, o29x5830, o29x4959, o29x7197, o29x7540, o29x5258, o29x6957] q29x6f5_part_0127
+    q29x6f5_part_0128 q29x6f5_part_0129 q29x6f5_part_0130)
+noncomputable def q29x6f5_part_0132 : Tree := (.leaf [o29x7007, o29x7301, o29x5284,
+    o29x7030,
+   o29x5171, o29x5018, o29x5830, o29x7284, o29x7518, o29x7458, o29x7137, o29x4982])
+noncomputable def q29x6f5_part_0133 : Tree := (.leaf [o29x7007, o29x7301, o29x5606,
+    o29x5284, o29x7030, o29x5325, o29x7146, o29x6198,
+   o29x7137, o29x5914, o29x5614, o29x5087])
+noncomputable def q29x6f5_part_0134 : Tree := (.leaf [o29x5545, o29x5830, o29x7284,
+    o29x5609, o29x7103, o29x7309, o29x7447, o29x7194,
+   o29x7197, o29x5567, o29x5573, o29x7548, o29x7107])
+noncomputable def q29x6f5_part_0135 : Tree := (.leaf [o29x5606, o29x5284, o29x5547,
+    o29x5830, o29x7549, o29x5609, o29x7309, o29x7346,
+   o29x5325, o29x7146, o29x6198, o29x5567, o29x7548, o29x7107, o29x5614])
+noncomputable def q29x6f5_part_0136 : Tree := (.split [o29x6999, o29x5204, o29x5170,
+    o29x4949, o29x5608, o29x7045, o29x7076, o29x6074,
+   o29x6924, o29x7079, o29x7067, o29x5449, o29x7083, o29x7151, o29x5039, o29x4974, o29x5327,
+   o29x7086, o29x5254, o29x7433, o29x5258] q29x6f5_part_0132 q29x6f5_part_0133 q29x6f5_part_0134
+    q29x6f5_part_0135)
+noncomputable def q29x6f5_part_0137 : Tree := (.leaf [o29x7026])
+noncomputable def q29x6f5_part_0138 : Tree := (.leaf [o29x7076])
+noncomputable def q29x6f5_part_0139 : Tree := (.leaf [o29x5481])
+noncomputable def q29x6f5_part_0140 : Tree := (.leaf [o29x7209])
+noncomputable def q29x6f5_part_0141 : Tree := (.split [o29x6964, o29x7395, o29x7130,
+    o29x5545, o29x5830, o29x7447, o29x5332, o29x7197,
+   o29x5831, o29x5678] q29x6f5_part_0137 q29x6f5_part_0138 q29x6f5_part_0139 q29x6f5_part_0140)
+noncomputable def q29x6f5_part_0142 : Tree := (.leaf [o29x7076, o29x7263,
+   o29x5323, o29x5449, o29x5039, o29x7086, o29x5674, o29x5906])
+noncomputable def q29x6f5_part_0143 : Tree := (.leaf [o29x6999, o29x5616, o29x5547,
+    o29x7076, o29x5449, o29x6198, o29x7151, o29x5039,
+   o29x7086, o29x5987, o29x5254, o29x7552])
+noncomputable def q29x6f5_part_0144 : Tree := (.leaf [o29x7209])
+noncomputable def q29x6f5_part_0145 : Tree := (.leaf [o29x7209])
+noncomputable def q29x6f5_part_0146 : Tree := (.split [o29x5204, o29x5447, o29x5545,
+    o29x5608, o29x7045, o29x6074, o29x5830, o29x7284,
+   o29x7549, o29x5609, o29x7309, o29x7447, o29x7079, o29x5375, o29x5332, o29x7216, o29x7194,
+   o29x7067, o29x7197, o29x7083, o29x5567, o29x5573, o29x7548, o29x5327, o29x7550, o29x7115,
+   o29x7107, o29x6193, o29x7433, o29x7551, o29x7206, o29x5678] q29x6f5_part_0142 q29x6f5_part_0143
+    q29x6f5_part_0144 q29x6f5_part_0145)
+noncomputable def q29x6f5_part_0147 : Tree := (.split [o29x7074, o29x5297, o29x7066,
+    o29x7095, o29x7075, o29x7094, o29x7512, o29x5282,
    o29x5601, o29x5238, o29x5924, o29x7396, o29x7188, o29x5321, o29x5201, o29x7001, o29x5978,
    o29x7513, o29x7123, o29x5307, o29x5163, o29x6008, o29x7410, o29x7542, o29x6006, o29x5339,
    o29x7528, o29x6155, o29x7061, o29x7281, o29x6178, o29x7543, o29x7541, o29x5314, o29x7544,
    o29x7161, o29x7545, o29x6143, o29x6133, o29x5385, o29x7546, o29x5657, o29x7547, o29x5255,
-   o29x7089, o29x7093, o29x7052, o29x6179, o29x7524, o29x5841] (.split [o29x6964, o29x7130,
-   o29x7076, o29x5018, o29x5830, o29x4959, o29x7197, o29x7540, o29x5258, o29x6957] (.leaf
-   [o29x5345, o29x5545])
- (.leaf [o29x7007,o29x5284,o29x7458])
- (.leaf [o29x5345,o29x5545])
- (.leaf [o29x5545]))
- (.split [o29x6999, o29x5204, o29x5170, o29x4949, o29x5608, o29x7045, o29x7076, o29x6074,
-   o29x6924, o29x7079, o29x7067, o29x5449, o29x7083, o29x7151, o29x5039, o29x4974, o29x5327,
-   o29x7086, o29x5254, o29x7433, o29x5258] (.leaf [o29x7007, o29x7301, o29x5284, o29x7030,
-   o29x5171, o29x5018, o29x5830, o29x7284, o29x7518, o29x7458, o29x7137, o29x4982])
- (.leaf [o29x7007, o29x7301, o29x5606, o29x5284, o29x7030, o29x5325, o29x7146, o29x6198,
-   o29x7137, o29x5914, o29x5614, o29x5087])
- (.leaf [o29x5545, o29x5830, o29x7284, o29x5609, o29x7103, o29x7309, o29x7447, o29x7194,
-   o29x7197, o29x5567, o29x5573, o29x7548, o29x7107])
- (.leaf [o29x5606, o29x5284, o29x5547, o29x5830, o29x7549, o29x5609, o29x7309, o29x7346,
-   o29x5325, o29x7146, o29x6198, o29x5567, o29x7548, o29x7107, o29x5614]))
- (.split [o29x6964, o29x7395, o29x7130, o29x5545, o29x5830, o29x7447, o29x5332, o29x7197,
-   o29x5831, o29x5678] (.leaf [o29x7026])
- (.leaf [o29x7076])
- (.leaf [o29x5481])
- (.leaf [o29x7209]))
- (.split [o29x5204, o29x5447, o29x5545, o29x5608, o29x7045, o29x6074, o29x5830, o29x7284,
-   o29x7549, o29x5609, o29x7309, o29x7447, o29x7079, o29x5375, o29x5332, o29x7216, o29x7194,
-   o29x7067, o29x7197, o29x7083, o29x5567, o29x5573, o29x7548, o29x5327, o29x7550, o29x7115,
-   o29x7107, o29x6193, o29x7433, o29x7551, o29x7206, o29x5678] (.leaf [o29x7076, o29x7263,
-   o29x5323, o29x5449, o29x5039, o29x7086, o29x5674, o29x5906])
- (.leaf [o29x6999, o29x5616, o29x5547, o29x7076, o29x5449, o29x6198, o29x7151, o29x5039,
-   o29x7086, o29x5987, o29x5254, o29x7552])
- (.leaf [o29x7209])
- (.leaf [o29x7209])))
- (.split [o29x5297, o29x5333, o29x7075, o29x5093, o29x5608, o29x7045, o29x5547, o29x5282,
+   o29x7089, o29x7093, o29x7052, o29x6179, o29x7524, o29x5841] q29x6f5_part_0131 q29x6f5_part_0136
+    q29x6f5_part_0141 q29x6f5_part_0146)
+noncomputable def q29x6f5_part_0148 : Tree := (.leaf [o29x7301, o29x5204, o29x7030,
+   o29x7094, o29x6924, o29x7513, o29x5449])
+noncomputable def q29x6f5_part_0149 : Tree := (.leaf
+    [o29x5296,o29x7030,o29x5242,o29x7090,o29x5987])
+noncomputable def q29x6f5_part_0150 : Tree := (.leaf
+    [o29x7030,o29x5616,o29x7094,o29x5830,o29x7549,o29x7513,o29x7309,o29x5449,o29x5987])
+noncomputable def q29x6f5_part_0151 : Tree := (.leaf
+    [o29x7401,o29x5329,o29x7030,o29x5616,o29x7549,o29x5987])
+noncomputable def q29x6f5_part_0152 : Tree := (.split [o29x6999, o29x7074, o29x5606,
+    o29x5284, o29x5170, o29x5601, o29x7001, o29x5172, o29x5307,
+   o29x5163, o29x5339, o29x6155, o29x7281, o29x5039, o29x6953, o29x7161, o29x7545, o29x5254,
+   o29x7052, o29x7108, o29x7524, o29x5258, o29x5087] q29x6f5_part_0148 q29x6f5_part_0149
+    q29x6f5_part_0150 q29x6f5_part_0151)
+noncomputable def q29x6f5_part_0153 : Tree := (.leaf [o29x7030, o29x7281, o29x6896])
+noncomputable def q29x6f5_part_0154 : Tree := (.leaf [o29x7030,o29x7281,o29x6896])
+noncomputable def q29x6f5_part_0155 : Tree := (.leaf
+    [o29x7030,o29x5616,o29x5601,o29x7402,o29x7281])
+noncomputable def q29x6f5_part_0156 : Tree := (.leaf [o29x7376,o29x7030,o29x7402])
+noncomputable def q29x6f5_part_0157 : Tree := (.split [o29x7401, o29x7010, o29x5329,
+    o29x6999, o29x7395, o29x7057, o29x5039, o29x7178] q29x6f5_part_0153 q29x6f5_part_0154
+    q29x6f5_part_0155 q29x6f5_part_0156)
+noncomputable def q29x6f5_part_0158 : Tree := (.leaf [o29x6999, o29x5545,
+   o29x7094, o29x7001, o29x7513, o29x7447, o29x7216, o29x7281, o29x7161, o29x7548, o29x7524])
+noncomputable def q29x6f5_part_0159 : Tree := (.leaf
+    [o29x7401,o29x5329,o29x6999,o29x5284,o29x7403])
+noncomputable def q29x6f5_part_0160 : Tree := (.leaf [o29x5545, o29x7094, o29x7001,
+    o29x7557, o29x7513, o29x5163, o29x7447, o29x7216,
+   o29x7197, o29x5573, o29x7161, o29x7548, o29x7524, o29x7404, o29x5711])
+noncomputable def q29x6f5_part_0161 : Tree := (.leaf
+    [o29x7376,o29x7401,o29x5329,o29x6999,o29x7447,o29x7216])
+noncomputable def q29x6f5_part_0162 : Tree := (.split [o29x7074, o29x7211, o29x7395,
+    o29x5616, o29x5601, o29x5830, o29x7549, o29x5609,
+   o29x5172, o29x7123, o29x5307, o29x7468, o29x7402, o29x6155, o29x5039, o29x7545, o29x5987,
+   o29x7552, o29x7052, o29x7551, o29x7556, o29x6048, o29x5678] q29x6f5_part_0158 q29x6f5_part_0159
+    q29x6f5_part_0160 q29x6f5_part_0161)
+noncomputable def q29x6f5_part_0163 : Tree := (.leaf [o29x6999, o29x5039])
+noncomputable def q29x6f5_part_0164 : Tree := (.leaf [o29x6999,o29x5039])
+noncomputable def q29x6f5_part_0165 : Tree := (.leaf [o29x5232,o29x7216])
+noncomputable def q29x6f5_part_0166 : Tree := (.leaf [o29x5232,o29x7216,o29x5612])
+noncomputable def q29x6f5_part_0167 : Tree := (.split [o29x7376, o29x7401, o29x5329,
+    o29x7211, o29x7395, o29x5601, o29x7168, o29x7402,
+   o29x7403, o29x7404, o29x5711] q29x6f5_part_0163 q29x6f5_part_0164 q29x6f5_part_0165
+    q29x6f5_part_0166)
+noncomputable def q29x6f5_part_0168 : Tree := (.split [o29x5297, o29x5333, o29x7075,
+    o29x5093, o29x5608, o29x7045, o29x5547, o29x5282,
    o29x7076, o29x6074, o29x5238, o29x7396, o29x7188, o29x5321, o29x5978, o29x6022, o29x7171,
    o29x6008, o29x7354, o29x5152, o29x7410, o29x7079, o29x7346, o29x7191, o29x7081, o29x5638,
    o29x5375, o29x5323, o29x5332, o29x5181, o29x5325, o29x6006, o29x5476, o29x7067, o29x7146,
    o29x7127, o29x6198, o29x5639, o29x5326, o29x7083, o29x7151, o29x5567, o29x7553, o29x7390,
    o29x5314, o29x7121, o29x6143, o29x5327, o29x7086, o29x5385, o29x7107, o29x7399, o29x7089,
-   o29x7093, o29x7554, o29x7433, o29x7555, o29x7206, o29x5614, o29x7394, o29x7400] (.split
-   [o29x6999, o29x7074, o29x5606, o29x5284, o29x5170, o29x5601, o29x7001, o29x5172, o29x5307,
-   o29x5163, o29x5339, o29x6155, o29x7281, o29x5039, o29x6953, o29x7161, o29x7545, o29x5254,
-   o29x7052, o29x7108, o29x7524, o29x5258, o29x5087] (.leaf [o29x7301, o29x5204, o29x7030,
-   o29x7094, o29x6924, o29x7513, o29x5449])
- (.leaf [o29x5296,o29x7030,o29x5242,o29x7090,o29x5987])
- (.leaf [o29x7030,o29x5616,o29x7094,o29x5830,o29x7549,o29x7513,o29x7309,o29x5449,o29x5987])
- (.leaf [o29x7401,o29x5329,o29x7030,o29x5616,o29x7549,o29x5987]))
- (.split [o29x7401, o29x7010, o29x5329, o29x6999, o29x7395, o29x7057, o29x5039, o29x7178] (.leaf
-   [o29x7030, o29x7281, o29x6896])
- (.leaf [o29x7030,o29x7281,o29x6896])
- (.leaf [o29x7030,o29x5616,o29x5601,o29x7402,o29x7281])
- (.leaf [o29x7376,o29x7030,o29x7402]))
- (.split [o29x7074, o29x7211, o29x7395, o29x5616, o29x5601, o29x5830, o29x7549, o29x5609,
-   o29x5172, o29x7123, o29x5307, o29x7468, o29x7402, o29x6155, o29x5039, o29x7545, o29x5987,
-   o29x7552, o29x7052, o29x7551, o29x7556, o29x6048, o29x5678] (.leaf [o29x6999, o29x5545,
-   o29x7094, o29x7001, o29x7513, o29x7447, o29x7216, o29x7281, o29x7161, o29x7548, o29x7524])
- (.leaf [o29x7401,o29x5329,o29x6999,o29x5284,o29x7403])
- (.leaf [o29x5545, o29x7094, o29x7001, o29x7557, o29x7513, o29x5163, o29x7447, o29x7216,
-   o29x7197, o29x5573, o29x7161, o29x7548, o29x7524, o29x7404, o29x5711])
- (.leaf [o29x7376,o29x7401,o29x5329,o29x6999,o29x7447,o29x7216]))
- (.split [o29x7376, o29x7401, o29x5329, o29x7211, o29x7395, o29x5601, o29x7168, o29x7402,
-   o29x7403, o29x7404, o29x5711] (.leaf [o29x6999, o29x5039])
- (.leaf [o29x6999,o29x5039])
- (.leaf [o29x5232,o29x7216])
- (.leaf [o29x5232,o29x7216,o29x5612]))))
- (.leaf [o29x5481])
- (.leaf [o29x7209]))
+   o29x7093, o29x7554, o29x7433, o29x7555, o29x7206, o29x5614, o29x7394, o29x7400] q29x6f5_part_0152
+    q29x6f5_part_0157 q29x6f5_part_0162 q29x6f5_part_0167)
+noncomputable def q29x6f5_part_0169 : Tree := (.split [o29x5295, o29x7073, o29x5342,
+    o29x7129, o29x5330, o29x6994, o29x5178, o29x7069,
+   o29x7048, o29x5343, o29x7043, o29x5109, o29x7100, o29x7060, o29x5979, o29x5151, o29x5311,
+   o29x7080, o29x5998, o29x5077, o29x7196, o29x5175, o29x7393, o29x7015, o29x5388, o29x7138,
+   o29x7535, o29x7375, o29x6045, o29x7536, o29x6996, o29x7119, o29x7174, o29x5304, o29x5252,
+   o29x7537, o29x5090, o29x5119, o29x5188, o29x6172, o29x5205, o29x5889, o29x5377, o29x6174,
+   o29x5400, o29x7011, o29x6175, o29x7538, o29x7091, o29x6147, o29x7364, o29x5378] q29x6f5_part_0105
+    q29x6f5_part_0126 q29x6f5_part_0147 q29x6f5_part_0168)
+noncomputable def q29x6f5_part_0170 : Tree := (.leaf [o29x5481])
+noncomputable def q29x6f5_part_0171 : Tree := (.leaf [o29x7209])
+noncomputable def q29x6f5_part_0172 : Tree := (.split [] q29x6f5_part_0084 q29x6f5_part_0169
+    q29x6f5_part_0170 q29x6f5_part_0171)
+
+noncomputable def q29x6f5 : Tree := q29x6f5_part_0172
 theorem okq29x6f5 : (covered 29 dirs29 (3, 0, 1) (0, 0, -1) (1, 1, 0) q29x6f5 |||
   (sunMask% [
       "2000480000000002z59/61080a1a0080818210103z25/10041z21/286z24/6000400004z33/101",
