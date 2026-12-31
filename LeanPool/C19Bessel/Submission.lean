@@ -9,7 +9,7 @@ module
 public import LeanPool.C19Bessel.PreparedJ0Profile
 meta import LeanPoolLinters.Challenge
 
-/-! # Submission for the finite-width cubic Bessel profile -/
+/-! # Challenge for the finite-width cubic Bessel profile -/
 
 challenge_pair
 
