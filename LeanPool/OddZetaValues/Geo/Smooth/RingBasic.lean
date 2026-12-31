@@ -71,8 +71,20 @@ lemma FormallySmooth.lift (hf : f.FormallySmooth)
     {r : R →+* B} {a : A →+* C} (h : p.comp r = a.comp f) :
     ∃ b : A →+* B, p.comp b = a ∧ b.comp f = r := by
   algebraize [f, r, p.comp r]
-  let q : B →ₐ[R] C := ⟨p, fun _ ↦ rfl⟩
-  let x : A →ₐ[R] C := ⟨a, RingHom.congr_fun h.symm⟩
+  let q : B →ₐ[R] C := ⟨p, fun _ ↦ rfl, by
+    intro r x
+    change p ((algebraMap R B) r * x) = (algebraMap R C r) * p x
+    rw [map_mul]
+    rfl⟩
+  let x : A →ₐ[R] C := ⟨a, RingHom.congr_fun h.symm, by
+    intro s x
+    rw [Algebra.smul_def]
+    change a ((algebraMap R A) s * x) = (algebraMap R C s) * a x
+    rw [map_mul]
+    have hr : a ((algebraMap R A) s) = (algebraMap R C) s := by
+      change a (f s) = (p.comp r) s
+      exact RingHom.congr_fun h.symm s
+    simp only [hr]⟩
   let y := Algebra.FormallySmooth.liftOfSurjective x q surj nilp
   exact ⟨y.toRingHom, congrArg AlgHom.toRingHom (Algebra.FormallySmooth.comp_liftOfSurjective
     x q surj nilp), RingHom.ext y.commutes⟩
@@ -81,8 +93,20 @@ lemma FormallyUnramified.ext (hf : f.FormallyUnramified) {p : B →+* C}
     (nilp : IsNilpotent (ker p)) {a b : A →+* B}
     (h : p.comp a = p.comp b) (hh : a.comp f = b.comp f) : a = b := by
   algebraize [f, b.comp f]
-  let x : A →ₐ[R] B := ⟨a, RingHom.congr_fun hh⟩
-  let y : A →ₐ[R] B := ⟨b, fun _ ↦ rfl⟩
+  let x : A →ₐ[R] B := ⟨a, RingHom.congr_fun hh, by
+    intro r x
+    rw [Algebra.smul_def]
+    change a ((algebraMap R A) r * x) = (algebraMap R B r) * a x
+    rw [map_mul]
+    have hr : a ((algebraMap R A) r) = (algebraMap R B) r := by
+      change a (f r) = (b.comp f) r
+      exact RingHom.congr_fun hh r
+    simp only [hr]⟩
+  let y : A →ₐ[R] B := ⟨b, fun _ ↦ rfl, by
+    intro r x
+    change b ((algebraMap R A) r * x) = (algebraMap R B r) * b x
+    rw [map_mul]
+    rfl⟩
   exact congrArg AlgHom.toRingHom
     (Algebra.FormallyUnramified.lift_unique_of_ringHom p nilp x y h)
 
@@ -103,7 +127,16 @@ lemma FormallySmooth.of_lift (h : ∀ ⦃D : Type max u v⦄ [CommRing D] (p : D
   have sq : ker p.toRingHom ^ 2 = ⊥ := by
     rw [AlgHom.ker_kerSquareLift, Ideal.cotangentIdeal_square]
   obtain ⟨b, h1, h2⟩ := h p.toRingHom surj sq _ p.comp_algebraMap
-  exact Algebra.FormallySmooth.of_split a ⟨b, RingHom.congr_fun h2⟩
+  exact Algebra.FormallySmooth.of_split a ⟨b, RingHom.congr_fun h2, by
+    intro s x
+    have hr : b ((algebraMap R A) s) = (algebraMap R _) s := by
+      change b (f s) = (algebraMap R _) s
+      exact RingHom.congr_fun h2 s
+    calc
+      b (s • x) = b ((algebraMap R A) s * x) := by rw [Algebra.smul_def]
+      _ = b ((algebraMap R A) s) * b x := map_mul b _ _
+      _ = (algebraMap R _) s * b x := by rw [hr]
+      _ = s • b x := by rw [Algebra.smul_def]⟩
     (AlgHom.ext (RingHom.congr_fun h1))
 
 lemma FormallyUnramified.of_ext (h : ∀ ⦃D : Type v⦄ [CommRing D] (p : D →+* A),
@@ -118,8 +151,8 @@ lemma FormallyUnramified.of_ext (h : ∀ ⦃D : Type v⦄ [CommRing D] (p : D �
   by_contra! hn
   obtain ⟨a, b, ne⟩ := (KaehlerDifferential.endEquiv R A).injective.nontrivial
   exact ne (Subtype.ext (AlgHom.toRingHom_injective (h p.toRingHom sq _ _
-    (congrArg AlgHom.toRingHom a.2) (congrArg AlgHom.toRingHom b.2)
-    (a.1.comp_algebraMap.trans b.1.comp_algebraMap.symm))))
+    (congrArg AlgHom.toRingHom a.property) (congrArg AlgHom.toRingHom b.property)
+    (a.val.comp_algebraMap.trans b.val.comp_algebraMap.symm))))
 
 variable {ι : Type w} {κ : Type*} {z : ι → A} {t : κ → B}
 open MvPolynomial
@@ -418,8 +451,21 @@ lemma _root_.Algebra.IsPushout.exists_ringHom (H : Algebra.IsPushout R S A B)
     {a : S →+* C} {b : A →+* C} (hab : a.comp (algebraMap R S) = b.comp (algebraMap R A)) :
     ∃ c : B →+* C, c.comp (algebraMap S B) = a ∧ c.comp (algebraMap A B) = b := by
   let := (a.comp (algebraMap R S)).toAlgebra
-  let x : S →ₐ[R] C := ⟨a, fun _ ↦ rfl⟩
-  let y : A →ₐ[R] C := ⟨b, RingHom.congr_fun hab.symm⟩
+  let x : S →ₐ[R] C := ⟨a, fun _ ↦ rfl, by
+    intro r x
+    rw [Algebra.smul_def]
+    change a ((algebraMap R S) r * x) = (algebraMap R C r) * a x
+    rw [map_mul]
+    rfl⟩
+  let y : A →ₐ[R] C := ⟨b, RingHom.congr_fun hab.symm, by
+    intro r x
+    rw [Algebra.smul_def]
+    change b ((algebraMap R A) r * x) = (algebraMap R C r) * b x
+    rw [map_mul]
+    have hr : b ((algebraMap R A) r) = (algebraMap R C) r := by
+      change b ((algebraMap R A) r) = (a.comp (algebraMap R S)) r
+      exact RingHom.congr_fun hab.symm r
+    rw [hr]⟩
   have h : ∀ i j, x i * y j = y j * x i := fun _ _ ↦ mul_comm ..
   exact ⟨(Algebra.pushoutDesc B x y h).toRingHom,
     RingHom.ext (Algebra.pushoutDesc_left B x y h), RingHom.ext (Algebra.pushoutDesc_right B x y h)⟩
@@ -430,8 +476,21 @@ lemma _root_.Algebra.IsPushout.ringHom_ext (H : Algebra.IsPushout R S A B)
   let := (b.comp (algebraMap R B)).toAlgebra
   have he : a.comp (algebraMap R B) = b.comp (algebraMap R B) := by
     rw [IsScalarTower.algebraMap_eq R S B, ← RingHom.comp_assoc, h, RingHom.comp_assoc]
-  let x : B →ₐ[R] C := ⟨a, RingHom.congr_fun he⟩
-  let y : B →ₐ[R] C := ⟨b, fun _ ↦ rfl⟩
+  let x : B →ₐ[R] C := ⟨a, RingHom.congr_fun he, by
+    intro r x
+    rw [Algebra.smul_def]
+    change a ((algebraMap R B) r * x) = (algebraMap R C r) * a x
+    rw [map_mul]
+    have hr : a ((algebraMap R B) r) = (algebraMap R C) r := by
+      change a ((algebraMap R B) r) = (b.comp (algebraMap R B)) r
+      exact RingHom.congr_fun he r
+    rw [hr]⟩
+  let y : B →ₐ[R] C := ⟨b, fun _ ↦ rfl, by
+    intro r x
+    rw [Algebra.smul_def]
+    change b ((algebraMap R B) r * x) = (algebraMap R C r) * b x
+    rw [map_mul]
+    rfl⟩
   have e : x = y := Algebra.IsPushout.algHom_ext (S := S) (R' := A) B
     (AlgHom.ext (RingHom.congr_fun h')) (AlgHom.ext (RingHom.congr_fun h))
   exact congrArg AlgHom.toRingHom e
