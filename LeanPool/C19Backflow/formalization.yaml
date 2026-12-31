@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Quantum backflow at periodic cubic-lattice ticks
+  description: >-
+    A two-mode free transverse tangent packet of the centered reciprocal
+    cubic-lattice action has positive individual-mode currents and negative
+    coherent current. The oriented native bond flux gives finite-tick regional
+    staggered-charge transfer. An open weight interval also shows first-tick
+    regional spatial-intensity increase. No nonlinear electron or continuum
+    infinite-line backflow statement is claimed.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 81Q05
+  - 39A14
+sources:
+- title: LeanBackflowDerivation
+  id: https://github.com/gpartin/LeanBackflowDerivation/tree/225819fe5fc9dd135dbb5fd5e8354d73c33a2ad9
+  relationship: other
+  note: >-
+    Pinned owner proof for the periodic tangent-sector backflow and readout bounds.
+- title: Probability backflow and a new dimensionless quantum number
+  id: https://doi.org/10.1088/0305-4470/27/6/040
+  relationship: other
+  note: >-
+    Bracken and Melloy's continuum result motivates the phenomenon; the present
+    theorem has a distinct periodic lattice and tangent-sector scope.
+related_formalizations:
+- name: gpartin/LeanBackflowDerivation
+  id: https://github.com/gpartin/LeanBackflowDerivation/tree/225819fe5fc9dd135dbb5fd5e8354d73c33a2ad9
+  relationship: adapts
+  note: 'Source revision recorded on import: 295f968139b947175e52c32c5e420bd67a734324.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Backflow.full_action_derivative
+  - declaration: Backflow.plane_flux_is_action_flux
+  - declaration: Backflow.compact_interval_backflow
+  - declaration: Backflow.weighted_regional_readout_error
+  - declaration: Backflow.weighted_both_effects
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,63 @@
+slug: periodic-quantum-backflow
+title: Quantum backflow at periodic cubic-lattice ticks
+summary: >-
+  An exact two-mode packet on the free transverse tangent of a reciprocal
+  centered cubic-lattice update has positive directed current for each mode
+  alone but negative current for their coherent superposition. The signed
+  current is the native oriented bond flux. A finite tick interval has negative
+  right-cut transfer and rising regional staggered phase charge; an open interval
+  of mode weights also has rising regional spatial intensity at the first tick.
+  These are periodic tangent-sector results, not a nonlinear or infinite-line
+  backflow theorem.
+branch: mathematical physics
+entry_module: LeanPool.C19Backflow
+authors:
+- G. D. Partin
+source:
+  title: LeanBackflowDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanBackflowDerivation/tree/225819fe5fc9dd135dbb5fd5e8354d73c33a2ad9
+  github_repo: gpartin/LeanBackflowDerivation
+  commit: 225819fe5fc9dd135dbb5fd5e8354d73c33a2ad9
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  G. D. Partin directed the research. AI assistance produced the Lean proofs,
+  verification, and downstream port.
+main_declarations:
+- Backflow.full_action_derivative
+- Backflow.plane_flux_is_action_flux
+- Backflow.compact_interval_backflow
+- Backflow.weighted_regional_readout_error
+- Backflow.weighted_both_effects
+main_results:
+- declaration: Backflow.full_action_derivative
+  informal: >-
+    The free two-mode line is the first variation of the actual reciprocal
+    centered update, with zero first-order regulator response.
+- declaration: Backflow.plane_flux_is_action_flux
+  informal: >-
+    The planar current is the sum of both orientations of the directed C19
+    action-bond flux at the selected plane.
+- declaration: Backflow.compact_interval_backflow
+  informal: >-
+    Through sixteen selected ticks, the right-cut transfer is negative and
+    the regional native staggered phase charge increases by a certified amount.
+- declaration: Backflow.weighted_regional_readout_error
+  informal: >-
+    A four-slice bound quantifies the difference between native time-link phase
+    charge and regional spatial intensity for a weighted two-mode packet.
+- declaration: Backflow.weighted_both_effects
+  informal: >-
+    An open interval of two-mode weights has negative current through sixteen
+    ticks and rising regional spatial intensity on the first tick.
+tags:
+- mathematical-physics
+- quantum-dynamics
+- quantum-backflow
+- cubic-lattice
+msc:
+- 81Q05
+- 39A14
