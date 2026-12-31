@@ -106,7 +106,7 @@ open Matrix
 open Real (log)
 variable [NormedField R] {A B : Matrix (m × p) (n × q) R} {a b : ℝ}
 
-theorem Near.prodSwap [Fintype n] [Fintype q] (h : Near a b A B) :
+theorem Near.prodSwap (h : Near a b A B) :
     Near a b A.prodSwap B.prodSwap :=
   h.submatrix _ _
 

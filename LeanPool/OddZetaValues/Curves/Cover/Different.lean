@@ -205,7 +205,7 @@ private theorem red_some (x : k) (hx : L.d.eval x = 0)
     simpa [localEntry,shift] using h p)
   have hpol : Polynomial.C (c i) = (X - Polynomial.C x) * F.coordPoly i b := by
     apply L.injective
-    rw [_root_.map_mul, F.algebraMap_coordPoly hb, ← smul_eq_mul, ← Finsupp.smul_apply,
+    rw [_root_.map_mul, F.algebraMap_coordPoly hb, ← smul_eq_mul, ← smul_apply,
       ← map_smul, IsScalarTower.algebraMap_smul, hba]
     unfold a
     rw [repr_sum]
@@ -661,7 +661,7 @@ theorem irregularity_le (S : Finset k) (hS : ∀ y, y ∈ S ↔ L.d.eval y = 0)
   have hz : ∀ y, L.d.eval₂ (.id k) y = 0 → rootMultiplicity y (q.map (.id k)) = 1 := by
     intro y hy
     rw [Polynomial.map_id, ← count_roots, roots_prod_X_sub_C]
-    exact Multiset.count_eq_one_of_mem S.2 ((hS y).mpr hy)
+    exact Multiset.count_eq_one_of_mem S.nodup ((hS y).mpr hy)
   let n : ℤ := L.d.natDegree
   let m := n + q.natDegree - 1
   have hn : 0 ≤ n := by omega
@@ -687,7 +687,7 @@ theorem irregularity_le (S : Finset k) (hS : ∀ y, y ∈ S ↔ L.d.eval y = 0)
     have he : algebraMap k[X] A q * A.δ b = a := by
       rw [hb, ← mul_assoc, ← hu.unit_spec]
       simp [g]
-    exact ⟨⟨b,(smul_delta_mem_iff hq hz hn).mp (by rw [Algebra.smul_def, he]; exact a.2)⟩,
+    exact ⟨⟨b,(smul_delta_mem_iff hq hz hn).mp (by rw [Algebra.smul_def, he]; exact a.property)⟩,
       Subtype.ext he⟩
   have := A.finite_W n
   have := A.finite_W m

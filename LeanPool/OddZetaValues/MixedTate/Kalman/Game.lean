@@ -192,7 +192,7 @@ lemma act_layer (g : GK K) : V.layer j ≤ (V.layer j).comap (V.act g) := by
 /-- Represent the orbit directions up to the next layer. -/
 lemma representatives :
     ∃ r : Fin N → GK K, ∀ g : GK K, ∃ i, V.dir j g - V.dir j (r i) ∈ V.layer (j+1) := by
-  obtain ⟨f, hf⟩ := card_color p.2.pos (V.layer j)
+  obtain ⟨f, hf⟩ := card_color p.property.pos (V.layer j)
   let x (g : GK K) : V.layer j := ⟨_, V.layer_mem j g⟩
   let c := f ∘ x
   refine ⟨invFun c, fun g => ⟨c g, ?_⟩⟩
@@ -359,7 +359,7 @@ public theorem ReachLaw.assemblyStep : ReachLaw := by
   have mass : Real.exp (-((s:ℝ)^2)) ≤
       ((↑(p.val ^ Fintype.card ι) : ℝ) * Module.finrank ℚ K)⁻¹ := by
     have hd : 0 < Module.finrank ℚ K := Module.finrank_pos
-    have := p.2.pos
+    have := p.property.pos
     rw [Real.exp_neg]
     apply inv_anti₀ (by positivity)
     refine depth_bound (k := 1) hp (by omega) ((Nat.cast_le.mpr hdeg).trans ?_)

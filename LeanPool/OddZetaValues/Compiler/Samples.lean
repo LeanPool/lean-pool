@@ -144,9 +144,15 @@ theorem Recovers.map (r : Recovers d h W x)
     Recovers d h (f ∘ W) (f x) := by
   obtain ⟨a, ha, he⟩ := r
   refine ⟨a, ha, fun p hp => ?_⟩
-  have e (z) : eval z (bind₁ g p) = eval (f z) p := by
+  have e (z) : eval z (aeval g p) = eval (f z) p := by
     calc
-      _ = eval (fun i => eval z (g i)) p := eval₂Hom_bind₁ ..
+      _ = eval (fun i => eval z (g i)) p := by
+        have hcomp : (eval z).comp (algebraMap ℂ (MvPolynomial B ℂ)) = RingHom.id ℂ := by
+          ext c
+          simp
+        have hm := MvPolynomial.map_aeval g (eval z) p
+        rw [hcomp] at hm
+        simpa only [MvPolynomial.eval, RingHom.id_comp] using hm
       _ = _ := by rw [show (fun i => eval z (g i)) = f z from funext (hf z)]
   rw [← e, he _ ((totalDegree_bind₁_le hd p).trans (by simpa using hp))]
   simp only [e, Function.comp_apply]
@@ -388,7 +394,8 @@ theorem covered_of_rank [Finite B] [Fintype G] [Fintype A]
     (cover : ∀ i, ∃ j x, W i = M j *ᵥ x + c j) :
     Covered d g W := by
   let := Fintype.ofFinite B
-  apply covered_of_submodules (fun j => (M j).mulVecLin.range) c h count
+  apply covered_of_submodules (fun j => (M j).mulVecLin.range) c
+    (fun j => by simpa [Matrix.finrank_range_mulVecLin] using h j) count
   intro i
   obtain ⟨j, x, hx⟩ := cover i
   exact ⟨j, x, (sub_eq_iff_eq_add.mpr hx).symm⟩

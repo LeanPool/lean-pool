@@ -33,12 +33,12 @@ variable {k : Type} [Field k] {L : Line k} {A T : Cover L}
 /-- Pull back a point, recording that it lies in the same fiber. -/
 def pullFiber (f : A →ₐ[L.R] T) {K : Type*} [CommRing K] {ι : k →+* K} {x : K}
     (p : T.Fiber ι x) : A.Fiber ι x :=
-  ⟨pull f p.1, (z_pull ..).trans p.2⟩
+  ⟨pull f p.val, (z_pull ..).trans p.property⟩
 
 @[simp]
 theorem pullFiber_apply (f : A →ₐ[L.R] T) {K : Type*} [CommRing K]
     {ι : k →+* K} {x : K} (p : T.Fiber ι x) (a : A) :
-    (pullFiber f p).1 a = p.1 (f a) := rfl
+    (pullFiber f p).val a = p.val (f a) := rfl
 
 /--
 The condition `∀ {K : Type} [Field K] [IsAlgClosed K] {ι : k →+* K} {x : K} (p : T.Fiber ι x),

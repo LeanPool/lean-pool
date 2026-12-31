@@ -111,7 +111,7 @@ theorem isOpenMap_base (a : TopSheets A) : IsOpenMap (base (a := a)) := by
   obtain ⟨U, s, x, rfl⟩ := z.exists_sec
   exact ⟨Subtype.val '' (a.graph s ⁻¹' W), by
       rintro _ ⟨y, hy, rfl⟩; exact ⟨_, hy, rfl⟩,
-    U.isOpen.isOpenMap_subtype_val _ (isOpen_iff.mp ho _ s), x, hz, rfl⟩
+    U.isOpen.isOpenMap_subtypeVal _ (isOpen_iff.mp ho _ s), x, hz, rfl⟩
 
 theorem isLocalHomeomorph_base (a : TopSheets A) : IsLocalHomeomorph (base (a := a)) := by
   refine isLocalHomeomorph_iff_isOpenEmbedding_restrict.mpr fun z => ?_
@@ -119,7 +119,7 @@ theorem isLocalHomeomorph_base (a : TopSheets A) : IsLocalHomeomorph (base (a :=
   have ho := s.good.isOpen_range_graph
   refine ⟨_, ho.mem_nhds hz,
     .of_continuous_injective_isOpenMap ((continuous_base a).comp continuous_subtypeVal) ?_
-      ((isOpenMap_base a).comp ho.isOpenMap_subtype_val)⟩
+      ((isOpenMap_base a).comp ho.isOpenMap_subtypeVal)⟩
   rintro ⟨_, x, rfl⟩ ⟨_, y, rfl⟩ h
   obtain rfl : x = y := Subtype.ext h
   rfl
@@ -160,7 +160,7 @@ def ofLift (hp : IsLocalHomeomorph p) (f : C(X, Y))
   local_eq {U s t} hs ht x hx h := by
     have ho := hp.isLocallyInjective.isOpen_eqLocus hs ht
       (funext fun y => (e y _).property.trans (e y _).property.symm)
-    let V : Opens X := ⟨_, U.isOpen.isOpenMap_subtype_val _ ho⟩
+    let V : Opens X := ⟨_, U.isOpen.isOpenMap_subtypeVal _ ho⟩
     have hV : V ≤ U := by
       rintro _ ⟨z, -, rfl⟩
       exact z.property

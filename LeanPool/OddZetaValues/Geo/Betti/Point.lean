@@ -52,18 +52,18 @@ instance : Subsingleton (simplex 0) :=
 variable {x y : X}
 
 /-- Path to 1-simplex. -/
-def edge (p : Path x y) : C(simplex 1, X) := p.toContinuousMap.comp interval
+def edge (p : Path x y) : C(simplex 1, X) := p.toContinuousMap.comp interval.toContinuousMap
 
 @[simp] lemma edge_apply (p : Path x y) z : edge p z = p (interval z) := rfl
-lemma edge_source (p : Path x y) : edge p (vertex 0) = x := p.source
-lemma edge_target (p : Path x y) : edge p (vertex 1) = y := p.target
+lemma edge_source (p : Path x y) : edge p (vertex 0) = x := by simp [edge]
+lemma edge_target (p : Path x y) : edge p (vertex 1) = y := by simp [edge]
 
 lemma edge_map (f : C(X, Y)) (p : Path x y) :
     edge (p.map f.continuous) = f.comp (edge p) := rfl
 
 /-- 1-simplex to path. -/
 def toPath (s : C(simplex 1, X)) : Path (s (vertex 0)) (s (vertex 1)) where
-  toContinuousMap := s.comp interval.symm
+  toContinuousMap := s.comp interval.symm.toContinuousMap
   source' := congrArg s interval_symm_zero
   target' := congrArg s interval_symm_one
 

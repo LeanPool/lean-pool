@@ -161,7 +161,7 @@ lemma ready_of_runs {Q : Prop} (l : ℕ)
        ∀ {J : Type} [DecidableEq J] [Fintype J] {ρ : AGL ι ℂ →* Matrix J J ℂ}
          {d m : ℕ}, Scale n d A c m → D.threshold ≤ m → SmallRep d ρ →
          ∀ e : Engine V D ρ p A m (budget n d A c m),
-           e.Shifts l (fun a => a.1)) :
+           e.Shifts l (fun a => a.val)) :
     V.Ready Q := by
   intro k
   let p := l + k + 1

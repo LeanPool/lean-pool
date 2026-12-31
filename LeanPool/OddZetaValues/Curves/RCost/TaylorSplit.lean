@@ -29,11 +29,11 @@ variable {R : Type} [CommRing R] {σ : k →+* R} {z : R}
 variable {I : Type} [Fintype I]
 
 /--
-The `Cover` construction `fiberTaylor` with data `⟨A.taylor p.1, by change A.taylor p.1 A.t = _; rw
-[A.taylor_t, p.2]⟩`.
+The `Cover` construction `fiberTaylor` uses `A.taylor p.val` and the fiber
+condition from `A.taylor_t`.
 -/
 def fiberTaylor (p : A.Fiber σ z) : A.Fiber (C.comp σ) (C z + X) :=
-  ⟨A.taylor p.1, by change A.taylor p.1 A.t = _; rw [A.taylor_t, p.2]⟩
+  ⟨A.taylor p.val, by change A.taylor p.val A.t = _; rw [A.taylor_t, p.property]⟩
 
 namespace IsSplitting
 variable {x : I → A.Fiber σ z} (h : A.IsSplitting x)
@@ -71,7 +71,7 @@ include h
 theorem tracePoly_taylor (F : A.Frame ι)
     {u : A} (hu : u ∈ A.reg) :
     (Polynomial.taylor z ((A.tracePoly u).map σ) : R⟦X⟧) =
-      ∑ i, A.taylor (x i).1 u := by
+      ∑ i, A.taylor (x i).val u := by
   rw [coe_taylor_map]
   exact h.taylor.eval₂_tracePoly F hu
 
@@ -79,7 +79,7 @@ theorem tracePoly_taylor (F : A.Frame ι)
 theorem trace_taylor_poly {u : A} {f : k[X]}
     (hf : algebraMap k[X] L.R f = Algebra.trace L.R A u) :
     (Polynomial.taylor z (f.map σ) : R⟦X⟧) =
-      ∑ i, A.taylor (x i).1 u := by
+      ∑ i, A.taylor (x i).val u := by
   have := h.taylor.trace u
   rw [← hf, L.sol_poly, L.eval_t, ← coe_taylor_map] at this
   exact this
@@ -87,7 +87,7 @@ theorem trace_taylor_poly {u : A} {f : k[X]}
 theorem coordPoly_taylor (F : A.Frame ι)
     {u : A} (hu : u ∈ A.reg) (j : ι) :
     (Polynomial.taylor z ((F.coordPoly j u).map σ) : R⟦X⟧) =
-      ∑ i, A.taylor (x i).1 u * A.taylor (x i).1 (A.traceDual F.toBasis j) := by
+      ∑ i, A.taylor (x i).val u * A.taylor (x i).val (A.traceDual F.toBasis j) := by
   simp_rw [← map_mul]
   apply h.trace_taylor_poly
   rw [A.trace_traceDual, F.algebraMap_coordPoly hu]

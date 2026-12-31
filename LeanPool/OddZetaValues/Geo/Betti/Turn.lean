@@ -223,7 +223,7 @@ def windEquiv (x : ℂˣ) : Additive (FundamentalGroup ℂˣ x) ≃+ ℤ :=
       exact congrArg FundamentalGroup.fromPath (Quotient.sound (homotopic_iff_wind.mpr h))
     · intro n
       let p := ofLog x x (n * τ)
-        (by rw [Complex.exp_intCast_mul_two_pi_mul_I,div_self x.ne_zero])
+        (by rw [Complex.exp_int_mul_two_pi_mul_I,div_self x.ne_zero])
       exact ⟨loopClass p,wind_eq _ _ (logDelta_ofLog ..)⟩)
 
 @[simp] lemma windEquiv_loopClass (p : Path x x) : windEquiv x (loopClass p) = wind p := rfl

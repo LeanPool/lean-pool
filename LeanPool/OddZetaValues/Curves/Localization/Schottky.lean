@@ -9,6 +9,7 @@ module
 
 public import Mathlib.Analysis.Complex.Trigonometric
 public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.Calculus.Deriv.Inverse
 import Mathlib.Analysis.Calculus.MeanValue
@@ -99,7 +100,8 @@ private theorem local_bloch (hr : 0 < r) (hf : DifferentiableOn ℂ f (ball c r)
   have de : 2 * g x * deriv g x = deriv f x := by
     have hfg : (fun z => f z - a) =ᶠ[𝓝 x] g ^ 2 :=
       eventually_of_mem hU fun z hz => (ge z hz).symm
-    simpa using (((gd.differentiableAt hU).hasDerivAt.pow 2).congr_of_eventuallyEq hfg).unique
+    have hgpow := HasDerivAt.pow (gd.differentiableAt hU).hasDerivAt 2
+    simpa using (hgpow.congr_of_eventuallyEq hfg).unique
       ((hf.differentiableAt hU).hasDerivAt.sub_const a)
   have hbound : ‖deriv g x‖ * s ≤ √((21 / 10) * (M * s)) := by
     rw [← le_div_iff₀ hs]
@@ -283,7 +285,7 @@ public theorem schottky {s : ℝ} (hs : 0 ≤ s) (hsr : s < r)
   have hn : ∀ x ∈ ball c r, ∀ m : ℤ, g x / τ ≠ m := by
     intro x hx m e
     apply h1 x hx
-    rw [← ge x hx, (div_eq_iff ht).mp e, Complex.exp_intCast_mul_two_pi_mul_I]
+    rw [← ge x hx, (div_eq_iff ht).mp e, Complex.exp_int_mul_two_pi_mul_I]
   rw [← ge z (closedBall_subset_ball hsr hz), Complex.norm_exp, Real.log_exp, ← gc]
   refine (Complex.abs_re_le_norm _).trans ?_
   have bd := omit_int_bound hs hsr (gd.div_const τ) hn hz

@@ -470,7 +470,7 @@ lemma pull_surjective (f : C(X, Y)) (hf : Function.Injective f) :
 lemma pull_bijective (f : C(X, Y)) (hf : IsHomeomorph f) :
     Function.Bijective ((pull A f).f i) := by
   refine ⟨?_, pull_surjective _ hf.bijective.1⟩
-  let g : C(Y, X) := (hf.homeomorph f).symm
+  let g : C(Y, X) := (hf.homeomorph f).symm.toContinuousMap
   have h : f.comp g = ContinuousMap.id Y :=
     ContinuousMap.ext fun y => (hf.homeomorph f).apply_symm_apply y
   intro x y e

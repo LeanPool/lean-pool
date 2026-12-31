@@ -105,7 +105,7 @@ lemma mk' (w : ∀ x, j (f x) = q (g x))
 lemma pullback (cj : Continuous j) (cq : Continuous q) :
     TopCart (fun x : {p : Y × Z // j p.1 = q p.2} ↦ x.val.1)
       (fun x ↦ x.val.2) j q :=
-  ⟨fun x ↦ x.2, IsEmbedding.subtypeVal,
+  ⟨fun x ↦ x.property, IsEmbedding.subtypeVal,
     fun y z e ↦ ⟨⟨(y, z), e⟩, rfl, rfl⟩, cj, cq⟩
 
 lemma of_isEmbedding (ef : IsEmbedding f) (eq : IsEmbedding q) (cj : Continuous j)

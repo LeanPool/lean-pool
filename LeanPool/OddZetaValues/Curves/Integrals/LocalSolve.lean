@@ -113,7 +113,7 @@ theorem graph_isOpenMap (hU : IsOpen U) (hf : ∀ y ∈ U, P.ok f y) :
     IsOpenMap (fun x : U => P.graph f x) := by
   intro V hV
   rw [← image_image]
-  exact P.graph_open (hU.isOpenMap_subtype_val V hV)
+  exact P.graph_open (hU.isOpenMap_subtypeVal V hV)
     (by rintro _ ⟨x, _, rfl⟩; exact hf x x.property)
 
 private lemma isOpenMap_pair {A B C : Type*} [TopologicalSpace A] [TopologicalSpace B]

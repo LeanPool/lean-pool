@@ -82,7 +82,8 @@ lemma error (hr' : exp (-s) ≤ r) (ht : 0 ≤ t) (hst : s ≤ t)
     ((mul_le_of_le_one_left (by positivity) (IsUltrametricDist.norm_natCast_le_one _ _)).trans
       (pow_le_pow_left₀ (norm_nonneg _) hxt _)) (coeff_le hr' hf _)
         (norm_nonneg _) (by positivity))
-  rw [← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp, Nat.cast_sub (by omega), Nat.cast_add]
+  rw [← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp]
+  rw [Nat.cast_sub (by omega), Nat.cast_add]
   have : (i.val : ℝ) ≤ m := by exact_mod_cast i.isLt.le
   nlinarith
 
