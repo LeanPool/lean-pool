@@ -13,9 +13,9 @@ public import LeanPool.C19Core.Extensions.CoarseGraining
 public import LeanPool.C19Core.RestoringEnergySelection
 meta import LeanPoolLinters.Challenge
 
-open scoped BigOperators
-
 /-! # Main theorem statements -/
+
+open scoped BigOperators
 
 challenge_pair
 
