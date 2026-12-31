@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A quantitative Beurling-Helson theorem at every power
+  description: Proves a lower bound for the Wiener norm of each sufficiently large integer
+    power of a continuous unimodular circle function whose phase is not affine. The bound
+    is an eighth root of a logarithm of the power, up to an iterated logarithm.
+    It follows from an explicit bound on how far the argument of a unimodular Fourier-Stieltjes
+    transform on the real line is from affine. The project also treats transforms
+    of modulus close to one and functions on compact connected abelian groups.
+  authors:
+  - John Tripodo
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 42A20
+  - 43A25
+  - 43A10
+sources:
+- title: A Quantitative Beurling-Helson Theorem at Every Power
+  id: https://github.com/jjtripodo-lgtm/beurling-helson-every-power-lean/tree/5e4580500fd421590f17ee432c80c4df34099a7c
+  authors:
+  - John Tripodo
+  relationship: other
+  note: Pinned Lean source repository and theorem map.
+- title: Absolutely convergent Fourier series. An improvement of the Beurling-Helson
+    theorem
+  id: arXiv:1112.4892
+  relationship: background
+- title: The quantitative Beurling-Helson Theorem
+  id: arXiv:2604.07324
+  relationship: background
+- title: Inverses, logarithms, and idempotents in M(G)
+  id: doi:10.1216/RMJ-1972-2-2-183
+  relationship: background
+- title: Unitary measures on LCA groups
+  id: doi:10.1090/S0002-9947-1974-0358219-3
+  relationship: background
+- title: A proof of Kahane's conjecture in the Wiener algebra
+  id: arXiv:2610.14981
+  relationship: background
+related_formalizations:
+- name: jjtripodo-lgtm/beurling-helson-every-power-lean
+  id: https://github.com/jjtripodo-lgtm/beurling-helson-every-power-lean/tree/5e4580500fd421590f17ee432c80c4df34099a7c
+  relationship: adapts
+  note: 'Source revision recorded on import: 5e4580500fd421590f17ee432c80c4df34099a7c.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FourierBank.FourierChallenge.theorem1
+  - declaration: FourierBank.FourierChallenge.corollary2
+  - declaration: FourierBank.FourierChallenge.theorem11
+  - declaration: FourierBank.FourierChallenge.corollary12
+automation:
+  methods:
+  - method: agent
+  notes: AI systems assisted the mathematical research, the formalization and the
+    manuscript under John Tripodo's direction. Lean Pool records the proofs as predominantly
+    AI-generated.
+fidelity:
+  divergences: The absolute constants are fixed explicitly. The compact near-unit
+    theorem proves a pairwise logarithmic bound, and the compact power theorem uses
+    an attained oscillation of the phase. The circle bound takes the lift as an argument
+    and uses extended norms, so divergent coefficient sums are allowed.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
