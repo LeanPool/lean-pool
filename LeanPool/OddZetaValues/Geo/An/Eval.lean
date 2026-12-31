@@ -350,26 +350,26 @@ The `Hom` construction `anSupport` with data `⟨fun x => x.1.support, pt.contin
 continuous_subtypeVal⟩`.
 -/
 def anSupport (π : X ⟶ S) (s : S.pt ℂ) : C(π.An s, X) :=
-  ⟨fun x => x.1.support, pt.continuous_support.comp continuous_subtypeVal⟩
+  ⟨fun x => x.val.support, pt.continuous_support.comp continuous_subtypeVal⟩
 
-theorem regAt_eval {x : π.An s} {v : X.Raw} (h : X.RegAt x.1.support v) :
-    PA k (fun y : π.An s => y.1.eval v) x :=
+theorem regAt_eval {x : π.An s} {v : X.Raw} (h : X.RegAt x.val.support v) :
+    PA k (fun y : π.An s => y.val.eval v) x :=
   (pt.regAt_eval h).comp regAt_subtype_val
 
 theorem regAt_an_iff {u : T → π.An s} : PA k u t ↔
-    ∀ᶠ z in 𝓝 t, ContinuousAt (fun w => (u w).1.support) z ∧
-      ∀ v : X.Raw, X.RegAt (u z).1.support v → PA k (fun w => (u w).1.eval v) z :=
+    ∀ᶠ z in 𝓝 t, ContinuousAt (fun w => (u w).val.support) z ∧
+      ∀ v : X.Raw, X.RegAt (u z).val.support v → PA k (fun w => (u w).val.eval v) z :=
   regAt_subtype.trans pt.regAt_iff
 
 theorem tendsto_an_iff {I : Type*} {l : Filter I} {u : I → π.An s} {x : π.An s} :
     Tendsto u l (𝓝 x) ↔
-      Tendsto (fun i => (u i).1.support) l (𝓝 x.1.support) ∧
-      ∀ v : X.Raw, X.RegAt x.1.support v →
-        Tendsto (fun i => (u i).1.eval v) l (𝓝 (x.1.eval v)) :=
+      Tendsto (fun i => (u i).val.support) l (𝓝 x.val.support) ∧
+      ∀ v : X.Raw, X.RegAt x.val.support v →
+        Tendsto (fun i => (u i).val.eval v) l (𝓝 (x.val.eval v)) :=
   IsEmbedding.subtypeVal.tendsto_nhds_iff.trans pt.tendsto_iff
 
 theorem support_an (w : f ≫ π' = π) (x : π.An s) :
-    (f.an w x).1.support = f x.1.support := rfl
+    (f.an w x).val.support = f x.val.support := rfl
 
 theorem isEmbedding_an [IsPreimmersion f] (w : f ≫ π' = π) :
     IsEmbedding (f.an (s := s) w) :=
@@ -388,8 +388,8 @@ theorem range_an_support [SurjectiveOnStalks f] (w : f ≫ π' = π) :
   · rintro ⟨x,rfl⟩
     exact ⟨_,rfl⟩
   · intro hy
-    obtain ⟨x,hx⟩ : y.1 ∈ Set.range f.pt := by rw [f.range_pt_support]; exact hy
-    exact ⟨⟨x, by rw [← w,pt.pt_comp,hx,y.2]⟩,Subtype.ext hx⟩
+    obtain ⟨x,hx⟩ : y.val ∈ Set.range f.pt := by rw [f.range_pt_support]; exact hy
+    exact ⟨⟨x, by rw [← w,pt.pt_comp,hx,y.property]⟩,Subtype.ext hx⟩
 
 theorem isOpenEmbedding_an [IsOpenImmersion f] (w : f ≫ π' = π) :
     IsOpenEmbedding (f.an (s := s) w) :=
@@ -503,7 +503,7 @@ private lemma holPair_affine {A : Type} [CommRing A]
   let p := prod.lift (Sp.map a ≫ f) (Sp.map b ≫ g)
   let φ (z : V) := (Pi.evalRingHom _ z).comp H.val.toRingHom
   have hφ : HolAt (fun z => Sp.pt (φ z)) w :=
-    Sp.regAt_pt_iff.mpr (regAt_pi'.mpr (Eventually.of_forall fun z q => q.2 z))
+    Sp.regAt_pt_iff.mpr (regAt_pi'.mpr (Eventually.of_forall fun z q => q.property z))
   apply ((p.regAt_pt _).comp hφ).congr (Eventually.of_forall fun z => ?_)
   rw [Function.comp_apply, ← prodPair_eq (p.pt _)]
   unfold p
@@ -609,18 +609,18 @@ theorem _root_.CategoryTheory.IsPullback.regAt_anSq_iff {u : T → b.An y} :
     PA k (a.anSq g h.w e ∘ u) t ↔ PA k u t := by
   rw [regAt_subtype, regAt_subtype, h.regAt_pt_iff]
   refine (and_iff_left ?_).symm
-  exact regAt_const.congr (.of_forall fun z => (u z).2.symm)
+  exact regAt_const.congr (.of_forall fun z => (u z).property.symm)
 
 theorem _root_.CategoryTheory.IsPullback.bijective_anSq :
     Function.Bijective (a.anSq g h.w e) := by
   constructor
   · intro x x' hx
     exact Subtype.ext (h.isEmbedding_pt.injective
-      (Prod.ext (congrArg Subtype.val hx) (x.2.trans x'.2.symm)))
+      (Prod.ext (congrArg Subtype.val hx) (x.property.trans x'.property.symm)))
   · intro x
-    have : (x.1,y) ∈ Set.range (fun z : P.pt ℂ => (a.pt z, b.pt z)) := by
+    have : (x.val,y) ∈ Set.range (fun z : P.pt ℂ => (a.pt z, b.pt z)) := by
       rw [h.range_pt]
-      exact x.2.trans e.symm
+      exact x.property.trans e.symm
     obtain ⟨z,hz⟩ := this
     exact ⟨⟨z,congrArg Prod.snd hz⟩,Subtype.ext (congrArg Prod.fst hz)⟩
 
@@ -666,14 +666,14 @@ theorem _root_.CategoryTheory.IsPullback.bijective_anProd :
   constructor
   · intro x x' hx
     exact Subtype.ext (h.isEmbedding_pt.injective
-      (congrArg (fun p => (p.1.1, p.2.1)) hx))
+      (congrArg (fun p => (p.1.val, p.2.val)) hx))
   · rintro ⟨x,y⟩
-    have : (x.1,y.1) ∈ Set.range (fun z : P.pt ℂ => (a.pt z, b.pt z)) := by
+    have : (x.val,y.val) ∈ Set.range (fun z : P.pt ℂ => (a.pt z, b.pt z)) := by
       rw [h.range_pt]
-      exact x.2.trans y.2.symm
+      exact x.property.trans y.property.symm
     obtain ⟨z,hz⟩ := this
-    have hx : a.pt z = x.1 := congrArg Prod.fst hz
-    exact ⟨⟨z,by rw [← w,pt.pt_comp,hx,x.2]⟩,
+    have hx : a.pt z = x.val := congrArg Prod.fst hz
+    exact ⟨⟨z,by rw [← w,pt.pt_comp,hx,x.property]⟩,
       Prod.ext (Subtype.ext hx) (Subtype.ext (congrArg Prod.snd hz))⟩
 
 /-- Products for relative analytification. -/
