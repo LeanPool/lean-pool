@@ -53,11 +53,11 @@ theorem faceCount_eq_card_filter {K : PreAbstractSimplicialComplex ι} (hK : K.f
 
 /-- Combinatorial Euler characteristic `χ(K) = ∑ᶠ σ : Face K, (-1)^(|σ| + 1)` of `K`. -/
 noncomputable def eulerChar (K : PreAbstractSimplicialComplex ι) : ℤ :=
-  ∑ᶠ σ : TauCeti.SetLike.Face K, (-1 : ℤ) ^ (σ.1.card + 1)
+  ∑ᶠ σ : TauCeti.SetLike.Face K, (-1 : ℤ) ^ (σ.val.card + 1)
 
 /-- Definitional equation for `PreAbstractSimplicialComplex.eulerChar`. -/
 theorem eulerChar_def (K : PreAbstractSimplicialComplex ι) :
-    K.eulerChar = ∑ᶠ σ : TauCeti.SetLike.Face K, (-1 : ℤ) ^ (σ.1.card + 1) := by rfl
+    K.eulerChar = ∑ᶠ σ : TauCeti.SetLike.Face K, (-1 : ℤ) ^ (σ.val.card + 1) := by rfl
 
 /-- For `K` with finitely many faces, `χ(K)` is the sum of `(-1)^(|σ| + 1)` over `hK.toFinset`. -/
 theorem eulerChar_eq_sum_toFinset {K : PreAbstractSimplicialComplex ι} (hK : K.faces.Finite) :
@@ -65,8 +65,8 @@ theorem eulerChar_eq_sum_toFinset {K : PreAbstractSimplicialComplex ι} (hK : K.
   have : Finite (TauCeti.SetLike.Face K) := hK
   let := Fintype.ofFinite (TauCeti.SetLike.Face K)
   rw [eulerChar_def, finsum_eq_sum_of_fintype]
-  exact Finset.sum_bij (fun (σ : TauCeti.SetLike.Face K) _ ↦ σ.1)
-    (fun σ _ ↦ hK.mem_toFinset.mpr σ.2) (fun _ _ _ _ h ↦ Subtype.ext h)
+  exact Finset.sum_bij (fun (σ : TauCeti.SetLike.Face K) _ ↦ σ.val)
+    (fun σ _ ↦ hK.mem_toFinset.mpr σ.property) (fun _ _ _ _ h ↦ Subtype.ext h)
     (fun σ hσ ↦ ⟨⟨σ, hK.mem_toFinset.mp hσ⟩, Finset.mem_univ _, rfl⟩) (fun _ _ ↦ rfl)
 
 end Definitions

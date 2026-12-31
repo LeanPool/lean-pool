@@ -1077,7 +1077,7 @@ private lemma affineIndependent_triple_of_crossProduct_ne_zero
 theorem affineIndependent_of_mem_steffenComplex_of_dist_eq_steffenEdgeLength
     {v : Fin 9 → EuclideanSpace ℝ (Fin 3)}
     (hdist : ∀ p ∈ steffenEdgePairs, dist (v p.1) (v p.2) = steffenEdgeLength p.1 p.2) :
-    ∀ σ ∈ steffenComplex, AffineIndependent ℝ (fun i : σ ↦ v i.1) := by
+    ∀ σ ∈ steffenComplex, AffineIndependent ℝ (fun i : σ ↦ v i.val) := by
   intro σ hσ
   obtain ⟨_, t, ht, hsub⟩ := mem_steffenComplex_iff.mp hσ
   obtain ⟨h12, h23⟩ := steffenTriangleTuples_sorted t ht
@@ -1086,8 +1086,8 @@ theorem affineIndependent_of_mem_steffenComplex_of_dist_eq_steffenEdgeLength
     affineIndependent_triple_of_crossProduct_ne_zero
       (crossProduct_ne_zero_of_dist_eq_steffenEdgeLength hdist t ht)
   let idx : σ → Fin 3 := fun x ↦
-    if x.1 = t.1 then 0 else if x.1 = t.2.1 then 1 else 2
-  have hidx_val : ∀ x : σ, ![t.1, t.2.1, t.2.2] (idx x) = x.1 := by
+    if x.val = t.1 then 0 else if x.val = t.2.1 then 1 else 2
+  have hidx_val : ∀ x : σ, ![t.1, t.2.1, t.2.2] (idx x) = x.val := by
     intro ⟨x, hx⟩
     have hxt := hsub hx
     simp only [Finset.mem_insert, Finset.mem_singleton] at hxt
@@ -1097,9 +1097,9 @@ theorem affineIndependent_of_mem_steffenComplex_of_dist_eq_steffenEdgeLength
     · simp [idx, h13.ne', h23.ne']
   have hinj : Function.Injective idx := fun x y hxy ↦
     Subtype.ext ((hidx_val x).symm.trans ((congrArg ![t.1, t.2.1, t.2.2] hxy).trans (hidx_val y)))
-  have hcomp : (fun i : σ ↦ v i.1) = ![v t.1, v t.2.1, v t.2.2] ∘ idx := by
+  have hcomp : (fun i : σ ↦ v i.val) = ![v t.1, v t.2.1, v t.2.2] ∘ idx := by
     ext x : 1
-    change v x.1 = ![v t.1, v t.2.1, v t.2.2] (idx x)
+    change v x.val = ![v t.1, v t.2.1, v t.2.2] (idx x)
     have h := congrArg v (hidx_val x)
     generalize hk : idx x = k
     rw [hk] at h
@@ -1109,7 +1109,7 @@ theorem affineIndependent_of_mem_steffenComplex_of_dist_eq_steffenEdgeLength
 
 /-- Every simplex `σ ∈ steffenComplex` has affinely independent vertices under `steffenVertex`. -/
 theorem steffenVertex_affineIndependent_of_mem_steffenComplex :
-    ∀ σ ∈ steffenComplex, AffineIndependent ℝ (fun i : σ ↦ steffenVertex i.1) :=
+    ∀ σ ∈ steffenComplex, AffineIndependent ℝ (fun i : σ ↦ steffenVertex i.val) :=
   affineIndependent_of_mem_steffenComplex_of_dist_eq_steffenEdgeLength
     dist_steffenVertex_of_mem_steffenEdgePairs
 

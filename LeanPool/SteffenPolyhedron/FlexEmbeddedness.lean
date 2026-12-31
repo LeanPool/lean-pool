@@ -92,8 +92,8 @@ private lemma continuousAt_tetDet3_steffenFlexVertex (a b c d : Fin 9) :
       tetDet3 (steffenFlexVertex t a) (steffenFlexVertex t b)
         (steffenFlexVertex t c) (steffenFlexVertex t d)) 0 := by
   let g : Set.Icc (-1 / 2 : ℝ) (1 / 2) → ℝ := fun s ↦
-    tetDet3 (steffenFlexVertex s.1 a) (steffenFlexVertex s.1 b)
-      (steffenFlexVertex s.1 c) (steffenFlexVertex s.1 d)
+    tetDet3 (steffenFlexVertex s.val a) (steffenFlexVertex s.val b)
+      (steffenFlexVertex s.val c) (steffenFlexVertex s.val d)
   have hg : Continuous g :=
     continuous_tetDet3
       (continuousOn_iff_continuous_domRestrict.mp (continuousOn_steffenFlexVertex a))
@@ -242,10 +242,10 @@ private lemma steffenFlexVertex_neg_eq_rotZLin (t : ℝ) (i : Fin 9) :
 
 private noncomputable def mapSteffenRealization (u : steffenComplex.Realization) :
     steffenComplex.Realization := by
-  let w : Fin 9 →₀ ℝ := u.1.equivMapDomain symmPerm
+  let w : Fin 9 →₀ ℝ := u.val.equivMapDomain symmPerm
   refine ⟨w, ?_⟩
   rw [AbstractSimplicialComplex.mem_realization_iff]
-  obtain ⟨σ, hσ, huσ⟩ := AbstractSimplicialComplex.mem_realization_iff.mp u.2
+  obtain ⟨σ, hσ, huσ⟩ := AbstractSimplicialComplex.mem_realization_iff.mp u.property
   simp only [Finset.coe_image, AbstractSimplicialComplex.mem_standardSimplex_iff] at huσ
   refine ⟨σ.map symmPerm.toEmbedding, symmPerm_mem_steffenComplex hσ, ?_⟩
   simp only [Finset.coe_image, AbstractSimplicialComplex.mem_standardSimplex_iff]
@@ -260,7 +260,8 @@ private noncomputable def mapSteffenRealization (u : steffenComplex.Realization)
 
 private lemma mapSteffenRealization_injective : Function.Injective mapSteffenRealization := by
   intro u₁ u₂ h
-  have h1 : (mapSteffenRealization u₁).1 = (mapSteffenRealization u₂).1 := congrArg Subtype.val h
+  have h1 : (mapSteffenRealization u₁).val = (mapSteffenRealization u₂).val :=
+    congrArg Subtype.val h
   apply Subtype.ext
   ext i
   have h2 := DFunLike.congr_fun h1 (symmPerm i)
@@ -270,7 +271,7 @@ private lemma steffenFlex_neg_eq_comp (t : ℝ) (u : steffenComplex.Realization)
     steffenFlex (-t) u = rotZLin (steffenFlex t (mapSteffenRealization u)) := by
   rw [steffenFlex_def, steffenFlex_def, steffenComplex.polyhedralMap_eq_sum,
     steffenComplex.polyhedralMap_eq_sum, map_sum]
-  refine (Equiv.sum_comp symmPerm fun i ↦ u.1 i • steffenFlexVertex (-t) i).symm.trans ?_
+  refine (Equiv.sum_comp symmPerm fun i ↦ u.val i • steffenFlexVertex (-t) i).symm.trans ?_
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   have hinv : symmPerm (symmPerm i) = i := by fin_cases i <;> rfl
   have hsymm : symmPerm.symm i = symmPerm i := by fin_cases i <;> rfl
@@ -540,6 +541,35 @@ private def FlexBranchBounds (B : FlexBranchBox) (t : ℝ) : Prop :=
   ((B.v6_1_lo : ℝ) ≤ steffenFlexV6 t 1 ∧ steffenFlexV6 t 1 ≤ B.v6_1_hi) ∧
   ((B.v6_2_lo : ℝ) ≤ steffenFlexV6 t 2 ∧ steffenFlexV6 t 2 ≤ B.v6_2_hi)
 
+private lemma flexBranchBox_wy_bounds (B : FlexBranchBox) (t : ℝ)
+    (hs : (B.s_lo : ℝ) ≤ Real.sin t ∧ Real.sin t ≤ B.s_hi)
+    (hwy_l : B.wy_lo ≤ -17 / 2 - (3 / 2) *
+      max ((5567764 / 1000000) * B.s_hi) ((5567765 / 1000000) * B.s_hi))
+    (hwy_u : -17 / 2 - (3 / 2) *
+      min ((5567764 / 1000000) * B.s_lo) ((5567765 / 1000000) * B.s_lo) ≤ B.wy_hi) :
+    (B.wy_lo : ℝ) ≤ steffenFlexWy t ∧ steffenFlexWy t ≤ B.wy_hi := by
+  obtain ⟨s31_l, s31_u⟩ := sqrt_31_rat_bounds
+  have h1 := Rat.cast_le (K := ℝ).mpr hwy_l
+  push_cast at h1
+  have h2 := Rat.cast_le (K := ℝ).mpr hwy_u
+  push_cast at h2
+  have hprod_hi : Real.sqrt 31 * Real.sin t ≤
+      max ((5567764 / 1000000 : ℝ) * B.s_hi) ((5567765 / 1000000 : ℝ) * B.s_hi) := by
+    rcases le_total 0 (Real.sin t) with hsn | hsn
+    · exact le_trans (mul_le_mul s31_u hs.2 hsn (by norm_num)) (le_max_right _ _)
+    · exact le_trans (le_trans (mul_le_mul_of_nonpos_right s31_l hsn)
+        (mul_le_mul_of_nonneg_left hs.2 (by norm_num))) (le_max_left _ _)
+  have hprod_lo :
+      min ((5567764 / 1000000 : ℝ) * B.s_lo) ((5567765 / 1000000 : ℝ) * B.s_lo) ≤
+        Real.sqrt 31 * Real.sin t := by
+    rcases le_total 0 (Real.sin t) with hsn | hsn
+    · exact le_trans (min_le_left _ _) (le_trans (mul_le_mul_of_nonneg_left hs.1 (by norm_num))
+        (mul_le_mul_of_nonneg_right s31_l hsn))
+    · exact le_trans (min_le_right _ _) (le_trans (mul_le_mul_of_nonneg_left hs.1 (by norm_num))
+        (mul_le_mul_of_nonpos_right s31_u hsn))
+  rw [steffenFlexWy_def]
+  exact ⟨by linarith only [h1, hprod_hi], by linarith only [h2, hprod_lo]⟩
+
 private lemma flexBranchBox_sound (B : FlexBranchBox) (t : ℝ)
     (hs : (B.s_lo : ℝ) ≤ Real.sin t ∧ Real.sin t ≤ B.s_hi)
     (hc : (B.c_lo : ℝ) ≤ Real.cos t ∧ Real.cos t ≤ B.c_hi)
@@ -600,33 +630,7 @@ private lemma flexBranchBox_sound (B : FlexBranchBox) (t : ℝ)
     FlexBranchBounds B t := by
   obtain ⟨s31_l, s31_u⟩ := sqrt_31_rat_bounds
   obtain ⟨s166_l, s166_u⟩ := sqrt_166_rat_bounds
-  have hwy : (B.wy_lo : ℝ) ≤ steffenFlexWy t ∧ steffenFlexWy t ≤ B.wy_hi := by
-    have h1 : (B.wy_lo : ℝ) ≤ -17 / 2 - (3 / 2) *
-        max ((5567764 / 1000000 : ℝ) * B.s_hi) ((5567765 / 1000000 : ℝ) * B.s_hi) := by
-      have h1' := Rat.cast_le (K := ℝ).mpr hwy_l
-      push_cast at h1'
-      exact h1'
-    have h2 : -17 / 2 - (3 / 2) *
-        min ((5567764 / 1000000 : ℝ) * B.s_lo) ((5567765 / 1000000 : ℝ) * B.s_lo) ≤ B.wy_hi := by
-      have h2' := Rat.cast_le (K := ℝ).mpr hwy_u
-      push_cast at h2'
-      exact h2'
-    have hprod_hi : Real.sqrt 31 * Real.sin t ≤
-        max ((5567764 / 1000000 : ℝ) * B.s_hi) ((5567765 / 1000000 : ℝ) * B.s_hi) := by
-      rcases le_total 0 (Real.sin t) with hsn | hsn
-      · exact le_trans (mul_le_mul s31_u hs.2 hsn (by norm_num)) (le_max_right _ _)
-      · exact le_trans (le_trans (mul_le_mul_of_nonpos_right s31_l hsn)
-          (mul_le_mul_of_nonneg_left hs.2 (by norm_num))) (le_max_left _ _)
-    have hprod_lo :
-        min ((5567764 / 1000000 : ℝ) * B.s_lo) ((5567765 / 1000000 : ℝ) * B.s_lo) ≤
-          Real.sqrt 31 * Real.sin t := by
-      rcases le_total 0 (Real.sin t) with hsn | hsn
-      · exact le_trans (min_le_left _ _) (le_trans (mul_le_mul_of_nonneg_left hs.1 (by norm_num))
-          (mul_le_mul_of_nonneg_right s31_l hsn))
-      · exact le_trans (min_le_right _ _) (le_trans (mul_le_mul_of_nonneg_left hs.1 (by norm_num))
-          (mul_le_mul_of_nonpos_right s31_u hsn))
-    rw [steffenFlexWy_def]
-    exact ⟨by linarith, by linarith⟩
+  have hwy := flexBranchBox_wy_bounds B t hs hwy_l hwy_u
   have hwz : (B.wz_lo : ℝ) ≤ steffenFlexWz t ∧ steffenFlexWz t ≤ B.wz_hi := by
     have h1 : (B.wz_lo : ℝ) ≤ (1 / 2) * (12884098 / 1000000) +
         (3 / 2) * (5567764 / 1000000) * B.c_lo := by

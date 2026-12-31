@@ -718,7 +718,7 @@ theorem dist_steffenFlexVertex_eq_steffenEdgeLength {t : ℝ}
 for all `t ∈ [-1/2, 1/2]`. -/
 theorem steffenFlexVertex_affineIndependent_of_mem_steffenComplex {t : ℝ}
     (ht : t ∈ Set.Icc (-1 / 2 : ℝ) (1 / 2)) :
-    ∀ σ ∈ steffenComplex, AffineIndependent ℝ (fun i : σ ↦ steffenFlexVertex t i.1) :=
+    ∀ σ ∈ steffenComplex, AffineIndependent ℝ (fun i : σ ↦ steffenFlexVertex t i.val) :=
   affineIndependent_of_mem_steffenComplex_of_dist_eq_steffenEdgeLength
     (dist_steffenFlexVertex_of_mem_steffenEdgePairs ht)
 

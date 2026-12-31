@@ -39,7 +39,7 @@ theorem AreCongruent.symm {X : Set E} {Y : Set F} (h : X.AreCongruent Y) : Y.Are
 
 theorem AreCongruent.of_isometry {X : Set E} {f : E → F}
     (hf : Isometry f) (hinj : Function.Injective f) : X.AreCongruent (f '' X) :=
-  ⟨Equiv.Set.image f X hinj, fun x₁ x₂ ↦ (hf x₁.1 x₂.1).symm⟩
+  ⟨Equiv.Set.image f X hinj, fun x₁ x₂ ↦ (hf x₁.val x₂.val).symm⟩
 
 end CongruenceSimilarity
 

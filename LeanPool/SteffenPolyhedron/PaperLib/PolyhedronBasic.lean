@@ -39,12 +39,12 @@ variable {ι : Type*} {d : ℕ}
 linearly in barycentric coordinates. -/
 noncomputable def polyhedralMap (K : AbstractSimplicialComplex ι)
     (v : ι → EuclideanSpace ℝ (Fin d)) (u : K.Realization) : EuclideanSpace ℝ (Fin d) :=
-  u.1.sum fun i r ↦ r • v i
+  u.val.sum fun i r ↦ r • v i
 
 /-- Definitional unfolding of `AbstractSimplicialComplex.polyhedralMap`. -/
 theorem polyhedralMap_def (K : AbstractSimplicialComplex ι)
     (v : ι → EuclideanSpace ℝ (Fin d)) (u : K.Realization) :
-    K.polyhedralMap v u = u.1.sum fun i r ↦ r • v i :=
+    K.polyhedralMap v u = u.val.sum fun i r ↦ r • v i :=
   rfl
 
 /-- Evaluating a barycentric polyhedral map at a vertex recovers the vertex position. -/
@@ -58,9 +58,9 @@ theorem polyhedralMap_vertex (K : AbstractSimplicialComplex ι)
 /-- On a finite vertex type, the barycentric polyhedral map is a finite sum over all vertices. -/
 theorem polyhedralMap_eq_sum [Fintype ι] (K : AbstractSimplicialComplex ι)
     (v : ι → EuclideanSpace ℝ (Fin d)) (u : K.Realization) :
-    K.polyhedralMap v u = ∑ i, u.1 i • v i := by
+    K.polyhedralMap v u = ∑ i, u.val i • v i := by
   rw [polyhedralMap_def]
-  exact Finsupp.sum_fintype u.1 (fun i r ↦ r • v i) (fun _ ↦ zero_smul ℝ _)
+  exact Finsupp.sum_fintype u.val (fun i r ↦ r • v i) (fun _ ↦ zero_smul ℝ _)
 
 /-- Every barycentric polyhedral map is continuous for the weak topology on `|K|`. -/
 theorem continuous_polyhedralMap (K : AbstractSimplicialComplex ι)
@@ -69,14 +69,14 @@ theorem continuous_polyhedralMap (K : AbstractSimplicialComplex ι)
   rw [continuous_iff_faceInclusion]
   intro σ
   have hcomp : K.polyhedralMap v ∘ K.faceInclusion σ =
-      fun x : StandardSimplex σ.1 ↦ ∑ i ∈ σ.1, x.1 i • v i := by
+      fun x : StandardSimplex σ.val ↦ ∑ i ∈ σ.val, x.val i • v i := by
     funext x
     rw [Function.comp_apply, polyhedralMap_def, K.faceInclusion_val]
     exact Finsupp.sum_of_support_subset _ (StandardSimplex.support_subset x)
       (fun i r ↦ r • v i) (fun _ _ ↦ zero_smul ℝ _)
   rw [hcomp]
-  refine continuous_finsetSum σ.1 fun i _ ↦ ?_
-  have hcoe : Continuous (fun x : StandardSimplex σ.1 ↦ (x.1 : ι → ℝ)) :=
+  refine continuous_finsetSum σ.val fun i _ ↦ ?_
+  have hcoe : Continuous (fun x : StandardSimplex σ.val ↦ (x.val : ι → ℝ)) :=
     continuous_induced_dom
   exact ((continuous_apply i).comp hcoe).smul continuous_const
 
@@ -88,12 +88,12 @@ theorem continuous_uncurry_polyhedralMap [Finite ι] {T : Type*} [TopologicalSpa
     Continuous (fun p : T × K.Realization ↦ K.polyhedralMap (V p.1) p.2) := by
   cases nonempty_fintype ι
   have heq : (fun p : T × K.Realization ↦ K.polyhedralMap (V p.1) p.2) =
-      fun p : T × K.Realization ↦ ∑ i : ι, p.2.1 i • V p.1 i := by
+      fun p : T × K.Realization ↦ ∑ i : ι, p.2.val i • V p.1 i := by
     funext p
     exact K.polyhedralMap_eq_sum (V p.1) p.2
   rw [heq]
   refine continuous_finsetSum Finset.univ fun i _ ↦ ?_
-  have hcoord : Continuous (fun p : T × K.Realization ↦ p.2.1 i) :=
+  have hcoord : Continuous (fun p : T × K.Realization ↦ p.2.val i) :=
     ((continuous_apply i).comp K.continuous_realization_coe).comp continuous_snd
   exact hcoord.smul ((hV i).comp continuous_fst)
 
@@ -105,13 +105,13 @@ variable {ι : Type*} {d : ℕ}
 
 /-- The closed simplex subset `Δ_σ ⊆ |K|` consisting of points supported in `σ`. -/
 def simplexSet (K : AbstractSimplicialComplex ι) (σ : Finset ι) : Set K.Realization :=
-  {u : K.Realization | (u.1.support : Set ι) ⊆ (σ : Set ι)}
+  {u : K.Realization | (u.val.support : Set ι) ⊆ (σ : Set ι)}
 
 /-- Membership in `K.simplexSet σ` means support containment in `σ`. -/
 @[simp, grind =]
 theorem mem_simplexSet_iff (K : AbstractSimplicialComplex ι) (σ : Finset ι)
     (u : K.Realization) :
-    u ∈ K.simplexSet σ ↔ (u.1.support : Set ι) ⊆ (σ : Set ι) :=
+    u ∈ K.simplexSet σ ↔ (u.val.support : Set ι) ⊆ (σ : Set ι) :=
   Iff.rfl
 
 /-- A barycentric polyhedral map sends each closed face `K.simplexSet σ` (`σ ∈ K`) onto the
@@ -136,7 +136,7 @@ theorem image_polyhedralMap_simplexSet (K : AbstractSimplicialComplex ι)
   constructor
   · rintro ⟨u, hu, rfl⟩
     rw [mem_simplexSet_iff, Finset.coe_subset] at hu
-    refine ⟨u.1, ?_, ?_⟩
+    refine ⟨u.val, ?_, ?_⟩
     · rw [mem_standardSimplex_iff]
       exact ⟨Realization.nonneg K u, Realization.sum_eq_one K u, hu⟩
     · simp [L, Finsupp.linearCombination_apply, polyhedralMap_def]
@@ -155,42 +155,42 @@ theorem image_polyhedralMap_simplexSet (K : AbstractSimplicialComplex ι)
 
 private lemma eq_of_polyhedralMap_eq_on_simplex {K : AbstractSimplicialComplex ι}
     {v : ι → EuclideanSpace ℝ (Fin d)} {σ : Finset ι}
-    (haff : AffineIndependent ℝ (fun i : σ ↦ v i.1))
-    {u : K.Realization} (hu : (u.1.support : Set ι) ⊆ (σ : Set ι))
+    (haff : AffineIndependent ℝ (fun i : σ ↦ v i.val))
+    {u : K.Realization} (hu : (u.val.support : Set ι) ⊆ (σ : Set ι))
     {w : ι →₀ ℝ} (hwsum : w.sum (fun _ r ↦ r) = 1) (hwsupp : (w.support : Set ι) ⊆ (σ : Set ι))
     (heq : K.polyhedralMap v u = w.sum fun i r ↦ r • v i) :
-    u.1 = w := by
+    u.val = w := by
   classical
   rw [Finset.coe_subset] at hu hwsupp
-  have husum : ∑ i : σ, u.1 i.1 = 1 := by
-    rw [Finset.sum_coe_sort σ (fun i ↦ u.1 i)]
-    exact (Finsupp.sum_of_support_subset u.1 hu _ (fun _ _ ↦ rfl)).symm.trans
+  have husum : ∑ i : σ, u.val i.val = 1 := by
+    rw [Finset.sum_coe_sort σ (fun i ↦ u.val i)]
+    exact (Finsupp.sum_of_support_subset u.val hu _ (fun _ _ ↦ rfl)).symm.trans
       (Realization.sum_eq_one K u)
-  have hwsum' : ∑ i : σ, w i.1 = 1 := by
+  have hwsum' : ∑ i : σ, w i.val = 1 := by
     rw [Finset.sum_coe_sort σ (fun i ↦ w i)]
     exact (Finsupp.sum_of_support_subset w hwsupp _ (fun _ _ ↦ rfl)).symm.trans hwsum
   have hcomb :
-      Finset.univ.affineCombination ℝ (fun i : σ ↦ v i.1) (fun i : σ ↦ u.1 i.1) =
-        Finset.univ.affineCombination ℝ (fun i : σ ↦ v i.1) (fun i : σ ↦ w i.1) := by
-    rw [Finset.univ.affineCombination_eq_linear_combination (fun i : σ ↦ v i.1)
-        (fun i : σ ↦ u.1 i.1) husum,
-      Finset.univ.affineCombination_eq_linear_combination (fun i : σ ↦ v i.1)
-        (fun i : σ ↦ w i.1) hwsum']
-    have h1 : ∑ i : σ, u.1 i.1 • v i.1 = K.polyhedralMap v u := by
-      rw [Finset.sum_coe_sort σ (fun i ↦ u.1 i • v i), polyhedralMap_def]
-      exact (Finsupp.sum_of_support_subset u.1 hu (fun i r ↦ r • v i)
+      Finset.univ.affineCombination ℝ (fun i : σ ↦ v i.val) (fun i : σ ↦ u.val i.val) =
+        Finset.univ.affineCombination ℝ (fun i : σ ↦ v i.val) (fun i : σ ↦ w i.val) := by
+    rw [Finset.univ.affineCombination_eq_linear_combination (fun i : σ ↦ v i.val)
+        (fun i : σ ↦ u.val i.val) husum,
+      Finset.univ.affineCombination_eq_linear_combination (fun i : σ ↦ v i.val)
+        (fun i : σ ↦ w i.val) hwsum']
+    have h1 : ∑ i : σ, u.val i.val • v i.val = K.polyhedralMap v u := by
+      rw [Finset.sum_coe_sort σ (fun i ↦ u.val i • v i), polyhedralMap_def]
+      exact (Finsupp.sum_of_support_subset u.val hu (fun i r ↦ r • v i)
         (fun _ _ ↦ zero_smul ℝ _)).symm
-    have h2 : ∑ i : σ, w i.1 • v i.1 = w.sum fun i r ↦ r • v i := by
+    have h2 : ∑ i : σ, w i.val • v i.val = w.sum fun i r ↦ r • v i := by
       rw [Finset.sum_coe_sort σ (fun i ↦ w i • v i)]
       exact (Finsupp.sum_of_support_subset w hwsupp (fun i r ↦ r • v i)
         (fun _ _ ↦ zero_smul ℝ _)).symm
     rw [h1, h2, heq]
-  have hcoord : ∀ i : σ, u.1 i.1 = w i.1 := fun i ↦
+  have hcoord : ∀ i : σ, u.val i.val = w i.val := fun i ↦
     (haff.affineCombination_eq_iff_eq husum hwsum').mp hcomb i (Finset.mem_univ i)
   ext i
   by_cases hi : i ∈ σ
   · exact hcoord ⟨i, hi⟩
-  · have h1 : u.1 i = 0 := Finsupp.notMem_support_iff.mp fun h ↦ hi (hu h)
+  · have h1 : u.val i = 0 := Finsupp.notMem_support_iff.mp fun h ↦ hi (hu h)
     have h2 : w i = 0 := Finsupp.notMem_support_iff.mp fun h ↦ hi (hwsupp h)
     rw [h1, h2]
 
@@ -198,7 +198,7 @@ private lemma eq_of_polyhedralMap_eq_on_simplex {K : AbstractSimplicialComplex �
 injective on `K.simplexSet σ`. -/
 theorem injOn_polyhedralMap_simplexSet (K : AbstractSimplicialComplex ι)
     {v : ι → EuclideanSpace ℝ (Fin d)} {σ : Finset ι}
-    (haff : AffineIndependent ℝ (fun i : σ ↦ v i.1)) :
+    (haff : AffineIndependent ℝ (fun i : σ ↦ v i.val)) :
     Set.InjOn (K.polyhedralMap v) (K.simplexSet σ) := by
   intro u₁ hu₁ u₂ hu₂ heq
   apply Subtype.ext
@@ -209,10 +209,10 @@ theorem injOn_polyhedralMap_simplexSet (K : AbstractSimplicialComplex ι)
 convex hull of a subface `τ ⊆ σ` only if `u` is supported in `τ`. -/
 theorem support_subset_of_polyhedralMap_mem_convexHull (K : AbstractSimplicialComplex ι)
     {v : ι → EuclideanSpace ℝ (Fin d)} {σ τ : Finset ι} (hτ : τ ⊆ σ)
-    (haff : AffineIndependent ℝ (fun i : σ ↦ v i.1)) {u : K.Realization}
+    (haff : AffineIndependent ℝ (fun i : σ ↦ v i.val)) {u : K.Realization}
     (hu : u ∈ K.simplexSet σ)
     (hmem : K.polyhedralMap v u ∈ convexHull ℝ (v '' (τ : Set ι))) :
-    (u.1.support : Set ι) ⊆ (τ : Set ι) := by
+    (u.val.support : Set ι) ⊆ (τ : Set ι) := by
   let L : (ι →₀ ℝ) →ₗ[ℝ] EuclideanSpace ℝ (Fin d) := Finsupp.linearCombination ℝ v
   have hL_single : ∀ i : ι, L (Finsupp.single i (1 : ℝ)) = v i := fun i ↦ by
     simp [L, Finsupp.linearCombination_single]
@@ -226,7 +226,7 @@ theorem support_subset_of_polyhedralMap_mem_convexHull (K : AbstractSimplicialCo
   rcases hw with ⟨_, hwsum, hwsupp⟩
   have hwsupp_σ : (w.support : Set ι) ⊆ (σ : Set ι) :=
     Set.Subset.trans (Finset.coe_subset.mpr hwsupp) (Finset.coe_subset.mpr hτ)
-  have huw : u.1 = w :=
+  have huw : u.val = w :=
     eq_of_polyhedralMap_eq_on_simplex haff hu hwsum hwsupp_σ (by
       rw [← hLw]
       simp [L, Finsupp.linearCombination_apply])
@@ -247,15 +247,15 @@ def IsPolyhedron {K : AbstractSimplicialComplex ι}
   Continuous f ∧
     ∀ σ : Face K,
       (∃ A : (ι →₀ ℝ) →ᵃ[ℝ] EuclideanSpace ℝ (Fin d),
-        ∀ x : StandardSimplex σ.1, f (K.faceInclusion σ x) = A x.1) ∧
-      AffineIndependent ℝ (fun i : σ.1 ↦ f (K.vertex i.1))
+        ∀ x : StandardSimplex σ.val, f (K.faceInclusion σ x) = A x.val) ∧
+      AffineIndependent ℝ (fun i : σ.val ↦ f (K.vertex i.val))
 
 /-- A map `f : |K| → ℝ^d` is a polyhedron if and only if its vertex images are affinely
 independent on every face and `f` equals the barycentric polyhedral map of its vertices. -/
 theorem isPolyhedron_iff_eq_polyhedralMap {K : AbstractSimplicialComplex ι}
     {f : K.Realization → EuclideanSpace ℝ (Fin d)} :
     K.IsPolyhedron f ↔
-      (∀ σ ∈ K, AffineIndependent ℝ (fun i : σ ↦ f (K.vertex i.1))) ∧
+      (∀ σ ∈ K, AffineIndependent ℝ (fun i : σ ↦ f (K.vertex i.val))) ∧
         f = K.polyhedralMap (fun i ↦ f (K.vertex i)) := by
   classical
   constructor
@@ -264,60 +264,60 @@ theorem isPolyhedron_iff_eq_polyhedralMap {K : AbstractSimplicialComplex ι}
     funext u
     let σ : Face K := K.carrier u
     rcases (hfaces σ).1 with ⟨A, hA⟩
-    have hvertex : ∀ i ∈ σ.1, A (Finsupp.single i (1 : ℝ)) = f (K.vertex i) := by
+    have hvertex : ∀ i ∈ σ.val, A (Finsupp.single i (1 : ℝ)) = f (K.vertex i) := by
       intro i hi
       have hmem : Finsupp.single i (1 : ℝ) ∈
-          convexHull ℝ (σ.1.image (fun w ↦ Finsupp.single w (1 : ℝ)) : Set (ι →₀ ℝ)) :=
+          convexHull ℝ (σ.val.image (fun w ↦ Finsupp.single w (1 : ℝ)) : Set (ι →₀ ℝ)) :=
         subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨i, hi, rfl⟩))
-      let xᵢ : StandardSimplex σ.1 := ⟨Finsupp.single i 1, hmem⟩
+      let xᵢ : StandardSimplex σ.val := ⟨Finsupp.single i 1, hmem⟩
       have hinc : K.faceInclusion σ xᵢ = K.vertex i := by
         apply Subtype.ext
         rw [K.faceInclusion_val, K.vertex_val]
       rw [← hA xᵢ, hinc]
-    let xᵤ : StandardSimplex σ.1 := ⟨u.1, K.mem_convexHull_carrier u⟩
+    let xᵤ : StandardSimplex σ.val := ⟨u.val, K.mem_convexHull_carrier u⟩
     have hincᵤ : K.faceInclusion σ xᵤ = u := Subtype.ext (K.faceInclusion_val σ xᵤ)
-    have hsupp : u.1.support ⊆ σ.1 := by
-      change u.1.support ⊆ (K.carrier u).1
+    have hsupp : u.val.support ⊆ σ.val := by
+      change u.val.support ⊆ (K.carrier u).val
       rw [K.carrier_val]
-    have hsum1 : ∑ i ∈ σ.1, u.1 i = 1 :=
-      (Finsupp.sum_of_support_subset u.1 hsupp _ (fun _ _ ↦ rfl)).symm.trans
+    have hsum1 : ∑ i ∈ σ.val, u.val i = 1 :=
+      (Finsupp.sum_of_support_subset u.val hsupp _ (fun _ _ ↦ rfl)).symm.trans
         (Realization.sum_eq_one K u)
     have hu_comb :
-        σ.1.affineCombination ℝ (fun i ↦ Finsupp.single i (1 : ℝ)) u.1 = u.1 := by
-      rw [σ.1.affineCombination_eq_linear_combination _ _ hsum1]
-      exact (Finsupp.sum_of_support_subset u.1 hsupp
+        σ.val.affineCombination ℝ (fun i ↦ Finsupp.single i (1 : ℝ)) u.val = u.val := by
+      rw [σ.val.affineCombination_eq_linear_combination _ _ hsum1]
+      exact (Finsupp.sum_of_support_subset u.val hsupp
         (fun i r ↦ r • Finsupp.single i (1 : ℝ))
         (fun _ _ ↦ zero_smul ℝ _)).symm.trans (by
-          simpa [Finsupp.sum, smul_eq_mul] using u.1.sum_single)
+          simpa [Finsupp.sum, smul_eq_mul] using u.val.sum_single)
     calc
       f u = f (K.faceInclusion σ xᵤ) := by rw [hincᵤ]
-      _ = A u.1 := hA xᵤ
-      _ = A (σ.1.affineCombination ℝ (fun i ↦ Finsupp.single i (1 : ℝ)) u.1) := by
+      _ = A u.val := hA xᵤ
+      _ = A (σ.val.affineCombination ℝ (fun i ↦ Finsupp.single i (1 : ℝ)) u.val) := by
         rw [hu_comb]
-      _ = σ.1.affineCombination ℝ (fun i ↦ A (Finsupp.single i (1 : ℝ))) u.1 :=
-        σ.1.map_affineCombination _ _ hsum1 A
-      _ = ∑ i ∈ σ.1, u.1 i • A (Finsupp.single i (1 : ℝ)) :=
-        σ.1.affineCombination_eq_linear_combination _ _ hsum1
-      _ = ∑ i ∈ σ.1, u.1 i • f (K.vertex i) := by
+      _ = σ.val.affineCombination ℝ (fun i ↦ A (Finsupp.single i (1 : ℝ))) u.val :=
+        σ.val.map_affineCombination _ _ hsum1 A
+      _ = ∑ i ∈ σ.val, u.val i • A (Finsupp.single i (1 : ℝ)) :=
+        σ.val.affineCombination_eq_linear_combination _ _ hsum1
+      _ = ∑ i ∈ σ.val, u.val i • f (K.vertex i) := by
         refine Finset.sum_congr rfl fun i hi ↦ ?_
         rw [hvertex i hi]
       _ = K.polyhedralMap (fun i ↦ f (K.vertex i)) u := by
         rw [polyhedralMap_def]
-        exact (Finsupp.sum_of_support_subset u.1 hsupp
+        exact (Finsupp.sum_of_support_subset u.val hsupp
           (fun i r ↦ r • f (K.vertex i)) (fun _ _ ↦ zero_smul ℝ _)).symm
   · rintro ⟨haff, hfeq⟩
     rw [hfeq]
     refine ⟨K.continuous_polyhedralMap _, fun σ ↦ ?_⟩
     refine ⟨⟨(Finsupp.linearCombination ℝ (fun i ↦ f (K.vertex i))).toAffineMap, fun x ↦ ?_⟩, ?_⟩
     · simp [polyhedralMap_def, Finsupp.linearCombination_apply]
-    · simpa only [polyhedralMap_vertex] using haff σ.1 σ.2
+    · simpa only [polyhedralMap_vertex] using haff σ.val σ.property
 
 /-- A barycentric polyhedral map `K.polyhedralMap v` is a polyhedron if and only if `v` is
 affinely independent on every face of `K`. -/
 theorem isPolyhedron_polyhedralMap_iff (K : AbstractSimplicialComplex ι)
     (v : ι → EuclideanSpace ℝ (Fin d)) :
     K.IsPolyhedron (K.polyhedralMap v) ↔
-      ∀ σ ∈ K, AffineIndependent ℝ (fun i : σ ↦ v i.1) := by
+      ∀ σ ∈ K, AffineIndependent ℝ (fun i : σ ↦ v i.val) := by
   rw [isPolyhedron_iff_eq_polyhedralMap]
   refine ⟨fun h ↦ ?_, fun h ↦ ⟨?_, ?_⟩⟩
   · simpa only [polyhedralMap_vertex] using h.1
@@ -353,13 +353,13 @@ theorem Set.AreCongruent.diam_eq {E F : Type*} [PseudoMetricSpace E] [PseudoMetr
       rcases h with ⟨e, he⟩
       refine Metric.ediam_le fun x₁ hx₁ x₂ hx₂ ↦ ?_
       rw [he ⟨x₁, hx₁⟩ ⟨x₂, hx₂⟩]
-      exact Metric.edist_le_ediam_of_mem (e ⟨x₁, hx₁⟩).2 (e ⟨x₂, hx₂⟩).2
+      exact Metric.edist_le_ediam_of_mem (e ⟨x₁, hx₁⟩).property (e ⟨x₂, hx₂⟩).property
     · have hsym := h.symm
       rw [Set.areCongruent_def] at hsym
       rcases hsym with ⟨e, he⟩
       refine Metric.ediam_le fun y₁ hy₁ y₂ hy₂ ↦ ?_
       rw [he ⟨y₁, hy₁⟩ ⟨y₂, hy₂⟩]
-      exact Metric.edist_le_ediam_of_mem (e ⟨y₁, hy₁⟩).2 (e ⟨y₂, hy₂⟩).2
+      exact Metric.edist_le_ediam_of_mem (e ⟨y₁, hy₁⟩).property (e ⟨y₂, hy₂⟩).property
   rw [Metric.diam, Metric.diam, hed]
 
 end CongruenceAndDiam
@@ -381,7 +381,7 @@ theorem areCongruent_image_polyhedralMap_simplexSet_of_dist_eq
   have hne : σ.Nonempty := (K.isRelLowerSet_faces hσ).1
   let : Nonempty σ := hne.to_subtype
   obtain ⟨Φ, hΦ⟩ := EuclideanGeometry.exists_affineIsometryEquiv_of_dist_eq
-    (fun i : σ ↦ v i.1) (fun i : σ ↦ w i.1) (fun i j ↦ hdist i.1 i.2 j.1 j.2)
+    (fun i : σ ↦ v i.val) (fun i : σ ↦ w i.val) (fun i j ↦ hdist i.val i.property j.val j.property)
   have hΦ_img : Φ.toAffineIsometry.toAffineMap '' (v '' (σ : Set ι)) = w '' (σ : Set ι) := by
     ext y
     constructor
@@ -404,7 +404,7 @@ theorem range_polyhedralMap_subset_convexHull (K : AbstractSimplicialComplex ι)
     (v : ι → EuclideanSpace ℝ (Fin d)) :
     Set.range (K.polyhedralMap v) ⊆ convexHull ℝ (Set.range v) := by
   rintro _ ⟨u, rfl⟩
-  have hmem : K.polyhedralMap v u ∈ convexHull ℝ (v '' (u.1.support : Set ι)) := by
+  have hmem : K.polyhedralMap v u ∈ convexHull ℝ (v '' (u.val.support : Set ι)) := by
     rw [← K.image_polyhedralMap_simplexSet v (support_mem K u)]
     exact Set.mem_image_of_mem _ (by simp)
   exact convexHull_mono (Set.image_subset_range v _) hmem
@@ -436,43 +436,43 @@ theorem diam_range_polyhedralMap_eq_sup' [Fintype ι] [Nonempty ι]
   have hle_M : ∀ M : ℝ, (∀ i j : ι, dist (v i) (v j) ≤ M) →
       ∀ u₁ u₂ : K.Realization, dist (K.polyhedralMap v u₁) (K.polyhedralMap v u₂) ≤ M := by
     intro M hM u₁ u₂
-    have hs₁ : ∑ i : ι, u₁.1 i = 1 := by
+    have hs₁ : ∑ i : ι, u₁.val i = 1 := by
       have h := Realization.sum_eq_one K u₁
       rwa [Finsupp.sum_fintype _ _ (fun _ ↦ rfl)] at h
-    have hs₂ : ∑ j : ι, u₂.1 j = 1 := by
+    have hs₂ : ∑ j : ι, u₂.val j = 1 := by
       have h := Realization.sum_eq_one K u₂
       rwa [Finsupp.sum_fintype _ _ (fun _ ↦ rfl)] at h
     have hdiff : K.polyhedralMap v u₁ - K.polyhedralMap v u₂ =
-        ∑ i : ι, ∑ j : ι, (u₁.1 i * u₂.1 j) • (v i - v j) := by
+        ∑ i : ι, ∑ j : ι, (u₁.val i * u₂.val j) • (v i - v j) := by
       rw [K.polyhedralMap_eq_sum, K.polyhedralMap_eq_sum]
       simp_rw [smul_sub, Finset.sum_sub_distrib]
-      have h1 : ∑ i : ι, ∑ j : ι, (u₁.1 i * u₂.1 j) • v i = ∑ i : ι, u₁.1 i • v i := by
+      have h1 : ∑ i : ι, ∑ j : ι, (u₁.val i * u₂.val j) • v i = ∑ i : ι, u₁.val i • v i := by
         refine Finset.sum_congr rfl fun i _ ↦ ?_
         simp_rw [mul_smul, ← Finset.smul_sum, ← Finset.sum_smul, hs₂, one_smul]
-      have h2 : ∑ i : ι, ∑ j : ι, (u₁.1 i * u₂.1 j) • v j = ∑ j : ι, u₂.1 j • v j := by
+      have h2 : ∑ i : ι, ∑ j : ι, (u₁.val i * u₂.val j) • v j = ∑ j : ι, u₂.val j • v j := by
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun j _ ↦ ?_
-        simp_rw [mul_comm (u₁.1 _), mul_smul, ← Finset.smul_sum, ← Finset.sum_smul, hs₁, one_smul]
+        simp_rw [mul_comm (u₁.val _), mul_smul, ← Finset.smul_sum, ← Finset.sum_smul, hs₁, one_smul]
       rw [h1, h2]
     rw [dist_eq_norm, hdiff]
-    have hle1 : ‖∑ i : ι, ∑ j : ι, (u₁.1 i * u₂.1 j) • (v i - v j)‖ ≤
-        ∑ i : ι, ‖∑ j : ι, (u₁.1 i * u₂.1 j) • (v i - v j)‖ := norm_sum_le _ _
-    have hle2 : ∑ i : ι, ‖∑ j : ι, (u₁.1 i * u₂.1 j) • (v i - v j)‖ ≤
-        ∑ i : ι, ∑ j : ι, ‖(u₁.1 i * u₂.1 j) • (v i - v j)‖ :=
+    have hle1 : ‖∑ i : ι, ∑ j : ι, (u₁.val i * u₂.val j) • (v i - v j)‖ ≤
+        ∑ i : ι, ‖∑ j : ι, (u₁.val i * u₂.val j) • (v i - v j)‖ := norm_sum_le _ _
+    have hle2 : ∑ i : ι, ‖∑ j : ι, (u₁.val i * u₂.val j) • (v i - v j)‖ ≤
+        ∑ i : ι, ∑ j : ι, ‖(u₁.val i * u₂.val j) • (v i - v j)‖ :=
       Finset.sum_le_sum fun i _ ↦ norm_sum_le _ _
-    have heq3 : ∑ i : ι, ∑ j : ι, ‖(u₁.1 i * u₂.1 j) • (v i - v j)‖ =
-        ∑ i : ι, ∑ j : ι, (u₁.1 i * u₂.1 j) * dist (v i) (v j) := by
+    have heq3 : ∑ i : ι, ∑ j : ι, ‖(u₁.val i * u₂.val j) • (v i - v j)‖ =
+        ∑ i : ι, ∑ j : ι, (u₁.val i * u₂.val j) * dist (v i) (v j) := by
       refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
       rw [norm_smul, Real.norm_of_nonneg
         (mul_nonneg (Realization.nonneg K u₁ i) (Realization.nonneg K u₂ j)),
         dist_eq_norm]
-    have hle4 : ∑ i : ι, ∑ j : ι, (u₁.1 i * u₂.1 j) * dist (v i) (v j) ≤
-        ∑ i : ι, ∑ j : ι, (u₁.1 i * u₂.1 j) * M := by
+    have hle4 : ∑ i : ι, ∑ j : ι, (u₁.val i * u₂.val j) * dist (v i) (v j) ≤
+        ∑ i : ι, ∑ j : ι, (u₁.val i * u₂.val j) * M := by
       refine Finset.sum_le_sum fun i _ ↦ Finset.sum_le_sum fun j _ ↦ ?_
       exact mul_le_mul_of_nonneg_left (hM i j)
         (mul_nonneg (Realization.nonneg K u₁ i) (Realization.nonneg K u₂ j))
-    have heq5 : ∑ i : ι, ∑ j : ι, (u₁.1 i * u₂.1 j) * M = M := by
-      have hsum_inner : ∀ i : ι, ∑ j : ι, (u₁.1 i * u₂.1 j) * M = u₁.1 i * M := by
+    have heq5 : ∑ i : ι, ∑ j : ι, (u₁.val i * u₂.val j) * M = M := by
+      have hsum_inner : ∀ i : ι, ∑ j : ι, (u₁.val i * u₂.val j) * M = u₁.val i * M := by
         intro i
         rw [← Finset.sum_mul, ← Finset.mul_sum, hs₂, mul_one]
       simp_rw [hsum_inner, ← Finset.sum_mul, hs₁, one_mul]
@@ -498,7 +498,7 @@ def IsFlexOf (K : AbstractSimplicialComplex ι)
     (f₀ : K.Realization → EuclideanSpace ℝ (Fin d)) (ε : ℝ)
     (F : ℝ → K.Realization → EuclideanSpace ℝ (Fin d)) : Prop :=
   0 < ε ∧ F 0 = f₀ ∧
-    Continuous (fun p : Set.Ioo (-ε) ε × K.Realization ↦ F p.1.1 p.2) ∧
+    Continuous (fun p : Set.Ioo (-ε) ε × K.Realization ↦ F p.1.val p.2) ∧
     (∀ t ∈ Set.Ioo (-ε) ε, K.IsPolyhedron (F t)) ∧
     (∀ t ∈ Set.Ioo (-ε) ε, t ≠ 0 → ∀ σ ∈ K,
       (F t '' K.simplexSet σ).AreCongruent (f₀ '' K.simplexSet σ)) ∧
@@ -518,7 +518,7 @@ theorem IsFlexOf.of_vertexFamily [Finite ι]
     (K : AbstractSimplicialComplex ι) {v₀ : ι → EuclideanSpace ℝ (Fin d)} {ε : ℝ}
     {V : ℝ → ι → EuclideanSpace ℝ (Fin d)} (hε : 0 < ε) (hV0 : V 0 = v₀)
     (hcont : ∀ i, ContinuousOn (fun t ↦ V t i) (Set.Ioo (-ε) ε))
-    (haff : ∀ t ∈ Set.Ioo (-ε) ε, ∀ σ ∈ K, AffineIndependent ℝ (fun i : σ ↦ V t i.1))
+    (haff : ∀ t ∈ Set.Ioo (-ε) ε, ∀ σ ∈ K, AffineIndependent ℝ (fun i : σ ↦ V t i.val))
     (hdist : ∀ t ∈ Set.Ioo (-ε) ε, ∀ σ ∈ K, ∀ i ∈ σ, ∀ j ∈ σ,
       dist (V t i) (V t j) = dist (v₀ i) (v₀ j))
     (hdiam : ∀ t ∈ Set.Ioo (-ε) ε, t ≠ 0 →
@@ -527,7 +527,7 @@ theorem IsFlexOf.of_vertexFamily [Finite ι]
     K.IsFlexOf (K.polyhedralMap v₀) ε (fun t ↦ K.polyhedralMap (V t)) := by
   refine ⟨hε, congrArg K.polyhedralMap hV0, ?_, ?_, ?_, ?_⟩
   · exact K.continuous_uncurry_polyhedralMap (T := Set.Ioo (-ε) ε)
-      (V := fun t : Set.Ioo (-ε) ε ↦ V t.1)
+      (V := fun t : Set.Ioo (-ε) ε ↦ V t.val)
       fun i ↦ continuousOn_iff_continuous_domRestrict.mp (hcont i)
   · intro t ht
     exact (K.isPolyhedron_polyhedralMap_iff (V t)).mpr (haff t ht)

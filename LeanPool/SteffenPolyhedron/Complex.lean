@@ -111,7 +111,7 @@ theorem steffenEdgePairs_def :
 
 /-- The natural-valued edge-length table, with zero for diagonals and nonedges. -/
 def steffenEdgeLengthNat (i j : Fin 9) : ℕ :=
-  match min i.1 j.1, max i.1 j.1 with
+  match min i.val j.val, max i.val j.val with
   | 0, 1 => 17
   | 0, 2 | 0, 3 | 1, 2 | 1, 3 => 12
   | 2, 4 | 3, 5 | 2, 6 | 3, 7 => 5
@@ -128,7 +128,7 @@ def steffenEdgeLength (i j : Fin 9) : ℝ :=
 /-- Explicit evaluation of `SteffenPolyhedron.steffenEdgeLength`. -/
 theorem steffenEdgeLength_def (i j : Fin 9) :
     steffenEdgeLength i j =
-      match min i.1 j.1, max i.1 j.1 with
+      match min i.val j.val, max i.val j.val with
       | 0, 1 => 17
       | 0, 2 | 0, 3 | 1, 2 | 1, 3 => 12
       | 2, 4 | 3, 5 | 2, 6 | 3, 7 => 5

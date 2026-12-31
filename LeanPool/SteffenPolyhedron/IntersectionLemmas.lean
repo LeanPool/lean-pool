@@ -277,23 +277,23 @@ private noncomputable def realizationOfWeights {ι : Type*}
     (K : AbstractSimplicialComplex ι) {σ : Finset ι} (hσ : σ ∈ K) (α : σ → ℝ)
     (hnn : ∀ i : σ, 0 ≤ α i) (hsum : ∑ i : σ, α i = 1) : K.Realization := by
   classical
-  let w : ι →₀ ℝ := ∑ i : σ, Finsupp.single i.1 (α i)
+  let w : ι →₀ ℝ := ∑ i : σ, Finsupp.single i.val (α i)
   have hw_apply : ∀ x : ι, w x = if hx : x ∈ σ then α ⟨x, hx⟩ else 0 := by
     intro x
-    simp only [w, Finset.sum_apply', Finsupp.single_apply]
+    simp only [w, sum_apply, Finsupp.single_apply]
     by_cases hx : x ∈ σ
     · simp only [hx, ↓reduceDIte]
       rw [Finset.sum_eq_single ⟨x, hx⟩]
       · simp
       · intro b _ hbx
-        have hne : b.1 ≠ x := fun h ↦ hbx (Subtype.ext h)
-        simp only [hne, ↓reduceIte]
+        have hne : b.val ≠ x := fun h ↦ hbx (Subtype.ext h)
+        simp only [hne.symm, ↓reduceIte]
       · intro hmem
         exact (hmem (Finset.mem_univ _)).elim
     · simp only [hx, ↓reduceDIte]
       refine Finset.sum_eq_zero fun b _ ↦ ?_
-      have hne : b.1 ≠ x := fun h ↦ hx (h ▸ b.2)
-      simp only [hne, ↓reduceIte]
+      have hne : b.val ≠ x := fun h ↦ hx (h ▸ b.property)
+      simp only [hne.symm, ↓reduceIte]
   have hwnn : ∀ x : ι, 0 ≤ w x := fun x ↦ by
     rw [hw_apply]
     split_ifs with hx
@@ -318,55 +318,55 @@ private noncomputable def realizationOfWeights {ι : Type*}
 private lemma realizationOfWeights_apply_mem {ι : Type*}
     (K : AbstractSimplicialComplex ι) {σ : Finset ι} (hσ : σ ∈ K) (α : σ → ℝ)
     (hnn : ∀ i : σ, 0 ≤ α i) (hsum : ∑ i : σ, α i = 1) {x : ι} (hx : x ∈ σ) :
-    (realizationOfWeights K hσ α hnn hsum).1 x = α ⟨x, hx⟩ := by
+    (realizationOfWeights K hσ α hnn hsum).val x = α ⟨x, hx⟩ := by
   classical
   dsimp only [realizationOfWeights]
-  rw [Finset.sum_apply']
+  rw [sum_apply]
   simp only [Finsupp.single_apply]
   rw [Finset.sum_eq_single ⟨x, hx⟩]
   · simp
   · intro b _ hbx
-    have hne : b.1 ≠ x := fun h ↦ hbx (Subtype.ext h)
-    simp only [hne, ↓reduceIte]
+    have hne : b.val ≠ x := fun h ↦ hbx (Subtype.ext h)
+    simp only [hne.symm, ↓reduceIte]
   · intro hmem
     exact (hmem (Finset.mem_univ _)).elim
 
 private lemma realizationOfWeights_apply_notMem {ι : Type*}
     (K : AbstractSimplicialComplex ι) {σ : Finset ι} (hσ : σ ∈ K) (α : σ → ℝ)
     (hnn : ∀ i : σ, 0 ≤ α i) (hsum : ∑ i : σ, α i = 1) {x : ι} (hx : x ∉ σ) :
-    (realizationOfWeights K hσ α hnn hsum).1 x = 0 := by
+    (realizationOfWeights K hσ α hnn hsum).val x = 0 := by
   classical
   dsimp only [realizationOfWeights]
-  rw [Finset.sum_apply']
+  rw [sum_apply]
   simp only [Finsupp.single_apply]
   refine Finset.sum_eq_zero fun b _ ↦ ?_
-  have hne : b.1 ≠ x := fun h ↦ hx (h ▸ b.2)
-  simp only [hne, ↓reduceIte]
+  have hne : b.val ≠ x := fun h ↦ hx (h ▸ b.property)
+  simp only [hne.symm, ↓reduceIte]
 
 private lemma polyhedralMap_realizationOfWeights {ι : Type*}
     (K : AbstractSimplicialComplex ι) {v : ι → EuclideanSpace ℝ (Fin 3)} {σ : Finset ι}
     (hσ : σ ∈ K) (α : σ → ℝ) (hnn : ∀ i : σ, 0 ≤ α i) (hsum : ∑ i : σ, α i = 1) :
-    K.polyhedralMap v (realizationOfWeights K hσ α hnn hsum) = ∑ i : σ, α i • v i.1 := by
+    K.polyhedralMap v (realizationOfWeights K hσ α hnn hsum) = ∑ i : σ, α i • v i.val := by
   let u := realizationOfWeights K hσ α hnn hsum
-  have hsupp : u.1.support ⊆ σ := by
+  have hsupp : u.val.support ⊆ σ := by
     intro x hx
     by_contra hxσ
     exact (Finsupp.mem_support_iff.mp hx)
       (realizationOfWeights_apply_notMem K hσ α hnn hsum hxσ)
   rw [K.polyhedralMap_def,
-    Finsupp.sum_of_support_subset u.1 hsupp (fun i r ↦ r • v i) (fun _ _ ↦ zero_smul ℝ _),
-    ← Finset.sum_coe_sort σ (fun i ↦ u.1 i • v i)]
+    Finsupp.sum_of_support_subset u.val hsupp (fun i r ↦ r • v i) (fun _ _ ↦ zero_smul ℝ _),
+    ← Finset.sum_coe_sort σ (fun i ↦ u.val i • v i)]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
-  rw [realizationOfWeights_apply_mem K hσ α hnn hsum i.2]
+  rw [realizationOfWeights_apply_mem K hσ α hnn hsum i.property]
 
 private lemma support_realizationOfWeights_le_two {ι : Type*}
     (K : AbstractSimplicialComplex ι)
     {σ : Finset ι} (hσ : σ ∈ K) (hcard : σ.card ≤ 3) (α : σ → ℝ) (hnn : ∀ i : σ, 0 ≤ α i)
     (hsum : ∑ i : σ, α i = 1) (hzero : ∃ i₀ : σ, α i₀ = 0) :
-    (realizationOfWeights K hσ α hnn hsum).1.support.card ≤ 2 := by
+    (realizationOfWeights K hσ α hnn hsum).val.support.card ≤ 2 := by
   classical
   obtain ⟨i₀, hi₀⟩ := hzero
-  have hsub : (realizationOfWeights K hσ α hnn hsum).1.support ⊆ σ.erase i₀.1 := by
+  have hsub : (realizationOfWeights K hσ α hnn hsum).val.support ⊆ σ.erase i₀.val := by
     intro x hx
     have hxσ : x ∈ σ := by
       by_contra hnot
@@ -377,26 +377,45 @@ private lemma support_realizationOfWeights_le_two {ι : Type*}
     have heq : (⟨x, hxσ⟩ : σ) = i₀ := Subtype.ext hxe
     rw [heq, hi₀]
   have hle := Finset.card_le_card hsub
-  rw [Finset.card_erase_of_mem i₀.2] at hle
+  rw [Finset.card_erase_of_mem i₀.property] at hle
   omega
+
+private lemma boundary_collision_of_realizations {ι : Type*}
+    (K : AbstractSimplicialComplex ι) {v : ι → EuclideanSpace ℝ (Fin 3)}
+    (w₁ w₂ : K.Realization) (hne : w₁ ≠ w₂) (hmap : K.polyhedralMap v w₁ = K.polyhedralMap v w₂)
+    (hcard : w₁.val.support.card ≤ 2 ∨ w₂.val.support.card ≤ 2) :
+    ∃ (τ₁ τ₂ : Finset ι), τ₁ ∈ K ∧ τ₂ ∈ K ∧ τ₁.card ≤ 2 ∧
+      ∃ u₁ ∈ K.simplexSet τ₁, ∃ u₂ ∈ K.simplexSet τ₂,
+        u₁ ≠ u₂ ∧ K.polyhedralMap v u₁ = K.polyhedralMap v u₂ := by
+  have hmem₁ : w₁ ∈ K.simplexSet w₁.val.support :=
+    (K.mem_simplexSet_iff _ _).mpr Finset.Subset.rfl
+  have hmem₂ : w₂ ∈ K.simplexSet w₂.val.support :=
+    (K.mem_simplexSet_iff _ _).mpr Finset.Subset.rfl
+  rcases hcard with hcard₁ | hcard₂
+  · exact ⟨w₁.val.support, w₂.val.support, K.support_mem w₁, K.support_mem w₂, hcard₁,
+      w₁, hmem₁, w₂, hmem₂, hne, hmap⟩
+  · exact ⟨w₂.val.support, w₁.val.support, K.support_mem w₂, K.support_mem w₁, hcard₂,
+      w₂, hmem₂, w₁, hmem₁, hne.symm, hmap.symm⟩
 
 private lemma exists_boundary_collision_of_weights {ι : Type*}
     (K : AbstractSimplicialComplex ι) {v : ι → EuclideanSpace ℝ (Fin 3)}
     {σ₁ σ₂ : Finset ι} (hσ₁ : σ₁ ∈ K) (hσ₂ : σ₂ ∈ K)
     (hc₁ : σ₁.card = 3) (hc₂ : σ₂.card = 3)
-    (haff₂ : AffineIndependent ℝ (fun j : σ₂ ↦ v j.1))
+    (haff₂ : AffineIndependent ℝ (fun j : σ₂ ↦ v j.val))
     {α₀ : σ₁ → ℝ} {β₀ : σ₂ → ℝ}
     (hα_pos : ∀ i, 0 < α₀ i) (hα_sum : ∑ i, α₀ i = 1)
     (hβ_pos : ∀ j, 0 < β₀ j) (hβ_sum : ∑ j, β₀ j = 1)
-    (heqv : ∑ i, α₀ i • v i.1 = ∑ j, β₀ j • v j.1)
-    (hne_u : (∃ i : σ₁, i.1 ∉ σ₂) ∨ (∃ h : σ₁ ⊆ σ₂, ∃ i : σ₁, α₀ i ≠ β₀ ⟨i.1, h i.2⟩)) :
+    (heqv : ∑ i, α₀ i • v i.val = ∑ j, β₀ j • v j.val)
+    (hne_u : (∃ i : σ₁, i.val ∉ σ₂) ∨
+      (∃ h : σ₁ ⊆ σ₂, ∃ i : σ₁, α₀ i ≠ β₀ ⟨i.val, h i.property⟩)) :
     ∃ (τ₁ τ₂ : Finset ι), τ₁ ∈ K ∧ τ₂ ∈ K ∧ τ₁.card ≤ 2 ∧
       ∃ w₁ ∈ K.simplexSet τ₁, ∃ w₂ ∈ K.simplexSet τ₂,
         w₁ ≠ w₂ ∧ K.polyhedralMap v w₁ = K.polyhedralMap v w₂ := by
   classical
   let Ψ : (σ₁ → ℝ) × (σ₂ → ℝ) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3) × ℝ × ℝ :=
     { toFun := fun p ↦
-        (∑ i : σ₁, p.1 i • v i.1 - ∑ j : σ₂, p.2 j • v j.1, ∑ i : σ₁, p.1 i, ∑ j : σ₂, p.2 j)
+        (∑ i : σ₁, p.1 i • v i.val - ∑ j : σ₂, p.2 j • v j.val,
+          ∑ i : σ₁, p.1 i, ∑ j : σ₂, p.2 j)
       map_add' := fun p q ↦ by
         simp only [Prod.fst_add, Prod.snd_add, Pi.add_apply, add_smul, Finset.sum_add_distrib,
           Prod.mk_add_mk]
@@ -423,19 +442,19 @@ private lemma exists_boundary_collision_of_weights {ι : Type*}
   have hΨ : Ψ (ξ, η) = 0 := by
     change Ψ (p - q) = 0
     rw [map_sub, hpq, sub_self]
-  have hlin : ∑ i : σ₁, ξ i • v i.1 = ∑ j : σ₂, η j • v j.1 :=
+  have hlin : ∑ i : σ₁, ξ i • v i.val = ∑ j : σ₂, η j • v j.val :=
     sub_eq_zero.mp (congrArg Prod.fst hΨ)
   have hsξ : ∑ i : σ₁, ξ i = 0 := congrArg (fun z ↦ z.2.1) hΨ
   have hsη : ∑ j : σ₂, η j = 0 := congrArg (fun z ↦ z.2.2) hΨ
   have hξ_ne : ξ ≠ 0 := by
     intro h0
-    have hs0 : ∑ j : σ₂, η j • v j.1 = 0 := by
+    have hs0 : ∑ j : σ₂, η j • v j.val = 0 := by
       rw [← hlin, h0]
       simp
     have hsum1 : ∑ j : σ₂, (β₀ j + η j) = 1 := by
       rw [Finset.sum_add_distrib, hβ_sum, hsη, add_zero]
-    have hcomb : Finset.univ.affineCombination ℝ (fun j : σ₂ ↦ v j.1) (fun j ↦ β₀ j + η j) =
-        Finset.univ.affineCombination ℝ (fun j : σ₂ ↦ v j.1) β₀ := by
+    have hcomb : Finset.univ.affineCombination ℝ (fun j : σ₂ ↦ v j.val) (fun j ↦ β₀ j + η j) =
+        Finset.univ.affineCombination ℝ (fun j : σ₂ ↦ v j.val) β₀ := by
       rw [Finset.univ.affineCombination_eq_linear_combination _ _ hsum1,
         Finset.univ.affineCombination_eq_linear_combination _ _ hβ_sum]
       simp_rw [add_smul, Finset.sum_add_distrib, hs0, add_zero]
@@ -450,7 +469,7 @@ private lemma exists_boundary_collision_of_weights {ι : Type*}
     push Not at h
     have hzero := (Finset.sum_eq_zero_iff_of_nonneg fun i _ ↦ h i).mp hs
     exact hne (funext fun i ↦ hzero i (Finset.mem_univ i))
-  have step_dir (ξ' : σ₁ → ℝ) (η' : σ₂ → ℝ) (hlin' : ∑ i, ξ' i • v i.1 = ∑ j, η' j • v j.1)
+  have step_dir (ξ' : σ₁ → ℝ) (η' : σ₂ → ℝ) (hlin' : ∑ i, ξ' i • v i.val = ∑ j, η' j • v j.val)
       (hsξ' : ∑ i, ξ' i = 0) (hsη' : ∑ j, η' j = 0)
       (hneg₁ : ∃ i, ξ' i < 0) :
       ∃ t > 0,
@@ -459,7 +478,7 @@ private lemma exists_boundary_collision_of_weights {ι : Type*}
         (∀ i, 0 ≤ α i) ∧ (∑ i, α i = 1) ∧
           (∀ j, 0 ≤ β j) ∧ (∑ j, β j = 1) ∧
           ((∃ i, α i = 0) ∨ (∃ j, β j = 0)) ∧
-          ∑ i, α i • v i.1 = ∑ j, β j • v j.1 := by
+          ∑ i, α i • v i.val = ∑ j, β j • v j.val := by
     let S₁ := (Finset.univ.filter fun i : σ₁ ↦ ξ' i < 0).image (fun i ↦ α₀ i / (-ξ' i))
     let S₂ := (Finset.univ.filter fun j : σ₂ ↦ η' j < 0).image (fun j ↦ β₀ j / (-η' j))
     let S := S₁ ∪ S₂
@@ -514,7 +533,7 @@ private lemma exists_boundary_collision_of_weights {ι : Type*}
     · simp only [add_smul, mul_smul, Finset.sum_add_distrib, ← Finset.smul_sum, heqv, hlin']
   obtain ⟨t₁, ht₁, hα₁, hsα₁, hβ₁, hsβ₁, hz₁, heq₁⟩ :=
     step_dir ξ η hlin hsξ hsη (exists_neg hξ_ne hsξ)
-  have hlin_neg : ∑ i : σ₁, (-ξ i) • v i.1 = ∑ j : σ₂, (-η j) • v j.1 := by
+  have hlin_neg : ∑ i : σ₁, (-ξ i) • v i.val = ∑ j : σ₂, (-η j) • v j.val := by
     simp only [neg_smul, Finset.sum_neg_distrib, hlin]
   have hsξ_neg : ∑ i : σ₁, -ξ i = 0 := by
     rw [Finset.sum_neg_distrib, hsξ, neg_zero]
@@ -528,57 +547,41 @@ private lemma exists_boundary_collision_of_weights {ι : Type*}
   let w₁m := realizationOfWeights K hσ₁ _ hα₂ hsα₂
   let w₂m := realizationOfWeights K hσ₂ _ hβ₂ hsβ₂
   by_cases hneq_p : w₁p ≠ w₂p
-  · have hmem₁ : w₁p ∈ K.simplexSet w₁p.1.support :=
-      (K.mem_simplexSet_iff _ _).mpr Finset.Subset.rfl
-    have hmem₂ : w₂p ∈ K.simplexSet w₂p.1.support :=
-      (K.mem_simplexSet_iff _ _).mpr Finset.Subset.rfl
-    have hf_eq : K.polyhedralMap v w₁p = K.polyhedralMap v w₂p := by
+  · have hf_eq : K.polyhedralMap v w₁p = K.polyhedralMap v w₂p := by
       dsimp [w₁p, w₂p]
       rw [polyhedralMap_realizationOfWeights, polyhedralMap_realizationOfWeights]
       exact heq₁
-    rcases hz₁ with hz₁_l | hz₁_r
-    · have hcard₁ := support_realizationOfWeights_le_two K hσ₁ hc₁.le _ hα₁ hsα₁ hz₁_l
-      exact ⟨w₁p.1.support, w₂p.1.support, K.support_mem w₁p, K.support_mem w₂p, hcard₁,
-        w₁p, hmem₁, w₂p, hmem₂, hneq_p, hf_eq⟩
-    · have hcard₂ := support_realizationOfWeights_le_two K hσ₂ hc₂.le _ hβ₁ hsβ₁ hz₁_r
-      exact ⟨w₂p.1.support, w₁p.1.support, K.support_mem w₂p, K.support_mem w₁p, hcard₂,
-        w₂p, hmem₂, w₁p, hmem₁, hneq_p.symm, hf_eq.symm⟩
+    exact boundary_collision_of_realizations K w₁p w₂p hneq_p hf_eq
+      (hz₁.imp (support_realizationOfWeights_le_two K hσ₁ hc₁.le _ hα₁ hsα₁)
+        (support_realizationOfWeights_le_two K hσ₂ hc₂.le _ hβ₁ hsβ₁))
   · push Not at hneq_p
     have hneq_m : w₁m ≠ w₂m := by
       intro heqm
       have hsum_pos : 0 < t₁ + t₂ := add_pos ht₁ ht₂
       rcases hne_u with ⟨i₀, hi₀⟩ | ⟨hsub, i₀, hi₀⟩
-      · have h1 := congrArg (fun u : K.Realization ↦ u.1 i₀.1) hneq_p
-        have h2 := congrArg (fun u : K.Realization ↦ u.1 i₀.1) heqm
+      · have h1 := congrArg (fun u : K.Realization ↦ u.val i₀.val) hneq_p
+        have h2 := congrArg (fun u : K.Realization ↦ u.val i₀.val) heqm
         dsimp [w₁p, w₂p, w₁m, w₂m] at h1 h2
-        rw [realizationOfWeights_apply_mem _ _ _ _ _ i₀.2,
+        rw [realizationOfWeights_apply_mem _ _ _ _ _ i₀.property,
           realizationOfWeights_apply_notMem _ _ _ _ _ hi₀] at h1 h2
         have hc : (t₁ + t₂) * α₀ i₀ = 0 := by linear_combination t₂ * h1 + t₁ * h2
         exact (hα_pos i₀).ne' ((mul_eq_zero.mp hc).resolve_left hsum_pos.ne')
-      · have hi₂ : i₀.1 ∈ σ₂ := hsub i₀.2
-        have h1 := congrArg (fun u : K.Realization ↦ u.1 i₀.1) hneq_p
-        have h2 := congrArg (fun u : K.Realization ↦ u.1 i₀.1) heqm
+      · have hi₂ : i₀.val ∈ σ₂ := hsub i₀.property
+        have h1 := congrArg (fun u : K.Realization ↦ u.val i₀.val) hneq_p
+        have h2 := congrArg (fun u : K.Realization ↦ u.val i₀.val) heqm
         dsimp [w₁p, w₂p, w₁m, w₂m] at h1 h2
-        rw [realizationOfWeights_apply_mem _ _ _ _ _ i₀.2,
+        rw [realizationOfWeights_apply_mem _ _ _ _ _ i₀.property,
           realizationOfWeights_apply_mem _ _ _ _ _ hi₂] at h1 h2
-        have hc : (t₁ + t₂) * α₀ i₀ = (t₁ + t₂) * β₀ ⟨i₀.1, hi₂⟩ := by
+        have hc : (t₁ + t₂) * α₀ i₀ = (t₁ + t₂) * β₀ ⟨i₀.val, hi₂⟩ := by
           linear_combination t₂ * h1 + t₁ * h2
         exact hi₀ (mul_left_cancel₀ hsum_pos.ne' hc)
-    have hmem₁ : w₁m ∈ K.simplexSet w₁m.1.support :=
-      (K.mem_simplexSet_iff _ _).mpr Finset.Subset.rfl
-    have hmem₂ : w₂m ∈ K.simplexSet w₂m.1.support :=
-      (K.mem_simplexSet_iff _ _).mpr Finset.Subset.rfl
     have hf_eq : K.polyhedralMap v w₁m = K.polyhedralMap v w₂m := by
       dsimp [w₁m, w₂m]
       rw [polyhedralMap_realizationOfWeights, polyhedralMap_realizationOfWeights]
       exact heq₂
-    rcases hz₂ with hz₂_l | hz₂_r
-    · have hcard₁ := support_realizationOfWeights_le_two K hσ₁ hc₁.le _ hα₂ hsα₂ hz₂_l
-      exact ⟨w₁m.1.support, w₂m.1.support, K.support_mem w₁m, K.support_mem w₂m, hcard₁,
-        w₁m, hmem₁, w₂m, hmem₂, hneq_m, hf_eq⟩
-    · have hcard₂ := support_realizationOfWeights_le_two K hσ₂ hc₂.le _ hβ₂ hsβ₂ hz₂_r
-      exact ⟨w₂m.1.support, w₁m.1.support, K.support_mem w₂m, K.support_mem w₁m, hcard₂,
-        w₂m, hmem₂, w₁m, hmem₁, hneq_m.symm, hf_eq.symm⟩
+    exact boundary_collision_of_realizations K w₁m w₂m hneq_m hf_eq
+      (hz₂.imp (support_realizationOfWeights_le_two K hσ₁ hc₁.le _ hα₂ hsα₂)
+        (support_realizationOfWeights_le_two K hσ₂ hc₂.le _ hβ₂ hsβ₂))
 
 /-- **Lemma 1 (injectivity form)**: on any abstract simplicial complex `K` of dimension `≤ 2`,
 a polyhedron `f : |K| → ℝ³` fails to be injective if and only if there exist simplices `σ₁, σ₂ ∈ K`
@@ -598,8 +601,8 @@ theorem lemma1_not_injective_iff {ι : Type*} (K : AbstractSimplicialComplex ι)
     obtain ⟨u₁, u₂, heq, hne⟩ := hnot
     obtain ⟨haff, hfeq⟩ := K.isPolyhedron_iff_eq_polyhedralMap.mp hf
     let v : ι → EuclideanSpace ℝ (Fin 3) := fun i ↦ f (K.vertex i)
-    let σ₁ : Finset ι := u₁.1.support
-    let σ₂ : Finset ι := u₂.1.support
+    let σ₁ : Finset ι := u₁.val.support
+    let σ₂ : Finset ι := u₂.val.support
     have hσ₁ : σ₁ ∈ K := K.support_mem u₁
     have hσ₂ : σ₂ ∈ K := K.support_mem u₂
     have card_le_three : ∀ σ ∈ K, σ.card ≤ 3 := fun σ hσ ↦ by
@@ -616,30 +619,31 @@ theorem lemma1_not_injective_iff {ι : Type*} (K : AbstractSimplicialComplex ι)
           u₁, (K.mem_simplexSet_iff _ _).mpr Finset.Subset.rfl, hne.symm, heq.symm⟩
       · have hc₁3 : σ₁.card = 3 := by omega
         have hc₂3 : σ₂.card = 3 := by omega
-        let α₀ : σ₁ → ℝ := fun i ↦ u₁.1 i.1
-        let β₀ : σ₂ → ℝ := fun j ↦ u₂.1 j.1
+        let α₀ : σ₁ → ℝ := fun i ↦ u₁.val i.val
+        let β₀ : σ₂ → ℝ := fun j ↦ u₂.val j.val
         have hα_pos : ∀ i : σ₁, 0 < α₀ i := fun i ↦
-          AbstractSimplicialComplex.Realization.pos_of_mem_support K u₁ i.2
+          AbstractSimplicialComplex.Realization.pos_of_mem_support K u₁ i.property
         have hβ_pos : ∀ j : σ₂, 0 < β₀ j := fun j ↦
-          AbstractSimplicialComplex.Realization.pos_of_mem_support K u₂ j.2
+          AbstractSimplicialComplex.Realization.pos_of_mem_support K u₂ j.property
         have hα_sum : ∑ i : σ₁, α₀ i = 1 := by
-          rw [Finset.sum_coe_sort σ₁ (fun x ↦ u₁.1 x)]
-          exact (Finsupp.sum_of_support_subset u₁.1 Finset.Subset.rfl _
+          rw [Finset.sum_coe_sort σ₁ (fun x ↦ u₁.val x)]
+          exact (Finsupp.sum_of_support_subset u₁.val Finset.Subset.rfl _
             (fun _ _ ↦ rfl)).symm.trans (AbstractSimplicialComplex.Realization.sum_eq_one K u₁)
         have hβ_sum : ∑ j : σ₂, β₀ j = 1 := by
-          rw [Finset.sum_coe_sort σ₂ (fun x ↦ u₂.1 x)]
-          exact (Finsupp.sum_of_support_subset u₂.1 Finset.Subset.rfl _
+          rw [Finset.sum_coe_sort σ₂ (fun x ↦ u₂.val x)]
+          exact (Finsupp.sum_of_support_subset u₂.val Finset.Subset.rfl _
             (fun _ _ ↦ rfl)).symm.trans (AbstractSimplicialComplex.Realization.sum_eq_one K u₂)
         have hpoly_val (u : K.Realization) :
-            K.polyhedralMap v u = ∑ i : u.1.support, u.1 i.1 • v i.1 := by
+            K.polyhedralMap v u = ∑ i : u.val.support, u.val i.val • v i.val := by
           rw [K.polyhedralMap_def,
-            Finsupp.sum_of_support_subset u.1 Finset.Subset.rfl (fun i r ↦ r • v i)
+            Finsupp.sum_of_support_subset u.val Finset.Subset.rfl (fun i r ↦ r • v i)
               (fun _ _ ↦ zero_smul ℝ _),
-            ← Finset.sum_coe_sort u.1.support (fun x ↦ u.1 x • v x)]
-        have heqv : ∑ i : σ₁, α₀ i • v i.1 = ∑ j : σ₂, β₀ j • v j.1 := by
+            ← Finset.sum_coe_sort u.val.support (fun x ↦ u.val x • v x)]
+        have heqv : ∑ i : σ₁, α₀ i • v i.val = ∑ j : σ₂, β₀ j • v j.val := by
           rw [← hpoly_val u₁, ← hpoly_val u₂, ← hfeq, heq]
         have hne_u :
-            (∃ i : σ₁, i.1 ∉ σ₂) ∨ (∃ h : σ₁ ⊆ σ₂, ∃ i : σ₁, α₀ i ≠ β₀ ⟨i.1, h i.2⟩) := by
+            (∃ i : σ₁, i.val ∉ σ₂) ∨
+              (∃ h : σ₁ ⊆ σ₂, ∃ i : σ₁, α₀ i ≠ β₀ ⟨i.val, h i.property⟩) := by
           by_cases hsub : σ₁ ⊆ σ₂
           · right
             refine ⟨hsub, ?_⟩
@@ -1085,8 +1089,8 @@ theorem shared_vertex_disjoint_of_tetDet3_ne_zero {ι : Type*} [DecidableEq ι]
     (K : AbstractSimplicialComplex ι)
     {v : ι → EuclideanSpace ℝ (Fin 3)} {u w y₂ y₃ : ι}
     (hδ : ({u, w} : Finset ι) ∈ K) (hΔ : ({u, y₂, y₃} : Finset ι) ∈ K)
-    (haffδ : AffineIndependent ℝ (fun i : ({u, w} : Finset ι) ↦ v i.1))
-    (haffΔ : AffineIndependent ℝ (fun i : ({u, y₂, y₃} : Finset ι) ↦ v i.1))
+    (haffδ : AffineIndependent ℝ (fun i : ({u, w} : Finset ι) ↦ v i.val))
+    (haffΔ : AffineIndependent ℝ (fun i : ({u, y₂, y₃} : Finset ι) ↦ v i.val))
     (hdet : tetDet3 (v u) (v y₂) (v y₃) (v w) ≠ 0) :
     ∀ p₁ ∈ K.simplexSet {u, w}, ∀ p₂ ∈ K.simplexSet {u, y₂, y₃},
       K.polyhedralMap v p₁ = K.polyhedralMap v p₂ → p₁ = p₂ := by
@@ -1120,23 +1124,23 @@ theorem shared_vertex_disjoint_of_tetDet3_ne_zero {ι : Type*} [DecidableEq ι]
     exact (mul_eq_zero.mp h1.symm).resolve_right hdet
   have hpu : K.polyhedralMap v p₁ = v u := by
     rw [hpt, ht0, sub_zero, one_smul, zero_smul, add_zero]
-  have hp1_supp : (p₁.1.support : Set ι) ⊆ ({u} : Set ι) := by
+  have hp1_supp : (p₁.val.support : Set ι) ⊆ ({u} : Set ι) := by
     simpa only [Finset.coe_singleton] using K.support_subset_of_polyhedralMap_mem_convexHull
       (Finset.singleton_subset_iff.mpr (Finset.mem_insert_self u {w})) haffδ hp₁ (by
         rw [hpu]
         exact subset_convexHull ℝ _
           (Set.mem_image_of_mem v (Finset.mem_coe.mpr (Finset.mem_singleton_self u))))
-  have hp2_supp : (p₂.1.support : Set ι) ⊆ ({u} : Set ι) := by
+  have hp2_supp : (p₂.val.support : Set ι) ⊆ ({u} : Set ι) := by
     simpa only [Finset.coe_singleton] using K.support_subset_of_polyhedralMap_mem_convexHull
       (Finset.singleton_subset_iff.mpr (Finset.mem_insert_self u {y₂, y₃})) haffΔ hp₂ (by
         rw [← heq, hpu]
         exact subset_convexHull ℝ _
           (Set.mem_image_of_mem v (Finset.mem_coe.mpr (Finset.mem_singleton_self u))))
-  have hne1 : p₁.1.support.Nonempty := (K.isRelLowerSet_faces (K.support_mem p₁)).1
-  have hne2 : p₂.1.support.Nonempty := (K.isRelLowerSet_faces (K.support_mem p₂)).1
-  have hs1 : p₁.1.support = {u} :=
+  have hne1 : p₁.val.support.Nonempty := (K.isRelLowerSet_faces (K.support_mem p₁)).1
+  have hne2 : p₂.val.support.Nonempty := (K.isRelLowerSet_faces (K.support_mem p₂)).1
+  have hs1 : p₁.val.support = {u} :=
     Finset.eq_singleton_iff_nonempty_unique_mem.mpr ⟨hne1, fun x hx ↦ hp1_supp hx⟩
-  have hs2 : p₂.1.support = {u} :=
+  have hs2 : p₂.val.support = {u} :=
     Finset.eq_singleton_iff_nonempty_unique_mem.mpr ⟨hne2, fun x hx ↦ hp2_supp hx⟩
   exact (AbstractSimplicialComplex.Realization.eq_vertex_of_support_eq K p₁ hs1).trans
     (AbstractSimplicialComplex.Realization.eq_vertex_of_support_eq K p₂ hs2).symm

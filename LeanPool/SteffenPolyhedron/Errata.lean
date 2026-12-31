@@ -151,14 +151,14 @@ theorem erratum2_lemma1_proof_counterexample :
 /-- **Erratum 2 Sharp Repair**: if $f : |K| \to \mathbb{R}^3$ is a polyhedron, $\sigma_1,
 \widetilde{\sigma}_2 \in K$ satisfy $\neg (\sigma_1 \subseteq \widetilde{\sigma}_2)$, and
 $v \in f(\Delta_{\sigma_1}) \cap f(\Delta_{\widetilde{\sigma}_2})$ is realized by a point
-$u_1 \in \Delta_{\sigma_1}$ with full support `u₁.1.support = σ₁`, then choosing
+$u_1 \in \Delta_{\sigma_1}$ with full support `u₁.val.support = σ₁`, then choosing
 $u_2 \in \Delta_{\widetilde{\sigma}_2}$ with $f(u_2) = v$ (the preimage
 $(f\vert_{\widetilde{\sigma}_2})^{-1}(v)$) yields $u_1 \neq u_2$ and $f(u_1) = f(u_2)$. -/
 theorem erratum2_lemma1_proof_repair {ι : Type*} (K : AbstractSimplicialComplex ι)
     {f : K.Realization → EuclideanSpace ℝ (Fin 3)}
     {σ₁ σ₂ : Finset ι} (hne_σ : ¬ (σ₁ ⊆ σ₂))
     {v : EuclideanSpace ℝ (Fin 3)}
-    (hv₁ : ∃ u₁ ∈ K.simplexSet σ₁, u₁.1.support = σ₁ ∧ f u₁ = v)
+    (hv₁ : ∃ u₁ ∈ K.simplexSet σ₁, u₁.val.support = σ₁ ∧ f u₁ = v)
     (hv₂ : v ∈ f '' K.simplexSet σ₂) :
     ∃ u₁ ∈ K.simplexSet σ₁, ∃ u₂ ∈ K.simplexSet σ₂, u₁ ≠ u₂ ∧ f u₁ = f u₂ := by
   obtain ⟨u₁, hu₁, hsupp₁, hfu₁⟩ := hv₁

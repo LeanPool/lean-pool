@@ -506,7 +506,7 @@ theorem nonempty_inter_of_intersectBeta_sgn {v : Fin 9 → EuclideanSpace ℝ (F
   have hu_eq : u₁ = u₂ := hinj (hy₁.trans hy₂.symm)
   subst hu_eq
   rw [steffenComplex.mem_simplexSet_iff, Finset.coe_subset] at hu₁ hu₂
-  have hsupp : u₁.1.support.Nonempty := (steffenComplex.isRelLowerSet_faces
+  have hsupp : u₁.val.support.Nonempty := (steffenComplex.isRelLowerSet_faces
     (steffenComplex.support_mem u₁)).1
   obtain ⟨w, hw⟩ := hsupp
   have hw1 := hu₁ hw

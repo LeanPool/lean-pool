@@ -47,7 +47,7 @@ theorem vertices_eq_empty_iff : K.vertices = ∅ ↔ K = ⊥ := by
 
 /-- A complex has an active vertex iff it is nonempty (`K ≠ ⊥`). -/
 theorem vertices_nonempty_iff : K.vertices.Nonempty ↔ K ≠ ⊥ := by
-  rw [Set.nonempty_iff_ne_empty, not_iff_not, vertices_eq_empty_iff]
+  rw [← Set.ne_empty_iff_nonempty, not_iff_not, vertices_eq_empty_iff]
 
 /-- A pre-abstract simplicial complex is finite when its active vertex set is finite. -/
 def IsFinite (K : PreAbstractSimplicialComplex α) : Prop := K.vertices.Finite
