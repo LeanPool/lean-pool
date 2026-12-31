@@ -259,7 +259,7 @@ def evenSurvivors (k : ℕ) [NeZero (2 * k)] :
   toFun j := ⟨(2*j.val+k%2 : ℕ), by
     rw [ZMod.val_natCast_of_lt (by have := j.isLt; omega)]
     omega⟩
-  invFun r := ⟨r.1.val/2, by have := ZMod.val_lt r.1; omega⟩
+  invFun r := ⟨r.val.val/2, by have := ZMod.val_lt r.val; omega⟩
   left_inv j := by
     apply Fin.ext
     change (↑(2*j.val+k%2 : ℕ) : ZMod (2 * k)).val / 2 = j.val
@@ -268,9 +268,9 @@ def evenSurvivors (k : ℕ) [NeZero (2 * k)] :
   right_inv r := by
     apply Subtype.ext
     apply ZMod.val_injective (2 * k)
-    have hb := r.2
-    have hl := ZMod.val_lt r.1
-    change (↑(2*(r.1.val/2)+k%2 : ℕ) : ZMod (2 * k)).val = r.1.val
+    have hb := r.property
+    have hl := ZMod.val_lt r.val
+    change (↑(2*(r.val.val/2)+k%2 : ℕ) : ZMod (2 * k)).val = r.val.val
     rw [ZMod.val_natCast_of_lt (by omega)]
     omega
 
