@@ -8,7 +8,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.OddZetaValues.Curves.Integrals.Affine
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
 # The straight path
@@ -97,11 +97,19 @@ theorem forward_deriv :
 theorem backward_deriv :
     HasCoeffDerivAt (backward p) (Tangent.coeff p t * backward p t) t := by
   have h1 : (t : ℂ) ≠ 1 := by exact_mod_cast ht.2.ne
-  have hl := ((hasDerivAt_id' t).const_sub 1).log (sub_ne_zero.mpr ht.2.ne')
+  have hl := (Real.hasDerivAt_log (sub_ne_zero.mpr ht.2.ne')).comp t
+    ((hasDerivAt_id' t).const_sub 1)
   unfold backward
   simpa using deriv_frame p 1 (z := Complex.ofReal) (w := fun t => Real.log (1-t))
     (hp.slit_one ht) h1 ((hasDerivAt_id' t).ofReal_comp)
-    (by convert hl.ofReal_comp using 1; push_cast; rw [neg_div, ← div_neg, neg_sub])
+    (by
+      convert hl.ofReal_comp using 1
+      · funext y
+        rfl
+      · have ht' : (t : ℂ) - 1 ≠ 0 := sub_ne_zero.mpr h1
+        push_cast
+        field_simp [ht']
+        ring)
 
 theorem forward_deriv_cons (i l) :
     HasDerivAt (fun t => forward p t (i::l)) (forward p t l / (t - p i : ℂ)) t := by
