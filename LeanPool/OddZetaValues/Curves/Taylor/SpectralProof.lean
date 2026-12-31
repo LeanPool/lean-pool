@@ -42,14 +42,14 @@ private theorem diskBranch {z : ℂ} (hz : z ∈ ball c R)
         taylorSeries c (fun w => s w x) = A.taylor (s c) x := by
   classical
   let f : C(ball c R, U (L.poles ι)) :=
-    ⟨fun w => ⟨w.1, mt (L.mem_poles ..).mp (hd _ (mem_ball_iff_norm.mp w.2))⟩, by fun_prop⟩
+    ⟨fun w => ⟨w.val, mt (L.mem_poles ..).mp (hd _ (mem_ball_iff_norm.mp w.property))⟩, by fun_prop⟩
   let := (convex_ball c R).contractibleSpace ⟨_, hz⟩
   let := (convex_ball c R).locallyPathConnectedSpace
   obtain ⟨F, hp', hF⟩ := ((A.isCoveringMap ι).existsUnique_continuousMap_lifts
     f ⟨z, hz⟩ p (Subtype.ext hp)).exists
   let s (w : ℂ) := if h : w ∈ ball c R then F ⟨w,h⟩ else p
   have he : (ball c R).domRestrict s = F := by
-    funext w; exact dite_eq_left w.2
+    funext w; exact dite_eq_left w.property
   have hcont : ContinuousOn s (ball c R) := by
     rw [continuousOn_iff_continuous_domRestrict, he]
     exact F.continuous
@@ -68,7 +68,7 @@ private theorem diskBranch {z : ℂ} (hz : z ∈ ball c R)
 private theorem cauchy_complex {x : A} {M : ℝ}
     (h : ∀ p : A.Pt ι, ‖A.z p - c‖ < R → ‖p x‖ ≤ M)
     (p : A.Fiber ι c) (i : ℕ) :
-    ‖coeff i (A.taylor p.1 x)‖ * R ^ i ≤ M := by
+    ‖coeff i (A.taylor p.val x)‖ * R ^ i ≤ M := by
   obtain ⟨s,hsc,hs,ha⟩ := diskBranch hR hd (mem_ball_self hR) p.val p.property
   rw [← hsc, ← (ha x).2]
   have ht : Tendsto (fun r => r ^ i) (𝓝[<] R) (𝓝 (R ^ i)) := tendsto_nhdsWithin_of_tendsto_nhds
@@ -83,7 +83,7 @@ private theorem cauchy_complex {x : A} {M : ℝ}
   exact h (s z) (by rw [hs z hz']; exact mem_ball_iff_norm.mp hz')
 
 private theorem coeff_le_complex {x : A} (hx : x ∈ A.reg) (p : A.Fiber ι c) (i : ℕ) :
-    ‖coeff i (A.taylor p.1 x)‖ * R ^ i ≤ A.spectralAt ι c R x :=
+    ‖coeff i (A.taylor p.val x)‖ * R ^ i ≤ A.spectralAt ι c R x :=
   cauchy_complex hR hd (fun q hq => le_spectralAt hx q hq.le) p i
 
 private theorem disk_complex [CharZero k] :
@@ -104,9 +104,9 @@ private theorem disk_complex [CharZero k] :
   have ht := hasSum_taylorSeries (ha x).1 hz
   rw [(ha x).2, hsp] at ht
   let q : A.Fiber ι c := ⟨s c, hs c (mem_ball_self hR)⟩
-  let f (i : ℕ) := coeff i (A.taylor q.1 x) * (A.z p - c)^i
+  let f (i : ℕ) := coeff i (A.taylor q.val x) * (A.z p - c)^i
   change HasSum f (p x) at ht
-  have hf (i : ℕ) : ‖f i‖ ≤ ‖coeff i (A.taylor q.1 x)‖ * (R/4)^i := by
+  have hf (i : ℕ) : ‖f i‖ ≤ ‖coeff i (A.taylor q.val x)‖ * (R/4)^i := by
     simp only [f, norm_mul, norm_pow]
     gcongr
   refine (norm_le_norm_sub_add (p x) (∑ i ∈ Finset.range (n+1), f i)).trans
