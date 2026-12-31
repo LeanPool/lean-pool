@@ -499,9 +499,9 @@ lemma lap_adjoint (e : K → X ≃ X) (w : K → ℝ) (h u : X → ℝ) :
 omit [Fintype X] in
 lemma shell_flux_bound (S : Finset X) (u v : X → ℝ)
     (C A D R : ℝ) (hR : 0 < R) (hA : 0 ≤ A) (hD : 0 ≤ D)
-    (hcard : (S.card : ℝ) ≤ C * R^3)
+    (hcard : (S.card : ℝ) ≤ C * R ^ 3)
     (hu : ∀ x ∈ S, |u x| ≤ A / R)
-    (hv : ∀ x ∈ S, |v x| ≤ D / R^2) :
+    (hv : ∀ x ∈ S, |v x| ≤ D / R ^ 2) :
     |∑ x ∈ S, u x * v x| ≤ C * A * D := by
   calc
     _ ≤ ∑ x ∈ S, |u x * v x| := Finset.abs_sum_le_sum_abs _ _
