@@ -429,9 +429,9 @@ private theorem closed_full {I : Type*} [Finite I] [LinearOrder I]
   exact Finset.sum_induction _ _ ha hz (fun i _ => sm _ (hv i) _)
 
 /-- The `Actor` value assembled from `symbol l.1`. -/
-def ordinary (l : Ly) : List Bool := symbol l.1
+def ordinary (l : Ly) : List Bool := symbol l.val
 
-theorem ordinary_length (l : Ly) : (ordinary l).length = degLy l := symbol_length l.1
+theorem ordinary_length (l : Ly) : (ordinary l).length = degLy l := symbol_length l.val
 
 theorem z_length (hn : 1 ≤ n) : (code [n]).length = n := code_length (by simpa)
 
@@ -440,7 +440,7 @@ def Flat (n : ℕ) (s : Γ) : Prop := a.delta s (code [n]) = 0
 
 /-- Tests in degree n (for n ≥ 3). -/
 def Tests (n : ℕ) : Prop := ∀ l : Ly, degLy l = n →
-  ∃ s, a.IA n s ∧ Tri (a.shadow s) l.1 ∧ (Several l → a.Flat n s)
+  ∃ s, a.IA n s ∧ Tri (a.shadow s) l.val ∧ (Several l → a.Flat n s)
 
 /-- Detection through the Lyndon coordinates in degree n. -/
 def Detection (n : ℕ) : Prop := ∀ s, a.IA n s →
@@ -453,14 +453,14 @@ private theorem lift_cond (ht : a.Tests n) (hn : 3 ≤ n) (flat : Prop) (x : Ly 
     ∃ s, a.IA n s ∧ (flat → a.Flat n s) ∧
       ∀ l, degLy l = n → (flat → Several l) → a.delta s (ordinary l) = x l := by
   let I := {l // degLy l = n ∧ (flat → Several l)}
-  let f (s : Γ) (i : I) := a.delta s (ordinary i.1)
+  let f (s : Γ) (i : I) := a.delta s (ordinary i.val)
   let S := {s | a.IA n s} ∩ {s | flat → a.Flat n s}
-  suffices (fun i => x i.1) ∈ f '' S by
+  suffices (fun i => x i.val) ∈ f '' S by
     obtain ⟨s,⟨hi,hf⟩,e⟩ := this
     exact ⟨s,hi,hf,fun l hl hm => congrFun e ⟨l,hl,hm⟩⟩
-  have : Finite I := Finite.of_injective (fun i => (⟨i.1.1,i.2.1⟩ : HWords n)) (by
+  have : Finite I := Finite.of_injective (fun i => (⟨i.val.val,i.property.1⟩ : HWords n)) (by
     intro i j h
-    exact Subtype.ext (Subtype.ext (congrArg (fun w : HWords n => w.1) h)))
+    exact Subtype.ext (Subtype.ext (congrArg (fun w : HWords n => w.val) h)))
   apply closed_full
   · have hf : Continuous f := continuous_pi fun _ => a.continuous_delta _
     refine (((a.compact_ia n).inter_right ?_).image hf).isClosed
@@ -473,14 +473,14 @@ private theorem lift_cond (ht : a.Tests n) (hn : 3 ≤ n) (flat : Prop) (x : Ly 
     · intro h
       rw [Flat,hj.mul_apply _ (z_length (by omega)).le,hf h,hg h,add_zero]
     · funext i
-      exact hj.mul_apply s ((ordinary_length _).trans i.2.1).le
+      exact hj.mul_apply s ((ordinary_length _).trans i.property.1).le
   · intro i
-    obtain ⟨s,hi,hp,hf⟩ := ht i.1 i.2.1
-    refine ⟨f s, ⟨s,⟨hi, fun h => hf (i.2.2 h)⟩,rfl⟩, ?_, fun j h => ?_⟩
+    obtain ⟨s,hi,hp,hf⟩ := ht i.val i.property.1
+    refine ⟨f s, ⟨s,⟨hi, fun h => hf (i.property.2 h)⟩,rfl⟩, ?_, fun j h => ?_⟩
     · dsimp [f]; rw [← Δ_apply]
       exact hp.pivot
     · dsimp [f]; rw [← Δ_apply]
-      exact hp.lower (j.2.1.trans i.2.1.symm) h
+      exact hp.lower (j.property.1.trans i.property.1.symm) h
 
 theorem Tests.lift (ht : a.Tests n) (hn : 3 ≤ n) (x : Ly → ℤ_[2]) :
     ∃ s, a.IA n s ∧ ∀ l, degLy l = n → a.delta s (ordinary l) = x l := by

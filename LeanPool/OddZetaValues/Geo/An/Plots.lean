@@ -80,7 +80,7 @@ variable (f : X ⟶ Y) {π : X ⟶ S} {s : S.pt ℂ}
 
 @[fun_prop]
 theorem regAt_anOf {π' : Y ⟶ S'} {s' : S'.pt ℂ}
-    (h : ∀ x : π.An s, π'.pt (f.pt x.1) = s') (x : π.An s) :
+    (h : ∀ x : π.An s, π'.pt (f.pt x.val) = s') (x : π.An s) :
     RegAt k (f.anOf h) x :=
   regAt_subtype.mpr ((f.regAt_pt _).comp regAt_subtype_val)
 

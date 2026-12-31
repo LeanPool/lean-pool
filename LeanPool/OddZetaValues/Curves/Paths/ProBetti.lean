@@ -156,7 +156,7 @@ theorem transportGL_mulVec_proBetti (b' : PathBasis X α)
     (p : πpath x y) (q : ProPath w x) :
     (b.transportGL R n b' w p).val *ᵥ (b.proBetti R n q).coeff =
       (b'.proBetti R n (q.trans (.of p))).coeff := by
-  rw [transportGL_val, toMatrix_mulVec, LinearEquiv.coe_coe, transport_proBetti]
+  rw [transportGL_val, toMatrix_mulVec, LinearEquiv.coe_toLinearMap, transport_proBetti]
 
 theorem gl_ext_pro (x y : X) {A B : GL (Word α n) R}
     (h : ∀ p : ProPath x y,

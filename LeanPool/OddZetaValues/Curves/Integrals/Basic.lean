@@ -168,10 +168,10 @@ private theorem disk_solution
       ∀ l z, z ∈ B → HasDerivAt (fun t => f t l) (rhs (f z) l p z) z := by
   let D := {g : ℂ → ℂ // DifferentiableOn ℂ g B}
   have step (g : D) (ω : OneForm C) (c : ℂ) :
-      ∃ h : D, h.1 z₀ = c ∧ ∀ z ∈ B, HasDerivAt h.1 (ω.eval p z * g.1 z) z := by
-    have hd : DifferentiableOn ℂ (fun z => ω.eval p z * g.1 z) B :=
+      ∃ h : D, h.val z₀ = c ∧ ∀ z ∈ B, HasDerivAt h.val (ω.eval p z * g.val z) z := by
+    have hd : DifferentiableOn ℂ (fun z => ω.eval p z * g.val z) B :=
       (fun z hz =>
-        (ω.analytic (hp hz)).differentiableAt.differentiableWithinAt.mul (g.2 z hz))
+        (ω.analytic (hp hz)).differentiableAt.differentiableWithinAt.mul (g.property z hz))
     obtain ⟨a, r, rfl⟩ := hB
     obtain ⟨h, h₀, hh⟩ := hd.isExactOn_ball.with_val_at z₀ c
     exact ⟨⟨h, fun z hz => (hh z hz).differentiableAt.differentiableWithinAt⟩, h₀, hh⟩
@@ -179,7 +179,7 @@ private theorem disk_solution
   let f : List (OneForm C) → D := List.rec
     ⟨fun _ => s [], differentiableOn_const _⟩
     (fun ω t g => stepFn g ω (s (ω :: t)))
-  refine ⟨fun z l => (f l).1 z, ?_, ?_⟩
+  refine ⟨fun z l => (f l).val z, ?_, ?_⟩
   · funext l
     cases l with
     | nil => rfl

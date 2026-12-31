@@ -496,7 +496,7 @@ theorem actor
   }⟩⟩
   · intro w
     have : Continuous h := by unfold h; fun_prop
-    exact (continuous_get w).comp this.subtype_val
+    exact (continuous_get w).comp this.subtypeVal
   · intro s t
     rw [fval]
     have e' : h (s*t) = h s * f s (h t) := by

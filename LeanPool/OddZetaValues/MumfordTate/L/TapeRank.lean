@@ -35,25 +35,38 @@ variable {K S T U X Y Z : Type*} [Field K] {a b : ℝ}
 section
 variable [Fintype T] {A B C : Matrix S T K}
 
-theorem sub_symm (h : LowRank a (A - B)) : LowRank a (B - A) := by
+omit [Fintype T] in
+theorem sub_symm [Finite T] (h : LowRank a (A - B)) : LowRank a (B - A) := by
+  let := Fintype.ofFinite T
   simpa using h.neg
 
-theorem sub_trans (h : LowRank a (A - B)) (k : LowRank b (B - C)) :
-    LowRank (a + b) (A - C) := by simpa only [sub_add_sub_cancel] using h.add k
+omit [Fintype T] in
+theorem sub_trans [Finite T] (h : LowRank a (A - B)) (k : LowRank b (B - C)) :
+    LowRank (a + b) (A - C) := by
+  let := Fintype.ofFinite T
+  simpa only [sub_add_sub_cancel] using h.add k
 
-theorem sub_right [Fintype U] (h : LowRank a (A - B)) (C : Matrix T U K) :
-    LowRank a (A * C - B * C) := by rw [← Matrix.sub_mul]; exact h.mul_right C
+theorem sub_right [Finite U] (h : LowRank a (A - B)) (C : Matrix T U K) :
+    LowRank a (A * C - B * C) := by
+  let := Fintype.ofFinite U
+  rw [← Matrix.sub_mul]
+  exact h.mul_right C
 
-theorem sub_left [Fintype S] (h : LowRank a (A - B)) (C : Matrix X S K) :
-    LowRank a (C * A - C * B) := by rw [← Matrix.mul_sub]; exact h.mul_left C
+omit [Fintype T] in
+theorem sub_left [Fintype S] [Finite T] (h : LowRank a (A - B)) (C : Matrix X S K) :
+    LowRank a (C * A - C * B) := by
+  let := Fintype.ofFinite T
+  rw [← Matrix.mul_sub]
+  exact h.mul_left C
 end
 
-theorem squares [Fintype T] [Fintype U] [Fintype X] [Fintype Y] [Fintype Z]
+theorem squares [Fintype T] [Fintype U] [Fintype X] [Fintype Y] [Finite Z]
     {A : Matrix S T K} {B : Matrix T U K}
     {A' : Matrix X Y K} {B' : Matrix Y Z K}
     {P : Matrix S X K} {Q : Matrix T Y K} {R : Matrix U Z K}
     (h : LowRank a (A * Q - P * A')) (k : LowRank b (B * R - Q * B')) :
     LowRank (a + b) ((A * B) * R - P * (A' * B')) := by
+  let := Fintype.ofFinite Z
   rw [add_comm a, Matrix.mul_assoc]
   refine (k.sub_left A).sub_trans ?_
   rw [← Matrix.mul_assoc, ← Matrix.mul_assoc]
@@ -78,10 +91,11 @@ theorem high_cols {A : Matrix S (Fin n × T) K}
   rw [Fintype.card_prod, Fintype.card_fin] at this
   exact_mod_cast this
 
-theorem high_rows [Fintype S] {A : Matrix (Fin n × T) S K}
+theorem high_rows [Finite S] {A : Matrix (Fin n × T) S K}
     (h : ∀ i j, i.1.val + d < n → A i j = 0) :
-    LowRank (d * Fintype.card T) A :=
-  (high_cols (A := Aᵀ) (fun i j => h j i)).transpose
+    LowRank (d * Fintype.card T) A := by
+  let := Fintype.ofFinite S
+  exact (high_cols (A := Aᵀ) (fun i j => h j i)).transpose
 
 end MatrixApprox.LowRank
 namespace MumfordTate.L
@@ -212,10 +226,12 @@ theorem lowRank_shifts_poly (j : ℕ) (A : Matrix I J K[X])
 
 variable [Fintype S]
 
-theorem lowRank_sandwich_left (A : Matrix I J K[X])
+omit [Fintype S] in
+theorem lowRank_sandwich_left [Finite S] (A : Matrix I J K[X])
     (ha : ∀ i j, (A i j).natDegree ≤ d) (F : Matrix J S K⟦X⟧) :
     LowRank (t.depth * (2 * (d * (Fintype.card J : ℝ))))
       (conv m m (asSeries A) * t.sandwich m i F - t.sandwich m i (asSeries A * F)) := by
+  let := Fintype.ofFinite S
   unfold sandwich
   rw [← conv_mul_conv le_rfl, ← Matrix.mul_assoc, ← Matrix.mul_assoc]
   exact (t.lowRank_shifts_poly m i _ A ha).sub_symm.sub_right _

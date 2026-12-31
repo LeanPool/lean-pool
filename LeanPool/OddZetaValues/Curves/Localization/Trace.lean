@@ -83,7 +83,7 @@ public lemma path_trans {B : Set ℂ} (hc : Convex ℝ B) (sub : B ⊆ Ω)
   suffices e : m.link i j = direct y w by
     rw [← e]
     exact m.link_trans m.origin i j
-  let S (z : B) : D := ⟨s z, hs.maps z.2⟩
+  let S (z : B) : D := ⟨s z, hs.maps z.property⟩
   have cs : Continuous S := hs.diff.continuousOn.domRestrict.subtype_mk _
   let p := segPathRep (s := B) ⟨y, hy⟩ ⟨w, hw⟩ (hc.segment_subset hy hw)
   let q : Path (m.pt i) (m.pt j) :=
@@ -91,8 +91,8 @@ public lemma path_trans {B : Set ℂ} (hc : Convex ℝ B) (sub : B ⊆ Ω)
   rw [m.link_eq i j q]
   refine eq_direct hc (sub.trans m.region.subU) fun b => ?_
   change m.f (s (p b)) ∈ B
-  rw [hs.rightInv (p b).2]
-  exact (p b).2
+  rw [hs.rightInv (p b).property]
+  exact (p b).property
 
 /-- To bound the path complexity it suffices to get a motion estimate
 for projection along some curve in the disc. -/

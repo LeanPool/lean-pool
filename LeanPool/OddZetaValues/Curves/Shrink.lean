@@ -50,8 +50,11 @@ lemma exists_residue_injective [IsDomain R] [Algebra k R] (f : R →ₐ[k] A)
     (hf : Function.Injective f) :
     ∃ (p : Ideal A) (_ : p.IsPrime),
       Function.Injective ((IsScalarTower.toAlgHom k A p.ResidueField).comp f) := by
-  obtain ⟨p, -, hp, h⟩ := Ideal.exists_ideal_comap_le_prime (f := f) ⊥ ⊥
-    ((RingHom.injective_iff_ker_eq_bot f).mp hf).le
+  have hker : Ideal.comap f.toRingHom (⊥ : Ideal A) ≤ (⊥ : Ideal R) := by
+    change RingHom.ker f.toRingHom ≤ ⊥
+    exact ((RingHom.injective_iff_ker_eq_bot f.toRingHom).mp hf).le
+  obtain ⟨p, -, hp, h⟩ := Ideal.exists_ideal_comap_le_prime (f := f.toRingHom) ⊥ ⊥
+    hker
   refine ⟨p, hp, (RingHom.injective_iff_ker_eq_bot _).mpr
     (le_bot_iff.mp fun x hx => h (show f x ∈ p from Ideal.algebraMap_residueField_eq_zero.mp hx))⟩
 
@@ -465,7 +468,7 @@ lemma mem_etale (p : PrimeSpectrum A) (h : Good k (algebraMap k[X] A X) p.asIdea
   have hu : IsUnit (φ (f x)) := by
     unfold φ φ₀ e f x
     rw [mapBaseChange_tmul, map_D, one_smul, IsScalarTower.algebraMap_apply k[X] A R,
-      LinearMap.comp_apply, LinearEquiv.coe_coe,
+      LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       tensorKaehlerEquivOfFormallyEtale_symm_D_algebraMap,
       LinearMap.liftBaseChange_tmul, one_smul, LinearMap.comp_apply,
       Derivation.liftKaehlerDifferential_comp_D]

@@ -61,12 +61,12 @@ public theorem average_closure {ι : Type*} {s : Set (ι → E)} (hs : Convex �
   have avg := circleAverage_mem_closure (hs.linear_image R) hr cg
     (fun b hb => ⟨_, hm b hb, rfl⟩)
   have op : IsOpen (univ.pi (fun i : I => u i)) :=
-    isOpen_set_pi finite_univ (fun i _ => (hu i i.2).1)
+    isOpen_set_pi finite_univ (fun i _ => (hu i i.property).1)
   have mem : Real.circleAverage g c r ∈ univ.pi (fun i : I => u i) := by
     intro i _
     change ContinuousLinearMap.proj (R := ℝ) i (Real.circleAverage g c r) ∈ _
     rw [← ContinuousLinearMap.circleAverage_comp_comm _ (cg.circleIntegrable hr)]
-    exact (hu i i.2).2
+    exact (hu i i.property).2
   obtain ⟨_, ha, a, ha', rfl⟩ := mem_closure_iff.mp avg _ op mem
   exact ⟨a, sub (fun i hi => ha ⟨i,hi⟩ trivial), ha'⟩
 
