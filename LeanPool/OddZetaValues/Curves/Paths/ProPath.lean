@@ -359,7 +359,7 @@ def loopEquiv (x : X) : ProPath x x ≃ₜ* LoopCompletion x where
 
 /-- Extend a profinite representation from ordinary loops. -/
 def extendHom (f : FundamentalGroup X x →* G) : ProPath x x →ₜ* G :=
-  (lift f).comp (loopEquiv x)
+  (lift f).comp (loopEquiv x).toContinuousMonoidHom
 
 @[simp] theorem extendHom_of (f : FundamentalGroup X x →* G) (p : πpath x x) :
     extendHom f (of p) = f (.fromPath p) := by
@@ -496,19 +496,20 @@ The `ProPath` value assembled from `map (e : C(X, Y)) invFun q := (q.map e.symm)
 (e.symm_apply_apply x).symm (e.symm_apply_apply …`.
 -/
 def congr (e : X ≃ₜ Y) (x y : X) : ProPath x y ≃ₜ ProPath (e x) (e y) where
-  toFun := map (e : C(X, Y))
-  invFun q := (q.map e.symm).cast (e.symm_apply_apply x).symm (e.symm_apply_apply y).symm
+  toFun := map e.toContinuousMap
+  invFun q := (q.map e.symm.toContinuousMap).cast
+    (e.symm_apply_apply x).symm (e.symm_apply_apply y).symm
   left_inv p := by
     dsimp only
-    erw [map_leftInverse (f := (e : C(X, Y))) (g := (e.symm : C(Y, X))) e.left_inv,
+    erw [map_leftInverse (f := e.toContinuousMap) (g := e.symm.toContinuousMap) e.left_inv,
       cast_cast, cast_rfl]
   right_inv q := by
     erw [map_cast,
-      map_leftInverse (f := (e.symm : C(Y, X))) (g := (e : C(X, Y))) e.right_inv,
+      map_leftInverse (f := e.symm.toContinuousMap) (g := e.toContinuousMap) e.right_inv,
       cast_cast, cast_rfl]
 
 @[simp] theorem congr_apply (e : X ≃ₜ Y) (p : ProPath x y) :
-    congr e x y p = p.map (e : C(X, Y)) := rfl
+    congr e x y p = p.map e.toContinuousMap := rfl
 
 end ProPath
 

@@ -542,14 +542,18 @@ end
   induction v using b.betti_induction x y <;> simp [*]
 
 theorem push_bijective [Finite β] (b' : PathBasis D β) (e : C ≃ₜ D) (x y : C) :
-    Function.Bijective (b.push R n b' e x y) := by
-  have h : Function.LeftInverse (b'.push R n b e.symm (e x) (e y)) (b.push R n b' e x y) := by
+    Function.Bijective (b.push R n b' e.toContinuousMap x y) := by
+  have h : Function.LeftInverse
+      (b'.push R n b e.symm.toContinuousMap (e x) (e y))
+      (b.push R n b' e.toContinuousMap x y) := by
     intro v
-    simpa [show (e.symm : C(D, C)).comp e = .id C from ContinuousMap.ext e.left_inv] using
-      b.push_push b' e b e.symm x y v
-  refine ⟨h.injective, fun w => ⟨b'.push R n b e.symm (e x) (e y) w, ?_⟩⟩
-  simpa [show (e : C(C, D)).comp e.symm = .id D from ContinuousMap.ext e.right_inv] using
-    b'.push_push b e.symm b' e (e x) (e y) w
+    simpa [show e.symm.toContinuousMap.comp e.toContinuousMap = .id C
+      from ContinuousMap.ext e.left_inv] using
+      b.push_push b' e.toContinuousMap b e.symm.toContinuousMap x y v
+  refine ⟨h.injective, fun w => ⟨b'.push R n b e.symm.toContinuousMap (e x) (e y) w, ?_⟩⟩
+  simpa [show e.toContinuousMap.comp e.symm.toContinuousMap = .id D
+    from ContinuousMap.ext e.right_inv] using
+    b'.push_push b e.symm.toContinuousMap b' e.toContinuousMap (e x) (e y) w
 
 /-! ## Change of coordinates -/
 
