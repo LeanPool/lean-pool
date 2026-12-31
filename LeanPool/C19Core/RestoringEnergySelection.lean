@@ -1166,7 +1166,7 @@ lemma aligned_spring {X : Type} (u : X → ℝ) (b : LeanDirac.Bond X) :
     LeanDirac.substrateChiSpringBond (alignedState u) b =
       b.weight / 2 * (u b.source - u b.target)^2 := by
   simp [LeanDirac.substrateChiSpringBond, LeanDirac.density, LeanDirac.difference,
-    alignedState, Fin.sum_univ_three, Complex.normSq]; ring; simp
+    alignedState, Fin.sum_univ_three, Complex.normSq]; ring_nf; simp
 
 lemma aligned_native_well {X : Type} (u : X → ℝ) (x : X) :
     LeanDirac.substrateRadialWell 19 (LeanDirac.density ((alignedState u).chi x)) =
@@ -1254,7 +1254,7 @@ lemma transverse_spring {X : Type} (u : X → ℝ) (b : LeanDirac.Bond X) :
     LeanDirac.substrateChiSpringBond (transverseState u) b =
       b.weight / 2 * (u b.source - u b.target)^2 := by
   simp [LeanDirac.substrateChiSpringBond, LeanDirac.density, LeanDirac.difference,
-     transverseState, Fin.sum_univ_three, Complex.normSq]; ring; simp
+     transverseState, Fin.sum_univ_three, Complex.normSq]; ring_nf; simp
 
 lemma transverse_p2_exact {X : Type} (u : X → ℝ) (x : X) (t : ℝ) :
     wellFamily 2 (LeanDirac.density ((transverseState (fun x => t * u x)).chi x)) =
