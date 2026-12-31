@@ -100,7 +100,7 @@ lemma path_mk_eq_of_convex {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
     map_one_left := ?_
     prop' := ?_ }⟩
   · refine e.symm.continuousOn.comp_continuous ?_ (fun z =>
-      h (hs.lineMap_mem (hp z.2).2 (hq z.2).2 z.1.2))
+      h (hs.lineMap_mem (hp z.2).2 (hq z.2).2 z.1.property))
     have cp : Continuous (fun z : I × I => e (p z.2)) :=
       e.continuousOn.comp_continuous (by fun_prop) (fun z => (hp z.2).1)
     have : Continuous (fun z : I × I => e (q z.2)) :=
@@ -280,7 +280,7 @@ lemma iteratedIntegral_cast_fun (γ : πpath x y) {x' y' : X} (hx : x' = x) (hy 
 lemma iteratedIntegral_segmentTo (p : Path x y) (t : I) :
     iteratedIntegral (segmentTo p t) = iteratedIntegral (.mk (p.subpath 0 t)) := by
   change iteratedIntegral (.mk (p.subpath 0 (projIcc _ _ _ t))) = _
-  rw [projIcc_of_mem _ t.2]
+  rw [projIcc_of_mem _ t.property]
 
 @[simp] lemma iteratedIntegral_segmentTo_zero (p : Path x y) :
     iteratedIntegral (segmentTo p 0) = iteratedIntegral (.refl x) := by

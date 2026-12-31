@@ -123,7 +123,7 @@ lemma slit_vert [Finite α] {S : Set ℝ} [ContractibleSpace S] :
       simp only [h, Y_xy]
       rw [← mem_Iio]
       exact convex_Iio _ (mem_Iio.mpr (q.2.property.1 i e)) (mem_Iio.mpr (hy' i))
-          (sub_nonneg.mpr q.1.2.2) q.1.2.1 (by ring)
+          (sub_nonneg.mpr q.1.property.2) q.1.property.1 (by ring)
     · simpa [h] using q.2.property.2
   refine contractible_via f g ⟨⟨⟨_, Continuous.subtype_mk (by unfold h; fun_prop) hm'⟩, ?_, ?_⟩⟩
   · intro z

@@ -299,8 +299,8 @@ private lemma group_norm (s : Finset (Fiber m.f y)) (u : Finset (πpath x y)) :
   refine (Finset.sum_le_sum (fun p _ => norm_sum_le ..)).trans ?_
   rw [Finset.sum_comm]
   refine Finset.sum_le_sum (fun i _ => ?_)
-  simp only [Finsupp.single_apply, apply_ite (‖·‖), norm_zero, Finset.sum_ite_eq]
-  simp
+  simp only [Finsupp.single_apply, apply_ite (‖·‖), norm_zero]
+  by_cases hmem : m.path i ∈ u <;> simp [hmem]
 
 private def raw (y : U A) := groupWeights m (m.cut y (40*T))
 
