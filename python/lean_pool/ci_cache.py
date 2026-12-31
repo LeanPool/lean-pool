@@ -24,6 +24,7 @@ CACHE_PREFIXES = (
     "LeanPoolBuild-v1-",
     "LeanDependencies-v1-",
     "LeanValidation-v1-",
+    "LeanBuildTimes-v1-",
     "DocsInfo-v3-",
     "DocsInfoMathlib-v3-",
     "DocsState-v1-",

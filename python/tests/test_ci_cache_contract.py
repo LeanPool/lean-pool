@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from lean_pool.ci_cache import ARTIFACT_PREFIX
+from lean_pool.ci_cache import ARTIFACT_PREFIX, cache_family
 from lean_pool.validation_cache import GLOBAL_INPUTS
 from lean_pool.workflow_disk import COMPRESSION_SCRIPT
 
@@ -646,6 +646,60 @@ def test_minimal_verifier_pr_has_an_explicit_project_build_producer(scope_reposi
     assert steps["Build pool"]["run"] == "~/.elan/bin/lake build LeanPool"
     steps = {step.get("name"): step for step in minimal["verify"]["steps"]}
     assert "--baseline 214" in steps["Verify minimal files"]["run"]
+
+
+def test_shards_build_the_modules_that_the_plan_lists() -> None:
+    """The plan alone knows a divided project's parts, and hands them over."""
+    jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
+    plan = {step.get("name"): step for step in jobs["plan"]["steps"]}
+    names = list(plan)
+    assert "$RUNNER_TEMP/shard-modules" in plan["Plan the build"]["run"]
+    handed = plan["Hand the shards their modules"]
+    assert handed["if"] == "steps.plan.outputs.mode == 'sharded'"
+    assert handed["with"]["if-no-files-found"] == "error"
+    assert names.index("Plan the build") < names.index("Hand the shards their modules")
+    # Dividing needs the imports: in every cold build, and in a dispatched run,
+    # which builds the whole pool because it has no diff.
+    parser = plan["Install the pinned Lean import parser"]
+    assert "cache-matched-key == ''" in parser["if"]
+    assert "github.event_name == 'workflow_dispatch'" in parser["if"]
+    assert names.index("Check for a warm build cache") < names.index(
+        "Install the pinned Lean import parser"
+    )
+
+    shard = {step.get("name"): step for step in jobs["shard"]["steps"]}
+    taken = shard["Download this run's module lists"]
+    assert taken["with"]["name"] == handed["with"]["name"]
+    assert "continue-on-error" not in taken
+    # The assembling job merges `ci-oleans-*` and `ci-validation-*` only.
+    assert not handed["with"]["name"].startswith(("ci-oleans-", "ci-validation-"))
+    validation = shard["Lint and audit this shard's projects"]
+    assert "matrix.projects != ''" in validation["if"]
+    assert validation["env"]["PROJECTS"] == "${{ matrix.projects }}"
+
+
+def test_main_saves_the_build_times_that_the_plan_reads() -> None:
+    """Every job that can build main's pool saves its times, and only for main."""
+    jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
+    plan = {step.get("name"): step for step in jobs["plan"]["steps"]}
+    restored = plan["Restore build times"]
+    prefix = restored["with"]["restore-keys"].strip()
+    assert restored["continue-on-error"] is True
+    # Cache maintenance keeps only the newest of a family it knows.
+    assert cache_family(prefix + "1-1") == prefix
+    for job in ("build", "finalize"):
+        steps = {step.get("name"): step for step in jobs[job]["steps"]}
+        names = list(steps)
+        for name in ("Collect build times", "Save build times"):
+            assert "github.ref == 'refs/heads/main'" in steps[name]["if"]
+            assert steps[name]["continue-on-error"] is True
+        saved = steps["Save build times"]["with"]
+        assert saved["path"] == restored["with"]["path"]
+        assert saved["key"].startswith(prefix)
+        # The run id makes each key new; a cache is never overwritten.
+        assert "github.run_id" in saved["key"]
+        assert names.index("Collect build times") < names.index("Save pool build")
+    assert "Save build times" not in {s.get("name") for s in jobs["shard"]["steps"]}
 
 
 def test_assembly_restores_projects_once_and_main_owns_full_cache():

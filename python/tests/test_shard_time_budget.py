@@ -17,6 +17,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from unittest import mock
 
 import pytest
 import yaml
@@ -447,7 +448,10 @@ def test_an_unfinished_shard_still_uploads_and_skips_validation() -> None:
         assert "if" not in step("shard", name), name
         assert "continue-on-error" not in step("shard", name), name
     validation = step("shard", "Lint and audit this shard's projects")
-    assert validation["if"] == "steps.shard-build.outputs.unfinished != 'true'"
+    # A shard that has only parts of projects has nothing to validate either.
+    assert validation["if"] == (
+        "steps.shard-build.outputs.unfinished != 'true' && matrix.projects != ''"
+    )
     assert validation["continue-on-error"] is True
     assert "SHARD_STARTED + SHARD_VALIDATION_MINUTES * 60" in validation["run"]
     bounded = 'timeout --kill-after=60 "$remaining" uv run python -m lean_pool.'
@@ -479,13 +483,17 @@ def run_build_step(
     stub.chmod(0o755)
     output = tmp_path / "output"
     output.touch()
+    (tmp_path / "shard-modules").mkdir()
+    (tmp_path / "shard-modules/07.txt").write_text(f"{MODULE}\n")
     budget = int(WORKFLOW["jobs"]["shard"]["env"]["SHARD_BUILD_MINUTES"])
     environment = {
         **os.environ,
         "HOME": str(home),
         "RUNNER_TEMP": str(tmp_path),
         "GITHUB_OUTPUT": str(output),
+        "SHARD": "07",
         "PROJECTS": "Sample",
+        "PARTS": "",
         "BUILD_TIME_BASE": "",
         "SHARD_BUILD_MINUTES": str(budget),
         "SHARD_STARTED": str(int(time.time()) - budget * 60 + seconds_left),
@@ -524,6 +532,14 @@ def test_the_build_step_passes_a_build_that_finishes(tmp_path: Path) -> None:
     status, output, log = run_build_step(tmp_path, lake, seconds_left=3600)
     assert (status, output) == (0, "")
     assert "reached its time budget" not in log
+
+
+def test_the_build_step_builds_the_modules_in_its_list(tmp_path: Path) -> None:
+    """The list decides, not the projects: a part is not a whole project."""
+    lake = 'echo "arguments: $*"\n'
+    status, _, log = run_build_step(tmp_path, lake, seconds_left=3600)
+    assert status == 0
+    assert log.splitlines()[-1] == f"arguments: build {MODULE}"
 
 
 def test_the_build_step_fails_a_build_that_fails(tmp_path: Path) -> None:
@@ -584,7 +600,14 @@ def sources_of(tmp_path: Path, files: dict[str, int]) -> dict[str, list[Path]]:
 
 def planned(sources: dict[str, list[Path]], measured: dict[str, float]) -> int:
     """Plan shards for all of `sources` under the given measurements."""
-    return PLANNER["planned_shards"](sources, set(sources), measured)
+    names = PLANNER["PoolCosts"].__init__.__globals__
+    with mock.patch.dict(names, load_measured_costs=lambda: dict(measured)):
+        costs = PLANNER["PoolCosts"](sources)
+    return PLANNER["planned_shards"](
+        sum(len(paths) for paths in sources.values()),
+        [costs.of(paths) for paths in sources.values()],
+        costs.in_seconds,
+    )
 
 
 def test_cheap_files_are_sharded_by_their_number(tmp_path: Path) -> None:

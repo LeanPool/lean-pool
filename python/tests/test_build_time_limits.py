@@ -1459,6 +1459,13 @@ def test_workflow_rebuilds_changed_modules_after_all_compiled_restores() -> None
         assert script.index("build_time_limits watch") < script.index(
             "build_time_limits check"
         )
+        # The gate's receipts come first; other modules get a plain time. A time
+        # that cannot be kept only costs balance, so it fails no build.
+        assert script.count("lean_pool.build_times record") == 1
+        assert script.index("build_time_limits check") < script.index(
+            "build_times record"
+        )
+        assert '|| echo "::warning::' in script[script.index("build_times record") :]
         # ``prepare`` and ``check`` need the base; ``watch`` takes it when known.
         assert script.count('--base "$time_base"') == 2 + watches
         assert (
@@ -1473,10 +1480,12 @@ def test_workflow_rebuilds_changed_modules_after_all_compiled_restores() -> None
         if name != "rebase":
             assert any("-m lean_pool.ci_pr_build" in s.get("run", "") for s in steps)
         if names_modules:
+            # The plan lists a shard's modules, which may be part of a project.
             assert (
-                'git ls-files -- "LeanPool/$project.lean" "LeanPool/$project/"'
-                in script
-            )
+                '"$RUNNER_TEMP/shard-modules/$SHARD.txt"'
+                if name == "shard"
+                else 'git ls-files -- "LeanPool/$project.lean" "LeanPool/$project/"'
+            ) in script
             assert script.count("--modules $modules") == 2
             assert "lake build $modules" in script
         else:

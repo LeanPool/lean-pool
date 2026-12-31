@@ -20,7 +20,8 @@ name: Lean Action CI
 #   toolchain/manifest bump, refactors touching many projects, or most of the
 #   pool to be linted and audited again after a checker changed), the dirty
 #   projects are bin-packed into parallel `shard` build jobs. Few pool projects
-#   import each other, so project-granular shards duplicate little work.
+#   import each other, so project-granular shards duplicate little work. A
+#   project too large for one job is divided between several by its imports.
 #   Each shard uploads only the files its build produced; `finalize` merges
 #   them, builds the root library (also a safety net: anything a shard
 #   missed is built here), and runs the whole-pool linters and quality
@@ -150,7 +151,8 @@ jobs:
           base_revision=$(PYTHONPATH=python python3 -m lean_pool.ci_cache revision --ref "$BASE_REF")
           echo "base_revision=$base_revision" >> "$GITHUB_OUTPUT"
           if [[ "$GITHUB_EVENT_NAME" =~ ^(pull_request|merge_group)$ ]] &&
-             ! git diff --quiet "$BASE_REF"...HEAD -- LeanPool/; then
+             ! git diff --quiet "$BASE_REF"...HEAD -- LeanPool/ \
+               scripts/ci/LeanPoolLinters.lean .github/workflows/lean_action_ci.yml; then
             echo "project-inputs=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -224,10 +226,26 @@ jobs:
           revision: ${{ steps.build-identity.outputs.revision }}
           lookup-only: true
 
+      # The planner reads the imports of a changed project, and those of the
+      # pool to divide large projects in a run that builds all of it.
       - name: Install the pinned Lean import parser
-        if: steps.build-identity.outputs.project-inputs == 'true' && inputs.force_full != true
+        if: >-
+          steps.build-identity.outputs.project-inputs == 'true' ||
+          github.event_name == 'workflow_dispatch' ||
+          steps.lake-cache.outputs.cache-matched-key == ''
         continue-on-error: true
         uses: ./.github/actions/install-lean
+
+      # Main saves these after each build (`Save build times`). Without them the
+      # planner estimates every file from the checked-in project costs.
+      - name: Restore build times
+        continue-on-error: true
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: ${{ runner.temp }}/build-times
+          key: LeanBuildTimes-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            LeanBuildTimes-v1-${{ runner.os }}-
 
       - name: Plan the build
         id: plan
@@ -312,6 +330,8 @@ jobs:
                  COLD="$cold" FORCE_FULL="$FORCE_FULL" MINIMAL_BUILD="$minimal_build" \
                  MAIN_PASSED="$main_passed" \
                  SAVED_RECEIPTS=.lake/validation-cache/v1/passes.json \
+                 BUILD_TIMES="$RUNNER_TEMP/build-times/build-times.json" \
+                 SHARD_MODULES="$RUNNER_TEMP/shard-modules" \
                  PYTHONPATH=python uv run --project python --locked \
                  python scripts/ci/plan-build-shards.py)
           planned_mode=$(echo "$plan" | python3 -c 'import json,sys; print(json.load(sys.stdin)["mode"])')
@@ -349,6 +369,17 @@ jobs:
             echo "reuse_run_id=$reuse_run_id"
             echo "previous_head=$previous_head"
           } >> "$GITHUB_OUTPUT"
+
+      # A list of thousands of modules does not fit into the matrix. It is kept
+      # as long as a failed shard may be run again.
+      - name: Hand the shards their modules
+        if: steps.plan.outputs.mode == 'sharded'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ci-shard-modules
+          path: ${{ runner.temp }}/shard-modules/*.txt
+          if-no-files-found: error
+          retention-days: 14
 
   # The fast path for ordinary content PRs and their queue groups: compile the
   # changed projects, what they import and what imports them, instead of
@@ -471,6 +502,8 @@ jobs:
             PYTHONPATH=python python3 -m lean_pool.build_time_limits check \
               --log shard-build.log --base "$time_base" --modules $modules
           fi
+          PYTHONPATH=python python3 -m lean_pool.build_times record --log shard-build.log \
+            || echo "::warning::Could not keep this build's times; the planner uses older ones."
 
       - name: Slim Lake setup files
         run: PYTHONPATH=python python3 -m lean_pool.slim_setup
@@ -746,12 +779,30 @@ jobs:
             PYTHONPATH=python python3 -m lean_pool.build_time_limits check \
               --log lean-build.log --base "$time_base"
           fi
+          PYTHONPATH=python python3 -m lean_pool.build_times record --log lean-build.log \
+            || echo "::warning::Could not keep this build's times; the planner uses older ones."
 
       # Lake writes setup files only as compiler inputs, each listing every
       # transitive import (~1.6 MB; ~46 GB pool-wide). Before validating,
       # caching, or uploading, keep just the local entries our readers use.
       - name: Slim Lake setup files
         run: PYTHONPATH=python python3 -m lean_pool.slim_setup
+
+      # The planner balances the next large build with these. They lie beside the
+      # outputs, whichever run compiled them, and main has the whole pool's.
+      - name: Collect build times
+        id: build-times
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: PYTHONPATH=python python3 -m lean_pool.build_times collect --output "$RUNNER_TEMP/build-times/build-times.json"
+
+      - name: Save build times
+        if: github.ref == 'refs/heads/main' && steps.build-times.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: ${{ runner.temp }}/build-times
+          key: LeanBuildTimes-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       # A minimal-verifier PR publishes only its own projects; the verifier
       # overlays them on the main cache. A cold merge-queue build publishes the
@@ -1032,6 +1083,20 @@ jobs:
             python/pyproject.toml
             python/uv.lock
 
+      - name: Download this run's module lists
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ci-shard-modules
+          path: ${{ runner.temp }}/shard-modules
+
+      - name: Name the projects this shard compiles, whole or in part
+        id: held
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          projects=$(cut -d. -f2 "$RUNNER_TEMP/shard-modules/$SHARD.txt" | sort -u | tr '\n' ' ')
+          echo "projects=$projects" >> "$GITHUB_OUTPUT"
+
       - name: Reuse compiled files from this PR's successful runs
         if: github.event_name == 'pull_request' && steps.cache.outputs.cache-hit != 'true'
         continue-on-error: true
@@ -1042,7 +1107,7 @@ jobs:
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           CURRENT_RUN: ${{ github.run_id }}
-          PROJECTS: ${{ matrix.projects }}
+          PROJECTS: ${{ steps.held.outputs.projects }}
         run: >-
           PYTHONPATH=python uv run --project python --locked python -m lean_pool.ci_pr_build
           --number "$PR_NUMBER" --branch "$PR_BRANCH"
@@ -1060,7 +1125,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BASE_SHA: ${{ github.event.merge_group.base_sha }}
           HEAD_SHA: ${{ github.event.merge_group.head_sha }}
-          PROJECTS: ${{ matrix.projects }}
+          PROJECTS: ${{ steps.held.outputs.projects }}
         run: >-
           PYTHONPATH=python uv run --project python --locked python -m lean_pool.queue_build
           --base "$BASE_SHA" --head "$HEAD_SHA" --projects "$PROJECTS"
@@ -1068,21 +1133,17 @@ jobs:
       - name: Build this shard's projects
         id: shard-build
         env:
+          SHARD: ${{ matrix.shard }}
           PROJECTS: ${{ matrix.projects }}
+          PARTS: ${{ matrix.parts }}
           BUILD_TIME_BASE: ${{ needs.plan.outputs.diff_base }}
         run: |
           set -euo pipefail
           touch "$RUNNER_TEMP/build-stamp"
           deadline=$((SHARD_STARTED + SHARD_BUILD_MINUTES * 60))
-          modules=""
-          # shellcheck disable=SC2086 # word-split the project list on purpose
-          for project in $PROJECTS; do
-            project_modules=$(git ls-files -- "LeanPool/$project.lean" "LeanPool/$project/" \
-              | grep '\.lean$' \
-              | sed -e 's/\.lean$//' -e 's#/#.#g' \
-              | tr '\n' ' ')
-            modules="$modules $project_modules"
-          done
+          echo "Projects: ${PROJECTS:-none}"
+          echo "Parts of divided projects: ${PARTS:-none}"
+          modules=$(tr '\n' ' ' < "$RUNNER_TEMP/shard-modules/$SHARD.txt")
           # After every cache/artifact restore, `prepare` forces a rebuild of
           # each changed file whose restored output has no recorded build time,
           # so `check` judges a time measured in CI for every changed file.
@@ -1132,6 +1193,8 @@ jobs:
             PYTHONPATH=python python3 -m lean_pool.build_time_limits check \
               --log shard-build.log --base "$time_base" --modules $modules ${unfinished:+--unfinished}
           fi
+          PYTHONPATH=python python3 -m lean_pool.build_times record --log shard-build.log \
+            || echo "::warning::Could not keep this build's times; the planner uses older ones."
 
       # Lake writes setup files only as compiler inputs, each listing every
       # transitive import (~1.6 MB; ~46 GB pool-wide). Before validating,
@@ -1192,7 +1255,8 @@ jobs:
       # stopping it loses nothing that `finalize` would not do anyway.
       - name: Lint and audit this shard's projects
         id: shard-validation
-        if: steps.shard-build.outputs.unfinished != 'true'
+        # No shard has all of a divided project; `finalize` validates those.
+        if: steps.shard-build.outputs.unfinished != 'true' && matrix.projects != ''
         continue-on-error: true
         env:
           PROJECTS: ${{ matrix.projects }}
@@ -1381,12 +1445,30 @@ jobs:
             PYTHONPATH=python python3 -m lean_pool.build_time_limits check \
               --log lean-build.log --base "$time_base"
           fi
+          PYTHONPATH=python python3 -m lean_pool.build_times record --log lean-build.log \
+            || echo "::warning::Could not keep this build's times; the planner uses older ones."
 
       # Lake writes setup files only as compiler inputs, each listing every
       # transitive import (~1.6 MB; ~46 GB pool-wide). Before validating,
       # caching, or uploading, keep just the local entries our readers use.
       - name: Slim Lake setup files
         run: PYTHONPATH=python python3 -m lean_pool.slim_setup
+
+      # The planner balances the next large build with these. They lie beside the
+      # outputs, whichever run compiled them, and main has the whole pool's.
+      - name: Collect build times
+        id: build-times
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: PYTHONPATH=python python3 -m lean_pool.build_times collect --output "$RUNNER_TEMP/build-times/build-times.json"
+
+      - name: Save build times
+        if: github.ref == 'refs/heads/main' && steps.build-times.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        with:
+          path: ${{ runner.temp }}/build-times
+          key: LeanBuildTimes-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       # A minimal-verifier PR publishes only its own projects; the verifier
       # overlays them on the main cache. A cold merge-queue build publishes the
@@ -1721,6 +1803,8 @@ jobs:
             PYTHONPATH=python python3 -m lean_pool.build_time_limits check \
               --log lean-build.log --base "$time_base"
           fi
+          PYTHONPATH=python python3 -m lean_pool.build_times record --log lean-build.log \
+            || echo "::warning::Could not keep this build's times; the planner uses older ones."
 
       # Lake writes setup files only as compiler inputs, each listing every
       # transitive import (~1.6 MB; ~46 GB pool-wide). Before validating,
