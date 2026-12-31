@@ -28,8 +28,10 @@ open Arith Mobile MixedTate.Kalman Matrix
 open Real (exp)
 
 /-- Budget of smaller-order logarithmic errors (e.g. dimension costs). -/
-irreducible_def overhead (s : ℕ) (B : ℝ) : ℝ :=
+def overhead (s : ℕ) (B : ℝ) : ℝ :=
   exp ((s:ℝ)^25000) * B
+
+theorem overhead_def (s : ℕ) (B : ℝ) : overhead s B = exp ((s:ℝ)^25000) * B := rfl
 
 /-- The `LoopD` value assembled from `alphabet s n := level s p ℓ := overhead s B`. -/
 abbrev cfg (s : ℕ) (p : Nat.Primes) (B : ℝ) : Config where
@@ -44,8 +46,10 @@ lemma cfg_n (s p B) : (cfg s p B).n = level s p := rfl
 lemma cfg_ell (s p B) : (cfg s p B).ℓ = overhead s B := rfl
 
 /-- Move height ceiling. -/
-irreducible_def hcap (s : ℕ) (B : ℝ) : ℝ :=
+def hcap (s : ℕ) (B : ℝ) : ℝ :=
   precision s * B / exp ((s:ℝ)^90)
+
+theorem hcap_def (s : ℕ) (B : ℝ) : hcap s B = precision s * B / exp ((s:ℝ)^90) := rfl
 
 /-- World conditions at which we can apply both laws. -/
 structure WorldInputs {s p B}
@@ -70,7 +74,9 @@ def WorldLaw : Prop :=
     WorldInputs w gal → w.Good → Obstacle s p K (w.P false) gal B
 
 /-- Large frame budget (amplification only). -/
-irreducible_def ampFrame (s : ℕ) : ℝ := (s:ℝ)^12000
+def ampFrame (s : ℕ) : ℝ := (s:ℝ)^12000
+
+theorem ampFrame_def (s : ℕ) : ampFrame s = (s:ℝ)^12000 := rfl
 
 /-- Allows grid separation even a bit below requested precision! -/
 def ampU (s : ℕ) (B : ℝ) : ℝ := 2 * (precision s * B)

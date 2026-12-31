@@ -46,14 +46,18 @@ namespace Engine
 @[expose] public section
 
 /-- Localization budget (ordinary). -/
-irreducible_def small (s : ℕ) : ℕ := 2^(s^120)
+def small (s : ℕ) : ℕ := 2^(s^120)
 
 /-- Localization budget (amplified). We can re-use it for complexity. -/
-irreducible_def large (s : ℕ) : ℕ := 2^(s^11000)
+def large (s : ℕ) : ℕ := 2^(s^11000)
 
 /-- Jet length. -/
-irreducible_def jets (s : ℕ) (B : ℝ) : ℕ :=
+def jets (s : ℕ) (B : ℝ) : ℕ :=
   ⌈precision s * B / exp ((s:ℝ)^100)⌉₊
+
+theorem small_def (s : ℕ) : small s = 2 ^ (s ^ 120) := rfl
+theorem large_def (s : ℕ) : large s = 2 ^ (s ^ 11000) := rfl
+theorem jets_def (s : ℕ) (B : ℝ) : jets s B = ⌈precision s * B / exp ((s:ℝ)^100)⌉₊ := rfl
 
 /-- The cost assigned to the data used by `Engine`, given by `d * (card ι + H)`. -/
 def cost (ι : Type) [Fintype ι] (d : ℕ) (H : ℝ) : ℝ :=

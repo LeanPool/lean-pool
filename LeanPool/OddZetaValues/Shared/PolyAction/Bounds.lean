@@ -425,7 +425,7 @@ lemma norm_bind₁_sub_le_pow {x y : σ → MvPolynomial τ R}
     (hx : ∀ i, ‖x i‖ ≤ B) (hy : ∀ i, ‖y i‖ ≤ B)
     (hxy : ∀ i, ‖x i - y i‖ ≤ E)
     {p : MvPolynomial σ R} (hp : p.totalDegree ≤ d) :
-    ‖bind₁ x p - bind₁ y p‖ ≤ ‖p‖ * (d * B ^ (d - 1)) * E :=
+    ‖aeval x p - aeval y p‖ ≤ ‖p‖ * (d * B ^ (d - 1)) * E :=
   norm_eval₂Hom_sub_le_pow (φ := C) (by simp) hB hE hx hy hxy hp
 
 end MvPolynomial
@@ -469,7 +469,7 @@ lemma sum_norm_subMat_sub_le [Fintype J] {f g : τ → MvPolynomial σ R}
     {out : I → τ →₀ ℕ} {inp : J → σ →₀ ℕ} (hi : Function.Injective inp)
     {i : I} (ho : (out i).degree ≤ d) :
     ∑ j, ‖subMat out inp f i j - subMat out inp g i j‖ ≤ d * B ^ (d - 1) * E := by
-  simp only [subMat_apply, ← coeff_sub]
+  simp only [subMat_apply]
   exact (sum_norm_coeff_le hi _).trans (norm_monoEval_sub_le hB hE hf hg hfg ho)
 
 variable [Fintype σ] {M N : Matrix τ σ R} {b c : τ → R}

@@ -372,7 +372,11 @@ theorem univariate_intertwine {f g u : Series R α b}
     u * univariate a f = univariate a g * u := by
   have hp : SemiconjBy u (pos f) (pos g) := by
     rw [pos_eq, pos_eq, ha]
-    exact SemiconjBy.sub_right h (Algebra.commutes (aug g) u).symm
+    change u * (f - const (aug g)) = (g - const (aug g)) * u
+    have hcu : u * const (aug g) = const (aug g) * u := by
+      ext l
+      simp [mul_comm]
+    rw [mul_sub, sub_mul, h, hcu]
   refine trunc_ext fun n hn => ?_
   rewrite [map_mul, map_mul, trunc_univariate, trunc_univariate,
       univariate_fin, univariate_fin, Finset.mul_sum, Finset.sum_mul]

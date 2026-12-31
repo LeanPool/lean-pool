@@ -117,8 +117,8 @@ lemma glBlock_split (x : ∀ i, GL (d i) R) (i : ι) :
   apply Matrix.ext
   rintro (k | ⟨j, k⟩) (l | ⟨j', l⟩)
   · exact blockDiagonal'_apply_eq (fun j => (x j).val) _ _ _
-  · exact blockDiagonal'_apply_ne (fun j => (x j).val) _ _ j'.2.symm
-  · exact blockDiagonal'_apply_ne (fun j => (x j).val) _ _ j.2
+  · exact blockDiagonal'_apply_ne (fun j => (x j).val) _ _ j'.property.symm
+  · exact blockDiagonal'_apply_ne (fun j => (x j).val) _ _ j.property
   · change blockDiagonal' (fun a => (x a).val) ⟨j, k⟩ ⟨j', l⟩ =
       blockDiagonal' (fun a : {j // j ≠ i} => (x a).val) ⟨j, k⟩ ⟨j', l⟩
     rcases eq_or_ne j j' with h|h

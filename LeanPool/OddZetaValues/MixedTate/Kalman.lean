@@ -56,17 +56,17 @@ to unfold when needed.
 -/
 
 /-- Nominal memory alphabet size. -/
-irreducible_def alphabet (s : ℕ) : ℕ := 2 ^ (s ^ 10000)
+def alphabet (s : ℕ) : ℕ := 2 ^ (s ^ 10000)
 
 /-- Number of p-adic digits we try to eliminate. -/
-irreducible_def digits (s : ℕ) : ℕ := s ^ 20000
+def digits (s : ℕ) : ℕ := s ^ 20000
 
 /-- Primary part of the modulus, controlling each correction's numerator. -/
 def primary (s : ℕ) (p : Nat.Primes) : ℕ := p.val ^ digits s
 
 /-- Smaller auxiliary factor: we accept a residual uncertainty of labels at
 this level. Its role is to make the corrections tiny at infinity. -/
-irreducible_def extra (s : ℕ) : ℕ := 2 ^ (s ^ 5000) + 1
+def extra (s : ℕ) : ℕ := 2 ^ (s ^ 5000) + 1
 
 /-- The `Kalman` value assembled from `primary s p * extra s`. -/
 def level (s : ℕ) (p : Nat.Primes) : ℕ := primary s p * extra s
@@ -75,22 +75,28 @@ theorem primary_dvd_level (s : ℕ) (p : Nat.Primes) : primary s p ∣ level s p
   dvd_mul_right ..
 
 instance (s : ℕ) : NeZero (alphabet s) :=
-  ⟨by rw [alphabet_def]; positivity⟩
+  ⟨by rw [alphabet]; positivity⟩
 
 instance (s : ℕ) (p : Nat.Primes) : NeZero (primary s p) :=
-  ⟨pow_ne_zero _ p.2.ne_zero⟩
+  ⟨pow_ne_zero _ p.property.ne_zero⟩
 
 instance (s : ℕ) : NeZero (extra s) :=
-  ⟨by rw [extra_def]; exact Nat.succ_ne_zero _⟩
+  ⟨by rw [extra]; exact Nat.succ_ne_zero _⟩
 
 instance (s : ℕ) (p : Nat.Primes) : NeZero (level s p) :=
   ⟨mul_ne_zero (NeZero.ne (primary s p)) (NeZero.ne (extra s))⟩
 
 /-- Terminal number of allowed distinct labels. -/
-irreducible_def lastWidth (s : ℕ) : ℕ := 2 ^ (s ^ 6000)
+def lastWidth (s : ℕ) : ℕ := 2 ^ (s ^ 6000)
 
 /-- Requested precision / height ratio. -/
-irreducible_def precision (s : ℕ) : ℝ := Real.exp ((s:ℝ) ^ 30000)
+def precision (s : ℕ) : ℝ := Real.exp ((s:ℝ) ^ 30000)
+
+theorem alphabet_def (s : ℕ) : alphabet s = 2 ^ (s ^ 10000) := rfl
+theorem digits_def (s : ℕ) : digits s = s ^ 20000 := rfl
+theorem extra_def (s : ℕ) : extra s = 2 ^ (s ^ 5000) + 1 := rfl
+theorem lastWidth_def (s : ℕ) : lastWidth s = 2 ^ (s ^ 6000) := rfl
+theorem precision_def (s : ℕ) : precision s = Real.exp ((s:ℝ) ^ 30000) := rfl
 
 variable (s : ℕ) (p : Nat.Primes) (K : IntermediateField ℚ ℂ)
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
