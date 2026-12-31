@@ -7,8 +7,9 @@ summary: >-
   current is the native oriented bond flux. A finite tick interval has negative
   right-cut transfer and rising regional staggered phase charge; an open interval
   of mode weights also has rising regional spatial intensity at the first tick.
-  These are periodic tangent-sector results, not a nonlinear or infinite-line
-  backflow theorem.
+  The native action derivative assumes `StableBand h`; the weighted regional
+  readout error assumes `StableBand h` and `0 ≤ w ≤ 1`. These are periodic
+  tangent-sector results, not a nonlinear or infinite-line backflow theorem.
 branch: mathematical physics
 entry_module: LeanPool.C19Backflow
 authors:
@@ -35,8 +36,8 @@ main_declarations:
 main_results:
 - declaration: Backflow.full_action_derivative
   informal: >-
-    The free two-mode line is the first variation of the actual reciprocal
-    centered update, with zero first-order regulator response.
+    Under `StableBand h`, the free two-mode line is the first variation of the
+    actual reciprocal centered update, with zero first-order regulator response.
 - declaration: Backflow.plane_flux_is_action_flux
   informal: >-
     The planar current is the sum of both orientations of the directed C19
@@ -47,8 +48,10 @@ main_results:
     the regional native staggered phase charge increases by a certified amount.
 - declaration: Backflow.weighted_regional_readout_error
   informal: >-
-    A four-slice bound quantifies the difference between native time-link phase
-    charge and regional spatial intensity for a weighted two-mode packet.
+    Under `StableBand h` and `0 ≤ w ≤ 1`, a four-slice bound quantifies the
+    difference between weighted native time-link phase charge and weighted
+    regional spatial intensity scaled by the slow-mode root's imaginary part
+    divided by `h`, at every tick.
 - declaration: Backflow.weighted_both_effects
   informal: >-
     An open interval of two-mode weights has negative current through sixteen

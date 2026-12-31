@@ -7,8 +7,10 @@ project:
     cubic-lattice action has positive individual-mode currents and negative
     coherent current. The oriented native bond flux gives finite-tick regional
     staggered-charge transfer. An open weight interval also shows first-tick
-    regional spatial-intensity increase. No nonlinear electron or continuum
-    infinite-line backflow statement is claimed.
+    regional spatial-intensity increase. The native action derivative assumes
+    `StableBand h`; the weighted regional readout error assumes `StableBand h`
+    and `0 ≤ w ≤ 1`. No nonlinear electron or continuum infinite-line backflow
+    statement is claimed.
   authors:
   - G. D. Partin
   license: MIT

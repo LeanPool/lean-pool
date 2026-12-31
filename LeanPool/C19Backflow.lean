@@ -28,6 +28,13 @@ Tags: mathematical-physics, quantum-dynamics, quantum-backflow, cubic-lattice
 MSC: 81Q05, 39A14
 -/
 
+/-! ## Scope of the native derivative and regional readout
+
+The native action derivative assumes `StableBand h`. The weighted regional
+readout error assumes `StableBand h` and `0 ≤ w ≤ 1`; the fixed-step backflow
+and open-weight-interval certificates retain their stated scope.
+-/
+
 /-! ## Upstream MIT notice
 
 MIT License
