@@ -204,7 +204,7 @@ private theorem ScheideReplacementUsedWitness_witness_127.{u_1, u_2} :
                 exact Fin.ext hlast
               _ = (R d).f1 := (R d).replacement_last_edges.1
           refine ⟨D.v0 d, hv0Z, ?_⟩
-          have hc' : c = d.1 := Option.some.inj (hjc.symm.trans (he ▸ f1Fixed))
+          have hc' : c = d.val := Option.some.inj (hjc.symm.trans (he ▸ f1Fixed))
           rw [hc', effect.2.2.2.1]
           exact Finset.mem_insert_self _ _
         · have he : (R d).replacementTree.edge j = (R d).f2 := by
@@ -217,7 +217,7 @@ private theorem ScheideReplacementUsedWitness_witness_127.{u_1, u_2} :
                 exact Fin.ext hlast
               _ = (R d).f2 := (R d).replacement_last_edges.2
           refine ⟨D.v0 d, hv0Z, ?_⟩
-          have hc' : c = d.1 := Option.some.inj (hjc.symm.trans (he ▸ f2Fixed))
+          have hc' : c = d.val := Option.some.inj (hjc.symm.trans (he ▸ f2Fixed))
           rw [hc', effect.2.2.2.1]
           exact Finset.mem_insert_self _ _
 
@@ -234,7 +234,7 @@ theorem ScheideReplacementUsedWitness {V E : Type*}
     ∀
       c ∈
         TreeUsedColors
-          (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d)))
+          (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d)))
           (R d).replacementTree,
     ∃
       z ∈
@@ -242,13 +242,13 @@ theorem ScheideReplacementUsedWitness {V E : Type*}
           {C.blockVertex (D.gammaIndex d) 0, C.blockVertex (D.gammaIndex d) 1},
     c ∈
       MissingColors G
-        (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d))) z := by
+        (TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d))) z := by
   classical
   intro c0 hc0
   simp only [TreeUsedColors, Finset.mem_filter, Finset.mem_univ, true_and] at hc0
   let q := C.p - 1 + 2 * (D.gammaIndex d).val
   let phiD := TwoColorComponentSwap G phi
-    (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d))
+    (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d))
   have effect := ScheideDefectiveSwitchEffect G k e0 phi T C D d
   have global := C.globally_maximum
   have tash : TashkinovTree G e0 phi T := global.2.1
@@ -271,11 +271,11 @@ theorem ScheideReplacementUsedWitness {V E : Type*}
         simp
     · intro heq
       have unused := (ScheideGlobalMaximumUnused G k e0 phi T global).1
-      apply (Finset.disjoint_left.mp unused) d.2
+      apply (Finset.disjoint_left.mp unused) d.property
       simp only [TreeUsedColors, Finset.mem_filter, Finset.mem_univ, true_and]
       refine ⟨n, hnpos, ?_⟩
       simpa [heq] using D.f0_color d
-  have f1Fixed : phiD (R d).f1 = some d.1 := by
+  have f1Fixed : phiD (R d).f1 = some d.val := by
     have hf := effect.2.2.2.2.1 (R d).f1
       ⟨(R d).v1, (Finset.mem_sdiff.mp (R d).v1_in_remainder).1, by
         change (R d).v1 ∈ G.ends ((R d).f1)
@@ -283,7 +283,7 @@ theorem ScheideReplacementUsedWitness {V E : Type*}
         simp []⟩
       (R d).f0_ne_f1.symm
     simpa [phiD] using hf.trans (R d).f1_color
-  have f2Fixed : phiD (R d).f2 = some d.1 := by
+  have f2Fixed : phiD (R d).f2 = some d.val := by
     have hf := effect.2.2.2.2.1 (R d).f2
       ⟨(R d).v2, (Finset.mem_sdiff.mp (R d).v2_in_remainder).1, by
         change (R d).v2 ∈ G.ends ((R d).f2)

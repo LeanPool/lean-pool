@@ -53,10 +53,10 @@ private theorem mem_extremePoints_iff (K : Face X) {x : E} :
 private theorem natCard_ofFace (F : Face X) {p : Face X → Prop} {q : Face (F : Set E) → Prop}
     (hpq : ∀ K, q K ↔ p (F.ofFace K)) (hp : ∀ K, p K → (K : Set E) ⊆ F) :
     Nat.card {K : Face (F : Set E) // q K} = Nat.card {K : Face X // p K} := by
-  refine Nat.card_congr (Equiv.ofBijective (fun K ↦ ⟨F.ofFace K.1, (hpq K.1).1 K.2⟩)
+  refine Nat.card_congr (Equiv.ofBijective (fun K ↦ ⟨F.ofFace K.val, (hpq K.val).1 K.property⟩)
     ⟨fun K L h ↦ Subtype.ext (Face.ofFace_injective F (congrArg Subtype.val h)), fun K ↦ ?_⟩)
-  obtain ⟨K', hK'⟩ := Face.exists_ofFace_eq F K.1 (hp K.1 K.2)
-  exact ⟨⟨K', (hpq K').2 (hK' ▸ K.2)⟩, Subtype.ext hK'⟩
+  obtain ⟨K', hK'⟩ := Face.exists_ofFace_eq F K.val (hp K.val K.property)
+  exact ⟨⟨K', (hpq K').2 (hK' ▸ K.property)⟩, Subtype.ext hK'⟩
 
 /-- A full-dimensional set in a five-dimensional space has a five-dimensional span. -/
 private theorem finrank_vectorSpan (hfull : FullDim X) (h5 : finrank ℝ E = 5) :

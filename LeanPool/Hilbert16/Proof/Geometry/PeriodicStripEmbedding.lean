@@ -273,7 +273,7 @@ theorem periodicStripEmbedding
     have hc : ContinuousOn F Dδ := hFloc.continuousOn.mono hδD
     have ho : IsOpenMap (Dδ.domRestrict F) := by
       intro A hA
-      have hAo : IsOpen (Subtype.val '' A) := hDδ.isOpenMap_subtype_val A hA
+      have hAo : IsOpen (Subtype.val '' A) := hDδ.isOpenMap_subtypeVal A hA
       have hsub : Subtype.val '' A ⊆ D := by
         rintro _ ⟨x, _, rfl⟩
         exact hδD x.property

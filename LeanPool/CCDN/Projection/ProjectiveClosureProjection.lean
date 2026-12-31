@@ -81,9 +81,9 @@ theorem projectiveClosureIdeal_projection_kernel
     (I : Ideal (MvPolynomial (Fin n) K))
     (a : Fin m → MvPolynomial (Fin n) K)
     (ha : ∀ i, (a i).IsHomogeneous 1) :
-    projectiveClosureIdeal (RingHom.ker (projectionCoordinateMap I a)) =
+    projectiveClosureIdeal (RingHom.ker (projectionCoordinateMap I a).toRingHom) =
       RingHom.ker (projectionCoordinateMap (projectiveClosureIdeal I)
-        (closureProjectionCoordinates a)) := by
+        (closureProjectionCoordinates a)).toRingHom := by
   ext f
   rw [mem_projectionCoordinateMap_ker, mem_projectiveClosureIdeal_iff,
     mem_projectiveClosureIdeal_iff]

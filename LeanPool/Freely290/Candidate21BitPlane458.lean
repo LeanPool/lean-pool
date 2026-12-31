@@ -417,8 +417,9 @@ private theorem candidate21BitPlane458UnitRanges (r : Fin 132)
       (by decide +kernel) r
   simpa only [candidate21BitPlane458UnitR, hg, Bool.not_true, Bool.false_or] using allRows
 
-private def candidate21BitPlane458MultiplePoints : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[0x12f47f80d3af5fd6eaea3dfab0d10a5dd6519d2899e468038e1ee,
+/-- Chunk 0 of the table `candidate21BitPlane458MultiplePoints`. -/
+private def candidate21BitPlane458MultiplePointsChunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[0x12f47f80d3af5fd6eaea3dfab0d10a5dd6519d2899e468038e1ee,
           0x18c8de574f62a68ff398b8ae40c45eb166d2699e5dc51bbacb7cc1aab814a993,
           0xf4fd023571687f3b7af71c3d3c2fe14fd96ff46f7b69090512f6fd772dc91bc2,
           0xb2ade5cf12376be278acb87bcd52a3263e2617bff7c759eb2553c9e6a9b71622,
@@ -478,8 +479,11 @@ private def candidate21BitPlane458MultiplePoints : BitPlane.Vector :=
           2 × 0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000080000000000000000000000000000000000000000000000080001
   ],
-        131072]⟩,
-    ⟨[freelyPackedNat%[0xa80810283808020220310728c400a420449204a6844000601808,
+        131072]⟩
+
+/-- Chunk 1 of the table `candidate21BitPlane458MultiplePoints`. -/
+private def candidate21BitPlane458MultiplePointsChunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[0xa80810283808020220310728c400a420449204a6844000601808,
           0x820090300904468060104020208088a146958100c01400100320800240080070,
           0x00681014402040002840405810c90022004081c02880763d1040104405000314,
           0x4d10008a00023020008d121565105420201810824d140202201020010800403c,
@@ -577,8 +581,11 @@ private def candidate21BitPlane458MultiplePoints : BitPlane.Vector :=
           0x0000000000000000000000000000001000000000000000000000000000000000,
           0x0000000000000000000000000000000000000000001480000000000000000000,
           0x0240000000000000000000000000000000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]]⟩,
-    ⟨[freelyPackedNat%[0x20202c0400000000040000010010000002009450c020480000004,
+          0x0000000000000000000000000000000000000000000000000000000000000000]]⟩
+
+/-- Chunk 2 of the table `candidate21BitPlane458MultiplePoints`. -/
+private def candidate21BitPlane458MultiplePointsChunk2 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[0x20202c0400000000040000010010000002009450c020480000004,
           0x00084080044200400000000810200c800000800600480002280441202014c102,
           0x30001a000010800000910040c1a0420008800021000080006600042001001040,
           0x210001442107020008000000800c010400000080000000400001c88440800026,
@@ -624,8 +631,11 @@ private def candidate21BitPlane458MultiplePoints : BitPlane.Vector :=
         freelyPackedNat%[
           0x800000000000000000000000000000000000000000000000000,
           4 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]]⟩,
-    ⟨[freelyPackedNat%[0xa4610e2aec5221150e55056aa2fc5a22541220a115ea3803efea,
+  ]]⟩
+
+/-- Chunk 3 of the table `candidate21BitPlane458MultiplePoints`. -/
+private def candidate21BitPlane458MultiplePointsChunk3 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[0xa4610e2aec5221150e55056aa2fc5a22541220a115ea3803efea,
           0x46852ad2a88467050e435aa06d16827dfa82011144805419c7a00840dd005950,
           0x00c0804540a419288000c000000000c086000010081e3de00880804d52188202,
           0x0e97a4080800112200104681011070e089432052000404847812040020080018,
@@ -644,7 +654,11 @@ private def candidate21BitPlane458MultiplePoints : BitPlane.Vector :=
           0xa152902d577100aad0a8a05b02c8550000785eaab17ea3e0000d96bf029d862d,
           0xbf0f6eb0bf43c6d77ffe3fbf387ffd3e787fffcdf7e0001bc1776db00c677dac,
           0xe0001bf7f6fceedc5fefb876fee30e1f761cdf0dfafbbb7b87ec7bb8df77fcc1,
-          0x7fddf6cfedffd7eeefa037fbff00dc7e77e1bfdf8feffbbdd33f6c3fd77f0007]]⟩⟩
+          0x7fddf6cfedffd7eeefa037fbff00dc7e77e1bfdf8feffbbdd33f6c3fd77f0007]]⟩
+
+private def candidate21BitPlane458MultiplePoints : BitPlane.Vector :=
+  ⟨candidate21BitPlane458MultiplePointsChunk0, candidate21BitPlane458MultiplePointsChunk1,
+   candidate21BitPlane458MultiplePointsChunk2, candidate21BitPlane458MultiplePointsChunk3⟩
 private def candidate21BitPlane458MultipleValues : BitPlane.Words :=
   [freelyPackedNat%[0x3ff6704ffe83c9fff061dffc37feff0ffe1cf1c9bffc7f20000f,
       0x60c1b01b0dd00fe1ff7f803e01b80fffffd03ba67fe57ebffffc8efa01978399,

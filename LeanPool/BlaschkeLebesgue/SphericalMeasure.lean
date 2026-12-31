@@ -34,7 +34,7 @@ namespace BlaschkeLebesgue
   {v | c ≤ ⟪u, (v : Space)⟫_ℝ}
 
 theorem measurableSet_sphereCap (u : Space) (c : ℝ) : MeasurableSet (sphereCap u c) :=
-  isClosed_le continuous_const (continuous_const.inner continuous_subtype_val)
+  isClosed_le continuous_const (continuous_const.inner continuous_subtypeVal)
     |>.measurableSet
 
 theorem mem_sphereCap_iff {u : Space} {c : ℝ} {v : UnitSphere} :

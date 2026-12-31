@@ -42,8 +42,8 @@ theorem ae_singleton_outside_condExp_pos_environmentLaw_of_isForwardMeasurable
   let siteEval : (siteIndex → ℝ) → ℝ :=
     fun a => a ⟨site, by simp [siteIndex]⟩
   let X : Environment → ℝ :=
-    fun ω => siteEval (fun z : siteIndex => ω z.1)
-  let H : Environment → (awayIndex → ℝ) := fun ω z => ω z.1
+    fun ω => siteEval (fun z : siteIndex => ω z.val)
+  let H : Environment → (awayIndex → ℝ) := fun ω z => ω z.val
   let mSite : MeasurableSpace Environment :=
     MeasurableSpace.comap X (inferInstance : MeasurableSpace ℝ)
   let mAway : MeasurableSpace Environment :=
@@ -59,8 +59,8 @@ theorem ae_singleton_outside_condExp_pos_environmentLaw_of_isForwardMeasurable
     intro z hzSite hzAway
     exact hzAway (by simpa [siteIndex] using hzSite)
   have hArrays :
-      IndepFun (fun ω (z : siteIndex) => ω z.1)
-        (fun ω (z : awayIndex) => ω z.1) (environmentLaw μ) :=
+      IndepFun (fun ω (z : siteIndex) => ω z.val)
+        (fun ω (z : awayIndex) => ω z.val) (environmentLaw μ) :=
     ProbabilityBasics.indepFun_restrict_of_iIndepFun
       (environmentLaw μ) (fun z ω => ω z)
       (iIndepFun_environment_eval μ)
@@ -70,8 +70,8 @@ theorem ae_singleton_outside_condExp_pos_environmentLaw_of_isForwardMeasurable
     measurable_pi_apply (⟨site, by simp [siteIndex]⟩ : siteIndex)
   have hSiteAway : IndepFun X H (environmentLaw μ) := by
     change IndepFun
-      (siteEval ∘ (fun ω (z : siteIndex) => ω z.1))
-      (fun ω (z : awayIndex) => ω z.1) (environmentLaw μ)
+      (siteEval ∘ (fun ω (z : siteIndex) => ω z.val))
+      (fun ω (z : awayIndex) => ω z.val) (environmentLaw μ)
     exact hArrays.comp hSiteEval measurable_id
   have hSiteFunction : X = fun ω : Environment => ω site := by
     funext ω
@@ -80,7 +80,7 @@ theorem ae_singleton_outside_condExp_pos_environmentLaw_of_isForwardMeasurable
   have hAwayMeasurable : Measurable H := by
     apply measurable_pi_iff.mpr
     intro z
-    exact measurable_environment_eval z.1
+    exact measurable_environment_eval z.val
   have hAwayLeAmbient : mAway ≤ mEnvironment := by
     change MeasurableSpace.comap H
       (inferInstance : MeasurableSpace (awayIndex → ℝ)) ≤ mEnvironment
@@ -94,15 +94,15 @@ theorem ae_singleton_outside_condExp_pos_environmentLaw_of_isForwardMeasurable
       exact hy site (by simp)
     have hNortheastWeights :
         @Measurable Environment ({z : Lattice // y ≤ z} → ℝ)
-          mAway inferInstance (fun ω z => ω z.1) := by
+          mAway inferInstance (fun ω z => ω z.val) := by
       let : MeasurableSpace Environment := mAway
       apply measurable_pi_iff.mpr
       intro z
-      have hzNotSite : z.1 ≠ site := by
+      have hzNotSite : z.val ≠ site := by
         intro hz
         apply hyNotLeSite
-        simpa [hz] using z.2
-      exact (measurable_pi_apply (⟨z.1, hzNotSite⟩ : awayIndex)).comp
+        simpa [hz] using z.property
+      exact (measurable_pi_apply (⟨z.val, hzNotSite⟩ : awayIndex)).comp
         (comap_measurable H)
     simpa only [forwardWeightSigma] using hNortheastWeights.comap_le
   -- Every weight and every required edge increment is measurable in the away field.
@@ -114,27 +114,27 @@ theorem ae_singleton_outside_condExp_pos_environmentLaw_of_isForwardMeasurable
     intro j
     cases j with
     | inl x =>
-        have hxNotSite : x.1 ≠ site := by
+        have hxNotSite : x.val ≠ site := by
           intro hx
-          apply x.2
+          apply x.property
           simp [hx]
-        change Measurable (fun ω : Environment => ω x.1)
-        exact (measurable_pi_apply (⟨x.1, hxNotSite⟩ : awayIndex)).comp
+        change Measurable (fun ω : Environment => ω x.val)
+        exact (measurable_pi_apply (⟨x.val, hxNotSite⟩ : awayIndex)).comp
           (comap_measurable H)
     | inr yi =>
         rcases yi with ⟨y, i⟩
-        have hStep : y.1 ≤ y.1 + finiteEdgeStep i := by
+        have hStep : y.val ≤ y.val + finiteEdgeStep i := by
           fin_cases i <;> simp [finiteEdgeStep, Prod.le_def]
         have hBForward :
-            Measurable[forwardWeightSigma y.1]
-              (fun ω : Environment => B y.1 (y.1 + finiteEdgeStep i) ω) :=
-          hForward y.1 y.1 (y.1 + finiteEdgeStep i) le_rfl hStep
+            Measurable[forwardWeightSigma y.val]
+              (fun ω : Environment => B y.val (y.val + finiteEdgeStep i) ω) :=
+          hForward y.val y.val (y.val + finiteEdgeStep i) le_rfl hStep
         have hBAway :
             Measurable[mAway]
-              (fun ω : Environment => B y.1 (y.1 + finiteEdgeStep i) ω) :=
-          hBForward.mono (hForwardLeAway y.1 y.2) le_rfl
+              (fun ω : Environment => B y.val (y.val + finiteEdgeStep i) ω) :=
+          hBForward.mono (hForwardLeAway y.val y.property) le_rfl
         change Measurable
-          (fun ω : Environment => B y.1 (y.1 + finiteEdgeStep i) ω)
+          (fun ω : Environment => B y.val (y.val + finiteEdgeStep i) ω)
         exact hBAway
   -- The outside field is contained in the away field, so it inherits independence.
   have hOutsideLeAway : mOutside ≤ mAway := by

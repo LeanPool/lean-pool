@@ -429,7 +429,7 @@ theorem X3_memLp_lpMap {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
       ENNReal.ofReal c * (ENNReal.ofReal (n.factorial * (L₂ : ℝ) ^ n) ^ (1 / r) *
         eLpNorm a (ENNReal.ofReal r) (volume.restrict Ψ.target)) :=
     h1.trans (by gcongr)
-  refine ⟨h3.trans_lt ?_, h3⟩
+  refine ⟨(memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 hr)).2 (h3.trans_lt ?_), h3⟩
   exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top (ENNReal.mul_lt_top
     (ENNReal.rpow_lt_top_of_nonneg (by positivity) ENNReal.ofReal_ne_top) (Lp.eLpNorm_lt_top a))
 
@@ -565,14 +565,14 @@ theorem X3_pg_bound {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)}
     (h : LipPair Ψ L₁ L₂) :
     ∀ᵐ y ∂(volume.restrict Ψ.source), ‖x3TCLM (x3Jac Ψ y)‖ ≤ (L₁ : ℝ) := by
   filter_upwards [(X3_jacobian_ae h).2.2] with y hy
-  exact X3_norm_tCLM_le L₁.2 hy.2.2.1
+  exact X3_norm_tCLM_le L₁.val_nonneg hy.2.2.1
 
 /-- The gradient part of the pullback, `G ↦ (DΨ)ᵀ (G ∘ Ψ)`. -/
 @[expose] noncomputable def x3Pg {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)}
     {L₁ L₂ : ℝ≥0} (h : LipPair Ψ L₁ L₂) (r : ℝ) [Fact (1 ≤ r)] :
     Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r) (volume.restrict Ψ.target) →L[ℝ]
       Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r) (volume.restrict Ψ.source) :=
-  x3LpMap h r (fun y => x3TCLM (x3Jac Ψ y)) (fun G => X3_aesm_grad h G) L₁.2
+  x3LpMap h r (fun y => x3TCLM (x3Jac Ψ y)) (fun G => X3_aesm_grad h G) L₁.val_nonneg
     (X3_pg_bound h)
 
 theorem X3_pv_ae {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)} {L₁ L₂ : ℝ≥0}
@@ -588,9 +588,9 @@ theorem X3_pg_ae {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)} {L
     (fun y => WithLp.ofLp (x3Pg h r G y)) =ᵐ[volume.restrict Ψ.source]
       fun y => (x3Jac Ψ y)ᵀ *ᵥ WithLp.ofLp (G (Ψ y)) := by
   filter_upwards [X3_lpMap_ae h r (fun y => x3TCLM (x3Jac Ψ y)) (fun G => X3_aesm_grad h G)
-    L₁.2 (X3_pg_bound h) G] with y hy
+    L₁.val_nonneg (X3_pg_bound h) G] with y hy
   change WithLp.ofLp (x3LpMap h r (fun y => x3TCLM (x3Jac Ψ y)) (fun G => X3_aesm_grad h G)
-    L₁.2 (X3_pg_bound h) G y) = _
+    L₁.val_nonneg (X3_pg_bound h) G y) = _
   rw [hy, X3_tCLM_apply]
 
 theorem X3_pv_norm {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)} {L₁ L₂ : ℝ≥0}
@@ -604,7 +604,7 @@ theorem X3_pg_norm {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)} 
     (h : LipPair Ψ L₁ L₂) (r : ℝ) [Fact (1 ≤ r)]
     (G : Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r) (volume.restrict Ψ.target)) :
     ‖x3Pg h r G‖ ≤ (L₁ : ℝ) * (n.factorial * (L₂ : ℝ) ^ n) ^ (1 / r) * ‖G‖ :=
-  X3_lpMap_norm h r (fun y => x3TCLM (x3Jac Ψ y)) (fun G => X3_aesm_grad h G) L₁.2
+  X3_lpMap_norm h r (fun y => x3TCLM (x3Jac Ψ y)) (fun G => X3_aesm_grad h G) L₁.val_nonneg
     (X3_pg_bound h) G
 
 /-- The pulled-back pair of `(u, G)`. -/
@@ -640,7 +640,7 @@ theorem X3_mem_of_smooth {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → 
     · exact ((hf.continuousOn_fderiv_of_isOpen Ψ.open_target (by simp)).clm_apply
         continuousOn_const).locallyIntegrableOn Ψ.open_target.measurableSet
     · intro i φ hφ hφc hφs
-      obtain ⟨-, -, h1⟩ := w.2 i φ hφ hφc hφs
+      obtain ⟨-, -, h1⟩ := w.property i φ hφ hφc hφs
       obtain ⟨-, -, h2⟩ := hcl i φ hφ hφc hφs
       have h1' : ∫ x in Ψ.target, w.value x * fderiv ℝ φ x (Pi.single i 1) =
           -∫ x in Ψ.target, WithLp.ofLp (w.grad x) i * φ x := h1
@@ -681,7 +681,7 @@ theorem X3_pairL_mem {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)
         (Lp ℝ (ENNReal.ofReal r) (volume.restrict Ψ.target) ×
           Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r) (volume.restrict Ψ.target))) ∈
         sobolevSubmodule ⟨Ψ.source, Ψ.open_source⟩ r} :=
-    hclosed.preimage ((x3PairL h r).continuous.comp continuous_subtype_val)
+    hclosed.preimage ((x3PairL h r).continuous.comp continuous_subtypeVal)
   obtain ⟨ws, fs, hfs, hlim⟩ := exists_smoothOn_approx ⟨Ψ.target, Ψ.open_target⟩ r w
   exact hS.mem_of_tendsto hlim
     (Eventually.of_forall fun j => X3_mem_of_smooth h (ws j) (hfs j).1 (hfs j).2)
@@ -801,8 +801,9 @@ theorem exists_pullbackEquiv {n : ℕ} (r : ℝ) [Fact (1 ≤ r)] (L₁ L₂ : �
   have h' := X3_lipPair_symm h
   let B : SobolevSpace ⟨Ψ.target, Ψ.open_target⟩ r ≃L[ℝ]
       SobolevSpace ⟨Ψ.source, Ψ.open_source⟩ r :=
-    ContinuousLinearEquiv.equivOfInverse (x3Pull h r) (x3Pull h' r)
-      (fun w => X3_pull_pull_symm h' r w) (fun u => X3_pull_pull_symm h r u)
+    ContinuousLinearEquiv.ofContinuousLinearMap (x3Pull h r) (x3Pull h' r)
+      (ContinuousLinearMap.ext fun u => X3_pull_pull_symm h r u)
+      (ContinuousLinearMap.ext fun w => X3_pull_pull_symm h' r w)
   have hB : ∀ w, B w = x3Pull h r w := fun w => rfl
   refine ⟨B, fun w => ⟨?_, ?_⟩, fun u => ⟨?_, ?_⟩, fun w => ?_, fun u => ?_⟩
   · rw [hB, X3_pull_value]

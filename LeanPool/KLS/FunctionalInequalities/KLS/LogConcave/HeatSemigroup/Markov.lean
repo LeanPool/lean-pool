@@ -179,7 +179,7 @@ theorem weighted_relaxedContractionBound (hν : LogConcave ν)
   change (hν.weightedOperator m B hi).domain at f
   let hac := hν.absolutelyContinuous_haar m hi
   obtain ⟨g, hg, hfg⟩ :=
-    (WeightedGradient.mem_domain_operator_iff ν B hac (f : Lp ℝ 2 (ν : Measure V))).mp f.2
+    (WeightedGradient.mem_domain_operator_iff ν B hac (f : Lp ℝ 2 (ν : Measure V))).mp f.property
   let q : ℕ → (hν.weightedOperator m B hi).domain := fun j ↦
     ⟨(MarkovProof.compSmoothed m B hac hg φ j).memLp.toLp
         (fun x ↦ φ.smoothed j (g x)),

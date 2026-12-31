@@ -33,6 +33,43 @@ the manuscript invokes this step without giving the quantitative interval constr
 
 namespace Hilbert16
 
+private theorem uniqueSimpleZero_of_endpoint_derivative_signs
+    {F : ℝ → ℝ} {l u : ℝ} (hlu : l < u) (hc : ContinuousOn F (Set.Icc l u))
+    (hsign : (F l < 0 ∧ 0 < F u ∧ ∀ x ∈ Set.Icc l u, 0 < deriv F x) ∨
+      (0 < F l ∧ F u < 0 ∧ ∀ x ∈ Set.Icc l u, deriv F x < 0)) :
+    ∃ q ∈ Set.Ioo l u, F q = 0 ∧ deriv F q ≠ 0 ∧
+      ∀ y ∈ Set.Icc l u, F y = 0 → y = q := by
+  have hex : ∃ q ∈ Set.Icc l u, F q = 0 := by
+    rcases hsign with ⟨hfl, hfu, _⟩ | ⟨hfl, hfu, _⟩
+    · exact intermediate_value_Icc hlu.le hc ⟨hfl.le, hfu.le⟩
+    · exact intermediate_value_Icc' hlu.le hc ⟨hfu.le, hfl.le⟩
+  have hinj : Set.InjOn F (Set.Icc l u) := by
+    rcases hsign with ⟨_, _, hs⟩ | ⟨_, _, hs⟩
+    · exact (strictMonoOn_of_deriv_pos (convex_Icc _ _) hc
+        (fun x hx ↦ hs x (interior_subset hx))).injOn
+    · exact (strictAntiOn_of_deriv_neg (convex_Icc _ _) hc
+        (fun x hx ↦ hs x (interior_subset hx))).injOn
+  have hnends : F l ≠ 0 ∧ F u ≠ 0 := by
+    rcases hsign with ⟨hfl, hfu, _⟩ | ⟨hfl, hfu, _⟩
+    · exact ⟨hfl.ne, hfu.ne'⟩
+    · exact ⟨hfl.ne', hfu.ne⟩
+  have hdne : ∀ x ∈ Set.Icc l u, deriv F x ≠ 0 := by
+    rcases hsign with ⟨_, _, hs⟩ | ⟨_, _, hs⟩
+    · exact fun x hx ↦ (hs x hx).ne'
+    · exact fun x hx ↦ (hs x hx).ne
+  rcases hex with ⟨q, hq, hqzero⟩
+  refine ⟨q, ⟨?_, ?_⟩, hqzero, hdne q hq, ?_⟩
+  · apply lt_of_le_of_ne hq.1
+    intro heq
+    apply hnends.1
+    simpa [heq] using hqzero
+  · apply lt_of_le_of_ne hq.2
+    intro heq
+    apply hnends.2
+    simpa [heq] using hqzero
+  · intro y hy hyzero
+    exact hinj hy hq (hyzero.trans hqzero.symm)
+
 /-- Finitely many specified simple interior zeros persist under a common `C¹` error bound.
 
 Source: `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §3.1, line 303, and
@@ -289,37 +326,7 @@ theorem finiteSimpleZeroStability
         have hdf := (abs_lt.mp (hmargin i x hx)).2
         rw [abs_of_neg hp] at hdf
         linarith [htol.2.2]
-    have hc : ContinuousOn F (Set.Icc (l i) (u i)) := hFc.mono (hsub i)
-    have hex : ∃ q ∈ Set.Icc (l i) (u i), F q = 0 := by
-      rcases hsign with ⟨hfl, hfu, _⟩ | ⟨hfl, hfu, _⟩
-      · exact intermediate_value_Icc hlu.le hc ⟨hfl.le, hfu.le⟩
-      · exact intermediate_value_Icc' hlu.le hc ⟨hfu.le, hfl.le⟩
-    have hinj : Set.InjOn F (Set.Icc (l i) (u i)) := by
-      rcases hsign with ⟨_, _, hs⟩ | ⟨_, _, hs⟩
-      · exact (strictMonoOn_of_deriv_pos (convex_Icc _ _) hc
-          (fun x hx ↦ hs x (interior_subset hx))).injOn
-      · exact (strictAntiOn_of_deriv_neg (convex_Icc _ _) hc
-          (fun x hx ↦ hs x (interior_subset hx))).injOn
-    have hnends : F (l i) ≠ 0 ∧ F (u i) ≠ 0 := by
-      rcases hsign with ⟨hfl, hfu, _⟩ | ⟨hfl, hfu, _⟩
-      · exact ⟨hfl.ne, hfu.ne'⟩
-      · exact ⟨hfl.ne', hfu.ne⟩
-    have hdne : ∀ x ∈ Set.Icc (l i) (u i), deriv F x ≠ 0 := by
-      rcases hsign with ⟨_, _, hs⟩ | ⟨_, _, hs⟩
-      · exact fun x hx ↦ (hs x hx).ne'
-      · exact fun x hx ↦ (hs x hx).ne
-    rcases hex with ⟨q, hq, hqzero⟩
-    refine ⟨q, ⟨?_, ?_⟩, hqzero, hdne q hq, ?_⟩
-    · apply lt_of_le_of_ne hq.1
-      intro heq
-      apply hnends.1
-      simpa [heq] using hqzero
-    · apply lt_of_le_of_ne hq.2
-      intro heq
-      apply hnends.2
-      simpa [heq] using hqzero
-    · intro y hy hyzero
-      exact hinj hy hq (hyzero.trans hqzero.symm)
+    exact uniqueSimpleZero_of_endpoint_derivative_signs hlu (hFc.mono (hsub i)) hsign
   choose q hq hqzero hqsimple hqunique using hlocal
   refine ⟨q, ?_, fun i ↦ ⟨hq i, hqzero i, hqsimple i, hqunique i⟩⟩
   intro i j heq

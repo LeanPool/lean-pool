@@ -221,8 +221,8 @@ private theorem cont_slice {S : Set ℝ} {w : ℝ × ℝ → ℝ} (hw : Continuo
   rw [continuousOn_iff_continuous_domRestrict]
   let f (r : S) (t : ℝ) := w (r, projIcc 0 1 zero_le_one t)
   have hc : Continuous (Function.uncurry f) :=
-    hw.comp_continuous ((continuous_subtype_val.comp continuous_fst).prodMk
-      ((continuous_subtype_val.comp continuous_projIcc).comp continuous_snd))
+    hw.comp_continuous ((continuous_subtypeVal.comp continuous_fst).prodMk
+      ((continuous_subtypeVal.comp continuous_projIcc).comp continuous_snd))
       (fun _ => ⟨Subtype.property _,Subtype.property _⟩)
   refine (intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
     (μ := volume) hc 0 1).congr ?_

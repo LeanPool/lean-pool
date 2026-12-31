@@ -110,7 +110,7 @@ theorem coeffNorm_add_le (p q : MvPolynomial σ ℝ) :
       a + 2 * ∑ m ∈ U, p.coeff m * q.coeff m + b := by
     simp only [a, b, Finset.mul_sum, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun m _ ↦ ?_
-    rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+    rw [AddMonoidAlgebra.coeff_add, add_apply]
     ring
   rw [hsum]
   have hsa := Real.sq_sqrt ha
@@ -187,7 +187,7 @@ theorem coeffNorm1_add_le (p q : MvPolynomial σ ℝ) :
     coeffNorm1_eq_of_support_subset (Finset.subset_union_right : q.support ⊆ U),
     ← Finset.sum_add_distrib]
   refine Finset.sum_le_sum fun m _ ↦ ?_
-  rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+  rw [AddMonoidAlgebra.coeff_add, add_apply]
   exact abs_add_le _ _
 
 theorem coeffNorm1_sum_le {ι : Type*} (s : Finset ι) (f : ι → MvPolynomial σ ℝ) :
@@ -511,7 +511,7 @@ theorem iterCoeffNorm1_add_le (F G : MvPolynomial ι (MvPolynomial σ ℝ)) :
     iterCoeffNorm1_eq_of_support_subset (Finset.subset_union_right : G.support ⊆ U),
     ← Finset.sum_add_distrib]
   refine Finset.sum_le_sum fun β _ ↦ ?_
-  rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+  rw [AddMonoidAlgebra.coeff_add, add_apply]
   exact coeffNorm1_add_le _ _
 
 theorem iterCoeffNorm1_sub_le (F G : MvPolynomial ι (MvPolynomial σ ℝ)) :

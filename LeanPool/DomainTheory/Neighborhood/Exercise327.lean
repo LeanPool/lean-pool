@@ -156,9 +156,10 @@ family `C`
 noncomputable def graphEquiv (V₀ : NeighborhoodSystem α) (V₁ : NeighborhoodSystem β) :
     ApproximableMap V₀ V₁ ≃o {X : Set (Set α × Set β) // X ∈ C V₀ V₁} where
   toFun f := ⟨graph f, f, rfl⟩
-  invFun X := X.2.choose
-  left_inv f := graph_injective (⟨graph f, f, rfl⟩ : {X // X ∈ C V₀ V₁}).2.choose_spec
-  right_inv X := Subtype.ext X.2.choose_spec
+  invFun X := X.property.choose
+  left_inv f :=
+    graph_injective (⟨graph f, f, rfl⟩ : {X // X ∈ C V₀ V₁}).property.choose_spec
+  right_inv X := Subtype.ext X.property.choose_spec
   map_rel_iff' := by
     intro f g
     change graph f ⊆ graph g ↔ f ≤ g

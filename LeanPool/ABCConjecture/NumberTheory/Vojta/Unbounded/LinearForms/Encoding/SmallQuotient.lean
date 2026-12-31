@@ -102,7 +102,7 @@ lemma collision {A B I : Type*} [Fintype A] [Fintype B] [Fintype I]
       ((mul_le_mul hA hB (exp_pos _).le (by positivity)).trans bound) ?_)
     have step : 1 + 2 * (exp (S + E) + exp (S + E)) ≤ exp (S + E + 4) := by scl only [h]
     refine lt_of_le_of_lt (pow_le_pow_left₀ (by positivity) step _) ?_
-    rw [← exp_nat_mul, ← exp_add, exp_lt_exp]
+    rw [← exp_natCast_mul, ← exp_add, exp_lt_exp]
     have hd : 0 < (d : ℝ) := by exact_mod_cast Module.finrank_pos
     push_cast
     linarith only [mul_lt_mul_of_pos_left hR hd]
@@ -166,7 +166,7 @@ abbrev Box (κ : Type*) (R : ℝ) :=
 
 lemma box_card (κ : Type*) [DecidableEq κ] [Fintype κ] (R : ℝ) :
     exp (Fintype.card κ * R) ≤ (Fintype.card (Box κ R) : ℝ) := by
-  rw [exp_nat_mul, Fintype.card_fun, Fintype.card_fin, Nat.cast_pow]
+  rw [exp_natCast_mul, Fintype.card_fun, Fintype.card_fin, Nat.cast_pow]
   gcongr
   exact Nat.le_ceil _
 

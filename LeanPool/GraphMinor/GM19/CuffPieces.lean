@@ -157,23 +157,23 @@ end OneCuff
 
 section Pieces
 
-variable (hS : IsSurface S) (par : ∀ C : cuffs S, Circle ≃ₜ C.1) {N : Set S}
+variable (hS : IsSurface S) (par : ∀ C : cuffs S, Circle ≃ₜ C.val) {N : Set S}
 
 include hS in
 /-- The points of `bd(Σ)` outside the cuff `C` form a closed set. -/
-theorem isClosed_bd_sdiff (C : cuffs S) : IsClosed (bd S \ C.1) := by
+theorem isClosed_bd_sdiff (C : cuffs S) : IsClosed (bd S \ C.val) := by
   have hfin : (cuffs S).Finite := (cuff_statement S hS).2.1
-  have h : bd S \ C.1 = ⋃ D ∈ cuffs S \ {C.1}, D := by
+  have h : bd S \ C.val = ⋃ D ∈ cuffs S \ {C.val}, D := by
     ext x
     constructor
     · rintro ⟨hx, hxC⟩
       rw [← sUnion_cuffs] at hx
       obtain ⟨D, hD, hxD⟩ := hx
-      exact mem_biUnion (show D ∈ cuffs S \ {C.1} from ⟨hD, fun h ↦ hxC (h ▸ hxD)⟩) hxD
+      exact mem_biUnion (show D ∈ cuffs S \ {C.val} from ⟨hD, fun h ↦ hxC (h ▸ hxD)⟩) hxD
     · intro hx
       obtain ⟨D, hD, hxD⟩ := mem_iUnion₂.mp hx
       refine ⟨sUnion_cuffs (S := S) ▸ ⟨D, hD.1, hxD⟩, fun hxC ↦ ?_⟩
-      exact disjoint_left.mp (Surface.cuffs_disjoint hD.1 C.2 hD.2) hxD hxC
+      exact disjoint_left.mp (Surface.cuffs_disjoint hD.1 C.property hD.2) hxD hxC
   rw [h]
   refine (hfin.subset sdiff_subset).isClosed_biUnion fun D hD ↦ ?_
   exact isClosed_cuff hS ⟨D, hD.1⟩
@@ -181,7 +181,7 @@ theorem isClosed_bd_sdiff (C : cuffs S) : IsClosed (bd S \ C.1) := by
 include hS in
 /-- Each arc-wise component of `bd(Σ) \ N` is an open arc of a cuff, with two ends in `N`. -/
 theorem exists_arc_of_mem (hN : N.Finite)
-    (h2 : ∀ C : cuffs S, ∃ p ∈ N ∩ C.1, ∃ q ∈ N ∩ C.1, p ≠ q) {e : Set S}
+    (h2 : ∀ C : cuffs S, ∃ p ∈ N ∩ C.val, ∃ q ∈ N ∩ C.val, p ≠ q) {e : Set S}
     (he : e ∈ arcComponentsIn (bd S \ N)) :
     ∃ (C : cuffs S) (a b : ℝ), a < b ∧ b < a + 2 * Real.pi ∧ e = arcOf (par C) a b ∧
       Disjoint e N ∧ cuffPoint (par C) a ∈ N ∧ cuffPoint (par C) b ∈ N := by
@@ -248,10 +248,11 @@ include hS in
 left
 end. -/
 theorem finite_arcComponentsIn_bd (hN : N.Finite)
-    (h2 : ∀ C : cuffs S, ∃ p ∈ N ∩ C.1, ∃ q ∈ N ∩ C.1, p ≠ q) :
+    (h2 : ∀ C : cuffs S, ∃ p ∈ N ∩ C.val, ∃ q ∈ N ∩ C.val, p ≠ q) :
     (arcComponentsIn (bd S \ N)).Finite := by
-  have par : ∀ C : cuffs S, Circle ≃ₜ C.1 := fun C ↦ ((cuff_statement S hS).2.2 C.1 C.2).some
-  have hex := fun e : arcComponentsIn (bd S \ N) ↦ exists_arc_of_mem hS par hN h2 e.2
+  have par : ∀ C : cuffs S, Circle ≃ₜ C.val :=
+      fun C ↦ ((cuff_statement S hS).2.2 C.val C.property).some
+  have hex := fun e : arcComponentsIn (bd S \ N) ↦ exists_arc_of_mem hS par hN h2 e.property
   choose C a b hab hub heq hdis ha hb using hex
   have : Finite N := hN.to_subtype
   have key : ∀ (C₁ C₂ : cuffs S) (a₁ b₁ a₂ b₂ : ℝ), C₁ = C₂ → a₁ < b₁ → a₂ < b₂ →

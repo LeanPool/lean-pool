@@ -76,9 +76,26 @@ theorem whitney_matroid_disjointSum_of_separator [Finite E]
   let := Fintype.ofFinite E
   have hu : S ∪ Sᶜ = G.graphicMatroid.E := by
     rw [G.graphicMatroid_ground, Set.union_compl_self]
-  exact (matroid_disjointSum_restrict_iff G.graphicMatroid S Sᶜ
-    disjoint_compl_right hu).mpr
-      (fun C hC => whitney_matroid_circuits_confined_of_separator G S b hB C hC)
+  have hind : ∀ I : Set E,
+      ((G.graphicMatroid ↾ S).disjointSum (G.graphicMatroid ↾ Sᶜ)
+        (by simpa using (disjoint_compl_right : Disjoint S Sᶜ))).Indep I ↔
+        G.graphicMatroid.Indep (I ∩ S) ∧ G.graphicMatroid.Indep (I ∩ Sᶜ) ∧
+          I ⊆ G.graphicMatroid.E := by
+    intro I
+    simp [Matroid.disjointSum_indep_iff, Matroid.restrict_indep_iff, hu]
+  apply Matroid.ext_indep
+  · simpa only [Matroid.disjointSum_ground_eq, Matroid.restrict_ground_eq] using hu.symm
+  intro I hI
+  rw [hind]
+  constructor
+  · intro hi
+    exact ⟨hi.subset Set.inter_subset_left, hi.subset Set.inter_subset_left, hI⟩
+  · rintro ⟨hiS, hiSc, _⟩
+    apply (Matroid.indep_iff_forall_subset_not_isCircuit hI).mpr
+    intro C hCI hC
+    rcases whitney_matroid_circuits_confined_of_separator G S b hB C hC with hCS | hCSc
+    · exact hC.not_indep (hiS.subset (fun _ hx => ⟨hCI hx, hCS hx⟩))
+    · exact hC.not_indep (hiSc.subset (fun _ hx => ⟨hCI hx, hCSc hx⟩))
 
 end BlockMatroidConfinement
 

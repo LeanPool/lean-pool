@@ -80,7 +80,7 @@ lemma GS_fin (R : Frame F x₀ K (8 * p)) (o : R.Sheet) (w : ℂ) : (R.GS o ⁻�
   exact ⟨σ, hσ⟩
 
 include T H hRU in
-lemma ile_gen (hP : PunctFact) (I : R.Isl o) {D : ℕ} (hD : Nat.card (R.H I.1.1) ≤ D) :
+lemma ile_gen (hP : PunctFact) (I : R.Isl o) {D : ℕ} (hD : Nat.card (R.H I.val.1) ≤ D) :
     Gen (D * 8 + 1) ((𝐘).ile I) :=
   (𝐘).gen hP I (R.nbds.cell _) (GS_fin R o) (cv_disk R _) hD
     (finite_CV F x₀ (8 * p)).isClosed
@@ -93,7 +93,7 @@ def Tc (T₀ : ℕ → ℕ → ℕ → ℕ) (D v e : ℕ) : ℕ :=
 theorem topo {T₀ : ℕ → ℕ → ℕ → ℕ} (hT : CountFor T₀) (hP : PunctFact) {m : ℕ} {a : ℕ → ℝ}
     (I₀ : R.Isl o) (h' : Fin m → Option (R.Isl o)) (Q : Finset (Z.L × Fin (R.deg o)))
     (V : Finset (R.Isl o))
-    (Ed : Finset (USeg (𝐘).arch)) (Dg : ℕ) (hV : ∀ I ∈ V, Nat.card (R.H I.1.1) ≤ Dg)
+    (Ed : Finset (USeg (𝐘).arch)) (Dg : ℕ) (hV : ∀ I ∈ V, Nat.card (R.H I.val.1) ≤ Dg)
     (hQ : ∀ ℓ ∈ Q, ℓ.1 ∈ (𝐁).Long m a ∧ vv T H hRU hpos ℓ 0 = some I₀ ∧ (∀ j : Fin m,
         vv T H hRU hpos ℓ (hit (vv T H hRU hpos ℓ) (j + 1)) = h' j) ∧
       met (vv T H hRU hpos ℓ) (hit (vv T H hRU hpos ℓ) m) ⊆ V ∧ ∀ n < hit (vv T H hRU hpos ℓ) m,
@@ -129,7 +129,7 @@ theorem topo {T₀ : ℕ → ℕ → ℕ → ℕ} (hT : CountFor T₀) (hP : Pun
   have hEd : ∀ ℓ ∈ Q, ∀ n < (𝐒).M ℓ j, (𝐏).cls ℓ n ∈ Ed := fun ℓ hℓ n hn' => (hQ ℓ hℓ).2.2.2.2 n
       (hn'.trans_le (hMm ℓ hℓ j hjm))
   have hc : ∀ J : R.Isl o, Finite ((𝐘).rim.Cir J) ∧ Nat.card ((𝐘).rim.Cir J) ≤ Nat.card (R.H
-      J.1.1) := fun J => Geo.Cir.card (Y := 𝐘) J
+      J.val.1) := fun J => Geo.Cir.card (Y := 𝐘) J
   have hcD : ∀ J ∈ V, Nat.card ((𝐘).rim.Cir J) ≤ Dg := fun J hJ => (hc J).2.trans (hV J hJ)
   have hIV : I ∈ V := hVm ℓ₀ hℓ₀ _ (hMm ℓ₀ hℓ₀ j hjm) I hI
   have hI₀V : I₀ ∈ V := hVm ℓ₀ hℓ₀ 0 (Nat.zero_le _) I₀ (hQ ℓ₀ hℓ₀).2.1
@@ -147,7 +147,7 @@ attribute [local instance] Frame.instMulActionSg Frame.instMulActionIsl
 /-- the segment before a hit -/
 lemma useg_hit (ℓ : Z.L × Fin (R.deg o)) {k : ℕ} (hk : 1 ≤ k) (hh : (𝐒).Hits ℓ k) :
     ∃ a : Pth (𝐘).arch,
-      (a.1 : unitInterval → R.Sg o) = (𝐒).term ℓ k ∧
+      (a.val : unitInterval → R.Sg o) = (𝐒).term ℓ k ∧
         useg T H hRU hpos ℓ ((𝐒).M ℓ k - 1) = cl a ∧ (𝐒).v ℓ ((𝐒).M ℓ k) = (cl a).tgt :=
   by
   obtain ⟨h3, h4, h5⟩ := hit_seg T H hRU hpos ℓ hk hh
@@ -259,7 +259,7 @@ theorem crossing (hR : RectFact) {m : ℕ} {a : ℕ → ℝ} {k : ℕ} (γ : R.M
     by rw [show useg T H hRU hpos f' (hit (vv T H hRU hpos f') k - 1) = cl b' from b2']; rfl
   have e2 : useg T H hRU hpos f (hit (vv T H hRU hpos f) k - 1) = cl b := b2
   have e3 :
-    (((act o T H hRU).pth γ b').1 : unitInterval → R.Sg o) =
+    (((act o T H hRU).pth γ b').val : unitInterval → R.Sg o) =
       (act o T H hRU).homeo γ ∘ (𝐒).term f' k :=
     by rw [← b1']; rfl
   rw [e1, e2]
@@ -269,12 +269,12 @@ theorem crossing (hR : RectFact) {m : ℕ} {a : ℕ → ℝ} {k : ℕ} (γ : R.M
     · right
       rw [rev_cl, cl_eq, b1]
       have :
-        (((act o T H hRU).pth γ b').rev.1 : unitInterval → R.Sg o) =
+        (((act o T H hRU).pth γ b').rev.val : unitInterval → R.Sg o) =
           ((act o T H hRU).homeo γ ∘ (𝐒).term f' k) ∘ unitInterval.symm :=
         by rw [← e3]; rfl
       rw [this]; exact r1
   · rw [b3, b3', e]
-    obtain ⟨J, hJ⟩ := b'.2.2.2
+    obtain ⟨J, hJ⟩ := b'.property.2.2
     rw [tgt_cl hJ,
       tgt_cl (a := (act o T H hRU).pth γ b') (I := γ • J) (((act o T H hRU).isle γ).2 hJ)];
     rfl

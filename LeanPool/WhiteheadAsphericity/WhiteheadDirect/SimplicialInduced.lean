@@ -122,7 +122,7 @@ theorem closedEmbedding : IsClosedEmbedding e.map := by
   let f (z : D.simplex l) := (e.map (D.chart l z)).val
   have hc : Continuous f := M.continuous_val.comp (e.map.continuous.comp (D.continuous_chart l))
   convert (ha.image hc).isClosed.preimage
-    (continuous_subtype_val : Continuous (Subtype.val : M.simplex t → J → ℝ)) using 1
+    (continuous_subtypeVal : Continuous (Subtype.val : M.simplex t → J → ℝ)) using 1
   ext w
   constructor
   · rintro ⟨u,hu,he⟩

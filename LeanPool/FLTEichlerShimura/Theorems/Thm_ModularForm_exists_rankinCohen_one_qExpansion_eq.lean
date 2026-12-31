@@ -121,7 +121,7 @@ theorem D_slash {F : ℍ → ℂ} (hF : MDiff F) (k : ℤ) (γ : SL(2, ℤ)) (τ
   have hprod := (hasDerivAt_comp_smul hF γ τ).mul (hasDerivAt_denom_zpow k γ τ)
   have hev : ((F ∣[k] γ) ∘ ofComplex) =ᶠ[𝓝 (τ : ℂ)]
       fun z : ℂ => F (γ • ofComplex z) * denom (γ : GL (Fin 2) ℝ) z ^ (-k) := by
-    filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds τ.2] with z hz
+    filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds τ.coe_im_pos] with z hz
     rw [Function.comp_apply, SL_slash_apply, ofComplex_apply_of_im_pos hz]
   have hD := hprod.congr_of_eventuallyEq hev
   simp only [Derivative.normalizedDerivOfComplex]

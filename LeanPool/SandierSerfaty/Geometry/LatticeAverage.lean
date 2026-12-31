@@ -43,7 +43,7 @@ theorem exists_fundamentalDomain :
   refine ⟨ZSpan.fundamentalDomain (b.ofZLatticeBasis ℝ), ZLattice.isAddFundamentalDomain b volume,
     ZSpan.fundamentalDomain_measurableSet _, ZSpan.fundamentalDomain_isBounded _, fun x => ?_⟩
   obtain ⟨v, hv, -⟩ := ZSpan.exist_unique_vadd_mem_fundamentalDomain (b.ofZLatticeBasis ℝ) x
-  have hvΓ : (v : ℂ) ∈ Γ := (SetLike.ext_iff.1 hspan _).1 v.2
+  have hvΓ : (v : ℂ) ∈ Γ := (SetLike.ext_iff.1 hspan _).1 v.property
   refine ⟨-(v : ℂ), Γ.neg_mem hvΓ, ?_⟩
   have hv' : (v : ℂ) + x ∈ ZSpan.fundamentalDomain (b.ofZLatticeBasis ℝ) := hv
   rwa [sub_neg_eq_add, add_comm]

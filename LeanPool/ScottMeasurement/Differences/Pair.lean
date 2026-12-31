@@ -95,12 +95,12 @@ theorem pairVector_sum_eq_permutations {A : Type u} {A' : Type v}
     change y i = x ((Equiv.ofFiberEquiv
       (fun a ↦ Fintype.equivOfCardEq (hleft a))) i)
     exact ((Fintype.equivOfCardEq (hleft (y i)))
-      ((Equiv.sigmaFiberEquiv y).symm i).2).2.symm
+      ((Equiv.sigmaFiberEquiv y).symm i).2).property.symm
   · intro i
     change y' i = x' ((Equiv.ofFiberEquiv
       (fun a ↦ Fintype.equivOfCardEq (hright a))) i)
     exact ((Fintype.equivOfCardEq (hright (y' i)))
-      ((Equiv.sigmaFiberEquiv y').symm i).2).2.symm
+      ((Equiv.sigmaFiberEquiv y').symm i).2).property.symm
 
 /-- A relation on pairs is represented by the sum of two utility functions. -/
 def RealizableUtilityPair {A : Type u} {A' : Type v}

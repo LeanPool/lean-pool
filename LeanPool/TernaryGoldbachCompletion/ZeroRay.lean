@@ -101,7 +101,7 @@ theorem critical_ray_of_count {q : ℕ} [NeZero q] {Z : Finset ℂ} {ord : ℂ �
   have hlog : Real.log (BP q v / 0.355) ≤ Real.log (BP q Y / 0.355) + (11 * W / Y) * k :=
     (hm.trans hg).trans_eq (by ring)
   have hpow : Real.exp (-(d * V)) = Real.exp (-(d * A)) * r ^ k := by
-    dsimp [V, r]; rw [← Real.exp_nat_mul,← Real.exp_add]; congr 1; ring
+    dsimp [V, r]; rw [← Real.exp_natCast_mul,← Real.exp_add]; congr 1; ring
   apply hwin.trans
   change Real.log (BP q v / 0.355) / L * (F * Real.exp (-(d * V))) ≤ _
   rw [hpow]

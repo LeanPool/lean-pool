@@ -589,7 +589,7 @@ pointwise elliptic a.e. representative there, and CG's convex-domain recovery pa
 the `Mu` infimum; `Mu_congr_of_ae_eq` returns the conclusion to the original representative. -/
 theorem hasQuadraticMu_adaptedCellTranslate [NeZero d]
     (q : Mat d) (hq : IsUnit q) (j : ℤ) (y : Vec d) (a : CoeffSpace d) :
-    HasQuadraticMu (HighContrast.adaptedCellTranslate q j y) (⇑a.1 : CoeffField d) := by
+    HasQuadraticMu (HighContrast.adaptedCellTranslate q j y) (⇑a.val : CoeffField d) := by
   obtain ⟨lam, Lam, f, _, _, hEll, hae⟩ :=
     Annealed.exists_elliptic_representative_adapted q hq j y a
   have hConv : IsOpenBoundedConvexDomain (HighContrast.adaptedCellTranslate q j y) := by

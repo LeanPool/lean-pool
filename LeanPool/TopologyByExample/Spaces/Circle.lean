@@ -158,7 +158,7 @@ theorem not_isPreconnected_compl_pair : ¬IsPreconnected ({1, -1}ᶜ : Set Circl
   let U : Set Circle := {z | 0 < (z : ℂ).im}
   let V : Set Circle := {z | (z : ℂ).im < 0}
   have him_cont : Continuous fun z : Circle ↦ (z : ℂ).im :=
-    Complex.continuous_im.comp continuous_subtype_val
+    Complex.continuous_im.comp continuous_subtypeVal
   have hU : IsOpen U := isOpen_lt continuous_const him_cont
   have hV : IsOpen V := isOpen_lt him_cont continuous_const
   have hcover : ({1, -1}ᶜ : Set Circle) ⊆ U ∪ V := by

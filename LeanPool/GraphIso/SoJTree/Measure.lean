@@ -328,7 +328,7 @@ theorem card_orbit_le_count {G : Subgroup (Equiv.Perm Γ)} {c : Γ → Γ → �
     rintro _ ⟨g, rfl⟩
     rw [Finset.mem_coe, Multiset.mem_toFinset, CTree.mem_leafMs]
     have h := (split_or_johnson_reach (g : Equiv.Perm Γ) c t o).2 ho
-    rwa [hG g g.2] at h
+    rwa [hG g g.property] at h
   calc Nat.card (MulAction.orbit G o) = (MulAction.orbit G o).ncard :=
         Nat.card_coe_set_eq _
     _ ≤ ((soj c t).leafMs.toFinset : Set (Option (Out Γ))).ncard :=

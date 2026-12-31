@@ -38,9 +38,9 @@ def unitaryLie := (⟨⟨⟨{X | Xᴴ * J + J * X = 0}, by grind [conjTranspose_
 
 open Norms.Operator in
 /-- For X with X*J+JX=0, the matrix exponential exp X as an element of the group U(J). -/
-@[simps! coe_val] def expU {J} (X : @unitaryLie n _ J) : U J := ⟨X.1.isUnit_exp.unit, by
+@[simps! coe_val] def expU {J} (X : @unitaryLie n _ J) : U J := ⟨X.val.isUnit_exp.unit, by
   simpa [U, ← exp_conjTranspose] using! SemiconjBy.exp_neg_mul_mul_exp_eq_self
-    (neg_mul _ J ▸ eq_neg_of_add_eq_zero_right X.2 :)⟩
+    (neg_mul _ J ▸ eq_neg_of_add_eq_zero_right X.property :)⟩
 
 /-- The function m_l(g): the product over t ∈ ℤ of the principal minor of g on {i : l_i ≥ t},
 each factor with t ≤ 0 divided by det g. -/
@@ -119,7 +119,7 @@ def HCParam.casimirValue (l : HCParam ε) := ∑ i, (l i ^ 2 - twoRho l ⊤ i ^ 
 matrices g, z, with μ = λ + ρ, c_Λ = ∫_K |m_Λ|², l = 2λ. -/
 def HCParam.flenstedJensen (l : HCParam ε) (g z : Matrix n n ℂ) :=
     (∫ k, weightMinors l.lowestKType (g * k) * conj (weightMinors l.lowestKType k) / weightMinors
-  (-paramAddRho l) (k.1.1.1ᴴ * z * k) ∂haarK ε) / l.lowestKType.kTypeNormSq
+  (-paramAddRho l) (k.val.val.valᴴ * z * k) ∂haarK ε) / l.lowestKType.kTypeNormSq
 
 /-- The function ψ_λ on matrices: the normalised Flensted-Jensen integral `HCParam.flenstedJensen`
 at (a, a⁻¹g), with a the block diagonal part of g for the signs ε. -/
@@ -218,7 +218,7 @@ structure IsUnitaryRep (B : X →L⋆[ℂ] X →L[ℂ] ℂ) where
   invariant g x y : B (π g x) (π g y) = B x y
   conj_symm x y : starRingEnd ℂ (B x y) = B y x
   pos : ∀ x ≠ 0, 0 < (B x x).re
-  growth : ∃ c, ∀ g, ‖π g‖ ≤ c * ‖g.1.1‖ ^ A
+  growth : ∃ c, ∀ g, ‖π g‖ ≤ c * ‖g.val.val‖ ^ A
 
 instance : CoeFun (GlModule n M) fun _ ↦ Matrix n n ℂ → End ℂ M := ⟨(·.ρ)⟩
 

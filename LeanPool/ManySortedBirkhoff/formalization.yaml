@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Birkhoff's variety theorem for many-sorted algebraic theories
+  description: An algebraic theory is given by a small category R with finite products; its models are
+    the functors from R to sets which commute with finite products. It is many-sorted, with set of sorts
+    I, if every object of R is a finite product of objects of a family indexed by I. An equation is
+    a pair of parallel arrows of R, and a model satisfies it if it sends the two arrows to the same
+    map. Let P be a class of models stable under products, submodels and quotients. It is proved that
+    P is defined by equations if I is finite, and, for any I, if and only if P is stable under directed
+    unions. A class of models with infinitely many sorts shows that the last condition cannot be omitted.
+    It is also proved that a class defined by equations is the category of models of a quotient of R,
+    that a class stable under products and submodels is reflective, and that the category of models,
+    and every class stable under products, submodels and quotients, are monadic over the families of
+    sets indexed by I. These results are classical. The work started from the formalization of a course
+    by A. Grothendieck; the project keeps the general mathematics, under standard names.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 08B05
+  - 08A68
+  - 18C10
+sources:
+- title: J. Adámek, J. Rosický, E. M. Vitale, Birkhoff's variety theorem in many sorts, Algebra Universalis
+    68 (2012), 39-42
+  id: https://doi.org/10.1007/s00012-012-0185-0
+  relationship: formalizes
+  note: Birkhoff's theorem for finitely many sorts, and for infinitely many sorts with the stability
+    under directed unions. The article is about many-sorted algebras; here the theories are given by
+    categories with finite products.
+- title: G. Birkhoff, On the structure of abstract algebras, Proc. Cambridge Philos. Soc. 31 (1935),
+    433-454
+  id: https://doi.org/10.1017/S0305004100013463
+  relationship: background
+  note: The theorem for one sort.
+related_formalizations:
+- name: GrothendieckArchivesProofs
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/tree/6bd27fcf7995a9d286d12e47f4ac0b74448db75b
+  relationship: adapts
+  note: Source of the proofs.
+- name: Lean Pool, Locally Presentable Categories
+  id: https://github.com/LeanPool/lean-pool/tree/f95fc376b310b7007ec4d3df73cd4462940d1a47/LeanPool/LocallyPresentableCategories
+  relationship: other
+  note: It proves that the functors which preserve limits of given shapes form a reflective, locally
+    presentable subcategory. This project proves the case of finite products again, in Monadic.lean,
+    because the projects of the pool do not import each other.
+- name: A. Kornilowicz, Birkhoff Theorem for Many Sorted Algebras (Mizar)
+  id: https://mizar.uwb.edu.pl/JFM/Vol9/birkhoff.html
+  relationship: independent
+  note: A formalization in Mizar for the non-empty algebras over a many-sorted signature. In this project
+    the sets of elements of some sorts may be empty.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.ManySortedBirkhoff.birkhoff_iff_isUnionStable
+  - declaration: LeanPool.ManySortedBirkhoff.birkhoff_finite
+  - declaration: LeanPool.ManySortedBirkhoff.birkhoff_one_sort
+  - declaration: LeanPool.ManySortedBirkhoff.SortTheory.birkhoff_fails_infinitely_many_sorts
+  - declaration: LeanPool.ManySortedBirkhoff.birkhoff_quotient_models_isEquivalence
+  - declaration: LeanPool.ManySortedBirkhoff.reflection_of_isStableClass
+  - declaration: LeanPool.ManySortedBirkhoff.baseValues_monadic
+  - declaration: LeanPool.ManySortedBirkhoff.birkhoff_monadic
+automation:
+  methods:
+  - method: other
+  notes: The Lean proofs were predominantly produced by an AI system and checked by Lean.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

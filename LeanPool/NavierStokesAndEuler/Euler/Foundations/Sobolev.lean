@@ -63,7 +63,7 @@ theorem fourier_L1_le_sobolevNorm (d : ℕ) (s : ℝ) (hs : (d : ℝ) < 2 * s)
       (schwartzFourier f : Domain d → F) := by
     ext ξ
     simp only [Pi.smul_apply', weightedFourier_apply, smul_smul, besselWeight_neg_mul, one_smul]
-  have hmem := (weightedFourier d s f).memLp 2 volume
+  have hmem := (weightedFourier d s f).memLp 2 (by norm_num) volume
   have hh := eLpNorm_smul_le_mul_eLpNorm (p := 2) (q := 2) (r := 1)
     (reciprocal_weight_memLp d s hs).aestronglyMeasurable hmem.aestronglyMeasurable
   rw [hid] at hh
@@ -123,8 +123,9 @@ theorem sobolevNorm_lineDeriv_le (d : ℕ) (s : ℝ) (f : 𝓢(Domain d, F)) (m 
     sobolevNorm d s (schwartzDerivative m f) ≤ (2 * Real.pi * ‖m‖) * sobolevNorm d (s + 1) f := by
   unfold sobolevNorm
   apply Lp.norm_le_mul_norm_of_ae_le_mul
-  filter_upwards [(weightedFourier d s (schwartzDerivative m f)).coeFn_toLp 2 volume,
-    (weightedFourier d (s + 1) f).coeFn_toLp 2 volume] with ξ hd hf
+  filter_upwards
+    [(weightedFourier d s (schwartzDerivative m f)).coeFn_toLp (p := 2) (by norm_num) volume,
+      (weightedFourier d (s + 1) f).coeFn_toLp (p := 2) (by norm_num) volume] with ξ hd hf
   rw [hd, hf]
   exact weightedFourier_lineDeriv_norm_le d s f m ξ
 

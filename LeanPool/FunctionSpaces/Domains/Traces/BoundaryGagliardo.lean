@@ -820,7 +820,7 @@ theorem exists_boundaryBesovNorm_rpow_le (ψ : Ω.BoundaryPartition) (hp : p ≠
     exact le_top
   have hmem : ∀ j, MemLp (fun x' => ψ.toComplex j ((Ω.graph j).graphMap x') *
       hg.mk g ((Ω.graph j).graphMap x')) p volume := fun j =>
-    memLp_iff.2 ((eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp0 hp
+    (memLp_iff_eLpNorm_of_ne_zero hp0).2 ((eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp0 hp
       ((((ψ.contDiff_toComplex j).continuous.comp (Ω.graph j).continuous_graphMap).measurable.mul
         (hgm.comp (Ω.graph j).continuous_graphMap.measurable)).aestronglyMeasurable)).2
       ((Ω.lintegral_chartPiece_le ψ j hP _).trans_lt (ENNReal.mul_lt_top

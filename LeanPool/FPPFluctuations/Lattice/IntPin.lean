@@ -119,9 +119,9 @@ private theorem intPin_abs_tilt_le (μ : PtNorm 1) {n : ℝ} (hn : 0 < n)
     {t γ κ : ℝ} (ht : |t| ≤ 1) (hγ : |γ| ≤ 1)
     (hgap : ∀ s : ℝ, |s| ≤ 1 → ∀ b : ℝ,
       (∀ u : ℝ, slopeCost μ s + b * (u - s) ≤ slopeCost μ u) →
-      |b| ≤ μ.1 (pt2 0 1) - κ) :
+      |b| ≤ μ.val (pt2 0 1) - κ) :
     let q := scaleR μ n t
-    |symmSecant μ t (q ^ 2 / n) + γ / q| ≤ μ.1 (pt2 0 1) - κ + 2 / q := by
+    |symmSecant μ t (q ^ 2 / n) + γ / q| ≤ μ.val (pt2 0 1) - κ + 2 / q := by
   obtain ⟨b, hb⟩ := reg_exists_supporting_slope μ t
   obtain ⟨hq, hroot⟩ := Provider.scaleR_spec μ hn t
   let q := scaleR μ n t
@@ -143,7 +143,7 @@ private theorem intPin_abs_tilt_le (μ : PtNorm 1) {n : ℝ} (hn : 0 < n)
     _ ≤ |symmSecant μ t u| + |γ / q| := abs_add_le _ _
     _ ≤ (|symmSecant μ t u - b| + |b|) + |γ / q| :=
       add_le_add_left (sub_le_iff_le_add.mp (abs_sub_abs_le_abs_sub _ _)) _
-    _ ≤ (1 / q + (μ.1 (pt2 0 1) - κ)) + 1 / q :=
+    _ ≤ (1 / q + (μ.val (pt2 0 1) - κ)) + 1 / q :=
       add_le_add (add_le_add hsecant (hgap t ht b hb)) hpert
     _ = _ := by ring
 
@@ -159,7 +159,7 @@ private theorem intPin_ae_finite
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (κ : ℝ≥0) (hκ : 0 < κ)
     (N : ℕ) (hN : 2 ≤ N) (t p lam : ℝ)
-    (hgap : |p| + |lam| ≤ μ.1 (pt2 0 1) - κ) :
+    (hgap : |p| + |lam| ≤ μ.val (pt2 0 1) - κ) :
     ∀ᵐ ω ∂P, ∀ i a : ℤ, ∃ x : ℝ, powPinCost μ N t p lam i a ω = (x : EReal) := by
   obtain ⟨_, _, _, _, hattain⟩ :=
     pow_ae_terminalMin_attained_of_atom_lt_half F hexp ((h_assumptionW F hexp hatom).2) P hP μ hμ κ
@@ -167,7 +167,7 @@ private theorem intPin_ae_finite
   refine ae_all_iff.2 fun i => ae_all_iff.2 fun a => ?_
   let b := -(N * slopeCost μ t) + p * (i + N * t)
   let f (y : ℤ) := -p * (y : ℝ) + (b + lam * |(y : ℝ) - a|)
-  have hf (y y' : ℤ) : |f y - f y'| ≤ (μ.1 (pt2 0 1) - κ) * |(y : ℝ) - y'| :=
+  have hf (y y' : ℤ) : |f y - f y'| ≤ (μ.val (pt2 0 1) - κ) * |(y : ℝ) - y'| :=
     (pow_gain_termCost_lipschitz p lam b a y y').trans
       (mul_le_mul_of_nonneg_right hgap (abs_nonneg _))
   have he : (fun y : ℤ => -(N * slopeCost μ t) - p * ((y : ℝ) - i - N * t) +
@@ -245,7 +245,7 @@ theorem int_pin_of_atom_lt_half_of_inputs
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+      StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
       (_hatom : Adm F), AssumptionW 1 F)
@@ -360,10 +360,10 @@ theorem int_pin_of_atom_lt_half_of_inputs
       linarith only [hfloor, hmul, hnjR]
     exact_mod_cast hNR
   have hp := intPin_abs_tilt_le μ hnpos (ht j) hγ hgap
-  change |p| ≤ μ.1 (pt2 0 1) - κ + 2 / q j at hp
-  have hpgap : |p| + |lam| ≤ μ.1 (pt2 0 1) - (gap : ℝ) := by
+  change |p| ≤ μ.val (pt2 0 1) - κ + 2 / q j at hp
+  have hpgap : |p| + |lam| ≤ μ.val (pt2 0 1) - (gap : ℝ) := by
     rw [abs_of_pos hlam]
-    change |p| + lam ≤ μ.1 (pt2 0 1) - κ / 4
+    change |p| + lam ≤ μ.val (pt2 0 1) - κ / 4
     linarith only [hp, htiltj, hlamκ, hκ]
   have hfinite := intPin_ae_finite (Adm := Adm) h_assumptionW F hexp hatom P hP μ hμ gap hgap_pos N
     hN (t j) p lam hpgap

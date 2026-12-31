@@ -154,7 +154,7 @@ theorem premise_isAbsOs_shift {M : Model m} (hM : M.Standing) {K : ℕ} {A : ℝ
     (hPrem : Premise M K A N) (x : Vertex m) {s : ℕ} (hs1 : 1 ≤ s)
     (hsN : (s : ℝ) ≤ 2 * (N : ℝ) / 3) {y : Fin m → ℤ} (hy : y ∈ premiseDomain M s) :
     IsAbsOs M.P 1 (Q M K A s) (fun ω =>
-      passageTimeReal ω x (x + ((s : ℤ), y)) - M.μ.1 (point ((s : ℤ), y))) := by
+      passageTimeReal ω x (x + ((s : ℤ), y)) - M.μ.val (point ((s : ℤ), y))) := by
   have h := isAbsOs_comp_measurePreserving (standing_measurePreserving_translate hM x)
     (hPrem s hs1 hsN y hy)
   simpa only [passageTimeReal_translate, zero_add, add_comm x] using h
@@ -165,7 +165,7 @@ theorem premise_isAbsOs_pair {M : Model m} (hM : M.Standing) {K : ℕ} {A : ℝ}
     (hPrem : Premise M K A N) {x x' : Vertex m} {s : ℕ} (hs : x'.1 - x.1 = s) (hs1 : 1 ≤ s)
     (hsN : (s : ℝ) ≤ 2 * (N : ℝ) / 3) (hy : x'.2 - x.2 ∈ premiseDomain M s) :
     IsAbsOs M.P 1 (Q M K A s) (fun ω =>
-      passageTimeReal ω x x' - M.μ.1 (point x' - point x)) := by
+      passageTimeReal ω x x' - M.μ.val (point x' - point x)) := by
   have hx' : x' = x + ((s : ℤ), x'.2 - x.2) := by
     ext
     · simp only [Prod.fst_add]; omega

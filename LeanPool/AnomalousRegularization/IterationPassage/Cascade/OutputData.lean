@@ -147,11 +147,11 @@ theorem passageDatum_mono (law : BirthLaw) (P : ProvParams)
     (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀)
     (G Gr : GenStage D ScalarH Dm b j₀) (m p N depth sX sZ K Naux : ℕ)
     (s η₀ mu wexp Pacc Q C C' cr c₀ A A' s₀ tp tf : ℝ) (Sr : KernelSpec) {Nout : ℕ}
-    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.1.root)))
-    (f : ∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
+    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.val.root)))
+    (f : ∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
     (hC : C ≤ C') (hC' : 0 ≤ C') (hA0 : 0 ≤ A) (hA : A ≤ A') (hE : 0 ≤ D.eps (m - 1))
     (h : PassageDatum law P seedK freshK φ₀ hφ₀ G Gr m p N depth sX sZ K Naux s η₀ mu wexp Pacc Q
       C cr c₀ A s₀ tp tf Sr Preg f U Y) :
@@ -197,14 +197,14 @@ theorem passageDatum_exists_lift (law : BirthLaw) (P : ProvParams)
     (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀)
     (G Gr : GenStage D ScalarH Dm b j₀) (m p N depth sX sZ K Naux : ℕ)
     (s η₀ mu wexp Pacc Q C cr c₀ A s₀ tp tf : ℝ) (Sr : KernelSpec) {Nout : ℕ}
-    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.1.root)))
-    (f : ∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
+    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.val.root)))
+    (f : ∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
     (h : PassageDatum law P seedK freshK φ₀ hφ₀ G Gr m p N depth sX sZ K Naux s η₀ mu wexp Pacc Q
       C cr c₀ A s₀ tp tf Sr Preg f U Y) :
-    ∃ CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root),
+    ∃ CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root),
       IsPassageLift G m N depth sX sZ CcT := by
   obtain ⟨-, ⟨YN0, YN, YNw, YNk, -, -, -, -, -, hcmp⟩, -, -⟩ := h
   obtain ⟨CcT, PZ, aRep, û, hlift⟩ := hcmp.1
@@ -229,8 +229,8 @@ theorem cascadeFrame_timing (law : BirthLaw) (P : ProvParams) (Mn : SuccMenu)
     (kI : InvConsts) (CI τe η₀ : ℝ) (Kres Tw p Nout Naux : ℕ) (Q CQ C : ℝ)
     (seed : GenStage D ScalarH Dm b j₀) (n m₀ : ℕ) (tS t₀ tf : ℝ)
     (stage ext : ℕ → GenStage D ScalarH Dm b j₀) (hist st tp : ℕ → ℝ)
-    (Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn (stage j).comps, TorusHk Nout (ScalarH v.1.root)))
+    (Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn (stage j).comps, TorusHk Nout (ScalarH v.val.root)))
     (hΛ : 1 ≤ D.Λ)
     (hframe : CascadeFrame law P Mn seedK freshK φ₀ hφ₀ Mnat kI CI τe η₀ Kres Tw p Nout Naux Q CQ
       C seed n m₀ tS t₀ tf stage ext hist st tp Preg) :
@@ -331,7 +331,7 @@ theorem bottom_weightedNorm_le_marked {hr : ℕ → Type} [∀ r, NormedAddCommG
     [∀ r, InnerProductSpace ℝ (hr r)]
     [∀ r, CompleteSpace (hr r)]
     {S : Finset Comp} {k : ℕ} (ρ : ℝ) (π w : CompIn S → ℝ) (hπ : ∀ v, 0 < π v)
-    (hw : ∀ v, 1 ≤ w v) (X : ∀ v : CompIn S, TorusHk k (hr v.1.root)) :
+    (hw : ∀ v, 1 ≤ w v) (X : ∀ v : CompIn S, TorusHk k (hr v.val.root)) :
     weightedNorm ρ π (fun _ => 1) X ≤ weightedNorm ρ π w X := by
   unfold weightedNorm massNormSq
   refine Real.sqrt_le_sqrt (Finset.sum_le_sum fun v _ => ?_)
@@ -404,8 +404,8 @@ def CascadeRunData (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 2 �
     IsSeedPointwiseMolecular law kS seed tS tf →
     m₀ < n → n < M →
   ∃ (stage ext : ℕ → GenStage D ScalarH (succSchedD D₀ N p (H + 1)) bw j₀) (hist st tp : ℕ → ℝ)
-    (Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn (stage j).comps, TorusHk Nout (ScalarH v.1.root))),
+    (Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn (stage j).comps, TorusHk Nout (ScalarH v.val.root))),
     CascadeFrame law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
       (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) seedK freshK φ₀ hφ₀ Mnat kI CI τe
       (succEta0 α q s) Kres (wordsUpTo (succAlphabetOf r₀ D₀ H J N p npad) (J + 1)).card p Nout
@@ -468,8 +468,8 @@ def CascadeFamiliesData (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Ve
     IsSeedPointwiseMolecular law kS seed tS tf →
     m₀ < n → n < M →
   ∀ (stage ext : ℕ → GenStage D ScalarH (succSchedD D₀ N p (H + 1)) bw j₀) (hist st tp : ℕ → ℝ)
-    (Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn (stage j).comps, TorusHk Nout (ScalarH v.1.root))),
+    (Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn (stage j).comps, TorusHk Nout (ScalarH v.val.root))),
     CascadeFrame law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
       (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) seedK freshK φ₀ hφ₀ Mnat kI CI τe
       (succEta0 α q s) Kres (wordsUpTo (succAlphabetOf r₀ D₀ H J N p npad) (J + 1)).card p Nout
@@ -479,7 +479,7 @@ def CascadeFamiliesData (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Ve
         (stage j) (stage (j - 1)) j p N (succSchedR r₀ J H) sX sZ K Naux s (succEta0 α q s)
         (ocMuS α q s) (ocDelta α q - 2 * σ₀) Pacc Q Cpass kI.cr kI.c₀ (cascadeRestart D hist st j)
         (tp j) tf (freshK (j - 1)) (Preg j)) →
-    ∀ f : ∀ v : CompIn (stage n).comps, TorusHk 0 (ScalarH v.1.root),
+    ∀ f : ∀ v : CompIn (stage n).comps, TorusHk 0 (ScalarH v.val.root),
       CascadeOutput law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀ hφ₀
         p N (succSchedR r₀ J H) sX sZ K Naux s (succEta0 α q s) (ocMuS α q s)
         (ocDelta α q - 2 * σ₀) Pacc Q C kI.cr kI.c₀ n m₀ tS t₀ tf stage hist st tp Preg f
@@ -551,20 +551,20 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 form of the statements (`CascadeOutput`, `PassageOutput`, `cascade_amplitude_product`). -/
 def StageSol (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (hφ₀ : Integrable φ₀) (G : GenStage D ScalarH Dm b j₀) (m : ℕ) (s tf : ℝ)
-    (Y0 : ∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (Uw : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (ScalarH v.1.root))
-    (Uk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.1.root)) : Prop :=
+    (Y0 : ∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (Uw : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (ScalarH v.val.root))
+    (Uk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.val.root)) : Prop :=
   G.IsRegSolution P seedK freshK φ₀ hφ₀ (D.κ m) (streamVel (D.Φ m)) 0 s tf Y0
     (fun _ _ => 0) (fun _ _ => 0) U Uw Uk
 
 /-- Restart at a later time `r ≥ s`; no bound `r ≤ t_f` is needed. -/
 theorem stageSol_restart (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (hφ₀ : Integrable φ₀) (G : GenStage D ScalarH Dm b j₀) (m : ℕ) (s r tf : ℝ) (hsr : s ≤ r)
-    (Y0 : ∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (Uw : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (ScalarH v.1.root))
-    (Uk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.1.root))
+    (Y0 : ∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (Uw : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (ScalarH v.val.root))
+    (Uk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.val.root))
     (h : StageSol P seedK freshK φ₀ hφ₀ G m s tf Y0 U Uw Uk) :
     StageSol P seedK freshK φ₀ hφ₀ G m r tf (fun v => U v r) U Uw Uk := by
   have hsub : Set.Icc r tf ⊆ Set.Icc s tf := Set.Icc_subset_Icc hsr le_rfl
@@ -586,15 +586,15 @@ theorem stageSol_exists (law : BirthLaw) (P : ProvParams) (Mn : SuccMenu)
     (kI : InvConsts) (tA tf S θ : ℝ) (seed G : GenStage D ScalarH Dm b j₀) (m : ℕ)
     (hlev : G.level = m)
     (hI : IsStageInvariant law P seedK freshK φ₀ hφ₀ Mnat kI tA tf S θ G)
-    (hseed : ∀ v : CompIn seed.comps, v.1.births = [])
+    (hseed : ∀ v : CompIn seed.comps, v.val.births = [])
     (hc : IsCascadeStage D P Mn seed G) (hk : kI.Hprod = kI.G0 + Mn.H + 1)
     (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (hi : 1 ≤ m) (hj : j₀ ≤ m) (hterm : m ≤ D.term)
     (hb : 0 < b) (hκ : 0 < D.κ m) (hc₀ : 0 < kI.c₀) (hc₀1 : kI.c₀ ≤ 1) (hD : 2 ≤ Dm)
     (hθ : θ ≤ 1 / 8) (s : ℝ) (hs : tA ≤ s) (hst : s ≤ tf)
-    (f : ∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.1.root)) :
-    ∃ (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-      (Uw : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (ScalarH v.1.root))
-      (Uk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.1.root)),
+    (f : ∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.val.root)) :
+    ∃ (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+      (Uw : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (ScalarH v.val.root))
+      (Uk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.val.root)),
       StageSol P seedK freshK φ₀ hφ₀ G m s tf f U Uw Uk := by
   subst hlev
   have he (i : ℕ) : 0 < D.eps i := (Scales.epsilon_basic (m := i) hq hΛ).1
@@ -648,20 +648,20 @@ def PassageOutputFor (law : BirthLaw) (P : ProvParams) (seedK freshK : ℕ → K
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G Gr : GenStage D ScalarH Dm b j₀)
     (m p N depth sX sZ K Naux : ℕ) (s η₀ mu wexp Pacc Q C cr c₀ s₀ tp tf : ℝ) (Sr : KernelSpec)
     {Nout : ℕ}
-    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.1.root)))
-    (f : ∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.1.root)) (A : ℝ)
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (ScalarH v.1.root)) : Prop :=
-  (∃ (Y0' : ∀ v' : CompIn Gr.comps, TorusHk 0 (ScalarH v'.1.root))
-      (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-      (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk 1 (ScalarH v.1.root))
-      (Yk : ∀ v u (_ : Gr.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.1.root)),
+    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.val.root)))
+    (f : ∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.val.root)) (A : ℝ)
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (ScalarH v.val.root)) : Prop :=
+  (∃ (Y0' : ∀ v' : CompIn Gr.comps, TorusHk 0 (ScalarH v'.val.root))
+      (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+      (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk 1 (ScalarH v.val.root))
+      (Yk : ∀ v u (_ : Gr.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.val.root)),
     IsRetainedTrace G Gr m p tp (Preg f) Y0' ∧ StageSol P seedK freshK φ₀ hφ₀ Gr (m - 1) tp tf
       Y0' Y Yw Yk) ∧
-  ∀ (Y0' : ∀ v' : CompIn Gr.comps, TorusHk 0 (ScalarH v'.1.root))
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk 1 (ScalarH v.1.root))
-    (Yk : ∀ v u (_ : Gr.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.1.root)),
+  ∀ (Y0' : ∀ v' : CompIn Gr.comps, TorusHk 0 (ScalarH v'.val.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk 1 (ScalarH v.val.root))
+    (Yk : ∀ v u (_ : Gr.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.val.root)),
     IsRetainedTrace G Gr m p tp (Preg f) Y0' →
     StageSol P seedK freshK φ₀ hφ₀ Gr (m - 1) tp tf Y0' Y Yw Yk →
     PassageDatum law P seedK freshK φ₀ hφ₀ G Gr m p N depth sX sZ K Naux s η₀ mu wexp Pacc Q C
@@ -672,14 +672,14 @@ theorem passageOutputFor_restart (law : BirthLaw) (P : ProvParams) (seedK freshK
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G Gr : GenStage D ScalarH Dm b j₀)
     (m p N depth sX sZ K Naux : ℕ) (s η₀ mu wexp Pacc Q C cr c₀ s₀ tp tf : ℝ) (Sr : KernelSpec)
     {Nout : ℕ}
-    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.1.root)))
+    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.val.root)))
     (hout : PassageOutput law P seedK freshK φ₀ hφ₀ G Gr m p N depth sX sZ K Naux s η₀ mu wexp
       Pacc Q C cr c₀ s₀ tp tf Sr Preg)
-    (st : ℝ) (hs : st ≤ s₀) (Y0 : ∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (Uw : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (ScalarH v.1.root))
-    (Uk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.1.root))
+    (st : ℝ) (hs : st ≤ s₀) (Y0 : ∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (Uw : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (ScalarH v.val.root))
+    (Uk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.val.root))
     (hsol : StageSol P seedK freshK φ₀ hφ₀ G m st tf Y0 U Uw Uk)
     (A : ℝ) (hA : weightedNorm 1 (G.mass law) (G.marker law) (fun v => U v s₀) ≤ A) :
     PassageOutputFor law P seedK freshK φ₀ hφ₀ G Gr m p N depth sX sZ K Naux s η₀ mu wexp Pacc Q C
@@ -707,21 +707,21 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 /-- The four families of an order-zero solution of a stage. -/
 structure StageFam (G : GenStage D ScalarH Dm b j₀) where
   /-- The datum. -/
-  Y0 : ∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.1.root)
+  Y0 : ∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.val.root)
   /-- The solution. -/
-  U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (ScalarH v.1.root)
+  U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (ScalarH v.val.root)
   /-- Its gradient family. -/
-  Uw : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (ScalarH v.1.root)
+  Uw : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (ScalarH v.val.root)
   /-- Its kernel family. -/
-  Uk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.1.root)
+  Uk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.val.root)
 
 /-- **The families of a datum along a run.** -/
 theorem cascade_families_exist (law : BirthLaw) (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (p N depth sX sZ K Naux : ℕ)
     (s η₀ mu wexp Pacc Q C cr c₀ : ℝ) (n m₀ : ℕ) (hm : m₀ ≤ n) (tf : ℝ)
     (stage : ℕ → GenStage D ScalarH Dm b j₀) (hist st tp : ℕ → ℝ) {Nout : ℕ}
-    (Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn (stage j).comps, TorusHk Nout (ScalarH v.1.root)))
+    (Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn (stage j).comps, TorusHk Nout (ScalarH v.val.root)))
     (hst : ∀ j, m₀ < j → j ≤ n → st (j - 1) = tp j)
     (hpass : ∀ j, m₀ < j → j ≤ n →
       PassageOutput law P seedK freshK φ₀ hφ₀ (stage j) (stage (j - 1)) j p N depth sX sZ K Naux
@@ -785,14 +785,14 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 def AmplitudeAt (law : BirthLaw) (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (p : ℕ) (Q Ca : ℝ) (n m₀ : ℕ) (tf : ℝ)
     (stage : ℕ → GenStage D ScalarH Dm b j₀) (hist st tp : ℕ → ℝ) {Nout : ℕ}
-    (Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn (stage j).comps, TorusHk Nout (ScalarH v.1.root))) : Prop :=
-  ∀ (f : ∀ v : CompIn (stage n).comps, TorusHk 0 (ScalarH v.1.root))
-    (U : (j : ℕ) → ∀ v : CompIn (stage j).comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (Uw : (j : ℕ) → ∀ v : CompIn (stage j).comps, ℝ → TorusHk 1 (ScalarH v.1.root))
+    (Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn (stage j).comps, TorusHk Nout (ScalarH v.val.root))) : Prop :=
+  ∀ (f : ∀ v : CompIn (stage n).comps, TorusHk 0 (ScalarH v.val.root))
+    (U : (j : ℕ) → ∀ v : CompIn (stage j).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (Uw : (j : ℕ) → ∀ v : CompIn (stage j).comps, ℝ → TorusHk 1 (ScalarH v.val.root))
     (Uk : (j : ℕ) → ∀ v u (_ : (stage j).fam.Γ v u), ℝ →
-      TorusHk (0 + Dm - 1) (ScalarH u.1.root))
-    (Y0 : (j : ℕ) → ∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.1.root)),
+      TorusHk (0 + Dm - 1) (ScalarH u.val.root))
+    (Y0 : (j : ℕ) → ∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.val.root)),
     Y0 n = f →
     (∀ j, m₀ ≤ j → j ≤ n →
       StageSol P seedK freshK φ₀ hφ₀ (stage j) j (st j) tf (Y0 j) (U j) (Uw j) (Uk j)) →
@@ -810,8 +810,8 @@ def AmplitudeAt (law : BirthLaw) (P : ProvParams) (seedK freshK : ℕ → Kernel
 families of order `n`: size `≤ C_b E^{-Z} B`. -/
 def BottomAt (law : BirthLaw) (G : GenStage D ScalarH Dm b j₀) (m K n : ℕ) (s cr Cb E Z : ℝ) :
     Prop :=
-  ∀ (Yn : ∀ v : CompIn G.comps, TorusHk n (ScalarH v.1.root))
-    (a : Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root) (B : ℝ),
+  ∀ (Yn : ∀ v : CompIn G.comps, TorusHk n (ScalarH v.val.root))
+    (a : Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root) (B : ℝ),
     ContDiff ℝ (K : ℕ) a → IsZ2Periodic a →
     (∀ v, (Yn v).toFunction.jet (valueIndex2 n) =ᵐ[volume.restrict AVenhance.unitCube]
       fun x => a x v) →
@@ -825,8 +825,8 @@ theorem cascade_passage_datum (law : BirthLaw) (P : ProvParams) (seedK freshK : 
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (p N depth sX sZ K Naux : ℕ)
     (s η₀ mu wexp Pacc Q Cpass C₁ cr c₀ : ℝ) (n m₀ : ℕ) (tf : ℝ)
     (stage : ℕ → GenStage D ScalarH Dm b j₀) (hist st tp : ℕ → ℝ) {Nout : ℕ}
-    (Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn (stage j).comps, TorusHk Nout (ScalarH v.1.root)))
+    (Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn (stage j).comps, TorusHk Nout (ScalarH v.val.root)))
     (X : (j : ℕ) → StageFam (stage j)) (a : ℕ → ℝ) (hC : Cpass ≤ C₁) (hC₁ : 0 ≤ C₁)
     (ha : ∀ j, 0 ≤ a j) (hε : ∀ k, 0 ≤ D.eps k)
     (hst : ∀ j, m₀ < j → j ≤ n → st (j - 1) = tp j)
@@ -864,14 +864,14 @@ theorem cascade_passage_datum (law : BirthLaw) (P : ProvParams) (seedK freshK : 
 /-- Lift coefficients for every level, from the certificates of the passages. -/
 theorem cascade_lifts_exist (N depth sX sZ n m₀ : ℕ) (stage : ℕ → GenStage D ScalarH Dm b j₀)
     (h : ∀ j, m₀ < j → j ≤ n → ∃ CcT : ℤ → ℕ → ℕ →
-      LiftCoeff (CompIn (stage j).comps) (fun v => ScalarH v.1.root),
+      LiftCoeff (CompIn (stage j).comps) (fun v => ScalarH v.val.root),
       IsPassageLift (stage j) j N depth sX sZ CcT) :
     ∃ CcT : (j : ℕ) → ℤ → ℕ → ℕ →
-        LiftCoeff (CompIn (stage j).comps) (fun v => ScalarH v.1.root),
+        LiftCoeff (CompIn (stage j).comps) (fun v => ScalarH v.val.root),
       ∀ j, m₀ < j → j ≤ n → IsPassageLift (stage j) j N depth sX sZ (CcT j) := by
   classical
   have h' : ∀ j, ∃ CcT : ℤ → ℕ → ℕ →
-      LiftCoeff (CompIn (stage j).comps) (fun v => ScalarH v.1.root),
+      LiftCoeff (CompIn (stage j).comps) (fun v => ScalarH v.val.root),
       m₀ < j → j ≤ n → IsPassageLift (stage j) j N depth sX sZ CcT := by
     intro j
     by_cases hj : m₀ < j ∧ j ≤ n
@@ -884,16 +884,16 @@ theorem cascade_lifts_exist (N depth sX sZ n m₀ : ℕ) (stage : ℕ → GenSta
 /-- Classical representatives for every level on the nested windows of the passages. -/
 theorem cascade_reps_exist (k n m₀ : ℕ) (hm : m₀ < n) (tS t₀ tf : ℝ)
     (stage : ℕ → GenStage D ScalarH Dm b j₀) (st tp : ℕ → ℝ)
-    (U : (j : ℕ) → ∀ v : CompIn (stage j).comps, ℝ → TorusHk 0 (ScalarH v.1.root))
+    (U : (j : ℕ) → ∀ v : CompIn (stage j).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
     (hst : ∀ j, m₀ < j → j ≤ n → st (j - 1) = tp j)
     (hsp : ∀ j, m₀ < j → j ≤ n → st j ≤ tp j)
     (htp : ∀ j, m₀ < j → j ≤ n → tp j ≤ tS + t₀)
     (hcl : ∀ j, m₀ < j → j ≤ n →
-      ∃ (aU : ℝ → Vec 2 → ∀ v : CompIn (stage j).comps, ScalarH v.1.root)
-        (aY : ℝ → Vec 2 → ∀ v : CompIn (stage (j - 1)).comps, ScalarH v.1.root),
+      ∃ (aU : ℝ → Vec 2 → ∀ v : CompIn (stage j).comps, ScalarH v.val.root)
+        (aY : ℝ → Vec 2 → ∀ v : CompIn (stage (j - 1)).comps, ScalarH v.val.root),
         (∀ t ∈ Set.Icc (tp j) tf, IsSmoothRep (fun v => U j v t) (aU t) k) ∧
         (∀ t ∈ Set.Icc (tp j) tf, IsSmoothRep (fun v => U (j - 1) v t) (aY t) k)) :
-    ∃ aU : (j : ℕ) → ℝ → Vec 2 → ∀ v : CompIn (stage j).comps, ScalarH v.1.root,
+    ∃ aU : (j : ℕ) → ℝ → Vec 2 → ∀ v : CompIn (stage j).comps, ScalarH v.val.root,
       (∀ j, m₀ < j → j ≤ n → ∀ t ∈ Set.Icc (tp j) tf,
         IsSmoothRep (fun v => U j v t) (aU j t) k ∧
         IsSmoothRep (fun v => U (j - 1) v t) (aU (j - 1) t) k) ∧
@@ -904,7 +904,7 @@ theorem cascade_reps_exist (k n m₀ : ℕ) (hm : m₀ < n) (tS t₀ tf : ℝ)
   obtain ⟨w, hwn, hwj⟩ : ∃ w : ℕ → ℝ, w n = tp n ∧ ∀ j, j ≠ n → w j = st j :=
     ⟨fun j => if j = n then tp n else st j, by simp only [↓reduceIte],
       fun j hj => by simp only [hj, ↓reduceIte]⟩
-  have h' : ∀ j, ∃ a : ℝ → Vec 2 → ∀ v : CompIn (stage j).comps, ScalarH v.1.root,
+  have h' : ∀ j, ∃ a : ℝ → Vec 2 → ∀ v : CompIn (stage j).comps, ScalarH v.val.root,
       m₀ ≤ j → j ≤ n → ∀ t ∈ Set.Icc (w j) tf, IsSmoothRep (fun v => U j v t) (a t) k := by
     intro j
     by_cases hj : m₀ ≤ j ∧ j ≤ n

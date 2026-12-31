@@ -118,13 +118,13 @@ theorem cutExcess_tailSum
       iIndepFun (fun z : {z : ℤ × ℤ // col z = r} => U z) (worldLaw P π.U (Bool × ℤ)) := by
     intro r
     apply worldLaw_indep_disjoint P F hPF π.U
-      (fun z : {z : ℤ × ℤ // col z = r} => observationRegion g n ρ z.1)
-      (fun z z' hne => hcol (z.2.trans z'.2.symm) (fun he => hne (Subtype.ext he)))
-      (fun z : {z : ℤ × ℤ // col z = r} => U z.1)
-    · exact fun z => hUm z.1
+      (fun z : {z : ℤ × ℤ // col z = r} => observationRegion g n ρ z.val)
+      (fun z z' hne => hcol (z.property.trans z'.property.symm) (fun he => hne (Subtype.ext he)))
+      (fun z : {z : ℤ × ℤ // col z = r} => U z.val)
+    · exact fun z => hUm z.val
     · intro z
       filter_upwards [CutExcessTailSumAux.ae_local F hPF p hp hMoment hAtom hμ
-        π ap r₀ hm hH hK hn₂ z.1] with x hx
+        π ap r₀ hm hH hK hn₂ z.val] with x hx
       filter_upwards [hx] with y hy
       exact congrArg ENNReal.toNNReal hy
   have hUt : ∀ z t, 1 ≤ t → worldLaw P π.U (Bool × ℤ) {x | t < (U z x : ℝ)} ≤

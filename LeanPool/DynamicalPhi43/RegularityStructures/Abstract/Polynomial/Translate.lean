@@ -58,7 +58,8 @@ theorem coeff_translateAlg_monomial (h : Fin 4 → ℝ) (k l : Fin 4 →₀ ℕ)
 
 theorem polyTranslate_single_apply (h : Fin 4 → ℝ) (k l : PolyIndex N) :
     polyTranslate h (Pi.single k 1) l =
-      if l.1 ≤ k.1 then ∏ i, h i ^ (k.1 i - l.1 i) * ((k.1 i).choose (l.1 i) : ℝ) else 0 := by
+      if l.val ≤ k.val then ∏ i, h i ^ (k.val i - l.val i) * ((k.val i).choose (l.val i) : ℝ)
+      else 0 := by
   simp [polyTranslate, toPoly_single, ofPoly_apply, coeff_translateAlg_monomial]
 
 theorem weight_le_of_le {k l : Fin 4 →₀ ℕ} (h : l ≤ k) :
@@ -87,10 +88,10 @@ theorem coeff_translateAlg_toPoly_of_le (h : Fin 4 → ℝ) (τ : PolyIndex N �
     (translateAlg h (toPoly N τ)).coeff l = 0 := by
   rw [toPoly_apply, map_sum, coeff_sum]
   refine Finset.sum_eq_zero fun k _ => ?_
-  rw [map_smul, coeff_smul, coeff_translateAlg_monomial]
+  rw [map_smul, AddMonoidAlgebra.coeff_smul_apply, coeff_translateAlg_monomial]
   split_ifs with hlk
   · have := weight_le_of_le hlk
-    have := k.2
+    have := k.property
     omega
   · simp
 
@@ -126,10 +127,10 @@ theorem polyTranslate_add (h h' : Fin 4 → ℝ) :
 theorem isGradedUnipotent_polyTranslate (h : Fin 4 → ℝ) :
     IsGradedUnipotent (polyDeg N) (polyTranslate h) := by
   intro k l hkl
-  have hkl' : Finsupp.weight parabolicWeight k.1 ≤ Finsupp.weight parabolicWeight l.1 := by
+  have hkl' : Finsupp.weight parabolicWeight k.val ≤ Finsupp.weight parabolicWeight l.val := by
     simpa [polyDeg] using hkl
   rw [Pi.sub_apply, polyTranslate_single_apply]
-  by_cases hle : l.1 ≤ k.1
+  by_cases hle : l.val ≤ k.val
   · have := eq_of_le_of_weight_le hle hkl'
     have hlk : l = k := Subtype.ext this
     subst hlk

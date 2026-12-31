@@ -64,7 +64,7 @@ theorem fourierL2_ae_eq {f : ℝ → ℂ} (h1 : Integrable f) (h2 : MemLp f 2) :
       exact this
     have hIG : Integrable (fun x => g' x • (G : ℝ → ℂ) x) := by
       simp only [smul_eq_mul]
-      exact (g'.memLp 2 volume).integrable_mul (Lp.memLp G)
+      exact (g'.memLp 2 two_ne_zero volume).integrable_mul (Lp.memLp G)
     have hIF : Integrable (fun x => g' x • 𝓕 f x) := by
       refine Integrable.mono' (g'.integrable.norm.mul_const (∫ x, ‖f x‖))
         ((g'.continuous.smul hcont).aestronglyMeasurable) (Filter.Eventually.of_forall fun x => ?_)

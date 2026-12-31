@@ -54,7 +54,7 @@ theorem continuous_radial (x : X) : Continuous (radial x) := by
     rw [continuousOn_iff_continuous_domRestrict]
     have hc : Continuous (fun t : {t : unitInterval | 0 < t.val} ↦
         (⟨t.val.val, t.property, t.val.property.2⟩ : ConeHeight)) :=
-      (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+      (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
     convert continuous_of.comp (continuous_const.prodMk hc) using 1
     · funext t
       exact dite_eq_left t.property
@@ -62,13 +62,13 @@ theorem continuous_radial (x : X) : Continuous (radial x) := by
   intro t
   by_cases ht : 0 < t.val
   · exact (hpositive t ht).continuousAt
-      ((isOpen_lt continuous_const continuous_subtype_val).mem_nhds ht)
+      ((isOpen_lt continuous_const continuous_subtypeVal).mem_nhds ht)
   · have ht0 : t = 0 := Subtype.ext (le_antisymm (not_lt.mp ht) t.property.1)
     subst t
     rw [continuousAt_def, radial_zero]
     intro U hU
     obtain ⟨ε, hε, hstrip⟩ := exists_strip_subset hU
-    apply mem_of_superset ((isOpen_lt continuous_subtype_val continuous_const).mem_nhds hε)
+    apply mem_of_superset ((isOpen_lt continuous_subtypeVal continuous_const).mem_nhds hε)
     intro s hs
     apply hstrip
     simpa only [mem_ofPred_eq, height_radial] using hs

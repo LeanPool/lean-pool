@@ -72,7 +72,7 @@ theorem topologicalClosure_sSup_finiteDimensional_invariant_eq_top
     change Continuous (fun g : G ↦ rankOne ℂ (ρ g v) (ρ g v))
     simpa only [rankOne_def, Function.comp_apply,
       ContinuousLinearMap.smulRightL_apply_apply] using
-      ((ContinuousLinearMap.smulRightL ℂ H H).continuous.comp
+      ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ H H).continuous.comp
         ((innerSL ℂ).continuous.comp hcont)).clm_apply hcont
   have hRI : Integrable R μ :=
     hR.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)

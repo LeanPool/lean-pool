@@ -83,7 +83,7 @@ variable (a b c : ℕ)
 
 /-- The map `Σ(a, b, c + 1) → Σ(a, b, c)` that forgets that the last open disc was removed. -/
 noncomputable def plug : SurfaceModel a b (c + 1) → SurfaceModel a b c :=
-  Quot.map (fun p : modelBase (2 * a + b + (c + 1)) ↦ (⟨p.1, base_succ p.2⟩ : modelBase
+  Quot.map (fun p : modelBase (2 * a + b + (c + 1)) ↦ (⟨p.val, base_succ p.property⟩ : modelBase
     (2 * a + b + c)))
     fun p q h ↦ by
       cases h with
@@ -93,21 +93,21 @@ noncomputable def plug : SurfaceModel a b (c + 1) → SurfaceModel a b c :=
 /-- A left inverse of `plug`. -/
 noncomputable def unplug : SurfaceModel a b c → Option (SurfaceModel a b (c + 1)) :=
   open Classical in
-  Quot.lift (fun p : modelBase (2 * a + b + c) ↦ if h : p.1 ∈ modelBase (2 * a + b + (c + 1)) then
-      some (Quot.mk _ ⟨p.1, h⟩) else none) fun p q h ↦ by
+  Quot.lift (fun p : modelBase (2 * a + b + c) ↦ if h : p.val ∈ modelBase (2 * a + b + (c + 1)) then
+      some (Quot.mk _ ⟨p.val, h⟩) else none) fun p q h ↦ by
     cases h with
     | handle i hi u hu _ _ hp hq =>
-      have h₁ : p.1 ∈ modelBase (2 * a + b + (c + 1)) := mem_base_succ (n := 2 * a + b + c)
-        (by omega) hu p.2 hp
-      have h₂ : q.1 ∈ modelBase (2 * a + b + (c + 1)) :=
-        mem_base_succ (n := 2 * a + b + c) (by omega) (by rwa [norm_modelMirror]) q.2 hq
+      have h₁ : p.val ∈ modelBase (2 * a + b + (c + 1)) := mem_base_succ (n := 2 * a + b + c)
+        (by omega) hu p.property hp
+      have h₂ : q.val ∈ modelBase (2 * a + b + (c + 1)) :=
+        mem_base_succ (n := 2 * a + b + c) (by omega) (by rwa [norm_modelMirror]) q.property hq
       simp only [h₁, h₂, dite_true]
       exact congrArg some (Quot.sound (ModelGlue.handle i hi u hu _ _ hp hq))
     | crosscap i hi u hu _ _ hp hq =>
-      have h₁ : p.1 ∈ modelBase (2 * a + b + (c + 1)) := mem_base_succ (n := 2 * a + b + c)
-        (by omega) hu p.2 hp
-      have h₂ : q.1 ∈ modelBase (2 * a + b + (c + 1)) := mem_base_succ' (n := 2 * a + b + c)
-        (by omega) hu q.2 hq
+      have h₁ : p.val ∈ modelBase (2 * a + b + (c + 1)) := mem_base_succ (n := 2 * a + b + c)
+        (by omega) hu p.property hp
+      have h₂ : q.val ∈ modelBase (2 * a + b + (c + 1)) := mem_base_succ' (n := 2 * a + b + c)
+        (by omega) hu q.property hq
       simp only [h₁, h₂, dite_true]
       exact congrArg some (Quot.sound (ModelGlue.crosscap i hi u hu _ _ hp hq))
 
@@ -115,7 +115,7 @@ theorem unplug_plug (x : SurfaceModel a b (c + 1)) : unplug a b c (plug a b c x)
   classical
   induction x using Quot.ind with
   | mk p =>
-    exact dite_eq_left p.2
+    exact dite_eq_left p.property
 
 theorem plug_injective : Function.Injective (plug a b c) := fun x y h ↦ by
   have := congrArg (unplug a b c) h
@@ -123,7 +123,7 @@ theorem plug_injective : Function.Injective (plug a b c) := fun x y h ↦ by
   exact Option.some.inj this
 
 theorem continuous_plug : Continuous (plug a b c) :=
-  continuous_quot_lift _ (continuous_quot_mk.comp (Continuous.subtype_mk continuous_subtype_val _))
+  continuous_quot_lift _ (continuous_quot_mk.comp (Continuous.subtype_mk continuous_subtypeVal _))
 
 variable {a b c}
 
@@ -200,19 +200,19 @@ theorem image_lastCuff : plug a b c '' lastCuff a b c =
 
 theorem fillDisc_facts [T2Space (SurfaceModel a b c)] : IsClosedDisc (fillDisc a b c) ∧
     discBd (fillDisc a b c) = (fun ζ ↦ qq a b c (cp ζ)) '' sphere (cz (lastHole a b c)) 1 := by
-  have hn : ∀ u : ClosedUnitDisc, ‖complexPlane.symm u.1‖ ≤ 1 := fun u ↦ by
+  have hn : ∀ u : ClosedUnitDisc, ‖complexPlane.symm u.val‖ ≤ 1 := fun u ↦ by
     rw [LinearIsometryEquiv.norm_map]
-    exact mem_closedBall_zero_iff.1 u.2
-  have hn' : ∀ u : ClosedUnitDisc, ‖(cz (lastHole a b c) + complexPlane.symm u.1) - cz
+    exact mem_closedBall_zero_iff.1 u.property
+  have hn' : ∀ u : ClosedUnitDisc, ‖(cz (lastHole a b c) + complexPlane.symm u.val) - cz
     (lastHole a b c)‖ < 2 :=
     fun u ↦ by
       rw [add_sub_cancel_left]
       linarith [hn u]
   let G : ClosedUnitDisc → SurfaceModel a b c := fun u ↦ qq a b c (cp (cz
-    (lastHole a b c) + complexPlane.symm u.1))
+    (lastHole a b c) + complexPlane.symm u.val))
   have hc : Continuous G := continuousOn_qq.comp_continuous
     (continuous_cp.comp (continuous_const.add (complexPlane.symm.continuous.comp
-      continuous_subtype_val)))
+      continuous_subtypeVal)))
     fun u ↦ ok_near (hn' u)
   have hi : Function.Injective G := fun u v h ↦ by
     have h₁ := cp_injective (eq_of_free (ok_near (hn' u)) (free_last (hn' u)) (ok_near (hn' v))
@@ -239,7 +239,7 @@ theorem fillDisc_facts [T2Space (SurfaceModel a b c)] : IsClosedDisc (fillDisc a
   ext x
   constructor
   · rintro ⟨u, hu, rfl⟩
-    refine ⟨cz (lastHole a b c) + complexPlane.symm u.1, ?_, rfl⟩
+    refine ⟨cz (lastHole a b c) + complexPlane.symm u.val, ?_, rfl⟩
     rw [mem_sphere, dist_eq_norm, add_sub_cancel_left, LinearIsometryEquiv.norm_map]
     exact mem_sphere_zero_iff_norm.1 hu
   · rintro ⟨ζ, hζ, rfl⟩
@@ -255,16 +255,16 @@ theorem range_union_fillDisc : range (plug a b c) ∪ fillDisc a b c = univ := b
   refine eq_univ_of_forall fun x ↦ ?_
   induction x using Quot.ind with
   | mk p =>
-    by_cases h : p.1 ∈ modelBase (2 * a + b + (c + 1))
-    · exact Or.inl ⟨Quot.mk _ ⟨p.1, h⟩, rfl⟩
+    by_cases h : p.val ∈ modelBase (2 * a + b + (c + 1))
+    · exact Or.inl ⟨Quot.mk _ ⟨p.val, h⟩, rfl⟩
     · right
-      change ¬ ∀ i < 2 * a + b + (c + 1), ∀ x : EuclideanPlane, p.1 = x → 1 ≤ dist x
+      change ¬ ∀ i < 2 * a + b + (c + 1), ∀ x : EuclideanPlane, p.val = x → 1 ≤ dist x
         (modelCentre i) at h
       push Not at h
       obtain ⟨i, hi, v, hv, hlt⟩ := h
       have hin : i = lastHole a b c := by
         by_contra hne
-        have := p.2 i (by unfold lastHole at *; omega) v hv
+        have := p.property i (by unfold lastHole at *; omega) v hv
         linarith
       subst hin
       have h₁ : ‖(⟨v 0, v 1⟩ : ℂ) - cz (lastHole a b c)‖ < 1 := by
@@ -277,7 +277,7 @@ theorem range_union_fillDisc : range (plug a b c) ∪ fillDisc a b c = univ := b
         change qq a b c _ = _
         rw [qq_of_ok hok]
         refine congrArg _ (Subtype.ext ?_)
-        change ((pl (cp ⟨v 0, v 1⟩) : EuclideanPlane) : OnePoint EuclideanPlane) = p.1
+        change ((pl (cp ⟨v 0, v 1⟩) : EuclideanPlane) : OnePoint EuclideanPlane) = p.val
         rw [pl_cp_mk, hv]
 
 theorem eq_one_of_mem_range {ζ : ℂ} (h : ‖ζ - cz (lastHole a b c)‖ ≤ 1)
@@ -288,8 +288,8 @@ theorem eq_one_of_mem_range {ζ : ℂ} (h : ‖ζ - cz (lastHole a b c)‖ ≤ 1
   | mk p =>
     have h₂ : ‖ζ - cz (lastHole a b c)‖ < 2 := by linarith
     have h₃ := base_eq (ok_near h₂) (free_last h₂) hx
-    change p.1 = _ at h₃
-    have h₄ := p.2 (lastHole a b c) (by unfold lastHole; omega) _ h₃
+    change p.val = _ at h₃
+    have h₄ := p.property (lastHole a b c) (by unfold lastHole; omega) _ h₃
     rw [norm_sub_cz]
     exact h₄
 

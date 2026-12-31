@@ -93,7 +93,7 @@ theorem facetNormal_ne_zero (hF : PolytopeSet F) (h0 : ∀ x : W, ∃ t : ℝ, 0
     (hd : 1 ≤ finrank ℝ W) {G : Face F} (hG : G.rank = finrank ℝ W) : facetNormal F G ≠ 0 := by
   intro h
   have hne : (G : Set W).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro hemp
     have := (Face.rank_eq_zero_iff G).2 hemp
     omega
@@ -118,7 +118,7 @@ theorem injective_facetNormal (hF : PolytopeSet F) (h0 : ∀ x : W, ∃ t : ℝ,
   apply e.injective
   apply Subtype.ext
   apply SetLike.coe_injective
-  rw [coe_eq_setOf_facetNormal hF h0 (e i).2, coe_eq_setOf_facetNormal hF h0 (e j).2]
+  rw [coe_eq_setOf_facetNormal hF h0 (e i).property, coe_eq_setOf_facetNormal hF h0 (e j).property]
   simp only at hij
   rw [hij]
 
@@ -127,7 +127,7 @@ inequalities `ν i x ≤ 1`. This restates `PolytopeSet.mem_iff_forall_facet_lev
 theorem mem_iff_forall_facetNormal_le (hF : PolytopeSet F)
     (h0 : ∀ x : W, ∃ t : ℝ, 0 < t ∧ t • x ∈ F) {x : W} :
     x ∈ F ↔ ∀ i, facetNormal F ((e i : Face F) : Set W) x ≤ 1 := by
-  refine ⟨fun hx i ↦ facetNormal_le_one hF h0 (e i).2 x hx, fun h ↦ ?_⟩
+  refine ⟨fun hx i ↦ facetNormal_le_one hF h0 (e i).property x hx, fun h ↦ ?_⟩
   rw [hF.mem_iff_forall_facet_level h0]
   intro G φ hG _ hφ
   obtain ⟨i, rfl⟩ := exists_index e hG
@@ -157,7 +157,7 @@ theorem polar_eq_convexHull_facetNormal (hF : PolytopeSet F)
     obtain ⟨i, rfl⟩ := exists_index e hG
     exact ⟨i, facetNormal_eq_of_level hF h0 hG hℓG⟩
   · rintro _ ⟨i, rfl⟩ y hy
-    exact facetNormal_le_one hF h0 (e i).2 y hy
+    exact facetNormal_le_one hF h0 (e i).property y hy
 
 /-- Normal cones (with the convex-combination step
 inside): if a functional `ℓ` attains its maximum over `F` at every point of a nonempty `A ⊆ F`,
@@ -214,13 +214,13 @@ theorem exists_nonneg_of_subset_argmax [Fintype ι] (hF : PolytopeSet F)
         simp only [mul_sub, mul_one, Finset.sum_sub_distrib, hαsum, this, sub_self]
       have hterm : ∀ j ∈ Finset.univ,
           0 ≤ α j * (1 - facetNormal F ((e j : Face F) : Set W) a) := fun j _ ↦
-        mul_nonneg (hα0 j) (sub_nonneg.2 (facetNormal_le_one hF h0 (e j).2 a (hAF ha)))
+        mul_nonneg (hα0 j) (sub_nonneg.2 (facetNormal_le_one hF h0 (e j).property a (hAF ha)))
       have hi0 := (Finset.sum_eq_zero_iff_of_nonneg hterm).1 hsum i (Finset.mem_univ i)
       have h1 : facetNormal F ((e i : Face F) : Set W) a = 1 := by
         rcases mul_eq_zero.1 hi0 with h | h
         · exact absurd h hi
         · linarith
-      rw [coe_eq_setOf_facetNormal hF h0 (e i).2]
+      rw [coe_eq_setOf_facetNormal hF h0 (e i).property]
       exact ⟨hAF ha, h1⟩
     refine ⟨fun i ↦ h * α i, fun i ↦ mul_nonneg hh (hα0 i), fun i hi ↦ ?_, ?_⟩
     · simp [not_not.1 (mt (hsupp i) hi)]
@@ -251,7 +251,7 @@ theorem eq_setOf_facetNormal (hF : PolytopeSet F) (h0 : ∀ x : W, ∃ t : ℝ, 
         Subset.antisymm (e i : Face F).isFaceOf.isExtreme.subset (hAF ▸ hi)
       have hne : ((e i : Face F) : Set W).Nonempty := ⟨0, by rw [hGF]; exact zero_mem_of_core h0⟩
       have h := Face.rank_eq_finrank_vectorSpan_add_one (e i : Face F) hne
-      rw [(e i).2, hGF, vectorSpan_eq_top_of_core h0, finrank_top] at h
+      rw [(e i).property, hGF, vectorSpan_eq_top_of_core h0, finrank_top] at h
       omega
     subst hAF
     ext x
@@ -260,7 +260,7 @@ theorem eq_setOf_facetNormal (hF : PolytopeSet F) (h0 : ∀ x : W, ∃ t : ℝ, 
     have hint := IsFaceOf.eq_sInter_facets hF (⟨A, hA⟩ : Face F) hAF
     rw [vectorSpan_eq_top_of_core h0, finrank_top] at hint
     refine Subset.antisymm (fun x hx ↦ ⟨hA.isExtreme.subset hx, fun i hi ↦ ?_⟩) fun x hx ↦ ?_
-    · rw [PolytopeSet.coe_eq_setOf_facetNormal hF h0 (e i).2] at hi
+    · rw [PolytopeSet.coe_eq_setOf_facetNormal hF h0 (e i).property] at hi
       exact (hi hx).2
     · change x ∈ ((⟨A, hA⟩ : Face F) : Set W)
       rw [hint]
@@ -326,7 +326,7 @@ private theorem argmax_eq_of_pos {ι : Type*} [Fintype ι] (hF : PolytopeSet F)
   have hle : ∀ x ∈ F, ℓ x ≤ ∑ i, c i := fun x hx ↦ by
     rw [hval]
     exact Finset.sum_le_sum fun i _ ↦ mul_le_of_le_one_right (hc0 i)
-      (facetNormal_le_one hF h0 (e i).2 x hx)
+      (facetNormal_le_one hF h0 (e i).property x hx)
   have hgap : ∀ x ∈ F, ℓ x = ∑ i, c i →
       ∀ i, A ⊆ ((e i : Face F) : Set W) → facetNormal F ((e i : Face F) : Set W) x = 1 := by
     intro x hx hxs i hi
@@ -334,7 +334,7 @@ private theorem argmax_eq_of_pos {ι : Type*} [Fintype ι] (hF : PolytopeSet F)
       simp only [mul_sub, mul_one, Finset.sum_sub_distrib, ← hval, hxs, sub_self]
     have hterm : ∀ j ∈ Finset.univ,
         0 ≤ c j * (1 - facetNormal F ((e j : Face F) : Set W) x) := fun j _ ↦
-      mul_nonneg (hc0 j) (sub_nonneg.2 (facetNormal_le_one hF h0 (e j).2 x hx))
+      mul_nonneg (hc0 j) (sub_nonneg.2 (facetNormal_le_one hF h0 (e j).property x hx))
     have := (Finset.sum_eq_zero_iff_of_nonneg hterm).1 hsum i (Finset.mem_univ i)
     rcases mul_eq_zero.1 this with h | h
     · exact absurd h (hpos i hi).ne'
@@ -384,12 +384,12 @@ private theorem exists_pos_of_argmax_eq {ι : Type*} [Fintype ι] (hF : Polytope
       nsmul_eq_mul, mul_one]
     intro i hi
     have hi' := (Finset.mem_filter.1 hi).2
-    rw [coe_eq_setOf_facetNormal hF h0 (e i).2] at hi'
+    rw [coe_eq_setOf_facetNormal hF h0 (e i).property] at hi'
     exact (hi' ha).2
   have hσle : ∀ y ∈ F, σ y ≤ m := fun y hy ↦ by
     rw [hσ, LinearMap.sum_apply]
     calc ∑ i ∈ Φ, facetNormal F ((e i : Face F) : Set W) y ≤ ∑ _i ∈ Φ, (1 : ℝ) :=
-          Finset.sum_le_sum fun i _ ↦ facetNormal_le_one hF h0 (e i).2 y hy
+          Finset.sum_le_sum fun i _ ↦ facetNormal_le_one hF h0 (e i).property y hy
       _ = m := by simp [hm]
   -- the vertex gap
   have hgap : ∀ v ∈ {v ∈ Set.extremePoints ℝ F | v ∉ A}, 0 < (h - ℓ v) / (m - σ v + 1) := by

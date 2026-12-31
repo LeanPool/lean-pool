@@ -267,7 +267,7 @@ theorem exists_center_of_badCesaro (M : ABKModel d) (s delta : ℝ) (hs : 0 < s)
           (m - (j : ℤ)) m omega := by
   rw [badCesaro, cesaroScore_eq_iSup, lt_iSup_iff] at h
   obtain ⟨z, hz⟩ := h
-  exact ⟨z.1, z.2, hz⟩
+  exact ⟨z.val, z.property, hz⟩
 
 /-- **`hcover`, as a theorem** — the density leg. -/
 theorem exists_center_of_badDensity (M : ABKModel d) (s delta : ℝ) (hs : 0 < s) (m : ℤ)
@@ -278,7 +278,7 @@ theorem exists_center_of_badDensity (M : ABKModel d) (s delta : ℝ) (hs : 0 < s
           (m - (j : ℤ)) m omega := by
   rw [badDensity, densityScore_eq_iSup, lt_iSup_iff] at h
   obtain ⟨z, hz⟩ := h
-  exact ⟨z.1, z.2, hz⟩
+  exact ⟨z.val, z.property, hz⟩
 
 end
 

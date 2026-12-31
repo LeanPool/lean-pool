@@ -31,7 +31,7 @@ private theorem uniform [Finite B] (e : A ≃ Z × B) (z : Z) :
     exact {
       toFun := fun a => (e a.val).2
       invFun := fun b => ⟨e.symm (z, b), congrArg Prod.fst (e.apply_symm_apply (z, b))⟩
-      left_inv := fun a => Subtype.ext (e.symm_apply_eq.mpr (Prod.ext a.2.symm rfl))
+      left_inv := fun a => Subtype.ext (e.symm_apply_eq.mpr (Prod.ext a.property.symm rfl))
       right_inv := by intro b; simp }
   rw [ht, Fintype.card_congr e, Fintype.card_prod, mul_comm]
 
@@ -263,7 +263,7 @@ abbrev Message (h : ℕ) (p : Packet n r d) :=
 
 /-- The sender used in the `Plan` construction. -/
 def sender (p : Packet n r d) : π.Message h p → Worker r
-  | .inl m => π.base (corner p.1 (if m.1.1 then Cube.flip Finset.univ m.1.2.1 else m.1.2.1))
+  | .inl m => π.base (corner p.1 (if m.val.1 then Cube.flip Finset.univ m.val.2.1 else m.val.2.1))
   | .inr _ => .home (group p.1 π.cut false)
 
 /-- In the case `.inl _`, this construction gives `.packet (group p.1 π.aux false)`. -/
@@ -318,17 +318,17 @@ private theorem slotsAt_le (u : Worker r) (p : Packet n r d) :
   rcases m with m|m
   · have he : p ∈ π.eligible u := by
       rcases hs with rfl | rfl
-      · exact π.base_mem p m.2 _
-      · exact π.receiver_mem p m.2
+      · exact π.base_mem p m.property _
+      · exact π.receiver_mem p m.property
     rw [ite_eq_left he]
     refine hc.trans (le_trans ?_ (Nat.le_add_left _ _))
-    simp [Message, m.2]
+    simp [Message, m.property]
   · have he : π.q p ≤ π.light p u := by
       rcases hs with rfl | rfl
-      · exact π.light_le p m.2 false
-      · exact π.light_le p m.2 true
+      · exact π.light_le p m.property false
+      · exact π.light_le p m.property true
     refine hc.trans (le_trans ?_ (he.trans (Nat.le_add_right _ _)))
-    simp [Message, m.2]
+    simp [Message, m.property]
 
 /-- The endpoint budget for all packets, including every padded position. -/
 theorem capacity {C L T N : ℕ} (hN : 0 < N) (hL : 0 < L) (hsave : 32 * T ^ 2 * C ^ 2 ≤ L)

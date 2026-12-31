@@ -167,7 +167,7 @@ def masks : List (ActiveMask 5) := [0, 1, 3, 7, 15, 31, 63, 125, 198, 249, 254, 
 private theorem useDistinct (ms : List (ActiveMask 5)) (ss cs : List ℕ) :
     pentagonMasksWith ms ss cs = pentagonMasksWith ms ss cs.eraseDups := by
   unfold pentagonMasksWith
-  apply List.filterMap_congr
+  apply List.filterMap_congr rfl
   intro x _
   simp only [List.contains_iff_mem, List.mem_eraseDups]
 

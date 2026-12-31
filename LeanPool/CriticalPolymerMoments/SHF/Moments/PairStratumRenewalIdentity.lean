@@ -28,7 +28,7 @@ attribute [local instance] Classical.propDecidable
 
 private theorem pairPartition_collision_iff_exact {h : ℕ} (α : CollisionPair h)
     (x : LatticeConfiguration h) :
-    IsCollisionConfiguration (pairPartition α) x ↔ x α.1.1 = x α.1.2 := by
+    IsCollisionConfiguration (pairPartition α) x ↔ x α.val.1 = x α.val.2 := by
   constructor
   · intro hx
     exact (isEqualityConfiguration_pair_iff α x).mp hx.1
@@ -37,12 +37,12 @@ private theorem pairPartition_collision_iff_exact {h : ℕ} (α : CollisionPair 
     intro i j hi hj hnot
     obtain ⟨i', hi'ne, hi'rel⟩ := hi
     obtain ⟨j', hj'ne, hj'rel⟩ := hj
-    have hipair : i = α.1.1 ∨ i = α.1.2 := by
+    have hipair : i = α.val.1 ∨ i = α.val.2 := by
       have hrel := (pairPartition_rel α i i').mp hi'rel
       rcases hrel with hEq | ⟨hleft, _⟩
       · exact (hi'ne hEq.symm).elim
       · exact hleft
-    have hjpair : j = α.1.1 ∨ j = α.1.2 := by
+    have hjpair : j = α.val.1 ∨ j = α.val.2 := by
       have hrel := (pairPartition_rel α j j').mp hj'rel
       rcases hrel with hEq | ⟨hleft, _⟩
       · exact (hj'ne hEq.symm).elim
@@ -54,16 +54,16 @@ private theorem pairPartition_collision_iff_exact {h : ℕ} (α : CollisionPair 
 
 private theorem pairPartition_zeroFactor_product {h : ℕ}
     (α : CollisionPair h) (z x : LatticeConfiguration h)
-    (hz : z α.1.1 = z α.1.2) (hx : x α.1.1 = x α.1.2) :
-    (if x α.1.1 - z α.1.1 = 0 then (1 : ℝ) else 0) *
-      (∏ i : Fin h, if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ)
+    (hz : z α.val.1 = z α.val.2) (hx : x α.val.1 = x α.val.2) :
+    (if x α.val.1 - z α.val.1 = 0 then (1 : ℝ) else 0) *
+      (∏ i : Fin h, if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ)
         else srwKernel 0 (x i - z i)) = if z = x then 1 else 0 := by
   classical
-  by_cases hza : z α.1.1 = x α.1.1
-  · have hdelta : (if x α.1.1 - z α.1.1 = 0 then (1 : ℝ) else 0) = 1 := by
+  by_cases hza : z α.val.1 = x α.val.1
+  · have hdelta : (if x α.val.1 - z α.val.1 = 0 then (1 : ℝ) else 0) = 1 := by
       simp [hza]
     have hprod : (∏ i : Fin h,
-        if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ)
+        if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ)
           else srwKernel 0 (x i - z i)) = if z = x then 1 else 0 := by
       by_cases hzx : z = x
       · subst z
@@ -74,7 +74,7 @@ private theorem pairPartition_zeroFactor_product {h : ℕ}
           funext i
           exact not_not.mp (not_exists.mp hnone i)
         obtain ⟨i, hi⟩ := hex
-        have hnotPair : ¬ (i = α.1.1 ∨ i = α.1.2) := by
+        have hnotPair : ¬ (i = α.val.1 ∨ i = α.val.2) := by
           rintro (rfl | rfl)
           · exact hi hza
           · exact hi (hz.symm.trans (hza.trans hx))
@@ -83,19 +83,19 @@ private theorem pairPartition_zeroFactor_product {h : ℕ}
           exact hi ((sub_eq_zero.mp hsub).symm)
         have hprod_zero :
             (∏ j : Fin h,
-              if j = α.1.1 ∨ j = α.1.2 then (1 : ℝ)
+              if j = α.val.1 ∨ j = α.val.2 then (1 : ℝ)
                 else srwKernel 0 (x j - z j)) = 0 :=
           Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hnotPair, hsub])
         have hprod_zero' :
             (∏ j : Fin h,
-              if j = α.1.1 ∨ j = α.1.2 then (1 : ℝ)
+              if j = α.val.1 ∨ j = α.val.2 then (1 : ℝ)
                 else if x j - z j = 0 then 1 else 0) = 0 := by
           simpa only [Polymer.srwKernel_zero] using hprod_zero
         simp [hzx, hprod_zero']
     rw [hdelta, hprod]
     ring
-  · have hzx : z ≠ x := fun h => hza (congrFun h α.1.1)
-    have hdelta : (if x α.1.1 - z α.1.1 = 0 then (1 : ℝ) else 0) = 0 := by
+  · have hzx : z ≠ x := fun h => hza (congrFun h α.val.1)
+    have hdelta : (if x α.val.1 - z α.val.1 = 0 then (1 : ℝ) else 0) = 0 := by
       simp [sub_eq_zero, eq_comm, hza]
     rw [hdelta]
     simp [hzx]
@@ -177,7 +177,7 @@ pair-collision stratum at both endpoints. -/
 theorem interactingReplicaKernelAbs_pairPartition_zero_of_endpoint_offStratum
     {h : ℕ} (β : ℝ) (α : CollisionPair h) (m : ℕ)
     (z x : LatticeConfiguration h)
-    (hoff : z α.1.1 ≠ z α.1.2 ∨ x α.1.1 ≠ x α.1.2) :
+    (hoff : z α.val.1 ≠ z α.val.2 ∨ x α.val.1 ≠ x α.val.2) :
     interactingReplicaKernelAbs β (pairPartition α) m z x = 0 := by
   classical
   induction m using Nat.strong_induction_on generalizing z x with
@@ -236,10 +236,10 @@ spatial-renewal kernel times the free spectator transitions. -/
 theorem interactingReplicaKernelAbs_pairPartition_eq_on_strata {h : ℕ}
     (β : ℝ) (α : CollisionPair h) (m : ℕ)
     (z x : LatticeConfiguration h)
-    (hz : z α.1.1 = z α.1.2) (hx : x α.1.1 = x α.1.2) :
+    (hz : z α.val.1 = z α.val.2) (hx : x α.val.1 = x α.val.2) :
     interactingReplicaKernelAbs β (pairPartition α) m z x =
-      Collision.spatialRenewal (sigmaSq β) m (x α.1.1 - z α.1.1) *
-        otherBlocksFreeKernel (pairPartition α) α.1.1 m z x := by
+      Collision.spatialRenewal (sigmaSq β) m (x α.val.1 - z α.val.1) *
+        otherBlocksFreeKernel (pairPartition α) α.val.1 m z x := by
   classical
   induction m using Nat.strong_induction_on generalizing z x with
   | ind m ih =>
@@ -261,24 +261,24 @@ theorem interactingReplicaKernelAbs_pairPartition_eq_on_strata {h : ℕ}
           rw [interactingReplicaKernelAbs, hmoment]
           let M : ℕ → ℝ := fun n =>
             ∑' v : Site,
-              Collision.spatialRenewal (sigmaSq β) (m - n) (v - z α.1.1) *
-                srwKernel (n + 1) (x α.1.1 - v) ^ 2
+              Collision.spatialRenewal (sigmaSq β) (m - n) (v - z α.val.1) *
+                srwKernel (n + 1) (x α.val.1 - v) ^ 2
           have hinner (n : ℕ) (hn : n ∈ Finset.range (m + 1)) :
               (∑' y : LatticeConfiguration h,
                 interactingReplicaKernelAbs β (pairPartition α) (m - n) z y *
                   freeReplicaKernel (n + 1) (pairPartition α) (pairPartition α) y x) =
-                M n * otherBlocksFreeKernel (pairPartition α) α.1.1
+                M n * otherBlocksFreeKernel (pairPartition α) α.val.1
                   (m - n + (n + 1)) z x := by
             calc
               _ = ∑' y : LatticeConfiguration h,
                     Collision.spatialRenewal (sigmaSq β) (m - n)
-                        (y α.1.1 - z α.1.1) *
-                      otherBlocksFreeKernel (pairPartition α) α.1.1 (m - n) z y *
+                        (y α.val.1 - z α.val.1) *
+                      otherBlocksFreeKernel (pairPartition α) α.val.1 (m - n) z y *
                       freeReplicaKernel (n + 1)
                         (pairPartition α) (pairPartition α) y x := by
                   apply tsum_congr
                   intro y
-                  by_cases hy : y α.1.1 = y α.1.2
+                  by_cases hy : y α.val.1 = y α.val.2
                   · rw [ih (m - n) (by
                         have hn' := Finset.mem_range.mp hn
                         omega) z y hz hy]
@@ -291,7 +291,7 @@ theorem interactingReplicaKernelAbs_pairPartition_eq_on_strata {h : ℕ}
                       simp [hy, hx]
                     rw [hfree]
                     simp
-              _ = M n * otherBlocksFreeKernel (pairPartition α) α.1.1
+              _ = M n * otherBlocksFreeKernel (pairPartition α) α.val.1
                     (m - n + (n + 1)) z x := by
                   rw [spatialRenewal_kernelStep_pairPartition_eq α
                     (sigmaSq β) (m - n) (n + 1) z x hx]
@@ -301,16 +301,16 @@ theorem interactingReplicaKernelAbs_pairPartition_eq_on_strata {h : ℕ}
                   interactingReplicaKernelAbs β (pairPartition α) (m - n) z y *
                     freeReplicaKernel (n + 1) (pairPartition α) (pairPartition α) y x) =
                 (∑ n ∈ Finset.range (m + 1), M n) *
-                  otherBlocksFreeKernel (pairPartition α) α.1.1 (m + 1) z x := by
+                  otherBlocksFreeKernel (pairPartition α) α.val.1 (m + 1) z x := by
             calc
               _ = ∑ n ∈ Finset.range (m + 1),
-                    M n * otherBlocksFreeKernel (pairPartition α) α.1.1
+                    M n * otherBlocksFreeKernel (pairPartition α) α.val.1
                       (m - n + (n + 1)) z x := by
                   apply Finset.sum_congr rfl
                   intro n hn
                   exact hinner n hn
               _ = ∑ n ∈ Finset.range (m + 1),
-                    M n * otherBlocksFreeKernel (pairPartition α) α.1.1
+                    M n * otherBlocksFreeKernel (pairPartition α) α.val.1
                       (m + 1) z x := by
                   apply Finset.sum_congr rfl
                   intro n hn
@@ -322,22 +322,22 @@ theorem interactingReplicaKernelAbs_pairPartition_eq_on_strata {h : ℕ}
           calc
             _ = sigmaSq β *
                   ((∑ n ∈ Finset.range (m + 1), M n) *
-                    otherBlocksFreeKernel (pairPartition α) α.1.1 (m + 1) z x) := by
+                    otherBlocksFreeKernel (pairPartition α) α.val.1 (m + 1) z x) := by
                 rw [hsum]
             _ = Collision.spatialRenewal (sigmaSq β) (m + 1)
-                  (x α.1.1 - z α.1.1) *
-                  otherBlocksFreeKernel (pairPartition α) α.1.1 (m + 1) z x := by
+                  (x α.val.1 - z α.val.1) *
+                  otherBlocksFreeKernel (pairPartition α) α.val.1 (m + 1) z x := by
                 have hM : sigmaSq β *
                     (∑ n ∈ Finset.range (m + 1), M n) =
                     Collision.spatialRenewal (sigmaSq β) (m + 1)
-                      (x α.1.1 - z α.1.1) := by
+                      (x α.val.1 - z α.val.1) := by
                   dsimp [M]
                   calc
                     _ = ∑ n ∈ Finset.range (m + 1),
                           ∑' v : Site,
                             Collision.spatialRenewal (sigmaSq β) (m - n)
-                                (v - z α.1.1) * sigmaSq β *
-                              srwKernel (n + 1) (x α.1.1 - v) ^ 2 := by
+                                (v - z α.val.1) * sigmaSq β *
+                              srwKernel (n + 1) (x α.val.1 - v) ^ 2 := by
                         rw [Finset.mul_sum]
                         apply Finset.sum_congr rfl
                         intro n hn
@@ -346,11 +346,11 @@ theorem interactingReplicaKernelAbs_pairPartition_eq_on_strata {h : ℕ}
                         intro v
                         ring
                     _ = _ := pairPartition_spatialRenewal_succ_sum
-                      (sigmaSq β) m (z α.1.1) (x α.1.1)
+                      (sigmaSq β) m (z α.val.1) (x α.val.1)
                 calc
                   _ = (sigmaSq β *
                       (∑ n ∈ Finset.range (m + 1), M n)) *
-                      otherBlocksFreeKernel (pairPartition α) α.1.1 (m + 1) z x := by
+                      otherBlocksFreeKernel (pairPartition α) α.val.1 (m + 1) z x := by
                     ring
                   _ = _ := by rw [hM]
 

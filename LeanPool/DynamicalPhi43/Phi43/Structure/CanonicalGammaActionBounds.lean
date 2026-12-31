@@ -78,7 +78,7 @@ theorem gammaPrimitiveAction_weighted_bound (κ : Kappa) (g : G) {d A : ℝ}
       simpa only [show (1 + A) + 3 * A = 1 + 4 * A by ring] using
         gammaWeighted_add_bound κ (gammaWeighted_add_bound κ (hbase .iPsi) ht) hsum σ
   | _ =>
-      simp only [primitiveAction, Finsupp.zero_apply, abs_zero]
+      simp only [primitiveAction, zero_apply, abs_zero]
       exact mul_nonneg hzero (Real.rpow_nonneg hd.le _)
 
 private theorem integrated_row_bound (κ : Kappa) (g : G) {d A : ℝ}

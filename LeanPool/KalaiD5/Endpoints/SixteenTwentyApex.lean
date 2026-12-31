@@ -147,9 +147,9 @@ private theorem exists_facet_charge_eq_one
   have hall : ∀ π : AntipodalPairs X 5, 2 ≤ pairCharge π := fun π ↦ by
     induction π using Quotient.ind with
     | _ G =>
-      change 2 ≤ charge ((G.1 : Face X) : Set E)
-      rcases (hN G.1 G.2).2.2 with h | h
-      · exact absurd h (hno G.1 G.2)
+      change 2 ≤ charge ((G.val : Face X) : Set E)
+      rcases (hN G.val G.property).2.2 with h | h
+      · exact absurd h (hno G.val G.property)
       · omega
   have h1 : Nat.card {π : AntipodalPairs X 5 // 2 ≤ pairCharge π} =
       Nat.card (AntipodalPairs X 5) := Nat.card_congr (Equiv.subtypeUnivEquiv hall)
@@ -173,10 +173,10 @@ private theorem natCard_squares_add_charge [FiniteDimensional ℝ E]
     (hN N hN5).1 fun C hC ↦ hc.ncard_twoFace_ne_five_of_sevenPyramids hX hfull h5 hN hH
       (C := ⟨C, C.isFaceOf.trans N.isFaceOf⟩) ((Face.rank_eq_of_coe_eq rfl).trans hC)
   rw [← h, Nat.card_congr
-    { toFun := fun C ↦ ⟨⟨C.1, C.1.isFaceOf.trans B.isFaceOf⟩, C.1.isFaceOf.isExtreme.subset,
-        (Face.rank_eq_of_coe_eq rfl).trans C.2.1, C.2.2⟩
-      invFun := fun S ↦ ⟨⟨S.1, S.1.isFaceOf.of_subset B.isFaceOf S.2.1⟩,
-        (Face.rank_eq_of_coe_eq rfl).trans S.2.2.1, S.2.2.2⟩
+    { toFun := fun C ↦ ⟨⟨C.val, C.val.isFaceOf.trans B.isFaceOf⟩, C.val.isFaceOf.isExtreme.subset,
+        (Face.rank_eq_of_coe_eq rfl).trans C.property.1, C.property.2⟩
+      invFun := fun S ↦ ⟨⟨S.val, S.val.isFaceOf.of_subset B.isFaceOf S.property.1⟩,
+        (Face.rank_eq_of_coe_eq rfl).trans S.property.2.1, S.property.2.2⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl :
       {C : Face (B : Set E) // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4} ≃
@@ -244,7 +244,7 @@ private theorem exists_base_ne_of_square [FiniteDimensional ℝ E]
   obtain ⟨y, hy, -⟩ := (Nat.card_eq_two_iff' (⟨B, hSB, hB, hB6⟩ :
     {B : Face X // S ≤ B ∧ B.rank = 4 ∧ (extremePoints ℝ (B : Set E)).ncard = 6})).1
     (hc.natCard_bases_ge_square_of_sevenPyramids hX hfull h5 hτ hN hH hS hS4)
-  exact ⟨y.1, y.2.2.1, y.2.2.2, y.2.1, fun h ↦ hy (Subtype.ext h)⟩
+  exact ⟨y.val, y.property.2.1, y.property.2.2, y.property.1, fun h ↦ hy (Subtype.ext h)⟩
 
 /-- **Sixteen twenty bases (c)**, a square in every base: a base `B` lies in a facet `N`
 (ridge neighbours), is the base of `N` (sixteen twenty bases (b)), and so has
@@ -345,17 +345,18 @@ theorem CentralAt.exists_vertex_degreeExcess_eq_two_of_sevenPyramids [FiniteDime
     obtain ⟨S₁, S₂, S₃, h12, h13, h23⟩ := exists_three_of_natCard_eq_three (by omega :
       Nat.card {S : Face X // S ≤ B ∧ S.rank = 3 ∧ (extremePoints ℝ (S : Set E)).ncard = 4} = 3)
     obtain ⟨B₁, hB₁, hB₁6, hSB₁, hB₁B⟩ := exists_base_ne_of_square hX hfull hc h5 hτ hN hH hB4 hB6
-      S₁.2.2.1 S₁.2.2.2 S₁.2.1
+      S₁.property.2.1 S₁.property.2.2 S₁.property.1
     obtain ⟨B₂, hB₂, hB₂6, hSB₂, hB₂B⟩ := exists_base_ne_of_square hX hfull hc h5 hτ hN hH hB4 hB6
-      S₂.2.2.1 S₂.2.2.2 S₂.2.1
+      S₂.property.2.1 S₂.property.2.2 S₂.property.1
     obtain ⟨B₃, hB₃, hB₃6, hSB₃, hB₃B⟩ := exists_base_ne_of_square hX hfull hc h5 hτ hN hH hB4 hB6
-      S₃.2.2.1 S₃.2.2.2 S₃.2.1
+      S₃.property.2.1 S₃.property.2.2 S₃.property.1
     -- sixteen twenty bases (f): the bases across distinct squares are distinct
     have hf : ∀ {S S' : {S : Face X // S ≤ B ∧ S.rank = 3 ∧
         (extremePoints ℝ (S : Set E)).ncard = 4}} {B' B'' : Face X}, S ≠ S' → B'.rank = 4 →
-        B' ≠ B → S.1 ≤ B' → S'.1 ≤ B'' → B' ≠ B'' := by
+        B' ≠ B → S.val ≤ B' → S'.val ≤ B'' → B' ≠ B'' := by
       rintro S S' B' B'' hSS' hB' hB'B hSB' hS'B'' rfl
-      exact hSS' (Subtype.ext (eq_of_le_of_le hX hB4 hB' hB'B S.2.2.1 S'.2.2.1 S.2.1 hSB' S'.2.1
+      exact hSS' (Subtype.ext (eq_of_le_of_le hX hB4 hB' hB'B S.property.2.1 S'.property.2.1
+          S.property.1 hSB' S'.property.1
         hS'B''))
     have hA : ({B, B₁, B₂, B₃} : Finset (Face X)).card = 4 := by
       rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_pair
@@ -369,20 +370,20 @@ theorem CentralAt.exists_vertex_degreeExcess_eq_two_of_sevenPyramids [FiniteDime
         (extremePoints ℝ (S : Set E)).ncard = 4 ∧ S ≤ F := by
       simp only [Finset.mem_insert, Finset.mem_singleton]
       rintro F (rfl | rfl | rfl | rfl)
-      · exact ⟨S₁.1, S₁.2.1, S₁.2.2.2, S₁.2.1⟩
-      · exact ⟨S₁.1, S₁.2.1, S₁.2.2.2, hSB₁⟩
-      · exact ⟨S₂.1, S₂.2.1, S₂.2.2.2, hSB₂⟩
-      · exact ⟨S₃.1, S₃.2.1, S₃.2.2.2, hSB₃⟩
+      · exact ⟨S₁.val, S₁.property.1, S₁.property.2.2, S₁.property.1⟩
+      · exact ⟨S₁.val, S₁.property.1, S₁.property.2.2, hSB₁⟩
+      · exact ⟨S₂.val, S₂.property.1, S₂.property.2.2, hSB₂⟩
+      · exact ⟨S₃.val, S₃.property.1, S₃.property.2.2, hSB₃⟩
     have hgood : ∀ F ∈ ({B, B₁, B₂, B₃} : Finset (Face X)), F ∈ bases.filter good := by
       simp only [Finset.mem_insert, Finset.mem_singleton, Finset.mem_filter]
       rintro F (rfl | rfl | rfl | rfl)
       · exact ⟨hmem.2 ⟨hB4, hB6⟩, hgB⟩
       · exact ⟨hmem.2 ⟨hB₁, hB₁6⟩,
-          hcross hB4 hB6 hB₁ hB₁6 hB₁B S₁.2.2.1 S₁.2.2.2 S₁.2.1 hSB₁ hgB⟩
+          hcross hB4 hB6 hB₁ hB₁6 hB₁B S₁.property.2.1 S₁.property.2.2 S₁.property.1 hSB₁ hgB⟩
       · exact ⟨hmem.2 ⟨hB₂, hB₂6⟩,
-          hcross hB4 hB6 hB₂ hB₂6 hB₂B S₂.2.2.1 S₂.2.2.2 S₂.2.1 hSB₂ hgB⟩
+          hcross hB4 hB6 hB₂ hB₂6 hB₂B S₂.property.2.1 S₂.property.2.2 S₂.property.1 hSB₂ hgB⟩
       · exact ⟨hmem.2 ⟨hB₃, hB₃6⟩,
-          hcross hB4 hB6 hB₃ hB₃6 hB₃B S₃.2.2.1 S₃.2.2.2 S₃.2.1 hSB₃ hgB⟩
+          hcross hB4 hB6 hB₃ hB₃6 hB₃B S₃.property.2.1 S₃.property.2.2 S₃.property.1 hSB₃ hgB⟩
     have := two_mul_card_le hc hgood
       (fun F hF ↦ by
         rw [Finset.mem_filter] at hF ⊢

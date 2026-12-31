@@ -126,43 +126,43 @@ theorem means_seminorm_le {N' : ℕ} {X : Finset.Icc 2 N' → Type*}
     (K' : ℕ) (t₀ t₁ : ℝ) (CE : ∀ d : Finset.Icc 2 N', ℝ → Vec 2 → X d →L[ℝ] Y)
     (hT : ∀ (d : Finset.Icc 2 N') (j : ℕ), j ≤ K' → ∀ t ∈ Set.Icc t₀ t₁, ∀ x,
       ‖coefficientDerivativeArray (CE d t) j x‖ ≤
-        w * ∑ n ∈ Finset.Icc d.1 N', B * dstar ^ (n - 2) * E⁻¹ ^ (n + j - d.1)) :
+        w * ∑ n ∈ Finset.Icc d.val N', B * dstar ^ (n - 2) * E⁻¹ ^ (n + j - d.val)) :
     (∑ d : Finset.Icc 2 N', coefficientSeminorm E K' t₀ t₁ (CE d) *
-        (ENNReal.ofReal (B * E ^ (d.1 - 2)))⁻¹) +
+        (ENNReal.ofReal (B * E ^ (d.val - 2)))⁻¹) +
       ∑ d : Finset.Icc 2 N', coefficientSeminorm ρ K' t₀ t₁ (CE d) *
-        (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹ ≤
+        (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹ ≤
       ENNReal.ofReal (2 * (N' : ℝ) ^ 2 * ((K' : ℝ) + 1) * w) := by
   have hE : 0 < E := lt_of_lt_of_le hρ hρE
   -- one radius `R` with `d_* ≤ R ≤ E`
   have hone : ∀ R : ℝ, 0 < R → dstar ≤ R → R ≤ E →
       ∑ d : Finset.Icc 2 N', coefficientSeminorm R K' t₀ t₁ (CE d) *
-        (ENNReal.ofReal (B * R ^ (d.1 - 2)))⁻¹ ≤
+        (ENNReal.ofReal (B * R ^ (d.val - 2)))⁻¹ ≤
       ENNReal.ofReal ((N' : ℝ) ^ 2 * ((K' : ℝ) + 1) * w) := by
     intro R hR hdR hRE
     have hterm : ∀ d : Finset.Icc 2 N', coefficientSeminorm R K' t₀ t₁ (CE d) *
-        (ENNReal.ofReal (B * R ^ (d.1 - 2)))⁻¹ ≤
+        (ENNReal.ofReal (B * R ^ (d.val - 2)))⁻¹ ≤
         ENNReal.ofReal (((K' : ℝ) + 1) * ((N' : ℝ) * w)) := by
       intro d
-      have hd2 := Finset.mem_Icc.1 d.2
+      have hd2 := Finset.mem_Icc.1 d.property
       refine coefficientSeminorm_mul_inv_le hR (mul_pos hB (pow_pos hR _))
         (mul_nonneg (Nat.cast_nonneg _) hw) K' t₀ t₁ (CE d) fun j hj t ht x => ?_
       calc R ^ j * ‖coefficientDerivativeArray (CE d t) j x‖
-          ≤ R ^ j * (w * ∑ n ∈ Finset.Icc d.1 N', B * dstar ^ (n - 2) * E⁻¹ ^ (n + j - d.1)) :=
+          ≤ R ^ j * (w * ∑ n ∈ Finset.Icc d.val N', B * dstar ^ (n - 2) * E⁻¹ ^ (n + j - d.val)) :=
             mul_le_mul_of_nonneg_left (hT d j hj t ht x) (pow_nonneg hR.le _)
-        _ = w * ∑ n ∈ Finset.Icc d.1 N',
-              R ^ j * (B * dstar ^ (n - 2) * E⁻¹ ^ (n + j - d.1)) := by
+        _ = w * ∑ n ∈ Finset.Icc d.val N',
+              R ^ j * (B * dstar ^ (n - 2) * E⁻¹ ^ (n + j - d.val)) := by
             rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
             exact Finset.sum_congr rfl fun n _ => by ring
-        _ ≤ w * ∑ _n ∈ Finset.Icc d.1 N', B * R ^ (d.1 - 2) := by
+        _ ≤ w * ∑ _n ∈ Finset.Icc d.val N', B * R ^ (d.val - 2) := by
             refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun n hn => ?_) hw
             exact scale_term_le hB.le hd hR hdR hRE hd2.1 (Finset.mem_Icc.1 hn).1 j
-        _ ≤ w * ((N' : ℝ) * (B * R ^ (d.1 - 2))) := by
+        _ ≤ w * ((N' : ℝ) * (B * R ^ (d.val - 2))) := by
             refine mul_le_mul_of_nonneg_left ?_ hw
             rw [Finset.sum_const, nsmul_eq_mul, Nat.card_Icc]
             refine mul_le_mul_of_nonneg_right ?_
               (mul_nonneg hB.le (pow_nonneg hR.le _))
-            exact_mod_cast (by omega : N' + 1 - d.1 ≤ N')
-        _ = (N' : ℝ) * w * (B * R ^ (d.1 - 2)) := by ring
+            exact_mod_cast (by omega : N' + 1 - d.val ≤ N')
+        _ = (N' : ℝ) * w * (B * R ^ (d.val - 2)) := by ring
     refine (Finset.sum_le_sum fun d _ => hterm d).trans ?_
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_coe, Nat.card_Icc, nsmul_eq_mul,
       ← ENNReal.ofReal_natCast (N' + 1 - 2),
@@ -321,10 +321,10 @@ theorem ceLetter_means_bound (N D Kt : ℕ) (Cχ : ℕ → ℝ) :
       ∀ K' : ℕ, K' ≤ Kt →
         (∑ d : Finset.Icc 2 (N + D), coefficientSeminorm E K' T₀ T₁
             (ceLetter kset ϖ (ℓ ^ 2) ρ (dstar / ρ) (N + D) chart label s₀ s₁ Lb r v u d) *
-            (ENNReal.ofReal (B * E ^ (d.1 - 2)))⁻¹) +
+            (ENNReal.ofReal (B * E ^ (d.val - 2)))⁻¹) +
           ∑ d : Finset.Icc 2 (N + D), coefficientSeminorm ρ K' T₀ T₁
             (ceLetter kset ϖ (ℓ ^ 2) ρ (dstar / ρ) (N + D) chart label s₀ s₁ Lb r v u d) *
-            (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹ ≤
+            (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹ ≤
           ENNReal.ofReal (2 * ((N + D : ℕ) : ℝ) ^ 2 * ((K' : ℝ) + 1) * (Ct * Mb)) := by
   obtain ⟨Ct, hCt, htr⟩ := ceLetter_transfer N D Kt Cχ
   refine ⟨Ct, hCt, ?_⟩
@@ -337,7 +337,7 @@ theorem ceLetter_means_bound (N D Kt : ℕ) (Cχ : ℕ → ℝ) :
   refine means_seminorm_le hB hdstar hρ hdρ hρE (mul_nonneg hCt hMb) K' T₀ T₁
     (fun d => ceLetter kset ϖ (ℓ ^ 2) ρ (dstar / ρ) (N + D) chart label s₀ s₁ Lb r v u d) ?_
   intro d j hj t ht x
-  have hd2 := Finset.mem_Icc.1 d.2
+  have hd2 := Finset.mem_Icc.1 d.property
   have hsum : ∑ k ∈ kset, |ϖ k t| = 1 := by
     rw [← hϖ1 t ht]
     exact Finset.sum_congr rfl fun k hk => abs_of_nonneg (hϖ0 k hk t)
@@ -472,7 +472,7 @@ theorem adLetter_means_bound (N D Kt : ℕ) (Cχ : ℕ → ℝ) :
       ∀ K' : ℕ, K' ≤ Kt →
         ∑ d : Finset.Icc 2 (N + D), coefficientSeminorm ρ K' T₀ T₁
             (adLetter kset ϖ (ℓ ^ 2) ρ (dstar / ρ) (N + D) chart label s₀ s₁ Lsc Jm d) *
-            (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹ ≤
+            (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹ ≤
           ENNReal.ofReal (Ca * ((N + D : ℕ) : ℝ) * ((K' : ℝ) + 1) *
             (A₃ * ((N + D : ℕ) : ℝ) * (dstar / ρ) + (θ + CJ * g) / B)) := by
   obtain ⟨C, hC, htr⟩ := adLetter_transfer N D Kt Cχ
@@ -492,9 +492,9 @@ theorem adLetter_means_bound (N D Kt : ℕ) (Cχ : ℕ → ℝ) :
   have hterm : ∀ d : Finset.Icc 2 (N + D),
       coefficientSeminorm ρ K' T₀ T₁
           (adLetter kset ϖ (ℓ ^ 2) ρ (dstar / ρ) (N + D) chart label s₀ s₁ Lsc Jm d) *
-          (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹ ≤ ENNReal.ofReal (((K' : ℝ) + 1) * w) := by
+          (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹ ≤ ENNReal.ofReal (((K' : ℝ) + 1) * w) := by
     intro d
-    have hd2 := Finset.mem_Icc.1 d.2
+    have hd2 := Finset.mem_Icc.1 d.property
     refine coefficientSeminorm_mul_inv_le hρ (mul_pos hB (pow_pos hρ _)) hw K' T₀ T₁ _
       fun j hj t ht x => ?_
     have hT := htr kset ϖ (ℓ ^ 2) ρ (dstar / ρ) (ρ / E) E chart label s₀ s₁ Lsc Jm A₃ θ g CJ t hM
@@ -507,22 +507,22 @@ theorem adLetter_means_bound (N D Kt : ℕ) (Cχ : ℕ → ℝ) :
         exact hL2 k hk α l i hi s hs X)
       d j (hj.trans hK') x
     have hρj : ρ ^ j ≤ E ^ j := pow_le_pow_left₀ hρ.le hρE j
-    have hS : ∑ n ∈ Finset.Icc d.1 (N + D),
-        (if n = 2 then 0 else (ℓ ^ 2)⁻¹ * (dstar / ρ * ρ) ^ n * E⁻¹ ^ (n - d.1)) ≤
-          ((N + D : ℕ) : ℝ) * (dstar / ρ * (B * ρ ^ (d.1 - 2))) := by
-      calc ∑ n ∈ Finset.Icc d.1 (N + D),
-            (if n = 2 then 0 else (ℓ ^ 2)⁻¹ * (dstar / ρ * ρ) ^ n * E⁻¹ ^ (n - d.1))
-          ≤ ∑ _n ∈ Finset.Icc d.1 (N + D), dstar / ρ * (B * ρ ^ (d.1 - 2)) :=
+    have hS : ∑ n ∈ Finset.Icc d.val (N + D),
+        (if n = 2 then 0 else (ℓ ^ 2)⁻¹ * (dstar / ρ * ρ) ^ n * E⁻¹ ^ (n - d.val)) ≤
+          ((N + D : ℕ) : ℝ) * (dstar / ρ * (B * ρ ^ (d.val - 2))) := by
+      calc ∑ n ∈ Finset.Icc d.val (N + D),
+            (if n = 2 then 0 else (ℓ ^ 2)⁻¹ * (dstar / ρ * ρ) ^ n * E⁻¹ ^ (n - d.val))
+          ≤ ∑ _n ∈ Finset.Icc d.val (N + D), dstar / ρ * (B * ρ ^ (d.val - 2)) :=
             Finset.sum_le_sum fun n hn =>
               diag_order_term_le hℓ hB hρ hd hdρ hρE hd2.1 (Finset.mem_Icc.1 hn).1
-        _ = ((Finset.Icc d.1 (N + D)).card : ℝ) * (dstar / ρ * (B * ρ ^ (d.1 - 2))) := by
+        _ = ((Finset.Icc d.val (N + D)).card : ℝ) * (dstar / ρ * (B * ρ ^ (d.val - 2))) := by
             rw [Finset.sum_const, nsmul_eq_mul]
-        _ ≤ ((N + D : ℕ) : ℝ) * (dstar / ρ * (B * ρ ^ (d.1 - 2))) := by
+        _ ≤ ((N + D : ℕ) : ℝ) * (dstar / ρ * (B * ρ ^ (d.val - 2))) := by
             refine mul_le_mul_of_nonneg_right ?_ (by positivity)
             rw [Nat.card_Icc]
-            exact_mod_cast (by omega : N + D + 1 - d.1 ≤ N + D)
-    have hJ : (if d.1 = 2 then θ + CJ * g else 0) ≤ (θ + CJ * g) / B * (B * ρ ^ (d.1 - 2)) := by
-      by_cases hd2' : d.1 = 2
+            exact_mod_cast (by omega : N + D + 1 - d.val ≤ N + D)
+    have hJ : (if d.val = 2 then θ + CJ * g else 0) ≤ (θ + CJ * g) / B * (B * ρ ^ (d.val - 2)) := by
+      by_cases hd2' : d.val = 2
       · rw [ite_eq_left hd2', hd2', Nat.sub_self, pow_zero, mul_one,
           div_mul_cancel₀ _ hB.ne']
       · rw [ite_eq_right hd2']
@@ -533,13 +533,13 @@ theorem adLetter_means_bound (N D Kt : ℕ) (Cχ : ℕ → ℝ) :
         ≤ E ^ j * ‖coefficientDerivativeArray
           (adLetter kset ϖ (ℓ ^ 2) ρ (dstar / ρ) (N + D) chart label s₀ s₁ Lsc Jm d t) j x‖ :=
           mul_le_mul_of_nonneg_right hρj (norm_nonneg _)
-      _ ≤ C * (A₃ * (∑ n ∈ Finset.Icc d.1 (N + D),
-            if n = 2 then 0 else (ℓ ^ 2)⁻¹ * (dstar / ρ * ρ) ^ n * E⁻¹ ^ (n - d.1)) +
-            if d.1 = 2 then θ + CJ * g else 0) := hT
-      _ ≤ C * (A₃ * (((N + D : ℕ) : ℝ) * (dstar / ρ * (B * ρ ^ (d.1 - 2)))) +
-            (θ + CJ * g) / B * (B * ρ ^ (d.1 - 2))) :=
+      _ ≤ C * (A₃ * (∑ n ∈ Finset.Icc d.val (N + D),
+            if n = 2 then 0 else (ℓ ^ 2)⁻¹ * (dstar / ρ * ρ) ^ n * E⁻¹ ^ (n - d.val)) +
+            if d.val = 2 then θ + CJ * g else 0) := hT
+      _ ≤ C * (A₃ * (((N + D : ℕ) : ℝ) * (dstar / ρ * (B * ρ ^ (d.val - 2)))) +
+            (θ + CJ * g) / B * (B * ρ ^ (d.val - 2))) :=
           mul_le_mul_of_nonneg_left (add_le_add (mul_le_mul_of_nonneg_left hS hA) hJ) hC
-      _ = w * (B * ρ ^ (d.1 - 2)) := by
+      _ = w * (B * ρ ^ (d.val - 2)) := by
           rw [hw_def]
           ring
   refine (Finset.sum_le_sum fun d _ => hterm d).trans ?_
@@ -608,19 +608,19 @@ variable. -/
 theorem liftEdges_fiber_coeff_shift {F : ChartedFamily ι h D P Ctx} {actual : ∀ p, Ctx p}
     {E ρ : ℝ} (hρ : ρ ≠ 0) (htorus : IsTorusCompatible F actual E) (c : ℝ)
     (p : P) (s : Fin 2 → ℤ) {v u : ι} {d : Finset.Icc 2 D}
-    {γ : Constituent d.1 (h u) (h v)}
+    {γ : Constituent d.val (h u) (h v)}
     (hγ : γ ∈ liftEdges c (ρ / E) (F.fiber p (actual p)) v u d)
-    (w : DerivativeWord2 (d.1 - 1)) (t : ℝ) (X z : Vec 2) :
+    (w : DerivativeWord2 (d.val - 1)) (t : ℝ) (X z : Vec 2) :
     γ.coeff w t (X + ρ⁻¹ • latticeShift s) z = γ.coeff w t X z := by
   obtain ⟨γ₀, -, -, hc⟩ := LiftSetting.mem_liftEdges_fiber hγ
   rw [hc]
-  have hper := htorus.2 p (c * t) v u γ₀ d.1 w z s (ρ • X)
+  have hper := htorus.2 p (c * t) v u γ₀ d.val w z s (ρ • X)
   have e1 : (ρ / E) • (X + ρ⁻¹ • latticeShift s) = E⁻¹ • (ρ • X + latticeShift s) := by
     rw [← smul_add_inv_smul hρ X (latticeShift s), smul_smul, div_eq_inv_mul]
   have e2 : (ρ / E) • X = E⁻¹ • (ρ • X) := by
     rw [smul_smul, div_eq_inv_mul]
-  change F.flux p (actual p) v u γ₀ d.1 w (c * t) ((ρ / E) • (X + ρ⁻¹ • latticeShift s)) z =
-    F.flux p (actual p) v u γ₀ d.1 w (c * t) ((ρ / E) • X) z
+  change F.flux p (actual p) v u γ₀ d.val w (c * t) ((ρ / E) • (X + ρ⁻¹ • latticeShift s)) z =
+    F.flux p (actual p) v u γ₀ d.val w (c * t) ((ρ / E) • X) z
   rw [e1, e2]
   exact hper
 

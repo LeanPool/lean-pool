@@ -90,7 +90,7 @@ theorem exists_wellBehavedPlaces_of_bounded_features
         fun h => absurd h hGood⟩
   choose B hBw hBm using hB
   have : Finite 𝓕 := hf
-  refine ⟨⋃ K₀ : 𝓕, B (p K₀.1), IsWellBehavedPlaces.iUnion fun _ => hBw _, ?_⟩
+  refine ⟨⋃ K₀ : 𝓕, B (p K₀.val), IsWellBehavedPlaces.iUnion fun _ => hBw _, ?_⟩
   intro D hm hord K hData hFeature hSize
   obtain ⟨K₀, hK₀, f, hfp, hfU, hfV⟩ := h𝓕 K hFeature hSize
   obtain ⟨hGood, g, hgp, hgU, hgV⟩ := hp K₀ K ⟨D, hData⟩ ⟨f, hfp, hfU, hfV⟩

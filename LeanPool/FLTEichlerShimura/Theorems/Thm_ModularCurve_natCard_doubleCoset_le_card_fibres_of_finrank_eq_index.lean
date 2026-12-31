@@ -362,7 +362,7 @@ theorem isIntegral_of_apply_eq (t : L) [FiniteDimensional ℂ⟮t⟯ L] (ψ : L 
   rw [Polynomial.eval₂_map]
   have hcomp : ψ.toRingHom.comp (algebraMap ℂ⟮t⟯ L) = algebraMap ℂ⟮t⟯ L := by
     ext e
-    exact apply_eq_self_of_mem_adjoin ψ t hψ e.2
+    exact apply_eq_self_of_mem_adjoin ψ t hψ e.property
   rw [hcomp]
   exact minpoly.aeval ℂ⟮t⟯ y
 
@@ -533,7 +533,7 @@ theorem natCard_doubleCoset_le (t : L) (L₀ : IntermediateField ℂ L) (hL₀ :
     rw [h5]; group
   have : Finite (Set.range f) := inferInstance
   let π : Set.range f → DoubleCoset.Quotient (Γ : Set Γ₀) (Kst : Set Γ₀) :=
-    fun p => DoubleCoset.mk Γ Kst p.2.choose
+    fun p => DoubleCoset.mk Γ Kst p.property.choose
   have hπ : Function.Surjective π := by
     intro r
     obtain ⟨γ, rfl⟩ : ∃ γ, DoubleCoset.mk Γ Kst γ = r := ⟨r.out, DoubleCoset.out_eq' r⟩
@@ -556,7 +556,7 @@ section Lift
 variable {L : Type*} [Field L] [Algebra ℂ L]
 
 def liftE (E' : IntermediateField ℂ L) (φ : L ≃ₐ[ℂ] L) (hφ : ∀ x ∈ E', φ x = x) : L ≃ₐ[E'] L :=
-  { φ.toRingEquiv with commutes' := fun e => hφ e e.2 }
+  .ofCommutes φ.toRingEquiv fun e => hφ e e.property
 
 @[scoped simp]
 theorem liftE_apply (E' : IntermediateField ℂ L) (φ : L ≃ₐ[ℂ] L) (hφ : ∀ x ∈ E', φ x = x) (x : L) :
@@ -882,7 +882,7 @@ theorem adjoin_range_eq_top
   rw [eq_top_iff]
   intro e _
   have he : (e : L) ∈ A.map f := by
-    rw [hmapA]; exact hEle e.2
+    rw [hmapA]; exact hEle e.property
   obtain ⟨a, ha, hae⟩ := (IntermediateField.mem_map A).mp he
   have : a = e := Subtype.ext hae
   rw [← this]; exact ha
@@ -908,7 +908,7 @@ theorem isDomain_ring : IsDomain (LevelN.ring M) := by
     (fun v τ => rfl) (LevelN.fricke M) (fun v τ => rfl) LevelN.jAnalytic (fun τ => rfl)
   have hzd := h.2.2.2.2.2
   have hnz : NoZeroDivisors (LevelN.ring M) := ⟨fun {a b} hab => by
-    rcases hzd a b a.2 b.2 (by simpa using congrArg Subtype.val hab) with h | h
+    rcases hzd a b a.property b.property (by simpa using congrArg Subtype.val hab) with h | h
     · exact Or.inl (Subtype.ext h)
     · exact Or.inr (Subtype.ext h)⟩
   have hnt : Nontrivial (LevelN.ring M) := ⟨⟨0, 1, fun h => by

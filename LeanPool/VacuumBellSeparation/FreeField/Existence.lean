@@ -39,16 +39,16 @@ instance : Zero RealTestFunction where
     HasCompactSupport.zero⟩
 
 instance : Neg RealTestFunction where
-  neg F := ⟨-F.1, F.2.1.neg, F.2.2.neg⟩
+  neg F := ⟨-F.val, F.property.1.neg, F.property.2.neg⟩
 
 instance : AddCommGroup RealTestFunction where
-  add_assoc F G K := Subtype.ext (add_assoc F.1 G.1 K.1)
-  zero_add F := Subtype.ext (zero_add F.1)
-  add_zero F := Subtype.ext (add_zero F.1)
+  add_assoc F G K := Subtype.ext (add_assoc F.val G.val K.val)
+  zero_add F := Subtype.ext (zero_add F.val)
+  add_zero F := Subtype.ext (add_zero F.val)
   nsmul := nsmulRec
-  neg_add_cancel F := Subtype.ext (neg_add_cancel F.1)
+  neg_add_cancel F := Subtype.ext (neg_add_cancel F.val)
   zsmul := zsmulRec
-  add_comm F G := Subtype.ext (add_comm F.1 G.1)
+  add_comm F G := Subtype.ext (add_comm F.val G.val)
 
 /-! ### The one-particle space `L²(ℝ³, d𝔪_m)` -/
 

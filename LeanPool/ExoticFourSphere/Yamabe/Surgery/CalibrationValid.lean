@@ -119,7 +119,7 @@ lemma SmoothFormFamilyAt.exists_orien {n : ℕ} {s : Set P} {a : P → Form X �
   have h : IsLocallyConstant (fun t => O t x) := by
     refine (IsLocallyConstant.iff_eventually_eq _).mpr fun t => ?_
     have c := (ha t t.property x).point.continuousAt.tendsto.comp
-      (continuous_subtype_val.tendsto t)
+      (continuous_subtypeVal.tendsto t)
     filter_upwards [c.eventually (pos t x).eventually] with u hu
     exact (pos u x).unique hu hd
   rw [h.apply_eq_of_preconnectedSpace q ⟨p, hp⟩]

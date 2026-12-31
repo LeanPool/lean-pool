@@ -56,7 +56,7 @@ def u (r : ℕ) : R := (beta ^ r)⁻¹ * b * beta ^ r
 def elt {n : ℕ} : BasisIndex n → R
   | .conjugateA => b ^ 2
   | .conjugateAlpha => b * beta * b⁻¹
-  | .old i => u (i.1 + 1)
+  | .old i => u (i.val + 1)
   | .commutator => u (n + 1)
 
 /-- The free factor containing both endpoints of the normal-form block. -/
@@ -85,7 +85,7 @@ def blockAlpha (k : ℤ) (hk : k ≠ 0) :
       (CoprodI.NeWord.singletonZ 0 (-1) (by omega)))
 
 /-- The positive exponent `i + 1` assigned to an original generator. -/
-def oldExponent (i : Fin n) : ℤ := i.1 + 1
+def oldExponent (i : Fin n) : ℤ := i.val + 1
 
 theorem oldExponent_pos (i : Fin n) : 0 < oldExponent i := by
   simp [oldExponent]
@@ -163,8 +163,8 @@ private theorem blockOld_prod (i : Fin n) (k : ℤ) (hk : k ≠ 0) :
     (blockOld i k hk).prod = elt (.old i) ^ k := by
   rw [blockOld, blockU_prod]
   change ((beta ^ oldExponent i)⁻¹ * b * beta ^ oldExponent i) ^ k =
-    ((beta ^ (i.1 + 1))⁻¹ * b * beta ^ (i.1 + 1)) ^ k
-  rw [show oldExponent i = ((i.1 + 1 : ℕ) : ℤ) by simp [oldExponent], zpow_natCast]
+    ((beta ^ (i.val + 1))⁻¹ * b * beta ^ (i.val + 1)) ^ k
+  rw [show oldExponent i = ((i.val + 1 : ℕ) : ℤ) by simp [oldExponent], zpow_natCast]
 
 private theorem blockCommutator_prod (n : ℕ) (k : ℤ) (hk : k ≠ 0) :
     (blockCommutator n k hk).prod =

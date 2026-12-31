@@ -43,7 +43,7 @@ variable {Φ} {K : Type} [Field K] [CharZero K] [Fintype Φ] {n} [∀ τ : Φ, F
 that agree on all S_κ(g)ev, g in ∏_τ GL(n_τ,K), with ev the evaluation vector at the
 permutation array of the enumerations e, are equal. -/
 lemma PolyRep.ext_schur_weylEval {M} [AddCommGroup M] [Module K M] {L L' : _ →ₗ[K] M} (h :
-  ∀ (g : ∀ _, GL _ K) v, v = schur κ (g · |>.1) *ᵥ weylEval n κ (permArray e) → L v = L' v) : L =
+  ∀ (g : ∀ _, GL _ K) v, v = schur κ (g · |>.val) *ᵥ weylEval n κ (permArray e) → L v = L' v) : L =
   L' := ext_weylEval 1 fun y _ _ ↦ h
   (fun τ ↦ ((isUnit_submatrix_equiv (rowPos n τ).symm (e τ).symm).1 (by simp_all [detPow, minor,
   det_apply, isUnit_iff_isUnit_det, prod_eq_zero_iff])).unit) _ (schur_squarePart_mulVec ..).symm
@@ -66,8 +66,8 @@ lemma scalar_of_commute_schur {T} (h : ∀ g : ∀ τ, Matrix (n τ) _ ℂ, (∀
   use ?_, toLin'.injective (ext_schur_weylEval (rowPos n) (by
     simp_all only [← funext (H _), implies_true, fockPairing_toPoly_nablaBasis,
       ← toPoly_weylEval, fockPairing_toPoly_toPoly, mul_assoc, mul_eq_mul_left_iff,
-      Int.cast_eq_zero, hookNumber_ne_zero, or_false, scalar_apply, toLin'_apply,
-      diagonal_const_mulVec, ← mulVec_smul, forall_eq, v]
+      Int.cast_eq_zero, hookNumber_ne_zero, or_false, scalar_apply, toLin'_apply',
+      mulVecLin_apply, diagonal_const_mulVec, ← mulVec_smul, forall_eq, v]
     rw [funext p]; tauto))
 
 section
@@ -250,15 +250,25 @@ lemma PolyRep.exists_int_duality_matrix : ∃ J, ∀ R [CommRing R] g, (∀ τ, 
     focus
       simp [← w, aeval_def, ← eval_map]
       rfl
-    simp only [diagramWeight, sum_range, Finsupp.coe_finsetSum, Finsupp.coe_smul, nsmul_eq_mul,
+    simp only [diagramWeight, sum_range, FunLike.coe_sum, FunLike.coe_smul, nsmul_eq_mul,
       Finset.sum_apply, Pi.mul_apply, Pi.natCast_apply, Nat.cast_id, Finsupp.single_apply,
       Prod.mk.injEq,
-      ite_and, sum_ite_irrel, sum_boole, sum_const_zero, mul_ite, mul_zero, sum_ite_eq', mem_univ,
+      ite_and, sum_ite_irrel, sum_boole, sum_const_zero, mul_ite, mul_zero, sum_ite_eq, mem_univ,
       ↓reduceIte, ↓← hz, schur_squarePart_mulVec, Pi.smul_apply, weylEval, nablaBasis, tableauPoly,
       minor, Function.comp_apply, map_prod, smul_eq_mul, map_pow, H, Function.Embedding.coeFn_mk,
       aeval_eq_eval, mul_pow, prod_mul_distrib, ↓prod_pow_eq_pow_sum, sum_const, card_univ,
       Fintype.card_fin]
-    congr with <;> congr with ⟨⟨⟩⟩ <;> simp
+    congr with <;> congr with ⟨⟨⟩⟩
+    all_goals
+      first
+      | simp; done
+      | simp only [le_add_iff_nonneg_left, zero_le, inf_of_le_left, mul_one]
+    rename_i τ m hm
+    have only_zero : (Finset.univ.filter fun j : Fin (m + 1) ↦ 0 = j.val) = {0} := by
+      ext j
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+      exact eq_comm.trans Fin.val_eq_zero_iff
+    rw [only_zero, Finset.card_singleton, Nat.mul_one]
 
 /-- Duality: for e' reversing the enumerations e and κ'_τ(h) = κ_τ(|n_τ|−h), 1≤h<|n_τ|, some
 unimodular integer matrix J has JᵀG_κJ = G_κ' and, over characteristic zero fields, J ev_e =
@@ -269,7 +279,7 @@ lemma exists_dual_isometry : ∃ (J : Matrix ..) (J' :
   Matrix (WeylIndexFam n κ') (WeylIndexFam n κ) ℤ), J * J' = 1 ∧ J' * J = 1 ∧
   Jᵀ * weylGram n κ * J = weylGram n κ' ∧ ∀ R [Field R] [CharZero R], let j := J.map (@Int.cast R _)
   j *ᵥ weylEval n _ (permArray e) = weylEval n κ (permArray e') ∧ ∀ g : ∀ τ, GL (n τ) R, schur κ
-    (fun τ ↦ (g τ)⁻¹.1ᵀ) * j = j * weylRep κ' (fun τ ↦ -(Ico 1 (rankAt n τ)).sum (κ τ ·)) g := by
+    (fun τ ↦ (g τ)⁻¹.valᵀ) * j = j * weylRep κ' (fun τ ↦ -(Ico 1 (rankAt n τ)).sum (κ τ ·)) g := by
   obtain ⟨K, hK⟩ := exists_int_duality_matrix e e' he hκ
   have reverseEnumeration : e = fun τ ↦ (e' τ).trans Fin.revPerm := by
     funext τ
@@ -310,7 +320,7 @@ lemma exists_dual_isometry : ∃ (J : Matrix ..) (J' :
         diagramWeight (rankAt n) c' (τ, 0)) : M * N = 1 := by
     apply map_injective (Int.cast_injective (α := ℂ))
     refine toLin'.injective (ext_schur_weylEval e₁ fun g v hv ↦ ?_)
-    let G (τ : Φ) : Matrix (n τ) (n τ) ℂ := (g τ).1
+    let G (τ : Φ) : Matrix (n τ) (n τ) ℂ := (g τ).val
     let inverse (τ : Φ) := ((G τ)⁻¹)ᵀ
     have units (τ : Φ) : IsUnit (G τ).det := (isUnit_iff_isUnit_det _).1 (g τ).isUnit
     have inverseUnits (τ : Φ) : IsUnit (inverse τ).det := by
@@ -327,7 +337,7 @@ lemma exists_dual_isometry : ∃ (J : Matrix ..) (J' :
       refine prod_eq_one fun τ _ ↦ ?_
       rw [weightEq τ, ← mul_pow, show (inverse τ).det = ((G τ)⁻¹).det from det_transpose _,
         mul_comm (G τ).det, det_nonsing_inv_mul_det _ (units τ), one_pow]
-    simp only [toLin'_apply, map_product, ← mulVec_mulVec, hv]
+    simp only [toLin'_apply', mulVecLin_apply, map_product, ← mulVec_mulVec, hv]
     rw [hN G units, mulVec_smul]
     simp only [Pi.inv_apply]
     change _ • M.map Int.cast *ᵥ schur c' inverse *ᵥ _ = _
@@ -345,14 +355,14 @@ lemma exists_dual_isometry : ∃ (J : Matrix ..) (J' :
   have A (R : Type) [Field R] [CharZero R] : let j := J.map (@Int.cast R _)
       j *ᵥ weylEval n _ (permArray e) = weylEval n κ (permArray e') ∧
       ∀ g : ∀ τ, GL (n τ) R,
-        schur κ (fun τ ↦ (g τ)⁻¹.1ᵀ) * j =
+        schur κ (fun τ ↦ (g τ)⁻¹.valᵀ) * j =
           j * weylRep κ' (fun τ ↦ -(Ico 1 (rankAt n τ)).sum (κ τ ·)) g := by
     refine ⟨by simpa using hJ R 1, fun g ↦ toLin'.injective (ext_schur_weylEval e ?_)⟩
     intro h v hv
     rw [hv]
-    simp only [toLin'_apply, ← mulVec_mulVec]
-    let G (τ : Φ) : Matrix (n τ) (n τ) R := (g τ).1
-    let H (τ : Φ) : Matrix (n τ) (n τ) R := (h τ).1
+    simp only [toLin'_apply', mulVecLin_apply, ← mulVec_mulVec]
+    let G (τ : Φ) : Matrix (n τ) (n τ) R := (g τ).val
+    let H (τ : Φ) : Matrix (n τ) (n τ) R := (h τ).val
     let inverse (W : ∀ τ, Matrix (n τ) (n τ) R) (τ : Φ) := ((W τ)⁻¹)ᵀ
     have unitsG (τ : Φ) : IsUnit (G τ).det := (isUnit_iff_isUnit_det _).1 (g τ).isUnit
     have unitsH (τ : Φ) : IsUnit (H τ).det := (isUnit_iff_isUnit_det _).1 (h τ).isUnit
@@ -371,7 +381,7 @@ lemma exists_dual_isometry : ∃ (J : Matrix ..) (J' :
         (κ τ ·) : ℤ))) • schur κ' G
       rw [map_prod]
       simp only [Units.coeHom_apply, Units.val_zpow_eq_zpow_val]
-    have inverseValue (τ : Φ) : (g τ)⁻¹.1ᵀ = inverse G τ := by
+    have inverseValue (τ : Φ) : (g τ)⁻¹.valᵀ = inverse G τ := by
       simp only [inverse, G, coe_units_inv]
     simp only [inverseValue]
     rw [hJ R H unitsH, mulVec_smul, productG, smul_mulVec, mulVec_smul]
@@ -428,8 +438,8 @@ variable {n N : Φ → _} [∀ τ, Fintype (n τ)] [∀ τ, Fintype (N τ)] (ι 
 
 /-- The property of A that every complex matrix T with Tρ_{κ,e}(diag(g,1)) = ρ_{κ₀,e₀}(g)T for
 all tuples g of unitary matrices (ρ = `weylRep`) is a scalar multiple of A. -/
-def SpansBranchingMaps := ∀ T, (∀ g : ∀ _, GL _ ℂ, (∀ τ, (g τ).1ᴴ * (g τ).1 = 1) → ∃ x,
-    (∀ τ, (x τ).1 = blockScalar ι (g · |>.1) 1 τ) ∧ T * weylRep κ e x = weylRep κ₀ e₀ g * T) →
+def SpansBranchingMaps := ∀ T, (∀ g : ∀ _, GL _ ℂ, (∀ τ, (g τ).valᴴ * (g τ).val = 1) → ∃ x,
+    (∀ τ, (x τ).val = blockScalar ι (g · |>.val) 1 τ) ∧ T * weylRep κ e x = weylRep κ₀ e₀ g * T) →
   ∃ a : ℂ, T = a • A
 
 open Norms.L2Operator
@@ -637,7 +647,7 @@ lemma PolyRep.exists_int_branching_of_weylKernel {c : ℤ} {η : _ → ℤ} (hη
   have k {T} [CommRing T] y x : eval x (L T ((of B)ᵀ.map (↑) *ᵥ weylEval N _ y)) = c * K x y := by
     simpa [← eval_map, dotProduct, L, branchKernelLift, ← l, A, F, weylEval, mulVec_eq_sum,
       smul_eq_C_mul, mul_comm (eval y _), Fintype.linearCombination_apply] using
-      congr(eval₂ (aeval x).1 y $s)
+      congr(eval₂ (aeval x).toRingHom y $s)
   refine ⟨(of B)ᵀ, funext fun y ↦ ?_, ?_⟩
   · simpa [Fintype.linearCombination_apply, K, branchKernel, L, branchKernelLift, detPow,
       ← dotProduct.eq_1, dotProduct_mulVec, Fin.val_inj, Matrix.map.eq_1 (of _),
@@ -645,11 +655,12 @@ lemma PolyRep.exists_int_branching_of_weylKernel {c : ℤ} {η : _ → ℤ} (hη
   intro S _ _ g s
   refine toLin'.injective (ext_weylEval 0 (fun y _ _ ↦ ?_) Set.infinite_univ)
   apply toPoly_injective
-  apply (isRegular_detPow (n := n) (R := S) (e := fun τ ↦ κ' τ (rankAt n τ))).2
+  apply (isRegular_detPow (n := n) (R := S) (e := fun τ ↦ κ' τ (rankAt n τ))).right
   change L S _ = L S _
   refine MvPolynomial.funext fun x ↦ ?_
-  simp only [transpose_of, toLin'_mul, LinearMap.coe_comp, Function.comp_apply,
-    toLin'_apply, FitsRanks.refl, schurDetExp_self, schur_mulVec_weylEval_of_detExp_zero,
+  simp only [transpose_of, toLin'_apply', mulVecLin_mul, LinearMap.coe_comp, Function.comp_apply,
+    mulVecLin_apply, FitsRanks.refl, schurDetExp_self,
+    schur_mulVec_weylEval_of_detExp_zero,
     prod_mul_distrib, mul_smul, map_smul, LinearMap.smul_apply, smul_eval]
   let v : WeylIndexFam n κ₀ → S := (of B)ᵀ.map (↑) *ᵥ weylEval N (γ + κ') y
   let x' (p : Sigma n × ℕ) := ∑ a, (g p.1.fst)ᵀ p.1.snd a * x (⟨p.1.fst, a⟩, p.2)
@@ -679,8 +690,8 @@ Known result: Branching from GL(n+1) to GL(n) with multiplicity one. -/
 lemma exists_branching_matrix κ₀ q (e e₀ : Φ → ℤ) (k : γ + κ' = κ) (h₀ : ∀ τ,
   ∀ h ∈ Ioo 0 (rankAt n τ), κ₀ τ h = κ' τ h + γ τ (h + 1)) (hq : ∀ τ, ∀ i < q, κ' τ i = 0) (h₁ :
   ∀ τ, e₀ τ = e τ + κ' τ (rankAt n τ)) : ∃ br : Matrix (WeylIndexFam n κ₀) (WeylIndexFam N κ) ℤ,
-  (∀ R [Field R] [CharZero R] g (s : Φ → Rˣ) x, (∀ τ, (x τ).1 = blockScalar ι
-  (g · |>.1) (s · |>.1) τ) → br.map (@Int.cast R _) * weylRep κ e x = (∏ τ,
+  (∀ R [Field R] [CharZero R] g (s : Φ → Rˣ) x, (∀ τ, (x τ).val = blockScalar ι
+  (g · |>.val) (s · |>.val) τ) → br.map (@Int.cast R _) * weylRep κ e x = (∏ τ,
   s τ ^ (diagramWeight (rankAt N) γ (τ, 0) + e τ)) • (weylRep κ₀ e₀ g * br.map (@Int.cast R _))) ∧
   (∀ L, ∑ τ, ∑ h ∈ Ico q (rankAt n τ), h * κ₀ τ h ≤ L → ∀ ξ, weylNormSq (br.map (↑) *ᵥ ξ) ≤
   ((L ^ L) ^ 3) ^ 2 * weylNormSq ξ) ∧ SpansBranchingMaps ι e₀ e (br.map (↑)) := by
@@ -692,7 +703,7 @@ lemma exists_branching_matrix κ₀ q (e e₀ : Φ → ℤ) (k : γ + κ' = κ) 
   have E := by simpa using (he ℂ · 1)
   use B, by simp_all [mul_zpow, smul_smul, mul_left_comm], fun A H ξ ↦ ?_, fun T l ↦ ?_
   · set T := map B _; have hC := weylGramOver.mul_invOf_cancel_left (Tᵀ * G₀); set C :=
-      I.1 * (Tᵀ * G₀)
+      I.invOf * (Tᵀ * G₀)
     let w := C *ᵥ weylEval n _ (permArray (rowPos n)); trans weylNormSq w * weylNormSq ξ
     · obtain ⟨⟨m, hm⟩, p, q⟩ := scalar_of_commute_schur (T := T * C) fun g u ↦ by
         simpa [commute_iff_eq, det_ne_zero_of_left_inverse (u _),
@@ -717,7 +728,7 @@ lemma exists_branching_matrix κ₀ q (e e₀ : Φ → ℤ) (k : γ + κ' = κ) 
       (toLin'.injective (ext_schur_weylEval _ fun g ↦ by simpa [mulVec_mulVec _ weylGramOver,
         (hv (x ᵥ* T) fun g l ↦ by simp [hT, h, dotProduct_mulVec,
         (by simpa [vecMul_schur_eq_iff, x, G₀] using rowSubst_weylKernel_permArray _ _ l :
-        x ᵥ* schur _ g = (_ : ℂ) • x)])] using (hT (g · |>.1.transpose)).symm)))
+        x ᵥ* schur _ g = (_ : ℂ) • x)])] using (hT (g · |>.val.transpose)).symm)))
     exact ⟨_, sub_eq_zero.1 (top _ (fun g ↦ by ext; simpa [map_sub, D, E] using
       (zariski_dense_unitary g (D (genericMatrixAt ℂ _) (T.map C) _ _) fun g u ↦
       (l (⟨_, _, mul_eq_one_symm <| u ·, u _⟩) u).elim fun x ⟨y,

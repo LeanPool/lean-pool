@@ -538,7 +538,7 @@ theorem omit_pt (C : ℝ) :
   set σ : ℂ → ℂ := fun z => exp ((l z + log (F 0)) / 2) with hσ
   have hσ2 : ∀ z ∈ ball (0 : ℂ) 1, σ z ^ 2 = F z := fun z hz =>
     by
-    rw [hσ, ← exp_nat_mul]; push_cast
+    rw [hσ, ← exp_natCast_mul]; push_cast
     rw [show (2 : ℂ) * ((l z + log (F 0)) / 2) = l z + log (F 0) by ring, exp_add, hle z hz,
       exp_log hF0, div_mul_cancel₀ _ hF0]
   have hσs : Self σ :=

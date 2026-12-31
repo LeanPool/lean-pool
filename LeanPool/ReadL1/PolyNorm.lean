@@ -79,7 +79,7 @@ lemma coeff_ptrunc (n : ℕ) (p : ℂ[X]) (k : ℕ) :
     (ptrunc n p).coeff k = if k ≤ n then p.coeff k else 0 := by
   classical
   rw [ptrunc, finsetSum_coeff]
-  simp [coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq']
+  simp [coeff_monomial, Finsupp.single_apply]
 
 /-- `x (Pₙ v) = Pₙ₊₁ (x v)`. -/
 lemma X_mul_ptrunc (n : ℕ) (v : ℂ[X]) : X * ptrunc n v = ptrunc (n + 1) (X * v) := by

@@ -246,11 +246,11 @@ theorem theoremA_nv_star {m l r0 r1 : ℕ} {Y β : ℝ} (hl : 2 ≤ l) (hm : 1 �
         _ ≤ (N : ℝ) ^ N := pow_le_pow_right₀ hNR (by omega)
     refine h1.trans ?_
     rw [show (N : ℝ) ^ N = exp (N * log N) by
-      rw [exp_nat_mul, exp_log (show (0 : ℝ) < N by linarith)]]
+      rw [exp_natCast_mul, exp_log (show (0 : ℝ) < N by linarith)]]
     exact exp_le_exp.2 (mul_le_mul_of_nonneg_left hNL (by linarith))
   have hC : (l : ℝ) - 1 ≤ exp (log l) := by rw [exp_log (by linarith)]; linarith
   have hD : Y ^ (N - 1) ≤ exp (((N : ℝ) - 1) * ((1 + β) * log l)) := by
-    rw [show Y ^ (N - 1) = exp (((N - 1 : ℕ) : ℝ) * log Y) by rw [exp_nat_mul, exp_log hY0],
+    rw [show Y ^ (N - 1) = exp (((N - 1 : ℕ) : ℝ) * log Y) by rw [exp_natCast_mul, exp_log hY0],
       hN1]
     exact exp_le_exp.2 (mul_le_mul_of_nonneg_left hlogY (by linarith))
   have hmR : (m : ℝ) = exp (log m) := (exp_log (by exact_mod_cast (show 0 < m by omega))).symm

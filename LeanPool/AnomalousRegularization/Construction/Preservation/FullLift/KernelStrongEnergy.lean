@@ -241,7 +241,7 @@ theorem exists_kernelSpec_paired_regularizer_constants (φ₀ : Vec 2 → ℝ)
     · intro z
       exact (kernelSpec_op_stronglyMeasurable φ₀ hφ₀ S hH₁ hH₂
         (contDiff_momentKernel hc hd S.order).continuous.measurable z).comp_measurable
-          measurable_subtype_coe
+          measurable_subtypeVal
     · intro t _ z
       exact kernelSpec_commutes_first_derivatives φ₀ hφ₀ S t z
     · intro t _ j _ z
@@ -777,14 +777,14 @@ theorem jacMatrix_toContinuousLinearMap (f : Vec 2 → Vec 2) (y : Vec 2) :
   have h : jacMatrix f y = LinearMap.toMatrix' (fderiv ℝ f y : Vec 2 →ₗ[ℝ] Vec 2) := by
     ext i j
     simp [jacMatrix, LinearMap.toMatrix'_apply, basisVec]
-  rw [h, Matrix.toLin'_toMatrix']
+  rw [h, Matrix.toLin'_apply', LinearMap.mulVecLin_toMatrix']
   rfl
 
 theorem diagSqrt_apply_basis (J : Matrix (Fin 2) (Fin 2) ℝ) (i : Fin 2) :
     Matrix.toLin' (diagSqrt J) (basisVec i) = Real.sqrt (J i i) • basisVec i := by
   ext a
   fin_cases i <;> fin_cases a <;>
-    simp [diagSqrt, Matrix.toLin'_apply, Matrix.mulVec, basisVec, Matrix.diagonal_apply]
+    simp [diagSqrt, Matrix.mulVec, basisVec, Matrix.diagonal_apply]
 
 theorem sampledEllipse_apply_basis (D : OCData) (b : ℕ) (s ti : ℝ) (li : ℤ) (i : Fin 2) :
     Matrix.toLin' (sampledEllipse D b s ti li) (basisVec i) =
@@ -793,7 +793,8 @@ theorem sampledEllipse_apply_basis (D : OCData) (b : ℕ) (s ti : ℝ) (li : ℤ
           ((li : ℝ) * ocTauPP D.α D.q D.Λ (b + 1)))
           (D.flowOf b ((li : ℝ) * ocTauPP D.α D.q D.Λ (b + 1)) (D.flowOf b ti 0 s) ti)
           (basisVec i) := by
-  rw [sampledEllipse, Matrix.toLin'_mul_apply, diagSqrt_apply_basis, map_smul]
+  rw [sampledEllipse, Matrix.toLin'_apply', Matrix.mulVecLin_mul, LinearMap.comp_apply,
+    ← Matrix.toLin'_apply' (diagSqrt _), diagSqrt_apply_basis, map_smul]
   have hj := jacMatrix_toContinuousLinearMap
     (fun y => D.flowOf b s y ((li : ℝ) * ocTauPP D.α D.q D.Λ (b + 1)))
     (D.flowOf b ((li : ℝ) * ocTauPP D.α D.q D.Λ (b + 1)) (D.flowOf b ti 0 s) ti)
@@ -832,7 +833,8 @@ theorem transported_sampledEllipse_apply_basis (D : OCData) (b : ℕ)
     Matrix.toLin' (jacMatrix f y * sampledEllipse D b s ti li) (basisVec i) =
       Real.sqrt ((D.κ b)⁻¹ * ocRefFlux D.α D.q D.Λ D.ζ (b + 1) (D.κ (b + 1)) ti i i) •
         fderiv ℝ f y (sampledFlowDerivative D b s ti li (basisVec i)) := by
-  rw [Matrix.toLin'_mul_apply, sampledEllipse_apply_basis, map_smul]
+  rw [Matrix.toLin'_apply', Matrix.mulVecLin_mul, LinearMap.comp_apply,
+    ← Matrix.toLin'_apply' (sampledEllipse D b s ti li), sampledEllipse_apply_basis, map_smul]
   exact congrArg (fun L : Vec 2 →L[ℝ] Vec 2 =>
     Real.sqrt ((D.κ b)⁻¹ * ocRefFlux D.α D.q D.Λ D.ζ (b + 1) (D.κ (b + 1)) ti i i) •
       L (sampledFlowDerivative D b s ti li (basisVec i)))
@@ -916,7 +918,7 @@ open CycleComparison.Lift
 orders. -/
 def nativeLiftScalarBudget (P Q D H N : ℕ) (CG Cw : ℕ → ℝ) (Cj : ℕ → ℕ → ℝ) : ℝ :=
   1 + ∑ d : Fin (D + 1), ∑ hh : Fin (H + 1), ∑ n : Fin (N + 1),
-    ambientCoefficientScalarBudget P Q d.1 H (N + d.1) N hh.1 n.1 CG Cw Cj
+    ambientCoefficientScalarBudget P Q d.val H (N + d.val) N hh.val n.val CG Cw Cj
 
 theorem nativeLiftScalarBudget_ge_one (P Q D H N : ℕ)
     (CG Cw : ℕ → ℝ) (Cj : ℕ → ℕ → ℝ) :
@@ -934,19 +936,19 @@ theorem ambientCoefficientScalarBudget_le_native (P Q D H N : ℕ)
     ambientCoefficientScalarBudget P Q d H (N + d) N hh n CG Cw Cj
   have hf (d hh n : ℕ) : 0 ≤ f d hh n :=
     ambientCoefficientScalarBudget_nonneg _ _ _ _ _ _ _ _ _ _ _
-  have h1 : f d hh n ≤ ∑ j : Fin (N + 1), f d hh j.1 :=
-    Finset.single_le_sum (fun (j : Fin (N + 1)) _ => hf d hh j.1)
+  have h1 : f d hh n ≤ ∑ j : Fin (N + 1), f d hh j.val :=
+    Finset.single_le_sum (fun (j : Fin (N + 1)) _ => hf d hh j.val)
       (Finset.mem_univ (⟨n, by omega⟩ : Fin (N + 1)))
-  have h2 : (∑ j : Fin (N + 1), f d hh j.1) ≤
-      ∑ i : Fin (H + 1), ∑ j : Fin (N + 1), f d i.1 j.1 :=
+  have h2 : (∑ j : Fin (N + 1), f d hh j.val) ≤
+      ∑ i : Fin (H + 1), ∑ j : Fin (N + 1), f d i.val j.val :=
     Finset.single_le_sum (fun (i : Fin (H + 1)) _ =>
-      Finset.sum_nonneg (fun (j : Fin (N + 1)) _ => hf d i.1 j.1))
+      Finset.sum_nonneg (fun (j : Fin (N + 1)) _ => hf d i.val j.val))
       (Finset.mem_univ (⟨hh, by omega⟩ : Fin (H + 1)))
-  have h3 : (∑ i : Fin (H + 1), ∑ j : Fin (N + 1), f d i.1 j.1) ≤
-      ∑ k : Fin (D + 1), ∑ i : Fin (H + 1), ∑ j : Fin (N + 1), f k.1 i.1 j.1 :=
+  have h3 : (∑ i : Fin (H + 1), ∑ j : Fin (N + 1), f d i.val j.val) ≤
+      ∑ k : Fin (D + 1), ∑ i : Fin (H + 1), ∑ j : Fin (N + 1), f k.val i.val j.val :=
     Finset.single_le_sum (fun (k : Fin (D + 1)) _ =>
       Finset.sum_nonneg (fun (i : Fin (H + 1)) _ => Finset.sum_nonneg (fun (j : Fin (N + 1)) _ =>
-        hf k.1 i.1 j.1)))
+        hf k.val i.val j.val)))
       (Finset.mem_univ (⟨d, by omega⟩ : Fin (D + 1)))
   exact (h1.trans (h2.trans h3)).trans (le_add_of_nonneg_left zero_le_one)
 
@@ -974,42 +976,42 @@ theorem native_complex_witness_bound
     (mres : ℝ) (hm : 0 ≤ mres) (hm2 : mres ≤ 2) (L : ℕ)
     (θ : ℝ) (hθ : 0 ≤ θ) (f : GenSort.Sem .ctx)
     (F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ)
-    (hF : IsHolExtension D bw j₀ G.level p.1 f (F p))
+    (hF : IsHolExtension D bw j₀ G.level p.val f (F p))
     (hsize : ctxSize D bw j₀ G.level F mres L ≤ ENNReal.ofReal θ)
     (he : ∀ (ctx : StageCtx D bw j₀ G.level p) (t : ℝ),
-      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 → ∀ (X z : Vec 2),
+      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val → ∀ (X z : Vec 2),
       G.fam.flux p ctx v u γ d I t X z c =
-        if IsAdmissibleChain D bw j₀ G.level p.1 (ctx.1.recenter D (D.eps (G.level - 1) • X))
-        then f t (ctx.1.recenter D (D.eps (G.level - 1) • X)) z else 0) :
-    ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1, ∀ (z : Vec 2) (Z : Fin 2 → ℂ),
+        if IsAdmissibleChain D bw j₀ G.level p.val (ctx.val.recenter D (D.eps (G.level - 1) • X))
+        then f t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0) :
+    ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val, ∀ (z : Vec 2) (Z : Fin 2 → ℂ),
       (∑ a, |(Z a).im|) < (1 + mres / 4) * (1 / 100) * D.eps (G.level - 1) →
-      ‖F p ⟨G.level - 1, [p.1]⟩ 0 t
+      ‖F p ⟨G.level - 1, [p.val]⟩ 0 t
         (Z, (fun a : Fin 0 => Fin.elim0 a), (fun a => (z a : ℂ)))‖ ≤ θ := by
   intro t ht z Z hZ
-  have ha (Y : Vec 2) : IsAdmissibleChain D bw j₀ G.level p.1
-      ⟨G.level - 1, [p.1], Y, []⟩ :=
-    nativeChain_isCarrier D bw j₀ G.level p.1 2 hi hj p.2 Y
+  have ha (Y : Vec 2) : IsAdmissibleChain D bw j₀ G.level p.val
+      ⟨G.level - 1, [p.val], Y, []⟩ :=
+    nativeChain_isCarrier D bw j₀ G.level p.val 2 hi hj p.property Y
   apply native_complex_context_norm_le D bw hb j₀ G.level p hε f F hF ha t ht
     mres hm hm2 L θ hθ hsize
     (fun a => (z a : ℂ)) (fun _ => Complex.ofReal_im _) _ Z hZ
   intro Y
   have hp := native_context_sem_periodic G hi hj p v u γ d I c t f
     (fun ctx X w => he ctx t ht X w) Y
-  have hpz : IsZ2Periodic (fun w => f t ⟨G.level - 1, [p.1], Y, []⟩ (z + w)) := by
+  have hpz : IsZ2Periodic (fun w => f t ⟨G.level - 1, [p.val], Y, []⟩ (z + w)) := by
     intro n w
-    change f t ⟨G.level - 1, [p.1], Y, []⟩ (z + (w + latticeShift n)) = _
+    change f t ⟨G.level - 1, [p.val], Y, []⟩ (z + (w + latticeShift n)) = _
     rw [← add_assoc]
     exact hp n (z + w)
-  have hper := CycleComparison.Lift.coordinate_line_periodic _ hpz (transverseIndex p.1)
-  have heq (s : ℝ) : F p ⟨G.level - 1, [p.1]⟩ 0 t
+  have hper := CycleComparison.Lift.coordinate_line_periodic _ hpz (transverseIndex p.val)
+  have heq (s : ℝ) : F p ⟨G.level - 1, [p.val]⟩ 0 t
       ((fun a => (Y a : ℂ)), (fun a : Fin 0 => Fin.elim0 a),
-        (fun a => (z a : ℂ)) + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0) =
-      (f t ⟨G.level - 1, [p.1], Y, []⟩ (z + s • basisVec (transverseIndex p.1)) : ℂ) := by
-    have hh := hF.2.2 ⟨G.level - 1, [p.1], Y, []⟩ t ht
-      (z + s • basisVec (transverseIndex p.1)) (ha Y)
-    change F p ⟨G.level - 1, [p.1]⟩ 0 t
-      ((⟨G.level - 1, [p.1], Y, []⟩ : RealChain).paramsC
-        (z + s • basisVec (transverseIndex p.1))) = _ at hh
+        (fun a => (z a : ℂ)) + fun a => if a = transverseIndex p.val then (s : ℂ) else 0) =
+      (f t ⟨G.level - 1, [p.val], Y, []⟩ (z + s • basisVec (transverseIndex p.val)) : ℂ) := by
+    have hh := hF.2.2 ⟨G.level - 1, [p.val], Y, []⟩ t ht
+      (z + s • basisVec (transverseIndex p.val)) (ha Y)
+    change F p ⟨G.level - 1, [p.val]⟩ 0 t
+      ((⟨G.level - 1, [p.val], Y, []⟩ : RealChain).paramsC
+        (z + s • basisVec (transverseIndex p.val))) = _ at hh
     rw [native_paramsC_phase_line] at hh
     exact hh
   intro s

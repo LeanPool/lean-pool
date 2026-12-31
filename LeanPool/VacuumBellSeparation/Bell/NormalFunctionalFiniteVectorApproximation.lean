@@ -80,12 +80,12 @@ theorem exists_finite_vectors_approx_normalFunctional
         < ε := by
   classical
   obtain ⟨s, horth, hcorner, hsup, _⟩ := exists_orthogonal_vector_corner_cover M φ hn
-  let P : s → M.toStarSubalgebra := fun i => i.1
+  let P : s → M.toStarSubalgebra := fun i => i.val
   let q : Finset s → M.toStarSubalgebra := fun F => ∑ i ∈ F, P i
-  have hp (i : s) : IsStarProjection (P i) := (hcorner i.1 i.2).1
+  have hp (i : s) : IsStarProjection (P i) := (hcorner i.val i.property).1
   have ho : Pairwise (fun i j : s => P i * P j = 0) := by
     intro i j hij
-    exact horth i.2 j.2 (fun he => hij (Subtype.ext he))
+    exact horth i.property j.property (fun he => hij (Subtype.ext he))
   have hq (F : Finset s) : IsStarProjection (q F) :=
     isStarProjection_finite_sum_vna M P hp ho F
   have hm : Monotone q := fun F G hFG =>
@@ -94,14 +94,14 @@ theorem exists_finite_vectors_approx_normalFunctional
   have hevent := (tendsto_iff_norm_sub_tendsto_zero.mp ht).eventually (gt_mem_nhds hε)
   obtain ⟨F, hF⟩ := hevent.exists
   have hrep : ∀ i : F, ∃ ξ : H,
-      ∀ a : M.toStarSubalgebra, vectorFunctional M ξ a = φ (P i.1 * a * P i.1) := by
+      ∀ a : M.toStarSubalgebra, vectorFunctional M ξ a = φ (P i.val * a * P i.val) := by
     intro i
-    obtain ⟨ξ, _, _, hξ⟩ := (hcorner i.1.1 i.1.2).2.2
+    obtain ⟨ξ, _, _, hξ⟩ := (hcorner i.val.val i.val.property).2.2
     exact ⟨ξ, hξ⟩
   choose ξ hξ using hrep
   obtain ⟨ζ, hζ⟩ := exists_finite_vector_sum_compression M φ
-    (fun i : F => P i.1) (fun i => hp i.1) ξ hξ
-  have hsum : (∑ i : F, P i.1) = q F := Finset.sum_coe_sort F P
+    (fun i : F => P i.val) (fun i => hp i.val) ξ hξ
+  have hsum : (∑ i : F, P i.val) = q F := Finset.sum_coe_sort F P
   rw [hsum] at hζ
   let e : F ≃ Fin (Fintype.card F) := Fintype.equivFin F
   refine ⟨Fintype.card F, fun i => ζ (e.symm i), ?_⟩

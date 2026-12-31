@@ -63,7 +63,7 @@ private theorem integrable_cost (ht : 0 < t) (v : Plane) : IntegrableOn (cost t 
     _ ≤ 2 * (exp (-x) / √(x * exp (-x))) := by gcongr
     _ = _ := by
       rw [sqrt_mul hx.le,
-        show exp (-x) = exp (-(1 / 2) * x) ^ 2 by rw [← exp_nat_mul]; congr 1; ring,
+        show exp (-x) = exp (-(1 / 2) * x) ^ 2 by rw [← exp_natCast_mul]; congr 1; ring,
         sqrt_sq (exp_pos _).le]
       field_simp
 

@@ -834,7 +834,7 @@ private theorem saddleSmallResidueTruncation_half_pow_le
   calc
     (1 / 2 : ℝ) ^ m =
         Real.exp ((m : ℝ) * Real.log (1 / 2 : ℝ)) := by
-      rw [Real.exp_nat_mul,
+      rw [Real.exp_natCast_mul,
         Real.exp_log (by norm_num : (0 : ℝ) < 1 / 2)]
     _ ≤ Real.exp (-10 * Real.log ℓ) :=
       Real.exp_le_exp.mpr hexponent
@@ -1603,7 +1603,7 @@ private theorem upperGammaTruncatedDampingIntegrand_eq_sum
       Real.exp (-η * a) *
           Real.exp (-(2 * a / ℓ)) ^ k =
         Real.exp (-(η + 2 * (k : ℝ) / ℓ) * a) := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]
     congr 1
     ring
   unfold upperCosLaplaceKernel
@@ -3341,7 +3341,7 @@ private theorem saddleSmallRadiusVariable_halfIntegerFactor
     rw [mul_pow, he]
     unfold saddleSmallRadiusVariable
     apply mul_comm
-  rw [Real.exp_nat_mul]
+  rw [Real.exp_natCast_mul]
   rw [← mul_pow]
   change q ^ (2 * N + 1) =
     Real.sqrt (saddleSmallRadiusVariable ε r) *

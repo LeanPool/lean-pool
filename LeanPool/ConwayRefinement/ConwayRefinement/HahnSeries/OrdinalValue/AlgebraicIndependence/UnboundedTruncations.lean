@@ -136,7 +136,7 @@ theorem exists_ordinalValue_translatedTruncation_eq_wpow_of_lt
   have hSpwo : S.IsPWO := hBpwo.mono Set.inter_subset_left
   have hStype : hSpwo.orderType = ρ := hyIdx
   have hSne : S.Nonempty := by
-    rw [Set.nonempty_iff_ne_empty]
+    rw [← Set.ne_empty_iff_nonempty]
     intro hempty
     have := (hSpwo.orderType_eq_zero).mpr hempty
     rw [hStype] at this

@@ -34,17 +34,17 @@ namespace FPPLattice
 
 open CurvatureVariance
 
-private theorem scScale_vertical_pos (μ : PtNorm 1) : 0 < μ.1 (pt2 0 1) := by
+private theorem scScale_vertical_pos (μ : PtNorm 1) : 0 < μ.val (pt2 0 1) := by
   refine lt_of_le_of_ne (apply_nonneg _ _) (Ne.symm ?_)
   intro h
-  have hz := congrArg (fun p : Pt 1 => p.snd (0 : Fin 1)) (μ.2 _ h)
+  have hz := congrArg (fun p : Pt 1 => p.snd (0 : Fin 1)) (μ.property _ h)
   change (1 : ℝ) = 0 at hz
   exact one_ne_zero hz
 
 theorem scaleRA_rough (μ : PtNorm 1) :
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ t : ℝ, |t| ≤ 4 → ∀ A s : ℝ, 1 ≤ A → 0 < s →
       c * A ^ 2 ≤ scaleRA μ A s t ∧ scaleRA μ A s t ≤ C * (A ^ 2 + A * Real.sqrt s) := by
-  let v := μ.1 (pt2 0 1)
+  let v := μ.val (pt2 0 1)
   let G := slopeCost μ 0 + 4 * v
   have hv : 0 < v := scScale_vertical_pos μ
   have hg0 : 0 ≤ slopeCost μ 0 := apply_nonneg _ _

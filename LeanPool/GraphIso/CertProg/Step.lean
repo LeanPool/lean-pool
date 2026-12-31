@@ -55,7 +55,7 @@ def Denotes (hC : CertSetting G n) (S : Set (Perm (Fin N))) (C : Set (strGroup h
 def strOn (hn : n ≤ N) (x : Fin N → ℕ) : Fin n → ℕ := fun j => x ⟨j.val, by omega⟩
 
 theorem strR_smul_val (g : G) (u : Fin n) :
-    ((strR hC g • u : Fin n) : ℕ) = (g.1 ⟨u.val, by have := hC.le; omega⟩).val :=
+    ((strR hC g • u : Fin n) : ℕ) = (g.val ⟨u.val, by have := hC.le; omega⟩).val :=
   strR_apply_val hC g u
 
 /-- **The group of a represented coset is the beard's group.** -/
@@ -72,22 +72,22 @@ theorem denotes_group {A A' : Finset (Fin (N - n))} {x x' : Fin n → ℕ} {i : 
     rwa [inv_mul_cancel_left] at this
   have hC' := pairCoset_eq_smul φ hσC
   refine ⟨hσG, hHG, hσC, fun g => ?_⟩
-  have key : (σ * g.1 ∈ σ • (H : Set (Perm (Fin N)))) ↔ g.1 ∈ H := by
+  have key : (σ * g.val ∈ σ • (H : Set (Perm (Fin N)))) ↔ g.val ∈ H := by
     rw [Set.mem_smul_set_iff_inv_smul_mem, smul_eq_mul, inv_mul_cancel_left]
     rfl
   rw [← key, hden]
   constructor
   · rintro ⟨hg', hgC⟩
     rw [hC', Set.mem_smul_set_iff_inv_smul_mem] at hgC
-    have e : (strR hC ⟨σ, hσG⟩)⁻¹ • strR hC ⟨σ * g.1, hg'⟩ = strR hC g := by
+    have e : (strR hC ⟨σ, hσG⟩)⁻¹ • strR hC ⟨σ * g.val, hg'⟩ = strR hC g := by
       rw [smul_eq_mul, ← map_inv, ← map_mul]
       congr 1
       exact Subtype.ext (by simp)
     rwa [e] at hgC
   · intro hg
-    refine ⟨G.mul_mem hσG g.2, ?_⟩
+    refine ⟨G.mul_mem hσG g.property, ?_⟩
     rw [hC', Set.mem_smul_set_iff_inv_smul_mem]
-    have e : (strR hC ⟨σ, hσG⟩)⁻¹ • strR hC ⟨σ * g.1, G.mul_mem hσG g.2⟩ = strR hC g := by
+    have e : (strR hC ⟨σ, hσG⟩)⁻¹ • strR hC ⟨σ * g.val, G.mul_mem hσG g.property⟩ = strR hC g := by
       rw [smul_eq_mul, ← map_inv, ← map_mul]
       congr 1
       exact Subtype.ext (by simp)
@@ -101,7 +101,7 @@ theorem toStab_eq_beard {A A' : Finset (Fin (N - n))} {x x' : Fin n → ℕ} {i 
     toStab φ A H = (beard φ A x i).2 := by
   obtain ⟨-, -, -, hH⟩ := denotes_group hden
   ext s
-  obtain ⟨g, hg⟩ := strR_surjective hC s.1
+  obtain ⟨g, hg⟩ := strR_surjective hC s.val
   rw [mem_toStab]
   constructor
   · intro h
@@ -122,7 +122,7 @@ theorem stabsA_of_denotes (hφ : IsPhi hC φ) {al : List ℕ} {A' : Finset (Fin 
   refine ⟨hHG, fun g hg => ?_⟩
   obtain ⟨t, -, ht⟩ := (hH g).1 hg
   rw [← mem_stabA_strR hφ, ← ht]
-  exact t.2
+  exact t.property
 
 /-- The affected string positions, as positions of degree `N`. -/
 def affSet (n : ℕ) (P : Set (Fin n)) : Set (Fin N) := {v | ∃ hv : v.val < n, ⟨v.val, hv⟩ ∈ P}
@@ -145,7 +145,7 @@ theorem denotes_iso_succ {A A' : Finset (Fin (N - n))} {xs ys : Fin N → ℕ} {
     rw [beardW_succ] at hu
     rcases hu with hu | ⟨-, hu⟩
     · exact hgC.2.2 u hu
-    · have h := hm ⟨u.val, by have := hC.le; omega⟩ ⟨u.2, hu⟩
+    · have h := hm ⟨u.val, by have := hC.le; omega⟩ ⟨u.isLt, hu⟩
       simp only [strOn]
       rw [h]
       congr 1
@@ -353,7 +353,7 @@ theorem cp_isLeftCover_map {M : ℕ} {G K : Subgroup (Perm (Fin M))} {rs : List 
       (rs.map (PermData.denote M)).get i := by
   refine ⟨fun i => ?_, fun g hg => ?_⟩
   · rw [List.get_eq_getElem, List.getElem_map]
-    exact h.mem ⟨i, by simpa using i.2⟩
+    exact h.mem ⟨i, by simpa using i.isLt⟩
   · obtain ⟨i, hi⟩ := h.cover g hg
     refine ⟨⟨i, by simp⟩, ?_⟩
     rw [List.get_eq_getElem, List.getElem_map]
@@ -361,6 +361,53 @@ theorem cp_isLeftCover_map {M : ℕ} {G K : Subgroup (Perm (Fin M))} {rs : List 
 
 variable {N n : ℕ} {G : Subgroup (Perm (Fin N))} {hC : CertSetting G n}
   {φ : strGroup hC →* Perm (Fin (N - n))}
+
+private theorem cp_branchSub {N n k s Cb : ℕ} {G : Subgroup (Perm (Fin N))}
+    {xy : StrData × StrData} {w : WinData} {σd : PermData} {ks : GensData} {e : D.denote}
+    {rs : List PermData} {os : List (List ℕ)}
+    {sub : InstData D → Prog (groupSig D) (a, b) Ty.denote (Ty.answer D)}
+    (hsub : SubSolves X body DV sub (StepSubP (DV := DV) G xy n k s) (fun _ => Cb) s)
+    (hkv : GroupValid DV N ks e) (hkgens : ks.length ≤ s)
+    (hKG : GensData.denote N ks ≤ G)
+    (hosin : ∀ o ∈ os, o.Nodup ∧ (∀ i ∈ o, i < N) ∧
+      IsInvariant (GensData.denote N ks) (ptsSet N o))
+    (hosu : seqUnion (os.map (ptsSet N)) = w.denote N)
+    (hosn : ∀ o ∈ os, ∀ u ∈ o, u < n) (hbound : ∀ o ∈ os, k * o.length ≤ n)
+    (hoslen : os.length ≤ n) (hflat : (os.map List.length).sum ≤ n) :
+    SubSolves X body DV (fun J => CertProg.branchSub sub xy os J)
+      (fun I => I.1 = xy ∧ I.2.1 = w ∧ I.2.2.2 = (N, ks, e) ∧
+        (∃ r ∈ rs, I.2.2.1 = σd.mul r) ∧ I.Valid DV) (fun _ => seqBound N n Cb) s := by
+  rintro ⟨xy', w', τ, Gd⟩ ⟨hI1, hI2, hI3, -, hIv⟩
+  simp only at hI1 hI2 hI3
+  subst xy' w' Gd
+  have hseqsub : SeqSub X body DV sub xy N os (fun _ => Cb) s (max s ks.length)
+      (GensData.denote N ks) := by
+    rintro I ⟨hJ1, hJv, hJdeg, ⟨o, ho, hJw⟩, hJlen, hJle⟩
+    refine hsub I ⟨hJ1, hJv, hJdeg, ?_, ?_, ?_, hJlen.trans (max_le le_rfl hkgens)⟩
+    · rw [hJw, WinData.ofPoints_fst]
+      intro u hu
+      exact hosn o ho u hu
+    · rw [hJw, WinData.ofPoints_fst]
+      exact hbound o ho
+    · exact hJle.trans hKG
+  obtain ⟨ans, hrun, hok, hgen⟩ := RunsWithin.seqProg (σd := τ) (Gd := (N, ks, e))
+    (hn := rfl) hIv.rep hkv hosin hseqsub
+  refine ⟨ans, ?_, ?_, fun c hc => (hgen c hc).trans (max_le le_rfl hkgens)⟩
+  · apply RunsWithin.mono
+    case h =>
+      unfold CertProg.branchSub
+      run_step (RunsWithin.prim _ _)
+      run_step (RunsWithin.prim _ _)
+      exact hrun
+    case hc =>
+      simp only [Prim.cost, seqBound, GroupData.degree]
+      rw [cp_sum_seqCost]
+      have h1 := Nat.mul_le_mul_right (Cb + 2 * N + 13) hoslen
+      have h2 : n * (Cb + 2 * N + 18) = n * (Cb + 2 * N + 13) + 5 * n := by ring
+      omega
+  · change AnsOK DV N (w.denote N) (PermData.denote N τ) (GensData.denote N ks) _ _ ans
+    rw [← hosu]
+    exact hok
 
 /-- **One step of the paired beard.** If `σ • ⟨hs⟩` represents the paired beard's coset `C_i`,
 the step reports `none` exactly when `ψ_A(H_i)` is not a giant (the beard has stopped);
@@ -507,40 +554,9 @@ theorem RunsWithin.beardStepProg (hO : MeetsContractOn DV stepOps X.O)
     have := cp_length_le_sum fun o ho => (hopart.2 o ho).1
     omega
   -- the branches
-  have hinner : SubSolves X body DV (fun J => CertProg.branchSub sub xy os J)
-      (fun I => I.1 = xy ∧ I.2.1 = w ∧ I.2.2.2 = (N', ks, e') ∧
-        (∃ r ∈ rs, I.2.2.1 = σd.mul r) ∧ I.Valid DV) (fun _ => seqBound N' n Cb) s := by
-    rintro ⟨xy', w', τ, Gd⟩ ⟨hI1, hI2, hI3, -, hIv⟩
-    simp only at hI1 hI2 hI3
-    subst xy' w' Gd
-    have hseqsub : SeqSub X body DV sub xy N' os (fun _ => Cb) s (max s ks.length)
-        (GensData.denote N' ks) := by
-      rintro I ⟨hJ1, hJv, hJdeg, ⟨o, ho, hJw⟩, hJlen, hJle⟩
-      refine hsub I ⟨hJ1, hJv, hJdeg, ?_, ?_, ?_, hJlen.trans (max_le le_rfl hkgens')⟩
-      · rw [hJw, WinData.ofPoints_fst]
-        intro u hu
-        exact hafn u (hopart.1.subset (List.mem_flatten.2 ⟨o, ho, hu⟩))
-      · rw [hJw, WinData.ofPoints_fst]
-        exact hbound o ho
-      · exact hJle.trans (hKH.trans hHG)
-    obtain ⟨ans, hrun, hok, hgen⟩ := RunsWithin.seqProg (σd := τ) (Gd := (N', ks, e'))
-      (hn := rfl) hIv.rep hkv hosin hseqsub
-    refine ⟨ans, ?_, ?_, fun c hc => (hgen c hc).trans (max_le le_rfl hkgens')⟩
-    · apply RunsWithin.mono
-      case h =>
-        unfold CertProg.branchSub
-        run_step (RunsWithin.prim _ _)
-        run_step (RunsWithin.prim _ _)
-        exact hrun
-      case hc =>
-        simp only [Prim.cost, seqBound, GroupData.degree]
-        rw [cp_sum_seqCost]
-        have h1 := Nat.mul_le_mul_right (Cb + 2 * N' + 13) hoslen
-        have h2 : n * (Cb + 2 * N' + 18) = n * (Cb + 2 * N' + 13) + 5 * n := by ring
-        omega
-    · change AnsOK DV N' (w.denote N') (PermData.denote N' τ) (GensData.denote N' ks) _ _ ans
-      rw [← hosu]
-      exact hok
+  have hinner := cp_branchSub (rs := rs) (σd := σd) hsub hkv hkgens' (hKH.trans hHG)
+    hosin hosu (fun o ho u hu => hafn u (hopart.1.subset (List.mem_flatten.2 ⟨o, ho, hu⟩)))
+    hbound hoslen (hflat.trans_le haflen)
   obtain ⟨ans, hbrun, hbok, hbgen⟩ := RunsWithin.branchProg (X := X) (body := body)
     (sub := fun J => CertProg.branchSub sub xy os J) (G := GensData.denote N' hs)
     (fun op x hop => hO op x (by simp [stepOps, hop]))
@@ -598,7 +614,7 @@ theorem RunsWithin.beardStepProg (hO : MeetsContractOn DV stepOps X.O)
       simp only [Set.mem_empty_iff_false, iff_false]
       intro hcC
       obtain ⟨g, rfl⟩ := strR_surjective hC c
-      have := (hiso g.1).2 ⟨g.2, hcC⟩
+      have := (hiso g.val).2 ⟨g.property, hcC⟩
       rw [hempty] at this
       exact this
 

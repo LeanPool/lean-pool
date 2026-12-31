@@ -68,7 +68,7 @@ theorem both_arcs_meet_vertices {S : Type*} [TopologicalSpace S]
           obtain ⟨t, ht⟩ := f.surjective ⟨z, hz⟩
           exact ⟨t, mem_univ _, congrArg Subtype.val ht⟩
       rw [← heq]
-      exact isPreconnected_univ.image _ (continuous_subtype_val.comp f.continuous).continuousOn
+      exact isPreconnected_univ.image _ (continuous_subtypeVal.comp f.continuous).continuousOn
     exact ⟨hc, hf0 ▸ (f 0).property, hf1 ▸ (f 1).property⟩
   obtain ⟨hAc, hxA, hyA⟩ := facts hA
   obtain ⟨hBc, hxB, hyB⟩ := facts hB

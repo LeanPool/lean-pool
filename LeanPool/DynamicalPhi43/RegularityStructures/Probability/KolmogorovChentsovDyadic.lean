@@ -56,7 +56,7 @@ theorem nat_floor_mul_pow_le (n : ℕ) (x : UnitInterval) :
   apply Nat.floor_le_of_le
   calc
     (x : ℝ) * (2 : ℝ) ^ n ≤ 1 * (2 : ℝ) ^ n :=
-      mul_le_mul_of_nonneg_right x.2.2 (by positivity)
+      mul_le_mul_of_nonneg_right x.property.2 (by positivity)
     _ = (2 ^ n : ℕ) := by
       convert (Nat.cast_pow 2 n (α := ℝ)).symm using 1
       norm_num
@@ -74,7 +74,7 @@ theorem dyadicApprox_le (n : ℕ) (x : UnitInterval) :
     (dyadicApprox n x : ℝ) ≤ x := by
   rw [dyadicApprox_coe]
   apply (div_le_iff₀ (by positivity)).2
-  exact Nat.floor_le (mul_nonneg x.2.1 (by positivity))
+  exact Nat.floor_le (mul_nonneg x.property.1 (by positivity))
 
 theorem lt_dyadicApprox_add (n : ℕ) (x : UnitInterval) :
     (x : ℝ) < (dyadicApprox n x : ℝ) + 1 / (2 : ℝ) ^ n := by

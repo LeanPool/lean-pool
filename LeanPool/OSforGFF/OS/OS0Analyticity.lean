@@ -83,8 +83,9 @@ theorem distributionPairingℂ_real_continuous (f : TestFunctionℂ) :
     Continuous (fun ω : FieldConfiguration => distributionPairingℂReal ω f) := by
   -- distributionPairingℂReal ω f = ω f_re + I * ω f_im; each evaluation is continuous.
   simp only [distributionPairingℂReal, complexTestFunctionDecompose]
-  exact (Complex.continuous_ofReal.comp (WeakDual.eval_continuous _)).add
-    (continuous_const.mul (Complex.continuous_ofReal.comp (WeakDual.eval_continuous _)))
+  exact (Complex.continuous_ofReal.comp (WeakDual.continuous_eval continuous_id _)).add
+    (continuous_const.mul
+      (Complex.continuous_ofReal.comp (WeakDual.continuous_eval continuous_id _)))
 
 /-- The complex pairing is measurable in ω (cylinder σ-algebra version).
     This follows from the measurability of the evaluation map on WeakDual.
@@ -189,7 +190,7 @@ lemma gff_exp_abs_pairing_memLp (f : OSforGFF.TestFunction) (p : ENNReal) (hp : 
     (Real.continuous_exp.measurable.comp (continuous_abs.measurable.comp (WeakDual.eval_measurable
        f))).aestronglyMeasurable
   rcases eq_or_ne p 0 with rfl | hp_pos
-  · exact memLp_zero_iff_aestronglyMeasurable.mpr h_aesm
+  · exact memLp_zero_iff.mpr ⟨h_aesm, measure_lt_top _ _⟩
   -- For 0 < p < ∞: exp(p|x|) ≤ exp(p²/(4α)) * exp(α x²) by Young's inequality.
   have h_exp_bound : ∀ x : ℝ, Real.exp (p.toReal * |x|) ≤
       Real.exp (p.toReal^2 / (4 * α)) * Real.exp (α * x^2) := fun x => by
@@ -207,7 +208,8 @@ lemma gff_exp_abs_pairing_memLp (f : OSforGFF.TestFunction) (p : ENNReal) (hp : 
     simp_all only [ne_eq, distributionPairingCLM, ContinuousLinearMap.coe_mk', LinearMap.coe_mk,
       AddHom.coe_mk, muGFF, Function.comp_apply, Pi.mul_apply, Real.norm_eq_abs, Real.abs_exp,
       Filter.eventually_true]
-  rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp_pos hp h_aesm]
+  rw [memLp_iff_eLpNorm_of_ne_zero hp_pos,
+    eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp_pos hp h_aesm]
   -- ‖exp(|x|)‖ₑ^p = exp(p|x|), reducing finiteness to h_exp_p_integrable.
   have h_eq : ∀ ω : FieldConfiguration,
       (‖Real.exp |ω f|‖ₑ : ENNReal) ^ p.toReal = ENNReal.ofReal (Real.exp (p.toReal * |ω f|)) := by
@@ -400,7 +402,7 @@ lemma gff_cf_slice_entire (f_re f_im : OSforGFF.TestFunction) :
   have hF'_meas : AEStronglyMeasurable
       (fun ω => ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) (b ω * F t₀ ω))
       (muGFF m).toMeasure :=
-    ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ (1 : ℂ →L[ℂ] ℂ)).continuous.measurable.comp
+    ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ ℂ ℂ (1 : ℂ →L[ℂ] ℂ)).continuous.measurable.comp
       (h_b_meas.mul (Complex.continuous_exp.measurable.comp
         (h_a_meas.add (h_b_meas.const_mul t₀))))).aestronglyMeasurable
   -- Bound for derivative norm

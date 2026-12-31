@@ -59,7 +59,7 @@ theorem exists_mem_map3 (G : Subgroup (Perm α)) [IsMultiplyPretransitive G α 3
   have e : ∀ i, (g : Perm α) (![a, b, c] i) = ![a', b', c'] i := fun i => by
     have := congrArg (fun f : Fin 3 ↪ α => f i) hg
     exact this
-  exact ⟨g, g.2, by simpa using e 0, by simpa using e 1, by simpa using e 2⟩
+  exact ⟨g, g.property, by simpa using e 0, by simpa using e 1, by simpa using e 2⟩
 
 omit [Fintype α] in
 /-- `|S ∩ h(S)| = |{w ∈ S | h w ∈ S}|`. -/
@@ -240,18 +240,18 @@ theorem three_mul_lt (n s k : ℕ) (hs : 2 ≤ s) (h6 : 6 * s ≤ n) (hk : 2 ≤
 /-- **Small supports give `3`-cycles:** a `3`-transitive `G ≤ Sym(Ω)` containing `x ≠ 1` with
 `6 |supp x| ≤ |Ω|` contains a `3`-cycle. -/
 theorem exists_isThreeCycle_mem (G : Subgroup (Perm α)) [IsMultiplyPretransitive G α 3] :
-    ∀ s, ∀ x ∈ G, x ≠ 1 → #x.support = s → 6 * s ≤ Fintype.card α →
+    ∀ s, ∀ x ∈ G, x ≠ 1 → #x.supportFinset = s → 6 * s ≤ Fintype.card α →
       ∃ g ∈ G, g.IsThreeCycle := by
   intro s
   induction s using Nat.strong_induction_on with
   | _ s ih =>
   intro x hxG hx1 hs h6
-  set S := x.support with hS
-  have hs2 : 2 ≤ s := hs ▸ two_le_card_support_of_ne_one hx1
+  set S := x.supportFinset with hS
+  have hs2 : 2 ≤ s := hs ▸ two_le_card_supportFinset_of_ne_one hx1
   obtain ⟨a, ha⟩ : S.Nonempty := card_pos.mp (by omega)
   set a' := x a with ha'def
-  have ha' : a' ∈ S := apply_mem_support.mpr ha
-  have haa : a ≠ a' := fun e => (mem_support.mp ha) e.symm
+  have ha' : a' ∈ S := apply_mem_supportFinset.mpr ha
+  have haa : a ≠ a' := fun e => (mem_supportFinset_iff.mp ha) e.symm
   obtain ⟨b, hb⟩ : ∃ b, b ∉ S := by
     by_contra hcon
     push Not at hcon
@@ -262,11 +262,11 @@ theorem exists_isThreeCycle_mem (G : Subgroup (Perm α)) [IsMultiplyPretransitiv
   obtain ⟨h, hG, hha, hha', hle⟩ := exists_mem_card_inter_le G ha ha' hb haa
   set y := h * x * h⁻¹ with hy
   have hyG : y ∈ G := G.mul_mem (G.mul_mem hG hxG) (G.inv_mem hG)
-  have hsy : y.support = S.map h.toEmbedding := support_conj
+  have hsy : y.supportFinset = S.map h.toEmbedding := supportFinset_conj
   have hya : y a = b := by
     have : h⁻¹ a = a := by rw [Perm.inv_eq_iff_eq, hha]
     simp [hy, Perm.mul_apply, this, ← ha'def, hha']
-  have hxb : x b = b := notMem_support.mp hb
+  have hxb : x b = b := notMem_supportFinset_iff.mp hb
   have hne : ⁅x, y⁆ ≠ 1 := by
     rw [Ne, commutatorElement_eq_one_iff_mul_comm]
     intro e
@@ -276,11 +276,11 @@ theorem exists_isThreeCycle_mem (G : Subgroup (Perm α)) [IsMultiplyPretransitiv
   have hcG : ⁅x, y⁆ ∈ G := by
     rw [commutatorElement_def]
     exact G.mul_mem (G.mul_mem (G.mul_mem hxG hyG) (G.inv_mem hxG)) (G.inv_mem hyG)
-  set k := #(x.support ∩ y.support) with hk
+  set k := #(x.supportFinset ∩ y.supportFinset) with hk
   have hk' : k = #(S.filter fun w => h w ∈ S) := by rw [hk, hsy, card_inter_map_eq]
   have hk1 : 1 ≤ k := by
     rw [hk]
-    refine card_pos.mpr ⟨a, mem_inter.mpr ⟨ha, mem_support.mpr ?_⟩⟩
+    refine card_pos.mpr ⟨a, mem_inter.mpr ⟨ha, mem_supportFinset_iff.mpr ?_⟩⟩
     rw [hya]
     exact fun e => hb (e ▸ ha)
   rcases (show k = 1 ∨ 2 ≤ k by omega) with h1 | h2
@@ -296,12 +296,12 @@ theorem exists_isThreeCycle_mem (G : Subgroup (Perm α)) [IsMultiplyPretransitiv
 `6 |supp x| ≤ |Ω|` contains `Alt(Ω)`. -/
 theorem alternatingGroup_le_of_support_le (G : Subgroup (Perm α))
     [IsMultiplyPretransitive G α 3] {x : Perm α} (hx : x ∈ G) (h1 : x ≠ 1)
-    (h6 : 6 * #x.support ≤ Fintype.card α) : alternatingGroup α ≤ G := by
+    (h6 : 6 * #x.supportFinset ≤ Fintype.card α) : alternatingGroup α ≤ G := by
   obtain ⟨g, hgG, hg⟩ := exists_isThreeCycle_mem G _ x hx h1 rfl h6
   have h3 : 3 ≤ Nat.card α := by
     rw [Nat.card_eq_fintype_card]
-    have := hg.card_support
-    have := card_le_univ g.support
+    have := hg.card_supportFinset
+    have := card_le_univ g.supportFinset
     omega
   have : IsMultiplyPretransitive G α 2 := isMultiplyPretransitive_of_le (by norm_num) h3
   exact alternatingGroup_le_of_isPreprimitive_of_isThreeCycle_mem

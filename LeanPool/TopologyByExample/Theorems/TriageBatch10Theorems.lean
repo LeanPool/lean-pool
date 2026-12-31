@@ -389,7 +389,7 @@ theorem closedExtension_closedDiscreteContinuum_reflects {X : Type u} [Topologic
       isOpen_discrete _
     let f : ↥(ClosedExtension.some ⁻¹' s) → ↥s := fun y ↦ ⟨ClosedExtension.some y.val, y.property⟩
     have hfc : Continuous f :=
-      (ClosedExtension.isClosedEmbedding_some.continuous.comp continuous_subtype_val).subtype_mk _
+      (ClosedExtension.isClosedEmbedding_some.continuous.comp continuous_subtypeVal).subtype_mk _
     have hpre : f ⁻¹' {⟨ClosedExtension.some x.val, x.property⟩} = {x} := by
       ext y
       simp [f, Subtype.ext_iff]
@@ -533,7 +533,7 @@ theorem uniformCone_pseudocompactSpace {X : Type u} [TopologicalSpace X]
     fun p ↦ UniformCone.of (p.1, ⟨p.2.val, lt_of_lt_of_le hδpos p.2.property.1, p.2.property.2⟩)
   have hembed_cont : Continuous embed :=
     UniformCone.continuous_of.comp
-      (continuous_fst.prodMk ((continuous_subtype_val.comp continuous_snd).subtype_mk _))
+      (continuous_fst.prodMk ((continuous_subtypeVal.comp continuous_snd).subtype_mk _))
   let g : C(X × I, ℝ) := f.comp ⟨embed, hembed_cont⟩
   have hbdd_top : ∀ x : X, ∃ t : I, ∀ s : I, g (x, s) ≤ g (x, t) := fun x ↦
     isCompact_univ.exists_isMaxOn univ_nonempty

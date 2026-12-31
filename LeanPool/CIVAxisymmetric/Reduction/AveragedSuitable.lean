@@ -63,9 +63,9 @@ theorem measurePreserving_rotZ (φ : ℝ) : MeasurePreserving (rotZ φ) volume v
   have hmap := Real.map_matrix_volume_pi_eq_smul_volume_pi (ι := Fin 3) hdet
   rw [det_rotZMatrix] at hmap
   simp only [abs_one, inv_one, ENNReal.ofReal_one, one_smul] at hmap
-  have hfun : (Matrix.toLin' (rotZMatrix φ) : Vec3 → Vec3) = rotZ φ := by
+  have hfun : ((rotZMatrix φ).mulVecLin : Vec3 → Vec3) = rotZ φ := by
     funext x
-    rw [Matrix.toLin'_apply]
+    rw [Matrix.mulVecLin_apply]
     exact rotZMatrix_mulVec φ x
   rw [hfun] at hmap
   exact ⟨(continuous_rotZ φ).measurable, hmap⟩
@@ -312,7 +312,8 @@ theorem globalEnergyClass_angularMeanScalar
       ENNReal.rpow_lt_top_iff_of_pos (by norm_num)] at this
   have hmem : MemLp (angularMeanScalar p) (ENNReal.ofReal (3 / 2 : ℝ))
       (volume.restrict unitCylinder) := by
-    rw [memLp_iff, eLpNorm_eq_eLpNorm' (by norm_num) (by norm_num)
+    rw [memLp_iff_eLpNorm_of_pos (p := ENNReal.ofReal (3 / 2 : ℝ)) (by norm_num),
+      eLpNorm_eq_eLpNorm' (by norm_num) (by norm_num)
         (aestronglyMeasurable_angularMeanScalar hp), eLpNorm'_eq_lintegral_eNorm,
       show (ENNReal.ofReal (3 / 2 : ℝ)).toReal = 3 / 2 by
         rw [ENNReal.toReal_ofReal (by norm_num)]]

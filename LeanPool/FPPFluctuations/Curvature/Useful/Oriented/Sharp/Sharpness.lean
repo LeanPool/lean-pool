@@ -89,7 +89,7 @@ private theorem orientedPercolationProb_pos_of_phiCriticalProb_lt {p : unitInter
   -- The midpoint stays below one even when the target parameter equals one.
   set p' : ℝ := (pc + p) / 2
   have hp'1 : p' < 1 := by
-    have := p.2.2; simp only [p']; linarith
+    have := p.property.2; simp only [p']; linarith
   have hp'p : p' ≤ p := by simp only [p']; linarith
   have hpcp' : pc < p' := by simp only [p']; linarith
   set p'I : unitInterval := ⟨p', by linarith, hp'1.le⟩
@@ -120,7 +120,7 @@ private theorem exists_orientedPhi_lt_one_of_lt_phiCriticalProb {p : unitInterva
     by_contra h
     rw [Set.not_nonempty_iff_eq_empty] at h
     have : orientedPhiCriticalProb = 0 := by rw [orientedPhiCriticalProb, h, Real.sSup_empty]
-    have := p.2.1
+    have := p.property.1
     linarith
   obtain ⟨_, ⟨p', ⟨S, hoS, hS⟩, rfl⟩, hpp'⟩ := exists_lt_of_lt_csSup hne hp
   exact ⟨S, hoS, (monotone_orientedPhi 0 S (show p ≤ p' from hpp'.le)).trans_lt hS⟩

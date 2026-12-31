@@ -62,7 +62,7 @@ noncomputable def diagMat : Matrix (Ones F.ind) (Ones F.ind) ℝ :=
 /-- The oriented off-diagonal part `R` of the Gram matrix: the entry `G x y` is kept only
 when `x` lies at distance one from `y`'s certificate (Section 11.3). -/
 noncomputable def offMat : Matrix (Ones F.ind) (Ones F.ind) ℝ := Matrix.of fun x y =>
-  if F.owner x ≠ F.owner y ∧ (F.P (F.owner y)).dist x.1 = 1 then gram F.ind x y else 0
+  if F.owner x ≠ F.owner y ∧ (F.P (F.owner y)).dist x.val = 1 then gram F.ind x y else 0
 
 /-- The Schur-test bound `√(A (c-1) B)` on the oriented part (Section 11.3). -/
 noncomputable def offBound : ℝ :=
@@ -76,7 +76,7 @@ theorem diagMat_apply (x y : Ones F.ind) :
 /-- The defining formula for an entry of the oriented part (Section 11.3). -/
 theorem offMat_apply (x y : Ones F.ind) :
     F.offMat x y =
-      if F.owner x ≠ F.owner y ∧ (F.P (F.owner y)).dist x.1 = 1 then gram F.ind x y else 0 :=
+      if F.owner x ≠ F.owner y ∧ (F.P (F.owner y)).dist x.val = 1 then gram F.ind x y else 0 :=
   rfl
 
 /-- The entries of `R` are Gram entries or zero, hence nonnegative — one of the two
@@ -103,7 +103,7 @@ theorem offMat_le_one (x y : Ones F.ind) : F.offMat x y ≤ 1 := by
 /-- Orientation is one-way: if `x` is a single flip away from `y`'s certificate, then `y`
 is not a single flip away from `x`'s, because it is two flips away (Section 11.2). -/
 private theorem dist_ne_one_of_dist_eq_one {x y : Ones F.ind} (hg : gram F.ind x y ≠ 0)
-    (hd : (F.P (F.owner y)).dist x.1 = 1) : (F.P (F.owner x)).dist y.1 ≠ 1 := by
+    (hd : (F.P (F.owner y)).dist x.val = 1) : (F.P (F.owner x)).dist y.val ≠ 1 := by
   rw [(F.dist_eq_two_of_dist_eq_one hg hd).1]
   omega
 
@@ -140,7 +140,7 @@ theorem gram_eq_add : gram F.ind = F.diagMat + F.offMat + F.offMatᵀ := by
 (Section 11.3). -/
 theorem offMat_ne_zero_iff {x y : Ones F.ind} :
     F.offMat x y ≠ 0 ↔
-      F.owner x ≠ F.owner y ∧ (F.P (F.owner y)).dist x.1 = 1 ∧ gram F.ind x y ≠ 0 := by
+      F.owner x ≠ F.owner y ∧ (F.P (F.owner y)).dist x.val = 1 ∧ gram F.ind x y ≠ 0 := by
   rw [F.offMat_apply]
   split_ifs with h
   · exact ⟨fun hg ↦ ⟨h.1, h.2, hg⟩, fun hg ↦ hg.2.2⟩
@@ -149,7 +149,7 @@ theorem offMat_ne_zero_iff {x y : Ones F.ind} :
 /-- A nonzero oriented entry `R x y` identifies `x` as the projection of `y` onto `x`'s own
 certificate; so within the column of `y` the owner determines the row (Section 11.3). -/
 private theorem eq_proj_of_offMat_ne_zero {x y : Ones F.ind} (h : F.offMat x y ≠ 0) :
-    x.1 = (F.P (F.owner x)).proj y.1 := by
+    x.val = (F.P (F.owner x)).proj y.val := by
   obtain ⟨-, hdist, hgram⟩ := F.offMat_ne_zero_iff.1 h
   exact (F.dist_eq_two_of_dist_eq_one hgram hdist).2
 
@@ -158,13 +158,13 @@ entry in the row of `x`: each such `y` is a single flip of `π_{C_j}(x)` at a co
 fixed by `C_i`, and the flip that returns `x` itself is excluded
 (Section 11.3, row bound). -/
 theorem card_offMat_row_slice_le {x : Ones F.ind} {j : ι} (hj : j ≠ F.owner x)
-    (hd : (F.P j).dist x.1 = 1) :
+    (hd : (F.P j).dist x.val = 1) :
     (Finset.univ.filter fun y : Ones F.ind =>
       F.offMat x y ≠ 0 ∧ F.owner y = j).card ≤ F.c - 1 := by
   obtain ⟨p₀, hp₀mem, hp₀eq⟩ := F.exists_flip_proj_self (Ne.symm hj) (F.owner_sat x) hd
   have hmaps : ∀ y ∈ (Finset.univ.filter fun y : Ones F.ind ↦
-        F.offMat x y ≠ 0 ∧ F.owner y = j), y.1 ∈
-      ((F.P (F.owner x)).fixedSet.erase p₀).image fun p ↦ flipSet ((F.P j).proj x.1) {p} := by
+        F.offMat x y ≠ 0 ∧ F.owner y = j), y.val ∈
+      ((F.P (F.owner x)).fixedSet.erase p₀).image fun p ↦ flipSet ((F.P j).proj x.val) {p} := by
     intro y hy
     rw [Finset.mem_filter_univ] at hy
     obtain ⟨hown, hdist, hgram⟩ := F.offMat_ne_zero_iff.1 hy.1
@@ -186,12 +186,12 @@ theorem card_offMat_row_le (x : Ones F.ind) :
     (Finset.univ.filter fun y : Ones F.ind => F.offMat x y ≠ 0).card
       ≤ F.A * (F.c - 1) := by
   have hmaps : ∀ y ∈ (Finset.univ.filter fun y : Ones F.ind ↦ F.offMat x y ≠ 0),
-      F.owner y ∈ Finset.univ.filter fun j ↦ j ≠ F.owner x ∧ (F.P j).dist x.1 = 1 := by
+      F.owner y ∈ Finset.univ.filter fun j ↦ j ≠ F.owner x ∧ (F.P j).dist x.val = 1 := by
     intro y hy
     rw [Finset.mem_filter_univ] at hy ⊢
     obtain ⟨hown, hdist, -⟩ := F.offMat_ne_zero_iff.1 hy
     exact ⟨Ne.symm hown, hdist⟩
-  have hslice : ∀ j ∈ Finset.univ.filter fun j ↦ j ≠ F.owner x ∧ (F.P j).dist x.1 = 1,
+  have hslice : ∀ j ∈ Finset.univ.filter fun j ↦ j ≠ F.owner x ∧ (F.P j).dist x.val = 1,
       ((Finset.univ.filter fun y : Ones F.ind ↦ F.offMat x y ≠ 0).filter
         fun y ↦ F.owner y = j).card ≤ F.c - 1 := by
     intro j hj
@@ -200,7 +200,7 @@ theorem card_offMat_row_le (x : Ones F.ind) :
     exact F.card_offMat_row_slice_le hj.1 hj.2
   refine (Finset.card_le_mul_card_image_of_maps_to hmaps _ hslice).trans ?_
   rw [mul_comm]
-  exact Nat.mul_le_mul_right _ (F.listOne (F.owner x) x.1 (F.owner_sat x))
+  exact Nat.mul_le_mul_right _ (F.listOne (F.owner x) x.val (F.owner_sat x))
 
 /-- Every column of the oriented part has at most `B` nonzero entries: every row index `x`
 of the column of `y` has a distinct owner, at distance two from `y`, and `listTwo` bounds the
@@ -208,7 +208,7 @@ number of those (Section 11.3, column bound). -/
 theorem card_offMat_col_le (y : Ones F.ind) :
     (Finset.univ.filter fun x : Ones F.ind => F.offMat x y ≠ 0).card ≤ F.B := by
   refine (Finset.card_le_card_of_injOn F.owner ?_ ?_).trans
-    (F.listTwo (F.owner y) y.1 (F.owner_sat y))
+    (F.listTwo (F.owner y) y.val (F.owner_sat y))
   · intro x hx
     simp only [Finset.mem_coe, Finset.mem_filter_univ] at hx ⊢
     obtain ⟨hown, hdist, hgram⟩ := F.offMat_ne_zero_iff.1 hx

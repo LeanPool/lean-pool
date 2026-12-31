@@ -29,9 +29,10 @@ namespace FPPCurvature
 
 open CurvatureVariance FPPLattice
 
-/-- The absolute cut-cost bound, conditional on the published profile and joined-test inputs. -/
-theorem compact_cut_absolute_of_shellZ_le_of_inputs
-    (h_joinedTests_of_shellZ_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+/-- The statement assumed as `h_joinedTests_of_shellZ_le` in
+`compact_cut_absolute_of_shellZ_le_of_inputs`. -/
+private abbrev JoinedTestsOfShellZLeInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
     ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 →
@@ -47,15 +48,22 @@ theorem compact_cut_absolute_of_shellZ_le_of_inputs
         TestsWithError μ t ((k ^ 19)) (i₀ - ⌊s / (k ^ 19)⌋₊) (i₀ + ⌊s / (k ^ 19)⌋₊) (2 * s) c₂
           (uStar / 2) ε'
           (fun l x y => C * (Z + Real.log (profileH μ t (y₀ - t * (i₀ * (k ^ 19))) s x y)) ^ C *
-            chiRatio s r ^ γ * (1 + s / l) ^ γ * scaleR μ l t) ω)
-    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+            chiRatio s r ^ γ * (1 + s / l) ^ γ * scaleR μ l t) ω
+
+/-- The statement assumed as `h_scaleR_growth` in `compact_cut_absolute_of_shellZ_le_of_inputs`.
+-/
+private abbrev ScaleRGrowthInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
     ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
       c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
       scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (h_profile : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The statement assumed as `h_profile` in `compact_cut_absolute_of_shellZ_le_of_inputs`. -/
+private abbrev ProfileInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
     ∃ p₀ p₁ c C u₀ : ℝ, 1 < p₀ ∧ p₀ ≤ p₁ ∧ 0 < c ∧ 0 < C ∧ 0 < u₀ ∧
@@ -64,14 +72,17 @@ theorem compact_cut_absolute_of_shellZ_le_of_inputs
           c * B ^ p₀ * scaleR μ s t ≤ profileE μ t s B ∧
           profileE μ t s B ≤ C * B ^ p₁ * scaleR μ s t) ∧
         (∀ y : ℝ, 0 ≤ profileK μ t s y ∧
-          profileK μ t s y ≤ C * (1 + |y| / scaleW μ s t) ^ p₁ * scaleR μ s t))
-    (h_strict : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+          profileK μ t s y ≤ C * (1 + |y| / scaleW μ s t) ^ p₁ * scaleR μ s t)
+
+/-- The statement assumed as `h_strict` in `compact_cut_absolute_of_shellZ_le_of_inputs`. -/
+private abbrev StrictInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-    StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}
+
+/-- The conclusion of `compact_cut_absolute_of_shellZ_le_of_inputs`. -/
+private abbrev CompactCutAbsoluteOfShellZLeOfInputsConclusion (μ : PtNorm 1) : Prop :=
     ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
     ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ → ∀ B : ℝ, 2 ≤ B → ∃ CB : ℝ, 0 < CB ∧ ∃ k₀ : ℕ,
@@ -87,7 +98,17 @@ theorem compact_cut_absolute_of_shellZ_le_of_inputs
       ∀ i j y w : ℤ, InSq (cutSite ((k ^ 19)) i y) → InSq (cutSite ((k ^ 19)) j w) →
         1 / B ≤ ((j - i) * (k ^ 19) : ℝ) / r →
           ∃ S : ℝ, cutReduced μ t ((k ^ 19)) ω i j y w = (S : EReal) ∧
-            |S| ≤ Cst * scaleR μ r t := by
+            |S| ≤ Cst * scaleR μ r t
+
+/-- The proof of `compact_cut_absolute_of_shellZ_le_of_inputs`, stated with names for its long
+hypotheses and its conclusion. -/
+private theorem compact_cut_absolute_of_shellZ_le_of_inputs_core
+    (h_joinedTests_of_shellZ_le : JoinedTestsOfShellZLeInput)
+    (h_scaleR_growth : ScaleRGrowthInput) (h_profile : ProfileInput) (h_strict : StrictInput)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1))
+    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    CompactCutAbsoluteOfShellZLeOfInputsConclusion μ := by
+  unfold CompactCutAbsoluteOfShellZLeOfInputsConclusion
   intro c₁ uStar hc₁ huStar huStar'
   let γ : ℝ := 1 / 100
   let ε' : ℝ := 1 / 20
@@ -271,5 +292,67 @@ theorem compact_cut_absolute_of_shellZ_le_of_inputs
     _ = (A + A') * (1 + Z) ^ C := by ring
     _ ≤ _ := mul_le_mul (le_max_left ..)
       (Real.rpow_le_rpow_of_exponent_le hZ₁ (le_max_right ..)) (by positivity) hCB.le
+
+/-- The absolute cut-cost bound, conditional on the published profile and joined-test inputs. -/
+theorem compact_cut_absolute_of_shellZ_le_of_inputs
+    (h_joinedTests_of_shellZ_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 →
+    ∀ γ ε' : ℝ, 0 < γ → γ < 1 / 40 → 0 < ε' → ε' < 1 / 10 → ∃ ε₁ : ℝ, 0 < ε₁ ∧
+    ∀ ε : ℝ, 0 < ε → ε < ε₁ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
+    ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ → ∃ c₂ C : ℝ, 0 < c₂ ∧ 0 < C ∧ ∃ k₀ : ℕ,
+    ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ (i₀ y₀ : ℤ) (ω : Config 1) (r Z : ℝ),
+      ((k : ℝ) ^ 19) ≤ r → r ≤ (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) → 0 ≤ Z →
+      shellZ μ t (y₀ - t * (i₀ * (k ^ 19))) ((k ^ 19)) ((4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ))) c₁
+        uStar ε Cε lam i₀ r ω ≤
+        ENNReal.ofReal Z →
+      ∀ s : ℝ, ((k : ℝ) ^ 19) ≤ s → s ≤ (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) →
+        TestsWithError μ t ((k ^ 19)) (i₀ - ⌊s / (k ^ 19)⌋₊) (i₀ + ⌊s / (k ^ 19)⌋₊) (2 * s) c₂
+          (uStar / 2) ε'
+          (fun l x y => C * (Z + Real.log (profileH μ t (y₀ - t * (i₀ * (k ^ 19))) s x y)) ^ C *
+            chiRatio s r ^ γ * (1 + s / l) ^ γ * scaleR μ l t) ω)
+    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+    ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+      c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+      scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (h_profile : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ p₀ p₁ c C u₀ : ℝ, 1 < p₀ ∧ p₀ ≤ p₁ ∧ 0 < c ∧ 0 < C ∧ 0 < u₀ ∧
+      ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℝ, 1 ≤ s →
+        (∀ B : ℝ, 1 ≤ B → B * scaleU μ s t ≤ u₀ →
+          c * B ^ p₀ * scaleR μ s t ≤ profileE μ t s B ∧
+          profileE μ t s B ≤ C * B ^ p₁ * scaleR μ s t) ∧
+        (∀ y : ℝ, 0 ≤ profileK μ t s y ∧
+          profileK μ t s y ≤ C * (1 + |y| / scaleW μ s t) ^ p₁ * scaleR μ s t))
+    (h_strict : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
+    ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
+    ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ → ∀ B : ℝ, 2 ≤ B → ∃ CB : ℝ, 0 < CB ∧ ∃ k₀ : ℕ,
+    ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ r : ℝ, ((k : ℝ) ^ 19) ≤ r →
+      r ≤ (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) / (2 * B) → ∀ (i₀ y₀ : ℤ) (ω : Config 1) (Z : ℝ),
+        0 ≤ Z →
+      shellZ μ t (y₀ - t * (i₀ * (k ^ 19))) ((k ^ 19)) ((4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ))) c₁
+        uStar ε Cε lam i₀ r ω ≤
+        ENNReal.ofReal Z →
+      let o := cutSite ((k ^ 19)) i₀ y₀
+      let Cst := CB * (1 + Z) ^ CB
+      let InSq := fun x : Vertex 1 => |scaledU o r x| ≤ B ∧ |scaledY μ t o r x| ≤ B
+      ∀ i j y w : ℤ, InSq (cutSite ((k ^ 19)) i y) → InSq (cutSite ((k ^ 19)) j w) →
+        1 / B ≤ ((j - i) * (k ^ 19) : ℝ) / r →
+          ∃ S : ℝ, cutReduced μ t ((k ^ 19)) ω i j y w = (S : EReal) ∧
+            |S| ≤ Cst * scaleR μ r t :=
+  compact_cut_absolute_of_shellZ_le_of_inputs_core h_joinedTests_of_shellZ_le h_scaleR_growth
+    h_profile h_strict F hU P hP μ hμ
 
 end FPPCurvature

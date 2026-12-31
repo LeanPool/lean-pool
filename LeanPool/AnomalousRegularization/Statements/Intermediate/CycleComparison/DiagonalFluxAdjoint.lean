@@ -24,9 +24,9 @@ namespace AVRegularity
 /-- `F_A(t)^* ψ (x) = ∑_{d=2}^D wordAdjoint (d-1) (y ↦ (A_d(t,y) ⊗ id)^* ψ(y)) (x)`. -/
 def diagonalFluxAdjoint {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (D : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (t : ℝ) (ψ : Vec 2 → PiLp 2 (fun _ : Fin 2 => E)) : Vec 2 → E :=
   fun x => ∑ d : Finset.Icc 2 D,
-    wordAdjoint (d.1 - 1) (fun y => tensorFluxAdjoint (AD d t y) (ψ y)) x
+    wordAdjoint (d.val - 1) (fun y => tensorFluxAdjoint (AD d t y) (ψ y)) x
 
 end AVRegularity

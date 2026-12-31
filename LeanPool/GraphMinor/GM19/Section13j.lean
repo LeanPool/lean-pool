@@ -67,7 +67,7 @@ theorem disc_eq_of_subset_disc {T : Type} [TopologicalSpace T] [ConnectedSpace T
   rw [hu, frontier_univ] at hf
   have hne' : (discBd Δ₀).Nonempty := by
     obtain ⟨e⟩ := h₀.isOArc_discBd
-    exact ⟨_, (e 1).2⟩
+    exact ⟨_, (e 1).property⟩
   rw [hu, ← hf] at hne'
   exact not_nonempty_empty hne'
 
@@ -225,12 +225,12 @@ theorem split_null {Z Y : Set Shat} (hYs : IsSimplyConnectedSet Y) (hYZ : Y ⊆ 
   obtain ⟨f₁, f₁0, f₁1⟩ := isLine_of_isPathBetween (walkDrawing_isPathBetween D.rad.G hs.s₁) hab
   obtain ⟨f₂, f₂0, f₂1⟩ := isLine_of_isPathBetween (walkDrawing_isPathBetween D.rad.G
     hs.s₂.reverse) hab
-  let p : Path a b := ⟨⟨fun t ↦ (f₁ t).1, by fun_prop⟩, f₁0, f₁1⟩
-  let q : Path a b := ⟨⟨fun t ↦ (f₂ t).1, by fun_prop⟩, f₂0, f₂1⟩
+  let p : Path a b := ⟨⟨fun t ↦ (f₁ t).val, by fun_prop⟩, f₁0, f₁1⟩
+  let q : Path a b := ⟨⟨fun t ↦ (f₂ t).val, by fun_prop⟩, f₂0, f₂1⟩
   have hpi : Function.Injective p := fun s t h ↦ f₁.injective (Subtype.ext h)
   have hqi : Function.Injective q := fun s t h ↦ f₂.injective (Subtype.ext h)
-  have hpm : ∀ t, p t ∈ (walkDrawing D.rad.G W₁).U := fun t ↦ (f₁ t).2
-  have hqm : ∀ t, q t ∈ (walkDrawing D.rad.G W₂).U := fun t ↦ hU₂ ▸ (f₂ t).2
+  have hpm : ∀ t, p t ∈ (walkDrawing D.rad.G W₁).U := fun t ↦ (f₁ t).property
+  have hqm : ∀ t, q t ∈ (walkDrawing D.rad.G W₂).U := fun t ↦ hU₂ ▸ (f₂ t).property
   have hrp : range p = (walkDrawing D.rad.G W₁).U := by
     ext x
     constructor
@@ -255,7 +255,7 @@ theorem split_null {Z Y : Set Shat} (hYs : IsSimplyConnectedSet Y) (hYZ : Y ⊆ 
   let Q' : Path (⟨b, hbZ⟩ : Z) ⟨a, haZ⟩ := pathCod q.symm hbZ haZ hzq
   obtain ⟨y₁, hy₁, ho₁⟩ := h₁ haZ hbZ P' hpm
   obtain ⟨y₂, hy₂, ho₂⟩ := h₂ hbZ haZ Q' fun t ↦ hqm _
-  have hval : ∀ t, ((P'.trans Q') t).1 = (p.trans q.symm) t := fun t ↦ by
+  have hval : ∀ t, ((P'.trans Q') t).val = (p.trans q.symm) t := fun t ↦ by
     rw [Path.trans_apply, Path.trans_apply]
     split_ifs <;> rfl
   have hnull : (P'.trans Q').Homotopic (Path.refl _) :=
@@ -265,7 +265,7 @@ theorem split_null {Z Y : Set Shat} (hYs : IsSimplyConnectedSet Y) (hYZ : Y ⊆ 
       · exact hy₁ _
       · exact hy₂ _) fun _ ↦ ha)
   refine null_oArc_of_loop (P'.trans Q') ?_ (fun s t hst ↦ ?_) hnull
-  · have : (fun t ↦ ((P'.trans Q') t).1) = ⇑(p.trans q.symm) := funext hval
+  · have : (fun t ↦ ((P'.trans Q') t).val) = ⇑(p.trans q.symm) := funext hval
     rw [this, Path.trans_range, hrp, Path.symm_range, hrq, hCU]
   · rw [hval, hval] at hst
     refine loop_trans_injective p q hpi hqi (fun s t he ↦ ?_) s t hst
@@ -479,7 +479,7 @@ theorem exists_two_arcs (hDv : Dv.IsCircuitOf D.rad.G) (hF : F.IsCircuitOf D.rad
   refine Path.Homotopic.trans (homotopic_of_mem hΔf.isSimplyConnectedSet hΔfZ p r.symm ha₀Δ hb₀Δ
     (fun t ↦ hFΔ (hPU (hp t))) fun t ↦ ?_) ho.symm₂
   rw [Path.symm_apply]
-  change (r _).1 ∈ Δf
+  change (r _).val ∈ Δf
   rw [hr]
   exact hFΔ (hRU (hr₀ _))
 

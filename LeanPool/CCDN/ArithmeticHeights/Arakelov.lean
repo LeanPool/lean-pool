@@ -566,8 +566,8 @@ lemma arakelovMulHeight₁_one :
   simp
 
 lemma arakelovMulHeight₁_neg (x : K) : arakelovMulHeight₁ (-x) = arakelovMulHeight₁ x := by
-  have h1 (v : InfinitePlace K) : v (-x) = v x := AbsoluteValue.map_neg v.1 x
-  have h2 (v : FinitePlace K) : v (-x) = v x := AbsoluteValue.map_neg v.1 x
+  have h1 (v : InfinitePlace K) : v (-x) = v x := AbsoluteValue.map_neg v.val x
+  have h2 (v : FinitePlace K) : v (-x) = v x := AbsoluteValue.map_neg v.val x
   simp only [arakelovMulHeight₁_eq, h1, h2]
 
 lemma arakelovLogHeight₁_neg (x : K) : arakelovLogHeight₁ (-x) = arakelovLogHeight₁ x := by

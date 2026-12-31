@@ -40,32 +40,32 @@ open Set Function Complex Real Topology unitInterval
 
 /-- The radial coordinate $r \in [1, 2]$ of a point on `ClosedCylinder`. -/
 def cylinderRadius (p : ClosedCylinder) : ℝ :=
-  p.1.1
+  p.val.1
 
 /-- The angular coordinate on `Circle` of a point on `ClosedCylinder`. -/
 def cylinderAngle (p : ClosedCylinder) : Circle :=
-  p.1.2
+  p.val.2
 
 theorem cylinderRadius_mem_Icc (p : ClosedCylinder) :
     cylinderRadius p ∈ Icc (1 : ℝ) 2 :=
-  p.2.1
+  p.property.1
 
 /-- The inner cuff $C_1 = \{1\} \times S^1$ of `ClosedCylinder`.
 Graph Minors VI, Section 5 (page 127): "$$C_i = \{(i, \theta): 0 \le \theta < 2\pi\} \qquad (i = 1,
 2).$$" -/
 def cylinderCuff1 : Set ClosedCylinder :=
-  {p : ClosedCylinder | p.1.1 = 1}
+  {p : ClosedCylinder | p.val.1 = 1}
 
 /-- The outer cuff $C_2 = \{2\} \times S^1$ of `ClosedCylinder`.
 Graph Minors VI, Section 5 (page 127). -/
 def cylinderCuff2 : Set ClosedCylinder :=
-  {p : ClosedCylinder | p.1.1 = 2}
+  {p : ClosedCylinder | p.val.1 = 2}
 
 theorem disjoint_cylinderCuffs : Disjoint cylinderCuff1 cylinderCuff2 := by
   rw [Set.disjoint_left]
   intro p hp1 hp2
-  change p.1.1 = 1 at hp1
-  change p.1.1 = 2 at hp2
+  change p.val.1 = 1 at hp1
+  change p.val.1 = 2 at hp2
   linarith
 
 /-- Construct a point $(r, \theta)$ on `ClosedCylinder` from $r \in [1, 2]$ and angle $\theta \in
@@ -88,23 +88,23 @@ theorem cylinderAngle_cylinderPoint (r : ℝ) (hr : r ∈ Icc (1 : ℝ) 2) (θ :
 
 /-- The angular projection $\gamma \colon [0, 1] \to S^1$ of a curve $f$ on `ClosedCylinder`. -/
 def curveCircleProj (f : Curve ClosedCylinder) : C(unitInterval, Circle) :=
-  ⟨fun x => (f x).1.2, continuous_snd.comp (continuous_subtype_val.comp f.continuous)⟩
+  ⟨fun x => (f x).val.2, continuous_snd.comp (continuous_subtypeVal.comp f.continuous)⟩
 
 @[simp]
 theorem curveCircleProj_apply (f : Curve ClosedCylinder) (x : unitInterval) :
-    curveCircleProj f x = (f x).1.2 :=
+    curveCircleProj f x = (f x).val.2 :=
   rfl
 
 /-- The unique continuous angular lift $\Gamma \colon [0, 1] \to \mathbb{R}$ of a curve $f$ on
 `ClosedCylinder` starting at $\operatorname{arg}(f(0)) \in (-\pi, \pi]$.
 Route: `IsCoveringMap.liftPath` applied to `Circle.isCoveringMap_exp`. -/
 noncomputable def cylinderAngleLift (f : Curve ClosedCylinder) : C(unitInterval, ℝ) :=
-  Circle.isCoveringMap_exp.liftPath (curveCircleProj f) (arg ((f 0).1.2 : ℂ))
-    (Circle.exp_arg (f 0).1.2).symm
+  Circle.isCoveringMap_exp.liftPath (curveCircleProj f) (arg ((f 0).val.2 : ℂ))
+    (Circle.exp_arg (f 0).val.2).symm
 
 @[simp]
 theorem cylinderAngleLift_zero (f : Curve ClosedCylinder) :
-    cylinderAngleLift f 0 = arg ((f 0).1.2 : ℂ) :=
+    cylinderAngleLift f 0 = arg ((f 0).val.2 : ℂ) :=
   Circle.isCoveringMap_exp.liftPath_zero _ _ _
 
 theorem exp_comp_cylinderAngleLift (f : Curve ClosedCylinder) :
@@ -113,7 +113,7 @@ theorem exp_comp_cylinderAngleLift (f : Curve ClosedCylinder) :
 
 @[simp]
 theorem exp_cylinderAngleLift (f : Curve ClosedCylinder) (x : unitInterval) :
-    Circle.exp (cylinderAngleLift f x) = (f x).1.2 :=
+    Circle.exp (cylinderAngleLift f x) = (f x).val.2 :=
   congr_fun (exp_comp_cylinderAngleLift f) x
 
 /-- The *winding number* $\theta(f) \in \mathbb{R}$ of a continuous curve $f \colon [0, 1] \to
@@ -132,7 +132,7 @@ noncomputable def windingNumber (f : Curve ClosedCylinder) : ℝ :=
 theorem windingNumber_const {f : Curve ClosedCylinder} (hf : f.IsConstant) :
     windingNumber f = 0 := by
   rcases hf with ⟨c, hc⟩
-  have hlift : cylinderAngleLift f = ContinuousMap.const unitInterval (arg ((f 0).1.2 : ℂ)) := by
+  have hlift : cylinderAngleLift f = ContinuousMap.const unitInterval (arg ((f 0).val.2 : ℂ)) := by
     symm
     refine (Circle.isCoveringMap_exp.eq_liftPath_iff' _).mpr ⟨?_, rfl⟩
     ext x
@@ -152,25 +152,25 @@ theorem windingNumber_eq_of_homotopic {f₀ f₁ : Curve ClosedCylinder}
   have h1_eq : f₀ 1 = f₁ 1 := by
     rw [← hψy1 0, ← hψy1' 0]
   let H_map : C(unitInterval × unitInterval, Circle) :=
-    ⟨fun tx => (ψ (tx.2, tx.1)).1.2,
-      continuous_snd.comp (continuous_subtype_val.comp
+    ⟨fun tx => (ψ (tx.2, tx.1)).val.2,
+      continuous_snd.comp (continuous_subtypeVal.comp
         (ψ.continuous.comp (continuous_snd.prodMk continuous_fst)))⟩
   let H_rel : (curveCircleProj f₀).HomotopyRel (curveCircleProj f₁) {0, 1} :=
     { toContinuousMap := H_map
-      map_zero_left := fun x => congrArg (fun p : ClosedCylinder => p.1.2) (hψ0 x)
-      map_one_left := fun x => congrArg (fun p : ClosedCylinder => p.1.2) (hψ1 x)
+      map_zero_left := fun x => congrArg (fun p : ClosedCylinder => p.val.2) (hψ0 x)
+      map_one_left := fun x => congrArg (fun p : ClosedCylinder => p.val.2) (hψ1 x)
       prop' := by
         intro t x hx
         rcases hx with rfl | rfl
-        · exact congrArg (fun p : ClosedCylinder => p.1.2) (hψy0 t)
-        · exact congrArg (fun p : ClosedCylinder => p.1.2) (hψy1 t) }
+        · exact congrArg (fun p : ClosedCylinder => p.val.2) (hψy0 t)
+        · exact congrArg (fun p : ClosedCylinder => p.val.2) (hψy1 t) }
   have hhom : (curveCircleProj f₀).HomotopicRel (curveCircleProj f₁) {0, 1} := ⟨H_rel⟩
-  have hstart : arg ((f₀ 0).1.2 : ℂ) = arg ((f₁ 0).1.2 : ℂ) := by rw [h0_eq]
+  have hstart : arg ((f₀ 0).val.2 : ℂ) = arg ((f₁ 0).val.2 : ℂ) := by rw [h0_eq]
   have hend : cylinderAngleLift f₀ 1 = cylinderAngleLift f₁ 1 := by
     have h := Circle.isCoveringMap_exp.liftPath_apply_one_eq_of_homotopicRel hhom
-      (arg ((f₀ 0).1.2 : ℂ)) (Circle.exp_arg (f₀ 0).1.2).symm
+      (arg ((f₀ 0).val.2 : ℂ)) (Circle.exp_arg (f₀ 0).val.2).symm
       (by rw [curveCircleProj_apply, ← h0_eq, Circle.exp_arg])
-    have heq_lift : Circle.isCoveringMap_exp.liftPath (curveCircleProj f₁) (arg ((f₀ 0).1.2 : ℂ))
+    have heq_lift : Circle.isCoveringMap_exp.liftPath (curveCircleProj f₁) (arg ((f₀ 0).val.2 : ℂ))
         (by rw [curveCircleProj_apply, ← h0_eq, Circle.exp_arg]) = cylinderAngleLift f₁ := by
       symm
       refine (Circle.isCoveringMap_exp.eq_liftPath_iff' _).mpr ⟨?_, ?_⟩
@@ -217,23 +217,23 @@ theorem curvesHomotopic_of_windingNumber_eq {f₀ f₁ : Curve ClosedCylinder}
     have hw' := (div_left_inj₀ h2pi).mp hw
     linarith
   have hr_mem : ∀ p : unitInterval × unitInterval,
-      (1 - (p.2 : ℝ)) * (f₀ p.1).1.1 + (p.2 : ℝ) * (f₁ p.1).1.1 ∈ Icc (1 : ℝ) 2 := by
+      (1 - (p.2 : ℝ)) * (f₀ p.1).val.1 + (p.2 : ℝ) * (f₁ p.1).val.1 ∈ Icc (1 : ℝ) 2 := by
     intro p
-    exact convex_Icc (1 : ℝ) 2 (f₀ p.1).2.1 (f₁ p.1).2.1
-      (sub_nonneg.mpr p.2.2.2) p.2.2.1 (sub_add_cancel 1 (p.2 : ℝ))
+    exact convex_Icc (1 : ℝ) 2 (f₀ p.1).property.1 (f₁ p.1).property.1
+      (sub_nonneg.mpr p.2.property.2) p.2.property.1 (sub_add_cancel 1 (p.2 : ℝ))
   let rMap : C(unitInterval × unitInterval, ℝ) :=
-    ⟨fun p => (1 - (p.2 : ℝ)) * (f₀ p.1).1.1 + (p.2 : ℝ) * (f₁ p.1).1.1,
+    ⟨fun p => (1 - (p.2 : ℝ)) * (f₀ p.1).val.1 + (p.2 : ℝ) * (f₁ p.1).val.1,
       Continuous.add
-        (Continuous.mul (continuous_const.sub (continuous_subtype_val.comp continuous_snd))
-          (continuous_fst.comp (continuous_subtype_val.comp (f₀.continuous.comp continuous_fst))))
-        (Continuous.mul (continuous_subtype_val.comp continuous_snd)
-          (continuous_fst.comp (continuous_subtype_val.comp (f₁.continuous.comp continuous_fst))))⟩
+        (Continuous.mul (continuous_const.sub (continuous_subtypeVal.comp continuous_snd))
+          (continuous_fst.comp (continuous_subtypeVal.comp (f₀.continuous.comp continuous_fst))))
+        (Continuous.mul (continuous_subtypeVal.comp continuous_snd)
+          (continuous_fst.comp (continuous_subtypeVal.comp (f₁.continuous.comp continuous_fst))))⟩
   let θMap : C(unitInterval × unitInterval, ℝ) :=
     ⟨fun p => (1 - (p.2 : ℝ)) * cylinderAngleLift f₀ p.1 + (p.2 : ℝ) * cylinderAngleLift f₁ p.1,
       Continuous.add
-        (Continuous.mul (continuous_const.sub (continuous_subtype_val.comp continuous_snd))
+        (Continuous.mul (continuous_const.sub (continuous_subtypeVal.comp continuous_snd))
           ((cylinderAngleLift f₀).continuous.comp continuous_fst))
-        (Continuous.mul (continuous_subtype_val.comp continuous_snd)
+        (Continuous.mul (continuous_subtypeVal.comp continuous_snd)
           ((cylinderAngleLift f₁).continuous.comp continuous_fst))⟩
   let Ψ : C(unitInterval × unitInterval, ClosedCylinder) :=
     ⟨fun p => ⟨(rMap p, Circle.exp (θMap p)), hr_mem p, trivial⟩,
@@ -242,58 +242,58 @@ theorem curvesHomotopic_of_windingNumber_eq {f₀ f₁ : Curve ClosedCylinder}
   refine ⟨Ψ, fun _ => trivial, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro x
     ext1; ext1
-    · change (1 - (0 : ℝ)) * (f₀ x).1.1 + (0 : ℝ) * (f₁ x).1.1 = (f₀ x).1.1
+    · change (1 - (0 : ℝ)) * (f₀ x).val.1 + (0 : ℝ) * (f₁ x).val.1 = (f₀ x).val.1
       ring
     · change Circle.exp ((1 - (0 : ℝ)) * cylinderAngleLift f₀ x + (0 : ℝ) * cylinderAngleLift f₁ x)
-      = (f₀ x).1.2
+      = (f₀ x).val.2
       have : (1 - (0 : ℝ)) * cylinderAngleLift f₀ x + (0 : ℝ) * cylinderAngleLift f₁ x
         = cylinderAngleLift f₀ x := by ring
       rw [this, exp_cylinderAngleLift]
   · intro x
     ext1; ext1
-    · change (1 - (1 : ℝ)) * (f₀ x).1.1 + (1 : ℝ) * (f₁ x).1.1 = (f₁ x).1.1
+    · change (1 - (1 : ℝ)) * (f₀ x).val.1 + (1 : ℝ) * (f₁ x).val.1 = (f₁ x).val.1
       ring
     · change Circle.exp ((1 - (1 : ℝ)) * cylinderAngleLift f₀ x + (1 : ℝ) * cylinderAngleLift f₁ x)
-      = (f₁ x).1.2
+      = (f₁ x).val.2
       have : (1 - (1 : ℝ)) * cylinderAngleLift f₀ x + (1 : ℝ) * cylinderAngleLift f₁ x
         = cylinderAngleLift f₁ x := by ring
       rw [this, exp_cylinderAngleLift]
   · intro y
     ext1; ext1
-    · change (1 - (y : ℝ)) * (f₀ 0).1.1 + (y : ℝ) * (f₁ 0).1.1 = (f₀ 0).1.1
+    · change (1 - (y : ℝ)) * (f₀ 0).val.1 + (y : ℝ) * (f₁ 0).val.1 = (f₀ 0).val.1
       rw [h0]; ring
     · change Circle.exp ((1 - (y : ℝ)) * cylinderAngleLift f₀ 0 + (y : ℝ) * cylinderAngleLift f₁ 0)
-      = (f₀ 0).1.2
+      = (f₀ 0).val.2
       have : (1 - (y : ℝ)) * cylinderAngleLift f₀ 0 + (y : ℝ) * cylinderAngleLift f₁ 0
         = cylinderAngleLift f₀ 0 := by
         rw [hstart]; ring
       rw [this, exp_cylinderAngleLift]
   · intro y
     ext1; ext1
-    · change (1 - (y : ℝ)) * (f₀ 0).1.1 + (y : ℝ) * (f₁ 0).1.1 = (f₁ 0).1.1
+    · change (1 - (y : ℝ)) * (f₀ 0).val.1 + (y : ℝ) * (f₁ 0).val.1 = (f₁ 0).val.1
       rw [h0]; ring
     · change Circle.exp ((1 - (y : ℝ)) * cylinderAngleLift f₀ 0 + (y : ℝ) * cylinderAngleLift f₁ 0)
-      = (f₁ 0).1.2
+      = (f₁ 0).val.2
       have : (1 - (y : ℝ)) * cylinderAngleLift f₀ 0 + (y : ℝ) * cylinderAngleLift f₁ 0
         = cylinderAngleLift f₁ 0 := by
         rw [hstart]; ring
       rw [this, exp_cylinderAngleLift]
   · intro y
     ext1; ext1
-    · change (1 - (y : ℝ)) * (f₀ 1).1.1 + (y : ℝ) * (f₁ 1).1.1 = (f₀ 1).1.1
+    · change (1 - (y : ℝ)) * (f₀ 1).val.1 + (y : ℝ) * (f₁ 1).val.1 = (f₀ 1).val.1
       rw [h1]; ring
     · change Circle.exp ((1 - (y : ℝ)) * cylinderAngleLift f₀ 1 + (y : ℝ) * cylinderAngleLift f₁ 1)
-      = (f₀ 1).1.2
+      = (f₀ 1).val.2
       have : (1 - (y : ℝ)) * cylinderAngleLift f₀ 1 + (y : ℝ) * cylinderAngleLift f₁ 1
         = cylinderAngleLift f₀ 1 := by
         rw [hend]; ring
       rw [this, exp_cylinderAngleLift]
   · intro y
     ext1; ext1
-    · change (1 - (y : ℝ)) * (f₀ 1).1.1 + (y : ℝ) * (f₁ 1).1.1 = (f₁ 1).1.1
+    · change (1 - (y : ℝ)) * (f₀ 1).val.1 + (y : ℝ) * (f₁ 1).val.1 = (f₁ 1).val.1
       rw [h1]; ring
     · change Circle.exp ((1 - (y : ℝ)) * cylinderAngleLift f₀ 1 + (y : ℝ) * cylinderAngleLift f₁ 1)
-      = (f₁ 1).1.2
+      = (f₁ 1).val.2
       have : (1 - (y : ℝ)) * cylinderAngleLift f₀ 1 + (y : ℝ) * cylinderAngleLift f₁ 1
         = cylinderAngleLift f₁ 1 := by
         rw [hend]; ring

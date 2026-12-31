@@ -53,7 +53,7 @@ theorem measurePreserving_processShift_of_stationary
       Integrable (B ξ right x y) P)
     (_hMean : ∀ (ξ : InteriorDirection) (right : Bool) (x : Lattice) (i : Fin 2),
       (∫ s, B ξ right x (x + finiteEdgeStep i) s ∂P) =
-        -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ right).1 i)
+        -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ right).val i)
     (_hEqualGradients : ∀ (ξ ζ : InteriorDirection) (right : Bool),
       oneSidedSupportTilt μ g hShape ξ right =
         oneSidedSupportTilt μ g hShape ζ right →
@@ -69,15 +69,15 @@ theorem measurePreserving_processShift_of_stationary
     (_hSignOrder : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (x : Lattice),
       B ξ true x (x + (1, 0)) s ≤ B ξ false x (x + (1, 0)) s ∧
       B ξ false x (x + (0, 1)) s ≤ B ξ true x (x + (0, 1)) s)
-    (_hDirectionOrder : ∀ s ∈ C, ∀ (ξ ζ : InteriorDirection), ξ.1.1 < ζ.1.1 →
+    (_hDirectionOrder : ∀ s ∈ C, ∀ (ξ ζ : InteriorDirection), ξ.val.1 < ζ.val.1 →
       ∀ x : Lattice, B ζ false x (x + (1, 0)) s ≤ B ξ true x (x + (1, 0)) s ∧
         B ξ true x (x + (0, 1)) s ≤ B ζ false x (x + (0, 1)) s)
     (_hLeftLimits : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (right : Bool) (x y : Lattice),
       Tendsto (fun ζ => B ζ right x y s)
-        (nhdsWithin ξ {ζ : InteriorDirection | ζ.1.1 < ξ.1.1}) (𝓝 (B ξ false x y s)))
+        (nhdsWithin ξ {ζ : InteriorDirection | ζ.val.1 < ξ.val.1}) (𝓝 (B ξ false x y s)))
     (_hRightLimits : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (right : Bool) (x y : Lattice),
       Tendsto (fun ζ => B ζ right x y s)
-        (nhdsWithin ξ {ζ : InteriorDirection | ξ.1.1 < ζ.1.1}) (𝓝 (B ξ true x y s))) :
+        (nhdsWithin ξ {ζ : InteriorDirection | ξ.val.1 < ζ.val.1}) (𝓝 (B ξ true x y s))) :
     ∀ z : Lattice, MeasurePreserving (processShift z) P P := by
   intro z
   exact ⟨measurable_processShift z, hStationary z⟩
@@ -105,7 +105,7 @@ theorem fixed_direction_cocycle_data
       Integrable (B ξ right x y) P)
     (_hMean : ∀ (ξ : InteriorDirection) (right : Bool) (x : Lattice) (i : Fin 2),
       (∫ s, B ξ right x (x + finiteEdgeStep i) s ∂P) =
-        -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ right).1 i)
+        -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ right).val i)
     (_hEqualGradients : ∀ (ξ ζ : InteriorDirection) (right : Bool),
       oneSidedSupportTilt μ g hShape ξ right =
         oneSidedSupportTilt μ g hShape ζ right →
@@ -121,15 +121,15 @@ theorem fixed_direction_cocycle_data
     (_hSignOrder : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (x : Lattice),
       B ξ true x (x + (1, 0)) s ≤ B ξ false x (x + (1, 0)) s ∧
       B ξ false x (x + (0, 1)) s ≤ B ξ true x (x + (0, 1)) s)
-    (_hDirectionOrder : ∀ s ∈ C, ∀ (ξ ζ : InteriorDirection), ξ.1.1 < ζ.1.1 →
+    (_hDirectionOrder : ∀ s ∈ C, ∀ (ξ ζ : InteriorDirection), ξ.val.1 < ζ.val.1 →
       ∀ x : Lattice, B ζ false x (x + (1, 0)) s ≤ B ξ true x (x + (1, 0)) s ∧
         B ξ true x (x + (0, 1)) s ≤ B ζ false x (x + (0, 1)) s)
     (_hLeftLimits : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (right : Bool) (x y : Lattice),
       Tendsto (fun ζ => B ζ right x y s)
-        (nhdsWithin ξ {ζ : InteriorDirection | ζ.1.1 < ξ.1.1}) (𝓝 (B ξ false x y s)))
+        (nhdsWithin ξ {ζ : InteriorDirection | ζ.val.1 < ξ.val.1}) (𝓝 (B ξ false x y s)))
     (_hRightLimits : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (right : Bool) (x y : Lattice),
       Tendsto (fun ζ => B ζ right x y s)
-        (nhdsWithin ξ {ζ : InteriorDirection | ξ.1.1 < ζ.1.1}) (𝓝 (B ξ true x y s))) :
+        (nhdsWithin ξ {ζ : InteriorDirection | ξ.val.1 < ζ.val.1}) (𝓝 (B ξ true x y s))) :
     ∀ (ξ : InteriorDirection) (sign : Bool),
       Measurable
         (fun q : (Lattice × Lattice) × ProcessSample =>
@@ -208,7 +208,7 @@ theorem measurable_fixed_direction_cocycle
       Integrable (B ξ right x y) P)
     (_hMean : ∀ (ξ : InteriorDirection) (right : Bool) (x : Lattice) (i : Fin 2),
       (∫ s, B ξ right x (x + finiteEdgeStep i) s ∂P) =
-        -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ right).1 i)
+        -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ right).val i)
     (_hEqualGradients : ∀ (ξ ζ : InteriorDirection) (right : Bool),
       oneSidedSupportTilt μ g hShape ξ right =
         oneSidedSupportTilt μ g hShape ζ right →
@@ -224,15 +224,15 @@ theorem measurable_fixed_direction_cocycle
     (_hSignOrder : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (x : Lattice),
       B ξ true x (x + (1, 0)) s ≤ B ξ false x (x + (1, 0)) s ∧
       B ξ false x (x + (0, 1)) s ≤ B ξ true x (x + (0, 1)) s)
-    (_hDirectionOrder : ∀ s ∈ C, ∀ (ξ ζ : InteriorDirection), ξ.1.1 < ζ.1.1 →
+    (_hDirectionOrder : ∀ s ∈ C, ∀ (ξ ζ : InteriorDirection), ξ.val.1 < ζ.val.1 →
       ∀ x : Lattice, B ζ false x (x + (1, 0)) s ≤ B ξ true x (x + (1, 0)) s ∧
         B ξ true x (x + (0, 1)) s ≤ B ζ false x (x + (0, 1)) s)
     (_hLeftLimits : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (right : Bool) (x y : Lattice),
       Tendsto (fun ζ => B ζ right x y s)
-        (nhdsWithin ξ {ζ : InteriorDirection | ζ.1.1 < ξ.1.1}) (𝓝 (B ξ false x y s)))
+        (nhdsWithin ξ {ζ : InteriorDirection | ζ.val.1 < ξ.val.1}) (𝓝 (B ξ false x y s)))
     (_hRightLimits : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (right : Bool) (x y : Lattice),
       Tendsto (fun ζ => B ζ right x y s)
-        (nhdsWithin ξ {ζ : InteriorDirection | ξ.1.1 < ζ.1.1}) (𝓝 (B ξ true x y s))) :
+        (nhdsWithin ξ {ζ : InteriorDirection | ξ.val.1 < ζ.val.1}) (𝓝 (B ξ true x y s))) :
     ∀ (ξ : InteriorDirection) (sign : Bool),
       Measurable
         (fun q : SupportTilt g × (Lattice × (Lattice × ProcessSample)) =>

@@ -77,14 +77,14 @@ private theorem exists_circle_arc_in_edge [T2Space S] {H : Drawing S} {F e : Set
     ∃ (g : ℝ → S) (ε : ℝ), Continuous g ∧ g 0 = p ∧ 0 < ε ∧
       (∀ t ∈ Icc (-ε) ε, g t ∈ e) ∧ InjOn g (Icc (-ε) ε) ∧ range g ⊆ F := by
   let z₀ : Circle := φ.symm ⟨p, hpF⟩
-  let g : ℝ → S := fun θ => (φ (z₀ * Circle.exp θ)).1
+  let g : ℝ → S := fun θ => (φ (z₀ * Circle.exp θ)).val
   have hg : Continuous g := by fun_prop
   have hg0 : g 0 = p := by simp [g, z₀]
   have hge : IsOpen {θ : ℝ | g θ ∈ e} := by
     have hEq : {θ : ℝ | g θ ∈ e} = g ⁻¹' (H.U \ e)ᶜ := by
       ext θ
       simp only [mem_ofPred_eq, mem_preimage, mem_compl_iff, mem_sdiff, not_and, not_not]
-      exact ⟨fun h _ => h, fun h => h (hFU (φ _).2)⟩
+      exact ⟨fun h _ => h, fun h => h (hFU (φ _).property)⟩
     rw [hEq]
     exact (isClosed_U_sdiff_edge H he).isOpen_compl.preimage hg
   have hg0e : (0 : ℝ) ∈ {θ : ℝ | g θ ∈ e} := by
@@ -108,7 +108,7 @@ private theorem exists_circle_arc_in_edge [T2Space S] {H : Drawing S} {F e : Set
     have h₂ : Circle.exp x = Circle.exp y := mul_left_cancel h₁
     have hb : ε - (-ε) < 2 * Real.pi := by linarith
     exact Circle.exp_injOn_Icc hb hx hy h₂
-  exact ⟨g, ε, hg, hg0, hε, hJe, hginj, by rintro _ ⟨t, rfl⟩; exact (φ _).2⟩
+  exact ⟨g, ε, hg, hg0, hε, hJe, hginj, by rintro _ ⟨t, rfl⟩; exact (φ _).property⟩
 
 omit [T1Space S] in
 /-- For an `O`-arc `F ⊆ U(H)` and an edge `e ∈ E(H)`, either `e ⊆ F` or `e` is disjoint from `F`.
@@ -147,53 +147,53 @@ theorem edge_subset_or_disjoint_of_isOArc [T2Space S] {H : Drawing S} {F e : Set
         refine ⟨unitInterval.pos_iff_ne_zero.mpr ?_, unitInterval.lt_one_iff_ne_one.mpr ?_⟩
         · rintro rfl; exact (he.2.1 hte).2 hγ0
         · rintro rfl; exact (he.2.1 hte).2 hγ1
-      let γK : K → S := fun t => γ t.1
-      have hγK : Continuous γK := hγ.comp continuous_subtype_val
+      let γK : K → S := fun t => γ t.val
+      have hγK : Continuous γK := hγ.comp continuous_subtypeVal
       have hγKinj : Function.Injective γK := fun s t h =>
-        Subtype.ext (hinj (hKIoo s.2) (hKIoo t.2) h)
+        Subtype.ext (hinj (hKIoo s.property) (hKIoo t.property) h)
       have hγKemb : IsClosedEmbedding γK := hγK.isClosedEmbedding hγKinj
-      have hch : ∀ x : J, ∃ t : K, γK t = g x.1 := by
+      have hch : ∀ x : J, ∃ t : K, γK t = g x.val := by
         intro x
-        have hmem : g x.1 ∈ e := hJe x.1 x.2
+        have hmem : g x.val ∈ e := hJe x.val x.property
         rw [← hγe] at hmem
         obtain ⟨t, ht, htx⟩ := hmem
-        exact ⟨⟨t, ⟨x.1, x.2, htx.symm⟩⟩, htx⟩
+        exact ⟨⟨t, ⟨x.val, x.property, htx.symm⟩⟩, htx⟩
       choose τ hτ using hch
       have hτc : Continuous τ := by
         refine hγKemb.isInducing.continuous_iff.mpr ?_
-        have : γK ∘ τ = fun x : J => g x.1 := funext hτ
+        have : γK ∘ τ = fun x : J => g x.val := funext hτ
         rw [this]
-        exact hg.comp continuous_subtype_val
-      let τR : J → ℝ := fun x => (τ x).1.1
+        exact hg.comp continuous_subtypeVal
+      let τR : J → ℝ := fun x => (τ x).val.val
       have hτRc : Continuous τR :=
-        continuous_subtype_val.comp (continuous_subtype_val.comp hτc)
+        continuous_subtypeVal.comp (continuous_subtypeVal.comp hτc)
       have hτRinj : Function.Injective τR := by
         intro x y hxy
         have h₁ : τ x = τ y := Subtype.ext (Subtype.ext hxy)
-        have h₂ : g x.1 = g y.1 := by rw [← hτ, ← hτ, h₁]
-        exact Subtype.ext (hginj x.2 y.2 h₂)
+        have h₂ : g x.val = g y.val := by rw [← hτ, ← hτ, h₁]
+        exact Subtype.ext (hginj x.property y.property h₂)
       let xL : J := ⟨-ε, by simp [J, hε.le]⟩
       let xM : J := ⟨0, by simp [J, hε.le]⟩
       let xR : J := ⟨ε, by simp [J, hε.le]⟩
-      have hτM : (τ xM).1 = t₀ := by
-        apply hinj (hKIoo (τ xM).2) ht₀
+      have hτM : (τ xM).val = t₀ := by
+        apply hinj (hKIoo (τ xM).property) ht₀
         change γK (τ xM) = γ t₀
         rw [hτ xM]
         exact hg0
       have hτMR : τR xM = (t₀ : ℝ) := congrArg Subtype.val hτM
       -- By IVT on `[-ε, 0]` and `[0, ε]`, `τR xM` lies strictly between `τR xL` and `τR xR`.
-      let JL : Set J := {x : J | x.1 ≤ 0}
-      let JR : Set J := {x : J | 0 ≤ x.1}
+      let JL : Set J := {x : J | x.val ≤ 0}
+      let JR : Set J := {x : J | 0 ≤ x.val}
       have hJL : IsPreconnected JL := by
         have hEq : JL = Subtype.val ⁻¹' Icc (-ε) 0 := by
-          ext x; simp [JL, x.2.1]
+          ext x; simp [JL, x.property.1]
         rw [hEq]
         refine (IsInducing.subtypeVal : IsInducing (Subtype.val : J → ℝ)).isPreconnected_image.mp ?_
         rw [Subtype.image_preimage_coe, inter_eq_right.mpr (Icc_subset_Icc_right hε.le)]
         exact isPreconnected_Icc
       have hJR : IsPreconnected JR := by
         have hEq : JR = Subtype.val ⁻¹' Icc 0 ε := by
-          ext x; simp [JR, x.2.2]
+          ext x; simp [JR, x.property.2]
         rw [hEq]
         refine (IsInducing.subtypeVal : IsInducing (Subtype.val : J → ℝ)).isPreconnected_image.mp ?_
         rw [Subtype.image_preimage_coe, inter_eq_right.mpr (Icc_subset_Icc_left (by linarith))]
@@ -230,13 +230,13 @@ theorem edge_subset_or_disjoint_of_isOArc [T2Space S] {H : Drawing S} {F e : Set
         rcases hfc.continuousOn.strictMonoOn_of_injOn_Icc' (by linarith : -ε ≤ ε) hfi with h | h
         · left
           simpa only [hval] using And.intro
-            (h xL.2 xM.2 hLM) (h xM.2 xR.2 hMR)
+            (h xL.property xM.property hLM) (h xM.property xR.property hMR)
         · right
           simpa only [hval] using And.intro
-            (h xM.2 xR.2 hMR) (h xL.2 xM.2 hLM)
+            (h xM.property xR.property hMR) (h xL.property xM.property hLM)
       let aR : ℝ := min (τR xL) (τR xR)
       let bR : ℝ := max (τR xL) (τR xR)
-      refine ⟨Subtype.val ⁻¹' Ioo aR bR, isOpen_Ioo.preimage continuous_subtype_val, ?_, ?_⟩
+      refine ⟨Subtype.val ⁻¹' Ioo aR bR, isOpen_Ioo.preimage continuous_subtypeVal, ?_, ?_⟩
       · change aR < (t₀ : ℝ) ∧ (t₀ : ℝ) < bR
         rw [← hτMR]
         rcases hbetween with ⟨h₁, h₂⟩ | ⟨h₁, h₂⟩
@@ -277,7 +277,7 @@ theorem edge_subset_or_disjoint_of_isOArc [T2Space S] {H : Drawing S} {F e : Set
         have hmem : ∃ x : J, τR x = (t : ℝ) := by
           rcases hcov with ⟨x, -, hx⟩ | ⟨x, -, hx⟩ <;> exact ⟨x, hx⟩
         obtain ⟨x, hx⟩ := hmem
-        have htx : t = (τ x).1 := Subtype.ext hx.symm
+        have htx : t = (τ x).val := Subtype.ext hx.symm
         rw [htx]
         change γK (τ x) ∈ F
         rw [hτ x]

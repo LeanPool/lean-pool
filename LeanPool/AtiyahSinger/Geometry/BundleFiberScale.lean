@@ -29,7 +29,7 @@ variable {B F : Type*} {V : B → Type*}
 
 /-- Scalar dilation keeps the original base point and scales only its fiber vector. -/
 def bundleFiberScale (a : ℝ) (z : TotalSpace F V) : TotalSpace F V :=
-  ⟨z.proj, a • z.2⟩
+  ⟨z.proj, a • z.snd⟩
 
 variable [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [∀ x, TopologicalSpace (V x)] [TopologicalSpace (TotalSpace F V)]
@@ -50,7 +50,7 @@ theorem continuous_bundleFiberScale_of_vectorBundle :
   apply (continuous_fst.continuousAt.smul hv).congr_of_eventuallyEq
   filter_upwards [hb.continuousAt
     (e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt F V p.2.proj))] with z hz
-  change (e ⟨z.2.proj, z.1 • z.2.2⟩).2 = z.1 • (e z.2).2
+  change (e ⟨z.2.proj, z.1 • z.2.snd⟩).2 = z.1 • (e z.2).2
   simp only [← e.continuousLinearMapAt_apply_of_mem ℝ hz, map_smul]
 
 end AtiyahSinger

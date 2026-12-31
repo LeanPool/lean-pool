@@ -469,7 +469,7 @@ theorem psi_baseHom (ψ : F →ₐ[K] M) (hψ : ψ x = t) (r : K⟮t⟯) : ψ (b
   rw [← coe_adjoinEquivNorm x t ψ hψ, AlgEquiv.apply_symm_apply]
 
 theorem baseHom_mem (ψ : F →ₐ[K] M) (hψ : ψ x = t) (r : K⟮t⟯) : baseHom x t ψ hψ r ∈ K⟮x⟯ :=
-  ((adjoinEquivNorm x t ψ hψ).symm r).2
+  ((adjoinEquivNorm x t ψ hψ).symm r).property
 
 theorem apply_eq_of_mem_adjoin (ψ ψ' : F →ₐ[K] M) (hψ : ψ x = t) (hψ' : ψ' x = t) {f : F}
     (hf : f ∈ K⟮x⟯) : ψ f = ψ' f := by
@@ -629,7 +629,7 @@ theorem exists_restrictAlong_eq (w : Place K F) (hw : 0 < w.ord (x - algebraMap 
 
 def toGal (ψ : F →ₐ[K] M) (hψ : ψ x = t) (u : M ≃+* M) (hu : ∀ f, u (ψ f) = ψ f) :
     M ≃ₐ[K⟮t⟯] M :=
-  AlgEquiv.ofRingEquiv (f := u) fun r => by
+  AlgEquiv.ofCommutes (e := u) fun r => by
     change u (r : M) = r
     rw [← psi_baseHom x t ψ hψ r]
     exact hu _
@@ -679,9 +679,9 @@ theorem restrictAlong_eq_iff (ψ ψ' : F →ₐ[K] M) (hψ : ψ x = t) (hψ' : �
 abbrev Emb : Type _ := {ψ : F →ₐ[K] M // ψ x = t}
 
 @[reducible] def embAction : MulAction (M ≃ₐ[K⟮t⟯] M) (Emb x t (K := K)) where
-  smul σ ψ := ⟨((σ : M →ₐ[K⟮t⟯] M).restrictScalars K).comp ψ.1, by
-    change σ (ψ.1 x) = t
-    rw [ψ.2]
+  smul σ ψ := ⟨((σ : M →ₐ[K⟮t⟯] M).restrictScalars K).comp ψ.val, by
+    change σ (ψ.val x) = t
+    rw [ψ.property]
     exact σ.commutes (⟨t, IntermediateField.mem_adjoin_simple_self K t⟩ : K⟮t⟯)⟩
   one_smul ψ := Subtype.ext (AlgHom.ext fun _ => rfl)
   mul_smul σ τ ψ := Subtype.ext (AlgHom.ext fun _ => rfl)
@@ -690,12 +690,13 @@ attribute [local instance] embAction
 
 omit [IsAlgClosed K] in
 theorem setOf_sameClass_eq_orbit (ψ : Emb x t (K := K)) :
-    {ψ' : Emb x t (K := K) | W₀.restrictAlong ψ'.1 (hint ψ'.1 ψ'.2) = W₀.restrictAlong ψ.1 (hint ψ.1
-      ψ.2)} =
+    {ψ' : Emb x t (K := K) | W₀.restrictAlong ψ'.val (hint ψ'.val ψ'.property) =
+        W₀.restrictAlong ψ.val (hint ψ.val
+      ψ.property)} =
       MulAction.orbit (MulAction.stabilizer (M ≃ₐ[K⟮t⟯] M) W₀) ψ := by
   ext ψ'
   rw [Set.mem_ofPred_eq, MulAction.mem_orbit_iff, eq_comm,
-    restrictAlong_eq_iff x t hint W₀ ψ.1 ψ'.1 ψ.2 ψ'.2]
+    restrictAlong_eq_iff x t hint W₀ ψ.val ψ'.val ψ.property ψ'.property]
   constructor
   · rintro ⟨σ, hσ, h⟩
     exact ⟨⟨σ, hσ⟩, Subtype.ext h.symm⟩
@@ -705,36 +706,39 @@ theorem setOf_sameClass_eq_orbit (ψ : Emb x t (K := K)) :
 include hW₀ in
 theorem card_stabilizer_emb (ψ : Emb x t (K := K)) :
     Nat.card (MulAction.stabilizer (MulAction.stabilizer (M ≃ₐ[K⟮t⟯] M) W₀) ψ) =
-      Place.ramificationIndexAlong ψ.1 W₀ := by
-  let := algebraAlong ψ.1
-  have := isScalarTower_along (K := K) ψ.1
-  have : Module.Finite F M := finiteAlong_norm x t ψ.1 ψ.2
-  have : IsGalois F M := isGalois_along x t ψ.1 ψ.2
+      Place.ramificationIndexAlong ψ.val W₀ := by
+  let := algebraAlong ψ.val
+  have := isScalarTower_along (K := K) ψ.val
+  have : Module.Finite F M := finiteAlong_norm x t ψ.val ψ.property
+  have : IsGalois F M := isGalois_along x t ψ.val ψ.property
   have hdeg : W₀.deg = 1 := Place.deg_eq_one_of_isAlgClosed W₀
     (Place.deg_ne_zero_of_finiteDimensional_adjoin t (transcendental_t t j₀ W₀ hW₀) W₀)
-  rw [show Place.ramificationIndexAlong ψ.1 W₀ = W₀.ramificationIndex F from rfl,
+  rw [show Place.ramificationIndexAlong ψ.val W₀ = W₀.ramificationIndex F from rfl,
     ← card_stabilizer_eq (K := K) (E := F) W₀ hdeg]
   have fwd_comm : ∀ d : MulAction.stabilizer (MulAction.stabilizer (M ≃ₐ[K⟮t⟯] M) W₀) ψ,
-      ∀ f, ((d.1.1 : M ≃ₐ[K⟮t⟯] M) : M ≃+* M) (ψ.1 f) = ψ.1 f := by
+      ∀ f, ((d.val.val : M ≃ₐ[K⟮t⟯] M) : M ≃+* M) (ψ.val f) = ψ.val f := by
     intro d f
-    have h := congrArg (fun e : Emb x t (K := K) => e.1 f) (MulAction.mem_stabilizer_iff.mp d.2)
+    have h := congrArg (fun e : Emb x t (K := K) => e.val f)
+        (MulAction.mem_stabilizer_iff.mp d.property)
     exact h
   let fwd : MulAction.stabilizer (MulAction.stabilizer (M ≃ₐ[K⟮t⟯] M) W₀) ψ →
       MulAction.stabilizer (M ≃ₐ[F] M) W₀ := fun d =>
-    ⟨AlgEquiv.ofRingEquiv (f := ((d.1.1 : M ≃ₐ[K⟮t⟯] M) : M ≃+* M)) (fwd_comm d), by
+    ⟨AlgEquiv.ofCommutes (e := ((d.val.val : M ≃ₐ[K⟮t⟯] M) : M ≃+* M)) (fwd_comm d), by
       rw [MulAction.mem_stabilizer_iff, smul_place_def,
-        show (AlgEquiv.ofRingEquiv (fwd_comm d) : M ≃ₐ[F] M).restrictScalars K =
-          (d.1.1 : M ≃ₐ[K⟮t⟯] M).restrictScalars K from AlgEquiv.ext fun _ => rfl]
-      exact MulAction.mem_stabilizer_iff.mp d.1.2⟩
+        show (AlgEquiv.ofCommutes (e := ((d.val.val : M ≃ₐ[K⟮t⟯] M) : M ≃+* M)) (fwd_comm d) :
+            M ≃ₐ[F] M).restrictScalars K =
+          (d.val.val : M ≃ₐ[K⟮t⟯] M).restrictScalars K from AlgEquiv.ext fun _ => rfl]
+      exact MulAction.mem_stabilizer_iff.mp d.val.property⟩
   let bwd : MulAction.stabilizer (M ≃ₐ[F] M) W₀ →
       MulAction.stabilizer (MulAction.stabilizer (M ≃ₐ[K⟮t⟯] M) W₀) ψ := fun u =>
-    ⟨⟨toGal x t ψ.1 ψ.2 (u.1 : M ≃+* M) (fun f => u.1.commutes f), by
+    ⟨⟨toGal x t ψ.val ψ.property (u.val : M ≃+* M) (fun f => u.val.commutes f), by
       rw [MulAction.mem_stabilizer_iff, smul_place_def,
-        show (toGal x t ψ.1 ψ.2 (u.1 : M ≃+* M) (fun f => u.1.commutes f)).restrictScalars K =
-          u.1.restrictScalars K from AlgEquiv.ext fun _ => rfl]
-      exact MulAction.mem_stabilizer_iff.mp u.2⟩, by
+        show (toGal x t ψ.val ψ.property (u.val : M ≃+*
+            M) (fun f => u.val.commutes f)).restrictScalars K =
+          u.val.restrictScalars K from AlgEquiv.ext fun _ => rfl]
+      exact MulAction.mem_stabilizer_iff.mp u.property⟩, by
       rw [MulAction.mem_stabilizer_iff]
-      exact Subtype.ext (AlgHom.ext fun f => u.1.commutes f)⟩
+      exact Subtype.ext (AlgHom.ext fun f => u.val.commutes f)⟩
   exact Nat.card_congr
     { toFun := fwd
       invFun := bwd
@@ -745,13 +749,13 @@ include hW₀ in
 theorem ord_restrictAlong_eq_card (ψ : F →ₐ[K] M) (hψ : ψ x = t) :
     (W₀.restrictAlong ψ (hint ψ hψ)).ord (x - algebraMap K F j₀) =
       Nat.card {ψ' : Emb x t (K := K) //
-        W₀.restrictAlong ψ'.1 (hint ψ'.1 ψ'.2) = W₀.restrictAlong ψ (hint ψ hψ)} := by
+        W₀.restrictAlong ψ'.val (hint ψ'.val ψ'.property) = W₀.restrictAlong ψ (hint ψ hψ)} := by
   set D := MulAction.stabilizer (M ≃ₐ[K⟮t⟯] M) W₀ with hD
   let ψe : Emb x t (K := K) := ⟨ψ, hψ⟩
   have h1 := Subgroup.card_mul_index (MulAction.stabilizer D ψe)
   rw [MulAction.index_stabilizer] at h1
   have h2 : (MulAction.orbit D ψe).ncard = Nat.card {ψ' : Emb x t (K := K) //
-      W₀.restrictAlong ψ'.1 (hint ψ'.1 ψ'.2) = W₀.restrictAlong ψ (hint ψ hψ)} := by
+      W₀.restrictAlong ψ'.val (hint ψ'.val ψ'.property) = W₀.restrictAlong ψ (hint ψ hψ)} := by
     rw [← setOf_sameClass_eq_orbit x t hint W₀ ψe, ← Nat.card_coe_set_eq]
     rfl
   have h3 := card_stabilizer_emb x t j₀ W₀ hW₀ ψe
@@ -767,7 +771,7 @@ theorem ord_restrictAlong_eq_card (ψ : F →ₐ[K] M) (hψ : ψ x = t) :
   have h6 : (Place.ramificationIndexAlong ψ W₀ : ℤ) * (W₀.restrictAlong ψ (hint ψ hψ)).ord
       (x - algebraMap K F j₀) = (Place.ramificationIndexAlong ψ W₀ : ℤ) *
         Nat.card {ψ' : Emb x t (K := K) //
-          W₀.restrictAlong ψ'.1 (hint ψ'.1 ψ'.2) = W₀.restrictAlong ψ (hint ψ hψ)} := by
+          W₀.restrictAlong ψ'.val (hint ψ'.val ψ'.property) = W₀.restrictAlong ψ (hint ψ hψ)} := by
     rw [← h5, h4, ← hD, ← h1]
     push_cast
     ring
@@ -801,7 +805,8 @@ theorem solution
     (∀ (ψ : F →ₐ[K] M) (hψ : ψ x = t),
         (W₀.restrictAlong ψ (hint ψ hψ)).ord (x - algebraMap K F j₀) =
           Nat.card {ψ' : {ψ' : F →ₐ[K] M // ψ' x = t} //
-            W₀.restrictAlong ψ'.1 (hint ψ'.1 ψ'.2) = W₀.restrictAlong ψ (hint ψ hψ)}) := by
+            W₀.restrictAlong ψ'.val (hint ψ'.val ψ'.property) =
+                W₀.restrictAlong ψ (hint ψ hψ)}) := by
   have := hfin
   have := hgal
   refine ⟨?_, fun ψ hψ => ord_restrictAlong_pos x t j₀ W₀ hW₀ ψ hψ (hint ψ hψ),
@@ -843,7 +848,7 @@ theorem AlgebraicCurve.Place.ord_restrictAlong_eq_natCard_algHom_of_isGalois
     (∀ (ψ : F →ₐ[K] M) (hψ : ψ x = t),
         (W₀.restrictAlong ψ (hint ψ hψ)).ord (x - algebraMap K F j₀) =
           Nat.card {ψ' : {ψ' : F →ₐ[K] M // ψ' x = t} //
-            W₀.restrictAlong ψ'.1 (hint ψ'.1 ψ'.2) = W₀.restrictAlong ψ (hint ψ hψ)}) :=
+            W₀.restrictAlong ψ'.val (hint ψ'.val ψ'.property) = W₀.restrictAlong ψ (hint ψ hψ)}) :=
   solution K x t j₀ ι hι hfin hgal hint W₀ hW₀
 
 end publicSection

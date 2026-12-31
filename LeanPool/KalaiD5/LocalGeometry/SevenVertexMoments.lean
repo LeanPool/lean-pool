@@ -76,8 +76,8 @@ private theorem natCard_rank_succ_apex (h : IsPyramid Y R a) (k : ℕ) :
   rw [Nat.card_congr (e.toEquiv.subtypeEquiv
     (q := fun p : Face R × Bool ↦ p.1.rank = k ∧ p.2 = true) fun G ↦ ?_)]
   · exact Nat.card_congr
-      { toFun := fun p ↦ ⟨p.1.1, p.2.1⟩
-        invFun := fun K ↦ ⟨(K.1, true), K.2, rfl⟩
+      { toFun := fun p ↦ ⟨p.val.1, p.property.1⟩
+        invFun := fun K ↦ ⟨(K.val, true), K.property, rfl⟩
         left_inv := by
           rintro ⟨⟨K, b⟩, hK, hb⟩
           obtain rfl : b = true := hb

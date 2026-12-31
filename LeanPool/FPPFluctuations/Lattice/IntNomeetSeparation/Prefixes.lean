@@ -56,7 +56,7 @@ private theorem int_nomeet_separation_face_bound
     ∃ B : ℝ, 0 < B ∧ ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ+ in atTop,
       ∃ H : Set (Config 1), MeasurableSet H ∧ P H ≤ ENNReal.ofReal ε ∧
         ∀ ω ∉ H, ∀ i j : ℤ, |(i : ℝ)| ≤ (n : ℕ) → |(j : ℝ)| ≤ (n : ℕ) →
-          (μ.1 (pt2 0 1) - κ / 2) * |(j : ℝ) - i| - B * Real.log (2 + (n : ℕ)) ^ 2 ≤
+          (μ.val (pt2 0 1) - κ / 2) * |(j : ℝ) - i| - B * Real.log (2 + (n : ℕ)) ^ 2 ≤
             (passageTime ω (vtx 0 i) (vtx 0 j) : ℝ) := by
   obtain ⟨B, hB, hface⟩ :=
     sc_trim_measure_face_failure_le F hW P hP μ hμ (κ / 2) (by positivity) 1
@@ -66,7 +66,7 @@ private theorem int_nomeet_separation_face_bound
   let H : Set (Config 1) := ⋃ i : ℤ, ⋃ j : ℤ,
     if |(i : ℝ)| ≤ (n : ℕ) ∧ |(j : ℝ)| ≤ (n : ℕ) then
       {ω | (passageTime ω (vtx 0 i) (vtx 0 j) : ℝ) <
-        (μ.1 (pt2 0 1) - κ / 2) * |(j : ℝ) - i| -
+        (μ.val (pt2 0 1) - κ / 2) * |(j : ℝ) - i| -
           B * Real.log (2 + (n : ℕ)) ^ 2}
     else ∅
   refine ⟨H, MeasurableSet.iUnion (fun i => MeasurableSet.iUnion (fun j => ?_)), ?_, ?_⟩
@@ -206,7 +206,7 @@ theorem int_nomeet_ordered_prefixes_of_atom_lt_half_of_inputs
           let N := intNomeetLength n h
           let p := intNomeetTilt μ n t γ
           let K := intNomeetCompetition μ n t γ h ξ M 0 (Icc a b) (Icc d e) Y
-          2 ≤ N ∧ |p| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+          2 ≤ N ∧ |p| ≤ μ.val (pt2 0 1) - 4 * κ ∧
           |p - deriv (slopeCost μ) t| ≤ η ∧
           (∀ i j : ℤ, |(K.F i + p * i) - (K.F j + p * j)| ≤ η * |(i : ℝ) - j|) ∧
           PowOrderedOffers μ κ K.I₁ K.I₂ K.G₁ K.G₂ K.F)
@@ -292,7 +292,7 @@ theorem int_nomeet_ordered_prefixes_of_atom_lt_half_of_inputs
   have hord : PowOrderedOffers μ κ K.I₁ K.I₂ K.G₁ K.G₂ K.F :=
     (hnoffers t γ ξ ht hγ (Icc u v) a b d e hab hbd hde).2.2.2.2
   have hlip (i j : ℤ) (hi : i ∈ K.I₁) (hj : j ∈ K.I₁) :
-      K.G₁ j - K.G₁ i ≤ (μ.1 (pt2 0 1) - κ / 2) * |(j : ℝ) - i| := by
+      K.G₁ j - K.G₁ i ≤ (μ.val (pt2 0 1) - κ / 2) * |(j : ℝ) - i| := by
     rcases hord.2 with ⟨k, l, _, hk, _⟩ | ⟨_, _, _, _, _, _, hg₁, _⟩
     · rw [hk, Finset.mem_singleton] at hi hj
       simp only [hi, hj, sub_self, abs_zero, mul_zero, le_refl]

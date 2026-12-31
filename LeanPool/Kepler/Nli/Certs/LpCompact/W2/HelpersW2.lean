@@ -729,7 +729,8 @@ theorem fold_lpDihBlock_tagged {root : CBox6} {allowLo allowHi : Fin 3 → Prop}
       FoldI evalLpFunI (lpDihBlock k tag acc.length) acc = some (f_dih :: more ++ acc) ∧
       (f_dih :: more).length = (lpDihBlock k tag acc.length).length ∧
       (∀ x, (tBox root).mem x → f_dih x = cycDihY k x) :=
-  Kepler.Nli.LpCompact.CloseW1.fold_lpDihBlock_tagged ⟨hcond.1, hcond.2, hcond.3, hcond.4⟩ k hk tag
+  Kepler.Nli.LpCompact.CloseW1.fold_lpDihBlock_tagged ⟨hcond.coord_pos, hcond.delta_pos,
+      hcond.shift_lo_ok, hcond.shift_hi_ok⟩ k hk tag
     htagLo htagHi acc hinv
 
 theorem fold_mkEulerTaumNodes_tagged {root : CBox6} {allowLo allowHi : Fin 3 → Prop}
@@ -747,7 +748,8 @@ theorem fold_mkEulerTaumNodes_tagged {root : CBox6} {allowLo allowHi : Fin 3 →
     ∃ ff fs, FoldI evalLpFunI (mkEulerTaumNodes aDih c0 cy sig s0 s1 s2 s3) [] = some (ff :: fs) ∧
       (∀ x, (tBox root).mem x → ff x = eulerTaumTarget (qrToQ aDih : ℝ) (qrToQ c0 : ℝ) (fun i =>
         (qrToQ (cy i) : ℝ)) x) :=
-  Kepler.Nli.LpCompact.CloseW1.fold_mkEulerTaumNodes_tagged ⟨hcond.1, hcond.2, hcond.3, hcond.4⟩
+  Kepler.Nli.LpCompact.CloseW1.fold_mkEulerTaumNodes_tagged ⟨hcond.coord_pos, hcond.delta_pos,
+      hcond.shift_lo_ok, hcond.shift_hi_ok⟩
     hu1 hu2 hu3 hea aDih c0 cy sig s0 s1 s2 s3 h0Lo h0Hi h1Lo h1Hi h2Lo h2Hi
 
 theorem spec_eulerTaum_tagged (aDih c0 : QR) (cy : Fin 6 → QR)

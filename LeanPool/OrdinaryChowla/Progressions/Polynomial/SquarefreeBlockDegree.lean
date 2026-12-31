@@ -39,13 +39,13 @@ theorem blockDegree_apply [DecidableEq σ] (π : ι → σ) (a : ι →₀ ℕ) 
 @[simp] theorem blockDegree_zero (π : ι → σ) : blockDegree π 0 = 0 := by
   classical
   ext i
-  simp only [blockDegree_apply, Finsupp.zero_apply, ite_self, Finset.sum_const_zero, Pi.zero_apply]
+  simp only [blockDegree_apply, zero_apply, ite_self, Finset.sum_const_zero, Pi.zero_apply]
 
 theorem blockDegree_add (π : ι → σ) (a b : ι →₀ ℕ) :
     blockDegree π (a + b) = blockDegree π a + blockDegree π b := by
   classical
   ext i
-  simp only [blockDegree_apply, Finsupp.add_apply, Pi.add_apply, ← Finset.sum_add_distrib]
+  simp only [blockDegree_apply, add_apply, Pi.add_apply, ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro j _
   split_ifs <;> simp only [add_zero]

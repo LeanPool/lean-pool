@@ -350,7 +350,7 @@ private theorem helper_hPhiDAlpha_500.{u_1, u_2} :
   intro V E _ _ _ G k e0 phi T C D d alpha gamma phiD hAlphaDelta hAlphaGamma hGammaDelta f
   simp only [phiD, TwoColorComponentSwap]
   by_cases hf : Sum.inr f ∈
-      TwoColorComponent G phi gamma d.1 (Sum.inl (D.v0 d))
+      TwoColorComponent G phi gamma d.val (Sum.inl (D.v0 d))
   · by_cases hfg : phi f = some gamma
     · simp only [hf, ite_eq_left, hfg, Option.some.injEq]
       constructor
@@ -358,7 +358,7 @@ private theorem helper_hPhiDAlpha_500.{u_1, u_2} :
         exact False.elim (hAlphaDelta h.symm)
       · intro h
         exact False.elim (hAlphaGamma h.symm)
-    · by_cases hfd : phi f = some d.1
+    · by_cases hfd : phi f = some d.val
       · simp [hf, hfd, hGammaDelta.symm, hAlphaGamma.symm, hAlphaDelta.symm]
       · simp [hf, hfg, hfd]
   · simp [hf]
@@ -668,7 +668,7 @@ private theorem helper_continuation_675.{u_1, u_2} :
   intro V E _ _ _ _ G k e0 phi T C D d R alpha hAlpha X gamma ug0 ug1 Z y0 phiD XD hXElementary
       hXClosed hXDElementary hXDClosed hug0X hug1X hug01 hy0X hy0Z hy0XD hu1XD hu2XD hug0NotXD
       hf1u1 hf2u2
-  have hAlphaDelta : alpha ≠ d.1 := by
+  have hAlphaDelta : alpha ≠ d.val := by
     exact @helper_hAlphaDelta_420 V E inferInstance inferInstance inferInstance inferInstance G k
         e0 phi T C D d R alpha hAlpha hf1u1 hf2u2
   obtain ⟨fGamma, hfGammaColor, hfGammaEnds⟩ :=
@@ -680,7 +680,7 @@ private theorem helper_continuation_675.{u_1, u_2} :
   have hAlphaGamma : alpha ≠ gamma := by
     exact @helper_hAlphaGamma_439 V E inferInstance inferInstance inferInstance inferInstance G k
         e0 phi T C D d R alpha hAlpha fGamma hfGammaColor hfGammaU1 hfGammaU2
-  have hGammaDelta : gamma ≠ d.1 := by
+  have hGammaDelta : gamma ≠ d.val := by
     intro h
     have hnot : gamma ∉ PresentColors G phi (D.v0 d) := by
       simpa [MissingColors, gamma] using D.gamma_missing_at_v0 d
@@ -694,18 +694,18 @@ private theorem helper_continuation_675.{u_1, u_2} :
   have hAlpha0Gamma : D.alpha0 ≠ gamma := by
     simpa [gamma] using D.alpha0_not_block (D.gammaIndex d)
   have hDeltaBoundary : ∃ f : E,
-      f ∈ BoundaryEdges G X ∧ phi f = some d.1 := by
-    have hdcard : 2 ≤ (BoundaryColorEdges G phi X d.1).card := by
-      have hd := (Finset.mem_filter.mp d.2).2
+      f ∈ BoundaryEdges G X ∧ phi f = some d.val := by
+    have hdcard : 2 ≤ (BoundaryColorEdges G phi X d.val).card := by
+      have hd := (Finset.mem_filter.mp d.property).2
       simpa [DefectiveColor, X] using hd
-    have hdnonempty : (BoundaryColorEdges G phi X d.1).Nonempty :=
+    have hdnonempty : (BoundaryColorEdges G phi X d.val).Nonempty :=
       Finset.card_pos.mp (lt_of_lt_of_le Nat.zero_lt_two hdcard)
     obtain ⟨f, hf⟩ := hdnonempty
     exact ⟨f, (Finset.mem_filter.mp hf).1, (Finset.mem_filter.mp hf).2⟩
   obtain ⟨fDelta, hfDeltaBoundary, hfDeltaColor⟩ := hDeltaBoundary
-  have hDeltaNotMissingY0 : d.1 ∉ MissingColors G phi y0 :=
+  have hDeltaNotMissingY0 : d.val ∉ MissingColors G phi y0 :=
     hXClosed hfDeltaBoundary hy0X hfDeltaColor
-  have hAlpha0Delta : D.alpha0 ≠ d.1 := by
+  have hAlpha0Delta : D.alpha0 ≠ d.val := by
     intro h
     apply hDeltaNotMissingY0
     simpa [y0, h] using D.alpha0_missing_at_y0
@@ -802,7 +802,7 @@ theorem ScheideReplacementMissingDeletedInternal {V E : Type*}
   let ug1 := C.blockVertex (D.gammaIndex d) 1
   let Z := X \ {ug0, ug1}
   let y0 := C.y ⟨0, lt_of_lt_of_le Nat.zero_lt_two C.p_ge_two⟩
-  let phiD := TwoColorComponentSwap G phi gamma d.1 (Sum.inl (D.v0 d))
+  let phiD := TwoColorComponentSwap G phi gamma d.val (Sum.inl (D.v0 d))
   let XD := TreeSequenceVertexSet R.replacementTree
   have hOriginalOrder :=
     ScheideGlobalMaximumOrder G k e0 phi T C.globally_maximum

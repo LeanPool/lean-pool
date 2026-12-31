@@ -46,7 +46,7 @@ theorem sq_add_le_four_mul (a b : ℝ≥0∞) : (a + b) ^ 2 ≤ 4 * (a ^ 2 + b ^
     rcases max_choice a b with h | h <;> rw [h]
     · exact le_add_right le_rfl
     · exact le_add_left le_rfl
-  calc (a + b) ^ 2 ≤ (2 * (a ⊔ b)) ^ 2 := pow_le_pow_left' h1 2
+  calc (a + b) ^ 2 ≤ (2 * (a ⊔ b)) ^ 2 := pow_le_pow_left h1 2
     _ = 4 * (a ⊔ b) ^ 2 := by rw [mul_pow]; norm_num
     _ ≤ 4 * (a ^ 2 + b ^ 2) := mul_le_mul' le_rfl h2
 
@@ -243,7 +243,7 @@ theorem lintegral_sq_iSup_diffusion_lt_top
       ≤ ∫⁻ ω, ((Finset.univ.card : ℝ≥0∞) ^ 2
           * ∑ j : Fin d, (⨆ m, (‖dyadicRunMax (g j) T' m ω‖₊ : ℝ≥0∞)) ^ 2) ∂P :=
         lintegral_mono fun ω => le_trans
-          (pow_le_pow_left' (iSup_dyadicRunMax_sum_le Finset.univ g T' ω) 2)
+          (pow_le_pow_left (iSup_dyadicRunMax_sum_le Finset.univ g T' ω) 2)
           (sq_sum_le_card_sq_mul Finset.univ _)
     _ = (Finset.univ.card : ℝ≥0∞) ^ 2
           * ∑ j : Fin d, ∫⁻ ω, (⨆ m, (‖dyadicRunMax (g j) T' m ω‖₊ : ℝ≥0∞)) ^ 2 ∂P := by
@@ -312,7 +312,7 @@ theorem lintegral_sq_iSup_picardStep_lt_top
     refine lt_of_le_of_lt (lintegral_mono_ae ?_)
       (lintegral_sq_drift_bound_lt_top coeffs X x₀ i hT'.le (hμm i) (hμsq i T' hT'))
     filter_upwards [ae_integrableOn_of_lintegral_sq (P := P) (hμm i) (hμsq i)] with ω hω
-    exact pow_le_pow_left' (iSup_dyadicRunMax_drift_le coeffs X x₀ i hT'.le (hω T')) 2
+    exact pow_le_pow_left (iSup_dyadicRunMax_drift_le coeffs X x₀ i hT'.le (hω T')) 2
   have hBfin : ∫⁻ ω, (⨆ m, (‖dyadicRunMax B T' m ω‖₊ : ℝ≥0∞)) ^ 2 ∂P < ⊤ :=
     lintegral_sq_iSup_diffusion_lt_top W ℱ hℱW coeffs X h_σ_meas h_σ_progMeas h_σ_sq i hT'
   have hCfin : ∫⁻ ω, (⨆ m, (‖dyadicRunMax C T' m ω‖₊ : ℝ≥0∞)) ^ 2 ∂P < ⊤ := by
@@ -324,7 +324,7 @@ theorem lintegral_sq_iSup_picardStep_lt_top
       ≤ ∫⁻ ω, (16 : ℝ≥0∞) * ((⨆ m, (‖dyadicRunMax A T' m ω‖₊ : ℝ≥0∞)) ^ 2
           + (⨆ m, (‖dyadicRunMax B T' m ω‖₊ : ℝ≥0∞)) ^ 2
           + (⨆ m, (‖dyadicRunMax C T' m ω‖₊ : ℝ≥0∞)) ^ 2) ∂P :=
-        lintegral_mono fun ω => le_trans (pow_le_pow_left' (le_trans
+        lintegral_mono fun ω => le_trans (pow_le_pow_left (le_trans
           (iSup_dyadicRunMax_add_le (fun t ω => A t ω + B t ω) C T' ω)
           (add_le_add (iSup_dyadicRunMax_add_le A B T' ω) le_rfl)) 2)
           (sq_add3_le_sixteen_mul _ _ _)

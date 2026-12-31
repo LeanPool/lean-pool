@@ -49,18 +49,20 @@ def IsHeckeOfType.toAlgebraic : AlgHeckeChar E :=
   congr! 1
   simp [← hk ‹_›, div_zpow, zpow_add₀, zpow_sub₀, field, ← mul_zpow, mul_conj', sq]⟩
 
-@[simp] lemma IsHeckeOfType.toAlgebraic_locIdele w x : ((H.toAlgebraic hk).1.1 (locIdele w x)).1 =
-  ψ (locIdele w x) * √w.q ^ (k * (Valued.v x.1).log) := by simp [toAlgebraic,
+@[simp] lemma IsHeckeOfType.toAlgebraic_locIdele w x : ((H.toAlgebraic hk).val.1 (locIdele w x)).val
+    =
+  ψ (locIdele w x) * √w.q ^ (k * (Valued.v x.val).log) := by simp [toAlgebraic,
   norm_locField_eq_q_zpow, sqrt_eq_rpow, zpow_mul', ← rpow_zpow_comm]
 
 variable {n e} (χ : HeckeChar E) (ν : AutChar E)
 
 /-- If the unitary Hecke character χ is z ↦ ∏_w (z_w/|z_w|)^{n_w} at infinity, its finite part
 has type n: open kernel, and inverse to ∏_w (Φ_w x/|Φ_w x|)^{n_w} on E^×. -/
-lemma HeckeChar.isHeckeOfType_finPart (h : ∀ z, χ.1 (.map (.inl ..) z) = ∏ w,
-  (z.1 w / ‖z.1 w‖) ^ n w) : IsHeckeOfType χ.finPart n := ⟨χ.finPart.ker.isOpen_of_mem_nhds
-  ((char_eventually_eq_one _ (χ.1.comp ⟨_, .units_map _ (.prodMk_right
-  _)⟩).2).mono fun _ h ↦ by ext; congrm $h), fun x ↦ by simpa [h, Circle.ext_iff] using! χ.2 (.map
+lemma HeckeChar.isHeckeOfType_finPart (h : ∀ z, χ.val (.map (.inl ..) z) = ∏ w,
+  (z.val w / ‖z.val w‖) ^ n w) : IsHeckeOfType χ.finPart n := ⟨χ.finPart.ker.isOpen_of_mem_nhds
+  ((char_eventually_eq_one _ (χ.val.comp ⟨_, .units_map _ (.prodMk_right
+  _)⟩).continuous_toFun).mono fun _ h ↦ by ext; congrm $h), fun x ↦ by
+  simpa [h, Circle.ext_iff] using! χ.property (.map
   (.inr ..) (principalIdele (K := E) x) * .map (.inl ..) (x.map (.pi _))) (by aesop)⟩
 
 lemma WeilData.charUnramifiedAt_upsilon [SplittingChar E] (v : FinPlace E) : CharUnramifiedAt
@@ -75,8 +77,10 @@ namespace AutChar.HasWeight
 variable {ν S} {ψ : _} [h : ν.HasWeight e ψ] {w} (a : ψ w = 1) (b : ψ (star w) = 1)
 include h
 
-lemma baseChange_apply_inf z : ν.baseChange.1 (.map (.inl ..) z) = ∏ w, (z.1 w / ‖z.1 w‖) ^ (2 • e)
-  w := by erw [h.2] <;> simp [coe_divStar, zpow_mul, ← OneMemClass.one_def]; grind [mul_conj']
+lemma baseChange_apply_inf z : ν.baseChange.val (.map (.inl ..) z) = ∏ w,
+    (z.val w / ‖z.val w‖) ^ (2 • e)
+  w := by
+      erw [h.apply_eq] <;> simp [coe_divStar, zpow_mul, ← OneMemClass.one_def]; grind [mul_conj']
 
 /-- If the character ν of U(1)(𝔸) has weight e and tame part ψ, then the restriction of x ↦
 ν(x/xBar) to the finite ideles of E is the finite part of a Hecke character of type 2e. -/
@@ -98,8 +102,8 @@ lemma charUnramifiedAt : CharUnramifiedAt ν.baseChange.finPart w :=
 lemma atUnif_star : ν.baseChange.atUnif (star w) = (ν.baseChange.atUnif w)⁻¹ := by
   simpa [star_locIdele, (h.charUnramifiedAt b (by rwa [star_star])).apply_locIdele_eq_zpow
     (.map _ _), HeckeChar.atUnif] using
-    (congr($(congr(ν.1 $(Subtype.ext (Prod.ext (star_mul_star ..) (star_mul' ..)).symm)).trans
-    (map_inv ..)).1) : (ν.baseChange.finPart (star _)).1 = ν⁻¹.baseChange.atUnif w)
+    (congr($(congr(ν.val $(Subtype.ext (Prod.ext (star_mul_star ..) (star_mul' ..)).symm)).trans
+    (map_inv ..)).val) : (ν.baseChange.finPart (star _)).val = ν⁻¹.baseChange.atUnif w)
 
 variable [WeilData E] (k j : ℤ)
 
@@ -110,7 +114,7 @@ def toAlgebraic := IsHeckeOfType.toAlgebraic (m := fun σ ↦ j + ite (σ = Φ (
   fun z ↦ by cases k <;> simp [h.baseChange_apply_inf, field, upsilon_eq_prod_mul_of_v_eq 1,
   two_mul, zpow_add₀, zpow_sub₀, (z.isUnit.apply _).ne_zero, prod_pow])
 
-lemma charUnramifiedAt_toAlgebraic : CharUnramifiedAt (h.toAlgebraic k j).1.1 w :=
+lemma charUnramifiedAt_toAlgebraic : CharUnramifiedAt (h.toAlgebraic k j).val.1 w :=
   fun _ _ ↦ by ext; simp [toAlgebraic, h.charUnramifiedAt .., charUnramifiedAt_upsilon .., *]
 
 end AutChar.HasWeight

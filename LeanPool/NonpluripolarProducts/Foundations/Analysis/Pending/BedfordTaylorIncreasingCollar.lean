@@ -381,7 +381,8 @@ theorem incWClaim_of_collar {q : ℕ} (hP : IncPClaim n q) (hC : IncWCollarClaim
   have hsuppΩ (i : t) : tsupport (fun z ↦ ρ i z * χ z) ⊆ (Ω : Set (ComplexModel n)) :=
     (tsupport_mul_subset_right).trans hχΩ
   have hloc (i : t) := tendsto_integral_mul_of_tsupport_subset_ball hP hC hadm hμs hμ hw hG
-    (hRpos i (hχΩ (htK i i.2))) (hRball i (hχΩ (htK i i.2))) (hcont i) (hcpt i) (hsuppB i)
+    (hRpos i (hχΩ (htK i i.property))) (hRball i (hχΩ (htK i i.property))) (hcont i) (hcpt i)
+        (hsuppB i)
   have hsplit (ν : Measure (ComplexModel n)) (f : ComplexModel n → ℝ)
       (hf : IsLocallyBoundedPshOn Ω f) (hν : ∀ K, IsCompact K → K ⊆ Ω → ν K < ⊤) :
       ∫ z, χ z * f z ∂ν = ∑ i : t, ∫ z, ρ i z * χ z * f z ∂ν := by

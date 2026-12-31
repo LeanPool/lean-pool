@@ -37,7 +37,8 @@ variable {α β ι : Type*}
 /-- Suppress a vertex `t₀` of `T` with neighbors `w₁, w₂` by deleting `t₀` and joining `w₁` and
 `w₂` (if distinct) (Graph Minors X, Section 5, proof of (5.1), page 169). -/
 @[expose] def suppressVertex (T : SimpleGraph ι) (t₀ w₁ w₂ : ι) : SimpleGraph ({t₀}ᶜ : Set ι) where
-  Adj a b := a.1 ≠ b.1 ∧ (T.Adj a.1 b.1 ∨ (a.1 = w₁ ∧ b.1 = w₂) ∨ (a.1 = w₂ ∧ b.1 = w₁))
+  Adj a b := a.val ≠ b.val ∧ (T.Adj a.val b.val ∨ (a.val = w₁ ∧ b.val = w₂) ∨ (a.val = w₂ ∧ b.val =
+      w₁))
   symm := ⟨by
     rintro a b ⟨hne, h | ⟨h1, h2⟩ | ⟨h1, h2⟩⟩
     · exact ⟨hne.symm, Or.inl h.symm⟩
@@ -59,7 +60,7 @@ theorem not_adj_of_common_neighbor_in_tree {T : SimpleGraph ι} (hT : T.IsTree)
   have heq : (⟨Walk.cons hadj12 Walk.nil, hp1⟩ : T.Path w₁ w₂) =
       ⟨Walk.cons hadj₁.symm (Walk.cons hadj₂ Walk.nil), hp2⟩ :=
     @Subsingleton.elim _ (hT.isAcyclic.subsingleton_path w₁ w₂) _ _
-  have hlen := congrArg (fun p : T.Path w₁ w₂ ↦ p.1.length) heq
+  have hlen := congrArg (fun p : T.Path w₁ w₂ ↦ p.val.length) heq
   simp at hlen
 
 /-- If `T.neighborSet t₀ = {w₁, w₂}`, then every walk `p : T.Walk u v` with `u ≠ t₀` and `v ≠ t₀`
@@ -70,11 +71,11 @@ theorem exists_walk_suppressVertex {T : SimpleGraph ι} {t₀ w₁ w₂ : ι}
     {u v : ι} (p : T.Walk u v) :
     ∀ (hu : u ≠ t₀) (hv : v ≠ t₀),
       ∃ w : (suppressVertex T t₀ w₁ w₂).Walk ⟨u, hu⟩ ⟨v, hv⟩,
-        ∀ z ∈ w.support, z.1 ∈ p.support := by
+        ∀ z ∈ w.support, z.val ∈ p.support := by
   suffices ∀ (n : ℕ) {u v : ι} (p : T.Walk u v), p.length = n →
       ∀ (hu : u ≠ t₀) (hv : v ≠ t₀),
         ∃ w : (suppressVertex T t₀ w₁ w₂).Walk ⟨u, hu⟩ ⟨v, hv⟩,
-          ∀ z ∈ w.support, z.1 ∈ p.support from
+          ∀ z ∈ w.support, z.val ∈ p.support from
     this p.length p rfl
   intro n
   induction n using Nat.strong_induction_on with
@@ -132,9 +133,9 @@ theorem exists_walk_suppressVertex {T : SimpleGraph ι} {t₀ w₁ w₂ : ι}
 theorem onTreePath_of_suppressVertex {T : SimpleGraph ι} {t₀ w₁ w₂ : ι}
     (hadj_iff : ∀ y, T.Adj t₀ y ↔ y = w₁ ∨ y = w₂)
     {a b c : ({t₀}ᶜ : Set ι)} (hp : OnTreePath (suppressVertex T t₀ w₁ w₂) a b c) :
-    OnTreePath T a.1 b.1 c.1 := by
+    OnTreePath T a.val b.val c.val := by
   intro p _
-  obtain ⟨w, hw⟩ := exists_walk_suppressVertex hadj_iff p a.2 b.2
+  obtain ⟨w, hw⟩ := exists_walk_suppressVertex hadj_iff p a.property b.property
   exact hw c (mem_support_of_onTreePath hp w)
 
 /-- Suppressing a degree-2 vertex `t₀` in a tree `T` with neighbors `w₁, w₂` preserves the degree
@@ -144,13 +145,13 @@ theorem degree_suppressVertex [Fintype ι] {T : SimpleGraph ι} (hT : T.IsTree) 
     [DecidableRel (suppressVertex T t₀ w₁ w₂).Adj] [DecidableRel T.Adj]
     (hadj₁ : T.Adj t₀ w₁) (hadj₂ : T.Adj t₀ w₂) (hw12 : w₁ ≠ w₂)
     (hadj_iff : ∀ y, T.Adj t₀ y ↔ y = w₁ ∨ y = w₂) (x : ({t₀}ᶜ : Set ι)) :
-    (suppressVertex T t₀ w₁ w₂).degree x = T.degree x.1 := by
+    (suppressVertex T t₀ w₁ w₂).degree x = T.degree x.val := by
   classical
   let T' := suppressVertex T t₀ w₁ w₂
   have hnot_adj12 : ¬ T.Adj w₁ w₂ := not_adj_of_common_neighbor_in_tree hT hadj₁ hadj₂ hw12
   rw [← ncard_neighborSet, ← ncard_neighborSet]
-  let g : ({t₀}ᶜ : Set ι) → ι := fun y ↦ if T.Adj x.1 y.1 then y.1 else t₀
-  have hbij : Set.BijOn g (T'.neighborSet x) (T.neighborSet x.1) := by
+  let g : ({t₀}ᶜ : Set ι) → ι := fun y ↦ if T.Adj x.val y.val then y.val else t₀
+  have hbij : Set.BijOn g (T'.neighborSet x) (T.neighborSet x.val) := by
     refine ⟨?_, ?_, ?_⟩
     · intro y hy
       dsimp only [g]
@@ -164,8 +165,8 @@ theorem degree_suppressVertex [Fintype ι] {T : SimpleGraph ι} (hT : T.IsTree) 
       dsimp only [g] at heq
       split_ifs at heq with h1 h2 h2
       · exact Subtype.ext heq
-      · exact (y₁.2 heq).elim
-      · exact (y₂.2 heq.symm).elim
+      · exact (y₁.property heq).elim
+      · exact (y₂.property heq.symm).elim
       · rcases hy₁.2 with h1' | ⟨hxw₁, hy₁w₂⟩ | ⟨hxw₂, hy₁w₁⟩
         · exact (h1 h1').elim
         · rcases hy₂.2 with h2' | ⟨_, hy₂w₂⟩ | ⟨hxw₂, _⟩
@@ -177,19 +178,19 @@ theorem degree_suppressVertex [Fintype ι] {T : SimpleGraph ι} (hT : T.IsTree) 
           · exact (hw12 (hxw₁.symm.trans hxw₂)).elim
           · exact Subtype.ext (hy₁w₁.trans hy₂w₁.symm)
     · intro z hz
-      have hxz : T.Adj x.1 z := hz
+      have hxz : T.Adj x.val z := hz
       by_cases hzt₀ : z = t₀
       · subst hzt₀
-        rcases (hadj_iff x.1).1 hxz.symm with hxw₁ | hxw₂
-        · refine ⟨⟨w₂, hadj₂.ne.symm⟩, ⟨by change x.1 ≠ w₂; rw [hxw₁]; exact hw12,
+        rcases (hadj_iff x.val).1 hxz.symm with hxw₁ | hxw₂
+        · refine ⟨⟨w₂, hadj₂.ne.symm⟩, ⟨by change x.val ≠ w₂; rw [hxw₁]; exact hw12,
             Or.inr (Or.inl ⟨hxw₁, rfl⟩)⟩, ?_⟩
           dsimp only [g]
-          have hnot : ¬ T.Adj x.1 w₂ := by rwa [hxw₁]
+          have hnot : ¬ T.Adj x.val w₂ := by rwa [hxw₁]
           exact ite_eq_right_iff.2 fun h ↦ (hnot h).elim
-        · refine ⟨⟨w₁, hadj₁.ne.symm⟩, ⟨by change x.1 ≠ w₁; rw [hxw₂]; exact hw12.symm,
+        · refine ⟨⟨w₁, hadj₁.ne.symm⟩, ⟨by change x.val ≠ w₁; rw [hxw₂]; exact hw12.symm,
             Or.inr (Or.inr ⟨hxw₂, rfl⟩)⟩, ?_⟩
           dsimp only [g]
-          have hnot : ¬ T.Adj x.1 w₁ := by
+          have hnot : ¬ T.Adj x.val w₁ := by
             rw [hxw₂]
             exact fun h ↦ hnot_adj12 h.symm
           exact ite_eq_right_iff.2 fun h ↦ (hnot h).elim
@@ -210,8 +211,8 @@ theorem isTree_suppressVertex [Finite ι] {T : SimpleGraph ι} (hT : T.IsTree) {
   have hconn : T'.Connected := by
     have : Nonempty ({t₀}ᶜ : Set ι) := ⟨⟨w₁, hadj₁.ne.symm⟩⟩
     refine Connected.mk fun a b ↦ ?_
-    obtain ⟨p⟩ := hT.connected a.1 b.1
-    obtain ⟨w, _⟩ := exists_walk_suppressVertex hadj_iff p a.2 b.2
+    obtain ⟨p⟩ := hT.connected a.val b.val
+    obtain ⟨w, _⟩ := exists_walk_suppressVertex hadj_iff p a.property b.property
     exact ⟨w⟩
   have hdeg_t₀ : T.degree t₀ = 2 := by
     rw [← ncard_neighborSet]
@@ -222,12 +223,12 @@ theorem isTree_suppressVertex [Finite ι] {T : SimpleGraph ι} (hT : T.IsTree) {
   have hsum_compl : ∑ x : ({t₀}ᶜ : Set ι), T'.degree x =
       ∑ x ∈ Finset.univ.erase t₀, T.degree x := by
     have h1 : ∑ x : ({t₀}ᶜ : Set ι), T'.degree x =
-        ∑ x : ({t₀}ᶜ : Set ι), T.degree x.1 :=
+        ∑ x : ({t₀}ᶜ : Set ι), T.degree x.val :=
       Finset.sum_congr rfl fun x _ ↦ degree_suppressVertex hT hadj₁ hadj₂ hw12 hadj_iff x
     rw [h1]
-    refine Finset.sum_bij (fun (x : ({t₀}ᶜ : Set ι)) _ ↦ x.1) ?_ ?_ ?_ ?_
+    refine Finset.sum_bij (fun (x : ({t₀}ᶜ : Set ι)) _ ↦ x.val) ?_ ?_ ?_ ?_
     · intro x _
-      exact Finset.mem_erase.2 ⟨x.2, Finset.mem_univ _⟩
+      exact Finset.mem_erase.2 ⟨x.property, Finset.mem_univ _⟩
     · intro x₁ _ x₂ _ h
       exact Subtype.ext h
     · intro y hy
@@ -266,8 +267,8 @@ theorem suppressVertex_isTreeDecomposition [Fintype ι] {G : Hypergraph α β}
     (hadj₁ : T.Adj t₀ w₁) (hadj₂ : T.Adj t₀ w₂) (hw12 : w₁ ≠ w₂)
     (hadj_iff : ∀ y, T.Adj t₀ y ↔ y = w₁ ∨ y = w₂)
     (hc1 : ∀ e ∈ G.edgeSet, ∃ t ∈ leafSet T, τ t = edgeHypergraph G e) :
-    IsTreeDecomposition G (suppressVertex T t₀ w₁ w₂) (fun x ↦ τ x.1) ∧
-      treeDecompWidthPlusOne (fun (x : ({t₀}ᶜ : Set ι)) ↦ τ x.1) ≤ treeDecompWidthPlusOne τ := by
+    IsTreeDecomposition G (suppressVertex T t₀ w₁ w₂) (fun x ↦ τ x.val) ∧
+      treeDecompWidthPlusOne (fun (x : ({t₀}ᶜ : Set ι)) ↦ τ x.val) ≤ treeDecompWidthPlusOne τ := by
   have ht₀_not_leaf : t₀ ∉ leafSet T := by
     classical
     unfold leafSet IsLeaf
@@ -275,7 +276,7 @@ theorem suppressVertex_isTreeDecomposition [Fintype ι] {G : Hypergraph α β}
     have hset : T.neighborSet t₀ = {w₁, w₂} := by ext y; exact hadj_iff y
     rw [hset, Set.ncard_pair hw12]
     omega
-  have hc1' : ∀ e ∈ G.edgeSet, ∃ x : ({t₀}ᶜ : Set ι), τ x.1 = edgeHypergraph G e := by
+  have hc1' : ∀ e ∈ G.edgeSet, ∃ x : ({t₀}ᶜ : Set ι), τ x.val = edgeHypergraph G e := by
     intro e heG
     obtain ⟨t, ht_leaf, hτ_t⟩ := hc1 e heG
     have ht_ne : t ≠ t₀ := fun h ↦ ht₀_not_leaf (h ▸ ht_leaf)
@@ -283,12 +284,12 @@ theorem suppressVertex_isTreeDecomposition [Fintype ι] {G : Hypergraph α β}
   have hT' : (suppressVertex T t₀ w₁ w₂).IsTree :=
     isTree_suppressVertex h.isTree hadj₁ hadj₂ hw12 hadj_iff
   have : Nonempty ({t₀}ᶜ : Set ι) := hT'.connected.nonempty
-  refine ⟨⟨hT', fun x ↦ h.le x.1, ?_, ?_, ?_⟩, ?_⟩
+  refine ⟨⟨hT', fun x ↦ h.le x.val, ?_, ?_, ?_⟩, ?_⟩
   · ext x
     · simp only [Hypergraph.biUnion, Finset.mem_univ, Set.iUnion_true, Set.mem_iUnion]
       constructor
       · rintro ⟨a, hx⟩
-        exact (h.le a.1).vertexSet_subset hx
+        exact (h.le a.val).vertexSet_subset hx
       · intro hxG
         obtain ⟨e, hinc⟩ := hno_iso x hxG
         obtain ⟨a, hτ_a⟩ := hc1' e (G.edge_mem_of_inc hinc)
@@ -298,7 +299,7 @@ theorem suppressVertex_isTreeDecomposition [Fintype ι] {G : Hypergraph α β}
     · simp only [Hypergraph.biUnion, Finset.mem_univ, Set.iUnion_true, Set.mem_iUnion]
       constructor
       · rintro ⟨a, hx⟩
-        exact (h.le a.1).edgeSet_subset hx
+        exact (h.le a.val).edgeSet_subset hx
       · intro heG
         obtain ⟨a, hτ_a⟩ := hc1' x heG
         refine ⟨a, ?_⟩
@@ -307,7 +308,7 @@ theorem suppressVertex_isTreeDecomposition [Fintype ι] {G : Hypergraph α β}
     · simp only [Hypergraph.biUnion, Finset.mem_univ, true_and]
       constructor
       · rintro ⟨a, hinc⟩
-        exact inc_of_le (h.le a.1) hinc
+        exact inc_of_le (h.le a.val) hinc
       · intro hincG
         obtain ⟨a, hτ_a⟩ := hc1' x (G.edge_mem_of_inc hincG)
         refine ⟨a, ?_⟩
@@ -319,14 +320,14 @@ theorem suppressVertex_isTreeDecomposition [Fintype ι] {G : Hypergraph α β}
     exact h.inter_le (onTreePath_of_suppressVertex hadj_iff hp)
   · rw [treeDecompWidthPlusOne_le_iff]
     intro x
-    exact ncard_vertexSet_le_treeDecompWidthPlusOne τ x.1
+    exact ncard_vertexSet_le_treeDecompWidthPlusOne τ x.val
 
 /-- Leaves of `suppressVertex T t₀ w₁ w₂` are exactly `{x : {t₀}ᶜ | x.1 ∈ leafSet T}`. -/
 theorem mem_leafSet_suppressVertex_iff [Fintype ι] {T : SimpleGraph ι} (hT : T.IsTree)
     {t₀ w₁ w₂ : ι} [Fintype ({t₀}ᶜ : Set ι)]
     (hadj₁ : T.Adj t₀ w₁) (hadj₂ : T.Adj t₀ w₂) (hw12 : w₁ ≠ w₂)
     (hadj_iff : ∀ y, T.Adj t₀ y ↔ y = w₁ ∨ y = w₂) (x : ({t₀}ᶜ : Set ι)) :
-    x ∈ leafSet (suppressVertex T t₀ w₁ w₂) ↔ x.1 ∈ leafSet T := by
+    x ∈ leafSet (suppressVertex T t₀ w₁ w₂) ↔ x.val ∈ leafSet T := by
   classical
   unfold leafSet IsLeaf
   rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq,
@@ -381,7 +382,7 @@ theorem exists_ternary_treeDecomposition [Fintype ι] {G : Hypergraph α β}
           omega
         let S : Set ι₀ := {t₀}ᶜ
         let T₁ := suppressVertex T₀ t₀ w₁ w₂
-        let τ₁ : S → Hypergraph α β := fun x ↦ τ₀ x.1
+        let τ₁ : S → Hypergraph α β := fun x ↦ τ₀ x.val
         obtain ⟨h₁, hw₁⟩ :=
           suppressVertex_isTreeDecomposition hno_iso h₀ hadj₁ hadj₂ hw12 hadj_iff h1
         have hleaf_iff :=
@@ -393,11 +394,11 @@ theorem exists_ternary_treeDecomposition [Fintype ι] {G : Hypergraph α β}
           exact ⟨⟨t, ht_ne⟩, (hleaf_iff ⟨t, ht_ne⟩).2 ht_leaf, hτ_t⟩
         have h2' : ∀ x ∈ leafSet T₁, ∃ e ∈ G.edgeSet, τ₁ x = edgeHypergraph G e := by
           intro x hx_leaf
-          exact h2 x.1 ((hleaf_iff x).1 hx_leaf)
+          exact h2 x.val ((hleaf_iff x).1 hx_leaf)
         have hd3' : ∀ x : S, T₁.degree x ≤ 3 := by
           intro x
           rw [degree_suppressVertex h₀.isTree hadj₁ hadj₂ hw12 hadj_iff x]
-          exact hd3 x.1
+          exact hd3 x.val
         have hlt : Fintype.card S < n := by
           rw [← hcard]
           exact Fintype.card_lt_of_injective_of_notMem Subtype.val Subtype.val_injective

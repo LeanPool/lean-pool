@@ -144,16 +144,16 @@ theorem continuousAt_quadraticHilbertTruncation_radius
 theorem continuous_quadraticHilbertTruncation_positiveRadii
     (lam : ℝ) {f : ℝ → ℂ} (hf : Integrable f) (x : ℝ) :
     Continuous (fun ε : {ε : ℝ // 0 < ε} ↦
-      quadraticHilbertTrunc lam ε.1 f x) := by
+      quadraticHilbertTrunc lam ε.val f x) := by
   rw [continuous_iff_continuousAt]
   intro ε
   exact (continuousAt_quadraticHilbertTruncation_radius
-    lam ε.2 hf x).comp continuousAt_subtype_val
+    lam ε.property hf x).comp continuousAt_subtypeVal
 
 theorem continuous_enorm_quadraticHilbertTruncation_positiveRadii
     (lam : ℝ) {f : ℝ → ℂ} (hf : Integrable f) (x : ℝ) :
     Continuous (fun ε : {ε : ℝ // 0 < ε} ↦
-      ‖quadraticHilbertTrunc lam ε.1 f x‖ₑ) :=
+      ‖quadraticHilbertTrunc lam ε.val f x‖ₑ) :=
   (continuous_quadraticHilbertTruncation_positiveRadii lam hf x).eNorm
 
 /-- A fixed countable dense family of positive truncation radii. -/
@@ -170,7 +170,7 @@ theorem dense_densePositiveRadii : Dense densePositiveRadii :=
 radii. -/
 def countableQuadraticHilbertMaximalTruncation
     (lam : ℝ) (f : ℝ → ℂ) (x : ℝ) : ENNReal :=
-  ⨆ ε : densePositiveRadii, ‖quadraticHilbertTrunc lam ε.1.1 f x‖ₑ
+  ⨆ ε : densePositiveRadii, ‖quadraticHilbertTrunc lam ε.val.val f x‖ₑ
 
 theorem countableQuadraticHilbertMaximalTruncation_eq
     (lam : ℝ) {f : ℝ → ℂ} (hf : Integrable f) (x : ℝ) :
@@ -196,7 +196,7 @@ theorem measurable_countableQuadraticHilbertMaximalTruncation
   let _ := countable_densePositiveRadii.toEncodable
   apply Measurable.iSup
   intro ε
-  exact (measurable_quadraticHilbertTrunc lam ε.1.1 hf).eNorm
+  exact (measurable_quadraticHilbertTrunc lam ε.val.val hf).eNorm
 
 /-- The genuine supremum over every positive real truncation radius is
 measurable for any measurable integrable input. -/

@@ -34,14 +34,14 @@ variable {Y : Type u} {S : Type v} [TopologicalSpace Y] [TopologicalSpace S]
 theorem exists_homeo_preimage [CompactSpace Y] [T2Space S] {f : Y → S} (hf : Continuous f)
   (hs : Function.Surjective f)
     {K : Set S} (hK : IsClosed K) (hi : InjOn f (f ⁻¹' K)) :
-    ∃ k : f ⁻¹' K ≃ₜ K, ∀ p, (k p).1 = f p.1 := by
+    ∃ k : f ⁻¹' K ≃ₜ K, ∀ p, (k p).val = f p.val := by
   have : CompactSpace (f ⁻¹' K) := isCompact_iff_compactSpace.mp (hK.preimage hf).isCompact
-  let m : f ⁻¹' K → K := fun p => ⟨f p.1, p.2⟩
-  have hmc : Continuous m := Continuous.subtype_mk (hf.comp continuous_subtype_val) _
+  let m : f ⁻¹' K → K := fun p => ⟨f p.val, p.property⟩
+  have hmc : Continuous m := Continuous.subtype_mk (hf.comp continuous_subtypeVal) _
   have hmb : Function.Bijective m := by
     constructor
     · intro p p' he
-      exact Subtype.ext (hi p.2 p'.2 (congrArg Subtype.val he))
+      exact Subtype.ext (hi p.property p'.property (congrArg Subtype.val he))
     · rintro ⟨s, hs'⟩
       obtain ⟨p, rfl⟩ := hs s
       exact ⟨⟨p, hs'⟩, rfl⟩
@@ -58,17 +58,17 @@ theorem isPathConnected_preimage_iff [CompactSpace Y] [T2Space S] {f : Y → S} 
     rwa [image_preimage_eq _ hs] at h1
   · intro h
     obtain ⟨k, hk⟩ := exists_homeo_preimage hf hs hK hi
-    have hAe : f ⁻¹' A = (fun x => (k.symm x).1) '' ((↑) ⁻¹' A : Set K) := by
+    have hAe : f ⁻¹' A = (fun x => (k.symm x).val) '' ((↑) ⁻¹' A : Set K) := by
       ext y
       constructor
       · intro hy
         refine ⟨⟨f y, hA hy⟩, hy, ?_⟩
         have h2 : k ⟨y, hA hy⟩ = ⟨f y, hA hy⟩ := Subtype.ext (hk _)
         rw [← h2]
-        change (k.symm (k _)).1 = y
+        change (k.symm (k _)).val = y
         rw [k.symm_apply_apply]
       · rintro ⟨x, hx, rfl⟩
-        change f (k.symm x).1 ∈ A
+        change f (k.symm x).val ∈ A
         rw [← hk, k.apply_symm_apply]
         exact hx
     rw [hAe]
@@ -76,7 +76,7 @@ theorem isPathConnected_preimage_iff [CompactSpace Y] [T2Space S] {f : Y → S} 
       rw [Topology.IsInducing.subtypeVal.isPathConnected_iff, image_preimage_eq_of_subset
         (by simpa using hA)]
       exact h
-    exact h3.image (continuous_subtype_val.comp k.symm.continuous)
+    exact h3.image (continuous_subtypeVal.comp k.symm.continuous)
 
 theorem arcComponentsIn_preimage [CompactSpace Y] [T2Space S] {f : Y → S} (hf : Continuous f)
   (hs : Function.Surjective f)
@@ -132,10 +132,10 @@ theorem closure_preimage_of_injOn [CompactSpace Y] [T2Space S] {f : Y → S} (hf
     rw [Topology.IsInducing.subtypeVal.closure_eq_preimage_closure_image]
     change f y ∈ closure ((↑) '' ((↑) ⁻¹' C : Set (closure C)))
     rwa [image_preimage_eq_of_subset (by simpa using subset_closure)]
-  have hg : Continuous fun x : closure C => (k.symm x).1 := continuous_subtype_val.comp
+  have hg : Continuous fun x : closure C => (k.symm x).val := continuous_subtypeVal.comp
     k.symm.continuous
   have h1 := map_mem_closure hg hx (t := f ⁻¹' C) fun x hx' => by
-    change f (k.symm x).1 ∈ C
+    change f (k.symm x).val ∈ C
     rw [← hk, k.apply_symm_apply]
     exact hx'
   have h2 : k.symm ⟨f y, hy⟩ = ⟨y, hy⟩ := by
@@ -161,21 +161,21 @@ def pullDrawing [CompactSpace Y] [T2Space S] (G₁ : Drawing S) {f : Y → S} (h
     have hic : InjOn f (f ⁻¹' closure C) := hi.mono (preimage_mono hCU)
     rw [closure_preimage_of_injOn hf hs hic, ← preimage_inter]
     obtain ⟨k, hk⟩ := exists_homeo_preimage hf hs isClosed_closure hic
-    have hlift : ∀ q : closure C, f (k.symm q).1 = q.1 := fun q => by
+    have hlift : ∀ q : closure C, f (k.symm q).val = q.val := fun q => by
       rw [← hk, k.apply_symm_apply]
     rcases G₁.edge_cond C hC with ⟨u, v, huv, hcap, l, h0, h1⟩ | ⟨u, hcap, ⟨l⟩⟩
     · left
-      refine ⟨(k.symm (l 0)).1, (k.symm (l 1)).1, ?_, ?_, l.trans k.symm, rfl, rfl⟩
+      refine ⟨(k.symm (l 0)).val, (k.symm (l 1)).val, ?_, ?_, l.trans k.symm, rfl, rfl⟩
       · intro h
         have h2 := congrArg f h
         rw [hlift, hlift, h0, h1] at h2
         exact huv h2
       · rw [hcap]
         ext y
-        have hu : (k.symm (l 0)).1 ∈ f ⁻¹' closure C := (k.symm (l 0)).2
-        have hv : (k.symm (l 1)).1 ∈ f ⁻¹' closure C := (k.symm (l 1)).2
-        have hucl : f (k.symm (l 0)).1 = u := by rw [hlift, h0]
-        have hvcl : f (k.symm (l 1)).1 = v := by rw [hlift, h1]
+        have hu : (k.symm (l 0)).val ∈ f ⁻¹' closure C := (k.symm (l 0)).property
+        have hv : (k.symm (l 1)).val ∈ f ⁻¹' closure C := (k.symm (l 1)).property
+        have hucl : f (k.symm (l 0)).val = u := by rw [hlift, h0]
+        have hvcl : f (k.symm (l 1)).val = v := by rw [hlift, h1]
         have hmem : ∀ z, z ∈ closure C ∩ G₁.V ↔ z = u ∨ z = v := fun z => by rw [hcap]; simp
         simp only [mem_preimage, mem_insert_iff, mem_singleton_iff]
         constructor

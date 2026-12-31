@@ -248,9 +248,9 @@ private theorem cubeEuclideanNegativeWspSmoothDualENorm_le_smul_add
         cubeEuclideanNegativeWspSmoothDualENorm Q s p H := by
           gcongr
           · exact le_iSup (fun u : CubeEuclideanWspSmoothUnitTest Q s p.conjugate =>
-              ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing F u.1|) ⟨h, hh⟩
+              ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing F u.val|) ⟨h, hh⟩
           · exact le_iSup (fun u : CubeEuclideanWspSmoothUnitTest Q s p.conjugate =>
-              ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing H u.1|) ⟨h, hh⟩
+              ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing H u.val|) ⟨h, hh⟩
 
 /-- The adjoint solve turns the smooth-dual gradient difference into the
 smooth-dual root flux defect, with a cube-uniform CZ constant. -/
@@ -274,7 +274,7 @@ private theorem exists_centeredCube_gradient_negativeDual_le_rootDefect
   change ENNReal.ofReal sigma0 * (⨆ h :
       CubeEuclideanWspSmoothUnitTest (originCube d m) s p.conjugate,
       ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing
-        (centeredCubeGradientDifferenceL2Field m u v) h.1|) ≤ _
+        (centeredCubeGradientDifferenceL2Field m u v) h.val|) ≤ _
   rw [ENNReal.mul_iSup]
   apply iSup_le
   rintro ⟨h, hh⟩
@@ -345,7 +345,7 @@ theorem exists_centeredCubeFluxComparison_cz
           centeredCubeFluxComparisonSmoothDualLHS
               m a sigma0 u v s p ≤
             C * ENNReal.ofReal
-                (Real.rpow 3 (s.1 * (((m - n : ℤ) : ℝ)))) *
+                (Real.rpow 3 (s.val * (((m - n : ℤ) : ℝ)))) *
               centeredCubeLocalFluxDefectSmoothDualLpAverage
                 m n hnm a sigma0 u s p := by
   let : NeZero d := ⟨by omega⟩
@@ -394,12 +394,12 @@ theorem exists_centeredCubeFluxComparison_cz
           cubeEuclideanNegativeWspSmoothDualENorm (originCube d m) s p
             (centeredCubeRootFluxDefectL2Field m a sigma0 u) := by ring
     _ ≤ (2 * Ccz + 1) *
-          (ENNReal.ofReal (Real.rpow 3 (s.1 * (((m - n : ℤ) : ℝ)))) *
+          (ENNReal.ofReal (Real.rpow 3 (s.val * (((m - n : ℤ) : ℝ)))) *
             centeredCubeLocalFluxDefectSmoothDualLpAverage
               m n hnm a sigma0 u s p) := by
           exact mul_le_mul_of_nonneg_left hlocal (zero_le)
     _ = (2 * Ccz + 1) * ENNReal.ofReal
-          (Real.rpow 3 (s.1 * (((m - n : ℤ) : ℝ)))) *
+          (Real.rpow 3 (s.val * (((m - n : ℤ) : ℝ)))) *
         centeredCubeLocalFluxDefectSmoothDualLpAverage
           m n hnm a sigma0 u s p := by ac_rfl
 

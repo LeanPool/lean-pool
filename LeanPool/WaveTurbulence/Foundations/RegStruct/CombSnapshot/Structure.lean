@@ -140,21 +140,21 @@ theorem eq_zero_of_leaves_zero {V : Type*} [AddCommGroup V] (δ : GNode tree →
     (hδ : ∀ b : GBranch tree, δ b.toNode = δ (b.child 0) - δ (b.child 1) + δ (b.child 2))
     (a : GNode tree) (ha : ∀ ℓ : GLeaf tree, a.IsDesc ℓ.toNode → δ ℓ.toNode = 0) : δ a = 0 := by
   classical
-  set B := (Finset.univ : Finset (GNode tree)).sup fun a => a.1.2.length with hB
-  have hle : ∀ a : GNode tree, a.1.2.length ≤ B := fun a =>
-    Finset.le_sup (f := fun a : GNode tree => a.1.2.length) (Finset.mem_univ a)
-  induction hm : B - a.1.2.length using Nat.strong_induction_on generalizing a with
+  set B := (Finset.univ : Finset (GNode tree)).sup fun a => a.val.2.length with hB
+  have hle : ∀ a : GNode tree, a.val.2.length ≤ B := fun a =>
+    Finset.le_sup (f := fun a : GNode tree => a.val.2.length) (Finset.mem_univ a)
+  induction hm : B - a.val.2.length using Nat.strong_induction_on generalizing a with
   | _ m ih =>
-    rcases (TreePath.mem_nodes_iff _ _).1 a.2 with hl | hb
-    · exact ha ⟨a.1, hl⟩ (GNode.isDesc_refl a)
-    · let b : GBranch tree := ⟨a.1, hb⟩
+    rcases (TreePath.mem_nodes_iff _ _).1 a.property with hl | hb
+    · exact ha ⟨a.val, hl⟩ (GNode.isDesc_refl a)
+    · let b : GBranch tree := ⟨a.val, hb⟩
       have hab : b.toNode = a := rfl
       rw [← hab, hδ b]
       have hc : ∀ i, δ (b.child i) = 0 := by
         intro i
-        have hlen : (b.child i).1.2.length = a.1.2.length + 1 := by
+        have hlen : (b.child i).val.2.length = a.val.2.length + 1 := by
           simp [GBranch.child, b]
-        refine ih (B - (b.child i).1.2.length) ?_ (b.child i) (fun ℓ hℓ => ha ℓ ?_) rfl
+        refine ih (B - (b.child i).val.2.length) ?_ (b.child i) (fun ℓ hℓ => ha ℓ ?_) rfl
         · have := hle (b.child i)
           omega
         · exact GNode.IsDesc.trans (GBranch.isDesc_child b i) hℓ
@@ -164,42 +164,43 @@ theorem eq_zero_of_leaves_zero {V : Type*} [AddCommGroup V] (δ : GNode tree →
 /-- A leaf has no strict descendants. -/
 theorem GLeaf.eq_of_isDesc {a ℓ : GLeaf tree} (h : a.toNode.IsDesc ℓ.toNode) : a = ℓ := by
   obtain ⟨hj, r, hr⟩ := h
-  have hj' : a.1.1 = ℓ.1.1 := hj
-  have hr' : a.1.2 ++ r = ℓ.1.2 := hr
+  have hj' : a.val.1 = ℓ.val.1 := hj
+  have hr' : a.val.2 ++ r = ℓ.val.2 := hr
   rcases r with _ | ⟨i, r⟩
   · rw [List.append_nil] at hr'
     exact Subtype.ext (Prod.ext hj' hr')
   · exfalso
-    have hn : a.1.2 ++ [i] ∈ (tree a.1.1).nodes := by
-      refine TreePath.mem_nodes_of_prefix _ (q := ℓ.1.2) ?_ ⟨r, ?_⟩
+    have hn : a.val.2 ++ [i] ∈ (tree a.val.1).nodes := by
+      refine TreePath.mem_nodes_of_prefix _ (q := ℓ.val.2) ?_ ⟨r, ?_⟩
       · rw [hj']
-        exact TTree.leaves_subset_nodes _ ℓ.2
+        exact TTree.leaves_subset_nodes _ ℓ.property
       · rw [← hr']
         simp
-    exact TreePath.not_mem_branching_of_mem_leaves _ a.2 (TreePath.branching_of_append_mem _ hn)
+    exact TreePath.not_mem_branching_of_mem_leaves _ a.property (TreePath.branching_of_append_mem _
+        hn)
 
 /-- A leaf below a branching node lies below one of its children. -/
 theorem GBranch.exists_child_isDesc (b : GBranch tree) {ℓ : GLeaf tree}
     (h : b.toNode.IsDesc ℓ.toNode) : ∃ i, (b.child i).IsDesc ℓ.toNode := by
   obtain ⟨hj, r, hr⟩ := h
-  have hj' : b.1.1 = ℓ.1.1 := hj
-  have hr' : b.1.2 ++ r = ℓ.1.2 := hr
+  have hj' : b.val.1 = ℓ.val.1 := hj
+  have hr' : b.val.2 ++ r = ℓ.val.2 := hr
   rcases r with _ | ⟨i, r⟩
   · exfalso
     rw [List.append_nil] at hr'
-    have hℓ := ℓ.2
+    have hℓ := ℓ.property
     rw [← hj', ← hr'] at hℓ
-    exact TreePath.not_mem_branching_of_mem_leaves _ hℓ b.2
+    exact TreePath.not_mem_branching_of_mem_leaves _ hℓ b.property
   · refine ⟨i, hj', r, ?_⟩
-    change b.1.2 ++ [i] ++ r = ℓ.1.2
+    change b.val.2 ++ [i] ++ r = ℓ.val.2
     rw [← hr']
     simp
 
 /-- The children of a branching node have no common descendant. -/
 theorem GBranch.eq_of_isDesc_child (b : GBranch tree) {i j : Fin 3} {a : GNode tree}
     (hi : (b.child i).IsDesc a) (hj : (b.child j).IsDesc a) : i = j := by
-  have hi' : b.1.2 ++ [i] <+: a.1.2 := hi.2
-  have hj' : b.1.2 ++ [j] <+: a.1.2 := hj.2
+  have hi' : b.val.2 ++ [i] <+: a.val.2 := hi.2
+  have hj' : b.val.2 ++ [j] <+: a.val.2 := hj.2
   have h := (List.prefix_of_prefix_length_le hi' hj' (by simp)).eq_of_length (by simp)
   simpa using h
 
@@ -223,9 +224,9 @@ theorem GBranch.sum_leavesBelow {M : Type*} [AddCommMonoid M] (b : GBranch tree)
 
 /-- The signs of the children of a node of sign `ζ` are `(ζ, -ζ, ζ)`. -/
 theorem nodeSign_child (sig : Fin w → ℤˣ) (b : GBranch tree) :
-    nodeSign sig (b.child 0).1 = nodeSign sig b.1 ∧
-      nodeSign sig (b.child 1).1 = -nodeSign sig b.1 ∧
-      nodeSign sig (b.child 2).1 = nodeSign sig b.1 := by
+    nodeSign sig (b.child 0).val = nodeSign sig b.val ∧
+      nodeSign sig (b.child 1).val = -nodeSign sig b.val ∧
+      nodeSign sig (b.child 2).val = nodeSign sig b.val := by
   simp [nodeSign, TTree.pathSign, GBranch.child, List.count_append, pow_succ]
 
 /-- **The sum rule** (T L640–L642: `ζ_𝔫 k_𝔫 = ∑_{ℓ ≤ 𝔫} ζ_ℓ k_ℓ`): for a branching-consistent
@@ -234,29 +235,29 @@ values at the leaves below it. -/
 theorem sum_rule {V : Type*} [AddCommGroup V] (sig : Fin w → ℤˣ) (δ : GNode tree → V)
     (hδ : ∀ b : GBranch tree, δ b.toNode = δ (b.child 0) - δ (b.child 1) + δ (b.child 2))
     (a : GNode tree) :
-    ((nodeSign sig a.1 : ℤˣ) : ℤ) • δ a =
-      ∑ ℓ ∈ a.leavesBelow, ((nodeSign sig ℓ.1 : ℤˣ) : ℤ) • δ ℓ.toNode := by
+    ((nodeSign sig a.val : ℤˣ) : ℤ) • δ a =
+      ∑ ℓ ∈ a.leavesBelow, ((nodeSign sig ℓ.val : ℤˣ) : ℤ) • δ ℓ.toNode := by
   classical
-  set B := (Finset.univ : Finset (GNode tree)).sup fun a => a.1.2.length with hB
-  have hle : ∀ a : GNode tree, a.1.2.length ≤ B := fun a =>
-    Finset.le_sup (f := fun a : GNode tree => a.1.2.length) (Finset.mem_univ a)
-  induction hm : B - a.1.2.length using Nat.strong_induction_on generalizing a with
+  set B := (Finset.univ : Finset (GNode tree)).sup fun a => a.val.2.length with hB
+  have hle : ∀ a : GNode tree, a.val.2.length ≤ B := fun a =>
+    Finset.le_sup (f := fun a : GNode tree => a.val.2.length) (Finset.mem_univ a)
+  induction hm : B - a.val.2.length using Nat.strong_induction_on generalizing a with
   | _ m ih =>
-    rcases (TreePath.mem_nodes_iff _ _).1 a.2 with hl | hb
-    · let ℓa : GLeaf tree := ⟨a.1, hl⟩
+    rcases (TreePath.mem_nodes_iff _ _).1 a.property with hl | hb
+    · let ℓa : GLeaf tree := ⟨a.val, hl⟩
       have hmem : ℓa ∈ a.leavesBelow :=
         Finset.mem_filter.2 ⟨Finset.mem_univ _, GNode.isDesc_refl a⟩
       rw [Finset.sum_eq_single_of_mem ℓa hmem fun ℓ hℓ hne =>
         absurd (GLeaf.eq_of_isDesc (a := ℓa) (Finset.mem_filter.1 hℓ).2).symm hne]
       rfl
-    · let b : GBranch tree := ⟨a.1, hb⟩
+    · let b : GBranch tree := ⟨a.val, hb⟩
       have hab : b.toNode = a := rfl
-      have hc : ∀ i, ((nodeSign sig (b.child i).1 : ℤˣ) : ℤ) • δ (b.child i) =
-          ∑ ℓ ∈ (b.child i).leavesBelow, ((nodeSign sig ℓ.1 : ℤˣ) : ℤ) • δ ℓ.toNode := by
+      have hc : ∀ i, ((nodeSign sig (b.child i).val : ℤˣ) : ℤ) • δ (b.child i) =
+          ∑ ℓ ∈ (b.child i).leavesBelow, ((nodeSign sig ℓ.val : ℤˣ) : ℤ) • δ ℓ.toNode := by
         intro i
-        have hlen : (b.child i).1.2.length = a.1.2.length + 1 := by
+        have hlen : (b.child i).val.2.length = a.val.2.length + 1 := by
           simp [GBranch.child, b]
-        refine ih (B - (b.child i).1.2.length) ?_ (b.child i) rfl
+        refine ih (B - (b.child i).val.2.length) ?_ (b.child i) rfl
         have := hle (b.child i)
         omega
       obtain ⟨h0, h1, h2⟩ := nodeSign_child sig b
@@ -264,9 +265,9 @@ theorem sum_rule {V : Type*} [AddCommGroup V] (sig : Fin w → ℤˣ) (δ : GNod
         h1,
         h2]
       simp only [Units.val_neg, neg_smul, smul_sub, smul_add]
-      change _ = ((nodeSign sig b.1 : ℤˣ) : ℤ) • δ (b.child 0) +
-        -(((nodeSign sig b.1 : ℤˣ) : ℤ) • δ (b.child 1)) +
-          ((nodeSign sig b.1 : ℤˣ) : ℤ) • δ (b.child 2)
+      change _ = ((nodeSign sig b.val : ℤˣ) : ℤ) • δ (b.child 0) +
+        -(((nodeSign sig b.val : ℤˣ) : ℤ) • δ (b.child 1)) +
+          ((nodeSign sig b.val : ℤˣ) : ℤ) • δ (b.child 2)
       abel
 
 end ForestLemmas

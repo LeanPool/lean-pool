@@ -132,7 +132,7 @@ theorem phase_of_complexGram_complexArea {e f : Alternating E ℂ 1}
     · rw [norm_div, Complex.norm_conj, Complex.norm_conj, ← hn,
         div_self (norm_ne_zero_iff.mpr hx)]
     · ext v : 1
-      rw [ContinuousAlternatingMap.smul_apply, e.apply_eq_to1, f.apply_eq_to1,
+      rw [smul_apply, e.apply_eq_to1, f.apply_eq_to1,
         smul_eq_mul, div_mul_eq_mul_div]
       exact (eq_div_iff (by simpa only [ne_eq, map_eq_zero])).mpr
         ((mul_comm ..).trans (hp x (v 0)))

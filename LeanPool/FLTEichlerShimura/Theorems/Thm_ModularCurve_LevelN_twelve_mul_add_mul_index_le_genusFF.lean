@@ -400,7 +400,7 @@ theorem isIntegral_of_apply_eq (t : L) [FiniteDimensional ℂ⟮t⟯ L] (ψ : L 
   rw [Polynomial.eval₂_map]
   have hcomp : ψ.toRingHom.comp (algebraMap ℂ⟮t⟯ L) = algebraMap ℂ⟮t⟯ L := by
     ext e
-    exact apply_eq_self_of_mem_adjoin ψ t hψ e.2
+    exact apply_eq_self_of_mem_adjoin ψ t hψ e.property
   rw [hcomp]
   exact minpoly.aeval ℂ⟮t⟯ y
 
@@ -428,7 +428,7 @@ section Lift
 variable {L : Type*} [Field L] [Algebra ℂ L]
 
 def liftE (E' : IntermediateField ℂ L) (φ : L ≃ₐ[ℂ] L) (hφ : ∀ x ∈ E', φ x = x) : L ≃ₐ[E'] L :=
-  { φ.toRingEquiv with commutes' := fun e => hφ e e.2 }
+  .ofCommutes φ.toRingEquiv fun e => hφ e e.property
 
 @[scoped simp]
 theorem liftE_apply (E' : IntermediateField ℂ L) (φ : L ≃ₐ[ℂ] L) (hφ : ∀ x ∈ E', φ x = x) (x : L) :

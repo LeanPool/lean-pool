@@ -105,7 +105,7 @@ noncomputable def outsideDownsetIdeal (J : Set (σ →₀ ℕ)) (hJ : IsLowerSet
       intro hab
       have hle : b ≤ a + b := by
         intro i
-        simp only [Finsupp.add_apply]
+        simp only [add_apply]
         omega
       exact (Finsupp.mem_support_iff.mp hb) (hq' b (hJ hle hab)) }
 
@@ -186,7 +186,7 @@ theorem eq_zero_of_eval_zero (p : VectorPolynomial σ K V) (hp : ∀ x : σ → 
   have h := congrArg (fun polynomial : MvPolynomial σ K => polynomial.coeff α) hc
   simp only [coeff_coordinate, AddMonoidAlgebra.coeff_zero] at h
   change b.repr (coefficients p α) i = 0 at h
-  simpa only [map_zero, Finsupp.zero_apply] using h
+  simpa only [map_zero, zero_apply] using h
 
 theorem eval_mem_iff_coefficients (U : Submodule K V) (p : VectorPolynomial σ K V) :
     (∀ x : σ → K, eval x p ∈ U) ↔ ∀ α, coefficients p α ∈ U := by
@@ -201,7 +201,7 @@ theorem eval_mem_iff_coefficients (U : Submodule K V) (p : VectorPolynomial σ K
     apply (Submodule.Quotient.mk_eq_zero U).mp
     change U.mkQ (coefficients p α) = 0
     have hc := congrArg (fun q : VectorPolynomial σ K (V ⧸ U) => coefficients q α) hz
-    simpa only [coefficients_map, map_zero, Finsupp.zero_apply] using hc
+    simpa only [coefficients_map, map_zero, zero_apply] using hc
   · intro hp x
     classical
     rw [← sum_monomial_coefficients p]
@@ -221,10 +221,10 @@ noncomputable def coefficientSubmodule (U : Submodule K L) : Submodule K
   zero_mem' := by intro α; simp
   add_mem' hp hq := by
     intro α
-    simpa only [map_add, Finsupp.add_apply] using U.add_mem (hp α) (hq α)
+    simpa only [map_add, add_apply] using U.add_mem (hp α) (hq α)
   smul_mem' c p hp := by
     intro α
-    simpa only [map_smul, Finsupp.smul_apply] using U.smul_mem c (hp α)
+    simpa only [map_smul, smul_apply] using U.smul_mem c (hp α)
 
 theorem monomial_mem_coefficientSubmodule (U : Submodule K L) (α : σ →₀ ℕ) {v : L} (hv : v ∈ U) :
     monomial (R := K) α v ∈ coefficientSubmodule U := by
@@ -323,12 +323,12 @@ noncomputable def weightedDilation (w : σ → ℕ) (r : R) :
     apply coefficients.injective
     ext α
     simp only [LinearEquiv.apply_symm_apply, Finsupp.onFinset_apply,
-      map_add, Finsupp.add_apply, smul_add]
+      map_add, add_apply, smul_add]
   map_smul' c p := by
     apply coefficients.injective
     ext α
     simp only [LinearEquiv.apply_symm_apply, Finsupp.onFinset_apply,
-      map_smul, Finsupp.smul_apply, RingHom.id_apply]
+      map_smul, smul_apply, RingHom.id_apply]
     exact smul_comm _ _ _
 
 @[simp] theorem coefficients_weightedDilation (w : σ → ℕ) (r : R)
@@ -465,7 +465,7 @@ theorem coefficients_translate (h : σ → R) (p : VectorPolynomial σ R V) (α 
     coefficients (translate h p) α = ∑ β ∈ (coefficients p).support,
       (polynomialTranslate h (MvPolynomial.monomial β 1)).coeff α • coefficients p β := by
   conv_lhs => rw [← sum_monomial_coefficients p]
-  simp only [Finsupp.sum, map_sum, Finsupp.finsetSum_apply, coefficients_translate_monomial]
+  simp only [Finsupp.sum, map_sum, sum_apply, coefficients_translate_monomial]
 
 theorem coefficients_translate_sub (h : σ → R) (p : VectorPolynomial σ R V) (α : σ →₀ ℕ) :
     coefficients (translate h p - p) α = ∑ β ∈ (coefficients p).support,
@@ -473,7 +473,7 @@ theorem coefficients_translate_sub (h : σ → R) (p : VectorPolynomial σ R V) 
         MvPolynomial.monomial β 1).coeff α • coefficients p β := by
   conv_lhs => rw [← sum_monomial_coefficients p]
   simp only [Finsupp.sum, map_sum, ← Finset.sum_sub_distrib,
-    Finsupp.finsetSum_apply, coefficients_translate_sub_monomial]
+    sum_apply, coefficients_translate_sub_monomial]
 
 end Erdos3.VectorPolynomial
 
@@ -519,7 +519,7 @@ theorem eq_zero_of_eval₂_zero (p : VectorPolynomial σ R V) (hp : ∀ x : σ �
   have h := congrArg (fun polynomial : MvPolynomial σ K => polynomial.coeff α) hc
   simp only [coeff_coordinate, AddMonoidAlgebra.coeff_zero] at h
   change b.repr (coefficients p α) i = 0 at h
-  simpa only [map_zero, Finsupp.zero_apply] using h
+  simpa only [map_zero, zero_apply] using h
 
 theorem eval₂_mem_iff_coefficients (U : Submodule K V) (p : VectorPolynomial σ R V) :
     (∀ x : σ → K, eval₂ x p ∈ U) ↔ ∀ α, coefficients p α ∈ U := by
@@ -535,7 +535,7 @@ theorem eval₂_mem_iff_coefficients (U : Submodule K V) (p : VectorPolynomial �
     change U.mkQ (coefficients p α) = 0
     have hc := congrArg (fun q : VectorPolynomial σ R (V ⧸ U) => coefficients q α) hz
     simpa only [coefficients_map, LinearMap.restrictScalars_apply, map_zero,
-      Finsupp.zero_apply] using hc
+      zero_apply] using hc
   · intro hp x
     classical
     rw [← sum_monomial_coefficients p]

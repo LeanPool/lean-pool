@@ -119,7 +119,7 @@ theorem norm_sq_freeKineticInvSqrt_eq_centeredKernel {rate : ℝ} (hrate : 0 < r
       rw [← U.inner_map_map, L2.inner_def]
       have hp : U v = (𝓕 u).toLp 2 (volume : Measure E) := SchwartzMap.toLp_fourier_eq u
       have hpu : U v =ᵐ[(volume : Measure E)] (𝓕 u : 𝓢(E, ℂ)) :=
-        hp.symm ▸ (𝓕 u).coeFn_toLp 2 (volume : Measure E)
+        hp.symm ▸ (𝓕 u).coeFn_toLp (by norm_num) (volume : Measure E)
       apply integral_congr_ae
       filter_upwards [fourier_freeKineticInvSqrt_sq hrate v, hpu] with ξ hs hu
       change inner ℂ (U (S (S v)) ξ) (U v ξ) =
@@ -133,7 +133,7 @@ theorem norm_sq_freeKineticInvSqrt_eq_centeredKernel {rate : ℝ} (hrate : 0 < r
     rw [hspec, ← integral_inner_convolution_schwartz_eq_fourier hR u, hdouble]
     apply congrArg (RCLike.re (K := ℂ))
     exact integral_congr_ae <| by
-      have hu := u.coeFn_toLp 2 (volume : Measure E)
+      have hu := u.coeFn_toLp (p := 2) (by norm_num) (volume : Measure E)
       filter_upwards [
         (Measure.quasiMeasurePreserving_fst (μ := (volume : Measure E)) (ν := volume)).ae hu,
         (Measure.quasiMeasurePreserving_snd (μ := (volume : Measure E)) (ν := volume)).ae hu]

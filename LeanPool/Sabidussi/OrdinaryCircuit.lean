@@ -143,7 +143,7 @@ private theorem F₂_eq_zero_or_one (x : F₂) : x = 0 ∨ x = 1 := by
 /-- The vertex-edge incidence matrix of an edge set, with rows restricted to its support. -/
 noncomputable def incidenceMatrix (F : Finset E) :
     Matrix (↑(G.edgeSupport F)) (↑F) F₂ :=
-  fun v e ↦ G.edgeIncidence v.1 e.1
+  fun v e ↦ G.edgeIncidence v.val e.val
 
 /-- The incidence matrix as a linear map over `F₂`. -/
 noncomputable def incidenceMap (F : Finset E) :
@@ -154,7 +154,7 @@ omit [DecidableEq E] in
 @[simp]
 theorem incidenceMap_apply (F : Finset E) (x : ↑F → F₂)
     (v : ↑(G.edgeSupport F)) :
-    G.incidenceMap F x v = ∑ e : ↑F, G.edgeIncidence v.1 e.1 * x e := by
+    G.incidenceMap F x v = ∑ e : ↑F, G.edgeIncidence v.val e.val * x e := by
   rfl
 
 /-- Extend a coefficient vector on a subtype by zero to all labelled edges. -/
@@ -171,12 +171,12 @@ private theorem selectedEdges_subset (F : Finset E) (x : ↑F → F₂) :
 
 private theorem sum_selectedEdges (F : Finset E) (x : ↑F → F₂) (v : V) :
     ∑ e ∈ selectedEdges F x, G.edgeIncidence v e =
-      ∑ e : ↑F, G.edgeIncidence v e.1 * x e := by
+      ∑ e : ↑F, G.edgeIncidence v e.val * x e := by
   classical
   rw [selectedEdges, Finset.sum_filter, ← Finset.sum_attach]
   apply Finset.sum_congr rfl
   intro e _
-  simp only [vectorCoeff, dite_eq_left e.2]
+  simp only [vectorCoeff, dite_eq_left e.property]
   rcases F₂_eq_zero_or_one (x e) with hx | hx
   · simp [hx]
   · simp [hx]
@@ -198,12 +198,12 @@ private theorem Cycle.oneVector_mem_incidenceKer (C : G.Cycle) :
   funext v
   rw [G.incidenceMap_apply]
   calc
-    (∑ e : ↑C.edges, G.edgeIncidence v.1 e.1 * oneVector C.edges e) =
-        ∑ e : ↑C.edges, G.edgeIncidence v.1 e.1 := by simp [oneVector]
-    _ = ∑ e ∈ C.edges, G.edgeIncidence v.1 e := by
+    (∑ e : ↑C.edges, G.edgeIncidence v.val e.val * oneVector C.edges e) =
+        ∑ e : ↑C.edges, G.edgeIncidence v.val e.val := by simp [oneVector]
+    _ = ∑ e ∈ C.edges, G.edgeIncidence v.val e := by
       rw [← Finset.attach_eq_univ]
-      exact Finset.sum_attach C.edges (fun e ↦ G.edgeIncidence v.1 e)
-    _ = 0 := C.even v.1
+      exact Finset.sum_attach C.edges (fun e ↦ G.edgeIncidence v.val e)
+    _ = 0 := C.even v.val
 
 private theorem selectedEdges_even_of_mem_ker {F : Finset E} (x : ↑F → F₂)
     (hx : x ∈ LinearMap.ker (G.incidenceMap F)) :
@@ -238,22 +238,22 @@ private theorem Cycle.incidenceKer_eq_span_oneVector (C : G.Cycle) :
     · have hDF : D = C.edges := C.minimal D hDne hDsub hDeven
       have hxone : x = oneVector C.edges := by
         funext e
-        have heD : e.1 ∈ D := hDF.symm ▸ e.2
+        have heD : e.val ∈ D := hDF.symm ▸ e.property
         have hcoeff := (Finset.mem_filter.mp heD).2
-        simpa [D, selectedEdges, vectorCoeff, e.2, oneVector] using hcoeff
+        simpa [D, selectedEdges, vectorCoeff, e.property, oneVector] using hcoeff
       rw [hxone]
       exact Submodule.mem_span_singleton_self (R := F₂) (oneVector C.edges)
     · have hDempty : D = ∅ := Finset.not_nonempty_iff_eq_empty.mp hDne
       have hxzero : x = 0 := by
         funext e
-        have heNotD : e.1 ∉ D := by simp [hDempty]
-        have hcoeff : vectorCoeff C.edges x e.1 ≠ 1 := by
-          simpa [D, selectedEdges, e.2] using heNotD
+        have heNotD : e.val ∉ D := by simp [hDempty]
+        have hcoeff : vectorCoeff C.edges x e.val ≠ 1 := by
+          simpa [D, selectedEdges, e.property] using heNotD
         rcases F₂_eq_zero_or_one (x e) with he | he
         · exact he
         · exfalso
           apply hcoeff
-          simpa [vectorCoeff, e.2] using he
+          simpa [vectorCoeff, e.property] using he
       rw [hxzero]
       exact (Submodule.span F₂ ({oneVector C.edges} : Set (↑C.edges → F₂))).zero_mem
   · apply Submodule.span_le.mpr
@@ -294,7 +294,7 @@ private theorem coordinateSum_ker_finrank {J : Type*} [Fintype J] [Nonempty J] :
 omit [DecidableEq E] in
 private theorem sum_endpoint_indicator (F : Finset E) {e : E} (he : e ∈ F) (i : Fin 2) :
     (∑ v : ↑(G.edgeSupport F),
-      if G.endAt e i = v.1 then (1 : F₂) else 0) = 1 := by
+      if G.endAt e i = v.val then (1 : F₂) else 0) = 1 := by
   classical
   let w : ↑(G.edgeSupport F) :=
     ⟨G.endAt e i, G.mem_edgeSupport_iff.mpr ⟨e, he, i, rfl⟩⟩
@@ -303,7 +303,7 @@ private theorem sum_endpoint_indicator (F : Finset E) {e : E} (he : e ∈ F) (i 
 
 omit [DecidableEq E] in
 private theorem sum_edgeIncidence_support (F : Finset E) {e : E} (he : e ∈ F) :
-    ∑ v : ↑(G.edgeSupport F), G.edgeIncidence v.1 e = 0 := by
+    ∑ v : ↑(G.edgeSupport F), G.edgeIncidence v.val e = 0 := by
   simp only [edgeIncidence, Finset.sum_add_distrib]
   rw [G.sum_endpoint_indicator F he 0, G.sum_endpoint_indicator F he 1]
   exact CharTwo.add_self_eq_zero 1
@@ -330,7 +330,7 @@ private theorem Cycle.card_edges_le_card_support (C : G.Cycle) :
     rw [Finset.sum_comm]
     apply Finset.sum_eq_zero
     intro e _
-    rw [← Finset.sum_mul, G.sum_edgeIncidence_support C.edges e.2]
+    rw [← Finset.sum_mul, G.sum_edgeIncidence_support C.edges e.property]
     simp
   have hle : Module.finrank F₂ (LinearMap.range A) ≤
       Module.finrank F₂ (LinearMap.ker σ) := Submodule.finrank_mono hrange

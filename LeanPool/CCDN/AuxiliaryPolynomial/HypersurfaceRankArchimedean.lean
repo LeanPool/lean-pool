@@ -9,6 +9,7 @@ module
 Upstream: jasondavies/ccdn-dimension-growth @ bb025e7207f3a35a21b898629f5678b72aa7e44f. -/
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Nat.Choose.Bounds
 import LeanPool.CCDN.AuxiliaryPolynomial.HypersurfaceRankProfile
 
 /-! The factorial and coefficient-count logarithms in the determinant

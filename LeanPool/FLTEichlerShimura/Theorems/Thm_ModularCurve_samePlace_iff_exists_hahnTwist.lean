@@ -330,16 +330,16 @@ theorem exists_monoChar_of_induces [IsAlgClosed K] [CharZero K]
       ∃ g : ℚ, 0 < g ∧ ∀ x, (v x : ℚ) * g = (φ x).order} := fun k =>
     ⟨(hahnTwist (χ ^ (k : ℕ))).toAlgHom.comp ψ,
       hahnTwist_normalised (pow_mem hχ1 _) hψ, induces_hahnTwist _ ⟨g, hg, hgx⟩⟩
-  have hΦ : ∀ (k : Fin n) (x : F), (Φ k).1 x = hahnTwist (χ ^ (k : ℕ)) (ψ x) := fun k x => rfl
+  have hΦ : ∀ (k : Fin n) (x : F), (Φ k).val x = hahnTwist (χ ^ (k : ℕ)) (ψ x) := fun k x => rfl
   have hΦinj : Function.Injective Φ := by
     intro k l hkl
-    have h : ((Φ k).1 π).coeff (1 / (n : ℚ)) = ((Φ l).1 π).coeff (1 / (n : ℚ)) := by rw [hkl]
+    have h : ((Φ k).val π).coeff (1 / (n : ℚ)) = ((Φ l).val π).coeff (1 / (n : ℚ)) := by rw [hkl]
     rw [hΦ, hΦ, coeff_hahnTwist, coeff_hahnTwist, MonoidHom.pow_apply, MonoidHom.pow_apply,
       hχn] at h
     have h' : ((ζ : K)) ^ (k : ℕ) = (ζ : K) ^ (l : ℕ) := by
       have := mul_right_cancel₀ hc h
       rwa [Units.val_pow_eq_pow_val, Units.val_pow_eq_pow_val] at this
-    exact Fin.ext (hζ.pow_inj k.2 l.2 h')
+    exact Fin.ext (hζ.pow_inj k.isLt l.isLt h')
   have : Finite {φ : F →ₐ[K] HahnSeries ℚ K //
       φ jb = HahnSeries.C j₀ + HahnSeries.single (1 : ℚ) (1 : K) ∧
       ∃ g : ℚ, 0 < g ∧ ∀ x, (v x : ℚ) * g = (φ x).order} :=
@@ -528,15 +528,15 @@ theorem exists_forall_hasRamBound (j₀ : AlgebraicClosure ℚ)
   exact (hS _).mp (hle IntermediateField.mem_top)
 
 theorem exists_induces (j₀ : AlgebraicClosure ℚ) (ψ : Emb N j₀) :
-    ∃ w : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N), Induces ψ.1 w := by
-  obtain ⟨e, he, hall⟩ := exists_forall_hasRamBound N j₀ ψ.1 ψ.2
-  have hnt : ∃ x : ↥(modularFunctionFieldBar N), (ψ.1 x).order ≠ 0 := by
+    ∃ w : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N), Induces ψ.val w := by
+  obtain ⟨e, he, hall⟩ := exists_forall_hasRamBound N j₀ ψ.val ψ.property
+  have hnt : ∃ x : ↥(modularFunctionFieldBar N), (ψ.val x).order ≠ 0 := by
     refine ⟨jBar N - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N) j₀, ?_⟩
-    rw [map_sub, ψ.2, AlgHom.commutes, algebraMap_hahn_eq_C, add_sub_cancel_left,
+    rw [map_sub, ψ.property, AlgHom.commutes, algebraMap_hahn_eq_C, add_sub_cancel_left,
       HahnSeries.order_single (one_ne_zero)]
     exact one_ne_zero
   obtain ⟨w, g, hg, h⟩ :=
-    AlgebraicCurve.Place.exists_ord_mul_eq_order_of_hasRamBound ψ.1 he hall hnt
+    AlgebraicCurve.Place.exists_ord_mul_eq_order_of_hasRamBound ψ.val he hall hnt
   exact ⟨w, g, hg, h⟩
 
 end InducedPlace
@@ -547,13 +547,14 @@ end
 
 open _root_.ModularCurve _root_.P2MW.S_ModularCurve_samePlace_iff_exists_hahnTwist.ModularCurve in
 theorem solution (N : ℕ) [NeZero N] (j₀ : AlgebraicClosure ℚ) (ψ ψ' : Emb N j₀) :
-    SamePlace ψ.1 ψ'.1 ↔
-      ∃ χ ∈ HahnSeries.MonoChar (AlgebraicClosure ℚ), ∀ x, ψ'.1 x = HahnSeries.hahnTwist χ (ψ.1 x)
+    SamePlace ψ.val ψ'.val ↔
+      ∃ χ ∈ HahnSeries.MonoChar (AlgebraicClosure ℚ), ∀ x, ψ'.val x =
+          HahnSeries.hahnTwist χ (ψ.val x)
         :=
   ModularCurve.SamePlaceTwist.exists_induces_and_induces_iff
     (fun (w : AlgebraicCurve.Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N))
       (x : ↥(modularFunctionFieldBar N)) => w.ord x)
-    (jBar N) j₀ ψ.1 ψ'.1 ψ.2 ψ'.2
+    (jBar N) j₀ ψ.val ψ'.val ψ.property ψ'.property
     (fun w => by
       obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
       exact ⟨(π : ↥(modularFunctionFieldBar N)), w.ord_coe_irreducible hπ⟩)
@@ -571,9 +572,9 @@ public section publicSection
 open ModularCurve
 theorem ModularCurve.samePlace_iff_exists_hahnTwist (N : ℕ) [NeZero N]
     (j₀ : AlgebraicClosure ℚ) (ψ ψ' : Emb N j₀) :
-    SamePlace ψ.1 ψ'.1 ↔
+    SamePlace ψ.val ψ'.val ↔
       ∃ χ ∈ HahnSeries.MonoChar (AlgebraicClosure ℚ),
-        ∀ x, ψ'.1 x = HahnSeries.hahnTwist χ (ψ.1 x) :=
+        ∀ x, ψ'.val x = HahnSeries.hahnTwist χ (ψ.val x) :=
   solution N j₀ ψ ψ'
 
 end publicSection

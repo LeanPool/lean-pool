@@ -215,7 +215,7 @@ theorem BiconnectedSpace.discreteTopology_of_locallyArcConnectedSpace [Biconnect
     by_contra hn
     have hxy : (⟨y, hy⟩ : V) ≠ ⟨x, hx⟩ := fun e ↦ hn (congrArg Subtype.val e)
     obtain ⟨p, hi⟩ := hArc.exists_injective_path _ _ hxy
-    exact not_injective_path (p.map continuous_subtype_val) (Subtype.val_injective.comp hi)
+    exact not_injective_path (p.map continuous_subtypeVal) (Subtype.val_injective.comp hi)
   rwa [← hs.antisymm (singleton_subset_iff.mpr hx)]
 
 end TopologyByExample

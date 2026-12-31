@@ -72,27 +72,31 @@ lemma sum_frequencies_le [WeilData E]
     simp +contextual), mul_sum, ofReal_sum_of_nonneg, sum_le_sum fun y hy ↦ ?_]
   · have rankOne : 1 = (!![1; y] : Matrix (Fin 2) (Fin 1) E).rank := by
       apply le_antisymm
-      · rw [rank_eq_finrank_span_cols]
+      · rw [← finrank_span_range_col]
         apply Module.finrank_pos_iff_exists_ne_zero.mpr
         refine ⟨⟨_, Submodule.subset_span ⟨0, rfl⟩⟩, fun h ↦ ?_⟩
-        have entry := congrArg (fun x => x.1 0) h
+        have entry := congrArg (fun x => x.val 0) h
         simp at entry
       · exact rank_le_width _
     obtain ⟨⟨a, e, p, -⟩, u, w⟩ := exists_preimageLattice_eq_colLattice (m := finAdeleMat !![1; y])
       ⟨!![1, 0], by simp [vecMul]⟩, (denomIndex_ne_zero T _).pos, h y hy
-    have : 0 < genIndex a.1.det := genIndex_pos a.det
-    obtain ⟨D, _, -⟩ := sublatticeDisc_mul_index_sq_le (one_mul 1) _ !![,,] rankOne le_rfl a
+    have : 0 < genIndex a.val.det := genIndex_pos a.det
+    obtain ⟨D, _, -⟩ := sublatticeDisc_mul_index_sq_le (one_mul 1)
+      (colSpan (!![1; y] : Matrix (Fin 2) (Fin 1) E)) !![,,]
+      (rankOne.trans (finrank_range_mulVecLin _).symm) le_rfl a
       (K := ⊤) (D :=
-      ((∏ v, (1 + ‖Φ v y‖ ^ 2)) * genIndex a.1.det) ^ 2)
+      ((∏ v, (1 + ‖Φ v y‖ ^ 2)) * genIndex a.val.det) ^ 2)
       (by erw [det_unique, genIndex_algebraMap]; simp [abs_norm_eq_prod_norm_sq,
       conj_mul', mul_pow, ← prod_pow]; norm_cast; simp) (by positivity) (.mul .one p) (by simp)
+    have finrankOne : Module.finrank E (colSpan (!![1; y] : Matrix (Fin 2) (Fin 1) E)) = 1 :=
+      (finrank_range_mulVecLin _).trans rankOne.symm
     have estimate : (sublatticeDisc (one_mul (1 : Matrix (Fin 2) (Fin 2) (𝔸f E)))
         (colSpan (!![1; y] : Matrix (Fin 2) (Fin 1) E))) ^ 2 ≤
-          ((∏ v, (1 + ‖Φ v y‖ ^ 2)) * genIndex a.1.det) ^ 2 := by
+          ((∏ v, (1 + ‖Φ v y‖ ^ 2)) * genIndex a.val.det) ^ 2 := by
       simpa [submoduleIndex, -det_unique] using D
     grw [ite_eq_left (by tauto), le_of_sq_le_sq estimate,
       ← ENNReal.ofReal_mul, sqrt_genIndex_le_prod_norm T w,
-      ← pow_le_pow_right₀ (mod_cast u) (by simp : 3 ≤ 6), ← (?_ : genIndex a.1.det ≤ denomIndex
+      ← pow_le_pow_right₀ (mod_cast u) (by simp : 3 ≤ 6), ← (?_ : genIndex a.val.det ≤ denomIndex
       ..), fun v ↦ (?_ : min 1 (‖c v‖⁻¹ * _) ^ 6 ≤ (1000 * B ^ 2 / (1 + ‖Φ v y‖ ^ 2)) ^ 3),
       (hx _).1]
     any_goals positivity
@@ -115,11 +119,11 @@ omit [S.IsAdmissible] hA hg in
 private lemma poisson_frequency_difference (a : ℕ) (t v : Eˣ) :
     let ι : ((InfinitePlace E → ℂˣ) × (LocProd T)ˣ) →
         (InfinitePlace E → ℂ) × LocProd T :=
-      Prod.map ((·⁻¹.1) ∘ ·) (ratToPlaces T S.g⁻¹ * ·⁻¹.1)
+      Prod.map ((·⁻¹.val) ∘ ·) (ratToPlaces T S.g⁻¹ * ·⁻¹.val)
     let point (t : Eˣ) := Prod.map (unitOrOne ∘ ·) unitOrOne
-      (ratPoint T (S.frameScaleSq · a) t.1)
+      (ratPoint T (S.frameScaleSq · a) t.val)
     ι (point t) - ι (point v) =
-      ratPoint T (S.g / S.frameScaleSq · a) ((S.g : E)⁻¹ * (t⁻¹.1 - v⁻¹.1)) := by
+      ratPoint T (S.g / S.frameScaleSq · a) ((S.g : E)⁻¹ * (t⁻¹.val - v⁻¹.val)) := by
   simp only [Units.val_inv_eq_inv_val, Nat.cast_mul, Fin.isValue, _root_.mul_inv_rev,
     RingHom.coe_comp, Function.comp_apply, ↓map_mul, ratPoint, frameScaleSq, ofReal_div,
     Complex.ofReal_pow, Complex.ofReal_natCast, Prod.map_apply, unitOrOne,
@@ -135,16 +139,16 @@ private lemma poisson_frequency_difference (a : ℕ) (t v : Eˣ) :
     Nat.cast_ne_zero.mpr (S.levelPrime_prime i).1.ne_zero
   refine ⟨fun w ↦ by rw [mul_assoc, mul_div_cancel_right₀ _ (mul_ne_zero
     (primeNonzero 0) (primeNonzero 1))], fun w ↦ ?_⟩
-  let completion := (IsDedekindDomain.HeightOneSpectrum.adicCompletion.equiv E w.1).symm
+  let completion := (IsDedekindDomain.HeightOneSpectrum.adicCompletion.equiv E w.val).symm
   have inverse (x) : (completion x)⁻¹ = completion x⁻¹ := (map_inv₀ completion x).symm
   simp only [show ∀ x, (IsDedekindDomain.HeightOneSpectrum.adicCompletion.ofCompletion
-    x : LocField w.1)⁻¹ =
+    x : LocField w.val)⁻¹ =
       IsDedekindDomain.HeightOneSpectrum.adicCompletion.ofCompletion x⁻¹ from inverse,
     UniformSpace.Completion.coe_inv]
 
 private lemma poisson_off_diagonal {n J En Λ β} (K :
     SieveSystem (.map (unitOrOne ∘ ·) unitOrOne)
-      (.map ((·⁻¹.1) ∘ ·) (ratToPlaces T S.g⁻¹ * ·⁻¹.1)) n J
+      (.map ((·⁻¹.val) ∘ ·) (ratToPlaces T S.g⁻¹ * ·⁻¹.val)) n J
       (fun x ↦ (∏ v, wave (x.1 v)) * S.charOnPlaces T x.2) En Λ β)
     {ε : ℝ} (hP : ∀ a (c : _ → ℂ), (∀ v, ‖c v‖⁻¹ ≤ |S.kappa v| / S.g) →
       ∀ X, (∀ y ∈ X, y ≠ 0 ∧ y ∈ ratIntegralOff T) →
@@ -152,16 +156,16 @@ private lemma poisson_off_diagonal {n J En Λ β} (K :
     (hΛ : ∀ i p, 0 ≤ Λ i p) {i : ℕ} (hi : i < n) {t v : A} (htv : t ≠ v)
     (p q : Fin i → A) :
     let hd (head : Fin i → A) (last : Eˣ) a := Prod.map (unitOrOne ∘ ·) unitOrOne
-      (ratPoint T (S.frameScaleSq · a) (padTuple (head · |>.1) last a).1)
+      (ratPoint T (S.frameScaleSq · a) (padTuple (head · |>.val) last a).val)
     (J (i + 1) (hd p t) (hd q v)).re ≤
       ε * (Λ (i + 1) (hd p t) * Λ (i + 1) (hd q v)) := by
   intro hd
-  let y := (S.g : E)⁻¹ * (t.1⁻¹ - v.1⁻¹)
+  let y := (S.g : E)⁻¹ * (t.val⁻¹ - v.val⁻¹)
   let ξ := ratPoint T (S.g / S.frameScaleSq · i) y
   have different : (t : Eˣ) ≠ (v : Eˣ) := fun h ↦ htv (Subtype.ext h)
   have frequencyNonzero : y ≠ 0 := by simp [y, different, sub_eq_zero, Units.val_inj]
   have frequencyIntegral : y ∈ ratIntegralOff T :=
-    mul_mem hg (sub_mem (hA t.1 t.2).2 (hA v.1 v.2).2)
+    mul_mem hg (sub_mem (hA t.val t.property).2 (hA v.val v.property).2)
   have frequencyUnit : IsUnit ξ := by
     simp [ξ, ratPoint, frequencyNonzero, isUnit_map_iff, Prod.isUnit_iff, Pi.isUnit_iff]
   have decayBound : β ξ ≤ ε := by
@@ -173,7 +177,7 @@ private lemma poisson_off_diagonal {n J En Λ β} (K :
   extract_lets difference at offDiagonal
   have frequencyEquality : difference = ξ := by
     simpa only [difference, ξ, hd, padTuple, lt_self_iff_false, ↓reduceDIte, ite_true, y]
-      using S.poisson_frequency_difference T i t.1 v.1
+      using S.poisson_frequency_difference T i t.val v.val
   rw [frequencyEquality] at offDiagonal
   exact (re_le_norm _).trans ((offDiagonal frequencyUnit).trans
     (mul_le_mul_of_nonneg_right decayBound (mul_nonneg (hΛ _ _) (hΛ _ _))))
@@ -185,12 +189,12 @@ Re ∑_{t∈V,p,q} J_{i+1} ≤ ∏_{a≤i}c_a·(En + (2i+1)Γε).
 
 Positive kernels and a sieve losing almost nothing. -/
 lemma one_sided_poisson {n J En Λ β} (K :
-  SieveSystem (.map (unitOrOne ∘ ·) unitOrOne) (.map ((·⁻¹.1) ∘ ·) (ratToPlaces T
-  S.g⁻¹ * ·⁻¹.1)) n J (fun x ↦ (∏ v, wave (x.1 v)) * S.charOnPlaces T x.2) En Λ β) {Γ ε} (hP : ∀ a
+  SieveSystem (.map (unitOrOne ∘ ·) unitOrOne) (.map ((·⁻¹.val) ∘ ·) (ratToPlaces T
+  S.g⁻¹ * ·⁻¹.val)) n J (fun x ↦ (∏ v, wave (x.1 v)) * S.charOnPlaces T x.2) En Λ β) {Γ ε} (hP : ∀ a
   (c : _ → ℂ), (∀ v, ‖c v‖⁻¹ ≤ |S.kappa v| / S.g) → ∀ X, (∀ y ∈ X, y ≠ 0 ∧ y ∈ ratIntegralOff T) →
   ∑ y ∈ X, β (ratPoint T (fun v ↦ c v / S.frameScaleSq v a) y) ≤ ε) (hε : 0 ≤ ε) (hΛ : ∀ i p, 0 ≤
   Λ i p) : let hd i (p : Fin i → A) t a := .map (unitOrOne ∘ ·) unitOrOne (ratPoint T
-    (S.frameScaleSq · a) (padTuple (p · |>.1) t a).1)
+    (S.frameScaleSq · a) (padTuple (p · |>.val) t a).val)
   let c a := volÔ E / ∏ v, S.frameScaleSq v a ^ 2
   (∀ i ≤ n, (∑ p, Λ i (hd i p 1)) ^ 2 ≤ Γ * ∏ a ∈ range i, c a) → ∀ i ≤ n, ∀ V ⊆ A,
   (∑ t ∈ V, ∑ p, ∑ q, J (i + 1) (hd i p t) (hd i q t)).re ≤
@@ -207,16 +211,19 @@ lemma one_sided_poisson {n J En Λ β} (K :
   have P : MeasurePreserving m (volume.restrict U) (ENNReal.ofReal (c i) •
     volume) := by simpa [d, U, volume_eq_prod, ← prod_restrict, prod_smul_left, prod_smul_right,
     abs_prod, div_eq_mul_inv, c, mul_smul, -frameScaleSq] using!
-    MeasurePreserving.prod ⟨by fun_prop, map_linearMap_addHaar_eq_smul_addHaar _
+    MeasurePreserving.prod ⟨(LinearMap.continuous_of_finiteDimensional _).measurable,
+    map_linearMap_addHaar_eq_smul_addHaar _
     (d.trans_ne (by simp))⟩ ⟨by fun_prop, map_evalPlaces_restrict_volume T⟩
   have I := U.indicator_nonneg fun x _ ↦ (N (m x)).1
   refine (le_of_eq_of_le ?_ (IsDualFamily.sum_le_of_fourier ((integrable_indicator_iff
     o.measurableSet).2 (P.integrable_comp_of_integrable hF.re.smul_measure_nnreal)) I
-    (V.map ⟨(⟨_, ·.1, rfl⟩), fun _ ↦ by simp⟩) (forall_mem_map.2 fun t h ↦ .of_frequently fun y k ↦
+    (V.map ⟨(⟨_, ·.val, rfl⟩),
+        fun _ ↦ by simp⟩) (forall_mem_map.2 fun t h ↦ .of_frequently fun y k ↦
     (ite_eq_left ⟨trivial, (hA t (hV h)).1⟩).trans_le ((ofReal_le_ofReal_iff
     (k.exists.elim (I · |>.trans))).1 (((L _ fun _ ↦ continuousAt_const.update _
     (.prodMap (.piMap fun v ↦ continuousAt_unitOrOne (.mk0 _ (by simp [m])))
-    (continuousAt_unitOrOne (t.map (ratToPlaces T).1)))).comp (g := m) (by fun_prop)).frequently _
+    (continuousAt_unitOrOne (t.map (ratToPlaces T).toMonoidHom)))).comp (g := m) (by
+    fun_prop)).frequently _
     (k.mp (.mono (o.eventually_mem ⟨trivial, (hA t (hV h)).1⟩) (by simp +contextual [F,
     ofReal_le_ofReal])))))) ((reindex_equiv (Equiv.divRight₀ _ S.varpi_ne_zero).finsetCongr).1.2
     fun Y ↦ ?_))).trans (?_ : c i * (‖∫ x, F x‖ + ε * (∑ p, Λ i (hd i p 1)) ^ 2) ≤ _)
@@ -347,10 +354,11 @@ b^(−6kf−10)/deg).
 
 Positive kernels and a sieve losing almost nothing. -/
 lemma sieve [WeilData E]
-    {J' e U} (h' : SieveSystem unitOrOne (ratToPlaces T S.g⁻¹ * ·⁻¹.1) 𝔰.ϱ J'
+    {J' e U} (h' : SieveSystem unitOrOne (ratToPlaces T S.g⁻¹ * ·⁻¹.val) 𝔰.ϱ J'
   (S.charOnPlaces T) e (finHeadWeight (𝔰.n ^ 6)) (S.frequencyGain T)) (hU : U ⊆ A) :
-  let x v (p : Fin 𝔰.ϱ → A) t i := unitOrOne (S.frameScaleSq v i * Φ v (padTuple (p · |>.1) t i).1)
-  let y p t := Units.map (ratToPlaces T) ∘ padTuple (p · |>.1) t
+  let x v (p : Fin 𝔰.ϱ → A) t i := unitOrOne (S.frameScaleSq v i *
+      Φ v (padTuple (p · |>.val) t i).val)
+  let y p t := Units.map (ratToPlaces T) ∘ padTuple (p · |>.val) t
   (∑ t ∈ U, ∑ p, ∑ q, (∏ v, (S.besselSys v).bandLimit 𝔰.n (x v p t) (x v q t)) * J' 𝔰.n (y p t) (y q
   t)).re ≤ (∏ i ∈ range 𝔰.n, volÔ E / ∏ v, S.frameScaleSq v i ^ 2) * ((∏ v, (1 + S.b⁻¹ ^ 10) /
     (S.besselSys v).deg) * e + S.besselDegree⁻¹ / S.b ^ (6 * 𝔰.k * numInfPlaces E + 10)) := by
@@ -374,7 +382,7 @@ lemma sieve [WeilData E]
       grw [hc, Nat.sub_le] <;> simp [pow_succ, field, K], by
       grw [abs_div, abs_pow, abs_kappa_le, div_le_self] <;> norm_cast <;> bound⟩) hy]; bound)
     (by positivity) (by intros; positivity) (Γ := S.b ^ boundExponent) (fun i hi ↦ by
-    let m (p : Fin i → A) j := ∏ a ∈ range j, (padTuple (p · |>.1) 1 a).1
+    let m (p : Fin i → A) j := ∏ a ∈ range j, (padTuple (p · |>.val) 1 a).val
     have L v a := (by grw [frameScaleSq, ← pow_abs_two_mul, Nat.sub_le, abs_kappa_le,
       div_le_self] <;> bound : S.frameScaleSq v a ≤ _)
     beta_reduce
@@ -405,7 +413,7 @@ lemma sieve [WeilData E]
       mem_image_of_mem _ h, sum_image fun p _ q _ e ↦ funext fun j ↦ ?_]
     · simp_rw [@prod_range _ _ i, @prod_comm (Fin i), ← prod_mul_distrib]
       gcongr 3 <;> simp [m]
-      split <;> simp +contextual [denomIndex, relIndex_eq_one.2, IsConcreteLE.le_iff, div_nonneg, *]
+      split <;> simp +contextual [denomIndex, relIndex_eq_one.2, le_iff_mem_imp_mem, div_nonneg, *]
     simpa [m, prod_range_succ] using congr($e j / $(@Fin.cases i (fun k ↦ m p k = m q k) (by bound)
       (congrFun e) j.castSucc))) 𝔰.ϱ le_rfl U hU).trans_eq' (by congr! <;> ext <;> simp)).trans ?_
   dsimp [boundExponent, latticeExponent, normalizationExponent, degree]

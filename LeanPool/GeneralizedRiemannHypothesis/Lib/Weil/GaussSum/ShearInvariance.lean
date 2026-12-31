@@ -34,7 +34,8 @@ noncomputable section
 variable {F} [SemilocalField F] {χ : MulChar F ℂ} [h : TameLocalChar χ]
 
 lemma TameLocalChar.invOnUnits_unif_mul_add {s} (hs : s ∈ SemilocalField.O) x : invOnUnits χ
-  (SemilocalField.ϖ.1 * s + x) = invOnUnits χ x := by_cases (by simpa [↓map_add, ← h.resChar_spec.2,
+  (SemilocalField.ϖ.val * s + x) = invOnUnits χ x := by_cases (by
+      simpa [↓map_add, ← h.resChar_spec.2,
   (h.reduction_spec.2 _).2, *] using h.resChar_spec.2 <| ⟨_, mul_mem SemilocalField.ϖ_mem hs⟩ +
   ⟨x, ·⟩) (by grind [invOnUnits, add_mem_cancel_left, mul_mem, SemilocalField.ϖ_mem])
 
@@ -44,7 +45,7 @@ lemma TameLocalChar.norm_eq_one {t} (u : IsIntegralUnit t) : ‖χ
 
 lemma TameLocalChar.isLocallyConstant_invOnUnits : IsLocallyConstant (invOnUnits χ) :=
   isLocallyConstant_of_eventually_add (.mono ((SemilocalField.isOpen_O.preimage_of_continuous
-  (f := (SemilocalField.ϖ.2 * ·))).mem_nhds (by simp)) fun _ ↦
+  (f := (SemilocalField.ϖ.inv * ·))).mem_nhds (by simp)) fun _ ↦
   (by simpa [add_comm] using h.invOnUnits_unif_mul_add ·))
 
 lemma invOnUnits_mul {F} [V : SemilocalField F] {χ x y} (hx : x ∈ V.O) (hy : y ∈ V.O) :
@@ -108,7 +109,7 @@ lemma stdColDatum_mem_schwartzBruhat (hs : IsIntMatrix O s) :
     stdColDatum χ s ∈ schwartzBruhat {y | HasLeftInv y} :=
   of_support_primitive (LocallyConstant.indicator ⟨_,
   hχ.isLocallyConstant_invOnUnits.comp_continuous (by fun_prop)⟩ ⟨isCompact_O.matrix.isClosed,
-  isOpen_O.matrix⟩).2 (isPrimitiveMatrix_of_stdColDatum_ne_zero hs)
+  isOpen_O.matrix⟩).isLocallyConstant (isPrimitiveMatrix_of_stdColDatum_ne_zero hs)
 
 omit [Fintype b] in
 /-- For tame χ, the function `stdRowDatum` e χ s is locally constant with compact support in the
@@ -153,7 +154,7 @@ vol(ϖO).
 Known result: Gauss sums of a character of the determinant over matrix rings. -/
 lemma exists_local_gauss_sum (hχ : TameLocalChar χ) {ψ} (hψ : HasIntegralConductor ψ) :
   ∃ γ, ‖γ‖ ^ 2 = (Nat.card hχ.ResidueRing : ℝ)⁻¹ ∧ ∀ t : F, ∫ x in ‹SemilocalField F›.O,
-  invOnUnits χ x * ψ (t * x) = γ / invOnUnits χ (ϖ.1 * t) := by
+  invOnUnits χ x * ψ (t * x) = γ / invOnUnits χ (ϖ.val * t) := by
   obtain ⟨⟨φ, p, e⟩, _, r, d⟩ := exists_primitive_residue_addChar hχ.reduction_spec hψ.2,
     hχ.isLocallyConstant_invOnUnits.continuous, hχ.resChar_spec
   obtain ⟨⟨E, N⟩, _, w⟩ :=
@@ -161,8 +162,8 @@ lemma exists_local_gauss_sum (hχ : TameLocalChar χ) {ψ} (hψ : HasIntegralCon
   use ?_ / card hχ.ResidueRing, by simpa [card_congr uniqueEquiv, field] using congr(‖$N‖),
     fun t ↦ ?_
   have T (s : O.toAddSubgroup) := setIntegral_add_mem (ν :=
-    volume) (invOnUnits χ * (ψ <| t * ·)) s.2
-  by_cases k : ϖ.1 * t ∈ O
+    volume) (invOnUnits χ * (ψ <| t * ·)) s.property
+  by_cases k : ϖ.val * t ∈ O
   · simpa [← d, hχ.resChar.inv_apply_eq_inv', field, volume_O, Measure.real, mul_comm] using
       ((integral_finsetSum _ fun r _ ↦ isCompact_O.integrableOn _).trans
       congr(∑ r, $(T (hχ.reduction_spec.1 r).choose))).symm.trans (setIntegral_congr_fun
@@ -178,7 +179,7 @@ lemma exists_local_gauss_sum (hχ : TameLocalChar χ) {ψ} (hψ : HasIntegralCon
 lemma IntegralFrame.blocks_spec : IsIntMatrix O A.L' ∧ IsIntMatrix O A.I' ∧ IsIntMatrix O A.K ∧
   IsIntMatrix O A.L ∧ IsIntMatrix O A.K' ∧ IsIntMatrix O A.I ∧ A.K' * A.K = 1 ∧ A.I' * A.K = 0 ∧
   A.L' * A.K = 0 ∧ A.K' * A.I = 0 ∧ A.I' * A.I = 1 ∧ A.L' * A.I = 0 ∧ A.K' * A.L = 0 ∧
-  A.I' * A.L = 0 ∧ A.L' * A.L = 1 := A.7.rec (by simp_all [← ext_iff, IsIntMatrix])
+  A.I' * A.L = 0 ∧ A.L' * A.L = 1 := A.spec.rec (by simp_all [← ext_iff, IsIntMatrix])
 
 /-- The function of a matrix x equal to G(x·(K I)) if x is integral and 0 otherwise. -/
 def IntegralFrame.stdDatum (G : _ → ℂ) (x : Matrix a m F) :=
@@ -193,7 +194,7 @@ lemma shear_invariant {F b n} [V : SemilocalField F] [Fintype b] [Fintype n] {χ
   (Λ fun y ↦ Ψ (y + u * (z * (s * y)))) = Λ Ψ) : let Ψ y := stdColDatum χ s (y + u * (r * y))
   stdColDatum χ s ∈ M → Ψ ∈ M → Λ Ψ = Λ (stdColDatum χ s) := fun p q ↦ by
   let S := @V.O.toAddSubgroup.matrix n b
-  let τ (t : S) (y : Matrix n b F) := y + u * (r * t.1 * (s * y))
+  let τ (t : S) (y : Matrix n b F) := y + u * (r * t.val * (s * y))
   have : CompactSpace S := isCompact_O.matrix.compactSpace
   have K {Ψ} a : _ = Λ Ψ := (integral_mem_of_isLocallyConstant _
     ((schwartzBruhat.isLocallyConstant_curry (hM a) τ (τ <| -·) (by simp [τ, *,

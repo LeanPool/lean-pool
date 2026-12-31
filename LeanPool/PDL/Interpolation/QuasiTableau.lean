@@ -106,6 +106,14 @@ decreasing_by
     simp only [Finset.mem_filter, decide_eq_true_eq, List.mem_cons, not_or] at hz ⊢
     exact ⟨hz.1, hz.2.2⟩
 
+/-- Induction along the construction of the quasi-tableau in `QuasiTab.build`. -/
+theorem QuasiTab.build_induction {inC : Finset Sequent}
+    {motive : List Sequent → Sequent → Prop}
+    (case1 : ∀ Hist Δ, Δ ∈ inC ∧ Δ ∉ Hist → (∀ Pi, motive (Δ :: Hist) Pi) → motive Hist Δ)
+    (case2 : ∀ Hist Δ, ¬ (Δ ∈ inC ∧ Δ ∉ Hist) → motive Hist Δ)
+    (Hist : List Sequent) (Δ : Sequent) : motive Hist Δ :=
+  QuasiTab.build.induct (inC := inC) (motive := motive) case1 case2 Hist Δ
+
 open QuasiTab Typ in
 /-- A node of `Q` of type 1 that is a repeat or an exit is a leaf. -/
 lemma QuasiTab.build_of_leaf {inC step Hist Δ} (h : ¬ (Δ ∈ inC ∧ Δ ∉ Hist)) :

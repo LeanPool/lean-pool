@@ -300,27 +300,27 @@ the twice-interpreted universe, as subtypes. -/
 noncomputable def RelFOInterpretation.compEquivRel :
     (J.compRel I).MapRel A ≃ J.MapRel (I.MapRel A) where
   toFun x :=
-    let h := (J.realize_compRel_domFormula I x.1.1 x.1.2).mp x.2
-    ⟨(x.1.1.1, fun k => ⟨(x.1.1.2 k, fun j => x.1.2 (finProdFinEquiv (k, j))), h.choose k⟩),
+    let h := (J.realize_compRel_domFormula I x.val.1 x.val.2).mp x.property
+    ⟨(x.val.1.1, fun k => ⟨(x.val.1.2 k, fun j => x.val.2 (finProdFinEquiv (k, j))), h.choose k⟩),
       h.choose_spec⟩
   invFun y :=
-    ⟨((y.1.1, fun k => (y.1.2 k).1.1),
-        fun m => (y.1.2 (finProdFinEquiv.symm m).1).1.2 (finProdFinEquiv.symm m).2), by
+    ⟨((y.val.1, fun k => (y.val.2 k).val.1),
+        fun m => (y.val.2 (finProdFinEquiv.symm m).1).val.2 (finProdFinEquiv.symm m).2), by
       refine (J.realize_compRel_domFormula I _ _).mpr ?_
       have hcoord : ∀ (k : Fin d₂) (j : Fin d₁),
-          (fun m => (y.1.2 (finProdFinEquiv.symm m).1).1.2 (finProdFinEquiv.symm m).2)
-            (finProdFinEquiv (k, j)) = (y.1.2 k).1.2 j := by
+          (fun m => (y.val.2 (finProdFinEquiv.symm m).1).val.2 (finProdFinEquiv.symm m).2)
+            (finProdFinEquiv (k, j)) = (y.val.2 k).val.2 j := by
         intro k j; simp only [Equiv.symm_apply_apply]
-      have hinner : ∀ k, (I.domFormula (y.1.2 k).1.1).Realize
-          (fun j => (fun m => (y.1.2 (finProdFinEquiv.symm m).1).1.2 (finProdFinEquiv.symm m).2)
+      have hinner : ∀ k, (I.domFormula (y.val.2 k).val.1).Realize
+          (fun j => (fun m => (y.val.2 (finProdFinEquiv.symm m).1).val.2 (finProdFinEquiv.symm m).2)
             (finProdFinEquiv (k, j))) :=
-        fun k => by rw [funext (hcoord k)]; exact (y.1.2 k).2
+        fun k => by rw [funext (hcoord k)]; exact (y.val.2 k).property
       refine ⟨hinner, ?_⟩
-      have henv : (fun k => (⟨((y.1.2 k).1.1,
-          fun j => (fun m => (y.1.2 (finProdFinEquiv.symm m).1).1.2 (finProdFinEquiv.symm m).2)
-            (finProdFinEquiv (k, j))), hinner k⟩ : I.MapRel A)) = y.1.2 :=
+      have henv : (fun k => (⟨((y.val.2 k).val.1,
+          fun j => (fun m => (y.val.2 (finProdFinEquiv.symm m).1).val.2 (finProdFinEquiv.symm m).2)
+            (finProdFinEquiv (k, j))), hinner k⟩ : I.MapRel A)) = y.val.2 :=
         funext fun k => Subtype.ext (Prod.ext rfl (funext (hcoord k)))
-      rw [henv]; exact y.2⟩
+      rw [henv]; exact y.property⟩
   left_inv x := by
     apply Subtype.ext
     obtain ⟨⟨⟨t, tg⟩, w⟩, hx⟩ := x
@@ -334,8 +334,8 @@ noncomputable def RelFOInterpretation.compEquivRel :
     refine Prod.ext rfl (funext fun k => ?_)
     apply Subtype.ext
     refine Prod.ext rfl (funext fun j => ?_)
-    change (u (finProdFinEquiv.symm (finProdFinEquiv (k, j))).1).1.2
-        (finProdFinEquiv.symm (finProdFinEquiv (k, j))).2 = (u k).1.2 j
+    change (u (finProdFinEquiv.symm (finProdFinEquiv (k, j))).1).val.2
+        (finProdFinEquiv.symm (finProdFinEquiv (k, j))).2 = (u k).val.2 j
     rw [Equiv.symm_apply_apply]
 
 theorem RelFOInterpretation.relMap_compRel {n : ℕ} (R : L₃.Relations n)
@@ -344,11 +344,12 @@ theorem RelFOInterpretation.relMap_compRel {n : ℕ} (R : L₃.Relations n)
       RelMap (M := J.MapRel (I.MapRel A)) R (J.compEquivRel I ∘ x) := by
   rw [RelFOInterpretation.relMap_mapRel, RelFOInterpretation.relMap_mapRel]
   simp only [RelFOInterpretation.compRel, Formula.realize_relabel]
-  rw [I.realize_pullRel (J.relFormula R fun i => (x i).1.1.1)
-    (Sum.elim (fun p => (x p.1).1.1.2 p.2) Fin.elim0)
-    ((fun p => (x p.1).1.2 p.2) ∘ compRelabel) (by
+  rw [I.realize_pullRel (J.relFormula R fun i => (x i).val.1.1)
+    (Sum.elim (fun p => (x p.1).val.1.2 p.2) Fin.elim0)
+    ((fun p => (x p.1).val.2 p.2) ∘ compRelabel) (by
       rintro (p | z)
-      · exact ((J.realize_compRel_domFormula I (x p.1).1.1 (x p.1).1.2).mp (x p.1).2).choose p.2
+      · exact ((J.realize_compRel_domFormula I (x p.1).val.1 (x p.1).val.2).mp
+          (x p.1).property).choose p.2
       · exact z.elim0)]
   refine iff_of_eq ?_
   congr 1
@@ -410,8 +411,8 @@ noncomputable def RelFOInterpretation.ordExtendRelLEquiv :
         cases r with
         | le =>
           exact ((realize_lexLeF (L := L₁) (A := A) (Tag := T) (d := d)
-              (t₁ := (x 0).1.1) (t₂ := (x 1).1.1) (v := fun p => (x p.1).1.2 p.2)).trans
-            (tagTupleLe_iff_le (x 0).1 (x 1).1)).symm }
+              (t₁ := (x 0).val.1) (t₂ := (x 1).val.1) (v := fun p => (x p.1).val.2 p.2)).trans
+            (tagTupleLe_iff_le (x 0).val (x 1).val)).symm }
 
 end OrdExtend
 

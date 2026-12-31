@@ -30,7 +30,7 @@ variable {S : Type} [TopologicalSpace S]
 
 /-- A small initial piece of a path stays in an open set. -/
 theorem exists_initial {f : unitInterval → S} (hf : Continuous f) {N : Set S} (hN : IsOpen N)
-  (hf0 : f 0 ∈ N) : ∃ t : unitInterval, 0 < t.1 ∧ t.1 < 1 ∧ ∀ s, s ≤ t → f s ∈ N := by
+  (hf0 : f 0 ∈ N) : ∃ t : unitInterval, 0 < t.val ∧ t.val < 1 ∧ ∀ s, s ≤ t → f s ∈ N := by
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp (hN.preimage hf) 0 hf0
   have h2 : 0 < min (r / 2) (1 / 2 : ℝ) := lt_min (by positivity) (by norm_num)
   have h3 : min (r / 2) (1 / 2 : ℝ) ≤ 1 / 2 := min_le_right _ _
@@ -38,40 +38,41 @@ theorem exists_initial {f : unitInterval → S} (hf : Continuous f) {N : Set S} 
   · change min (r / 2) (1 / 2 : ℝ) < 1
     linarith
   · rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-    have h1 : s.1 ≤ min (r / 2) (1 / 2) := hs
+    have h1 : s.val ≤ min (r / 2) (1 / 2) := hs
     have h4 : min (r / 2) (1 / 2 : ℝ) ≤ r / 2 := min_le_left _ _
-    have h5 := s.2.1
-    change |s.1 - 0| < r
+    have h5 := s.property.1
+    change |s.val - 0| < r
     rw [sub_zero, abs_of_nonneg h5]
     linarith
 
 /-- The arc `f` from `f t` on. -/
-theorem exists_tail {f : unitInterval → S} (hf : IsArcMap f) {t : unitInterval} (ht0 : 0 < t.1)
-  (ht1 : t.1 < 1) :
+theorem exists_tail {f : unitInterval → S} (hf : IsArcMap f) {t : unitInterval} (ht0 : 0 < t.val)
+  (ht1 : t.val < 1) :
     ∃ A : unitInterval → S, IsArcMap A ∧ A 0 = f t ∧ (∀ s, s ≠ 0 → ∃ s', t < s' ∧ A s = f s') ∧
       (∀ s, t ≤ s → ∃ s', A s' = f s) ∧ A 1 = f 1 := by
   let par : unitInterval → unitInterval := fun s =>
-    ⟨t.1 + s.1 * (1 - t.1), by nlinarith [s.2.1, t.2.2], by nlinarith [s.2.2, t.2.2]⟩
+    ⟨t.val + s.val * (1 - t.val), by nlinarith [s.property.1, t.property.2],
+        by nlinarith [s.property.2, t.property.2]⟩
   have hparc : Continuous par := by
     refine Continuous.subtype_mk ?_ _
     fun_prop
   have hpar0 : par 0 = t := Subtype.ext (by simp [par])
   have hpari : Function.Injective par := fun s s' h => by
-    have h1 : t.1 + s.1 * (1 - t.1) = t.1 + s'.1 * (1 - t.1) := congrArg Subtype.val h
-    have h2 : s.1 * (1 - t.1) = s'.1 * (1 - t.1) := by linarith
+    have h1 : t.val + s.val * (1 - t.val) = t.val + s'.val * (1 - t.val) := congrArg Subtype.val h
+    have h2 : s.val * (1 - t.val) = s'.val * (1 - t.val) := by linarith
     exact Subtype.ext (mul_right_cancel₀ (sub_ne_zero.mpr (ne_of_gt ht1)) h2)
   have hpar1 : par 1 = 1 := Subtype.ext (by simp [par])
   refine ⟨f ∘ par, ⟨hf.1.comp hparc, hf.2.comp hpari⟩, by simp [hpar0], fun s hs => ⟨par s, ?_,
     rfl⟩, fun s hs => ?_, by simp [hpar1]⟩
-  · have h1 : 0 < s.1 := lt_of_le_of_ne s.2.1 fun h => hs (Subtype.ext h.symm)
-    change t.1 < t.1 + s.1 * (1 - t.1)
+  · have h1 : 0 < s.val := lt_of_le_of_ne s.property.1 fun h => hs (Subtype.ext h.symm)
+    change t.val < t.val + s.val * (1 - t.val)
     nlinarith
-  · have hst : t.1 ≤ s.1 := hs
-    have hd : 0 < 1 - t.1 := by linarith
-    let s' : unitInterval := ⟨(s.1 - t.1) / (1 - t.1), div_nonneg (by linarith) hd.le,
-      (div_le_one hd).mpr (by linarith [s.2.2])⟩
+  · have hst : t.val ≤ s.val := hs
+    have hd : 0 < 1 - t.val := by linarith
+    let s' : unitInterval := ⟨(s.val - t.val) / (1 - t.val), div_nonneg (by linarith) hd.le,
+      (div_le_one hd).mpr (by linarith [s.property.2])⟩
     refine ⟨s', congrArg f (Subtype.ext ?_)⟩
-    change t.1 + (s.1 - t.1) / (1 - t.1) * (1 - t.1) = s.1
+    change t.val + (s.val - t.val) / (1 - t.val) * (1 - t.val) = s.val
     field_simp
     ring
 
@@ -87,7 +88,7 @@ theorem exists_step (hS : IsSurface S) {f : unitInterval → S} (hf : IsArcMap f
   obtain ⟨A, hA, hA0, hAf, hfA, -⟩ := exists_tail hf ht0 ht1
   have hne : ∀ s', t < s' → s' ≠ 0 := fun s' h h0 => by
     rw [h0] at h
-    exact absurd (show t.1 < 0 from h) (not_lt.mpr t.2.1)
+    exact absurd (show t.val < 0 from h) (not_lt.mpr t.property.1)
   let Y : Set S := f '' Iic t
   have hYc : IsClosed Y := (isClosed_Iic.isCompact.image hf.1).isClosed
   have hZY : IsClosed (Z ∪ Y ∪ W) := (hZ.union hYc).union hW
@@ -129,14 +130,14 @@ theorem exists_step (hS : IsSurface S) {f : unitInterval → S} (hf : IsArcMap f
 /-- The step of `exists_shrink_part`: first slide the new line, then apply the moves for the lines
 after it. -/
 theorem shrink_step (hS : IsSurface S) {P A R' W Q : Set S} (hP : IsClosed P) (hRf : R'.Finite)
-  (f : unitInterval ≃ₜ A) (hbd : ∀ s, s ≠ 0 → (f s).1 ∉ bd S) (hfP : ∀ s, s ≠ 0 → (f s).1 ∉ P)
-    (hW : IsClosed W) (hfW : ∀ s, (f s).1 ∉ W) (hRoff : ∀ r ∈ R', r ∈ bd S ∨ r ∉ P ∪ A)
+  (f : unitInterval ≃ₜ A) (hbd : ∀ s, s ≠ 0 → (f s).val ∉ bd S) (hfP : ∀ s, s ≠ 0 → (f s).val ∉ P)
+    (hW : IsClosed W) (hfW : ∀ s, (f s).val ∉ W) (hRoff : ∀ r ∈ R', r ∈ bd S ∨ r ∉ P ∪ A)
       (hR : ∀ N, IsOpen N → P ∪ A ⊆ N → R' ⊆ N → Disjoint N W → ∃ α : S ≃ₜ S, IsMove α ∧ (∀ z ∈
         (P ∪ A) ∪ Q, α z ∈ N) ∧ ∀ z ∈ W, α z = z)
     (N : Set S) (hN : IsOpen N) (hPN : P ⊆ N) (hRN : R' ⊆ N) (hNW : Disjoint N W) (hf0 :
-      (f 0).1 ∈ N) : ∃ α : S ≃ₜ S, IsMove α ∧ (∀ z ∈ P ∪ A ∪ Q, α z ∈ N) ∧ ∀ z ∈ W, α z = z := by
+      (f 0).val ∈ N) : ∃ α : S ≃ₜ S, IsMove α ∧ (∀ z ∈ P ∪ A ∪ Q, α z ∈ N) ∧ ∀ z ∈ W, α z = z := by
   have ht2 : T2Space S := hS.2.1
-  have hc : IsArcMap fun t => (f t).1 := ⟨by fun_prop, fun x y h => f.injective (Subtype.ext h)⟩
+  have hc : IsArcMap fun t => (f t).val := ⟨by fun_prop, fun x y h => f.injective (Subtype.ext h)⟩
   have hR'c : IsClosed R' := hRf.isClosed
   obtain ⟨α₀, hm₀, hZ₀, hf₀, hW₀⟩ := exists_step hS hc (hP.union hR'c) hN hW hNW hfW
     (union_subset hPN hRN) hf0 hbd (fun s hs h => by
@@ -144,10 +145,10 @@ theorem shrink_step (hS : IsSurface S) {P A R' W Q : Set S} (hP : IsClosed P) (h
     · exact hfP s hs h
     · rcases hRoff _ h with h' | h'
       · exact hbd s hs h'
-      · exact h' (.inr (f s).2))
+      · exact h' (.inr (f s).property))
   obtain ⟨α₁, hm₁, h₁, hw₁⟩ := hR (α₀ ⁻¹' N) (hN.preimage α₀.continuous) (union_subset (fun z hz
     => hZ₀ z (.inl hz)) fun z hz => by
-      obtain ⟨t, rfl⟩ : ∃ t, (f t).1 = z := ⟨f.symm ⟨z, hz⟩, by simp⟩
+      obtain ⟨t, rfl⟩ : ∃ t, (f t).val = z := ⟨f.symm ⟨z, hz⟩, by simp⟩
       exact hf₀ t) (fun z hz => hZ₀ z (.inr hz)) (disjoint_left.mpr fun z hz hzW => by
       have h1 : α₀ z ∈ N := hz
       rw [hW₀ z hzW] at h1
@@ -211,21 +212,23 @@ theorem exists_shrink_part (hS : IsSurface S) {B : Set S} {l : List (Set S)} {k 
     have hl' : ∀ A' ∈ l, A' ⊆ K ∨ Disjoint A' K := fun A' h => hl A' (List.mem_cons_of_mem _ h)
     rcases hl A List.mem_cons_self with hAK | hAK
     · obtain ⟨f⟩ := hA
-      have hL : IsLineWithEnds A (f 0).1 (f 1).1 := ⟨f, rfl, rfl⟩
-      have hoff : ∀ s, (f s).1 ∉ B := fun s h => by
-        have : (f s).1 ∈ A ∩ B := ⟨(f s).2, h⟩
+      have hL : IsLineWithEnds A (f 0).val (f 1).val := ⟨f, rfl, rfl⟩
+      have hoff : ∀ s, (f s).val ∉ B := fun s h => by
+        have : (f s).val ∈ A ∩ B := ⟨(f s).property, h⟩
         rw [hd] at this
         exact this
       obtain ⟨R', hRf, hRK, hRoff, hR⟩ := ih (P ∪ A) K (hP.union hL.isCompact.isClosed) (hup hB)
         (hgrow hK) hl'
-      refine ⟨insert (f 0).1 R', hRf.insert _, insert_subset (hAK (f 0).2) hRK, fun r hr => ?_,
+      refine ⟨insert (f 0).val R', hRf.insert _, insert_subset (hAK (f 0).property) hRK,
+          fun r hr => ?_,
         fun W hW hWK N hN hPN hRN hNW => ?_⟩
       · rcases hr with rfl | hr
         · exact .inr fun h => hoff 0 (hB (.inr h))
         · exact (hRoff r hr).imp id fun h h' => h (.inl h')
       · obtain ⟨α, hm, h1, h2⟩ := shrink_step hS hP hRf f (fun s _ h => hoff s (hB (.inl h)))
           (fun s _ h => hoff s (hB (.inr h))) hW (fun s h => disjoint_left.mp hWK h (hAK
-            (f s).2)) hRoff (hR W hW hWK) N hN hPN (fun r hr => hRN (mem_insert_of_mem _ hr)) hNW
+            (f s).property)) hRoff (hR W hW hWK) N hN hPN (fun r hr => hRN (mem_insert_of_mem _ hr))
+                hNW
               (hRN (mem_insert _ _))
         exact ⟨α, hm, fun z hz => h1 z (hmem hz), h2⟩
     · obtain ⟨R', hRf, hRK, hRoff, hR⟩ := ih P K hP (hB.trans subset_union_left) (hgrow' hK hAK) hl'
@@ -237,14 +240,14 @@ theorem exists_shrink_part (hS : IsSurface S) {B : Set S} {l : List (Set S)} {k 
     have hl' : ∀ A' ∈ l, A' ⊆ K ∨ Disjoint A' K := fun A' h => hl A' (List.mem_cons_of_mem _ h)
     rcases hl A List.mem_cons_self with hAK | hAK
     · obtain ⟨f, h0, h1⟩ := id hA
-      have hoff : ∀ s, s ≠ 0 → (f s).1 ∉ B := fun s hs h => by
-        have h2 : (f s).1 ∈ A ∩ B := ⟨(f s).2, h⟩
+      have hoff : ∀ s, s ≠ 0 → (f s).val ∉ B := fun s hs h => by
+        have h2 : (f s).val ∈ A ∩ B := ⟨(f s).property, h⟩
         rw [hd] at h2
-        have h3 : (f s).1 = (f 0).1 := h2.trans h0.symm
+        have h3 : (f s).val = (f 0).val := h2.trans h0.symm
         exact hs (f.injective (Subtype.ext h3))
       obtain ⟨R', hRf, hRK, hRoff, hR⟩ := ih (P ∪ A) K (hP.union hA.isCompact.isClosed) (hup hB)
         (hgrow hK) hl'
-      have hpA : p ∈ A := h0 ▸ (f 0).2
+      have hpA : p ∈ A := h0 ▸ (f 0).property
       refine ⟨R' ∪ ({p} \ P), hRf.union ((finite_singleton p).subset sdiff_subset),
         union_subset hRK ?_, fun r hr => ?_, fun W hW hWK N hN hPN hRN hNW => ?_⟩
       · rintro _ ⟨rfl, -⟩
@@ -254,7 +257,7 @@ theorem exists_shrink_part (hS : IsSurface S) {B : Set S} {l : List (Set S)} {k 
         · exact .inr hr.2
       · obtain ⟨α, hm, h1, h2⟩ := shrink_step hS hP hRf f (fun s hs h => hoff s hs (hB (.inl h)))
           (fun s hs h => hoff s hs (hB (.inr h))) hW (fun s h => disjoint_left.mp hWK h (hAK
-            (f s).2)) hRoff (hR W hW hWK) N hN hPN (fun r hr => hRN (.inl hr)) hNW (by
+            (f s).property)) hRoff (hR W hW hWK) N hN hPN (fun r hr => hRN (.inl hr)) hNW (by
           rw [h0]
           by_cases hpP : p ∈ P
           · exact hPN hpP

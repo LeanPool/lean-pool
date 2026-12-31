@@ -91,19 +91,19 @@ lemma IsLevySimple.memLp_coe {N : PoissonRandomMeasure P ν} {V : (ℝ × ℝ ×
 /-- The **elementary compensated integral** `∑_{b} φ_b(·) · Ñ(box b)(·)` of a marked simple
 integrand, as a function `Ω → ℝ`. -/
 noncomputable def intSum (N : PoissonRandomMeasure P ν) (V : levySimpleModule N) : Ω → ℝ :=
-  V.1.sum fun b φ => fun ω => φ ω * N.compensated (indexBox b) ω
+  V.val.sum fun b φ => fun ω => φ ω * N.compensated (indexBox b) ω
 
 /-- The elementary integral is in `L²(P)`: a finite sum of `L²` terms `φ_b · Ñ(box b)`
 (`memLp_adapted_mul_compensated`). -/
 lemma memLp_intSum (N : PoissonRandomMeasure P ν) (V : levySimpleModule N) :
     MemLp (intSum N V) 2 P := by
   have hrw : intSum N V
-      = fun ω => ∑ b ∈ V.1.support, V.1 b ω * N.compensated (indexBox b) ω := by
+      = fun ω => ∑ b ∈ V.val.support, V.val b ω * N.compensated (indexBox b) ω := by
     funext ω; simp only [intSum, Finsupp.sum, Finset.sum_apply]
   rw [hrw]
-  exact memLp_finsetSum V.1.support fun b hb =>
-    memLp_adapted_mul_compensated N (V.2.markMeasurable b hb) (V.2.markFinite b hb)
-      (V.2.adapted b hb) (V.2.memLp_coe b)
+  exact memLp_finsetSum V.val.support fun b hb =>
+    memLp_adapted_mul_compensated N (V.property.markMeasurable b hb) (V.property.markFinite b hb)
+      (V.property.adapted b hb) (V.property.memLp_coe b)
 
 /-- The elementary integral is additive in the integrand. -/
 lemma intSum_add (N : PoissonRandomMeasure P ν) (V W : levySimpleModule N) :
@@ -180,19 +180,19 @@ lemma memLp_indicatorTerm {s t : ℝ} {A : Set E}
 `Ω × (ℝ × E)`. -/
 noncomputable def embFun (N : PoissonRandomMeasure P ν) (V : levySimpleModule N) :
     Ω × (ℝ × E) → ℝ :=
-  V.1.sum fun b φ => fun p => φ p.1 * (indexBox b).indicator (fun _ => (1 : ℝ)) p.2
+  V.val.sum fun b φ => fun p => φ p.1 * (indexBox b).indicator (fun _ => (1 : ℝ)) p.2
 
 /-- The integrand is in `L²(P ⊗ ν̂)`: a finite sum of `L²` box terms (`memLp_indicatorTerm`). -/
 lemma memLp_embFun (N : PoissonRandomMeasure P ν) (V : levySimpleModule N) :
     MemLp (embFun N V) 2 (P.prod (referenceIntensity ν)) := by
-  have hrw : embFun N V = fun p => ∑ b ∈ V.1.support,
-      V.1 b p.1 * (Set.Ioc b.1 b.2.1 ×ˢ b.2.2).indicator (fun _ => (1 : ℝ)) p.2 := by
+  have hrw : embFun N V = fun p => ∑ b ∈ V.val.support,
+      V.val b p.1 * (Set.Ioc b.1 b.2.1 ×ˢ b.2.2).indicator (fun _ => (1 : ℝ)) p.2 := by
     funext p; simp only [embFun, indexBox, Finsupp.sum, Finset.sum_apply]
   rw [hrw]
-  refine memLp_finsetSum V.1.support ?_
+  refine memLp_finsetSum V.val.support ?_
   intro b hb
-  exact memLp_indicatorTerm (V.2.markMeasurable b hb) (V.2.markFinite b hb)
-    ((V.2.measurable_coe b).mono (N.pastFiltration.le b.1) le_rfl) (V.2.memLp_coe b)
+  exact memLp_indicatorTerm (V.property.markMeasurable b hb) (V.property.markFinite b hb)
+    ((V.property.measurable_coe b).mono (N.pastFiltration.le b.1) le_rfl) (V.property.memLp_coe b)
 
 /-- The integrand embedding is additive in the integrand. -/
 lemma embFun_add (N : PoissonRandomMeasure P ν) (V W : levySimpleModule N) :
@@ -235,80 +235,82 @@ noncomputable def emb (N : PoissonRandomMeasure P ν) :
 
 /-- Each box term of the elementary integral is in `L²(P)`. -/
 lemma memLp_intTerm (N : PoissonRandomMeasure P ν) (V : levySimpleModule N)
-    {b : ℝ × ℝ × Set E} (hb : b ∈ V.1.support) :
-    MemLp (fun ω => V.1 b ω * N.compensated (indexBox b) ω) 2 P :=
-  memLp_adapted_mul_compensated N (V.2.markMeasurable b hb) (V.2.markFinite b hb)
-    (V.2.adapted b hb) (V.2.memLp_coe b)
+    {b : ℝ × ℝ × Set E} (hb : b ∈ V.val.support) :
+    MemLp (fun ω => V.val b ω * N.compensated (indexBox b) ω) 2 P :=
+  memLp_adapted_mul_compensated N (V.property.markMeasurable b hb) (V.property.markFinite b hb)
+    (V.property.adapted b hb) (V.property.memLp_coe b)
 
 /-- Each box term of the integrand is in `L²(P ⊗ ν̂)`. -/
 lemma memLp_embTerm (N : PoissonRandomMeasure P ν) (V : levySimpleModule N)
-    {b : ℝ × ℝ × Set E} (hb : b ∈ V.1.support) :
-    MemLp (fun p : Ω × (ℝ × E) => V.1 b p.1 * (indexBox b).indicator (fun _ => (1 : ℝ)) p.2) 2
+    {b : ℝ × ℝ × Set E} (hb : b ∈ V.val.support) :
+    MemLp (fun p : Ω × (ℝ × E) => V.val b p.1 * (indexBox b).indicator (fun _ => (1 : ℝ)) p.2) 2
       (P.prod (referenceIntensity ν)) :=
-  memLp_indicatorTerm (V.2.markMeasurable b hb) (V.2.markFinite b hb)
-    ((V.2.measurable_coe b).mono (N.pastFiltration.le b.1) le_rfl) (V.2.memLp_coe b)
+  memLp_indicatorTerm (V.property.markMeasurable b hb) (V.property.markFinite b hb)
+    ((V.property.measurable_coe b).mono (N.pastFiltration.le b.1) le_rfl) (V.property.memLp_coe b)
 
 /-- A pair of elementary-integral box terms has an integrable product (`L² · L²`), in scalar-lambda
 form (so the double-sum `∫ = ∑∫` rewrites match). -/
 lemma integrable_intPair (N : PoissonRandomMeasure P ν) (V : levySimpleModule N)
-    {ba bb : ℝ × ℝ × Set E} (hba : ba ∈ V.1.support) (hbb : bb ∈ V.1.support) :
-    Integrable (fun ω => (V.1 ba ω * N.compensated (indexBox ba) ω)
-      * (V.1 bb ω * N.compensated (indexBox bb) ω)) P :=
+    {ba bb : ℝ × ℝ × Set E} (hba : ba ∈ V.val.support) (hbb : bb ∈ V.val.support) :
+    Integrable (fun ω => (V.val ba ω * N.compensated (indexBox ba) ω)
+      * (V.val bb ω * N.compensated (indexBox bb) ω)) P :=
   (memLp_intTerm N V hba).integrable_mul (memLp_intTerm N V hbb)
 
 /-- A pair of integrand box terms has an integrable product (`L² · L²`), in scalar-lambda form. -/
 lemma integrable_embPair (N : PoissonRandomMeasure P ν) (V : levySimpleModule N)
-    {ba bb : ℝ × ℝ × Set E} (hba : ba ∈ V.1.support) (hbb : bb ∈ V.1.support) :
+    {ba bb : ℝ × ℝ × Set E} (hba : ba ∈ V.val.support) (hbb : bb ∈ V.val.support) :
     Integrable (fun p : Ω × (ℝ × E) =>
-      (V.1 ba p.1 * (indexBox ba).indicator (fun _ => (1 : ℝ)) p.2)
-        * (V.1 bb p.1 * (indexBox bb).indicator (fun _ => (1 : ℝ)) p.2))
+      (V.val ba p.1 * (indexBox ba).indicator (fun _ => (1 : ℝ)) p.2)
+        * (V.val bb p.1 * (indexBox bb).indicator (fun _ => (1 : ℝ)) p.2))
       (P.prod (referenceIntensity ν)) :=
   (memLp_embTerm N V hba).integrable_mul (memLp_embTerm N V hbb)
 
 /-- **The `L²(P)` second moment as a double sum** over the box family. -/
 lemma intSum_sq_integral (N : PoissonRandomMeasure P ν) (V : levySimpleModule N) :
     ∫ ω, (intSum N V ω) ^ 2 ∂P
-      = ∑ ba ∈ V.1.support, ∑ bb ∈ V.1.support,
-          ∫ ω, (V.1 ba ω * N.compensated (indexBox ba) ω)
-                * (V.1 bb ω * N.compensated (indexBox bb) ω) ∂P := by
+      = ∑ ba ∈ V.val.support, ∑ bb ∈ V.val.support,
+          ∫ ω, (V.val ba ω * N.compensated (indexBox ba) ω)
+                * (V.val bb ω * N.compensated (indexBox bb) ω) ∂P := by
   have hrw : intSum N V
-      = fun ω => ∑ b ∈ V.1.support, V.1 b ω * N.compensated (indexBox b) ω := by
+      = fun ω => ∑ b ∈ V.val.support, V.val b ω * N.compensated (indexBox b) ω := by
     funext ω; simp only [intSum, Finsupp.sum, Finset.sum_apply]
   rw [hrw]
-  have hsq : (fun ω => (∑ b ∈ V.1.support, V.1 b ω * N.compensated (indexBox b) ω) ^ 2)
-      = fun ω => ∑ ba ∈ V.1.support, ∑ bb ∈ V.1.support,
-          (V.1 ba ω * N.compensated (indexBox ba) ω)
-            * (V.1 bb ω * N.compensated (indexBox bb) ω) := by
+  have hsq : (fun ω => (∑ b ∈ V.val.support, V.val b ω * N.compensated (indexBox b) ω) ^ 2)
+      = fun ω => ∑ ba ∈ V.val.support, ∑ bb ∈ V.val.support,
+          (V.val ba ω * N.compensated (indexBox ba) ω)
+            * (V.val bb ω * N.compensated (indexBox bb) ω) := by
     funext ω; rw [sq, Finset.sum_mul_sum]
   rw [hsq]
-  rw [integral_finsetSum V.1.support fun ba hba => integrable_finsetSum V.1.support fun bb hbb =>
+  rw [integral_finsetSum V.val.support fun ba hba => integrable_finsetSum V.val.support fun bb
+      hbb =>
     integrable_intPair N V hba hbb]
   refine Finset.sum_congr rfl fun ba hba => ?_
-  exact integral_finsetSum V.1.support fun bb hbb =>
+  exact integral_finsetSum V.val.support fun bb hbb =>
     integrable_intPair N V hba hbb
 
 /-- **The `L²(P ⊗ ν̂)` integrand norm as a double sum** over the box family. -/
 lemma embFun_sq_integral (N : PoissonRandomMeasure P ν) (V : levySimpleModule N) :
     ∫ p, (embFun N V p) ^ 2 ∂(P.prod (referenceIntensity ν))
-      = ∑ ba ∈ V.1.support, ∑ bb ∈ V.1.support,
-          ∫ p, (V.1 ba p.1 * (indexBox ba).indicator (fun _ => (1 : ℝ)) p.2)
-                * (V.1 bb p.1 * (indexBox bb).indicator (fun _ => (1 : ℝ)) p.2)
+      = ∑ ba ∈ V.val.support, ∑ bb ∈ V.val.support,
+          ∫ p, (V.val ba p.1 * (indexBox ba).indicator (fun _ => (1 : ℝ)) p.2)
+                * (V.val bb p.1 * (indexBox bb).indicator (fun _ => (1 : ℝ)) p.2)
             ∂(P.prod (referenceIntensity ν)) := by
-  have hrw : embFun N V = fun p => ∑ b ∈ V.1.support,
-      V.1 b p.1 * (indexBox b).indicator (fun _ => (1 : ℝ)) p.2 := by
+  have hrw : embFun N V = fun p => ∑ b ∈ V.val.support,
+      V.val b p.1 * (indexBox b).indicator (fun _ => (1 : ℝ)) p.2 := by
     funext p; simp only [embFun, Finsupp.sum, Finset.sum_apply]
   rw [hrw]
   have hsq : (fun p : Ω × (ℝ × E) =>
-        (∑ b ∈ V.1.support, V.1 b p.1 * (indexBox b).indicator (fun _ => (1 : ℝ)) p.2) ^ 2)
-      = fun p => ∑ ba ∈ V.1.support, ∑ bb ∈ V.1.support,
-          (V.1 ba p.1 * (indexBox ba).indicator (fun _ => (1 : ℝ)) p.2)
-            * (V.1 bb p.1 * (indexBox bb).indicator (fun _ => (1 : ℝ)) p.2) := by
+        (∑ b ∈ V.val.support, V.val b p.1 * (indexBox b).indicator (fun _ => (1 : ℝ)) p.2) ^ 2)
+      = fun p => ∑ ba ∈ V.val.support, ∑ bb ∈ V.val.support,
+          (V.val ba p.1 * (indexBox ba).indicator (fun _ => (1 : ℝ)) p.2)
+            * (V.val bb p.1 * (indexBox bb).indicator (fun _ => (1 : ℝ)) p.2) := by
     funext p; rw [sq, Finset.sum_mul_sum]
   rw [hsq]
-  rw [integral_finsetSum V.1.support fun ba hba => integrable_finsetSum V.1.support fun bb hbb =>
+  rw [integral_finsetSum V.val.support fun ba hba => integrable_finsetSum V.val.support fun bb
+      hbb =>
     integrable_embPair N V hba hbb]
   refine Finset.sum_congr rfl fun ba hba => ?_
-  exact integral_finsetSum V.1.support fun bb hbb =>
+  exact integral_finsetSum V.val.support fun bb hbb =>
     integrable_embPair N V hba hbb
 
 /-- **The per-pair identity** connecting the two double sums: the compensated-integral pairing of
@@ -317,45 +319,50 @@ two box terms equals the `L²(P ⊗ ν̂)` pairing of the two integrand terms �
 `integral_bilinear_pairing` (rung 2, ordering the pair by start), the `⟶` is Fubini
 (`integral_prod_mul`) on the product measure. -/
 lemma pair_integral_eq (N : PoissonRandomMeasure P ν) (V : levySimpleModule N)
-    {ba bb : ℝ × ℝ × Set E} (hba : ba ∈ V.1.support) (hbb : bb ∈ V.1.support) :
-    ∫ ω, (V.1 ba ω * N.compensated (indexBox ba) ω)
-          * (V.1 bb ω * N.compensated (indexBox bb) ω) ∂P
-      = ∫ p, (V.1 ba p.1 * (indexBox ba).indicator (fun _ => (1 : ℝ)) p.2)
-              * (V.1 bb p.1 * (indexBox bb).indicator (fun _ => (1 : ℝ)) p.2)
+    {ba bb : ℝ × ℝ × Set E} (hba : ba ∈ V.val.support) (hbb : bb ∈ V.val.support) :
+    ∫ ω, (V.val ba ω * N.compensated (indexBox ba) ω)
+          * (V.val bb ω * N.compensated (indexBox bb) ω) ∂P
+      = ∫ p, (V.val ba p.1 * (indexBox ba).indicator (fun _ => (1 : ℝ)) p.2)
+              * (V.val bb p.1 * (indexBox bb).indicator (fun _ => (1 : ℝ)) p.2)
           ∂(P.prod (referenceIntensity ν)) := by
-  obtain ⟨C, _, hC⟩ := V.2.bound_coe
-  have hboxams : MeasurableSet (indexBox ba) := measurableSet_Ioc.prod (V.2.markMeasurable ba hba)
-  have hboxbms : MeasurableSet (indexBox bb) := measurableSet_Ioc.prod (V.2.markMeasurable bb hbb)
+  obtain ⟨C, _, hC⟩ := V.property.bound_coe
+  have hboxams : MeasurableSet (indexBox ba) :=
+      measurableSet_Ioc.prod (V.property.markMeasurable ba hba)
+  have hboxbms : MeasurableSet (indexBox bb) :=
+      measurableSet_Ioc.prod (V.property.markMeasurable bb hbb)
   -- the compensated pairing equals `𝔼[φ_ba φ_bb] · ν̂(box ba ∩ box bb)` (WLOG order by start)
-  have hLHS : ∫ ω, (V.1 ba ω * N.compensated (indexBox ba) ω)
-        * (V.1 bb ω * N.compensated (indexBox bb) ω) ∂P
-      = (∫ ω, V.1 ba ω * V.1 bb ω ∂P)
+  have hLHS : ∫ ω, (V.val ba ω * N.compensated (indexBox ba) ω)
+        * (V.val bb ω * N.compensated (indexBox bb) ω) ∂P
+      = (∫ ω, V.val ba ω * V.val bb ω ∂P)
           * (referenceIntensity ν (indexBox ba ∩ indexBox bb)).toReal := by
     rcases le_total ba.1 bb.1 with hab | hab
-    · exact integral_bilinear_pairing N hab (V.2.markMeasurable ba hba) (V.2.markMeasurable bb hbb)
-        (V.2.markFinite ba hba) (V.2.markFinite bb hbb) (V.2.adapted ba hba) (V.2.adapted bb hbb)
+    · exact integral_bilinear_pairing N hab (V.property.markMeasurable ba hba)
+          (V.property.markMeasurable bb hbb)
+        (V.property.markFinite ba hba) (V.property.markFinite bb hbb) (V.property.adapted ba hba)
+            (V.property.adapted bb hbb)
         (fun ω => hC ba ω) (fun ω => hC bb ω)
     · have hpair := integral_bilinear_pairing N (ta := bb.2.1) (tb := ba.2.1) hab
-        (V.2.markMeasurable bb hbb) (V.2.markMeasurable ba hba) (V.2.markFinite bb hbb)
-        (V.2.markFinite ba hba) (V.2.adapted bb hbb) (V.2.adapted ba hba)
+        (V.property.markMeasurable bb hbb) (V.property.markMeasurable ba hba)
+            (V.property.markFinite bb hbb)
+        (V.property.markFinite ba hba) (V.property.adapted bb hbb) (V.property.adapted ba hba)
         (fun ω => hC bb ω) (fun ω => hC ba ω)
-      calc ∫ ω, (V.1 ba ω * N.compensated (indexBox ba) ω)
-              * (V.1 bb ω * N.compensated (indexBox bb) ω) ∂P
-          = ∫ ω, (V.1 bb ω * N.compensated (indexBox bb) ω)
-              * (V.1 ba ω * N.compensated (indexBox ba) ω) ∂P :=
+      calc ∫ ω, (V.val ba ω * N.compensated (indexBox ba) ω)
+              * (V.val bb ω * N.compensated (indexBox bb) ω) ∂P
+          = ∫ ω, (V.val bb ω * N.compensated (indexBox bb) ω)
+              * (V.val ba ω * N.compensated (indexBox ba) ω) ∂P :=
             integral_congr_ae (Filter.Eventually.of_forall fun ω => by ring)
-        _ = (∫ ω, V.1 bb ω * V.1 ba ω ∂P)
+        _ = (∫ ω, V.val bb ω * V.val ba ω ∂P)
               * (referenceIntensity ν (indexBox bb ∩ indexBox ba)).toReal := hpair
-        _ = (∫ ω, V.1 ba ω * V.1 bb ω ∂P)
+        _ = (∫ ω, V.val ba ω * V.val bb ω ∂P)
               * (referenceIntensity ν (indexBox ba ∩ indexBox bb)).toReal := by
             rw [Set.inter_comm (indexBox bb) (indexBox ba)]
             congr 1
             exact integral_congr_ae (Filter.Eventually.of_forall fun ω => by ring)
   -- the integrand pairing equals the same, by Fubini
-  have hRHS : ∫ p, (V.1 ba p.1 * (indexBox ba).indicator (fun _ => (1 : ℝ)) p.2)
-        * (V.1 bb p.1 * (indexBox bb).indicator (fun _ => (1 : ℝ)) p.2)
+  have hRHS : ∫ p, (V.val ba p.1 * (indexBox ba).indicator (fun _ => (1 : ℝ)) p.2)
+        * (V.val bb p.1 * (indexBox bb).indicator (fun _ => (1 : ℝ)) p.2)
           ∂(P.prod (referenceIntensity ν))
-      = (∫ ω, V.1 ba ω * V.1 bb ω ∂P)
+      = (∫ ω, V.val ba ω * V.val bb ω ∂P)
           * (referenceIntensity ν (indexBox ba ∩ indexBox bb)).toReal := by
     have hind : (fun z : ℝ × E => (indexBox ba).indicator (fun _ => (1 : ℝ)) z
           * (indexBox bb).indicator (fun _ => (1 : ℝ)) z)
@@ -363,12 +370,12 @@ lemma pair_integral_eq (N : PoissonRandomMeasure P ν) (V : levySimpleModule N)
       funext z; by_cases hzi : z ∈ indexBox ba <;> by_cases hzj : z ∈ indexBox bb <;>
         simp [Set.indicator_of_mem, Set.indicator_of_notMem, Set.mem_inter_iff, hzi, hzj]
     rw [show (fun p : Ω × (ℝ × E) =>
-            (V.1 ba p.1 * (indexBox ba).indicator (fun _ => (1 : ℝ)) p.2)
-              * (V.1 bb p.1 * (indexBox bb).indicator (fun _ => (1 : ℝ)) p.2))
-          = fun p => (V.1 ba p.1 * V.1 bb p.1)
+            (V.val ba p.1 * (indexBox ba).indicator (fun _ => (1 : ℝ)) p.2)
+              * (V.val bb p.1 * (indexBox bb).indicator (fun _ => (1 : ℝ)) p.2))
+          = fun p => (V.val ba p.1 * V.val bb p.1)
               * ((indexBox ba).indicator (fun _ => (1 : ℝ)) p.2
                   * (indexBox bb).indicator (fun _ => (1 : ℝ)) p.2) from by funext p; ring,
-      integral_prod_mul (fun ω => V.1 ba ω * V.1 bb ω)
+      integral_prod_mul (fun ω => V.val ba ω * V.val bb ω)
         (fun z => (indexBox ba).indicator (fun _ => (1 : ℝ)) z
           * (indexBox bb).indicator (fun _ => (1 : ℝ)) z),
       hind, integral_indicator (hboxams.inter hboxbms), setIntegral_const, smul_eq_mul, mul_one,
@@ -430,7 +437,7 @@ theorem embCorestrict_denseRange (N : PoissonRandomMeasure P ν) :
       = Set.range (emb N) := by
     rw [← Set.range_comp]; rfl
   rw [himg, ← LinearMap.coe_range, ← Submodule.topologicalClosure_coe]
-  exact x.2
+  exact x.property
 
 /-- **The Itô–Lévy compensated-Poisson integral as a CLM** on the `L²` closure of the marked simple
 integrands: the norm-continuous extension of the elementary integral `intAssembly` along the dense

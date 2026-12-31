@@ -55,7 +55,7 @@ theorem closedLaw_zero (q : unitInterval) :
   rw [closedLaw, Measure.map_apply measurable_closedWeight (measurableSet_singleton _), hpre]
   simp only [MeasurableSpace.measurableSet_top, mem_singleton_iff, eq_iff_iff, iff_true,
     not_false_eq_true, bernoulliMeasure_apply_of_mem_of_notMem]
-  rw [ENNReal.ofReal_eq_coe_nnreal q.2.1]
+  rw [ENNReal.ofReal_eq_coe_nnreal q.property.1]
   rfl
 
 /-- Turn a set of open coordinates into zero-one edge weights. -/

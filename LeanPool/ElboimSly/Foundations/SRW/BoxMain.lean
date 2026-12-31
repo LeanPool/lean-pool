@@ -37,7 +37,7 @@ theorem box_large {L : ℤ} (hL : 50000 ≤ L) {y z : ℤ} (hy : y ∈ Icc (0 : 
   have hL0 : (0 : ℝ) < L := by linarith
   obtain ⟨s₁, hs1, hs2, hesc⟩ := escape (show (6000 : ℤ) ≤ L by omega)
   set J : Set ℤ := Icc 0 (L - 1) with hJ
-  have hs1r : (0 : ℝ) ≤ s₁ := s₁.2
+  have hs1r : (0 : ℝ) ≤ s₁ := s₁.val_nonneg
   have h2s : 2 * s₁ ≤ r := by
     rw [← NNReal.coe_le_coe]
     push_cast

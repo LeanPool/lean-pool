@@ -89,7 +89,7 @@ theorem exists_grade_eq_trailingGrade {x : DirectSum ι A} (hx : x ≠ 0) :
     ∃ m : ι, trailingGrade A x = m ∧ x m ≠ 0 := by
   classical
   have hs : x.support.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro hs
     apply hx
     apply DirectSum.ext

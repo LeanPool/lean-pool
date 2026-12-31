@@ -30,22 +30,22 @@ theorem hSub_insert {k : ℕ} {A : Finset (Fin k)} {j : Fin k}
   -- Rewrite all three hSub into explicit filtered sums over Sym, keeping
   -- the Sym type explicit to prevent Sym/Subtype transparency issues.
   change ∑ w ∈ Finset.univ.filter
-      (fun w : Sym (Fin k) (m + 1) => ∀ i ∈ w.1, i ∈ insert j A),
-      (w.1.map (X : Fin k → MvPolynomial (Fin k) ℂ)).prod =
+      (fun w : Sym (Fin k) (m + 1) => ∀ i ∈ w.val, i ∈ insert j A),
+      (w.val.map (X : Fin k → MvPolynomial (Fin k) ℂ)).prod =
     ∑ w ∈ Finset.univ.filter
-      (fun w : Sym (Fin k) (m + 1) => ∀ i ∈ w.1, i ∈ A),
-      (w.1.map X).prod +
+      (fun w : Sym (Fin k) (m + 1) => ∀ i ∈ w.val, i ∈ A),
+      (w.val.map X).prod +
     X j * ∑ w ∈ Finset.univ.filter
-      (fun w : Sym (Fin k) m => ∀ i ∈ w.1, i ∈ insert j A),
-      (w.1.map X).prod
+      (fun w : Sym (Fin k) m => ∀ i ∈ w.val, i ∈ insert j A),
+      (w.val.map X).prod
   -- Split LHS by predicate j ∈ w.1
   conv_lhs =>
     rw [← Finset.sum_filter_add_sum_filter_not
       (Finset.univ.filter
-        (fun w : Sym (Fin k) (m + 1) => ∀ i ∈ w.1, i ∈ insert j A))
-      (fun w : Sym (Fin k) (m + 1) => j ∈ w.1)
+        (fun w : Sym (Fin k) (m + 1) => ∀ i ∈ w.val, i ∈ insert j A))
+      (fun w : Sym (Fin k) (m + 1) => j ∈ w.val)
       (fun w : Sym (Fin k) (m + 1) =>
-        (w.1.map (X : Fin k → MvPolynomial (Fin k) ℂ)).prod)]
+        (w.val.map (X : Fin k → MvPolynomial (Fin k) ℂ)).prod)]
   -- Now LHS = ∑(j∈w) + ∑(j∉w); swap to match RHS order
   rw [add_comm]
   congr 1
@@ -71,13 +71,13 @@ theorem hSub_insert {k : ℕ} {A : Finset (Fin k)} {j : Fin k}
     exact Finset.sum_bij'
       -- forward: w ↦ ⟨w.1.erase j, card_proof⟩
       (fun (w : Sym (Fin k) (m + 1)) (hw) =>
-        (⟨w.1.erase jj, by
-          have hmem : jj ∈ w.1 := (Finset.mem_filter.mp hw).2
-          rw [Multiset.card_erase_of_mem hmem, w.2, Nat.pred_succ]⟩
+        (⟨w.val.erase jj, by
+          have hmem : jj ∈ w.val := (Finset.mem_filter.mp hw).2
+          rw [Multiset.card_erase_of_mem hmem, w.property, Nat.pred_succ]⟩
         : Sym (Fin k) m))
       -- backward: w' ↦ ⟨j ::ₘ w'.1, card_proof⟩
       (fun (w' : Sym (Fin k) m) (_hw') =>
-        (⟨jj ::ₘ w'.1, by rw [Multiset.card_cons, w'.2]⟩
+        (⟨jj ::ₘ w'.val, by rw [Multiset.card_cons, w'.property]⟩
         : Sym (Fin k) (m + 1)))
       -- forward membership: erase preserves support ⊆ insert j A
       (fun w hw => by
@@ -90,7 +90,7 @@ theorem hSub_insert {k : ℕ} {A : Finset (Fin k)} {j : Fin k}
         have hsup' := (Finset.mem_filter.mp hw').2
         refine Finset.mem_filter.mpr
           ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun i hi => ?_⟩,
-           Multiset.mem_cons_self jj w'.1⟩
+           Multiset.mem_cons_self jj w'.val⟩
         rcases Multiset.mem_cons.mp hi with rfl | hmem
         · exact Finset.mem_insert_self jj A
         · exact hsup' i hmem)
@@ -101,11 +101,11 @@ theorem hSub_insert {k : ℕ} {A : Finset (Fin k)} {j : Fin k}
       -- right inverse: (j ::ₘ w'.1).erase j = w'.1
       (fun w' _ => by
         ext1
-        exact Multiset.erase_cons_head jj w'.1)
+        exact Multiset.erase_cons_head jj w'.val)
       -- weight: (w.1.map X).prod = X j * ((w.1.erase j).map X).prod
       (fun w hw => by
-        have hmem : jj ∈ w.1 := (Finset.mem_filter.mp hw).2
-        change (w.1.map X).prod = X jj * ((w.1.erase jj).map X).prod
+        have hmem : jj ∈ w.val := (Finset.mem_filter.mp hw).2
+        change (w.val.map X).prod = X jj * ((w.val.erase jj).map X).prod
         conv_lhs => rw [(Multiset.cons_erase hmem).symm]
         rw [Multiset.map_cons, Multiset.prod_cons])
 

@@ -358,7 +358,7 @@ theorem exists_smoothOrthogonalFrameAtlas :
         (U b ×ˢ Set.univ) := by
       apply continuousOn_finsetSum
       intro i _
-      have hgroup : Continuous (fun A : G ↦ A.val) := continuous_subtype_val
+      have hgroup : Continuous (fun A : G ↦ A.val) := continuous_subtypeVal
       have ha : Continuous (fun q : B × G ↦ q.2.val i j) :=
         (continuous_apply j).comp
           ((continuous_apply i).comp (hgroup.comp continuous_snd))
@@ -442,9 +442,7 @@ theorem exists_smoothOrthogonalFrameAtlas :
           (q.2.1, c b q.2 * q.1.unop)) (A, p) := by
       have hchart : ContinuousAt
           (fun q : Gᵐᵒᵖ × OrthogonalFrameBundle r V ↦ t b q.2) (A, p) :=
-        ((t b).toOpenPartialHomeomorph.continuousAt hp).comp
-          (f := fun q : Gᵐᵒᵖ × OrthogonalFrameBundle r V ↦ q.2)
-          continuous_snd.continuousAt
+        ((t b).toOpenPartialHomeomorph.continuousAt hp).comp continuous_snd.continuousAt
       exact (hproj.continuousAt.comp continuous_snd.continuousAt).prodMk
         (hchart.snd.mul ((MulOpposite.continuous_unop.comp continuous_fst).continuousAt))
     have htgt : (p.1, c b p * A.unop) ∈ (t b).target :=

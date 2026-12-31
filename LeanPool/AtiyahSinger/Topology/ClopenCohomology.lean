@@ -52,7 +52,7 @@ private def locallyConstantSimplexSumEquiv (hp : IsLocallyConstant p) (n : ℕ) 
   let f := fun s : (i : ι) ×
       (TopCat.toSSet.obj (TopCat.of {x : X // p x = i})).obj (op ⦋n⦌) ↦
     (TopCat.toSSet.map (TopCat.ofHom
-      (⟨Subtype.val, continuous_subtype_val⟩ : C({x : X // p x = s.1}, X)))).app
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C({x : X // p x = s.1}, X)))).app
         (op ⦋n⦌) s.2
   apply Equiv.ofBijective f
   constructor
@@ -88,7 +88,7 @@ def singularCochainsFiberRestriction :
   f n := ModuleCat.ofHom
     { toFun := fun φ i ↦
         ((singularCochainsFunctor R).map (TopCat.ofHom
-          (⟨Subtype.val, continuous_subtype_val⟩ : C({x : X // p x = i.down}, X))).op).f n φ
+          (⟨Subtype.val, continuous_subtypeVal⟩ : C({x : X // p x = i.down}, X))).op).f n φ
       map_add' := by intros; ext; exact map_add _ _ _
       map_smul' := by intros; ext; exact map_smul _ _ _ }
   comm' n k _ := by
@@ -98,7 +98,7 @@ def singularCochainsFiberRestriction :
     funext i
     exact congrArg (fun f ↦ f φ)
       (((singularCochainsFunctor R).map (TopCat.ofHom
-        (⟨Subtype.val, continuous_subtype_val⟩ : C({x : X // p x = i.down}, X))).op).comm n k)
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C({x : X // p x = i.down}, X))).op).comm n k)
 
 private theorem singularCochainsFiberRestriction_bijective
     (hp : IsLocallyConstant p) (n : ℕ) :
@@ -114,7 +114,7 @@ private theorem singularCochainsFiberRestriction_bijective
         ev φ (e ⟨i, σ⟩) := by
     change (((TopCat.toSSet.obj (TopCat.of {x : X // p x = i})).ιChainComplex σ ≫
       (SSet.chainComplexMap (TopCat.toSSet.map (TopCat.ofHom
-        (⟨Subtype.val, continuous_subtype_val⟩ : C({x : X // p x = i}, X))))
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C({x : X // p x = i}, X))))
           (singularCoefficient R)).f n) ≫ φ) (ULift.up 1) = _
     rw [SSet.ι_chainComplexMap_f]
     rfl
@@ -151,7 +151,7 @@ private def singularCochainsLocallyConstantFiberIso (hp : IsLocallyConstant p) :
 theorem singularCohomologyPullback_fibers_bijective (hp : IsLocallyConstant p) (n : ℕ) :
     Function.Bijective (fun c : singularCohomology R X n ↦ fun i : ι ↦
       singularCohomologyPullback R
-        (⟨Subtype.val, continuous_subtype_val⟩ : C({x : X // p x = i}, X)) n c) := by
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C({x : X // p x = i}, X)) n c) := by
   -- The genuine cochain isomorphism and the existing product theorem give bijectivity.
   let C := fun i : ULift.{u} ι ↦ singularCochains R {x : X // p x = i.down}
   let e := singularCochainsLocallyConstantFiberIso R p hp
@@ -160,13 +160,13 @@ theorem singularCohomologyPullback_fibers_bijective (hp : IsLocallyConstant p) (
   -- Identify every projection with the specified original inclusion pullback.
   have hmap (i : ULift.{u} ι) : e.hom ≫ cochainFamilyProductProjection R C i =
       (singularCochainsFunctor R).map (TopCat.ofHom
-        (⟨Subtype.val, continuous_subtype_val⟩ : C({x : X // p x = i.down}, X))).op := by
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C({x : X // p x = i.down}, X))).op := by
     rfl
   have hcomparison (c : singularCohomology R X n) (i : ULift.{u} ι) :
       HomologicalComplex.homologyMap (cochainFamilyProductProjection R C i) n
         (HomologicalComplex.homologyMap e.hom n c) =
       singularCohomologyPullback R
-        (⟨Subtype.val, continuous_subtype_val⟩ : C({x : X // p x = i.down}, X)) n c := by
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C({x : X // p x = i.down}, X)) n c := by
     change (HomologicalComplex.homologyMap e.hom n ≫
       HomologicalComplex.homologyMap (cochainFamilyProductProjection R C i) n) c = _
     rw [← HomologicalComplex.homologyMap_comp, hmap]

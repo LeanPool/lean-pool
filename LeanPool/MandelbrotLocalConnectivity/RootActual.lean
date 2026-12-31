@@ -245,11 +245,11 @@ theorem basins_of (hF : Flower) (hα : IsCycle c nm α ξ) (hk : 0 < k) (hξ : I
         (h4.lim hk)
     have h6 : (e t).1 = (e t').1 := Fin.ext (by
       refine Function.iterate_injOn_Iio_minimalPeriod (f := f c') (x := α) ?_ ?_ h5
-      · rw [hα.per]; exact (e t).1.2
-      · rw [hα.per]; exact (e t').1.2)
+      · rw [hα.per]; exact (e t).1.isLt
+      · rw [hα.per]; exact (e t').1.isLt)
     rw [← h6] at h4
     have h7 := mul_left_cancel₀ (hv0 _) (tendsto_nhds_unique h3 h4)
-    exact Prod.ext h6 (Fin.ext (hξ.pow_inj (e t).2.2 (e t').2.2 h7))
+    exact Prod.ext h6 (Fin.ext (hξ.pow_inj (e t).2.isLt (e t').2.isLt h7))
   · obtain ⟨h1, h2, h3, h4⟩ := H (e t).1 (e t).2
     simp only [int_Kf, Two.Root.F]
     refine ⟨⟨_, h1, rfl⟩, h3, ⟨_, mem_connectedComponentIn h1, h2⟩, ?_, ?_⟩
@@ -340,7 +340,7 @@ theorem rootHyp_of (hC : 0 < C) (hS : Near.Schottky) {ι : Type*} (Z : ι → Vi
   h_lt := fun i => Visits.nx_lt (Z i) 0
   passage :=
     Sib19.pull (Visits.passageHyp hC hS) fun p : { p : ι × ℕ // p.2 < (Z p.1).n } =>
-      ⟨Z p.1.1, ⟨p.1.2, p.2⟩⟩
+      ⟨Z p.val.1, ⟨p.val.2, p.property⟩⟩
   k_eq := fun _ _ => rfl
   F_root := fun i m => by simp only [cm, rt, Two.Root.F, exp_zero]
   z0_root := fun i m => by simp only [cm, rt, Two.Root.z, exp_zero]
@@ -434,8 +434,8 @@ theorem root_actual (hS : Near.Schottky) (hB : Vertex.BasinFact) (hP : AMap.Para
         ∃ p, Chain κ C₁ p q.2.ψ (q.2.k * q.2.nm) }
   obtain ⟨aΩ, CΩ, Y₀, k₀, h⟩ :=
     root_julia hRM
-      (rootHyp hS hB hP hF hκ hεF hFκ hRF hY hC (fun q : ι => q.1.1) (fun q => q.1.2)
-        (fun q => q.2.1) fun q => q.2.2)
+      (rootHyp hS hB hP hF hκ hεF hFκ hRF hY hC (fun q : ι => q.val.1) (fun q => q.val.2)
+        (fun q => q.property.1) fun q => q.property.2)
   refine ⟨aΩ, CΩ, Y₀, k₀, fun Z S p h1 h2 h3 h4 hk => ?_⟩
   have := h ⟨(Z, S), ⟨h1, h2, h3⟩, p, h4⟩ (by simpa only [rt, h3] using hk)
   simp only [rt] at this ⊢

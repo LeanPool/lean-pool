@@ -94,10 +94,10 @@ theorem gammaBoundNearOn_kappa_add_two_diff {E Ed : ℝ} (hEd : 0 ≤ Ed)
           M₂'.gammaMap y x (phi43IntegrationF (Pi.single i 1)) j| ≤
         Ed * parabolicNorm (y - x) ^ (phi43DegreeF κ i + 2 - phi43DegreeF κ j))
     {T' : ℝ} (hT' : T' ≤ 1) :
-    M₁'.GammaDiffBoundNearOn M₂' (κ.1 + 2)
+    M₁'.GammaDiffBoundNearOn M₂' (κ.val + 2)
       (max (oldGammaDiffConst (max 1 E) * Ed) Ed) 1 (timeSlab T') := by
-  have hk : 0 < κ.1 := κ.2.1
-  have hk' : κ.1 < 1 / 16 := κ.2.2
+  have hk : 0 < κ.val := κ.property.1
+  have hk' : κ.val < 1 / 16 := κ.property.2
   have hsub : timeSlab T' ⊆ timeSlab 1 := fun z hz => ⟨hz.1, hz.2.trans hT'⟩
   have hA : (1 : ℝ) ≤ max 1 E := le_max_left _ _
   have hC0 : 0 ≤ max (oldGammaDiffConst (max 1 E) * Ed) Ed := le_trans hEd (le_max_right _ _)

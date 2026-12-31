@@ -132,13 +132,13 @@ theorem AnsatzMaterial.xiMK_deriv_zero_off_nearSupport
 
 theorem AnsatzMaterial.finite_odd_sum_eq_tsum
     {S : Finset ℤ} (F : {k : ℤ // Odd k} → ℝ)
-    (hzero : ∀ q : {k : ℤ // Odd k}, q.1 ∉ S → F q = 0) :
+    (hzero : ∀ q : {k : ℤ // Odd k}, q.val ∉ S → F q = 0) :
     (let f : ℤ → ℝ := fun k => if hk : Odd k then F ⟨k, hk⟩ else 0
      ∑ k ∈ S.filter Odd, f k) = ∑' q : {k : ℤ // Odd k}, F q := by
   classical
-  let V : Set {k : ℤ // Odd k} := {q | q.1 ∈ S}
+  let V : Set {k : ℤ // Odd k} := {q | q.val ∈ S}
   have hV : V.Finite := by
-    apply S.finite_toSet.preimage (f := fun q : {k : ℤ // Odd k} => q.1)
+    apply S.finite_toSet.preimage (f := fun q : {k : ℤ // Odd k} => q.val)
     intro q₁ hq₁ q₂ hq₂ heq
     exact Subtype.ext heq
   let U : Finset {k : ℤ // Odd k} := hV.toFinset
@@ -154,14 +154,14 @@ theorem AnsatzMaterial.finite_odd_sum_eq_tsum
       exact congrArg Subtype.val heq
     · intro q hq
       have hqV : q ∈ V := hV.mem_toFinset.mp hq
-      refine ⟨q.1, Finset.mem_filter.mpr ⟨hqV, q.2⟩, ?_⟩
+      refine ⟨q.val, Finset.mem_filter.mpr ⟨hqV, q.property⟩, ?_⟩
       exact Subtype.ext rfl
     · intro k hk
       simp [f, (Finset.mem_filter.mp hk).2]
   have htsum : (∑' q : {k : ℤ // Odd k}, F q) = ∑ q ∈ U, F q := by
     apply tsum_eq_sum
     intro q hq
-    have hnot : q.1 ∉ S := by
+    have hnot : q.val ∉ S := by
       intro hmem
       have hmemU : q ∈ U := hV.mem_toFinset.mpr hmem
       exact hq hmemU
@@ -173,7 +173,7 @@ theorem AnsatzMaterial.near_sum_eq_active_odd_support
     (F : ℤ → ℝ) (hEven : ∀ k, ¬ Odd k → F k = 0) :
     (∑ k ∈ xiMKNearSupportFinset I m t ρ, I.xiMK m k t * F k) =
       ∑ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-        I.xiMK m q.1 t * F q.1 := by
+        I.xiMK m q.val t * F q.val := by
   classical
   let S := xiMKNearSupportFinset I m t ρ
   let S₀ := (I.xiMK_support_finite m t).toFinset
@@ -205,7 +205,7 @@ theorem AnsatzMaterial.near_sum_eq_active_odd_support
     I m hm t F
   calc
     _ = ∑ k ∈ Sodd, I.xiMK m k t * F k := hfinite
-    _ = ∑ q ∈ U, I.xiMK m q.1 t * F q.1 := by
+    _ = ∑ q ∈ U, I.xiMK m q.val t * F q.val := by
       simpa [Sodd, U, smul_eq_mul] using hbridge
 
 private theorem variantA_ansatz_material_equation_of_source_sumstep1 :
@@ -266,17 +266,17 @@ private theorem variantA_ansatz_material_equation_of_source_sumstep1 :
         (LT b + LH b) := by
           rw [hmodeSums]
     _ = cutoff1 I hΦ m κm Tf t x +
-        (∑ q ∈ U, I.xiMK m q.1 t * Ftransport q.1) +
+        (∑ q ∈ U, I.xiMK m q.val t * Ftransport q.val) +
         (LT b + LH b) := by
           rw [hcutOdd, htransportFinite]
     _ = cutoff1 I hΦ m κm Tf t x +
-        (∑ q ∈ U, I.xiMK m q.1 t *
-          vecDot (fun j => deriv (fun s => I.chiMK κm m q.1 s
-            (I.xFlowInv hΦ m (lIdx β I.Λ m q.1) t x) j) t)
-            (G I hΦ m Tf (lIdx β I.Λ m q.1) t x)) +
-        (∑ q ∈ U, I.xiMK m q.1 t *
-          vecDot (I.chiTilde hΦ m κm q.1 t x)
-            ((I.flowGrad hΦ m (lIdx β I.Λ m q.1) t x).mulVec
+        (∑ q ∈ U, I.xiMK m q.val t *
+          vecDot (fun j => deriv (fun s => I.chiMK κm m q.val s
+            (I.xFlowInv hΦ m (lIdx β I.Λ m q.val) t x) j) t)
+            (G I hΦ m Tf (lIdx β I.Λ m q.val) t x)) +
+        (∑ q ∈ U, I.xiMK m q.val t *
+          vecDot (I.chiTilde hΦ m κm q.val t x)
+            ((I.flowGrad hΦ m (lIdx β I.Λ m q.val) t x).mulVec
               (gradDiv (fun s y =>
                 (I.Kmat κm m s + I.sMat hΦ m κm s y).mulVec
                   (spaceGrad (Tf s) y) + iterateError I hΦ m κm κprev T s y)
@@ -284,35 +284,35 @@ private theorem variantA_ansatz_material_equation_of_source_sumstep1 :
         (LT b + LH b) := by
         simp only [Ftransport]
         have hsplit :
-            (∑ q ∈ U, I.xiMK m q.1 t *
-              (vecDot (fun j => deriv (fun s => I.chiMK κm m q.1 s
-                (I.xFlowInv hΦ m (lIdx β I.Λ m q.1) t x) j) t)
-                (G I hΦ m Tf (lIdx β I.Λ m q.1) t x) +
-               vecDot (I.chiTilde hΦ m κm q.1 t x)
-                ((I.flowGrad hΦ m (lIdx β I.Λ m q.1) t x).mulVec
+            (∑ q ∈ U, I.xiMK m q.val t *
+              (vecDot (fun j => deriv (fun s => I.chiMK κm m q.val s
+                (I.xFlowInv hΦ m (lIdx β I.Λ m q.val) t x) j) t)
+                (G I hΦ m Tf (lIdx β I.Λ m q.val) t x) +
+               vecDot (I.chiTilde hΦ m κm q.val t x)
+                ((I.flowGrad hΦ m (lIdx β I.Λ m q.val) t x).mulVec
                   (gradDiv (fun s y =>
                     (I.Kmat κm m s + I.sMat hΦ m κm s y).mulVec
                       (spaceGrad (Tf s) y) + iterateError I hΦ m κm κprev T s y)
                     t x)))) =
-              (∑ q ∈ U, I.xiMK m q.1 t *
-                vecDot (fun j => deriv (fun s => I.chiMK κm m q.1 s
-                  (I.xFlowInv hΦ m (lIdx β I.Λ m q.1) t x) j) t)
-                  (G I hΦ m Tf (lIdx β I.Λ m q.1) t x)) +
-              (∑ q ∈ U, I.xiMK m q.1 t *
-                vecDot (I.chiTilde hΦ m κm q.1 t x)
-                  ((I.flowGrad hΦ m (lIdx β I.Λ m q.1) t x).mulVec
+              (∑ q ∈ U, I.xiMK m q.val t *
+                vecDot (fun j => deriv (fun s => I.chiMK κm m q.val s
+                  (I.xFlowInv hΦ m (lIdx β I.Λ m q.val) t x) j) t)
+                  (G I hΦ m Tf (lIdx β I.Λ m q.val) t x)) +
+              (∑ q ∈ U, I.xiMK m q.val t *
+                vecDot (I.chiTilde hΦ m κm q.val t x)
+                  ((I.flowGrad hΦ m (lIdx β I.Λ m q.val) t x).mulVec
                     (gradDiv (fun s y =>
                       (I.Kmat κm m s + I.sMat hΦ m κm s y).mulVec
                         (spaceGrad (Tf s) y) + iterateError I hΦ m κm κprev T s y)
                       t x))) := by
           calc
-            _ = ∑ q ∈ U, (I.xiMK m q.1 t *
-                  vecDot (fun j => deriv (fun s => I.chiMK κm m q.1 s
-                    (I.xFlowInv hΦ m (lIdx β I.Λ m q.1) t x) j) t)
-                    (G I hΦ m Tf (lIdx β I.Λ m q.1) t x) +
-                  I.xiMK m q.1 t *
-                    vecDot (I.chiTilde hΦ m κm q.1 t x)
-                      ((I.flowGrad hΦ m (lIdx β I.Λ m q.1) t x).mulVec
+            _ = ∑ q ∈ U, (I.xiMK m q.val t *
+                  vecDot (fun j => deriv (fun s => I.chiMK κm m q.val s
+                    (I.xFlowInv hΦ m (lIdx β I.Λ m q.val) t x) j) t)
+                    (G I hΦ m Tf (lIdx β I.Λ m q.val) t x) +
+                  I.xiMK m q.val t *
+                    vecDot (I.chiTilde hΦ m κm q.val t x)
+                      ((I.flowGrad hΦ m (lIdx β I.Λ m q.val) t x).mulVec
                         (gradDiv (fun s y =>
                           (I.Kmat κm m s + I.sMat hΦ m κm s y).mulVec
                             (spaceGrad (Tf s) y) + iterateError I hΦ m κm κprev T s y)
@@ -424,10 +424,10 @@ private theorem variantA_ansatz_material_equation_of_source_cutOdd3 :
     exact hcutEven k (Finset.mem_filter.mp hk).2
   have hfilter := Finset.sum_filter_add_sum_filter_not Near Odd Fcut
   have hfiniteOdd := AnsatzMaterial.finite_odd_sum_eq_tsum (S := Near)
-    (fun q : {k : ℤ // Odd k} => Fcut q.1)
+    (fun q : {k : ℤ // Odd k} => Fcut q.val)
     (by
       intro q hq
-      simp [Fcut, AnsatzMaterial.xiMK_deriv_zero_off_nearSupport I m t ρ hρ q.1 hq])
+      simp [Fcut, AnsatzMaterial.xiMK_deriv_zero_off_nearSupport I m t ρ hρ q.val hq])
   calc
     (∑ k ∈ Near, Fcut k) =
         ∑ k ∈ Near.filter Odd, Fcut k := by
@@ -439,7 +439,7 @@ private theorem variantA_ansatz_material_equation_of_source_cutOdd3 :
           intro k hk
           simp only [Finset.mem_filter] at hk
           simp [hk.2]
-    _ = ∑' q : {k : ℤ // Odd k}, Fcut q.1 := by
+    _ = ∑' q : {k : ℤ // Odd k}, Fcut q.val := by
           simpa [Fcut] using hfiniteOdd
     _ = cutoff1 I hΦ m κm Tf t x := by
           simp [cutoff1, Fcut]
@@ -541,13 +541,13 @@ theorem variantA_ansatz_material_equation_of_source
           (spaceGrad (I.ansatz hΦ m κm (T (Nstar β)) t) x) =
       cutoff1 I hΦ m κm (T (Nstar β)) t x +
         (∑ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-          I.xiMK m q.1 t * vecDot
-            (fun j => deriv (fun s => I.chiMK κm m q.1 s
-              (I.xFlowInv hΦ m (lIdx β I.Λ m q.1) t x) j) t)
-            (G I hΦ m (T (Nstar β)) (lIdx β I.Λ m q.1) t x)) +
+          I.xiMK m q.val t * vecDot
+            (fun j => deriv (fun s => I.chiMK κm m q.val s
+              (I.xFlowInv hΦ m (lIdx β I.Λ m q.val) t x) j) t)
+            (G I hΦ m (T (Nstar β)) (lIdx β I.Λ m q.val) t x)) +
         (∑ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-          I.xiMK m q.1 t * vecDot (I.chiTilde hΦ m κm q.1 t x)
-            ((I.flowGrad hΦ m (lIdx β I.Λ m q.1) t x).mulVec
+          I.xiMK m q.val t * vecDot (I.chiTilde hΦ m κm q.val t x)
+            ((I.flowGrad hΦ m (lIdx β I.Λ m q.val) t x).mulVec
               (gradDiv (fun s y =>
                 (I.Kmat κm m s + I.sMat hΦ m κm s y).mulVec
                     (spaceGrad (T (Nstar β) s) y) +
@@ -577,45 +577,11 @@ theorem variantA_ansatz_material_equation_of_source
     simpa [LGx, J, Function.uncurry] using
       (AnsatzMaterial.jointVector_space (hG k hk))
   have hχtime : ∀ k ∈ Near,
-      HasDerivAt (fun s => I.chiTilde hΦ m κm k s x) (χtime k) t := by
-    intro k hk
-    let curve : ℝ → ℝ × Vec 2 := fun s => (s, x)
-    have hcurve : HasDerivAt curve (1, (0 : Vec 2)) t := by
-      exact (hasDerivAt_id t).prodMk (hasDerivAt_const t x)
-    have hcomp := (hχ k hk).comp t hcurve.hasFDerivAt
-    have hval : (Lχ k ∘SL ContinuousLinearMap.toSpanSingleton ℝ (1, (0 : Vec 2))) 1 =
-        Lχ k (1, 0) := by simp [ContinuousLinearMap.comp_apply,
-          ContinuousLinearMap.toSpanSingleton_apply]
-    have hderiv := hcomp.hasDerivAt
-    have hfun : (fun s => I.chiTilde hΦ m κm k s x) =ᶠ[𝓝 t]
-        (fun s => Function.uncurry (fun r y => I.chiTilde hΦ m κm k r y)
-          (curve s)) := by
-      filter_upwards [] with s
-      rfl
-    have hderiv' := hderiv.congr_of_eventuallyEq hfun
-    rw [hval] at hderiv'
-    exact hderiv'
+      HasDerivAt (fun s => I.chiTilde hΦ m κm k s x) (χtime k) t :=
+    fun k hk => hasDerivAt_pi.mpr (AnsatzMaterial.jointVector_time_component (hχ k hk))
   have hGtime : ∀ k ∈ Near,
-      HasDerivAt (fun s => G I hΦ m Tf (lIdx β I.Λ m k) s x)
-        (Gtime k) t := by
-    intro k hk
-    let Gk : ℝ → Vec 2 → Vec 2 := fun s y =>
-      G I hΦ m Tf (lIdx β I.Λ m k) s y
-    let curve : ℝ → ℝ × Vec 2 := fun s => (s, x)
-    have hcurve : HasDerivAt curve (1, (0 : Vec 2)) t := by
-      exact (hasDerivAt_id t).prodMk (hasDerivAt_const t x)
-    have hcomp := (hG k hk).comp t hcurve.hasFDerivAt
-    have hval : (LG k ∘SL ContinuousLinearMap.toSpanSingleton ℝ (1, (0 : Vec 2))) 1 =
-        LG k (1, 0) := by simp [ContinuousLinearMap.comp_apply,
-          ContinuousLinearMap.toSpanSingleton_apply]
-    have hderiv := hcomp.hasDerivAt
-    have hfun : (fun s => Gk s x) =ᶠ[𝓝 t]
-        (fun s => Function.uncurry Gk (curve s)) := by
-      filter_upwards [] with s
-      rfl
-    have hderiv' := hderiv.congr_of_eventuallyEq hfun
-    rw [hval] at hderiv'
-    simpa [Gk] using hderiv'
+      HasDerivAt (fun s => G I hΦ m Tf (lIdx β I.Λ m k) s x) (Gtime k) t :=
+    fun k hk => hasDerivAt_pi.mpr (AnsatzMaterial.jointVector_time_component (hG k hk))
   have hExpanded := frozen_ansatz_material_expansion I hΦ m κm Tf ρ t x b
       (deriv (fun s => Tf s x) t) (deriv (fun s => H s x) t)
       (fun k => deriv (I.xiMK m k) t) χtime Gtime LT LH Lχx LGx hρ
@@ -666,7 +632,7 @@ theorem variantA_ansatz_material_equation_of_source
     simp [Ftransport, hχzero, hbaseCoord, vecDot, Fin.sum_univ_two]
   have htransportFinite :
       (∑ k ∈ Near, I.xiMK m k t * Ftransport k) =
-        ∑ q ∈ U, I.xiMK m q.1 t * Ftransport q.1 :=
+        ∑ q ∈ U, I.xiMK m q.val t * Ftransport q.val :=
     AnsatzMaterial.near_sum_eq_active_odd_support I m hm t ρ hρ Ftransport htransportEven
   have htransportTerm (k : ℤ) (hk : k ∈ Near) :
       (vecDot (χtime k) (G I hΦ m Tf (lIdx β I.Λ m k) t x) +
@@ -720,13 +686,13 @@ theorem variantA_ansatz_material_equation_of_source
             (vecDot (Lχx k b) (G I hΦ m Tf (lIdx β I.Λ m k) t x) +
               vecDot (I.chiTilde hΦ m κm k t x) (LGx k b)) + LH b) =
         cutoff1 I hΦ m κm Tf t x +
-          (∑ q ∈ U, I.xiMK m q.1 t *
-            vecDot (fun j => deriv (fun s => I.chiMK κm m q.1 s
-              (I.xFlowInv hΦ m (lIdx β I.Λ m q.1) t x) j) t)
-              (G I hΦ m Tf (lIdx β I.Λ m q.1) t x)) +
-          (∑ q ∈ U, I.xiMK m q.1 t *
-            vecDot (I.chiTilde hΦ m κm q.1 t x)
-              ((I.flowGrad hΦ m (lIdx β I.Λ m q.1) t x).mulVec
+          (∑ q ∈ U, I.xiMK m q.val t *
+            vecDot (fun j => deriv (fun s => I.chiMK κm m q.val s
+              (I.xFlowInv hΦ m (lIdx β I.Λ m q.val) t x) j) t)
+              (G I hΦ m Tf (lIdx β I.Λ m q.val) t x)) +
+          (∑ q ∈ U, I.xiMK m q.val t *
+            vecDot (I.chiTilde hΦ m κm q.val t x)
+              ((I.flowGrad hΦ m (lIdx β I.Λ m q.val) t x).mulVec
                 (gradDiv (fun s y =>
                   (I.Kmat κm m s + I.sMat hΦ m κm s y).mulVec
                     (spaceGrad (Tf s) y) + iterateError I hΦ m κm κprev T s y)

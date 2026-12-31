@@ -363,9 +363,9 @@ theorem TileT1DiskArea (q : Fin 4 → CircleCoordinates)
           ((TileDiskAreaCovariance _ 0).2.1.mp (cert.parent_lattice 0 false)))
     have hHminusNonempty := (LatticeTileGridStructure _ hHminusDisk).1.1
     have hcompObs := ProtoTileObservableExtensionality _ _ hHcomplement
-      (fun h => False.elim (Finset.nonempty_iff_ne_empty.mp hHcompNonempty h))
+      (fun h => False.elim (Finset.ne_empty_iff_nonempty.symm.mp hHcompNonempty h))
     have hminusObs := ProtoTileObservableExtensionality _ _ hHminus
-      (fun h => False.elim (Finset.nonempty_iff_ne_empty.mp hHminusNonempty h))
+      (fun h => False.elim (Finset.ne_empty_iff_nonempty.symm.mp hHminusNonempty h))
     constructor
     · change TopologicalDisk (TileRealization _)
       rw [← hcompObs.2.2.2.1]
@@ -375,8 +375,8 @@ theorem TileT1DiskArea (q : Fin 4 → CircleCoordinates)
       · left
         simpa only [hHcomplement, hHminus, hcompObs.2.1, hcompObs.2.2.1,
           hminusObs.2.1, hminusObs.2.2.1] using htouch
-      · exact False.elim (Finset.nonempty_iff_ne_empty.mp hHcompNonempty hdegenerate.1)
-      · exact False.elim (Finset.nonempty_iff_ne_empty.mp hHminusNonempty hdegenerate.1)
+      · exact False.elim (Finset.ne_empty_iff_nonempty.symm.mp hHcompNonempty hdegenerate.1)
+      · exact False.elim (Finset.ne_empty_iff_nonempty.symm.mp hHminusNonempty hdegenerate.1)
 
 end ApollonianSuperharmonic
 

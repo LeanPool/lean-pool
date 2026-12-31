@@ -338,10 +338,10 @@ theorem mult_of (hq : ∀ i x, ((T.τ i x : M) : ℂ) ≠ 1 / 4) (hDH : Quad.Cha
       fun μ h =>
     transfer_exact hq H hR S hT hS w (y := ⟨_, hM μ h⟩) (cardioid_ne (mem_ball_zero_iff.1 h))
         (cardioid_cycle μ) (mem_ball_zero_iff.1 h)
-  let g : ball (0 : ℂ) 1 → ℂ := fun μ => (T.comp w ⟨_, hM μ μ.2⟩ : M)
+  let g : ball (0 : ℂ) 1 → ℂ := fun μ => (T.comp w ⟨_, hM μ μ.property⟩ : M)
   have hcc : Continuous Chart.cardioid := by unfold Chart.cardioid; fun_prop
-  have hg : Continuous g := continuous_subtype_val.comp ((PrimCopy.continuous_comp w).comp
-      (Continuous.subtype_mk (hcc.comp continuous_subtype_val) _))
+  have hg : Continuous g := continuous_subtypeVal.comp ((PrimCopy.continuous_comp w).comp
+      (Continuous.subtype_mk (hcc.comp continuous_subtypeVal) _))
   have h0 : (0 : ℂ) ∈ ball (0 : ℂ) 1 := by simp
   have hg0 : g ⟨0, h0⟩ = T.center w := by
     simp only [g, TuningData.center]; congr 3; simp [Chart.cardioid]
@@ -357,8 +357,8 @@ theorem mult_of (hq : ∀ i x, ((T.τ i x : M) : ℂ) ≠ 1 / 4) (hDH : Quad.Cha
         at this⟩
     rw [h] at h1
     obtain ⟨_, h1⟩ := h1
-    obtain ⟨ζ, h2⟩ := hcyc μ μ.2
-    rw [← (attr_eq h1 h2 (mem_ball_zero_iff.1 hl) (mem_ball_zero_iff.1 μ.2)).2, h]
+    obtain ⟨ζ, h2⟩ := hcyc μ μ.property
+    rw [← (attr_eq h1 h2 (mem_ball_zero_iff.1 hl) (mem_ball_zero_iff.1 μ.property)).2, h]
   have hall : ∀ μ : ball (0 : ℂ) 1, ψ μ = g μ := by
     have : PreconnectedSpace (ball (0 : ℂ) 1) := Subtype.preconnectedSpace (convex_ball _
         _).isPreconnected
@@ -366,7 +366,7 @@ theorem mult_of (hq : ∀ i x, ((T.τ i x : M) : ℂ) ≠ 1 / 4) (hDH : Quad.Cha
         (continuousOn_iff_continuous_domRestrict.1 hψ.diff.continuousOn) hg
     have hop : IsOpen {μ : ball (0 : ℂ) 1 | ψ μ = g μ} := by
       have : {μ : ball (0 : ℂ) 1 | ψ μ = g μ} = g ⁻¹' (ψ '' ball 0 1) := by
-        ext μ; exact ⟨fun h => ⟨μ, μ.2, h⟩, hin μ⟩
+        ext μ; exact ⟨fun h => ⟨μ, μ.property, h⟩, hin μ⟩
       rw [this]; exact hopen.preimage hg
     have := IsClopen.eq_univ ⟨hcl, hop⟩ ⟨⟨0, h0⟩, hψ0⟩
     intro μ

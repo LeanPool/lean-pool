@@ -15,16 +15,16 @@ public import Mathlib.MeasureTheory.Integral.Average
 /-!
 # Excess and density functions (`eq:PhiD`)
 
-In the paper: "For `m ≥ 0`, with `B̄_R ≡ B̄_R(x₀) ⊂ Q` and with `v ≡ vᵢ` being a
+In the paper: "For `m ≥ 0`, with `B‾_R ≡ B‾_R(x₀) ⊂ Q` and with `v ≡ vᵢ` being a
 fixed member of the family of limits in (L3), we set
-`Φ(R) := ⨍_{B_R} |v - (v)_{B_R}| dx` and `𝓜(R) := (m(B̄_R) / R^{n-p})^{1/(p-1)}`."
+`Φ(R) := ⨍_{B_R} |v - (v)_{B_R}| dx` and `𝓜(R) := (m(B‾_R) / R^{n-p})^{1/(p-1)}`."
 
 The two quantities get separate definitions. They are functions of the function `v` and of the
 measure `m`, because the paper also uses them with `v_j` and `m_j(B_R)` in place of `v` and
-`m(B̄_R)`. The ball `B_R` is the open Euclidean ball `euclidBall x₀ R`; the
+`m(B‾_R)`. The ball `B_R` is the open Euclidean ball `euclidBall x₀ R`; the
 closed ball is `Radon.closedBallIn Q x₀ R`, as in `IsRecordRadius`, with
-`m(B̄_R) = m⁺(B̄_R) - m⁻(B̄_R)` read through `Measure.real` (both masses are finite, since `B̄_R`
-is a compact subset of `Q`). The hypotheses `R > 0`, `B̄_R(x₀) ⊂ Q`, integrability of `v` on
+`m(B‾_R) = m⁺(B‾_R) - m⁻(B‾_R)` read through `Measure.real` (both masses are finite, since `B‾_R`
+is a compact subset of `Q`). The hypotheses `R > 0`, `B‾_R(x₀) ⊂ Q`, integrability of `v` on
 `B_R` (true for the limits of (L3), which lie in `W^{1,1}_loc(Q)`) and `m ≥ 0` (zero negative
 Jordan part) restrict the definitions to the source's setting and do not enter the formulas.
 -/
@@ -43,7 +43,7 @@ noncomputable def fluxExcess {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → �
   ⨍ x in (euclidBall (x₀ : Fin n → ℝ) R : Set (Fin n → ℝ)),
     |v x - ⨍ y in (euclidBall (x₀ : Fin n → ℝ) R : Set (Fin n → ℝ)), v y|
 
-/-- `eq:PhiD`: the density `𝓜(R) = (m(B̄_R(x₀)) / R^{n-p})^{1/(p-1)}` of a
+/-- `eq:PhiD`: the density `𝓜(R) = (m(B‾_R(x₀)) / R^{n-p})^{1/(p-1)}` of a
 nonnegative datum `m`, with the closed ball. -/
 noncomputable def fluxDensity {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
     (_hp : 2 < p) (_hpn : p < n) (m : Radon.LocalSigned Q) (_hm : m.neg = 0) (x₀ : Q) (R : ℝ)

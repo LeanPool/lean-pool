@@ -84,7 +84,7 @@ theorem realSupportedQuotientSection_coordinate
     (b.baseChange ℝ).repr ((supportedQuotientSection b P S hP).baseChange ℝ x) i =
       ((supportedQuotientBasis b P S hP).baseChange ℝ).repr x i := by
   induction x using TensorProduct.inductionOn with
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
   | tmul r x =>
     rw [LinearMap.baseChange_tmul, Basis.baseChange_repr_tmul,
       Basis.baseChange_repr_tmul, supportedQuotientSection_coordinate]
@@ -93,7 +93,7 @@ theorem realSupportedQuotientSection_coordinate_zero
     (x : ℝ ⊗[ℚ] (V ⧸ P)) (i : ι) (hi : i ∈ S) :
     (b.baseChange ℝ).repr ((supportedQuotientSection b P S hP).baseChange ℝ x) i = 0 := by
   induction x using TensorProduct.inductionOn with
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy, add_zero]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy, add_zero]
   | tmul r x =>
     rw [LinearMap.baseChange_tmul, Basis.baseChange_repr_tmul,
       supportedQuotientSection_coordinate_zero b P S hP x i hi]

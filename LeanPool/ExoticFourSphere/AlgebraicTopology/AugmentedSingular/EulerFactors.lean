@@ -140,7 +140,8 @@ lemma punctured_succ {n} (p : EulerFactor k (Punct (0 : EuclideanSpaceModel n)) 
  exact homotopyEquiv ((PuncturedProduct.overlapHomeomorph _).toHomotopyEquiv.trans
    (contractibleFactor _ ℝ)).symm p
 lemma punctured_plane : EulerFactor k (Punct (0 : EuclideanSpaceModel 2)) 0 := by
- let _ : IsEmpty (Punct (0 : EuclideanSpaceModel 0)) := ⟨fun x => x.2 (Subsingleton.elim x.val 0)⟩
+ let _ : IsEmpty (Punct (0 : EuclideanSpaceModel 0)) :=
+     ⟨fun x => x.property (Subsingleton.elim x.val 0)⟩
  exact (show 2-(2 - 0 : ℤ) = 0 by ring) ▸ (@punctured_succ k _  (2-(0
    : ℤ)) _ (@punctured_succ k _ 0 0 empty))
 end EulerFactor

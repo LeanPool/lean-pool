@@ -64,10 +64,10 @@ theorem measurable_boundedInfOrZero_on_countable_set
   -- Replace inactive indices by zero to use the countable bounded-range lemma.
   have hbounded : MeasurableSet {ω | BddBelow (S ω)} := by
     let envelope : J → Ω → ℝ := fun i ω =>
-      if threshold ω < cutoff i.1 then value i.1 ω else 0
+      if threshold ω < cutoff i.val then value i.val ω else 0
     have hEnvelope (i : J) : Measurable (envelope i) := by
       dsimp [envelope]
-      exact Measurable.ite (hcut i.1) (hval i.1 i.2) measurable_const
+      exact Measurable.ite (hcut i.val) (hval i.val i.property) measurable_const
     have hrange : MeasurableSet {ω | BddBelow (range (fun i : J => envelope i ω))} :=
       @measurableSet_bddBelow_range ℝ Ω inferInstance inferInstance inferInstance
         inferInstance inferInstance inferInstance inferInstance J (hJ.to_subtype)
@@ -78,10 +78,10 @@ theorem measurable_boundedInfOrZero_on_countable_set
     have hrange_subset (ω : Ω) :
         range (fun i : J => envelope i ω) ⊆ S ω ∪ {0} := by
       rintro r ⟨i, rfl⟩
-      by_cases hcutω : threshold ω < cutoff i.1
+      by_cases hcutω : threshold ω < cutoff i.val
       · simpa only [Set.mem_union, envelope, hcutω, ite_true] using
-          (Or.inl (show value i.1 ω ∈ S ω from ⟨i.1, i.2, hcutω, rfl⟩) :
-            value i.1 ω ∈ S ω ∪ {0})
+          (Or.inl (show value i.val ω ∈ S ω from ⟨i.val, i.property, hcutω, rfl⟩) :
+            value i.val ω ∈ S ω ∪ {0})
       · simpa only [Set.mem_union, envelope, hcutω, ite_false] using
           (Or.inr (show 0 ∈ ({0} : Set ℝ) from rfl) : 0 ∈ S ω ∪ {0})
     have hbounded_iff (ω : Ω) :

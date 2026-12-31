@@ -137,8 +137,8 @@ def ShortConclusion (M : Model m) (K : ℕ) (A : ℝ) (s : ℕ) (C : ℝ)
     (t : EuclideanSpace ℝ (Fin m)) (I I' : Set (Vertex m)) : Prop :=
   ∃ X : Config m → ℝ, CurvatureVariance.IsOs M.P 1 (C * Q M K A s) X ∧ ∀ᵐ ω ∂M.P,
     (∀ u ∈ thicken I t ((s : ℝ) / 1024), ∀ v ∈ thicken I' t ((s : ℝ) / 1024),
-      |passageTimeReal ω u v - M.μ.1 (point v - point u)| ≤ X ω) ∧
-    (∀ u ∈ I, ∀ v ∈ I', |slabTimeReal ω u.1 v.1 u v - M.μ.1 (point v - point u)| ≤ X ω)
+      |passageTimeReal ω u v - M.μ.val (point v - point u)| ≤ X ω) ∧
+    (∀ u ∈ I, ∀ v ∈ I', |slabTimeReal ω u.1 v.1 u v - M.μ.val (point v - point u)| ≤ X ω)
 
 /-- **Proposition `prop:profiles` for `s ≤ N/2`** (the first case of Proposition `prop:profiles`,
 with its own proof, the proof for `s ≤ N/2`): for `b ≥ 1`, `N` large depending only on
@@ -205,7 +205,7 @@ def ExpArrayStatement (m : ℕ) : Prop :=
       ∀ Y : Fin (Ms + 1) → Fin m → ℤ,
         IsMinTuple M ω s Ms (targetSlope (Ms * s) z) 0 (((Ms * s : ℕ) : ℤ), z) Y →
         |(slabMin M ω s Ms (targetSlope (Ms * s) z) 0 (((Ms * s : ℕ) : ℤ), z)).toReal -
-            M.μ.1 (point (((Ms * s : ℕ) : ℤ), z))| +
+            M.μ.val (point (((Ms * s : ℕ) : ℤ), z))| +
           c * Q M K A s * ∑ i : Fin Ms,
             indexJumpSq s (wInt M K A s) (targetSlope (Ms * s) z) Y i ≤
           C * Ms * Q M K A s + X ω
@@ -264,7 +264,7 @@ def ParentStatement (m : ℕ) : Prop :=
   ∀ ℓ : ℕ, κ * N ≤ ℓ → (ℓ : ℝ) ≤ 3 * N → ∀ y : Fin m → ℤ,
     ‖transversePoint y - (ℓ : ℝ) • M.t₀‖ ≤ 7 / 4 * (ℓ : ℝ) ^ ((3 : ℝ) / 4 + M.δ / 100) →
     CurvatureVariance.IsOs M.P 1 (Q M K A ℓ / 100)
-      (fun ω => |passageTimeReal ω 0 ((ℓ : ℤ), y) - M.μ.1 (point ((ℓ : ℤ), y))| - C * Q M K A ℓ)
+      (fun ω => |passageTimeReal ω 0 ((ℓ : ℤ), y) - M.μ.val (point ((ℓ : ℤ), y))| - C * Q M K A ℓ)
 
 /-- **Lemma `lem:localization`** (with the data fixed at the beginning of Section
 `sec:localization`): fix `b ≥ 1`, `κ ∈ (0, 1]`, an integer `ℓ ∈ [κN, N]`, and a pair of cubes

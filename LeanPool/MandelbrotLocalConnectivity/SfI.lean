@@ -41,7 +41,7 @@ theorem inj_nhds {X T : Type} [MetricSpace X] [MetricSpace T] {f : X → T}
             InjOn f (ball (c : X) R) ∧
               ∀ c' : C, dist (f c') (f c) < 3 * r → dist (c' : X) c < R / 2 :=
     fun c => by
-    obtain ⟨R, hR, hi⟩ := hl c c.2
+    obtain ⟨R, hR, hi⟩ := hl c c.property
     have h2 : ball c (R / 2) ∈ 𝓝 c := ball_mem_nhds _ (half_pos hR)
     rw [hC.isInducing.nhds_eq_comap, mem_comap] at h2
     obtain ⟨V, hV, hV'⟩ := h2
@@ -117,7 +117,7 @@ lemma exists_chi : ∃ χ : ℝ → ℝ, IsOpenEmbedding χ ∧ χ 0 = 0 ∧ ∀
     change a _ = 0
     rw [ha, this]; norm_num
   · change |a _| < 1
-    rw [ha, abs_lt]; constructor <;> linarith [(lg.symm y).2.1, (lg.symm y).2.2]
+    rw [ha, abs_lt]; constructor <;> linarith [(lg.symm y).property.1, (lg.symm y).property.2]
 
 /-- **Strips around proper lines.** -/
 theorem exists_strips {T : Type} [TopologicalSpace T] [T2Space T] [SecondCountableTopology T]
@@ -150,10 +150,10 @@ theorem exists_strips {T : Type} [TopologicalSpace T] [T2Space T] [SecondCountab
   let C : Set (Fin N × ℝ × ℝ) := {z | z.2.2 = 0}
   have hCc : IsClosed C := isClosed_singleton.preimage (continuous_snd.comp continuous_snd)
   have hEC : IsClosedEmbedding (C.domRestrict E) := by
-    have hC : ∀ c : C, C.domRestrict E c = ℓ c.1.1 c.1.2.1 := fun ⟨⟨i, x, y⟩, hy⟩ => by
+    have hC : ∀ c : C, C.domRestrict E c = ℓ c.val.1 c.val.2.1 := fun ⟨⟨i, x, y⟩, hy⟩ => by
       obtain rfl : y = 0 := hy
       exact hE0 i x
-    refine .of_continuous_injective_isClosedMap (hEl.continuous.comp continuous_subtype_val)
+    refine .of_continuous_injective_isClosedMap (hEl.continuous.comp continuous_subtypeVal)
         (fun c c' e => ?_) fun A hA => ?_
     · rw [hC, hC] at e
       obtain ⟨⟨i, x, y⟩, hy⟩ := c

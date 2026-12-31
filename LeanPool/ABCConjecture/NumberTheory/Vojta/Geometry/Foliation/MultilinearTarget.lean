@@ -61,7 +61,7 @@ public lemma SlopeInequality.spanning
         Finset.prod_le_prod₀ (fun j _ ↦ (n v).nonneg _) (fun j _ ↦ hv _)
       _ = _ := by
         rw [Finset.prod_mul_distrib, Fintype.prod_sigma]
-        simp [d, y, Real.exp_nat_mul]
+        simp [d, y, Real.exp_natCast_mul]
   have h := hs (E := fun i : (Σ _ : Fin d, ι) ↦ E i.2)
     (fun i ↦ m i.2) (fun i ↦ hm _) _ (fun i ↦ hr _) t' t'ne _
     ((hc.const_mul _).sub (hn.integrable_det b)) bound

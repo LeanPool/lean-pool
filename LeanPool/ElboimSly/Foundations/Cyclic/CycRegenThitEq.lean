@@ -91,7 +91,7 @@ theorem regen_thit_eq (hg : ∀ j, Good (ν j)) {t L : ℝ≥0}
     good_seqCons hg (good_map_hitPhi hν' _ _) _
   rcases (show (0 : ℝ≥0) ≤ L from zero_le).lt_or_eq with hL | hL
   · -- `L > 0`
-    have ht : (0 : ℝ) ≤ t := t.2
+    have ht : (0 : ℝ) ≤ t := t.val_nonneg
     -- agreement on the part below the hitting time
     have hW : ∀ s : ℝ, (t : ℝ) ≤ s → ENNReal.ofReal s ≤ ElboimSly.cycThit ν t →
         ElboimSly.regenWalk ν t + Wp (s - t) = ElboimSly.regenWalk ν s := by
@@ -115,7 +115,7 @@ theorem regen_thit_eq (hg : ∀ j, Good (ν j)) {t L : ℝ≥0}
       intro s hsame
       simp only [P1, P2, hsame]
     refine iInf_set_eq_of_agree P1 P2 (ElboimSly.cycThit ν t) rfl
-      (fun s hs => (t.2).trans hs.1.le) (fun s hs => ?_) ?_
+      (fun s hs => (t.val_nonneg).trans hs.1.le) (fun s hs => ?_) ?_
     · by_cases hts : (t : ℝ) < s
       · exact hiff s (hW s hts.le hs)
       · constructor <;> rintro ⟨h1, -⟩ <;> exact absurd h1 hts

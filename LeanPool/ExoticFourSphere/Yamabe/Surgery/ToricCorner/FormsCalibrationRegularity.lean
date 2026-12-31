@@ -270,6 +270,7 @@ lemma law (h : RegularCoefficients f x) :
   frame := by
     conv_lhs =>
       rw [signedCalibration]
+      dsimp only
       rw [← h.torsion]
     rfl
 

@@ -42,18 +42,18 @@ the passage limit in Theorem 3.4 and `eq:buslim`. -/
 theorem directionalTarget_is_face_directed_sequence
     (g : DifferentiableShape) (u : Lattice) (ξ : Direction) :
     IsFaceDirectedSequence g ξ (fun n => directionalTarget u ξ n) := by
-  let a : ℝ := (ξ.1.1 : ℝ)
-  let b : ℝ := (ξ.1.2 : ℝ)
+  let a : ℝ := (ξ.val.1 : ℝ)
+  let b : ℝ := (ξ.val.2 : ℝ)
   let X : ℕ → ℝ := fun n => ((directionalTarget u ξ n).1 : ℝ)
   let Y : ℕ → ℝ := fun n => ((directionalTarget u ξ n).2 : ℝ)
   have ha : 0 < a := by
     dsimp [a]
-    exact_mod_cast ξ.2.1
+    exact_mod_cast ξ.property.1
   have hb : 0 < b := by
     dsimp [b]
-    exact_mod_cast ξ.2.2.1
+    exact_mod_cast ξ.property.2.1
   have hab : a + b = 1 := by
-    exact ξ.2.2.2
+    exact ξ.property.2.2
   have hN : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop :=
     tendsto_natCast_atTop_atTop
   have hU1 : Tendsto (fun n : ℕ => (u.1 : ℝ) / (n : ℝ)) atTop (𝓝 0) := by
@@ -143,21 +143,21 @@ theorem directionalTarget_is_face_directed_sequence
         (𝓝 (a, b)) := by
     exact Tendsto.congr' hNormalizedEq.symm
       (Tendsto.prodMk_nhds hXRatioFace hYRatioFace)
-  have hCoordinates : (a, b) = quadrantInclusion ξ.1 := by
+  have hCoordinates : (a, b) = quadrantInclusion ξ.val := by
     rfl
   have hFaceMember :
-      quadrantInclusion ξ.1 ∈ quadrantInclusion '' (Subtype.val '' gFace g ξ) :=
-    ⟨ξ.1, ⟨ξ, rfl, rfl⟩, rfl⟩
+      quadrantInclusion ξ.val ∈ quadrantInclusion '' (Subtype.val '' gFace g ξ) :=
+    ⟨ξ.val, ⟨ξ, rfl, rfl⟩, rfl⟩
   refine ⟨hNormTop, ?_⟩
   intro η hη
   obtain ⟨φ, hφ, hφTop⟩ := MapClusterPt.exists_seq_tendsto hη
   -- The normalized target sequence has only ξ as a cluster point in the face.
   have hLimitToξ :
       Tendsto (fun k => normalizedLatticePoint (directionalTarget u ξ (φ k))) atTop
-        (𝓝 (quadrantInclusion ξ.1)) := by
+        (𝓝 (quadrantInclusion ξ.val)) := by
     rw [← hCoordinates]
     exact hNormalized.comp hφTop
-  have hEta : η = quadrantInclusion ξ.1 := tendsto_nhds_unique hφ hLimitToξ
+  have hEta : η = quadrantInclusion ξ.val := tendsto_nhds_unique hφ hLimitToξ
   rw [hEta]
   exact hFaceMember
 

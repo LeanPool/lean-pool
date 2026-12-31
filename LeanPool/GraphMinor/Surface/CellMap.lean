@@ -116,7 +116,7 @@ theorem exists_cell_map {Φ : Set X} (hΦ : IsClosedDisc Φ) {m : ℕ} (hm : 0 <
         simp only [mem_iUnion, exists_prop] at this
         obtain ⟨p, hp, t, ht⟩ := this
         exact ⟨p, hp, t, ht.symm⟩
-      obtain ⟨h1, h2⟩ := hβat p hp t t.2
+      obtain ⟨h1, h2⟩ := hβat p hp t t.property
       exact ⟨_, h1, h2.trans (extI_coe _ _)⟩
   have hβi : InjOn β (Ico 0 m) := by
     intro x hx y hy he

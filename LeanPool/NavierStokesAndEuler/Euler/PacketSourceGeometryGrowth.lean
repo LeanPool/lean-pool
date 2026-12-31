@@ -47,18 +47,18 @@ theorem source_horizon :
 
 theorem source_strain (x : {x : Space // x ∈ Ω}) (t : Icc (0 : ℝ) (D.tail τ hτ.le hτT).T) :
     (A.geometryData Ω h0 hΩ).M x ((A.geometryData Ω h0 hΩ).t₀+t) =
-      (D.tail τ hτ.le hτT).M.field t x.1 := by
-  change D.M.field (D.clamp (τ+(t:ℝ))) x.1 =
-    D.M.field (tailInclusion D.T τ hτ.le t) x.1
+      (D.tail τ hτ.le hτT).M.field t x.val := by
+  change D.M.field (D.clamp (τ+(t:ℝ))) x.val =
+    D.M.field (tailInclusion D.T τ hτ.le t) x.val
   have hc : D.clamp (τ+(t:ℝ))=tailInclusion D.T τ hτ.le t :=
     Data.clamp_coe D (tailInclusion D.T τ hτ.le t)
   rw [hc]
 
 theorem source_normal (x : {x : Space // x ∈ Ω}) (t : Icc (0 : ℝ) (D.tail τ hτ.le hτT).T) :
     (A.geometryData Ω h0 hΩ).r x ((A.geometryData Ω h0 hΩ).t₀+t) =
-      (D.tail τ hτ.le hτT).normal.field t x.1 := by
-  change D.normal.field (D.clamp (τ+(t:ℝ))) x.1 =
-    D.normal.field (tailInclusion D.T τ hτ.le t) x.1
+      (D.tail τ hτ.le hτT).normal.field t x.val := by
+  change D.normal.field (D.clamp (τ+(t:ℝ))) x.val =
+    D.normal.field (tailInclusion D.T τ hτ.le t) x.val
   have hc : D.clamp (τ+(t:ℝ))=tailInclusion D.T τ hτ.le t :=
     Data.clamp_coe D (tailInclusion D.T τ hτ.le t)
   rw [hc]

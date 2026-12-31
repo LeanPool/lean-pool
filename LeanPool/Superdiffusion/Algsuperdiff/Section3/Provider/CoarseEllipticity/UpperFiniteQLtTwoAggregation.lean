@@ -996,14 +996,10 @@ theorem upper_finite_lt_two_of_per_descendant
       147456 * gammaTriangleConst 1 * gridNetConst d 1 * Cblock ≤ Cup)
     (hper : ∀ (k : ℕ) (R : TriadicCube d),
       R ∈ descendantsAtScale (originCube d m) (m - 1 - (k : ℤ)) →
-        ∃ Uone Uexp : Cutoff.CutoffSample d → ℝ,
-          (∀ omega, 0 ≤ Uone omega) ∧
-          Measurable Uone ∧
+        ∃ Uone Uexp : Cutoff.CutoffSample d → ℝ, (∀ omega, 0 ≤ Uone omega) ∧ Measurable Uone ∧
           (∀ omega, 0 ≤ Uexp omega) ∧
           Measurable Uexp ∧
-          (∀ omega,
-            cutoffBBlockFamily M m scaling R omega ≤
-              Cblock + Uone omega + Uexp omega) ∧
+          (∀ omega, cutoffBBlockFamily M m scaling R omega ≤ Cblock + Uone omega + Uexp omega) ∧
           IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure
             (gammaSigma 1) Uone
             (upperSaturatedPerCubeAmplitude Cblock
@@ -1054,9 +1050,7 @@ theorem upper_finite_lt_two_of_per_descendant
       (mul_pos (mul_pos (mul_pos hCup (inv_pos.mpr hcstar)) hs)
         M.shellPrefix.gamma_pos)
       (pow_pos (inv_pos.mpr hgap) 3)
-  have hordinaryBudget :
-      (4 * (∑' n : ℕ, Book.Ch02.geometricWeight s (r : ℝ) n *
-        (gridBlockAmp d 1
+  have hordinaryBudget : (4 * (∑' n : ℕ, Book.Ch02.geometricWeight s (r : ℝ) n * (gridBlockAmp d 1
           (upperSaturatedPerCubeAmplitude Cblock
             (Disorder.cstar M) M.gamma n.pred) n.pred) ^ ((r : ℝ) / 2)) ^
           (2 / (r : ℝ))) * gammaTriangleConst 1 ≤ B1 := by
@@ -1142,17 +1136,13 @@ theorem upper_finite_lt_two_of_per_descendant
         ring
   have hrareBudget :
       (4 * (∑' n : ℕ, Book.Ch02.geometricWeight s (r : ℝ) n *
-        (gridBlockAmp d sigmaExp
-          (Krare⁻¹ *
-            (3 : ℝ) ^ (M.gamma * ((n.pred : ℝ) + 1)) * eps ^ 15)
+        (gridBlockAmp d sigmaExp (Krare⁻¹ * (3 : ℝ) ^ (M.gamma * ((n.pred : ℝ) + 1)) * eps ^ 15)
           n.pred) ^ ((r : ℝ) / 2)) ^ (2 / (r : ℝ))) *
         gammaTriangleConst sigmaExp ≤ eps := by
     have hmult0 : 0 ≤ 4 * gammaTriangleConst sigmaExp :=
       mul_nonneg (by norm_num) gammaTriangleConst_pos.le
     calc
-      (4 * (∑' n : ℕ, Book.Ch02.geometricWeight s (r : ℝ) n *
-        (gridBlockAmp d sigmaExp
-          (Krare⁻¹ *
+      (4 * (∑' n : ℕ, Book.Ch02.geometricWeight s (r : ℝ) n * (gridBlockAmp d sigmaExp (Krare⁻¹ *
             (3 : ℝ) ^ (M.gamma * ((n.pred : ℝ) + 1)) * eps ^ 15)
           n.pred) ^ ((r : ℝ) / 2)) ^ (2 / (r : ℝ))) *
           gammaTriangleConst sigmaExp ≤

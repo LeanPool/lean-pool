@@ -27,11 +27,11 @@ open Set Topology Function Metric GraphMinor.Surface GraphMinor.GM11
 universe u
 
 theorem isLine_Icc {a b : ℝ} (h : a < b) : IsLineWithEnds (Icc a b) a b := by
-  let e : unitInterval → ℝ := fun s => a + s.1 * (b - a)
+  let e : unitInterval → ℝ := fun s => a + s.val * (b - a)
   have hc : Continuous e := by fun_prop
   have hne : b - a ≠ 0 := (sub_pos.mpr h).ne'
   have hi : Injective e := fun s s' he => by
-    have h1 : s.1 * (b - a) = s'.1 * (b - a) := by
+    have h1 : s.val * (b - a) = s'.val * (b - a) := by
       simp only [e] at he
       linarith
     exact Subtype.ext (mul_right_cancel₀ hne h1)
@@ -39,8 +39,8 @@ theorem isLine_Icc {a b : ℝ} (h : a < b) : IsLineWithEnds (Icc a b) a b := by
     ext y
     constructor
     · rintro ⟨s, rfl⟩
-      have h1 := s.2.1
-      have h2 := s.2.2
+      have h1 := s.property.1
+      have h2 := s.property.2
       have h3 := sub_pos.mpr h
       simp only [e]
       constructor <;> nlinarith

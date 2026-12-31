@@ -140,7 +140,7 @@ theorem surjective_algebraMap_residueField {K F : Type*} [Field K] [Field F] [Al
     apply (w.restrict (adjoin K ({(y : F)} : Set F))).ne_top'
     refine SetLike.ext fun z => ⟨fun _ => ValuationSubring.mem_top z, fun _ => ?_⟩
     rw [Place.mem_restrict_iff, IntermediateField.algebraMap_apply]
-    exact hadj z z.2
+    exact hadj z z.property
 
 theorem deg_eq_one_of_isAlgebraic_adjoin {K F : Type*} [Field K] [Field F] [Algebra K F]
     [IsAlgClosed K] (t : F) [Algebra.IsAlgebraic (adjoin K ({t} : Set F)) F] (w : Place K F) :

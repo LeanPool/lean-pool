@@ -188,7 +188,7 @@ theorem finite_se (hW : FinW W) : Finite (SE W) := by
   have h := finite_sides hW
   have : Finite {x : ℕ × ℕ | ∃ l, (W x.1)[x.2]? = some l} := h
   refine Finite.of_injective (β := {x : ℕ × ℕ | ∃ l, (W x.1)[x.2]? = some l} × Bool)
-    (fun g => (⟨(g.1.1, g.1.2.1), _, List.getElem?_eq_getElem g.2⟩, g.1.2.2)) ?_
+    (fun g => (⟨(g.val.1, g.val.2.1), _, List.getElem?_eq_getElem g.property⟩, g.val.2.2)) ?_
   rintro ⟨⟨i, p, b⟩, h1⟩ ⟨⟨i', p', b'⟩, h2⟩ he
   simp only [Prod.mk.injEq, Subtype.mk.injEq] at he
   obtain ⟨⟨rfl, rfl⟩, rfl⟩ := he
@@ -201,7 +201,8 @@ theorem eo_mem (b : Bool) : eo b ∈ Icc (0 : ℝ) 1 := by
   cases b <;> simp [eo]
 
 /-- The point of an end. -/
-noncomputable def spe (W : ℕ → List Letter) (g : SE W) : ℕ × ℂ := spt W g.1.1 g.1.2.1 (eo g.1.2.2)
+noncomputable def spe (W : ℕ → List Letter) (g : SE W) : ℕ × ℂ :=
+    spt W g.val.1 g.val.2.1 (eo g.val.2.2)
 
 /-- The next position. -/
 def nxt (n p : ℕ) : ℕ := if p + 1 = n then 0 else p + 1
@@ -211,8 +212,9 @@ def prv (n p : ℕ) : ℕ := if p = 0 then n - 1 else p - 1
 
 /-- Crossing the corner at an end. -/
 def twn (W : ℕ → List Letter) (g : SE W) : SE W :=
-  ⟨(g.1.1, if g.1.2.2 then nxt (W g.1.1).length g.1.2.1 else prv (W g.1.1).length g.1.2.1,
-    !g.1.2.2), by
+  ⟨(g.val.1, if g.val.2.2 then nxt (W g.val.1).length g.val.2.1 else prv
+      (W g.val.1).length g.val.2.1,
+    !g.val.2.2), by
     obtain ⟨⟨i, p, b⟩, h⟩ := g
     simp only at h ⊢
     cases b <;> simp only [nxt, prv, ite_true, Bool.false_eq_true, ite_false] <;> split_ifs
@@ -221,7 +223,7 @@ def twn (W : ℕ → List Letter) (g : SE W) : SE W :=
 theorem twn_ne (g : SE W) : twn W g ≠ g := by
   obtain ⟨⟨i, p, b⟩, h⟩ := g
   intro he
-  have := congrArg (fun x : SE W => x.1.2.2) he
+  have := congrArg (fun x : SE W => x.val.2.2) he
   cases b <;> simp [twn] at this
 
 theorem twn_invol : Function.Involutive (twn W) := by
@@ -348,9 +350,10 @@ theorem same_corner {g h : SE W} (he : spe W g = spe W h) : h = g ∨ h = twn W 
 /-- `g'` is the end of the other side with the same label not in `L`, at the same point after
 pasting. -/
 def MateL (W : ℕ → List Letter) (L : Set ℕ) (g g' : SE W) : Prop :=
-  ∃ k e e', (W g.1.1)[g.1.2.1]? = some (k, e) ∧ (W g'.1.1)[g'.1.2.1]? = some (k, e') ∧
-    (g.1.1, g.1.2.1) ≠ (g'.1.1, g'.1.2.1) ∧ k ∉ L ∧ g'.1.2.2 = (if e = e' then g.1.2.2 else
-      !g.1.2.2)
+  ∃ k e e', (W g.val.1)[g.val.2.1]? = some (k, e) ∧ (W g'.val.1)[g'.val.2.1]? = some (k, e') ∧
+    (g.val.1, g.val.2.1) ≠ (g'.val.1, g'.val.2.1) ∧ k ∉ L ∧ g'.val.2.2 =
+        (if e = e' then g.val.2.2 else
+      !g.val.2.2)
 
 theorem MateL.symm {g g' : SE W} (h : MateL W L g g') : MateL W L g' g := by
   obtain ⟨k, e, e', h1, h2, h3, h4, h5⟩ := h
@@ -409,7 +412,7 @@ theorem eo_flp (e e' b : Bool) : eo (if e = e' then b else !b) = flp e e' (eo b)
 
 theorem MateL.stp {g g' : SE W} (h : MateL W L g g') : Stp (cutW W L) (spe W g) (spe W g') := by
   obtain ⟨k, e, e', h1, h2, h3, h4, h5⟩ := h
-  have := stp_to_cut (L := L) h1 h2 h3 (eo_mem g.1.2.2) h4
+  have := stp_to_cut (L := L) h1 h2 h3 (eo_mem g.val.2.2) h4
   rw [← eo_flp, ← h5] at this
   exact this
 
@@ -539,9 +542,10 @@ theorem exists_free_end (hW : FinW W) (hP : IsPaired W) {g : SE W} (hg : prtL W 
   obtain ⟨y, h1, h2, h3, h4⟩ := exists_other_end (twn_invol (W := W)) (prtL_invol hP) twn_ne hg
   exact ⟨y, h1, h2, prel_of_prel_cut (prel_of_orb hP h3), fun z hz hf => h4 z (orb_empty hP hz) hf⟩
 
-theorem prtL_eq_iff (hP : IsPaired W) (g : SE W) {k : ℕ} {e : Bool} (h : (W g.1.1)[g.1.2.1]? = some
+theorem prtL_eq_iff (hP : IsPaired W) (g : SE W) {k : ℕ} {e : Bool} (h : (W g.val.1)[g.val.2.1]? =
+    some
   (k, e)) :
-    prtL W L g = g ↔ k ∈ L ∨ FreeSide W g.1.1 g.1.2.1 := by
+    prtL W L g = g ↔ k ∈ L ∨ FreeSide W g.val.1 g.val.2.1 := by
   classical
   constructor
   · intro hf
@@ -554,7 +558,7 @@ theorem prtL_eq_iff (hP : IsPaired W) (g : SE W) {k : ℕ} {e : Bool} (h : (W g.
       rw [h] at h1
       exact (Option.some.inj h1).symm
     obtain ⟨rfl, rfl⟩ := Prod.mk.inj hk2
-    have hm : MateL W L g ⟨(j, q, if e₁ = e₂ then g.1.2.2 else !g.1.2.2), lt_length h2⟩
+    have hm : MateL W L g ⟨(j, q, if e₁ = e₂ then g.val.2.2 else !g.val.2.2), lt_length h2⟩
       := ⟨k₂, e₁, e₂, h, h2, hne, hk, rfl⟩
     have h3 := (prtL_of_mate hP hm).symm.trans hf
     exact hne (by rw [← h3])

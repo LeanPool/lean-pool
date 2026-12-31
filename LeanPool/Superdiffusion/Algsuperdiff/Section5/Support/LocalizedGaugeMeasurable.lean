@@ -67,7 +67,7 @@ private theorem measurable_biSup_of_countable {alpha : Type*} [MeasurableSpace a
     funext w
     exact iSup_subtype'
   rw [hrw]
-  exact Measurable.iSup fun x => hF (x : Vec d) x.2
+  exact Measurable.iSup fun x => hF (x : Vec d) x.property
 
 /-! ## 2. The ball-average gauges -/
 

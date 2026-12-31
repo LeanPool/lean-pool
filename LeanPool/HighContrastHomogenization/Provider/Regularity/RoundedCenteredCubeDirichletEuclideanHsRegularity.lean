@@ -214,7 +214,7 @@ zero-trace responses on every centered triadic cube.  Physical output
 membership and the homogeneous full-norm estimate are conclusions. -/
 theorem exists_roundedCenteredCubeDirichletEuclideanHsRegularity
     (d : ℕ) [NeZero d] :
-    ∃ s : FractionalOrder, s.1 < (1 : ℝ) / 12 ∧
+    ∃ s : FractionalOrder, s.val < (1 : ℝ) / 12 ∧
       ∃ C : ℝ≥0∞, C < ∞ ∧
         ∀ (m : ℤ) (abar : Mat d) (hS : (symmPart abar).PosDef)
           (h : CenteredCubeEuclideanL2Field d m),
@@ -262,12 +262,12 @@ theorem exists_roundedCenteredCubeDirichletEuclideanHsRegularity
       centeredCubeEuclideanHsFullENorm_eq_scale_mul_pullbackToUnit,
       hgradient]
     calc
-      (ENNReal.ofReal (centeredCubeScale m)) ^ (-s.1) *
+      (ENNReal.ofReal (centeredCubeScale m)) ^ (-s.val) *
           euclideanHsFullENorm s (unitCubeGradientEuclideanL2Field u) ≤
-        (ENNReal.ofReal (centeredCubeScale m)) ^ (-s.1) *
+        (ENNReal.ofReal (centeredCubeScale m)) ^ (-s.val) *
           (C * euclideanHsFullENorm s h.pullbackToUnit) := by
             gcongr
-      _ = C * ((ENNReal.ofReal (centeredCubeScale m)) ^ (-s.1) *
+      _ = C * ((ENNReal.ofReal (centeredCubeScale m)) ^ (-s.val) *
           euclideanHsFullENorm s h.pullbackToUnit) := by ring
   exact ⟨w, hwWeak, hwMem, hwEstimate⟩
 

@@ -35,7 +35,7 @@ theorem plainTrace_coefficients_integralSolution (N : ℕ) (K : ι → ℕ) (D :
     (hvc : ∀ r ∈ Set.Icc a b, Continuous (v r))
     (B : ℝ) (hvb : ∀ r ∈ Set.Icc a b, ∀ x, ‖v r x‖ ≤ B)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hAm : ∀ i i' d, Measurable (fun p : Set.Icc a b × Vec 2 => A i i' d p.1 p.2))
     (hAc : ∀ r ∈ Set.Icc a b, ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d r))
@@ -94,7 +94,7 @@ theorem plainTimeRhs_eq_sourceCoefficient (N : ℕ) (K : ι → ℕ) (D : ℕ) (
     (v : ℝ → Vec 2 → Vec 2) (hc : Continuous (v r))
     (V : ℝ) (hV : 0 ≤ V) (hb : ∀ x, ‖v r x‖ ≤ V)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (F : ∀ i, ℝ → TorusHk (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
     (g : ∀ i, ℝ → TorusHk (K i) (h i))
     (U : CoupledHighHilbert (h := h) K)
@@ -107,7 +107,7 @@ theorem plainTimeRhs_eq_sourceCoefficient (N : ℕ) (K : ι → ℕ) (D : ℕ) (
     (hG : ∀ i, (G i).val (valueIndex2 (K i)) =ᵐ[volume.restrict AVenhance.unitCube]
       coupledHighGradientCLM (h := h) K i U)
     (hB : ∀ i i' d, (B i i' d).val (valueIndex2 (K i)) =ᵐ[volume.restrict AVenhance.unitCube]
-      fun x => A i i' d r x (coupledHighTensorCLM (h := h) K i' (d.1 - 1)
+      fun x => A i i' d r x (coupledHighTensorCLM (h := h) K i' (d.val - 1)
         (admissibleOrders_high_readout_bound K D i i' d) U x)) (z : CoupledFourierModeIndex (h :=
           h) N) :
     coupledTimeRhs K D ν r v A F g U z.1 (coupledModeHk N z z.1 1) =
@@ -188,7 +188,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem plainSpatialTest_projected_integral (N D : ℕ) (ν : ℝ) (K : ι → ℕ)
     (v : Vec 2 → Vec 2) (hv : Continuous v)
     (A : ∀ i i', (d : admissibleOrders K D i i') → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, Continuous (A i i' d))
     (c : CoupledPlainCoefficients (h := h) N) (φ : ∀ i, TorusHk 1 (h i)) :
     (∫ x in AVenhance.unitCube, plainSpatialTestIntegrand N D ν K v A c
@@ -200,7 +200,7 @@ theorem plainSpatialTest_projected_integral (N D : ℕ) (ν : ℝ) (K : ι → �
       inner ℝ (coupledHighJetCLM K i ⟨⟨1, Nat.succ_lt_succ (Nat.succ_pos (K i))⟩,
         fun _ => k⟩ (plainHigherSynthesisCLM N K c) x) (torusHkValueCLM (galerkinProj N (φ i)) x)) -
     (∑ i, ∑ i', ∑ d : admissibleOrders K D i i', ∫ x in AVenhance.unitCube,
-      inner ℝ (A i i' d x (coupledHighTensorCLM (h := h) K i' (d.1 - 1)
+      inner ℝ (A i i' d x (coupledHighTensorCLM (h := h) K i' (d.val - 1)
         (admissibleOrders_high_readout_bound K D i i' d) (plainHigherSynthesisCLM N K c) x))
         (torusH1GradientL2CLM (E := h i) (galerkinProj N (φ i)) x)) := by
   rw [plainSpatialTest_integral_split N D ν K v hv A hA]
@@ -225,7 +225,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
 variable (N D : ℕ) (ν ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (a b : ℝ)
   (v : ℝ → Vec 2 → Vec 2)
   (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
   (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
   (t : ℝ) (ht : t ∈ Set.Icc a b)
   (hv : ContDiff ℝ (↑(⊤ : ℕ∞)) (v t)) (hvp : AVenhance.IsZ2Periodic (v t))
@@ -249,7 +249,7 @@ theorem plainFourierMatrix_action_eq_spatial_source (r : CoupledFourierModeIndex
   have hf : ∀ᵐ x ∂volume.restrict AVenhance.unitCube, ∀ i : ι,
       (plainSpatialFlux N D ν ρ hρ K a b A hA t ht hC hp c i).val (valueIndex2 (K i)) x =
         ν • coupledPlainGradientJet N c i 0 Fin.elim0 x +
-          ∑ i', ∑ d : admissibleOrders K D i i', A i i' d t x (coupledPlainRawTensor N c i' (d.1 -
+          ∑ i', ∑ d : admissibleOrders K D i i', A i i' d t x (coupledPlainRawTensor N c i' (d.val -
             1) x) :=
     ae_all_iff.mpr (plainSpatialFlux_value_ae N D ν ρ hρ K a b A hA t ht hC hp c)
   have hg : ∀ᵐ x ∂volume.restrict AVenhance.unitCube, ∀ i : ι,
@@ -271,10 +271,11 @@ theorem plainFourierMatrix_action_eq_spatial_source (r : CoupledFourierModeIndex
   filter_upwards [hf, hg] with x hx hy
   have hflux (i : ι) (k : Fin 2) :
       (ν • coupledPlainGradientJet N c i 0 Fin.elim0 x +
-        ∑ i', ∑ d : admissibleOrders K D i i', A i i' d t x (coupledPlainRawTensor N c i' (d.1 - 1)
+        ∑ i', ∑ d : admissibleOrders K D i i',
+          A i i' d t x (coupledPlainRawTensor N c i' (d.val - 1)
           x)) k =
       ν • coupledPlainRawJet N c i 1 (fun _ : Fin 1 => k) x +
-        ∑ i', ∑ d : admissibleOrders K D i i', (A i i' d t x (coupledPlainRawTensor N c i' (d.1 -
+        ∑ i', ∑ d : admissibleOrders K D i i', (A i i' d t x (coupledPlainRawTensor N c i' (d.val -
           1) x)) k := by
     have hw : (Fin.snoc Fin.elim0 k : DerivativeWord2 1) = fun _ : Fin 1 => k := by
       funext z
@@ -282,10 +283,10 @@ theorem plainFourierMatrix_action_eq_spatial_source (r : CoupledFourierModeIndex
       rfl
     simp [WithLp.ofLp_sum, coupledPlainGradientJet_apply, hw]
   have hcoup (i : ι) : (∑ k : Fin 2, ∑ i', ∑ d : admissibleOrders K D i i',
-      inner ℝ (A i i' d t x (coupledPlainRawTensor N c i' (d.1 - 1) x) k)
+      inner ℝ (A i i' d t x (coupledPlainRawTensor N c i' (d.val - 1) x) k)
         (coupledModeJet N r i 1 (fun _ => k) x)) =
       ∑ i', ∑ d : admissibleOrders K D i i', ∑ k : Fin 2,
-        inner ℝ (A i i' d t x (coupledPlainRawTensor N c i' (d.1 - 1) x) k)
+        inner ℝ (A i i' d t x (coupledPlainRawTensor N c i' (d.val - 1) x) k)
           (coupledModeJet N r i 1 (fun _ => k) x) := by
     rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
@@ -419,7 +420,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
 variable (N D : ℕ) (ν ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (a b : ℝ)
   (v : ℝ → Vec 2 → Vec 2)
   (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
   (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
   (t : ℝ) (ht : t ∈ Set.Icc a b)
   (hv : ContDiff ℝ (↑(⊤ : ℕ∞)) (v t)) (hvp : AVenhance.IsZ2Periodic (v t))
@@ -577,7 +578,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
 variable (N D : ℕ) (ν ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (a b : ℝ)
   (v : ℝ → Vec 2 → Vec 2)
   (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
   (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
   (t : ℝ) (ht : t ∈ Set.Icc a b)
   (hv : ContDiff ℝ (↑(⊤ : ℕ∞)) (v t)) (hvp : AVenhance.IsZ2Periodic (v t))
@@ -646,7 +647,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
 variable (N D : ℕ) (ν ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (a b : ℝ)
   (v : ℝ → Vec 2 → Vec 2)
   (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
   (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
   (t : ℝ) (ht : t ∈ Set.Icc a b)
   (hv : ContDiff ℝ (↑(⊤ : ℕ∞)) (v t)) (hvp : AVenhance.IsZ2Periodic (v t))
@@ -775,7 +776,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
 theorem plainFourier_projected_ambient_weak_equation (N D : ℕ) (ν ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ)
     {a b : ℝ} (hab : a ≤ b) (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hv_bdd : ∃ V : ℝ, ∀ s ∈ Icc a b, ∀ x, ‖v s x‖ ≤ V)
     (hv_meas : Measurable (fun p : Icc a b × Vec 2 => v p.1 p.2))
@@ -826,7 +827,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
 theorem plainFourier_projected_integrated_equation (N D : ℕ) (ν ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ)
     {a b : ℝ} (hab : a ≤ b) (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hv_bdd : ∃ V : ℝ, ∀ s ∈ Icc a b, ∀ x, ‖v s x‖ ≤ V)
     (hv_meas : Measurable (fun p : Icc a b × Vec 2 => v p.1 p.2))
@@ -875,7 +876,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
 variable (N D : ℕ) (ν ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (a b : ℝ)
   (v : ℝ → Vec 2 → Vec 2)
   (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
   (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
   (hv : ∀ t ∈ Set.Icc a b, ContDiff ℝ (↑(⊤ : ℕ∞)) (v t))
   (hvp : ∀ t ∈ Set.Icc a b, AVenhance.IsZ2Periodic (v t))
@@ -936,7 +937,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
 variable (N D : ℕ) (ν ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (a b : ℝ)
   (v : ℝ → Vec 2 → Vec 2)
   (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
   (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
   (hv : ∀ t ∈ Set.Icc a b, ContDiff ℝ (↑(⊤ : ℕ∞)) (v t))
   (hvp : ∀ t ∈ Set.Icc a b, AVenhance.IsZ2Periodic (v t))
@@ -1021,7 +1022,7 @@ theorem plainClosedTrace_integrated_identity (D : ℕ) (ν ρ : ℝ) (hρ : 0 < 
     (hv_meas : Measurable (fun p : Set.Icc a b × Vec 2 => v p.1 p.2))
     (hv : ∀ r ∈ Set.Icc a b, Continuous (v r))
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA_bdd : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hA_meas : ∀ i i' d, Measurable (fun p : Set.Icc a b × Vec 2 => A i i' d p.1 p.2))
     (hA : ∀ r ∈ Set.Icc a b, ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d r))

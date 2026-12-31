@@ -54,7 +54,7 @@ def nVecS (M : Model 𝒯 parabolicSemigroup) (h : ParabolicSpace → ℝ) {N' :
     (P : PolynomialSector 𝒯 N') (γ : ℝ) (f : ParabolicSpace → ι → ℝ) (x : ParabolicSpace) :
     ι → ℝ :=
   ∑ k : PolyIndex N', if polyDeg N' k < γ + 2 then
-    (M.nCoeffS h f x k.1 / multiFactorial k.1) • (Pi.single (P.emb k) 1 : ι → ℝ) else 0
+    (M.nCoeffS h f x k.val / multiFactorial k.val) • (Pi.single (P.emb k) 1 : ι → ℝ) else 0
 
 /-- `(𝒦_γ f)(x) = I f(x) + J(x) f(x) + (N_γ f)(x)` [Hai14, (5.15)] for the lattice
 reconstruction and the shells of the profile `h`. -/

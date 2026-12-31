@@ -325,7 +325,8 @@ theorem forcedHopf_work_tendsto {μ : Measure ParabolicPoint}
   have hmem : ∀ n, MemLp (U (n + N)) 2 μ := by
     intro n
     have hdiff : MemLp (U (n + N) - u) 2 μ :=
-      (hN (n + N) (Nat.le_add_left N n)).trans ENNReal.one_lt_top
+      (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
+        ((hN (n + N) (Nat.le_add_left N n)).trans ENNReal.one_lt_top)
     have h := hdiff.add hu
     rwa [sub_add_cancel] at h
   refine (tendsto_add_atTop_iff_nat N).mp ?_

@@ -227,7 +227,7 @@ private def Smale.HandleCoreAttachment.coreInclusion {N P R X : Type*} [NormedAd
     [NormedAddCommGroup P] [TopologicalSpace X] (r : R → X)
     (h : C(Smale.MorseHandle.UnitDisk N × Smale.MorseHandle.UnitDisk P, X)) :
     C(coreSpace r h, X) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private def Smale.HandleCoreAttachment.deformation {N P R X : Type*} [NormedAddCommGroup N]
     [NormedSpace ℝ N] [NormedAddCommGroup P] [NormedSpace ℝ P] [TopologicalSpace R]
@@ -366,8 +366,8 @@ private def Smale.ClosedHandleCore.coreUnionHomeomorph {N P X : Type*} [NormedAd
   invFun x := ⟨x.val.val, (coreSpace_iff A h x.val).mp x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
 
 private def Smale.ClosedHandleCore.unionHomotopyEquiv {N P X : Type*} [NormedAddCommGroup N]
     [NormedAddCommGroup P] [TopologicalSpace X] (A : Set X)
@@ -478,7 +478,7 @@ private def
     Smale.EmbeddedCellAttachment N ↥(A ∪ Set.range e)
     where
   old := {x | x.val ∈ A}
-  old_closed := hA.preimage continuous_subtype_val
+  old_closed := hA.preimage continuous_subtypeVal
   cell := ⟨fun z => ⟨e z, Or.inr (Set.mem_range_self z)⟩, e.continuous.subtype_mk _⟩
   cell_closed :=
     Smale.ClosedCover.isClosedEmbedding_codRestrict he (fun z => Or.inr (Set.mem_range_self z))
@@ -501,7 +501,7 @@ private theorem
     Smale.EmbeddedCellAttachment.isOpen_oldNeighborhood {N X : Type*} [NormedAddCommGroup N]
     [TopologicalSpace X] (D : Smale.EmbeddedCellAttachment N X) : IsOpen D.oldNeighborhood :=
   (D.cell_closed.isClosedMap _
-      (isClosed_le continuous_subtype_val.norm continuous_const)).isOpen_compl
+      (isClosed_le continuous_subtypeVal.norm continuous_const)).isOpen_compl
 
 private theorem Smale.EmbeddedCellAttachment.isOpen_diskPatch {N X : Type*} [NormedAddCommGroup N]
     [TopologicalSpace X] (D : Smale.EmbeddedCellAttachment N X) : IsOpen D.diskPatch :=
@@ -610,9 +610,9 @@ private def Smale.OuterDisk.fromSphere {E : Type*} [NormedAddCommGroup E] :
 private def Smale.OuterDisk.toSphere {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] :
     C(Space E, Metric.sphere (0 : E) 1) :=
   ⟨fun z => Smale.RadialExtension.direction (z.val : E) (norm_ne_zero_iff.mp (norm_pos z).ne'),
-    (((continuous_subtype_val.comp continuous_subtype_val).norm.inv₀
+    (((continuous_subtypeVal.comp continuous_subtypeVal).norm.inv₀
               (fun z => (norm_pos z).ne')).smul
-          (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk
+          (continuous_subtypeVal.comp continuous_subtypeVal)).subtype_mk
       _⟩
 
 private theorem Smale.OuterDisk.fromSphere_toSphere_boundary {E : Type*} [NormedAddCommGroup E]
@@ -629,9 +629,9 @@ private def Smale.OuterDisk.blendVector {E : Type*} [NormedAddCommGroup E] [Norm
 private theorem Smale.OuterDisk.continuous_blendVector {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] : Continuous (blendVector (E := E)) := by
   have ht : Continuous (fun q : (unitInterval) × Space E => (q.1 : ℝ)) :=
-    continuous_subtype_val.comp continuous_fst
+    continuous_subtypeVal.comp continuous_fst
   have hz : Continuous (fun q : (unitInterval) × Space E => (q.2.val : E)) :=
-    continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd)
+    continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd)
   exact ((continuous_const.sub ht).add (ht.div hz.norm (fun q => (norm_pos q.2).ne'))).smul hz
 
 private theorem
@@ -704,7 +704,7 @@ private def Smale.EmbeddedCellAttachment.outerInclusion {N X : Type*} [NormedAdd
     [TopologicalSpace X] (D : Smale.EmbeddedCellAttachment N X) :
     C(Smale.OuterDisk.Space N, D.oldNeighborhood) :=
   ⟨fun z => ⟨D.cell z.val, (D.cell_mem_oldNeighborhood_iff z.val).mpr z.property⟩,
-    (D.cell.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    (D.cell.continuous.comp continuous_subtypeVal).subtype_mk _⟩
 
 private theorem
     Smale.EmbeddedCellAttachment.oldInclusion_closed {N X : Type*} [NormedAddCommGroup N]
@@ -907,8 +907,8 @@ private def Smale.DiskAnnulus.openDiskHomeomorph {E : Type*} [NormedAddCommGroup
       mem_ball_zero_iff.mp z.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
 
 private theorem Smale.DiskAnnulus.openDisk_contractible {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] : ContractibleSpace (OpenDisk E) := by
@@ -920,9 +920,9 @@ private theorem Smale.DiskAnnulus.openDisk_contractible {E : Type*} [NormedAddCo
 private def Smale.DiskAnnulus.toSphere {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] :
     C(Annulus E, Metric.sphere (0 : E) 1) :=
   ⟨fun z => Smale.RadialExtension.direction (z.val : E) (norm_ne_zero_iff.mp (norm_pos z).ne'),
-    (((continuous_subtype_val.comp continuous_subtype_val).norm.inv₀
+    (((continuous_subtypeVal.comp continuous_subtypeVal).norm.inv₀
               (fun z => (norm_pos z).ne')).smul
-          (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk
+          (continuous_subtypeVal.comp continuous_subtypeVal)).subtype_mk
       _⟩
 
 private theorem Smale.DiskAnnulus.norm_middle {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -946,7 +946,7 @@ private theorem
 private def Smale.DiskAnnulus.fromSphere {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] :
     C(Metric.sphere (0 : E) 1, Annulus E) :=
   ⟨fun u => ⟨middleDisk u, middleDisk_mem u⟩,
-    ((continuous_const.smul continuous_subtype_val).subtype_mk _).subtype_mk _⟩
+    ((continuous_const.smul continuous_subtypeVal).subtype_mk _).subtype_mk _⟩
 
 private theorem
     Smale.DiskAnnulus.toSphere_fromSphere {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -962,9 +962,9 @@ private def Smale.DiskAnnulus.blendVector {E : Type*} [NormedAddCommGroup E] [No
 private theorem Smale.DiskAnnulus.continuous_blendVector {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] : Continuous (blendVector (E := E)) := by
   have ht : Continuous (fun q : (unitInterval) × Annulus E => (q.1 : ℝ)) :=
-    continuous_subtype_val.comp continuous_fst
+    continuous_subtypeVal.comp continuous_fst
   have hz : Continuous (fun q : (unitInterval) × Annulus E => (q.2.val : E)) :=
-    continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd)
+    continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd)
   exact
     ((continuous_const.sub ht).add
           (ht.mul (continuous_const.div hz.norm (fun q => (norm_pos q.2).ne')))).smul
@@ -1085,8 +1085,8 @@ private def
   invFun x := ⟨x.val.val, x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
 
 attribute [local instance 100] Classical.propDecidable in
 private def
@@ -1094,7 +1094,7 @@ private def
     [NormedSpace ℝ E] [TopologicalSpace M] [ChartedSpace E M] {f : M → ℝ} {p : M}
     (d : Smale.ManifoldMorse.MorseSurgeryData E f p) :
     C(Metric.sphere (0 : d.chart.NegativeCoordinates) 1, { y : M // f y ≤ f p - d.radius ^ 2 }) :=
-  (⟨fun x => ⟨x.val, x.property.le⟩, continuous_subtype_val.subtype_mk _⟩ :
+  (⟨fun x => ⟨x.val, x.property.le⟩, continuous_subtypeVal.subtype_mk _⟩ :
         C(d.LowerLevel, { y : M // f y ≤ f p - d.radius ^ 2 })).comp
     d.surgery.attachingSphere
 
@@ -1116,7 +1116,7 @@ private def Smale.ManifoldMorse.MorseSurgeryData.realizedLowerInclusion {E M : T
     {p : M} (d : Smale.ManifoldMorse.MorseSurgeryData E f p) :
     C({ y : M // f y ≤ f p - d.radius ^ 2 }, { y : M // f y ≤ f p + d.radius ^ 2 }) :=
   ⟨fun x => d.attachmentHomeomorph ⟨x.val, Or.inl x.property⟩,
-    d.attachmentHomeomorph.continuous.comp (continuous_subtype_val.subtype_mk _)⟩
+    d.attachmentHomeomorph.continuous.comp (continuous_subtypeVal.subtype_mk _)⟩
 
 private theorem
     AdaptedWindows.forward_limit_below_regular_level {E M : Type*} [NormedAddCommGroup E]
@@ -1167,7 +1167,7 @@ private theorem AdaptedWindows.place_one_handle_in_distinct_minimum_basins {E M 
   let _ := Smale.RegularLevel.chartedSpace hf (S.data q).lower_regular
   let _ := Smale.RegularLevel.isManifold hf (S.data q).lower_regular
   let ι : C((S.data q).LowerLevel, { z : M // f z ≤ S.toSurgeryWindows.lower q }) :=
-    ⟨fun x => ⟨x.val, x.property.le⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x => ⟨x.val, x.property.le⟩, continuous_subtypeVal.subtype_mk _⟩
   let α := (S.data q).surgery.attachingSphere
   have hxy : α u ≠ α v := by
     intro h
@@ -1711,7 +1711,7 @@ private theorem AdaptedWindows.joinedIn_level_minimum_basin_reaching_level {E M 
     Degree.FlowCancellation.exists_native_level_flow_cylinder hf hb S.smooth S.flow S.integral
       (fun z hz => S.descent z (hb z hz)) xL
   have hcont : Continuous (fun u : unitInterval => Φ.symm (η u).val) :=
-    Φ.contMDiffOn_invFun.continuousOn.comp_continuous (continuous_subtype_val.comp η.continuous)
+    Φ.contMDiffOn_invFun.continuousOn.comp_continuous (continuous_subtypeVal.comp η.continuous)
       (fun u => htarget.symm ▸ hcross b le_rfl hba u)
   have hlevelInverse (z : { w : M // f w = b }) : Φ.symm z.val = (z, 0) := by
     have hs : (z, (0 : ℝ)) ∈ Φ.source := by rw [hsource]; trivial
@@ -1720,7 +1720,7 @@ private theorem AdaptedWindows.joinedIn_level_minimum_basin_reaching_level {E M 
     rwa [he] at hi
   let γ : Path x y :=
     { toFun := fun u => (Φ.symm (η u).val).1.val
-      continuous_toFun := continuous_subtype_val.comp (continuous_fst.comp hcont)
+      continuous_toFun := continuous_subtypeVal.comp (continuous_fst.comp hcont)
       source' := by
         rw [η.source]
         exact congrArg (fun z : { w : M // f w = b } × ℝ => z.1.val) (hlevelInverse xL)
@@ -1894,7 +1894,7 @@ private theorem AdaptedWindows.exists_single_belt_circle_in_open_with_image {E M
   let α := MorseCancel.nativeBeltLevelArc S q u v
   let U : TopologicalSpace.Opens (S.data q).UpperLevel :=
     ⟨{z | Filter.Tendsto (fun t => S.flow t z.val) Filter.atTop (𝓝 p.val) ∧ z.val ∈ O},
-      ((S.isOpen_minimum_forward_basin hf p hp).inter O.isOpen).preimage continuous_subtype_val⟩
+      ((S.isOpen_minimum_forward_basin hf p hp).inter O.isOpen).preimage continuous_subtypeVal⟩
   have hpr : |r| ≤ 1 := by rw [abs_of_pos hr]; exact hr1.le
   have hmr : |-r| ≤ 1 := by rw [abs_neg]; exact hpr
   have hplus : α r ∈ U := by
@@ -2101,10 +2101,10 @@ private theorem
   let Q : B → A := fun y => (Φa.symm y.val).1
   have hU : IsOpen U := by
     have hh : IsOpen (Degree.FlowCancellation.levelBasin S.flow f b) := htb ▸ Φb.open_target
-    exact hh.preimage continuous_subtype_val
+    exact hh.preimage continuous_subtypeVal
   have hV : IsOpen V := by
     have hh : IsOpen (Degree.FlowCancellation.levelBasin S.flow f a) := hta ▸ Φa.open_target
-    exact hh.preimage continuous_subtype_val
+    exact hh.preimage continuous_subtypeVal
   have hPa (x : A) (t : ℝ) : Φa.symm (S.flow t x.val) = (x, t) := by
     have hs : (x, t) ∈ Φa.source := by rw [hsa]; trivial
     have hh : Φa.symm (Φa (x, t)) = (x, t) := Φa.left_inv' hs
@@ -2231,7 +2231,7 @@ private theorem
     C(((Set.range (S.data p).surgery.beltSphere)ᶜ : Set (S.data p).UpperLevel),
       (S.data p).LowerLevel) :=
     ⟨fun x => P x.val,
-      P.contMDiffOn_toFun.continuousOn.comp_continuous continuous_subtype_val hsrc⟩
+      P.contMDiffOn_toFun.continuousOn.comp_continuous continuous_subtypeVal hsrc⟩
   refine ⟨D, fun x => horbit x.val (hsrc x), ?_⟩
   intro x y t hty
   obtain ⟨s, hs⟩ := horbit x.val (hsrc x)
@@ -2356,7 +2356,7 @@ private def
     { toPartialEquiv := h.toPartialEquiv
       open_source := h.open_source
       open_target := h.open_target
-      contMDiffOn_toFun := contMDiff_subtype_val.contMDiffOn
+      contMDiffOn_toFun := contMDiff_subtypeVal.contMDiffOn
       contMDiffOn_invFun := ?_ }
   change ContMDiffOn I I ∞ h.symm h.target
   intro x hx
@@ -2419,7 +2419,7 @@ private def Degree.PassageHomology.radialCylinderDiffeomorph (E : Type) [NormedA
   contMDiff_invFun := by
     have hn : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ (fun x : puncturedVectorSpace E => ‖x.val‖) := by
       intro x
-      exact (contDiffAt_norm ℝ x.property).contMDiffAt.comp x contMDiff_subtype_val.contMDiffAt
+      exact (contDiffAt_norm ℝ x.property).contMDiffAt.comp x contMDiff_subtypeVal.contMDiffAt
     have hl : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ (fun x : puncturedVectorSpace E => Real.log ‖x.val‖) := by
       intro x
       exact
@@ -2427,7 +2427,7 @@ private def Degree.PassageHomology.radialCylinderDiffeomorph (E : Type) [NormedA
           hn.contMDiffAt
     have hraw :
       ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (fun x : puncturedVectorSpace E => ‖x.val‖⁻¹ • x.val) :=
-      (hn.inv₀ (fun x => norm_ne_zero_iff.mpr x.property)).smul contMDiff_subtype_val
+      (hn.inv₀ (fun x => norm_ne_zero_iff.mpr x.property)).smul contMDiff_subtypeVal
     have hfst :
       ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞
         (fun x : puncturedVectorSpace E => ((radialCylinderHomeomorph E).symm x).1) := by
@@ -2507,15 +2507,15 @@ private abbrev Smale.PuncturedRadial.Space (N : Type*) [Zero N] :=
 private def Smale.PuncturedRadial.toSphere {N : Type*} [NormedAddCommGroup N] [NormedSpace ℝ N] :
     C(Space N, Metric.sphere (0 : N) 1) :=
   ⟨fun u => Smale.RadialExtension.direction u.val u.property,
-    ((continuous_subtype_val.norm.inv₀ (fun u => norm_ne_zero_iff.mpr u.property)).smul
-          continuous_subtype_val).subtype_mk
+    ((continuous_subtypeVal.norm.inv₀ (fun u => norm_ne_zero_iff.mpr u.property)).smul
+          continuous_subtypeVal).subtype_mk
       _⟩
 
 private def
     Smale.PuncturedRadial.fromSphere {N : Type*} [NormedAddCommGroup N] [NormedSpace ℝ N] (r : ℝ)
     (hr : 0 < r) : C(Metric.sphere (0 : N) 1, Space N) :=
   ⟨fun u => ⟨r • (u : N), smul_ne_zero hr.ne' (ne_zero_of_mem_unit_sphere u)⟩,
-    (continuous_const.smul continuous_subtype_val).subtype_mk _⟩
+    (continuous_const.smul continuous_subtypeVal).subtype_mk _⟩
 
 private theorem Smale.PuncturedRadial.toSphere_fromSphere {N : Type*} [NormedAddCommGroup N]
     [NormedSpace ℝ N] (r : ℝ) (hr : 0 < r) (u : Metric.sphere (0 : N) 1) :
@@ -2533,9 +2533,9 @@ private def
 private theorem Smale.PuncturedRadial.continuous_blendVector {N : Type*} [NormedAddCommGroup N]
     [NormedSpace ℝ N] (r : ℝ) : Continuous (blendVector (N := N) r) := by
   have ht : Continuous (fun q : (unitInterval) × Space N => (q.1 : ℝ)) :=
-    continuous_subtype_val.comp continuous_fst
+    continuous_subtypeVal.comp continuous_fst
   have hu : Continuous (fun q : (unitInterval) × Space N => q.2.val) :=
-    continuous_subtype_val.comp continuous_snd
+    continuous_subtypeVal.comp continuous_snd
   exact
     ((continuous_const.sub ht).add
           (ht.mul
@@ -2636,7 +2636,7 @@ private def Smale.LocalDegree.linearSphereMap {E F : Type*} [NormedAddCommGroup 
     ⟨L (r • (u : E)), fun h =>
       (smul_ne_zero hr.ne' (ne_zero_of_mem_unit_sphere u))
         (L.injective (h.trans (map_zero L).symm))⟩,
-    (L.continuous.comp (continuous_const.smul continuous_subtype_val)).subtype_mk _⟩
+    (L.continuous.comp (continuous_const.smul continuous_subtypeVal)).subtype_mk _⟩
 
 private def Smale.LocalDegree.boundaryMap {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) (L : E ≃L[ℝ] F) (r : ℝ) (hr : 0 < r)
@@ -2665,10 +2665,10 @@ private def
       blend_ne_zero L q.1 (smul_ne_zero hr.ne' (ne_zero_of_mem_unit_sphere q.2)) (hb q.2)⟩
   continuous_toFun := by
     have ht : Continuous (fun q : (unitInterval) × Metric.sphere (0 : E) 1 => (q.1 : ℝ)) :=
-      continuous_subtype_val.comp continuous_fst
+      continuous_subtypeVal.comp continuous_fst
     have hL :
       Continuous (fun q : (unitInterval) × Metric.sphere (0 : E) 1 => L (r • (q.2 : E))) :=
-      L.continuous.comp (continuous_const.smul (continuous_subtype_val.comp continuous_snd))
+      L.continuous.comp (continuous_const.smul (continuous_subtypeVal.comp continuous_snd))
     exact (hL.add (ht.smul ((hc.comp continuous_snd).sub hL))).subtype_mk _
   map_zero_left
     u := by
@@ -2709,7 +2709,7 @@ private theorem Smale.LocalDegree.nonempty_boundaryData {E F : Type*} [NormedAdd
   have hparam (u : Metric.sphere (0 : E) 1) : r • (u : E) ∈ Metric.closedBall (0 : E) r := by
     rw [mem_closedBall_zero_iff, norm_radius_smul r hr u]
   have hparamc : Continuous (fun u : Metric.sphere (0 : E) 1 => r • (u : E)) :=
-    continuous_const.smul continuous_subtype_val
+    continuous_const.smul continuous_subtypeVal
   refine ⟨⟨r, hr, hball, hc.comp_continuous hparamc (fun u => hball (hparam u)), ?_⟩⟩
   intro u
   apply hεb
@@ -2868,7 +2868,8 @@ private theorem
       (k = 1 ∨ k = -1) ∧
         SingularMayerVietoris.singularHomologyMap g 2 =
           k •
-            SingularMayerVietoris.singularHomologyMap (e : C((Smale.Hemisphere.Sphere 2), Y)) 2 :=
+            SingularMayerVietoris.singularHomologyMap
+                (e.toContinuousMap : C((Smale.Hemisphere.Sphere 2), Y)) 2 :=
   by
   let H := SphereHomology.unitSphereHomologyTopEquiv 1
   let B := LinearEquiv.ofBijective (SingularMayerVietoris.singularHomologyMap g 2) hg
@@ -2890,7 +2891,7 @@ private abbrev Smale.PuncturedBall.Space (E : Type*) [NormedAddCommGroup E] (R :
 
 private def Smale.PuncturedBall.toPunctured {E : Type*} [NormedAddCommGroup E] (R : ℝ) :
     C(Space E R, Smale.PuncturedRadial.Space E) :=
-  ⟨fun x => ⟨x.val, x.property.1⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun x => ⟨x.val, x.property.1⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def
     Smale.PuncturedBall.toSphere {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (R : ℝ) :
@@ -2906,7 +2907,7 @@ private def
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr, mem_sphere_zero_iff_norm.mp u.property,
         mul_one]
       exact hrR⟩,
-    (continuous_const.smul continuous_subtype_val).subtype_mk _⟩
+    (continuous_const.smul continuous_subtypeVal).subtype_mk _⟩
 
 private theorem Smale.PuncturedBall.toSphere_fromSphere {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (R : ℝ) (r : ℝ) (hr : 0 < r) (hrR : r < R) (u : Metric.sphere (0 : E) 1) :
@@ -2991,7 +2992,7 @@ private def MorseCancel.nativeBeltTubeSource {E M : Type} [NormedAddCommGroup E]
           rw [mem_closedBall_zero_iff]
           exact z.2.property.2.le.trans (by norm_num)⟩⟩
   continuous_toFun :=
-    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).subtype_mk _
+    (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)).subtype_mk _
 
 private def
     MorseCancel.nativeBeltTubeInComplement {E M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -3012,7 +3013,7 @@ private def
     rw [heq] at hz
     exact (smul_ne_zero d.radius_pos.ne' z.2.property.1) hz
   continuous_toFun :=
-    (continuous_subtype_val.comp
+    (continuous_subtypeVal.comp
           ((d.chart.beltNeighborhoodHomeomorph d.radius d.radius_pos).continuous.comp
             (nativeBeltTubeSource d).continuous)).subtype_mk
       _
@@ -3079,7 +3080,7 @@ private def
     u := ⟨r • u.val, by rw [mem_closedBall_zero_iff, Smale.LocalDegree.norm_radius_smul r hr u]⟩
   continuous_toFun := by
     have h : Continuous (fun u : Metric.sphere (0 : A) 1 => r • u.val) :=
-      continuous_const.smul continuous_subtype_val
+      continuous_const.smul continuous_subtypeVal
     exact h.subtype_mk _
 
 private def MorseCancel.parameterBallCenter {A : Type} [NormedAddCommGroup A] (r : ℝ) (hr : 0 < r) :
@@ -3103,8 +3104,8 @@ private def MorseCancel.parameterBallContraction {A : Type} [NormedAddCommGroup 
     have h :
       Continuous
         (fun z : unitInterval × Metric.sphere (0 : A) 1 => (1 - (z.1 : ℝ)) • (r • z.2.val)) :=
-      (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
-        (continuous_const.smul (continuous_subtype_val.comp continuous_snd))
+      (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul
+        (continuous_const.smul (continuous_subtypeVal.comp continuous_snd))
     exact h.subtype_mk _
   map_zero_left u := by apply Subtype.ext; simp [parameterBallBoundary]
   map_one_left u := by apply Subtype.ext; simp [parameterBallCenter]
@@ -3129,7 +3130,7 @@ private def MorseCancel.beltBallCoordinates {E M A : Type} [NormedAddCommGroup E
     C(Metric.closedBall (0 : A) ε,
       Metric.sphere (0 : d.chart.PositiveCoordinates) 1 × d.chart.NegativeCoordinates) :=
   ⟨fun z => ((d.chart.beltNeighborhoodHomeomorph d.radius d.radius_pos).symm (F z)).val,
-    continuous_subtype_val.comp
+    continuous_subtypeVal.comp
       ((d.chart.beltNeighborhoodHomeomorph d.radius d.radius_pos).symm.continuous.comp
         F.continuous)⟩
 
@@ -3238,7 +3239,7 @@ private theorem MorseCancel.normal_boundary_homotopic_native_meridian {E M A : T
   let F : C(Metric.closedBall (0 : A) b.radius, d.chart.beltTarget d.radius) :=
     { toFun := fun z => ⟨g z.val, hdomain z.val (b.ball_subset z.property)⟩
       continuous_toFun :=
-        (hc.comp_continuous continuous_subtype_val (fun z => b.ball_subset z.property)).subtype_mk
+        (hc.comp_continuous continuous_subtypeVal (fun z => b.ball_subset z.property)).subtype_mk
           _ }
   have hsmallF : ∀ z, ‖(beltBallCoordinates d b.radius F z).2‖ < 1 := by
     intro z
@@ -3285,7 +3286,7 @@ private theorem
     d.chart.splitChart.contMDiffOn_toFun.continuousOn.continuousAt
       (d.chart.splitChart.open_source.mem_nhds hdomain)
   have hGM : ContinuousAt (fun z : A => (G z).val) 0 :=
-    (continuous_subtype_val : Continuous (Subtype.val : d.UpperLevel → M)).continuousAt.comp hG
+    (continuous_subtypeVal : Continuous (Subtype.val : d.UpperLevel → M)).continuousAt.comp hG
   have hsplitG : ContinuousAt (fun z : A => d.chart.splitChart (G z).val) 0 :=
     ContinuousAt.comp (f := fun z : A => (G z).val) hsplit hGM
   have hnormal : ContinuousAt (fun z => d.beltNormal (G z)) 0 := by
@@ -3595,8 +3596,8 @@ private theorem Degree.MorseRearrangement.exists_supported_ambient_transverse_in
     isCompact_univ.elim_finite_subcover (fun x : X => interior (p x).core)
       (fun _ => isOpen_interior) hcover
   obtain ⟨e, C, hC, hCU, hIso, -, ht⟩ :=
-    exists_finite_relative_patch_diffeomorph (fun i : s => p i.1) hf hg (fun i => hp i.1) hdim
-      (fun i => hs i.1) Finset.univ
+    exists_finite_relative_patch_diffeomorph (fun i : s => p i.val) hf hg (fun i => hp i.val) hdim
+      (fun i => hs i.val) Finset.univ
   refine ⟨e, C, hC, hCU, hIso, ?_⟩
   intro x y
   obtain ⟨i, hi, hxi⟩ := Set.mem_iUnion₂.mp (hscover (Set.mem_univ x))
@@ -4957,7 +4958,7 @@ private def MorseCancel.nativeIndexThreeAttachingSphere {E M : Type} [NormedAddC
   exact
     (S.data p).surgery.attachingSphere.comp
       ((Smale.SphereCoordinates.standardParametrization (S.data p).chart.NegativeCoordinates
-            2).toHomeomorph :
+            2).toHomeomorph.toContinuousMap :
         C((Smale.Hemisphere.Sphere 2),
           Metric.sphere (0 : (S.data p).chart.NegativeCoordinates) 1))
 

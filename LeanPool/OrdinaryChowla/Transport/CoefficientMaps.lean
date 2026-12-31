@@ -54,10 +54,10 @@ lemma linear_formula (e : Basis ι ℚ L) (f : Basis κ ℚ M) (S : L →ₗ[ℚ
       ∑ i, realCoords e v i * (f.repr (S (e i)) j : ℝ) := by
   conv_lhs => rw [← (e.baseChange ℝ).sum_repr v]
   unfold realCoords
-  rw [map_sum, map_sum, Finsupp.finsetSum_apply]
+  rw [map_sum, map_sum, sum_apply]
   apply Finset.sum_congr rfl
   intro i _
-  rw [map_smul, map_smul, Finsupp.smul_apply, smul_eq_mul, Basis.baseChange_apply,
+  rw [map_smul, map_smul, smul_apply, smul_eq_mul, Basis.baseChange_apply,
     LinearMap.baseChange_tmul, Basis.baseChange_repr_tmul, Rat.smul_def, mul_one]
 
 lemma Slow.by_degree (h : Slow F e N D a) (hN : 0 ≤ N) (S : ℕ → L →ₗ[ℚ] M)

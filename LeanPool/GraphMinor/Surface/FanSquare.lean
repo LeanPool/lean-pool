@@ -211,26 +211,26 @@ theorem isFan [T2Space X] [Finite G] (h : IsSquareFan y M tw pt) : IsFan y (rang
       have h2 := congrArg Complex.re h1
       have h3 := congrArg Complex.im h1
       exact ⟨by simpa using h3, by simpa using h2.symm⟩
-    have harc : ∀ c : ℂ, (c = 1 ∨ c = I) → IsArcMap fun t : 𝕀 => M g (t.1 * c) := by
+    have harc : ∀ c : ℂ, (c = 1 ∨ c = I) → IsArcMap fun t : 𝕀 => M g (t.val * c) := by
       intro c hc
-      have hm : ∀ t : 𝕀, (t.1 : ℂ) * c ∈ unitSq := fun t => by
+      have hm : ∀ t : 𝕀, (t.val : ℂ) * c ∈ unitSq := fun t => by
         rcases hc with rfl | rfl
         · rw [mul_one]
-          exact mem_low t.2
-        · exact mem_left t.2
+          exact mem_low t.property
+        · exact mem_left t.property
       refine ⟨?_, fun t t' he => ?_⟩
       · refine (h.cont g).comp_continuous (by fun_prop) hm
       · have h1 := h.injOn g (hm t) (hm t') he
         have hc0 : c ≠ 0 := by
           rcases hc with rfl | rfl <;> simp
         exact Subtype.ext (by exact_mod_cast mul_right_cancel₀ hc0 h1)
-    have hr : ∀ c : ℂ, (c = 1 ∨ c = I) → range (fun t : 𝕀 => M g (t.1 * c)) = (fun s : ℝ => M g
+    have hr : ∀ c : ℂ, (c = 1 ∨ c = I) → range (fun t : 𝕀 => M g (t.val * c)) = (fun s : ℝ => M g
       (s * c)) '' Icc (0 : ℝ) 1 := by
       intro c _
       ext x
       constructor
       · rintro ⟨t, rfl⟩
-        exact ⟨t.1, t.2, rfl⟩
+        exact ⟨t.val, t.property, rfl⟩
       · rintro ⟨s, hs, rfl⟩
         exact ⟨⟨s, hs⟩, rfl⟩
     have hL1 : IsLineWithEnds (left M g) y (M g I) := by
@@ -294,7 +294,7 @@ theorem isFan [T2Space X] [Finite G] (h : IsSquareFan y M tw pt) : IsFan y (rang
     by_cases hemp : {P ∈ range (piece M) | r ∈ P.2} = ∅
     · rw [hemp]
       simp
-    obtain ⟨_, ⟨g, rfl⟩, hg⟩ := nonempty_iff_ne_empty.mpr hemp
+    obtain ⟨_, ⟨g, rfl⟩, hg⟩ := ne_empty_iff_nonempty.mp hemp
     have hb : ∀ c : G, (∀ g', r ∈ (piece M g').2 → g' = g ∨ g' = c) →
         {P ∈ range (piece M) | r ∈ P.2}.encard ≤ 2 := by
       intro c hc

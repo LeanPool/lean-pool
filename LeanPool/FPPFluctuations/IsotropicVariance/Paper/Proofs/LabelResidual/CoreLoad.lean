@@ -78,7 +78,7 @@ theorem ae_Y_le_coreResponse_sq {b A ℓ : ℝ} {K i : ℕ} {L : ℕ+}
           (segment ℝ (Responses.transverseIntegerPoint j) (Responses.transverseIntegerPoint k)) ≤
             2 * Real.sqrt m + 2 + (W K A (ℓ / K))⁻¹ * d :=
     ae_all_iff.mpr fun z => Responses.IsBlockCoupling.ae_exists_cell_of_blockGain_ne_zero
-      hb hn hW L.pos o i j k z z.2 (fam.isBlockCoupling z z.2)
+      hb hn hW L.pos o i j k z z.property (fam.isBlockCoupling z z.property)
   filter_upwards [hae] with ω hω hcurve
   have hzero (z : I) (hz : z ≠ g₀) :
       X.blockGain b (ℓ / K) (W K A (ℓ / K)) i j k (fam.old ω) (fam.new z ω) = 0 := by
@@ -92,7 +92,7 @@ theorem ae_Y_le_coreResponse_sq {b A ℓ : ℝ} {K i : ℕ} {L : ℕ+}
       rw [hzero z hz, zero_div, zero_pow (by norm_num : 2 ≠ 0), ENNReal.ofReal_zero])]
     rw [ENNReal.ofReal_pow
       (div_nonneg (Responses.blockGain_nonneg X b (ℓ / K) (W K A (ℓ / K)) i j k _ _) hQ.le) 2]
-    exact pow_le_pow_left' (ofReal_blockGain_div_le_coreResponse hQ hj hk _ _) 2
+    exact pow_le_pow_left (ofReal_blockGain_div_le_coreResponse hQ hj hk _ _) 2
   · exact bot_le
 
 end IsotropicVariance.Paper.Proofs.LabelResidual

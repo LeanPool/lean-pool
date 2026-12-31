@@ -76,11 +76,12 @@ theorem index_holomorphicPart_le {F : Subgroup (Equiv.Perm (OnePoint ℂ))}
     · exact Or.inr ⟨hb, fun hba => ha ((Subgroup.mul_mem_cancel_left _ hb).mp hba)⟩
     · refine Or.inl ⟨?_, hb⟩
       have anti : ∀ c : F, c ∉ (holomorphicPart F).subgroupOf F → ∃ g, (c : _) = antiMobius g :=
-        fun c hc => (hF c c.2).resolve_left fun hg =>
-          hc (Subgroup.mem_subgroupOf.mpr (mem_holomorphicPart.mpr ⟨c.2, hg⟩))
+        fun c hc => (hF c c.property).resolve_left fun hg =>
+          hc (Subgroup.mem_subgroupOf.mpr (mem_holomorphicPart.mpr ⟨c.property, hg⟩))
       obtain ⟨g, hg⟩ := anti a ha
       obtain ⟨g', hg'⟩ := anti b hb
-      refine Subgroup.mem_subgroupOf.mpr (mem_holomorphicPart.mpr ⟨(b * a).2, g' * bar g, ?_⟩)
+      refine Subgroup.mem_subgroupOf.mpr (mem_holomorphicPart.mpr ⟨(b * a).property, g' * bar g,
+          ?_⟩)
       rw [Subgroup.coe_mul, hg, hg', antiMobius_mul_antiMobius]
   · push Not at h
     rw [(Subgroup.eq_top_iff' _).mpr h, Subgroup.index_top]
@@ -100,7 +101,7 @@ theorem card_le_four_mul {F : Subgroup (Equiv.Perm (OnePoint ℂ))}
     · exact Or.inr ⟨k, ⟨e.trans φ⟩⟩
   · intro h
     rw [← e.orderOf_eq h, ← Subgroup.orderOf_coe]
-    exact hN _ (e h).2
+    exact hN _ (e h).property
 
 /-- Theorem 4(2). -/
 theorem long_case {n N : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : IsRealCurve n P)
@@ -143,7 +144,7 @@ theorem long_case {n N : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : IsRealCurve n
       (MulAut.conj f).orderOf_eq (mobius g)
     have hz : (⟨_, hmem⟩ : holomorphicPart F) ∈ Subgroup.zpowers ⟨mobius g, hh⟩ := by
       refine mem_zpowers_of_orderOf_eq hH (fun x => ?_) ?_ ?_
-      · rw [Subgroup.orderOf_mk (mobius g) hh, ho, ← Subgroup.orderOf_coe]; exact hN _ x.2
+      · rw [Subgroup.orderOf_mk (mobius g) hh, ho, ← Subgroup.orderOf_coe]; exact hN _ x.property
       · rw [Subgroup.orderOf_mk, ho]; omega
       · rw [Subgroup.orderOf_mk, Subgroup.orderOf_mk, hord]
     obtain ⟨m, hm⟩ := hz
@@ -204,7 +205,7 @@ theorem bound {n : ℕ} {P : MvPolynomial (Fin 2) ℂ} (hP : IsRealCurve n P)
     Finite.of_injective _ (Subgroup.inclusion_injective (inf_le_left : holomorphicPart F ≤ F))
   obtain ⟨x, hx⟩ := Finite.exists_max fun x : holomorphicPart F => orderOf x
   have hg : IsGreatest {m | ∃ h ∈ holomorphicPart F, orderOf h = m} (orderOf x) := by
-    refine ⟨⟨x, x.2, Subgroup.orderOf_coe x⟩, ?_⟩
+    refine ⟨⟨x, x.property, Subgroup.orderOf_coe x⟩, ?_⟩
     rintro _ ⟨y, hy, rfl⟩
     rw [← Subgroup.orderOf_mk y hy]
     exact hx ⟨y, hy⟩

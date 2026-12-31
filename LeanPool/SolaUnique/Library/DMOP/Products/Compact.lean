@@ -156,7 +156,7 @@ theorem DF2_exists_qcRep (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
 theorem DF2_memSobolev {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     (hp : 1 ≤ p) (w : SobolevSpace Ω p) :
     MemSobolev Ω p hp (⇑w.value) (fun x => WithLp.ofLp (w.grad x)) :=
-  ⟨Lp.memLp _, (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp w.grad, w.2⟩
+  ⟨Lp.memLp _, (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp w.grad, w.property⟩
 
 /-- The zero function is in `W^{1,r}(Ω)` with gradient `0`. -/
 theorem DF2_memSobolev_zero (Ω : TopologicalSpace.Opens (Fin n → ℝ)) {r : ℝ} (hr : 1 ≤ r) :
@@ -445,7 +445,7 @@ theorem compactProduct_of_isTail {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace
       ext y
       constructor
       · rintro ⟨x, hx, rfl⟩
-        exact ⟨x.2, hx⟩
+        exact ⟨x.property, hx⟩
       · rintro ⟨hy, hne⟩
         exact ⟨⟨y, hy⟩, hne, rfl⟩
     have hq : IsPolar p (Subtype.val '' {x : ↥(Problem.dirichlet.carrier Ω) |

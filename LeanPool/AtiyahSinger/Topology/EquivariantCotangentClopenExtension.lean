@@ -52,7 +52,7 @@ private def homeomorphOfEmbeddingInto {A X : Type*} [TopologicalSpace A] [Topolo
   left_inv := hl
   right_inv p := Subtype.ext (hr p)
   continuous_toFun := hf.continuous.subtype_mk hm
-  continuous_invFun := hf.continuous_iff.mpr (continuous_subtype_val.congr (fun p ↦ (hr p).symm))
+  continuous_invFun := hf.continuous_iff.mpr (continuous_subtypeVal.congr (fun p ↦ (hr p).symm))
 
 private theorem openPushforward_pullback_homeomorph {K A B X : Type*}
     [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [CompactSpace K] [T2Space K]
@@ -174,7 +174,7 @@ theorem equivariantCotangentKZero_eq_sum_clopen_openPushforward
       equivariantCotangentClopenRestrict 𝓘(ℝ, VG) Q.piece Q.isClosed Q.equivariant x i =
         F i (R x i) := by
     have hcomp := equivariantSupportTripleKZeroPullback_comp
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(P i, CotangentTotalSpace (n := n) (M := M)))
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(P i, CotangentTotalSpace (n := n) (M := M)))
       (ef i) (hpeq i) (he i) (hpclosed i).isProperMap_subtypeVal
       (e i).isProperMap
     exact DFunLike.congr_fun hcomp x

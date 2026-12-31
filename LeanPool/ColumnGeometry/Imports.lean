@@ -29,6 +29,7 @@ public import LeanPool.ColumnGeometry.HyperCorrelation
 public import LeanPool.ColumnGeometry.Hyperplane28
 public import LeanPool.ColumnGeometry.LineProjection
 public import LeanPool.ColumnGeometry.LineSharp
+public import LeanPool.ColumnGeometry.PairLabelBounds
 public import LeanPool.ColumnGeometry.PairObstruction
 public import LeanPool.ColumnGeometry.Plane
 public import LeanPool.ColumnGeometry.PlaneSolution

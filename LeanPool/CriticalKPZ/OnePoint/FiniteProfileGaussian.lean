@@ -33,14 +33,14 @@ theorem profileP2Fun_eq_finitePathMass (β : ℝ) (a b : ℕ) (ν : Site → ℝ
     (A : Finset Site) (hνA : ∀ w ∉ A, ν w = 0) (ω : Disorder) :
     profileP2Fun β a b ν (fun _ => 1) ω =
       PolymerCalculus.finitePathMass β a (b - a)
-        (fun w : {y // y ∈ A} => w.1)
+        (fun w : {y // y ∈ A} => w.val)
         (fun p : {y // y ∈ A} × (Fin (b - a) → Fin 4) =>
-          ν p.1.1 * ((4 : ℝ)⁻¹ ^ (b - a))) ω := by
+          ν p.1.val * ((4 : ℝ)⁻¹ ^ (b - a))) ω := by
   classical
   let Starts := {y // y ∈ A}
-  let w : Starts → Site := fun y => y.1
+  let w : Starts → Site := fun y => y.val
   let c : Starts × (Fin (b - a) → Fin 4) → ℝ := fun p =>
-    ν p.1.1 * ((4 : ℝ)⁻¹ ^ (b - a))
+    ν p.1.val * ((4 : ℝ)⁻¹ ^ (b - a))
   have hprofile : profileP2Fun β a b ν (fun _ => 1) ω =
       ∑ y ∈ A, ν y * pointToPlane β a (b - a) y ω := by
     rw [Polymer.profileP2Fun_eq_sum β a b ν (fun _ => 1) A hνA]
@@ -57,14 +57,14 @@ theorem profileP2Fun_eq_finitePathMass (β : ℝ) (a b : ℕ) (ν : Site → ℝ
     simp [Starts]
   calc
     ∑ y ∈ A, ν y * pointToPlane β a (b - a) y ω =
-        ∑ y ∈ A.attach, ν y.1 * pointToPlane β a (b - a) y.1 ω := by
+        ∑ y ∈ A.attach, ν y.val * pointToPlane β a (b - a) y.val ω := by
           exact (Finset.sum_attach A (fun y => ν y * pointToPlane β a (b - a) y ω)).symm
-    _ = ∑ y : Starts, ν y.1 * pointToPlane β a (b - a) y.1 ω := by
+    _ = ∑ y : Starts, ν y.val * pointToPlane β a (b - a) y.val ω := by
           rw [← hStart]
-    _ = ∑ y : Starts, ν y.1 *
+    _ = ∑ y : Starts, ν y.val *
           ∑ s : Fin (b - a) → Fin 4,
             ((4 : ℝ)⁻¹ ^ (b - a)) *
-              Real.exp (PolymerCalculus.pathEnergy β a y.1 s ω) := by
+              Real.exp (PolymerCalculus.pathEnergy β a y.val s ω) := by
           apply Finset.sum_congr rfl
           intro y hy
           rw [Polymer.pointToPlane_eq_sum]
@@ -98,16 +98,16 @@ theorem profileP2Fun_log_moment_bounds (β : ℝ) (a b : ℕ) (ν : Site → ℝ
         Real.log (mgf F disorderLaw 2 / mgf F disorderLaw (-1)) := by
   classical
   let Starts := {y // y ∈ A}
-  let w : Starts → Site := fun y => y.1
+  let w : Starts → Site := fun y => y.val
   let c : Starts × (Fin (b - a) → Fin 4) → ℝ := fun p =>
-    ν p.1.1 * ((4 : ℝ)⁻¹ ^ (b - a))
+    ν p.1.val * ((4 : ℝ)⁻¹ ^ (b - a))
   have hνpos : ∃ y ∈ A, 0 < ν y := by
     have hsum : 0 < ∑ y ∈ A, ν y := by rw [hν1]; norm_num
     exact (Finset.sum_pos_iff_of_nonneg (fun y hy => hν0 y)).mp hsum
   have hc : ∀ p, 0 ≤ c p := by
     intro p
     dsimp [c]
-    exact mul_nonneg (hν0 p.1.1) (by positivity)
+    exact mul_nonneg (hν0 p.1.val) (by positivity)
   have hpos : ∃ p, 0 < c p := by
     obtain ⟨y, hyA, hy⟩ := hνpos
     refine ⟨(⟨y, hyA⟩, fun _ => 0), ?_⟩
@@ -117,9 +117,9 @@ theorem profileP2Fun_log_moment_bounds (β : ℝ) (a b : ℕ) (ν : Site → ℝ
     have hStart : (Finset.univ : Finset Starts) = A.attach := by
       ext y
       simp [Starts]
-    have hstartMass : ∑ y : Starts, ν y.1 = 1 := by
+    have hstartMass : ∑ y : Starts, ν y.val = 1 := by
       calc
-        ∑ y : Starts, ν y.1 = ∑ y ∈ A, ν y := by
+        ∑ y : Starts, ν y.val = ∑ y ∈ A, ν y := by
           rw [hStart, Finset.sum_attach]
         _ = 1 := hν1
     calc
@@ -127,13 +127,13 @@ theorem profileP2Fun_log_moment_bounds (β : ℝ) (a b : ℕ) (ν : Site → ℝ
           ∑ y : Starts, ∑ s : Fin (b - a) → Fin 4, c (y, s) := by
             rw [← Finset.univ_product_univ, Finset.sum_product]
       _ =
-          ∑ y : Starts, ν y.1 *
+          ∑ y : Starts, ν y.val *
             ∑ s : Fin (b - a) → Fin 4, ((4 : ℝ)⁻¹ ^ (b - a)) := by
               apply Finset.sum_congr rfl
               intro y hy
               dsimp [c]
               rw [← Finset.mul_sum]
-      _ = ∑ y : Starts, ν y.1 * 1 := by
+      _ = ∑ y : Starts, ν y.val * 1 := by
             apply Finset.sum_congr rfl
             intro y hy
             rw [Polymer.sum_walkProbability]
@@ -184,16 +184,16 @@ theorem integrableExpSet_log_profileP2Fun_eq_univ (β : ℝ) (a b : ℕ) (ν : S
       (fun ω => Real.log (profileP2Fun β a b ν (fun _ => 1) ω)) disorderLaw = univ := by
   classical
   let Starts := {y // y ∈ A}
-  let w : Starts → Site := fun y => y.1
+  let w : Starts → Site := fun y => y.val
   let c : Starts × (Fin (b - a) → Fin 4) → ℝ := fun p =>
-    ν p.1.1 * ((4 : ℝ)⁻¹ ^ (b - a))
+    ν p.1.val * ((4 : ℝ)⁻¹ ^ (b - a))
   have hνpos : ∃ y ∈ A, 0 < ν y := by
     have hsum : 0 < ∑ y ∈ A, ν y := by rw [hν1]; norm_num
     exact (Finset.sum_pos_iff_of_nonneg (fun y hy => hν0 y)).mp hsum
   have hc : ∀ p, 0 ≤ c p := by
     intro p
     dsimp [c]
-    exact mul_nonneg (hν0 p.1.1) (by positivity)
+    exact mul_nonneg (hν0 p.1.val) (by positivity)
   have hpos : ∃ p, 0 < c p := by
     obtain ⟨y, hyA, hy⟩ := hνpos
     refine ⟨(⟨y, hyA⟩, fun _ => 0), ?_⟩

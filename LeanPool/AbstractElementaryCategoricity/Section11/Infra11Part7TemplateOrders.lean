@@ -113,14 +113,14 @@ theorem glTiledEmb_vertexMap_refl (σ : ActiveLabel L ↪ ℕ) {I : Type u} [Lin
     (glTiledEmb J₀ σ (OrderIso.refl I).toOrderEmbedding).vertexMap s =
       (OrderIso.refl ((glTiled J₀ σ I).Vertex s)).toOrderEmbedding := by
   ext p
-  exact Subtype.ext (glTiledEmb_posMap_refl σ p.1)
+  exact Subtype.ext (glTiledEmb_posMap_refl σ p.val)
 
 theorem glTiledEmb_vertexMap_trans (σ : ActiveLabel L ↪ ℕ) {I J P : Type u} [LinearOrder I]
     [LinearOrder J] [LinearOrder P] (f : I ↪o J) (g : J ↪o P) (s : Finset (Fin n)) :
     (glTiledEmb J₀ σ (f.trans g)).vertexMap s =
       ((glTiledEmb J₀ σ f).vertexMap s).trans ((glTiledEmb J₀ σ g).vertexMap s) := by
   ext p
-  exact Subtype.ext (glTiledEmb_posMap_trans σ f g p.1)
+  exact Subtype.ext (glTiledEmb_posMap_trans σ f g p.val)
 
 /-- An element of a slot `I ×ₗ ℚ` lies in the image of every slot embedding whose range contains
 its `I`-coordinate. -/
@@ -160,7 +160,7 @@ theorem glTiled_exists_factor (σ : ActiveLabel L ↪ ℕ) {I : Type u} [LinearO
       (q' : Fin k → (glTiled J₀ σ (FinU.{u} m)).Vertex s),
       ∀ a, (glTiledEmb J₀ σ (finUEmb p hp)).vertexMap s (q' a) = q a := by
   classical
-  choose A hA using fun a => glTiled_exists_support σ (q a).1
+  choose A hA using fun a => glTiled_exists_support σ (q a).val
   let B : Finset I := Finset.univ.biUnion A
   let p : Fin B.card → I := B.orderEmbOfFin rfl
   have hp : StrictMono p := (B.orderEmbOfFin rfl).strictMono
@@ -177,7 +177,7 @@ theorem glTiled_exists_factor (σ : ActiveLabel L ↪ ℕ) {I : Type u} [LinearO
   have hret : ∀ a, (glTiled J₀ σ (FinU.{u} B.card)).Retained s (q0 a) := by
     intro a i hi
     rw [← TiledOrders.Embedding.tileOf_posMap (glTiledEmb J₀ σ (finUEmb p hp)), hq0 a] at hi
-    exact (q a).2 i hi
+    exact (q a).property i hi
   exact ⟨B.card, p, hp, fun a => ⟨q0 a, hret a⟩, fun a => Subtype.ext (hq0 a)⟩
 
 /-- **Amalgamation of well-orders.** Two well-orders extending a common suborder embed into one

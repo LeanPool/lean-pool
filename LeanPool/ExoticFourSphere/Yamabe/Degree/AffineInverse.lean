@@ -82,8 +82,9 @@ lemma linear_leftInverse {u : X →ᴬ[ℝ] Y} {v : Y →ᴬ[ℝ] X}
 def affineOfInverse (u : X →ᴬ[ℝ] Y) (v : Y →ᴬ[ℝ] X)
     (hl : LeftInverse v u) (hr : RightInverse v u) : X ≃ᴬ[ℝ] Y where
   toEquiv := ⟨u, v, hl, hr⟩
-  linear := (ContinuousLinearEquiv.equivOfInverse u.contLinear v.contLinear
-    (linear_leftInverse hl) (linear_leftInverse hr)).toLinearEquiv
+  linear := (ContinuousLinearEquiv.ofContinuousLinearMap u.contLinear v.contLinear
+    (ContinuousLinearMap.ext (linear_leftInverse hr))
+    (ContinuousLinearMap.ext (linear_leftInverse hl))).toLinearEquiv
   map_vadd' := u.toAffineMap.map_vadd'
   continuous_toFun := u.continuous
   continuous_invFun := v.continuous

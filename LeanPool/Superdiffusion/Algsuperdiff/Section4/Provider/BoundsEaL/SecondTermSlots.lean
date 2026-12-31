@@ -164,7 +164,7 @@ theorem lintegral_rpow_lFreeValueSlot_le (M : ABKModel d) {m : ℤ} (R : Triadic
   have hLm : AEMeasurable (fun omega : Cutoff.CutoffSample d =>
       Cutoff.localCubeControl R.scale
         (ShellField.translate (Support.triadicLatticePoint R.scale R.index)
-          (shellIncrement omega.1 (R.scale - 2) m))) (Cutoff.cutoffSampleLaw M).toMeasure :=
+          (shellIncrement omega.val (R.scale - 2) m))) (Cutoff.cutoffSampleLaw M).toMeasure :=
     (((Cutoff.measurable_localCubeControl R.scale).comp
       ((ShellField.measurable_translate
           (Support.triadicLatticePoint R.scale R.index)).comp
@@ -181,7 +181,7 @@ theorem lintegral_rpow_lFreeValueSlot_le (M : ABKModel d) {m : ℤ} (R : Triadic
       lFreeValueSlot m (tailSeriesGauge m) R omega =
         Cutoff.localCubeControl R.scale
             (ShellField.translate (Support.triadicLatticePoint R.scale R.index)
-              (shellIncrement omega.1 (R.scale - 2) m)) +
+              (shellIncrement omega.val (R.scale - 2) m)) +
           centeringConst d *
             ((3 : ℝ) ^ (2 * m) * tailSeriesGauge m m (0 : Fin d → ℤ) omega) := fun omega =>
     lFreeValueSlot_eq_linfty_add_meanValueTail m R omega
@@ -191,7 +191,7 @@ theorem lintegral_rpow_lFreeValueSlot_le (M : ABKModel d) {m : ℤ} (R : Triadic
       ∫⁻ omega : Cutoff.CutoffSample d,
         ENNReal.ofReal (Cutoff.localCubeControl R.scale
             (ShellField.translate (Support.triadicLatticePoint R.scale R.index)
-              (shellIncrement omega.1 (R.scale - 2) m)) +
+              (shellIncrement omega.val (R.scale - 2) m)) +
           centeringConst d *
             ((3 : ℝ) ^ (2 * m) * tailSeriesGauge m m (0 : Fin d → ℤ) omega)) ^ r
         ∂(Cutoff.cutoffSampleLaw M).toMeasure :=

@@ -42,15 +42,15 @@ variable {R} [CommRing R] (𝔰 : Shape) [StarRing R] (p : Rˣ)
 
 /-- The matrix whose columns are the orthonormal vectors x_i of X₀ in the basis x_i (i ≠ k₀), v,
 z, where v = x_{k₀}/pBar + z/(p pBar). -/
-def middleBaseChange := (scaleAt (star p.1) 𝔰.k₀).fromRows (of fun () j ↦ ite (j = 𝔰.k₀) (-p⁻¹) 0)
+def middleBaseChange := (scaleAt (star p.val) 𝔰.k₀).fromRows (of fun () j ↦ ite (j = 𝔰.k₀) (-p⁻¹) 0)
 
 /-- The invertible matrix whose columns are the basis e_a; x_i (i ≠ k₀), v, z; e*_a in standard
 coordinates, where v = x_{k₀}/pBar + z/(p pBar). -/
 def besselLatticeBasis : GL 𝔰.BesselIndex
-  R := by use fromBlocks 1 0 0 (((scaleAt (star p⁻¹.1) 𝔰.k₀).fromBlocks 0 (of fun _ j ↦ ite (j =
+  R := by use fromBlocks 1 0 0 (((scaleAt (star p⁻¹.val) 𝔰.k₀).fromBlocks 0 (of fun _ j ↦ ite (j =
   𝔰.k₀) ↑(p * star p)⁻¹ 0) 1).fromBlocks 0 0 1), fromBlocks 1 0 0 (((middleBaseChange 𝔰 p).fromCols
   (fromRows 0 1)).fromBlocks 0 0 1) <;> simp [middleBaseChange, entrywise, ← star_mul,
-  mul_right_comm _ p⁻¹.1] <;> grind
+  mul_right_comm _ p⁻¹.val] <;> grind
 
 variable {𝔰} (N : R) {T : 𝔰.Form R} (γ : T.G)
 
@@ -58,21 +58,21 @@ variable {𝔰} (N : R) {T : 𝔰.Form R} (γ : T.G)
 means x xBar. -/
 def frameDisc Z := let d := leadingMinor Z 𝔰.top.castSucc; Z.det * star Z.det - N ^ 2 * (d * star d)
 
-lemma gram_besselLatticeBasis : p * star ↑p = N → (besselLatticeBasis 𝔰 p).1ᴴ *
+lemma gram_besselLatticeBasis : p * star ↑p = N → (besselLatticeBasis 𝔰 p).valᴴ *
   (𝔰.middleGram N).splitGram * besselLatticeBasis 𝔰 p = (latMiddleGram 𝔰 N).splitGram := by
   simp [besselLatticeBasis, splitGram, middleGram, entrywise]
   grind [p.mul_inv, star_mul, star_one, star_star, star_zero]
 
 /-- For k in the unitary group, the matrix (f | kf) of the frame f and its image under k, side
 by side. -/
-abbrev framePair := (frameImage 1).fromCols (frameImage γ.1.1)
+abbrev framePair := (frameImage 1).fromCols (frameImage γ.val.val)
 
 /-- The matrix with columns e₁, …, e_ϱ, ke₁, …, ke_ϱ. -/
 abbrev isotropicFramePair := (framePair γ).submatrix id (.map castSucc castSucc)
 
 /-- For γ in the unitary group of the whole space, the matrix of the map sending t to the pair
 of middle blocks (coordinates on V_ϱ) of t and of γ⁻¹t. -/
-def linkMatrix := let m (x : T.G) := x.1.1.toRows₂.toRows₁; (m 1).fromRows (m γ⁻¹)
+def linkMatrix := let m (x : T.G) := x.val.val.toRows₂.toRows₁; (m 1).fromRows (m γ⁻¹)
 
 /-- The link of γ: the module of pairs (class of y, class of γ⁻¹y) in (X^⊥/X)², for y orthogonal
 to X and γX, where X is spanned by e₁, …, e_ϱ. -/
@@ -85,7 +85,7 @@ def dampedPower k (r : ℝ) := r ^ k * min 1 r ^ 6
 
 /-- The product over l of `dampedPower` K at |p₀p₁⋯p_l|⁻¹, the inverse absolute values of the
 partial products of the coordinates of p. -/
-def headWeight K i (p : ℕ → ℂˣ) := ∏ l ∈ range i, dampedPower K ‖∏ a ∈ range (l + 1), (p a).1‖⁻¹
+def headWeight K i (p : ℕ → ℂˣ) := ∏ l ∈ range i, dampedPower K ‖∏ a ∈ range (l + 1), (p a).val‖⁻¹
 
 variable {C U τ : Type} [CommRing C] [MeasureSpace C] [TopologicalSpace U]
   [Fintype τ] {u : C → U} {ι : U → C} {n J} {ψ : C → ℂ} {En Λ}
@@ -114,7 +114,7 @@ lemma SieveSystem.pi (K : SieveSystem u ι n J ψ En Λ β) [SFinite (@volume C 
   (unitOrOne ∘ ·) u) (.map (ι' ∘ ·) ι) n (fun i p q ↦ (∏ v, J' v i ((·.1 v) ∘ p) ((·.1 v) ∘ q)) * J
   i ((·.2) ∘ p) ((·.2) ∘ q)) (fun x ↦ (∏ v, wave (x.1 v)) * ψ x.2) ((∏ v, En' v) * En)
   (fun i p ↦ (∏ v, Λ' i ((·.1 v) ∘ p)) * Λ i ((·.2) ∘ p)) fun x ↦ (∏ v, γ v (x.1 v)) * β x.2 := by
-  use (by simp [K.1, wave]) <;> (try simp only [Pi.isUnit_iff, Prod.isUnit_iff, comp_update,
+  use (by simp [K.psi_zero, wave]) <;> (try simp only [Pi.isUnit_iff, Prod.isUnit_iff, comp_update,
     ← prod_mul_distrib, mul_mul_mul_comm _ _ (∏ _, _), and_imp]) <;> intros
   · choose A B C using (H · |>.step)
     choose a b c using K.step
@@ -123,9 +123,9 @@ lemma SieveSystem.pi (K : SieveSystem u ι n J ψ En Λ β) [SFinite (@volume C 
       simp +contextual [*, -integral_const_mul, ← B, ← b,
         ← integral_fintype_prod_eq_prod, ← integral_prod_mul] <;> tauto
   next t e =>
-    exact univ.induction (by simp [K.3, e]) (fun v _ _ ↦ by
-        simpa [mul_assoc, *] using! ((H v).3 _ (t.1 v) (by simp [e])).hadamard)
-  · obtain _ := (H · |>.4), K.4
+    exact univ.induction (by simp [K.posSemidef, e]) (fun v _ _ ↦ by
+        simpa [mul_assoc, *] using! ((H v).posSemidef _ (t.1 v) (by simp [e])).hadamard)
+  · obtain _ := (H · |>.continuous), K.continuous
     fun_prop
   all_goals solve_by_elim* (maxDepth := 40) [norm_mul_le_of_le, (norm_prod ..).trans_le,
     prod_le_prod₀, off_diagonal, norm_bot_le, norm_nonneg]
@@ -135,7 +135,8 @@ lemma SieveSystem.pi (K : SieveSystem u ι n J ψ En Λ β) [SFinite (@volume C 
 lemma SieveSystem.step_sum (K : SieveSystem u ι n J ψ En Λ β) {i} (hi : i ≤ n) (a : τ → _) :
   let F c := ∑ p, ∑ q, J (i + 1) (update (a p) i (u c)) (update (a q) i (u c))
   Integrable F ∧ ∫ c, F c = ∑ p, ∑ q, J i (a p) (a q) ∧ ∀ ξ, IsUnit ξ → ‖∫ c, ψ (ξ * c) * F c‖ ≤
-    β ξ * (∑ p, Λ i (a p)) ^ 2 := by obtain ⟨⟨⟩⟩ := K, K.2 (ξ := 0); simp_all [integrable_finsetSum,
+    β ξ * (∑ p, Λ i (a p)) ^ 2 := by
+        obtain ⟨⟨⟩⟩ := K, K.step (ξ := 0); simp_all [integrable_finsetSum,
   integral_finsetSum, sq, mul_sum, ↓sum_mul, ← sum_product', norm_sum_le_of_le]
 
 /-- If finitely many sequences b_p(x) share their entry i ≤ n at each x, then F(x) = ∑_{p,q}
@@ -156,7 +157,7 @@ lemma SieveSystem.nonneg_and_lowerSemicontinuous [TopologicalSpace C] [FirstCoun
       grw [← lintegral_liminf_le' (I · |>.re.aemeasurable.ennreal_ofReal), L]
       fun_prop
   | self =>
-    use by simpa [entrywise] using! (e · |> K.3 _ _ |>.dotProduct_mulVec_nonneg 1),
+    use by simpa [entrywise] using! (e · |> K.posSemidef _ _ |>.dotProduct_mulVec_nonneg 1),
       fun x _ ↦ ContinuousAt.lowerSemicontinuousAt (ENNReal.continuous_ofReal.continuousAt.comp
         (by cases K; fun_prop))
 
@@ -165,7 +166,7 @@ attribute [-simp] Finset.sum_sub_distrib
 /-- The product over l < i of [R : D_l R]^(K/2), D_l = p_0⋯p_l, which is taken to be 0 as soon
 as some D_l is not in R. -/
 def finHeadWeight {A} [SemilocalField A] K i (p : ℕ → Aˣ) := ∏ l ∈ .range i,
-  let D := ∏ a ∈ .range (l + 1), (p a).1; if D ∈ SemilocalField.O then √(genIndex D) ^ K else 0
+  let D := ∏ a ∈ .range (l + 1), (p a).val; if D ∈ SemilocalField.O then √(genIndex D) ^ K else 0
 
 lemma isUnimodular_latMiddleGram [StarRing A] 𝔰 {N : A} (h : N ∈ R ∧ star N = N) : IsUnimodular R
   (latMiddleGram 𝔰 N) := by
@@ -200,7 +201,7 @@ lemma frameImage_mulVec γ x : @frameImage A 𝔰 γ *ᵥ x =
   γ *ᵥ frameImage 1 *ᵥ x := by simp [← mul_inclMatrix]
 
 lemma exists_star_vecMul_eq [StarRing A] (J : Matrix 𝔰.BesselIndex _ A) [h : IsHermUnit J] l :
-    ∃ v, star v ᵥ* J = l := ⟨star (l ᵥ* ↑h.2.unit⁻¹), by simp [-coe_units_inv]⟩
+    ∃ v, star v ᵥ* J = l := ⟨star (l ᵥ* ↑h.isUnit.unit⁻¹), by simp [-coe_units_inv]⟩
 
 variable {A : Type} [CommRing A] [StarRing A] {T : Shape.Form 𝔰 A} {v} in
 /-- Let x = r∑_b j_b f_b with j_b = 0 for b ≥ a, and m = h(v, ·) vanish at f_b for b < a. The
@@ -208,7 +209,7 @@ Eichler map 1 + x h(v, ·) − (v + τh(v,v)x) h(x, ·) is an element u of 𝐔 
 m(f_{b+1}); f is the frame, σ = `simpleRootSum`, τ = `TraceOne.τ` has trace 1. -/
 lemma exists_mem_besselU_eq_eichlerMap [h : IsHermUnit T.splitGram] [TraceOne A] a j r {m} (Z :
   star v ᵥ* T.splitGram = m) (l : ∀ b ≥ a, j b = 0) (H : ∀ b < a, m (𝔰.besselFrame b) = 0) :
-  ∃ u ∈ T.besselU, simpleRootSum u = r * m ∘ 𝔰.besselFrame ⬝ᵥ cons 0 (init j) ∧ u.1.1 =
+  ∃ u ∈ T.besselU, simpleRootSum u = r * m ∘ 𝔰.besselFrame ⬝ᵥ cons 0 (init j) ∧ u.val.val =
   eichlerMap T.splitGram (r • frameImage 1 *ᵥ j) v (TraceOne.τ * star v ⬝ᵥ T.splitGram *ᵥ v) := by
   let x : 𝔰.BesselIndex → A := r • frameImage 1 *ᵥ j
   let tau : A := TraceOne.τ * star v ⬝ᵥ T.splitGram *ᵥ v
@@ -227,8 +228,8 @@ lemma exists_mem_besselU_eq_eichlerMap [h : IsHermUnit T.splitGram] [TraceOne A]
       obtain hz | hz := lower b b le_rfl <;> simp [hz]
     simp [entries, splitGram, mulVec, dotProduct, Matrix.one_apply, summand]
   have traceOne : tau + star tau = star v ⬝ᵥ T.splitGram *ᵥ v := by
-    simp [tau, star_form h.1, ← add_mul]
-  obtain ⟨u, hu⟩ := exists_unitary_eq_eichlerMap h.1 isotropic orthogonal traceOne
+    simp [tau, star_form h.conjTranspose_eq, ← add_mul]
+  obtain ⟨u, hu⟩ := exists_unitary_eq_eichlerMap h.conjTranspose_eq isotropic orthogonal traceOne
   refine ⟨u, ?_, ?_, hu⟩
   · suffices below : ∀ p q : 𝔰.BesselIndex, FI.level q ≤ FI.level p →
         eichlerMap T.splitGram x v tau p q = (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) p q by
@@ -271,7 +272,7 @@ lemma exists_mem_besselU_eq_eichlerMap [h : IsHermUnit T.splitGram] [TraceOne A]
           obtain hz | hz := lower c b le <;> simp [entries, hz]
     simp only [eichlerMap, Matrix.add_apply, Matrix.sub_apply, Matrix.vecMulVec_apply, Z,
       leftZero, rightZero, add_zero, sub_zero]
-  · have entry (b : Fin 𝔰.ϱ) : u.1.1 (𝔰.besselFrame b.castSucc) (𝔰.besselFrame b.succ) =
+  · have entry (b : Fin 𝔰.ϱ) : u.val.val (𝔰.besselFrame b.castSucc) (𝔰.besselFrame b.succ) =
         r * m (𝔰.besselFrame b.succ) * j b.castSucc := by
       rw [hu, eichlerMap, formEntries, entries, Z]
       cases hb : b.succ using lastCases <;> simp [vecMulVec, Matrix.one_apply] <;> grind

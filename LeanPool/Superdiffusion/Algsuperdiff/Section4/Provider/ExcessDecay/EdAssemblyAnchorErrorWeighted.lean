@@ -246,7 +246,7 @@ theorem exists_oneStepAnchorBound_errorWeighted (d : ℕ) :
     intro hzero
     have hmono := measure_mono (μ := (volume : Measure (Vec d)))
       (anchorWindowInner_subset_anchorWindow (d := d) (n - 2) m z)
-    rw [hzero, le_zero_iff] at hmono
+    rw [hzero, nonpos_iff_eq_zero] at hmono
     exact hW20 hmono
   have := isProbabilityMeasure_normalizedVolumeMeasureOn hW30 hWtop
   -- the sign data of the four printed coefficients
@@ -259,7 +259,7 @@ theorem exists_oneStepAnchorBound_errorWeighted (d : ℕ) :
   have h3sn : (0 : ℝ) ≤ Real.rpow (3 : ℝ) ((1 + s) * ((n - 2 : ℤ) : ℝ)) :=
     Real.rpow_nonneg (by norm_num) _
   have hsgn : (0 : ℝ) ≤ ((Annealed.sigmaBar M (n - 2) : ℝ))⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M (n - 2)).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M (n - 2)).property.le
   filter_upwards [hclause M s hsrange hregime hfund hs L m (n - 2) hmL hnm
     (wellPlacedCentre x m (n - 2)) z hym hz hgeom] with omega hom
   intro u hdat g hsol hgL2 hgW hhW v w hharmv hval hgradv

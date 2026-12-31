@@ -38,7 +38,7 @@ structure Row (D : TangleDatum cap χ) (ω₀ : α) (K : Drawing S) (b : ℕ) wh
   /-- The wheel discs used to make the cuts. -/
   𝒲 : Set (Set Shat)
   /-- The chosen wheel frame on each disc. -/
-  fr : ∀ W : ↥𝒲, WheelFrame D W.1
+  fr : ∀ W : ↥𝒲, WheelFrame D W.val
   /-- The homeomorphism applied before cutting. -/
   f : S ≃ₜ S
   hf : IsFramePreservingHomeo χ.Φ f

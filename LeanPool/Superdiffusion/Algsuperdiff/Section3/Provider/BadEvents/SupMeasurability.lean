@@ -342,7 +342,7 @@ private theorem eq_iSup_of_dense_openCube {D : Set (Vec d)}
     (hpt : ∀ y ∈ openCubeSet (originCube d 0), g y ≤ S)
     (hleast : ∀ C : ℝ, 0 ≤ C →
       (∀ y ∈ openCubeSet (originCube d 0), g y ≤ C) → S ≤ C) :
-    S = ⨆ w : D, g w.1 := by
+    S = ⨆ w : D, g w.val := by
   have hzero : (0 : Vec d) ∈ openCubeSet (originCube d 0) := by
     rw [mem_openCubeSet_originCube_iff]
     intro i
@@ -351,25 +351,25 @@ private theorem eq_iSup_of_dense_openCube {D : Set (Vec d)}
     obtain ⟨w, hw, -⟩ := Metric.mem_closure_iff.1 (hDdense hzero) 1 one_pos
     exact ⟨w, hw⟩
   have : Nonempty D := hDne.to_subtype
-  have hbdd : BddAbove (Set.range fun w : D => g w.1) := by
+  have hbdd : BddAbove (Set.range fun w : D => g w.val) := by
     refine ⟨S, ?_⟩
     rintro t ⟨w, rfl⟩
-    exact hpt w.1 (hDsub w.2)
-  have hupper : ⨆ w : D, g w.1 ≤ S := ciSup_le fun w => hpt w.1 (hDsub w.2)
-  have hnn : 0 ≤ ⨆ w : D, g w.1 := by
+    exact hpt w.val (hDsub w.property)
+  have hupper : ⨆ w : D, g w.val ≤ S := ciSup_le fun w => hpt w.val (hDsub w.property)
+  have hnn : 0 ≤ ⨆ w : D, g w.val := by
     obtain ⟨w, hw⟩ := hDne
     exact le_trans (hgnn w) (le_ciSup hbdd (⟨w, hw⟩ : D))
   refine le_antisymm (hleast _ hnn fun y hy => ?_) hupper
   by_contra hcon
   push Not at hcon
-  set eps : ℝ := g y - ⨆ w : D, g w.1 with hepsdef
+  set eps : ℝ := g y - ⨆ w : D, g w.val with hepsdef
   have heps : 0 < eps := by rw [hepsdef]; linarith
   obtain ⟨delta, hdelta, hball⟩ := Metric.continuousAt_iff.1 hg.continuousAt eps heps
   obtain ⟨w, hwD, hwd⟩ := Metric.mem_closure_iff.1 (hDdense hy) delta hdelta
   have hgw : |g w - g y| < eps := by
     have := hball (show dist w y < delta by rw [dist_comm]; exact hwd)
     rwa [Real.dist_eq] at this
-  have hlow : ⨆ v : D, g v.1 < g w := by
+  have hlow : ⨆ v : D, g v.val < g w := by
     have := (abs_lt.1 hgw).1
     rw [hepsdef] at this
     linarith
@@ -380,7 +380,7 @@ theorem unitCubeDerivNorm_eq_iSup {D : Set (Vec d)}
     (hDsub : D ⊆ openCubeSet (originCube d 0))
     (hDdense : openCubeSet (originCube d 0) ⊆ closure D) (j : ShellField d) :
     ShellField.unitCubeDerivNorm j =
-      ⨆ w : D, ShellField.matrixDerivativeNorm (ShellField.deriv j w.1) :=
+      ⨆ w : D, ShellField.matrixDerivativeNorm (ShellField.deriv j w.val) :=
   eq_iSup_of_dense_openCube hDsub hDdense
     (ShellField.matrixDerivativeNorm_continuous.comp (ShellField.deriv j).continuous)
     (fun _ => ShellField.matrixDerivativeNorm_nonneg _)
@@ -392,7 +392,7 @@ theorem unitCubeSecondDerivNorm_eq_iSup {D : Set (Vec d)}
     (hDsub : D ⊆ openCubeSet (originCube d 0))
     (hDdense : openCubeSet (originCube d 0) ⊆ closure D) (j : ShellField d) :
     ShellField.unitCubeSecondDerivNorm j =
-      ⨆ w : D, ShellField.matrixSecondDerivativeNorm (ShellField.secondDeriv j w.1) :=
+      ⨆ w : D, ShellField.matrixSecondDerivativeNorm (ShellField.secondDeriv j w.val) :=
   eq_iSup_of_dense_openCube hDsub hDdense
     (ShellField.matrixSecondDerivativeNorm_continuous.comp
       (ShellField.secondDeriv j).continuous)
@@ -456,16 +456,16 @@ theorem measurable_localCubeDerivNorm_translate_lihLocalSigma {U : Set (Vec d)}
   have hrw : (fun j : ShellField d => localCubeDerivNorm ell (ShellField.translate z j)) =
       fun j : ShellField d => ((3 : ℝ) ^ ell)⁻¹ *
         ⨆ w : D, ShellField.matrixDerivativeNorm
-          ((3 : ℝ) ^ ell • ShellField.deriv j (((3 : ℝ) ^ ell) • w.1 + z)) := by
+          ((3 : ℝ) ^ ell • ShellField.deriv j (((3 : ℝ) ^ ell) • w.val + z)) := by
     funext j
     rw [localCubeDerivNorm, unitCubeDerivNorm_eq_iSup hDsub hDdense]
     rfl
   rw [hrw]
   refine measurable_const.mul (Measurable.iSup fun w => ?_)
-  have hsub := (closedBall_subset_of_mem_openCube (z := z) (ell := ell) w.1).trans hU
+  have hsub := (closedBall_subset_of_mem_openCube (z := z) (ell := ell) w.val).trans hU
   exact ((ShellField.matrixDerivativeNorm_continuous.comp
       (continuous_const_smul ((3 : ℝ) ^ ell))).measurable).comp
-    (measurable_eval_deriv_lihLocalSigma (radius_pos_of_mem_openCube (hDsub w.2)) hsub)
+    (measurable_eval_deriv_lihLocalSigma (radius_pos_of_mem_openCube (hDsub w.property)) hsub)
 
 /-- **The second-derivative cube gauge of a translated shell is
 integral-local**, on the same closed cube. -/
@@ -481,18 +481,18 @@ theorem measurable_localCubeSecondDerivNorm_translate_lihLocalSigma {U : Set (Ve
         localCubeSecondDerivNorm ell (ShellField.translate z j)) =
       fun j : ShellField d => (((3 : ℝ) ^ ell)⁻¹) ^ 2 *
         ⨆ w : D, ShellField.matrixSecondDerivativeNorm
-          (((3 : ℝ) ^ ell) ^ 2 • ShellField.secondDeriv j (((3 : ℝ) ^ ell) • w.1 + z)) := by
+          (((3 : ℝ) ^ ell) ^ 2 • ShellField.secondDeriv j (((3 : ℝ) ^ ell) • w.val + z)) := by
     funext j
     rw [localCubeSecondDerivNorm, unitCubeSecondDerivNorm_eq_iSup hDsub hDdense]
     refine congrArg _ (iSup_congr fun w => ?_)
     rw [ShellField.spatialScale_secondDeriv, ShellField.translate_secondDeriv]
   rw [hrw]
   refine measurable_const.mul (Measurable.iSup fun w => ?_)
-  have hsub := (closedBall_subset_of_mem_openCube (z := z) (ell := ell) w.1).trans hU
+  have hsub := (closedBall_subset_of_mem_openCube (z := z) (ell := ell) w.val).trans hU
   exact ((ShellField.matrixSecondDerivativeNorm_continuous.comp
       (continuous_const_smul (((3 : ℝ) ^ ell) ^ 2))).measurable).comp
     (measurable_eval_secondDeriv_lihLocalSigma
-      (radius_pos_of_mem_openCube (hDsub w.2)) hsub)
+      (radius_pos_of_mem_openCube (hDsub w.property)) hsub)
 
 /-! ## The `e.BoscL.def` gauge at a single shell -/
 
@@ -500,7 +500,7 @@ theorem measurable_localCubeSecondDerivNorm_translate_lihLocalSigma {U : Set (Ve
 information of the shell of index `L` in the region `U`. -/
 abbrev shellCoordinateLocalSigma (L : ℤ) (U : Set (Vec d)) :
     MeasurableSpace (Algsuperdiff.Section3.Cutoff.CutoffSample d) :=
-  (ShellField.lihLocalSigma U).comap (fun omega => omega.1 L)
+  (ShellField.lihLocalSigma U).comap (fun omega => omega.val L)
 
 /-- **The single-shell oscillation gauge is local to the closed cube.**  The
 gauge `3^{2j} ‖∇ j_L‖_{W^{1,∞}(z + square_j)}` of `e.BoscL.def` reads the shell
@@ -512,7 +512,7 @@ theorem measurable_shellOscGauge_shellLocal {U : Set (Vec d)} (Q : TriadicCube d
       (shellCoordinateLocalSigma L U) inferInstance (shellOscGauge Q L) := by
   have hcoord : @Measurable (Algsuperdiff.Section3.Cutoff.CutoffSample d) (ShellField d)
       (shellCoordinateLocalSigma L U) (ShellField.lihLocalSigma U)
-      (fun omega => omega.1 L) :=
+      (fun omega => omega.val L) :=
     Measurable.of_comap_le le_rfl
   have hfirst := measurable_localCubeDerivNorm_translate_lihLocalSigma
     (U := U) Q.scale (cubeBasePoint Q) hU

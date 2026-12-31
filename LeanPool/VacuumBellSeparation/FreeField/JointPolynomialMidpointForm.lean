@@ -71,7 +71,7 @@ theorem jointPhysicalPolynomial_field_pairing {μ : ℝ} (hμ : 0 < μ)
     inner ℝ (x : SourceHilbert hμ U)
       (jointPolynomialMomentOperator (𝕜 := ℝ) v.field (jointPhysicalPolynomial s P)
         (y : SourceHilbert hμ U)) =
-      (∫ z : JointKernelSpace, (x.1.1.1 z.fst : ℂ) * (y.1.1.1 z.snd : ℂ) *
+      (∫ z : JointKernelSpace, (x.val.1.val z.fst : ℂ) * (y.val.1.val z.snd : ℂ) *
         eval (jointPhysicalMidpoint s (jointComplexCoordinates z)) P).re := by
   simpa only [eval_jointPhysicalPolynomial] using
     jointPolynomial_field_pairing hμ U v (jointPhysicalPolynomial s P) x y
@@ -82,7 +82,7 @@ theorem jointPhysicalPolynomial_momentum_pairing {μ : ℝ} (hμ : 0 < μ)
     inner ℝ (x : SourceHilbert hμ U)
       (jointPolynomialMomentOperator (𝕜 := ℝ) v.momentum (jointPhysicalPolynomial s P)
         (y : SourceHilbert hμ U)) =
-      (∫ z : JointKernelSpace, (x.1.2.1 z.fst : ℂ) * (y.1.2.1 z.snd : ℂ) *
+      (∫ z : JointKernelSpace, (x.val.2.val z.fst : ℂ) * (y.val.2.val z.snd : ℂ) *
         eval (jointPhysicalMidpoint s (jointComplexCoordinates z)) P).re := by
   simpa only [eval_jointPhysicalPolynomial] using
     jointPolynomial_momentum_pairing hμ U v (jointPhysicalPolynomial s P) x y

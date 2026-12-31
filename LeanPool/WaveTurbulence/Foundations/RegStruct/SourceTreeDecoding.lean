@@ -33,7 +33,7 @@ theorem matches_aux_decodesTree (X : RegChain) (G : Garden 1) (hG : IsPairedTree
       rw [treeAuxCode_trees,ite_eq_right (by decide)] at ht
       simpa only [hm] using ht.symm
   · intro ℓ
-    by_cases he : ℓ.1.2 = X.lonePath
+    by_cases he : ℓ.val.2 = X.lonePath
     · rw [ite_eq_left he]
       exact (matching_aux_lone_iff X G hM ℓ).mpr he
     · rw [ite_eq_right he]
@@ -44,29 +44,31 @@ theorem matches_aux_decodesTree (X : RegChain) (G : Garden 1) (hG : IsPairedTree
     have hl : ¬ G.IsLone ℓ := fun he => hn ((matching_aux_lone_iff X G hM ℓ).mp he)
     have hp := hM.2.2 ℓ
     by_cases hζ : G.sig 0 = 1
-    · change (((if G.sig 0 = 1 then 0 else 1 : Fin 2),ℓ.1.2),
+    · change (((if G.sig 0 = 1 then 0 else 1 : Fin 2),ℓ.val.2),
         if G.IsLone ℓ then (1-(if G.sig 0 = 1 then 0 else 1),[]) else
-          ((if G.sig 0 = 1 then 0 else 1),(G.pair ℓ).1.2)) ∈
+          ((if G.sig 0 = 1 then 0 else 1),(G.pair ℓ).val.2)) ∈
         symmPairs (treeAuxCode X (G.sig 0)).raw.2 at hp
       rw [hζ,ite_eq_left rfl,ite_eq_right hl] at hp
-      have hi := treeAuxCode_positive_internal X ℓ.1.2 (G.pair ℓ).1.2 hp
-      have hx := chain_pairs_project X 1 0 ℓ.1.2 (G.pair ℓ).1.2 hi
+      have hi := treeAuxCode_positive_internal X ℓ.val.2 (G.pair ℓ).val.2 hp
+      have hx := chain_pairs_project X 1 0 ℓ.val.2 (G.pair ℓ).val.2 hi
       rw [hζ]
-      have he0 : ((0 : Fin 1),ℓ.1.2) = ℓ.1 := Prod.ext (Subsingleton.elim _ _) rfl
-      have he1 : ((0 : Fin 1),(G.pair ℓ).1.2) = (G.pair ℓ).1 := Prod.ext (Subsingleton.elim _ _) rfl
+      have he0 : ((0 : Fin 1),ℓ.val.2) = ℓ.val := Prod.ext (Subsingleton.elim _ _) rfl
+      have he1 : ((0 : Fin 1),(G.pair ℓ).val.2) = (G.pair ℓ).val :=
+          Prod.ext (Subsingleton.elim _ _) rfl
       rw [he0,he1] at hx
       exact hx
     · have hm : G.sig 0 = -1 := (Int.units_eq_one_or _).resolve_left hζ
-      change (((if G.sig 0 = 1 then 0 else 1 : Fin 2),ℓ.1.2),
+      change (((if G.sig 0 = 1 then 0 else 1 : Fin 2),ℓ.val.2),
         if G.IsLone ℓ then (1-(if G.sig 0 = 1 then 0 else 1),[]) else
-          ((if G.sig 0 = 1 then 0 else 1),(G.pair ℓ).1.2)) ∈
+          ((if G.sig 0 = 1 then 0 else 1),(G.pair ℓ).val.2)) ∈
         symmPairs (treeAuxCode X (G.sig 0)).raw.2 at hp
       rw [ite_eq_right hζ,ite_eq_right hl,hm] at hp
-      have hi := treeAuxCode_negative_internal X ℓ.1.2 (G.pair ℓ).1.2 hp
-      have hx := chain_pairs_project X (-1) 1 ℓ.1.2 (G.pair ℓ).1.2 hi
+      have hi := treeAuxCode_negative_internal X ℓ.val.2 (G.pair ℓ).val.2 hp
+      have hx := chain_pairs_project X (-1) 1 ℓ.val.2 (G.pair ℓ).val.2 hi
       rw [hm]
-      have he0 : ((0 : Fin 1),ℓ.1.2) = ℓ.1 := Prod.ext (Subsingleton.elim _ _) rfl
-      have he1 : ((0 : Fin 1),(G.pair ℓ).1.2) = (G.pair ℓ).1 := Prod.ext (Subsingleton.elim _ _) rfl
+      have he0 : ((0 : Fin 1),ℓ.val.2) = ℓ.val := Prod.ext (Subsingleton.elim _ _) rfl
+      have he1 : ((0 : Fin 1),(G.pair ℓ).val.2) = (G.pair ℓ).val :=
+          Prod.ext (Subsingleton.elim _ _) rfl
       rw [he0,he1] at hx
       exact hx
 
@@ -81,8 +83,8 @@ theorem isRegularTree_exists_wf_decodes (G : Garden 1) (hG : IsRegularTree G) :
 /-- TARGET's tree structure theorem: all its chain, mini-tree and inserted-couple data are
 unique. -/
 theorem isRegularTree_existsUnique_structure (G : Garden 1) (hG : IsRegularTree G) :
-    ∃! X : {X : RegChain // X.wf = true}, X.1.DecodesTree G := by
+    ∃! X : {X : RegChain // X.wf = true}, X.val.DecodesTree G := by
   obtain ⟨X,hw,hX⟩ := isRegularTree_exists_wf_decodes G hG
-  exact ⟨⟨X,hw⟩,hX,fun Y hY => Subtype.ext (wf_decodesTree_unique Y.2 hw hY hX)⟩
+  exact ⟨⟨X,hw⟩,hX,fun Y hY => Subtype.ext (wf_decodesTree_unique Y.property hw hY hX)⟩
 
 end WaveTurbulence.Reg

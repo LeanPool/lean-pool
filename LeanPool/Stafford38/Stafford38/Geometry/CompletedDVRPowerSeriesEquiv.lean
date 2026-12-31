@@ -499,7 +499,7 @@ private noncomputable def powerSeriesApproximant
         (exists_coefficient_mul_uniformizer_pow_eq E V hsep n y hy)
       have ha := Classical.choose_spec
         (exists_coefficient_mul_uniformizer_pow_eq E V hsep n y hy)
-      refine ⟨f.1 + PowerSeries.C a * PowerSeries.X ^ n, ?_⟩
+      refine ⟨f.val + PowerSeries.C a * PowerSeries.X ^ n, ?_⟩
       rw [map_add, map_mul, map_pow]
       have hC : powerSeriesCoordinateMap E V hsep (n + 1)
           (PowerSeries.C a) =
@@ -525,10 +525,10 @@ private noncomputable def powerSeriesApproximant
 private theorem powerSeriesApproximant_succ_coeff
     (hsep : Algebra.IsSeparable E (ResidueFieldModel V))
     (z : AdicCompletion (maximalIdealModel V) V) (n i : ℕ) (hi : i < n) :
-    PowerSeries.coeff i (powerSeriesApproximant E V hsep z (n + 1)).1 =
-      PowerSeries.coeff i (powerSeriesApproximant E V hsep z n).1 := by
+    PowerSeries.coeff i (powerSeriesApproximant E V hsep z (n + 1)).val =
+      PowerSeries.coeff i (powerSeriesApproximant E V hsep z n).val := by
   change PowerSeries.coeff i
-      ((powerSeriesApproximant E V hsep z n).1 +
+      ((powerSeriesApproximant E V hsep z n).val +
         PowerSeries.C _ * PowerSeries.X ^ n) = _
   rw [map_add, PowerSeries.coeff_C_mul, PowerSeries.coeff_X_pow,
     ite_eq_right hi.ne, mul_zero, add_zero]
@@ -537,8 +537,8 @@ private theorem powerSeriesApproximant_succ_coeff
 private theorem powerSeriesApproximant_coeff_stable
     (hsep : Algebra.IsSeparable E (ResidueFieldModel V))
     (z : AdicCompletion (maximalIdealModel V) V) {a b i : ℕ} (hab : a ≤ b) (hi : i < a) :
-    PowerSeries.coeff i (powerSeriesApproximant E V hsep z b).1 =
-      PowerSeries.coeff i (powerSeriesApproximant E V hsep z a).1 := by
+    PowerSeries.coeff i (powerSeriesApproximant E V hsep z b).val =
+      PowerSeries.coeff i (powerSeriesApproximant E V hsep z a).val := by
   induction b with
   | zero =>
       have ha : a = 0 := Nat.eq_zero_of_le_zero hab
@@ -551,13 +551,13 @@ private theorem powerSeriesApproximant_coeff_stable
       · have hab0 : a ≤ b := Nat.le_of_lt_succ (lt_of_le_of_ne hab hab')
         calc
           PowerSeries.coeff i
-              (powerSeriesApproximant E V hsep z (b + 1)).1 =
+              (powerSeriesApproximant E V hsep z (b + 1)).val =
               PowerSeries.coeff i
-                (powerSeriesApproximant E V hsep z b).1 :=
+                (powerSeriesApproximant E V hsep z b).val :=
             powerSeriesApproximant_succ_coeff E V hsep z b i
               (lt_of_lt_of_le hi hab0)
           _ = PowerSeries.coeff i
-                (powerSeriesApproximant E V hsep z a).1 := ih hab0
+                (powerSeriesApproximant E V hsep z a).val := ih hab0
 
 /-- The power series obtained by taking the stable coefficient at every
 stage of the successive approximation. -/
@@ -573,7 +573,7 @@ private theorem powerSeriesExpansion_coeff_eq_approximant
     (hsep : Algebra.IsSeparable E (ResidueFieldModel V))
     (z : AdicCompletion (maximalIdealModel V) V) {n i : ℕ} (hi : i < n) :
     PowerSeries.coeff i (powerSeriesExpansion E V hsep z) =
-      PowerSeries.coeff i (powerSeriesApproximant E V hsep z n).1 := by
+      PowerSeries.coeff i (powerSeriesApproximant E V hsep z n).val := by
   rw [powerSeriesExpansion, PowerSeries.coeff_mk]
   exact (powerSeriesApproximant_coeff_stable E V hsep z
     (a := i + 1) (b := n) (i := i)

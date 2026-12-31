@@ -58,8 +58,7 @@ theorem candidate27EmbeddedBlock00 {Q : QuadraticForm ℤ M} (hc : Checks Q crit
       Q.comp g =
           (oneTwoFiveNeighborTwentySevenUpgradeQuadTarget
               ⟨0 + t.val, h⟩).toQuadraticForm' →
-        Universal Q :=
-  by
+        Universal Q := by
   fin_cases t
   · intro f hf
     exact

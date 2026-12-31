@@ -52,7 +52,7 @@ lemma root {I : Set ℝ} (hI : I.OrdConnected) {u : ℝ → ℂ} (hu : Continuou
     obtain ⟨e, he⟩ := IsAlgClosed.exists_pow_nat_eq (u x₀) two_pos
     obtain ⟨F, ⟨-, h2⟩, -⟩ :=
       (isCoveringMapOn_npow (𝕜 := ℂ) 2 (by norm_num)).existsUnique_continuousMap_lifts
-        ⟨fun t : J => u t, hc⟩ (a₀ := ⟨x₀, hx₀⟩) (e₀ := e) he fun t => t.2.2
+        ⟨fun t : J => u t, hc⟩ (a₀ := ⟨x₀, hx₀⟩) (e₀ := e) he fun t => t.property.2
     refine
       ⟨fun t => if h : t ∈ J then F ⟨t, h⟩ else 0,
         continuousOn_iff_continuous_domRestrict.2 (F.continuous.congr fun t => ?_),

@@ -36,7 +36,7 @@ private theorem path_of_line
   obtain ⟨e, he0, he1⟩ := hL
   let p : Path u v := {
     toFun := fun t => (e t).val
-    continuous_toFun := continuous_subtype_val.comp e.continuous
+    continuous_toFun := continuous_subtypeVal.comp e.continuous
     source' := he0
     target' := he1 }
   exact ⟨p, fun s t he => e.injective (Subtype.ext he),

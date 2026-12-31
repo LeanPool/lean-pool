@@ -21,10 +21,10 @@ and, from the start of Section 4 on, that `b = A + E` is a centered field with r
 rate in `Q`. Lemma: "Assume (L) and `m_{i,j} ≥ 0` for all `i, j`. Fix `i`, denote
 `v ≡ vᵢ` and let `m = m_d + m_c` be the capacitary decomposition of `m`. (i) For every Lipschitz
 function `φ` with compact support in `Q` and every Lipschitz function `h : ℝ → ℝ` whose derivative
-has compact support, `∫_Q h'(v) φ b(Dv)·Dv dx + ∫_Q h(v) b(Dv)·Dφ dx = ∫_Q h(ṽ) φ dm_d +
+has compact support, `∫_Q h'(v) φ b(Dv)·Dv dx + ∫_Q h(v) b(Dv)·Dφ dx = ∫_Q h(v~) φ dm_d +
 h(+∞) ∫_Q φ dm_c`. In particular, taking `h ≡ 1` yields `∫_Q b(Dv)·Dφ dx = ∫_Q φ dm`. (ii) For
 every `f ∈ Lip_c(ℝ)` and every `ψ ∈ W^{1,p}(Q) ∩ L^∞(Q)` with compact support in `Q`,
-`∫_Q b(Dv)·D(f(v)ψ) dx = ∫_Q f(ṽ) ψ̃ dm_d`."
+`∫_Q b(Dv)·D(f(v)ψ) dx = ∫_Q f(v~) ψ~ dm_d`."
 
 Reading in Lean.
 * `m` is the measure of (L2), the same for all `i` (`IsLocalFluxLimitMeasure`); `v` with weak
@@ -32,14 +32,14 @@ Reading in Lean.
 * Since `m_{i,j} ≥ 0`, `m` is nonnegative (`m.neg = 0` follows from (L2)); its capacitary
   decomposition (Lemma `cap-dec`; local form `capDec.local`) is
   `IsLocalCapacitaryDecomposition p m.pos m_d m_c`. It is unique, so quantifying over it is the
-  paper's "let `m = m_d + m_c` be the capacitary decomposition". It and `ṽ` enter only (i) and
+  paper's "let `m = m_d + m_c` be the capacitary decomposition". It and `v~` enter only (i) and
   (ii); the clause "in particular" is about `m` alone.
-* `ṽ` is the function of Lemma `lem:finite` (local form): `T_k(ṽ)` is the quasi
+* `v~` is the function of Lemma `lem:finite` (local form): `T_k(v~)` is the quasi
   continuous representative of `T_k v` q.e. in `Q` for every `k > 0` (`IsLocalTruncationRep`).
-  The paper's `ṽ` is finite q.e. in `Q` (Lemma `lem:super`), so it is taken real
-  valued; every real function with this property equals the paper's `ṽ` q.e., and `m_d` does not
-  charge polar sets. Every such `ṽ` is allowed.
-* `ψ̃` is any quasi continuous representative of `ψ` in `Q` (Lemma `lem:qc`(ii), local form;
+  The paper's `v~` is finite q.e. in `Q` (Lemma `lem:super`), so it is taken real
+  valued; every real function with this property equals the paper's `v~` q.e., and `m_d` does not
+  charge polar sets. Every such `v~` is allowed.
+* `ψ~` is any quasi continuous representative of `ψ` in `Q` (Lemma `lem:qc`(ii), local form;
   `IsLocalQuasiContinuousRep`).
 * The gradient of a Lipschitz `φ` is its a.e. derivative, `smoothGradient φ` (Rademacher), as in
   (L1). `h'` and `f'` are Lean's `deriv`, which is the a.e. derivative of a Lipschitz function;
@@ -72,7 +72,7 @@ def IsLocalQuasiContinuousRep {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → �
   IsQuasiContinuousOn p (Q : Set (Fin n → ℝ)) f ∧
     f =ᵐ[volume.restrict (Q : Set (Fin n → ℝ))] w
 
-/-- Lemma `lem:finite`, local form: `ṽ` is the function with `T_k(ṽ) = (T_k v)~`
+/-- Lemma `lem:finite`, local form: `v~` is the function with `T_k(v~) = (T_k v)~`
 quasi everywhere in `Q` for every `k > 0`, for every quasi continuous representative `(T_k v)~`
 of `T_k v` in `Q`. Real valued: used for functions that are finite q.e. -/
 def IsLocalTruncationRep {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)

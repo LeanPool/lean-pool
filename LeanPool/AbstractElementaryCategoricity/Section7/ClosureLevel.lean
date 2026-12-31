@@ -58,11 +58,11 @@ theorem infra_78_nextElig_spec (P : SingleModelData K) (x : Cardinal.{u}) :
 
 /-- `h` bounded on `[0, x]` (a supremum over a small set; no monotonicity of `h` used). -/
 noncomputable def infra78HBound (P : SingleModelData K) (x : Cardinal.{u}) : Cardinal.{u} :=
-  ⨆ σ : Set.Iic x, infra73H P σ.1
+  ⨆ σ : Set.Iic x, infra73H P σ.val
 
 theorem infra_78_le_hBound (P : SingleModelData K) {σ x : Cardinal.{u}} (h : σ ≤ x) :
     infra73H P σ ≤ infra78HBound P x :=
-  le_ciSup (f := fun σ : Set.Iic x => infra73H P σ.1) bddAbove_of_small ⟨σ, h⟩
+  le_ciSup (f := fun σ : Set.Iic x => infra73H P σ.val) bddAbove_of_small ⟨σ, h⟩
 
 /-- The `ω`-tower of the closure level. -/
 noncomputable def infra78ClosedTower (P : SingleModelData K) (κ : Cardinal.{u}) :

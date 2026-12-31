@@ -374,48 +374,43 @@ theorem QuantumSet.subsetTensorAlgEquiv_adjoint
   letI h4 := QuantumSet.instSubset (A := A ⊗[ℂ] B) h3 r;
   letI : FiniteDimensional ℂ (subset r (A ⊗[ℂ] B)) := QuantumSet.toFinite (hA := h4);
     LinearMap.adjoint (QuantumSet.subsetTensorAlgEquiv (A := A) (B := B) r).toLinearMap
-    = (QuantumSet.subsetTensorAlgEquiv r).symm.toLinearMap := by
-  simp only [QuantumSet.subsetTensorAlgEquiv, AlgEquiv.trans_toLinearMap,
-    AlgEquiv.TensorProduct.map_toLinearMap]
-  let h1 := QuantumSet.instSubset (A := A) (by infer_instance) r
-  let h2 := QuantumSet.instSubset (A := B) (by infer_instance) r
-  let h3 := QuantumSet.tensorProduct (h := h)
-  let := QuantumSet.tensorProduct (hA := h1) (hB := h2) (h := Fact.mk rfl)
-  let h4 := QuantumSet.instSubset (A := A ⊗[ℂ] B) h3 r
-  let : FiniteDimensional ℂ (subset r (A ⊗[ℂ] B)) := QuantumSet.toFinite (hA := h4)
-  refine (LinearMap.adjoint_comp
-    (QuantumSet.toSubsetAlgEquiv r : A ⊗[ℂ] B ≃ₐ[ℂ] subset r (A ⊗[ℂ] B)).toLinearMap
-    (TensorProduct.map (QuantumSet.toSubsetAlgEquiv r).symm.toLinearMap
-      (QuantumSet.toSubsetAlgEquiv r).symm.toLinearMap)).trans ?_
-  simp only [TensorProduct.map_adjoint, QuantumSet.toSubsetAlgEquiv_symm_adjoint,
-    QuantumSet.toSubsetAlgEquiv_adjoint r, modAut_tensor, QuantumSet.tensorProduct.k_eq₁,
-    ← h.out, AlgEquiv.TensorProduct.map_toLinearMap]
-  change (TensorProduct.map
-    ((QuantumSet.toSubsetAlgEquiv r).toLinearMap ∘ₗ (modAut (-r + k A)).toLinearMap)
-    ((QuantumSet.toSubsetAlgEquiv r).toLinearMap ∘ₗ (modAut (-r + k A)).toLinearMap) ∘ₗ
-      TensorProduct.map (modAut (r + -k A)).toLinearMap
-        (modAut (r + -k A)).toLinearMap) ∘ₗ
-      (QuantumSet.toSubsetAlgEquiv r).symm.toLinearMap = _
-  rw [← TensorProduct.map_comp]
-  simp only [AlgEquiv.coe_comp (e := modAut _)]
-  have hmodA :
-      (modAut (A := A) (r + -k A)).trans
-          ((modAut (A := A) (-r + k A)).trans (QuantumSet.toSubsetAlgEquiv r)) =
-        QuantumSet.toSubsetAlgEquiv r := by
-    ext x
-    simp only [AlgEquiv.trans_apply, QuantumSet.modAut_apply_modAut]
-    ring_nf
-    simp only [starAlgebra.modAut_zero, AlgEquiv.one_apply]
-  have hmodB :
-      (modAut (A := B) (r + -k A)).trans
-          ((modAut (A := B) (-r + k A)).trans (QuantumSet.toSubsetAlgEquiv r)) =
-        QuantumSet.toSubsetAlgEquiv r := by
-    ext x
-    simp only [AlgEquiv.trans_apply, QuantumSet.modAut_apply_modAut]
-    ring_nf
-    simp only [starAlgebra.modAut_zero, AlgEquiv.one_apply]
-  simp only [hmodA, hmodB]
-  rfl
+    = (QuantumSet.subsetTensorAlgEquiv r).symm.toLinearMap :=
+  letI h1 := QuantumSet.instSubset (A := A) (by infer_instance) r
+  letI h2 := QuantumSet.instSubset (A := B) (by infer_instance) r
+  letI h3 := QuantumSet.tensorProduct (h := h)
+  letI := QuantumSet.tensorProduct (hA := h1) (hB := h2) (h := Fact.mk rfl)
+  letI h4 := QuantumSet.instSubset (A := A ⊗[ℂ] B) h3 r
+  letI : FiniteDimensional ℂ (subset r (A ⊗[ℂ] B)) := QuantumSet.toFinite (hA := h4)
+  LinearMap.ext fun x => ext_inner_left ℂ fun y => by
+    erw [LinearMap.adjoint_inner_right]
+    simp only [AlgEquiv.toLinearMap_apply]
+    obtain ⟨x', rfl⟩ := (QuantumSet.toSubsetEquiv r).surjective x
+    induction x' using TensorProduct.inductionOn with
+    | tmul a b =>
+      induction y using TensorProduct.inductionOn with
+      | tmul c d =>
+        have h1' :
+            QuantumSet.subsetTensorAlgEquiv (A := A) (B := B) r (c ⊗ₜ[ℂ] d) =
+              QuantumSet.toSubsetEquiv r
+                ((QuantumSet.toSubsetEquiv r).symm c ⊗ₜ[ℂ]
+                  (QuantumSet.toSubsetEquiv r).symm d) := rfl
+        have h2' :
+            (QuantumSet.subsetTensorAlgEquiv (A := A) (B := B) r).symm
+                (QuantumSet.toSubsetEquiv r (a ⊗ₜ[ℂ] b)) =
+              (QuantumSet.toSubsetEquiv r a) ⊗ₜ[ℂ] (QuantumSet.toSubsetEquiv r b) := rfl
+        rw [h1', h2', QuantumSet.subset_inner_eq]
+        simp only [Equiv.symm_apply_apply, modAut_tensor_tmul,
+          QuantumSet.tensorProduct.k_eq₁, TensorProduct.inner_tmul]
+        rw [QuantumSet.subset_inner_eq, QuantumSet.subset_inner_eq]
+        simp only [Equiv.symm_apply_apply, h.out]
+      | add y₁ y₂ hy₁ hy₂ =>
+        erw [map_add, inner_add_left, inner_add_left, hy₁, hy₂]
+    | add x₁ x₂ hx₁ hx₂ =>
+      have hadd :
+          QuantumSet.toSubsetEquiv r (x₁ + x₂) =
+            QuantumSet.toSubsetEquiv r x₁ + QuantumSet.toSubsetEquiv r x₂ := rfl
+      rw [hadd]
+      erw [map_add, inner_add_right, inner_add_right, hx₁, hx₂]
 
 theorem QuantumSet.comul_subset_eq {A : Type*} [starAlgebra A] [QuantumSet A] (r : ℝ) :
   letI := QuantumSet.instSubset (A := A) (by infer_instance) r
@@ -436,7 +431,7 @@ theorem QuantumSet.comul_subset_eq {A : Type*} [starAlgebra A] [QuantumSet A] (r
   simp only [← LinearMap.comp_assoc]
   congr 1
   simp only [LinearMap.comp_assoc, ← Coalgebra.comul_eq_mul_adjoint,
-    ← (QuantumSet.modAut_isCoalgHom _).2, TensorProduct.map_comp,
+    ← (QuantumSet.modAut_isCoalgHom _).map_comp_comul, TensorProduct.map_comp,
     ← AlgEquiv.TensorProduct.map_toLinearMap, ← modAut_tensor]
   congr 1
   rw [← LinearMap.comp_assoc, AlgEquiv.coe_comp, starAlgebra.modAut_trans]

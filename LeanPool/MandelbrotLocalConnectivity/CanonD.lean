@@ -381,7 +381,7 @@ theorem QU.width {h a b W : ℝ} {Φ Ψ : ℂ → ℂ} (q : QU h a b W Φ Ψ) (h
     by
     rw [ENNReal.ofReal_pow hab'.le, ENNReal.ofReal_mul (by positivity),
       ENNReal.ofReal_mul hab'.le]
-    exact (pow_le_pow_left' h1 2).trans (h2.trans (mul_le_mul' le_rfl h4))
+    exact (pow_le_pow_left h1 2).trans (h2.trans (mul_le_mul' le_rfl h4))
   have hW := q.pos
   rw [ENNReal.ofReal_le_ofReal_iff (by positivity)] at h5
   nlinarith
@@ -424,7 +424,7 @@ theorem cross_area {W h : ℝ} (hh : 0 < h) {Φ : ℂ → ℂ} (hd : Differentia
     ENNReal.ofReal (b - a) * ENNReal.ofReal ((b - a) * h ^ 2) ≤
       ENNReal.ofReal (b - a) * volume (Φ '' (Ioo a b ×ℂ Ioo 0 1)) :=
     by
-    refine le_trans (le_of_eq ?_) ((pow_le_pow_left' h2 2).trans h3)
+    refine le_trans (le_of_eq ?_) ((pow_le_pow_left h2 2).trans h3)
     rw [← ENNReal.ofReal_mul hab'.le, ← ENNReal.ofReal_mul hh.le, ←
       ENNReal.ofReal_pow (by positivity)];
     congr 1; ring

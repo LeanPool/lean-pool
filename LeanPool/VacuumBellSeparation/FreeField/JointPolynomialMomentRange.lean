@@ -34,9 +34,9 @@ structure JointSourceMomentFamily {μ : ℝ} (hμ : 0 < μ)
   /-- Spatial monomial moments in the momentum component of the real source space. -/
   momentum : (Fin 3 → ℕ) → SourceHilbert hμ U
   field_pairing : ∀ α (u : SourceTestSpace hμ U),
-    inner ℝ (u : SourceHilbert hμ U) (field α) = spatialRealTestMoment u.1.1 α
+    inner ℝ (u : SourceHilbert hμ U) (field α) = spatialRealTestMoment u.val.1 α
   momentum_pairing : ∀ α (u : SourceTestSpace hμ U),
-    inner ℝ (u : SourceHilbert hμ U) (momentum α) = spatialRealTestMoment u.1.2 α
+    inner ℝ (u : SourceHilbert hμ U) (momentum α) = spatialRealTestMoment u.val.2 α
 
 theorem exists_jointSourceMomentFamily {μ T : ℝ} (hμ : 0 < μ) (hT : 0 < T)
     (U : Set (EuclideanSpace ℝ (Fin 3))) (hU : U ⊆ Metric.ball 0 T) :
@@ -45,9 +45,9 @@ theorem exists_jointSourceMomentFamily {μ T : ℝ} (hμ : 0 < μ) (hT : 0 < T)
     (show (1 / 2 : ℝ) ≤ 1 / 2 by rfl) (by norm_num : (1 / 2 : ℝ) < 1)
   have hv (α : Fin 3 → ℕ) : ∃ u v : SourceHilbert hμ U,
       (∀ x : SourceTestSpace hμ U,
-        inner ℝ (x : SourceHilbert hμ U) u = spatialRealTestMoment x.1.1 α) ∧
+        inner ℝ (x : SourceHilbert hμ U) u = spatialRealTestMoment x.val.1 α) ∧
       (∀ x : SourceTestSpace hμ U,
-        inner ℝ (x : SourceHilbert hμ U) v = spatialRealTestMoment x.1.2 α) := by
+        inner ℝ (x : SourceHilbert hμ U) v = spatialRealTestMoment x.val.2 α) := by
     obtain ⟨u, v, _, _, hu, hv⟩ := h μ hμ T hT U hU α
     refine ⟨((sourceReserve hμ U ^ (1 / 2 : ℝ)) u).re,
       ((sourceReserve hμ U ^ (1 / 2 : ℝ)) v).re, ?_, ?_⟩

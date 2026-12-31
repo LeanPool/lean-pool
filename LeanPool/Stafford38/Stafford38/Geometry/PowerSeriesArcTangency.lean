@@ -159,7 +159,7 @@ theorem derivationVector_mem_zariskiTangentSpace_of_eval₂_eq_zero
               rw [show (a • h : MvPolynomial (Fin m) S) = a * h by rfl]
               rw [hprod]
               simp [ih.1, ih.2]
-      exact hmap g.1 g.2 |>.2
+      exact hmap g.val g.property |>.2
   | zero => simp
   | add φ ψ hφ hψ ihφ ihψ =>
       simp [ihφ, ihψ]
@@ -267,7 +267,7 @@ theorem residueDerivationVector_mem_zariskiTangentSpace_of_eval₂_eq_zero
               rw [show (a • h : MvPolynomial (Fin m) K) = a * h by rfl]
               rw [hprod]
               simp [ih.1, ih.2]
-      exact hmap g.1 g.2 |>.2
+      exact hmap g.val g.property |>.2
   | zero => simp
   | add φ ψ hφ hψ ihφ ihψ =>
       simp [ihφ, ihψ]
@@ -399,7 +399,7 @@ theorem arcVelocity_mem_zariskiTangentSpace_of_eval_eq_zero
   | mem f hf =>
       rcases hf with ⟨g, rfl⟩
       exact differentialCovector_arcVelocity_eq_zero_of_eval_eq_zero I q hq
-        g.1 g.2
+        g.val g.property
   | zero => simp
   | add φ ψ hφ hψ ihφ ihψ =>
       simp [ihφ, ihψ]

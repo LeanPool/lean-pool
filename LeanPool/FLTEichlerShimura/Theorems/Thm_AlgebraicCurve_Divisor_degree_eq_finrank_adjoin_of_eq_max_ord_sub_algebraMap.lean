@@ -132,7 +132,7 @@ theorem solution
           omega : -v.ord x ≤ 0)]
   have hsplit : D - Dinf = P := by
     ext v
-    rw [Finsupp.sub_apply, hD v]
+    rw [sub_apply, hD v]
     change max 0 (v.ord (x - algebraMap K F a)) - max 0 (-P v) = P v
     rw [hP v]
     omega

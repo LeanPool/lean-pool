@@ -38,7 +38,7 @@ private def close_up_aux_factor_intersection_large_proof
       (s : Finset R.carrier) (_ : s.card ≤ n'' + 1 + 1) (c : R.carrier)
       (_ : (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier))),
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     (m : ℕ)
     (ih_m : ∀ m_1, m_1 < m →
@@ -50,7 +50,7 @@ private def close_up_aux_factor_intersection_large_proof
       s.card = n'' + 1 + 1 + 1 → a ∈ s → ∀ (c : R.carrier),
       (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier)) →
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     {R : NSubring T}
     [DecidableEq R.carrier]
@@ -82,7 +82,7 @@ private def close_up_aux_factor_intersection_large_proof
     ∃ S₂ : NSubring T,
       IsAExtension S₁ S₂ ∧
       ∃ (hle₂ : S₁.carrier ≤ S₂.carrier),
-        (⟨(↑w : T), hle₂ w.2⟩ : S₂.carrier) ∈
+        (⟨(↑w : T), hle₂ w.property⟩ : S₂.carrier) ∈
         Ideal.map (Subring.inclusion hle₂)
           (Ideal.map (Subring.inclusion hle₁)
             (span (↑(insert a rest'2) : Set R.carrier))) ) := ⟨by
@@ -107,20 +107,7 @@ private def close_up_aux_factor_intersection_large_proof
       omega
     have hw_mem_T2 : (↑w : T) ∈ Ideal.map R.carrier.subtype
         (span (↑(insert a (rest'2.erase (div_q_b2 b))) : Set R.carrier)) := by
-      have hspan_le2 : span (↑(insert a rest'2) : Set R.carrier) ≤
-          span (↑(insert a (rest'2.erase (div_q_b2 b))) : Set R.carrier) := by
-        apply Ideal.span_le.mpr
-        intro x hx
-        rw [Finset.mem_coe, Finset.mem_insert] at hx
-        rcases hx with hxa | hx'
-        · rw [hxa]
-          exact Ideal.subset_span (Finset.mem_coe.mpr (Finset.mem_insert_self _ _))
-        · rcases eq_or_ne x (div_q_b2 b) with rfl | hne
-          · rw [hdb2_zero]
-            exact zero_mem _
-          · exact Ideal.subset_span
-              (Finset.mem_coe.mpr (Finset.mem_insert_of_mem (Finset.mem_erase.mpr ⟨hne, hx'⟩)))
-      exact Ideal.map_mono hspan_le2 hw_mem_T
+      simpa only [Finset.coe_insert, Ideal.span_insert, hspan_eq_b2] using hw_mem_T
     let liftR₁ := Subring.inclusion hle₁
     let s₁ := (insert a (rest'2.erase (div_q_b2 b))).image liftR₁
     have hs₁_card : s₁.card ≤ n'' + 1 + 1 := Finset.card_image_le.trans h_ins_card4
@@ -252,7 +239,7 @@ theorem close_up_aux_factor_intersection_large
       (s : Finset R.carrier) (_ : s.card ≤ n'' + 1 + 1) (c : R.carrier)
       (_ : (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier))),
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     (m : ℕ)
     (ih_m : ∀ m_1, m_1 < m →
@@ -264,7 +251,7 @@ theorem close_up_aux_factor_intersection_large
       s.card = n'' + 1 + 1 + 1 → a ∈ s → ∀ (c : R.carrier),
       (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier)) →
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     {R : NSubring T}
     [DecidableEq R.carrier]
@@ -296,7 +283,7 @@ theorem close_up_aux_factor_intersection_large
     ∃ S₂ : NSubring T,
       IsAExtension S₁ S₂ ∧
       ∃ (hle₂ : S₁.carrier ≤ S₂.carrier),
-        (⟨(↑w : T), hle₂ w.2⟩ : S₂.carrier) ∈
+        (⟨(↑w : T), hle₂ w.property⟩ : S₂.carrier) ∈
         Ideal.map (Subring.inclusion hle₂)
           (Ideal.map (Subring.inclusion hle₁)
             (span (↑(insert a rest'2) : Set R.carrier))) := by

@@ -123,7 +123,7 @@ theorem exists_continuous_partSolution_zeroExtension
   set fL2 : ScalarL2 (axisCube z L) := partDatumL2 hQ hf hfD with hfL2
   have hfbound : ∀ᵐ x ∂volumeMeasureOn (axisCube z L), |fL2 x| ≤ D := by
     have hbd := abs_boundedMeasurableToScalarL2_le hQ
-      (hf.comp measurable_subtype_coe) (fun y => hfD y)
+      (hf.comp measurable_subtypeVal) (fun y => hfD y)
     filter_upwards [hbd] with x hx
     rwa [abs_of_nonneg hD] at hx
   obtain ⟨u, huvalue, -, hscalar, hresidual⟩ :=

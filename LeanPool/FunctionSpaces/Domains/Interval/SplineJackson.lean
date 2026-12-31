@@ -94,7 +94,7 @@ noncomputable def qiBasisPoly (r k m : ℕ) (i : Fin r) : ℂ[X] :=
 
 /-- These polynomials have degree `< r`. -/
 theorem qiBasisPoly_mem (r k m : ℕ) (i : Fin r) : qiBasisPoly r k m i ∈ degreeLT ℂ r :=
-  comp_affine_mem_degreeLT (comp_affine_mem_degreeLT (dualPoly r i).2 _ _) _ _
+  comp_affine_mem_degreeLT (comp_affine_mem_degreeLT (dualPoly r i).property _ _) _ _
 
 /-- The rescaled local projection in terms of the local coefficients. -/
 theorem locProjScaled_eq_sum (r k : ℕ) (g : ℝ → ℂ) (m : ℕ) :

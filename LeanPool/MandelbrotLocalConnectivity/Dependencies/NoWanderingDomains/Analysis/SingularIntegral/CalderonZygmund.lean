@@ -124,7 +124,7 @@ theorem isCalderonZygmundBound_of_hasWeakType
       hmeas hsub hweak₁ hweak₂
   set c : ℝ≥0 := realInterpolationBound 1 2 1 2 p C₁ C₂ A t with hc_def
   refine ⟨(c : ℝ), NNReal.coe_nonneg c, fun f hf => ?_⟩
-  have hbound := (hST f hf).2
+  have hbound := (hST f hf.eLpNorm_lt_top).2
   -- hbound : eLpNorm (T f) p volume ≤ ↑c * eLpNorm f p volume
   rw [show ENNReal.ofReal (c : ℝ) = (c : ℝ≥0∞) from ENNReal.ofReal_coe_nnreal]
   exact hbound

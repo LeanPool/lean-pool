@@ -402,7 +402,7 @@ theorem exists_strip_fourthEnergy_majorant (d : ℕ) [NeZero d] (hd : 2 ≤ d)
   obtain ⟨Ckm, hCkmpos, hkm⟩ :=
     exists_integral_streamIncrementLpNorm_eight_pow_four_le d
   have hsinv : (0 : ℝ) ≤ ((Annealed.sigmaBar M n : ℝ))⁻¹ :=
-    inv_nonneg.2 (Annealed.sigmaBar M n).2.le
+    inv_nonneg.2 (Annealed.sigmaBar M n).property.le
   -- the constants, all free of the localization scale `K` and of the sample
   set ce : ℝ := max 1 (vecNorm e) with hcedef
   set ce' : ℝ := max 1 (vecNorm e') with hce'def

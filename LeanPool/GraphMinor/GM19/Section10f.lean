@@ -91,10 +91,10 @@ theorem wellBehaved_S1 (hS : IsSurface S) {K : Drawing S} (hF : IsFeature χ.Φ 
     (y : Y) (l : List S) (m : ℕ) (a₀ : β) (hS1 : ConditionS1.{0, w} Shat)
     (hsimple : ∀ (Shat₁ : Type) [TopologicalSpace Shat₁], IsCappedSurface
       (connectedComponent y) Shat₁ → IsSimplerThan Shat₁ Shat) :
-    IsWellBehavedPlaces {X | IsCutPlace χ K (fun x : connectedComponent y ↦ ψ x.1) l m X ∧ True}
+    IsWellBehavedPlaces {X | IsCutPlace χ K (fun x : connectedComponent y ↦ ψ x.val) l m X ∧ True}
       := by
   have : Nonempty (connectedComponent y) := ⟨⟨y, mem_connectedComponent⟩⟩
-  apply wellBehaved_of_fragment (fun x : connectedComponent y ↦ ψ x.1) hF l m a₀
+  apply wellBehaved_of_fragment (fun x : connectedComponent y ↦ ψ x.val) hF l m a₀
     (fun a b hab hoff ↦ Subtype.ext (hψ.2.2.1 hoff (fun h ↦ hoff (hab ▸ h)) hab))
     (fun X hX ↦ frameData_of_cut hS X.P.fits hX.inter hlines hY hψ hsheet y)
   intro seq _ h flip hflip
@@ -288,7 +288,7 @@ theorem finite_components {Y : Type} [TopologicalSpace Y] (hY : IsSurface Y) : F
   have : CompactSpace Y := hY.1
   obtain ⟨T, hT⟩ := isCompact_univ.elim_finite_subcover (fun x : Y ↦ connectedComponent x)
     (fun x ↦ isOpen_connectedComponent) (fun x _ ↦ mem_iUnion.mpr ⟨x, mem_connectedComponent⟩)
-  refine Finite.of_surjective (fun t : T ↦ (ConnectedComponents.mk t.1 : ConnectedComponents Y))
+  refine Finite.of_surjective (fun t : T ↦ (ConnectedComponents.mk t.val : ConnectedComponents Y))
     fun c ↦ ?_
   obtain ⟨z, rfl⟩ := ConnectedComponents.surjective_coe c
   obtain ⟨t, ht, hzt⟩ := mem_iUnion₂.mp (hT (mem_univ z))
@@ -300,11 +300,11 @@ roots. -/
 theorem exists_class_cut_on {K : Drawing S} {Y : Type} [TopologicalSpace Y]
   (hY : IsSurface Y) {ψ : Y → S} (m : ℕ) (Good : Set Y → Prop)
     (Q : Set Y → Place χ → Prop) (hw : ∀ (y : Y) (l : List S), Good (connectedComponent y) →
-      IsWellBehavedPlaces {X | IsCutPlace χ K (fun x : connectedComponent y ↦ ψ x.1) l m X ∧ Q
+      IsWellBehavedPlaces {X | IsCutPlace χ K (fun x : connectedComponent y ↦ ψ x.val) l m X ∧ Q
         (connectedComponent y) X}) :
     ∃ B : Set (Place χ), IsWellBehavedPlaces B ∧ ∀ (y : Y) (l : List S) (X : Place χ), Good
       (connectedComponent y) →
-      (∀ v ∈ l, v ∈ K.V) → IsCutPlace χ K (fun x : connectedComponent y ↦ ψ x.1) l m X → Q
+      (∀ v ∈ l, v ∈ K.V) → IsCutPlace χ K (fun x : connectedComponent y ↦ ψ x.val) l m X → Q
         (connectedComponent y) X → X ∈ B := by
   classical
   have := finite_components hY
@@ -314,10 +314,10 @@ theorem exists_class_cut_on {K : Drawing S} {Y : Type} [TopologicalSpace Y]
   let ι := ConnectedComponents Y × ↥K.finite_V.toFinset.powerset
   let C : ι → Set (Place χ) := fun p ↦
     {X | Good (connectedComponent (y₀ p.1)) ∧ IsCutPlace χ K (fun x : connectedComponent
-      (y₀ p.1) ↦ ψ x.1) p.2.1.toList m X ∧ Q (connectedComponent (y₀ p.1)) X}
+      (y₀ p.1) ↦ ψ x.val) p.2.val.toList m X ∧ Q (connectedComponent (y₀ p.1)) X}
   refine ⟨⋃ p, C p, IsWellBehavedPlaces.iUnion fun p ↦ ?_, fun y l X hs hl hX hQ ↦ ?_⟩
   · by_cases h : Good (connectedComponent (y₀ p.1))
-    · exact IsWellBehavedPlaces.mono (Pl' := C p) (hw (y₀ p.1) p.2.1.toList h) fun _ hX ↦ hX.2
+    · exact IsWellBehavedPlaces.mono (Pl' := C p) (hw (y₀ p.1) p.2.val.toList h) fun _ hX ↦ hX.2
     · exact fun Ω hΩ seq hseq ↦ absurd (hseq 0).1 h
   · have heq : connectedComponent (y₀ (ConnectedComponents.mk y)) = connectedComponent y :=
       ConnectedComponents.coe_eq_coe.1 (hy₀ _)
@@ -328,10 +328,10 @@ theorem exists_class_cut_on {K : Drawing S} {Y : Type} [TopologicalSpace Y]
     refine mem_iUnion.2 ⟨(ConnectedComponents.mk y, ⟨W, hW⟩), ?_, ?_, heq.symm ▸ hQ⟩
     · exact heq.symm ▸ hs
     · refine hX.congr ?_ fun v ↦ by simp [W]
-      have h₁ : range (fun x : connectedComponent y ↦ ψ x.1) = ψ '' connectedComponent y := by
+      have h₁ : range (fun x : connectedComponent y ↦ ψ x.val) = ψ '' connectedComponent y := by
         ext z
         simp
-      have h₂ : range (fun x : connectedComponent (y₀ (ConnectedComponents.mk y)) ↦ ψ x.1) =
+      have h₂ : range (fun x : connectedComponent (y₀ (ConnectedComponents.mk y)) ↦ ψ x.val) =
           ψ '' connectedComponent (y₀ (ConnectedComponents.mk y)) := by
         ext z
         simp
@@ -341,10 +341,11 @@ omit [T2Space S] in
 theorem exists_class_cut {K : Drawing S} {Y : Type} [TopologicalSpace Y] (hY : IsSurface Y) {ψ : Y
   → S} (m : ℕ) (Good : Set Y → Prop)
     (Q : Place χ → Prop) (hw : ∀ (y : Y) (l : List S), Good (connectedComponent y) →
-      IsWellBehavedPlaces {X | IsCutPlace χ K (fun x : connectedComponent y ↦ ψ x.1) l m X ∧ Q X}) :
+      IsWellBehavedPlaces {X | IsCutPlace χ K (fun x : connectedComponent y ↦ ψ x.val) l m X ∧
+          Q X}) :
     ∃ B : Set (Place χ), IsWellBehavedPlaces B ∧ ∀ (y : Y) (l : List S) (X : Place χ), Good
       (connectedComponent y) →
-      (∀ v ∈ l, v ∈ K.V) → IsCutPlace χ K (fun x : connectedComponent y ↦ ψ x.1) l m X → Q X
+      (∀ v ∈ l, v ∈ K.V) → IsCutPlace χ K (fun x : connectedComponent y ↦ ψ x.val) l m X → Q X
         → X ∈ B :=
   exists_class_cut_on hY m Good (fun _ ↦ Q) hw
 
@@ -384,8 +385,8 @@ theorem exists_class_feature (hS : IsSurface S) (hd : χ.IsDisjoint) (n : ℕ) (
   obtain ⟨y, hy, hsph⟩ := GraphMinor.GM19.discSide S Shat (cap.ofHomeo α) Kc F.U Δ hS
     (hpart.form.ofHomeo α hαU) hΔ hbd Y tY t2Y ψ hY hψ
   have hfin : (Kc.V ∩ α ⁻¹' D.P.Γ.V).Finite := Kc.finite_V.subset inter_subset_left
-  have hrange : range (fun x : connectedComponent y ↦ ψ x.1) = α ⁻¹' (cap.emb ⁻¹' Δ) := by
-    have : range (fun x : connectedComponent y ↦ ψ x.1) = ψ '' connectedComponent y := by
+  have hrange : range (fun x : connectedComponent y ↦ ψ x.val) = α ⁻¹' (cap.emb ⁻¹' Δ) := by
+    have : range (fun x : connectedComponent y ↦ ψ x.val) = ψ '' connectedComponent y := by
       ext z
       simp
     rw [this, hy]
@@ -424,7 +425,7 @@ theorem theorem_10_3_proof : Theorem103Statement.{w} := by
     · exact ⟨∅, fun Ω hΩ seq hseq ↦ absurd (hseq 0) (notMem_empty _), fun h ↦ absurd h hg⟩
   choose B hBw hBm using hB
   have : Finite 𝓕 := hf
-  refine ⟨⋃ K₀ : 𝓕, B (p K₀.1), IsWellBehavedPlaces.iUnion fun _ ↦ hBw _, ?_⟩
+  refine ⟨⋃ K₀ : 𝓕, B (p K₀.val), IsWellBehavedPlaces.iUnion fun _ ↦ hBw _, ?_⟩
   intro D _ hrep hord hlt hdist
   have h₁ : (D.rep : ℕ∞) < Painting.rep D.rad := lt_of_lt_of_le (by exact_mod_cast hlt) hrep
   have h₂ : D.rep < D.ord := by omega

@@ -513,38 +513,24 @@ conjugated coefficient with the oddly extended source, retains the
 small-contrast bound, restricts to the original datum, is odd under every
 unfolded face reflection, and keeps the localized zero-trace property needed by
 the next step. -/
-theorem exists_oddReflection_weakSolution_chain
-    {x₀ : Vec d} {r : ℝ} (hr : 0 < r) {S : Finset (Fin d)} {sigma : Fin d → ℝ}
-    (hsigma : ∀ i ∈ S, |sigma i| = 1)
-    {a : CoeffField d} {delta M : ℝ} (hM : 0 ≤ M)
-    (hameas : Measurable a)
-    (hcontrast : CoefficientIdentityDistanceLE (ballSector x₀ r S sigma) a delta)
-    (v : H1Function (ballSector x₀ r S sigma))
-    (hzt : LocalizedZeroTraceFunctionOn (ballSector x₀ r S sigma)
-      (euclideanBall x₀ r) v.toFun)
-    {g : Vec d → ℝ}
-    (hgL2 : MemLp g 2 (volume.restrict (ballSector x₀ r S sigma)))
-    (hgM : ∀ᵐ y ∂volume.restrict (ballSector x₀ r S sigma), |g y| ≤ M)
-    (hflux : ∀ j, MemLp (fun y => matVecMul (a y) (v.grad y) j) 2
-      (volume.restrict (ballSector x₀ r S sigma)))
-    (hv : IsMatrixDivFormWeakSolutionZerothOrderOn a (ballSector x₀ r S sigma) v g 0) :
-    ∀ T : Finset (Fin d), T ⊆ S →
-      ∃ (w : H1Function (partialReflectedBallSector x₀ r S sigma T))
-        (b : CoeffField d) (h : Vec d → ℝ),
-        Measurable b ∧
-        CoefficientIdentityDistanceLE
-          (partialReflectedBallSector x₀ r S sigma T) b delta ∧
-        MemLp h 2 (volume : Measure (Vec d)) ∧
-        (∀ᵐ y ∂(volume : Measure (Vec d)), |h y| ≤ 2 ^ T.card * M) ∧
-        (∀ j, MemLp (fun y => matVecMul (b y) (w.grad y) j) 2
-          (volume.restrict (partialReflectedBallSector x₀ r S sigma T))) ∧
-        IsMatrixDivFormWeakSolutionZerothOrderOn b
-          (partialReflectedBallSector x₀ r S sigma T) w h 0 ∧
-        (∀ y ∈ ballSector x₀ r S sigma, w.toFun y = v.toFun y) ∧
-        (∀ j ∈ T, ∀ z : Vec d,
-          w.toFun (coordFaceReflection (x₀ j) j z) = -w.toFun z) ∧
-        LocalizedZeroTraceFunctionOn (partialReflectedBallSector x₀ r S sigma T)
-          (euclideanBall x₀ r) w.toFun := by
+theorem exists_oddReflection_weakSolution_chain {x₀ : Vec d} {r : ℝ} (hr : 0 < r) {S : Finset (Fin
+    d)} {sigma : Fin d → ℝ} (hsigma : ∀ i ∈ S, |sigma i| = 1) {a : CoeffField d} {delta M : ℝ} (hM
+    : 0 ≤ M) (hameas : Measurable a) (hcontrast : CoefficientIdentityDistanceLE (ballSector x₀ r S
+    sigma) a delta) (v : H1Function (ballSector x₀ r S sigma)) (hzt : LocalizedZeroTraceFunctionOn
+    (ballSector x₀ r S sigma) (euclideanBall x₀ r) v.toFun) {g : Vec d → ℝ} (hgL2 : MemLp g 2
+    (volume.restrict (ballSector x₀ r S sigma))) (hgM : ∀ᵐ y ∂volume.restrict (ballSector x₀ r S
+    sigma), |g y| ≤ M) (hflux : ∀ j, MemLp (fun y => matVecMul (a y) (v.grad y) j) 2
+    (volume.restrict (ballSector x₀ r S sigma))) (hv : IsMatrixDivFormWeakSolutionZerothOrderOn a
+    (ballSector x₀ r S sigma) v g 0) : ∀ T : Finset (Fin d), T ⊆ S → ∃ (w : H1Function
+    (partialReflectedBallSector x₀ r S sigma T)) (b : CoeffField d) (h : Vec d → ℝ), Measurable b
+    ∧ CoefficientIdentityDistanceLE (partialReflectedBallSector x₀ r S sigma T) b delta ∧ MemLp h
+    2 (volume : Measure (Vec d)) ∧ (∀ᵐ y ∂(volume : Measure (Vec d)), |h y| ≤ 2 ^ T.card * M) ∧ (∀
+    j, MemLp (fun y => matVecMul (b y) (w.grad y) j) 2 (volume.restrict
+    (partialReflectedBallSector x₀ r S sigma T))) ∧ IsMatrixDivFormWeakSolutionZerothOrderOn b
+    (partialReflectedBallSector x₀ r S sigma T) w h 0 ∧ (∀ y ∈ ballSector x₀ r S sigma, w.toFun y
+    = v.toFun y) ∧ (∀ j ∈ T, ∀ z : Vec d, w.toFun (coordFaceReflection (x₀ j) j z) = -w.toFun z) ∧
+    LocalizedZeroTraceFunctionOn (partialReflectedBallSector x₀ r S sigma T) (euclideanBall x₀ r)
+    w.toFun := by
   classical
   intro T
   induction T using Finset.induction_on with
@@ -555,9 +541,8 @@ theorem exists_oddReflection_weakSolution_chain
       refine ⟨v, a, zeroExtend (ballSector x₀ r S sigma) g, hameas, hcontrast,
         (memLp_indicator_iff_restrict hWmeas.nullMeasurableSet).2 hgL2, ?_, hflux, ?_,
         fun y _hy => rfl, ?_, hzt⟩
-      · have hgGlobal : ∀ᵐ y ∂(volume : Measure (Vec d)),
-            y ∈ ballSector x₀ r S sigma → |g y| ≤ M :=
-          (ae_restrict_iff' hWmeas).1 hgM
+      · have hgGlobal : ∀ᵐ y ∂(volume : Measure (Vec d)), y ∈ ballSector x₀ r S sigma → |g y| ≤ M
+          := (ae_restrict_iff' hWmeas).1 hgM
         filter_upwards [hgGlobal] with y hy
         by_cases hyW : y ∈ ballSector x₀ r S sigma
         · rw [zeroExtend_of_mem _ hyW]
@@ -566,11 +551,9 @@ theorem exists_oddReflection_weakSolution_chain
           simpa only [Finset.card_empty, pow_zero, one_mul] using hM
       · intro phi
         have hmain := hv phi
-        have hcongr : ∫ y in partialReflectedBallSector x₀ r S sigma ∅,
-              zeroExtend (ballSector x₀ r S sigma) g y *
-                phi.toH1Function.toFun y ∂volume =
-            ∫ y in partialReflectedBallSector x₀ r S sigma ∅,
-              g y * phi.toH1Function.toFun y ∂volume := by
+        have hcongr : ∫ y in partialReflectedBallSector x₀ r S sigma ∅, zeroExtend (ballSector x₀
+            r S sigma) g y * phi.toH1Function.toFun y ∂volume = ∫ y in partialReflectedBallSector
+            x₀ r S sigma ∅, g y * phi.toH1Function.toFun y ∂volume := by
           refine setIntegral_congr_fun hWmeas fun y hy => ?_
           have hy' : y ∈ ballSector x₀ r S sigma := hy
           rw [zeroExtend_of_mem _ hy']
@@ -592,38 +575,31 @@ theorem exists_oddReflection_weakSolution_chain
       have hset : faceHalf (partialReflectedBallSector x₀ r S sigma (insert i T))
           i (x₀ i) (sigma i) = partialReflectedBallSector x₀ r S sigma T :=
         faceHalf_partialReflectedBallSector_insert hiS hiT
-      have hPIdom : IsOpenBoundedConvexDomain
-          (partialReflectedBallSector x₀ r S sigma (insert i T)) :=
-        isOpenBoundedConvexDomain_partialReflectedBallSector x₀ hr S sigma (insert i T)
+      have hPIdom : IsOpenBoundedConvexDomain (partialReflectedBallSector x₀ r S sigma (insert i
+        T)) := isOpenBoundedConvexDomain_partialReflectedBallSector x₀ hr S sigma (insert i T)
       have hPIopen : IsOpen (partialReflectedBallSector x₀ r S sigma (insert i T)) :=
         hPIdom.isOpen
-      have hPImeas : MeasurableSet
-          (partialReflectedBallSector x₀ r S sigma (insert i T)) :=
+      have hPImeas : MeasurableSet (partialReflectedBallSector x₀ r S sigma (insert i T)) :=
         hPIopen.measurableSet
       have hPTopen : IsOpen (partialReflectedBallSector x₀ r S sigma T) :=
         isOpen_partialReflectedBallSector x₀ r S sigma T
       have hPTmeas : MeasurableSet (partialReflectedBallSector x₀ r S sigma T) :=
         hPTopen.measurableSet
-      have hPTfinite : IsFiniteMeasure
-          (volume.restrict (partialReflectedBallSector x₀ r S sigma T)) :=
-        (isOpenBoundedConvexDomain_partialReflectedBallSector x₀ hr S sigma
-          T).isFiniteMeasure_restrict_volume
-      have hsymmB : ∀ y : Vec d,
-          coordFaceReflection (x₀ i) i y ∈
-              partialReflectedBallSector x₀ r S sigma (insert i T) ↔
-            y ∈ partialReflectedBallSector x₀ r S sigma (insert i T) :=
-        mem_partialReflectedBallSector_coordFaceReflection_iff
-          (S := S) (sigma := sigma) (r := r) (x₀ := x₀) (Finset.mem_insert_self i T)
+      have hPTfinite : IsFiniteMeasure (volume.restrict (partialReflectedBallSector x₀ r S sigma
+        T)) := (isOpenBoundedConvexDomain_partialReflectedBallSector x₀ hr S sigma
+        T).isFiniteMeasure_restrict_volume
+      have hsymmB : ∀ y : Vec d, coordFaceReflection (x₀ i) i y ∈ partialReflectedBallSector x₀ r
+        S sigma (insert i T) ↔ y ∈ partialReflectedBallSector x₀ r S sigma (insert i T) :=
+        mem_partialReflectedBallSector_coordFaceReflection_iff (S := S) (sigma := sigma) (r := r)
+        (x₀ := x₀) (Finset.mem_insert_self i T)
       have hsymmBall := mem_euclideanBall_coordFaceReflection_center_iff x₀ r i
       have hBsub : partialReflectedBallSector x₀ r S sigma (insert i T) ⊆
           euclideanBall x₀ r := fun y hy => (mem_partialReflectedBallSector_iff.mp hy).1
-      have hztT : LocalizedZeroTraceFunctionOn
-          (partialReflectedBallSector x₀ r S sigma T)
+      have hztT : LocalizedZeroTraceFunctionOn (partialReflectedBallSector x₀ r S sigma T)
           (partialReflectedBallSector x₀ r S sigma (insert i T)) w.toFun :=
         localizedZeroTraceFunctionOn_mono_window hBsub hwzt
       obtain ⟨w', hval', hgrad'⟩ := exists_h1Function_oddFaceExtend hPIdom hsymmB
-        (h1FunctionOfSetEq hset.symm w)
-        (by rw [h1FunctionOfSetEq_toFun, hset]; exact hztT)
+        (h1FunctionOfSetEq hset.symm w) (by rw [h1FunctionOfSetEq_toFun, hset]; exact hztT)
       have hval : ∀ y, w'.toFun y = oddFaceExtend (x₀ i) i
           (zeroExtend (partialReflectedBallSector x₀ r S sigma T) w.toFun) y := by
         intro y
@@ -640,30 +616,24 @@ theorem exists_oddReflection_weakSolution_chain
       have hZL2 : MemLp (zeroExtend (partialReflectedBallSector x₀ r S sigma T) h) 2
           (volume : Measure (Vec d)) :=
         (memLp_indicator_iff_restrict hPTmeas.nullMeasurableSet).2 (hhL2.restrict _)
-      have hZrL2 : MemLp (fun y => zeroExtend
-          (partialReflectedBallSector x₀ r S sigma T) h
+      have hZrL2 : MemLp (fun y => zeroExtend (partialReflectedBallSector x₀ r S sigma T) h
             (coordFaceReflection (x₀ i) i y)) 2 (volume : Measure (Vec d)) :=
         hZL2.comp_measurePreserving (measurePreserving_coordFaceReflection (x₀ i) i)
-      have hOddScalarL2 : MemLp (oddFaceExtend (x₀ i) i
-          (zeroExtend (partialReflectedBallSector x₀ r S sigma T) h)) 2
-          (volume : Measure (Vec d)) := hZL2.sub hZrL2
-      have hFluxTL2 : ∀ k : Fin d, MemLp (fun y => zeroExtendGrad
-          (partialReflectedBallSector x₀ r S sigma T)
-          (fun z => matVecMul (b z) (w.grad z)) y k) 2
-          (volume : Measure (Vec d)) := by
+      have hOddScalarL2 : MemLp (oddFaceExtend (x₀ i) i (zeroExtend (partialReflectedBallSector x₀
+          r S sigma T) h)) 2 (volume : Measure (Vec d)) := hZL2.sub hZrL2
+      have hFluxTL2 : ∀ k : Fin d, MemLp (fun y => zeroExtendGrad (partialReflectedBallSector x₀ r
+          S sigma T) (fun z => matVecMul (b z) (w.grad z)) y k) 2 (volume : Measure (Vec d)) := by
         intro k
         rw [zeroExtendGrad_apply_coord]
         exact (memLp_indicator_iff_restrict hPTmeas.nullMeasurableSet).2 (hbflux k)
-      have hOddFluxL2 : ∀ j : Fin d, MemLp (fun y => oddFaceExtendGrad (x₀ i) i
-          (zeroExtendGrad (partialReflectedBallSector x₀ r S sigma T)
-            (fun z => matVecMul (b z) (w.grad z))) y j) 2
-          (volume : Measure (Vec d))  := @boundaryReflectionChain_estimate1 (d) (x₀) (r) (S)
-            (sigma) (i) (T) (w) (b) (hFluxTL2)
+      have hOddFluxL2 : ∀ j : Fin d, MemLp (fun y => oddFaceExtendGrad (x₀ i) i (zeroExtendGrad
+          (partialReflectedBallSector x₀ r S sigma T) (fun z => matVecMul (b z) (w.grad z))) y j)
+          2 (volume : Measure (Vec d)) := @boundaryReflectionChain_estimate1 (d) (x₀) (r) (S)
+          (sigma) (i) (T) (w) (b) (hFluxTL2)
       have hfluxIdentity : ∀ᵐ y ∂volume.restrict
           (partialReflectedBallSector x₀ r S sigma (insert i T)),
           matVecMul (faceReflectedCoeff (x₀ i) i (sigma i) b y) (w'.grad y) =
-            oddFaceExtendGrad (x₀ i) i
-              (zeroExtendGrad (partialReflectedBallSector x₀ r S sigma T)
+            oddFaceExtendGrad (x₀ i) i (zeroExtendGrad (partialReflectedBallSector x₀ r S sigma T)
                 (fun z => matVecMul (b z) (w.grad z))) y  := @boundaryReflectionChain_estimate4
                   (d) (x₀) (r) (S) (sigma) (i) (T) (w) (b) (hsigmai0) (hset) (hPImeas) (hsymmB)
                     (w') (hgrad) (hplaneAE)
@@ -676,8 +646,7 @@ theorem exists_oddReflection_weakSolution_chain
         filter_upwards [hfluxIdentity] with y hy
         rw [hy]
       -- the reflected coefficient and source
-      refine ⟨w', faceReflectedCoeff (x₀ i) i (sigma i) b,
-        oddFaceExtend (x₀ i) i
+      refine ⟨w', faceReflectedCoeff (x₀ i) i (sigma i) b, oddFaceExtend (x₀ i) i
           (zeroExtend (partialReflectedBallSector x₀ r S sigma T) h),
         measurable_faceReflectedCoeff hbmeas, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       · have hbase : CoefficientIdentityDistanceLE
@@ -685,19 +654,16 @@ theorem exists_oddReflection_weakSolution_chain
               i (x₀ i) (sigma i)) b delta := by
           rw [hset]
           exact hbcontrast
-        exact coefficientIdentityDistanceLE_faceReflectedCoeff hsigmai0 hPIopen
-          hsymmB hbase
+        exact coefficientIdentityDistanceLE_faceReflectedCoeff hsigmai0 hPIopen hsymmB hbase
       · have hZ : MemLp (zeroExtend (partialReflectedBallSector x₀ r S sigma T) h) 2
             (volume : Measure (Vec d)) :=
           (memLp_indicator_iff_restrict hPTmeas.nullMeasurableSet).2 (hhL2.restrict _)
-        have hZr : MemLp (fun y => zeroExtend
-            (partialReflectedBallSector x₀ r S sigma T) h
+        have hZr : MemLp (fun y => zeroExtend (partialReflectedBallSector x₀ r S sigma T) h
               (coordFaceReflection (x₀ i) i y)) 2 (volume : Measure (Vec d)) :=
           hZ.comp_measurePreserving (measurePreserving_coordFaceReflection (x₀ i) i)
         exact hZ.sub hZr
       · have hZbound : ∀ᵐ y ∂(volume : Measure (Vec d)),
-            |zeroExtend (partialReflectedBallSector x₀ r S sigma T) h y| ≤
-              2 ^ T.card * M := by
+            |zeroExtend (partialReflectedBallSector x₀ r S sigma T) h y| ≤ 2 ^ T.card * M := by
           filter_upwards [hhM] with y hy
           by_cases hyT : y ∈ partialReflectedBallSector x₀ r S sigma T
           · rw [zeroExtend_of_mem _ hyT]
@@ -707,8 +673,7 @@ theorem exists_oddReflection_weakSolution_chain
         have hZrbound : ∀ᵐ y ∂(volume : Measure (Vec d)),
             |zeroExtend (partialReflectedBallSector x₀ r S sigma T) h
               (coordFaceReflection (x₀ i) i y)| ≤ 2 ^ T.card * M :=
-          (measurePreserving_coordFaceReflection (x₀ i) i).quasiMeasurePreserving.ae
-            hZbound
+          (measurePreserving_coordFaceReflection (x₀ i) i).quasiMeasurePreserving.ae hZbound
         filter_upwards [hZbound, hZrbound] with y hy hry
         have hcard : (insert i T).card = T.card + 1 := Finset.card_insert_of_notMem hiT
         rw [oddFaceExtend, hcard]

@@ -223,7 +223,7 @@ theorem stateTrajectory_stateCurvature_nonneg {T : ℝ} {u : ℝ → Fin 3 → �
   intro j
   rw [(hd ht).derivEntrywise, oct_stateCurvature_eq hstar (u t) hden.ne j]
   exact mul_nonneg
-    (mul_nonneg_of_nonpos_of_nonpos (by norm_num : (-2 : ℝ) ≤ 0) (inv_neg''.mpr hden).le)
+    (mul_nonneg_of_nonpos_of_nonpos (by norm_num : (-2 : ℝ) ≤ 0) (inv_neg_iff.mpr hden).le)
     (hu.1 j).1
 
 /-- The three state curvatures control all six contacts: the other three are

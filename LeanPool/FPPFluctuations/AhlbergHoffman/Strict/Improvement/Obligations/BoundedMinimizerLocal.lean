@@ -43,11 +43,11 @@ inside the ball.
 -/
 theorem boundedMinimizer_local (z : ℤ × ℤ) (L : ℕ) (hL : z.1.natAbs + z.2.natAbs ≤ L) :
     ∃ γ : Config → grid.Walk 0 z, ∃ E₀ : Set Edge,
-      (∀ e ∈ E₀, ∀ v ∈ e.1, v.1.natAbs + v.2.natAbs ≤ L) ∧
+      (∀ e ∈ E₀, ∀ v ∈ e.val, v.1.natAbs + v.2.natAbs ≤ L) ∧
       (∀ ω : Config, ((walkCost ω (γ ω) : ℝ≥0) : ℝ≥0∞) = boundedMinimum ω 0 z L) ∧
       (∀ (ω : Config), ∀ v ∈ (γ ω).support, v.1.natAbs + v.2.natAbs ≤ L) ∧
       (∀ w : grid.Walk 0 z, MeasurableSet[MeasurableSpace.comap
-        (fun ω : Config => fun e : E₀ => ω e.1) inferInstance] {ω | γ ω = w}) := by
+        (fun ω : Config => fun e : E₀ => ω e.val) inferInstance] {ω | γ ω = w}) := by
   classical
   have hne : (boundedPaths 0 z L).Nonempty := boundedPaths_nonempty (by simpa using hL)
   have hsome : ∀ ω : Config, boundedMinimizer ω 0 z L =
@@ -71,7 +71,7 @@ theorem boundedMinimizer_local (z : ℤ × ℤ) (L : ℕ) (hL : z.1.natAbs + z.2
     have h3 : boundedMinimizer ω 0 z L = some w ↔ firstMinimizer (boundedPaths 0 z L)
         (fun p => (BoundedMinimizerLocalAux.costOn L (fun e : BoundedMinimizerLocalAux.ballEdges L
           =>
-          ω e.1) p : ℝ)) = some w :=
+          ω e.val) p : ℝ)) = some w :=
       BoundedMinimizerLocalAux.firstMinimizer_eq_some_congr
         (fun p hp => by rw [BoundedMinimizerLocalAux.walkCost_eq_costOn hp.2 ω]) w
     rw [← h3]

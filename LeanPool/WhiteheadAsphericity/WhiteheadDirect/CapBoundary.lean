@@ -50,7 +50,7 @@ theorem positive (j : F) (z : Disk 2) (hz : ‖z.val‖ < 1) :
     exact ⟨(P.grid j).next i, show 0 < x.val _ by linarith⟩
   rcases halves r with ⟨u, rfl⟩|⟨u, rfl⟩
   · rw [d.inner]
-    rcases u.2.1.eq_or_lt with h|h
+    rcases u.property.1.eq_or_lt with h|h
     · left
       change 0 < (P.core j i u s).val (P.center j)
       rw [P.core_center, ite_eq_left rfl, ← h, sub_zero]

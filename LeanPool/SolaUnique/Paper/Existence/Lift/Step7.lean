@@ -353,7 +353,7 @@ private theorem load_limit (hp : 1 < p)
     (Lp.memLp (R t).grad).eLpNorm_ne_top) hle).trans ?_
   rw [ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.coe_toReal, NNReal.coe_natCast,
     ← Lp.norm_def]
-  exact mul_le_mul_of_nonneg_left (WithLp.norm_snd_le _ (R t).1) (by positivity)
+  exact mul_le_mul_of_nonneg_left (WithLp.norm_snd_le _ (R t).val) (by positivity)
 
 private theorem mass_id
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))

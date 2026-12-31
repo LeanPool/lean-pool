@@ -160,13 +160,6 @@ theorem localized_gradient_source_data_of_sws
   have hφtime : ContDiff ℝ (⊤ : ℕ∞)
       (fun z : Vec3 × ℝ => timePartial φ z) :=
     timePartial_contDiff_full hφd
-  have hφtime_c : HasCompactSupport
-      (fun z : Vec3 × ℝ => timePartial φ z) := by
-    apply HasCompactSupport.of_support_subset_isCompact hφc.isCompact
-    intro z hz
-    by_contra hnot
-    apply hz
-    exact timePartial_zero_of_not_mem_tsupport_public hφd hnot
   have hφtime_ts : tsupport (fun z : Vec3 × ℝ => timePartial φ z) ⊆
       tsupport φ := by
     apply closure_minimal
@@ -175,16 +168,12 @@ theorem localized_gradient_source_data_of_sws
       apply hz
       exact timePartial_zero_of_not_mem_tsupport_public hφd hnot
     · exact isClosed_tsupport φ
+  have hφtime_c : HasCompactSupport
+      (fun z : Vec3 × ℝ => timePartial φ z) :=
+    hφc.isCompact.of_isClosed_subset (isClosed_tsupport _) hφtime_ts
   have hφsp (j : Fin 3) : ContDiff ℝ (⊤ : ℕ∞)
       (fun z : Vec3 × ℝ => spatialPartial φ j z) :=
     spatialPartial_contDiff hφd j
-  have hφsp_c (j : Fin 3) : HasCompactSupport
-      (fun z : Vec3 × ℝ => spatialPartial φ j z) := by
-    apply HasCompactSupport.of_support_subset_isCompact hφc.isCompact
-    intro z hz
-    by_contra hnot
-    apply hz
-    exact spatialPartial_zero_of_not_mem_tsupport_public hφd hnot j
   have hφsp_ts (j : Fin 3) :
       tsupport (fun z : Vec3 × ℝ => spatialPartial φ j z) ⊆ tsupport φ := by
     apply closure_minimal
@@ -193,21 +182,15 @@ theorem localized_gradient_source_data_of_sws
       apply hz
       exact spatialPartial_zero_of_not_mem_tsupport_public hφd hnot j
     · exact isClosed_tsupport φ
+  have hφsp_c (j : Fin 3) : HasCompactSupport
+      (fun z : Vec3 × ℝ => spatialPartial φ j z) :=
+    hφc.isCompact.of_isClosed_subset (isClosed_tsupport _) (hφsp_ts j)
   let lapφ : Vec3 × ℝ → ℝ := fun z =>
     ∑ j : Fin 3, spatialSecondPartial
       (show ParabolicPoint → ℝ from φ) j j z
   have hlap : ContDiff ℝ (⊤ : ℕ∞) lapφ := by
     dsimp [lapφ]
     exact ContDiff.sum (fun j _ => spatialSecondPartial_contDiff_full hφd j j)
-  have hlap_c : HasCompactSupport lapφ := by
-    apply HasCompactSupport.of_support_subset_isCompact hφc.isCompact
-    intro z hz
-    by_contra hnot
-    apply hz
-    dsimp [lapφ]
-    apply Finset.sum_eq_zero
-    intro j hj
-    exact spatialSecondPartial_zero_of_not_mem_tsupport_public hφd hnot j j
   have hlap_ts : tsupport lapφ ⊆ tsupport φ := by
     apply closure_minimal
     · intro z hz
@@ -218,6 +201,8 @@ theorem localized_gradient_source_data_of_sws
       intro j hj
       exact spatialSecondPartial_zero_of_not_mem_tsupport_public hφd hnot j j
     · exact isClosed_tsupport φ
+  have hlap_c : HasCompactSupport lapφ :=
+    hφc.isCompact.of_isClosed_subset (isClosed_tsupport _) hlap_ts
   have hbox_factor {a : ParabolicPoint → ℝ}
       (ha : Integrable a μ) {b : Vec3 × ℝ → ℝ}
       (hbc : HasCompactSupport b) (hbs : tsupport b ⊆ tsupport φ)

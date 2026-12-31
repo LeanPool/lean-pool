@@ -63,7 +63,7 @@ variable {R S : Read L A} {p q : ProbeRequest L X} {x x' : W.Val X}
 
 /-- A world sees a reading when its assignment satisfies the reading’s semantics. -/
 @[no_expose] def World.Sees (W : World L) (R : Read L A) (x : W.Val X) : Prop :=
-  R.1 W x
+  R.val W x
 
 namespace Read
 
@@ -73,10 +73,10 @@ namespace Read
 
 /-- Choose a request whose semantics give this reading. -/
 @[no_expose] def rep (R : Read L A) : ProbeRequest L X :=
-  R.2.choose
+  R.property.choose
 
 @[simp] theorem mk_rep (R : Read L A) : mk A R.rep = R :=
-  Subtype.ext R.2.choose_spec
+  Subtype.ext R.property.choose_spec
 
 @[elab_as_elim, cases_eliminator] theorem ind {M : Read L A → Prop}
     (R : Read L A) (mk : ∀ p, M (mk A p)) : M R := by

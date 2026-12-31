@@ -98,20 +98,20 @@ theorem persist {V A : Set ℂ} {H : ℂ → ℂ → ℂ} {p : ℂ → ℂ} (hW 
       · rintro ⟨⟨c, a⟩, e, rfl⟩
         refine ⟨c, ?_, e⟩
         by_contra hc
-        exact hf c (by rw [hV.frontier_eq]; exact ⟨c.2, hc⟩) a a.2 e
+        exact hf c (by rw [hV.frontier_eq]; exact ⟨c.property, hc⟩) a a.property e
     rw [e]
     refine isClosedMap_snd_of_compactSpace _ (isClosed_eq ?_ ?_)
     · exact
         hp.continuousOn.comp_continuous (f := fun x : closure V × A => (x.1 : ℂ))
-          (by fun_prop) fun x => hVW x.1.2
+          (by fun_prop) fun x => hVW x.1.property
     · exact
         hHc.comp_continuous (f := fun x : closure V × A => ((x.1 : ℂ), (x.2 : ℂ)))
-          (by fun_prop) fun x => ⟨hVW x.1.2, mem_univ _⟩
+          (by fun_prop) fun x => ⟨hVW x.1.property, mem_univ _⟩
   · rintro ⟨a, ha⟩ ⟨c, hc, e⟩
     obtain ⟨r, hr, hrV⟩ := Metric.isOpen_iff.1 hV c hc
     have hd : ∀ a, DifferentiableOn ℂ (fun c => p c - H c a) W := fun a => hp.sub (hH a)
     refine
-      continuous_subtype_val.continuousAt.eventually (p := fun b : ℂ =>
+      continuous_subtypeVal.continuousAt.eventually (p := fun b : ℂ =>
         ∃ c ∈ V, p c = H c b) ?_
     have h3 :=
       HC.hurwitz (l := 𝓝 a) (F := fun b c => p c - H c b) (g := fun c => p c - H c a) (t₀ :=

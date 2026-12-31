@@ -44,10 +44,11 @@ private lemma eventually_entry_bound {d : ℕ} (M : Matrix (Fin d) (Fin d) ℂ)
   have hrad : spectralRadius ℂ M < 1 := by
     rcases (spectrum ℂ M).eq_empty_or_nonempty with h | h
     · simp [spectralRadius_eq_of_unital, h]
-    · obtain ⟨z, hz, hzr⟩ := spectrum.exists_nnNorm_eq_spectralRadius_of_nonempty h
+    · obtain ⟨z, hz, hzr⟩ := exists_eNorm_spectrum_eq_spectralRadius_of_nonempty h
       rw [← hzr]
       have hz1 : ‖z‖ < 1 := hM z hz
-      exact_mod_cast hz1
+      rw [← ofReal_norm, ← ENNReal.ofReal_one]
+      exact (ENNReal.ofReal_lt_ofReal_iff zero_lt_one).2 hz1
   have hfinite : spectralRadius ℂ M ≠ ⊤ := (hrad.trans_le le_top).ne
   have hreal : (spectralRadius ℂ M).toReal < 1 := by
     simpa using (ENNReal.toReal_lt_toReal hfinite ENNReal.one_ne_top).2 hrad

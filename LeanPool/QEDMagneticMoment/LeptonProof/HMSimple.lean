@@ -50,7 +50,7 @@ theorem sameCycle_of_mem_orbitList {α : Type*} {σ : Equiv.Perm α} {x y : α} 
 
 /-- The vertex `t` reaches an external field within `6` steps of `σ`. -/
 def OpenB (C : Contraction nf nA κ) (t : Wick.FermionVertex κ) : Prop :=
-  ∃ y ∈ orbitList C.1.1 (.inr t) 7, y.isLeft = true
+  ∃ y ∈ orbitList C.val.1 (.inr t) 7, y.isLeft = true
 
 instance (C : Contraction nf nA κ) (t : Wick.FermionVertex κ) : Decidable (OpenB C t) := by
   unfold OpenB; infer_instance
@@ -66,8 +66,8 @@ theorem onOpen_of_openB {C : Contraction nf nA κ} {t : Wick.FermionVertex κ} (
 vertex and reaches, within `6` steps, every other such vertex. -/
 def SimpleB (C : Contraction nf nA κ) : Prop :=
   ∀ t : Wick.FermionVertex κ, OpenB C t ∨
-    (κ t.1 = .gauge ∧ ∀ s : Wick.FermionVertex κ, OpenB C s ∨
-      (Sum.inr s : Fin nf ⊕ Wick.FermionVertex κ) ∈ orbitList C.1.1 (.inr t) 7)
+    (κ t.val = .gauge ∧ ∀ s : Wick.FermionVertex κ, OpenB C s ∨
+      (Sum.inr s : Fin nf ⊕ Wick.FermionVertex κ) ∈ orbitList C.val.1 (.inr t) 7)
 
 instance (C : Contraction nf nA κ) : Decidable (SimpleB C) := by
   unfold SimpleB; infer_instance
@@ -87,7 +87,7 @@ theorem isSimple_of_simpleB {C : Contraction nf nA κ} (h : SimpleB C) : IsSimpl
 
 open QED.TwoLoop.Enumeration in
 theorem relabel_fst_eq (π : Equiv.Perm (Fin N)) (C : Contraction nf nA (gauges N)) :
-    (relabel π C).1.1 = (extF π : Equiv.Perm _) * C.1.1 * (extF π : Equiv.Perm _)⁻¹ :=
+    (relabel π C).val.1 = (extF π : Equiv.Perm _) * C.val.1 * (extF π : Equiv.Perm _)⁻¹ :=
   Equiv.ext fun _ => rfl
 
 open QED.TwoLoop.Enumeration in

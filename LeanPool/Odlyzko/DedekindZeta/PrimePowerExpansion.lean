@@ -294,7 +294,7 @@ theorem primePowerLogTerm_eq_log_mul_cexp_neg
   have hqC : (primeIdealNorm K P : ℂ) ≠ 0 := by
     exact_mod_cast (Nat.zero_lt_of_lt (one_lt_primeIdealNorm K P)).ne'
   rw [primePowerLogTerm, inverseNormPower,
-    Complex.cpow_def_of_ne_zero hqC, ← Complex.exp_nat_mul]
+    Complex.cpow_def_of_ne_zero hqC, ← Complex.exp_natCast_mul]
   rw [Complex.ofReal_log hq]
   push_cast
   ring_nf

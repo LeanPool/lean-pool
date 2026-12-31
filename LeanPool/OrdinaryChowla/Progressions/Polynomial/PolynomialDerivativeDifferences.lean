@@ -262,7 +262,7 @@ theorem polynomialRationalGrid_add_sub {σ ι L : Type*} [LieRing L] [LieAlgebra
     (coefficients ((a.coord : VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L)) +
       (b.coord : VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L)) -
       (c.coord : VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L))) z.1) z.2
-  simp only [Int.cast_add, Int.cast_sub, map_sub, map_add, Finsupp.add_apply, Finsupp.sub_apply]
+  simp only [Int.cast_add, Int.cast_sub, map_sub, map_add, add_apply, sub_apply]
   rw [hA, hB, hC]
   ring
 
@@ -404,7 +404,7 @@ theorem polynomialSlowBound_add_sub {σ ι L : Type*} [LieRing L] [LieAlgebra �
     ((a.coord : VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L)) +
       (b.coord : VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L)) -
       (c.coord : VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L))) α) i| ≤ _
-  simp only [map_sub, map_add, Finsupp.add_apply, Finsupp.sub_apply]
+  simp only [map_sub, map_add, add_apply, sub_apply]
   apply (abs_sub _ _).trans
   apply (add_le_add (abs_add_le _ _) (le_refl _)).trans
   apply (add_le_add (add_le_add (ha α i) (hb α i)) (hc α i)).trans
@@ -494,7 +494,7 @@ theorem polynomialSlowBound_sub (b : Basis ι ℚ L) (w : σ → ℕ) (T : σ �
   change |(b.baseChange ℝ).repr (coefficients
     ((a.coord : VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L)) -
       (c.coord : VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L))) α) i| ≤ _
-  simp only [map_sub, Finsupp.sub_apply]
+  simp only [map_sub, sub_apply]
   exact (abs_sub _ _).trans ((add_le_add (ha α i) (hc α i)).trans_eq (add_div M N _).symm)
 
 theorem polynomialRationalGrid_sub (b : Basis ι ℚ L) (w : σ → ℕ) (l : ℕ)
@@ -514,7 +514,7 @@ theorem polynomialRationalGrid_sub (b : Basis ι ℚ L) (w : σ → ℕ) (l : �
   change ((za z - zc z : ℤ) : ℝ) = (l : ℝ) * (b.baseChange ℝ).repr
     (coefficients ((a.coord : VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L)) -
       (c.coord : VectorPolynomial σ ℚ (ℝ ⊗[ℚ] L))) z.1) z.2
-  simp only [Int.cast_sub, map_sub, Finsupp.sub_apply, mul_sub, hA, hC]
+  simp only [Int.cast_sub, map_sub, sub_apply, mul_sub, hA, hC]
 
 theorem polynomial_common_derivative_difference [Fintype σ]
     (b : Basis ι ℚ L) (T : σ → ℝ) (M N : ℝ) (l : ℕ)

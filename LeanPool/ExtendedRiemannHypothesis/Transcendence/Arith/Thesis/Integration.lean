@@ -108,7 +108,7 @@ lemma Projective.integral [Countable ι] (h : Projective μ ν)
       exact (integral_fintype_prod_eq_prod fun (i : S) x => ‖f i x‖).trans
         (S.prod_attach fun i => ∫ x, ‖f i x‖ ∂ν i)
   have hc : AECover μ atTop RProd.slice :=
-    ⟨.of_forall fun x => eventually_outside x.2, h.slice⟩
+    ⟨.of_forall fun x => eventually_outside x.property, h.slice⟩
   have hfi : Integrable F μ := by
     obtain ⟨I, hI⟩ := hp
     refine hc.integrable_of_integral_norm_tendsto I (fun S => ?_) ?_

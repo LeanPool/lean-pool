@@ -539,7 +539,7 @@ theorem offer_bound (P : A → (S → Y → Bool) → K) (m : ℕ) (t : A → �
   rw [offer, Binary.tensor_of_join, Binary.tensor_of_batch, Binary.tensor_of_product,
     Fintype.prod_sigma]
   simp only [prod_const, card_univ, Fintype.card_fin, mul_one]
-  exact mul_le_mul_left (pow_le_pow_left' selector_bound m) _
+  exact mul_le_mul_left (pow_le_pow_left selector_bound m) _
 
 variable {m z n : ℕ} (hn : n = m * z)
 

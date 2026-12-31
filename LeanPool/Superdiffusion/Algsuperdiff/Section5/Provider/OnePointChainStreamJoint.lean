@@ -110,7 +110,7 @@ theorem one_step_laplace_on_good_cube_stream_image (d : ℕ) (hdim : 2 ≤ d)
       ∀ ep : ℝ, ep ∈ Set.Ioc (0 : ℝ) (1 / 4) → ep ≤ c →
       ∀ n : ℤ,
       ∀ (y : Vec d) (i : Fin d),
-      ∀ omega : Field.FullSample d M.gamma, omega.1 ∈ qEvent M Creg Cev n y ep →
+      ∀ omega : Field.FullSample d M.gamma, omega.val ∈ qEvent M Creg Cev n y ep →
       ∀ (alpha : Type) [MetricSpace alpha] [CompleteSpace alpha] [MeasurableSpace alpha]
         [BorelSpace alpha] [SecondCountableTopology alpha] [Nonempty alpha]
         [LocallyCompactSpace alpha]
@@ -180,7 +180,7 @@ theorem one_step_laplace_step_of_good_sites_stream_image (d : ℕ) (hdim : 2 ≤
       ∀ (omega : Field.FullSample d M.gamma) (i : Fin d) (r : ℕ)
         (sites : Fin r ↪ Section5.Percolation.Site d),
         (∀ j : Fin r,
-          omega.1 ∈ qEvent M Creg Cev n (rescaledLatticePoint n (sites j)) ep) →
+          omega.val ∈ qEvent M Creg Cev n (rescaledLatticePoint n (sites j)) ep) →
       ∀ (alpha : Type) [MetricSpace alpha] [CompleteSpace alpha] [MeasurableSpace alpha]
         [BorelSpace alpha] [SecondCountableTopology alpha] [Nonempty alpha]
         [LocallyCompactSpace alpha]
@@ -226,7 +226,7 @@ theorem one_step_laplace_hone_of_good_sites_stream_image (d : ℕ) (hdim : 2 ≤
       ∀ (omega : Field.FullSample d M.gamma) (i : Fin d) (r : ℕ)
         (sites : Fin r ↪ Section5.Percolation.Site d),
         (∀ j : Fin r,
-          omega.1 ∈ qEvent M Creg Cev n (rescaledLatticePoint n (sites j)) ep) →
+          omega.val ∈ qEvent M Creg Cev n (rescaledLatticePoint n (sites j)) ep) →
       ∀ (alpha : Type) [MetricSpace alpha] [CompleteSpace alpha] [MeasurableSpace alpha]
         [BorelSpace alpha] [SecondCountableTopology alpha] [Nonempty alpha]
         [LocallyCompactSpace alpha]

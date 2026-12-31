@@ -233,8 +233,7 @@ theorem smallTimeOriginBound_of (hC6 : BlockMomentsBound) (hQ : TiltedRatioBound
     have hprod := mul_pos hinvPos (by linarith : 0 < 1 - ρ₀⁻¹)
     nlinarith [hprod]
   let Hgap := 4 * (Real.log 2 + |Cgap| + 1)
-  let δ₀ := min (ρ₀⁻¹ ^ 2)
-    (min (Real.exp (-(4 * (J₀ : ℝ) * Real.log ρ₀)))
+  let δ₀ := min (ρ₀⁻¹ ^ 2) (min (Real.exp (-(4 * (J₀ : ℝ) * Real.log ρ₀)))
       (min (Real.exp (-Hgap)) (1 / 4)))
   let CperiodAbs := |Cperiod|
   let CgapAbs := |Cgap|
@@ -312,8 +311,7 @@ theorem smallTimeOriginBound_of (hC6 : BlockMomentsBound) (hQ : TiltedRatioBound
     (by exact_mod_cast ((Nat.le_max_left ⌈γ⌉₊ ⌈2 / q⌉₊).trans hNlarge))
   obtain ⟨hnle, hnOne, hratioN⟩ := small_time_rounded_clock hδ
     (hδle.trans hδ₀leQuarter) ((Nat.le_max_right ⌈γ⌉₊ ⌈2 / q⌉₊).trans hNlarge)
-  have hgapQuarter := renewalGap_small_time_lower hδ hδlt hHgap hnOne hratioN
-    (hGapN ϑ hϑ n hnle)
+  have hgapQuarter := renewalGap_small_time_lower hδ hδlt hHgap hnOne hratioN (hGapN ϑ hϑ n hnle)
   have hgapPos : 0 < renewalGap (criticalBeta ϑ N) n :=
     lt_of_lt_of_le (by positivity : 0 < H / 4) hgapQuarter
   let M := fun a : ℕ =>
@@ -338,19 +336,16 @@ theorem smallTimeOriginBound_of (hC6 : BlockMomentsBound) (hQ : TiltedRatioBound
     simpa [M, I] using hGridLog
   have hKminusb' : (K : ℝ) - b = (J : ℝ) := hKminusb
   rw [hKminusb'] at hGridLog'
-  have hJpowPos : 0 < (J : ℝ) ^ ((1 : ℝ) / 4) :=
-    Real.rpow_pos_of_pos hJpos _
+  have hJpowPos : 0 < (J : ℝ) ^ ((1 : ℝ) / 4) := Real.rpow_pos_of_pos hJpos _
   have hGridLogAbs : Real.log (M (blockTime N γ j) / I (blockTime N γ j)) ≤
       |Cgrid| / (J : ℝ) ^ ((1 : ℝ) / 4) :=
     hGridLog'.trans (div_le_div_of_nonneg_right (le_abs_self Cgrid) hJpowPos.le)
   let ε := |Cgrid| / (J : ℝ) ^ ((1 : ℝ) / 4)
   have hεnonneg : 0 ≤ ε := by dsimp [ε]; positivity
   have hGridMomentOne : 1 ≤ M (blockTime N γ j) := by
-    simpa [M] using smoothedP2Plane_secondMoment_ge_one
-      (criticalBeta ϑ N) (blockTime N γ j) n
+    simpa [M] using smoothedP2Plane_secondMoment_ge_one (criticalBeta ϑ N) (blockTime N γ j) n
   have hGridInverseOne : 1 ≤ I (blockTime N γ j) := by
-    simpa [I] using one_le_integral_inv_smoothedP2Plane
-      (criticalBeta ϑ N) (blockTime N γ j) n 0
+    simpa [I] using one_le_integral_inv_smoothedP2Plane (criticalBeta ϑ N) (blockTime N γ j) n 0
   have hGridRatioPos : 0 < M (blockTime N γ j) / I (blockTime N γ j) :=
     div_pos (lt_of_lt_of_le zero_lt_one hGridMomentOne)
       (lt_of_lt_of_le zero_lt_one hGridInverseOne)

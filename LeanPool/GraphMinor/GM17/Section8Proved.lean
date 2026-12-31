@@ -210,8 +210,8 @@ theorem theorem_8_3_proof
     ∃ Δ : Set π.S, IsClosedDisc Δ ∧ F ⊆ discBd Δ ∧ discBd Δ ⊆ F ∪ bd π.S ∧
       Δ ∩ π.Γ.N ⊆ F ∧ {c ∈ π.Γ.C | c ⊆ Δ}.ncard = 1 := by
   rcases hL with ⟨f⟩
-  let n₁ : π.S := (f 0).1
-  let n₂ : π.S := (f 1).1
+  let n₁ : π.S := (f 0).val
+  let n₂ : π.S := (f 1).val
   have hF : IsLineWithEnds F n₁ n₂ := ⟨f, rfl, rfl⟩
   have hne : n₁ ≠ n₂ := ne_of_isLineWithEnds hF
   have hends_sub_bd : ({n₁, n₂} : Set π.S) ⊆ F ∩ bd π.S := by
@@ -365,7 +365,7 @@ private theorem exists_truer_of_isolated_internal_node
     simp only [hΓ'_C, hcw]
   have hπ'_truer : π'.IsTruer π := by
     refine ⟨⟨4, by omega⟩, fun i hi => ?_, ?_⟩
-    · have hi4 : i.1 < 4 := hi
+    · have hi4 : i.val < 4 := hi
       simp only [Portrayal.truth, π', hi4, ↓reduceIte, hΓ'_C]
     · simp only [Portrayal.truth, π']
       have hssub : N' \ bd π.S ⊂ π.Γ.N \ bd π.S :=
@@ -702,10 +702,10 @@ private theorem removing_internal_cell_makes_portrayal_truer
     π'.IsTruer π := by
   have hcard_le3 : (tilde c₁).ncard ≤ 3 := π.Γ.ncard_tilde_cell_le hc₁
   let k₀ : Fin 6 := ⟨3 - (tilde c₁).ncard, by omega⟩
-  have hk₀_lt4 : k₀.1 < 4 := by dsimp [k₀]; omega
+  have hk₀_lt4 : k₀.val < 4 := by dsimp [k₀]; omega
   refine ⟨k₀, fun i hi => ?_, ?_⟩
-  · have hi_lt : i.1 < 3 - (tilde c₁).ncard := hi
-    have hi4 : i.1 < 4 := by omega
+  · have hi_lt : i.val < 3 - (tilde c₁).ncard := hi
+    have hi4 : i.val < 4 := by omega
     rw [htruth i hi4]
     simp only [Portrayal.truth, hi4, ↓reduceIte]
     congr 1; ext d
@@ -714,10 +714,10 @@ private theorem removing_internal_cell_makes_portrayal_truer
       fun ⟨hd, hint_d, hcard_d⟩ => ⟨⟨hd, fun hEq => by subst hEq; omega⟩, hint_d, hcard_d⟩⟩
   · rw [htruth k₀ hk₀_lt4]
     simp only [Portrayal.truth, hk₀_lt4, ↓reduceIte]
-    have hssub : {c ∈ π.Γ.C \ {c₁} | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - k₀.1} ⊂
-        {c ∈ π.Γ.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - k₀.1} := by
+    have hssub : {c ∈ π.Γ.C \ {c₁} | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - k₀.val} ⊂
+        {c ∈ π.Γ.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - k₀.val} := by
       refine ⟨fun d hd => ⟨hd.1.1, hd.2⟩, fun h => ?_⟩
-      have hc₁_mem : c₁ ∈ {c ∈ π.Γ.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - k₀.1} :=
+      have hc₁_mem : c₁ ∈ {c ∈ π.Γ.C | ¬ (c ∩ bd π.S).Nonempty ∧ (tilde c).ncard = 3 - k₀.val} :=
         ⟨hc₁, hint₁, by dsimp [k₀]; omega⟩
       exact (h hc₁_mem).1.2 rfl
     exact ncard_lt_ncard hssub (π.Γ.finite_cells.subset fun _ h => h.1)
@@ -868,7 +868,7 @@ private theorem exists_truer_of_internal_tilde_subset
         have hd_ne₁ : d ≠ c₁ := fun h => he_not (Or.inl (h ▸ hed))
         have hd_ne₂ : d ≠ c₂ := fun h => he_not (Or.inr (h ▸ hed))
         have hvd : v ∈ (π.cellGraph d).vertexSet := by
-          have hends := (π.cellGraph_le d hd_C).3 e hed
+          have hends := (π.cellGraph_le d hd_C).ends_eq e hed
           exact (π.cellGraph d).vertex_mem_of_inc
             (by change v ∈ (π.cellGraph d).ends e; rw [← hends]; exact hinc)
         rcases hv_union with hvc₁ | hvc₂
@@ -1091,13 +1091,13 @@ theorem theorem_8_7_proof
     let j : Fin k := cyclicPred hk_pos i
     have hij_ne : i ≠ j := by
       intro hEq
-      have hval : i.1 = (i.1 + k - 1) % k := congrArg Fin.val hEq
-      have hi_lt : i.1 < k := i.2
-      by_cases hi0 : i.1 = 0
+      have hval : i.val = (i.val + k - 1) % k := congrArg Fin.val hEq
+      have hi_lt : i.val < k := i.isLt
+      by_cases hi0 : i.val = 0
       · rw [hi0, Nat.zero_add, Nat.mod_eq_of_lt (by omega)] at hval
         omega
-      · have hmod : (i.1 + k - 1) % k = i.1 - 1 := by
-          rw [show i.1 + k - 1 = (i.1 - 1) + k by omega, Nat.add_mod_right,
+      · have hmod : (i.val + k - 1) % k = i.val - 1 := by
+          rw [show i.val + k - 1 = (i.val - 1) + k by omega, Nat.add_mod_right,
             Nat.mod_eq_of_lt (by omega)]
         omega
     let b₁ := E.cell i
@@ -1112,14 +1112,14 @@ theorem theorem_8_7_proof
     have hb₂_bd : (b₂ ∩ bd π.S).Nonempty := hb₂_mem.2.mono (inter_subset_inter_right _ hΘ_sub_bd)
     have hn_b₁ : E.node i ∈ tilde b₁ := by
       rw [E.cell_tilde i]; exact Or.inl rfl
-    have hj_succ : (⟨(j.1 + 1) % k, Nat.mod_lt _ hk_pos⟩ : Fin k) = i := by
+    have hj_succ : (⟨(j.val + 1) % k, Nat.mod_lt _ hk_pos⟩ : Fin k) = i := by
       apply Fin.ext
       dsimp [j, cyclicPred]
-      have hi_lt : i.1 < k := i.2
-      by_cases hi0 : i.1 = 0
+      have hi_lt : i.val < k := i.isLt
+      by_cases hi0 : i.val = 0
       · simp [hi0, Nat.sub_add_cancel hk_pos]
-      · have hmod : (i.1 + k - 1) % k = i.1 - 1 := by
-          rw [show i.1 + k - 1 = (i.1 - 1) + k by omega, Nat.add_mod_right,
+      · have hmod : (i.val + k - 1) % k = i.val - 1 := by
+          rw [show i.val + k - 1 = (i.val - 1) + k by omega, Nat.add_mod_right,
             Nat.mod_eq_of_lt (by omega)]
         rw [hmod, Nat.sub_add_cancel (by omega), Nat.mod_eq_of_lt hi_lt]
     have hn_b₂ : E.node i ∈ tilde b₂ := by
@@ -1133,12 +1133,12 @@ theorem theorem_8_7_proof
     have hc₁_ne_c₂ : c₁ ≠ c₂ := by
       intro hEq
       subst hEq
-      let i' : Fin k := ⟨(i.1 + 1) % k, Nat.mod_lt _ hk_pos⟩
+      let i' : Fin k := ⟨(i.val + 1) % k, Nat.mod_lt _ hk_pos⟩
       have hi'_ne_i : i' ≠ i := by
         intro h
-        have hval : (i.1 + 1) % k = i.1 := congrArg Fin.val h
-        have hi_lt : i.1 < k := i.2
-        by_cases hlast : i.1 + 1 = k
+        have hval : (i.val + 1) % k = i.val := congrArg Fin.val h
+        have hi_lt : i.val < k := i.isLt
+        by_cases hlast : i.val + 1 = k
         · rw [hlast, Nat.mod_self] at hval; omega
         · rw [Nat.mod_eq_of_lt (by omega)] at hval; omega
       have hi'_ne_j : i' ≠ j := by

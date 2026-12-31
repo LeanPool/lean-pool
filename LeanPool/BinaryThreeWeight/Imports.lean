@@ -113,6 +113,7 @@ public import LeanPool.BinaryThreeWeight.LimitLayer
 public import LeanPool.BinaryThreeWeight.Maximum
 public import LeanPool.BinaryThreeWeight.ModelBasis
 public import LeanPool.BinaryThreeWeight.Moments
+public import LeanPool.BinaryThreeWeight.Motion
 public import LeanPool.BinaryThreeWeight.NormalForm
 public import LeanPool.BinaryThreeWeight.OriginFour
 public import LeanPool.BinaryThreeWeight.OriginTwo

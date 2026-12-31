@@ -119,7 +119,7 @@ theorem pb_mem_beardG {A : Finset Γ} {x : Ω → L} {i : ℕ} {g : G} :
         ∀ u ∈ (beard φ A x i).1, x (g • u) = x u := by
   constructor
   · rintro ⟨h, hh, rfl⟩
-    exact ⟨h.2, (pb_mem_beard φ A x i h).1 hh⟩
+    exact ⟨h.property, (pb_mem_beard φ A x i h).1 hh⟩
   · rintro ⟨hA, hrest⟩
     exact ⟨⟨g, hA⟩, (pb_mem_beard φ A x i ⟨g, hA⟩).2 hrest, rfl⟩
 

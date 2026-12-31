@@ -80,8 +80,8 @@ private lemma exists_alt_ne_zero {C : Set E} (h2 : Module.finrank ℝ (vectorSpa
     have := LinearMap.congr_fun h (b j)
     simp only [LinearMap.comp_apply, Submodule.subtype_apply, Module.Basis.coord_apply,
       Module.Basis.repr_self, Finsupp.single_apply] at this
-    rw [this]
-  refine ⟨A, fun u ↦ by simp [A]; ring, b 0, (b 0).2, b 1, (b 1).2, ?_⟩
+    simp only [this, eq_comm]
+  refine ⟨A, fun u ↦ by simp [A]; ring, b 0, (b 0).property, b 1, (b 1).property, ?_⟩
   have h₁₀ := hb φ₁ 0 0 hφ₁
   have h₁₁ := hb φ₁ 0 1 hφ₁
   have h₂₀ := hb φ₂ 1 0 hφ₂
@@ -173,7 +173,7 @@ private theorem finrank_vectorSpan_inter_hyperplane (hX : PolytopeSet X)
   rw [Face.rank_eq_finrank_vectorSpan_add_one T ⟨x, hx.1⟩] at hrank
   change T'.rank + 1 = Module.finrank ℝ (vectorSpan ℝ X) + 1 at hrank
   have hne : (X ∩ {z | g z = δ}).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro h
     rw [(Face.rank_eq_zero_iff T').2 h] at hrank
     omega

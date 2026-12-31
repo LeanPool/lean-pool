@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Airy wave packets with a stationary center on a cubic lattice
+  description: "One explicit positive-frequency packet of the free transverse centered update on the infinite cubic lattice has an exactly stationary intensity center. The maxima on a fixed axial detector scan have positive second difference at three equally spaced native ticks. The proof derives the parabolic Airy comparison and bounds native phase, aperture, and cutoff errors."
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 81Q05
+  - 39A14
+sources:
+- title: Nonspreading wave packets
+  id: https://doi.org/10.1119/1.11855
+  relationship: other
+  note: Berry and Balazs derive the Airy free-packet comparison.
+- title: LeanAiryDerivation
+  id: https://github.com/gpartin/LeanAiryDerivation/tree/fc6ebb883a2912835c0bf1161ee4070dd4468fab
+  relationship: other
+  note: The source revision of the Lean Pool port.
+related_formalizations:
+- name: gpartin/LeanAiryDerivation
+  id: https://github.com/gpartin/LeanAiryDerivation/tree/fc6ebb883a2912835c0bf1161ee4070dd4468fab
+  relationship: adapts
+  note: The port imports the accepted cubic-lattice Ehrenfest project for native evolution and the exact center.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19Airy.freeTruncation_airy_error
+  - declaration: C19Airy.witness_cutoff_match
+  - declaration: C19Airy.explicit_witness
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the project card.

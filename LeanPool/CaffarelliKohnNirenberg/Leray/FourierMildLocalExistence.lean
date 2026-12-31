@@ -43,7 +43,7 @@ def IsRegularizedMildTrajectory (ρ : RegMollifierProfile) (ε : ℝ)
     u t = regularizedMildRightHandSide b
       (fun s => if hs : s ∈ RegularizedMildTimeInterval T then
         regularizedMildTensor ρ ε hε (u ⟨s, hs⟩) else 0)
-      t.1 t.2.1
+      t.val t.property.1
 
 /-- The continuous time space on the closed interval has the supremum norm
 used in the contraction argument. -/

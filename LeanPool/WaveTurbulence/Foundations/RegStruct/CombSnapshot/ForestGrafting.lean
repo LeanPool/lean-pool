@@ -26,17 +26,17 @@ variable {w : ℕ} (tree : Fin w → TTree)
 
 /-- Graft a rooted tree into one leaf slot of an ordered forest. -/
 @[expose] def graftLeafForest (ℓ : GLeaf tree) (s : TTree) : Fin w → TTree :=
-  Function.update tree ℓ.1.1 (replaceAt (tree ℓ.1.1) ℓ.1.2 s)
+  Function.update tree ℓ.val.1 (replaceAt (tree ℓ.val.1) ℓ.val.2 s)
 
 /-- Grafting at a leaf adds the inserted branching order. -/
 theorem graftLeafForest_order (ℓ : GLeaf tree) (s : TTree) :
     (∑ j, (graftLeafForest tree ℓ s j).order) = (∑ j, (tree j).order) + s.order := by
   have he : ∀ j, (graftLeafForest tree ℓ s j).order =
-      (tree j).order + if j = ℓ.1.1 then s.order else 0 := by
+      (tree j).order + if j = ℓ.val.1 then s.order else 0 := by
     intro j
-    by_cases hj : j = ℓ.1.1
+    by_cases hj : j = ℓ.val.1
     · subst j
-      rw [graftLeafForest, Function.update_self, order_graft_leaf ℓ.2]
+      rw [graftLeafForest, Function.update_self, order_graft_leaf ℓ.property]
       simp
     · rw [graftLeafForest, Function.update_of_ne hj]
       simp [hj]
@@ -45,17 +45,18 @@ theorem graftLeafForest_order (ℓ : GLeaf tree) (s : TTree) :
 
 /-- Every other old leaf survives the graft at the same global address. -/
 @[expose] def graftLeafForestOther (ℓ q : GLeaf tree) (hne : q ≠ ℓ) (s : TTree) :
-    GLeaf (graftLeafForest tree ℓ s) := ⟨q.1, by
-  by_cases hj : q.1.1 = ℓ.1.1
-  · rw [hj, graftLeafForest, Function.update_self, leaves_replaceAt_eq (subtree_of_mem_leaves ℓ.2)]
+    GLeaf (graftLeafForest tree ℓ s) := ⟨q.val, by
+  by_cases hj : q.val.1 = ℓ.val.1
+  · rw [hj, graftLeafForest, Function.update_self,
+        leaves_replaceAt_eq (subtree_of_mem_leaves ℓ.property)]
     apply Finset.mem_union_left
     apply Finset.mem_filter.mpr
-    refine ⟨by rw [← hj]; exact q.2, ?_⟩
+    refine ⟨by rw [← hj]; exact q.property, ?_⟩
     intro hp
     apply hne
     exact (GLeaf.eq_of_isDesc (a := ℓ) (ℓ := q) ⟨hj.symm, hp⟩).symm
   · rw [graftLeafForest, Function.update_of_ne hj]
-    exact q.2⟩
+    exact q.property⟩
 
 /-- Graft two trees into two distinct leaf slots, including slots in one tree. -/
 @[expose] def graftLeafPairForest (ℓ q : GLeaf tree) (hne : q ≠ ℓ) (s r : TTree) : Fin w → TTree :=

@@ -28,13 +28,13 @@ Constants: `ϰ > n - p` and `θ ∈ (0, 1/4)` depend only on `data = (n, p, ν, 
 first; the constant `c = c(data, q)` of (r2) is a function of `q` alone, chosen at the same place,
 before the setting, the point and the radius. "`m`-almost every `x₀ ∈ Q`" is almost every point
 for the total variation `m⁺ + m⁻`. Record radii are the indices `k` of `IsRecordRadius` (radius
-`R_k = θ^k R₀`), `m(B̄_r)` is `m⁺(B̄_r) - m⁻(B̄_r)` on relative closed balls, as there.
+`R_k = θ^k R₀`), `m(B‾_r)` is `m⁺(B‾_r) - m⁻(B‾_r)` on relative closed balls, as there.
 
-* (r1): the set of record indices is infinite and `R_k^{-ϰ} m(B̄_{R_k}) → ∞` as `k → ∞` along it.
+* (r1): the set of record indices is infinite and `R_k^{-ϰ} m(B‾_{R_k}) → ∞` as `k → ∞` along it.
 * (r2): for every `1 < q < n/(n-1)`, for all sufficiently large record indices `k` (all
   sufficiently small record radii `r = R_k`), every `i` satisfies
-  `(⨍_{B_{2r}} |b(x, Dv_i)|^q)^{1/q} ≤ c(q) m(B̄_r) / r^{n-1}` (with the integrability of the
-  integrand), which is the bound on the maximum over `i`, and `m(B̄_{2r}) ≤ θ^{-ϰ} m(B̄_r)`. The
+  `(⨍_{B_{2r}} |b(x, Dv_i)|^q)^{1/q} ≤ c(q) m(B‾_r) / r^{n-1}` (with the integrability of the
+  integrand), which is the bound on the maximum over `i`, and `m(B‾_{2r}) ≤ θ^{-ϰ} m(B‾_r)`. The
   threshold is uniform in `i`, as in the source.
 -/
 
@@ -48,7 +48,7 @@ namespace PLaplace.Paper
 /-- `radilem`: under (L) with `m_{i,j} ≥ 0` and `m` carried by a polar
 set, there are `ϰ > n - p` and `θ ∈ (0, 1/4)` depending only on `data` such that, for `m`-a.e.
 `x₀` and every admissible `R₀`, (r1) there are infinitely many record radii, along which
-`r^{-ϰ} m(B̄_r(x₀)) → ∞`, and (r2) for every `1 < q < n/(n-1)` all sufficiently small record radii
+`r^{-ϰ} m(B‾_r(x₀)) → ∞`, and (r2) for every `1 < q < n/(n-1)` all sufficiently small record radii
 satisfy (eq:record-est) with a constant `c(data, q)`. -/
 theorem radilem (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn : p < n) (ν Λ : ℝ) :
     letI : Fact (1 ≤ p) := ⟨by linarith⟩

@@ -147,18 +147,18 @@ end Chebyshev
 
 private theorem exp_two_le_eight : exp 2 ≤ 8 := by
   have h := exp_one_lt_d9
-  have h2 : exp 2 = exp 1 ^ 2 := by rw [← exp_nat_mul]; norm_num
+  have h2 : exp 2 = exp 1 ^ 2 := by rw [← exp_natCast_mul]; norm_num
   rw [h2]
   nlinarith [exp_pos 1]
 
 private theorem exp_two_mul_le_two {x : ℝ} (hx : x ≤ 1 / 4) : exp (2 * x) ≤ 2 := by
   have h1 : exp (2 * x) ≤ exp (1 / 2) := exp_le_exp.2 (by linarith)
-  have h2 : exp (1 / 2) ^ 2 = exp 1 := by rw [← exp_nat_mul]; norm_num
+  have h2 : exp (1 / 2) ^ 2 = exp 1 := by rw [← exp_natCast_mul]; norm_num
   have h3 := exp_one_lt_d9
   nlinarith [exp_pos (1 / 2)]
 
 private theorem exp_two_mul_nat_le (j : ℕ) : exp (2 * j) ≤ 8 ^ j := by
-  rw [show 2 * (j : ℝ) = j * 2 by ring, exp_nat_mul]
+  rw [show 2 * (j : ℝ) = j * 2 by ring, exp_natCast_mul]
   exact pow_le_pow_left₀ (exp_pos _).le exp_two_le_eight j
 
 /-- `e^{2x} ≤ (144x)^j/j!` for `x ≥ 1` and `j = ⌈x⌉`. -/
@@ -218,7 +218,7 @@ private theorem exp_mul_pow_le_pow_div_factorial_two_mul {m : ℕ} (hm : 0 < m) 
   have hfact : ((2 * m)! : ℝ) ≤ (2 * m : ℝ) ^ (2 * m) := by
     exact_mod_cast Nat.factorial_le_pow (2 * m)
   have he : exp (2 * m) ≤ 3 ^ (2 * m) := by
-    rw [show 2 * (m : ℝ) = ((2 * m : ℕ) : ℝ) * 1 by push_cast; ring, exp_nat_mul]
+    rw [show 2 * (m : ℝ) = ((2 * m : ℕ) : ℝ) * 1 by push_cast; ring, exp_natCast_mul]
     exact pow_le_pow_left₀ (exp_pos _).le (exp_one_lt_d9.le.trans (by norm_num)) _
   rw [le_div_iff₀ (by positivity)]
   calc exp (2 * m) * (2 * x / m) ^ (2 * m) * (2 * m)! ≤
@@ -233,7 +233,7 @@ private theorem sq_le_mul_exp_two_mul {a c x : ℝ} (h : |a| ≤ c * exp x) :
     a ^ 2 ≤ c ^ 2 * exp (2 * x) :=
   calc a ^ 2 = |a| ^ 2 := (sq_abs a).symm
     _ ≤ (c * exp x) ^ 2 := pow_le_pow_left₀ (abs_nonneg a) h 2
-    _ = c ^ 2 * exp (2 * x) := by rw [mul_pow, ← exp_nat_mul]; norm_num
+    _ = c ^ 2 * exp (2 * x) := by rw [mul_pow, ← exp_natCast_mul]; norm_num
 
 /-- `e^{2x} ≤ 2 (1 + a)` for `0 ≤ x ≤ 1` when `a ≥ 3` as soon as `x ≥ 1/4`. -/
 private theorem exp_two_mul_le_two_mul_one_add {x a : ℝ} (hx : x ≤ 1) (ha0 : 0 ≤ a)
@@ -272,7 +272,7 @@ private theorem sq_eval_le_of_le_mul_sq {R : ℝ[X]} {m : ℕ} (hR : R.natDegree
     rw [div_pow, mul_pow, sq_abs, hL2]
     field_simp
     ring
-  have e2 : exp (m : ℝ) ^ 2 = exp (2 * m) := by rw [← exp_nat_mul]; norm_num
+  have e2 : exp (m : ℝ) ^ 2 = exp (2 * m) := by rw [← exp_natCast_mul]; norm_num
   have e3 : ((2 * |t| / L) ^ m) ^ 2 = ((2 * |t| / L) ^ 2) ^ m := by
     rw [← pow_mul, ← pow_mul, Nat.mul_comm m 2]
   calc R.eval t ^ 2 = |R.eval t| ^ 2 := (sq_abs _).symm
@@ -298,7 +298,7 @@ private theorem sq_eval_le_of_le_mul_abs {R : ℝ[X]} {m : ℕ} (hR : R.natDegre
   have e1 : 2 * |t| / L = 2 * (b * |t|) / m := by
     simp only [L]
     field_simp
-  have e2 : exp (m : ℝ) ^ 2 = exp (2 * m) := by rw [← exp_nat_mul]; norm_num
+  have e2 : exp (m : ℝ) ^ 2 = exp (2 * m) := by rw [← exp_natCast_mul]; norm_num
   have e3 : ((2 * |t| / L) ^ m) ^ 2 = (2 * |t| / L) ^ (2 * m) := by
     rw [← pow_mul, Nat.mul_comm m 2]
   calc R.eval t ^ 2 = |R.eval t| ^ 2 := (sq_abs _).symm

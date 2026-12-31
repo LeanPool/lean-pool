@@ -105,10 +105,10 @@ theorem algebraMap_quadraticNormFiberOrbit_secondCoordinate_eq_scaledTwistedTrac
         (quadraticNormFiberPoint p t ht ht0 w
           (quadraticNormFiberMulNormOne p
             (quadraticFiberProductUnit p t ht ht0) s h)).u2 =
-      (s.1 : quadraticFiniteField p) *
+      (s.val : quadraticFiniteField p) *
         twistedUnitTrace
           (splitFiberProduct (w : (quadraticFiniteField p)ˣ) /
-            (s.1 : quadraticFiniteField p) ^ 2)
+            (s.val : quadraticFiniteField p) ^ 2)
           (h : (quadraticFiniteField p)ˣ) := by
   have hpoint := algebraMap_quadraticNormFiberPoint p t ht ht0 w htrace
     (quadraticNormFiberMulNormOne p (quadraticFiberProductUnit p t ht ht0) s h)
@@ -118,10 +118,10 @@ theorem algebraMap_quadraticNormFiberOrbit_secondCoordinate_eq_scaledTwistedTrac
         (quadraticNormFiberMulNormOne p
           (quadraticFiberProductUnit p t ht ht0) s h)).u2 =
     (splitFiberPoint (w : (quadraticFiniteField p)ˣ)
-      (s.1 * (h : (quadraticFiniteField p)ˣ))).u2 at hcoordinate
+      (s.val * (h : (quadraticFiniteField p)ˣ))).u2 at hcoordinate
   rw [hcoordinate]
   exact splitFiberOrbit_secondCoordinate_eq_scaledTwistedTrace
-    (w : (quadraticFiniteField p)ˣ) s.1 (h : (quadraticFiniteField p)ˣ)
+    (w : (quadraticFiniteField p)ˣ) s.val (h : (quadraticFiniteField p)ˣ)
 
 end NonsplitFiber
 

@@ -66,7 +66,7 @@ theorem edgeList_toFinset_ne {u v : ℤ × ℤ} {p q : grid.Walk u v} (hp : p.Is
   apply hne
   refine eq_of_edges_toFinset_eq p q hp hq ?_
   have key : ∀ (r : grid.Walk u v) (x : Sym2 (ℤ × ℤ)),
-      x ∈ r.edges ↔ ∃ f ∈ edgeList r, f.1 = x := by
+      x ∈ r.edges ↔ ∃ f ∈ edgeList r, f.val = x := by
     intro r x
     simp [edgeList, SimpleGraph.Walk.edges, List.mem_map]
   ext x

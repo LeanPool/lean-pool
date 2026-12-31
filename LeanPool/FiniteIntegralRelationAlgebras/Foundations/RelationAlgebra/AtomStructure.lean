@@ -115,8 +115,8 @@ instance : SetLike (ComplexAlgebra A) α where
 instance : CompleteAtomicBooleanAlgebra (ComplexAlgebra A) :=
   (equivSet A).completeAtomicBooleanAlgebra
 
-instance : IsConcreteLE (ComplexAlgebra A) α where
-  le_iff := .rfl
+instance : IsMemLE (ComplexAlgebra A) α where
+  le_iff_mem_imp_mem := .rfl
 
 instance [Finite α] : Finite (ComplexAlgebra A) := Finite.of_equiv (Set α) (equivSet A).symm
 
@@ -210,7 +210,7 @@ instance : RelationAlgebra (ComplexAlgebra A) where
   star_mul x y := by ext; grind [=> A.conv_cycles]
   sup_mul a b c := by ext; grind
   star_sup a b := by ext; simp
-  tarski x y := by grind [IsConcreteLE.le_iff, => A.cycle_left]
+  tarski x y := by grind [IsMemLE.le_iff_mem_imp_mem, => A.cycle_left]
 
 instance : CompleteAtomicRelationAlgebra (ComplexAlgebra A) where
 

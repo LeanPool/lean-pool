@@ -49,14 +49,14 @@ variable {w : ℕ}
 /-- Sums over the leaves of one tree as sums over the leaves of the forest. -/
 theorem sum_tree_leaves {M : Type*} [AddCommMonoid M] (tree : Fin w → TTree) (j : Fin w)
     (g : Path → M) :
-    ∑ q ∈ (tree j).leaves, g q = ∑ ℓ : GLeaf tree, if ℓ.1.1 = j then g ℓ.1.2 else 0 := by
+    ∑ q ∈ (tree j).leaves, g q = ∑ ℓ : GLeaf tree, if ℓ.val.1 = j then g ℓ.val.2 else 0 := by
   rw [← Finset.sum_filter]
   symm
-  refine Finset.sum_bij' (fun ℓ _ => ℓ.1.2) (fun q hq => (⟨(j, q), hq⟩ : GLeaf tree))
+  refine Finset.sum_bij' (fun ℓ _ => ℓ.val.2) (fun q hq => (⟨(j, q), hq⟩ : GLeaf tree))
     ?_ ?_ ?_ ?_ ?_
   · intro ℓ hℓ
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hℓ
-    exact hℓ ▸ ℓ.2
+    exact hℓ ▸ ℓ.property
   · intro q hq
     exact Finset.mem_filter.2 ⟨Finset.mem_univ _, rfl⟩
   · intro ℓ hℓ
@@ -71,15 +71,15 @@ variable {V : Type*} [AddCommGroup V]
 theorem root_eq_sum_leaves {G : Garden w} {κ : GNode G.tree → V} (hκ : IsDecoration G κ)
     (j : Fin w) :
     κ (GNode.root G.tree j) =
-      ∑ ℓ : GLeaf G.tree, (if ℓ.1.1 = j then (pathSign 1 ℓ.1.2 : ℤ) else 0) • κ ℓ.toNode := by
-  have h : extend κ (GNode.root G.tree j).1 =
+      ∑ ℓ : GLeaf G.tree, (if ℓ.val.1 = j then (pathSign 1 ℓ.val.2 : ℤ) else 0) • κ ℓ.toNode := by
+  have h : extend κ (GNode.root G.tree j).val =
       ∑ q ∈ (G.tree j).leaves, (pathSign 1 q : ℤ) • extend κ (j, q) :=
     treeDec_root _ _ (treeDec_of_isDecoration hκ j)
   rw [extend_node, sum_tree_leaves] at h
   rw [h]
   refine Finset.sum_congr rfl fun ℓ _ => ?_
   split_ifs with hℓ
-  · have e : (j, ℓ.1.2) = ℓ.toNode.1 := Prod.ext hℓ.symm rfl
+  · have e : (j, ℓ.val.2) = ℓ.toNode.val := Prod.ext hℓ.symm rfl
     rw [e, extend_node]
   · simp
 
@@ -135,9 +135,9 @@ theorem sum_fold_pairs {G : Garden w} (hP : G.IsPlain) {κ : GNode G.tree → V}
 
 variable {G : Garden 2}
 
-theorem sign_of_tree0 (hG : IsCouple G) (ℓ : GLeaf G.tree) (h : ℓ.1.1 = 0) :
-    ((pathSign 1 ℓ.1.2 : ℤˣ) : ℤ) = (G.sign ℓ.toNode : ℤ) := by
-  change _ = ((pathSign (G.sig ℓ.1.1) ℓ.1.2 : ℤˣ) : ℤ)
+theorem sign_of_tree0 (hG : IsCouple G) (ℓ : GLeaf G.tree) (h : ℓ.val.1 = 0) :
+    ((pathSign 1 ℓ.val.2 : ℤˣ) : ℤ) = (G.sign ℓ.toNode : ℤ) := by
+  change _ = ((pathSign (G.sig ℓ.val.1) ℓ.val.2 : ℤˣ) : ℤ)
   rw [h, hG.2]
   rfl
 
@@ -146,7 +146,7 @@ theorem fin_two_cases (i : Fin 2) : i = 0 ∨ i = 1 := by
 
 /-- The coefficient `σ(ℓ) = [ℓ ∈ 𝒯⁺] - [ℓ' ∈ 𝒯⁺]` of (incohproof1), `ℓ'` the partner of `ℓ`. -/
 def incohSigma (G : Garden 2) (ℓ : GLeaf G.tree) : ℤ :=
-  (if ℓ.1.1 = 0 then 1 else 0) - (if (G.pair ℓ).1.1 = 0 then 1 else 0)
+  (if ℓ.val.1 = 0 then 1 else 0) - (if (G.pair ℓ).val.1 = 0 then 1 else 0)
 
 theorem incohSigma_mem (ℓ : GLeaf G.tree) : incohSigma G ℓ ∈ ({-1, 0, 1} : Finset ℤ) := by
   unfold incohSigma
@@ -159,8 +159,8 @@ theorem root_eq_sigma_sum (hG : IsCouple G) {κ : GNode G.tree → V} (hκ : IsD
   refine Finset.sum_congr rfl fun ℓ hℓ => ?_
   rw [mem_plusLeaves] at hℓ
   have hp : G.sign (G.pair ℓ).toNode = -1 := by rw [sign_pair hG.1, hℓ]
-  have key : ∀ ℓ' : GLeaf G.tree, (if ℓ'.1.1 = 0 then ((pathSign 1 ℓ'.1.2 : ℤˣ) : ℤ) else 0) =
-      if ℓ'.1.1 = 0 then (G.sign ℓ'.toNode : ℤ) else 0 := fun ℓ' => by
+  have key : ∀ ℓ' : GLeaf G.tree, (if ℓ'.val.1 = 0 then ((pathSign 1 ℓ'.val.2 : ℤˣ) : ℤ) else 0) =
+      if ℓ'.val.1 = 0 then (G.sign ℓ'.toNode : ℤ) else 0 := fun ℓ' => by
     split_ifs with h
     · exact sign_of_tree0 hG ℓ' h
     · rfl
@@ -183,7 +183,7 @@ def linkCoords (Q : RegCpl) (κ : GNode G.tree → V) : LinkCoord Q → V
   | some (j, i) => ![xv (extend κ) (chosenNode Q j), yv (extend κ) (chosenNode Q j)] i
 
 theorem sum_plusLeaves (f : GLeaf G.tree → V) :
-    ∑ ℓ ∈ plusLeaves G, f ℓ = ∑ ℓ : PlusLeaf G, f ℓ.1 :=
+    ∑ ℓ ∈ plusLeaves G, f ℓ = ∑ ℓ : PlusLeaf G, f ℓ.val :=
   Finset.sum_subtype _ (fun ℓ => mem_plusLeaves ℓ) f
 
 theorem card_plusLeaf {Q : RegCpl} (hQ : Q.Decodes G) (hG : IsCouple G) :
@@ -209,7 +209,7 @@ theorem card_plusLeaf {Q : RegCpl} (hQ : Q.Decodes G) (hG : IsCouple G) :
     ring
   have h3 : Fintype.card (GLeaf G.tree) = ∑ j, (G.tree j).leaves.card := by
     rw [Fintype.card_eq_sum_ones]
-    have : ∀ ℓ : GLeaf G.tree, (1 : ℕ) = ∑ j, if ℓ.1.1 = j then 1 else 0 := fun ℓ => by
+    have : ∀ ℓ : GLeaf G.tree, (1 : ℕ) = ∑ j, if ℓ.val.1 = j then 1 else 0 := fun ℓ => by
       rw [Finset.sum_ite_eq]; simp
     rw [Finset.sum_congr rfl fun ℓ _ => this ℓ, Finset.sum_comm]
     refine Finset.sum_congr rfl fun j _ => ?_
@@ -253,32 +253,33 @@ theorem epsDec_eq_prod_links {d : ℕ} {Q : RegCpl} (hQ : Q.Decodes G) (hG : IsC
     epsDec G κ = ∏ j : Fin Q.links.length,
       epsXY (xv (extend κ) (chosenNode Q j)) (yv (extend κ) (chosenNode Q j)) ^ 2 := by
   classical
-  have hfxy : ∀ b, nodeEps κ b = epsXY (xv (extend κ) b.1) (yv (extend κ) b.1) := fun b => by
+  have hfxy : ∀ b, nodeEps κ b = epsXY (xv (extend κ) b.val) (yv (extend κ) b.val) := fun b => by
     rw [xv_extend, yv_extend]
     exact epsCoef_eq_epsXY _ _ _ _ (hκ.1 b)
-  have hchosen : ∀ b : GBranch G.tree, b.1 ∈ chosenSet Q.links →
+  have hchosen : ∀ b : GBranch G.tree, b.val ∈ chosenSet Q.links →
       nodeEps κ (linkPartner hQ b) = nodeEps κ b := fun b hb => by
     obtain ⟨hl, hbl⟩ := linkOf_spec hQ b
-    have h1 : b.1 = (linkOf hQ b).1 := by
+    have h1 : b.val = (linkOf hQ b).1 := by
       rcases hbl with h | h
       · exact h
       · exact absurd (h ▸ hb) (chosenSet_link hQ hl).2
     exact epsCoef_link hQ hG hκ hl b (linkPartner hQ b) h1 (linkPartner_of_fst hQ hl b h1)
   have hsplit : epsDec G κ =
-      ∏ b ∈ univ.filter (fun b : GBranch G.tree => b.1 ∈ chosenSet Q.links), nodeEps κ b ^ 2 := by
+      ∏ b ∈ univ.filter (fun b : GBranch G.tree => b.val ∈ chosenSet Q.links), nodeEps κ b ^ 2 := by
     change ∏ b, nodeEps κ b = _
     rw [← Finset.prod_filter_mul_prod_filter_not univ
-      (fun b : GBranch G.tree => b.1 ∈ chosenSet Q.links)]
-    have h2 : ∏ b ∈ univ.filter (fun b : GBranch G.tree => ¬ b.1 ∈ chosenSet Q.links), nodeEps κ b =
-        ∏ b ∈ univ.filter (fun b : GBranch G.tree => b.1 ∈ chosenSet Q.links), nodeEps κ b := by
+      (fun b : GBranch G.tree => b.val ∈ chosenSet Q.links)]
+    have h2 : ∏ b ∈ univ.filter (fun b : GBranch G.tree => ¬ b.val ∈ chosenSet Q.links), nodeEps κ b
+        =
+        ∏ b ∈ univ.filter (fun b : GBranch G.tree => b.val ∈ chosenSet Q.links), nodeEps κ b := by
       refine Finset.prod_nbij' (linkPartner hQ) (linkPartner hQ) ?_ ?_ ?_ ?_ ?_
       · intro b hb
-        have hb' : b.1 ∉ chosenSet Q.links := by simpa using hb
+        have hb' : b.val ∉ chosenSet Q.links := by simpa using hb
         rcases chosen_xor hQ b with h | h
         · exact absurd h.1 hb'
         · simpa using h.2
       · intro b hb
-        have hb' : b.1 ∈ chosenSet Q.links := by simpa using hb
+        have hb' : b.val ∈ chosenSet Q.links := by simpa using hb
         rcases chosen_xor hQ b with h | h
         · simpa using h.2
         · exact absurd hb' h.1
@@ -286,7 +287,7 @@ theorem epsDec_eq_prod_links {d : ℕ} {Q : RegCpl} (hQ : Q.Decodes G) (hG : IsC
       · intro b _; exact linkPartner_linkPartner hQ b
       · intro b hb
         simp only [mem_filter, mem_univ, true_and] at hb
-        have hp : (linkPartner hQ b).1 ∈ chosenSet Q.links := by
+        have hp : (linkPartner hQ b).val ∈ chosenSet Q.links := by
           rcases chosen_xor hQ b with h | h
           · exact absurd h.1 hb
           · exact h.2
@@ -307,13 +308,13 @@ theorem epsDec_eq_prod_links {d : ℕ} {Q : RegCpl} (hQ : Q.Decodes G) (hG : IsC
     exact Fin.ext (by rw [← idxOf_chosenNode Q j₁, ← idxOf_chosenNode Q j₂, h'])
   · intro b hb
     simp only [mem_filter, mem_univ, true_and] at hb
-    have hm : b.1 ∈ Q.links.map Prod.fst := List.mem_toFinset.1 hb
-    have hlt : (Q.links.map Prod.fst).idxOf b.1 < Q.links.length := by
+    have hm : b.val ∈ Q.links.map Prod.fst := List.mem_toFinset.1 hb
+    have hlt : (Q.links.map Prod.fst).idxOf b.val < Q.links.length := by
       simpa using List.idxOf_lt_length_of_mem hm
     refine ⟨⟨_, hlt⟩, mem_univ _, Subtype.ext ?_⟩
     have := List.getElem_idxOf (List.idxOf_lt_length_of_mem hm)
     rw [List.getElem_map] at this
-    change (Q.links.get ⟨_, hlt⟩).1 = b.1
+    change (Q.links.get ⟨_, hlt⟩).1 = b.val
     rw [List.get_eq_getElem]
     exact this
   · intro j _

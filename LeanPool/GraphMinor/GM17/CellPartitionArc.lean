@@ -103,7 +103,7 @@ theorem lines_overlap {B L L' E : Set X} {x y z z' : X} (hB : IsLineWithEnds B x
       (hE : E.Finite) : ∃ p, p ∈ L ∧ p ∈ L' ∧ p ∉ E := by
   obtain ⟨f, hf0, -⟩ := hB
   let g : B → ℝ := fun p => (f.symm p : ℝ)
-  have hgc : Continuous g := continuous_subtype_val.comp f.symm.continuous
+  have hgc : Continuous g := continuous_subtypeVal.comp f.symm.continuous
   have hinj : Function.Injective g := fun p q h => f.symm.injective (Subtype.ext h)
   have hval : ∀ {T : Set X}, T ⊆ B → Subtype.val '' (Subtype.val ⁻¹' T : Set B) = T := fun {T} hT
     => by
@@ -117,7 +117,7 @@ theorem lines_overlap {B L L' E : Set X} {x y z z' : X} (hB : IsLineWithEnds B x
     have h : (⟨x, hLB hx⟩ : B) = f 0 := Subtype.ext hf0.symm
     simp [g, h]
   have hpos : ∀ {w : X} (hw : w ∈ B), w ≠ x → 0 < g ⟨w, hw⟩ := fun {w} hw hne => by
-    refine lt_of_le_of_ne (f.symm _).2.1 fun h => hne ?_
+    refine lt_of_le_of_ne (f.symm _).property.1 fun h => hne ?_
     have h3 := hinj (h.symm.trans hx0.symm)
     exact congrArg Subtype.val h3
   have hIcc : ∀ {T : Set X} {w : X}, IsPreconnected T → (hTB : T ⊆ B) → x ∈ T
@@ -132,7 +132,7 @@ theorem lines_overlap {B L L' E : Set X} {x y z z' : X} (hB : IsLineWithEnds B x
   obtain ⟨p, hp, hpt⟩ := hIcc hL hLB hx hz ⟨ht.1, ht.2.trans (min_le_left _ _)⟩
   obtain ⟨p', hp', hpt'⟩ := hIcc hL' hL'B hx' hz' ⟨ht.1, ht.2.trans (min_le_right _ _)⟩
   obtain rfl : p = p' := hinj (hpt.trans hpt'.symm)
-  exact ⟨p.1, hp, hp', fun h => htE ⟨p, h, hpt⟩⟩
+  exact ⟨p.val, hp, hp', fun h => htE ⟨p, h, hpt⟩⟩
 
 theorem IsArcOf.isClosed {O A L : Set X} (h : IsArcOf O A L) : IsClosed L := by
   obtain ⟨a, b, h, -, -⟩ := h

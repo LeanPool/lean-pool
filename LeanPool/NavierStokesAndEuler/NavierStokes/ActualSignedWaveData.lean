@@ -1918,7 +1918,7 @@ theorem singleton_jets (L : NativeLabel B N0) :
     intro I j hj p hp
     by_cases hI : I.2 = (L : BandLabel)
     · simpa only [ite_eq_left hI] using hm I j hj p hp
-    · simp only [ite_eq_right hI, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    · simp only [ite_eq_right hI, iteratedFDeriv_fun_zero, norm_zero]
       exact mul_nonneg (zero_le_one.trans hC)
         (pow_nonneg (zero_le_one.trans ((profileDomain B N0).one_le_scale I)) m)
 

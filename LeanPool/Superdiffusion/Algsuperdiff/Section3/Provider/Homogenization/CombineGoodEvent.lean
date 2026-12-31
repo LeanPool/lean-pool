@@ -496,29 +496,21 @@ The constant depends only on `d`, and on nothing else: it is quantified before
 the field, the scales, the comparator and the loads.
 
 This is a local Provider theorem and makes no source-node status claim. -/
-theorem exists_goodEvent_restrictionResponseJ_centralChild_le_preVarianceSplitDisplay
-    (d : ℕ) [NeZero d] :
-    ∃ C : ℝ, 1 ≤ C ∧
-      ∀ (a : RegCoeffField d) (ha : Ch04.AELocallyUniformlyEllipticField a) (m L : ℤ),
-        L ≤ m - 1 →
-        C * (3 : ℝ) ^ (-(3 / 4 : ℝ) * ((m - L : ℤ) : ℝ)) ≤ 1 / 4 →
-        ∀ sigma : ℝ, 0 < sigma →
-          sigma / 2 ≤ Ch02.lambdaSq (originCube d m) (1 / 4)
-              (Ch02.MultiscaleExponent.finite 1)
-              (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha) →
-          Ch02.LambdaSq (originCube d m) (1 / 4) (Ch02.MultiscaleExponent.finite 1)
-              (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha) ≤ 2 * sigma →
-          ∀ p q : Vec d,
-            Ch04.restrictionResponseJObservableCubeSet (originCube d (m - 1)) p q a ≤
-              1 / 2 * Ch04.restrictionResponseJObservableCubeSet (originCube d m) p q a +
-                C * (∑ n ∈ Finset.Icc L m, (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) *
-                      WeakNormsMaximizer.responseDefectAverageAtScale m n p q a) +
-                C * (sigma * ∑ n ∈ Finset.Icc L m, (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) *
-                      descendantsAverage (originCube d m) (m - n).toNat
-                        (coarseMatrixVariationSq a ha (originCube d m) p q)) +
-                C * (sigma * vecNormSq (coarseScaleSeparation a ha (originCube d m) p q)) := by
-  obtain ⟨C9, hC9, hJbound⟩ :=
-    exists_restrictionResponseJ_centralChild_le_jBoundByBesovDisplay d
+theorem exists_goodEvent_restrictionResponseJ_centralChild_le_preVarianceSplitDisplay (d : ℕ)
+    [NeZero d] : ∃ C : ℝ, 1 ≤ C ∧ ∀ (a : RegCoeffField d) (ha :
+    Ch04.AELocallyUniformlyEllipticField a) (m L : ℤ), L ≤ m - 1 → C * (3 : ℝ) ^ (-(3 / 4 : ℝ) *
+    ((m - L : ℤ) : ℝ)) ≤ 1 / 4 → ∀ sigma : ℝ, 0 < sigma → sigma / 2 ≤ Ch02.lambdaSq (originCube d
+    m) (1 / 4) (Ch02.MultiscaleExponent.finite 1)
+    (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha) → Ch02.LambdaSq (originCube d
+    m) (1 / 4) (Ch02.MultiscaleExponent.finite 1)
+    (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha) ≤ 2 * sigma → ∀ p q : Vec d,
+    Ch04.restrictionResponseJObservableCubeSet (originCube d (m - 1)) p q a ≤ 1 / 2 *
+    Ch04.restrictionResponseJObservableCubeSet (originCube d m) p q a + C * (∑ n ∈ Finset.Icc L m,
+    (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) * WeakNormsMaximizer.responseDefectAverageAtScale m n p q a) +
+    C * (sigma * ∑ n ∈ Finset.Icc L m, (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) * descendantsAverage
+    (originCube d m) (m - n).toNat (coarseMatrixVariationSq a ha (originCube d m) p q)) + C *
+    (sigma * vecNormSq (coarseScaleSeparation a ha (originCube d m) p q)) := by
+  obtain ⟨C9, hC9, hJbound⟩ := exists_restrictionResponseJ_centralChild_le_jBoundByBesovDisplay d
   have hdimPow : (1 : ℝ) ≤ (3 : ℝ) ^ d := one_le_pow₀ (by norm_num)
   refine ⟨320 * C9 + 6 * (3 : ℝ) ^ d + 1, by linarith only [hC9, hdimPow], ?_⟩
   intro a ha m L hLm1 hcons sigma hsigma hlow hup p q
@@ -588,12 +580,9 @@ theorem exists_goodEvent_restrictionResponseJ_centralChild_le_preVarianceSplitDi
     rw [hSv]
     exact Finset.sum_nonneg fun n _ =>
       mul_nonneg (Real.rpow_nonneg (by norm_num) _) (hvarNonneg n)
-  have hML0 : (0 : ℝ) ≤ ((m - L : ℤ) : ℝ) := by
-    exact_mod_cast (by omega : (0 : ℤ) ≤ m - L)
-  have hwL0 : 0 ≤ wL := by
-    rw [hwL]; exact Real.rpow_nonneg (by norm_num) _
-  have huL0 : 0 ≤ uL := by
-    rw [huL]; exact Real.rpow_nonneg (by norm_num) _
+  have hML0 : (0 : ℝ) ≤ ((m - L : ℤ) : ℝ) := by exact_mod_cast (by omega : (0 : ℤ) ≤ m - L)
+  have hwL0 : 0 ≤ wL := by rw [hwL]; exact Real.rpow_nonneg (by norm_num) _
+  have huL0 : 0 ≤ uL := by rw [huL]; exact Real.rpow_nonneg (by norm_num) _
   have huL1 : uL ≤ 1 := by
     rw [huL]
     exact Real.rpow_le_one_of_one_le_of_nonpos (by norm_num) (by linarith)
@@ -612,8 +601,7 @@ theorem exists_goodEvent_restrictionResponseJ_centralChild_le_preVarianceSplitDi
     rw [show (3 / 2 : ℝ) = Real.sqrt ((3 / 2 : ℝ) ^ 2) by
       rw [Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 3 / 2)]]
     exact Real.sqrt_le_sqrt (by norm_num)
-  have hsqlam : Real.sqrt lamv⁻¹ ^ 2 = lamv⁻¹ :=
-    Real.sq_sqrt (le_of_lt (inv_pos.mpr hlamPos))
+  have hsqlam : Real.sqrt lamv⁻¹ ^ 2 = lamv⁻¹ := Real.sq_sqrt (le_of_lt (inv_pos.mpr hlamPos))
   have hsq2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
   have hsqNc : Real.sqrt Nc ^ 2 = Nc := Real.sq_sqrt hNc0
   -- Cauchy--Schwarz on the two printed scale sums
@@ -623,8 +611,7 @@ theorem exists_goodEvent_restrictionResponseJ_centralChild_le_preVarianceSplitDi
       (fun n => (3 : ℝ) ^ (-(1 / 2 : ℝ) * ((m - n : ℤ) : ℝ)))
       (fun n => WeakNormsMaximizer.responseDefectAverageAtScale m n p q a)
       (fun n _ => ?_) (fun n _ => Real.rpow_nonneg (by norm_num) _)
-      (fun n _ => Real.rpow_nonneg (by norm_num) _) (fun n _ => hdefNonneg n)
-      (by norm_num) ?_ ?_
+      (fun n _ => Real.rpow_nonneg (by norm_num) _) (fun n _ => hdefNonneg n) (by norm_num) ?_ ?_
     · rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 3)]
       congr 1
       ring
@@ -676,8 +663,7 @@ theorem exists_goodEvent_restrictionResponseJ_centralChild_le_preVarianceSplitDi
         WeakNormsMaximizer.responseDefectAverageAtScale m (m - 1) p q a ≤
         ∑ n ∈ Finset.Icc L m, (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) *
           WeakNormsMaximizer.responseDefectAverageAtScale m n p q a :=
-      Finset.single_le_sum
-        (f := fun n : ℤ => (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) *
+      Finset.single_le_sum (f := fun n : ℤ => (3 : ℝ) ^ (-((m - n : ℤ) : ℝ)) *
           WeakNormsMaximizer.responseDefectAverageAtScale m n p q a)
         (fun n _ => mul_nonneg (Real.rpow_nonneg (by norm_num) _) (hdefNonneg n)) hmem
     have hmm : ((m - (m - 1) : ℤ) : ℝ) = 1 := by push_cast; ring
@@ -687,8 +673,7 @@ theorem exists_goodEvent_restrictionResponseJ_centralChild_le_preVarianceSplitDi
     rw [hval, ← hSd] at hsingle
     linarith only [hsingle]
   have hD : (∑ R ∈ descendantsAtDepth (originCube d m) 1,
-      2 * (Ch04.restrictionResponseJObservableCubeSet R p q a - Jm)) ≤
-      6 * (3 : ℝ) ^ d * Sd := by
+      2 * (Ch04.restrictionResponseJObservableCubeSet R p q a - Jm)) ≤ 6 * (3 : ℝ) ^ d * Sd := by
     rw [hJm, depthOneDiggingRoom_eq a m p q]
     linarith only [mul_nonneg (by linarith only [hdimPow] : (0 : ℝ) ≤ (3 : ℝ) ^ d)
       (by linarith only [hDefectSingle] :
@@ -699,8 +684,7 @@ theorem exists_goodEvent_restrictionResponseJ_centralChild_le_preVarianceSplitDi
       rw [hT4]
       have h1 : 2 * Real.sqrt 2 * uL ≤ 3 := by
         nlinarith only [hsqrt2le, huL0, huL1, Real.sqrt_nonneg 2]
-      linarith only [mul_le_mul_of_nonneg_right h1 (Real.sqrt_nonneg Nc),
-        Real.sqrt_nonneg Nc]
+      linarith only [mul_le_mul_of_nonneg_right h1 (Real.sqrt_nonneg Nc), Real.sqrt_nonneg Nc]
     rw [hXv]
     linarith only [hfour, hT4bound]
   have hX0 : 0 ≤ Xv := by
@@ -708,8 +692,7 @@ theorem exists_goodEvent_restrictionResponseJ_centralChild_le_preVarianceSplitDi
     exact add_nonneg (centredMultiscaleAverageSum_nonneg a ha m p q) (Real.sqrt_nonneg _)
   -- the composite, with the prefactor factored
   have hJ1 : Ch04.restrictionResponseJObservableCubeSet (originCube d (m - 1)) p q a ≤
-      C9 * (Lamv * theta) * Xv ^ 2 +
-        ∑ R ∈ descendantsAtDepth (originCube d m) 1,
+      C9 * (Lamv * theta) * Xv ^ 2 + ∑ R ∈ descendantsAtDepth (originCube d m) 1,
           2 * (Ch04.restrictionResponseJObservableCubeSet R p q a - Jm) :=
     hJ.trans (le_of_eq (by rw [hXv]; ring))
   refine stepOne_assembly hC9 hsigma hJ1 hpref hX0 hX hT1sq hT2sq hT3sq hT4sq hD hSd0
@@ -783,7 +766,7 @@ theorem exists_cutoffGoodEvent_cutoffResponseJ_le_preVarianceSplitDisplay (d : �
   rw [Ch02.lambdaSq_eq_ofAEEq haeeq] at hlow
   rw [Ch02.LambdaSq_eq_ofAEEq haeeq] at hup
   have hmain := hbound (Cutoff.coefficientCutoff M.nu L omega) hcut m L hLm1 hcons
-    ((Annealed.sigmaBar M L : ℝ)) (Annealed.sigmaBar M L).2 hlow hup
+    ((Annealed.sigmaBar M L : ℝ)) (Annealed.sigmaBar M L).property hlow hup
     (Observable.inverseSqrtLoad (Annealed.sigmaBar M L) e)
     (Observable.sqrtLoad (Annealed.sigmaBar M L) e)
   rw [hlit1 e, hlit2 e]

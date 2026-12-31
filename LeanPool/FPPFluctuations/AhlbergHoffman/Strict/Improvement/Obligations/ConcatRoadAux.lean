@@ -39,10 +39,10 @@ open AhlbergHoffman.Strict
 /-- A set measurable for the coordinates in `E₀` is measurable for the product sigma-algebra. -/
 theorem measurableSet_of_comap (E₀ : Set Edge) (s : Set Config)
     (hs : MeasurableSet[MeasurableSpace.comap
-      (fun ω : Config => fun e : E₀ => ω e.1) inferInstance] s) :
+      (fun ω : Config => fun e : E₀ => ω e.val) inferInstance] s) :
     MeasurableSet s := by
-  have hm : Measurable (fun ω : Config => fun e : E₀ => ω e.1) :=
-    Measurable.of_eval fun e => measurable_pi_apply e.1
+  have hm : Measurable (fun ω : Config => fun e : E₀ => ω e.val) :=
+    Measurable.of_eval fun e => measurable_pi_apply e.val
   exact hm.comap_le _ hs
 
 /-- The plane vector of `m • z` is `m` times that of `z`. -/

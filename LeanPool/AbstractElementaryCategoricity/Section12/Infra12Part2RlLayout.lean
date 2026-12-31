@@ -42,23 +42,23 @@ theorem infra_12_2_rl_layout {K : AbstractElementaryClass.{u}} {D : MinimalData 
     (htop : (Finset.univ : Finset (Fin n)) ∈ L) (d : TiledOrders Tm.J₀ σ')
     {X Y : GeometricSystem K n L} {PY : Y.IsPointed D} (h : PrescribedBoundaryIso K X Y)
     (pY : TiledPresentation Tm d PY) :
-    ∃ q0 : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) →
+    ∃ q0 : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.val).carrier) →
       SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ),
       (∀ o, Tm.E.realize (q0 o) =
-        pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.1 o.1.2 o.2))) ∧
-      ∀ o k, d.tileOf ((q0 o).pos k).1 ≠ some (topSlot σ' htop) := by
+        pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.val o.1.property o.2))) ∧
+      ∀ o k, d.tileOf ((q0 o).pos k).val ≠ some (topSlot σ' htop) := by
   classical
-  have hrep : ∀ o : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier),
-      ∃ r : SupportTerm Tm.E.lab Tm.E.arity (d.Vertex o.1.1),
-        Tm.E.realize r = pY.iso o.1.1 (h.onFace o.1.1 o.1.2 o.2) :=
+  have hrep : ∀ o : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.val).carrier),
+      ∃ r : SupportTerm Tm.E.lab Tm.E.arity (d.Vertex o.1.val),
+        Tm.E.realize r = pY.iso o.1.val (h.onFace o.1.val o.1.property o.2) :=
     fun o => Tm.E.realize_surjective _
   choose r hr using hrep
-  refine ⟨fun o => SupportTerm.along (d.incl (Finset.subset_univ o.1.1)) (r o), fun o => ?_,
+  refine ⟨fun o => SupportTerm.along (d.incl (Finset.subset_univ o.1.val)) (r o), fun o => ?_,
     fun o k hk => ?_⟩
   · rw [← Tm.E.realize_along, hr]
     exact (pY.comm _ _).symm
-  · have hret : (topSlot σ' htop).1 ⊆ o.1.1 := ((r o).pos k).2 (topSlot σ' htop) hk
-    exact o.1.2 (Finset.univ_subset_iff.mp hret)
+  · have hret : (topSlot σ' htop).val ⊆ o.1.val := ((r o).pos k).property (topSlot σ' htop) hk
+    exact o.1.property (Finset.univ_subset_iff.mp hret)
 
 end
 end AEC

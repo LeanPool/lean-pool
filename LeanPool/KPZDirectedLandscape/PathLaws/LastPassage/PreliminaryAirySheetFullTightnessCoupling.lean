@@ -40,7 +40,7 @@ theorem preliminary_sheet_tightness_and_exponential_coupled_limits
           (∀ n, ρ.map (fun x => x (n+1)) = (Q (φ n) : Measure E)) ∧
           ∀ (K : Set (ℝ × ℝ)) (hK : IsCompact K),
             let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
-            let e : C(K, ℝ × ℝ) := ⟨Subtype.val, continuous_subtype_val⟩
+            let e : C(K, ℝ × ℝ) := ⟨Subtype.val, continuous_subtypeVal⟩
             ∃ a : ℝ, 1 < a ∧
               Tendsto (fun n => ∫ x, a ^ (‖((x (n+1)) - x 0).comp e‖ ^ ((3 : ℝ)/2)) ∂ρ)
                 atTop (𝓝 1) := by

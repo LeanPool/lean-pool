@@ -95,7 +95,7 @@ theorem memLp_intervalFamilyClosedProduct (β : ℝ) (t : ℕ → ℕ)
   · simpa [hFempty] using (memLp_const (1 : ℝ) :
         MemLp (fun _ : Disorder => (1 : ℝ)) 2 disorderLaw)
   · have hFpos : 0 < F.card := Finset.card_pos.mpr
-      (Finset.nonempty_iff_ne_empty.mpr hFempty)
+      (Finset.ne_empty_iff_nonempty.mp hFempty)
     have hcard : (F.card : ℝ≥0∞) ≠ 0 := by
       exact_mod_cast (Nat.ne_of_gt hFpos)
     let q : ℝ≥0∞ := 2 * (F.card : ℝ≥0∞)

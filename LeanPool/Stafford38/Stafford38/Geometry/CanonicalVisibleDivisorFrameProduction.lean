@@ -126,10 +126,10 @@ theorem exists_mul_mem_of_mem_minimalPrimes_of_isRadical
     push Not at hcon
     exact hQ.1 (le_antisymm hcon (hP.2 hQ.2.1 hcon))
   choose s hsQ hsP using hchoice
-  refine ⟨∏ Q ∈ T.attach, s Q.1 Q.2, ?_, ?_⟩
+  refine ⟨∏ Q ∈ T.attach, s Q.val Q.property, ?_, ?_⟩
   · intro h
     obtain ⟨Q, -, hQ⟩ := (hP.1.1.prod_mem_iff).1 h
-    exact hsP Q.1 Q.2 hQ
+    exact hsP Q.val Q.property hQ
   · rw [← hI.radical, ← Ideal.sInf_minimalPrimes, Ideal.mem_sInf]
     intro Q hQ
     by_cases hQP : Q = P
@@ -140,7 +140,7 @@ theorem exists_mul_mem_of_mem_minimalPrimes_of_isRadical
         exact ⟨hQP, hQ⟩
       refine Ideal.mul_mem_right _ _ ?_
       exact Ideal.mem_of_dvd _
-        (Finset.dvd_prod_of_mem (fun Q : T ↦ s Q.1 Q.2) (Finset.mem_attach _ ⟨Q, hQT⟩))
+        (Finset.dvd_prod_of_mem (fun Q : T ↦ s Q.val Q.property) (Finset.mem_attach _ ⟨Q, hQT⟩))
         (hsQ Q hQT)
 
 /-- At a point whose vanishing ideal is exactly the minimal prime `P` of `I`,

@@ -86,16 +86,16 @@ theorem P5432T1EdgeLedger (K : DiamondParameter) (D : Finset GaussianInt)
         (increasing x y hr)⟩
   · intro x hx
     have inner (z : GaussianInt) : z ∈ D ↔
-        |z.re| + |z.im - (K.1 : Int)| ≤ (K.1 : Int) - 1 := by
+        |z.re| + |z.im - (K.val : Int)| ≤ (K.val : Int) - 1 := by
       rw [hD]
-      change Int.natAbs z.re + Int.natAbs (z.im - (K.1 : Int)) ≤ K.1 - 1 ↔ _
-      have hk := K.2
+      change Int.natAbs z.re + Int.natAbs (z.im - (K.val : Int)) ≤ K.val - 1 ↔ _
+      have hk := K.property
       have ha := Int.natCast_natAbs z.re
-      have hb := Int.natCast_natAbs (z.im - (K.1 : Int))
+      have hb := Int.natCast_natAbs (z.im - (K.val : Int))
       omega
     have hxI := (inner x).mp hx
     have slack (he : Even (x.re+x.im)) :
-        |x.re| + |x.im - (K.1 : Int)| ≤ (K.1 : Int) - 2 := by
+        |x.re| + |x.im - (K.val : Int)| ≤ (K.val : Int) - 2 := by
       have hp := Int.even_iff.mp he
       simp only [abs_eq_max_neg] at hxI ⊢
       omega

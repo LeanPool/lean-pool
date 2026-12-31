@@ -42,9 +42,9 @@ lemma chart_of {x : X} (hx : x ∈ pathComponentIn S x₁) {F : ℝ × ℝ → X
     refine (h1.subset_pathComponentIn (x := x) ⟨w, hwK, hF⟩ hKS).trans ?_
     rw [pathComponentIn_congr hx]
   let A : Set HP := Subtype.val ⁻¹' Metric.ball w r
-  have hA : IsOpen A := Metric.isOpen_ball.preimage continuous_subtype_val
-  have hAK : ∀ z : A, z.1.1 ∈ K := fun z => ⟨z.2, z.1.2⟩
-  let g : A → pathComponentIn S x₁ := fun z => ⟨F z.1.1, hK ⟨_, hAK z, rfl⟩⟩
+  have hA : IsOpen A := Metric.isOpen_ball.preimage continuous_subtypeVal
+  have hAK : ∀ z : A, z.val.val ∈ K := fun z => ⟨z.property, z.val.property⟩
+  let g : A → pathComponentIn S x₁ := fun z => ⟨F z.val.val, hK ⟨_, hAK z, rfl⟩⟩
   have hg : IsOpenEmbedding g :=
     by
     refine .of_continuous_injective_isOpenMap ?_ ?_ ?_
@@ -62,15 +62,16 @@ lemma chart_of {x : X} (hx : x ∈ pathComponentIn S x₁) {F : ℝ × ℝ → X
         by
         ext y; constructor
         · rintro ⟨z, hz, rfl⟩
-          have : F z.1.1 ∈ W ∩ S := by rw [← e]; exact ⟨_, ⟨⟨hz, z.2⟩, z.1.2⟩, rfl⟩
+          have : F z.val.val ∈ W ∩ S := by rw [← e]; exact ⟨_, ⟨⟨hz, z.property⟩, z.val.property⟩,
+                                             rfl⟩
           exact this.1
         · intro hy
-          have : y.1 ∈ F '' (O₂ ∩ Metric.ball w r ∩ {z | 0 ≤ z.2}) := by
+          have : y.val ∈ F '' (O₂ ∩ Metric.ball w r ∩ {z | 0 ≤ z.2}) := by
             rw [e]
-            exact ⟨hy, pathComponentIn_subset y.2⟩
+            exact ⟨hy, pathComponentIn_subset y.property⟩
           obtain ⟨z, ⟨⟨h1, h2⟩, h3⟩, h4⟩ := this
           exact ⟨⟨⟨z, h3⟩, h2⟩, h1, Subtype.ext h4⟩
-      rw [this]; exact hW.preimage continuous_subtype_val
+      rw [this]; exact hW.preimage continuous_subtypeVal
   have : Nonempty A := ⟨⟨⟨w, hw0⟩, show w ∈ Metric.ball w r from Metric.mem_ball_self hr⟩⟩
   refine
     ⟨(hg.toOpenPartialHomeomorph g).symm.trans
@@ -142,14 +143,14 @@ theorem hsurf_of_surf (hS : Surf S) {π : X → ℂ} (hπ : IsLocalHomeomorph π
 
 /-- a boundary circle of `S` as a boundary circle of the path component -/
 lemma Ring.col (C : Ring X) (hC : Side S C) (h : C.c 0 ∈ pathComponentIn S x₁) :
-    ∃ D : Col (pathComponentIn S x₁), ∀ s, (D.c s).1 = C.c s :=
+    ∃ D : Col (pathComponentIn S x₁), ∀ s, (D.c s).val = C.c s :=
   by
-  have hI : ∀ r : Ico (0 : ℝ) 1, r.1 ∈ Ioo (-1 : ℝ) 1 := fun r =>
-    ⟨by linarith [r.2.1], r.2.2⟩
+  have hI : ∀ r : Ico (0 : ℝ) 1, r.val ∈ Ioo (-1 : ℝ) 1 := fun r =>
+    ⟨by linarith [r.property.1], r.property.2⟩
   have hc : Continuous fun z : ℝ × Ico (0 : ℝ) 1 => C.E (z.1, z.2) :=
     C.cont.comp_continuous (by fun_prop) fun z => ⟨mem_univ _, hI _⟩
   have hS : range (fun z : ℝ × Ico (0 : ℝ) 1 => C.E (z.1, z.2)) ⊆ S := by
-    rintro _ ⟨z, rfl⟩; exact (hC _ _ (hI _)).2 z.2.2.1
+    rintro _ ⟨z, rfl⟩; exact (hC _ _ (hI _)).2 z.2.property.1
   have hP :
     range (fun z : ℝ × Ico (0 : ℝ) 1 => C.E (z.1, z.2)) ⊆ pathComponentIn S x₁ :=
     by
@@ -164,7 +165,7 @@ lemma Ring.col (C : Ring X) (hC : Side S C) (h : C.c 0 ∈ pathComponentIn S x�
     ⟨⟨fun z => ⟨C.E (z.1, z.2), hP ⟨z, rfl⟩⟩, hc.subtype_mk _, fun O hO => ?_,
         fun s r => Subtype.ext (C.per s r (hI r)), fun s s' r r' e => ?_⟩,
       fun s => rfl⟩
-  · have hind : IsInducing fun z : ℝ × Ico (0 : ℝ) 1 => ((z.1, z.2.1) : ℝ × ℝ) :=
+  · have hind : IsInducing fun z : ℝ × Ico (0 : ℝ) 1 => ((z.1, z.2.val) : ℝ × ℝ) :=
       IsInducing.id.prodMap IsInducing.subtypeVal
     obtain ⟨O', hO', rfl⟩ := hind.isOpen_iff.1 hO
     have h1 :=
@@ -172,12 +173,12 @@ lemma Ring.col (C : Ring X) (hC : Side S C) (h : C.c 0 ∈ pathComponentIn S x�
         (hO'.inter (isOpen_univ.prod isOpen_Ioo))
     convert
       h1.preimage
-        (continuous_subtype_val (p := fun x => x ∈ pathComponentIn S x₁)) using
+        (continuous_subtypeVal (p := fun x => x ∈ pathComponentIn S x₁)) using
       1
     ext y; constructor
     · rintro ⟨z, hz, rfl⟩; exact ⟨_, ⟨hz, mem_univ _, hI _⟩, rfl⟩
     · rintro ⟨⟨s, r⟩, ⟨h2, -, h3⟩, h4⟩
-      have h5 : 0 ≤ r := (hC s r h3).1 (by rw [h4]; exact pathComponentIn_subset y.2)
+      have h5 : 0 ≤ r := (hC s r h3).1 (by rw [h4]; exact pathComponentIn_subset y.property)
       exact ⟨(s, ⟨r, h5, h3.2⟩), h2, Subtype.ext h4⟩
   · obtain ⟨h1, h2⟩ := C.inj _ _ _ (hI r) _ (hI r') (congrArg Subtype.val e)
     exact ⟨Subtype.ext h1, h2⟩
@@ -200,11 +201,11 @@ lemma stay {a : unitInterval → X} (ha : Continuous a) (hS : ∀ y, a y ∈ S)
 lemma Car.comp_in {ι ε : Type} {Q : ι → Set X} {E : ε → unitInterval → X}
     (hQ : ∀ k, Q k ⊆ S) (hE : ∀ k, Continuous (E k)) (hES : ∀ k y, E k y ∈ S)
     {E' : ε → unitInterval → pathComponentIn S x₁}
-    (hE' : ∀ k, E k 0 ∈ pathComponentIn S x₁ → ∀ y, (E' k y).1 = E k y)
+    (hE' : ∀ k, E k 0 ∈ pathComponentIn S x₁ → ∀ y, (E' k y).val = E k y)
     {a : unitInterval → X} (h : Car S Q E a) :
     (∀ y, a y ∈ S) ∧
       ∀ a' : unitInterval → pathComponentIn S x₁,
-        (∀ y, (a' y).1 = a y) → Car univ (fun k => Subtype.val ⁻¹' Q k) E' a' :=
+        (∀ y, (a' y).val = a y) → Car univ (fun k => Subtype.val ⁻¹' Q k) E' a' :=
   by
   induction h with
   | piece k a hc ha =>
@@ -216,12 +217,12 @@ lemma Car.comp_in {ι ε : Type} {Q : ι → Set X} {E : ε → unitInterval →
   | edge k =>
     refine ⟨hES k, fun a' h => ?_⟩
     have : a' = E' k :=
-      funext fun y => Subtype.ext (by rw [h, hE' k (by rw [← h]; exact (a' 0).2)])
+      funext fun y => Subtype.ext (by rw [h, hE' k (by rw [← h]; exact (a' 0).property)])
     rw [this]; exact .edge k
   | comp a b hab ha hb iha
     ihb =>
     refine ⟨join_mem iha.1 ihb.1, fun c h => ?_⟩
-    have h0 : a 0 ∈ pathComponentIn S x₁ := by rw [← join_zero a b, ← h]; exact (c 0).2
+    have h0 : a 0 ∈ pathComponentIn S x₁ := by rw [← join_zero a b, ← h]; exact (c 0).property
     have h1 := stay (ha.cont hE) iha.1 h0
     have h2 := stay (hb.cont hE) ihb.1 (y₀ := 0) (hab ▸ h1 1)
     have :=
@@ -236,7 +237,7 @@ lemma Car.comp_in {ι ε : Type} {Q : ι → Set X} {E : ε → unitInterval →
     refine ⟨fun y => h6 y ▸ h2 _, fun b' h => ?_⟩
     have hH : ∀ z, H z ∈ pathComponentIn S x₁ :=
       by
-      have h7 : H (1, 0) ∈ pathComponentIn S x₁ := by rw [h6, ← h]; exact (b' 0).2
+      have h7 : H (1, 0) ∈ pathComponentIn S x₁ := by rw [h6, ← h]; exact (b' 0).property
       intro z
       have := pc_unit
       rw [← pathComponentIn_congr h7]
@@ -300,16 +301,16 @@ theorem countFor_of {T : ℕ → ℕ} (hT : ArcFor T) (hB : CovFact) :
     exact ⟨by rintro ⟨s, rfl⟩; exact ⟨s, (hD' s).symm⟩, by
       rintro ⟨s, h⟩
       exact ⟨s, Subtype.ext ((hD' s).trans h)⟩⟩
-  have hDo : ∀ x : P, x.1 ∈ C.o → x ∈ D.o := by
+  have hDo : ∀ x : P, x.val ∈ C.o → x ∈ D.o := by
     rintro x ⟨s, hs, h⟩
     exact ⟨s, hs, Subtype.ext ((hD s).trans h)⟩
-  have hDo' : ∀ x : P, x.1 ∈ C'.o → x ∈ D'.o := by
+  have hDo' : ∀ x : P, x.val ∈ C'.o → x ∈ D'.o := by
     rintro x ⟨s, hs, h⟩
     exact ⟨s, hs, Subtype.ext ((hD' s).trans h)⟩
   let E' : Fin e → unitInterval → P := fun k =>
     if h : E k 0 ∈ P then fun y => ⟨E k y, stay (hE k).1 (hE k).2 h y⟩
     else fun _ => ⟨C.c 0, h0⟩
-  have hE1 : ∀ k, E k 0 ∈ P → ∀ y, (E' k y).1 = E k y := fun k h y => by
+  have hE1 : ∀ k, E k 0 ∈ P → ∀ y, (E' k y).val = E k y := fun k h y => by
     simp only [E', dite_eq_left h]
   have hE2 : ∀ k, Continuous (E' k) := fun k =>
     by
@@ -342,10 +343,10 @@ theorem countFor_of {T : ℕ → ℕ} (hT : ArcFor T) (hB : CovFact) :
           change _ ⊆ pathComponentIn S (C.c 0)
           rw [← pathComponentIn_congr hxP]
           exact (isPathConnected_iff_pathConnectedSpace.2 h3.1).subset_pathComponentIn hx h2
-        refine .inr ⟨Q k, inferInstance, ⟨fun x => ⟨x, h4 x.2⟩, by fun_prop⟩, ?_, ?_, h3⟩
-        · exact .of_comp (by fun_prop) continuous_subtype_val IsEmbedding.subtypeVal
-        · ext x; exact ⟨by rintro ⟨y, rfl⟩; exact y.2, fun hx => ⟨⟨x, hx⟩, rfl⟩⟩
-      · exact .inl (eq_empty_of_forall_notMem fun x hx => h ⟨x, hx, x.2⟩)
+        refine .inr ⟨Q k, inferInstance, ⟨fun x => ⟨x, h4 x.property⟩, by fun_prop⟩, ?_, ?_, h3⟩
+        · exact .of_comp (by fun_prop) continuous_subtypeVal IsEmbedding.subtypeVal
+        · ext x; exact ⟨by rintro ⟨y, rfl⟩; exact y.property, fun hx => ⟨⟨x, hx⟩, rfl⟩⟩
+      · exact .inl (eq_empty_of_forall_notMem fun x hx => h ⟨x, hx, x.property⟩)
     · right; obtain ⟨M, i1, j, h2, h3, h4⟩ := D.gen; exact ⟨M, i1, j, h2, h3.trans hr, h4⟩
     · right; obtain ⟨M, i1, j, h2, h3, h4⟩ := D'.gen; exact ⟨M, i1, j, h2, h3.trans hr', h4⟩
   · intro k l hkl
@@ -357,7 +358,7 @@ theorem countFor_of {T : ℕ → ℕ} (hT : ArcFor T) (hB : CovFact) :
   · rintro _ ⟨y, rfl⟩ ⟨y', h⟩
     exact disjoint_left.1 (hne i j hij).1 ⟨y, rfl⟩ ⟨y', congrArg Subtype.val h⟩
   · exact
-      hH.map continuous_subtype_val (fun x _ => pathComponentIn_subset x.2)
+      hH.map continuous_subtypeVal (fun x _ => pathComponentIn_subset x.property)
         (by rintro _ ⟨s, hs, rfl⟩; exact ⟨s, hs, (hD s).symm⟩)
         (by rintro _ ⟨s, hs, rfl⟩; exact ⟨s, hs, (hD' s).symm⟩)
 

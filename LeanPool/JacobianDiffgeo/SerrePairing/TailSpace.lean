@@ -57,7 +57,7 @@ def TailSpace (D : RS.Divisor X) : Submodule ℂ (Tail X) where
   add_mem' {τ σ} hτ hσ := by
     intro x _ k hk
     have hk' : (τ x) k + (σ x) k ≠ 0 := by
-      have heq : (τ + σ) x = τ x + σ x := Finsupp.add_apply τ σ x
+      have heq : (τ + σ) x = τ x + σ x := add_apply τ σ x
       have hk2 : ((τ + σ) x) k ≠ 0 := Finsupp.mem_support_iff.1 hk
       rwa [heq] at hk2
     rcases eq_or_ne ((τ x) k) 0 with h1 | h1
@@ -71,10 +71,10 @@ def TailSpace (D : RS.Divisor X) : Submodule ℂ (Tail X) where
   smul_mem' c {τ} hτ := by
     intro x _ k hk
     have hkc : c * (τ x k) ≠ 0 := by
-      have hcs : (c • τ) x = c • (τ x) := Finsupp.smul_apply c τ x
+      have hcs : (c • τ) x = c • (τ x) := _root_.smul_apply τ c x
       have hk2 : ((c • τ) x) k ≠ 0 := Finsupp.mem_support_iff.1 hk
       rw [hcs] at hk2
-      have hcs2 : (c • τ x) k = c • (τ x k) := Finsupp.smul_apply c (τ x) k
+      have hcs2 : (c • τ x) k = c • (τ x k) := _root_.smul_apply (τ x) c k
       rwa [hcs2, smul_eq_mul] at hk2
     have hτxk : (τ x) k ≠ 0 := fun h0 => hkc (by rw [h0, mul_zero])
     have hxτ : x ∈ τ.support :=
@@ -94,7 +94,6 @@ omit [IsManifold 𝓘(ℂ, ℂ) ω X] [ChartedSpace ℂ X] [TopologicalSpace X] 
 theorem Tail.single_apply (p : X) (n : ℤ) (c : ℂ) (x : X) :
     Tail.single p n c x = if x = p then Finsupp.single n c else 0 := by
   rw [Tail.single, Finsupp.single_apply]
-  exact if_congr eq_comm rfl rfl
 
 omit [IsManifold 𝓘(ℂ, ℂ) ω X] [ChartedSpace ℂ X] in
 theorem Tail.single_boundedBy {p : X} {n : ℤ} {c : ℂ} {D : RS.Divisor X}
@@ -106,11 +105,10 @@ theorem Tail.single_boundedBy {p : X} {n : ℤ} {c : ℂ} {D : RS.Divisor X}
     rw [Tail.single_apply, ite_eq_left rfl] at hk
     rw [Finsupp.mem_support_iff, Finsupp.single_apply] at hk
     by_cases hnk : n = k
-    · rw [ite_eq_left hnk] at hk
-      rw [← hnk]
-      exact h hk
-    · rw [ite_eq_right hnk] at hk
-      exact absurd rfl hk
+    · subst k
+      exact h (by simpa only [ne_eq, ↓reduceIte] using hk)
+    · have hkn : k ≠ n := Ne.symm hnk
+      simp only [hkn, ↓reduceIte, ne_eq, not_true_eq_false] at hk
   · simp [hxp] at hx
 
 end RS.SerrePairing

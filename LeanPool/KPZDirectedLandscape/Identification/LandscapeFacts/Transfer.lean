@@ -104,13 +104,13 @@ theorem isContinuumLandscapeLaw_map {σ : ProbabilityMeasure C(ℝ × ℝ, ℝ)}
     (hT : MeasurableEmbedding T)
     (E : {p : ℝ × ℝ // p.1 < p.2} → {p : ℝ × ℝ // p.1 < p.2})
     (S : {p : ℝ × ℝ // p.1 < p.2} → C(ℝ × ℝ, ℝ) → C(ℝ × ℝ, ℝ)) (hS : ∀ i, Measurable (S i))
-    (hslab : ∀ g i, continuumLandscapeSlab i.1.1 i.1.2 i.2 (T g) =
-      S i (continuumLandscapeSlab (E i).1.1 (E i).1.2 (E i).2 g))
-    (hmarg : ∀ i, (σ.toMeasure.map (continuumLandscapeScaleSheet ((E i).1.2 - (E i).1.1)
-        (sub_pos.mpr (E i).2))).map (S i) =
-      σ.toMeasure.map (continuumLandscapeScaleSheet (i.1.2 - i.1.1) (sub_pos.mpr i.2)))
-    (hsep : ∀ i j, (i.1.2 ≤ j.1.1 ∨ j.1.2 ≤ i.1.1) →
-      ((E i).1.2 ≤ (E j).1.1 ∨ (E j).1.2 ≤ (E i).1.1))
+    (hslab : ∀ g i, continuumLandscapeSlab i.val.1 i.val.2 i.property (T g) =
+      S i (continuumLandscapeSlab (E i).val.1 (E i).val.2 (E i).property g))
+    (hmarg : ∀ i, (σ.toMeasure.map (continuumLandscapeScaleSheet ((E i).val.2 - (E i).val.1)
+        (sub_pos.mpr (E i).property))).map (S i) =
+      σ.toMeasure.map (continuumLandscapeScaleSheet (i.val.2 - i.val.1) (sub_pos.mpr i.property)))
+    (hsep : ∀ i j, (i.val.2 ≤ j.val.1 ∨ j.val.2 ≤ i.val.1) →
+      ((E i).val.2 ≤ (E j).val.1 ∨ (E j).val.2 ≤ (E i).val.1))
     (hmetric : ∀ g, LandscapeMetricClause g → LandscapeMetricClause (T g)) :
     IsContinuumLandscapeLaw σ (P.map T) := by
   obtain ⟨hmargP, hindP, hmetP⟩ := hP
@@ -121,7 +121,7 @@ theorem isContinuumLandscapeLaw_map {σ : ProbabilityMeasure C(ℝ × ℝ, ℝ)}
     rw [ProbabilityMeasure.toMeasure_map,
       Measure.map_map (measurable_continuumLandscapeSlab t s hts) hT.measurable]
     have hfun : continuumLandscapeSlab t s hts ∘ T =
-        S i ∘ continuumLandscapeSlab (E i).1.1 (E i).1.2 (E i).2 := by
+        S i ∘ continuumLandscapeSlab (E i).val.1 (E i).val.2 (E i).property := by
       funext g
       exact hslab g i
     rw [hfun, ← Measure.map_map (hS i) (measurable_continuumLandscapeSlab _ _ _),
@@ -130,14 +130,14 @@ theorem isContinuumLandscapeLaw_map {σ : ProbabilityMeasure C(ℝ × ℝ, ℝ)}
   · -- Re-index the separated intervals and compose the independent old slabs.
     intro k t s hts hsepk
     let i : Fin k → {p : ℝ × ℝ // p.1 < p.2} := fun j => ⟨(t j, s j), hts j⟩
-    have hind := hindP k (fun j => (E (i j)).1.1) (fun j => (E (i j)).1.2)
-      (fun j => (E (i j)).2) (fun a b hab => hsep (i a) (i b) (hsepk a b hab))
+    have hind := hindP k (fun j => (E (i j)).val.1) (fun j => (E (i j)).val.2)
+      (fun j => (E (i j)).property) (fun a b hab => hsep (i a) (i b) (hsepk a b hab))
     have hcomp := hind.comp (fun j => S (i j)) (fun j => hS (i j))
     refine landscape_iIndepFun_map_of_comp hT.measurable
       (fun j => measurable_continuumLandscapeSlab _ _ _) ?_
     have hfun : (fun j g => continuumLandscapeSlab (t j) (s j) (hts j) (T g)) =
-        fun j => S (i j) ∘ fun g => continuumLandscapeSlab (E (i j)).1.1 (E (i j)).1.2
-          (E (i j)).2 g := by
+        fun j => S (i j) ∘ fun g => continuumLandscapeSlab (E (i j)).val.1 (E (i j)).val.2
+          (E (i j)).property g := by
       funext j g
       exact hslab g (i j)
     rw [hfun]
@@ -153,14 +153,14 @@ theorem map_eq_of_transfer {P : ProbabilityMeasure C(DirectedLandscapeDomain, �
     (hT : MeasurableEmbedding T)
     (E : {p : ℝ × ℝ // p.1 < p.2} → {p : ℝ × ℝ // p.1 < p.2})
     (S : {p : ℝ × ℝ // p.1 < p.2} → C(ℝ × ℝ, ℝ) → C(ℝ × ℝ, ℝ)) (hS : ∀ i, Measurable (S i))
-    (hslab : ∀ g i, continuumLandscapeSlab i.1.1 i.1.2 i.2 (T g) =
-      S i (continuumLandscapeSlab (E i).1.1 (E i).1.2 (E i).2 g))
+    (hslab : ∀ g i, continuumLandscapeSlab i.val.1 i.val.2 i.property (T g) =
+      S i (continuumLandscapeSlab (E i).val.1 (E i).val.2 (E i).property g))
     (hmarg : ∀ σ : ProbabilityMeasure C(ℝ × ℝ, ℝ), IsAirySheet σ → ∀ i,
-      (σ.toMeasure.map (continuumLandscapeScaleSheet ((E i).1.2 - (E i).1.1)
-        (sub_pos.mpr (E i).2))).map (S i) =
-      σ.toMeasure.map (continuumLandscapeScaleSheet (i.1.2 - i.1.1) (sub_pos.mpr i.2)))
-    (hsep : ∀ i j, (i.1.2 ≤ j.1.1 ∨ j.1.2 ≤ i.1.1) →
-      ((E i).1.2 ≤ (E j).1.1 ∨ (E j).1.2 ≤ (E i).1.1))
+      (σ.toMeasure.map (continuumLandscapeScaleSheet ((E i).val.2 - (E i).val.1)
+        (sub_pos.mpr (E i).property))).map (S i) =
+      σ.toMeasure.map (continuumLandscapeScaleSheet (i.val.2 - i.val.1) (sub_pos.mpr i.property)))
+    (hsep : ∀ i j, (i.val.2 ≤ j.val.1 ∨ j.val.2 ≤ i.val.1) →
+      ((E i).val.2 ≤ (E j).val.1 ∨ (E j).val.2 ≤ (E i).val.1))
     (hmetric : ∀ g, LandscapeMetricClause g → LandscapeMetricClause (T g)) :
     P.map T = P := by
   obtain ⟨σ, hσ, hlaw⟩ := hP

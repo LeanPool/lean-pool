@@ -238,8 +238,8 @@ def ofTendstoLocallyUniformlyContinuous
     (hlb : ∀ (n : ℕ) (q : ℚInterval) (x : ℝ), x ∈ q → fImpl_l n q.fst ≤ f x)
     (hub : ∀ (n : ℕ) (q : ℚInterval) (x : ℝ), x ∈ q → f x ≤ fImpl_u n q.snd)
     (hImplDef : ∀ n q, fImpl n q = ⟨⟨fImpl_l n q.fst, fImpl_u n q.snd⟩,
-      Rat.cast_le.mp ((hlb n q q.fst ⟨le_refl _, Rat.cast_le.mpr q.2⟩).trans
-      (hub n q q.fst ⟨le_refl _, Rat.cast_le.mpr q.2⟩))⟩)
+      Rat.cast_le.mp ((hlb n q q.fst ⟨le_refl _, Rat.cast_le.mpr q.fst_le_snd⟩).trans
+      (hub n q q.fst ⟨le_refl _, Rat.cast_le.mpr q.fst_le_snd⟩))⟩)
     (hTLU_l : TendstoLocallyUniformlyWithout fImpl_l f)
     (hTLU_u : TendstoLocallyUniformlyWithout fImpl_u f)
     (x : ComputableℝSeq) : ComputableℝSeq :=

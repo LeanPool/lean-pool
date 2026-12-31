@@ -315,7 +315,7 @@ theorem coarse_drift_fields (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
   · -- joint measurability
     intro _ _
     exact hadm.vel_continuous.measurable.comp
-      ((measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd)
+      ((measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd)
 
 end AVRegularity.CycleComparison.Assembly
 end
@@ -457,7 +457,7 @@ theorem measurable_refFallback (B c : ℝ) {Jm : ℝ → Matrix (Fin 2) (Fin 2) 
   · subst hn
     simp only [refFallback_two]
     exact ((measurable_jmEntry Jm hJm (d - 1) α l).comp
-      (measurable_subtype_coe.const_mul c)).const_mul B⁻¹ |>.neg
+      (measurable_subtypeVal.const_mul c)).const_mul B⁻¹ |>.neg
   · simp only [refFallback_of_ne B c Jm k hn]
     exact measurable_const
 
@@ -522,10 +522,10 @@ theorem means_stage (N K k L D H : ℕ) (hD : 2 ≤ D) (CG Cw : ℕ → ℝ) (Cj
           ENNReal.ofReal (Real.sqrt (π u / π v)) *
             ((∑ d : Finset.Icc 2 (N + D), coefficientSeminorm E K' T₀ T₁
                 (ceLetter kset ϖ (ℓ ^ 2) ρ (dstar / ρ) (N + D) chart label s₀ s₁ Lb r v u d) *
-                (ENNReal.ofReal (B * E ^ (d.1 - 2)))⁻¹) +
+                (ENNReal.ofReal (B * E ^ (d.val - 2)))⁻¹) +
               ∑ d : Finset.Icc 2 (N + D), coefficientSeminorm ρ K' T₀ T₁
                 (ceLetter kset ϖ (ℓ ^ 2) ρ (dstar / ρ) (N + D) chart label s₀ s₁ Lb r v u d) *
-                (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹) ≤
+                (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹) ≤
             ENNReal.ofReal (2 * ((N + D : ℕ) : ℝ) ^ 2 * ((K' : ℝ) + 1) * (Ct * C₂) *
               (Real.sqrt (π u / π v) *
                 ((Matrix.of fun v' u' => b v' u' / Real.sqrt (π u' / π v')) ^ r) v u))) := by

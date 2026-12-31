@@ -128,7 +128,7 @@ theorem perm_eq (a : Fin 3) (z : K) (t : B) :
 theorem hi_size (a : Fin 3) (s : ℤ) (b : Tag) :
     size s (b.comp (coord (hiPerm a)).symm.toLinearMap) = size s b := by
   unfold size
-  simp only [LinearMap.comp_apply,LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply,LinearEquiv.coe_toLinearMap]
   have fixed : (coord (hiPerm a)).symm (e₁+e₂+e₃) = e₁+e₂+e₃ := by
     funext i
     revert i a

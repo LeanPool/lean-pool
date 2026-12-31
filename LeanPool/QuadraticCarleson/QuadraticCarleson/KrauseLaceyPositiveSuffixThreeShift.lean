@@ -102,7 +102,7 @@ theorem enorm_finitePositiveDyadicSuffixMaxOperator_le_globalTailMaximal
   rw [← finitePositiveGlobalTail_eq_positiveDyadicSuffix f j N m hmN x]
   exact le_iSup
     (fun ell : {ell : ℤ // j + 2 ≤ ell} ↦
-      ‖finitePositiveGlobalTail (j + (N : ℤ) - 1) (Finset.range N) f ell.1 x‖ₑ)
+      ‖finitePositiveGlobalTail (j + (N : ℤ) - 1) (Finset.range N) f ell.val x‖ₑ)
     ⟨j + (m : ℤ) + 2, by omega⟩
 
 /-- A concrete three-shift and parent-closed-forest reduction for the unit

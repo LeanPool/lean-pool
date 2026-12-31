@@ -134,7 +134,7 @@ theorem translativeCoveringNumber_le_greedy (S : Finset E) (hS : S.Nonempty)
     q ^ k ≤ Real.exp (-(1 / F)) ^ k :=
       pow_le_pow_left₀ hq (by
         simpa [q, sub_eq_add_neg, add_comm] using Real.add_one_le_exp (-(1 / F))) _
-    _ = Real.exp (-(k : ℝ) / F) := by rw [← Real.exp_nat_mul]; congr 1; ring
+    _ = Real.exp (-(k : ℝ) / F) := by rw [← Real.exp_natCast_mul]; congr 1; ring
   have hRone : (R.card : ℝ) ≤ 1 := calc
     (R.card : ℝ) ≤ S.card * q ^ k := hR
     _ ≤ S.card * Real.exp (-(k : ℝ) / F) := mul_le_mul_of_nonneg_left hpow hS0.le

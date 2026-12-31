@@ -42,7 +42,7 @@ theorem compactUniformTaylor_of_compactMaps {X : Type*} [TopologicalSpace X]
     simpa only [Metric.mem_ball, Real.dist_eq, sub_zero] using hg
   have H := ContinuousMap.norm_coe_le_norm (F g - U - g • B) y
   have hpoint : |branch g x - u x - g * b x| ≤ ‖F g - U - g • B‖ := by
-    simpa only [ContinuousMap.sub_apply, ContinuousMap.smul_apply, smul_eq_mul,
+    simpa only [sub_apply, smul_apply, smul_eq_mul,
       hF, hU, hB, Real.norm_eq_abs, y] using H
   calc
     _ ≤ ‖F g - U - g • B‖ := hpoint

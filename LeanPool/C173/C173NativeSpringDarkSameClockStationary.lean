@@ -41,7 +41,7 @@ theorem native_spring_dark_same_clock_monomial_second_stationary
     have hw := native_pair_conditional_occurrence G hK hα hκ hT path hind hH
       (0 : Call34.BrightPath H) a i (fun _ => t) (l++l)
     simpa only [J, μ, v, Call29.occurrenceProduct_append, pow_two,
-      ContinuousMap.zero_apply, zero_div, mul_zero, darkCovEntry, temporal,
+      zero_apply, zero_div, mul_zero, darkCovEntry, temporal,
       sub_self, abs_zero, Real.exp_zero, mul_one] using hw
   change ∀ s t : Horizon (H : ℝ), MemLp (J s) 2 μ ∧
     (∫ x, (J s x) ^ 2 ∂μ) = ∫ x, (J t x) ^ 2 ∂μ

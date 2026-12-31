@@ -216,8 +216,8 @@ theorem not_connected [T2Space (SurfaceModel a b c)] {I J : ℕ} (hI : 2 * a + b
     linarith
   obtain ⟨x, -, hx₁, hx₂⟩ := hK _ _ hV₁ hV₂ hcover hmem₁ hmem₂
   obtain ⟨ζ, rfl⟩ := hx₁
-  refine hx₂ ⟨ζ.1, ⟨?_, ζ.2.2⟩, rfl⟩
-  exact mem_closedBall.mpr (mem_ball.mp ζ.2.1).le
+  refine hx₂ ⟨ζ.val, ⟨?_, ζ.property.2⟩, rfl⟩
+  exact mem_closedBall.mpr (mem_ball.mp ζ.property.1).le
 
 /-- A model has at least `c` cuffs. -/
 theorem le_encard_cuffs [T2Space (SurfaceModel a b c)] :

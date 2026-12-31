@@ -32,6 +32,884 @@ open NFChoice.DefinitionLeaves.AlphaFocusedFV
 open NFChoice.DirectNominalPrf
 open NFChoice.DirectNominalPrf.Nominal
 
+/-! Shared variables, support facts, and alpha certificates for `nominalDfP6`. -/
+
+
+namespace P6Alpha
+
+/-- Bound variable `alphaDummy000` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy000 (A : Class) : Var :=
+  (freshVar ((A).fv) 0)
+
+/-- Bound variable `alphaDummy001` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy001 (A : Class) : Var :=
+  (freshVar (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv (alphaDummy000 A))))) A)).fv ∪
+    ((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv (alphaDummy000 A))))) A)).fv) 0)
+
+/-- Bound variable `alphaDummy002` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy002 (x : Var) (A : Class) : Var :=
+  (freshVar (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv x)))) A)).fv ∪
+    ((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv x)))) A)).fv) 0)
+
+/-- Bound variable `alphaDummy003` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy003 (A : Class) : Var :=
+  (freshVar (((synCxpk (synCvv) (synCsn (synCsn (Class.cv (alphaDummy000 A)))))).fv ∪ (A).fv) 0)
+
+/-- Bound variable `alphaDummy004` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy004 (x : Var) (A : Class) : Var :=
+  (freshVar (((synCxpk (synCvv) (synCsn (synCsn (Class.cv x))))).fv ∪ (A).fv) 0)
+
+/-- Bound variable `alphaDummy005` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy005 (A : Class) : Var :=
+  (freshVar (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv (alphaDummy000 A))))).fv) 0)
+
+/-- Bound variable `alphaDummy006` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy006 (A : Class) : Var :=
+  (freshVar (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv (alphaDummy000 A))))).fv) 1)
+
+/-- Bound variable `alphaDummy007` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy007 (A : Class) : Var :=
+  (freshVar (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv (alphaDummy000 A))))).fv) 2)
+
+/-- Bound variable `alphaDummy008` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy008 (x : Var) : Var :=
+  (freshVar (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv) 0)
+
+/-- Bound variable `alphaDummy009` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy009 (x : Var) : Var :=
+  (freshVar (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv) 1)
+
+/-- Bound variable `alphaDummy010` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy010 (x : Var) : Var :=
+  (freshVar (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv) 2)
+
+/-- Bound variable `alphaDummy011` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy011 (A : Class) : Var :=
+  (freshVar (((synCcompl (synCsn (synCsn (Class.cv (alphaDummy006 A)))))).fv ∪
+    ((synCcompl (synCsn (synCpr (Class.cv (alphaDummy006 A)) (Class.cv (alphaDummy007 A)))))).fv) 0)
+
+/-- Bound variable `alphaDummy012` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy012 (x : Var) : Var :=
+  (freshVar (((synCcompl (synCsn (synCsn (Class.cv (alphaDummy009 x)))))).fv ∪
+    ((synCcompl (synCsn (synCpr (Class.cv (alphaDummy009 x)) (Class.cv (alphaDummy010 x)))))).fv) 0)
+
+/-- Bound variable `alphaDummy013` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy013 (A : Class) : Var :=
+  (freshVar (((synCsn (synCsn (Class.cv (alphaDummy006 A))))).fv ∪
+    ((synCsn (synCsn (Class.cv (alphaDummy006 A))))).fv) 0)
+
+/-- Bound variable `alphaDummy014` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy014 (x : Var) : Var :=
+  (freshVar (((synCsn (synCsn (Class.cv (alphaDummy009 x))))).fv ∪
+    ((synCsn (synCsn (Class.cv (alphaDummy009 x))))).fv) 0)
+
+/-- Bound variable `alphaDummy015` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy015 (A : Class) : Var :=
+  (freshVar (((synCsn (Class.cv (alphaDummy006 A)))).fv) 0)
+
+/-- Bound variable `alphaDummy016` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy016 (x : Var) : Var :=
+  (freshVar (((synCsn (Class.cv (alphaDummy009 x)))).fv) 0)
+
+/-- Bound variable `alphaDummy017` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy017 (A : Class) : Var :=
+  (freshVar (((Class.cv (alphaDummy006 A))).fv) 0)
+
+/-- Bound variable `alphaDummy018` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy018 (x : Var) : Var :=
+  (freshVar (((Class.cv (alphaDummy009 x))).fv) 0)
+
+/-- Bound variable `alphaDummy019` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy019 (A : Class) : Var :=
+  (freshVar (((synCsn (synCpr (Class.cv (alphaDummy006 A)) (Class.cv (alphaDummy007 A))))).fv ∪
+    ((synCsn (synCpr (Class.cv (alphaDummy006 A)) (Class.cv (alphaDummy007 A))))).fv) 0)
+
+/-- Bound variable `alphaDummy020` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy020 (x : Var) : Var :=
+  (freshVar (((synCsn (synCpr (Class.cv (alphaDummy009 x)) (Class.cv (alphaDummy010 x))))).fv ∪
+    ((synCsn (synCpr (Class.cv (alphaDummy009 x)) (Class.cv (alphaDummy010 x))))).fv) 0)
+
+/-- Bound variable `alphaDummy021` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy021 (A : Class) : Var :=
+  (freshVar (((synCpr (Class.cv (alphaDummy006 A)) (Class.cv (alphaDummy007 A)))).fv) 0)
+
+/-- Bound variable `alphaDummy022` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy022 (x : Var) : Var :=
+  (freshVar (((synCpr (Class.cv (alphaDummy009 x)) (Class.cv (alphaDummy010 x)))).fv) 0)
+
+/-- Bound variable `alphaDummy023` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy023 (A : Class) : Var :=
+  (freshVar (((synCcompl (synCsn (Class.cv (alphaDummy006 A))))).fv ∪
+    ((synCcompl (synCsn (Class.cv (alphaDummy007 A))))).fv) 0)
+
+/-- Bound variable `alphaDummy024` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy024 (x : Var) : Var :=
+  (freshVar (((synCcompl (synCsn (Class.cv (alphaDummy009 x))))).fv ∪
+    ((synCcompl (synCsn (Class.cv (alphaDummy010 x))))).fv) 0)
+
+/-- Bound variable `alphaDummy025` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy025 (A : Class) : Var :=
+  (freshVar (((synCsn (Class.cv (alphaDummy006 A)))).fv ∪
+    ((synCsn (Class.cv (alphaDummy006 A)))).fv) 0)
+
+/-- Bound variable `alphaDummy026` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy026 (x : Var) : Var :=
+  (freshVar (((synCsn (Class.cv (alphaDummy009 x)))).fv ∪
+    ((synCsn (Class.cv (alphaDummy009 x)))).fv) 0)
+
+/-- Bound variable `alphaDummy027` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy027 (A : Class) : Var :=
+  (freshVar (((synCsn (Class.cv (alphaDummy007 A)))).fv ∪
+    ((synCsn (Class.cv (alphaDummy007 A)))).fv) 0)
+
+/-- Bound variable `alphaDummy028` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy028 (x : Var) : Var :=
+  (freshVar (((synCsn (Class.cv (alphaDummy010 x)))).fv ∪
+    ((synCsn (Class.cv (alphaDummy010 x)))).fv) 0)
+
+/-- Bound variable `alphaDummy029` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy029 (A : Class) : Var :=
+  (freshVar (((Class.cv (alphaDummy007 A))).fv) 0)
+
+/-- Bound variable `alphaDummy030` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy030 (x : Var) : Var :=
+  (freshVar (((Class.cv (alphaDummy010 x))).fv) 0)
+
+/-- Bound variable `alphaDummy031` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy031 : Var :=
+  (freshVar ((∅ : Finset Var)) 0)
+
+/-- Bound variable `alphaDummy032` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy032 (A : Class) : Var :=
+  (freshVar (((synCsn (Class.cv (alphaDummy000 A)))).fv) 0)
+
+/-- Bound variable `alphaDummy033` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy033 (x : Var) : Var :=
+  (freshVar (((synCsn (Class.cv x))).fv) 0)
+
+/-- Bound variable `alphaDummy034` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy034 (A : Class) : Var :=
+  (freshVar (((Class.cv (alphaDummy000 A))).fv) 0)
+
+/-- Bound variable `alphaDummy035` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def alphaDummy035 (x : Var) : Var :=
+  (freshVar (((Class.cv x)).fv) 0)
+
+theorem fresh_010 (A : Class) :
+    (alphaDummy001 A) ∉ (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv (alphaDummy000 A)))))
+      A)).fv ∪ ((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv (alphaDummy000 A))))) A)).fv)
+      := by
+  exact
+    freshVar_not_mem
+      (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv (alphaDummy000 A))))) A)).fv ∪
+        ((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv (alphaDummy000 A))))) A)).fv)
+      0
+
+theorem fresh_011 (x : Var) (A : Class) :
+    (alphaDummy002 x A) ∉ (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv x)))) A)).fv ∪
+      ((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv x)))) A)).fv) := by
+  exact
+    freshVar_not_mem
+      (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv x)))) A)).fv ∪
+        ((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv x)))) A)).fv)
+      0
+
+theorem fresh_038 (A : Class) :
+    (alphaDummy003 A) ∉ (((synCxpk (synCvv) (synCsn (synCsn (Class.cv (alphaDummy000 A)))))).fv ∪
+      (A).fv) := by
+  exact
+    freshVar_not_mem
+      (((synCxpk (synCvv) (synCsn (synCsn (Class.cv (alphaDummy000 A)))))).fv ∪ (A).fv)
+      0
+
+theorem fresh_039 (x : Var) (A : Class) :
+    (alphaDummy004 x A) ∉ (((synCxpk (synCvv) (synCsn (synCsn (Class.cv x))))).fv ∪ (A).fv) := by
+  exact
+    freshVar_not_mem
+      (((synCxpk (synCvv) (synCsn (synCsn (Class.cv x))))).fv ∪ (A).fv) 0
+
+theorem fresh_040 (A : Class) : (alphaDummy000 A) ∉ ((A).fv) := by
+  exact freshVar_not_mem ((A).fv) 0
+
+theorem support_part_0000 (A : Class) :
+    (alphaDummy006 A) ∈ (((synCcompl (synCsn (synCsn (Class.cv (alphaDummy006 A)))))).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, fv_syn_ccompl, fv_syn_csn, eq_self]
+
+theorem support_mem_0000 (A : Class) :
+    (alphaDummy006 A) ∈ (((synCcompl (synCsn (synCsn (Class.cv (alphaDummy006 A)))))).fv ∪
+      ((synCcompl (synCsn (synCpr (Class.cv (alphaDummy006 A)) (Class.cv (alphaDummy007 A)))))).fv)
+      := by
+  exact
+    (Finset.mem_union_left (((synCcompl (synCsn
+            (synCpr (Class.cv (alphaDummy006 A)) (Class.cv (alphaDummy007 A)))))).fv)
+      (support_part_0000 A))
+
+theorem support_part_0001 (x : Var) :
+    (alphaDummy009 x) ∈ (((synCcompl (synCsn (synCsn (Class.cv (alphaDummy009 x)))))).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, fv_syn_ccompl, fv_syn_csn, eq_self]
+
+theorem support_mem_0001 (x : Var) :
+    (alphaDummy009 x) ∈ (((synCcompl (synCsn (synCsn (Class.cv (alphaDummy009 x)))))).fv ∪
+      ((synCcompl (synCsn (synCpr (Class.cv (alphaDummy009 x)) (Class.cv (alphaDummy010 x)))))).fv)
+      := by
+  exact
+    (Finset.mem_union_left (((synCcompl (synCsn
+            (synCpr (Class.cv (alphaDummy009 x)) (Class.cv (alphaDummy010 x)))))).fv)
+      (support_part_0001 x))
+
+theorem support_part_0002 (A : Class) :
+    (alphaDummy006 A) ∈ (((synCsn (synCsn (Class.cv (alphaDummy006 A))))).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
+
+theorem support_mem_0002 (A : Class) :
+    (alphaDummy006 A) ∈ (((synCsn (synCsn (Class.cv (alphaDummy006 A))))).fv ∪
+      ((synCsn (synCsn (Class.cv (alphaDummy006 A))))).fv) := by
+  exact
+    (Finset.mem_union_left (((synCsn (synCsn (Class.cv (alphaDummy006 A))))).fv)
+      (support_part_0002 A))
+
+theorem support_part_0003 (x : Var) :
+    (alphaDummy009 x) ∈ (((synCsn (synCsn (Class.cv (alphaDummy009 x))))).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
+
+theorem support_mem_0003 (x : Var) :
+    (alphaDummy009 x) ∈ (((synCsn (synCsn (Class.cv (alphaDummy009 x))))).fv ∪
+      ((synCsn (synCsn (Class.cv (alphaDummy009 x))))).fv) := by
+  exact
+    (Finset.mem_union_left (((synCsn (synCsn (Class.cv (alphaDummy009 x))))).fv)
+      (support_part_0003 x))
+
+theorem support_part_0004 (A : Class) :
+    (alphaDummy006 A) ∈ (((synCsn (Class.cv (alphaDummy006 A)))).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
+
+theorem support_mem_0004 (A : Class) :
+    (alphaDummy006 A) ∈ (((synCsn (Class.cv (alphaDummy006 A)))).fv) := by
+  exact (support_part_0004 A)
+
+theorem support_part_0005 (x : Var) :
+    (alphaDummy009 x) ∈ (((synCsn (Class.cv (alphaDummy009 x)))).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
+
+theorem support_mem_0005 (x : Var) :
+    (alphaDummy009 x) ∈ (((synCsn (Class.cv (alphaDummy009 x)))).fv) := by
+  exact (support_part_0005 x)
+
+theorem support_part_0006 (A : Class) : (alphaDummy006 A) ∈ (((Class.cv (alphaDummy006 A))).fv) :=
+  by
+  simp only [Finset.mem_singleton, fv_class_cv, eq_self]
+
+theorem support_mem_0006 (A : Class) : (alphaDummy006 A) ∈ (((Class.cv (alphaDummy006 A))).fv) := by
+  exact (support_part_0006 A)
+
+theorem support_part_0007 (x : Var) : (alphaDummy009 x) ∈ (((Class.cv (alphaDummy009 x))).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, eq_self]
+
+theorem support_mem_0007 (x : Var) : (alphaDummy009 x) ∈ (((Class.cv (alphaDummy009 x))).fv) := by
+  exact (support_part_0007 x)
+
+theorem support_part_0008 (A : Class) :
+    (alphaDummy006 A) ∈ (((synCsn (synCpr (Class.cv (alphaDummy006 A))
+      (Class.cv (alphaDummy007 A))))).fv) := by
+  simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_cpr,
+    fv_syn_csn, eq_self, true_or]
+
+theorem support_mem_0008 (A : Class) :
+    (alphaDummy006 A) ∈ (((synCsn (synCpr (Class.cv (alphaDummy006 A))
+      (Class.cv (alphaDummy007 A))))).fv ∪ ((synCsn (synCpr (Class.cv (alphaDummy006 A))
+      (Class.cv (alphaDummy007 A))))).fv) := by
+  exact
+    (Finset.mem_union_left
+      (((synCsn (synCpr (Class.cv (alphaDummy006 A)) (Class.cv (alphaDummy007 A))))).fv)
+      (support_part_0008 A))
+
+theorem support_part_0009 (x : Var) :
+    (alphaDummy009 x) ∈ (((synCsn (synCpr (Class.cv (alphaDummy009 x))
+      (Class.cv (alphaDummy010 x))))).fv) := by
+  simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_cpr,
+    fv_syn_csn, eq_self, true_or]
+
+theorem support_mem_0009 (x : Var) :
+    (alphaDummy009 x) ∈ (((synCsn (synCpr (Class.cv (alphaDummy009 x))
+      (Class.cv (alphaDummy010 x))))).fv ∪ ((synCsn (synCpr (Class.cv (alphaDummy009 x))
+      (Class.cv (alphaDummy010 x))))).fv) := by
+  exact
+    (Finset.mem_union_left
+      (((synCsn (synCpr (Class.cv (alphaDummy009 x)) (Class.cv (alphaDummy010 x))))).fv)
+      (support_part_0009 x))
+
+theorem support_part_0010 (A : Class) :
+    (alphaDummy006 A) ∈ (((synCpr (Class.cv (alphaDummy006 A)) (Class.cv (alphaDummy007 A)))).fv) :=
+  by
+  simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_cpr, eq_self,
+    true_or]
+
+theorem support_mem_0010 (A : Class) :
+    (alphaDummy006 A) ∈ (((synCpr (Class.cv (alphaDummy006 A)) (Class.cv (alphaDummy007 A)))).fv) :=
+  by
+  exact (support_part_0010 A)
+
+theorem support_part_0011 (x : Var) :
+    (alphaDummy009 x) ∈ (((synCpr (Class.cv (alphaDummy009 x)) (Class.cv (alphaDummy010 x)))).fv) :=
+  by
+  simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_cpr, eq_self,
+    true_or]
+
+theorem support_mem_0011 (x : Var) :
+    (alphaDummy009 x) ∈ (((synCpr (Class.cv (alphaDummy009 x)) (Class.cv (alphaDummy010 x)))).fv) :=
+  by
+  exact (support_part_0011 x)
+
+theorem support_part_0012 (A : Class) :
+    (alphaDummy006 A) ∈ (((synCcompl (synCsn (Class.cv (alphaDummy006 A))))).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, fv_syn_ccompl, fv_syn_csn, eq_self]
+
+theorem support_mem_0012 (A : Class) :
+    (alphaDummy006 A) ∈ (((synCcompl (synCsn (Class.cv (alphaDummy006 A))))).fv ∪
+      ((synCcompl (synCsn (Class.cv (alphaDummy007 A))))).fv) := by
+  exact
+    (Finset.mem_union_left (((synCcompl (synCsn (Class.cv (alphaDummy007 A))))).fv)
+      (support_part_0012 A))
+
+theorem support_part_0013 (x : Var) :
+    (alphaDummy009 x) ∈ (((synCcompl (synCsn (Class.cv (alphaDummy009 x))))).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, fv_syn_ccompl, fv_syn_csn, eq_self]
+
+theorem support_mem_0013 (x : Var) :
+    (alphaDummy009 x) ∈ (((synCcompl (synCsn (Class.cv (alphaDummy009 x))))).fv ∪
+      ((synCcompl (synCsn (Class.cv (alphaDummy010 x))))).fv) := by
+  exact
+    (Finset.mem_union_left (((synCcompl (synCsn (Class.cv (alphaDummy010 x))))).fv)
+      (support_part_0013 x))
+
+theorem support_part_0014 (A : Class) :
+    (alphaDummy006 A) ∈ (((synCsn (Class.cv (alphaDummy006 A)))).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
+
+theorem support_mem_0014 (A : Class) :
+    (alphaDummy006 A) ∈ (((synCsn (Class.cv (alphaDummy006 A)))).fv ∪
+      ((synCsn (Class.cv (alphaDummy006 A)))).fv) := by
+  exact
+    (Finset.mem_union_left (((synCsn (Class.cv (alphaDummy006 A)))).fv) (support_part_0014 A))
+
+theorem support_part_0015 (x : Var) :
+    (alphaDummy009 x) ∈ (((synCsn (Class.cv (alphaDummy009 x)))).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
+
+theorem support_mem_0015 (x : Var) :
+    (alphaDummy009 x) ∈ (((synCsn (Class.cv (alphaDummy009 x)))).fv ∪
+      ((synCsn (Class.cv (alphaDummy009 x)))).fv) := by
+  exact
+    (Finset.mem_union_left (((synCsn (Class.cv (alphaDummy009 x)))).fv) (support_part_0015 x))
+
+theorem support_part_0016 (A : Class) :
+    (alphaDummy007 A) ∈ (((synCcompl (synCsn (synCpr (Class.cv (alphaDummy006 A))
+      (Class.cv (alphaDummy007 A)))))).fv) := by
+  simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_ccompl,
+    fv_syn_cpr, fv_syn_csn, eq_self, or_true]
+
+theorem support_mem_0016 (A : Class) :
+    (alphaDummy007 A) ∈ (((synCcompl (synCsn (synCsn (Class.cv (alphaDummy006 A)))))).fv ∪
+      ((synCcompl (synCsn (synCpr (Class.cv (alphaDummy006 A)) (Class.cv (alphaDummy007 A)))))).fv)
+      := by
+  exact
+    (Finset.mem_union_right (((synCcompl (synCsn (synCsn (Class.cv (alphaDummy006 A)))))).fv)
+      (support_part_0016 A))
+
+theorem support_part_0017 (x : Var) :
+    (alphaDummy010 x) ∈ (((synCcompl (synCsn (synCpr (Class.cv (alphaDummy009 x))
+      (Class.cv (alphaDummy010 x)))))).fv) := by
+  simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_ccompl,
+    fv_syn_cpr, fv_syn_csn, eq_self, or_true]
+
+theorem support_mem_0017 (x : Var) :
+    (alphaDummy010 x) ∈ (((synCcompl (synCsn (synCsn (Class.cv (alphaDummy009 x)))))).fv ∪
+      ((synCcompl (synCsn (synCpr (Class.cv (alphaDummy009 x)) (Class.cv (alphaDummy010 x)))))).fv)
+      := by
+  exact
+    (Finset.mem_union_right (((synCcompl (synCsn (synCsn (Class.cv (alphaDummy009 x)))))).fv)
+      (support_part_0017 x))
+
+theorem support_part_0018 (A : Class) :
+    (alphaDummy007 A) ∈ (((synCsn (synCpr (Class.cv (alphaDummy006 A))
+      (Class.cv (alphaDummy007 A))))).fv) := by
+  simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_cpr,
+    fv_syn_csn, eq_self, or_true]
+
+theorem support_mem_0018 (A : Class) :
+    (alphaDummy007 A) ∈ (((synCsn (synCpr (Class.cv (alphaDummy006 A))
+      (Class.cv (alphaDummy007 A))))).fv ∪ ((synCsn (synCpr (Class.cv (alphaDummy006 A))
+      (Class.cv (alphaDummy007 A))))).fv) := by
+  exact
+    (Finset.mem_union_left
+      (((synCsn (synCpr (Class.cv (alphaDummy006 A)) (Class.cv (alphaDummy007 A))))).fv)
+      (support_part_0018 A))
+
+theorem support_part_0019 (x : Var) :
+    (alphaDummy010 x) ∈ (((synCsn (synCpr (Class.cv (alphaDummy009 x))
+      (Class.cv (alphaDummy010 x))))).fv) := by
+  simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_cpr,
+    fv_syn_csn, eq_self, or_true]
+
+theorem support_mem_0019 (x : Var) :
+    (alphaDummy010 x) ∈ (((synCsn (synCpr (Class.cv (alphaDummy009 x))
+      (Class.cv (alphaDummy010 x))))).fv ∪ ((synCsn (synCpr (Class.cv (alphaDummy009 x))
+      (Class.cv (alphaDummy010 x))))).fv) := by
+  exact
+    (Finset.mem_union_left
+      (((synCsn (synCpr (Class.cv (alphaDummy009 x)) (Class.cv (alphaDummy010 x))))).fv)
+      (support_part_0019 x))
+
+theorem support_part_0020 (A : Class) :
+    (alphaDummy007 A) ∈ (((synCpr (Class.cv (alphaDummy006 A)) (Class.cv (alphaDummy007 A)))).fv) :=
+  by
+  simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_cpr, eq_self,
+    or_true]
+
+theorem support_mem_0020 (A : Class) :
+    (alphaDummy007 A) ∈ (((synCpr (Class.cv (alphaDummy006 A)) (Class.cv (alphaDummy007 A)))).fv) :=
+  by
+  exact (support_part_0020 A)
+
+theorem support_part_0021 (x : Var) :
+    (alphaDummy010 x) ∈ (((synCpr (Class.cv (alphaDummy009 x)) (Class.cv (alphaDummy010 x)))).fv) :=
+  by
+  simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_cpr, eq_self,
+    or_true]
+
+theorem support_mem_0021 (x : Var) :
+    (alphaDummy010 x) ∈ (((synCpr (Class.cv (alphaDummy009 x)) (Class.cv (alphaDummy010 x)))).fv) :=
+  by
+  exact (support_part_0021 x)
+
+theorem support_part_0022 (A : Class) :
+    (alphaDummy007 A) ∈ (((synCcompl (synCsn (Class.cv (alphaDummy007 A))))).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, fv_syn_ccompl, fv_syn_csn, eq_self]
+
+theorem support_mem_0022 (A : Class) :
+    (alphaDummy007 A) ∈ (((synCcompl (synCsn (Class.cv (alphaDummy006 A))))).fv ∪
+      ((synCcompl (synCsn (Class.cv (alphaDummy007 A))))).fv) := by
+  exact
+    (Finset.mem_union_right (((synCcompl (synCsn (Class.cv (alphaDummy006 A))))).fv)
+      (support_part_0022 A))
+
+theorem support_part_0023 (x : Var) :
+    (alphaDummy010 x) ∈ (((synCcompl (synCsn (Class.cv (alphaDummy010 x))))).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, fv_syn_ccompl, fv_syn_csn, eq_self]
+
+theorem support_mem_0023 (x : Var) :
+    (alphaDummy010 x) ∈ (((synCcompl (synCsn (Class.cv (alphaDummy009 x))))).fv ∪
+      ((synCcompl (synCsn (Class.cv (alphaDummy010 x))))).fv) := by
+  exact
+    (Finset.mem_union_right (((synCcompl (synCsn (Class.cv (alphaDummy009 x))))).fv)
+      (support_part_0023 x))
+
+theorem support_part_0024 (A : Class) :
+    (alphaDummy007 A) ∈ (((synCsn (Class.cv (alphaDummy007 A)))).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
+
+theorem support_mem_0024 (A : Class) :
+    (alphaDummy007 A) ∈ (((synCsn (Class.cv (alphaDummy007 A)))).fv ∪
+      ((synCsn (Class.cv (alphaDummy007 A)))).fv) := by
+  exact
+    (Finset.mem_union_left (((synCsn (Class.cv (alphaDummy007 A)))).fv) (support_part_0024 A))
+
+theorem support_part_0025 (x : Var) :
+    (alphaDummy010 x) ∈ (((synCsn (Class.cv (alphaDummy010 x)))).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
+
+theorem support_mem_0025 (x : Var) :
+    (alphaDummy010 x) ∈ (((synCsn (Class.cv (alphaDummy010 x)))).fv ∪
+      ((synCsn (Class.cv (alphaDummy010 x)))).fv) := by
+  exact
+    (Finset.mem_union_left (((synCsn (Class.cv (alphaDummy010 x)))).fv) (support_part_0025 x))
+
+theorem support_part_0026 (A : Class) : (alphaDummy007 A) ∈ (((Class.cv (alphaDummy007 A))).fv) :=
+  by
+  simp only [Finset.mem_singleton, fv_class_cv, eq_self]
+
+theorem support_mem_0026 (A : Class) : (alphaDummy007 A) ∈ (((Class.cv (alphaDummy007 A))).fv) := by
+  exact (support_part_0026 A)
+
+theorem support_part_0027 (x : Var) : (alphaDummy010 x) ∈ (((Class.cv (alphaDummy010 x))).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, eq_self]
+
+theorem support_mem_0027 (x : Var) : (alphaDummy010 x) ∈ (((Class.cv (alphaDummy010 x))).fv) := by
+  exact (support_part_0027 x)
+
+theorem support_part_0028 (A : Class) :
+    (alphaDummy000 A) ∈ (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv (alphaDummy000 A)))))
+      A)).fv) := by
+  simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_cnin,
+    fv_syn_csn, fv_syn_cvv, fv_syn_cxpk, eq_self, true_or, or_true]
+
+theorem support_mem_0028 (A : Class) :
+    (alphaDummy000 A) ∈ (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv (alphaDummy000 A)))))
+      A)).fv ∪ ((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv (alphaDummy000 A))))) A)).fv)
+      := by
+  exact
+    (Finset.mem_union_left
+      (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv (alphaDummy000 A))))) A)).fv)
+      (support_part_0028 A))
+
+theorem support_part_0029 (x : Var) (A : Class) :
+    x ∈ (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv x)))) A)).fv) := by
+  simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_cnin,
+    fv_syn_csn, fv_syn_cvv, fv_syn_cxpk, eq_self, true_or, or_true]
+
+theorem support_mem_0029 (x : Var) (A : Class) :
+    x ∈ (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv x)))) A)).fv ∪
+      ((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv x)))) A)).fv) := by
+  exact
+    (Finset.mem_union_left
+      (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv x)))) A)).fv)
+      (support_part_0029 x A))
+
+theorem support_part_0030 (A : Class) :
+    (alphaDummy000 A) ∈ (((synCxpk (synCvv) (synCsn (synCsn (Class.cv (alphaDummy000 A)))))).fv) :=
+  by
+  simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_csn,
+    fv_syn_cvv, fv_syn_cxpk, eq_self, or_true]
+
+theorem support_mem_0030 (A : Class) :
+    (alphaDummy000 A) ∈ (((synCxpk (synCvv) (synCsn (synCsn (Class.cv (alphaDummy000 A)))))).fv ∪
+      (A).fv) := by
+  exact (Finset.mem_union_left ((A).fv) (support_part_0030 A))
+
+theorem support_part_0031 (x : Var) :
+    x ∈ (((synCxpk (synCvv) (synCsn (synCsn (Class.cv x))))).fv) := by
+  simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_csn,
+    fv_syn_cvv, fv_syn_cxpk, eq_self, or_true]
+
+theorem support_mem_0031 (x : Var) (A : Class) :
+    x ∈ (((synCxpk (synCvv) (synCsn (synCsn (Class.cv x))))).fv ∪ (A).fv) := by
+  exact (Finset.mem_union_left ((A).fv) (support_part_0031 x))
+
+theorem support_part_0032 (A : Class) :
+    (alphaDummy000 A) ∈ (((synCsn (synCsn (Class.cv (alphaDummy000 A))))).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
+
+theorem support_mem_0032 (A : Class) :
+    (alphaDummy000 A) ∈ (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv (alphaDummy000 A))))).fv) := by
+  exact (Finset.mem_union_right (((synCvv)).fv) (support_part_0032 A))
+
+theorem support_part_0033 (x : Var) : x ∈ (((synCsn (synCsn (Class.cv x)))).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
+
+theorem support_mem_0033 (x : Var) : x ∈ (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv) := by
+  exact (Finset.mem_union_right (((synCvv)).fv) (support_part_0033 x))
+
+theorem support_part_0034 (A : Class) :
+    (alphaDummy000 A) ∈ (((synCsn (Class.cv (alphaDummy000 A)))).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
+
+theorem support_mem_0034 (A : Class) :
+    (alphaDummy000 A) ∈ (((synCsn (Class.cv (alphaDummy000 A)))).fv) := by
+  exact (support_part_0034 A)
+
+theorem support_part_0035 (x : Var) : x ∈ (((synCsn (Class.cv x))).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
+
+theorem support_mem_0035 (x : Var) : x ∈ (((synCsn (Class.cv x))).fv) := by
+  exact (support_part_0035 x)
+
+theorem support_part_0036 (A : Class) : (alphaDummy000 A) ∈ (((Class.cv (alphaDummy000 A))).fv) :=
+  by
+  simp only [Finset.mem_singleton, fv_class_cv, eq_self]
+
+theorem support_mem_0036 (A : Class) : (alphaDummy000 A) ∈ (((Class.cv (alphaDummy000 A))).fv) := by
+  exact (support_part_0036 A)
+
+theorem support_part_0037 (x : Var) : x ∈ (((Class.cv x)).fv) := by
+  simp only [Finset.mem_singleton, fv_class_cv, eq_self]
+
+theorem support_mem_0037 (x : Var) : x ∈ (((Class.cv x)).fv) := by
+  exact (support_part_0037 x)
+
+/-- Alpha certificate `splitAlpha0000` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def splitAlpha0000 (x : Var) (A : Class) :
+    TAlphaWff [((alphaDummy023 A), (alphaDummy024 x)), ((alphaDummy021 A), (alphaDummy022 x)),
+      ((alphaDummy019 A), (alphaDummy020 x)), ((alphaDummy011 A), (alphaDummy012 x)),
+      ((alphaDummy007 A), (alphaDummy010 x)), ((alphaDummy006 A), (alphaDummy009 x)),
+      ((alphaDummy005 A), (alphaDummy008 x)), ((alphaDummy003 A), (alphaDummy004 x A)),
+      ((alphaDummy001 A), (alphaDummy002 x A)), ((alphaDummy000 A), x)]
+      (Wff.imp (Wff.classMem (Class.cv (alphaDummy023 A))
+      (synCcompl (synCsn (Class.cv (alphaDummy006 A)))))
+      (Wff.neg (Wff.classMem (Class.cv (alphaDummy023 A))
+      (synCcompl (synCsn (Class.cv (alphaDummy007 A)))))))
+      (Wff.imp (Wff.classMem (Class.cv (alphaDummy024 x))
+      (synCcompl (synCsn (Class.cv (alphaDummy009 x)))))
+      (Wff.neg (Wff.classMem (Class.cv (alphaDummy024 x))
+      (synCcompl (synCsn (Class.cv (alphaDummy010 x))))))) :=
+  TAlphaWff.imp
+    (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+      TAlphaWff.neg <| TAlphaWff.conjSelf <|
+      TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+      TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cv <| TAlphaVar.there
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0006 A) 0))
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0007 x) 0)) <| TAlphaVar.there
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0014 A) 0))
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0015 x) 0)) <| TAlphaVar.there
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0012 A) 0))
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0013 x) 0)) <| TAlphaVar.there
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0010 A) 0))
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0011 x) 0)) <| TAlphaVar.there
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0008 A) 0))
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0009 x) 0)) <| TAlphaVar.there
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0000 A) 0))
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0001 x) 0)) <| TAlphaVar.there
+        (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv (alphaDummy000 A))))).fv)
+            (by decide))
+        (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv) (by decide)) <|
+      TAlphaVar.here _ _ _) <| TAlphaWff.neg <|
+  TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <| TAlphaWff.neg <|
+  TAlphaWff.conjSelf <| TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <|
+  TAlphaClass.cab <| TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cv <|
+  TAlphaVar.there (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0026 A) 0))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0027 x) 0)) <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0024 A) 0))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0025 x) 0)) <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0022 A) 0))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0023 x) 0)) <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0020 A) 0))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0021 x) 0)) <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0018 A) 0))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0019 x) 0)) <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0016 A) 0))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0017 x) 0)) <| TAlphaVar.here _ _ _
+
+/-- Alpha certificate `splitAlpha0001` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def splitAlpha0001 (x : Var) (A : Class) :
+    TAlphaWff [((alphaDummy007 A), (alphaDummy010 x)), ((alphaDummy006 A), (alphaDummy009 x)),
+      ((alphaDummy005 A), (alphaDummy008 x)), ((alphaDummy003 A), (alphaDummy004 x A)),
+      ((alphaDummy001 A), (alphaDummy002 x A)), ((alphaDummy000 A), x)]
+      (Wff.imp (Wff.classEq (Class.cv (alphaDummy005 A)) (synCopk (Class.cv (alphaDummy006 A))
+      (Class.cv (alphaDummy007 A)))) (Wff.neg (synWa (Wff.classMem (Class.cv (alphaDummy006 A))
+      (synCvv)) (Wff.classMem (Class.cv (alphaDummy007 A))
+      (synCsn (synCsn (Class.cv (alphaDummy000 A))))))))
+      (Wff.imp (Wff.classEq (Class.cv (alphaDummy008 x)) (synCopk (Class.cv (alphaDummy009 x))
+      (Class.cv (alphaDummy010 x)))) (Wff.neg (synWa (Wff.classMem (Class.cv (alphaDummy009 x))
+      (synCvv)) (Wff.classMem (Class.cv (alphaDummy010 x)) (synCsn (synCsn (Class.cv x))))))) :=
+  TAlphaWff.imp
+    (TAlphaWff.classEq
+        (TAlphaClass.cv <| TAlphaVar.there
+            (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv (alphaDummy000
+                A))))).fv) (by decide))
+            (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv) (by
+                decide)) <| TAlphaVar.there
+            (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv (alphaDummy000
+                A))))).fv) (by decide))
+            (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv) (by
+                decide)) <| TAlphaVar.here _ _ _) <| TAlphaClass.cab <| TAlphaWff.neg <|
+      TAlphaWff.conj
+        (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+          TAlphaWff.neg <| TAlphaWff.conjSelf <|
+          TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+          TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+          TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cv <|
+          TAlphaVar.there (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0006 A) 0))
+            (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0007 x) 0)) <| TAlphaVar.there
+            (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0004 A) 0))
+            (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0005 x) 0)) <| TAlphaVar.there
+            (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0002 A) 0))
+            (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0003 x) 0)) <| TAlphaVar.there
+            (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0000 A) 0))
+            (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0001 x) 0)) <| TAlphaVar.there
+            (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv (alphaDummy000
+                A))))).fv) (by decide))
+            (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv) (by
+                decide)) <| TAlphaVar.here _ _ _) <|
+      TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+      TAlphaWff.neg <| TAlphaWff.conjSelf <|
+      TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+      TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+      TAlphaWff.neg (TAlphaWff.neg (splitAlpha0000 x A))) <| TAlphaWff.neg <| TAlphaWff.conj
+    (TAlphaWff.classMem
+        (TAlphaClass.cv <| TAlphaVar.there
+            (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv (alphaDummy000
+                A))))).fv) (by decide))
+            (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv) (by
+                decide)) <| TAlphaVar.here _ _ _) <| TAlphaClass.cab <|
+      TAlphaWff.objEq (TAlphaVar.here _ _ _) (TAlphaVar.here _ _ _)) <|
+  TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+  TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+  TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cv <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0036 A) 0))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0037 x) 0)) <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0034 A) 0))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0035 x) 0)) <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0032 A) 2))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0033 x) 2)) <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0032 A) 1))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0033 x) 1)) <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0032 A) 0))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0033 x) 0)) <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0030 A) 0))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0031 x A) 0)) <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0028 A) 0))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0029 x A) 0)) <| TAlphaVar.here _ _ _
+
+/-- Alpha certificate `splitAlpha0002` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def splitAlpha0002 (x : Var) (A : Class) :
+    TAlphaWff [((alphaDummy023 A), (alphaDummy024 x)), ((alphaDummy021 A), (alphaDummy022 x)),
+      ((alphaDummy019 A), (alphaDummy020 x)), ((alphaDummy011 A), (alphaDummy012 x)),
+      ((alphaDummy007 A), (alphaDummy010 x)), ((alphaDummy006 A), (alphaDummy009 x)),
+      ((alphaDummy005 A), (alphaDummy008 x)), ((alphaDummy000 A), x)]
+      (Wff.imp (Wff.classMem (Class.cv (alphaDummy023 A))
+      (synCcompl (synCsn (Class.cv (alphaDummy006 A)))))
+      (Wff.neg (Wff.classMem (Class.cv (alphaDummy023 A))
+      (synCcompl (synCsn (Class.cv (alphaDummy007 A)))))))
+      (Wff.imp (Wff.classMem (Class.cv (alphaDummy024 x))
+      (synCcompl (synCsn (Class.cv (alphaDummy009 x)))))
+      (Wff.neg (Wff.classMem (Class.cv (alphaDummy024 x))
+      (synCcompl (synCsn (Class.cv (alphaDummy010 x))))))) :=
+  TAlphaWff.imp
+    (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+      TAlphaWff.neg <| TAlphaWff.conjSelf <|
+      TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+      TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cv <| TAlphaVar.there
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0006 A) 0))
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0007 x) 0)) <| TAlphaVar.there
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0014 A) 0))
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0015 x) 0)) <| TAlphaVar.there
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0012 A) 0))
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0013 x) 0)) <| TAlphaVar.there
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0010 A) 0))
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0011 x) 0)) <| TAlphaVar.there
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0008 A) 0))
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0009 x) 0)) <| TAlphaVar.there
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0000 A) 0))
+        (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0001 x) 0)) <| TAlphaVar.there
+        (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv (alphaDummy000 A))))).fv)
+            (by decide))
+        (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv) (by decide)) <|
+      TAlphaVar.here _ _ _) <| TAlphaWff.neg <|
+  TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <| TAlphaWff.neg <|
+  TAlphaWff.conjSelf <| TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <|
+  TAlphaClass.cab <| TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cv <|
+  TAlphaVar.there (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0026 A) 0))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0027 x) 0)) <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0024 A) 0))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0025 x) 0)) <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0022 A) 0))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0023 x) 0)) <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0020 A) 0))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0021 x) 0)) <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0018 A) 0))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0019 x) 0)) <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0016 A) 0))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0017 x) 0)) <| TAlphaVar.here _ _ _
+
+/-- Alpha certificate `splitAlpha0003` used by `nominalDfP6`. -/
+@[expose]
+noncomputable def splitAlpha0003 (x : Var) (A : Class) :
+    TAlphaWff [((alphaDummy007 A), (alphaDummy010 x)), ((alphaDummy006 A), (alphaDummy009 x)),
+      ((alphaDummy005 A), (alphaDummy008 x)), ((alphaDummy000 A), x)]
+      (Wff.imp (Wff.classEq (Class.cv (alphaDummy005 A)) (synCopk (Class.cv (alphaDummy006 A))
+      (Class.cv (alphaDummy007 A)))) (Wff.neg (synWa (Wff.classMem (Class.cv (alphaDummy006 A))
+      (synCvv)) (Wff.classMem (Class.cv (alphaDummy007 A))
+      (synCsn (synCsn (Class.cv (alphaDummy000 A))))))))
+      (Wff.imp (Wff.classEq (Class.cv (alphaDummy008 x)) (synCopk (Class.cv (alphaDummy009 x))
+      (Class.cv (alphaDummy010 x)))) (Wff.neg (synWa (Wff.classMem (Class.cv (alphaDummy009 x))
+      (synCvv)) (Wff.classMem (Class.cv (alphaDummy010 x)) (synCsn (synCsn (Class.cv x))))))) :=
+  TAlphaWff.imp
+    (TAlphaWff.classEq
+        (TAlphaClass.cv <| TAlphaVar.there
+            (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv (alphaDummy000
+                A))))).fv) (by decide))
+            (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv) (by
+                decide)) <| TAlphaVar.there
+            (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv (alphaDummy000
+                A))))).fv) (by decide))
+            (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv) (by
+                decide)) <| TAlphaVar.here _ _ _) <| TAlphaClass.cab <| TAlphaWff.neg <|
+      TAlphaWff.conj
+        (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+          TAlphaWff.neg <| TAlphaWff.conjSelf <|
+          TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+          TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+          TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cv <|
+          TAlphaVar.there (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0006 A) 0))
+            (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0007 x) 0)) <| TAlphaVar.there
+            (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0004 A) 0))
+            (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0005 x) 0)) <| TAlphaVar.there
+            (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0002 A) 0))
+            (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0003 x) 0)) <| TAlphaVar.there
+            (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0000 A) 0))
+            (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0001 x) 0)) <| TAlphaVar.there
+            (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv (alphaDummy000
+                A))))).fv) (by decide))
+            (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv) (by
+                decide)) <| TAlphaVar.here _ _ _) <|
+      TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+      TAlphaWff.neg <| TAlphaWff.conjSelf <|
+      TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+      TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+      TAlphaWff.neg (TAlphaWff.neg (splitAlpha0002 x A))) <| TAlphaWff.neg <| TAlphaWff.conj
+    (TAlphaWff.classMem
+        (TAlphaClass.cv <| TAlphaVar.there
+            (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv (alphaDummy000
+                A))))).fv) (by decide))
+            (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv) (by
+                decide)) <| TAlphaVar.here _ _ _) <| TAlphaClass.cab <|
+      TAlphaWff.objEq (TAlphaVar.here _ _ _) (TAlphaVar.here _ _ _)) <|
+  TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+  TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+  TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cv <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0036 A) 0))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0037 x) 0)) <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0034 A) 0))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0035 x) 0)) <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0032 A) 2))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0033 x) 2)) <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0032 A) 1))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0033 x) 1)) <| TAlphaVar.there
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0032 A) 0))
+    (Nat.ne_of_lt (mem_lt_freshVar (support_mem_0033 x) 0)) <| TAlphaVar.here _ _ _
+
+end P6Alpha
+
+open P6Alpha
+
 /-- Checked nominal proof certificate identified upstream as `nominal_df_p6`. -/
 @[expose]
 noncomputable def nominalDfP6 (x : Var) (A : Class) (dv_A_x : x ∉ A.fv) :
@@ -39,897 +917,28 @@ noncomputable def nominalDfP6 (x : Var) (A : Class) (dv_A_x : x ∉ A.fv) :
       (.classEq (synCp6 A)
         (.cab x (synWss (synCxpk (synCvv) (synCsn (synCsn (.cv x)))) A))) :=
   by
-  let alphaDummy000 : Var := (freshVar ((A).fv) 0)
-  let alphaDummy001 : Var :=
-    (freshVar (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv alphaDummy000))))
-            A)).fv ∪
-        ((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv alphaDummy000)))) A)).fv)
-      0)
-  let alphaDummy002 : Var :=
-    (freshVar (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv x)))) A)).fv ∪
-        ((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv x)))) A)).fv) 0)
-  let alphaDummy003 : Var :=
-    (freshVar
-      (((synCxpk (synCvv) (synCsn (synCsn (Class.cv alphaDummy000))))).fv ∪ (A).fv) 0)
-  let alphaDummy004 : Var :=
-    (freshVar (((synCxpk (synCvv) (synCsn (synCsn (Class.cv x))))).fv ∪ (A).fv) 0)
-  let alphaDummy005 : Var :=
-    (freshVar (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv alphaDummy000)))).fv) 0)
-  let alphaDummy006 : Var :=
-    (freshVar (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv alphaDummy000)))).fv) 1)
-  let alphaDummy007 : Var :=
-    (freshVar (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv alphaDummy000)))).fv) 2)
-  let alphaDummy008 : Var :=
-    (freshVar (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv) 0)
-  let alphaDummy009 : Var :=
-    (freshVar (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv) 1)
-  let alphaDummy010 : Var :=
-    (freshVar (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv) 2)
-  let alphaDummy011 : Var :=
-    (freshVar (((synCcompl (synCsn (synCsn (Class.cv alphaDummy006))))).fv ∪ ((synCcompl
-            (synCsn (synCpr (Class.cv alphaDummy006) (Class.cv alphaDummy007))))).fv) 0)
-  let alphaDummy012 : Var :=
-    (freshVar (((synCcompl (synCsn (synCsn (Class.cv alphaDummy009))))).fv ∪ ((synCcompl
-            (synCsn (synCpr (Class.cv alphaDummy009) (Class.cv alphaDummy010))))).fv) 0)
-  let alphaDummy013 : Var :=
-    (freshVar (((synCsn (synCsn (Class.cv alphaDummy006)))).fv ∪
-        ((synCsn (synCsn (Class.cv alphaDummy006)))).fv) 0)
-  let alphaDummy014 : Var :=
-    (freshVar (((synCsn (synCsn (Class.cv alphaDummy009)))).fv ∪
-        ((synCsn (synCsn (Class.cv alphaDummy009)))).fv) 0)
-  let alphaDummy015 : Var := (freshVar (((synCsn (Class.cv alphaDummy006))).fv) 0)
-  let alphaDummy016 : Var := (freshVar (((synCsn (Class.cv alphaDummy009))).fv) 0)
-  let alphaDummy017 : Var := (freshVar (((Class.cv alphaDummy006)).fv) 0)
-  let alphaDummy018 : Var := (freshVar (((Class.cv alphaDummy009)).fv) 0)
-  let alphaDummy019 : Var :=
-    (freshVar (((synCsn (synCpr (Class.cv alphaDummy006) (Class.cv alphaDummy007)))).fv ∪
-        ((synCsn (synCpr (Class.cv alphaDummy006) (Class.cv alphaDummy007)))).fv) 0)
-  let alphaDummy020 : Var :=
-    (freshVar (((synCsn (synCpr (Class.cv alphaDummy009) (Class.cv alphaDummy010)))).fv ∪
-        ((synCsn (synCpr (Class.cv alphaDummy009) (Class.cv alphaDummy010)))).fv) 0)
-  let alphaDummy021 : Var :=
-    (freshVar (((synCpr (Class.cv alphaDummy006) (Class.cv alphaDummy007))).fv) 0)
-  let alphaDummy022 : Var :=
-    (freshVar (((synCpr (Class.cv alphaDummy009) (Class.cv alphaDummy010))).fv) 0)
-  let alphaDummy023 : Var :=
-    (freshVar (((synCcompl (synCsn (Class.cv alphaDummy006)))).fv ∪
-        ((synCcompl (synCsn (Class.cv alphaDummy007)))).fv) 0)
-  let alphaDummy024 : Var :=
-    (freshVar (((synCcompl (synCsn (Class.cv alphaDummy009)))).fv ∪
-        ((synCcompl (synCsn (Class.cv alphaDummy010)))).fv) 0)
-  let alphaDummy025 : Var :=
-    (freshVar (((synCsn (Class.cv alphaDummy006))).fv ∪
-        ((synCsn (Class.cv alphaDummy006))).fv) 0)
-  let alphaDummy026 : Var :=
-    (freshVar (((synCsn (Class.cv alphaDummy009))).fv ∪
-        ((synCsn (Class.cv alphaDummy009))).fv) 0)
-  let alphaDummy027 : Var :=
-    (freshVar (((synCsn (Class.cv alphaDummy007))).fv ∪
-        ((synCsn (Class.cv alphaDummy007))).fv) 0)
-  let alphaDummy028 : Var :=
-    (freshVar (((synCsn (Class.cv alphaDummy010))).fv ∪
-        ((synCsn (Class.cv alphaDummy010))).fv) 0)
-  let alphaDummy029 : Var := (freshVar (((Class.cv alphaDummy007)).fv) 0)
-  let alphaDummy030 : Var := (freshVar (((Class.cv alphaDummy010)).fv) 0)
-  let alphaDummy031 : Var := (freshVar ((∅ : Finset Var)) 0)
-  let alphaDummy032 : Var := (freshVar (((synCsn (Class.cv alphaDummy000))).fv) 0)
-  let alphaDummy033 : Var := (freshVar (((synCsn (Class.cv x))).fv) 0)
-  let alphaDummy034 : Var := (freshVar (((Class.cv alphaDummy000)).fv) 0)
-  let alphaDummy035 : Var := (freshVar (((Class.cv x)).fv) 0)
-  have fresh_010 :
-    alphaDummy001 ∉
-      (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv alphaDummy000)))) A)).fv ∪
-        ((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv alphaDummy000))))
-            A)).fv) :=
-    by
-    exact
-      freshVar_not_mem
-        (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv alphaDummy000)))) A)).fv ∪
-          ((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv alphaDummy000)))) A)).fv)
-        0
-  have fresh_011 :
-    alphaDummy002 ∉
-      (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv x)))) A)).fv ∪
-        ((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv x)))) A)).fv) :=
-    by
-    exact
-      freshVar_not_mem
-        (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv x)))) A)).fv ∪
-          ((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv x)))) A)).fv)
-        0
-  have fresh_038 :
-    alphaDummy003 ∉
-      (((synCxpk (synCvv) (synCsn (synCsn (Class.cv alphaDummy000))))).fv ∪ (A).fv) :=
-    by
-    exact
-      freshVar_not_mem
-        (((synCxpk (synCvv) (synCsn (synCsn (Class.cv alphaDummy000))))).fv ∪ (A).fv)
-        0
-  have fresh_039 :
-    alphaDummy004 ∉
-      (((synCxpk (synCvv) (synCsn (synCsn (Class.cv x))))).fv ∪ (A).fv) :=
-    by
-    exact
-      freshVar_not_mem
-        (((synCxpk (synCvv) (synCsn (synCsn (Class.cv x))))).fv ∪ (A).fv) 0
-  have fresh_040 : alphaDummy000 ∉ ((A).fv) := by exact freshVar_not_mem ((A).fv) 0
-  have support_part_0000 :
-    alphaDummy006 ∈
-      (((synCcompl (synCsn (synCsn (Class.cv alphaDummy006))))).fv) :=
-    by simp only [Finset.mem_singleton, fv_class_cv, fv_syn_ccompl, fv_syn_csn, eq_self]
-  have support_mem_0000 :
-    alphaDummy006 ∈
-      (((synCcompl (synCsn (synCsn (Class.cv alphaDummy006))))).fv ∪ ((synCcompl (synCsn
-              (synCpr (Class.cv alphaDummy006) (Class.cv alphaDummy007))))).fv) :=
-    by
-    exact
-      (Finset.mem_union_left (((synCcompl (synCsn
-              (synCpr (Class.cv alphaDummy006) (Class.cv alphaDummy007))))).fv)
-        support_part_0000)
-  have support_part_0001 :
-    alphaDummy009 ∈
-      (((synCcompl (synCsn (synCsn (Class.cv alphaDummy009))))).fv) :=
-    by simp only [Finset.mem_singleton, fv_class_cv, fv_syn_ccompl, fv_syn_csn, eq_self]
-  have support_mem_0001 :
-    alphaDummy009 ∈
-      (((synCcompl (synCsn (synCsn (Class.cv alphaDummy009))))).fv ∪ ((synCcompl (synCsn
-              (synCpr (Class.cv alphaDummy009) (Class.cv alphaDummy010))))).fv) :=
-    by
-    exact
-      (Finset.mem_union_left (((synCcompl (synCsn
-              (synCpr (Class.cv alphaDummy009) (Class.cv alphaDummy010))))).fv)
-        support_part_0001)
-  have support_part_0002 :
-    alphaDummy006 ∈ (((synCsn (synCsn (Class.cv alphaDummy006)))).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
-  have support_mem_0002 :
-    alphaDummy006 ∈
-      (((synCsn (synCsn (Class.cv alphaDummy006)))).fv ∪
-        ((synCsn (synCsn (Class.cv alphaDummy006)))).fv) :=
-    by
-    exact
-      (Finset.mem_union_left (((synCsn (synCsn (Class.cv alphaDummy006)))).fv)
-        support_part_0002)
-  have support_part_0003 :
-    alphaDummy009 ∈ (((synCsn (synCsn (Class.cv alphaDummy009)))).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
-  have support_mem_0003 :
-    alphaDummy009 ∈
-      (((synCsn (synCsn (Class.cv alphaDummy009)))).fv ∪
-        ((synCsn (synCsn (Class.cv alphaDummy009)))).fv) :=
-    by
-    exact
-      (Finset.mem_union_left (((synCsn (synCsn (Class.cv alphaDummy009)))).fv)
-        support_part_0003)
-  have support_part_0004 :
-    alphaDummy006 ∈ (((synCsn (Class.cv alphaDummy006))).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
-  have support_mem_0004 : alphaDummy006 ∈ (((synCsn (Class.cv alphaDummy006))).fv) :=
-    by exact support_part_0004
-  have support_part_0005 :
-    alphaDummy009 ∈ (((synCsn (Class.cv alphaDummy009))).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
-  have support_mem_0005 : alphaDummy009 ∈ (((synCsn (Class.cv alphaDummy009))).fv) :=
-    by exact support_part_0005
-  have support_part_0006 : alphaDummy006 ∈ (((Class.cv alphaDummy006)).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, eq_self]
-  have support_mem_0006 : alphaDummy006 ∈ (((Class.cv alphaDummy006)).fv) := by
-    exact support_part_0006
-  have support_part_0007 : alphaDummy009 ∈ (((Class.cv alphaDummy009)).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, eq_self]
-  have support_mem_0007 : alphaDummy009 ∈ (((Class.cv alphaDummy009)).fv) := by
-    exact support_part_0007
-  have support_part_0008 :
-    alphaDummy006 ∈
-      (((synCsn (synCpr (Class.cv alphaDummy006) (Class.cv alphaDummy007)))).fv) :=
-    by
-    simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_cpr,
-      fv_syn_csn, eq_self, true_or]
-  have support_mem_0008 :
-    alphaDummy006 ∈
-      (((synCsn (synCpr (Class.cv alphaDummy006) (Class.cv alphaDummy007)))).fv ∪
-        ((synCsn (synCpr (Class.cv alphaDummy006) (Class.cv alphaDummy007)))).fv) :=
-    by
-    exact
-      (Finset.mem_union_left
-        (((synCsn (synCpr (Class.cv alphaDummy006) (Class.cv alphaDummy007)))).fv)
-        support_part_0008)
-  have support_part_0009 :
-    alphaDummy009 ∈
-      (((synCsn (synCpr (Class.cv alphaDummy009) (Class.cv alphaDummy010)))).fv) :=
-    by
-    simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_cpr,
-      fv_syn_csn, eq_self, true_or]
-  have support_mem_0009 :
-    alphaDummy009 ∈
-      (((synCsn (synCpr (Class.cv alphaDummy009) (Class.cv alphaDummy010)))).fv ∪
-        ((synCsn (synCpr (Class.cv alphaDummy009) (Class.cv alphaDummy010)))).fv) :=
-    by
-    exact
-      (Finset.mem_union_left
-        (((synCsn (synCpr (Class.cv alphaDummy009) (Class.cv alphaDummy010)))).fv)
-        support_part_0009)
-  have support_part_0010 :
-    alphaDummy006 ∈
-      (((synCpr (Class.cv alphaDummy006) (Class.cv alphaDummy007))).fv) :=
-    by
-    simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_cpr, eq_self,
-      true_or]
-  have support_mem_0010 :
-    alphaDummy006 ∈
-      (((synCpr (Class.cv alphaDummy006) (Class.cv alphaDummy007))).fv) :=
-    by exact support_part_0010
-  have support_part_0011 :
-    alphaDummy009 ∈
-      (((synCpr (Class.cv alphaDummy009) (Class.cv alphaDummy010))).fv) :=
-    by
-    simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_cpr, eq_self,
-      true_or]
-  have support_mem_0011 :
-    alphaDummy009 ∈
-      (((synCpr (Class.cv alphaDummy009) (Class.cv alphaDummy010))).fv) :=
-    by exact support_part_0011
-  have support_part_0012 :
-    alphaDummy006 ∈ (((synCcompl (synCsn (Class.cv alphaDummy006)))).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, fv_syn_ccompl, fv_syn_csn, eq_self]
-  have support_mem_0012 :
-    alphaDummy006 ∈
-      (((synCcompl (synCsn (Class.cv alphaDummy006)))).fv ∪
-        ((synCcompl (synCsn (Class.cv alphaDummy007)))).fv) :=
-    by
-    exact
-      (Finset.mem_union_left (((synCcompl (synCsn (Class.cv alphaDummy007)))).fv)
-        support_part_0012)
-  have support_part_0013 :
-    alphaDummy009 ∈ (((synCcompl (synCsn (Class.cv alphaDummy009)))).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, fv_syn_ccompl, fv_syn_csn, eq_self]
-  have support_mem_0013 :
-    alphaDummy009 ∈
-      (((synCcompl (synCsn (Class.cv alphaDummy009)))).fv ∪
-        ((synCcompl (synCsn (Class.cv alphaDummy010)))).fv) :=
-    by
-    exact
-      (Finset.mem_union_left (((synCcompl (synCsn (Class.cv alphaDummy010)))).fv)
-        support_part_0013)
-  have support_part_0014 :
-    alphaDummy006 ∈ (((synCsn (Class.cv alphaDummy006))).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
-  have support_mem_0014 :
-    alphaDummy006 ∈
-      (((synCsn (Class.cv alphaDummy006))).fv ∪ ((synCsn (Class.cv alphaDummy006))).fv) :=
-    by
-    exact
-      (Finset.mem_union_left (((synCsn (Class.cv alphaDummy006))).fv) support_part_0014)
-  have support_part_0015 :
-    alphaDummy009 ∈ (((synCsn (Class.cv alphaDummy009))).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
-  have support_mem_0015 :
-    alphaDummy009 ∈
-      (((synCsn (Class.cv alphaDummy009))).fv ∪ ((synCsn (Class.cv alphaDummy009))).fv) :=
-    by
-    exact
-      (Finset.mem_union_left (((synCsn (Class.cv alphaDummy009))).fv) support_part_0015)
-  have support_part_0016 :
-    alphaDummy007 ∈
-      (((synCcompl (synCsn
-            (synCpr (Class.cv alphaDummy006) (Class.cv alphaDummy007))))).fv) :=
-    by
-    simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_ccompl,
-      fv_syn_cpr, fv_syn_csn, eq_self, or_true]
-  have support_mem_0016 :
-    alphaDummy007 ∈
-      (((synCcompl (synCsn (synCsn (Class.cv alphaDummy006))))).fv ∪ ((synCcompl (synCsn
-              (synCpr (Class.cv alphaDummy006) (Class.cv alphaDummy007))))).fv) :=
-    by
-    exact
-      (Finset.mem_union_right (((synCcompl (synCsn (synCsn (Class.cv alphaDummy006))))).fv)
-        support_part_0016)
-  have support_part_0017 :
-    alphaDummy010 ∈
-      (((synCcompl (synCsn
-            (synCpr (Class.cv alphaDummy009) (Class.cv alphaDummy010))))).fv) :=
-    by
-    simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_ccompl,
-      fv_syn_cpr, fv_syn_csn, eq_self, or_true]
-  have support_mem_0017 :
-    alphaDummy010 ∈
-      (((synCcompl (synCsn (synCsn (Class.cv alphaDummy009))))).fv ∪ ((synCcompl (synCsn
-              (synCpr (Class.cv alphaDummy009) (Class.cv alphaDummy010))))).fv) :=
-    by
-    exact
-      (Finset.mem_union_right (((synCcompl (synCsn (synCsn (Class.cv alphaDummy009))))).fv)
-        support_part_0017)
-  have support_part_0018 :
-    alphaDummy007 ∈
-      (((synCsn (synCpr (Class.cv alphaDummy006) (Class.cv alphaDummy007)))).fv) :=
-    by
-    simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_cpr,
-      fv_syn_csn, eq_self, or_true]
-  have support_mem_0018 :
-    alphaDummy007 ∈
-      (((synCsn (synCpr (Class.cv alphaDummy006) (Class.cv alphaDummy007)))).fv ∪
-        ((synCsn (synCpr (Class.cv alphaDummy006) (Class.cv alphaDummy007)))).fv) :=
-    by
-    exact
-      (Finset.mem_union_left
-        (((synCsn (synCpr (Class.cv alphaDummy006) (Class.cv alphaDummy007)))).fv)
-        support_part_0018)
-  have support_part_0019 :
-    alphaDummy010 ∈
-      (((synCsn (synCpr (Class.cv alphaDummy009) (Class.cv alphaDummy010)))).fv) :=
-    by
-    simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_cpr,
-      fv_syn_csn, eq_self, or_true]
-  have support_mem_0019 :
-    alphaDummy010 ∈
-      (((synCsn (synCpr (Class.cv alphaDummy009) (Class.cv alphaDummy010)))).fv ∪
-        ((synCsn (synCpr (Class.cv alphaDummy009) (Class.cv alphaDummy010)))).fv) :=
-    by
-    exact
-      (Finset.mem_union_left
-        (((synCsn (synCpr (Class.cv alphaDummy009) (Class.cv alphaDummy010)))).fv)
-        support_part_0019)
-  have support_part_0020 :
-    alphaDummy007 ∈
-      (((synCpr (Class.cv alphaDummy006) (Class.cv alphaDummy007))).fv) :=
-    by
-    simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_cpr, eq_self,
-      or_true]
-  have support_mem_0020 :
-    alphaDummy007 ∈
-      (((synCpr (Class.cv alphaDummy006) (Class.cv alphaDummy007))).fv) :=
-    by exact support_part_0020
-  have support_part_0021 :
-    alphaDummy010 ∈
-      (((synCpr (Class.cv alphaDummy009) (Class.cv alphaDummy010))).fv) :=
-    by
-    simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_cpr, eq_self,
-      or_true]
-  have support_mem_0021 :
-    alphaDummy010 ∈
-      (((synCpr (Class.cv alphaDummy009) (Class.cv alphaDummy010))).fv) :=
-    by exact support_part_0021
-  have support_part_0022 :
-    alphaDummy007 ∈ (((synCcompl (synCsn (Class.cv alphaDummy007)))).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, fv_syn_ccompl, fv_syn_csn, eq_self]
-  have support_mem_0022 :
-    alphaDummy007 ∈
-      (((synCcompl (synCsn (Class.cv alphaDummy006)))).fv ∪
-        ((synCcompl (synCsn (Class.cv alphaDummy007)))).fv) :=
-    by
-    exact
-      (Finset.mem_union_right (((synCcompl (synCsn (Class.cv alphaDummy006)))).fv)
-        support_part_0022)
-  have support_part_0023 :
-    alphaDummy010 ∈ (((synCcompl (synCsn (Class.cv alphaDummy010)))).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, fv_syn_ccompl, fv_syn_csn, eq_self]
-  have support_mem_0023 :
-    alphaDummy010 ∈
-      (((synCcompl (synCsn (Class.cv alphaDummy009)))).fv ∪
-        ((synCcompl (synCsn (Class.cv alphaDummy010)))).fv) :=
-    by
-    exact
-      (Finset.mem_union_right (((synCcompl (synCsn (Class.cv alphaDummy009)))).fv)
-        support_part_0023)
-  have support_part_0024 :
-    alphaDummy007 ∈ (((synCsn (Class.cv alphaDummy007))).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
-  have support_mem_0024 :
-    alphaDummy007 ∈
-      (((synCsn (Class.cv alphaDummy007))).fv ∪ ((synCsn (Class.cv alphaDummy007))).fv) :=
-    by
-    exact
-      (Finset.mem_union_left (((synCsn (Class.cv alphaDummy007))).fv) support_part_0024)
-  have support_part_0025 :
-    alphaDummy010 ∈ (((synCsn (Class.cv alphaDummy010))).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
-  have support_mem_0025 :
-    alphaDummy010 ∈
-      (((synCsn (Class.cv alphaDummy010))).fv ∪ ((synCsn (Class.cv alphaDummy010))).fv) :=
-    by
-    exact
-      (Finset.mem_union_left (((synCsn (Class.cv alphaDummy010))).fv) support_part_0025)
-  have support_part_0026 : alphaDummy007 ∈ (((Class.cv alphaDummy007)).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, eq_self]
-  have support_mem_0026 : alphaDummy007 ∈ (((Class.cv alphaDummy007)).fv) := by
-    exact support_part_0026
-  have support_part_0027 : alphaDummy010 ∈ (((Class.cv alphaDummy010)).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, eq_self]
-  have support_mem_0027 : alphaDummy010 ∈ (((Class.cv alphaDummy010)).fv) := by
-    exact support_part_0027
-  have support_part_0028 :
-    alphaDummy000 ∈
-      (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv alphaDummy000)))) A)).fv) :=
-    by
-    simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_cnin,
-      fv_syn_csn, fv_syn_cvv, fv_syn_cxpk, eq_self, true_or, or_true]
-  have support_mem_0028 :
-    alphaDummy000 ∈
-      (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv alphaDummy000)))) A)).fv ∪
-        ((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv alphaDummy000))))
-            A)).fv) :=
-    by
-    exact
-      (Finset.mem_union_left
-        (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv alphaDummy000)))) A)).fv)
-        support_part_0028)
-  have support_part_0029 :
-    x ∈ (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv x)))) A)).fv) := by
-    simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_cnin,
-      fv_syn_csn, fv_syn_cvv, fv_syn_cxpk, eq_self, true_or, or_true]
-  have support_mem_0029 :
-    x ∈
-      (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv x)))) A)).fv ∪
-        ((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv x)))) A)).fv) :=
-    by
-    exact
-      (Finset.mem_union_left
-        (((synCnin (synCxpk (synCvv) (synCsn (synCsn (Class.cv x)))) A)).fv)
-        support_part_0029)
-  have support_part_0030 :
-    alphaDummy000 ∈
-      (((synCxpk (synCvv) (synCsn (synCsn (Class.cv alphaDummy000))))).fv) :=
-    by
-    simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_csn,
-      fv_syn_cvv, fv_syn_cxpk, eq_self, or_true]
-  have support_mem_0030 :
-    alphaDummy000 ∈
-      (((synCxpk (synCvv) (synCsn (synCsn (Class.cv alphaDummy000))))).fv ∪ (A).fv) :=
-    by exact (Finset.mem_union_left ((A).fv) support_part_0030)
-  have support_part_0031 :
-    x ∈ (((synCxpk (synCvv) (synCsn (synCsn (Class.cv x))))).fv) := by
-    simp only [Finset.mem_singleton, Finset.mem_union, fv_class_cv, fv_syn_csn,
-      fv_syn_cvv, fv_syn_cxpk, eq_self, or_true]
-  have support_mem_0031 :
-    x ∈ (((synCxpk (synCvv) (synCsn (synCsn (Class.cv x))))).fv ∪ (A).fv) := by
-    exact (Finset.mem_union_left ((A).fv) support_part_0031)
-  have support_part_0032 :
-    alphaDummy000 ∈ (((synCsn (synCsn (Class.cv alphaDummy000)))).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
-  have support_mem_0032 :
-    alphaDummy000 ∈
-      (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv alphaDummy000)))).fv) :=
-    by exact (Finset.mem_union_right (((synCvv)).fv) support_part_0032)
-  have support_part_0033 : x ∈ (((synCsn (synCsn (Class.cv x)))).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
-  have support_mem_0033 : x ∈ (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv) :=
-    by exact (Finset.mem_union_right (((synCvv)).fv) support_part_0033)
-  have support_part_0034 :
-    alphaDummy000 ∈ (((synCsn (Class.cv alphaDummy000))).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
-  have support_mem_0034 : alphaDummy000 ∈ (((synCsn (Class.cv alphaDummy000))).fv) :=
-    by exact support_part_0034
-  have support_part_0035 : x ∈ (((synCsn (Class.cv x))).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, fv_syn_csn, eq_self]
-  have support_mem_0035 : x ∈ (((synCsn (Class.cv x))).fv) := by exact support_part_0035
-  have support_part_0036 : alphaDummy000 ∈ (((Class.cv alphaDummy000)).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, eq_self]
-  have support_mem_0036 : alphaDummy000 ∈ (((Class.cv alphaDummy000)).fv) := by
-    exact support_part_0036
-  have support_part_0037 : x ∈ (((Class.cv x)).fv) := by
-    simp only [Finset.mem_singleton, fv_class_cv, eq_self]
-  have support_mem_0037 : x ∈ (((Class.cv x)).fv) := by exact support_part_0037
-  have splitAlpha0000 :
-    TAlphaWff
-      [(alphaDummy023, alphaDummy024), (alphaDummy021, alphaDummy022),
-        (alphaDummy019, alphaDummy020), (alphaDummy011, alphaDummy012),
-        (alphaDummy007, alphaDummy010), (alphaDummy006, alphaDummy009),
-        (alphaDummy005, alphaDummy008), (alphaDummy003, alphaDummy004),
-        (alphaDummy001, alphaDummy002), (alphaDummy000, x)]
-      (Wff.imp (Wff.classMem (Class.cv alphaDummy023)
-          (synCcompl (synCsn (Class.cv alphaDummy006)))) (Wff.neg
-          (Wff.classMem (Class.cv alphaDummy023)
-            (synCcompl (synCsn (Class.cv alphaDummy007))))))
-      (Wff.imp (Wff.classMem (Class.cv alphaDummy024)
-          (synCcompl (synCsn (Class.cv alphaDummy009)))) (Wff.neg
-          (Wff.classMem (Class.cv alphaDummy024)
-            (synCcompl (synCsn (Class.cv alphaDummy010)))))) :=
-    (TAlphaWff.imp (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-          (TAlphaWff.neg (TAlphaWff.conj
-              (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-                  (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cv
-                      (TAlphaVar.there (Nat.ne_of_lt (mem_lt_freshVar support_mem_0006 0))
-                        (Nat.ne_of_lt (mem_lt_freshVar support_mem_0007 0)) (TAlphaVar.there
-                          (Nat.ne_of_lt (mem_lt_freshVar support_mem_0014 0))
-                          (Nat.ne_of_lt (mem_lt_freshVar support_mem_0015 0)) (TAlphaVar.there
-                            (Nat.ne_of_lt (mem_lt_freshVar support_mem_0012 0))
-                            (Nat.ne_of_lt (mem_lt_freshVar support_mem_0013 0)) (TAlphaVar.there
-                              (Nat.ne_of_lt (mem_lt_freshVar support_mem_0010 0))
-                              (Nat.ne_of_lt (mem_lt_freshVar support_mem_0011 0))
-                              (TAlphaVar.there
-                                (Nat.ne_of_lt (mem_lt_freshVar support_mem_0008 0))
-                                (Nat.ne_of_lt (mem_lt_freshVar support_mem_0009 0))
-                                (TAlphaVar.there
-                                  (Nat.ne_of_lt (mem_lt_freshVar support_mem_0000 0))
-                                  (Nat.ne_of_lt (mem_lt_freshVar support_mem_0001 0))
-                                  (TAlphaVar.there (freshVar_injective (((synCvv)).fv ∪
-                                        ((synCsn (synCsn (Class.cv alphaDummy000)))).fv)
-                                      (by decide)) (freshVar_injective (((synCvv)).fv ∪
-                                        ((synCsn (synCsn (Class.cv x)))).fv) (by decide))
-                                    (TAlphaVar.here _ _ _))))))))))))
-              (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-                  (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cv
-                      (TAlphaVar.there (Nat.ne_of_lt (mem_lt_freshVar support_mem_0006 0))
-                        (Nat.ne_of_lt (mem_lt_freshVar support_mem_0007 0)) (TAlphaVar.there
-                          (Nat.ne_of_lt (mem_lt_freshVar support_mem_0014 0))
-                          (Nat.ne_of_lt (mem_lt_freshVar support_mem_0015 0)) (TAlphaVar.there
-                            (Nat.ne_of_lt (mem_lt_freshVar support_mem_0012 0))
-                            (Nat.ne_of_lt (mem_lt_freshVar support_mem_0013 0)) (TAlphaVar.there
-                              (Nat.ne_of_lt (mem_lt_freshVar support_mem_0010 0))
-                              (Nat.ne_of_lt (mem_lt_freshVar support_mem_0011 0))
-                              (TAlphaVar.there
-                                (Nat.ne_of_lt (mem_lt_freshVar support_mem_0008 0))
-                                (Nat.ne_of_lt (mem_lt_freshVar support_mem_0009 0))
-                                (TAlphaVar.there
-                                  (Nat.ne_of_lt (mem_lt_freshVar support_mem_0000 0))
-                                  (Nat.ne_of_lt (mem_lt_freshVar support_mem_0001 0))
-                                  (TAlphaVar.there (freshVar_injective (((synCvv)).fv ∪
-                                        ((synCsn (synCsn (Class.cv alphaDummy000)))).fv)
-                                      (by decide)) (freshVar_injective (((synCvv)).fv ∪
-                                        ((synCsn (synCsn (Class.cv x)))).fv) (by decide))
-                                    (TAlphaVar.here _ _ _)))))))))))))))) (TAlphaWff.neg
-        (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-            (TAlphaWff.neg (TAlphaWff.conj
-                (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-                    (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cv
-                        (TAlphaVar.there (Nat.ne_of_lt (mem_lt_freshVar support_mem_0026 0))
-                          (Nat.ne_of_lt (mem_lt_freshVar support_mem_0027 0)) (TAlphaVar.there
-                            (Nat.ne_of_lt (mem_lt_freshVar support_mem_0024 0))
-                            (Nat.ne_of_lt (mem_lt_freshVar support_mem_0025 0)) (TAlphaVar.there
-                              (Nat.ne_of_lt (mem_lt_freshVar support_mem_0022 0))
-                              (Nat.ne_of_lt (mem_lt_freshVar support_mem_0023 0))
-                              (TAlphaVar.there
-                                (Nat.ne_of_lt (mem_lt_freshVar support_mem_0020 0))
-                                (Nat.ne_of_lt (mem_lt_freshVar support_mem_0021 0))
-                                (TAlphaVar.there
-                                  (Nat.ne_of_lt (mem_lt_freshVar support_mem_0018 0))
-                                  (Nat.ne_of_lt (mem_lt_freshVar support_mem_0019 0))
-                                  (TAlphaVar.there
-                                    (Nat.ne_of_lt (mem_lt_freshVar support_mem_0016 0))
-                                    (Nat.ne_of_lt (mem_lt_freshVar support_mem_0017 0))
-                                    (TAlphaVar.here _ _ _)))))))))))
-                (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-                    (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cv
-                        (TAlphaVar.there (Nat.ne_of_lt (mem_lt_freshVar support_mem_0026 0))
-                          (Nat.ne_of_lt (mem_lt_freshVar support_mem_0027 0)) (TAlphaVar.there
-                            (Nat.ne_of_lt (mem_lt_freshVar support_mem_0024 0))
-                            (Nat.ne_of_lt (mem_lt_freshVar support_mem_0025 0)) (TAlphaVar.there
-                              (Nat.ne_of_lt (mem_lt_freshVar support_mem_0022 0))
-                              (Nat.ne_of_lt (mem_lt_freshVar support_mem_0023 0))
-                              (TAlphaVar.there
-                                (Nat.ne_of_lt (mem_lt_freshVar support_mem_0020 0))
-                                (Nat.ne_of_lt (mem_lt_freshVar support_mem_0021 0))
-                                (TAlphaVar.there
-                                  (Nat.ne_of_lt (mem_lt_freshVar support_mem_0018 0))
-                                  (Nat.ne_of_lt (mem_lt_freshVar support_mem_0019 0))
-                                  (TAlphaVar.there
-                                    (Nat.ne_of_lt (mem_lt_freshVar support_mem_0016 0))
-                                    (Nat.ne_of_lt (mem_lt_freshVar support_mem_0017 0))
-                                    (TAlphaVar.here _ _ _)))))))))))))))))
-  have splitAlpha0001 :
-    TAlphaWff
-      [(alphaDummy007, alphaDummy010), (alphaDummy006, alphaDummy009),
-        (alphaDummy005, alphaDummy008), (alphaDummy003, alphaDummy004),
-        (alphaDummy001, alphaDummy002), (alphaDummy000, x)]
-      (Wff.imp (Wff.classEq (Class.cv alphaDummy005)
-          (synCopk (Class.cv alphaDummy006) (Class.cv alphaDummy007))) (Wff.neg
-          (synWa (Wff.classMem (Class.cv alphaDummy006) (synCvv))
-            (Wff.classMem (Class.cv alphaDummy007)
-              (synCsn (synCsn (Class.cv alphaDummy000)))))))
-      (Wff.imp (Wff.classEq (Class.cv alphaDummy008)
-          (synCopk (Class.cv alphaDummy009) (Class.cv alphaDummy010))) (Wff.neg
-          (synWa (Wff.classMem (Class.cv alphaDummy009) (synCvv))
-            (Wff.classMem (Class.cv alphaDummy010) (synCsn (synCsn (Class.cv x))))))) :=
-    (TAlphaWff.imp (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.there (freshVar_injective
-              (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv alphaDummy000)))).fv)
-              (by decide))
-            (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv)
-              (by decide)) (TAlphaVar.there (freshVar_injective
-                (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv alphaDummy000)))).fv)
-                (by decide))
-              (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv)
-                (by decide)) (TAlphaVar.here _ _ _)))) (TAlphaClass.cab (TAlphaWff.neg
-            (TAlphaWff.conj (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                (TAlphaClass.cab (TAlphaWff.neg (TAlphaWff.conj
-                      (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                        (TAlphaClass.cab
-                          (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                            (TAlphaClass.cab
-                              (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                                (TAlphaClass.cv (TAlphaVar.there
-                                    (Nat.ne_of_lt (mem_lt_freshVar support_mem_0006 0))
-                                    (Nat.ne_of_lt (mem_lt_freshVar support_mem_0007 0))
-                                    (TAlphaVar.there
-                                      (Nat.ne_of_lt (mem_lt_freshVar support_mem_0004 0))
-                                      (Nat.ne_of_lt (mem_lt_freshVar support_mem_0005 0))
-                                      (TAlphaVar.there (Nat.ne_of_lt
-        (mem_lt_freshVar support_mem_0002 0)) (Nat.ne_of_lt
-        (mem_lt_freshVar support_mem_0003 0)) (TAlphaVar.there (Nat.ne_of_lt
-        (mem_lt_freshVar support_mem_0000 0)) (Nat.ne_of_lt
-        (mem_lt_freshVar support_mem_0001 0)) (TAlphaVar.there (freshVar_injective
-        (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv alphaDummy000)))).fv) (by decide))
-        (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv)
-        (by decide)) (TAlphaVar.here _ _ _))))))))))))
-                      (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                        (TAlphaClass.cab
-                          (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                            (TAlphaClass.cab
-                              (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                                (TAlphaClass.cv (TAlphaVar.there
-                                    (Nat.ne_of_lt (mem_lt_freshVar support_mem_0006 0))
-                                    (Nat.ne_of_lt (mem_lt_freshVar support_mem_0007 0))
-                                    (TAlphaVar.there
-                                      (Nat.ne_of_lt (mem_lt_freshVar support_mem_0004 0))
-                                      (Nat.ne_of_lt (mem_lt_freshVar support_mem_0005 0))
-                                      (TAlphaVar.there (Nat.ne_of_lt
-        (mem_lt_freshVar support_mem_0002 0)) (Nat.ne_of_lt
-        (mem_lt_freshVar support_mem_0003 0)) (TAlphaVar.there (Nat.ne_of_lt
-        (mem_lt_freshVar support_mem_0000 0)) (Nat.ne_of_lt
-        (mem_lt_freshVar support_mem_0001 0)) (TAlphaVar.there (freshVar_injective
-        (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv alphaDummy000)))).fv) (by decide))
-        (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv)
-        (by decide)) (TAlphaVar.here _ _ _))))))))))))))))
-              (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-                  (TAlphaWff.neg (TAlphaWff.conj
-                      (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                        (TAlphaClass.cab
-                          (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                            (TAlphaClass.cab
-                              (TAlphaWff.neg (TAlphaWff.neg splitAlpha0000))))))
-                      (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                        (TAlphaClass.cab
-                          (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                            (TAlphaClass.cab
-                              (TAlphaWff.neg (TAlphaWff.neg splitAlpha0000))))))))))))))
-      (TAlphaWff.neg (TAlphaWff.conj (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.there
-                (freshVar_injective
-                  (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv alphaDummy000)))).fv)
-                  (by decide)) (freshVar_injective
-                  (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv) (by decide))
-                (TAlphaVar.here _ _ _))) (TAlphaClass.cab
-              (TAlphaWff.objEq (TAlphaVar.here _ _ _) (TAlphaVar.here _ _ _))))
-          (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-              (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-                  (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cv
-                      (TAlphaVar.there (Nat.ne_of_lt (mem_lt_freshVar support_mem_0036 0))
-                        (Nat.ne_of_lt (mem_lt_freshVar support_mem_0037 0)) (TAlphaVar.there
-                          (Nat.ne_of_lt (mem_lt_freshVar support_mem_0034 0))
-                          (Nat.ne_of_lt (mem_lt_freshVar support_mem_0035 0)) (TAlphaVar.there
-                            (Nat.ne_of_lt (mem_lt_freshVar support_mem_0032 2))
-                            (Nat.ne_of_lt (mem_lt_freshVar support_mem_0033 2)) (TAlphaVar.there
-                              (Nat.ne_of_lt (mem_lt_freshVar support_mem_0032 1))
-                              (Nat.ne_of_lt (mem_lt_freshVar support_mem_0033 1))
-                              (TAlphaVar.there
-                                (Nat.ne_of_lt (mem_lt_freshVar support_mem_0032 0))
-                                (Nat.ne_of_lt (mem_lt_freshVar support_mem_0033 0))
-                                (TAlphaVar.there
-                                  (Nat.ne_of_lt (mem_lt_freshVar support_mem_0030 0))
-                                  (Nat.ne_of_lt (mem_lt_freshVar support_mem_0031 0))
-                                  (TAlphaVar.there
-                                    (Nat.ne_of_lt (mem_lt_freshVar support_mem_0028 0))
-                                    (Nat.ne_of_lt (mem_lt_freshVar support_mem_0029 0))
-                                    (TAlphaVar.here _ _ _)))))))))))))))))
-  have splitAlpha0002 :
-    TAlphaWff
-      [(alphaDummy023, alphaDummy024), (alphaDummy021, alphaDummy022),
-        (alphaDummy019, alphaDummy020), (alphaDummy011, alphaDummy012),
-        (alphaDummy007, alphaDummy010), (alphaDummy006, alphaDummy009),
-        (alphaDummy005, alphaDummy008), (alphaDummy000, x)]
-      (Wff.imp (Wff.classMem (Class.cv alphaDummy023)
-          (synCcompl (synCsn (Class.cv alphaDummy006)))) (Wff.neg
-          (Wff.classMem (Class.cv alphaDummy023)
-            (synCcompl (synCsn (Class.cv alphaDummy007))))))
-      (Wff.imp (Wff.classMem (Class.cv alphaDummy024)
-          (synCcompl (synCsn (Class.cv alphaDummy009)))) (Wff.neg
-          (Wff.classMem (Class.cv alphaDummy024)
-            (synCcompl (synCsn (Class.cv alphaDummy010)))))) :=
-    (TAlphaWff.imp (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-          (TAlphaWff.neg (TAlphaWff.conj
-              (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-                  (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cv
-                      (TAlphaVar.there (Nat.ne_of_lt (mem_lt_freshVar support_mem_0006 0))
-                        (Nat.ne_of_lt (mem_lt_freshVar support_mem_0007 0)) (TAlphaVar.there
-                          (Nat.ne_of_lt (mem_lt_freshVar support_mem_0014 0))
-                          (Nat.ne_of_lt (mem_lt_freshVar support_mem_0015 0)) (TAlphaVar.there
-                            (Nat.ne_of_lt (mem_lt_freshVar support_mem_0012 0))
-                            (Nat.ne_of_lt (mem_lt_freshVar support_mem_0013 0)) (TAlphaVar.there
-                              (Nat.ne_of_lt (mem_lt_freshVar support_mem_0010 0))
-                              (Nat.ne_of_lt (mem_lt_freshVar support_mem_0011 0))
-                              (TAlphaVar.there
-                                (Nat.ne_of_lt (mem_lt_freshVar support_mem_0008 0))
-                                (Nat.ne_of_lt (mem_lt_freshVar support_mem_0009 0))
-                                (TAlphaVar.there
-                                  (Nat.ne_of_lt (mem_lt_freshVar support_mem_0000 0))
-                                  (Nat.ne_of_lt (mem_lt_freshVar support_mem_0001 0))
-                                  (TAlphaVar.there (freshVar_injective (((synCvv)).fv ∪
-                                        ((synCsn (synCsn (Class.cv alphaDummy000)))).fv)
-                                      (by decide)) (freshVar_injective (((synCvv)).fv ∪
-                                        ((synCsn (synCsn (Class.cv x)))).fv) (by decide))
-                                    (TAlphaVar.here _ _ _))))))))))))
-              (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-                  (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cv
-                      (TAlphaVar.there (Nat.ne_of_lt (mem_lt_freshVar support_mem_0006 0))
-                        (Nat.ne_of_lt (mem_lt_freshVar support_mem_0007 0)) (TAlphaVar.there
-                          (Nat.ne_of_lt (mem_lt_freshVar support_mem_0014 0))
-                          (Nat.ne_of_lt (mem_lt_freshVar support_mem_0015 0)) (TAlphaVar.there
-                            (Nat.ne_of_lt (mem_lt_freshVar support_mem_0012 0))
-                            (Nat.ne_of_lt (mem_lt_freshVar support_mem_0013 0)) (TAlphaVar.there
-                              (Nat.ne_of_lt (mem_lt_freshVar support_mem_0010 0))
-                              (Nat.ne_of_lt (mem_lt_freshVar support_mem_0011 0))
-                              (TAlphaVar.there
-                                (Nat.ne_of_lt (mem_lt_freshVar support_mem_0008 0))
-                                (Nat.ne_of_lt (mem_lt_freshVar support_mem_0009 0))
-                                (TAlphaVar.there
-                                  (Nat.ne_of_lt (mem_lt_freshVar support_mem_0000 0))
-                                  (Nat.ne_of_lt (mem_lt_freshVar support_mem_0001 0))
-                                  (TAlphaVar.there (freshVar_injective (((synCvv)).fv ∪
-                                        ((synCsn (synCsn (Class.cv alphaDummy000)))).fv)
-                                      (by decide)) (freshVar_injective (((synCvv)).fv ∪
-                                        ((synCsn (synCsn (Class.cv x)))).fv) (by decide))
-                                    (TAlphaVar.here _ _ _)))))))))))))))) (TAlphaWff.neg
-        (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-            (TAlphaWff.neg (TAlphaWff.conj
-                (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-                    (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cv
-                        (TAlphaVar.there (Nat.ne_of_lt (mem_lt_freshVar support_mem_0026 0))
-                          (Nat.ne_of_lt (mem_lt_freshVar support_mem_0027 0)) (TAlphaVar.there
-                            (Nat.ne_of_lt (mem_lt_freshVar support_mem_0024 0))
-                            (Nat.ne_of_lt (mem_lt_freshVar support_mem_0025 0)) (TAlphaVar.there
-                              (Nat.ne_of_lt (mem_lt_freshVar support_mem_0022 0))
-                              (Nat.ne_of_lt (mem_lt_freshVar support_mem_0023 0))
-                              (TAlphaVar.there
-                                (Nat.ne_of_lt (mem_lt_freshVar support_mem_0020 0))
-                                (Nat.ne_of_lt (mem_lt_freshVar support_mem_0021 0))
-                                (TAlphaVar.there
-                                  (Nat.ne_of_lt (mem_lt_freshVar support_mem_0018 0))
-                                  (Nat.ne_of_lt (mem_lt_freshVar support_mem_0019 0))
-                                  (TAlphaVar.there
-                                    (Nat.ne_of_lt (mem_lt_freshVar support_mem_0016 0))
-                                    (Nat.ne_of_lt (mem_lt_freshVar support_mem_0017 0))
-                                    (TAlphaVar.here _ _ _)))))))))))
-                (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-                    (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cv
-                        (TAlphaVar.there (Nat.ne_of_lt (mem_lt_freshVar support_mem_0026 0))
-                          (Nat.ne_of_lt (mem_lt_freshVar support_mem_0027 0)) (TAlphaVar.there
-                            (Nat.ne_of_lt (mem_lt_freshVar support_mem_0024 0))
-                            (Nat.ne_of_lt (mem_lt_freshVar support_mem_0025 0)) (TAlphaVar.there
-                              (Nat.ne_of_lt (mem_lt_freshVar support_mem_0022 0))
-                              (Nat.ne_of_lt (mem_lt_freshVar support_mem_0023 0))
-                              (TAlphaVar.there
-                                (Nat.ne_of_lt (mem_lt_freshVar support_mem_0020 0))
-                                (Nat.ne_of_lt (mem_lt_freshVar support_mem_0021 0))
-                                (TAlphaVar.there
-                                  (Nat.ne_of_lt (mem_lt_freshVar support_mem_0018 0))
-                                  (Nat.ne_of_lt (mem_lt_freshVar support_mem_0019 0))
-                                  (TAlphaVar.there
-                                    (Nat.ne_of_lt (mem_lt_freshVar support_mem_0016 0))
-                                    (Nat.ne_of_lt (mem_lt_freshVar support_mem_0017 0))
-                                    (TAlphaVar.here _ _ _)))))))))))))))))
-  have splitAlpha0003 :
-    TAlphaWff
-      [(alphaDummy007, alphaDummy010), (alphaDummy006, alphaDummy009),
-        (alphaDummy005, alphaDummy008), (alphaDummy000, x)]
-      (Wff.imp (Wff.classEq (Class.cv alphaDummy005)
-          (synCopk (Class.cv alphaDummy006) (Class.cv alphaDummy007))) (Wff.neg
-          (synWa (Wff.classMem (Class.cv alphaDummy006) (synCvv))
-            (Wff.classMem (Class.cv alphaDummy007)
-              (synCsn (synCsn (Class.cv alphaDummy000)))))))
-      (Wff.imp (Wff.classEq (Class.cv alphaDummy008)
-          (synCopk (Class.cv alphaDummy009) (Class.cv alphaDummy010))) (Wff.neg
-          (synWa (Wff.classMem (Class.cv alphaDummy009) (synCvv))
-            (Wff.classMem (Class.cv alphaDummy010) (synCsn (synCsn (Class.cv x))))))) :=
-    (TAlphaWff.imp (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.there (freshVar_injective
-              (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv alphaDummy000)))).fv)
-              (by decide))
-            (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv)
-              (by decide)) (TAlphaVar.there (freshVar_injective
-                (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv alphaDummy000)))).fv)
-                (by decide))
-              (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv)
-                (by decide)) (TAlphaVar.here _ _ _)))) (TAlphaClass.cab (TAlphaWff.neg
-            (TAlphaWff.conj (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                (TAlphaClass.cab (TAlphaWff.neg (TAlphaWff.conj
-                      (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                        (TAlphaClass.cab
-                          (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                            (TAlphaClass.cab
-                              (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                                (TAlphaClass.cv (TAlphaVar.there
-                                    (Nat.ne_of_lt (mem_lt_freshVar support_mem_0006 0))
-                                    (Nat.ne_of_lt (mem_lt_freshVar support_mem_0007 0))
-                                    (TAlphaVar.there
-                                      (Nat.ne_of_lt (mem_lt_freshVar support_mem_0004 0))
-                                      (Nat.ne_of_lt (mem_lt_freshVar support_mem_0005 0))
-                                      (TAlphaVar.there (Nat.ne_of_lt
-        (mem_lt_freshVar support_mem_0002 0)) (Nat.ne_of_lt
-        (mem_lt_freshVar support_mem_0003 0)) (TAlphaVar.there (Nat.ne_of_lt
-        (mem_lt_freshVar support_mem_0000 0)) (Nat.ne_of_lt
-        (mem_lt_freshVar support_mem_0001 0)) (TAlphaVar.there (freshVar_injective
-        (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv alphaDummy000)))).fv) (by decide))
-        (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv)
-        (by decide)) (TAlphaVar.here _ _ _))))))))))))
-                      (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                        (TAlphaClass.cab
-                          (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                            (TAlphaClass.cab
-                              (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                                (TAlphaClass.cv (TAlphaVar.there
-                                    (Nat.ne_of_lt (mem_lt_freshVar support_mem_0006 0))
-                                    (Nat.ne_of_lt (mem_lt_freshVar support_mem_0007 0))
-                                    (TAlphaVar.there
-                                      (Nat.ne_of_lt (mem_lt_freshVar support_mem_0004 0))
-                                      (Nat.ne_of_lt (mem_lt_freshVar support_mem_0005 0))
-                                      (TAlphaVar.there (Nat.ne_of_lt
-        (mem_lt_freshVar support_mem_0002 0)) (Nat.ne_of_lt
-        (mem_lt_freshVar support_mem_0003 0)) (TAlphaVar.there (Nat.ne_of_lt
-        (mem_lt_freshVar support_mem_0000 0)) (Nat.ne_of_lt
-        (mem_lt_freshVar support_mem_0001 0)) (TAlphaVar.there (freshVar_injective
-        (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv alphaDummy000)))).fv) (by decide))
-        (freshVar_injective (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv)
-        (by decide)) (TAlphaVar.here _ _ _))))))))))))))))
-              (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-                  (TAlphaWff.neg (TAlphaWff.conj
-                      (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                        (TAlphaClass.cab
-                          (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                            (TAlphaClass.cab
-                              (TAlphaWff.neg (TAlphaWff.neg splitAlpha0002))))))
-                      (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                        (TAlphaClass.cab
-                          (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                            (TAlphaClass.cab
-                              (TAlphaWff.neg (TAlphaWff.neg splitAlpha0002))))))))))))))
-      (TAlphaWff.neg (TAlphaWff.conj (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.there
-                (freshVar_injective
-                  (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv alphaDummy000)))).fv)
-                  (by decide)) (freshVar_injective
-                  (((synCvv)).fv ∪ ((synCsn (synCsn (Class.cv x)))).fv) (by decide))
-                (TAlphaVar.here _ _ _))) (TAlphaClass.cab
-              (TAlphaWff.objEq (TAlphaVar.here _ _ _) (TAlphaVar.here _ _ _))))
-          (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-              (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-                  (TAlphaWff.classEq (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cv
-                      (TAlphaVar.there (Nat.ne_of_lt (mem_lt_freshVar support_mem_0036 0))
-                        (Nat.ne_of_lt (mem_lt_freshVar support_mem_0037 0)) (TAlphaVar.there
-                          (Nat.ne_of_lt (mem_lt_freshVar support_mem_0034 0))
-                          (Nat.ne_of_lt (mem_lt_freshVar support_mem_0035 0)) (TAlphaVar.there
-                            (Nat.ne_of_lt (mem_lt_freshVar support_mem_0032 2))
-                            (Nat.ne_of_lt (mem_lt_freshVar support_mem_0033 2)) (TAlphaVar.there
-                              (Nat.ne_of_lt (mem_lt_freshVar support_mem_0032 1))
-                              (Nat.ne_of_lt (mem_lt_freshVar support_mem_0033 1))
-                              (TAlphaVar.there
-                                (Nat.ne_of_lt (mem_lt_freshVar support_mem_0032 0))
-                                (Nat.ne_of_lt (mem_lt_freshVar support_mem_0033 0))
-                                (TAlphaVar.here _ _ _)))))))))))))))
-  exact
-    Nominal.alphaClassEq
-      (TAlphaClass.cab (TAlphaWff.classEq (TAlphaClass.cab (TAlphaWff.neg (TAlphaWff.conj
-                (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-                    (TAlphaWff.neg (TAlphaWff.conj
-                        (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                          (TAlphaClass.cab (TAlphaWff.ex
-                              (TAlphaWff.ex (TAlphaWff.neg splitAlpha0001)))))
-                        (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                          (TAlphaClass.reflOfFvFresh _ _ (by
-                              intro a b h hne;
-                              simp only [List.mem_cons, List.not_mem_nil, or_false,
-                                Prod.mk.injEq] at h;
-                              repeat'
-                                ((rcases h with ⟨rfl, rfl⟩));
-                                all_goals aesop)))))))
-                (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-                    (TAlphaWff.neg (TAlphaWff.conj
-                        (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                          (TAlphaClass.cab (TAlphaWff.ex
-                              (TAlphaWff.ex (TAlphaWff.neg splitAlpha0001)))))
-                        (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                          (TAlphaClass.reflOfFvFresh _ _ (by
-                              intro a b h hne;
-                              simp only [List.mem_cons, List.not_mem_nil, or_false,
-                                Prod.mk.injEq] at h;
-                              repeat'
-                                ((rcases h with ⟨rfl, rfl⟩));
-                                all_goals aesop)))))))))) (TAlphaClass.cab
-            (TAlphaWff.ex (TAlphaWff.ex (TAlphaWff.neg splitAlpha0003))))))
+  exact Nominal.alphaClassEq <| TAlphaClass.cab <| TAlphaWff.classEq
+      (TAlphaClass.cab <| TAlphaWff.neg <| TAlphaWff.conjSelf <|
+        TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+        TAlphaWff.neg <| TAlphaWff.conj
+          (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+            TAlphaWff.ex (TAlphaWff.ex (TAlphaWff.neg (splitAlpha0001 x A)))) <|
+        TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <|
+        TAlphaClass.reflOfFvFresh _ _
+          (by
+            intro a b h _
+            simp only [List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
+            rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+            · exact ⟨freshVar_not_mem_of_subset Finset.subset_union_right _,
+                freshVar_not_mem_of_subset Finset.subset_union_right _⟩
+            · exact ⟨freshVar_not_mem_of_subset (by
+                  rw [fv_syn_cnin]
+                  exact Finset.subset_union_right.trans Finset.subset_union_right) _,
+                freshVar_not_mem_of_subset (by
+                  rw [fv_syn_cnin]
+                  exact Finset.subset_union_right.trans Finset.subset_union_right) _⟩
+            · exact ⟨freshVar_not_mem _ _, dv_A_x⟩)) <|
+      TAlphaClass.cab <| TAlphaWff.ex <| TAlphaWff.ex <|
+    TAlphaWff.neg (splitAlpha0003 x A)
 
 end NFChoice.DirectNominalPrf.NominalAlphaWrappersRepaired

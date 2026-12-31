@@ -133,10 +133,10 @@ theorem LocalizedChartEquationData.weakEquation_on_upper
           (extendedFlattenedPrincipalCoefficientAt (n := n)
             hOmega i beta a y)
           (fun k ↦ flattenedChartGradient hOmega i u k y)
-          (fun k ↦ (∂[k] phi.1.toFun) y)
+          (fun k ↦ (∂[k] phi.val.toFun) y)
       ∂domainMeasure n (SobolevSpace.HalfSpace.upper n)) =
       ∫ y, E.target.indicator (flattenedForcing (n := n) E (g : ℝ^n → ℝ)) y *
-        phi.1.toFun y
+        phi.val.toFun y
         ∂domainMeasure n (SobolevSpace.HalfSpace.upper n) := by
   classical
   intro E
@@ -151,11 +151,11 @@ theorem LocalizedChartEquationData.weakEquation_on_upper
         (p := (2 : ENNReal)) i u k
   have hlhs : (fun y ↦
       principalPairing (extendedFlattenedPrincipalCoefficientAt hOmega i beta a y)
-        (fun k ↦ flattenedChartGradient hOmega i u k y) (fun k ↦ (∂[k] phi.1.toFun) y))
+        (fun k ↦ flattenedChartGradient hOmega i u k y) (fun k ↦ (∂[k] phi.val.toFun) y))
         =ᵐ[domainMeasure n (SobolevSpace.HalfSpace.upper n)] E.target.indicator fun y ↦
           principalPairing (flattenedPrincipalCoefficientAt (n := n) E a y)
             (fun k ↦ flattenedChartGradient hOmega i u k y)
-            (fun k ↦ (∂[k] localized.1.toFun) y) := by
+            (fun k ↦ (∂[k] localized.val.toFun) y) := by
     filter_upwards [hgrad,
       ae_restrict_mem (SobolevSpace.HalfSpace.isOpen_upper (n := n)).measurableSet]
       with y hy hyUpper
@@ -171,8 +171,8 @@ theorem LocalizedChartEquationData.weakEquation_on_upper
     · have hzero (k : Fin n) : flattenedChartGradient hOmega i u k y = 0 := by
         simpa [Set.indicator_of_notMem hyKT] using (hy k).symm
       simp [Set.indicator_apply, principalPairing, hzero]
-  have hforce : (∫ y in E.target, flattenedForcing (n := n) E g y * localized.1.toFun y) =
-      ∫ y in E.target, flattenedForcing (n := n) E g y * phi.1.toFun y := by
+  have hforce : (∫ y in E.target, flattenedForcing (n := n) E g y * localized.val.toFun y) =
+      ∫ y in E.target, flattenedForcing (n := n) E g y * phi.val.toFun y := by
     refine integral_congr_ae ?_
     filter_upwards [data.flattenedForcing_support] with y hy
     by_cases hyKT : y ∈ KT
@@ -217,9 +217,9 @@ theorem exists_flattenedLocalized_l2_equation_on_upper
                 hOmega i beta a y)
               (fun k ↦ flattenedChartGradient hOmega i
                 (u : H¹(Omega)) k y)
-              (fun k ↦ (∂[k] phi.1.toFun) y)
+              (fun k ↦ (∂[k] phi.val.toFun) y)
           ∂domainMeasure n (SobolevSpace.HalfSpace.upper n)) =
-          ∫ y, (upperForcing : ℝ^n → ℝ) y * phi.1.toFun y
+          ∫ y, (upperForcing : ℝ^n → ℝ) y * phi.val.toFun y
             ∂domainMeasure n (SobolevSpace.HalfSpace.upper n) := by
   classical
   obtain ⟨physicalForcing, chartEquation⟩ :=

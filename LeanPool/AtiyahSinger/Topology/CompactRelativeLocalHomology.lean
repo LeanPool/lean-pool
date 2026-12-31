@@ -51,7 +51,7 @@ theorem relativeSingularHomologyInclusion_comp (A B C : Set X)
 theorem relativeSingularHomology_subsingleton_univ (k : ℕ) :
     Subsingleton (relativeSingularHomology R (Set.univ : Set X) k) := by
   let e : TopCat.of (Set.univ : Set X) ≅ TopCat.of X :=
-    { hom := TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩
+    { hom := TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩
       inv := TopCat.ofHom ⟨fun x ↦ ⟨x, Set.mem_univ x⟩, continuous_id.subtype_mk _⟩
       hom_inv_id := by ext x; rfl
       inv_hom_id := by ext x; rfl }
@@ -269,7 +269,7 @@ theorem exists_isCompact_singularChain_support (n : ℕ) (c : (singularChains R 
       rw [hgen]
       change ((TopCat.toSSet.obj (TopCat.of K)).ιChainComplex τ ≫
         (SSet.chainComplexMap (TopCat.toSSet.map
-          (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(K, X))))
+          (TopCat.ofHom (⟨Subtype.val, continuous_subtypeVal⟩ : C(K, X))))
           (singularCoefficient R)).f n) a = _
       rw [SSet.ι_chainComplexMap_f]
       rfl
@@ -281,7 +281,7 @@ theorem exists_isCompact_singularChain_support (n : ℕ) (c : (singularChains R 
           ((singularSubspaceChains R U).f n).hom.range ≤
             ((singularSubspaceChains R V).f n).hom.range := by
         let f : C(U, V) :=
-          ⟨fun z ↦ ⟨z.val, hUV z.property⟩, continuous_subtype_val.subtype_mk _⟩
+          ⟨fun z ↦ ⟨z.val, hUV z.property⟩, continuous_subtypeVal.subtype_mk _⟩
         have hmap : (singularChainsFunctor R).map (TopCat.ofHom f) ≫
             singularSubspaceChains R V = singularSubspaceChains R U := by
           simp only [singularSubspaceChains, ← Functor.map_comp]
@@ -323,13 +323,13 @@ theorem exists_isCompact_relativeSingularHomology_support
   obtain ⟨T, hT, dT, hdT⟩ := exists_isCompact_singularChain_support R j b
   -- The compact boundary support in A has its actual compact image in X.
   let L : Set X := Subtype.val '' T
-  have hL : IsCompact L := hT.image continuous_subtype_val
+  have hL : IsCompact L := hT.image continuous_subtypeVal
   have hLA : L ⊆ A := by
     rintro _ ⟨x, _, rfl⟩
     exact x.property
   let f : C(T, L) :=
     ⟨fun x ↦ ⟨x.val.val, ⟨x.val, x.property, rfl⟩⟩,
-      (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
+      (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _⟩
   let dL := ((singularChainsFunctor R).map (TopCat.ofHom f)).f j dT
   have hmap : (singularChainsFunctor R).map (TopCat.ofHom f) ≫
       singularSubspaceChains R L = singularSubspaceChains R T ≫ singularSubspaceChains R A := by
@@ -497,7 +497,7 @@ private theorem hasRelativeLocalControl_compact_chart
     (e : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
     (K : Set M) (hK : IsCompact K) (hKs : K ⊆ e.source) :
     HasRelativeLocalControl R n Kᶜ := by
-  let f : C(e.source, M) := ⟨Subtype.val, continuous_subtype_val⟩
+  let f : C(e.source, M) := ⟨Subtype.val, continuous_subtypeVal⟩
   let E := ULift.{u} (EuclideanSpace ℝ (Fin n))
   let g : C(e.source, E) :=
     ⟨fun x ↦ ULift.up (e x),

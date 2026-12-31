@@ -46,7 +46,7 @@ theorem loopCount_eq_zero_of_ne_zero {N : ℕ} {κ : Fin N → Wick.VertexKind} 
     (hC : ExternalsAttached C ∧ VerticesConnected C) : loopCount C = 0 := by
   obtain ⟨t, -⟩ := exists_level_of_ne_zero hg0
   have h3 := sum_order_le_three hg0 hg
-  have hL := two_mul_loopCount_add_le_sum_order hC.1 hC.2 t.1 t.2
+  have hL := two_mul_loopCount_add_le_sum_order hC.1 hC.2 t.val t.property
   omega
 
 /-- **(X₀) at a nonzero grading**: the contraction is a tree. -/

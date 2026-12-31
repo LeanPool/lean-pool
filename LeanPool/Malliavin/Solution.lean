@@ -201,11 +201,11 @@ theorem mderiv_closable
     (μ : Measure W) [IsGaussian μ]
     (F : ℕ → {F : W → ℝ // IsSmoothBounded F})
     {η : Lp (CameronMartin.Space μ) 2 μ}
-    (hF : Tendsto (fun k ↦ (F k).2.toLp μ) atTop (𝓝 0))
-    (hD : Tendsto (fun k ↦ (F k).2.mderivLp μ) atTop (𝓝 η)) :
+    (hF : Tendsto (fun k ↦ (F k).property.toLp μ) atTop (𝓝 0))
+    (hD : Tendsto (fun k ↦ (F k).property.mderivLp μ) atTop (𝓝 η)) :
     η = 0 :=
   Malliavin.mderiv_closable μ
-    (fun k ↦ ⟨(F k).1, (F k).2.toMalliavin⟩)
+    (fun k ↦ ⟨(F k).val, (F k).property.toMalliavin⟩)
     hF hD
 
 /- Adapted for Lean Pool: module imports and compatibility with its pinned toolchain. -/

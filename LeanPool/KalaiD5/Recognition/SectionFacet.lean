@@ -53,7 +53,7 @@ theorem eighty_one_add_le_faceCount_of_isFaceOf (hP : PolytopeSet P) (hfull : Fu
         4 * (Set.extremePoints ℝ F).ncard ≤ faceCount P := by
   obtain ⟨g, hg0, hgF, hbound⟩ := exists_section_facet_bound hP hc hF hFne hFP
   obtain ⟨x₀, hx₀⟩ := hFne
-  have hx₀P : x₀ ∈ P := hF.isExtreme.1 hx₀
+  have hx₀P : x₀ ∈ P := hF.isExtreme.subset hx₀
   -- the section is a centred polytope through `0`
   have hS : PolytopeSet (P ∩ {x | g x = 0}) := hP.polytopeSet_inter_hyperplane_of_forall_ne hg0
   have hcS : CentralAt 0 (P ∩ {x | g x = 0}) := hc.inter_ker g
@@ -81,7 +81,7 @@ theorem isFullFacet_of_two_mul_ncard_extremePoints_eq {X : Set E}
     (h2 : 2 * (Set.extremePoints ℝ (F : Set E)).ncard = (Set.extremePoints ℝ X).ncard) :
     IsFullFacet F := by
   have hXne : X.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     have := hfull
     simp [FullDim] at this
@@ -110,7 +110,7 @@ theorem isFullFacet_and_faceCount_eq_of_faceCount_le (hP : PolytopeSet P) (hfull
     (h243 : faceCount P ≤ 243) (h81 : 81 ≤ faceCount (F : Set E)) :
     IsFullFacet F ∧ faceCount (F : Set E) = 81 := by
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hF5]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hF5]; omega
   have hFf : IsFaceOf (F : Set E) P := F.isFaceOf
   have hFP : (F : Set E) ≠ P := fun h ↦ by
     have := Face.rank_eq_finrank_vectorSpan_add_one F hFne

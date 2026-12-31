@@ -135,7 +135,7 @@ variable [CompleteSpace H] {A : H →ₗ.[ℂ] H}
 def resolventI (A : H →ₗ.[ℂ] H) : H →L[ℂ] H := -A.resolvent Complex.I
 
 theorem resolventI_mem_domain (hA : IsSelfAdjoint A) (y : H) : resolventI A y ∈ A.domain :=
-  A.domain.neg_mem (LinearPMap.resolvent_mem_domain hA.I_mem_resolventSet y)
+  A.domain.neg_mem (LinearPMap.resolvent_mem_domain hA.I_mem_continuousResolventSet y)
 
 theorem resolventI_norm_le_one (hA : IsSelfAdjoint A) : ‖resolventI A‖ ≤ 1 := by
   simpa only [resolventI, norm_neg, RCLike.im_eq_complex_im, Complex.I_im, abs_one, inv_one] using
@@ -146,17 +146,17 @@ theorem resolventI_leftInverse (hA : IsSelfAdjoint A) (x : A.domain) :
   have harg : A x - Complex.I • (x : H) = -(Complex.I • (x : H) - A x) := by abel
   change -A.resolvent Complex.I (A x - Complex.I • (x : H)) = (x : H)
   rw [harg, map_neg, neg_neg]
-  exact LinearPMap.resolvent_smul_sub_apply hA.I_mem_resolventSet x
+  exact LinearPMap.resolvent_smul_sub_apply hA.I_mem_continuousResolventSet x
 
 theorem resolventI_rightInverse (hA : IsSelfAdjoint A) (y : H) :
     A ⟨resolventI A y, resolventI_mem_domain hA y⟩ - Complex.I • resolventI A y = y := by
   let z : A.domain :=
-    ⟨A.resolvent Complex.I y, LinearPMap.resolvent_mem_domain hA.I_mem_resolventSet y⟩
+    ⟨A.resolvent Complex.I y, LinearPMap.resolvent_mem_domain hA.I_mem_continuousResolventSet y⟩
   change A (-z) - Complex.I • (-(z : H)) = y
   calc
     A (-z) - Complex.I • (-(z : H)) = Complex.I • (z : H) - A z := by
       rw [LinearPMap.map_neg A z, smul_neg]
       abel
-    _ = y := LinearPMap.smul_sub_apply_resolvent hA.I_mem_resolventSet y
+    _ = y := LinearPMap.smul_sub_apply_resolvent hA.I_mem_continuousResolventSet y
 
 end AbPhLean.C143Pool

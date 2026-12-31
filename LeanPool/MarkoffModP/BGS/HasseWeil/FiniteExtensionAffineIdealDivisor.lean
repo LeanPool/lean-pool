@@ -201,8 +201,7 @@ theorem multiplicity_effectiveDivisorIdeal
       (effectiveDivisorIdeal_ne_bot D)] at hcount
   rw [Ideal.count_associates_factors_eq
       (effectiveDivisorIdeal_ne_bot D) v.isPrime v.ne_bot,
-    IsDedekindDomain.HeightOneSpectrum.count_normalizedFactors_eq_multiplicity
-      (effectiveDivisorIdeal_ne_bot D), Finsupp.mapRange_apply] at hcount
+    Ideal.count_normalizedFactors_eq_multiplicity, Finsupp.mapRange_apply] at hcount
   exact Int.ofNat_injective hcount
 
 /-- Taking prime multiplicities after constructing the ideal represented by
@@ -449,18 +448,18 @@ def finiteExtensionAffineIdealsOfDegreeEquivEffectiveFiniteDivisorsOfDegree
       finiteExtensionAffineIdealDegree K L I = n} ≃
       {D : FiniteExtensionFinitePlace K L →₀ ℕ //
         finiteExtensionEffectiveFiniteDivisorDegree K L D = n} where
-  toFun I := ⟨finiteExtensionAffineIdealEffectiveDivisorEquiv K L I.1, by
-    rw [← finiteExtensionAffineIdealDegree_eq_divisorDegree K L I.1]
-    exact I.2⟩
-  invFun D := ⟨(finiteExtensionAffineIdealEffectiveDivisorEquiv K L).symm D.1, by
-    rw [finiteExtensionAffineIdealDegree_equiv_symm K L D.1]
-    exact D.2⟩
+  toFun I := ⟨finiteExtensionAffineIdealEffectiveDivisorEquiv K L I.val, by
+    rw [← finiteExtensionAffineIdealDegree_eq_divisorDegree K L I.val]
+    exact I.property⟩
+  invFun D := ⟨(finiteExtensionAffineIdealEffectiveDivisorEquiv K L).symm D.val, by
+    rw [finiteExtensionAffineIdealDegree_equiv_symm K L D.val]
+    exact D.property⟩
   left_inv I := by
     apply Subtype.ext
-    exact (finiteExtensionAffineIdealEffectiveDivisorEquiv K L).symm_apply_apply I.1
+    exact (finiteExtensionAffineIdealEffectiveDivisorEquiv K L).symm_apply_apply I.val
   right_inv D := by
     apply Subtype.ext
-    exact (finiteExtensionAffineIdealEffectiveDivisorEquiv K L).apply_symm_apply D.1
+    exact (finiteExtensionAffineIdealEffectiveDivisorEquiv K L).apply_symm_apply D.val
 
 /-- Effective finite divisors of a fixed degree form a finite type, transported
 from the already-finite type of affine ideals of that degree. -/

@@ -462,7 +462,7 @@ theorem SRay.strip (h : SRay Y c θ κ 0 Ψ) (hκ : 0 < κ) {m : ℕ}
     have e1 : ∀ u : ℝ, Ψ (exp u) = dyr Y c θ (Real.exp u) := fun u => by
       rw [(h.ray hκ le_rfl).eq le_rfl (Real.exp_pos u), ofReal_exp]
     have e2 : Real.exp (s + m * Real.log 2) = 2 ^ m * Real.exp s := by
-      rw [Real.exp_add, Real.exp_nat_mul, Real.exp_log two_pos]; ring
+      rw [Real.exp_add, Real.exp_natCast_mul, Real.exp_log two_pos]; ring
     rw [e1, e1, e2, dyr_per hd le_rfl (Real.exp_pos s) ⟨a, ha⟩]
 
 /-! ## 3. The landing theorem -/
@@ -591,7 +591,7 @@ theorem lands_pull (h : Def Y c θ 0) {l : ℕ} {x : ℂ}
             ((lands_iff.1 hx).comp
               (tendsto_atBot_add_const_right atBot (l * Real.log 2) tendsto_id))
         have e2 : Real.exp (s + l * Real.log 2) = 2 ^ l * Real.exp s := by
-          rw [Real.exp_add, Real.exp_nat_mul, Real.exp_log two_pos]; ring
+          rw [Real.exp_add, Real.exp_natCast_mul, Real.exp_log two_pos]; ring
         rw [dyr_iter h le_rfl (Real.exp_pos s)]; simp only [Function.comp, id]; rw [e2]
       filter_upwards [(Metric.tendsto_nhds.1 h2) δ hδ, eventually_le_atBot 0] with s h3 h4
       by_contra! h5

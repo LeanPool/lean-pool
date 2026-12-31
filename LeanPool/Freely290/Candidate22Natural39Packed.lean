@@ -30,8 +30,9 @@ private def candidate22Natural39PackedCoeff : CompactQuaternaryCoefficients :=
 private def candidate22Natural39PackedStep : List Bool :=
   [false, false, true, true, false, false, true, false, false, true]
 
-private def candidate22Natural39PackedB000 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate22Natural39PackedB000`. -/
+private def candidate22Natural39PackedB000Chunk0 : BitPlane.Vector :=
+  ⟨⟨[freelyPackedNat%[
       0xeb37ca66662e62795b426619931601a1e0000448b589ab5f9dab61a6a6618f0,
       0x06175e83cd9888a85310679a3719c7fff9fed9f6ef1b27dbb0d21e5b0f170bfc,
       0xc50f42e0ecd75aa3aa10f1206f0bcfcff333013c8c9eb8f7822333e474368cb2
@@ -189,8 +190,11 @@ private def candidate22Natural39PackedB000 : BitPlane.InitialBatch :=
             0x7fffff80007f8607fffe01807fffe7f86000001ffff87fffffffffffe0007f8,
             0x01fffffffffffffffffe01ffff8060000000087fffe7ffffffffffffffffffff,
             0xfffffffffffffffffffc3003ffff3fc00000ff0c00ffffffff1c00ffffffc0c5
-          ]]⟩⟩,
-    [freelyPackedNat%[
+          ]]⟩⟩
+
+/-- Chunk 1 of the table `candidate22Natural39PackedB000`. -/
+private def candidate22Natural39PackedB000Chunk1 : BitPlane.Words :=
+  [freelyPackedNat%[
         0xffffc066667fe67ffffe6619800007f9e000067ffff98000000000000661ff8,
         0x07fffffffffffffffffe67ffff9987fffffff980001fffffffffffffffffffff,
         0xfffffffffffffffffffcf333ffffc00ff333ff3cccffffffff333300003fccf3
@@ -272,7 +276,10 @@ private def candidate22Natural39PackedB000 : BitPlane.InitialBatch :=
       freelyPackedNat%[
           0x7fffffffffffc00000000,
           0x0000000000000000000000000000000000000000000000000000000000000000
-        ]],
+        ]]
+
+private def candidate22Natural39PackedB000 : BitPlane.InitialBatch :=
+  ⟨candidate22Natural39PackedB000Chunk0, candidate22Natural39PackedB000Chunk1,
     freelyPackedNat%[
         0x3fffdfaaaabfaaabfffeaaaabfffebfaaffffaaffffabfffffffffffeaaabfb,
         0xfafffffffffffffffffeaaffffaaabfffffffabfffebffffffffffffffffffff,

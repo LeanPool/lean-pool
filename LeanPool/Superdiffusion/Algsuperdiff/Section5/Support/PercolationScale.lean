@@ -163,7 +163,7 @@ theorem lightQPathEvent_eq_iUnion (M : ABKModel d) (Creg Cinj : ℝ) (m : ℤ) (
   simp only [Set.mem_iUnion, Set.mem_ofPred_eq, lightQPathEvent]
   constructor
   · rintro ⟨N, x, hpath, h0, hN, hcard⟩
-    refine ⟨N, fun j => x j.1, ?_, ?_, ?_, ?_⟩
+    refine ⟨N, fun j => x j.val, ?_, ?_, ?_, ?_⟩
     · intro i hi
       rw [pathExtend_apply _ (by omega), pathExtend_apply _ (by omega)]
       exact hpath i hi
@@ -171,7 +171,7 @@ theorem lightQPathEvent_eq_iUnion (M : ABKModel d) (Creg Cinj : ℝ) (m : ℤ) (
       exact h0
     · rw [pathExtend_apply _ (by omega)]
       exact hN
-    · have himage : Percolation.pathSites N (pathExtend (N := N) fun j => x j.1) =
+    · have himage : Percolation.pathSites N (pathExtend (N := N) fun j => x j.val) =
           Percolation.pathSites N x := by
         refine Finset.image_congr fun i hi => ?_
         exact pathExtend_apply _ (by simpa using Finset.mem_range.1 (Finset.mem_coe.mp hi))

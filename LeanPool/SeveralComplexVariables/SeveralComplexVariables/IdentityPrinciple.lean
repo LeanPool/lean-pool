@@ -6,6 +6,7 @@ Authors: Bastiaan J Braams
 module
 
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.Analyticity
+import Mathlib.Analysis.Analytic.Uniqueness
 
 /-!
 # The identity theorem for holomorphic functions in several variables

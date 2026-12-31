@@ -89,7 +89,8 @@ lemma List_foldr_eq_finset_sum (x : ℚ) (n : ℕ) :
     field_simp
 
 theorem expLb₀_pos {x : ℚ} (n : ℕ) (hx : 0 ≤ x) : 0 < expLb₀ x n := by
-  rw [expLb₀, List_foldr_eq_finset_sum, Finset.range_add_one']
+  simp only [expLb₀]
+  rw [List_foldr_eq_finset_sum, Finset.range_add_one']
   rw [Finset.sum_insert (by simp)]
   have ha : (0 : ℚ) ≤ x / ↑⌈x⌉.toNat := div_nonneg hx (by positivity)
   apply pow_pos
@@ -98,7 +99,8 @@ theorem expLb₀_pos {x : ℚ} (n : ℕ) (hx : 0 ≤ x) : 0 < expLb₀ x n := by
   · exact Finset.sum_nonneg fun i _ ↦ div_nonneg (pow_nonneg ha _) (by positivity)
 
 theorem expLb₀_ge_one {x : ℚ} (n : ℕ) (hx : 0 ≤ x) : 1 ≤ expLb₀ x n := by
-  rw [expLb₀, List_foldr_eq_finset_sum, Finset.range_add_one']
+  simp only [expLb₀]
+  rw [List_foldr_eq_finset_sum, Finset.range_add_one']
   rw [Finset.sum_insert (by simp)]
   apply one_le_pow₀
   have ha : (0 : ℚ) ≤ x / ↑⌈x⌉.toNat := div_nonneg hx (by positivity)
@@ -107,7 +109,8 @@ theorem expLb₀_ge_one {x : ℚ} (n : ℕ) (hx : 0 ≤ x) : 1 ≤ expLb₀ x n 
     (Finset.sum_nonneg fun i _ ↦ div_nonneg (pow_nonneg ha _) (by positivity))
 
 theorem expLb₀_le_exp {x : ℚ} (n : ℕ) (hx : 0 ≤ x) : expLb₀ x n ≤ Real.exp x := by
-  rw [expLb₀, List_foldr_eq_finset_sum]
+  simp only [expLb₀]
+  rw [List_foldr_eq_finset_sum]
   have he : Real.exp x = (Real.exp (x / ↑⌈x⌉.toNat)) ^ ⌈x⌉.toNat := by
     cases eq_or_lt_of_le hx
     · subst x; simp
@@ -121,7 +124,8 @@ theorem expLb₀_le_exp {x : ℚ} (n : ℕ) (hx : 0 ≤ x) : expLb₀ x n ≤ Re
   exact_mod_cast div_nonneg hx (by positivity)
 
 theorem expUb₀_ge_exp (x : ℚ) (n : ℕ) (hx : 0 ≤ x) : Real.exp x ≤ expUb₀ x n := by
-  rw [expUb₀, List_foldr_eq_finset_sum]
+  simp only [expUb₀]
+  rw [List_foldr_eq_finset_sum]
   have he : Real.exp x = (Real.exp (x / ↑⌈x⌉.toNat)) ^ ⌈x⌉.toNat := by
     cases eq_or_lt_of_le hx
     · subst x; simp
@@ -159,7 +163,7 @@ fast as `exp x * (exp (2x/n!) - 1)`. This is then used to prove that they are
 cauchy sequences in `n`, i.e. taking sufficiently large `n` makes this go to zero. -/
 theorem expUb₀_sub_expLb₀ {x : ℚ} (n : ℕ) (hx : 0 ≤ x) :
     expUb₀ x n - expLb₀ x n ≤ Real.exp x * (Real.exp (2 * x / n.factorial) - 1) := by
-  rw [expUb₀, expLb₀]
+  simp only [expUb₀, expLb₀]
   rw [List_foldr_eq_finset_sum]
   --Special case out x=0
   rcases eq_or_lt_of_le hx
@@ -190,7 +194,8 @@ theorem expUb₀_sub_expLb₀ {x : ℚ} (n : ℕ) (hx : 0 ≤ x) :
   have hzy₀ : 0 < z / y := div_pos hz hy_pos
   have hy₂ : y ^ ⌈x⌉.toNat ≤ Real.exp x := by
     have := expLb₀_le_exp n hx.le
-    rw [expLb₀, List_foldr_eq_finset_sum] at this
+    simp only [expLb₀] at this
+    rw [List_foldr_eq_finset_sum] at this
     exact_mod_cast this
   have hzy₁ : z / y ≤ 2 * (x / ↑⌈x⌉.toNat) / n.factorial := by
     trans z

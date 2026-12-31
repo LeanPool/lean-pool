@@ -106,7 +106,7 @@ private theorem _root_.AlgebraicCurve.Place.mem_of_ord_nonneg' {f : F} (hf : f �
   obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
   rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
     zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
+  exact mul_mem (u : v.toValuationSubring).property (pow_mem (π : v.toValuationSubring).property _)
 
 p2m_export "AlgebraicCurve.Place" "mem_of_ord_nonneg'"
 private theorem _root_.AlgebraicCurve.Place.mem_iff_ord_nonneg' {f : F} (hf : f ≠ 0) :
@@ -140,7 +140,7 @@ private theorem _root_.AlgebraicCurve.Place.comap_algebraMap_ne_top' [Algebra.Is
   have hx : IsIntegral w.toValuationSubring x :=
     (Algebra.IsIntegral.isIntegral (R := F) x).tower_top
   obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp hx
-  exact hy ▸ y.2
+  exact hy ▸ y.property
 
 p2m_export "AlgebraicCurve.Place" "comap_algebraMap_ne_top'"
 variable {w} in
@@ -168,7 +168,7 @@ private theorem isUnit_mk_comap_iff' {f : F} (hf : f ≠ 0)
       rw [← w.ord_mul (algebraMap_ne_zero' hf) (algebraMap_ne_zero' hbne), ← map_mul, hb',
         map_one, w.ord_one]
     have h1 : 0 ≤ w.ord (algebraMap F F' f) := (mem_comap_iff_ord_nonneg' hf).mp hmem
-    have h2 : 0 ≤ w.ord (algebraMap F F' (b : F)) := (mem_comap_iff_ord_nonneg' hbne).mp b.2
+    have h2 : 0 ≤ w.ord (algebraMap F F' (b : F)) := (mem_comap_iff_ord_nonneg' hbne).mp b.property
     omega
   · intro h0
     have hinv : f⁻¹ ∈ w.toValuationSubring.comap (algebraMap F F') :=

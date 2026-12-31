@@ -270,8 +270,8 @@ lemma avgOver_uniform_badMass_le_k_mul_ldSandwichLineOnePointError_ofLinePointBo
       ≤ (k : Error) * ldSandwichLineOnePointError params eps delta gamma zeta k := by
   let defect : Fin k → SandwichedLineQuestion params k → Error := fun i q =>
     qBipartiteConsDefect strategy.state
-      ((ldSandwichLineOnePointLeftFamily params strategy family k i.1) q)
-      ((ldSandwichLineOnePointRightFamily params strategy family k i.1) q)
+      ((ldSandwichLineOnePointLeftFamily params strategy family k i.val) q)
+      ((ldSandwichLineOnePointRightFamily params strategy family k i.val) q)
   calc
     avgOver (uniformDistribution (Point params)) (fun u =>
       avgOver (uniformDistribution (PointTuple params k)) (fun xs =>
@@ -305,7 +305,7 @@ lemma avgOver_uniform_badMass_le_k_mul_ldSandwichLineOnePointError_ofLinePointBo
     _ ≤ ∑ i : Fin k, ldSandwichLineOnePointError params eps delta gamma zeta k := by
           refine Finset.sum_le_sum ?_
           intro i _
-          exact (hline i.1 i.2).linePointComparison.offDiagonalBound
+          exact (hline i.val i.isLt).linePointComparison.offDiagonalBound
     _ = (k : Error) * ldSandwichLineOnePointError params eps delta gamma zeta k := by
           simp
 

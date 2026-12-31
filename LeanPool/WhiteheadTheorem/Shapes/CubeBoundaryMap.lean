@@ -166,7 +166,7 @@ lemma cubeInclToBotOrTop_mapOfBotTopSides
         (botTopSidesCover_cover n) (botTopSidesCover_closed n))
       ((cubeInclToBotOrTop 0).hom y) = _
     rw [hlift]
-    unfold mapVecOfBotTopSides cubeInclToBotOrTop
+    unfold mapVecOfBotTopSides
     change (f01 0) ⟨(Cube.splitAtLast (Cube.splitAtLast.symm (0, y.down))).2⟩ = (f01 0) y
     rw [Homeomorph.apply_symm_apply]
     rfl
@@ -179,7 +179,7 @@ lemma cubeInclToBotOrTop_mapOfBotTopSides
         (botTopSidesCover_cover n) (botTopSidesCover_closed n))
       ((cubeInclToBotOrTop 1).hom y) = _
     rw [hlift]
-    unfold mapVecOfBotTopSides cubeInclToBotOrTop
+    unfold mapVecOfBotTopSides
     change (f01 1) ⟨(Cube.splitAtLast (Cube.splitAtLast.symm (1, y.down))).2⟩ = (f01 1) y
     rw [Homeomorph.apply_symm_apply]
     rfl

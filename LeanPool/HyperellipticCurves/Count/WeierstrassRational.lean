@@ -181,7 +181,7 @@ theorem encard_inter_residueDisk_le_weierstrass
       diskPointWeierstrass C.monic_f C.natDegree_pos hω hωu hz = P := fun P hP ↦ by
     obtain ⟨z, hz⟩ := diskPointWeierstrass_surjective C.monic_f C.natDegree_pos hω hωu
       (mem_residueDisk.mp hP.2)
-    exact ⟨z.1, z.2, hz⟩
+    exact ⟨z.val, z.property, hz⟩
   choose! ζ hζm hζP using hpar
   have hrat' : ∀ P ∈ D, ∃ x₀ y₀ : K₀,
       P.xCoord = algebraMap K₀ (FractionRing O) x₀

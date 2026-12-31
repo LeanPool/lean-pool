@@ -115,7 +115,7 @@ theorem cfc_kronecker_of_mul_posSemidef
       Matrix.star_eq_conjTranspose, Matrix.star_eq_conjTranspose]
   have hUmem : U ∈ Matrix.unitaryGroup (m × n) ℂ :=
     Matrix.kronecker_mem_unitary
-      hA.isHermitian.eigenvectorUnitary.2 hB.isHermitian.eigenvectorUnitary.2
+      hA.isHermitian.eigenvectorUnitary.property hB.isHermitian.eigenvectorUnitary.property
   set Uu : unitary (Matrix (m × n) (m × n) ℂ) := ⟨U, hUmem⟩ with hUu
   have hconj_eq : A ⊗ₖ B = U * D * star U := by
     have hAeq := IsHermitian.spectral_form hA.isHermitian
@@ -199,7 +199,7 @@ theorem log_kronecker_posSemidef {A : Matrix m m ℂ} {B : Matrix n n ℂ}
       Matrix.star_eq_conjTranspose, Matrix.star_eq_conjTranspose]
   have hUmem : U ∈ Matrix.unitaryGroup (m × n) ℂ :=
     Matrix.kronecker_mem_unitary
-      hA.isHermitian.eigenvectorUnitary.2 hB.isHermitian.eigenvectorUnitary.2
+      hA.isHermitian.eigenvectorUnitary.property hB.isHermitian.eigenvectorUnitary.property
   set Uu : unitary (Matrix (m × n) (m × n) ℂ) := ⟨U, hUmem⟩ with hUu
   have hconj_eq : A ⊗ₖ B = U * D * star U := by
     have hAeq := IsHermitian.spectral_form hA.isHermitian

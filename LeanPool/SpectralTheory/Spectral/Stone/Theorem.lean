@@ -135,7 +135,7 @@ private theorem spectralEvolution_norm (E_pvm : PVM E) (t : ℝ) (x : E) :
     have henorm (r : ℝ) : ‖stonePhase t r‖ₑ = 1 := by
       rw [eNorm_eq_nnNorm]
       exact congrArg (fun z : NNReal => (z : ENNReal))
-        (Subtype.ext (stonePhase_norm t r))
+        (NNReal.eq (stonePhase_norm t r))
     simp_rw [henorm, one_pow]
     rw [lintegral_one, E_pvm.scalarMeasure_univ x]
   rw [hright] at hL2

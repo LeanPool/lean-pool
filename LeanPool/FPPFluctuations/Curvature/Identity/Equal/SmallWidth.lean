@@ -71,12 +71,12 @@ private theorem equal_zero_kernel (μ : PtNorm 1) (t : ℝ) {i : ℤ} (hi : 1 �
     have he : cutSite 0 i y = cutSite 0 (i + 1) y := by simp only [cutSite, Nat.cast_zero, mul_zero]
     let p : (latticeGraph 1).Walk (cutSite 0 i y) (cutSite 0 (i + 1) y) := Walk.nil.copy rfl he
     have hp : IsLayeredWalk 0 i (i + 1) p := by simp [IsLayeredWalk, p]
-    have hn (q : OptionsLayerWalk 0 i (i + 1) y y) : (kernelCost μ t ω q.1 : EReal) = 0 := by
-      rw [equal_zero_kernelCost μ t ω hi q.1 q.2, EReal.coe_zero]
+    have hn (q : OptionsLayerWalk 0 i (i + 1) y y) : (kernelCost μ t ω q.val : EReal) = 0 := by
+      rw [equal_zero_kernelCost μ t ω hi q.val q.property, EReal.coe_zero]
     exact (iInf_le_of_le ⟨p, hp⟩ (hn ⟨p, hp⟩).le).antisymm (le_iInf fun q => (hn q).ge)
   · rename_i h
     apply top_unique
-    exact le_iInf fun q => (h (options_layerWalk_height_eq (by decide) hi q.1 q.2)).elim
+    exact le_iInf fun q => (h (options_layerWalk_height_eq (by decide) hi q.val q.property)).elim
 
 private theorem equal_zero_continuation (μ : PtNorm 1) (t : ℝ) (pr : LayerProblem)
     (ω : Config 1) {i : ℕ} (hi : 1 ≤ i) (him : i ≤ pr.m) (y : ℤ) :

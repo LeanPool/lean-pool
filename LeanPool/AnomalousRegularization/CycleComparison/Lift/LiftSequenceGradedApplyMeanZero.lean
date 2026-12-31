@@ -842,7 +842,7 @@ theorem setting_cellFieldInverse_unique (X : Vec 2) (sZ sZ' : ℕ)
   obtain ⟨W, hW⟩ := setting_drift_bound P
   apply cellFieldInverse_unique _ (setting_cell_metric P X) _ W
     (localCellDrift_measurable a b P.window Q.v (setting_drift_continuous P) P.v_meas)
-    (fun t z => hW _ (Set.projIcc a b P.window t).2 z)
+    (fun t z => hW _ (Set.projIcc a b P.window t).property z)
     sZ sZ' a b P.window c0 g' c d hc'' hd'
 
 end AVRegularity.CycleComparison.Lift

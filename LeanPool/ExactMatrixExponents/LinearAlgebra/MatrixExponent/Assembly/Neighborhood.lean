@@ -337,7 +337,7 @@ abbrev Pin := Σ s, Fin (P.width j s)
 /-- The subtype of `s` satisfying `P.direction j s = b`. -/
 abbrev Side (b : Bool) := {s // P.direction j s = b}
 /-- Computes the lengths by the application `P.width j s.1`. -/
-abbrev lengths (b : Bool) (s : P.Side j b) := P.width j s.1
+abbrev lengths (b : Bool) (s : P.Side j b) := P.width j s.val
 /-- Indexes the group by the coordinates of `Σ s, Fin (P.lengths j b s)`. -/
 abbrev Group (b : Bool) := Σ s, Fin (P.lengths j b s)
 
@@ -350,7 +350,7 @@ def serial (b : Bool) : slots (P.wire j b) ≃ P.Group j b :=
     ((Fintype.orderIsoFinOfCardEq (Lex (P.Group j b)) rfl).toEquiv.trans ofLex)
 
 /-- Uses `⟨q.1.1, q.2⟩` as the representation. -/
-def flat (b : Bool) (q : P.Group j b) : P.Pin j := ⟨q.1.1, q.2⟩
+def flat (b : Bool) (q : P.Group j b) : P.Pin j := ⟨q.1.val, q.2⟩
 
 theorem flat_inj (b : Bool) : Function.Injective (P.flat j b) := by
   rintro ⟨⟨s, h⟩, i⟩ ⟨⟨t, h'⟩, l⟩ he
@@ -365,13 +365,13 @@ def sides : P.Group j false ⊕ P.Group j true ≃ P.Pin j :=
     constructor
     · rintro (i|i) (l|l) h
       · exact congrArg Sum.inl (P.flat_inj j _ h)
-      · have he : i.1.1 = l.1.1 := congrArg Sigma.fst h
-        have := i.1.2
-        rw [he, l.1.2] at this
+      · have he : i.1.val = l.1.val := congrArg Sigma.fst h
+        have := i.1.property
+        rw [he, l.1.property] at this
         cases this
-      · have he : i.1.1 = l.1.1 := congrArg Sigma.fst h
-        have := i.1.2
-        rw [he, l.1.2] at this
+      · have he : i.1.val = l.1.val := congrArg Sigma.fst h
+        have := i.1.property
+        rw [he, l.1.property] at this
         cases this
       · exact congrArg Sum.inr (P.flat_inj j _ h)
     · rintro ⟨s, i⟩
@@ -386,8 +386,8 @@ def orderedPin : slots (P.wire j false) ⊕ slots (P.wire j true) ≃ P.Pin j :=
 theorem pin_side (i : slots (P.wire j false) ⊕ slots (P.wire j true)) :
     P.direction j (P.orderedPin j i).1 = i.isRight := by
   cases i with
-  | inl i => exact (P.serial j false i).1.2
-  | inr i => exact (P.serial j true i).1.2
+  | inl i => exact (P.serial j false i).1.property
+  | inr i => exact (P.serial j true i).1.property
 
 /-- The ordered table of type `Table F` for the given inputs. -/
 def orderedTable : Table F :=
@@ -411,7 +411,7 @@ def start (s : B e) :=
   Processor.start (P.lengths j (P.direction j s)) ⟨s, rfl⟩
 
 private theorem start_eq (b : Bool) (s : P.Side j b) :
-    P.start j s.1 = Processor.start (P.lengths j b) s := by
+    P.start j s.val = Processor.start (P.lengths j b) s := by
   obtain ⟨s, h⟩ := s
   subst b
   rfl
@@ -422,7 +422,7 @@ theorem start_left {s t : B e} (h : P.direction j s = P.direction j t) (ht : s <
   exact Processor.start_left (P.lengths j _) ⟨s, h⟩ ⟨t, rfl⟩ ht
 
 private theorem serial_position (b : Bool) (i : slots (P.wire j b)) :
-    (positions (P.wire j b) i).val = P.start j (P.serial j b i).1.1 + (P.serial j b i).2.val := by
+    (positions (P.wire j b) i).val = P.start j (P.serial j b i).1.val + (P.serial j b i).2.val := by
   rw [P.start_eq]
   let g := Fintype.orderIsoFinOfCardEq (Lex (P.Group j b)) rfl
   let x := (finCongr (wd_word (Fintype.card (Lex (P.Group j b))))) (positions (P.wire j b) i)
@@ -634,7 +634,7 @@ open scoped Classical in
 /-- Reindexes `S.fiber r i` and `Σ t, Fin (S.extent r i t)` by an equivalence. -/
 def localBits (i : B S.m) : S.fiber r i ≃ Σ t, Fin (S.extent r i t) := by
   have he (a : S.fiber r i) : S.hostSpan (i, S.spanIndex a.val.val.1) = a.val.val.1 :=
-    (congrArg (fun z => S.hostSpan (z, S.spanIndex a.val.val.1)) a.2.symm).trans
+    (congrArg (fun z => S.hostSpan (z, S.spanIndex a.val.val.1)) a.property.symm).trans
       (S.hostSpan_spanIndex _)
   let f : S.fiber r i → Σ t, Fin (S.extent r i t) := fun a =>
     ⟨S.spanIndex a.val.val.1, a.val.val.2.val, by

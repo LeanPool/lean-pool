@@ -38,7 +38,7 @@ Ring paths. -/
 @[expose] def IsRingPath (ν : Measure (RingSpace d β)) (I : Set ℝ) (n : ℕ)
     (v : Fin (n + 1) → (Fin d → ℤ)) (t : Fin n → ℝ) : Prop :=
   StrictMono t ∧ (∀ i, t i ∈ I) ∧
-    ∀ i : Fin n, ∃ e : Edge d, e.1 = s(v i.castSucc, v i.succ) ∧ Rings ν e (t i)
+    ∀ i : Fin n, ∃ e : Edge d, e.val = s(v i.castSucc, v i.succ) ∧ Rings ν e (t i)
 
 end ElboimSly
 

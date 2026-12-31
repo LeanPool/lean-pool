@@ -34,7 +34,7 @@ open Equiv
 theorem IsLeftTransversal.card_eq {M : Type*} [Group M] {G K : Subgroup M} {k : ℕ}
     {r : Fin k → M} (hr : IsLeftTransversal G K r) (hK : K ≤ G) :
     Nat.card G = k * Nat.card K := by
-  let f : Fin k × K → G := fun p => ⟨r p.1 * p.2, mul_mem (hr.mem p.1) (hK p.2.2)⟩
+  let f : Fin k × K → G := fun p => ⟨r p.1 * p.2, mul_mem (hr.mem p.1) (hK p.2.property)⟩
   have hf : Function.Bijective f := by
     constructor
     · rintro ⟨i, κ⟩ ⟨j, κ'⟩ h
@@ -43,7 +43,7 @@ theorem IsLeftTransversal.card_eq {M : Type*} [Group M] {G K : Subgroup M} {k : 
         have e : (r i)⁻¹ * r j = (κ : M) * (κ' : M)⁻¹ := by
           rw [inv_mul_eq_iff_eq_mul, ← mul_assoc, h, mul_inv_cancel_right]
         rw [e]
-        exact mul_mem κ.2 (inv_mem κ'.2)
+        exact mul_mem κ.property (inv_mem κ'.property)
       obtain rfl := hr.distinct i j hij
       have : κ = κ' := Subtype.ext (mul_left_cancel h)
       rw [this]

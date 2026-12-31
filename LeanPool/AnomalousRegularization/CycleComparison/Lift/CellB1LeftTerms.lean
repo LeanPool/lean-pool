@@ -293,19 +293,19 @@ theorem setting_clamped_diagonal_metric_fixed_data (p : ℕ) (hp : p ≤ qs) (i 
   refine ⟨metricParameterBudget_nonneg p CG, ?_, ?_, ?_, ?_⟩
   · intro X
     exact (P.G_meas X i i).comp
-      (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtype_val
+      (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtypeVal
   · intro t
-    exact (P.G_smooth _ (Set.projIcc a b P.window t).2 i i).of_le (by exact_mod_cast hp)
+    exact (P.G_smooth _ (Set.projIcc a b P.window t).property i i).of_le (by exact_mod_cast hp)
   · intro r hr t X
     apply (setting_metric_entry_scaled_jet_bound P r (hr.trans hp) _
-      (Set.projIcc a b P.window t).2 X i i).trans
+      (Set.projIcc a b P.window t).property X i i).trans
     apply mul_le_mul_of_nonneg_right _ (pow_nonneg (by
       rw [P.lam_eq]; exact (div_pos P.ρ_pos P.E_pos).le) r)
     exact Finset.single_le_sum (fun v _ => le_max_right (CG v) 0)
       (Finset.mem_range.mpr (by omega))
   · intro t X
     exact (metric_diagonal_bounds _ (3 / 4) (5 / 4)
-      (P.G_ellip _ (Set.projIcc a b P.window t).2 X) i).1
+      (P.G_ellip _ (Set.projIcc a b P.window t).property X) i).1
 
 end AVRegularity.CycleComparison.Lift
 end
@@ -750,14 +750,14 @@ theorem setting_clamped_metric_difference_fixed_data
   refine ⟨?_, ?_, ?_⟩
   · intro X
     exact ((P.G_meas X i i).comp
-      (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtype_val).sub
+      (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtypeVal).sub
         measurable_const
   · intro t
-    exact ((P.G_smooth _ (Set.projIcc a b P.window t).2 i i).sub contDiff_const).of_le
+    exact ((P.G_smooth _ (Set.projIcc a b P.window t).property i i).sub contDiff_const).of_le
       (by exact_mod_cast hp)
   · intro r hr t X
     have he := setting_metric_difference_entry_scaled_jet_bound P g hg CGI hGI r (hr.trans hp)
-      (Set.projIcc a b P.window t) (Set.projIcc a b P.window t).2 X i i
+      (Set.projIcc a b P.window t) (Set.projIcc a b P.window t).property X i i
     simp only at he
     apply he.trans
     apply mul_le_mul_of_nonneg_right _ (pow_nonneg (by

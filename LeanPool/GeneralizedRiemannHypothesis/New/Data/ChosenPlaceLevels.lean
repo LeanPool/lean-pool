@@ -36,27 +36,27 @@ infinite places of E. -/
 lemma card_chosenPlace : Fintype.card (D.ChosenPlace i) = D.f :=
   (Fintype.card_congr (D.chosenEquiv i)).symm
 
-lemma v_N_eq_exp_neg_one (h : ↑D.N ∈ w.1) : Valued.v (D.N : LocField w) = .exp (-1) := by
+lemma v_N_eq_exp_neg_one (h : ↑D.N ∈ w.asIdeal) : Valued.v (D.N : LocField w) = .exp (-1) := by
   simp [← Parameters.intValuation_p h (Parameters.not_dvd_N₁_mul_d_of_modEq_one D.N_modEq_one),
     ← v_algebraMap_eq_intValuation]
 
-lemma intValuation_pi (h : D.π ∈ w.1) : w.intValuation D.π = .exp (-1) :=
+lemma intValuation_pi (h : D.π ∈ w.asIdeal) : w.intValuation D.π = .exp (-1) :=
   Parameters.intValuation_eq_of_mul_star D.N_modEq_one
-  (D.π_mul_star ▸ w.1.mul_mem_right _ h) ⟨1, by simp [π_mul_star]⟩ h
+  (D.π_mul_star ▸ w.asIdeal.mul_mem_right _ h) ⟨1, by simp [π_mul_star]⟩ h
 
 /-- The product, over the chosen places w of E (those above g₀ and those above g₁), of the
 orders of the groups GL_{rt}(𝔽_w), 𝔽_w the residue field. -/
 def chosenGroupOrder := Nat.card (∀ x, GL (Fin (D.r * D.t)) (ResField (D.chosen x))) deriving NeZero
 
 lemma prod_q_chosenPlace : ∏ x, (D.chosen x).q = D.gProd ^ D.f := by simp [chosen,
-  Fintype.prod_sigma, D.q_eq_g (_ : D.ChosenPlace _).2.2, card_chosenPlace, gProd, mul_pow]
+  Fintype.prod_sigma, D.q_eq_g (_ : D.ChosenPlace _).property.2, card_chosenPlace, gProd, mul_pow]
 
 /-- The principal congruence subgroup of level `Data.piGBar` (1 at the chosen places) in the
 finite adelic unitary group of rank
 n. -/
 abbrev chosenLevel := levelOf (n := n) D.chosen ⊥
 
-lemma isChosen_star_iff {i} : ↑(D.g i) ∈ w.1 → (D.IsChosen (star w) ↔ ¬D.IsChosen w) :=
+lemma isChosen_star_iff {i} : ↑(D.g i) ∈ w.asIdeal → (D.IsChosen (star w) ↔ ¬D.IsChosen w) :=
     (Parameters.star_mem_iff (g_modEq_one ..) · D.exists_cofactor)
 
 /-- For a finite index set n with at most rt elements, the order of ∏_w GL_n(𝔽_w), over the
@@ -67,25 +67,25 @@ lemma card_GL_dvd_chosenGroupOrder (h : Fintype.card n ≤ D.r * D.t) :
   (by simpa)).some) (by simp [Function.Injective, funext_iff]; grind [extendGL_spec, Units.ext])
 
 instance isConjApart_chosen : IsConjApart D.chosen := ⟨by grind [g_injective, q_eq_g, chosen,
-  Function.Injective], fun i ↦ by grind [D.isChosen_star_iff i.2.2.2, chosen, IsChosen]⟩
+  Function.Injective], fun i ↦ by grind [D.isChosen_star_iff i.2.property.2, chosen, IsChosen]⟩
 
 lemma range_chosen : .range D.chosen =
   {w | D.IsChosen w} := by
   ext w
   constructor
   · rintro ⟨⟨i, chosen⟩, rfl⟩
-    exact chosen.2.1
+    exact chosen.property.1
   · intro hw
     obtain ⟨i, chosen, above⟩ := D.isChosen_iff.mp hw
     exact ⟨⟨i, ⟨w, chosen, above⟩⟩, rfl⟩
 
 lemma principalLevel_le_chosenLevel {a} (h : D.piGBar ∣ a) : principalLevel n a ≤ D.chosenLevel :=
-  principalLevel_le_levelOf (Ideal.mem_of_dvd _ h ·.2.2.1)
+  principalLevel_le_levelOf (Ideal.mem_of_dvd _ h ·.2.property.1)
 
 /-- If n has at most 2𝐧_m elements, every subgroup K of the level `Data.chosenLevel` is a free level
 for I_n: the stabiliser of each point gK in the rational unitary group is trivial. -/
 lemma classAut_eq_bot_of_le_chosenLevel (hK : K ≤ chosenLevel) (h : Fintype.card n ≤ 2 * D.n D.m) :
-  ∀ g, classAut stdRatPoints K g = ⊥ := classAut_eq_bot D.isConjApart_chosen.1
+  ∀ g, classAut stdRatPoints K g = ⊥ := classAut_eq_bot D.isConjApart_chosen.injective
   (by grw [prod_q_chosenPlace, h, finrank_eq_two_mul_card_infinitePlace,
   pow_mul]; gcongr; use D.nat_lt_of_hasLogBound) hK
 
@@ -96,7 +96,8 @@ lemma card_classAut_dvd_chosenGroupOrder (hn : Fintype.card n ≤ 2 * D.n D.m) (
     .card (classAut stdRatPoints K g) ∣ D.chosenGroupOrder := .trans (Subgroup.card_dvd_of_injective
   ((Kf.reduceFamily _).comp (.comp (.subgroupComap ..) (Subgroup.inclusion fun _ ↦ (hK ·.2))))
   ((injective_iff_map_eq_one _).2 (Subtype.ext <| (D.classAut_eq_bot_of_le_chosenLevel le_rfl hn
-  _).le ⟨·.2.1, _, ·, rfl⟩))) (D.card_GL_dvd_chosenGroupOrder (hn.trans D.nat_le_of_hasLogBound))
+  _).le ⟨·.property.1, _, ·, rfl⟩))) (D.card_GL_dvd_chosenGroupOrder
+      (hn.trans D.nat_le_of_hasLogBound))
 
 lemma IsChosen.not_star : D.IsChosen w →
   ¬D.IsChosen (star w) := by grind [isChosen_iff, isChosen_star_iff]

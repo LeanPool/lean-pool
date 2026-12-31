@@ -56,9 +56,9 @@ variable {P : Measure Config} [IsProbabilityMeasure P] {μ : PlaneNorm} {f : Fla
 /-! ### Chains of occurrences -/
 
 theorem reflTransGen_forward (p : ParametrizedWalk) (V : Set (ℤ × ℤ)) :
-    ∀ (m : ℕ) (a : ℤ), (∀ k : ℤ, a ≤ k → k ≤ a + m → p.1.1 k ∈ V) →
-      Relation.ReflTransGen (fun x y : ℤ × ℤ => grid.Adj x y ∧ x ∈ V ∧ y ∈ V) (p.1.1 a)
-        (p.1.1 (a + m)) := by
+    ∀ (m : ℕ) (a : ℤ), (∀ k : ℤ, a ≤ k → k ≤ a + m → p.val.1 k ∈ V) →
+      Relation.ReflTransGen (fun x y : ℤ × ℤ => grid.Adj x y ∧ x ∈ V ∧ y ∈ V) (p.val.1 a)
+        (p.val.1 (a + m)) := by
   intro m
   induction m with
   | zero =>
@@ -70,14 +70,17 @@ theorem reflTransGen_forward (p : ParametrizedWalk) (V : Set (ℤ × ℤ)) :
     have e : a + ((m + 1 : ℕ) : ℤ) = a + m + 1 := by push_cast; ring
     rw [e]
     exact Relation.ReflTransGen.tail h1
-      ⟨p.2.1 (a + m), hV _ (by omega) (by push_cast; omega), hV _ (by omega) (by push_cast; omega)⟩
+      ⟨p.property.1 (a + m), hV _ (by omega) (by push_cast; omega),
+          hV _ (by omega) (by push_cast; omega)⟩
 
 theorem reflTransGen_occ (p : ParametrizedWalk) (V : Set (ℤ × ℤ)) (a b : ℤ)
-    (h : ∀ k : ℤ, (a ≤ k ∧ k ≤ b) ∨ (b ≤ k ∧ k ≤ a) → p.1.1 k ∈ V) :
-    Relation.ReflTransGen (fun x y : ℤ × ℤ => grid.Adj x y ∧ x ∈ V ∧ y ∈ V) (p.1.1 a) (p.1.1 b) :=
+    (h : ∀ k : ℤ, (a ≤ k ∧ k ≤ b) ∨ (b ≤ k ∧ k ≤ a) → p.val.1 k ∈ V) :
+    Relation.ReflTransGen (fun x y : ℤ × ℤ => grid.Adj x y ∧ x ∈ V ∧ y ∈ V) (p.val.1 a)
+        (p.val.1 b) :=
       by
-  have key : ∀ a b : ℤ, a ≤ b → (∀ k, a ≤ k → k ≤ b → p.1.1 k ∈ V) →
-      Relation.ReflTransGen (fun x y : ℤ × ℤ => grid.Adj x y ∧ x ∈ V ∧ y ∈ V) (p.1.1 a) (p.1.1 b)
+  have key : ∀ a b : ℤ, a ≤ b → (∀ k, a ≤ k → k ≤ b → p.val.1 k ∈ V) →
+      Relation.ReflTransGen (fun x y : ℤ × ℤ => grid.Adj x y ∧ x ∈ V ∧ y ∈ V) (p.val.1 a)
+          (p.val.1 b)
         := by
     intro a b hab hV
     have := reflTransGen_forward p V (b - a).toNat a fun k h1 h2 => hV k h1 (by omega)
@@ -95,7 +98,8 @@ theorem coord_add (g : RoadGeometry f) (x y : Plane) (i : Fin 2) :
     abCoord g (x + y) i = abCoord g x i + abCoord g y i := by
   fin_cases i <;> simp [abCoord] <;> ring
 
-theorem walkPoint_int (p : ParametrizedWalk) (k : ℤ) : walkPoint p (k : ℝ) = toPlane (p.1.1 k) := by
+theorem walkPoint_int (p : ParametrizedWalk) (k : ℤ) : walkPoint p (k : ℝ) =
+    toPlane (p.val.1 k) := by
   simp [walkPoint]
 
 /-- The `(A, B)` coordinates of a vertex occurrence of a tracked copy are within `4r/3` of its
@@ -103,22 +107,23 @@ nominal line at the
 clock of the occurrence. -/
 theorem vertex_coord {Λ : Type} (π : RoadPair P g n) (c : RoadCopy Λ) (x : World π.U Λ)
     (htrack : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π c x) u -
-        (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c x).1.2 u • copyDirection g c)‖ ≤
+        (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c x).val.2 u • copyDirection g c)‖ ≤
         (g.s : ℝ) / 1000) (k : ℤ) (i : Fin 2) :
-    |abCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π c x).1.1 k)) i -
+    |abCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π c x).val.1 k)) i -
         (abCoord g ((1 / (n : ℝ)) • toPlane c.shift) i +
-          (copyWalk π c x).1.2 k * abCoord g (copyDirection g c) i)| ≤ 4 / 3 * ((g.s : ℝ) / 1000) :=
+          (copyWalk π c x).val.2 k * abCoord g (copyDirection g c) i)| ≤ 4 / 3 *
+              ((g.s : ℝ) / 1000) :=
           by
   have h := htrack (k : ℝ)
   rw [walkPoint_int] at h
-  have h2 := abCoord_le g ((1 / (n : ℝ)) • toPlane ((copyWalk π c x).1.1 k) -
-    (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c x).1.2 k • copyDirection g c) i
-  have e : abCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π c x).1.1 k) -
-      (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c x).1.2 k • copyDirection g c) i =
-      abCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π c x).1.1 k)) i -
+  have h2 := abCoord_le g ((1 / (n : ℝ)) • toPlane ((copyWalk π c x).val.1 k) -
+    (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c x).val.2 k • copyDirection g c) i
+  have e : abCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π c x).val.1 k) -
+      (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c x).val.2 k • copyDirection g c) i =
+      abCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π c x).val.1 k)) i -
         (abCoord g ((1 / (n : ℝ)) • toPlane c.shift) i +
-          (copyWalk π c x).1.2 k * abCoord g (copyDirection g c) i) := by
-    rw [coord_sub, coord_sub, coord_smul g ((copyWalk π c x).1.2 (k : ℝ))]
+          (copyWalk π c x).val.2 k * abCoord g (copyDirection g c) i) := by
+    rw [coord_sub, coord_sub, coord_smul g ((copyWalk π c x).val.2 (k : ℝ))]
     ring
   rw [e] at h2
   exact h2.trans (by linarith)
@@ -209,17 +214,17 @@ theorem radius_small (g : RoadGeometry f) : 6 * ((g.s : ℝ) / 1000) ≤ 1 / 2 :
   linarith
 
 theorem clock_mem (p : ParametrizedWalk) {a b k : ℤ} {t₀ t₁ ρ : ℝ} (ht : t₀ ≤ t₁)
-    (ha : |p.1.2 a - t₀| ≤ ρ) (hb : |p.1.2 b - t₁| ≤ ρ)
+    (ha : |p.val.2 a - t₀| ≤ ρ) (hb : |p.val.2 b - t₁| ≤ ρ)
     (hk : (a ≤ k ∧ k ≤ b) ∨ (b ≤ k ∧ k ≤ a)) :
-    t₀ - ρ ≤ p.1.2 k ∧ p.1.2 k ≤ t₁ + ρ := by
-  have hmono : Monotone p.1.2 := p.2.2.1
+    t₀ - ρ ≤ p.val.2 k ∧ p.val.2 k ≤ t₁ + ρ := by
+  have hmono : Monotone p.val.2 := p.property.2.1
   rw [abs_le] at ha hb
   rcases hk with ⟨h1, h2⟩ | ⟨h1, h2⟩
-  · have c1 : p.1.2 (a : ℝ) ≤ p.1.2 (k : ℝ) := hmono (by exact_mod_cast h1)
-    have c2 : p.1.2 (k : ℝ) ≤ p.1.2 (b : ℝ) := hmono (by exact_mod_cast h2)
+  · have c1 : p.val.2 (a : ℝ) ≤ p.val.2 (k : ℝ) := hmono (by exact_mod_cast h1)
+    have c2 : p.val.2 (k : ℝ) ≤ p.val.2 (b : ℝ) := hmono (by exact_mod_cast h2)
     constructor <;> linarith [ha.1, ha.2, hb.1, hb.2]
-  · have c1 : p.1.2 (b : ℝ) ≤ p.1.2 (k : ℝ) := hmono (by exact_mod_cast h1)
-    have c2 : p.1.2 (k : ℝ) ≤ p.1.2 (a : ℝ) := hmono (by exact_mod_cast h2)
+  · have c1 : p.val.2 (b : ℝ) ≤ p.val.2 (k : ℝ) := hmono (by exact_mod_cast h1)
+    have c2 : p.val.2 (k : ℝ) ≤ p.val.2 (a : ℝ) := hmono (by exact_mod_cast h2)
     constructor <;> linarith [ha.1, ha.2, hb.1, hb.2]
 
 /-- The vertices of the `A`-road on `ξ₂ = j` between the occurrences `a₁, a₂` with clocks near `i₀ ≤
@@ -231,15 +236,15 @@ theorem A_road_in_box (π : RoadPair P g n) (x : World π.U (Bool × ℤ)) (S : 
     (htrack : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π (gridRoad g n 0 (false, j))
     x) u -
         (1 / (n : ℝ)) • toPlane (gridRoad g n 0 (false, j)).shift -
-        (copyWalk π (gridRoad g n 0 (false, j)) x).1.2 u •
+        (copyWalk π (gridRoad g n 0 (false, j)) x).val.2 u •
           copyDirection g (gridRoad g n 0 (false, j)))‖ ≤ (g.s : ℝ) / 1000)
     (hi : i₀ ≤ i₁) (hi₀ : |(i₀ : ℝ) - z.1| ≤ ((S / 2 : ℕ) : ℝ)) (hi₁ : |(i₁ : ℝ) - z.1| ≤ ((S / 2 :
     ℕ) : ℝ))
     (hj : |(j : ℝ) - z.2| ≤ ((S / 2 : ℕ) : ℝ)) {a₁ a₂ : ℤ}
-    (h₁ : |(copyWalk π (gridRoad g n 0 (false, j)) x).1.2 a₁ - i₀| ≤ 6 * ((g.s : ℝ) / 1000))
-    (h₂ : |(copyWalk π (gridRoad g n 0 (false, j)) x).1.2 a₂ - i₁| ≤ 6 * ((g.s : ℝ) / 1000))
+    (h₁ : |(copyWalk π (gridRoad g n 0 (false, j)) x).val.2 a₁ - i₀| ≤ 6 * ((g.s : ℝ) / 1000))
+    (h₂ : |(copyWalk π (gridRoad g n 0 (false, j)) x).val.2 a₂ - i₁| ≤ 6 * ((g.s : ℝ) / 1000))
     (k : ℤ) (hk : (a₁ ≤ k ∧ k ≤ a₂) ∨ (a₂ ≤ k ∧ k ≤ a₁)) :
-    (copyWalk π (gridRoad g n 0 (false, j)) x).1.1 k ∈ boxVertices g n S z := by
+    (copyWalk π (gridRoad g n 0 (false, j)) x).val.1 k ∈ boxVertices g n S z := by
   intro i
   have hr := radius_small g
   have hr0 : 0 ≤ (g.s : ℝ) / 1000 := by
@@ -268,15 +273,15 @@ theorem B_road_in_box (π : RoadPair P g n) (x : World π.U (Bool × ℤ)) (S : 
     (htrack : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π (gridRoad g n 0 (true, i)) x)
     u -
         (1 / (n : ℝ)) • toPlane (gridRoad g n 0 (true, i)).shift -
-        (copyWalk π (gridRoad g n 0 (true, i)) x).1.2 u •
+        (copyWalk π (gridRoad g n 0 (true, i)) x).val.2 u •
           copyDirection g (gridRoad g n 0 (true, i)))‖ ≤ (g.s : ℝ) / 1000)
     (hj : j₀ ≤ j₁) (hj₀ : |(j₀ : ℝ) - z.2| ≤ ((S / 2 : ℕ) : ℝ)) (hj₁ : |(j₁ : ℝ) - z.2| ≤ ((S / 2 :
     ℕ) : ℝ))
     (hi : |(i : ℝ) - z.1| ≤ ((S / 2 : ℕ) : ℝ)) {b₁ b₂ : ℤ}
-    (h₁ : |(copyWalk π (gridRoad g n 0 (true, i)) x).1.2 b₁ - j₀| ≤ 6 * ((g.s : ℝ) / 1000))
-    (h₂ : |(copyWalk π (gridRoad g n 0 (true, i)) x).1.2 b₂ - j₁| ≤ 6 * ((g.s : ℝ) / 1000))
+    (h₁ : |(copyWalk π (gridRoad g n 0 (true, i)) x).val.2 b₁ - j₀| ≤ 6 * ((g.s : ℝ) / 1000))
+    (h₂ : |(copyWalk π (gridRoad g n 0 (true, i)) x).val.2 b₂ - j₁| ≤ 6 * ((g.s : ℝ) / 1000))
     (k : ℤ) (hk : (b₁ ≤ k ∧ k ≤ b₂) ∨ (b₂ ≤ k ∧ k ≤ b₁)) :
-    (copyWalk π (gridRoad g n 0 (true, i)) x).1.1 k ∈ boxVertices g n S z := by
+    (copyWalk π (gridRoad g n 0 (true, i)) x).val.1 k ∈ boxVertices g n S z := by
   intro l
   have hr := radius_small g
   have hr0 : 0 ≤ (g.s : ℝ) / 1000 := by
@@ -304,12 +309,13 @@ j`, the `B`-road on
 def CrossingData (π : RoadPair P g n) (i j : ℤ) (x : World π.U (Bool × ℤ)) (a b : ℤ) : Prop :=
   crossingVertex π (gridRoad g n 0 (false, j)) (gridRoad g n 0 (true, i))
       ((i : ℝ) • directionA g + (j : ℝ) • directionB g) x = some (a, b) ∧
-    (copyWalk π (gridRoad g n 0 (true, i)) x).1.1 b = (copyWalk π (gridRoad g n 0 (false, j)) x).1.1
+    (copyWalk π (gridRoad g n 0 (true, i)) x).val.1 b =
+        (copyWalk π (gridRoad g n 0 (false, j)) x).val.1
     a ∧
-    |(copyWalk π (gridRoad g n 0 (false, j)) x).1.2 a -
+    |(copyWalk π (gridRoad g n 0 (false, j)) x).val.2 a -
         copyParameterAt g n (gridRoad g n 0 (false, j))
           ((i : ℝ) • directionA g + (j : ℝ) • directionB g)| ≤ 6 * ((g.s : ℝ) / 1000) ∧
-    |(copyWalk π (gridRoad g n 0 (true, i)) x).1.2 b -
+    |(copyWalk π (gridRoad g n 0 (true, i)) x).val.2 b -
         copyParameterAt g n (gridRoad g n 0 (true, i))
           ((i : ℝ) • directionA g + (j : ℝ) • directionB g)| ≤ 6 * ((g.s : ℝ) / 1000)
 
@@ -335,12 +341,12 @@ theorem boxExcess_ge_of_crossings
     (htA : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) •
         walkPoint (copyWalk π (gridRoad g n 0 (false, z.2 - ((S / 2 : ℕ) : ℤ))) x) u -
         (1 / (n : ℝ)) • toPlane (gridRoad g n 0 (false, z.2 - ((S / 2 : ℕ) : ℤ))).shift -
-        (copyWalk π (gridRoad g n 0 (false, z.2 - ((S / 2 : ℕ) : ℤ))) x).1.2 u •
+        (copyWalk π (gridRoad g n 0 (false, z.2 - ((S / 2 : ℕ) : ℤ))) x).val.2 u •
           copyDirection g (gridRoad g n 0 (false, z.2 - ((S / 2 : ℕ) : ℤ))))‖ ≤ (g.s : ℝ) / 1000)
     (htB : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) •
         walkPoint (copyWalk π (gridRoad g n 0 (true, z.1 + ((S / 2 : ℕ) : ℤ))) x) u -
         (1 / (n : ℝ)) • toPlane (gridRoad g n 0 (true, z.1 + ((S / 2 : ℕ) : ℤ))).shift -
-        (copyWalk π (gridRoad g n 0 (true, z.1 + ((S / 2 : ℕ) : ℤ))) x).1.2 u •
+        (copyWalk π (gridRoad g n 0 (true, z.1 + ((S / 2 : ℕ) : ℤ))) x).val.2 u •
           copyDirection g (gridRoad g n 0 (true, z.1 + ((S / 2 : ℕ) : ℤ))))‖ ≤ (g.s : ℝ) / 1000)
     {a₁ b₁ a₂ b₂ a₃ b₃ : ℤ}
     (h00 : CrossingData π (z.1 - ((S / 2 : ℕ) : ℤ)) (z.2 - ((S / 2 : ℕ) : ℤ)) x a₁ b₁)
@@ -353,8 +359,8 @@ theorem boxExcess_ge_of_crossings
   obtain ⟨c10, e10, k10, l10⟩ := h10
   obtain ⟨c11, e11, -, l11⟩ := h11
   set m : ℕ := S / 2 with hm
-  set pv : ℤ × ℤ := (copyWalk π (gridRoad g n 0 (false, z.2 - (m : ℤ))) x).1.1 a₁ with hpv
-  set qv : ℤ × ℤ := (copyWalk π (gridRoad g n 0 (false, z.2 + (m : ℤ))) x).1.1 a₃ with hqv
+  set pv : ℤ × ℤ := (copyWalk π (gridRoad g n 0 (false, z.2 - (m : ℤ))) x).val.1 a₁ with hpv
+  set qv : ℤ × ℤ := (copyWalk π (gridRoad g n 0 (false, z.2 + (m : ℤ))) x).val.1 a₃ with hqv
   have hSW : southWestCorner π S z x = some pv := by
     simp only [southWestCorner, gridCrossingVertex, ← hm, c00, Option.map_some, hpv]
   have hNE : northEastCorner π S z x = some qv := by
@@ -371,19 +377,19 @@ theorem boxExcess_ge_of_crossings
   have hle' : z.2 - (m : ℤ) ≤ z.2 + (m : ℤ) := by omega
   have hA : Relation.ReflTransGen
       (fun u v : ℤ × ℤ => grid.Adj u v ∧ u ∈ boxVertices g n S z ∧ v ∈ boxVertices g n S z) pv
-      ((copyWalk π (gridRoad g n 0 (false, z.2 - (m : ℤ))) x).1.1 a₂) :=
+      ((copyWalk π (gridRoad g n 0 (false, z.2 - (m : ℤ))) x).val.1 a₂) :=
     reflTransGen_occ _ _ a₁ a₂ fun k hk =>
       A_road_in_box π x S z (z.1 - (m : ℤ)) (z.1 + (m : ℤ)) (z.2 - (m : ℤ)) (hexA _) htA hle
         (abs_corner_sub _ _) (abs_corner_add _ _) (abs_corner_sub _ _) k00 k10 k hk
   have hB : Relation.ReflTransGen
       (fun u v : ℤ × ℤ => grid.Adj u v ∧ u ∈ boxVertices g n S z ∧ v ∈ boxVertices g n S z)
-      ((copyWalk π (gridRoad g n 0 (true, z.1 + (m : ℤ))) x).1.1 b₂)
-      ((copyWalk π (gridRoad g n 0 (true, z.1 + (m : ℤ))) x).1.1 b₃) :=
+      ((copyWalk π (gridRoad g n 0 (true, z.1 + (m : ℤ))) x).val.1 b₂)
+      ((copyWalk π (gridRoad g n 0 (true, z.1 + (m : ℤ))) x).val.1 b₃) :=
     reflTransGen_occ _ _ b₂ b₃ fun k hk =>
       B_road_in_box π x S z (z.1 + (m : ℤ)) (z.2 - (m : ℤ)) (z.2 + (m : ℤ)) (hexB _) htB hle'
         (abs_corner_sub _ _) (abs_corner_add _ _) (abs_corner_add _ _) l10 l11 k hk
   rw [e10] at hB
-  have hqe : (copyWalk π (gridRoad g n 0 (true, z.1 + (m : ℤ))) x).1.1 b₃ = qv := e11
+  have hqe : (copyWalk π (gridRoad g n 0 (true, z.1 + (m : ℤ))) x).val.1 b₃ = qv := e11
   rw [hqe] at hB
   have hrt := hA.trans hB
   have hfin := restrictedPassage_ne_top_of_reflTransGen (g := g) (n := n) (S := S) (z := z) x.1 hrt

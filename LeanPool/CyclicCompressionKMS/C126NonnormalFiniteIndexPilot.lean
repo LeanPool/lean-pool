@@ -95,7 +95,7 @@ theorem monomial_unitary (e : Q ≃ Q)
     have hw : (fun q => ((W (e.symm (e q)) : Sq D))ᴴ * (W q : Sq D)) =
         (fun _ => (1 : Sq D)) := by
       funext q
-      simpa only [Equiv.symm_apply_apply, Matrix.star_eq_conjTranspose] using (W q).2.1
+      simpa only [Equiv.symm_apply_apply, Matrix.star_eq_conjTranspose] using (W q).property.1
     rw [he, hw]
     exact monomial_one
   · rw [monomial_adj, monomial_mul]
@@ -103,7 +103,7 @@ theorem monomial_unitary (e : Q ≃ Q)
     have hw : (fun q => (W (e.symm q) : Sq D) * ((W (e.symm q) : Sq D))ᴴ) =
         (fun _ => (1 : Sq D)) := by
       funext q
-      exact (W (e.symm q)).2.2
+      exact (W (e.symm q)).property.2
     rw [he, hw]
     exact monomial_one
 

@@ -51,7 +51,7 @@ private theorem reference_order_mass (n : ℕ) (U : ℝ) (hU : 0 < U) :
     (hP i (mem_univ i)) t
   have hj := (ContinuousMap.norm_lt_iff _ (show (0 : ℝ) < 1 / 4 by norm_num)).mp
     (hP j (mem_univ j)) t
-  simp only [ContinuousMap.sub_apply, Real.norm_eq_abs, brownianBridgePath,
+  simp only [sub_apply, Real.norm_eq_abs, brownianBridgePath,
     ContinuousMap.coe_mk, ContinuousMap.const, sub_zero, mul_zero] at hi hj
   have hij' : (i.val : ℝ) + 1 ≤ (j.val : ℝ) := by
     exact_mod_cast Nat.succ_le_of_lt (show i.val < j.val from hij)

@@ -775,14 +775,14 @@ theorem machineBetheFloorScanWork_le_guard {m : ℕ}
 /-- Successor inside `Fin (m+1)`, fixing the last element.  The scan invokes
 this operation only away from the last element. -/
 def betheFloorScanNextFin {m : ℕ} (i : Fin (m + 1)) : Fin (m + 1) :=
-  if h : i.1 < m then ⟨i.1 + 1, by omega⟩ else i
+  if h : i.val < m then ⟨i.val + 1, by omega⟩ else i
 
 @[simp] theorem betheFloorScanNextFin_val {m : ℕ}
     (i : Fin (m + 1)) (hi : i ≠ Fin.last m) :
-    (betheFloorScanNextFin i).1 = i.1 + 1 := by
-  have hlt : i.1 < m := by
-    have hle : i.1 ≤ m := by omega
-    have hne : i.1 ≠ m := by
+    (betheFloorScanNextFin i).val = i.val + 1 := by
+  have hlt : i.val < m := by
+    have hle : i.val ≤ m := by omega
+    have hne : i.val ≠ m := by
       intro h
       apply hi
       apply Fin.ext
@@ -833,8 +833,8 @@ def machineBetheFloorScanCanonicalState {m : ℕ}
     (delta : RawRat) (y : Fin (m * m) → ℚ)
     (state : BetheFloorScanSemanticState m) : List Bool :=
   machineBetheFloorScanPack
-    (List.replicate state.row.1 true)
-    (List.replicate state.column.1 true)
+    (List.replicate state.row.val true)
+    (List.replicate state.column.val true)
     [state.found] [state.done]
     (machineBetheFloorScanCanonicalWord delta y)
 
@@ -843,7 +843,7 @@ def machineBetheFloorScanCanonicalState {m : ℕ}
     (state : BetheFloorScanSemanticState m) :
     machineBetheFloorScanRow
         (machineBetheFloorScanCanonicalState delta y state) =
-      List.replicate state.row.1 true := by
+      List.replicate state.row.val true := by
   simp [machineBetheFloorScanCanonicalState]
 
 @[simp] theorem machineBetheFloorScanColumn_canonicalState {m : ℕ}
@@ -851,7 +851,7 @@ def machineBetheFloorScanCanonicalState {m : ℕ}
     (state : BetheFloorScanSemanticState m) :
     machineBetheFloorScanColumn
         (machineBetheFloorScanCanonicalState delta y state) =
-      List.replicate state.column.1 true := by
+      List.replicate state.column.val true := by
   simp [machineBetheFloorScanCanonicalState]
 
 @[simp] theorem machineBetheFloorScanFound_canonicalState {m : ℕ}
@@ -920,7 +920,7 @@ def machineBetheFloorScanCanonicalState {m : ℕ}
     machineUnaryRulersEqualBit_replicate]
   by_cases hi : state.row = Fin.last m
   · simp [hi]
-  · have hval : state.row.1 ≠ m := by
+  · have hval : state.row.val ≠ m := by
       intro h
       apply hi
       apply Fin.ext
@@ -939,7 +939,7 @@ def machineBetheFloorScanCanonicalState {m : ℕ}
     machineUnaryRulersEqualBit_replicate]
   by_cases hj : state.column = Fin.last m
   · simp [hj]
-  · have hval : state.column.1 ≠ m := by
+  · have hval : state.column.val ≠ m := by
       intro h
       apply hj
       apply Fin.ext
@@ -980,7 +980,7 @@ def machineBetheFloorScanCanonicalState {m : ℕ}
     (hrow : state.row ≠ Fin.last m) :
     machineBetheFloorScanNextRow
         (machineBetheFloorScanCanonicalState delta y state) =
-      List.replicate (betheFloorScanNextFin state.row).1 true := by
+      List.replicate (betheFloorScanNextFin state.row).val true := by
   rw [machineBetheFloorScanNextRow,
     machineBetheFloorScanRow_canonicalState,
     betheFloorScanNextFin_val state.row hrow,
@@ -992,7 +992,7 @@ def machineBetheFloorScanCanonicalState {m : ℕ}
     (hcolumn : state.column ≠ Fin.last m) :
     machineBetheFloorScanNextColumn
         (machineBetheFloorScanCanonicalState delta y state) =
-      List.replicate (betheFloorScanNextFin state.column).1 true := by
+      List.replicate (betheFloorScanNextFin state.column).val true := by
   rw [machineBetheFloorScanNextColumn,
     machineBetheFloorScanColumn_canonicalState,
     betheFloorScanNextFin_val state.column hcolumn,
@@ -1208,8 +1208,8 @@ def finalBetheFloorScanSemanticState {m : ℕ} (delta : RawRat)
 def betheFloorScanSemanticResultCode {m : ℕ}
     (state : BetheFloorScanSemanticState m) : List Bool :=
   pair [state.found]
-    (pair (List.replicate state.row.1 true)
-      (List.replicate state.column.1 true))
+    (pair (List.replicate state.row.val true)
+      (List.replicate state.column.val true))
 
 @[simp] theorem machineBetheFloorScanResultCode_encode {m : ℕ}
     (delta : RawRat) (y : Fin (m * m) → ℚ) :
@@ -1225,16 +1225,16 @@ def betheFloorScanSemanticResultCode {m : ℕ}
 
 /-- Numbers matrix entries in row-major order by `i * (m + 1) + j`. -/
 def betheFloorScanOrdinal {m : ℕ}
-    (i j : Fin (m + 1)) : ℕ := i.1 * (m + 1) + j.1
+    (i j : Fin (m + 1)) : ℕ := i.val * (m + 1) + j.val
 
 theorem betheFloorScanOrdinal_lt_square {m : ℕ}
     (i j : Fin (m + 1)) :
     betheFloorScanOrdinal i j < (m + 1) * (m + 1) := by
   rw [betheFloorScanOrdinal]
   calc
-    i.1 * (m + 1) + j.1 < i.1 * (m + 1) + (m + 1) :=
+    i.val * (m + 1) + j.val < i.val * (m + 1) + (m + 1) :=
       Nat.add_lt_add_left j.isLt _
-    _ = (i.1 + 1) * (m + 1) := by ring
+    _ = (i.val + 1) * (m + 1) := by ring
     _ ≤ (m + 1) * (m + 1) :=
       Nat.mul_le_mul_right (m + 1) (by omega)
 
@@ -1244,23 +1244,23 @@ theorem betheFloorScanOrdinal_injective (m : ℕ) :
         betheFloorScanOrdinal ij.1 ij.2) := by
   intro a b hab
   have hmod := congrArg (fun q : ℕ ↦ q % (m + 1)) hab
-  have hmodA : betheFloorScanOrdinal a.1 a.2 % (m + 1) = a.2.1 := by
+  have hmodA : betheFloorScanOrdinal a.1 a.2 % (m + 1) = a.2.val := by
     simp [betheFloorScanOrdinal, Nat.add_mod,
       Nat.mod_eq_of_lt a.2.isLt]
-  have hmodB : betheFloorScanOrdinal b.1 b.2 % (m + 1) = b.2.1 := by
+  have hmodB : betheFloorScanOrdinal b.1 b.2 % (m + 1) = b.2.val := by
     simp [betheFloorScanOrdinal, Nat.add_mod,
       Nat.mod_eq_of_lt b.2.isLt]
-  have hcolumn : a.2.1 = b.2.1 := by
+  have hcolumn : a.2.val = b.2.val := by
     calc
-      a.2.1 = betheFloorScanOrdinal a.1 a.2 % (m + 1) := hmodA.symm
+      a.2.val = betheFloorScanOrdinal a.1 a.2 % (m + 1) := hmodA.symm
       _ = betheFloorScanOrdinal b.1 b.2 % (m + 1) := hmod
-      _ = b.2.1 := hmodB
-  have hrowMul : a.1.1 * (m + 1) = b.1.1 * (m + 1) := by
+      _ = b.2.val := hmodB
+  have hrowMul : a.1.val * (m + 1) = b.1.val * (m + 1) := by
     have hab' := hab
     simp only [betheFloorScanOrdinal] at hab'
     rw [hcolumn] at hab'
     exact Nat.add_right_cancel hab'
-  have hrow : a.1.1 = b.1.1 :=
+  have hrow : a.1.val = b.1.val :=
     Nat.mul_right_cancel (by omega : 0 < m + 1) hrowMul
   exact Prod.ext (Fin.ext hrow) (Fin.ext hcolumn)
 
@@ -1295,9 +1295,9 @@ theorem betheFloorScanOrdinal_lt_last_of_ne {m : ℕ}
   · have hj : j ≠ Fin.last m := by
       intro hj
       exact hij (by simp [hi, hj])
-    have hjlt : j.1 < m := by
-      have hjle : j.1 ≤ m := by omega
-      have hjne : j.1 ≠ m := by
+    have hjlt : j.val < m := by
+      have hjle : j.val ≤ m := by omega
+      have hjne : j.val ≠ m := by
         intro h
         apply hj
         apply Fin.ext
@@ -1306,9 +1306,9 @@ theorem betheFloorScanOrdinal_lt_last_of_ne {m : ℕ}
     subst i
     simp only [betheFloorScanOrdinal, Fin.val_last]
     omega
-  · have hilt : i.1 < m := by
-      have hile : i.1 ≤ m := by omega
-      have hine : i.1 ≠ m := by
+  · have hilt : i.val < m := by
+      have hile : i.val ≤ m := by omega
+      have hine : i.val ≠ m := by
         intro h
         apply hi
         apply Fin.ext
@@ -1316,13 +1316,13 @@ theorem betheFloorScanOrdinal_lt_last_of_ne {m : ℕ}
       omega
     calc
       betheFloorScanOrdinal i j <
-          (i.1 + 1) * (m + 1) := by
+          (i.val + 1) * (m + 1) := by
         rw [betheFloorScanOrdinal]
         calc
-          i.1 * (m + 1) + j.1 <
-              i.1 * (m + 1) + (m + 1) :=
+          i.val * (m + 1) + j.val <
+              i.val * (m + 1) + (m + 1) :=
             Nat.add_lt_add_left j.isLt _
-          _ = (i.1 + 1) * (m + 1) := by ring
+          _ = (i.val + 1) * (m + 1) := by ring
       _ ≤ m * (m + 1) :=
         Nat.mul_le_mul_right (m + 1) (by omega)
       _ ≤ betheFloorScanOrdinal (Fin.last m) (Fin.last m) := by

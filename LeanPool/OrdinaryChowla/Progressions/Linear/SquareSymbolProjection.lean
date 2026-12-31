@@ -146,7 +146,7 @@ theorem relativeSquareSymbolMap_range :
         F.squareSnd.toLinearMap r.val
     have hc (α : σ →₀ ℕ) : coefficients p α =
         (coefficients r.val α).val.1 - (coefficients r.val α).val.2 := by
-      simp only [p, map_sub, Finsupp.sub_apply, coefficients_map]
+      simp only [p, map_sub, sub_apply, coefficients_map]
       rfl
     have hp : ∀ α, coefficients p α ∈ F.layer (Finsupp.weight w α + 1) := by
       intro α
@@ -161,7 +161,7 @@ theorem relativeSquareSymbolMap_range :
     refine ⟨q, ?_⟩
     apply (F.squareFiltration.polynomialSymbolMap_eq_iff w (F.relativeSquareLift w hw q) r).mpr
     intro α
-    rw [map_sub, Finsupp.sub_apply]
+    rw [map_sub, sub_apply]
     change (coefficients (F.relativeSquarePolynomial w hw q) α).val - (coefficients r.val α).val ∈
       F.squareLayer (Finsupp.weight w α + 1)
     rw [F.relativeSquarePolynomial_coefficient]

@@ -159,7 +159,7 @@ theorem choose_le_jetDim_origin_of_injective (I : Ideal (MvPolynomial (Fin d) K)
       rw [Ideal.Quotient.eq_zero_iff_mem, jetIdeal, pointIdeal_zero] at h0
       exact h0
     have hdeg : (G : MvPolynomial (Fin s) K).totalDegree < r := by
-      have := mem_restrictTotalDegree_iff.mp G.2
+      have := mem_restrictTotalDegree_iff.mp G.property
       omega
     exact Subtype.ext (aeval_eq_zero_of_mem_sup_pow_idealOfVars hy hinj hdeg hG')
   have := LinearMap.finrank_le_finrank_of_injective hφinj

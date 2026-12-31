@@ -211,7 +211,7 @@ theorem oneIndexWeight_nonneg (x : ℝ) : 0 ≤ oneIndexWeight x := by
 theorem oneIndexWeight_exp (x : ℝ) :
     Real.exp (-(2 * Real.log (2 + |x|))) = oneIndexWeight x := by
   have hp : 0 < 2 + |x| := by linarith only [abs_nonneg x]
-  have hh := Real.exp_nat_mul (Real.log (2 + |x|)) 2
+  have hh := Real.exp_natCast_mul 2 (Real.log (2 + |x|))
   norm_num only [Nat.cast_ofNat, Real.exp_log hp] at hh
   rw [oneIndexWeight, Real.exp_neg, hh]
 

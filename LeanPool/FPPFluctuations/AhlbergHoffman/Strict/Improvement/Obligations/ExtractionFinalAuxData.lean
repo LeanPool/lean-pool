@@ -46,8 +46,8 @@ def PieceFact {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) (x : World �
     Prop :=
   ∀ {s₁ : ℤ × ℤ} (γ : grid.Walk 0 s₁) (c c' tp tp' : ℕ) (v v' u u' kk : ℤ), c < c' → c' <
   γ.support.length →
-    (copyWalk π (gridRoad g n 0 (true, v)) x).1.1 u = γ.support.getD c 0 →
-    (copyWalk π (gridRoad g n 0 (true, v')) x).1.1 u' = γ.support.getD c' 0 →
+    (copyWalk π (gridRoad g n 0 (true, v)) x).val.1 u = γ.support.getD c 0 →
+    (copyWalk π (gridRoad g n 0 (true, v')) x).val.1 u' = γ.support.getD c' 0 →
     (∀ k, c ≤ k → k ≤ c' → |uyCoord g ((1 / (n : ℝ)) • toPlane (γ.support.getD k 0)) 1 - rowHeight g
     kk| ≤
       bandWidth g / 2) →
@@ -58,10 +58,10 @@ def PieceFact {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) (x : World �
     abDist g n (γ.support.getD c 0) (γ.support.getD tp 0) < (H : ℝ) + 1 →
     abDist g n (γ.support.getD c' 0) (γ.support.getD tp' 0) < (H : ℝ) + 1 →
     ∃ q' : ℕ, v' = v + (q' : ℤ) ∧ 1 ≤ q' ∧ q' ≤ ⌈2 * (K : ℝ)⌉₊ + 3 ∧
-      |(copyWalk π (gridRoad g n 0 (true, v)) x).1.2 (wallCenter π 0 v kk x) -
-          (copyWalk π (gridRoad g n 0 (true, v)) x).1.2 (u : ℝ)| ≤ 3 ∧
-      |(copyWalk π (gridRoad g n 0 (true, v')) x).1.2 (wallCenter π 0 v' kk x) -
-          (copyWalk π (gridRoad g n 0 (true, v')) x).1.2 (u' : ℝ)| ≤ 3 ∧
+      |(copyWalk π (gridRoad g n 0 (true, v)) x).val.2 (wallCenter π 0 v kk x) -
+          (copyWalk π (gridRoad g n 0 (true, v)) x).val.2 (u : ℝ)| ≤ 3 ∧
+      |(copyWalk π (gridRoad g n 0 (true, v')) x).val.2 (wallCenter π 0 v' kk x) -
+          (copyWalk π (gridRoad g n 0 (true, v')) x).val.2 (u' : ℝ)| ≤ 3 ∧
       wallCenter π 0 v kk x ∈ occurrenceWindow π H (cellOf g n (γ.support.getD tp 0)) (true, v) x ∧
       wallCenter π 0 v' kk x ∈ occurrenceWindow π H (cellOf g n (γ.support.getD tp' 0)) (true, v') x
       ∧
@@ -74,7 +74,7 @@ def PieceFact {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) (x : World �
 `1` of the clock (`wallStrip`). -/
 def WallFact {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) (x : World π.U (Bool × ℤ)) : Prop :=
   ∀ (j : ℤ) (u : ℤ),
-    |abPos g n ((copyWalk π (gridRoad g n 0 (true, j)) x).1.1 u) 0 - (j : ℝ)| ≤ 2 * ((g.s : ℝ) /
+    |abPos g n ((copyWalk π (gridRoad g n 0 (true, j)) x).val.1 u) 0 - (j : ℝ)| ≤ 2 * ((g.s : ℝ) /
     1000) + 1 / 4
 
 theorem pieceFact_ae (P : Measure Config) [IsProbabilityMeasure P]

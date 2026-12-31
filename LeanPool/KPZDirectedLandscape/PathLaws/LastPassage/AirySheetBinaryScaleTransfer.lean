@@ -32,7 +32,7 @@ theorem scaleField_compose {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
   have hinv : (a * b) ^ (-(2 : ℝ) / 3) = a ^ (-(2 : ℝ) / 3) * b ^ (-(2 : ℝ) / 3) := Real.mul_rpow
     ha.le hb.le
   ext p
-  simp only [scaleField, ContinuousMap.smul_apply, smul_eq_mul,
+  simp only [scaleField, smul_apply, smul_eq_mul,
     ContinuousMap.comp_apply, ContinuousMap.coe_mk, hmul, hinv]
   rw [← mul_assoc]
   congr 1
@@ -45,7 +45,7 @@ private theorem scaleField_apply_div {c : ℝ} (hc : 0 < c)
   -- Invert the positive spatial factor to express scaled coordinates as quotients.
   have hinv : c ^ (-(2 : ℝ) / 3) = (c ^ ((2 : ℝ) / 3))⁻¹ := by
     rw [show (-(2 : ℝ) / 3) = -((2 : ℝ) / 3) by ring, Real.rpow_neg hc.le]
-  simp only [scaleField, ContinuousMap.smul_apply, smul_eq_mul,
+  simp only [scaleField, smul_apply, smul_eq_mul,
     ContinuousMap.comp_apply, ContinuousMap.coe_mk]
   rw [hinv]
   rfl

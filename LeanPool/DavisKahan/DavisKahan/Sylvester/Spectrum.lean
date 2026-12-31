@@ -278,7 +278,7 @@ theorem compress_sylvester_of_reduces
     Submodule.starProjection_eq_self_iff.mpr
       (Vᗮ.starProjection_apply_mem (B (x : E))),
     ContinuousLinearMap.starProjection_apply_comm_of_reduces A U hU,
-    Submodule.starProjection_eq_self_iff.mpr x.2, map_sub]
+    Submodule.starProjection_eq_self_iff.mpr x.property, map_sub]
 
 omit [CompleteSpace E] in
 /-- The cross-block compression has the norm of the directed projection
@@ -294,7 +294,7 @@ theorem norm_crossCompression_eq
         (Vᗮ.starProjection ∘L U.starProjection) (x : E) := by
       change Vᗮ.starProjection (x : E) =
         Vᗮ.starProjection (U.starProjection (x : E))
-      rw [Submodule.starProjection_eq_self_iff.mpr x.2]
+      rw [Submodule.starProjection_eq_self_iff.mpr x.property]
     change ‖((Vᗮ.orthogonalProjectionOnto ((x : E)) : ↥Vᗮ) : E)‖ ≤
       ‖Vᗮ.starProjection ∘L U.starProjection‖ * ‖(x : E)‖
     rw [hkey]

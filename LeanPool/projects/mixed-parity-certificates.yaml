@@ -1,0 +1,63 @@
+slug: mixed-parity-certificates
+title: Sharp simple-path parity certificates under mixed vertex and edge failures
+summary: >-
+  Given a finite undirected multigraph, choose one spanning subgraph before
+  failures. For every surviving pair it must preserve exactly the length
+  parities of vertex-simple paths after at most f vertex and named-edge
+  failures in total. We prove sharp worst-case sizes. For the join of a
+  d-clique and a nonempty independent set as nonloop support, with
+  2 ≤ d ≤ f+2, we characterize and count minimum certificates.
+branch: combinatorics
+entry_module: LeanPool.MixedParityCertificates
+authors:
+- Ran Baixin
+source:
+  title: Minimum certificates for simple-path parity on complete split supports
+  url: https://github.com/Ranbaixin/split-parity-quotas/tree/c90191b1daaa6d270f3a4d2abca7abdc36625482
+  github_repo: Ranbaixin/split-parity-quotas
+  commit: c90191b1daaa6d270f3a4d2abca7abdc36625482
+  provenance_url: https://github.com/Ranbaixin/split-parity-quotas/blob/c90191b1daaa6d270f3a4d2abca7abdc36625482/README.md
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Ran Baixin (Ranbaixin) directed and managed the research. OpenAI Codex
+  (GPT-6) and its native agents derived the proofs and wrote the Lean code.
+  No human peer review or determination of priority is claimed.
+main_declarations:
+- ParityRaw.uniform_iff
+- ParityRaw.uncapped_iff
+- ParityExactSplit.good_iff_packets
+- ParityExactSplit.good_iff_counts
+- ParitySplitMinimum.fits_iff
+- ParitySplitMinimum.minimum_iff_irredundant
+- ParityProduct.Split.unordered_count
+main_results:
+- declaration: ParityRaw.uniform_iff
+  informal: "For r vertices and total budget f, the least size sufficient uniformly over all multigraphs with nonloop multiplicity at most μ is max min(μ,f+3−d)·(dr−d(d+1)/2) over 2 ≤ d ≤ min(r,f+2). It is zero for an empty range. The cap μ may be zero."
+  source_ref: https://github.com/Ranbaixin/split-parity-quotas/blob/c90191b1daaa6d270f3a4d2abca7abdc36625482/ParityRaw.lean (ParityRaw.uniform_iff)
+- declaration: ParityRaw.uncapped_iff
+  informal: "With no multiplicity cap the same worst-case formula holds with coefficient f+3−d. Loops are allowed in either model."
+  source_ref: https://github.com/Ranbaixin/split-parity-quotas/blob/c90191b1daaa6d270f3a4d2abca7abdc36625482/ParityRaw.lean (ParityRaw.uncapped_iff)
+- declaration: ParityExactSplit.good_iff_packets
+  informal: "Suppose the nonloop support is the join of a d-clique and a nonempty independent set, with 2 ≤ d ≤ f+2. Let m(e) count the identities on each supported pair e in a duplicate-free enumeration of all input edge identities. A duplicate-free choice is valid exactly when it retains at least min(m(e),f+3−d) identities per pair."
+  source_ref: https://github.com/Ranbaixin/split-parity-quotas/blob/c90191b1daaa6d270f3a4d2abca7abdc36625482/ParityExactSplit.lean (ParityExactSplit.good_iff_packets)
+- declaration: ParityExactSplit.good_iff_counts
+  informal: "Under the same split-support and fault assumptions, validity is equivalent to the distinct identity quotas for all pairs of different vertices. No input enumeration is supplied as a parameter. Repeated output identities count only once."
+  source_ref: https://github.com/Ranbaixin/split-parity-quotas/blob/c90191b1daaa6d270f3a4d2abca7abdc36625482/ParityExactSplit.lean (ParityExactSplit.good_iff_counts)
+- declaration: ParitySplitMinimum.fits_iff
+  informal: "The minimum size for each such split-supported input equals the sum of the pair quotas."
+  source_ref: https://github.com/Ranbaixin/split-parity-quotas/blob/c90191b1daaa6d270f3a4d2abca7abdc36625482/ParitySplitMinimum.lean (ParitySplitMinimum.fits_iff)
+- declaration: ParitySplitMinimum.minimum_iff_irredundant
+  informal: "Under the same fixed-input assumptions, for any candidate list, being a duplicate-free valid certificate of minimum length is equivalent to being valid with no proper valid subsequence."
+  source_ref: https://github.com/Ranbaixin/split-parity-quotas/blob/c90191b1daaa6d270f3a4d2abca7abdc36625482/ParitySplitMinimum.lean (ParitySplitMinimum.minimum_iff_irredundant)
+- declaration: ParityProduct.Split.unordered_count
+  informal: "For such inputs the number of minimum certificates as sets of named edge identities is the product over supported pairs e of the binomial coefficient choosing min(m(e),f+3−d) copies from m(e)."
+  source_ref: https://github.com/Ranbaixin/split-parity-quotas/blob/c90191b1daaa6d270f3a4d2abca7abdc36625482/ParityProduct.lean (ParityProduct.Split.unordered_count)
+tags:
+- graph-theory
+- extremal-combinatorics
+- fault-tolerance
+msc:
+- 05C35
+- 05C40

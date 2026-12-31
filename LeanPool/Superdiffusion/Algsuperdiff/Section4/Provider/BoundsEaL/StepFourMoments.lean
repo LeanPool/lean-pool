@@ -168,7 +168,7 @@ theorem lintegral_rpow_valueSlotLinfty_le (M : ABKModel d) {m : ℤ}
     ∫⁻ omega : Cutoff.CutoffSample d,
         ENNReal.ofReal (Cutoff.localCubeControl R.scale
           (ShellField.translate (Support.triadicLatticePoint R.scale R.index)
-            (shellIncrement omega.1 (R.scale - 2) m))) ^ p
+            (shellIncrement omega.val (R.scale - 2) m))) ^ p
         ∂(Cutoff.cutoffSampleLaw M).toMeasure
       ≤ ENNReal.ofReal (gammaTwoMomentBound p
           (valueLinftyConst d *
@@ -190,7 +190,7 @@ theorem lintegral_rpow_valueSlotLinfty_le (M : ABKModel d) {m : ℤ}
   have hmeas : Measurable fun omega : Cutoff.CutoffSample d =>
       Cutoff.localCubeControl R.scale
         (ShellField.translate (Support.triadicLatticePoint R.scale R.index)
-          (shellIncrement omega.1 (R.scale - 2) m)) :=
+          (shellIncrement omega.val (R.scale - 2) m)) :=
     (Cutoff.measurable_localCubeControl R.scale).comp
       ((ShellField.measurable_translate
           (Support.triadicLatticePoint R.scale R.index)).comp

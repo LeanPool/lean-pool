@@ -230,9 +230,9 @@ theorem exists_lintegral_rpow_step3SecondTerm_le (d : ℕ) : ∃ CL CB : ℝ, 6 
     div_nonneg (by linarith only [hgam0]) hden.le
   have hth1 : 4 * M.gamma / (1 - 4 * M.gamma) ≤ 1 := step3_gamma_exponent_le_one hgam
   have hsA0 : (0 : ℝ) < (Annealed.sigmaBar M (R.scale - 2) : ℝ) :=
-    (Annealed.sigmaBar M (R.scale - 2)).2
+    (Annealed.sigmaBar M (R.scale - 2)).property
   have hsmi : (0 : ℝ) ≤ ((Annealed.sigmaBar M m : ℝ))⁻¹ :=
-    (inv_pos.mpr (Annealed.sigmaBar M m).2).le
+    (inv_pos.mpr (Annealed.sigmaBar M m).property).le
   have hsAi : (Annealed.sigmaBar M (R.scale - 2) : ℝ) ^ 2 *
       ((Annealed.sigmaBar M (R.scale - 2) : ℝ))⁻¹ ^ 2 = 1 := by
     rw [← mul_pow, mul_inv_cancel₀ (ne_of_gt hsA0), one_pow]

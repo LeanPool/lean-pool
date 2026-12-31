@@ -146,7 +146,7 @@ theorem pseudocompactSpace_of [h : PseudocompactSpace (PathlessCone X)] :
       exact continuousAt_const.congr h0
     | some p =>
       have hc : Continuous (F ∘ of) := (f.continuous.comp continuous_fst).mul
-        (φ.continuous.comp (continuous_subtype_val.comp continuous_snd))
+        (φ.continuous.comp (continuous_subtypeVal.comp continuous_snd))
       exact isOpenEmbedding_of.continuousAt_iff.1 hc.continuousAt
   have hsub : range f ⊆ range (⟨F, hF⟩ : C(PathlessCone X, ℝ)) := by
     rintro _ ⟨x, rfl⟩

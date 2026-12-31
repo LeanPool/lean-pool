@@ -44,7 +44,7 @@ theorem infra_83_bm_chart_mono_general {K : AbstractElementaryClass.{u}} {S : Sy
         (t : SL.L.Term ({a // a ∈ s} × Fin SL.r)), cH a = D.tH I hI s t)
     (hagree : ∀ (z : Dom) (s : Finset I) (_hs : 2 * s.card ≤ N)
         (t : SL.L.Term ({a // a ∈ s} × Fin SL.r)),
-        cH z.1 = D.tH I hI s t → cS (f z) = B.tv s t)
+        cH z.val = D.tH I hI s t → cS (f z) = B.tv s t)
     (cLt : SL.L.Relations 2)
     (hord : ∀ a b, @Language.Structure.RelMap SL.L _ (D.lstr I hI) 2 cLt ![cH a, cH b] ↔ a < b)
     (hordS : ∀ a b, @Language.Structure.RelMap SL.L _ B.str 2 cLt ![cS a, cS b] ↔ a < b) :
@@ -52,8 +52,8 @@ theorem infra_83_bm_chart_mono_general {K : AbstractElementaryClass.{u}} {S : Sy
   obtain ⟨i0⟩ := ‹Nonempty I›
   have hmono : StrictMono f := by
     intro z1 z2 hlt
-    obtain ⟨s1, hs1, t1, ht1⟩ := (hmem z1.1).1 z1.2
-    obtain ⟨s2, hs2, t2, ht2⟩ := (hmem z2.1).1 z2.2
+    obtain ⟨s1, hs1, t1, ht1⟩ := (hmem z1.val).1 z1.property
+    obtain ⟨s2, hs2, t2, ht2⟩ := (hmem z2.val).1 z2.property
     have hpair : ∃ u : Finset I, u.Nonempty ∧ u.card ≤ N ∧ s1 ⊆ u ∧ s2 ⊆ u := by
       by_cases hne : (s1 ∪ s2).Nonempty
       · exact ⟨s1 ∪ s2, hne, (Finset.card_union_le s1 s2).trans (by omega),
@@ -66,18 +66,18 @@ theorem infra_83_bm_chart_mono_general {K : AbstractElementaryClass.{u}} {S : Sy
     let t2' := t2.relabel (bundleIncl83 h2u)
     let ψ : SL.L.Formula ({a // a ∈ u} × Fin SL.r) := cLt.formula₂ t1' t2'
     let : SL.L.Structure (D.EH I hI) := D.lstr I hI
-    have hE : ψ.Realize (fun p => D.seq I hI p.1.1 p.2) := by
+    have hE : ψ.Realize (fun p => D.seq I hI p.1.val p.2) := by
       simp only [ψ, Language.Formula.realize_rel₂]
-      have e1 : Language.Term.realize (fun p => D.seq I hI p.1.1 p.2) t1' = cH z1.1 := by
+      have e1 : Language.Term.realize (fun p => D.seq I hI p.1.val p.2) t1' = cH z1.val := by
         simpa [EvalCol83G.tH, t1'] using (chartDom83_tH_relabel D h1u t1).trans ht1.symm
-      have e2 : Language.Term.realize (fun p => D.seq I hI p.1.1 p.2) t2' = cH z2.1 := by
+      have e2 : Language.Term.realize (fun p => D.seq I hI p.1.val p.2) t2' = cH z2.val := by
         simpa [EvalCol83G.tH, t2'] using (chartDom83_tH_relabel D h2u t2).trans ht2.symm
-      simpa [e1, e2] using (hord z1.1 z2.1).2 (Subtype.coe_lt_coe.mp hlt)
+      simpa [e1, e2] using (hord z1.val z2.val).2 (Subtype.coe_lt_coe.mp hlt)
     have hM := (B.transfer u hne hcard ψ).1 hE
     simp only [ψ, Language.Formula.realize_rel₂] at hM
-    have v1 : Language.Term.realize (fun p => B.base (B.φ p.1.1) p.2) t1' = cS (f z1) := by
+    have v1 : Language.Term.realize (fun p => B.base (B.φ p.1.val) p.2) t1' = cS (f z1) := by
       rw [hagree z1 s1 hs1 t1 ht1, ← chartDom83_tv_relabel D B h1u t1, BMSample83.tv]
-    have v2 : Language.Term.realize (fun p => B.base (B.φ p.1.1) p.2) t2' = cS (f z2) := by
+    have v2 : Language.Term.realize (fun p => B.base (B.φ p.1.val) p.2) t2' = cS (f z2) := by
       rw [hagree z2 s2 hs2 t2 ht2, ← chartDom83_tv_relabel D B h2u t2, BMSample83.tv]
     rw [v1, v2] at hM
     exact (hordS (f z1) (f z2)).1 hM

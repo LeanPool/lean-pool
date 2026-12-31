@@ -61,8 +61,8 @@ theorem f_tails : ff1.tail = fvK kindsGgf 2 ∧ ff2.tail = fvK kindsGgf 0 ∧ fg
   decide +kernel
 
 theorem f_ext (v : Fin 3) :
-    ((∃ t : Wick.FermionVertex kindsGgf, t.1 = v ∧ repF.1.1 (.inr t) = .inl 0) ↔ v = 0) ∧
-    ((∃ t : Wick.FermionVertex kindsGgf, t.1 = v ∧ repF.1.1 (.inl 0) = .inr t) ↔ v = 1) := by
+    ((∃ t : Wick.FermionVertex kindsGgf, t.val = v ∧ repF.val.1 (.inr t) = .inl 0) ↔ v = 0) ∧
+    ((∃ t : Wick.FermionVertex kindsGgf, t.val = v ∧ repF.val.1 (.inl 0) = .inr t) ↔ v = 1) := by
   revert v
   decide +kernel
 
@@ -89,12 +89,12 @@ theorem f_isConserved (p ℓ : Fin 4 → ℝ) : IsConserved repF ![p] ![p] ![] (
 
 theorem f_cond (α β : Wick.FermionVertex kindsGgf → Fin 4) (lor : Wick.PhotonSlot kindsGgf → Fin 4)
     (αOut βIn : Fin 1 → Fin 4) (μ : Fin 0 → Fin 4) :
-    ((∀ i t, repF.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-        (∀ t i, repF.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-        (∀ j a, repF.1.2 (.inl j) = .inr a → lor a = μ j)) ↔
+    ((∀ i t, repF.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+        (∀ t i, repF.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+        (∀ j a, repF.val.2 (.inl j) = .inr a → lor a = μ j)) ↔
       (α (fvK kindsGgf 1) = αOut 0 ∧ β (fvK kindsGgf 0) = βIn 0) := by
-  have h1 : ∀ t, repF.1.1 (.inl 0) = .inr t ↔ t = fvK kindsGgf 1 := by decide +kernel
-  have h2 : ∀ t, repF.1.1 (.inr t) = .inl 0 ↔ t = fvK kindsGgf 0 := by decide +kernel
+  have h1 : ∀ t, repF.val.1 (.inl 0) = .inr t ↔ t = fvK kindsGgf 1 := by decide +kernel
+  have h2 : ∀ t, repF.val.1 (.inr t) = .inl 0 ↔ t = fvK kindsGgf 0 := by decide +kernel
   simp only [Fin.forall_fin_one, h1, h2, forall_eq, IsEmpty.forall_iff, and_true]
 
 theorem f_psiMomentum (pIn : Fin 1 → Fin 4 → ℝ) (k : Line repF → Fin 4 → ℝ) :
@@ -135,8 +135,8 @@ theorem f_amplitude (P : Params) (pIn : Fin 1 → Fin 4 → ℝ) (kIn : Fin 0 �
       vertexFactor_eq_of_gauge _ _ _ _ _ _ _ _ _ _ _ (show kindsGgf 1 = .gauge from rfl),
       vertexFactor_eq_of_fermionCt _ _ _ _ _ _ _ _ _ _ _ (show kindsGgf 2 = .fermionCt from rfl),
       f_psiMomentum, t1, t2, t3]
-    simp only [show ff1.1 = fvK kindsGgf 1 from rfl, show ff2.1 = fvK kindsGgf 2 from rfl,
-      show fg.1 = psK kindsGgf 0 0 from rfl, psK, fvK, zeroFlavoring, Params.mass,
+    simp only [show ff1.val = fvK kindsGgf 1 from rfl, show ff2.val = fvK kindsGgf 2 from rfl,
+      show fg.val = psK kindsGgf 0 0 from rfl, psK, fvK, zeroFlavoring, Params.mass,
       Matrix.cons_val_zero, fermionCtMatrix]
     ring
   · have n01 : psK kindsGgf 0 0 ≠ psK kindsGgf 1 0 := by decide

@@ -213,9 +213,7 @@ lemma convergesTo_of_ae_tendsTo_of_ae_norm_le
     (hgb : ∀ᵐ ω : Ω ∂μ, ‖g ω‖ ≤ b ω)
     (hFg : ∀ᵐ ω : Ω ∂μ, Tendsto (F · ω) atTop (𝓝 (g ω))) :
     F.NemytskiiConvergesTo g p μ := by
-  exact convergesTo_of_tendsTo_of_growth_of_aestronglyMeas hp1 hp hF
-    ((eLpNorm_mono_ae hg (hgb.mono fun _ h => h.trans (le_abs_self _))).trans_lt hbp)
-    hbp hFb hFg
+  exact convergesTo_of_tendsTo_of_growth_of_aestronglyMeas hp1 hp hF (hbp.mono' hg hgb) hbp hFb hFg
 
 lemma IsCaratheodory.tendsTo_eLpNorm_frechet_ratio_of_ae_tendsTo
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
@@ -403,6 +401,8 @@ private lemma exists_exists_strictMono_and_memLp_and_ae_nonneg_and
           fun_prop
         aestronglyMeasurable_of_tendsto_ae _ g_in_Lp₃ g_in_Lp₂
       exact g_in_Lp.aemeasurable.pow_const (1/p) |>.aestronglyMeasurable
+    apply (memLp_iff_eLpNorm_of_ne_zero
+      (ENNReal.ofReal_pos.mpr (zero_lt_one.trans_le hp)).ne').mpr
     apply memLp_iff_measurable_and_finite.mpr
     refine ⟨hmeas, ?_⟩
     · rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal _ _ hmeas]

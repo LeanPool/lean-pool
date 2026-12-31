@@ -220,7 +220,7 @@ theorem infra_85_mark_limit_square [CategoricalUnbounded K]
         h.trans (congrArg (r i).mapOcc (congrArg (fun l => l.mapOcc o) htc)).symm
       obtain ⟨w, y⟩ := y
       obtain ⟨rfl, h'⟩ := Sigma.mk.inj_iff.mp h'
-      exact ⟨y, eq_of_heq h'⟩) mark D.M.b ((lt_aleph0_of_finite _).trans_le (W.eligible_infinite
+      exact ⟨y, eq_of_heq h'⟩) mark D.M.b ((mk_lt_aleph0 _).trans_le (W.eligible_infinite
         _ hν))
     (fun i => (hmk i).symm) (fun u hu => D.M.dominated _ u (hu.trans_le hle'))
   let M : MarkedPair K S W P := ⟨ν, hν, p.A.obj, p.V.obj, p.g, p.hg, D.M.bIdx, mark, e, he, hi⟩

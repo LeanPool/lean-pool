@@ -13,6 +13,7 @@ module
 
 public import LeanPool.SumOfSquares.Toolkit.Hypercube.Cube
 public import LeanPool.SumOfSquares.Toolkit.Hypercube.ReverseHypercontractivity.Forms
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 
 /-!
 # Reverse hypercontractivity on the hypercube

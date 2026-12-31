@@ -34,10 +34,8 @@ theorem cor3_actual_positive_depletion_field {d : ℕ} (hd : 0 < d)
     ∃ u > 0, cor3ActualDepletionRate A F x = cor3ActualPressure A F u-u * x := by
   obtain ⟨_, h, C, _, _, hh, hB, hs, hR, h₀, _, hP, _, hD, hAt⟩ :=
     cor3_actual_pressure_and_depletion_dual hd A F hA hF cA cF iA iF
-  have hne : (((fun u => cor3ActualPressure A F u-u * x) '' Ici 0) : Set ℝ).Nonempty :=
-    ⟨cor3ActualPressure A F 0-0 * x, 0, le_rfl, rfl⟩
   have hS : cor3ActualDepletionRate A F x = eq15NativeDepletionRate h x :=
-    (hD x hx).csSup_eq hne
+    (hD x hx).sSup_eq
   have hpos : 0 < eq15NativeDepletionRate h x := eq15_native_rate_positive_below_height h hh hx
     (h₀.symm ▸ hxν) (hR 0) hs
   have hP0 : cor3ActualPressure A F 0 = 0 :=
@@ -65,9 +63,7 @@ theorem cor3_actual_strict_common_quota {d : ℕ} (hd : 0 < d)
   let T := cor3NativeSymmetral F
   obtain ⟨_, h, _, _, _, _, _, _, _, _, _, _, _, hD, _⟩ :=
     cor3_actual_pressure_and_depletion_dual hd A T hA hT cA cT iA iT
-  have hne : (((fun w => cor3ActualPressure A T w-w * x) '' Ici 0) : Set ℝ).Nonempty :=
-    ⟨cor3ActualPressure A T u-u * x, u, hu.le, rfl⟩
-  have hS : cor3ActualDepletionRate A T x = eq15NativeDepletionRate h x := (hD x hx).csSup_eq hne
+  have hS : cor3ActualDepletionRate A T x = eq15NativeDepletionRate h x := (hD x hx).sSup_eq
   calc
     cor3ActualDepletionRate A F x = cor3ActualPressure A F u-u * x := hU
     _ < cor3ActualPressure A T u-u * x := sub_lt_sub_right

@@ -112,14 +112,14 @@ theorem cubeUpperEllipticityLiteral_eq_LambdaSq (M : ABKModel d)
     (q : Algsuperdiff.Section3.CoarseEllipticityExponent)
     (omega : CutoffSample d) :
     cubeUpperEllipticityLiteral M Q cutoffScale s q omega =
-      Ch02.LambdaSq Q s q.1
+      Ch02.LambdaSq Q s q.val
         (coefficientCutoffTriadicCoeffFamily M cutoffScale omega) := by
   let : NeZero d := neZero_of_model_step1 M
   unfold cubeUpperEllipticityLiteral
   rw [Ch04.LambdaSqCoeffField]
   simp only [dite_eq_left
     (coefficientCutoff_aeLocallyUniformlyEllipticField M cutoffScale omega)]
-  exact Ch02.LambdaSq_eq_ofAEEq (fun _ => Filter.EventuallyEq.rfl) Q s q.1
+  exact Ch02.LambdaSq_eq_ofAEEq (fun _ => Filter.EventuallyEq.rfl) Q s q.val
 
 /-- The literal lower observable, read directly as `lambda^{-1}_{s,q}` of the
 Chapter 2 family.  This is the proved
@@ -130,7 +130,7 @@ theorem cubeLowerEllipticityInvLiteral_eq_lambdaSq_inv (M : ABKModel d)
     (q : Algsuperdiff.Section3.CoarseEllipticityExponent)
     (omega : CutoffSample d) :
     cubeLowerEllipticityInvLiteral M Q cutoffScale s q omega =
-      (Ch02.lambdaSq Q s q.1
+      (Ch02.lambdaSq Q s q.val
         (coefficientCutoffTriadicCoeffFamily M cutoffScale omega))⁻¹ := by
   rw [← cubeLowerEllipticityInvLiteral_inv_eq_lambdaSq, inv_inv]
 

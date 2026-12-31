@@ -70,7 +70,7 @@ def graphFunctionality {n : ℕ} (f : L.Functions n) : (graphLanguage L).Sentenc
 noncomputable def graphAxioms (F : Set (Σ n, L.Functions n)) [Countable ↥F] :
     (graphLanguage L).Sentenceω :=
   letI : Encodable ↥F := Encodable.ofCountable _
-  BoundedFormulaω.einf fun p : ↥F => (graphTotality p.1.2).and (graphFunctionality p.1.2)
+  BoundedFormulaω.einf fun p : ↥F => (graphTotality p.val.2).and (graphFunctionality p.val.2)
 
 /-! ## Semantic gates -/
 
@@ -171,8 +171,8 @@ theorem realize_graphFunctionality {n : ℕ} (f : L.Functions n) :
 theorem realize_graphAxioms_iff (F : Set (Σ n, L.Functions n)) [Countable ↥F] :
     Sentenceω.Realize (graphAxioms F) M ↔
       ∀ p : ↥F,
-        Sentenceω.Realize (graphTotality p.1.2) M ∧
-          Sentenceω.Realize (graphFunctionality p.1.2) M := by
+        Sentenceω.Realize (graphTotality p.val.2) M ∧
+          Sentenceω.Realize (graphFunctionality p.val.2) M := by
   let : Encodable ↥F := Encodable.ofCountable _
   change BoundedFormulaω.Realize _ _ _ ↔ _
   rw [graphAxioms, BoundedFormulaω.realize_einf]
@@ -190,7 +190,7 @@ theorem realize_graphAxioms_union (F₁ F₂ : Set (Σ n, L.Functions n))
   rw [realize_graphAxioms_iff, realize_graphAxioms_iff, realize_graphAxioms_iff]
   constructor
   · intro h
-    exact ⟨fun p => h ⟨p.1, Or.inl p.2⟩, fun p => h ⟨p.1, Or.inr p.2⟩⟩
+    exact ⟨fun p => h ⟨p.val, Or.inl p.property⟩, fun p => h ⟨p.val, Or.inr p.property⟩⟩
   · rintro ⟨h₁, h₂⟩ ⟨p, hp | hp⟩
     exacts [h₁ ⟨p, hp⟩, h₂ ⟨p, hp⟩]
 
@@ -207,7 +207,7 @@ theorem graphExpansion_realizes_graphAxioms (F : Set (Σ n, L.Functions n)) [Cou
   constructor
   · rw [realize_graphTotality]
     intro ws
-    refine ⟨funMap p.1.2 ws, ?_⟩
+    refine ⟨funMap p.val.2 ws, ?_⟩
     rw [graphExpansion_relMap_graph, Fin.init_snoc, Fin.snoc_last]
   · rw [realize_graphFunctionality]
     intro ws y z hy hz
@@ -235,8 +235,8 @@ theorem relationsIn_graphAxioms (F : Set (Σ n, L.Functions n)) [Countable ↥F]
     (graphAxioms F).relationsIn = graphRelSym L '' F := by
   let : Encodable ↥F := Encodable.ofCountable _
   have hpt : ∀ p : ↥F,
-      ((graphTotality p.1.2).and (graphFunctionality p.1.2)).relationsIn =
-        {(⟨p.1.1 + 1, GraphRelation.graph p.1.2⟩ : Σ k, (graphLanguage L).Relations k)} := by
+      ((graphTotality p.val.2).and (graphFunctionality p.val.2)).relationsIn =
+        {(⟨p.val.1 + 1, GraphRelation.graph p.val.2⟩ : Σ k, (graphLanguage L).Relations k)} := by
     intro p
     rw [BoundedFormulaω.relationsIn_and, relationsIn_graphTotality,
       relationsIn_graphFunctionality, Set.union_self]
@@ -245,7 +245,7 @@ theorem relationsIn_graphAxioms (F : Set (Σ n, L.Functions n)) [Countable ↥F]
   simp only [Set.mem_iUnion, Set.mem_singleton_iff]
   constructor
   · rintro ⟨p, rfl⟩
-    exact ⟨p.1, p.2, rfl⟩
+    exact ⟨p.val, p.property, rfl⟩
   · rintro ⟨s, hs, rfl⟩
     exact ⟨⟨s, hs⟩, rfl⟩
 

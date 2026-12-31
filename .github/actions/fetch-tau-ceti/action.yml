@@ -1,0 +1,30 @@
+name: Fetch Tau Ceti's build
+description: >-
+  Let Lake download Tau Ceti's published build instead of compiling it. The
+  Mathlib cache does not hold Tau Ceti, so without a saved dependency cache, as
+  after a toolchain bump, every job compiled it from source: 16 minutes a shard
+  on average, and 24 of the 41 minutes of an assembly job. This downloads only
+  the list of published files; each later `lake build` fetches the modules it
+  needs, and compiles any module whose download fails. Tau Ceti publishes its
+  tagged commits, for Lean v4.37.0 and later; at another pin this step prints a
+  notice and Tau Ceti is compiled. Run it after the Mathlib cache is installed,
+  when the packages are checked out.
+runs:
+  using: composite
+  steps:
+    - name: Download the list of Tau Ceti's published files
+      shell: bash
+      run: |
+        set -uo pipefail
+        # Outside `.lake`, whose filesystem main saves whole as the pool build.
+        export LAKE_CACHE_DIR="$RUNNER_TEMP/lake-artifact-cache"
+        if ! "$HOME/.elan/bin/lake" cache get --package=TauCeti --mappings-only; then
+          echo "::notice::Tau Ceti publishes no build for this pin; its modules are compiled."
+          exit 0
+        fi
+        # Restored artifacts are put in Tau Ceti's own build directory, where
+        # the linters and the saved dependency cache look for them.
+        {
+          echo "LAKE_CACHE_DIR=$LAKE_CACHE_DIR"
+          echo "LAKE_RESTORE_ARTIFACTS=true"
+        } >> "$GITHUB_ENV"

@@ -735,15 +735,15 @@ def AnchoredHSConfiguration (k d : Nat) :=
 /-- The overlap indicators of an explicitly anchored configuration. -/
 def hardSphereActive {k d : Nat}
     (r : AnchoredHSConfiguration k d) : Sym2 (Fin (k + 1)) → Bool :=
-  Sym2.lift ⟨fun i j => decide (‖r.1 i - r.1 j‖ < (1 : ℝ)), by
+  Sym2.lift ⟨fun i j => decide (‖r.val i - r.val j‖ < (1 : ℝ)), by
     intro i j
-    change decide (‖r.1 i - r.1 j‖ < (1 : ℝ)) =
-      decide (‖r.1 j - r.1 i‖ < (1 : ℝ))
+    change decide (‖r.val i - r.val j‖ < (1 : ℝ)) =
+      decide (‖r.val j - r.val i‖ < (1 : ℝ))
     rw [norm_sub_rev]⟩
 
 @[simp] lemma hardSphereActive_mk {k d : Nat}
     (r : AnchoredHSConfiguration k d) (i j : Fin (k + 1)) :
-    hardSphereActive r s(i, j) = decide (‖r.1 i - r.1 j‖ < (1 : ℝ)) := by
+    hardSphereActive r s(i, j) = decide (‖r.val i - r.val j‖ < (1 : ℝ)) := by
   rfl
 
 theorem hardSphere_mayerKernel_bridge {k d : Nat}

@@ -46,7 +46,7 @@ theorem abs_polyReg_single_le (k : PolyIndex N) {t : ℝ} (ht : 0 < t) (x : Para
         rw [abs_mul, polyEval_single]
         refine mul_le_mul_of_nonneg_left ?_ (abs_nonneg _)
         refine (abs_evalParabolic_monomial_le _ _).trans ?_
-        have : polyDeg N k = ((2 * k.1 0 + k.1 1 + k.1 2 + k.1 3 : ℕ) : ℝ) := by
+        have : polyDeg N k = ((2 * k.val 0 + k.val 1 + k.val 2 + k.val 3 : ℕ) : ℝ) := by
           simp only [polyDeg, weight_parabolicWeight]
         rw [this, Real.rpow_natCast]
         rfl

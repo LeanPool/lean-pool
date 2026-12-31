@@ -182,6 +182,48 @@ theorem rank_processed_sides_eligible_of_prefix_baseline
   apply (Nat.cast_le (α := ℚ)).mp
   simpa only [Nat.cast_mul, Nat.cast_ofNat] using hLength.le
 
+private theorem reverse_window_indices_for_selected_base {α β γ δ : Type*}
+    [LinearOrder α] [DecidableEq β] (S : Finset γ)
+    (oldIndex : γ → α) (newIndex : γ → β) (reverseOld : δ → β) (reverseNew : δ → α)
+    (start : α → ℕ) (hstart : StrictMono start) (d : δ) (hd : reverseOld d ∈ S.image newIndex)
+    (hmatched : ∀ c, newIndex c = reverseOld d → start (reverseNew d) = start (oldIndex c)) :
+    ∃ c ∈ S, newIndex c = reverseOld d ∧ reverseNew d = oldIndex c := by
+  obtain ⟨c, hc, hcd⟩ := Finset.mem_image.mp hd
+  exact ⟨c, hc, hcd, hstart.injective (hmatched c hcd)⟩
+
+private theorem reverse_prepared_scan_base
+  (N M : ℕ) (base : Finset (Fin N)) (K : ℕ) (oldIndex : Fin K → Fin N) (newIndex : Fin K → Fin M)
+  (hnew : StrictMono newIndex) (S : Finset (Fin K)) (hS : Finset.image oldIndex S = base) (P : ℕ)
+  (reverseOld : Fin P → Fin M) (reverseNew : Fin P → Fin N) (D : Finset (Fin P))
+  (hD : Finset.image reverseOld D = Finset.image newIndex S)
+  (hbackIndices :
+    ∀ (d : Fin P),
+      reverseOld d ∈ S.image newIndex →
+        ∃ c ∈ S, newIndex c = reverseOld d ∧ reverseNew d = oldIndex c) :
+  Finset.image reverseNew D = base := by
+  rw [← hS]
+  ext i
+  constructor
+  · intro hi
+    obtain ⟨d, hd, rfl⟩ := Finset.mem_image.mp hi
+    have hdBase : reverseOld d ∈ S.image newIndex := by
+      rw [← hD]
+      exact Finset.mem_image_of_mem reverseOld hd
+    obtain ⟨c, hc, _hcd, heq⟩ := hbackIndices d hdBase
+    exact Finset.mem_image.mpr ⟨c, hc, heq.symm⟩
+  · intro hi
+    obtain ⟨c, hc, rfl⟩ := Finset.mem_image.mp hi
+    have hcBase : newIndex c ∈ S.image newIndex := Finset.mem_image_of_mem newIndex hc
+    rw [← hD] at hcBase
+    obtain ⟨d, hd, hdc⟩ := Finset.mem_image.mp hcBase
+    have hdBase : reverseOld d ∈ S.image newIndex := by
+      rw [hdc]
+      exact Finset.mem_image_of_mem newIndex hc
+    obtain ⟨c', _hc', hc'd, heq⟩ := hbackIndices d hdBase
+    have hcc : c' = c := hnew.injective (hc'd.trans hdc)
+    subst c'
+    exact Finset.mem_image.mpr ⟨d, hd, heq⟩
+
 /-- Reuse the existing arbitrary-base signed-cube uniqueness and the
 eligible-label roundtrip. This constructs actual corners in both directions;
 no completeness of the old signed family at its new base is assumed. -/
@@ -330,38 +372,13 @@ theorem exists_rank_prepared_base_rebased_corners_with_eligible_ranges (m n : �
     obtain ⟨k, hk⟩ := (hrangeReverse i).mpr (hbaseNew i hi)
     exact Finset.mem_image.mpr ⟨k, Finset.mem_univ k, hk⟩
   obtain ⟨D, hD⟩ := Finset.subset_univ_image_iff.mp hsubsetReverse
-  have hbackIndices (d : Fin P) (hd : reverseOld d ∈ otherBase) :
-      ∃ c ∈ S, newIndex c = reverseOld d ∧ reverseNew d = oldIndex c := by
-    obtain ⟨c, hc, hcd⟩ := Finset.mem_image.mp hd
-    refine ⟨c, hc, hcd, ?_⟩
-    apply hData.family.ordered.injective
-    have hside := (hData.signed.side ∅ (oldIndex c)).unprocessed (by simp)
-    exact congrArg (fun t => t.1.length)
-      ((hmapReverse d).1.trans
-        (by rw [← hcd, ← (hzero.2 c).1, hside.1]))
-  have hDOld : D.image reverseNew = base := by
-    rw [← hS]
-    ext i
-    constructor
-    · intro hi
-      obtain ⟨d, hd, rfl⟩ := Finset.mem_image.mp hi
-      have hdBase : reverseOld d ∈ otherBase := by
-        rw [← hD]
-        exact Finset.mem_image_of_mem reverseOld hd
-      obtain ⟨c, hc, _hcd, heq⟩ := hbackIndices d hdBase
-      exact Finset.mem_image.mpr ⟨c, hc, heq.symm⟩
-    · intro hi
-      obtain ⟨c, hc, rfl⟩ := Finset.mem_image.mp hi
-      have hcBase : newIndex c ∈ otherBase := Finset.mem_image_of_mem newIndex hc
-      rw [← hD] at hcBase
-      obtain ⟨d, hd, hdc⟩ := Finset.mem_image.mp hcBase
-      have hdBase : reverseOld d ∈ otherBase := by
-        rw [hdc]
-        exact Finset.mem_image_of_mem newIndex hc
-      obtain ⟨c', _hc', hc'd, heq⟩ := hbackIndices d hdBase
-      have hcc : c' = c := hnew.injective (hc'd.trans hdc)
-      subst c'
-      exact Finset.mem_image.mpr ⟨d, hd, heq⟩
+  have hDOld := reverse_prepared_scan_base N M base K oldIndex newIndex hnew S hS P
+    reverseOld reverseNew D hD (fun d hd => reverse_window_indices_for_selected_base S
+      oldIndex newIndex reverseOld reverseNew _ hData.family.ordered d hd (by
+        intro c hcd
+        have hside := (hData.signed.side ∅ (oldIndex c)).unprocessed (by simp)
+        exact congrArg (fun t => t.1.length)
+          ((hmapReverse d).1.trans (by rw [← hcd, ← (hzero.2 c).1, hside.1]))))
   have hinitialReverse (d : Fin P) :
       otherSignedOcc otherBase (reverseOld d) = signedOcc ∅ (reverseNew d) ∧
       otherSignedRoots otherBase (reverseOld d) = signedRoots ∅ (reverseNew d) := by

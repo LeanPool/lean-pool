@@ -151,7 +151,7 @@ theorem DT9_len_continuous : Continuous (len : (Fin n → ℝ) → ℝ) := by
 theorem DT9_memLp_of_lintegral {X E : Type*} [MeasurableSpace X] [NormedAddCommGroup E]
     {ν : Measure X} {p : ℝ} (hp : 0 < p) {f : X → E} (hf : AEStronglyMeasurable f ν)
     (h : ∫⁻ x, ‖f x‖ₑ ^ p ∂ν < ⊤) : MemLp f (ENNReal.ofReal p) ν := by
-  refine (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by simpa using hp)
+  refine (memLp_iff_lintegral_rpow_eNorm_lt_top (by simpa using hp)
     ENNReal.ofReal_ne_top hf).2 ?_
   rwa [ENNReal.toReal_ofReal hp.le]
 

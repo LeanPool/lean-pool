@@ -74,7 +74,7 @@ theorem exists_flow_and_inverse (T : ℝ) (hT : 0 ≤ T)
       (∀ t x, Y t (X t x) = x) ∧ (∀ t x, X t (Y t x) = x) ∧
       (∀ (t : Icc (0 : ℝ) T) x,
         HasDerivAt (fun s => X s x) (u t (X t x)) t) ∧
-      (∀ (t : Icc (0 : ℝ) T) x, dist (X t x) x ≤ ‖u‖*|t.1|) := by
+      (∀ (t : Icc (0 : ℝ) T) x, dist (X t x) x ≤ ‖u‖*|t.val|) := by
   let V := ofTimeInterval T hT u K hLip
   refine ⟨V.forward, V.backward, V.forward_zero, V.backward_zero,
     V.forward_joint_continuous, V.backward_joint_continuous,
@@ -126,7 +126,7 @@ def flowData : EulerBoundedLipschitzFlow.Data E :=
 def pathFamily : C(E, C(Icc (0 : ℝ) T, E)) :=
   (⟨fun p : E × Icc (0 : ℝ) T => (flowData T hT A).forward p.2 p.1,
     (flowData T hT A).forward_joint_continuous.comp
-      ((continuous_subtype_val.comp continuous_snd).prodMk continuous_fst)⟩ :
+      ((continuous_subtypeVal.comp continuous_snd).prodMk continuous_fst)⟩ :
         C(E × Icc (0 : ℝ) T, E)).curry
 
 @[simp] theorem pathFamily_apply (x : E) (t : Icc (0 : ℝ) T) :

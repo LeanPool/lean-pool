@@ -186,7 +186,7 @@ theorem exists_summable_norm_regCarlsonR_div_factorial_bounded_variables
   rw [Nat.add_comm m k] at hraw ⊢
   have hpow := Real.pow_div_factorial_le_exp (B + (k + m : ℕ)) (by positivity) (k + m)
   have hexp : Real.exp (k : ℝ) = Real.exp 1 ^ k := by
-    simp [← Real.exp_nat_mul]
+    simp [← Real.exp_natCast_mul]
   calc
     _ ≤ (B + (k + m : ℕ)) ^ (k + m) / (k + m).factorial * Z ^ (k + m) *
         ‖(Gamma (S b + (k + m)))⁻¹‖ := by simpa only [Nat.cast_add] using hraw

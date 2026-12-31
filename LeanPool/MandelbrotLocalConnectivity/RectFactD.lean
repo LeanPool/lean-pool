@@ -167,7 +167,7 @@ lemma lin_inj {u v : ℝ} (h : u ≠ v) : Injective (lin u v) := fun x y e => by
   exact Subtype.ext (mul_right_cancel₀ (sub_ne_zero.2 h.symm) h1)
 lemma lin_mem {u v : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1) (hv : v ∈ Ioo (0 : ℝ) 1) (x : I) :
     lin u v x ∈ Ioo (0 : ℝ) 1 := by
-  have h1 := x.2.1; have h2 := x.2.2
+  have h1 := x.property.1; have h2 := x.property.2
   have e : lin u v x = (1 - x) * u + x * v := by unfold lin; ring
   rw [e]
   exact (convex_Ioo (0 : ℝ) 1) hu hv (sub_nonneg.2 h2) h1 (sub_add_cancel _ _)

@@ -60,8 +60,8 @@ def primewisePuncturedFirstCoordinateZeroExactlyOnEquivPi
     ↑(primewisePuncturedFirstCoordinateZeroExactlyOn a R) ≃
       ∀ i, ↑(if i ∈ R then puncturedMarkoffFirstCoordinateZero (ZMod (a i))
         else puncturedMarkoffFirstCoordinateNonzero (ZMod (a i))) where
-  toFun x i := ⟨x.1 i, x.2 i⟩
-  invFun x := ⟨fun i => (x i).1, fun i => (x i).2⟩
+  toFun x i := ⟨x.val i, x.property i⟩
+  invFun x := ⟨fun i => (x i).val, fun i => (x i).property⟩
   left_inv x := by apply Subtype.ext; funext i; rfl
   right_inv x := by funext i; apply Subtype.ext; rfl
 

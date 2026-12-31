@@ -68,10 +68,10 @@ the honest infimum. -/
 theorem integrableOn_blockEnergyDensity_of_representative
     {U : Set (Vec d)} [IsFiniteMeasure (volumeMeasureOn U)]
     {a : CoeffSpace d} {f : CoeffField d} {lam Lam : ℝ}
-    (hf : (⇑a.1 : Vec d → Mat d) =ᵐ[volume] f)
+    (hf : (⇑a.val : Vec d → Mat d) =ᵐ[volume] f)
     (hEll : IsEllipticFieldOn lam Lam U f)
     {Q : BlockVec d} {X : BlockState d} (hX : IsBlockMuAdmissible U Q X) :
-    IntegrableOn (blockEnergyDensity (⇑a.1) X) U volume := by
+    IntegrableOn (blockEnergyDensity (⇑a.val) X) U volume := by
   have hInt := (hX.toBlockMuIntegrabilityDataOfIsEllipticFieldOn
     (a := f) hEll).energyIntegrable
   refine hInt.congr ?_
@@ -88,9 +88,9 @@ theorem integrableOn_blockEnergyDensity_coeffSpace
     [IsFiniteMeasure (volumeMeasureOn U)]
     (a : CoeffSpace d) {Q : BlockVec d} {X : BlockState d}
     (hX : IsBlockMuAdmissible U Q X) :
-    IntegrableOn (blockEnergyDensity (⇑a.1) X) U volume := by
+    IntegrableOn (blockEnergyDensity (⇑a.val) X) U volume := by
   obtain ⟨lam, Lam, f, hlam, hle, hfm, hfp, hfa⟩ :=
-    exists_pointwise_elliptic_representative a.2 hUb
+    exists_pointwise_elliptic_representative a.property hUb
   refine integrableOn_blockEnergyDensity_of_representative (lam := lam)
     (Lam := Lam) hfa ⟨?_, hfp⟩ hX
   refine Measurable.of_eval fun i => Measurable.of_eval fun j => ?_

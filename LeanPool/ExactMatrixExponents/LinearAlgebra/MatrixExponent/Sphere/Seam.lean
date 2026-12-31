@@ -910,7 +910,7 @@ def vac (r : ℕ) : Level r 0 := ⟨⟨[], by simp⟩, rfl⟩
 theorem eq_vac {r : ℕ} (x : Level r 0) : x = vac r := by
   apply Subtype.ext
   apply Subtype.ext
-  have h := x.2
+  have h := x.property
   cases e : x.val.val with
   | nil => rfl
   | cons i s => simp [e, energy] at h

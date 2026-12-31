@@ -447,7 +447,7 @@ def countState (C : SupplyConfiguration L m) :
 
 @[simp]
 theorem countState_apply (C : SupplyConfiguration L m) (i : DyadicNode L) :
-    C.countState.1 i = C.leafCount i :=
+    C.countState.val i = C.leafCount i :=
   rfl
 
 /--

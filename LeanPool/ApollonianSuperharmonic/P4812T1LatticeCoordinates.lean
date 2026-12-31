@@ -25,7 +25,7 @@ namespace ApollonianSuperharmonic
 
 theorem P4812T1LatticeCoordinates (C : BandCircle)
     (q : Fin 4 → CircleCoordinates) (hq : ProperBandQuadruple q)
-    (hC : q 0 = C.1.1) :
+    (hC : q 0 = C.val.val) :
     ∃ k : (Int × Int) ≃+ TilingLattice C,
       (∀ x, (k x : GaussianInt) =
         (x.1 : GaussianInt) * BandVectors.1 (q 1) (q 0) +

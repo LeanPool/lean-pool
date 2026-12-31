@@ -57,7 +57,7 @@ private lemma inclusion_l2Basis (n : ℕ) :
 
 private lemma quotient_secondBasis (n : ℕ) :
     canonicalL2Quotient (canonicalSecondBasisVector n) = l2Basis n := by
-  apply Subtype.ext
+  apply lp.ext
   funext k
   rw [canonicalL2Quotient_apply]
   change standardBasisSequence n k = l2Basis n k

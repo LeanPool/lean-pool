@@ -66,14 +66,14 @@ theorem complexity_affine_reindex {A : Type*} (c : Configuration A)
     complexity (c ∘ s) D = complexity c (D.map s.toEmbedding) := by
   symm
   apply Set.ncard_congr
-    (fun p _ => fun z : D => p ⟨s z, Finset.mem_map.mpr ⟨z, z.2, rfl⟩⟩)
+    (fun p _ => fun z : D => p ⟨s z, Finset.mem_map.mpr ⟨z, z.property, rfl⟩⟩)
   · rintro p ⟨u, rfl⟩
     refine ⟨t.symm u, ?_⟩
     funext z
     simp [patternAt, hst]
   · intro p q _ _ hpq
     funext z
-    obtain ⟨w, hw, heq⟩ := Finset.mem_map.mp z.2
+    obtain ⟨w, hw, heq⟩ := Finset.mem_map.mp z.property
     have h := congrFun hpq ⟨w, hw⟩
     convert h using 1 <;> congr 1 <;> exact Subtype.ext heq.symm
   · rintro p ⟨u, rfl⟩

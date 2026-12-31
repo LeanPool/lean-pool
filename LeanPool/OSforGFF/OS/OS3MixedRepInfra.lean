@@ -162,14 +162,14 @@ private lemma cexp6_norm_le_ksp (f : TestFunctionℂ) (s : ℝ) (hs : 0 ≤ s)
 -/
 lemma spacetime_inner_decompose (k z : SpaceTime) :
     ⟪k, z⟫_ℝ = k 0 * z 0 + spatialDot (spatialPart k) (spatialPart z) := by
-  unfold spatialDot spatialPart
+  unfold spatialDot
   rw [PiLp.inner_apply]
   -- Convert inner products to multiplications
   simp only [real_inner_eq_mul]
   -- The sum over Fin 4 decomposes into index 0 plus sum over indices 1,2,3
   conv_lhs => rw [Fin.sum_univ_succ]
   -- The sums are definitionally equal after unfolding
-  congr 1
+  rfl
 
 /-! ### Integral Decomposition for SpaceTime -/
 
@@ -936,12 +936,11 @@ theorem integrable_dominate_G (C : ℝ) (m : ℝ) [Fact (0 < m)] :
 
 /-- spatialPart is continuous (projection followed by continuous linear equiv). -/
 lemma continuous_spatialPart : Continuous spatialPart := by
-  unfold spatialPart
-  apply (EuclideanSpace.equiv (Fin (STDimension - 1)) ℝ).symm.continuous.comp
-  apply continuous_pi
-  intro i
-  have h : i.val + 1 < STDimension := by simp [STDimension]; omega
-  exact PiLp.continuous_apply 2 (fun _ : Fin STDimension => ℝ) (⟨i.val + 1, h⟩ : Fin STDimension)
+  have h (i : Fin (STDimension - 1)) : i.val + 1 < STDimension := by simp [STDimension]; omega
+  have h_continuous := (EuclideanSpace.equiv (Fin (STDimension - 1)) ℝ).symm.continuous.comp
+    (continuous_pi fun i =>
+      PiLp.continuous_apply 2 (fun _ : Fin STDimension => ℝ) (⟨i.val + 1, h i⟩ : Fin STDimension))
+  exact h_continuous
 
 /-- `spatialPart` is measurable. -/
 lemma spatialPart_measurable : Measurable (spatialPart : SpaceTime → SpatialCoords) :=

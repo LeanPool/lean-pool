@@ -71,8 +71,8 @@ theorem p0_tails : p0f.tail = fvK kindsGgp 0 ∧ p0gA.head = psK kindsGgp 2 0 �
   decide +kernel
 
 theorem p0_ext (v : Fin 3) :
-    ((∃ t : Wick.FermionVertex kindsGgp, t.1 = v ∧ repP0.1.1 (.inr t) = .inl 0) ↔ v = 0) ∧
-    ((∃ t : Wick.FermionVertex kindsGgp, t.1 = v ∧ repP0.1.1 (.inl 0) = .inr t) ↔ v = 1) := by
+    ((∃ t : Wick.FermionVertex kindsGgp, t.val = v ∧ repP0.val.1 (.inr t) = .inl 0) ↔ v = 0) ∧
+    ((∃ t : Wick.FermionVertex kindsGgp, t.val = v ∧ repP0.val.1 (.inl 0) = .inr t) ↔ v = 1) := by
   revert v
   decide +kernel
 
@@ -99,12 +99,12 @@ theorem p0_isConserved (p ℓ : Fin 4 → ℝ) : IsConserved repP0 ![p] ![p] ![]
 
 theorem p0_cond (α β : Wick.FermionVertex kindsGgp → Fin 4) (lor : Wick.PhotonSlot kindsGgp → Fin 4)
     (αOut βIn : Fin 1 → Fin 4) (μ : Fin 0 → Fin 4) :
-    ((∀ i t, repP0.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-        (∀ t i, repP0.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-        (∀ j a, repP0.1.2 (.inl j) = .inr a → lor a = μ j)) ↔
+    ((∀ i t, repP0.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+        (∀ t i, repP0.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+        (∀ j a, repP0.val.2 (.inl j) = .inr a → lor a = μ j)) ↔
       (α (fvK kindsGgp 1) = αOut 0 ∧ β (fvK kindsGgp 0) = βIn 0) := by
-  have h1 : ∀ t, repP0.1.1 (.inl 0) = .inr t ↔ t = fvK kindsGgp 1 := by decide +kernel
-  have h2 : ∀ t, repP0.1.1 (.inr t) = .inl 0 ↔ t = fvK kindsGgp 0 := by decide +kernel
+  have h1 : ∀ t, repP0.val.1 (.inl 0) = .inr t ↔ t = fvK kindsGgp 1 := by decide +kernel
+  have h2 : ∀ t, repP0.val.1 (.inr t) = .inl 0 ↔ t = fvK kindsGgp 0 := by decide +kernel
   simp only [Fin.forall_fin_one, h1, h2, forall_eq, IsEmpty.forall_iff, and_true]
 
 /-- The momentum entering the `photonCt` vertex through its slot `0` (T₆). -/
@@ -112,8 +112,8 @@ theorem p0_photonMomentum (kIn : Fin 0 → Fin 4 → ℝ) (k : Line repP0 → Fi
     photonMomentum₂ repP0 kIn k ⟨2, ⟨0, by decide⟩⟩ = k (.inr p0gA) := by
   have hA : p0gA.head = (⟨2, ⟨0, by decide⟩⟩ : Wick.PhotonSlot kindsGgp) := by decide +kernel
   have hB : p0gB.head = (⟨2, ⟨1, by decide⟩⟩ : Wick.PhotonSlot kindsGgp) := by decide +kernel
-  have hA' : p0gA.1 = (⟨0, ⟨0, by decide⟩⟩ : Wick.PhotonSlot kindsGgp) := rfl
-  have hB' : p0gB.1 = (⟨1, ⟨0, by decide⟩⟩ : Wick.PhotonSlot kindsGgp) := rfl
+  have hA' : p0gA.val = (⟨0, ⟨0, by decide⟩⟩ : Wick.PhotonSlot kindsGgp) := rfl
+  have hB' : p0gB.val = (⟨1, ⟨0, by decide⟩⟩ : Wick.PhotonSlot kindsGgp) := rfl
   unfold photonMomentum₂
   rw [sum_eq_of_two (by decide) p0_photonLine_cases, hA, hB, hA', hB']
   simp
@@ -154,8 +154,8 @@ theorem p0_amplitude (P : Params) (pIn : Fin 1 → Fin 4 → ℝ) (kIn : Fin 0 �
       vertexFactor_eq_of_gauge _ _ _ _ _ _ _ _ _ _ _ (show kindsGgp 1 = .gauge from rfl),
       vertexFactor_eq_of_photonCt _ _ _ _ _ _ _ _ _ _ _ (show kindsGgp 2 = .photonCt from rfl),
       p0_photonMomentum, t1, t2, t3]
-    simp only [show p0f.1 = fvK kindsGgp 1 from rfl, show p0gA.1 = psK kindsGgp 0 0 from rfl,
-      show p0gB.1 = psK kindsGgp 1 0 from rfl, psK, fvK, zeroFlavoring, Params.mass,
+    simp only [show p0f.val = fvK kindsGgp 1 from rfl, show p0gA.val = psK kindsGgp 0 0 from rfl,
+      show p0gB.val = psK kindsGgp 1 0 from rfl, psK, fvK, zeroFlavoring, Params.mass,
       Matrix.cons_val_zero, photonCtFactor]
     ring
   · have n10 : psK kindsGgp 1 0 ≠ psK kindsGgp 0 0 := by decide
@@ -229,8 +229,8 @@ theorem p1_tails : p1f.tail = fvK kindsGgp 0 ∧ p1gA.head = psK kindsGgp 2 1 �
   decide +kernel
 
 theorem p1_ext (v : Fin 3) :
-    ((∃ t : Wick.FermionVertex kindsGgp, t.1 = v ∧ repP1.1.1 (.inr t) = .inl 0) ↔ v = 0) ∧
-    ((∃ t : Wick.FermionVertex kindsGgp, t.1 = v ∧ repP1.1.1 (.inl 0) = .inr t) ↔ v = 1) := by
+    ((∃ t : Wick.FermionVertex kindsGgp, t.val = v ∧ repP1.val.1 (.inr t) = .inl 0) ↔ v = 0) ∧
+    ((∃ t : Wick.FermionVertex kindsGgp, t.val = v ∧ repP1.val.1 (.inl 0) = .inr t) ↔ v = 1) := by
   revert v
   decide +kernel
 
@@ -257,12 +257,12 @@ theorem p1_isConserved (p ℓ : Fin 4 → ℝ) : IsConserved repP1 ![p] ![p] ![]
 
 theorem p1_cond (α β : Wick.FermionVertex kindsGgp → Fin 4) (lor : Wick.PhotonSlot kindsGgp → Fin 4)
     (αOut βIn : Fin 1 → Fin 4) (μ : Fin 0 → Fin 4) :
-    ((∀ i t, repP1.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-        (∀ t i, repP1.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-        (∀ j a, repP1.1.2 (.inl j) = .inr a → lor a = μ j)) ↔
+    ((∀ i t, repP1.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+        (∀ t i, repP1.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+        (∀ j a, repP1.val.2 (.inl j) = .inr a → lor a = μ j)) ↔
       (α (fvK kindsGgp 1) = αOut 0 ∧ β (fvK kindsGgp 0) = βIn 0) := by
-  have h1 : ∀ t, repP1.1.1 (.inl 0) = .inr t ↔ t = fvK kindsGgp 1 := by decide +kernel
-  have h2 : ∀ t, repP1.1.1 (.inr t) = .inl 0 ↔ t = fvK kindsGgp 0 := by decide +kernel
+  have h1 : ∀ t, repP1.val.1 (.inl 0) = .inr t ↔ t = fvK kindsGgp 1 := by decide +kernel
+  have h2 : ∀ t, repP1.val.1 (.inr t) = .inl 0 ↔ t = fvK kindsGgp 0 := by decide +kernel
   simp only [Fin.forall_fin_one, h1, h2, forall_eq, IsEmpty.forall_iff, and_true]
 
 /-- The momentum entering the `photonCt` vertex through its slot `0` (T₆). -/
@@ -270,8 +270,8 @@ theorem p1_photonMomentum (kIn : Fin 0 → Fin 4 → ℝ) (k : Line repP1 → Fi
     photonMomentum₂ repP1 kIn k ⟨2, ⟨0, by decide⟩⟩ = k (.inr p1gB) := by
   have hA : p1gA.head = (⟨2, ⟨1, by decide⟩⟩ : Wick.PhotonSlot kindsGgp) := by decide +kernel
   have hB : p1gB.head = (⟨2, ⟨0, by decide⟩⟩ : Wick.PhotonSlot kindsGgp) := by decide +kernel
-  have hA' : p1gA.1 = (⟨0, ⟨0, by decide⟩⟩ : Wick.PhotonSlot kindsGgp) := rfl
-  have hB' : p1gB.1 = (⟨1, ⟨0, by decide⟩⟩ : Wick.PhotonSlot kindsGgp) := rfl
+  have hA' : p1gA.val = (⟨0, ⟨0, by decide⟩⟩ : Wick.PhotonSlot kindsGgp) := rfl
+  have hB' : p1gB.val = (⟨1, ⟨0, by decide⟩⟩ : Wick.PhotonSlot kindsGgp) := rfl
   unfold photonMomentum₂
   rw [sum_eq_of_two (by decide) p1_photonLine_cases, hA, hB, hA', hB']
   simp
@@ -312,8 +312,8 @@ theorem p1_amplitude (P : Params) (pIn : Fin 1 → Fin 4 → ℝ) (kIn : Fin 0 �
       vertexFactor_eq_of_gauge _ _ _ _ _ _ _ _ _ _ _ (show kindsGgp 1 = .gauge from rfl),
       vertexFactor_eq_of_photonCt _ _ _ _ _ _ _ _ _ _ _ (show kindsGgp 2 = .photonCt from rfl),
       p1_photonMomentum, t1, t2, t3]
-    simp only [show p1f.1 = fvK kindsGgp 1 from rfl, show p1gA.1 = psK kindsGgp 0 0 from rfl,
-      show p1gB.1 = psK kindsGgp 1 0 from rfl, psK, fvK, zeroFlavoring, Params.mass,
+    simp only [show p1f.val = fvK kindsGgp 1 from rfl, show p1gA.val = psK kindsGgp 0 0 from rfl,
+      show p1gB.val = psK kindsGgp 1 0 from rfl, psK, fvK, zeroFlavoring, Params.mass,
       Matrix.cons_val_zero, photonCtFactor]
     ring
   · have n10 : psK kindsGgp 1 0 ≠ psK kindsGgp 0 0 := by decide

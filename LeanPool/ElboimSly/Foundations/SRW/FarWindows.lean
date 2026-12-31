@@ -46,10 +46,10 @@ theorem IsSRW.far (hZ : IsSRW P Z) (t : ℝ≥0) (a : ℝ) :
   have hsub : {ω | ∃ s, s ≤ t ∧ canonical d N' ω s ∈ {x : Fin d → ℤ | a ≤ l1 x}} ≤ᵐ[P']
       {ω | a ≤ (winCount N' 0 t ω : ℝ)} := by
     filter_upwards [l1_walk_sub_le hN'] with ω hω ⟨s, hs, h⟩
-    have := hω 0 s 0 t le_rfl le_rfl s.2 (by exact_mod_cast hs)
+    have := hω 0 s 0 t le_rfl le_rfl s.val_nonneg (by exact_mod_cast hs)
     rw [walk_zero, sub_zero] at this
     exact le_trans h this
-  have h1 := winCount_tail hN' (le_refl (0 : ℝ)) t.2 a
+  have h1 := winCount_tail hN' (le_refl (0 : ℝ)) t.val_nonneg a
   rw [sub_zero] at h1
   rw [← Measure.real]
   exact (measureReal_mono_ae' hsub).trans h1
@@ -106,7 +106,7 @@ theorem IsSRW.unit_windows (hZ : IsSRW P Z) (T h : ℝ≥0) (hh : 0 < h) (a : �
       ⋃ k ∈ Finset.range (K + 1), A k := by
     filter_upwards [l1_walk_sub_le hN'] with ω hω ⟨s, s', hss', hs'T, hsh, hl⟩
     simp only [mem_iUnion]
-    have hs0 : (0 : ℝ) ≤ s := s.2
+    have hs0 : (0 : ℝ) ≤ s := s.val_nonneg
     have hss'r : (s : ℝ) ≤ s' := by exact_mod_cast hss'
     have hshr : (s' : ℝ) - s ≤ h := by
       have := hsh

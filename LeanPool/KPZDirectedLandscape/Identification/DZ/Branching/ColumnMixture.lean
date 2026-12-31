@@ -87,7 +87,7 @@ private noncomputable def windowRead (T c k m : ℝ) (hT : 0 ≤ T) (hk : |k| �
     (p : C(Icc (-T) T, ℝ)) : C(Icc (-1 : ℝ) 1, ℝ) :=
   ⟨fun x => c * (p ⟨k * x, abs_le.1 (by
       rw [abs_mul]
-      exact (mul_le_of_le_one_right (abs_nonneg k) (abs_le.2 x.2)).trans hk)⟩ -
+      exact (mul_le_of_le_one_right (abs_nonneg k) (abs_le.2 x.property)).trans hk)⟩ -
       p ⟨0, neg_nonpos.2 hT, hT⟩ + m * (k * x)), by fun_prop⟩
 
 private theorem measurable_windowRead (T c k m : ℝ) (hT : 0 ≤ T) (hk : |k| ≤ T) :

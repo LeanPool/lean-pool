@@ -229,8 +229,8 @@ lemma exists_fam (hS : Surf S) {K : Set X} (hK : IsCompact K) (hKS : K ⊆ S) :
   by
   let L : Set X := K ∩ (interior S)ᶜ
   have hL : IsCompact L := hK.inter_right isOpen_interior.isClosed_compl
-  have h1 : ∀ x : L, ∃ C : SCov.Ring X, Side S C ∧ ∃ s, x.1 = C.c s := fun x =>
-    (hS x (hKS x.2.1)).resolve_left fun h => x.2.2 (mem_interior_iff_mem_nhds.2 h)
+  have h1 : ∀ x : L, ∃ C : SCov.Ring X, Side S C ∧ ∃ s, x.val = C.c s := fun x =>
+    (hS x (hKS x.property.1)).resolve_left fun h => x.property.2 (mem_interior_iff_mem_nhds.2 h)
   choose C hC hCs using h1
   obtain ⟨t, ht⟩ :=
     hL.elim_nhds_subcover' (fun x hx => (C ⟨x, hx⟩).E '' Dm) fun x hx =>
@@ -241,8 +241,8 @@ lemma exists_fam (hS : Surf S) {K : Set X} (hK : IsCompact K) (hKS : K ⊆ S) :
           ⟨(s, 0), ⟨trivial, by norm_num⟩, hs.symm⟩
   let ι : Type := { A : Set X // A ∈ (fun x : L => range (C x).c) '' (t : Set L) }
   have hfin : Finite ι := (t.finite_toSet.image _).to_subtype
-  have hι : ∀ A : ι, ∃ D : SCov.Ring X, Side S D ∧ range D.c = A.1 := fun A => by
-    obtain ⟨x, -, h⟩ := A.2; exact ⟨C x, hC x, h⟩
+  have hι : ∀ A : ι, ∃ D : SCov.Ring X, Side S D ∧ range D.c = A.val := fun A => by
+    obtain ⟨x, -, h⟩ := A.property; exact ⟨C x, hC x, h⟩
   choose D hD hDA using hι
   have hdis : ∀ A B : ι, A ≠ B → Disjoint (range (D A).c) (range (D B).c) := fun A B hne =>
     by

@@ -47,9 +47,9 @@ def Concat (π : RoadPair P g n) (L : ℕ) (φ : ℝ) (D : ℕ+) (Γ : Parametri
   ∃ (k : ℤ) (idx : ℤ → ℤ), idx 0 = 0 ∧
     ∀ m : ℤ, ∃ w : AnyWalk, blockWalk π L φ m x = some w ∧
       idx (m + 1) = idx m + (w.length : ℤ) ∧
-      (∀ i : ℕ, i ≤ w.length → Γ.1.1 (idx m + (i : ℤ) + k) = w.2.2.getVert i) ∧
+      (∀ i : ℕ, i ≤ w.length → Γ.val.1 (idx m + (i : ℤ) + k) = w.2.2.getVert i) ∧
       ∀ y : ℝ, 0 ≤ y → y ≤ (w.length : ℝ) →
-        Γ.1.2 (((idx m + k : ℤ) : ℝ) + y) =
+        Γ.val.2 (((idx m + k : ℤ) : ℝ) + y) =
           walkClock g n (selectedEnd π L φ m x : ℝ) (selectedEnd π L φ (m + 1) x : ℝ) w y / (D : ℝ)
 
 /-- The selected ends are nominally separated by at least `s`. -/
@@ -97,7 +97,7 @@ theorem pathwise_decomp (π : RoadPair P g n) (L : ℕ) (hL : 1 ≤ L) (φ : ℝ
   have hcut : ∀ m, cutParameter Γ ((selectedEnd π L φ m x : ℝ) / D) = e m :=
     cutParameter_blocks g n D hD0 Γ (fun m => selectedEnd π L φ m x) W e he
       (selectedEnd_gap π L hL φ x) (fun m y h0 h1 => hclk m y h0 h1)
-  have hstart : ∀ m, Γ.1.2 (e m : ℝ) = (selectedEnd π L φ m x : ℝ) / D := fun m => by
+  have hstart : ∀ m, Γ.val.2 (e m : ℝ) = (selectedEnd π L φ m x : ℝ) / D := fun m => by
     rw [← hcut m, Roads.clock_cutParameter]
   have hDMR : (D : ℝ) = (M : ℝ) * (blockLength L : ℝ) := by exact_mod_cast hDM
   have h0le : cutParameter Γ 0 ≤ (e 0 : ℝ) := by
@@ -137,7 +137,7 @@ theorem pathwise_decomp (π : RoadPair P g n) (L : ℕ) (hL : 1 ≤ L) (φ : ℝ
       π.value * blockPrice π L φ (m : ℤ) x + (psi π L φ ((m : ℤ) + 1) x - psi π L φ (m : ℤ) x) := by
     intro m _
     have hx := hexc (m : ℤ) (W m) (hW (m : ℤ))
-    have hv : ∀ i : ℕ, i ≤ (W (m : ℤ)).length → Γ.1.1 (e (m : ℤ) + (i : ℤ)) = (W (m :
+    have hv : ∀ i : ℕ, i ≤ (W (m : ℤ)).length → Γ.val.1 (e (m : ℤ) + (i : ℤ)) = (W (m :
     ℤ)).2.2.getVert i := by
       intro i hi
       have := hvert (m : ℤ) i hi

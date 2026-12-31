@@ -36,7 +36,7 @@ theorem band_zero (s : I) : P.band j i 0 s = P.core j i 1 s := by
   classical
   have eq : P.v j i 0 s = s := by
     unfold v
-    split <;> simp [min_eq_left s.2.2]
+    split <;> simp [min_eq_left s.property.2]
   apply Simplices.Space.ext
   rw [P.core_one]
   simp [band, bandVal, eq]
@@ -45,21 +45,21 @@ theorem band_one (s : I) : (P.band j i 1 s).val = wt A (1-s) + wt B s := by
   classical
   have eq : P.v j i 1 s = 0 := by
     unfold v
-    split <;> simp [min_eq_right s.2.1]
+    split <;> simp [min_eq_right s.property.1]
   simp [band, bandVal, eq]
 
 theorem band_start (r : I) : (P.band j i r 0).val = wt A r + wt U (1-r) := by
   classical
   have eq : P.v j i r 0 = 0 := by
     unfold v
-    split <;> simp [min_eq_left (sub_nonneg.mpr r.2.2)]
+    split <;> simp [min_eq_left (sub_nonneg.mpr r.property.2)]
   simp [band, bandVal, eq]
 
 theorem band_end (r : I) : (P.band j i r 1).val = wt B r + wt V (1-r) := by
   classical
   have eq : P.v j i r 1 = 1 - r := by
     unfold v
-    split <;> simp [min_eq_right (sub_le_self 1 r.2.1)]
+    split <;> simp [min_eq_right (sub_le_self 1 r.property.1)]
   simp [band, bandVal, eq]
 
 theorem band_join (r : I) : P.band j i r 1 = P.band j (N i) r 0 := by

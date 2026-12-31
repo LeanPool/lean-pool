@@ -56,7 +56,7 @@ private theorem finrank_facet_eq_three (hX : PolytopeSet X)
     PolytopeSet (R : Set E) ∧ (R : Set E).Nonempty ∧
       finrank ℝ (vectorSpan ℝ (R : Set E)) = 3 := by
   have hne : (R : Set E).Nonempty := by
-    refine Set.nonempty_iff_ne_empty.2 fun h ↦ ?_
+    refine Set.ne_empty_iff_nonempty.1 fun h ↦ ?_
     have := (Face.rank_eq_zero_iff R).2 h
     omega
   have := Face.rank_eq_finrank_vectorSpan_add_one R hne
@@ -116,8 +116,8 @@ private theorem facetSurplus_le_five_of_sparse (h : charge X = 4) (hg : toricG2 
   have hnn : 0 ≤ ∑ᶠ S : {S : Face X // S.rank = 4},
       ((Nat.card {K : Face (S : Set E) // K.rank = 3} : ℤ) - (V (S : Set E)).ncard) := by
     refine finsum_nonneg fun S ↦ ?_
-    obtain ⟨hP, -, h3⟩ := finrank_facet_eq_three hX S.2
-    have := hP.ncard_le_natCard_rank_three_of_ncard_le_five h3 (hcap S S.2)
+    obtain ⟨hP, -, h3⟩ := finrank_facet_eq_three hX S.property
+    have := hP.ncard_le_natCard_rank_three_of_ncard_le_five h3 (hcap S S.property)
     omega
   have hv : vertexSurplus X = 3 := by simp [vertexSurplus, hn8]
   rw [hs, h, hg, hv] at hnn
@@ -206,14 +206,14 @@ theorem natCard_facetKinds_of_sparse :
         ((Nat.card {K : Face (R : Set E) // K.rank = 3} : ℤ) - (V (R : Set E)).ncard) =
       ∑ R : {R : Face X // R.rank = 4}, if (V (R : Set E)).ncard = 5 ∧
         Nat.card {K : Face (R : Set E) // K.rank = 2} = 9 then (1 : ℤ) else 0 :=
-    Finset.sum_congr rfl fun R _ ↦ (kind_indicators hX hcap R.2).2
+    Finset.sum_congr rfl fun R _ ↦ (kind_indicators hX hcap R.property).2
   have hone : ∑ R : {R : Face X // R.rank = 4}, ((if (V (R : Set E)).ncard = 4 then 1 else 0 : ℤ) +
         (if (V (R : Set E)).ncard = 5 ∧ Nat.card {K : Face (R : Set E) // K.rank = 2} = 8
           then 1 else 0) +
         (if (V (R : Set E)).ncard = 5 ∧ Nat.card {K : Face (R : Set E) // K.rank = 2} = 9
           then 1 else 0)) = Fintype.card {R : Face X // R.rank = 4} := by
     rw [Fintype.card, Finset.card_eq_sum_ones, Nat.cast_sum]
-    exact Finset.sum_congr rfl fun R _ ↦ by simpa using (kind_indicators hX hcap R.2).1
+    exact Finset.sum_congr rfl fun R _ ↦ by simpa using (kind_indicators hX hcap R.property).1
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← hT, ← hS, ← hZ] at hone
   have hcard : ((Fintype.card {R : Face X // R.rank = 4} : ℕ) : ℤ) = facetSurplus X + 5 := by
     rw [facetSurplus, ← Nat.card_eq_fintype_card]

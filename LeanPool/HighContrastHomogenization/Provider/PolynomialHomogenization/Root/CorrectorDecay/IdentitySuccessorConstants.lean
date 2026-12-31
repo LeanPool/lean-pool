@@ -43,7 +43,7 @@ theorem identitySuccessorLocalConstant_spec
         (aIdentity : Book.Ch03.CoeffFamily d),
         (∀ Q : TriadicCube d,
           (aIdentity.coeffOn Q).toCoeffField =
-            (⇑(geom.centeredCoeffSpace (1 : Mat d) hI aGauge).1 :
+            (⇑(geom.centeredCoeffSpace (1 : Mat d) hI aGauge).val :
               CoeffField d)) →
         ∀ (m : ℤ) (e : Vec d),
           scalarIdentityWeakError aIdentity
@@ -85,7 +85,7 @@ theorem identitySuccessorRecurrenceConstant_spec
         (aIdentity : Book.Ch03.CoeffFamily d),
         (∀ Q : TriadicCube d,
           (aIdentity.coeffOn Q).toCoeffField =
-            (⇑(geom.centeredCoeffSpace (1 : Mat d) hI aGauge).1 :
+            (⇑(geom.centeredCoeffSpace (1 : Mat d) hI aGauge).val :
               CoeffField d)) →
         ∀ (q m : ℤ) (e : Vec d), q ≤ m - 1 - 2 →
           ScalarIdentityGoodMaxOnInterval aIdentity

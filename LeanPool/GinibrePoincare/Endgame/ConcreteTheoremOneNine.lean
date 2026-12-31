@@ -229,7 +229,7 @@ def centeredObservableSymmetricL2 {n : ℕ} (hn : 0 < n)
 theorem coe_starProjection_centeredObservableSymmetricL2 {n : ℕ} (hn : 0 < n)
     (f : Configuration n → ℝ) (hf : IsTheoremOneNineCore f) :
     (ComplexHermite.ginibreSymmetricHolomorphicProjection n hn
-      (centeredObservableSymmetricL2 hn f hf)).1 =
+      (centeredObservableSymmetricL2 hn f hf)).val =
       (ginibreHolomorphicAmbientClosedSpan n hn).starProjection
         (centeredObservableL2 hn f hf) := by
   let u := centeredObservableSymmetricL2 hn f hf
@@ -241,33 +241,34 @@ theorem coe_starProjection_centeredObservableSymmetricL2 {n : ℕ} (hn : 0 < n)
       rfl⟩
   · intro w hw
     rcases hw with ⟨v, hv, rfl⟩
-    change inner ℂ (u.1 - (ComplexHermite.ginibreSymmetricHolomorphicProjection n hn u).1) v.1 = 0
+    change inner ℂ (u.val - (ComplexHermite.ginibreSymmetricHolomorphicProjection n hn u).val) v.val
+        = 0
     exact Submodule.starProjection_inner_eq_zero u v hv
 
 theorem coe_gaussianAlternatingZeroModeProjection {n : ℕ} (hn : 0 < n)
     (v : gaussianAlternatingL2 n) :
-    (ComplexHermite.gaussianAlternatingZeroModeProjection n hn v).1 =
-      ComplexHermite.hermiteAntiDegreeProjection n hn 0 v.1 := by
+    (ComplexHermite.gaussianAlternatingZeroModeProjection n hn v).val =
+      ComplexHermite.hermiteAntiDegreeProjection n hn 0 v.val := by
   let p : gaussianAlternatingL2 n :=
-    ⟨ComplexHermite.hermiteAntiDegreeProjection n hn 0 v.1, by
+    ⟨ComplexHermite.hermiteAntiDegreeProjection n hn 0 v.val, by
       intro σ
       rw [gaussianPermutationL2_comm_antiDegreeProjection hn,
-        v.2 σ, map_smul]⟩
+        v.property σ, map_smul]⟩
   have hp : p ∈ ComplexHermite.gaussianAlternatingZeroModeClosedSpan n hn := by
     change p ∈ (ComplexHermite.gaussianAlternatingZeroModeClosedSpan n hn).toSubmodule
     rw [ComplexHermite.gaussianAlternatingZeroModeClosedSpan_eq_hermiteZeroMode_comap]
     exact Submodule.starProjection_apply_mem
-      (ComplexHermite.hermiteAntiDegreeClosedSpan n hn 0).toSubmodule v.1
+      (ComplexHermite.hermiteAntiDegreeClosedSpan n hn 0).toSubmodule v.val
   have hort : ∀ w ∈ ComplexHermite.gaussianAlternatingZeroModeClosedSpan n hn,
       inner ℂ (v - p) w = 0 := by
     intro w hw
-    change inner ℂ (v.1 - ComplexHermite.hermiteAntiDegreeProjection n hn 0 v.1) w.1 = 0
+    change inner ℂ (v.val - ComplexHermite.hermiteAntiDegreeProjection n hn 0 v.val) w.val = 0
     apply Submodule.starProjection_inner_eq_zero
     have heq := ComplexHermite.gaussianAlternatingZeroModeClosedSpan_eq_hermiteZeroMode_comap n hn
     have hw' : w ∈ (ComplexHermite.gaussianAlternatingZeroModeClosedSpan n hn).toSubmodule := hw
     rw [heq] at hw'
     exact hw'
-  change (ComplexHermite.gaussianAlternatingZeroModeProjection n hn v).1 = p.1
+  change (ComplexHermite.gaussianAlternatingZeroModeProjection n hn v).val = p.val
   apply congrArg Subtype.val
   unfold ComplexHermite.gaussianAlternatingZeroModeProjection
   apply Submodule.eq_starProjection_of_mem_of_inner_eq_zero
@@ -287,7 +288,7 @@ theorem concreteZeroMode_norm_sq_eq_holomorphicProjection {n : ℕ} (hn : 0 < n)
         (centeredObservableL2 hn f hf)‖ ^ 2 := by
   let u := centeredObservableSymmetricL2 hn f hf
   let v := vandermondeSymmetricAlternatingEquiv n hn u
-  have hv : v.1 = transformedCenteredObservableL2 hn f hf := rfl
+  have hv : v.val = transformedCenteredObservableL2 hn f hf := rfl
   have hproj := ComplexHermite.transform_ginibreSymmetricHolomorphicPart_eq_gaussianZeroMode
     n hn u
   have hambient := coe_starProjection_centeredObservableSymmetricL2 hn f hf
@@ -296,7 +297,7 @@ theorem concreteZeroMode_norm_sq_eq_holomorphicProjection {n : ℕ} (hn : 0 < n)
   change ‖ComplexHermite.gaussianZeroModeOfGinibre n hn u‖ ^ 2 = _
   rw [← hproj]
   rw [(vandermondeSymmetricAlternatingEquiv n hn).norm_map]
-  change ‖(ComplexHermite.ginibreSymmetricHolomorphicPart n hn u).1‖ ^ 2 = _
+  change ‖(ComplexHermite.ginibreSymmetricHolomorphicPart n hn u).val‖ ^ 2 = _
   dsimp [u, ComplexHermite.ginibreSymmetricHolomorphicPart]
   rw [hambient]
 

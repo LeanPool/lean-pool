@@ -53,29 +53,29 @@ namespace AugmentedFunctor
   · exact h2
 
 private instance {α : Type (u + 1)} (x : AugmentedFunctor α) (p : Player) :
-    Small.{u} (x.1.1 p) := x.1.2 p
+    Small.{u} (x.1.val p) := x.1.property p
 
 private instance : Functor AugmentedFunctor where
-  map f s := ⟨⟨(f '' s.1.1 ·), fun _ => inferInstance⟩, s.2⟩
+  map f s := ⟨⟨(f '' s.1.val ·), fun _ => inferInstance⟩, s.2⟩
 
 private theorem map_def {α β} (f : α → β) (s : AugmentedFunctor α) :
-    f <$> s = ⟨⟨(f '' s.1.1 ·), fun _ => inferInstance⟩, s.2⟩ :=
+    f <$> s = ⟨⟨(f '' s.1.val ·), fun _ => inferInstance⟩, s.2⟩ :=
   rfl
 
 private instance : QPF AugmentedFunctor where
   P := ⟨(Player → Type u) × (Player → Prop), fun ⟨x, _⟩ ↦ Σ p, PLift (x p)⟩
   abs x := ⟨⟨fun p ↦ Set.range (x.2 ∘ .mk p ∘ PLift.up), fun _ ↦ inferInstance⟩, x.1.2⟩
-  repr x := ⟨⟨fun p ↦ Shrink.{u, u + 1} (x.1.1 p), x.2⟩,
-    Sigma.rec (fun _ y ↦ ((equivShrink.{u, u + 1} _).symm y.1).1)⟩
+  repr x := ⟨⟨fun p ↦ Shrink.{u, u + 1} (x.1.val p), x.2⟩,
+    Sigma.rec (fun _ y ↦ ((equivShrink.{u, u + 1} _).symm y.down).val)⟩
   abs_repr x := by
     cases x with | mk s b =>
     refine AugmentedFunctor.ext ?_ rfl
     apply Subtype.ext; funext p; ext y; constructor
     · rintro ⟨x, hx⟩
-      exact hx ▸ ((@equivShrink.{u, u + 1} ↑(s.1 p) (s.2 p)).symm x).2
-    · intro hy; exact ⟨@equivShrink.{u, u + 1} ↑(s.1 p) (s.2 p) ⟨y, hy⟩,
+      exact hx ▸ ((@equivShrink.{u, u + 1} ↑(s.val p) (s.property p)).symm x).property
+    · intro hy; exact ⟨@equivShrink.{u, u + 1} ↑(s.val p) (s.property p) ⟨y, hy⟩,
         congrArg Subtype.val
-          ((@equivShrink.{u, u + 1} ↑(s.1 p) (s.2 p)).left_inv ⟨y, hy⟩)⟩
+          ((@equivShrink.{u, u + 1} ↑(s.val p) (s.property p)).left_inv ⟨y, hy⟩)⟩
   abs_map f := by
     intro ⟨⟨x, b⟩, g⟩
     apply AugmentedFunctor.ext
@@ -109,7 +109,7 @@ private theorem dest_mk_augmented (options : AugmentedFunctor AugmentedForm) :
   exact QPF.Fix.dest_mk options
 
 private def moves' (p : Player) (x : AugmentedForm.{u}) : Set AugmentedForm.{u} :=
-  x.dest.1.1 p
+  x.dest.1.val p
 
 @[no_expose] instance : Moves AugmentedForm where
   moves := moves'
@@ -123,10 +123,10 @@ private def moves' (p : Player) (x : AugmentedForm.{u}) : Set AugmentedForm.{u} 
     obtain ⟨p, hp⟩ := Set.mem_iUnion.mp hy
     rw [QPF.Fix.dest_mk] at hp
     have hcomponent := congrArg
-      (fun options : AugmentedFunctor AugmentedForm ↦ options.1.1 p)
+      (fun options : AugmentedFunctor AugmentedForm ↦ options.1.val p)
       (AugmentedFunctor.map_def (β := AugmentedForm) Subtype.val
         ((st, hst) : AugmentedFunctor _))
-    have hp' : y ∈ Subtype.val '' st.1 p :=
+    have hp' : y ∈ Subtype.val '' st.val p :=
       Eq.mp (congrArg (fun options : Set AugmentedForm ↦ y ∈ options) hcomponent) hp
     obtain ⟨option, _, rfl⟩ := hp'
     exact option.property
@@ -155,8 +155,8 @@ private theorem moves_ofSets' (p) (st :
   let options : AugmentedFunctor AugmentedForm := ⟨⟨st, fun
     | .left => inferInstance
     | .right => inferInstance⟩, fun _ ↦ False⟩
-  change (QPF.Fix.mk options).dest.1.1 p = st p
-  exact congrArg (fun choices ↦ choices.1.1 p) (dest_mk_augmented options)
+  change (QPF.Fix.mk options).dest.1.val p = st p
+  exact congrArg (fun choices ↦ choices.1.val p) (dest_mk_augmented options)
 
 @[simp]
 theorem moves_ofSetsWithTombs (p) (st : Player → Set AugmentedForm) (tomb : Player → Prop)
@@ -165,8 +165,8 @@ theorem moves_ofSetsWithTombs (p) (st : Player → Set AugmentedForm) (tomb : Pl
   let options : AugmentedFunctor AugmentedForm := ⟨⟨st, fun
     | .left => inferInstance
     | .right => inferInstance⟩, tomb⟩
-  change (QPF.Fix.mk options).dest.1.1 p = st p
-  exact congrArg (fun choices ↦ choices.1.1 p) (dest_mk_augmented options)
+  change (QPF.Fix.mk options).dest.1.val p = st p
+  exact congrArg (fun choices ↦ choices.1.val p) (dest_mk_augmented options)
 
 @[simp]
 theorem hasTombstone_ofSets
@@ -190,7 +190,7 @@ theorem hasTombstone_ofSetsWithTombs (p : Player) (st : Player → Set Augmented
   change (QPF.Fix.mk options).dest.2 p = tomb p
   exact congrArg (fun choices ↦ choices.2 p) (dest_mk_augmented options)
 
-instance (p : Player) (x : AugmentedForm.{u}) : Small.{u} (moves p x) := x.dest.1.2 p
+instance (p : Player) (x : AugmentedForm.{u}) : Small.{u} (moves p x) := x.dest.1.property p
 
 @[simp]
 theorem ofSets_moves_tombs (x : AugmentedForm) :
@@ -662,8 +662,18 @@ theorem not_hasTombstone_zero' (p : Player) : ¬(!{fun _ => ∅} : AugmentedForm
 theorem add_eq_zero_iff {x y : AugmentedForm}
     : x + y = !{fun _ => ∅} ↔ x = !{fun _ => ∅} ∧ y = !{fun _ => ∅} := by
   constructor
-    <;> simp [AugmentedForm.ext_iff, EndLike, isEnd_def, hasTombstone_add', moves_ofSets']
-    <;> tauto
+  · simp only [AugmentedForm.ext_iff, moves_add', moves_ofSets', Set.union_empty_iff,
+      Set.image_eq_empty, Player.forall, hasTombstone_add', EndLike, isEnd_def,
+      hasTombstone_ofSets, iff_false, not_or, not_and, Set.ne_empty_iff_nonempty, and_imp]
+    intro xl yl xr yr a b c d
+    simp only [xl, yl, xr, yr, Set.not_nonempty_empty, and_false, imp_false] at a b c d
+    exact ⟨⟨⟨xl, xr⟩, a, c⟩, ⟨yl, yr⟩, b, d⟩
+  · simp only [AugmentedForm.ext_iff, moves_ofSets', Player.forall, hasTombstone_ofSets, iff_false,
+      moves_add', Set.union_empty_iff, Set.image_eq_empty, hasTombstone_add', EndLike, isEnd_def,
+      not_or, not_and, Set.ne_empty_iff_nonempty, and_imp]
+    intro xl xr a c yl yr b d
+    exact ⟨⟨⟨xl, yl⟩, xr, yr⟩, ⟨fun h ↦ (a h).elim, fun h ↦ (b h).elim⟩,
+      fun h ↦ (c h).elim, fun h ↦ (d h).elim⟩
 
 private lemma hasTombstone_add_zero' (g : AugmentedForm) (p : Player)
     : (g + !{fun _ => ∅}).hasTombstone p ↔ g.hasTombstone p := by

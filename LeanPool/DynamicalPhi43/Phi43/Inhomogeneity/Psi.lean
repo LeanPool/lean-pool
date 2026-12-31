@@ -52,12 +52,12 @@ theorem gammaMap_phi43PsiVec (κ : Kappa) {E : Type*} [MeasurableSpace E]
     {μ : MeasureTheory.Measure E} {K : RegularisingSemigroup E μ}
     (M : Model (phi43RegularityStructureF κ) K) (x y : E) :
     M.gammaMap y x phi43PsiVec = phi43PsiVec :=
-  phi43ExtensionGroupF_psi_fixed κ _ (M.gamma y x).2
+  phi43ExtensionGroupF_psi_fixed κ _ (M.gamma y x).property
 
 theorem phi43PsiVec_mem (κ : Kappa) :
     phi43PsiVec ∈ phi43SectorV ⊓ lowerSubspace (phi43RegularityStructureF κ).deg (gamma κ) := by
-  have h0 := κ.2.1
-  have h1 := κ.2.2
+  have h0 := κ.property.1
+  have h1 := κ.property.2
   refine ⟨single_mem_phi43SectorV (j := SymbolF.old .psi) rfl,
     single_mem_lowerSubspace (i := SymbolF.old .psi) ?_ 1⟩
   simp only [phi43RegularityStructureF_old_deg, homogeneity, gamma]

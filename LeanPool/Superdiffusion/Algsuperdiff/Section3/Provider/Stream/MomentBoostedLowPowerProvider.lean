@@ -364,10 +364,11 @@ private theorem lowPower_partition_tail_scale_le_target
     simpa [r, j, S0, G] using lowPower_partition_scale_le_shift (d := d) hp hsl
   have hdenom : Lq * K ^ r / Real.sqrt (S.card : ℝ) =
       Lq * K ^ r * Book.Ch04.partitionCardinalityScale (d := d) 0 j := by
+    have hN' : (0 : ℝ) < ((descendantsAtScale (originCube d j) 0).card : ℝ) := hN
     unfold Book.Ch04.partitionCardinalityScale
     dsimp [S]
-    field_simp [hN.ne', (Real.sqrt_pos.2 hN).ne']
-    rw [Real.sq_sqrt hN.le]
+    field_simp [hN'.ne', (Real.sqrt_pos.2 hN').ne']
+    rw [Real.sq_sqrt hN'.le]
   have hfirst : Lq * K ^ r / Real.sqrt (S.card : ℝ) ≤
       Lq * K ^ r * (S0 ^ r * G) := by
     rw [hdenom]

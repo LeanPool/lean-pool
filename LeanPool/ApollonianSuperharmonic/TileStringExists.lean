@@ -24,7 +24,7 @@ namespace ApollonianSuperharmonic
 
 theorem TileStringExists (C : BandCircle) (orientation : Bool)
     (base R S : ProtoTile)
-    (hbase : BandPrototile C.1.1 base)
+    (hbase : BandPrototile C.val.val base)
     (hR : R ∈ RegularTileFamily base (TilingLattice C))
     (hS : S ∈ RegularTileFamily base (TilingLattice C)) :
     ∃ tiles : List ProtoTile, TileString C orientation base R S tiles := by

@@ -77,7 +77,7 @@ theorem nonempty_tieBreaker {cap : IsCappedSurface S Shat} {Γ : Painting S}
         _ ≤ x j := hi₀ j
     · exact ⟨1, one_pos, fun i ↦ absurd ⟨i⟩ hne⟩
   let c : rad.G.E ⊕ Γ.V → ℚˣ := fun i ↦ match i with
-    | Sum.inl e => if Disjoint e.1 (range cap.emb) then Units.mk0 q hq0.ne' else 1
+    | Sum.inl e => if Disjoint e.val (range cap.emb) then Units.mk0 q hq0.ne' else 1
     | Sum.inr _ => 1
   let y : rad.G.E ⊕ Γ.V → ℝ := fun i ↦ c i • x i
   have hy : LinearIndependent ℚ y := hli.units_smul c
@@ -88,7 +88,7 @@ theorem nonempty_tieBreaker {cap : IsCappedSurface S Shat} {Γ : Painting S}
     rw [hcoe]
     refine mul_pos ?_ (hpos i)
     rcases i with e | v
-    · by_cases h : Disjoint e.1 (range cap.emb)
+    · by_cases h : Disjoint e.val (range cap.emb)
       · simpa [c, h] using hq0
       · simp [c, h]
     · simp [c]
@@ -106,19 +106,19 @@ theorem nonempty_tieBreaker {cap : IsCappedSurface S Shat} {Γ : Painting S}
             cuff_lt_internal := ?_ }⟩
   · intro α β hsum
     have hE : ∑ᶠ e ∈ rad.G.E, (α e : ℝ) * (if h : e ∈ rad.G.E then y (Sum.inl ⟨e, h⟩) else 1) =
-        ∑ e : rad.G.E, (α e.1 : ℝ) * y (Sum.inl e) := by
+        ∑ e : rad.G.E, (α e.val : ℝ) * y (Sum.inl e) := by
       rw [← finsum_subtype_eq_finsum_cond, finsum_eq_sum_of_fintype]
       refine Finset.sum_congr rfl fun e _ ↦ ?_
       simp
     have hV : ∑ᶠ v ∈ Γ.V, (β v : ℝ) * (if h : v ∈ Γ.V then y (Sum.inr ⟨v, h⟩) else 1) =
-        ∑ v : Γ.V, (β v.1 : ℝ) * y (Sum.inr v) := by
+        ∑ v : Γ.V, (β v.val : ℝ) * y (Sum.inr v) := by
       rw [← finsum_subtype_eq_finsum_cond, finsum_eq_sum_of_fintype]
       refine Finset.sum_congr rfl fun e _ ↦ ?_
       simp
     rw [hE, hV] at hsum
     let g : rad.G.E ⊕ Γ.V → ℚ := fun i ↦ match i with
-      | Sum.inl e => α e.1
-      | Sum.inr v => - β v.1
+      | Sum.inl e => α e.val
+      | Sum.inr v => - β v.val
     have hzero : ∑ i, g i • y i = 0 := by
       rw [Fintype.sum_sum_type]
       simp only [g, Rat.smul_def, Rat.cast_neg, neg_mul, Finset.sum_neg_distrib]

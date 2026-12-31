@@ -269,7 +269,7 @@ theorem bands_bessel {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H
     (hnest : ∀ i ≤ T, ∀ j ≤ T, i ≤ j → (Q i).comp (Q j) = Q i) (x : H) :
     ∑ q ∈ Finset.range T, ‖(Q (q + 1) - Q q) x‖ ^ 2 ≤ ‖x‖ ^ 2 := by
   have h := projection_interval_differences_bessel Q T hQ hnest (ι := Fin T)
-    (fun i => (i : ℕ)) (fun i => (i : ℕ) + 1) (fun i => Nat.le_succ _) (fun i => i.2)
+    (fun i => (i : ℕ)) (fun i => (i : ℕ) + 1) (fun i => Nat.le_succ _) (fun i => i.isLt)
     (fun i j hij => by
       rw [Finset.disjoint_left]
       intro n hn hn'
@@ -565,7 +565,7 @@ theorem cellColumnRange_mono_mask (D : ColumnTreeData V) {A₁ A₂ : InheritedC
   unfold cellColumnRange
   refine Submodule.span_mono ?_
   rintro _ ⟨v, rfl⟩
-  exact ⟨⟨v.1, hA v.2⟩, rfl⟩
+  exact ⟨⟨v.val, hA v.property⟩, rfl⟩
 
 /-- The partition column ranges are monotone in the mask labels. -/
 theorem partitionColumnRange_mono_mask (D : ColumnTreeData V) {A₁ A₂ : InheritedColumnMask D}
@@ -573,7 +573,7 @@ theorem partitionColumnRange_mono_mask (D : ColumnTreeData V) {A₁ A₂ : Inher
     partitionColumnRange D A₁ π ≤ partitionColumnRange D A₂ π := by
   unfold partitionColumnRange
   exact iSup_mono fun c => cellColumnRange_mono_mask D (π.subset c.property)
-    (hA c.1 (π.subset c.property))
+    (hA c.val (π.subset c.property))
 
 /-- The depth projections with nested masks are nested. -/
 theorem ColumnDepthFamily.proj_mask_nested (Ψ : ColumnDepthFamily V)
@@ -691,7 +691,7 @@ theorem chainDefectSel_eq_sum_range
         (steps.drop (j + 1)) (helpPre P (steps.take j) xa) := by
   rw [chainDefectSel_eq_sum, ← Fin.sum_univ_eq_sum_range]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [List.getD_eq_getElem _ _ j.2]
+  rw [List.getD_eq_getElem _ _ j.isLt]
   rfl
 
 end DefectRange
@@ -962,8 +962,8 @@ theorem gOutM_rows_blk (l : Fin 4) (s : List (CatCol bf.Vtx)) (mb : bf.MainBudge
         ‖((columnL2Restriction (⋃ I ∈ E, dyadicGridCell A.G I.1 I.2)
           (Finset.measurableSet_biUnion _ fun I _ => dyadicGridCell_measurable A.G I.1 I.2)).comp
           (fp.gOutM l s mb M ls ht - fp.gOutM l s mb M ls hr))
-          (columnL2Restriction (dyadicGridCell Ψ.D.grid Q.1.1 Q.1.2)
-            (dyadicGridCell_measurable Ψ.D.grid Q.1.1 Q.1.2) x)‖ ^ 2 := by
+          (columnL2Restriction (dyadicGridCell Ψ.D.grid Q.val.1 Q.val.2)
+            (dyadicGridCell_measurable Ψ.D.grid Q.val.1 Q.val.2) x)‖ ^ 2 := by
   have hEm : MeasurableSet (⋃ I ∈ E, dyadicGridCell A.G I.1 I.2) :=
     Finset.measurableSet_biUnion _ fun I _ => dyadicGridCell_measurable A.G I.1 I.2
   have hdepth : ∀ Q ∈ (Ψ.partition hr).cells, ∀ h : ℤ, hr ≤ h → h ≤ ht →
@@ -1006,8 +1006,8 @@ theorem main_blkM (s : List (CatCol bf.Vtx)) (mb : bf.MainBudget s)
           (Finset.measurableSet_biUnion _ fun I _ => dyadicGridCell_measurable A.G I.1 I.2)).comp
           (((bf.mainBase fp.Mc s mb).withMask M).proj ht -
             ((bf.mainBase fp.Mc s mb).withMask M).proj hr))
-          (columnL2Restriction (dyadicGridCell A.G Q.1.1 Q.1.2)
-            (dyadicGridCell_measurable A.G Q.1.1 Q.1.2) x)‖ ^ 2 := by
+          (columnL2Restriction (dyadicGridCell A.G Q.val.1 Q.val.2)
+            (dyadicGridCell_measurable A.G Q.val.1 Q.val.2) x)‖ ^ 2 := by
   set Ψ := (bf.mainBase fp.Mc s mb).withMask M
   set Ψ0 := bf.mainBase fp.Mc s mb
   set E := columnL2Restriction (V := bf.RLab fp.Mc s) (⋃ I ∈ Ec, dyadicGridCell A.G I.1 I.2)
@@ -1015,21 +1015,21 @@ theorem main_blkM (s : List (CatCol bf.Vtx)) (mb : bf.MainBudget s)
   have hv := A.restrict_union_vanish' Ec hEc ((Ψ.proj ht - Ψ.proj hr) x)
   rw [ContinuousLinearMap.comp_apply, Ψ0.norm_sq_partition hr _ hv]
   refine Finset.sum_congr rfl fun Q _ => ?_
-  have h1 := Ψ.proj_comm_restrict (h' := hr) (h := ht) hrt Q.2
-  have h2 := Ψ.proj_comm_restrict (h' := hr) (h := hr) le_rfl Q.2
+  have h1 := Ψ.proj_comm_restrict (h' := hr) (h := ht) hrt Q.property
+  have h2 := Ψ.proj_comm_restrict (h' := hr) (h := hr) le_rfl Q.property
   have h3 := columnL2Restriction_comm (V := bf.RLab fp.Mc s)
-    (dyadicGridCell_measurable A.G Q.1.1 Q.1.2)
+    (dyadicGridCell_measurable A.G Q.val.1 Q.val.2)
     (Finset.measurableSet_biUnion Ec fun I _ => dyadicGridCell_measurable A.G I.1 I.2)
   congr 2
   rw [ContinuousLinearMap.comp_apply, sub_apply, sub_apply, map_sub, map_sub]
-  change (columnL2Restriction _ (dyadicGridCell_measurable A.G Q.1.1 Q.1.2)).comp E
-      (Ψ.proj ht x) - (columnL2Restriction _ (dyadicGridCell_measurable A.G Q.1.1 Q.1.2)).comp E
+  change (columnL2Restriction _ (dyadicGridCell_measurable A.G Q.val.1 Q.val.2)).comp E
+      (Ψ.proj ht x) - (columnL2Restriction _ (dyadicGridCell_measurable A.G Q.val.1 Q.val.2)).comp E
       (Ψ.proj hr x) = _
   rw [h3, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
     ← ContinuousLinearMap.comp_apply _ (Ψ.proj ht), ← ContinuousLinearMap.comp_apply _ (Ψ.proj hr)]
-  change E (((columnL2Restriction _ (dyadicGridCell_measurable Ψ.D.grid Q.1.1 Q.1.2)).comp
+  change E (((columnL2Restriction _ (dyadicGridCell_measurable Ψ.D.grid Q.val.1 Q.val.2)).comp
     (Ψ.proj ht)) x) - E (((columnL2Restriction _
-      (dyadicGridCell_measurable Ψ.D.grid Q.1.1 Q.1.2)).comp (Ψ.proj hr)) x) = _
+      (dyadicGridCell_measurable Ψ.D.grid Q.val.1 Q.val.2)).comp (Ψ.proj hr)) x) = _
   rw [← h1, ← h2, ← map_sub]
   rfl
 
@@ -1494,7 +1494,7 @@ depth intervals. -/
 theorem basic_variation_ballP (l : Fin 4) (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (d : bf.Vtx) (mb : bf.MainBudget s)
     (hanc : A.AncClosed) (hne : A.cells.Nonempty) {ι ι' : Type*} [Fintype ι] [Fintype ι']
     (grp : ι → bf.Grp) (hgrp : Function.Injective grp) (k j : ℕ)
     (hPH : fp.bbase j + fp.P ≤ fp.Hmax) (ls : List (ℕ × Bool)) (r t : ι' → ℕ)

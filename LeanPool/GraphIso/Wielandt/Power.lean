@@ -77,7 +77,7 @@ theorem ordProj_dvd_of_not_dvd_div {d M p : ℕ} (hp : p.Prime) (hpM : p ∣ M) 
 points. -/
 theorem exists_pow_support_lt (σ : Perm α) {s : ℕ}
     (h : Fintype.card α ^ Fintype.card α < orderOf σ ^ s) :
-    ∃ m, σ ^ m ≠ 1 ∧ #(σ ^ m).support < s := by
+    ∃ m, σ ^ m ≠ 1 ∧ #(σ ^ m).supportFinset < s := by
   classical
   set n := Fintype.card α
   set M := orderOf σ with hMdef
@@ -131,7 +131,7 @@ theorem exists_pow_support_lt (σ : Perm α) {s : ℕ}
       omega
     · exact Nat.div_lt_self (Nat.pos_of_ne_zero hM) hp.one_lt
   · refine lt_of_le_of_lt (card_le_card fun w hw => ?_) hps
-    rw [mem_support] at hw
+    rw [mem_supportFinset_iff] at hw
     simp only [B, mem_filter, mem_univ, true_and]
     refine ordProj_dvd_of_not_dvd_div hp hpM hM (hℓM w) fun hd => hw ?_
     have := (pow_smul_eq_iff_period_dvd (m := σ) (a := w) (n := M / p)).mpr hd

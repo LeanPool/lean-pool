@@ -184,7 +184,7 @@ private theorem continuous_interpolated_hull_volume {S : Finset E} (hn : S.Nonem
     ext x
     constructor
     · rintro ⟨⟨a, b⟩, rfl⟩
-      exact ⟨_, Set.mem_smul_set.mpr ⟨a, a.2, rfl⟩, _,
+      exact ⟨_, Set.mem_smul_set.mpr ⟨a, a.property, rfl⟩, _,
         Set.mem_smul_set.mpr ⟨-(b : E), by simp, rfl⟩, rfl⟩
     · rintro ⟨_, ⟨a, ha, rfl⟩, _, ⟨b, hb, rfl⟩, rfl⟩
       have hb' : -b ∈ (S : Set E) := hb

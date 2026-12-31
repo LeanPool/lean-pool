@@ -45,7 +45,7 @@ theorem smallSupportIntegerPart_rawSeries
     ((x.toSmallSupportIntegerPart :
       HahnSeries.CardSuppLTField (G := Surrealᵒᵈ) (R := ℝ)
         (κ := Surreal.smallSupportCardinal.{u})) : HahnSeries Surrealᵒᵈ ℝ) =
-      x.1.toFullHahnSeries :=
+      x.val.toFullHahnSeries :=
   Surreal.OmnificInteger.coe_toSmallSupportIntegerPart x
 
 /-- The nondegenerate two-term example survives the public round trip. -/
@@ -68,7 +68,7 @@ theorem signedSmallSupportIntegerPart_rawSeries
     ((x.toSignedSmallSupportIntegerPart :
       HahnSeries.CardSuppLTField (G := Surreal) (R := ℝ)
         (κ := Surreal.smallSupportCardinal.{u})) : HahnSeries Surreal ℝ) =
-      x.1.toSignedFullHahnSeries :=
+      x.val.toSignedFullHahnSeries :=
   Surreal.OmnificInteger.coe_toSignedSmallSupportIntegerPart x
 
 /-- The signed Conway/Hahn correspondence preserves multiplication without an extra premise. -/

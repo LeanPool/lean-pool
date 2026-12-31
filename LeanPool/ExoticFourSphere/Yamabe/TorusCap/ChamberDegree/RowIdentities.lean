@@ -47,7 +47,8 @@ theorem supported_of_flagRow (c : Chamber) {t : TorusAngles} (ht : t ∈ c.cell)
   obtain ⟨hWeak, r⟩ := Prod.ext_iff.mp hu
   obtain ⟨hw, hz⟩ := Prod.ext_iff.mp r
   exact (supported_iff ..).2 ⟨hWeak, ge_of_eq <| lowModeCubic_low_eq_zero ht
-    (TangentialTrace.transverseProjection t _).2 (TangentialTrace.spinorProjection t _).2 hz hw⟩
+    (TangentialTrace.transverseProjection t _).property (TangentialTrace.spinorProjection t
+        _).property hz hw⟩
 
 theorem continuousOn_reject (c : Chamber) :
     ContinuousOn (fun t => reject c t) c.cell := by

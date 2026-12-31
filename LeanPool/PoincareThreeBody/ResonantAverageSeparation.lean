@@ -93,7 +93,7 @@ theorem dense_nondegenerateResonantEccentricities_of_collision_band
       (analyticOnNhd_resonantDisturbingAverage_eccentricity hp hq phaseB)
   have hdense : Dense
       {eccentricity : AdmissibleResonantEccentricity p q |
-        difference eccentricity.1 ≠ 0} := by
+        difference eccentricity.val ≠ 0} := by
     apply dense_nonzero_of_analyticOnNhd
       (isOpen_admissibleResonantEccentricitySet p q)
       (isConnected_admissibleResonantEccentricitySet hnonempty)
@@ -104,7 +104,7 @@ theorem dense_nondegenerateResonantEccentricities_of_collision_band
   apply hdense.mono
   intro eccentricity heccentricity
   apply exists_deriv_resonantDisturbingAverage_ne_zero_of_values_ne
-    hp hq eccentricity.2.1.le eccentricity.2.2.1 eccentricity.2.2.2
+    hp hq eccentricity.property.1.le eccentricity.property.2.1 eccentricity.property.2.2
   exact sub_ne_zero.mp heccentricity
 
 end LeanPool.PoincareThreeBody

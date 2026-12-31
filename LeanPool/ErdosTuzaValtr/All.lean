@@ -29,7 +29,6 @@ public import LeanPool.ErdosTuzaValtr.Lib.List.Lemmas
 public import LeanPool.ErdosTuzaValtr.Lib.List.Default
 public import LeanPool.ErdosTuzaValtr.Lib.List.Defs
 
-import Mathlib.Data.Finset.Attr
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.NormNum.Abs
 import Mathlib.Tactic.NormNum.DivMod

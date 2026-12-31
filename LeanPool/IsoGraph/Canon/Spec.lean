@@ -50,7 +50,7 @@ namespace IsoGraph.Canon
 /-- Read an array of naturals as a function `Fin n → Fin n`, sending out-of-range entries to
 themselves. -/
 def finFn (n : Nat) (a : Array Nat) (i : Fin n) : Fin n :=
-  if h : a[i.1]! < n then ⟨a[i.1]!, h⟩ else i
+  if h : a[i.val]! < n then ⟨a[i.val]!, h⟩ else i
 
 /-- Build a permutation of `Fin n` out of an array and its claimed inverse.
 
@@ -86,7 +86,7 @@ def adjArray (n : Nat) (adj : Fin n → Fin n → Bool) : Array (Array Bool) :=
 /-- Read the entry of an adjacency matrix at `(i, j)`.  Top-level, and meant to be applied to the
 array alone, for the reason above. -/
 def matLookup (n : Nat) (a : Array (Array Bool)) (i j : Fin n) : Bool :=
-  (a.getD i.1 #[]).getD j.1 false
+  (a.getD i.val #[]).getD j.val false
 
 @[simp] theorem matLookup_adjArray (n : Nat) (adj : Fin n → Fin n → Bool) (i j : Fin n) :
     matLookup n (adjArray n adj) i j = adj i j := by
@@ -118,15 +118,15 @@ def canonAdj (n : Nat) (adj : Fin n → Fin n → Bool) : Fin n → Fin n → Bo
 
 /-- `Fin m ≃ Fin n` from `m = n`.  Unlike `Equiv.cast` this has a definitional `val`. -/
 def finEq {m n : Nat} (h : m = n) : Fin m ≃ Fin n where
-  toFun i := ⟨i.1, h ▸ i.2⟩
-  invFun j := ⟨j.1, h ▸ j.2⟩
+  toFun i := ⟨i.val, h ▸ i.isLt⟩
+  invFun j := ⟨j.val, h ▸ j.isLt⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
-@[simp] theorem finEq_val {m n : Nat} (h : m = n) (i : Fin m) : (finEq h i).1 = i.1 := rfl
+@[simp] theorem finEq_val {m n : Nat} (h : m = n) (i : Fin m) : (finEq h i).val = i.val := rfl
 
 @[simp] theorem finEq_symm_val {m n : Nat} (h : m = n) (j : Fin n) :
-    ((finEq h).symm j).1 = j.1 := rfl
+    ((finEq h).symm j).val = j.val := rfl
 
 theorem oracleOfFin_apply {n : Nat} (f : Fin n → Fin n → Bool) {a b : Nat} (ha : a < n)
     (hb : b < n) : oracleOfFin n f a b = f ⟨a, ha⟩ ⟨b, hb⟩ := by
@@ -181,14 +181,14 @@ This is the one place where an index set of the "wrong" size is tolerated, and i
 the canonical form of a graph be stated on `Fin (Fintype.card V)` while being computed from a
 listing whose length is only *provably* that. -/
 def reindex {n : Nat} (M : AdjMatrix n) (m : Nat) : AdjMatrix m :=
-  ⟨fun i j ↦ M.get i.1 j.1⟩
+  ⟨fun i j ↦ M.get i.val j.val⟩
 
 @[simp] theorem reindex_adj {n m : Nat} (M : AdjMatrix n) (i j : Fin m) :
-    (M.reindex m).adj i j = M.get i.1 j.1 := rfl
+    (M.reindex m).adj i j = M.get i.val j.val := rfl
 
 theorem reindex_congr {n k m : Nat} {M : AdjMatrix n} {N : AdjMatrix k}
     (h : ∀ a b, M.get a b = N.get a b) : M.reindex m = N.reindex m :=
-  ext' (funext fun i ↦ funext fun j ↦ h i.1 j.1)
+  ext' (funext fun i ↦ funext fun j ↦ h i.val j.val)
 
 theorem get_comm {n : Nat} {M : AdjMatrix n} (h : ∀ i j, M.adj i j = M.adj j i) (a b : Nat) :
     M.get a b = M.get b a := oracleOfFin_comm h a b
@@ -344,18 +344,18 @@ theorem invArray_apply {m : Nat} {a : Array Nat}
 array read literally. -/
 theorem permOfArrays_val {m : Nat} {a : Array Nat} (h : Canon.IsPerm m fun v => a[v]!)
     (hinv : ∀ i, i < m → (invArray m a)[a[i]!]! = i) (i : Fin m) :
-    (permOfArrays m a (invArray m a) i).1 = a[i.1]! := by
-  have hmaps : ∀ k : Fin m, a[k.1]! < m := fun k => h.maps _ k.2
-  have hfa : ∀ k : Fin m, finFn m a k = ⟨a[k.1]!, hmaps k⟩ := fun k => dite_eq_left (hmaps k)
-  have hb : ∀ k : Fin m, finFn m (invArray m a) ⟨a[k.1]!, hmaps k⟩ = k := by
+    (permOfArrays m a (invArray m a) i).val = a[i.val]! := by
+  have hmaps : ∀ k : Fin m, a[k.val]! < m := fun k => h.maps _ k.isLt
+  have hfa : ∀ k : Fin m, finFn m a k = ⟨a[k.val]!, hmaps k⟩ := fun k => dite_eq_left (hmaps k)
+  have hb : ∀ k : Fin m, finFn m (invArray m a) ⟨a[k.val]!, hmaps k⟩ = k := by
     intro k
-    have hv : (invArray m a)[a[k.1]!]! = k.1 := hinv k.1 k.2
-    have hlt : (invArray m a)[(⟨a[k.1]!, hmaps k⟩ : Fin m).1]! < m := by rw [hv]; exact k.2
+    have hv : (invArray m a)[a[k.val]!]! = k.val := hinv k.val k.isLt
+    have hlt : (invArray m a)[(⟨a[k.val]!, hmaps k⟩ : Fin m).val]! < m := by rw [hv]; exact k.isLt
     exact Fin.ext (by rw [finFn, dite_eq_left hlt]; exact hv)
   have hleft : ∀ k, finFn m (invArray m a) (finFn m a k) = k := fun k => by rw [hfa k]; exact hb k
-  have hinj : Function.Injective fun k : Fin m => (⟨a[k.1]!, hmaps k⟩ : Fin m) := by
+  have hinj : Function.Injective fun k : Fin m => (⟨a[k.val]!, hmaps k⟩ : Fin m) := by
     intro x y hxy
-    exact Fin.ext (h.inj _ x.2 _ y.2 (congrArg Fin.val hxy))
+    exact Fin.ext (h.inj _ x.isLt _ y.isLt (congrArg Fin.val hxy))
   have hright : ∀ k, finFn m a (finFn m (invArray m a) k) = k := by
     intro k
     obtain ⟨l, rfl⟩ := Finite.surjective_of_injective hinj k
@@ -367,13 +367,13 @@ theorem permOfArrays_val {m : Nat} {a : Array Nat} (h : Canon.IsPerm m fun v => 
 
 /-- `σ` as a renaming of plain naturals, fixing everything outside the vertex set. -/
 def natOfPerm (m : Nat) (σ : Equiv.Perm (Fin m)) (v : Nat) : Nat :=
-  if h : v < m then (σ ⟨v, h⟩).1 else v
+  if h : v < m then (σ ⟨v, h⟩).val else v
 
 theorem natOfPerm_lt {m : Nat} (σ : Equiv.Perm (Fin m)) {v : Nat} (hv : v < m) :
-    natOfPerm m σ v = (σ ⟨v, hv⟩).1 := dite_eq_left hv
+    natOfPerm m σ v = (σ ⟨v, hv⟩).val := dite_eq_left hv
 
 theorem natOfPerm_isPerm (m : Nat) (σ : Equiv.Perm (Fin m)) : Canon.IsPerm m (natOfPerm m σ) where
-  maps v hv := by rw [natOfPerm_lt σ hv]; exact (σ ⟨v, hv⟩).2
+  maps v hv := by rw [natOfPerm_lt σ hv]; exact (σ ⟨v, hv⟩).isLt
   inj v hv w hw hvw := by
     rw [natOfPerm_lt σ hv, natOfPerm_lt σ hw] at hvw
     exact congrArg Fin.val (σ.injective (Fin.ext hvw))
@@ -386,7 +386,7 @@ theorem oracleOfFin_relabel (m : Nat) (σ : Equiv.Perm (Fin m)) (adj : Fin m →
   by_cases hv : v < m
   · by_cases hw : w < m
     · rw [oracleOfFin_apply _ hv hw, natOfPerm_lt σ hv, natOfPerm_lt σ hw,
-        oracleOfFin_apply _ (σ ⟨v, hv⟩).2 (σ ⟨w, hw⟩).2, relabel_apply]
+        oracleOfFin_apply _ (σ ⟨v, hv⟩).isLt (σ ⟨w, hw⟩).isLt, relabel_apply]
     · simp [oracleOfFin, natOfPerm, hv, hw]
   · simp [oracleOfFin, natOfPerm, hv]
 
@@ -394,21 +394,21 @@ theorem oracleOfFin_relabel (m : Nat) (σ : Equiv.Perm (Fin m)) (adj : Fin m →
 
 /-- When the labelling is a permutation, `canonPerm` is the labelling array read literally. -/
 theorem canonPerm_val (hA : LabellingIsPerm) (adj : Fin n → Fin n → Bool) (i : Fin n) :
-    (canonPerm n adj i).1 = (labelling n (oracleOfFin n adj))[i.1]! :=
+    (canonPerm n adj i).val = (labelling n (oracleOfFin n adj))[i.val]! :=
   have h := hA n (oracleOfFin n adj)
   permOfArrays_val h.2 (fun k hk => invArray_apply h.2 k hk) i
 
 /-- The canonical form, evaluated: it is the oracle read at the labelling. -/
 theorem canonAdj_eq_oracle (hA : LabellingIsPerm) (adj : Fin n → Fin n → Bool) (i j : Fin n) :
     canonAdj n adj i j
-      = oracleOfFin n adj ((labelling n (oracleOfFin n adj))[i.1]!)
-          ((labelling n (oracleOfFin n adj))[j.1]!) := by
+      = oracleOfFin n adj ((labelling n (oracleOfFin n adj))[i.val]!)
+          ((labelling n (oracleOfFin n adj))[j.val]!) := by
   have h := hA n (oracleOfFin n adj)
-  have hi : canonPerm n adj i = ⟨(labelling n (oracleOfFin n adj))[i.1]!, h.2.maps _ i.2⟩ :=
+  have hi : canonPerm n adj i = ⟨(labelling n (oracleOfFin n adj))[i.val]!, h.2.maps _ i.isLt⟩ :=
     Fin.ext (canonPerm_val hA adj i)
-  have hj : canonPerm n adj j = ⟨(labelling n (oracleOfFin n adj))[j.1]!, h.2.maps _ j.2⟩ :=
+  have hj : canonPerm n adj j = ⟨(labelling n (oracleOfFin n adj))[j.val]!, h.2.maps _ j.isLt⟩ :=
     Fin.ext (canonPerm_val hA adj j)
-  rw [canonAdj_apply, hi, hj, oracleOfFin_apply adj (h.2.maps _ i.2) (h.2.maps _ j.2)]
+  rw [canonAdj_apply, hi, hj, oracleOfFin_apply adj (h.2.maps _ i.isLt) (h.2.maps _ j.isLt)]
 
 /-- **Invariance of the canonical form, from the two array-level statements.**  Nothing else
 about the algorithm enters. -/
@@ -418,7 +418,7 @@ theorem canonAdj_relabel_of (hA : LabellingIsPerm) (hB : LabellingInvariant)
   funext i j
   rw [canonAdj_eq_oracle hA (relabel σ adj) i j, canonAdj_eq_oracle hA adj i j,
     oracleOfFin_relabel n σ adj]
-  exact hB n (oracleOfFin n adj) (natOfPerm n σ) (natOfPerm_isPerm n σ) i.1 i.2 j.1 j.2
+  exact hB n (oracleOfFin n adj) (natOfPerm n σ) (natOfPerm_isPerm n σ) i.val i.isLt j.val j.isLt
 
 /-- **Invariance of the canonical form.**  Renaming the vertices of a graph does not change its
 canonical form, so the canonical form depends only on the isomorphism class of the graph and

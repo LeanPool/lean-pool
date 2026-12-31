@@ -267,7 +267,7 @@ theorem exists_one_hole {Y : Type uu} [TopologicalSpace Y] [T2Space Y] {a b c : 
     (hC : C ∈ cuffs Y) : ∃ i < c, ∃ (φ : Circle ≃ₜ C) (g : ℕ × ℂ → Y),
       Presents (sW (hB a b i ++ rW a b c ((List.range' 0 c).erase i))) g ∧
       SideVal (sW (hB a b i ++ rW a b c ((List.range' 0 c).erase i))) g (rL a b i).1 fun u => (φ
-        (ee u)).1 := by
+        (ee u)).val := by
   obtain ⟨-, f₀, hf₀⟩ := presents_ew a b c
   have hf : Presents (sW (ew a b c)) (e.symm ∘ f₀) := presents_comp hf₀ e.symm
   rw [cuffs_eq_holeC hf] at hC
@@ -294,9 +294,9 @@ theorem exists_two_holes {Y : Type uu} [TopologicalSpace Y] [T2Space Y] {a b c :
       (φ : Circle ≃ₜ C) (φ' : Circle ≃ₜ C') (g : ℕ × ℂ → Y),
       Presents (sW (hB a b j ++ (hB a b i ++ rW a b c (((List.range' 0 c).erase i).erase j)))) g ∧
       SideVal (sW (hB a b j ++ (hB a b i ++ rW a b c (((List.range' 0 c).erase i).erase j)))) g
-        (rL a b i).1 (fun u => (φ (ee u)).1) ∧
+        (rL a b i).1 (fun u => (φ (ee u)).val) ∧
       SideVal (sW (hB a b j ++ (hB a b i ++ rW a b c (((List.range' 0 c).erase i).erase j)))) g
-        (rL a b j).1 (fun u => (φ' (ee u)).1) := by
+        (rL a b j).1 (fun u => (φ' (ee u)).val) := by
   obtain ⟨-, f₀, hf₀⟩ := presents_ew a b c
   have hf : Presents (sW (ew a b c)) (e.symm ∘ f₀) := presents_comp hf₀ e.symm
   rw [cuffs_eq_holeC hf] at hC hC'

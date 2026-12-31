@@ -122,16 +122,16 @@ theorem analyticOriginalSourcePrice_reserved_jet_le (F : ChartedFamily ι h D P 
     (r q : ℕ) (hr : r ≤ Ks) (hq : q ≤ J) :
     ‖(F.identity v u α.1).map‖ *
       (jetSupFam (fun x : F.Index => dom x.1 x.2) r q
-        (fun x => F.slowFlux 1 x.1 x.2 v u α.1 α.2.1.1 α.2.2.1)).toReal ≤
+        (fun x => F.slowFlux 1 x.1 x.2 v u α.1 α.2.1.val α.2.2.1)).toReal ≤
       analyticOriginalSourcePrice F dom Ks J v u α := by
   classical
   have hj : jetSupFam (fun x : F.Index => dom x.1 x.2) r q
-      (fun x => F.slowFlux 1 x.1 x.2 v u α.1 α.2.1.1 α.2.2.1) ≤
+      (fun x => F.slowFlux 1 x.1 x.2 v u α.1 α.2.1.val α.2.2.1) ≤
       ∑ r ∈ Finset.range (Ks + 1), ∑ q ∈ Finset.range (J + 1),
         jetSupFam (fun x : F.Index => dom x.1 x.2) r q
-          (fun x => F.slowFlux 1 x.1 x.2 v u α.1 α.2.1.1 α.2.2.1) := by
+          (fun x => F.slowFlux 1 x.1 x.2 v u α.1 α.2.1.val α.2.2.1) := by
     let jet := fun r q => jetSupFam (fun x : F.Index => dom x.1 x.2) r q
-      (fun x => F.slowFlux 1 x.1 x.2 v u α.1 α.2.1.1 α.2.2.1)
+      (fun x => F.slowFlux 1 x.1 x.2 v u α.1 α.2.1.val α.2.2.1)
     have hi : jet r q ≤ ∑ q ∈ Finset.range (J + 1), jet r q :=
       Finset.single_le_sum (f := jet r) (fun _ _ => bot_le)
         (Finset.mem_range.mpr (Nat.lt_succ_of_le hq))
@@ -357,9 +357,9 @@ def geometryResponseSourceFlux (F : ChartedFamily ι h D P Ctx)
     (Uw : ∀ (_ : Fin (J + 1)) x, ℝ → PlaneHk Set.univ (K x + 1) (h x))
     (j : Fin (J + 1)) (x : ι) (t : ℝ) (z : Vec 2) : PiLp 2 (fun _ : Fin 2 => h x) :=
   (∑ u, ∑ α : OriginalSourceIndex F x u,
-    taylorSlow 0 Ks (fun X => F.flux p c x u α.1 α.2.1.1 α.2.2.1 (s * t) X (z + phase) α.2.2.2)
+    taylorSlow 0 Ks (fun X => F.flux p c x u α.1 α.2.1.val α.2.2.1 (s * t) X (z + phase) α.2.2.2)
       X0 (δ • z) • Weighted.fluxCoordinateInjection α.2.2.2 (F.identity x u α.1).map
-        (planeJetOrder (Uw j u t) (α.2.1.1 - 1) α.2.2.1 z)) +
+        (planeJetOrder (Uw j u t) (α.2.1.val - 1) α.2.2.1 z)) +
   ∑ j' : Fin (J + 1), if j.val = j'.val + 1 then
     WithLp.toLp 2 (fun k : Fin 2 => ∑ l : Fin 2, metricTaylor 1 Ks G t 0 z k l •
       (Uw j' x t).toFunction.jet ⟨⟨1, by omega⟩, fun _ : Fin 1 => l⟩ z) else 0
@@ -395,9 +395,9 @@ theorem originalPair_native_flux_exists (F : ChartedFamily ι h D P Ctx)
       MemLp V 2 (volume.restrict (Set.Icc a b)) ∧
       (∀ᵐ t ∂volume.restrict (Set.Icc a b), planeValue (V t) =ᵐ[volume]
         (fun z => ∑ α : OriginalSourceIndex F v u,
-          F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) (X0 + (e / E) • z) (z + φ) α.2.2.2 •
+          F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) (X0 + (e / E) • z) (z + φ) α.2.2.2 •
             Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-              (planeJetOrder (U t) (α.2.1.1 - 1) α.2.2.1 z))) ∧
+              (planeJetOrder (U t) (α.2.1.val - 1) α.2.2.1 z))) ∧
       (∀ᵐ t ∂volume.restrict (Set.Icc a b), ∀ᵐ z ∂volume,
         planeFactorialDensity (ρ / e) (V t) z ≤
           (∑ α : OriginalSourceIndex F v u,
@@ -406,7 +406,7 @@ theorem originalPair_native_flux_exists (F : ChartedFamily ι h D P Ctx)
   classical
   have hex (α : OriginalSourceIndex F v u) := originalConstituent_native_flux_exists_all
     F π hπ K Kmax hK hdesc dom ν e E ρ hν he hE hρ C J b₀ henv hmeas
-      v u α.1 α.2.1.1 α.2.1.2 α.2.2.1 p c s a b ϖ hs hϖ X0 φ α.2.2.2 hwindow U hU
+      v u α.1 α.2.1.val α.2.1.property α.2.2.1 p c s a b ϖ hs hϖ X0 φ α.2.2.2 hwindow U hU
   choose V hV hvalue hdensity using hex
   refine ⟨fun t => ∑ α, V α t, ?_, ?_, ?_⟩
   · exact memLp_finsetSum (ε' := PlaneHk Set.univ (K v) (PiLp 2 (fun _ : Fin 2 => h v)))
@@ -415,9 +415,9 @@ theorem originalPair_native_flux_exists (F : ChartedFamily ι h D P Ctx)
     have hv := planeJetOrder_finite_sum_ae (Nat.zero_le (K v)) (fun α => V α t)
       (fun i : Fin 0 => Fin.elim0 i)
     have hh : ∀ᵐ z ∂volume, ∀ α, planeValue (V α t) z =
-        F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) (X0 + (e / E) • z) (z + φ) α.2.2.2 •
+        F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) (X0 + (e / E) • z) (z + φ) α.2.2.2 •
           Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-            (planeJetOrder (U t) (α.2.1.1 - 1) α.2.2.1 z) := ae_all_iff.mpr ht
+            (planeJetOrder (U t) (α.2.1.val - 1) α.2.2.1 z) := ae_all_iff.mpr ht
     filter_upwards [hv, hh] with z hz hzs
     exact hz.trans (Finset.sum_congr rfl (fun α _ => hzs α))
   · filter_upwards [ae_all_iff.mpr hdensity] with t ht
@@ -568,21 +568,21 @@ theorem analyticOriginalSource_reserved_jet_ae_bound (F : ChartedFamily ι h D P
     ∀ᵐ t ∂volume, ∀ X, (t, X) ∈ dom p c → ∀ z,
       ‖(F.identity v u α.1).map‖ *
         ‖iteratedFDeriv ℝ r (fun Y => iteratedFDeriv ℝ q
-          (F.slowFlux 1 p c v u α.1 α.2.1.1 α.2.2.1 t Y) z) X‖ ≤
+          (F.slowFlux 1 p c v u α.1 α.2.1.val α.2.2.1 t Y) z) X‖ ≤
         analyticOriginalSourcePrice F dom Ks J v u α := by
   by_cases hz : (F.identity v u α.1).map = 0
   · exact Filter.Eventually.of_forall (fun _ _ _ _ => by
       rw [hz, norm_zero, zero_mul]
       exact ENNReal.toReal_nonneg)
   have hf := Weighted.analyticEnvelope_reserved_jet_ne_top F π hπ dom Ks J b henv v u α.1 hz
-    α.2.1.1 α.2.1.2 α.2.2.1 r q hr hq
-  have hp : jetSupOn (dom p c) r q (F.slowFlux 1 p c v u α.1 α.2.1.1 α.2.2.1) ≤
+    α.2.1.val α.2.1.property α.2.2.1 r q hr hq
+  have hp : jetSupOn (dom p c) r q (F.slowFlux 1 p c v u α.1 α.2.1.val α.2.2.1) ≤
       jetSupFam (fun x : F.Index => dom x.1 x.2) r q
-        (fun x => F.slowFlux 1 x.1 x.2 v u α.1 α.2.1.1 α.2.2.1) :=
+        (fun x => F.slowFlux 1 x.1 x.2 v u α.1 α.2.1.val α.2.2.1) :=
     le_iSup (fun x : F.Index => jetSupOn (dom x.1 x.2) r q
-      (F.slowFlux 1 x.1 x.2 v u α.1 α.2.1.1 α.2.2.1)) ⟨p, c⟩
+      (F.slowFlux 1 x.1 x.2 v u α.1 α.2.1.val α.2.2.1)) ⟨p, c⟩
   have hj := Weighted.jetSupOn_ae_norm_bound (dom p c) r q
-    (F.slowFlux 1 p c v u α.1 α.2.1.1 α.2.2.1) (ne_top_of_le_ne_top hf hp)
+    (F.slowFlux 1 p c v u α.1 α.2.1.val α.2.2.1) (ne_top_of_le_ne_top hf hp)
   have hm := ENNReal.toReal_mono hf hp
   have hprice := analyticOriginalSourcePrice_reserved_jet_le F π hπ dom Ks J b henv v u α r q hr hq
   filter_upwards [hj] with t ht
@@ -611,13 +611,13 @@ theorem originalCellSource_eval_order_flux (F : ChartedFamily ι h D P Ctx) (K :
     (ev : (Vec 2 → ℝ) → Vec 2 → ℝ) (s t : ℝ) (φ z : Vec 2) (U : PlaneHk Set.univ (K u + 1) (h u)) :
     (∑ d : admissibleOrders K D v u,
       slowEvalCoefficient ev
-        (F.cellFiber s φ p c v u ⟨d.1, (Finset.mem_filter.mp d.2).1⟩) t z
-        (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) =>
-          planeJetOrder U (d.1 - 1) word z))) =
+        (F.cellFiber s φ p c v u ⟨d.val, (Finset.mem_filter.mp d.property).1⟩) t z
+        (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
+          planeJetOrder U (d.val - 1) word z))) =
       ∑ α : OriginalSourceIndex F v u,
-        ev (fun X => F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) X (z + φ) α.2.2.2) z •
+        ev (fun X => F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) X (z + φ) α.2.2.2) z •
           Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-            (planeJetOrder U (α.2.1.1 - 1) α.2.2.1 z) := by
+            (planeJetOrder U (α.2.1.val - 1) α.2.2.1 z) := by
   classical
   let f := fun (γ : F.Γ v u) (d : ℕ) => ∑ w : DerivativeWord2 (d - 1), ∑ k : Fin 2,
     ev (fun X => F.flux p c v u γ d w (s * t) X (z + φ) k) z •
@@ -626,7 +626,7 @@ theorem originalCellSource_eval_order_flux (F : ChartedFamily ι h D P Ctx) (K :
   unfold admissibleOrders at hh ⊢
   simp_rw [originalCellFiber_slowFlux_expansion]
   change (∑ d : admissibleOrders K D v u, ∑ γ : F.Γ v u,
-    if d.1 ≤ (F.identity v u γ).maxOrder then f γ d.1 else 0) = _
+    if d.val ≤ (F.identity v u γ).maxOrder then f γ d.val else 0) = _
   refine hh.trans ?_
   simp only [Fintype.sum_sigma, Fintype.sum_prod_type]
   apply Finset.sum_congr rfl
@@ -649,13 +649,13 @@ theorem originalCellSource_order_flux (F : ChartedFamily ι h D P Ctx) (K : ι �
     (s δ t : ℝ) (X0 φ z : Vec 2) (U : PlaneHk Set.univ (K u + 1) (h u)) :
     (∑ d : admissibleOrders K D v u,
       slowEvalCoefficient (fun f z => f (X0 + δ • z))
-        (F.cellFiber s φ p c v u ⟨d.1, (Finset.mem_filter.mp d.2).1⟩) t z
-        (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) =>
-          planeJetOrder U (d.1 - 1) word z))) =
+        (F.cellFiber s φ p c v u ⟨d.val, (Finset.mem_filter.mp d.property).1⟩) t z
+        (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
+          planeJetOrder U (d.val - 1) word z))) =
       ∑ α : OriginalSourceIndex F v u,
-        F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) (X0 + δ • z) (z + φ) α.2.2.2 •
+        F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) (X0 + δ • z) (z + φ) α.2.2.2 •
           Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-            (planeJetOrder U (α.2.1.1 - 1) α.2.2.1 z) := by
+            (planeJetOrder U (α.2.1.val - 1) α.2.2.1 z) := by
   classical
   let f := fun (γ : F.Γ v u) (d : ℕ) => ∑ w : DerivativeWord2 (d - 1), ∑ k : Fin 2,
     F.flux p c v u γ d w (s * t) (X0 + δ • z) (z + φ) k •
@@ -664,7 +664,7 @@ theorem originalCellSource_order_flux (F : ChartedFamily ι h D P Ctx) (K : ι �
   unfold admissibleOrders at hh ⊢
   simp_rw [originalCellFiber_slowFlux_expansion]
   change (∑ d : admissibleOrders K D v u, ∑ γ : F.Γ v u,
-    if d.1 ≤ (F.identity v u γ).maxOrder then f γ d.1 else 0) = _
+    if d.val ≤ (F.identity v u γ).maxOrder then f γ d.val else 0) = _
   refine hh.trans ?_
   simp only [Fintype.sum_sigma, Fintype.sum_prod_type]
   apply Finset.sum_congr rfl
@@ -691,20 +691,20 @@ theorem analyticOriginalSource_scalar_mixed_ae_price (F : ChartedFamily ι h D P
     ∀ᵐ t ∂volume, (∀ Y : Vec 2, (t, Y) ∈ dom p c) → ∀ φ k X z,
       ‖(F.identity v u α.1).map‖ *
         ‖iteratedFDeriv ℝ r (fun Y => iteratedFDeriv ℝ q
-          (fun y => F.flux p c v u α.1 α.2.1.1 α.2.2.1 t Y (y + φ) k) z) X‖ ≤
+          (fun y => F.flux p c v u α.1 α.2.1.val α.2.2.1 t Y (y + φ) k) z) X‖ ≤
       analyticOriginalSourcePrice F dom Ks J v u α := by
   filter_upwards [analyticOriginalSource_reserved_jet_ae_bound F π hπ dom Ks J b henv
     v u α p c r q hr hq] with t ht
   intro hdom φ k X z
   have hf := molecular_joint_contDiff F dom 1 one_ne_zero (fun _ => Ks + J)
-    henv.1 p c t hdom v u α.1 α.2.1.1 α.2.2.1
-  have hbox : IsBoxSmooth r q (F.flux p c v u α.1 α.2.1.1 α.2.2.1 t) :=
+    henv.1 p c t hdom v u α.1 α.2.1.val α.2.2.1
+  have hbox : IsBoxSmooth r q (F.flux p c v u α.1 α.2.1.val α.2.2.1 t) :=
     Weighted.isBoxSmooth_of_joint_contDiff r q _ (hf.of_le (by exact_mod_cast (by omega : r + q ≤
       Ks + J)))
   have hh := mul_le_mul_of_nonneg_left
     (mixedJet_fast_shift_coordinate_norm_le _ hbox φ k X z) (norm_nonneg (F.identity v u α.1).map)
-  have he : F.slowFlux 1 p c v u α.1 α.2.1.1 α.2.2.1 =
-      F.flux p c v u α.1 α.2.1.1 α.2.2.1 := by
+  have he : F.slowFlux 1 p c v u α.1 α.2.1.val α.2.2.1 =
+      F.flux p c v u α.1 α.2.1.val α.2.2.1 := by
     funext τ Y y
     simp only [ChartedFamily.slowFlux, inv_one, one_smul]
   have hb := ht X (hdom X) (z + φ)

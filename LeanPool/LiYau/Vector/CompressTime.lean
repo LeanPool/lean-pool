@@ -28,7 +28,7 @@ local notation "K₀" => (ContinuousLinearMap.const ℝ (M:=E) Window)
 /-- Scale time in the unit interval by the prescribed nonnegative factor. -/
 def compress (a : Window) : C(Window,Window) :=
   ⟨fun s => clamp (a.val * s.val),clamp_continuous.comp
-    (continuous_const.mul continuous_subtype_val)⟩
+    (continuous_const.mul continuous_subtypeVal)⟩
 
 theorem compress_val (a s : Window) : (compress a s).val = a.val * s.val := by
   have b : a.val * s.val ∈ Window := by

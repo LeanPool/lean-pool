@@ -41,6 +41,6 @@ theorem iterate_constant_matrix_divergence
     vecDiv (fun y => A.mulVec (spaceGrad u y)) x =
       ∑ j : Fin 2, ∑ k : Fin 2, A j k * spaceGrad (fun y => spaceGrad u y k) x j := by
   have ht := iterate_matrix_forcing_formula (A := fun _ => A) contDiff_const hu x
-  simpa only [spaceGrad, fderiv_fun_const, Pi.zero_apply, zero_apply, zero_mul, zero_add] using ht
+  simpa only [spaceGrad, fderiv_fun_const, zero_apply, zero_mul, zero_add] using ht
 
 end AVenhance.Infra.Section4

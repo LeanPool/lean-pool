@@ -47,8 +47,9 @@ theorem memLp_top_comp_partialHomeomorph
     (hE : ContDiff ℝ 1 E) (hSymm : ContDiff ℝ 1 E.symm)
     {f : ℝ^n → F} (hf : MemLp f ∞ (domainMeasure n E.target)) :
     MemLp (fun x ↦ f (E x)) ∞ (domainMeasure n E.source) :=
-  (eLpNorm_comp_partialHomeomorph_top_le hE hSymm hf.aestronglyMeasurable).trans_lt
-    hf.eLpNorm_lt_top
+  (memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero).2
+    ((eLpNorm_comp_partialHomeomorph_top_le hE hSymm hf.aestronglyMeasurable).trans_lt
+      hf.eLpNorm_lt_top)
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
@@ -111,8 +112,9 @@ theorem memLp_comp_partialHomeomorph_on_bounded_chart
     (hTarget : Bornology.IsBounded E.target)
     {f : ℝ^n → F} (hf : MemLp f p (domainMeasure n E.target)) :
     MemLp (fun x ↦ f (E x)) p (domainMeasure n E.source) :=
-  (eLpNorm_comp_partialHomeomorph_le hE hSymm hTarget hf.aestronglyMeasurable).trans_lt
-    (ENNReal.mul_lt_top (boundedPullbackBound_ne_top hE hSymm hTarget).lt_top
-      hf.eLpNorm_lt_top)
+  (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le (Fact.out : 1 ≤ p))).2
+    ((eLpNorm_comp_partialHomeomorph_le hE hSymm hTarget hf.aestronglyMeasurable).trans_lt
+      (ENNReal.mul_lt_top (boundedPullbackBound_ne_top hE hSymm hTarget).lt_top
+        hf.eLpNorm_lt_top))
 
 end SobolevSpace.WeakChangeOfVariables

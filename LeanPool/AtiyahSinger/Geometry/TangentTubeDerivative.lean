@@ -165,8 +165,7 @@ private theorem normalized_double_det {E Q F : Type}
       ext i j
       cases i <;> cases j <;>
         simp [LinearMap.toMatrix_apply, Module.Basis.prod_apply, Module.Basis.prod_repr_inl,
-          Module.Basis.prod_repr_inr, Matrix.fromBlocks, Matrix.one_apply, Finsupp.single_apply,
-          eq_comm]
+          Module.Basis.prod_repr_inr, Matrix.fromBlocks, Matrix.one_apply, Finsupp.single_apply]
     rw [← LinearMap.det_toMatrix (a.prod b), hm, Matrix.det_fromBlocks_zero₂₁]
     simp
   have hU : LinearMap.det U = 1 := detShear T
@@ -248,7 +247,7 @@ private theorem native_tube_derivative {E F M N : Type}
     rw [t.symm_apply_eq_mk_continuousLinearEquivAt_symm (R := ℝ) _ hu, map_zero]
   -- The actual tube is smooth on its original quotient bundle, before any metric frame change.
   have hT : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ, G)) 𝓘(ℝ, F) ∞ (T.totalMap f hf) :=
-    contMDiff_subtype_val.comp T.diffeomorph.contMDiff
+    contMDiff_subtypeVal.comp T.diffeomorph.contMDiff
   have hzero (y : M) : T.totalMap f hf ⟨y, 0⟩ = f y := T.map_zero y
   have hC : ContDiffAt ℝ ∞ C (a, 0) := by
     have h := (contMDiffAt_iff.mp (hT z)).2
@@ -406,8 +405,7 @@ private theorem native_tangent_differentials {E M : Type}
     convert! ((hasFDerivAt_const (chartAt E z.proj z.proj) (0 : E)).prodMk
       ((hasFDerivAt_const (show E from z.snd) (0 : E)).add (hasFDerivAt_id (0 : E)))).fderiv using 1
     · ext w <;> simp
-    · infer_instance
-    · infer_instance
+    all_goals infer_instance
   have vertical_formulaM (z : TangentBundle 𝓘(ℝ, E) M) :
       tangentVerticalLift E M z = ContinuousLinearMap.inr ℝ E E := by
     let e := (trivializationAt E (TangentSpace 𝓘(ℝ, E)) z.proj).continuousLinearEquivAt

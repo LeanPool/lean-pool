@@ -58,8 +58,8 @@ instance : Nonempty FramedSurface :=
 instance nonempty_towerStage (m : StageType) : Nonempty (TowerStage m) := by
  obtain ⟨t, h, _⟩ := empty_framedSurface (DiffeoOn.id _)
  have no :∀ p ∈ t.sites.sites, False := by simp[h]
- refine ⟨⟨t, fun i => (no _ i.1.2).elim, fun _ => t, fun _ _ _ => h,
-    fun _ p => (no _ p.2).elim, by simp [h], by simp [h]⟩⟩
+ refine ⟨⟨t, fun i => (no _ i.1.property).elim, fun _ => t, fun _ _ _ => h,
+    fun _ p => (no _ p.property).elim, by simp [h], by simp [h]⟩⟩
 end TowerStage
 
 variable {f : modelSphere → complexTwoSpace} {U : Set complexTwoSpace} {C : HandleSites} {g
@@ -117,7 +117,7 @@ lemma exists_towerStage (b : EmbeddedCaps f U g d) (m : StageType)
    fun _ m => (pp e i).2.2 ▸ m.1
  have fxi (e : m =.partiallyCapped) (p : t.sites.sites) : SameBoundaryGerm (ca p.val
    .first).attachingBoundary.chart (t.outgoingBoundary (p,.first)).chart :=
-   (pp e p.2).2.1
+   (pp e p.property).2.1
  refine ⟨⟨t, fun i => one _ _, fun p => ca p .first, fun e _ i => (pp e i).1,
    fxi, fun e _ i _ j w => (b.disjointCaps i j w).mono (kk e i) (kk e j),?_
    ⟩, (q.trans s.boundary).symm,?_⟩

@@ -96,7 +96,7 @@ theorem trunc_spec (junk : CycEntry I d) (s : ℝ≥0) (ρ : CycRec I d) :
         simp only [hS, mem_ofPred_eq, mem_image, Finset.coe_filter, Finset.mem_univ, true_and]
         constructor
         · rintro ⟨hk, hc⟩; exact ⟨⟨k, hk⟩, hc, rfl⟩
-        · rintro ⟨i, hc, rfl⟩; exact ⟨i.2, hc⟩
+        · rintro ⟨i, hc, rfl⟩; exact ⟨i.isLt, hc⟩
       rw [this, Set.ncard_image_of_injective _ Fin.val_injective, Set.ncard_coe_finset]
     have hiff := (nat_downward (ρ.surv s) (CycRec.surv_downward s ρ)).1 hfin
     have hnum : (CycRec.trunc s ρ).num = (m0 : ℕ∞) := by

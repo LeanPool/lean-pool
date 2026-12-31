@@ -63,7 +63,7 @@ theorem isClosed_basePiece (n : ℕ) : IsClosed (basePiece D p n) :=
 def baseCoordinate (n : ℕ) : C(basePiece D p n, ℝ) :=
   (D.coordinate n).comp
     ⟨fun z ↦ ⟨projection p z.val, z.property.2⟩,
-      ((projection p).continuous.comp continuous_subtype_val).subtype_mk _⟩
+      ((projection p).continuous.comp continuous_subtypeVal).subtype_mk _⟩
 
 omit [CompactSpace X] in
 /-- The lifted coordinate is injective. -/
@@ -87,7 +87,7 @@ def linearCover : CountableLinearCover (Space p) where
     · exact ⟨0, hx⟩
   coordinate
     | 0 => ⟨fun z ↦ (height p z.val : ℝ),
-        continuous_subtype_val.comp ((height p).continuous.comp continuous_subtype_val)⟩
+        continuous_subtypeVal.comp ((height p).continuous.comp continuous_subtypeVal)⟩
     | n + 1 => baseCoordinate D p n
   injective
     | 0 => by

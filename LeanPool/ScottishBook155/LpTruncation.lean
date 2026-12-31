@@ -99,7 +99,7 @@ theorem lpTruncation_tendsto {ι : Type u} (f : ℓ^1(ι, ℝ)) :
 /-- Restrict an l-one vector to an arbitrary set of coordinates. -/
 noncomputable def lpSetTruncation {ι : Type u} (A : Set ι) (f : ℓ^1(ι, ℝ)) :
     ℓ^1(ι, ℝ) :=
-  ⟨A.indicator f, f.2.mono' fun i => by
+  ⟨A.indicator f, f.memℓp'.mono' fun i => by
     by_cases hi : i ∈ A <;> simp [Set.indicator, hi]⟩
 
 @[simp]
@@ -250,7 +250,7 @@ lemma eq_of_eventually_l1ExtensionSetTruncation_eq
         (l1ExtensionSetTruncation (sets a) y).fst :=
       congrArg (fun z : L1ExtensionSpace M ι => z.fst) ha
     simpa using ha'
-  · apply Subtype.ext
+  · apply lp.ext
     funext i
     obtain ⟨a, ha, hai⟩ := (hxy.and (hcover i)).exists
     have hsnd := congrArg WithLp.snd ha

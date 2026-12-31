@@ -78,23 +78,23 @@ theorem measure_oriented_exit_term_le {S A : Finset (Vertex 1)} {v x y : Vertex 
   have h1 := dependsOn_orientedClusterIn_eq hv A
   have h2 := dependsOn_isOpenEdge (G := latticeGraph 1) s(x, y)
   have h3 := dependsOn_exists_orientedConnected (edgesWithin (A : Set (Vertex 1))ᶜ) y W
-  have hd12 : Disjoint {e : Edge 1 | e.1 ∈ orientedClusterEdges S A}
-      {f : Edge 1 | f.1 = s(x, y)} := by
+  have hd12 : Disjoint {e : Edge 1 | e.val ∈ orientedClusterEdges S A}
+      {f : Edge 1 | f.val = s(x, y)} := by
     rw [Set.disjoint_left]
     intro e he he'
-    have he1 : e.1 ∈ edgesWithin (S : Set (Vertex 1)) := he.1
-    have he2 : e.1 = s(x, y) := he'
+    have he1 : e.val ∈ edgesWithin (S : Set (Vertex 1)) := he.1
+    have he2 : e.val = s(x, y) := he'
     rw [he2] at he1
     exact hy (mk_mem_edgesWithin.1 he1).2
   have hd3 : Disjoint
-      ({e : Edge 1 | e.1 ∈ orientedClusterEdges S A} ∪ {f : Edge 1 | f.1 = s(x, y)})
-      {e : Edge 1 | e.1 ∈ edgesWithin (A : Set (Vertex 1))ᶜ} := by
+      ({e : Edge 1 | e.val ∈ orientedClusterEdges S A} ∪ {f : Edge 1 | f.val = s(x, y)})
+      {e : Edge 1 | e.val ∈ edgesWithin (A : Set (Vertex 1))ᶜ} := by
     rw [Set.disjoint_left]
     intro e he he3
-    have he3' : ∀ z ∈ e.1, z ∉ (A : Set (Vertex 1)) := he3
+    have he3' : ∀ z ∈ e.val, z ∉ (A : Set (Vertex 1)) := he3
     rcases he with ⟨-, z, hz, hzA⟩ | he
     · exact he3' z hz hzA
-    · have he2 : e.1 = s(x, y) := he
+    · have he2 : e.val = s(x, y) := he
       exact he3' x (he2 ▸ Sym2.mem_mk_left x y) hx
   rw [measure_inter_eq_mul_of_dependsOn
       ((measurableSet_orientedClusterIn_eq S v A).inter (measurableSet_isOpenEdge _))
@@ -183,7 +183,7 @@ theorem ofReal_orientedPhi (p : unitInterval) (v : Vertex 1) (S : Finset (Vertex
       ENNReal.ofReal p *
         percolation (latticeGraph 1) p {ω | OrientedConnected ω (edgesWithin (S : Set (Vertex 1))) v
         x} := by
-  rw [orientedPhi, ENNReal.ofReal_mul p.2.1,
+  rw [orientedPhi, ENNReal.ofReal_mul p.property.1,
     ENNReal.ofReal_sum_of_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => ENNReal.toReal_nonneg,
     Finset.mul_sum]
   refine Finset.sum_congr rfl fun x _ => ?_
@@ -213,7 +213,7 @@ theorem measure_exists_orientedConnected_le_orientedPhi {S : Finset (Vertex 1)} 
   exact mul_le_mul' le_rfl (ha x hx y hys hyS)
 
 private theorem finite_oriented_edgesWithin (S : Finset (Vertex 1)) :
-    {e : Edge 1 | e.1 ∈ edgesWithin (S : Set (Vertex 1))}.Finite := by
+    {e : Edge 1 | e.val ∈ edgesWithin (S : Set (Vertex 1))}.Finite := by
   have hS : (⋃ x ∈ (S : Set (Vertex 1)), (latticeGraph 1).incidenceSet x).Finite :=
     S.finite_toSet.biUnion fun x _ => ((latticeGraph 1).incidenceSet x).toFinite
   refine (hS.preimage Subtype.val_injective.injOn).subset ?_
@@ -241,7 +241,7 @@ theorem monotone_orientedPhi (v : Vertex 1) (S : Finset (Vertex 1)) :
   intro p q hpq
   unfold orientedPhi
   refine mul_le_mul hpq (Finset.sum_le_sum fun x _ => Finset.sum_le_sum fun _ _ => ?_)
-    (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => ENNReal.toReal_nonneg) q.2.1
+    (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => ENNReal.toReal_nonneg) q.property.1
   exact ENNReal.toReal_mono (measure_ne_top _ _)
     (monotone_percolation_orientedConnected_edgesWithin S v x hpq)
 

@@ -155,7 +155,7 @@ variable [NeZero p] {R : Frame F x₀ K n} {U : Set ℂ} {h : ZMod p → ℝ} {P
 `F^[n]`.
 -/
 structure TCov (R : Frame F x₀ K n) (U : Set ℂ) (m : ℕ) (Y : R.Disk) (G : ℂ → ℂ) (h' : ℝ) :
-    Prop extends ACov (F^[n] ⁻¹' U) (Tn F K m) (Y.1.2 ∩ Tn F K m) G h' where
+    Prop extends ACov (F^[n] ⁻¹' U) (Tn F K m) (Y.val.2 ∩ Tn F K m) G h' where
   hol : DifferentiableOn ℂ (fun z => F^[n] (G z)) (S h')
 
 /--
@@ -171,16 +171,16 @@ variable {hn : (n : ZMod p) = 0} {t₀ η t : ℝ} (T : Strips R U h P)
 
 omit [NeZero p] in
 lemma hole_sub {m : ℕ} (hm : m ≤ n) {Y : R.Disk} (hY : Y ∈ Ct R m) :
-    Y.1.2 ∩ Tn F K n ⊆ Y.1.2 ∩ Tn F K m := fun z hz =>
+    Y.val.2 ∩ Tn F K n ⊆ Y.val.2 ∩ Tn F K m := fun z hz =>
   ⟨hz.1, by rw [← Hole_Ct R hm]; exact ⟨hz.2, mem_iUnion₂.2 ⟨Y, hY, hz.1⟩⟩⟩
 
 include T H
 
 omit [NeZero p] H in
 lemma Q_maps {m : ℕ} (hm : m ≤ n) (Y : R.Disk) :
-    MapsTo (Cv.Q Y) (S (h Y.1.1)) (F^[n] ⁻¹' U \ Tn F K m) := fun z hz =>
+    MapsTo (Cv.Q Y) (S (h Y.val.1)) (F^[n] ⁻¹' U \ Tn F K m) := fun z hz =>
   by
-  obtain ⟨h1, -⟩ := (T.cov Y.1.1).cover
+  obtain ⟨h1, -⟩ := (T.cov Y.val.1).cover
   have h2 := h1 hz
   rw [← Cv.g_Q Y z hz] at h2
   exact ⟨h2.1, fun h3 => h2.2 (Tn_mono R hm h3)⟩
@@ -191,34 +191,35 @@ include hm hY C
 
 omit [NeZero p] in
 /-- **The inclusion lifts to the annular covers at `Y`.** -/
-theorem exists_lowMap : ∃ X, LowMap (Cv.Q Y) (h Y.1.1) G h' X := by
+theorem exists_lowMap : ∃ X, LowMap (Cv.Q Y) (h Y.val.1) G h' X := by
   classical
   have hp := C.pos
   obtain ⟨t1, t2, t3⟩ := two_t H
-  have QL : ∀ O, IsOpen O → Y.1.2 ∩ Tn F K m ⊆ O → ∃ ε > 0, ε ≤ 2 * t ∧ ∀ z ∈ S ε, Cv.Q Y z ∈ O :=
+  have QL : ∀ O, IsOpen O → Y.val.2 ∩ Tn F K m ⊆ O → ∃ ε > 0, ε ≤ 2 * t ∧ ∀ z ∈ S ε, Cv.Q Y z ∈ O :=
       fun O hO hB => by
     obtain ⟨ε, h1, h2⟩ := Q_low T H Cv hO ((hole_sub hm hY).trans hB)
     exact ⟨min ε (2 * t), lt_min h1 t1, min_le_right _ _, fun z hz => h2 z ⟨hz.1,
         hz.2.trans_le (min_le_right _ _)⟩ (hz.2.trans_le (min_le_left _ _))⟩
-  have hs : ∀ {ε : ℝ}, ε ≤ 2 * t → S ε ⊆ S (h Y.1.1) := fun h => S_mono (h.trans (t3 _).le)
+  have hs : ∀ {ε : ℝ}, ε ≤ 2 * t → S ε ⊆ S (h Y.val.1) := fun h => S_mono (h.trans (t3 _).le)
   obtain ⟨O, o1, o2, o3⟩ := C.gap (r₀ := h' / 2) (r := h' / 2) (by linarith) (by linarith)
   obtain ⟨O', o1', o2', o3'⟩ := C.onto (h' / 2) (by linarith)
   obtain ⟨ε, e1, e2, e3⟩ := QL (O ∩ O') (o1.inter o1') (subset_inter (inter_subset_right.trans o2)
       o2')
   have hz₀ : ((ε / 2 : ℝ) : ℂ) * I ∈ S ε := by constructor <;> simp <;> linarith
   obtain ⟨w, w1, w2, w3⟩ := o3' _ (e3 _ hz₀).2 (Q_maps T Cv hm Y (hs e2 hz₀))
-  have : ContractibleSpace (S (h Y.1.1)) := (Strips.convex_S _).contractibleSpace ⟨_, hs e2 hz₀⟩
-  have : LocallyPathConnectedSpace (S (h Y.1.1)) := (isOpen_S _).locallyPathConnectedSpace
-  obtain ⟨g, g1, g2, g3, g4⟩ := C.lift_sc (f := fun u : S (h Y.1.1) => Cv.Q Y u) (Cv.cont
-      Y).domRestrict (fun u => Q_maps T Cv hm Y u.2) ⟨_, hs e2 hz₀⟩ w1 w3
-  have e : ∀ u (hu : u ∈ S (h Y.1.1)), (if hu : u ∈ S (h Y.1.1) then g ⟨u, hu⟩ else 0) = g ⟨u, hu⟩
+  have : ContractibleSpace (S (h Y.val.1)) := (Strips.convex_S _).contractibleSpace ⟨_, hs e2 hz₀⟩
+  have : LocallyPathConnectedSpace (S (h Y.val.1)) := (isOpen_S _).locallyPathConnectedSpace
+  obtain ⟨g, g1, g2, g3, g4⟩ := C.lift_sc (f := fun u : S (h Y.val.1) => Cv.Q Y u) (Cv.cont
+      Y).domRestrict (fun u => Q_maps T Cv hm Y u.property) ⟨_, hs e2 hz₀⟩ w1 w3
+  have e : ∀ u (hu : u ∈ S (h Y.val.1)), (if hu : u ∈ S (h Y.val.1) then g ⟨u, hu⟩ else 0) = g ⟨u,
+      hu⟩
       := fun u hu => dite_eq_left hu
-  obtain ⟨X, hX⟩ : ∃ X : ℂ → ℂ, X = fun u => if hu : u ∈ S (h Y.1.1) then g ⟨u, hu⟩ else 0 := ⟨_,
+  obtain ⟨X, hX⟩ : ∃ X : ℂ → ℂ, X = fun u => if hu : u ∈ S (h Y.val.1) then g ⟨u, hu⟩ else 0 := ⟨_,
       rfl⟩
-  have x1 : Chg (Cv.Q Y) (h Y.1.1) G h' X := by
+  have x1 : Chg (Cv.Q Y) (h Y.val.1) G h' X := by
     rw [hX]
     refine ⟨?_, fun u hu => ?_, fun u hu => ?_⟩
-    · rw [continuousOn_iff_continuous_domRestrict]; exact g1.congr fun u => (e u u.2).symm
+    · rw [continuousOn_iff_continuous_domRestrict]; exact g1.congr fun u => (e u u.property).symm
     · rw [e u hu]; exact g2 _
     · rw [e u hu]; exact g3 _
   have x2 : X (((ε / 2 : ℝ) : ℂ) * I) = w := by rw [hX]; exact (e _ (hs e2 hz₀)).trans g4
@@ -232,7 +233,7 @@ theorem exists_lowMap : ∃ X, LowMap (Cv.Q Y) (h Y.1.1) G h' X := by
   obtain ⟨O₂, q1, q2, q3⟩ := C.gap (r₀ := min ε' (h' / 2)) (r := h' / 2) (lt_min hε' (by
       linarith)) (by linarith)
   obtain ⟨ε₂, k1, k2, k3⟩ := QL O₂ q1 (inter_subset_right.trans q2)
-  have hs' : S (min ε ε₂) ⊆ S (h Y.1.1) := hs ((min_le_left _ _).trans e2)
+  have hs' : S (min ε ε₂) ⊆ S (h Y.val.1) := hs ((min_le_left _ _).trans e2)
   have hz₁ : ((min ε ε₂ / 2 : ℝ) : ℂ) * I ∈ S (min ε ε₂) := by have := lt_min e1 k1; constructor
       <;> simp [-lt_min_iff, -min_lt_iff] <;> linarith
   refine ⟨min ε ε₂, lt_min e1 k1, fun z hz hd => ?_⟩
@@ -244,16 +245,16 @@ theorem exists_lowMap : ∃ X, LowMap (Cv.Q Y) (h Y.1.1) G h' X := by
 
 omit [NeZero p] H hm hY in
 /-- `X` is holomorphic -/
-theorem LowMap.holo {X : ℂ → ℂ} (L : LowMap (Cv.Q Y) (h Y.1.1) G h' X) :
-    DifferentiableOn ℂ X (S (h Y.1.1)) :=
-  holo_of_comp (isOpen_S _) (isOpen_S _) L.cont L.maps C.hol (T.cov Y.1.1).holo
+theorem LowMap.holo {X : ℂ → ℂ} (L : LowMap (Cv.Q Y) (h Y.val.1) G h' X) :
+    DifferentiableOn ℂ X (S (h Y.val.1)) :=
+  holo_of_comp (isOpen_S _) (isOpen_S _) L.cont L.maps C.hol (T.cov Y.val.1).holo
     (fun _ hz => T.P_deriv _ hz) fun z hz => by rw [L.eq z hz, Cv.g_Q Y z hz]
 
 omit [NeZero p] H hm hY in
 /-- **The circles of height `t`, seen in the cover at time `m`**: `Im X / h' ≤ Im z / h i`.
 -/
-theorem LowMap.bound {X : ℂ → ℂ} (L : LowMap (Cv.Q Y) (h Y.1.1) G h' X) {z : ℂ}
-    (hz : z ∈ S (h Y.1.1)) : (X z).im / h' ≤ z.im / h Y.1.1 :=
+theorem LowMap.bound {X : ℂ → ℂ} (L : LowMap (Cv.Q Y) (h Y.val.1) G h' X) {z : ℂ}
+    (hz : z ∈ S (h Y.val.1)) : (X z).im / h' ≤ z.im / h Y.val.1 :=
   strip_bound (T.cov _).pos C.pos (L.holo T Cv C) L.maps L.low hz
 
 end MLC.Surf

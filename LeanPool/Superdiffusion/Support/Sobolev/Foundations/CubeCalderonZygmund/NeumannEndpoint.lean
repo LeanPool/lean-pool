@@ -116,7 +116,7 @@ private theorem centeredCubeNeumannDivergence_eLpNorm_le
   have hGradHilbert :
       MemLp (fun x ↦ HilbertVec.ofVec (u.toH1Function.grad x)) q.exponent
         (normalizedCubeMeasure (originCube d m)) := by
-    apply lt_of_le_of_lt hHilbert
+    refine memLp_iff_eLpNorm_of_isFiniteMeasure.2 <| hHilbert.trans_lt ?_
     exact ENNReal.mul_lt_top hCtop
       (memLp_hilbertify_of_memLp_vec_neumannEndpoint hf).eLpNorm_lt_top
   refine ⟨memLp_vec_of_memLp_hilbertify_neumannEndpoint hGradHilbert, ?_⟩

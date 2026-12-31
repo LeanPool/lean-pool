@@ -163,18 +163,18 @@ theorem exists_blockDecomp_of_commuting_projections_with_letter_and_isometry
         mpv (blocks k) σ = (P k * Kraus.evalWord A (List.ofFn σ)).trace) ∧
       (∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
         (φ k (Kraus.transferMap (ι := α) (n := Fin (dim k))
-            (fun i => (blocks k i)ᴴ) X)).1 =
+            (fun i => (blocks k i)ᴴ) X)).val =
           Kraus.transferMap (ι := α) (n := Fin D)
-            (fun i => (P k * A i)ᴴ) ((φ k X).1)) ∧
+            (fun i => (P k * A i)ᴴ) ((φ k X).val)) ∧
       (∀ k (X Y : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-        (φ k (X * Y)).1 = (φ k X).1 * (φ k Y).1) ∧
+        (φ k (X * Y)).val = (φ k X).val * (φ k Y).val) ∧
       (∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-        (φ k Xᴴ).1 = ((φ k X).1)ᴴ) ∧
-      (∀ k (i : α), (φ k (blocks k i)).1 = P k * A i * P k) ∧
+        (φ k Xᴴ).val = ((φ k X).val)ᴴ) ∧
+      (∀ k (i : α), (φ k (blocks k i)).val = P k * A i * P k) ∧
       (∀ k, (V k)ᴴ * V k = 1) ∧
       (∀ k, V k * (V k)ᴴ = P k) ∧
       (∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-        (φ k X).1 = V k * X * (V k)ᴴ) := by
+        (φ k X).val = V k * X * (V k)ᴴ) := by
   -- For each k, sector tensor P_k * A_i is P_k-supported
   have hSectorSupp : ∀ k i, P k * (P k * A i) * P k = P k * A i := by
     intro k i
@@ -201,10 +201,10 @@ theorem exists_blockDecomp_of_commuting_projections_with_letter_and_isometry
     rw [hMPVblocks k N σ]
     congr 1
     exact left_mul_evalWord_leftSectorTensor_of_commutes (P k) A (hPproj k).2 (hComm k) _
-  have hLetter : ∀ k (i : α), (φ k (blocks k i)).1 = P k * A i * P k := by
+  have hLetter : ∀ k (i : α), (φ k (blocks k i)).val = P k * A i * P k := by
     intro k i
     calc
-      (φ k (blocks k i)).1 = P k * A i := hLetterRaw k i
+      (φ k (blocks k i)).val = P k * A i := hLetterRaw k i
       _ = P k * A i * P k := by
           calc
             P k * A i = A i * P k := hComm k i
@@ -248,14 +248,14 @@ theorem exists_blockDecomp_of_commuting_projections_with_letter
         mpv (blocks k) σ = (P k * Kraus.evalWord A (List.ofFn σ)).trace) ∧
       (∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
         (φ k (Kraus.transferMap (ι := α) (n := Fin (dim k))
-            (fun i => (blocks k i)ᴴ) X)).1 =
+            (fun i => (blocks k i)ᴴ) X)).val =
           Kraus.transferMap (ι := α) (n := Fin D)
-            (fun i => (P k * A i)ᴴ) ((φ k X).1)) ∧
+            (fun i => (P k * A i)ᴴ) ((φ k X).val)) ∧
       (∀ k (X Y : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-        (φ k (X * Y)).1 = (φ k X).1 * (φ k Y).1) ∧
+        (φ k (X * Y)).val = (φ k X).val * (φ k Y).val) ∧
       (∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-        (φ k Xᴴ).1 = ((φ k X).1)ᴴ) ∧
-      (∀ k (i : α), (φ k (blocks k i)).1 = P k * A i * P k) := by
+        (φ k Xᴴ).val = ((φ k X).val)ᴴ) ∧
+      (∀ k (i : α), (φ k (blocks k i)).val = P k * A i * P k) := by
   obtain ⟨dim, blocks, φ, _V, hTPblocks, hMPV, hSectorTrace, hIntertwine, hMul,
     hStar, hLetter, _hV_iso, _hV_range, _hEmbed⟩ :=
     exists_blockDecomp_of_commuting_projections_with_letter_and_isometry
@@ -327,18 +327,18 @@ theorem exists_blockDecomp_of_adjoint_fixed_projections_with_letter_and_isometry
         mpv (blocks k) σ = (P k * Kraus.evalWord A (List.ofFn σ)).trace) ∧
       (∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
         (φ k (Kraus.transferMap (ι := α) (n := Fin (dim k))
-            (fun i => (blocks k i)ᴴ) X)).1 =
+            (fun i => (blocks k i)ᴴ) X)).val =
           Kraus.transferMap (ι := α) (n := Fin D)
-            (fun i => (P k * A i)ᴴ) ((φ k X).1)) ∧
+            (fun i => (P k * A i)ᴴ) ((φ k X).val)) ∧
       (∀ k (X Y : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-        (φ k (X * Y)).1 = (φ k X).1 * (φ k Y).1) ∧
+        (φ k (X * Y)).val = (φ k X).val * (φ k Y).val) ∧
       (∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-        (φ k Xᴴ).1 = ((φ k X).1)ᴴ) ∧
-      (∀ k (i : α), (φ k (blocks k i)).1 = P k * A i * P k) ∧
+        (φ k Xᴴ).val = ((φ k X).val)ᴴ) ∧
+      (∀ k (i : α), (φ k (blocks k i)).val = P k * A i * P k) ∧
       (∀ k, (V k)ᴴ * V k = 1) ∧
       (∀ k, V k * (V k)ᴴ = P k) ∧
       (∀ k (X : Matrix (Fin (dim k)) (Fin (dim k)) ℂ),
-        (φ k X).1 = V k * X * (V k)ᴴ) := by
+        (φ k X).val = V k * X * (V k)ᴴ) := by
   have hComm : ∀ k : Fin m, ∀ i : α, P k * A i = A i * P k := by
     intro k i
     exact commutes_letters_of_adjoint_fixed_projection

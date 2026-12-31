@@ -110,6 +110,6 @@ theorem hook_exp_bound (μ : YoungDiagram) (hn : μ.card = n) (hn' : 0 < n)
       rw [mul_pow, mul_div_assoc]
       exact mul_le_mul_of_nonneg_left (pow_div_factorial_le_exp n (Nat.cast_nonneg _) _)
         (by positivity)
-    _ = _ := by rw [← exp_nat_mul, ← exp_add]; congr 1; ring
+    _ = _ := by rw [← exp_natCast_mul, ← exp_add]; congr 1; ring
 
 end LiebAll.Cycles.Shape

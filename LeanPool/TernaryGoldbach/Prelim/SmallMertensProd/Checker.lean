@@ -525,6 +525,7 @@ theorem walkP_spec : ∀ (len n : ℕ) (s s' : PS), 1 ≤ n → Inv n s → walk
   | succ len ih =>
     intro n s s' hn h hw
     rw [walkP] at hw
+    dsimp only at hw
     split_ifs at hw with hc
     rw [show n + (len + 1) = n + 1 + len by ring]
     exact ih (n + 1) _ _ (by omega) (Inv_step hn h hc.2) hw

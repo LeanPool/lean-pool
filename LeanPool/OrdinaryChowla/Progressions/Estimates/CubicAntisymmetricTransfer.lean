@@ -346,7 +346,7 @@ theorem comparison_diagonal_equivalence
     calc
       _ ≤ (Real.exp R) ^ multidegreeFactorial bound :=
         pow_le_pow_left₀ (Nat.cast_nonneg _) hI _
-      _ = Real.exp ((multidegreeFactorial bound : ℝ) * R) := (Real.exp_nat_mul _ _).symm
+      _ = Real.exp ((multidegreeFactorial bound : ℝ) * R) := (Real.exp_natCast_mul _ _).symm
       _ ≤ Real.exp (((s + 1).factorial : ℝ) * R) :=
         Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hfacR hR)
       _ ≤ _ := Real.exp_le_exp.mpr htensor

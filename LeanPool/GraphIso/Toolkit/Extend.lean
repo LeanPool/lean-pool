@@ -65,17 +65,18 @@ theorem isInvariant_strSet {N n : ℕ} {G : Subgroup (Perm (Fin N))}
 def strHom {N : ℕ} (G : Subgroup (Perm (Fin N))) (n : ℕ) (hn : n ≤ N)
     (hG : IsInvariant G (strSet n N)) : ↥G →* Perm (Fin n) where
   toFun g :=
-    { toFun := fun j => ⟨(g.1 ⟨j.val, by omega⟩).val, hG g.1 g.2 _ (show j.val < n from j.2)⟩
-      invFun := fun j => ⟨(g.1⁻¹ ⟨j.val, by omega⟩).val,
-        hG _ (G.inv_mem g.2) _ (show j.val < n from j.2)⟩
+    { toFun := fun j => ⟨(g.val ⟨j.val, by omega⟩).val,
+        hG g.val g.property _ (show j.val < n from j.isLt)⟩
+      invFun := fun j => ⟨(g.val⁻¹ ⟨j.val, by omega⟩).val,
+        hG _ (G.inv_mem g.property) _ (show j.val < n from j.isLt)⟩
       left_inv := fun j => by
         apply Fin.ext
         simp only [Fin.eta]
-        exact congrArg Fin.val (g.1.symm_apply_apply _)
+        exact congrArg Fin.val (g.val.symm_apply_apply _)
       right_inv := fun j => by
         apply Fin.ext
         simp only [Fin.eta]
-        exact congrArg Fin.val (g.1.apply_symm_apply _) }
+        exact congrArg Fin.val (g.val.apply_symm_apply _) }
   map_one' := by
     ext j
     rfl
@@ -85,7 +86,7 @@ def strHom {N : ℕ} (G : Subgroup (Perm (Fin N))) (n : ℕ) (hn : n ≤ N)
 
 theorem strHom_apply_val {N : ℕ} {G : Subgroup (Perm (Fin N))} {n : ℕ} {hn : n ≤ N}
     {hG : IsInvariant G (strSet n N)} (g : G) (j : Fin n) :
-    ((strHom G n hn hG g j : Fin n) : ℕ) = (g.1 ⟨j.val, by omega⟩).val := rfl
+    ((strHom G n hn hG g j : Fin n) : ℕ) = (g.val ⟨j.val, by omega⟩).val := rfl
 
 /-! ### The re-based action -/
 
@@ -107,7 +108,7 @@ def rebaseHom : ↥G →* Perm (Fin (n + bs.length)) where
     exact extendPerm_mul _ _ _ _
 
 theorem rebaseHom_lt (g : G) {x : Fin (n + bs.length)} (h : x.val < n) :
-    (rebaseHom hn hG hw hbs hGb g x).val = (g.1 ⟨x.val, by omega⟩).val :=
+    (rebaseHom hn hG hw hbs hGb g x).val = (g.val ⟨x.val, by omega⟩).val :=
   extendFun_lt _ _ h
 
 theorem rebaseHom_ge (g : G) {x : Fin (n + bs.length)} (h : n ≤ x.val) :
@@ -127,8 +128,8 @@ theorem rebaseHom_injective
     Function.Injective (rebaseHom hn hG hw hbs hGb) := by
   rw [injective_iff_map_eq_one]
   intro g hg
-  have h1 : g.1 = 1 := by
-    apply hfaith g.1 g.2
+  have h1 : g.val = 1 := by
+    apply hfaith g.val g.property
     intro j hj
     have := congrArg (fun π : Perm (Fin (n + bs.length)) => (π ⟨j.val, by omega⟩).val) hg
     simp only [Perm.one_apply] at this
@@ -206,10 +207,10 @@ theorem isInvariant_keepWin :
   rcases hu with hu | hu
   · left
     rw [extendHom_lt hw hbs hGb h (show u.val < N by omega)]
-    exact isInvariant_strSet hbase h.1 h.2 ⟨u.val, by omega⟩ (show u.val < n from hu)
+    exact isInvariant_strSet hbase h.val h.property ⟨u.val, by omega⟩ (show u.val < n from hu)
   · right
     rw [extendHom_ge hw hbs hGb h hu.1]
-    have := (blockMap_spec hw hbs hGb h.2 (show u.val - N < bs.length by omega)).1
+    have := (blockMap_spec hw hbs hGb h.property (show u.val - N < bs.length by omega)).1
     omega
 
 include hn hbase in
@@ -235,7 +236,7 @@ theorem rebaseGen_spec {g : PermData} (hg : g.Valid N)
   refine ⟨hv, ?_⟩
   ext x
   rw [PermData.val_denote_apply hv]
-  have hx := x.2
+  have hx := x.isLt
   simp only [rebaseGen, he, PermData.restrictTo]
   rw [get_list_toArray _ _ _ (by rw [length_keepPts]; exact hx)]
   -- the position of a kept point in the list
@@ -326,15 +327,15 @@ theorem rebase_invariant :
     change x.val < n at hx
     change (rebaseHom hn hG hw hbs hGb g x).val < n
     rw [rebaseHom_lt hn hG hw hbs hGb g hx]
-    exact hG g.1 g.2 ⟨x.val, by omega⟩ (show x.val < n from hx)
+    exact hG g.val g.property ⟨x.val, by omega⟩ (show x.val < n from hx)
 
 /-- **Faithfulness** on the string positions passes to the re-based group. -/
 theorem rebase_faithful (hfaith : ∀ g ∈ G, (∀ j : Fin N, j.val < n → g j = j) → g = 1) :
     ∀ π ∈ (rebaseHom hn hG hw hbs hGb).range,
       (∀ j : Fin (n + bs.length), j.val < n → π j = j) → π = 1 := by
   rintro _ ⟨g, rfl⟩ hfix
-  have h1 : g.1 = 1 := by
-    apply hfaith g.1 g.2
+  have h1 : g.val = 1 := by
+    apply hfaith g.val g.property
     intro j hj
     have := congrArg Fin.val (hfix ⟨j.val, by omega⟩ hj)
     rw [rebaseHom_lt hn hG hw hbs hGb g (show j.val < n from hj)] at this
@@ -350,7 +351,7 @@ theorem rebase_iso (hfaith : ∀ g ∈ G, (∀ j : Fin N, j.val < n → g j = j)
     (hden : GensData.denote (n + bs.length) hs = (rebaseHom hn hG hw hbs hGb).range) :
     ∃ θ : ↥G ≃* ↥(GensData.denote (n + bs.length) hs),
       (∀ (g : G) (j : ℕ) (hj : j < n),
-        ((θ g : Perm (Fin (n + bs.length))) ⟨j, by omega⟩).val = (g.1 ⟨j, by omega⟩).val) ∧
+        ((θ g : Perm (Fin (n + bs.length))) ⟨j, by omega⟩).val = (g.val ⟨j, by omega⟩).val) ∧
       (∀ (g : G) (t : ℕ) (ht : t < bs.length),
         ((θ g : Perm (Fin (n + bs.length))) ⟨n + t, by omega⟩).val =
           n + (blockHom hw hbs hGb g ⟨t, ht⟩).val) ∧

@@ -31,10 +31,10 @@ universe u
 theorem isClockwise3_of_ofFn {α : Type u} {Ω : CyclicPerm α} {k : ℕ} {t : Fin k → α}
   (h : Ω.IsClockwiseSeq (List.ofFn t)) {a b c : Fin k} (hab : a < b) (hbc : b < c) :
     Ω.IsClockwise3 (t a) (t b) (t c) := by
-  have hb := b.2
-  have hc := c.2
+  have hb := b.isLt
+  have hc := c.isLt
   refine CyclicPerm.IsClockwiseSeq.of_isBoundedSubseq h (M := [t a, t b, t c]) (lo := 0) (hi
-    := k) ⟨Nat.zero_le _, fun i => if i = 0 then a.1 else if i = 1 then b.1 else c.1, ?_, ?_⟩
+    := k) ⟨Nat.zero_le _, fun i => if i = 0 then a.val else if i = 1 then b.val else c.val, ?_, ?_⟩
   · intro i hi
     simp only [List.length_cons, List.length_nil] at hi
     interval_cases i
@@ -43,8 +43,8 @@ theorem isClockwise3_of_ofFn {α : Type u} {Ω : CyclicPerm α} {k : ℕ} {t : F
     · exact ⟨by simp, Nat.zero_le _, by simp, by simp⟩
   · intro i j hij hj
     simp only [List.length_cons, List.length_nil] at hj
-    have h1 : a.1 < b.1 := hab
-    have h2 : b.1 < c.1 := hbc
+    have h1 : a.val < b.val := hab
+    have h2 : b.val < c.val := hbc
     interval_cases j <;> interval_cases i <;> simp <;> omega
 
 theorem exp_inj_Ico {b x y : ℝ} (hx : x ∈ Ico b (b + 2 * Real.pi))
@@ -61,7 +61,7 @@ theorem exists_angles {S : Type*} [TopologicalSpace S] {α : Type u} {Ω : Cycli
     (ht : Ω.IsClockwiseSeq (List.ofFn t)) {ν : α → S} (hν : InjOn ν Ω.bar) {F : Set S} {φ : Circle
       ≃ₜ F} (hA : AgreesWithOArcHomeo ν Ω F φ) :
     ∃ s : Fin k → ℝ, StrictMono s ∧ (∀ i, s i < s ⟨0, hk⟩ + 2 * Real.pi) ∧ ∀ i, ν (t i) = (φ
-      (Circle.exp (s i))).1 := by
+      (Circle.exp (s i))).val := by
   have hbar : ∀ i, t i ∈ Ω.bar := fun i => ht.2.1 _ (by simp [List.mem_ofFn])
   have htinj : Function.Injective t := List.nodup_ofFn.mp ht.1
   have hF : ∀ i, ν (t i) ∈ F := fun i => hA.1 _ (hbar i)
@@ -70,7 +70,7 @@ theorem exists_angles {S : Type*} [TopologicalSpace S] {α : Type u} {Ω : Cycli
   have hex : ∀ i, ∃ x ∈ Ico b (b + 2 * Real.pi), Circle.exp x = φ.symm ⟨ν (t i), hF i⟩ := fun i
     => exists_angle_mem b _
   choose s hs hse using hex
-  have hval : ∀ i, ν (t i) = (φ (Circle.exp (s i))).1 := fun i => by rw [hse, φ.apply_symm_apply]
+  have hval : ∀ i, ν (t i) = (φ (Circle.exp (s i))).val := fun i => by rw [hse, φ.apply_symm_apply]
   have hs0 : s i₀ = b := exp_inj_Ico (hs i₀) ⟨le_rfl, by linarith [Real.pi_pos]⟩ (by rw [hse, hb])
   have hzero : ∀ i, i₀ < i → b < s i := fun i hi => by
     refine lt_of_le_of_ne (hs i).1 fun he => ?_
@@ -83,7 +83,7 @@ theorem exists_angles {S : Type*} [TopologicalSpace S] {α : Type u} {Ω : Cycli
     rw [hs0]
     exact hzero y hxy
   have h0x : i₀ < x := by
-    change 0 < x.1
+    change 0 < x.val
     exact Nat.pos_of_ne_zero fun h => hx (Fin.ext h)
   obtain ⟨τ₁, τ₂, τ₃, h12, h23, h31, e1, e2, e3⟩ := hA.2 _ _ _ (isClockwise3_of_ofFn ht h0x hxy)
   have he1 : Circle.exp τ₁ = Circle.exp b := by
@@ -96,7 +96,7 @@ theorem exists_angles {S : Type*} [TopologicalSpace S] {α : Type u} {Ω : Cycli
     congr 1
     push_cast
     ring
-  have hsv : ∀ (i : Fin k) (τ : ℝ), (φ (Circle.exp τ)).1 = ν (t i) → τ - m * (2 * Real.pi) ∈ Ico b
+  have hsv : ∀ (i : Fin k) (τ : ℝ), (φ (Circle.exp τ)).val = ν (t i) → τ - m * (2 * Real.pi) ∈ Ico b
     (b + 2 * Real.pi) → s i = τ - m * (2 * Real.pi) := fun i τ he hτ => by
     refine exp_inj_Ico (hs i) hτ ?_
     rw [hse, hshift]

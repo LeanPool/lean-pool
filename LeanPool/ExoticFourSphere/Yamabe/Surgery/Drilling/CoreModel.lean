@@ -91,7 +91,7 @@ private theorem curvature (x : E4) :
   rw [deriv]
   ext v
   rw [ContinuousAlternatingMap.alternatizeUncurryFin_apply, Fin.sum_univ_two,
-    TwistedAlmostKahler.omega, ContinuousAlternatingMap.add_apply,
+    TwistedAlmostKahler.omega, add_apply,
       Alternating.scalarWedge_one_one, Alternating.scalarWedge_one_one]
   simp only [Fin.val_zero, pow_zero, one_smul, Fin.val_one, pow_one, neg_smul]
   change v 0 0 * v 1 1 + v 0 2 * v 1 3 + -(v 1 0 * v 0 1 + v 1 2 * v 0 3) =

@@ -91,12 +91,12 @@ theorem exists_monotone_calibrating_subsequence
   let monotoneCoordinate : ℕ → ℝ := fun n => coordinate (φ₂ n)
   have hcoordinate_mem (n : ℕ) : monotoneCoordinate n ∈ Set.Icc 0 1 := by
     constructor
-    · have hpos := (ξ (m₀ + φ₁ (φ₂ n))).2.1
+    · have hpos := (ξ (m₀ + φ₁ (φ₂ n))).property.1
       exact_mod_cast hpos.le
-    · have hpos := (ξ (m₀ + φ₁ (φ₂ n))).2.2.1
-      have hsum := (ξ (m₀ + φ₁ (φ₂ n))).2.2.2
+    · have hpos := (ξ (m₀ + φ₁ (φ₂ n))).property.2.1
+      have hsum := (ξ (m₀ + φ₁ (φ₂ n))).property.2.2
       dsimp [monotoneCoordinate, coordinate, directionCoordinate]
-      have hsecond : 0 < ((ξ (m₀ + φ₁ (φ₂ n))).1.2 : ℝ) := by
+      have hsecond : 0 < ((ξ (m₀ + φ₁ (φ₂ n))).val.2 : ℝ) := by
         exact_mod_cast hpos
       linarith
   -- Compactness supplies the limiting first coordinate in the closed unit interval.
@@ -132,7 +132,7 @@ theorem exists_monotone_calibrating_subsequence
       simpa [hstep] using h
     have haxis := (Q.axes_on_event ω hω (π k) b).2.2.2
     have hindex : Tendsto (fun n => ξ (m₀ + φ n)) atTop
-        (comap (fun ζ : Direction => (ζ.1.1 : ℝ)) (𝓝 0)) := by
+        (comap (fun ζ : Direction => (ζ.val.1 : ℝ)) (𝓝 0)) := by
       apply tendsto_comap_iff.2
       simpa [directionCoordinate, Function.comp_def, hs0] using hcoord
     have hdiverge : Tendsto
@@ -157,7 +157,7 @@ theorem exists_monotone_calibrating_subsequence
       simpa [hstep] using h
     have haxis := (Q.axes_on_event ω hω (π k) b).2.1
     have hindex : Tendsto (fun n => ξ (m₀ + φ n)) atTop
-        (comap (fun ζ : Direction => (ζ.1.1 : ℝ)) (𝓝 1)) := by
+        (comap (fun ζ : Direction => (ζ.val.1 : ℝ)) (𝓝 1)) := by
       apply tendsto_comap_iff.2
       simpa [directionCoordinate, Function.comp_def, hs1] using hcoord
     have hdiverge : Tendsto

@@ -63,7 +63,7 @@ theorem pairLift_facetSurplus_eq_pairCharge_of_twenty_eighteen [FiniteDimensiona
     | h G =>
       rw [pairCharge_eq_pairLift, pairLift_mk] at hπ ⊢
       rw [pairLift_mk]
-      have := (charged_facet_prices hX hfull hc h5 h18 h62 hred hpyr G.2 hπ.2).1
+      have := (charged_facet_prices hX hfull hc h5 h18 h62 hred hpyr G.property hπ.2).1
       omega
   have hdef : ∀ π ∈ s, pairCharge π + 1 - pairLift vertexSurplus vertexSurplus_neg π = 0 →
       pairCharge π - pairLift facetSurplus facetSurplus_neg π = 0 := by
@@ -73,7 +73,7 @@ theorem pairLift_facetSurplus_eq_pairCharge_of_twenty_eighteen [FiniteDimensiona
     | h G =>
       rw [pairCharge_eq_pairLift, pairLift_mk] at hπ hv ⊢
       rw [pairLift_mk] at hv ⊢
-      have := ((charged_deficit_equalities hX hfull hc h5 h18.le G.2 hπ.2).1 (by omega)).1
+      have := ((charged_deficit_equalities hX hfull hc h5 h18.le G.property hπ.2).1 (by omega)).1
       omega
   have hE : ∑ π ∈ s, (pairCharge π + 1 - pairLift vertexSurplus vertexSurplus_neg π) =
       ∑ᶠ π : AntipodalPairs X 5, (if 0 < pairCharge π then
@@ -122,12 +122,14 @@ theorem exists_source_of_twenty_eighteen [FiniteDimensional ℝ E] {X : Set E}
   obtain ⟨F, hFπ, hA⟩ : IsSourcePair π₀ := by
     have : π₀ ∈ {π : AntipodalPairs X 5 | IsSourcePair π} := hπ₀ ▸ Set.mem_singleton π₀
     exact this
-  have hK4 := selectsK4_of_polygonDefect_lt_six hX hfull hc h5 h18 F.2 hA (by omega)
-  refine ⟨F.1, F.2, hA, hK4, by rw [hπ₀, ← hFπ]; rfl, fun ν hν ↦ ?_⟩
-  obtain ⟨R, G, hR, hRF, hR6, hRG, hGF, rfl⟩ := (isPrismAdjacent_mk_iff hX hfull hc h5 F.2 ν).1 hν
+  have hK4 := selectsK4_of_polygonDefect_lt_six hX hfull hc h5 h18 F.property hA (by omega)
+  refine ⟨F.val, F.property, hA, hK4, by rw [hπ₀, ← hFπ]; rfl, fun ν hν ↦ ?_⟩
+  obtain ⟨R, G, hR, hRF, hR6, hRG, hGF,
+      rfl⟩ := (isPrismAdjacent_mk_iff hX hfull hc h5 F.property ν).1 hν
   rw [pairLift_mk]
-  rcases signature_of_target_of_selectsK4 hX hfull hc h5 h18 F.2 hA hK4 hR hRF hR6 G.2 hRG hGF
-    (hu G.1 G.2) with h | ⟨hv3, hu3, -, he4, -⟩
+  rcases signature_of_target_of_selectsK4 hX hfull hc h5 h18 F.property hA hK4 hR hRF hR6 G.property
+      hRG hGF
+    (hu G.val G.property) with h | ⟨hv3, hu3, -, he4, -⟩
   · exact h.1
   · -- a target `C₈` would carry `β = e + 1 - v = 2`, against `∑ β = 1 - k - σ ≤ 1`
     exfalso
@@ -140,7 +142,7 @@ theorem exists_source_of_twenty_eighteen [FiniteDimensional ℝ E] {X : Set E}
         split_ifs with hH
         · rw [pairCharge_eq_pairLift, pairLift_mk] at hH
           rw [pairLift_mk, pairLift_mk]
-          have := (charged_facet_prices hX hfull hc h5 h18 h62 hred hpyr H.2 hH).2.1
+          have := (charged_facet_prices hX hfull hc h5 h18 h62 hred hpyr H.property hH).2.1
           omega
         · exact le_rfl
     have h1 : (if 0 < pairCharge (Quotient.mk (antipodalSetoid X 5) G) then
@@ -170,9 +172,10 @@ theorem ridgeReceivers_subset_compl_star {X : Set E}
     (hu : ∀ G : Face X, G.rank = 5 → charge (G : Set E) ≤ 3) (F : {F : Face X // F.rank = 5})
     (hF : Quotient.mk (antipodalSetoid X 5) F ∉
       star (Quotient.mk (antipodalSetoid X 5) ⟨F₀, hF₀⟩)) :
-    ridgeReceivers F.1 ⊆ (star (Quotient.mk (antipodalSetoid X 5) ⟨F₀, hF₀⟩))ᶜ := by
+    ridgeReceivers F.val ⊆ (star (Quotient.mk (antipodalSetoid X 5) ⟨F₀, hF₀⟩))ᶜ := by
   rintro π ⟨T, G, hT, hTF, hT5, hTG, -, rfl⟩ hπ
-  exact hF (mem_star_of_selectsK4 hX hfull hc h5 h18 hF₀ hA hK4 hu G.2 F.2 hT hTG hTF hT5 hπ)
+  exact hF (mem_star_of_selectsK4 hX hfull hc h5 h18 hF₀ hA hK4 hu G.property F.property hT hTG hTF
+      hT5 hπ)
 
 end CentralAt
 

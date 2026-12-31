@@ -58,10 +58,10 @@ noncomputable def localTargetMove
     MovableParameter hp C → Real :=
   fun s =>
     if h : ∃ z : Fin (p + 1) × Fin p,
-        localParameter hp C q z.1 z.2 = s.1 then
+        localParameter hp C q z.1 z.2 = s.val then
       target (Classical.choose h).1 (Classical.choose h).2
     else
-      base s.1
+      base s.val
 
 /-- At every movable local scalar site, `localTargetMove` returns the prescribed coordinate. -/
 theorem localTargetMove_localParameter
@@ -74,7 +74,7 @@ theorem localTargetMove_localParameter
   classical
   let h : ∃ z : Fin (p + 1) × Fin p,
       localParameter hp C q z.1 z.2 =
-        (⟨localParameter hp C q i j, hmovable⟩ : MovableParameter hp C).1 :=
+        (⟨localParameter hp C q i j, hmovable⟩ : MovableParameter hp C).val :=
     ⟨(i, j), rfl⟩
   rw [localTargetMove, dite_eq_left h]
   have hchosen : Classical.choose h = (i, j) := by

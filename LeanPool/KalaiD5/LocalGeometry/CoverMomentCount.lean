@@ -372,7 +372,8 @@ private theorem exists_unique_other_facet (hX : PolytopeSet X)
       rcases hmem z with h | h
       · exact Or.inr h
       · exact Or.inl (h.trans hr.symm)
-  refine ⟨c.1, by have := c.2.2; omega, c.2.1, fun h ↦ hcr (Subtype.ext h), fun S' hS' hKS'
+  refine ⟨c.val, by have := c.property.2; omega, c.property.1, fun h ↦ hcr (Subtype.ext h),
+      fun S' hS' hKS'
     hne ↦ ?_⟩
   rcases hc ⟨S', hKS', by omega⟩ with h | h
   · exact absurd (congrArg Subtype.val h) hne
@@ -382,20 +383,22 @@ private theorem exists_unique_other_facet (hX : PolytopeSet X)
 (`natCard_facets_ge_ridge`, `Face.natCard_rank_eq`). -/
 private theorem natCard_adj_eq (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan ℝ X) = 4)
     {R : Face X} (hR : R.rank = 4) :
-    Nat.card {S : {G : Face X // G.rank = 4} // Adj R S.1} =
+    Nat.card {S : {G : Face X // G.rank = 4} // Adj R S.val} =
       Nat.card {K : Face (R : Set E) // K.rank = 3} := by
   rw [Face.natCard_rank_eq R 3]
-  let f : {S : {G : Face X // G.rank = 4} // Adj R S.1} →
+  let f : {S : {G : Face X // G.rank = 4} // Adj R S.val} →
       {K : Face X // (K : Set E) ⊆ R ∧ K.rank = 3} := fun S ↦
-    ⟨faceInter R S.1.1, inter_subset_left, S.2.rank_faceInter⟩
+    ⟨faceInter R S.val.val, inter_subset_left, S.property.rank_faceInter⟩
   refine Nat.card_congr (Equiv.ofBijective f ⟨fun S S' h ↦ ?_, fun K ↦ ?_⟩)
-  · have hK : faceInter R S.1.1 = faceInter R S'.1.1 := congrArg Subtype.val h
-    obtain ⟨T, -, -, -, hT⟩ := exists_unique_other_facet hX h4 S.2.rank_faceInter hR
-      (show faceInter R S.1.1 ≤ R from inter_subset_left)
-    have e1 : S.1.1 = T := hT _ S.1.2 (show faceInter R S.1.1 ≤ S.1.1 from inter_subset_right)
-      (S.2.ne hR).symm
-    have e2 : S'.1.1 = T := hT _ S'.1.2
-      (show faceInter R S.1.1 ≤ S'.1.1 by rw [hK]; exact inter_subset_right) (S'.2.ne hR).symm
+  · have hK : faceInter R S.val.val = faceInter R S'.val.val := congrArg Subtype.val h
+    obtain ⟨T, -, -, -, hT⟩ := exists_unique_other_facet hX h4 S.property.rank_faceInter hR
+      (show faceInter R S.val.val ≤ R from inter_subset_left)
+    have e1 : S.val.val = T := hT _ S.val.property (show faceInter R S.val.val ≤
+        S.val.val from inter_subset_right)
+      (S.property.ne hR).symm
+    have e2 : S'.val.val = T := hT _ S'.val.property
+      (show faceInter R S.val.val ≤ S'.val.val by rw [hK]; exact inter_subset_right)
+          (S'.property.ne hR).symm
     exact Subtype.ext (Subtype.ext (e1.trans e2.symm))
   · obtain ⟨K, hKR, hK3⟩ := K
     obtain ⟨T, hT4, hKT, hTR, -⟩ := exists_unique_other_facet hX h4 hK3 hR hKR
@@ -498,23 +501,23 @@ variable {X : Set E} [Fintype {G : Face X // G.rank = 4}]
 
 /-- The facets with a property `P`, counted as a `Finset` filter. -/
 private theorem natCard_facets_and (P : Face X → Prop)
-    [DecidablePred fun R : {G : Face X // G.rank = 4} ↦ P R.1] :
+    [DecidablePred fun R : {G : Face X // G.rank = 4} ↦ P R.val] :
     Nat.card {G : Face X // G.rank = 4 ∧ P G} =
-      (univ.filter fun R : {G : Face X // G.rank = 4} ↦ P R.1).card := by
+      (univ.filter fun R : {G : Face X // G.rank = 4} ↦ P R.val).card := by
   rw [← Nat.card_congr (Equiv.subtypeSubtypeEquivSubtypeInter (fun G : Face X ↦ G.rank = 4) P),
     Nat.card_eq_fintype_card, Fintype.card_subtype]
 
 /-- The ordered pairs of facets with a property `Q`, counted as a `Finset` filter. -/
 private theorem natCard_facet_pairs (Q : Face X → Face X → Prop)
-    [DecidablePred fun p : {G : Face X // G.rank = 4} × {G : Face X // G.rank = 4} ↦ Q p.1.1
-      p.2.1] :
+    [DecidablePred fun p : {G : Face X // G.rank = 4} × {G : Face X // G.rank = 4} ↦ Q p.1.val
+      p.2.val] :
     Nat.card {p : Face X × Face X // p.1.rank = 4 ∧ p.2.rank = 4 ∧ Q p.1 p.2} =
       (univ.filter fun p : {G : Face X // G.rank = 4} × {G : Face X // G.rank = 4} ↦
-        Q p.1.1 p.2.1).card := by
+        Q p.1.val p.2.val).card := by
   rw [← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
   exact Nat.card_congr
-    { toFun := fun p ↦ ⟨(⟨p.1.1, p.2.1⟩, ⟨p.1.2, p.2.2.1⟩), p.2.2.2⟩
-      invFun := fun q ↦ ⟨(q.1.1.1, q.1.2.1), q.1.1.2, q.1.2.2, q.2⟩
+    { toFun := fun p ↦ ⟨(⟨p.val.1, p.property.1⟩, ⟨p.val.2, p.property.2.1⟩), p.property.2.2⟩
+      invFun := fun q ↦ ⟨(q.val.1.val, q.val.2.val), q.val.1.property, q.val.2.property, q.property⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl }
 
@@ -548,19 +551,20 @@ theorem natCard_adjacent_tetrahedra (hX : PolytopeSet X)
   have := hX.finite_face
   let _ : Fintype {G : Face X // G.rank = 4} := Fintype.ofFinite _
   have key := card_adjacent_abstract (F := {G : Face X // G.rank = 4})
-    (fun R ↦ (extremePoints ℝ (R.1 : Set E)).ncard)
-    (fun R ↦ Nat.card {K : Face (R.1 : Set E) // K.rank = 3})
-    (fun R ↦ Nat.card {K : Face (R.1 : Set E) // K.rank = 2}) (fun R S ↦ Adj R.1 S.1)
-    (fun _ _ h ↦ h.symm) (fun R ↦ not_adj_self R.2)
+    (fun R ↦ (extremePoints ℝ (R.val : Set E)).ncard)
+    (fun R ↦ Nat.card {K : Face (R.val : Set E) // K.rank = 3})
+    (fun R ↦ Nat.card {K : Face (R.val : Set E) // K.rank = 2}) (fun R S ↦ Adj R.val S.val)
+    (fun _ _ h ↦ h.symm) (fun R ↦ not_adj_self R.property)
     (fun R ↦ by
-      have := four_le_ncard_extremePoints_facet hX R.2
-      have := hcap R.1 R.2
+      have := four_le_ncard_extremePoints_facet hX R.property
+      have := hcap R.val R.property
       omega)
     (fun R ↦ by
       rw [← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
-      exact natCard_adj_eq hX h4 R.2)
-    (fun R hR ↦ (facet_counts hX R.2).1 hR) (fun R hR ↦ (facet_counts hX R.2).2 hR)
-    (fun R S hne h5R h5S ↦ adj_of_five hX h7 R.2 S.2 (fun e ↦ hne (Subtype.ext e)) h5R h5S)
+      exact natCard_adj_eq hX h4 R.property)
+    (fun R hR ↦ (facet_counts hX R.property).1 hR) (fun R hR ↦ (facet_counts hX R.property).2 hR)
+    (fun R S hne h5R h5S ↦ adj_of_five hX h7 R.property S.property (fun e ↦ hne (Subtype.ext e)) h5R
+        h5S)
   rw [natCard_facet_pairs (fun R S : Face X ↦ (extremePoints ℝ (R : Set E)).ncard = 4 ∧
       (extremePoints ℝ (S : Set E)).ncard = 4 ∧
       ∃ K : Face X, K.rank = 3 ∧ (K : Set E) = (R : Set E) ∩ (S : Set E)),
@@ -603,42 +607,45 @@ theorem coverFacetPairs_eq (hX : PolytopeSet X)
     rw [← Set.ncard_eq_toFinset_card _ hX.extremePoints_finite]
     exact h7
   have hdiag : ∀ R : {G : Face X // G.rank = 4},
-      ¬ ∀ w ∈ hX.extremePoints_finite.toFinset, w ∈ (R.1 : Set E) := fun R h ↦ by
-    have hsub : X ⊆ (R.1 : Set E) := by
+      ¬ ∀ w ∈ hX.extremePoints_finite.toFinset, w ∈ (R.val : Set E) := fun R h ↦ by
+    have hsub : X ⊆ (R.val : Set E) := by
       have := convexHull_min (fun w hw ↦ h w (hX.extremePoints_finite.mem_toFinset.2 hw))
-        R.1.isFaceOf.convex
+        R.val.isFaceOf.convex
       rwa [hX.convexHull_extremePoints] at this
-    have e : (R.1 : Set E) = X := subset_antisymm R.1.isFaceOf.isExtreme.subset hsub
-    have h3 := R.1.finrank_vectorSpan_of_rank_eq_add_one (k := 3) R.2
+    have e : (R.val : Set E) = X := subset_antisymm R.val.isFaceOf.isExtreme.subset hsub
+    have h3 := R.val.finrank_vectorSpan_of_rank_eq_add_one (k := 3) R.property
     rw [e, h4] at h3
     omega
   have hcov := card_cover_abstract (F := {G : Face X // G.rank = 4})
-    hX.extremePoints_finite.toFinset (fun R w ↦ w ∈ (R.1 : Set E))
-    (fun R ↦ (extremePoints ℝ (R.1 : Set E)).ncard) (fun R S ↦ Adj R.1 S.1) hW
+    hX.extremePoints_finite.toFinset (fun R w ↦ w ∈ (R.val : Set E))
+    (fun R ↦ (extremePoints ℝ (R.val : Set E)).ncard) (fun R S ↦ Adj R.val S.val) hW
     (fun R ↦ by
-      have := four_le_ncard_extremePoints_facet hX R.2
-      have := hcap R.1 R.2
+      have := four_le_ncard_extremePoints_facet hX R.property
+      have := hcap R.val R.property
       omega)
-    (fun R ↦ by rw [extremePoints_face_eq_coe_filter hX R.1, Set.ncard_coe_finset])
-    hdiag (fun R ↦ not_adj_self R.2)
+    (fun R ↦ by rw [extremePoints_face_eq_coe_filter hX R.val, Set.ncard_coe_finset])
+    hdiag (fun R ↦ not_adj_self R.property)
     (fun R S hne ↦ by
-      have h := five_le_ncard_extremePoints_union hX h4 R.2 S.2 (fun e ↦ hne (Subtype.ext e))
+      have h := five_le_ncard_extremePoints_union hX h4 R.property S.property (fun e ↦ hne
+          (Subtype.ext e))
       rwa [union_extremePoints_eq_coe_filter hX, Set.ncard_coe_finset] at h)
     (fun R S hne ↦ by
-      have h := ncard_extremePoints_union_eq_five_iff hX h4 R.2 S.2 (fun e ↦ hne (Subtype.ext e))
+      have h := ncard_extremePoints_union_eq_five_iff hX h4 R.property S.property (fun e ↦ hne
+          (Subtype.ext e))
       rw [union_extremePoints_eq_coe_filter hX, Set.ncard_coe_finset] at h
       exact h)
   have e0 : coverFacetPairs X = (univ.filter fun p : {G : Face X // G.rank = 4} ×
       {G : Face X // G.rank = 4} ↦ ∀ w ∈ hX.extremePoints_finite.toFinset,
-        w ∈ (p.1.1 : Set E) ∨ w ∈ (p.2.1 : Set E)).card := by
+        w ∈ (p.1.val : Set E) ∨ w ∈ (p.2.val : Set E)).card := by
     unfold coverFacetPairs
     rw [natCard_facet_pairs (fun R S : Face X ↦
       ∀ w ∈ extremePoints ℝ X, w ∈ (R : Set E) ∨ w ∈ (S : Set E))]
     refine congrArg Finset.card (Finset.filter_congr fun p _ ↦ ?_)
     simp only [Set.Finite.mem_toFinset]
   have eA : (univ.filter fun p : {G : Face X // G.rank = 4} × {G : Face X // G.rank = 4} ↦
-      (extremePoints ℝ (p.1.1 : Set E)).ncard = 4 ∧ (extremePoints ℝ (p.2.1 : Set E)).ncard = 4 ∧
-        Adj p.1.1 p.2.1).card =
+      (extremePoints ℝ (p.1.val : Set E)).ncard = 4 ∧ (extremePoints ℝ (p.2.val : Set E)).ncard =
+          4 ∧
+        Adj p.1.val p.2.val).card =
       Nat.card {p : Face X × Face X // p.1.rank = 4 ∧ p.2.rank = 4 ∧
         (extremePoints ℝ (p.1 : Set E)).ncard = 4 ∧ (extremePoints ℝ (p.2 : Set E)).ncard = 4 ∧
         ∃ K : Face X, K.rank = 3 ∧ (K : Set E) = (p.1 : Set E) ∩ (p.2 : Set E)} :=
@@ -646,14 +653,14 @@ theorem coverFacetPairs_eq (hX : PolytopeSet X)
       (extremePoints ℝ (S : Set E)).ncard = 4 ∧
       ∃ K : Face X, K.rank = 3 ∧ (K : Set E) = (R : Set E) ∩ (S : Set E))).symm
   have eL : (univ.filter fun R : {G : Face X // G.rank = 4} ↦
-      (extremePoints ℝ (R.1 : Set E)).ncard = 5).card =
+      (extremePoints ℝ (R.val : Set E)).ncard = 5).card =
       Nat.card {G : Face X // G.rank = 4 ∧ (extremePoints ℝ (G : Set E)).ncard = 5} :=
     (natCard_facets_and (fun G : Face X ↦ (extremePoints ℝ (G : Set E)).ncard = 5)).symm
   have eF : Fintype.card {G : Face X // G.rank = 4} = Nat.card {G : Face X // G.rank = 4} :=
     Nat.card_eq_fintype_card.symm
   have ek : ∀ w ∈ hX.extremePoints_finite.toFinset,
-      ((univ.filter fun R : {G : Face X // G.rank = 4} ↦ w ∈ (R.1 : Set E)).card : ℤ) *
-        (((univ.filter fun R : {G : Face X // G.rank = 4} ↦ w ∈ (R.1 : Set E)).card : ℤ) - 1) =
+      ((univ.filter fun R : {G : Face X // G.rank = 4} ↦ w ∈ (R.val : Set E)).card : ℤ) *
+        (((univ.filter fun R : {G : Face X // G.rank = 4} ↦ w ∈ (R.val : Set E)).card : ℤ) - 1) =
       (facetExcess X w + 4) * (facetExcess X w + 3) := fun w _ ↦ by
     rw [← natCard_facets_and (fun G : Face X ↦ w ∈ (G : Set E))]
     unfold facetExcess

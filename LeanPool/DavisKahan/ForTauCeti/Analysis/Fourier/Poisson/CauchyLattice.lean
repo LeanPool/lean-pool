@@ -58,7 +58,7 @@ private theorem tsum_nat_exp_neg_mul_add_one {a : ℝ} (ha : 0 < a) :
         ∑' n : ℕ, q ^ (n + 1) := by
       apply tsum_congr
       intro n
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       push_cast
       ring
@@ -90,7 +90,7 @@ private theorem tsum_int_exp_neg_mul_abs {a : ℝ} (ha : 0 < a) :
       change q ^ n = Real.exp (-a * |(((n : ℕ) : ℤ) : ℝ)|)
       rw [show |(((n : ℕ) : ℤ) : ℝ)| = (n : ℝ) by simp]
       simp only [q]
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ring
     · refine hgeo.congr fun n => ?_
@@ -99,7 +99,7 @@ private theorem tsum_int_exp_neg_mul_abs {a : ℝ} (ha : 0 < a) :
       change q ^ n = Real.exp (-a * |((-(n : ℤ) : ℤ) : ℝ)|)
       rw [show |((-(n : ℤ) : ℤ) : ℝ)| = (n : ℝ) by simp]
       simp only [q]
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ring
   have heven : Function.Even f := by
@@ -161,7 +161,7 @@ private theorem poisson_exponential_eq_cauchy_lattice
   have hPoisson := Real.tsum_eq_tsum_fourier_of_rpow_decay
     hfContinuous (by norm_num : (1 : ℝ) < 2) hfDecay hFourierDecay 0
   simpa only [f, zero_add, hFourier, Int.cast_zero, QuotientAddGroup.mk_zero,
-    fourier_eval_zero, mul_one] using hPoisson
+    AddCircle.fourier_eval_zero, mul_one] using hPoisson
 
 /-- The Cauchy lattice sum, written in exponential rather than hyperbolic
 notation. -/
@@ -318,7 +318,7 @@ private theorem tsum_odd_inv_sq_add_sq
   have hrpos : 0 < r := Real.exp_pos _
   have hrlt : r < 1 := Real.exp_lt_one_iff.mpr (by nlinarith only [hy, Real.pi_pos])
   have hFullExp : Real.exp (-(2 * Real.pi * y)) = r ^ 2 := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     norm_num
     ring

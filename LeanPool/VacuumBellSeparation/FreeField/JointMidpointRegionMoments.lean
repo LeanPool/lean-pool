@@ -91,11 +91,11 @@ structure JointWeightedMomentFamily {μ : ℝ} (hμ : 0 < μ) (s b : ℝ) where
   field_pairing : ∀ α (x : SourceTestSpace hμ (jointSourceRegion s)),
     inner ℂ (ofReal (x : SourceHilbert hμ (jointSourceRegion s)))
       ((sourceReserve hμ (jointSourceRegion s) ^ b) (field α)) =
-      (normalizedCenteredSourceMoment (spatialAxisDisplacement (s / 2) 0) s x.1.1 α : ℂ)
+      (normalizedCenteredSourceMoment (spatialAxisDisplacement (s / 2) 0) s x.val.1 α : ℂ)
   momentum_pairing : ∀ α (x : SourceTestSpace hμ (jointSourceRegion s)),
     inner ℂ (ofReal (x : SourceHilbert hμ (jointSourceRegion s)))
       ((sourceReserve hμ (jointSourceRegion s) ^ b) (momentum α)) =
-      (normalizedCenteredSourceMoment (spatialAxisDisplacement (s / 2) 0) s x.1.2 α : ℂ)
+      (normalizedCenteredSourceMoment (spatialAxisDisplacement (s / 2) 0) s x.val.2 α : ℂ)
 
 /-- Existence and degree growth are consequences of the actual modular
 moment estimates, with constants fixed before the mass and separation. -/

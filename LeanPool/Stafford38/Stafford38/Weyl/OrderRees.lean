@@ -74,16 +74,19 @@ theorem mem_orderReesSubring_iff
       ∀ N, f.coeff N ∈ orderPiece k n N :=
   Iff.rfl
 
+theorem monomial_mem_orderReesSubring (N : ℕ) (z : orderPiece k n N) :
+    Polynomial.monomial N (z : PresentedWeyl k n) ∈ orderReesSubring (n := n) k := by
+  intro M
+  rw [Polynomial.coeff_monomial_apply]
+  split_ifs with h
+  · subst M
+    exact z.property
+  · exact Submodule.zero_mem _
+
 /-- A filtered operator inserted in its declared Rees degree. -/
 def orderReesMonomial (N : ℕ) (z : orderPiece k n N) :
     OrderReesRing (n := n) k :=
-  ⟨Polynomial.monomial N (z : PresentedWeyl k n), by
-    intro M
-    rw [Polynomial.coeff_monomial_apply]
-    split_ifs with h
-    · subst M
-      exact z.property
-    · exact Submodule.zero_mem _⟩
+  ⟨Polynomial.monomial N (z : PresentedWeyl k n), monomial_mem_orderReesSubring k N z⟩
 
 @[simp]
 theorem orderReesMonomial_coe (N : ℕ) (z : orderPiece k n N) :

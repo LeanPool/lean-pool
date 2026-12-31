@@ -66,8 +66,8 @@ def transportData : LocalTransports X ι (Equiv.Perm U) where
  cover := D.cover
  read := fun i => coboundary (localCoordinates D i)
  agree i j γ δ h := by
-   let p : Curve X := ⟨fun t => (γ t).val, continuous_subtype_val.comp γ.continuous⟩
-   have J (t : I) : p t ∈ O j := (show p t = (δ t).val from h t).symm ▸ (δ t).2
+   let p : Curve X := ⟨fun t => (γ t).val, continuous_subtypeVal.comp γ.continuous⟩
+   have J (t : I) : p t ∈ O j := (show p t = (δ t).val from h t).symm ▸ (δ t).property
    have W (t) : δ t =⟨p t, J t⟩ := Subtype.ext (h _).symm
    ext a : 1
    change ((localCoordinates D i (γ 0)).symm (localCoordinates D i (γ 1) a))
@@ -77,7 +77,7 @@ def transportData : LocalTransports X ι (Equiv.Perm U) where
    change (D.fiberEquiv (p 0)).symm (D.branch i (γ 0) d) = (D.fiberEquiv (p 0)).symm (D.branch j
      ⟨p 0, J 0⟩ b)
    exact congrArg _ (D.agree_along_path p (show ∀ t, p t ∈ O i from fun t =>
-     (γ t).2) J 1 0 ((D.localCoordinates_eq i (γ 1) a).trans (D.localCoordinates_eq j ⟨p 1,
+     (γ t).property) J 1 0 ((D.localCoordinates_eq i (γ 1) a).trans (D.localCoordinates_eq j ⟨p 1,
      J 1⟩ a).symm))
 
 variable [SimplyConnectedSpace X]

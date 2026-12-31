@@ -108,7 +108,8 @@ theorem memLp_and_lpNorm_le_rpow_mul
     ENNReal.mul_lt_top
       (ENNReal.rpow_lt_top_of_nonneg ha.le hf.eLpNorm_ne_top)
       (ENNReal.rpow_lt_top_of_nonneg hb.le hg.eLpNorm_ne_top)
-  refine ⟨hbound.trans_lt hfinite, ?_⟩
+  refine ⟨(memLp_iff_eLpNorm_of_pos (ENNReal.toReal_pos_iff.mp hr).1).mpr
+    (hbound.trans_lt hfinite), ?_⟩
   simpa only [comparisonLpNorm, ENNReal.toReal_mul, ENNReal.toReal_rpow] using
     ENNReal.toReal_mono hfinite.ne hbound
 

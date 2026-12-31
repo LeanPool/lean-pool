@@ -445,46 +445,46 @@ theorem exists_normalTensor_blockDecomp_with_isometry_of_hasInvariantProjectorCl
   choose ρf tf hρf htf hEigf using hPF
   let κ := {k : Fin r₀ // ∃ i, blocks₀ k i ≠ 0}
   let e : Fin (Fintype.card κ) ≃ κ := (Fintype.equivFin κ).symm
-  let μf : κ → ℂ := fun x => ((Real.sqrt (tf x.1 x.2) : ℝ) : ℂ)
-  let normalized : (x : κ) → MPTensor α (Fin (dim₀ x.1)) := fun x i =>
-    (μf x)⁻¹ • blocks₀ x.1 i
+  let μf : κ → ℂ := fun x => ((Real.sqrt (tf x.val x.property) : ℝ) : ℂ)
+  let normalized : (x : κ) → MPTensor α (Fin (dim₀ x.val)) := fun x i =>
+    (μf x)⁻¹ • blocks₀ x.val i
   have hμpos : ∀ x : κ, (0 : ℂ) < μf x := by
     intro x
-    change (0 : ℂ) < ((Real.sqrt (tf x.1 x.2) : ℝ) : ℂ)
-    exact Complex.zero_lt_real.mpr (Real.sqrt_pos.mpr (htf x.1 x.2))
+    change (0 : ℂ) < ((Real.sqrt (tf x.val x.property) : ℝ) : ℂ)
+    exact Complex.zero_lt_real.mpr (Real.sqrt_pos.mpr (htf x.val x.property))
   have hμne : ∀ x : κ, μf x ≠ 0 := fun x => (hμpos x).ne'
   have hrecover : ∀ (x : κ) (i : α),
-      μf x • normalized x i = blocks₀ x.1 i := by
+      μf x • normalized x i = blocks₀ x.val i := by
     intro x i
     simp only [normalized, smul_smul, mul_inv_cancel₀ (hμne x), one_smul]
-  refine ⟨Fintype.card κ, fun j => dim₀ (e j).1,
-    fun j => μf (e j), fun j => normalized (e j), fun j => V₀ (e j).1,
-    fun j => hpos (e j).1, fun j => hμpos (e j), ?_,
-    fun j => hiso (e j).1, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨Fintype.card κ, fun j => dim₀ (e j).val,
+    fun j => μf (e j), fun j => normalized (e j), fun j => V₀ (e j).val,
+    fun j => hpos (e j).val, fun j => hμpos (e j), ?_,
+    fun j => hiso (e j).val, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro j
-    have : NeZero (dim₀ (e j).1) := ⟨(hpos (e j).1).ne'⟩
+    have : NeZero (dim₀ (e j).val) := ⟨(hpos (e j).val).ne'⟩
     exact isNormalTensor_invSqrt_smul_of_unique_peripheral
-      (blocks₀ (e j).1) (hirr (e j).1)
-      (ρf (e j).1 (e j).2) (tf (e j).1 (e j).2)
-      (hρf (e j).1 (e j).2) (htf (e j).1 (e j).2)
-      (hEigf (e j).1 (e j).2)
+      (blocks₀ (e j).val) (hirr (e j).val)
+      (ρf (e j).val (e j).property) (tf (e j).val (e j).property)
+      (hρf (e j).val (e j).property) (htf (e j).val (e j).property)
+      (hEigf (e j).val (e j).property)
       (fun z hz hnorm =>
-        hPer (V₀ (e j).1) (blocks₀ (e j).1)
-          (ρf (e j).1 (e j).2) (tf (e j).1 (e j).2)
-          (hiso (e j).1) (hint (e j).1) (hirr (e j).1)
-          (hρf (e j).1 (e j).2) (htf (e j).1 (e j).2)
-          (hEigf (e j).1 (e j).2) z hz hnorm)
+        hPer (V₀ (e j).val) (blocks₀ (e j).val)
+          (ρf (e j).val (e j).property) (tf (e j).val (e j).property)
+          (hiso (e j).val) (hint (e j).val) (hirr (e j).val)
+          (hρf (e j).val (e j).property) (htf (e j).val (e j).property)
+          (hEigf (e j).val (e j).property) z hz hnorm)
   · intro j l hjl
-    exact horth (e j).1 (e l).1 fun h => hjl (e.injective (Subtype.ext h))
+    exact horth (e j).val (e l).val fun h => hjl (e.injective (Subtype.ext h))
   · intro j i
     rw [hrecover]
-    exact hint (e j).1 i
+    exact hint (e j).val i
   · intro j i
     rw [hrecover]
-    exact hintStar (e j).1 i
+    exact hintStar (e j).val i
   · intro j i
     rw [hrecover]
-    exact hcorner (e j).1 i
+    exact hcorner (e j).val i
   · intro i
     have hfull : A i =
         ∑ k : Fin r₀, V₀ k * blocks₀ k i * (V₀ k)ᴴ := by
@@ -508,18 +508,18 @@ theorem exists_normalTensor_blockDecomp_with_isometry_of_hasInvariantProjectorCl
     have hsubtype :
         ∑ k ∈ Finset.univ.filter (fun k => ∃ w, blocks₀ k w ≠ 0),
             V₀ k * blocks₀ k i * (V₀ k)ᴴ =
-          ∑ x : κ, V₀ x.1 * blocks₀ x.1 i * (V₀ x.1)ᴴ :=
+          ∑ x : κ, V₀ x.val * blocks₀ x.val i * (V₀ x.val)ᴴ :=
       Finset.sum_subtype _ (by simp) _
     calc
       A i = ∑ k : Fin r₀, V₀ k * blocks₀ k i * (V₀ k)ᴴ := hfull
-      _ = ∑ x : κ, V₀ x.1 * blocks₀ x.1 i * (V₀ x.1)ᴴ := by
+      _ = ∑ x : κ, V₀ x.val * blocks₀ x.val i * (V₀ x.val)ᴴ := by
         rw [← hkeep, hsubtype]
       _ = ∑ j : Fin (Fintype.card κ),
-          V₀ (e j).1 * blocks₀ (e j).1 i * (V₀ (e j).1)ᴴ :=
+          V₀ (e j).val * blocks₀ (e j).val i * (V₀ (e j).val)ᴴ :=
         (Equiv.sum_comp e
-          (fun x : κ => V₀ x.1 * blocks₀ x.1 i * (V₀ x.1)ᴴ)).symm
+          (fun x : κ => V₀ x.val * blocks₀ x.val i * (V₀ x.val)ᴴ)).symm
       _ = ∑ j : Fin (Fintype.card κ),
-          V₀ (e j).1 * (μf (e j) • normalized (e j) i) * (V₀ (e j).1)ᴴ := by
+          V₀ (e j).val * (μf (e j) • normalized (e j) i) * (V₀ (e j).val)ᴴ := by
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [hrecover]
   · -- Positive-length matrix product vector equality.
@@ -534,11 +534,11 @@ theorem exists_normalTensor_blockDecomp_with_isometry_of_hasInvariantProjectorCl
       push Not at hnot
       exact hne (mpv_eq_zero_of_letter_zero (blocks₀ k) hnot hN σ)
     have hsubtype : ∑ k ∈ Finset.univ.filter (fun k => ∃ i, blocks₀ k i ≠ 0),
-        mpv (blocks₀ k) σ = ∑ x : κ, mpv (blocks₀ x.1) σ :=
+        mpv (blocks₀ k) σ = ∑ x : κ, mpv (blocks₀ x.val) σ :=
       Finset.sum_subtype _ (by simp) _
-    have hequiv : ∑ x : κ, mpv (blocks₀ x.1) σ
-        = ∑ j : Fin (Fintype.card κ), mpv (blocks₀ (e j).1) σ :=
-      (Equiv.sum_comp e (fun x : κ => mpv (blocks₀ x.1) σ)).symm
+    have hequiv : ∑ x : κ, mpv (blocks₀ x.val) σ
+        = ∑ j : Fin (Fintype.card κ), mpv (blocks₀ (e j).val) σ :=
+      (Equiv.sum_comp e (fun x : κ => mpv (blocks₀ x.val) σ)).symm
     rw [hA, ← hkeep, hsubtype, hequiv, mpv_toTensorFromBlocks_eq_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [mpv_smul, smul_eq_mul, ← mul_assoc, ← mul_pow,
@@ -557,8 +557,8 @@ theorem exists_normalTensor_blockDecomp_with_isometry_of_hasInvariantProjectorCl
             (Matrix.trace_sum _ _).symm
           _ = (D : ℂ) := by rw [hsum, Matrix.trace_one, Fintype.card_fin]
       exact_mod_cast hc
-    calc ∑ j : Fin (Fintype.card κ), dim₀ (e j).1
-        = ∑ x : κ, dim₀ x.1 := Equiv.sum_comp e (fun x : κ => dim₀ x.1)
+    calc ∑ j : Fin (Fintype.card κ), dim₀ (e j).val
+        = ∑ x : κ, dim₀ x.val := Equiv.sum_comp e (fun x : κ => dim₀ x.val)
       _ = ∑ k ∈ Finset.univ.filter (fun k => ∃ i, blocks₀ k i ≠ 0), dim₀ k :=
           (Finset.sum_subtype _ (by simp) _).symm
       _ ≤ ∑ k : Fin r₀, dim₀ k :=

@@ -114,7 +114,7 @@ theorem toLin_complexMultiplicationMatrix (u z : ℂ) :
       Complex.measurableEquivPi (u * z) := by
   funext i
   fin_cases i <;>
-    simp only [Matrix.toLin'_apply]
+    simp only [Matrix.toLin'_apply', Matrix.mulVecLin_apply]
   all_goals simp [complexMultiplicationMatrix, Matrix.mulVec,
       Complex.mul_re, Complex.mul_im]; ring
 
@@ -131,7 +131,7 @@ theorem measurePreserving_complex_mul_of_norm_one (u : ℂ) (hu : ‖u‖ = 1) :
   have hmap := Real.map_matrix_volume_pi_eq_smul_volume_pi hdet
   have hmap' : Measure.map (Matrix.toLin' (complexMultiplicationMatrix u)) volume =
       (volume : Measure (Fin 2 → ℝ)) := by
-    rw [hmap, det_complexMultiplicationMatrix, hnormSq]
+    rw [Matrix.toLin'_apply', hmap, det_complexMultiplicationMatrix, hnormSq]
     simp
   have hlinear : MeasurePreserving
       (Matrix.toLin' (complexMultiplicationMatrix u)) volume volume :=
@@ -437,11 +437,10 @@ theorem sum_coefficientsAtHolomorphicDegree {n : ℕ}
   by_cases hpq : pq ∈ c.support
   · have hd : totalHolomorphicDegree pq.1 ∈ activeHolomorphicDegrees c :=
       Finset.mem_image.mpr ⟨pq, hpq, rfl⟩
-    change (Finsupp.lapply pq :
-      (ComplexHermite.HermiteMultiIndex n →₀ ℂ) →ₗ[ℂ] ℂ)
+    change (FunLike.evalLinearMap ℂ (ComplexHermite.HermiteMultiIndex n →₀ ℂ) pq)
         (∑ d ∈ activeHolomorphicDegrees c,
           coefficientsAtHolomorphicDegree c d) = c pq
-    simp_rw [map_sum, Finsupp.lapply_apply]
+    simp_rw [map_sum, FunLike.evalLinearMap_apply]
     rw [Finset.sum_eq_single
       (totalHolomorphicDegree pq.1)]
     · simp [coefficientsAtHolomorphicDegree, hc pq hpq]
@@ -450,11 +449,10 @@ theorem sum_coefficientsAtHolomorphicDegree {n : ℕ}
     · exact fun hnot ↦ (hnot hd).elim
   · have hz : c pq = 0 := by
       simpa [Finsupp.mem_support_iff] using hpq
-    change (Finsupp.lapply pq :
-      (ComplexHermite.HermiteMultiIndex n →₀ ℂ) →ₗ[ℂ] ℂ)
+    change (FunLike.evalLinearMap ℂ (ComplexHermite.HermiteMultiIndex n →₀ ℂ) pq)
         (∑ d ∈ activeHolomorphicDegrees c,
           coefficientsAtHolomorphicDegree c d) = c pq
-    simp_rw [map_sum, Finsupp.lapply_apply]
+    simp_rw [map_sum, FunLike.evalLinearMap_apply]
     rw [hz]
     apply Finset.sum_eq_zero
     intro d hd
@@ -871,7 +869,7 @@ theorem finiteHomogeneousQuotientL2_coeFn {n : ℕ} (hn : 0 < n)
     (Q : ConfigurationPolynomial n)
     (hsum : ∀ z, finiteZeroAntiholomorphicHermiteSum n hn S c z =
       vandermonde z * MvPolynomial.eval z Q) :
-    (finiteHomogeneousQuotientL2 hn S c hAlt).1 =ᵐ[ginibreMeasure n]
+    (finiteHomogeneousQuotientL2 hn S c hAlt).val =ᵐ[ginibreMeasure n]
       fun z ↦ (groundStateNormalization n : ℂ) * MvPolynomial.eval z Q := by
   have hcoe := inverseVandermondeL2_coeFn_public hn
     (finiteZeroHermiteL2 n hn S c)
@@ -906,13 +904,13 @@ theorem ginibreGlobalPhaseL2_finiteHomogeneousQuotient {n d : ℕ}
         u ^ d * MvPolynomial.eval z Q)
     (u : ℂ) (hu : ‖u‖ = 1) :
     ginibreGlobalPhaseL2 hn u hu
-        (finiteHomogeneousQuotientL2 hn S c hAlt).1 =
-      u ^ d • (finiteHomogeneousQuotientL2 hn S c hAlt).1 := by
+        (finiteHomogeneousQuotientL2 hn S c hAlt).val =
+      u ^ d • (finiteHomogeneousQuotientL2 hn S c hAlt).val := by
   let q := finiteHomogeneousQuotientL2 hn S c hAlt
-  change ginibreGlobalPhaseL2 hn u hu q.1 = u ^ d • q.1
+  change ginibreGlobalPhaseL2 hn u hu q.val = u ^ d • q.val
   apply Lp.ext
   have hq := finiteHomogeneousQuotientL2_coeFn hn S c hAlt Q hsum
-  change q.1 =ᵐ[ginibreMeasure n]
+  change q.val =ᵐ[ginibreMeasure n]
     (fun z ↦ (groundStateNormalization n : ℂ) * MvPolynomial.eval z Q) at hq
   have hqcomp :=
     (measurePreserving_globalPhase_ginibreMeasure hn u hu).quasiMeasurePreserving.ae_eq_comp hq
@@ -925,14 +923,14 @@ theorem ginibreGlobalPhaseL2_finiteHomogeneousQuotient {n d : ℕ}
       ext z
       simp]
     exact hcoll
-  filter_upwards [Lp.coeFn_compMeasurePreserving q.1
+  filter_upwards [Lp.coeFn_compMeasurePreserving q.val
       (measurePreserving_globalPhase_ginibreMeasure hn u hu),
-    hqcomp, hq, Lp.coeFn_smul (u ^ d) q.1, hout] with
+    hqcomp, hq, Lp.coeFn_smul (u ^ d) q.val, hout] with
       z hcomp hsrc htgt hsmul hz
-  rw [show (ginibreGlobalPhaseL2 hn u hu q.1) z =
-      q.1 (globalPhase u z) by exact hcomp]
-  rw [show (u ^ d • q.1) z = u ^ d • q.1 z by exact hsmul]
-  change q.1 (globalPhase u z) =
+  rw [show (ginibreGlobalPhaseL2 hn u hu q.val) z =
+      q.val (globalPhase u z) by exact hcomp]
+  rw [show (u ^ d • q.val) z = u ^ d • q.val z by exact hsmul]
+  change q.val (globalPhase u z) =
     (groundStateNormalization n : ℂ) *
       MvPolynomial.eval (globalPhase u z) Q at hsrc
   rw [hsrc]

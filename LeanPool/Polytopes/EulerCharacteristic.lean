@@ -13,6 +13,7 @@ import Mathlib.Analysis.Convex.Topology
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Module
 import Mathlib.Topology.Order.Compact
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # The Euler characteristic of a compact convex set cut into convex pieces

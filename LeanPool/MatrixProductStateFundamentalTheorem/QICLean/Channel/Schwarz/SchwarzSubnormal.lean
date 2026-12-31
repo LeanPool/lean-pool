@@ -292,7 +292,7 @@ private theorem topLeft_schwarz_of_normal_extension
           (S Nᴴ * S N).submatrix e.symm e.symm).PosSemidef := by
       simpa only [Sf, Nf, ρ, Matrix.conjTranspose_reindex, Matrix.symm_reindexLinearEquiv,
         reindex_apply, conjTranspose_submatrix, submatrix_mul_equiv, LinearMap.coe_comp,
-        LinearEquiv.coe_coe, Function.comp_apply, Matrix.coe_reindexLinearEquiv,
+        LinearEquiv.coe_toLinearMap, Function.comp_apply, Matrix.coe_reindexLinearEquiv,
         Matrix.reindexLinearEquiv_mul, Matrix.submatrix_sub, Equiv.symm_symm,
         submatrix_submatrix, Equiv.symm_comp_self, submatrix_id_id] using hLeftf
     simpa only [submatrix_sub, Pi.sub_apply, submatrix_submatrix, Equiv.symm_comp_self,
@@ -308,7 +308,7 @@ private theorem topLeft_schwarz_of_normal_extension
           (S N * S Nᴴ).submatrix e.symm e.symm).PosSemidef := by
       simpa only [Sf, Nf, ρ, Matrix.conjTranspose_reindex, Matrix.symm_reindexLinearEquiv,
         reindex_apply, conjTranspose_submatrix, conjTranspose_conjTranspose,
-        submatrix_mul_equiv, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+        submatrix_mul_equiv, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
         Matrix.coe_reindexLinearEquiv, Matrix.reindexLinearEquiv_mul, Matrix.submatrix_sub,
         Equiv.symm_symm, submatrix_submatrix, Equiv.symm_comp_self, submatrix_id_id] using
         hRightf

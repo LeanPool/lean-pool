@@ -196,7 +196,7 @@ theorem notMem_spectrum_addBounded_of_offDiagonal_form_gap
         (⟪U.reflectionOperator (TauCeti.LinearPMap.addBounded A Hop x -
           ((lam : ℝ) : ℂ) • (x : E)), (x : E)⟫_ℂ).re := by
     intro x
-    have hx : ((x : E)) ∈ A.domain := x.2
+    have hx : ((x : E)) ∈ A.domain := x.property
     have hsplit : TauCeti.LinearPMap.addBounded A Hop x -
         ((lam : ℝ) : ℂ) • (x : E)
         = (A ⟨(x : E), hx⟩ - ((lam : ℝ) : ℂ) • (x : E)) + Hop (x : E) := by

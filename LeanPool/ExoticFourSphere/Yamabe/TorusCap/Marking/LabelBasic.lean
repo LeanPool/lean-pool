@@ -101,9 +101,10 @@ theorem homotopicToOne_core {f : DiskBundle → GaugeGroup} (hf : Continuous f) 
   constructor
   · intro h
     let shrink : I × DiskBundle → DiskBundle := fun q =>
-      (⟨(1 - (q.1 : ℝ)) • q.2.1.1, by
-        rw [norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr q.1.2.2)]
-        exact (mul_le_of_le_one_left (norm_nonneg _) (sub_le_self _ q.1.2.1)).trans q.2.1.2⟩, q.2.2)
+      (⟨(1 - (q.1 : ℝ)) • q.2.1.val, by
+        rw [norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr q.1.property.2)]
+        exact (mul_le_of_le_one_left (norm_nonneg _) (sub_le_self _ q.1.property.1)).trans
+            q.2.1.property⟩, q.2.2)
     apply (h.comp continuous_snd).of_homotopy (f ∘ shrink)
     · apply hf.comp; unfold shrink; fun_prop
     · simp [shrink]
@@ -124,7 +125,7 @@ theorem windingPair_ker {n : ℕ∞} (hg : Bundle.Gauge 1 1 n g) :
   have H (γ : ℝ → DiskBundle) (hγ : Smooth 1 γ) (e : γ 1 = γ 0) :
       coverProjection (UniversalGaugeCover.wind (fun s => SpinGaugeGroup.vert (g (γ s)))) = 1 :=
     UniversalGaugeCover.proj_wind_loop ((vert_continuous hg).comp (hγ.continuous.comp
-      continuous_subtype_val))
+      continuous_subtypeVal))
       (by simp [e])
   exact Prod.ext (H A smA A1) (H B smB B1)
 
@@ -144,8 +145,8 @@ theorem windingPair_mul (hg : Bundle.Gauge 1 1 0 g) (hh : Bundle.Gauge 1 1 0 h) 
       simp
     rw [eq]
     exact UniversalGaugeCover.wind_mul
-      ((vert_continuous hg).comp (hγ.continuous.comp continuous_subtype_val))
-      ((vert_continuous hh).comp (hγ.continuous.comp continuous_subtype_val))
+      ((vert_continuous hg).comp (hγ.continuous.comp continuous_subtypeVal))
+      ((vert_continuous hh).comp (hγ.continuous.comp continuous_subtypeVal))
       (by simp [run, e])
   exact Prod.ext (H A smA A1) (H B smB B1)
 

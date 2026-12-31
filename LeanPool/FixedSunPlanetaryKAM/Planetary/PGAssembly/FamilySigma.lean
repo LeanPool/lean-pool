@@ -32,12 +32,12 @@ theorem fam_isSigmaCompact_inter {m : ℕ} {O C : Set (Fin m → ℝ)} (hO : IsO
   have hs : SigmaCompactSpace O := inferInstance
   obtain ⟨K, hK, hcov⟩ := SigmaCompactSpace.exists_compact_covering (X := O)
   refine ⟨fun n => (Subtype.val '' (K n)) ∩ C, fun n => ?_, ?_⟩
-  · exact ((hK n).image continuous_subtype_val).inter_right hC
+  · exact ((hK n).image continuous_subtypeVal).inter_right hC
   · ext x
     simp only [mem_iUnion, mem_inter_iff]
     constructor
     · rintro ⟨n, ⟨y, hy, rfl⟩, hc⟩
-      exact ⟨y.2, hc⟩
+      exact ⟨y.property, hc⟩
     · rintro ⟨hx, hc⟩
       have : (⟨x, hx⟩ : O) ∈ ⋃ n, K n := by rw [hcov]; trivial
       obtain ⟨n, hn⟩ := mem_iUnion.1 this

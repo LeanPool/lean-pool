@@ -50,22 +50,22 @@ namespace QED.WickModel
 theorem not_isLoopLine_of_fin_one {κ : Fin 1 → Wick.VertexKind} {C : Contraction 1 1 κ}
     (hext : ExternalsAttached C) (f : Line C) : ¬ IsLoopLine f := by
   intro _
-  obtain ⟨t, ht⟩ : ∃ t, C.1.1 (.inl 0) = .inr t := by
-    rcases h : C.1.1 (.inl 0) with i | t
+  obtain ⟨t, ht⟩ : ∃ t, C.val.1 (.inl 0) = .inr t := by
+    rcases h : C.val.1 (.inl 0) with i | t
     · exact absurd h (hext.1 0 i)
     · exact ⟨t, rfl⟩
   have hfv : ∀ x y : Wick.FermionVertex κ, x = y := fun x y =>
     Subtype.ext (Subsingleton.elim _ _)
   rcases f with f | g
   · obtain ⟨s, hs⟩ := f
-    rcases h : C.1.1 (.inr s) with i | s'
+    rcases h : C.val.1 (.inr s) with i | s'
     · simp [h] at hs
     · rw [hfv s' t, ← ht] at h
-      exact Sum.inr_ne_inl (C.1.1.injective h)
+      exact Sum.inr_ne_inl (C.val.1.injective h)
   · obtain ⟨s, s', -, hkey⟩ := g
     have hκ0 : (κ 0).photonSlots ≤ 1 := by
-      have := t.2
-      rw [Subsingleton.elim t.1 0] at this
+      have := t.property
+      rw [Subsingleton.elim t.val 0] at this
       revert this
       cases κ 0 <;> decide
     have hs : (κ s.1).photonSlots ≤ 1 := by
@@ -74,10 +74,10 @@ theorem not_isLoopLine_of_fin_one {κ : Fin 1 → Wick.VertexKind} {C : Contract
     have hs' : (κ s'.1).photonSlots ≤ 1 := by
       rw [Subsingleton.elim s'.1 0]
       exact hκ0
-    have h1 := s.2.2
-    have h2 := s'.2.2
-    have h3 := s.1.2
-    have h4 := s'.1.2
+    have h1 := s.2.isLt
+    have h2 := s'.2.isLt
+    have h3 := s.1.isLt
+    have h4 := s'.1.isLt
     simp only [Wick.photonKey] at hkey
     omega
 

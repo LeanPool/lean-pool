@@ -100,9 +100,9 @@ private theorem cubeEuclideanWspFullENorm_descendant_lt_top_of_le_one {d : ℕ}
     (ne_of_gt (lt_trans zero_lt_one p.one_lt)) p.lt_top.ne
   have hroot := descendantsENNAverage_cubeEuclideanWspFullENorm_root_le
     Q j s p h.toField
-  have hscale : (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.1) < ∞ :=
+  have hscale : (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.val) < ∞ :=
     ENNReal.rpow_lt_top_of_nonneg
-      (mul_nonneg (Nat.cast_nonneg _) s.2.1.le) ENNReal.ofReal_ne_top
+      (mul_nonneg (Nat.cast_nonneg _) s.property.1.le) ENNReal.ofReal_ne_top
   have hroot_top : A ^ t⁻¹ < ∞ := by
     apply lt_of_le_of_lt hroot
     exact ENNReal.mul_lt_top hscale (lt_of_le_of_lt hunit ENNReal.one_lt_top)
@@ -306,7 +306,7 @@ private theorem negativeLocalization_pairing_le_dual_mul_full {d : ℕ}
       rw [show D = cubeEuclideanNegativeWspSmoothDualENorm Q s p F by rfl,
         cubeEuclideanNegativeWspSmoothDualENorm]
       exact le_iSup (fun u : CubeEuclideanWspSmoothUnitTest Q s p.conjugate =>
-        ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing F u.1|) u
+        ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing F u.val|) u
     have hpair : cubeEuclideanNormalizedSmoothPairing F hs =
         r * cubeEuclideanNormalizedSmoothPairing F h := by
       exact negativeLocalization_pairing_scale F h r
@@ -403,7 +403,7 @@ theorem cubeEuclideanNegativeWspSmoothDualENorm_le_descendantsENNAverage {d : �
     (Q : TriadicCube d) (j : ℕ) (s : FractionalOrder) (p : FiniteLpExponent)
     (F : CubeEuclideanLpField Q FiniteLpExponent.two) :
     cubeEuclideanNegativeWspSmoothDualENorm Q s p F ≤
-      (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.1) *
+      (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.val) *
         (descendantsENNAverage Q j (fun R =>
           if hR : R ∈ descendantsAtDepth Q j then
             cubeEuclideanNegativeWspSmoothDualENorm R s p
@@ -423,43 +423,43 @@ theorem cubeEuclideanNegativeWspSmoothDualENorm_le_descendantsENNAverage {d : �
     else 0
   let b : TriadicCube d → ℝ≥0∞ := fun R =>
     if hR : R ∈ descendantsAtDepth Q j then
-      cubeEuclideanWspFullENorm R s p.conjugate h.1.toField
+      cubeEuclideanWspFullENorm R s p.conjugate h.val.toField
     else 0
   have hD : D.Nonempty := by simpa [D] using descendantsAtDepth_nonempty Q j
-  have hpart : cubeEuclideanNormalizedSmoothPairing F h.1 =
+  have hpart : cubeEuclideanNormalizedSmoothPairing F h.val =
       descendantsAverage Q j (fun R =>
         if hR : R ∈ descendantsAtDepth Q j then
           cubeEuclideanNormalizedSmoothPairing
             (F.restrictToSubcube
               (openCubeSet_subset_of_mem_descendantsAtDepth hR))
-            (h.1.restrictToSubcube
+            (h.val.restrictToSubcube
               (openCubeSet_subset_of_mem_descendantsAtDepth hR))
         else 0) :=
-    cubeEuclideanNormalizedSmoothPairing_descendants_eq Q j F h.1
+    cubeEuclideanNormalizedSmoothPairing_descendants_eq Q j F h.val
   have hlocal : ∀ (R : TriadicCube d) (hR : R ∈ D),
       ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing
           (F.restrictToSubcube
             (openCubeSet_subset_of_mem_descendantsAtDepth (by simpa [D] using hR)))
-          (h.1.restrictToSubcube
+          (h.val.restrictToSubcube
             (openCubeSet_subset_of_mem_descendantsAtDepth (by simpa [D] using hR)))| ≤
         a R * b R := by
     intro R hR
     have hR' : R ∈ descendantsAtDepth Q j := by simpa [D] using hR
-    have htop : cubeEuclideanWspFullENorm R s p.conjugate h.1.toField < ∞ :=
+    have htop : cubeEuclideanWspFullENorm R s p.conjugate h.val.toField < ∞ :=
       cubeEuclideanWspFullENorm_descendant_lt_top_of_le_one
-        Q j s p.conjugate h.1 h.2 hR'
+        Q j s p.conjugate h.val h.property hR'
     simp only [a, b, dite_eq_left hR']
     exact negativeLocalization_pairing_le_dual_mul_full R s p
       (F.restrictToSubcube
         (openCubeSet_subset_of_mem_descendantsAtDepth hR'))
-      (h.1.restrictToSubcube
+      (h.val.restrictToSubcube
         (openCubeSet_subset_of_mem_descendantsAtDepth hR')) htop
   have hab : descendantsENNAverage Q j (fun R =>
       ENNReal.ofReal |if hR : R ∈ descendantsAtDepth Q j then
         cubeEuclideanNormalizedSmoothPairing
           (F.restrictToSubcube
             (openCubeSet_subset_of_mem_descendantsAtDepth hR))
-          (h.1.restrictToSubcube
+          (h.val.restrictToSubcube
             (openCubeSet_subset_of_mem_descendantsAtDepth hR))
       else 0|) ≤ descendantsENNAverage Q j (fun R => a R * b R) := by
     unfold descendantsENNAverage
@@ -472,7 +472,7 @@ theorem cubeEuclideanNegativeWspSmoothDualENorm_le_descendantsENNAverage {d : �
   have hbeq : descendantsENNAverage Q j (fun R => b R ^
       p.conjugate.exponent.toReal) =
       descendantsENNAverage Q j (fun R =>
-        cubeEuclideanWspFullENorm R s p.conjugate h.1.toField ^
+        cubeEuclideanWspFullENorm R s p.conjugate h.val.toField ^
           p.conjugate.exponent.toReal) := by
     unfold descendantsENNAverage
     congr 1
@@ -480,29 +480,29 @@ theorem cubeEuclideanNegativeWspSmoothDualENorm_le_descendantsENNAverage {d : �
     intro R hR
     simp only [b, dite_eq_left hR]
   have hpositive := descendantsENNAverage_cubeEuclideanWspFullENorm_root_le
-    Q j s p.conjugate h.1.toField
+    Q j s p.conjugate h.val.toField
   have hB : (descendantsENNAverage Q j (fun R => b R ^
       p.conjugate.exponent.toReal)) ^ p.conjugate.exponent.toReal⁻¹ ≤
-      (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.1) := by
+      (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.val) := by
     rw [hbeq]
     calc
       (descendantsENNAverage Q j (fun R =>
-          cubeEuclideanWspFullENorm R s p.conjugate h.1.toField ^
+          cubeEuclideanWspFullENorm R s p.conjugate h.val.toField ^
             p.conjugate.exponent.toReal)) ^ p.conjugate.exponent.toReal⁻¹ ≤
-          (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.1) *
-            cubeEuclideanWspFullENorm Q s p.conjugate h.1.toField := hpositive
-      _ ≤ (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.1) := by
+          (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.val) *
+            cubeEuclideanWspFullENorm Q s p.conjugate h.val.toField := hpositive
+      _ ≤ (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.val) := by
         simpa [mul_comm] using
-          mul_le_mul_left h.2 ((ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.1))
+          mul_le_mul_left h.property ((ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.val))
   have hholder := negativeLocalization_finite_holder_average D hD p a b
   calc
-    ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing F h.1| =
+    ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing F h.val| =
         ENNReal.ofReal |descendantsAverage Q j (fun R =>
           if hR : R ∈ descendantsAtDepth Q j then
             cubeEuclideanNormalizedSmoothPairing
               (F.restrictToSubcube
                 (openCubeSet_subset_of_mem_descendantsAtDepth hR))
-              (h.1.restrictToSubcube
+              (h.val.restrictToSubcube
                 (openCubeSet_subset_of_mem_descendantsAtDepth hR))
           else 0)| := by rw [hpart]
     _ ≤ descendantsENNAverage Q j (fun R =>
@@ -510,7 +510,7 @@ theorem cubeEuclideanNegativeWspSmoothDualENorm_le_descendantsENNAverage {d : �
           cubeEuclideanNormalizedSmoothPairing
             (F.restrictToSubcube
               (openCubeSet_subset_of_mem_descendantsAtDepth hR))
-            (h.1.restrictToSubcube
+            (h.val.restrictToSubcube
               (openCubeSet_subset_of_mem_descendantsAtDepth hR))
         else 0|) :=
       negativeLocalization_descendantsAverage_abs_le Q j _
@@ -520,13 +520,13 @@ theorem cubeEuclideanNegativeWspSmoothDualENorm_le_descendantsENNAverage {d : �
         (descendantsENNAverage Q j (fun R => b R ^
           p.conjugate.exponent.toReal)) ^ p.conjugate.exponent.toReal⁻¹ := by
       simpa [D, descendantsENNAverage] using hholder
-    _ ≤ (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.1) *
+    _ ≤ (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.val) *
         (descendantsENNAverage Q j (fun R => a R ^ p.exponent.toReal)) ^
           p.exponent.toReal⁻¹ := by
       simpa [mul_comm] using mul_le_mul_left hB
         ((descendantsENNAverage Q j (fun R => a R ^ p.exponent.toReal)) ^
           p.exponent.toReal⁻¹)
-    _ = (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.1) *
+    _ = (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.val) *
         (descendantsENNAverage Q j (fun R =>
           if hR : R ∈ descendantsAtDepth Q j then
             cubeEuclideanNegativeWspSmoothDualENorm R s p

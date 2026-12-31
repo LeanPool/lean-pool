@@ -254,7 +254,8 @@ theorem arc_full {γ : ℝ → ℂ} {a b : ℝ} (hab : a ≤ b) (hγ : Continuou
   rw [← hp];
   exact
     (p.isConnected_compl_range_of_injective fun s t h =>
-        e.symm.injective (Subtype.ext (hi (e.symm s).2 (e.symm t).2 h))).isPreconnected
+        e.symm.injective (Subtype.ext (hi (e.symm s).property
+            (e.symm t).property h))).isPreconnected
 
 /-- two points are not connected -/
 theorem two_points {X : Type*} [TopologicalSpace X] [T1Space X] {F : Set X} {x y : X}

@@ -42,15 +42,15 @@ theorem volume_two_unit_balls_toReal_le (a b : EuclideanSpace ℝ (Fin 3)) :
 
 theorem joint_spatialFourier_low_frequency (f : SpatialTestFunction)
     (a b : EuclideanSpace ℝ (Fin 3))
-    (hf : Function.support f.1 ⊆ Metric.ball a 1 ∪ Metric.ball b 1) :
+    (hf : Function.support f.val ⊆ Metric.ball a 1 ∪ Metric.ball b 1) :
     (∫ p in Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1, ‖spatialFourier f p‖ ^ 2) ≤
-      ((2 * Real.pi) ^ 3 * (4 / (9 * Real.pi))) * ∫ x, (f.1 x) ^ 2 := by
+      ((2 * Real.pi) ^ 3 * (4 / (9 * Real.pi))) * ∫ x, (f.val x) ^ 2 := by
   have h := spatialFourier_low_frequency_le_support_volume f _
     (volume_two_unit_balls_lt_top a b) hf
   calc
     _ ≤ ((4 * Real.pi / 3) *
-        (volume (Metric.ball a 1 ∪ Metric.ball b 1)).toReal) * ∫ x, (f.1 x) ^ 2 := h
-    _ ≤ ((4 * Real.pi / 3) * (8 * Real.pi / 3)) * ∫ x, (f.1 x) ^ 2 := by
+        (volume (Metric.ball a 1 ∪ Metric.ball b 1)).toReal) * ∫ x, (f.val x) ^ 2 := h
+    _ ≤ ((4 * Real.pi / 3) * (8 * Real.pi / 3)) * ∫ x, (f.val x) ^ 2 := by
       apply mul_le_mul_of_nonneg_right _ (integral_nonneg (fun _ => sq_nonneg _))
       exact mul_le_mul_of_nonneg_left (volume_two_unit_balls_toReal_le a b) (by positivity)
     _ = _ := by congr 1; field_simp; ring
@@ -72,8 +72,8 @@ theorem integrable_dispersion_fourier_norm_sq {μ : ℝ} (hμ : 0 ≤ μ)
 /-- The manuscript g estimate in its original Fourier normalization. -/
 theorem joint_position_L2_le_weighted_fourier {μ : ℝ} (hμ : 0 ≤ μ)
     (f : SpatialTestFunction) (a b : EuclideanSpace ℝ (Fin 3))
-    (hf : Function.support f.1 ⊆ Metric.ball a 1 ∪ Metric.ball b 1) :
-    (∫ x, (f.1 x) ^ 2) ≤
+    (hf : Function.support f.val ⊆ Metric.ball a 1 ∪ Metric.ball b 1) :
+    (∫ x, (f.val x) ^ 2) ≤
       (2 / (2 * Real.pi) ^ 3) * ∫ p, dispersion μ p * ‖spatialFourier f p‖ ^ 2 := by
   let B := Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1
   have hw := integrable_dispersion_fourier_norm_sq hμ f
@@ -90,7 +90,7 @@ theorem joint_position_L2_le_weighted_fourier {μ : ℝ} (hμ : 0 ≤ μ)
         mul_nonneg (Real.sqrt_nonneg _) (sq_nonneg _)))
   have hl := joint_spatialFourier_low_frequency f a b hf
   have hlhalf : (∫ p in B, ‖spatialFourier f p‖ ^ 2) ≤
-      ((2 * Real.pi) ^ 3 / 2) * ∫ x, (f.1 x) ^ 2 := by
+      ((2 * Real.pi) ^ 3 / 2) * ∫ x, (f.val x) ^ 2 := by
     apply hl.trans
     have h := mul_le_mul_of_nonneg_left joint_low_frequency_coefficient_lt_half.le
       (show 0 ≤ (2 * Real.pi) ^ 3 by positivity)
@@ -98,9 +98,9 @@ theorem joint_position_L2_le_weighted_fourier {μ : ℝ} (hμ : 0 ≤ μ)
   have hsplit := integral_add_compl (s := B) Metric.isOpen_ball.measurableSet
     (integrable_spatialFourier_norm_sq f)
   rw [integral_spatialFourier_norm_sq] at hsplit
-  have hmain : (2 * Real.pi) ^ 3 * (∫ x, (f.1 x) ^ 2) ≤
+  have hmain : (2 * Real.pi) ^ 3 * (∫ x, (f.val x) ^ 2) ≤
       2 * ∫ p, dispersion μ p * ‖spatialFourier f p‖ ^ 2 := by linarith
-  have hdiv : (∫ x, (f.1 x) ^ 2) ≤
+  have hdiv : (∫ x, (f.val x) ^ 2) ≤
       (2 * ∫ p, dispersion μ p * ‖spatialFourier f p‖ ^ 2) / (2 * Real.pi) ^ 3 :=
     (le_div_iff₀ (show 0 < (2 * Real.pi) ^ 3 by positivity)).mpr
       (by simpa only [mul_comm] using hmain)

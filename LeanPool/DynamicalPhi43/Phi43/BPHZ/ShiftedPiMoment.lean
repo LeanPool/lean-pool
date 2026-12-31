@@ -76,7 +76,7 @@ variable {f g : Ω → ℝ} {q : ℕ}
 theorem lintegral_enorm_pow_const_le [IsProbabilityMeasure P] (c : ℝ) {A : ℝ} (h : |c| ≤ A) :
     ∫⁻ _ : Ω, ‖c‖ₑ ^ q ∂P ≤ ENNReal.ofReal A ^ q := by
   rw [lintegral_const, measure_univ, mul_one, Real.eNorm_eq_ofReal_abs]
-  exact pow_le_pow_left' (ENNReal.ofReal_le_ofReal h) q
+  exact pow_le_pow_left (ENNReal.ofReal_le_ofReal h) q
 
 /-- Monotonicity in the power of `t ∈ (0, 1]`. -/
 theorem shiftedPi_tpow_mono {t e₁ e₂ A : ℝ} (hA : 0 ≤ A) (ht : t ∈ Set.Ioc (0 : ℝ) 1)

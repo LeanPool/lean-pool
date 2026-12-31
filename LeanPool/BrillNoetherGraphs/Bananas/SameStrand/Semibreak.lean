@@ -1399,12 +1399,6 @@ private theorem false_of_q_reduced_two_positive_same_strand_of_lt
   have hpqpos : ppos.val < qpos.val := by
     dsimp [ppos, qpos]
     omega
-  have hpVertex : B.pathVertex γ ppos = B.interiorVertex γ p := by
-    rw [B.pathVertex_eq_interiorVertex γ ppos hpInterior]
-    congr 2
-  have hqVertex : B.pathVertex γ qpos = B.interiorVertex γ q := by
-    rw [B.pathVertex_eq_interiorVertex γ qpos hqInterior]
-    congr 2
   let S : Finset B.graph.V := Finset.univ.filter fun z =>
     ∃ r : B.PathPosition γ,
       ppos.val ≤ r.val ∧ r.val ≤ qpos.val ∧ z = B.pathVertex γ r
@@ -1469,8 +1463,8 @@ private theorem false_of_q_reduced_two_positive_same_strand_of_lt
         (fun y _ => Int.natCast_nonneg
           (numEdges B.graph (B.pathVertex γ ppos) y)) hNextMem
     have hDp : 1 ≤ D (B.pathVertex γ ppos) := by
-      rw [hpVertex]
-      omega
+      rw [B.pathVertex_eq_interiorVertex γ ppos hpInterior]
+      congr 2
     omega
   · by_cases hrQ : r = qpos
     · subst r
@@ -1500,8 +1494,8 @@ private theorem false_of_q_reduced_two_positive_same_strand_of_lt
           (fun y _ => Int.natCast_nonneg
             (numEdges B.graph (B.pathVertex γ qpos) y)) hPreviousMem
       have hDq : 1 ≤ D (B.pathVertex γ qpos) := by
-        rw [hqVertex]
-        omega
+        rw [B.pathVertex_eq_interiorVertex γ qpos hqInterior]
+        congr 2
       omega
     · have hrLoStrict : ppos.val < r.val := by
         have hne : r.val ≠ ppos.val := fun h => hrP (Fin.ext h)

@@ -38,7 +38,7 @@ def unitCircleSurfaceValue {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F
     [NormedSpace ℂ F]
     (density : WholePlaneUnitCircle → F)
     (φ : SchwartzMap WholePlane ℂ) : F :=
-  ∫ y : WholePlaneUnitCircle, φ y.1 • density y ∂wholePlaneUnitCircleMeasure
+  ∫ y : WholePlaneUnitCircle, φ y.val • density y ∂wholePlaneUnitCircleMeasure
 
 end
 end FastDynamo

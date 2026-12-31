@@ -199,7 +199,7 @@ theorem exists_root (hK : IsClosed K) (hKf : IsPreconnected Kᶜ) (hcK : c ∈ K
         exacts [hz.2 h, Dat.not_pair hz.1 (Or.inl h), hz.2 h, Dat.not_pair hz.1 (Or.inr h)]
       rw [e]; exact X.sk_conn hK hKf
   refine ⟨fun z => exp (L z / 2), (l1.div_const 2).cexp, fun z hz => ?_⟩
-  rw [← exp_nat_mul, ← l2 z hz]; congr 1; push_cast; ring
+  rw [← exp_natCast_mul, ← l2 z hz]; congr 1; push_cast; ring
 
 /-- **The two inverse branches exist.** -/
 theorem exists_hv (hK : IsClosed K) (hKf : IsPreconnected Kᶜ) (hcK : c ∈ K) (hKd : ∀ z ∈ closure

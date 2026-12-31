@@ -132,7 +132,7 @@ theorem pairEuclideanDist_eq_norm_pairToWholePlane_sub (x y : ℝ × ℝ) :
     cellAngularSpeed h P angularSpeed n (P.scaleFamily.cellCenter n) = angularSpeed := by
   have hnorm : ‖(0 : WholePlane)‖ ≤ 1 - (h : ℝ) := by
     rw [norm_zero]
-    linarith [h.2.2]
+    linarith [h.property.2]
   rw [cellAngularSpeed, helicalCellCoordinate_cellCenter,
     parameterizedRadialCutoff_one_of_norm_le h hnorm, mul_one]
 
@@ -149,7 +149,7 @@ theorem cellAxialSpeed_cellCenter (n : ℕ) :
       P.scaleFamily.ell n * axialSpeed + P.scaleFamily.axialAmplitude tau n := by
   have hnorm : ‖(0 : WholePlane)‖ ≤ 1 - (h : ℝ) := by
     rw [norm_zero]
-    linarith [h.2.2]
+    linarith [h.property.2]
   have hdist : pairEuclideanDist (P.scaleFamily.cellCenter n) (P.scaleFamily.cellCenter n) ≤
       3 * P.scaleFamily.bufferRadius n / 4 := by
     rw [pairEuclideanDist, sub_self, norm_zero]

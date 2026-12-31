@@ -392,28 +392,22 @@ theorem scaleVariance_le_lagged_normalized_of_block_of_envelopes [NeZero d]
     (hgrid : IsRoundedGrid l (roundedGrid l n))
     {j p : ℤ} (hlj : l ≤ j) (hjp : j ≤ p)
     {Sj SStarj Kj : Mat d} (hSj : Sj.PosDef) (hStarj : SStarj.PosDef)
-    (hformj : toFullBlockMat (adaptedMean P (roundedGrid l n) j) =
-      schurBlock Sj SStarj Kj)
+    (hformj : toFullBlockMat (adaptedMean P (roundedGrid l n) j) = schurBlock Sj SStarj Kj)
     {Sp SStarp Kp : Mat d} (hSp : Sp.PosDef) (hStarp : SStarp.PosDef)
-    (hformp : toFullBlockMat (adaptedMean P (roundedGrid l n) p) =
-      schurBlock Sp SStarp Kp)
+    (hformp : toFullBlockMat (adaptedMean P (roundedGrid l n) p) = schurBlock Sp SStarp Kp)
     {epsj epsp : ℝ}
     (hposj : 0 < epsj) (hepsj1 : epsj ≤ 1)
     (htrj : (d : ℝ) * (schurHattedContrast Sj SStarj - 1) ≤ epsj)
     (hposp : 0 < epsp) (hepsp1 : epsp ≤ 1)
     (htrp : (d : ℝ) * (schurHattedContrast Sp SStarp - 1) ≤ epsp)
-    (hdropSmall : 4 * (d : ℝ) *
-      (adaptedHattedContrast P (roundedGrid l n) j -
+    (hdropSmall : 4 * (d : ℝ) * (adaptedHattedContrast P (roundedGrid l n) j -
         adaptedHattedContrast P (roundedGrid l n) p) ≤ 1)
     {Gc : ℕ}
     {S' : CoeffSpace d → ℝ} {cPt : ℝ} (hcPt0 : 0 ≤ cPt)
-    (hpt' : ∀ᵐ a ∂P,
-      BlockMatLoewnerLE (coarseBlock (adaptedCell (roundedGrid l n) j) a)
-        (blockScale (cPt *
-          normalizedSourceScale S' (j + (Gc : ℤ) - 1) a ^ g) E))
+    (hpt' : ∀ᵐ a ∂P, BlockMatLoewnerLE (coarseBlock (adaptedCell (roundedGrid l n) j) a)
+        (blockScale (cPt * normalizedSourceScale S' (j + (Gc : ℤ) - 1) a ^ g) E))
     {cE mu2 : ℝ} (hcEPt : cPt ≤ cE) (hcE1 : 1 ≤ cE) (hmu20 : 0 ≤ mu2)
-    (hmean : BlockMatLoewnerLE (adaptedMean P (roundedGrid l n) j)
-      (blockScale cE E))
+    (hmean : BlockMatLoewnerLE (adaptedMean P (roundedGrid l n) j) (blockScale cE E))
     (hmom : ∫⁻ a, ENNReal.ofReal
         (normalizedSourceScale S' (j + (Gc : ℤ) - 1) a ^ ((2 : ℕ) : ℝ)) ∂P ≤
       ENNReal.ofReal mu2)
@@ -422,48 +416,29 @@ theorem scaleVariance_le_lagged_normalized_of_block_of_envelopes [NeZero d]
     {F : BlockMat d} (hFsym : IsSymmetricBlockMat F)
     (hFpd : Book.Ch02.BlockPosDef F)
     {cN : ℝ} (hcN1 : 1 ≤ cN)
-    (hmeanpF2 : toFullBlockMat (adaptedMean P (roundedGrid l n) p) ≤
-      cN •
-        toFullBlockMat F)
+    (hmeanpF2 : toFullBlockMat (adaptedMean P (roundedGrid l n) p) ≤ cN • toFullBlockMat F)
     {Csub : ℝ} (hCsub : 0 < Csub)
-    (hsubdiv : ∀ (j' p' : ℤ), l ≤ j' → j' ≤ p' →
-      ∃ Z : Finset (Fin d → ℤ),
-        (↑Z : Set (Fin d → ℤ)) =
-            {w | adaptedCellCenter (roundedGrid l n) j' w ∈
+    (hsubdiv : ∀ (j' p' : ℤ), l ≤ j' → j' ≤ p' → ∃ Z : Finset (Fin d → ℤ),
+        (↑Z : Set (Fin d → ℤ)) = {w | adaptedCellCenter (roundedGrid l n) j' w ∈
               adaptedCell (roundedGrid l n) p'} ∧
           Z.card = 3 ^ (d * (p' - j').toNat) ∧ Z.Nonempty ∧
-          lqSchattenSize P 2
-              (fun a ↦ blockSub
-                (ofFullBlockMat ((Z.card : ℝ)⁻¹ •
-                  ∑ w ∈ Z,
-                    toFullBlockMat
-                      (coarseBlock (adaptedCellAt (roundedGrid l n) j' w)
-                        a)))
+          lqSchattenSize P 2 (fun a ↦ blockSub (ofFullBlockMat ((Z.card : ℝ)⁻¹ • ∑ w ∈ Z,
+                    toFullBlockMat (coarseBlock (adaptedCellAt (roundedGrid l n) j' w) a)))
                 (adaptedMean P (roundedGrid l n) j'))
                 (adaptedMean P (roundedGrid l n) p') ≤
-            ENNReal.ofReal
-                (Csub * (Z.card : ℝ) ^ (-(2 : ℝ)⁻¹)) *
-              lqSchattenSize P 2
-                (fun a ↦ blockSub
-                  (coarseBlock (adaptedCell (roundedGrid l n) j') a)
+            ENNReal.ofReal (Csub * (Z.card : ℝ) ^ (-(2 : ℝ)⁻¹)) * lqSchattenSize P 2
+                (fun a ↦ blockSub (coarseBlock (adaptedCell (roundedGrid l n) j') a)
                   (adaptedMean P (roundedGrid l n) j'))
                 (adaptedMean P (roundedGrid l n) p')) :
-    scaleVariance P (roundedGrid l n) F p ≤
-      ENNReal.ofReal
-        (Real.sqrt (2 * d) * cN *
-          ((2 + 4 * (1 + 4 * (d : ℝ) *
-              (adaptedHattedContrast P (roundedGrid l n) j -
+    scaleVariance P (roundedGrid l n) F p ≤ ENNReal.ofReal (Real.sqrt (2 * d) * cN *
+          ((2 + 4 * (1 + 4 * (d : ℝ) * (adaptedHattedContrast P (roundedGrid l n) j -
                 adaptedHattedContrast P (roundedGrid l n) p)) ^ 2) *
             (Csub * ((3 ^ (d * (p - j).toNat) : ℕ) : ℝ) ^ (-(2 : ℝ)⁻¹) *
-              ((2 * d : ℝ) ^ (2 : ℝ)⁻¹ * kapB *
-                (2 * cE) *
-                Real.sqrt (mu2))) +
-          4 * (1 + 4 * (d : ℝ) *
-              (adaptedHattedContrast P (roundedGrid l n) j -
+              ((2 * d : ℝ) ^ (2 : ℝ)⁻¹ * kapB * (2 * cE) * Real.sqrt (mu2))) +
+          4 * (1 + 4 * (d : ℝ) * (adaptedHattedContrast P (roundedGrid l n) j -
                 adaptedHattedContrast P (roundedGrid l n) p)) ^ 2 *
             (36 * epsj) +
-          4 * (d : ℝ) *
-            (adaptedHattedContrast P (roundedGrid l n) j -
+          4 * (d : ℝ) * (adaptedHattedContrast P (roundedGrid l n) j -
               adaptedHattedContrast P (roundedGrid l n) p))) := by
   classical
   set q : Mat d := roundedGrid l n with hqdef
@@ -482,12 +457,10 @@ theorem scaleVariance_le_lagged_normalized_of_block_of_envelopes [NeZero d]
   -- the subdivision and its concentration
   obtain ⟨Z, hZ, hZcard, hZne, hZbound⟩ := hsubdiv j p hlj hjp
   -- shorthand for the drop
-  set drop : ℝ := adaptedHattedContrast P q j -
-    adaptedHattedContrast P q p with hdropdef
+  set drop : ℝ := adaptedHattedContrast P q j - adaptedHattedContrast P q p with hdropdef
   have hdropnn : 0 ≤ drop := by
     rw [hdropdef]
-    exact sub_nonneg.mpr (adaptedHattedContrast_le hstat hgrid hlj hjp
-      hintj hintp)
+    exact sub_nonneg.mpr (adaptedHattedContrast_le hstat hgrid hlj hjp hintj hintp)
   have hd0 : (0 : ℝ) ≤ (d : ℝ) := Nat.cast_nonneg d
   set c1 : ℝ := 2 + 4 * (1 + 4 * (d : ℝ) * drop) ^ 2 with hc1def
   set c2 : ℝ := 4 * (1 + 4 * (d : ℝ) * drop) ^ 2 * (36 * epsj) with hc2def
@@ -499,8 +472,7 @@ theorem scaleVariance_le_lagged_normalized_of_block_of_envelopes [NeZero d]
     have h0 : 0 ≤ epsj := hposj.le
     positivity
   have hK0 : 0 ≤ c2 + 4 * (d : ℝ) * drop := by
-    have h := mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 4) hd0)
-      hdropnn
+    have h := mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 4) hd0) hdropnn
     linarith only [hc20, h]
   -- the pathwise scalar function and its majorant
   have hgmeas := aemeasurable_blockSize_subdivisionDefect hq j Z
@@ -509,8 +481,7 @@ theorem scaleVariance_le_lagged_normalized_of_block_of_envelopes [NeZero d]
   have hreplacement : ∀ a : CoeffSpace d,
       blockSize (blockSub (coarseBlock (adaptedCell q p) a) (adaptedMean P q p))
         (adaptedMean P q p) ≤
-      c1 * blockSize
-        (blockSub (ofFullBlockMat ((Z.card : ℝ)⁻¹ •
+      c1 * blockSize (blockSub (ofFullBlockMat ((Z.card : ℝ)⁻¹ •
           ∑ w ∈ Z, toFullBlockMat (coarseBlock (adaptedCellAt q j w) a)))
           (adaptedMean P q j)) (adaptedMean P q p) + (c2 + 4 * (d : ℝ) * drop) := by
     intro a
@@ -527,29 +498,20 @@ theorem scaleVariance_le_lagged_normalized_of_block_of_envelopes [NeZero d]
       F := by
     intro a
     rw [schattenSize]
-    exact Recurrence.zero_le_schattenNorm
-      (isSymmetricBlockMat_normalizedBlock
-        (isSymmetricBlockMat_blockSub
-          (isSymmetricBlockMat_coarseBlock _ a) hmeanpsym)) 2
+    exact Recurrence.zero_le_schattenNorm (isSymmetricBlockMat_normalizedBlock
+        (isSymmetricBlockMat_blockSub (isSymmetricBlockMat_coarseBlock _ a) hmeanpsym)) 2
   have hα0 : (0 : ℝ) ≤ Real.sqrt (2 * d) * cN :=
     mul_nonneg (Real.sqrt_nonneg _) (by linarith only [hcN1])
   rw [scaleVariance]
   have hmono := schatten_two_norm_le_variance_majorant hq j p Z hmeanpsym hschat0 hpath
   refine le_trans hmono ?_
-  have hmeas1 : AEStronglyMeasurable
-      (fun a => Real.sqrt (2 * d) * cN * c1 *
-        blockSize
-          (blockSub (ofFullBlockMat ((Z.card : ℝ)⁻¹ •
-            ∑ w ∈ Z,
+  have hmeas1 : AEStronglyMeasurable (fun a => Real.sqrt (2 * d) * cN * c1 * blockSize
+          (blockSub (ofFullBlockMat ((Z.card : ℝ)⁻¹ • ∑ w ∈ Z,
               toFullBlockMat (coarseBlock (adaptedCellAt q j w) a)))
             (adaptedMean P q j)) (adaptedMean P q p)) P := by
-    exact ((hgmeas.const_mul
-      (Real.sqrt (2 * d) * cN * c1))).aestronglyMeasurable
-  have hadd := eLpNorm_add_le
-    (f := fun a => Real.sqrt (2 * d) * cN * c1 *
-      blockSize
-        (blockSub (ofFullBlockMat ((Z.card : ℝ)⁻¹ •
-          ∑ w ∈ Z,
+    exact ((hgmeas.const_mul (Real.sqrt (2 * d) * cN * c1))).aestronglyMeasurable
+  have hadd := eLpNorm_add_le (f := fun a => Real.sqrt (2 * d) * cN * c1 * blockSize
+        (blockSub (ofFullBlockMat ((Z.card : ℝ)⁻¹ • ∑ w ∈ Z,
             toFullBlockMat (coarseBlock (adaptedCellAt q j w) a)))
           (adaptedMean P q j)) (adaptedMean P q p))
     (g := fun _ : CoeffSpace d =>
@@ -564,18 +526,13 @@ theorem scaleVariance_le_lagged_normalized_of_block_of_envelopes [NeZero d]
   -- bound the concentration factor
   have hgs := subdivision_block_size_two_norm_le_schatten hq j p Z hmeanpsym hmeanppd hgmeas
   -- the single-cell bound at the mean normalization
-  have hsingle : lqSchattenSize P 2
-      (fun a => blockSub (coarseBlock (adaptedCell q j) a)
+  have hsingle : lqSchattenSize P 2 (fun a => blockSub (coarseBlock (adaptedCell q j) a)
         (adaptedMean P q j)) (adaptedMean P q p) ≤
-      ENNReal.ofReal
-        ((2 * d : ℝ) ^ (2 : ℝ)⁻¹ * kapB *
-          (2 * cE) *
-          Real.sqrt (mu2)) := by
+      ENNReal.ofReal ((2 * d : ℝ) ^ (2 : ℝ)⁻¹ * kapB * (2 * cE) * Real.sqrt (mu2)) := by
     have h := scaleVariance_le_of_envelopes hg hdag hl hn
       j hintj (adaptedMean P q p) hmeanpsym hmeanppd
       (j + (Gc : ℤ) - 1) hcPt0 hpt' hcEPt hmu20 hmean hmom
-    have hbridge : lqSchattenSize P 2
-        (fun a => blockSub (coarseBlock (adaptedCell q j) a)
+    have hbridge : lqSchattenSize P 2 (fun a => blockSub (coarseBlock (adaptedCell q j) a)
           (adaptedMean P q j)) (adaptedMean P q p) =
         scaleVariance P q (adaptedMean P q p) j := by
       rw [lqSchattenSize, scaleVariance,
@@ -583,12 +540,10 @@ theorem scaleVariance_le_lagged_normalized_of_block_of_envelopes [NeZero d]
           rw [ENNReal.ofReal_ofNat]]
     rw [hbridge]
     refine h.trans (ENNReal.ofReal_le_ofReal ?_)
-    have h2d : (0 : ℝ) ≤ (2 * d : ℝ) ^ (2 : ℝ)⁻¹ :=
-      Real.rpow_nonneg (by positivity) _
+    have h2d : (0 : ℝ) ≤ (2 * d : ℝ) ^ (2 : ℝ)⁻¹ := Real.rpow_nonneg (by positivity) _
     have hfac : (0 : ℝ) ≤ 2 * cE := by
       linarith only [hCK1]
-    have hs2 : (0 : ℝ) ≤ Real.sqrt (mu2) :=
-      Real.sqrt_nonneg _
+    have hs2 : (0 : ℝ) ≤ Real.sqrt (mu2) := Real.sqrt_nonneg _
     exact mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left hbSmeanp h2d) hfac) hs2
@@ -605,40 +560,25 @@ theorem scaleVariance_le_lagged_normalized_of_block_of_envelopes [NeZero d]
     positivity
   have hcs0 : (0 : ℝ) ≤ Csub * (Z.card : ℝ) ^ (-(2 : ℝ)⁻¹) :=
     mul_nonneg hCsub.le (Real.rpow_nonneg (by positivity) _)
-  calc ENNReal.ofReal
-        (Real.sqrt (2 * d) * cN * c1) *
-        eLpNorm
-          (fun a => blockSize
+  calc ENNReal.ofReal (Real.sqrt (2 * d) * cN * c1) * eLpNorm (fun a => blockSize
             (blockSub (ofFullBlockMat ((Z.card : ℝ)⁻¹ •
               ∑ w ∈ Z,
                 toFullBlockMat (coarseBlock (adaptedCellAt q j w) a)))
               (adaptedMean P q j)) (adaptedMean P q p)) 2 P +
-        ENNReal.ofReal
-          (Real.sqrt (2 * d) * cN *
-            (c2 + 4 * (d : ℝ) * drop)) ≤
+        ENNReal.ofReal (Real.sqrt (2 * d) * cN * (c2 + 4 * (d : ℝ) * drop)) ≤
       ENNReal.ofReal
           (Real.sqrt (2 * d) * cN * c1) *
         (ENNReal.ofReal (Csub * (Z.card : ℝ) ^ (-(2 : ℝ)⁻¹)) *
           ENNReal.ofReal
-            ((2 * d : ℝ) ^ (2 : ℝ)⁻¹ * kapB *
-              (2 * cE) *
-              Real.sqrt (mu2))) +
-        ENNReal.ofReal
-          (Real.sqrt (2 * d) * cN *
-            (c2 + 4 * (d : ℝ) * drop)) :=
+            ((2 * d : ℝ) ^ (2 : ℝ)⁻¹ * kapB * (2 * cE) * Real.sqrt (mu2))) +
+        ENNReal.ofReal (Real.sqrt (2 * d) * cN * (c2 + 4 * (d : ℝ) * drop)) :=
         add_le_add (mul_le_mul' le_rfl hchain) le_rfl
-    _ = ENNReal.ofReal
-        (Real.sqrt (2 * d) * cN *
-          (c1 * (Csub * (Z.card : ℝ) ^ (-(2 : ℝ)⁻¹) *
-            ((2 * d : ℝ) ^ (2 : ℝ)⁻¹ * kapB *
-              (2 * cE) *
-              Real.sqrt (mu2))) +
+    _ = ENNReal.ofReal (Real.sqrt (2 * d) * cN * (c1 * (Csub * (Z.card : ℝ) ^ (-(2 : ℝ)⁻¹) *
+            ((2 * d : ℝ) ^ (2 : ℝ)⁻¹ * kapB * (2 * cE) * Real.sqrt (mu2))) +
           c2 + 4 * (d : ℝ) * drop)) := by
       rw [← ENNReal.ofReal_mul hcs0, ← ENNReal.ofReal_mul
         (mul_nonneg hα0 hc10),
-        ← ENNReal.ofReal_add
-          (mul_nonneg (mul_nonneg hα0 hc10)
-            (mul_nonneg hcs0 hMsc0))
+        ← ENNReal.ofReal_add (mul_nonneg (mul_nonneg hα0 hc10) (mul_nonneg hcs0 hMsc0))
           (mul_nonneg hα0 hK0)]
       congr 1
       ring

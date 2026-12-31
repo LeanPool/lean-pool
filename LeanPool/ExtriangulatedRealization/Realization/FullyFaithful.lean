@@ -174,7 +174,7 @@ lemma ιA_inj (hR : R.IsCompatible) (i : I) (hi : i ∈ J) (d : D.obj (op i))
     rw [hw']
     rfl
   have hw2 : w = (w'' : R.W) := (Mat_.embedding R.QInd).map_injective hw
-  have hmem : w ∈ R.K i := hw2 ▸ w''.2
+  have hmem : w ∈ R.K i := hw2 ▸ w''.property
   rw [hR.K_eq_ker i hi] at hmem
   exact hmem
 

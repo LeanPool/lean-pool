@@ -55,36 +55,36 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 private theorem natCard_subtype_split {α : Type*} (p q : α → Prop) [Finite {x // p x}] :
     Nat.card {x // p x} = Nat.card {x // p x ∧ q x} + Nat.card {x // p x ∧ ¬ q x} := by
   classical
-  have e1 : {x : {x // p x} // q x.1} ≃ {x // p x ∧ q x} :=
+  have e1 : {x : {x // p x} // q x.val} ≃ {x // p x ∧ q x} :=
     Equiv.subtypeSubtypeEquivSubtypeInter p q
-  have e2 : {x : {x // p x} // ¬ q x.1} ≃ {x // p x ∧ ¬ q x} :=
+  have e2 : {x : {x // p x} // ¬ q x.val} ≃ {x // p x ∧ ¬ q x} :=
     Equiv.subtypeSubtypeEquivSubtypeInter p (fun x ↦ ¬ q x)
   rw [← Nat.card_congr e1, ← Nat.card_congr e2, ← Nat.card_sum]
-  exact Nat.card_congr (Equiv.sumCompl (fun x : {x // p x} ↦ q x.1)).symm
+  exact Nat.card_congr (Equiv.sumCompl (fun x : {x // p x} ↦ q x.val)).symm
 
 private theorem natCard_subtype_eq_one {α : Type*} (p : α → Prop) (h : ∀ x y, p x → p y → x = y)
     {a : α} (ha : p a) : Nat.card {x // p x} = 1 := by
   rw [Nat.card_eq_one_iff_unique]
-  exact ⟨⟨fun x y ↦ Subtype.ext (h _ _ x.2 y.2)⟩, ⟨⟨a, ha⟩⟩⟩
+  exact ⟨⟨fun x y ↦ Subtype.ext (h _ _ x.property y.property)⟩, ⟨⟨a, ha⟩⟩⟩
 
 private theorem natCard_subtype_eq_zero {α : Type*} (p : α → Prop) (h : ∀ x, ¬ p x) :
     Nat.card {x // p x} = 0 := by
   rw [Nat.card_eq_zero]
-  exact Or.inl ⟨fun x ↦ h x.1 x.2⟩
+  exact Or.inl ⟨fun x ↦ h x.val x.property⟩
 
 private theorem natCard_subtype_eq_of_bij {α β : Type*} (p : α → Prop) (q : β → Prop) (f : α → β)
     (g : β → α) (hf : ∀ a, p a → q (f a)) (hg : ∀ b, q b → p (g b))
     (hgf : ∀ a, p a → g (f a) = a) (hfg : ∀ b, q b → f (g b) = b) :
     Nat.card {a // p a} = Nat.card {b // q b} :=
   Nat.card_congr
-    { toFun := fun a ↦ ⟨f a.1, hf _ a.2⟩
-      invFun := fun b ↦ ⟨g b.1, hg _ b.2⟩
-      left_inv := fun a ↦ Subtype.ext (hgf _ a.2)
-      right_inv := fun b ↦ Subtype.ext (hfg _ b.2) }
+    { toFun := fun a ↦ ⟨f a.val, hf _ a.property⟩
+      invFun := fun b ↦ ⟨g b.val, hg _ b.property⟩
+      left_inv := fun a ↦ Subtype.ext (hgf _ a.property)
+      right_inv := fun b ↦ Subtype.ext (hfg _ b.property) }
 
 private theorem finite_of_imp {α : Type*} (p q : α → Prop) [Finite {x // p x}]
     (h : ∀ x, q x → p x) : Finite {x // q x} :=
-  Finite.of_injective (fun x : {x // q x} ↦ (⟨x.1, h _ x.2⟩ : {x // p x}))
+  Finite.of_injective (fun x : {x // q x} ↦ (⟨x.val, h _ x.property⟩ : {x // p x}))
     fun _ _ e ↦ Subtype.ext (by simpa using e)
 
 private theorem sum_choose_aux (d : ℕ) :
@@ -121,7 +121,7 @@ private theorem faceCount_eq_sum {P : Set E} (hP : PolytopeSet P) :
       (Finset.univ.filter fun K : Face P ↦ K.rank = k).card := fun k ↦ by
     rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
   have hne : ∀ K : Face P, (K : Set E).Nonempty ↔ K.rank ≠ 0 := fun K ↦ by
-    rw [Ne, Face.rank_eq_zero_iff, ← Ne, nonempty_iff_ne_empty]
+    rw [Ne, Face.rank_eq_zero_iff, ← Ne, ← ne_empty_iff_nonempty]
   have h1 : faceCount P = (Finset.univ.filter fun K : Face P ↦ K.rank ≠ 0).card := by
     rw [faceCount, Nat.card_eq_fintype_card, Fintype.card_subtype]
     simp only [hne]
@@ -157,15 +157,16 @@ private theorem rk_empty : rk (∅ : Set E) = 0 :=
 private theorem natCard_face_eq (P : Set E) (r : Set E → Prop) :
     Nat.card {F : Face P // r F} = Nat.card {F : Set E // IsFaceOf F P ∧ r F} :=
   Nat.card_congr
-    { toFun := fun F ↦ ⟨F, F.1.isFaceOf, F.2⟩
-      invFun := fun F ↦ ⟨⟨F, F.2.1⟩, F.2.2⟩
+    { toFun := fun F ↦ ⟨F, F.val.isFaceOf, F.property⟩
+      invFun := fun F ↦ ⟨⟨F, F.property.1⟩, F.property.2⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl }
 
 private theorem finite_isFaceOf {P : Set E} (hP : PolytopeSet P) (r : Set E → Prop) :
     Finite {F : Set E // IsFaceOf F P ∧ r F} := by
   have := hP.finite_face
-  exact Finite.of_injective (fun F : {F : Set E // IsFaceOf F P ∧ r F} ↦ (⟨F, F.2.1⟩ : Face P))
+  exact Finite.of_injective (fun F : {F : Set E // IsFaceOf F P ∧ r F} ↦ (⟨F,
+      F.property.1⟩ : Face P))
     fun F G hFG ↦ Subtype.ext (congrArg Face.carrier hFG)
 
 namespace IsStacking

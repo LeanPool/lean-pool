@@ -352,7 +352,7 @@ theorem canonicalL2Quotient_strictlySingular_of_subspace_obstruction
 private lemma squareSummable_coe (x : CanonicalL2) :
     IsSquareSummable (fun n ↦ x n) := by
   rw [IsSquareSummable]
-  have hx := (memℓp_gen_iff (p := (2 : ENNReal)) (by norm_num)).mp x.2
+  have hx := (memℓp_gen_iff (p := (2 : ENNReal)) (by norm_num)).mp x.memℓp'
   simpa [Real.norm_eq_abs, sq_abs] using hx
 
 private def centralizerLiftVector
@@ -438,7 +438,7 @@ private theorem canonicalL2Quotient_centralizerLiftCLM
     (y : M) :
     canonicalL2Quotient (centralizerLiftCLM M b C hC hb y) =
       (y : CanonicalL2) := by
-  apply Subtype.ext
+  apply lp.ext
   funext n
   rw [canonicalL2Quotient_apply]
   rfl
@@ -452,7 +452,7 @@ private lemma signedL2_apply
     signedL2 N σ k =
       if k < N then σ k / Real.sqrt N else 0 := by
   dsimp only [signedL2]
-  rw [lp.coeFn_sum, Finset.sum_apply]
+  rw [FunLike.coe_sum, Finset.sum_apply]
   by_cases hk : k < N
   · rw [Finset.sum_eq_single k]
     · simp [lp.single_apply, hk]
@@ -938,7 +938,7 @@ theorem no_boundedCentralizerApproximation
   have hqz (n : ℕ) :
       canonicalL2Quotient (z n) =
         canonicalL2BlockEmbedding v hv (lp.single 2 n 1) := by
-    apply Subtype.ext
+    apply lp.ext
     funext k
     rw [canonicalL2Quotient_apply]
     change
@@ -1411,7 +1411,7 @@ private theorem continuousLinearMap_ext_factorizationL2Basis
   change A (lp.single 2 n (x n)) = B (lp.single 2 n (x n))
   have hsingle :
       lp.single 2 n (x n) = (x n) • factorizationL2Basis n := by
-    apply Subtype.ext
+    apply lp.ext
     funext k
     simp [factorizationL2Basis, lp.single_apply, Pi.single_apply]
   rw [hsingle, map_smul, map_smul, hAB]
@@ -1427,7 +1427,7 @@ theorem canonical_pairing_inclusion_secondBasis
   have hq :
       canonicalL2Quotient (canonicalSecondBasisVector k) =
         lp.single 2 k (1 : ℝ) := by
-    apply Subtype.ext
+    apply lp.ext
     funext j
     rw [canonicalL2Quotient_apply, (canonicalBasisCoordinates k).2]
     simp [standardBasisSequence, lp.single_apply, Pi.single_apply]
@@ -1656,10 +1656,7 @@ private theorem exists_bounded_kernel_approximants
         ‖M.starProjection (b n)‖ = ‖P (b n)‖ := by
       rfl
     have hhalf : (1 / 2 : ℝ) < ‖b n - M.starProjection (b n)‖ := by
-      have htri :
-          ‖b n‖ ≤
-            ‖b n - M.starProjection (b n)‖ +
-              ‖M.starProjection (b n)‖ := by
+      have htri : ‖b n‖ ≤ ‖b n - M.starProjection (b n)‖ + ‖M.starProjection (b n)‖ := by
         simpa only [sub_add_cancel] using
           norm_add_le (b n - M.starProjection (b n))
             (M.starProjection (b n))
@@ -1713,10 +1710,7 @@ private theorem exists_bounded_kernel_approximants
   let N₀ : ℕ := max N Nd
   have hN₀N : N ≤ N₀ := Nat.le_max_left _ _
   have hN₀d : Nd ≤ N₀ := Nat.le_max_right _ _
-  have hiClosed :
-      IsClosed
-        (canonicalL2Inclusion.range :
-          Set CanonicalRealKaltonPeck) := by
+  have hiClosed : IsClosed (canonicalL2Inclusion.range : Set CanonicalRealKaltonPeck) := by
     rw [canonicalL2Inclusion_range]
     exact canonicalL2Quotient.isClosed_ker
   obtain ⟨Ki, hKi⟩ :=
@@ -1734,10 +1728,7 @@ private theorem exists_bounded_kernel_approximants
     have hzLower : c / 2 ≤ ‖z n‖ := by
       simpa only [z] using hAlower n hnN
     have hiLower : c / 4 ≤ ‖canonicalL2Inclusion (a n)‖ := by
-      have htri :
-          ‖z n‖ ≤
-            ‖z n - canonicalL2Inclusion (a n)‖ +
-              ‖canonicalL2Inclusion (a n)‖ := by
+      have htri : ‖z n‖ ≤ ‖z n - canonicalL2Inclusion (a n)‖ + ‖canonicalL2Inclusion (a n)‖ := by
         simpa only [sub_add_cancel] using
           norm_add_le
             (z n - canonicalL2Inclusion (a n))
@@ -1765,10 +1756,7 @@ private theorem exists_bounded_kernel_approximants
         _ = ‖A‖ := by rw [hbNorm n, mul_one]
     have hiUpper :
         ‖canonicalL2Inclusion (a n)‖ ≤ ‖A‖ + 1 := by
-      have htri :
-          ‖canonicalL2Inclusion (a n)‖ ≤
-            ‖z n‖ +
-              ‖z n - canonicalL2Inclusion (a n)‖ := by
+      have htri : ‖canonicalL2Inclusion (a n)‖ ≤ ‖z n‖ + ‖z n - canonicalL2Inclusion (a n)‖ := by
         calc
           ‖canonicalL2Inclusion (a n)‖ =
               ‖z n - (z n - canonicalL2Inclusion (a n))‖ := by
@@ -1944,7 +1932,7 @@ theorem hasUpperSummableKernelBlockApproximation :
       (haCoordinateZero j).comp hκ.tendsto_atTop
     have hinv := hnormConv.inv₀ (ne_of_gt hα)
     have hmul := hinv.mul hcoordSub
-    simpa only [u, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul,
+    simpa only [u, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul,
       Function.comp_def, mul_zero] using hmul
   obtain ⟨θ, hθ, v, hv, huSum⟩ :=
     exists_summable_successiveBlock_subsequence_approximation
@@ -1958,7 +1946,7 @@ theorem hasUpperSummableKernelBlockApproximation :
       canonicalL2BlockEmbedding w' hw'
           (lp.single 2 n (1 : ℝ)) =
         b (idx n) := by
-    apply Subtype.ext
+    apply lp.ext
     funext j
     rw [canonicalL2BlockEmbedding_single_apply,
       canonicalL2BlockEmbedding_single_apply]
@@ -2828,8 +2816,8 @@ theorem kaltonPeckAlternatingPath_spec {X : Type*} [NormedAddCommGroup X]
       (∀ t, (kaltonPeckAlternatingPath hX T t).toDual =
         ω.toDual.toContinuousLinearMap.comp (1 + t • (ω.adjoint T * T))) ∧
       Continuous (fun t : Set.Icc (0 : ℝ) 1 ↦
-        (kaltonPeckAlternatingPath hX T t.1).toDual) ∧
-      ∀ t : Set.Icc (0 : ℝ) 1, IsFredholm (kaltonPeckAlternatingPath hX T t.1).toDual := by
+        (kaltonPeckAlternatingPath hX T t.val).toDual) ∧
+      ∀ t : Set.Icc (0 : ℝ) 1, IsFredholm (kaltonPeckAlternatingPath hX T t.val).toDual := by
   dsimp only
   let ω := transportedKaltonSwansonForm hX
   have heval : ∀ t x y, (kaltonPeckAlternatingPath hX T t).toDual x y =
@@ -2853,21 +2841,21 @@ theorem kaltonPeckAlternatingPath_spec {X : Type*} [NormedAddCommGroup X]
   refine ⟨heval, hop, ?_, ?_⟩
   · change Continuous (fun t : Set.Icc (0 : ℝ) 1 ↦
       ω.toDual.toContinuousLinearMap +
-        t.1 • (transpose T).comp (ω.toDual.toContinuousLinearMap.comp T))
+        t.val • (transpose T).comp (ω.toDual.toContinuousLinearMap.comp T))
     let : NormedAddCommGroup (X →L[ℝ] StrongDual ℝ X) :=
       ContinuousLinearMap.toNormedAddCommGroup
     have hω : Continuous (fun _ : Set.Icc (0 : ℝ) 1 ↦
         ω.toDual.toContinuousLinearMap) := continuous_const
-    have ht : Continuous (fun t : Set.Icc (0 : ℝ) 1 ↦ t.1) := continuous_subtype_val
+    have ht : Continuous (fun t : Set.Icc (0 : ℝ) 1 ↦ t.val) := continuous_subtypeVal
     have hQ : Continuous (fun _ : Set.Icc (0 : ℝ) 1 ↦
         (transpose T).comp (ω.toDual.toContinuousLinearMap.comp T)) := continuous_const
     exact hω.add (ht.smul hQ)
   · intro t
-    let s := Real.sqrt t.1
+    let s := Real.sqrt t.val
     let S : X →L[ℝ] X := s • T
-    let G : X →L[ℝ] X := 1 + t.1 • (ω.adjoint T * T)
-    have ht : 0 ≤ t.1 := t.2.1
-    have hs : s * s = t.1 := by
+    let G : X →L[ℝ] X := 1 + t.val • (ω.adjoint T * T)
+    have ht : 0 ≤ t.val := t.property.1
+    have hs : s * s = t.val := by
       exact Real.mul_self_sqrt ht
     have hS := graphFredholm hX S
     have hG : IsFredholm G := by
@@ -2878,7 +2866,7 @@ theorem kaltonPeckAlternatingPath_spec {X : Type*} [NormedAddCommGroup X]
       exact hS
     have hcomp := (Fredholm.isFredholm_equiv_comp G ω.toDual
       (ContinuousLinearEquiv.refl ℝ X)).1 hG
-    rw [hop t.1]
+    rw [hop t.val]
     simpa [G] using hcomp
 
 /-- The graph Fredholm operator has finite, even-dimensional kernel.
@@ -2894,7 +2882,7 @@ theorem evenGraphKernel {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     exact graphFredholm hX T
   refine ⟨hG, ?_⟩
   let eta : Set.Icc (0 : ℝ) 1 → ContinuousAlternatingForm X :=
-    fun t ↦ kaltonPeckAlternatingPath hX T t.1
+    fun t ↦ kaltonPeckAlternatingPath hX T t.val
   let t₀ : Set.Icc (0 : ℝ) 1 := ⟨0, le_rfl, zero_le_one⟩
   let t₁ : Set.Icc (0 : ℝ) 1 := ⟨1, zero_le_one, le_rfl⟩
   have hspec := kaltonPeckAlternatingPath_spec hX T

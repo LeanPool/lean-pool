@@ -120,8 +120,8 @@ theorem lem_ratio_id.pointwise (p : ℝ) (hp : 2 < p) (ν : ℝ) (hν : 0 < ν) 
   · intro t₀
     let τ : unitInterval := ⟨t, ht⟩
     obtain ⟨hg, hh⟩ := (lem_jc p hp t₀ τ).1
-    have hdiff : |t - (t₀ : ℝ)| ≤ 1 := abs_le.mpr ⟨by linarith [ht.1, t₀.2.2],
-      by linarith [ht.2, t₀.2.1]⟩
+    have hdiff : |t - (t₀ : ℝ)| ≤ 1 := abs_le.mpr ⟨by linarith [ht.1, t₀.property.2],
+      by linarith [ht.2, t₀.property.1]⟩
     constructor
     · change len (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) ≤
         |t - (t₀ : ℝ)| * (len (b x ξ) + len (b x ζ))

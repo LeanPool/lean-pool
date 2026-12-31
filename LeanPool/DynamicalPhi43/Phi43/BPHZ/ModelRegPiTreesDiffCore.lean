@@ -83,7 +83,7 @@ theorem regPi_sub_lintegral_enorm_pow_le_core {Ω : Type*} [MeasurableSpace Ω] 
     _ ≤ ENNReal.ofReal (max 1 (Real.sqrt A) * D) ^ q :=
         lintegral_enorm_pow_le_of_moments hYpm hq hA hD0 hint hmom h2m
     _ ≤ _ := by
-        refine pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) q
+        refine pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) q
         have hst : t ^ (e / 8) ≤ t ^ s := Real.rpow_le_rpow_of_exponent_ge ht ht1 hs
         have hc : 0 ≤ Real.sqrt C₂ * M ^ θ := mul_nonneg (Real.sqrt_nonneg _) hMθ
         calc max 1 (Real.sqrt A) * D = max 1 (Real.sqrt A) * ((Real.sqrt C₂ * M ^ θ) * t ^ (e / 8))

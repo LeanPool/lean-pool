@@ -70,16 +70,16 @@ theorem exists_last_point {K : Set ℂ} (hK : IsClosedDisc K) {c : ℂ} (hc : c 
   have hop : IsOpen (discInt K) := hK.isOpen_discInt isManifoldPoint_complex
   have hcpt : IsCompact K := by
     obtain ⟨e⟩ := hK
-    have : K = range fun z ↦ (e z).1 := by
+    have : K = range fun z ↦ (e z).val := by
       ext x
       constructor
       · intro hx
         exact ⟨e.symm ⟨x, hx⟩, by simp⟩
       · rintro ⟨z, rfl⟩
-        exact (e z).2
+        exact (e z).property
     rw [this]
     have : CompactSpace ClosedUnitDisc := isCompact_iff_compactSpace.1 (isCompact_closedBall 0 1)
-    exact isCompact_range (continuous_subtype_val.comp e.continuous)
+    exact isCompact_range (continuous_subtypeVal.comp e.continuous)
   let p : ℝ → ℂ := fun t ↦ c + t * u
   have hp : Continuous p := by fun_prop
   obtain ⟨R, hR⟩ := hcpt.isBounded.subset_closedBall 0

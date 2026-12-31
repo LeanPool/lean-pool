@@ -47,24 +47,24 @@ theorem sameComponent_of_adj_imp {T H : (⊤ : SimpleGraph α).Subgraph}
     (h : sameComponent T x y) : sameComponent H x y := by
   obtain ⟨hp, hq, hr⟩ := sameComponent_iff.mp h
   rw [SimpleGraph.reachable_iff_reflTransGen] at hr
-  suffices ∀ w : T.verts, Relation.ReflTransGen T.coe.Adj ⟨x, hp⟩ w → sameComponent H x w.1 from
+  suffices ∀ w : T.verts, Relation.ReflTransGen T.coe.Adj ⟨x, hp⟩ w → sameComponent H x w.val from
     this ⟨y, hq⟩ hr
   intro w hw
   induction hw with
   | refl => exact sameComponent_iff.mpr ⟨hx, hx, SimpleGraph.Reachable.refl _⟩
-  | @tail a b _ hab ih => exact ih.trans (sameComponent_of_adj (hadj a.1 b.1 hab))
+  | @tail a b _ hab ih => exact ih.trans (sameComponent_of_adj (hadj a.val b.val hab))
 
 theorem eq_of_sameComponent_of_isolated {T : (⊤ : SimpleGraph α).Subgraph} {w y : α}
     (hiso : ∀ b, ¬ T.Adj w b) (h : sameComponent T w y) : w = y := by
   obtain ⟨hp, hq, hr⟩ := sameComponent_iff.mp h
   rw [SimpleGraph.reachable_iff_reflTransGen] at hr
-  suffices ∀ z : T.verts, Relation.ReflTransGen T.coe.Adj ⟨w, hp⟩ z → w = z.1 from
+  suffices ∀ z : T.verts, Relation.ReflTransGen T.coe.Adj ⟨w, hp⟩ z → w = z.val from
     this ⟨y, hq⟩ hr
   intro z hz
   induction hz with
   | refl => rfl
   | @tail a b _ hab ih =>
-    have h₁ : T.Adj a.1 b.1 := hab
+    have h₁ : T.Adj a.val b.val := hab
     rw [← ih] at h₁
     exact absurd h₁ (hiso _)
 
@@ -195,13 +195,13 @@ theorem feasible_slash_of_feasible {P : Patchwork Ω α β} (hfree : IsFree P) {
     obtain ⟨hxV, hyV, hr⟩ := sameComponent_iff.mp hxy
     rw [SimpleGraph.reachable_iff_reflTransGen] at hr
     suffices hS : ∀ w : H.verts, Relation.ReflTransGen H.coe.Adj ⟨x, hxV⟩ w →
-        sameComponent H x w.1 ∧ sameComponent H' x w.1 from (hS ⟨y, hyV⟩ hr).2
+        sameComponent H x w.val ∧ sameComponent H' x w.val from (hS ⟨y, hyV⟩ hr).2
     intro w hw
     induction hw with
     | refl => exact ⟨sameComponent_iff.mpr ⟨hxV, hxV, SimpleGraph.Reachable.refl _⟩,
         sameComponent_iff.mpr ⟨hxH', hxH', SimpleGraph.Reachable.refl _⟩⟩
     | @tail a b _ hab ih =>
-      have hab' : H.Adj a.1 b.1 := hab
+      have hab' : H.Adj a.val b.val := hab
       have h₁ := ih.1.trans (sameComponent_of_adj hab')
       refine ⟨h₁, ih.2.trans (sameComponent_of_adj ?_)⟩
       obtain ⟨e, he, h₂⟩ := realizationOf_adj.mp hab'

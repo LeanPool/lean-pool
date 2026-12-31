@@ -38,9 +38,9 @@ variable {S : Type u} [TopologicalSpace S]
 def contractGraph (G : Drawing S) (In : Set S) {k : ℕ} (R : Fin k → Set S) : SimpleGraph
   (In ⊕ Fin k) where
   Adj p q := match p, q with
-    | .inl a, .inl b => a ≠ b ∧ ∃ e, G.toGraph.IsLink e a.1 b.1
-    | .inl a, .inr i => ∃ t ∈ R i, ∃ e, G.toGraph.IsLink e a.1 t
-    | .inr i, .inl a => ∃ t ∈ R i, ∃ e, G.toGraph.IsLink e a.1 t
+    | .inl a, .inl b => a ≠ b ∧ ∃ e, G.toGraph.IsLink e a.val b.val
+    | .inl a, .inr i => ∃ t ∈ R i, ∃ e, G.toGraph.IsLink e a.val t
+    | .inr i, .inl a => ∃ t ∈ R i, ∃ e, G.toGraph.IsLink e a.val t
     | .inr _, .inr _ => False
   symm := ⟨fun p q h => by
     rcases p with a | i <;> rcases q with b | j
@@ -98,7 +98,7 @@ theorem exists_contract_walk {y t : S} (W : GraphWalk G.toGraph y t) (hIn : ∀ 
 theorem exists_lift_walk (hRoff : ∀ i, Disjoint (R i) In) {p q : In ⊕ Fin k} (w :
   (contractGraph G In R).Walk p q) (hw : w.IsPath) :
     ∀ (y : In) (i : Fin k), p = .inl y → q = .inr i → (∀ j, .inr j ∈ w.support → j = i)
-      → ∃ t ∈ R i, ∃ W : GraphWalk G.toGraph y.1 t, W.IsSimple ∧ ∀ z ∈ W.support, z = t
+      → ∃ t ∈ R i, ∃ W : GraphWalk G.toGraph y.val t, W.IsSimple ∧ ∀ z ∈ W.support, z = t
         ∨ ∃ hz : z ∈ In, .inl ⟨z, hz⟩ ∈ w.support := by
   classical
   induction w with
@@ -114,14 +114,14 @@ theorem exists_lift_walk (hRoff : ∀ i, Disjoint (R i) In) {p q : In ⊕ Fin k}
     · obtain ⟨hne, e, hl⟩ := hadj
       obtain ⟨t, ht, W, h4, h5⟩ := ih hp.1 b i rfl rfl fun j hj => h3 j (List.mem_cons_of_mem _ hj)
       refine ⟨t, ht, .cons hl W, ?_, fun z hz => ?_⟩
-      · change (y.1 :: W.support).Nodup
+      · change (y.val :: W.support).Nodup
         refine List.nodup_cons.mpr ⟨fun h6 => ?_, h4⟩
         rcases h5 _ h6 with h7 | ⟨h8, h7⟩
-        · exact disjoint_left.mp (hRoff i) ht (h7 ▸ y.2)
+        · exact disjoint_left.mp (hRoff i) ht (h7 ▸ y.property)
         · exact hp.2 h7
       · rw [GraphWalk.support, List.mem_cons] at hz
         rcases hz with rfl | hz
-        · exact .inr ⟨y.2, List.mem_cons_self⟩
+        · exact .inr ⟨y.property, List.mem_cons_self⟩
         · rcases h5 z hz with h6 | ⟨h6, h7⟩
           · exact .inl h6
           · exact .inr ⟨h6, List.mem_cons_of_mem _ h7⟩
@@ -132,13 +132,13 @@ theorem exists_lift_walk (hRoff : ∀ i, Disjoint (R i) In) {p q : In ⊕ Fin k}
       subst hnil
       obtain ⟨t, ht, e, hl⟩ := hadj
       refine ⟨t, ht, .cons hl (.nil hl.right_mem), ?_, fun z hz => ?_⟩
-      · change [y.1, t].Nodup
+      · change [y.val, t].Nodup
         simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_false_eq_true,
           List.nodup_nil, and_true]
-        exact fun h4 => disjoint_left.mp (hRoff j) ht (h4 ▸ y.2)
+        exact fun h4 => disjoint_left.mp (hRoff j) ht (h4 ▸ y.property)
       · simp only [GraphWalk.support, List.mem_cons, List.not_mem_nil, or_false] at hz
         rcases hz with rfl | rfl
-        · exact .inr ⟨y.2, List.mem_cons_self⟩
+        · exact .inr ⟨y.property, List.mem_cons_self⟩
         · exact .inl rfl
 
 /-- **Menger's theorem for the contracted graph.** If each set of fewer than `k` vertices and new
@@ -156,7 +156,7 @@ theorem exists_paths_to_groups (hfin : In.Finite) (hRoff : ∀ i, Disjoint (R i)
   have : Finite In := hfin.to_subtype
   have hF : Finite (In ⊕ Fin k) := inferInstance
   let K := contractGraph G In R
-  let A' : Set (In ⊕ Fin k) := {p | ∃ a : In, a.1 ∈ A ∧ p = .inl a}
+  let A' : Set (In ⊕ Fin k) := {p | ∃ a : In, a.val ∈ A ∧ p = .inl a}
   let B' : Set (In ⊕ Fin k) := range .inr
   have hmen : HasDisjointPaths K A' B' k := by
     refine Menger.exists_disjointPaths K A' B' hF k fun S' hS' => ?_
@@ -225,7 +225,7 @@ theorem exists_paths_to_groups (hfin : In.Finite) (hRoff : ∀ i, Disjoint (R i)
         rintro _ rfl
         exact (P _).walk.end_mem_support
       exact h4 _ h3
-  have hlift : ∀ ι, ∃ (a : In) (t : S) (W : GraphWalk G.toGraph a.1 t), a.1 ∈ A ∧ (P ι).first
+  have hlift : ∀ ι, ∃ (a : In) (t : S) (W : GraphWalk G.toGraph a.val t), a.val ∈ A ∧ (P ι).first
     = .inl a ∧ t ∈ R (r ι) ∧ W.IsSimple ∧ ∀ z ∈ W.support, z = t ∨ ∃ hz : z ∈ In, .inl ⟨z, hz⟩ ∈
       (P ι).walk.support := fun ι => by
     obtain ⟨a, ha, h1⟩ := (P ι).first_mem
@@ -234,7 +234,7 @@ theorem exists_paths_to_groups (hfin : In.Finite) (hRoff : ∀ i, Disjoint (R i)
     exact ⟨a, t, W, ha, h1, ht, h2, h3⟩
   choose a t W h1 h2 h3 h4 h5 using hlift
   have hre : ∀ i, r (e.symm i) = i := fun i => e.apply_symm_apply i
-  refine ⟨fun i => (a (e.symm i)).1, fun i => t (e.symm i), fun i => W (e.symm i),
+  refine ⟨fun i => (a (e.symm i)).val, fun i => t (e.symm i), fun i => W (e.symm i),
     fun i => ⟨h1 _, ?_, h4 _, fun z hz => ?_⟩, fun i i' hne => ?_⟩
   · have := h3 (e.symm i)
     rwa [hre] at this
@@ -533,11 +533,11 @@ theorem IsCuffGrid.exists_Q_walks (hS : IsSurface S) [ConnectedSpace S] {C : Set
     (G.finite_V.subset inter_subset_left) hRoff hR₂ hAIn fun I V' hIV => ?_
   have hsmall : V'.card < (G.V ∩ C).ncard := by omega
   -- a circuit before `N(C)` that misses `V'`
-  have hltβ : ∀ s : Fin (G.V ∩ C).ncard, s.1 < β := fun s => s.2.trans hkβ
-  obtain ⟨s, hs⟩ := exists_avoiding (fun s : Fin (G.V ∩ C).ncard => (B ⟨s.1, hltβ s⟩).V)
+  have hltβ : ∀ s : Fin (G.V ∩ C).ncard, s.val < β := fun s => s.isLt.trans hkβ
+  obtain ⟨s, hs⟩ := exists_avoiding (fun s : Fin (G.V ∩ C).ncard => (B ⟨s.val, hltβ s⟩).V)
     (fun s s' hne => h.circuit_disj _ _ fun he => hne (Fin.ext (Fin.mk.inj_iff.mp he))) V' hsmall
-  let s₀ : Fin β := ⟨s.1, hltβ s⟩
-  have hs₀ : s₀ < l₀ := s.2
+  let s₀ : Fin β := ⟨s.val, hltβ s⟩
+  have hs₀ : s₀ < l₀ := s.isLt
   obtain ⟨L, a, b, hL, hLd⟩ := h.exists_link_paths hS hC hc hns hbl hDint hoff hs₀
   obtain ⟨i₀, hi₀⟩ := exists_avoiding (fun i => (L i).V) hLd V' hsmall
   -- a group not in `I`

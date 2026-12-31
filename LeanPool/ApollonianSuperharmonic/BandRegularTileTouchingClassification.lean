@@ -26,7 +26,7 @@ namespace ApollonianSuperharmonic
 
 theorem BandRegularTileTouchingClassification (C : BandCircle)
     (q : Fin 4 → CircleCoordinates) (hq : ProperBandQuadruple q)
-    (hqC : q 0 = C.1.1) (T : ProtoTile) (hT : BandPrototile (q 0) T)
+    (hqC : q 0 = C.val.val) (T : ProtoTile) (hT : BandPrototile (q 0) T)
     (U V : ProtoTile) (hU : U ∈ RegularTileFamily T (TilingLattice C))
     (hV : V ∈ RegularTileFamily T (TilingLattice C)) :
     TileTouching U V ↔
@@ -90,7 +90,7 @@ theorem BandRegularTileTouchingClassification (C : BandCircle)
   have hpositive : 0 < (q 0).1 := (ProperBandCurvatureStructure q hq).1
   have harea := (BandTileSimultaneousInduction q hq T hT).2.1
   have hTnonempty : T.cells.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [Finset.ne_empty_iff_nonempty.symm]
     intro hempty
     have : TileArea T = 0 := by simp [TileArea, hempty]
     rw [harea] at this
@@ -98,7 +98,7 @@ theorem BandRegularTileTouchingClassification (C : BandCircle)
     omega
   have translate_nonempty (x : GaussianInt) :
       (TileTranslation T x).cells.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [Finset.ne_empty_iff_nonempty.symm]
     intro hempty
     exact hTnonempty.ne_empty ((TileTranslationFormulas T x).2.2.1.mp hempty)
   obtain ⟨a, ha, _⟩ := RegularTileFamilyTranslationUnique T

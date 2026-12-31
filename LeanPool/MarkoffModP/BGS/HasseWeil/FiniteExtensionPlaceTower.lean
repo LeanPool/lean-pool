@@ -356,11 +356,11 @@ contracted prime still lies above the distinguished infinity place. -/
 def infinityPlaceUnder
     (P : FiniteExtensionInfinityPlace K L) :
     FiniteExtensionInfinityPlace K M := by
-  let : P.1.IsPrime := P.2.1
-  let : P.1.LiesOver (ratFuncInfinityPlace K).asIdeal := P.2.2
-  refine ⟨P.1.under (RatFuncInfinityIntegralClosure K M), inferInstance, ?_⟩
-  exact Ideal.LiesOver.tower_bot P.1
-    (P.1.under (RatFuncInfinityIntegralClosure K M))
+  let : P.val.IsPrime := P.property.1
+  let : P.val.LiesOver (ratFuncInfinityPlace K).asIdeal := P.property.2
+  refine ⟨P.val.under (RatFuncInfinityIntegralClosure K M), inferInstance, ?_⟩
+  exact Ideal.LiesOver.tower_bot P.val
+    (P.val.under (RatFuncInfinityIntegralClosure K M))
     (ratFuncInfinityPlace K).asIdeal
 
 omit [DecidableEq K] [FiniteDimensional (RatFunc K) M] [Algebra.IsSeparable (RatFunc K) M]
@@ -368,8 +368,8 @@ omit [DecidableEq K] [FiniteDimensional (RatFunc K) M] [Algebra.IsSeparable (Rat
 @[simp]
 theorem infinityPlaceUnder_asIdeal
     (P : FiniteExtensionInfinityPlace K L) :
-    (infinityPlaceUnder K M L P).1 =
-      P.1.under (RatFuncInfinityIntegralClosure K M) := by
+    (infinityPlaceUnder K M L P).val =
+      P.val.under (RatFuncInfinityIntegralClosure K M) := by
   rfl
 
 /-- Restriction on the exhaustive sum of finite and above-infinity places. -/
@@ -401,13 +401,13 @@ theorem finitePlaceUnder_surjective :
   intro P
   let Q : P.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L) :=
     Classical.choice inferInstance
-  let : Q.1.LiesOver P.asIdeal := Q.2.2
-  have hQ0 : Q.1 ≠ ⊥ :=
-    Ideal.ne_bot_of_mem_primesOver P.ne_bot Q.2
-  let q : FiniteExtensionFinitePlace K L := ⟨Q.1, Q.2.1, hQ0⟩
+  let : Q.val.LiesOver P.asIdeal := Q.property.2
+  have hQ0 : Q.val ≠ ⊥ :=
+    Ideal.ne_bot_of_mem_primesOver P.ne_bot Q.property
+  let q : FiniteExtensionFinitePlace K L := ⟨Q.val, Q.property.1, hQ0⟩
   refine ⟨q, ?_⟩
   apply HeightOneSpectrum.ext
-  exact (Ideal.over_def Q.1 P.asIdeal).symm
+  exact (Ideal.over_def Q.val P.asIdeal).symm
 
 omit [DecidableEq K] [FiniteDimensional (RatFunc K) M] [Algebra.IsSeparable (RatFunc K) M]
   [FiniteDimensional (RatFunc K) L] [Algebra.IsSeparable (RatFunc K) L] in
@@ -416,17 +416,17 @@ in the top field. -/
 theorem infinityPlaceUnder_surjective :
     Function.Surjective (infinityPlaceUnder K M L) := by
   intro P
-  let Q : P.1.primesOver (RatFuncInfinityIntegralClosure K L) :=
+  let Q : P.val.primesOver (RatFuncInfinityIntegralClosure K L) :=
     Classical.choice inferInstance
-  let : Q.1.LiesOver P.1 := Q.2.2
-  let : P.1.LiesOver (ratFuncInfinityPlace K).asIdeal := P.2.2
-  let : Q.1.LiesOver (ratFuncInfinityPlace K).asIdeal :=
-    Ideal.LiesOver.trans Q.1 P.1 (ratFuncInfinityPlace K).asIdeal
+  let : Q.val.LiesOver P.val := Q.property.2
+  let : P.val.LiesOver (ratFuncInfinityPlace K).asIdeal := P.property.2
+  let : Q.val.LiesOver (ratFuncInfinityPlace K).asIdeal :=
+    Ideal.LiesOver.trans Q.val P.val (ratFuncInfinityPlace K).asIdeal
   let q : FiniteExtensionInfinityPlace K L :=
-    ⟨Q.1, Q.2.1, inferInstance⟩
+    ⟨Q.val, Q.property.1, inferInstance⟩
   refine ⟨q, ?_⟩
   apply Subtype.ext
-  exact (Ideal.over_def Q.1 P.1).symm
+  exact (Ideal.over_def Q.val P.val).symm
 
 omit [DecidableEq K] [FiniteDimensional (RatFunc K) M] [Algebra.IsSeparable (RatFunc K) M]
   [FiniteDimensional (RatFunc K) L] [Algebra.IsSeparable (RatFunc K) L] in
@@ -452,12 +452,12 @@ def finitePlaceUnderFiberEquivPrimesOver
     (P : FiniteExtensionFinitePlace K M) :
     FinitePlaceUnderFiber K M L P ≃
       P.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L) where
-  toFun Q := ⟨Q.1.asIdeal, Q.1.isPrime, ⟨by
-    have h := congrArg HeightOneSpectrum.asIdeal Q.2
+  toFun Q := ⟨Q.val.asIdeal, Q.val.isPrime, ⟨by
+    have h := congrArg HeightOneSpectrum.asIdeal Q.property
     exact h.symm⟩⟩
   invFun Q := ⟨primeOverHeightOne P Q, by
     apply HeightOneSpectrum.ext
-    exact (Ideal.over_def Q.1 P.asIdeal).symm⟩
+    exact (Ideal.over_def Q.val P.asIdeal).symm⟩
   left_inv Q := by
     apply Subtype.ext
     apply HeightOneSpectrum.ext
@@ -484,20 +484,20 @@ over the corresponding intermediate prime. -/
 def infinityPlaceUnderFiberEquivPrimesOver
     (P : FiniteExtensionInfinityPlace K M) :
     InfinityPlaceUnderFiber K M L P ≃
-      P.1.primesOver (RatFuncInfinityIntegralClosure K L) where
-  toFun Q := ⟨Q.1.1, Q.1.2.1, ⟨by
-    have h := congrArg Subtype.val Q.2
+      P.val.primesOver (RatFuncInfinityIntegralClosure K L) where
+  toFun Q := ⟨Q.val.val, Q.val.property.1, ⟨by
+    have h := congrArg Subtype.val Q.property
     exact h.symm⟩⟩
   invFun Q := by
-    letI : Q.1.LiesOver P.1 := Q.2.2
-    letI : P.1.LiesOver (ratFuncInfinityPlace K).asIdeal := P.2.2
-    letI : Q.1.LiesOver (ratFuncInfinityPlace K).asIdeal :=
-      Ideal.LiesOver.trans Q.1 P.1 (ratFuncInfinityPlace K).asIdeal
+    letI : Q.val.LiesOver P.val := Q.property.2
+    letI : P.val.LiesOver (ratFuncInfinityPlace K).asIdeal := P.property.2
+    letI : Q.val.LiesOver (ratFuncInfinityPlace K).asIdeal :=
+      Ideal.LiesOver.trans Q.val P.val (ratFuncInfinityPlace K).asIdeal
     let q : FiniteExtensionInfinityPlace K L :=
-      ⟨Q.1, Q.2.1, inferInstance⟩
+      ⟨Q.val, Q.property.1, inferInstance⟩
     refine ⟨q, ?_⟩
     apply Subtype.ext
-    exact (Ideal.over_def Q.1 P.1).symm
+    exact (Ideal.over_def Q.val P.val).symm
   left_inv Q := by
     apply Subtype.ext
     apply Subtype.ext
@@ -510,7 +510,7 @@ noncomputable instance infinityPlaceUnderFiberFintype
     (P : FiniteExtensionInfinityPlace K M) :
     Fintype (InfinityPlaceUnderFiber K M L P) :=
   Fintype.ofEquiv
-    (P.1.primesOver (RatFuncInfinityIntegralClosure K L))
+    (P.val.primesOver (RatFuncInfinityIntegralClosure K L))
     (infinityPlaceUnderFiberEquivPrimesOver K M L P).symm
 
 omit [DecidableEq K] [DecidableEq (RatFunc K)] [Algebra.IsSeparable (RatFunc K) M]
@@ -553,16 +553,16 @@ omit [DecidableEq K] [DecidableEq (RatFunc K)] in
 theorem sum_finitePlaceUnderFiber_ramification_inertia_eq_finrank
     (P : FiniteExtensionFinitePlace K M) :
     ∑ Q : FinitePlaceUnderFiber K M L P,
-        finitePlaceRelativeRamificationIdx K M L Q.1 *
-          finitePlaceRelativeInertiaDeg K M L Q.1 =
+        finitePlaceRelativeRamificationIdx K M L Q.val *
+          finitePlaceRelativeInertiaDeg K M L Q.val =
       Module.finrank (RatFuncFiniteIntegralClosure K M)
         (RatFuncFiniteIntegralClosure K L) := by
   classical
   let e := finitePlaceUnderFiberEquivPrimesOver K M L P
   calc
     _ = ∑ Q : P.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L),
-        Q.1.ramificationIdx (RatFuncFiniteIntegralClosure K M) *
-          Q.1.inertiaDeg (RatFuncFiniteIntegralClosure K M) := by
+        Q.val.ramificationIdx (RatFuncFiniteIntegralClosure K M) *
+          Q.val.inertiaDeg (RatFuncFiniteIntegralClosure K M) := by
       apply Fintype.sum_equiv e
       intro Q
       rfl
@@ -574,8 +574,8 @@ omit [DecidableEq K] [DecidableEq (RatFunc K)] in
 theorem sum_finitePlaceUnderFiber_ramification_inertia_eq_field_finrank
     (P : FiniteExtensionFinitePlace K M) :
     ∑ Q : FinitePlaceUnderFiber K M L P,
-        finitePlaceRelativeRamificationIdx K M L Q.1 *
-          finitePlaceRelativeInertiaDeg K M L Q.1 =
+        finitePlaceRelativeRamificationIdx K M L Q.val *
+          finitePlaceRelativeInertiaDeg K M L Q.val =
       Module.finrank M L := by
   rw [sum_finitePlaceUnderFiber_ramification_inertia_eq_finrank K M L P,
     finiteIntegralClosure_relative_finrank_eq_field_finrank K M L]
@@ -584,34 +584,34 @@ theorem sum_finitePlaceUnderFiber_ramification_inertia_eq_field_finrank
 infinity integral closure. -/
 noncomputable def infinityPlaceRelativeRamificationIdx
     (Q : FiniteExtensionInfinityPlace K L) : ℕ :=
-  Q.1.ramificationIdx (RatFuncInfinityIntegralClosure K M)
+  Q.val.ramificationIdx (RatFuncInfinityIntegralClosure K M)
 
 /-- Inertia degree of a top place above infinity over the intermediate
 infinity integral closure. -/
 noncomputable def infinityPlaceRelativeInertiaDeg
     (Q : FiniteExtensionInfinityPlace K L) : ℕ :=
-  Q.1.inertiaDeg (RatFuncInfinityIntegralClosure K M)
+  Q.val.inertiaDeg (RatFuncInfinityIntegralClosure K M)
 
 omit [DecidableEq K] in
 /-- The fundamental equality for the restriction fiber above infinity. -/
 theorem sum_infinityPlaceUnderFiber_ramification_inertia_eq_finrank
     (P : FiniteExtensionInfinityPlace K M) :
     ∑ Q : InfinityPlaceUnderFiber K M L P,
-        infinityPlaceRelativeRamificationIdx K M L Q.1 *
-          infinityPlaceRelativeInertiaDeg K M L Q.1 =
+        infinityPlaceRelativeRamificationIdx K M L Q.val *
+          infinityPlaceRelativeInertiaDeg K M L Q.val =
       Module.finrank (RatFuncInfinityIntegralClosure K M)
         (RatFuncInfinityIntegralClosure K L) := by
   classical
-  let : P.1.IsPrime := P.2.1
+  let : P.val.IsPrime := P.property.1
   let e := infinityPlaceUnderFiberEquivPrimesOver K M L P
   calc
-    _ = ∑ Q : P.1.primesOver (RatFuncInfinityIntegralClosure K L),
-        Q.1.ramificationIdx (RatFuncInfinityIntegralClosure K M) *
-          Q.1.inertiaDeg (RatFuncInfinityIntegralClosure K M) := by
+    _ = ∑ Q : P.val.primesOver (RatFuncInfinityIntegralClosure K L),
+        Q.val.ramificationIdx (RatFuncInfinityIntegralClosure K M) *
+          Q.val.inertiaDeg (RatFuncInfinityIntegralClosure K M) := by
       apply Fintype.sum_equiv e
       intro Q
       rfl
-    _ = _ := Ideal.sum_ramification_inertia_eq_finrank P.1
+    _ = _ := Ideal.sum_ramification_inertia_eq_finrank P.val
       (RatFuncInfinityIntegralClosure K L)
 
 omit [DecidableEq K] in
@@ -619,8 +619,8 @@ omit [DecidableEq K] in
 theorem sum_infinityPlaceUnderFiber_ramification_inertia_eq_field_finrank
     (P : FiniteExtensionInfinityPlace K M) :
     ∑ Q : InfinityPlaceUnderFiber K M L P,
-        infinityPlaceRelativeRamificationIdx K M L Q.1 *
-          infinityPlaceRelativeInertiaDeg K M L Q.1 =
+        infinityPlaceRelativeRamificationIdx K M L Q.val *
+          infinityPlaceRelativeInertiaDeg K M L Q.val =
       Module.finrank M L := by
   rw [sum_infinityPlaceUnderFiber_ramification_inertia_eq_finrank K M L P,
     infinityIntegralClosure_relative_finrank_eq_field_finrank K M L]
@@ -655,11 +655,11 @@ theorem finiteExtensionPlaceDegree_inr_eq_mul_relativeInertiaDeg
           (.inr (infinityPlaceUnder K M L Q)) *
         infinityPlaceRelativeInertiaDeg K M L Q := by
   let P := infinityPlaceUnder K M L Q
-  let : Q.1.LiesOver P.1 :=
+  let : Q.val.LiesOver P.val :=
     ⟨infinityPlaceUnder_asIdeal K M L Q⟩
   rw [finiteExtensionPlaceDegree, finiteExtensionPlaceDegree,
     infinityPlaceRelativeInertiaDeg]
-  exact Ideal.inertiaDeg_tower P.1 Q.1
+  exact Ideal.inertiaDeg_tower P.val Q.val
 
 omit [FiniteDimensional (RatFunc K) M] [Algebra.IsSeparable (RatFunc K) M]
   [FiniteDimensional (RatFunc K) L] [Algebra.IsSeparable (RatFunc K) L] in
@@ -764,17 +764,17 @@ noncomputable def finitePlaceUnderFiberGalAction
     MulAction Gal(L/M) (FinitePlaceUnderFiber K M L P) := by
   letI := finiteIntegralClosureGalAction K M L
   exact
-    { smul := fun g Q => ⟨finitePlaceGalSmul K M L g Q.1, by
-        rw [finitePlaceUnder_finitePlaceGalSmul, Q.2]⟩
+    { smul := fun g Q => ⟨finitePlaceGalSmul K M L g Q.val, by
+        rw [finitePlaceUnder_finitePlaceGalSmul, Q.property]⟩
       one_smul := fun Q => by
         apply Subtype.ext
         apply HeightOneSpectrum.ext
-        change (1 : Gal(L/M)) • Q.1.asIdeal = Q.1.asIdeal
+        change (1 : Gal(L/M)) • Q.val.asIdeal = Q.val.asIdeal
         simp
       mul_smul := fun g h Q => by
         apply Subtype.ext
         apply HeightOneSpectrum.ext
-        change (g * h) • Q.1.asIdeal = g • h • Q.1.asIdeal
+        change (g * h) • Q.val.asIdeal = g • h • Q.val.asIdeal
         rw [mul_smul] }
 
 /-- Galois conjugacy of finite places, expressed on their prime ideals. -/
@@ -823,11 +823,11 @@ theorem finitePlaceUnderFiberGalAction_isPretransitive
   intro Q R
   obtain ⟨g, hg⟩ :=
     exists_gal_smul_finitePlace_asIdeal_of_same_under
-      K M L Q.1 R.1 (Q.2.trans R.2.symm)
+      K M L Q.val R.val (Q.property.trans R.property.symm)
   refine ⟨g, ?_⟩
   apply Subtype.ext
   apply HeightOneSpectrum.ext
-  change g • Q.1.asIdeal = R.1.asIdeal
+  change g • Q.val.asIdeal = R.val.asIdeal
   exact hg.symm
 
 /-- Finite places in a restriction fiber fixed by one relative Galois
@@ -933,8 +933,8 @@ noncomputable def infinityPlaceGalSmul
     FiniteExtensionInfinityPlace K L := by
   letI := infinityIntegralClosureGalAction K M L
   letI := ratFuncInfinityIntegersGalSmulComm K M L
-  refine ⟨g • P.1, P.2.1.smul g, ?_⟩
-  exact P.2.2.smul g
+  refine ⟨g • P.val, P.property.1.smul g, ?_⟩
+  exact P.property.2.smul g
 
 /-- The relative Galois group acts on places above infinity of the top
 function field. -/
@@ -946,11 +946,11 @@ noncomputable def infinityPlaceGalAction :
     { smul := infinityPlaceGalSmul K M L
       one_smul := fun P => by
         apply Subtype.ext
-        change (1 : Gal(L/M)) • P.1 = P.1
+        change (1 : Gal(L/M)) • P.val = P.val
         simp
       mul_smul := fun g h P => by
         apply Subtype.ext
-        change (g * h) • P.1 = g • h • P.1
+        change (g * h) • P.val = g • h • P.val
         rw [mul_smul] }
 
 omit [DecidableEq K] [Algebra.IsSeparable (RatFunc K) M] [FiniteDimensional (RatFunc K) L]
@@ -965,9 +965,9 @@ theorem infinityPlaceUnder_infinityPlaceGalSmul
   let := infinityIntegralClosureGalAction K M L
   let := infinityIntegralClosureGalSmulComm K M L
   apply Subtype.ext
-  change (g • P.1).under (RatFuncInfinityIntegralClosure K M) =
-    P.1.under (RatFuncInfinityIntegralClosure K M)
-  exact P.1.under_smul (RatFuncInfinityIntegralClosure K M) g
+  change (g • P.val).under (RatFuncInfinityIntegralClosure K M) =
+    P.val.under (RatFuncInfinityIntegralClosure K M)
+  exact P.val.under_smul (RatFuncInfinityIntegralClosure K M) g
 
 /-- The relative Galois action restricts to every infinity-place fiber. -/
 @[implicit_reducible]
@@ -976,17 +976,17 @@ noncomputable def infinityPlaceUnderFiberGalAction
     MulAction Gal(L/M) (InfinityPlaceUnderFiber K M L P) := by
   letI := infinityIntegralClosureGalAction K M L
   exact
-    { smul := fun g Q => ⟨infinityPlaceGalSmul K M L g Q.1, by
-        rw [infinityPlaceUnder_infinityPlaceGalSmul, Q.2]⟩
+    { smul := fun g Q => ⟨infinityPlaceGalSmul K M L g Q.val, by
+        rw [infinityPlaceUnder_infinityPlaceGalSmul, Q.property]⟩
       one_smul := fun Q => by
         apply Subtype.ext
         apply Subtype.ext
-        change (1 : Gal(L/M)) • Q.1.1 = Q.1.1
+        change (1 : Gal(L/M)) • Q.val.val = Q.val.val
         simp
       mul_smul := fun g h Q => by
         apply Subtype.ext
         apply Subtype.ext
-        change (g * h) • Q.1.1 = g • h • Q.1.1
+        change (g * h) • Q.val.val = g • h • Q.val.val
         rw [mul_smul] }
 
 /-- Galois conjugacy of places above infinity, expressed on their prime
@@ -994,7 +994,7 @@ ideals. -/
 def InfinityPlacesGaloisConjugate
     (P Q : FiniteExtensionInfinityPlace K L) : Prop :=
   letI := infinityIntegralClosureGalAction K M L
-  ∃ g : Gal(L/M), Q.1 = g • P.1
+  ∃ g : Gal(L/M), Q.val = g • P.val
 
 omit [DecidableEq K] [Algebra.IsSeparable (RatFunc K) L] in
 /-- Two places above infinity with the same intermediate restriction are
@@ -1006,15 +1006,15 @@ theorem exists_gal_smul_infinityPlace_asIdeal_of_same_under
   let : Module.Finite M L :=
     Module.Finite.of_restrictScalars_finite (RatFunc K) M L
   let := infinityIntegralClosureGalAction K M L
-  change ∃ g : Gal(L/M), Q.1 = g • P.1
+  change ∃ g : Gal(L/M), Q.val = g • P.val
   let := infinityIntegralClosureGalSmulComm K M L
   let : Algebra.IsInvariant (RatFuncInfinityIntegralClosure K M)
       (RatFuncInfinityIntegralClosure K L) Gal(L/M) :=
     Algebra.isInvariant_of_isGalois
       (RatFuncInfinityIntegralClosure K M) M L
       (RatFuncInfinityIntegralClosure K L)
-  let : P.1.IsPrime := P.2.1
-  let : Q.1.IsPrime := Q.2.1
+  let : P.val.IsPrime := P.property.1
+  let : Q.val.IsPrime := Q.property.1
   apply Algebra.IsInvariant.exists_smul_of_under_eq
     (RatFuncInfinityIntegralClosure K M)
     (RatFuncInfinityIntegralClosure K L) Gal(L/M)
@@ -1034,11 +1034,11 @@ theorem infinityPlaceUnderFiberGalAction_isPretransitive
   intro Q R
   obtain ⟨g, hg⟩ :=
     exists_gal_smul_infinityPlace_asIdeal_of_same_under
-      K M L Q.1 R.1 (Q.2.trans R.2.symm)
+      K M L Q.val R.val (Q.property.trans R.property.symm)
   refine ⟨g, ?_⟩
   apply Subtype.ext
   apply Subtype.ext
-  change g • Q.1.1 = R.1.1
+  change g • Q.val.val = R.val.val
   exact hg.symm
 
 /-- Places above infinity in a restriction fiber fixed by one relative Galois
@@ -1124,24 +1124,24 @@ theorem finitePlaceUnderFiber_card_mul_ramificationIdx_mul_inertiaDeg_eq_field_f
     (P : FiniteExtensionFinitePlace K M)
     (Q₀ : FinitePlaceUnderFiber K M L P) :
     Fintype.card (FinitePlaceUnderFiber K M L P) *
-          finitePlaceRelativeRamificationIdx K M L Q₀.1 *
-        finitePlaceRelativeInertiaDeg K M L Q₀.1 =
+          finitePlaceRelativeRamificationIdx K M L Q₀.val *
+        finitePlaceRelativeInertiaDeg K M L Q₀.val =
       Module.finrank M L := by
   rw [← sum_finitePlaceUnderFiber_ramification_inertia_eq_field_finrank K M L P]
   calc
     _ = Fintype.card (FinitePlaceUnderFiber K M L P) *
-        (finitePlaceRelativeRamificationIdx K M L Q₀.1 *
-          finitePlaceRelativeInertiaDeg K M L Q₀.1) := by
+        (finitePlaceRelativeRamificationIdx K M L Q₀.val *
+          finitePlaceRelativeInertiaDeg K M L Q₀.val) := by
       rw [Nat.mul_assoc]
     _ = ∑ _Q : FinitePlaceUnderFiber K M L P,
-        (finitePlaceRelativeRamificationIdx K M L Q₀.1 *
-          finitePlaceRelativeInertiaDeg K M L Q₀.1) := by simp
+        (finitePlaceRelativeRamificationIdx K M L Q₀.val *
+          finitePlaceRelativeInertiaDeg K M L Q₀.val) := by simp
     _ = _ := by
       apply Finset.sum_congr rfl
       intro Q _
       obtain ⟨he, hf⟩ :=
         finitePlaceRelative_ramificationIdx_inertiaDeg_eq_of_same_under
-          K M L Q.1 Q₀.1 (Q.2.trans Q₀.2.symm)
+          K M L Q.val Q₀.val (Q.property.trans Q₀.property.symm)
       rw [he, hf]
 
 omit [DecidableEq K] in
@@ -1151,24 +1151,24 @@ theorem infinityPlaceUnderFiber_card_mul_ramificationIdx_mul_inertiaDeg_eq_field
     (P : FiniteExtensionInfinityPlace K M)
     (Q₀ : InfinityPlaceUnderFiber K M L P) :
     Fintype.card (InfinityPlaceUnderFiber K M L P) *
-          infinityPlaceRelativeRamificationIdx K M L Q₀.1 *
-        infinityPlaceRelativeInertiaDeg K M L Q₀.1 =
+          infinityPlaceRelativeRamificationIdx K M L Q₀.val *
+        infinityPlaceRelativeInertiaDeg K M L Q₀.val =
       Module.finrank M L := by
   rw [← sum_infinityPlaceUnderFiber_ramification_inertia_eq_field_finrank K M L P]
   calc
     _ = Fintype.card (InfinityPlaceUnderFiber K M L P) *
-        (infinityPlaceRelativeRamificationIdx K M L Q₀.1 *
-          infinityPlaceRelativeInertiaDeg K M L Q₀.1) := by
+        (infinityPlaceRelativeRamificationIdx K M L Q₀.val *
+          infinityPlaceRelativeInertiaDeg K M L Q₀.val) := by
       rw [Nat.mul_assoc]
     _ = ∑ _Q : InfinityPlaceUnderFiber K M L P,
-        (infinityPlaceRelativeRamificationIdx K M L Q₀.1 *
-          infinityPlaceRelativeInertiaDeg K M L Q₀.1) := by simp
+        (infinityPlaceRelativeRamificationIdx K M L Q₀.val *
+          infinityPlaceRelativeInertiaDeg K M L Q₀.val) := by simp
     _ = _ := by
       apply Finset.sum_congr rfl
       intro Q _
       obtain ⟨he, hf⟩ :=
         infinityPlaceRelative_ramificationIdx_inertiaDeg_eq_of_same_under
-          K M L Q.1 Q₀.1 (Q.2.trans Q₀.2.symm)
+          K M L Q.val Q₀.val (Q.property.trans Q₀.property.symm)
       rw [he, hf]
 
 /-- The decomposition group of a finite place in the relative Galois group. -/
@@ -1188,13 +1188,13 @@ group. -/
 noncomputable def infinityPlaceDecompositionGroup
     (P : FiniteExtensionInfinityPlace K L) : Subgroup Gal(L/M) :=
   letI := infinityIntegralClosureGalAction K M L
-  MulAction.stabilizer Gal(L/M) P.1
+  MulAction.stabilizer Gal(L/M) P.val
 
 /-- The inertia group of a place above infinity in the relative Galois group. -/
 noncomputable def infinityPlaceInertiaGroup
     (P : FiniteExtensionInfinityPlace K L) : Subgroup Gal(L/M) :=
   letI := infinityIntegralClosureGalAction K M L
-  P.1.inertia Gal(L/M)
+  P.val.inertia Gal(L/M)
 
 section FiniteConstants
 
@@ -1239,7 +1239,7 @@ private theorem finitePlaceResidueField_finite [Finite K]
 
 omit [DecidableEq K] [Fintype K] in
 private theorem infinityPlaceResidueField_finite [Finite K]
-    (P : FiniteExtensionInfinityPlace K M) : Finite P.1.ResidueField := by
+    (P : FiniteExtensionInfinityPlace K M) : Finite P.val.ResidueField := by
   classical
   let : Algebra K (RatFuncInfinityIntegers K) :=
     (ratFuncInfinityConstantRingHom K).toAlgebra
@@ -1249,13 +1249,13 @@ private theorem infinityPlaceResidueField_finite [Finite K]
   let : Finite p.ResidueField :=
     Finite.of_injective (ratFuncInfinityPlaceResidueEquiv K)
       (ratFuncInfinityPlaceResidueEquiv K).injective
-  let : P.1.LiesOver p := by
+  let : P.val.LiesOver p := by
     simpa [p] using Ideal.primesOver.liesOver
       (ratFuncInfinityPlace K).asIdeal P
-  let := Localization.AtPrime.algebraOfLiesOver p P.1
-  have := Localization.AtPrime.instIsScalarTower p P.1
-  let : Algebra.QuasiFiniteAt (RatFuncInfinityIntegers K) P.1 := inferInstance
-  let : Module.Finite p.ResidueField P.1.ResidueField := inferInstance
+  let := Localization.AtPrime.algebraOfLiesOver p P.val
+  have := Localization.AtPrime.instIsScalarTower p P.val
+  let : Algebra.QuasiFiniteAt (RatFuncInfinityIntegers K) P.val := inferInstance
+  let : Module.Finite p.ResidueField P.val.ResidueField := inferInstance
   exact Module.finite_of_finite p.ResidueField
 
 omit [DecidableEq K] [DecidableEq (RatFunc K)] [Fintype K] in
@@ -1326,14 +1326,14 @@ theorem infinityPlaceInertiaGroup_card_eq_ramificationIdx [Finite K]
       (RatFuncInfinityIntegralClosure K L) :=
     IsGaloisGroup.of_isFractionRing _ _ _ M L
   let p := infinityPlaceUnder K M L P
-  let : P.1.LiesOver p.1 := ⟨infinityPlaceUnder_asIdeal K M L P⟩
-  let : Finite p.1.ResidueField :=
+  let : P.val.LiesOver p.val := ⟨infinityPlaceUnder_asIdeal K M L P⟩
+  let : Finite p.val.ResidueField :=
     infinityPlaceResidueField_finite K M p
-  let : PerfectField p.1.ResidueField := inferInstance
-  change Nat.card (P.1.inertia Gal(L/M)) =
-    P.1.ramificationIdx (RatFuncInfinityIntegralClosure K M)
-  rw [Ideal.card_inertia_eq_ramificationIdxIn p.1 P.1]
-  exact Ideal.ramificationIdxIn_eq_ramificationIdx p.1 P.1 Gal(L/M)
+  let : PerfectField p.val.ResidueField := inferInstance
+  change Nat.card (P.val.inertia Gal(L/M)) =
+    P.val.ramificationIdx (RatFuncInfinityIntegralClosure K M)
+  rw [Ideal.card_inertia_eq_ramificationIdxIn p.val P.val]
+  exact Ideal.ramificationIdxIn_eq_ramificationIdx p.val P.val Gal(L/M)
 
 omit [DecidableEq K] [Fintype K] in
 /-- The decomposition-group cardinality is ramification index times inertia
@@ -1352,16 +1352,16 @@ theorem infinityPlaceDecompositionGroup_card_eq_ramificationIdx_mul_inertiaDeg [
       (RatFuncInfinityIntegralClosure K L) :=
     IsGaloisGroup.of_isFractionRing _ _ _ M L
   let p := infinityPlaceUnder K M L P
-  let : P.1.LiesOver p.1 := ⟨infinityPlaceUnder_asIdeal K M L P⟩
-  let : Finite p.1.ResidueField :=
+  let : P.val.LiesOver p.val := ⟨infinityPlaceUnder_asIdeal K M L P⟩
+  let : Finite p.val.ResidueField :=
     infinityPlaceResidueField_finite K M p
-  let : PerfectField p.1.ResidueField := inferInstance
-  change Nat.card (MulAction.stabilizer Gal(L/M) P.1) =
-    P.1.ramificationIdx (RatFuncInfinityIntegralClosure K M) *
-      P.1.inertiaDeg (RatFuncInfinityIntegralClosure K M)
-  rw [Ideal.card_stabilizer_eq p.1 P.1,
-    Ideal.ramificationIdxIn_eq_ramificationIdx p.1 P.1 Gal(L/M),
-    Ideal.inertiaDegIn_eq_inertiaDeg p.1 P.1 Gal(L/M)]
+  let : PerfectField p.val.ResidueField := inferInstance
+  change Nat.card (MulAction.stabilizer Gal(L/M) P.val) =
+    P.val.ramificationIdx (RatFuncInfinityIntegralClosure K M) *
+      P.val.inertiaDeg (RatFuncInfinityIntegralClosure K M)
+  rw [Ideal.card_stabilizer_eq p.val P.val,
+    Ideal.ramificationIdxIn_eq_ramificationIdx p.val P.val Gal(L/M),
+    Ideal.inertiaDegIn_eq_inertiaDeg p.val P.val Gal(L/M)]
 
 end FiniteConstants
 

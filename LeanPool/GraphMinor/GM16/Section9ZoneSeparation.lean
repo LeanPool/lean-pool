@@ -45,11 +45,11 @@ theorem separation_mem_of_edges_in_zone (hS : IsClosedSurface S)
   have hAne : A.edgeSet ≠ {{y}} := by
     intro heq
     have heA : ({y} : Set S) ∈ A.edgeSet := heq ▸ mem_singleton _
-    have heH : ({y} : Set S) ∈ H.E := hSep.left_le.2 heA
+    have heH : ({y} : Set S) ∈ H.E := hSep.left_le.edgeSet_subset heA
     exact (heH.2.1 (mem_singleton y)).2 hy
   obtain ⟨e, heA, hFar⟩ := GraphMinor.GM14.theorem_7_3_proof H θ T d B A {y}
     hS inferInstance (edges_nonempty_of_tangle hS hMet.1 hθ) hMet hZone.z_mem hBA hAne
-  have heH : e ∈ H.E := hSep.left_le.2 heA
+  have heH : e ∈ H.E := hSep.left_le.edgeSet_subset heA
   have hNear := hZone.dist_le e (Or.inl (Or.inr heH)) (hEdges e heA)
   rw [separationOrder_comm] at hFar
   omega

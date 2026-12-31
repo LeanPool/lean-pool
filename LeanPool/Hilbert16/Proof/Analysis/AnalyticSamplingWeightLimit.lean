@@ -12,6 +12,7 @@ module
 public import LeanPool.Hilbert16.Proof.Analysis.AnalyticSamplingLogEstimate
 public import LeanPool.Hilbert16.Proof.WeightCoordinate
 public import LeanPool.Hilbert16.Proof.Analysis.UniformC2TaylorRemainder
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 
 /-!

@@ -899,8 +899,6 @@ theorem exists_flow_secondVariation_quadratic_remainder_all_times_of_le
       (show 0 ≤ (0 : ℝ) by norm_num)
       (mul_nonneg (mul_nonneg hCjac₀ hF₀) hE₀) hM₀
     simpa [Kvar, gronwallBound_x0] using hmono hd₀
-  have hK₂diffEq : K₂diff =
-      flowSecondVariationLipschitzConstant L M Cjac C₂ C₂lip s t := rfl
   have hCforce₀ : 0 ≤ Cforce := by
     dsimp [Cforce]
     positivity
@@ -978,29 +976,16 @@ theorem exists_flow_secondVariation_quadratic_remainder_all_times_of_le
     have h := (hCrem u v).2 r hr
     rw [hVbaseEq] at h
     simpa [Vy] using h
-  have hWboundX (r : ℝ) (hr : r ∈ Icc s t) :
-      ‖flowSecondVariation hb hX x s hVx h k r 0 s‖ ≤ K₂ * ‖h‖ * ‖k‖ := by
-    have h := hW₂x r hr h k
-    rw [hK₂xEq'] at h
-    exact h
   have hWboundY (r : ℝ) (hr : r ∈ Icc s t) :
       ‖flowSecondVariation hb hX (x + u) s hVy h k r 0 s‖ ≤
         K₂ * ‖h‖ * ‖k‖ := by
     have h := hW₂y r hr h k
     rw [hK₂yEq'] at h
     exact h
-  have hZbound (r : ℝ) (hr : r ∈ Icc s t) :
-      ‖flowThirdVariation hb hX x s hVx u h k r 0 s‖ ≤
-        K₃ * ‖u‖ * ‖h‖ * ‖k‖ := by
-    have h := hW₃ u h k r hr
-    rw [hK₃'Eq] at h
-    exact h
   let Wx : ℝ → Vec 2 := fun r =>
     flowSecondVariation hb hX x s hVx h k r 0 s
   let Wy : ℝ → Vec 2 := fun r =>
     flowSecondVariation hb hX (x + u) s hVy h k r 0 s
-  let Z : ℝ → Vec 2 := fun r =>
-    flowThirdVariation hb hX x s hVx u h k r 0 s
   let Wuh : ℝ → Vec 2 := fun r =>
     flowSecondVariation hb hX x s hVx u h r 0 s
   let Wuk : ℝ → Vec 2 := fun r =>

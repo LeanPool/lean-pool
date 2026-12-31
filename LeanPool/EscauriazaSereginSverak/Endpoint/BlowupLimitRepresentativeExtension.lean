@@ -44,18 +44,18 @@ theorem measurable_blowupLimitTraceZeroExtension
   have hJ : MeasurableSet J :=
     (isOpen_vec3Ball 0 (3 / 4 : ℝ)).measurableSet.prod measurableSet_Icc
   have hmap : Measurable (fun z : J =>
-      (z.1.1, (⟨z.1.2, z.2.2⟩ : Icc a b))) := by
-    apply (measurable_fst.comp measurable_subtype_coe).prodMk
-    have htime : Measurable (fun z : J => z.1.2) :=
-      measurable_snd.comp measurable_subtype_coe
-    exact htime.subtype_mk (h := fun z : J => z.2.2)
+      (z.val.1, (⟨z.val.2, z.property.2⟩ : Icc a b))) := by
+    apply (measurable_fst.comp measurable_subtypeVal).prodMk
+    have htime : Measurable (fun z : J => z.val.2) :=
+      measurable_snd.comp measurable_subtypeVal
+    exact htime.subtype_mk (h := fun z : J => z.property.2)
   have hOnEq : J.domRestrict
       (blowupLimitTraceZeroExtension W) = fun z : J =>
-        W (z.1.1, (⟨z.1.2, z.2.2⟩ : Icc a b)) := by
+        W (z.val.1, (⟨z.val.2, z.property.2⟩ : Icc a b)) := by
     funext z
-    change (if hz : z.1.1 ∈ vec3Ball 0 (3 / 4 : ℝ) ∧
-      z.1.2 ∈ Icc a b then W (z.1.1, ⟨z.1.2, hz.2⟩) else 0) = _
-    have hz : z.1.1 ∈ vec3Ball 0 (3 / 4 : ℝ) ∧ z.1.2 ∈ Icc a b := z.2
+    change (if hz : z.val.1 ∈ vec3Ball 0 (3 / 4 : ℝ) ∧
+      z.val.2 ∈ Icc a b then W (z.val.1, ⟨z.val.2, hz.2⟩) else 0) = _
+    have hz : z.val.1 ∈ vec3Ball 0 (3 / 4 : ℝ) ∧ z.val.2 ∈ Icc a b := z.property
     simp [hz]
   have hOn : Measurable (J.domRestrict
       (blowupLimitTraceZeroExtension W)) := by
@@ -66,12 +66,12 @@ theorem measurable_blowupLimitTraceZeroExtension
     have hOffEq : (Set.compl J).domRestrict
         (blowupLimitTraceZeroExtension W) = fun _ : (Set.compl J) => (0 : Vec3) := by
       funext z
-      change (if hz : z.1.1 ∈ vec3Ball 0 (3 / 4 : ℝ) ∧
-        z.1.2 ∈ Icc a b then W (z.1.1, ⟨z.1.2, hz.2⟩) else 0) = 0
-      have hz : ¬ (z.1.1 ∈ vec3Ball 0 (3 / 4 : ℝ) ∧ z.1.2 ∈ Icc a b) := by
+      change (if hz : z.val.1 ∈ vec3Ball 0 (3 / 4 : ℝ) ∧
+        z.val.2 ∈ Icc a b then W (z.val.1, ⟨z.val.2, hz.2⟩) else 0) = 0
+      have hz : ¬ (z.val.1 ∈ vec3Ball 0 (3 / 4 : ℝ) ∧ z.val.2 ∈ Icc a b) := by
         intro hz
-        exact z.2 ⟨hz.1, hz.2⟩
-      by_cases h : z.1.1 ∈ vec3Ball 0 (3 / 4 : ℝ) ∧ z.1.2 ∈ Icc a b
+        exact z.property ⟨hz.1, hz.2⟩
+      by_cases h : z.val.1 ∈ vec3Ball 0 (3 / 4 : ℝ) ∧ z.val.2 ∈ Icc a b
       · exact (hz h).elim
       · rw [dite_eq_right h]
     rw [hOffEq]

@@ -22,7 +22,7 @@ open CategoryTheory AlgebraicGeometry TensorProduct Ideal WittVector Fact CharP 
 /-- A Frobenius–Galois pair acts on a crystalline period by pullback along the twisted reduction. -/
 lemma crystalline_period_action {p : ℕ} [ThePrime p] [CrysPeriodAlgebra (p := p)]
     {R : CommRingCat} [Algebra R Ω] [Algebra R OC] {e : Ω →+* PadicAlgCl p}
-    (he : ∀ r, e (algebraMap R Ω r) = (algebraMap R OC r).1)
+    (he : ∀ r, e (algebraMap R Ω r) = (algebraMap R OC r).val)
     {Γ : Type} [Group Γ] [OverGp Γ p] [MulSemiringAction Γ Ω] [SMulCommClass Γ R Ω]
     (hj : ∀ (g : Γ) x, toGp g (e x) = e (g • x))
     {k : Type} [CommRing k] [Algebra (WittVector p k) Amax]

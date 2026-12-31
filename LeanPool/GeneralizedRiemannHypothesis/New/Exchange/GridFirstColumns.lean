@@ -72,15 +72,16 @@ u ⊕ 1. -/
 lemma diagonalPeriodForm_formRep {j h g} u y φ : diagonalPeriodForm ϑ h g (formRep _ _ u y)
   (formRep _ _ (U.block (D.gridDiagEquiv j) (u, 1)) φ) = diagonalPeriodForm ϑ h g y φ := by
   refine (congrArg _ (funext fun x ↦ ?_)).trans ((gridSpace ..).integral_comp_mul_right u
-    (fun a b x ↦ ?_) (y.2.1.rec (φ.2.1.rec (by fun_prop)))).1
-  · simp only [ContinuousMap.one_apply, formRep_apply, Prod.mul_def, mul_one, one_mul,
+    (fun a b x ↦ ?_) (y.property.toIsAutomorphic.rec (φ.property.toIsAutomorphic.rec (by
+    fun_prop)))).1
+  · simp only [_root_.one_apply, formRep_apply, Prod.mul_def, mul_one, one_mul,
       ContinuousMap.coe_mk, mul_eq_mul_left_iff]
     erw [← (U.block _).map_mul]
     aesop
-  simp only [ContinuousMap.one_apply, one_mul, ContinuousMap.coe_mk]
-  rw [y.2.rat_mul _ b, ← one_mul (1, _), ← Prod.mk_mul_mk, map_mul, map_mul,
-    mul_assoc, φ.2.rat_mul] <;> simp_all [gridSpace_diag h, mem_Γ_iff_range, Space.reindex,
-    sum, ← map_inv, reindex_equiv (D.gridDiagEquiv j), -coe_units_inv, -RingHom.mem_range]
+  simp only [_root_.one_apply, one_mul, ContinuousMap.coe_mk]
+  rw [y.property.rat_mul _ b, ← one_mul (1, _), ← Prod.mk_mul_mk, map_mul, map_mul,
+    mul_assoc, φ.property.rat_mul] <;> simp_all [gridSpace_diag h, mem_Γ_iff_range, Space.reindex,
+    sum, ← map_inv, reindex_equiv (D.gridDiagEquiv j), -coe_units_inv, -RingHom.mem_range']
 
 /-- For g real, some linear r from `Data.gridLevelForms` 0 (forms on Y₀ ⊕ ⟨1⟩) to forms of level
 K(g₀g₁) = `Data.chosenLevel` on Y₀ has ⟨y, rφ⟩ = ∫ yBar(x) φ((x ⊕ 1)g) dx for all φ, ϑ and y of
@@ -90,27 +91,29 @@ lemma exists_restrict_bordered g : ∃ r : D.gridLevelForms 0 →ₗ[ℂ] levelS
   (levelOf (D.levelPlaces ϑ).placeAt ⊥), (gridSpace ..).petersson y (r φ) = diagonalPeriodForm ϑ
   zero_le g (conjForm (isConjKernelPair_gridKernel (by simp) false).2 y) φ := by
   have he := @isConjKernelPair_gridKernel _ D false 0 0 (by simp) false
-  rcases (⟨(·.2.exists_level.elim fun K h ↦ .mono K.mem_nhds_one (Subtype.ext ∘ funext ∘ h ·))⟩ :
+  rcases (⟨(·.property.exists_level.elim fun K h ↦ .mono K.mem_nhds_one (Subtype.ext ∘ funext ∘
+      h ·))⟩ :
     IsSmoothRep ((gridSpace ..).formRep (D.gridKernel false 0 0 false))),
     (gridSpace ..).finite_levelSpace he.1 ⟨D.chosenLevel, isOpen_levelOf⟩
   refine let A :=
-      (diagonalPeriodForm 1 zero_le g ∘ₛₗ conjForm he.2).flip.compr₂ₛₗ (starLinearEquiv ℂ).1
-    let r := .applyₗ 1 ∘ₗ .adjoint.1 ∘ₛₗ A.domRestrict₁₂ ..
-    ⟨r, fun φ ϑ y m ↦ star_injective ((map_compactMean_of_const (innerₛₗ _ (r φ).1) fun u c ↦
+      (diagonalPeriodForm 1 zero_le g ∘ₛₗ conjForm he.2).flip.compr₂ₛₗ
+          (starLinearEquiv ℂ).toLinearMap
+    let r := .applyₗ 1 ∘ₗ LinearMap.adjoint.toLinearMap ∘ₛₗ A.domRestrict₁₂ ..
+    ⟨r, fun φ ϑ y m ↦ star_injective ((map_compactMean_of_const (innerₛₗ _ (r φ).val) fun u c ↦
     ?_).symm.trans
       ((((A φ).domRestrict _).adjoint_inner_left ⟨_, compactMean_mem_levelSpace y⟩ _).trans ?_))⟩
-  · simpa [(r φ).2 ⟨u, c⟩] using! inner_formRep u (r φ) y
+  · simpa [(r φ).property ⟨u, c⟩] using! inner_formRep u (r φ) y
   simp only [LinearMap.domRestrict_apply, RCLike.inner_apply, map_one, mul_one, RCLike.star_def]
   apply map_compactMean_of_const
   rintro _ ⟨u, c, rfl⟩
   have ⟨v, b, e⟩ := exists_reductionK₀_eq ((gridModulus 1).reductionK₀ u)⁻¹
   have w := (Modulus.mem_principalLevel_iff gridModulus_one_ideal (u * v)).2 (by simp [e])
-  rw [← D.diagonalPeriodForm_formRep ϑ (u * v), φ.2 ⟨_, _⟩]
+  rw [← D.diagonalPeriodForm_formRep ϑ (u * v), φ.property ⟨_, _⟩]
   · simp [A, periodPairing, ← mem_levelSpace_formRep_iff.1 m v (D.chosenLevel_inf_trivialOn_le ϑ
       ⟨(D.chosenLevel.mul_mem_cancel_left ⟨u, c, rfl⟩).1 (principalLevel_le_chosenLevel
       piGBar_dvd_gridLevelGen w), by simp_all [places_modulus_eq_union, IsChosen,
       Gf.mem_supportedOn.1 b, twist_one_spec,
-      levelNorm_mem_and_notMem_of_mem_Q _ ϑ.1.1]⟩) (_ * u.1)]
+      levelNorm_mem_and_notMem_of_mem_Q _ ϑ.toTwist.toTameChar]⟩) (_ * u.val)]
   simp_all only [mem_levelSpace, MonoidHom.one_apply, one_smul, Subtype.forall, MonoidHom.comap_bot,
     SetLike.mem_coe, MonoidHom.mem_ker, Gf.mem_supportedOn, principalLevel, Subgroup.copy, mem_Kf,
     Matrix.sub_apply, Matrix.one_apply, map_pow, Subgroup.coe_mul, Subgroup.mem_mk,
@@ -130,7 +133,7 @@ include h in
 translates the descent `Data.legDescents` for the moved tuple g·S to that for S, times
 `Data.edgeCharProd` over its edges. -/
 lemma formRep_legDescents_tupleAction {z b} S F k (e : g (z, 0, b) = (gridModulus ϑ).reductionK₀ k)
-  (n : b = D.m → k = 1 := by simp [m_eq_two_mul_varrho_add_two]) : formRep _ _ k.1 (legDescents
+  (n : b = D.m → k = 1 := by simp [m_eq_two_mul_varrho_add_two]) : formRep _ _ k.val (legDescents
   (tupleAction g S) z b F) = edgeCharProd g (D.legEdges z b) • legDescents S z b F := by
   fun_induction legDescents S z b <;> rw [legDescents]
   · rename_i b l i
@@ -166,7 +169,7 @@ to β·`Data.endPeriod`(Λ(ϑ), Ξ, φ) for all (ϑ, Ξ, φ). -/
 lemma gridPeriod_eq_endPeriod Λ g : ∃ β, ∀ x, D'.gridPeriod Λ x le_rfl g =
   β * endPeriod (Λ x.1) (·.rec x.2.1 x.2.2) := by
   -- the lifts along a last column are chains of theta kernels
-  have C z {j} (hj : j ≤ D'.m) : ∃ c, ∀ ϑ (S : EdgeTuple ϑ) F, (gridPathMap S z j _ F).1 =
+  have C z {j} (hj : j ≤ D'.m) : ∃ c, ∀ ϑ (S : EdgeTuple ϑ) F, (gridPathMap S z j _ F).val =
       ofAlgForm (-D'.gridParam z 0 j _) _
     ((c * levelIndex ϑ z j D'.m / levelIndex ϑ z 0 D'.m) • endChain S z j F) := by
     obtain ⟨U, W⟩ := (D'.endWeightData z).2.2
@@ -190,10 +193,10 @@ lemma gridPeriod_eq_endPeriod Λ g : ∃ β, ∀ x, D'.gridPeriod Λ x le_rfl g 
         levelIndex_eq_untwisted, endLevel, Modulus.stdLevelIndex_levelOfSubgroup, endDatum,
         funext_iff, field]
   choose c hc using (C · le_rfl)
-  choose β H using D'.endBranching.2.2 g
+  choose β H using D'.endBranching.property.2 g
   use β * (∏ z, c z) * D'.levelIndex 1 true D'.m D'.m / D'.levelIndex 1 true 0 D'.m,
     fun _ ↦ congr(Λ _ fun S ↦ $(by
-    simp only [diagonalPeriodForm, periodPairing, ContinuousMap.one_apply, one_mul,
+    simp only [diagonalPeriodForm, periodPairing, _root_.one_apply, one_mul,
       ContinuousMap.coe_mk, map_smul, LinearMap.smul_apply, LinearMap.mk₂_apply, smul_eq_mul,
       univ_bool, mem_singleton, Bool.true_eq_false, not_false_eq_true, prod_insert,
       prod_singleton, LinearMap.compl₂_apply, mulVecBilin_apply, dotProductBilin_apply_apply,
@@ -207,16 +210,16 @@ lemma gridPeriod_eq_endPeriod Λ g : ∃ β, ∀ x, D'.gridPeriod Λ x le_rfl g 
 lemma endPeriod_mem {n} {Λ : GridDatum ϑ} (hΛ : IsTidy n (D.path D.m) Λ) {y} (hy :
   FixedByEndLevels ϑ y) (S : ∀ _ _, _ → _ → Prop) {F M R} [NormedField F] (σ : ℂ →+* F) (hs : ∀ x z,
   ∀ j < D.m, ∀ g h v, S z j g v → S z _ h ((endKernel ϑ z j).jetMatrix ((endKernel ϑ z j).ω (g,
-  h) (@endDatum _ D ϑ x z j)) v)) (hB : ∀ z g, S z 0 g ((D.endToAlgForm z (y z)).1 g)) (hA :
+  h) (@endDatum _ D ϑ x z j)) v)) (hB : ∀ z g, S z 0 g ((D.endToAlgForm z (y z)).val g)) (hA :
   ∀ {g v' v}, S _ _ g v' → S _ _ (endBlockPoint ϑ g) v → ‖σ
   (M * D.endPairing v' v)‖ ≤ R) : ∃ N ≤ tupleBound ϑ ^ n, endPeriod Λ y ∈ (N * ∏ z,
   ∏ j ∈ range (D.m + (!z).toNat), .card (StdClasses (endLevel ϑ z j))) • {a | ‖σ (M * a)‖ ≤ R} := by
   -- invariance of the integrand, by the definition of tidy data
-  have J (a : ∀ z j, endLevel ϑ z j) (e : (a ..).1 = U.block (D.gridDiagEquiv _) ((a ..).1, 1))
+  have J (a : ∀ z j, endLevel ϑ z j) (e : (a ..).val = U.block (D.gridDiagEquiv _) ((a ..).val, 1))
     (β β' : _ →ₗ[ℂ] _) : let F Φ := Λ fun x ↦ D.endPairing (β
       (TensorChain.pure (Φ x false) D.m)) (β' (TensorChain.pure (Φ x true) D.m))
-    F (fun x z j ↦ (endKernel ϑ z j).ω (a z j, (a z _).1) (endDatum x z j)) = F endDatum := by
-    choose u k f using (a · · |>.2)
+    F (fun x z j ↦ (endKernel ϑ z j).ω (a z j, (a z _).val) (endDatum x z j)) = F endDatum := by
+    choose u k f using (a · · |>.property)
     simp_rw [← f] at *
     let g (p : Node) := Pi.mulSingle (M := fun b ↦ GL (D.GridIndex p.1 p.2.1 b) _) _
       ((gridModulus ϑ).reductionK₀ (u ..)) p.2.2
@@ -230,7 +233,8 @@ lemma endPeriod_mem {n} {Λ : GridDatum ϑ} (hΛ : IsTidy n (D.path D.m) Λ) {y}
         simp only [ne_eq, not_false_eq_true, Pi.mulSingle_eq_of_ne', map_one, g, h]
       convert! (e ▸ map_block_eq_blockGL _ _ _ 1).2; simp⟩) _).symm.trans (by
       simpa [-prod_mul_distrib, fun z S ↦ TensorChain.pure_smul (g := fun j ↦ (endKernel ϑ z j).ω (u
-        z j, (u z _).1) (endDatum (tupleAction g S) z j)) (endDatum S z) _ D.m fun _ _ ↦ Subtype.ext
+        z j, (u z _).val) (endDatum (tupleAction g S) z j)) (endDatum S z) _ D.m fun _ _ ↦
+        Subtype.ext
         ((map_smul ..).trans (.trans (congrArg _ (by
         simp only [vacuumDatum, ← modDatum_vacVector, LinearMap.domRestrict_apply,
           ContinuousLinearMap.coe_coe]
@@ -265,9 +269,9 @@ lemma endPeriod_mem {n} {Λ : GridDatum ϑ} (hΛ : IsTidy n (D.path D.m) Λ) {y}
           simp [·]) (hc x · |>.1 |> σ.isOfFinOrder |>.norm_eq_one.le))).trans
             (hA (h x a) (h' x a)))⟩
   intro x
-  have η z := (endChain (s x) z D.m (y z)).2
+  have η z := (endChain (s x) z D.m (y z)).property
   have openStab z : IsOpen
-      (↑(rightStab (endChain (s x) z D.m (y z)).1) : Set (Gf D.E (D.EndIndex z D.m))) :=
+      (↑(rightStab (endChain (s x) z D.m (y z)).val) : Set (Gf D.E (D.EndIndex z D.m))) :=
     (η z).1
   let block : Gf D.E (D.EndIndex false D.m) →* Gf D.E (D.EndIndex true D.m) :=
     (U.block (D.gridDiagEquiv D.m)).comp (.inl ..)
@@ -275,11 +279,11 @@ lemma endPeriod_mem {n} {Λ : GridDatum ϑ} (hΛ : IsTidy n (D.path D.m) Λ) {y}
     apply (U.isClosedEmbedding_mat isUnit_one).continuous_iff.2
     apply Continuous.matrix_reindex
     change Continuous fun x : Gf D.E (D.EndIndex false D.m) ↦
-      fromBlocks x.1.1 0 0 (1 : Matrix Unit Unit (𝔸f D.E))
+      fromBlocks x.val.val 0 0 (1 : Matrix Unit Unit (𝔸f D.E))
     fun_prop
   let K : Subgroup (Gf D.E (D.EndIndex false D.m)) :=
-    rightStab (endChain (s x) false D.m (y false)).1 ⊓
-      (rightStab (endChain (s x) true D.m (y true)).1).comap block
+    rightStab (endChain (s x) false D.m (y false)).val ⊓
+      (rightStab (endChain (s x) true D.m (y true)).val).comap block
   have opened : IsOpen (K : Set (Gf D.E (D.EndIndex false D.m))) :=
     (openStab false).and ((openStab true).preimage_of_continuous continuousBlock)
   refine ⟨?_, K.isOpen_mono (fun a hx g ↦ ?_) opened⟩
@@ -287,7 +291,7 @@ lemma endPeriod_mem {n} {Λ : GridDatum ϑ} (hΛ : IsTidy n (D.path D.m) Λ) {y}
     simpa [endBlockPoint, ← map_mul, ← block_embFin] using!
       congr($(((η _).2 ..).trans (stdSpace_weightRep_apply ..)) ⬝ᵥ _ *ᵥ
         $(((η _).2 (U.block _ (γ, 1)) (endBlockPoint ..)).trans
-          (stdSpace_weightRep_apply ..))).trans (D.endBranching.2.1.choose_spec.1 ..)
+          (stdSpace_weightRep_apply ..))).trans (D.endBranching.property.1.choose_spec.1 ..)
   · simpa [endBlockPoint, block, ← map_mul] using
       congr(D.endPairing $(hx.1 g) $(hx.2 (endBlockPoint ..)))
 
@@ -318,7 +322,7 @@ private lemma levelTidy_extend_leg {b : ℕ} (h : b < D.m) (z : Bool) {n w Λ}
             simp)).val_inv_mul⟩
       all_goals grind [IsOfFinOrder.one]) fun C g G f ↦ by
     have a i k (h : k ∈ nodeLevel ϑ (z, 0, i)) : k.map (reduceToTriangle ϑ z) = 1 ∧
-      edgeChar ϑ (u z) k.1.det = 1 := by
+      edgeChar ϑ (u z) k.val.det = 1 := by
       cases z
       · simp only [nodeLevel, Bool.not_false, and_self, ↓reduceIte, Subgroup.mem_bot] at h
         simp [h]
@@ -400,7 +404,7 @@ lemma exists_isTidy_diagonalPeriodForm_eq : ∃ C Λ, ∀ ϑ, IsTidy (4 * D.m) (
         Units.val_injective.comp Quotient.out_injective⟩).trans
           (by simp [card_matrix_le_tupleBound]))
     fun S x _ n ↦ ⟨(CommMonoid.torsion ℂ).prod_mem fun _ _ ↦ (edgeChar ..).isOfFinOrder
-    (Units.isUnit _).isOfFinOrder, fun e a b ↦ (n e a b).imp' ((t x e.1).1 * · * (t x e.2)⁻¹.1)
+    (Units.isUnit _).isOfFinOrder, fun e a b ↦ (n e a b).imp' ((t x e.1).val * · * (t x e.2)⁻¹.val)
     fun L h ↦ by simp [tupleAction, ← L.mul_assoc, h]⟩⟩, fun r Ξ φ ↦ ?_⟩⟩
   · simp only [LinearMap.coe_comp, LinearMap.pi, LinearMap.coe_sum, LinearMap.coe_smul,
       LinearMap.coe_proj, Finset.sum_apply, Pi.smul_apply, eval, LinearMap.coe_mk, AddHom.coe_mk,

@@ -65,7 +65,7 @@ theorem planarLebesguePhase_circle_continuous {T : ℝ}
     ⟨fun z => (AddCircle.toCircle t : ℂ) * z, continuous_const.mul continuous_id⟩
   have hg : Continuous g := by
     apply ContinuousMap.continuous_of_continuous_uncurry
-    exact ((continuous_subtype_val.comp AddCircle.continuous_toCircle).comp continuous_fst).mul
+    exact ((continuous_subtypeVal.comp AddCircle.continuous_toCircle).comp continuous_fst).mul
         continuous_snd
   have hmp : ∀ t, MeasurePreserving (g t) (volume : Measure ℂ) volume := fun t =>
     measurePreserving_complex_mul_of_norm_one _ (Circle.norm_coe _)
@@ -75,7 +75,7 @@ theorem planarLebesguePhase_circle_continuous {T : ℝ}
 its own continuous rotation orbit. -/
 theorem planarLebesgue_mem_closed_span_phase_fourier {T : ℝ} [Fact (0 < T)]
     (u : PlanarLebesgueL2) :
-    u ∈ (Submodule.span ℂ (range (fourierCoeff (fun t : AddCircle T =>
+    u ∈ (Submodule.span ℂ (range (AddCircle.fourierCoeff (fun t : AddCircle T =>
       planarLebesguePhase (AddCircle.toCircle t) (Circle.norm_coe _) u)))).topologicalClosure := by
   have h := continuous_circle_mem_closed_span_fourierCoeff _
     (planarLebesguePhase_circle_continuous (T := T) u) 0

@@ -28,7 +28,7 @@ theorem ScheideDefectiveTailExternal {V E : Type*}
     (D : ScheideDefectiveSetup G k e0 phi T C) :
     ∀ d : {delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T)},
     ∀ w ∈ TreeSequenceVertexSet T, Sum.inl w ∈ TwoColorComponent G phi (C.gamma (D.gammaIndex d))
-        d.1 (Sum.inl (D.v0 d)) → w = D.v0 d := by
+        d.val (Sum.inl (D.v0 d)) → w = D.v0 d := by
   classical
   intro d w hw hcomponent
   by_contra hne

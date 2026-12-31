@@ -159,7 +159,7 @@ theorem vecMul_ne_zero {v : Fin 2 → ZMod N} (hv : v ≠ 0) (γ : SL(2, ℤ)) :
   intro h
   apply hv
   have hdet : (redMat N γ).det = 1 := by
-    have := congrArg ((↑) : ℤ → ZMod N) γ.2
+    have := congrArg ((↑) : ℤ → ZMod N) γ.property
     rw [Int.cast_one] at this
     rw [← this, redMat]
     exact (RingHom.map_det (Int.castRingHom (ZMod N)) _).symm
@@ -453,15 +453,15 @@ def realq (k : K) : ℂ → ℂ :=
 
 omit [Algebra ℂ K] [IsScalarTower ℂ (↥(ring N)) K] in
 theorem meromorphicAt_realq (k : K) : MeromorphicAt (realq N K δ k) 0 :=
-  (meromorphicAt_cfδ N δ (num N K k).2).div (meromorphicAt_cfδ N δ (den N K k).2)
+  (meromorphicAt_cfδ N δ (num N K k).property).div (meromorphicAt_cfδ N δ (den N K k).property)
 
 omit [Algebra ℂ K] [IsScalarTower ℂ (↥(ring N)) K] in
 theorem realq_eventuallyEq {k : K} {a b : ring N} (hb : (b : ℍ → ℂ) ≠ 0)
     (h : algebraMap (ring N) K a / algebraMap (ring N) K b = k) :
     realq N K δ k =ᶠ[𝓝[≠] (0 : ℂ)] fun q => cfδ N δ (a : ℍ → ℂ) q / cfδ N δ (b : ℍ → ℂ) q := by
   have hx := cross_mul_eq N K (den_ne_zero N K k) hb ((num_div_den N K k).trans h.symm)
-  filter_upwards [eventually_cfδ_ne_zero N δ (den N K k).2 (den_ne_zero N K k),
-    eventually_cfδ_ne_zero N δ b.2 hb, self_mem_nhdsWithin] with q h1 h2 hq
+  filter_upwards [eventually_cfδ_ne_zero N δ (den N K k).property (den_ne_zero N K k),
+    eventually_cfδ_ne_zero N δ b.property hb, self_mem_nhdsWithin] with q h1 h2 hq
   have := congrFun hx (δ • T N q)
   simp only [Pi.mul_apply] at this
   simp only [realq, cf_eq_T N _ hq, precomp_apply] at h1 h2 ⊢
@@ -488,7 +488,7 @@ theorem realq_const (c : ℂ) : realq N K δ (algebraMap ℂ K c) =ᶠ[𝓝[≠]
 omit [Algebra ℂ K] [IsScalarTower ℂ (↥(ring N)) K] in
 theorem realq_mul (k l : K) :
     realq N K δ (k * l) =ᶠ[𝓝[≠] (0 : ℂ)] fun q => realq N K δ k q * realq N K δ l q := by
-  have hb := mul_ne_zero_of_mem N (den N K k).2 (den N K l).2 (den_ne_zero N K k)
+  have hb := mul_ne_zero_of_mem N (den N K k).property (den N K l).property (den_ne_zero N K k)
     (den_ne_zero N K l)
   have h : algebraMap (ring N) K (num N K k * num N K l) /
       algebraMap (ring N) K (den N K k * den N K l) = k * l := by
@@ -502,7 +502,7 @@ theorem realq_mul (k l : K) :
 omit [Algebra ℂ K] [IsScalarTower ℂ (↥(ring N)) K] in
 theorem realq_add (k l : K) :
     realq N K δ (k + l) =ᶠ[𝓝[≠] (0 : ℂ)] fun q => realq N K δ k q + realq N K δ l q := by
-  have hb := mul_ne_zero_of_mem N (den N K k).2 (den N K l).2 (den_ne_zero N K k)
+  have hb := mul_ne_zero_of_mem N (den N K k).property (den N K l).property (den_ne_zero N K k)
     (den_ne_zero N K l)
   have hk := algebraMap_ne_zero N K (den_ne_zero N K k)
   have hl := algebraMap_ne_zero N K (den_ne_zero N K l)
@@ -516,8 +516,8 @@ theorem realq_add (k l : K) :
     field_simp
   filter_upwards [realq_eventuallyEq N K δ (a := num N K k * den N K l + num N K l * den N K k)
     (b := den N K k * den N K l) hb h,
-    eventually_cfδ_ne_zero N δ (den N K k).2 (den_ne_zero N K k),
-    eventually_cfδ_ne_zero N δ (den N K l).2 (den_ne_zero N K l), self_mem_nhdsWithin]
+    eventually_cfδ_ne_zero N δ (den N K k).property (den_ne_zero N K k),
+    eventually_cfδ_ne_zero N δ (den N K l).property (den_ne_zero N K l), self_mem_nhdsWithin]
     with q hq h1 h2 hq0
   rw [hq]
   simp only [realq, cf_eq_T N _ hq0, precomp_apply] at h1 h2 ⊢
@@ -546,7 +546,7 @@ theorem ν_eq_top_iff (x : K) : ν N K δ x = ⊤ ↔ x = 0 := by
   constructor
   · intro h
     rw [ν, meromorphicOrderAt_eq_top_iff] at h
-    have hden := eventually_cfδ_ne_zero N δ (den N K x).2 (den_ne_zero N K x)
+    have hden := eventually_cfδ_ne_zero N δ (den N K x).property (den_ne_zero N K x)
     have hnum : ∀ᶠ q in 𝓝[≠] (0 : ℂ), cfδ N δ (num N K x : ℍ → ℂ) q = 0 := by
       filter_upwards [h, hden] with q hq hd
       simp only [realq, div_eq_zero_iff] at hq
@@ -558,7 +558,8 @@ theorem ν_eq_top_iff (x : K) : ν N K δ x = ⊤ ↔ x = 0 := by
       rw [← num_div_den N K x]
       have : num N K x = 0 := Subtype.ext h0
       rw [this, map_zero, zero_div]
-    exact meromorphicOrderAt_cf_ne_top N (precomp_mem N δ (num N K x).2) (precomp_ne_zero δ hnum0)
+    exact meromorphicOrderAt_cf_ne_top N (precomp_mem N δ (num N K x).property)
+        (precomp_ne_zero δ hnum0)
       (meromorphicOrderAt_eq_top_iff.mpr hnum)
   · rintro rfl
     have h := realq_const N K δ 0
@@ -865,14 +866,15 @@ theorem isZeroAtImInfty_slash {ω : Ω[K⁄ℂ]} (hω : ω ∈ AlgebraicCurve.re
   set e : ring N := den N K π
   have hb0 : (b : ℍ → ℂ) ≠ 0 := den_ne_zero N K f
   have he0 : (e : ℍ → ℂ) ≠ 0 := den_ne_zero N K π
-  have hid := hF a b c e a.2 b.2 c.2 e.2 hb0 he0 (by rw [hω', num_div_den, num_div_den])
+  have hid := hF a b c e a.property b.property c.property e.property hb0 he0 (by
+    rw [hω', num_div_den, num_div_den])
   have hrf : realq N K δ f = fun q => cfδ N δ (a : ℍ → ℂ) q / cfδ N δ (b : ℍ → ℂ) q := rfl
   have hrπ : realq N K δ π = fun q => cfδ N δ (c : ℍ → ℂ) q / cfδ N δ (e : ℍ → ℂ) q := rfl
   set κ : ℂ := 2 * ↑Real.pi * Complex.I / (N : ℝ) with hκ
   set H : ℂ → ℂ := fun q => Φ q * (deriv R q * (q * κ)) with hH
   have hev : ∀ᶠ τ : ℍ in atImInfty, (F ∣[(2 : ℤ)] δ) τ = H (𝕢 N τ) := by
-    have h1 := eventually_cfδ_ne_zero N δ b.2 hb0
-    have h2 := eventually_cfδ_ne_zero N δ e.2 he0
+    have h1 := eventually_cfδ_ne_zero N δ b.property hb0
+    have h2 := eventually_cfδ_ne_zero N δ e.property he0
     have h3 := hfΦ
     have h4 := eventuallyEq_nhds_of_nhdsNE hπR
     have h5 : ∀ᶠ q in 𝓝[≠] (0 : ℂ), AnalyticAt ℂ R q :=
@@ -881,18 +883,18 @@ theorem isZeroAtImInfty_slash {ω : Ω[K⁄ℂ]} (hω : ω ∈ AlgebraicCurve.re
       with τ hτ
     obtain ⟨hbq, heq, hfq, hπq, hRq⟩ := hτ
     have hbτ : (b : ℍ → ℂ) (δ • τ) ≠ 0 := by
-      have := cf_qParam N (precomp_mem N δ b.2) τ
+      have := cf_qParam N (precomp_mem N δ b.property) τ
       rw [precomp_apply] at this
       rwa [← this]
     have heτ : (e : ℍ → ℂ) (δ • τ) ≠ 0 := by
-      have := cf_qParam N (precomp_mem N δ e.2) τ
+      have := cf_qParam N (precomp_mem N δ e.property) τ
       rw [precomp_apply] at this
       rwa [← this]
-    rw [slash_apply_eq N δ c.2 e.2 hid τ hbτ heτ]
+    rw [slash_apply_eq N δ c.property e.property hid τ hbτ heτ]
     have hΦq : (a : ℍ → ℂ) (δ • τ) / (b : ℍ → ℂ) (δ • τ) = Φ (𝕢 N τ) := by
       rw [← hfq]
-      have ha' := cf_qParam N (precomp_mem N δ a.2) τ
-      have hb' := cf_qParam N (precomp_mem N δ b.2) τ
+      have ha' := cf_qParam N (precomp_mem N δ a.property) τ
+      have hb' := cf_qParam N (precomp_mem N δ b.property) τ
       rw [precomp_apply] at ha' hb'
       simp only [hrf, cfδ]
       rw [ha', hb']
@@ -901,7 +903,7 @@ theorem isZeroAtImInfty_slash {ω : Ω[K⁄ℂ]} (hω : ω ∈ AlgebraicCurve.re
       have hE1 : (fun z => up (precomp δ (c : ℍ → ℂ)) z / up (precomp δ (e : ℍ → ℂ)) z)
           =ᶠ[𝓝 (τ : ℂ)] ((fun q => cfδ N δ (c : ℍ → ℂ) q / cfδ N δ (e : ℍ → ℂ) q) ∘ 𝕢 N) :=
         Filter.eventuallyEq_of_mem (isOpen_𝕌.mem_nhds (coe_mem_𝕌 τ))
-          (quot_eq_comp_qParam N δ c.2 e.2)
+          (quot_eq_comp_qParam N δ c.property e.property)
       have hE2 : ((fun q => cfδ N δ (c : ℍ → ℂ) q / cfδ N δ (e : ℍ → ℂ) q) ∘ 𝕢 N)
           =ᶠ[𝓝 (τ : ℂ)] (R ∘ 𝕢 N) :=
         (Periodic.continuous_qParam.continuousAt.tendsto.eventually hπq).mono

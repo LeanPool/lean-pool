@@ -74,7 +74,7 @@ private def D : Model CoveringGaugeGroup GaugeAlgebra Spinor CalibratedOrbit whe
   stab i g := by rw [act_gauge]; exact i.ad_grade g
   regularIndex := regularOrbit
   free := free
-  symplecticForm := omega.bilinearRestrictScalars ℝ
+  symplecticForm := omega.bilinearRestrictScalars ℝ ℝ
   symplecticForm_invariant g v w := by rw [act_gauge, act_gauge]; exact omega_gaugeLift g v w
   moment := moment_zero
   twiceNormalProjection := regA

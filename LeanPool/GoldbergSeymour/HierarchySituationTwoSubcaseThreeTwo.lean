@@ -48,10 +48,7 @@ private abbrev helperRecolor1219Conditions.{u_1, u_2} : Prop :=
   let B : TreeSequence G e0 := HierarchyFullTailPrefix C (HierarchyFullTailLength C - (1 : ℕ));
   (2 : ℕ) ≤ T.length - A.length →
   TreeSequenceInitialSegment B T →
-  ((0 : ℕ) < H.dividerCount →
-    A =
-     H.stage
-      (⟨H.dividerCount, by
+  ((0 : ℕ) < H.dividerCount → A = H.stage (⟨H.dividerCount, by
         have := GoldbergSeymour.TreeSequence.positive T
         omega⟩ :
        Fin (H.dividerCount + (2 : ℕ)))) →
@@ -63,67 +60,41 @@ private abbrev helperRecolor1219Conditions.{u_1, u_2} : Prop :=
   Bshort.length + (2 : ℕ) = T.length →
   TreeSequenceInitialSegment Bshort T →
   TreeSequenceInitialSegment Bshort B →
-  (∀ (rho : PartialEdgeColoring E k) (X : TreeSequence G e0),
-    TreeSequenceInitialSegment X T →
+  (∀ (rho : PartialEdgeColoring E k) (X : TreeSequence G e0), TreeSequenceInitialSegment X T →
      ∀ c ∈ TreeMissingColors rho X,
       c ∈ MissingColors G rho (T.vertex (HierarchyFirstMissingPosition rho T c)) ∧
        (↑(HierarchyFirstMissingPosition rho T c) : ℕ) ≤ X.length) →
   (∀ (rho : PartialEdgeColoring E k) (a b : Fin k) (v : V),
     Sum.inl v ∈ TwoColorComponent G rho a b (Sum.inl v)) →
-  (∀ (rho : PartialEdgeColoring E k) (a b : Fin k),
-    a ≠ b →
-     IsProperEdgeColoring G rho →
-      ∀ (v : V),
-       a ∈ MissingColors G rho v ∨ b ∈ MissingColors G rho v →
+  (∀ (rho : PartialEdgeColoring E k) (a b : Fin k), a ≠ b → IsProperEdgeColoring G rho →
+      ∀ (v : V), a ∈ MissingColors G rho v ∨ b ∈ MissingColors G rho v →
         ((TwoColorIncidenceGraph G rho a b).neighborSet (Sum.inl v)).Subsingleton) →
-  (∀ (rho : PartialEdgeColoring E k) (a b : Fin k),
-    a ≠ b →
-     IsProperEdgeColoring G rho →
-      ∀ (u v w : V),
-       u ≠ w →
-        v ≠ w →
-         a ∈ MissingColors G rho u →
-          b ∈ MissingColors G rho v →
+  (∀ (rho : PartialEdgeColoring E k) (a b : Fin k), a ≠ b → IsProperEdgeColoring G rho →
+      ∀ (u v w : V), u ≠ w → v ≠ w → a ∈ MissingColors G rho u → b ∈ MissingColors G rho v →
            a ∈ MissingColors G rho w ∨ b ∈ MissingColors G rho w →
-            TwoColorComponent G rho a b (Sum.inl u) =
-              TwoColorComponent G rho a b (Sum.inl v) →
+            TwoColorComponent G rho a b (Sum.inl u) = TwoColorComponent G rho a b (Sum.inl v) →
              Disjoint (TwoColorComponent G rho a b (Sum.inl w))
               (TwoColorComponent G rho a b (Sum.inl u))) →
-  (∀ (z : V ⊕ E) (rho : PartialEdgeColoring E k) (a b : Fin k),
-    a ≠ b →
-     IsProperEdgeColoring G rho →
-      ColoredVertexSetElementary G rho (TreeSequenceVertexSet B) →
-       ∀ (u v : V),
-        u ∈ TreeSequenceVertexSet B →
-         v ∈ TreeSequenceVertexSet B →
-          a ∈ MissingColors G rho u →
-           b ∈ MissingColors G rho v →
+  (∀ (z : V ⊕ E) (rho : PartialEdgeColoring E k) (a b : Fin k), a ≠ b →
+     IsProperEdgeColoring G rho → ColoredVertexSetElementary G rho (TreeSequenceVertexSet B) →
+       ∀ (u v : V), u ∈ TreeSequenceVertexSet B → v ∈ TreeSequenceVertexSet B →
+          a ∈ MissingColors G rho u → b ∈ MissingColors G rho v →
             Sum.inl u ∉ TwoColorComponent G rho a b z →
-             Sum.inl v ∉ TwoColorComponent G rho a b z →
-              ∀ w ∈ TreeSequenceVertexSet B,
-               MissingColors G (TwoColorComponentSwap G rho a b z) w =
-                MissingColors G rho w) →
+             Sum.inl v ∉ TwoColorComponent G rho a b z → ∀ w ∈ TreeSequenceVertexSet B,
+               MissingColors G (TwoColorComponentSwap G rho a b z) w = MissingColors G rho w) →
   (∀ (rho sigma : PartialEdgeColoring E k) (c : Fin k),
-    ColoredVertexSetElementary G rho (TreeSequenceVertexSet B) →
-     (∀ v ∈ TreeSequenceVertexSet B,
+    ColoredVertexSetElementary G rho (TreeSequenceVertexSet B) → (∀ v ∈ TreeSequenceVertexSet B,
        MissingColors G sigma v = MissingColors G rho v) →
-      c ∈ TreeMissingColors rho B →
-       HierarchyFirstMissingPosition sigma T c =
+      c ∈ TreeMissingColors rho B → HierarchyFirstMissingPosition sigma T c =
         HierarchyFirstMissingPosition rho T c) →
-  (∀ (z : V ⊕ E) (rho : PartialEdgeColoring E k) (a b c : Fin k),
-    a ≠ b →
-     IsProperEdgeColoring G rho →
-      c ≠ a →
-       c ≠ b →
+  (∀ (z : V ⊕ E) (rho : PartialEdgeColoring E k) (a b c : Fin k), a ≠ b →
+     IsProperEdgeColoring G rho → c ≠ a → c ≠ b →
         HierarchyFirstMissingPosition (TwoColorComponentSwap G rho a b z) T c =
          HierarchyFirstMissingPosition rho T c) →
-  ∀
-   (seriesFacts :
-    ∀ (j : Fin (ett.rounds + (1 : ℕ))),
+  ∀ (seriesFacts : ∀ (j : Fin (ett.rounds + (1 : ℕ))),
      IsProperEdgeColoring G (ett.series.data.coloring j) ∧
       IsOneEdgeUncolored (ett.series.data.coloring j) e0),
-  let corrRefl : CorrespondingExtendedTashkinovTree G k e0 ett phi T :=
-   {
+  let corrRefl : CorrespondingExtendedTashkinovTree G k e0 ett phi T := {
     replacementInput := input, replacementSeries := ett.series,
     replacementETT := ett, rungAgreement := rfl, seriesPresentation := HEq.rfl,
     finalGeneratingColoring := ett.generatingColoring,
@@ -131,17 +102,12 @@ private abbrev helperRecolor1219Conditions.{u_1, u_2} : Prop :=
     storedColorsAgree := fun (x : Fin (ett.rounds + (1 : ℕ))) ↦ rfl,
     connectingEdgesAgree := fun (x : Fin (ett.rounds + (1 : ℕ))) ↦ rfl,
     extensionKindsAgree := fun (x : Fin (ett.rounds + (1 : ℕ))) ↦ rfl,
-    replacementProper := fun (j : Fin (ett.rounds + (1 : ℕ))) ↦
-     (seriesFacts j).left,
-    replacementOneUncolored := fun (j : Fin (ett.rounds + (1 : ℕ))) ↦
-     (seriesFacts j).right,
+    replacementProper := fun (j : Fin (ett.rounds + (1 : ℕ))) ↦ (seriesFacts j).left,
+    replacementOneUncolored := fun (j : Fin (ett.rounds + (1 : ℕ))) ↦ (seriesFacts j).right,
     replacementStable := fun (x : Fin ett.rounds) ↦
      (⟨fun (x_1 : E)
         (_ : TreeIncidentEdge (ett.series.data.tree x.succ.castSucc) x_1)
-        (_ :
-         ∃
-          c ∈
-           TreeMissingColors (ett.series.data.coloring x.succ)
+        (_ : ∃ c ∈ TreeMissingColors (ett.series.data.coloring x.succ)
              (ett.series.data.tree x.succ.castSucc) ∪
             TashkinovStoredColors ett.series.data x.succ,
           ett.series.data.coloring x.succ x_1 = some c) ↦
@@ -149,10 +115,7 @@ private abbrev helperRecolor1219Conditions.{u_1, u_2} : Prop :=
        fun (x_1 : V)
         (_ : x_1 ∈ TreeSequenceVertexSet (ett.series.data.tree x.succ.castSucc)) ↦
        rfl⟩ :
-      (∀ (f : E),
-        TreeIncidentEdge (ett.series.data.tree x.succ.castSucc) f →
-         (∃
-           c ∈
+      (∀ (f : E), TreeIncidentEdge (ett.series.data.tree x.succ.castSucc) f → (∃ c ∈
             TreeMissingColors (ett.series.data.coloring x.succ)
               (ett.series.data.tree x.succ.castSucc) ∪
              TashkinovStoredColors ett.series.data x.succ,
@@ -166,17 +129,10 @@ private abbrev helperRecolor1219Conditions.{u_1, u_2} : Prop :=
    {
     coloring := phi, corresponding := corrRefl, maximum := C.maximum,
     replacementBase := base, counterexample := C,
-    sameGood :=
-     (⟨(⟨rfl,
-         (⟨by
+    sameGood := (⟨(⟨rfl, (⟨by
            have := GoldbergSeymour.TreeSequence.positive T
            omega,
-           (⟨HEq.rfl,
-             (⟨HEq.rfl,
-               (⟨Iff.rfl,
-                 fun
-                  (_ :
-                   ett.series.data.kind (Fin.last ett.rounds) =
+           (⟨HEq.rfl, (⟨HEq.rfl, (⟨Iff.rfl, fun (_ : ett.series.data.kind (Fin.last ett.rounds) =
                     some TashkinovExtensionKind.PE) ↦
                  rfl⟩ :
                 (ett.series.data.kind (Fin.last ett.rounds) =
@@ -234,27 +190,16 @@ private abbrev helperRecolor1219Conditions.{u_1, u_2} : Prop :=
          have := GoldbergSeymour.TreeSequence.positive T
          omega)
         fun (x : Fin (C.hierarchy.dividerCount + (1 : ℕ))) ↦
-        (⟨rfl,
-          fun (x_1 : Fin k) (_ : x_1 ∈ HierarchyStoredColorsAt C.hierarchy x) ↦
-          rfl⟩ :
-         HierarchyStoredColorsAt C.hierarchy x =
-           HierarchyStoredColorsAt C.hierarchy
-            (Fin.cast
-             (by
-              have :=
-               GoldbergSeymour.CorrespondingExtendedTashkinovTree.rungAgreement
-                corrRefl
+        (⟨rfl, fun (x_1 : Fin k) (_ : x_1 ∈ HierarchyStoredColorsAt C.hierarchy x) ↦ rfl⟩ :
+         HierarchyStoredColorsAt C.hierarchy x = HierarchyStoredColorsAt C.hierarchy (Fin.cast (by
+              have := GoldbergSeymour.CorrespondingExtendedTashkinovTree.rungAgreement corrRefl
               have := GoldbergSeymour.TreeSequence.positive T
               omega)
              x) ∧
-          ∀ eta ∈ HierarchyStoredColorsAt C.hierarchy x,
-           C.good.gamma x eta =
-            C.good.gamma
+          ∀ eta ∈ HierarchyStoredColorsAt C.hierarchy x, C.good.gamma x eta = C.good.gamma
              (Fin.cast
               (by
-               have :=
-                GoldbergSeymour.CorrespondingExtendedTashkinovTree.rungAgreement
-                 corrRefl
+               have := GoldbergSeymour.CorrespondingExtendedTashkinovTree.rungAgreement corrRefl
                have := GoldbergSeymour.TreeSequence.positive T
                omega)
               x)
@@ -262,12 +207,8 @@ private abbrev helperRecolor1219Conditions.{u_1, u_2} : Prop :=
       SameHierarchyStages C.hierarchy C.hierarchy ∧
        ∃ (_ : C.hierarchy.dividerCount = C.hierarchy.dividerCount),
         ∀ (j : Fin (C.hierarchy.dividerCount + (1 : ℕ))),
-         have j₂ : Fin (C.hierarchy.dividerCount + (1 : ℕ)) :=
-          Fin.cast
-           (by
-            have :=
-             GoldbergSeymour.CorrespondingExtendedTashkinovTree.rungAgreement
-              corrRefl
+         have j₂ : Fin (C.hierarchy.dividerCount + (1 : ℕ)) := Fin.cast (by
+            have := GoldbergSeymour.CorrespondingExtendedTashkinovTree.rungAgreement corrRefl
             have := GoldbergSeymour.TreeSequence.positive T
             omega)
            j;
@@ -279,10 +220,7 @@ private abbrev helperRecolor1219Conditions.{u_1, u_2} : Prop :=
     HierarchyReplacementPresentation G k e0 input T phi ett base C ctx };
   ∀ beta ∈ TreeMissingColors phi A,
    (∀ (t : Fin T.length), A.length ≤ (↑t : ℕ) → phi (T.edge t) ≠ some beta) →
-    beta ∉ HierarchyStoredColorsAt H q →
-     beta ≠ D.alpha →
-      (H.dividerCount = (0 : ℕ) →
-        beta ∈
+    beta ∉ HierarchyStoredColorsAt H q → beta ≠ D.alpha → (H.dividerCount = (0 : ℕ) → beta ∈
          TreeMissingColors phi
           (ett.series.data.tree (Fin.last ett.rounds).castSucc)) →
        ∃ (P : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx),
@@ -707,18 +645,14 @@ private abbrev helperContinuation3998Conditions.{u_1, u_2} : Prop :=
     HierarchyStoredColorsAt H q =
       HierarchyStoredColorsAt P.counterexample.hierarchy
        (Fin.last P.counterexample.hierarchy.dividerCount) ∧
-     ∀ eta ∈ HierarchyStoredColorsAt H q,
-      C.good.gamma q eta =
-       P.counterexample.good.gamma
+     ∀ eta ∈ HierarchyStoredColorsAt H q, C.good.gamma q eta = P.counterexample.good.gamma
         (Fin.last P.counterexample.hierarchy.dividerCount) eta) →
   (∀ {X Y F : TreeSequence G e0},
     TreeSequenceInitialSegment X F →
      TreeSequenceInitialSegment Y F →
       X.length ≤ Y.length → TreeSequenceInitialSegment X Y) →
   base.core.length ≤ A.length →
-  (∀ (X : TreeSequence G e0),
-    TreeSequenceInitialSegment X T →
-     ∀ (t : Fin T.length),
+  (∀ (X : TreeSequence G e0), TreeSequenceInitialSegment X T → ∀ (t : Fin T.length),
       (↑t : ℕ) = X.length → TreeIncidentEdge X (T.edge t)) →
   (∀ {input' : PartialEdgeColoring E k}
     (rho sigma : PartialEdgeColoring E k)
@@ -749,10 +683,7 @@ private abbrev helperContinuation3998Conditions.{u_1, u_2} : Prop :=
     (∀ eta ∈ HierarchyStoredColorsAt H q,
       beta ∈ C.good.gamma q eta →
        eta = D.theta ∨ eta ∈ TreeMissingColors phi Bshort) →
-     ∀
-      (POne :
-       HierarchyReplacementPresentation G k e0 input T phi ett base C
-        ctx),
+     ∀ (POne : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx),
       POne.coloring (T.edge D.lastEdgeIndex) = some D.theta →
        (∀ (t : Fin T.length),
          A.length ≤ (↑t : ℕ) →
@@ -766,10 +697,7 @@ private abbrev helperContinuation3998Conditions.{u_1, u_2} : Prop :=
             T.vertex D.terminalVertexIndex →
            TreeVertexOrder T (T.vertex ib)
              (T.vertex D.penultimateVertexIndex) →
-            (∀ (rho : PartialEdgeColoring E k),
-              ∀
-               c ∈
-                MissingColors G rho
+            (∀ (rho : PartialEdgeColoring E k), ∀ c ∈ MissingColors G rho
                  (T.vertex (HierarchyFirstMissingPosition rho T c)),
                c ∉ TreeMissingColors rho A →
                 A.length <
@@ -801,10 +729,7 @@ private abbrev helperContinuation3998Conditions.{u_1, u_2} : Prop :=
                 D.theta ∈
                   MissingColors G rho
                    (T.vertex D.penultimateVertexIndex) →
-                 beta ∉
-                   MissingColors G rho
-                    (T.vertex D.penultimateVertexIndex) →
-                  beta ∈
+                 beta ∉ MissingColors G rho (T.vertex D.penultimateVertexIndex) → beta ∈
                     MissingColors G rho
                      (T.vertex D.terminalVertexIndex) →
                    beta ∈ MissingColors G rho (T.vertex ib) →
@@ -906,11 +831,7 @@ private abbrev helperFinish3305Conditions.{u_1, u_2} : Prop :=
   (∀ (rho : PartialEdgeColoring E k) (a b : Fin k),
     a ≠ b →
      IsProperEdgeColoring G rho →
-      ∀ (u v w : V),
-       u ≠ v →
-        u ≠ w →
-         v ≠ w →
-          a ∈ MissingColors G rho u →
+      ∀ (u v w : V), u ≠ v → u ≠ w → v ≠ w → a ∈ MissingColors G rho u →
            b ∈ MissingColors G rho v →
             a ∈ MissingColors G rho w ∨ b ∈ MissingColors G rho w →
              TwoColorComponent G rho a b (Sum.inl u) =
@@ -1002,16 +923,9 @@ private abbrev helperFinish3305Conditions.{u_1, u_2} : Prop :=
     (K : TashkinovHierarchy ett' base'),
     HierarchyWeaklyStable K (Fin.last K.dividerCount) new →
      IsOneEdgeUncolored old e0 →
-      IsOneEdgeUncolored new e0 →
-       ∀
-        (t :
-         Fin
-          (HierarchyStarredStage K
+      IsOneEdgeUncolored new e0 → ∀ (t : Fin (HierarchyStarredStage K
             (Fin.last K.dividerCount)).length),
-        new
-          ((HierarchyStarredStage K (Fin.last K.dividerCount)).edge
-           t) =
-         old
+        new ((HierarchyStarredStage K (Fin.last K.dividerCount)).edge t) = old
           ((HierarchyStarredStage K (Fin.last K.dividerCount)).edge
            t)) →
   ∀ beta ∈ TreeMissingColors phi Bshort,

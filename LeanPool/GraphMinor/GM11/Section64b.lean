@@ -57,17 +57,17 @@ theorem joinedIn_line {L : Set S} {x y p : S} (hL : IsLineWithEnds L x y) (hp : 
     rw [h] at this
     rw [← h0, this])
   set a : I := f.symm ⟨p, hp⟩ with ha
-  have ha0 : 0 < a.1 := lt_of_le_of_ne a.2.1 fun h => hne (Subtype.ext h.symm)
-  let m : I → I := fun t => ⟨a.1 + t.1 * (1 - a.1), by
-    have := t.2.1
-    have := a.2.2
-    have := a.2.1
+  have ha0 : 0 < a.val := lt_of_le_of_ne a.property.1 fun h => hne (Subtype.ext h.symm)
+  let m : I → I := fun t => ⟨a.val + t.val * (1 - a.val), by
+    have := t.property.1
+    have := a.property.2
+    have := a.property.1
     nlinarith, by
-    have := t.2.2
-    have := a.2.2
+    have := t.property.2
+    have := a.property.2
     nlinarith⟩
   have hm : Continuous m := Continuous.subtype_mk (by fun_prop) _
-  refine ⟨⟨⟨fun t => (f (m t)).1, by fun_prop⟩, ?_, ?_⟩, fun t => ⟨(f (m t)).2, ?_⟩⟩
+  refine ⟨⟨⟨fun t => (f (m t)).val, by fun_prop⟩, ?_, ?_⟩, fun t => ⟨(f (m t)).property, ?_⟩⟩
   · have : m 0 = a := Subtype.ext (by simp [m])
     simp [this, ha]
   · have : m 1 = 1 := Subtype.ext (by simp [m])
@@ -75,8 +75,8 @@ theorem joinedIn_line {L : Set S} {x y p : S} (hL : IsLineWithEnds L x y) (hp : 
   · intro h
     have h' : f (m t) = f 0 := Subtype.ext (by rw [h0]; exact h)
     have := congrArg Subtype.val (f.injective h')
-    have ht := t.2.1
-    have ht1 := a.2.2
+    have ht := t.property.1
+    have ht1 := a.property.2
     simp only [m] at this
     simp at this
     nlinarith
@@ -187,16 +187,13 @@ private theorem old_vertices_in_star_neighborhood
 /-- The regions of `Γ`, and a small open set around each vertex of a small set `S₀ ⊆ V(Γ)`, form a
 flat set, if short
 circuits of `Γ'` are null-homotopic. This is the core of claim (2) of (6.4) (pages 90–91). -/
-theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty)
-    (hrad : (PaintingOrDrawing.drawing Γ).IsRadialDrawing Γ') (hθ : 1 ≤ θ) {G₀ : Drawing S}
-      (hG₀ : G₀.IsSubdrawing Γ')
-    {R₀ : Set (Set S)} (hR₀ : R₀ ⊆ Γ.R) (hspoke : ∀ h ∈ Γ'.E, ∀ r ∈ R₀, h ⊆ r → h ∈ G₀.E)
-    (hhubV : ∀ r ∈ R₀, ∀ c ∈ r, c ∈ Γ'.V → c ∈ G₀.V)
-    (hnull : ∀ C : Drawing S, C.IsCircuit → C.IsSubdrawing G₀ → C.length < 2 * θ
-      → IsNullHomotopicOArc C.U)
-    {S₀ : Set S} (hS₀V : S₀ ⊆ Γ.V) (hS₀G : S₀ ⊆ G₀.V) (hS₀f : S₀.Finite) (hord : S₀.ncard < θ) :
-    ∃ D : S → Set S, (∀ s ∈ S₀, IsOpen (D s)) ∧ (∀ s ∈ S₀, s ∈ D s) ∧
-      Flat ((⋃ r ∈ R₀, r) ∪ ⋃ s ∈ S₀, D s) := by
+theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty) (hrad :
+    (PaintingOrDrawing.drawing Γ).IsRadialDrawing Γ') (hθ : 1 ≤ θ) {G₀ : Drawing S} (hG₀ :
+    G₀.IsSubdrawing Γ') {R₀ : Set (Set S)} (hR₀ : R₀ ⊆ Γ.R) (hspoke : ∀ h ∈ Γ'.E, ∀ r ∈ R₀, h ⊆ r
+    → h ∈ G₀.E) (hhubV : ∀ r ∈ R₀, ∀ c ∈ r, c ∈ Γ'.V → c ∈ G₀.V) (hnull : ∀ C : Drawing S,
+    C.IsCircuit → C.IsSubdrawing G₀ → C.length < 2 * θ → IsNullHomotopicOArc C.U) {S₀ : Set S}
+    (hS₀V : S₀ ⊆ Γ.V) (hS₀G : S₀ ⊆ G₀.V) (hS₀f : S₀.Finite) (hord : S₀.ncard < θ) : ∃ D : S → Set
+    S, (∀ s ∈ S₀, IsOpen (D s)) ∧ (∀ s ∈ S₀, s ∈ D s) ∧ Flat ((⋃ r ∈ R₀, r) ∪ ⋃ s ∈ S₀, D s) := by
   classical
   have ht2 : T2Space S := hS.2.1
   have hlc : LocallyConnectedSpace S := IsClosedSurface.locallyConnectedSpace hS
@@ -205,11 +202,10 @@ theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty)
   have hV'V : Γ.V ⊆ Γ'.V := hrad.2.1.2.1
   obtain ⟨γ, hγ⟩ := exists_edgePar (radialUnion hpre)
   obtain ⟨Sep, hSep, hdisj⟩ := hS₀f.t2_separation
-  have hgood : ∀ s ∈ S₀, ∃ D : Set S, IsOpen D ∧ s ∈ D ∧ D ⊆ Sep s ∧ IsSimplyConnectedSet D ∧
-      ∀ r ∈ Γ.R, ∀ y, y ∈ r → y ∈ D → y ∉ (radialUnion hpre).U → ∃ k : halfEdges
-        (radialUnion hpre) γ s,
-        k.1.1 ∈ Γ'.E ∧ ∃ t : I, 0 < t ∧ (∀ u, u ≤ t → spoke γ k.1 u ∈ D) ∧ spoke γ k.1 t ∈ r ∧
-          JoinedIn (r ∩ D) y (spoke γ k.1 t) := fun s hs => by
+  have hgood : ∀ s ∈ S₀, ∃ D : Set S, IsOpen D ∧ s ∈ D ∧ D ⊆ Sep s ∧ IsSimplyConnectedSet D ∧ ∀ r
+      ∈ Γ.R, ∀ y, y ∈ r → y ∈ D → y ∉ (radialUnion hpre).U → ∃ k : halfEdges (radialUnion hpre) γ
+      s, k.val.1 ∈ Γ'.E ∧ ∃ t : I, 0 < t ∧ (∀ u, u ≤ t → spoke γ k.val u ∈ D) ∧ spoke γ k.val t ∈
+      r ∧ JoinedIn (r ∩ D) y (spoke γ k.val t) := fun s hs => by
     have hsV := hS₀V hs
     have hsH : s ∈ (radialUnion hpre).V := by
       rw [radialUnion_V]
@@ -218,8 +214,7 @@ theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty)
     obtain ⟨next, ρ, P, W, Q, τ, hsec⟩ := exists_sectors hS (radialUnion hpre) hγ hsH h2
     obtain ⟨Φ, hΦ⟩ := exists_isPolar_of_sectors hS hγ hsH h2
     obtain ⟨D, hDo, hsD, hDsub, hDs, hstar⟩ := exists_star_nbhd hΦ ((IsSectors.isOpen hsec).inter
-      (hSep s).2)
-      ⟨IsSectors.mem hsec, (hSep s).1⟩
+      (hSep s).2) ⟨IsSectors.mem hsec, (hSep s).1⟩
     exact ⟨D, hDo, hsD, fun x hx => (hDsub hx).2, hDs, fun r hr y hy hyD hyU =>
       sector_join hpre hS hmax hE hγ hsV hsec hΦ hDo hsD (fun x hx =>
         (hDsub hx).1) hstar hr hy hyD hyU⟩
@@ -234,8 +229,7 @@ theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty)
   have hsZ : ∀ s ∈ S₀, s ∈ N.U := fun s hs => Or.inl (Or.inl ⟨Or.inl hs, hS₀G hs⟩)
   have hcZ : ∀ {r c}, r ∈ R₀ → c ∈ r → c ∈ Γ'.V → c ∈ N.U := fun hr hc hcV =>
     Or.inl (Or.inl ⟨Or.inr ⟨hhubV _ hr _ hc hcV, fun h => region_subset (hR₀ hr) hc
-      (Γ.V_subset_U h)⟩,
-      hhubV _ hr _ hc hcV⟩)
+      (Γ.V_subset_U h)⟩, hhubV _ hr _ hc hcV⟩)
   have hNV : Γ.V ∩ N.V ⊆ S₀ := by
     exact old_vertices_in_star_neighborhood (S := S) (Γ := Γ) (Γ' := Γ') hS (G₀ := G₀) hG₀ (S₀ :=
       S₀) hS₀V hpre hV'V
@@ -249,8 +243,7 @@ theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty)
     · obtain ⟨C, hC, hCs, rfl⟩ := exists_circuit_of_oArc hF hFZ
       refine hnull C hC (hCs.trans hNs) (not_le.mp fun hl => ?_)
       exact absurd (hweight.le_ncard C hC ((hCs.trans hNs).trans hG₀) hl)
-        (not_le.mpr ((ncard_le_ncard
-          (fun x (hx : x ∈ (PaintingOrDrawing.drawing Γ).V ∩ C.V) =>
+        (not_le.mpr ((ncard_le_ncard (fun x (hx : x ∈ (PaintingOrDrawing.drawing Γ).V ∩ C.V) =>
             hNV ⟨hx.1, hCs.1 hx.2⟩) hS₀f).trans_lt hord))
   -- The triangle at a point of `r ∩ D s`.
   have htri' : ∀ r ∈ R₀, ∀ c ∈ r, c ∈ Γ'.V → ∀ s ∈ S₀, ∀ y, y ∈ r → y ∈ D s →
@@ -264,32 +257,31 @@ theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty)
       ⟨y, mem_connectedComponentIn ⟨hy, hyD⟩⟩
     have hy₀B := connectedComponentIn_subset _ _ hy₀
     have hj₀ : JoinedIn (r ∩ D s) y y₀ := (hpc.joinedIn y (mem_connectedComponentIn ⟨hy, hyD⟩) y₀
-      hy₀).mono
-      (connectedComponentIn_subset _ _)
+      hy₀).mono (connectedComponentIn_subset _ _)
     obtain ⟨k, hkE, t, ht, hle, htr, hj₁⟩ := hDjoin s hs r (hR₀ hr) y₀ hy₀B.1 hy₀B.2 hy₀U
     have hj := hj₀.trans hj₁
-    set p := spoke γ k.1 t with hp
+    set p := spoke γ k.val t with hp
     let β : Cl y p := Cl.mk hj.somePath
     have hβ : Arw (r ∩ D s) β := ⟨hj.somePath, fun u => hj.somePath_mem u, rfl⟩
-    have hkH : k.1.1 ∈ (radialUnion hpre).E := k.2.1
-    have hsc : s ∈ closure k.1.1 := by
-      have := end_mem_closure hγ hkH k.1.2
-      rwa [k.2.2] at this
+    have hkH : k.val.1 ∈ (radialUnion hpre).E := k.property.1
+    have hsc : s ∈ closure k.val.1 := by
+      have := end_mem_closure hγ hkH k.val.2
+      rwa [k.property.2] at this
     obtain ⟨v, hv, r₁, hr₁, w, hw, hwV, hcap, hsub⟩ := spoke_ends hpre hS hkE
     have hsv : s = v := by
-      have : s ∈ closure k.1.1 ∩ Γ'.V := ⟨hsc, hV'V (hS₀V hs)⟩
+      have : s ∈ closure k.val.1 ∩ Γ'.V := ⟨hsc, hV'V (hS₀V hs)⟩
       rw [hcap] at this
       rcases this with h | h
       · exact h
       · exact absurd (hS₀V hs) (fun h' => region_subset hr₁ hw (Γ.V_subset_U (h ▸ h')))
     subst hsv
-    have hpe : p ∈ k.1.1 := spoke_mem_edge hγ hkH ht
+    have hpe : p ∈ k.val.1 := spoke_mem_edge hγ hkH ht
     obtain rfl : r₁ = r := region_eq_of_mem hr₁ (hR₀ hr) (hsub hpe) htr
-    have hkG : k.1.1 ∈ G₀.E := hspoke _ hkE _ hr hsub
+    have hkG : k.val.1 ∈ G₀.E := hspoke _ hkE _ hr hsub
     obtain rfl : w = c := hub_unique hpre hr₁ hc hcV hw hwV
     have hsw : s ≠ w := fun h => region_subset hr₁ hc (Γ.V_subset_U (h ▸ hv))
-    have hline : IsLineWithEnds (closure k.1.1) s w := by
-      rcases Γ'.edge_cond k.1.1 hkE with ⟨a, b, hab, hc', hL⟩ | ⟨a, hc', -⟩
+    have hline : IsLineWithEnds (closure k.val.1) s w := by
+      rcases Γ'.edge_cond k.val.1 hkE with ⟨a, b, hab, hc', hL⟩ | ⟨a, hc', -⟩
       · rw [hcap] at hc'
         rcases (Set.pair_eq_pair_iff.mp hc') with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
         · exact hL
@@ -298,11 +290,11 @@ theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty)
         have h₁ : s ∈ ({a} : Set S) := hc' ▸ mem_insert _ _
         have h₂ : w ∈ ({a} : Set S) := hc' ▸ mem_insert_of_mem _ rfl
         exact absurd (h₁.trans h₂.symm) hsw
-    have hsub' : closure k.1.1 \ {s} ⊆ r₁ ∩ N.U := by
+    have hsub' : closure k.val.1 \ {s} ⊆ r₁ ∩ N.U := by
       rintro z ⟨hz, hzs⟩
       refine ⟨?_, hcloZ _ hkG s hs hsc hz⟩
       by_cases hzV : z ∈ Γ'.V
-      · have : z ∈ closure k.1.1 ∩ Γ'.V := ⟨hz, hzV⟩
+      · have : z ∈ closure k.val.1 ∩ Γ'.V := ⟨hz, hzV⟩
         rw [hcap] at this
         rcases this with h | h
         · exact absurd h hzs
@@ -313,20 +305,20 @@ theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty)
     let a : Cl w p := Cl.mk hja.somePath
     have ha : Arw (r₁ ∩ N.U) a := ⟨hja.somePath, fun u => hja.somePath_mem u, rfl⟩
     have hspc := continuous_spoke hγ hkH
-    have hspoke' : ∀ u : I, spoke γ k.1 u ∈ closure k.1.1 := fun u => by
+    have hspoke' : ∀ u : I, spoke γ k.val u ∈ closure k.val.1 := fun u => by
       rcases eq_or_lt_of_le (unitInterval.nonneg u) with h0 | h0
       · have h0' : u = 0 := Subtype.ext h0.symm
         rw [h0', spoke_zero]
         exact end_mem_closure hγ hkH _
       · exact subset_closure (spoke_mem_edge hγ hkH h0)
-    let q : Path p s := ⟨⟨fun u => spoke γ k.1 (σ u * t), hspc.comp (by fun_prop)⟩, by simp [hp], by
+    let q : Path p s := ⟨⟨fun u => spoke γ k.val (σ u * t), hspc.comp (by fun_prop)⟩, by simp [hp],
+        by
       simp only [unitInterval.symm_one, zero_mul, spoke_zero]
-      exact k.2.2⟩
+      exact k.property.2⟩
     have hq : Arw (D s ∩ N.U) (Cl.mk q) := ⟨q, fun u => ⟨hle _ unitInterval.mul_le_right,
       hcloZ _ hkG s hs hsc (hspoke' _)⟩, rfl⟩
-    refine ⟨a.trans β.symm, β.trans (Cl.mk q), (ha.mono inter_subset_left).trans
-      (hβ.symm.mono inter_subset_left),
-      (hβ.mono inter_subset_right).trans (hq.mono inter_subset_left), ?_⟩
+    refine ⟨a.trans β.symm, β.trans (Cl.mk q), (ha.mono inter_subset_left).trans (hβ.symm.mono
+      inter_subset_left), (hβ.mono inter_subset_right).trans (hq.mono inter_subset_left), ?_⟩
     have : (a.trans β.symm).trans (β.trans (Cl.mk q)) = a.trans (Cl.mk q) := by
       rw [cl_assoc, cl_symm_trans_left]
     rw [this]
@@ -335,36 +327,38 @@ theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty)
   have hhub : ∀ r ∈ R₀, ∃ c, c ∈ r ∧ c ∈ Γ'.V := fun r hr => (hrad.2.1.2.2.1 r (hR₀ hr)).exists
   choose! hub hubr hubV using hhub
   let ι := {r // r ∈ R₀} ⊕ {s // s ∈ S₀}
-  let O : ι → Set S := Sum.elim (fun r => r.1) fun s => D s.1
-  let b : ι → S := Sum.elim (fun r => hub r.1) fun s => s.1
+  let O : ι → Set S := Sum.elim (fun r => r.val) fun s => D s.val
+  let b : ι → S := Sum.elim (fun r => hub r.val) fun s => s.val
   have hOd : ∀ r ∈ R₀, IsSimplyConnectedSet r := fun r hr => IsOpenDisc.isSimplyConnectedSet
     (hrad.1.2 r (hR₀ hr))
   have hfl : Flat (⋃ i, O i) := by
     refine flat_iUnion_cover hZf O b ?_ ?_ ?_ ?_ ?_
     · rintro (r | s)
-      · exact region_isOpen (hR₀ r.2)
-      · exact hDo s.1 s.2
+      · exact region_isOpen (hR₀ r.property)
+      · exact hDo s.val s.property
     · rintro (r | s)
-      · exact hubr r.1 r.2
-      · exact hsD s.1 s.2
+      · exact hubr r.val r.property
+      · exact hsD s.val s.property
     · rintro (r | s)
-      · exact (hOd r.1 r.2).1
-      · exact (hDs s.1 s.2).1
+      · exact (hOd r.val r.property).1
+      · exact (hDs s.val s.property).1
     · rintro (r | s)
-      · exact IsSimplyConnectedSet.flat (hOd r.1 r.2)
-      · exact IsSimplyConnectedSet.flat (hDs s.1 s.2)
+      · exact IsSimplyConnectedSet.flat (hOd r.val r.property)
+      · exact IsSimplyConnectedSet.flat (hDs s.val s.property)
     · rintro (r | s) (r' | s') y hy hy'
-      · obtain rfl : r = r' := Subtype.ext (region_eq_of_mem (hR₀ r.2) (hR₀ r'.2) hy hy')
-        have hj := (hOd r.1 r.2).1.joinedIn _ (hubr r.1 r.2) y hy
+      · obtain rfl : r = r' :=
+            Subtype.ext (region_eq_of_mem (hR₀ r.property) (hR₀ r'.property) hy hy')
+        have hj := (hOd r.val r.property).1.joinedIn _ (hubr r.val r.property) y hy
         refine ⟨Cl.mk hj.somePath, (Cl.mk hj.somePath).symm, ⟨_, hj.somePath_mem, rfl⟩,
           Arw.symm ⟨_, hj.somePath_mem, rfl⟩, ?_⟩
         have h : Arw N.U ((Cl.mk hj.somePath).trans (Cl.mk hj.somePath).symm) := by
           rw [cl_trans_symm]
-          exact arw_refl (hcZ r.2 (hubr r.1 r.2) (hubV r.1 r.2))
+          exact arw_refl (hcZ r.property (hubr r.val r.property) (hubV r.val r.property))
         exact h
-      · exact htri' r.1 r.2 _ (hubr r.1 r.2) (hubV r.1 r.2) s'.1 s'.2 y hy hy'
-      · obtain ⟨f, g, hf, hg, hw⟩ := htri' r'.1 r'.2 _ (hubr r'.1 r'.2)
-          (hubV r'.1 r'.2) s.1 s.2 y hy' hy
+      · exact htri' r.val r.property _ (hubr r.val r.property) (hubV r.val r.property) s'.val
+            s'.property y hy hy'
+      · obtain ⟨f, g, hf, hg, hw⟩ := htri' r'.val r'.property _ (hubr r'.val r'.property)
+          (hubV r'.val r'.property) s.val s.property y hy' hy
         refine ⟨g.symm, f.symm, hg.symm, hf.symm, ?_⟩
         have h : Arw N.U (g.symm.trans f.symm) := by
           rw [← cl_symm_trans_symm]
@@ -372,13 +366,14 @@ theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty)
         exact h
       · obtain rfl : s = s' := Subtype.ext (by
           by_contra hne
-          exact disjoint_left.mp (hdisj s.2 s'.2 hne) (hDsub _ s.2 hy) (hDsub _ s'.2 hy'))
-        have hj := (hDs s.1 s.2).1.joinedIn _ (hsD s.1 s.2) y hy
+          exact disjoint_left.mp (hdisj s.property s'.property hne) (hDsub _ s.property hy)
+              (hDsub _ s'.property hy'))
+        have hj := (hDs s.val s.property).1.joinedIn _ (hsD s.val s.property) y hy
         refine ⟨Cl.mk hj.somePath, (Cl.mk hj.somePath).symm, ⟨_, hj.somePath_mem, rfl⟩,
           Arw.symm ⟨_, hj.somePath_mem, rfl⟩, ?_⟩
         have h : Arw N.U ((Cl.mk hj.somePath).trans (Cl.mk hj.somePath).symm) := by
           rw [cl_trans_symm]
-          exact arw_refl (hsZ s.1 s.2)
+          exact arw_refl (hsZ s.val s.property)
         exact h
   refine ⟨D, hDo, hsD, ?_⟩
   have hK : (⋃ r ∈ R₀, r) ∪ (⋃ s ∈ S₀, D s) = ⋃ i, O i := by
@@ -389,8 +384,8 @@ theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty)
       · exact ⟨Sum.inl ⟨r, hr⟩, hx⟩
       · exact ⟨Sum.inr ⟨s, hs⟩, hx⟩
     · rintro ⟨r | s, hx⟩
-      · exact Or.inl ⟨r.1, r.2, hx⟩
-      · exact Or.inr ⟨s.1, s.2, hx⟩
+      · exact Or.inl ⟨r.val, r.property, hx⟩
+      · exact Or.inr ⟨s.val, s.property, hx⟩
   rw [hK]
   exact hfl
 

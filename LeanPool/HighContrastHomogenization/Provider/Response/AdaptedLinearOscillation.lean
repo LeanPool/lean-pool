@@ -129,48 +129,35 @@ theorem ofReal_abs_volumeAverage_adaptedCellAt_cutoffOscillation_le
     {s t : ℤ} (hst : s ≤ t) {w : Fin d → ℤ}
     (hw : w ∈ alignedIndex q s t) (F : Vec d → BlockVec d)
     (alpha : BlockCoord d)
-    (hF₁ : MemVectorL2 (adaptedCell q t)
-      (fun x ↦ matVecMul S (F x).1))
-    (hF₂ : MemVectorL2 (adaptedCell q t)
-      (fun x ↦ matVecMul S⁻¹ (F x).2)) :
-    ENNReal.ofReal |volumeAverage (adaptedCellAt q s w) (fun x ↦
-        (adaptedPreYoungCutoff q hq t x -
-          volumeAverage (adaptedCellAt q s w)
-            (adaptedPreYoungCutoff q hq t)) *
+    (hF₁ : MemVectorL2 (adaptedCell q t) (fun x ↦ matVecMul S (F x).1))
+    (hF₂ : MemVectorL2 (adaptedCell q t) (fun x ↦ matVecMul S⁻¹ (F x).2)) :
+    ENNReal.ofReal |volumeAverage (adaptedCellAt q s w) (fun x ↦ (adaptedPreYoungCutoff q hq t x -
+          volumeAverage (adaptedCellAt q s w) (adaptedPreYoungCutoff q hq t)) *
           toFullBlockVec (F x) alpha)| ≤
-      ENNReal.ofReal
-          (1024 * (d : ℝ) ^ 4 *
-            (max 1 (max smoothTransitionProfile.derivBound
+      ENNReal.ofReal (1024 * (d : ℝ) ^ 4 * (max 1 (max smoothTransitionProfile.derivBound
               smoothTransitionProfile.secondDerivBound)) ^ 2 *
             (3 : ℝ) ^ (-(t - s)) *
-            (cubeBesovCircDepthWeight
-              (translateCube w (originCube d s)) (1 / 2) 1)⁻¹) *
+            (cubeBesovCircDepthWeight (translateCube w (originCube d s)) (1 / 2) 1)⁻¹) *
         (ENNReal.ofReal (Real.sqrt
             ((descendantsAtDepth (originCube d t) (Int.toNat (t - s))).card : ℝ)) *
           ENNReal.ofReal (cubeBesovScaleWeight (-(1 / 2 : ℝ)) (originCube d t)) *
           ENNReal.ofReal ((3 : ℝ) ^ (-((1 / 2 : ℝ) * (t : ℝ)))) *
-          ENNReal.ofReal (Real.sqrt (max
-            (matrixFrobeniusNormSq S⁻¹) (matrixFrobeniusNormSq S))) *
+          ENNReal.ofReal (Real.sqrt (max (matrixFrobeniusNormSq S⁻¹) (matrixFrobeniusNormSq S))) *
           adaptedWeakSeminorm q t (1 / 2) (fun x ↦
             ((matVecMul S (F x).1, matVecMul S⁻¹ (F x).2) : BlockVec d))) := by
   classical
   let H : ℕ := Int.toNat (t - s)
   let R : TriadicCube d := translateCube w (originCube d s)
-  let phi : Vec d → ℝ := fun y ↦
-    adaptedPreYoungCutoff q hq t (matVecMul q y)
+  let phi : Vec d → ℝ := fun y ↦ adaptedPreYoungCutoff q hq t (matVecMul q y)
   let f : Vec d → ℝ := fun y ↦ phi y - cubeAverage R phi
   let G : Vec d → ℝ := fun y ↦ toFullBlockVec (F (matVecMul q y)) alpha
-  let Cd : ℝ := 1024 * (d : ℝ) ^ 4 *
-    (max 1 (max smoothTransitionProfile.derivBound
+  let Cd : ℝ := 1024 * (d : ℝ) ^ 4 * (max 1 (max smoothTransitionProfile.derivBound
       smoothTransitionProfile.secondDerivBound)) ^ 2
-  let K : ℝ := Cd * (3 : ℝ) ^ (-(t - s)) *
-    (cubeBesovCircDepthWeight R (1 / 2) 1)⁻¹
-  let B : ℝ≥0∞ :=
-    ENNReal.ofReal (Real.sqrt ((descendantsAtDepth (originCube d t) H).card : ℝ)) *
+  let K : ℝ := Cd * (3 : ℝ) ^ (-(t - s)) * (cubeBesovCircDepthWeight R (1 / 2) 1)⁻¹
+  let B : ℝ≥0∞ := ENNReal.ofReal (Real.sqrt ((descendantsAtDepth (originCube d t) H).card : ℝ)) *
       ENNReal.ofReal (cubeBesovScaleWeight (-(1 / 2 : ℝ)) (originCube d t)) *
       ENNReal.ofReal ((3 : ℝ) ^ (-((1 / 2 : ℝ) * (t : ℝ)))) *
-      ENNReal.ofReal (Real.sqrt (max
-        (matrixFrobeniusNormSq S⁻¹) (matrixFrobeniusNormSq S))) *
+      ENNReal.ofReal (Real.sqrt (max (matrixFrobeniusNormSq S⁻¹) (matrixFrobeniusNormSq S))) *
       adaptedWeakSeminorm q t (1 / 2) (fun x ↦
         ((matVecMul S (F x).1, matVecMul S⁻¹ (F x).2) : BlockVec d))
   have hR : R ∈ descendantsAtDepth (originCube d t) H := by
@@ -210,8 +197,7 @@ theorem ofReal_abs_volumeAverage_adaptedCellAt_cutoffOscillation_le
         linarith only [adaptedPreYoungCutoff_nonneg hq t (matVecMul q y), hphiAvg2]
       · change adaptedPreYoungCutoff q hq t (matVecMul q y) - cubeAverage R phi ≤ 2
         linarith only [adaptedPreYoungCutoff_le_two hq t (matVecMul q y), hphiAvg0]
-  have hf : MemLp f 1 (normalizedCubeMeasure R) :=
-    hfTopR.mono_exponent (by norm_num)
+  have hf : MemLp f 1 (normalizedCubeMeasure R) := hfTopR.mono_exponent (by norm_num)
   have hfInt : IntegrableOn f (cubeSet R) volume :=
     (hphiInt.sub (integrableOn_const (volume_cubeSet_lt_top R).ne)).congr
       (_root_.Filter.Eventually.of_forall fun y ↦ rfl)
@@ -225,13 +211,11 @@ theorem ofReal_abs_volumeAverage_adaptedCellAt_cutoffOscillation_le
       MemLp (cubeFluctuation T f) ∞ (normalizedCubeMeasure T) := by
     intro j T hT
     change MemLp (f - fun x => cubeAverage T f) ∞ (normalizedCubeMeasure T)
-    exact (memLp_on_descendant_of_memLp hT hfTopR).sub
-      (memLp_const (cubeAverage T f))
+    exact (memLp_on_descendant_of_memLp hT hfTopR).sub (memLp_const (cubeAverage T f))
   have hmean : cubeAverage R f = 0 := by
     simpa only [f, cubeFluctuation] using! cubeAverage_cubeFluctuation R phi
   have hres : ∀ j : ℕ, ∀ y ∈ cubeSet R,
-      |cubeProjectionResidual R j f y| ≤
-        K * cubeBesovCircDepthWeight R (1 / 2) (j + 1) := by
+      |cubeProjectionResidual R j f y| ≤ K * cubeBesovCircDepthWeight R (1 / 2) (j + 1) := by
     intro j y hy
     obtain ⟨T, hT, hyT⟩ := exists_mem_descendantsAtDepth_of_mem_cubeSet j hy
     have hphiTopT : MemLp phi ∞ (normalizedCubeMeasure T) := by
@@ -239,8 +223,7 @@ theorem ofReal_abs_volumeAverage_adaptedCellAt_cutoffOscillation_le
       exact _root_.Filter.Eventually.of_forall fun z ↦ by
         rw [Real.norm_eq_abs, abs_of_nonneg (adaptedPreYoungCutoff_nonneg hq t _)]
         exact adaptedPreYoungCutoff_le_two hq t _
-    have hphiTwoT : MemLp phi 2 (normalizedCubeMeasure T) :=
-      hphiTopT.mono_exponent (by norm_num)
+    have hphiTwoT : MemLp phi 2 (normalizedCubeMeasure T) := hphiTopT.mono_exponent (by norm_num)
     have hTscale : T.scale = s - (j : ℤ) := by
       rw [scale_eq_sub_of_mem_descendantsAtDepth hT, hRscale]
     have hosc := adaptedPreYoungCutoff_pullback_sub_cubeAverage

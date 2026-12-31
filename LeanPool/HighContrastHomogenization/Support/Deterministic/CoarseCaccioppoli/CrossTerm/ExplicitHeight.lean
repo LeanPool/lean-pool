@@ -75,9 +75,7 @@ theorem coarseCaccioppoli_boundary_noteCrossTermBound_of_explicitHeightOfScaleCh
     thetaRatio_nonneg Q s t a hs.le ht.le
   have hM_nonneg : 0 ≤ M := by
     dsimp [M]
-    exact mul_nonneg
-      (div_nonneg hC hden_nonneg)
-      (Real.rpow_nonneg htheta_nonneg _)
+    exact mul_nonneg (div_nonneg hC hden_nonneg) (Real.rpow_nonneg htheta_nonneg _)
   have hkchoice : CoarseCaccioppoliTriadicGapScaleChoice k0 ρ₁ ρ₂ :=
     hscale hρ₁ hlt hρ₂
   have hLambda_nonneg : 0 ≤ LambdaSq Q s (.finite 1) a :=
@@ -115,14 +113,10 @@ theorem coarseCaccioppoli_boundary_noteCrossTermBound_of_explicitHeightOfScaleCh
   have hrec_nonneg :
       0 ≤ coarseCaccioppoliBoundaryRecursionRhs Q a s t C uL2Sq := by
     unfold coarseCaccioppoliBoundaryRecursionRhs
-    exact mul_nonneg
-      (mul_nonneg (mul_nonneg hC (Real.rpow_nonneg hM_nonneg _)) hLambda_nonneg)
-      hu
+    exact mul_nonneg (mul_nonneg (mul_nonneg hC (Real.rpow_nonneg hM_nonneg _)) hLambda_nonneg) hu
   have hfirst_nonneg :
       0 ≤ (6561 : ℝ) * 6561 * C ^ (2 : ℕ) * LambdaSq Q s (.finite 1) a * uL2Sq := by
-    exact mul_nonneg
-      (mul_nonneg (mul_nonneg (by positivity) (sq_nonneg C)) hLambda_nonneg)
-      hu
+    exact mul_nonneg (mul_nonneg (mul_nonneg (by positivity) (sq_nonneg C)) hLambda_nonneg) hu
   have hsecond_nonneg :
       0 ≤ ((9 : ℝ) * Real.rpow (4 : ℝ) p * Real.rpow (81 : ℝ) p) *
         C * coarseCaccioppoliBoundaryRecursionRhs Q a s t C uL2Sq := by
@@ -133,18 +127,14 @@ theorem coarseCaccioppoli_boundary_noteCrossTermBound_of_explicitHeightOfScaleCh
           (Real.rpow_nonneg (by norm_num : 0 ≤ (4 : ℝ)) _))
         (Real.rpow_nonneg (by norm_num : 0 ≤ (81 : ℝ)) _)
     exact mul_nonneg (mul_nonneg hcoeff_nonneg hC) hrec_nonneg
-  by_cases hbranch :
-      (((Nat.ceil
-          (Real.log (coarseCaccioppoliBoundaryHeightLogArg Q a s t C k0) /
+  by_cases hbranch : (((Nat.ceil (Real.log (coarseCaccioppoliBoundaryHeightLogArg Q a s t C k0) /
             (coarseCaccioppoliSigma s t * Real.log (3 : ℝ)))) : ℕ) : ℝ) ≤ (k0 : ℝ) + 4
   · have hh0 :
         h0 = (k0 : ℝ) + 4 := by
       dsimp [h0, k0, coarseCaccioppoliBoundaryExplicitHeightOfScaleChoice,
         coarseCaccioppoliBoundaryExplicitHeightAtScale]
       rw [max_eq_left hbranch]
-    have hscalar :
-        C * Real.rpow (3 : ℝ) (2 * s * h0) ≤
-          (6561 : ℝ) * 6561 * C *
+    have hscalar : C * Real.rpow (3 : ℝ) (2 * s * h0) ≤ (6561 : ℝ) * 6561 * C *
             Real.rpow (coarseCaccioppoliGapInv ρ₁ ρ₂) (2 * s) := by
       rw [hh0]
       exact coarseCaccioppoli_boundary_explicitHeight_leftBranch_scalar
@@ -201,10 +191,7 @@ theorem coarseCaccioppoli_boundary_noteCrossTermBound_of_explicitHeightOfScaleCh
             (Real.log (coarseCaccioppoliBoundaryHeightLogArg Q a s t C k0) /
               (coarseCaccioppoliSigma s t * Real.log (3 : ℝ)))) : ℕ) : ℝ) := by
       exact lt_of_not_ge hbranch
-    have hh0 :
-        h0 =
-          (((Nat.ceil
-            (Real.log (coarseCaccioppoliBoundaryHeightLogArg Q a s t C k0) /
+    have hh0 : h0 = (((Nat.ceil (Real.log (coarseCaccioppoliBoundaryHeightLogArg Q a s t C k0) /
               (coarseCaccioppoliSigma s t * Real.log (3 : ℝ)))) : ℕ) : ℝ) := by
       dsimp [h0, k0, coarseCaccioppoliBoundaryExplicitHeightOfScaleChoice,
         coarseCaccioppoliBoundaryExplicitHeightAtScale]
@@ -311,15 +298,13 @@ theorem coarseCaccioppoli_boundary_noteCrossTermBoundSplit_of_explicitHeightOfSc
     (hCalpha : 0 < Calpha) (hCcross : 0 ≤ Ccross)
     (hs : 0 < s) (ht : 0 < t) (hst : s + t < 1)
     (hu : 0 ≤ uL2Sq)
-    (hscale :
-      ∀ ⦃ρ₁ ρ₂ : ℝ⦄, (1 / 3 : ℝ) ≤ ρ₁ → ρ₁ < ρ₂ → ρ₂ ≤ 1 →
+    (hscale : ∀ ⦃ρ₁ ρ₂ : ℝ⦄, (1 / 3 : ℝ) ≤ ρ₁ → ρ₁ < ρ₂ → ρ₂ ≤ 1 →
         CoarseCaccioppoliTriadicGapScaleChoice (k ρ₁ ρ₂) ρ₁ ρ₂) :
     ∀ ⦃ρ₁ ρ₂ : ℝ⦄, (1 / 3 : ℝ) ≤ ρ₁ → ρ₁ < ρ₂ → ρ₂ ≤ 1 →
       (coarseCaccioppoliBoundaryCrossCoeffOfHeight Q a s Ccross uL2Sq
           (coarseCaccioppoliBoundaryExplicitHeightOfScaleChoice
             Q a s t Calpha k) ρ₁ ρ₂) ^ (2 : ℕ) ≤
-        coarseCaccioppoliBoundaryExplicitHeightRecursionRhsSplit
-            Q a s t Calpha Ccross uL2Sq *
+        coarseCaccioppoliBoundaryExplicitHeightRecursionRhsSplit Q a s t Calpha Ccross uL2Sq *
           Real.rpow (ρ₂ - ρ₁) (-coarseCaccioppoliBeta s t) := by
   intro ρ₁ ρ₂ hρ₁ hlt hρ₂
   let k0 : ℕ := k ρ₁ ρ₂
@@ -335,9 +320,7 @@ theorem coarseCaccioppoli_boundary_noteCrossTermBoundSplit_of_explicitHeightOfSc
     thetaRatio_nonneg Q s t a hs.le ht.le
   have hM_nonneg : 0 ≤ M := by
     dsimp [M]
-    exact mul_nonneg
-      (div_nonneg hCalpha.le hden_nonneg)
-      (Real.rpow_nonneg htheta_nonneg _)
+    exact mul_nonneg (div_nonneg hCalpha.le hden_nonneg) (Real.rpow_nonneg htheta_nonneg _)
   have hkchoice : CoarseCaccioppoliTriadicGapScaleChoice k0 ρ₁ ρ₂ :=
     hscale hρ₁ hlt hρ₂
   have hLambda_nonneg : 0 ≤ LambdaSq Q s (.finite 1) a :=
@@ -385,9 +368,7 @@ theorem coarseCaccioppoli_boundary_noteCrossTermBoundSplit_of_explicitHeightOfSc
       dsimp [h0, k0, coarseCaccioppoliBoundaryExplicitHeightOfScaleChoice,
         coarseCaccioppoliBoundaryExplicitHeightAtScale]
       rw [max_eq_left hbranch]
-    have hscalar :
-        Ccross * Real.rpow (3 : ℝ) (2 * s * h0) ≤
-          (6561 : ℝ) * 6561 * Ccross *
+    have hscalar : Ccross * Real.rpow (3 : ℝ) (2 * s * h0) ≤ (6561 : ℝ) * 6561 * Ccross *
             Real.rpow (coarseCaccioppoliGapInv ρ₁ ρ₂) (2 * s) := by
       rw [hh0]
       exact coarseCaccioppoli_boundary_explicitHeight_leftBranch_scalar
@@ -440,15 +421,11 @@ theorem coarseCaccioppoli_boundary_noteCrossTermBoundSplit_of_explicitHeightOfSc
               exact mul_le_mul_of_nonneg_right
                 (le_add_of_nonneg_right hsecond_nonneg)
                 (Real.rpow_nonneg (sub_nonneg.mpr hlt.le) _)
-  · have hbranch' :
-        (k0 : ℝ) + 4 <
-          (((Nat.ceil
+  · have hbranch' : (k0 : ℝ) + 4 < (((Nat.ceil
             (Real.log (coarseCaccioppoliBoundaryHeightLogArg Q a s t Calpha k0) /
               (coarseCaccioppoliSigma s t * Real.log (3 : ℝ)))) : ℕ) : ℝ) := by
       exact lt_of_not_ge hbranch
-    have hh0 :
-        h0 =
-          (((Nat.ceil
+    have hh0 : h0 = (((Nat.ceil
             (Real.log (coarseCaccioppoliBoundaryHeightLogArg Q a s t Calpha k0) /
               (coarseCaccioppoliSigma s t * Real.log (3 : ℝ)))) : ℕ) : ℝ) := by
       dsimp [h0, k0, coarseCaccioppoliBoundaryExplicitHeightOfScaleChoice,

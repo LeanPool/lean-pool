@@ -235,7 +235,7 @@ theorem exists_polar_vertexFacets (hX : PolytopeSet X) (h4 : finrank ℝ (vector
               (Φ w' : Set (Module.Dual ℝ (vectorSpan ℝ X)))
           ∧ ((extremePoints ℝ (C : Set (Module.Dual ℝ (vectorSpan ℝ X)))).ncard : ℤ) =
               edgeDefect X (segment ℝ w w') + 3 := by
-  have hne : X.Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+  have hne : X.Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
     rw [h0, vectorSpan_empty, finrank_bot] at h4
     exact absurd h4 (by norm_num)
   obtain ⟨T, hTinj, himage, hS, hcore⟩ := hX.exists_injective_core_preimage hne

@@ -146,7 +146,7 @@ private lemma glMap_mapGL_eq (s : SL(2, ℤ)) :
     glMap (mapGL ℚ s) = (mapGL ℝ : SL(2, ℤ) →* GL (Fin 2) ℝ) s := by
   apply Units.ext; ext i j
   simp only [glMap, GeneralLinearGroup.map]
-  exact (IsScalarTower.algebraMap_apply ℤ ℚ ℝ (s.1 i j)).symm
+  exact (IsScalarTower.algebraMap_apply ℤ ℚ ℝ (s.val i j)).symm
 
 private lemma glMap_mem_SL (σ : (GLPair 2).H) :
     glMap (σ : GL (Fin 2) ℚ) ∈ 𝒮ℒ := by

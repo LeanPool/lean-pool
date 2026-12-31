@@ -70,7 +70,7 @@ open scoped MatrixGroups ArithmeticFunction.sigma
 namespace E46Aux
 
 theorem bernoulli_four : bernoulli 4 = -1 / 30 := by
-  rw [bernoulli_eq_bernoulli'_of_ne_one (by norm_num), bernoulli'_four]
+  rw [bernoulli_eq_bernoulli'_of_ne_one (by norm_num), bernoulli'_four]; norm_num
 
 theorem bernoulli'_six : bernoulli' 6 = 1 / 42 := by
   rw [bernoulli'_def]

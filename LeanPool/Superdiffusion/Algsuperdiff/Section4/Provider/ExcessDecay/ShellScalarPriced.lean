@@ -221,7 +221,7 @@ theorem exists_boundaryScalar_le_displayLegs_of_epsPin (d : ℕ) [NeZero d] :
   · exact mul_nonneg (mul_nonneg (Real.rpow_nonneg hs.le _)
       (Real.rpow_nonneg (by norm_num) _)) ENNReal.toReal_nonneg
   · exact mul_nonneg (mul_nonneg (mul_nonneg (Real.rpow_nonneg hs.le _)
-      (inv_nonneg.mpr (Annealed.sigmaBar M (n + 3)).2.le))
+      (inv_nonneg.mpr (Annealed.sigmaBar M (n + 3)).property.le))
       (Real.rpow_nonneg (by norm_num) _)) ENNReal.toReal_nonneg
 
 end

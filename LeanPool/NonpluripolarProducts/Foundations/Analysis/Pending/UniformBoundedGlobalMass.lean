@@ -363,8 +363,7 @@ theorem exists_local_uniform_truncation_bound (omega : KahlerBackground n M)
   have hgpsh : ∀ (k : ℕ) (i : Fin n),
       ThetaPlurisubharmonic (η i).val fun x => ((-(k : ℝ) - ψ i x : ℝ) : EReal) := by
     intro k i
-    have h := FirstPass.PositiveClasses.thetaPlurisubharmonic_sub_const
-      (hCpsh i) (k : ℝ)
+    have h := FirstPass.PositiveClasses.thetaPlurisubharmonic_sub_const (hCpsh i) (k : ℝ)
     have hfun : (fun x : M => ((-(k : ℝ) - ψ i x : ℝ) : EReal)) =
         fun x : M => (((-ψ i x : ℝ)) : EReal) - ((k : ℝ) : EReal) := by
       funext x
@@ -391,21 +390,17 @@ theorem exists_local_uniform_truncation_bound (omega : KahlerBackground n M)
   obtain ⟨Cm, hCmtop, hCm⟩ := hmass η
   refine ⟨Cm, hCmtop, fun k => ?_⟩
   -- the smooth PSH increment on `V`
-  have hτV : IsSmoothLocalPotential (C • omega.form).val P.chart V τ :=
-    hτ.mono V.isOpen hVτ
+  have hτV : IsSmoothLocalPotential (C • omega.form).val P.chart V τ := hτ.mono V.isOpen hVτ
   have hτpshV : PlurisubharmonicOn (fun y => ((τ y : ℝ) : EReal)) V := hτpsh.mono hVτ
   have hτCV : ContDiffOn ℝ ∞ τ V := hτ.2.2.1.mono hVτ
-  have hτpsd : BedfordTaylor.IsSmoothPsdOn V τ :=
-    isSmoothPsdOn_of_plurisubharmonicOn hτCV hτpshV
+  have hτpsd : BedfordTaylor.IsSmoothPsdOn V τ := isSmoothPsdOn_of_plurisubharmonicOn hτCV hτpshV
   -- the sub-patch carrying the level-`k` data
   have hpot : ∀ i, IsSmoothLocalPotential (η i).val P.chart V
       fun z => P.potential i z + τ z := fun i =>
-    FirstPass.LocalPotentials.localPotential_add
-      ((P.localPotential i).mono V.isOpen hVdom) hτV
+    FirstPass.LocalPotentials.localPotential_add ((P.localPotential i).mono V.isOpen hVdom) hτV
   have hkey : ∀ (i : Fin n), ∀ z ∈ (V : Set (ComplexModel n)),
       chartFunction (w k i) P.chart z + ((P.potential i z + τ z : ℝ) : EReal) =
-        Max.max (P.corrected i z + ((τ z : ℝ) : EReal))
-          ((((-(k : ℝ) + τ z : ℝ)) : EReal)) := by
+        Max.max (P.corrected i z + ((τ z : ℝ) : EReal)) ((((-(k : ℝ) + τ z : ℝ)) : EReal)) := by
     intro i z hz
     have hψz : ψ i (P.chart.val.symm z) = P.potential i z := hψeq i z (hVball hz)
     change Max.max (u i (P.chart.val.symm z))

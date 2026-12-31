@@ -178,7 +178,7 @@ theorem iteratedDerivWithin_zero_curve (s : Set ℝ) (n : ℕ) :
   | zero => simp only [iteratedDerivWithin_zero]
   | succ n ih =>
     funext x
-    simp only [iteratedDerivWithin_succ, ih, derivWithin_fun_const, Pi.zero_apply]
+    simp only [iteratedDerivWithin_succ, ih, derivWithin_fun_const]
 
 /-- An actually constructed extension in the flat case: if all left jets
 vanish, extension by zero to the right is smooth. -/

@@ -213,29 +213,29 @@ infinity has residue degree (inertia degree) one. -/
 theorem finiteExtensionInfinityPlace_inertiaDeg_eq_one
     (P : (ratFuncInfinityPlace K).asIdeal.primesOver
       (RatFuncInfinityIntegralClosure K L)) :
-    P.1.inertiaDeg (RatFuncInfinityIntegers K) = 1 := by
+    P.val.inertiaDeg (RatFuncInfinityIntegers K) = 1 := by
   classical
   let : Algebra
       (Localization.AtPrime (ratFuncInfinityPlace K).asIdeal)
-      (Localization.AtPrime P.1) :=
+      (Localization.AtPrime P.val) :=
     Localization.AtPrime.algebraOfLiesOver
-      (ratFuncInfinityPlace K).asIdeal P.1
-  let := Localization.AtPrime.instIsScalarTower (ratFuncInfinityPlace K).asIdeal P.1
+      (ratFuncInfinityPlace K).asIdeal P.val
+  let := Localization.AtPrime.instIsScalarTower (ratFuncInfinityPlace K).asIdeal P.val
   let : IsAlgClosed (ratFuncInfinityPlace K).asIdeal.ResidueField :=
     IsAlgClosed.of_ringEquiv K
       (ratFuncInfinityPlace K).asIdeal.ResidueField
       (ratFuncInfinityPlaceResidueEquiv K).symm.toRingEquiv
   let : Algebra (ratFuncInfinityPlace K).asIdeal.ResidueField
-      P.1.ResidueField := IsLocalRing.ResidueField.instAlgebra
-  let : Algebra.QuasiFiniteAt (RatFuncInfinityIntegers K) P.1 :=
+      P.val.ResidueField := IsLocalRing.ResidueField.instAlgebra
+  let : Algebra.QuasiFiniteAt (RatFuncInfinityIntegers K) P.val :=
     inferInstance
   let : Module.Finite
       (ratFuncInfinityPlace K).asIdeal.ResidueField
-      P.1.ResidueField := inferInstance
+      P.val.ResidueField := inferInstance
   let : Algebra.IsIntegral
       (ratFuncInfinityPlace K).asIdeal.ResidueField
-      P.1.ResidueField := Algebra.IsIntegral.of_finite _ _
-  rw [Ideal.inertiaDeg_eq (ratFuncInfinityPlace K).asIdeal P.1,
+      P.val.ResidueField := Algebra.IsIntegral.of_finite _ _
+  rw [Ideal.inertiaDeg_eq (ratFuncInfinityPlace K).asIdeal P.val,
     Algebra.finrank_eq_one_iff_bijective_algebraMap]
   exact IsAlgClosed.algebraMap_bijective_of_isIntegral
 

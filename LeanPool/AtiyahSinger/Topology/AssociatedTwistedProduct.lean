@@ -54,7 +54,7 @@ def associatedBundlePullbackProdMap (f : C(X, B)) :
     (associatedBundlePullbackMap (G := G) (F := Y) (projection := projection) f z).val
   continuous_toFun :=
     (associatedBundlePullbackMap (G := G) (F := Y) (projection := projection) f).continuous
-      |>.subtype_val
+      |>.subtypeVal
 
 /-- The exact paired quotient map is a closed embedding without requiring a proper base map. -/
 theorem associatedBundlePullbackProdMap_isClosedEmbedding [T2Space B] (f : C(X, B)) :

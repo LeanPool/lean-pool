@@ -22,8 +22,8 @@ variable {w : ℕ} (tree : Fin w → TTree)
 /-- Every unordered listed pair is represented by one slot and its opposite endpoint. -/
 theorem pair_slot_witness (x y : Fin w × Path) (h : (x, y) ∈ symmPairs P) :
     ∃ s : Fin P.length × Fin 2,
-      (endpointLeaf tree P hv s).1 = x ∧
-      (endpointLeaf tree P hv ((pairSlots P.length).pair s)).1 = y := by
+      (endpointLeaf tree P hv s).val = x ∧
+      (endpointLeaf tree P hv ((pairSlots P.length).pair s)).val = y := by
   rcases (mem_symmPairs_iff P (x,y)).mp h with h | h
   · obtain ⟨i,hi,he⟩ := List.mem_iff_getElem.mp h
     refine ⟨(⟨i,hi⟩,0),?_⟩
@@ -34,7 +34,7 @@ theorem pair_slot_witness (x y : Fin w × Path) (h : (x, y) ∈ symmPairs P) :
     change P[i].2 = x ∧ P[i].1 = y
     exact ⟨congrArg Prod.snd he,congrArg Prod.fst he⟩
 
-variable (hc : ∀ ℓ : GLeaf tree, ℓ.1 ∈ pairEndpoints P)
+variable (hc : ∀ ℓ : GLeaf tree, ℓ.val ∈ pairEndpoints P)
   (hn : P.length * 2 = Fintype.card (GLeaf tree))
 
 include tree hv hc hn

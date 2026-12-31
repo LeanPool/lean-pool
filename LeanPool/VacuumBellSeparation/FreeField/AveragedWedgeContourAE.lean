@@ -34,9 +34,9 @@ theorem averaged_complexTestContour_le_sourceWeight_ae
     (hU : U ⊆ Metric.ball 0 R) (u v : SourceTestSpace hm U)
     {c : ℝ} (hc : 0 < c) (hc2 : c ≤ 1 / 2) :
     Integrable (fun a => ∫ p,
-      complexTestContourIntegrand m (ℓ * R) (2 * Real.pi * c) (Λ a) u.1 v.1 p
+      complexTestContourIntegrand m (ℓ * R) (2 * Real.pi * c) (Λ a) u.val v.val p
       ∂oneParticleMeasure m) ν ∧
-    (∫ a, ∫ p, complexTestContourIntegrand m (ℓ * R) (2 * Real.pi * c) (Λ a) u.1 v.1 p
+    (∫ a, ∫ p, complexTestContourIntegrand m (ℓ * R) (2 * Real.pi * c) (Λ a) u.val v.val p
       ∂oneParticleMeasure m ∂ν) ≤
       ‖sourceModularWeight hm U c
         (Gaussian.HilbertComplexification.ofReal (u : SourceHilbert hm U) +
@@ -48,13 +48,13 @@ theorem averaged_complexTestContour_le_sourceWeight_ae
     (Gaussian.HilbertComplexification.ofReal (u : SourceHilbert hm U) +
       Complex.I • Gaussian.HilbertComplexification.ofReal (v : SourceHilbert hm U))‖ ^ 2
   let f := fun a => ∫ p,
-    complexTestContourIntegrand m (ℓ * R) (2 * Real.pi * c) (Λ a) u.1 v.1 p
+    complexTestContourIntegrand m (ℓ * R) (2 * Real.pi * c) (Λ a) u.val v.val p
     ∂oneParticleMeasure m
   have hmeas : StronglyMeasurable f :=
     (continuous_complexTestContourIntegrand Λ hcont m (ℓ * R) (2 * Real.pi * c)
-      u.1 v.1).stronglyMeasurable.integral_prod_right'
+      u.val v.val).stronglyMeasurable.integral_prod_right'
   have hnonneg (a : A) : 0 ≤ f a := integral_nonneg
-    (complexTestContourIntegrand_nonneg m (ℓ * R) (2 * Real.pi * c) (Λ a) u.1 v.1)
+    (complexTestContourIntegrand_nonneg m (ℓ * R) (2 * Real.pi * c) (Λ a) u.val v.val)
   have hle : ∀ᵐ a ∂ν, f a ≤ B := hbound.mono fun a ha =>
     complexTest_lorentzContour_le_sourceWeight hm (ℓ * R) (Λ a) (hΛ a) (hfuture a)
       hR hU (doubleCone_subset_transformed_leftWedge (Λ a) hR ha) u v hc hc2

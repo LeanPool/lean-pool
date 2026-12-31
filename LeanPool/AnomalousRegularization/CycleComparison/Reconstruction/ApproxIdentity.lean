@@ -234,9 +234,9 @@ theorem coarse_energy_bill (D H p J k : ℕ) :
         (t₀ t₁ ρ B a lam : ℝ) (b : ℝ → Vec 2 → Vec 2) (L N : ℕ)
         (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
         (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
         (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-          (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+          (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
             (PiLp 2 (fun _ : Fin 2 => h v)))
         (π : ι → ℝ) (Aedge : Matrix ι ι ℝ),
         IsCoarseSetting t₀ t₁ ρ B a B₀ lam b D H p J k L N Jm AD CE π Aedge Cstar Θ →
@@ -252,7 +252,7 @@ theorem coarse_energy_bill (D H p J k : ℕ) :
             ∀ (E δ A Q Wc Kc : ℝ), 0 < E → E ≤ 1 → 0 < δ → 0 ≤ A → 0 ≤ Wc →
               Cc * (a * B₀ * (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B
                 + (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
-                  (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹).toReal) ≤ A * E ^ (2 * δ) →
+                  (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹).toReal) ≤ A * E ^ (2 * δ) →
               Cc * (∑ r ∈ Finset.Icc 1 H, (Cstar * Θ) ^ r) ≤ Q →
               (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / ρ ^ 2 ≤ Wc * E ^ δ →
               (matrixSupNorm (fun t => Jm t - B • (1 : Matrix (Fin 2) (Fin 2) ℝ))
@@ -273,7 +273,7 @@ theorem coarse_energy_bill (D H p J k : ℕ) :
   obtain ⟨q₀, hq₀e⟩ : ∃ q₀ : ℝ, q₀ = C * (a * B₀ *
       (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B
       + (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
-        (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹).toReal) := ⟨_, rfl⟩
+        (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹).toReal) := ⟨_, rfl⟩
   obtain ⟨q₁, hq₁e⟩ : ∃ q₁ : ℝ, q₁ = C * (∑ r ∈ Finset.Icc 1 H, (Cstar * Θ) ^ r) := ⟨_, rfl⟩
   obtain ⟨ω, hωe⟩ : ∃ ω : ℝ,
       ω = (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / ρ ^ 2 := ⟨_, rfl⟩
@@ -321,9 +321,9 @@ theorem coarse_window_bill (D H p J k : ℕ) (C₁ C₂ C₃ C4 Cstar Θc B₀d 
         (t₀ t₁ ρ B a B₀ lam a' lam' E δ : ℝ) (b : ℝ → Vec 2 → Vec 2) (L N : ℕ)
         (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
         (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
         (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-          (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+          (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
             (PiLp 2 (fun _ : Fin 2 => h v)))
         (π : ι → ℝ) (Aedge : Matrix ι ι ℝ),
         IsCoarseSetting t₀ t₁ ρ B a B₀ lam b D H p J k L N Jm AD CE π Aedge Cstar Θc →
@@ -337,7 +337,7 @@ theorem coarse_window_bill (D H p J k : ℕ) (C₁ C₂ C₃ C4 Cstar Θc B₀d 
         (matrixSupNorm (fun t => Jm t - B • (1 : Matrix (Fin 2) (Fin 2) ℝ)) t₀ t₁).toReal / B ≤
           C₃ →
         (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
-            (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹) ≤ ENNReal.ofReal (C4 * E ^ (2 * δ)) →
+            (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹) ≤ ENNReal.ofReal (C4 * E ^ (2 * δ)) →
         0 < E → E ≤ 1 → 0 < δ →
         ∀ (f : ∀ v, TorusHk N (h v))
           (U : ∀ (i j : ℕ) (v : ι), ℝ → TorusHk (coarseSlot k J H L i j) (h v))
@@ -374,7 +374,7 @@ theorem coarse_window_bill (D H p J k : ℕ) (C₁ C₂ C₃ C4 Cstar Θc B₀d 
   have hA0 : 0 ≤ Cc * (C₁ + max C4 0) := mul_nonneg hCc (add_nonneg hC₁ (le_max_right _ _))
   have hq₀ : Cc * (a' * B₀d * (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B +
       (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
-        (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹).toReal) ≤
+        (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹).toReal) ≤
       Cc * (C₁ + max C4 0) * E ^ (2 * δ) := by
     have h1 : a' * B₀d * (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B ≤
         C₁ * E ^ (2 * δ) := by
@@ -388,7 +388,7 @@ theorem coarse_window_bill (D H p J k : ℕ) (C₁ C₂ C₃ C4 Cstar Θc B₀d 
       (hAD.trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_max_left C4 0) hE2)))
     calc Cc * (a' * B₀d * (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B +
           (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
-            (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹).toReal)
+            (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹).toReal)
         ≤ Cc * (C₁ * E ^ (2 * δ) + max C4 0 * E ^ (2 * δ)) :=
           mul_le_mul_of_nonneg_left (add_le_add h1 h2) hCc
       _ = Cc * (C₁ + max C4 0) * E ^ (2 * δ) := by ring
@@ -726,9 +726,9 @@ def approxForce (α q : ℝ) (Λ m : ℕ) (φs : ℝ → Vec 2 → ℝ) (hφs : 
     (Vn : ℤ → ℕ → ℕ → ℕ → ℝ → Vec 2 → Vec 2 → Fin 2 → ∀ i, h i) (n : ℕ)
     (b : ℝ → Vec 2 → Vec 2) (Dl : ℕ)
     (AD : ∀ d : Finset.Icc 2 Dl, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 Dl), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) {K : ℕ} (W : ∀ v, ℝ → TorusHk K (h v))
     (aRep : ℝ → Vec 2 → ∀ i, h i) (v : ι) (s : ℝ) (x : Vec 2) : h v :=

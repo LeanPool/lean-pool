@@ -1323,7 +1323,7 @@ private theorem unweightedTorusFundamental_measurePreserving (n : ℕ) :
 private theorem angularFundamentalEquiv_symm_apply {n : ℕ}
     (t : angularFundamentalCell n) :
     (angularFundamentalEquiv n).symm t =
-      (fun i : Fin n => (t.1 i : UnitAddCircle)) := by
+      (fun i : Fin n => (t.val i : UnitAddCircle)) := by
   rfl
 
 private theorem coverRepresentative_fundamentalCell {n : ℕ}
@@ -1333,7 +1333,7 @@ private theorem coverRepresentative_fundamentalCell {n : ℕ}
     JointHolomorphicLaurentFourierCompatibility.coverRepresentative
       F x ((angularFundamentalEquiv n).symm t) =
       F (JointHolomorphicLaurentFourierCompatibility.logarithmicPoint
-        x t.1) := by
+        x t.val) := by
   rw [angularFundamentalEquiv_symm_apply]
   apply JointHolomorphicLaurentFourierCompatibility.coverRepresentative_coe
   intro i hi
@@ -1530,8 +1530,8 @@ private theorem angularCoverProjection_measurePreserving {n : ℕ}
     intro i
     exact AddCircle.measurable_mk'.comp (measurable_pi_apply i)
   refine ⟨hp, ?_⟩
-  rw [← map_comap_subtype_coe hb (volume : Measure (Space n)),
-    Measure.map_map hp measurable_subtype_coe]
+  rw [← map_comap_subtypeVal hb (volume : Measure (Space n)),
+    Measure.map_map hp measurable_subtypeVal]
   change
     Measure.map
       (UnitAddTorus.measurableEquivPiIoc b).symm
@@ -1948,12 +1948,12 @@ private theorem angularCoverProjection_fundamentalRepresentative
     {n : ℕ} (t : Space n) :
     angularCoverProjection n
       (fun i : Fin n =>
-        (AddCircle.equivIoc 1 0 ((t i : ℝ) : UnitAddCircle)).1) =
+        (AddCircle.equivIoc 1 0 ((t i : ℝ) : UnitAddCircle)).val) =
       angularCoverProjection n t := by
   funext i
   change
     (((AddCircle.equivIoc 1 0
-      ((t i : ℝ) : UnitAddCircle)).1 : ℝ) : UnitAddCircle) =
+      ((t i : ℝ) : UnitAddCircle)).val : ℝ) : UnitAddCircle) =
       (t i : UnitAddCircle)
   exact (AddCircle.equivIoc 1 0).symm_apply_apply
     ((t i : ℝ) : UnitAddCircle)
@@ -1968,7 +1968,7 @@ private theorem periodic_torusScalarRepresentative_logarithmicPoint {n : ℕ}
       F (JointHolomorphicLaurentFourierCompatibility.logarithmicPoint
         x t) := by
   let u : Space n := fun i =>
-    (AddCircle.equivIoc 1 0 ((t i : ℝ) : UnitAddCircle)).1
+    (AddCircle.equivIoc 1 0 ((t i : ℝ) : UnitAddCircle)).val
   obtain ⟨q, hq⟩ := exists_integer_translate_of_angularCoverProjection_eq
     (angularCoverProjection_fundamentalRepresentative t)
   change
@@ -7415,7 +7415,7 @@ private theorem sourceTorusBarPartial_complexSourceCoverRadialCutoff
       (fun i : Fin n =>
         (p.1 i : ℂ) / 2 +
           (2 * (Real.pi : ℂ) * Complex.I) *
-            ((AddCircle.equivIoc 1 0 (p.2 i)).1 : ℂ))
+            ((AddCircle.equivIoc 1 0 (p.2 i)).val : ℂ))
       j = _
   rw [barPartialCoordinate_complexSourceCoverRadialCutoff]
   have hrad :
@@ -7423,7 +7423,7 @@ private theorem sourceTorusBarPartial_complexSourceCoverRadialCutoff
         (fun i : Fin n =>
           (p.1 i : ℂ) / 2 +
             (2 * (Real.pi : ℂ) * Complex.I) *
-              ((AddCircle.equivIoc 1 0 (p.2 i)).1 : ℂ)) =
+              ((AddCircle.equivIoc 1 0 (p.2 i)).val : ℂ)) =
         p.1 := by
     funext i
     simp only [sourceCoverRadialLinear_apply, Complex.add_re, Complex.div_ofNat_re,

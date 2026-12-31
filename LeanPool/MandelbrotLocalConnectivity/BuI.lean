@@ -181,7 +181,7 @@ abbrev I₁ (n : ℕ → ℕ) (N : ℕ) := {i : ℕ // i < n N ∧ i % n N ≠ 1
 abbrev I₂ {q : ℕ} (k : ZMod q) := {j : ZMod q // j ≠ k}
 
 instance (n : ℕ → ℕ) (N : ℕ) : Finite (I₁ n N) :=
-  Finite.of_injective (fun i => (⟨i.1, i.2.1⟩ : Fin (n N))) fun i j h =>
+  Finite.of_injective (fun i => (⟨i.val, i.property.1⟩ : Fin (n N))) fun i j h =>
     Subtype.ext (by simpa using h)
 
 section data
@@ -191,13 +191,13 @@ def a₁ (i : I₁ n N) : Set ℂ := Bsh c (n N) (n (N + 1)) i
 /-- The cusp of the first-level bush. -/
 def z₁ (i : I₁ n N) : ℂ := cu c (n (N + 1)) (y (N + 1)) i
 /-- The angle of the slit ray landing at the first-level cusp. -/
-def f₁ (i : I₁ n N) : ℝ := 2 ^ (i.1 + (n (N + 1) - 1)) * t (N + 1)
+def f₁ (i : I₁ n N) : ℝ := 2 ^ (i.val + (n (N + 1) - 1)) * t (N + 1)
 /-- The next-level bush corresponding to an excluded hole. -/
-def a₂ {q : ℕ} {k : ZMod q} (j : I₂ k) : Set ℂ := Yp c (n N) (n (N + 1)) (n (N + 2)) 1 j.1
+def a₂ {q : ℕ} {k : ZMod q} (j : I₂ k) : Set ℂ := Yp c (n N) (n (N + 1)) (n (N + 2)) 1 j.val
 /-- The cusp of the bush at the excluded hole. -/
-def z₂ {q : ℕ} {k : ZMod q} (j : I₂ k) : ℂ := cu c (n (N + 2)) (y (N + 2)) (kap (n N) 1 j.1)
+def z₂ {q : ℕ} {k : ZMod q} (j : I₂ k) : ℂ := cu c (n (N + 2)) (y (N + 2)) (kap (n N) 1 j.val)
 /-- The angle of the slit ray landing at the next-level cusp. -/
-def f₂ {q : ℕ} {k : ZMod q} (j : I₂ k) : ℝ := 2 ^ (kap (n N) 1 j.1 + (n (N + 2) - 1)) * t (N + 2)
+def f₂ {q : ℕ} {k : ZMod q} (j : I₂ k) : ℝ := 2 ^ (kap (n N) 1 j.val + (n (N + 2) - 1)) * t (N + 2)
 end data
 
 lemma lit_fill {N : ℕ} (C : Chain c N n t t' ρ y) {z : ℂ} (hz : z ∈ Lit c (n N)) : z ∈ fill c := by
@@ -232,10 +232,10 @@ lemma slt₁ : SltD c (a₁ c n N) (z₁ c n N y) (f₁ n N t) :=
   obtain ⟨y', K, S⟩ := exists_nst C
   have L := S.lv (N + 1) (by omega) (by omega)
   exact
-    ⟨L.dyn, fun i => (bsh_c C' i.1).cpt, fun i => (bsh_c C' i.1).conn.isPreconnected,
-      fun i => cu_mem C' i.1, fun i =>
+    ⟨L.dyn, fun i => (bsh_c C' i.val).cpt, fun i => (bsh_c C' i.val).conn.isPreconnected,
+      fun i => cu_mem C' i.val, fun i =>
       by
-      have := L.ld_u (i.1 + (n (N + 1) - 1))
+      have := L.ld_u (i.val + (n (N + 1) - 1))
       rwa [Function.iterate_add_apply] at this⟩
 
 variable {q : ℕ} [NeZero q] (hq : n (N + 1) = n N * q)
@@ -256,7 +256,7 @@ lemma slt₂ (k : ZMod q) :
   · exact H.mem i
   · exact cu_mem C _
   · exact H.land i
-  · have := L.ld_u (kap (n N) 1 j.1 + (n (N + 2) - 1))
+  · have := L.ld_u (kap (n N) 1 j.val + (n (N + 2) - 1))
     rwa [Function.iterate_add_apply] at this
 
 omit C in
@@ -339,7 +339,7 @@ lemma x_off {z : ℂ} (hz : z ∈ Bsh c (n N) (n (N + 1)) 1) :
     z ∉ SltR c (a₁ c n N) (z₁ c n N y) (f₁ n N t) :=
   by
   have C' : Chain c (N + 1) n t t' ρ y := pred' C (by omega)
-  exact (slt₁ C).off (bsh_fill C 1 hz) fun i h => i.2.2 ((bsh_mem C' h).1 hz)
+  exact (slt₁ C).off (bsh_fill C 1 hz) fun i h => i.property.2 ((bsh_mem C' h).1 hz)
 
 include hq in
 /-- the petal `k` avoids the second set -/
@@ -352,8 +352,8 @@ lemma q_off {k : ZMod q} {z : ℂ} (hz : z ∈ Qp c (n N) (n (N + 1)) 1 k) :
   refine (slt₂ C k).off (bsh_fill C 1 hz1) ?_
   rintro (i | j) h
   · exact x_off C hz1 (Or.inr (mem_iUnion.2 ⟨i, Or.inl h⟩))
-  · have h2 := yp_sub (N := N + 1) C (by omega) (i := 1) j.1 h
-    have h3 := qp_meet (N := N + 1) C (by omega) hq (i := 1) (Ne.symm j.2) ⟨hz, h2⟩
+  · have h2 := yp_sub (N := N + 1) C (by omega) (i := 1) j.val h
+    have h3 := qp_meet (N := N + 1) C (by omega) hq (i := 1) (Ne.symm j.property) ⟨hz, h2⟩
     have h4 : z = cu c (n (N + 1)) (y (N + 1)) 1 := h3
     exact cu_off C (by omega) 1 (h4 ▸ yp_lit C _ h)
 

@@ -181,7 +181,7 @@ end
 private theorem start_pow (v : FinPlace K) :
     exp (start v) ^ (2 * eK) = Fintype.card (Res v) := by
   have he : 0 < eK := Module.finrank_pos
-  rw [← exp_nat_mul, Nat.cast_mul, Nat.cast_ofNat, start, mul_div_cancel₀ _ (by positivity),
+  rw [← exp_natCast_mul, Nat.cast_mul, Nat.cast_ofNat, start, mul_div_cancel₀ _ (by positivity),
     exp_log (by positivity)]
 
 private theorem choose_prime {D : ℕ} (hD : 0 < D) {P : ℝ → Prop}
@@ -326,9 +326,9 @@ private theorem exists_candidates {D : ℕ} (hD : 0 < D) {B L ε : ℝ} (hB : 0 
     exact ⟨{ X := S
              vec := Function.Embedding.subtype _
              size := by rw [Fintype.card_coe, ← start_pow]; exact hS.le
-             small := fun x => hsmall _ x.2
-             bound := fun x => (power_bound hB (hsmall _ x.2)).trans
-               ((add_le_add_left (hms _ x.2) _).trans he) }⟩
+             small := fun x => hsmall _ x.property
+             bound := fun x => (power_bound hB (hsmall _ x.property)).trans
+               ((add_le_add_left (hms _ x.property) _).trans he) }⟩
 
 section
 variable {v : FinPlace K} {B L W C : ℝ} {d : ℕ}
@@ -502,7 +502,7 @@ public theorem exists_shapes (hD : 0 < D) {B ε : ℝ} (hB : 0 ≤ B) (hε : 0 <
   refine ⟨fun i j σ => le_max_of_le_left (hM i j σ),
     fun x i σ => le_max_of_le_right (hsmall x i σ),
     hp.trans ((mul_le_mul_of_nonneg_right hLe (sq_nonneg _)).trans_eq ?_)⟩
-  rw [← exp_add, ← exp_nat_mul, ← exp_nat_mul, ← exp_add]
+  rw [← exp_add, ← exp_natCast_mul, ← exp_natCast_mul, ← exp_add]
   congr 1
   push_cast
   ring

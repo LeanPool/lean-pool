@@ -45,7 +45,7 @@ def finitePositiveGlobalTail
 def finitePositiveGlobalTailMaximal
     (ell₀ topScale : ℤ) (depths : Finset ℕ) (f : ℝ → ℂ) (x : ℝ) : ℝ≥0∞ :=
   ⨆ ell : {ell : ℤ // ell₀ ≤ ell},
-    ‖finitePositiveGlobalTail topScale depths f ell.1 x‖ₑ
+    ‖finitePositiveGlobalTail topScale depths f ell.val x‖ₑ
 
 -- Elaborating the parameterized product-kernel integral needs additional reduction budget.
 theorem measurable_finitePositiveGlobalTail
@@ -85,7 +85,7 @@ theorem measurable_finitePositiveGlobalTailMaximal
     (hf : Measurable f) :
     Measurable (finitePositiveGlobalTailMaximal ell₀ topScale depths f) :=
   Measurable.iSup fun ell ↦
-    (measurable_finitePositiveGlobalTail topScale depths hf ell.1).eNorm
+    (measurable_finitePositiveGlobalTail topScale depths hf ell.val).eNorm
 
 /-- One concrete set of three shifted families simultaneously controls every
 cutoff in the finite global maximal operator, and every family lies in its
@@ -110,14 +110,14 @@ theorem exists_threeShiftForests_globalTailMaximal
   apply iSup_le
   intro ell
   unfold finitePositiveGlobalTail
-  rw [← hsum ell.1 x]
+  rw [← hsum ell.val x]
   apply (eNorm_sum_le _ _).trans
   apply Finset.sum_le_sum
   intro shift hshift
   exact le_iSup
     (fun q : {q : ℤ // ell₀ ≤ q} ↦
       ‖localizedTailAction (finiteShiftGridScale topScale shift)
-        (finiteOneShiftMultiscaleFamily topScale depths E shift) f q.1 x‖ₑ)
+        (finiteOneShiftMultiscaleFamily topScale depths E shift) f q.val x‖ₑ)
     ell
 
 

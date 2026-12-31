@@ -85,7 +85,7 @@ theorem exists_native_vertical_translate_frame (s : ℕ) :
   have hInv (x : D.Space) : ∀ i,
       |(D.basis.baseChange ℝ).repr (r x)⁻¹.coord i| ≤ Real.exp ((p + 1 + a) ^ a) := by
     intro i
-    simpa only [coord_inv, map_neg, Finsupp.neg_apply, abs_neg] using hr x i
+    simpa only [coord_inv, map_neg, neg_apply, abs_neg] using hr x i
   let ε := Real.exp (-q)
   have hε : 0 < ε := Real.exp_pos _
   have hεinv : 1 / ε ≤ Real.exp q := by

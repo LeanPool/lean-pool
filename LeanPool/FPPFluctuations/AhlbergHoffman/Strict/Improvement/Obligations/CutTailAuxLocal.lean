@@ -49,7 +49,8 @@ def Agree (π : RoadPair P g n) (c : RoadCopy Λ) (w w' : World π.U Λ) : Prop 
 
 /-- Every edge occurrence of the walk of the copy lies in its strip (`prepare_tracking`). -/
 def OccIn (π : RoadPair P g n) (c : RoadCopy Λ) (w : World π.U Λ) : Prop :=
-  ∀ i : ℤ, (⟨s((copyWalk π c w).1.1 i, (copyWalk π c w).1.1 (i + 1)), (copyWalk π c w).2.1 i⟩ :
+  ∀ i : ℤ, (⟨s((copyWalk π c w).val.1 i, (copyWalk π c w).val.1 (i + 1)),
+      (copyWalk π c w).property.1 i⟩ :
   Edge) ∈
     copyStrip g n c
 

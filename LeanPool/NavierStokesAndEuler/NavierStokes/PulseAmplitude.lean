@@ -266,7 +266,7 @@ theorem holdScale_lower (c : Parameters) (i : Fin 2) :
     calc
       _ = Real.sqrt 2 * Real.exp (3 * c.holdStart / 2) *
           (c.P * Real.exp (-c.holdStart)) ^ 2 := by
-        rw [mul_pow, ← Real.exp_nat_mul]
+        rw [mul_pow, ← Real.exp_natCast_mul]
         have hex : Real.exp (3 * c.holdStart / 2) * Real.exp (2 * -c.holdStart) =
             Real.exp (-(Real.exp c.m + 12) / 2) := by
           rw [← Real.exp_add]
@@ -289,7 +289,7 @@ theorem momentScale_split (c : Parameters) (i : Fin 2) :
       _ = (Real.exp c.holdStart * holdAmplitude c) *
           (Real.exp c.wait * Real.exp (-(1 / 2 + c.lam) * c.wait)) := by ring_nf
       _ = _ := by rw [he]; congr 2 ; ring
-  · rw [mul_pow, ← Real.exp_nat_mul]
+  · rw [mul_pow, ← Real.exp_natCast_mul]
     have he : Real.exp (3 * (c.holdStart + c.wait) / 2) *
         Real.exp (2 * (-(1 / 2 + c.lam) * c.wait)) =
         Real.exp (3 * c.holdStart / 2) *
@@ -304,7 +304,7 @@ theorem momentScale_split (c : Parameters) (i : Fin 2) :
 theorem exp_log_inverse_nat {lam : ℝ} (hlam : 0 < lam) (n : ℕ) :
     Real.exp (-(n : ℝ) * Real.log (1 / lam)) = lam ^ n := by
   rw [one_div, Real.log_inv]
-  rw [neg_mul_neg, Real.exp_nat_mul, Real.exp_log hlam]
+  rw [neg_mul_neg, Real.exp_natCast_mul, Real.exp_log hlam]
 
 theorem wait_decay (c : Parameters) (hwait : c.wait = 60 * Real.log (1 / c.lam))
     (hsmall : c.lam ≤ 1 / 120) (i : Fin 2) :
@@ -986,7 +986,7 @@ theorem inverse_square_exp_absorption {lam : ℝ} (hlam : 0 < lam) :
   have hex : 1 / (8 * lam) ≤ Real.exp (1 / (8 * lam)) := by
     linarith only [Real.add_one_le_exp (1 / (8 * lam))]
   have hsq := pow_le_pow_left₀ ht hex 2
-  rw [← Real.exp_nat_mul] at hsq
+  rw [← Real.exp_natCast_mul] at hsq
   have hfac : 1 / lam ^ 2 ≤ 64 * Real.exp (1 / (4 * lam)) := by
     apply (div_le_iff₀ (sq_pos_of_pos hlam)).mpr
     have ht' : (1 / (8 * lam)) ^ 2 = 1 / (64 * lam ^ 2) := by ring
@@ -1784,7 +1784,7 @@ private theorem exp_neg_ten_le : Real.exp (-10 : ℝ) ≤ 1 / 1024 := by
   have hp : (1024 : ℝ) ≤ Real.exp 10 := calc
     (1024 : ℝ) = 2 ^ 10 := by norm_num
     _ ≤ (Real.exp 1) ^ 10 := pow_le_pow_left₀ (by norm_num) he 10
-    _ = Real.exp 10 := by rw [← Real.exp_nat_mul]; norm_num
+    _ = Real.exp 10 := by rw [← Real.exp_natCast_mul]; norm_num
   rw [Real.exp_neg]
   simpa only [one_div] using one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 1024) hp
 

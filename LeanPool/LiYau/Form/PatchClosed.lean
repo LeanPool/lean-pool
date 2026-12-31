@@ -47,7 +47,7 @@ theorem patch_lower (o : IsOpen U) (hf : ∀ n, D.LocalDomain U (v n)) (p : 0 �
   apply iSup_le
   intro n
   obtain ⟨V,_,s,_,_,e⟩ := h.patch_limit d o hf p b l r i
-    ((isCompact_compactCovering U n).image continuous_subtype_val)
+    ((isCompact_compactCovering U n).image continuous_subtypeVal)
     (show K n ⊆ U from fun _ ⟨x,_,he⟩ => he ▸ x.property)
   exact (lintegral_mono_set s).trans e
 

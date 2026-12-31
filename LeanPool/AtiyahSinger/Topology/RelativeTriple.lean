@@ -165,10 +165,10 @@ theorem RelativeTriple.exists_pullback (a : RelativeTriple E F A) (f : C(Y, X)) 
   /- Pull the boundary isomorphism back along the induced map from the inverse
   image of A into A. Identify the iterated pullbacks by their vector-preserving
   comparisons. Their induced topologies give continuity in both directions. -/
-  let i : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
-  let j : C(f ⁻¹' A, Y) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
+  let j : C(f ⁻¹' A, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   let q : C(f ⁻¹' A, A) :=
-    ⟨fun y ↦ ⟨f y, y.property⟩, (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    ⟨fun y ↦ ⟨f y, y.property⟩, (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   -- Both routes to X have the same original fiber; compare their iterated pullbacks.
   let u : Iso (Restrict ((f : Y → X) *ᵖ E) (f ⁻¹' A))
       ((q : f ⁻¹' A → A) *ᵖ (Restrict E A)) :=
@@ -464,7 +464,7 @@ theorem exists_lift_restriction_homotopy (A : Set X) (hA : IsClosed A)
   have h₀ (x : X) (v : Fin p.size → ℂ) :
       (ContinuousMap.evalAlgHom ℂ ℂ x).toRingHom.mapMatrix u₀.val *ᵥ v =
         extendFiber x (e.linearEquiv x) v := (hu₀ x v).trans (hU₀ x v)
-  let j : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let j : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let q : C(I × A, A) := ⟨Prod.snd, continuous_snd⟩
   let J := pullbackCompIso (E := E) j q
   let D : Iso (((j.comp q : C(I × A, X)) : I × A → X) *ᵖ E)
@@ -660,7 +660,7 @@ theorem RelativeTriple.absoluteClass_eq_of_isIsomorphic
 theorem RelativeTriple.absoluteClass_restrict [IsFiniteRank F]
     (A : Set X) (hA : IsClosed A) (a : RelativeTriple E F A) :
     letI := hA.isClosedEmbedding_subtypeVal.compactSpace
-    complexKZeroPullback ⟨(Subtype.val : A → X), continuous_subtype_val⟩ a.absoluteClass = 0 := by
+    complexKZeroPullback ⟨(Subtype.val : A → X), continuous_subtypeVal⟩ a.absoluteClass = 0 := by
   /- Naturality of bundle K classes identifies the restricted difference with
   the difference of the two restricted bundles. The boundary isomorphism makes
   these classes equal, so their difference is zero. This supplies a necessary
@@ -668,7 +668,7 @@ theorem RelativeTriple.absoluteClass_restrict [IsFiniteRank F]
   let : CompactSpace A := hA.isClosedEmbedding_subtypeVal.compactSpace
   let : IsFiniteRank (Restrict E A) := isFiniteRank_restrict A
   let : IsFiniteRank (Restrict F A) := isFiniteRank_restrict A
-  let i : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   -- Naturality identifies the restriction with the actual two boundary bundles.
   change complexKZeroPullback i (kZeroClass E - kZeroClass F) = 0
   rw [map_sub, ← kZeroClass_pullback i, ← kZeroClass_pullback i]

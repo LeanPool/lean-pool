@@ -49,7 +49,8 @@ lemma mem_span_fixed {G Γ A V R} [Group G] [Group Γ] [L : Field A] [AddCommGro
     (fun q : _ ⧸ U.comap j ↦ (MulDistribMulAction.toMonoidHom A (j q.out)).domRestrict
     (FixedPoints.submonoid U A)) fun q r e ↦ Quotient.out_equiv_out.1 (QuotientGroup.leftRel_apply.2
     (h' (by simpa [mul_smul, inv_smul_eq_iff] using! congr($e ·).symm))))).ge ⟨⟩,
-  (QuotientGroup.mk_out_eq_mul (U.comap j) 1).rec (by aesop)⟩
+  have ⟨b, e⟩ := QuotientGroup.mk_out_eq_mul (U.comap j) 1
+  by simpa using (congrArg (τ · y) e).trans (h _ (by simpa using Subgroup.mem_comap.1 b.property))⟩
 
 /-- For a ring homomorphism f: K → R that need not preserve 1, the homomorphism of unit groups x
 ↦ 1 + f(x − 1). -/
@@ -58,7 +59,7 @@ lemma mem_span_fixed {G Γ A V R} [Group G] [Group Γ] [L : Field A] [AddCommGro
 
 /-- If a set s spans K^n over a field K, some invertible n×n matrix has all its columns in s. -/
 lemma exists_GL_col_mem_of_span {K n} [Field K] [Fintype n] s (h : ⊤ ≤ Submodule.span K s) :
-  ∃ U : GL n K, ∀ i, U.1.col i ∈ s := ⟨(Matrix.linearIndependent_col_iff_isUnit.1
+  ∃ U : GL n K, ∀ i, U.val.col i ∈ s := ⟨(Matrix.linearIndependent_col_iff_isUnit.1
   ((Module.Basis.linearIndependent _).comp _ ((Pi.basisFun ..).indexEquiv
   (Module.Basis.ofSpan h)).injective)).unit, fun _ ↦ Module.Basis.ofSpan_subset h ⟨_, rfl⟩⟩
 

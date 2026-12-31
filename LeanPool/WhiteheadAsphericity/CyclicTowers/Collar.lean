@@ -104,7 +104,7 @@ def radius (x : X) : ℝ := a.coordinate (a.representative x)
 
 theorem coordinate_continuous : Continuous a.coordinate := by
   apply Continuous.sumElim continuous_const
-  exact continuous_sigma (fun _ => continuous_norm.comp continuous_subtype_val)
+  exact continuous_sigma (fun _ => continuous_norm.comp continuous_subtypeVal)
 
 theorem radius_continuous : Continuous a.radius := by
   apply a.quotient.continuous_iff.mpr
@@ -185,7 +185,7 @@ def topAttachmentQuotient (m : ℕ) :
 
 theorem topAttachmentQuotient_continuous (m : ℕ) :
     Continuous (topAttachmentQuotient (X := X) m) :=
-  continuous_subtype_val.sumElim (continuous_sigma (fun i => (characteristic i).continuous))
+  continuous_subtypeVal.sumElim (continuous_sigma (fun i => (characteristic i).continuous))
 
 theorem topAttachmentQuotient_surjective (m : ℕ)
     (hd : ∀ k, m < k → IsEmpty (Cell (X := X) k)) :
@@ -318,8 +318,8 @@ theorem radialDisk_continuous : Continuous (fun p : I × PuncturedDisk n => radi
   change Continuous (fun p : I × PuncturedDisk n =>
     ((1-p.1.val) + p.1.val / ‖p.2.val.val‖) • p.2.val.val)
   have hz : Continuous (fun p : I × PuncturedDisk n => p.2.val.val) := by fun_prop
-  exact ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).add
-    ((continuous_subtype_val.comp continuous_fst).div (continuous_norm.comp hz)
+  exact ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).add
+    ((continuous_subtypeVal.comp continuous_fst).div (continuous_norm.comp hz)
       (fun p => ne_of_gt p.2.property))).smul hz
 
 end EilenbergGanea.CWCollar
@@ -344,12 +344,12 @@ def outerQ : a.OuterRep → a.outer := fun p => ⟨a.q (a.outerIn p),by
   | inr p => exact p.2.property⟩
 
 theorem outerIn_continuous : Continuous a.outerIn :=
-  continuous_id.sumMap (continuous_sigma fun _ => continuous_sigmaMk.comp continuous_subtype_val)
+  continuous_id.sumMap (continuous_sigma fun _ => continuous_sigmaMk.comp continuous_subtypeVal)
 
 theorem outerIn_openMap : IsOpenMap a.outerIn := by
   have ho : IsOpen {z : Disk n | 0 < ‖z.val‖} :=
-    isOpen_lt continuous_const (continuous_norm.comp continuous_subtype_val)
-  have hv : IsOpenMap (fun z : PuncturedDisk n => z.val) := ho.isOpenMap_subtype_val
+    isOpen_lt continuous_const (continuous_norm.comp continuous_subtypeVal)
+  have hv : IsOpenMap (fun z : PuncturedDisk n => z.val) := ho.isOpenMap_subtypeVal
   exact IsOpenMap.id.sumMap (isOpenMap_sigma.mpr fun _ => isOpenMap_sigmaMk.comp hv)
 
 theorem outerQ_continuous : Continuous a.outerQ :=
@@ -399,7 +399,7 @@ theorem outerQ_quotient : IsQuotientMap a.outerQ := by
         exact hx
     have ho : IsOpen ((Subtype.val : a.outer → X) '' A) :=
       a.quotient.isOpen_preimage.mp (he ▸ a.outerIn_openMap _ hA)
-    have := ho.preimage (continuous_subtype_val (p := fun x => x ∈ a.outer))
+    have := ho.preimage (continuous_subtypeVal (p := fun x => x ∈ a.outer))
     simpa only [Set.preimage_image_eq _ Subtype.val_injective] using this
   · intro hA
     exact hA.preimage a.outerQ_continuous
@@ -536,12 +536,12 @@ theorem flow_one_lower (x : a.outer) : (a.flow (x,1)).val ∈ a.lower :=
 
 /-- The inclusion of the lower subset into the outer region. -/
 def sectionMap : C(a.lower,a.outer) :=
-  ⟨fun x => ⟨x.val,a.lower_subset_outer x.property⟩,continuous_subtype_val.subtype_mk _⟩
+  ⟨fun x => ⟨x.val,a.lower_subset_outer x.property⟩,continuous_subtypeVal.subtype_mk _⟩
 
 /-- The endpoint of the radial flow with codomain restricted to the lower subset. -/
 def retractMap : C(a.outer,a.lower) :=
   ⟨fun x => ⟨(a.flow (x,1)).val,a.flow_one_lower x⟩,
-    (continuous_subtype_val.comp (a.flow_continuous.comp (continuous_id.prodMk
+    (continuous_subtypeVal.comp (a.flow_continuous.comp (continuous_id.prodMk
       continuous_const))).subtype_mk _⟩
 
 @[simp] theorem flow_section (x : a.lower) (t : I) : a.flow (a.sectionMap x,t) = a.sectionMap x
@@ -595,12 +595,12 @@ def innerQ : (Σ _ : J, OpenDisk n) → a.inner := fun p => ⟨a.q (a.innerIn p)
   exact p.2.property⟩
 
 theorem innerIn_continuous : Continuous a.innerIn :=
-  continuous_inr.comp (continuous_sigma fun _ => continuous_sigmaMk.comp continuous_subtype_val)
+  continuous_inr.comp (continuous_sigma fun _ => continuous_sigmaMk.comp continuous_subtypeVal)
 
 theorem innerIn_openMap : IsOpenMap a.innerIn :=
   isOpenMap_inr.comp (isOpenMap_sigma.mpr (fun _ => isOpenMap_sigmaMk.comp
-    ((isOpen_lt (continuous_norm.comp continuous_subtype_val)
-      continuous_const).isOpenMap_subtype_val)))
+    ((isOpen_lt (continuous_norm.comp continuous_subtypeVal)
+      continuous_const).isOpenMap_subtypeVal)))
 
 theorem innerQ_continuous : Continuous a.innerQ :=
   (a.quotient.continuous.comp a.innerIn_continuous).subtype_mk _
@@ -664,8 +664,8 @@ def openDiskBallHomeomorph (n : ℕ) : OpenDisk n ≃ₜ ball (0 : Fin n → ℝ
     [mem_ball,dist_zero_right] using z.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
 
 end EilenbergGanea.CWCollar
 end

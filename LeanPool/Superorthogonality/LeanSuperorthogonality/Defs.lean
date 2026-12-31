@@ -64,12 +64,12 @@ abbrev Q (a : Fin k → ι → ℂ) := ∑' j : Fin k → ι,
   indicator (allDistinctSet k) (fun j ↦ ∏ i, a i (j i)) j
 
 /-- Auxiliary quantity A from the pointwise estimate -/
-abbrev A (hk : 2 ≤ k) (a : Fin k → ι → ℂ) := ENNReal.ofReal <|
-  (Finset.univ.image fun i ↦ ‖s (a i)‖).max' ⟨‖s (a ⟨0, zero_lt_of_lt hk⟩)‖, by simp⟩
+abbrev A (_hk : 2 ≤ k) (a : Fin k → ι → ℂ) :=
+  (Finset.univ.image fun i ↦ ‖s (a i)‖ₑ).sup id
 
 /-- Auxiliary quantity B from the pointwise estimate -/
-abbrev B (hk : 2 ≤ k) (a : Fin k → ι → ℂ) := (Finset.univ.image
-  fun i ↦ eLpNorm (a i) 2).max' ⟨eLpNorm (a ⟨0, zero_lt_of_lt hk⟩) 2, by simp⟩
+abbrev B (_hk : 2 ≤ k) (a : Fin k → ι → ℂ) := (Finset.univ.image
+  fun i ↦ eLpNorm (a i) 2).sup id
 
 end PointwiseEstimate
 

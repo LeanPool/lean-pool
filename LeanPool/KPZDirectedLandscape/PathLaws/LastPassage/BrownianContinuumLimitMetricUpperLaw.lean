@@ -80,11 +80,11 @@ theorem brownian_compact_upper_event_isClosed
   have hl : Continuous (fun a : C(X, ℝ) × Set.Icc (-R) R =>
       a.1 ⟨![x, a.2.val, t, u], htu⟩) :=
     continuous_eval.comp (continuous_fst.prodMk
-      ((continuous_left_seam_curve x t u htu).comp (continuous_subtype_val.comp continuous_snd)))
+      ((continuous_left_seam_curve x t u htu).comp (continuous_subtypeVal.comp continuous_snd)))
   have hr : Continuous (fun a : C(X, ℝ) × Set.Icc (-R) R =>
       a.1 ⟨![a.2.val, y, u, s], hus⟩) :=
     continuous_eval.comp (continuous_fst.prodMk
-      ((continuous_right_seam_curve y u s hus).comp (continuous_subtype_val.comp continuous_snd)))
+      ((continuous_right_seam_curve y u s hus).comp (continuous_subtypeVal.comp continuous_snd)))
   let D : Set (C(X, ℝ) × Set.Icc (-R) R) := {a |
     a.1 ⟨![x, y, t, s], htu.trans hus⟩ ≤
       a.1 ⟨![x, a.2.val, t, u], htu⟩ + a.1 ⟨![a.2.val, y, u, s], hus⟩ + ε}

@@ -31,8 +31,8 @@ abbrev WindowFrequency := Fin 4 → ℤ
 
 /-- Shift a complex window Fourier mode to physical coordinates. -/
 def windowFourierModeShift (a b : ℝ) (k : WindowFrequency) (z : SpaceTime) : ℂ :=
-  fourier (k 0) (((b - a)⁻¹ * (z.1 - a) : ℝ) : UnitAddCircle) *
-    ∏ i : Fin 3, fourier (k i.succ) (z.2 i)
+  AddCircle.fourier (k 0) (((b - a)⁻¹ * (z.1 - a) : ℝ) : UnitAddCircle) *
+    ∏ i : Fin 3, AddCircle.fourier (k i.succ) (z.2 i)
 
 /-- Real part of the shifted complex window Fourier mode. -/
 def windowFourierRealModeShift (a b : ℝ) (k : WindowFrequency) (z : SpaceTime) : ℝ :=
@@ -71,7 +71,7 @@ theorem norm_windowFourierModeShift {a b : ℝ}
     (k : WindowFrequency) (z : SpaceTime) :
     ‖windowFourierModeShift a b k z‖ = 1 := by
   unfold windowFourierModeShift
-  simp only [norm_mul, fourier_apply, Circle.norm_coe, norm_prod]
+  simp only [norm_mul, AddCircle.fourier_apply, Circle.norm_coe, norm_prod]
   simp
 
 private theorem abs_windowFourierRealModeShift_le {a b : ℝ} (_hab : a < b)

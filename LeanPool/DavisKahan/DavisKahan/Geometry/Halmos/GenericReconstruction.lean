@@ -99,11 +99,11 @@ theorem add_mem_genericLeftHalf_iff (m : genericLeftHalf U V)
   constructor
   · intro h
     have hn : (n : H) ∈ genericLeftHalf U V := by
-      have hsub := (genericLeftHalf U V).sub_mem h m.2
+      have hsub := (genericLeftHalf U V).sub_mem h m.property
       simpa using hsub
     have hzero : ⟪(n : H), (n : H)⟫_𝕜 = 0 :=
       (Submodule.mem_orthogonal _ _).mp
-        (genericLeftHalf_le_orthogonal_genericRightHalf U V hn) _ n.2
+        (genericLeftHalf_le_orthogonal_genericRightHalf U V hn) _ n.property
     exact Subtype.ext (inner_self_eq_zero.mp hzero)
   · rintro rfl
     simp
@@ -281,9 +281,9 @@ theorem supGlueAmbient_halves (m : genericLeftHalf U₁ V₁)
       (W m : H₂) + (genericRightTransport U₁ V₁ U₂ V₂ W n : H₂) := by
   rw [map_add,
     supGlueAmbient_apply_of_mem_left
-      (genericLeftHalf_le_orthogonal_genericRightHalf U₁ V₁) _ _ m.2,
+      (genericLeftHalf_le_orthogonal_genericRightHalf U₁ V₁) _ _ m.property,
     supGlueAmbient_apply_of_mem_right
-      (genericLeftHalf_le_orthogonal_genericRightHalf U₁ V₁) _ _ n.2]
+      (genericLeftHalf_le_orthogonal_genericRightHalf U₁ V₁) _ _ n.property]
 
 /-! ## The extension is pair-compatible -/
 
@@ -292,12 +292,12 @@ the `U`-half onto the `U`-half and the `Uᗮ`-half onto the `Uᗮ`-half. -/
 theorem mem_left_genericTransport_iff (y : halmosGenericPart U₁ V₁) :
     ((genericTransport U₁ V₁ U₂ V₂ W y : halmosGenericPart U₂ V₂) : H₂) ∈ U₂ ↔
       (y : H₁) ∈ U₁ := by
-  obtain ⟨m, n, hy⟩ := exists_halves_decomposition U₁ V₁ y.2
+  obtain ⟨m, n, hy⟩ := exists_halves_decomposition U₁ V₁ y.property
   have himg := coe_genericTransport U₁ V₁ U₂ V₂ W y
   rw [hy, supGlueAmbient_halves] at himg
   rw [mem_left_iff_mem_genericLeftHalf U₂ V₂
-      (genericTransport U₁ V₁ U₂ V₂ W y).2,
-    mem_left_iff_mem_genericLeftHalf U₁ V₁ y.2, himg, hy,
+      (genericTransport U₁ V₁ U₂ V₂ W y).property,
+    mem_left_iff_mem_genericLeftHalf U₁ V₁ y.property, himg, hy,
     add_mem_genericLeftHalf_iff, add_mem_genericLeftHalf_iff]
   constructor
   · intro h
@@ -314,7 +314,7 @@ theorem starProjection_right_genericTransport (y : halmosGenericPart U₁ V₁) 
         ((genericTransport U₁ V₁ U₂ V₂ W y : halmosGenericPart U₂ V₂) : H₂) =
       supGlueAmbient W (genericRightTransport U₁ V₁ U₂ V₂ W)
         (V₁.starProjection (y : H₁)) := by
-  obtain ⟨m, n, hy⟩ := exists_halves_decomposition U₁ V₁ y.2
+  obtain ⟨m, n, hy⟩ := exists_halves_decomposition U₁ V₁ y.property
   have himg := coe_genericTransport U₁ V₁ U₂ V₂ W y
   rw [hy, supGlueAmbient_halves] at himg
   rw [himg, hy, map_add, map_add]
@@ -347,7 +347,7 @@ theorem mem_right_genericTransport_iff (y : halmosGenericPart U₁ V₁) :
     ((genericTransport U₁ V₁ U₂ V₂ W y : halmosGenericPart U₂ V₂) : H₂) ∈ V₂ ↔
       (y : H₁) ∈ V₁ := by
   have hgen : V₁.starProjection (y : H₁) ∈ halmosGenericPart U₁ V₁ :=
-    projection_mem_halmosGenericPart_right U₁ V₁ y.2
+    projection_mem_halmosGenericPart_right U₁ V₁ y.property
   constructor
   · intro h
     have hfix : V₂.starProjection

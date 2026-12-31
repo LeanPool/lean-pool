@@ -43,7 +43,7 @@ lemma FramedDisk.nullFrameLoop (a : FramedDisk f V) : HasNullFrameLoop f :=
     ((NullhomotopicIn.join (p := fun t : ℂ => (t, 0))
       ((NullhomotopicIn.to closedUnitDisk_homotopicOn.swap (mem_closedUnitDisk_iff.mpr <| by
         simp)).front
-         (p := Subtype.val) continuous_subtype_val.continuousOn (J := univ) (fun _ _ =>
+         (p := Subtype.val) continuous_subtypeVal.continuousOn (J := univ) (fun _ _ =>
            circle_mem_closedDisk _))
       (by fun_prop) (fun _ w => ⟨w, rfl⟩))) a.localDiffeoAt
 

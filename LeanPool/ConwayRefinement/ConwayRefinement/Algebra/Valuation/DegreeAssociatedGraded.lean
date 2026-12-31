@@ -95,7 +95,7 @@ theorem degree_mul_lt_add_of_le_of_lt {ν : MaxAddDegree R M} {m n : M} {x y : R
 /-- Multiplication by a fixed weakly filtered representative. -/
 def mulFiltrationLE (ν : MaxAddDegree R M) {m n : M}
     (x : ν.filtrationLE m) : ν.filtrationLE n →+ ν.filtrationLE (m + n) where
-  toFun y := ⟨(x : R) * (y : R), degree_mul_le_add x.2 y.2⟩
+  toFun y := ⟨(x : R) * (y : R), degree_mul_le_add x.property y.property⟩
   map_zero' := by ext; exact mul_zero (x : R)
   map_add' y z := by ext; exact mul_add (x : R) (y : R) (z : R)
 
@@ -223,7 +223,7 @@ private theorem lowerFiltration_le_mulRepresentative_ker
     componentMk_eq_zero_iff]
   simpa only [coe_mulFiltrationLE, WithBot.coe_add] using
     degree_mul_lt_add_of_le_of_lt
-      ((mem_filtrationLE_iff ν m x).mp x.2)
+      ((mem_filtrationLE_iff ν m x).mp x.property)
       ((mem_lowerFiltration_iff ν n y).mp hy)
 
 /-- Multiplication by a representative, descended in the right argument. -/
@@ -280,7 +280,7 @@ private theorem lowerFiltration_le_mulLeftRepresentative_ker
     simpa only [coe_mulFiltrationLE, WithBot.coe_add] using
       degree_mul_lt_add_of_lt_of_le
         ((mem_lowerFiltration_iff ν m x).mp hx)
-        ((mem_filtrationLE_iff ν n y).mp y.2)
+        ((mem_filtrationLE_iff ν n y).mp y.property)
 
 /-- Homogeneous multiplication on associated-graded components. -/
 private def componentMulHom (ν : MaxAddDegree R M) {m n : M} :

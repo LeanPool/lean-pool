@@ -179,8 +179,7 @@ theorem exists_finset_pderiv_eq_sum_of_lowDegreePartAlgebraicLE {v' : ι} (hv' :
   have hhα : h < α :=
     (lt_add_of_pos_right _ (pos_iff_ne_zero.mpr (hx.ne_zero v'))).trans_eq hh
   have hΘhom : IsWeightedHomogeneous wt Θ h := by
-    rw [hΘdef]
-    exact S.pderiv_hom hh
+    rw [hΘdef]; exact S.pderiv_hom hh
   obtain ⟨lam',
     hlam'⟩ := NatOrdinal.algebraicLE_iff.mp ((S.lowDegreePartAlgebraicLE_iff v').mp hdiff)
   set τ := NatOrdinal.partGE S.β h + lam' with hτdef
@@ -191,7 +190,7 @@ theorem exists_finset_pderiv_eq_sum_of_lowDegreePartAlgebraicLE {v' : ι} (hv' :
   have habove : ∀ j ∈ S.F.vars, wt v' < wt j →
       pderiv j S.F ∈
         Ideal.span (Set.range fun v : {v // S.ContributesToPartialDerivativeAt v' v} ↦
-          pderiv v.1 S.F) := by
+          pderiv v.val S.F) := by
     intro j hj hlt
     by_cases htop : S.LowDegreePartEq j
     · exact Ideal.subset_span
@@ -202,8 +201,7 @@ theorem exists_finset_pderiv_eq_sum_of_lowDegreePartAlgebraicLE {v' : ι} (hv' :
     have hdj := S.lowDegreePartAlgebraicLE_of_not_proper hj htop hL
     have hcard : (S.F.vars.filter fun v ↦ wt j < wt v).card < n :=
       (ConwayRefinement.card_filter_above_lt wt S.F.vars hj hlt).trans_eq hn
-    obtain ⟨s, C, hs, -, heq⟩ := ih _ hcard j hj rfl hdj
-    rw [heq]
+    obtain ⟨s, C, hs, -, heq⟩ := ih _ hcard j hj rfl hdj; rw [heq]
     refine Ideal.sum_mem _ fun v hv ↦
       Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨⟨v, ?_⟩, rfl⟩)
     obtain ⟨hvF, hvkind⟩ := (S.contributesToPartialDerivativeAt_iff j v).mp (hs v hv)
@@ -213,45 +211,43 @@ theorem exists_finset_pderiv_eq_sum_of_lowDegreePartAlgebraicLE {v' : ι} (hv' :
       componentsGE wt τ (σ.pol hx α
         (translatedTruncLE γ (aeval σ.lift Θ))) ∈
         Ideal.span (Set.range fun v : {v // S.ContributesToPartialDerivativeAt v' v} ↦
-          pderiv v.1 S.F) := by
+          pderiv v.val S.F) := by
     filter_upwards [S.truncation_lt, self_mem_nhdsWithin] with γ hrel hγ
     have hmem := σ.componentsGE_pol_translatedTruncLE_aeval_pderiv_mem hx hσ hinj S.hom
       S.vars_lt S.α₁_le S.α₁_le_α hγ hrel S.remainder_lt v' hτ
-    rw [← hΘdef] at hmem
-    refine Ideal.span_le.mpr ?_ hmem
-    rintro _ ⟨j, rfl⟩
-    exact habove j.1 j.2.1 j.2.2
+    rw [← hΘdef] at hmem; refine Ideal.span_le.mpr ?_ hmem
+    rintro _ ⟨j, rfl⟩; exact habove j.val j.property.1 j.property.2
   have : Finite {v // S.ContributesToPartialDerivativeAt v' v} :=
     S.finite_setOf_contributesToPartialDerivativeAt v'
-  have hcd : ∀ v : {v // S.ContributesToPartialDerivativeAt v' v}, ∃ c, c + wt v.1 = α :=
+  have hcd : ∀ v : {v // S.ContributesToPartialDerivativeAt v' v}, ∃ c, c + wt v.val = α :=
     fun v ↦ exists_add_wt_eq_of_mem_vars S.hom
-      ((S.contributesToPartialDerivativeAt_iff v' v).mp v.2).1
+      ((S.contributesToPartialDerivativeAt_iff v' v).mp v.property).1
   choose cd hcd using hcd
   have hqG : ∀ v : {v // S.ContributesToPartialDerivativeAt v' v},
-      IsWeightedHomogeneous wt (pderiv v.1 S.F) (cd v) :=
+      IsWeightedHomogeneous wt (pderiv v.val S.F) (cd v) :=
     fun v ↦ S.pderiv_hom (hcd v)
   let A : {v // S.ContributesToPartialDerivativeAt v' v} → Prop :=
-    fun v ↦ NatOrdinal.AlgebraicLE (wt v') (wt v.1)
-  have hAiff : ∀ v, A v ↔ NatOrdinal.AlgebraicLE (wt v') (wt v.1) := fun _ ↦ Iff.rfl
+    fun v ↦ NatOrdinal.AlgebraicLE (wt v') (wt v.val)
+  have hAiff : ∀ v, A v ↔ NatOrdinal.AlgebraicLE (wt v') (wt v.val) := fun _ ↦ Iff.rfl
   have : Finite {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v} :=
-    Finite.of_injective (fun v ↦ v.1) Subtype.val_injective
+    Finite.of_injective (fun v ↦ v.val) Subtype.val_injective
   have hbA : ∀ v : {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v},
-      ∃ b, b + wt v' = wt v.1.1 := fun v ↦ by
-    obtain ⟨c, hc⟩ := NatOrdinal.algebraicLE_iff.mp ((hAiff v.1).mp v.2)
+      ∃ b, b + wt v' = wt v.val.val := fun v ↦ by
+    obtain ⟨c, hc⟩ := NatOrdinal.algebraicLE_iff.mp ((hAiff v.val).mp v.property)
     exact ⟨c, by rw [add_comm]; exact hc⟩
   choose b hb using hbA
   have hbc : ∀ v : {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v},
-      b v + cd v.1 = h := by
+      b v + cd v.val = h := by
     intro v
-    have h1 : b v + cd v.1 + wt v' = h + wt v' := by
-      rw [add_right_comm, hb v, add_comm, hcd v.1, hh]
+    have h1 : b v + cd v.val + wt v' = h + wt v' := by
+      rw [add_right_comm, hb v, add_comm, hcd v.val, hh]
     exact add_right_cancel h1
   have hnotA : ∀ v : {v // S.ContributesToPartialDerivativeAt v' v}, ¬ A v →
       ¬ NatOrdinal.AlgebraicLE (cd v) h := by
     intro v hA hce
     obtain ⟨b', hb'⟩ := NatOrdinal.algebraicLE_iff.mp hce
     refine hA ((hAiff v).mpr (NatOrdinal.algebraicLE_iff.mpr ⟨b', ?_⟩))
-    have h1 : cd v + (b' + wt v') = cd v + wt v.1 := by
+    have h1 : cd v + (b' + wt v') = cd v + wt v.val := by
       rw [← add_assoc, hb', hh, hcd v]
     rw [add_comm]
     exact add_left_cancel h1
@@ -259,7 +255,7 @@ theorem exists_finset_pderiv_eq_sum_of_lowDegreePartAlgebraicLE {v' : ι} (hv' :
       componentsGE wt τ (σ.pol hx α
         (translatedTruncLE γ (aeval σ.lift Θ))) ∈
         Ideal.span (Set.range fun v :
-          {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v} ↦ pderiv v.1.1 S.F) := by
+          {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v} ↦ pderiv v.val.val S.F) := by
     filter_upwards [hlocalAbove, self_mem_nhdsWithin] with γ hmem hγ
     refine componentsGE_mem_span_subtype wt hqG (h := h) hmem ?_ A
       (fun v hA e hτe heh ⟨β', hβ'⟩ ↦ ?_)
@@ -268,30 +264,29 @@ theorem exists_finset_pderiv_eq_sum_of_lowDegreePartAlgebraicLE {v' : ι} (hv' :
     · have hce : NatOrdinal.AlgebraicLE (cd v) e :=
         NatOrdinal.algebraicLE_iff.mpr ⟨β', by rw [add_comm]; exact hβ'⟩
       rw [hτdef] at hτe
-      rcases ((S.contributesToPartialDerivativeAt_iff v' v).mp v.2).2 with htop | ⟨hL, -⟩
+      rcases ((S.contributesToPartialDerivativeAt_iff v' v).mp v.property).2 with htop | ⟨hL, -⟩
       · exact S.not_algebraicLE_of_lowDegreePartEq_of_not (hcd v) hlam' htop
           (hnotA v hA) hτe heh hce
       · exact S.not_algebraicLE_of_hasProperLowDegreePartNotAlgebraicLE_of_not
           hx (hcd v) hh hlam' hL (hnotA v hA) hτe heh hce
   have hτh : τ + 1 < h := hτdef ▸ S.τ_add_one_lt hx hh hlam'
   have hwin : ∀ v : {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v},
-      ∀ ε : NatOrdinal, NatOrdinal.leastTerm (cd v.1) = ω^ ε →
+      ∀ ε : NatOrdinal, NatOrdinal.leastTerm (cd v.val) = ω^ ε →
         NatOrdinal.partGE ε h ≤ τ := by
-    intro v ε hε
-    rw [hτdef]
-    obtain ⟨hvF, hvkind⟩ := (S.contributesToPartialDerivativeAt_iff v' v.1).mp v.1.2
+    intro v ε hε; rw [hτdef]
+    obtain ⟨hvF, hvkind⟩ := (S.contributesToPartialDerivativeAt_iff v' v.val).mp v.val.property
     rcases hvkind with htop | ⟨hL, -⟩
-    · exact S.partGE_le_τ_of_lowDegreePartEq hvF (hcd v.1) htop hε h
-    · have hne := S.partLT_cdeg_ne_zero (hcd v.1)
+    · exact S.partGE_le_τ_of_lowDegreePartEq hvF (hcd v.val) htop hε h
+    · have hne := S.partLT_cdeg_ne_zero (hcd v.val)
         ((S.hasProperLowDegreePartNotAlgebraicLE_iff _).mp hL).2.2.1
       rw [NatOrdinal.leastTerm_eq_leastTerm_partLT hne] at hε
-      exact S.partGE_le_τ_of_hasProperLowDegreePartNotAlgebraicLE hx (hcd v.1) hh hlam' hL hε
+      exact S.partGE_le_τ_of_hasProperLowDegreePartNotAlgebraicLE hx (hcd v.val) hh hlam' hL hε
   have hp : ∀ᶠ γ in 𝓝[<] (0 : G), ∃ P : MvPolynomial ι K,
       (∀ d ∈ P.support, Finsupp.weight wt d < α) ∧
       ν (translatedTruncLE γ (aeval σ.lift Θ) - aeval σ.lift P) = ⊥ ∧
       componentsGE wt τ P ∈
         Ideal.span (Set.range fun v :
-          {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v} ↦ pderiv v.1.1 S.F) := by
+          {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v} ↦ pderiv v.val.val S.F) := by
     filter_upwards [hlocal, self_mem_nhdsWithin] with γ hmem hγ
     have hdeg := (σ.hasLowerTruncationDegree_aeval hσ hΘhom).degree_translatedTruncLE_lt hγ
     refine ⟨σ.pol hx α (translatedTruncLE γ (aeval σ.lift Θ)),
@@ -303,56 +298,53 @@ theorem exists_finset_pderiv_eq_sum_of_lowDegreePartAlgebraicLE {v' : ι} (hv' :
     fun β _ ↦ hx.exists_aeval_eq cantorBendixson_gradeZeroScalars β
   have hinj' : ∀ (β : NatOrdinal.{u}) (P : MvPolynomial ι K), β < α →
       IsWeightedHomogeneous wt P β → aeval xg P = 0 → P = 0 := by
-    intro β P hβα
-    exact ((OrdinalGraded.injectiveAt_iff β).mp (hinj β hβα)) P
+    intro β P hβα; exact ((OrdinalGraded.injectiveAt_iff β).mp (hinj β hβα)) P
   cases nonempty_fintype {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v}
   obtain ⟨C, hChom, hΘeq⟩ :=
     exists_eq_sum_mul_of_eventually_componentsGE_mem_of_windows Ubase hUmono hUopen hUconv
       hUbase xg σ.represents ((σ.hasLowerTruncationDegrees_iff).mp hσ) α hgen hinj'
-      (fun v : {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v} ↦ pderiv v.1.1 S.F)
-      (fun v ↦ cd v.1) b (fun v ↦ hqG v.1) τ h hτh hhα
+      (fun v : {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v} ↦ pderiv v.val.val S.F)
+      (fun v ↦ cd v.val) b (fun v ↦ hqG v.val) τ h hτh hhα
       (fun v ↦ S.cdeg_ne_zero
-        ((S.contributesToPartialDerivativeAt_iff v' v.1.1).mp v.1.2).1 (hcd v.1))
+        ((S.contributesToPartialDerivativeAt_iff v' v.val.val).mp v.val.property).1 (hcd v.val))
       hbc hwin hΘhom
       (σ.hasLowerTruncationDegree_aeval hσ hΘhom) hp
   have hCB₀ : ∀ v : {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v},
       pderiv S.B₀ (C v) = 0 := by
     intro v
     have hbg : b v < wt S.B₀ := by
-      have h1 : b v < wt v.1.1 := by
+      have h1 : b v < wt v.val.val := by
         rw [← hb v]
         exact lt_add_of_pos_right _ (pos_iff_ne_zero.mpr (hx.ne_zero v'))
-      exact h1.trans_le (S.max _ ((S.contributesToPartialDerivativeAt_iff v' v.1.1).mp v.1.2).1)
+      exact h1.trans_le
+        (S.max _ ((S.contributesToPartialDerivativeAt_iff v' v.val.val).mp v.val.property).1)
     exact LiftFamily.pderiv_eq_zero_of_degreeLT_le
       ((LiftFamily.degreeLT_iff).mpr
         (fun d hd ↦ (hChom v (b v) (hbc v)) (mem_support_iff.mp hd) ▸ hbg)) le_rfl
   have hindex : Function.Injective
-      (fun v : {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v} ↦ v.1.1) :=
+      (fun v : {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v} ↦ v.val.val) :=
     fun v w hvw ↦ Subtype.ext (Subtype.ext hvw)
   refine ⟨Finset.univ.image
-      (fun v : {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v} ↦ v.1.1),
+      (fun v : {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v} ↦ v.val.val),
     fun i ↦ if hi : ∃ v :
-        {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v}, v.1.1 = i then
+        {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v}, v.val.val = i then
       C (Classical.choose hi) else 0, ?_, ?_, ?_⟩
+  · intro i hi; obtain ⟨v, -, rfl⟩ := Finset.mem_image.mp hi
+    exact v.val.property
   · intro i hi
     obtain ⟨v, -, rfl⟩ := Finset.mem_image.mp hi
-    exact v.1.2
-  · intro i hi
-    obtain ⟨v, -, rfl⟩ := Finset.mem_image.mp hi
-    beta_reduce
-    rw [dite_eq_left (⟨v, rfl⟩ :
-      ∃ w : {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v}, w.1.1 = v.1.1)]
+    beta_reduce; rw [dite_eq_left (⟨v, rfl⟩ :
+      ∃ w : {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v}, w.val.val = v.val.val)]
     exact hCB₀ _
   · rw [hΘeq, Finset.sum_image fun v _ w _ h ↦ hindex h]
-    refine Finset.sum_congr rfl fun v _ ↦ ?_
-    beta_reduce
+    refine Finset.sum_congr rfl fun v _ ↦ ?_; beta_reduce
     rw [dite_eq_left (⟨v, rfl⟩ :
-      ∃ w : {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v}, w.1.1 = v.1.1)]
+      ∃ w : {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v}, w.val.val = v.val.val)]
     have hchoice : Classical.choose
         (⟨v, rfl⟩ : ∃ w : {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v},
-          w.1.1 = v.1.1) = v := hindex (Classical.choose_spec
+          w.val.val = v.val.val) = v := hindex (Classical.choose_spec
       (⟨v, rfl⟩ : ∃ w : {v : {v // S.ContributesToPartialDerivativeAt v' v} // A v},
-        w.1.1 = v.1.1))
+        w.val.val = v.val.val))
     rw [hchoice, mul_comm]
 
 end LimitOrdinalRelationAtCutoff

@@ -333,7 +333,7 @@ open ProblemStatement Comparison HarmonicTestFunctionals PressureTestBounds
 theorem integrable_l2_pair {W : Space → ℝ} (hW : MemLp W 2) (ψ : ComplexTest) :
     Integrable (fun x : Space => (W x : ℂ) * ψ x) := by
   have hprod : Integrable (fun x : Space => ‖W x‖ * ‖ψ x‖) :=
-    hW.norm.integrable_mul (ψ.memLp 2 volume).norm
+    hW.norm.integrable_mul (ψ.memLp 2 (by norm_num) volume).norm
   apply hprod.mono'
   · exact (Complex.continuous_ofReal.comp_aestronglyMeasurable hW.aestronglyMeasurable).mul
       ψ.continuous.aestronglyMeasurable
@@ -352,7 +352,7 @@ theorem norm_l2_pair_le {W : Space → ℝ} (hW : MemLp W 2) (ψ : ComplexTest) 
         (f := fun x => ‖W x‖) (g := fun x => ‖ψ x‖) Real.HolderConjugate.two_two
         (Filter.Eventually.of_forall fun _ => norm_nonneg _)
         (Filter.Eventually.of_forall fun _ => norm_nonneg _)
-        (by simpa using hW.norm) (by simpa using (ψ.memLp 2 volume).norm)
+        (by simpa using hW.norm) (by simpa using (ψ.memLp 2 (by norm_num) volume).norm)
       simpa only [Real.rpow_two, ← Real.sqrt_eq_rpow, l2Sq] using h
 
 /-- An `L¹` coefficient may be paired with any Schwartz test. -/

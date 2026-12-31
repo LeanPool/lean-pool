@@ -82,10 +82,10 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 include P in
 theorem setting_first_clamped_profile_measurable (c : ℝ) :
     Measurable (Function.uncurry (clampedFirstSourceProfile Q.η V a b P.window c)) := by
-  have hp := (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtype_val
+  have hp := (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtypeVal
   have hv := measurable_uncurry_of_continuous_of_measurable
     (u := fun x t => V (Set.projIcc a b P.window t) x)
-    (fun t => (P.V_smooth _ (Set.projIcc a b P.window t).2).continuous)
+    (fun t => (P.V_smooth _ (Set.projIcc a b P.window t).property).continuous)
     (fun x => (setting_shear_profile_measurable P x).comp hp)
   have hm : Measurable (fun p : ℝ × ℝ =>
       -(Real.sqrt Q.η * V (Set.projIcc a b P.window p.1) p.2) * c) :=
@@ -99,14 +99,14 @@ theorem setting_first_clamped_profile_jets (c : ℝ) :
       ∀ j ≤ qf, ∀ t x,
         ‖iteratedDeriv j (clampedFirstSourceProfile Q.η V a b P.window c t) x‖ ≤ C j := by
   obtain ⟨C, hC, hb⟩ := setting_first_diagonal_profile_jets P c
-  exact ⟨C, hC, fun j hj t x => hb j hj _ (Set.projIcc a b P.window t).2 x⟩
+  exact ⟨C, hC, fun j hj t x => hb j hj _ (Set.projIcc a b P.window t).property x⟩
 
 include P in
 theorem setting_first_clamped_profile_contDiff (c : ℝ) (t : ℝ) :
     ContDiff ℝ (qf : ℕ∞) (clampedFirstSourceProfile Q.η V a b P.window c t) := by
   have hh : ContDiff ℝ (qf : ℕ∞) (fun x =>
       -(Real.sqrt Q.η * V (Set.projIcc a b P.window t) x) * c) :=
-    (contDiff_const.mul (P.V_smooth _ (Set.projIcc a b P.window t).2)).neg.mul contDiff_const
+    (contDiff_const.mul (P.V_smooth _ (Set.projIcc a b P.window t).property)).neg.mul contDiff_const
   simpa only [clampedFirstSourceProfile, Function.comp_def] using!
     Complex.ofRealCLM.contDiff.comp hh
 
@@ -114,7 +114,7 @@ include P in
 theorem setting_first_clamped_profile_periodic (c : ℝ) (t : ℝ) :
     Function.Periodic (clampedFirstSourceProfile Q.η V a b P.window c t) 1 := by
   intro x
-  simp only [clampedFirstSourceProfile, P.V_per _ (Set.projIcc a b P.window t).2 x]
+  simp only [clampedFirstSourceProfile, P.V_per _ (Set.projIcc a b P.window t).property x]
 
 end AVRegularity.CycleComparison.Lift
 end
@@ -647,7 +647,7 @@ theorem transversePrimitiveField_positive_word_slow_jet_continuous
   by_cases ha : ∀ i, α i = p
   · simp only [ite_eq_left ha]
     exact boxSmooth_fast_word_slow_jet_continuous sX sZ r m hr hm f hf (fun _ => p)
-  · simp only [ite_eq_right ha, iteratedFDeriv_fun_zero, Pi.zero_apply]
+  · simp only [ite_eq_right ha, iteratedFDeriv_fun_zero]
     exact continuous_const
 
 end AVRegularity.CycleComparison.Lift

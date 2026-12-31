@@ -292,7 +292,7 @@ theorem exists_growth [T2Space S] (n : ℕ) : ∀ G : Drawing S, G.E.ncard = n �
   | succ n ih =>
     intro G hn hG hN
     have hne : G.E.Nonempty := by
-      rw [nonempty_iff_ne_empty]
+      rw [← ne_empty_iff_nonempty]
       intro h
       rw [h] at hn
       simp at hn

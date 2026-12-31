@@ -135,7 +135,7 @@ private def ThirdHurewicz.triangleCubicalReturn : C(FirstHurewicz.Simplex 2, Fin
       ⟨s 2 + Min.min (s 0) (s 2), triangleReturn_second_mem s⟩]
   continuous_toFun := by
     have hc (j : Fin 3) : Continuous (fun s : FirstHurewicz.Simplex 2 => s j) :=
-      (continuous_apply j).comp continuous_subtype_val
+      (continuous_apply j).comp continuous_subtypeVal
     apply continuous_pi
     intro i
     fin_cases i <;> apply Continuous.subtype_mk
@@ -666,7 +666,7 @@ private def ThirdHurewicz.straightenedThreeCycle {X : Type} [TopologicalSpace X]
     (c : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) 3) :
     SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) 3 :=
   SingularMayerVietoris.ModuleHomology.mkCycle (FirstHurewicz.singularComplex X) 3
-    (SecondHurewicz.SimplyConnected.simplexEndpointOperator 3 H₃ 1 c.1)
+    (SecondHurewicz.SimplyConnected.simplexEndpointOperator 3 H₃ 1 c.val)
     (by
       rw [SecondHurewicz.SimplyConnected.simplexEndpointOperator_boundary 2 H₂ H₃ h,
         SingularMayerVietoris.ModuleHomology.cycle_condition (FirstHurewicz.singularComplex X) 3
@@ -680,8 +680,8 @@ private theorem ThirdHurewicz.straightenedThreeCycle_boundary {X : Type} [Topolo
     (h₀ : ∀ smp, SecondHurewicz.SimplyConnected.timeSlice (H₃ smp) 0 = smp)
     (c : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) 3) :
     ((FirstHurewicz.singularComplex X).d 4 3).hom
-        (SecondHurewicz.SimplyConnected.simplexPrismOperator 3 H₃ c.1) =
-      (straightenedThreeCycle H₂ H₃ h c).1 - c.1 := by
+        (SecondHurewicz.SimplyConnected.simplexPrismOperator 3 H₃ c.val) =
+      (straightenedThreeCycle H₂ H₃ h c).val - c.val := by
   rw [SecondHurewicz.SimplyConnected.simplexPrismOperator_boundary 2 H₂ H₃ h,
     SecondHurewicz.SimplyConnected.simplexEndpointOperator_zero 3 H₃ h₀,
     SingularMayerVietoris.ModuleHomology.cycle_condition (FirstHurewicz.singularComplex X) 3 c,
@@ -701,7 +701,7 @@ private theorem ThirdHurewicz.straightenedThreeCycle_class {X : Type} [Topologic
     (SingularMayerVietoris.ModuleHomology.cycleClass_eq_iff (FirstHurewicz.singularComplex X) 3 _
         _).mpr
   exact
-    ⟨SecondHurewicz.SimplyConnected.simplexPrismOperator 3 H₃ c.1,
+    ⟨SecondHurewicz.SimplyConnected.simplexPrismOperator 3 H₃ c.val,
       straightenedThreeCycle_boundary H₂ H₃ h h₀ c⟩
 
 private def
@@ -870,7 +870,7 @@ private theorem
     (c : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) 3) :
     thirdHomologyDesc F hF
         (SingularMayerVietoris.ModuleHomology.cycleClass (FirstHurewicz.singularComplex X) 3 c) =
-      F c.1 :=
+      F c.val :=
   PeriodTorusHigherHomology.homologyDesc_cycleClass (FirstHurewicz.singularComplex X) 3 _ _ c
 
 private theorem
@@ -880,7 +880,7 @@ private theorem
     (g : M →ₗ[ℤ] SingularMayerVietoris.SingularHomology X 3)
     (hg :
       ∀ c : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) 3,
-        g (F c.1) =
+        g (F c.val) =
           SingularMayerVietoris.ModuleHomology.cycleClass (FirstHurewicz.singularComplex X) 3 c) :
     g.comp (thirdHomologyDesc F hF) = LinearMap.id := by
   apply PeriodTorusHigherHomology.homologyLinearMap_ext (FirstHurewicz.singularComplex X) 3
@@ -920,7 +920,7 @@ private def ThirdHurewicz.constantThreeCycle {X : Type} [TopologicalSpace X] (x 
 
 @[simp]
 private theorem ThirdHurewicz.constantThreeCycle_val {X : Type} [TopologicalSpace X] (x : X) :
-    (constantThreeCycle x).1 = constantThreeChain x :=
+    (constantThreeCycle x).val = constantThreeChain x :=
   rfl
 
 @[simp]
@@ -1019,7 +1019,7 @@ private def ThirdHurewicz.Geometry.cubeAffineSimplex {n : ℕ} (v : Fin (n + 1) 
     apply Continuous.subtype_mk
     exact
       continuous_finsetSum _ fun j _ =>
-        ((continuous_apply j).comp continuous_subtype_val).mul continuous_const
+        ((continuous_apply j).comp continuous_subtypeVal).mul continuous_const
 
 @[simp]
 private theorem
@@ -1594,7 +1594,7 @@ private def ThirdHurewicz.pathCubeCycle {X : Type} [TopologicalSpace X] (x : X)
 @[simp]
 private theorem ThirdHurewicz.pathCubeCycle_val {X : Type} [TopologicalSpace X] (x : X)
     (p : Path (GenLoop.const : BasedLoopSpace x) GenLoop.const) :
-    (pathCubeCycle x p).1 = suspensionOne x (FirstHurewicz.pathChain p) :=
+    (pathCubeCycle x p).val = suspensionOne x (FirstHurewicz.pathChain p) :=
   rfl
 
 private def ThirdHurewicz.pathCubeClass {X : Type} [TopologicalSpace X] (x : X)
@@ -1607,7 +1607,7 @@ private theorem ThirdHurewicz.pathCube_homotopy_boundary {X : Type} [Topological
     {p q : Path (GenLoop.const : BasedLoopSpace x) GenLoop.const} (H : p.Homotopy q) :
     ((FirstHurewicz.singularComplex X).d 4 3).hom
         (suspensionTwo x (FirstHurewicz.homotopyChain H)) =
-      (pathCubeCycle x p).1 - (pathCubeCycle x q).1 := by
+      (pathCubeCycle x p).val - (pathCubeCycle x q).val := by
   rw [boundaryFour_suspensionTwo, FirstHurewicz.boundaryTwo_loopHomotopy, map_sub]
   rfl
 
@@ -1639,7 +1639,7 @@ private theorem ThirdHurewicz.pathCube_concat_boundary {X : Type} [TopologicalSp
     (p q : Path (GenLoop.const : BasedLoopSpace x) GenLoop.const) :
     ((FirstHurewicz.singularComplex X).d 4 3).hom
         (-suspensionTwo x (FirstHurewicz.concatChain p q)) =
-      (pathCubeCycle x (p.trans q)).1 - ((pathCubeCycle x p).1 + (pathCubeCycle x q).1) := by
+      (pathCubeCycle x (p.trans q)).val - ((pathCubeCycle x p).val + (pathCubeCycle x q).val) := by
   rw [map_neg, boundaryFour_suspensionTwo, FirstHurewicz.boundaryTwo_concatChain, map_add,
     map_sub]
   simp only [pathCubeCycle_val]
@@ -3659,10 +3659,10 @@ private def ThirdHurewicz.threeSimplexCycle : C(FirstHurewicz.Simplex 3, FirstHu
     apply continuous_pi
     intro i
     fin_cases i
-    · exact (continuous_apply 1).comp continuous_subtype_val
-    · exact (continuous_apply 2).comp continuous_subtype_val
-    · exact (continuous_apply 3).comp continuous_subtype_val
-    · exact (continuous_apply 0).comp continuous_subtype_val
+    · exact (continuous_apply 1).comp continuous_subtypeVal
+    · exact (continuous_apply 2).comp continuous_subtypeVal
+    · exact (continuous_apply 3).comp continuous_subtypeVal
+    · exact (continuous_apply 0).comp continuous_subtypeVal
 
 private theorem ThirdHurewicz.threeSimplexCycle_boundary (s : FirstHurewicz.Simplex 3)
     (hs : s ∈ threeSimplexBoundary) : threeSimplexCycle s ∈ threeSimplexBoundary := by
@@ -3794,13 +3794,13 @@ private def ThirdHurewicz.threeSimplexSwapLast : C(FirstHurewicz.Simplex 3, Firs
     intro i
     fin_cases i
     · change Continuous fun s : FirstHurewicz.Simplex 3 => s 0
-      exact (continuous_apply 0).comp continuous_subtype_val
+      exact (continuous_apply 0).comp continuous_subtypeVal
     · change Continuous fun s : FirstHurewicz.Simplex 3 => s 1
-      exact (continuous_apply 1).comp continuous_subtype_val
+      exact (continuous_apply 1).comp continuous_subtypeVal
     · change Continuous fun s : FirstHurewicz.Simplex 3 => s 3
-      exact (continuous_apply 3).comp continuous_subtype_val
+      exact (continuous_apply 3).comp continuous_subtypeVal
     · change Continuous fun s : FirstHurewicz.Simplex 3 => s 2
-      exact (continuous_apply 2).comp continuous_subtype_val
+      exact (continuous_apply 2).comp continuous_subtypeVal
 
 private theorem ThirdHurewicz.threeSimplexSwapLast_boundary (s : FirstHurewicz.Simplex 3)
     (hs : s ∈ threeSimplexBoundary) : threeSimplexSwapLast s ∈ threeSimplexBoundary := by
@@ -4138,13 +4138,13 @@ private def ThirdHurewicz.nativeDuffyCubeCanonical : C(NativeCube, NativeCube)
     fin_cases i
     · exact continuous_apply 0
     · exact
-        ((continuous_subtype_val.comp (continuous_apply 0)).mul
-              (continuous_subtype_val.comp (continuous_apply 1))).subtype_mk
+        ((continuous_subtypeVal.comp (continuous_apply 0)).mul
+              (continuous_subtypeVal.comp (continuous_apply 1))).subtype_mk
           _
     · exact
-        (((continuous_subtype_val.comp (continuous_apply 0)).mul
-                  (continuous_subtype_val.comp (continuous_apply 1))).mul
-              (continuous_subtype_val.comp (continuous_apply 2))).subtype_mk
+        (((continuous_subtypeVal.comp (continuous_apply 0)).mul
+                  (continuous_subtypeVal.comp (continuous_apply 1))).mul
+              (continuous_subtypeVal.comp (continuous_apply 2))).subtype_mk
           _
 
 private def ThirdHurewicz.nativeDuffyCube (e : Equiv.Perm (Fin 3)) : C(NativeCube, NativeCube)
@@ -4418,7 +4418,7 @@ private theorem ThirdHurewicz.nativeInterval_continuous_mul {Y : Type*} [Topolog
     {f g : Y → (unitInterval)} (hf : Continuous f) (hg : Continuous g) :
     Continuous fun y => f y * g y := by
   apply Continuous.subtype_mk
-  exact hf.subtype_val.mul hg.subtype_val
+  exact hf.subtypeVal.mul hg.subtypeVal
 
 @[fun_prop]
 private theorem ThirdHurewicz.nativeInterval_continuous_convexComb {Y : Type*} [TopologicalSpace Y]
@@ -4426,8 +4426,8 @@ private theorem ThirdHurewicz.nativeInterval_continuous_convexComb {Y : Type*} [
     Continuous fun y => Set.Icc.convexComb (f y) (g y) (t y) := by
   apply Continuous.subtype_mk
   exact
-    ((continuous_const.sub ht.subtype_val).mul hf.subtype_val).add
-      (ht.subtype_val.mul hg.subtype_val)
+    ((continuous_const.sub ht.subtypeVal).mul hf.subtypeVal).add
+      (ht.subtypeVal.mul hg.subtypeVal)
 
 private def ThirdHurewicz.nativeLowerPrismMap : C(NativeCube, NativeCube)
     where
@@ -4856,8 +4856,8 @@ private def ThirdHurewicz.nativeCubeCutLowerMap (i : Fin 3) (a : C(NativeCube, (
   toFun u := Function.update u i (a u * u i)
   continuous_toFun :=
     continuous_id.update i
-      (((continuous_subtype_val.comp a.continuous).mul
-            (continuous_subtype_val.comp (continuous_apply i))).subtype_mk
+      (((continuous_subtypeVal.comp a.continuous).mul
+            (continuous_subtypeVal.comp (continuous_apply i))).subtype_mk
         _)
 
 private def ThirdHurewicz.nativeCubeCutMiddleMap (i : Fin 3) (a b : C(NativeCube, (unitInterval))) :

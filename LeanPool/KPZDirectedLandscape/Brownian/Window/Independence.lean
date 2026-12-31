@@ -154,8 +154,8 @@ private theorem indep_window_coordinates {d : ℝ≥0} {m : ℝ} {W : PathLaw}
       (fun j => hp _ (by change (η j).2.val < (η j).2.val + 1; omega))
       (fun _ _ h => hcells (fun he => h (η.injective he)))
   let site (i : Fin k) (q : Q i) :=
-    (e i).symm ⟨(q.1 : ℝ), Finset.mem_insert_of_mem
-      (Finset.mem_image.mpr ⟨q.1, q.property, rfl⟩)⟩
+    (e i).symm ⟨(q.val : ℝ), Finset.mem_insert_of_mem
+      (Finset.mem_image.mpr ⟨q.val, q.property, rfl⟩)⟩
   let read (i : Fin k) (v : Fin (n i) → ℝ) (q : Q i) :=
     ∑ j : Fin (n i), if j.val < (site i q).val then v j else 0
   have hread (i : Fin k) : Measurable (read i) := by
@@ -170,7 +170,7 @@ private theorem indep_window_coordinates {d : ℝ≥0} {m : ℝ} {W : PathLaw}
   refine (hblock.comp read hread).congr fun i => Filter.Eventually.of_forall fun f => ?_
   funext q
   change (∑ j : Fin (n i), if j.val < (site i q).val then
-    f (p i j.succ) - f (p i j.castSucc) else 0) = f (s i + (q.1 : ℝ)) - f (s i)
+    f (p i j.succ) - f (p i j.castSucc) else 0) = f (s i + (q.val : ℝ)) - f (s i)
   rw [sum_prefix_differences (fun j => f (p i j)), hstart]
   simp only [p, site, OrderIso.apply_symm_apply]
 

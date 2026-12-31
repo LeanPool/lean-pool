@@ -70,7 +70,7 @@ theorem pow_gain_eventually_vertical_lower
     (hsep : ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ c₀ / 100 ≤ (j n : ℝ) - i n) :
     ∀ᶠ n : ℕ in atTop, P {ω |
       (stripTime 0 n ω (vtx 0 (i n)) (vtx 0 (j n))).toReal <
-        (μ.1 (pt2 0 1) - 2 * κ) * ((j n : ℝ) - i n)} ≤ 1 / 32 := by
+        (μ.val (pt2 0 1) - 2 * κ) * ((j n : ℝ) - i n)} ≤ 1 / 32 := by
   obtain ⟨B, K, δ, hB, hK, hδ, ht⟩ := pow_measure_exists_lower_failure F
     ⟨hexp, hzero⟩ P hP μ hμ κ hκ
   let R := Real.log (32 * K) / δ + |Real.log (32 * K) / δ|

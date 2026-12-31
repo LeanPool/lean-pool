@@ -35,9 +35,9 @@ theorem exists_unique_right_extreme_tilt
       g (c • z) = (c : ℝ) * g z)
     (ξ : InteriorDirection) :
     ∃! h : SupportTilt g,
-      SupportsAt g ξ h.1 ∧
+      SupportsAt g ξ h.val ∧
       ∀ k : SupportTilt g,
-        SupportsAt g ξ k.1 → k.1.1 ≤ h.1.1 := by
+        SupportsAt g ξ k.val → k.val.1 ≤ h.val.1 := by
   exact LPP.Busemann.Proof.exists_unique_right_extreme_tilt g hconc hhom ξ
 
 end LPP.Busemann

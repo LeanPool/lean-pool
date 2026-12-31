@@ -44,7 +44,7 @@ theorem pairedSkorokhodPath_secondCountableTopology
   let graphCompactification :
       PairedSkorokhodPath S J →
         TopologicalSpace.Compacts (SqueezedState J × SqueezedState J) :=
-    fun f => ⟨pairedPathOrderGraph S J f, f.2⟩
+    fun f => ⟨pairedPathOrderGraph S J f, f.property⟩
   -- The generators are exactly the preimages of the upper and lower
   -- Vietoris generators on compact subsets of the squeezed-state pair space.
   have hTopology :

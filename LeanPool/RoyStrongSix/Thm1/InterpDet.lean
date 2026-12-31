@@ -131,7 +131,7 @@ theorem sum_order_ge (hn : 1 ≤ n) {f : Fin N → (Fin n → ℂ) → ℂ} (hf 
     hdet
   -- the spanning rows of order `m`
   let b : (m : ℕ) → {j : Fin m → Fin n // Monotone j} → Fin N → ℂ :=
-    fun m j l => iteratedFDeriv ℂ m (f l) 0 (fun a => e (j.1 a))
+    fun m j l => iteratedFDeriv ℂ m (f l) 0 (fun a => e (j.val a))
   have hrow : ∀ ν, C ν ∈ Submodule.span ℂ (Set.range (b ((J ν).t + κ ν))) := by
     intro ν
     have hCν : C ν = ((κ ν).factorial : ℂ)⁻¹ •

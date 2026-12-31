@@ -34,7 +34,7 @@ theorem familyFlux_actual_time_transfer (K : ι → ℕ) (D : ℕ) (i : ι)
     (μ : Measure X) [IsFiniteMeasure μ] (S : Set X) (hS : MeasurableSet S)
     (hSae : ∀ᵐ t ∂μ, t ∈ S)
     (A : ∀ i i', (d : admissibleOrders K D i i') → X → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hc : ∀ i' d t, t ∈ S → Continuous (A i i' d t))
     (hj : ∀ i' d, Measurable (Function.uncurry (A i i' d)))
@@ -53,8 +53,9 @@ theorem familyFlux_actual_time_transfer (K : ι → ℕ) (D : ℕ) (i : ι)
     (hr : ∀ i α, ∀ᵐ t ∂μ, (T i t).toFunction.jet α =ᵐ[volume]
       periodizeRawJet (f i t).toFunction.jet α)
     {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ) (φ : TorusHk 1 (h i)) (k j : Fin 2) :
-    let α := fun i' (d : admissibleOrders K D i i') (w : DerivativeWord2 (d.1 - 1)) =>
-      (⟨⟨d.1 - 1, by have hd := admissibleOrders_reserve K D i i' d; omega⟩, w⟩ : JetIndex2 (K i' +
+    let α := fun i' (d : admissibleOrders K D i i') (w : DerivativeWord2 (d.val - 1)) =>
+      (⟨⟨d.val - 1, by have hd := admissibleOrders_reserve K D i i' d; omega⟩,
+        w⟩ : JetIndex2 (K i' +
         1))
     let ψ := spatialPatchLocalization hζ 1 (by norm_num) 0 1 φ
     let G := fun (n : Fin 2 → ℤ) t => ∫ x, inner ℝ
@@ -68,8 +69,8 @@ theorem familyFlux_actual_time_transfer (K : ι → ℕ) (D : ℕ) (i : ι)
     (∀ n, Integrable (G n) μ) ∧ Summable (fun n => ∫ t, ‖G n t‖ ∂μ) ∧
       Integrable P μ ∧ (∑' n, ∫ t, G n t ∂μ) = ∫ t, P t ∂μ := by
   dsimp only
-  let α := fun i' (d : admissibleOrders K D i i') (w : DerivativeWord2 (d.1 - 1)) =>
-    (⟨⟨d.1 - 1, by have hd := admissibleOrders_reserve K D i i' d; omega⟩, w⟩ : JetIndex2 (K i' +
+  let α := fun i' (d : admissibleOrders K D i i') (w : DerivativeWord2 (d.val - 1)) =>
+    (⟨⟨d.val - 1, by have hd := admissibleOrders_reserve K D i i' d; omega⟩, w⟩ : JetIndex2 (K i' +
       1))
   let ψ := spatialPatchLocalization hζ 1 (by norm_num) 0 1 φ
   let β : JetIndex2 1 := ⟨⟨1, by decide⟩, fun _ => j⟩
@@ -291,7 +292,7 @@ theorem coupling_actual_time_transfer (K : ι → ℕ) (D : ℕ) (i : ι)
     (μ : Measure X) [IsFiniteMeasure μ] (S : Set X) (hS : MeasurableSet S)
     (hSae : ∀ᵐ t ∂μ, t ∈ S)
     (A : ∀ i i', (d : admissibleOrders K D i i') → X → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hc : ∀ i' d t, t ∈ S → Continuous (A i i' d t))
     (hj : ∀ i' d, Measurable (Function.uncurry (A i i' d)))
@@ -310,8 +311,9 @@ theorem coupling_actual_time_transfer (K : ι → ℕ) (D : ℕ) (i : ι)
     (hr : ∀ i α, ∀ᵐ t ∂μ, (T i t).toFunction.jet α =ᵐ[volume]
       periodizeRawJet (f i t).toFunction.jet α)
     {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ) (φ : TorusHk 1 (h i)) :
-    let α := fun i' (d : admissibleOrders K D i i') (w : DerivativeWord2 (d.1 - 1)) =>
-      (⟨⟨d.1 - 1, by have hd := admissibleOrders_reserve K D i i' d; omega⟩, w⟩ : JetIndex2 (K i' +
+    let α := fun i' (d : admissibleOrders K D i i') (w : DerivativeWord2 (d.val - 1)) =>
+      (⟨⟨d.val - 1, by have hd := admissibleOrders_reserve K D i i' d; omega⟩,
+        w⟩ : JetIndex2 (K i' +
         1))
     let ψ := spatialPatchLocalization hζ 1 (by norm_num) 0 1 φ
     let G := fun (n : Fin 2 → ℤ) t => -(∑ k : Fin 2, ∫ x, inner ℝ
@@ -325,8 +327,8 @@ theorem coupling_actual_time_transfer (K : ι → ℕ) (D : ℕ) (i : ι)
     (∀ n, Integrable (G n) μ) ∧ Summable (fun n => ∫ t, ‖G n t‖ ∂μ) ∧
       Integrable P μ ∧ (∑' n, ∫ t, G n t ∂μ) = ∫ t, P t ∂μ := by
   dsimp only
-  let α := fun i' (d : admissibleOrders K D i i') (w : DerivativeWord2 (d.1 - 1)) =>
-    (⟨⟨d.1 - 1, by have hd := admissibleOrders_reserve K D i i' d; omega⟩, w⟩ : JetIndex2 (K i' +
+  let α := fun i' (d : admissibleOrders K D i i') (w : DerivativeWord2 (d.val - 1)) =>
+    (⟨⟨d.val - 1, by have hd := admissibleOrders_reserve K D i i' d; omega⟩, w⟩ : JetIndex2 (K i' +
       1))
   let ψ := spatialPatchLocalization hζ 1 (by norm_num) 0 1 φ
   let G := fun k (n : Fin 2 → ℤ) t => ∫ x, inner ℝ
@@ -682,7 +684,7 @@ variable (F : ChartedFamily ι h D P Ctx) (hφ : IsAdmissibleStream φ) (s ν e 
 /-- The reference coefficient array after the prescribed spatial and temporal normalization. -/
 def preparationReferenceNormalizedCoefficient (v u : ι) (d : admissibleOrders K D v u)
     (t : ℝ) (x : Vec 2) :
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v) :=
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v) :=
   planeDiagonalGradientCoefficient K D
     (fun _ r y => chartMetric hφ s (ν⁻¹ * r) y - 1) v u d t x +
       ν⁻¹ • edgeCoefficient (referenceChartedFamily F hφ s) ν e E actual K v u d (ν⁻¹ * t) x
@@ -813,8 +815,8 @@ variable (F : ChartedFamily ι h D P Ctx) (hφ : IsAdmissibleStream φ)
 /-- The native reference coefficient array evaluated in cell coordinates. -/
 def preparationReferenceCellCoefficient (v u : ι) (d : admissibleOrders K D v u)
     (t : ℝ) (z : Vec 2) :
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v) :=
-  (e * (e ^ (d.1 - 1))⁻¹) • preparationReferenceNormalizedCoefficient F hφ s ν e E actual K
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v) :=
+  (e * (e ^ (d.val - 1))⁻¹) • preparationReferenceNormalizedCoefficient F hφ s ν e E actual K
     v u d (e ^ 2 * t) (yc + e • z)
 
 omit [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)] [Fintype ι]
@@ -824,7 +826,7 @@ theorem preparationReferenceCellCoefficient_eq_metric_add_source (he : e ≠ 0)
     preparationReferenceCellCoefficient F hφ s ν e E actual K yc v u d t z =
       planeDiagonalGradientCoefficient K D
         (fun _ r x => chartMetric hφ s (ν⁻¹ * (e ^ 2 * r)) (yc + e • x) - 1) v u d t z +
-      ((e * (e ^ (d.1 - 1))⁻¹) * ν⁻¹) •
+      ((e * (e ^ (d.val - 1))⁻¹) * ν⁻¹) •
         edgeCoefficient (referenceChartedFamily F hφ s) ν e E actual K v u d
           (ν⁻¹ * (e ^ 2 * t)) (yc + e • z) := by
   rw [preparationReferenceCellCoefficient, preparationReferenceNormalizedCoefficient, smul_add,

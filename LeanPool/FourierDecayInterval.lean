@@ -92,7 +92,7 @@ theorem abs_integral_mul_deriv_le_of_lipschitzOn {h g : ℝ → ℝ} {K : ℝ≥
       rw [uIoc_of_le hab, ← hx] at hmem
       rw [norm_mul]
       exact mul_le_mul (norm_deriv_le_of_lipschitzOn (Icc_mem_nhds hmem.1 hmem.2) hh)
-        (hM x (Ioo_subset_Icc_self hmem)) (norm_nonneg _) K.2)
+        (hM x (Ioo_subset_Icc_self hmem)) (norm_nonneg _) K.val_nonneg)
   rw [Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr hab)] at hint
   calc _ ≤ |h b| * |g b| + |h a| * |g a| + |∫ x in a..b, deriv h x * g x| := by
         rw [← abs_mul, ← abs_mul]

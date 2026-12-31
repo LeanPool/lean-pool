@@ -94,6 +94,7 @@ theorem laurentBaseChange_full_eq_adjoin (L : Type*) [Field L] [Algebra ℚ L] (
         (Set.range (algebraMap ℚ (LaurentSeries ℚ)) ∪ divisorExpansions N)).map (coeffEmb L) :=
       ⟨x, hx', rfl⟩
     rw [RingHom.map_field_closure] at hmem
+    rw [SetLike.mem_coe, ← IntermediateField.mem_toSubfield]
     refine (Subfield.closure_le.2 ?_) hmem
     rintro _ ⟨y, hy, rfl⟩
     rcases hy with ⟨r, rfl⟩ | hy
@@ -132,16 +133,17 @@ theorem finiteDimensional_adjoin_coeffEmb_jq (L : Type*) [Field L] [Algebra ℚ 
   classical
   let ι : Type := {d : ℕ // d ∣ N ∧ d ≠ 0}
   have : Finite ι := by
-    refine Finite.of_injective (fun d : ι => (⟨d.1, ?_⟩ : Fin (N + 1))) ?_
-    · exact Nat.lt_succ_of_le (Nat.le_of_dvd (Nat.pos_of_ne_zero (NeZero.ne N)) d.2.1)
+    refine Finite.of_injective (fun d : ι => (⟨d.val, ?_⟩ : Fin (N + 1))) ?_
+    · exact Nat.lt_succ_of_le (Nat.le_of_dvd (Nat.pos_of_ne_zero (NeZero.ne N)) d.property.1)
     · intro d d' h
       exact Subtype.ext (by simpa using congrArg Fin.val h)
   let g : ι → laurentBaseChange L (modularFunctionFieldFull N) := fun d =>
-    haveI : NeZero d.1 := ⟨d.2.2⟩
-    ⟨coeffEmb L (qExpand ℚ d.1 jq), coeffEmb_mem_laurentBaseChange L (jqd_mem_full N d.2.1)⟩
+    haveI : NeZero d.val := ⟨d.property.2⟩
+    ⟨coeffEmb L (qExpand ℚ d.val jq),
+        coeffEmb_mem_laurentBaseChange L (jqd_mem_full N d.property.1)⟩
   have hgval : ∀ d : ι, ((g d : laurentBaseChange L (modularFunctionFieldFull N)) : LaurentSeries L)
     =
-      haveI : NeZero d.1 := ⟨d.2.2⟩; coeffEmb L (qExpand ℚ d.1 jq) := fun d => rfl
+      haveI : NeZero d.val := ⟨d.property.2⟩; coeffEmb L (qExpand ℚ d.val jq) := fun d => rfl
   let J : laurentBaseChange L (modularFunctionFieldFull N) :=
     ⟨coeffEmb L jq, coeffEmb_mem_laurentBaseChange L hjq⟩
   have hint : ∀ d : ι, IsIntegral
@@ -186,7 +188,7 @@ theorem finiteDimensional_adjoin_coeffEmb_jq (L : Type*) [Field L] [Algebra ℚ 
     apply le_antisymm
     · rw [adjoin_le_iff]
       rintro _ ⟨y, _, rfl⟩
-      exact y.2
+      exact y.property
     · conv_lhs => rw [laurentBaseChange_full_eq_adjoin]
       rw [adjoin_le_iff]
       rintro _ ⟨x, ⟨d, hd0, hdvd, rfl⟩, rfl⟩

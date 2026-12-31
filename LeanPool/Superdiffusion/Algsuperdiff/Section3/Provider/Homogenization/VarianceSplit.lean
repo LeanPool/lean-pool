@@ -730,14 +730,14 @@ omit [NeZero d] in
 /-- `|q|² = σ_L` at the manuscript dual load, for a unit direction. -/
 private theorem vecNormSq_sqrtLoad (sigma : Observable.PositiveScalar) (x : Vec d) :
     vecNormSq (Observable.sqrtLoad sigma x) = (sigma : ℝ) * vecNormSq x := by
-  rw [Observable.sqrtLoad, vecNormSq_smul, Real.sq_sqrt sigma.2.le]
+  rw [Observable.sqrtLoad, vecNormSq_smul, Real.sq_sqrt sigma.property.le]
 
 omit [NeZero d] in
 /-- `|p|² = σ_L^{-1}` at the manuscript primal load, for a unit direction. -/
 private theorem vecNormSq_inverseSqrtLoad (sigma : Observable.PositiveScalar) (x : Vec d) :
     vecNormSq (Observable.inverseSqrtLoad sigma x) = (sigma : ℝ)⁻¹ * vecNormSq x := by
   rw [Observable.inverseSqrtLoad, vecNormSq_smul, ← Real.sqrt_inv,
-    Real.sq_sqrt (inv_nonneg.mpr sigma.2.le)]
+    Real.sq_sqrt (inv_nonneg.mpr sigma.property.le)]
 
 /-- **The second block of `e.initial.JL.bound`.**  At the manuscript loads of
 `e.pq.normed` and a unit direction, the display's prefactor `σ_L` times the
@@ -784,7 +784,7 @@ theorem coefficientCutoffLaw_sigmaBar_mul_integral_descendantsAverage_le
                   (Cutoff.coefficientCutoffLaw M L) n).lowerRight) ^ 2 +
             starInverseVarianceAtScale M L n) +
         6 * (starInverseKappaVarianceAtScale M L m + starInverseKappaVarianceAtScale M L n) := by
-  have hsigma : (0 : ℝ) < (Annealed.sigmaBar M L : ℝ) := (Annealed.sigmaBar M L).2
+  have hsigma : (0 : ℝ) < (Annealed.sigmaBar M L : ℝ) := (Annealed.sigmaBar M L).property
   have hbase :=
     coefficientCutoffLaw_integral_descendantsAverage_coarseBlockMatrixVariationSq_le M L hnm
       (Observable.inverseSqrtLoad (Annealed.sigmaBar M L) e)
@@ -818,7 +818,7 @@ theorem coefficientCutoffLaw_sigmaBar_mul_vecNormSq_coarseBlockScaleSeparation_l
             starInverseCenteredFluctuationSq M L m (originCube d m) a +
           ((Annealed.sigmaBar M L : ℝ) * annealedSigmaStarInvScalarAtScale M L m - 1) ^ 2 +
           starInverseKappaCenteredFluctuationSq M L m (originCube d m) a) := by
-  have hsigma : (0 : ℝ) < (Annealed.sigmaBar M L : ℝ) := (Annealed.sigmaBar M L).2
+  have hsigma : (0 : ℝ) < (Annealed.sigmaBar M L : ℝ) := (Annealed.sigmaBar M L).property
   have hne : Real.sqrt ((Annealed.sigmaBar M L : ℝ)) ≠ 0 :=
     ne_of_gt (Real.sqrt_pos.mpr hsigma)
   have hpq : Observable.sqrtLoad (Annealed.sigmaBar M L) e =

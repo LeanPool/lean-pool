@@ -87,7 +87,7 @@ theorem exists_out_smul_smul_mem_fd (Γ : Subgroup SL(2, ℤ)) (z : ℍ) :
     ∃ γ ∈ Γ, ∃ q : SL(2, ℤ) ⧸ Γ, Quotient.out q • (γ • z) ∈ 𝒟 := by
   obtain ⟨g, hg⟩ := exists_smul_mem_fd z
   obtain ⟨h, hh⟩ := QuotientGroup.mk_out_eq_mul Γ g
-  refine ⟨(h : SL(2, ℤ))⁻¹, Γ.inv_mem h.2, QuotientGroup.mk g, ?_⟩
+  refine ⟨(h : SL(2, ℤ))⁻¹, Γ.inv_mem h.property, QuotientGroup.mk g, ?_⟩
   rw [hh, mul_smul, smul_inv_smul]
   exact hg
 

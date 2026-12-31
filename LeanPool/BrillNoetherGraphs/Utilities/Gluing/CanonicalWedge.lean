@@ -57,7 +57,7 @@ theorem vertex_degree_vertexWedge_inr
     (G : CFGraph.{u}) (H : CFGraph.{v}) (x : G.V) (y : H.V)
     (b : {b : H.V // b ≠ y}) :
     vertexDegree (vertexWedge G H x y) (Sum.inr b) =
-      vertexDegree H b.1 := by
+      vertexDegree H b.val := by
   unfold vertexDegree
   change
     (∑ z : Sum G.V {c : H.V // c ≠ y},
@@ -66,16 +66,16 @@ theorem vertex_degree_vertexWedge_inr
   have hLeft :
       (∑ a : G.V,
         (numEdges (vertexWedge G H x y) (Sum.inr b) (Sum.inl a) : ℤ)) =
-        (numEdges H b.1 y : ℤ) := by
+        (numEdges H b.val y : ℤ) := by
     simp_rw [num_edges_symmetric (vertexWedge G H x y) (Sum.inr b),
       num_edges_vertexWedge_left_right]
     simp_rw [Nat.cast_ite, Nat.cast_zero]
     rw [Finset.sum_ite_eq' Finset.univ x]
-    simp [num_edges_symmetric H y b.1]
+    simp [num_edges_symmetric H y b.val]
   rw [hLeft]
   simp_rw [num_edges_vertexWedge_right]
   have hSplit := sum_unmarked_add_marked H y
-    (fun c => (numEdges H b.1 c : ℤ))
+    (fun c => (numEdges H b.val c : ℤ))
   linarith
 
 /-- The sum of the two factor canonical divisors on their vertex wedge. -/

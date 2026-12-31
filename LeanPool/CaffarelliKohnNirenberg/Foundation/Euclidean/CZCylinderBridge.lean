@@ -484,7 +484,7 @@ theorem hCZ_p1_cylinder_of_global_slice
           (ENNReal.ofReal (3 / 2 : ℝ)) volume =
           ENNReal.ofReal ((eLpNorm (fun x : Vec3 => P (x, s))
             (ENNReal.ofReal (3 / 2 : ℝ)) volume).toReal) :=
-        (ENNReal.ofReal_toReal hsMem.ne).symm
+        (ENNReal.ofReal_toReal hsMem.eLpNorm_ne_top).symm
       _ ≤ ENNReal.ofReal (C_CZ *
           (∫ y in vec3Ball z.1 ρ,
             (utensorNorm u z.1 ρ s y) ^ (3 / 2 : ℝ)) ^ (2 / 3 : ℝ)) :=

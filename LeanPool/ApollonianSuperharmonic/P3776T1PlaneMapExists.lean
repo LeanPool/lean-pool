@@ -34,15 +34,15 @@ private theorem faceCoords_continuous :
         ∀ (ι : Type), ∀ (P : PeriodicTileCore ι), ∀ (W : P3776T1StarWeights P),
         let faceCoords (g : P.plane.Face) (x : ↥(closure (P.plane.faceRegion g))) :
             StandardSimplex (Fin 3) :=
-          ⟨fun i => W.weight (P.plane.faceVertex g i) x.1,
-            W.face_simplex g x.1 x.2⟩
+          ⟨fun i => W.weight (P.plane.faceVertex g i) x.val,
+            W.face_simplex g x.val x.property⟩
         ∀ (g : P.plane.Face), Continuous (faceCoords g) ) := by
   classical
   intro ι P W faceCoords g
   apply continuous_induced_rng.mpr
   apply continuous_pi
   intro i
-  exact (W.continuous (P.plane.faceVertex g i)).comp continuous_subtype_val
+  exact (W.continuous (P.plane.faceVertex g i)).comp continuous_subtypeVal
 
 private theorem hEdgeFormula :
     (by
@@ -53,8 +53,8 @@ private theorem hEdgeFormula :
             P3776T1SectorMaps P H E),
         let faceCoords (g : P.plane.Face) (x : ↥(closure (P.plane.faceRegion g))) :
             StandardSimplex (Fin 3) :=
-          ⟨fun i => W.weight (P.plane.faceVertex g i) x.1,
-            W.face_simplex g x.1 x.2⟩
+          ⟨fun i => W.weight (P.plane.faceVertex g i) x.val,
+            W.face_simplex g x.val x.property⟩
         let faceValue (g : P.plane.Face) (x : ↥(closure (P.plane.faceRegion g))) :
             Real × Real := M.faceMap g (faceCoords g x)
         ∀ (g : P.plane.Face), ∀ (i : Fin (3 : ℕ)), ∀ (j : Fin (3 : ℕ)), ∀ (x : ℝ × ℝ), ∀ (hg : x
@@ -69,21 +69,21 @@ private theorem hEdgeFormula :
   intro ι P W H E M faceCoords faceValue g i j x hg hx hij
   let s := faceCoords g ⟨x, hg⟩
   have hadj := P.plane.face_edges g i j hij
-  have hzero : ∀ k, k ≠ i → k ≠ j → s.1 k = 0 := by
+  have hzero : ∀ k, k ≠ i → k ≠ j → s.val k = 0 := by
     intro k hki hkj
     apply W.edge_support _ _ hadj x hx (P.plane.faceVertex g k)
     · intro he
       exact hki (P.plane.face_vertices_distinct g he)
     · intro he
       exact hkj (P.plane.face_vertices_distinct g he)
-  have hrange : (s.1 i : Real) ∈ Set.Icc 0 1 :=
-    ⟨s.2.1 i, by
-      have h := Finset.single_le_sum (fun j _ => s.2.1 j) (Finset.mem_univ i)
-      simpa only [s.2.2] using h⟩
-  have hsum : s.1 j = 1 - s.1 i := by
-    have hsum' : (∑ k : Fin 3, s.1 k) = s.1 i + s.1 j := by
+  have hrange : (s.val i : Real) ∈ Set.Icc 0 1 :=
+    ⟨s.property.1 i, by
+      have h := Finset.single_le_sum (fun j _ => s.property.1 j) (Finset.mem_univ i)
+      simpa only [s.property.2] using h⟩
+  have hsum : s.val j = 1 - s.val i := by
+    have hsum' : (∑ k : Fin 3, s.val k) = s.val i + s.val j := by
       calc
-        (∑ k : Fin 3, s.1 k) = ∑ k ∈ ({i, j} : Finset (Fin 3)), s.1 k :=
+        (∑ k : Fin 3, s.val k) = ∑ k ∈ ({i, j} : Finset (Fin 3)), s.val k :=
           (Finset.sum_subset (by simp) (by
             intro k hk hknot
             have hki : k ≠ i := by
@@ -95,20 +95,20 @@ private theorem hEdgeFormula :
               subst k
               simp at hknot
             exact hzero k hki hkj)).symm
-        _ = s.1 i + s.1 j := by simp [Finset.sum_insert, hij]
-    have hs : (∑ k : Fin 3, s.1 k) = 1 := by
-      exact s.2.2
+        _ = s.val i + s.val j := by simp [Finset.sum_insert, hij]
+    have hs : (∑ k : Fin 3, s.val k) = 1 := by
+      exact s.property.2
     rw [hsum'] at hs
     linarith
-  have hvec : ∀ k, s.1 k = if k = i then (s.1 i : Real)
-      else if k = j then 1 - (s.1 i : Real) else 0 := by
+  have hvec : ∀ k, s.val k = if k = i then (s.val i : Real)
+      else if k = j then 1 - (s.val i : Real) else 0 := by
     intro k
     by_cases hki : k = i
     · simp [hki]
     · by_cases hkj : k = j
       · simp [hkj, hsum, hij.symm]
       · simp [hki, hkj, hzero k hki hkj]
-  have hformula := M.edge g i j hij ⟨s.1 i, hrange⟩ s hvec
+  have hformula := M.edge g i j hij ⟨s.val i, hrange⟩ s hvec
   simpa [faceValue, faceCoords, s] using hformula
 
 private theorem hBoundaryArc :
@@ -139,10 +139,10 @@ private theorem hEdgeWeightSum :
   intro ι P W g i j x hg hx hij
   let faceCoords (g : P.plane.Face) (x : ↥(closure (P.plane.faceRegion g))) :
       StandardSimplex (Fin 3) :=
-    ⟨fun i => W.weight (P.plane.faceVertex g i) x.1,
-      W.face_simplex g x.1 x.2⟩
+    ⟨fun i => W.weight (P.plane.faceVertex g i) x.val,
+      W.face_simplex g x.val x.property⟩
   let s := faceCoords g ⟨x, hg⟩
-  have hzero : ∀ k, k ≠ i → k ≠ j → s.1 k = 0 := by
+  have hzero : ∀ k, k ≠ i → k ≠ j → s.val k = 0 := by
     intro k hki hkj
     apply W.edge_support _ _ (P.plane.face_edges g i j hij) x hx
       (P.plane.faceVertex g k)
@@ -150,18 +150,18 @@ private theorem hEdgeWeightSum :
       exact hki (P.plane.face_vertices_distinct g he)
     · intro he
       exact hkj (P.plane.face_vertices_distinct g he)
-  have hsum' : (∑ k : Fin 3, s.1 k) = s.1 i + s.1 j := by
+  have hsum' : (∑ k : Fin 3, s.val k) = s.val i + s.val j := by
     calc
-      (∑ k : Fin 3, s.1 k) = ∑ k ∈ ({i, j} : Finset (Fin 3)), s.1 k :=
+      (∑ k : Fin 3, s.val k) = ∑ k ∈ ({i, j} : Finset (Fin 3)), s.val k :=
         (Finset.sum_subset (by simp) (by
           intro k hk hknot
           have hki : k ≠ i := by intro he; subst k; simp at hknot
           have hkj : k ≠ j := by intro he; subst k; simp at hknot
           exact hzero k hki hkj)).symm
-      _ = s.1 i + s.1 j := by simp [Finset.sum_insert, hij]
-  have hs : (∑ k : Fin 3, s.1 k) = 1 :=
-    s.2.2
-  have hresult : s.1 i + s.1 j = 1 := by rw [← hsum']; exact hs
+      _ = s.val i + s.val j := by simp [Finset.sum_insert, hij]
+  have hs : (∑ k : Fin 3, s.val k) = 1 :=
+    s.property.2
+  have hresult : s.val i + s.val j = 1 := by rw [← hsum']; exact hs
   simpa [s, faceCoords] using hresult
 
 private theorem hVertexValue :
@@ -173,8 +173,8 @@ private theorem hVertexValue :
             P3776T1SectorMaps P H E),
         let faceCoords (g : P.plane.Face) (x : ↥(closure (P.plane.faceRegion g))) :
             StandardSimplex (Fin 3) :=
-          ⟨fun i => W.weight (P.plane.faceVertex g i) x.1,
-            W.face_simplex g x.1 x.2⟩
+          ⟨fun i => W.weight (P.plane.faceVertex g i) x.val,
+            W.face_simplex g x.val x.property⟩
         let faceValue (g : P.plane.Face) (x : ↥(closure (P.plane.faceRegion g))) :
             Real × Real := M.faceMap g (faceCoords g x)
         ∀ (g : P.plane.Face), ∀ (x : ℝ × ℝ), ∀ (hg : x ∈ closure (P.plane.faceRegion g)), ∀ (v :
@@ -194,7 +194,7 @@ private theorem hVertexValue :
       · rintro rfl
         exact hvi
     simp [W.vertex_value, hk]
-  have hsimplex : ∀ k : Fin 3, (faceCoords g ⟨P.plane.position v, hg⟩).1 k =
+  have hsimplex : ∀ k : Fin 3, (faceCoords g ⟨P.plane.position v, hg⟩).val k =
       if k = i then 1 else 0 := by
     intro k
     exact hcoord k
@@ -210,8 +210,8 @@ private theorem hAgree :
             P3776T1SectorMaps P H E),
         let faceCoords (g : P.plane.Face) (x : ↥(closure (P.plane.faceRegion g))) :
             StandardSimplex (Fin 3) :=
-          ⟨fun i => W.weight (P.plane.faceVertex g i) x.1,
-            W.face_simplex g x.1 x.2⟩
+          ⟨fun i => W.weight (P.plane.faceVertex g i) x.val,
+            W.face_simplex g x.val x.property⟩
         let faceValue (g : P.plane.Face) (x : ↥(closure (P.plane.faceRegion g))) :
             Real × Real := M.faceMap g (faceCoords g x)
         (∀ (g : P.plane.Face), ∀ (i : Fin 3), ∀ (j : Fin 3), ∀ (x : Real × Real), ∀ (hg : x ∈
@@ -399,17 +399,17 @@ private theorem heq :
         let f (x : Real × Real) : Real × Real := M.faceMap (pick x) (coordinates x)
         let faceCoords (g : P.plane.Face) (x : ↥(closure (P.plane.faceRegion g))) :
             StandardSimplex (Fin 3) :=
-          ⟨fun i => W.weight (P.plane.faceVertex g i) x.1,
-            W.face_simplex g x.1 x.2⟩
+          ⟨fun i => W.weight (P.plane.faceVertex g i) x.val,
+            W.face_simplex g x.val x.property⟩
         let faceValue (g : P.plane.Face) (x : ↥(closure (P.plane.faceRegion g))) :
             Real × Real := M.faceMap g (faceCoords g x)
         (∀ g, ∀ h, ∀ x, ∀ (hg : x ∈ closure (P.plane.faceRegion g)), ∀ (hh : x ∈ closure
             (P.plane.faceRegion h)), faceValue g ⟨x, hg⟩ = faceValue h ⟨x, hh⟩) → (∀ (g :
-            P.plane.Face), ∀ x : ↥(closure (P.plane.faceRegion g)), f x.1 = faceValue g x) ) := by
+            P.plane.Face), ∀ x : ↥(closure (P.plane.faceRegion g)), f x.val = faceValue g x) ) := by
   classical
   intro ι P W H E M hcover pick hpick coordinates f faceCoords faceValue hAgree g x
   simpa [f, coordinates, faceValue, faceCoords] using
-    (hAgree (pick x.1) g x.1 (hpick x.1) x.2)
+    (hAgree (pick x.val) g x.val (hpick x.val) x.property)
 
 private theorem hcont :
     (by
@@ -427,16 +427,16 @@ private theorem hcont :
         let f (x : Real × Real) : Real × Real := M.faceMap (pick x) (coordinates x)
         let faceCoords (g : P.plane.Face) (x : ↥(closure (P.plane.faceRegion g))) :
             StandardSimplex (Fin 3) :=
-          ⟨fun i => W.weight (P.plane.faceVertex g i) x.1,
-            W.face_simplex g x.1 x.2⟩
+          ⟨fun i => W.weight (P.plane.faceVertex g i) x.val,
+            W.face_simplex g x.val x.property⟩
         let faceValue (g : P.plane.Face) (x : ↥(closure (P.plane.faceRegion g))) :
             Real × Real := M.faceMap g (faceCoords g x)
         (∀ (g : P.plane.Face), Continuous (faceValue g)) → (∀ (g : P.plane.Face), (∀ x :
-            ↥(closure (P.plane.faceRegion g)), f x.1 = faceValue g x) → (Continuous (fun x :
-            ↥(closure (P.plane.faceRegion g)) => f x.1))) ) := by
+            ↥(closure (P.plane.faceRegion g)), f x.val = faceValue g x) → (Continuous (fun x :
+            ↥(closure (P.plane.faceRegion g)) => f x.val))) ) := by
   classical
   intro ι P W H E M hcover pick hpick coordinates f faceCoords faceValue faceValue_continuous g heq
-  have heqFun : (fun x : ↥(closure (P.plane.faceRegion g)) => f x.1) =
+  have heqFun : (fun x : ↥(closure (P.plane.faceRegion g)) => f x.val) =
       faceValue g := funext heq
   rw [heqFun]
   exact faceValue_continuous g
@@ -485,8 +485,8 @@ theorem P3776T1PlaneMapExists {ι : Type} (P : PeriodicTileCore ι) :
   let f (x : Real × Real) : Real × Real := M.faceMap (pick x) (coordinates x)
   let faceCoords (g : P.plane.Face) (x : ↥(closure (P.plane.faceRegion g))) :
       StandardSimplex (Fin 3) :=
-    ⟨fun i => W.weight (P.plane.faceVertex g i) x.1,
-      W.face_simplex g x.1 x.2⟩
+    ⟨fun i => W.weight (P.plane.faceVertex g i) x.val,
+      W.face_simplex g x.val x.property⟩
   let faceValue (g : P.plane.Face) (x : ↥(closure (P.plane.faceRegion g))) :
       Real × Real := M.faceMap g (faceCoords g x)
   have faceCoords_continuous (g : P.plane.Face) := PlaneMapConstruction.faceCoords_continuous ι P
@@ -517,7 +517,7 @@ theorem P3776T1PlaneMapExists {ι : Type} (P : PeriodicTileCore ι) :
       (fun g => isClosed_closure)
       (fun g => ?_)
     rw [continuousOn_iff_continuous_domRestrict]
-    change Continuous (fun x : ↥(closure (P.plane.faceRegion g)) => f x.1)
+    change Continuous (fun x : ↥(closure (P.plane.faceRegion g)) => f x.val)
     have heq := PlaneMapConstruction.heq ι P W H E M hcover hpick hAgree g
     have hcont := PlaneMapConstruction.hcont ι P W H E M hcover hpick faceValue_continuous g heq
     exact hcont

@@ -179,7 +179,7 @@ theorem extends_shape_same (k : ℕ) {r r' : ℝ≥0} (h : r ≤ r') :
   · rw [heq, nth_shape_self] at he
     cases he
     refine ⟨(gdat P rl k, (gpth P rl k).cut (r' : ℝ≥0∞)), ?_, rfl,
-      isPiece_cut (gpth P rl k).1 (ENNReal.coe_le_coe.2 h)⟩
+      isPiece_cut (gpth P rl k).val (ENNReal.coe_le_coe.2 h)⟩
     rw [heq]
     exact nth_shape_self k r'
   · rw [nth_shape_gt k r hi] at he
@@ -277,7 +277,7 @@ theorem GTraj.unbounded {k : ℕ} {j0 : ℕ}
   choose! r hr hf using hcur
   have hnext : ∀ j, j0 ≤ j → r (j + 1) = r j + CycScheme.sStar P sc (T.S j) (T.O j) ∧
       0 < CycScheme.sStar P sc (T.S j) (T.O j) ∧
-      (r j + CycScheme.sStar P sc (T.S j) (T.O j) ∈ CDisc (gpth P rl k).1.fn ∨
+      (r j + CycScheme.sStar P sc (T.S j) (T.O j) ∈ CDisc (gpth P rl k).val.fn ∨
         ∃ m : ℕ, ((r j + CycScheme.sStar P sc (T.S j) (T.O j) : ℝ≥0) : ℝ) = β * m) := by
     intro j hj
     have hSj : T.S j = ((T.S j).1, false) := Prod.ext rfl (hf j hj)
@@ -315,13 +315,13 @@ theorem GTraj.unbounded {k : ℕ} {j0 : ℕ}
     change r (j0 + i + 1) < r (j0 + (i + 1) + 1)
     rw [show j0 + (i + 1) + 1 = j0 + i + 1 + 1 by ring, this.1]
     exact lt_add_of_pos_right _ this.2.1
-  have hmark : ∀ i, q i ∈ CDisc (gpth P rl k).1.fn ∨ ∃ m : ℕ, (q i : ℝ) = β * m := by
+  have hmark : ∀ i, q i ∈ CDisc (gpth P rl k).val.fn ∨ ∃ m : ℕ, (q i : ℝ) = β * m := by
     intro i
     have := hnext (j0 + i) (by omega)
     have e : q i = r (j0 + i) + CycScheme.sStar P sc (T.S (j0 + i)) (T.O (j0 + i)) := this.1
     rw [e]
     exact this.2.2
-  obtain ⟨i, hi⟩ := unbounded_of_marked (gpth P rl k).1 q hmono hmark M
+  obtain ⟨i, hi⟩ := unbounded_of_marked (gpth P rl k).val q hmono hmark M
   exact ⟨j0 + i + 1, by omega, q i, hr _ (by omega), hi⟩
 
 end CycSchemeGen

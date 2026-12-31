@@ -28,13 +28,13 @@ open scoped InnerProductSpace
 /-- Spatial test translate. -/
 noncomputable def spatialTestTranslate (a : EuclideanSpace ℝ (Fin 3))
     (f : SpatialTestFunction) : SpatialTestFunction :=
-  ⟨fun x => f.1 (x - a), f.2.1.comp (contDiff_id.sub contDiff_const),
-    f.2.2.comp_homeomorph (Homeomorph.subRight a)⟩
+  ⟨fun x => f.val (x - a), f.property.1.comp (contDiff_id.sub contDiff_const),
+    f.property.2.comp_homeomorph (Homeomorph.subRight a)⟩
 
 theorem tsupport_spatialTestTranslate (a : EuclideanSpace ℝ (Fin 3))
     (f : SpatialTestFunction) :
-    tsupport (spatialTestTranslate a f).1 = (fun x => x - a) ⁻¹' tsupport f.1 :=
-  tsupport_comp_eq_preimage f.1 (Homeomorph.subRight a)
+    tsupport (spatialTestTranslate a f).val = (fun x => x - a) ⁻¹' tsupport f.val :=
+  tsupport_comp_eq_preimage f.val (Homeomorph.subRight a)
 
 theorem spatialTestTranslate_neg_cancel (a : EuclideanSpace ℝ (Fin 3))
     (f : SpatialTestFunction) : spatialTestTranslate (-a) (spatialTestTranslate a f) = f := by
@@ -56,7 +56,7 @@ theorem complexSpatialFourier_translate (a : EuclideanSpace ℝ (Fin 3))
   rw [← integral_add_right_eq_self
     (fun x : EuclideanSpace ℝ (Fin 3) =>
       Complex.exp (-(Complex.I * spatialDot z (fun i => (x i : ℂ)))) *
-        ((spatialTestTranslate a f).1 x : ℂ)) a]
+        ((spatialTestTranslate a f).val x : ℂ)) a]
   simp only [spatialTestTranslate, add_sub_cancel_right, spatialDot_ofReal_add]
   rw [← integral_const_mul]
   apply integral_congr_ae

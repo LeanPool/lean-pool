@@ -103,12 +103,12 @@ theorem exists_openConnIn_column_ge {ω : BondConfig (LatticeModels.Site 2)} (h�
   | nil =>
     intro hu hv
     rename_i u
-    exact ⟨u, le_antisymm hv hu, ⟨u.2, hu⟩, ⟨u.2, hu⟩, SimpleGraph.Reachable.refl _⟩
+    exact ⟨u, le_antisymm hv hu, ⟨u.property, hu⟩, ⟨u.property, hu⟩, SimpleGraph.Reachable.refl _⟩
   | cons hadj p ih =>
     intro hu hv
     rename_i u w v'
     rcases hu.eq_or_lt with hua | hua
-    · exact ⟨u, hua.symm, ⟨u.2, hu⟩, ⟨u.2, hu⟩, SimpleGraph.Reachable.refl _⟩
+    · exact ⟨u, hua.symm, ⟨u.property, hu⟩, ⟨u.property, hu⟩, SimpleGraph.Reachable.refl _⟩
     · have hadj' : (openGraph ω).Adj u w := hadj
       have hw : a ≤ (w : LatticeModels.Site 2) 0 := by
         have hzd : (LatticeModels.zdGraph 2).Adj (u : LatticeModels.Site 2) (w :
@@ -117,7 +117,7 @@ theorem exists_openConnIn_column_ge {ω : BondConfig (LatticeModels.Site 2)} (h�
         have := (zdGraph_adj_apply_le hzd 0).2
         omega
       obtain ⟨z, hz, huS, hzS, hr⟩ := ih hw hv
-      refine ⟨z, hz, ⟨u.2, hu⟩, hzS, ?_⟩
+      refine ⟨z, hz, ⟨u.property, hu⟩, hzS, ?_⟩
       refine SimpleGraph.Reachable.trans (SimpleGraph.Adj.reachable ?_) hr
       simpa [SimpleGraph.induce_adj] using hadj'
 

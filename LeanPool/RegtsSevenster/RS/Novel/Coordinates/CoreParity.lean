@@ -114,9 +114,7 @@ theorem core_parity (W : ClosedFragment)
           p.1 < p.2 ∧ p.1 ∈ edgeIndexSet W F ∧
           p.2 ∈ edgeIndexSet W F)).card *
         (-1 : ℂ) ^ inRepCount W F o) *
-      ∏ v : Fin (ds W).length,
-        (sortSign ((pairFlagList (F := F) o
-            (blockVertex W v)).map
+      ∏ v : Fin (ds W).length, (sortSign ((pairFlagList (F := F) o (blockVertex W v)).map
           (fun f => sortKey W f.val)) : ℂ) =
     (-1 : ℂ) ^ κ.circuitCount := by
   classical
@@ -207,9 +205,7 @@ theorem core_parity (W : ClosedFragment)
     push_cast
     ring
   -- the vertex product is the D-end key sortSign
-  rw [show (∏ v : Fin (ds W).length,
-      (sortSign ((pairFlagList (F := F) o
-          (blockVertex W v)).map
+  rw [show (∏ v : Fin (ds W).length, (sortSign ((pairFlagList (F := F) o (blockVertex W v)).map
         (fun f => sortKey W f.val)) : ℂ)) =
     (sortSign ((globalPairList W F o).map
       (fun f => sortKey W f.val)) : ℂ) from
@@ -285,25 +281,17 @@ theorem core_parity (W : ClosedFragment)
           rw [← pow_add, ← two_mul, pow_mul]
           norm_num
         rw [pow_add]
-        calc ((-1 : ℂ) ^ (Finset.univ.filter
-            (fun p : Fin (edgeCount W) ×
-                Fin (edgeCount W) =>
+        calc ((-1 : ℂ) ^ (Finset.univ.filter (fun p : Fin (edgeCount W) × Fin (edgeCount W) =>
               p.1 < p.2 ∧ p.1 ∈ edgeIndexSet W F ∧
               p.2 ∈ edgeIndexSet W F)).card *
             (-1 : ℂ) ^ ((edgeIndexSet W F).filter (fun i =>
-              o.isOut ((starFlagEnum W).symm
-                (Fin.castAdd (edgeCount W) i)) =
-                true)).card *
+              o.isOut ((starFlagEnum W).symm (Fin.castAdd (edgeCount W) i)) = true)).card *
             ((Equiv.Perm.sign (κ.outPerm o) : ℤ) : ℂ)) *
-            ((-1 : ℂ) ^ (Finset.univ.filter
-              (fun p : Fin (edgeCount W) ×
-                  Fin (edgeCount W) =>
+            ((-1 : ℂ) ^ (Finset.univ.filter (fun p : Fin (edgeCount W) × Fin (edgeCount W) =>
                 p.1 < p.2 ∧ p.1 ∈ edgeIndexSet W F ∧
                 p.2 ∈ edgeIndexSet W F)).card *
               (-1 : ℂ) ^ inRepCount W F o)
-            = (((-1 : ℂ) ^ (Finset.univ.filter
-                (fun p : Fin (edgeCount W) ×
-                    Fin (edgeCount W) =>
+            = (((-1 : ℂ) ^ (Finset.univ.filter (fun p : Fin (edgeCount W) × Fin (edgeCount W) =>
                   p.1 < p.2 ∧ p.1 ∈ edgeIndexSet W F ∧
                   p.2 ∈ edgeIndexSet W F)).card) *
               ((-1 : ℂ) ^ (Finset.univ.filter

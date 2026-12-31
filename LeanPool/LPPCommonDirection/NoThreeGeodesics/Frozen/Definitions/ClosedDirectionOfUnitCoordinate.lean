@@ -34,8 +34,8 @@ namespace LPP.NoThreeGeodesics
 /-- Coordinate parametrization `(t,1-t)` of `𝒰`, Section 2.1. -/
 def closedDirectionOfUnitCoordinate (t : Set.Icc (0 : ℝ) 1) :
     ClosedDirection :=
-  ⟨(⟨t.1, t.2.1⟩, ⟨1 - t.1, sub_nonneg.mpr t.2.2⟩), by
-    change t.1 + (1 - t.1) = 1
+  ⟨(⟨t.val, t.property.1⟩, ⟨1 - t.val, sub_nonneg.mpr t.property.2⟩), by
+    change t.val + (1 - t.val) = 1
     ring⟩
 
 end LPP.NoThreeGeodesics

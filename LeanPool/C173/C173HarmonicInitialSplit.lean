@@ -94,9 +94,9 @@ theorem gaussian_initial_split [Nonempty ι] [IsProbabilityMeasure P] {X : Ω �
   have hYX (i : ι) : cov[Y, fun w ↦ X w i; P] = v := by
     simp only [Y, initialBright, covariance_fun_sum_left hLp (hLp i), hEntry, hCol]
   have hYY : cov[Y, Y; P] = (Fintype.card ι : ℝ) * v := by
-    conv_lhs => congr; rw [show Y = (fun w ↦ ∑ i, X w i) from rfl]
-    rw [covariance_fun_sum_left hLp hYLp]
-    simp [hXY]
+    change cov[Y, (fun w ↦ ∑ i, X w i); P] = _
+    rw [covariance_fun_sum_right hLp hYLp]
+    simp [hYX]
   have hc : c * ((Fintype.card ι : ℝ) * v) = v := by
     have hN : (Fintype.card ι : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
     rw [← mul_assoc, inv_mul_cancel₀ hN, one_mul]

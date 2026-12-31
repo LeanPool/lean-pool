@@ -554,22 +554,17 @@ private theorem list_sum_eq_staticNsum {α : Type*} {l : List α} (hnd : l.Nodup
   rw [htf, List.sum_toFinset _ hnd]
 
 private theorem tameBridgeTransport {α : Type*} [DecidableEq α]
-    {H : Hypermap α} (htp : StaticTamePlanarHypermap H)
-    {wH : Set α → ℕ}
+    {H : Hypermap α} (htp : StaticTamePlanarHypermap H) {wH : Set α → ℕ}
     {L : fgraph ℕ} {hL : GoodList L} (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL)
     {f : α → ℕ × ℕ} (hbij : Set.BijOn f H.darts (HL L hL).darts)
-    (hcomm : ∀ x ∈ H.darts,
-      (HL L hL).edgeMap (f x) = f (H.edgeMap x) ∧
-      (HL L hL).nodeMap (f x) = f (H.nodeMap x) ∧
-      (HL L hL).faceMap (f x) = f (H.faceMap x)) :
+    (hcomm : ∀ x ∈ H.darts, (HL L hL).edgeMap (f x) = f (H.edgeMap x) ∧
+      (HL L hL).nodeMap (f x) = f (H.nodeMap x) ∧ (HL L hL).faceMap (f x) = f (H.faceMap x)) :
     let wG : Set (ℕ × ℕ) → ℕ := fun F => wH {x : α | x ∈ H.darts ∧ f x ∈ F}
     let wL : List ℕ → ℕ := fun face => wG {d : ℕ × ℕ | d ∈ listPairs face}
-    (∀ x ∈ H.darts, ∀ (P : ℕ → Prop),
-      staticNsum (StaticMeetingNodeSet (HL L hL) P (f x)) wG =
+    (∀ x ∈ H.darts, ∀ (P : ℕ → Prop), staticNsum (StaticMeetingNodeSet (HL L hL) P (f x)) wG =
         staticNsum (StaticMeetingNodeSet H P x) wH) ∧
     (staticNsum (HL L hL).faceSet wG = staticNsum H.faceSet wH) ∧
-    (∀ {v : ℕ} {dv : ℕ × ℕ}, dv ∈ listOfDarts L → dv.1 = v →
-      ∀ (P : ℕ → Prop) [DecidablePred P],
+    (∀ {v : ℕ} {dv : ℕ × ℕ}, dv ∈ listOfDarts L → dv.1 = v → ∀ (P : ℕ → Prop) [DecidablePred P],
       (((facesAtF L v).filter fun l => decide (P l.length)).map wL).sum =
         staticNsum (StaticMeetingNodeSet (HL L hL) P dv) wG) ∧
     (∀ v ∈ vertsF L, ∃ x ∈ H.darts, f x ∈ listOfDarts L ∧ (f x).1 = v) ∧
@@ -585,8 +580,7 @@ private theorem tameBridgeTransport {α : Type*} [DecidableEq α]
       exceptF L v = (StaticExceptMeetingNode H x).ncard) ∧
     (∀ {v x}, x ∈ H.darts → f x ∈ listOfDarts L → (f x).1 = v →
       vertextypeF L v = staticTypeOfNode H x) ∧
-    (∀ {v x}, x ∈ H.darts → f x ∈ listOfDarts L → (f x).1 = v →
-      degF L v = (H.node x).ncard) := by
+    (∀ {v x}, x ∈ H.darts → f x ∈ listOfDarts L → (f x).1 = v → degF L v = (H.node x).ncard) := by
   intro wG wL
   have hn : ∀ x ∈ H.darts, (HL L hL).nodeMap (f x) = f (H.nodeMap x) := fun x hx => (hcomm x hx).2.1
   have hf : ∀ x ∈ H.darts, (HL L hL).faceMap (f x) = f (H.faceMap x) := fun x hx => (hcomm x hx).2.2
@@ -628,8 +622,7 @@ private theorem tameBridgeTransport {α : Type*} [DecidableEq α]
   -- l ∈ (facesAtF L v).filter (fun l => decide (P l.length))}`!
   have hmeet_list_img : ∀ {v : ℕ} {dv : ℕ × ℕ}, dv ∈ listOfDarts L → dv.1 = v →
       ∀ (P : ℕ → Prop) [DecidablePred P],
-      StaticMeetingNodeSet (HL L hL) P dv =
-        (fun l : List ℕ => {d : ℕ × ℕ | d ∈ listPairs l}) ''
+      StaticMeetingNodeSet (HL L hL) P dv = (fun l : List ℕ => {d : ℕ × ℕ | d ∈ listPairs l}) ''
           {l : List ℕ | l ∈ (facesAtF L v).filter fun l => decide (P l.length)} := by
     intro v dv hdvL hdv1 P _
     ext F; constructor
@@ -657,10 +650,9 @@ private theorem tameBridgeTransport {α : Type*} [DecidableEq α]
         rw [node_HL_eq_fiber hL hGN hdvL]; exact ⟨hyL, hy1.trans hdv1.symm⟩
       refine ⟨y, (mem_darts_HL_iff hL).mpr hyL, hfl.symm, ?_, hyn⟩
       rw [hfl, listPairs_set_ncard hL hlL]; exact hPl
-  have hmeet_list_card : ∀ {v : ℕ} {dv : ℕ × ℕ}, dv ∈ listOfDarts L → dv.1 = v →
-      ∀ (P : ℕ → Prop) [DecidablePred P],
-      ((facesAtF L v).filter fun l => decide (P l.length)).length =
-        (StaticMeetingNodeSet (HL L hL) P dv).ncard := by
+  have hmeet_list_card : ∀ {v : ℕ} {dv : ℕ × ℕ}, dv ∈ listOfDarts L → dv.1 = v → ∀ (P : ℕ → Prop)
+      [DecidablePred P], ((facesAtF L v).filter fun l => decide (P l.length)).length =
+      (StaticMeetingNodeSet (HL L hL) P dv).ncard := by
     intro v dv hdvL hdv1 P _
     rw [hmeet_list_img hdvL hdv1 P]
     have hsub : {l : List ℕ | l ∈ (facesAtF L v).filter fun l => decide (P l.length)} ⊆ {l | l ∈ L}
@@ -682,8 +674,7 @@ private theorem tameBridgeTransport {α : Type*} [DecidableEq α]
     have hnd : ((facesAtF L v).filter fun l => decide (P l.length)).Nodup :=
       ((goodList_nodup hL).filter _).filter _
     have hfin : ({l : List ℕ | l ∈ (facesAtF L v).filter fun l => decide (P l.length)} : Set (List
-      ℕ)).Finite :=
-      Set.Finite.ofFinset _ (fun _ => List.mem_toFinset)
+      ℕ)).Finite := Set.Finite.ofFinset _ (fun _ => List.mem_toFinset)
     have hsub : {l : List ℕ | l ∈ (facesAtF L v).filter fun l => decide (P l.length)} ⊆ {l | l ∈ L}
       := by
       intro l hl; simp only [Set.mem_ofPred_eq, List.mem_filter, facesAtF] at hl; exact hl.1.1
@@ -786,33 +777,27 @@ Transports `StaticTamePlanarHypermap H` + `AdmissibleS7Hypermap H wH` along `H.I
 directly to **`tameTightS7_fgraph L`** (ZERO `Graph`, ZERO `GoodGraphV4`, ZERO `PlaneGraphs`,
 drop-in compatible with `TextCapstoneTight` / `admissibleS7_hypermap` for ALL families
 `Tri`/`Quad`/`Pent`/`Hex`!). -/
-theorem tameTightS7_fgraph_of_hypermap_s7_with_w {α : Type*} [DecidableEq α]
-    {H : Hypermap α} (htp : StaticTamePlanarHypermap H)
-    {wH : Set α → ℕ} (hadmS7 : AdmissibleS7Hypermap H wH)
+theorem tameTightS7_fgraph_of_hypermap_s7_with_w {α : Type*} [DecidableEq α] {H : Hypermap α}
+    (htp : StaticTamePlanarHypermap H) {wH : Set α → ℕ} (hadmS7 : AdmissibleS7Hypermap H wH)
     {L : fgraph ℕ} {hL : GoodList L} (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL)
-    {f : α → ℕ × ℕ} (hbij : Set.BijOn f H.darts (HL L hL).darts)
-    (hcomm : ∀ x ∈ H.darts,
-      (HL L hL).edgeMap (f x) = f (H.edgeMap x) ∧
-      (HL L hL).nodeMap (f x) = f (H.nodeMap x) ∧
-      (HL L hL).faceMap (f x) = f (H.faceMap x)) :
-    tame9aF L ∧ tame10F L ∧ tame11aF L ∧ tame11bF L ∧ tame12oF L ∧
-      ∃ wL : List ℕ → ℕ, admissibleS7F wL L ∧ (L.map wL).sum < squanderTarget ∧
-        (∀ face ∈ L, ∀ x ∈ H.darts, f x ∈ listPairs face → wL face = wH (H.face x)) := by
+    {f : α → ℕ × ℕ} (hbij : Set.BijOn f H.darts (HL L hL).darts) (hcomm : ∀ x ∈ H.darts,
+    (HL L hL).edgeMap (f x) = f (H.edgeMap x) ∧ (HL L hL).nodeMap (f x) = f (H.nodeMap x) ∧
+    (HL L hL).faceMap (f x) = f (H.faceMap x)) : tame9aF L ∧ tame10F L ∧ tame11aF L ∧ tame11bF L ∧
+    tame12oF L ∧ ∃ wL : List ℕ → ℕ, admissibleS7F wL L ∧ (L.map wL).sum < squanderTarget ∧
+    (∀ face ∈ L, ∀ x ∈ H.darts, f x ∈ listPairs face → wL face = wH (H.face x)) := by
   have hn : ∀ x ∈ H.darts, (HL L hL).nodeMap (f x) = f (H.nodeMap x) := fun x hx => (hcomm x hx).2.1
   have hf : ∀ x ∈ H.darts, (HL L hL).faceMap (f x) = f (H.faceMap x) := fun x hx => (hcomm x hx).2.2
   let wG : Set (ℕ × ℕ) → ℕ := fun F => wH {x : α | x ∈ H.darts ∧ f x ∈ F}
   let wL : List ℕ → ℕ := fun face => wG {d : ℕ × ℕ | d ∈ listPairs face}
-  obtain ⟨hmeet_sum, hfaceSet_sum, hmeet_list_sum, hv_to_x, htri_eq, hquad_eq,
-    hpent_eq, hhex_eq, hexcept_eq, hvtype_eq, hdeg_H⟩ :=
-    tameBridgeTransport htp (wH := wH) hUniq hGN hbij hcomm
+  obtain ⟨hmeet_sum, hfaceSet_sum, hmeet_list_sum, hv_to_x, htri_eq, hquad_eq, hpent_eq, hhex_eq,
+    hexcept_eq, hvtype_eq, hdeg_H⟩ := tameBridgeTransport htp (wH := wH) hUniq hGN hbij hcomm
   obtain ⟨_, _, _, _, _, _, ht9a, ht10, ht11a, ht11b, ht12o, _⟩ := htp
   obtain ⟨hA1, hA2, hA3, hAT1, hAT2, hAQ1, hAQ2, hAQ3, hATot, hATotal⟩ := hadmS7
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · -- `tame9aF L`
     intro face hface
     have hfne : face ≠ [] := hL.2.1 face hface
-    have hlp_ne : listPairs face ≠ [] :=
-      List.length_pos_iff_ne_nil.mp (by
+    have hlp_ne : listPairs face ≠ [] := List.length_pos_iff_ne_nil.mp (by
         rw [listPairs_length]
         exact List.length_pos_iff_ne_nil.mpr hfne)
     obtain ⟨d, hdlp⟩ := List.exists_mem_of_ne_nil _ hlp_ne
@@ -875,8 +860,7 @@ theorem tameTightS7_fgraph_of_hypermap_s7_with_w {α : Type*} [DecidableEq α]
     have hny_eq : H.node y = H.node x := orbitMap_eq_of_mem H.nodeMap_permutes hyn
     have hty_eq : staticTypeOfNode H y = staticTypeOfNode H x := by
       simp only [staticTypeOfNode, StaticTriMeetingNode, StaticQuadMeetingNode,
-        StaticExceptMeetingNode,
-        StaticMeetingNodeSet, hny_eq]
+        StaticExceptMeetingNode, StaticMeetingNodeSet, hny_eq]
     rw [hdeg_H hx hfxL hfx1, hvtype_eq hx hfxL hfx1, ← hny_eq, ← hty_eq]
     exact ⟨(ht12o y hy).2 h5, fun h6 => (ht12o y hy).1 ⟨h5, h6⟩⟩
   · -- `tame13aS7F L` with witness `wL`!
@@ -884,8 +868,7 @@ theorem tameTightS7_fgraph_of_hypermap_s7_with_w {α : Type*} [DecidableEq α]
     · -- `admissible1F`
       intro face hface
       have hfne : face ≠ [] := hL.2.1 face hface
-      have hlp_ne : listPairs face ≠ [] :=
-        List.length_pos_iff_ne_nil.mp (by
+      have hlp_ne : listPairs face ≠ [] := List.length_pos_iff_ne_nil.mp (by
           rw [listPairs_length]
           exact List.length_pos_iff_ne_nil.mpr hfne)
       obtain ⟨d, hdlp⟩ := List.exists_mem_of_ne_nil _ hlp_ne
@@ -977,8 +960,7 @@ theorem tameTightS7_fgraph_of_hypermap_s7_with_w {α : Type*} [DecidableEq α]
           obtain ⟨l, hlL, hdlp⟩ := rxMemListDarts.mp ((mem_darts_HL_iff hL).mp hdD)
           exact ⟨l, hlL, (face_HL_eq_listPairs hL hlL (hUniq l hlL) hdlp).symm⟩
         · rintro ⟨l, hlL, rfl⟩
-          have hlp_ne : listPairs l ≠ [] :=
-            List.length_pos_iff_ne_nil.mp (by
+          have hlp_ne : listPairs l ≠ [] := List.length_pos_iff_ne_nil.mp (by
               rw [listPairs_length]
               exact List.length_pos_iff_ne_nil.mpr (hL.2.1 l hlL))
           obtain ⟨d, hdlp⟩ := List.exists_mem_of_ne_nil _ hlp_ne

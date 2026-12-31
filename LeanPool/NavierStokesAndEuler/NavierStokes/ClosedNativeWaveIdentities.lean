@@ -111,7 +111,7 @@ theorem along_along_const_germ {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     {V : D → D} {f : D → E} {c : E} {x : D}
     (hf : along V f =ᶠ[𝓝 x] fun _ => c) : along V (along V f) x = 0 := by
   rw [along_germ V hf]
-  simp only [along, fderiv_fun_const, Pi.zero_apply, zero_apply]
+  simp only [along, fderiv_fun_const, zero_apply]
 
 theorem cylindricalLaplacian_angular_independent_at {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]

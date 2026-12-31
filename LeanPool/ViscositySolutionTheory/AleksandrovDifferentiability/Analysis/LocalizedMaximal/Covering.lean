@@ -35,11 +35,11 @@ variable {μ : Measure ℝ} {t : ℝ}
 
 /-- Left endpoint of a source maximal witness interval. -/
 def left (I : SourceMaximalWitnessInterval μ t) : ℝ :=
-  I.1.1
+  I.val.1
 
 /-- Right endpoint of a source maximal witness interval. -/
 def right (I : SourceMaximalWitnessInterval μ t) : ℝ :=
-  I.1.2
+  I.val.2
 
 /-- Underlying open interval of a source maximal witness. -/
 def interval (I : SourceMaximalWitnessInterval μ t) : Set ℝ :=
@@ -54,15 +54,15 @@ def radius (I : SourceMaximalWitnessInterval μ t) : ℝ :=
   (I.right - I.left) / 2
 
 theorem left_lt_right (I : SourceMaximalWitnessInterval μ t) : I.left < I.right :=
-  I.2.1
+  I.property.1
 
 theorem interval_subset_sourceMaximalDomain (I : SourceMaximalWitnessInterval μ t) :
     I.interval ⊆ sourceMaximalDomain :=
-  I.2.2.1
+  I.property.2.1
 
 theorem average_gt (I : SourceMaximalWitnessInterval μ t) :
     t < openIntervalMeasureAverage μ I.left I.right :=
-  I.2.2.2
+  I.property.2.2
 
 theorem radius_pos (I : SourceMaximalWitnessInterval μ t) : 0 < I.radius := by
   rw [radius]
@@ -259,8 +259,8 @@ theorem volume_biUnion_enlarged_witnessBall_le_tsum
             (τ * SourceMaximalWitnessInterval.radius I)) ≤
       ∑' I : u,
         volume
-          (Metric.ball (SourceMaximalWitnessInterval.center I.1)
-            (τ * SourceMaximalWitnessInterval.radius I.1)) := by
+          (Metric.ball (SourceMaximalWitnessInterval.center I.val)
+            (τ * SourceMaximalWitnessInterval.radius I.val)) := by
   exact measure_biUnion_le volume hcount
     (fun I : SourceMaximalWitnessInterval μ t =>
       Metric.ball (SourceMaximalWitnessInterval.center I)
@@ -276,7 +276,7 @@ theorem volume_biUnion_enlarged_witnessBall_le_tsum_average
             (τ * SourceMaximalWitnessInterval.radius I)) ≤
       ∑' I : u,
         ENNReal.ofReal
-          ((τ / t) * μ.real (SourceMaximalWitnessInterval.interval I.1)) := by
+          ((τ / t) * μ.real (SourceMaximalWitnessInterval.interval I.val)) := by
   calc
     volume
         (⋃ I ∈ u,
@@ -284,15 +284,15 @@ theorem volume_biUnion_enlarged_witnessBall_le_tsum_average
             (τ * SourceMaximalWitnessInterval.radius I)) ≤
         ∑' I : u,
           volume
-            (Metric.ball (SourceMaximalWitnessInterval.center I.1)
-              (τ * SourceMaximalWitnessInterval.radius I.1)) :=
+            (Metric.ball (SourceMaximalWitnessInterval.center I.val)
+              (τ * SourceMaximalWitnessInterval.radius I.val)) :=
       volume_biUnion_enlarged_witnessBall_le_tsum (μ := μ) (t := t) (τ := τ) hcount
     _ ≤
         ∑' I : u,
           ENNReal.ofReal
-            ((τ / t) * μ.real (SourceMaximalWitnessInterval.interval I.1)) :=
+            ((τ / t) * μ.real (SourceMaximalWitnessInterval.interval I.val)) :=
       tsum_le_tsum fun I =>
-        SourceMaximalWitnessInterval.volume_enlargedBall_le_of_average I.1 ht hτ
+        SourceMaximalWitnessInterval.volume_enlargedBall_le_of_average I.val ht hτ
 
 /-- The source pointwise ball estimate summed in measure-valued form over a countable selected
 witness family. -/
@@ -305,7 +305,7 @@ theorem volume_biUnion_enlarged_witnessBall_le_mul_tsum_measure
           Metric.ball (SourceMaximalWitnessInterval.center I)
             (τ * SourceMaximalWitnessInterval.radius I)) ≤
       ENNReal.ofReal (τ / t) *
-        ∑' I : u, μ (SourceMaximalWitnessInterval.interval I.1) := by
+        ∑' I : u, μ (SourceMaximalWitnessInterval.interval I.val) := by
   calc
     volume
         (⋃ I ∈ u,
@@ -313,24 +313,24 @@ theorem volume_biUnion_enlarged_witnessBall_le_mul_tsum_measure
             (τ * SourceMaximalWitnessInterval.radius I)) ≤
         ∑' I : u,
           volume
-            (Metric.ball (SourceMaximalWitnessInterval.center I.1)
-              (τ * SourceMaximalWitnessInterval.radius I.1)) :=
+            (Metric.ball (SourceMaximalWitnessInterval.center I.val)
+              (τ * SourceMaximalWitnessInterval.radius I.val)) :=
       volume_biUnion_enlarged_witnessBall_le_tsum (μ := μ) (t := t) (τ := τ) hcount
     _ ≤
         ∑' I : u,
           ENNReal.ofReal (τ / t) *
-            μ (SourceMaximalWitnessInterval.interval I.1) := by
+            μ (SourceMaximalWitnessInterval.interval I.val) := by
       refine tsum_le_tsum fun I => ?_
       have hfiniteI :
-          μ (SourceMaximalWitnessInterval.interval I.1) ≠ ⊤ :=
+          μ (SourceMaximalWitnessInterval.interval I.val) ≠ ⊤ :=
         (measure_ne_top_of_subset
-          (SourceMaximalWitnessInterval.interval_subset_sourceMaximalDomain I.1)
+          (SourceMaximalWitnessInterval.interval_subset_sourceMaximalDomain I.val)
           hfinite.ne)
       exact SourceMaximalWitnessInterval.volume_enlargedBall_le_mul_measure_interval
-        I.1 ht hτ hfiniteI
+        I.val ht hτ hfiniteI
     _ =
         ENNReal.ofReal (τ / t) *
-          ∑' I : u, μ (SourceMaximalWitnessInterval.interval I.1) := by
+          ∑' I : u, μ (SourceMaximalWitnessInterval.interval I.val) := by
       rw [ENNReal.tsum_mul_left]
 
 /-- Disjoint witness balls give disjoint witness intervals. -/
@@ -355,7 +355,7 @@ theorem tsum_measure_witnessInterval_le_sourceMaximalDomain
         (fun I : SourceMaximalWitnessInterval μ t =>
           Metric.ball (SourceMaximalWitnessInterval.center I)
             (SourceMaximalWitnessInterval.radius I))) :
-    (∑' I : u, μ (SourceMaximalWitnessInterval.interval I.1)) ≤ μ sourceMaximalDomain := by
+    (∑' I : u, μ (SourceMaximalWitnessInterval.interval I.val)) ≤ μ sourceMaximalDomain := by
   have hdisjInterval :
       u.PairwiseDisjoint fun I : SourceMaximalWitnessInterval μ t =>
         SourceMaximalWitnessInterval.interval I :=
@@ -363,7 +363,7 @@ theorem tsum_measure_witnessInterval_le_sourceMaximalDomain
   have hmeasure :
       μ
           (⋃ I ∈ u, SourceMaximalWitnessInterval.interval I) =
-        ∑' I : u, μ (SourceMaximalWitnessInterval.interval I.1) :=
+        ∑' I : u, μ (SourceMaximalWitnessInterval.interval I.val) :=
     measure_biUnion hcount hdisjInterval fun _ _ => measurableSet_Ioo
   have hsubset :
       (⋃ I ∈ u, SourceMaximalWitnessInterval.interval I) ⊆ sourceMaximalDomain := by
@@ -372,7 +372,7 @@ theorem tsum_measure_witnessInterval_le_sourceMaximalDomain
     rcases Set.mem_iUnion.mp hxI with ⟨_hIu, hx_interval⟩
     exact SourceMaximalWitnessInterval.interval_subset_sourceMaximalDomain I hx_interval
   calc
-    (∑' I : u, μ (SourceMaximalWitnessInterval.interval I.1)) =
+    (∑' I : u, μ (SourceMaximalWitnessInterval.interval I.val)) =
         μ (⋃ I ∈ u, SourceMaximalWitnessInterval.interval I) := hmeasure.symm
     _ ≤ μ sourceMaximalDomain := measure_mono hsubset
 

@@ -39,7 +39,7 @@ abbrev embed : C(X, ℝ) →L[ℝ] H := ContinuousMap.toLp (E := ℝ) 2 (volume 
 
 /-- Restrict a continuous real-line function to the unit interval. -/
 def restrictFn (f : ℝ → ℝ) (hf : Continuous f) : C(X,ℝ) :=
-  ⟨fun x => f x, hf.comp continuous_subtype_val⟩
+  ⟨fun x => f x, hf.comp continuous_subtypeVal⟩
 
 /-- The integration-by-parts functional associated with a smooth interval test. -/
 def test (φ : ℝ → ℝ) (hφ : ContDiff ℝ 1 φ) : Pair →L[ℝ] ℝ :=

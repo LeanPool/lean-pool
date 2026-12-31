@@ -154,7 +154,7 @@ theorem euclideanHsESeminorm_le_mul_normalizedEuclideanLpENorm_add_continuousKSe
   let L : ℝ≥0∞ :=
     (unitCenteredCubeDomain d).normalizedEuclideanLpENorm (2 : ℝ≥0∞) F
   let I : ℝ≥0∞ := ∫⁻ t in Set.Ioo (0 : ℝ) 1,
-    continuousKSeminormIntegrand s.1 F t
+    continuousKSeminormIntegrand s.val F t
   let A : ℝ≥0∞ := allDimensionalHsToSampleConstant d
   let C : ℝ≥0∞ := (triadicContinuousKLowerSeriesConstant s)⁻¹
   calc

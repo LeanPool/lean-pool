@@ -122,7 +122,7 @@ private theorem smoothVersion_windowCoefficient_abs_summable
     simp only [norm_smul]
     rw [Complex.norm_conj]
     unfold globalWindowFourierMode
-    simp only [norm_mul, fourier_apply, Circle.norm_coe, norm_prod]
+    simp only [norm_mul, AddCircle.fourier_apply, Circle.norm_coe, norm_prod]
     simp
   have hreal : Summable (fun k : WindowFrequency =>
       |(smoothVersionWindowCoefficientFormula Phi a b k z).re|) := by
@@ -227,6 +227,16 @@ private theorem windowLp_uniform_control {F : ℕ → SpaceTime → ℝ} {S : Se
     simp
   exact ⟨hui, hut⟩
 
+private theorem volume_windowInterval_ne_top (a b : ℝ) :
+    (volume : Measure SpaceTime) (windowInterval a b) ≠ (⊤ : ENNReal) := by
+  have hcompact : IsCompact (Icc a b ×ˢ (Set.univ : Set Torus3)) :=
+    isCompact_Icc.prod isCompact_univ
+  have hfinite : (volume : Measure SpaceTime)
+      (Icc a b ×ˢ (Set.univ : Set Torus3)) < (⊤ : ENNReal) :=
+    hcompact.measure_lt_top
+  apply (lt_of_le_of_lt (measure_mono (μ := (volume : Measure SpaceTime)) ?_) hfinite).ne
+  exact Set.prod_mono Ioc_subset_Icc_self subset_rfl
+
 theorem smoothVersion_windowPhysicalKernel_tendsto_Lp
     {Phi : SpaceTime → ℝ} (hPhi : IsSmoothOnSpaceTime Phi)
     {R N : ℝ} (hR : ∀ q : SpaceTime, R < |q.1| → Phi q = 0)
@@ -319,7 +329,7 @@ theorem smoothVersion_windowPhysicalKernel_tendsto_Lp
       ring
     rw [hamp, norm_smul, Complex.norm_conj]
     unfold globalWindowFourierMode
-    simp only [norm_mul, fourier_apply, Circle.norm_coe, norm_prod]
+    simp only [norm_mul, AddCircle.fourier_apply, Circle.norm_coe, norm_prod]
     simp
   have hseries_point (y : UnitAddTorus (Fin 4)) :
       Tendsto (fun n => ∑ i ∈ s n,
@@ -411,15 +421,8 @@ theorem smoothVersion_windowPhysicalKernel_tendsto_Lp
       _ ≤ ∑' i : Sum WindowFrequency WindowFrequency,
           |smoothVersionWindowSeriesTerm Phi a b i z| :=
         Summable.sum_le_tsum _ (fun _ _ => abs_nonneg _) hcoef
-  have hwindow : (volume : Measure SpaceTime) (windowInterval a b) ≠ (⊤ : ENNReal) := by
-    have hcompact : IsCompact (Icc a b ×ˢ (Set.univ : Set Torus3)) :=
-      isCompact_Icc.prod isCompact_univ
-    have hfinite : (volume : Measure SpaceTime)
-        (Icc a b ×ˢ (Set.univ : Set Torus3)) < (⊤ : ENNReal) :=
-      hcompact.measure_lt_top
-    apply (lt_of_le_of_lt (measure_mono (μ := (volume : Measure SpaceTime)) ?_) hfinite).ne
-    exact Set.prod_mono Ioc_subset_Icc_self subset_rfl
-  obtain ⟨hui, hut⟩ := windowLp_uniform_control hA0 hFmeas hFbound hFzero hwindow
+  obtain ⟨hui, hut⟩ := windowLp_uniform_control hA0 hFmeas hFbound hFzero
+    (volume_windowInterval_ne_top a b)
   refine ⟨s, hscover, hsmono, hK, ?_⟩
   change Tendsto (fun n => (hK n).toLp (F n)) atTop
     (𝓝 ((memLp_translate_of_isSmoothOnSpaceTime_of_timeSupport hPhi hR z).toLp

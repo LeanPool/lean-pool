@@ -42,11 +42,11 @@ theorem HasCountableClopenEnvelopes.exists_clopen_separator
   let : Countable Z := hcZ.to_subtype
   let : LocallyCompactSpace Z := hZ.isOpen.isOpenEmbedding_subtypeVal.locallyCompactSpace
   obtain ⟨C, hC, hAC, hCB⟩ := exists_clopen_separator_of_countable_locallyCompact
-    (hA.preimage (continuous_subtype_val (p := (· ∈ Z))))
-    (hB.isOpen_compl.preimage continuous_subtype_val)
+    (hA.preimage (continuous_subtypeVal (p := (· ∈ Z))))
+    (hB.isOpen_compl.preimage continuous_subtypeVal)
     (fun x hx ↦ disjoint_left.1 hd hx)
   refine ⟨Subtype.val '' C, ⟨?_, ?_⟩, ?_, ?_⟩
-  · exact hZ.isClosed.isClosedMap_subtype_val C hC.isClosed
+  · exact hZ.isClosed.isClosedMap_subtypeVal C hC.isClosed
   · exact hZ.isOpen.isOpenEmbedding_subtypeVal.isOpenMap C hC.isOpen
   · exact fun x hx ↦ ⟨⟨x, hAZ hx⟩, hAC hx, rfl⟩
   · apply disjoint_left.2
@@ -77,11 +77,11 @@ theorem normalSpace_of_isClopen {Z : Set X} (hZ : IsClopen Z)
   constructor
   intro A B hA hB hd
   obtain ⟨U, V, hU, hV, hAU, hBV, hUV⟩ := normal_separation
-    (hA.preimage (continuous_subtype_val (p := (· ∈ Z))))
-    (hB.preimage continuous_subtype_val) (hd.preimage Subtype.val)
+    (hA.preimage (continuous_subtypeVal (p := (· ∈ Z))))
+    (hB.preimage continuous_subtypeVal) (hd.preimage Subtype.val)
   obtain ⟨U', V', hU', hV', hAU', hBV', hUV'⟩ := normal_separation
-    (hA.preimage (continuous_subtype_val (p := (· ∈ Zᶜ))))
-    (hB.preimage continuous_subtype_val) (hd.preimage Subtype.val)
+    (hA.preimage (continuous_subtypeVal (p := (· ∈ Zᶜ))))
+    (hB.preimage continuous_subtypeVal) (hd.preimage Subtype.val)
   refine ⟨Subtype.val '' U ∪ Subtype.val '' U', Subtype.val '' V ∪ Subtype.val '' V',
     (hZ.isOpen.isOpenEmbedding_subtypeVal.isOpenMap U hU).union
       (hZ.compl.isOpen.isOpenEmbedding_subtypeVal.isOpenMap U' hU'),
@@ -112,7 +112,7 @@ theorem normalSpace_of_open_countable_compl
     (hU : IsOpen U) (hc : Uᶜ.Countable) : NormalSpace U := by
   obtain ⟨Z, hZ, hcZ, hUZ⟩ := h Uᶜ hU.isClosed_compl hc
   let V : Set U := Subtype.val ⁻¹' Z
-  have hV : IsClopen V := hZ.preimage continuous_subtype_val
+  have hV : IsClopen V := hZ.preimage continuous_subtypeVal
   let : Countable Z := hcZ.to_subtype
   let : Countable V := by
     have hf : Function.Injective (fun x : V ↦ (⟨x.val.val, x.property⟩ : Z)) := by

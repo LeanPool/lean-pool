@@ -131,7 +131,7 @@ theorem centeredInv_spec_of_exists {g : Lp ℝ 2 (ν : Measure V)}
     unfold centeredInv
     rw [dite_eq_left h]
   rw [hc]
-  exact ⟨h.choose.2, h.choose_spec.2⟩
+  exact ⟨h.choose.property, h.choose_spec.2⟩
 
 /-- `normSq` is quadratic: `‖c u‖² = c² ‖u‖²`. -/
 theorem normSq_smul {k : ℕ} (c : ℝ) (u : Field ν k) : normSq (c • u) = c ^ 2 * normSq u := by

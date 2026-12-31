@@ -131,29 +131,29 @@ theorem simulated_of_vertexStep {Ω Ω₁ : Type*} [Preorder Ω] [Preorder Ω₁
     have hd' : ηe e ∈ Q'.dom := hS'.dom_eq ▸ hS'.A_subset he'
     exact length_eq_of_code (hS.length_le e he) (hS'.length_le _ he') (Q.μ_nodup e hd)
       (Q'.μ_nodup _ hd') (hS.μ_subset e he) (hS'.μ_subset _ he') h₁.2.2.1
-  have hposition : ∀ e ∈ A, ∀ (i : Fin k) (x y : α), (S.μ e ++ [v])[i.1]? = some x →
-      (S'.μ (ηe e) ++ [v'])[i.1]? = some y → y ∈ addVertex ηv v v' x := by
+  have hposition : ∀ e ∈ A, ∀ (i : Fin k) (x y : α), (S.μ e ++ [v])[i.val]? = some x →
+      (S'.μ (ηe e) ++ [v'])[i.val]? = some y → y ∈ addVertex ηv v v' x := by
     intro e he i x y hx hy
     have hSd := hS.A_subset he
     have hL := hex.μ_length e hSd
-    by_cases hi : i.1 < (S.μ e).length
-    · have hi' : i.1 < (S'.μ (ηe e)).length := hL ▸ hi
+    by_cases hi : i.val < (S.μ e).length
+    · have hi' : i.val < (S'.μ (ηe e)).length := hL ▸ hi
       rw [List.getElem?_append_left hi] at hx
       rw [List.getElem?_append_left hi'] at hy
       obtain ⟨hl, h₂⟩ := List.getElem?_eq_some_iff.mp hx
       obtain ⟨hl', h₂'⟩ := List.getElem?_eq_some_iff.mp hy
-      have hm := hex.μ_mem e hSd i.1 hl hl'
+      have hm := hex.μ_mem e hSd i.val hl hl'
       rw [h₂, h₂'] at hm
       rw [hη₂ (hμmem hSd (h₂ ▸ List.getElem_mem hl))]
       exact hm
-    · have hi' : ¬ i.1 < (S'.μ (ηe e)).length := hL ▸ hi
+    · have hi' : ¬ i.val < (S'.μ (ηe e)).length := hL ▸ hi
       rw [List.getElem?_append_right (by omega)] at hx
       rw [List.getElem?_append_right (by omega)] at hy
-      have h₁ : i.1 - (S.μ e).length = 0 := by
+      have h₁ : i.val - (S.μ e).length = 0 := by
         have := (List.getElem?_eq_some_iff.mp hx).1
         simp only [List.length_singleton] at this
         omega
-      have h₂ : i.1 - (S'.μ (ηe e)).length = 0 := by rw [← hL]; exact h₁
+      have h₂ : i.val - (S'.μ (ηe e)).length = 0 := by rw [← hL]; exact h₁
       rw [h₁] at hx
       rw [h₂] at hy
       have e₁ : v = x := by simpa using hx

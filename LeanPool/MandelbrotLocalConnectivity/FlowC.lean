@@ -200,7 +200,7 @@ theorem att_enum (hN : 0 < N) (hA : A ≠ 0) :
   set ζ := exp (2 * Real.pi * I / N)
   refine
     ⟨fun j => v₀ * ζ ^ (j : ℕ), fun i j h =>
-      Fin.ext (hζ.pow_inj i.2 j.2 (mul_left_cancel₀ hne h)), fun v => ⟨fun hv => ?_, ?_⟩⟩
+      Fin.ext (hζ.pow_inj i.isLt j.isLt (mul_left_cancel₀ hne h)), fun v => ⟨fun hv => ?_, ?_⟩⟩
   · have h1 : (v / v₀) ^ N = 1 :=
       by
       have e1 : N * A * v ^ N = -1 := hv

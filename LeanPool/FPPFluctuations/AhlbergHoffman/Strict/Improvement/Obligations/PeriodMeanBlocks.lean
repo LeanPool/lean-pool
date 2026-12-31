@@ -96,9 +96,10 @@ theorem periodMean_concatenation
               (∀ᵐ q ∂(P.prod (Measure.infinitePi U'.law)), ∃ (k : ℤ) (idx : ℤ → ℤ), idx 0 = 0 ∧
                 ∀ m : ℤ, ∃ w : AnyWalk, blockWalk π L ((a : ℝ) * rowSpacing g) m (Ψ q) = some w ∧
                   idx (m + 1) = idx m + (w.length : ℤ) ∧
-                  (∀ i : ℕ, i ≤ w.length → (R.rule q).1.1 (idx m + (i : ℤ) + k) = w.2.2.getVert i) ∧
+                  (∀ i : ℕ, i ≤ w.length → (R.rule q).val.1 (idx m + (i : ℤ) + k) =
+                      w.2.2.getVert i) ∧
                   ∀ y : ℝ, 0 ≤ y → y ≤ (w.length : ℝ) →
-                    (R.rule q).1.2 (((idx m + k : ℤ) : ℝ) + y) =
+                    (R.rule q).val.2 (((idx m + k : ℤ) : ℝ) + y) =
                       walkClock g n (selectedEnd π L ((a : ℝ) * rowSpacing g) m (Ψ q) : ℝ)
                         (selectedEnd π L ((a : ℝ) * rowSpacing g) (m + 1) (Ψ q) : ℝ) w y / (D : ℝ))
                           →
@@ -142,7 +143,7 @@ theorem periodMean_concatenation
     exact this
   have hdA : 0 ≤ f.h (directionA g) := by
     rw [InitializationAux.h_directionA g]
-    exact apply_nonneg μ.1 _
+    exact apply_nonneg μ.val _
   refine (PeriodMeanBlocksAux.periodMean_le_forward hPF f.h n D hdA R).trans (le_of_eq ?_)
   rw [PeriodMeanBlocksAux.forward_mean_eq hPF p hp hMoment hAtom hμ π L (by omega) _ D M hDM U' Ψ
     hΨ hΨ1

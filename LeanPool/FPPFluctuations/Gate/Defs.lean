@@ -106,7 +106,7 @@ def curveCost {m M : ℝ} (Fr : Frame m M) (γ : RectifiableCurve (Pt 1)) : ℝ 
 /-- The strip cost of the initial arc `γ|[0, t]` (`t` clamped to `[0, 1]`). -/
 def arcCost {m M : ℝ} (Fr : Frame m M) (γ : RectifiableCurve (Pt 1)) (t : ℝ) : ℝ :=
   curveCost Fr (γ.subcurve 0 (projIcc (0 : ℝ) 1 zero_le_one t) le_rfl
-    (projIcc (0 : ℝ) 1 zero_le_one t).2.1 (projIcc (0 : ℝ) 1 zero_le_one t).2.2)
+    (projIcc (0 : ℝ) 1 zero_le_one t).property.1 (projIcc (0 : ℝ) 1 zero_le_one t).property.2)
 
 /-- A tail from `x` (l.551, l.95): a strip curve from `x` to the terminal line whose cost is within
 one of `V(x)` (a 1-near-minimizer replaces the paper's minimizing tail; G-geo is not used). -/

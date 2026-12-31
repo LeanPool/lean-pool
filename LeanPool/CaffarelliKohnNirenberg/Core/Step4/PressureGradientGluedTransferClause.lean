@@ -84,7 +84,7 @@ theorem routeA_gradient_of_glued_field_cell_bounds
             ∃ Ccell : ℝ, ∀ i : Fin 3, ∀ z : ParabolicPoint,
               ∀ r : {r : ℝ // 0 < r},
                 morreyCell (6 / 5 : ℝ) (min ((1 / τ + 8 / 25)⁻¹) q)
-                  ((Metric.ball z₀ (R / 2)).indicator (fun w => Dp w i)) z r.1 ≤
+                  ((Metric.ball z₀ (R / 2)).indicator (fun w => Dp w i)) z r.val ≤
                   ENNReal.ofReal Ccell) : routeAGradientProducerUniform := by
   intro q τ hq hτ hτ' Ω I u Du p f hsol z₀ R hR hdom hu hDu
   obtain ⟨Dp, hAE, _hInt, hweak, Ccell, hbound⟩ :=
@@ -133,7 +133,7 @@ theorem exists_routeA_cell_constant_of_two_regime_bounds
         ENNReal.ofReal |Dp w i| ^ (6 / 5 : ℝ)) ≤ B) :
     ∃ Ccell : ℝ, ∀ i : Fin 3, ∀ z : ParabolicPoint, ∀ r : {r : ℝ // 0 < r},
       morreyCell (6 / 5 : ℝ) κ
-        ((Metric.ball z₀ (R / 2)).indicator (fun w => Dp w i)) z r.1 ≤
+        ((Metric.ball z₀ (R / 2)).indicator (fun w => Dp w i)) z r.val ≤
         ENNReal.ofReal Ccell := by
   have hP : (0 : ℝ) < 6 / 5 := by norm_num
   have hS : MeasurableSet (Metric.ball z₀ (R / 2)) := measurableSet_ball
@@ -152,7 +152,7 @@ theorem exists_routeA_cell_constant_of_two_regime_bounds
     rw [lintegral_carrier_indicator_eq hS]
     exact hglobal i
   have hcell := morreyCell_le_two_regimes hS hvan hP hκ hr₀ hglob
-    (hsmall i) z r.2
+    (hsmall i) z r.property
   rw [ENNReal.ofReal_toReal hKtop.ne]
   exact hcell
 
@@ -217,7 +217,7 @@ theorem exists_routeA_cell_constant_of_small_cells_and_carrier_integral
         ENNReal.ofReal |Dp w i| ^ (6 / 5 : ℝ)) ≤ B) :
     ∃ Ccell : ℝ, ∀ i : Fin 3, ∀ z : ParabolicPoint, ∀ r : {r : ℝ // 0 < r},
       morreyCell (6 / 5 : ℝ) κ
-        ((Metric.ball z₀ (R / 2)).indicator (fun w => Dp w i)) z r.1 ≤
+        ((Metric.ball z₀ (R / 2)).indicator (fun w => Dp w i)) z r.val ≤
         ENNReal.ofReal Ccell := by
   have hP : (0 : ℝ) < 6 / 5 := by norm_num
   set K : ℝ≥0∞ :=
@@ -231,9 +231,9 @@ theorem exists_routeA_cell_constant_of_small_cells_and_carrier_integral
   refine ⟨K.toReal, ?_⟩
   intro i z r
   rw [ENNReal.ofReal_toReal hKtop.ne]
-  rcases le_total r.1 r₀ with hle | hge
-  · have hcell := morreyCell_le_of_cylinderPowerIntegral_growth hP r.2
-      (hsmall i z r.1 r.2 hle)
+  rcases le_total r.val r₀ with hle | hge
+  · have hcell := morreyCell_le_of_cylinderPowerIntegral_growth hP r.property
+      (hsmall i z r.val r.property hle)
     rw [show (1 / (6 / 5 : ℝ) : ℝ) = (5 / 6 : ℝ) by norm_num] at hcell
     exact hcell.trans le_self_add
   · refine le_trans (pressure_gradient_ball_large_cell_le (f := fun w => Dp w i)

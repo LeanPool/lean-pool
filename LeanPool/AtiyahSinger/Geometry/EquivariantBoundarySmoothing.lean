@@ -12,6 +12,8 @@ public import LeanPool.AtiyahSinger.Topology.EquivariantSupportTriple
 
 import LeanPool.AtiyahSinger.Geometry.RelativeBundleSmoothing
 
+import LeanPool.AtiyahSinger.Geometry.EquivariantBundleMapApproximation
+
 /-!
 # Smooth equivariant boundary maps with the original compact control
 
@@ -91,7 +93,7 @@ private abbrev invariantOpenContinuousSMul (W : Opens M)
     letI := invariantOpenAction W hW
     ContinuousSMul G W :=
   letI := invariantOpenAction W hW
-  ⟨(continuous_fst.smul (continuous_subtype_val.comp continuous_snd)).subtype_mk _⟩
+  ⟨(continuous_fst.smul (continuous_subtypeVal.comp continuous_snd)).subtype_mk _⟩
 
 omit hM hT hSC hE hF hG hGC hGT hAction hσE hσF in
 private def restrictModeledAction (W : Opens M)
@@ -167,7 +169,7 @@ private theorem isSmooth_restrictModeledAction (W : Opens M)
   have hi : ContMDiff (IG.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
       (IG.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) ∞
       (fun p : G × W ↦ (p.1, (p.2 : M))) :=
-    contMDiff_fst.prodMk (contMDiff_subtype_val.comp contMDiff_snd)
+    contMDiff_fst.prodMk (contMDiff_subtypeVal.comp contMDiff_snd)
   apply ((hsigma e₀ f₀ j).comp hi.contMDiffOn (fun p hp ↦ hp)).congr
   intro p hp
   have heq : (e₀.pullback i).symmL ℂ p.2 (EuclideanSpace.single j 1) =
@@ -254,16 +256,16 @@ theorem CompactSupportTriple.exists_equivariant_smooth_boundary_homotopy
   let : TopologicalSpace (TotalSpace Unit E') := modelTopology (EuclideanSpace ℂ (Fin r)) E'
   let : TopologicalSpace (TotalSpace Unit F') := modelTopology (EuclideanSpace ℂ (Fin q)) F'
   let hEsmooth : IsSmoothComplexBundle (n := n) (r := r) E' :=
-    isSmoothComplexBundle_pullback E i contMDiff_subtype_val
+    isSmoothComplexBundle_pullback E i contMDiff_subtypeVal
   let hFsmooth : IsSmoothComplexBundle (n := n) (r := q) F' :=
-    isSmoothComplexBundle_pullback F i contMDiff_subtype_val
+    isSmoothComplexBundle_pullback F i contMDiff_subtypeVal
   let hW (g : G) (x : M) : g • x ∈ W ↔ x ∈ W :=
     not_congr (ha.invariant_control g x)
   let : MulAction G W := invariantOpenAction W hW
   let : ContinuousSMul G W := invariantOpenContinuousSMul W hW
   let : ContMDiffSMul IG 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ G W :=
     ⟨(ContMDiff.subtypeVal_comp_iff W (fun p : G × W ↦ p.1 • p.2)).mp
-      (contMDiff_fst.smul (contMDiff_subtype_val.comp contMDiff_snd))⟩
+      (contMDiff_fst.smul (contMDiff_subtypeVal.comp contMDiff_snd))⟩
   let ρE : EquivariantStructure G E' := restrictModeledAction W hW σE
   let ρF : EquivariantStructure G F' := restrictModeledAction W hW σF
   have hρE : ρE.IsSmooth (n := n) (r := r) IG :=
@@ -291,24 +293,12 @@ theorem CompactSupportTriple.exists_equivariant_smooth_boundary_homotopy
   let : IsFiniteRank F' := isFiniteRank_model (EuclideanSpace ℂ (Fin q)) F'
   obtain ⟨h⟩ := nonempty_smoothHermitianMetric (n := n) (r := r) (hE := hEsmooth) E'
   obtain ⟨k⟩ := nonempty_smoothHermitianMetric (n := n) (r := q) (hE := hFsmooth) F'
-  have hHquad := continuous_pairing_self_real h
-  have hKquad := continuous_pairing_self_real k
-  let H (x : W) : Seminorm ℂ (E' x) := by
-    let : InnerProductSpace.Core ℂ (E' x) := h.toCore x
-    exact @normSeminorm ℂ (E' x) _
-      InnerProductSpace.Core.toNormedAddCommGroup.toSeminormedAddCommGroup
-      InnerProductSpace.Core.toNormedSpace
-  let K (x : W) : Seminorm ℂ (F' x) := by
-    let : InnerProductSpace.Core ℂ (F' x) := k.toCore x
-    exact @normSeminorm ℂ (F' x) _
-      InnerProductSpace.Core.toNormedAddCommGroup.toSeminormedAddCommGroup
-      InnerProductSpace.Core.toNormedSpace
+  let H := smoothMetricSeminorm h
+  let K := smoothMetricSeminorm k
   have hH (x : W) (v : E' x) : H x v = Real.sqrt (h.pairing x v v).re := rfl
   have hK (x : W) (v : F' x) : K x v = Real.sqrt (k.pairing x v v).re := rfl
-  have hHc : Continuous (fun z : TotalSpace Unit E' ↦ H z.proj z.snd) :=
-    hHquad.sqrt
-  have hKc : Continuous (fun z : TotalSpace Unit F' ↦ K z.proj z.snd) :=
-    hKquad.sqrt
+  have hHc := (continuous_pairing_self_real h).sqrt
+  have hKc := (continuous_pairing_self_real k).sqrt
   obtain ⟨d, hd, hdc, hmargin⟩ := exists_continuous_isomorphism_margin (n := n) α H K hHc hKc
     (fun x v hv ↦ by rw [hH, Real.sqrt_pos]; exact h.pairing_self_pos x v hv)
     (fun x v hv ↦ by rw [hK, Real.sqrt_pos]; exact k.pairing_self_pos x v hv)

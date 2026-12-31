@@ -111,8 +111,8 @@ variable (j) in
 /-- The `crit` declaration. -/
 def crit : M := sInf {α : M | j α ≠ α ∧ IsOrdinal α}
 
-lemma crit_eq_ordinal_sInf : crit j = (sInf {α : Ordinals M | j α ≠ α}).1 := by
-  rw [crit, show {α | j α ≠ α ∧ IsOrdinal α} = (·.1) '' {α : Ordinals M | j α ≠ α} by ext; simp,
+lemma crit_eq_ordinal_sInf : crit j = (sInf {α : Ordinals M | j α ≠ α}).val := by
+  rw [crit, show {α | j α ≠ α ∧ IsOrdinal α} = (·.val) '' {α : Ordinals M | j α ≠ α} by ext; simp,
     ← comOrdinals.map_sInf']
   · obtain ⟨α, ord_α, hα⟩ := crit_exists (j := j)
     exact ⟨⟨α, ord_α⟩, hα⟩
@@ -196,7 +196,7 @@ lemma isStrongLimit_crit : IsStrongLimit (crit j) := by
   obtain ⟨x, hx⟩ := surj ⟨_, crit_mem_j_crit⟩
   specialize this x
   simp only [hx] at this
-  exact not_mem_self ((j_eq_of_mem_crit (f x).2 ▸ this).symm ▸ (f x).2)
+  exact not_mem_self ((j_eq_of_mem_crit (f x).property ▸ this).symm ▸ (f x).property)
 
 lemma ωₘ_le_crit : ωₘ ≤ crit j₀ := by
   apply le_csInf
@@ -245,7 +245,7 @@ variable (j) in
       simp only [toZFSet_simps, ωₛ] at hα ⊢
       rw [← hα.rank_lt_iff_mem (ZFSet.isOrdinal_toZFSet _), rank_toZFSet,
         ← ZFSet.mem_vonNeumann]
-      exact α.2
+      exact α.property
     exact (j_natCast _)
   · infer_instance
 

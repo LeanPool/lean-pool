@@ -75,7 +75,7 @@ theorem walkCost_toPath_le (p : (latticeGraph m).Walk u v) :
 
 /-- A cost depends only on the weights of the traversed edges. -/
 theorem walkCost_congr (p : (latticeGraph m).Walk u v) {ω' : Config m}
-    (h : ∀ e : Edge m, e.1 ∈ p.edges → ω e = ω' e) : walkCost ω p = walkCost ω' p := by
+    (h : ∀ e : Edge m, e.val ∈ p.edges → ω e = ω' e) : walkCost ω p = walkCost ω' p := by
   unfold walkCost
   congr 1
   refine List.map_congr_left fun t ht => h _ ?_

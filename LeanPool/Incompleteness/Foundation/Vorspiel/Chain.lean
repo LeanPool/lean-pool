@@ -42,7 +42,7 @@ lemma chains_finite [Finite α] (R_trans : IsTrans α R) (R_irrefl : Std.Irrefl 
   classical
   exact Finite.of_injective
     (fun l : { l : List α // l.IsChain R } =>
-      (⟨l.1, List.IsChain.nodup_of_trans_irreflex R_trans R_irrefl l.2⟩ :
+      (⟨l.val, List.IsChain.nodup_of_trans_irreflex R_trans R_irrefl l.property⟩ :
         { l : List α // l.Nodup }))
     (by
       rintro ⟨a, _⟩ ⟨b, _⟩ h

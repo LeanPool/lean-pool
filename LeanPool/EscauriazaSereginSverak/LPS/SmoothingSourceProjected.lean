@@ -79,8 +79,8 @@ private theorem lps_source_Dtu_div_ae {t₀ T : ℝ} {u : ParabolicPoint → Vec
   have hsingle : ∀ φ : lpsScalarTests, ∀ᵐ t ∂(volume.restrict (Ioo t₀ T)),
       ∫ x, ∑ o, A t o x * lpsScalarTestData φ o x = 0 := by
     intro φ
-    have hφ : ContDiff ℝ (⊤ : ℕ∞) (φ : Vec3 → ℝ) := φ.2.1
-    have hφc : HasCompactSupport (φ : Vec3 → ℝ) := φ.2.2
+    have hφ : ContDiff ℝ (⊤ : ℕ∞) (φ : Vec3 → ℝ) := φ.property.1
+    have hφc : HasCompactSupport (φ : Vec3 → ℝ) := φ.property.2
     have hdφ (k : Fin 3) : MemLp (spatialDeriv (φ : Vec3 → ℝ) k) 2 volume :=
       (contDiff_spatialDeriv_smooth hφ k).continuous.memLp_of_hasCompactSupport
         (hφc.fderiv_apply (𝕜 := ℝ) (basisVec k))

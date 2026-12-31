@@ -28,7 +28,7 @@ noncomputable def eastFirstExtension {u : Lattice} {d : ℕ × ℕ}
   classical
   let next : (Lattice × List Lattice) → Lattice × List Lattice := fun s =>
     let east : Prop := ∃ π : ℕ → Lattice,
-      π ∈ 𝒢[ω.1,u] ∧ (∀ k : Fin s.2.length, π k.val = s.2[k.val]) ∧
+      π ∈ 𝒢[ω.val,u] ∧ (∀ k : Fin s.2.length, π k.val = s.2[k.val]) ∧
       π s.2.length = s.1 + e₁
     let w := s.1 + if east then e₁ else e₂
     (w, s.2 ++ [w])

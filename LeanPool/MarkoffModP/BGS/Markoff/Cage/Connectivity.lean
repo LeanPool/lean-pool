@@ -23,12 +23,12 @@ noncomputable section
 def IsInSplitCage (p : ℕ)
     (x : NormalizedMarkoffSurface (ZMod p)) : Prop :=
   ∃ axis : NormalizedCoordinateAxis,
-    IsSplitMaximalTrace p (normalizedCoordinateAt axis x.1)
+    IsSplitMaximalTrace p (normalizedCoordinateAt axis x.val)
 
 theorem mem_normalizedFiberAt_coordinate
     {R : Type*} [CommRing R] (axis : NormalizedCoordinateAxis)
     (x : NormalizedMarkoffSurface R) :
-    x.1 ∈ normalizedFiberAt axis (normalizedCoordinateAt axis x.1) := by
+    x.val ∈ normalizedFiberAt axis (normalizedCoordinateAt axis x.val) := by
   cases axis <;> exact ⟨x.property, rfl⟩
 
 theorem isNormalizedMarkoff_of_mem_normalizedFiberAt
@@ -43,8 +43,8 @@ theorem sameNormalizedComponent_of_mem_splitMaximal_firstFiber
     (t : ZMod p) (hmax : IsSplitMaximalTrace p t)
     (x y : ↥(normalizedFiber1 t)) :
     SameNormalizedComponent
-      (⟨x.1, x.property.1⟩ : NormalizedMarkoffSurface (ZMod p))
-      (⟨y.1, y.property.1⟩ : NormalizedMarkoffSurface (ZMod p)) := by
+      (⟨x.val, x.property.1⟩ : NormalizedMarkoffSurface (ZMod p))
+      (⟨y.val, y.property.1⟩ : NormalizedMarkoffSurface (ZMod p)) := by
   have ht0 : t ≠ 0 := by
     intro htZero
     subst t
@@ -69,9 +69,9 @@ theorem sameNormalizedComponent_of_mem_splitMaximal_firstFiber
       ⟨w, htrace, hw⟩ | ⟨w, htrace, hw⟩
   · have htrace0 : splitTorusTrace w ≠ 0 := by simpa [htrace] using ht0
     let xw : ↥(normalizedFiber1 (splitTorusTrace w)) :=
-      ⟨x.1, x.property.1, by simpa [htrace] using x.property.2⟩
+      ⟨x.val, x.property.1, by simpa [htrace] using x.property.2⟩
     let yw : ↥(normalizedFiber1 (splitTorusTrace w)) :=
-      ⟨y.1, y.property.1, by simpa [htrace] using y.property.2⟩
+      ⟨y.val, y.property.1, by simpa [htrace] using y.property.2⟩
     let sx := (splitFiberEquiv w hw htrace0).symm xw
     let sy := (splitFiberEquiv w hw htrace0).symm yw
     have hx : splitFiberPoint w sx = (x : NormalizedPoint (ZMod p)) :=
@@ -98,8 +98,8 @@ theorem sameNormalizedComponent_of_mem_splitMaximal_firstFiber
     have hiterate : (normalizedRotate1^[n]) (x : NormalizedPoint (ZMod p)) = y := by
       rw [← hx, iterate_normalizedRotate1_splitFiberPoint, hn]
       simpa [mul_assoc] using hy
-    let xs : NormalizedMarkoffSurface (ZMod p) := ⟨x.1, x.property.1⟩
-    let ys : NormalizedMarkoffSurface (ZMod p) := ⟨y.1, y.property.1⟩
+    let xs : NormalizedMarkoffSurface (ZMod p) := ⟨x.val, x.property.1⟩
+    let ys : NormalizedMarkoffSurface (ZMod p) := ⟨y.val, y.property.1⟩
     have hsurface : (normalizedRotate1Surface^[n]) xs = ys := by
       apply Subtype.ext
       rw [coe_iterate_normalizedRotate1Surface]
@@ -128,21 +128,21 @@ theorem sameNormalizedComponent_of_mem_same_splitMaximalFiber
     (p : ℕ) [Fact p.Prime] [Invertible (3 : ZMod p)] (hpSeven : 7 ≤ p)
     (axis : NormalizedCoordinateAxis) (t : ZMod p) (hmax : IsSplitMaximalTrace p t)
     (x y : NormalizedMarkoffSurface (ZMod p))
-    (hx : x.1 ∈ normalizedFiberAt axis t)
-    (hy : y.1 ∈ normalizedFiberAt axis t) :
+    (hx : x.val ∈ normalizedFiberAt axis t)
+    (hy : y.val ∈ normalizedFiberAt axis t) :
     SameNormalizedComponent x y := by
   rcases axis with _ | _ | _
-  · let xf : ↥(normalizedFiber1 t) := ⟨x.1, hx⟩
-    let yf : ↥(normalizedFiber1 t) := ⟨y.1, hy⟩
+  · let xf : ↥(normalizedFiber1 t) := ⟨x.val, hx⟩
+    let yf : ↥(normalizedFiber1 t) := ⟨y.val, hy⟩
     exact sameNormalizedComponent_of_mem_splitMaximal_firstFiber
       p hpSeven t hmax xf yf
   · let x' := normalizedSwap12Surface x
     let y' := normalizedSwap12Surface y
     have hxComp : SameNormalizedComponent x x' := sameNormalizedComponent_swap12Surface x
     have hyComp : SameNormalizedComponent y y' := sameNormalizedComponent_swap12Surface y
-    let xf : ↥(normalizedFiber1 t) := ⟨x'.1, x'.property, by
+    let xf : ↥(normalizedFiber1 t) := ⟨x'.val, x'.property, by
       simpa [x', normalizedSwap12, coe_normalizedSwap12Surface] using hx.2⟩
-    let yf : ↥(normalizedFiber1 t) := ⟨y'.1, y'.property, by
+    let yf : ↥(normalizedFiber1 t) := ⟨y'.val, y'.property, by
       simpa [y', normalizedSwap12, coe_normalizedSwap12Surface] using hy.2⟩
     have hmiddle : SameNormalizedComponent x' y' :=
       sameNormalizedComponent_of_mem_splitMaximal_firstFiber
@@ -157,10 +157,10 @@ theorem sameNormalizedComponent_of_mem_same_splitMaximalFiber
     have hy23 : SameNormalizedComponent y y23 := sameNormalizedComponent_swap23Surface y
     have hx12 : SameNormalizedComponent x23 x' := sameNormalizedComponent_swap12Surface x23
     have hy12 : SameNormalizedComponent y23 y' := sameNormalizedComponent_swap12Surface y23
-    let xf : ↥(normalizedFiber1 t) := ⟨x'.1, x'.property, by
+    let xf : ↥(normalizedFiber1 t) := ⟨x'.val, x'.property, by
       simpa [x', x23, normalizedSwap12, normalizedSwap23,
         coe_normalizedSwap12Surface, coe_normalizedSwap23Surface] using hx.2⟩
-    let yf : ↥(normalizedFiber1 t) := ⟨y'.1, y'.property, by
+    let yf : ↥(normalizedFiber1 t) := ⟨y'.val, y'.property, by
       simpa [y', y23, normalizedSwap12, normalizedSwap23,
         coe_normalizedSwap12Surface, coe_normalizedSwap23Surface] using hy.2⟩
     have hmiddle : SameNormalizedComponent x' y' :=
@@ -190,8 +190,8 @@ theorem exists_threshold_splitCage_connected
   intro x y hxCage hyCage
   rcases hxCage with ⟨axis, hxi⟩
   rcases hyCage with ⟨other, heta⟩
-  let xi := normalizedCoordinateAt axis x.1
-  let eta := normalizedCoordinateAt other y.1
+  let xi := normalizedCoordinateAt axis x.val
+  let eta := normalizedCoordinateAt other y.val
   obtain ⟨middle, z, hmiddleAxis, hmiddleOther, hzMax, hxMeet, hyMeet⟩ :=
     hbridge p ((le_max_left bridgeThreshold 7).trans hp)
       axis other xi eta hxi heta
@@ -201,9 +201,9 @@ theorem exists_threshold_splitCage_connected
     ⟨px, isNormalizedMarkoff_of_mem_normalizedFiberAt hpxAxis⟩
   let pys : NormalizedMarkoffSurface (ZMod p) :=
     ⟨py, isNormalizedMarkoff_of_mem_normalizedFiberAt hpyOther⟩
-  have hxFiber : x.1 ∈ normalizedFiberAt axis xi := by
+  have hxFiber : x.val ∈ normalizedFiberAt axis xi := by
     exact mem_normalizedFiberAt_coordinate axis x
-  have hyFiber : y.1 ∈ normalizedFiberAt other eta := by
+  have hyFiber : y.val ∈ normalizedFiberAt other eta := by
     exact mem_normalizedFiberAt_coordinate other y
   have hxpx : SameNormalizedComponent x pxs :=
     sameNormalizedComponent_of_mem_same_splitMaximalFiber
@@ -231,9 +231,9 @@ theorem exists_threshold_largeOrder_to_splitCage
       letI : Invertible (3 : ZMod p) :=
         invertibleOfNonzero (endgame_three_ne_zero_zmod_of_prime_ne_three p hpThree)
       ∀ x : NormalizedMarkoffSurface (ZMod p),
-        ((p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ rotationOrder x.1.u1 ∨
-          (p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ rotationOrder x.1.u2 ∨
-          (p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ rotationOrder x.1.u3) →
+        ((p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ rotationOrder x.val.u1 ∨
+          (p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ rotationOrder x.val.u2 ∨
+          (p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ rotationOrder x.val.u3) →
         ∃ y : NormalizedMarkoffSurface (ZMod p),
           SameNormalizedComponent x y ∧ IsInSplitCage p y := by
   obtain ⟨threshold, hendgame⟩ :=

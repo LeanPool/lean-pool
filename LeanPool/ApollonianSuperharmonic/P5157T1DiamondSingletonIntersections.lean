@@ -101,9 +101,7 @@ theorem P5157T1DiamondSingletonIntersections (k : Nat) (hk : 1 < k) :
   let Eminus := TileTranslation (DiamondTile (k - 1)) ⟨-(k : Int), 1 - (k : Int)⟩
   let a : GaussianInt := ⟨-(k : Int) - 1, (k : Int) - 1⟩
   let b : GaussianInt := ⟨(k : Int), (k : Int) - 1⟩
-  have translateMem (T : ProtoTile) (u z : GaussianInt) :
-      z ∈ (TileTranslation T u).cells ↔ z - u ∈ T.cells := DiamondSingletonGeometry.translateMem
-          T u z
+  have translateMem := DiamondSingletonGeometry.translateMem
   have dcell (z : GaussianInt) := (P4194T1DiamondCellRows k z).1
   have ecell (z : GaussianInt) := (P4194T1DiamondCellRows (k - 1) z).1
   have da : a ∉ D.cells := by
@@ -150,16 +148,8 @@ theorem P5157T1DiamondSingletonIntersections (k : Nat) (hk : 1 < k) :
     rw [ecell]
     simp [b]
     omega
-  have bounds (T : ProtoTile) (hne : T.cells.Nonempty) (lo hi : GaussianInt)
-      (hcells : ∀ w ∈ T.cells,
-        lo.re ≤ w.re ∧ w.re ≤ hi.re ∧ lo.im ≤ w.im ∧ w.im ≤ hi.im)
-      (v : GaussianInt) (hv : v ∈ BoundaryFootprintVertices T) :
-      lo.re ≤ v.re ∧ v.re ≤ hi.re + 1 ∧ lo.im ≤ v.im ∧ v.im ≤ hi.im + 1 :=
-          DiamondSingletonGeometry.bounds T hne lo hi hcells v hv
-  have unitBounds (c v : GaussianInt)
-      (hv : v ∈ BoundaryFootprintVertices (⟨{c}, c⟩ : ProtoTile)) :
-      c.re ≤ v.re ∧ v.re ≤ c.re + 1 ∧ c.im ≤ v.im ∧ v.im ≤ c.im + 1 :=
-          DiamondSingletonGeometry.unitBounds c v hv
+  have bounds := DiamondSingletonGeometry.bounds
+  have unitBounds := DiamondSingletonGeometry.unitBounds
   have dBounds (v : GaussianInt) (hv : v ∈ BoundaryFootprintVertices D) :
       -(k : Int) ≤ v.re ∧ v.re ≤ (k : Int) := by
     have hb := bounds D ⟨_, dleft⟩ ⟨-(k : Int), 0⟩

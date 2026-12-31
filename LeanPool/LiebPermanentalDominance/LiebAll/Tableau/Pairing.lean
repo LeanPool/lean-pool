@@ -40,7 +40,7 @@ theorem pairing_comm (S : H →* G) (a b : MonoidAlgebra ℂ G) :
 theorem pairing_sum {ι : Type*} (s : Finset ι) (S : H →* G)
     (a : ι → MonoidAlgebra ℂ G) (b : MonoidAlgebra ℂ G) :
     pairing S (∑ i ∈ s, a i) b = ∑ i ∈ s, pairing S (a i) b := by
-  simp only [pairing, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, sum_mul, Complex.re_sum]
+  simp only [pairing, MonoidAlgebra.coeff_sum, _root_.sum_apply, sum_mul, Complex.re_sum]
   rw [sum_comm]
 
 theorem pairing_smul (r : ℝ) (S : H →* G) (a b : MonoidAlgebra ℂ G) :
@@ -50,7 +50,7 @@ theorem pairing_smul (r : ℝ) (S : H →* G) (a b : MonoidAlgebra ℂ G) :
 
 theorem pairing_add (S : H →* G) (a b c : MonoidAlgebra ℂ G) :
     pairing S (a + b) c = pairing S a c + pairing S b c := by
-  simp only [pairing, MonoidAlgebra.coeff_add, Finsupp.add_apply, add_mul, sum_add_distrib,
+  simp only [pairing, MonoidAlgebra.coeff_add, add_apply, add_mul, sum_add_distrib,
     Complex.add_re]
 
 theorem pairing_sub (S : H →* G) (a b c : MonoidAlgebra ℂ G) :

@@ -33,21 +33,21 @@ attribute [local instance] sumTopology isFiniteRank_sum trivialTopology isFinite
 
 /-- The explicit isomorphism, sum and identity relations at infinity. -/
 def supportTripleKZeroRelations (X : Type*) [TopologicalSpace X] :
-    AddSubgroup (FreeAbelianGroup (SupportBundleTriple X)) :=
+    AddSubgroup (FreeAddCommGroup (SupportBundleTriple X)) :=
   AddSubgroup.closure
     ({z | ∃ a b : SupportBundleTriple X, a.IsIsomorphic b ∧
-      z = FreeAbelianGroup.of a - FreeAbelianGroup.of b} ∪
+      z = FreeAddCommGroup.of a - FreeAddCommGroup.of b} ∪
     {z | ∃ a b : SupportBundleTriple X,
-      z = FreeAbelianGroup.of (a.sum b) - FreeAbelianGroup.of a - FreeAbelianGroup.of b} ∪
-    {z | ∃ E : FiniteBundle X, z = FreeAbelianGroup.of (SupportBundleTriple.identity E)})
+      z = FreeAddCommGroup.of (a.sum b) - FreeAddCommGroup.of a - FreeAddCommGroup.of b} ∪
+    {z | ∃ E : FiniteBundle X, z = FreeAddCommGroup.of (SupportBundleTriple.identity E)})
 
 /-- The abelian group with the three explicit geometric relations. -/
 abbrev SupportTripleKZero (X : Type*) [TopologicalSpace X] : Type _ :=
-  FreeAbelianGroup (SupportBundleTriple X) ⧸ supportTripleKZeroRelations X
+  FreeAddCommGroup (SupportBundleTriple X) ⧸ supportTripleKZeroRelations X
 
 /-- The quotient image of the actual triple generator. -/
 def SupportBundleTriple.kZeroClass (a : SupportBundleTriple X) : SupportTripleKZero X :=
-  QuotientAddGroup.mk' (supportTripleKZeroRelations X) (FreeAbelianGroup.of a)
+  QuotientAddGroup.mk' (supportTripleKZeroRelations X) (FreeAddCommGroup.of a)
 
 /-- Isomorphism at infinity preserves the group class. -/
 theorem SupportBundleTriple.kZeroClass_eq_of_isIsomorphic (a b : SupportBundleTriple X)
@@ -110,7 +110,7 @@ theorem supportTripleKZero_universal_property (X : Type*) [TopologicalSpace X]
   /- Extend v to the free abelian group. The assumptions annihilate all three sets of relation
   generators, hence their subgroup. Descend to the quotient; uniqueness follows because its
   generators span. -/
-  let f : FreeAbelianGroup (SupportBundleTriple X) →+ G := FreeAbelianGroup.lift v
+  let f : FreeAddCommGroup (SupportBundleTriple X) →+ G := FreeAddCommGroup.lift v
   have hrelations : supportTripleKZeroRelations X ≤ f.ker := by
     apply (AddSubgroup.closure_le _).mpr
     rintro x ((⟨a, b, hab, rfl⟩ | ⟨a, b, rfl⟩) | ⟨E, rfl⟩)
@@ -118,18 +118,18 @@ theorem supportTripleKZero_universal_property (X : Type*) [TopologicalSpace X]
       simp [f, hi a b hab]
     · change f (_ - _ - _) = 0
       simp [f, hs a b]
-    · change f (FreeAbelianGroup.of (SupportBundleTriple.identity E)) = 0
-      exact (FreeAbelianGroup.lift_apply_of v _).trans (hz E)
+    · change f (FreeAddCommGroup.of (SupportBundleTriple.identity E)) = 0
+      exact (FreeAddCommGroup.lift_apply_of v _).trans (hz E)
   let φ : SupportTripleKZero X →+ G :=
     QuotientAddGroup.lift (supportTripleKZeroRelations X) f hrelations
   have hφ (a : SupportBundleTriple X) : φ a.kZeroClass = v a :=
-    FreeAbelianGroup.lift_apply_of v a
+    FreeAddCommGroup.lift_apply_of v a
   refine ⟨φ, hφ, ?_⟩
   intro ψ hψ
   -- Equality on the same generators determines the descended homomorphism.
   have hcomp : ψ.comp (QuotientAddGroup.mk' (supportTripleKZeroRelations X)) =
       φ.comp (QuotientAddGroup.mk' (supportTripleKZeroRelations X)) := by
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro a
     exact (hψ a).trans (hφ a).symm
   apply AddMonoidHom.ext
@@ -164,7 +164,7 @@ theorem supportBundleTriple_kZeroClass_surjective :
   and combine terms by direct sum. The empty sum is the identity on the zero-rank bundle. -/
   intro z
   obtain ⟨w, rfl⟩ := QuotientAddGroup.mk'_surjective (supportTripleKZeroRelations X) z
-  induction w using FreeAbelianGroup.induction_on with
+  induction w using FreeAddCommGroup.induction_on with
   | zero =>
       refine ⟨SupportBundleTriple.identity (FiniteBundle.trivial X 0), ?_⟩
       exact (SupportBundleTriple.kZeroClass_identity _).trans (map_zero _).symm

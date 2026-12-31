@@ -522,7 +522,7 @@ theorem fderiv_eccAnomC_eq {x : ℂ × ℂ} (h0 : 0 < e₁) (h1 : e₁ < 1) (hx 
       (ContinuousLinearMap.fst ℂ ℂ ℂ).hasFDerivAt
     rw [h.fderiv]; rfl
   rw [ha, hc, fderiv_fun_const] at h
-  simp only [Pi.zero_apply, zero_apply, zero_mul, sub_zero] at h
+  simp only [zero_apply, zero_mul, sub_zero] at h
   refine (eq_div_iff (jac_ne_zero_tube h0 h1 hx)).2 ?_
   have h' : fderiv ℂ (eccAnomC e₁) x v * (1 - x.2 * Complex.cos (eccAnomC e₁ x)) =
       v.2 * Complex.sin (eccAnomC e₁ x) + v.1 := by

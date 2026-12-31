@@ -89,7 +89,7 @@ theorem re_inner_theorem63Compression_eq
     have hc : ((theorem63Compression T W w : W) : H) =
         W.starProjection (T (w : H)) := rfl
     rw [hc, W.inner_starProjection_left_eq_right,
-      Submodule.starProjection_eq_self_iff.mpr w.2]
+      Submodule.starProjection_eq_self_iff.mpr w.property]
   rw [h]
 
 omit [CompleteSpace H] in
@@ -236,7 +236,7 @@ theorem exists_finiteDimensional_superset_leak
     rw [← hmapeq]
     exact Submodule.map_mono hF₀'F'
   · intro f
-    obtain ⟨x, hxF', hxf⟩ := (Submodule.mem_map).mp f.2
+    obtain ⟨x, hxF', hxf⟩ := (Submodule.mem_map).mp f.property
     have hxf' : ((x : Z) : H) = (f : H) := hxf
     obtain ⟨y, hyF', hy⟩ := hleak' x hxF'
     have hyH : (y : H) ∈ F'.map Z.subtype := Submodule.mem_map_of_mem hyF'

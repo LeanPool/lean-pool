@@ -34,14 +34,15 @@ theorem exists_continuumDyadicExtension_of_edge_bounds
       ∃ A : DyadicLandscape → ℝ, Measurable A ∧ (∀ f, 0 ≤ A f) ∧
         (∀ᵐ f ∂(P).toMeasure, (∀ (i : Fin 4) (n : ℕ) (e : compactEdgeFamily (B) (K) i n),
     compactEdgeIncrement (B) (K) (hK) i n e (f) ≤
-      (A (f)) * (compactEdgeMesh (B) (K) i e.1.1 n) ^
-        (if e.1.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
+      (A (f)) * (compactEdgeMesh (B) (K) i e.val.1 n) ^
+        (if e.val.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
         ((n : ℝ) + 1) ^
-          (1 / (if e.1.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2)))) ∧
+          (1 / (if e.val.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2)))) ∧
         ∀ m : ℝ, 0 < m → (P).toMeasure.real {f | m < A f} ≤
           C * B.b ^ 10 * B.ε⁻¹ ^ 6 * Real.exp (-D * m ^ ((3 : ℝ) / 2)))) :
     ∃ G : DyadicLandscape → Field, Measurable G ∧
-      ∀ᵐ f ∂P.toMeasure, (∀ I : DyadicInterval, continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2 (G f)
+      ∀ᵐ f ∂P.toMeasure, (∀ I : DyadicInterval, continuumLandscapeSlab I.val.1.val I.val.2.val
+          I.property (G f)
         = (f) I) := by
   exact exists_continuumDyadicExtension_of_edge_bounds_of_deps
     ClippedAssembly.clipped_mesh_uniform_two_point_of_tendsto

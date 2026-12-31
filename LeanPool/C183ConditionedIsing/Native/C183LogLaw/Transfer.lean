@@ -54,13 +54,13 @@ theorem original_joint_cold_long_wall_cubic {J t K : ℝ} (t0 : 0 ≤ t) (gap : 
     rwa [Real.exp_log hhL] at k
   have hb2 : (Lβ β:ℝ)^2≤Real.exp (2*K*β) := by
     have z := pow_le_pow_left₀ hhL.le hb 2
-    rw [←Real.exp_nat_mul] at z
+    rw [←Real.exp_natCast_mul] at z
     simpa only [Nat.cast_ofNat, mul_assoc] using z
   have β0 : 0≤β := by linarith
   have rr : β^2≤(R:ℝ) := Nat.le_ceil _
   have rq : q^R≤Real.exp (-β*g*(R:ℝ)) := by
     have z := pow_le_pow_left₀ q0 qe R
-    rw [←Real.exp_nat_mul] at z
+    rw [←Real.exp_natCast_mul] at z
     exact z.trans_eq (congrArg Real.exp (by ring))
   have d0 : 0<1-q := by linarith
   have hkg : 4*K≤β*g := (div_le_iff₀ gp).mp ((le_max_right _ _).trans hbig)

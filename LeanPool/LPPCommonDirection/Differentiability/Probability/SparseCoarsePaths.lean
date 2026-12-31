@@ -48,8 +48,8 @@ private theorem oriented_path_sum {m : ℕ} {q : Fin (m + 1) → ℕ × ℕ}
 private theorem oriented_path_injective {m : ℕ} {q : Fin (m + 1) → ℕ × ℕ}
     (hq : IsOrientedPath m q) : Function.Injective q := by
   intro a b hab
-  have ha : (q a).1 + (q a).2 = a.1 := oriented_path_sum hq a.1 a.2
-  have hb : (q b).1 + (q b).2 = b.1 := oriented_path_sum hq b.1 b.2
+  have ha : (q a).1 + (q a).2 = a.val := oriented_path_sum hq a.val a.isLt
+  have hb : (q b).1 + (q b).2 = b.val := oriented_path_sum hq b.val b.isLt
   have hab' : (q a).1 + (q a).2 = (q b).1 + (q b).2 := by rw [hab]
   exact Fin.ext (by omega)
 
@@ -87,7 +87,7 @@ private theorem oriented_path_finset (m : ℕ) :
             simp at this
           · rw [hs, hs', ihj]
     funext i
-    exact hext i.1 i.2
+    exact hext i.val i.isLt
   have hfin : Set.Finite {q | IsOrientedPath m q} :=
     Set.Finite.of_finite_image (Set.toFinite _) hinj
   refine ⟨hfin.toFinset, fun q => by simp, ?_⟩
@@ -123,7 +123,7 @@ theorem exists_sparse_good_coarse_path_cutoff (ρ : ℝ) (hρ₀ : 0 < ρ) (hρ�
         (∀ T : Finset (ℕ × ℕ),
           (∀ u ∈ T, ∀ v ∈ T, u ≠ v →
             k < Nat.dist u.1 v.1 ∨ k < Nat.dist u.2 v.2) →
-          iIndepSet (fun v : {u : ℕ × ℕ // u ∈ T} => G v.1) P) →
+          iIndepSet (fun v : {u : ℕ × ℕ // u ∈ T} => G v.val) P) →
         ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ m : ℕ, 1 ≤ m →
           P.real {ω : Ω | ∃ q : Fin (m + 1) → ℕ × ℕ, q 0 = (0, 0) ∧
             (∀ i : Fin m, q i.succ = q i.castSucc + (1, 0) ∨
@@ -147,7 +147,7 @@ theorem exists_sparse_good_coarse_path_cutoff (ρ : ℝ) (hρ₀ : 0 < ρ) (hρ�
   refine ⟨2, Real.log 2, by norm_num, Real.log_pos (by norm_num), ?_⟩
   intro m _
   have hexp : Real.exp (-(Real.log 2 * m)) = (2⁻¹ : ℝ) ^ m := by
-    rw [show -(Real.log 2 * (m : ℝ)) = (m : ℝ) * (-Real.log 2) by ring, Real.exp_nat_mul,
+    rw [show -(Real.log 2 * (m : ℝ)) = (m : ℝ) * (-Real.log 2) by ring, Real.exp_natCast_mul,
       Real.exp_neg, Real.exp_log (by norm_num)]
   rw [hexp]
   -- the number of sites that must fail

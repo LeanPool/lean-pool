@@ -135,6 +135,6 @@ theorem measure_disjointSegmentSavingEvent_le {F : Measure ℝ≥0} [IsProbabili
     _ ≤ P (disjointWitnessEvent (fun _ : Fin 2 => W)) := measure_mono hsub
     _ ≤ ∏ _k : Fin 2, P (witnessEvent W) := measure_disjointWitnessEvent_le hP _
     _ = (P (witnessEvent W)) ^ 2 := by rw [Fin.prod_univ_two, pow_two]
-    _ ≤ _ := pow_le_pow_left' (measure_mono hW) 2
+    _ ≤ _ := pow_le_pow_left (measure_mono hW) 2
 
 end FPPCurvature

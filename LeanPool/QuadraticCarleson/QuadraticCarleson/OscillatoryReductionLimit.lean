@@ -110,14 +110,14 @@ theorem exists_quadraticPrincipalValue_iff_hilbert
 /-- A single ordinary Hilbert principal value supplies all nonzero
 quadratic principal values at the same point. -/
 theorem forall_nonzero_principalValue_iff_hilbert (f : L0Infinity) (x : ℝ) :
-    (∀ lam : {lam : ℝ // lam ≠ 0}, ∃ z : ℂ, HasQuadraticPrincipalValue lam.1 f x z) ↔
+    (∀ lam : {lam : ℝ // lam ≠ 0}, ∃ z : ℂ, HasQuadraticPrincipalValue lam.val f x z) ↔
       ∃ z : ℂ, HasQuadraticPrincipalValue 0 f x z := by
   constructor
   · intro h
     exact (exists_quadraticPrincipalValue_iff_hilbert 1 (by norm_num1) f x).mp
       (h ⟨1, by norm_num1⟩)
   · intro h lam
-    exact (exists_quadraticPrincipalValue_iff_hilbert lam.1 lam.2 f x).mpr h
+    exact (exists_quadraticPrincipalValue_iff_hilbert lam.val lam.property f x).mpr h
 
 end OscillatoryReduction
 end QuadraticCarleson

@@ -229,7 +229,7 @@ private theorem jg_open_voronoi (v : Space3) (S : Set Space3) (hV : Packing S)
     by_cases hFe : F = ∅
     · exact ⟨1, one_pos, fun w hw => absurd hw (hFe ▸ Set.notMem_empty w)⟩
     · have hne : Set.Finite.toFinset hFfin |>.Nonempty :=
-        let ⟨w, hw⟩ := Set.nonempty_iff_ne_empty.mpr hFe
+        let ⟨w, hw⟩ := Set.ne_empty_iff_nonempty.mp hFe
         ⟨w, hFfin.mem_toFinset.mpr hw⟩
       have htne : ((hFfin.toFinset).image (fun w => dist x₀ w - dist x₀ v)).Nonempty :=
         hne.image _

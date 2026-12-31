@@ -45,7 +45,7 @@ private def proposition31EdgeFactor (k : ℕ) (q : PrimePowerIndex) : ℝ :=
   (proposition31PrimePowerOrder k q : ℝ) /
       (proposition31PrimePowerDegree k q : ℝ) ^ k *
     ((proposition31PrimePowerDegree k q : ℝ) /
-      (proposition31DegreeCap q.1 k : ℝ)) ^ (k + 1)
+      (proposition31DegreeCap q.val k : ℝ)) ^ (k + 1)
 
 /-- The two limits in equation (9), combined in exactly the form consumed by
 the edge construction. -/
@@ -60,7 +60,7 @@ private theorem proposition31_edgeFactor_tendsto_one
       (proposition31PrimePowerOrder k q : ℝ) /
           (proposition31PrimePowerDegree k q : ℝ) ^ k *
         ((proposition31PrimePowerDegree k q : ℝ) /
-          (proposition31DegreeCap q.1 k : ℝ)) ^ (k + 1))
+          (proposition31DegreeCap q.val k : ℝ)) ^ (k + 1))
     atTop (nhds 1)
   simpa only [one_pow, one_mul] using
     horder.mul (hdegree.pow (k + 1))
@@ -75,25 +75,25 @@ analogue of the pointwise interpolation step for Theorem 1.1, with exponent
 private theorem proposition31_rootComparison_lt_capRatio
     (q : PrimePowerIndex) {k r d t : ℕ} (hk : 0 < k) (ht : 0 < t)
     {η : ℝ} (hη : 0 < η)
-    (hqLower : (r : ℝ) / (1 + η) < q.1)
+    (hqLower : (r : ℝ) / (1 + η) < q.val)
     (hdUpper : d ≤ (r + 1) ^ (2 * k)) (hdPos : 0 < d) :
     ((r : ℝ) / ((r : ℝ) + 1) / (1 + η)) ^ ((2 * k) * t) <
-      (proposition31DegreeCap q.1 k : ℝ) ^ t / (d : ℝ) ^ t := by
+      (proposition31DegreeCap q.val k : ℝ) ^ t / (d : ℝ) ^ t := by
   let m := 2 * k
   have hm : 0 < m := Nat.mul_pos (by norm_num) hk
   have hmt : m * t ≠ 0 := Nat.mul_ne_zero hm.ne' ht.ne'
   have hnum :
-      ((r : ℝ) / (1 + η)) ^ (m * t) < (q.1 : ℝ) ^ (m * t) :=
+      ((r : ℝ) / (1 + η)) ^ (m * t) < (q.val : ℝ) ^ (m * t) :=
     pow_lt_pow_left₀ hqLower (by positivity) hmt
-  have hcapNat : q.1 ^ m ≤ proposition31DegreeCap q.1 k := by
+  have hcapNat : q.val ^ m ≤ proposition31DegreeCap q.val k := by
     simpa only [m] using proposition31_pow_two_mul_le_cap q k hk
   have hcapPowNat :
-      q.1 ^ (m * t) ≤ proposition31DegreeCap q.1 k ^ t := by
+      q.val ^ (m * t) ≤ proposition31DegreeCap q.val k ^ t := by
     rw [pow_mul]
     exact Nat.pow_le_pow_left hcapNat t
   have hcapPow :
-      (q.1 : ℝ) ^ (m * t) ≤
-        (proposition31DegreeCap q.1 k : ℝ) ^ t := by
+      (q.val : ℝ) ^ (m * t) ≤
+        (proposition31DegreeCap q.val k : ℝ) ^ t := by
     exact_mod_cast hcapPowNat
   have hden : 0 < (d : ℝ) ^ t := by positivity
   have hupperDen :
@@ -114,13 +114,13 @@ private theorem proposition31_rootComparison_lt_capRatio
   calc
     ((r : ℝ) / (1 + η)) ^ (m * t) /
           (((r : ℝ) + 1) ^ m) ^ t <
-        (q.1 : ℝ) ^ (m * t) /
+        (q.val : ℝ) ^ (m * t) /
           (((r : ℝ) + 1) ^ m) ^ t :=
       (div_lt_div_iff_of_pos_right (by positivity)).2 hnum
-    _ ≤ (proposition31DegreeCap q.1 k : ℝ) ^ t /
+    _ ≤ (proposition31DegreeCap q.val k : ℝ) ^ t /
           (((r : ℝ) + 1) ^ m) ^ t :=
       div_le_div_of_nonneg_right hcapPow (by positivity)
-    _ ≤ (proposition31DegreeCap q.1 k : ℝ) ^ t /
+    _ ≤ (proposition31DegreeCap q.val k : ℝ) ^ t /
           (d : ℝ) ^ t :=
       div_le_div_of_nonneg_left (by positivity) hden hupperDen
 
@@ -138,7 +138,7 @@ in one finite step. -/
 private theorem proposition31_bipartiteExpansion_edgeAdmissible
     (q : PrimePowerIndex) (k : ℕ) (hk : 0 < k)
     {ell d : ℕ} (hkell : k + 1 = ell)
-    (hcap : proposition31DegreeCap q.1 k + 1 ≤ d) :
+    (hcap : proposition31DegreeCap q.val k + 1 ≤ d) :
     EdgeAdmissible ell d
       (proposition31PrimePowerOrder k q *
         (proposition31PrimePowerDegree k q + 1)) := by
@@ -151,7 +151,7 @@ private theorem proposition31_bipartiteExpansion_edgeAdmissible
     simpa only [G, Nat.card_coe_set_eq] using hp.regularity P
   have hdegreeCap :
       proposition31PrimePowerDegree k q ≤
-        proposition31DegreeCap q.1 k := by
+        proposition31DegreeCap q.val k := by
     exact hp.degree_le_cap
   have hdegree : MaxDegreeLE (bipartiteExpansion G) d :=
     maxDegreeLE_mono
@@ -231,20 +231,20 @@ private theorem proposition31_eventually_lt_edgeRatio
     hrootReal.atTop_div_const (by linarith)
   have hrootLarge :
       ∀ᶠ d : ℕ in atTop,
-        (q₀.1 : ℝ) <
+        (q₀.val : ℝ) <
           (Nat.nthRoot m (d - 1) : ℝ) / (1 + η) :=
-    hrootDiv.eventually_gt_atTop (q₀.1 : ℝ)
+    hrootDiv.eventually_gt_atTop (q₀.val : ℝ)
   filter_upwards [hcomparisonEventually, hprimeEventually, hrootLarge]
     with d hcomparison hdprime hlarge
   obtain ⟨p, hp, hpLower, hpUpper⟩ := hdprime
   let q : PrimePowerIndex := proposition31PrimePowerIndexOfPrime p hp
   let r := Nat.nthRoot m (d - 1)
-  let C := proposition31DegreeCap q.1 k
+  let C := proposition31DegreeCap q.val k
   let Δ := proposition31PrimePowerDegree k q
   let N := proposition31PrimePowerOrder k q
   have hq₀q : q₀ ≤ q := by
-    change q₀.1 ≤ p
-    have : (q₀.1 : ℝ) < p := hlarge.trans hpLower
+    change q₀.val ≤ p
+    have : (q₀.val : ℝ) < p := hlarge.trans hpLower
     exact Nat.le_of_lt (by exact_mod_cast this)
   have hfactor : a < proposition31EdgeFactor k q := hq₀ q hq₀q
   have hfactorPos : 0 < proposition31EdgeFactor k q := haPos.trans hfactor
@@ -305,7 +305,7 @@ private theorem proposition31_eventually_lt_edgeRatio
         (proposition31PrimePowerDegree k q : ℝ) ≠ 0 := by
       simpa only [Δ] using hΔne
     have hCactual :
-        (proposition31DegreeCap q.1 k : ℝ) ≠ 0 := by
+        (proposition31DegreeCap q.val k : ℝ) ≠ 0 := by
       simpa only [C] using hCne
     simp only [proposition31EdgeFactor, N, Δ, C, t,
       Nat.cast_mul, Nat.cast_pow, div_pow, pow_succ]

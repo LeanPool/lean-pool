@@ -34,9 +34,9 @@ theorem candidate10Packed009C_eq :
       candidate10Packed009C :=
   by decide +kernel
 
-/-- The packed integer data used for candidate 10 packed 009 group 00 v. -/
-def candidate10Packed009Group00V : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[0x6025402020000086000000430c0028a2,
+/-- Chunk 0 of the table `candidate10Packed009Group00V`. -/
+def candidate10Packed009Group00VChunk0 : Words :=
+  [freelyPackedNat%[0x6025402020000086000000430c0028a2,
           0x20406020000102829482020c802102008003854c100004081130045400800800,
           0x0286016018200c430000208042588020042600000000288100000000020e80a0,
           0x8890002200084180241082000001040202d00000802002a138c1208480080260,
@@ -174,8 +174,11 @@ def candidate10Packed009Group00V : BitPlane.Vector :=
         freelyPackedNat%[
           0x18020410000004010010002401200000,
           14 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]],
-      [freelyPackedNat%[0x8b02000000000000000480020000000000,
+  ]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group00V`. -/
+def candidate10Packed009Group00VChunk1 : Words :=
+  [freelyPackedNat%[0x8b02000000000000000480020000000000,
           0x0204800008000020000000400040004040000000002092c00000420208420000,
           0x20090001020000000002046001200001808000084200000002c0000000110010,
           0x0000040000000000000048000000080004000200004000040000004841004000,
@@ -294,8 +297,11 @@ def candidate10Packed009Group00V : BitPlane.Vector :=
           0x0000000000000000000000012224001820004040008800040100020008090060,
           0x0008200020000402020810000008000004000000000800000000000001000008,
           0x0000400000000000000000000000000000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]]⟩,
-    ⟨[freelyPackedNat%[
+          0x0000000000000000000000000000000000000000000000000000000000000000]]
+
+/-- Chunk 2 of the table `candidate10Packed009Group00V`. -/
+def candidate10Packed009Group00VChunk2 : Words :=
+  [freelyPackedNat%[
           0x4080100148831140201802188802085504,
           0x808a1b161140051c6048b9024c00810509644001400000010288a00844359226,
           0x10501006448711a440084003108441480259f636094387001000510200a0454d,
@@ -423,8 +429,11 @@ def candidate10Packed009Group00V : BitPlane.Vector :=
           0x000000000000000000000003aaff7afaffff525bf3bf549f3745f6c78bbfe874,
           0x43d9a3d47b6aefaa935cd7f7eb2e6d7336f45920714c274fc8671adf2bde41bc,
           0x5072482aa58a358e22a448064508220000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]],
-      [freelyPackedNat%[
+          0x0000000000000000000000000000000000000000000000000000000000000000]]
+
+/-- Chunk 3 of the table `candidate10Packed009Group00V`. -/
+def candidate10Packed009Group00VChunk3 : Words :=
+  [freelyPackedNat%[
           0x5c2261150e235196354043431c00200,
           0x0d31004002267001091144b1309274b020183210a40929364446190083084009,
           0x090008802158621004a5990c08011296510001c1b0b41044603180d19c001a02,
@@ -491,7 +500,12 @@ def candidate10Packed009Group00V : BitPlane.Vector :=
           0x2d712429449db803058740b911af6690221131bcb5d3013271731d3123084c48,
           0x47060df811108c0224e539140852200410000000000000000000000000000000,
           12 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]]⟩,
+  ]]
+
+/-- The packed integer data used for candidate 10 packed 009 group 00 v. -/
+def candidate10Packed009Group00V : BitPlane.Vector :=
+  ⟨⟨candidate10Packed009Group00VChunk0, candidate10Packed009Group00VChunk1⟩,
+   ⟨candidate10Packed009Group00VChunk2, candidate10Packed009Group00VChunk3⟩,
     ⟨[freelyPackedNat%[0x80902409c0a210092a4014ac03401600,
           0x898b0052026405186810a0a22890f42009280010840120070600a908c0349023,
           0x11400884040852b4048848081885425a4141a520b04492046010d0d298a04b0e,
@@ -594,8 +608,8 @@ def candidate10Packed009Group00V : BitPlane.Vector :=
           0x0000000000000000000000000000000000000000000000000000000000000001
   ]],
       []⟩⟩
-/-- The packed integer data used for candidate 10 packed 009 group 00 n. -/
-def candidate10Packed009Group00N : Words :=
+/-- Chunk 0 of the table `candidate10Packed009Group00N`. -/
+def candidate10Packed009Group00NChunk0 : Words :=
   [freelyPackedNat%[
       0xffffffffffffffffffffffffffffffffff,
       14 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
@@ -705,8 +719,11 @@ def candidate10Packed009Group00N : Words :=
       0x1c3870e1c3870e1c3870e1c078e1c3870e1c3870e1c3870e1c38f1e3c78f1e3c,
       0x78f1e3c78f1e3c70e1c3870e1c3870e1c3870e1c78f1e3c78f1e3c78f1e3c78f,
       0x1c3870e1c3870e1c3870e1c3871e3c78f1e3c78f1e3c78f1e3c70e1c3870e1c3,
-      0x870e1c3870e1c38f1e3c78f1e3c78f1e3c78f1e3870e1c3870e1c3870e1c3870],
-    freelyPackedNat%[0xe03f80fe03f80fe03f80fe03f80fe03f01,
+      0x870e1c3870e1c38f1e3c78f1e3c78f1e3c78f1e3870e1c3870e1c3870e1c3870]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group00N`. -/
+def candidate10Packed009Group00NChunk1 : Words :=
+  [freelyPackedNat%[0xe03f80fe03f80fe03f80fe03f80fe03f01,
       0xfc07f01fc07f01fc07f01fc07f01fc07f01fc07f01fc07f03f80fe03f80fe03f,
       0x80fe03f80fe03f80fe03f80fe03f80fe03f81fc07f01fc07f01fc07f01fc07f0,
       0x1fc07f01fc07f01fc07f01f80fe03f80fe03f80fe03f80fe03f80fe03f80fe03,
@@ -821,6 +838,10 @@ def candidate10Packed009Group00N : Words :=
       0x000000000000000000000003fffffffff0000000000000000000000000000000,
       3 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]]
+
+/-- The packed integer data used for candidate 10 packed 009 group 00 n. -/
+def candidate10Packed009Group00N : Words :=
+  candidate10Packed009Group00NChunk0 ++ candidate10Packed009Group00NChunk1
 /-- The packed integer data used for candidate 10 packed 009 group 00 edge. -/
 def candidate10Packed009Group00Edge : ℕ :=
   freelyPackedNat%[
@@ -865,9 +886,9 @@ theorem candidate10Packed009Group00_represents (t : Fin 4) (n : ℕ) (hn : 0 < n
   candidate10Packed_row candidate10Packed009C_eq candidate10Packed009Group00_values
     candidate10Packed009Group00_step (candidate10Packed009Group00_ranges t) hn hb hr
 
-/-- The packed integer data used for candidate 10 packed 009 group 01 v. -/
-def candidate10Packed009Group01V : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[0x1041620853148282044200808c080890,
+/-- Chunk 0 of the table `candidate10Packed009Group01V`. -/
+def candidate10Packed009Group01VChunk0 : Words :=
+  [freelyPackedNat%[0x1041620853148282044200808c080890,
           0x2440088017382187024800008c00100104186228010841009084004905000500,
           0x20411020110a0808c402089a802281800a10972c80188d00050408004020c844,
           0x11842302801024008902880410000100842a031300840050001004008c800001,
@@ -1009,8 +1030,11 @@ def candidate10Packed009Group01V : BitPlane.Vector :=
           6 × 0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000000004400000000010000000000000000000000000,
           3 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]],
-      [freelyPackedNat%[0x2800140400200000000090000420000201,
+  ]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group01V`. -/
+def candidate10Packed009Group01VChunk1 : Words :=
+  [freelyPackedNat%[0x2800140400200000000090000420000201,
           0x00014002000000000000202000000044a0000082800000024802040010208020,
           0x41208080200042000008000000000000200240010840008c0000404a00800000,
           0x025000202200100500001200080a400100010000100020000000022400418002,
@@ -1130,8 +1154,11 @@ def candidate10Packed009Group01V : BitPlane.Vector :=
           0x000000044c001000000201000102000010000404080010001020008101000400,
           0x0000000000081000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000000000000000000000000000000000000000000000
-  ]]⟩,
-    ⟨[freelyPackedNat%[
+  ]]
+
+/-- Chunk 2 of the table `candidate10Packed009Group01V`. -/
+def candidate10Packed009Group01VChunk2 : Words :=
+  [freelyPackedNat%[
           0x10108a00000d04008030002240621200220240100ac02820108220804,
           0x81003011030103e00388802b5002a452fb0822e02a024800103820401e440908,
           0xe23224080006a2841328233002607c48982000a86422009b20228840a2425240,
@@ -1257,8 +1284,11 @@ def candidate10Packed009Group01V : BitPlane.Vector :=
           0x000000000000000000000002fdfb97b3e78bd72cd57abdf2a35fffd33f3691d7,
           0xacb91d7eff92b0d76557c78a87cb78d73036dd242e9dbe87f1aa41c1779ba6a2,
           0x8f5bec9a08cd9141027e94823000008000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]],
-      [freelyPackedNat%[
+          0x0000000000000000000000000000000000000000000000000000000000000000]]
+
+/-- Chunk 3 of the table `candidate10Packed009Group01V`. -/
+def candidate10Packed009Group01VChunk3 : Words :=
+  [freelyPackedNat%[
           0x2a60b044af000b99e060423809000c865048080a6043b84862025434e2,
           0x241802043c0208083004798083200000004018024530221ca70306aa00312602,
           0x1080001798e0092020014401a00402240115b816089026604ec0353608a9a004,
@@ -1319,7 +1349,12 @@ def candidate10Packed009Group01V : BitPlane.Vector :=
           0x56fb47a67c804c083405798082b910a80454110bd114814622868638812300e2,
           0x0049100300b80000000000000000000000000000000000000000000000000000,
           8 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]]⟩,
+  ]]
+
+/-- The packed integer data used for candidate 10 packed 009 group 01 v. -/
+def candidate10Packed009Group01V : BitPlane.Vector :=
+  ⟨⟨candidate10Packed009Group01VChunk0, candidate10Packed009Group01VChunk1⟩,
+   ⟨candidate10Packed009Group01VChunk2, candidate10Packed009Group01VChunk3⟩,
     ⟨[freelyPackedNat%[0xd7efaa99f78ceb7d7dfb2dff7b53f7f56e,
           0xdbbeb77de8c7de78fdb7dfdf73ffefba5be79d557ef7befd2779fbb6eadf7adf,
           0x9e9e6f5fcef5b5f73bf5f7657fdd7e7fd5ed28d277a77273fafbb7b5bf5f37bb,
@@ -1429,8 +1464,8 @@ def candidate10Packed009Group01V : BitPlane.Vector :=
           7 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]],
       []⟩⟩
-/-- The packed integer data used for candidate 10 packed 009 group 01 n. -/
-def candidate10Packed009Group01N : Words :=
+/-- Chunk 0 of the table `candidate10Packed009Group01N`. -/
+def candidate10Packed009Group01NChunk0 : Words :=
   [freelyPackedNat%[
       0xffffffffffffffffffffffffffffffffff,
       14 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
@@ -1544,8 +1579,11 @@ def candidate10Packed009Group01N : Words :=
       0x1e3870e1c3870e1c3870e1c078f1e3870e1c3870e1c3870e1c3870e3c78f1e3c,
       0x78f1e3c78f1e3c78e1c3870e1c3870e1c3870e1c3871e3c78f1e3c78f1e3c78f,
       0x1e3c70e1c3870e1c3870e1c3870e1c78f1e3c78f1e3c78f1e3c78f1c3870e1c3,
-      0x870e1c3870e1c3871e3c78f1e3c78f1e3c78f1e3c78e1c3870e1c3870e1c3870],
-    freelyPackedNat%[0xe03f80fe03f80fe03f80fe03f80fe03f80,
+      0x870e1c3870e1c3871e3c78f1e3c78f1e3c78f1e3c78e1c3870e1c3870e1c3870]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group01N`. -/
+def candidate10Packed009Group01NChunk1 : Words :=
+  [freelyPackedNat%[0xe03f80fe03f80fe03f80fe03f80fe03f80,
       0xfc07f01fc07f01fc07f01fc07f01fc07f01fc07f01fc07f01fc0fe03f80fe03f,
       0x80fe03f80fe03f80fe03f80fe03f80fe03f80fe07f01fc07f01fc07f01fc07f0,
       0x1fc07f01fc07f01fc07f01fc07e03f80fe03f80fe03f80fe03f80fe03f80fe03,
@@ -1660,6 +1698,10 @@ def candidate10Packed009Group01N : Words :=
       0x000000000000000000000003fffffffff0000000000000000000000000000000,
       3 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]]
+
+/-- The packed integer data used for candidate 10 packed 009 group 01 n. -/
+def candidate10Packed009Group01N : Words :=
+  candidate10Packed009Group01NChunk0 ++ candidate10Packed009Group01NChunk1
 /-- The packed integer data used for candidate 10 packed 009 group 01 edge. -/
 def candidate10Packed009Group01Edge : ℕ :=
   freelyPackedNat%[
@@ -1704,9 +1746,9 @@ theorem candidate10Packed009Group01_represents (t : Fin 4) (n : ℕ) (hn : 0 < n
   candidate10Packed_row candidate10Packed009C_eq candidate10Packed009Group01_values
     candidate10Packed009Group01_step (candidate10Packed009Group01_ranges t) hn hb hr
 
-/-- The packed integer data used for candidate 10 packed 009 group 02 v. -/
-def candidate10Packed009Group02V : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[0x10293d815e80b909379ce034fa0da04711,
+/-- Chunk 0 of the table `candidate10Packed009Group02V`. -/
+def candidate10Packed009Group02VChunk0 : Words :=
+  [freelyPackedNat%[0x10293d815e80b909379ce034fa0da04711,
           0x1412a1442a594c112fa4d56e200b012044208d524974a1d124dc4b80c260403e,
           0x5ce41b4ea5a208441b192c86518562053ce468048f60a5ca60468a48a2725985,
           0x28296030a705d24a84d36506a821308b4ec9dc0050ba4e3c944be7826c0008cc,
@@ -1850,8 +1892,11 @@ def candidate10Packed009Group02V : BitPlane.Vector :=
           3 × 0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000000800000501000000800004810000008008000000,
           3 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]],
-      [freelyPackedNat%[0xc2400032010a061280000101004204800a,
+  ]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group02V`. -/
+def candidate10Packed009Group02VChunk1 : Words :=
+  [freelyPackedNat%[0xc2400032010a061280000101004204800a,
           0x00404030d00020008009028110044c06921d30808001182c420300660109a680,
           0x0300000010006231a0468311080210000010013210890210812000110c810600,
           0x8040008048320401200008111258021001340268000011010304000011669200,
@@ -1970,8 +2015,11 @@ def candidate10Packed009Group02V : BitPlane.Vector :=
           0x0000000000000000000000002002000040042801042000002880000001000044,
           0x0000010010108800010210800001280000801002100000400101000000010000,
           0x0008000000000000000000000000000000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]]⟩,
-    ⟨[freelyPackedNat%[0x102509052048e4a816026023a20b2c44c014a2688,
+          0x0000000000000000000000000000000000000000000000000000000000000000]]
+
+/-- Chunk 2 of the table `candidate10Packed009Group02V`. -/
+def candidate10Packed009Group02VChunk2 : Signed :=
+  ⟨[freelyPackedNat%[0x102509052048e4a816026023a20b2c44c014a2688,
           0x9c4030903c2e7d03813d5b080e223c0a105a12407c104d41018125073cb44923,
           0x1235881d4240460900b204d90405558dd5011818444cc56e51078071a24bd880,
           0x08613948216854e140102441c1182615432340a1848080d4911c043b10057989],
@@ -2130,8 +2178,11 @@ def candidate10Packed009Group02V : BitPlane.Vector :=
         freelyPackedNat%[0xd5a56ba89a31153413d9b90417413b1336855810,
           0x23334805008102c078c0a037c15c43c5ab2181a903838032fa2c88c0830ab280,
           0x2dc22080b93629121240080039a0aa0000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]]⟩,
-    ⟨[freelyPackedNat%[0x2d96c24ca07540e448631eca05b05b38e4,
+          0x0000000000000000000000000000000000000000000000000000000000000000]]⟩
+
+/-- Chunk 3 of the table `candidate10Packed009Group02V`. -/
+def candidate10Packed009Group02VChunk3 : Signed :=
+  ⟨[freelyPackedNat%[0x2d96c24ca07540e448631eca05b05b38e4,
           0xebad1e8b05a693ee50522810cff0b2d929c2422d368a46029920b4193c961941,
           0xa01be4b14a5d958a44a05068a6788dfac30b96c9601658251e9975a6510ca07a,
           0x57969f4f10c829b45b2c92e84586cd64b0022197af45a0c268b0187d82996533,
@@ -2219,14 +2270,19 @@ def candidate10Packed009Group02V : BitPlane.Vector :=
         freelyPackedNat%[0x40000004000000004050000001000000008000,
           0x0000000000000200000000000000410002000102000000000000000000200c10,
           0x0000000000000140004010000000000400000000000000020000000000100004,
-          0x0000000000000010000000000001000100000000080000000000000000000000]]⟩,
+          0x0000000000000010000000000001000100000000080000000000000000000000]]⟩
+
+/-- The packed integer data used for candidate 10 packed 009 group 02 v. -/
+def candidate10Packed009Group02V : BitPlane.Vector :=
+  ⟨⟨candidate10Packed009Group02VChunk0, candidate10Packed009Group02VChunk1⟩,
+   candidate10Packed009Group02VChunk2, candidate10Packed009Group02VChunk3,
     ⟨[freelyPackedNat%[
           0x3ffffffffffffffffffffffffffffffffffffffff,
           3 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
   ]],
       []⟩⟩
-/-- The packed integer data used for candidate 10 packed 009 group 02 n. -/
-def candidate10Packed009Group02N : Words :=
+/-- Chunk 0 of the table `candidate10Packed009Group02N`. -/
+def candidate10Packed009Group02NChunk0 : Words :=
   [freelyPackedNat%[
       0xffffffffffffffffffffffffffffffffff,
       10 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,
@@ -2337,8 +2393,11 @@ def candidate10Packed009Group02N : Words :=
       0x1e3c78e1c3870e1c3870e1c078f1e3c78e1c3870e1c3870e1c3870e1c38f1e3c,
       0x78f1e3c78f1e3c78f1e3870e1c3870e1c3870e1c3870e1c78f1e3c78f1e3c78f,
       0x1e3c78f1c3870e1c3870e1c3870e1c3871e3c78f1e3c78f1e3c78f1e3c70e1c3,
-      0x870e1c3870e1c3870e1c78f1e3c78f1e3c78f1e3c78f1e3870e1c3870e1c3870],
-    freelyPackedNat%[0xe03f80fe03f80fe03f80fe03f80fe03f80,
+      0x870e1c3870e1c3870e1c78f1e3c78f1e3c78f1e3c78f1e3870e1c3870e1c3870]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group02N`. -/
+def candidate10Packed009Group02NChunk1 : Words :=
+  [freelyPackedNat%[0xe03f80fe03f80fe03f80fe03f80fe03f80,
       0xfe03f01fc07f01fc07f01fc07f01fc07f01fc07f01fc07f01fc07f03f80fe03f,
       0x80fe03f80fe03f80fe03f80fe03f80fe03f80fe03f81fc07f01fc07f01fc07f0,
       0x1fc07f01fc07f01fc07f01fc07f01f80fe03f80fe03f80fe03f80fe03f80fe03,
@@ -2453,6 +2512,10 @@ def candidate10Packed009Group02N : Words :=
       0x000000000000000000000003fffffffff0000000000000000000000000000000,
       3 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]]
+
+/-- The packed integer data used for candidate 10 packed 009 group 02 n. -/
+def candidate10Packed009Group02N : Words :=
+  candidate10Packed009Group02NChunk0 ++ candidate10Packed009Group02NChunk1
 /-- The packed integer data used for candidate 10 packed 009 group 02 edge. -/
 def candidate10Packed009Group02Edge : ℕ :=
   freelyPackedNat%[
@@ -2497,9 +2560,9 @@ theorem candidate10Packed009Group02_represents (t : Fin 4) (n : ℕ) (hn : 0 < n
   candidate10Packed_row candidate10Packed009C_eq candidate10Packed009Group02_values
     candidate10Packed009Group02_step (candidate10Packed009Group02_ranges t) hn hb hr
 
-/-- The packed integer data used for candidate 10 packed 009 group 03 v. -/
-def candidate10Packed009Group03V : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[0x38f80d818e57d0964f4e70603ee3ca2637,
+/-- Chunk 0 of the table `candidate10Packed009Group03V`. -/
+def candidate10Packed009Group03VChunk0 : Words :=
+  [freelyPackedNat%[0x38f80d818e57d0964f4e70603ee3ca2637,
           0x5d65a2bfd5181c3701c039bdab8bc1b92b3a54fc75ad3e98a5adcee8cd426d58,
           0x211af591c01d823b3dba79fb44cf60e05f444ef56464cb853b6b9ef3132fb814,
           0xe532ca05cec72cee3956d2d52ba3b31e91f71f7ae8c5c57838b78be592cec50d,
@@ -2644,8 +2707,11 @@ def candidate10Packed009Group03V : BitPlane.Vector :=
           2 × 0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000000010000000000000000000000000000000000000,
           3 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]],
-      [freelyPackedNat%[0x404b04e50082a29803182038110111880,
+  ]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group03V`. -/
+def candidate10Packed009Group03VChunk1 : Words :=
+  [freelyPackedNat%[0x404b04e50082a29803182038110111880,
           0x800250000286c040aa06844244440600c4c08a02821001221200110330b110a6,
           0x0ac00a242c00444000040200b2008313801131081118202800806004448044ca,
           0x02892138111000100028242844404c602808200011302a02c440400029111282,
@@ -2764,8 +2830,11 @@ def candidate10Packed009Group03V : BitPlane.Vector :=
           0x0000000000000000000000011000000408810000000080006200812040280000,
           0x0800000002200000400400000004000000020200140008100000000082000000,
           0x0000008000000000000000200000100000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]]⟩,
-    ⟨[freelyPackedNat%[
+          0x0000000000000000000000000000000000000000000000000000000000000000]]
+
+/-- Chunk 2 of the table `candidate10Packed009Group03V`. -/
+def candidate10Packed009Group03VChunk2 : Words :=
+  [freelyPackedNat%[
           0x40005180a432410a,
           0xa0c90250500100300640c1230000458059254142600c94617180648318899338,
           0x4c0645092029001814059c920e9c2732010060880ce1008a4702526084044400,
@@ -2892,8 +2961,11 @@ def candidate10Packed009Group03V : BitPlane.Vector :=
           0x0000000000000000000000015f8f08e77ebfbfefa6fd8b687746a537fd3cf019,
           0x4fae43956b7bf84fd82fd9cfa3af1dd51eb702a47681d83cf785378dc7a93a86,
           0x2b04d0e7327c4e1ca00cc8304100190000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]],
-      [freelyPackedNat%[
+          0x0000000000000000000000000000000000000000000000000000000000000000]]
+
+/-- Chunk 3 of the table `candidate10Packed009Group03V`. -/
+def candidate10Packed009Group03VChunk3 : Words :=
+  [freelyPackedNat%[
           0xa8b07202500801230,
           0x1130ad010fc4b08a509508580a131811020a200185b24b008245011c01602045,
           0x30109a34045025a183200141000108c15653957183143f502008098262011031,
@@ -2961,7 +3033,12 @@ def candidate10Packed009Group03V : BitPlane.Vector :=
           0x0934b525afeebc0a40310c5c8bdd907b028a24a1856263100665933c81242004,
           0x313122b00d5038a1e2302168714118c144639154121029052008240000000000,
           5 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]]⟩,
+  ]]
+
+/-- The packed integer data used for candidate 10 packed 009 group 03 v. -/
+def candidate10Packed009Group03V : BitPlane.Vector :=
+  ⟨⟨candidate10Packed009Group03VChunk0, candidate10Packed009Group03VChunk1⟩,
+   ⟨candidate10Packed009Group03VChunk2, candidate10Packed009Group03VChunk3⟩,
     ⟨[freelyPackedNat%[0xc303423021a0054030800d9c400c24c148,
           0x22980d40286123885439420010303846100521010842c04548522014020c8201,
           0xd425004a13e23984c241840409301c0c20aa80028a831452c4140108a8500321,
@@ -3087,8 +3164,8 @@ def candidate10Packed009Group03V : BitPlane.Vector :=
           3 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]],
       []⟩⟩
-/-- The packed integer data used for candidate 10 packed 009 group 03 n. -/
-def candidate10Packed009Group03N : Words :=
+/-- Chunk 0 of the table `candidate10Packed009Group03N`. -/
+def candidate10Packed009Group03NChunk0 : Words :=
   [freelyPackedNat%[
       0xffffffffffffffffffffffffffffffffff,
       6 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,
@@ -3203,8 +3280,11 @@ def candidate10Packed009Group03N : Words :=
       0x1e3c78f1e3870e1c3870e1c078f1e3c78f1e3870e1c3870e1c3870e1c3870e3c,
       0x78f1e3c78f1e3c78f1e3c78f1c3870e1c3870e1c3870e1c3871e3c78f1e3c78f,
       0x1e3c78f1e3c70e1c3870e1c3870e1c3870e1c78f1e3c78f1e3c78f1e3c78f1c3,
-      0x870e1c3870e1c3870e1c3870e3c78f1e3c78f1e3c78f1e3c78e1c3870e1c3870],
-    freelyPackedNat%[0xe03f80fe03f80fe03f80fe03f80fe03f80,
+      0x870e1c3870e1c3870e1c3870e3c78f1e3c78f1e3c78f1e3c78e1c3870e1c3870]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group03N`. -/
+def candidate10Packed009Group03NChunk1 : Words :=
+  [freelyPackedNat%[0xe03f80fe03f80fe03f80fe03f80fe03f80,
       0xfe03f80fc07f01fc07f01fc07f01fc07f01fc07f01fc07f01fc07f01fc0fe03f,
       0x80fe03f80fe03f80fe03f80fe03f80fe03f80fe03f80fc07f01fc07f01fc07f0,
       0x1fc07f01fc07f01fc07f01fc07f01fc07e03f80fe03f80fe03f80fe03f80fe03,
@@ -3319,6 +3399,10 @@ def candidate10Packed009Group03N : Words :=
       0x000000000000000000000003fffffffff0000000000000000000000000000000,
       3 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]]
+
+/-- The packed integer data used for candidate 10 packed 009 group 03 n. -/
+def candidate10Packed009Group03N : Words :=
+  candidate10Packed009Group03NChunk0 ++ candidate10Packed009Group03NChunk1
 /-- The packed integer data used for candidate 10 packed 009 group 03 edge. -/
 def candidate10Packed009Group03Edge : ℕ :=
   freelyPackedNat%[
@@ -3363,9 +3447,9 @@ theorem candidate10Packed009Group03_represents (t : Fin 4) (n : ℕ) (hn : 0 < n
   candidate10Packed_row candidate10Packed009C_eq candidate10Packed009Group03_values
     candidate10Packed009Group03_step (candidate10Packed009Group03_ranges t) hn hb hr
 
-/-- The packed integer data used for candidate 10 packed 009 group 04 v. -/
-def candidate10Packed009Group04V : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[0x100000080100800c20420000200000102,
+/-- Chunk 0 of the table `candidate10Packed009Group04V`. -/
+def candidate10Packed009Group04VChunk0 : Words :=
+  [freelyPackedNat%[0x100000080100800c20420000200000102,
           0x1000210046204099000849002140200000082040010200040001148001040008,
           0x80a48800208109002000800200000a00000048000104000010b8020040100009,
           0x0840024040200300000000000800100108108100080010141102044040b00a23,
@@ -3510,8 +3594,11 @@ def candidate10Packed009Group04V : BitPlane.Vector :=
           2 × 0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000000200000800000000000000000000000000000000,
           3 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]],
-      [freelyPackedNat%[0x4800400800000000000040006000040,
+  ]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group04V`. -/
+def candidate10Packed009Group04VChunk1 : Words :=
+  [freelyPackedNat%[0x4800400800000000000040006000040,
           0x0002000000008040a00000000401800000000800008000800000001200000000,
           0x2000410200401002008020400020002000102010023000800040400000400010,
           0x01000000000000040000201000804020000000404000040000080000200200c0,
@@ -3630,8 +3717,11 @@ def candidate10Packed009Group04V : BitPlane.Vector :=
           0x0000000000000000000000004018040400800400000000000000818000081100,
           0x08000000040400000c08010100040c0000040200000008100000000000000000,
           0x0000008000001000000000000000000000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]]⟩,
-    ⟨[freelyPackedNat%[
+          0x0000000000000000000000000000000000000000000000000000000000000000]]
+
+/-- Chunk 2 of the table `candidate10Packed009Group04V`. -/
+def candidate10Packed009Group04VChunk2 : Words :=
+  [freelyPackedNat%[
           0x4ca826210346a052014844821d001b5e19,
           0x44005a0229860c004a1604ecc08453007824422cd4206a52bd0cc84da601b690,
           0x1b4130d14430e0259c1849b4425500cb0ca0108410c887082300acc0a8091102,
@@ -3764,8 +3854,11 @@ def candidate10Packed009Group04V : BitPlane.Vector :=
           0x0000000000000000000000037d9f6ce5f6afbffeb769a242759ef192f93c739e,
           0xdec64391ecf7584d9c2bfb07a32dddd51efe1368e7ecdc7af3c4358f55041900,
           0x292448ce132e543cf0080821c000810000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]],
-      [freelyPackedNat%[
+          0x0000000000000000000000000000000000000000000000000000000000000000]]
+
+/-- Chunk 3 of the table `candidate10Packed009Group04V`. -/
+def candidate10Packed009Group04VChunk3 : Words :=
+  [freelyPackedNat%[
           0xb013598a780916292c329a7980f9002080,
           0x2bb480cc005923241161b012083a08ec80d314930a4d042942d0030008da4967,
           0x001a062c0b06025801430409b580f410c10485696c025056c405113117a2a244,
@@ -3883,7 +3976,12 @@ def candidate10Packed009Group04V : BitPlane.Vector :=
           0x2d156b2b908c419d1014a798864166a2712400033c290295d06804501288e046,
           0x5c8e18c006ab0610cd9049808560001532019c221d46a41480c0000000000000,
           5 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]]⟩,
+  ]]
+
+/-- The packed integer data used for candidate 10 packed 009 group 04 v. -/
+def candidate10Packed009Group04V : BitPlane.Vector :=
+  ⟨⟨candidate10Packed009Group04VChunk0, candidate10Packed009Group04VChunk1⟩,
+   ⟨candidate10Packed009Group04VChunk2, candidate10Packed009Group04VChunk3⟩,
     ⟨[freelyPackedNat%[0xc89a3fa37b46b078057a8ef190e91b5e98,
           0x29941a4c011d0a205b76a46c88925b6c886354a39c6d6a0a3d90cb0d8e1bbfd3,
           0x1b5832bc4f2242719d4840b4e794f45b44a405ed78ca521ee70085d1b5a3a306,
@@ -4013,8 +4111,8 @@ def candidate10Packed009Group04V : BitPlane.Vector :=
           3 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]],
       []⟩⟩
-/-- The packed integer data used for candidate 10 packed 009 group 04 n. -/
-def candidate10Packed009Group04N : Words :=
+/-- Chunk 0 of the table `candidate10Packed009Group04N`. -/
+def candidate10Packed009Group04NChunk0 : Words :=
   [freelyPackedNat%[
       0xffffffffffffffffffffffffffffffffff,
       6 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,
@@ -4128,8 +4226,11 @@ def candidate10Packed009Group04N : Words :=
       0x1e3c78f1e3c78e1c3870e1c078f1e3c78f1e3c78e1c3870e1c3870e1c3870e1c,
       0x38f1e3c78f1e3c78f1e3c78f1e3870e1c3870e1c3870e1c3870e1c78f1e3c78f,
       0x1e3c78f1e3c78f1c3870e1c3870e1c3870e1c3871e3c78f1e3c78f1e3c78f1e3,
-      0xc70e1c3870e1c3870e1c3870e1c78f1e3c78f1e3c78f1e3c78f1e3870e1c3870],
-    freelyPackedNat%[0xe03f80fe03f80fe03f80fe03f80fe03f80,
+      0xc70e1c3870e1c3870e1c3870e1c78f1e3c78f1e3c78f1e3c78f1e3870e1c3870]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group04N`. -/
+def candidate10Packed009Group04NChunk1 : Words :=
+  [freelyPackedNat%[0xe03f80fe03f80fe03f80fe03f80fe03f80,
       0xfe03f80fe07f01fc07f01fc07f01fc07f01fc07f01fc07f01fc07f01fc07e03f,
       0x80fe03f80fe03f80fe03f80fe03f80fe03f80fe03f80fe03f01fc07f01fc07f0,
       0x1fc07f01fc07f01fc07f01fc07f01fc07f03f80fe03f80fe03f80fe03f80fe03,
@@ -4244,6 +4345,10 @@ def candidate10Packed009Group04N : Words :=
       0x000000000000000000000003fffffffff0000000000000000000000000000000,
       3 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]]
+
+/-- The packed integer data used for candidate 10 packed 009 group 04 n. -/
+def candidate10Packed009Group04N : Words :=
+  candidate10Packed009Group04NChunk0 ++ candidate10Packed009Group04NChunk1
 /-- The packed integer data used for candidate 10 packed 009 group 04 edge. -/
 def candidate10Packed009Group04Edge : ℕ :=
   freelyPackedNat%[
@@ -4288,9 +4393,9 @@ theorem candidate10Packed009Group04_represents (t : Fin 4) (n : ℕ) (hn : 0 < n
   candidate10Packed_row candidate10Packed009C_eq candidate10Packed009Group04_values
     candidate10Packed009Group04_step (candidate10Packed009Group04_ranges t) hn hb hr
 
-/-- The packed integer data used for candidate 10 packed 009 group 05 v. -/
-def candidate10Packed009Group05V : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[0x27a202281115b7a144e3e9e488d6129daa,
+/-- Chunk 0 of the table `candidate10Packed009Group05V`. -/
+def candidate10Packed009Group05VChunk0 : Words :=
+  [freelyPackedNat%[0x27a202281115b7a144e3e9e488d6129daa,
           0x28d64c8c6273f0b71c2ec296adbc79a6244fb9222278512dec334d9684a147db,
           0x7309ee893356e86f2944c6d60043d4b2b8927a7613754e339361b50f7606e4ac,
           0x6b29ba751166721fde88f5708ae2210f3b8296ea2909c8e4adad3f0e62e638e1,
@@ -4430,8 +4535,11 @@ def candidate10Packed009Group05V : BitPlane.Vector :=
           3 × 0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000001000000000000000000000000000000000000000000000000000000,
           10 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]],
-      [freelyPackedNat%[0x88413190e8a800181810040a4228440201,
+  ]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group05V`. -/
+def candidate10Packed009Group05VChunk1 : Words :=
+  [freelyPackedNat%[0x88413190e8a800181810040a4228440201,
           0x4108822011080d40a100244110008049da3000501102a602030c02492b4c2004,
           0x84a4011280a11100c08a20084b340a4001640180ec02914040920a5008c91a00,
           0x80100482440184a00115080151095830400c2101c68004131242805085088118,
@@ -4550,8 +4658,11 @@ def candidate10Packed009Group05V : BitPlane.Vector :=
           0x000000000000000000000000c080081610000120200008180050448082004001,
           0x0000000800000800021204000413000008000008000000004000008000000000,
           0x0000000100000000000000000000000000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]]⟩,
-    ⟨[0,
+          0x0000000000000000000000000000000000000000000000000000000000000000]]
+
+/-- Chunk 2 of the table `candidate10Packed009Group05V`. -/
+def candidate10Packed009Group05VChunk2 : Signed :=
+  ⟨[0,
         freelyPackedNat%[0xfab666edace8e2ec09a6b8bb9fab03cafe,
           0x3c8b9bf9262ea8a2e87bb382e8e9acbaab2aec27662fa27aba6a1a8afab8328a,
           0xa2f8bacee6a2ac3abc9bb38b1e228ba7eca32ea3aa228a2686a6ea0a2b9aabf9,
@@ -4672,8 +4783,11 @@ def candidate10Packed009Group05V : BitPlane.Vector :=
           0x9dac3faa3b5abaff423fd4fd4e1fc98f3a81f00a144595ce4f82f5db1f0e2a15,
           0x30755c03a8ad54144268230c0e0070c000000000000000000000000000000000,
           0x0000000000000000000000000000000000000000000000000000000000000000]],
-      []⟩,
-    ⟨[freelyPackedNat%[0x501ccc4706424846a30c12113501a96054,
+      []⟩
+
+/-- Chunk 3 of the table `candidate10Packed009Group05V`. -/
+def candidate10Packed009Group05VChunk3 : Signed :=
+  ⟨[freelyPackedNat%[0x501ccc4706424846a30c12113501a96054,
           0x962131538c84020842d11928424306100180468dcc8508d010c0b02050129820,
           0x085210644c08069016311921b488210d460984090088208c2c0c40a081300153,
           0x14c64108aa9809402062028e241486c08471481410763308401040a118114606,
@@ -4752,10 +4866,14 @@ def candidate10Packed009Group05V : BitPlane.Vector :=
           0x800000000000000000,
           10 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]],
-      []⟩,
-    ⟨[], []⟩⟩
-/-- The packed integer data used for candidate 10 packed 009 group 05 n. -/
-def candidate10Packed009Group05N : Words :=
+      []⟩
+
+/-- The packed integer data used for candidate 10 packed 009 group 05 v. -/
+def candidate10Packed009Group05V : BitPlane.Vector :=
+  ⟨⟨candidate10Packed009Group05VChunk0, candidate10Packed009Group05VChunk1⟩,
+   candidate10Packed009Group05VChunk2, candidate10Packed009Group05VChunk3, ⟨[], []⟩⟩
+/-- Chunk 0 of the table `candidate10Packed009Group05N`. -/
+def candidate10Packed009Group05NChunk0 : Words :=
   [freelyPackedNat%[
       0xffffffffffffffffffffffffffffffffff,
       14 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
@@ -4868,8 +4986,11 @@ def candidate10Packed009Group05N : Words :=
       0x1e3c78f1e3c78f1c3870e1c078f1e3c78f1e3c78f1c3870e1c3870e1c3870e1c,
       0x3871e3c78f1e3c78f1e3c78f1e3c78e1c3870e1c3870e1c3870e1c38f1e3c78f,
       0x1e3c78f1e3c78f1e3870e1c3870e1c3870e1c3870e3c78f1e3c78f1e3c78f1e3,
-      0xc78e1c3870e1c3870e1c3870e1c3871e3c78f1e3c78f1e3c78f1e3c70e1c3870],
-    freelyPackedNat%[0xe03f80fe03f80fe03f80fe03f80fe03f80,
+      0xc78e1c3870e1c3870e1c3870e1c3871e3c78f1e3c78f1e3c78f1e3c70e1c3870]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group05N`. -/
+def candidate10Packed009Group05NChunk1 : Words :=
+  [freelyPackedNat%[0xe03f80fe03f80fe03f80fe03f80fe03f80,
       0xfe03f80fe03f81fc07f01fc07f01fc07f01fc07f01fc07f01fc07f01fc07f01f,
       0xc0fe03f80fe03f80fe03f80fe03f80fe03f80fe03f80fe03f80fc07f01fc07f0,
       0x1fc07f01fc07f01fc07f01fc07f01fc07f01fc0fe03f80fe03f80fe03f80fe03,
@@ -4984,6 +5105,10 @@ def candidate10Packed009Group05N : Words :=
       0x000000000000000000000003fffffffff0000000000000000000000000000000,
       3 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]]
+
+/-- The packed integer data used for candidate 10 packed 009 group 05 n. -/
+def candidate10Packed009Group05N : Words :=
+  candidate10Packed009Group05NChunk0 ++ candidate10Packed009Group05NChunk1
 /-- The packed integer data used for candidate 10 packed 009 group 05 edge. -/
 def candidate10Packed009Group05Edge : ℕ :=
   freelyPackedNat%[
@@ -5028,9 +5153,9 @@ theorem candidate10Packed009Group05_represents (t : Fin 4) (n : ℕ) (hn : 0 < n
   candidate10Packed_row candidate10Packed009C_eq candidate10Packed009Group05_values
     candidate10Packed009Group05_step (candidate10Packed009Group05_ranges t) hn hb hr
 
-/-- The packed integer data used for candidate 10 packed 009 group 06 v. -/
-def candidate10Packed009Group06V : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[0x24000500008928101204880000821460a2,
+/-- Chunk 0 of the table `candidate10Packed009Group06V`. -/
+def candidate10Packed009Group06VChunk0 : Words :=
+  [freelyPackedNat%[0x24000500008928101204880000821460a2,
           0x1040000100184a00048004820001020000861000820004008140001880000040,
           0x10810208000000020042204200206000012188000404082400080080084480c0,
           0x0402200405000082008004080110004000002800080480440010000000002002,
@@ -5170,8 +5295,11 @@ def candidate10Packed009Group06V : BitPlane.Vector :=
           10 × 0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000000a10800041040000010000000010000000000000,
           3 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]],
-      [freelyPackedNat%[0x200800000002a0080004000000000000,
+  ]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group06V`. -/
+def candidate10Packed009Group06VChunk1 : Words :=
+  [freelyPackedNat%[0x200800000002a0080004000000000000,
           0x0000200020800040100000000944000210100000000008000000000000200800,
           0x0000200000100000200000010198005000000201008000000003002000001401,
           0x0000088080000000000000000000000080400044200804000000000010201400,
@@ -5290,8 +5418,11 @@ def candidate10Packed009Group06V : BitPlane.Vector :=
           0x000000000000000000000000242400808c080080001210100181200001001083,
           0x08000100009080aa001040084444000808080800000240000010000000080100,
           0x0000100000000000000020000000000000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]]⟩,
-    ⟨[freelyPackedNat%[
+          0x0000000000000000000000000000000000000000000000000000000000000000]]
+
+/-- Chunk 2 of the table `candidate10Packed009Group06V`. -/
+def candidate10Packed009Group06VChunk2 : Words :=
+  [freelyPackedNat%[
           0x8812801a2814940c803262067141cb1d0c,
           0x872414489002011c2111131d7298dc404901ac80651f101c2892a8e45252b71a,
           0x4102c8801641aa1c85a88c1854010605404810ac0a783382ad34f31051880324,
@@ -5422,8 +5553,11 @@ def candidate10Packed009Group06V : BitPlane.Vector :=
           0x000000000000000000000001252e02d19c8898c43c12b17b53812e0a05905187,
           0x19cc699442b8a9aa0410710ce65e3ac9682e8d0849027380043fc9c2145a091a,
           0x04249118980ee4000003ba818224000000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]],
-      [freelyPackedNat%[
+          0x0000000000000000000000000000000000000000000000000000000000000000]]
+
+/-- Chunk 3 of the table `candidate10Packed009Group06V`. -/
+def candidate10Packed009Group06VChunk3 : Words :=
+  [freelyPackedNat%[
           0x43cd70c04122000325c111f08e2c208250,
           0x480bc9340a65b4a34a46e0608402203c8428435e1860e361162847020d8d4085,
           0x28740573e18a10c118151280aa4690280e9661009102c41110c00c4fa6014812,
@@ -5526,7 +5660,12 @@ def candidate10Packed009Group06V : BitPlane.Vector :=
           0xa611024abd40541198ea06c00980c432921102c33419081752802431aaa484c1,
           0x30cb060060e00804d408040a019a000000000000000000000000000000000000,
           0x0000000000000000000000000000000000000000000000000000000000000000
-  ]]⟩,
+  ]]
+
+/-- The packed integer data used for candidate 10 packed 009 group 06 v. -/
+def candidate10Packed009Group06V : BitPlane.Vector :=
+  ⟨⟨candidate10Packed009Group06VChunk0, candidate10Packed009Group06VChunk1⟩,
+   ⟨candidate10Packed009Group06VChunk2, candidate10Packed009Group06VChunk3⟩,
     ⟨[freelyPackedNat%[0xcbccb05021329407857363507d212b1d4c,
           0xc721c5389867b4ab6810e308661af4540529cbc27538e1251e32a7e45b879499,
           0x497245b3b4ca2adc85bd9618d64394254e9c50a88b625393adb4495e37890b12,
@@ -5648,8 +5787,8 @@ def candidate10Packed009Group06V : BitPlane.Vector :=
           3 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
   ]],
       []⟩⟩
-/-- The packed integer data used for candidate 10 packed 009 group 06 n. -/
-def candidate10Packed009Group06N : Words :=
+/-- Chunk 0 of the table `candidate10Packed009Group06N`. -/
+def candidate10Packed009Group06NChunk0 : Words :=
   [freelyPackedNat%[
       0xffffffffffffffffffffffffffffffffff,
       14 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
@@ -5763,8 +5902,11 @@ def candidate10Packed009Group06N : Words :=
       0x1e3c78f1e3c78f1e3c78e1c078f1e3c78f1e3c78f1e3c78e1c3870e1c3870e1c,
       0x3870e1c38f1e3c78f1e3c78f1e3c78f1e3870e1c3870e1c3870e1c3870e3c78f,
       0x1e3c78f1e3c78f1e3c78e1c3870e1c3870e1c3870e1c3871e3c78f1e3c78f1e3,
-      0xc78f1e3c70e1c3870e1c3870e1c3870e1c78f1e3c78f1e3c78f1e3c78f1c3870],
-    freelyPackedNat%[0xe03f80fe03f80fe03f80fe03f80fe03f80,
+      0xc78f1e3c70e1c3870e1c3870e1c3870e1c78f1e3c78f1e3c78f1e3c78f1c3870]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group06N`. -/
+def candidate10Packed009Group06NChunk1 : Words :=
+  [freelyPackedNat%[0xe03f80fe03f80fe03f80fe03f80fe03f80,
       0xfe03f80fe03f80fe07f01fc07f01fc07f01fc07f01fc07f01fc07f01fc07f01f,
       0xc07f03f80fe03f80fe03f80fe03f80fe03f80fe03f80fe03f80fe03f01fc07f0,
       0x1fc07f01fc07f01fc07f01fc07f01fc07f01fc07f03f80fe03f80fe03f80fe03,
@@ -5879,6 +6021,10 @@ def candidate10Packed009Group06N : Words :=
       0x000000000000000000000003fffffffff0000000000000000000000000000000,
       3 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]]
+
+/-- The packed integer data used for candidate 10 packed 009 group 06 n. -/
+def candidate10Packed009Group06N : Words :=
+  candidate10Packed009Group06NChunk0 ++ candidate10Packed009Group06NChunk1
 /-- The packed integer data used for candidate 10 packed 009 group 06 edge. -/
 def candidate10Packed009Group06Edge : ℕ :=
   freelyPackedNat%[
@@ -5923,9 +6069,9 @@ theorem candidate10Packed009Group06_represents (t : Fin 4) (n : ℕ) (hn : 0 < n
   candidate10Packed_row candidate10Packed009C_eq candidate10Packed009Group06_values
     candidate10Packed009Group06_step (candidate10Packed009Group06_ranges t) hn hb hr
 
-/-- The packed integer data used for candidate 10 packed 009 group 07 v. -/
-def candidate10Packed009Group07V : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[0x41d18e3d8f6fea1d43234a6673bd844e27,
+/-- Chunk 0 of the table `candidate10Packed009Group07V`. -/
+def candidate10Packed009Group07VChunk0 : Words :=
+  [freelyPackedNat%[0x41d18e3d8f6fea1d43234a6673bd844e27,
           0x7fc791f7d9eefc3a2212f22d0bb1ea7dbe2f64f673f57a97734fcd07e957af76,
           0x647ab6f1252dfba73b16f9dae0cb12732ade4cff036dbb572e33967760f34e2c,
           0xf7faf62bf92f39de7a76d556b78e539a31b6eb897e627aa2db1dfebb7a81c8d2,
@@ -6068,8 +6214,11 @@ def candidate10Packed009Group07V : BitPlane.Vector :=
           0x00000000000000000000000000000000000000000000000810000400082002c0,
           0x0080080201200001000800000000000000000000000000000000000000000000,
           6 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]],
-      [freelyPackedNat%[0x340e30c2701010e0a414b1098040191048,
+  ]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group07V`. -/
+def candidate10Packed009Group07VChunk1 : Words :=
+  [freelyPackedNat%[0x340e30c2701010e0a414b1098040191048,
           0x00386e0006000184c18c054264460502015083088c00852804b000e012885080,
           0x8b81480488900450c0e9002100148d089400130074120480018c410816080042,
           0x080509800050c620840128a9406124618c0914420198810c044201048536162d,
@@ -6188,8 +6337,11 @@ def candidate10Packed009Group07V : BitPlane.Vector :=
           0x0000000000000000000000020010c200208000200000000200208000204a008a,
           0x0004000008040201000420000000000102020800000410000040200000020000,
           0x0020000000000000010000000000000000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]]⟩,
-    ⟨[freelyPackedNat%[
+          0x0000000000000000000000000000000000000000000000000000000000000000]]
+
+/-- Chunk 2 of the table `candidate10Packed009Group07V`. -/
+def candidate10Packed009Group07VChunk2 : Words :=
+  [freelyPackedNat%[
           0x202b012a3650b101f,
           0x68232180d044bc46c104334a5aa2563610015464c0884210c1c532404c5e4102,
           0x2cd0149301440c809224d1400ec42054338ee002fa0198001283254811e02615,
@@ -6316,8 +6468,11 @@ def candidate10Packed009Group07V : BitPlane.Vector :=
           0x000000000000000000000002725fce3dffcf693fa3aa26ef9e7ef540adca779b,
           0x9e4d4731dd9e7e1d4caee2dfff4da7cdbe5628ed020710c2057f2cbc0c436898,
           0x096664c192fe0a71814090900314000000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]],
-      [freelyPackedNat%[
+          0x0000000000000000000000000000000000000000000000000000000000000000]]
+
+/-- Chunk 3 of the table `candidate10Packed009Group07V`. -/
+def candidate10Packed009Group07VChunk3 : Words :=
+  [freelyPackedNat%[
           0xcd141844c88242cc0,
           0x160cda150da24089149200b18519a001a0fc8199272781a50e32c50f1181b89d,
           0x432e4048ae81325641882235d02adaa148100d34004e04798d4c9890ae1f4160,
@@ -6385,7 +6540,12 @@ def candidate10Packed009Group07V : BitPlane.Vector :=
           0x974cd6750c9b41981ea088a185598900a1aca9132617256434380d86320098d0,
           0x030ee9082eb3006420c00437113ad28100100e1c003002560c04100000000000,
           5 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]]⟩,
+  ]]
+
+/-- The packed integer data used for candidate 10 packed 009 group 07 v. -/
+def candidate10Packed009Group07V : BitPlane.Vector :=
+  ⟨⟨candidate10Packed009Group07VChunk0, candidate10Packed009Group07VChunk1⟩,
+   ⟨candidate10Packed009Group07VChunk2, candidate10Packed009Group07VChunk3⟩,
     ⟨[freelyPackedNat%[0x8a2041000080050218c804900c0262a190,
           0x80000008201102411c6108909008108040801801000a00408800321804200009,
           0x1004010a52420008040006041f2060844121a00088804028d04028808904b191,
@@ -6498,8 +6658,8 @@ def candidate10Packed009Group07V : BitPlane.Vector :=
           3 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]],
       []⟩⟩
-/-- The packed integer data used for candidate 10 packed 009 group 07 n. -/
-def candidate10Packed009Group07N : Words :=
+/-- Chunk 0 of the table `candidate10Packed009Group07N`. -/
+def candidate10Packed009Group07NChunk0 : Words :=
   [freelyPackedNat%[
       0xffffffffffffffffffffffffffffffffff,
       6 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,
@@ -6613,8 +6773,11 @@ def candidate10Packed009Group07N : Words :=
       0x1e3c78f1e3c78f1e3c78f1c078f1e3c78f1e3c78f1e3c78f1c3870e1c3870e1c,
       0x3870e1c3870e3c78f1e3c78f1e3c78f1e3c78e1c3870e1c3870e1c3870e1c38f,
       0x1e3c78f1e3c78f1e3c78f1e3870e1c3870e1c3870e1c3870e3c78f1e3c78f1e3,
-      0xc78f1e3c78f1c3870e1c3870e1c3870e1c3871e3c78f1e3c78f1e3c78f1e3c70],
-    freelyPackedNat%[0xf03f80fe03f80fe03f80fe03f80fe03f80,
+      0xc78f1e3c78f1c3870e1c3870e1c3870e1c3871e3c78f1e3c78f1e3c78f1e3c70]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group07N`. -/
+def candidate10Packed009Group07NChunk1 : Words :=
+  [freelyPackedNat%[0xf03f80fe03f80fe03f80fe03f80fe03f80,
       0xfe03f80fe03f80fe03f81fc07f01fc07f01fc07f01fc07f01fc07f01fc07f01f,
       0xc07f01f80fe03f80fe03f80fe03f80fe03f80fe03f80fe03f80fe03f80fc07f0,
       0x1fc07f01fc07f01fc07f01fc07f01fc07f01fc07f01fc0fe03f80fe03f80fe03,
@@ -6729,6 +6892,10 @@ def candidate10Packed009Group07N : Words :=
       0x000000000000000000000003fffffffff0000000000000000000000000000000,
       3 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]]
+
+/-- The packed integer data used for candidate 10 packed 009 group 07 n. -/
+def candidate10Packed009Group07N : Words :=
+  candidate10Packed009Group07NChunk0 ++ candidate10Packed009Group07NChunk1
 /-- The packed integer data used for candidate 10 packed 009 group 07 edge. -/
 def candidate10Packed009Group07Edge : ℕ :=
   freelyPackedNat%[
@@ -6773,9 +6940,9 @@ theorem candidate10Packed009Group07_represents (t : Fin 4) (n : ℕ) (hn : 0 < n
   candidate10Packed_row candidate10Packed009C_eq candidate10Packed009Group07_values
     candidate10Packed009Group07_step (candidate10Packed009Group07_ranges t) hn hb hr
 
-/-- The packed integer data used for candidate 10 packed 009 group 08 v. -/
-def candidate10Packed009Group08V : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[0xfdee2ff35ffd3ba76e8dec3f8777b7fff8,
+/-- Chunk 0 of the table `candidate10Packed009Group08V`. -/
+def candidate10Packed009Group08VChunk0 : Words :=
+  [freelyPackedNat%[0xfdee2ff35ffd3ba76e8dec3f8777b7fff8,
           0x84d9bcf1e3f35978f7abb958f934d6f13fdeee37f899f7f335fd72d1ee7fe038,
           0xae792877bf1e7fb5a53fd257bba72acfa3a6db9ab3b0bf6d5dd9c5bfdbfff77c,
           0xd8bb6afc2d9f633abba5afedc3b87b7f6aa050fe1c612baebb45e84b56789fea,
@@ -6921,8 +7088,11 @@ def candidate10Packed009Group08V : BitPlane.Vector :=
           2 × 0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000000000200000000000000000000000000000000000,
           3 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]],
-      [freelyPackedNat%[0x10900c00028040017201c03000400003,
+  ]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group08V`. -/
+def candidate10Packed009Group08VChunk1 : Words :=
+  [freelyPackedNat%[0x10900c00028040017201c03000400003,
           0x632203000c04a286001042010482090a800010000704080cca020c0000000742,
           0x1082148040c0000a5ac001284040941004192445040740100220204020000881,
           0x02040401d26018c10052000220048480945aa200a104504004aa132428822011,
@@ -7041,8 +7211,11 @@ def candidate10Packed009Group08V : BitPlane.Vector :=
           0x0000000000000000000000000030100001000100990402120005000000d20010,
           0x1000000204001200000000000000000112000402040410000000200100000200,
           0x0800000000000000010008000000000000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]]⟩,
-    ⟨[freelyPackedNat%[
+          0x0000000000000000000000000000000000000000000000000000000000000000]]
+
+/-- Chunk 2 of the table `candidate10Packed009Group08V`. -/
+def candidate10Packed009Group08VChunk2 : Words :=
+  [freelyPackedNat%[
           0x11092a84c4488c6037c814035010207ea,
           0x63c102608d242086808aa20104860dcb951284326700098f22721a9024110342,
           0x361b14864354480fcb76c13388200a47a49921410787600d122060c962424f1d,
@@ -7169,8 +7342,11 @@ def candidate10Packed009Group08V : BitPlane.Vector :=
           0x0000000000000000000000017ff95f2bff6d5f37fbfe5fd72c27f6ca8dd6415e,
           0xbe7d1737cd5eb2bb2f3be799ef6ba7d7d2c20cff4406b0132db7aa857e506b9c,
           0x0dac210002364a81214298c83000200000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]],
-      [freelyPackedNat%[
+          0x0000000000000000000000000000000000000000000000000000000000000000]]
+
+/-- Chunk 3 of the table `candidate10Packed009Group08V`. -/
+def candidate10Packed009Group08VChunk3 : Words :=
+  [freelyPackedNat%[
           0x2cee295312312221648028378266947810,
           0x84189c9060d2096877211958d830d23022446a059819763015892040c26e6038,
           0x08602841b80a36b0040812443107208802065a9a90109740419985141939b020,
@@ -7237,7 +7413,12 @@ def candidate10Packed009Group08V : BitPlane.Vector :=
           0x8004bc83429b5978776519d0720090302a8c498518817030048ce00312469039,
           0xc16021489c0ba340200022003207000018000000000000000000000000000000,
           12 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]]⟩,
+  ]]
+
+/-- The packed integer data used for candidate 10 packed 009 group 08 v. -/
+def candidate10Packed009Group08V : BitPlane.Vector :=
+  ⟨⟨candidate10Packed009Group08VChunk0, candidate10Packed009Group08VChunk1⟩,
+   ⟨candidate10Packed009Group08VChunk2, candidate10Packed009Group08VChunk3⟩,
     ⟨[freelyPackedNat%[0x7043c4048182461030235aa84018690806,
           0x5804420718019403285444a423030106e8a9118802a4a04cca0c812b11028605,
           0xc12201108ca1210212812c2846d0953059020020486008b2a6063a0084842040,
@@ -7346,8 +7527,8 @@ def candidate10Packed009Group08V : BitPlane.Vector :=
           10 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]],
       []⟩⟩
-/-- The packed integer data used for candidate 10 packed 009 group 08 n. -/
-def candidate10Packed009Group08N : Words :=
+/-- Chunk 0 of the table `candidate10Packed009Group08N`. -/
+def candidate10Packed009Group08NChunk0 : Words :=
   [freelyPackedNat%[
       0x3fffffffffffffffffffffffffffffffffffffffffffffffffffffffff,
       10 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
@@ -7461,8 +7642,11 @@ def candidate10Packed009Group08N : Words :=
       0x1e3c78f1e3c78f1e3c78f1e03871e3c78f1e3c78f1e3c78f1e3c70e1c3870e1c,
       0x3870e1c3870e1c78f1e3c78f1e3c78f1e3c78f1e3870e1c3870e1c3870e1c387,
       0x0e3c78f1e3c78f1e3c78f1e3c78e1c3870e1c3870e1c3870e1c38f1e3c78f1e3,
-      0xc78f1e3c78f1e3870e1c3870e1c3870e1c3870e1c78f1e3c78f1e3c78f1e3c78],
-    freelyPackedNat%[0xf01fc0fe03f80fe03f80fe03f80fe03f80,
+      0xc78f1e3c78f1e3870e1c3870e1c3870e1c3870e1c78f1e3c78f1e3c78f1e3c78]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group08N`. -/
+def candidate10Packed009Group08NChunk1 : Words :=
+  [freelyPackedNat%[0xf01fc0fe03f80fe03f80fe03f80fe03f80,
       0xfe03f80fe03f80fe03f80fe07f01fc07f01fc07f01fc07f01fc07f01fc07f01f,
       0xc07f01fc07e03f80fe03f80fe03f80fe03f80fe03f80fe03f80fe03f80fe03f0,
       0x1fc07f01fc07f01fc07f01fc07f01fc07f01fc07f01fc07f03f80fe03f80fe03,
@@ -7577,6 +7761,10 @@ def candidate10Packed009Group08N : Words :=
       0x000000000000000000000003fffffffff0000000000000000000000000000000,
       3 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]]
+
+/-- The packed integer data used for candidate 10 packed 009 group 08 n. -/
+def candidate10Packed009Group08N : Words :=
+  candidate10Packed009Group08NChunk0 ++ candidate10Packed009Group08NChunk1
 /-- The packed integer data used for candidate 10 packed 009 group 08 edge. -/
 def candidate10Packed009Group08Edge : ℕ :=
   freelyPackedNat%[
@@ -7621,9 +7809,9 @@ theorem candidate10Packed009Group08_represents (t : Fin 4) (n : ℕ) (hn : 0 < n
   candidate10Packed_row candidate10Packed009C_eq candidate10Packed009Group08_values
     candidate10Packed009Group08_step (candidate10Packed009Group08_ranges t) hn hb hr
 
-/-- The packed integer data used for candidate 10 packed 009 group 09 v. -/
-def candidate10Packed009Group09V : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[0x6c0c8c063215054a4860b5c811162006d,
+/-- Chunk 0 of the table `candidate10Packed009Group09V`. -/
+def candidate10Packed009Group09VChunk0 : Words :=
+  [freelyPackedNat%[0x6c0c8c063215054a4860b5c811162006d,
           0x5502e3b9424a9c130306d14a5476a93680484d2344c507687292c5a6800c24d5,
           0x4b60fa1526635c4ec22c888a44a85ad205c20bc0a2046a9409e4bec14e404826,
           0x174da1cde02e8b400e514aa411797471c524124005189d3030d946352804d24b,
@@ -7765,8 +7953,11 @@ def candidate10Packed009Group09V : BitPlane.Vector :=
           6 × 0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000000040200080000000000000000000000000000000,
           3 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]],
-      [freelyPackedNat%[0x10930121c048a03020040811a64009000,
+  ]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group09V`. -/
+def candidate10Packed009Group09VChunk1 : Words :=
+  [freelyPackedNat%[0x10930121c048a03020040811a64009000,
           0x2a10080480a120885c080400200840013a242018022050800020080932018002,
           0xb010004000842320108164000906010000006030150900030012000820192000,
           0xc802040209c0001c200001008200010008008429aac20084ca00308203210020,
@@ -7885,8 +8076,11 @@ def candidate10Packed009Group09V : BitPlane.Vector :=
           0x0000000000000000000000000020100001404500002004110101000400900000,
           0x1080040204101200000000040000000400000402000010000000200000000200,
           0x0800000002001000000000000000000000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]]⟩,
-    ⟨[freelyPackedNat%[
+          0x0000000000000000000000000000000000000000000000000000000000000000]]
+
+/-- Chunk 2 of the table `candidate10Packed009Group09V`. -/
+def candidate10Packed009Group09VChunk2 : Words :=
+  [freelyPackedNat%[
           0x3a600000939fd22a990e315a4424127944d4412c78d712118f405453f,
           0x8c29a022e01c20c807a84c2c032738f9a008e8b918e008a01511083908420651,
           0x3809428e071c9d11b830049a19f49a50405ed4686ea7710c988350008f22c221,
@@ -8012,8 +8206,11 @@ def candidate10Packed009Group09V : BitPlane.Vector :=
           0x00000000000000000000000179bb5eed7bcd57e6d7fa5ff7272ff2df0dd665cf,
           0x9bf9d6f73cfffabb3d7deb95ad4aa9f7d0b20d9b5a46d892a187a101fae26ab4,
           0x0de0812003313888200e0a5ce000000000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]],
-      [freelyPackedNat%[
+          0x0000000000000000000000000000000000000000000000000000000000000000]]
+
+/-- Chunk 3 of the table `candidate10Packed009Group09V`. -/
+def candidate10Packed009Group09VChunk3 : Words :=
+  [freelyPackedNat%[
           0x116fb7e44600c9440d14a24b3826d82800b82c30008258a400aa3200,
           0x614018dd0a43da32c8129343f8c8410254910342a41f300f6ace8380c789c12e,
           0x80a2187080a342a2428cca41400a2585aea1008190488ac32750237b40dd0c8e,
@@ -8074,7 +8271,12 @@ def candidate10Packed009Group09V : BitPlane.Vector :=
           0x43521dd81f235c33784223538c88020653b60344c00f631868c2a7c054912828,
           0x0062012010000000000000000000000000000000000000000000000000000000,
           8 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]]⟩,
+  ]]
+
+/-- The packed integer data used for candidate 10 packed 009 group 09 v. -/
+def candidate10Packed009Group09V : BitPlane.Vector :=
+  ⟨⟨candidate10Packed009Group09VChunk0, candidate10Packed009Group09VChunk1⟩,
+   ⟨candidate10Packed009Group09VChunk2, candidate10Packed009Group09VChunk3⟩,
     ⟨[freelyPackedNat%[0x836072d80da25a85979b422648a9d6f92,
           0x80ed14423d144364a0f12ab58b8116c8459392c4b91aa8178d4d32504df25b28,
           0x048f05aad91880912d521375b251a42dfa3d940f48f29568f609413691a697d9,
@@ -8182,8 +8384,8 @@ def candidate10Packed009Group09V : BitPlane.Vector :=
           7 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]],
       []⟩⟩
-/-- The packed integer data used for candidate 10 packed 009 group 09 n. -/
-def candidate10Packed009Group09N : Words :=
+/-- Chunk 0 of the table `candidate10Packed009Group09N`. -/
+def candidate10Packed009Group09NChunk0 : Words :=
   [freelyPackedNat%[
       0xfffffffffffffffffffffffffffffffff,
       3 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,
@@ -8291,8 +8493,11 @@ def candidate10Packed009Group09N : Words :=
       0x870e3c78f1e3c78f1e3c78f03870e1c78f1e3c78f1e3c78f1e3c78f1c3870e1c,
       0x3870e1c3870e1c3871e3c78f1e3c78f1e3c78f1e3c70e1c3870e1c3870e1c387,
       0x0e1c38f1e3c78f1e3c78f1e3c78f1e3870e1c3870e1c3870e1c3870e3c78f1e3,
-      0xc78f1e3c78f1e3c78e1c3870e1c3870e1c3870e1c38f1e3c78f1e3c78f1e3c78],
-    freelyPackedNat%[0xe03f80fe07f01fc07f01fc07f01fc07f0,
+      0xc78f1e3c78f1e3c78e1c3870e1c3870e1c3870e1c38f1e3c78f1e3c78f1e3c78]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group09N`. -/
+def candidate10Packed009Group09NChunk1 : Words :=
+  [freelyPackedNat%[0xe03f80fe07f01fc07f01fc07f01fc07f0,
       0x1fc07f01fc07f01fc07f01fc07e03f80fe03f80fe03f80fe03f80fe03f80fe03,
       0xf80fe03f80fe03f01fc07f01fc07f01fc07f01fc07f01fc07f01fc07f01fc07f,
       0x03f80fe03f80fe03f80fe03f80fe03f80fe03f80fe03f80fe03f81fc07f01fc0,
@@ -8407,6 +8612,10 @@ def candidate10Packed009Group09N : Words :=
       0x000000000000000000000001fffffffff0000000000000000000000000000000,
       3 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]]
+
+/-- The packed integer data used for candidate 10 packed 009 group 09 n. -/
+def candidate10Packed009Group09N : Words :=
+  candidate10Packed009Group09NChunk0 ++ candidate10Packed009Group09NChunk1
 /-- The packed integer data used for candidate 10 packed 009 group 09 edge. -/
 def candidate10Packed009Group09Edge : ℕ :=
   freelyPackedNat%[
@@ -8451,9 +8660,9 @@ theorem candidate10Packed009Group09_represents (t : Fin 4) (n : ℕ) (hn : 0 < n
   candidate10Packed_row candidate10Packed009C_eq candidate10Packed009Group09_values
     candidate10Packed009Group09_step (candidate10Packed009Group09_ranges t) hn hb hr
 
-/-- The packed integer data used for candidate 10 packed 009 group 10 v. -/
-def candidate10Packed009Group10V : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[0x919ce3c56ab61ea882e646fe1618f64bc,
+/-- Chunk 0 of the table `candidate10Packed009Group10V`. -/
+def candidate10Packed009Group10VChunk0 : Words :=
+  [freelyPackedNat%[0x919ce3c56ab61ea882e646fe1618f64bc,
           0x68e91e78d4b5420cc39974d3d7469714418e64bcce3b20c7396740cd23eca4ee,
           0x9842a8b3381e7bd52d394ae1aaa318d1df35de007c77b8fa972227b5cb571a7a,
           0xb88a2e8cfab78e9647e2adca7d707d719f4462d3c5fe6a891ebcc7239efd05cf,
@@ -8597,8 +8806,11 @@ def candidate10Packed009Group10V : BitPlane.Vector :=
           3 × 0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000000000a00102002000100002000002200000000000,
           3 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]],
-      [freelyPackedNat%[0x28400410014041545c093100012009803,
+  ]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group10V`. -/
+def candidate10Packed009Group10VChunk1 : Words :=
+  [freelyPackedNat%[0x28400410014041545c093100012009803,
           0x821280010940391020600820082028212c109003014013108000a30294125101,
           0x051d504442208408c20285040044610a008820ab02800504204cc00a20288405,
           0x014451300008212900151000828282840011182028001154400228444002a810,
@@ -8717,8 +8929,11 @@ def candidate10Packed009Group10V : BitPlane.Vector :=
           0x0000000000000000000000002808020c042400a20e0100800004004006080c08,
           0x8c000080008020004404700400604404000040800000000040080000040c8810,
           0x0040000008100400200000000000000000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]]⟩,
-    ⟨[freelyPackedNat%[0x4c44031845c504820180045600240084ce860048,
+          0x0000000000000000000000000000000000000000000000000000000000000000]]
+
+/-- Chunk 2 of the table `candidate10Packed009Group10V`. -/
+def candidate10Packed009Group10VChunk2 : Signed :=
+  ⟨[freelyPackedNat%[0x4c44031845c504820180045600240084ce860048,
           0xa04044e14102a101050c31dfc02644c6dc84600b4038a10c5c11008915fc0850,
           0x4c412400385020045862d2240d00a1058a0544064422101c0111054612cd2420,
           0x12c410002008102801755c02c106410c129007092876101060204460c0288140],
@@ -8877,8 +9092,11 @@ def candidate10Packed009Group10V : BitPlane.Vector :=
         freelyPackedNat%[0x2b308e0a8124a0d604ed8295d591d011051d337,
           0x103d210e3e151cbe9aa18e201280921901200d04978556e0214453046202540d,
           0x1024d10881214810840d00404001440000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000000]]⟩,
-    ⟨[freelyPackedNat%[0x4623182a9409a00321108801e8c700340,
+          0x0000000000000000000000000000000000000000000000000000000000000000]]⟩
+
+/-- Chunk 3 of the table `candidate10Packed009Group10V`. -/
+def candidate10Packed009Group10VChunk3 : Signed :=
+  ⟨[freelyPackedNat%[0x4623182a9409a00321108801e8c700340,
           0x15046186220a84e31c06830c209940ca92610b403084cc2846981c3048010a10,
           0x62a0070885c1002210c4301a5518862420420154810842014891184014806180,
           0x4631804305405040b8084235000d000a60aa850c12018422a141109821005220,
@@ -8979,14 +9197,19 @@ def candidate10Packed009Group10V : BitPlane.Vector :=
         freelyPackedNat%[
           0x4000000000000000000000000000000000000000000000000,
           2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]]⟩,
+  ]]⟩
+
+/-- The packed integer data used for candidate 10 packed 009 group 10 v. -/
+def candidate10Packed009Group10V : BitPlane.Vector :=
+  ⟨⟨candidate10Packed009Group10VChunk0, candidate10Packed009Group10VChunk1⟩,
+   candidate10Packed009Group10VChunk2, candidate10Packed009Group10VChunk3,
     ⟨[freelyPackedNat%[
           0x1ffffffffffffffffffffffffffffffffffffffff,
           3 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
   ]],
       []⟩⟩
-/-- The packed integer data used for candidate 10 packed 009 group 10 n. -/
-def candidate10Packed009Group10N : Words :=
+/-- Chunk 0 of the table `candidate10Packed009Group10N`. -/
+def candidate10Packed009Group10NChunk0 : Words :=
   [freelyPackedNat%[
       0xfffffffffffffffffffffffffffffffff,
       14 × 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
@@ -9097,8 +9320,11 @@ def candidate10Packed009Group10N : Words :=
       0xf80fe07f01fc07f01fc07f01c07f01fc0fe03f80fe03f80fe03f80fe03f80fe0,
       0x3f80fe03f80fe03f80fe07f01fc07f01fc07f01fc07f01fc07f01fc07f01fc07,
       0xf01fc07e03f80fe03f80fe03f80fe03f80fe03f80fe03f80fe03f80fe03f01fc,
-      0x07f01fc07f01fc07f01fc07f01fc07f01fc07f01fc07f03f80fe03f80fe03f80],
-    freelyPackedNat%[0x3fff0003ffe0007ffe0007ffe0007ff,
+      0x07f01fc07f01fc07f01fc07f01fc07f01fc07f01fc07f03f80fe03f80fe03f80]]
+
+/-- Chunk 1 of the table `candidate10Packed009Group10N`. -/
+def candidate10Packed009Group10NChunk1 : Words :=
+  [freelyPackedNat%[0x3fff0003ffe0007ffe0007ffe0007ff,
       0xe0007ffe0007ffe0007ffe0007ffe000fffc000fffc000fffc000fffc000fffc,
       0x000fffc000fffc000fff8001fff8001fff8001fff8001fff8001fff8001fff80,
       0x01fff0003fff0003fff0003fff0003fff0003fff0003fff0003fff0007ffe000,
@@ -9198,6 +9424,10 @@ def candidate10Packed009Group10N : Words :=
       0x000000000000000000000001fffffffff0000000000000000000000000000000,
       3 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]]
+
+/-- The packed integer data used for candidate 10 packed 009 group 10 n. -/
+def candidate10Packed009Group10N : Words :=
+  candidate10Packed009Group10NChunk0 ++ candidate10Packed009Group10NChunk1
 /-- The packed integer data used for candidate 10 packed 009 group 10 edge. -/
 def candidate10Packed009Group10Edge : ℕ :=
   freelyPackedNat%[

@@ -67,7 +67,7 @@ theorem timeScaling_apply (c t : NNReal) : timeScaling c t = c * t := rfl
 `e`. -/
 def rescale (e : alpha ≃ₜ beta) (c : NNReal) (omega : ContinuousPath alpha) :
     ContinuousPath beta :=
-  (e : C(alpha, beta)).comp (omega.comp (timeScaling c))
+  e.toContinuousMap.comp (omega.comp (timeScaling c))
 
 /-- The rescaled path, evaluated: `e` applied to the path at the sped-up time. -/
 @[simp]
@@ -102,7 +102,7 @@ theorem rescale_rescale (e : beta ≃ₜ gamma) (d : alpha ≃ₜ beta) (c b : N
 /-- Rescaling is continuous for the compact-open topology. -/
 theorem continuous_rescale (e : alpha ≃ₜ beta) (c : NNReal) :
     Continuous (rescale e c : ContinuousPath alpha → ContinuousPath beta) :=
-  (ContinuousMap.continuous_postcomp (e : C(alpha, beta))).comp
+  (ContinuousMap.continuous_postcomp e.toContinuousMap).comp
     (ContinuousMap.continuous_precomp (timeScaling c))
 
 /-- Rescaling is Borel measurable on continuous-path space. -/

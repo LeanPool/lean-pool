@@ -37,7 +37,7 @@ variable {A : Type*} [CommRing A] [Algebra k A] [Algebra.FiniteType k A]
 
 /-- Maximal ideals are realized as kernels over an algebraically closed field. -/
 theorem exists_algHom_ker {m : Ideal A} (hm : m.IsMaximal) :
-    ∃ φ : A →ₐ[k] K, RingHom.ker φ = m := by
+    ∃ φ : A →ₐ[k] K, RingHom.ker φ.toRingHom = m := by
   let : Field (A ⧸ m) := Ideal.Quotient.field m
   have := finite_of_finite_type_of_isJacobsonRing k (A ⧸ m)
   let i : A ⧸ m →ₐ[k] K := IsAlgClosed.lift
@@ -46,11 +46,11 @@ theorem exists_algHom_ker {m : Ideal A} (hm : m.IsMaximal) :
 
 /-- Nullstellensatz: membership in the radical can be tested on points. -/
 theorem mem_radical_iff_forall_algHom {I : Ideal A} {a : A} :
-    a ∈ I.radical ↔ ∀ φ : A →ₐ[k] K, I ≤ RingHom.ker φ → φ a = 0 := by
+    a ∈ I.radical ↔ ∀ φ : A →ₐ[k] K, I ≤ RingHom.ker φ.toRingHom → φ a = 0 := by
   constructor
   · intro ha φ hφ
-    change a ∈ RingHom.ker φ
-    rw [← (RingHom.ker_isPrime φ).radical]
+    change a ∈ RingHom.ker φ.toRingHom
+    rw [← (RingHom.ker_isPrime φ.toRingHom).radical]
     exact Ideal.radical_mono hφ ha
   · intro h
     have : IsJacobsonRing A := isJacobsonRing_of_finiteType (A := k)
@@ -75,13 +75,13 @@ variable {X Y : Type} [Preaffine X] [Preaffine Y]
 variable {s t : Set X}
 variable {I J : Ideal (coords X)}
 
-theorem isMaximal_ker_point (x : X) : (RingHom.ker (point x)).IsMaximal :=
+theorem isMaximal_ker_point (x : X) : (RingHom.ker (point x).toRingHom).IsMaximal :=
   RingHom.ker_isMaximal_of_surjective _ fun c => ⟨_, (point x).commutes c⟩
 
 theorem injective_ker_point [ZSeparated X] :
-    Function.Injective (fun x : X => RingHom.ker (point x)) := by
+    Function.Injective (fun x : X => RingHom.ker (point x).toRingHom) := by
   intro x y h
-  change RingHom.ker (point x) = RingHom.ker (point y) at h
+  change RingHom.ker (point x).toRingHom = RingHom.ker (point y).toRingHom at h
   rw [← vanishingIdeal_singleton, ← vanishingIdeal_singleton] at h
   have he := congrArg zeroLocus h
   rw [zeroLocus_vanishingIdeal, zeroLocus_vanishingIdeal, zClosed_singleton.zClosure_eq,
@@ -93,7 +93,7 @@ section
 variable [Affine X]
 
 theorem isMaximal_iff_ker_point :
-    I.IsMaximal ↔ ∃ x : X, RingHom.ker (point x) = I := by
+    I.IsMaximal ↔ ∃ x : X, RingHom.ker (point x).toRingHom = I := by
   constructor
   · intro h
     obtain ⟨φ, hφ⟩ := exists_algHom_ker ℂ ℂ h
@@ -262,9 +262,9 @@ attribute [local instance high] zariski
 
 /-- The evaluation map to Spec. -/
 def toSpec (x : X) : PrimeSpectrum (coords X) :=
-  ⟨RingHom.ker (point x), (isMaximal_ker_point x).isPrime⟩
+  ⟨RingHom.ker (point x).toRingHom, (isMaximal_ker_point x).isPrime⟩
 
-@[simp] theorem toSpec_asIdeal (x : X) : (toSpec x).asIdeal = RingHom.ker (point x) := rfl
+@[simp] theorem toSpec_asIdeal (x : X) : (toSpec x).asIdeal = RingHom.ker (point x).toRingHom := rfl
 
 theorem preimage_toSpec_zeroLocus (I : Ideal (coords X)) :
     toSpec ⁻¹' PrimeSpectrum.zeroLocus (I : Set (coords X)) = zeroLocus I :=
@@ -295,7 +295,7 @@ theorem Regular.image_zeroLocus [Affine X] [ZSeparated Y]
   · rintro y ⟨p, hp, e⟩
     obtain ⟨m, hm, hpm⟩ := Ideal.exists_le_maximal p.asIdeal p.isPrime.ne_top
     obtain ⟨x, rfl⟩ := isMaximal_iff_ker_point.mp hm
-    have hle : RingHom.ker (point y) ≤ RingHom.ker (point (f x)) := by
+    have hle : RingHom.ker (point y).toRingHom ≤ RingHom.ker (point (f x)).toRingHom := by
       rw [← toSpec_asIdeal y, ← e, ← toSpec_asIdeal (f x), ← hf.comap_toSpec]
       exact Ideal.comap_mono hpm
     have heq := (isMaximal_ker_point y).eq_of_le (isMaximal_ker_point (f x)).ne_top hle

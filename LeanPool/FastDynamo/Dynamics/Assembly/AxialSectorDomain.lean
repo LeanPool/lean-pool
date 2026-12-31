@@ -244,7 +244,7 @@ lemma norm_axialSectorWeightedProj_apply_le (K : ℤ)
 norm. -/
 lemma norm_productH2Embedding_le (B : ProductC3H2) :
     ‖productH2Embedding B‖ ≤ ‖B‖ := by
-  change ‖B.1.1‖ ≤ ‖B.1‖
+  change ‖B.val.1‖ ≤ ‖B.val‖
   rw [Prod.norm_def]
   exact le_max_left _ _
 
@@ -252,7 +252,7 @@ lemma norm_productH2Embedding_le (B : ProductC3H2) :
 norm. -/
 lemma norm_productH2WeightedCoeffs_le (B : ProductC3H2) :
     ‖productH2WeightedCoeffs B‖ ≤ ‖B‖ := by
-  change ‖B.1.2‖ ≤ ‖B.1‖
+  change ‖B.val.2‖ ≤ ‖B.val‖
   rw [Prod.norm_def]
   exact le_max_right _ _
 

@@ -32,7 +32,7 @@ theorem parentPrototile :
             ∀ (Rplus : ProtoTile), ∀ (hminus : PartialOdometer), ∀ (hplus : PartialOdometer), ∀
             (F : P4458T1BoundaryFrame C orientation base Rminus Rplus hminus hplus), ∀ (D :
             P4458T1RestrictionFamily F), (BandPrototile (F.q F.slot.succ) (D.tiles F.slot
-            false)) → (BandPrototile C.1.1 (D.tiles F.slot false)) ) := by
+            false)) → (BandPrototile C.val.val (D.tiles F.slot false)) ) := by
   classical
   intro C orientation base Rminus Rplus hminus hplus F D hUband
   rw [← F.parent]
@@ -198,7 +198,7 @@ theorem joinAncestor :
             ∀ (Rplus : ProtoTile), ∀ (hminus : PartialOdometer), ∀ (hplus : PartialOdometer), ∀
             (F : P4458T1BoundaryFrame C orientation base Rminus Rplus hminus hplus), ∀ (D :
             P4458T1RestrictionFamily F), (0 < (F.q F.slot.succ).1) → (((F.q F.slot.succ).1 <
-            (F.q 0).1) → ((AncestorOdometer (F.q F.slot.succ) F.outer.1.1 (D.tiles F.slot false)
+            (F.q 0).1) → ((AncestorOdometer (F.q F.slot.succ) F.outer.val.val (D.tiles F.slot false)
                 F.tile (D.functions F.slot false)
             F.odometer) → (
         let r : Fin 4 → CircleCoordinates :=
@@ -207,18 +207,18 @@ theorem joinAncestor :
         let y : GaussianInt := BandVectors.1 (r 2) (r 1)
         ∀ (u : ↥(TilingLattice C)),
         let join : ProtoTile := TileTranslation base (u + y)
-        (BandPrototile C.1.1 join) → (((D.tiles F.slot false).cells = join.cells ∧ ((D.tiles
+        (BandPrototile C.val.val join) → (((D.tiles F.slot false).cells = join.cells ∧ ((D.tiles
             F.slot false).cells = ∅ → (D.tiles F.slot false).anchor = join.anchor)) →
-            (AncestorOdometer C.1.1 F.outer.1.1 join F.tile (D.functions F.slot false)
+            (AncestorOdometer C.val.val F.outer.val.val join F.tile (D.functions F.slot false)
             F.odometer))))) ) := by
   classical
   intro C orientation base Rminus Rplus hminus hplus F D hCpositive hstrict hselectedAnc r y u
       join hjoinBand hjoinCells
-  have hstrictOuter : (F.q F.slot.succ).1 < F.outer.1.1.1 := by
+  have hstrictOuter : (F.q F.slot.succ).1 < F.outer.val.val.1 := by
     rw [← F.child]
     exact hstrict
   have hAnc := AncestorOdometerInnerSupportNormalization
-    (F.q F.slot.succ) F.outer.1.1 (D.tiles F.slot false) join F.tile
+    (F.q F.slot.succ) F.outer.val.val (D.tiles F.slot false) join F.tile
     (D.functions F.slot false) F.odometer hCpositive hstrictOuter hselectedAnc
     (by simpa only [← F.parent] using hjoinBand) hjoinCells.1
   simpa only [← F.parent] using hAnc
@@ -266,7 +266,8 @@ theorem joinOccurrence :
             ℕ))).succ))).2, (GaussianRealPoint (BandVectors.1 (F.q (F.slot + (2 : Fin (3 :
             ℕ))).succ) (F.q (F.slot + (1 : Fin (3 : ℕ))).succ))).1))) → (∀ (u : ↥(TilingLattice C)),
         let join : ProtoTile := TileTranslation base (u + y)
-        (BandPrototile C.1.1 join) → ((TileCentroid (D.tiles F.slot false) = TileCentroid join) →
+        (BandPrototile C.val.val join) →
+        ((TileCentroid (D.tiles F.slot false) = TileCentroid join) →
             ((FootprintVertices join ⊆ FootprintVertices F.tile) → (BandSubtileOccurrence F.q
             F.tile F.slot false join)))) ) := by
   classical

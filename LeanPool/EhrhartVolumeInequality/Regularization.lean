@@ -57,7 +57,7 @@ private theorem angularFundamentalCell_set_measurable (n : ℕ) :
 private def realFundamentalEmbedding (n : ℕ) :
     Space n × angularFundamentalCell n →
       Space n × Space n :=
-  fun p => (p.1, p.2.1)
+  fun p => (p.1, p.2.val)
 
 private theorem realFundamentalEmbedding_measurePreserving (n : ℕ) :
     MeasurePreserving (realFundamentalEmbedding n)
@@ -75,7 +75,7 @@ private theorem realFundamentalEmbedding_measurePreserving (n : ℕ) :
       ((volume : Measure (Space n)).restrict
         {t : Space n |
           ∀ i : Fin n, t i ∈ Set.Ioc (0 : ℝ) ((0 : ℝ) + 1)}) := by
-    exact measurePreserving_subtype_coe
+    exact measurePreserving_subtypeVal
       (angularFundamentalCell_set_measurable n)
   change MeasurePreserving
     (Prod.map id (Subtype.val : angularFundamentalCell n → Space n))
@@ -208,7 +208,7 @@ private theorem torusMonomial_zero {n : ℕ}
     (p : WeightedTorusHilbert.LogTorus n) :
     torusMonomial (0 : Fin n → ℤ) p = 1 := by
   simp only [torusMonomial, radialCharacter, TorusCharacters.torusCharacter_zero,
-    UnitAddTorus.mFourier_zero, ContinuousMap.one_apply, mul_one]
+    UnitAddTorus.mFourier_zero, one_apply, mul_one]
 
 end ComplexSaturatedKillingFieldBridge
 
@@ -1510,7 +1510,7 @@ private theorem continuous_sourcePositiveCoverExp (n : ℕ) :
     Continuous (sourcePositiveCoverExp (n := n)) := by
   apply Continuous.subtype_mk
   exact (continuous_sourceJointCoverExp n).comp
-    continuous_subtype_val
+    continuous_subtypeVal
 
 private theorem isOpen_sourcePositiveCover (n : ℕ) :
     IsOpen
@@ -1523,7 +1523,7 @@ private theorem isOpenMap_sourcePositiveCoverExp (n : ℕ) :
     {q | 0 < sourceJointCoverTime q}
   have hs : IsOpen s := isOpen_sourcePositiveCover n
   have hr : IsOpenMap (fun q : s => sourceJointCoverExp q.val) :=
-    (isOpenMap_sourceJointCoverExp n).comp hs.isOpenMap_subtype_val
+    (isOpenMap_sourceJointCoverExp n).comp hs.isOpenMap_subtypeVal
   have hlands : ∀ q : s,
       sourceJointCoverExp q.val ∈ positiveJointDomain n := by
     intro q
@@ -4624,8 +4624,8 @@ private theorem momentTorusRepresentative_ae
   rw [← hvsum]
   rw [hq]
   simp only [Finset.sum_congr rfl (fun u _ => hall u)]
-  simp only [momentTorusRepresentative, LinearMap.coe_comp, LinearEquiv.coe_coe, comp_apply,
-    Finsupp.linearCombination_apply, zero_smul, implies_true, Finsupp.sum_fintype,
+  simp only [momentTorusRepresentative, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
+    comp_apply, Finsupp.linearCombination_apply, zero_smul, implies_true, Finsupp.sum_fintype,
     Finset.sum_apply, Pi.smul_apply, smul_eq_mul, c, b]
 
 private theorem integral_momentTorusRepresentative_normSq
@@ -5379,7 +5379,7 @@ private theorem sourceJointImaginaryTime_sndFDeriv_eq_zero
   rw [← fderiv_sourceJointRealDirectional hF q
     ((0 : TorusCharacters.LogSpace n), Complex.I) w,
     hfun]
-  simp only [fderiv_fun_const, Pi.zero_apply, _root_.zero_apply]
+  simp only [fderiv_fun_const, _root_.zero_apply]
 
 private theorem sourceJointCoverHolomorphicVelocityGradient_eq_sndFDeriv
     {n : ℕ}
@@ -6825,7 +6825,7 @@ private theorem momentWeakJointCoverTailUpperEnvelope_eq_positive
     (isOpen_sourcePositiveCover n).isOpenEmbedding_subtypeVal.isOpenMap
   have hcontval : Continuous
       (fun y : PositiveSourceJointComplexCover n => y.val) :=
-    continuous_subtype_val
+    continuous_subtypeVal
   have hregval := upperRegularization_comp_isOpenMap
     (momentWeakJointCoverTailSup K F htransport p r)
     (fun y : PositiveSourceJointComplexCover n => y.val)

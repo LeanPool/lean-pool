@@ -226,7 +226,7 @@ theorem SchemeProjection.retainedPrescription_arrows [CategoricalUnbounded K]
     calc
       #rootX.idx = #(ULift.{u} (Fin r.n)) :=
         Cardinal.mk_congr ((r.arity hμD PX).trans eFin)
-      _ < ℵ₀ := Cardinal.lt_aleph0_of_finite _
+      _ < ℵ₀ := Cardinal.mk_lt_aleph0 _
       _ ≤ μ := D.eligible_infinite μ hμD
   have htidx : #tP.idx < μ := (Cardinal.mk_congr eX).trans_lt hidx
   have htypeProj := hChainD μ hμ.1 ν hν.1 hle

@@ -157,7 +157,7 @@ theorem pendant_colour (hc : ProperOn G c)
   have hdeg : ∀ e, (LP G c key).degree e ≤ 2 := by
     intro e
     induction e using Sym2.inductionOn with
-    | hf a b =>
+    | mk a b =>
     let f : V → Sym2 V := fun x =>
       if h : ∃ e', PH G c key e' ∧ ∃ x' ∈ e', Opp G c key x x' then h.choose else s(a, b)
     have hf : ∀ x e', PH G c key e' → (∃ x' ∈ e', Opp G c key x x') → e' = f x := by

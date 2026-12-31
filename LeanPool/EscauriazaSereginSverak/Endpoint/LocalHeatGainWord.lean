@@ -67,12 +67,12 @@ theorem vlHeat_result {a b : ℝ} {w f : Vec3 × ℝ → ℝ} {H : Fin 3 → Vec
   have hg0 : ∀ s, 0 ≤ g s := fun s => add_nonneg (add_nonneg
     (Finset.sum_nonneg fun j _ => integral_nonneg fun x => sq_nonneg _)
     (integral_nonneg fun x => sq_nonneg _)) (integral_nonneg fun x => sq_nonneg _)
-  have hE (t : Icc a b) : vlDataEnergy (fun _ => 0) w H f a t.1 ≤ M := by
-    have h1 : vlDataEnergy (fun _ => 0) w H f a t.1 = ∫ s in Ioo a t.1, g s := by
+  have hE (t : Icc a b) : vlDataEnergy (fun _ => 0) w H f a t.val ≤ M := by
+    have h1 : vlDataEnergy (fun _ => 0) w H f a t.val = ∫ s in Ioo a t.val, g s := by
       simp [vlDataEnergy, g]
-    have h2 : ∫ s in Ioo a t.1, g s ≤ ∫ s in Ioo a b, g s :=
+    have h2 : ∫ s in Ioo a t.val, g s ≤ ∫ s in Ioo a b, g s :=
       setIntegral_mono_set hg (ae_of_all _ fun s => hg0 s)
-        (ae_of_all _ (Ioo_subset_Ioo_right t.2.2))
+        (ae_of_all _ (Ioo_subset_Ioo_right t.property.2))
     have h3 : ∫ s in Ioo a b, g s = (∑ j : Fin 3, ∫ p in vlSlab a b, H j p ^ 2) +
         (∫ p in vlSlab a b, w p ^ 2) + ∫ p in vlSlab a b, f p ^ 2 := by
       have i1 : Integrable (fun s => ∑ j : Fin 3, ∫ x, H j (x, s) ^ 2)
@@ -98,7 +98,7 @@ theorem vlHeat_result {a b : ℝ} {w f : Vec3 × ℝ → ℝ} {H : Fin 3 → Vec
   have hbE := hE ⟨b, hb⟩
   have htt := hbound t
   have htE := hE t
-  have hsum_nonneg : 0 ≤ ∑ j : Fin 3, ∫ p in vlSlab a t.1, Dg j p ^ 2 :=
+  have hsum_nonneg : 0 ≤ ∑ j : Fin 3, ∫ p in vlSlab a t.val, Dg j p ^ 2 :=
     Finset.sum_nonneg fun j _ => integral_nonneg fun p => sq_nonneg _
   have hnorm_nonneg : 0 ≤ ‖Zc ⟨b, hb⟩‖ ^ 2 := sq_nonneg _
   linarith only [hbt, hbE, htt, htE, hsum_nonneg, hnorm_nonneg]

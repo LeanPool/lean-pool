@@ -86,7 +86,8 @@ theorem integrable_smul_and_integral_norm_le
     eLpNorm_smul_le_mul_eLpNorm (𝕜 := ℝ) (p := 4 / 3) (q := 4) (r := 1)
       hk.aestronglyMeasurable hr.aestronglyMeasurable
   have hmul : MemLp (fun y => k y • r y) 1 volume :=
-    hbound.trans_lt (ENNReal.mul_lt_top hk.eLpNorm_lt_top hr.eLpNorm_lt_top)
+    (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).mpr
+      (hbound.trans_lt (ENNReal.mul_lt_top hk.eLpNorm_lt_top hr.eLpNorm_lt_top))
   refine ⟨memLp_one_iff_integrable.mp hmul, ?_⟩
   rw [← lpNorm_one_eq_integral_norm hmul.aestronglyMeasurable]
   simpa only [comparisonLpNorm, ENNReal.toReal_mul] using
@@ -115,7 +116,7 @@ theorem dominated_section_memLp_and_lpNorm_le
       _ = eLpNorm k (4 / 3) volume :=
         eLpNorm_comp_measurePreserving hk.aestronglyMeasurable
           (measurePreserving_reflect_translate x)
-  exact ⟨hbound'.trans_lt hk.eLpNorm_lt_top,
+  exact ⟨(memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (hbound'.trans_lt hk.eLpNorm_lt_top),
     ENNReal.toReal_mono hk.eLpNorm_ne_top hbound'⟩
 
 /-- Hölder for one section dominated by a translated `L^(4/3)` majorant. -/

@@ -77,13 +77,14 @@ variable (N : ℕ) [NeZero N]
 
 /-- The prime-indexed totalized Hecke correspondence on the degree-zero divisor-class group. -/
 def heckeOperatorBar (ℓ : Nat.Primes) : Module.End ℤ (JZero N) :=
-  haveI : NeZero (ℓ : ℕ) := ⟨ℓ.2.ne_zero⟩
+  haveI : NeZero (ℓ : ℕ) := ⟨ℓ.property.ne_zero⟩
   (heckeOperatorAlong (AlgebraicClosure ℚ) N ℓ).toIntLinearMap
 
 omit [NeZero N] in
 theorem heckeOperatorBar_apply (ℓ : Nat.Primes) (x : JZero N) :
     heckeOperatorBar N ℓ x =
-      (haveI : NeZero (ℓ : ℕ) := ⟨ℓ.2.ne_zero⟩; heckeOperatorAlong (AlgebraicClosure ℚ) N ℓ x) :=
+      (haveI : NeZero (ℓ : ℕ) := ⟨ℓ.property.ne_zero⟩; heckeOperatorAlong
+          (AlgebraicClosure ℚ) N ℓ x) :=
   rfl
 
 /-- The prime-indexed totalized Hecke operators on divisor classes commute pairwise. -/

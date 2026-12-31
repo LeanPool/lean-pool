@@ -48,15 +48,15 @@ private theorem translateCoeff_subSkew (z : Fin d → ℤ) (a : CoeffSpace d)
         (CoeffSpace.subSkew_ae a g hg)
   apply Subtype.ext
   apply AEEqFun.ext
-  filter_upwards [Source.AKL.translateField_ae z (a.subSkew g hg).1,
+  filter_upwards [Source.AKL.translateField_ae z (a.subSkew g hg).val,
     hshift, CoeffSpace.subSkew_ae (translateCoeff z a) g hg,
-    Source.AKL.translateField_ae z a.1] with x hleft hsub hright hraw
-  change (Source.AKL.translateField z (a.subSkew g hg).1) x =
-    ((translateCoeff z a).subSkew g hg).1 x
-  change (a.subSkew g hg).1 (x + Source.AKL.intTranslation z) =
-    a.1 (x + Source.AKL.intTranslation z) - g at hsub
-  change (translateCoeff z a).1 x =
-    a.1 (x + Source.AKL.intTranslation z) at hraw
+    Source.AKL.translateField_ae z a.val] with x hleft hsub hright hraw
+  change (Source.AKL.translateField z (a.subSkew g hg).val) x =
+    ((translateCoeff z a).subSkew g hg).val x
+  change (a.subSkew g hg).val (x + Source.AKL.intTranslation z) =
+    a.val (x + Source.AKL.intTranslation z) - g at hsub
+  change (translateCoeff z a).val x =
+    a.val (x + Source.AKL.intTranslation z) at hraw
   rw [hleft, hsub, hright, ← hraw]
 
 private theorem translateCoeff_transpose (z : Fin d → ℤ) (a : CoeffSpace d) :
@@ -67,15 +67,15 @@ private theorem translateCoeff_transpose (z : Fin d → ℤ) (a : CoeffSpace d) 
         (CoeffSpace.transpose_ae a)
   apply Subtype.ext
   apply AEEqFun.ext
-  filter_upwards [Source.AKL.translateField_ae z a.transpose.1,
+  filter_upwards [Source.AKL.translateField_ae z a.transpose.val,
     hshift, CoeffSpace.transpose_ae (translateCoeff z a),
-    Source.AKL.translateField_ae z a.1] with x hleft htrans hright hraw
-  change (Source.AKL.translateField z a.transpose.1) x =
-    (translateCoeff z a).transpose.1 x
-  change a.transpose.1 (x + Source.AKL.intTranslation z) =
-    matTranspose (a.1 (x + Source.AKL.intTranslation z)) at htrans
-  change (translateCoeff z a).1 x =
-    a.1 (x + Source.AKL.intTranslation z) at hraw
+    Source.AKL.translateField_ae z a.val] with x hleft htrans hright hraw
+  change (Source.AKL.translateField z a.transpose.val) x =
+    (translateCoeff z a).transpose.val x
+  change a.transpose.val (x + Source.AKL.intTranslation z) =
+    matTranspose (a.val (x + Source.AKL.intTranslation z)) at htrans
+  change (translateCoeff z a).val x =
+    a.val (x + Source.AKL.intTranslation z) at hraw
   rw [hleft, htrans, hright, ← hraw]
 
 private theorem translateCoeff_transpose_subSkew (z : Fin d → ℤ)

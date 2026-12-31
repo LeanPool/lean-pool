@@ -131,9 +131,9 @@ theorem exists_diffeomorph_openRange
     have hy : y.val ∈ h.localInverse.source := hbase ▸ h.localInverse_mem_source
     have hs := (h.contMDiffOn_localInverse.contMDiffAt
       (h.localInverse.open_source.mem_nhds hy)).comp y
-        (contMDiff_subtype_val (I := 𝓘(ℝ, F)) (U := hf.image)).contMDiffAt
+        (contMDiff_subtypeVal (I := 𝓘(ℝ, F)) (U := hf.image)).contMDiffAt
     apply hs.congr_of_eventuallyEq
-    filter_upwards [(h.localInverse.open_source.preimage continuous_subtype_val).mem_nhds hy]
+    filter_upwards [(h.localInverse.open_source.preimage continuous_subtypeVal).mem_nhds hy]
       with y' hy'
     apply hinj
     exact (congrArg Subtype.val (e.apply_symm_apply y')).trans
@@ -218,7 +218,7 @@ theorem exists_tubularNeighborhood_openSource
     exact ⟨i.contMDiff.contMDiffAt.comp z (Bundle.contMDiffAt_proj νf),
       (Bundle.contMDiffAt_totalSpace_iff.mp (hes z)).2⟩
   have hT : ContMDiff (𝓘(ℝ, G).prod 𝓘(ℝ, Vg)) 𝓘(ℝ, F) ∞ (T.totalMap g hg) :=
-    contMDiff_subtype_val.comp T.diffeomorph.contMDiff
+    contMDiff_subtypeVal.comp T.diffeomorph.contMDiff
   have hTopen : IsOpenEmbedding (T.totalMap g hg) :=
     T.target.isOpen.isOpenEmbedding_subtypeVal.comp T.diffeomorph.toHomeomorph.isOpenEmbedding
   let τ (z : NBf) : N := T.totalMap g hg (L z)
@@ -232,7 +232,7 @@ theorem exists_tubularNeighborhood_openSource
     rw [← hw]
     exact (T.diffeomorph w).property⟩
   have ha : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, F) ∞ a :=
-    (ContMDiff.subtypeVal_comp_iff T.target a).mp contMDiff_subtype_val
+    (ContMDiff.subtypeVal_comp_iff T.target a).mp contMDiff_subtypeVal
   let w (y : U) : NBg := T.diffeomorph.symm (a y)
   have hw : ContMDiff 𝓘(ℝ, F) (𝓘(ℝ, G).prod 𝓘(ℝ, Vg)) ∞ w :=
     T.diffeomorph.symm.contMDiff.comp ha
@@ -421,7 +421,7 @@ theorem exists_tubularNeighborhood_openAmbient
       contMDiff_invFun := hci }
   obtain ⟨d, hd⟩ := exists_diffeomorph_openRange j hj hinj
   have hT : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ, Vf)) 𝓘(ℝ, F) ∞ (T.totalMap f hf) :=
-    contMDiff_subtype_val.comp T.diffeomorph.contMDiff
+    contMDiff_subtypeVal.comp T.diffeomorph.contMDiff
   have hTopen : IsOpenEmbedding (T.totalMap f hf) :=
     T.target.isOpen.isOpenEmbedding_subtypeVal.comp T.diffeomorph.toHomeomorph.isOpenEmbedding
   let τ (z : NBg) : P := j (T.totalMap f hf (c.symm z))
@@ -434,7 +434,7 @@ theorem exists_tubularNeighborhood_openAmbient
     obtain ⟨x, _, hx⟩ := y.property
     exact ⟨x, hx⟩⟩
   have hyj : ContMDiff 𝓘(ℝ, G) 𝓘(ℝ, G) ∞ yj :=
-    (ContMDiff.subtypeVal_comp_iff hj.image yj).mp contMDiff_subtype_val
+    (ContMDiff.subtypeVal_comp_iff hj.image yj).mp contMDiff_subtypeVal
   let b (y : U) : N := d.symm (yj y)
   have hb : ContMDiff 𝓘(ℝ, G) 𝓘(ℝ, F) ∞ b := d.symm.contMDiff.comp hyj
   have hjb (y : U) : j (b y) = y.val := by

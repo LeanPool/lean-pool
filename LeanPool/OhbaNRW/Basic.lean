@@ -70,7 +70,7 @@ theorem exists_injOn_of_hall {ι α : Type*} [DecidableEq α] [Nonempty α] (s :
       have h' := h (s'.map (Function.Embedding.subtype _)) (by
         intro x hx
         obtain ⟨y, -, rfl⟩ := mem_map.1 hx
-        exact y.2)
+        exact y.property)
       rw [card_map, map_eq_image, image_biUnion] at h'
       exact h')
   refine ⟨fun x => if hx : x ∈ s then f ⟨x, hx⟩ else Classical.arbitrary α, ?_, ?_⟩

@@ -49,7 +49,7 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 noncomputable def adaptedMono
     (𝓕 : Filtration ℝ≥0 ‹MeasurableSpace W›) {a c : ℝ≥0} (hac : a ≤ c)
     (Z : lpMeas ℝ ℝ (𝓕 a) 2 P) : lpMeas ℝ ℝ (𝓕 c) 2 P :=
-  ⟨Z.1, AEStronglyMeasurable.mono (𝓕.mono hac) (lpMeas.aestronglyMeasurable Z)⟩
+  ⟨Z.val, AEStronglyMeasurable.mono (𝓕.mono hac) (lpMeas.aestronglyMeasurable Z)⟩
 
 omit [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace W] [BorelSpace W]
     [SecondCountableTopology W] [IsGaussian (E := W) P] in
@@ -257,7 +257,7 @@ namespace LegacyTensor
 noncomputable def elementaryPredictableGenerator
     (𝓕 : Filtration ℝ≥0 ‹MeasurableSpace W›) (P : Measure W) :
     ElementaryPredictableIndex 𝓕 P → PredictableProcessL2 𝓕 P :=
-  fun x ↦ elementaryPredictable 𝓕 x.1 x.2.1.1 x.2.2
+  fun x ↦ elementaryPredictable 𝓕 x.1 x.2.1.val x.2.2
 
 /-- Formal finite combinations realized as predictable processes. -/
 noncomputable def elementaryFinsuppToPredictable
@@ -281,7 +281,7 @@ end LegacyTensor
 noncomputable def elementaryPredictableGenerator
     (𝓕 : Filtration ℝ≥0 ‹MeasurableSpace W›) (P : Measure W) [SFinite P] :
     ElementaryPredictableIndex 𝓕 P → PredictableProcessL2 𝓕 P :=
-  fun x ↦ elementaryPredictable 𝓕 x.1 x.2.1.1 x.2.2
+  fun x ↦ elementaryPredictable 𝓕 x.1 x.2.1.val x.2.2
 
 /-- The Brownian terminal-value realization of one formal elementary generator. -/
 noncomputable def elementaryBrownianGenerator
@@ -289,7 +289,7 @@ noncomputable def elementaryBrownianGenerator
     {𝓕 : Filtration ℝ≥0 ‹MeasurableSpace W›}
     (hnat : 𝓕 = Filtration.natural B hsm) :
     ElementaryPredictableIndex 𝓕 P → RandomL2 P :=
-  fun x ↦ elementaryBrownianValue hB hsm hnat x.2.1.2 x.2.2
+  fun x ↦ elementaryBrownianValue hB hsm hnat x.2.1.property x.2.2
 
 /-- Formal finite combinations realized as predictable processes. -/
 noncomputable def elementaryFinsuppToPredictable
@@ -339,7 +339,7 @@ theorem inner_elementaryBrownianGenerator
       inner ℝ (elementaryPredictableGenerator 𝓕 P x)
         (elementaryPredictableGenerator 𝓕 P y) :=
   inner_elementaryBrownianValue_eq_inner_elementaryPredictable
-    hB hsm hnat x.2.1.2 y.2.1.2 x.2.2 y.2.2
+    hB hsm hnat x.2.1.property y.2.1.property x.2.2 y.2.2
 
 omit [CompleteSpace W] [BorelSpace W] in
 /-- Formal finite elementary combinations have matching Gram matrices. -/
@@ -583,7 +583,7 @@ noncomputable def ClarkOconeFamily.ofNaturalIto
     (hMRT : ∀ G : RandomL2 P, ∃ u,
       G = expectationL2 G + naturalItoIntegral hB hsm hnat u)
     (hDuality : ∀ (F : D12 P) u,
-      inner ℝ (F.1 - expectationL2 F.1) (naturalItoIntegral hB hsm hnat u) =
+      inner ℝ (F.val - expectationL2 F.val) (naturalItoIntegral hB hsm hnat u) =
         inner ℝ (predictableProjection 𝓕
           (Malliavin.timeDerivative hB coordinate coordinate_apply generated
             (mderivD12 P F))) u) :

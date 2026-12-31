@@ -135,7 +135,7 @@ theorem exists_localize (n : ℕ) :
           rw [dist_zero_right]; exact (show (4 : ℝ) < ‖v - u₀‖ from hv).le)
         simp [this]
       rw [(hev.iteratedFDeriv ℝ N).self_of_nhds]
-      simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+      simp only [iteratedFDeriv_fun_zero, norm_zero]
       have : 0 ≤ remWt u₀.2 := remWt_nonneg _
       positivity
 

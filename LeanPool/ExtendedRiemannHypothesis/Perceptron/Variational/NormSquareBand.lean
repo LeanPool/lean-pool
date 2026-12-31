@@ -305,7 +305,7 @@ lemma polar_lintegral (f : E → ℝ≥0∞) (hf : Measurable f) :
   let h := homeomorphUnitSphereProd E
   let F : Metric.sphere (0:E) 1 × Ioi (0:ℝ) → ℝ≥0∞ :=
     fun p => f ((p.2:ℝ) • (p.1:E))
-  have hF : Measurable F := hf.comp (measurable_snd.subtype_val.smul measurable_fst.subtype_val)
+  have hF : Measurable F := hf.comp (measurable_snd.subtypeVal.smul measurable_fst.subtypeVal)
   calc
     _ = ∫⁻ x : ({(0:E)}ᶜ : Set E), f (x:E) ∂μ.comap Subtype.val := by
       rw [lintegral_subtype_comap (measurableSet_singleton _).compl,
@@ -325,7 +325,7 @@ lemma polar_lintegral_swap (f : E → ℝ≥0∞) (hf : Measurable f) :
         f ((r:ℝ) • (u:E)) ∂μ.toSphere ∂Measure.volumeIoiPow (Module.finrank ℝ E - 1) := by
   rw [polar_lintegral μ f hf]
   exact lintegral_lintegral_swap
-    (hf.comp (measurable_snd.subtype_val.smul measurable_fst.subtype_val)).aemeasurable
+    (hf.comp (measurable_snd.subtypeVal.smul measurable_fst.subtypeVal)).aemeasurable
 
 /-- Normalize the angular part of the ambient measure on the sphere. -/
 def normalizedAngular : Measure (Metric.sphere (0:E) 1) :=
@@ -370,7 +370,7 @@ lemma polar_weighted_lintegral (f : E → ℝ≥0∞) (hf : Measurable f)
   have hnorm (u : Metric.sphere (0:E) 1) : ‖(r:ℝ) • (u:E)‖ = (r:ℝ) := by
     rw [norm_smul,Real.norm_eq_abs,abs_of_pos r.property]; simp
   simp only [hnorm]
-  exact lintegral_const_mul _ ((hf.comp (measurable_subtype_coe.const_smul (r:ℝ))))
+  exact lintegral_const_mul _ ((hf.comp (measurable_subtypeVal.const_smul (r:ℝ))))
 
 lemma polar_weighted_bounds (f : E → ℝ≥0∞) (hf : Measurable f)
     (g : ℝ → ℝ≥0∞) (hg : Measurable g) {L U : ℝ≥0∞}
@@ -382,13 +382,13 @@ lemma polar_weighted_bounds (f : E → ℝ≥0∞) (hf : Measurable f)
       (∫⁻ x, g ‖x‖ * f x ∂μ) ≤ U * (∫⁻ x, g ‖x‖ ∂μ) := by
   rw [polar_radial_lintegral μ g hg,polar_weighted_lintegral μ f hf g hg]
   constructor
-  · rw [← lintegral_const_mul (f := fun r : Ioi (0:ℝ) => g r) _ (hg.comp measurable_subtype_coe)]
+  · rw [← lintegral_const_mul (f := fun r : Ioi (0:ℝ) => g r) _ (hg.comp measurable_subtypeVal)]
     apply lintegral_mono
     intro r
     by_cases hr : g r = 0
     · simp [hr]
     · simpa only [mul_comm L] using mul_le_mul le_rfl (hL r hr) (by positivity) (by positivity)
-  · rw [← lintegral_const_mul (f := fun r : Ioi (0:ℝ) => g r) _ (hg.comp measurable_subtype_coe)]
+  · rw [← lintegral_const_mul (f := fun r : Ioi (0:ℝ) => g r) _ (hg.comp measurable_subtypeVal)]
     apply lintegral_mono
     intro r
     by_cases hr : g r = 0

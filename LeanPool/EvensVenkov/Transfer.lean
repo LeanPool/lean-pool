@@ -142,17 +142,17 @@ abbrev coindScalars := Rep.coind H.subtype (Rep.trivial k H k)
 /-- Coinduced scalar functions are constant on right cosets. Inversion identifies their
 arguments with the usual quotient by left cosets. -/
 def cosetValue (f : coindScalars k H) : G ⧸ H → k :=
-  Quotient.lift (fun a : G => f.1 a⁻¹) fun a b h => by
+  Quotient.lift (fun a : G => f.val a⁻¹) fun a b h => by
     have h' : b⁻¹ * a ∈ H := by
       simpa using H.inv_mem (QuotientGroup.leftRel_apply.mp h)
-    have hf := f.2 (⟨b⁻¹ * a, h'⟩ : H) a⁻¹
+    have hf := f.property (⟨b⁻¹ * a, h'⟩ : H) a⁻¹
     simpa [mul_assoc] using hf.symm
 
 lemma cosetValue_smul (g : G) (f : coindScalars k H) (q : G ⧸ H) :
     cosetValue k H ((coindScalars k H).ρ g f) q = cosetValue k H f (g⁻¹ • q) := by
   induction q using Quotient.inductionOn with
   | _ a =>
-    change f.1 (a⁻¹ * g) = f.1 ((g⁻¹ * a)⁻¹)
+    change f.val (a⁻¹ * g) = f.val ((g⁻¹ * a)⁻¹)
     simp
 
 /-- The coefficient map for restriction sends a scalar to the constant coset function. -/

@@ -1,0 +1,60 @@
+slug: periodic-quantum-speed-limit
+title: The four-tick Mandelstam–Tamm limit on a periodic lattice
+summary: >-
+  The centered linearization of a reciprocal two-field cubic-lattice update
+  induces a finite Fourier phase generator. Parseval identifies its overlap
+  with the native spatial matter overlap. Under the uniform stability bound
+  h > 0 and 425 h² < 4, no normalized positive-frequency transverse tangent
+  packet reaches zero overlap in fewer than four ticks. An explicit
+  spectral-edge pair reaches the limit at four ticks for an analytically
+  selected stable step. Under the same uniform stability bound, the
+  formalization also proves the angle bound at every tick for normalized
+  positive-frequency transverse tangent packets, and separately proves a
+  fixed-step two-mode resonance law.
+branch: mathematical physics
+entry_module: LeanPool.C19QuantumSpeedLimit
+authors:
+- G. D. Partin
+source:
+  title: LeanQuantumSpeedLimitDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanQuantumSpeedLimitDerivation/tree/b1d48f215dc5f649bb2c41dc993bbb6c33948c09
+  github_repo: gpartin/LeanQuantumSpeedLimitDerivation
+  commit: b1d48f215dc5f649bb2c41dc993bbb6c33948c09
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the research. AI assistance produced the Lean
+  proofs, verification, and downstream port.
+main_declarations:
+- C19SpeedLimit.no_native_orthogonality_before_four
+- C19SpeedLimit.four_tick_native_witness
+- C19SpeedLimit.native_packet_angle
+- C19SpeedLimit.fixed_tick_pair_zero_iff
+main_results:
+- declaration: C19SpeedLimit.no_native_orthogonality_before_four
+  informal: Under the uniform stability bound h > 0 and 425 h² < 4,
+    the initial and evolved matter fields of a normalized positive-frequency
+    transverse tangent packet have nonzero spatial overlap at each tick less
+    than four.
+- declaration: C19SpeedLimit.four_tick_native_witness
+  informal: A normalized spectral-edge pair reaches zero matter overlap
+    for the first time at four ticks at a strictly stable step, where it
+    attains equality in the frequency-variance bound.
+- declaration: C19SpeedLimit.native_packet_angle
+  informal: Under the uniform stability bound h > 0 and 425 h^2 < 4, for a
+    normalized positive-frequency transverse tangent packet,
+    the arccosine of the magnitude of the native matter overlap is bounded
+    above by elapsed coordinate time times the standard deviation of the
+    centered phase frequencies at every tick.
+- declaration: C19SpeedLimit.fixed_tick_pair_zero_iff
+  informal: At a fixed step, a normalized two-mode superposition has zero
+    overlap exactly for equal weights and an odd half-turn of relative phase.
+tags:
+- mathematical-physics
+- quantum-dynamics
+- fourier-analysis
+msc:
+- 81Q05
+- 39A14

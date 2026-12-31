@@ -47,14 +47,14 @@ variable {R S : Type*} [CommRing R] [IsDomain R]
 prime of `S`. -/
 def primeOverHeightOne (p : HeightOneSpectrum R)
     (P : p.asIdeal.primesOver S) : HeightOneSpectrum S where
-  asIdeal := P.1
-  isPrime := P.2.1
-  ne_bot := Ideal.ne_bot_of_mem_primesOver p.ne_bot P.2
+  asIdeal := P.val
+  isPrime := P.property.1
+  ne_bot := Ideal.ne_bot_of_mem_primesOver p.ne_bot P.property
 
 @[simp]
 theorem primeOverHeightOne_asIdeal (p : HeightOneSpectrum R)
     (P : p.asIdeal.primesOver S) :
-    (primeOverHeightOne p P).asIdeal = P.1 := rfl
+    (primeOverHeightOne p P).asIdeal = P.val := rfl
 
 end PrimeOver
 
@@ -133,7 +133,7 @@ theorem count_relNorm_eq_sum_inertiaDeg_mul_count
     FractionalIdeal.count (FractionRing R) p
         (Ideal.relNorm R I : FractionalIdeal R⁰ (FractionRing R)) =
       ∑ P : p.asIdeal.primesOver S,
-        (P.1.inertiaDeg R : ℤ) *
+        (P.val.inertiaDeg R : ℤ) *
           FractionalIdeal.count (FractionRing S) (primeOverHeightOne p P)
             (I : FractionalIdeal S⁰ (FractionRing S)) := by
   classical
@@ -141,7 +141,7 @@ theorem count_relNorm_eq_sum_inertiaDeg_mul_count
     FractionalIdeal.count (FractionRing R) p
         (Ideal.relNorm R J : FractionalIdeal R⁰ (FractionRing R)) =
       ∑ P : p.asIdeal.primesOver S,
-        (P.1.inertiaDeg R : ℤ) *
+        (P.val.inertiaDeg R : ℤ) *
           FractionalIdeal.count (FractionRing S) (primeOverHeightOne p P)
             (J : FractionalIdeal S⁰ (FractionRing S))
   by_cases hI : I = ⊥
@@ -211,9 +211,9 @@ theorem count_relNorm_eq_sum_inertiaDeg_mul_count
       have hne : primeOverHeightOne p P ≠ q := by
         intro heq
         apply hQp
-        have hPQ : P.1 = Q := HeightOneSpectrum.ext_iff.mp heq
+        have hPQ : P.val = Q := HeightOneSpectrum.ext_iff.mp heq
         rw [← hPQ]
-        exact P.2.2
+        exact P.property.2
       have hcount :
           FractionalIdeal.count (FractionRing S) (primeOverHeightOne p P)
               (Q : FractionalIdeal S⁰ (FractionRing S)) = 0 := by
@@ -232,7 +232,7 @@ theorem count_spanSingleton_intNorm_eq_sum_inertiaDeg_mul_count
         (FractionalIdeal.spanSingleton R⁰
           (algebraMap R (FractionRing R) (Algebra.intNorm R S x))) =
       ∑ P : p.asIdeal.primesOver S,
-        (P.1.inertiaDeg R : ℤ) *
+        (P.val.inertiaDeg R : ℤ) *
           FractionalIdeal.count (FractionRing S) (primeOverHeightOne p P)
             (FractionalIdeal.spanSingleton S⁰
               (algebraMap S (FractionRing S) x)) := by
@@ -250,7 +250,7 @@ theorem count_spanSingleton_norm_algebraMap_eq_sum_inertiaDeg_mul_count
           (Algebra.norm (FractionRing R)
             (algebraMap S (FractionRing S) x))) =
       ∑ P : p.asIdeal.primesOver S,
-        (P.1.inertiaDeg R : ℤ) *
+        (P.val.inertiaDeg R : ℤ) *
           FractionalIdeal.count (FractionRing S) (primeOverHeightOne p P)
             (FractionalIdeal.spanSingleton S⁰
               (algebraMap S (FractionRing S) x)) := by
@@ -267,7 +267,7 @@ theorem count_spanSingleton_norm_eq_sum_inertiaDeg_mul_count
         (FractionalIdeal.spanSingleton R⁰
           (Algebra.norm (FractionRing R) x)) =
       ∑ P : p.asIdeal.primesOver S,
-        (P.1.inertiaDeg R : ℤ) *
+        (P.val.inertiaDeg R : ℤ) *
           FractionalIdeal.count (FractionRing S) (primeOverHeightOne p P)
             (FractionalIdeal.spanSingleton S⁰ x) := by
   obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective S x

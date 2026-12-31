@@ -38,7 +38,7 @@ theorem shortExitBulkValue_dilate (n : ℕ+) (a : ℝ) (ha : 0 < a)
       (fun i => rectanglePathDilation a ha (g i)) i (Real.toNNReal t)
     have hg := shortExitBulkProfiles_apply n g i (Real.toNNReal ((c : ℝ) * t))
     simp only [Real.coe_toNNReal t ht] at hf
-    rw [Real.coe_toNNReal ((c : ℝ) * t) (mul_nonneg c.2 ht)] at hg
+    rw [Real.coe_toNNReal ((c : ℝ) * t) (mul_nonneg c.val_nonneg ht)] at hg
     rw [hf, hg, rectanglePathDilation_apply, hnn]
   -- Apply the existing last-passage dilation to those profiles.
   rw [shortExitBulkValue_zero, shortExitBulkValue_zero]

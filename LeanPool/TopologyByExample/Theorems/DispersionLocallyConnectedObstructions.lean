@@ -309,7 +309,7 @@ theorem scatteredSpace_of_t0_normal_hasDispersionPoint_locallyConnected
   have hsub := subsingleton_closure_diff_singleton hp
   refine ⟨fun S hS ↦ ?_⟩
   by_contra hne
-  have hSne : S.Nonempty := Set.nonempty_iff_ne_empty.mpr hne
+  have hSne : S.Nonempty := Set.ne_empty_iff_nonempty.mp hne
   have hnot_acc : ∃ x ∈ S, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ ∀ y ∈ S ∩ U, y = x := by
     by_cases hhit : (S ∩ (closure ({p} : Set X))ᶜ).Nonempty
     · obtain ⟨x, hxS, hx_not⟩ := hhit

@@ -283,12 +283,12 @@ theorem theorem_5_6 (hG : G.IsGraph) {T : Set (Hypergraph α β × Hypergraph α
   have hYfin : Y.Finite := G.vertexSet_finite.subset hYf.1
   let e : hYfin.toFinset ≃ Fin m := Finset.equivFinOfCardEq (by rw [← ncard_eq_toFinset_card Y
     hYfin, hYc])
-  let z : Fin m → α := fun i => (e.symm i).1
+  let z : Fin m → α := fun i => (e.symm i).val
   have hzr : range z = Y := by
     ext x
     constructor
     · rintro ⟨i, rfl⟩
-      exact hYfin.mem_toFinset.1 (e.symm i).2
+      exact hYfin.mem_toFinset.1 (e.symm i).property
     · intro hx
       exact ⟨e ⟨x, hYfin.mem_toFinset.2 hx⟩, by simp [z]⟩
   have hN : Nodule G T θ z := by
@@ -298,8 +298,8 @@ theorem theorem_5_6 (hG : G.IsGraph) {T : Set (Hypergraph α β × Hypergraph α
   let U : ℕ → ℕ → Set α := fun i j => if h : i = 0 then W₀ j else if h' : i - 1 < m then W ⟨i - 1,
     h'⟩ j else ∅
   have hU0 : ∀ j, U 0 j = W₀ j := fun j => by simp [U]
-  have hUi : ∀ (c : Fin m) j, U (c.1 + 1) j = W c j := fun c j => by simp [U, c.2]
-  have hcase : ∀ i, i ≤ m → i = 0 ∨ ∃ c : Fin m, i = c.1 + 1 := fun i hi => by
+  have hUi : ∀ (c : Fin m) j, U (c.val + 1) j = W c j := fun c j => by simp [U, c.isLt]
+  have hcase : ∀ i, i ≤ m → i = 0 ∨ ∃ c : Fin m, i = c.val + 1 := fun i hi => by
     rcases Nat.eq_zero_or_pos i with h | h
     · exact Or.inl h
     · exact Or.inr ⟨⟨i - 1, by omega⟩, by simp; omega⟩

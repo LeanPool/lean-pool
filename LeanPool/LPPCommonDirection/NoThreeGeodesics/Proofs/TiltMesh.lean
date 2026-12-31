@@ -48,30 +48,30 @@ private noncomputable def directionAtCoordinate (x : Set.Ioo (0 : ℝ) 1) : Dire
   LPP.Busemann.directionCoordinateHomeomorph.symm x
 
 private theorem directionAtCoordinate_first (x : Set.Ioo (0 : ℝ) 1) :
-    ((directionAtCoordinate x).1.1 : ℝ) = x.1 :=
+    ((directionAtCoordinate x).val.1 : ℝ) = x.val :=
   by
     change (LPP.Busemann.directionCoordinateHomeomorph
-      (LPP.Busemann.directionCoordinateHomeomorph.symm x)).1 = x.1
+      (LPP.Busemann.directionCoordinateHomeomorph.symm x)).val = x.val
     exact congrArg Subtype.val
       (LPP.Busemann.directionCoordinateHomeomorph.apply_symm_apply x)
 
 private noncomputable def bracketDirection (x₁ x₂ : ℝ) (hx₁ : 0 < x₁)
     (hx₂ : x₂ < 1) (x : Set.Icc x₁ x₂) : Direction :=
-  directionAtCoordinate ⟨x.1, ⟨lt_of_lt_of_le hx₁ x.2.1, lt_of_le_of_lt x.2.2 hx₂⟩⟩
+  directionAtCoordinate ⟨x.val, ⟨lt_of_lt_of_le hx₁ x.property.1, lt_of_le_of_lt x.property.2 hx₂⟩⟩
 
 private theorem bracketDirection_continuous (x₁ x₂ : ℝ) (hx₁ : 0 < x₁)
     (hx₂ : x₂ < 1) :
     Continuous (bracketDirection x₁ x₂ hx₁ hx₂) := by
   change Continuous (fun x : Set.Icc x₁ x₂ =>
     LPP.Busemann.directionCoordinateHomeomorph.symm
-      ⟨x.1, ⟨lt_of_lt_of_le hx₁ x.2.1, lt_of_le_of_lt x.2.2 hx₂⟩⟩)
+      ⟨x.val, ⟨lt_of_lt_of_le hx₁ x.property.1, lt_of_le_of_lt x.property.2 hx₂⟩⟩)
   exact LPP.Busemann.directionCoordinateHomeomorph.symm.continuous.comp (by
     apply continuous_induced_rng.2
-    exact continuous_subtype_val)
+    exact continuous_subtypeVal)
 
 private theorem bracketDirection_first (x₁ x₂ : ℝ) (hx₁ : 0 < x₁)
     (hx₂ : x₂ < 1) (x : Set.Icc x₁ x₂) :
-    ((bracketDirection x₁ x₂ hx₁ hx₂ x).1.1 : ℝ) = x.1 := by
+    ((bracketDirection x₁ x₂ hx₁ hx₂ x).val.1 : ℝ) = x.val := by
   exact directionAtCoordinate_first _
 
 private noncomputable def compactTiltBracketMap {f : Direction → ℝ × ℝ}
@@ -94,32 +94,32 @@ private theorem compactTiltBracketMap_continuous {f : Direction → ℝ × ℝ}
 private theorem exists_dense_direction_near_coordinate
     (D : Set Direction) (hD : Dense D) (x : Set.Ioo (0 : ℝ) 1)
     (ρ : ℝ) (hρ : 0 < ρ) :
-    ∃ η ∈ D, |(η.1.1 : ℝ) - x.1| < ρ := by
-  have hcoord : Continuous (fun η : Direction => (η.1.1 : ℝ)) := by fun_prop
-  let U : Set Direction := (fun η => (η.1.1 : ℝ)) ⁻¹' Set.Ioo (x.1 - ρ) (x.1 + ρ)
+    ∃ η ∈ D, |(η.val.1 : ℝ) - x.val| < ρ := by
+  have hcoord : Continuous (fun η : Direction => (η.val.1 : ℝ)) := by fun_prop
+  let U : Set Direction := (fun η => (η.val.1 : ℝ)) ⁻¹' Set.Ioo (x.val - ρ) (x.val + ρ)
   have hUopen : IsOpen U := isOpen_Ioo.preimage hcoord
   have hUnonempty : U.Nonempty := by
     refine ⟨directionAtCoordinate x, ?_⟩
-    change x.1 - ρ < (directionAtCoordinate x).1.1 ∧
-      (directionAtCoordinate x).1.1 < x.1 + ρ
+    change x.val - ρ < (directionAtCoordinate x).val.1 ∧
+      (directionAtCoordinate x).val.1 < x.val + ρ
     rw [directionAtCoordinate_first]
     constructor <;> linarith
   obtain ⟨η, hηD, hηU⟩ := hD.exists_mem_open hUopen hUnonempty
-  change x.1 - ρ < (η.1.1 : ℝ) ∧ (η.1.1 : ℝ) < x.1 + ρ at hηU
+  change x.val - ρ < (η.val.1 : ℝ) ∧ (η.val.1 : ℝ) < x.val + ρ at hηU
   exact ⟨η, hηD, abs_lt.mpr ⟨by linarith, by linarith⟩⟩
 
 private theorem direction_bracket_bounds {f : Direction → ℝ × ℝ}
-    (hmono : ∀ ξ ζ : Direction, (ξ.1.1 : ℝ) ≤ (ζ.1.1 : ℝ) →
+    (hmono : ∀ ξ ζ : Direction, (ξ.val.1 : ℝ) ≤ (ζ.val.1 : ℝ) →
       (f ξ).1 ≤ (f ζ).1 ∧ (f ζ).2 ≤ (f ξ).2)
     (ζ₁ ζ₂ : Direction)
     (hgap : tiltArclength (f ζ₁) < tiltArclength (f ζ₂)) :
-    0 < (ζ₁.1.1 : ℝ) ∧ (ζ₂.1.1 : ℝ) < 1 ∧
-      (ζ₁.1.1 : ℝ) < (ζ₂.1.1 : ℝ) := by
-  have hx₁ : 0 < (ζ₁.1.1 : ℝ) := by exact_mod_cast ζ₁.2.1
-  have hx₂ : (ζ₂.1.1 : ℝ) < 1 := by
-    have hy : 0 < (ζ₂.1.2 : ℝ) := by exact_mod_cast ζ₂.2.2.1
-    linarith only [ζ₂.2.2.2, hy]
-  have hx₁₂ : (ζ₁.1.1 : ℝ) < (ζ₂.1.1 : ℝ) := by
+    0 < (ζ₁.val.1 : ℝ) ∧ (ζ₂.val.1 : ℝ) < 1 ∧
+      (ζ₁.val.1 : ℝ) < (ζ₂.val.1 : ℝ) := by
+  have hx₁ : 0 < (ζ₁.val.1 : ℝ) := by exact_mod_cast ζ₁.property.1
+  have hx₂ : (ζ₂.val.1 : ℝ) < 1 := by
+    have hy : 0 < (ζ₂.val.2 : ℝ) := by exact_mod_cast ζ₂.property.2.1
+    linarith only [ζ₂.property.2.2, hy]
+  have hx₁₂ : (ζ₁.val.1 : ℝ) < (ζ₂.val.1 : ℝ) := by
     by_contra hnot
     have hrev := hmono ζ₂ ζ₁ (le_of_not_gt hnot)
     have harc : tiltArclength (f ζ₂) ≤ tiltArclength (f ζ₁) := by
@@ -149,18 +149,13 @@ private theorem exists_mesh_with_small_gap (L δ : ℝ) (hδ : 0 < δ) :
 A compact-bracket mesh in a dense set retains its endpoints and has fine adjacent arclength
 steps, allowing equal adjacent tilts, `eq:chain-eta`.
 -/
-theorem exists_dense_tilt_mesh
-    {f : Direction → ℝ × ℝ} (hf : Continuous f)
-    (hmono : ∀ ξ ζ : Direction, (ξ.1.1 : ℝ) ≤ (ζ.1.1 : ℝ) →
-      (f ξ).1 ≤ (f ζ).1 ∧ (f ζ).2 ≤ (f ξ).2)
-    (D : Set Direction) (hD : Dense D)
-    (ζ₁ ζ₂ : Direction) (hζ₁ : ζ₁ ∈ D) (hζ₂ : ζ₂ ∈ D)
-    (hζ : TiltStrictlyBefore (f ζ₁) (f ζ₂)) (ε : ℝ) (hε : 0 < ε) :
-    ∃ tail : List Direction, tail ≠ [] ∧ tail.getLast? = some ζ₂ ∧
-      (ζ₁ :: tail).IsChain (fun ξ ζ =>
-        (tiltArclength (f ξ) < tiltArclength (f ζ) ∧
-          tiltArclength (f ζ) - tiltArclength (f ξ) ≤ ε) ∨
-          tiltArclength (f ξ) = tiltArclength (f ζ)) ∧
+theorem exists_dense_tilt_mesh {f : Direction → ℝ × ℝ} (hf : Continuous f) (hmono : ∀ ξ ζ :
+    Direction, (ξ.val.1 : ℝ) ≤ (ζ.val.1 : ℝ) → (f ξ).1 ≤ (f ζ).1 ∧ (f ζ).2 ≤ (f ξ).2) (D : Set
+    Direction) (hD : Dense D) (ζ₁ ζ₂ : Direction) (hζ₁ : ζ₁ ∈ D) (hζ₂ : ζ₂ ∈ D) (hζ :
+    TiltStrictlyBefore (f ζ₁) (f ζ₂)) (ε : ℝ) (hε : 0 < ε) : ∃ tail : List Direction, tail ≠ [] ∧
+    tail.getLast? = some ζ₂ ∧ (ζ₁ :: tail).IsChain (fun ξ ζ =>
+        (tiltArclength (f ξ) < tiltArclength (f ζ) ∧ tiltArclength (f ζ) - tiltArclength (f ξ) ≤
+          ε) ∨ tiltArclength (f ξ) = tiltArclength (f ζ)) ∧
       ∀ ξ ∈ tail, ξ ∈ D := by
   classical
   let a : Direction → ℝ := fun ξ => tiltArclength (f ξ)
@@ -169,8 +164,8 @@ theorem exists_dense_tilt_mesh
   have hx₁ := hbracket.1
   have hx₂ := hbracket.2.1
   have hx₁₂ := hbracket.2.2
-  let x₁ := (ζ₁.1.1 : ℝ)
-  let x₂ := (ζ₂.1.1 : ℝ)
+  let x₁ := (ζ₁.val.1 : ℝ)
+  let x₂ := (ζ₂.val.1 : ℝ)
   let L := x₂ - x₁
   have hL : 0 < L := by dsimp [L, x₁, x₂]; linarith
   let B := compactTiltBracketMap (f := f) x₁ x₂ (by dsimp [x₁]; exact hx₁)
@@ -181,8 +176,7 @@ theorem exists_dense_tilt_mesh
     (by dsimp [x₁]; exact hx₁) (by dsimp [x₂]; exact hx₂)
   have hF : Continuous F := continuous_fst.comp hB
   -- `eq:chain-eta`: uniform continuity on the compact bracket controls mesh jumps.
-  obtain ⟨δ, hδ, hFnear⟩ :=
-    (Metric.uniformContinuous_iff.mp
+  obtain ⟨δ, hδ, hFnear⟩ := (Metric.uniformContinuous_iff.mp
       (CompactSpace.uniformContinuous_of_continuous hF)) ε hε
   obtain ⟨N, hN2, hNreal, hmeshGap⟩ := exists_mesh_with_small_gap L δ hδ
   let q := L / (N : ℝ)
@@ -208,8 +202,7 @@ theorem exists_dense_tilt_mesh
     dsimp [target, q]
     ring
   -- `eq:chain-eta`: select dense directions close to the interior mesh points.
-  have hselect (j : ℕ) (hj₀ : 0 < j) (hjN : j < N) :
-      ∃ η ∈ D, |(η.1.1 : ℝ) - target j| < ρ := by
+  have hselect (j : ℕ) (hj₀ : 0 < j) (hjN : j < N) : ∃ η ∈ D, |(η.val.1 : ℝ) - target j| < ρ := by
     have hjreal : 0 < (j : ℝ) := by exact_mod_cast hj₀
     have hjNreal : (j : ℝ) < (N : ℝ) := by exact_mod_cast hjN
     have htargetBounds : x₁ < target j ∧ target j < x₂ := by
@@ -219,8 +212,7 @@ theorem exists_dense_tilt_mesh
       · have hjNpos : 0 < (N : ℝ) - (j : ℝ) := sub_pos.mpr hjNreal
         have hgap := mul_pos hjNpos hq
         nlinarith only [hgap]
-    let x : Set.Ioo (0 : ℝ) 1 := ⟨target j,
-      ⟨lt_trans (by dsimp [x₁]; exact hx₁) htargetBounds.1,
+    let x : Set.Ioo (0 : ℝ) 1 := ⟨target j, ⟨lt_trans (by dsimp [x₁]; exact hx₁) htargetBounds.1,
         lt_trans htargetBounds.2 (by dsimp [x₂]; exact hx₂)⟩⟩
     obtain ⟨η, hηD, hηclose⟩ := exists_dense_direction_near_coordinate D hD x ρ hρ
     exact ⟨η, hηD, hηclose⟩
@@ -242,7 +234,7 @@ theorem exists_dense_tilt_mesh
       · have hjEq : j = N := by omega
         rw [hjEq, hηlast]
         exact hζ₂
-  have happrox (j : ℕ) (hj : j ≤ N) : |(η j).1.1 - target j| < ρ := by
+  have happrox (j : ℕ) (hj : j ≤ N) : |(η j).val.1 - target j| < ρ := by
     by_cases hj₀ : j = 0
     · rw [hj₀, hηzero, htarget0]
       simpa [x₁] using hρ
@@ -252,17 +244,15 @@ theorem exists_dense_tilt_mesh
       · have hjEq : j = N := by omega
         rw [hjEq, hηlast, htargetN]
         simpa [x₂] using hρ
-  have hcoordinateStep (j : ℕ) (hj : j < N) :
-      ((η j).1.1 : ℝ) < ((η (j + 1)).1.1 : ℝ) ∧
-        ((η (j + 1)).1.1 : ℝ) - ((η j).1.1 : ℝ) < (3 / 2 : ℝ) * q := by
+  have hcoordinateStep (j : ℕ) (hj : j < N) : ((η j).val.1 : ℝ) < ((η (j + 1)).val.1 : ℝ) ∧
+        ((η (j + 1)).val.1 : ℝ) - ((η j).val.1 : ℝ) < (3 / 2 : ℝ) * q := by
     have hprev := abs_lt.mp (happrox j (by omega))
     have hnext := abs_lt.mp (happrox (j + 1) (by omega))
     rw [htargetSucc] at hnext
     dsimp only [ρ] at hprev hnext
     constructor <;> linarith [hq]
-  let coord : ℕ → ℝ := fun j => ((η j).1.1 : ℝ)
-  have hcoordStrict : StrictMonoOn coord (Set.Iic N) :=
-    strictMonoOn_Iic_of_lt_succ fun j hj => by
+  let coord : ℕ → ℝ := fun j => ((η j).val.1 : ℝ)
+  have hcoordStrict : StrictMonoOn coord (Set.Iic N) := strictMonoOn_Iic_of_lt_succ fun j hj => by
       change coord j < coord (j + 1)
       simpa only [coord] using (hcoordinateStep j hj).1
   have hcoordBounds (j : ℕ) (hj : j ≤ N) : x₁ ≤ coord j ∧ coord j ≤ x₂ := by
@@ -274,18 +264,15 @@ theorem exists_dense_tilt_mesh
         simpa [coord, x₁, hηzero] using h.le
     · by_cases hjN : j = N
       · simp [coord, hjN, hηlast, x₂]
-      · have h := hcoordStrict (show j ∈ Set.Iic N from hj)
-          (by simp : N ∈ Set.Iic N) (by omega)
+      · have h := hcoordStrict (show j ∈ Set.Iic N from hj) (by simp : N ∈ Set.Iic N) (by omega)
         simpa [coord, x₂, hηlast] using h.le
   let point (j : ℕ) (hj : j ≤ N) : Set.Icc x₁ x₂ := ⟨coord j, hcoordBounds j hj⟩
   have hpointEq (j : ℕ) (hj : j ≤ N) : G (point j hj) = η j := by
     apply LPP.Busemann.interiorDirection_eq_of_first_coordinate
     dsimp only [G, B, compactTiltBracketMap, point]
     rw [bracketDirection_first]
-  have hmeshStep (j : ℕ) (hj : j < N) :
-      ((η j).1.1 : ℝ) ≤ ((η (j + 1)).1.1 : ℝ) ∧
-        ((a (η j) < a (η (j + 1)) ∧ a (η (j + 1)) - a (η j) ≤ ε) ∨
-          a (η j) = a (η (j + 1))) := by
+  have hmeshStep (j : ℕ) (hj : j < N) : ((η j).val.1 : ℝ) ≤ ((η (j + 1)).val.1 : ℝ) ∧
+        ((a (η j) < a (η (j + 1)) ∧ a (η (j + 1)) - a (η j) ≤ ε) ∨ a (η j) = a (η (j + 1))) := by
     have hcoordlt := (hcoordinateStep j hj).1
     have hmon := hmono (η j) (η (j + 1)) hcoordlt.le
     have harc : a (η j) ≤ a (η (j + 1)) := by
@@ -312,8 +299,7 @@ theorem exists_dense_tilt_mesh
     rcases lt_or_eq_of_le harc with hlt | heq
     · left
       refine ⟨hlt, ?_⟩
-      have habs : |a (η j) - a (η (j + 1))| =
-          a (η (j + 1)) - a (η j) := by
+      have habs : |a (η j) - a (η (j + 1))| = a (η (j + 1)) - a (η j) := by
         rw [abs_of_nonpos (sub_nonpos.mpr harc)]
         ring
       rw [habs] at htiltGap
@@ -323,7 +309,7 @@ theorem exists_dense_tilt_mesh
   let Rdir : Direction → Direction → Prop := fun ξ ζ => Rscalar (a ξ) (a ζ)
   let M := N - 1
   have hMadd : M + 1 = N := by dsimp [M]; omega
-  let tail : List Direction := List.ofFn fun i : Fin (M + 1) => η (i.1 + 1)
+  let tail : List Direction := List.ofFn fun i : Fin (M + 1) => η (i.val + 1)
   have htailNE : tail ≠ [] := by
     intro hnil
     have hlen := congrArg List.length hnil
@@ -335,10 +321,10 @@ theorem exists_dense_tilt_mesh
     intro i hi
     simpa [tail, Rdir, Rscalar, Nat.add_assoc] using (hmeshStep (i + 1) (by omega)).2
   have htailD : ∀ ξ ∈ tail, ξ ∈ D := by
-    change ∀ ξ ∈ List.ofFn (fun i : Fin (M + 1) => η (i.1 + 1)), ξ ∈ D
+    change ∀ ξ ∈ List.ofFn (fun i : Fin (M + 1) => η (i.val + 1)), ξ ∈ D
     rw [List.forall_mem_ofFn_iff]
     intro i
-    exact hηmem (i.1 + 1) (by omega)
+    exact hηmem (i.val + 1) (by omega)
   have htailLast : tail.getLast? = some ζ₂ := by
     rw [List.getLast?_eq_getLast_of_ne_nil htailNE]
     have hget : tail.getLast htailNE = η N := by
@@ -363,7 +349,7 @@ theorem exists_dense_tilt_mesh
   exact ⟨tail, htailNE, htailLast, hmeshChain', htailD⟩
 private theorem exists_dense_intermediate_tilt
     {f : Direction → ℝ × ℝ} (hf : Continuous f)
-    (hmono : ∀ ξ ζ : Direction, (ξ.1.1 : ℝ) ≤ (ζ.1.1 : ℝ) →
+    (hmono : ∀ ξ ζ : Direction, (ξ.val.1 : ℝ) ≤ (ζ.val.1 : ℝ) →
       (f ξ).1 ≤ (f ζ).1 ∧ (f ζ).2 ≤ (f ξ).2)
     (D : Set Direction) (hD : Dense D) (ζ₁ ζ₂ : Direction)
     (hgap : tiltArclength (f ζ₁) < tiltArclength (f ζ₂)) :
@@ -375,8 +361,8 @@ private theorem exists_dense_intermediate_tilt
   have hx₁ := hbracket.1
   have hx₂ := hbracket.2.1
   have hx₁₂ := hbracket.2.2
-  let x₁ := (ζ₁.1.1 : ℝ)
-  let x₂ := (ζ₂.1.1 : ℝ)
+  let x₁ := (ζ₁.val.1 : ℝ)
+  let x₂ := (ζ₂.val.1 : ℝ)
   let B := compactTiltBracketMap (f := f) x₁ x₂ (by dsimp [x₁]; exact hx₁)
     (by dsimp [x₂]; exact hx₂)
   let G : Set.Icc x₁ x₂ → Direction := fun x => (B x).2
@@ -434,7 +420,7 @@ private theorem exists_dense_intermediate_tilt
 
 private theorem exists_fine_tilt_list_of_mesh
     {f : Direction → ℝ × ℝ} (hf : Continuous f)
-    (hmono : ∀ ξ ζ : Direction, (ξ.1.1 : ℝ) ≤ (ζ.1.1 : ℝ) →
+    (hmono : ∀ ξ ζ : Direction, (ξ.val.1 : ℝ) ≤ (ζ.val.1 : ℝ) →
       (f ξ).1 ≤ (f ζ).1 ∧ (f ζ).2 ≤ (f ξ).2)
     (D : Set Direction) (hD : Dense D)
     (ζ₁ ζ₂ : Direction) (hζ₁ : ζ₁ ∈ D) (hζ₂ : ζ₂ ∈ D)
@@ -579,7 +565,7 @@ step, `eq:chain-eta`.
 -/
 theorem exists_fine_tilt_list
     {f : Direction → ℝ × ℝ} (hf : Continuous f)
-    (hmono : ∀ ξ ζ : Direction, (ξ.1.1 : ℝ) ≤ (ζ.1.1 : ℝ) →
+    (hmono : ∀ ξ ζ : Direction, (ξ.val.1 : ℝ) ≤ (ζ.val.1 : ℝ) →
       (f ξ).1 ≤ (f ζ).1 ∧ (f ζ).2 ≤ (f ξ).2)
     (D : Set Direction) (hD : Dense D)
     (ζ₁ ζ₂ : Direction) (hζ₁ : ζ₁ ∈ D) (hζ₂ : ζ₂ ∈ D)

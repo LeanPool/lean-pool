@@ -479,24 +479,18 @@ splitting sequentially along `(v0, v1)` then `(v2, v3)` yields the exact 3-trian
 1. `tau(F) = taum(T1) + taum(T2) + taum(TA)`
 2. Exact `azimDart` formulas at ALL 5 vertices `v0, v1, v2, v3, v4`! -/
 private theorem pent5_split2 {V : Set V3} {hlpfan : LpFan V (ESTD V)} {v0 v1 v2 v3 v4 : V3}
-    (P : Pent5 V hlpfan v0 v1 v2 v3 v4)
-    (_hd0 : dist v4 v1 ≤ sqrt8) (_hd2 : dist v1 v3 ≤ sqrt8) :
-    (tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v0, v1)) =
-      taum ‖v0‖ ‖v1‖ ‖v4‖ (dist v4 v1) (dist v4 v0) (dist v0 v1) +
-      taum ‖v2‖ ‖v3‖ ‖v1‖ (dist v1 v3) (dist v1 v2) (dist v2 v3) +
-      taum ‖v1‖ ‖v3‖ ‖v4‖ (dist v3 v4) (dist v4 v1) (dist v1 v3)) ∧
+    (P : Pent5 V hlpfan v0 v1 v2 v3 v4) (_hd0 : dist v4 v1 ≤ sqrt8) (_hd2 : dist v1 v3 ≤ sqrt8) :
+    (tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v0, v1)) = taum ‖v0‖ ‖v1‖
+    ‖v4‖ (dist v4 v1) (dist v4 v0) (dist v0 v1) + taum ‖v2‖ ‖v3‖ ‖v1‖ (dist v1 v3) (dist v1 v2)
+    (dist v2 v3) + taum ‖v1‖ ‖v3‖ ‖v4‖ (dist v3 v4) (dist v4 v1) (dist v1 v3)) ∧
     (azimDart V (ESTD V) (v0, v1) = dihY ‖v0‖ ‖v1‖ ‖v4‖ (dist v4 v1) (dist v4 v0) (dist v0 v1)) ∧
     (azimDart V (ESTD V) (v2, v3) = dihY ‖v2‖ ‖v3‖ ‖v1‖ (dist v1 v3) (dist v1 v2) (dist v2 v3)) ∧
-    (azimDart V (ESTD V) (v4, v0) =
-      dih2Y ‖v0‖ ‖v4‖ ‖v1‖ (dist v4 v1) (dist v0 v1) (dist v4 v0) +
-      dihY ‖v4‖ ‖v1‖ ‖v3‖ (dist v1 v3) (dist v3 v4) (dist v4 v1)) ∧
-    (azimDart V (ESTD V) (v3, v4) =
-      dih2Y ‖v2‖ ‖v3‖ ‖v1‖ (dist v1 v3) (dist v1 v2) (dist v2 v3) +
-      dihY ‖v3‖ ‖v4‖ ‖v1‖ (dist v4 v1) (dist v1 v3) (dist v3 v4)) ∧
-    (azimDart V (ESTD V) (v1, v2) =
-      dih2Y ‖v0‖ ‖v1‖ ‖v4‖ (dist v4 v1) (dist v4 v0) (dist v0 v1) +
-      dihY ‖v1‖ ‖v3‖ ‖v4‖ (dist v3 v4) (dist v4 v1) (dist v1 v3) +
-      dih2Y ‖v2‖ ‖v1‖ ‖v3‖ (dist v1 v3) (dist v2 v3) (dist v1 v2)) := by
+    (azimDart V (ESTD V) (v4, v0) = dih2Y ‖v0‖ ‖v4‖ ‖v1‖ (dist v4 v1) (dist v0 v1) (dist v4 v0) +
+    dihY ‖v4‖ ‖v1‖ ‖v3‖ (dist v1 v3) (dist v3 v4) (dist v4 v1)) ∧ (azimDart V (ESTD V) (v3, v4) =
+    dih2Y ‖v2‖ ‖v3‖ ‖v1‖ (dist v1 v3) (dist v1 v2) (dist v2 v3) + dihY ‖v3‖ ‖v4‖ ‖v1‖ (dist v4 v1)
+    (dist v1 v3) (dist v3 v4)) ∧ (azimDart V (ESTD V) (v1, v2) = dih2Y ‖v0‖ ‖v1‖ ‖v4‖ (dist v4 v1)
+    (dist v4 v0) (dist v0 v1) + dihY ‖v1‖ ‖v3‖ ‖v4‖ (dist v3 v4) (dist v4 v1) (dist v1 v3) + dih2Y
+    ‖v2‖ ‖v1‖ ‖v3‖ (dist v1 v3) (dist v2 v3) (dist v1 v2)) := by
   let hfan := hlpfan.1; have hfs := hlpfan.2.1; have hsub := hlpfan.2.2.2.1
   -- Cut 1 along `(v0, v1)`
   have hd0_fan : (v0, v1) ∈ dartOfFan V (ESTD V) := Or.inr P.hd0
@@ -529,8 +523,7 @@ private theorem pent5_split2 {V : Set V3} {hlpfan : LpFan V (ESTD V)} {v0 v1 v2 
     exact ⟨fun h => P.hne.2.1 (congrArg Prod.fst h).symm, fun h => P.hne.2.2.2.2.2.2.2.2.1 (congrArg
       Prod.fst h)⟩
   have hQ_eq : (hypermapOfFanTl V E1 hfan1).face (v2, v3) = (hypermapOfFanTl V E1 hfan1).face (v4,
-    v1) :=
-    face_eq_of_mem h23_in_Q
+    v1) := face_eq_of_mem h23_in_Q
   have hQ_card : ((hypermapOfFanTl V E1 hfan1).face (v2, v3)).ncard = 4 := by
     rw [hQ_eq, hexpl1.2.2.2.1, P.hcard]
   have h3_2 : 3 < ((hypermapOfFanTl V E1 hfan1).face (v2, v3)).ncard := by rw [hQ_card]; omega
@@ -550,8 +543,7 @@ private theorem pent5_split2 {V : Set V3} {hlpfan : LpFan V (ESTD V)} {v0 v1 v2 
       (fun h => P.hne.2.2.2.2.1 (congrArg Prod.fst h).symm)
     exact (congrArg Prod.snd h).trans P.hσ2
   have hf23_1 : fFanPair 0 V E1 (v2, v3) = (v3, v4) := by
-    have h := hf1.2.2.2.2 (v2, v3) (Or.inr hd23_1)
-      (fun h => P.hne.2.1 (congrArg Prod.fst h).symm)
+    have h := hf1.2.2.2.2 (v2, v3) (Or.inr hd23_1) (fun h => P.hne.2.1 (congrArg Prod.fst h).symm)
       (fun h => P.hne.2.2.2.2.1 (congrArg Prod.fst h).symm)
       (fun h => P.hne.2.2.2.2.2.2.2.2.1 (congrArg Prod.fst h))
       (fun h => P.hne.2.2.2.2.2.2.2.1 (by rw [P.hσ4] at h; exact congrArg Prod.fst h))

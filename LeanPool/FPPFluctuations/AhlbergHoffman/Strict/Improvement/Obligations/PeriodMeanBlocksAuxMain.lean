@@ -97,10 +97,10 @@ theorem bdry_shift (h : Plane →L[ℝ] ℝ) (n D : ℕ+) {frame : Plane ≃L[�
   : ℝ}
     {U : PrivateField} (R : AdmissibleRoad P (D * n) frame d r U) (z : ℤ × ℤ)
     (q : Config × (U.Index → U.Sample))
-    (hcov : ∃ k : ℤ, (∀ j : ℤ, (R.rule q).1.1 (j + k) =
-        (R.rule (q.1 ∘ ⇑(Bridge.edgeShift z), q.2 ∘ U.shift z)).1.1 j + z) ∧
-      ∀ t : ℝ, (R.rule q).1.2 (t + k) =
-        (R.rule (q.1 ∘ ⇑(Bridge.edgeShift z), q.2 ∘ U.shift z)).1.2 t + ((1 : ℤ) : ℝ))
+    (hcov : ∃ k : ℤ, (∀ j : ℤ, (R.rule q).val.1 (j + k) =
+        (R.rule (q.1 ∘ ⇑(Bridge.edgeShift z), q.2 ∘ U.shift z)).val.1 j + z) ∧
+      ∀ t : ℝ, (R.rule q).val.2 (t + k) =
+        (R.rule (q.1 ∘ ⇑(Bridge.edgeShift z), q.2 ∘ U.shift z)).val.2 t + ((1 : ℤ) : ℝ))
     (t : ℤ) :
     bdry h n D R q 1 (t + (D : ℤ)) = bdry h n D R (q.1 ∘ ⇑(Bridge.edgeShift z), q.2 ∘ U.shift z) 0
       t := by

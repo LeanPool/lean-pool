@@ -175,7 +175,7 @@ private theorem aperture_balance_frame_avgshift (F : Measure ℝ≥0) [IsProbabi
     (hderLip : ∀ i u v, |deriv (φ i) u - deriv (φ i) v| ≤ D * |u - v|)
     (hderB : ∀ i u, |deriv (φ i) u| ≤ M)
     (hgap : ∀ (i : Fin 2) u, |(if i = 0 then b.secant μ else -b.secant μ) +
-      b.Q / b.width μ * deriv (φ i) u| ≤ μ.1 (pt2 0 1) - κ)
+      b.Q / b.width μ * deriv (φ i) u| ≤ μ.val (pt2 0 1) - κ)
     (hcharge : ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N → ∀ (S T : Finset ℤ) (G H f : ℤ → ℝ),
       corOrderedOffers S T G H (corVertical μ k - κ) →
       (∀ x y : ℤ, |f x - f y| ≤ (corVertical μ k - κ) * |(x : ℝ) - y|) →

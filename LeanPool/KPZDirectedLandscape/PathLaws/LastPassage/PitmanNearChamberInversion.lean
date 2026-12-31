@@ -406,7 +406,7 @@ theorem futureWordD_gap_linearTail {n : ℕ} (T t : ℝ≥0) (ht : t ≤ T)
   norm_num only [NNReal.coe_zero] at hm0
   rw [hm, hm0, he]
   dsimp [F] at *
-  have hfun : (⇑(f p) - ⇑(f q)) = (fun a => f p a - f q a) := by funext a; rfl
+  have hfun : ⇑(f p - f q) = (fun a => f p a - f q a) := by funext a; rfl
   rw [hfun]
   ring
 

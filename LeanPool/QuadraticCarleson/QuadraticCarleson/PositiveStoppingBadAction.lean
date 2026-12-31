@@ -86,7 +86,7 @@ theorem paperOscillatoryMaximal_stoppingBadPart_le_low_add_high
         paperHighContribution fullHighCutoff (stoppingLevelBadPart f) x := by
   apply iSup_le
   intro lam
-  rw [paperOscillatoryAction_stoppingBadPart_eq_tsum hf hfi lam.1 lam.2 x]
+  rw [paperOscillatoryAction_stoppingBadPart_eq_tsum hf hfi lam.val lam.property x]
   apply eNorm_tsum_le_tsum_eNorm.trans
   unfold paperFullLowHeightContribution paperHighContribution
   rw [← tsum_add]
@@ -94,16 +94,16 @@ theorem paperOscillatoryMaximal_stoppingBadPart_le_low_add_high
   intro k
   dsimp only
   rw [paperOscillatoryAction_eq_low_add_high (integrable_stoppingLevelBadPart hf hfi k)
-    (fullHighCutoff k) lam.1 lam.2 x]
+    (fullHighCutoff k) lam.val lam.property x]
   apply (eNorm_add_le _ _).trans
   apply add_le_add
   · exact le_iSup (fun μ : {μ : ℝ // μ ≠ 0} ↦
       ‖∑ r ∈ Finset.range (fullHighCutoff k+1), ∫ t, stoppingLevelBadPart f k (x-t) *
-        (dyadicPsi (oscillatoryScaleIndex μ.1 r μ.2) t : ℂ) * phase (μ.1*t^2)‖ₑ) lam
+        (dyadicPsi (oscillatoryScaleIndex μ.val r μ.property) t : ℂ) * phase (μ.val*t^2)‖ₑ) lam
   · exact le_iSup (fun μ : {μ : ℝ // μ ≠ 0} ↦
       ‖∑' n : ℕ, ∫ t, stoppingLevelBadPart f k (x-t) *
-        (dyadicPsi (oscillatoryScaleIndex μ.1 (fullHighCutoff k+n+1) μ.2) t : ℂ) *
-          phase (μ.1*t^2)‖ₑ) lam
+        (dyadicPsi (oscillatoryScaleIndex μ.val (fullHighCutoff k+n+1) μ.property) t : ℂ) *
+          phase (μ.val*t^2)‖ₑ) lam
 
 end PositiveStoppingBadEstimate
 end QuadraticCarleson

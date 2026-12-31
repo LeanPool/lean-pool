@@ -23,7 +23,7 @@ def convFixedRight (g : Mass) : Mass →L[ℝ] Mass :=
     { toFun := fun f ↦ conv f g
       map_add' f h := by
         ext x
-        simp only [lp.coeFn_add, Pi.add_apply, conv_apply, add_mul]
+        simp only [FunLike.coe_add, Pi.add_apply, conv_apply, add_mul]
         have hs (f : Mass) : Summable (fun a : ℤ ↦ f a * g (x - a)) := by
           apply Summable.of_norm
           have hb : HasSum (fun a : ℤ ↦ ‖f a‖) ‖f‖ := by
@@ -35,7 +35,7 @@ def convFixedRight (g : Mass) : Mass →L[ℝ] Mass :=
         exact (hs f).tsum_add (hs h)
       map_smul' r f := by
         ext x
-        simp only [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, RingHom.id_apply,
+        simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, RingHom.id_apply,
           conv_apply, mul_assoc, tsum_mul_left] }
     ‖g‖ (fun f ↦ (norm_conv_le f g).trans_eq (mul_comm _ _))
 

@@ -52,12 +52,12 @@ theorem one_lap_a_model {Ω : Type} [MeasurableSpace Ω] {Pe : Measure Ω}
     refine Measure.map_congr ?_
     filter_upwards [hgood] with ω hω
     funext s
-    change trajProc (ν ω) a r s.1 - a = ElboimSly.cycWalk (ν ω) a r (s.1 : ℝ) - a
+    change trajProc (ν ω) a r s.val - a = ElboimSly.cycWalk (ν ω) a r (s.val : ℝ) - a
     rw [cycWalk_eq_trajProc hω]
   have hmeas1 : Measurable fun ω => restrictIic b (fun s : ℝ≥0 => trajProc (ν ω) a r s - a) := by
     refine measurable_pi_iff.2 fun s => ?_
     exact (measurable_of_countable (fun x : Fin d → ℤ => x - a)).comp
-      ((measurable_pi_apply s.1).comp ((measurable_trajProc a r).comp hν.measurable))
+      ((measurable_pi_apply s.val).comp ((measurable_trajProc a r).comp hν.measurable))
   have hmeas2 : Measurable fun ω => restrictIic b (canonical d N₀ ω) :=
     (measurable_restrictIic b).comp (measurable_canonical hN₀.measurable)
   have e1 : Pe.map (fun ω (s : ℝ≥0) => trajProc (ν ω) a r (min s T) - a) =

@@ -173,6 +173,76 @@ private theorem box_middle_measure (P : Measure (Config 1)) (μ : PtNorm 1)
   · rintro x y ⟨rfl, rfl⟩
     exact hω.1
 
+private theorem box_piece_intersection_measure {F : Measure ℝ≥0} [IsProbabilityMeasure F]
+    {P : Measure (Config 1)} [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    {A₀ A₁ : Set (Config 1)} {E : ℕ → Set (Config 1)} {k : ℕ} {c : ℝ} (hc : 0 ≤ c)
+    (hA₀m : MeasurableSet A₀) (hA₁m : MeasurableSet A₁)
+    (hA₀l : IsLowerSet A₀) (hA₁l : IsLowerSet A₁)
+    (hEm : ∀ i < k, MeasurableSet (E i)) (hEl : ∀ i < k, IsLowerSet (E i))
+    (hqm : ENNReal.ofReal (3 / 4) ≤ P A₀) (hrm : ENNReal.ofReal (3 / 4) ≤ P A₁)
+    (hEp : ∀ i < k, ENNReal.ofReal (c / 2) ≤ P (E i)) :
+    ENNReal.ofReal ((3 / 4) * ((3 / 4) * (c / 2) ^ k)) ≤ P (A₀ ∩ (A₁ ∩ ⋂ i < k, E i)) := by
+  obtain ⟨hmidM, hmidL, hmidP⟩ := box_measure_prefix hP E (ENNReal.ofReal (c / 2)) k hEm hEl hEp
+  have hfirst := (mul_le_mul' hrm hmidP).trans
+    (measure_mul_measure_le_measure_inter_of_isLowerSet hP hA₁l hmidL hA₁m hmidM)
+  rw [ENNReal.ofReal_mul (by norm_num), ENNReal.ofReal_mul (by norm_num),
+    ENNReal.ofReal_pow (by positivity)]
+  exact (mul_le_mul' hqm hfirst).trans
+    (measure_mul_measure_le_measure_inter_of_isLowerSet hP hA₀l (hA₁l.inter hmidL)
+      hA₀m (hA₁m.inter hmidM))
+
+private theorem box_middle_cost_saving {m s l : ℕ} {K B c Qs Ql : ℝ}
+    (hs : 0 < s) (hls : l ≤ 8 * ((m * m) * s)) (hQs : 0 ≤ Qs) (hK : 0 ≤ 2 * K + B + 1)
+    (hscale : Ql ≤ Real.sqrt ((l : ℝ) / s) * Qs)
+    (hmC : 3 * (2 * K + B + 1) ≤ (m : ℝ) * c) :
+    (2 * K + B + 1) * Ql ≤ ((m * m : ℕ) : ℝ) * (c * Qs) := by
+  have hs' : (0 : ℝ) < s := by exact_mod_cast hs
+  have hratio : Real.sqrt ((l : ℝ) / s) ≤ 3 * (m : ℝ) := by
+    apply Real.sqrt_le_iff.mpr
+    refine ⟨by positivity, (div_le_iff₀ hs').mpr ?_⟩
+    have hh : (l : ℝ) ≤ 8 * ((m : ℝ) * m * s) := by exact_mod_cast hls
+    exact hh.trans (by nlinarith only [show 0 ≤ (m : ℝ) * m * s by positivity])
+  have hQl := hscale.trans (mul_le_mul_of_nonneg_right hratio hQs)
+  have hpre := mul_le_mul_of_nonneg_right hmC (mul_nonneg (Nat.cast_nonneg m) hQs)
+  have hb := mul_le_mul_of_nonneg_left hQl hK
+  simp only [Nat.cast_mul]
+  nlinarith only [hb, hpre]
+
+private theorem box_confinement_width {μ : PtNorm 1} {t n l B C H D : ℝ}
+    (hB : 0 ≤ B) (hCH : 0 ≤ C * H) (hn : 0 ≤ scaleR μ n t)
+    (hscale : scaleR μ n t ≤ D * scaleR μ l t) :
+    C * H * scaleW μ n t ≤ (B + 4 + C * H * D ^ 2) * scaleW μ l t := by
+  exact (mul_le_mul_of_nonneg_left (box_width_le_of_scale_le hn hscale) hCH).trans (by
+    rw [← mul_assoc (C * H)]
+    exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_left (by positivity)) (sq_nonneg _))
+
+private theorem box_end_offset {μ : PtNorm 1} {t h n l B D g : ℝ} {x : Vertex 1}
+    (hB : 0 ≤ B) (hl : 0 ≤ scaleR μ l t) (hscale : scaleR μ l t ≤ D * scaleR μ n t)
+    (hx : |lineOffset t h x| ≤ (B + 2) * scaleW μ l t) :
+    |lineOffset t h x| ≤ ((B + 2) * D ^ 2 + 1 / (2 * g ^ 2)) * scaleW μ n t := by
+  exact hx.trans ((mul_le_mul_of_nonneg_left (box_width_le_of_scale_le hl hscale)
+    (by positivity)).trans (by
+      rw [← mul_assoc]
+      exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (by positivity)) (sq_nonneg _)))
+
+private theorem box_cut_end (a : ℤ) {q k s r l : ℕ} (hlen : q + k * s + r = l) :
+    a + q + (k : ℤ) * s + r = a + l := by
+  have hz : (q : ℤ) + (k : ℤ) * s + r = (l : ℤ) := by exact_mod_cast hlen
+  linarith only [hz]
+
+private theorem box_confinement_constants {H₁ J v C e δ B D : ℝ} (hH₁ : 1 ≤ H₁)
+    (hC : 0 < C) (htail : ∀ u : ℝ, H₁ ≤ u → C * Real.exp (-(e * u ^ (1 : ℝ))) ≤ δ) :
+    let H := max H₁ (max J (v + 1))
+    let L₀ := B + 4 + C * H * D ^ 2
+    1 ≤ H ∧ J ≤ H ∧ v + 1 ≤ H ∧ 0 < C * H ∧ C * Real.exp (-(e * H)) ≤ δ ∧ B + 3 < L₀ := by
+  intro H L₀
+  have hH : 1 ≤ H := hH₁.trans (le_max_left ..)
+  have hCH : 0 < C * H := mul_pos hC (zero_lt_one.trans_le hH)
+  exact ⟨hH, (le_max_left J (v + 1)).trans (le_max_right ..),
+    (le_max_right J (v + 1)).trans (le_max_right ..), hCH,
+    by simpa only [Real.rpow_one] using htail H (le_max_left ..),
+    by dsimp [L₀]; linarith only [mul_nonneg hCH.le (sq_nonneg D)]⟩
+
 /-- The box saving follows from compact costs, trial savings, visit control, and scale growth. -/
 theorem boxEvent_prob_of_useful_of_inputs
     (h_profile_compact_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
@@ -235,16 +305,9 @@ theorem boxEvent_prob_of_useful_of_inputs
   have hδ : 0 < δ := lt_min (by norm_num) (by positivity)
   obtain ⟨H₁, hH₁, htail⟩ := box_exp_tail (C := C) he (by norm_num : (0 : ℝ) < 1) hδ
   let H := max H₁ (max J (v + 1))
-  have hH : 1 ≤ H := hH₁.trans (le_max_left ..)
-  have hJH : J ≤ H := (le_max_left J (v + 1)).trans (le_max_right ..)
-  have hvH : v + 1 ≤ H := (le_max_right J (v + 1)).trans (le_max_right ..)
-  have hCH : 0 < C * H := mul_pos hC (zero_lt_one.trans_le hH)
-  have hHtail : C * Real.exp (-(e * H)) ≤ δ := by
-    simpa only [Real.rpow_one] using htail H (le_max_left _ _)
   let L₀ := B + 4 + C * H * D ^ 2
-  have hL₀ : B + 3 < L₀ := by
-    dsimp [L₀]
-    linarith only [mul_nonneg hCH.le (sq_nonneg D)]
+  obtain ⟨hH, hJH, hvH, hCH, hHtail, hL₀⟩ :=
+    box_confinement_constants (J := J) (v := v) (B := B) (D := D) hH₁ hC htail
   let K := (v + 1) * D
   obtain ⟨m, hm⟩ := exists_nat_gt (max 2 (3 * (2 * K + B + 1) / c))
   have hm₂ : (2 : ℝ) ≤ m := (le_max_left _ _).trans hm.le
@@ -274,21 +337,11 @@ theorem boxEvent_prob_of_useful_of_inputs
   have hround (z : ℤ) (n : ℕ) (hn : 1 ≤ n) :
       |lineOffset t h (boxAnchor t h z)| ≤ J * scaleW μ n t :=
     box_anchor_offset_scale t h z hB hg (lower n hn)
-  have hconf (n : ℕ) (hn : 1 ≤ n) (hnl : n ≤ 3 * l) :
-      C * H * scaleW μ n t ≤ width := by
-    have hcompare := box_width_le_of_scale_le (hQ n hn).le (upper n l hn hl₁ hnl)
-    exact (mul_le_mul_of_nonneg_left hcompare hCH.le).trans (by
-      dsimp [width, L₀]
-      rw [← mul_assoc (C * H)]
-      exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_left (by positivity)) (sq_nonneg _))
+  have hconf (n : ℕ) (hn : 1 ≤ n) (hnl : n ≤ 3 * l) :=
+    box_confinement_width hB hCH.le (hQ n hn).le (upper n l hn hl₁ hnl)
   have hendOffset (n : ℕ) (hn : 1 ≤ n) (hln : l ≤ 16 * n) {x : Vertex 1}
-      (hx : |lineOffset t h x| ≤ (B + 2) * scaleW μ l t) :
-      |lineOffset t h x| ≤ J * scaleW μ n t := by
-    have hcompare := box_width_le_of_scale_le (hQ l hl₁).le (endScale n l hn hl₁ hln)
-    exact hx.trans ((mul_le_mul_of_nonneg_left hcompare (by positivity)).trans (by
-      dsimp [J]
-      rw [← mul_assoc]
-      exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (by positivity)) (sq_nonneg _)))
+      (hx : |lineOffset t h x| ≤ (B + 2) * scaleW μ l t) :=
+    box_end_offset (g := g) hB (hQ l hl₁).le (endScale n l hn hl₁ hln) hx
   have hct (a' : ℤ) (n : ℕ) (hn : 2 ≤ n) :
       P (visitControlEvent μ t h a' n 2 H C)ᶜ ≤ ENNReal.ofReal δ :=
     (control t ht a' h n 2 le_rfl hn H hH).trans (ENNReal.ofReal_le_ofReal hHtail)
@@ -308,10 +361,7 @@ theorem boxEvent_prob_of_useful_of_inputs
   let cut (i : ℕ) : ℤ := a + (q : ℤ) + (i : ℤ) * s
   have hcut₀ : cut 0 = a + q := by simp [cut]
   have hcut_succ (i : ℕ) : cut (i + 1) = cut i + s := by push_cast [cut]; ring
-  have hcut_end : cut k + r = a + l' := by
-    have hz : (q : ℤ) + (k : ℤ) * s + r = (l' : ℤ) := by exact_mod_cast hlen
-    dsimp [cut]
-    linarith only [hz]
+  have hcut_end : cut k + r = a + l' := box_cut_end a hlen
   let leftPairs (x y : Vertex 1) : Prop :=
     x.1 = a ∧ |lineOffset t h x| ≤ (B + 2) * scaleW μ l t ∧ y = boxAnchor t h (cut 0)
   let rightPairs (x y : Vertex 1) : Prop :=
@@ -347,23 +397,14 @@ theorem boxEvent_prob_of_useful_of_inputs
       box_middle_measure P μ t h (cut i) s hs₂ hc (zero_le_one.trans hH) (hQ s hs₁).le
         (hconf s hs₁ (by omega)) hoff hcontrol (by
           simpa only [boxAnchor, Int.cast_add, Int.cast_natCast] using htrial)
-  obtain ⟨hmidM, hmidL, hmidP⟩ := box_measure_prefix hP E (ENNReal.ofReal (c / 2)) k
-    (fun i _ => boxPieceEvent_measurable μ t h _ _ _ _ (middlePairs i))
-    (fun i _ => boxPieceEvent_isLowerSet μ t h _ _ _ _ (middlePairs i)) (fun i _ => hEm i)
-  have hA₀m : MeasurableSet A₀ := boxPieceEvent_measurable μ t h _ _ _ _ leftPairs
-  have hA₁m : MeasurableSet A₁ := boxPieceEvent_measurable μ t h _ _ _ _ rightPairs
-  have hA₀l : IsLowerSet A₀ := boxPieceEvent_isLowerSet μ t h _ _ _ _ leftPairs
-  have hA₁l : IsLowerSet A₁ := boxPieceEvent_isLowerSet μ t h _ _ _ _ rightPairs
-  have hmass : ENNReal.ofReal pstar ≤ P (A₀ ∩ (A₁ ∩ ⋂ i < k, E i)) := by
-    have hfirst := (mul_le_mul' hrm hmidP).trans
-      (measure_mul_measure_le_measure_inter_of_isLowerSet hP hA₁l hmidL hA₁m hmidM)
-    have hsecond := (mul_le_mul' hqm hfirst).trans
-      (measure_mul_measure_le_measure_inter_of_isLowerSet hP hA₀l (hA₁l.inter hmidL)
-        hA₀m (hA₁m.inter hmidM))
-    dsimp [pstar]
-    rw [ENNReal.ofReal_mul (by norm_num), ENNReal.ofReal_mul (by norm_num),
-      ENNReal.ofReal_pow (by positivity)]
-    exact hsecond
+  have hmass : ENNReal.ofReal pstar ≤ P (A₀ ∩ (A₁ ∩ ⋂ i < k, E i)) :=
+    box_piece_intersection_measure hP hc.le
+      (boxPieceEvent_measurable μ t h _ _ _ _ leftPairs)
+      (boxPieceEvent_measurable μ t h _ _ _ _ rightPairs)
+      (boxPieceEvent_isLowerSet μ t h _ _ _ _ leftPairs)
+      (boxPieceEvent_isLowerSet μ t h _ _ _ _ rightPairs)
+      (fun i _ => boxPieceEvent_measurable μ t h _ _ _ _ (middlePairs i))
+      (fun i _ => boxPieceEvent_isLowerSet μ t h _ _ _ _ (middlePairs i)) hqm hrm (fun i _ => hEm i)
   refine hmass.trans (measure_mono ?_)
   intro ω hω x y hx hy hxo hyo
   obtain ⟨π, hπ, hwπ, hcπ⟩ := hω.1 x (boxAnchor t h (cut 0)) ⟨hx, hxo, rfl⟩
@@ -392,33 +433,15 @@ theorem boxEvent_prob_of_useful_of_inputs
     stripEdgeSet_mono (hcutLower k) hcut_end.le (hσ d hd')
   obtain ⟨hpτ, hwpτ, hcpτ⟩ := box_append_walk μ t h ω hπ' hτ hwπ hwτ hcπ hcτ
   obtain ⟨hpτσ, hwpτσ, hcpτσ⟩ := box_append_walk μ t h ω hpτ hσ' hwpτ hwσ hcpτ hcσ
-  have hratio : Real.sqrt ((l : ℝ) / s) ≤ 3 * (m : ℝ) := by
-    apply Real.sqrt_le_iff.mpr
-    refine ⟨by positivity, (div_le_iff₀ (by positivity)).mpr ?_⟩
-    have hh : (l : ℝ) ≤ 8 * ((m : ℝ) * m * s) := by exact_mod_cast hls
-    calc
-      _ ≤ _ := hh
-      _ ≤ _ := by nlinarith only [show 0 ≤ (m : ℝ) * m * s by positivity]
-  have hsave : (2 * K + B + 1) * scaleR μ l t ≤ (k : ℝ) * (c * scaleR μ s t) := by
-    have hQl : scaleR μ l t ≤ (3 * (m : ℝ)) * scaleR μ s t :=
-      ((growth t ht s l hsR (by exact_mod_cast hsl)).2.1).trans
-        (mul_le_mul_of_nonneg_right hratio (hQ s hs₁).le)
-    have hm₀ : 0 ≤ (m : ℝ) := by positivity
-    have hpre := mul_le_mul_of_nonneg_right hmC (mul_nonneg hm₀ (hQ s hs₁).le)
-    have hK : 0 ≤ 2 * K + B + 1 := by
-      have hv₀ := zero_lt_one.trans_le hv
-      dsimp [K]
-      positivity
-    have hb := mul_le_mul_of_nonneg_left hQl hK
-    simp only [k, Nat.cast_mul]
-    nlinarith only [hb, hpre]
+  have hsave : (2 * K + B + 1) * scaleR μ l t ≤ (k : ℝ) * (c * scaleR μ s t) :=
+    box_middle_cost_saving (by omega) hls (hQ s hs₁).le
+      (by have := zero_lt_one.trans_le hv; dsimp [K]; positivity)
+      (growth t ht s l hsR (by exact_mod_cast hsl)).2.1 hmC
   have hendCost (n : ℕ) (hn : 1 ≤ n) (hnl : n ≤ 3 * l) :
       (v + 1) * scaleR μ n t ≤ K * scaleR μ l t := by
     rw [mul_assoc]
     exact mul_le_mul_of_nonneg_left (upper n l hn hl₁ hnl) (by linarith only [hv])
-  have hqCost := hendCost q hq₁ hql'
-  have hrCost := hendCost r hr₁ hrl'
   refine ⟨(π.append τ).append σ, trivial, hpτσ, hwpτσ, ?_⟩
-  exact hcpτσ.trans (by linarith only [hsave, hqCost, hrCost])
+  exact hcpτσ.trans (by linarith only [hsave, hendCost q hq₁ hql', hendCost r hr₁ hrl'])
 
 end FPPCurvature

@@ -94,7 +94,7 @@ theorem mu_integral_cellFn (f : 𝓢(ℝ, ℂ)) {μ : ℝ} (hμ : 0 < μ) (p q �
     refine hp.norm.mono' ?_ (Filter.Eventually.of_forall fun w => ?_)
     · refine Continuous.aestronglyMeasurable ?_
       refine ((𝓕 f).continuous.comp continuous_snd).mul (Continuous.mul ?_ ?_)
-      · exact (continuous_subtype_val.comp Real.continuous_fourierChar).comp
+      · exact (continuous_subtypeVal.comp Real.continuous_fourierChar).comp
           (continuous_snd.mul (continuous_const.mul
             ((continuous_fst.comp continuous_fst).inner (continuous_snd.comp continuous_fst))))
       · exact ((contDiff_cellIntegrand p q ξ η 0).continuous.congr (fun z => by

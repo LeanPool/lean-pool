@@ -91,6 +91,36 @@ private theorem chainParameter_injective {ι : ℝ → S} {t : ℕ → ℝ} {m :
   · exact heq'
   · exact absurd heq (chain_mono hlt hgt hk).ne'
 
+omit [T2Space S] in
+private theorem exists_cut_lines_aux (N : Set S) (𝓔 : Set (Set S))
+    (hdisj : ∀ L ∈ 𝓔, ∀ L' ∈ 𝓔, L ≠ L' → L ∩ L' ⊆ N) (V : Set S) (E : Set (Set S))
+    (W : ℕ → List Letter) (f : ℕ × ℂ → S) (A : Set S → ↑unitInterval → S) (lab : Set S → ℕ)
+    (hw : WordEdges W f V E A lab) (L : Set S) (hL : L ∈ 𝓔) (Q : Set S) (hQ : Q ⊆ L \ N) (u v : S)
+    (hl : IsLineWithEnds L u v) (hi : L ∩ N = {u, v}) (ι : ℝ → S) (m : ℕ) (t : ℕ → ℝ)
+    (ss : ℕ → Set S) (ε : ℕ → Bool) (himg : ι '' Icc 0 1 = L)
+    (hch : ∀ p < m, ss p ∈ E ∧ ι '' Icc (t p) (t (p + 1)) = ss p ∧ ∀ (τ : Bool), extI (A (ss p)) (eo
+      τ) = ι (t (chainAt ε p τ))) (hun : ⋃₀ (ss '' Iio m) = L) (hτI : ∀ k ≤ m, t k ∈ Icc 0 1)
+    (hssL : ∀ p < m, ss p ⊆ L) (hoffN : ∀ (k : ℕ), 0 < k → k < m → ι (t k) ∉ N) (p : ℕ) (τ : Bool)
+    (k : ℕ) (hk : chainAt ε p τ = k) (hkm : k ≤ m) (hk0 : 0 < k) (hkm' : k < m) :
+    let D : Set (Set S) := {e | e ∈ E ∧ ∃ L ∈ 𝓔, e ⊆ L}
+    ∀ e'' ∈ D, ∀ (τ'' : Bool), extI (A e'') (eo τ'') = ι (t (chainAt ε p τ)) → ∃ q < m, e'' = ss q
+      := by
+  classical
+  intro D
+  rw [hk]
+  rintro e'' ⟨he''E, L'', hL'', heL⟩ τ'' hend
+  have hwL : ι (t k) ∈ L := himg ▸ mem_image_of_mem ι (hτI k hkm)
+  have hwe : ι (t k) ∈ e'' := hend ▸ hw.extI_mem he''E _
+  obtain rfl : L'' = L := by
+    by_contra hne
+    exact hoffN k hk0 hkm' (hdisj L hL L'' hL'' (Ne.symm hne) ⟨hwL, heL hwe⟩)
+  have hmidm : extI (A e'') (1 / 2) ∈ L'' := heL (hw.extI_mem he''E _)
+  obtain ⟨_, ⟨q, hq, rfl⟩, hxq⟩ := hun.symm ▸ hmidm
+  refine ⟨q, hq, ?_⟩
+  by_contra hne
+  exact hw.extI_notMem he''E (show (1 / 2 : ℝ) ∈ Ioo (0 : ℝ) 1 by norm_num)
+    (hw.graph.disj e'' he''E (ss q) (hch q hq).1 hne ⟨hw.extI_mem he''E _, hxq⟩)
+
 /-- **Cutting along lines.** The lines `𝓔` meet each other and the boundary only in the finite set
 `N`. The
 map `ψ` is one to one off the lines and has finite fibres, and the lift of the lines lies in the
@@ -282,19 +312,8 @@ theorem exists_cut_lines (hS : IsSurface S) [ConnectedSpace S] {N : Set S} {𝓔
         intro hb'
         have hmemL : ι (t k) ∈ L := himg ▸ mem_image_of_mem ι (hτI k hkm)
         exact hoffN k hk0 hkm' (hbd L hL ⟨hmemL, hb'⟩)
-      · rw [hk]
-        rintro e'' ⟨he''E, L'', hL'', heL⟩ τ'' hend
-        have hwL : ι (t k) ∈ L := himg ▸ mem_image_of_mem ι (hτI k hkm)
-        have hwe : ι (t k) ∈ e'' := hend ▸ hw.extI_mem he''E _
-        obtain rfl : L'' = L := by
-          by_contra hne
-          exact hoffN k hk0 hkm' (hdisj L hL L'' hL'' (Ne.symm hne) ⟨hwL, heL hwe⟩)
-        have hmidm : extI (A e'') (1 / 2) ∈ L'' := heL (hw.extI_mem he''E _)
-        obtain ⟨_, ⟨q, hq, rfl⟩, hxq⟩ := hun.symm ▸ hmidm
-        refine ⟨q, hq, ?_⟩
-        by_contra hne
-        exact hw.extI_notMem he''E (show (1 / 2 : ℝ) ∈ Ioo (0 : ℝ) 1 by norm_num)
-          (hw.graph.disj e'' he''E (ss q) (hch q hq).1 hne ⟨hw.extI_mem he''E _, hxq⟩)
+      · exact exists_cut_lines_aux N 𝓔 hdisj V E W f A lab hw L hL Q hQ u v hl hi ι m t ss ε himg
+          hch hun hτI hssL hoffN p τ k hk hkm hk0 hkm'
   obtain ⟨X, X', hX⟩ := chain_fold (ψ := ψ) (ι := ι') (t := T)
     (ss := fun p ↦ ι' '' Icc (T p) (T (p + 1))) hlt' hT0 (fun _ _ ↦ rfl) hlift' hm le_rfl hι'inj
   refine ⟨ι' '' Icc 0 (T m), ?_, ?_, _, _, X, X', hX⟩

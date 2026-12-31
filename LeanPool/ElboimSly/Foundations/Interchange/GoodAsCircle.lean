@@ -35,7 +35,7 @@ noncomputable def circleRep (β : ℝ) [Fact (0 < β)] (a : ℝ) (θ : AddCircle
   (AddCircle.measurableEquivIoc β a θ : ℝ)
 
 theorem measurable_circleRep (a : ℝ) : Measurable (circleRep β a) :=
-  measurable_subtype_coe.comp (AddCircle.measurableEquivIoc β a).measurable
+  measurable_subtypeVal.comp (AddCircle.measurableEquivIoc β a).measurable
 
 theorem circleRep_coe {a x : ℝ} (hx : x ∈ Set.Ioc a (a + β)) : circleRep β a (x : AddCircle
   β) = x :=

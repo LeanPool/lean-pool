@@ -507,18 +507,12 @@ theorem integral_weak_hessian_flux_eq_trace_derivative {n : ℕ}
             IsCompact S →
               MemLp (fun x => T x k i j) 2
                 ((volume : Measure (EuclideanSpace ℝ (Fin n))).restrict S))
-    (hInv :
-      ∀ k i j : Fin n,
-        HasWeakDerivAlong (fun x => (hessianMatrix u x)⁻¹ i j)
-            (fun x =>
+    (hInv : ∀ k i j : Fin n, HasWeakDerivAlong (fun x => (hessianMatrix u x)⁻¹ i j) (fun x =>
               -(((hessianMatrix u x)⁻¹ * (Matrix.of fun a b => T x k a b) *
                     (hessianMatrix u x)⁻¹)
                   i j))
             (EuclideanSpace.basisFun (Fin n) ℝ k) ∧
-          (∀ S : Set (EuclideanSpace ℝ (Fin n)),
-              IsCompact S →
-                MemLp
-                  (fun x =>
+          (∀ S : Set (EuclideanSpace ℝ (Fin n)), IsCompact S → MemLp (fun x =>
                     -(((hessianMatrix u x)⁻¹ * (Matrix.of fun a b => T x k a b) *
                           (hessianMatrix u x)⁻¹)
                         i j))
@@ -543,17 +537,11 @@ theorem integral_weak_hessian_flux_eq_trace_derivative {n : ℕ}
     let C := fun x i j =>
       Q x i j - (∑ a : Fin n, ∑ b : Fin n, T x i a b * D x j b a) +
         ∑ b : Fin n, T x b i j * (∑ a : Fin n, D x a b a)
-    ∀ i j : Fin n,
-      (∀ a : Fin n,
-          ∀ S : Set (EuclideanSpace ℝ (Fin n)),
-            IsCompact S →
+    ∀ i j : Fin n, (∀ a : Fin n, ∀ S : Set (EuclideanSpace ℝ (Fin n)), IsCompact S →
               MemLp (fun x => J x i j a) 2
                 ((volume : Measure (EuclideanSpace ℝ (Fin n))).restrict S)) ∧
         LocallyIntegrable (fun x => C x i j) (volume : Measure (EuclideanSpace ℝ (Fin n))) ∧
-          ∀ ψ : EuclideanSpace ℝ (Fin n) → ℝ,
-            ContDiff ℝ 1 ψ →
-              HasCompactSupport ψ →
-                (∫ x,
+          ∀ ψ : EuclideanSpace ℝ (Fin n) → ℝ, ContDiff ℝ 1 ψ → HasCompactSupport ψ → (∫ x,
                     ∑ a : Fin n,
                       J x i j a *
                         fderiv ℝ ψ x

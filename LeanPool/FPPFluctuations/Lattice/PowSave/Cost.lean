@@ -110,7 +110,7 @@ theorem powSave_cost_le_edgeExcess {m : ℕ} {u v : Vertex 1}
   let w (j : ℕ) := powEdgeExcess move m ω ρ (p.getVert j) (p.getVert (j + 1))
   have hEdge (i : Fin p.darts.length) :
       w i = ENNReal.ofReal ((ρ' (dartEdge p i) : ℝ) - ω (dartEdge p i)) := by
-    have he : (dartEdge p i).1 = Sym2.mk (p.getVert i) (p.getVert (i + 1)) := by
+    have he : (dartEdge p i).val = Sym2.mk (p.getVert i) (p.getVert (i + 1)) := by
       change p.darts[i.val].edge = _
       rw [Walk.darts_getElem_eq_getVert]
       rfl

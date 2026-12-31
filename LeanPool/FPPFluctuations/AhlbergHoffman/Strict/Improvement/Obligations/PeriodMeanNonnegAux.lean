@@ -53,9 +53,10 @@ theorem ae_cutPotential_covariance (h : Plane →L[ℝ] ℝ) (R : AdmissibleRoad
   let := U.sampleMeasurable
   filter_upwards [R.covariance] with q hq
   obtain ⟨k, hv, hc⟩ := hq 1 z (by simpa only [Int.cast_one] using hz)
-  have hv' : ∀ j : ℤ, (R.rule q).1.1 (j + k) = (R.rule (Roads.inputShift U z q)).1.1 j + z := by
+  have hv' : ∀ j : ℤ, (R.rule q).val.1 (j + k) = (R.rule (Roads.inputShift U z q)).val.1 j + z := by
     simpa only [Roads.inputShift, Roads.privateShift, Shape.shift_apply] using hv
-  have hc' : ∀ t : ℝ, (R.rule q).1.2 (t + k) = (R.rule (Roads.inputShift U z q)).1.2 t + (1 : ℤ) :=
+  have hc' : ∀ t : ℝ, (R.rule q).val.2 (t + k) = (R.rule (Roads.inputShift U z q)).val.2 t +
+      (1 : ℤ) :=
     by
     simpa only [Roads.inputShift, Roads.privateShift, Shape.shift_apply] using hc
   have hcut := Roads.cutParameter_translate (p := R.rule q) (q := R.rule (Roads.inputShift U z q))

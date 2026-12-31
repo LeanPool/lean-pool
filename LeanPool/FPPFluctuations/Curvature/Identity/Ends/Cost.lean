@@ -102,7 +102,7 @@ theorem ends_measure_no_connection_le (F : Measure ℝ≥0) [IsProbabilityMeasur
           ENNReal.ofReal (C * Real.exp (-(c * V ^ θ))) + ENNReal.ofReal (D * Real.exp (-(d * V)))
             := by
   obtain ⟨D, d, hD, hd, hpath⟩ := measure_walkCost_gt_le F hU.exp_moment
-  let N := μ.1 (pt2 0 1)
+  let N := μ.val (pt2 0 1)
   have hN : 0 ≤ N := apply_nonneg _ _
   have hg : 0 ≤ slopeCost μ 0 := apply_nonneg _ _
   let M := 2 + (6 * D + slopeCost μ 0 + 3 * N + 1) / r

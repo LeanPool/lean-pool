@@ -69,7 +69,7 @@ theorem arch_words {B : Type} (f : B → K) (cost : B → ℝ)
         hd, Finset.sum_mul, hT]
     _ ≤ ∏ _i : Fin n, ∑' b, F v b := sum_pi_le _ (fun _ => nn) (fun _ => hs v) he _
     _ ≤ exp (n * C) := by
-      rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, exp_nat_mul]
+      rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, exp_natCast_mul]
       exact pow_le_pow_left₀ (tsum_nonneg nn)
         ((hC (Set.mem_range_self v)).trans ((le_add_of_nonneg_right zero_le_one).trans
           (add_one_le_exp C))) _

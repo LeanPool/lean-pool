@@ -111,7 +111,8 @@ theorem copyInput_worldShift (π : RoadPair P g n) (c : RoadCopy Λ) (z : ℤ ×
 /-- The weights of the edges traversed by a walk are all that its excess reads. -/
 theorem forwardExcess_congr_weights (h : Plane →L[ℝ] ℝ) (n : ℕ+) {ω ω' : Config}
     (p : ParametrizedWalk)
-    (hω : ∀ k : ℤ, ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ = ω' ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩)
+    (hω : ∀ k : ℤ, ω ⟨s(p.val.1 k, p.val.1 (k + 1)),
+        p.property.1 k⟩ = ω' ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩)
     (a b : ℝ) :
     forwardExcess h n ω p a b = forwardExcess h n ω' p a b := by
   unfold forwardExcess fractionalOccurrenceCost
@@ -119,7 +120,7 @@ theorem forwardExcess_congr_weights (h : Plane →L[ℝ] ℝ) (n : ℕ+) {ω ω'
 
 /-- The walk point of a reindexed and translated walk. -/
 theorem walkPoint_reindex {p q : ParametrizedWalk} (k : ℤ) (z : ℤ × ℤ)
-    (hv : ∀ m : ℤ, p.1.1 (m + k) = q.1.1 m + z) (u : ℝ) :
+    (hv : ∀ m : ℤ, p.val.1 (m + k) = q.val.1 m + z) (u : ℝ) :
     walkPoint p (u + k) = walkPoint q u + toPlane z := by
   have hf : u + (k : ℝ) - ((⌊u⌋ + k : ℤ) : ℝ) = u - (⌊u⌋ : ℤ) := by
     push_cast
@@ -132,7 +133,7 @@ theorem walkPoint_reindex {p q : ParametrizedWalk} (k : ℤ) (z : ℤ × ℤ)
 translated environment.
 -/
 theorem forwardExcess_reindex (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config) {p q : ParametrizedWalk}
-    (k : ℤ) (z : ℤ × ℤ) (hv : ∀ m : ℤ, p.1.1 (m + k) = q.1.1 m + z) (a b : ℝ) :
+    (k : ℤ) (z : ℤ × ℤ) (hv : ∀ m : ℤ, p.val.1 (m + k) = q.val.1 m + z) (a b : ℝ) :
     forwardExcess h n ω p (a + k) (b + k) = forwardExcess h n (ω ∘ ⇑(Bridge.edgeShift z)) q a b :=
     by
   have hw : walkPoint p (b + k) - walkPoint p (a + k) = walkPoint q b - walkPoint q a := by
@@ -160,11 +161,12 @@ theorem forwardExcess_reindex (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config)
   rw [hov]
   congr 1
   have h1 := hv m
-  have h2 : p.1.1 (m + k + 1) = q.1.1 (m + 1) + z := by
+  have h2 : p.val.1 (m + k + 1) = q.val.1 (m + 1) + z := by
     rw [show m + k + 1 = (m + 1) + k by omega, hv]
-  have hedge : (⟨s(p.1.1 (addRightEmbedding k m), p.1.1 (addRightEmbedding k m + 1)), p.2.1 _⟩ :
+  have hedge : (⟨s(p.val.1 (addRightEmbedding k m), p.val.1 (addRightEmbedding k m + 1)),
+      p.property.1 _⟩ :
   Edge) =
-      Bridge.edgeShift z ⟨s(q.1.1 m, q.1.1 (m + 1)), q.2.1 m⟩ := by
+      Bridge.edgeShift z ⟨s(q.val.1 m, q.val.1 (m + 1)), q.property.1 m⟩ := by
     refine Subtype.ext ?_
     rw [Bridge.coe_edgeShift]
     simp only [addRightEmbedding_apply, h1, h2, Sym2.map_mk]
@@ -175,7 +177,7 @@ occurrence coordinate to
 the translated environment. -/
 theorem occurrencePotential_reindex (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config) {p q :
 ParametrizedWalk}
-    (k : ℤ) (z : ℤ × ℤ) (hv : ∀ m : ℤ, p.1.1 (m + k) = q.1.1 m + z) (u : ℝ) :
+    (k : ℤ) (z : ℤ × ℤ) (hv : ∀ m : ℤ, p.val.1 (m + k) = q.val.1 m + z) (u : ℝ) :
     occurrencePotential h n ω p (u + k) =
       occurrencePotential h n (ω ∘ ⇑(Bridge.edgeShift z)) q u := by
   have hf : u + (k : ℝ) - ((⌊u⌋ + k : ℤ) : ℝ) = u - (⌊u⌋ : ℤ) := by
@@ -187,7 +189,7 @@ ParametrizedWalk}
 
 /-- The defect of a reindexed walk is the defect in the translated environment. -/
 theorem occurrenceDefect_reindex (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config) {p q : ParametrizedWalk}
-    (k : ℤ) (z : ℤ × ℤ) (hv : ∀ m : ℤ, p.1.1 (m + k) = q.1.1 m + z) (a b : ℝ) :
+    (k : ℤ) (z : ℤ × ℤ) (hv : ∀ m : ℤ, p.val.1 (m + k) = q.val.1 m + z) (a b : ℝ) :
     occurrenceDefect h n ω p (a + k) (b + k) =
       occurrenceDefect h n (ω ∘ ⇑(Bridge.edgeShift z)) q a b := by
   unfold occurrenceDefect

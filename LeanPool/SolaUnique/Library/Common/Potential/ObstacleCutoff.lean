@@ -204,7 +204,7 @@ theorem cut_jet {n : ℕ} {B D : TopologicalSpace.Opens (Fin n → ℝ)} {p : �
     funext i
     exact hx i
   have hwg : HasWeakGradient D v V := by
-    have h0 : HasWeakGradient ⊤ (⇑(Z z1).value) (fun x i => (Z z1).grad x i) := (Z z1).2
+    have h0 : HasWeakGradient ⊤ (⇑(Z z1).value) (fun x i => (Z z1).grad x i) := (Z z1).property
     have h1 := PLaplace.hasWeakGradient_mono h0 (U := D) (fun x _ => by simp)
     exact PLaplace.hasWeakGradient_congr_ae_coord h1 (ae_restrict_of_ae hv_ae) hV_ae
   exact ⟨fun V' _ _ => hZvL.restrict _, fun V' _ hV'D => hVL.mono_measure

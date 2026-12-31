@@ -178,7 +178,7 @@ theorem subset_logarithmicReinhardtHull : U ⊆ logarithmicReinhardtHull U :=
 /-- The logarithmic Reinhardt hull has coordinate rotation symmetry. -/
 theorem isReinhardt_logarithmicReinhardtHull : IsReinhardt (logarithmicReinhardtHull U) := by
   intro z hz w hw
-  have he : (fun i => ‖w i‖₊) = (fun i => ‖z i‖₊) := funext fun i => Subtype.ext (hw i)
+  have he : (fun i => ‖w i‖₊) = (fun i => ‖z i‖₊) := funext fun i => NNReal.eq (hw i)
   change (fun i => ‖w i‖₊) ∈ geometricConvexHull (modulusTrace U)
   rw [he]
   exact hz

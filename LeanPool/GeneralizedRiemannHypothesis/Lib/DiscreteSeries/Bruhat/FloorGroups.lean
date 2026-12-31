@@ -37,7 +37,7 @@ attribute [simp] floorOf.eq_1 floorOf.eq_2 floorOf.eq_3 floorOf.eq_4 oppositeInd
   oppositeIndex.eq_2 oppositeIndex.eq_3
 
 /-- For b ≤ ϱ and an isometry g, the vector g⁻¹f_{b+1}, where f = (e₁, …, e_ϱ, z) is the frame. -/
-def orbitPoint b (g : T.G) := g⁻¹.1.1 *ᵥ Pi.single (𝔰.besselFrame b) 1
+def orbitPoint b (g : T.G) := g⁻¹.val.val *ᵥ Pi.single (𝔰.besselFrame b) 1
 
 @[grind .] lemma floorOf_level_cases : ∀ i : 𝔰.BesselIndex, (floorOf i = level i ∨
   level i + floorOf i = 2 * 𝔰.ϱ) ∧ floorOf i < 𝔰.ϱ ∨
@@ -89,7 +89,7 @@ def weylElem (p : ℕ → Aˣ) : T.G := weylOn (· < l) (p ·)
 vectors; it is 1 if l ≥ ϱ or c is not a unit. -/
 def floorWeyl c := (weylOn (· = l) fun _ ↦ c : T.G)
 
-@[simp↓] lemma inverse_star_unit (u : Aˣ) : (star ↑u)⁻¹ʳ = star u⁻¹.1 := by aesop
+@[simp↓] lemma inverse_star_unit (u : Aˣ) : (star ↑u)⁻¹ʳ = star u⁻¹.val := by aesop
 
 attribute [local simp] weylOn weylElem floorWeyl level frameGram Matrix.mul_apply funext_iff
 
@@ -115,25 +115,25 @@ export Shape.Form (GT unipotentBelow unitriGroup)
 variable {l} {g s σ τ : T.G} {b : Fin 𝔰.n} {e v : 𝔰.BesselIndex → A} {P : ℕ → Prop} {p : ℕ → Aˣ}
   {j : ℕ}
 
-lemma mem_floorGroup : g ∈ GT l ↔ ∀ i j, floorOf j < l → g.1 i j = (1 : Matrix ..) i j := .rfl
+lemma mem_floorGroup : g ∈ GT l ↔ ∀ i j, floorOf j < l → g.val i j = (1 : Matrix ..) i j := .rfl
 
 lemma floorGroup_apply (h : g ∈ GT l) i j (e : floorOf i < l ∧ floorOf i < 𝔰.ϱ ∨ floorOf j < l) :
-  g.1 i j = (1 : Matrix ..)
+  g.val i j = (1 : Matrix ..)
   i j := e.elim (by simpa [mem_floorGroup.1 h, oppositeIndex_spec, ·,
-  apply_ite] using congrFun₂ g.2 (oppositeIndex i) j) (h i j)
+  apply_ite] using congrFun₂ g.property (oppositeIndex i) j) (h i j)
 
 lemma mem_unipotentBelow : g ∈ unipotentBelow l ↔ ∀ i j, ite (floorOf j < l) (level j) 𝔰.ϱ ≤
-  ite (floorOf i < l) (level i) 𝔰.ϱ → g.1 i j = (1 : Matrix ..) i j := .rfl
+  ite (floorOf i < l) (level i) 𝔰.ϱ → g.val i j = (1 : Matrix ..) i j := .rfl
 
 lemma mem_unitriGroup : g ∈ unitriGroup l ↔ ∀ i j, level j ≤ level i → floorOf j ⊔ level j < l ∨
-  𝔰.n < l → g.1 i j = (1 : Matrix ..) i j := forall₂_congr (by simp)
+  𝔰.n < l → g.val i j = (1 : Matrix ..) i j := forall₂_congr (by simp)
 
 lemma floorOf_besselFrame : floorOf (𝔰.besselFrame b) = b := b.lastCases (by simp) (by simp)
 
 attribute [grind .] mem_floorGroup mem_unipotentBelow mem_unitriGroup floorOf_besselFrame
   level_besselFrame floorGroup_apply
 
-attribute [local grind .] mem_besselU one_apply_ne mem_inf oppositeIndex_spec IsConcreteLE.le_iff
+attribute [local grind .] mem_besselU one_apply_ne mem_inf oppositeIndex_spec le_iff_mem_imp_mem
   floorUnipotent Antitone
 
 lemma orbitPoint_eq_iff : orbitPoint b g = e ↔ g *ᵥ e = Pi.single (𝔰.besselFrame b) 1 :=
@@ -178,18 +178,19 @@ lemma eq_one_of_mem_floorGroup_inf (k : g ∈ GT l ⊓ unipotentBelow j) (h : j 
   g = 1 := by ext;push_cast;grind
 
 lemma floorUnipotent_superdiag_eq_zero (a : Fin _) : s ∈ floorUnipotent l → l ≠ a →
-  s.1 (𝔰.besselFrame a.castSucc) (𝔰.besselFrame a.succ) = 0 := by grind
+  s.val (𝔰.besselFrame a.castSucc) (𝔰.besselFrame a.succ) = 0 := by grind
 
 lemma conj_mem_unipotentBelow (h : σ ∈ GT l) : g ∈ unipotentBelow l →
-  σ * g * σ⁻¹ ∈ unipotentBelow l := conj_mem_unitriangular (d := σ⁻¹.1) fun _ ↦ by grind [inv_mem h]
+  σ * g * σ⁻¹ ∈ unipotentBelow l := conj_mem_unitriangular (d := σ⁻¹.val) fun _ ↦ by
+      grind [inv_mem h]
 
 lemma conj_mem_floorUnipotent (h : g ∈ floorUnipotent l) σ (k : σ ∈ GT (l + 1)) :
   σ * g * σ⁻¹ ∈ floorUnipotent l :=
   by simp_all [floorUnipotent, conj_mem_unipotentBelow, mul_mem, floorGroup_anti l.le_succ k]
 
 lemma superdiag_conj_eq (hn : g ∈ unipotentBelow l) (hs : s ∈ GT (l + 1)) :
-    (s * g * s⁻¹).1 (𝔰.besselFrame a.castSucc) (𝔰.besselFrame a.succ) =
-  g.1 (𝔰.besselFrame a.castSucc) (𝔰.besselFrame a.succ) := by
+    (s * g * s⁻¹).val (𝔰.besselFrame a.castSucc) (𝔰.besselFrame a.succ) =
+  g.val (𝔰.besselFrame a.castSucc) (𝔰.besselFrame a.succ) := by
   by_cases ha : a < l
   · have row (k : 𝔰.BesselIndex) : s.val (𝔰.besselFrame a.castSucc) k =
         (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) (𝔰.besselFrame a.castSucc) k :=
@@ -231,7 +232,8 @@ lemma inclMatrix_val_mulVec u (i : 𝔰.BesselIndex) : (inclMatrix A Subtype.val
 end
 
 lemma inclMatrix_mulVec_floor_block (hl : l ≤ 𝔰.ϱ) (h : s ∈ GT l) u : inclMatrix A (↑) *ᵥ
-  s.1.1.toSquareBlockProp (l ≤ floorOf ·) *ᵥ u = s.1.1 *ᵥ inclMatrix A (↑) *ᵥ u := by
+  s.val.val.toBlock (l ≤ floorOf ·) (l ≤ floorOf ·) *ᵥ u =
+    s.val.val *ᵥ inclMatrix A (↑) *ᵥ u := by
   rw [mulVec_mulVec, mulVec_mulVec, mul_inclMatrix]
   congr 1
   ext i j
@@ -245,7 +247,7 @@ lemma inclMatrix_mulVec_floor_block (hl : l ≤ 𝔰.ϱ) (h : s ∈ GT l) u : in
 /-- For 0 ≤ b ≤ ϱ, σ in H_b and s in Q_{b+1}, the vector σf_{b+1} has coordinate zero at e_a and
 e*_a for a ≤ b, and the coordinate of σs f_{b+1} at every other basis vector. -/
 lemma floorGroup_apply_besselFrame (h : σ ∈ GT b) (k : s ∈ unitriGroup (b + 1)) i :
-  σ.1 i (𝔰.besselFrame b) = ite (floorOf i < b) 0 ((σ * s).1 i (𝔰.besselFrame
+  σ.val i (𝔰.besselFrame b) = ite (floorOf i < b) 0 ((σ * s).val i (𝔰.besselFrame
   b)) := by
   split_ifs with hi
   · rw [floorGroup_apply h _ _ (.inl ⟨hi, by grind⟩), one_apply_ne (by grind)]
@@ -323,7 +325,7 @@ lemma commute_weylOn {p} (h : ∀ a, P a → a < l) (hs : s ∈ GT l) : Commute 
 @[simp] lemma weylElem_zero : (weylElem 0 p : T.G) = 1 := by aesop
 
 lemma weylElem_succ : (weylElem (l + 1) p : T.G) =
-  floorWeyl l (p l).1 * weylElem l p := by ext; simp; grind
+  floorWeyl l (p l).val * weylElem l p := by ext; simp; grind
 
 @[simp] lemma weylElem_update c : (weylElem l (Function.update p l c) : T.G) =
   weylElem l p := by ext; simp; grind
@@ -339,11 +341,11 @@ lemma weylElem_mul_left_comm (h : s ∈ GT l) : weylElem l p * (s * g) = s * (we
 /-- Let the form h with Gram matrix `T.splitGram` be hermitian and invertible. For isometries σ, τ
 and 0 ≤ b ≤ ϱ, the diagonal entry of Z(στ⁻¹) at the frame vector f_{b+1} is h(σ⁻¹f_{b+1},
 τ⁻¹f_{b+1}). -/
-lemma frameGram_eq_form_orbitPoint : T.frameGram (σ * τ⁻¹).1 b b =
+lemma frameGram_eq_form_orbitPoint : T.frameGram (σ * τ⁻¹).val b b =
   star (orbitPoint b σ) ⬝ᵥ T.splitGram *ᵥ orbitPoint b τ := by
   rw [← U.form_mulVec_mulVec, orbitPoint_eq_iff.1 rfl, orbitPoint]; simp [↓mulVec_mulVec, mul_assoc]
 
-lemma frameGram_floorWeyl (c : Aˣ) : T.frameGram (floorWeyl a c : T.G).1 a.castSucc a.castSucc =
+lemma frameGram_floorWeyl (c : Aˣ) : T.frameGram (floorWeyl a c : T.G).val a.castSucc a.castSucc =
   c := by simp
 
 lemma level_le_or_exists_dual (k : 𝔰.BesselIndex) : level k ≤ 𝔰.ϱ ∨ ∃ b, k = eStar b ∧ floorOf k =
@@ -356,12 +358,12 @@ lemma unipotentBelow_mulVec_apply (hν : g ∈ unipotentBelow j) (hv : ∀ b : F
 /-- For s in Q_j and a < j (hyperbolic pairs indexed from 0), the row of s at e*_a equals that
 of the identity matrix in every column other than those of the e*_b with b < a. -/
 lemma unitriGroup_dual_row (hs : s ∈ unitriGroup j) (ha : a < j) k : (∀ b < a, k ≠ eStar b) →
-    s.1 (eStar a) k = (1 : Matrix 𝔰.BesselIndex ..) (eStar a) k := by
+    s.val (eStar a) k = (1 : Matrix 𝔰.BesselIndex ..) (eStar a) k := by
   obtain _ := (mem_unitriGroup.1 (inv_mem hs) · (inl a)), congr($(U.form_mul_inv_eq s⁻¹) (inl a))
   simp_all [sum_sum_type]; grind [star_zero, star_one]
 
 lemma unitriGroup_mulVec_dual (hs : s ∈ unitriGroup j) (ha : a < j) (h : ∀ b < a, v (eStar b) = 0) :
-  (s.1.1 *ᵥ v) (eStar a) =
+  (s.val.val *ᵥ v) (eStar a) =
   v (eStar a) := congr($(one_mulVec v) _) ▸ sum_congr _ _ (by grind [unitriGroup_dual_row])
 
 end

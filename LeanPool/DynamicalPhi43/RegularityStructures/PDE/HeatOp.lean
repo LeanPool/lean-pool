@@ -127,12 +127,12 @@ theorem norm_heatOp_le (t : ℝ) (g : C(Torus3, E)) : ‖heatOp t g‖ ≤ ‖g�
 
 theorem heatOp_add (t : ℝ) (g h : C(Torus3, E)) : heatOp t (g + h) = heatOp t g + heatOp t h := by
   ext x
-  simp only [ContinuousMap.add_apply, heatOp_apply, smul_add]
+  simp only [add_apply, heatOp_apply, smul_add]
   exact integral_add (integrable_heatOp_integrand g t x) (integrable_heatOp_integrand h t x)
 
 theorem heatOp_smul (t c : ℝ) (g : C(Torus3, E)) : heatOp t (c • g) = c • heatOp t g := by
   ext x
-  simp only [ContinuousMap.smul_apply, heatOp_apply, smul_comm (gaussKernel 1 _) c]
+  simp only [smul_apply, heatOp_apply, smul_comm (gaussKernel 1 _) c]
   exact integral_smul c _
 
 theorem heatOp_neg (t : ℝ) (g : C(Torus3, E)) : heatOp t (-g) = -heatOp t g := by

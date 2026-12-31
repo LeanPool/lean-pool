@@ -35,7 +35,7 @@ variable {N : ℕ} {κ : Kappa} {noise : CanonicalNoise} {C : RenormalisationCon
   {Z Z' : Model (phi43RegularityStructure κ) parabolicSemigroup}
 
 theorem homogeneity_lt_gamma_ne_x0 {τ : Symbol} (h : homogeneity κ τ < gamma κ) : τ ≠ .x0 := by
-  have hk' : κ.1 < 1 / 16 := κ.2.2
+  have hk' : κ.val < 1 / 16 := κ.property.2
   rintro rfl
   simp only [homogeneity, gamma] at h
   linarith

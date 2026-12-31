@@ -133,14 +133,14 @@ theorem geomTailConst_gradRate_le (M : ABKModel d) :
 /-- The field indices `l ≥ k`, enumerated by the offset `l − k ∈ ℕ`. -/
 def upperScaleEquiv (k : ℤ) : ℕ ≃ {l : ℤ // k ≤ l} where
   toFun p := ⟨k + (p : ℤ), by omega⟩
-  invFun l := (l.1 - k).toNat
+  invFun l := (l.val - k).toNat
   left_inv p := by
     change (k + (p : ℤ) - k).toNat = p
     omega
   right_inv l := by
     refine Subtype.ext ?_
-    change k + (((l.1 - k).toNat : ℕ) : ℤ) = l.1
-    have hl := l.2
+    change k + (((l.val - k).toNat : ℕ) : ℤ) = l.val
+    have hl := l.property
     omega
 
 /-- **The inner sum of `D₂(k)`**, formed in `ℝ≥0∞` exactly as the anchor
@@ -148,7 +148,7 @@ def upperScaleEquiv (k : ℤ) : ℕ ≃ {l : ℤ // k ≤ l} where
 def gradInnerE (M : ABKModel d) (k : ℤ) (omega : Cutoff.CutoffSample d) : ℝ≥0∞ :=
   ∑' l : {l : ℤ // k ≤ l},
     ENNReal.ofReal
-      (Real.rpow 3 ((2 - M.gamma) * (k : ℝ)) * shellW1InfGradNorm k (omega.1 l.1))
+      (Real.rpow 3 ((2 - M.gamma) * (k : ℝ)) * shellW1InfGradNorm k (omega.val l.val))
 
 /-- The real-valued inner sum; at the samples where the `ℝ≥0∞` sum diverges this
 is `0`, which only strengthens every upper-tail statement about it. -/
@@ -159,12 +159,12 @@ def gradInner (M : ABKModel d) (k : ℤ) (omega : Cutoff.CutoffSample d) : ℝ :
 the offset and the atom is the cross-scale gauge. -/
 theorem gradInnerE_eq_wsumE (M : ABKModel d) (k : ℤ) (omega : Cutoff.CutoffSample d) :
     gradInnerE M k omega =
-      wsumE (fun p (w : Cutoff.CutoffSample d) => shellW1InfGradNorm k (w.1 (k + (p : ℤ))))
+      wsumE (fun p (w : Cutoff.CutoffSample d) => shellW1InfGradNorm k (w.val (k + (p : ℤ))))
         (fun _ => Real.rpow 3 ((2 - M.gamma) * (k : ℝ))) omega := by
   rw [gradInnerE, ← (upperScaleEquiv k).tsum_eq
       (fun l : {l : ℤ // k ≤ l} =>
         ENNReal.ofReal
-          (Real.rpow 3 ((2 - M.gamma) * (k : ℝ)) * shellW1InfGradNorm k (omega.1 l.1))),
+          (Real.rpow 3 ((2 - M.gamma) * (k : ℝ)) * shellW1InfGradNorm k (omega.val l.val))),
     wsumE]
   rfl
 

@@ -754,8 +754,8 @@ private theorem unitEnds_mem {C : V → Finset V} (cs : ∀ v w, w ∈ C v → v
     (c : CoreContact C) (t : Bool) :
     unitEnds c (!t) ∈ C (unitEnds c t) := by
   cases t
-  · exact c.2
-  · exact cs _ _ c.2
+  · exact c.property
+  · exact cs _ _ c.property
 
 open scoped Classical in
 private theorem degree_core [Fintype V] (C : V → Finset V)
@@ -765,11 +765,11 @@ private theorem degree_core [Fintype V] (C : V → Finset V)
   have one (t : Bool) : (∑ c : CoreContact C, if unitEnds c t = v then (1 : ℝ) else 0) ≤
       (C v).card := by
     let f (c : {c : CoreContact C // unitEnds c t = v}) : C v :=
-      ⟨unitEnds c.val (!t), by simpa only [c.2] using unitEnds_mem cs c.val t⟩
+      ⟨unitEnds c.val (!t), by simpa only [c.property] using unitEnds_mem cs c.val t⟩
     have inj : Function.Injective f := by
       intro c d he
       have h₁ : unitEnds c.val (!t) = unitEnds d.val (!t) := congrArg Subtype.val he
-      have h₂ := c.2.trans d.2.symm
+      have h₂ := c.property.trans d.property.symm
       refine Subtype.ext (Subtype.ext ?_)
       cases t
       · exact Prod.ext h₂ h₁

@@ -98,10 +98,9 @@ theorem brownian_public_long_slice_local_modulus (b : ℝ) (hb : 0 < b) :
       := by
       have h := lastPassage_prefix_readout p (fun i => B i ω) ℓ extra A (A + v)
         (le_add_of_nonneg_right v.coe_nonneg)
-      have he : (⟨A + (v : ℝ) - A, sub_nonneg.mpr (le_add_of_nonneg_right v.coe_nonneg)⟩ : ℝ≥0) = v
-        := by
-        apply Subtype.ext
-        simp
+      have he : (⟨A + (v : ℝ) - A, sub_nonneg.mpr (le_add_of_nonneg_right v.coe_nonneg)⟩ : ℝ≥0) =
+          v :=
+        NNReal.eq (add_sub_cancel_left A (v : ℝ))
       rw [he] at h
       exact h
     dsimp [F] at hgood

@@ -159,7 +159,7 @@ theorem exists_blockQuadratic_coarseBlock_le_filling_rows [NeZero d] (hp : p.Pos
   have hW : IsOpenBoundedConvexDomain (adaptedCellTranslate p j y) :=
     isOpenBoundedConvexDomain_adaptedCellTranslate hp j y
   obtain ⟨lam, Lam, f, _, _, hfm, hfell, hae⟩ :=
-    exists_pointwise_elliptic_representative a.2 hW.isBoundedDomain.isBounded
+    exists_pointwise_elliptic_representative a.property hW.isBoundedDomain.isBounded
   have hW0 : volume (adaptedCellTranslate p j y) ≠ 0 :=
     volume_adaptedCellTranslate_ne_zero hp j y
   have hWtop : volume (adaptedCellTranslate p j y) ≠ ⊤ :=

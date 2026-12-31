@@ -61,7 +61,7 @@ private theorem upward_ray_hits_prism {K : Set E} (hK : IsCompact K)
       have hdist := Metric.mem_closedBall.mp (hball (hall t).1)
       change dist (p.1 + (t : ℝ) • v.1) p.1 ≤ R at hdist
       rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs] at hdist
-      have ht : 0 ≤ (t : ℝ) := t.2
+      have ht : 0 ≤ (t : ℝ) := t.val_nonneg
       rw [abs_of_nonneg ht] at hdist
       have heq : (t : ℝ) * ‖v.1‖ = R + 1 := div_mul_cancel₀ _ hn.ne'
       linarith
@@ -82,7 +82,7 @@ private theorem upward_ray_hits_prism {K : Set E} (hK : IsCompact K)
   · apply Or.inr
     refine ⟨hside.1,?_, hside.2⟩
     change a ≤ p.2 + (t : ℝ) * v.2
-    exact hp.2.1.trans (le_add_of_nonneg_right (mul_nonneg t.2 hvz))
+    exact hp.2.1.trans (le_add_of_nonneg_right (mul_nonneg t.val_nonneg hvz))
 
 /-- Every line hitting a closed prism hits the top face or lateral surface.
 The base need only be compact, and the result applies at zero height as well.

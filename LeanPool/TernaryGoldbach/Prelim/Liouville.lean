@@ -42,13 +42,13 @@ theorem isSquare_mul_of_coprime {m n : ℕ} (h : Nat.Coprime m n) (hm : m ≠ 0)
   constructor
   · intro p hp
     have e := hmn p hp
-    rw [Nat.factorization_mul hm hn, Finsupp.add_apply] at e
+    rw [Nat.factorization_mul hm hn, add_apply] at e
     rcases key p hp with h0 | h0
     · rw [h0]; exact ⟨0, rfl⟩
     · rw [h0, add_zero] at e; exact e
   · intro p hp
     have e := hmn p hp
-    rw [Nat.factorization_mul hm hn, Finsupp.add_apply] at e
+    rw [Nat.factorization_mul hm hn, add_apply] at e
     rcases key p hp with h0 | h0
     · rw [h0, zero_add] at e; exact e
     · rw [h0]; exact ⟨0, rfl⟩

@@ -251,43 +251,43 @@ theorem foldedUnfoldOld_incident_color {n : ℕ}
   rcases e with ⟨edge, hs, ht⟩
   rcases hinc with hsrc_inc | htgt_inc
   · have hsrcfold :
-        foldVertexMk (a := a) (b := b₁) (allArrowSource edge.1) =
+        foldVertexMk (a := a) (b := b₁) (allArrowSource edge.val) =
           foldVertexMk (a := a) (b := b₁)
             (unfoldOld (allArrowSource e₀)) := by
       calc
-        foldVertexMk (a := a) (b := b₁) (allArrowSource edge.1) =
+        foldVertexMk (a := a) (b := b₁) (allArrowSource edge.val) =
             foldEdgeSource e₁ edge := rfl
         _ = x := hs
         _ = foldVertexMk (a := a) (b := b₁)
             (unfoldOld (allArrowSource e₀)) := hsrc_inc
-    have hsrc : allArrowSource edge.1 =
+    have hsrc : allArrowSource edge.val =
         unfoldOld (allArrowSource e₀) := by
       exact foldVertexMk_eq_of_not_eq hsrcfold holda holdb
-    have hincold : unfoldOldIncident M.labeling e₀ edge.1 :=
+    have hincold : unfoldOldIncident M.labeling e₀ edge.val :=
       Or.inl hsrc
     change binarySumIndex (G := G) (H := H)
-        (unfoldEdgeLabel M.labeling e₀ edge.1.2.2.1) =
+        (unfoldEdgeLabel M.labeling e₀ edge.val.2.2.val) =
       unfoldEdgeColor M.labeling e₀
-    exact unfold_old_incident_color M.labeling e₀ edge.1 hincold
+    exact unfold_old_incident_color M.labeling e₀ edge.val hincold
   · have htgtfold :
-        foldVertexMk (a := a) (b := b₁) (allArrowTarget edge.1) =
+        foldVertexMk (a := a) (b := b₁) (allArrowTarget edge.val) =
           foldVertexMk (a := a) (b := b₁)
             (unfoldOld (allArrowSource e₀)) := by
       calc
-        foldVertexMk (a := a) (b := b₁) (allArrowTarget edge.1) =
+        foldVertexMk (a := a) (b := b₁) (allArrowTarget edge.val) =
             foldEdgeTarget e₁ edge := rfl
         _ = y := ht
         _ = foldVertexMk (a := a) (b := b₁)
             (unfoldOld (allArrowSource e₀)) := htgt_inc
-    have htgt : allArrowTarget edge.1 =
+    have htgt : allArrowTarget edge.val =
         unfoldOld (allArrowSource e₀) := by
       exact foldVertexMk_eq_of_not_eq htgtfold holda holdb
-    have hincold : unfoldOldIncident M.labeling e₀ edge.1 :=
+    have hincold : unfoldOldIncident M.labeling e₀ edge.val :=
       Or.inr htgt
     change binarySumIndex (G := G) (H := H)
-        (unfoldEdgeLabel M.labeling e₀ edge.1.2.2.1) =
+        (unfoldEdgeLabel M.labeling e₀ edge.val.2.2.val) =
       unfoldEdgeColor M.labeling e₀
-    exact unfold_old_incident_color M.labeling e₀ edge.1 hincold
+    exact unfold_old_incident_color M.labeling e₀ edge.val hincold
 
 /-! The fold produced by the unfold can now enter the generic contraction
 branch. -/

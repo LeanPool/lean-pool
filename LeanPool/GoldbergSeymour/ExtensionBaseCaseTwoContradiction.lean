@@ -714,6 +714,20 @@ private theorem helper_hbeforeZMissing_1101.{u_1, u_2} :
   exact hRhoThreeOne.trans
     (hb2Missing v (Finset.mem_erase.mpr ⟨hvTerminal, hvData.1⟩))
 
+private theorem vertex_mem_treeSequencePrefix {V E : Type*} {G : LooplessMultigraph V E}
+    {e0 : E} (tree : TreeSequence G e0) (position : Fin (tree.length + 1))
+    (positive : 1 ≤ position.val) (bound : position.val ≤ tree.length) :
+    tree.vertex position ∈
+      TreeSequenceVertexSet (TreeSequencePrefix tree position.val positive bound) := by
+  classical
+  simp only [TreeSequenceVertexSet, Finset.mem_image, Finset.mem_univ, true_and]
+  refine ⟨Fin.last _, ?_⟩
+  change tree.vertex (Fin.castLE (Nat.succ_le_succ bound) (Fin.last position.val)) =
+    tree.vertex position
+  have hindex : Fin.castLE (Nat.succ_le_succ bound) (Fin.last position.val) = position :=
+    Fin.ext rfl
+  rw [hindex]
+
 private theorem helper_continuation_1296.{u_1, u_2} :
     open scoped Classical in
     ∀ {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
@@ -792,17 +806,8 @@ private theorem helper_continuation_1296.{u_1, u_2} :
       hd2Missing hbeforeZData
   obtain ⟨M, ⟨hunion⟩⟩ := OrderedTreeUnionExists U Z
   have huU : u ∈ TreeSequenceVertexSet U := by
-    simp only [TreeSequenceVertexSet, Finset.mem_image, Finset.mem_univ,
-      true_and]
-    refine ⟨Fin.last U.length, ?_⟩
-    change TjPrime.vertex (Fin.castLE (Nat.succ_le_succ huPositionBound)
-      (Fin.last uPosition.val)) = u
-    have hindex : Fin.castLE (Nat.succ_le_succ huPositionBound)
-        (Fin.last uPosition.val) = uPosition := by
-      apply Fin.ext
-      rfl
-    rw [hindex]
-    exact huPosition
+    rw [← huPosition]
+    exact vertex_mem_treeSequencePrefix TjPrime uPosition huPositionPositive huPositionBound
   have hrouteUM := @helper_hrouteUM_530 V E inferInstance inferInstance inferInstance inferInstance
       G k e0 input T generating ett lowerInput lowerTree lowerGenerating lower jSlot Tj seed TjPrime
       phiJ rho1 rho3 terminalSupport u z hzTj zPosition uPosition hzPosition hTjAugmentation
@@ -906,17 +911,8 @@ private theorem helper_continuation_1296.{u_1, u_2} :
       exact Finset.mem_union_right _ hvZ
     exact TreeSequenceInitialSegmentVertexSetSubset hMCsegment hvM
   have hzZ : z ∈ TreeSequenceVertexSet Z := by
-    simp only [TreeSequenceVertexSet, Finset.mem_image, Finset.mem_univ,
-      true_and]
-    refine ⟨Fin.last Z.length, ?_⟩
-    change Tj.vertex (Fin.castLE (Nat.succ_le_succ hzPositionBound)
-      (Fin.last zPosition.val)) = z
-    have hindex : Fin.castLE (Nat.succ_le_succ hzPositionBound)
-        (Fin.last zPosition.val) = zPosition := by
-      apply Fin.ext
-      rfl
-    rw [hindex]
-    exact hzPosition
+    rw [← hzPosition]
+    exact vertex_mem_treeSequencePrefix Tj zPosition hzPositionPositive hzPositionBound
   have hzC : z ∈ TreeSequenceVertexSet C := hZC hzZ
   rcases hzChoice with hzLast | hzEarlier
   · exact @helper_branch_1101 V E inferInstance inferInstance inferInstance G k e0 input T
@@ -1269,22 +1265,11 @@ theorem ExtensionBaseCaseTwoContradiction {V E : Type*}
     TreeSequencePrefix TjPrime uPosition.val huPositionPositive huPositionBound
   let Z : TreeSequence G e0 :=
     TreeSequencePrefix Tj zPosition.val hzPositionPositive hzPositionBound
-  have hUPrime : TreeSequenceInitialSegment U TjPrime := by
-    refine ⟨?_, ?_, ?_⟩
-    · change uPosition.val ≤ TjPrime.length
-      exact huPositionBound
-    · intro i
-      simp [U, TreeSequencePrefix]
-    · intro i
-      simp [U, TreeSequencePrefix]
-  have hZTj : TreeSequenceInitialSegment Z Tj := by
-    refine ⟨?_, ?_, ?_⟩
-    · change zPosition.val ≤ Tj.length
-      exact hzPositionBound
-    · intro i
-      simp [Z, TreeSequencePrefix]
-    · intro i
-      simp [Z, TreeSequencePrefix]
+  have hUPrime : TreeSequenceInitialSegment U TjPrime :=
+    TreeSequenceInitialSegment.prefix_segment TjPrime uPosition.val
+      huPositionPositive huPositionBound
+  have hZTj : TreeSequenceInitialSegment Z Tj :=
+    TreeSequenceInitialSegment.prefix_segment Tj zPosition.val hzPositionPositive hzPositionBound
   have hseedU : TreeSequenceInitialSegment seed U := by
     apply commonPrefix hseedPrime hUPrime
     change seed.length ≤ uPosition.val

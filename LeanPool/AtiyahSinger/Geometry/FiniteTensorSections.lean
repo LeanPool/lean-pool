@@ -80,7 +80,7 @@ theorem existsUnique_tensorSection_of_dual [FiniteDimensional ℂ U]
         (TensorProduct.map ((LinearMap.proj i).comp b.equivFun.toLinearMap) LinearMap.id t) := by
     induction t using TensorProduct.inductionOn with
     | tmul u v => simp only [heF, TensorProduct.map_tmul, LinearMap.comp_apply,
-                            LinearMap.proj_apply, LinearEquiv.coe_coe, LinearMap.id_apply,
+                            LinearMap.proj_apply, LinearEquiv.coe_toLinearMap, LinearMap.id_apply,
                             TensorProduct.lid_tmul]
     | add a c ha hc => simp only [map_add, Pi.add_apply, ha, hc]
   let c (i : Fin d) : X := ⟨fun y ↦ eF y (w y) i, by

@@ -32,9 +32,9 @@ noncomputable def canonicalUnionStarAlgebra (V : FreeFieldVacuum m H) (hm : 0 < 
   letI : Nonempty {S : Submodule ℝ TimeZeroSource // IsCanonicalSourceSystem U S} :=
     ⟨⟨canonicalSourceHull ∅, canonicalSourceHull_isCanonical Set.finite_empty (Set.empty_subset _)⟩⟩
   exact directedAlgebraUnion (fun S : {S // IsCanonicalSourceSystem U S} =>
-    canonicalSourceAlgebra V hm S.1) (by
+    canonicalSourceAlgebra V hm S.val) (by
       intro S T
-      obtain ⟨R, hR, hSR, hTR⟩ := canonicalSourceAlgebras_directed V hm S.2 T.2
+      obtain ⟨R, hR, hSR, hTR⟩ := canonicalSourceAlgebras_directed V hm S.property T.property
       exact ⟨⟨R, hR⟩, hSR, hTR⟩)
 
 theorem mem_canonicalUnionStarAlgebra_iff (V : FreeFieldVacuum m H) (hm : 0 < m)
@@ -42,7 +42,7 @@ theorem mem_canonicalUnionStarAlgebra_iff (V : FreeFieldVacuum m H) (hm : 0 < m)
     A ∈ canonicalUnionStarAlgebra V hm U ↔
       ∃ S : Submodule ℝ TimeZeroSource, IsCanonicalSourceSystem U S ∧
         A ∈ canonicalSourceAlgebra V hm S := by
-  change (∃ S : {S // IsCanonicalSourceSystem U S}, A ∈ canonicalSourceAlgebra V hm S.1) ↔ _
+  change (∃ S : {S // IsCanonicalSourceSystem U S}, A ∈ canonicalSourceAlgebra V hm S.val) ↔ _
   constructor
   · rintro ⟨⟨S, hS⟩, hA⟩
     exact ⟨S, hS, hA⟩

@@ -16,6 +16,7 @@ import LeanPool.AnomalousRegularization.CycleComparison.Lift.PhysicalPowerSchurW
 public import LeanPool.AnomalousRegularization.CycleComparison.Lift.SourceZeroMean
 import LeanPool.AnomalousRegularization.CycleComparison.QuietDecay.Scalar.Weighted
 import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.Normed.Module.HahnBanach
 
 /-! Fourier reconstruction for the entrance conversion of the quiet difference sequence.
 The degenerate cases are included: the Fourier sum may be infinite; no finite-dimensional constant
@@ -207,7 +208,7 @@ theorem positive_layer_entrance_word_bound
     (α : DerivativeWord2 p) (β : DerivativeWord2 q) (X z : Vec 2) :
     ‖orderedDerivative α (fun Y => orderedDerivative β (f Y) z) X‖ₑ ≤
       ENNReal.ofReal ((1 + 2 * Real.pi) ^ q) *
-        ∑' ξ : NZMode, ENNReal.ofReal ((1 + modeLen ξ.1) ^ q) * ⨆ Y, modeJet f ξ.1 p Y := by
+        ∑' ξ : NZMode, ENNReal.ofReal ((1 + modeLen ξ.val) ^ q) * ⨆ Y, modeJet f ξ.val p Y := by
   classical
   let g := fun z => orderedDerivative α (fun Y => orderedDerivative β (f Y) z) X
   obtain ⟨l, hl, hx⟩ := exists_dual_vector'' ℝ (g z)
@@ -258,7 +259,7 @@ theorem positive_layer_entrance_word_bound
     rw [he, orderedDerivative_const_zero]
     exact mul_zero _
   have hsum : (∑' ξ : Fin 2 → ℤ, ‖smoothFourierCoeff (fun y => Λ (g y)) ξ‖ₑ) =
-      ∑' ξ : NZMode, ‖smoothFourierCoeff (fun y => Λ (g y)) ξ.1‖ₑ := by
+      ∑' ξ : NZMode, ‖smoothFourierCoeff (fun y => Λ (g y)) ξ.val‖ₑ := by
     symm
     apply tsum_subtype_eq_of_support_subset
       (f := fun ξ : Fin 2 → ℤ => ‖smoothFourierCoeff (fun y => Λ (g y)) ξ‖ₑ)
@@ -274,11 +275,11 @@ theorem positive_layer_entrance_word_bound
   intro ξ
   dsimp only
   rw [hFourier, eNorm_mul]
-  have hmult := ENNReal.ofReal_le_ofReal (fourier_word_multiplier_bound β ξ.1)
+  have hmult := ENNReal.ofReal_le_ofReal (fourier_word_multiplier_bound β ξ.val)
   rw [ofReal_norm, ENNReal.ofReal_mul (by positivity)] at hmult
   have hword := (scalar_fourier_slow_word_bound (fun Y => (hf.1 Y).continuous)
-    l hl ξ.1 (hc ξ.1) (hs ξ.1) α X).2
-  exact (mul_le_mul' hmult (hword.trans (le_iSup (fun Y => modeJet f ξ.1 p Y) X))).trans_eq
+    l hl ξ.val (hc ξ.val) (hs ξ.val) α X).2
+  exact (mul_le_mul' hmult (hword.trans (le_iSup (fun Y => modeJet f ξ.val p Y) X))).trans_eq
     (mul_assoc _ _ _)
 
 /-- The same-order Fourier entrance norm controls the cell L² trace of every mixed word.
@@ -294,18 +295,18 @@ theorem positive_layer_entrance_mixed_bound
       Real.sin (modePhase ξ z) • f X z)) (a : ℝ) :
     mixedCellL2Jet {a} p q (fun _ => f) ≤
       ENNReal.ofReal ((1 + 2 * Real.pi) ^ F) *
-        ∑' ξ : NZMode, ENNReal.ofReal ((1 + modeLen ξ.1) ^ F) * ⨆ Y, modeJet f ξ.1 p Y := by
+        ∑' ξ : NZMode, ENNReal.ofReal ((1 + modeLen ξ.val) ^ F) * ⨆ Y, modeJet f ξ.val p Y := by
   unfold mixedCellL2Jet
   refine iSup₂_le fun t _ht => iSup_le fun X => iSup_le fun α => iSup_le fun β => ?_
   have hpoint (z : Vec 2) := positive_layer_entrance_word_bound hf hp hmean hc hs α β X z
   have hmono : ENNReal.ofReal ((1 + 2 * Real.pi) ^ q) *
-      (∑' ξ : NZMode, ENNReal.ofReal ((1 + modeLen ξ.1) ^ q) * ⨆ Y, modeJet f ξ.1 p Y) ≤
+      (∑' ξ : NZMode, ENNReal.ofReal ((1 + modeLen ξ.val) ^ q) * ⨆ Y, modeJet f ξ.val p Y) ≤
       ENNReal.ofReal ((1 + 2 * Real.pi) ^ F) *
-        (∑' ξ : NZMode, ENNReal.ofReal ((1 + modeLen ξ.1) ^ F) * ⨆ Y, modeJet f ξ.1 p Y) := by
+        (∑' ξ : NZMode, ENNReal.ofReal ((1 + modeLen ξ.val) ^ F) * ⨆ Y, modeJet f ξ.val p Y) := by
     apply mul_le_mul'
     · exact ENNReal.ofReal_le_ofReal (pow_le_pow_right₀ (by have := Real.pi_pos; linarith) hqF)
     · apply tsum_le_tsum fun ξ => mul_le_mul_of_nonneg_right ?_ zero_le
-      have hbase : 1 ≤ 1 + modeLen ξ.1 := by
+      have hbase : 1 ≤ 1 + modeLen ξ.val := by
         unfold modeLen
         exact le_add_of_nonneg_right (Real.sqrt_nonneg _)
       exact ENNReal.ofReal_le_ofReal (pow_le_pow_right₀ hbase hqF)
@@ -463,10 +464,10 @@ def degreeEntry (C : ℕ → ℕ → LiftCoeff ι h) (hh n K L : ℕ)
     (J : Set ℝ) (trace : Option ℝ) (v u : ι) : ℝ≥0∞ :=
   ∑ d ∈ Finset.Icc 1 n, ∑ α : DerivativeWord2 d, ∑ j ∈ Finset.range (K + 1),
     ENNReal.ofReal ((j.factorial : ℝ)⁻¹) * ∑' ξ : NZMode,
-      ENNReal.ofReal ((1 + modeLen ξ.1) ^ L) * ⨆ X : Vec 2,
+      ENNReal.ofReal ((1 + modeLen ξ.val) ^ L) * ⨆ X : Vec 2,
         match trace with
-        | none => modeE ξ.1 (fun s => modeJet (fun X' z => C hh n d α s X' z v u) ξ.1 j X) J
-        | some a => modeJet (fun X' z => C hh n d α a X' z v u) ξ.1 j X
+        | none => modeE ξ.val (fun s => modeJet (fun X' z => C hh n d α s X' z v u) ξ.val j X) J
+        | some a => modeJet (fun X' z => C hh n d α a X' z v u) ξ.val j X
 
 /-- The exponentially weighted Fourier energy of one level on all admissible unit windows.
 Empty sets of admissible windows give zero, as required when the quiet interval is short. -/
@@ -831,7 +832,7 @@ theorem positive_layer_modeE_le (ξ : Fin 2 → ℤ) (g : ℝ → ℝ≥0∞) (s
   have hi : ∫⁻ t in Set.Icc s (s + 1), g t ^ 2 ≤ B ^ 2 := by
     calc
       _ ≤ ∫⁻ _t in Set.Icc s (s + 1), B ^ 2 :=
-        setLIntegral_mono' measurableSet_Icc (fun t ht => pow_le_pow_left' (hB t ht) 2)
+        setLIntegral_mono' measurableSet_Icc (fun t ht => pow_le_pow_left (hB t ht) 2)
       _ = B ^ 2 := by simp [Real.volume_Icc, add_sub_cancel_left]
   have hr : (∫⁻ t in Set.Icc s (s + 1), g t ^ 2) ^ (1 / 2 : ℝ) ≤ B := by
     calc
@@ -911,8 +912,8 @@ The supremum over time stays inside each coefficient entry throughout. -/
 theorem positive_layer_window_fourier_le_wiener
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (f : ℝ → Vec 2 → Vec 2 → G) (s : ℝ) (L r : ℕ) :
-    (∑' ξ : NZMode, ENNReal.ofReal ((1 + modeLen ξ.1) ^ L) *
-      ⨆ X, modeE ξ.1 (fun t => modeJet (f t) ξ.1 r X) (Set.Icc s (s + 1))) ≤
+    (∑' ξ : NZMode, ENNReal.ofReal ((1 + modeLen ξ.val) ^ L) *
+      ⨆ X, modeE ξ.val (fun t => modeJet (f t) ξ.val r X) (Set.Icc s (s + 1))) ≤
       ENNReal.ofReal (2 ^ L * (1 + 4 * Real.pi)) *
         wienerJet (Set.Icc s (s + 1)) (L + 1) r f := by
   let S : (Fin 2 → ℤ) → ℝ≥0∞ := fun ξ =>
@@ -932,17 +933,17 @@ theorem positive_layer_window_fourier_le_wiener
     exact ENNReal.ofReal_le_ofReal (positive_layer_frequency_weight ξ L)
   calc
     _ ≤ ∑' ξ : NZMode, ENNReal.ofReal (2 ^ L * (1 + 4 * Real.pi)) *
-        (ENNReal.ofReal ((1 + max |(ξ.1 0 : ℝ)| |(ξ.1 1 : ℝ)|) ^ (L + 1)) * S ξ.1) := by
+        (ENNReal.ofReal ((1 + max |(ξ.val 0 : ℝ)| |(ξ.val 1 : ℝ)|) ^ (L + 1)) * S ξ.val) := by
       apply tsum_le_tsum
       intro ξ
       calc
-        _ ≤ ENNReal.ofReal ((1 + modeLen ξ.1) ^ L) *
-            ((1 + ENNReal.ofReal (2 * Real.pi * modeLen ξ.1)) * S ξ.1) :=
-          mul_le_mul_of_nonneg_left (iSup_le (hb ξ.1)) zero_le
+        _ ≤ ENNReal.ofReal ((1 + modeLen ξ.val) ^ L) *
+            ((1 + ENNReal.ofReal (2 * Real.pi * modeLen ξ.val)) * S ξ.val) :=
+          mul_le_mul_of_nonneg_left (iSup_le (hb ξ.val)) zero_le
         _ ≤ _ := by
           dsimp only
           rw [← mul_assoc, ← mul_assoc]
-          exact mul_le_mul_of_nonneg_right (hw ξ.1) zero_le
+          exact mul_le_mul_of_nonneg_right (hw ξ.val) zero_le
     _ ≤ ∑' ξ : Fin 2 → ℤ, ENNReal.ofReal (2 ^ L * (1 + 4 * Real.pi)) *
         (ENNReal.ofReal ((1 + max |(ξ 0 : ℝ)| |(ξ 1 : ℝ)|) ^ (L + 1)) * S ξ) :=
       CompleteLattice.summable.tsum_le_tsum_of_inj Subtype.val Subtype.val_injective

@@ -59,7 +59,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, NormedSp
 /-- **The source flux of the lifted fibres agrees on the output window.** -/
 theorem seq_sourceFlux_actual_eq (G : GenStage D hr Dm b j₀) (p : OddSlot) (c0 lam η ε t : ℝ)
     (ht : c0 * t ∈ (G.fam.piece p).output)
-    (Φ : Vec 2 → Vec 2 → ∀ i : CompIn G.comps, hr i.1.root) (k : Fin 2) :
+    (Φ : Vec 2 → Vec 2 → ∀ i : CompIn G.comps, hr i.val.root) (k : Fin 2) :
     sourceFlux (liftEdges c0 lam (G.fam.fiber p (G.actual p))) η ε t Φ k =
       sourceFlux (liftEdges c0 lam (G.actualFamily.fiber p ())) η ε t Φ k := by
   funext X z v
@@ -67,7 +67,7 @@ theorem seq_sourceFlux_actual_eq (G : GenStage D hr Dm b j₀) (p : OddSlot) (c0
   refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun d _ => ?_
   simp only [liftEdges, ChartedFamily.fiber, List.map_map]
   refine seq_listSum_filterMap_congr _ _ _ _ _ fun γ _ => ?_
-  by_cases hd : d.1 ≤ (G.fam.identity v u γ).maxOrder
+  by_cases hd : d.val ≤ (G.fam.identity v u γ).maxOrder
   · simp [GenStage.actualFamily, hd, ht]
   · simp [GenStage.actualFamily, hd]
 
@@ -192,13 +192,13 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 
 /-- The stage's lift data of the odd slot `k` (the data of `c.lift.1 k`). -/
 abbrev seqQ (k : ℤ) (hk : Odd k) :
-    LiftOperatorData (CompIn c.Gw.comps) (fun v => ScalarH v.1.root) A.Dt :=
+    LiftOperatorData (CompIn c.Gw.comps) (fun v => ScalarH v.val.root) A.Dt :=
   familyLiftData c.D M k (nativeChain M k) (cr * liftLength c.D M)
     (c.Gw.fam.fiber ⟨k, hk⟩ (c.Gw.actual ⟨k, hk⟩))
 
 /-- The output window of a piece of the weak stage is the pulse window. -/
 theorem seq_output_eq (p : OddSlot) :
-    (c.Gw.fam.piece p).output = ocPulseWindow c.D.α c.D.q c.D.Λ M p.1 := by
+    (c.Gw.fam.piece p).output = ocPulseWindow c.D.α c.D.q c.D.Λ M p.val := by
   have hlev : c.Gw.level = M := c.weak.2.2.1
   have := (c.weak.2.2.2.2.2.2.2.2.2.1.1 p).2.1
   simp only [hlev] at this
@@ -382,7 +382,7 @@ theorem seq_zero_at_tp (x : TermResAux c) (hΛ : 1 ≤ A.Λ) {k : ℤ} (hk : Odd
     have hout : c.D.cellScaleSq M * t ∈ (c.Gw.fam.piece ⟨k, hk⟩).output := by
       rw [seq_output_eq c]; exact hmem.2.1
     rw [hc]
-    exact hfastM ⟨k, hk⟩ (c.Gw.actual ⟨k, hk⟩) v' u' γ₀ d.1 w (c.D.cellScaleSq M * t)
+    exact hfastM ⟨k, hk⟩ (c.Gw.actual ⟨k, hk⟩) v' u' γ₀ d.val w (c.D.cellScaleSq M * t)
       ⟨hmem.1, hout⟩ _ z z'
 
 end AVRegularity.EntryTerminal.Ingredients.Recon.Seq
@@ -505,7 +505,7 @@ theorem seqEll_of_uniform
     (hM : M₁ + 1 ≤ M) : SeqEll c := by
   obtain ⟨hα, hq, hΛD, hζ, hseq, hchain, hterm⟩ := c.data
   intro k hk t ht X' ξ
-  exact hell (CompIn c.Gw.comps) (fun v => ScalarH v.1.root) A.Dt c.D hα hq hΛD hζ
+  exact hell (CompIn c.Gw.comps) (fun v => ScalarH v.val.root) A.Dt c.D hα hq hΛD hζ
     hseq
     (by rw [hterm, hα, hq, hΛD, hζ]; exact hchain) M hM k hk _ _ t ht X' ξ
 

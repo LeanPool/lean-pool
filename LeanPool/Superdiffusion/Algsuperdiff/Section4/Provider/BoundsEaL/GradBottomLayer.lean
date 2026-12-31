@@ -175,7 +175,7 @@ theorem isBigOWith_gammaSigma_weightedBottomGradLayer (M : ABKModel d) (k : ℤ)
   have hstep := (IsBigOWith.const_mul (by norm_num : (0 : ℝ) ≤ 9) hcut).of_le
     (fun omega : Cutoff.CutoffSample d =>
       rpow_weighted_shellW1InfGradNorm_le_largeCubeDerivGauge k
-        (ShellField.translate (Support.triadicLatticePoint k v) (omega.1 (k - 1))))
+        (ShellField.translate (Support.triadicLatticePoint k v) (omega.val (k - 1))))
   refine hstep.mono_scale ?_
   have hsqrt : Real.sqrt ((k : ℝ) - (((k - 1 : ℤ)) : ℝ)) = 1 := by
     rw [show (k : ℝ) - (((k - 1 : ℤ)) : ℝ) = 1 by push_cast; ring, Real.sqrt_one]

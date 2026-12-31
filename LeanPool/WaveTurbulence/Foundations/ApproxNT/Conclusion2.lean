@@ -237,6 +237,30 @@ private theorem norm_integral_mul_le_weighted {α : Type*} [MeasurableSpace α] 
   · rw [integral_const_mul]
     exact mul_le_mul_of_nonneg_left hmass hbound
 
+/-- The product of the cell operators, times two constants, is measurable in the frequencies. -/
+private theorem aestronglyMeasurable_const_mul_prod_cellOp (hd : 3 ≤ d) (J : Finset (Fin n))
+    (pq : Fin n → (Fin d → ℤ) × (Fin d → ℤ)) (a b : ℂ) :
+    AEStronglyMeasurable (fun τ : (Fin n → Mom d) × (Fin n → Mom d) => a * (b *
+      ∏ j, cellOp J j (NTSP.intVec (pq j).1) (NTSP.intVec (pq j).2) (τ.1 j) (τ.2 j))) := by
+  refine (aestronglyMeasurable_const.mul (aestronglyMeasurable_const.mul ?_))
+  refine (Finset.stronglyMeasurable_fun_prod _ fun j _ => ?_).aestronglyMeasurable
+  have hτ : Measurable (fun τ : (Fin n → Mom d) × (Fin n → Mom d) => (τ.1 j, τ.2 j)) :=
+    ((measurable_pi_apply j).comp measurable_fst).prodMk
+      ((measurable_pi_apply j).comp measurable_snd)
+  have h := (stronglyMeasurable_cellOp hd J j (NTSP.intVec (pq j).1)
+    (NTSP.intVec (pq j).2)).comp_measurable hτ
+  exact h
+
+/-- The order-zero case of the `L¹` bounds on the derivatives of a profile. -/
+private theorem integral_norm_le_of_wordDerivL1 {J : Finset (Fin n)}
+    {Ψ₁ : EuclideanSpace ℝ {j // j ∉ J} → ℂ} (hΨ : ContDiff ℝ ∞ Ψ₁) {C₀ : ℝ}
+    (hD : WordDerivL1 Ψ₁ (fun k => C₀ ^ n * ((4 * k).factorial : ℝ)))
+    (hD0 : ∀ k, 0 ≤ C₀ ^ n * ((4 * k).factorial : ℝ)) : ∫ Ω, ‖Ψ₁ Ω‖ ≤ C₀ ^ n := by
+  have h := integral_norm_wordDeriv_le hΨ hD hD0 (k := 0) Fin.elim0
+  simp only [mul_zero, Nat.factorial_zero, Nat.cast_one, mul_one] at h
+  refine le_of_eq_of_le (integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)) h
+  simp [wordDeriv, iteratedFDeriv_zero_apply]
+
 /-- **DH23 Prop 6.4, conclusion (2)** (`Revision_Submit.tex` L1004–L1010; proof as DH21 Prop 6.1,
 `Inventiones-Final_Version.tex` L1504–L1657), uniformly for orders `n ≤ (log L)^A` and arbitrary
 box sizes `λ_j ≥ 1` (FINDINGS F33, `GAP.largeOrder.nt`).
@@ -249,25 +273,20 @@ plus the second half of (propertypsi2), `‖max_{j∈J^c} ⟨Ω_j⟩^{1-η/2} Ψ
 `L^{-η/2} ≤ δ ≤ 1`; and `η ≤ γ` (part of "`η ≪_{d,γ} 1`", DH23 L438). -/
 theorem approxnt_conclusion2 (hd : 3 ≤ d) {γ : ℝ} (hγ : γ ∈ Set.Ioo (0 : ℝ) 1) {η : ℝ}
     (hη0 : 0 < η) (hη : η ≤ 1 / 20) (hηγ : η ≤ ((d : ℝ) - 1) * (1 - γ)) (hηγ' : η ≤ γ) {C₀ : ℝ}
-    (hC₀ : 1 ≤ C₀) :
-    ∃ C₁ : ℝ, 0 < C₁ ∧ ∀ A : ℝ, ∃ L₀ : ℝ, ∀ L : ℝ, L₀ ≤ L → ∀ δ : ℝ, L ^ (-(η / 2)) ≤ δ →
-      δ ≤ 1 → ∀ n : ℕ, (n : ℝ) ≤ Real.log L ^ A → ∀ Cplus : ℝ, 0 ≤ Cplus →
-      ∀ (lt : Fin n → Fin n → Prop) [IsStrictOrder (Fin n) lt] (xs ys : Fin n → Shift n),
-      (∀ j, (xs j).Below lt j) → (∀ j, (ys j).Below lt j) →
-      ∀ (a b : Fin n → Mom d) (lam : Fin n → ℝ), (∀ j, 1 ≤ lam j) →
-      ∀ W : (Fin n → Mom d) → (Fin n → Mom d) → ℂ, Continuous (Function.uncurry W) →
-      (∀ x y, W x y ≠ 0 → (x, y) ∈ supportSet xs ys a b lam) →
-      ∫⁻ τ : (Fin n → Mom d) × (Fin n → Mom d), ‖fourierW W τ.1 τ.2‖ₑ *
-          ENNReal.ofReal (1 + 2 * Real.pi * freqNorm τ.1 τ.2) ≤ ENNReal.ofReal (Cplus ^ n) →
-      ∀ (J : Finset (Fin n)) (Ψ₁ : EuclideanSpace ℝ {j // j ∉ J} → ℂ), ContDiff ℝ ∞ Ψ₁ →
-      WordDerivL1 Ψ₁ (fun k => C₀ ^ n * ((4 * k).factorial : ℝ)) →
-      ∫⁻ Ω, ENNReal.ofReal (wmax (1 - η / 2) (fun i => Ω i)) * ‖Ψ₁ Ω‖ₑ ≤
-        ENNReal.ofReal (C₀ ^ n) →
-      ‖approxApp L δ γ J Ψ₁ W‖ ≤
-          (∏ j, lam j) ^ (2 * d) * (C₁ * Cplus * L ^ (2 * (d : ℝ) - 2 * γ) * δ⁻¹) ^ n ∧
-      ‖approxSum L (L ^ (2 * γ) * δ) W (resProfile J Ψ₁) - approxApp L δ γ J Ψ₁ W‖ ≤
-        (∏ j, lam j) ^ (2 * d) * (C₁ * Cplus * L ^ (2 * (d : ℝ) - 2 * γ) * δ⁻¹) ^ n *
-          L ^ (-gamma1 d γ + η) := by
+    (hC₀ : 1 ≤ C₀) : ∃ C₁ : ℝ, 0 < C₁ ∧ ∀ A : ℝ, ∃ L₀ : ℝ, ∀ L : ℝ, L₀ ≤ L → ∀ δ : ℝ, L ^
+    (-(η / 2)) ≤ δ → δ ≤ 1 → ∀ n : ℕ, (n : ℝ) ≤ Real.log L ^ A → ∀ Cplus : ℝ, 0 ≤ Cplus → ∀
+    (lt : Fin n → Fin n → Prop) [IsStrictOrder (Fin n) lt] (xs ys : Fin n → Shift n),
+    (∀ j, (xs j).Below lt j) → (∀ j, (ys j).Below lt j) → ∀ (a b : Fin n → Mom d)
+    (lam : Fin n → ℝ), (∀ j, 1 ≤ lam j) → ∀ W : (Fin n → Mom d) → (Fin n → Mom d) → ℂ, Continuous
+    (Function.uncurry W) → (∀ x y, W x y ≠ 0 → (x, y) ∈ supportSet xs ys a b lam) → ∫⁻ τ :
+    (Fin n → Mom d) × (Fin n → Mom d), ‖fourierW W τ.1 τ.2‖ₑ * ENNReal.ofReal
+    (1 + 2 * Real.pi * freqNorm τ.1 τ.2) ≤ ENNReal.ofReal (Cplus ^ n) → ∀ (J : Finset (Fin n))
+    (Ψ₁ : EuclideanSpace ℝ {j // j ∉ J} → ℂ), ContDiff ℝ ∞ Ψ₁ → WordDerivL1 Ψ₁
+    (fun k => C₀ ^ n * ((4 * k).factorial : ℝ)) → ∫⁻ Ω, ENNReal.ofReal
+    (wmax (1 - η / 2) (fun i => Ω i)) * ‖Ψ₁ Ω‖ₑ ≤ ENNReal.ofReal (C₀ ^ n) → ‖approxApp L δ γ J Ψ₁
+    W‖ ≤ (∏ j, lam j) ^ (2 * d) * (C₁ * Cplus * L ^ (2 * (d : ℝ) - 2 * γ) * δ⁻¹) ^ n ∧ ‖approxSum
+    L (L ^ (2 * γ) * δ) W (resProfile J Ψ₁) - approxApp L δ γ J Ψ₁ W‖ ≤ (∏ j, lam j) ^ (2 * d) *
+    (C₁ * Cplus * L ^ (2 * (d : ℝ) - 2 * γ) * δ⁻¹) ^ n * L ^ (-gamma1 d γ + η) := by
   obtain ⟨C₁', hC₁', hconc1⟩ := approxnt_conclusion1 hd hγ hη0 hη hηγ hC₀
   obtain ⟨Ka, hKa, hcell⟩ := exists_app_cell_bound hd
   set c : ℝ := 2 * (1 + 4 * Real.pi)
@@ -302,11 +321,7 @@ theorem approxnt_conclusion2 (hd : 3 ≤ d) {γ : ℝ} (hγ : γ ∈ Set.Ioo (0 
     exact le_mul_of_one_le_right (norm_nonneg _) (by nlinarith)
   -- the profile bounds
   have hD0 : ∀ k, 0 ≤ C₀ ^ n * ((4 * k).factorial : ℝ) := fun k => by positivity
-  have hΨ1 : ∫ Ω, ‖Ψ₁ Ω‖ ≤ C₀ ^ n := by
-    have h := integral_norm_wordDeriv_le hΨ hD hD0 (k := 0) Fin.elim0
-    simp only [mul_zero, Nat.factorial_zero, Nat.cast_one, mul_one] at h
-    refine le_of_eq_of_le (integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)) h
-    simp [wordDeriv, iteratedFDeriv_zero_apply]
+  have hΨ1 : ∫ Ω, ‖Ψ₁ Ω‖ ≤ C₀ ^ n := integral_norm_le_of_wordDerivL1 hΨ hD hD0
   -- the target term of one cell
   set tgt : (Fin n → (Fin d → ℤ) × (Fin d → ℤ)) → (Fin n → Mom d) × (Fin n → Mom d) → ℂ :=
     fun pq τ => (L : ℂ) ^ (2 * d * n) * ((μ⁻¹ : ℂ) ^ n * (∫ Ω, Ψ₁ Ω) *
@@ -330,15 +345,8 @@ theorem approxnt_conclusion2 (hd : 3 ≤ d) {γ : ℝ} (hγ : γ ∈ Set.Ioo (0 
     simp only [htgt]
     rw [norm_mul, hLn, ← hKX, mul_assoc ((L ^ (2 * d)) ^ n)]
     exact mul_le_mul_of_nonneg_left h (by positivity)
-  have htgt_m : ∀ pq, AEStronglyMeasurable (tgt pq) := fun pq => by
-    refine (aestronglyMeasurable_const.mul (aestronglyMeasurable_const.mul ?_))
-    refine (Finset.stronglyMeasurable_fun_prod _ fun j _ => ?_).aestronglyMeasurable
-    have hτ : Measurable (fun τ : (Fin n → Mom d) × (Fin n → Mom d) => (τ.1 j, τ.2 j)) :=
-      ((measurable_pi_apply j).comp measurable_fst).prodMk
-        ((measurable_pi_apply j).comp measurable_snd)
-    have h := (stronglyMeasurable_cellOp hd J j (NTSP.intVec (pq j).1)
-      (NTSP.intVec (pq j).2)).comp_measurable hτ
-    exact h
+  have htgt_m : ∀ pq, AEStronglyMeasurable (tgt pq) := fun pq =>
+    aestronglyMeasurable_const_mul_prod_cellOp hd J pq _ _
   have htgt_i : ∀ pq, Integrable (fun τ => fourierW W τ.1 τ.2 * tgt pq τ) := fun pq =>
     hF.mul_bdd (htgt_m pq) (Filter.Eventually.of_forall fun τ => htgt_le pq τ)
   -- `I_app` as a superposition
@@ -357,10 +365,9 @@ theorem approxnt_conclusion2 (hd : 3 ≤ d) {γ : ℝ} (hγ : γ ∈ Set.Ioo (0 
   -- the integral `L^{2dn} ∫ W Ψ` as a superposition
   have hhm : ∀ pq, Continuous (fun z : (Fin n → Mom d) × (Fin n → Mom d) =>
       cellWeight pq z.1 z.2 * Ψ (fun j => μ * inner ℝ (z.1 j) (z.2 j))) := fun pq =>
-    (continuous_cellWeight pq).mul ((continuous_resProfile J hΨ.continuous).comp
-      (continuous_pi fun j => continuous_const.mul
-        (((continuous_apply j).comp continuous_fst).inner ((continuous_apply j).comp
-          continuous_snd))))
+    (continuous_cellWeight pq).mul ((continuous_resProfile J hΨ.continuous).comp (continuous_pi
+      fun j => continuous_const.mul (((continuous_apply j).comp continuous_fst).inner
+      ((continuous_apply j).comp continuous_snd))))
   have hhs : ∀ pq, HasCompactSupport (fun z : (Fin n → Mom d) × (Fin n → Mom d) =>
       cellWeight pq z.1 z.2 * Ψ (fun j => μ * inner ℝ (z.1 j) (z.2 j))) :=
     fun pq => (hasCompactSupport_cellWeight pq).mul_right
@@ -388,11 +395,10 @@ theorem approxnt_conclusion2 (hd : 3 ≤ d) {γ : ℝ} (hγ : γ ∈ Set.Ioo (0 
     rw [multiInt_res_eq_trunc hμ0.le J Ψ₁ pq τ]
     ring
   -- the bound on one cell
-  have hτb : ∀ pq (τ : (Fin n → Mom d) × (Fin n → Mom d)),
-      ‖(L : ℂ) ^ (2 * d * n) * multiInt μ (truncProfile J (cellLevels μ pq) Ψ₁) (cellData pq τ).p
-        (cellData pq τ).q (cellData pq τ).ξ (cellData pq τ).ζ - tgt pq τ‖ ≤
-      (Ka * C₀ * X) ^ n * ((n : ℝ) * (1 + 2 * n) * c) * e *
-        (1 + 2 * Real.pi * freqNorm τ.1 τ.2) := fun pq τ => by
+  have hτb : ∀ pq (τ : (Fin n → Mom d) × (Fin n → Mom d)), ‖(L : ℂ) ^ (2 * d * n) * multiInt μ
+      (truncProfile J (cellLevels μ pq) Ψ₁) (cellData pq τ).p (cellData pq τ).q (cellData pq τ).ξ
+      (cellData pq τ).ζ - tgt pq τ‖ ≤ (Ka * C₀ * X) ^ n * ((n : ℝ) * (1 + 2 * n) * c) * e *
+      (1 + 2 * Real.pi * freqNorm τ.1 τ.2) := fun pq τ => by
     have h := (hcellb pq τ).1
     rw [Fintype.card_fin] at h
     simp only [htgt]
@@ -452,8 +458,7 @@ theorem approxnt_conclusion2 (hd : 3 ≤ d) {γ : ℝ} (hγ : γ ∈ Set.Ioo (0 
         _ ≤ (7 : ℝ) ^ (2 * d * n) * (∏ j, lam j) ^ (2 * d) *
               ((Ka * C₀ * X) ^ n * ((n : ℝ) * (1 + 2 * n) * c) * e * Cplus ^ n) :=
             mul_le_mul_of_nonneg_right hcard (by positivity)
-        _ = _ := by
-            rw [show (K₂ * Cplus * X) ^ n = (K₂ * X) ^ n * Cplus ^ n by ring, ← h7]; ring
+        _ = _ := by rw [show (K₂ * Cplus * X) ^ n = (K₂ * X) ^ n * Cplus ^ n by ring, ← h7]; ring
     have hC1 : (C₁' * Cplus * L ^ (2 * (d : ℝ) - 2 * γ) * δ⁻¹) ^ n = (C₁' * Cplus * X) ^ n := by
       simp only [X]; ring
     rw [hC1] at h1

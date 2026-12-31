@@ -30,7 +30,7 @@ def familyPolynomial (p : Family F I O) (o : O) : MvPolynomial I F :=
 /-- Composition of circuit families substitutes the inner output polynomials. -/
 theorem familyPolynomial_compose (p : Family F I J) (q : Family F J O) (o : O) :
     familyPolynomial (p.compose q) o =
-      bind₁ (familyPolynomial p) (familyPolynomial q o) :=
+      aeval (familyPolynomial p) (familyPolynomial q o) :=
   registerPolynomial_substitute p.program q.program p.output (q.output o)
 
 theorem registerPolynomial_mapInput (f : I → J) {r : ℕ}
@@ -90,11 +90,11 @@ theorem familyPolynomial_inputFamily_right
 theorem bind₁_outputFamily {V : Type*} (c : Fin r → Fin n₃ × Fin n₁ → F)
     (v : Fin r × (Fin m₁ × Fin m₃) → MvPolynomial V F)
     (i : Fin n₁) (k : Fin n₃) (s : Fin m₁) (u : Fin m₃) :
-    bind₁ v (familyPolynomial (outputFamily c) (join i s, join k u)) =
+    aeval v (familyPolynomial (outputFamily c) (join i s, join k u)) =
       ∑ q, C (c q (k, i)) * v (q, (s, u)) := by
   simp only [outputFamily, familyPolynomial_expressions, outputExpressions,
     expressionPolynomial_linear, join, Equiv.symm_apply_apply, map_sum, map_mul,
-    bind₁_C_right, bind₁_X_right]
+    aeval_C, algebraMap_eq, aeval_X]
 
 /-- The formal products of the input block linear combinations computed by recursive copies. -/
 theorem familyPolynomial_recursiveProducts
@@ -106,8 +106,8 @@ theorem familyPolynomial_recursiveProducts
         (∑ x, C (a q x) * X (.inl (join x.1 s, join x.2 t))) *
         (∑ y, C (b q y) * X (.inr (join y.1 t, join y.2 u))) := by
   rw [recursiveProducts, familyPolynomial_compose, familyPolynomial_copies,
-    familyPolynomial_ofMatrix, hP, bind₁_rename, map_sum]
-  simp only [map_mul, bind₁_X_right, Function.comp_apply, familyPolynomial_inputFamily_left,
+    familyPolynomial_ofMatrix, hP, aeval_rename, map_sum]
+  simp only [map_mul, aeval_X, Function.comp_apply, familyPolynomial_inputFamily_left,
     familyPolynomial_inputFamily_right]
 
 end

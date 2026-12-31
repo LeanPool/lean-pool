@@ -49,13 +49,13 @@ private theorem same_tilt_price_eq (μ : PtNorm 1) {n : ℕ} (hn : 0 < (n : ℝ)
 /-- The integer rounding of a slope (v) has adjusted shape cost within
 twice the vertical time constant of the adjusted cost at (v). -/
 private theorem same_round_tilt (μ : PtNorm 1) {n : ℕ} (hn₀ : 0 < (n : ℝ))
-    (a : ℤ) {q v : ℝ} (hq : |q| ≤ μ.1 (pt2 0 1)) :
+    (a : ℤ) {q v : ℝ} (hq : |q| ≤ μ.val (pt2 0 1)) :
     ∃ k : ℤ, |((a : ℝ) - k) / n - v| ≤ 1 / n ∧
       n * slopeCost μ (((a : ℝ) - k) / n) + q * ((k : ℝ) - a) ≤
-        n * (slopeCost μ v - q * v) + 2 * μ.1 (pt2 0 1) := by
+        n * (slopeCost μ v - q * v) + 2 * μ.val (pt2 0 1) := by
   let k := a - ⌊(n : ℝ) * v⌋
   let x := ((a : ℝ) - k) / n
-  let V := μ.1 (pt2 0 1)
+  let V := μ.val (pt2 0 1)
   have hV : 0 ≤ V := apply_nonneg _ _
   have hx : |(a : ℝ) - k - n * v| ≤ 1 := by
     have he : (a : ℝ) - k = (⌊(n : ℝ) * v⌋ : ℝ) := by dsimp [k]; push_cast; ring
@@ -87,7 +87,7 @@ complement of this range and gives a minimum in that finite range. -/
 private theorem same_attained_on_side (μ : PtNorm 1) {κ B : ℝ} (hκ : 0 < κ) (hB : 0 ≤ B)
     (U : ℝ) (_hU : 0 ≤ U) :
     ∃ R : ℕ, 2 ≤ R ∧ ∀ {n : ℕ} (_hn : 8 ≤ n) (ω : Config 1)
-      (a j k₀ : ℤ) {q σ Δ : ℝ} (_hq : |q| ≤ μ.1 (pt2 0 1) - 3 * κ)
+      (a j k₀ : ℤ) {q σ Δ : ℝ} (_hq : |q| ≤ μ.val (pt2 0 1) - 3 * κ)
       (_hk₀ : |(a : ℝ) - k₀| ≤ U * n)
       (_hcut : ∀ r : ℝ, (n : ℝ) ≤ r → r ^ (4 / 5 : ℝ) ≤ κ * r)
       (_hlo : ∀ k : ℤ, n * slopeCost μ (((a : ℝ) - k) / n) -
@@ -100,7 +100,7 @@ private theorem same_attained_on_side (μ : PtNorm 1) {κ B : ℝ} (hκ : 0 < κ
       (_hΔ : ((1 + (R : ℝ)) ^ (4 / 5 : ℝ) + B) * (n : ℝ) ^ (4 / 5 : ℝ) < Δ),
       ∃ k : ℤ, 0 < σ * ((k : ℝ) - j) ∧
         powLinearCost n q a ω = ((powEndpointTime n ω k a + q * ((k : ℝ) - a) : ℝ) : EReal) := by
-  let V := μ.1 (pt2 0 1)
+  let V := μ.val (pt2 0 1)
   let A := slopeCost μ 0
   let K := A + 2 * U * V + B
   let R := ⌈(K + A + κ + 1) / (2 * κ)⌉₊ + ⌈U⌉₊ + 2
@@ -141,7 +141,7 @@ private theorem same_attained_on_side (μ : PtNorm 1) {κ B : ℝ} (hκ : 0 < κ
     have hnorm := pow_timeConstant_pt2_lower μ (n : ℝ) ((a : ℝ) - k)
     rw [abs_of_pos hn₀] at hnorm
     change V * x - A * n ≤ _ at hnorm
-    have hnorm' : μ.1 (pt2 (n : ℝ) ((a : ℝ) - k)) =
+    have hnorm' : μ.val (pt2 (n : ℝ) ((a : ℝ) - k)) =
         n * slopeCost μ (((a : ℝ) - k) / n) := by
       have he : (n : ℝ) • pt2 1 (((a : ℝ) - k) / n) = pt2 (n : ℝ) ((a : ℝ) - k) := by
         rw [apGeom_pt2_smul, mul_one, mul_div_cancel₀ _ hn₀.ne']
@@ -226,7 +226,7 @@ private theorem same_strip_upper
           μ)
           (κ : ℝ) (_hκ : 0 < κ),
           ∃ C : ℝ, 0 < C ∧ ∀ q : ℝ, ∃ Cq : ℝ, 0 < Cq ∧ ∀ n : ℕ, 2 ≤ n → ∀ a i z : ℤ,
-            |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.1 (pt2 0 1) - κ →
+            |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.val (pt2 0 1) - κ →
               P {ω | (passageTime ω (vtx a i) (vtx (a + n) z) : ℝ≥0∞) +
                     ENNReal.ofReal (C * Real.log n ^ C) <
                   stripTime a (a + n) ω (vtx a i) (vtx (a + n) z)} ≤
@@ -237,7 +237,7 @@ private theorem same_strip_upper
     (T : ℝ) (hT : 0 < T) :
     ∃ B : ℝ, 0 < B ∧ ∀ᶠ n : ℕ in atTop, 2 ≤ n ∧ ∀ k a : ℤ,
       |(a : ℝ) - k| ≤ T * n →
-      |deriv (slopeCost μ) (((a : ℝ) - k) / n)| ≤ μ.1 (pt2 0 1) - κ →
+      |deriv (slopeCost μ) (((a : ℝ) - k) / n)| ≤ μ.val (pt2 0 1) - κ →
       P {ω | n * slopeCost μ (((a : ℝ) - k) / n) + B * (n : ℝ) ^ (4 / 5 : ℝ) <
         powEndpointTime n ω k a} ≤ ENNReal.ofReal (B * (n : ℝ)⁻¹ ^ (2 : ℕ)) := by
   obtain ⟨c, R, hc, hR, htail⟩ := pow_measure_free_pair_bad F hU.assumptionW
@@ -261,7 +261,7 @@ private theorem same_strip_upper
   have hd : (d : ℝ) = (a : ℝ) - k := Int.cast_sub ..
   have hv : point (vtx n a) - point (vtx 0 k) = pt2 (n : ℝ) (d : ℝ) := by
     simpa only [d, add_sub_cancel, Int.cast_natCast] using pow_point_vtx_sub (n : ℤ) d k
-  have hshape : μ.1 (point (vtx n a) - point (vtx 0 k)) =
+  have hshape : μ.val (point (vtx n a) - point (vtx 0 k)) =
       n * slopeCost μ (((a : ℝ) - k) / n) := by
     rw [hv, ← hd, ← norm_point_vtx_eq_mul_slopeCost μ n (by omega) d]
     congr 1
@@ -355,7 +355,7 @@ theorem same_measure_wrong_start_of_inputs
           μ)
           (κ : ℝ) (_hκ : 0 < κ),
           ∃ C : ℝ, 0 < C ∧ ∀ q : ℝ, ∃ Cq : ℝ, 0 < Cq ∧ ∀ n : ℕ, 2 ≤ n → ∀ a i z : ℤ,
-            |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.1 (pt2 0 1) - κ →
+            |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.val (pt2 0 1) - κ →
               P {ω | (passageTime ω (vtx a i) (vtx (a + n) z) : ℝ≥0∞) +
                     ENNReal.ofReal (C * Real.log n ^ C) <
                   stripTime a (a + n) ω (vtx a i) (vtx (a + n) z)} ≤
@@ -366,7 +366,7 @@ theorem same_measure_wrong_start_of_inputs
     {κ : ℝ} (hκ : 0 < κ) :
     ∃ lam₀ B : ℝ, 0 < lam₀ ∧ lam₀ ≤ κ ∧ 0 < B ∧
       ∀ᶠ n : ℕ in atTop, ∀ (a j : ℤ) (p lam σ : ℝ),
-      |p| ≤ μ.1 (pt2 0 1) - 4 * κ → (Real.log n) ^ (-4 : ℝ) ≤ lam →
+      |p| ≤ μ.val (pt2 0 1) - 4 * κ → (Real.log n) ^ (-4 : ℝ) ≤ lam →
       lam ≤ lam₀ → (σ = 1 ∨ σ = -1) →
       |deriv (slopeCost μ) (((a : ℝ) - j) / n) - p| ≤ lam / 6 →
       let q := p - σ * lam / 2
@@ -381,7 +381,7 @@ theorem same_measure_wrong_start_of_inputs
   obtain ⟨hd, H, hH, hHolder⟩ := pow_slopeCost_deriv_holder μ hC1
   obtain ⟨c, hc, hc₁, hshape⟩ := pow_endpoint_tilt_competitor μ hd hH hHolder
   obtain ⟨R, _, hside⟩ := same_attained_on_side μ hκ hB₁.le (T + 2) (by positivity)
-  let V := μ.1 (pt2 0 1)
+  let V := μ.val (pt2 0 1)
   have hV : 0 ≤ V := apply_nonneg _ _
   let M := (1 + (R : ℝ)) ^ (4 / 5 : ℝ) + B₁
   let K := M + 2 * V

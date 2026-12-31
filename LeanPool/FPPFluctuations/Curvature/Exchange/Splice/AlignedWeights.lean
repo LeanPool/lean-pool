@@ -26,14 +26,14 @@ open CurvatureVariance FPPLattice Set CurvatureVariance.Infra.FPP
 theorem splice_edgeShift_neg_cancel (a : Vertex 1) (x : Edge 1) :
     edgeShift (-a) (edgeShift a x) = x := by
   apply Subtype.ext
-  change Sym2.map (fun v : Vertex 1 => v + -a) (Sym2.map (fun v : Vertex 1 => v + a) x.1) = x.1
+  change Sym2.map (fun v : Vertex 1 => v + -a) (Sym2.map (fun v : Vertex 1 => v + a) x.val) = x.val
   rw [Sym2.map_map]
   have hi : (fun v : Vertex 1 => v + a + -a) = id := by
     funext v
     exact add_neg_cancel_right v a
-  change Sym2.map (fun v => v + a + -a) x.1 = x.1
+  change Sym2.map (fun v => v + a + -a) x.val = x.val
   rw [hi]
-  simpa only [id] using (congrFun Sym2.map_id' x.1)
+  simpa only [id] using (congrFun Sym2.map_id' x.val)
 
 /-- The alignment maps the original site's center to the assignment's center. -/
 theorem splice_siteShift_neg (L d : ℕ) (o o' : Site) :

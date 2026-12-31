@@ -53,7 +53,7 @@ theorem not_arcConnectedSpace_and_not_locallyArcConnectedSpace_of_countable_rang
       by_contra hne
       obtain ⟨p, hp⟩ := hA.exists_injective_path (⟨y, hy⟩ : U) ⟨x, hx⟩
         (fun e ↦ hne (congrArg Subtype.val e))
-      exact noArc (p.map continuous_subtype_val) (Subtype.val_injective.comp hp)
+      exact noArc (p.map continuous_subtypeVal) (Subtype.val_injective.comp hp)
     rwa [← hs.antisymm (singleton_subset_iff.mpr hx)]
 
 namespace OrdinalRayArcs

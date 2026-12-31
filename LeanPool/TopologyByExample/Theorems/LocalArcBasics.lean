@@ -72,7 +72,7 @@ theorem arcConnectedSpace_of_indiscrete_of_locallyArcConnectedSpace
   obtain ⟨V, hVo, hxV, _, hArc⟩ :=
     LocallyArcConnectedSpace.exists_open x univ isOpen_univ (mem_univ x)
   have he : V = univ := ((IndiscreteTopology.isOpen_iff V).mp hVo).resolve_left
-    (Set.nonempty_iff_ne_empty.mp ⟨x, hxV⟩)
+    (Set.ne_empty_iff_nonempty.mpr ⟨x, hxV⟩)
   subst V
   let := (Homeomorph.arcConnectedSpace_iff (Homeomorph.Set.univ X)).mp hArc
   exact ArcConnectedSpace.exists_injective_path x y hxy

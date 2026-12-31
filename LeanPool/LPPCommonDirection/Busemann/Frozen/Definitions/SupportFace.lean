@@ -23,6 +23,6 @@ namespace LPP.Busemann
 /-- The interior contact face of one support tilt. -/
 def supportFace (g : Quadrant → ℝ) (h : SupportTilt g) :
     Set InteriorDirection :=
-  {η | SupportsAt g η h.1}
+  {η | SupportsAt g η h.val}
 
 end LPP.Busemann

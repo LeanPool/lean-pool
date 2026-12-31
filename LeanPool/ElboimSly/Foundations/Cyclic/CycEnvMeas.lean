@@ -85,14 +85,14 @@ theorem envFn_eq_fwdTraj {ν : Measure (I × RingSpace d β)} {δ : CycData I d}
 omit [Fact (0 < β)] in
 theorem measurable_envGood :
     Measurable (fun q : CycGoodSet I d β × CycData I d =>
-      (⟨envMeasure q.1.1 q.2, good_envMeasure (q.1.2 q.2.copy)⟩ : GoodSet d β)) :=
+      (⟨envMeasure q.1.val q.2, good_envMeasure (q.1.property q.2.copy)⟩ : GoodSet d β)) :=
   Measurable.subtype_mk (measurable_envMeasure_aux.comp
-    ((measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd))
+    ((measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd))
 
 theorem measurable_envFn (r : ℝ≥0) :
-    Measurable (fun q : CycGoodSet I d β × CycData I d => envFn q.1.1 q.2 r) := by
+    Measurable (fun q : CycGoodSet I d β × CycData I d => envFn q.1.val q.2 r) := by
   have h1 : Measurable (fun w : (GoodSet d β × ℝ × ℝ) × (Fin d → ℤ) =>
-      fwdTraj w.1.1.2 w.2 w.1.2.1 w.1.2.2) :=
+      fwdTraj w.1.1.property w.2 w.1.2.1 w.1.2.2) :=
     measurable_from_prod_countable_left fun u => measurable_fwdTraj u
   have hsg : Measurable fun q : CycGoodSet I d β × CycData I d => q.2.sgn * q.2.phase := by
     have : Measurable fun δ : CycData I d => δ.sgn * δ.phase := by
@@ -107,30 +107,30 @@ theorem measurable_envFn (r : ℝ≥0) :
   have hst : Measurable fun q : CycGoodSet I d β × CycData I d => q.2.start :=
     measurable_fst.comp (measurable_snd.comp measurable_snd)
   have h2 : Measurable (fun q : CycGoodSet I d β × CycData I d =>
-      (((⟨envMeasure q.1.1 q.2, good_envMeasure (q.1.2 q.2.copy)⟩ : GoodSet d β),
+      (((⟨envMeasure q.1.val q.2, good_envMeasure (q.1.property q.2.copy)⟩ : GoodSet d β),
         q.2.sgn * q.2.phase, q.2.sgn * q.2.phase + r), q.2.start)) :=
     ((measurable_envGood.prodMk (hsg.prodMk (hsg.add measurable_const))).prodMk hst)
   have := h1.comp h2
   convert this using 1
   funext q
-  exact envFn_eq_fwdTraj (q.1.2 q.2.copy) r
+  exact envFn_eq_fwdTraj (q.1.property q.2.copy) r
 
 theorem measurable_envPath :
-    Measurable (fun q : CycGoodSet I d β × CycData I d => envPath q.1.1 q.2) := by
-  have h : Measurable (fun q : CycGoodSet I d β × CycData I d => (envPath q.1.1 q.2).1) := by
+    Measurable (fun q : CycGoodSet I d β × CycData I d => envPath q.1.val q.2) := by
+  have h : Measurable (fun q : CycGoodSet I d β × CycData I d => (envPath q.1.val q.2).val) := by
     rw [CPath.measurable_iff]
     refine ⟨?_, fun r => ?_⟩
-    · have : (fun q : CycGoodSet I d β × CycData I d => (envPath q.1.1 q.2).1.len) =
-          fun _ => ⊤ := funext fun q => (envPath_len (q.1.2 q.2.copy)).1
+    · have : (fun q : CycGoodSet I d β × CycData I d => (envPath q.1.val q.2).val.len) =
+          fun _ => ⊤ := funext fun q => (envPath_len (q.1.property q.2.copy)).1
       rw [this]; exact measurable_const
-    · have : (fun q : CycGoodSet I d β × CycData I d => (envPath q.1.1 q.2).1.fn r) =
-          fun q => envFn q.1.1 q.2 r := funext fun q => by
-        rw [(envPath_len (q.1.2 q.2.copy)).2]
+    · have : (fun q : CycGoodSet I d β × CycData I d => (envPath q.1.val q.2).val.fn r) =
+          fun q => envFn q.1.val q.2 r := funext fun q => by
+        rw [(envPath_len (q.1.property q.2.copy)).2]
       rw [this]; exact measurable_envFn r
   exact Measurable.subtype_mk h
 
 theorem CycPlan.measurable_envRule (P : CycPlan I d β) (k : ℕ) :
-    Measurable fun q : CycGoodSet I d β × CycRecN I d k => envPath q.1.1 (P.start k q.2) := by
+    Measurable fun q : CycGoodSet I d β × CycRecN I d k => envPath q.1.val (P.start k q.2) := by
   have hsnd : Measurable fun q : CycGoodSet I d β × CycRecN I d k => q.2 := measurable_snd
   have hs : Measurable fun q : CycGoodSet I d β × CycRecN I d k => P.start k q.2 :=
     (P.measurable_start k).comp hsnd
@@ -143,9 +143,9 @@ theorem CycPlan.measurable_envRule (P : CycPlan I d β) (k : ℕ) :
 /-- Measurability of record functionals (d): `ν ↦ ρ^𝒫(ν)` is measurable on the good environments.
 -/
 theorem CycPlan.measurable_envFinal (P : CycPlan I d β) :
-    Measurable (fun ν : CycGoodSet I d β => P.envFinal ν.1) := by
+    Measurable (fun ν : CycGoodSet I d β => P.envFinal ν.val) := by
   have h := P.measurable_cycFinal (α := CycGoodSet I d β)
-    (path := fun ν k ρ => envPath ν.1 (P.start k ρ)) (P.measurable_envRule)
+    (path := fun ν k ρ => envPath ν.val (P.start k ρ)) (P.measurable_envRule)
   exact h
 
 end ElboimSly.Cyclic

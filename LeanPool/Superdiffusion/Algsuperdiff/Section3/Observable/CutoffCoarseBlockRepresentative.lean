@@ -214,21 +214,21 @@ abbrev FullBlockUnitSphere (d : ℕ) :=
 /-- Convert a compact Euclidean-sphere direction into CoarseGraining's literal
 doubled vector carrier. -/
 def fullBlockVecOfUnitSphere {d : ℕ} (u : FullBlockUnitSphere d) : FullBlockVec d :=
-  WithLp.ofLp u.1
+  WithLp.ofLp u.val
 
 /-- The Euclidean sphere parameterization has exactly CoarseGraining's squared-norm
 normalization, not an equivalent or rescaled substitute. -/
 theorem fullBlockVecNormSq_fullBlockVecOfUnitSphere {d : ℕ}
     (u : FullBlockUnitSphere d) :
     Ch02.fullBlockVecNormSq (fullBlockVecOfUnitSphere u) = 1 := by
-  have hu : ‖u.1‖ = 1 := mem_sphere_zero_iff_norm.mp u.2
+  have hu : ‖u.val‖ = 1 := mem_sphere_zero_iff_norm.mp u.property
   unfold Ch02.fullBlockVecNormSq fullBlockVecOfUnitSphere
   calc
-    ∑ i, (WithLp.ofLp u.1 i) ^ 2 = ∑ i, ‖u.1 i‖ ^ 2 := by
+    ∑ i, (WithLp.ofLp u.val i) ^ 2 = ∑ i, ‖u.val i‖ ^ 2 := by
       apply Finset.sum_congr rfl
       intro i _
       rw [Real.norm_eq_abs, sq_abs]
-    _ = ‖u.1‖ ^ 2 := (EuclideanSpace.norm_sq_eq u.1).symm
+    _ = ‖u.val‖ ^ 2 := (EuclideanSpace.norm_sq_eq u.val).symm
     _ = 1 := by rw [hu]; norm_num
 
 /-- The joint finite-dimensional quadratic response on the exact compact

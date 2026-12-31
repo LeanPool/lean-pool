@@ -243,7 +243,7 @@ variable {P}
 
 @[simp] theorem twistedZorNorm_apply (x : TwistedZor P) :
     twistedZorNorm P x = x.1.1 * x.2.1 + x.1.2 x.2.2 := by
-  rw [twistedZorNorm, QuadraticMap.comp_apply, LinearEquiv.coe_coe,
+  rw [twistedZorNorm, QuadraticMap.comp_apply, LinearEquiv.coe_toLinearMap,
     twistedZorDualProdEquiv_apply, QuadraticForm.dualProd_apply, dualProdEquiv_apply]
   simp
 

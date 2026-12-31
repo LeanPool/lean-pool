@@ -323,17 +323,8 @@ returns zero off it.
     ContinuousLinearMap.comp_apply,
     lp.singleContinuousLinearMap_apply,
     ContinuousLinearMap.lsmul_apply, smul_eq_mul]
-  change ((∑ i ∈ s, lp.single 2 i
-    ((transverseH2Weight i : ℂ)⁻¹ * a i)) :
-      TransverseScalarFourierL2) n = _
-  rw [show ((∑ i ∈ s, lp.single 2 i
-      ((transverseH2Weight i : ℂ)⁻¹ * a i)) :
-        TransverseScalarFourierL2) n =
-      ∑ i ∈ s, (lp.single 2 i
-        ((transverseH2Weight i : ℂ)⁻¹ * a i)) n by
-    simpa only [Finset.sum_apply] using congrFun (lp.coeFn_sum
-      (fun i ↦ lp.single 2 i
-        ((transverseH2Weight i : ℂ)⁻¹ * a i)) s) n]
+  change ∑ i ∈ s, (lp.single 2 i ((transverseH2Weight i : ℂ)⁻¹ * a i) :
+    TransverseScalarFourierL2) n = _
   by_cases hn : n ∈ s
   · rw [ite_eq_left hn, Finset.sum_eq_single n]
     · exact lp.single_apply_self 2 n _

@@ -50,7 +50,7 @@ structure PrintOrderParametricRoundedResponseJoin
   responseSpine : PrivateRoundedPhysicalDirichletSpine d
   responseSpine_eq : responseSpine = privateRoundedPhysicalDirichletSpine d
   privateOrder_lt_printOrder :
-    responseSpine.order.1 < printCertificateOrder g
+    responseSpine.order.val < printCertificateOrder g
 
 namespace PrintOrderParametricRoundedResponseJoin
 

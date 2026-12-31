@@ -34,21 +34,21 @@ open QED.WickModel (Contraction Line PhotonLine photonMomentum₂)
 variable {N N₁ N₂ nA nf₁ nf₂ nf : ℕ} {κ : Fin N → Wick.VertexKind}
   {e : Fin N₁ ⊕ Fin N₂ ≃ Fin N} {C₁ : Contraction nf₁ nA (leftKinds κ e)}
   {C₂ : Contraction nf₂ 0 (rightKinds κ e)} {C : Contraction nf nA κ}
-  (hC : C.1.2 = dsum (pL κ e nA) C₁.1.2 C₂.1.2) (he : IsShuffle e)
+  (hC : C.val.2 = dsum (pL κ e nA) C₁.val.2 C₂.val.2) (he : IsShuffle e)
   {k : Line C → Fin 4 → ℝ} {k₁ : Line C₁ → Fin 4 → ℝ} {k₂ : Line C₂ → Fin 4 → ℝ}
 
 include hC in
-theorem photon_inl_eq (j : Fin nA) : C.1.2 (.inl j) = pL κ e nA (.inl (C₁.1.2 (.inl j))) := by
+theorem photon_inl_eq (j : Fin nA) : C.val.2 (.inl j) = pL κ e nA (.inl (C₁.val.2 (.inl j))) := by
   rw [hC]
-  exact dsum_apply_inl (pL κ e nA) C₁.1.2 C₂.1.2 (.inl j)
+  exact dsum_apply_inl (pL κ e nA) C₁.val.2 C₂.val.2 (.inl j)
 
 include hC in
 theorem photon_inl_left_iff (j : Fin nA) (a : Wick.PhotonSlot (leftKinds κ e)) :
-    C.1.2 (.inl j) = .inr (psSplit κ e (.inl a)) ↔ C₁.1.2 (.inl j) = .inr a := by
+    C.val.2 (.inl j) = .inr (psSplit κ e (.inl a)) ↔ C₁.val.2 (.inl j) = .inr a := by
   rw [photon_inl_eq hC]
   constructor
   · intro h
-    rcases h' : C₁.1.2 (.inl j) with i | b
+    rcases h' : C₁.val.2 (.inl j) with i | b
     · rw [h'] at h
       exact absurd h (by simp)
     · rw [h', pL_inl_inr] at h
@@ -58,10 +58,10 @@ theorem photon_inl_left_iff (j : Fin nA) (a : Wick.PhotonSlot (leftKinds κ e)) 
 
 include hC in
 theorem photon_inl_ne_right (j : Fin nA) (a : Wick.PhotonSlot (rightKinds κ e)) :
-    C.1.2 (.inl j) ≠ .inr (psSplit κ e (.inr a)) := by
+    C.val.2 (.inl j) ≠ .inr (psSplit κ e (.inr a)) := by
   rw [photon_inl_eq hC]
   intro h
-  rcases h' : C₁.1.2 (.inl j) with i | b
+  rcases h' : C₁.val.2 (.inl j) with i | b
   · rw [h'] at h
     exact absurd h (by simp)
   · rw [h', pL_inl_inr] at h
@@ -82,7 +82,7 @@ theorem photonMomentum₂_split_left (kIn : Fin nA → Fin 4 → ℝ)
     have h0 : ∀ g : PhotonLine C₂,
         ((if (photonLineMap hC he (.inr g)).head = psSplit κ e (.inl a) then
           k (.inr (photonLineMap hC he (.inr g))) else 0) -
-        (if (photonLineMap hC he (.inr g)).1 = psSplit κ e (.inl a) then
+        (if (photonLineMap hC he (.inr g)).val = psSplit κ e (.inl a) then
           k (.inr (photonLineMap hC he (.inr g))) else 0)) = 0 := fun g => by
       obtain ⟨h1, h2⟩ := photonLineMap_right hC he g
       rw [h1, h2]
@@ -109,7 +109,7 @@ theorem photonMomentum₂_split_right (kIn : Fin nA → Fin 4 → ℝ)
     have h0 : ∀ g : PhotonLine C₁,
         ((if (photonLineMap hC he (.inl g)).head = psSplit κ e (.inr a) then
           k (.inr (photonLineMap hC he (.inl g))) else 0) -
-        (if (photonLineMap hC he (.inl g)).1 = psSplit κ e (.inr a) then
+        (if (photonLineMap hC he (.inl g)).val = psSplit κ e (.inr a) then
           k (.inr (photonLineMap hC he (.inl g))) else 0)) = 0 := fun g => by
       obtain ⟨h1, h2⟩ := photonLineMap_left hC he g
       rw [h1, h2]
@@ -126,7 +126,7 @@ section GlueIn
 
 variable (C₁ : Contraction 1 nA (leftKinds κ e)) (C₂ : Contraction 1 0 (rightKinds κ e))
   {a : Wick.FermionVertex (leftKinds κ e)} {c : Wick.FermionVertex (rightKinds κ e)}
-  (ha : C₁.1.1 (.inr a) = .inl 0) (hc : C₂.1.1 (.inl 0) = .inr c) (he : IsShuffle e)
+  (ha : C₁.val.1 (.inr a) = .inl 0) (hc : C₂.val.1 (.inl 0) = .inr c) (he : IsShuffle e)
   (k₁ : Line C₁ → Fin 4 → ℝ) (k₂ : Line C₂ → Fin 4 → ℝ) (r : Fin 4 → ℝ)
 
 theorem photonMomentum₂_glueIn_left (kIn : Fin nA → Fin 4 → ℝ)

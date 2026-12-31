@@ -136,7 +136,7 @@ theorem oneSidedPressureGradientOriginCellOutput_of_past_slice_bounds
     (hsmall i) (hglobal i)
   have hcell : morreyCell (6 / 5 : ℝ) κ
       ((parabolicCylinder (0 : Vec3) 0 R₁).indicator
-        (fun w => Dp w i)) z r.1 ≤
+        (fun w => Dp w i)) z r.val ≤
       morreyNorm (6 / 5 : ℝ) κ
         ((parabolicCylinder (0 : Vec3) 0 R₁).indicator
           (fun w => Dp w i)) := by

@@ -77,7 +77,7 @@ theorem CPath.cnt_rightCont (p : CPath V) (s : ℝ≥0) :
 
 /-- The `a`-th jump time `ς_a`. -/
 noncomputable def CPath.jt (p : CPath V) (a : ℕ) : ℝ≥0∞ :=
-  ⨅ s : {s : ℝ≥0 // a ≤ p.cnt s}, (s.1 : ℝ≥0∞)
+  ⨅ s : {s : ℝ≥0 // a ≤ p.cnt s}, (s.val : ℝ≥0∞)
 
 theorem CPath.jt_le_iff (p : CPath V) (a : ℕ) (s : ℝ≥0) :
     p.jt a ≤ (s : ℝ≥0∞) ↔ a ≤ p.cnt s := by
@@ -99,7 +99,7 @@ theorem CPath.jt_le_iff (p : CPath V) (a : ℕ) (s : ℝ≥0) :
     rw [ENNReal.coe_le_coe] at h2
     exact absurd h2 (not_le.mpr (lt_add_of_pos_right s hε))
   · intro h
-    exact iInf_le (fun s : {s : ℝ≥0 // a ≤ p.cnt s} => (s.1 : ℝ≥0∞)) ⟨s, h⟩
+    exact iInf_le (fun s : {s : ℝ≥0 // a ≤ p.cnt s} => (s.val : ℝ≥0∞)) ⟨s, h⟩
 
 variable [MeasurableSpace V] [Countable V] [MeasurableSingletonClass V]
 

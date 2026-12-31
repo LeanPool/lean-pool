@@ -114,7 +114,7 @@ theorem norm_map_apply_sq_le_mul (f : (adjointComp T).domain) {t u : ℝ} (ht : 
     (hu : u = t + t) (hft : apply T hT hd t (f : H₀) ∈ T.domain)
     (hfu : apply T hT hd u (f : H₀) ∈ T.domain) :
     ‖T ⟨apply T hT hd t (f : H₀), hft⟩‖ ^ 2 ≤
-      ‖T ⟨(f : H₀), f.2.2⟩‖ * ‖T ⟨apply T hT hd u (f : H₀), hfu⟩‖ := by
+      ‖T ⟨(f : H₀), f.property.2⟩‖ * ‖T ⟨apply T hT hd u (f : H₀), hfu⟩‖ := by
   have h1 :
     ‖T ⟨apply T hT hd t (f : H₀), hft⟩‖ ^ 2 =
       ⟪adjointComp T ⟨apply T hT hd t (f : H₀), preserves_domain T hT hd f ht⟩,
@@ -128,7 +128,7 @@ theorem norm_map_apply_sq_le_mul (f : (adjointComp T).domain) {t u : ℝ} (ht : 
       add_time T hT hd ht ht (f : H₀), ← hu]
   have h3 :
     ⟪adjointComp T f, apply T hT hd u (f : H₀)⟫ =
-      ⟪T ⟨(f : H₀), f.2.2⟩, T ⟨apply T hT hd u (f : H₀), hfu⟩⟫ :=
+      ⟪T ⟨(f : H₀), f.property.2⟩, T ⟨apply T hT hd u (f : H₀), hfu⟩⟫ :=
     inner_adjointComp hd f hfu
   rw [h1, h2, h3]
   exact real_inner_le_norm _ _
@@ -161,8 +161,8 @@ The supremum `M` of `‖T (P_t f)‖` over all `t ≥ 0` is finite by
 `y` in that family, hence `M ² ≤ ‖T f‖ M` and `M ≤ ‖T f‖`.  Time zero is allowed. -/
 theorem norm_map_apply_le_of_generator (f : (adjointComp T).domain) {t : ℝ} (ht : 0 ≤ t)
     (hft : apply T hT hd t (f : H₀) ∈ T.domain) :
-    ‖T ⟨apply T hT hd t (f : H₀), hft⟩‖ ≤ ‖T ⟨(f : H₀), f.2.2⟩‖ := by
-  set a := ‖T ⟨(f : H₀), f.2.2⟩‖ with hadef
+    ‖T ⟨apply T hT hd t (f : H₀), hft⟩‖ ≤ ‖T ⟨(f : H₀), f.property.2⟩‖ := by
+  set a := ‖T ⟨(f : H₀), f.property.2⟩‖ with hadef
   have ha0 : 0 ≤ a := norm_nonneg _
   set S : Set ℝ :=
     {y : ℝ |
@@ -220,7 +220,7 @@ theorem inner_adjointComp_apply_le (f : (adjointComp T).domain) {t : ℝ} (ht : 
     inner_adjointComp_self hd f]
   have h := norm_map_apply_le_of_generator T hT hd f ht (preserves_domain T hT hd f ht).2
   nlinarith [h, norm_nonneg (T ⟨apply T hT hd t (f : H₀), (preserves_domain T hT hd f ht).2⟩),
-    norm_nonneg (T ⟨(f : H₀), f.2.2⟩)]
+    norm_nonneg (T ⟨(f : H₀), f.property.2⟩)]
 
 /-! ### graph-norm density: `D(T†T)` is dense in `D(T)` for the graph norm -/
 
@@ -285,7 +285,7 @@ theorem exists_mem_domain_norm_map_apply_le (f : T.domain) {t : ℝ} (ht : 0 ≤
         T ⟨apply T hT hd t (u n), (hPmem n).2⟩ - T ⟨apply T hT hd t (u m), (hPmem m).2⟩ := by
       refine apply_sub_of_eq_sub _ _ _ ?_
       rw [hgval, map_sub T hT hd ht]
-    have h2 : T ⟨(g : H₀), g.2.2⟩ = T ⟨u n, (hu n).2⟩ - T ⟨u m, (hu m).2⟩ :=
+    have h2 : T ⟨(g : H₀), g.property.2⟩ = T ⟨u n, (hu n).2⟩ - T ⟨u m, (hu m).2⟩ :=
       apply_sub_of_eq_sub _ _ _ hgval
     rw [← h1, ← h2]
     exact norm_map_apply_le_of_generator T hT hd g ht (preserves_domain T hT hd g ht).2
@@ -309,7 +309,7 @@ theorem exists_mem_domain_norm_map_apply_le (f : T.domain) {t : ℝ} (ht : 0 ≤
   obtain ⟨z, hz₁, hz₂⟩ := T.mem_graph_iff.mp hgraph
   have hz₁' : (z : H₀) = apply T hT hd t (f : H₀) := hz₁
   have hz₂' : T z = η := hz₂
-  have hmem : apply T hT hd t (f : H₀) ∈ T.domain := by rw [← hz₁']; exact z.2
+  have hmem : apply T hT hd t (f : H₀) ∈ T.domain := by rw [← hz₁']; exact z.property
   refine ⟨hmem, ?_⟩
   have hzeq : (⟨apply T hT hd t (f : H₀), hmem⟩ : T.domain) = z := Subtype.ext hz₁'.symm
   rw [hzeq, hz₂']

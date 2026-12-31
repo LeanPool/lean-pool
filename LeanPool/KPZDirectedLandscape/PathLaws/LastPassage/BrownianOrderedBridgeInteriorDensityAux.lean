@@ -114,14 +114,14 @@ theorem ordered_bridge_paths_split {n : ℕ} (T s : ℝ≥0) (hs : s < T)
     intro h
     constructor
     · intro u
-      exact h ⟨u.1, u.2.1, u.2.2.trans (show (s : ℝ) ≤ T from hs.le)⟩
+      exact h ⟨u.val, u.property.1, u.property.2.trans (show (s : ℝ) ≤ T from hs.le)⟩
     · intro u
-      exact h ⟨u.1, s.coe_nonneg.trans u.2.1, u.2.2⟩
+      exact h ⟨u.val, s.coe_nonneg.trans u.property.1, u.property.2⟩
   · -- Every time is in the prefix or the suffix, including the split time.
     rintro ⟨hp, hq⟩ u
     by_cases hu : (u : ℝ) ≤ s
-    · exact hp ⟨u.1, u.2.1, hu⟩
-    · exact hq ⟨u.1, le_of_not_ge hu, u.2.2⟩
+    · exact hp ⟨u.val, u.property.1, hu⟩
+    · exact hq ⟨u.val, le_of_not_ge hu, u.property.2⟩
 
 /-- The joint prefix and suffix law of independent bridges is the product of
 scalar conditional laws from `hasCondDistrib_suffix_brownianBridgeLaw`. -/
@@ -275,14 +275,14 @@ private theorem ordered_bridgeTimeChange_iff {n : ℕ} {a b : ℝ} (h : a < b)
   constructor
   · intro hX u
     -- Pull each physical time back to its unit-interval coordinate.
-    let v : Icc (0 : ℝ) 1 := ⟨(u.1 - a) / (b - a),
-      div_nonneg (sub_nonneg.mpr u.2.1) (sub_pos.mpr h).le,
-      (div_le_one (sub_pos.mpr h)).mpr (sub_le_sub_right u.2.2 a)⟩
+    let v : Icc (0 : ℝ) 1 := ⟨(u.val - a) / (b - a),
+      div_nonneg (sub_nonneg.mpr u.property.1) (sub_pos.mpr h).le,
+      (div_le_one (sub_pos.mpr h)).mpr (sub_le_sub_right u.property.2 a)⟩
     have hv : BrownianBridgeGibbs.bridgeUnitTime h v = u := by
       apply Subtype.ext
-      change a + (b - a) * ((u.1 - a) / (b - a)) = u.1
+      change a + (b - a) * ((u.val - a) / (b - a)) = u.val
       rw [mul_div_cancel₀ _ (sub_pos.mpr h).ne']
-      exact add_sub_cancel a u.1
+      exact add_sub_cancel a u.val
     simpa only [BrownianBridgeGibbs.bridgeTimeChange, ContinuousMap.comp_apply, hv] using hX v
   · -- Order at every physical time also holds at every parametrized time.
     intro hX u

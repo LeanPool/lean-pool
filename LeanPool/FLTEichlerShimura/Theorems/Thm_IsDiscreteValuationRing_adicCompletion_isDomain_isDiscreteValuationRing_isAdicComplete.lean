@@ -89,7 +89,8 @@ theorem eq_zero_of_forall_mem_pow (x : AdicCompletion (maximalIdeal C) C)
     (h : ∀ n, x ∈ maximalIdeal (AdicCompletion (maximalIdeal C) C) ^ n) : x = 0 := by
   refine AdicCompletion.ext_evalₐ (fun n => ?_)
   have hn := h n
-  rw [AdicCompletion.maximalIdeal_pow_eq_ker_evalₐ, RingHom.mem_ker] at hn
+  rw [AdicCompletion.maximalIdeal_pow_eq_ker_evalₐ, RingHom.mem_ker,
+    AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom] at hn
   rw [hn, map_zero]
 
 theorem algebraMap_pow_ne_zero (ϖ : C) (hϖ : Irreducible ϖ) (m : ℕ) :
@@ -245,7 +246,7 @@ theorem solution
     fun n c hc => ?_,
     fun n w => ?_⟩
   · rw [← maximalIdeal_pow_eq_span ϖ hϖ n, AdicCompletion.maximalIdeal_pow_eq_ker_evalₐ,
-      RingHom.mem_ker,
+      RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
       AdicCompletion.evalₐ_algebraMap, Ideal.Quotient.eq_zero_iff_mem, hϖ.maximalIdeal_eq,
       Ideal.span_singleton_pow] at hc
     exact hc

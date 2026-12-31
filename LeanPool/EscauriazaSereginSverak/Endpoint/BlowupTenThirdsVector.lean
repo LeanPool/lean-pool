@@ -76,7 +76,7 @@ theorem blowup_uniform_vec3Lp_of_components
   intro k
   have hf : ∀ i : Fin 3, MemLp (fun z => f k z i) p μ := by
     intro i
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans_le hp).ne']
     exact lt_of_le_of_lt (hCbound i k) (hC i)
   calc
     eLpNorm (f k) p μ ≤ ∑ i : Fin 3, eLpNorm (fun z => f k z i) p μ :=

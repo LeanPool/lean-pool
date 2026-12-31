@@ -63,7 +63,7 @@ private theorem exists_closedConnected_subset_sdiff_finite {K F : Set (ℝ × �
     have hKfin : K.Finite := hF.subset hemp
     let _ : Finite K := hKfin.to_subtype
     have hcard := BernsteinPlane.cardinal_member ⟨K, hK.isClosed, hc, hnt⟩
-    have hlt : #K < ℵ₀ := Cardinal.lt_aleph0_of_finite K
+    have hlt : #K < ℵ₀ := Cardinal.mk_lt_aleph0 K
     have hle : ℵ₀ ≤ 𝔠 := Cardinal.aleph0_le_continuum
     exact (hlt.trans_le hle).ne hcard
   obtain ⟨y, hyK, hyF⟩ := hKF
@@ -85,9 +85,9 @@ private theorem exists_closedConnected_subset_sdiff_finite {K F : Set (ℝ × �
   let yM : M := ⟨y, hyK, Metric.mem_closedBall_self hρ.le⟩
   let C : Set (ℝ × ℝ) := Subtype.val '' connectedComponent yM
   have hC_cl : IsClosed C :=
-    ((isClosed_connectedComponent (x := yM)).isCompact.image continuous_subtype_val).isClosed
+    ((isClosed_connectedComponent (x := yM)).isCompact.image continuous_subtypeVal).isClosed
   have hC_conn : IsPreconnected C :=
-    isPreconnected_connectedComponent.image Subtype.val continuous_subtype_val.continuousOn
+    isPreconnected_connectedComponent.image Subtype.val continuous_subtypeVal.continuousOn
   have hC_sub : C ⊆ K \ F := by
     rintro _ ⟨z, -, rfl⟩
     exact ⟨z.property.1, fun hzF ↦ hcb_sub z.property.2 (Or.inl hzF)⟩
@@ -107,7 +107,7 @@ private theorem exists_closedConnected_subset_sdiff_finite {K F : Set (ℝ × �
         exact mem_connectedComponent
     let B : Set M := {z : M | dist z.val y = ρ}
     have hB_cl : IsClosed B :=
-      isClosed_eq (continuous_subtype_val.dist continuous_const) continuous_const
+      isClosed_eq (continuous_subtypeVal.dist continuous_const) continuous_const
     have hB_disj : Disjoint B (⋂ s : {s : Set M // IsClopen s ∧ yM ∈ s}, s.val) := by
       rw [← connectedComponent_eq_iInter_isClopen yM, hcomp_eq]
       refine disjoint_left.mpr fun z hzB hz1 ↦ ?_
@@ -129,7 +129,7 @@ private theorem exists_closedConnected_subset_sdiff_finite {K F : Set (ℝ × �
       exact lt_of_le_of_ne hle hne
     obtain ⟨U₀, hU₀_open, hU₀_eq⟩ := isOpen_induced_iff.mp hW_clopen.isOpen
     have hW_img_cl : IsClosed (Subtype.val '' W) :=
-      (hW_clopen.isClosed.isCompact.image continuous_subtype_val).isClosed
+      (hW_clopen.isClosed.isCompact.image continuous_subtypeVal).isClosed
     let U : Set (ℝ × ℝ) := U₀ ∩ Metric.ball y ρ
     let V : Set (ℝ × ℝ) := (Subtype.val '' W)ᶜ
     have hU_open : IsOpen U := hU₀_open.inter Metric.isOpen_ball
@@ -436,7 +436,7 @@ private theorem tendsto_seqLevel : Tendsto seqLevel atTop (𝓝 baseLevel) := by
       (𝓝 (⟨baseLevel, hbaseU⟩ : U)) := by
     rw [BernsteinTPDCorkscrew.isEmbedding_toPlane_upper.isInducing.tendsto_nhds_iff]
     simpa [Function.comp_def] using tendsto_seqPlane
-  exact (continuous_subtype_val.tendsto ⟨baseLevel, hbaseU⟩).comp htendU
+  exact (continuous_subtypeVal.tendsto ⟨baseLevel, hbaseU⟩).comp htendU
 
 private theorem isClosed_insert_seqLevelSet :
     IsClosed (insert baseLevel seqLevelSet) := by
@@ -631,7 +631,7 @@ theorem not_regularSpace : ¬RegularSpace Space := by
     rw [toPlane_seqLevel]
     exact seqPlane_snd_pos N
   have hopen_sub : IsOpen ((Subtype.val : Upper → Level) ⁻¹' (φ ⁻¹' ((V₁ ∪ V₂) ∩ W₁))) :=
-    hopen_both.preimage continuous_subtype_val
+    hopen_both.preimage continuous_subtypeVal
   rw [BernsteinTPDCorkscrew.isEmbedding_toPlane_upper.isInducing.isOpen_iff] at hopen_sub
   obtain ⟨G, hG_open, hG_eq⟩ := hopen_sub
   have hnG : seqPlane N ∈ G := by
@@ -754,7 +754,7 @@ theorem stronglyConnectedSpace : StronglyConnectedSpace Space := by
             (𝓝 (⟨seqLevel n, hseqU⟩ : Upper)) := by
           rw [BernsteinTPDCorkscrew.isEmbedding_toPlane_upper.isInducing.tendsto_nhds_iff]
           simpa [Function.comp_def, toPlane_seqLevel] using htend_plane
-        exact (continuous_subtype_val.tendsto ⟨seqLevel n, hseqU⟩).comp htendU
+        exact (continuous_subtypeVal.tendsto ⟨seqLevel n, hseqU⟩).comp htendU
       have htend : Tendsto a atTop (𝓝 z) := by
         rw [tendsto_nhds]
         intro U hU hzU
@@ -793,7 +793,7 @@ def complOriginHomeomorph :
   invFun y := ⟨⟨y.val⟩, fun h ↦ y.property (congrArg Space.toBase h)⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_toBase.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (continuous_toBase.comp continuous_subtypeVal).subtype_mk _
   continuous_invFun := by
     refine continuous_induced_rng.mpr (continuous_def.mpr fun U hU ↦ ?_)
     obtain ⟨V, W, hV, hW, hUeq⟩ := isOpen_iff.mp hU
@@ -885,7 +885,7 @@ private theorem isPreconnected_ball_sdiff_seqLevelSet {r : ℝ} (hr0 : 0 < r) (h
     · rintro ⟨hd, hnot⟩
       exact ⟨⟨p, hball_pos (toPlane p) hd⟩, ⟨hd, hnot⟩, rfl⟩
   rw [← hval_img]
-  exact hS_up_pre.image Subtype.val continuous_subtype_val.continuousOn
+  exact hS_up_pre.image Subtype.val continuous_subtypeVal.continuousOn
 
 /-- On `Base \ seqSet`, the inclusion `Space.mk : Base → Space` is continuous. -/
 private theorem continuousOn_mk_compl_seqSet : ContinuousOn Space.mk seqSetᶜ := by
@@ -924,7 +924,7 @@ private theorem exists_connected_nhds_origin {O : Set Space} (hO : IsOpen O)
     rw [toPlane_baseLevel]
     linarith [one_lt_basePlane_snd]
   have hopen_sub : IsOpen ((Subtype.val : Upper → Level) ⁻¹' (φ ⁻¹' W)) :=
-    (hW_open.preimage hφ_cont).preimage continuous_subtype_val
+    (hW_open.preimage hφ_cont).preimage continuous_subtypeVal
   rw [BernsteinTPDCorkscrew.isEmbedding_toPlane_upper.isInducing.isOpen_iff] at hopen_sub
   obtain ⟨G, hG_open, hG_eq⟩ := hopen_sub
   have hbaseG : basePlane ∈ G := by
@@ -1104,13 +1104,13 @@ theorem locallyConnectedSpace : LocallyConnectedSpace Space := by
       complOriginHomeomorph.isOpenEmbedding.locallyConnectedSpace
     let x' : {z : Space // z ≠ origin} := ⟨x, hx0⟩
     have hO' : Subtype.val ⁻¹' O ∈ 𝓝 x' :=
-      (hO.preimage continuous_subtype_val).mem_nhds hxO
+      (hO.preimage continuous_subtypeVal).mem_nhds hxO
     obtain ⟨V, ⟨hVo, hx'V, hVc⟩, hVO⟩ :=
       (LocallyConnectedSpace.open_connected_basis x').mem_iff.mp hO'
     have hval_open : IsOpenEmbedding (Subtype.val : {z : Space // z ≠ origin} → Space) :=
       isOpen_compl_singleton.isOpenEmbedding_subtypeVal
     refine ⟨Subtype.val '' V, (hval_open.isOpenMap _ hVo).mem_nhds ⟨x', hx'V, rfl⟩,
-      hVc.isPreconnected.image Subtype.val continuous_subtype_val.continuousOn, ?_⟩
+      hVc.isPreconnected.image Subtype.val continuous_subtypeVal.continuousOn, ?_⟩
     rintro _ ⟨z, hz, rfl⟩
     exact hOU (hVO hz)
   · push Not at hx0

@@ -52,18 +52,18 @@ noncomputable def selfLoopCoeff (P : Params) (C : Contraction nf nA κ) (l : Fer
     (φ : Flavoring κ) (pOut pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ)
     (αOut βIn : Fin nf → Fin 4) (μ : Fin nA → Fin 4) (α β : Wick.FermionVertex κ → Fin 4)
     (lor : Wick.PhotonSlot κ → Fin 4) : ℂ :=
-  (if (∀ i t, C.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-      (∀ t i, C.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-      (∀ j a, C.1.2 (.inl j) = .inr a → lor a = μ j) then 1 else 0) *
+  (if (∀ i t, C.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+      (∀ t i, C.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+      (∀ j a, C.val.2 (.inl j) = .inr a → lor a = μ j) then 1 else 0) *
     (∏ t, Wick.vertexFactor P.e P.δ₁ P.δ₂ P.δm P.δ₃ P.m α β lor
       (psiMomentum C pOut pIn kIn 0) (photonMomentum C pOut pIn kIn 0) t) *
     (1 / I) *
     (∏ f ∈ Finset.univ.erase l, (1 / I) *
-      QED.OneLoop.electronPropagator (P.mass (φ.1 f.1)) P.ε
-        (lineMomentum C pOut pIn kIn 0 (.inl f)) (β f.1) (α f.tail)) *
+      QED.OneLoop.electronPropagator (P.mass (φ.val f.val)) P.ε
+        (lineMomentum C pOut pIn kIn 0 (.inl f)) (β f.val) (α f.tail)) *
     ∏ g : PhotonLine C, (1 / I) *
       QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (lineMomentum C pOut pIn kIn 0 (.inr g))
-        (lor g.1) (lor g.head)
+        (lor g.val) (lor g.head)
 
 variable {C : Contraction nf nA κ}
 
@@ -71,15 +71,15 @@ variable {C : Contraction nf nA κ}
 fermion line `l` from a gauge vertex to itself (all vertices being gauge vertices), the amplitude
 is `∑_{α β lor} selfLoopCoeff · S_tilde(ℓ)_{β_l α_l}`. -/
 theorem contractionAmplitude_eq_of_selfLoop (P : Params) (hκ : ∀ t, κ t = .gauge)
-    {l : FermionLine C} (hl : IsLoopLine (.inl l : Line C)) (hself : l.tail = l.1)
+    {l : FermionLine C} (hl : IsLoopLine (.inl l : Line C)) (hself : l.tail = l.val)
     (φ : Flavoring κ) (pOut pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ)
     (ℓ : Fin 4 → ℝ) (αOut βIn : Fin nf → Fin 4) (μ : Fin nA → Fin 4) :
     contractionAmplitude P C φ pOut pIn kIn ℓ αOut βIn μ =
       ∑ α, ∑ β, ∑ lor, selfLoopCoeff P C l φ pOut pIn kIn αOut βIn μ α β lor *
-        QED.OneLoop.electronPropagator (P.mass (φ.1 l.1)) P.ε ℓ (β l.1) (α l.1) := by
+        QED.OneLoop.electronPropagator (P.mass (φ.val l.val)) P.ε ℓ (β l.val) (α l.val) := by
   classical
   have hends : (Line.ends (.inl l : Line C)).1 = (Line.ends (.inl l : Line C)).2 := by
-    change l.tail.1 = l.1.1
+    change l.tail.val = l.val.val
     rw [hself]
   have hm : ∀ (ℓ' : Fin 4 → ℝ) (g : Line C), g ≠ .inl l →
       lineMomentum C pOut pIn kIn ℓ' g = lineMomentum C pOut pIn kIn 0 g := fun ℓ' g hg =>
@@ -88,12 +88,13 @@ theorem contractionAmplitude_eq_of_selfLoop (P : Params) (hκ : ∀ t, κ t = .g
     lineMomentum_of_isLoopLine hl _ _ _ _
   have hF : ∀ α β : Wick.FermionVertex κ → Fin 4,
       ∏ f : FermionLine C, (1 / I) *
-          QED.OneLoop.electronPropagator (P.mass (φ.1 f.1)) P.ε
-            (lineMomentum C pOut pIn kIn ℓ (.inl f)) (β f.1) (α f.tail) =
-        ((1 / I) * QED.OneLoop.electronPropagator (P.mass (φ.1 l.1)) P.ε ℓ (β l.1) (α l.1)) *
+          QED.OneLoop.electronPropagator (P.mass (φ.val f.val)) P.ε
+            (lineMomentum C pOut pIn kIn ℓ (.inl f)) (β f.val) (α f.tail) =
+        ((1 / I) * QED.OneLoop.electronPropagator (P.mass (φ.val l.val)) P.ε ℓ (β l.val)
+            (α l.val)) *
           ∏ f ∈ Finset.univ.erase l, (1 / I) *
-            QED.OneLoop.electronPropagator (P.mass (φ.1 f.1)) P.ε
-              (lineMomentum C pOut pIn kIn 0 (.inl f)) (β f.1) (α f.tail) := by
+            QED.OneLoop.electronPropagator (P.mass (φ.val f.val)) P.ε
+              (lineMomentum C pOut pIn kIn 0 (.inl f)) (β f.val) (α f.tail) := by
     intro α β
     rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ l), hloop, hself]
     refine congrArg₂ (· * ·) rfl (Finset.prod_congr rfl fun f hf => ?_)
@@ -101,10 +102,10 @@ theorem contractionAmplitude_eq_of_selfLoop (P : Params) (hκ : ∀ t, κ t = .g
   have hG : ∀ lor : Wick.PhotonSlot κ → Fin 4,
       ∏ g : PhotonLine C, (1 / I) *
           QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (lineMomentum C pOut pIn kIn ℓ (.inr g))
-            (lor g.1) (lor g.head) =
+            (lor g.val) (lor g.head) =
         ∏ g : PhotonLine C, (1 / I) *
           QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (lineMomentum C pOut pIn kIn 0 (.inr g))
-            (lor g.1) (lor g.head) := fun lor =>
+            (lor g.val) (lor g.head) := fun lor =>
     Finset.prod_congr rfl fun g _ => by rw [hm ℓ (.inr g) Sum.inr_ne_inl]
   rw [contractionAmplitude]
   refine Finset.sum_congr rfl fun α _ => Finset.sum_congr rfl fun β _ =>
@@ -118,24 +119,24 @@ theorem contractionAmplitude_eq_of_selfLoop (P : Params) (hκ : ∀ t, κ t = .g
 theorem selfLoopCoeff_eq_zero (P : Params) (hκ : ∀ t, κ t = .gauge) (l : FermionLine C)
     (φ : Flavoring κ) (pOut pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ)
     (αOut βIn : Fin nf → Fin 4) (μ : Fin nA → Fin 4) {α β : Wick.FermionVertex κ → Fin 4}
-    (lor : Wick.PhotonSlot κ → Fin 4) (h : β l.1 = α l.1) :
+    (lor : Wick.PhotonSlot κ → Fin 4) (h : β l.val = α l.val) :
     selfLoopCoeff P C l φ pOut pIn kIn αOut βIn μ α β lor = 0 := by
   rw [selfLoopCoeff, prod_vertexFactor_eq_zero hκ _ _ _ _ _ _ α β lor _ _ h]
   ring
 
 /-- The factor depends on the flavoring only through the lines other than the self-loop. -/
 theorem selfLoopCoeff_congr (P : Params) (l : FermionLine C) {φ φ' : Flavoring κ}
-    (hφ : ∀ f ∈ Finset.univ.erase l, φ.1 f.1 = φ'.1 f.1) (pOut pIn : Fin nf → Fin 4 → ℝ)
+    (hφ : ∀ f ∈ Finset.univ.erase l, φ.val f.val = φ'.val f.val) (pOut pIn : Fin nf → Fin 4 → ℝ)
     (kIn : Fin nA → Fin 4 → ℝ) (αOut βIn : Fin nf → Fin 4) (μ : Fin nA → Fin 4)
     (α β : Wick.FermionVertex κ → Fin 4) (lor : Wick.PhotonSlot κ → Fin 4) :
     selfLoopCoeff P C l φ pOut pIn kIn αOut βIn μ α β lor =
       selfLoopCoeff P C l φ' pOut pIn kIn αOut βIn μ α β lor := by
   have hprod : ∏ f ∈ Finset.univ.erase l, (1 / I) *
-      QED.OneLoop.electronPropagator (P.mass (φ.1 f.1)) P.ε
-        (lineMomentum C pOut pIn kIn 0 (.inl f)) (β f.1) (α f.tail) =
+      QED.OneLoop.electronPropagator (P.mass (φ.val f.val)) P.ε
+        (lineMomentum C pOut pIn kIn 0 (.inl f)) (β f.val) (α f.tail) =
       ∏ f ∈ Finset.univ.erase l, (1 / I) *
-        QED.OneLoop.electronPropagator (P.mass (φ'.1 f.1)) P.ε
-          (lineMomentum C pOut pIn kIn 0 (.inl f)) (β f.1) (α f.tail) :=
+        QED.OneLoop.electronPropagator (P.mass (φ'.val f.val)) P.ε
+          (lineMomentum C pOut pIn kIn 0 (.inl f)) (β f.val) (α f.tail) :=
     Finset.prod_congr rfl fun f hf => by rw [hφ f hf]
   rw [selfLoopCoeff, selfLoopCoeff, hprod]
 
@@ -163,13 +164,13 @@ namespace IsTP
 variable {a b c u : Fin 3}
 
 /-- The flavor of the self-loop vertex `c` under `tpFlavoring c f` is `f`. -/
-theorem tpFlavoring_c (f : Fin 3) : (tpFlavoring c f).1 (Wick.fv c) = f := by
+theorem tpFlavoring_c (f : Fin 3) : (tpFlavoring c f).val (Wick.fv c) = f := by
   simp [tpFlavoring]
 
 /-- **The flavorings preserved by a tadpole**: the open line is an electron line, and the
 self-loop may have any flavor. -/
 theorem preserves_iff (hC : IsTP C a b c u) (φ : Flavoring gauge3) :
-    Preserves C φ ↔ φ = tpFlavoring c (φ.1 (Wick.fv c)) := by
+    Preserves C φ ↔ φ = tpFlavoring c (φ.val (Wick.fv c)) := by
   have hab := hC.hab
   have hbc := hC.hbc
   have hac := hC.hac
@@ -177,10 +178,10 @@ theorem preserves_iff (hC : IsTP C a b c u) (φ : Flavoring gauge3) :
   have hfb : Wick.fv b ≠ Wick.fv c := fv3_injective.ne hbc
   constructor
   · intro hφ
-    have ha : φ.1 (Wick.fv a) = 0 := by
+    have ha : φ.val (Wick.fv a) = 0 := by
       have := hφ (.inl 0)
       rwa [hC.out] at this
-    have hb : φ.1 (Wick.fv b) = 0 := by
+    have hb : φ.val (Wick.fv b) = 0 := by
       have := hφ (.inr (Wick.fv a))
       rw [hC.ab] at this
       exact this.trans ha
@@ -206,7 +207,7 @@ theorem sum_preserves (hC : IsTP C a b c u) {M : Type*} [AddCommMonoid M]
     [DecidablePred (Preserves C)] (F : Flavoring gauge3 → M) :
     ∑ φ ∈ (Finset.univ : Finset (Flavoring gauge3)).filter (Preserves C), F φ =
       ∑ f : Fin 3, F (tpFlavoring c f) := by
-  refine Finset.sum_nbij' (fun φ => φ.1 (Wick.fv c)) (tpFlavoring c)
+  refine Finset.sum_nbij' (fun φ => φ.val (Wick.fv c)) (tpFlavoring c)
     (fun _ _ => Finset.mem_univ _)
     (fun f _ => Finset.mem_filter.mpr ⟨Finset.mem_univ _, (hC.preserves_iff _).mpr (by
       rw [tpFlavoring_c])⟩)
@@ -217,7 +218,7 @@ theorem sum_preserves (hC : IsTP C a b c u) {M : Type*} [AddCommMonoid M]
 /-- The closed fermion loop at `c`. -/
 def closedLoop (hC : IsTP C a b c u) : ClosedLoop C :=
   ⟨Quotient.mk _ (.inr (Wick.fv c)), fun i h => by
-    have h' : Equiv.Perm.SameCycle C.1.1 (.inl i) (.inr (Wick.fv c)) := Quotient.exact h
+    have h' : Equiv.Perm.SameCycle C.val.1 (.inl i) (.inr (Wick.fv c)) := Quotient.exact h
     rcases sameCycle_of_swap hC.cc hC.cc h'.symm with h'' | h'' <;>
       exact Sum.inl_ne_inr h''⟩
 
@@ -230,9 +231,9 @@ theorem eq_closedLoop (hC : IsTP C a b c u) (q : ClosedLoop C) : q = hC.closedLo
   rcases fermion_field_cases hC.hab hC.hbc hC.hac y with rfl | rfl | rfl | rfl
   · exact absurd rfl (hq 0)
   · exact absurd (Quotient.sound
-      (show Equiv.Perm.SameCycle C.1.1 _ _ from ⟨1, by simp [hC.out]⟩)) (hq 0)
+      (show Equiv.Perm.SameCycle C.val.1 _ _ from ⟨1, by simp [hC.out]⟩)) (hq 0)
   · exact absurd (Quotient.sound
-      (show Equiv.Perm.SameCycle C.1.1 _ _ from ⟨1, by simp [hC.inn]⟩)).symm (hq 0)
+      (show Equiv.Perm.SameCycle C.val.1 _ _ from ⟨1, by simp [hC.inn]⟩)).symm (hq 0)
   · rfl
 
 /-- The regulator weight of the flavor-`f` self-loop is `c_f`. -/
@@ -240,13 +241,13 @@ theorem loopWeight_tpFlavoring (P : Params) (hC : IsTP C a b c u) (f : Fin 3) :
     loopWeight P C (tpFlavoring c f) = P.loopCoeff f := by
   classical
   rw [loopWeight, Fintype.prod_eq_single hC.closedLoop fun q hq => absurd (hC.eq_closedLoop q) hq]
-  have hmem0 : Equiv.Perm.SameCycle C.1.1
-      (Quotient.out (Quotient.mk (Equiv.Perm.SameCycle.setoid C.1.1) (.inr (Wick.fv c))))
+  have hmem0 : Equiv.Perm.SameCycle C.val.1
+      (Quotient.out (Quotient.mk (Equiv.Perm.SameCycle.setoid C.val.1) (.inr (Wick.fv c))))
       (.inr (Wick.fv c)) :=
-    Quotient.exact (Quotient.out_eq (Quotient.mk (Equiv.Perm.SameCycle.setoid C.1.1)
+    Quotient.exact (Quotient.out_eq (Quotient.mk (Equiv.Perm.SameCycle.setoid C.val.1)
       (.inr (Wick.fv c))))
   change P.loopCoeff (fermionFlavor (tpFlavoring c f) (Quotient.out (Quotient.mk
-    (Equiv.Perm.SameCycle.setoid C.1.1) (.inr (Wick.fv c))))) = _
+    (Equiv.Perm.SameCycle.setoid C.val.1) (.inr (Wick.fv c))))) = _
   rcases sameCycle_of_swap hC.cc hC.cc hmem0.symm with h | h <;> rw [h] <;>
     simp [fermionFlavor, tpFlavoring]
 
@@ -262,10 +263,10 @@ theorem regulatedAmplitude_eq (P : Params) (hC : IsTP C a b c u)
   simp only [hC.loopWeight_tpFlavoring]
 
 /-- The self-loop is indexed by `c` and returns to `c`. -/
-theorem loopC_val (hC : IsTP C a b c u) : hC.loopC.1 = Wick.fv c := rfl
+theorem loopC_val (hC : IsTP C a b c u) : hC.loopC.val = Wick.fv c := rfl
 
 /-- The self-loop returns to its vertex. -/
-theorem tail_loopC (hC : IsTP C a b c u) : hC.loopC.tail = hC.loopC.1 := tail_fline hC.cc
+theorem tail_loopC (hC : IsTP C a b c u) : hC.loopC.tail = hC.loopC.val := tail_fline hC.cc
 
 /-- **The regulated amplitude of a tadpole**, as a sum of factors independent of the loop
 momentum times the entries of `∑_f c_f S_tilde_f(ℓ)`; the factors vanish on the diagonal. -/
@@ -278,9 +279,9 @@ theorem exists_regulatedAmplitude_eq (P : Params) (hC : IsTP C a b c u)
         ∑ α, ∑ β, ∑ lor, X α β lor * ∑ f : Fin 3, (P.loopCoeff f : ℂ) *
           QED.OneLoop.electronPropagator (P.mass f) P.ε ℓ (β (Wick.fv c)) (α (Wick.fv c)) := by
   have hcongr : ∀ f : Fin 3, ∀ g ∈ Finset.univ.erase hC.loopC,
-      (tpFlavoring c f).1 g.1 = (tpFlavoring c 0).1 g.1 := by
+      (tpFlavoring c f).val g.val = (tpFlavoring c 0).val g.val := by
     intro f g hg
-    have hne : g.1 ≠ Wick.fv c := fun h => (Finset.mem_erase.mp hg).1 (Subtype.ext h)
+    have hne : g.val ≠ Wick.fv c := fun h => (Finset.mem_erase.mp hg).1 (Subtype.ext h)
     simp [tpFlavoring, hne]
   refine ⟨selfLoopCoeff P C hC.loopC (tpFlavoring c 0) pOut pIn kIn αOut βIn μ,
     fun α β lor h => selfLoopCoeff_eq_zero P (fun _ => rfl) hC.loopC _ _ _ _ _ _ _ lor h,

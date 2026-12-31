@@ -130,7 +130,7 @@ private theorem ModularCurve.exists_phiIrreducible_of_finrank_eq (N : ℕ) [NeZe
         rw [hz0]
         simp
       · obtain ⟨r, s, hrs⟩ :=
-          (IntermediateField.mem_adjoin_simple_iff ℚ (z : LaurentSeries ℚ)).mp z.2
+          (IntermediateField.mem_adjoin_simple_iff ℚ (z : LaurentSeries ℚ)).mp z.property
         have hs0 : Polynomial.aeval jq s ≠ 0 := by
           intro h0
           apply hz

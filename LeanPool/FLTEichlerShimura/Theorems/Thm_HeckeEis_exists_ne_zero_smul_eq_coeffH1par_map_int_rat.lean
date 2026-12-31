@@ -28,6 +28,7 @@ import Mathlib.RingTheory.SimpleRing.Principal
 import LeanPool.FLTEichlerShimura.Theorems.Thm_HeckeEis_binaryFormRepSL_neg_one_apply
 import LeanPool.FLTEichlerShimura.Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
 import LeanPool.FLTEichlerShimura.Definitions.Def_P2M_Util
+public import Mathlib.Algebra.MvPolynomial.CommRing
 
 /-!
 # Rational parabolic classes have nonzero integral multiples
@@ -184,7 +185,7 @@ def pushCoeff (P : MvPolynomial (Fin 2) R) : MvPolynomial (Fin 2) R' :=
   classical
   rw [pushCoeff, coeff_sum]
   simp only [coeff_monomial]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with h
   · rfl
   · rw [notMem_support_iff.mp h, map_zero]
@@ -221,7 +222,7 @@ theorem pushCoeff_binarySubst (M : Matrix (Fin 2) (Fin 2) ℤ) (P : MvPolynomial
     rw [notMem_support_iff.mp hd', mul_zero]
 
 def pushForm (n : ℕ) (P : ↥(BinaryForm R n)) :
-    ↥(BinaryForm R' n) := ⟨pushCoeff f P, pushCoeff_mem f n P.2⟩
+    ↥(BinaryForm R' n) := ⟨pushCoeff f P, pushCoeff_mem f n P.property⟩
 
 @[scoped simp] theorem coe_pushForm (n : ℕ) (P : ↥(BinaryForm R n)) :
     ((pushForm f n P : ↥(BinaryForm R' n)) : MvPolynomial (Fin 2) R') = pushCoeff f P := rfl
@@ -292,13 +293,16 @@ theorem IsInt.add {P Q : MvPolynomial (Fin 2) ℚ} (hP : IsInt P) (hQ : IsInt Q)
     IsInt (P + Q) := fun d => by
   obtain ⟨a, ha⟩ :=
     hP d; obtain ⟨b, hb⟩ := hQ d; exact ⟨a + b, by
-      rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, ha, hb]; push_cast; rfl⟩
+      rw [AddMonoidAlgebra.coeff_add, add_apply, ha, hb]; push_cast; rfl⟩
 theorem IsInt.neg {P : MvPolynomial (Fin 2) ℚ} (hP : IsInt P) : IsInt (-P) := fun d => by
-  obtain ⟨a, ha⟩ := hP d; exact ⟨-a, by rw [coeff_neg, ha]; push_cast; rfl⟩
+  obtain ⟨a, ha⟩ := hP d; exact ⟨-a, by
+    rw [AddMonoidAlgebra.coeff_neg, neg_apply, ha]; push_cast; rfl⟩
 theorem IsInt.zsmul {P : MvPolynomial (Fin 2) ℚ} (hP : IsInt P) (m : ℤ) :
     IsInt (m • P) := fun d => by
   obtain ⟨a, ha⟩ := hP d
-  exact ⟨m * a, by rw [← Int.cast_smul_eq_zsmul ℚ m P, coeff_smul, ha, smul_eq_mul]; push_cast; rfl⟩
+  exact ⟨m * a, by
+    rw [← Int.cast_smul_eq_zsmul ℚ m P, AddMonoidAlgebra.coeff_smul_apply, ha, smul_eq_mul]
+    push_cast; rfl⟩
 theorem IsInt.binarySubst {P : MvPolynomial (Fin 2) ℚ} (hP : IsInt P) (M : Matrix (Fin 2) (Fin 2) ℤ)
     :
     IsInt (HeckeEis.binarySubst ℚ M P) := by
@@ -318,7 +322,7 @@ theorem coeff_intModel (P : MvPolynomial (Fin 2) ℚ) (d : Fin 2 →₀ ℕ) :
   classical
   rw [intModel, coeff_sum]
   simp only [coeff_monomial]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with h
   · rfl
   · rw [notMem_support_iff.mp h, Rat.num_zero]
@@ -349,8 +353,10 @@ theorem exists_isInt_zsmul_family {ι : Type*} (s : Finset ι) (P : ι → MvPol
   refine ⟨D, hD, fun i hi d => ?_⟩
   by_cases hd : d ∈ (P i).support
   · obtain ⟨m, hm⟩ := h _ (Finset.mem_biUnion.mpr ⟨i, hi, Finset.mem_image_of_mem _ hd⟩)
-    exact ⟨m, by rw [← Int.cast_smul_eq_zsmul ℚ D, coeff_smul, smul_eq_mul, hm]⟩
-  · exact ⟨0, by rw [← Int.cast_smul_eq_zsmul ℚ D, coeff_smul, notMem_support_iff.mp hd,
+    exact ⟨m, by
+      rw [← Int.cast_smul_eq_zsmul ℚ D, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, hm]⟩
+  · exact ⟨0, by rw [← Int.cast_smul_eq_zsmul ℚ D, AddMonoidAlgebra.coeff_smul_apply,
+      notMem_support_iff.mp hd,
       smul_zero]; simp⟩
 
 abbrev ιZQ : ℤ →+ ℚ := (Int.castRingHom ℚ).toAddMonoidHom
@@ -373,7 +379,7 @@ theorem coe_pushForm_ι (n : ℕ) (P : ↥(BinaryForm ℤ n)) :
 theorem exists_eq_pushForm_of_isInt (n : ℕ) {Q : ↥(BinaryForm ℚ n)}
     (hQ : IsInt (Q : MvPolynomial (Fin 2) ℚ)) :
     ∃ P : ↥(BinaryForm ℤ n), pushForm ιZQ n P = Q := by
-  refine ⟨⟨intModel Q, intModel_mem n Q.2⟩, Subtype.ext ?_⟩
+  refine ⟨⟨intModel Q, intModel_mem n Q.property⟩, Subtype.ext ?_⟩
   rw [coe_pushForm_ι]
   exact map_intModel hQ
 
@@ -572,8 +578,8 @@ theorem isParabolicCocycle_of_cuspWitnesses (n N : ℕ) [NeZero N]
       by
       rw [hγeq, hσ]; group
     rw [e1]
-    exact Subgroup.mul_mem _ (Subgroup.mul_mem _ (Subgroup.inv_mem _ g₀.2)
-      (Subgroup.mul_mem _ (Subgroup.inv_mem _ hεmem) γ.2)) g₀.2
+    exact Subgroup.mul_mem _ (Subgroup.mul_mem _ (Subgroup.inv_mem _ g₀.property)
+      (Subgroup.mul_mem _ (Subgroup.inv_mem _ hεmem) γ.property)) g₀.property
   obtain ⟨k, hk⟩ := cuspWidth_dvd N (cuspRep N q) hconj_mem
   have hpow : cuspRep N q * ModularGroup.T ^ h * (cuspRep N q)⁻¹ = ((cuspGen N q : Gamma0 N) : SL(2,
     ℤ)) ^ k :=
@@ -607,9 +613,9 @@ theorem isParabolicCocycle_of_cuspWitnesses (n N : ℕ) [NeZero N]
       have h2 :=
         congrArg (fun P : ↥(BinaryForm ℤ n) => AddMonoidAlgebra.coeff (P : MvPolynomial (Fin 2) ℤ)
           d) h1
-      simp only [Submodule.coe_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
-        Submodule.coe_zero, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at h2
-      simp only [Submodule.coe_zero, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+      simp only [Submodule.coe_add, AddMonoidAlgebra.coeff_add, add_apply,
+        Submodule.coe_zero, AddMonoidAlgebra.coeff_zero, zero_apply] at h2
+      simp only [Submodule.coe_zero, AddMonoidAlgebra.coeff_zero, zero_apply]
       omega
     rw [hγm, hycoc m₁ γ', hym₁, zero_add, hρm₁, one_apply_eq_self, map_mul, hρm₁, one_mul]
     exact hpar'
@@ -626,22 +632,25 @@ theorem mk_eq_zero_of_odd (n N : ℕ) (hodd : Odd n)
     change binaryFormRepSL ℚ n (-1) v = -v
     rw [binaryFormRepSL_neg_one_apply, Odd.neg_one_pow hodd]
     exact neg_one_smul ℚ v
-  have hz := z.2.1
-  have htwo : ((2 : ℚ) • z.1) ∈ coeffCoboundaries ((binaryFormRepSL ℚ n).comp (Gamma0 N).subtype) :=
+  have hz := z.property.1
+  have htwo : ((2 : ℚ) • z.val) ∈ coeffCoboundaries ((binaryFormRepSL ℚ n).comp (Gamma0 N).subtype)
+      :=
     by
     rw [mem_coeffCoboundaries_iff]
-    refine ⟨-((z.1) m₁), funext fun g => ?_⟩
+    refine ⟨-((z.val) m₁), funext fun g => ?_⟩
     have hcomm : g * m₁ = m₁ * g := Subtype.ext (by simp [hm₁])
     have h1 := hz g m₁
     have h2 := hz m₁ g
     rw [hcomm, h2, hρm] at h1
-    have h4 : z.1 g + z.1 g = z.1 m₁ - ((binaryFormRepSL ℚ n).comp (Gamma0 N).subtype) g (z.1 m₁) :=
+    have h4 : z.val g + z.val g = z.val m₁ - ((binaryFormRepSL ℚ n).comp (Gamma0 N).subtype) g
+        (z.val m₁) :=
       by
       rw [eq_sub_iff_add_eq]
-      calc z.1 g + z.1 g + ((binaryFormRepSL ℚ n).comp (Gamma0 N).subtype) g (z.1 m₁)
-          = z.1 g + (z.1 g + ((binaryFormRepSL ℚ n).comp (Gamma0 N).subtype) g (z.1 m₁)) := by abel
-        _ = z.1 g + (z.1 m₁ + -z.1 g) := by rw [h1]
-        _ = z.1 m₁ := by abel
+      calc z.val g + z.val g + ((binaryFormRepSL ℚ n).comp (Gamma0 N).subtype) g (z.val m₁)
+          = z.val g + (z.val g + ((binaryFormRepSL ℚ n).comp (Gamma0 N).subtype) g (z.val m₁)) := by
+              abel
+        _ = z.val g + (z.val m₁ + -z.val g) := by rw [h1]
+        _ = z.val m₁ := by abel
     rw [map_neg, Pi.smul_apply, two_smul, h4]
     abel
   have : coeffH1parMk ((binaryFormRepSL ℚ n).comp (Gamma0 N).subtype) ((2 : ℚ) • z) = 0 := by
@@ -685,9 +694,11 @@ theorem main
       rw [one_apply_eq_self]
       exact (binaryFormRepSL_neg_one_apply ℤ n P).trans (hgen ℤ P)
     obtain ⟨_, S, _, hS⟩ := Group.fg_iff'.mp (instGroupFG_Gamma0 N)
-    choose w hw using fun q : SL(2, ℤ) ⧸ Gamma0 N => z.2.2 (cuspGen N q) (trace_cuspGen_sq N q)
+    choose w hw using fun q : SL(2, ℤ) ⧸ Gamma0 N => z.property.2 (cuspGen N q)
+        (trace_cuspGen_sq N q)
     obtain ⟨D₁, hD₁, hint₁⟩ :=
-      exists_isInt_zsmul_family S (fun g => ((z.1 g : ↥(BinaryForm ℚ n)) : MvPolynomial (Fin 2) ℚ))
+      exists_isInt_zsmul_family S (fun g => ((z.val g : ↥(BinaryForm ℚ n)) : MvPolynomial
+          (Fin 2) ℚ))
     obtain ⟨D₂, hD₂, hint₂⟩ :=
       exists_isInt_zsmul_family (Finset.univ : Finset (SL(2, ℤ) ⧸ Gamma0 N))
       (fun q => ((w q : ↥(BinaryForm ℚ n)) : MvPolynomial (Fin 2) ℚ))
@@ -712,23 +723,26 @@ theorem main
         MvPolynomial (Fin 2) ℚ)
       rw [hρQ', binaryFormRepSL_apply_coe]
       exact hv.binarySubst _
-    have hint : ∀ g : Gamma0 N, IsInt ((((((D₁ * D₂ : ℤ)) : ℚ) • z).1 g : ↥(BinaryForm ℚ n)) :
+    have hint : ∀ g : Gamma0 N, IsInt ((((((D₁ * D₂ : ℤ)) : ℚ) • z).val g : ↥(BinaryForm ℚ n)) :
       MvPolynomial (Fin 2) ℚ) :=
       by
       intro g
-      refine mem_of_mem_coeffCocycles_of_closure_eq_top ((((D₁ * D₂ : ℤ)) : ℚ) • z).2.1 M hMρ hS
+      refine mem_of_mem_coeffCocycles_of_closure_eq_top ((((D₁ * D₂ : ℤ)) : ℚ) • z).property.1 M hMρ
+          hS
         (fun g hg => ?_) g
-      change IsInt ((((((D₁ * D₂ : ℤ)) : ℚ) • z).1 g : ↥(BinaryForm ℚ n)) : MvPolynomial (Fin 2) ℚ)
-      rw [show (((((D₁ * D₂ : ℤ)) : ℚ) • z).1 g : ↥(BinaryForm ℚ n)) = (((D₁ * D₂ : ℤ)) : ℚ) • z.1 g
+      change IsInt ((((((D₁ * D₂ : ℤ)) : ℚ) • z).val g : ↥(BinaryForm ℚ n)) : MvPolynomial
+          (Fin 2) ℚ)
+      rw [show (((((D₁ * D₂ : ℤ)) : ℚ) • z).val g : ↥(BinaryForm ℚ n)) =
+          (((D₁ * D₂ : ℤ)) : ℚ) • z.val g
         from rfl, Submodule.coe_smul,
         Int.cast_smul_eq_zsmul, mul_comm, mul_smul]
       exact (hint₁ g hg).zsmul D₂
     choose y hy using fun g => exists_eq_pushForm_of_isInt n (hint g)
-    have hyv : ∀ g, pushForm ιZQ n (y g) = (((D₁ * D₂ : ℤ)) : ℚ) • z.1 g := fun g => hy g
+    have hyv : ∀ g, pushForm ιZQ n (y g) = (((D₁ * D₂ : ℤ)) : ℚ) • z.val g := fun g => hy g
     have hycoc : y ∈ coeffCocycles ((binaryFormRepSL ℤ n).comp (Gamma0 N).subtype) := by
       intro g h
       apply pushForm_ι_injective n
-      rw [hy, ((((D₁ * D₂ : ℤ)) : ℚ) • z).2.1 g h, hρZ', hρQ', pushForm_add,
+      rw [hy, ((((D₁ * D₂ : ℤ)) : ℚ) • z).property.1 g h, hρZ', hρQ', pushForm_add,
         pushForm_binaryFormRepSL, hy, hy]
     have hWq : ∀ q, ∃ W : ↥(BinaryForm ℤ n),
         y (cuspGen N q) = binaryFormRepSL ℤ n ((cuspGen N q : Gamma0 N) : SL(2, ℤ)) W - W := by

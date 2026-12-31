@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Wigner transport and interference on a cubic lattice
+  description: >-
+    Positive-frequency packets of the linearized free transverse update on odd periodic cubic
+    grids obey a closed Wigner step at a stable timestep. The Wigner readout has exact position
+    and momentum marginals. At a fixed stable timestep, finite bands converge uniformly on
+    bounded slow-time intervals to the streaming packet, the Wigner overlap is conserved, the
+    phase step is reversible, and an explicit two-mode family has a negative Wigner value at
+    every tick.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 81Q05
+  - 39A14
+sources:
+- title: LeanWignerDerivation
+  id: https://github.com/gpartin/LeanWignerDerivation/tree/85913c3715a2ef8f3e4dcc72bae81f32d5b13ca2
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+- title: On the Quantum Correction For Thermodynamic Equilibrium
+  id: https://doi.org/10.1103/PhysRev.40.749
+  relationship: other
+  note: Wigner's original phase-space formulation.
+related_formalizations:
+- name: gpartin/LeanWignerDerivation
+  id: https://github.com/gpartin/LeanWignerDerivation/tree/85913c3715a2ef8f3e4dcc72bae81f32d5b13ca2
+  relationship: adapts
+  note: 'Source revision recorded on import: 85913c3715a2ef8f3e4dcc72bae81f32d5b13ca2.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19Wigner.wigner_closed_native_tick
+  - declaration: C19Wigner.native_wigner_packet_converges
+  - declaration: C19Wigner.native_wigner_sampled_shear
+  - declaration: C19Wigner.phaseSpaceInner_wigner_spatial
+  - declaration: C19Wigner.phaseSpace_reversal
+  - declaration: C19Wigner.native_wigner_overlap_conserved
+  - declaration: C19Wigner.native_two_mode_negativity
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

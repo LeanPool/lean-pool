@@ -1,0 +1,36 @@
+slug: cubic-lattice-airy-wave-packets
+title: Airy wave packets with a stationary center on a cubic lattice
+summary: "One explicit positive-frequency packet of the free transverse centered update on the infinite cubic lattice has an exactly stationary intensity center. The maxima on a fixed axial detector scan have positive second difference at three equally spaced native ticks. The proof derives the parabolic Airy comparison and bounds native phase, aperture, and cutoff errors."
+branch: mathematical physics
+entry_module: LeanPool.C19Airy
+authors:
+- G. D. Partin
+source:
+  title: LeanAiryDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanAiryDerivation/tree/fc6ebb883a2912835c0bf1161ee4070dd4468fab
+  github_repo: gpartin/LeanAiryDerivation
+  commit: fc6ebb883a2912835c0bf1161ee4070dd4468fab
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the research. AI assistance produced the Lean proofs and their downstream port.
+main_declarations:
+- C19Airy.freeTruncation_airy_error
+- C19Airy.witness_cutoff_match
+- C19Airy.explicit_witness
+main_results:
+- declaration: C19Airy.freeTruncation_airy_error
+  informal: "The truncated cubic Fourier packet approaches a parabolically translated Airy profile with an explicit tail bound."
+- declaration: C19Airy.witness_cutoff_match
+  informal: "A single prepared spectrum meets a uniform amplitude budget on the fixed scan at three native ticks."
+- declaration: C19Airy.explicit_witness
+  informal: "The same centered packet has positive weight, a fixed intensity center, and a positive peak second difference."
+tags:
+- mathematical-physics
+- quantum-dynamics
+- fourier-analysis
+msc:
+- 81Q05
+- 39A14

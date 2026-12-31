@@ -40,7 +40,7 @@ theorem classElem_coeff [Group G] [Fintype G]
   rw [show ((∑ g : G, c g • MonoidAlgebra.single g 1).coeff k) =
     ∑ g : G, (c g • MonoidAlgebra.single g (1 : ℂ)).coeff k from by
       rw [MonoidAlgebra.coeff_sum]
-      exact Finsupp.finsetSum_apply _ _ _]
+      exact _root_.sum_apply _ _ _]
   rw [Finset.sum_congr rfl (fun g _ => show
       (c g • MonoidAlgebra.single g (1 : ℂ)).coeff k =
       if g = k then c g else 0 from by
@@ -48,7 +48,8 @@ theorem classElem_coeff [Group G] [Fintype G]
         c g • (MonoidAlgebra.single g (1 : ℂ)).coeff k from
       MonoidAlgebra.coeff_smul_apply (c g) _ k]
     rw [show (MonoidAlgebra.single g (1 : ℂ)).coeff k =
-      if g = k then 1 else 0 from Finsupp.single_apply]
+      if g = k then 1 else 0 from by
+        simp [Finsupp.single_apply, eq_comm]]
     by_cases h : g = k <;> simp [h])]
   rw [Finset.sum_ite_eq' Finset.univ k c]
   rw [ite_eq_left (Finset.mem_univ k)]

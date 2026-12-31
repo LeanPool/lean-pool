@@ -227,8 +227,8 @@ theorem exists_inter_eq_vadd_segment_of_mem_depBody (hF : PolytopeSet F)
   have hpt : ∀ x, a * ν₁ x + b * ν₂ x = 0 := fun x ↦ by
     simpa using congrArg (fun φ : Module.Dual ℝ W ↦ φ x) hs
   -- Both coefficients are positive, since the facet normals are nonzero.
-  have hne₁ : ν₁ ≠ 0 := facetNormal_ne_zero hF h0 hd (e _).2
-  have hne₂ : ν₂ ≠ 0 := facetNormal_ne_zero hF h0 hd (e _).2
+  have hne₁ : ν₁ ≠ 0 := facetNormal_ne_zero hF h0 hd (e _).property
+  have hne₂ : ν₂ ≠ 0 := facetNormal_ne_zero hF h0 hd (e _).property
   have ha : 0 < a := by
     refine (hz₁.1 _).lt_of_ne fun h ↦ hne₂ (LinearMap.ext fun x ↦ ?_)
     have ha0 : a = 0 := h.symm

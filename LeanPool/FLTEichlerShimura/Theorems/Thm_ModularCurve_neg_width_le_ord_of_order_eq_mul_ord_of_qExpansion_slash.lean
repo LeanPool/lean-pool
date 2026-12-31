@@ -346,7 +346,7 @@ theorem solution
     obtain ⟨k, g, h₁, hh₁, hxgh⟩ :=
       ModularCurve.exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange_qExpFunctionFieldC
         Γ hT
-        (x : LaurentSeries ℂ) (by rw [← hF]; exact x.2)
+        (x : LaurentSeries ℂ) (by rw [← hF]; exact x.property)
     have hH : h₁.mul h₁ ≠ 0 := by
       intro h0
       apply hh₁

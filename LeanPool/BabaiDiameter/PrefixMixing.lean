@@ -9,6 +9,9 @@ public import Mathlib.Tactic.TypeStar
 public import Mathlib.Tactic.Lemma
 public import Mathlib.Analysis.InnerProductSpace.Spectrum
 
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+import Mathlib.Data.Fintype.CardEmbedding
+
 /-!
 # Averaging a test function on a prefix and a suffix
 

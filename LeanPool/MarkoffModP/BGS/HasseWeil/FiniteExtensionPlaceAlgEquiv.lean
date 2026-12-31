@@ -42,12 +42,12 @@ the base prime. -/
 def heightOneSpectrumFiberEquivPrimesOver (p : HeightOneSpectrum R) :
     {q : HeightOneSpectrum A // HeightOneSpectrum.under R q = p} ≃
       p.asIdeal.primesOver A where
-  toFun q := ⟨q.1.asIdeal, q.1.isPrime, ⟨by
-    have h := congrArg HeightOneSpectrum.asIdeal q.2
+  toFun q := ⟨q.val.asIdeal, q.val.isPrime, ⟨by
+    have h := congrArg HeightOneSpectrum.asIdeal q.property
     exact h.symm⟩⟩
   invFun P := ⟨primeOverHeightOne p P, by
     apply HeightOneSpectrum.ext
-    exact (Ideal.over_def P.1 p.asIdeal).symm⟩
+    exact (Ideal.over_def P.val p.asIdeal).symm⟩
   left_inv q := by
     apply Subtype.ext
     apply HeightOneSpectrum.ext
@@ -262,24 +262,24 @@ noncomputable def finiteExtensionInfinityPlaceEquivOfAlgEquiv
   let eFibers :
       {q : HeightOneSpectrum A // HeightOneSpectrum.under R q = p} ≃
         {q : HeightOneSpectrum B // HeightOneSpectrum.under R q = p} :=
-    { toFun := fun q => ⟨ePlaces q.1, by
+    { toFun := fun q => ⟨ePlaces q.val, by
           calc
-            HeightOneSpectrum.under R (ePlaces q.1) =
-                HeightOneSpectrum.under R q.1 := by
-              exact heightOneSpectrumEquivOfAlgEquiv_under eAB q.1
-            _ = p := q.2⟩
-      invFun := fun q => ⟨ePlaces.symm q.1, by
+            HeightOneSpectrum.under R (ePlaces q.val) =
+                HeightOneSpectrum.under R q.val := by
+              exact heightOneSpectrumEquivOfAlgEquiv_under eAB q.val
+            _ = p := q.property⟩
+      invFun := fun q => ⟨ePlaces.symm q.val, by
           calc
-            HeightOneSpectrum.under R (ePlaces.symm q.1) =
-                HeightOneSpectrum.under R q.1 := by
-              exact heightOneSpectrumEquivOfAlgEquiv_under eAB.symm q.1
-            _ = p := q.2⟩
+            HeightOneSpectrum.under R (ePlaces.symm q.val) =
+                HeightOneSpectrum.under R q.val := by
+              exact heightOneSpectrumEquivOfAlgEquiv_under eAB.symm q.val
+            _ = p := q.property⟩
       left_inv := fun q => by
         apply Subtype.ext
-        exact ePlaces.left_inv q.1
+        exact ePlaces.left_inv q.val
       right_inv := fun q => by
         apply Subtype.ext
-        exact ePlaces.right_inv q.1 }
+        exact ePlaces.right_inv q.val }
   exact
     (heightOneSpectrumFiberEquivPrimesOver R A p).symm.trans
       (eFibers.trans (heightOneSpectrumFiberEquivPrimesOver R B p))
@@ -317,55 +317,55 @@ field over the constant field. -/
 theorem finiteExtensionInfinityPlace_degree_eq_residue_finrank
     (P : FiniteExtensionInfinityPlace K L) :
     finiteExtensionPlaceDegree K L (.inr P) =
-      Module.finrank K P.1.ResidueField := by
+      Module.finrank K P.val.ResidueField := by
   let p := (ratFuncInfinityPlace K).asIdeal
   let : CommRing (RatFuncInfinityIntegralClosure K L) :=
     Subalgebra.toCommRing (integralClosure (RatFuncInfinityIntegers K) L)
   let : Algebra (RatFuncInfinityIntegers K)
       (RatFuncInfinityIntegralClosure K L) :=
     SubalgebraClass.toAlgebra (integralClosure (RatFuncInfinityIntegers K) L)
-  let : P.1.LiesOver p := by
+  let : P.val.LiesOver p := by
     simpa [p] using Ideal.primesOver.liesOver
       (ratFuncInfinityPlace K).asIdeal P
-  let : Algebra (Localization.AtPrime p) (Localization.AtPrime P.1) :=
-    Localization.AtPrime.algebraOfLiesOver p P.1
-  let : Algebra (RatFuncInfinityIntegers K) (Localization.AtPrime P.1) :=
+  let : Algebra (Localization.AtPrime p) (Localization.AtPrime P.val) :=
+    Localization.AtPrime.algebraOfLiesOver p P.val
+  let : Algebra (RatFuncInfinityIntegers K) (Localization.AtPrime P.val) :=
     RingHom.toAlgebra
       ((algebraMap (RatFuncInfinityIntegralClosure K L)
-        (Localization.AtPrime P.1)).comp
+        (Localization.AtPrime P.val)).comp
         (algebraMap (RatFuncInfinityIntegers K)
           (RatFuncInfinityIntegralClosure K L)))
   let : SMul (RatFuncInfinityIntegers K) (Localization.AtPrime p) :=
     Algebra.toSMul
-  let : SMul (Localization.AtPrime p) (Localization.AtPrime P.1) :=
+  let : SMul (Localization.AtPrime p) (Localization.AtPrime P.val) :=
     Algebra.toSMul
-  let : SMul (RatFuncInfinityIntegers K) (Localization.AtPrime P.1) :=
+  let : SMul (RatFuncInfinityIntegers K) (Localization.AtPrime P.val) :=
     Algebra.toSMul
   let : IsScalarTower (RatFuncInfinityIntegers K) (Localization.AtPrime p)
-      (Localization.AtPrime P.1) := by
+      (Localization.AtPrime P.val) := by
     refine IsScalarTower.of_algebraMap_eq
       (R := RatFuncInfinityIntegers K)
       (S := Localization.AtPrime p)
-      (A := Localization.AtPrime P.1) (fun x => ?_)
+      (A := Localization.AtPrime P.val) (fun x => ?_)
     simp only [RingHom.algebraMap_toAlgebra, RingHom.comp_apply,
       Localization.localRingHom_to_map]
-  let : Algebra p.ResidueField P.1.ResidueField :=
+  let : Algebra p.ResidueField P.val.ResidueField :=
     IsLocalRing.ResidueField.instAlgebra
-  let : Module p.ResidueField P.1.ResidueField := Algebra.toModule
-  let _ : Module.Free p.ResidueField P.1.ResidueField :=
-    Module.Free.of_divisionRing p.ResidueField P.1.ResidueField
-  let : IsScalarTower K p.ResidueField P.1.ResidueField := inferInstance
-  rw [finiteExtensionPlaceDegree, Ideal.inertiaDeg_eq p P.1]
+  let : Module p.ResidueField P.val.ResidueField := Algebra.toModule
+  let _ : Module.Free p.ResidueField P.val.ResidueField :=
+    Module.Free.of_divisionRing p.ResidueField P.val.ResidueField
+  let : IsScalarTower K p.ResidueField P.val.ResidueField := inferInstance
+  rw [finiteExtensionPlaceDegree, Ideal.inertiaDeg_eq p P.val]
   have hbase : Module.finrank K p.ResidueField = 1 :=
     by simpa [p] using
       (ratFuncInfinityPlaceResidueEquiv K).toLinearEquiv.finrank_eq
   calc
-    Module.finrank p.ResidueField P.1.ResidueField =
-        1 * Module.finrank p.ResidueField P.1.ResidueField := by simp
+    Module.finrank p.ResidueField P.val.ResidueField =
+        1 * Module.finrank p.ResidueField P.val.ResidueField := by simp
     _ = Module.finrank K p.ResidueField *
-        Module.finrank p.ResidueField P.1.ResidueField := by rw [hbase]
-    _ = Module.finrank K P.1.ResidueField :=
-      Module.finrank_mul_finrank K p.ResidueField P.1.ResidueField
+        Module.finrank p.ResidueField P.val.ResidueField := by rw [hbase]
+    _ = Module.finrank K P.val.ResidueField :=
+      Module.finrank_mul_finrank K p.ResidueField P.val.ResidueField
 
 /-- Corresponding finite places have the same absolute degree. -/
 @[simp]
@@ -390,8 +390,8 @@ omit [DecidableEq K] [FiniteDimensional (RatFunc K) L] [FiniteDimensional (RatFu
 @[simp]
 theorem finiteExtensionInfinityPlaceEquivOfAlgEquiv_asIdeal
     (e : L ≃ₐ[RatFunc K] M) (P : FiniteExtensionInfinityPlace K L) :
-    (finiteExtensionInfinityPlaceEquivOfAlgEquiv K L M e P).1 =
-      P.1.comap
+    (finiteExtensionInfinityPlaceEquivOfAlgEquiv K L M e P).val =
+      P.val.comap
         (ratFuncInfinityIntegralClosureAlgEquivOfAlgEquiv K L M e).symm := by
   rfl
 
@@ -399,13 +399,14 @@ theorem finiteExtensionInfinityPlaceEquivOfAlgEquiv_asIdeal
 the constant field. -/
 noncomputable def finiteExtensionInfinityPlaceResidueFieldAlgEquivOfAlgEquiv
     (e : L ≃ₐ[RatFunc K] M) (P : FiniteExtensionInfinityPlace K L) :
-    P.1.ResidueField ≃ₐ[K]
-      (finiteExtensionInfinityPlaceEquivOfAlgEquiv K L M e P).1.ResidueField := by
+    P.val.ResidueField ≃ₐ[K]
+      (finiteExtensionInfinityPlaceEquivOfAlgEquiv K L M e P).val.ResidueField := by
   let eInf := ratFuncInfinityIntegralClosureAlgEquivOfAlgEquiv K L M e
-  change P.1.ResidueField ≃ₐ[K] (P.1.comap eInf.symm).ResidueField
-  exact Ideal.residueFieldAlgEquiv P.1 (P.1.comap eInf.symm)
+  change P.val.ResidueField ≃ₐ[K] (P.val.comap eInf.symm.toRingEquiv.toRingHom).ResidueField
+  exact Ideal.residueFieldAlgEquiv P.val (P.val.comap eInf.symm.toRingEquiv.toRingHom)
     (eInf.restrictScalars K) (by
-      change P.1 = (P.1.comap eInf.symm).comap eInf
+      change P.val =
+        (P.val.comap eInf.symm.toRingEquiv.toRingHom).comap eInf.toRingEquiv.toRingHom
       exact (Ideal.comap_of_equiv eInf.toRingEquiv).symm)
 
 omit [FiniteDimensional (RatFunc K) L] [FiniteDimensional (RatFunc K) M] in
@@ -420,9 +421,9 @@ theorem finiteExtensionInfinityPlaceEquivOfAlgEquiv_degree
     finiteExtensionPlaceDegree K M
         (.inr (finiteExtensionInfinityPlaceEquivOfAlgEquiv K L M e P)) =
         Module.finrank K
-          (finiteExtensionInfinityPlaceEquivOfAlgEquiv K L M e P).1.ResidueField :=
+          (finiteExtensionInfinityPlaceEquivOfAlgEquiv K L M e P).val.ResidueField :=
       finiteExtensionInfinityPlace_degree_eq_residue_finrank K M _
-    _ = Module.finrank K P.1.ResidueField :=
+    _ = Module.finrank K P.val.ResidueField :=
       (finiteExtensionInfinityPlaceResidueFieldAlgEquivOfAlgEquiv
         K L M e P).toLinearEquiv.finrank_eq.symm
     _ = finiteExtensionPlaceDegree K L (.inr P) :=

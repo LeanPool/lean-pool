@@ -37,10 +37,11 @@ variable {E} [Field E] [NumberField E] [IsCMField E] [StablyUnram E] {w : FinPla
 number r ≡ 3 mod 4. -/
 lemma StablyUnram.exists_sq_eq_q_of_inert (h : star w = w) : ∃ r, r ^ 2 = w.q ∧ r % 4 = 3 := by
   obtain ⟨i, ω, a, b, ⟨⟩⟩ := ‹StablyUnram E›.exists_i_c₀
-  let := Quotient.field w.1
+  let := Quotient.field w.asIdeal
   apply_fun Ideal.Quotient.mk w at *
   obtain ⟨hcard, hmod⟩ := @card_selfAdjoint _ _
-    (starRingOfInvolution (quotientMap _ _ congr($h.1).ge) (Quot.ind (congrArg _ <| star_star ·)))
+    (starRingOfInvolution (quotientMap _ _ congr($(h).asIdeal).ge) (Quot.ind (congrArg _ <|
+        star_star ·)))
     _ i a (b.trans_ne (by grind [one_add_one_eq_two, mem_star_place, eq_zero_iff_mem]))
   exact ⟨_, hcard.trans (Ideal.absNorm_eq_natCard w.asIdeal).symm, hmod⟩
 

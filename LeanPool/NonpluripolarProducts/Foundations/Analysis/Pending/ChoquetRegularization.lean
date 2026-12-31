@@ -88,7 +88,7 @@ theorem exists_countable_uscRegularization_sSup_eq [SecondCountableTopology X]
       refine iSup₂_le fun y hy => ?_
       rw [sSup_apply]
       refine iSup_le fun f => ?_
-      exact (le_iSup₂ (f := fun y (_ : y ∈ b) => f.1 y) y hy).trans (hgsup b f.1 f.2)
+      exact (le_iSup₂ (f := fun y (_ : y ∈ b) => f.val y) y hy).trans (hgsup b f.val f.property)
     _ ≤ ⨆ y ∈ U, sSup T y := by
       refine iSup_le fun k => iSup₂_le fun y hy => ?_
       have hk : g b k ∈ T := mem_insert_of_mem _ (mem_biUnion hbB (mem_range_self k))

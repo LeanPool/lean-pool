@@ -280,7 +280,7 @@ theorem rankLayerCoefficient_tensor_coe (w : σ → ℕ) (α : σ →₀ ℕ)
   | tmul a p =>
     simp only [LinearMap.baseChange_tmul, Submodule.subtype_apply,
       F.rankLayerCoefficient_coe, F.associatedDegree.realAdaptedPolynomialMap_coefficient_tmul]
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
 
 theorem rankLayerCoefficient_tensor_horizontal (w : σ → ℕ) (α : σ →₀ ℕ)
     (x : ℝ ⊗[ℚ] F.associatedDegree.adaptedLieSubalgebra w) :

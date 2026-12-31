@@ -40,7 +40,7 @@ lemma mem_range_of_approx [s : Fact (shiftDiff N π).Surjective]
     [i : Fact (shiftDiff M π').Injective] (f : N →+ M) (hf : ∀ n, f (π • n) = π' • f n)
     {X : Type*} (g : X → M) (h : ∀ x, ∃ n y, g x = f n + π' • g y) x : ∃ n, f n = g x := by
   choose n y e using h
-  exact (s.1 (n <| y^[·] x)).rec fun u h ↦ ⟨_, congrFun (@i.1 (f ∘ u) (g <| y^[·] x) (by
+  exact (s.out (n <| y^[·] x)).rec fun u h ↦ ⟨_, congrFun (@i.out (f ∘ u) (g <| y^[·] x) (by
     grind [shiftDiff, =_ congrFun h, y.iterate_succ_apply'])) 0⟩
 
 lemma exists_eq_pow_mul_of_not_forall_dvd (π x : R) (h : ¬∀ n, π ^ n ∣ x) : ∃ n c, x = π ^ n * c ∧

@@ -76,7 +76,6 @@ theorem twist_spec (v : FinPlace K) (τ : Gal(K/ℚ)) (x : 𝓞 K) :
   have he : emb v (twist v τ) x - emb v τ x ^ v.resPrime.val = emb v 1 z := by
     rw [map_sub, map_pow]
     simp [twist, y, emb_apply]
-    rfl
   rw [he, emb_norm, inv_one, AlgEquiv.one_apply]
   exact frob_spec v y
 

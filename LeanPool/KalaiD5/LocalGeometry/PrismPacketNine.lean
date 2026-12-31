@@ -85,11 +85,11 @@ private theorem five_le_natCard_edges_mem_of_facet (hX : PolytopeSet X)
   rw [finsum_eq_sum_of_fintype] at hsum
   -- every facet `G' ∋ q` has `deg_{G'} q ≥ 3`
   have hnn : ∀ G' : {G : Face X // G.rank = 4 ∧ q ∈ (G : Set E)},
-      0 ≤ (Nat.card {K : Face (G'.1 : Set E) // K.rank = 2 ∧ q ∈ (K : Set E)} : ℤ) - 3 := by
+      0 ≤ (Nat.card {K : Face (G'.val : Set E) // K.rank = 2 ∧ q ∈ (K : Set E)} : ℤ) - 3 := by
     intro G'
-    have hG'P : PolytopeSet (G'.1 : Set E) := G'.1.isFaceOf.polytopeSet hX
-    have h := hG'P.finrank_le_natCard_edges_mem (mem_extremePoints_face.2 ⟨G'.2.2, hq⟩)
-    rw [G'.1.finrank_vectorSpan_of_rank_eq_add_one (k := 3) G'.2.1] at h
+    have hG'P : PolytopeSet (G'.val : Set E) := G'.val.isFaceOf.polytopeSet hX
+    have h := hG'P.finrank_le_natCard_edges_mem (mem_extremePoints_face.2 ⟨G'.property.2, hq⟩)
+    rw [G'.val.finrank_vectorSpan_of_rank_eq_add_one (k := 3) G'.property.1] at h
     omega
   have h1 := Finset.single_le_sum (fun G' _ ↦ hnn G')
     (Finset.mem_univ (⟨G, hG, hqG⟩ : {G : Face X // G.rank = 4 ∧ q ∈ (G : Set E)}))
@@ -211,7 +211,7 @@ theorem ncard_extremePoints_eq_seven_or_eight_of_prismPacket (hX : PolytopeSet X
   -- Step 1: the apex of the mate of each square of `R`
   let Sq := {C : Face (R : Set E) // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4}
   have hapex : ∀ C : Sq, ∃ p, p ∈ extremePoints ℝ X ∧ p ∉ (R : Set E) ∧
-      (∀ b ∈ extremePoints ℝ (C.1 : Set E), IsEdge X p b) ∧ 5 ≤ {z | IsEdge X p z}.ncard := by
+      (∀ b ∈ extremePoints ℝ (C.val : Set E), IsEdge X p b) ∧ 5 ≤ {z | IsEdge X p z}.ncard := by
     rintro ⟨C, hC, hC4⟩
     have hCR : R.ofFace C ≤ R := fun z hz ↦ C.isFaceOf.isExtreme.subset hz
     obtain ⟨G, hG, hQG, hGR, hG5⟩ := hpack (R.ofFace C) hC hC4 hCR
@@ -267,7 +267,8 @@ theorem ncard_extremePoints_eq_seven_or_eight_of_prismPacket (hX : PolytopeSet X
   have hinj : ∀ C C' : Sq, C ≠ C' → p C ≠ p C' := by
     intro C C' hne heq
     refine hA (p C) ⟨hpX C, hpR C⟩ fun r hr ↦ ?_
-    rw [hRP.prism_extremePoints_eq_union_squares hRpoly C.2.1 C.2.2 C'.2.1 C'.2.2
+    rw [hRP.prism_extremePoints_eq_union_squares hRpoly C.property.1 C.property.2 C'.property.1
+        C'.property.2
       fun h ↦ hne (Subtype.ext h)] at hr
     rcases hr with hr | hr
     · exact hpe C r hr
@@ -275,10 +276,10 @@ theorem ncard_extremePoints_eq_seven_or_eight_of_prismPacket (hX : PolytopeSet X
       exact hpe C' r hr
   -- Step 3: three distinct apices give `f₁ ≥ 9 + 5 + 4 + 4`
   have h := natCard_edges_add_le hX R (hpR C₁) (hpR C₂) (hpR C₃) (hinj _ _ h12) (hinj _ _ h13)
-    (hinj _ _ h23) (S₁ := {z | IsEdge X (p C₁) z}) (S₂ := extremePoints ℝ (C₂.1 : Set E))
-    (S₃ := extremePoints ℝ (C₃.1 : Set E)) (fun z hz ↦ hz) (hpe C₂) (hpe C₃)
+    (hinj _ _ h23) (S₁ := {z | IsEdge X (p C₁) z}) (S₂ := extremePoints ℝ (C₂.val : Set E))
+    (S₃ := extremePoints ℝ (C₃.val : Set E)) (fun z hz ↦ hz) (hpe C₂) (hpe C₃)
     (fun h ↦ hpR C₁ (hVRsub h)) (fun h ↦ hpR C₁ (hVRsub h)) (fun h ↦ hpR C₂ (hVRsub h))
-  rw [hR9, C₂.2.2, C₃.2.2] at h
+  rw [hR9, C₂.property.2, C₃.property.2] at h
   have := hp5 C₁
   omega
 

@@ -467,7 +467,8 @@ theorem optimizerFeasibilityStateBound_le_guardPolynomial
         betheThresholdFeasibilityBudget (n - 1) upper.value
           (rawExplicitOptimizerInnerRadius n
             (rationalMatrixEntryBitBound A)).value := by
-    rw [betheThresholdFeasibilityBudget, hRthreshold]
+    dsimp only [betheThresholdFeasibilityBudget]
+    rw [hRthreshold]
     simp only [pow_two]
   rw [machineOptimizerFeasibilityStateGuardSource,
     machineOptimizerFeasibilityEllipsoidDimensionUnary_encode hn,

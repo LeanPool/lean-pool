@@ -117,7 +117,7 @@ theorem selectedCreationExponent_eq_iff (r s : ℕ)
       apply Finsupp.ext
       intro o
       have ho := congrArg (fun m : Option V →₀ ℕ => m o) h
-      simp only [Finsupp.add_apply] at ho
+      simp only [add_apply] at ho
       rw [← hu] at ho
       omega
     have hr : r = s := by
@@ -139,7 +139,7 @@ theorem hop_weight_change (m : Option V →₀ ℕ) (receiver donor : V)
   have hl : l + Finsupp.single (some donor) 1 = m :=
     Finsupp.sub_add_single_one_cancel (ne_of_gt hpos)
   have hld : l (some donor) + 1 = m (some donor) := by
-    simpa only [Finsupp.add_apply, Finsupp.single_eq_same] using
+    simpa only [add_apply, Finsupp.single_eq_same] using
       congrArg (fun k : Option V →₀ ℕ => k (some donor)) hl
   have hlu : l (some receiver) = m (some receiver) := by
     simp [l, Finsupp.tsub_apply, hne]

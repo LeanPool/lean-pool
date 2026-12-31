@@ -111,7 +111,7 @@ theorem slowCurlPath_supported (G : C(K, Space →ᵇ Space →L[ℝ] Space)) (h
     (hs : ∀ t, p t ∈ Supported P Space S hS) (t : K) :
     EulerCylinderSlowCurl.path P G p t ∈ Supported P Space S hS := by
   change (∑ i : Fin 3, EulerCylinderSlowCurl.term P G p i) t ∈ Supported P Space S hS
-  rw [ContinuousMap.sum_apply]
+  rw [sum_apply]
   apply (Supported P Space S hS).sum_mem
   intro i _
   exact EulerLpOperatorField.full_mem (liftMeasure P) (spatialSet P S) (spatialSet_measurable P S

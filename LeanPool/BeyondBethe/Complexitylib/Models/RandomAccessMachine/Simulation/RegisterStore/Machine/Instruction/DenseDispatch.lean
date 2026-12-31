@@ -221,16 +221,12 @@ theorem denseDispatchProgramTM_hoareTime_frame
               (selector - 1)) := by
         rintro inp work out ⟨⟨hinp, hworkEq, hout⟩, hnonzero⟩
         have hsucc : selector = (selector - 1) + 1 := by omega
-        have hvalue : (work tapes.liftedLhs).HasBinaryNat
-            ((selector - 1) + 1) := by
-          rw [hworkEq]
-          rw [hsucc] at hselector
+        have hvalue : (work tapes.liftedLhs).HasBinaryNat ((selector - 1) + 1) := by
+          rw [hworkEq, ← hsucc]
           exact hselector
         have hinpParked : TM.Parked inp := by simpa [hinp] using! hinput
         have houtParked : TM.Parked out := by simpa [hout] using! houtput
-        have hworkParked : ∀ i, TM.Parked (work i) := by
-          intro i
-          simpa [hworkEq] using! hwork₀Parked i
+        have hworkParked : ∀ i, TM.Parked (work i) := hworkEq.symm ▸ hwork₀Parked
         have hpred := TM.binaryPredTM_hoareTime_frame tapes.liftedLhs
           (selector - 1) inp work out hvalue hinpParked.read_ne_start
           (fun i _ => (hworkParked i).read_ne_start)
@@ -300,6 +296,12 @@ theorem denseDispatchProgramTM_hoareTime_frame
             exact ⟨hinp', hwork', hout'⟩)
           hrecursive'
         exact hseq inp work out ⟨rfl, rfl, rfl⟩
+      have hreads (inp : Tape) (work : Fin (n + 1) → Tape) (out : Tape)
+          (hpre : pre inp work out) :
+          inp.read ≠ Γ.start ∧ (∀ i, (work i).read ≠ Γ.start) ∧ out.read ≠ Γ.start := by
+        rcases hpre with ⟨rfl, rfl, rfl⟩
+        exact ⟨hinput.read_ne_start, fun i => (hwork₀Parked i).read_ne_start,
+          houtput.read_ne_start⟩
       by_cases hzero : selector = 0
       · subst selector
         intro inp work out hpre
@@ -308,13 +310,7 @@ theorem denseDispatchProgramTM_hoareTime_frame
         have hread : (work tapes.liftedLhs).read = Γ.blank := by
           rw [hpre.2.1]
           exact hselector.read_eq_blank_iff.mpr rfl
-        have hinpRead : inp.read ≠ Γ.start := by
-          simpa [hpre.1] using! hinput.read_ne_start
-        have hworkRead : ∀ i, (work i).read ≠ Γ.start := by
-          intro i
-          simpa [hpre.2.1] using! (hwork₀Parked i).read_ne_start
-        have houtRead : out.read ≠ Γ.start := by
-          simp [hpre.2.2]
+        obtain ⟨hinpRead, hworkRead, houtRead⟩ := hreads inp work out hpre
         obtain ⟨done, hreach', hhalt', hdoneInput, hdoneWork,
             hdoneOutput⟩ :=
           TM.branchWorkBlankTM_reachesIn_blank_frame tapes.liftedLhs
@@ -336,13 +332,7 @@ theorem denseDispatchProgramTM_hoareTime_frame
           apply hzero
           exact hselector.read_eq_blank_iff.mp (by
             simpa [hpre.2.1] using! hblankRead)
-        have hinpRead : inp.read ≠ Γ.start := by
-          simpa [hpre.1] using! hinput.read_ne_start
-        have hworkRead : ∀ i, (work i).read ≠ Γ.start := by
-          intro i
-          simpa [hpre.2.1] using! (hwork₀Parked i).read_ne_start
-        have houtRead : out.read ≠ Γ.start := by
-          simp [hpre.2.2]
+        obtain ⟨hinpRead, hworkRead, houtRead⟩ := hreads inp work out hpre
         obtain ⟨done, hreach', hhalt', hdoneInput, hdoneWork,
             hdoneOutput⟩ :=
           TM.branchWorkBlankTM_reachesIn_nonblank_frame tapes.liftedLhs

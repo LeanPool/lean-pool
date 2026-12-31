@@ -38,7 +38,7 @@ def push : C(Nerve V,Nerve U) where
   toFun y := ⟨(C.weights y).val,(C.weights y).property.1,(C.weights y).property.2.1,by
     obtain ⟨x,hx⟩ := (C.weights y).property.2.2
     exact ⟨C.witness x,hx⟩⟩
-  continuous_toFun := (continuous_subtype_val.comp C.weights.continuous).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.comp C.weights.continuous).subtype_mk _
 
 theorem push_mem_iff (y : Nerve V) (b : B) :
     C.push y ∈ star U b ↔ ∃ i, φ i = b ∧ y ∈ star V i :=

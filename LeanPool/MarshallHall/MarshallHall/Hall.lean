@@ -107,7 +107,7 @@ private theorem witness_of_fixed_basis_generators
       B.repr (h : E) =
         FreeGroup.map (fun y : Y => (y : X)) w := by
     intro h
-    have hm : (h : E) ∈ Subgroup.map (eK : K →* E) HKH := h.2
+    have hm : (h : E) ∈ Subgroup.map (eK : K →* E) HKH := h.property
     rcases Subgroup.mem_map.mp hm with ⟨k, hk, hkh⟩
     have hkH : (k : FreeGroup α) ∈ H := by
       exact hk
@@ -150,27 +150,24 @@ private theorem witness_of_fixed_basis_generators
     inclusion := by
       intro h
       change wK.equiv (Monoid.Coprod.inl
-        (subgroupComapEquiv H K hHK h)) = ⟨h.1, hHK h.2⟩
+        (subgroupComapEquiv H K hHK h)) = ⟨h.val, hHK h.property⟩
       rw [wK.inclusion]
       rfl
   }⟩
 
-theorem finite_core_free_factor
-    (H : Subgroup (FreeGroup α))
+theorem finite_core_free_factor (H : Subgroup (FreeGroup α))
     (A : Set (LeftCosetQuotient H)) [Finite A]
     (base : A)
-    (hbase : base.1 = Quotient.mk'' (1 : FreeGroup α))
+    (hbase : base.val = Quotient.mk'' (1 : FreeGroup α))
     [MulAction (FreeGroup α) A]
     (S : Finset (FreeGroup α))
     (hS : Subgroup.closure (S : Set (FreeGroup α)) = H)
     (hS_core : ∀ s ∈ S, coreCondition A s.toWord)
     (word_action : ∀ (w : List (α × Bool)), coreCondition A w →
-      ((FreeGroup.mk w : FreeGroup α) • base : A).1 =
+      ((FreeGroup.mk w : FreeGroup α) • base : A).val =
         (Quotient.mk'' (wordValue w) : LeftCosetQuotient H))
-    (reach : ∀ z : MulAction.orbit (FreeGroup α) base, ∃ w,
-      coreCondition A w ∧
-        (Quotient.mk'' (wordValue w) : LeftCosetQuotient H) =
-          (z.1 : A).1) :
+    (reach : ∀ z : MulAction.orbit (FreeGroup α) base, ∃ w, coreCondition A w ∧
+        (Quotient.mk'' (wordValue w) : LeftCosetQuotient H) = (z.val : A).val) :
     Nonempty (MarshallHallWitness H) := by
   classical
   let := Fintype.ofFinite ↑A
@@ -180,17 +177,16 @@ theorem finite_core_free_factor
   let K : Subgroup (FreeGroup α) := MulAction.stabilizer (FreeGroup α) baseO
   have gen_mem : ∀ s ∈ S, s ∈ K := by
     intro s hs
-    have hs_action : ((FreeGroup.mk s.toWord : FreeGroup α) • base : A).1 =
+    have hs_action : ((FreeGroup.mk s.toWord : FreeGroup α) • base : A).val =
         (Quotient.mk'' (wordValue s.toWord) : LeftCosetQuotient H) :=
       word_action s.toWord (hS_core s hs)
-    have hs_action' : (s • baseO : O).1.1 =
-        (Quotient.mk'' s : LeftCosetQuotient H) := by
-      change (s • base : A).1 = _
+    have hs_action' : (s • baseO : O).val.val = (Quotient.mk'' s : LeftCosetQuotient H) := by
+      change (s • base : A).val = _
       simpa [wordValue_eq_freeGroup_mk, FreeGroup.mk_toWord] using hs_action
     apply (MulAction.mem_stabilizer_iff).2
     apply Subtype.ext
     apply Subtype.ext
-    change (s • baseO : O).1.1 = base.1
+    change (s • baseO : O).val.val = base.val
     have hsH : s ∈ H := by
       rw [← hS]
       exact Subgroup.subset_closure hs
@@ -203,17 +199,15 @@ theorem finite_core_free_factor
     rw [MulAction.index_stabilizer]
     exact Nat.ne_of_gt ((Set.ncard_pos (s := MulAction.orbit (FreeGroup α) baseO)).2
       (MulAction.nonempty_orbit baseO))
-  let q : O → LeftCosetQuotient H := fun z => (z.1 : A).1
+  let q : O → LeftCosetQuotient H := fun z => (z.val : A).val
   let P := goodSymmetricSubquiver H q
   let r : P := ActionCategory.objEquiv (FreeGroup α) O baseO
-  have hroot : @RootedConnected
-      (WideSubquiver.toType
+  have hroot : @RootedConnected (WideSubquiver.toType
         (Symmetrify (IsFreeGroupoid.Generators (ActionCategory (FreeGroup α) O))) P) P.quiver r
             := by
     dsimp [P, q, r, O, baseO]
     exact goodCore_rootedConnected H A base word_action reach
-  let : @RootedConnected
-      (WideSubquiver.toType
+  let : @RootedConnected (WideSubquiver.toType
         (Symmetrify (IsFreeGroupoid.Generators (ActionCategory (FreeGroup α) O))) P) P.quiver r
             := hroot
   let T := flatGeodesicSubtree P r
@@ -232,8 +226,7 @@ theorem finite_core_free_factor
       goodSymmetricEdge H q e := by
     intro a b e he
     exact he
-  have hQ : ∀ {a b} (e : a ⟶ b), e ∈ P a b →
-      positiveEdgeOfSym e ∈ Pgen := by
+  have hQ : ∀ {a b} (e : a ⟶ b), e ∈ P a b → positiveEdgeOfSym e ∈ Pgen := by
     intro a b e he
     have he' := hP e he
     cases e with
@@ -241,27 +234,24 @@ theorem finite_core_free_factor
     | inr f => exact he'
   let HKH : Subgroup K := Subgroup.comap K.subtype H
   let HE : Subgroup E := Subgroup.map (eK : K →* E) HKH
-  have hH : H ≃* HE :=
-    (subgroupComapEquiv H K hHK).trans (MulEquiv.subgroupMap eK HKH)
+  have hH : H ≃* HE := (subgroupComapEquiv H K hHK).trans (MulEquiv.subgroupMap eK HKH)
   have hq : q (ActionCategory.objEquiv (FreeGroup α) O baseO).back =
       Quotient.mk'' (1 : FreeGroup α) := by
-    change base.1 = _
+    change base.val = _
     exact hbase
   have hY : ∀ y : Y, (spanningTreeBasis T) y ∈ HE := by
-    change ∀ y : Y, (spanningTreeBasis T) y ∈
-      Subgroup.map (eK : K →* E) HKH
+    change ∀ y : Y, (spanningTreeBasis T) y ∈ Subgroup.map (eK : K →* E) HKH
     intro y
-    have hyP : y.1.1 ∈ Pgen := by
-      exact y.2
-    have heGood : goodGeneratorEdge H q y.1.1.hom := by
+    have hyP : y.val.val ∈ Pgen := by
+      exact y.property
+    have heGood : goodGeneratorEdge H q y.val.val.hom := by
       exact hyP
-    have hloop := good_loop_of_generator H q P r hP y.1.1.hom heGood
+    have hloop := good_loop_of_generator H q P r hP y.val.val.hom heGood
     have hloopH : (actionScalar (IsFreeGroupoid.SpanningTree.loopOfHom T
-        (IsFreeGroupoid.of y.1.1.hom)).asHom) ∈ H := by
+        (IsFreeGroupoid.of y.val.val.hom)).asHom) ∈ H := by
       apply (leftCoset_mk_eq_one_iff H _).1
       dsimp at hloop
-      have hroot' : (root T).back =
-          (ActionCategory.objEquiv (FreeGroup α) O baseO).back := by
+      have hroot' : (root T).back = (ActionCategory.objEquiv (FreeGroup α) O baseO).back := by
         rfl
       rw [hroot', hq] at hloop
       simpa [leftMulEquiv_mk] using hloop
@@ -278,14 +268,11 @@ theorem finite_core_free_factor
     intro s hs
     let ks : K := ⟨s, gen_mem s hs⟩
     change retractBasisElement (spanningTreeBasis T) Y (eK ks) = eK ks
-    obtain ⟨p, hp⟩ := goodCore_path H A base word_action
-      s.toWord (hS_core s hs)
+    obtain ⟨p, hp⟩ := goodCore_path H A base word_action s.toWord (hS_core s hs)
     dsimp [O, baseO, P, q] at p hp
-    have hs_fix : (s • baseO : O) = baseO :=
-      (MulAction.mem_stabilizer_iff.mp (gen_mem s hs))
+    have hs_fix : (s • baseO : O) = baseO := (MulAction.mem_stabilizer_iff.mp (gen_mem s hs))
     have hmk : FreeGroup.mk s.toWord = s := FreeGroup.mk_toWord
-    let end0 : P :=
-      ActionCategory.objEquiv (FreeGroup α) O
+    let end0 : P := ActionCategory.objEquiv (FreeGroup α) O
         ((FreeGroup.mk s.toWord : FreeGroup α) • baseO)
     let p_main : @Path (WideSubquiver.toType
         (Symmetrify (IsFreeGroupoid.Generators (ActionCategory (FreeGroup α) O))) P) P.quiver r
@@ -303,8 +290,7 @@ theorem finite_core_free_factor
       p_main.cast hroot_eq.symm hend_eq.symm
     have hpath := basis_retraction_loop_of_subquiver_path
       (G := (ActionCategory (FreeGroup α) O)) (T := T) Pgen P hQ p_root
-    have hloop :
-        IsFreeGroupoid.SpanningTree.loopOfHom T
+    have hloop : IsFreeGroupoid.SpanningTree.loopOfHom T
             (symPathHom (G := (ActionCategory (FreeGroup α) O))
               (a := (show Symmetrify (IsFreeGroupoid.Generators (ActionCategory (FreeGroup α)
                   O)) from
@@ -408,11 +394,11 @@ theorem marshallHall
   have reach : ∀ z : MulAction.orbit (FreeGroup α) base, ∃ w,
       coreCondition A w ∧
         (Quotient.mk'' (wordValue w) : LeftCosetQuotient H) =
-          (z.1 : A).1 := by
+          (z.val : A).val := by
     intro z
-    have hzA : (z.1 : A).1 ∈
+    have hzA : (z.val : A).val ∈
         coreStateSet H S (1 : FreeGroup α) := by
-      exact z.1.2
+      exact z.val.property
     rcases hzA with ⟨x, hx, hqx⟩
     rcases Finset.mem_union.mp hx with hxS | hxone
     · rcases Finset.mem_biUnion.mp hxS with ⟨s, hs, hxs⟩

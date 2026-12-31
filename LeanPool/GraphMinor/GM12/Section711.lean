@@ -218,15 +218,15 @@ private theorem flat_union_of_region_neighborhoods
     {S : Type*} [TopologicalSpace S] {ι : Type*} (Z W : Set S)
     (hZf : Flat (Subtype.val ⁻¹' Z : Set W))
     (O_S : ι → Set S) (hOS_od : ∀ i, IsOpenDisc (O_S i)) (hOS_W : ∀ i, O_S i ⊆ W)
-    (b_W : ι → W) (hb_mem : ∀ i, (b_W i).1 ∈ O_S i) (hb_Z : ∀ i, (b_W i).1 ∈ Z)
-    (hjoin_to_Z : ∀ i (y : W), y.1 ∈ O_S i → y.1 ∈ Z →
+    (b_W : ι → W) (hb_mem : ∀ i, (b_W i).val ∈ O_S i) (hb_Z : ∀ i, (b_W i).val ∈ Z)
+    (hjoin_to_Z : ∀ i (y : W), y.val ∈ O_S i → y.val ∈ Z →
       ∃ f : Cl (b_W i) y, Arw (Subtype.val ⁻¹' O_S i) f ∧ Arw (Subtype.val ⁻¹' Z) f)
-    (hoverlap : ∀ i j (y : W), y.1 ∈ O_S i → y.1 ∈ O_S j → i = j ∨ y.1 ∈ Z) :
+    (hoverlap : ∀ i j (y : W), y.val ∈ O_S i → y.val ∈ O_S j → i = j ∨ y.val ∈ Z) :
     Flat (⋃ i, (Subtype.val ⁻¹' O_S i : Set W)) := by
   let O_W : ι → Set W := fun i => Subtype.val ⁻¹' O_S i
   refine flat_iUnion_cover hZf O_W b_W ?_ hb_mem ?_ ?_ ?_
   · intro i
-    exact (hOS_od i).1.preimage continuous_subtype_val
+    exact (hOS_od i).1.preimage continuous_subtypeVal
   · intro i
     exact isPathConnected_preimage (hOS_od i).isPathConnected (hOS_W i)
   · intro i
@@ -277,7 +277,7 @@ private theorem removed_drawing_in_region_neighborhoods
     IsGammaNice K Z → (∀ v ∈ H.V \ Γ'.V, v ∈ discV v) →
     H.U \ Γ'.U ⊆ ⋃ i : {r // r ∈ {r | r ∈ H.R ∧ (r ∩ Z).Nonempty}} ⊕
         ({s // s ∈ {s | s ∈ K.R ∧ s ⊆ Z}} ⊕ {v // v ∈ H.V \ Γ'.V}),
-      Sum.elim (fun r => r.1) (Sum.elim (fun s => s.1) fun v => discV v.1) i := by
+      Sum.elim (fun r => r.val) (Sum.elim (fun s => s.val) fun v => discV v.val) i := by
   intro Z Γ' hZn hdiscV_mem
   rintro x ⟨hxH, hxΓ'⟩
   by_cases hxV : x ∈ H.V
@@ -456,40 +456,41 @@ theorem theorem_7_11_span (hS : IsClosedSurface S) [ConnectedSpace S]
   -- Index the open cover in `W`.
   let ι := {r // r ∈ R₀} ⊕ ({s // s ∈ K₀} ⊕ {v // v ∈ S₀})
   let O_S : ι → Set S :=
-    Sum.elim (fun r => r.1) (Sum.elim (fun s => s.1) (fun v => discV v.1))
+    Sum.elim (fun r => r.val) (Sum.elim (fun s => s.val) (fun v => discV v.val))
   have hOS_od : ∀ i : ι, IsOpenDisc (O_S i) := by
     rintro (r | (s | v))
-    · exact hResp.1.2 r.1 r.2.1
-    · exact radial_region_isOpenDisc hpre hS hK.2.2 s.2.1
-    · exact hdiscV_od v.1 v.2
+    · exact hResp.1.2 r.val r.property.1
+    · exact radial_region_isOpenDisc hpre hS hK.2.2 s.property.1
+    · exact hdiscV_od v.val v.property
   have hOS_W : ∀ i : ι, O_S i ⊆ W := by
     rintro (r | (s | v)) x hx hxx₀
     · rw [mem_singleton_iff] at hxx₀
-      exact region_subset r.2.1 (hxx₀ ▸ hx) hx₀U
-    · exact hZW (s.2.2 hx) hxx₀
-    · exact hZW (hdiscV_sub v.1 v.2 hx) hxx₀
+      exact region_subset r.property.1 (hxx₀ ▸ hx) hx₀U
+    · exact hZW (s.property.2 hx) hxx₀
+    · exact hZW (hdiscV_sub v.val v.property hx) hxx₀
   let b_S : ι → S :=
-    Sum.elim (fun r => hub r.1) (Sum.elim (fun s => baseK s.1) (fun v => v.1))
+    Sum.elim (fun r => hub r.val) (Sum.elim (fun s => baseK s.val) (fun v => v.val))
   have hb_mem : ∀ i : ι, b_S i ∈ O_S i := by
     rintro (r | (s | v))
-    · exact hub_r r.1 r.2
-    · exact hbaseK s.1 s.2
-    · exact hdiscV_mem v.1 v.2
+    · exact hub_r r.val r.property
+    · exact hbaseK s.val s.property
+    · exact hdiscV_mem v.val v.property
   have hb_Z : ∀ i : ι, b_S i ∈ Z := by
     rintro (r | (s | v))
-    · exact hub_Z r.1 r.2
-    · exact s.2.2 (hbaseK s.1 s.2)
-    · exact hdiscV_sub v.1 v.2 (hdiscV_mem v.1 v.2)
+    · exact hub_Z r.val r.property
+    · exact s.property.2 (hbaseK s.val s.property)
+    · exact hdiscV_sub v.val v.property (hdiscV_mem v.val v.property)
   let O_W : ι → Set W := fun i => Subtype.val ⁻¹' (O_S i)
   let b_W : ι → W := fun i => ⟨b_S i, hOS_W i (hb_mem i)⟩
   -- For any `i : ι` and `y ∈ O_W i` with `y.1 ∈ Z`, there is a path in `O_W i ∩ Z_W` from `b_W i`
   -- to `y`.
-  have hjoin_to_Z : ∀ (i : ι) (y : W), y ∈ O_W i → y.1 ∈ Z →
+  have hjoin_to_Z : ∀ (i : ι) (y : W), y ∈ O_W i → y.val ∈ Z →
       ∃ f : Cl (b_W i) y, Arw (O_W i) f ∧ Arw (Subtype.val ⁻¹' Z : Set W) f := by
     rintro (r | (s | v)) y hy hyZ
-    · have hj : JoinedIn (r.1 ∩ Z) (hub r.1) y.1 :=
-        joinedIn_region_inter_Z hS hK hZc hZn r.2.1 (hub_r r.1 r.2) (hub_V r.1 r.2) ⟨hy, hyZ⟩
-      have hsub_W : r.1 ∩ Z ⊆ W := inter_subset_right.trans hZW
+    · have hj : JoinedIn (r.val ∩ Z) (hub r.val) y.val :=
+        joinedIn_region_inter_Z hS hK hZc hZn r.property.1 (hub_r r.val r.property)
+            (hub_V r.val r.property) ⟨hy, hyZ⟩
+      have hsub_W : r.val ∩ Z ⊆ W := inter_subset_right.trans hZW
       obtain ⟨p, hp⟩ := hj
       let p_W : Path (b_W (Sum.inl r)) y :=
         ⟨⟨fun t => ⟨p t, hsub_W (hp t)⟩, by fun_prop⟩, Subtype.ext p.source, Subtype.ext p.target⟩
@@ -499,13 +500,13 @@ theorem theorem_7_11_span (hS : IsClosedSurface S) [ConnectedSpace S]
           (hOS_W (Sum.inr (Sum.inl s)))
       have hj := hpc.joinedIn (b_W (Sum.inr (Sum.inl s))) (hb_mem (Sum.inr (Sum.inl s))) y hy
       refine ⟨Cl.mk hj.somePath, ⟨hj.somePath, hj.somePath_mem, rfl⟩,
-        ⟨hj.somePath, fun t => s.2.2 (hj.somePath_mem t), rfl⟩⟩
+        ⟨hj.somePath, fun t => s.property.2 (hj.somePath_mem t), rfl⟩⟩
     · have hpc : IsPathConnected (O_W (Sum.inr (Sum.inr v))) :=
         isPathConnected_preimage (hOS_od (Sum.inr (Sum.inr v))).isPathConnected
           (hOS_W (Sum.inr (Sum.inr v)))
       have hj := hpc.joinedIn (b_W (Sum.inr (Sum.inr v))) (hb_mem (Sum.inr (Sum.inr v))) y hy
       refine ⟨Cl.mk hj.somePath, ⟨hj.somePath, hj.somePath_mem, rfl⟩,
-        ⟨hj.somePath, fun t => hdiscV_sub v.1 v.2 (hj.somePath_mem t), rfl⟩⟩
+        ⟨hj.somePath, fun t => hdiscV_sub v.val v.property (hj.somePath_mem t), rfl⟩⟩
   -- Apply `flat_iUnion_cover` in `W`.
   have hFlat_union : Flat (⋃ i : ι, O_W i) := by
     refine flat_union_of_region_neighborhoods Z W hZf O_S hOS_od hOS_W b_W hb_mem hb_Z
@@ -513,11 +514,12 @@ theorem theorem_7_11_span (hS : IsClosedSurface S) [ConnectedSpace S]
     intro i j y hyi hyj
     rcases i with r | (s | v) <;> rcases j with r' | (s' | v')
     all_goals first
-      | exact Or.inr (s.2.2 hyi)
-      | exact Or.inr (s'.2.2 hyj)
-      | exact Or.inr (hdiscV_sub v.1 v.2 hyi)
-      | exact Or.inr (hdiscV_sub v'.1 v'.2 hyj)
-      | exact Or.inl (congrArg Sum.inl (Subtype.ext (region_eq_of_mem r.2.1 r'.2.1 hyi hyj)))
+      | exact Or.inr (s.property.2 hyi)
+      | exact Or.inr (s'.property.2 hyj)
+      | exact Or.inr (hdiscV_sub v.val v.property hyi)
+      | exact Or.inr (hdiscV_sub v'.val v'.property hyj)
+      | exact Or.inl (congrArg Sum.inl (Subtype.ext (region_eq_of_mem r.property.1 r'.property.1 hyi
+          hyj)))
   -- Show that every point of `H.U \ Γ'.U` lies in `⋃ i, O_S i` (and in fact in `interior Z`).
   have hU_diff_sub : H.U \ Γ'.U ⊆ ⋃ i : ι, O_S i := by
     exact removed_drawing_in_region_neighborhoods hS hE hz hlam hz_lam hResp K ins hK hd hd_eq
@@ -526,9 +528,10 @@ theorem theorem_7_11_span (hS : IsClosedSurface S) [ConnectedSpace S]
     intro x hx
     obtain ⟨i, hxi⟩ := mem_iUnion.mp (hU_diff_sub hx)
     rcases i with r | (s | v)
-    · exact False.elim (region_subset r.2.1 hxi hx.1)
-    · exact mem_interior.mpr ⟨s.1, s.2.2, region_isOpen s.2.1, hxi⟩
-    · exact mem_interior.mpr ⟨discV v.1, hdiscV_sub v.1 v.2, (hdiscV_od v.1 v.2).1, hxi⟩
+    · exact False.elim (region_subset r.property.1 hxi hx.1)
+    · exact mem_interior.mpr ⟨s.val, s.property.2, region_isOpen s.property.1, hxi⟩
+    · exact mem_interior.mpr ⟨discV v.val, hdiscV_sub v.val v.property,
+          (hdiscV_od v.val v.property).1, hxi⟩
   -- Now prove `IsTwoCell` for `Γ'`: `S` is connected and every region `q ∈ Γ'.R` is an open disc.
   refine ⟨inferInstance, fun q hq => ?_⟩
   by_cases hq_sub : q ⊆ ⋃ i : ι, O_S i
@@ -541,18 +544,18 @@ theorem theorem_7_11_span (hS : IsClosedSurface S) [ConnectedSpace S]
       obtain ⟨i, hxi⟩ := mem_iUnion.mp (hFU hx)
       exact hOS_W i hxi
     obtain ⟨ψ⟩ := id hF
-    let φ : C(Circle, S) := ⟨fun x => (ψ x).1, continuous_subtype_val.comp ψ.continuous⟩
-    have hmem : ∀ t, φ (arcParam 1 t) ∈ W := fun t => hFW (ψ _).2
+    let φ : C(Circle, S) := ⟨fun x => (ψ x).val, continuous_subtypeVal.comp ψ.continuous⟩
+    have hmem : ∀ t, φ (arcParam 1 t) ∈ W := fun t => hFW (ψ _).property
     let a : W := ⟨φ (arcParam 1 0), hmem 0⟩
     let γ_F : Path a a :=
       ⟨⟨fun t => ⟨φ (arcParam 1 t), hmem t⟩, by fun_prop⟩, rfl, Subtype.ext (by simp [a])⟩
     have hγ_mem : ∀ u, γ_F u ∈ ⋃ i : ι, O_W i := fun u => by
-      obtain ⟨i, hi⟩ := mem_iUnion.mp (hFU (ψ (arcParam 1 u)).2)
+      obtain ⟨i, hi⟩ := mem_iUnion.mp (hFU (ψ (arcParam 1 u)).property)
       exact mem_iUnion.mpr ⟨i, hi⟩
     have hh : γ_F.Homotopic (Path.refl a) :=
       hFlat_union γ_F (Path.refl a) hγ_mem (fun _ => by simpa using hγ_mem 0)
     have hnull : IsNullHomotopicOArcIn W F :=
-      ⟨ψ, a.1, a.2, closedCurvesHomotopicIn_of_path 1 φ (ContinuousMap.const _ a.1) γ_F
+      ⟨ψ, a.val, a.property, closedCurvesHomotopicIn_of_path 1 φ (ContinuousMap.const _ a.val) γ_F
         (Path.refl a) (fun _ => rfl) (fun _ => rfl) hh⟩
     have hbd : Disjoint F (bd S) := disjoint_left.mpr fun x _ hx => hx (hS.2.2 x)
     obtain ⟨Δ, hΔW, hΔ, hb⟩ :=
@@ -564,7 +567,7 @@ theorem theorem_7_11_span (hS : IsClosedSurface S) [ConnectedSpace S]
     have hΔ_disj : Disjoint Δ Γ'.U := by
       exact bounded_region_disc_disjoint_drawing (S := S) hS Γ' hΓ'U_pre x₀ hx₀U' F Δ
         (fun h => hΔW h rfl) hΔ hb hF_disj
-    have hy_F : a.1 ∈ F := (ψ (arcParam 1 0)).2
+    have hy_F : a.val ∈ F := (ψ (arcParam 1 0)).property
     have hΔ_sub_q : Δ ⊆ q :=
       subset_region hq (IsClosedDisc.isSimplyConnectedSet hΔ).1.isConnected.isPreconnected
         hΔ_disj (Surface.discBd_subset Δ (by rwa [hb])) (hFq hy_F)

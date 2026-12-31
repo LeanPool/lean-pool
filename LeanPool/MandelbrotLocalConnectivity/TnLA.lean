@@ -66,7 +66,7 @@ theorem par_of_neutral {c z l : ℂ} {p : ℕ} (D : IsCycle c p z l) (h1 : ‖l�
   obtain ⟨y, hyU, q, rfl⟩ := Rat.denseRange_cast.inter_open_nonempty U hUo ⟨x, hxU⟩
   obtain ⟨h5, h6⟩ := hU _ hyU
   refine ⟨_, h6, par_of_cycle h5 q.pos ?_⟩
-  rw [← exp_nat_mul, exp_eq_one_iff]
+  rw [← exp_natCast_mul, exp_eq_one_iff]
   refine ⟨q.num, ?_⟩
   have h7 : ((q : ℝ) : ℂ) * (q.den : ℂ) = q.num := by exact_mod_cast Rat.mul_den_eq_num q
   linear_combination (2 * π * I) * h7

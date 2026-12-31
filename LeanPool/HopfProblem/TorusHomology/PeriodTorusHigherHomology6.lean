@@ -305,7 +305,7 @@ private def PeriodTorusHigherHomology.CirclePaths.circleTranslationHomotopy (a :
     p := ((((1 - (p.1 : ℝ)) * a : ℝ) : (PeriodTorusHigherHomology.CircleTopology.Circle)) + p.2)
   continuous_toFun :=
     ((AddCircle.continuous_mk' (1 : ℝ)).comp
-          ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+          ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
             continuous_const)).add
       continuous_snd
   map_zero_left z := by simp
@@ -393,7 +393,7 @@ private def PeriodTorusHigherHomology.CirclePaths.uPath : Path quarterU threeQua
         constructor <;> linarith [ht.1, ht.2]⟩
   continuous_toFun :=
     PeriodTorusHigherHomology.CircleTopology.arcUHomeomorph.symm.continuous.comp
-      ((continuous_const.add (continuous_subtype_val.div_const 2)).subtype_mk
+      ((continuous_const.add (continuous_subtypeVal.div_const 2)).subtype_mk
         (fun t => by
           change (1 / 4 : ℝ) + (t : ℝ) / 2 ∈ Set.Ioo (0 : ℝ) 1
           constructor <;> linarith [t.property.1, t.property.2]))
@@ -422,7 +422,7 @@ private def PeriodTorusHigherHomology.CirclePaths.vPath : Path threeQuarterV qua
         constructor <;> linarith [ht.1, ht.2]⟩
   continuous_toFun :=
     PeriodTorusHigherHomology.CircleTopology.arcVHomeomorph.symm.continuous.comp
-      ((continuous_const.add (continuous_subtype_val.div_const 2)).subtype_mk
+      ((continuous_const.add (continuous_subtypeVal.div_const 2)).subtype_mk
         (fun t => by
           change (3 / 4 : ℝ) + (t : ℝ) / 2 ∈ Set.Ioo (1 / 2 : ℝ) (3 / 2)
           constructor <;> linarith [t.property.1, t.property.2]))
@@ -444,11 +444,11 @@ private def PeriodTorusHigherHomology.CirclePaths.vPath : Path threeQuarterV qua
 
 private def
     PeriodTorusHigherHomology.CirclePaths.uCirclePath : Path quarterPoint threeQuarterPoint :=
-  uPath.map continuous_subtype_val
+  uPath.map continuous_subtypeVal
 
 private def
     PeriodTorusHigherHomology.CirclePaths.vCirclePath : Path threeQuarterPoint quarterPoint :=
-  vPath.map continuous_subtype_val
+  vPath.map continuous_subtypeVal
 
 @[simp]
 private theorem PeriodTorusHigherHomology.CirclePaths.uCirclePath_apply (t : unitInterval) :
@@ -466,7 +466,7 @@ private def PeriodTorusHigherHomology.CirclePaths.quarterLoop : Path quarterPoin
     where
   toFun t := (((1 / 4 : ℝ) + (t : ℝ) : ℝ) : (PeriodTorusHigherHomology.CircleTopology.Circle))
   continuous_toFun :=
-    (AddCircle.continuous_mk' (1 : ℝ)).comp (continuous_const.add continuous_subtype_val)
+    (AddCircle.continuous_mk' (1 : ℝ)).comp (continuous_const.add continuous_subtypeVal)
   source' := by
     change
       (((1 / 4 : ℝ) + (0 : unitInterval) : ℝ) :
@@ -498,7 +498,7 @@ def PeriodTorusHigherHomology.CirclePaths.positiveLoop :
     Path (0 : (PeriodTorusHigherHomology.CircleTopology.Circle)) 0
     where
   toFun t := ((t : ℝ) : (PeriodTorusHigherHomology.CircleTopology.Circle))
-  continuous_toFun := (AddCircle.continuous_mk' (1 : ℝ)).comp continuous_subtype_val
+  continuous_toFun := (AddCircle.continuous_mk' (1 : ℝ)).comp continuous_subtypeVal
   source' := AddCircle.coe_zero (1 : ℝ)
   target' := AddCircle.coe_period (1 : ℝ)
 
@@ -707,15 +707,15 @@ private def
 private theorem
     PeriodTorusHigherHomology.intersectionDifferenceCycle_val (X : Type) [TopologicalSpace X]
     (n : ℕ) (b : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) n) :
-    (intersectionDifferenceCycle X n b).1 =
-      FirstHurewicz.inducedChain (CirclePaths.threeQuarterIntersectionSection X) n b.1 -
-        FirstHurewicz.inducedChain (CirclePaths.quarterIntersectionSection X) n b.1 := by
+    (intersectionDifferenceCycle X n b).val =
+      FirstHurewicz.inducedChain (CirclePaths.threeQuarterIntersectionSection X) n b.val -
+        FirstHurewicz.inducedChain (CirclePaths.quarterIntersectionSection X) n b.val := by
   change
     (SingularMayerVietoris.ModuleHomology.mapCycles
             (FirstHurewicz.singularChainMap (CirclePaths.threeQuarterIntersectionSection X)) n
-            b).1 -
+            b).val -
         (SingularMayerVietoris.ModuleHomology.mapCycles
-            (FirstHurewicz.singularChainMap (CirclePaths.quarterIntersectionSection X)) n b).1 =
+            (FirstHurewicz.singularChainMap (CirclePaths.quarterIntersectionSection X)) n b).val =
       _
   rw [SingularMayerVietoris.ModuleHomology.mapCycles_val,
     SingularMayerVietoris.ModuleHomology.mapCycles_val]
@@ -751,7 +751,7 @@ private theorem PeriodTorusHigherHomology.intersectionDifferenceCycle_class_coor
 private theorem
     PeriodTorusHigherHomology.quarterIntersectionSection_toU (X : Type) [TopologicalSpace X] :
     (CircleTopology.productIntersectionToU X).comp (CirclePaths.quarterIntersectionSection X) =
-      ((CircleTopology.productUHomeomorph X).symm :
+      ((CircleTopology.productUHomeomorph X).symm.toContinuousMap :
             C(CircleTopology.arcU × X, CircleTopology.productU X)).comp
         ((ContinuousMap.const X CirclePaths.quarterU).prodMk (ContinuousMap.id X)) :=
   rfl
@@ -759,7 +759,7 @@ private theorem
 private theorem
     PeriodTorusHigherHomology.quarterIntersectionSection_toV (X : Type) [TopologicalSpace X] :
     (CircleTopology.productIntersectionToV X).comp (CirclePaths.quarterIntersectionSection X) =
-      ((CircleTopology.productVHomeomorph X).symm :
+      ((CircleTopology.productVHomeomorph X).symm.toContinuousMap :
             C(CircleTopology.arcV × X, CircleTopology.productV X)).comp
         ((ContinuousMap.const X CirclePaths.quarterV).prodMk (ContinuousMap.id X)) :=
   rfl
@@ -768,7 +768,7 @@ private theorem PeriodTorusHigherHomology.threeQuarterIntersectionSection_toU (X
     [TopologicalSpace X] :
     (CircleTopology.productIntersectionToU X).comp
         (CirclePaths.threeQuarterIntersectionSection X) =
-      ((CircleTopology.productUHomeomorph X).symm :
+      ((CircleTopology.productUHomeomorph X).symm.toContinuousMap :
             C(CircleTopology.arcU × X, CircleTopology.productU X)).comp
         ((ContinuousMap.const X CirclePaths.threeQuarterU).prodMk (ContinuousMap.id X)) :=
   rfl
@@ -777,7 +777,7 @@ private theorem PeriodTorusHigherHomology.threeQuarterIntersectionSection_toV (X
     [TopologicalSpace X] :
     (CircleTopology.productIntersectionToV X).comp
         (CirclePaths.threeQuarterIntersectionSection X) =
-      ((CircleTopology.productVHomeomorph X).symm :
+      ((CircleTopology.productVHomeomorph X).symm.toContinuousMap :
             C(CircleTopology.arcV × X, CircleTopology.productV X)).comp
         ((ContinuousMap.const X CirclePaths.threeQuarterV).prodMk (ContinuousMap.id X)) :=
   rfl
@@ -785,13 +785,13 @@ private theorem PeriodTorusHigherHomology.threeQuarterIntersectionSection_toV (X
 private theorem PeriodTorusHigherHomology.crossProductEdge_boundary_of_right_cycle {X Y : Type}
     [TopologicalSpace X] [TopologicalSpace Y] (n : ℕ) (a : FirstHurewicz.Chains X 1)
     (b : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex Y) n) :
-    ((FirstHurewicz.singularComplex (X × Y)).d (n + 1) n).hom (crossProductEdge X Y n a b.1) =
-      crossProductZeroLeft X Y n (((FirstHurewicz.singularComplex X).d 1 0).hom a) b.1 := by
+    ((FirstHurewicz.singularComplex (X × Y)).d (n + 1) n).hom (crossProductEdge X Y n a b.val) =
+      crossProductZeroLeft X Y n (((FirstHurewicz.singularComplex X).d 1 0).hom a) b.val := by
   cases n with
-  | zero => exact crossProductEdge_boundary_zero a b.1
+  | zero => exact crossProductEdge_boundary_zero a b.val
   | succ
     n =>
-    have hb : ((FirstHurewicz.singularComplex Y).d (n + 1) n).hom b.1 = 0 := by
+    have hb : ((FirstHurewicz.singularComplex Y).d (n + 1) n).hom b.val = 0 := by
       simpa only [Nat.succ_sub_one] using
         SingularMayerVietoris.ModuleHomology.cycle_condition (FirstHurewicz.singularComplex Y)
           (n + 1) b
@@ -802,12 +802,12 @@ private theorem
     [TopologicalSpace Y] (n : ℕ) {x y : X} (p : Path x y)
     (b : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex Y) n) :
     ((FirstHurewicz.singularComplex (X × Y)).d (n + 1) n).hom
-        (crossProductEdge X Y n (FirstHurewicz.pathChain p) b.1) =
-      FirstHurewicz.inducedChain (crossInsertLeft y) n b.1 -
-        FirstHurewicz.inducedChain (crossInsertLeft x) n b.1 := by
+        (crossProductEdge X Y n (FirstHurewicz.pathChain p) b.val) =
+      FirstHurewicz.inducedChain (crossInsertLeft y) n b.val -
+        FirstHurewicz.inducedChain (crossInsertLeft x) n b.val := by
   rw [crossProductEdge_boundary_of_right_cycle]
   change
-    crossProductZeroLeft X Y n (FirstHurewicz.boundaryOne X (FirstHurewicz.pathChain p)) b.1 = _
+    crossProductZeroLeft X Y n (FirstHurewicz.boundaryOne X (FirstHurewicz.pathChain p)) b.val = _
   rw [FirstHurewicz.boundaryOne_pathChain, map_sub, LinearMap.sub_apply]
   simp only [FirstHurewicz.pointChain, crossProductZeroLeft_simplex_left]
   rfl
@@ -823,19 +823,19 @@ private def PeriodTorusHigherHomology.uCrossChain (X : Type) [TopologicalSpace X
     (b : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) n) :
     FirstHurewicz.Chains (CircleTopology.productU X) (n + 1) :=
   FirstHurewicz.inducedChain
-    ((CircleTopology.productUHomeomorph X).symm :
+    ((CircleTopology.productUHomeomorph X).symm.toContinuousMap :
       C(CircleTopology.arcU × X, CircleTopology.productU X))
     (n + 1)
-    (crossProductEdge CircleTopology.arcU X n (FirstHurewicz.pathChain CirclePaths.uPath) b.1)
+    (crossProductEdge CircleTopology.arcU X n (FirstHurewicz.pathChain CirclePaths.uPath) b.val)
 
 private def PeriodTorusHigherHomology.vCrossChain (X : Type) [TopologicalSpace X] (n : ℕ)
     (b : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) n) :
     FirstHurewicz.Chains (CircleTopology.productV X) (n + 1) :=
   FirstHurewicz.inducedChain
-    ((CircleTopology.productVHomeomorph X).symm :
+    ((CircleTopology.productVHomeomorph X).symm.toContinuousMap :
       C(CircleTopology.arcV × X, CircleTopology.productV X))
     (n + 1)
-    (crossProductEdge CircleTopology.arcV X n (FirstHurewicz.pathChain CirclePaths.vPath) b.1)
+    (crossProductEdge CircleTopology.arcV X n (FirstHurewicz.pathChain CirclePaths.vPath) b.val)
 
 private theorem
     PeriodTorusHigherHomology.uCrossChain_boundary (X : Type) [TopologicalSpace X] (n : ℕ)
@@ -843,18 +843,18 @@ private theorem
     ((FirstHurewicz.singularComplex (CircleTopology.productU X)).d (n + 1) n).hom
         (uCrossChain X n b) =
       FirstHurewicz.inducedChain (CircleTopology.productIntersectionToU X) n
-        (intersectionDifferenceCycle X n b).1 := by
+        (intersectionDifferenceCycle X n b).val := by
   rw [uCrossChain, ← FirstHurewicz.inducedChain_boundary, crossProductEdge_path_boundary,
     intersectionDifferenceCycle_val]
   simp only [map_sub]
   congr 1
   · have h :=
-      congrArg (fun f => FirstHurewicz.inducedChain f n b.1)
+      congrArg (fun f => FirstHurewicz.inducedChain f n b.val)
         (threeQuarterIntersectionSection_toU X)
     simpa only [const_prodMk_id_eq_crossInsertLeft_mo1973_12793, FirstHurewicz.inducedChain_comp,
       LinearMap.comp_apply] using h.symm
   · have h :=
-      congrArg (fun f => FirstHurewicz.inducedChain f n b.1) (quarterIntersectionSection_toU X)
+      congrArg (fun f => FirstHurewicz.inducedChain f n b.val) (quarterIntersectionSection_toU X)
     simpa only [const_prodMk_id_eq_crossInsertLeft_mo1973_12793, FirstHurewicz.inducedChain_comp,
       LinearMap.comp_apply] using h.symm
 
@@ -864,17 +864,17 @@ private theorem
     ((FirstHurewicz.singularComplex (CircleTopology.productV X)).d (n + 1) n).hom
         (vCrossChain X n b) =
       -FirstHurewicz.inducedChain (CircleTopology.productIntersectionToV X) n
-          (intersectionDifferenceCycle X n b).1 := by
+          (intersectionDifferenceCycle X n b).val := by
   rw [vCrossChain, ← FirstHurewicz.inducedChain_boundary, crossProductEdge_path_boundary,
     intersectionDifferenceCycle_val]
   simp only [map_sub, neg_sub]
   congr 1
   · have h :=
-      congrArg (fun f => FirstHurewicz.inducedChain f n b.1) (quarterIntersectionSection_toV X)
+      congrArg (fun f => FirstHurewicz.inducedChain f n b.val) (quarterIntersectionSection_toV X)
     simpa only [const_prodMk_id_eq_crossInsertLeft_mo1973_12793, FirstHurewicz.inducedChain_comp,
       LinearMap.comp_apply] using h.symm
   · have h :=
-      congrArg (fun f => FirstHurewicz.inducedChain f n b.1)
+      congrArg (fun f => FirstHurewicz.inducedChain f n b.val)
         (threeQuarterIntersectionSection_toV X)
     simpa only [const_prodMk_id_eq_crossInsertLeft_mo1973_12793, FirstHurewicz.inducedChain_comp,
       LinearMap.comp_apply] using h.symm
@@ -884,12 +884,12 @@ private theorem
     (b : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) n) :
     FirstHurewicz.inducedChain (CircleTopology.productUInclusion X) (n + 1) (uCrossChain X n b) =
       crossProductEdge (PeriodTorusHigherHomology.CircleTopology.Circle) X n
-        (FirstHurewicz.pathChain CirclePaths.uCirclePath) b.1 := by
+        (FirstHurewicz.pathChain CirclePaths.uCirclePath) b.val := by
   have hi :
     (CircleTopology.productUInclusion X).comp
-        ((CircleTopology.productUHomeomorph X).symm :
+        ((CircleTopology.productUHomeomorph X).symm.toContinuousMap :
           C(CircleTopology.arcU × X, CircleTopology.productU X)) =
-      (⟨Subtype.val, continuous_subtype_val⟩ :
+      (⟨Subtype.val, continuous_subtypeVal⟩ :
             C(CircleTopology.arcU, (PeriodTorusHigherHomology.CircleTopology.Circle))).prodMap
         (ContinuousMap.id X) :=
     rfl
@@ -903,12 +903,12 @@ private theorem
     (b : SingularMayerVietoris.ModuleHomology.Cycle (FirstHurewicz.singularComplex X) n) :
     FirstHurewicz.inducedChain (CircleTopology.productVInclusion X) (n + 1) (vCrossChain X n b) =
       crossProductEdge (PeriodTorusHigherHomology.CircleTopology.Circle) X n
-        (FirstHurewicz.pathChain CirclePaths.vCirclePath) b.1 := by
+        (FirstHurewicz.pathChain CirclePaths.vCirclePath) b.val := by
   have hi :
     (CircleTopology.productVInclusion X).comp
-        ((CircleTopology.productVHomeomorph X).symm :
+        ((CircleTopology.productVHomeomorph X).symm.toContinuousMap :
           C(CircleTopology.arcV × X, CircleTopology.productV X)) =
-      (⟨Subtype.val, continuous_subtype_val⟩ :
+      (⟨Subtype.val, continuous_subtypeVal⟩ :
             C(CircleTopology.arcV, (PeriodTorusHigherHomology.CircleTopology.Circle))).prodMap
         (ContinuousMap.id X) :=
     rfl
@@ -926,7 +926,7 @@ private theorem
       crossProductEdge (PeriodTorusHigherHomology.CircleTopology.Circle) X n
         (FirstHurewicz.pathChain CirclePaths.uCirclePath +
           FirstHurewicz.pathChain CirclePaths.vCirclePath)
-        b.1 := by rw [uCrossChain_inclusion, vCrossChain_inclusion, map_add, LinearMap.add_apply]
+        b.val := by rw [uCrossChain_inclusion, vCrossChain_inclusion, map_add, LinearMap.add_apply]
 
 private def PeriodTorusHigherHomology.biprodElement_mo1973_12801
     (K L : ChainComplex (ModuleCat.{0} ℤ) ℕ) (n : ℕ) (a : K.X n) (b : L.X n) : (K ⊞ L).X n :=
@@ -1033,15 +1033,15 @@ private theorem PeriodTorusHigherHomology.twoChainMiddle_boundary {X : Type} [To
     (ha :
       ((FirstHurewicz.singularComplex U).d (n + 1) n).hom a =
         FirstHurewicz.inducedChain (ContinuousMap.inclusion (Set.inter_subset_left : U ∩ V ⊆ U)) n
-          z.1)
+          z.val)
     (hb :
       ((FirstHurewicz.singularComplex V).d (n + 1) n).hom b =
         -FirstHurewicz.inducedChain (ContinuousMap.inclusion (Set.inter_subset_right : U ∩ V ⊆ V))
-            n z.1) :
-    ((SingularMayerVietoris.leftMap U V).f n).hom z.1 =
+            n z.val) :
+    ((SingularMayerVietoris.leftMap U V).f n).hom z.val =
       ((SingularMayerVietoris.middleComplex U V).d (n + 1) n).hom (twoChainMiddle U V n a b) :=
   biprod_lift_eq_boundary_mo1973_12805 (SingularMayerVietoris.intersectionToLeft U V)
-    (-(SingularMayerVietoris.intersectionToRight U V)) (n + 1) n a b z.1 ha hb
+    (-(SingularMayerVietoris.intersectionToRight U V)) (n + 1) n a b z.val ha hb
 
 private theorem
     PeriodTorusHigherHomology.twoChainSmallCycle_condition {X : Type} [TopologicalSpace X]
@@ -1053,18 +1053,18 @@ private theorem
     (ha :
       ((FirstHurewicz.singularComplex U).d (n + 1) n).hom a =
         FirstHurewicz.inducedChain (ContinuousMap.inclusion (Set.inter_subset_left : U ∩ V ⊆ U)) n
-          z.1)
+          z.val)
     (hb :
       ((FirstHurewicz.singularComplex V).d (n + 1) n).hom b =
         -FirstHurewicz.inducedChain (ContinuousMap.inclusion (Set.inter_subset_right : U ∩ V ⊆ V))
-            n z.1) :
+            n z.val) :
     ((SingularMayerVietoris.smallComplex U V).d (n + 1) n).hom
         (((SingularMayerVietoris.rightMap U V).f (n + 1)).hom (twoChainMiddle U V n a b)) =
       0 := by
   have hcomm :=
     congrArg (fun f => f.hom (twoChainMiddle U V n a b))
       ((SingularMayerVietoris.rightMap U V).comm (n + 1) n)
-  have hzero := congrArg (fun f => (f.f n).hom z.1) (SingularMayerVietoris.leftMap_rightMap U V)
+  have hzero := congrArg (fun f => (f.f n).hom z.val) (SingularMayerVietoris.leftMap_rightMap U V)
   calc
     _ =
         ((SingularMayerVietoris.rightMap U V).f n).hom
@@ -1073,7 +1073,7 @@ private theorem
       hcomm
     _ =
         ((SingularMayerVietoris.rightMap U V).f n).hom
-          (((SingularMayerVietoris.leftMap U V).f n).hom z.1) :=
+          (((SingularMayerVietoris.leftMap U V).f n).hom z.val) :=
       (congrArg ((SingularMayerVietoris.rightMap U V).f n).hom
         (twoChainMiddle_boundary U V n a b z ha hb).symm)
     _ = 0 := hzero
@@ -1087,11 +1087,11 @@ private def
     (ha :
       ((FirstHurewicz.singularComplex U).d (n + 1) n).hom a =
         FirstHurewicz.inducedChain (ContinuousMap.inclusion (Set.inter_subset_left : U ∩ V ⊆ U)) n
-          z.1)
+          z.val)
     (hb :
       ((FirstHurewicz.singularComplex V).d (n + 1) n).hom b =
         -FirstHurewicz.inducedChain (ContinuousMap.inclusion (Set.inter_subset_right : U ∩ V ⊆ V))
-            n z.1) :
+            n z.val) :
     SingularMayerVietoris.ModuleHomology.Cycle (SingularMayerVietoris.smallComplex U V) (n + 1) :=
   SingularMayerVietoris.ModuleHomology.mkCycle (SingularMayerVietoris.smallComplex U V) (n + 1)
     (((SingularMayerVietoris.rightMap U V).f (n + 1)).hom (twoChainMiddle U V n a b))
@@ -1109,12 +1109,12 @@ private theorem PeriodTorusHigherHomology.twoChainSmallCycle_val {X : Type} [Top
     (ha :
       ((FirstHurewicz.singularComplex U).d (n + 1) n).hom a =
         FirstHurewicz.inducedChain (ContinuousMap.inclusion (Set.inter_subset_left : U ∩ V ⊆ U)) n
-          z.1)
+          z.val)
     (hb :
       ((FirstHurewicz.singularComplex V).d (n + 1) n).hom b =
         -FirstHurewicz.inducedChain (ContinuousMap.inclusion (Set.inter_subset_right : U ∩ V ⊆ V))
-            n z.1) :
-    (twoChainSmallCycle U V n a b z ha hb).1 =
+            n z.val) :
+    (twoChainSmallCycle U V n a b z ha hb).val =
       ((SingularMayerVietoris.rightMap U V).f (n + 1)).hom (twoChainMiddle U V n a b) :=
   rfl
 
@@ -1128,13 +1128,13 @@ private theorem
     (ha :
       ((FirstHurewicz.singularComplex U).d (n + 1) n).hom a =
         FirstHurewicz.inducedChain (ContinuousMap.inclusion (Set.inter_subset_left : U ∩ V ⊆ U)) n
-          z.1)
+          z.val)
     (hb :
       ((FirstHurewicz.singularComplex V).d (n + 1) n).hom b =
         -FirstHurewicz.inducedChain (ContinuousMap.inclusion (Set.inter_subset_right : U ∩ V ⊆ V))
-            n z.1) :
+            n z.val) :
     (SingularMayerVietoris.ModuleHomology.mapCycles (SingularMayerVietoris.smallInclusion U V)
-          (n + 1) (twoChainSmallCycle U V n a b z ha hb)).1 =
+          (n + 1) (twoChainSmallCycle U V n a b z ha hb)).val =
       FirstHurewicz.inducedChain (SingularMayerVietoris.subtypeInclusion U) (n + 1) a +
         FirstHurewicz.inducedChain (SingularMayerVietoris.subtypeInclusion V) (n + 1) b := by
   rw [SingularMayerVietoris.ModuleHomology.mapCycles_val, twoChainSmallCycle_val,
@@ -1155,11 +1155,11 @@ private theorem
     (ha :
       ((FirstHurewicz.singularComplex U).d (n + 1) n).hom a =
         FirstHurewicz.inducedChain (ContinuousMap.inclusion (Set.inter_subset_left : U ∩ V ⊆ U)) n
-          z.1)
+          z.val)
     (hb :
       ((FirstHurewicz.singularComplex V).d (n + 1) n).hom b =
         -FirstHurewicz.inducedChain (ContinuousMap.inclusion (Set.inter_subset_right : U ∩ V ⊆ V))
-            n z.1) :
+            n z.val) :
     SingularMayerVietoris.connectingHomomorphism U V hU hV hcover n
         (SingularMayerVietoris.ModuleHomology.cycleClass (FirstHurewicz.singularComplex X) (n + 1)
           (SingularMayerVietoris.ModuleHomology.mapCycles
@@ -1186,11 +1186,11 @@ private theorem PeriodTorusHigherHomology.positiveCircleSmallCycle_ambient_val (
     (SingularMayerVietoris.ModuleHomology.mapCycles
           (SingularMayerVietoris.smallInclusion (CircleTopology.productU X)
             (CircleTopology.productV X))
-          (n + 1) (positiveCircleSmallCycle X n b)).1 =
+          (n + 1) (positiveCircleSmallCycle X n b)).val =
       crossProductEdge (PeriodTorusHigherHomology.CircleTopology.Circle) X n
         (FirstHurewicz.pathChain CirclePaths.uCirclePath +
           FirstHurewicz.pathChain CirclePaths.vCirclePath)
-        b.1 :=
+        b.val :=
   (twoChainSmallCycle_ambient_val (CircleTopology.productU X) (CircleTopology.productV X) n
         (uCrossChain X n b) (vCrossChain X n b) (intersectionDifferenceCycle X n b)
         (uCrossChain_boundary X n b) (vCrossChain_boundary X n b)).trans
@@ -1288,7 +1288,7 @@ private def PeriodTorusHigherHomology.intersectionProductMap {X Y : Type} [Topol
     C(↥(CircleTopology.productU X ∩ CircleTopology.productV X),
       ↥(CircleTopology.productU Y ∩ CircleTopology.productV Y)) :=
   ⟨fun z => ⟨circleProductMap f z.val, z.property⟩,
-    ((circleProductMap f).continuous.comp continuous_subtype_val).subtype_mk _⟩
+    ((circleProductMap f).continuous.comp continuous_subtypeVal).subtype_mk _⟩
 
 private theorem
     PeriodTorusHigherHomology.circleProductMap_projection {X Y : Type} [TopologicalSpace X]
@@ -1477,7 +1477,7 @@ private theorem PeriodTorusHigherHomology.crossProductCycles_natural {X Y X' Y' 
   by
   apply Subtype.ext
   simp only [SingularMayerVietoris.ModuleHomology.mapCycles_val, crossProductCycles_val]
-  exact crossProductEdge_natural f g n a.1 b.1
+  exact crossProductEdge_natural f g n a.val b.val
 
 attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
     PeriodTorusHigherHomology.integerTensorModule in

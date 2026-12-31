@@ -77,7 +77,7 @@ theorem rank_prefix_through_eight_foreign_periods_of_selected_labels_after_span
   by_cases hEmpty : base = ∅
   · subst base
     simpa only [hFamily.source] using hEightPrefix
-  have hNonempty := Finset.nonempty_iff_ne_empty.mpr hEmpty
+  have hNonempty := Finset.ne_empty_iff_nonempty.mp hEmpty
   let j := base.min' hNonempty
   have hj : j ∈ base := Finset.min'_mem _ _
   have hMin (i : Fin N) (hi : i ∈ base) : j ≤ i := Finset.min'_le base i hi

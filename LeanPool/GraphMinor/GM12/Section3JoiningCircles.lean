@@ -48,7 +48,7 @@ theorem exists_joining_line_between_disjoint_circles
   have hab₀ : a₀ ≠ b₀ := fun he => Set.disjoint_left.mp hdis ha₀ (he.symm ▸ hb₀)
   obtain ⟨L, hLX, φ, hφ0, hφ1⟩ := hX a₀ (hAX ha₀) b₀ (hBX hb₀) hab₀
   let g : unitInterval → S := fun t => (φ t).val
-  have hgc : Continuous g := continuous_subtype_val.comp φ.continuous
+  have hgc : Continuous g := continuous_subtypeVal.comp φ.continuous
   have hgi : Function.Injective g := fun t s he => φ.injective (Subtype.ext he)
   have hgX : range g ⊆ X := by
     rintro x ⟨t, rfl⟩

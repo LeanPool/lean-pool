@@ -30,18 +30,16 @@ variable {G E F : Type*}
   (hr : ∀ (g : G) (x : F), ι (π (ρ.lin g (ι x))) = ρ.lin g (ι x))
 
 private def restrict (g : G) : F ≃L[ℝ] F :=
-  .equivOfInverse
+  .ofContinuousLinearMap
     (π ∘L (ρ.lin g).toContinuousLinearMap ∘L ι)
     (π ∘L (ρ.lin g).symm.toContinuousLinearMap ∘L ι)
-    (by
-      intro x
-      change π ((ρ.lin g).symm (ι (π (ρ.lin g (ι x))))) = x
-      rw [hr, (ρ.lin g).symm_apply_apply, h x])
-    (by
-      intro x
+    (ContinuousLinearMap.ext fun x => by
       change π (ρ.lin g (ι (π ((ρ.lin g)⁻¹ (ι x))))) = x
       rw [← map_inv, hr, map_inv]
       rw [show (ρ.lin g)⁻¹ = (ρ.lin g).symm from rfl, (ρ.lin g).apply_symm_apply, h x])
+    (ContinuousLinearMap.ext fun x => by
+      change π ((ρ.lin g).symm (ι (π (ρ.lin g (ι x))))) = x
+      rw [hr, (ρ.lin g).symm_apply_apply, h x])
 
 /-- Restriction of a smooth representation. We assume the inclusion
 `ι` is split (by `π`) and has invariant range. We do not require

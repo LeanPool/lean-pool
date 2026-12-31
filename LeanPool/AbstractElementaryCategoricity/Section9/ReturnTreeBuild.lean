@@ -218,16 +218,16 @@ theorem CubeScheme.boundary_type_of_completion {K : AbstractElementaryClass.{u}}
     apply C.returnTree_orbit_bound_of_splits pd σ χ b₀ hσ0 hpow hbσ le_rfl (hχμ.trans hlt) Big
       hβσ hpar xs tests
     intro i p η θ hpη hpθ hηi hθi hD
-    obtain rfl : p = fun j => η j.1 := funext hpη
-    have hnd := hnode i (fun j => η j.1)
+    obtain rfl : p = fun j => η j.val := funext hpη
+    have hnd := hnode i (fun j => η j.val)
     obtain ⟨hv0, hv1, -, -, hc0, hc1⟩ := hsplit _ hnd
-    have hl0 : (c0 (node i (fun j => η j.1))).le (leaf η) := by
+    have hl0 : (c0 (node i (fun j => η j.val))).le (leaf η) := by
       have := hchildleaf η i
       rw [hηi] at this
       exact this
-    have hl1 : (c1 (node i (fun j => η j.1))).le (leaf θ) := by
+    have hl1 : (c1 (node i (fun j => η j.val))).le (leaf θ) := by
       have := hchildleaf θ i
-      rw [hθi, ← (funext hpθ : (fun j : Set.Iio i => η j.1) = fun j => θ j.1)] at this
+      rw [hθi, ← (funext hpθ : (fun j : Set.Iio i => η j.val) = fun j => θ j.val)] at this
       exact this
     have D0 := (hc0.mono hl0 hv0.1 (hleaf η).1 hsum).diagram hsum (hsum.trans hlt)
       (G η) (hG η) (hGq η)

@@ -99,7 +99,7 @@ def oneOneSquare (β : ComplexModel n →L[ℂ] ℂ) : RealForm n 2 :=
 /-- The literal value `(i β ∧ βBar)(u, v) = i (β(u) βBar(v) - β(v) βBar(u))`, as a real number. -/
 theorem oneOneSquare_apply (β : ComplexModel n →L[ℂ] ℂ) (u v : ComplexModel n) :
     oneOneSquare β ![u, v] = 2 * ((β u).re * (β v).im - (β v).re * (β u).im) := by
-  rw [oneOneSquare, ContinuousAlternatingMap.smul_apply, oneWedge_apply_two, smul_eq_mul]
+  rw [oneOneSquare, _root_.smul_apply, oneWedge_apply_two, smul_eq_mul]
   rfl
 
 /-- The complex formula: `(i β ∧ βBar)(u, v) = i (β(u) conj β(v) - β(v) conj β(u))`. -/

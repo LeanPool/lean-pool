@@ -397,7 +397,7 @@ theorem step_contradiction (p r : ℕ) [hpp : Fact (Nat.Prime p)] [hrr : Fact (N
       exact ModularCurve.coeffMap_injective (algebraMap ℚ K).injective
     exact qExpand_injective (p * r) (hinj hcf)
   rw [IntermediateField.algebraMap_apply] at h3
-  exact hrF (h3 ▸ cf.2)
+  exact hrF (h3 ▸ cf.property)
 
 theorem jqN_prime_not_mem_adjoin_key (S : Finset ℕ) : (∀ p ∈ S, p.Prime) →
     ∀ (r : ℕ) [NeZero r], Nat.Prime r → r ∉ S →

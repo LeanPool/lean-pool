@@ -120,7 +120,7 @@ theorem tendsto_measure_inter_preimage_iterate_comp_perm [IsProbabilityMeasure �
   have hres : ∀ s : Finset ι, Measurable[cylinderEvents (X := fun _ : ι ↦ β) (s : Set ι)]
       (Finset.restrict (π := fun _ : ι ↦ β) s) := fun s ↦ by
     rw [@measurable_pi_iff]
-    exact fun i ↦ measurable_cylinderEvent_apply (Finset.mem_coe.2 i.2)
+    exact fun i ↦ measurable_cylinderEvent_apply (Finset.mem_coe.2 i.property)
   have hcyl : ∀ A' ∈ measurableCylinders (fun _ : ι ↦ β),
       ∀ B' ∈ measurableCylinders (fun _ : ι ↦ β),
       ∀ᶠ n in atTop, P (A' ∩ (fun ω : ι → β ↦ ω ∘ σ)^[n] ⁻¹' B') = P A' * P B' := by

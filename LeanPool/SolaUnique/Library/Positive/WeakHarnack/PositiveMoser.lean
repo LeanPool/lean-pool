@@ -379,8 +379,33 @@ private theorem Z5_gradient_power_bound {n : ℕ} {p d a δ : ℝ}
         Z5_add_rpow_le hp0.le (PLaplace.len_nonneg _) (PLaplace.len_nonneg _)
     _ = _ := by rw [e1, e2, e3, e4]
 
+/-- A power of the clipped function `F ∘ v` in `L^q` is an integrable power of `v + δ`. -/
+private theorem Z5_integrable_clipped_rpow {n : ℕ} {μ : Measure (Fin n → ℝ)} {F : ℝ → ℝ}
+    {v : (Fin n → ℝ) → ℝ} {q e e' δ : ℝ} (hq : 0 < q) (hδ : 0 < δ) (he : e * q = e')
+    (hF : ∀ t, 0 < F t) (hFv : ∀ t, 0 ≤ t → F t = (t + δ) ^ e) (hv0 : ∀ᵐ y ∂μ, 0 ≤ v y)
+    (hm : MemLp (F ∘ v) (ENNReal.ofReal q) μ) :
+    (fun y => (F ∘ v) y ^ q) =ᵐ[μ] (fun y => (v y + δ) ^ e') ∧
+      Integrable (fun y => (v y + δ) ^ e') μ := by
+  have hcongr : (fun y => (F ∘ v) y ^ q) =ᵐ[μ] fun y => (v y + δ) ^ e' := by
+    filter_upwards [hv0] with y hy
+    change F (v y) ^ q = (v y + δ) ^ e'
+    rw [hFv _ hy, ← Real.rpow_mul (by linarith), he]
+  refine ⟨hcongr, ?_⟩
+  have h := hm.integrable_norm_rpow (ENNReal.ofReal_pos.2 hq).ne' ENNReal.ofReal_ne_top
+  rw [ENNReal.toReal_ofReal hq.le] at h
+  refine Integrable.congr (h.congr (ae_of_all _ fun y => ?_)) hcongr
+  change ‖F (v y)‖ ^ q = F (v y) ^ q
+  rw [Real.norm_of_nonneg (hF (v y)).le]
+
+private theorem Z5_len_fderiv_rpow_eq_zero {n : ℕ} {η : (Fin n → ℝ) → ℝ} {p : ℝ} (hp : p ≠ 0)
+    (y : Fin n → ℝ) (hy : y ∉ tsupport η) :
+    len (fun i => fderiv ℝ η y (Pi.single i 1)) ^ p = 0 := by
+  have h0 : fderiv ℝ η y = 0 :=
+    image_eq_zero_of_notMem_tsupport fun h => hy (tsupport_fderiv_subset ℝ h)
+  simp [h0, len, dot, Real.zero_rpow hp]
+
 /-- One step of the Moser iteration for a positive power `0 < d < p - 1`: between radii
-`ρ' < ρ` with `ρ - ρ' ≥ l r` and `B̄(x, ρ) ⊆ Ω`, `U^(dχ)` is integrable on `B(x, ρ')` and
+`ρ' < ρ` with `ρ - ρ' ≥ l r` and `B‾(x, ρ) ⊆ Ω`, `U^(dχ)` is integrable on `B(x, ρ')` and
 `(r^{-n} ∫_{B(x,ρ')} U^(dχ))^(1/(dχ)) ≤ K (r^{-n} ∫_{B(x,ρ)} U^d)^(1/d)`, `χ = n/(n-p)`.
 Caccioppoli (`Z5_core` with `a = p - 1 - d`) bounds the gradient of `η U^(d/p)`, and the
 Sobolev inequality (`Z5_sobolev_mul`) raises the moment. -/
@@ -491,11 +516,7 @@ theorem Z5_step {n : ℕ} (hn : 2 ≤ n) {p κ : ℝ} (hp1 : 1 < p) (hpn : p < (
     (PLaplace.continuous_len.comp (continuous_pi fun i =>
       (hη.continuous_fderiv (by simp)).clm_apply continuous_const)).rpow_const
       fun _ => Or.inr hp0.le
-  have hDK : ∀ y, y ∉ tsupport η → len (fun i => fderiv ℝ η y (Pi.single i 1)) ^ p = 0 := by
-    intro y hy
-    have h0 : fderiv ℝ η y = 0 :=
-      image_eq_zero_of_notMem_tsupport fun h => hy (tsupport_fderiv_subset ℝ h)
-    simp [h0, len, dot, Real.zero_rpow hp0']
+  have hDK := Z5_len_fderiv_rpow_eq_zero (η := η) hp0'
   have hYBρ : IntegrableOn (fun y => (v y + δ) ^ d *
       len (fun i => fderiv ℝ η y (Pi.single i 1)) ^ p) (euclidBall x ρ : Set (Fin n → ℝ)) :=
     Integrable.mul_bdd (c := (2 * M / (ρ - ρ')) ^ p) hUd hDcont.aestronglyMeasurable
@@ -570,21 +591,7 @@ theorem Z5_step {n : ℕ} (hn : 2 ≤ n) {p κ : ℝ} (hp1 : 1 < p) (hpn : p < (
     ae_restrict_of_ae_restrict_of_subset hBsub hv0
   have hexpo : d / p * ((n : ℝ) * p / ((n : ℝ) - p)) = d * ((n : ℝ) / ((n : ℝ) - p)) := by
     field_simp
-  have hcongr : (fun y => (Fw ∘ v) y ^ ((n : ℝ) * p / ((n : ℝ) - p)))
-      =ᵐ[volume.restrict (euclidBall x ρ' : Set (Fin n → ℝ))]
-      fun y => (v y + δ) ^ (d * ((n : ℝ) / ((n : ℝ) - p))) := by
-    filter_upwards [hv0B'] with y hy
-    change Fw (v y) ^ ((n : ℝ) * p / ((n : ℝ) - p)) = (v y + δ) ^ (d * ((n : ℝ) / ((n : ℝ) - p)))
-    rw [hFwv _ hy, ← Real.rpow_mul (by linarith), hexpo]
-  have hint' : IntegrableOn (fun y => (v y + δ) ^ (d * ((n : ℝ) / ((n : ℝ) - p))))
-      (euclidBall x ρ' : Set (Fin n → ℝ)) := by
-    have h := hmS'.integrable_norm_rpow (ENNReal.ofReal_pos.2 hps0).ne' ENNReal.ofReal_ne_top
-    rw [ENNReal.toReal_ofReal hps0.le] at h
-    refine Integrable.congr h ?_
-    filter_upwards [hv0B'] with y hy
-    change ‖Fw (v y)‖ ^ ((n : ℝ) * p / ((n : ℝ) - p)) =
-      (v y + δ) ^ (d * ((n : ℝ) / ((n : ℝ) - p)))
-    rw [Real.norm_of_nonneg (hFwpos (v y)).le, hFwv _ hy, ← Real.rpow_mul (by linarith), hexpo]
+  obtain ⟨hcongr, hint'⟩ := Z5_integrable_clipped_rpow hps0 hδ hexpo hFwpos hFwv hv0B' hmS'
   rw [integral_congr_ae hcongr] at hmain
   have hI0 : 0 ≤ ∫ y in (euclidBall x ρ : Set (Fin n → ℝ)), (v y + δ) ^ d :=
     integral_nonneg_of_ae (hv0Bρ.mono fun y hy => Real.rpow_nonneg (by linarith) _)
@@ -740,19 +747,15 @@ end Z5Helpers
 integrable on `B(x, r)` and
 `(⨍_{B(x, r)} (v + δ)^q)^(1/q) ≤ C (⨍_{B(x, 3r/2)} (v + δ)^p₀)^(1/p₀)`. -/
 theorem rpow_mean_le_rpow_mean (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ)) (hκ : 1 ≤ κ)
-    {p₀ q : ℝ} (hp₀ : 0 < p₀ ∧ p₀ ≤ 1) (hq : 0 < q ∧ q < (n : ℝ) * (p - 1) / ((n : ℝ) - p)) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ (Q : TopologicalSpace.Opens (Fin n → ℝ))
-      (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν : ℝ), 0 < ν →
-      StructureOn Q p ν (κ * ν) b →
-      ∀ (x : Fin n → ℝ) (r : ℝ), 0 < r → euclidBall x (2 * r) ≤ Q →
-      ∀ (v : (Fin n → ℝ) → ℝ) (G : (Fin n → ℝ) → (Fin n → ℝ)),
-        IsSupersolution (euclidBall x (2 * r)) p b v G →
-        (∀ᵐ y ∂(volume.restrict (euclidBall x (2 * r) : Set (Fin n → ℝ))), 0 ≤ v y) →
-        ∀ δ : ℝ, 0 < δ →
-          IntegrableOn (fun y => (v y + δ) ^ q) (euclidBall x r : Set (Fin n → ℝ)) volume ∧
-          (⨍ y in (euclidBall x r : Set (Fin n → ℝ)), (v y + δ) ^ q) ^ (1 / q) ≤
-            C * (⨍ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ p₀) ^ (1 / p₀)
-                := by
+    {p₀ q : ℝ} (hp₀ : 0 < p₀ ∧ p₀ ≤ 1) (hq : 0 < q ∧ q < (n : ℝ) * (p - 1) / ((n : ℝ) - p)) : ∃ C
+    : ℝ, 1 ≤ C ∧ ∀ (Q : TopologicalSpace.Opens (Fin n → ℝ))
+    (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν : ℝ), 0 < ν → StructureOn Q p ν (κ * ν) b → ∀
+    (x : Fin n → ℝ) (r : ℝ), 0 < r → euclidBall x (2 * r) ≤ Q → ∀ (v : (Fin n → ℝ) → ℝ)
+    (G : (Fin n → ℝ) → (Fin n → ℝ)), IsSupersolution (euclidBall x (2 * r)) p b v G →
+    (∀ᵐ y ∂(volume.restrict (euclidBall x (2 * r) : Set (Fin n → ℝ))), 0 ≤ v y) → ∀ δ : ℝ, 0 < δ →
+    IntegrableOn (fun y => (v y + δ) ^ q) (euclidBall x r : Set (Fin n → ℝ)) volume ∧
+    (⨍ y in (euclidBall x r : Set (Fin n → ℝ)), (v y + δ) ^ q) ^ (1 / q) ≤ C *
+    (⨍ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ p₀) ^ (1 / p₀) := by
   obtain ⟨hp2, hpn⟩ := hp
   obtain ⟨hp₀0, hp₀1⟩ := hp₀
   obtain ⟨hq0, hqT⟩ := hq
@@ -779,12 +782,10 @@ theorem rpow_mean_le_rpow_mean (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : �
     rw [div_lt_iff₀ hp₀0] at hj
     linarith
   have hs₀p : s₀ ≤ p := by linarith
-  have hs₀q : s₀ * ((n : ℝ) / ((n : ℝ) - p)) ^ j = q := by
-    rw [hs₀, div_mul_cancel₀ _ hχj.ne']
+  have hs₀q : s₀ * ((n : ℝ) / ((n : ℝ) - p)) ^ j = q := by rw [hs₀, div_mul_cancel₀ _ hχj.ne']
   have hqχ : q / ((n : ℝ) / ((n : ℝ) - p)) < p - 1 := by
     rw [div_lt_iff₀ hχ0]
-    have e : (n : ℝ) * (p - 1) / ((n : ℝ) - p) = (p - 1) * ((n : ℝ) / ((n : ℝ) - p)) := by
-      ring
+    have e : (n : ℝ) * (p - 1) / ((n : ℝ) - p) = (p - 1) * ((n : ℝ) / ((n : ℝ) - p)) := by ring
     linarith
   have hjk : ∀ k < j, s₀ * ((n : ℝ) / ((n : ℝ) - p)) ^ k < p - 1 := by
     intro k hk
@@ -864,8 +865,7 @@ theorem rpow_mean_le_rpow_mean (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : �
       ∫ y in (euclidBall x (3 / 2 * r - (j : ℝ) * r / (2 * ((j : ℝ) + 1))) :
         Set (Fin n → ℝ)), (v y + δ) ^ q := mul_nonneg (inv_nonneg.2 hrn.le) hIj0
   have step1 : (⨍ y in (euclidBall x r : Set (Fin n → ℝ)), (v y + δ) ^ q) ^ (1 / q) ≤
-      c₁ * ((r ^ n)⁻¹ *
-        ∫ y in (euclidBall x (3 / 2 * r - (j : ℝ) * r / (2 * ((j : ℝ) + 1))) :
+      c₁ * ((r ^ n)⁻¹ * ∫ y in (euclidBall x (3 / 2 * r - (j : ℝ) * r / (2 * ((j : ℝ) + 1))) :
           Set (Fin n → ℝ)), (v y + δ) ^ q) ^ (1 / q) := by
     rw [hc₁, ← Real.mul_rpow (by positivity) hrIj0]
     exact Real.rpow_le_rpow hAr0 hAr (by positivity)
@@ -893,8 +893,7 @@ theorem rpow_mean_le_rpow_mean (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : �
   have hA00 : 0 ≤ ⨍ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ s₀ := by
     rw [hA0]
     exact mul_nonneg (inv_nonneg.2 hvol32pos.le) hI0
-  have step3 : (r ^ n)⁻¹ * ∫ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)),
-      (v y + δ) ^ s₀ ≤
+  have step3 : (r ^ n)⁻¹ * ∫ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ s₀ ≤
       3 ^ n * ⨍ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ s₀ := by
     have e : (∫ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ s₀) =
         volume.real (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) *
@@ -936,8 +935,7 @@ theorem rpow_mean_le_rpow_mean (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : �
     rw [setAverage_eq, smul_eq_mul]
     exact mul_nonneg (inv_nonneg.2 measureReal_nonneg)
       (integral_nonneg_of_ae (hv0B.mono fun y hy => Real.rpow_nonneg (by linarith) _))
-  calc (⨍ y in (euclidBall x r : Set (Fin n → ℝ)), (v y + δ) ^ q) ^ (1 / q)
-      ≤ c₁ * ((r ^ n)⁻¹ *
+  calc (⨍ y in (euclidBall x r : Set (Fin n → ℝ)), (v y + δ) ^ q) ^ (1 / q) ≤ c₁ * ((r ^ n)⁻¹ *
         ∫ y in (euclidBall x (3 / 2 * r - (j : ℝ) * r / (2 * ((j : ℝ) + 1))) :
           Set (Fin n → ℝ)), (v y + δ) ^ q) ^ (1 / q) := step1
     _ ≤ c₁ * (C * ((r ^ n)⁻¹ * ∫ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)),

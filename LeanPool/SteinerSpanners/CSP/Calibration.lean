@@ -1116,25 +1116,18 @@ private lemma calibration_h_M0 :
   field_simp [hDOm_r_ne]
 
 open Classical in
-private lemma calibration_h_ball_sum :
-    ∀ (C₁ : ℕ),
-      (3 : ℕ) ≤ C₁ →
-        ∀ (r_star : ℕ),
+private lemma calibration_h_ball_sum : ∀ (C₁ : ℕ), (3 : ℕ) ≤ C₁ → ∀ (r_star : ℕ),
           (1000 : ℕ) * C₁ < r_star →
             ∀ (lam0 beta0 gamma0 L q : ℕ) (sigma_edge p_edge p_keep n_0 : ℝ) (d_omega : ℕ → ℝ),
               (∀ (s : ℕ),
                   d_omega s =
                     (↑(((2 : ℕ) ^ L * r_star).choose s) : ℝ) * (↑(q - (1 : ℕ)) : ℝ) ^ s *
                       p_edge ^ (s * ((2 : ℕ) ^ L * r_star - (1 : ℕ)) - s.choose (2 : ℕ))) →
-                (3001 : ℕ) ≤ r_star →
-                  (0 : ℝ) ≤ (↑r_star : ℝ) →
-                    (9 : ℝ) ≤ (↑(C₁ ^ (2 : ℕ)) : ℝ) →
+                (3001 : ℕ) ≤ r_star → (0 : ℝ) ≤ (↑r_star : ℝ) → (9 : ℝ) ≤ (↑(C₁ ^ (2 : ℕ)) : ℝ) →
                       (3000 : ℝ) ≤ (↑lam0 : ℝ) →
                         (↑beta0 : ℝ) = (6 : ℝ) * (↑lam0 : ℝ) →
                           let N : ℕ := (2 : ℕ) ^ L * r_star;
-                          C₁ * r_star ≤ N →
-                            (0 : ℝ) < sigma_edge →
-                              (0 : ℝ) < p_edge →
+                          C₁ * r_star ≤ N → (0 : ℝ) < sigma_edge → (0 : ℝ) < p_edge →
                                 sigma_edge * (↑r_star : ℝ) / (2 : ℝ) < (10001 / 10000 : ℝ) *
                                     (↑beta0 : ℝ) →
                                   (∀ s ≤ N,

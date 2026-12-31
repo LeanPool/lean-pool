@@ -100,7 +100,7 @@ theorem srw_coord_fourth (hY : IsSRW P Y) (i : Fin d) {T : ℝ≥0} (hT : 1 ≤ 
     _ ≤ 355 * (T : ℝ) ^ 2 := by
         have h1 : Real.exp 2 ≤ 7.39 := by
           have := Real.exp_one_lt_d9
-          have h2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+          have h2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
           rw [h2]
           nlinarith [Real.exp_pos 1]
         have : (0 : ℝ) ≤ (T : ℝ) ^ 2 := by positivity

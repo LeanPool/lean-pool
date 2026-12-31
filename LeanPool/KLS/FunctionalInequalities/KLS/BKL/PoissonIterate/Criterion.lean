@@ -383,7 +383,7 @@ private theorem initial_bounds {C : NNReal}
   have hC0 : (0 : ℝ) ≤ (C : ℝ)⁻¹ := inv_nonneg.mpr (NNReal.coe_nonneg C)
   constructor
   · rw [energy_eq_sum, Fintype.sum_unique, iter_zero]
-    have hgap := norm_sq_le_weakGrad m hν hi hC f.2.2 hfm
+    have hgap := norm_sq_le_weakGrad m hν hi hC f.property.2 hfm
     rw [hfn, one_pow] at hgap
     rcases (NNReal.coe_nonneg C).eq_or_lt with h0 | hpos
     · rw [← h0, zero_mul] at hgap
@@ -392,7 +392,7 @@ private theorem initial_bounds {C : NNReal}
         _ ≤ (C : ℝ)⁻¹ * ((C : ℝ) * ‖weakGrad Tbar (f : Lp ℝ 2 (ν : Measure V))‖ ^ 2) :=
           mul_le_mul_of_nonneg_left hgap hC0
         _ = _ := by rw [← mul_assoc, inv_mul_cancel₀ hpos.ne', one_mul]
-  · rw [normSq, Fintype.sum_unique, genField, iter_zero, gen_of_mem _ f.2, Subtype.coe_eta]
+  · rw [normSq, Fintype.sum_unique, genField, iter_zero, gen_of_mem _ f.property, Subtype.coe_eta]
     have h1 : ‖adjointComp Tbar f‖ ≤ 11 / 10 * (C : ℝ)⁻¹ := by
       calc ‖adjointComp Tbar f‖ ≤ ‖adjointComp Tbar f - (C : ℝ)⁻¹ • (f : Lp ℝ 2 (ν : Measure V))‖ +
             ‖(C : ℝ)⁻¹ • (f : Lp ℝ 2 (ν : Measure V))‖ := norm_le_norm_sub_add _ _
@@ -422,7 +422,7 @@ private theorem coe_le_of_eq
   obtain ⟨f, hfm, hfn, hfA⟩ := exists_centered_approx_eigenfunction m hν hi hνU hU2 hCpos hCP
     (η := 1 / 10) (by norm_num)
   have hCle := hCP.le
-  have hF : (f : Lp ℝ 2 (ν : Measure V)) ∈ (adjointComp Tbar).domain := f.2
+  have hF : (f : Lp ℝ 2 (ν : Measure V)) ∈ (adjointComp Tbar).domain := f.property
   obtain ⟨hv0, hL0⟩ := initial_bounds m hν hi hCle f hfm hfn hfA
   have hc : (1 : ℝ) ≤ 2 ^ 20 * max 1 3 ^ 2 := by norm_num
   have key := le_of_iterate_bounds

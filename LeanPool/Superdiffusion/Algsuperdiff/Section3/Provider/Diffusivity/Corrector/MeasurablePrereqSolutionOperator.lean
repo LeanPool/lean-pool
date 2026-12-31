@@ -149,7 +149,7 @@ theorem continuous_dirichletGradientOfForcingClass {a : CoeffField d} {lam Lam :
       l.comp ((submodule (M := M)).subtypeL) :=
     ((ContinuousLinearMap.compL ℝ (Space M) (HilbertVectorL2 U) ℝ).flip
       ((submodule (M := M)).subtypeL)).continuous
-  exact continuous_subtype_val.comp
+  exact continuous_subtypeVal.comp
     ((((isCoercive_coeffBilin (M := M) hne
         hEll).continuousLinearEquivOfBilin.symm).continuous).comp
       (((InnerProductSpace.toDual ℝ (Space M)).symm.continuous).comp

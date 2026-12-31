@@ -36,13 +36,13 @@ private theorem bridge_mean_half {s t : ℝ} (hst : s < t) (x y : ℝ)
   have hpath (w : C(ℝ≥0, ℝ)) : A w = B w + brownianBridgePath hst x y (ContinuousMap.const ℝ≥0 0)
     := by
     ext v
-    change (w ⟨v.1 - s, sub_nonneg.mpr v.2.1⟩ -
-        (v.1 - s) / (t - s) * w ⟨t - s, sub_nonneg.mpr hst.le⟩ + x +
-        (v.1 - s) / (t - s) * (y - x)) =
-      (w ⟨v.1 - s, sub_nonneg.mpr v.2.1⟩ -
-        (v.1 - s) / (t - s) * w ⟨t - s, sub_nonneg.mpr hst.le⟩ + 0 +
-        (v.1 - s) / (t - s) * (0 - 0)) +
-      (0 - (v.1 - s) / (t - s) * 0 + x + (v.1 - s) / (t - s) * (y - x))
+    change (w ⟨v.val - s, sub_nonneg.mpr v.property.1⟩ -
+        (v.val - s) / (t - s) * w ⟨t - s, sub_nonneg.mpr hst.le⟩ + x +
+        (v.val - s) / (t - s) * (y - x)) =
+      (w ⟨v.val - s, sub_nonneg.mpr v.property.1⟩ -
+        (v.val - s) / (t - s) * w ⟨t - s, sub_nonneg.mpr hst.le⟩ + 0 +
+        (v.val - s) / (t - s) * (0 - 0)) +
+      (0 - (v.val - s) / (t - s) * 0 + x + (v.val - s) / (t - s) * (y - x))
     simp
     ac_rfl
   have hB : Measurable B := measurable_brownianBridgePath hst 0 0
@@ -60,10 +60,10 @@ private theorem bridge_mean_half {s t : ℝ} (hst : s < t) (x y : ℝ)
     ext p
     change m ≤ A p u ↔ 0 ≤ B p u
     rw [hpath p]
-    rw [ContinuousMap.add_apply]
+    rw [add_apply]
     have hm : brownianBridgePath hst x y (ContinuousMap.const ℝ≥0 0) u = m := by
-      change (0 - (u.1 - s) / (t - s) * 0 + x +
-        (u.1 - s) / (t - s) * (y - x)) = m
+      change (0 - (u.val - s) / (t - s) * 0 + x +
+        (u.val - s) / (t - s) * (y - x)) = m
       simp [m]
     rw [hm]
     constructor

@@ -125,11 +125,11 @@ theorem diagonal_surjective : Function.Surjective (diagonal (R := R)) := by
 /-- The kernel is canonically isomorphic to one polynomial copy. -/
 def kernelEquiv : R[X] ≃ₗ[R] LinearMap.ker (diagonal (R := R)) where
   toFun p := ⟨determinant p, by simp⟩
-  invFun p := p.1.2
+  invFun p := p.val.2
   left_inv p := rfl
   right_inv p := by
     apply Subtype.ext
-    exact ((diagonal_eq_zero_iff p.1).mp p.2).symm
+    exact ((diagonal_eq_zero_iff p.val).mp p.property).symm
   map_add' p q := by apply Subtype.ext; exact map_add determinant p q
   map_smul' c p := by apply Subtype.ext; exact map_smul determinant c p
 

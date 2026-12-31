@@ -207,7 +207,8 @@ theorem wiring_bind
   conv_rhs => rw [← Multiset.map_univ_val_equiv σ, Multiset.map_map]
   refine Multiset.map_congr rfl fun i _ => ?_
   have hσ : σ⁻¹ (σ i) = i := by simp
-  simp only [Function.comp_apply, Sym2.map_mk, Term.bind, h1 i i.2, h2 _ (σ i).2, hσ]
+  simp only [Function.comp_apply, Sym2.map_mk, Term.bind, h1 i i.isLt,
+    h2 _ (σ i).isLt, hσ]
   exact Sym2.eq_swap
 
 -- ============================================================================================
@@ -423,10 +424,10 @@ theorem involutive_of_transpositor
       inst_bind_var p (fun i => n + (i : ℕ)) g π]
     have e1 : (fun i : Fin n => var (π i)) = fun i : Fin n => (var (n + (i : ℕ)) : Term S ℕ) := by
       funext i
-      rw [hπ, swapNames_lt i.2]
+      rw [hπ, swapNames_lt i.isLt]
     have e2 : (fun i : Fin n => var (π (n + i))) = fun i : Fin n => (var (i : ℕ) : Term S ℕ) := by
       funext i
-      rw [hπ, swapNames_add i.2]
+      rw [hπ, swapNames_add i.isLt]
     have e3 : (fun w => π (f w)) = g := funext fun w => by rw [hπ, swapNames_f hf hf2]
     have e4 : (fun w => π (g w)) = f := funext fun w => by
       rw [hπ, swapNames_g hg hg2 hfg]

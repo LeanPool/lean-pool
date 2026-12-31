@@ -155,7 +155,7 @@ private theorem three_le_natCard_facets_mem {F : Set E} (hF : PolytopeSet F)
   obtain ⟨Y, hY, hdY, hcard⟩ := hF.exists_vertexFigure_card hu (d := 2) h3
   rw [hcard 2]
   have hYne : Y.Nonempty := by
-    refine nonempty_iff_ne_empty.2 fun h0 ↦ ?_
+    refine ne_empty_iff_nonempty.1 fun h0 ↦ ?_
     rw [h0, vectorSpan_empty, finrank_bot] at hdY
     omega
   have hE := hY.sum_range_neg_one_pow_natCard_rank hYne hdY
@@ -260,22 +260,23 @@ theorem two_mul_ncard_le_natCard_isStrictlyAntipodal {F : Set E} (hF : PolytopeS
   have : Finite (extremePoints ℝ F) := hV.to_subtype
   have hfinP : Finite {p : E × E // IsStrictlyAntipodal F p.1 p.2} := by
     refine Finite.of_injective (fun p : {p : E × E // IsStrictlyAntipodal F p.1 p.2} ↦
-      ((⟨p.1.1, (isStrictlyAntipodal_mem_extremePoints hF.convex p.2).1⟩ : extremePoints ℝ F),
-       (⟨p.1.2, (isStrictlyAntipodal_mem_extremePoints hF.convex p.2).2⟩ :
+      ((⟨p.val.1, (isStrictlyAntipodal_mem_extremePoints hF.convex p.property).1⟩ : extremePoints ℝ
+          F),
+       (⟨p.val.2, (isStrictlyAntipodal_mem_extremePoints hF.convex p.property).2⟩ :
           extremePoints ℝ F))) ?_
     intro p q h
     simp only [Prod.mk.injEq, Subtype.mk.injEq] at h
     exact Subtype.ext (Prod.ext h.1 h.2)
-  choose w₁ w₂ hne h₁ h₂ using fun u : extremePoints ℝ F ↦ exists_two_partners hF h3 h5 u.2
+  choose w₁ w₂ hne h₁ h₂ using fun u : extremePoints ℝ F ↦ exists_two_partners hF h3 h5 u.property
   let f : extremePoints ℝ F × Bool → {p : E × E // IsStrictlyAntipodal F p.1 p.2} :=
-    fun x ↦ if x.2 then ⟨(x.1.1, w₁ x.1), h₁ x.1⟩ else ⟨(x.1.1, w₂ x.1), h₂ x.1⟩
+    fun x ↦ if x.2 then ⟨(x.1.val, w₁ x.1), h₁ x.1⟩ else ⟨(x.1.val, w₂ x.1), h₂ x.1⟩
   have hf : Function.Injective f := by
     rintro ⟨u, b⟩ ⟨u', b'⟩ h
     have h1 : u = u' := by
-      have := congrArg (fun p : {p : E × E // IsStrictlyAntipodal F p.1 p.2} ↦ p.1.1) h
+      have := congrArg (fun p : {p : E × E // IsStrictlyAntipodal F p.1 p.2} ↦ p.val.1) h
       cases b <;> cases b' <;> exact Subtype.ext (by simpa [f] using this)
     subst h1
-    have h2 := congrArg (fun p : {p : E × E // IsStrictlyAntipodal F p.1 p.2} ↦ p.1.2) h
+    have h2 := congrArg (fun p : {p : E × E // IsStrictlyAntipodal F p.1 p.2} ↦ p.val.2) h
     cases b <;> cases b'
     · rfl
     · exact (hne u (show w₁ u = w₂ u from h2.symm)).elim

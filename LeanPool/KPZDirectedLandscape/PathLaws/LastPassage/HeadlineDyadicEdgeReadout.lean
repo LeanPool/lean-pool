@@ -24,7 +24,7 @@ theorem compactEdgeSlab_endpoints
     let p := if upper then compactEdgeUpperVertex B K i n e
       else compactEdgeLowerVertex B K i n e
     let I := compactEdgeSlab B K hK i n e upper
-    I.1.1.1 = p 2 ∧ I.1.2.1 = p 2 + p 3 := by
+    I.val.1.val = p 2 ∧ I.val.2.val = p 2 + p 3 := by
   -- Unfolding the slab exposes the two entries of its duration chart.
   simp [compactEdgeSlab]
 

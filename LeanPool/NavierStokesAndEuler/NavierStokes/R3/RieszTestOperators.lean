@@ -57,8 +57,8 @@ theorem norm_rieszTest_pairing_le (i j : Fin 3) (ψ φ : ComplexTest) :
         Real.sqrt (∫ x : Space, ‖φ x‖ ^ 2) := by
   let Fψ : ComplexTest := EulerSobolev.schwartzFourier ψ
   let Fφ : ComplexTest := EulerSobolev.schwartzFourier φ
-  have hψ2 := Fψ.memLp 2 volume
-  have hφ2 := Fφ.memLp 2 volume
+  have hψ2 := Fψ.memLp 2 (by norm_num) volume
+  have hφ2 := Fφ.memLp 2 (by norm_num) volume
   have hprod : Integrable (fun ξ : Space => ‖Fψ ξ‖ * ‖Fφ ξ‖) :=
     hψ2.norm.integrable_mul hφ2.norm
   rw [rieszTest_pairing_fourier_conj]
@@ -328,7 +328,7 @@ theorem lpNorm_two_partial_rieszTest_le (i j : Fin 3) (ψ : ComplexTest)
     comparisonLpNorm 2 (Comparison.partialD k (rieszTest i j ψ)) ≤
       comparisonLpNorm 2 (Comparison.partialD k (fun y => ψ y)) := by
   have hψ : MemLp (Comparison.partialD k (fun y => ψ y)) 2 volume :=
-    (partialTest k ψ).memLp 2 volume
+    (partialTest k ψ).memLp 2 (by norm_num) volume
   have h := integral_norm_sq_partial_rieszTest_le i j ψ k
   change l2Sq (Comparison.partialD k (rieszTest i j ψ)) ≤
     l2Sq (Comparison.partialD k (fun y => ψ y)) at h
@@ -388,7 +388,7 @@ private theorem lpNorm_two_fin3_sum_le {E : Type*} [NormedAddCommGroup E]
 theorem lpNorm_two_fderiv_rieszTest_le (i j : Fin 3) (ψ : ComplexTest) :
     comparisonLpNorm 2 (fderiv ℝ (rieszTest i j ψ)) ≤
       3 * comparisonLpNorm 2 (fderiv ℝ (fun y => ψ y)) := by
-  have hDψ := (SchwartzMap.fderivCLM ℂ Space ℂ ψ).memLp 2 volume
+  have hDψ := (SchwartzMap.fderivCLM ℂ Space ℂ ψ).memLp 2 (by norm_num) volume
   have hcol (k : Fin 3) (x : Space) :
       ‖Comparison.partialD k (fun y => ψ y) x‖ ≤ ‖fderiv ℝ (fun y => ψ y) x‖ := by
     simpa only [Comparison.partialD, NavierStokes.SolutionDifference.spatialPartial,

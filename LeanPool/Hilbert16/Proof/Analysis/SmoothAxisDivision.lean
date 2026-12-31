@@ -76,6 +76,66 @@ private theorem mul_mem_symmetric_interval {r x t : ℝ} (hx : x ∈ Ioo (-r) r)
     _ ≤ |x| := mul_le_of_le_one_left (abs_nonneg x) ht.2
     _ < r := hx
 
+private theorem axis_factorization_of_derivatives
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (U : Set E) (r : ℝ) (Z : E → (ℝ × ℝ) → ℝ × ℝ)
+    (haxes : ∀ p ∈ U, ∀ x ∈ Ioo (-r) r, (Z p (0, x)).1 = 0 ∧ (Z p (x, 0)).2 = 0)
+    (hA1 : ContDiffOn ℝ ∞ (fun q : E × (ℝ × ℝ) ↦ deriv (fun t ↦ (Z q.1 (t, q.2.2)).1) q.2.1)
+      (U ×ˢ (Ioo (-r) r ×ˢ Ioo (-r) r)))
+    (hA2 : ContDiffOn ℝ ∞ (fun q : E × (ℝ × ℝ) ↦ deriv (fun t ↦ (Z q.1 (q.2.1, t)).2) q.2.2)
+      (U ×ˢ (Ioo (-r) r ×ˢ Ioo (-r) r)))
+    (hd1 : ∀ p z, (p, z) ∈ U ×ˢ (Ioo (-r) r ×ˢ Ioo (-r) r) →
+      DifferentiableAt ℝ (fun t ↦ (Z p (t, z.2)).1) z.1)
+    (hd2 : ∀ p z, (p, z) ∈ U ×ˢ (Ioo (-r) r ×ˢ Ioo (-r) r) →
+      DifferentiableAt ℝ (fun t ↦ (Z p (z.1, t)).2) z.2) :
+    ∀ p ∈ U, ∀ z ∈ Ioo (-r) r ×ˢ Ioo (-r) r,
+      Z p z = (z.1 * firstFactor Z p z, z.2 * secondFactor Z p z) := by
+  let S : Set (E × (ℝ × ℝ)) := U ×ˢ (Ioo (-r) r ×ˢ Ioo (-r) r)
+  let A1 := fun q : E × (ℝ × ℝ) ↦ deriv (fun t ↦ (Z q.1 (t, q.2.2)).1) q.2.1
+  let A2 := fun q : E × (ℝ × ℝ) ↦ deriv (fun t ↦ (Z q.1 (q.2.1, t)).2) q.2.2
+  intro p hp z hz
+  have ht1 : ∀ t ∈ Icc (0 : ℝ) 1, (p, (t * z.1, z.2)) ∈ S := by
+    intro t ht
+    exact ⟨hp, mul_mem_symmetric_interval hz.1 ht, hz.2⟩
+  have hc1 : ContinuousOn (fun t : ℝ ↦ A1 (p, (t * z.1, z.2))) (Icc 0 1) :=
+    hA1.continuousOn.comp (by fun_prop) ht1
+  have hdcurve1 : ∀ t ∈ Icc (0 : ℝ) 1,
+      HasDerivAt (fun t ↦ (Z p (t * z.1, z.2)).1)
+        (z.1 * A1 (p, (t * z.1, z.2))) t := by
+    intro t ht
+    have hd := (hd1 p (t * z.1, z.2) (ht1 t ht)).hasDerivAt
+    simpa [A1, smul_eq_mul, Function.comp_def] using
+      hd.scomp t ((hasDerivAt_id t).mul_const z.1)
+  have heq1 := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le
+    (by norm_num : (0 : ℝ) ≤ 1)
+    (fun t ht ↦ (hdcurve1 t ht).continuousAt.continuousWithinAt)
+    (fun t ht ↦ hdcurve1 t ⟨ht.1.le, ht.2.le⟩)
+    ((hc1.const_mul z.1).intervalIntegrable_of_Icc (by norm_num))
+  have he1 : z.1 * firstFactor Z p z = (Z p z).1 := by
+    simpa [A1, firstFactor, intervalIntegral.integral_const_mul, (haxes p hp z.2 hz.2).1]
+      using heq1
+  have ht2 : ∀ t ∈ Icc (0 : ℝ) 1, (p, (z.1, t * z.2)) ∈ S := by
+    intro t ht
+    exact ⟨hp, hz.1, mul_mem_symmetric_interval hz.2 ht⟩
+  have hc2 : ContinuousOn (fun t : ℝ ↦ A2 (p, (z.1, t * z.2))) (Icc 0 1) :=
+    hA2.continuousOn.comp (by fun_prop) ht2
+  have hdcurve2 : ∀ t ∈ Icc (0 : ℝ) 1,
+      HasDerivAt (fun t ↦ (Z p (z.1, t * z.2)).2)
+        (z.2 * A2 (p, (z.1, t * z.2))) t := by
+    intro t ht
+    have hd := (hd2 p (z.1, t * z.2) (ht2 t ht)).hasDerivAt
+    simpa [A2, smul_eq_mul, Function.comp_def] using
+      hd.scomp t ((hasDerivAt_id t).mul_const z.2)
+  have heq2 := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le
+    (by norm_num : (0 : ℝ) ≤ 1)
+    (fun t ht ↦ (hdcurve2 t ht).continuousAt.continuousWithinAt)
+    (fun t ht ↦ hdcurve2 t ⟨ht.1.le, ht.2.le⟩)
+    ((hc2.const_mul z.2).intervalIntegrable_of_Icc (by norm_num))
+  have he2 : z.2 * secondFactor Z p z = (Z p z).2 := by
+    simpa [A2, secondFactor, intervalIntegral.integral_const_mul, (haxes p hp z.1 hz.1).2]
+      using heq2
+  exact Prod.ext he1.symm he2.symm
+
 /-- Smooth axis factors, their optional spectral normalization, and uniform finite-order bounds.
 
 Source: the first sentence of the proof of Lemma 2.3 in
@@ -241,50 +301,8 @@ theorem smooth_axis_division
     exact (SmoothFixedIntervalIntegral.smooth_fixed_interval_integral
       S (T2 ⁻¹' S) hS hopen hsub (A2 ∘ T2)).2.1
         (hA2.comp hT2.contDiffOn (fun _ hx ↦ hx))
-  have hfactor : ∀ p ∈ U, ∀ z ∈ Ioo (-r) r ×ˢ Ioo (-r) r,
-      Z p z = (z.1 * firstFactor Z p z, z.2 * secondFactor Z p z) := by
-    intro p hp z hz
-    have ht1 : ∀ t ∈ Icc (0 : ℝ) 1, (p, (t * z.1, z.2)) ∈ S := by
-      intro t ht
-      exact ⟨hp, mul_mem_symmetric_interval hz.1 ht, hz.2⟩
-    have hc1 : ContinuousOn (fun t : ℝ ↦ A1 (p, (t * z.1, z.2))) (Icc 0 1) :=
-      hA1.continuousOn.comp (by fun_prop) ht1
-    have hdcurve1 : ∀ t ∈ Icc (0 : ℝ) 1,
-        HasDerivAt (fun t ↦ (Z p (t * z.1, z.2)).1)
-          (z.1 * A1 (p, (t * z.1, z.2))) t := by
-      intro t ht
-      have hd := (hd1 p (t * z.1, z.2) (ht1 t ht)).differentiableAt.hasDerivAt
-      simpa [A1, smul_eq_mul, Function.comp_def] using
-        hd.scomp t ((hasDerivAt_id t).mul_const z.1)
-    have heq1 := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le
-      (by norm_num : (0 : ℝ) ≤ 1)
-      (fun t ht ↦ (hdcurve1 t ht).continuousAt.continuousWithinAt)
-      (fun t ht ↦ hdcurve1 t ⟨ht.1.le, ht.2.le⟩)
-      ((hc1.const_mul z.1).intervalIntegrable_of_Icc (by norm_num))
-    have he1 : z.1 * firstFactor Z p z = (Z p z).1 := by
-      simpa [A1, firstFactor, intervalIntegral.integral_const_mul, (haxes p hp z.2 hz.2).1]
-        using heq1
-    have ht2 : ∀ t ∈ Icc (0 : ℝ) 1, (p, (z.1, t * z.2)) ∈ S := by
-      intro t ht
-      exact ⟨hp, hz.1, mul_mem_symmetric_interval hz.2 ht⟩
-    have hc2 : ContinuousOn (fun t : ℝ ↦ A2 (p, (z.1, t * z.2))) (Icc 0 1) :=
-      hA2.continuousOn.comp (by fun_prop) ht2
-    have hdcurve2 : ∀ t ∈ Icc (0 : ℝ) 1,
-        HasDerivAt (fun t ↦ (Z p (z.1, t * z.2)).2)
-          (z.2 * A2 (p, (z.1, t * z.2))) t := by
-      intro t ht
-      have hd := (hd2 p (z.1, t * z.2) (ht2 t ht)).differentiableAt.hasDerivAt
-      simpa [A2, smul_eq_mul, Function.comp_def] using
-        hd.scomp t ((hasDerivAt_id t).mul_const z.2)
-    have heq2 := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le
-      (by norm_num : (0 : ℝ) ≤ 1)
-      (fun t ht ↦ (hdcurve2 t ht).continuousAt.continuousWithinAt)
-      (fun t ht ↦ hdcurve2 t ⟨ht.1.le, ht.2.le⟩)
-      ((hc2.const_mul z.2).intervalIntegrable_of_Icc (by norm_num))
-    have he2 : z.2 * secondFactor Z p z = (Z p z).2 := by
-      simpa [A2, secondFactor, intervalIntegral.integral_const_mul, (haxes p hp z.1 hz.1).2]
-        using heq2
-    exact Prod.ext he1.symm he2.symm
+  have hfactor := axis_factorization_of_derivatives U r Z haxes hA1 hA2
+    (fun p z hz ↦ (hd1 p z hz).differentiableAt) (fun p z hz ↦ (hd2 p z hz).differentiableAt)
   have haxis : ∀ p ∈ U, ∀ x ∈ Ioo (-r) r,
       firstFactor Z p (0, x) = deriv (fun u ↦ (Z p (u, x)).1) 0 ∧
       secondFactor Z p (x, 0) = deriv (fun v ↦ (Z p (x, v)).2) 0 := by

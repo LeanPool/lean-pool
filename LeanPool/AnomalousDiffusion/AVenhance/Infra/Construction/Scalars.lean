@@ -226,7 +226,7 @@ theorem four_le_log_lambda {Λ : ℕ} (hΛ : 2 ^ 7 ≤ Λ) : 4 ≤ Real.log (Λ 
   apply (Real.le_log_iff_exp_le hL).2
   have he : Real.exp (4 : ℝ) < 81 := by
     have h := pow_lt_pow_left₀ Real.exp_one_lt_three (Real.exp_pos 1).le (by norm_num : (4 : ℕ) ≠ 0)
-    rw [← Real.exp_nat_mul] at h
+    rw [← Real.exp_natCast_mul] at h
     norm_num at h ⊢
     exact h
   have hc : (81 : ℝ) ≤ (Λ : ℝ) := by exact_mod_cast (show 81 ≤ Λ by omega)

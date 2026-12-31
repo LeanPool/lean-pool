@@ -151,16 +151,16 @@ theorem weak_passage_quiet_trace (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1
     ∀ (a : ℝ) (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ),
       IsWeakSolutionOn (streamVel (D.Φ (M + Jw))) (D.κ M) a (a + T₀) f θ →
     ∀ (tq : ℕ → ℝ)
-      (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-      (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+      (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+      (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
       (Urk : (i : ℕ) → ∀ v u (_ : (stage i).fam.Γ v u), ℝ → TorusHk (Kw + Dm - 1) (ScalarH
-        u.1.root)),
+        u.val.root)),
       IsWeakReduction P φ₀ hφ₀ nW M Jw Kw 0 a (a + T₀) θ stage tq Ur Urw Urk →
     ∀ i : ℕ, M < i → i ≤ M + Jw → ∀ B : ℝ,
       (∀ t ∈ Set.Icc (tq (i + 1)) (tq i),
-        weightedNorm 1 (fun v => weakMass D Nw Jw η₀ v.1) (fun _ => 1)
+        weightedNorm 1 (fun v => weakMass D Nw Jw η₀ v.val) (fun _ => 1)
           (fun v => truncateTorusHk (Nat.zero_le Kw) (Ur i v t)) ≤ B) →
-      weightedNorm (cK * D.eps (i - 1)) (fun v => weakMass D Nw Jw η₀ v.1) (fun _ => 1)
+      weightedNorm (cK * D.eps (i - 1)) (fun v => weakMass D Nw Jw η₀ v.val) (fun _ => 1)
           (fun v => Ur i v (tq i)) ≤ CK * B :=
   weak_passage_quiet_trace_statement α s hα₀ hα₁ hs₀ hs₁ q hq ζ hζ
 

@@ -148,9 +148,9 @@ theorem rank_one_parametrization :
         - Polynomial.C ⟨l₁₂, Algebra.subset_adjoin (by simp)⟩, ?_, ?_⟩
       · intro hzero
         have hc := congrArg (fun p => AddMonoidAlgebra.coeff p 1) hzero
-        simp only [AddMonoidAlgebra.coeff_sub, Finsupp.coe_sub, Pi.sub_apply,
+        simp only [AddMonoidAlgebra.coeff_sub, FunLike.coe_sub, Pi.sub_apply,
           Polynomial.coeff_mul_X, Polynomial.coeff_C, ↓reduceIte,
-          AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at hc
+          AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply] at hc
         exact h11 (by simpa using congrArg Subtype.val hc)
       · simp [Polynomial.aeval_def, Polynomial.eval₂_sub, Polynomial.eval₂_mul, ht12]
     refine FourExpRank.trdeg_adjoin_tower (Algebra.adjoin ℚ ({l₁₁, l₁₂, l₂₁, l₂₂} : Set ℂ)) _ htr ?_

@@ -49,7 +49,7 @@ theorem measurable_gammaFullParam_cPsiCube_shift {Ω : Type*} [MeasurableSpace �
 
 /-- **Moments of the random `Γ`-entries of the model with shifted constants.** -/
 theorem gammaFull_entryShift_lintegral_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) {κ : Kappa} {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2)
+    (hρ : IsMollifier ρ) {κ : Kappa} {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2)
     {q : ℕ} (hq : 1 ≤ q) {B : ℝ} (hB : 0 ≤ B) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
@@ -60,8 +60,8 @@ theorem gammaFull_entryShift_lintegral_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ)
         ∫⁻ ω, ‖structureGroupMap (gammaFullParam N κ C (ξ ω) y x) (basis i) j‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C₀ * parabolicSemigroup.scaleDist y x ^
             (homogeneity κ i - homogeneity κ j + κbar)) ^ q := by
-  have hk0 : 0 < κ.1 := κ.2.1
-  have hk1 : κ.1 < 1 / 16 := κ.2.2
+  have hk0 : 0 < κ.val := κ.property.1
+  have hk1 : κ.val < 1 / 16 := κ.property.2
   have hq2 : 1 ≤ 2 * q := by omega
   obtain ⟨C1, hC1, h1⟩ := gammaFull_cPsi_lintegral_le N hρ hκb0 hκb hq (κ := κ)
   obtain ⟨Cg, hCg, hg⟩ := gammaFull_cPsiGrad_lintegral_le N hρ hκb0 hκb hq (κ := κ)
@@ -76,12 +76,12 @@ theorem gammaFull_entryShift_lintegral_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ)
   intro Ω _ P W ε ξ C s hs hW hε hξ hC hgr i j hi hj x y
   have := hW.isProbabilityMeasure
   have hd0 := parabolicSemigroup.scaleDist_nonneg y x
-  have he : 0 < 1 / 2 - 3 * κ.1 + κbar := by linarith
+  have he : 0 < 1 / 2 - 3 * κ.val + κbar := by linarith
   refine gammaShift_entry_lintegral_le hq hd0 (fun ω => gammaFullParam N κ C (ξ ω) y x)
     (h1 hW hε hξ x y) (fun k => hg hW hε hξ k x y) (h2 hW hε hξ hgr x y) ?_ ?_ i j hi hj
   · obtain ⟨hn, hf⟩ := h3 hs hW hε hξ hC hgr x y
     have := gammaFull_gap_of_near (P := P) (q := q) (M := 1) (t := parabolicSemigroup.scaleDist y x)
-      (d := parabolicSemigroup.scaleDist y x) (e := 1 / 2 - 3 * κ.1 + κbar)
+      (d := parabolicSemigroup.scaleDist y x) (e := 1 / 2 - 3 * κ.val + κbar)
       (f := fun ω => (gammaFullParam N κ C (ξ ω) y x).cPsiCube) hA hA' zero_le_one he.le le_rfl hd0
       (by simpa using hn) (by simpa using hf)
     simpa using this

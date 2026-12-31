@@ -43,7 +43,7 @@ variable {B B' : SOBlock} (f : B.ι → B'.ι) (hf : ∀ i, B'.arity (f i) = B.a
 variables. -/
 def homLHom : B.lang →ᴸ B'.lang where
   onFunction := fun {_} g => isEmptyElim g
-  onRelation := fun {_} r => ⟨f r.1, (hf r.1).trans r.2⟩
+  onRelation := fun {_} r => ⟨f r.val, (hf r.val).trans r.property⟩
 
 /-- The pullback of an assignment of the target block along the map: each
 source variable reads its image. -/

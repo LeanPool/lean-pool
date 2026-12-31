@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Smooth connected unipotent groups are successive extensions of the additive group
+  description: 'Let G be a smooth connected unipotent affine group of finite type over an algebraically
+    closed field k, of any characteristic. It is proved that G is a successive extension of additive
+    groups G_a. The groups are given by their commutative Hopf algebras, and unipotence is the property
+    defined in Tau Ceti: every geometric point acts unipotently in every finite-dimensional representation.
+    The successive extensions are defined inductively from the trivial group by exact sequences 1 ->
+    G_a -> G -> H -> 1, where G -> H is faithfully flat and G_a is its kernel. The proof builds the
+    coordinate ring A of G as a tower of polynomial Hopf subalgebras B[a]. At each step the element
+    a is chosen so that B[a] is saturated, that is, contains the elements of A which are algebraic over
+    it and additive modulo its tensor square; in characteristic p the choice uses the Euclidean algorithm
+    for additive polynomials. The theorem is classical. The work started from the formalization of a
+    course by A. Grothendieck; the project keeps the general mathematics, under standard names.'
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 20G15
+  - 14L17
+  - 16T05
+sources:
+- title: J. S. Milne, Algebraic Groups, version 2.00 (20 December 2015)
+  id: https://www.jmilne.org/math/CourseNotes/iAG200.pdf
+  relationship: formalizes
+  note: Every smooth connected unipotent algebraic group over a perfect field is split (15.57), split
+    meaning that it admits a subnormal series whose quotients are isomorphic to G_a (Definition 15.55).
+    The project proves the case of an algebraically closed field, by a different argument.
+- title: 'J. S. Milne, Algebraic Groups: The Theory of Group Schemes of Finite Type over a Field, Cambridge
+    University Press (2017)'
+  id: https://doi.org/10.1017/9781316711736
+  relationship: background
+  note: The published version of these notes; its numbering is different.
+related_formalizations:
+- name: GrothendieckArchivesProofs
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/tree/c2ad43129afde9d48e30896f2670661255f8b3ba
+  relationship: adapts
+  note: Source of the proofs.
+- name: Tau Ceti, unipotent affine groups
+  id: https://github.com/TauCetiProject/TauCeti/tree/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Algebra/AlgebraicGroup/Unipotent
+  relationship: builds-on
+  note: The definition of unipotent groups, and their embedding in a group of upper unitriangular matrices.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.UnipotentGroups.isIteratedGaExtension_of_unipotent
+  - declaration: LeanPool.UnipotentGroups.isIteratedGaExtension_of_isDomain
+  - declaration: LeanPool.UnipotentGroups.isDomain_of_connectedSpace
+  - declaration: LeanPool.UnipotentGroups.exists_addMod_of_unipotent
+  - declaration: LeanPool.UnipotentGroups.exists_saturated_step
+  - declaration: LeanPool.UnipotentGroups.exists_additive_relation
+  - declaration: LeanPool.UnipotentGroups.mem_range_of_isAlgebraic
+automation:
+  methods:
+  - method: other
+  notes: The Lean proofs were predominantly produced by an AI system and checked by Lean.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -98,9 +98,8 @@ variable (K) in
 construction. -/
 def principalSubringFractionAlgEquiv :
     FractionRing (PrincipalSubring K) ≃ₐ[PrincipalSubring K]
-      PrincipalSubringFractionField K where
-  toRingEquiv := (principalSubringFractionRingEquiv K).symm
-  commutes' _ := rfl
+      PrincipalSubringFractionField K :=
+  AlgEquiv.ofCommutes (principalSubringFractionRingEquiv K).symm (by intro c; rfl)
 
 local instance principalSubringFractionIsFractionRing :
     IsFractionRing (PrincipalSubring K)

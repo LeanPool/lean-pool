@@ -123,7 +123,7 @@ private theorem exists_smoothChartTransfer_sobolev
   let p (a : Fin (A.rank e)) : V →L[ℂ] ℂ :=
     (ContinuousLinearMap.proj a).comp ev.toContinuousLinearMap
   let H (x : M) : V →L[ℂ] W := ∑ a : Fin (A.rank e),
-    ContinuousLinearMap.smulRightL ℂ V W (p a)
+    ContinuousLinearMap.smulRightL ℂ ℂ ℂ V W (p a)
       (ew.symm ((A.chart f ((A.chart e).toPartialEquiv.symm (x, Pi.single a 1))).2))
   have hH : ContDiffOn ℝ ∞ (fun z ↦ H (d.symm z)) U := by
     apply ContDiffOn.sum
@@ -131,7 +131,7 @@ private theorem exists_smoothChartTransfer_sobolev
     have hcol := (A.contMDiffOn_coordChange e f a).comp hdU (fun z hz ↦ hz.2.2)
     have hvec := (ew.symm.toContinuousLinearMap.restrictScalars ℝ).contDiff.comp_contDiffOn
       hcol.contDiffOn
-    exact ((ContinuousLinearMap.smulRightL ℂ V W (p a)).restrictScalars ℝ).contDiff
+    exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ V W (p a)).restrictScalars ℝ).contDiff
       |>.comp_contDiffOn hvec
   have hHapply (x : M) (he : x ∈ (A.chart e).baseSet)
       (hf : x ∈ (A.chart f).baseSet) (v : E x) :
@@ -145,10 +145,10 @@ private theorem exists_smoothChartTransfer_sobolev
         (A.frameLinearEquiv f x hf) ((A.frameLinearEquiv e x he).symm (Pi.single a 1)) =
           (A.chart f ((A.chart e).toPartialEquiv.symm (x, Pi.single a 1))).2 := by
       change (A.chart f ⟨x, cast (congrArg E ((A.chart e).proj_symm_apply' he))
-        ((A.chart e).toOpenPartialHomeomorph.symm (x, Pi.single a 1)).2⟩).2 = _
+        ((A.chart e).toOpenPartialHomeomorph.symm (x, Pi.single a 1)).snd⟩).2 = _
       have hpoint := TotalSpace.mk_cast (F := Unit) (E := E)
         ((A.chart e).proj_symm_apply' (x := Pi.single a 1) he)
-        ((A.chart e).toOpenPartialHomeomorph.symm (x, Pi.single a 1)).2
+        ((A.chart e).toOpenPartialHomeomorph.symm (x, Pi.single a 1)).snd
       exact congrArg (fun z : TotalSpace Unit E ↦ (A.chart f z).2) hpoint
     simp only [hcolumn] at hexpand
     apply ew.injective
@@ -387,14 +387,10 @@ theorem exists_extend_sobolev_of_mem_maximalAtlas
       have hcolumn (k : Fin (A.rank D.frameIndex)) :
           (A.frameLinearEquiv j y hyj)
               ((A.frameLinearEquiv D.frameIndex y hyi).symm (Pi.single k 1)) =
-            (A.chart j ((A.chart D.frameIndex).toPartialEquiv.symm (y, Pi.single k 1))).2 := by
-        change (A.chart j ⟨y, cast (congrArg E
-          ((A.chart D.frameIndex).proj_symm_apply' hyi))
-            ((A.chart D.frameIndex).toOpenPartialHomeomorph.symm (y, Pi.single k 1)).2⟩).2 = _
-        have hpoint := TotalSpace.mk_cast (F := Unit) (E := E)
-          ((A.chart D.frameIndex).proj_symm_apply' (x := Pi.single k 1) hyi)
-          ((A.chart D.frameIndex).toOpenPartialHomeomorph.symm (y, Pi.single k 1)).2
-        exact congrArg (fun p : TotalSpace Unit E ↦ (A.chart j p).2) hpoint
+            (A.chart j ((A.chart D.frameIndex).toPartialEquiv.symm (y, Pi.single k 1))).2 :=
+        congrArg (fun p : TotalSpace Unit E ↦ (A.chart j p).2)
+          (TotalSpace.mk_cast (F := Unit) (E := E) ((A.chart D.frameIndex).proj_symm_apply' hyi)
+            ((A.chart D.frameIndex).toOpenPartialHomeomorph.symm (y, Pi.single k 1)).snd)
       simp only [hcolumn] at hexpand
       change (A.frameLinearEquiv j y hyj)
         ((A.frameLinearEquiv D.frameIndex y hyi).symm

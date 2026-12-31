@@ -60,7 +60,7 @@ private theorem renew_layered_column_ge {L : ℕ} (hL : 1 ≤ L) {i j : ℤ} {u 
     (p : (latticeGraph 1).Walk u v) (hp : IsLayeredWalk L i j p)
     {e : Edge 1} (he : e ∈ walkEdgeSet p) :
     i * L ≤ edgeColumn e := by
-  obtain ⟨d, hd, heq⟩ := List.mem_map.mp (show e.1 ∈ p.darts.map Dart.edge from he)
+  obtain ⟨d, hd, heq⟩ := List.mem_map.mp (show e.val ∈ p.darts.map Dart.edge from he)
   rw [← (show (⟨d.edge, d.edge_mem⟩ : Edge 1) = e from Subtype.ext heq)]
   exact (mul_le_mul_of_nonneg_right (hp.1 d hd).2.1 (Int.natCast_nonneg L)).trans
     (approach_dart_column_ge hL d)
@@ -255,6 +255,110 @@ private theorem renew_approach_witness (μ : PtNorm 1) (t : ℝ) (L ρ T : ℕ)
           simpa only [W, Nat.cast_mul] using hqW u hu).trans hwCD
         simpa only [Ws, Nat.cast_mul] using hb
 
+private theorem renew_cut_order_at_radius {L ρ T₀ : ℕ} (hL : 1 ≤ L) (hρ : 1 ≤ ρ)
+    (i₀ i₁ i : ℤ) (M : ℝ) (hM : (3 * (T₀ : ℝ) + 6) * ((ρ * L : ℕ) : ℝ) ≤ M)
+    (h₀ : 2 * M ≤ (((i - i₀) * L : ℤ) : ℝ)) (h₁ : 2 * M ≤ (((i₁ - i) * L : ℤ) : ℝ)) :
+    let κ := gridCut ρ i
+    let l := κ - 2 * (T₀ + 2 : ℕ) * ρ
+    let r := κ + 2 * (T₀ + 2 : ℕ) * ρ
+    i₀ < l ∧ l ≤ i ∧ i ≤ r ∧ r < i₁ := by
+  simpa only [mul_assoc] using renew_cut_order hL hρ i₀ i₁ i M hM h₀ h₁
+
+private theorem renew_encounter_finite_prices {μ : PtNorm 1} {t : ℝ} {L : ℕ} {i₀ i₁ a b : ℤ}
+    {f g : ℤ → EReal} {ω : Config 1} (p : (latticeGraph 1).Walk (cutSite L i₀ a) (cutSite L i₁ b))
+    (hp : IsLayeredWalk L i₀ i₁ p) (hvalue : layeredValue μ t L i₀ i₁ f g ω ≠ ⊥)
+    (hcost : pricedCost μ t L i₀ i₁ f g ω p ≠ ⊤) :
+    (f a ≠ ⊤ ∧ f a ≠ ⊥) ∧ (g b ≠ ⊤ ∧ g b ≠ ⊥) := by
+  have hf := approach_price_ne_bot_left (ω := ω) (f := f) (g := g) p hp hvalue
+  have hg := approach_price_ne_bot_right (ω := ω) (f := f) (g := g) p hp hvalue
+  obtain ⟨hf', hg'⟩ := approach_prices_finite p hf hg hcost
+  exact ⟨⟨hf', hf⟩, ⟨hg', hg⟩⟩
+
+private theorem renew_controlled_split {μ : PtNorm 1} {t : ℝ} {L : ℕ} (hL : 1 ≤ L)
+    {i₀ i₁ l r a b x x' c₀ c₁ : ℤ} {ω : Config 1} {z : Vertex 1} {Wb Qb : ℝ}
+    (p : (latticeGraph 1).Walk (cutSite L i₀ a) (cutSite L i₁ b))
+    (p₁ : (latticeGraph 1).Walk (cutSite L i₀ a) (cutSite L l x))
+    (p₂ : (latticeGraph 1).Walk (cutSite L l x) (cutSite L r x'))
+    (p₃ : (latticeGraph 1).Walk (cutSite L r x') (cutSite L i₁ b))
+    (hEq : p = p₁.append (p₂.append p₃)) (hLayer : IsLayeredWalk L l r p₂)
+    (hlr : l ≤ r) (hl : c₀ ≤ l * L) (hr : r * L ≤ c₁)
+    (hCtl : WalkControlled μ t ω c₀ c₁ z Wb Qb p) :
+    |lineOffset t 0 (cutSite L l x - z)| ≤ Wb ∧
+      |lineOffset t 0 (cutSite L r x' - z)| ≤ Wb ∧
+      |reducedCost μ t (deriv (slopeCost μ) t) ω p₂| ≤ Qb := by
+  have hlr' := mul_le_mul_of_nonneg_right hlr (Int.natCast_nonneg L)
+  refine ⟨hCtl.1 _ ?_ hl (hlr'.trans hr), hCtl.1 _ ?_ (hl.trans hlr') hr,
+    hCtl.2 _ _ _ _ _ hEq ?_⟩
+  · rw [hEq]
+    exact Walk.support_subset_support_append_left _ _ (Walk.end_mem_support _)
+  · rw [hEq]
+    apply Walk.support_subset_support_append_right
+    exact Walk.support_subset_support_append_right _ _ (Walk.start_mem_support _)
+  · intro v hv
+    have hcol := renew_support_columns hL p₂ hLayer ⟨le_rfl, hlr'⟩ v hv
+    exact ⟨hl.trans hcol.1, hcol.2.trans hr⟩
+
+private theorem renew_external_cost {μ : PtNorm 1} {t : ℝ} {L : ℕ}
+    {i₀ i₁ l r a b x x' : ℤ} {f g : ℤ → EReal} {ω : Config 1} {Q Creg Pstar : ℝ}
+    (p : (latticeGraph 1).Walk (cutSite L i₀ a) (cutSite L i₁ b))
+    (p₁ : (latticeGraph 1).Walk (cutSite L i₀ a) (cutSite L l x))
+    (p₂ : (latticeGraph 1).Walk (cutSite L l x) (cutSite L r x'))
+    (p₃ : (latticeGraph 1).Walk (cutSite L r x') (cutSite L i₁ b))
+    (hEq : p = p₁.append (p₂.append p₃)) (hp : IsLayeredWalk L i₀ i₁ p)
+    (hfa : f a ≠ ⊤ ∧ f a ≠ ⊥) (hgb : g b ≠ ⊤ ∧ g b ≠ ⊥)
+    (hOld : layeredValue μ t L i₀ i₁ f g ω ≠ ⊤ ∧ layeredValue μ t L i₀ i₁ f g ω ≠ ⊥)
+    (hhi : pricedCost μ t L i₀ i₁ f g ω p ≤
+      layeredValue μ t L i₀ i₁ f g ω + ((Pstar * scaleR μ L t : ℝ) : EReal))
+    (hCostOld : |reducedCost μ t (deriv (slopeCost μ) t) ω p₂| ≤ Creg * Q)
+    (hQ : 0 ≤ Q) (hSl : Pstar * scaleR μ L t ≤ Q) :
+    let old := layeredValue μ t L i₀ i₁ f g ω
+    let cost := @reducedCost μ t (deriv (slopeCost μ) t) ω
+    |(f a).toReal + cost p₁ + (cost p₃ + (g b).toReal) - old.toReal| ≤ (Creg + 1) * Q := by
+  intro old cost
+  have hlo := approach_layeredValue_le (μ := μ) (t := t) (f := f) (g := g) (ω := ω) p hp
+  have hpc := renew_pricedCost_real (μ := μ) (t := t) (f := f) (g := g) (η := ω) p hfa hgb
+  change old ≤ pricedCost μ t L i₀ i₁ f g ω p at hlo
+  change pricedCost μ t L i₀ i₁ f g ω p ≤ old + ((Pstar * scaleR μ L t : ℝ) : EReal) at hhi
+  have hcoe : (old.toReal : EReal) = old := EReal.coe_toReal hOld.1 hOld.2
+  rw [hpc, ← hcoe, EReal.coe_le_coe_iff, hEq, reducedCost_append, reducedCost_append] at hlo
+  rw [hpc, ← hcoe, ← EReal.coe_add, EReal.coe_le_coe_iff, hEq,
+    reducedCost_append, reducedCost_append] at hhi
+  have hcost := abs_le.mp hCostOld
+  dsimp only [cost]
+  exact abs_le.mpr ⟨by nlinarith only [hlo, hcost.2, hQ],
+    by nlinarith only [hhi, hcost.1, hSl]⟩
+
+private theorem renew_center_in_box (μ : PtNorm 1) (t : ℝ) (L ρ T : ℕ) (κ y : ℤ) :
+    cutSite L κ y ∈ approachBox μ t L (T * ρ) κ y := by
+  change κ * L ≤ κ * L ∧ κ * L ≤ (κ + ((T * ρ : ℕ) : ℤ)) * L ∧
+    |lineOffset t 0 (cutSite L κ y - cutSite L κ y)| ≤ 4 * scaleW μ (↑(T * ρ) * ↑L) t
+  refine ⟨le_rfl, mul_le_mul_of_nonneg_right (by omega) (Int.natCast_nonneg L), ?_⟩
+  rw [sub_self, show lineOffset t 0 (0 : Vertex 1) = 0 by simp [lineOffset], abs_zero]
+  exact mul_nonneg (by norm_num) (sq_nonneg _)
+
+private theorem renew_middle_cost {μ : PtNorm 1} {t Q CD : ℝ} {ω : Config 1}
+    {a b c : Vertex 1} (p : (latticeGraph 1).Walk a b) (q : (latticeGraph 1).Walk b c)
+    (hp : reducedCost μ t (deriv (slopeCost μ) t) ω p ≤ CD * Q)
+    (hq : reducedCost μ t (deriv (slopeCost μ) t) ω q ≤ CD * Q) :
+    reducedCost μ t (deriv (slopeCost μ) t) ω (p.append q) ≤ 2 * CD * Q := by
+  rw [reducedCost_append]
+  linarith only [hp, hq]
+
+private theorem renew_positive_budgets {Creg CD c : ℝ}
+    (hCreg : 0 < Creg) (hCD : 0 < CD) (hc : 0 < c) :
+    let B := Creg + 1
+    let C₁ := B + 3 * CD
+    let C₂ := C₁ + (B + 2 * CD)
+    let C₀s := 10 + C₂ / c + (Creg + CD) / c ^ 2
+    0 < B ∧ 0 < C₁ ∧ 0 < C₂ ∧ 10 ≤ C₀s := by
+  intro B C₁ C₂ C₀s
+  have hB : 0 < B := by dsimp [B]; positivity
+  have hC₁ : 0 < C₁ := by dsimp [C₁]; positivity
+  have hC₂ : 0 < C₂ := by dsimp [C₂]; positivity
+  refine ⟨hB, hC₁, hC₂, ?_⟩
+  dsimp only [C₀s]
+  linarith only [show 0 ≤ C₂ / c by positivity, show 0 ≤ (Creg + CD) / c ^ 2 by positivity]
+
 /-- Lemma o:renew (pl:4173–4175), deterministic in the old field `ω` and the replacement `ξ` of the
 cylinder: at a regular radius of an encounter, on a replacement with (i)–(ii), both infima move by
   at
@@ -351,14 +455,7 @@ theorem renew_of_regularRadius_of_inputs
   let C₁ := B + 3 * CD
   let C₂ := C₁ + (B + 2 * CD)
   let C₀s := 10 + C₂ / c + (Creg + CD) / c ^ 2
-  have hB : 0 < B := by dsimp [B]; positivity
-  have hC₁ : 0 < C₁ := by dsimp [C₁]; positivity
-  have hC₂ : 0 < C₂ := by dsimp [C₂]; positivity
-  have hC₀s : 10 ≤ C₀s := by
-    have h₁ : 0 ≤ C₂ / c := by positivity
-    have h₂ : 0 ≤ (Creg + CD) / c ^ 2 := by positivity
-    dsimp [C₀s]
-    linarith only [h₁, h₂]
+  obtain ⟨hB, hC₁, hC₂, hC₀s⟩ := renew_positive_budgets hCreg hCD hc
   obtain ⟨k₀, hk₀⟩ := renew_eventually_scale_separation μ c A₀ lam₁ lam₂ υ hc hlam₂ hυ T₀ 0 hg
   refine ⟨C₁, C₂, C₀s, hC₁, hC₂, hC₀s, k₀, ?_⟩
   intro k hk t ht i₀ i₁ _horder _hspan f g j hr₀ hr₁ i h ω ξ hdist₀ hdist₁ hUold hEnc hReg hCon hLow
@@ -370,14 +467,10 @@ theorem renew_of_regularRadius_of_inputs
   let z := cutSite L κ y
   let xl : ℤ := κ - 2 * T * ρ
   let xr : ℤ := κ + 2 * T * ρ
-  let lo : ℤ := κ - T * ρ
-  let hi : ℤ := κ + T * ρ
   let R := resampleCylinder μ t L ρ T D κ y
   let η := refill (resampleCylinderEdges μ t L ρ T D κ y) ω ξ
   let Q := scaleR μ (ρ * L : ℕ) t
   let W := scaleW μ (ρ * L : ℕ) t
-  let Qs := scaleR μ (T * ρ * L : ℕ) t
-  let Ws := scaleW μ (T * ρ * L : ℕ) t
   let Pstar := Real.log ((k ^ 20 : ℕ) : ℝ) ^ A₀
   let M := ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₁ + υ)
   let old J := layeredValue μ t L i₀ i₁ (f J) (g J) ω
@@ -385,31 +478,16 @@ theorem renew_of_regularRadius_of_inputs
   let cost := fun (ω' : Config 1) => @reducedCost μ t (deriv (slopeCost μ) t) ω'
   obtain ⟨hL, hρ, _, hW, hSl, hQs, hWs, hM⟩ := hk₀ k hk t ht ρ hr₀ hr₁
   have hQ : 0 ≤ Q := Real.sSup_nonneg fun _ hx => hx.1.le
-  have hQs₀ : 0 ≤ Qs := (mul_nonneg hc.le hQ).trans hQs
-  have hW₀ : 0 ≤ W := zero_le_one.trans hW
-  have hWs₀ : 0 ≤ Ws := sq_nonneg Qs
-  have hT : 0 < (T : ℤ) := by dsimp only [T]; omega
-  have hρ' : 0 < (ρ : ℤ) := by omega
-  have hm := mul_pos hT hρ'
-  have ⟨hl₀, hli, hir, hr₁⟩ := renew_cut_order (T₀ := T₀) hL hρ i₀ i₁ i M hM hdist₀ hdist₁
-  have hl₀' : i₀ < xl := by
-    dsimp only [xl, T, κ]
-    simpa only [mul_assoc] using hl₀
-  have hli' : xl ≤ i := by
-    dsimp only [xl, T, κ]
-    simpa only [mul_assoc] using hli
-  have hir' : i ≤ xr := by
-    dsimp only [xr, T, κ]
-    simpa only [mul_assoc] using hir
-  have hr₁' : xr < i₁ := by
-    dsimp only [xr, T, κ]
-    simpa only [mul_assoc] using hr₁
+  have hm : 0 < (T : ℤ) * ρ := mul_pos (by dsimp only [T]; omega) (by omega)
+  obtain ⟨hl₀', hli', hir', hr₁'⟩ := renew_cut_order_at_radius (T₀ := T₀) hL hρ i₀ i₁ i M
+    hM hdist₀ hdist₁
   have hlr := hli'.trans hir'
   have hbox : approachBox μ t L (T * ρ) κ y ⊆ R :=
     renew_box_subset_cylinder μ t L ρ T κ y (show 4 * (T : ℝ) ≤ D by
       have hTn : (0 : ℝ) ≤ T₀ := Nat.cast_nonneg _
       simp only [T, Nat.cast_add, Nat.cast_ofNat]
-      linarith only [hD, hTn]) hW₀ (by simpa only [T, Nat.cast_add, Nat.cast_ofNat] using hWs)
+      linarith only [hD, hTn]) (zero_le_one.trans hW) (by simpa only [T, Nat.cast_add,
+        Nat.cast_ofNat] using hWs)
   obtain ⟨a, b, y₀, p, q, hE, hdisj⟩ := hEnc
   have hp (J) := (hE J).1
   have hq (J) := (hE J).2.1
@@ -421,14 +499,10 @@ theorem renew_of_regularRadius_of_inputs
     refine ⟨hpq J, htop, hbot, hcost, ?_, hcuts⟩
     rwa [walkCutHeight_eq_of_append hL _ _ (hp J) (hq J)]
   have hCtl (J) := hReg.1 J (a J) (b J) ((p J).append (q J)) (hOldWalk J)
-  have hfa (J) : f J (a J) ≠ ⊤ ∧ f J (a J) ≠ ⊥ := by
-    have hf := approach_price_ne_bot_left (ω := ω) (f := f J) (g := g J) _ (hpq J) (hUold J).2
-    have hg' := approach_price_ne_bot_right (ω := ω) (f := f J) (g := g J) _ (hpq J) (hUold J).2
-    exact ⟨(approach_prices_finite _ hf hg' (hOldWalk J).2.1).1, hf⟩
-  have hgb (J) : g J (b J) ≠ ⊤ ∧ g J (b J) ≠ ⊥ := by
-    have hf := approach_price_ne_bot_left (ω := ω) (f := f J) (g := g J) _ (hpq J) (hUold J).2
-    have hg' := approach_price_ne_bot_right (ω := ω) (f := f J) (g := g J) _ (hpq J) (hUold J).2
-    exact ⟨(approach_prices_finite _ hf hg' (hOldWalk J).2.1).2, hg'⟩
+  have hprices (J) := renew_encounter_finite_prices ((p J).append (q J)) (hpq J)
+    (hUold J).2 (hOldWalk J).2.1
+  have hfa (J) := (hprices J).1
+  have hgb (J) := (hprices J).2
   classical
   choose x x' p₁ p₂old p₃ hpEq hpEdge hp₁ hp₂old hp₃ using fun J =>
     renew_split_encounter hL hl₀'.le hli' hir' hr₁'.le (p J) (q J) (hp J) (hq J)
@@ -441,87 +515,39 @@ theorem renew_of_regularRadius_of_inputs
       (hv₁ : v.1 ≤ (κ + 30 * (T : ℤ) * ρ) * L) :
       |lineOffset t 0 (v - z)| ≤ Creg * W := by
     simpa only [W, Nat.cast_mul] using (hCtl J).1 v hv hv₀ hv₁
+  have hsplit (J) := renew_controlled_split hL _ (p₁ J) (p₂old J) (p₃ J) (hpEq J)
+    (hp₂old J) hlr hl30 hr30 (hCtl J)
   have hx (J) : |lineOffset t 0 (cutSite L xl (x J) - z)| ≤ Creg * W := by
-    apply hCtlW J
-    · rw [hpEq]
-      exact Walk.support_subset_support_append_left _ _ (Walk.end_mem_support _)
-    · exact hl30
-    · exact (mul_le_mul_of_nonneg_right hlr (Int.natCast_nonneg L)).trans hr30
+    simpa only [W, Nat.cast_mul] using (hsplit J).1
   have hx' (J) : |lineOffset t 0 (cutSite L xr (x' J) - z)| ≤ Creg * W := by
-    apply hCtlW J
-    · rw [hpEq]
-      apply Walk.support_subset_support_append_right
-      exact Walk.support_subset_support_append_right _ _ (Walk.start_mem_support _)
-    · exact hl30.trans (mul_le_mul_of_nonneg_right hlr (Int.natCast_nonneg L))
-    · exact hr30
-  have hCostOld (J) : |cost ω (p₂old J)| ≤ Creg * Q := by
-    apply (show _ ≤ Creg * Q from ?_)
-    have hc' := (hCtl J).2 _ _ _ _ _ (hpEq J) (by
-      intro v hv
-      have hcol := renew_support_columns hL _ (hp₂old J) ⟨le_rfl, by
-        exact mul_le_mul_of_nonneg_right hlr (Int.natCast_nonneg L)⟩ v hv
-      exact ⟨hl30.trans hcol.1, hcol.2.trans hr30⟩)
-    simpa only [Q, Nat.cast_mul] using hc'
-  have hExt (J) :
-      |(f J (a J)).toReal + cost ω (p₁ J) + (cost ω (p₃ J) + (g J (b J)).toReal) -
-        (old J).toReal| ≤ B * Q := by
-    have hlo := approach_layeredValue_le (μ := μ) (t := t) (f := f J) (g := g J)
-      (ω := ω) ((p J).append (q J)) (hpq J)
-    have hhi := (hOldWalk J).2.2.2.1
-    have hpc := renew_pricedCost_real (μ := μ) (t := t) (f := f J) (g := g J) (η := ω)
-      ((p J).append (q J)) (hfa J) (hgb J)
-    change old J ≤ pricedCost μ t L i₀ i₁ (f J) (g J) ω ((p J).append (q J)) at hlo
-    change pricedCost μ t L i₀ i₁ (f J) (g J) ω ((p J).append (q J)) ≤
-      old J + ((Pstar * scaleR μ L t : ℝ) : EReal) at hhi
-    have hcoe : ((old J).toReal : EReal) = old J := EReal.coe_toReal (hUold J).1 (hUold J).2
-    rw [hpc, ← hcoe, EReal.coe_le_coe_iff,
-      hpEq, reducedCost_append, reducedCost_append] at hlo
-    rw [hpc, ← hcoe, ← EReal.coe_add, EReal.coe_le_coe_iff,
-      hpEq, reducedCost_append, reducedCost_append] at hhi
-    have hcost' := abs_le.mp (hCostOld J)
-    change Pstar * scaleR μ L t ≤ Q at hSl
-    dsimp only [cost] at hcost'
-    dsimp only [B, cost]
-    exact abs_le.mpr ⟨by nlinarith only [hlo, hcost'.2, hQ],
-      by nlinarith only [hhi, hcost'.1, hSl]⟩
-  have hCon' (J) (v : Vertex 1) (l : ℤ) (hv : v ∈ R) (h₀ : lo ≤ l)
-      (h₁ : l < hi) (hv₀ : l * L ≤ v.1) (hv₁ : v.1 ≤ (l + 1) * L) :=
+    simpa only [W, Nat.cast_mul] using (hsplit J).2.1
+  have hExt (J) := renew_external_cost ((p J).append (q J)) (p₁ J) (p₂old J) (p₃ J)
+    (hpEq J) (hpq J) (hfa J) (hgb J) (hUold J) (hOldWalk J).2.2.2.1
+    (by simpa only [Q, Nat.cast_mul] using (hsplit J).2.2) hQ hSl
+  have hCon' (J) (v : Vertex 1) (l : ℤ) (hv : v ∈ R) (h₀ : κ - T * ρ ≤ l)
+      (h₁ : l < κ + T * ρ) (hv₀ : l * L ≤ v.1) (hv₁ : v.1 ≤ (l + 1) * L) :=
     hCon (x J) (x' J) v l (by simpa only [W, Nat.cast_mul] using hx J)
       (by simpa only [W, Nat.cast_mul] using hx' J) hv h₀ h₁ hv₀ hv₁
-  have hzBox : z ∈ approachBox μ t L (T * ρ) κ y := by
-    change κ * L ≤ κ * L ∧ κ * L ≤ (κ + ((T * ρ : ℕ) : ℤ)) * L ∧
-      |lineOffset t 0 (z - z)| ≤ 4 * scaleW μ (↑(T * ρ) * ↑L) t
-    refine ⟨le_rfl, mul_le_mul_of_nonneg_right (by omega) (Int.natCast_nonneg L), ?_⟩
-    rw [sub_self]
-    have hz : lineOffset t 0 (0 : Vertex 1) = 0 := by simp [lineOffset]
-    rw [hz, abs_zero]
-    simpa only [Ws, Nat.cast_mul] using mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) hWs₀
-  have hκlo : lo ≤ κ := by dsimp only [lo]; omega
-  have hκhi : κ < hi := by dsimp only [hi]; omega
-  have hzl : κ * L ≤ z.1 := le_rfl
+  have hzBox := renew_center_in_box μ t L ρ T κ y
+  have hκlo : κ - T * ρ ≤ κ := by omega
+  have hκhi : κ < κ + T * ρ := by omega
   have hzr : z.1 ≤ (κ + 1) * L :=
     mul_le_mul_of_nonneg_right (by omega) (Int.natCast_nonneg L)
-  choose s hs hsc hsw using fun J => (hCon' J z κ (hbox hzBox) hκlo hκhi hzl hzr).1
-  choose v hv hvc hvw using fun J => (hCon' J z κ (hbox hzBox) hκlo hκhi hzl hzr).2
+  choose s hs hsc hsw using fun J => (hCon' J z κ (hbox hzBox) hκlo hκhi le_rfl hzr).1
+  choose v hv hvc hvw using fun J => (hCon' J z κ (hbox hzBox) hκlo hκhi le_rfl hzr).2
   let m (J) := (s J).append (v J)
   have hmLayer (J) : IsLayeredWalk L xl xr (m J) :=
     approach_append_overlapping_layer (by dsimp only [xl]; linarith only [hm])
       (by dsimp only [xr]; linarith only [hm]) (hs J) (hv J)
-  have hmCost (J) : cost η (m J) ≤ 2 * CD * Q := by
-    have h₀ := hsc J
-    have h₁ := hvc J
-    rw [← Nat.cast_mul] at h₀ h₁
-    dsimp only [m, cost]
-    rw [reducedCost_append]
-    change cost η (s J) + cost η (v J) ≤ _
-    nlinarith only [h₀, h₁]
+  have hmCost (J) : cost η (m J) ≤ 2 * CD * Q :=
+    renew_middle_cost (s J) (v J) (by simpa only [Q, Nat.cast_mul] using hsc J)
+      (by simpa only [Q, Nat.cast_mul] using hvc J)
   have hValues (J) : new J ≠ ⊤ ∧ new J ≠ ⊥ ∧ |(new J).toReal - (old J).toReal| ≤ C₁ * Q :=
     renew_value_comparison hL hm hl₀' hr₁' hQ hCD.le B hB.le (hUold J) hReg.2.2.1 hLow
       (p₁ J) (p₃ J) (hp₁ J) (hp₃ J) (hx J) (hx' J) (hfa J) (hgb J) (hExt J)
       (m J) (hmLayer J) (hmCost J)
   have hValLower (J) : (old J).toReal - (new J).toReal ≤ C₁ * Q := by
-    have hv' := (abs_le.mp (hValues J).2.2).1
-    linarith only [hv']
+    linarith only [(abs_le.mp (hValues J).2.2).1]
   refine ⟨fun J => ⟨(hValues J).2.2, (hValues J).1, (hValues J).2.1⟩, ?_, ?_⟩
   · have hCD₂ : CD ≤ C₂ := by dsimp only [C₂, C₁, B]; linarith only [hCreg, hCD]
     refine renew_approach_witness μ t L ρ T i₀ i₁ κ y f g η hc hCreg hCD hCD₂ hL hm hQ hQs

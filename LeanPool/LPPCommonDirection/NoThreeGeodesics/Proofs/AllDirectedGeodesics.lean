@@ -57,7 +57,7 @@ private theorem selected_ray_outer_calibration
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (Q : GeodesicBusemannProcess μ g hμ
       (has_absolute_moment_above_two_of_part_moments μ hneg hpos))
     (ω : WeightEnvironment) (hω : ω ∈ Q.event)
@@ -117,7 +117,7 @@ theorem exists_invariant_busemann_geodesic_event
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     ∃ Ω₂ : Set WeightEnvironment, ∃ h₂ : Ω₂ ⊆ P.event,
       MeasurableSet Ω₂ ∧ weightLaw μ Ω₂ = 1 ∧
@@ -256,13 +256,13 @@ theorem exists_invariant_busemann_geodesic_event
     | false =>
         have hCocycleCalibration :
             CalibratesRay ω
-              (busemannCocycle P ⟨ω, h₂ hω⟩ ξ false).1 π := by
+              (busemannCocycle P ⟨ω, h₂ hω⟩ ξ false).val π := by
           simpa [busemannCocycle] using hCalP
         exact Or.inl ⟨hStart, hRay, hCocycleCalibration⟩
     | true =>
         have hCocycleCalibration :
             CalibratesRay ω
-              (busemannCocycle P ⟨ω, h₂ hω⟩ ξ true).1 π := by
+              (busemannCocycle P ⟨ω, h₂ hω⟩ ξ true).val π := by
           simpa [busemannCocycle] using hCalP
         exact Or.inr ⟨hStart, hRay, hCocycleCalibration⟩
 

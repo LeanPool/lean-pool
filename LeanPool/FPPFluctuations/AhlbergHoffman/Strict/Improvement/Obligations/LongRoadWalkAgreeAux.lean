@@ -286,11 +286,11 @@ theorem walk_agree {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) (L : �
     (hK : latticeConstant g ≤ n) (hKs : 4 * latticeConstant g ≤ (g.s : ℝ) * n) (m : ℤ) (c : Fin 4)
     (x : World π.U BlockLabel) {e : ℤ} (he : e = (pairEnds L m c).1 ∨ e = (pairEnds L m c).2) (u :
     ℝ)
-    (hu1 : (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u)
-    (hu2 : (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u ≤ (e : ℝ) + 2) :
-    (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).1.2
+    (hu1 : (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u)
+    (hu2 : (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u ≤ (e : ℝ) + 2) :
+    (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).val.2
         (u + longShift π L (.offer m c) e x) =
-      (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u ∧
+      (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u ∧
     walkPoint (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x))
         (u + longShift π L (.offer m c) e x) =
       walkPoint (copyWalk π (longRoad g n) (completionWorld π L .primary x)) u := by

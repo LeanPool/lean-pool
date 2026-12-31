@@ -330,7 +330,7 @@ theorem used_iff (j : Guess P B) : used s j = true ↔ ∃ e, gather hf s e = j 
       exact ⟨⟨.inl q, hq⟩, congrArg Sum.inl he⟩
     | inr j =>
       obtain ⟨q, he⟩ := (SlotKey.range_encode s j).mpr (of_decide_eq_true hu)
-      exact ⟨⟨.inr q.1, q.2⟩, congrArg Sum.inr he⟩
+      exact ⟨⟨.inr q.val, q.property⟩, congrArg Sum.inr he⟩
   · rintro ⟨⟨q|q, h⟩, rfl⟩
     · change (PinIndex.decode s (PinIndex.encode hf s ⟨q, h⟩)).isSome = true
       rw [PinIndex.decode_encode]; rfl
@@ -342,7 +342,7 @@ theorem used_iff (j : Guess P B) : used s j = true ↔ ∃ e, gather hf s e = j 
 omit [Fintype F] in
 open Classical in
 theorem sent_iff (e : LocalBit s) :
-    sent s (gather hf s e) = true ↔ source s (wrap e.1) ≠ target s (wrap e.1) := by
+    sent s (gather hf s e) = true ↔ source s (wrap e.val) ≠ target s (wrap e.val) := by
   rcases e with ⟨q|q, h⟩
   · change PinIndex.shared s (PinIndex.encode hf s ⟨q, h⟩) = true ↔ _
     simp only [PinIndex.shared, PinIndex.decode_encode, Option.any_some, decide_eq_true_eq, wrap]
@@ -371,7 +371,7 @@ def expected (w : ℕ) : Guess P B → Bool := Sum.elim (PinIndex.expected C s) 
 
 open Classical in
 private theorem assigned (hw : N ≤ 2 ^ w) (e : LocalBit s) (he : sent s (gather hf s e) = true) :
-    C.expected s w (gather hf s e) = C.numberInOrder.physicalBit s (wrap e.1) 0 := by
+    C.expected s w (gather hf s e) = C.numberInOrder.physicalBit s (wrap e.val) 0 := by
   rcases e with ⟨q|q, h⟩
   · change PinIndex.expected C s (PinIndex.encode hf s ⟨q, h⟩) = _
     simp only [PinIndex.expected, PinIndex.decode_encode, Option.any_some, wrap]

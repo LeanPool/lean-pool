@@ -7,6 +7,7 @@ Authors: Vlado Vojdanovski
 module
 
 public import LeanPool.OrdinaryChowla.Lift.Basic
+import Mathlib.Algebra.Ring.Divisibility.Basic
 
 /-! # Simultaneous central congruences at a lifting prime
 

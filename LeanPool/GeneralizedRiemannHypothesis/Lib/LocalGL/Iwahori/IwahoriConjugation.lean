@@ -24,17 +24,17 @@ namespace GRH
 open Matrix WithZero Valued GeneralLinearGroup DoubleCoset Filter
 
 
-attribute [local simp] zero_lt_iff mul_assoc zpow_ne_zero _root_.zpow_add mem_proIwahori
+attribute [local simp] pos_iff_ne_zero mul_assoc zpow_ne_zero _root_.zpow_add mem_proIwahori
 attribute [local simp ←] map_zpow
 variable {F F' N} [Field F] [Valued F ℤᵐ⁰] [Field F'] [Valued F' ℤᵐ⁰]
-  {g : GL (Fin N) F} {t : Fin N → Fˣ} (ht : StrictMono (v <| t · |>.1))
+  {g : GL (Fin N) F} {t : Fin N → Fˣ} (ht : StrictMono (v <| t · |>.val))
 
 /-- The double coset I₁ diag(t) I₁ in GL_n(F), where I₁ = `proIwahori` is the pro-p Iwahori subgroup
 and t a family of nonzero elements of F. -/
 noncomputable abbrev iwahoriDoubleCoset (t : Fin N → Fˣ) :=
   doubleCoset (diagGL t) (SetLike.coe proIwahori) (SetLike.coe proIwahori)
 
-lemma diagGL_mem_proIwahori : diagGL t ∈ proIwahori ↔ ∀ i, v ((t i).1 - 1) < 1 := by
+lemma diagGL_mem_proIwahori : diagGL t ∈ proIwahori ↔ ∀ i, v ((t i).val - 1) < 1 := by
   simp [diagonal]; grind [v.map_eq_of_sub_lt, one_pos]
 
 lemma map_mem_proIwahori_iff_of_isEquiv {ι : F →+* F'} (h : (v.comap ι).IsEquiv v) :
@@ -60,7 +60,7 @@ lemma exists_twisted_conj_diag [CompactSpace 𝒪[F]]
   (⇑(map (n := Fin N) σ)).Surjective) (hg : g ∈ iwahoriDoubleCoset t) : ∃ k ∈ proIwahori, ∃ d,
   diagGL d ∈ proIwahori ∧ k⁻¹ * g * k.map σ = diagGL (t * d) := by
   let H (j : ℤ) := (MulAut.conj (diagGL t) ^ j).comapSubgroup proIwahori
-  let X (k : proIwahori) := (diagGL t)⁻¹ * (k.1⁻¹ * g * .map σ k)
+  let X (k : proIwahori) := (diagGL t)⁻¹ * (k.val⁻¹ * g * .map σ k)
   have L {j g} : g.map σ ∈ H j ↔ g ∈ H j := by
     simp [H, ← map_inv, ← hσ (g _ _ - 1), mul_left_comm (_ ^ j), *]
   choose f h using (Nat.rec (Nat.rec (let ⟨k, p, _, q, e⟩ := mem_doubleCoset.1 hg
@@ -83,7 +83,7 @@ lemma exists_twisted_conj_diag [CompactSpace 𝒪[F]]
     (by
       simp only [← map_zpow, MonoidHom.coe_ofClass, MulAut.conj_apply, mul_assoc]
       fun_prop)).mem_of_mapClusterPt K (.mono (mem_atTop j.natAbs) fun _ _ ↦ h ..)
-  use k, k.2, (.mk0 _ <| v.pos_iff.1 <| v_diag_eq_one_of_mem_proIwahori (K 0) · ▸ one_pos),
+  use k, k.property, (.mk0 _ <| v.pos_iff.1 <| v_diag_eq_one_of_mem_proIwahori (K 0) · ▸ one_pos),
     diagGL_mem_proIwahori.2 (K 0).2.2,
     map_mul diagGL t _ ▸ eq_mul_of_inv_mul_eq (Units.ext (IsDiag.diagonal_diag fun i j h ↦ by_contra
     fun e : X k i j ≠ 0 ↦ have A m := (by simpa [← map_inv, ← log_le_log, e] using

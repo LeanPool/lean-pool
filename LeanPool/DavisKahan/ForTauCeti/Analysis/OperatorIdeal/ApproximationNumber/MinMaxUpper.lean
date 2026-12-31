@@ -134,7 +134,7 @@ theorem exists_linearIndependent_lowerBound_of_lt_approximationNumber_complex
     refine hlow x ?_
     refine Submodule.span_le.mpr ?_ hx
     rintro _ ⟨i, rfl⟩
-    exact (v i).2
+    exact (v i).property
   · exfalso
     have : FiniteDimensional ℂ (Kᗮ : Submodule ℂ E) :=
       Module.rank_lt_aleph0_iff.mp (hsmall.trans_lt (Cardinal.natCast_lt_aleph0 (n := n)))

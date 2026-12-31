@@ -82,7 +82,7 @@ def SlabStatement : Prop :=
           0 ≤ X.slabTime b sl ω x y - X.passTime ω x y) ∧
         Cited.IsOs X.P 1 (C * Real.log (2 + sl.width) ^ 2) (fun ω =>
           ⨆ p : {p : Pt m × Pt m // IsSlabPair sl z p.1 p.2},
-            (X.slabTime b sl ω p.1.1 p.1.2 - X.passTime ω p.1.1 p.1.2))) ∧
+            (X.slabTime b sl ω p.val.1 p.val.2 - X.passTime ω p.val.1 p.val.2))) ∧
       ∀ (M : ℕ) (s : ℝ) (τ : Pt m), 1 ≤ M → 2 < s →
         (∀ ω, 0 ≤ X.F b M s τ ω - X.passTime ω τ (τ + ((M : ℝ) * s) • e₁)) ∧
         Cited.IsOs X.P 1 (C * M * Real.log (2 + M * s) ^ 2) (fun ω =>

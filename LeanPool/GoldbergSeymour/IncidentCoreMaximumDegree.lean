@@ -35,7 +35,7 @@ theorem IncidentCoreMaximumDegree {V E : Type*} [Fintype V] [Fintype E]
     · exact Nat.zero_le _
     · rw [IncidentCoreDegree G x]
       apply Finset.le_max'
-      exact Finset.mem_insert_of_mem (Finset.mem_image.mpr ⟨x.1, by simp⟩)
+      exact Finset.mem_insert_of_mem (Finset.mem_image.mpr ⟨x.val, by simp⟩)
   · apply Finset.max'_le
     intro y hy
     simp only [Finset.mem_insert, Finset.mem_image, Finset.mem_univ,

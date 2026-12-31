@@ -236,7 +236,7 @@ theorem embW12_isCompact (hd : 0 < d) (hΩopen : IsOpen Ω) (hΩb : Bornology.Is
         ∀ k, eLpNorm ((T (w U)).2 k) 2 volume ≤ (K : ℝ≥0∞) * (eLpNorm (w U).1 2
           (volume.restrict Ω) + ∑ i, eLpNorm ((w U).2 i) 2 (volume.restrict Ω)) := fun U =>
     hT (w U) ((Lp.memLp _).integrable one_le_two) (fun k => (Lp.memLp _).integrable one_le_two)
-      (hasWeakGradOn_of_mem_W12 U.2)
+      (hasWeakGradOn_of_mem_W12 U.property)
   -- the seminorms of the pair are bounded by the norm of the element
   have hN : ∀ U : W12 Ω, eLpNorm (w U).1 2 (volume.restrict Ω)
       + ∑ i, eLpNorm ((w U).2 i) 2 (volume.restrict Ω) ≤ ENNReal.ofReal ((d + 1) * ‖U‖) := by
@@ -262,9 +262,9 @@ theorem embW12_isCompact (hd : 0 < d) (hΩopen : IsOpen Ω) (hΩb : Bornology.Is
       + ∑ i, eLpNorm ((w U).2 i) 2 (volume.restrict Ω)) < ⊤ := fun U =>
     ENNReal.mul_lt_top ENNReal.coe_lt_top (lt_of_le_of_lt (hN U) ENNReal.ofReal_lt_top)
   have hMF : ∀ U : W12 Ω, MemLp (T (w U)).1 2 volume := fun U =>
-    lt_of_le_of_lt (hw U).2.2.2.2.2.2.1 (hKfin U)
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr ((hw U).2.2.2.2.2.2.1.trans_lt (hKfin U))
   have hMG : ∀ U : W12 Ω, ∀ k, MemLp ((T (w U)).2 k) 2 volume := fun U k =>
-    lt_of_le_of_lt ((hw U).2.2.2.2.2.2.2 k) (hKfin U)
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (((hw U).2.2.2.2.2.2.2 k).trans_lt (hKfin U))
   -- the real bounds on the extension and its gradient
   have hFb : ∀ U : W12 Ω, (eLpNorm (T (w U)).1 2 volume).toReal ≤ K * ((d + 1) * ‖U‖) := by
     intro U

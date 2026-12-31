@@ -202,32 +202,33 @@ theorem fibIdeal_isPrincipal {n : ℕ} (hn : (n : K) ≠ 0) {T : (W⁄K).Point}
   rw [fibIdeal_eq W K hfin]
   set s := hfin.toFinset with hs
   let s' : Finset {P : (W⁄K).Point // P ≠ 0} := s.subtype (· ≠ 0)
-  have hprod1 : (∏ P ∈ s, placeIdeal W K P) = ∏ i ∈ s', placeIdeal W K i.1 := by
+  have hprod1 : (∏ P ∈ s, placeIdeal W K P) = ∏ i ∈ s', placeIdeal W K i.val := by
     rw [Finset.prod_subtype_eq_prod_filter, Finset.prod_filter_of_ne]
     intro P _ hP1 hP0
     exact hP1 (by rw [hP0, placeIdeal_zero, Ideal.one_eq_top])
   have key :=
     (WeierstrassCurve.Affine.CoordinateRing.isPrincipal_prod_XYIdeal_zpow_iff (W := W⁄K) s'
-    (fun i => i.1.xc) (fun i => i.1.yc) (fun i => Point.nonsingular_xc_yc i.2) (fun _ => 1)).mpr ?_
-  · have hcoe : ((∏ i ∈ s', CoordinateRing.XYIdeal' (Point.nonsingular_xc_yc i.2) ^ (1 : ℤ) :
+    (fun i => i.val.xc) (fun i => i.val.yc) (fun i => Point.nonsingular_xc_yc i.property)
+        (fun _ => 1)).mpr ?_
+  · have hcoe : ((∏ i ∈ s', CoordinateRing.XYIdeal' (Point.nonsingular_xc_yc i.property) ^ (1 : ℤ) :
         (FractionalIdeal (W⁄K).CoordinateRing⁰ (W⁄K).FunctionField)ˣ) :
         FractionalIdeal (W⁄K).CoordinateRing⁰ (W⁄K).FunctionField) =
         ((∏ P ∈ s, placeIdeal W K P : Ideal (W⁄K).CoordinateRing) :
           FractionalIdeal (W⁄K).CoordinateRing⁰ (W⁄K).FunctionField) := by
       rw [Units.coe_prod, hprod1]
       have hmap := map_prod (FractionalIdeal.coeIdealHom (W⁄K).CoordinateRing⁰ (W⁄K).FunctionField)
-        (fun i : {P : (W⁄K).Point // P ≠ 0} => placeIdeal W K i.1) s'
+        (fun i : {P : (W⁄K).Point // P ≠ 0} => placeIdeal W K i.val) s'
       change _ = FractionalIdeal.coeIdealHom (W⁄K).CoordinateRing⁰ (W⁄K).FunctionField _
       rw [hmap]
       refine Finset.prod_congr rfl fun i _ => ?_
-      rw [zpow_one, CoordinateRing.XYIdeal'_eq, placeIdeal_of_ne_zero W K i.2]
+      rw [zpow_one, CoordinateRing.XYIdeal'_eq, placeIdeal_of_ne_zero W K i.property]
       rfl
     have key' := key
     rw [hcoe, FractionalIdeal.coeToSubmodule_coeIdeal] at key'
     exact (IsLocalization.coeSubmodule_isPrincipal _ le_rfl).mp key'
   · have hpt : ∀ i : {P : (W⁄K).Point // P ≠ 0},
-        Point.some i.1.xc i.1.yc (Point.nonsingular_xc_yc i.2) = i.1 := fun i =>
-          (Point.eq_some_xc_yc i.2).symm
+        Point.some i.val.xc i.val.yc (Point.nonsingular_xc_yc i.property) = i.val := fun i =>
+          (Point.eq_some_xc_yc i.property).symm
     simp_rw [one_smul, hpt]
     have hsub : ∑ x ∈ s', (x : (W⁄K).Point) = ∑ P ∈ s.filter (· ≠ 0), P :=
       Finset.sum_subtype_eq_sum_filter (fun P : (W⁄K).Point => P)

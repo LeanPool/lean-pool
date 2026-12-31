@@ -138,7 +138,7 @@ theorem exists_finite_sum_coordinate_equivalence {σ : Type*}
         simp only [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow]
         calc
           _ ≤ Real.exp p ^ (n + 2) := pow_le_pow_left₀ (Nat.cast_nonneg _) W.output_bound _
-          _ = Real.exp ((n + 2 : ℕ) * p) := (Real.exp_nat_mul p (n + 2)).symm
+          _ = Real.exp ((n + 2 : ℕ) * p) := (Real.exp_natCast_mul (n + 2) p).symm
           _ ≤ _ := Real.exp_le_exp.mpr hnC
       apply H.of_coordinate_maps _ _ id (fun a => (a 0, fun j => a j.succ))
         (fun _ _ => rfl) _ _ hdim hqC

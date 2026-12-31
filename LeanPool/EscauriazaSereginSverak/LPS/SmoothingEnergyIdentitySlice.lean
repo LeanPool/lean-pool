@@ -87,7 +87,7 @@ private theorem lps_prod_slice_memLp_ae {c d : ℝ} {F : Vec3 × ℝ → ℝ}
 theorem lpsSmoothCompactFields_component (ψ : lpsSmoothCompactFields) (i : Fin 3) :
     ContDiff ℝ (⊤ : ℕ∞) (fun x => (ψ : Vec3 → Vec3) x i) ∧
       HasCompactSupport (fun x => (ψ : Vec3 → Vec3) x i) :=
-  ⟨contDiff_pi.1 ψ.2.1 i, ψ.2.2.comp_left (g := fun w : Vec3 => w i) rfl⟩
+  ⟨contDiff_pi.1 ψ.property.1 i, ψ.property.2.comp_left (g := fun w : Vec3 => w i) rfl⟩
 
 /-- The test data of a vector field: its components and their first partials. -/
 @[expose] def lpsTestData :
@@ -216,12 +216,12 @@ theorem lps_linearStokes_slice_balance_ae {c d : ℝ}
   have hAν : ∀ k, MemLp (A k) 2 ν := by
     intro k
     cases k with
-    | inl i => exact (memLp_pi_iff.1 (lps_memLp_slab_to_prod hDtv)) i
+    | inl i => exact (memLp_pi_iff.1 (lps_memLp_slab_to_prod_of_memLp hDtv)) i
     | inr ij =>
       have h1 : MemLp (fun y : Vec3 × ℝ => Dv (parabolicHomeomorph.symm y) ij.1 ij.2) 2 ν :=
-        (memLp_pi_iff.1 ((memLp_pi_iff.1 (lps_memLp_slab_to_prod hDv)) ij.1)) ij.2
+        (memLp_pi_iff.1 ((memLp_pi_iff.1 (lps_memLp_slab_to_prod_of_memLp hDv)) ij.1)) ij.2
       have h2 : MemLp (fun y : Vec3 × ℝ => H (parabolicHomeomorph.symm y) ij.1 ij.2) 2 ν :=
-        lps_memLp_slab_to_prod (hH ij.1 ij.2)
+        lps_memLp_slab_to_prod_of_memLp (hH ij.1 ij.2)
       have h3 : MemLp (fun y : Vec3 × ℝ =>
           if ij.1 = ij.2 then q (parabolicHomeomorph.symm y) else 0) 2 ν := by
         by_cases hij : ij.1 = ij.2
@@ -229,7 +229,7 @@ theorem lps_linearStokes_slice_balance_ae {c d : ℝ}
               if ij.1 = ij.2 then q (parabolicHomeomorph.symm y) else 0) =
               fun y => q (parabolicHomeomorph.symm y) := funext fun y => by simp [hij]
           rw [hfun]
-          exact lps_memLp_slab_to_prod hq
+          exact lps_memLp_slab_to_prod_of_memLp hq
         · have hfun : (fun y : Vec3 × ℝ =>
               if ij.1 = ij.2 then q (parabolicHomeomorph.symm y) else 0) =
               fun _ => 0 := funext fun y => by simp [hij]
@@ -247,7 +247,7 @@ theorem lps_linearStokes_slice_balance_ae {c d : ℝ}
     let Ψ : Vec3 → Vec3 := ψ
     let φ : ParabolicPoint → Vec3 := fun z => χ z.2 • Ψ z.1
     have hφ : φ ∈ spaceTimeTestFunction (V := Vec3) (Set.univ : Set Vec3) (Ioo c d) :=
-      lps_separated_smul_test_mem hχ hχc hχs ψ.2.1 ψ.2.2
+      lps_separated_smul_test_mem hχ hχc hχs ψ.property.1 ψ.property.2
     have hsp : ∀ (i j : Fin 3) (z : ParabolicPoint),
         spatialPartial (fun y => φ y i) j z = χ z.2 * spatialDeriv (fun x => Ψ x i) j z.1 :=
       fun i j z => lps_separated_spatialPartial (lpsSmoothCompactFields_component ψ i).1 j z

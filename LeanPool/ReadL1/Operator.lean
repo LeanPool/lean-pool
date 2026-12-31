@@ -41,10 +41,10 @@ lemma toL1_apply (g : ℕ →₀ ℂ) (k : ℕ) : toL1 g k = g k := by
   | zero => simp
   | add g h hg hh => simp [hg, hh]
   | single j c =>
-    rw [toL1_single, lp.coeFn_smul, Pi.smul_apply, lp.single_apply, Finsupp.single_apply]
+    rw [toL1_single, FunLike.coe_smul, Pi.smul_apply, lp.single_apply, Finsupp.single_apply]
     by_cases hjk : j = k
     · subst hjk; simp
-    · simp [hjk, Ne.symm hjk]
+    · simp [Ne.symm hjk]
 
 /-- **Śliwa's coordinate norm is the ℓ¹ norm.** -/
 lemma norm_toL1 (g : ℕ →₀ ℂ) : ‖toL1 g‖ = nrm g := by

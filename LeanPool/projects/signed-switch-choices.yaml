@@ -1,0 +1,72 @@
+slug: signed-switch-choices
+title: Shortest two-edge switches, prescribed lengths and greedy scheduling of minimum signed sums
+summary: >-
+  For simple graphs G and H on the same labels with equal degrees, let D
+  be their symmetric difference, r the number of G-only edges and p the
+  largest number of alternating closed trails partitioning D. A partition
+  need not give the prescribed length. We correct it within one step,
+  characterize shortest first moves and show that every minimum signed
+  list admits arbitrary legal choices of remaining moves. Connectivity
+  is unrestricted.
+branch: combinatorics
+entry_module: LeanPool.SignedSwitchChoices
+authors:
+- Ran Baixin
+source:
+  title: Shortest two-edge switches, prescribed lengths and greedy scheduling of minimum signed sums
+  url: https://github.com/Ranbaixin/signed-switch-choices/tree/44628daabf2d4ae7679f77f2c47c0891dacd2199
+  github_repo: Ranbaixin/signed-switch-choices
+  commit: 44628daabf2d4ae7679f77f2c47c0891dacd2199
+  provenance_url: https://github.com/Ranbaixin/signed-switch-choices/blob/44628daabf2d4ae7679f77f2c47c0891dacd2199/README.md
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Ran Baixin (Ranbaixin) directed and managed the research. OpenAI Codex
+  (GPT-6) and its native agents derived the proofs and wrote the Lean code.
+  No human peer review or determination of priority is claimed.
+main_declarations:
+- TraceCounter.sharp
+- TraceCounter.correctedGain
+- TraceCounter.lemmaEightSharp
+- TraceCounter.partitionRounded
+- TraceCounter.liftOptimum
+- TraceCounter.replacementIff
+- TraceCounter.shortestChoices
+- TraceCounter.minSupport
+- TraceCounter.ExactCover.shape
+main_results:
+- declaration: TraceCounter.sharp
+  informal: "A switch deleting two G-only edges and inserting two pairs absent from both graphs need not lower p even if some maximum partition after the switch puts both inserted edges on one trail. The smallest counterexample has four labels. The claim that r minus the minimum trail count drops by at most one per switch first fails on five labels."
+  source_ref: https://github.com/Ranbaixin/signed-switch-choices/blob/44628daabf2d4ae7679f77f2c47c0891dacd2199/TraceCounter.lean (TraceCounter.sharp)
+- declaration: TraceCounter.correctedGain
+  informal: "If a legal switch deletes two G-only edges and inserts two pairs absent from both G and H, every post-switch partition placing both inserted edges on one trail has at most p trails."
+  source_ref: https://github.com/Ranbaixin/signed-switch-choices/blob/44628daabf2d4ae7679f77f2c47c0891dacd2199/TraceCounterCorrection.lean (TraceCounter.correctedGain)
+- declaration: TraceCounter.lemmaEightSharp
+  informal: "The claim that every partition of D into k alternating closed trails guarantees a legal sequence of exactly r − k switches from G to H first fails on five labels."
+  source_ref: https://github.com/Ranbaixin/signed-switch-choices/blob/44628daabf2d4ae7679f77f2c47c0891dacd2199/TraceCounterExact.lean (TraceCounter.lemmaEightSharp)
+- declaration: TraceCounter.partitionRounded
+  informal: "For every partition of D into k alternating closed trails, some legal sequence from G to H has length r − k − ((p − k) mod 2)."
+  source_ref: https://github.com/Ranbaixin/signed-switch-choices/blob/44628daabf2d4ae7679f77f2c47c0891dacd2199/TraceCounterPadding.lean (TraceCounter.partitionRounded)
+- declaration: TraceCounter.liftOptimum
+  informal: "If a switch starts a shortest route to H, every maximum partition after the switch comes, up to reordering, from some maximum partition before it by replacing one trail with w trails, where w counts discrepancies created by the switch and can be zero."
+  source_ref: https://github.com/Ranbaixin/signed-switch-choices/blob/44628daabf2d4ae7679f77f2c47c0891dacd2199/TraceCounterLift.lean (TraceCounter.liftOptimum)
+- declaration: TraceCounter.replacementIff
+  informal: "For a legal switch from G to X, let w count pairs in the symmetric difference of X and H that were absent from D. The switch starts a shortest route to H exactly when replacing one trail of some maximum partition of D by w trails yields a partition of the new symmetric difference."
+  source_ref: https://github.com/Ranbaixin/signed-switch-choices/blob/44628daabf2d4ae7679f77f2c47c0891dacd2199/TraceCounterLift.lean (TraceCounter.replacementIff)
+- declaration: TraceCounter.shortestChoices
+  informal: "Fix a minimum-length list of h signed switch vectors summing to the edge vector of H minus that of G. Any currently legal remaining occurrence may be chosen at each step until H is reached. Initially t enabled occurrences satisfy p ≤ t, 4t ≤ 3h + p and t ≤ u + floor((h − p)/4) for every length-u list representing all their distinct signed vectors."
+  source_ref: https://github.com/Ranbaixin/signed-switch-choices/blob/44628daabf2d4ae7679f77f2c47c0891dacd2199/TraceCounterChoices.lean (TraceCounter.shortestChoices)
+- declaration: TraceCounter.minSupport
+  informal: "For a minimum-length signed representation of H minus G with h terms, 5p ≤ s + h whenever a list of length s contains all four pairs of each initially enabled term. Repetitions and extra entries are allowed."
+  source_ref: https://github.com/Ranbaixin/signed-switch-choices/blob/44628daabf2d4ae7679f77f2c47c0891dacd2199/TraceCounterSupport.lean (TraceCounter.minSupport)
+- declaration: TraceCounter.ExactCover.shape
+  informal: "For any input edge list and move list with at least one enabled occurrence, the union of the removed and added pairs of all currently enabled occurrences has at least four distinct pairs and cannot have five."
+  source_ref: https://github.com/Ranbaixin/signed-switch-choices/blob/44628daabf2d4ae7679f77f2c47c0891dacd2199/TraceCounterShape.lean (TraceCounter.ExactCover.shape)
+tags:
+- graph-theory
+- graph-reconfiguration
+- alternating-trails
+msc:
+- 05C45
+- 05C07

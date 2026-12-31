@@ -106,7 +106,7 @@ theorem mem_J1_of_mapBase_eq {hf : f.Monic} {hdeg : 0 < f.natDegree}
     {k : (redJHom (K := K) (f := f) hf hdeg).ker} (hc : mapBase K₀ f₀ hf₀ c = k) :
     c ∈ J1 K₀ f₀ hf hdeg hf₀ := by
   rw [mem_J1_iff, hc]
-  exact k.2
+  exact k.property
 
 /-- A class whose base change is a quotient of two kernel elements lies in `J¹`. -/
 theorem mem_J1_of_mapBase_eq_div {hf : f.Monic} {hdeg : 0 < f.natDegree}
@@ -115,7 +115,7 @@ theorem mem_J1_of_mapBase_eq_div {hf : f.Monic} {hdeg : 0 < f.natDegree}
     (hc : mapBase K₀ f₀ hf₀ c = ↑k' * (↑k : HypJac K (f.map (algebraMap O K)))⁻¹) :
     c ∈ J1 K₀ f₀ hf hdeg hf₀ := by
   rw [mem_J1_iff, hc]
-  exact mul_mem k'.2 (inv_mem k.2)
+  exact mul_mem k'.property (inv_mem k.property)
 
 end J1
 

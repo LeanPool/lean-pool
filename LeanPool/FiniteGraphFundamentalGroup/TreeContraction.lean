@@ -71,10 +71,10 @@ theorem graphTreeRootPath_cons {a b : V} (e : a ⟶ b) :
 /-- The interval coordinate used while contracting a tree edge. -/
 def treeContractionCoordinate (t s : I) : I :=
   ⟨(1 - (s : ℝ)) * ((1 + (t : ℝ)) / 2), by
-    have hs : 0 ≤ 1 - (s : ℝ) := by linarith [s.2.2]
-    have hs' : 1 - (s : ℝ) ≤ 1 := by linarith [s.2.1]
-    have ht : 0 ≤ (1 + (t : ℝ)) / 2 := by linarith [t.2.1]
-    have ht' : (1 + (t : ℝ)) / 2 ≤ 1 := by linarith [t.2.2]
+    have hs : 0 ≤ 1 - (s : ℝ) := by linarith [s.property.2]
+    have hs' : 1 - (s : ℝ) ≤ 1 := by linarith [s.property.1]
+    have ht : 0 ≤ (1 + (t : ℝ)) / 2 := by linarith [t.property.1]
+    have ht' : (1 + (t : ℝ)) / 2 ≤ 1 := by linarith [t.property.2]
     constructor
     · exact mul_nonneg hs ht
     · calc
@@ -92,14 +92,14 @@ private theorem continuous_treeContractionCoordinate :
 @[simp]
 theorem treeContractionCoordinate_zero_right (t : I) :
     treeContractionCoordinate t 0 = ⟨(1 + (t : ℝ)) / 2, by
-      constructor <;> nlinarith [t.2.1, t.2.2]⟩ := by
+      constructor <;> nlinarith [t.property.1, t.property.2]⟩ := by
   apply Subtype.ext
   simp [treeContractionCoordinate]
 
 @[simp]
 theorem treeContractionCoordinate_zero_left (s : I) :
     treeContractionCoordinate 0 s = ⟨(1 - (s : ℝ)) / 2, by
-      constructor <;> nlinarith [s.2.1, s.2.2]⟩ := by
+      constructor <;> nlinarith [s.property.1, s.property.2]⟩ := by
   apply Subtype.ext
   simp [treeContractionCoordinate]
   ring
@@ -107,7 +107,7 @@ theorem treeContractionCoordinate_zero_left (s : I) :
 @[simp]
 theorem treeContractionCoordinate_one_left (s : I) :
     treeContractionCoordinate 1 s = ⟨1 - (s : ℝ), by
-      constructor <;> nlinarith [s.2.1, s.2.2]⟩ := by
+      constructor <;> nlinarith [s.property.1, s.property.2]⟩ := by
   apply Subtype.ext
   simp [treeContractionCoordinate]
 
@@ -148,7 +148,7 @@ theorem graphTreeEdgeContraction_zero_right (e : Quiver.Total V) (t : I) :
         apply ht
         apply Subtype.ext
         exact hzero
-      have ht_pos : 0 < (t : ℝ) := lt_of_le_of_ne t.2.1 (Ne.symm ht_ne)
+      have ht_pos : 0 < (t : ℝ) := lt_of_le_of_ne t.property.1 (Ne.symm ht_ne)
       linarith
     rw [dite_eq_right h]
     change graphEdgePath e _ = graphEdgePath e t
@@ -167,7 +167,7 @@ theorem graphTreeEdgeContraction_zero_left (e : Quiver.Total V) (s : I) :
   have h : (treeContractionCoordinate 0 s : ℝ) ≤ 1 / 2 := by
     rw [treeContractionCoordinate_zero_left]
     norm_num
-    linarith [s.2.1]
+    linarith [s.property.1]
   simp only [dite_eq_left h]
   apply congrArg (graphTreeRootPath e.left)
   apply Subtype.ext

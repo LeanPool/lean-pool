@@ -54,7 +54,7 @@ private theorem exists_convex_patch (hx : a.Free x) {V : Set E} (hV : V ∈ 𝓝
   have hg (y : S) : t.proj y = y :=
     (hsub y.property.1).2.2 ((map_sub B _ _).trans (sub_eq_zero.mpr y.property.2))
   have hu (y : S) : y.val ∈ t.U := (hsub y.property.1).2.1
-  refine .of_continuous_injective_isOpenMap (a.continuous_q.comp continuous_subtype_val) ?_ ?_
+  refine .of_continuous_injective_isOpenMap (a.continuous_q.comp continuous_subtypeVal) ?_ ?_
   · intro y z hy
     obtain ⟨g, he⟩ := a.q_eq_q.mp hy
     exact Subtype.ext <| (hg y).symm.trans <|
@@ -137,7 +137,7 @@ private theorem stabilize (s : ParameterStage I) (k : ℕ) (K : Set (S.SolutionS
   let f (z : K) := (z.val.p, z.val.cfg (hk _ z.property))
   have hf : Continuous f :=
     ((h.properFamily s).isEmbedding_config k).continuous.comp
-      (continuous_subtype_val.subtype_mk (fun z => hk _ z.property))
+      (continuous_subtypeVal.subtype_mk (fun z => hk _ z.property))
   let := isCompact_iff_compactSpace.mp hc
   obtain ⟨J, hJ, j, g, -, hg⟩ := h.lift s k (range f) (isCompact_range hf)
   refine ⟨J, hJ, j, ?_⟩
@@ -175,7 +175,7 @@ private theorem acyclic_prod (s : ParameterStage I) (k : ℕ) (hk : k ≠ 0) (hg
   let g : C(s.parameters × (S.layer k).Configuration, (S.layer k).Configuration) := .snd
   have hfg : (f.comp g).Homotopic (.id _) := by
     exact ⟨{ toFun := fun z => (z.1.val • z.2.1, z.2.2)
-             continuous_toFun := ((continuous_subtype_val.comp continuous_fst).smul
+             continuous_toFun := ((continuous_subtypeVal.comp continuous_fst).smul
                continuous_snd.fst).prodMk continuous_snd.snd
              map_zero_left x := Prod.ext (zero_smul ℝ _) rfl
              map_one_left x := Prod.ext (one_smul ℝ _) rfl }⟩
@@ -207,7 +207,7 @@ private noncomputable def inductionData (h : S.Comparison) : InductionData where
     let := normed_slc s.parameters
     refine ⟨_, inferInstance, f, inferInstance, inferInstance, h.acyclic_prod s k hk hg, ?_, ?_⟩
     · exact ((h.properFamily s).isEmbedding_config k).continuous.comp
-        (continuous_subtype_val.subtype_mk (fun z : S.M s k => z.property.1))
+        (continuous_subtypeVal.subtype_mk (fun z : S.M s k => z.property.1))
     intro L hc
     obtain ⟨J, hJ, j, g, hg, he⟩ := h.lift s k L hc
     let o' : LinearOrientation (J → ℝ) := Classical.choice inferInstance

@@ -189,45 +189,45 @@ theorem exists_onePointRiemannSpace_sections_indexed_by_strictLevels
         (K := K) (L := L)
         (fun m => finiteExtensionOnePointRiemannSpace K L P m) N} → L,
       (∀ i,
-        f i ∈ finiteExtensionOnePointRiemannSpace K L P (i.1 + 1) ∧
-        f i ∉ finiteExtensionOnePointRiemannSpace K L P i.1 ∧
+        f i ∈ finiteExtensionOnePointRiemannSpace K L P (i.val + 1) ∧
+        f i ∉ finiteExtensionOnePointRiemannSpace K L P i.val ∧
         finiteExtensionPrincipalDivisor K L (f i) P =
-          -((i.1 + 1 : ℕ) : ℤ)) ∧
+          -((i.val + 1 : ℕ) : ℤ)) ∧
       Function.Injective f := by
   classical
   let I := {n // n ∈ strictFiltrationLevels
     (K := K) (L := L)
     (fun m => finiteExtensionOnePointRiemannSpace K L P m) N}
   have hexists (i : I) : ∃ x : L,
-      x ∈ finiteExtensionOnePointRiemannSpace K L P (i.1 + 1) ∧
-      x ∉ finiteExtensionOnePointRiemannSpace K L P i.1 ∧
+      x ∈ finiteExtensionOnePointRiemannSpace K L P (i.val + 1) ∧
+      x ∉ finiteExtensionOnePointRiemannSpace K L P i.val ∧
       finiteExtensionPrincipalDivisor K L x P =
-        -((i.1 + 1 : ℕ) : ℤ) := by
-    have hiStrict : finiteExtensionOnePointRiemannSpace K L P i.1 <
-        finiteExtensionOnePointRiemannSpace K L P (i.1 + 1) :=
-      (Finset.mem_filter.mp i.2).2
+        -((i.val + 1 : ℕ) : ℤ) := by
+    have hiStrict : finiteExtensionOnePointRiemannSpace K L P i.val <
+        finiteExtensionOnePointRiemannSpace K L P (i.val + 1) :=
+      (Finset.mem_filter.mp i.property).2
     obtain ⟨x, hxSucc, hxNot⟩ :=
       exists_mem_not_mem_of_submodule_lt K L hiStrict
     obtain ⟨_, hxOrder⟩ :=
       onePointRiemannSpace_order_eq_neg_succ_of_mem_not_mem
-        K L P i.1 hxSucc hxNot
+        K L P i.val hxSucc hxNot
     exact ⟨x, hxSucc, hxNot, hxOrder⟩
   let f : I → L := fun i => Classical.choose (hexists i)
   have hf (i : I) :
-      f i ∈ finiteExtensionOnePointRiemannSpace K L P (i.1 + 1) ∧
-      f i ∉ finiteExtensionOnePointRiemannSpace K L P i.1 ∧
+      f i ∈ finiteExtensionOnePointRiemannSpace K L P (i.val + 1) ∧
+      f i ∉ finiteExtensionOnePointRiemannSpace K L P i.val ∧
       finiteExtensionPrincipalDivisor K L (f i) P =
-        -((i.1 + 1 : ℕ) : ℤ) :=
+        -((i.val + 1 : ℕ) : ℤ) :=
     Classical.choose_spec (hexists i)
   refine ⟨f, hf, ?_⟩
   intro i j hij
   apply Subtype.ext
-  have horders : -((i.1 + 1 : ℕ) : ℤ) = -((j.1 + 1 : ℕ) : ℤ) := by
+  have horders : -((i.val + 1 : ℕ) : ℤ) = -((j.val + 1 : ℕ) : ℤ) := by
     calc
-      -((i.1 + 1 : ℕ) : ℤ) =
+      -((i.val + 1 : ℕ) : ℤ) =
           finiteExtensionPrincipalDivisor K L (f i) P := (hf i).2.2.symm
       _ = finiteExtensionPrincipalDivisor K L (f j) P := by rw [hij]
-      _ = -((j.1 + 1 : ℕ) : ℤ) := (hf j).2.2
+      _ = -((j.val + 1 : ℕ) : ℤ) := (hf j).2.2
   omega
 
 end

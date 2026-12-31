@@ -72,42 +72,33 @@ private theorem reconstruct_shifted_edge_field
 /-- The two real unit-envelope fields extend to signed additive cocycles on one
 measurable invariant set. This is the deterministic reconstruction step in
 JR1810.03580v3, proof of Theorem 4.8 after (4.18). -/
-theorem envelope_signed_cocycle_reconstruction
-    (g : Quadrant → ℝ) (D : ℕ → SupportTilt g)
-    (happrox : ∀ h : SupportTilt g, ∃ a b : ℕ → ℕ,
-      StrictMono (fun n => (D (a n)).1.1) ∧
-      StrictAnti (fun n => (D (b n)).1.1) ∧
-      (∀ n, (D (a n)).1.1 < h.1.1 ∧ h.1.1 < (D (b n)).1.1) ∧
-      Tendsto (fun n => (D (a n)).1) atTop (𝓝 h.1) ∧
-      Tendsto (fun n => (D (b n)).1) atTop (𝓝 h.1)) :
-    let X : ℕ → Lattice → Fin 2 → ProcessSample → ℝ :=
-      fun j x i s => s.2 j x i
-    let Q : Set ProcessSample := {s | ∀ j k x,
-      (D j).1.1 ≤ (D k).1.1 →
+theorem envelope_signed_cocycle_reconstruction (g : Quadrant → ℝ) (D : ℕ → SupportTilt g)
+    (happrox : ∀ h : SupportTilt g, ∃ a b : ℕ → ℕ, StrictMono (fun n => (D (a n)).val.1) ∧
+      StrictAnti (fun n => (D (b n)).val.1) ∧
+      (∀ n, (D (a n)).val.1 < h.val.1 ∧ h.val.1 < (D (b n)).val.1) ∧
+      Tendsto (fun n => (D (a n)).val) atTop (𝓝 h.val) ∧
+      Tendsto (fun n => (D (b n)).val) atTop (𝓝 h.val)) :
+    let X : ℕ → Lattice → Fin 2 → ProcessSample → ℝ := fun j x i s => s.2 j x i
+    let Q : Set ProcessSample := {s | ∀ j k x, (D j).val.1 ≤ (D k).val.1 →
         X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
     let Eminus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
       fun h x i s => if i = 0 then
-        ⨅ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊤
-      else ⨆ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊥
+        ⨅ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊤
+      else ⨆ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊥
     let Eplus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
       fun h x i s => if i = 0 then
-        ⨆ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊥
-      else ⨅ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊤
+        ⨆ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊥
+      else ⨅ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊤
     let eMinus := fun h x i s => (Eminus h x i s).toReal
     let ePlus := fun h x i s => (Eplus h x i s).toReal
     let S : (ℤ → ℝ) → ℤ → ℤ → ℝ := fun f a b =>
       if a ≤ b then ∑ k ∈ Finset.Ico a b, f k
       else -(∑ k ∈ Finset.Ico b a, f k)
-    let Rminus : SupportTilt g → Lattice → Lattice → ProcessSample → ℝ :=
-      fun h x y s =>
-        S (fun k => eMinus h (k, x.2) 0 s) x.1 y.1 +
-          S (fun k => eMinus h (y.1, k) 1 s) x.2 y.2
-    let Rplus : SupportTilt g → Lattice → Lattice → ProcessSample → ℝ :=
-      fun h x y s =>
-        S (fun k => ePlus h (k, x.2) 0 s) x.1 y.1 +
-          S (fun k => ePlus h (y.1, k) 1 s) x.2 y.2
-    let C0 : Set ProcessSample := {s |
-      (∀ j x, X j x 0 s + X j (x + (1, 0)) 1 s =
+    let Rminus : SupportTilt g → Lattice → Lattice → ProcessSample → ℝ := fun h x y s =>
+        S (fun k => eMinus h (k, x.2) 0 s) x.1 y.1 + S (fun k => eMinus h (y.1, k) 1 s) x.2 y.2
+    let Rplus : SupportTilt g → Lattice → Lattice → ProcessSample → ℝ := fun h x y s =>
+        S (fun k => ePlus h (k, x.2) 0 s) x.1 y.1 + S (fun k => ePlus h (y.1, k) 1 s) x.2 y.2
+    let C0 : Set ProcessSample := {s | (∀ j x, X j x 0 s + X j (x + (1, 0)) 1 s =
         X j x 1 s + X j (x + (0, 1)) 0 s) ∧
       (∀ j x, min (X j x 0 s) (X j x 1 s) = s.1 x)}
     let C : Set ProcessSample := C0 ∩ Q
@@ -121,49 +112,38 @@ theorem envelope_signed_cocycle_reconstruction
       Rminus h x (x + (0, 1)) s = eMinus h x 1 s) ∧
     (∀ s h x, Rplus h x (x + (1, 0)) s = ePlus h x 0 s ∧
       Rplus h x (x + (0, 1)) s = ePlus h x 1 s) ∧
-    ∀ s ∈ C, ∀ h,
-      (∀ x y z, Rminus h (x + z) (y + z) s =
-        Rminus h x y (processShift z s)) ∧
-      (∀ x y z, Rplus h (x + z) (y + z) s =
-        Rplus h x y (processShift z s)) ∧
+    ∀ s ∈ C, ∀ h, (∀ x y z, Rminus h (x + z) (y + z) s = Rminus h x y (processShift z s)) ∧
+      (∀ x y z, Rplus h (x + z) (y + z) s = Rplus h x y (processShift z s)) ∧
       (∀ x y z, Rminus h x y s + Rminus h y z s = Rminus h x z s) ∧
       (∀ x y z, Rplus h x y s + Rplus h y z s = Rplus h x z s) ∧
       recoversEnvironment s.1 (fun x y => Rminus h x y s) ∧
       recoversEnvironment s.1 (fun x y => Rplus h x y s) := by
   classical
-  let X : ℕ → Lattice → Fin 2 → ProcessSample → ℝ :=
-    fun j x i s => s.2 j x i
-  let Q : Set ProcessSample := {s | ∀ j k x,
-    (D j).1.1 ≤ (D k).1.1 →
+  let X : ℕ → Lattice → Fin 2 → ProcessSample → ℝ := fun j x i s => s.2 j x i
+  let Q : Set ProcessSample := {s | ∀ j k x, (D j).val.1 ≤ (D k).val.1 →
       X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
   let Eminus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
     fun h x i s => if i = 0 then
-      ⨅ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊤
-    else ⨆ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊥
+      ⨅ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊤
+    else ⨆ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊥
   let Eplus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
     fun h x i s => if i = 0 then
-      ⨆ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊥
-    else ⨅ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊤
+      ⨆ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊥
+    else ⨅ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊤
   let eMinus := fun h x i s => (Eminus h x i s).toReal
   let ePlus := fun h x i s => (Eplus h x i s).toReal
   let S : (ℤ → ℝ) → ℤ → ℤ → ℝ := fun f a b =>
     if a ≤ b then ∑ k ∈ Finset.Ico a b, f k
     else -(∑ k ∈ Finset.Ico b a, f k)
-  let Rminus : SupportTilt g → Lattice → Lattice → ProcessSample → ℝ :=
-    fun h x y s =>
-      S (fun k => eMinus h (k, x.2) 0 s) x.1 y.1 +
-        S (fun k => eMinus h (y.1, k) 1 s) x.2 y.2
-  let Rplus : SupportTilt g → Lattice → Lattice → ProcessSample → ℝ :=
-    fun h x y s =>
-      S (fun k => ePlus h (k, x.2) 0 s) x.1 y.1 +
-        S (fun k => ePlus h (y.1, k) 1 s) x.2 y.2
-  let C0 : Set ProcessSample := {s |
-    (∀ j x, X j x 0 s + X j (x + (1, 0)) 1 s =
+  let Rminus : SupportTilt g → Lattice → Lattice → ProcessSample → ℝ := fun h x y s =>
+      S (fun k => eMinus h (k, x.2) 0 s) x.1 y.1 + S (fun k => eMinus h (y.1, k) 1 s) x.2 y.2
+  let Rplus : SupportTilt g → Lattice → Lattice → ProcessSample → ℝ := fun h x y s =>
+      S (fun k => ePlus h (k, x.2) 0 s) x.1 y.1 + S (fun k => ePlus h (y.1, k) 1 s) x.2 y.2
+  let C0 : Set ProcessSample := {s | (∀ j x, X j x 0 s + X j (x + (1, 0)) 1 s =
       X j x 1 s + X j (x + (0, 1)) 0 s) ∧
     (∀ j x, min (X j x 0 s) (X j x 1 s) = s.1 x)}
   let C : Set ProcessSample := C0 ∩ Q
-  change MeasurableSet C ∧
-    (∀ z s, processShift z s ∈ C ↔ s ∈ C) ∧
+  change MeasurableSet C ∧ (∀ z s, processShift z s ∈ C ↔ s ∈ C) ∧
     Measurable (fun q : SupportTilt g × Lattice × Lattice × ProcessSample =>
       Rminus q.1 q.2.1 q.2.2.1 q.2.2.2) ∧
     Measurable (fun q : SupportTilt g × Lattice × Lattice × ProcessSample =>
@@ -172,11 +152,8 @@ theorem envelope_signed_cocycle_reconstruction
       Rminus h x (x + (0, 1)) s = eMinus h x 1 s) ∧
     (∀ s h x, Rplus h x (x + (1, 0)) s = ePlus h x 0 s ∧
       Rplus h x (x + (0, 1)) s = ePlus h x 1 s) ∧
-    ∀ s ∈ C, ∀ h,
-      (∀ x y z, Rminus h (x + z) (y + z) s =
-        Rminus h x y (processShift z s)) ∧
-      (∀ x y z, Rplus h (x + z) (y + z) s =
-        Rplus h x y (processShift z s)) ∧
+    ∀ s ∈ C, ∀ h, (∀ x y z, Rminus h (x + z) (y + z) s = Rminus h x y (processShift z s)) ∧
+      (∀ x y z, Rplus h (x + z) (y + z) s = Rplus h x y (processShift z s)) ∧
       (∀ x y z, Rminus h x y s + Rminus h y z s = Rminus h x z s) ∧
       (∀ x y z, Rplus h x y s + Rplus h y z s = Rplus h x z s) ∧
       recoversEnvironment s.1 (fun x y => Rminus h x y s) ∧
@@ -184,26 +161,19 @@ theorem envelope_signed_cocycle_reconstruction
   obtain ⟨hQMeas, hQShift, hEminusMeas, hEplusMeas, heMinusMeas,
     hePlusMeas, _, _, _, hMinusLimit, hPlusLimit⟩ :=
       countable_unit_envelopes_measurable_finite_and_cofinal g D happrox
-  have hRaw (j : ℕ) (x : Lattice) (i : Fin 2) :
-      Measurable (X j x i) := by
+  have hRaw (j : ℕ) (x : Lattice) (i : Fin 2) : Measurable (X j x i) := by
     exact (measurable_pi_apply i).comp
       ((measurable_pi_apply x).comp ((measurable_pi_apply j).comp measurable_snd))
-  have hEnvironment (x : Lattice) :
-      Measurable (fun s : ProcessSample => s.1 x) :=
+  have hEnvironment (x : Lattice) : Measurable (fun s : ProcessSample => s.1 x) :=
     (measurable_pi_apply x).comp measurable_fst
-  have hSquareMeas (j : ℕ) (x : Lattice) :
-      MeasurableSet {s : ProcessSample |
-        X j x 0 s + X j (x + (1, 0)) 1 s =
-          X j x 1 s + X j (x + (0, 1)) 0 s} := by
-    exact measurableSet_eq_fun
-      ((hRaw j x 0).add (hRaw j (x + (1, 0)) 1))
+  have hSquareMeas (j : ℕ) (x : Lattice) : MeasurableSet {s : ProcessSample |
+        X j x 0 s + X j (x + (1, 0)) 1 s = X j x 1 s + X j (x + (0, 1)) 0 s} := by
+    exact measurableSet_eq_fun ((hRaw j x 0).add (hRaw j (x + (1, 0)) 1))
       ((hRaw j x 1).add (hRaw j (x + (0, 1)) 0))
-  have hRecoveryMeas (j : ℕ) (x : Lattice) :
-      MeasurableSet {s : ProcessSample |
+  have hRecoveryMeas (j : ℕ) (x : Lattice) : MeasurableSet {s : ProcessSample |
         min (X j x 0 s) (X j x 1 s) = s.1 x} := by
     exact measurableSet_eq_fun ((hRaw j x 0).min (hRaw j x 1)) (hEnvironment x)
-  have hSquareAll : MeasurableSet {s : ProcessSample | ∀ j x,
-      X j x 0 s + X j (x + (1, 0)) 1 s =
+  have hSquareAll : MeasurableSet {s : ProcessSample | ∀ j x, X j x 0 s + X j (x + (1, 0)) 1 s =
         X j x 1 s + X j (x + (0, 1)) 0 s} := by
     simp only [Set.ofPred_forall]
     apply MeasurableSet.iInter
@@ -220,21 +190,15 @@ theorem envelope_signed_cocycle_reconstruction
     intro x
     exact hRecoveryMeas j x
   have hC0Meas : MeasurableSet C0 := by
-    change MeasurableSet
-      ({s : ProcessSample | ∀ j x,
-        X j x 0 s + X j (x + (1, 0)) 1 s =
+    change MeasurableSet ({s : ProcessSample | ∀ j x, X j x 0 s + X j (x + (1, 0)) 1 s =
           X j x 1 s + X j (x + (0, 1)) 0 s} ∩
        {s : ProcessSample | ∀ j x, min (X j x 0 s) (X j x 1 s) = s.1 x})
     exact hSquareAll.inter hRecoveryAll
-  have hC0Forward (z : Lattice) (s : ProcessSample) (hs : s ∈ C0) :
-      processShift z s ∈ C0 := by
-    change (∀ j x, X j x 0 s + X j (x + (1, 0)) 1 s =
-        X j x 1 s + X j (x + (0, 1)) 0 s) ∧
+  have hC0Forward (z : Lattice) (s : ProcessSample) (hs : s ∈ C0) : processShift z s ∈ C0 := by
+    change (∀ j x, X j x 0 s + X j (x + (1, 0)) 1 s = X j x 1 s + X j (x + (0, 1)) 0 s) ∧
       (∀ j x, min (X j x 0 s) (X j x 1 s) = s.1 x) at hs
-    change (∀ j x, X j x 0 (processShift z s) +
-        X j (x + (1, 0)) 1 (processShift z s) =
-          X j x 1 (processShift z s) +
-            X j (x + (0, 1)) 0 (processShift z s)) ∧
+    change (∀ j x, X j x 0 (processShift z s) + X j (x + (1, 0)) 1 (processShift z s) =
+          X j x 1 (processShift z s) + X j (x + (0, 1)) 0 (processShift z s)) ∧
       (∀ j x, min (X j x 0 (processShift z s))
         (X j x 1 (processShift z s)) = (processShift z s).1 x)
     constructor
@@ -245,8 +209,7 @@ theorem envelope_signed_cocycle_reconstruction
       have hx := hs.2 j (z + x)
       simpa [X, processShift, environmentTranslationEquiv_apply,
         add_assoc, add_left_comm, add_comm] using hx
-  have hC0Shift (z : Lattice) (s : ProcessSample) :
-      processShift z s ∈ C0 ↔ s ∈ C0 := by
+  have hC0Shift (z : Lattice) (s : ProcessSample) : processShift z s ∈ C0 ↔ s ∈ C0 := by
     constructor
     · intro hs
       have h := hC0Forward (-z) (processShift z s) hs
@@ -255,10 +218,8 @@ theorem envelope_signed_cocycle_reconstruction
   have hCMeas : MeasurableSet C := by
     change MeasurableSet (C0 ∩ Q)
     exact hC0Meas.inter hQMeas
-  have hCShift (z : Lattice) (s : ProcessSample) :
-      processShift z s ∈ C ↔ s ∈ C := by
-    change (processShift z s ∈ C0 ∧ processShift z s ∈ Q) ↔
-      (s ∈ C0 ∧ s ∈ Q)
+  have hCShift (z : Lattice) (s : ProcessSample) : processShift z s ∈ C ↔ s ∈ C := by
+    change (processShift z s ∈ C0 ∧ processShift z s ∈ Q) ↔ (s ∈ C0 ∧ s ∈ Q)
     exact and_congr (hC0Shift z s) (hQShift z s)
   have hRminusMeas : Measurable (fun q : SupportTilt g × Lattice × Lattice × ProcessSample =>
       Rminus q.1 q.2.1 q.2.2.1 q.2.2.2) :=

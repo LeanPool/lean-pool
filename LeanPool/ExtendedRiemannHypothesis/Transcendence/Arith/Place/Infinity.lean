@@ -37,9 +37,8 @@ variable (v : InfinitePlace K)
 open scoped Classical in
 /-- Identify the place completion with Mathlib's completion at an infinite place. -/
 def equivMathlib :
-    (Place.inf v).Completion ≃ₐ[K] v.Completion where
-  __ := (Place.inf v).completionEquiv
-  commutes' _ := rfl
+    (Place.inf v).Completion ≃ₐ[K] v.Completion :=
+  AlgEquiv.ofCommutes (Place.inf v).completionEquiv (fun _ => rfl)
 
 open scoped Classical in
 lemma isometry_equivMathlib : Isometry (equivMathlib v) :=
@@ -122,10 +121,10 @@ variable {v}
 
 open scoped Classical in
 /-- The real algebra equivalence at a real place. -/
-def equivReal (hv : v.IsReal) : (Place.inf v).Completion ≃ₐ[ℝ] ℝ where
-  __ := ringEquivReal hv
-  commutes' x := Complex.ofReal_injective
-    ((coe_ringEquivReal hv _).trans (embedding_algebraMap_real v x))
+def equivReal (hv : v.IsReal) : (Place.inf v).Completion ≃ₐ[ℝ] ℝ :=
+  AlgEquiv.ofCommutes (ringEquivReal hv) fun x =>
+    Complex.ofReal_injective
+      ((coe_ringEquivReal hv _).trans (embedding_algebraMap_real v x))
 
 open scoped Classical in
 @[simp] lemma coe_equivReal (hv : v.IsReal) (x) :
@@ -147,9 +146,8 @@ open scoped Classical in
 
 open scoped Classical in
 /-- The real algebra equivalence with the complex field at a complex place. -/
-def equivComplex (hv : v.IsComplex) : (Place.inf v).Completion ≃ₐ[ℝ] ℂ where
-  __ := ringEquivComplex hv
-  commutes' := embedding_algebraMap_real v
+def equivComplex (hv : v.IsComplex) : (Place.inf v).Completion ≃ₐ[ℝ] ℂ :=
+  AlgEquiv.ofCommutes (ringEquivComplex hv) (embedding_algebraMap_real v)
 
 open scoped Classical in
 lemma equivComplex_apply (hv : v.IsComplex) (x) :

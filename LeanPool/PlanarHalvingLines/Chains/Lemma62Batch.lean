@@ -171,18 +171,8 @@ theorem sum_flags_R {n : ℕ} {Φ : Type} (ν : Φ → ℝ)
   rw [← sum_filter, filter_filter]
   exact sum_flags ν cell G (fun J => P J ∧ J ∈ R)
 
-private theorem retained_power_bound
-    {p q u0 : ℝ}
-    (hp : 1 < p)
-    (hpq : p < q)
-    (hq1 : q ≤ p + 1)
-    (hu0 : 0 ≤ u0)
-    {C4 C5 : ℝ}
-    (hC4 : 0 ≤ C4)
-    (hC5 : 0 ≤ C5)
-    {n : ℕ}
-    (r a b' : Fin n → ℝ)
-    {rI : ℝ}
+private theorem retained_power_bound {p q u0 : ℝ} (hp : 1 < p) (hpq : p < q) (hq1 : q ≤ p + 1)
+    (hu0 : 0 ≤ u0) {C4 C5 : ℝ} (hC4 : 0 ≤ C4) (hC5 : 0 ≤ C5) {n : ℕ} (r a b' : Fin n → ℝ) {rI : ℝ}
     {Φ : Type}
     (cell : Φ → Fin n)
     (act dst : Φ → Φ → ℝ)
@@ -671,34 +661,23 @@ private theorem hall_of_flag_mass
   have h3 : (s.card : ℝ) ≤ (s.biUnion tk).card := le_of_mul_le_mul_right (h1.trans h2) hL
   exact_mod_cast h3
 
-theorem core {p q α u0 : ℝ} (hp : 1 < p) (hpq : p < q) (hq1 : q ≤ p + 1) (hα : 0 < α)
-    (hu0 : 0 ≤ u0) {C10 C4 C5 C3 : ℝ} (hC10 : 1 ≤ C10) (hC4 : 0 ≤ C4) (hC5 : 0 ≤ C5)
-    (hC3 : 0 ≤ C3)
-    {n : ℕ} (pr r a b' : Fin n → ℝ) (rI : ℝ) {Φ : Type} [Fintype Φ]
-    (ν : Φ → ℝ) (cell : Φ → Fin n) (z : Φ → ℝ) (G : Finset Φ) (act dst : Φ → Φ → ℝ)
-    (hpr1 : ∑ J, pr J = 1)
-    (hprν : ∀ J, pr J = ∑ f ∈ univ.filter (fun f => cell f = J), ν f)
-    (hν : ∀ f, 0 ≤ ν f) (hrI : 0 < rI)
-    (ha0 : ∀ J, 0 ≤ a J) (hb0 : ∀ J, 0 ≤ b' J) (har : ∀ J, a J ≤ r J)
-    (hrab : ∀ J, r J ≤ a J + b' J) (hbsum : ∑ J, b' J ≤ rI)
-    (hact : ∀ f f', 0 ≤ act f f') (hdst : ∀ f f', 0 ≤ dst f f')
-    (h10 : ∑ J, r J ^ q ≤ C10 * rI ^ q)
-    (hG : α ≤ ∑ f ∈ G, ν f)
-    (hdyadicRange : ∀ D : Bool × ℤ, ∑ f ∈ G.filter (fun f => dyadicRange (z f) = D), ν f ≤
-        (2:ℝ) ^ (-u0))
-    (h14 : ∑ J ∈ univ.filter (fun J => (2:ℝ) ^ (-((2 * p + 3) * u0)) < pr J), pr J ≤ α / 4)
-    (h4 : ∀ (k : ℕ) (f : Fin (k + 1) → Φ), StrictMono (cell ∘ f) →
-      ∑ i : Fin k, act (f i.castSucc) (f i.succ) ^ q ≤ C4 * rI ^ q)
-    (h5 : ∀ (f f' : Φ) (S : Finset (Fin n)) (u : ℝ), 0 ≤ u →
-      (∀ J ∈ S, cell f < J ∧ J < cell f' ∧ a J ≤ u) →
-      ∑ J ∈ S, a J ^ q ≤ C5 * act f f' * max (dst f f') u ^ (q - 1))
-    (h3 : ∀ (k : ℕ) (f : Fin (k + 1) → Φ), StrictMono (cell ∘ f) → (∀ i, f i ∈ G) →
-      Function.Injective (fun i => dyadicRange (z (f i))) →
-      ∑ i : Fin k, dst (f i.castSucc) (f i.succ) ≤ C3 * ((k : ℝ) + 1) ^ (xi p) * rI) :
-    ∃ 𝒥 : Finset (Fin n),
-      3 * α / 4 - (C10 + 7 + 12 * C3) * (2:ℝ) ^ (-(xi p * u0)) ≤ ∑ J ∈ 𝒥, pr J ∧
-      ∑ J ∈ 𝒥, r J ^ q ≤
-        2 ^ (p + 1) * (C5 * (2 * C4 + 1) + 1) * (2:ℝ) ^ (-(c4 p * u0)) * rI ^ q := by
+theorem core {p q α u0 : ℝ} (hp : 1 < p) (hpq : p < q) (hq1 : q ≤ p + 1) (hα : 0 < α) (hu0 : 0 ≤
+    u0) {C10 C4 C5 C3 : ℝ} (hC10 : 1 ≤ C10) (hC4 : 0 ≤ C4) (hC5 : 0 ≤ C5) (hC3 : 0 ≤ C3) {n : ℕ}
+    (pr r a b' : Fin n → ℝ) (rI : ℝ) {Φ : Type} [Fintype Φ] (ν : Φ → ℝ) (cell : Φ → Fin n) (z : Φ
+    → ℝ) (G : Finset Φ) (act dst : Φ → Φ → ℝ) (hpr1 : ∑ J, pr J = 1) (hprν : ∀ J, pr J = ∑ f ∈
+    univ.filter (fun f => cell f = J), ν f) (hν : ∀ f, 0 ≤ ν f) (hrI : 0 < rI) (ha0 : ∀ J, 0 ≤ a
+    J) (hb0 : ∀ J, 0 ≤ b' J) (har : ∀ J, a J ≤ r J) (hrab : ∀ J, r J ≤ a J + b' J) (hbsum : ∑ J,
+    b' J ≤ rI) (hact : ∀ f f', 0 ≤ act f f') (hdst : ∀ f f', 0 ≤ dst f f') (h10 : ∑ J, r J ^ q ≤
+    C10 * rI ^ q) (hG : α ≤ ∑ f ∈ G, ν f) (hdyadicRange : ∀ D : Bool × ℤ, ∑ f ∈ G.filter (fun f =>
+    dyadicRange (z f) = D), ν f ≤ (2:ℝ) ^ (-u0)) (h14 : ∑ J ∈ univ.filter (fun J => (2:ℝ) ^ (-((2
+    * p + 3) * u0)) < pr J), pr J ≤ α / 4) (h4 : ∀ (k : ℕ) (f : Fin (k + 1) → Φ), StrictMono (cell
+    ∘ f) → ∑ i : Fin k, act (f i.castSucc) (f i.succ) ^ q ≤ C4 * rI ^ q) (h5 : ∀ (f f' : Φ) (S :
+    Finset (Fin n)) (u : ℝ), 0 ≤ u → (∀ J ∈ S, cell f < J ∧ J < cell f' ∧ a J ≤ u) → ∑ J ∈ S, a J
+    ^ q ≤ C5 * act f f' * max (dst f f') u ^ (q - 1)) (h3 : ∀ (k : ℕ) (f : Fin (k + 1) → Φ),
+    StrictMono (cell ∘ f) → (∀ i, f i ∈ G) → Function.Injective (fun i => dyadicRange (z (f i))) →
+    ∑ i : Fin k, dst (f i.castSucc) (f i.succ) ≤ C3 * ((k : ℝ) + 1) ^ (xi p) * rI) : ∃ 𝒥 : Finset
+    (Fin n), 3 * α / 4 - (C10 + 7 + 12 * C3) * (2:ℝ) ^ (-(xi p * u0)) ≤ ∑ J ∈ 𝒥, pr J ∧ ∑ J ∈ 𝒥, r
+    J ^ q ≤ 2 ^ (p + 1) * (C5 * (2 * C4 + 1) + 1) * (2:ℝ) ^ (-(c4 p * u0)) * rI ^ q := by
   classical
   have hq0 : 0 < q := by linarith only [hp, hpq]
   have hqq : 1 ≤ q := (hp.trans hpq).le
@@ -764,8 +743,7 @@ theorem core {p q α u0 : ℝ} (hp : 1 < p) (hpq : p < q) (hq1 : q ≤ p + 1) (h
     simp only [hmdef]; split_ifs with h
     · exact (hmGpr J).trans (mem_filter.1 h).2.1
     · exact hε0
-  have hsumm1 : ∑ J, m J ≤ 1 :=
-    (sum_le_sum fun J _ => (show m J ≤ mG J by
+  have hsumm1 : ∑ J, m J ≤ 1 := (sum_le_sum fun J _ => (show m J ≤ mG J by
       simp only [hmdef]; split_ifs
       · exact le_rfl
       · exact hmG0 J)).trans (hsummG.le.trans hGle)
@@ -774,9 +752,8 @@ theorem core {p q α u0 : ℝ} (hp : 1 < p) (hpq : p < q) (hq1 : q ≤ p + 1) (h
     have hθq : θ ^ q = (2:ℝ) ^ (-(2 * u0) * q) * rI ^ q := scaled_rpow _ hrI.le q
     rw [hθq, mul_div_mul_right _ _ hrIq.ne', mul_div_assoc', mul_comm ε, mul_div_assoc,
       hεdef, div_eq_mul_inv, ← rpow_neg (by norm_num), two_rpow_mul]
-    exact mul_le_mul_of_nonneg_left
-      (two_rpow_le (by linarith only [mul_le_mul_of_nonneg_right hq1 hu0]))
-      (zero_le_one.trans hC10)
+    exact mul_le_mul_of_nonneg_left (two_rpow_le (by
+      linarith only [mul_le_mul_of_nonneg_right hq1 hu0])) (zero_le_one.trans hC10)
   have hStot : 3 * α / 4 - C10 * L ≤ ∑ J, m J := by
     have hsplit : ∀ J, mG J = m J + (if ¬ (pr J ≤ ε ∧ r J ≤ θ) then mG J else 0) := by
       intro J
@@ -785,9 +762,8 @@ theorem core {p q α u0 : ℝ} (hp : 1 < p) (hpq : p < q) (hq1 : q ≤ p + 1) (h
         ∑ J ∈ univ.filter (fun J => ¬ (pr J ≤ ε ∧ r J ≤ θ)), mG J := by
       rw [sum_filter, ← sum_add_distrib]
       exact sum_congr rfl fun J _ => hsplit J
-    have h2 : ∑ J ∈ univ.filter (fun J => ¬ (pr J ≤ ε ∧ r J ≤ θ)), mG J ≤
-        ∑ J ∈ univ.filter (fun J => ¬ (pr J ≤ ε ∧ r J ≤ θ)), pr J :=
-      sum_le_sum fun J _ => hmGpr J
+    have h2 : ∑ J ∈ univ.filter (fun J => ¬ (pr J ≤ ε ∧ r J ≤ θ)), mG J ≤ ∑ J ∈ univ.filter (fun J
+      => ¬ (pr J ≤ ε ∧ r J ≤ θ)), pr J := sum_le_sum fun J _ => hmGpr J
     linarith only [hG, hsummG, h1, h2, hloss, hloss']
   obtain ⟨g, hgdef⟩ : ∃ g : Fin n → ℕ, g = gidx m L := ⟨_, rfl⟩
   obtain ⟨M, hMdef⟩ : ∃ M : ℕ, M = gnum m L := ⟨_, rfl⟩
@@ -801,8 +777,7 @@ theorem core {p q α u0 : ℝ} (hp : 1 < p) (hpq : p < q) (hq1 : q ≤ p + 1) (h
     rw [hgdef]
     rw [hMdef] at hk
     exact mass_ge m hm0 hε0 hmε hεL hL hk
-  have hmid : (∑ J, m J) - 7 * L ≤
-      ∑ J ∈ univ.filter (fun J => 1 ≤ g J ∧ g J + 2 ≤ M), m J := by
+  have hmid : (∑ J, m J) - 7 * L ≤ ∑ J ∈ univ.filter (fun J => 1 ≤ g J ∧ g J + 2 ≤ M), m J := by
     rw [hgdef, hMdef]
     exact middle_ge m hm0 hε0 hmε hεL hL
   clear hMdef hgdef
@@ -822,7 +797,7 @@ theorem core {p q α u0 : ℝ} (hp : 1 < p) (hpq : p < q) (hq1 : q ≤ p + 1) (h
       (z f)) with htkdef
   have hFk : ∀ k : Fin M, L ≤ ∑ f ∈ Fk k, ν f := by
     intro k
-    have := hmassge k k.2
+    have := hmassge k k.isLt
     rw [hmflags] at this
     exact this
   have hHall : ∀ s : Finset (Fin M), s.card ≤ (s.biUnion tk).card := by
@@ -862,8 +837,7 @@ theorem core {p q α u0 : ℝ} (hp : 1 < p) (hpq : p < q) (hq1 : q ≤ p + 1) (h
   have hsN0 : ∀ j, 0 ≤ sN j := fun j => hact _ _
   have hwN0 : ∀ j, 0 ≤ wN j := fun j => hdst _ _
   obtain ⟨hS4, hS3⟩ := representative_sum_bounds hC3 hrI cell z G act dst hact hdst h4 h3 hxi0
-      hxi1 M hM2
-    repN hrepG hrepB hlt N hNdef sN hsNdef wN hwNdef
+    hxi1 M hM2 repN hrepG hrepB hlt N hNdef sN hsNdef wN hwNdef
   set mid : Finset (Fin n) := univ.filter (fun J => 1 ≤ g J ∧ g J + 2 ≤ M) with hmiddef
   set 𝒥 : Finset (Fin n) :=
     univ.filter (fun J => J ∈ R ∧ 1 ≤ g J ∧ g J + 2 ≤ M ∧ wN (g J - 1) ≤ η) with h𝒥def
@@ -878,8 +852,7 @@ theorem core {p q α u0 : ℝ} (hp : 1 < p) (hpq : p < q) (hq1 : q ≤ p + 1) (h
     rw [mem_range]
     omega
   have hpart1 : 3 * α / 4 - (C10 + 7 + 12 * C3) * (2:ℝ) ^ (-(xi p * u0)) ≤ ∑ J ∈ 𝒥, pr J := by
-    exact retained_mass_bound hC10 hC3 pr hrI hxia L hLdef η hηdef hL hη hL4 mG R
-        m hmdef
+    exact retained_mass_bound hC10 hC3 pr hrI hxia L hLdef η hηdef hL hη hL4 mG R m hmdef
       hm0 hmpr hStot g M hmassle N wN hwN0 hS3 mid hmid hmiddef 𝒥 h𝒥def hmapsmid
   refine ⟨𝒥, hpart1, ?_⟩
   have hθR : ∀ J ∈ R, r J ≤ θ := fun J hJ => (mem_filter.1 hJ).2.2

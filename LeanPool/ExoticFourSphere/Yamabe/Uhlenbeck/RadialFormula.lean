@@ -150,7 +150,8 @@ theorem radial (hA : ContDiffAt ℝ ∞ A x) {c : D}
       rw [dh.fderiv, ContinuousLinearMap.id_apply]⟩
   have he := ((has b hA).apply hr).eq
   rw [(show (fun y => A y (y - c)) =ᶠ[𝓝 x] (fun _ => 0) from h).fderiv_eq,
-    fderiv_fun_const, Pi.zero_apply, zero_apply] at he
+    fderiv_fun_const] at he
+  change 0 = _ at he
   have hb : Has x (x - c) (fun _ => b) 0 :=
     ⟨differentiableAt_const _, by simp⟩
   rw [curvature, ((has _ hA).apply hb).eq, hx, map_zero, zero_add, map_zero, zero_apply,

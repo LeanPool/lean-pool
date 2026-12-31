@@ -147,17 +147,17 @@ theorem ae_eq_zero_of_mollifierTest_eq_zero (f : Vec d → ℝ)
 
 theorem coeffPairing_basis (i j : Fin d) (φ : Vec d → ℝ) (a : CoeffSpace d) :
     coeffPairing (Pi.single i 1) (Pi.single j 1) φ a =
-      ∫ x, (a.1 x) j i * φ x ∂volume := by
+      ∫ x, (a.val x) j i * φ x ∂volume := by
   simp only [coeffPairing, matVecMul_single, vecDot_single_left]
 
 /-- Every entry of a field of the coefficient space is locally integrable. -/
 theorem locallyIntegrable_entry (a : CoeffSpace d) (i j : Fin d) :
-    LocallyIntegrable (fun x => (a.1 x) i j) volume := by
-  have hmeas : AEStronglyMeasurable (fun x => ((a.1 : Vec d → Mat d) x) i j) volume :=
-    (continuous_id.matrix_elem i j).comp_aestronglyMeasurable a.1.aestronglyMeasurable
+    LocallyIntegrable (fun x => (a.val x) i j) volume := by
+  have hmeas : AEStronglyMeasurable (fun x => ((a.val : Vec d → Mat d) x) i j) volume :=
+    (continuous_id.matrix_elem i j).comp_aestronglyMeasurable a.val.aestronglyMeasurable
   rw [MeasureTheory.locallyIntegrable_iff]
   intro K hK
-  obtain ⟨M, -, hM⟩ := ae_abs_entry_le_of_aeUniformlyEllipticField a.2 hK.isBounded
+  obtain ⟨M, -, hM⟩ := ae_abs_entry_le_of_aeUniformlyEllipticField a.property hK.isBounded
   have : IsFiniteMeasure (volume.restrict K) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact hK.measure_lt_top⟩
   refine (integrable_const M).mono' hmeas.restrict ?_
@@ -166,7 +166,7 @@ theorem locallyIntegrable_entry (a : CoeffSpace d) (i j : Fin d) :
 
 theorem integrable_entry_mul (a : CoeffSpace d) (i j : Fin d) {φ : Vec d → ℝ}
     (hφ : IsLocalTest (Set.univ : Set (Vec d)) φ) :
-    Integrable (fun x => (a.1 x) j i * φ x) volume := by
+    Integrable (fun x => (a.val x) j i * φ x) volume := by
   have h := integrable_coeffPairing_integrand (Pi.single i (1 : ℝ)) (Pi.single j (1 : ℝ)) hφ a
   simpa [matVecMul_single, vecDot_single_left] using h
 
@@ -188,7 +188,7 @@ theorem eq_of_forall_mollifierTest_pairing_eq {a b : CoeffSpace d} {Q : Set (Vec
         coeffPairing (Pi.single i 1) (Pi.single j 1) (mollifierTest d n q) b) :
     a = b := by
   have hentry : ∀ p : Fin d × Fin d,
-      ∀ᵐ x ∂volume, (a.1 x) p.2 p.1 - (b.1 x) p.2 p.1 = 0 := by
+      ∀ᵐ x ∂volume, (a.val x) p.2 p.1 - (b.val x) p.2 p.1 = 0 := by
     rintro ⟨i, j⟩
     refine ae_eq_zero_of_mollifierTest_eq_zero _
       ((locallyIntegrable_entry a j i).sub (locallyIntegrable_entry b j i)) Q hQ ?_
@@ -197,15 +197,15 @@ theorem eq_of_forall_mollifierTest_pairing_eq {a b : CoeffSpace d} {Q : Set (Vec
     rw [coeffPairing_basis, coeffPairing_basis] at hmem
     have hia := integrable_entry_mul a i j (isLocalTest_mollifierTest (d := d) n q)
     have hib := integrable_entry_mul b i j (isLocalTest_mollifierTest (d := d) n q)
-    calc ∫ y, mollifierTest d n q y * ((a.1 y) j i - (b.1 y) j i) ∂volume
-        = ∫ y, ((a.1 y) j i * mollifierTest d n q y -
-            (b.1 y) j i * mollifierTest d n q y) ∂volume :=
+    calc ∫ y, mollifierTest d n q y * ((a.val y) j i - (b.val y) j i) ∂volume
+        = ∫ y, ((a.val y) j i * mollifierTest d n q y -
+            (b.val y) j i * mollifierTest d n q y) ∂volume :=
           integral_congr_ae (_root_.Filter.Eventually.of_forall fun y => by ring)
-      _ = (∫ y, (a.1 y) j i * mollifierTest d n q y ∂volume) -
-            ∫ y, (b.1 y) j i * mollifierTest d n q y ∂volume := integral_sub hia hib
+      _ = (∫ y, (a.val y) j i * mollifierTest d n q y ∂volume) -
+            ∫ y, (b.val y) j i * mollifierTest d n q y ∂volume := integral_sub hia hib
       _ = 0 := by rw [hmem, sub_self]
   have hall : ∀ᵐ x ∂volume, ∀ p : Fin d × Fin d,
-      (a.1 x) p.2 p.1 - (b.1 x) p.2 p.1 = 0 := (ae_all_iff).2 hentry
+      (a.val x) p.2 p.1 - (b.val x) p.2 p.1 = 0 := (ae_all_iff).2 hentry
   apply Subtype.ext
   refine AEEqFun.ext_iff.mpr ?_
   filter_upwards [hall] with x hx

@@ -797,7 +797,7 @@ theorem exists_relation_of_aeval_eq_zero (Q : Polynomial K)
       (Q.map (algebraMap K (PrincipalSubring K))) = 0 := by
     rw [Polynomial.aeval_map_algebraMap, ← hdiv]
     exact hQ
-  have hsr := Polynomial.scaleRoots_aeval_eq_zero_of_aeval_div_eq_zero hinj haeval C.2
+  have hsr := Polynomial.scaleRoots_aeval_eq_zero_of_aeval_div_eq_zero hinj haeval C.property
   have hmapped : algebraMap (PrincipalSubring K) (PrincipalSubringFractionField K)
       (Polynomial.eval B ((Q.map (algebraMap K (PrincipalSubring K))).scaleRoots
         (C : PrincipalSubring K))) = 0 := by

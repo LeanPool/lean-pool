@@ -212,11 +212,11 @@ def K : Set UltrafilterPlank := {p | p.val.1 = ∞}
 
 /-- `H` is closed in `UltrafilterPlank`. -/
 theorem isClosed_H : IsClosed H :=
-  isClosed_singleton.preimage (continuous_snd.comp continuous_subtype_val)
+  isClosed_singleton.preimage (continuous_snd.comp continuous_subtypeVal)
 
 /-- `K` is closed in `UltrafilterPlank`. -/
 theorem isClosed_K : IsClosed K :=
-  isClosed_singleton.preimage (continuous_fst.comp continuous_subtype_val)
+  isClosed_singleton.preimage (continuous_fst.comp continuous_subtypeVal)
 
 /-- `H` and `K` are disjoint. -/
 theorem disjoint_H_K : Disjoint H K :=
@@ -326,8 +326,8 @@ theorem exists_isClopen_subset {p : UltrafilterPlank} {U : Set UltrafilterPlank}
   obtain ⟨W₂, hW₂, hpW₂, hW₂B⟩ := UltrafilterNat.exists_isClopen_subset hBo hpB
   refine ⟨Subtype.val ⁻¹' (W₁ ×ˢ W₂), ?_, ⟨hpW₁, hpW₂⟩, ?_⟩
   · constructor
-    · exact (hW₁.1.prod hW₂.1).preimage continuous_subtype_val
-    · exact (hW₁.2.prod hW₂.2).preimage continuous_subtype_val
+    · exact (hW₁.1.prod hW₂.1).preimage continuous_subtypeVal
+    · exact (hW₁.2.prod hW₂.2).preimage continuous_subtypeVal
   · intro q hq
     exact hAB ⟨hW₁A hq.1, hW₂B hq.2⟩
 
@@ -341,8 +341,8 @@ def rightPiece (B : Set ℕ) : Set UltrafilterPlank :=
 
 /-- For `B ∈ freeU`, `leftPiece B` is clopen in `UltrafilterPlank`. -/
 theorem isClopen_leftPiece {B : Set ℕ} (hB : B ∈ freeU) : IsClopen (leftPiece B) :=
-  ⟨(UltrafilterNat.isClopen_opt hB).1.preimage (continuous_snd.comp continuous_subtype_val),
-    (UltrafilterNat.isClopen_opt hB).2.preimage (continuous_snd.comp continuous_subtype_val)⟩
+  ⟨(UltrafilterNat.isClopen_opt hB).1.preimage (continuous_snd.comp continuous_subtypeVal),
+    (UltrafilterNat.isClopen_opt hB).2.preimage (continuous_snd.comp continuous_subtypeVal)⟩
 
 /-- For `B ∈ freeU`, `rightPiece B` is clopen in `UltrafilterPlank`. -/
 theorem isClopen_rightPiece {B : Set ℕ} (hB : B ∈ freeU) : IsClopen (rightPiece B) :=
@@ -854,9 +854,9 @@ theorem isClopen_slice (n : ℕ) (a : Option OmegaOne) : IsClopen (slice n a) :=
   have hS_clopen : IsClopen S := by
     have h1 : IsClopen {p : UltrafilterPlank | p.val.2 = UltrafilterNat.ofNat n} :=
       ⟨(UltrafilterNat.isClopen_singleton_ofNat n).1.preimage
-          (continuous_snd.comp continuous_subtype_val),
+          (continuous_snd.comp continuous_subtypeVal),
         (UltrafilterNat.isClopen_singleton_ofNat n).2.preimage
-          (continuous_snd.comp continuous_subtype_val)⟩
+          (continuous_snd.comp continuous_subtypeVal)⟩
     cases a with
     | none =>
       have : S = {p : UltrafilterPlank | p.val.2 = UltrafilterNat.ofNat n} := by ext p; simp [S]
@@ -873,8 +873,8 @@ theorem isClopen_slice (n : ℕ) (a : Option OmegaOne) : IsClopen (slice n a) :=
         rw [this]
         exact isClosed_Ici
       have h2 : IsClopen {p : UltrafilterPlank | (b : WithTop OmegaOne) < e p.val.1} :=
-        ⟨hIoi.1.preimage (e.continuous.comp (continuous_fst.comp continuous_subtype_val)),
-          hIoi.2.preimage (e.continuous.comp (continuous_fst.comp continuous_subtype_val))⟩
+        ⟨hIoi.1.preimage (e.continuous.comp (continuous_fst.comp continuous_subtypeVal)),
+          hIoi.2.preimage (e.continuous.comp (continuous_fst.comp continuous_subtypeVal))⟩
       exact h1.inter h2
   have hpre (k : ℕ) : chart k ⁻¹' slice n a = if k = 0 then S else ∅ := by
     ext y
@@ -1134,7 +1134,7 @@ theorem isClosed_topPts (B : Set ℕ) : IsClosed (topPts B) := by
             have hnB : n ∉ B := fun h ↦ hp ⟨hpK, by simpa [hu] using h⟩
             refine ⟨{q : UltrafilterPlank | q.val.2 = UltrafilterNat.ofNat n}, ?_,
               (UltrafilterNat.isClopen_singleton_ofNat n).2.preimage
-                (continuous_snd.comp continuous_subtype_val), hu⟩
+                (continuous_snd.comp continuous_subtypeVal), hu⟩
             intro q hq ⟨_, hqB⟩
             change q.val.2 = UltrafilterNat.ofNat n at hq
             change (match q.val.2 with | .infty => False | .ofNat m => m ∈ B) at hqB
@@ -1306,7 +1306,7 @@ theorem tendsto_topPt_of_continuous {D : Set ℕ} (hD : D ∈ freeU)
   let subPlank := {p : UltrafilterPlank // ∀ n, p = UltrafilterPlank.mkNat ∞ n → n ∈ D}
   let g₀ : subPlank → {x : HalfCorkscrew // ∀ n, x = topPt n → n ∈ D} :=
     fun p ↦ ⟨chart 0 p.val, fun n hn ↦ p.property n (chart_injective 0 hn)⟩
-  have hg₀ : Continuous g₀ := ((continuous_chart 0).comp continuous_subtype_val).subtype_mk _
+  have hg₀ : Continuous g₀ := ((continuous_chart 0).comp continuous_subtypeVal).subtype_mk _
   obtain ⟨c₀, v₀, htop₀, htend₀⟩ :=
     UltrafilterPlank.exists_eventual_const_and_tendsto hD (hf.comp hg₀)
   let g (k : ℕ) (hk : 1 ≤ k) :
@@ -1326,7 +1326,7 @@ theorem tendsto_topPt_of_continuous {D : Set ℕ} (hD : D ∈ freeU)
         ∀ n, p = UltrafilterPlank.mkNat ∞ n → n ∈ (univ : Set ℕ)} →
         {x : HalfCorkscrew // ∀ n, x = topPt n → n ∈ D} :=
       fun p ↦ g k hk p.val
-    have hg' : Continuous g' := (hg k hk).comp continuous_subtype_val
+    have hg' : Continuous g' := (hg k hk).comp continuous_subtypeVal
     obtain ⟨ck, vk, h1, h2⟩ :=
       UltrafilterPlank.exists_eventual_const_and_tendsto Filter.univ_mem (hf.comp hg')
     refine ⟨ck, vk, h1, ?_⟩
@@ -1404,7 +1404,7 @@ theorem isClosed_colImage {k : ℕ} (hk : 1 ≤ k) (n : ℕ) : IsClosed (colImag
   refine ⟨fun m ↦ ?_, fun _ ↦ ⟨k + 2, fun m hm y hy ↦ ?_⟩⟩
   · have hclosed_row : IsClosed {p : UltrafilterPlank | p.val.2 = UltrafilterNat.ofNat n} :=
       (UltrafilterNat.isClopen_singleton_ofNat n).1.preimage
-        (continuous_snd.comp continuous_subtype_val)
+        (continuous_snd.comp continuous_subtypeVal)
     by_cases hmk : m = k
     · subst hmk
       have heq : chart m ⁻¹' colImage m n =

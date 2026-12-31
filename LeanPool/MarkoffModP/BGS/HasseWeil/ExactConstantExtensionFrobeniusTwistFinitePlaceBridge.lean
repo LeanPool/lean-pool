@@ -78,22 +78,22 @@ theorem rationalFinitePlace_fiber_card_eq_one_of_finrank_dvd_degree
     (hdegree : ∀ Q : FiniteExtensionFinitePlace K T,
       Module.finrank M T ∣ finiteExtensionPlaceDegree K T (.inl Q))
     (P : FiniteExtensionRationalFinitePlace K M) :
-    Fintype.card (FinitePlaceUnderFiber K M T P.1) = 1 := by
-  obtain ⟨Q, hQ⟩ := finitePlaceUnder_surjective K M T P.1
-  let Q₀ : FinitePlaceUnderFiber K M T P.1 := ⟨Q, hQ⟩
+    Fintype.card (FinitePlaceUnderFiber K M T P.val) = 1 := by
+  obtain ⟨Q, hQ⟩ := finitePlaceUnder_surjective K M T P.val
+  let Q₀ : FinitePlaceUnderFiber K M T P.val := ⟨Q, hQ⟩
   have hplaceDegree :=
     finiteExtensionPlaceDegree_inl_eq_mul_relativeInertiaDeg K M T Q
   have hrelative : finitePlaceRelativeInertiaDeg K M T Q =
       finiteExtensionPlaceDegree K T (.inl Q) := by
     rw [hQ] at hplaceDegree
-    simpa [P.2] using hplaceDegree.symm
+    simpa [P.property] using hplaceDegree.symm
   have hm_dvd_f : Module.finrank M T ∣
       finitePlaceRelativeInertiaDeg K M T Q := by
     rw [hrelative]
     exact hdegree Q
   have hfiber :=
     finitePlaceUnderFiber_card_mul_ramificationIdx_mul_inertiaDeg_eq_field_finrank
-      K M T P.1 Q₀
+      K M T P.val Q₀
   dsimp [Q₀] at hfiber
   have hf_dvd_m : finitePlaceRelativeInertiaDeg K M T Q ∣
       Module.finrank M T := by
@@ -103,7 +103,7 @@ theorem rationalFinitePlace_fiber_card_eq_one_of_finrank_dvd_degree
       Module.finrank M T := Nat.dvd_antisymm hf_dvd_m hm_dvd_f
   have hmpos : 0 < Module.finrank M T := Module.finrank_pos
   have hproduct :
-      Fintype.card (FinitePlaceUnderFiber K M T P.1) *
+      Fintype.card (FinitePlaceUnderFiber K M T P.val) *
           finitePlaceRelativeRamificationIdx K M T Q = 1 := by
     apply Nat.eq_of_mul_eq_mul_right hmpos
     simpa [Nat.mul_assoc, hf] using hfiber
@@ -118,17 +118,17 @@ theorem finitePlaceGalSmul_eq_self_over_rationalFinitePlace_of_finrank_dvd_degre
       Module.finrank M T ∣ finiteExtensionPlaceDegree K T (.inl Q))
     (P : FiniteExtensionRationalFinitePlace K M)
     (Q : FiniteExtensionFinitePlace K T)
-    (hQ : finitePlaceUnder K M T Q = P.1)
+    (hQ : finitePlaceUnder K M T Q = P.val)
     (sigma : T ≃ₐ[M] T) :
     finitePlaceGalSmul K M T sigma Q = Q := by
   let := finiteIntegralClosureGalAction K M T
-  let := finitePlaceUnderFiberGalAction K M T P.1
+  let := finitePlaceUnderFiberGalAction K M T P.val
   have hcard :=
     rationalFinitePlace_fiber_card_eq_one_of_finrank_dvd_degree
       K M T hdegree P
   obtain ⟨Q₀, hQ₀⟩ := Fintype.card_eq_one_iff.mp hcard
-  let x : FinitePlaceUnderFiber K M T P.1 := ⟨Q, hQ⟩
-  let y : FinitePlaceUnderFiber K M T P.1 :=
+  let x : FinitePlaceUnderFiber K M T P.val := ⟨Q, hQ⟩
+  let y : FinitePlaceUnderFiber K M T P.val :=
     ⟨finitePlaceGalSmul K M T sigma Q, by
       rw [finitePlaceUnder_finitePlaceGalSmul, hQ]⟩
   have hxy : x = y := (hQ₀ x).trans (hQ₀ y).symm
@@ -231,6 +231,7 @@ theorem exactConstantExtensionFrobeniusTwistOverFixedField_apply
   let : Field T := exactConstantExtensionField C N S hExact
   let : Algebra (RatFunc C) T :=
     exactConstantExtensionBaseAlgebra C (RatFunc C) N S
+  let : SMul (RatFunc C) T := Algebra.toSMul
   change
     (exactConstantExtensionFrobeniusTwist
       C (RatFunc C) N S g).toEquiv x =
@@ -284,7 +285,7 @@ theorem frobeniusTwistField_rationalFinitePlace_fiber_card_eq_one
         C (RatFunc C) N S hExact g
     ∀ P : FiniteExtensionRationalFinitePlace C F,
       Fintype.card (FinitePlaceUnderFiber C F
-        (ExactConstantExtension C N S) P.1) = 1 := by
+        (ExactConstantExtension C N S) P.val) = 1 := by
   classical
   let T := ExactConstantExtension C N S
   let : Field T := exactConstantExtensionField C N S hExact
@@ -372,7 +373,7 @@ theorem frobeniusTwistField_rationalFinitePlace_lift_fixed
         C (RatFunc C) N S hExact g
     ∀ (P : FiniteExtensionRationalFinitePlace C F)
       (Q : FiniteExtensionFinitePlace C (ExactConstantExtension C N S)),
-      finitePlaceUnder C F (ExactConstantExtension C N S) Q = P.1 →
+      finitePlaceUnder C F (ExactConstantExtension C N S) Q = P.val →
         finitePlaceGalSmul C F (ExactConstantExtension C N S)
           (exactConstantExtensionFrobeniusTwistOverFixedField
             C N S hExact g) Q = Q := by
@@ -432,7 +433,7 @@ variable (K M T : Type*) [Field K] [DecidableEq K]
 /-- A rational finite place together with a finite place above it. -/
 abbrev RationalFinitePlaceLift :=
   Σ P : FiniteExtensionRationalFinitePlace K M,
-    FinitePlaceUnderFiber K M T P.1
+    FinitePlaceUnderFiber K M T P.val
 
 /-- If the relative degree divides every top place degree, projection from
 rational finite-place lifts is an equivalence.  Equivalently, every rational
@@ -455,7 +456,7 @@ noncomputable def rationalFinitePlaceEquivLift
     exact Sigma.ext rfl <| heq_of_eq <|
       (hQ₀ Q).trans (hQ₀ Q').symm
   · intro P
-    obtain ⟨Q, hQ⟩ := finitePlaceUnder_surjective K M T P.1
+    obtain ⟨Q, hQ⟩ := finitePlaceUnder_surjective K M T P.val
     exact ⟨⟨P, Q, hQ⟩, rfl⟩
 
 /-- Every top lift of a rational finite place is fixed by every relative
@@ -464,9 +465,9 @@ theorem rationalFinitePlaceLift_fixed
     (hdegree : ∀ Q : FiniteExtensionFinitePlace K T,
       Module.finrank M T ∣ finiteExtensionPlaceDegree K T (.inl Q))
     (sigma : T ≃ₐ[M] T) (x : RationalFinitePlaceLift K M T) :
-    finitePlaceGalSmul K M T sigma x.2.1 = x.2.1 :=
+    finitePlaceGalSmul K M T sigma x.2.val = x.2.val :=
   finitePlaceGalSmul_eq_self_over_rationalFinitePlace_of_finrank_dvd_degree
-    K M T hdegree x.1 x.2.1 x.2.2 sigma
+    K M T hdegree x.1 x.2.val x.2.property sigma
 
 /-- Cardinal form of the rational-place/unique-lift correspondence. -/
 theorem natCard_rationalFinitePlaceLift_eq

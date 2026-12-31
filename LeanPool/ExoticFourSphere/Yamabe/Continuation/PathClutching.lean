@@ -36,16 +36,16 @@ private def chart0 (p : E →ₜ* G)
     {u : Set G} (s : C(u, E)) (hs : ∀ x, p (s x) = x) :
     ↥(p ⁻¹' u) ≃ₜ u × p.ker where
   toFun x :=
-    (⟨p x, x.2⟩, ⟨x.val / s ⟨p x, x.2⟩, by
+    (⟨p x, x.property⟩, ⟨x.val / s ⟨p x, x.property⟩, by
       change p _ = 1
       rw [map_div, hs]
       exact div_self' _⟩)
   invFun y := ⟨y.2.val * s y.1, by
-    have : p y.2 = 1 := y.2.2
+    have : p y.2 = 1 := y.2.property
     simp [this, hs]⟩
   left_inv _ := Subtype.ext (div_mul_cancel _ _)
   right_inv y := by
-    have : p y.2 = 1 := y.2.2
+    have : p y.2 = 1 := y.2.property
     simp [this, hs]
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
@@ -62,12 +62,12 @@ private theorem clutch (p : E →ₜ* G) (k : p.ker ≃ₜ F)
     (s : C(u, E)) (hs : ∀ x, p (s x) = x)
     (t : C(v, E)) (ht : ∀ x, p (t x) = x) :
     Clutched E F := by
-  let c := s ⟨b, b.2.1⟩ / t ⟨b, b.2.2⟩
+  let c := s ⟨b, b.property.1⟩ / t ⟨b, b.property.2⟩
   let r : C(v, E) := ⟨fun y => c * t y, by fun_prop⟩
   have hr (x) : p (r x) = x := by simp [r, c, hs, ht]
   let sw := s.comp (.inclusion (inter_subset_left (t := v)))
   have hsw (x) : p (sw x) = x := hs _
-  have hagree (x : ↥(u ∩ v)) (hx : x = b) : sw x = r ⟨x, x.2.2⟩ := by
+  have hagree (x : ↥(u ∩ v)) (hx : x = b) : sw x = r ⟨x, x.property.2⟩ := by
     subst x; exact (div_mul_cancel _ _).symm
   let U := chart p k s hs
   let V := chart p k r hr
@@ -87,12 +87,12 @@ private theorem clutched_trail [IsTopologicalGroup G]
   have j : Joined 1 b.val := by
     have aux (r : Set G) [ContractibleSpace r] (hone : 1 ∈ r) (hb : b.val ∈ r) :
         Joined (1 : G) b.val :=
-      (PathConnectedSpace.joined (⟨1, hone⟩ : r) ⟨b.val, hb⟩).map continuous_subtype_val
+      (PathConnectedSpace.joined (⟨1, hone⟩ : r) ⟨b.val, hb⟩).map continuous_subtypeVal
     rcases show (1 : G) ∈ u ∪ v from huv.ge (mem_univ _) with e|e
-    · exact aux u e b.2.1
-    · exact aux v e b.2.2
-  obtain ⟨s, hs⟩ := BasedPath.exists_section u b.val b.2.1 j
-  obtain ⟨t, ht⟩ := BasedPath.exists_section v b.val b.2.2 j
+    · exact aux u e b.property.1
+    · exact aux v e b.property.2
+  obtain ⟨s, hs⟩ := BasedPath.exists_section u b.val b.property.1 j
+  obtain ⟨t, ht⟩ := BasedPath.exists_section v b.val b.property.2 j
   exact clutch BasedPath.endpoint Loop.equivKer.symm.toHomeomorph u v hu hv huv hw b s hs t ht
 
 end

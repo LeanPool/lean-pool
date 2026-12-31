@@ -33,7 +33,7 @@ private theorem approximate {i : X → E} (hi : IsClosedEmbedding i) (f : C(X, S
       ∀ q : ℍ, dist 0 q < 1/2 → ∀ x, dist (F (i x) - q) (f x : ℍ) < 1 := by
   let : TietzeExtension.{u} ℍ := TietzeExtension.of_homeo
     (Module.finBasis ℝ ℍ).equivFun.toContinuousLinearEquiv.toHomeomorph
-  let f' : C(X, ℍ) := ⟨fun x => f x, continuous_subtype_val.comp f.continuous⟩
+  let f' : C(X, ℍ) := ⟨fun x => f x, continuous_subtypeVal.comp f.continuous⟩
   obtain ⟨g, hg⟩ := f'.exists_extension' hi
   obtain ⟨F, hF, hd, -⟩ := g.continuous.exists_contDiff_approx (ε := fun _ => 1/2)
     1 continuous_const (fun _ => by norm_num)
@@ -84,7 +84,7 @@ public theorem hopf (f : C(S, S)) :
     (show (0 : ℝ) < 1/2 by norm_num)
   have c : Continuous (fun x => F x - q) := hF.continuous.sub continuous_const
   obtain ⟨n, hn⟩ := power_regular c reg (fun x => RadiallyHomotopic.close (close _ hq x))
-  exact ⟨n, hn.of_close (c.comp continuous_subtype_val) _ (close _ hq)⟩
+  exact ⟨n, hn.of_close (c.comp continuous_subtypeVal) _ (close _ hq)⟩
 
 end Yamabe.Clutching.Hopf
 

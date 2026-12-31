@@ -83,7 +83,7 @@ lemma valueField_zero_le : valueField 0 ≤ valueField a := IntermediateField.gc
 
 /-- An element x of B_dR fixed by all of Γ' lies in B_dR^+ and in the field 𝒦₀
 (`Lift.KummerChart.valueField`). -/
-lemma mem_valueField_of_fixed (h : ∀ g : Γ', x = toGp g.1 • x) : x ∈ hodgeFil 0 ∧
+lemma mem_valueField_of_fixed (h : ∀ g : Γ', x = toGp g.val • x) : x ∈ hodgeFil 0 ∧
   x ∈ valueField 0 := (BdR.exists_sub_mem_of_smul_sub_mem _ ⊥ (sub_eq_zero.2 <| h · |>.symm)).rec
   fun _ e ↦ sub_eq_zero.1 e ▸ ⟨algebraMap_mem_hodgeFil_zero, IntermediateField.algebraMap_mem ..⟩
 
@@ -98,15 +98,17 @@ lemma sum_map_mem_of_valueField (f : _ →ₗ[k.S] k.S) {ι} [Fintype ι] (v r :
   choose d w hw using (instIsFractionRingSubtypeMemSubalgebraAdjoinAdjoin
     ..).exist_integer_multiples_of_finite _ (⟨_, hv ·⟩)
   choose q _ c e using fun l ↦ mem_span_image_iff_exists_fun _ (s := ⊤).1 (by simpa using
-    (adjoin_eq_span _ (.range ((algebraMap ..).1.coprod ((phiInvToBdR a).domRestrict _).1))).le (w
-    l).2)
-  obtain ⟨u, E⟩ := isChartOf.dvd_extendToBPlus _ (Sigma.uncurry c · |>.2) ⟨⟨fun x ↦
+    (adjoin_eq_span _
+    (.range ((algebraMap ..).toMonoidHom.coprod ((phiInvToBdR a).domRestrict _).toMonoidHom))).le (w
+    l).property)
+  obtain ⟨u, E⟩ := isChartOf.dvd_extendToBPlus _ (Sigma.uncurry c · |>.property) ⟨⟨fun x ↦
     («φ» ^ a)⁻¹ • f («φ» ^ a • x), by simp⟩, fun s
-    x ↦ by simpa [smul_def', inv_smul_eq_iff, Subtype.ext_iff] using f.2 ⟨_, by simp [phi_pow_smul,
+    x ↦ by simpa [smul_def', inv_smul_eq_iff, Subtype.ext_iff] using f.map_smul' ⟨_, by
+    simp [phi_pow_smul,
     ← k.coe_φ_pow]⟩ _⟩ fun ⟨l, ⟨b, s⟩, _⟩ ↦ b * Chart.ainfToBPlus ((«φ» ^ a)⁻¹ • s • r l)
   simp only [SetLike.coe_mem, k.extendToBPlus_mul, k.extendToBPlus_ainfToBPlus, LinearMap.coe_mk,
     AddHom.coe_mk, smul_inv_smul, LinearMap.map_smulₛₗ, RingHom.id_apply, smul_eq_mul,
-    MulMemClass.coe_mul, smul_mul', map_mul, smul_def' d.1, ne_eq,
+    MulMemClass.coe_mul, smul_mul', map_mul, smul_def' d.val, ne_eq,
     FaithfulSMul.algebraMap_eq_zero_iff, nonZeroDivisors.coe_ne_zero, not_false_eq_true,
     ← inv_mul_eq_iff_eq_mul₀, Subtype.ext_iff, IntermediateField.coe_inv,
     coe_algebraMap] at E hw
@@ -116,8 +118,9 @@ lemma sum_map_mem_of_valueField (f : _ →ₗ[k.S] k.S) {ι} [Fintype ι] (v r :
 /-- Let x in B_dR^+ lie in the field 𝒦_a (`Lift.KummerChart.valueField`) and g, t_1, …, t_m in Γ'.
 If φ^a(E) divides (g − 1)∑ t_l s for all s in S, then (g − 1)∑ t_l x lies in tB_dR^+. -/
 lemma smul_sub_mem_hodgeFil_of_valueField (g : galMonoid) {m} (t : Fin m → galMonoid) (hx :
-  x ∈ valueField a) (h : x ∈ hodgeFil 0) (hg : ∀ s : k.S, (k.frobE a).1 ∣ g • ∑ l, t l • s.1 - ∑ l,
-  t l • s.1) : g • ∑ l, t l • x - ∑ l, t l • x ∈ hodgeFil 1 :=
+  x ∈ valueField a) (h : x ∈ hodgeFil 0) (hg : ∀ s : k.S, (k.frobE a).val ∣ g • ∑ l,
+  t l • s.val - ∑ l,
+  t l • s.val) : g • ∑ l, t l • x - ∑ l, t l • x ∈ hodgeFil 1 :=
   (mem_hodgeFil.1 h).rec fun y E ↦ (y.exists_Ainf_approx 1).rec fun m ⟨r, e⟩ ↦
   (mul_mem_hodgeFil_iff_of_not_frobE_dvd (not_frobE_dvd_p a) m).1 (by
   have F := sum_mem (t := univ) fun l _ ↦ galMonoid_smul_mem_hodgeFil (t l)

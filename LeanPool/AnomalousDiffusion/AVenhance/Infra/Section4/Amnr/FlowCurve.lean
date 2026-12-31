@@ -19,14 +19,14 @@ namespace AVenhance.Infra.Section4
 open AVenhance.Infra.Flow
 
 /-- The actual time coordinate on a compact interval. -/
-def amnrTimeCurve (a b : ℝ) : C(Icc a b, ℝ) := ⟨Subtype.val, continuous_subtype_val⟩
+def amnrTimeCurve (a b : ℝ) : C(Icc a b, ℝ) := ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- The actual characterized flow trajectory, retaining its initial point. -/
 def amnrFlowCurve {b : ℝ → Vec 2 → Vec 2} {X : ℝ → Vec 2 → ℝ → Vec 2}
     (hX : AVenhance.IsFlow b X) (s a c : ℝ) (x : Vec 2) : C(Icc a c, Vec 2) :=
   ⟨fun t => X t x s,
     (continuous_iff_continuousAt.mpr (fun t => (hX.2 x s t).continuousAt)).comp
-        continuous_subtype_val⟩
+        continuous_subtypeVal⟩
 
 /-- Grönwall gives actual uniform continuity of the solution-curve family
 with respect to its initial point, before proving any flow derivatives. -/

@@ -81,13 +81,13 @@ theorem localSlope_constant_eq_ambient_gradient {μ : ProbabilityMeasure E}
           ∫⁻ x, (ENNReal.ofReal ‖gradient g x‖) ^ 2 ∂(μ : Measure E) ≤ 1 →
           evariance g (μ : Measure E) ≤
             (C : ENNReal) * ∫⁻ x, (ENNReal.ofReal ‖gradient g x‖) ^ 2 ∂(μ : Measure E)},
-        (C.1 : ENNReal) := by
+        (C.val : ENNReal) := by
   rw [← hμ.smoothTest_constant_eq_localSlope,
     Poincare.SmoothTest.constant_eq_localSlope_infimum μ m hac]
   have hiff := Poincare.LocalSlope.holds_iff_lintegral_gradient_le_one μ m hac
   apply le_antisymm
-  · exact le_iInf fun C ↦ iInf_le_of_le ⟨C.1, (hiff C.1).mpr C.2⟩ le_rfl
-  · exact le_iInf fun C ↦ iInf_le_of_le ⟨C.1, (hiff C.1).mp C.2⟩ le_rfl
+  · exact le_iInf fun C ↦ iInf_le_of_le ⟨C.val, (hiff C.val).mpr C.property⟩ le_rfl
+  · exact le_iInf fun C ↦ iInf_le_of_le ⟨C.val, (hiff C.val).mp C.property⟩ le_rfl
 
 end FunctionalInequalities.KLS.LogConcave
 
@@ -122,7 +122,7 @@ theorem Intrinsic.constant_eq_iInf_gradient_of_logConcave {μ : ProbabilityMeasu
               (C : ENNReal) * ∫⁻ x, (ENNReal.ofReal ‖gradient g x‖) ^ 2
                 ∂(Probability.intrinsicMeasure μ :
                   Measure (Probability.affineSupport μ).direction)},
-        (C.1 : ENNReal) := by
+        (C.val : ENNReal) := by
   obtain ⟨K₀⟩ : Nonempty (PositiveCompacts (Probability.affineSupport μ).direction) := inferInstance
   have hm : (Measure.addHaarMeasure K₀).IsAddHaarMeasure :=
     Measure.isAddHaarMeasure_addHaarMeasure K₀

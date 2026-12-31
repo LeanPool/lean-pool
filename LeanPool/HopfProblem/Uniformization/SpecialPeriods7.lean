@@ -345,7 +345,7 @@ private def SpecialPeriods.Triangle.triangleClosedInterior :
     TopologicalSpace.Opens TriangleClosedDomain :=
   ⟨{x | x.val ∈ RiemannBoundary.onePointDomain triangleInterior},
     (RiemannBoundary.isOpen_onePointDomain triangleInterior_isOpen).preimage
-      continuous_subtype_val⟩
+      continuous_subtypeVal⟩
 
 private theorem SpecialPeriods.Triangle.triangleClosedInterior_dense :
     Dense (triangleClosedInterior : Set TriangleClosedDomain) := by
@@ -369,7 +369,7 @@ private def SpecialPeriods.Triangle.triangleClosedInclusion (z : RiemannMapping.
 
 private theorem SpecialPeriods.Triangle.triangleClosedInclusion_continuous :
     Continuous triangleClosedInclusion :=
-  (OnePoint.continuous_coe.comp continuous_subtype_val).subtype_mk _
+  (OnePoint.continuous_coe.comp continuous_subtypeVal).subtype_mk _
 
 private theorem SpecialPeriods.Triangle.triangleClosedInclusion_mem_interior
     (z : RiemannMapping.triangleDomain) : triangleClosedInclusion z ∈ triangleClosedInterior :=
@@ -394,7 +394,7 @@ private def SpecialPeriods.Triangle.triangleClosedInteriorHomeomorph :
   continuous_toFun := triangleClosedInclusion_continuous.subtype_mk _
   continuous_invFun :=
     (RiemannBoundary.onePointDomainHomeomorph triangleInterior).symm.continuous.comp
-      ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _)
+      ((continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _)
 
 private def SpecialPeriods.Triangle.triangleClosedInteriorDiscHomeomorph :
     triangleClosedInterior ≃ₜ Metric.ball (0 : ℂ) 1 :=
@@ -1440,7 +1440,7 @@ private theorem RiemannMapping.im_mul_exp_real_mo1973_19358 (c : ℂ) (θ : ℝ)
 
 private theorem RiemannMapping.im_mul_exp_real_pow_mo1973_19359 (c : ℂ) (θ : ℝ) (n : ℕ) :
     (c * Complex.exp ((θ : ℂ) * Complex.I) ^ n).im = ‖c‖ * Real.sin (c.arg + (n : ℝ) * θ) := by
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   have h : (n : ℂ) * ((θ : ℂ) * Complex.I) = (((n : ℝ) * θ : ℝ) : ℂ) * Complex.I := by
     push_cast
     ring
@@ -2085,7 +2085,7 @@ private theorem RiemannBoundary.quarticRootRotation_ne_zero : quarticRootRotatio
 
 @[simp]
 private theorem RiemannBoundary.quarticRootRotation_pow_four : quarticRootRotation ^ 4 = -1 := by
-  rw [quarticRootRotation, ← Complex.exp_nat_mul]
+  rw [quarticRootRotation, ← Complex.exp_natCast_mul]
   norm_num only [Nat.cast_ofNat]
   have he : (4 : ℂ) * (((-Real.pi / 4 : ℝ) : ℂ) * Complex.I) = -(Real.pi * Complex.I) := by
     push_cast
@@ -2910,7 +2910,7 @@ private theorem
     RiemannBoundary.discCompactificationMap_coe {X : Type*} [TopologicalSpace X] {D : Set X}
     (hD : Dense D) (e : D ≃ₜ Metric.ball (0 : ℂ) 1) (z : D) :
     discCompactificationMap hD e z = (e z : ℂ) :=
-  hD.extend_eq (continuous_subtype_val.comp e.continuous) z
+  hD.extend_eq (continuous_subtypeVal.comp e.continuous) z
 
 private def RiemannBoundary.DiscBoundaryLimits {X : Type*} [TopologicalSpace X] {D : Set X}
     (e : D ≃ₜ Metric.ball (0 : ℂ) 1) : Prop :=
@@ -2928,7 +2928,7 @@ private theorem RiemannBoundary.discCompactificationMap_continuous {X : Type*} [
   by_cases hx : x ∈ D
   · refine ⟨(e ⟨x, hx⟩ : ℂ), ?_⟩
     rw [← hD.isDenseInducing_val.nhds_eq_comap ⟨x, hx⟩]
-    exact (continuous_subtype_val.comp e.continuous).continuousAt
+    exact (continuous_subtypeVal.comp e.continuous).continuousAt
   · obtain ⟨w, _, hw, _⟩ := hb x hx
     exact ⟨w, hw⟩
 
@@ -3030,8 +3030,8 @@ private def SpecialPeriods.Triangle.triangleClosedInteriorToOnePoint :
   invFun x := ⟨⟨x.val, subset_closure x.property⟩, x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
 
 private theorem SpecialPeriods.Triangle.triangleClosedInterior_comap_onePoint_filter
     (x : TriangleClosedDomain) :
@@ -4352,7 +4352,7 @@ private theorem TriangleUniformizationGluing.BoundaryMap.foldedFordMap_compact_p
     IsCompact (SpecialPeriods.Triangle.fordRegion ∩ D.foldedFordMap ⁻¹' K) := by
   have hhalf (L : Set ℂ) (hL : IsCompact L) :
     IsCompact (SpecialPeriods.Triangle.halfFordRegion ∩ D.toFun ⁻¹' L) := by
-    have hs := (hlocal.isCompact_preimage hL).image continuous_subtype_val
+    have hs := (hlocal.isCompact_preimage hL).image continuous_subtypeVal
     change
       IsCompact
         ((Subtype.val : SpecialPeriods.Triangle.halfFordRegion → ℍ) ''

@@ -208,7 +208,7 @@ theorem exists_pullback {J H : Drawing S} {φ : S' → S} (hS : IsSurface S)
       rw [hcap]
       exact hc
     exact (he.2.1 hz).2 hV.2
-  choose L u v u' v' hne hcap hL hu hv him hinj hmem using fun e : H.E => hedge e.1 e.2
+  choose L u v u' v' hne hcap hL hu hv him hinj hmem using fun e : H.E => hedge e.val e.property
   have hVf : (φ ⁻¹' H.V).Finite := by
     have : φ ⁻¹' H.V = ⋃ x ∈ H.V, φ ⁻¹' {x} := by
       ext z
@@ -219,13 +219,13 @@ theorem exists_pullback {J H : Drawing S} {φ : S' → S} (hS : IsSurface S)
     ext z
     constructor
     · rintro ⟨hz, hzV⟩
-      have h1 : φ z ∈ closure e.1 ∩ H.V := ⟨him e ▸ mem_image_of_mem φ hz, hzV⟩
+      have h1 : φ z ∈ closure e.val ∩ H.V := ⟨him e ▸ mem_image_of_mem φ hz, hzV⟩
       rw [hcap e] at h1
       rcases h1 with h1 | h1
       · exact .inl (hinj e hz (hL e).left_mem (h1.trans (hu e).symm))
       · exact .inr (hinj e hz (hL e).right_mem ((mem_singleton_iff.mp h1).trans (hv e).symm))
     · have hc : ∀ {w}, w ∈ ({u e, v e} : Set S) → w ∈ H.V := fun {w} hw =>
-        (show w ∈ closure e.1 ∩ H.V by rwa [hcap e]).2
+        (show w ∈ closure e.val ∩ H.V by rwa [hcap e]).2
       rintro (rfl | h)
       · exact ⟨(hL e).left_mem, show φ _ ∈ H.V by rw [hu e]; exact hc (.inl rfl)⟩
       · obtain rfl : z = v' e := h
@@ -238,10 +238,11 @@ theorem exists_pullback {J H : Drawing S} {φ : S' → S} (hS : IsSurface S)
     (univ : Set H.E)) finite_univ L u' v' (fun e _ => hL e) (fun e _ h => hne e
       (by rw [← hu e, h, hv e])) (fun e _ => hends e) (fun e _ f _ hef z hz => by
     by_contra hzV
-    have h1 : φ z ∈ closure e.1 := him e ▸ mem_image_of_mem φ hz.1
-    have h2 : φ z ∈ closure f.1 := him f ▸ mem_image_of_mem φ hz.2
-    exact hef (Subtype.ext (GM11.arcComponent_eq e.2 f.2 (hdiff e.1 e.2 _ h1 hzV)
-      (hdiff f.1 f.2 _ h2 hzV))))
+    have h1 : φ z ∈ closure e.val := him e ▸ mem_image_of_mem φ hz.1
+    have h2 : φ z ∈ closure f.val := him f ▸ mem_image_of_mem φ hz.2
+    exact hef (Subtype.ext (GM11.arcComponent_eq e.property f.property
+        (hdiff e.val e.property _ h1 hzV)
+      (hdiff f.val f.property _ h2 hzV))))
   have hUeq : H'.U = φ ⁻¹' H.U := by
     rw [hU']
     ext z
@@ -249,7 +250,7 @@ theorem exists_pullback {J H : Drawing S} {φ : S' → S} (hS : IsSurface S)
     · rintro (h | h)
       · exact H.V_subset_U h
       · obtain ⟨e, -, hz⟩ := mem_iUnion₂.mp h
-        exact H.closure_subset_U e.2 (him e ▸ mem_image_of_mem φ hz)
+        exact H.closure_subset_U e.property (him e ▸ mem_image_of_mem φ hz)
     · intro hz
       by_cases hzV : φ z ∈ H.V
       · exact .inl hzV
@@ -267,12 +268,12 @@ theorem exists_pullback {J H : Drawing S} {φ : S' → S} (hS : IsSurface S)
     have hcl : closure (L e \ {u' e, v' e}) = L e :=
       Subset.antisymm (closure_minimal sdiff_subset (hL e).isCompact.isClosed)
         (hL e).subset_closure_diff
-    refine ⟨e.1, e.2, ?_, by rw [hcl]; exact him e, by rw [hcl]; exact hinj e⟩
+    refine ⟨e.val, e.property, ?_, by rw [hcl]; exact him e, by rw [hcl]; exact hinj e⟩
     ext z
     constructor
     · rintro ⟨hz, hzn⟩
-      have h1 : φ z ∈ closure e.1 := him e ▸ mem_image_of_mem φ hz
-      refine hdiff e.1 e.2 _ h1 fun hzV => hzn ?_
+      have h1 : φ z ∈ closure e.val := him e ▸ mem_image_of_mem φ hz
+      refine hdiff e.val e.property _ h1 fun hzV => hzn ?_
       have : z ∈ L e ∩ φ ⁻¹' H.V := ⟨hz, hzV⟩
       rwa [hends e] at this
     · intro hz
@@ -280,7 +281,7 @@ theorem exists_pullback {J H : Drawing S} {φ : S' → S} (hS : IsSurface S)
       have : z ∈ L e ∩ φ ⁻¹' H.V := by
         rw [hends e]
         exact hzn
-      exact (e.2.2.1 hz).2 this.2
+      exact (e.property.2.1 hz).2 this.2
 
 /-- A prefix of a walk up to a vertex on it. -/
 theorem GraphWalk.exists_prefix_sublist {α β : Type*} {G : Graph α β} {u v x : α}

@@ -44,11 +44,11 @@ public lemma hall_branch (k : ℕ) (hk : 2 ≤ k) [Inhabited α] (E : Finset ι)
     (hdef : (E.filter (fun u => (L u).card = k - 1)).card ≤ k - 1) :
     ∃ g : ι → α, (∀ u ∈ E, g u ∈ L u) ∧ Set.InjOn g E := by
   classical
-  have hall : ∀ W : Finset E, W.card ≤ (W.biUnion (fun u => L u.1)).card := by
+  have hall : ∀ W : Finset E, W.card ≤ (W.biUnion (fun u => L u.val)).card := by
     intro W
-    set N := W.biUnion (fun u => L u.1) with hN
-    have h1 : ∑ u ∈ W, (L u.1).card = ∑ a ∈ N, (W.filter (fun u => a ∈ L u.1)).card := by
-      have hu : ∀ u ∈ W, (L u.1).card = ∑ a ∈ N, if a ∈ L u.1 then 1 else 0 := by
+    set N := W.biUnion (fun u => L u.val) with hN
+    have h1 : ∑ u ∈ W, (L u.val).card = ∑ a ∈ N, (W.filter (fun u => a ∈ L u.val)).card := by
+      have hu : ∀ u ∈ W, (L u.val).card = ∑ a ∈ N, if a ∈ L u.val then 1 else 0 := by
         intro u hu
         rw [← card_filter]
         congr 1
@@ -57,24 +57,24 @@ public lemma hall_branch (k : ℕ) (hk : 2 ≤ k) [Inhabited α] (E : Finset ι)
         exact ⟨fun ha => ⟨⟨u, hu, ha⟩, ha⟩, fun h => h.2⟩
       rw [sum_congr rfl hu, sum_comm]
       exact sum_congr rfl (fun a _ => (card_filter _ _).symm)
-    have h2 : ∑ a ∈ N, (W.filter (fun u => a ∈ L u.1)).card ≤ N.card * k := by
+    have h2 : ∑ a ∈ N, (W.filter (fun u => a ∈ L u.val)).card ≤ N.card * k := by
       rw [← smul_eq_mul]
       refine sum_le_card_nsmul _ _ _ (fun a _ => le_trans ?_ (hdeg a))
-      refine card_le_card_of_injOn (fun u => u.1) ?_ (Subtype.val_injective.injOn)
+      refine card_le_card_of_injOn (fun u => u.val) ?_ (Subtype.val_injective.injOn)
       intro u hu
-      exact mem_coe.mpr (mem_filter.mpr ⟨u.2, (mem_filter.mp (mem_coe.mp hu)).2⟩)
-    have h3 : W.card * k ≤ ∑ u ∈ W, (L u.1).card + (k - 1) := by
-      have h4 : ∀ u ∈ W, k ≤ (L u.1).card + (if (L u.1).card = k - 1 then 1 else 0) := by
+      exact mem_coe.mpr (mem_filter.mpr ⟨u.property, (mem_filter.mp (mem_coe.mp hu)).2⟩)
+    have h3 : W.card * k ≤ ∑ u ∈ W, (L u.val).card + (k - 1) := by
+      have h4 : ∀ u ∈ W, k ≤ (L u.val).card + (if (L u.val).card = k - 1 then 1 else 0) := by
         intro u _
-        have := hsize u.1 u.2
+        have := hsize u.val u.property
         split_ifs with h <;> omega
       have h5 := sum_le_sum h4
       rw [sum_const, smul_eq_mul, sum_add_distrib, ← card_filter] at h5
-      have h6 : (W.filter (fun u => (L u.1).card = k - 1)).card ≤ k - 1 := by
+      have h6 : (W.filter (fun u => (L u.val).card = k - 1)).card ≤ k - 1 := by
         refine le_trans ?_ hdef
-        refine card_le_card_of_injOn (fun u => u.1) ?_ (Subtype.val_injective.injOn)
+        refine card_le_card_of_injOn (fun u => u.val) ?_ (Subtype.val_injective.injOn)
         intro u hu
-        exact mem_coe.mpr (mem_filter.mpr ⟨u.2, (mem_filter.mp (mem_coe.mp hu)).2⟩)
+        exact mem_coe.mpr (mem_filter.mpr ⟨u.property, (mem_filter.mp (mem_coe.mp hu)).2⟩)
       omega
     by_contra hlt
     push Not at hlt
@@ -82,7 +82,7 @@ public lemma hall_branch (k : ℕ) (hk : 2 ≤ k) [Inhabited α] (E : Finset ι)
     have h8 : (N.card + 1) * k = N.card * k + k := by ring
     omega
   obtain ⟨f, hfinj, hf⟩ :=
-    (Finset.all_card_le_biUnion_card_iff_exists_injective (fun u : E => L u.1)).mp hall
+    (Finset.all_card_le_biUnion_card_iff_exists_injective (fun u : E => L u.val)).mp hall
   refine ⟨fun u => if h : u ∈ E then f ⟨u, h⟩ else default, ?_, ?_⟩
   · intro u hu
     simp only [hu, dite_true]
@@ -252,7 +252,7 @@ public lemma star (k d : ℕ) (hk : 2 ≤ k) (hd : 1 ≤ d) [Fintype α] [Inhabi
     by_cases h : a ∈ A
     · simpa [h] using ok_one hk
     · simpa [h] using ok_zero k
-  obtain ⟨u, hu⟩ := nonempty_iff_ne_empty.mpr hE
+  obtain ⟨u, hu⟩ := ne_empty_iff_nonempty.mp hE
   by_cases hAd : A.card < d
   · obtain ⟨b, hbL, hbA⟩ : ∃ b ∈ L u, b ∉ A :=
       exists_mem_notMem_of_card_lt_card (by have := hsize u hu; omega)

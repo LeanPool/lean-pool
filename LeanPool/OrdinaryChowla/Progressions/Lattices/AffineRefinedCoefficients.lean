@@ -33,7 +33,7 @@ theorem affine_refined_coefficient_mem {L ι : Type*} [AddCommGroup L] [Module �
     coefficients (G + positiveUnivariate (fun d => α d + ∑ j, x j • β j d))
         (Finsupp.single () (d.val + 1)) ∈
       ((fourRefinedRelation (C d) (D d) (K d)).map (LinearMap.proj 0)).baseChange ℝ := by
-  rw [map_add, Finsupp.add_apply, positiveUnivariate_coefficient]
+  rw [map_add, add_apply, positiveUnivariate_coefficient]
   apply Submodule.add_mem _ (hG d)
   apply Submodule.baseChange_mono ℝ (dependent_le_refined_firstProjection (C d) (D d) (K d))
   exact Submodule.add_mem _ (hα d)

@@ -225,7 +225,7 @@ theorem forcedLerayLimit_fiveThirds_bounds
       ((volume : Measure (Vec3 × ℝ)).restrict (lerayPressureLimitSlab T)) :=
     hJ3.comp_measurePreserving hmp
   have hJ103 : ∀ i, MemLp (fun z : ParabolicPoint => J z i) (ENNReal.ofReal (10 / 3 : ℝ)) μ :=
-    fun i => (hJi i).trans_lt hMJ
+    fun i => (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 ((hJi i).trans_lt hMJ)
   have hPm := (hR2 T hT).2.aestronglyMeasurable
   have hmeas : AEStronglyMeasurable (fun z : Vec3 × ℝ =>
       forcedRegPressure ρ a ha f hf ε (parabolicHomeomorph.symm z) -

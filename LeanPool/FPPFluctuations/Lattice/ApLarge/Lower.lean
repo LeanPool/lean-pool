@@ -835,6 +835,121 @@ private theorem apLower_end_mem (c : ApertureChart) (μ : PtNorm 1)
   have hwidth : 0 ≤ s / 2 := by positivity
   simpa only [ApertureChart.cell, Set.mem_ofPred_eq, hw, sub_self, abs_zero, and_self] using hwidth
 
+open scoped Classical in
+private theorem measure_aperture_lower_of_cuts_hcover (c : ApertureChart) (μ : PtNorm (1 : ℕ))
+    (b₀ C s ε D d : ℝ) (M k : ℕ) (hC : (0 : ℝ) < C) (hk : (4 : ℕ) ≤ k) (hs : (0 : ℝ) < s)
+    (hsk : s ≤ (1 : ℝ) / (↑k : ℝ) / (100 : ℝ)) (hε : (0 : ℝ) ≤ ε)
+    (hε₁ : (1 : ℝ) / c.length ≤ (1 : ℝ) / (↑k : ℝ) / (40 : ℝ))
+    (hε₂ : ((1 : ℝ) + |c.slope|) / c.width μ ≤ (1 : ℝ) / (↑k : ℝ) / (40 : ℝ))
+    (hbig : (30 : ℝ) + (21 : ℝ) * C * ((3 : ℝ) * (↑M : ℝ) + (6 : ℝ)) ^ (4 / 5 : ℝ) ≤ (↑M : ℝ) /
+        (10 : ℝ))
+    (hsmall : apertureLowerTailFactor C * (D + (↑(M * k) : ℝ) * ε) + (↑(M * k) : ℝ) * (C * s) ≤ d)
+    {u w : Vertex (1 : ℕ)} (hu : c.coords μ u = ((0 : ℝ), (0 : ℝ)))
+    (hw' : c.coords μ w = ((1 : ℝ), (0 : ℝ))) :
+    let h : ℝ := (1 : ℝ) / (↑k : ℝ)
+    let cap : ℕ := M * k
+    let T : ℝ := (3 : ℝ) * (↑M : ℝ) + (6 : ℝ)
+    let A : ℝ := apertureLowerTailFactor C
+    ∀ (_hA : (0 : ℝ) < apertureLowerTailFactor C) (_hkR : (0 : ℝ) < (↑k : ℝ)) (_hh : (0 : ℝ) < h)
+      (_hh₁ : h ≤ (1 / 4 : ℝ)),
+    let b : Bool → ℝ := fun (full : Bool) ↦ if full = true then c.secant μ else b₀
+    let I : Type := apLowerLists M k s
+    let m : I → ℕ := fun (i : I) ↦ (↑i.fst : ℕ)
+    let full : I → Bool := fun (i : I) ↦ i.snd.1
+    let z : (i : I) → Fin (m i + (1 : ℕ)) → ℝ × ℝ := fun (i : I) (j : Fin (m i + (1 : ℕ))) ↦
+        (↑(i.snd.2 j) : ℝ × ℝ)
+    let L : (i : I) → Fin (m i) → ℝ := fun (i : I) (j : Fin (m i)) ↦ apLowerStepBound (full i) C s
+        h ((z i j.succ).1 - (z i j.castSucc).1)
+    let B : (i : I) → Fin (m i) → Vertex (1 : ℕ) → Vertex (1 : ℕ) → ℝ := fun (i : I) (j : Fin (m
+        i)) (u w : Vertex (1 : ℕ)) ↦ c.linear μ (b (full i)) u w + c.Q * L i j
+    let r : I → ℝ := fun (i : I) ↦ (1 : ℝ) - (z i (Fin.last (m i))).1
+    let G : I → Set (Config (1 : ℕ)) := fun (i : I) ↦ {ω : Config (1 : ℕ) | ∃ (w : Fin (m i) →
+        Finset (Edge (1 : ℕ)) × ℝ), apLowerCertificate (fun (j : Fin (m i)) ↦ c.cell μ (z i
+        j.castSucc) s) (fun (j : Fin (m i)) ↦ c.cell μ (z i j.succ) s) (B i) w ∧ D ≤ ∑ j : Fin (m
+        i), apLowerLoss (c.Q * A) ε ω (w j)}
+    let R : I → Set (Config (1 : ℕ)) := fun (i : I) ↦ if full i = true then apLowerCheap c μ
+        (c.secant μ) s (z i (Fin.last (m i))) ((1 : ℝ), (0 : ℝ)) (apLowerRemainderBound ((21 : ℝ)
+        * C) T (r i)) else ∅
+    let E : I → Set (Config (1 : ℕ)) := fun (i : I) ↦ if apLowerGoodList h s cap (full i) (z i)
+        then G i ∪ R i else ∅
+    {ω : Config (1 : ℕ) | c.reduced μ (c.secant μ) u w (↑(passageTime ω u w) : ℝ) < -d} ⊆ ⋃ (i :
+        I), E i := by
+  intro h cap T A hA hkR hh hh₁ b I m full z L B r G R E ω hω
+  obtain ⟨p, hp, hcost⟩ := apLower_path_of_cheap c μ hω
+  obtain ⟨q, hq, cut, hm, hzero, hlast, hstop, hstep⟩ := exists_aperture_cuts μ c h h hh hh cap p
+  have hR : max 1 |c.slope| / c.width μ ≤ h := by
+    refine (div_le_div_of_nonneg_right ?_ (c.width_pos μ).le).trans (hε₂.trans (by linarith only
+      [hh]))
+    exact max_le (by linarith only [abs_nonneg c.slope]) (by linarith)
+  have hstep' (j : Fin q) := hstep j
+  let f (j : Fin (q + 1)) := c.coords μ (p.getVert (cut j))
+  have hf₀ : f 0 = (0, 0) := by simp [f, hzero, hu]
+  have hδ (j : Fin q) : |(f j.succ - f j.castSucc).1| ≤ 2 * h ∧ |(f j.succ - f j.castSucc).2| ≤
+    2 * h :=
+    ⟨(hstep' j).2.2.1.trans (by linarith only [hε₁, hh]), (hstep' j).2.2.2.trans (by linarith
+      only [hR])⟩
+  have hzGrid := apLower_range_grid hh hq hkR rfl f hf₀ hδ
+  let i : I := ⟨⟨q, Nat.lt_succ_of_le hq⟩, decide (cut (Fin.last q) < p.length),
+    fun j => ⟨apLowerCenter s (f j), apLower_center_grid hs (hzGrid j).1 (hzGrid j).2⟩⟩
+  have hcell (j : Fin (q + 1)) : p.getVert (cut j) ∈ c.cell μ (z i j) s := apLower_center_mem c μ
+    hs _
+  have hi : apLowerGoodList h s cap (full i) (z i) := by
+    refine ⟨by change apLowerCenter s (f 0) = _; simp [hf₀, apLowerCenter], ?_, ?_⟩
+    · intro hf
+      exact hstop.resolve_right (ne_of_lt (of_decide_eq_true hf))
+    · intro j
+      have hdist := apLower_cell_delta c μ (hcell j.castSucc) (hcell j.succ)
+      refine ⟨by linarith only [(apLower_abs_transfer hdist.1).1, (hδ j).1, hsk, hh],
+        by linarith only [(apLower_abs_transfer hdist.2).1, (hδ j).2, hsk, hh], fun hf => ?_⟩
+      have hlt : cut j.succ < p.length := (hm.monotone (Fin.le_last _)).trans_lt
+        (of_decide_eq_true hf)
+      exact ((hstep' j).2.1.resolve_left hlt.ne).imp
+        (fun h => h.trans (apLower_abs_transfer hdist.1).2)
+        (fun h => h.trans (apLower_abs_transfer hdist.2).2)
+  apply Set.mem_iUnion.mpr
+  refine ⟨i, ?_⟩
+  simp only [E, ite_eq_left hi]
+  by_cases hbad : ω ∈ R i
+  · exact Or.inr hbad
+  left
+  have hcost' : c.reduced μ (b (full i)) u w (walkCost ω p : ℝ) < -d := by
+    rw [apLower_reduced_eq, hu, hw']
+    simpa only [apLower_reduced_eq, hu, hw', Prod.fst_sub, Prod.snd_sub, sub_zero, mul_one,
+      mul_zero, add_zero] using hcost
+  apply apLower_list_loss c μ p hp ω cut hm hzero (z i) _ C s h A ε D d (full i)
+    hA hε hq hcell hcost'
+  let Rcost := c.reduced μ (b (full i)) (p.getVert (cut (Fin.last q))) w
+    (walkCost ω (p.drop (cut (Fin.last q))) : ℝ)
+  change A * (D + (cap : ℝ) * ε) - d ≤ (∑ j, L i j) + Rcost
+  by_cases hf : full i = true
+  · have hnot := hbad
+    simp only [R, hf, ite_true] at hnot
+    have hr : apLowerRemainderBound (21 * C) T (r i) ≤ Rcost := by
+      by_contra! hlt
+      apply hnot
+      refine ⟨_, hcell (Fin.last q), w, apLower_end_mem c μ hw' (by positivity), ?_⟩
+      have hp' := CurvatureVariance.Infra.FPP.passageTime_le_walkCost ω (p.drop (cut (Fin.last
+        q)))
+      have hle : c.reduced μ (b (full i)) _ w (passageTime ω _ w : ℝ) ≤ Rcost :=
+        div_le_div_of_nonneg_right (sub_le_sub_right (by exact_mod_cast hp') _) c.Q_pos.le
+      simpa only [b, hf, ite_true] using hle.trans_lt hlt
+    have hsum : (∑ j, L i j) = (M : ℝ) / 10 - 14 * (1 - r i) := by
+      simp only [L, apLowerStepBound, hf, ite_true, Finset.sum_sub_distrib, ← Finset.mul_sum,
+        apLower_telescope (fun j => (z i j).1), hi.1, sub_zero, Finset.sum_const,
+        Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, hi.2.1 hf, cap, Nat.cast_mul, h, r]
+      field_simp
+      ring
+    rw [hsum]
+    exact apLower_full_budget (Nat.cast_nonneg M) hC.le (Nat.cast_nonneg cap) hs.le hbig hsmall hr
+  · have hend : cut (Fin.last q) = p.length := hlast.antisymm
+      (le_of_not_gt (fun h => hf (decide_eq_true h)))
+    have hr : Rcost = 0 := apLower_empty_remainder c μ (b (full i)) p ω hend
+    rw [hr, add_zero]
+    simp only [L, apLowerStepBound, ite_eq_right hf, Finset.sum_const, Finset.card_univ,
+      Fintype.card_fin, nsmul_eq_mul]
+    have hq' : (q : ℝ) ≤ cap := by exact_mod_cast hq
+    linarith only [hsmall, mul_le_mul_of_nonneg_right hq' (mul_nonneg hC.le hs.le)]
+
 /-- Fixed-scale lower-deviation bound obtained by summing the BK estimates over the cut lists. -/
 theorem measure_aperture_lower_of_cuts {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
@@ -989,81 +1104,8 @@ theorem measure_aperture_lower_of_cuts {F : Measure ℝ≥0} [IsProbabilityMeasu
       exact (ENNReal.ofReal_add (by positivity) (by positivity)).symm
     · simp only [E, ite_eq_right hi, measure_empty, zero_le]
   have hcover : {ω | c.reduced μ (c.secant μ) u w (passageTime ω u w : ℝ) < -d} ⊆ ⋃ i, E i := by
-    intro ω hω
-    obtain ⟨p, hp, hcost⟩ := apLower_path_of_cheap c μ hω
-    obtain ⟨q, hq, cut, hm, hzero, hlast, hstop, hstep⟩ := exists_aperture_cuts μ c h h hh hh cap p
-    have hR : max 1 |c.slope| / c.width μ ≤ h := by
-      refine (div_le_div_of_nonneg_right ?_ (c.width_pos μ).le).trans (hε₂.trans (by linarith only
-        [hh]))
-      exact max_le (by linarith only [abs_nonneg c.slope]) (by linarith)
-    have hstep' (j : Fin q) := hstep j
-    let f (j : Fin (q + 1)) := c.coords μ (p.getVert (cut j))
-    have hf₀ : f 0 = (0, 0) := by simp [f, hzero, hu]
-    have hδ (j : Fin q) : |(f j.succ - f j.castSucc).1| ≤ 2 * h ∧ |(f j.succ - f j.castSucc).2| ≤
-      2 * h :=
-      ⟨(hstep' j).2.2.1.trans (by linarith only [hε₁, hh]), (hstep' j).2.2.2.trans (by linarith
-        only [hR])⟩
-    have hzGrid := apLower_range_grid hh hq hkR rfl f hf₀ hδ
-    let i : I := ⟨⟨q, Nat.lt_succ_of_le hq⟩, decide (cut (Fin.last q) < p.length),
-      fun j => ⟨apLowerCenter s (f j), apLower_center_grid hs (hzGrid j).1 (hzGrid j).2⟩⟩
-    have hcell (j : Fin (q + 1)) : p.getVert (cut j) ∈ c.cell μ (z i j) s := apLower_center_mem c μ
-      hs _
-    have hi : apLowerGoodList h s cap (full i) (z i) := by
-      refine ⟨by change apLowerCenter s (f 0) = _; simp [hf₀, apLowerCenter], ?_, ?_⟩
-      · intro hf
-        exact hstop.resolve_right (ne_of_lt (of_decide_eq_true hf))
-      · intro j
-        have hdist := apLower_cell_delta c μ (hcell j.castSucc) (hcell j.succ)
-        refine ⟨by linarith only [(apLower_abs_transfer hdist.1).1, (hδ j).1, hsk, hh],
-          by linarith only [(apLower_abs_transfer hdist.2).1, (hδ j).2, hsk, hh], fun hf => ?_⟩
-        have hlt : cut j.succ < p.length := (hm.monotone (Fin.le_last _)).trans_lt
-          (of_decide_eq_true hf)
-        exact ((hstep' j).2.1.resolve_left hlt.ne).imp
-          (fun h => h.trans (apLower_abs_transfer hdist.1).2)
-          (fun h => h.trans (apLower_abs_transfer hdist.2).2)
-    apply Set.mem_iUnion.mpr
-    refine ⟨i, ?_⟩
-    simp only [E, ite_eq_left hi]
-    by_cases hbad : ω ∈ R i
-    · exact Or.inr hbad
-    left
-    have hcost' : c.reduced μ (b (full i)) u w (walkCost ω p : ℝ) < -d := by
-      rw [apLower_reduced_eq, hu, hw']
-      simpa only [apLower_reduced_eq, hu, hw', Prod.fst_sub, Prod.snd_sub, sub_zero, mul_one,
-        mul_zero, add_zero] using hcost
-    apply apLower_list_loss c μ p hp ω cut hm hzero (z i) _ C s h A ε D d (full i)
-      hA hε hq hcell hcost'
-    let Rcost := c.reduced μ (b (full i)) (p.getVert (cut (Fin.last q))) w
-      (walkCost ω (p.drop (cut (Fin.last q))) : ℝ)
-    change A * (D + (cap : ℝ) * ε) - d ≤ (∑ j, L i j) + Rcost
-    by_cases hf : full i = true
-    · have hnot := hbad
-      simp only [R, hf, ite_true] at hnot
-      have hr : apLowerRemainderBound (21 * C) T (r i) ≤ Rcost := by
-        by_contra! hlt
-        apply hnot
-        refine ⟨_, hcell (Fin.last q), w, apLower_end_mem c μ hw' (by positivity), ?_⟩
-        have hp' := CurvatureVariance.Infra.FPP.passageTime_le_walkCost ω (p.drop (cut (Fin.last
-          q)))
-        have hle : c.reduced μ (b (full i)) _ w (passageTime ω _ w : ℝ) ≤ Rcost :=
-          div_le_div_of_nonneg_right (sub_le_sub_right (by exact_mod_cast hp') _) c.Q_pos.le
-        simpa only [b, hf, ite_true] using hle.trans_lt hlt
-      have hsum : (∑ j, L i j) = (M : ℝ) / 10 - 14 * (1 - r i) := by
-        simp only [L, apLowerStepBound, hf, ite_true, Finset.sum_sub_distrib, ← Finset.mul_sum,
-          apLower_telescope (fun j => (z i j).1), hi.1, sub_zero, Finset.sum_const,
-          Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, hi.2.1 hf, cap, Nat.cast_mul, h, r]
-        field_simp
-        ring
-      rw [hsum]
-      exact apLower_full_budget (Nat.cast_nonneg M) hC.le (Nat.cast_nonneg cap) hs.le hbig hsmall hr
-    · have hend : cut (Fin.last q) = p.length := hlast.antisymm
-        (le_of_not_gt (fun h => hf (decide_eq_true h)))
-      have hr : Rcost = 0 := apLower_empty_remainder c μ (b (full i)) p ω hend
-      rw [hr, add_zero]
-      simp only [L, apLowerStepBound, ite_eq_right hf, Finset.sum_const, Finset.card_univ,
-        Fintype.card_fin, nsmul_eq_mul]
-      have hq' : (q : ℝ) ≤ cap := by exact_mod_cast hq
-      linarith only [hsmall, mul_le_mul_of_nonneg_right hq' (mul_nonneg hC.le hs.le)]
+    exact measure_aperture_lower_of_cuts_hcover c μ b₀ C s ε D d M k hC hk hs hsk hε hε₁ hε₂ hbig
+      hsmall hu hw' hA hkR hh hh₁
   calc
     _ ≤ P (⋃ i, E i) := measure_mono hcover
     _ ≤ ∑' i, P (E i) := measure_iUnion_le _

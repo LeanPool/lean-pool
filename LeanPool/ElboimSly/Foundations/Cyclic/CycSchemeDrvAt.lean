@@ -58,19 +58,19 @@ theorem drvOff_of_gAt (h : GAt P (drule P jx X) k r ρ) (b : Bool) :
 theorem isDriven_gpth (h : GAt P (drule P jx X) k r ρ) :
     IsDriven β (CycRec.region β (Sum.inl ⟨k, P.ideal (drule P jx X) k⟩))
       (CycRec.ringSet β (Sum.inl ⟨k, P.ideal (drule P jx X) k⟩))
-      (gdat P (drule P jx X) k) (X (jx k (P.ideal (drule P jx X) k))).1
+      (gdat P (drule P jx X) k) (X (jx k (P.ideal (drule P jx X) k))).val
       (drvOffset jx (P.ideal (drule P jx X) k) (jx k (P.ideal (drule P jx X) k)))
-      (gpth P (drule P jx X) k).1 := by
+      (gpth P (drule P jx X) k).val := by
   have hf : ∀ i : Fin k, (P.ideal (drule P jx X) k i).len ≠ ⊤ := by
     intro i
     rw [P.ideal_apply]
-    exact (h.allFin i i.2).ne
+    exact (h.allFin i i.isLt).ne
   have hQ : {θ : AddCircle β | ∃ e : Edge d, ((gdat P (drule P jx X) k).copy, (e, θ)) ∈
       CycRec.ringSet β (Sum.inl ⟨k, P.ideal (drule P jx X) k⟩ : CycRec I d)}.Finite := by
     refine (finite_clock_ringSet (P.ideal (drule P jx X) k) hf).subset ?_
     rintro θ ⟨e, he⟩
     exact ⟨_, he, rfl⟩
-  exact drivenPath_spec (X (jx k (P.ideal (drule P jx X) k))).2 hQ
+  exact drivenPath_spec (X (jx k (P.ideal (drule P jx X) k))).property hQ
 
 end CycSchemeGen
 

@@ -38,23 +38,23 @@ theorem exists_process_directional_limits
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     ∃ E : Set WeightEnvironment, ∃ left right : Direction → Direction,
       MeasurableSet E ∧ weightLaw μ E = 1 ∧ E ⊆ P.event ∧
       (∀ ξ : Direction,
         gFace g ξ =
-          {ζ | (left ξ).1.1 ≤ ζ.1.1 ∧ ζ.1.1 ≤ (right ξ).1.1} ∧
-        (left ξ).1.1 ≤ ξ.1.1 ∧ ξ.1.1 ≤ (right ξ).1.1) ∧
+          {ζ | (left ξ).val.1 ≤ ζ.val.1 ∧ ζ.val.1 ≤ (right ξ).val.1} ∧
+        (left ξ).val.1 ≤ ξ.val.1 ∧ ξ.val.1 ≤ (right ξ).val.1) ∧
       (∀ ω ∈ E, ∀ (ξ : Direction) (plus : Bool) (x y : Lattice),
         Tendsto (fun ζ : Direction => busemannBranch P ζ plus ω x y)
           (nhdsWithin (right ξ)
-            {ζ : Direction | (right ξ).1.1 < ζ.1.1})
+            {ζ : Direction | (right ξ).val.1 < ζ.val.1})
           (𝓝 (P.plus (right ξ) ω x y)) ∧
         P.plus (right ξ) ω x y = P.plus ξ ω x y ∧
         Tendsto (fun ζ : Direction => busemannBranch P ζ plus ω x y)
           (nhdsWithin (left ξ)
-            {ζ : Direction | ζ.1.1 < (left ξ).1.1})
+            {ζ : Direction | ζ.val.1 < (left ξ).val.1})
           (𝓝 (P.minus (left ξ) ω x y)) ∧
         P.minus (left ξ) ω x y = P.minus ξ ω x y) := by
   classical
@@ -68,7 +68,7 @@ theorem exists_process_directional_limits
     ⟨hBranchAgreement, _hClass, _hMean, _hWithin, _hCross, hOneSidedLimits⟩
   obtain ⟨ι, hι, hLimitEvent⟩ :=
     GeodesicGeometry.exists_canonical_directional_limits_event
-      μ hμ hMoment g.1 hShape P.minusTiltField P.plusTiltField
+      μ hμ hMoment g.val hShape P.minusTiltField P.plusTiltField
       hBranchAgreement hOneSidedLimits
   obtain ⟨C, hCMeasurable, hCFull, hLeftLimit, hRightLimit⟩ := hLimitEvent
   -- The canonical direction index and the given index encode the same gradient.
@@ -76,7 +76,7 @@ theorem exists_process_directional_limits
     apply Subtype.ext
     calc
       (ι ξ supportRight).val =
-          (GeodesicGeometry.oneSidedSupportTilt μ g.1 hShape ξ supportRight).val :=
+          (GeodesicGeometry.oneSidedSupportTilt μ g.val hShape ξ supportRight).val :=
             hι ξ supportRight
       _ = directionTilt g ξ :=
         oneSidedSupportTilt_val_eq_directionTilt μ g hShape ξ supportRight

@@ -313,13 +313,14 @@ theorem sourceFlux_apply_eq_zero {D : ℕ} {edge : ConstituentEdges D h} {η ε 
     (hv : ∀ u, (∀ d, edge v u d = []) ∨ ∀ X z, Φ X z u = 0) (k : Fin 2) (X z : Vec 2) :
     sourceFlux edge η ε t Φ k X z v = 0 := by
   change ∑ u : ι, ∑ d : Finset.Icc 2 D, ((edge v u d).map fun γ =>
-    ∑ α : DerivativeWord2 (d.1 - 1), (γ.coeff α t X z k) • γ.map (dEpsWord η ε α Φ X z u)).sum = 0
+    ∑ α : DerivativeWord2 (d.val - 1), (γ.coeff α t X z k) • γ.map (dEpsWord η ε α Φ X z u)).sum = 0
   refine Finset.sum_eq_zero fun u _ => Finset.sum_eq_zero fun d _ => ?_
   rcases hv u with he | hz
   · rw [he d, List.map_nil, List.sum_nil]
   · refine List.sum_eq_zero fun x hx => ?_
     obtain ⟨γ, -, rfl⟩ := List.mem_map.1 hx
-    change ∑ α : DerivativeWord2 (d.1 - 1), (γ.coeff α t X z k) • γ.map (dEpsWord η ε α Φ X z u) = 0
+    change ∑ α : DerivativeWord2 (d.val - 1),
+      (γ.coeff α t X z k) • γ.map (dEpsWord η ε α Φ X z u) = 0
     refine Finset.sum_eq_zero fun α _ => ?_
     rw [dEpsWord_apply_eq_zero hz α X z, map_zero, smul_zero]
 

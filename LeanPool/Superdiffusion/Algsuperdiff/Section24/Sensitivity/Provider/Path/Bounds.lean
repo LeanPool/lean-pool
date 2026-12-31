@@ -55,41 +55,41 @@ suprema of all entries.  This is the same quantity that the frozen
 perturbation estimates can be proved without touching the frozen file. -/
 def lInfEntryBound {U : Domain d} (h : LInfMatrixFieldOn U) : ℝ :=
   ∑ i : Fin d, ∑ j : Fin d,
-    (eLpNorm (fun x : Vec d => h.1 x i j) ∞
+    (eLpNorm (fun x : Vec d => h.val x i j) ∞
       (volumeMeasureOn (U : Set (Vec d)))).toReal
 
 /-- Every entry of an `L∞` matrix field is a.e. bounded by its entry bound. -/
 theorem ae_abs_apply_le_lInfEntryBound {U : Domain d} (h : LInfMatrixFieldOn U)
     (i j : Fin d) :
     ∀ᵐ x ∂ volumeMeasureOn (U : Set (Vec d)),
-      |h.1 x i j| ≤ lInfEntryBound h := by
-  set E : ℝ≥0∞ := eLpNorm (fun x : Vec d => h.1 x i j) ∞
+      |h.val x i j| ≤ lInfEntryBound h := by
+  set E : ℝ≥0∞ := eLpNorm (fun x : Vec d => h.val x i j) ∞
     (volumeMeasureOn (U : Set (Vec d))) with hEdef
-  have hE : E ≠ ∞ := (h.2 i j).eLpNorm_ne_top
-  have hae : ∀ᵐ x ∂ volumeMeasureOn (U : Set (Vec d)), ‖h.1 x i j‖ₑ ≤ E := by
-    simpa only [hEdef, eLpNorm_exponent_top (h.2 i j).aestronglyMeasurable] using!
-      (ae_le_eLpNormEssSup (f := fun x : Vec d => h.1 x i j)
+  have hE : E ≠ ∞ := (h.property i j).eLpNorm_ne_top
+  have hae : ∀ᵐ x ∂ volumeMeasureOn (U : Set (Vec d)), ‖h.val x i j‖ₑ ≤ E := by
+    simpa only [hEdef, eLpNorm_exponent_top (h.property i j).aestronglyMeasurable] using!
+      (ae_le_eLpNormEssSup (f := fun x : Vec d => h.val x i j)
         (μ := volumeMeasureOn (U : Set (Vec d))))
   filter_upwards [hae] with x hx
-  have hx' : |h.1 x i j| ≤ E.toReal := by
-    have hxE : (↑‖h.1 x i j‖₊ : ℝ≥0∞) ≤ E := by
+  have hx' : |h.val x i j| ≤ E.toReal := by
+    have hxE : (↑‖h.val x i j‖₊ : ℝ≥0∞) ≤ E := by
       simpa only [eNorm_eq_nnNorm] using hx
     have htoReal := (ENNReal.toReal_le_toReal ENNReal.coe_ne_top hE).2 hxE
     simpa only [ENNReal.coe_toReal, Real.norm_eq_abs] using! htoReal
   refine hx'.trans ?_
   calc
     E.toReal ≤ ∑ j : Fin d,
-        (eLpNorm (fun x : Vec d => h.1 x i j) ∞
+        (eLpNorm (fun x : Vec d => h.val x i j) ∞
           (volumeMeasureOn (U : Set (Vec d)))).toReal := by
           rw [hEdef]
           exact Finset.single_le_sum (s := Finset.univ)
-            (f := fun j : Fin d => (eLpNorm (fun x : Vec d => h.1 x i j) ∞
+            (f := fun j : Fin d => (eLpNorm (fun x : Vec d => h.val x i j) ∞
               (volumeMeasureOn (U : Set (Vec d)))).toReal)
             (fun _ _ => ENNReal.toReal_nonneg) (Finset.mem_univ j)
     _ ≤ lInfEntryBound h :=
         Finset.single_le_sum (s := Finset.univ)
           (f := fun i : Fin d => ∑ j : Fin d,
-            (eLpNorm (fun x : Vec d => h.1 x i j) ∞
+            (eLpNorm (fun x : Vec d => h.val x i j) ∞
               (volumeMeasureOn (U : Set (Vec d)))).toReal)
           (fun _ _ => Finset.sum_nonneg fun _ _ => ENNReal.toReal_nonneg)
           (Finset.mem_univ i)
@@ -98,7 +98,7 @@ theorem ae_abs_apply_le_lInfEntryBound {U : Domain d} (h : LInfMatrixFieldOn U)
 theorem ae_forall_abs_apply_le_lInfEntryBound {U : Domain d}
     (h : LInfMatrixFieldOn U) :
     ∀ᵐ x ∂ volumeMeasureOn (U : Set (Vec d)),
-      ∀ i j : Fin d, |h.1 x i j| ≤ lInfEntryBound h :=
+      ∀ i j : Fin d, |h.val x i j| ≤ lInfEntryBound h :=
   ae_all_iff.2 fun i => ae_all_iff.2 fun j => ae_abs_apply_le_lInfEntryBound h i j
 
 /-! ## The Frobenius operator bound -/

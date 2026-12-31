@@ -74,7 +74,7 @@ theorem annKernel0C_sub_abs_le (N : ℕ) :
     rw [Real.dist_eq, dist_eq_norm, add_sub_cancel_left] at h1
     have h2 := kinc_norm_le_parabolicNorm hk
     calc |annKernel0C N (w + k) - annKernel0C N w| ≤ K * ‖k‖ := h1
-      _ ≤ K * parabolicNorm k := mul_le_mul_of_nonneg_left h2 K.2
+      _ ≤ K * parabolicNorm k := mul_le_mul_of_nonneg_left h2 K.val_nonneg
       _ ≤ max (K : ℝ) (2 * B) * parabolicNorm k :=
         mul_le_mul_of_nonneg_right (le_max_left _ _) hk0
   · have hk1 : 1 ≤ parabolicNorm k := (not_le.1 hk).le

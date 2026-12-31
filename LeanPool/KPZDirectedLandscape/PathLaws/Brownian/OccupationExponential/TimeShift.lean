@@ -28,33 +28,34 @@ theorem brownian_shift_interval
     {B : Iic T → Ω → EuclideanSpace ℝ ι} {P : Measure Ω}
     (hB : IsBrownianVectorOn ℱ a T B P) (s t : Iic T) (hst : s ≤ t) :
     ∃ F : Filtration ℝ≥0 mΩ,
-      (∀ r, F r = ℱ (s.1 + r)) ∧
-      IsBrownianVectorOn F a (t.1 - s.1)
+      (∀ r, F r = ℱ (s.val + r)) ∧
+      IsBrownianVectorOn F a (t.val - s.val)
         (fun u ω => B (intervalTime s t hst u) ω - B s ω) P := by
   let F : Filtration ℝ≥0 mΩ :=
-    ⟨fun r => ℱ (s.1 + r), fun _ _ h => ℱ.mono (add_le_add (le_refl s.1) h), fun r => ℱ.le _⟩
-  have hz : intervalTime s t hst ⟨0, Set.mem_Iic.mpr (show (0 : ℝ≥0) ≤ t.1 - s.1 from bot_le)⟩ = s
+    ⟨fun r => ℱ (s.val + r), fun _ _ h => ℱ.mono (add_le_add (le_refl s.val) h), fun r => ℱ.le _⟩
+  have hz : intervalTime s t hst ⟨0, Set.mem_Iic.mpr (show (0 : ℝ≥0) ≤ t.val - s.val from bot_le)⟩ =
+      s
     := by
     apply Subtype.ext
     exact add_zero _
   have hc : Continuous (intervalTime s t hst) :=
-    (continuous_const.add continuous_subtype_val).subtype_mk _
+    (continuous_const.add continuous_subtypeVal).subtype_mk _
   refine ⟨F, fun _ => rfl, hB.probability, hB.posSemidef, ?_, ?_, ?_, ?_, ?_⟩
   · exact Filter.Eventually.of_forall fun ω => by rw [hz, sub_self]
   · intro u
     exact (hB.adapted (intervalTime s t hst u)).sub
-      ((hB.adapted s).mono (ℱ.mono (le_add_of_nonneg_right u.1.2)) le_rfl)
+      ((hB.adapted s).mono (ℱ.mono (le_add_of_nonneg_right u.val.val_nonneg)) le_rfl)
   · filter_upwards [hB.continuous] with ω hω
     exact (hω.comp hc).sub continuous_const
   · intro u v huv
-    have huv' : intervalTime s t hst u ≤ intervalTime s t hst v := add_le_add (le_refl s.1) huv
+    have huv' : intervalTime s t hst u ≤ intervalTime s t hst v := add_le_add (le_refl s.val) huv
     have hinc : (fun ω => (B (intervalTime s t hst v) ω - B s ω) -
         (B (intervalTime s t hst u) ω - B s ω)) =
         (fun ω => B (intervalTime s t hst v) ω - B (intervalTime s t hst u) ω) := by
       funext ω
       abel
-    have hd : (((intervalTime s t hst v).1 : ℝ) - ((intervalTime s t hst u).1 : ℝ)) =
-        ((v.1 : ℝ) - (u.1 : ℝ)) := by
+    have hd : (((intervalTime s t hst v).val : ℝ) - ((intervalTime s t hst u).val : ℝ)) =
+        ((v.val : ℝ) - (u.val : ℝ)) := by
       simp only [intervalTime, NNReal.coe_add]
       ring
     rw [hinc]
@@ -68,32 +69,33 @@ theorem brownian_shift_interval
       funext ω
       abel
     rw [hinc]
-    exact hB.indep_past _ _ (add_le_add (le_refl s.1) huv)
+    exact hB.indep_past _ _ (add_le_add (le_refl s.val) huv)
 
 /-- Occupation on an initial interval splits into the earlier initial
 interval and the intervening block. Singleton endpoints have zero time
 measure. This is additivity in the block iteration of [BI-4.2]. -/
 theorem lintegral_prefix_add_interval {T : ℝ≥0} (f : Iic T → ℝ≥0∞)
     (s t : Iic T) (hst : s ≤ t) :
-    (∫⁻ u, f (prefixTime t u) ∂occupationTimeMeasure t.1) =
-      (∫⁻ u, f (prefixTime s u) ∂occupationTimeMeasure s.1) +
-      (∫⁻ u, f (intervalTime s t hst u) ∂occupationTimeMeasure (t.1 - s.1)) := by
+    (∫⁻ u, f (prefixTime t u) ∂occupationTimeMeasure t.val) =
+      (∫⁻ u, f (prefixTime s u) ∂occupationTimeMeasure s.val) +
+      (∫⁻ u, f (intervalTime s t hst u) ∂occupationTimeMeasure (t.val - s.val)) := by
   let μ := occupationTimeMeasure T
-  have hp (r : Iic T) : (∫⁻ u, f (prefixTime r u) ∂occupationTimeMeasure r.1) = ∫⁻ u in Iic r,
+  have hp (r : Iic T) : (∫⁻ u, f (prefixTime r u) ∂occupationTimeMeasure r.val) = ∫⁻ u in Iic r,
     f u ∂μ := by
-    have hc : Continuous (prefixTime r) := continuous_subtype_val.subtype_mk _
-    have he := (hc.isClosedEmbedding (fun u v h => Subtype.ext (congrArg (fun w : Iic T => w.1)
+    have hc : Continuous (prefixTime r) := continuous_subtypeVal.subtype_mk _
+    have he := (hc.isClosedEmbedding (fun u v h => Subtype.ext (congrArg (fun w : Iic T => w.val)
       h))).measurableEmbedding
-    exact (show MeasurePreserving (prefixTime r) (occupationTimeMeasure r.1) (μ.restrict (Iic r))
+    exact (show MeasurePreserving (prefixTime r) (occupationTimeMeasure r.val) (μ.restrict (Iic r))
       from
       ⟨hc.measurable, map_time_prefix r⟩).lintegral_comp_emb he f
-  have hb : (∫⁻ u, f (intervalTime s t hst u) ∂occupationTimeMeasure (t.1 - s.1)) = ∫⁻ u in Icc s t,
+  have hb : (∫⁻ u, f (intervalTime s t hst u) ∂occupationTimeMeasure (t.val - s.val)) =
+      ∫⁻ u in Icc s t,
     f u ∂μ := by
     have hc : Continuous (intervalTime s t hst) := (continuous_const.add
-      continuous_subtype_val).subtype_mk _
+      continuous_subtypeVal).subtype_mk _
     have he := (hc.isClosedEmbedding (fun u v h =>
       Subtype.ext (add_left_cancel (congrArg Subtype.val h)))).measurableEmbedding
-    exact (show MeasurePreserving (intervalTime s t hst) (occupationTimeMeasure (t.1 - s.1))
+    exact (show MeasurePreserving (intervalTime s t hst) (occupationTimeMeasure (t.val - s.val))
       (μ.restrict (Icc s t)) from ⟨hc.measurable, map_time_interval s t hst⟩).lintegral_comp_emb he
         f
   have hne : ∀ᵐ u ∂μ, u ≠ s := ae_iff.mpr (by simp)

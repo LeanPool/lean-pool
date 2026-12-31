@@ -64,7 +64,7 @@ theorem IsFellerKernelSemigroup.resolvent_apply_apply (μ : Semigroup.PositiveSh
   rw [← c0EvalCLM_apply x (hP.c0Semigroup.resolvent μ f),
     Semigroup.StronglyContinuousContractionSemigroup.resolvent_apply,
     ← ContinuousLinearMap.integral_comp_comm _
-      (hP.c0Semigroup.integrableOn_laplaceIntegrand μ.2 f)]
+      (hP.c0Semigroup.integrableOn_laplaceIntegrand μ.property f)]
   refine setIntegral_congr_fun measurableSet_Ioi fun t _ ↦ ?_
   simp only [Semigroup.StronglyContinuousContractionSemigroup.laplaceIntegrand_apply, map_smul,
     c0EvalCLM_apply, smul_eq_mul, IsFellerKernelSemigroup.c0Semigroup_apply_apply]
@@ -108,7 +108,7 @@ theorem IsFellerKernelSemigroup.kernelResolvent_ofReal_eq_resolvent
   have houter : IntegrableOn (fun t : ℝ ↦
       Real.exp (-(μ : ℝ) * t) * kernelIntegral (P (Real.toNNReal t)) f x) (Ioi 0) := by
     have hint := (c0EvalCLM x).integrable_comp
-      (hP.c0Semigroup.integrableOn_laplaceIntegrand μ.2 f)
+      (hP.c0Semigroup.integrableOn_laplaceIntegrand μ.property f)
     simpa only [Function.comp_apply,
       Semigroup.StronglyContinuousContractionSemigroup.laplaceIntegrand_apply,
       map_smul, c0EvalCLM_apply, smul_eq_mul,

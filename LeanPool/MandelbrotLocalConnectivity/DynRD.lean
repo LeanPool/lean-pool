@@ -41,7 +41,7 @@ lemma slit {q : ℂ} (h : ‖q - 1‖ < 1) : q ∈ slitPlane := by
   linarith [(abs_lt.1 h1).1]
 
 lemma rt_sq {q : ℂ} (h : ‖q - 1‖ < 1) : rt q ^ 2 = q := by
-  rw [rt, ← exp_nat_mul, Nat.cast_ofNat, mul_div_cancel₀ _ (two_ne_zero' ℂ),
+  rw [rt, ← exp_natCast_mul, Nat.cast_ofNat, mul_div_cancel₀ _ (two_ne_zero' ℂ),
     exp_log (slitPlane_ne_zero (slit h))]
 
 lemma rt_near {q : ℂ} (h : ‖q - 1‖ < 1) : ‖rt q - 1‖ ≤ ‖q - 1‖ :=

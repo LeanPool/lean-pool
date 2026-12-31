@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Group.End
 public import Mathlib.Logic.Equiv.Fin.Rotate
-import Mathlib.Data.Finset.Attr
 import Mathlib.Data.Sym.Sym2.Init
 import Mathlib.Tactic.NormNum.GCD
 

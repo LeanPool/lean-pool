@@ -119,10 +119,10 @@ lemma exists_nondecaying_overlap_exact_of_eventuallyProportional
     exact hnot
   have hScalar : ∀ c : {j : Fin P.basisCount // j ∉ T},
       ∃ k : Fin Q.basisCount, ∃ α : ℕ → ℂ, ∀ N : ℕ,
-        mpvState (α := Fin d) (P.basis c.1) N =
+        mpvState (α := Fin d) (P.basis c.val) N =
           α N • mpvState (α := Fin d) (Q.basis k) N := by
     intro c
-    obtain ⟨k, hk⟩ := hNotT_nondecay c.1 c.2
+    obtain ⟨k, hk⟩ := hNotT_nondecay c.val c.property
     obtain ⟨α, hα⟩ := exists_state_scalar_of_nondecaying_overlap hP hQ hk
     exact ⟨k, α, hα⟩
   choose kOf αOf hStateOf using hScalar
@@ -132,7 +132,7 @@ lemma exists_nondecaying_overlap_exact_of_eventuallyProportional
       LinearIndependent ℂ
         (Sum.elim
           (fun j : {j : Fin P.basisCount // j ∈ T} =>
-            mpvState (α := Fin d) (P.basis j.1) N)
+            mpvState (α := Fin d) (P.basis j.val) N)
           (fun k : Fin Q.basisCount =>
             mpvState (α := Fin d) (Q.basis k) N)) :=
     restricted_combined_family_eventually_li hP hQ T hTQ

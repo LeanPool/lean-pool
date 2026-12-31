@@ -81,7 +81,7 @@ example {ι : Type*} [Fintype ι] (f : ι → ℝ → ℝ) (x : ι → ℝ) :
 
 example {E : Type*} {n : ℕ} (j : Fin n) (z : E × (Fin n → ℝ)) :
     coordinateComplement j z =
-      (z.1, fun i : {i : Fin n // i ≠ j} => z.2 i.1) := rfl
+      (z.1, fun i : {i : Fin n // i ≠ j} => z.2 i.val) := rfl
 
 
 /-- Smooth compact cutoffs between compact and open sets, used in the

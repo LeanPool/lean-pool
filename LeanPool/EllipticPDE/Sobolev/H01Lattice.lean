@@ -382,8 +382,8 @@ theorem weak_maximum_principle_H01 (hd : 0 < d) (hΩopen : IsOpen Ω)
     (hsub : ∀ V : H01 Ω, (∀ᵐ x ∂(volume.restrict Ω), 0 ≤ ((V : H1amb Ω) 0 x : ℝ)) →
       Op.fullBilin Ω U V ≤ 0) :
     ∀ᵐ x ∂(volume.restrict Ω), ((U : H1amb Ω) 0 x : ℝ) ≤ 0 := by
-  obtain ⟨W, hW, hW0, -⟩ := exists_mem_H01_posPart_sub_const hΩopen U.2 (le_refl (0 : ℝ))
-  refine weak_maximum_principle hd hΩopen hΩb Op hb hc (H01_le_W12 Ω U.2) (fun V hV => ?_)
+  obtain ⟨W, hW, hW0, -⟩ := exists_mem_H01_posPart_sub_const hΩopen U.property (le_refl (0 : ℝ))
+  refine weak_maximum_principle hd hΩopen hΩb Op hb hc (H01_le_W12 Ω U.property) (fun V hV => ?_)
     (le_refl (0 : ℝ))
     ⟨⟨W, hW⟩, ?_⟩
   · have := hsub V hV
@@ -416,7 +416,7 @@ theorem eq_zero_of_weakSolution_H01 (hd : 0 < d) (hΩopen : IsOpen Ω)
     apply Lp.ext
     exact h0.trans (Lp.coeFn_zero _ _ _).symm
   -- the gradient coordinates vanish by uniqueness of the weak gradient
-  have hwg := hasWeakGradOn_of_mem_W12 (H01_le_W12 Ω U.2)
+  have hwg := hasWeakGradOn_of_mem_W12 (H01_le_W12 Ω U.property)
   have hwg0 : HasWeakGradOn Ω (fun x => ((U : H1amb Ω) 0 x : ℝ)) fun _ _ => (0 : ℝ) :=
     hasWeakGradOn_zero.congr_ae (by
       filter_upwards [h0] with x hx

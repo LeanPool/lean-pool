@@ -61,14 +61,14 @@ theorem infra_78s_er_local {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   have hμ0 : ℵ₀ ≤ μ := W.eligible_infinite μ hμ
   have hμκ : μ < κ := hμρ.trans ((Order.lt_succ_of_not_isMax (not_isMax ρ)).trans hρκ)
   have hlt : ∀ a b : (Order.succ ρ).ord.ToType,
-      a < b ↔ (Ordinal.ToType.toOrd a).1 < (Ordinal.ToType.toOrd b).1 :=
+      a < b ↔ (Ordinal.ToType.toOrd a).val < (Ordinal.ToType.toOrd b).val :=
     fun a b => by rw [← Ordinal.ToType.mk.symm.lt_iff_lt]; rfl
   have hval : ∀ z : Set.Iio (Order.succ ρ).ord,
-      (Ordinal.ToType.toOrd (Ordinal.ToType.mk z)).1 = z.1 := fun z => by
-    change (Ordinal.ToType.mk.symm (Ordinal.ToType.mk z)).1 = z.1
+      (Ordinal.ToType.toOrd (Ordinal.ToType.mk z)).val = z.val := fun z => by
+    change (Ordinal.ToType.mk.symm (Ordinal.ToType.mk z)).val = z.val
     rw [OrderIso.symm_apply_apply]
-  let oi := (Ordinal.ToType.toOrd i).1
-  have hoi : oi < (Order.succ ρ).ord := (Ordinal.ToType.toOrd i).2
+  let oi := (Ordinal.ToType.toOrd i).val
+  have hoi : oi < (Order.succ ρ).ord := (Ordinal.ToType.toOrd i).property
   have hcof : μ < oi.cof := hi
   have hL : Order.IsSuccLimit oi :=
     Ordinal.one_lt_cof_iff.1 (Cardinal.one_lt_aleph0.trans_le (hμ0.trans hcof.le))
@@ -84,8 +84,8 @@ theorem infra_78s_er_local {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
         by_contra hne
         push Not at hne
         exact hpre (fun b hb => hne b hb)
-      have h1' : (Ordinal.ToType.toOrd i').1 < oi := (hlt _ _).1 hi'.lt
-      have hs : Order.succ (Ordinal.ToType.toOrd i').1 < oi := hL.succ_lt h1'
+      have h1' : (Ordinal.ToType.toOrd i').val < oi := (hlt _ _).1 hi'.lt
+      have hs : Order.succ (Ordinal.ToType.toOrd i').val < oi := hL.succ_lt h1'
       have hc1 : i' < Ordinal.ToType.mk ⟨_, hs.trans hoi⟩ := by
         rw [hlt, hval]; exact Order.lt_succ _
       have hc2 : Ordinal.ToType.mk ⟨_, hs.trans hoi⟩ < i := by

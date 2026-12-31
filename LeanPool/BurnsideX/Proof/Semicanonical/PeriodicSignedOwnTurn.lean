@@ -19,6 +19,28 @@ namespace BurnsideX.Proof
 
 open ART -- Pinned upstream proof declarations
 
+/-- The overlap bound between ordered occurrences with their fractional periods. -/
+theorem ordered_fractional_marks_end_bound {m n r : ℕ}
+    (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (hr : 0 < r)
+    {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
+      FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
+        FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m)}
+    (hprev : ∀ i, i ≤ r - 1 → RankCoreHypotheses m n i triangles)
+    {A a b : FreeGroup (Fin m)}
+    {i j : List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool)}
+    (hi : IsMaximalRankOccurrence n r A i.1 i.2.1 i.2.2)
+    (hj : IsMaximalRankOccurrence n r A j.1 j.2.1 j.2.2)
+    (ha : a ^ n ∈ relators n r) (hb : b ^ n ∈ relators n r)
+    (hFracI : ∃ K : ℕ, i.2.1 <+: (List.replicate K a.toWord).flatten)
+    (hFracJ : ∃ K : ℕ, j.2.1 <+: (List.replicate K b.toWord).flatten)
+    (horder : i.1.length < j.1.length) :
+    i.1.length + i.2.1.length ≤ j.1.length + 16 * a.toWord.length ∧
+      i.1.length + i.2.1.length ≤ j.1.length + 16 * b.toWord.length := by
+  obtain ⟨KI, hI⟩ := hFracI
+  obtain ⟨KJ, hJ⟩ := hFracJ
+  exact hi.end_le_start_add_sixteen m n hm hn hbound r hr hprev A i.1 i.2.1 i.2.2
+    j.1 j.2.1 j.2.2 hj a b ha hb KI KJ hI hJ horder
+
 private theorem own_turn_between_preserved_guards
     (m n r J : ℕ) (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (hr : 0 < r)
     (triangles : ℕ →

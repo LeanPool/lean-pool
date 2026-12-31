@@ -3520,8 +3520,10 @@ namespace EN.Certificate.ReplayResidualRows.Merge08Part0000Slice045
 
 
 
-/-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := packedPatterns% "-12625765 -25 27023655269597184;-4145\
+/-- Consecutive entries of rows, part 0. -/
+noncomputable def rowsChunk0 : ReplayTerms :=
+  packedPatterns%
+    "-12625765 -25 27023655269597184;-4145\
     893 -24 27023655269568512;-3838151 -25 27023655269564928;2631007 -26 27023655269564424;-90\
     64481 -26 27023655269564417;1068464984956280663083166213272711855 692818716687295949343444\
     5777785061376 27023655269564416;-21959 -22 27023655265402880;-9758443 -26 2702365526537420\
@@ -3711,7 +3713,12 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-12625765 -25 270236552
     88483661825;-1957627 -25 27023588483661824;-1860471 -25 27023588481597440;-3664585 -26 270\
     23588481568768;-332797 -24 27023588481564736;-392989 -26 27023588481564673;-6879761 -26 27\
     023588481564672;-380689 -24 27023586956967936;-100661 -25 27023586956939264;-1650161 -26 2\
-    7023586956935232;-2671025 -25 27023586956935169;-3529481 -26 27023586956935168;-5409613 -2\
+    7023586956935232;-2671025 -25 27023586956935169;-3529481 -26 27023586956935168"
+
+/-- Consecutive entries of rows, part 1. -/
+noncomputable def rowsChunk1 : ReplayTerms :=
+  packedPatterns%
+    "-5409613 -2\
     6 27023586822750208;-10994119 -26 27023586822721536;-3721507 -26 27023586822717504;-532257\
     3 -26 27023586822717448;3556603 -26 27023586822717440;-8873001 -26 27023586820653056;-3019\
     537 -26 27023586820624384;-1926593 -26 27023586820620289;-19453723964791287657110052873437\
@@ -3725,6 +3732,10 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-12625765 -25 270236552
     8596409202678931832001 70988433612780846483815379501056 27023586552184832;-1083185 -22 270\
     23586550120448;-9179621 -26 27023586550091776;-186029 -23 27023586550087744;-10854339 -26 \
     27023586550087688;-3948183 -26 27023586550087681;-1322157 -26 27023586550087680"
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms :=
+  rowsChunk0 ++ rowsChunk1
 theorem prefixPageLength : rows.length = 512 := by decide +kernel
 
 private theorem leftWindow :
@@ -5462,8 +5473,9 @@ namespace EN.Certificate.ReplayResidualRows.Merge08Part0000
 noncomputable def source : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.Merge07Part0000.source ++
     EN.Certificate.ReplayResidualRows.Merge07Part0001.source
-/-- The left and right slice lengths with the packed base-four merge plan. -/
-noncomputable def schedule : List (ℕ × ℕ × ℕ) := [(0, 512, 0), (0, 512, 0), (0, 512, 0), (0,
+/-- Consecutive entries of schedule, part 0. -/
+noncomputable def scheduleChunk0 : List (ℕ × ℕ × ℕ) := [
+  (0, 512, 0), (0, 512, 0), (0, 512, 0), (0,
     512, 0), (0, 512, 0), (0, 512, 0), (0, 512, 0), (0, 512, 0), (0, 512, 0), (0, 512, 0), (0,
     512, 0), (0, 512, 0), (0, 512, 0), (0, 512, 0), (19, 505,
     (certificateNumeral% "116122959456133067383798476886034592035012718755916918886256007485506\
@@ -5650,7 +5662,12 @@ noncomputable def schedule : List (ℕ × ℕ × ℕ) := [(0, 512, 0), (0, 512, 
     7881295701846183710428031768100943887950019545479155642077765871537311824996098165607571\
     9092590128639811073939356154504613824396365531721017925946202047097712886605661311058672\
     2375448903183261279024666269936882603116739845142516230029386314")
-    ), (385, 417,
+    )
+]
+
+/-- Consecutive entries of schedule, part 1. -/
+noncomputable def scheduleChunk1 : List (ℕ × ℕ × ℕ) := [
+  (385, 417,
     (certificateNumeral% "119401658150732689035527326697600320590241093661249254128581887279032\
     8398979321919299976000772112360381239707135451124252068543059274770888673730533506480529\
     9580142552553598918887143642859037464161875130973332112432946241068269743217867405204487\
@@ -5674,7 +5691,12 @@ noncomputable def schedule : List (ℕ × ℕ × ℕ) := [(0, 512, 0), (0, 512, 
     (certificateNumeral% "112465550134769497000612789526153013493170741468713230386913481625206\
     0881761580135658600343198595250749851737452814473854611981475366418885586569467140238828\
     9851001670183723862634088631818023477053184025229085938394992143069296076193079496736311\
-    1318315853461255561938561123812389055073629558155555657128511520")), (1, 0, 0)]
+    1318315853461255561938561123812389055073629558155555657128511520")), (1, 0, 0)
+]
+
+/-- The left and right slice lengths with the packed base-four merge plan. -/
+noncomputable def schedule : List (ℕ × ℕ × ℕ) :=
+  scheduleChunk0 ++ scheduleChunk1
 /-- The ordered weighted pattern rows for this part of the replay. -/
 noncomputable def rows : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.Merge08Part0000Slice000.rows ++
@@ -5840,7 +5862,8 @@ theorem rowsMatch : ReplayPlan000325.slices schedule
     EN.Certificate.ReplayResidualRows.Merge07Part0001Slice043.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge07Part0001Slice044.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge07Part0001Slice045.prefixPageLength))
-  simp only [schedule, ReplayPlan000325.slices, List.drop_drop, List.drop_zero, List.take_zero,
+  simp only [schedule, scheduleChunk0, scheduleChunk1, List.cons_append, List.nil_append,
+    ReplayPlan000325.slices, List.drop_drop, List.drop_zero, List.take_zero,
     Nat.reduceAdd, EN.Certificate.ReplayResidualRows.Merge08Part0000Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge08Part0000Slice001.checked,
     EN.Certificate.ReplayResidualRows.Merge08Part0000Slice002.checked,

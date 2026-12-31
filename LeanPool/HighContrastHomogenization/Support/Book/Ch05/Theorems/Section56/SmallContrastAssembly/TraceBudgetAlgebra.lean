@@ -79,12 +79,12 @@ theorem blockJTraceAverageWithNormalizers_eq_traceBudget_descendantsAverageBlock
   have hAvg :
       Pcell.weightedBlockAverage
           (fun i : Pcell.Cell =>
-            Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1)) =
+            Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val)) =
         descendantsAverageBlockMat Q j (fun R => coarseBlockMatrix (cubeSet R) a.toFun) := by
     calc
       Pcell.weightedBlockAverage
           (fun i : Pcell.Cell =>
-            Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1))
+            Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val))
           =
         descendantsAverageBlockMat Q j
           (fun R : TriadicCube d =>
@@ -100,14 +100,14 @@ theorem blockJTraceAverageWithNormalizers_eq_traceBudget_descendantsAverageBlock
       Pcell.weightedAverage
           (fun i : Pcell.Cell =>
             ∑ α : BlockCoord d,
-              Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.1)
+              Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.val)
                 (fullBlockMatrixProbe S α) (fullBlockMatrixProbe T α)) =
         blockJTraceAverageWithNormalizers S T Q j a := by
     calc
       Pcell.weightedAverage
           (fun i : Pcell.Cell =>
             ∑ α : BlockCoord d,
-              Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.1)
+              Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.val)
                 (fullBlockMatrixProbe S α) (fullBlockMatrixProbe T α))
           =
         descendantsAverage Q j
@@ -135,38 +135,38 @@ theorem blockJTraceAverageWithNormalizers_eq_traceBudget_descendantsAverageBlock
         = Pcell.weightedAverage
           (fun i : Pcell.Cell =>
             ∑ α : BlockCoord d,
-              Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.1)
+              Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.val)
                 (fullBlockMatrixProbe S α) (fullBlockMatrixProbe T α)) := hJ.symm
     _ =
         Pcell.weightedAverage
           (fun i : Pcell.Cell =>
             fullBlockJTraceBudgetWithNormalizers S T
-              (Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1))) := by
+              (Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val))) := by
             unfold Ch02.DomainPartition.weightedAverage
             refine Finset.sum_congr rfl ?_
             intro i _hi
             change
               Pcell.weight i *
                   (∑ α : BlockCoord d,
-                    Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.1)
+                    Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.val)
                       (fullBlockMatrixProbe S α) (fullBlockMatrixProbe T α)) =
                 Pcell.weight i *
                   fullBlockJTraceBudgetWithNormalizers S T
-                    (Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1))
+                    (Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val))
             have hbudget :
                 (∑ α : BlockCoord d,
-                    Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.1)
+                    Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.val)
                       (fullBlockMatrixProbe S α) (fullBlockMatrixProbe T α)) =
                   fullBlockJTraceBudgetWithNormalizers S T
-                    (Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1)) :=
+                    (Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val)) :=
               sum_doubledResponseJ_fullBlockNormalizers_eq_traceBudget
-                (Pcell.cell i) (F.coeffOn i.1) S T
+                (Pcell.cell i) (F.coeffOn i.val) S T
             rw [hbudget]
     _ =
         fullBlockJTraceBudgetWithNormalizers S T
           (Pcell.weightedBlockAverage
             (fun i : Pcell.Cell =>
-              Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1))) := by
+              Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val))) := by
             rw [fullBlockJTraceBudgetWithNormalizers_weightedBlockAverage]
     _ =
         fullBlockJTraceBudgetWithNormalizers S T

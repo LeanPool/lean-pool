@@ -299,12 +299,12 @@ def respEhatPlus (P : Measure (CoeffSpace d)) (jStar : ℕ) (F : BlockMat d) (u 
 /-- `a_- = a - g` (`p.response.transfer`). -/
 @[expose]
 def respCoeffMinus (F : BlockMat d) (a : CoeffSpace d) : CoeffField d :=
-  fun x => (⇑a.1 : CoeffField d) x - respg F
+  fun x => (⇑a.val : CoeffField d) x - respg F
 
 /-- `a_+ = a^t + g` (`p.response.transfer`). -/
 @[expose]
 def respCoeffPlus (F : BlockMat d) (a : CoeffSpace d) : CoeffField d :=
-  fun x => matTranspose ((⇑a.1 : CoeffField d) x) + respg F
+  fun x => matTranspose ((⇑a.val : CoeffField d) x) + respg F
 
 /-- `q^- = q + (g - h_t)p` (`p.response.transfer`). -/
 @[expose]

@@ -54,8 +54,8 @@ theorem rootStructureConstant_jacobi
   simp only [rootVectorBracket_single_single, one_mul, one_smul] at h
   simp only [rootVectorBracket_single_rootBracket] at h
   have hcoeff := congrArg (fun z : RootVector r => z ε) h
-  simpa only [Finsupp.coe_add, Finsupp.coe_finsetSum, Finsupp.coe_smul, Pi.add_apply,
-    Finset.sum_apply, Pi.smul_apply, rootBracket_apply, smul_eq_mul, Finsupp.coe_zero,
+  simpa only [FunLike.coe_add, FunLike.coe_sum, FunLike.coe_smul, Pi.add_apply,
+    Finset.sum_apply, Pi.smul_apply, rootBracket_apply, smul_eq_mul, FunLike.coe_zero,
     Pi.zero_apply] using hcoeff
 
 theorem actualExteriorRootCreation_anticommute
@@ -3693,7 +3693,7 @@ theorem columnWeightComponent_ne_zero_of_coeff_ne_zero {m : ℕ}
   intro hzero
   have hcoeff := congrArg (·.coeff d) hzero
   exact hd (by simpa only [coeff_columnWeightComponent, ↓reduceIte,
-                 AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] using hcoeff)
+                 AddMonoidAlgebra.coeff_zero, zero_apply] using hcoeff)
 
 end ArbitraryRankColumnWeightProjection
 
@@ -3713,7 +3713,7 @@ theorem sourceColumnRoot_self_columnWeightComponent {m : ℕ}
       (ν i : ℂ) • columnWeightComponent ν p := by
   classical
   ext d
-  rw [coeff_sourceColumnRoot_self, MvPolynomial.coeff_smul,
+  rw [coeff_sourceColumnRoot_self, AddMonoidAlgebra.coeff_smul_apply,
     coeff_columnWeightComponent]
   by_cases hd : (fun j : Fin m => sourceColumnDegree d j) = ν
   · have hi : sourceColumnDegree d i = ν i := congrFun hd i
@@ -3739,7 +3739,7 @@ theorem sourceColumnDegree_add {m : ℕ}
     (d e : Fin m × Fin m →₀ ℕ) (column : Fin m) :
     sourceColumnDegree (d + e) column =
       sourceColumnDegree d column + sourceColumnDegree e column := by
-  simp only [sourceColumnDegree, Finsupp.coe_add, Pi.add_apply, Finset.sum_add_distrib]
+  simp only [sourceColumnDegree, FunLike.coe_add, Pi.add_apply, Finset.sum_add_distrib]
 
 theorem sourceColumnDegree_single {m : ℕ}
     (row column target : Fin m) (degree : ℕ) :
@@ -3748,8 +3748,8 @@ theorem sourceColumnDegree_single {m : ℕ}
   classical
   by_cases h : column = target
   · subst target
-    simp only [sourceColumnDegree, Finsupp.single_apply, Prod.mk.injEq, and_true, Finset.sum_ite_eq,
-      Finset.mem_univ, ↓reduceIte]
+    simp only [sourceColumnDegree, Finsupp.single_apply, Prod.mk.injEq, and_true,
+      Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
   · simp only [sourceColumnDegree, ne_eq, Prod.mk.injEq, h, and_false, not_false_eq_true,
       Finsupp.single_eq_of_ne', Finset.sum_const_zero, ↓reduceIte]
 
@@ -3983,7 +3983,7 @@ theorem columnWeightComponent_columnHighest
   intro d
   rw [coeff_sourceColumnRoot_columnWeightComponent ν p i j
     (ne_of_lt hij) d, hhighest]
-  simp only [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, ite_self]
+  simp only [AddMonoidAlgebra.coeff_zero, zero_apply, ite_self]
 
 theorem columnWeightComponent_columnHighest_all
     {m : ℕ} (ν : Fin m → ℕ) (p : SourceMatrix m)
@@ -4091,7 +4091,7 @@ theorem sourceColumnRoot_self_eq_rowWeight_of_biHighest
   classical
   apply MvPolynomial.ext
   intro d
-  rw [coeff_sourceColumnRoot_self, MvPolynomial.coeff_smul]
+  rw [coeff_sourceColumnRoot_self, AddMonoidAlgebra.coeff_smul_apply]
   by_cases hd : p.coeff d = 0
   · simp only [hd, nsmul_zero, smul_eq_mul, mul_zero]
   · have hdegree := congrFun
@@ -4150,8 +4150,8 @@ theorem rowDerivation_self_of_mem_fullYoungComplexPolynomialSpan
     rw [hweight, map_smul]
     apply MvPolynomial.ext
     intro d
-    simp only [polynomialComplexification_apply, MvPolynomial.coeff_smul, Complex.real_smul,
-      Complex.ofReal_natCast, smul_eq_mul]
+    simp only [polynomialComplexification_apply, AddMonoidAlgebra.coeff_smul_apply,
+      Complex.real_smul, Complex.ofReal_natCast, smul_eq_mul]
   · simp only [map_zero, smul_zero]
   · intro p q _ _ hp hq
     rw [map_add, hp, hq, smul_add]
@@ -7404,7 +7404,7 @@ theorem coeff_signedDiagonalDerivation
       ((2 : ℂ) * ((Finsupp.weight w d p : ℤ) : ℂ)) * q.coeff d := by
   let _ : Fintype ι := Fintype.ofFinite ι
   rw [signedDiagonalDerivation_apply]
-  simp_rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_smul,
+  simp_rw [MvPolynomial.coeff_sum, AddMonoidAlgebra.coeff_smul_apply,
     coeff_X_mul_pderiv, smul_eq_mul]
   rw [signedWeight_apply]
   push_cast
@@ -7424,7 +7424,7 @@ theorem signedDiagonal_weightedHomogeneousComponent
   classical
   let _ : Fintype ι := Fintype.ofFinite ι
   ext d
-  rw [coeff_signedDiagonalDerivation, MvPolynomial.coeff_smul,
+  rw [coeff_signedDiagonalDerivation, AddMonoidAlgebra.coeff_smul_apply,
     MvPolynomial.coeff_weightedHomogeneousComponent]
   by_cases hd : Finsupp.weight w d = mu
   · have hdp : Finsupp.weight w d p = mu p := congrFun hd p
@@ -7584,7 +7584,7 @@ theorem jointEigenComponent_mem_of_invariant_sum
           · simp only [hz, Finset.notMem_empty] at hc
           · exact hz
         simpa only [hsingleton, Finset.sum_singleton] using husum
-      · obtain ⟨d, hdErase⟩ := Finset.nonempty_iff_ne_empty.mpr hempty
+      · obtain ⟨d, hdErase⟩ := Finset.ne_empty_iff_nonempty.mp hempty
         have hdc : d ≠ c := (Finset.mem_erase.mp hdErase).1
         have hd : d ∈ U := (Finset.mem_erase.mp hdErase).2
         obtain ⟨i, hi⟩ := huseparated c hc d hd (Ne.symm hdc)

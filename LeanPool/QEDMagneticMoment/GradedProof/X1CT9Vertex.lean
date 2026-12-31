@@ -84,9 +84,9 @@ theorem t9_vertex_le_three (hε : 0 < P.ε) (rep : F → F) (hrep : ∀ f, rep (
   have h3 : ∑ t, (κ t).order ≤ 3 := by rw [← X0.gradedOrder_zero]; exact hg
   rcases Nat.eq_zero_or_pos N with rfl | hN
   · exfalso
-    rcases h : C.1.1 (.inl 0) with i | t
+    rcases h : C.val.1 (.inl 0) with i | t
     · exact hA.1 0 i h
-    · exact t.1.elim0
+    · exact t.val.elim0
   have heq := QED.TwoLoop.LoopBoundTwo.two_mul_loopCount_add_eq hA hV hN
   have hcard := Finset.card_le_univ (Finset.univ.filter fun t => κ t = .gauge ∨ κ t = .gaugeCt)
   have hNle := QED.TwoLoop.Enumeration.le_sum_order κ
@@ -96,7 +96,7 @@ theorem t9_vertex_le_three (hε : 0 < P.ε) (rep : F → F) (hrep : ∀ f, rep (
   · exact X0.jointEnergyFirstIntegrable_of_loopCount_eq_zero _ h0
   obtain rfl : N = 3 := by omega
   obtain rfl := t9_eq_kggg κ h3
-  by_cases hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)
+  by_cases hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)
   · exact X0.jointEnergyFirstIntegrable_openCt P Φ D hε C hcyc h1
       (X0.oneCrit_of_check t9_invs_ggg_complete t9_oneCtCheck_ggg C hcyc hV) ![r'] ![r] ![q]
       αOut βIn μ

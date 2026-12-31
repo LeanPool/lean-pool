@@ -86,14 +86,14 @@ theorem phi43BaseFunctions_diag_psiSqX (i : Fin 3) :
 private theorem based_cube_diag :
     (hairerCanonicalData (κ := κ) N noise).renormalisedBasedCube C x x = 0 := by
   have h := renormalisedExtensionPi_positive_at_base N κ noise C .iPsiCube
-    (by have := κ.2.1; have := κ.2.2; simp only [homogeneity]; linarith) x
+    (by have := κ.property.1; have := κ.property.2; simp only [homogeneity]; linarith) x
   rw [renormalisedExtensionPi_basis_form] at h
   simpa [CanonicalData.renormalisedBasedBasis] using h
 
 private theorem localIPsiSq_diag :
     (hairerCanonicalData (κ := κ) N noise).localIPsiSq x x = 0 := by
   have h := canonicalPi_positive_at_base N κ noise .iPsiSq
-    (by have := κ.2.1; have := κ.2.2; simp only [homogeneity]; linarith) x
+    (by have := κ.property.1; have := κ.property.2; simp only [homogeneity]; linarith) x
   simpa [CanonicalData.canonicalPi_basis, CanonicalData.localPiBasis] using h
 
 theorem phi43BaseFunctions_diag_iPsiCubePsi :

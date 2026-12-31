@@ -108,7 +108,7 @@ theorem accessibleFibers : AccessibleFibers p.preliminaryQuotient K U := {
   closed := b.ran_compact.isClosed
   cont := by
     apply continuousOn_iff_continuous_domRestrict.mpr
-    apply (p.decomposition.cont.comp (continuous_subtype_val.comp b.map.symm.continuous)).congr
+    apply (p.decomposition.cont.comp (continuous_subtypeVal.comp b.map.symm.continuous)).congr
     intro y; obtain ⟨x, rfl⟩ := b.map.surjective y;
     change p.modelQuotient (b.map.symm (b.map x)).val = _; rw [Homeomorph.symm_apply_apply];
       exact (p.quotient_eq_of_graph (b.graph_map x)).symm

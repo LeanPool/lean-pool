@@ -123,22 +123,10 @@ theorem exists_associatedSphere_atlas :
   let I := 𝓘(ℝ, E × Rr)
   let J := 𝓘(ℝ, E).prod (𝓡 r)
   have hIJ : J = I := modelWithCornersSelf_prod.symm
-  have hbase (b : B) : (T b).baseSet = (S.trivialization b).baseSet :=
-    (exists_associatedBundleTrivialization S.toIsPrincipalBundle
-      (S.trivialization b) (S.equivariant b)).choose_spec.1
-  have hforward (b : B) (p : P) (y : OrthogonalSphere r)
-      (hp : projection p ∈ (S.trivialization b).baseSet) :
-      T b (associatedBundleMk G P (OrthogonalSphere r) p y) =
-        (projection p, (S.trivialization b p).2 • y) :=
-    (exists_associatedBundleTrivialization S.toIsPrincipalBundle
-      (S.trivialization b) (S.equivariant b)).choose_spec.2.1 p y hp
-  have hinverse (b b' : B) (y : OrthogonalSphere r)
-      (hb' : b' ∈ (S.trivialization b).baseSet) :
-      (T b).toOpenPartialHomeomorph.symm (b', y) =
-        associatedBundleMk G P (OrthogonalSphere r)
-          ((S.trivialization b).toOpenPartialHomeomorph.symm (b', 1)) y :=
-    (exists_associatedBundleTrivialization S.toIsPrincipalBundle
-      (S.trivialization b) (S.equivariant b)).choose_spec.2.2 b' y hb'
+  have hspec (b : B) :=
+    (exists_associatedBundleTrivialization (F := OrthogonalSphere r) S.toIsPrincipalBundle
+      (S.trivialization b) (S.equivariant b)).choose_spec
+  have hbase (b : B) : (T b).baseSet = (S.trivialization b).baseSet := (hspec b).1
   -- First identify the actual quotient transition with the supplied smooth matrix action.
   have htransition (b c : B) :
       ContMDiffOn J J ∞
@@ -168,12 +156,12 @@ theorem exists_associatedSphere_atlas :
     apply (contMDiffOn_fst.prodMk hact).congr
     rintro ⟨x, y⟩ hxy
     change T c ((T b).toOpenPartialHomeomorph.symm (x, y)) = (x, A x • y)
-    rw [hinverse b x y hxy.1.1]
+    rw [show (T b).toOpenPartialHomeomorph.symm (x, y) = _ from (hspec b).2.2 x y hxy.1.1]
     have hp : projection ((S.trivialization b).toOpenPartialHomeomorph.symm (x, 1)) = x :=
       (S.trivialization b).proj_symm_apply' hxy.1.1
     have hp' : projection ((S.trivialization b).toOpenPartialHomeomorph.symm (x, 1)) ∈
         (S.trivialization c).baseSet := by rw [hp]; exact hxy.1.2
-    rw [hforward c _ y hp', hp]
+    rw [show T c _ = _ from (hspec c).2.1 _ y hp', hp]
   -- Compose these original local products with the existing native product charts.
   let localCharts : ChartedSpace (B × OrthogonalSphere r) Z :=
     { atlas := Set.range fun b ↦ (T b).toOpenPartialHomeomorph
@@ -299,7 +287,7 @@ theorem exists_associatedSphere_atlas :
     change associatedBundleMk G P (OrthogonalSphere r) p y =
       (T b).toOpenPartialHomeomorph.symm (g y)
     rw [show g y = T b (associatedBundleMk G P (OrthogonalSphere r) p y) from
-      (hforward b p y (S.mem_baseSet b)).symm]
+      ((hspec b).2.1 p y (S.mem_baseSet b)).symm]
     exact ((T b).toOpenPartialHomeomorph.left_inv hsource).symm
   let : ChartedSpace (E × Rr) Z := hC
   refine ⟨hC, ?_⟩

@@ -173,7 +173,7 @@ theorem fderiv_implicitFunction_chartImplicitData_apply_mk_zero {f : E × F → 
     (hfa : ContDiffMoreiraHolderAt k α f a) (hk : k ≠ 0) (hdf : fderiv ℝ f a ∘L .inr ℝ E F ≠ 0)
     (y : (fderiv ℝ f a ∘L ContinuousLinearMap.inr ℝ E F).ker) :
     fderiv ℝ ((chartImplicitData f a hfa hk hdf).implicitFunction (f a))
-      ((chartImplicitData f a hfa hk hdf).rightFun a) (0, y) = (0, y.1) := by
+      ((chartImplicitData f a hfa hk hdf).rightFun a) (0, y) = (0, y.val) := by
   set ψ := chartImplicitData f a hfa hk hdf with hψ
   rw [show f a = ψ.leftFun ψ.pt by simp [hψ],
     show ψ.rightFun a = ψ.rightFun ψ.pt by simp [hψ],

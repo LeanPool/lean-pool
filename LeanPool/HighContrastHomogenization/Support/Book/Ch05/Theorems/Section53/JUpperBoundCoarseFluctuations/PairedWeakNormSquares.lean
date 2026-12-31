@@ -1049,11 +1049,7 @@ theorem paired_weakNormSquares_special_le_coarseFluctuationTerms
           Ch04.canonicalScalarResponseGradientWeakNormCubeSet Q s p_e q_e p0_e
         let fluxWeak :=
           Ch04.canonicalScalarResponseFluxWeakNormCubeSet Q t p_e q_e q0_e
-        σ * (∫ a, (gradWeak a) ^ 2 ∂P) +
-            σ⁻¹ * (∫ a, (fluxWeak a) ^ 2 ∂P)
-          ≤
-            C *
-              (β⁻¹ * θ *
+        σ * (∫ a, (gradWeak a) ^ 2 ∂P) + σ⁻¹ * (∫ a, (fluxWeak a) ^ 2 ∂P) ≤ C * (β⁻¹ * θ *
                   coarseFluctuationFullBlockSumAtScale hP hStruct hP4 k m +
                 (β ^ 2)⁻¹ *
                   coarseFluctuationScalarWeightAtScale hP hStruct m *
@@ -1191,11 +1187,7 @@ theorem paired_weakNormSquares_special_le_coarseFluctuationTerms
             q0_e, σ, gradWeak, fluxWeak] using hcomp
     _ ≤ 16 * (C0 * Ssum) :=
           mul_le_mul_of_nonneg_left hinside (by norm_num)
-    _ =
-        C *
-          (β⁻¹ * θ *
-              coarseFluctuationFullBlockSumAtScale hP hStruct hP4 k m +
-            (β ^ 2)⁻¹ *
+    _ = C * (β⁻¹ * θ * coarseFluctuationFullBlockSumAtScale hP hStruct hP4 k m + (β ^ 2)⁻¹ *
               coarseFluctuationScalarWeightAtScale hP hStruct m *
                 coarseFluctuationTauSumAtScale hP hStruct hP4 k m e +
             (hP4.xi : ℝ) * (β ^ 3)⁻¹ *

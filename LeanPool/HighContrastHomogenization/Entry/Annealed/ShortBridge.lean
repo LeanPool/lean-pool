@@ -268,7 +268,7 @@ theorem bridge_source_bound (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Se
   have hsquare : (Real.sqrt (‖m‖ * ‖m⁻¹‖) + Real.sqrt (‖mPlus‖ * ‖mPlus⁻¹‖)) ^ 2 ≤
       D * Real.exp (2 * x) := by
     have hsq := pow_le_pow_left₀ (add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)) hsum 2
-    simpa only [mul_pow, D, ← Real.exp_nat_mul] using! hsq
+    simpa only [mul_pow, D, ← Real.exp_natCast_mul] using! hsq
   have he1 : 1 ≤ Real.exp (2 * x) := Real.one_le_exp_iff.mpr (by linarith only [hx])
   have hDE : 1 ≤ D * Real.exp (2 * x) := by
     simpa only [one_mul] using

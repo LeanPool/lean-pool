@@ -327,7 +327,7 @@ private theorem baseParams_stage_2 : BaseParamsStage2Statement := by
     exact @baseParams_hP2 C₁ Ca Cqa L hL2 Mt Hh f4 f14 he2 hWa hK0 hkb2
   have he26 : (6 : ℝ) ≤ Real.exp 2 := by
     have h8 : (2.7 : ℝ) ≤ Real.exp 1 := by have := Real.exp_one_gt_d9; linarith only [this]
-    have h6 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+    have h6 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [h6]
     calc (6 : ℝ) ≤ 2.7 ^ 2 := by norm_num
       _ ≤ Real.exp 1 ^ 2 := pow_le_pow_left₀ (by norm_num) h8 2
@@ -409,7 +409,7 @@ private theorem baseParams_stage_1 : BaseParamsStage1Statement := by
   have hK1 : L ^ (d + 1) ≤ K₀ := Nat.le_ceil _
   have hKe : (K₀ : ℝ) ≤ Real.exp L := by linarith only [hK0, f10, hp1 (d + 1)]
   have hs1 : Real.exp (1 / 2) ≤ 2 := by
-    have h1 : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by rw [← Real.exp_nat_mul]; norm_num
+    have h1 : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by rw [← Real.exp_natCast_mul]; norm_num
     have h2 : Real.exp 1 ≤ 4 := by have := Real.exp_one_lt_d9; linarith only [this]
     have h3 : Real.exp (1 / 2) ^ 2 ≤ 2 ^ 2 := by rw [h1]; norm_num; exact h2
     exact (pow_le_pow_iff_left₀ (Real.exp_pos _).le (by norm_num) two_ne_zero).mp h3
@@ -417,7 +417,7 @@ private theorem baseParams_stage_1 : BaseParamsStage1Statement := by
     have h1 : (2⁻¹ : ℝ) ≤ Real.exp (-(1 / 2)) := by
       rw [Real.exp_neg]; exact inv_anti₀ (Real.exp_pos _) hs1
     calc (2⁻¹ : ℝ) ^ K₀ ≤ Real.exp (-(1 / 2)) ^ K₀ := pow_le_pow_left₀ (by norm_num) h1 _
-      _ = Real.exp (-(K₀ : ℝ) / 2) := by rw [← Real.exp_nat_mul]; ring_nf
+      _ = Real.exp (-(K₀ : ℝ) / 2) := by rw [← Real.exp_natCast_mul]; ring_nf
       _ ≤ Real.exp (-(L ^ (d + 1)) / 2) := Real.exp_le_exp.mpr (by linarith only [hK1])
   have hsqε : Real.sqrt ε = Real.exp (-(L ^ (d + 2)) / 2) := sqrt_exp_neg _
   have heL2 : 4 ≤ Real.exp L := le_trans he2 (Real.exp_le_exp.mpr hL2)
@@ -456,7 +456,7 @@ private theorem baseParams_stage_1 : BaseParamsStage1Statement := by
       (2 * Real.exp (L ^ d)) ^ 4) := by positivity
   have hE1 : 880 * Real.exp (-(L ^ 2)) * Real.exp L ^ 4 ≤ Real.exp (-L) / 2 := by
     have e1 : 880 * Real.exp (-(L ^ 2)) * Real.exp L ^ 4 = 880 * Real.exp (4 * L - L ^ 2) := by
-      rw [← Real.exp_nat_mul, mul_assoc, ← Real.exp_add]; congr 2; push_cast; ring
+      rw [← Real.exp_natCast_mul, mul_assoc, ← Real.exp_add]; congr 2; push_cast; ring
     rw [e1, le_div_iff₀ (by norm_num : (0 : ℝ) < 2), mul_comm, ← mul_assoc]
     rw [show (2 : ℝ) * 880 = 1760 by norm_num]
     refine mul_exp_le_exp (by norm_num) ?_
@@ -472,7 +472,7 @@ private theorem baseParams_stage_1 : BaseParamsStage1Statement := by
           Real.exp (-(L ^ (d + 1)) / 2)) := by ring
     have e2 : Real.exp L ^ 4 * Real.exp (L ^ d) ^ 6 * Real.exp (-(L ^ (d + 1)) / 2) =
         Real.exp (4 * L + 6 * L ^ d - L ^ (d + 1) / 2) := by
-      rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_add]
       congr 1; push_cast; ring
     rw [e1, e2, le_div_iff₀ (by norm_num : (0 : ℝ) < 2)]
     have h3 : 88 * 48 * dl * Real.exp (4 * L + 6 * L ^ d - L ^ (d + 1) / 2) * 2 ≤
@@ -565,7 +565,7 @@ theorem baseParams (κ : LocalKernelClass) (C₁ Ca : ℕ) :
     have := Real.log_two_lt_d9; linarith only [this]
   have he2 : (4 : ℝ) ≤ Real.exp 2 := by
     have h7 : (2 : ℝ) ≤ Real.exp 1 := by linarith only [Real.add_one_le_exp (1 : ℝ)]
-    have h6 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+    have h6 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [h6]
     calc (4 : ℝ) = 2 ^ 2 := by norm_num
       _ ≤ Real.exp 1 ^ 2 := pow_le_pow_left₀ (by norm_num) h7 2
@@ -646,6 +646,42 @@ theorem fitBudget_mono {Cq : ℝ} (hCq : 0 < Cq) (C : ℕ) {k k' : ℕ} (h : k �
   have : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   gcongr
 
+/-- The low height `max(B, W)^6` of a fit of budget `B ≤ exp(x^{n+1}/2)` has logarithm at most
+`x^{n+2}` once `x` dominates the logarithm of the fixed constant `W`. -/
+theorem log_max_pow_six_le {B W x : ℝ} {n : ℕ} (hW : 1 ≤ W) (hx : 1 ≤ x)
+    (hB : B ≤ Real.exp (x ^ (n + 1) / 2)) (hxW : 3 + 6 * |Real.log W| + 4 ≤ x) :
+    Real.log (max B W ^ 6) ≤ x ^ (n + 2) := by
+  have hxn : 1 ≤ x ^ (n + 1) := one_le_pow₀ hx
+  have hmax : max B W ≤ Real.exp (x ^ (n + 1) / 2 + |Real.log W|) := by
+    apply max_le
+    · exact hB.trans (Real.exp_le_exp.mpr (by linarith [abs_nonneg (Real.log W)]))
+    · calc W = Real.exp (Real.log W) := (Real.exp_log (by linarith)).symm
+        _ ≤ _ := Real.exp_le_exp.mpr (by linarith [le_abs_self (Real.log W)])
+  have hlog : Real.log (max B W) ≤ x ^ (n + 1) / 2 + |Real.log W| := by
+    rw [← Real.exp_le_exp, Real.exp_log (lt_of_lt_of_le (by linarith) (le_max_right _ _))]
+    exact hmax
+  have h1 : 6 * (x ^ (n + 1) / 2 + |Real.log W|) ≤ x ^ (n + 2) := by
+    have h2 : (3 + 6 * |Real.log W|) * x ^ (n + 1) ≤ x * x ^ (n + 1) :=
+      mul_le_mul_of_nonneg_right (by linarith) (by linarith)
+    have h3 : x * x ^ (n + 1) = x ^ (n + 2) := by ring
+    have h4 := mul_le_mul_of_nonneg_left hxn (abs_nonneg (Real.log W))
+    nlinarith only [h2, h3, h4]
+  rw [Real.log_pow]
+  push_cast
+  linarith
+
+/-- For `x ≥ 16` and `θ ≤ 1`, the size budget `x^{n+2}` dominates the pair exponent `2 x^θ`. -/
+theorem exp_neg_pow_le_exp_neg_rpow {x θ : ℝ} (hx : 16 ≤ x) (hθ : θ ≤ 1) (n : ℕ) :
+    Real.exp (-x ^ (n + 2)) ≤ Real.exp (-2 * x ^ θ) := by
+  have hx1 : 1 ≤ x := by linarith
+  have h1 : x ^ θ ≤ x := by
+    have := Real.rpow_le_rpow_of_exponent_le hx1 hθ
+    rwa [Real.rpow_one] at this
+  have h2 : x ^ 2 ≤ x ^ (n + 2) := pow_le_pow_right₀ hx1 (by omega)
+  have h3 : 2 * x ≤ x ^ 2 := by
+    rw [sq]; exact mul_le_mul_of_nonneg_right (by linarith) (by linarith)
+  exact Real.exp_le_exp.mpr (by linarith)
+
 /-- Blueprint §11.3, prop:base, Declaration base (`THT.Base.activeCellReduction`, lines
 1600-1662). For the stagger data of `twoEarliestIncrements`, every tuple `eq:base-tuple` of the
 levels `u < t` (distinct positions) is reduced, with `k = k_t` and any pair bound
@@ -662,72 +698,51 @@ difference of two current basic projections whose inputs have energy at most `|R
 (lines 1611-1613). The reduction to the active minima
 `eq:active-min` with path multiplicity is `ActiveSetup.reduction` and `ActiveSetup.active_count`
 applied to each setup. -/
-theorem activeCellReduction (κ : LocalKernelClass) :
-    ∃ (c₂ C A : ℕ) (θ₀ : ℝ) (c' Cb : ℕ), 1 ≤ c₂ ∧ 1 ≤ C ∧ 2 ≤ A ∧ 0 < θ₀ ∧ θ₀ ≤ 1 ∧ 1 ≤ c' ∧
-    ∀ q : ℝ, 2 < q → ∃ (Cq : ℝ) (K₁ : ℕ), 0 < Cq ∧ ∀ k₁ : ℕ, K₁ ≤ k₁ →
-    ∀ (G : RealDyadicGrid) (J : ℤ × ℤ) (N : ℕ) (w : ℤ × ℤ → ℝ × ℝ → ℂ),
-    (∀ I, IsAdmissibleLocalKernel κ (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w I)) →
-    ∀ (f : Fin 4 → ℝ → ℂ), (∀ p, Measurable (f p)) →
-    (∀ p, ∀ I ∈ dyadicFiniteTree G J N, (I = J ∨ kernelHull G J N w I) →
-      eLpNorm (f p) (ENNReal.ofReal q)
-        (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤ 1) →
-    ∃ (M : ℕ → ℕ) (roots : ℕ → Finset (ℤ × ℤ)) (seg : ℕ → ℤ × ℤ → ℤ × ℤ)
-      (n : ℕ → ℤ × ℤ → ℕ) (a : ℕ → ℤ × ℤ → ℕ → ℝ → ℂ) (g : ℕ → ℤ × ℤ → ℝ → ℂ)
-      (cnt : ℕ → ℤ × ℤ → ℤ × ℤ → ℕ) (atm : ℕ → ℤ × ℤ → ℤ × ℤ → ℕ → ℝ → ℂ),
-      (∀ t, IsAdaptiveFit c₂ (fitBudget Cq C (stagAcc k₁ A t)) G J N w (stagPos t) q
-        (f (stagPos t)) (stagAcc k₁ A t) (M t) (roots t) (seg t) (n t) (a t) (g t) ∧
-        IsAttemptData c₂ (fitBudget Cq C (stagAcc k₁ A t)) G J N (M t) (roots t) (seg t) (n t)
-          (a t) (cnt t) (atm t) ∧
-        IsFitOpponent G J N (f (stagPos t)) (roots t) (seg t) (g t) (fitOpponentConst (M t))
-          (max 2 (M t : ℝ)) c₂ (fitBudget Cq C (stagAcc k₁ A t))) ∧
-      (∀ L : Finset ℕ, dyadicRootLength G (L.biUnion roots) ≤
-        L.card * (4 / 3 * dyadicGridLength G J.1)) ∧
-      (∀ I ∈ dyadicFiniteTree G J N, kernelHull G J N w I → ∃ D : StaggerCell κ,
-        D.a₀ = dyadicGridLeft G I.1 I.2 ∧ D.r = dyadicGridLength G I.1 ∧ D.w = w I ∧
-        D.q = q ∧ D.f = f ∧ (∀ t, D.g t = g t I) ∧ (∀ t, D.k t = stagAcc k₁ A t) ∧
-        (∀ u t, 12 ≤ t → 1 ≤ u → u < t → stagPos u ≠ stagPos t → ∀ s s' : Fin 4, s ≠ s' →
-          PairSmall D.a₀ D.r D.w s s' (D.tuple u t s) (D.tuple u t s')
-            (Real.exp (-2 * (stagAcc k₁ A t : ℝ) ^ θ₀))) ∧
-        (∀ T, D.H D.f = D.H (D.tail T) + ∑ u ∈ Finset.Icc 1 T,
-          (D.H (Function.update (D.tail T) (stagPos u) (D.incr u)) +
-            ∑ t ∈ Finset.Ioc u T, if stagPos t ≠ stagPos u then D.H (D.tuple u t) else 0)) ∧
-        (∀ T, 4 ≤ T → ‖D.H (D.tail T)‖ ≤ 32 * Real.exp (-(stagAcc k₁ A (T - 3) : ℝ)) ∧
-          ∀ u, ‖D.H (Function.update (D.tail T) (stagPos u) (D.incr u))‖ ≤
-            32 * Real.exp (-(stagAcc k₁ A (T - 3) : ℝ))) ∧
-        ∀ u t l, eLpNorm (D.tuple u t l) 2 D.μ ≤ 2) ∧
-      ∀ u t, 1 ≤ u → u < t → stagPos u ≠ stagPos t → ∀ η₀ : ℝ,
-        Real.exp (-2 * (stagAcc k₁ A t : ℝ) ^ θ₀) ≤ η₀ →
-        (∀ I ∈ dyadicFiniteTree G J N, kernelHull G J N w I → ∀ s s' : Fin 4, s ≠ s' →
-          PairSmall (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w I) s s'
-            (stagTuple f g u t I s) (stagTuple f g u t I s') η₀) →
-        ∃ (ι : Type) (_ : Fintype ι) (B : ι → ActiveSetup κ c'),
-          ∑ p, dyadicGridLength G (B p).R.1 ≤ 91 / 3 * dyadicGridLength G J.1 ∧
-          (∀ p p' : ι, ∀ I, I ∈ (B p).cells → I ∈ (B p').cells → p = p') ∧
-          (∀ p, (B p).cells ⊆ dyadicFiniteTree G J N ∧ (∀ I ∈ (B p).cells, kernelHull G J N w I) ∧
-            (∀ I ∈ (B p).cells, ∀ J' : ℤ × ℤ,
-              dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G J'.1 J'.2 →
-              dyadicGridCell G J'.1 J'.2 ⊆ dyadicGridCell G (B p).R.1 (B p).R.2 →
-                J' ∈ (B p).cells) ∧
-            (B p).G = G ∧ (B p).w = w ∧
-            (B p).R ∈ dyadicFiniteTree G J N ∧
-            1 ≤ (B p).H ∧ (B p).H ≤ Real.exp ((stagAcc k₁ A t : ℝ) ^ Cb) ∧
-            (B p).Dc ≤ Real.exp ((stagAcc k₁ A t : ℝ) ^ Cb) ∧
-            (Fintype.card (B p).L : ℝ) ≤ Real.exp ((stagAcc k₁ A t : ℝ) ^ Cb) ∧
-            (B p).S = 2 ∧ (B p).η = 4 * η₀ ∧
-            (∀ I ∈ (B p).cells, ∀ s s', s ≠ s' → PairSmall (dyadicGridLeft G I.1 I.2)
-              (dyadicGridLength G I.1) (w I) s s' ((B p).Y I s) ((B p).Y I s')
-              (2 * η₀)) ∧
-            (∀ I ∈ (B p).cells, ∀ l, (eLpNorm ((B p).Y I l) 2 ((B p).μ I)).toReal ≤ 2) ∧
-            (∀ l, ∑ I ∈ (B p).cells, dyadicGridLength G I.1 *
-              (eLpNorm ((B p).U l I) 2 ((B p).μ I)).toReal ^ 2 ≤
-                (stagAcc k₁ A t : ℝ) ^ Cb * dyadicGridLength G (B p).R.1) ∧
-            ∑ I ∈ (B p).cells, dyadicGridLength G I.1 * ‖(B p).Hf I ((B p).z 3 I)‖ ≤
-              η₀ * ((stagAcc k₁ A t : ℝ) ^ Cb * dyadicGridLength G (B p).R.1) ∧
-            (B p).HasColumnRep 1 ∧ (B p).SubRootProps η₀ ((stagAcc k₁ A t : ℝ) ^ Cb)) ∧
-          ∑ I ∈ dyadicFiniteTree G J N, dyadicGridLength G I.1 *
-              ‖localProgressionForm (dyadicGridLength G I.1) (w I) (stagTuple f g u t I)‖ ≤
-            ∑ p, ∑ I ∈ (B p).cells, dyadicGridLength G I.1 * ‖(B p).Hf I ((B p).Y I)‖ +
-              Real.exp (-(stagAcc k₁ A t : ℝ)) * (91 / 3 * dyadicGridLength G J.1) := by
+theorem activeCellReduction (κ : LocalKernelClass) : ∃ (c₂ C A : ℕ) (θ₀ : ℝ) (c' Cb : ℕ), 1 ≤ c₂ ∧
+    1 ≤ C ∧ 2 ≤ A ∧ 0 < θ₀ ∧ θ₀ ≤ 1 ∧ 1 ≤ c' ∧ ∀ q : ℝ, 2 < q → ∃ (Cq : ℝ) (K₁ : ℕ), 0 < Cq ∧ ∀ k₁
+    : ℕ, K₁ ≤ k₁ → ∀ (G : RealDyadicGrid) (J : ℤ × ℤ) (N : ℕ) (w : ℤ × ℤ → ℝ × ℝ → ℂ), (∀ I,
+    IsAdmissibleLocalKernel κ (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w I)) → ∀ (f :
+    Fin 4 → ℝ → ℂ), (∀ p, Measurable (f p)) → (∀ p, ∀ I ∈ dyadicFiniteTree G J N, (I = J ∨
+    kernelHull G J N w I) → eLpNorm (f p) (ENNReal.ofReal q) (normalizedIntervalMeasure
+    (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤ 1) → ∃ (M : ℕ → ℕ) (roots : ℕ → Finset
+    (ℤ × ℤ)) (seg : ℕ → ℤ × ℤ → ℤ × ℤ) (n : ℕ → ℤ × ℤ → ℕ) (a : ℕ → ℤ × ℤ → ℕ → ℝ → ℂ) (g : ℕ → ℤ
+    × ℤ → ℝ → ℂ) (cnt : ℕ → ℤ × ℤ → ℤ × ℤ → ℕ) (atm : ℕ → ℤ × ℤ → ℤ × ℤ → ℕ → ℝ → ℂ), (∀ t,
+    IsAdaptiveFit c₂ (fitBudget Cq C (stagAcc k₁ A t)) G J N w (stagPos t) q (f (stagPos t))
+    (stagAcc k₁ A t) (M t) (roots t) (seg t) (n t) (a t) (g t) ∧ IsAttemptData c₂ (fitBudget Cq C
+    (stagAcc k₁ A t)) G J N (M t) (roots t) (seg t) (n t) (a t) (cnt t) (atm t) ∧ IsFitOpponent G
+    J N (f (stagPos t)) (roots t) (seg t) (g t) (fitOpponentConst (M t)) (max 2 (M t : ℝ)) c₂
+    (fitBudget Cq C (stagAcc k₁ A t))) ∧ (∀ L : Finset ℕ, dyadicRootLength G (L.biUnion roots) ≤
+    L.card * (4 / 3 * dyadicGridLength G J.1)) ∧ (∀ I ∈ dyadicFiniteTree G J N, kernelHull G J N w
+    I → ∃ D : StaggerCell κ, D.a₀ = dyadicGridLeft G I.1 I.2 ∧ D.r = dyadicGridLength G I.1 ∧ D.w
+    = w I ∧ D.q = q ∧ D.f = f ∧ (∀ t, D.g t = g t I) ∧ (∀ t, D.k t = stagAcc k₁ A t) ∧ (∀ u t, 12
+    ≤ t → 1 ≤ u → u < t → stagPos u ≠ stagPos t → ∀ s s' : Fin 4, s ≠ s' → PairSmall D.a₀ D.r D.w
+    s s' (D.tuple u t s) (D.tuple u t s') (Real.exp (-2 * (stagAcc k₁ A t : ℝ) ^ θ₀))) ∧ (∀ T, D.H
+    D.f = D.H (D.tail T) + ∑ u ∈ Finset.Icc 1 T, (D.H (Function.update (D.tail T) (stagPos u)
+    (D.incr u)) + ∑ t ∈ Finset.Ioc u T, if stagPos t ≠ stagPos u then D.H (D.tuple u t) else 0)) ∧
+    (∀ T, 4 ≤ T → ‖D.H (D.tail T)‖ ≤ 32 * Real.exp (-(stagAcc k₁ A (T - 3) : ℝ)) ∧ ∀ u, ‖D.H
+    (Function.update (D.tail T) (stagPos u) (D.incr u))‖ ≤ 32 * Real.exp (-(stagAcc k₁ A (T - 3) :
+    ℝ))) ∧ ∀ u t l, eLpNorm (D.tuple u t l) 2 D.μ ≤ 2) ∧ ∀ u t, 1 ≤ u → u < t → stagPos u ≠
+    stagPos t → ∀ η₀ : ℝ, Real.exp (-2 * (stagAcc k₁ A t : ℝ) ^ θ₀) ≤ η₀ → (∀ I ∈ dyadicFiniteTree
+    G J N, kernelHull G J N w I → ∀ s s' : Fin 4, s ≠ s' → PairSmall (dyadicGridLeft G I.1 I.2)
+    (dyadicGridLength G I.1) (w I) s s' (stagTuple f g u t I s) (stagTuple f g u t I s') η₀) → ∃
+    (ι : Type) (_ : Fintype ι) (B : ι → ActiveSetup κ c'), ∑ p, dyadicGridLength G (B p).R.1 ≤ 91
+    / 3 * dyadicGridLength G J.1 ∧ (∀ p p' : ι, ∀ I, I ∈ (B p).cells → I ∈ (B p').cells → p = p')
+    ∧ (∀ p, (B p).cells ⊆ dyadicFiniteTree G J N ∧ (∀ I ∈ (B p).cells, kernelHull G J N w I) ∧ (∀
+    I ∈ (B p).cells, ∀ J' : ℤ × ℤ, dyadicGridCell G I.1 I.2 ⊆ dyadicGridCell G J'.1 J'.2 →
+    dyadicGridCell G J'.1 J'.2 ⊆ dyadicGridCell G (B p).R.1 (B p).R.2 → J' ∈ (B p).cells) ∧ (B
+    p).G = G ∧ (B p).w = w ∧ (B p).R ∈ dyadicFiniteTree G J N ∧ 1 ≤ (B p).H ∧ (B p).H ≤ Real.exp
+    ((stagAcc k₁ A t : ℝ) ^ Cb) ∧ (B p).Dc ≤ Real.exp ((stagAcc k₁ A t : ℝ) ^ Cb) ∧ (Fintype.card
+    (B p).L : ℝ) ≤ Real.exp ((stagAcc k₁ A t : ℝ) ^ Cb) ∧ (B p).S = 2 ∧ (B p).η = 4 * η₀ ∧ (∀ I ∈
+    (B p).cells, ∀ s s', s ≠ s' → PairSmall (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1) (w
+    I) s s' ((B p).Y I s) ((B p).Y I s') (2 * η₀)) ∧ (∀ I ∈ (B p).cells, ∀ l, (eLpNorm ((B p).Y I
+    l) 2 ((B p).μ I)).toReal ≤ 2) ∧ (∀ l, ∑ I ∈ (B p).cells, dyadicGridLength G I.1 * (eLpNorm ((B
+    p).U l I) 2 ((B p).μ I)).toReal ^ 2 ≤ (stagAcc k₁ A t : ℝ) ^ Cb * dyadicGridLength G (B
+    p).R.1) ∧ ∑ I ∈ (B p).cells, dyadicGridLength G I.1 * ‖(B p).Hf I ((B p).z 3 I)‖ ≤ η₀ *
+    ((stagAcc k₁ A t : ℝ) ^ Cb * dyadicGridLength G (B p).R.1) ∧ (B p).HasColumnRep 1 ∧ (B
+    p).SubRootProps η₀ ((stagAcc k₁ A t : ℝ) ^ Cb)) ∧ ∑ I ∈ dyadicFiniteTree G J N,
+    dyadicGridLength G I.1 * ‖localProgressionForm (dyadicGridLength G I.1) (w I) (stagTuple f g u
+    t I)‖ ≤ ∑ p, ∑ I ∈ (B p).cells, dyadicGridLength G I.1 * ‖(B p).Hf I ((B p).Y I)‖ + Real.exp
+    (-(stagAcc k₁ A t : ℝ)) * (91 / 3 * dyadicGridLength G J.1) := by
   obtain ⟨c₂, C, A, θ₀, hc₂, hC, hA, hθ₀, hθ₁, hstag⟩ := twoEarliestIncrements κ
   obtain ⟨cp, Wp, c₁, C₁, c₂a, Ca, hcp, hWp, hc₁, hc₂a, hbt⟩ := baseTuple κ c₂ hc₂
   obtain ⟨d, s, S, hpar⟩ := baseParams κ C₁ Ca
@@ -774,7 +789,6 @@ theorem activeCellReduction (κ : LocalKernelClass) :
     push_cast at h3
     linarith
   set! L : ℝ := x ^ (C + 2) with hL_def
-  have hxpow : ∀ m : ℕ, 1 ≤ x ^ m := fun m => one_le_pow₀ hx1
   have hxL : x ≤ L := by
     calc x = x ^ 1 := (pow_one x).symm
       _ ≤ L := pow_le_pow_right₀ hx1 (by omega)
@@ -792,7 +806,7 @@ theorem activeCellReduction (κ : LocalKernelClass) :
   have h17B : 17 * Bt ^ 2 ≤ Real.exp L := by
     have h1 : (Real.sqrt 17 * Bt) ^ 2 ≤ Real.exp (x ^ (C + 1) / 2) ^ 2 :=
       pow_le_pow_left₀ (by positivity) hBt 2
-    rw [mul_pow, Real.sq_sqrt (by norm_num), ← Real.exp_nat_mul] at h1
+    rw [mul_pow, Real.sq_sqrt (by norm_num), ← Real.exp_natCast_mul] at h1
     refine h1.trans (Real.exp_le_exp.mpr ?_)
     push_cast
     linarith
@@ -809,29 +823,10 @@ theorem activeCellReduction (κ : LocalKernelClass) :
   set! H := max Bt Wp ^ 6 with hH_def
   have hWp1 : 1 ≤ Wp := le_trans (by linarith [Real.add_one_le_exp (2 : ℝ)]) hWp
   have hH1 : 1 ≤ H := one_le_pow₀ (le_trans hWp1 (le_max_right _ _))
-  have hHL : Real.log H ≤ L := by
-    have hmax : max Bt Wp ≤ Real.exp (x ^ (C + 1) / 2 + |Real.log Wp|) := by
-      apply max_le
-      · exact hBtx.trans (Real.exp_le_exp.mpr (by linarith [abs_nonneg (Real.log Wp)]))
-      · calc Wp = Real.exp (Real.log Wp) := (Real.exp_log (by linarith)).symm
-          _ ≤ _ := Real.exp_le_exp.mpr (by
-              have := le_abs_self (Real.log Wp)
-              have := hxpow (C + 1); linarith)
-    have hlog : Real.log (max Bt Wp) ≤ x ^ (C + 1) / 2 + |Real.log Wp| := by
-      rw [← Real.exp_le_exp, Real.exp_log (by positivity)]; exact hmax
-    rw [hH_def, Real.log_pow]
-    have h1 : 6 * (x ^ (C + 1) / 2 + |Real.log Wp|) ≤ L := by
-      have h2 : (3 + 6 * |Real.log Wp|) * x ^ (C + 1) ≤ x * x ^ (C + 1) :=
-        mul_le_mul_of_nonneg_right (by linarith) (by positivity)
-      have h3 : x * x ^ (C + 1) = L := by rw [hL_def]; ring
-      have h4 := hxpow (C + 1)
-      nlinarith only [abs_nonneg (Real.log Wp), hxW, hxL, h3]
-    push_cast
-    nlinarith only [hlog, h1]
+  have hHL : Real.log H ≤ L := log_max_pow_six_le hWp1 hx1 hBtx hxW
   -- the stagger cells
-  have hsz : ∀ I ∈ dyadicFiniteTree G J N, kernelHull G J N w I → ∀ l,
-      eLpNorm (stagTuple f g u t I l) 2
-        (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤
+  have hsz : ∀ I ∈ dyadicFiniteTree G J N, kernelHull G J N w I → ∀ l, eLpNorm (stagTuple f g u t
+      I l) 2 (normalizedIntervalMeasure (dyadicGridLeft G I.1 I.2) (dyadicGridLength G I.1)) ≤
           ENNReal.ofReal 2 := by
     intro I hI hIH l
     obtain ⟨D, ha₀, hr, -, -, hfD, hgD, -, -, -, -, hszD⟩ := hcells I hI hIH
@@ -860,8 +855,7 @@ theorem activeCellReduction (κ : LocalKernelClass) :
   have hbase := hbt' w hw f hfm hfq (Bf := fun ℓ => fitBudget Cq C (stagAcc k₁ A ℓ))
     (kk := fun ℓ => stagAcc k₁ A ℓ) hfit hu hut hpos (Hc := Bt) (Mt := Mt) hBf hMℓ
     (le_trans (Real.exp_pos _).le hη₀e) hpair hsz (L ^ 2) (Real.exp (-(L ^ (d + 2))))
-    ⌈L ^ (d + 1)⌉₊ ⌈L ^ 2⌉₊
-    ⌈L ^ s⌉₊ (⌊16 * fitBudget Cqa Ca ⌈L ^ 2⌉₊ ^ 2⌋₊ + 1)
+    ⌈L ^ (d + 1)⌉₊ ⌈L ^ 2⌉₊ ⌈L ^ s⌉₊ (⌊16 * fitBudget Cqa Ca ⌈L ^ 2⌉₊ ^ 2⌋₊ + 1)
     (⌊16 * fitBudget Cqa Ca ⌈L ^ s⌉₊ ^ 2⌋₊ + 1) hBp hε0 hε1 hka hkb hMa hMb
   dsimp only at hbase
   obtain ⟨ι, hι, B, hpack, hdisj, hB, hsum⟩ := hbase
@@ -875,18 +869,7 @@ theorem activeCellReduction (κ : LocalKernelClass) :
       rw [hL_def, ← pow_mul, ← pow_mul]; ring_nf
     rw [e]
     exact pow_le_pow_right₀ hx1 (Nat.le_add_right _ _)
-  have hηL : Real.exp (-L) ≤ η₀ := by
-    refine le_trans ?_ hη₀e
-    apply Real.exp_le_exp.mpr
-    have h1 : (k : ℝ) ^ θ₀ ≤ x := by
-      have := Real.rpow_le_rpow_of_exponent_le hx1 hθ₁
-      rwa [Real.rpow_one] at this
-    have h2 : 2 * x ≤ L := by
-      have : x ^ 2 ≤ L := pow_le_pow_right₀ hx1 (by omega)
-      have h5 : 2 * x ≤ x ^ 2 := by
-        rw [sq]; exact mul_le_mul_of_nonneg_right (by linarith only [hx16]) hx0
-      linarith only [this, h5]
-    linarith only [h1, h2]
+  have hηL : Real.exp (-L) ≤ η₀ := (exp_neg_pow_le_exp_neg_rpow hx16 hθ₁ C).trans hη₀e
   have hxk : Real.exp (-L) ≤ Real.exp (-(k : ℝ)) := Real.exp_le_exp.mpr (by
     rw [← hx_def]; linarith only [hxL])
   have hη0 : 0 ≤ η₀ := le_trans (Real.exp_pos _).le hη₀e

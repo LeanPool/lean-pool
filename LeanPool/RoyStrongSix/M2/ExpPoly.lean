@@ -239,9 +239,9 @@ theorem eq_zero_of_vanish_on_span {S : Set ((Fin d0 → K) × (Fin d1 → Kˣ))}
   let bas : Module.Basis b K (Fin s → K) := Module.Basis.mk hbli (by rw
     [Subtype.range_coe_subtype, Set.ofPred_mem_eq, hbtop])
   -- the pulled-back polynomial
-  let A' : MvPolynomial b K := MvPolynomial.aeval (fun k => ∑ i : b, MvPolynomial.C (i.1 k) *
+  let A' : MvPolynomial b K := MvPolynomial.aeval (fun k => ∑ i : b, MvPolynomial.C (i.val k) *
     MvPolynomial.X i) A
-  have hA' : ∀ u : b → K, MvPolynomial.eval u A' = MvPolynomial.eval (∑ i : b, u i • i.1) A := by
+  have hA' : ∀ u : b → K, MvPolynomial.eval u A' = MvPolynomial.eval (∑ i : b, u i • i.val) A := by
     intro u
     simp only [A', mv_eval_aeval, map_sum, map_mul, MvPolynomial.eval_C, MvPolynomial.eval_X]
     congr 2
@@ -254,11 +254,11 @@ theorem eq_zero_of_vanish_on_span {S : Set ((Fin d0 → K) × (Fin d1 → Kˣ))}
     simp only [Set.mem_pi, Set.mem_univ, Set.mem_range, forall_const] at hu
     choose n hn using hu
     rw [hA', map_zero]
-    obtain ⟨g, hg, hgL⟩ := hcomb (Finset.univ.image (fun i : b => i.1)) (by
+    obtain ⟨g, hg, hgL⟩ := hcomb (Finset.univ.image (fun i : b => i.val)) (by
         intro x hx
         simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range] at hx
         obtain ⟨i, rfl⟩ := hx
-        exact hbC i.2)
+        exact hbC i.property)
       (fun c => if h : c ∈ b then n ⟨c, h⟩ else 0)
     have := hA g hg
     rw [hgL, Finset.sum_image (fun i _ j _ h => Subtype.ext h)] at this
@@ -268,7 +268,7 @@ theorem eq_zero_of_vanish_on_span {S : Set ((Fin d0 → K) × (Fin d1 → Kˣ))}
   apply MvPolynomial.funext
   intro t
   rw [map_zero]
-  have : t = ∑ i : b, bas.repr t i • i.1 := by
+  have : t = ∑ i : b, bas.repr t i • i.val := by
     conv_lhs => rw [← bas.sum_repr t]
     exact Finset.sum_congr rfl fun i _ => by rw [Module.Basis.mk_apply]
   rw [this, ← hA', hA'0, map_zero]

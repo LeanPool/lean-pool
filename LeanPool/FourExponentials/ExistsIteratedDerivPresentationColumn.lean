@@ -276,8 +276,8 @@ theorem exists_iteratedDeriv_presentation_column
   obtain ⟨N, hN⟩ : ∃ N, N = T * b := ⟨_, rfl⟩
   have hX : T * (a + b) = Na + N := by rw [hNa, hN, Nat.mul_add]
   rw [hX, ← hNa]
-  have hja : ∀ j : Fin T, (j : ℕ) * a ≤ Na := fun j => hNa ▸ Nat.mul_le_mul_right a j.2.le
-  have hjb : ∀ j : Fin T, (j : ℕ) * b ≤ N := fun j => hN ▸ Nat.mul_le_mul_right b j.2.le
+  have hja : ∀ j : Fin T, (j : ℕ) * a ≤ Na := fun j => hNa ▸ Nat.mul_le_mul_right a j.isLt.le
+  have hjb : ∀ j : Fin T, (j : ℕ) * b ≤ N := fun j => hN ▸ Nat.mul_le_mul_right b j.isLt.le
   -- the exponential factor, presented
   have hszU : ∀ j k : Fin T, Sz
       (existsIteratedDerivPresentationColumnEpart ℓ r Lc H D Na N a b j k)

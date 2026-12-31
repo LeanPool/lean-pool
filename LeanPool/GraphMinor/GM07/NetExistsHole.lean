@@ -210,7 +210,7 @@ theorem exists_holes (hS : IsSurface Z) (hfam : IsArcFamily ℓ) {c : ℕ} {p : 
     have hcl : ∀ j < c, IsClosed (ρ j '' Icc 0 1) := fun j hj =>
       (isCompact_Icc.image_of_continuousOn (hρ j hj).1).isClosed
     set C := ρ e '' Icc 0 1 with hCdef
-    obtain ⟨φ, hφ⟩ : ∃ φ : Circle ≃ₜ C, ∀ u ∈ Icc (0 : ℝ) 1, (φ (ee u)).1 = ρ e u
+    obtain ⟨φ, hφ⟩ : ∃ φ : Circle ≃ₜ C, ∀ u ∈ Icc (0 : ℝ) 1, (φ (ee u)).val = ρ e u
       := exists_circle_param hc hi hl
     set U : Set Z := (⋃ j ∈ {j | j < c ∧ j ≠ e}, ρ j '' Icc 0 1)ᶜ with hU
     have hfinite : {j | j < c ∧ j ≠ e}.Finite :=
@@ -235,12 +235,12 @@ theorem exists_holes (hS : IsSurface Z) (hfam : IsArcFamily ℓ) {c : ℕ} {p : 
     obtain ⟨c1, c2, ω', hω', c3⟩ := concF_props (m := n) L' a₀ b4 fun y hy => ⟨(b3 y
       ((b2 y).mp hy)).1, (b3 y ((b2 y).mp hy)).2.1⟩
     obtain rfl := Option.mem_unique hω' hω
-    have s0 : SideVal (sW w) g (p e) (fun u => (φ (ee u)).1) := (h4 e le_rfl hec).2.congr fun u hu
+    have s0 : SideVal (sW w) g (p e) (fun u => (φ (ee u)).val) := (h4 e le_rfl hec).2.congr fun u hu
       => (hφ u hu).symm
     obtain ⟨g₁, d1, d2, d3⟩ := exists_pieces1 hS hC hUo hCU φ h1 s0 c1 c2
       (by rw [c3, concF_zero, b5])
     have hcnt := (h4 e le_rfl hec).1
-    obtain ⟨w₂, g₂, f1, f2, f3, f4, f5⟩ := exists_split_list (fun x => (φ (ee x)).1) n L' a₀
+    obtain ⟨w₂, g₂, f1, f2, f3, f4, f5⟩ := exists_split_list (fun x => (φ (ee x)).val) n L' a₀
       (p e) w g₁ b4 d1 hcnt h2 d2
     refine ⟨w₂, g₂, f1, f2, h3.trans f3, fun i hi1 hi2 => ?_, fun i hi α hα => ?_⟩
     · have q1 := h4 i (by omega) hi2

@@ -51,10 +51,10 @@ private theorem powTree_symmSecant_tendsto (μ : PtNorm 1) {t : ℝ}
   simp only [f, sub_sub_sub_cancel_right, mul_comm u]
 
 theorem powTree_exists_far_tangent_gap (μ : PtNorm 1)
-    (hstrict : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) :
+    (hstrict : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) :
     ∃ c : ℝ, 0 < c ∧ ∀ {t X Y : ℝ}, |t| ≤ 3 / 2 → DifferentiableAt ℝ (slopeCost μ) t →
       0 ≤ X → X / 4 ≤ |Y - t * X| →
-      powTangent μ t (pt2 X Y) + c * (|X| + |Y|) ≤ μ.1 (pt2 X Y) := by
+      powTangent μ t (pt2 X Y) + c * (|X| + |Y|) ≤ μ.val (pt2 X Y) := by
   obtain ⟨c, r, hc, hr, hgap⟩ := sc_exists_shape_gap μ hstrict (1 / 11) (by norm_num)
   refine ⟨c, hc, ?_⟩
   intro t X Y ht hd hX hfar

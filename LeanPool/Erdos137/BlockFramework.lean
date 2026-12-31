@@ -218,8 +218,7 @@ lemma mem_primeFactors_of_overlapg_pos {g k n p : ℕ} (hn : 1 ≤ n) (h : 1 ≤
 /-- For a prime power `q ^ e` with `q` prime, its `p`-valuation is `e` if `q = p`, else `0`. -/
 private lemma factorization_prime_pow_applyg {q : ℕ} (hq : q.Prime) (e p : ℕ) :
     (q ^ e).factorization p = if q = p then e else 0 := by
-  rw [Nat.Prime.factorization_pow hq]
-  rw [Finsupp.single_apply]
+  simp only [Nat.Prime.factorization_pow hq, Finsupp.single_apply, eq_comm]
 
 /-- The `p`-valuation of the over-count `Wg g k n`. -/
 lemma factorization_Wg {g k n : ℕ} (_hn : 1 ≤ n) (p : ℕ) :
@@ -258,7 +257,7 @@ theorem rad_blocksg_decomp (hg : 1 ≤ g) {k n : ℕ} (hn : 1 ≤ n) :
   intro p
   rw [factorization_blocksg_rad g k n p hn]
   rw [Nat.factorization_mul hradB_ne hW_ne]
-  simp only [Finsupp.add_apply]
+  simp only [add_apply]
   rw [factorization_rad_Bg hg hn p, factorization_Wg hn p]
   by_cases hp : p ∈ (Bg g k n).primeFactors
   · simp only [hp, ite_true]

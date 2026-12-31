@@ -192,13 +192,13 @@ noncomputable def cfcAuxOp : C(spectrum ℝ T, ℝ) →⋆ₐ[ℝ] (E →L[ℂ] 
     IsSelfAdjoint.P hT hn i
   map_zero' := by simp
   map_one' := by
-    simp only [ContinuousMap.one_apply, Complex.ofReal_one, one_smul]
+    simp only [one_apply, Complex.ofReal_one, one_smul]
     exact hT.sum_P_eq_one hn
   map_add' f g := by
-    simp only [ContinuousMap.coe_add, Pi.add_apply, Complex.ofReal_add, add_smul,
+    simp only [FunLike.coe_add, Pi.add_apply, Complex.ofReal_add, add_smul,
       Finset.sum_add_distrib]
   map_mul' f g := by
-    simp only [ContinuousMap.coe_mul, Pi.mul_apply, Complex.ofReal_mul]
+    simp only [FunLike.coe_mul, Pi.mul_apply, Complex.ofReal_mul]
     rw [Finset.sum_mul_sum]
     refine Finset.sum_congr rfl fun i _ ↦ ?_
     rw [(Finset.sum_eq_single i (fun j _ hj ↦ ?_)
@@ -211,8 +211,8 @@ noncomputable def cfcAuxOp : C(spectrum ℝ T, ℝ) →⋆ₐ[ℝ] (E →L[ℂ] 
     refine Finset.sum_congr rfl fun i _ ↦ ?_
     rw [star_smul, hT.star_P, RCLike.star_def, Complex.conj_ofReal]
   commutes' r := by
-    simp only [Algebra.algebraMap_eq_smul_one, ContinuousMap.coe_smul, Pi.smul_apply,
-      ContinuousMap.coe_one, Pi.one_apply, smul_eq_mul, mul_one]
+    simp only [Algebra.algebraMap_eq_smul_one, FunLike.coe_smul, Pi.smul_apply,
+      FunLike.coe_one, Pi.one_apply, smul_eq_mul, mul_one]
     rw [← Finset.smul_sum, hT.sum_P_eq_one hn, Complex.coe_smul]
 
 @[simp] lemma cfcAuxOp_apply (g : C(spectrum ℝ T, ℝ)) :

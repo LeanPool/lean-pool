@@ -57,7 +57,7 @@ omit [EmbeddedNumberField K] [EmbeddedNumberField L] in variable [NumberField K]
 `x` in `K` that is a local norm (a limit of norms from `L`) at every finite place is a norm. -/
 lemma hasse_norm [IsCyclic Gal(L/K)] (x : Kˣ) (H : ∀ v : FinPlace K,
   algebraMap K _ x ∈ closure (range fun y : L ↦ algebraMap K (LocField v) (norm K y))) (h :
-  IsTotallyPositive x.1) : ∃ z : Lˣ, z.map (norm K) = x := by
+  IsTotallyPositive x.val) : ∃ z : Lˣ, z.map (norm K) = x := by
   algebraize [Ω.fieldEmb L, (Ω.fieldEmb L).comp (algebraMap K L)]
   cases exists_char_of_isCyclic ‹_›
   exact (cyclicClass_eq_zero_iff_norm (J :=
@@ -71,14 +71,15 @@ lemma index_ker_char_artinMap : ((abelianLift χ).comp (artinMap Γ)).ker.index 
 
 /-- Let L/K be the extension cut out by the character χ. A finite idele a has χ(Art a) trivial
 exactly when a is a totally positive element of K^× times the norm of a finite idele of L. -/
-lemma char_artinMap_eq_one_iff a : abelianLift χ (artinMap Γ a) = 1 ↔ ∃ x y, IsTotallyPositive x.1 ∧
+lemma char_artinMap_eq_one_iff a : abelianLift χ (artinMap Γ a) = 1 ↔ ∃ x y,
+    IsTotallyPositive x.val ∧
   a = principalIdele x * .map (adeleNorm K L) y := (second_inequality L (isOpen_of_mem_nhds ((⨅ φ :
   K →+* ℝ, (Units.posSubgroup ℝ).comap (Units.map φ)).map principalIdele ⊔ _)
   ((eventually_artinAt_eq_one χ).mono fun a ⟨m, t⟩ ↦ mem_sup_right (map_le_range _ _
   (mem_of_locIdele_mem (isCompact_idelesUnitOff_empty.image_auto _).isClosed
   ((FinPlace.comap_surjective _).forall.2
   ((exists_localNorm_of_abelianLift_artinAt (t _)).imp' _ fun y e ↦ ⟨locIdele_mem_idelesUnitOff
-  (by simpa [mem_idelesUnitOff.1 m, ideleAt, le_antisymm_iff] using congr(‖$e.1‖ = 1)), e ▸
+  (by simpa [mem_idelesUnitOff.1 m, ideleAt, le_antisymm_iff] using congr(‖$(e).val‖ = 1)), e ▸
   adeleNorm_locIdele · y⟩)))))) (mem_sup_left ⟨·, mem_iInf.2 ·, rfl⟩) (mem_sup_right ⟨·, rfl⟩)).rec
   fun _ k ↦ by simpa [mem_sup, eq_comm] using! (congr(a ∈ $(eq_of_le_of_not_lt
   (by simpa [LE.le] using (by simp [artinMap_principalIdele (x := ·) ·]))

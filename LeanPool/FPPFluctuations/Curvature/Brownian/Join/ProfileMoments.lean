@@ -39,7 +39,7 @@ open CurvatureVariance FPPLattice CurvatureVariance.Infra.FPP
 theorem join_profileGap_moments (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) {κ : ℝ} (hκ : 0 < κ)
-    (hgap : ∀ t : ℝ, |t| ≤ 5 / 4 → |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ)
+    (hgap : ∀ t : ℝ, |t| ≤ 5 / 4 → |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ)
     {r c C θ : ℝ} (hr : 0 < r) (hc : 0 < c) (hC : 0 < C) (hθ : 0 < θ)
     (hflat : ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ N : ℕ, 1 ≤ N → ∀ b : ℝ, 1 ≤ b →
       P {ω | b * scaleR μ N t < |(regFlat μ t (deriv (slopeCost μ) t) 0 N 0 ω).toReal|} ≤
@@ -54,8 +54,8 @@ theorem join_profileGap_moments (F : Measure ℝ≥0) [IsProbabilityMeasure F] (
   obtain ⟨U, u, hUpos, hu, htrail⟩ := measure_walkCost_gt_le_of_useful F hU
   obtain ⟨MW, hMW, hw⟩ := loc_moment_of_tail hu zero_lt_one hr
   obtain ⟨MF, hMF, hf⟩ := loc_moment_of_tail hc hθ hr
-  let V := |slopeCost μ 0| + (5 / 2) * μ.1 (pt2 0 1)
-  have hV : 0 ≤ V := add_nonneg (abs_nonneg _) (mul_nonneg (by norm_num) (apply_nonneg μ.1 _))
+  let V := |slopeCost μ 0| + (5 / 2) * μ.val (pt2 0 1)
+  have hV : 0 ≤ V := add_nonneg (abs_nonneg _) (mul_nonneg (by norm_num) (apply_nonneg μ.val _))
   let C' := max C (Real.exp c)
   let K := 2 ^ r * (2 ^ r * ((U + V) ^ r + U * MW) + D ^ r * (C' * MF))
   have hK : 0 ≤ K := by dsimp only [K, C']; positivity

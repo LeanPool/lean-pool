@@ -123,7 +123,7 @@ def toCuspForm (ω : AlgebraicCurve.regularDifferentials ℂ K) :
     intro A hA
     obtain ⟨γ, hγ, rfl⟩ := hA
     obtain ⟨a, b, c, e, ha, hb, hc, he, hb0, he0, hω⟩ :=
-      exists_rep N K (ω : KaehlerDifferential ℂ K) ω.2
+      exists_rep N K (ω : KaehlerDifferential ℂ K) ω.property
     exact slash_eq_self_of_mem_Gamma_of_mul_eq N (Ψ N K ω) ((Ψ_spec N K).2.1 ω) a b c e ha hb hc he
       hb0 he0 ((Ψ_spec N K).2.2 ω a b c e ha hb hc he hb0 he0 hω) γ hγ
   holo' := (Ψ_spec N K).2.1 ω
@@ -132,7 +132,8 @@ def toCuspForm (ω : AlgebraicCurve.regularDifferentials ℂ K) :
     rw [Subgroup.IsArithmetic.isCusp_iff_isCusp_SL2Z] at hc
     rw [OnePoint.isZeroAt_iff_forall_SL2Z hc]
     intro δ _
-    exact isZeroAtImInfty_slash_of_mem_regularDifferentials N K (ω : KaehlerDifferential ℂ K) ω.2
+    exact isZeroAtImInfty_slash_of_mem_regularDifferentials N K
+      (ω : KaehlerDifferential ℂ K) ω.property
       (Ψ N K ω) (fun a b c e ha hb hc he hb0 he0 hω => (Ψ_spec N K).2.2 ω a b c e ha hb hc he hb0
         he0 hω) δ
 

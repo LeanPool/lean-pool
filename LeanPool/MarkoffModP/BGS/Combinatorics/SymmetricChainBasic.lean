@@ -98,22 +98,22 @@ private theorem key_injective_on_antichain
     (antichain : Finset P)
     (hantichain : IsAntichain (· ≤ ·) (antichain : Set P)) :
     Function.Injective
-      (fun x : ↥antichain ↦ decomposition.key x.1) := by
+      (fun x : ↥antichain ↦ decomposition.key x.val) := by
   intro x y hkey
   apply Subtype.ext
-  rcases hxcode : decomposition.equiv x.1 with ⟨kx, ix⟩
-  rcases hycode : decomposition.equiv y.1 with ⟨ky, iy⟩
+  rcases hxcode : decomposition.equiv x.val with ⟨kx, ix⟩
+  rcases hycode : decomposition.equiv y.val with ⟨ky, iy⟩
   have hkey' : kx = ky := by
     simpa [key, hxcode, hycode] using hkey
   subst ky
   rcases le_total ix iy with hxy | hyx
-  · have hle : x.1 ≤ y.1 := by
+  · have hle : x.val ≤ y.val := by
       have hdecode :=
         decomposition.decode_mono kx ix iy hxy
-      have hxback : decomposition.equiv.symm ⟨kx, ix⟩ = x.1 := by
+      have hxback : decomposition.equiv.symm ⟨kx, ix⟩ = x.val := by
         apply decomposition.equiv.injective
         simp [hxcode]
-      have hyback : decomposition.equiv.symm ⟨kx, iy⟩ = y.1 := by
+      have hyback : decomposition.equiv.symm ⟨kx, iy⟩ = y.val := by
         apply decomposition.equiv.injective
         simp [hycode]
       simpa [hxback, hyback] using hdecode
@@ -121,13 +121,13 @@ private theorem key_injective_on_antichain
     exact
       (hantichain (by simp)
         (by simp) hne) hle
-  · have hle : y.1 ≤ x.1 := by
+  · have hle : y.val ≤ x.val := by
       have hdecode :=
         decomposition.decode_mono kx iy ix hyx
-      have hxback : decomposition.equiv.symm ⟨kx, ix⟩ = x.1 := by
+      have hxback : decomposition.equiv.symm ⟨kx, ix⟩ = x.val := by
         apply decomposition.equiv.injective
         simp [hxcode]
-      have hyback : decomposition.equiv.symm ⟨kx, iy⟩ = y.1 := by
+      have hyback : decomposition.equiv.symm ⟨kx, iy⟩ = y.val := by
         apply decomposition.equiv.injective
         simp [hycode]
       simpa [hxback, hyback] using hdecode
@@ -148,8 +148,8 @@ theorem antichain_card_le_central_rank
   classical
   let centerMap : ↥antichain → {x : P // rank x = total / 2} :=
     fun x ↦
-      ⟨decomposition.center (decomposition.key x.1),
-        decomposition.rank_center (decomposition.key x.1)⟩
+      ⟨decomposition.center (decomposition.key x.val),
+        decomposition.rank_center (decomposition.key x.val)⟩
   have hkeyInjective :=
     decomposition.key_injective_on_antichain antichain hantichain
   have hcenterInjective : Function.Injective centerMap := by

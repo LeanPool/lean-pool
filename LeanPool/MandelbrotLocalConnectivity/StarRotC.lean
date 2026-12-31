@@ -220,6 +220,6 @@ theorem star_cen {T : TuningData} (hRM : Ident.RiemannMapping) (hR : Pseudo.Rays
     (hRY : ∀ c ∈ M, ∀ θ t : ℝ, 0 < t → R c θ t = Crossing.rayG (fun w => Y w c) θ t)
     (hRL : Centers.RaysLand) (hsep : ∀ w i, ¬T.satellite i → SepFact R (HC.cen T w i)) :
     ∀ w i, ¬T.satellite i → Prim.StarFacts R (HC.cen T w i) := fun w i hi =>
-  starFacts hRM hR hY hRY hRL (T.comp (w ++ [i]) ⟨0, zero_mem_M⟩).2 (hsep w i hi)
+  starFacts hRM hR hY hRY hRL (T.comp (w ++ [i]) ⟨0, zero_mem_M⟩).property (hsep w i hi)
 
 end MLC.StarRot

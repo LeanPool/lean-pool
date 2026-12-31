@@ -39,13 +39,13 @@ noncomputable def coeffVectorToMonic
 noncomputable def monicToCoeffVector
     (p n : ℕ) :
     MonicDeg p n → (Fin n → ZMod p) :=
-  fun f i => f.1.coeff i
+  fun f i => f.val.coeff i
 
 theorem coeffVector_left_inv
     (p n : ℕ) [Fact p.Prime] (a : Fin n → ZMod p) :
     monicToCoeffVector p n (coeffVectorToMonic p n a) = a := by
   funext i
-  exact monicFromCoeffs_coeff_lt p n i.1 i.2 a
+  exact monicFromCoeffs_coeff_lt p n i.val i.isLt a
 
 theorem coeffVector_right_inv
     (p n : ℕ) [Fact p.Prime] (f : MonicDeg p n) :
@@ -56,21 +56,21 @@ theorem coeffVector_right_inv
   have hgDeg : g.natDegree = n :=
     natDegree_eq_of_degree_eq_some
       (monicFromCoeffs_degree p n (monicToCoeffVector p n f))
-  change g = f.1
+  change g = f.val
   apply AddMonoidAlgebra.ext
   ext k
   by_cases hk : k < n
-  · change g.coeff k = f.1.coeff k
+  · change g.coeff k = f.val.coeff k
     simpa [g, monicToCoeffVector] using
       (monicFromCoeffs_coeff_lt p n k hk (monicToCoeffVector p n f))
   · have hnk : n ≤ k := Nat.le_of_not_gt hk
     by_cases hEq : k = n
     · subst k
-      have hfTop : f.1.coeff n = 1 := by
+      have hfTop : f.val.coeff n = 1 := by
         calc
-          f.1.coeff n = f.1.leadingCoeff := by
-            rw [Polynomial.leadingCoeff, f.2.2]
-          _ = 1 := f.2.1
+          f.val.coeff n = f.val.leadingCoeff := by
+            rw [Polynomial.leadingCoeff, f.property.2]
+          _ = 1 := f.property.1
       have hgTop : g.coeff n = 1 := by
         calc
           g.coeff n = g.leadingCoeff := by
@@ -78,8 +78,8 @@ theorem coeffVector_right_inv
           _ = 1 := hgMonic
       exact hgTop.trans hfTop.symm
     · have hlt : n < k := lt_of_le_of_ne hnk (Ne.symm hEq)
-      have hf0 : f.1.coeff k = 0 :=
-        coeff_eq_zero_of_natDegree_lt (by simpa [f.2.2] using hlt)
+      have hf0 : f.val.coeff k = 0 :=
+        coeff_eq_zero_of_natDegree_lt (by simpa [f.property.2] using hlt)
       have hg0 : g.coeff k = 0 :=
         coeff_eq_zero_of_natDegree_lt (by simpa [hgDeg] using hlt)
       exact hg0.trans hf0.symm

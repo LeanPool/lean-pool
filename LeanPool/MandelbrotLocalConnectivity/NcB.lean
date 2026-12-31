@@ -74,8 +74,8 @@ theorem glue [SimplyConnectedSpace B] [LocallyPathConnectedSpace B] (U : ι → 
   obtain ⟨σ, ⟨-, h2⟩, -⟩ :=
     hcov.existsUnique_continuousMap_lifts (ContinuousMap.id B) (a₀ := b₀) (e₀ :=
       (⟨b₀, (1 : G)⟩ : Z.TotalSpace)) rfl
-  have h3 : ∀ y, (σ y).1 = y := fun y => congrFun h2 y
-  let W : B → G := fun y => (show G from (σ y).2) * w (ix (σ y).1) (σ y).1
+  have h3 : ∀ y, (σ y).proj = y := fun y => congrFun h2 y
+  let W : B → G := fun y => (show G from (σ y).snd) * w (ix (σ y).proj) (σ y).proj
   refine ⟨W, fun i b hb => ?_⟩
   have h4 : ContinuousAt (Z.localTriv i) (σ b) :=
     (Z.localTriv i).continuousAt
@@ -342,7 +342,7 @@ theorem readerE {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {G : X �
   · exact ⟨fun _ => 1, fun x hx => absurd hx (notMem_empty x)⟩
   have := hs.contractibleSpace hne
   have := hs.locallyPathConnectedSpace
-  choose U h1 h2 w h3 using fun b : s => N.loc (ha b.1 b.2)
+  choose U h1 h2 w h3 using fun b : s => N.loc (ha b.val b.property)
   let G' : s → ℂ := fun b => G b
   have hG' : Continuous G' := continuousOn_iff_continuous_domRestrict.1 hG
   have h4 : ∀ i, IsOpen (G' ⁻¹' U i) := fun i => (h1 i).preimage hG'
@@ -373,13 +373,13 @@ theorem readerE {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {G : X �
   obtain ⟨g, hg⟩ := h5 ⟨x, hx⟩ ⟨x, hx⟩ (h2 _)
   rw [(h4 _).nhdsWithin_eq (h2 ⟨x, hx⟩)] at hg
   refine ⟨W ⟨x, hx⟩ * (w ⟨x, hx⟩ (G x))⁻¹ * g, ?_⟩
-  rw [nhdsWithin_eq_map_subtype_coe hx, eventually_map]
+  rw [nhdsWithin_eq_map_subtypeVal hx, eventually_map]
   filter_upwards [h7, hg] with y h8 h9
   have h10 :
     (if h : (y : X) ∈ s then W ⟨y, h⟩ else 1) =
       W ⟨x, hx⟩ * (w ⟨x, hx⟩ (G x))⁻¹ * w ⟨x, hx⟩ (G y) :=
     by
-    rw [dite_eq_left y.2]; change W y = _
+    rw [dite_eq_left y.property]; change W y = _
     have h11 : W y * (w ⟨x, hx⟩ (G y))⁻¹ = W ⟨x, hx⟩ * (w ⟨x, hx⟩ (G x))⁻¹ := h8
     rw [← h11]; group
   simp only [h10]

@@ -44,7 +44,7 @@ theorem Side.card_of_pv (e : y = S.pv x) : X = S.tri x := by
   have hB : S.TSet (X \ S.tri x) := H.ts.sdiff h ht
   by_contra hne
   have h1 : (X \ S.tri x).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     exact fun h2 => hne (Subset.antisymm (sdiff_eq_empty_iff_subset.1 h2) hsub)
   have h2 := M.two_exits hB h1 fun h3 => (mem_sdiff.1 (h3 ▸ hxA)).2 Reg.mem_tri_self
   have h3 : S.exits (X \ S.tri x) ⊆ {S.lk (S.nx x)} := by

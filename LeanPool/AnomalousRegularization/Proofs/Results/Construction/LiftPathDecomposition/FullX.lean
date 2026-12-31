@@ -254,9 +254,9 @@ def valF (k g : ℕ) (cd : Fin g → StepDat) : Vec 2 → Vec 2 → ℝ :=
 /-- The source flux of the last step applied to the degree-`k` value of the prefix. -/
 def fluxS (k g : ℕ) (cd : Fin (g + 1) → StepDat) (ε : ℝ) (κ : Fin 2) : Vec 2 → Vec 2 → ℝ :=
   fun X z => ∑ d : Finset.Icc 2 C.D,
-    if d.1 ≤ (cd (Fin.last g)).1 then
-      ∑ α : DerivativeWord2 (d.1 - 1),
-        (cd (Fin.last g)).2 d.1 α C.t X z κ * dEpsWord C.η ε α (C.valF k g (Fin.init cd)) X z
+    if d.val ≤ (cd (Fin.last g)).1 then
+      ∑ α : DerivativeWord2 (d.val - 1),
+        (cd (Fin.last g)).2 d.val α C.t X z κ * dEpsWord C.η ε α (C.valF k g (Fin.init cd)) X z
     else 0
 
 /-- The `D_ε`-divergence of `fluxS`. -/
@@ -390,14 +390,14 @@ theorem epsPoly_fluxS {r : ℕ} (hT : C.GoodT (r + 1 + C.D)) (hg₀ : ContDiff �
     (κ : Fin 2) : EpsPoly False C.D (r + 1) (fun ε => C.fluxS k g cd ε κ) := by
   unfold fluxS
   refine EpsPoly.sum _ fun d _ => ?_
-  by_cases hd : d.1 ≤ (cd (Fin.last g)).1
+  by_cases hd : d.val ≤ (cd (Fin.last g)).1
   · simp only [hd, ite_true]
     refine EpsPoly.sum _ fun α _ => ?_
-    have hdm : d.1 - 1 ≤ C.D := by have := (Finset.mem_Icc.mp d.2).2; omega
-    have hv : CoefField False (r + 1 + (d.1 - 1)) (C.valF k g (Fin.init cd)) :=
+    have hdm : d.val - 1 ≤ C.D := by have := (Finset.mem_Icc.mp d.property).2; omega
+    have hv : CoefField False (r + 1 + (d.val - 1)) (C.valF k g (Fin.init cd)) :=
       ⟨(C.goodField_valF hT hg₀ k g _).mono (by omega), fun h => h.elim⟩
     have hw := (EpsPoly.dEpsWord C.η α (EpsPoly.const hv)).mono_deg (q' := C.D) (by omega)
-    exact (hw.mulGood ((hcd d.1 α κ).mono (by omega)))
+    exact (hw.mulGood ((hcd d.val α κ).mono (by omega)))
   · simp only [hd, ite_false]
     exact EpsPoly.zero
 
@@ -609,13 +609,13 @@ theorem sourceFlux_valField {Dm : ℕ} (F : FamData ι hs) (Q : LiftOperatorData
   funext v
   rw [hQ, sum_walkVec_apply]
   -- the word derivatives of the value field, read at a component
-  have hdw : ∀ (d : Finset.Icc 2 C.D) (α : DerivativeWord2 (d.1 - 1)) (u : ι),
+  have hdw : ∀ (d : Finset.Icc 2 C.D) (α : DerivativeWord2 (d.val - 1)) (u : ι),
       dEpsWord C.η ε α (valField F C e k g) X z u =
         ∑ q' : F.Walk g w u, dEpsWord C.η ε α (C.valF k g (F.walkDat q')) X z • F.compMap q' e := by
     intro d α u
     have hgood : ∀ p ∈ (Finset.univ : Finset (WalkFrom F g w)),
-        GoodField (d.1 - 1) (C.valF k g (F.walkDat p.2)) := fun p _ =>
-      (C.goodField_valF hT hg₀ k g _).mono (by have := (Finset.mem_Icc.mp d.2).2; omega)
+        GoodField (d.val - 1) (C.valF k g (F.walkDat p.2)) := fun p _ =>
+      (C.goodField_valF hT hg₀ k g _).mono (by have := (Finset.mem_Icc.mp d.property).2; omega)
     have h := dEpsWord_clm_sum Finset.univ (walkL F e) α hgood C.η ε
     simp only [walkL_apply] at h
     rw [show valField F C e k g = fun X z => ∑ p : WalkFrom F g w,

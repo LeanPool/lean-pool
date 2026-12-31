@@ -42,12 +42,12 @@ theorem ratFuncFinitePlace_degree_le_finite
       ratFuncFinitePlaceDegree p ≤ n} := by
   let f : {p : IsDedekindDomain.HeightOneSpectrum K[X] //
       ratFuncFinitePlaceDegree p ≤ n} → Fin (n + 1) → K :=
-    fun p i => (finitePlaceNormalizedPrime p.1 : K[X]).coeff i
+    fun p i => (finitePlaceNormalizedPrime p.val : K[X]).coeff i
   apply Finite.of_injective f
   intro p q hpq
   apply Subtype.ext
-  have hr : finitePlaceNormalizedPrime p.1 =
-      finitePlaceNormalizedPrime q.1 := by
+  have hr : finitePlaceNormalizedPrime p.val =
+      finitePlaceNormalizedPrime q.val := by
     apply Subtype.ext
     apply AddMonoidAlgebra.ext
     ext m
@@ -55,17 +55,17 @@ theorem ratFuncFinitePlace_degree_le_finite
     · exact congrFun hpq ⟨m, Nat.lt_succ_iff.mpr hm⟩
     · have hnm : n < m := Nat.lt_of_not_ge hm
       rw [Polynomial.coeff_eq_zero_of_natDegree_lt
-          (lt_of_le_of_lt p.2 hnm),
+          (lt_of_le_of_lt p.property hnm),
         Polynomial.coeff_eq_zero_of_natDegree_lt
-          (lt_of_le_of_lt q.2 hnm)]
+          (lt_of_le_of_lt q.property hnm)]
   calc
-    p.1 = normalizedPrimeFinitePlace (K := K)
-        (finitePlaceNormalizedPrime p.1) :=
-      (normalizedPrimeFinitePlace_finitePlaceNormalizedPrime p.1).symm
+    p.val = normalizedPrimeFinitePlace (K := K)
+        (finitePlaceNormalizedPrime p.val) :=
+      (normalizedPrimeFinitePlace_finitePlaceNormalizedPrime p.val).symm
     _ = normalizedPrimeFinitePlace (K := K)
-        (finitePlaceNormalizedPrime q.1) :=
+        (finitePlaceNormalizedPrime q.val) :=
       congrArg (normalizedPrimeFinitePlace (K := K)) hr
-    _ = q.1 := normalizedPrimeFinitePlace_finitePlaceNormalizedPrime q.1
+    _ = q.val := normalizedPrimeFinitePlace_finitePlaceNormalizedPrime q.val
 
 /-- A finite extension of `K(X)` has only finitely many finite places of
 degree at most `n`. -/
@@ -92,29 +92,29 @@ theorem finiteExtensionFinitePlace_degree_le_finite
   let Base := {p : IsDedekindDomain.HeightOneSpectrum K[X] //
     ratFuncFinitePlaceDegree p ≤ n}
   let Fiber : Base → Type _ := fun p =>
-    p.1.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L)
+    p.val.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L)
   let : Finite Base := ratFuncFinitePlace_degree_le_finite K n
   let : Fintype Base := Fintype.ofFinite Base
   let (p : Base) : Fintype (Fiber p) := by
     dsimp only [Fiber]
     exact Set.Finite.fintype
-      (IsDedekindDomain.primesOver_finite p.1.asIdeal
+      (IsDedekindDomain.primesOver_finite p.val.asIdeal
         (RatFuncFiniteIntegralClosure K L))
   let f : {q : FiniteExtensionFinitePlace K L //
       finiteExtensionPlaceDegree K L (.inl q) ≤ n} →
       Σ p : Base, Fiber p := fun q => by
-    let p := IsDedekindDomain.HeightOneSpectrum.under K[X] q.1
+    let p := IsDedekindDomain.HeightOneSpectrum.under K[X] q.val
     have hp : ratFuncFinitePlaceDegree p ≤ n := by
       apply (Nat.le_mul_of_pos_left _
-        (Ideal.inertiaDeg_pos q.1.asIdeal K[X])).trans
-      simpa only [finiteExtensionPlaceDegree, p] using q.2
+        (Ideal.inertiaDeg_pos q.val.asIdeal K[X])).trans
+      simpa only [finiteExtensionPlaceDegree, p] using q.property
     exact ⟨⟨p, hp⟩,
-      (finitePlaceFiberEquivPrimesOver K L p) ⟨q.1, by simp [p]⟩⟩
+      (finitePlaceFiberEquivPrimesOver K L p) ⟨q.val, by simp [p]⟩⟩
   refine Finite.of_injective f ?_
   intro q r hqr
   apply Subtype.ext
   exact IsDedekindDomain.HeightOneSpectrum.ext
-    (congrArg (fun z : Σ p : Base, Fiber p => z.2.1) hqr)
+    (congrArg (fun z : Σ p : Base, Fiber p => z.2.val) hqr)
 
 /-- A finite extension of `K(X)` has only finitely many exhaustive places of
 degree at most `n`.  The finite branch is the preceding theorem; the branch

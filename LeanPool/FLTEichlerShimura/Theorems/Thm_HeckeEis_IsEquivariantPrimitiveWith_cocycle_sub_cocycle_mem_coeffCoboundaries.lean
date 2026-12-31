@@ -69,8 +69,11 @@ theorem solution
     hF.cocycle - hG.cocycle ∈ HeckeEis.coeffCoboundaries ρ := by
   rw [mem_coeffCoboundaries_iff]
   refine ⟨-v, funext fun γ => ?_⟩
-  change ρ γ (-v) - -v = (F ((γ : SL(2, ℤ)) • I) - ρ γ (F I)) - (G ((γ : SL(2, ℤ)) • I) - ρ γ (G I))
-  rw [map_neg, sub_eq_iff_eq_add.mp (h ((γ : SL(2, ℤ)) • I)), sub_eq_iff_eq_add.mp (h I), map_add]
+  change ρ γ (-v) - -v =
+    (F ((γ : SL(2, ℤ)) • UpperHalfPlane.I) - ρ γ (F UpperHalfPlane.I)) -
+      (G ((γ : SL(2, ℤ)) • UpperHalfPlane.I) - ρ γ (G UpperHalfPlane.I))
+  rw [map_neg, sub_eq_iff_eq_add.mp (h ((γ : SL(2, ℤ)) • UpperHalfPlane.I)),
+    sub_eq_iff_eq_add.mp (h UpperHalfPlane.I), map_add]
   abel
 
 end privateSection

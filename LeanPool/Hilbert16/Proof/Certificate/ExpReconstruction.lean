@@ -100,7 +100,7 @@ that result, at zero steps Y encloses exp(w) = exp(w)^(2^0). At a successor
 step the ordered nonnegative input interval permits `R01_IntervalSquare`, so the
 next output encloses (exp(w)^(2^j))^2 = exp(w)^(2^(j+1)) and retains ordered
 nonnegative endpoints. Thus after r steps the output encloses exp(w)^(2^r).
-Mathlib's `Real.exp_nat_mul` rewrites this as exp(2^r*w). If x > 0 then
+Mathlib's `Real.exp_natCast_mul` rewrites this as exp(2^r*w). If x > 0 then
 cast(natAbs x) = cast(x) and w = t; if x < 0 then cast(natAbs x) = -cast(x)
 and w = -t. In either case, cancellation of the positive real factor 2^r gives
 2^r*w = x/s. This proves the reconstruction enclosure and output invariants.
@@ -168,7 +168,7 @@ theorem expReconstruction_correct : ExpReconstructionSpec := by
     have hvalue := hi.2.2.2 _ hY.2.2
     have hexp : Real.exp ((x : ℝ) / ((scale : ℝ) * (2 : ℝ) ^ r)) ^ (2 ^ r : ℕ) =
         Real.exp ((x : ℝ) / (scale : ℝ)) := by
-      rw [← Real.exp_nat_mul, Nat.cast_pow, Nat.cast_ofNat]
+      rw [← Real.exp_natCast_mul, Nat.cast_pow, Nat.cast_ofNat]
       congr 1
       field_simp
     rw [hexp] at hvalue

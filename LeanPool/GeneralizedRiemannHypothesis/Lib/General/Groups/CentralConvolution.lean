@@ -39,7 +39,8 @@ lemma IsCentralProj.sum_norm_conv_le (he : IsCentralProj e) {H} [Group H] [Finty
     (f : H → V) : ∑ s, ‖∑ t, e.coeff t • f ((φ t)⁻¹ * s)‖ ^ 2 ≤ ∑ s, ‖f s‖ ^ 2 := by
   let L t := LinearIsometryEquiv.piLpCongrLeft 2 ℂ V (.mulLeft (φ t))
   choose K _ h using LinearMap.isSymmetricProjection_iff_eq_coe_starProjection.1 ⟨he.1.map _,
-    he.self_adjoint ⟨⟨(L · |>.1.1), by aesop⟩, by aesop⟩ 1 (innerₛₗ ℂ) (L · |>.inner_map_map)⟩
+    he.self_adjoint ⟨⟨(L · |>.toLinearEquiv.toLinearMap), by aesop⟩, by
+    aesop⟩ 1 (innerₛₗ ℂ) (L · |>.inner_map_map)⟩
   simpa (disch := positivity) [PiLp.norm_eq_of_L2, asAlgebraHom_eq_sum, L] using
     congr(‖$h (.toLp 2 f)‖).trans_le (K.norm_starProjection_apply_le _)
 

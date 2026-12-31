@@ -26,7 +26,7 @@ variable {S X : Type} [TopologicalSpace S] [TopologicalSpace X] [T2Space S] [T2S
 with the same arcs, in each surface that holds it. -/
 theorem exists_boundaryDrawing (hX : IsSurface X) {i : X → S} (hi : IsClosedEmbedding i) {N : Set
   X} (hN : N.Finite) (hsub : N ⊆ bd X)
-    (h2 : ∀ C : cuffs X, ∃ p ∈ N ∩ C.1, ∃ q ∈ N ∩ C.1, p ≠ q) :
+    (h2 : ∀ C : cuffs X, ∃ p ∈ N ∩ C.val, ∃ q ∈ N ∩ C.val, p ≠ q) :
     ∃ K : Drawing S, K.U = i '' bd X ∧ K.V = i '' N ∧ arcComponentsIn (K.U \ K.V)
       = image i '' arcComponentsIn (bd X \ N) := by
   have himd : i '' bd X \ i '' N = i '' (bd X \ N) := (image_sdiff hi.injective _ _).symm
@@ -110,7 +110,7 @@ theorem arc_tail_eq {f : Circle ≃ₜ Θ} {W : Set X} {a b a' b' : ℝ} (hab : 
 
 /-- There are at most as many arcs as marked points. -/
 theorem ncard_arcs_le (hX : IsSurface X) {N : Set X} (hN : N.Finite) (h2 : ∀ C : cuffs X, ∃ p ∈ N ∩
-  C.1, ∃ q ∈ N ∩ C.1, p ≠ q) :
+  C.val, ∃ q ∈ N ∩ C.val, p ≠ q) :
     (arcComponentsIn (bd X \ N)).ncard ≤ N.ncard := by
   classical
   rcases (arcComponentsIn (bd X \ N)).eq_empty_or_nonempty with he | ⟨c₀, hc₀⟩

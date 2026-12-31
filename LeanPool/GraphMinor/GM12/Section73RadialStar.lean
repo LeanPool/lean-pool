@@ -148,7 +148,7 @@ theorem radial_star_subset_deleted_region
         · intro hy
           exact ⟨p.symm ⟨y, hy⟩, congrArg Subtype.val (p.apply_symm_apply ⟨y, hy⟩)⟩
       rw [← hrange]
-      exact isPreconnected_range (continuous_subtype_val.comp p.continuous)
+      exact isPreconnected_range (continuous_subtypeVal.comp p.continuous)
     exact subset_region hr' hc hdis he.2 hvr' hxe
 
 /-- The radial-star contraction may fix every point outside the

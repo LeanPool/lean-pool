@@ -276,7 +276,7 @@ theorem NormalizedLocalH1Carrier.stronglyMeasurable_globalValueRepresentative
     StronglyMeasurable z.globalValueRepresentative := by
   exact (measurable_localGradientShellLift _ fun n =>
     (stronglyMeasurable_localValueStrongRepresentative z n).measurable.comp
-      measurable_subtype_coe).stronglyMeasurable
+      measurable_subtypeVal).stronglyMeasurable
 
 /-- The global gradient representative is strongly measurable. -/
 theorem NormalizedLocalH1Carrier.stronglyMeasurable_globalGradientRepresentative
@@ -284,7 +284,7 @@ theorem NormalizedLocalH1Carrier.stronglyMeasurable_globalGradientRepresentative
     StronglyMeasurable z.globalGradientRepresentative := by
   exact (measurable_localGradientShellLift _ fun n =>
     (stronglyMeasurable_localGradientStrongRepresentative z n).measurable.comp
-      measurable_subtype_coe).stronglyMeasurable
+      measurable_subtypeVal).stronglyMeasurable
 
 private theorem NormalizedLocalH1Carrier.globalValueRepresentative_ae_eq_strong
     {d : ℕ} (z : NormalizedLocalH1Carrier d) (n : ℕ) :

@@ -246,9 +246,10 @@ theorem fibreGraphSource_memLp_and_mean_zero (η Cw : ℝ) {v : ℝ → Vec 2 �
     (hb.comp (measurable_const.prodMk measurable_id)) (hB t)
     (hD.1.2.2.1 t (mem_univ t)).1
   have hp1 : MemLp (fun x => b t x * (1 + cellValue D t x)) 2
-      (volume.restrict AVenhance.unitCube) := hp0.trans_lt
-    (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (ENNReal.add_lt_top.mpr
-      ⟨by simp, (cellValue_cellL2Norm_le_energy D t).trans_lt hD.2.2⟩))
+      (volume.restrict AVenhance.unitCube) :=
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2 <| hp0.trans_lt
+      (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (ENNReal.add_lt_top.mpr
+        ⟨by simp, (cellValue_cellL2Norm_le_energy D t).trans_lt hD.2.2⟩))
   have hp : MemLp p 2 (volume.restrict AVenhance.unitCube) := hp1.const_smul (-Complex.I)
   have heq : q = (Complex.I * m) • cellValue D t := by
     funext x

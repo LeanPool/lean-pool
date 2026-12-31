@@ -90,7 +90,7 @@ bounded partial sums instead of a threshold, and
 the large-scale estimates consume.  It is carried on the field's carrier so
 that the field and those estimates speak about one and the same sample. -/
 def FullTailGood (gamma : ℝ) (omega : CutoffSample d) : Prop :=
-  LowerTailGood omega.1 ∧ SharpTailGood gamma omega ∧
+  LowerTailGood omega.val ∧ SharpTailGood gamma omega ∧
     ∀ (n : ℤ) (y : Fin d → ℚ), UpperGradBounded n (ratPoint y) omega
 
 theorem fullTailGood_sharp {gamma : ℝ} {omega : CutoffSample d}
@@ -113,7 +113,7 @@ theorem measurableSet_fullTailGood (d : ℕ) (gamma : ℝ) :
     ext omega
     simp only [fullTailGoodSet, FullTailGood, Set.mem_ofPred_eq, Set.mem_inter_iff,
       Set.mem_iInter]
-    exact and_iff_right omega.2
+    exact and_iff_right omega.property
   rw [hrw]
   exact (measurableSet_sharpTailGood gamma).inter
     (MeasurableSet.iInter fun n =>
@@ -127,7 +127,7 @@ theorem ae_fullTailGood (M : ABKModel d) :
       ∀ (n : ℤ) (y : Fin d → ℚ), UpperGradBounded n (ratPoint y) omega :=
     ae_all_iff.2 fun n => ae_all_iff.2 fun y => ae_upperGradBounded M n (ratPoint y)
   filter_upwards [hsharp, hupper] with omega h1 h2
-  exact ⟨omega.2, h1, h2⟩
+  exact ⟨omega.property, h1, h2⟩
 
 /-! ## The carrier and its law -/
 
@@ -140,8 +140,8 @@ abbrev FullSample (d : ℕ) (gamma : ℝ) :=
 /-- On the carrier at the exponent of an ABK model, the sharp rates recover
 the original quantitative two-leg growth condition. -/
 theorem fullTailGood_growth (M : ABKModel d) (omega : FullSample d M.gamma) :
-    ∃ C : ℕ, StreamGrowthBounded C omega.1 :=
-  exists_streamGrowthBounded_of_sharpTailGood M (fullTailGood_sharp omega.2)
+    ∃ C : ℕ, StreamGrowthBounded C omega.val :=
+  exists_streamGrowthBounded_of_sharpTailGood M (fullTailGood_sharp omega.property)
 
 theorem ae_mem_range_fullSample_val (M : ABKModel d) :
     ∀ᵐ omega ∂(cutoffSampleLaw M).toMeasure,
@@ -153,7 +153,7 @@ theorem ae_mem_range_fullSample_val (M : ABKModel d) :
 noncomputable def fullSampleLaw (M : ABKModel d) : ProbabilityMeasure (FullSample d M.gamma) :=
   ⟨Measure.comap (Subtype.val : FullSample d M.gamma → CutoffSample d)
       (cutoffSampleLaw M).toMeasure,
-    (MeasurableEmbedding.subtype_coe
+    (MeasurableEmbedding.subtypeVal
       (measurableSet_fullTailGood d M.gamma)).isProbabilityMeasure_comap
       (ae_mem_range_fullSample_val M)⟩
 
@@ -166,7 +166,7 @@ theorem map_fullSampleLaw_val (M : ABKModel d) :
     Measure.map (Subtype.val : FullSample d M.gamma → CutoffSample d)
         (fullSampleLaw M).toMeasure =
         (cutoffSampleLaw M).toMeasure.restrict {omega | FullTailGood M.gamma omega} :=
-      map_comap_subtype_coe (measurableSet_fullTailGood d M.gamma)
+      map_comap_subtypeVal (measurableSet_fullTailGood d M.gamma)
         (cutoffSampleLaw M).toMeasure
     _ = (cutoffSampleLaw M).toMeasure :=
       Measure.restrict_eq_self_of_ae_mem (ae_fullTailGood M)

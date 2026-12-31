@@ -159,7 +159,7 @@ theorem compProd_normalized_weight_zero_fallback {α β : Type*}
 by `free_toda_interior_block_joint` and `brownianChamberPathsKernel_apply`. -/
 theorem brownianChamber_free_block_joint (N : ℕ) (I : Finset (Fin (N + 1)))
     {T a b : ℝ≥0} (hab : a < b) (hbt : b ≤ T) (x : BrownianChamber (N + 1)) :
-    let P := brownianChamberPathsKernel (N + 1) T x.1
+    let P := brownianChamberPathsKernel (N + 1) T x.val
     let O := chamberBlockObserve I T a b
     let U := chamberBlockSegment I hbt
     let κ := (blockBridgeKernel (show (a : ℝ) < b from hab) DL.standardWienerPathLaw).comap
@@ -170,7 +170,7 @@ theorem brownianChamber_free_block_joint (N : ℕ) (I : Finset (Fin (N + 1)))
   let W := DL.standardWienerPathLaw
   let B := brownianInputLaw N W
   let F : InputPaths N → (Fin (N + 1) → C(Icc (0 : ℝ) T, ℝ)) :=
-    fun w i => brownianChamberPath T (x.1 i) (w i)
+    fun w i => brownianChamberPath T (x.val i) (w i)
   have hF : Measurable F := (continuous_brownianChamberPaths_joint T).measurable.comp
     (measurable_const.prodMk measurable_id)
   have hO : Measurable O := measurable_chamberBlockObserve I T a b
@@ -184,15 +184,15 @@ theorem brownianChamber_free_block_joint (N : ℕ) (I : Finset (Fin (N + 1)))
       (measurable_const.prodMk measurable_id)).aemeasurable
   -- Transfer both observations through the compact-path map.
   have hOU : (fun w => (O (F w), U (F w))) =
-      (fun w => (observeInteriorBlock I T a b x.1 w, interiorBlockSegment I a b x.1 w)) := by
+      (fun w => (observeInteriorBlock I T a b x.val w, interiorBlockSegment I a b x.val w)) := by
     funext w
-    exact Prod.ext (chamberBlockObserve_paths I T a b x.1 w)
-      (chamberBlockSegment_paths I hbt x.1 w)
-  have hObs : (fun w => O (F w)) = observeInteriorBlock I T a b x.1 := by
+    exact Prod.ext (chamberBlockObserve_paths I T a b x.val w)
+      (chamberBlockSegment_paths I hbt x.val w)
+  have hObs : (fun w => O (F w)) = observeInteriorBlock I T a b x.val := by
     funext w
-    exact chamberBlockObserve_paths I T a b x.1 w
+    exact chamberBlockObserve_paths I T a b x.val w
   have hj := free_toda_interior_block_joint N I W DL.standardWienerPathLaw_isBrownian
-    x.1 hab hbt
+    x.val hab hbt
   change B.map _ = (B.map _) ⊗ₘ κ at hj
   rw [← hP, Measure.map_map (hO.prodMk hU) hF, Measure.map_map hO hF]
   change B.map (fun w => (O (F w), U (F w))) = (B.map (fun w => O (F w))) ⊗ₘ κ
@@ -217,7 +217,7 @@ exterior survival and terminal Vandermonde times the interval order indicator,
 by `brownianChamberDoobPathLaw` and `brownianChamber_free_block_joint`. -/
 theorem brownianChamberDoob_block_weighted_joint (N : ℕ) (I : Finset (Fin (N + 1)))
     {T a b : ℝ≥0} (hab : a < b) (hbt : b ≤ T) (x : BrownianChamber (N + 1)) :
-    let P := brownianChamberPathsKernel (N + 1) T x.1
+    let P := brownianChamberPathsKernel (N + 1) T x.val
     let O := chamberBlockObserve I T a b
     let U := chamberBlockSegment I hbt
     let κ := (blockBridgeKernel (show (a : ℝ) < b from hab) DL.standardWienerPathLaw).comap
@@ -225,7 +225,7 @@ theorem brownianChamberDoob_block_weighted_joint (N : ℕ) (I : Finset (Fin (N +
     let c := fun o : InteriorBlockObservation I T a b =>
       {o | chamberBlockExteriorOrder o}.indicator (fun o => ENNReal.ofReal
         ((Matrix.vandermonde (interiorBlockTerminal hbt o)).det /
-          (Matrix.vandermonde x.1).det)) o
+          (Matrix.vandermonde x.val).det)) o
     let f := fun o z => {p : InteriorBlockObservation I T a b × ({i // i ∈ I} → InteriorBlockWindow
       a b) | chamberBlockInteriorOrder hbt p.1 p.2}.indicator (fun _ => (1 : ℝ≥0∞)) (o, z)
     (brownianChamberDoobPathLaw T x).map (fun X => (O X, U X)) =
@@ -245,7 +245,7 @@ theorem brownianChamberDoob_block_weighted_joint (N : ℕ) (I : Finset (Fin (N +
     measurableSet_ordered_paths
   have hd : Measurable (fun X : Fin (N + 1) → C(Icc (0 : ℝ) T, ℝ) => ENNReal.ofReal
       ((Matrix.vandermonde (brownianChamberEndpoint T X)).det /
-        (Matrix.vandermonde x.1).det)) := by
+        (Matrix.vandermonde x.val).det)) := by
     have h := (measurable_chamberBlockTerminalDensity I hbt x).comp hO
     convert h using 1
     funext X
@@ -254,7 +254,7 @@ theorem brownianChamberDoob_block_weighted_joint (N : ℕ) (I : Finset (Fin (N +
   have heq : (fun X : Fin (N + 1) → C(Icc (0 : ℝ) T, ℝ) => η (O X, U X)) =
       (fun X => (brownianChamberSurvival T).indicator 1 X * ENNReal.ofReal
         ((Matrix.vandermonde (brownianChamberEndpoint T X)).det /
-          (Matrix.vandermonde x.1).det)) := by
+          (Matrix.vandermonde x.val).det)) := by
     funext X
     rw [← chamberBlockTerminalDensity_observe (a := a) I hbt x X]
     by_cases hsX : X ∈ brownianChamberSurvival T
@@ -270,12 +270,12 @@ theorem brownianChamberDoob_block_weighted_joint (N : ℕ) (I : Finset (Fin (N +
     rw [heq]
     rw [show (fun X : Fin (N + 1) → C(Icc (0 : ℝ) T, ℝ) =>
       (brownianChamberSurvival T).indicator 1 X * ENNReal.ofReal
-        ((Matrix.vandermonde (brownianChamberEndpoint T X)).det / (Matrix.vandermonde x.1).det)) =
+        ((Matrix.vandermonde (brownianChamberEndpoint T X)).det / (Matrix.vandermonde x.val).det)) =
       ((brownianChamberSurvival T).indicator 1 * fun X => ENNReal.ofReal
-        ((Matrix.vandermonde (brownianChamberEndpoint T X)).det / (Matrix.vandermonde x.1).det))
+        ((Matrix.vandermonde (brownianChamberEndpoint T X)).det / (Matrix.vandermonde x.val).det))
           from rfl,
       withDensity_mul P (f := (brownianChamberSurvival T).indicator 1) (g := fun X => ENNReal.ofReal
-        ((Matrix.vandermonde (brownianChamberEndpoint T X)).det / (Matrix.vandermonde x.1).det))
+        ((Matrix.vandermonde (brownianChamberEndpoint T X)).det / (Matrix.vandermonde x.val).det))
         (measurable_const.indicator hs) hd, withDensity_indicator_one hs]
     rfl
   rw [hQ, map_density P _ (hO.prodMk hU) η hη,
@@ -308,13 +308,13 @@ theorem brownianChamberDoob_block_gibbs (N : ℕ) (I : Finset (Fin (N + 1)))
       condDistrib U O Q =ᵐ[Q.map O] K := by
   classical
   intro Q O U F E
-  let P := brownianChamberPathsKernel (N + 1) T x.1
+  let P := brownianChamberPathsKernel (N + 1) T x.val
   let κ := (blockBridgeKernel (show (a : ℝ) < b from hab) DL.standardWienerPathLaw).comap
     (interiorBlockEndpoints (I := I) hab hbt) (measurable_endpoints hab hbt)
   let c := fun o : InteriorBlockObservation I T a b =>
     {o | chamberBlockExteriorOrder o}.indicator (fun o => ENNReal.ofReal
       ((Matrix.vandermonde (interiorBlockTerminal hbt o)).det /
-        (Matrix.vandermonde x.1).det)) o
+        (Matrix.vandermonde x.val).det)) o
   let f := chamberBlockOrderIndicator (I := I) (a := a) hbt
   let J := ((P.map O) ⊗ₘ κ).withDensity (fun p => c p.1 * f p.1 p.2)
   have hO : Measurable O := measurable_chamberBlockObserve I T a b

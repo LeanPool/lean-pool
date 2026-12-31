@@ -36,7 +36,7 @@ theorem exists_measure_profileRoot_angle_fail
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (hC1 : IsC1HolderOnCircle μ (1 / 2))
     {a A C₁ D c₂ C₂ θ₂ G β e k : ℝ}
     (ha : 0 < a) (hA : 0 < A) (hC₁ : 0 < C₁)

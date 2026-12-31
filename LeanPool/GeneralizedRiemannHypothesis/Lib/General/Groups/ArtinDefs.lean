@@ -36,22 +36,24 @@ noncomputable abbrev ofZModCocycle n : Z1 (.trivial ℤ G (ZMod n)) →+ QZChar 
 
 variable (χ : QZChar G)
 
-instance : Fact (toHom χ).ker.IsOpen := ⟨χ.2.1.1 {0} ⟨⟩⟩
+instance : Fact (toHom χ).ker.IsOpen := ⟨χ.property.1.isOpen_preimage {0} ⟨⟩⟩
 
-@[simp] lemma abelianLift_mk (g : G) : abelianLift χ g = .ofAdd (χ.1 g) := rfl
+@[simp] lemma abelianLift_mk (g : G) : abelianLift χ g = .ofAdd (χ.val g) := rfl
 
-@[fun_prop] lemma continuous_abelianLift : Continuous (abelianLift χ) := χ.2.1.quotient_lift _
+@[fun_prop] lemma continuous_abelianLift : Continuous (abelianLift χ) :=
+    χ.property.1.quotient_lift _
 
 omit [IsTopologicalGroup G] in
 lemma isOpen_ker : (ker χ).IsOpen := out
 
 lemma exists_apply_ne_zero_of_notMem_ker {G} [Group G] [TopologicalSpace G]
   [N : NonarchimedeanGroup G] (f : G →* C) σ (h : @IsClosed G _ f.ker) (n : σ ∉ f.ker) :
-  ∃ χ : QZChar G, (∀ g ∈ f.ker, χ.1 g = 0) ∧ χ.1 σ ≠ 0 :=
-  (N.2 _ ((map_mul_left_nhds_one σ).le (h.compl_mem_nhds n))).elim fun V e ↦
+  ∃ χ : QZChar G, (∀ g ∈ f.ker, χ.val g = 0) ∧ χ.val σ ≠ 0 :=
+  (N.is_nonarchimedean _ ((map_mul_left_nhds_one σ).le (h.compl_mem_nhds n))).elim fun V e ↦
   (not_forall.1 (mt (@eq_zero_of_forall_hom_eq_zero _ _ (Additive.ofMul (mk' (V.map f) (f σ))))
   (by aesop))).elim fun u d ↦ ⟨⟨_, .of_isOpen_ker ((u.toMultiplicativeRight.comp
-  _).comp f) (isOpen_mono (le_comap_mk' _ u.ker.toSubgroup' ⟨·, ·, rfl⟩) V.2), by aesop⟩, by aesop⟩
+  _).comp f) (isOpen_mono (le_comap_mk' _ u.ker.toSubgroup' ⟨·, ·, rfl⟩) V.isOpen'), by aesop⟩, by
+  aesop⟩
 
 variable [CompactSpace G] [TotallyDisconnectedSpace G]
 
@@ -76,9 +78,9 @@ for all χ, x. -/
 lemma exists_hom_abelianLift_eq {X} [Group X] (s : Additive X →+ QZChar G →+ QZ) :
     ∃ f : X →* _, ∀ χ x, abelianLift χ (f x) = .ofAdd (s (.ofMul x) χ) := by
   choose g H using fun x ↦ CompactSpace.iInter_nonempty (fun χ ↦ (isClosed_discrete
-    {s (.ofMul x) χ}).preimage χ.2.1) fun S ↦ let T := AddSubgroup.closure (SetLike.coe S)
+    {s (.ofMul x) χ}).preimage χ.property.1) fun S ↦ let T := AddSubgroup.closure (SetLike.coe S)
     have := AddCommGroup.finite_of_fg_isAddTorsion T fun χ ↦ ⟨_, (quotient_finite_of_isOpen _
-    out).card_pos, by ext; simpa using! (ker χ.1).pow_index_mem _⟩
+    out).card_pos, by ext; simpa using! (ker χ.val).pow_index_mem _⟩
     let e := ((AddMonoidHom.mk' (toAdditiveLeft ∘ toHom) (by tauto)).domRestrict T).flip.range
     (e.eq_top_of_le_card (by simpa using card_le_card_of_injective e.subtype.flip (by
   intro; simp [ext_iff]; aesop))).ge ⟨⟩ (x := (s x).domRestrict T).imp (by aesop (add simp ext_iff))
@@ -88,12 +90,12 @@ lemma continuous_iff_isOpen_ker [TopologicalSpace C] [IsTopologicalGroup C] {f :
   Continuous f ↔ ∀ χ : QZChar G, ((abelianLift χ).comp f).ker.IsOpen :=
   ((continuous_pi continuous_abelianLift).isClosedEmbedding
   fun _ _ ↦ abelianization_ext ∘ congrFun).continuous_iff.trans (continuous_pi_iff.trans
-  (forall_congr' fun _ ↦ ⟨(·.1 {1} ⟨⟩), .of_isOpen_ker _⟩))
+  (forall_congr' fun _ ↦ ⟨(·.isOpen_preimage {1} ⟨⟩), .of_isOpen_ker _⟩))
 
 end QZChar
 
 lemma star_locIdele {E} [Field E] [NumberField E] [NumberField.IsCMField E] {v : FinPlace E} x :
-  star (locIdele v x) = locIdele _ (x.map (conjLoc rfl).1) :=
+  star (locIdele v x) = locIdele _ (x.map (conjLoc rfl).toMonoidHom) :=
   Units.ext (by simp [locIdele, star_singleAdele])
 
 variable (Γ K : Type) [Group Γ] [TopologicalSpace Γ] [Field K] [NumberField K]

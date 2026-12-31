@@ -37,7 +37,7 @@ theorem isMassivePotential_sub_smul {f₁ f₂ : SpaceTime → ℝ} {ψ₁ ψ₂
           massiveHeatKernel (((t, x) : SpaceTime) - w) * f₂ w) := fun w => by ring
     simp only [e]
     rw [integral_const_mul, integral_sub (h₁.1 t x) (h₂.1 t x)]
-    simp only [ContinuousMap.smul_apply, ContinuousMap.sub_apply, smul_eq_mul]
+    simp only [smul_apply, sub_apply, smul_eq_mul]
     rw [h₁.2 t x, h₂.2 t x]
 
 end RegularityStructures.Potential

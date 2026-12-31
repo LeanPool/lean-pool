@@ -140,7 +140,7 @@ separation. The crossing subwalk uses the last left contact before the first rig
 theorem exists_measure_profileStrip_add_cutoff_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 2))
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 2))
     (L : ℝ) (hL : 0 < L) :
     ∃ (m₀ : ℕ) (A c C : ℝ), 1 ≤ m₀ ∧ 0 < A ∧ 0 < c ∧ 0 < C ∧
       ∀ (m : ℕ), m₀ ≤ m → ∀ x y : Vertex 1, x.1 + 2 ≤ y.1 →
@@ -170,7 +170,7 @@ theorem exists_measure_profileStrip_add_cutoff_le (F : Measure ℝ≥0) [IsProba
   have hx : InStrip x.1 y.1 x := ⟨le_rfl, by omega⟩
   have hy : InStrip x.1 y.1 y := ⟨by omega, le_rfl⟩
   let T (z : Vertex 1) : Set (Config 1) := {ω | ¬ ∀ u v : Vertex 1,
-    |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤
+    |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤
       B * (max (m : ℝ) (‖point u - point z‖ + ‖point v - point z‖)) ^ (9 / 10 : ℝ)}
   let E (z : Vertex 1) : Set (Config 1) := {ω | ∃ w ∈ stripCompareBox z m,
     InStrip x.1 y.1 w ∧ ‖point w - point z‖ ≤ m ∧

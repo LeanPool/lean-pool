@@ -63,6 +63,46 @@ namespace PoissonDeclumping.DirectApplications
 
 open PlaneTree
 
+private theorem forest_fringe_prefix_local {ts : List PlaneTree}
+    (ih : ∀ t ∈ ts, ∀ (i : ℕ) (hi : i < t.fringeTrees.length),
+      (t.fringeTrees[i]).dfsSeq <+: t.dfsSeq.drop i)
+    (i : ℕ) (hi : i < (ts.flatMap fringeTrees).length) :
+    ((ts.flatMap fringeTrees)[i]).dfsSeq <+: (forestSeq ts).drop i := by
+  induction ts generalizing i with
+  | nil => simp at hi
+  | cons t ts ihl =>
+    have hlt : t.dfsSeq.length = t.fringeTrees.length := length_dfsSeq t
+    simp only [List.flatMap_cons, forestSeq_cons] at hi ⊢
+    rcases lt_or_ge i t.fringeTrees.length with hit | hit
+    · rw [List.getElem_append_left hit, List.drop_append_of_le_length (by omega)]
+      exact (ih t (by simp) i hit).trans (List.prefix_append _ _)
+    · rw [List.getElem_append_right hit, List.drop_append, List.drop_eq_nil_of_le (by omega),
+        List.nil_append, hlt]
+      exact ihl (fun u hu => ih u (by simp [hu])) _ _
+
+private theorem dfsSeq_fringeTrees_prefix_local (T : PlaneTree) (i : ℕ)
+    (hi : i < T.fringeTrees.length) :
+    (T.fringeTrees[i]).dfsSeq <+: T.dfsSeq.drop i := by
+  induction T using induction_children generalizing i with
+  | step T ih =>
+    cases T with
+    | node ts =>
+      cases i with
+      | zero => simp
+      | succ i =>
+        simp only [fringeTrees_node, List.getElem_cons_succ, dfsSeq_node, List.drop_succ_cons]
+        simp only [fringeTrees_node, List.length_cons] at hi
+        exact forest_fringe_prefix_local
+          (fun t ht => ih t (by simpa using ht)) i (by omega)
+
+private theorem vertexCount_fringeTrees_lt_local (T : PlaneTree) {i : ℕ}
+    (hi : i < T.fringeTrees.length) (h1 : 1 ≤ i) :
+    (T.fringeTrees[i]).vertexCount < T.vertexCount := by
+  have h := (dfsSeq_fringeTrees_prefix_local T i hi).length_le
+  rw [length_dfsSeq, List.length_drop, length_dfsSeq] at h
+  have hi' : i < T.vertexCount := hi
+  omega
+
 /-! ### The conclusion of Theorem 1.1 -/
 
 /-- The conclusion of Theorem 1.1 for the marks `(G_k)` along `(k_n)`: (i) bounded mean
@@ -148,7 +188,9 @@ theorem pairProb_eq_zero_of_forces_size' (μ : PMF ℕ) (G : ℕ → PlaneTree �
     simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
     rintro ⟨-, hT, U, hU, hGU⟩
     obtain ⟨hlt, rfl⟩ := List.getElem?_eq_some_iff.mp hU
-    exact not_forced_size_nested hG hG T hlt hℓ ⟨hT, hGU⟩
+    have hlt' := vertexCount_fringeTrees_lt_local T hlt hℓ
+    rw [hG T hT, hG _ hGU] at hlt'
+    exact (Nat.lt_irrefl _ hlt')
   rw [pairProb, h, measureReal_empty]
 
 /-- Assumption (C) for marks forcing a size (eventually in `n`), with respect to any cutoff:

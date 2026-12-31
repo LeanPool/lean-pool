@@ -33,6 +33,6 @@ namespace LPP.NoThreeGeodesics
 
 /-- Inclusion of `ri 𝒰` into `𝒰`, Section 2.1. -/
 def closedDirection (ξ : Direction) : ClosedDirection :=
-  ⟨ξ.1, ξ.2.2.2⟩
+  ⟨ξ.val, ξ.property.2.2⟩
 
 end LPP.NoThreeGeodesics

@@ -315,38 +315,22 @@ binders, discharged here, or one of the four displayed gates
 
 The `t⁻¹` of the last two majorants is deliberately NOT absorbed into
 `|log γ|`; see the module docstring. -/
-theorem exists_ethmB_seam_factor_moments (d : ℕ) (cstar : ℝ) (hcstar : 0 < cstar) :
-    ∃ gamma0 C : ℝ, 0 < gamma0 ∧ 1 ≤ C ∧
-      ∀ M : ABKModel d, Disorder.cstar M = cstar → M.gamma ≤ gamma0 →
-        ∀ hs : 0 < homS M, ∀ m : ℤ, ∀ t : ℝ, ∀ ht : 0 < t,
-          homS M / 8 ≤ t → t ≤ 1 / 4 →
-          ∀ q : ℝ,
-            64 * (d : ℝ) * |Real.log M.gamma| ≤ q →
-            q ≤ C⁻¹ * M.gamma⁻¹ * homS M →
-              (∫⁻ omega,
-                  fluxCorrectedTwoScaleErrorObservableSup M m (homN M m)
-                      (homHalf (homSeamBase M hs)) omega ^ q
-                    ∂(Cutoff.cutoffSampleLaw M).toMeasure) ≤
-                ENNReal.ofReal
-                    (C * |Real.log M.gamma| * Real.sqrt q * Real.sqrt M.gamma) ^ q ∧
-              (∫⁻ omega,
-                  fluxCorrectedTwoScaleErrorObservableSup M m m homQuarter omega ^ q
-                    ∂(Cutoff.cutoffSampleLaw M).toMeasure) ≤
-                ENNReal.ofReal (C * Real.sqrt q * Real.sqrt M.gamma) ^ q ∧
-              (∫⁻ omega,
-                  fluxCorrectedTwoScaleErrorObservableSup M m (homN M m)
-                      (homQuarterOf (homSeamBase M hs)) omega ^ q
-                    ∂(Cutoff.cutoffSampleLaw M).toMeasure) ≤
-                ENNReal.ofReal
-                    (C * |Real.log M.gamma| * Real.sqrt q * Real.sqrt M.gamma) ^ q ∧
-              (∫⁻ omega,
-                  fluxCorrectedTwoScaleErrorObservableSup M m m ⟨t / 2, half_pos ht⟩ omega ^ q
-                    ∂(Cutoff.cutoffSampleLaw M).toMeasure) ≤
-                ENNReal.ofReal (C * t⁻¹ * Real.sqrt q * Real.sqrt M.gamma) ^ q ∧
-              (∫⁻ omega,
-                  fluxCorrectedTwoScaleErrorObservableSup M m m ⟨t, ht⟩ omega ^ q
-                    ∂(Cutoff.cutoffSampleLaw M).toMeasure) ≤
-                ENNReal.ofReal (C * t⁻¹ * Real.sqrt q * Real.sqrt M.gamma) ^ q := by
+theorem exists_ethmB_seam_factor_moments (d : ℕ) (cstar : ℝ) (hcstar : 0 < cstar) : ∃ gamma0 C :
+    ℝ, 0 < gamma0 ∧ 1 ≤ C ∧ ∀ M : ABKModel d, Disorder.cstar M = cstar → M.gamma ≤ gamma0 → ∀ hs :
+    0 < homS M, ∀ m : ℤ, ∀ t : ℝ, ∀ ht : 0 < t, homS M / 8 ≤ t → t ≤ 1 / 4 → ∀ q : ℝ, 64 * (d : ℝ)
+    * |Real.log M.gamma| ≤ q → q ≤ C⁻¹ * M.gamma⁻¹ * homS M → (∫⁻ omega,
+    fluxCorrectedTwoScaleErrorObservableSup M m (homN M m) (homHalf (homSeamBase M hs)) omega ^ q
+    ∂(Cutoff.cutoffSampleLaw M).toMeasure) ≤ ENNReal.ofReal (C * |Real.log M.gamma| * Real.sqrt q
+    * Real.sqrt M.gamma) ^ q ∧ (∫⁻ omega, fluxCorrectedTwoScaleErrorObservableSup M m m homQuarter
+    omega ^ q ∂(Cutoff.cutoffSampleLaw M).toMeasure) ≤ ENNReal.ofReal (C * Real.sqrt q * Real.sqrt
+    M.gamma) ^ q ∧ (∫⁻ omega, fluxCorrectedTwoScaleErrorObservableSup M m (homN M m) (homQuarterOf
+    (homSeamBase M hs)) omega ^ q ∂(Cutoff.cutoffSampleLaw M).toMeasure) ≤ ENNReal.ofReal (C *
+    |Real.log M.gamma| * Real.sqrt q * Real.sqrt M.gamma) ^ q ∧ (∫⁻ omega,
+    fluxCorrectedTwoScaleErrorObservableSup M m m ⟨t / 2, half_pos ht⟩ omega ^ q
+    ∂(Cutoff.cutoffSampleLaw M).toMeasure) ≤ ENNReal.ofReal (C * t⁻¹ * Real.sqrt q * Real.sqrt
+    M.gamma) ^ q ∧ (∫⁻ omega, fluxCorrectedTwoScaleErrorObservableSup M m m ⟨t, ht⟩ omega ^ q
+    ∂(Cutoff.cutoffSampleLaw M).toMeasure) ≤ ENNReal.ofReal (C * t⁻¹ * Real.sqrt q * Real.sqrt
+    M.gamma) ^ q := by
   obtain ⟨CA, hCApos, hanchor⟩ := Algsuperdiff.Frozen.Section4.bounds_mathcal_E_aL d cstar hcstar
   refine ⟨homSeamGamma0 CA, homConst CA, homSeamGamma0_pos CA, one_le_homConst CA, ?_⟩
   intro M hcs hgamma hs m t ht htlo hthi q hq_lo hq_hi
@@ -380,8 +364,7 @@ theorem exists_ethmB_seam_factor_moments (d : ℕ) (cstar : ℝ) (hcstar : 0 < c
           pow_le_pow_left₀ (Real.sqrt_nonneg _) hroot16 4
       _ = 1 / 65536 := by norm_num
   have hg1 : M.gamma < 1 := by linarith only [hgsmall]
-  have hL4 : 4 ≤ |Real.log M.gamma| :=
-    four_le_absLog hgpos (by linarith only [hgsmall])
+  have hL4 : 4 ≤ |Real.log M.gamma| := four_le_absLog hgpos (by linarith only [hgsmall])
   have hLpos : (0 : ℝ) < |Real.log M.gamma| := by linarith only [hL4]
   have hLne : |Real.log M.gamma| ≠ 0 := ne_of_gt hLpos
   have hs4 : homS M ≤ 1 / 4 := homS_le_quarter hL4
@@ -414,15 +397,13 @@ theorem exists_ethmB_seam_factor_moments (d : ℕ) (cstar : ℝ) (hcstar : 0 < c
           mul_le_mul_of_nonneg_left hLsq hnn
       _ = 128 * CA ^ (2 : ℕ) * Real.sqrt (Real.sqrt M.gamma) := by ring
       _ ≤ 128 * max CA 1 ^ (2 : ℕ) * Real.sqrt (Real.sqrt M.gamma) := by
-          have h : 128 * CA ^ (2 : ℕ) ≤ 128 * max CA 1 ^ (2 : ℕ) := by
-            linarith only [hCAsq]
+          have h : 128 * CA ^ (2 : ℕ) ≤ 128 * max CA 1 ^ (2 : ℕ) := by linarith only [hCAsq]
           exact mul_le_mul_of_nonneg_right h ht0
       _ ≤ 128 * max CA 1 ^ (2 : ℕ) * (128 * max CA 1 ^ (2 : ℕ))⁻¹ :=
           mul_le_mul_of_nonneg_left hroot h128pos.le
       _ = 1 := by field_simp
   have hlow32 : CA ^ (2 : ℕ) * Real.sqrt M.gamma ≤ homS M / 32 := by
-    have hdiv : homS M / 32 = 1 / (32 * |Real.log M.gamma|) := by
-      rw [homS]; field_simp
+    have hdiv : homS M / 32 = 1 / (32 * |Real.log M.gamma|) := by rw [homS]; field_simp
     rw [hdiv]
     exact (le_div_iff₀ h32L).mpr hprod
   have hlow16 : CA ^ (2 : ℕ) * Real.sqrt M.gamma ≤ homS M / 16 := by
@@ -434,8 +415,7 @@ theorem exists_ethmB_seam_factor_moments (d : ℕ) (cstar : ℝ) (hcstar : 0 < c
   have hlowT2 : CA ^ (2 : ℕ) * Real.sqrt M.gamma ≤ t / 2 := by
     have h : homS M / 16 ≤ t / 2 := by linarith only [htlo]
     linarith only [hlow16, h]
-  have hlowT : CA ^ (2 : ℕ) * Real.sqrt M.gamma ≤ t := by
-    linarith only [hlow8, htlo]
+  have hlowT : CA ^ (2 : ℕ) * Real.sqrt M.gamma ≤ t := by linarith only [hlow8, htlo]
   have hlowQ : CA ^ (2 : ℕ) * Real.sqrt M.gamma ≤ 1 / 4 := by
     have h : homS M / 32 ≤ 1 / 4 := by linarith only [hs4, hs]
     linarith only [hlow32, h]
@@ -478,27 +458,20 @@ theorem exists_ethmB_seam_factor_moments (d : ℕ) (cstar : ℝ) (hcstar : 0 < c
     have h : (0 : ℝ) ≤ (homS M / 32)⁻¹ := by rw [hinv32]; linarith only [hLpos]
     linarith only [h, Real.sqrt_nonneg ((m : ℝ) - ((homN M m : ℤ) : ℝ))]
   /- ### the five constant budgets, all under `200 max(C_A, 1)` -/
-  have hc16 : 3 * CA * 18 ≤ homConst CA := by
-    rw [homConst]; linarith only [hCAK, hKpos]
-  have hc32 : 3 * CA * 34 ≤ homConst CA := by
-    rw [homConst]; linarith only [hCAK, hKpos]
-  have hcQ : 3 * CA * 4 ≤ homConst CA := by
-    rw [homConst]; linarith only [hCAK, hKpos]
-  have hcT2 : 3 * CA * 2 ≤ homConst CA := by
-    rw [homConst]; linarith only [hCAK, hKpos]
-  have hcT : 3 * CA * 1 ≤ homConst CA := by
-    rw [homConst]; linarith only [hCAK, hKpos]
+  have hc16 : 3 * CA * 18 ≤ homConst CA := by rw [homConst]; linarith only [hCAK, hKpos]
+  have hc32 : 3 * CA * 34 ≤ homConst CA := by rw [homConst]; linarith only [hCAK, hKpos]
+  have hcQ : 3 * CA * 4 ≤ homConst CA := by rw [homConst]; linarith only [hCAK, hKpos]
+  have hcT2 : 3 * CA * 2 ≤ homConst CA := by rw [homConst]; linarith only [hCAK, hKpos]
+  have hcT : 3 * CA * 1 ≤ homConst CA := by rw [homConst]; linarith only [hCAK, hKpos]
   have hsqq : (0 : ℝ) ≤ Real.sqrt q := Real.sqrt_nonneg q
   have hsqg : (0 : ℝ) ≤ Real.sqrt M.gamma := Real.sqrt_nonneg _
   have hzero : (m : ℝ) - (m : ℝ) = 0 := sub_self _
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · /- slot (i): the re-pinned first factor, `s'/2 = s/16`, gap `k` -/
-    have hcong : fluxCorrectedTwoScaleErrorObservableSup M m (homN M m)
-          (homHalf (homSeamBase M hs)) =
-        fluxCorrectedTwoScaleErrorObservableSup M m (homN M m)
-          ⟨homS M / 16, by linarith only [hs]⟩ :=
-      fluxCorrectedTwoScaleErrorObservableSup_congr_order M m (homN M m)
-        (by simp only [homHalf_val, homSeamBase_val]; ring)
+    have hcong : fluxCorrectedTwoScaleErrorObservableSup M m (homN M m) (homHalf (homSeamBase M hs))
+      = fluxCorrectedTwoScaleErrorObservableSup M m (homN M m) ⟨homS M / 16, by linarith only [hs]⟩
+      := fluxCorrectedTwoScaleErrorObservableSup_congr_order M m (homN M m)
+      (by simp only [homHalf_val, homSeamBase_val]; ring)
     rw [hcong]
     have happ := hanchor M hcs hanchor_gate m (homN M m) hnm hmn (homS M / 16)
       ⟨hlow16, by linarith only [hs4, hs]⟩ (by linarith only [hs]) q ⟨hqlo16, hup16⟩
@@ -519,11 +492,9 @@ theorem exists_ethmB_seam_factor_moments (d : ℕ) (cstar : ℝ) (hcstar : 0 < c
       _ = homConst CA * Real.sqrt q * Real.sqrt M.gamma := by ring
   · /- slot (iii): the re-pinned gap factor, `s'/4 = s/32`, gap `k` -/
     have hcong : fluxCorrectedTwoScaleErrorObservableSup M m (homN M m)
-          (homQuarterOf (homSeamBase M hs)) =
-        fluxCorrectedTwoScaleErrorObservableSup M m (homN M m)
-          ⟨homS M / 32, by linarith only [hs]⟩ :=
-      fluxCorrectedTwoScaleErrorObservableSup_congr_order M m (homN M m)
-        (by simp only [homQuarterOf_val, homSeamBase_val]; ring)
+      (homQuarterOf (homSeamBase M hs)) = fluxCorrectedTwoScaleErrorObservableSup M m (homN M m)
+      ⟨homS M / 32, by linarith only [hs]⟩ := fluxCorrectedTwoScaleErrorObservableSup_congr_order
+      M m (homN M m) (by simp only [homQuarterOf_val, homSeamBase_val]; ring)
     rw [hcong]
     have happ := hanchor M hcs hanchor_gate m (homN M m) hnm hmn (homS M / 32)
       ⟨hlow32, by linarith only [hs4, hs]⟩ (by linarith only [hs]) q ⟨hqlo32, hup32⟩
@@ -541,8 +512,7 @@ theorem exists_ethmB_seam_factor_moments (d : ℕ) (cstar : ℝ) (hcstar : 0 < c
       (by rw [hinvhalf, add_zero]; linarith only [htinv]) htinv.le
       (le_of_eq (by rw [hinvhalf, add_zero])) hcT2
   · /- slot (v): the SECOND enlarged-`Y` factor, `t`, gap `0` -/
-    have happ := hanchor M hcs hanchor_gate m m (le_refl m) hmm t
-      ⟨hlowT, hthi⟩ ht q ⟨hqloT, hupT⟩
+    have happ := hanchor M hcs hanchor_gate m m (le_refl m) hmm t ⟨hlowT, hthi⟩ ht q ⟨hqloT, hupT⟩
     refine le_trans happ (ENNReal.rpow_le_rpow (ENNReal.ofReal_le_ofReal ?_) hqnn)
     rw [hzero, Real.sqrt_zero]
     have hexp0 : (1 : ℝ) / 2 * t * 0 = 0 := by ring

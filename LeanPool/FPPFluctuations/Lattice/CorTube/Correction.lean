@@ -113,7 +113,7 @@ theorem corTube_measure_correction (F : Measure ℝ≥0) [IsProbabilityMeasure F
           mul_nonneg hr (Nat.cast_nonneg m : (0 : ℝ) ≤ m), Nat.cast_nonneg m (α := ℝ)]
   refine le_trans ?_ ((le_of_eq hprob.symm).trans (measure_mono hcost))
   rw [← corTube_probability_exp_neg_log (show 0 < q from hB) (measure_ne_top _ _),
-    ← ENNReal.ofReal_pow (by positivity), ← Real.exp_nat_mul]
+    ← ENNReal.ofReal_pow (by positivity), ← Real.exp_natCast_mul]
   apply ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr ?_)
   dsimp only [J]
   nlinarith only [mul_le_mul_of_nonneg_right hcard hr,

@@ -1116,140 +1116,108 @@ private theorem secondMethodLambdaEnclosure (b : BandSpec)
       _ ≤ b.lamR * DTwoPt qp0 qp1 qd :=
           mul_le_mul_of_nonneg_left hD_pol_bound hlam_pos.le
 
+/-- The branch of `checkReg2Leaf` for the tags 0 and 1 (method A) after its test
+`t0b ≤ 1 / 64`. -/
+private def firstMethodLeafCheck (b : BandSpec) (r0 r1 t0a t0b dlS dhS : B) (tag : ℕ) : Bool :=
+  let kloS := KOdeArb dlS
+  let r := B.hull r0 r1
+  let t0 := B.hull t0a t0b
+  let kd := KdRArb r dhS
+  let onePlusR := B.add B.one r
+  let oneMinusR := B.sub B.one r
+  let oneMinusR2 := B.sub B.one (B.sq r)
+  let lamBRaw :=
+    if B.exactEq dlS B.zero then B.zero
+    else
+      B.sub
+        (B.mul (B.mul (B.mul b.lam.toB dlS) (B.sub B.one dlS))
+          (B.mul (B.sq oneMinusR2) kd))
+        (B.div
+          (B.mul (B.mul (B.mul b.lam.toB fastCT0Small.w0Hi) (B.mul dhS (B.sq t0)))
+            (B.mul onePlusR (B.sq oneMinusR)))
+          B.four)
+  let lamB := if B.nonneg lamBRaw then lamBRaw else B.zero
+  let shFac := B.sub B.one (B.mul (B.mul (B.div fastCT0Small.cqLo B.two) t0) onePlusR)
+  let dFac1 := B.sub (B.mul (B.mul B.four (B.sq onePlusR)) kd)
+    (B.div (B.mul (B.mul fastCT0Small.w0Hi (B.sq t0)) onePlusR) (B.sub B.one dhS))
+  let alLin := B.add (B.mul b.al.toB r) (B.sub B.one b.al.toB)
+  let cgFac := B.sub B.one (B.mul fastCT0Small.cgHi t0)
+  if tag == 0 then
+    let sFac1 := B.add (B.mul alLin cgFac) lamB
+    let lb := B.div (B.mul (B.mul kloS (B.sq cL)) (B.mul dFac1 sFac1)) (B.sq shFac)
+    band (B.pos shFac) (band (B.nonneg dFac1) (B.lt b.mu.toB lb))
+  else
+    if B.pos r0 then
+      let qHi := B.div (B.mul (B.mul dhS (B.sub B.one dhS))
+        (B.sq (B.sub B.one (B.sq r0)))) (B.sq r0)
+      let sq1q := B.sqrt (B.add B.one qHi)
+      let f1 := B.div (B.add B.one sq1q) B.two
+      let f2 := B.div (B.add B.one (B.sqrt (B.add B.one (B.div (B.sub sq1q B.one) B.two)))) B.two
+      let prodLo := B.div B.one (B.mul f1 f2)
+      let c11Amgm := B.add B.one (B.mul B.two (B.sqrt (B.mul b.al.toB (B.sub B.one b.al.toB))))
+      let remD := B.div (B.mul (B.mul (B.mul fastCT0Small.w0Hi (B.sq t0)) onePlusR) alLin)
+        (B.sub B.one dhS)
+      let num2 := B.add (B.sub (B.mul (B.mul prodLo c11Amgm) cgFac) remD) (B.mul dFac1 lamB)
+      let lb2 := B.div (B.mul (B.mul kloS (B.sq cL)) num2) (B.sq shFac)
+      band (B.pos shFac) (band (B.nonneg dFac1) (B.lt b.mu.toB lb2))
+    else
+      false
+
+/-- The arithmetic-geometric-mean numerator of method A is at most the product of its two factors.
+-/
+private theorem firstMethodNumeratorBound (b : BandSpec) (r0 dhS : B) (qr qt0 : ℝ)
+    (hqr0 : 0 ≤ qr) (hqt0_pos : 0 < qt0) (hdh_lt16 : dhS.mid < 1 / 16) (w0s_ub : ℝ)
+    (hw0s_pos : 0 < w0s_ub) (cgs_ub : ℝ) (hcgs_pos : 0 < cgs_ub) (lamB_val : ℝ) :
+    let dFac1_val : ℝ := 4 * (1 + qr) ^ 2 * KdReal dhS.mid (qr ^ 2) 1 -
+        w0s_ub * qt0 ^ 2 * (1 + qr) / (1 - dhS.mid)
+    let alLin_val : ℝ := b.alR * qr + (1 - b.alR)
+    let cgFac_val : ℝ := 1 - cgs_ub * qt0
+    let sFac1_val : ℝ := alLin_val * cgFac_val + lamB_val
+    ∀ (_hcgFac_pos : 0 < cgFac_val),
+    ∀ (_halLin_pos : 0 < alLin_val),
+    let qHi_val : ℝ := dhS.mid * (1 - dhS.mid) * (1 - r0.mid ^ 2) ^ 2 / r0.mid ^ 2
+    let sq1q_val : ℝ := √(1 + qHi_val)
+    let f1_val : ℝ := (1 + sq1q_val) / 2
+    let f2_val : ℝ := (1 + √(1 + (sq1q_val - 1) / 2)) / 2
+    let prodLo_val : ℝ := 1 / (f1_val * f2_val)
+    let c11_val : ℝ := 1 + 2 * √(b.alR * (1 - b.alR))
+    let remD_val : ℝ := w0s_ub * qt0 ^ 2 * (1 + qr) * alLin_val / (1 - dhS.mid)
+    let num2_val : ℝ := prodLo_val * c11_val * cgFac_val - remD_val + dFac1_val * lamB_val
+    ∀ (_hamgm : have qHi := qHi_val;
+        have sq1q := √(1 + qHi);
+        have f1 := (1 + sq1q) / 2;
+        have f2 := (1 + √(1 + (sq1q - 1) / 2)) / 2;
+        have prodLo := 1 / (f1 * f2);
+        have c11 := 1 + 2 * √(b.alR * (1 - b.alR));
+        prodLo * c11 ≤
+          4 * (1 + qr) ^ 2 * KdReal dhS.mid (qr ^ 2) 1 * (b.alR * qr + (1 - b.alR))),
+    num2_val ≤ dFac1_val * sFac1_val := by
+  intro dFac1_val alLin_val cgFac_val sFac1_val hcgFac_pos halLin_pos qHi_val sq1q_val f1_val
+    f2_val prodLo_val c11_val remD_val num2_val hamgm
+  have hm1 : (prodLo_val * c11_val) * cgFac_val ≤
+      (4 * (1 + qr) ^ 2 * KdReal dhS.mid (qr ^ 2) 1 * alLin_val) * cgFac_val :=
+    mul_le_mul_of_nonneg_right hamgm hcgFac_pos.le
+  have hremD_nn : 0 ≤ remD_val := by
+    dsimp only [remD_val]
+    exact div_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hw0s_pos.le (sq_nonneg _))
+      (by linarith only [hqr0])) halLin_pos.le) (by linarith only [hdh_lt16])
+  have hcg_le1 : cgFac_val ≤ 1 := by
+    have hm := mul_pos hcgs_pos hqt0_pos
+    dsimp only [cgFac_val]; linarith only [hm]
+  have hm2 : remD_val * cgFac_val ≤ remD_val := by
+    calc remD_val * cgFac_val ≤ remD_val * 1 :=
+          mul_le_mul_of_nonneg_left hcg_le1 hremD_nn
+      _ = remD_val := mul_one _
+  have hid : dFac1_val * sFac1_val =
+      ((4 * (1 + qr) ^ 2 * KdReal dhS.mid (qr ^ 2) 1 * alLin_val) * cgFac_val -
+        remD_val * cgFac_val) + dFac1_val * lamB_val := by
+    dsimp only [dFac1_val, sFac1_val, remD_val]; ring
+  rw [hid]; dsimp only [num2_val]; linarith only [hm1, hm2]
+
 private theorem firstMethodIntervalComparison (b : BandSpec) (hb : b.Valid)
     (r0 r1 t0a t0b dlS dhS : B) (tag : ℕ) (qr qt0 qd : ℝ)
-    (hLeaf : (if (tag == 0) = true then
-        band
-          (B.one.sub
-              (((fastCT0Small.cqLo.div B.two).mul (t0a.hull t0b)).mul
-                (B.one.add (r0.hull r1)))).pos
-          (band
-            (((B.four.mul (B.one.add (r0.hull r1)).sq).mul
-                    (KdRArb (r0.hull r1) dhS)).sub
-                (((fastCT0Small.w0Hi.mul (t0a.hull t0b).sq).mul
-                      (B.one.add (r0.hull r1))).div
-                  (B.one.sub dhS))).nonneg
-            (b.mu.toB.lt
-              ((((KOdeArb dlS).mul cL.sq).mul
-                    ((((B.four.mul (B.one.add (r0.hull r1)).sq).mul
-                              (KdRArb (r0.hull r1) dhS)).sub
-                          (((fastCT0Small.w0Hi.mul (t0a.hull t0b).sq).mul
-                                (B.one.add (r0.hull r1))).div
-                            (B.one.sub dhS))).mul
-                      ((((b.al.toB.mul (r0.hull r1)).add
-                                (B.one.sub b.al.toB)).mul
-                            (B.one.sub
-                              (fastCT0Small.cgHi.mul (t0a.hull t0b)))).add
-                        (if
-                            (if dlS.exactEq B.zero = true then B.zero
-                                else
-                                  (((b.lam.toB.mul dlS).mul
-                                            (B.one.sub dlS)).mul
-                                        ((B.one.sub (r0.hull r1).sq).sq.mul
-                                          (KdRArb (r0.hull r1) dhS))).sub
-                                    ((((b.lam.toB.mul fastCT0Small.w0Hi).mul
-                                              (dhS.mul (t0a.hull t0b).sq)).mul
-                                          ((B.one.add (r0.hull r1)).mul
-                                            (B.one.sub (r0.hull r1)).sq)).div
-                                      B.four)).nonneg =
-                              true then
-                          if dlS.exactEq B.zero = true then B.zero
-                          else
-                            (((b.lam.toB.mul dlS).mul (B.one.sub dlS)).mul
-                                  ((B.one.sub (r0.hull r1).sq).sq.mul
-                                    (KdRArb (r0.hull r1) dhS))).sub
-                              ((((b.lam.toB.mul fastCT0Small.w0Hi).mul
-                                        (dhS.mul (t0a.hull t0b).sq)).mul
-                                    ((B.one.add (r0.hull r1)).mul
-                                      (B.one.sub (r0.hull r1)).sq)).div
-                                B.four)
-                        else B.zero)))).div
-                (B.one.sub
-                    (((fastCT0Small.cqLo.div B.two).mul (t0a.hull t0b)).mul
-                      (B.one.add (r0.hull r1)))).sq)))
-      else
-        if r0.pos = true then
-          band
-            (B.one.sub
-                (((fastCT0Small.cqLo.div B.two).mul (t0a.hull t0b)).mul
-                  (B.one.add (r0.hull r1)))).pos
-            (band
-              (((B.four.mul (B.one.add (r0.hull r1)).sq).mul
-                      (KdRArb (r0.hull r1) dhS)).sub
-                  (((fastCT0Small.w0Hi.mul (t0a.hull t0b).sq).mul
-                        (B.one.add (r0.hull r1))).div
-                    (B.one.sub dhS))).nonneg
-              (b.mu.toB.lt
-                ((((KOdeArb dlS).mul cL.sq).mul
-                      (((((B.one.div
-                                        (((B.one.add
-                                                  (B.one.add
-                                                      (((dhS.mul
-                                                                (B.one.sub
-                                                                  dhS)).mul
-                                                            (B.one.sub
-                                                                r0.sq).sq).div
-                                                        r0.sq)).sqrt).div
-                                              B.two).mul
-                                          ((B.one.add
-                                                (B.one.add
-                                                    (((B.one.add
-                                                                (((dhS.mul
-                                                                          (B.one.sub
-                                                                            dhS)).mul
-                                                                      (B.one.sub
-                                                                          r0.sq).sq).div
-                                                                  r0.sq)).sqrt.sub
-                                                          B.one).div
-                                                      B.two)).sqrt).div
-                                            B.two))).mul
-                                    (B.one.add
-                                      (B.two.mul
-                                        (b.al.toB.mul
-                                            (B.one.sub b.al.toB)).sqrt))).mul
-                                (B.one.sub
-                                  (fastCT0Small.cgHi.mul (t0a.hull t0b)))).sub
-                            ((((fastCT0Small.w0Hi.mul (t0a.hull t0b).sq).mul
-                                      (B.one.add (r0.hull r1))).mul
-                                  ((b.al.toB.mul (r0.hull r1)).add
-                                    (B.one.sub b.al.toB))).div
-                              (B.one.sub dhS))).add
-                        ((((B.four.mul (B.one.add (r0.hull r1)).sq).mul
-                                  (KdRArb (r0.hull r1) dhS)).sub
-                              (((fastCT0Small.w0Hi.mul (t0a.hull t0b).sq).mul
-                                    (B.one.add (r0.hull r1))).div
-                                (B.one.sub dhS))).mul
-                          (if
-                              (if dlS.exactEq B.zero = true then B.zero
-                                  else
-                                    (((b.lam.toB.mul dlS).mul
-                                              (B.one.sub dlS)).mul
-                                          ((B.one.sub (r0.hull r1).sq).sq.mul
-                                            (KdRArb (r0.hull r1) dhS))).sub
-                                      ((((b.lam.toB.mul fastCT0Small.w0Hi).mul
-                                                (dhS.mul
-                                                  (t0a.hull t0b).sq)).mul
-                                            ((B.one.add (r0.hull r1)).mul
-                                              (B.one.sub
-                                                  (r0.hull r1)).sq)).div
-                                        B.four)).nonneg =
-                                true then
-                            if dlS.exactEq B.zero = true then B.zero
-                            else
-                              (((b.lam.toB.mul dlS).mul (B.one.sub dlS)).mul
-                                    ((B.one.sub (r0.hull r1).sq).sq.mul
-                                      (KdRArb (r0.hull r1) dhS))).sub
-                                ((((b.lam.toB.mul fastCT0Small.w0Hi).mul
-                                          (dhS.mul (t0a.hull t0b).sq)).mul
-                                      ((B.one.add (r0.hull r1)).mul
-                                        (B.one.sub (r0.hull r1)).sq)).div
-                                  B.four)
-                          else B.zero)))).div
-                  (B.one.sub
-                      (((fastCT0Small.cqLo.div B.two).mul (t0a.hull t0b)).mul
-                        (B.one.add (r0.hull r1)))).sq)))
-        else false) =
-      true) (hqr0 : 0 ≤ qr) (hqr1 : qr < 1) (hqt0_pos : 0 < qt0) (hqd0 : 0 < qd)
+    (hLeaf : firstMethodLeafCheck b r0 r1 t0a t0b dlS dhS tag = true)
+    (hqr0 : 0 ≤ qr) (hqr1 : qr < 1) (hqt0_pos : 0 < qt0) (hqd0 : 0 < qd)
     (hqr_lo : r0.mid ≤ qr) (hdl_qd : dlS.mid ≤ qd) (hdh_lt16 : dhS.mid < 1 / 16)
     (hdh_pos : 0 < dhS.mid) (hqd2 : qd ≤ 1 / 2) (hdh2 : dhS.mid ≤ 1 / 2) :
     let qp0 : ℝ := 1 - qt0 ^ 2;
@@ -1295,6 +1263,8 @@ private theorem firstMethodIntervalComparison (b : BandSpec) (hb : b.Valid)
   intro qp0 qp1 hqr2_lt1 hD_nn hsh_nn hal_pos hal_lt1 hlam_pos hmem_r0 hmem_dl hmem_dh hmem_rIv
     hmem_t0Iv klo_val hmem_klo hklo_pos hs2_le hqt0_64 w0s_ub hmem_w0s hw0s_pos cgs_ub hmem_cgs
     hcgs_pos hcg_lt1 hcgs_bd cqs_lb hmem_cqs hcqs_bd hmem_kd hD_A1 hD_A2
+  unfold firstMethodLeafCheck at hLeaf
+  dsimp only at hLeaf
   -- `lamB` enclosure and bound `0 ≤ lamB_val ≤ lam * D_twoPt / (4 * qt0)`
   generalize hlamBRaw_eq :
     (if B.exactEq dlS B.zero then B.zero
@@ -1432,25 +1402,8 @@ private theorem firstMethodIntervalComparison (b : BandSpec) (hb : b.Valid)
         rfl
       rw [hqHi_eq] at hamgm
       have hnum2_le : num2_val ≤ dFac1_val * sFac1_val := by
-        have hm1 : (prodLo_val * c11_val) * cgFac_val ≤
-            (4 * (1 + qr) ^ 2 * KdReal dhS.mid (qr ^ 2) 1 * alLin_val) * cgFac_val :=
-          mul_le_mul_of_nonneg_right hamgm hcgFac_pos.le
-        have hremD_nn : 0 ≤ remD_val := by
-          dsimp only [remD_val]
-          exact div_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hw0s_pos.le (sq_nonneg _))
-            (by linarith only [hqr0])) halLin_pos.le) (by linarith only [hdh_lt16])
-        have hcg_le1 : cgFac_val ≤ 1 := by
-          have hm := mul_pos hcgs_pos hqt0_pos
-          dsimp only [cgFac_val]; linarith only [hm]
-        have hm2 : remD_val * cgFac_val ≤ remD_val := by
-          calc remD_val * cgFac_val ≤ remD_val * 1 :=
-                mul_le_mul_of_nonneg_left hcg_le1 hremD_nn
-            _ = remD_val := mul_one _
-        have hid : dFac1_val * sFac1_val =
-            ((4 * (1 + qr) ^ 2 * KdReal dhS.mid (qr ^ 2) 1 * alLin_val) * cgFac_val -
-              remD_val * cgFac_val) + dFac1_val * lamB_val := by
-          dsimp only [dFac1_val, sFac1_val, remD_val]; ring
-        rw [hid]; dsimp only [num2_val]; linarith only [hm1, hm2]
+        exact firstMethodNumeratorBound b r0 dhS qr qt0 hqr0 hqt0_pos hdh_lt16 w0s_ub
+          hw0s_pos cgs_ub hcgs_pos lamB_val hcgFac_pos halLin_pos hamgm
       exact hfinish_A num2_val hshPosB hdFacNnB hnum2_le
         (B.lt_sound hmu_ltB (Bmem_RatPair_toB b.mu) hmem_lb2)
     · rw [ite_eq_right hr0_posB] at hLeaf; cases hLeaf
@@ -1636,123 +1589,189 @@ private theorem secondMethodIntervalComparison
     _ ≤ DTwoPt qp0 qp1 qd * (SpairTwoPt b.alR qp0 qp1 + b.lamR * DTwoPt qp0 qp1 qd) :=
         mul_le_mul hD_pol_bound hSp_B (mul_pos hqt0_pos htot_pos).le hD_nn
 
+/-- Method B once every intermediate enclosure of the checker has been named by an equation. -/
+private theorem secondMethodOfEquations (b : BandSpec) (hb : b.Valid)
+    (r0 r1 t0a t0b dlS dhS : B) (qr qt0 qd : ℝ) (hqr0 : 0 ≤ qr) (hqr1 : qr < 1)
+    (hqt0_pos : 0 < qt0) (hqt0_8 : qt0 ≤ 1 / 8) (hqd0 : 0 < qd) (hr0_nn : 0 ≤ r0.mid)
+    (hr1_le1 : r1.mid ≤ 1) (ht0a_nn : 0 ≤ t0a.mid) (ht0b_8 : t0b.mid ≤ 1 / 8)
+    (hqr_lo : r0.mid ≤ qr) (hqr_hi : qr ≤ r1.mid) (hqt0_lo : t0a.mid ≤ qt0)
+    (hqt0_hi : qt0 ≤ t0b.mid) (hdl_qd : dlS.mid ≤ qd) (hqd_dh : qd ≤ dhS.mid)
+    (hdh_lt16 : dhS.mid < 1 / 16) (hqd2 : qd ≤ 1 / 2) :
+    let qp0 : ℝ := 1 - qt0 ^ 2
+    let qp1 : ℝ := 1 - qr ^ 2 * qt0 ^ 2
+    let _qz : ℝ := qp1 - qp0
+    ∀ (_hqr2_lt1 : qr ^ 2 < 1),
+    ∀ (_hqp0_pos : 0 < qp0),
+    ∀ (_hqp01 : qp0 < qp1),
+    ∀ (_hqp1_le1 : qp1 ≤ 1),
+    ∀ (_hD_nn : 0 ≤ DTwoPt qp0 qp1 qd),
+    ∀ (_hsh_nn : 0 ≤ shTwoPt qp0 qp1),
+    ∀ (_hal_pos : 0 < b.alR),
+    ∀ (_hal_lt1 : b.alR < 1),
+    ∀ (_hlam_pos : 0 < b.lamR),
+    ∀ (_hmem_r0 : Bmem r0 r0.mid),
+    ∀ (_hmem_r1 : Bmem r1 r1.mid),
+    ∀ (_hmem_t0a : Bmem t0a t0a.mid),
+    ∀ (_hmem_t0b : Bmem t0b t0b.mid),
+    ∀ (_hmem_dl : Bmem dlS dlS.mid),
+    ∀ (_hmem_dh : Bmem dhS dhS.mid),
+    ∀ (_hmem_rIv : Bmem (r0.hull r1) qr),
+    ∀ (klo_val : ℝ),
+    ∀ (_hmem_klo : Bmem (KOdeArb dlS) klo_val),
+    ∀ (_hklo_pos : 0 < klo_val),
+    ∀ (_hs2_le : sReal qd ^ 2 ≤ 4 * qd * (1 - qd) / klo_val),
+    ∀ (_ht0a_posB : t0a.pos = true),
+    ∀ (_ht0a_pos : 0 < t0a.mid),
+    ∀ (kd : B),
+    ∀ (_hkd_eq : KdRArb (r0.hull r1) dhS = kd),
+    ∀ (kdPq : B),
+    ∀ (_hkdPq_eq : KdAbArb ((B.one.sub t0b.sq).hull (B.one.sub t0a.sq))
+            ((B.one.sub (r1.mul t0b).sq).hull (B.one.sub (r0.mul t0a).sq)) dhS =
+          kdPq),
+    ∀ (twIv : B),
+    ∀ (_htwIv_eq : (r0.mul t0a).hull t0b = twIv),
+    ∀ (pj0 : B),
+    ∀ (pj1 : B),
+    ∀ (pj2 : B),
+    ∀ (_hpsi : psiJet twIv = (pj0, pj1, pj2)),
+    ∀ (w0w : B),
+    ∀ (_hw0w_eq : (((B.three.mul pj0).add ((B.five.mul twIv).mul pj1)).add (twIv.sq.mul pj2)).div
+            B.four =
+          w0w),
+    ∀ (rem1_raw : B),
+    ∀ (_hrem1_eq : (w0w.upperBall.mul t0b.sq).div ((B.one.sub dhS).mul (B.one.add r0)) = rem1_raw),
+    ∀ (rem2_raw : B),
+    ∀ (_hrem2_eq : ((t0b.mul t0b.sq).mul w0w.upperBall).div (B.two.mul (r0.mul t0a)) = rem2_raw),
+    ∀ (remUse : B),
+    ∀ (_hremUse_eq : (if r0.pos = true then rem1_raw.upperBall.min rem2_raw.upperBall
+          else rem1_raw.upperBall) =
+          remUse),
+    ∀ (dPol : B),
+    ∀ (_hdPol_eq : ((B.four.mul kd.lowerBall).add
+                ((B.four.mul (t0a.mul t0a.sq)).mul kdPq.lowerBall)).sub
+            remUse =
+          dPol),
+    ∀ (_hdPolPosB : dPol.pos = true),
+    ∀ (sPol : B),
+    ∀ (_hsPol_eq : ((b.al.toB.mul r0).mul (gtildeVal (r1.mul t0b)).lowerBall).add
+            ((B.one.sub b.al.toB).mul (gtildeVal t0b).lowerBall) =
+          sPol),
+    ∀ (lamPol : B),
+    ∀ (_hlamPol_eq : (if dlS.exactEq B.zero = true then B.zero
+          else
+            ((b.lam.toB.mul dlS).mul (B.one.sub dlS)).mul
+              ((B.one.sub r1.sq).sq.mul dPol)) =
+          lamPol),
+    ∀ (shPolHi : B),
+    ∀ (_hshPolHi_eq : ((B.one.div (cL.mul (B.one.add r0))).sub
+                (t0a.div
+                  (cL.mul
+                    ((B.one.sub t0a.sq).sqrt.add
+                      (B.one.sub (r0.mul t0a).sq).sqrt)))).add
+            (t0b.mul (B.one.sub ((GDerivPt t0b.sq).lowerBall.div fourL))) =
+          shPolHi),
+    ∀ (_hshPolPosB : shPolHi.pos = true),
+    ∀ (lbB : B),
+    ∀ (_hlbB_eq : ((((KOdeArb dlS).div B.four).mul dPol).mul (sPol.add lamPol)).div shPolHi.sq =
+          lbB),
+    ∀ (_hmu_ltB : b.mu.toB.lt lbB = true),
+    ∀ (_hok_dPol : dPol.ok = true),
+    ∀ (_hok_add_kd : ((B.four.mul kd.lowerBall).add
+              ((B.four.mul (t0a.mul t0a.sq)).mul kdPq.lowerBall)).ok =
+          true),
+    ∀ (_hok_kd : kd.ok = true),
+    ∀ (_hok_kdPq : kdPq.ok = true),
+    ∀ (_hok_remUse : remUse.ok = true),
+    ∀ (_hok_rem1 : rem1_raw.ok = true),
+    ∀ (_hok_w0w : w0w.ok = true),
+    ∀ (_hok_sPol : sPol.ok = true),
+    ∀ (_hok_gRt : (gtildeVal (r1.mul t0b)).ok = true),
+    ∀ (_hok_gT : (gtildeVal t0b).ok = true),
+    ∀ (_hok_gpT0b : (GDerivPt t0b.sq).ok = true),
+    ∀ (_hmem_w0w_at : ∀ (t : ℝ), r0.mid * t0a.mid ≤ t → t ≤ t0b.mid → Bmem w0w (w0Kern t)),
+    ∀ (_hw0w_nn : 0 ≤ w0w.ubOf),
+    ∀ (_hw0w_bd : ∀ t ∈ Set.Ioo (qr * qt0) qt0, w0Kern t ≤ w0w.ubOf),
+    ∀ (_hmem_kd : Bmem kd (KdReal dhS.mid (qr ^ 2) 1)),
+    ∀ (_hmem_kdPq : Bmem kdPq (KdReal dhS.mid qp0 qp1)),
+    ∀ (_hmem_rem1 : Bmem rem1_raw (w0w.ubOf * t0b.mid ^ 2 / ((1 - dhS.mid) * (1 + r0.mid)))),
+    ∀ (_hrem1_ub : w0w.ubOf * t0b.mid ^ 2 / ((1 - dhS.mid) * (1 + r0.mid)) ≤ rem1_raw.ubOf),
+    b.muR * sReal qd ^ 2 * shTwoPt qp0 qp1 ^ 2 ≤
+      DTwoPt qp0 qp1 qd * (SpairTwoPt b.alR qp0 qp1 + b.lamR * DTwoPt qp0 qp1 qd) := by
+  intro qp0 qp1 qz hqr2_lt1 hqp0_pos hqp01 hqp1_le1 hD_nn hsh_nn hal_pos hal_lt1 hlam_pos hmem_r0
+    hmem_r1 hmem_t0a hmem_t0b hmem_dl hmem_dh hmem_rIv klo_val hmem_klo hklo_pos hs2_le ht0a_posB
+      ht0a_pos kd hkd_eq kdPq hkdPq_eq twIv htwIv_eq pj0 pj1 pj2 hpsi w0w hw0w_eq rem1_raw
+        hrem1_eq rem2_raw hrem2_eq remUse hremUse_eq dPol hdPol_eq hdPolPosB sPol hsPol_eq lamPol
+          hlamPol_eq shPolHi hshPolHi_eq hshPolPosB lbB hlbB_eq hmu_ltB hok_dPol hok_add_kd hok_kd
+            hok_kdPq hok_remUse hok_rem1 hok_w0w hok_sPol hok_gRt hok_gT hok_gpT0b hmem_w0w_at
+              hw0w_nn hw0w_bd hmem_kd hmem_kdPq hmem_rem1 hrem1_ub
+  have hremUse_ex : ∃ remUse_val : ℝ, Bmem remUse remUse_val ∧
+      dPol.ok = true ∧
+      qd * (1 - qd) * (qz ^ 2 / qt0 ^ 3) *
+        (4 * kd.lbOf + 4 * t0a.mid ^ 3 * kdPq.lbOf - remUse_val) ≤
+        DTwoPt qp0 qp1 qd := by
+    exact secondMethodRemainderEnclosure r0 t0a t0b dhS qr qt0 qd hqr1 hqt0_pos hqd0
+      hr0_nn ht0b_8 hqr_lo hqt0_lo hqt0_hi hqd_dh hdh_lt16 hqd2 hmem_r0 hmem_t0a hmem_t0b
+      ht0a_pos kd kdPq w0w rem1_raw rem2_raw hrem2_eq remUse hremUse_eq dPol hok_dPol
+      hok_kd hok_kdPq hok_remUse hw0w_nn hw0w_bd hmem_kd hmem_kdPq hrem1_ub
+  obtain ⟨remUse_val, hmem_remUse, _, hD_lo_B⟩ := hremUse_ex
+  set dPol_val := (4 * kd.lbOf + (4 * (t0a.mid * t0a.mid ^ 2)) * kdPq.lbOf) - remUse_val
+  have hmem_dPol : Bmem dPol dPol_val := by
+    rw [← hdPol_eq]
+    exact Bmem_sub
+      (Bmem_add (Bmem_mul Bmem_four (Bmem_lowerBall_lbOf _))
+        (Bmem_mul (Bmem_mul Bmem_four (Bmem_mul hmem_t0a (Bmem_sq hmem_t0a)))
+          (Bmem_lowerBall_lbOf _)))
+      hmem_remUse
+  have hdPol_pos : 0 < dPol_val := B.pos_sound hdPolPosB hmem_dPol
+  have hD_pol_bound : qd * (1 - qd) * (qz ^ 2 / qt0 ^ 3) * dPol_val ≤ DTwoPt qp0 qp1 qd
+    := by
+    convert hD_lo_B using 2; dsimp only [dPol_val]; ring
+  -- `sPol` and `lamPol`
+  set sPol_val := (b.alR * r0.mid) * (gtildeVal (B.mul r1 t0b)).lbOf +
+    (1 - b.alR) * (gtildeVal t0b).lbOf
+  have hmem_sPol : Bmem sPol sPol_val := by
+    rw [← hsPol_eq]
+    exact Bmem_add
+      (Bmem_mul (Bmem_mul (Bmem_RatPair_toB b.al) hmem_r0) (Bmem_lowerBall_lbOf _))
+      (Bmem_mul (Bmem_sub Bmem_one (Bmem_RatPair_toB b.al)) (Bmem_lowerBall_lbOf _))
+  have hsPol_le : qt0 * sPol_val ≤ SpairTwoPt b.alR qp0 qp1 := by
+    exact secondMethodPairLowerBound b r0 r1 t0a t0b qr qt0 hqr0 hqt0_pos hqt0_8 hr0_nn
+      hr1_le1 ht0a_nn ht0b_8 hqr_lo hqr_hi hqt0_lo hqt0_hi hal_pos hal_lt1 hmem_r1
+      hmem_t0b hok_gRt hok_gT
+  have hlamPol_ex : ∃ lamPol_val : ℝ, Bmem lamPol lamPol_val ∧
+      qt0 * lamPol_val ≤ b.lamR * DTwoPt qp0 qp1 qd := by
+    exact secondMethodLambdaEnclosure b r1 t0a dlS qr qt0 qd hqr0 hqt0_pos
+      hqd0 hr1_le1 hqr_hi hdl_qd hqd2 hqr2_lt1 hD_nn hlam_pos hmem_r1 hmem_dl kd kdPq
+      dPol lamPol hlamPol_eq remUse_val hmem_dPol hdPol_pos hD_pol_bound
+  obtain ⟨lamPol_val, hmem_lamPol, hlamPol_le⟩ := hlamPol_ex
+  exact secondMethodIntervalComparison b hb r0 r1 t0a t0b dlS qr qt0 qd hqr1 hqt0_pos
+    hqd0 hr0_nn ht0a_nn ht0b_8 hqr_lo hqt0_lo hqt0_hi hqd2 hqp01 hD_nn hsh_nn hmem_r0
+    hmem_t0a hmem_t0b klo_val hmem_klo hklo_pos hs2_le ht0a_pos kd kdPq dPol sPol lamPol
+    shPolHi hshPolHi_eq hshPolPosB lbB hlbB_eq hmu_ltB hok_gpT0b remUse_val hmem_dPol
+    hdPol_pos hD_pol_bound hmem_sPol hsPol_le lamPol_val hmem_lamPol hlamPol_le
+
+/-- The upper endpoint of the enclosure of `w0Kern` in method B is nonnegative. -/
+private theorem secondMethodKernelUpperNonneg (r0 t0a t0b : B) (qr qt0 : ℝ) (hqr0 : 0 ≤ qr)
+    (hqr1 : qr < 1) (hqt0_pos : 0 < qt0) (ht0b_8 : t0b.mid ≤ 1 / 8) (hqr_lo : r0.mid ≤ qr)
+    (hqt0_lo : t0a.mid ≤ qt0) (hqt0_hi : qt0 ≤ t0b.mid) (ht0a_pos : 0 < t0a.mid) (w0w : B)
+    (hok_w0w : w0w.ok = true)
+    (hmem_w0w_at : ∀ (t : ℝ), r0.mid * t0a.mid ≤ t → t ≤ t0b.mid → Bmem w0w (w0Kern t)) :
+    0 ≤ w0w.ubOf := by
+  have hr0t0a_le_t0b : r0.mid * t0a.mid ≤ t0b.mid := by
+    calc r0.mid * t0a.mid ≤ qr * qt0 := mul_le_mul hqr_lo hqt0_lo ht0a_pos.le hqr0
+      _ ≤ 1 * t0b.mid := mul_le_mul hqr1.le hqt0_hi hqt0_pos.le zero_le_one
+      _ = t0b.mid := one_mul _
+  have hw0_pos_t0b := (w0_pos_and_rem_pos (ht0a_pos.le.trans (hqt0_lo.trans hqt0_hi))
+    (ht0b_8.trans (by norm_num))).1
+  exact hw0_pos_t0b.le.trans
+    (le_ubOf_of_ok (hmem_w0w_at t0b.mid hr0t0a_le_t0b le_rfl) hok_w0w)
+
 private theorem secondMethodComparison (b : BandSpec) (hb : b.Valid)
     (r0 r1 t0a t0b dlS dhS : B) (tag : ℕ) (qr qt0 qd : ℝ)
-    (hLeaf : (have kloS := KOdeArb dlS;
-      if (tag == 0 || tag == 1) = true then
-        if t0b.le (B.ofRat 1 64) = true then
-          have r := r0.hull r1;
-          have t0 := t0a.hull t0b;
-          have kd := KdRArb r dhS;
-          have onePlusR := B.one.add r;
-          have oneMinusR := B.one.sub r;
-          have oneMinusR2 := B.one.sub r.sq;
-          have lamBRaw :=
-            if dlS.exactEq B.zero = true then B.zero
-            else
-              (((b.lam.toB.mul dlS).mul (B.one.sub dlS)).mul
-                    (oneMinusR2.sq.mul kd)).sub
-                ((((b.lam.toB.mul fastCT0Small.w0Hi).mul (dhS.mul t0.sq)).mul
-                      (onePlusR.mul oneMinusR.sq)).div
-                  B.four);
-          have lamB := if lamBRaw.nonneg = true then lamBRaw else B.zero;
-          have shFac :=
-            B.one.sub (((fastCT0Small.cqLo.div B.two).mul t0).mul onePlusR);
-          have dFac1 :=
-            ((B.four.mul onePlusR.sq).mul kd).sub
-              (((fastCT0Small.w0Hi.mul t0.sq).mul onePlusR).div
-                (B.one.sub dhS));
-          have alLin := (b.al.toB.mul r).add (B.one.sub b.al.toB);
-          have cgFac := B.one.sub (fastCT0Small.cgHi.mul t0);
-          if (tag == 0) = true then
-            have sFac1 := (alLin.mul cgFac).add lamB;
-            have lb := ((kloS.mul cL.sq).mul (dFac1.mul sFac1)).div shFac.sq;
-            band shFac.pos (band dFac1.nonneg (b.mu.toB.lt lb))
-          else
-            if r0.pos = true then
-              have qHi :=
-                ((dhS.mul (B.one.sub dhS)).mul (B.one.sub r0.sq).sq).div
-                  r0.sq;
-              have sq1q := (B.one.add qHi).sqrt;
-              have f1 := (B.one.add sq1q).div B.two;
-              have f2 :=
-                (B.one.add (B.one.add ((sq1q.sub B.one).div B.two)).sqrt).div
-                  B.two;
-              have prodLo := B.one.div (f1.mul f2);
-              have remD :=
-                (((fastCT0Small.w0Hi.mul t0.sq).mul onePlusR).mul alLin).div
-                  (B.one.sub dhS);
-              have num2 :=
-                (((prodLo.mul
-                              (B.one.add
-                                (B.two.mul
-                                  (b.al.toB.mul
-                                      (B.one.sub b.al.toB)).sqrt))).mul
-                          cgFac).sub
-                      remD).add
-                  (dFac1.mul lamB);
-              have lb2 := ((kloS.mul cL.sq).mul num2).div shFac.sq;
-              band shFac.pos (band dFac1.nonneg (b.mu.toB.lt lb2))
-            else false
-        else false
-      else
-        if (tag == 2) = true then
-          if band t0a.pos (t0b.le tQuad) = true then
-            have r := r0.hull r1;
-            have kd := KdRArb r dhS;
-            have p0Iv := (B.one.sub t0b.sq).hull (B.one.sub t0a.sq);
-            have p1Iv :=
-              (B.one.sub (r1.mul t0b).sq).hull (B.one.sub (r0.mul t0a).sq);
-            have kdPq := KdAbArb p0Iv p1Iv dhS;
-            have twIv := (r0.mul t0a).hull t0b;
-            match psiJet twIv with
-            | (pj0, pj1, pj2) =>
-              have w0w :=
-                (((B.three.mul pj0).add ((B.five.mul twIv).mul pj1)).add
-                      (twIv.sq.mul pj2)).div
-                  B.four;
-              have w0wHi := w0w.upperBall;
-              have rem1 :=
-                ((w0wHi.mul t0b.sq).div
-                    ((B.one.sub dhS).mul (B.one.add r0))).upperBall;
-              have remUse :=
-                if r0.pos = true then
-                  rem1.min
-                    (((t0b.mul t0b.sq).mul w0wHi).div
-                        (B.two.mul (r0.mul t0a))).upperBall
-                else rem1;
-              have t0a3 := t0a.mul t0a.sq;
-              have dPol :=
-                ((B.four.mul kd.lowerBall).add
-                      ((B.four.mul t0a3).mul kdPq.lowerBall)).sub
-                  remUse;
-              if dPol.pos = true then
-                have gRtLo := (gtildeVal (r1.mul t0b)).lowerBall;
-                have gTLo := (gtildeVal t0b).lowerBall;
-                have sPol :=
-                  ((b.al.toB.mul r0).mul gRtLo).add
-                    ((B.one.sub b.al.toB).mul gTLo);
-                have lamPol :=
-                  if dlS.exactEq B.zero = true then B.zero
-                  else
-                    ((b.lam.toB.mul dlS).mul (B.one.sub dlS)).mul
-                      ((B.one.sub r1.sq).sq.mul dPol);
-                have denSqrt :=
-                  (B.one.sub t0a.sq).sqrt.add
-                    (B.one.sub (r0.mul t0a).sq).sqrt;
-                have shPolHi :=
-                  ((B.one.div (cL.mul (B.one.add r0))).sub
-                        (t0a.div (cL.mul denSqrt))).add
-                    (t0b.mul
-                      (B.one.sub ((GDerivPt t0b.sq).lowerBall.div fourL)));
-                have lbB :=
-                  (((kloS.div B.four).mul dPol).mul (sPol.add lamPol)).div
-                    shPolHi.sq;
-                band shPolHi.pos (b.mu.toB.lt lbB)
-              else false
-          else false
-        else false) =
-      true) (hqr0 : 0 ≤ qr) (hqr1 : qr < 1) (hqt0_pos : 0 < qt0) (hqt0_8 : qt0 ≤ 1 / 8)
+    (hLeaf : checkReg2Leaf b.al.toB b.mu.toB b.lam.toB
+      (B.one.add (B.two.mul (b.al.toB.mul (B.one.sub b.al.toB)).sqrt))
+      r0 r1 t0a t0b dlS dhS tag = true)
+    (hqr0 : 0 ≤ qr) (hqr1 : qr < 1) (hqt0_pos : 0 < qt0) (hqt0_8 : qt0 ≤ 1 / 8)
     (hqd0 : 0 < qd) (hr0_nn : 0 ≤ r0.mid) (hr1_le1 : r1.mid ≤ 1) (ht0a_nn : 0 ≤ t0a.mid)
     (ht0b_8 : t0b.mid ≤ 1 / 8) (hqr_lo : r0.mid ≤ qr) (hqr_hi : qr ≤ r1.mid)
     (hqt0_lo : t0a.mid ≤ qt0) (hqt0_hi : qt0 ≤ t0b.mid) (hdl_qd : dlS.mid ≤ qd)
@@ -1787,6 +1806,7 @@ private theorem secondMethodComparison (b : BandSpec) (hb : b.Valid)
         (SpairTwoPt b.alR qp0 qp1 + b.lamR * DTwoPt qp0 qp1 qd) := by
   intro qp0 qp1 qz hqr2_lt1 hqp0_pos hqp01 hqp1_le1 hD_nn hsh_nn hal_pos hal_lt1 hlam_pos hmem_r0
     hmem_r1 hmem_t0a hmem_t0b hmem_dl hmem_dh hmem_rIv klo_val hmem_klo hklo_pos hs2_le htag01
+  unfold checkReg2Leaf at hLeaf
   rw [ite_eq_right htag01] at hLeaf
   by_cases htag2 : (tag == 2) = true
   · rw [ite_eq_left htag2] at hLeaf
@@ -1901,14 +1921,8 @@ private theorem secondMethodComparison (b : BandSpec) (hb : b.Valid)
               (Bmem_mul (Bmem_sq hmem_tw) hpj2))
             Bmem_four
         have hw0w_nn : 0 ≤ w0w.ubOf := by
-          have hr0t0a_le_t0b : r0.mid * t0a.mid ≤ t0b.mid := by
-            calc r0.mid * t0a.mid ≤ qr * qt0 := mul_le_mul hqr_lo hqt0_lo ht0a_pos.le hqr0
-              _ ≤ 1 * t0b.mid := mul_le_mul hqr1.le hqt0_hi hqt0_pos.le zero_le_one
-              _ = t0b.mid := one_mul _
-          have hw0_pos_t0b := (w0_pos_and_rem_pos (ht0a_pos.le.trans (hqt0_lo.trans hqt0_hi))
-            (ht0b_8.trans (by norm_num))).1
-          exact hw0_pos_t0b.le.trans
-            (le_ubOf_of_ok (hmem_w0w_at t0b.mid hr0t0a_le_t0b le_rfl) hok_w0w)
+          exact secondMethodKernelUpperNonneg r0 t0a t0b qr qt0 hqr0 hqr1 hqt0_pos ht0b_8 hqr_lo
+            hqt0_lo hqt0_hi ht0a_pos w0w hok_w0w hmem_w0w_at
         have hw0w_bd : ∀ t ∈ Set.Ioo (qr * qt0) qt0, w0Kern t ≤ w0w.ubOf := by
           intro t ht
           have ht_lo : r0.mid * t0a.mid ≤ t :=
@@ -1930,51 +1944,15 @@ private theorem secondMethodComparison (b : BandSpec) (hb : b.Valid)
         have hrem1_ub : w0w.ubOf * t0b.mid ^ 2 / ((1 - dhS.mid) * (1 + r0.mid)) ≤ rem1_raw.ubOf
           :=
           le_ubOf_of_ok hmem_rem1 hok_rem1
-        have hremUse_ex : ∃ remUse_val : ℝ, Bmem remUse remUse_val ∧
-            dPol.ok = true ∧
-            qd * (1 - qd) * (qz ^ 2 / qt0 ^ 3) *
-              (4 * kd.lbOf + 4 * t0a.mid ^ 3 * kdPq.lbOf - remUse_val) ≤
-              DTwoPt qp0 qp1 qd := by
-          exact secondMethodRemainderEnclosure r0 t0a t0b dhS qr qt0 qd hqr1 hqt0_pos hqd0
-            hr0_nn ht0b_8 hqr_lo hqt0_lo hqt0_hi hqd_dh hdh_lt16 hqd2 hmem_r0 hmem_t0a hmem_t0b
-            ht0a_pos kd kdPq w0w rem1_raw rem2_raw hrem2_eq remUse hremUse_eq dPol hok_dPol
-            hok_kd hok_kdPq hok_remUse hw0w_nn hw0w_bd hmem_kd hmem_kdPq hrem1_ub
-        obtain ⟨remUse_val, hmem_remUse, _, hD_lo_B⟩ := hremUse_ex
-        set dPol_val := (4 * kd.lbOf + (4 * (t0a.mid * t0a.mid ^ 2)) * kdPq.lbOf) - remUse_val
-        have hmem_dPol : Bmem dPol dPol_val := by
-          rw [← hdPol_eq]
-          exact Bmem_sub
-            (Bmem_add (Bmem_mul Bmem_four (Bmem_lowerBall_lbOf _))
-              (Bmem_mul (Bmem_mul Bmem_four (Bmem_mul hmem_t0a (Bmem_sq hmem_t0a)))
-                (Bmem_lowerBall_lbOf _)))
-            hmem_remUse
-        have hdPol_pos : 0 < dPol_val := B.pos_sound hdPolPosB hmem_dPol
-        have hD_pol_bound : qd * (1 - qd) * (qz ^ 2 / qt0 ^ 3) * dPol_val ≤ DTwoPt qp0 qp1 qd
-          := by
-          convert hD_lo_B using 2; dsimp only [dPol_val]; ring
-        -- `sPol` and `lamPol`
-        set sPol_val := (b.alR * r0.mid) * (gtildeVal (B.mul r1 t0b)).lbOf +
-          (1 - b.alR) * (gtildeVal t0b).lbOf
-        have hmem_sPol : Bmem sPol sPol_val := by
-          rw [← hsPol_eq]
-          exact Bmem_add
-            (Bmem_mul (Bmem_mul (Bmem_RatPair_toB b.al) hmem_r0) (Bmem_lowerBall_lbOf _))
-            (Bmem_mul (Bmem_sub Bmem_one (Bmem_RatPair_toB b.al)) (Bmem_lowerBall_lbOf _))
-        have hsPol_le : qt0 * sPol_val ≤ SpairTwoPt b.alR qp0 qp1 := by
-          exact secondMethodPairLowerBound b r0 r1 t0a t0b qr qt0 hqr0 hqt0_pos hqt0_8 hr0_nn
-            hr1_le1 ht0a_nn ht0b_8 hqr_lo hqr_hi hqt0_lo hqt0_hi hal_pos hal_lt1 hmem_r1
-            hmem_t0b hok_gRt hok_gT
-        have hlamPol_ex : ∃ lamPol_val : ℝ, Bmem lamPol lamPol_val ∧
-            qt0 * lamPol_val ≤ b.lamR * DTwoPt qp0 qp1 qd := by
-          exact secondMethodLambdaEnclosure b r1 t0a dlS qr qt0 qd hqr0 hqt0_pos
-            hqd0 hr1_le1 hqr_hi hdl_qd hqd2 hqr2_lt1 hD_nn hlam_pos hmem_r1 hmem_dl kd kdPq
-            dPol lamPol hlamPol_eq remUse_val hmem_dPol hdPol_pos hD_pol_bound
-        obtain ⟨lamPol_val, hmem_lamPol, hlamPol_le⟩ := hlamPol_ex
-        exact secondMethodIntervalComparison b hb r0 r1 t0a t0b dlS qr qt0 qd hqr1 hqt0_pos
-          hqd0 hr0_nn ht0a_nn ht0b_8 hqr_lo hqt0_lo hqt0_hi hqd2 hqp01 hD_nn hsh_nn hmem_r0
-          hmem_t0a hmem_t0b klo_val hmem_klo hklo_pos hs2_le ht0a_pos kd kdPq dPol sPol lamPol
-          shPolHi hshPolHi_eq hshPolPosB lbB hlbB_eq hmu_ltB hok_gpT0b remUse_val hmem_dPol
-          hdPol_pos hD_pol_bound hmem_sPol hsPol_le lamPol_val hmem_lamPol hlamPol_le
+        exact secondMethodOfEquations b hb r0 r1 t0a t0b dlS dhS qr qt0 qd hqr0 hqr1 hqt0_pos
+          hqt0_8 hqd0 hr0_nn hr1_le1 ht0a_nn ht0b_8 hqr_lo hqr_hi hqt0_lo hqt0_hi hdl_qd hqd_dh
+          hdh_lt16 hqd2 hqr2_lt1 hqp0_pos hqp01 hqp1_le1 hD_nn hsh_nn hal_pos hal_lt1
+          hlam_pos hmem_r0 hmem_r1 hmem_t0a hmem_t0b hmem_dl hmem_dh hmem_rIv klo_val hmem_klo
+          hklo_pos hs2_le ht0a_posB ht0a_pos kd hkd_eq kdPq hkdPq_eq twIv htwIv_eq pj0 pj1 pj2
+          hpsi w0w hw0w_eq rem1_raw hrem1_eq rem2_raw hrem2_eq remUse hremUse_eq dPol hdPol_eq
+          hdPolPosB sPol hsPol_eq lamPol hlamPol_eq shPolHi hshPolHi_eq hshPolPosB lbB hlbB_eq
+          hmu_ltB hok_dPol hok_add_kd hok_kd hok_kdPq hok_remUse hok_rem1 hok_w0w hok_sPol hok_gRt
+          hok_gT hok_gpT0b hmem_w0w_at hw0w_nn hw0w_bd hmem_kd hmem_kdPq hmem_rem1 hrem1_ub
       · rw [ite_eq_right hdPolPosB] at hLeaf; cases hLeaf
     · rw [ite_eq_right hcond2] at hLeaf; cases hLeaf
   · rw [ite_eq_right htag2] at hLeaf; cases hLeaf

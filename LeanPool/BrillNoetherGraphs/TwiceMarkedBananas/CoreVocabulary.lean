@@ -239,7 +239,7 @@ def vertexWedge (G : CFGraph.{u}) (H : CFGraph.{v})
 def wedgeAddDivisor (G : CFGraph.{u}) (H : CFGraph.{v})
     (x : G.V) (y : H.V) (D : CFDiv G) (E : CFDiv H) :
     CFDiv (vertexWedge G H x y) :=
-  Sum.elim (fun a => D a + if a = x then E y else 0) (fun b => E b.1)
+  Sum.elim (fun a => D a + if a = x then E y else 0) (fun b => E b.val)
 
 /-- A graph with ordered outside marks. -/
 structure MarkedGraph where

@@ -274,7 +274,7 @@ theorem shifted_eq : ∀ {m : ℕ} (A : Finset (Finset (Fin m))), IsUpperSet (A 
     intro A _ _ h he
     have hA : A = ∅ := by
       by_contra hne
-      obtain ⟨X, hX⟩ := nonempty_iff_ne_empty.mpr hne
+      obtain ⟨X, hX⟩ := ne_empty_iff_nonempty.mp hne
       refine h X hX X hX X hX ?_
       rw [Subsingleton.elim X ∅]
       simp

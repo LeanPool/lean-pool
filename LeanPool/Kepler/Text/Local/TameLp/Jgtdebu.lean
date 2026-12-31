@@ -308,7 +308,7 @@ theorem DART_EXISTS_TL (hfan : FAN 0 V E) (v : V3) (hv : v ∈ V) :
     ∃ w : V3, (v, w) ∈ dartOfFan V E := by
   by_cases hsoe : setOfEdge v V E = ∅
   · exact ⟨v, Set.mem_union_left _ ⟨rfl, hv, hsoe⟩⟩
-  · obtain ⟨w, hw⟩ := Set.nonempty_iff_ne_empty.mpr hsoe
+  · obtain ⟨w, hw⟩ := Set.ne_empty_iff_nonempty.mp hsoe
     exact ⟨w, Set.mem_union_right _ ((properties_of_setOfEdge_fan 0 V E v w hfan).mpr hw)⟩
 
 theorem dartOfFan_fst_mem (hfan : FAN 0 V E) {d : V3 × V3} (hd : d ∈ dartOfFan V E) :
@@ -1042,7 +1042,7 @@ theorem JGTDEBU8 (V : Set V3) (hc : Contravening V) (hfan : FAN 0 V (ESTD V)) :
     Tame8 (hypermapOfFanTl V (ESTD V) hfan) := by
   set H := hypermapOfFanTl V (ESTD V) hfan
   have hvne : V ≠ ∅ := fun he => by have := hc.2.2.2.2.1; rw [he, Set.ncard_empty] at this; omega
-  obtain ⟨v, hvV⟩ := Set.nonempty_iff_ne_empty.mpr hvne
+  obtain ⟨v, hvV⟩ := Set.ne_empty_iff_nonempty.mp hvne
   obtain ⟨w, hw⟩ := DART_EXISTS_TL hfan v hvV
   have hlt : azimDart V (ESTD V) (v, w) < Real.pi := hc.2.2.2.2.2.1 v hvV (v, w) hw rfl
   have hvw : v ≠ w := by rintro rfl; simp only [azimDart, ite_true] at hlt; linarith [Real.pi_pos]
@@ -1062,7 +1062,7 @@ theorem JGTDEBU10 (V : Set V3) (hc : Contravening V) (hfan : FAN 0 V (ESTD V)) :
   have hcard3 : ∀ v ∈ V, 3 ≤ (setOfEdge v V (ESTD V)).ncard := fun v hv =>
     SURROUNDED_IMP_CARD_SET_OF_EDGE_GE_3_TL hfan hv (hc.2.2.2.2.2.1 v hv)
   have hne_soe : ∀ v ∈ V, (setOfEdge v V (ESTD V)).Nonempty := fun v hv =>
-    Set.nonempty_iff_ne_empty.mpr fun he => by
+    Set.ne_empty_iff_nonempty.mp fun he => by
       have := hcard3 v hv; rw [he, Set.ncard_empty] at this; omega
   have himg : H.nodeSet =
       (fun v : V3 => (fun y => (v, y)) '' setOfEdge v V (ESTD V)) '' V := by

@@ -238,7 +238,8 @@ theorem GTraj.case_top (hK : 0 < P.K) (h0 : T.S 0 = CycScheme.init P)
       cases he'
       have h1 : ((r : ℝ≥0) : ℝ≥0∞) ≤ (r' : ℝ≥0∞) := by
         have := hp.1
-        change ((gpth P rl k).1.cut (r : ℝ≥0∞)).len ≤ ((gpth P rl k).1.cut (r' : ℝ≥0∞)).len at this
+        change ((gpth P rl k).val.cut (r : ℝ≥0∞)).len ≤
+          ((gpth P rl k).val.cut (r' : ℝ≥0∞)).len at this
         rwa [CPath.cut_len, CPath.cut_len] at this
       exact_mod_cast h1
   obtain ⟨r, hMr, hr⟩ := hmono j hj

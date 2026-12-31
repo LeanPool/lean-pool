@@ -63,25 +63,25 @@ private theorem continuousKResidualNorm_eq_zero_of_eq_toField {d : ℕ}
 private theorem continuousKFunctional_le_scale_mul_gradientNorm {d : ℕ}
     (t : ContinuousKScale) (F : UnitCubeEuclideanL2Field d)
     (G : ContinuousKCompetitor d) (hFG : F.toField = G.toField) :
-    continuousKFunctional t F ≤ t.1 * continuousKGradientNorm G := by
+    continuousKFunctional t F ≤ t.val * continuousKGradientNorm G := by
   calc
     continuousKFunctional t F ≤
         continuousKFunctionalCompetitorValue t F G :=
       continuousKFunctional_le_competitor t F G
-    _ = t.1 * continuousKGradientNorm G := by
+    _ = t.val * continuousKGradientNorm G := by
       unfold continuousKFunctionalCompetitorValue
       rw [continuousKResidualNorm_eq_zero_of_eq_toField F G hFG]
       rw [zero_pow (by norm_num), zero_add]
-      rw [show t.1 ^ 2 * continuousKGradientNorm G ^ 2 =
-          (t.1 * continuousKGradientNorm G) ^ 2 by ring,
+      rw [show t.val ^ 2 * continuousKGradientNorm G ^ 2 =
+          (t.val * continuousKGradientNorm G) ^ 2 by ring,
         Real.sqrt_sq_eq_abs, abs_of_nonneg]
-      exact mul_nonneg t.2.1.le (continuousKGradientNorm_nonneg G)
+      exact mul_nonneg t.property.1.le (continuousKGradientNorm_nonneg G)
 
 private theorem interpolationWeight_lintegral (s : FractionalOrder) :
     (∫⁻ t in Set.Ioo (0 : ℝ) 1,
-        ENNReal.ofReal (Real.rpow t (1 - 2 * s.1))) =
-      ENNReal.ofReal ((2 - 2 * s.1)⁻¹) := by
-  let r : ℝ := 1 - 2 * s.1
+        ENNReal.ofReal (Real.rpow t (1 - 2 * s.val))) =
+      ENNReal.ofReal ((2 - 2 * s.val)⁻¹) := by
+  let r : ℝ := 1 - 2 * s.val
   have hr : -1 < r := by
     dsimp [r]
     linarith only [FractionalOrder.lt_one s]
@@ -106,7 +106,7 @@ private theorem interpolationWeight_lintegral (s : FractionalOrder) :
       _ = (r + 1)⁻¹ := by
         have hr1 : 0 < r + 1 := by linarith only [hr]
         norm_num [Real.zero_rpow hr1.ne']
-  rw [show (fun t : ℝ ↦ ENNReal.ofReal (Real.rpow t (1 - 2 * s.1))) =
+  rw [show (fun t : ℝ ↦ ENNReal.ofReal (Real.rpow t (1 - 2 * s.val))) =
       fun t : ℝ ↦ ENNReal.ofReal (Real.rpow t r) by rfl]
   rw [← MeasureTheory.ofReal_integral_eq_lintegral_ofReal hint hnonneg,
     hformula]
@@ -120,13 +120,13 @@ theorem continuousKSeminorm_le_gradientNorm_of_eq_toField {d : ℕ}
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d)
     (G : ContinuousKCompetitor d) (hFG : F.toField = G.toField) :
     continuousKSeminorm s F ≤
-      (ENNReal.ofReal ((2 - 2 * s.1)⁻¹)) ^ ((2 : ℝ)⁻¹) *
+      (ENNReal.ofReal ((2 - 2 * s.val)⁻¹)) ^ ((2 : ℝ)⁻¹) *
         ENNReal.ofReal (continuousKGradientNorm G) := by
   let B : ℝ := continuousKGradientNorm G
   have hB : 0 ≤ B := continuousKGradientNorm_nonneg G
   have hintegrand : ∀ t ∈ Set.Ioo (0 : ℝ) 1,
-      continuousKSeminormIntegrand s.1 F t ≤
-        ENNReal.ofReal (Real.rpow t (1 - 2 * s.1)) *
+      continuousKSeminormIntegrand s.val F t ≤
+        ENNReal.ofReal (Real.rpow t (1 - 2 * s.val)) *
           (ENNReal.ofReal B) ^ (2 : ℕ) := by
     intro t ht
     let kt : ContinuousKScale := ⟨t, ⟨ht.1, ht.2.le⟩⟩
@@ -134,88 +134,88 @@ theorem continuousKSeminorm_le_gradientNorm_of_eq_toField {d : ℕ}
     have hKsq : continuousKFunctional kt F ^ 2 ≤ (t * B) ^ 2 :=
       (sq_le_sq₀ (continuousKFunctional_nonneg kt F)
         (mul_nonneg ht.1.le hB)).2 hK
-    rw [continuousKSeminormIntegrand_eq_of_mem s.1 F ht]
+    rw [continuousKSeminormIntegrand_eq_of_mem s.val F ht]
     calc
-      ENNReal.ofReal (Real.rpow t (-2 * s.1)) *
+      ENNReal.ofReal (Real.rpow t (-2 * s.val)) *
           ENNReal.ofReal (continuousKFunctional kt F ^ 2) *
             ENNReal.ofReal t⁻¹ ≤
-        ENNReal.ofReal (Real.rpow t (-2 * s.1)) *
+        ENNReal.ofReal (Real.rpow t (-2 * s.val)) *
           ENNReal.ofReal ((t * B) ^ 2) * ENNReal.ofReal t⁻¹ := by
             gcongr
-      _ = ENNReal.ofReal (Real.rpow t (1 - 2 * s.1)) *
+      _ = ENNReal.ofReal (Real.rpow t (1 - 2 * s.val)) *
           (ENNReal.ofReal B) ^ (2 : ℕ) := by
         have htinv : t⁻¹ = Real.rpow t (-1 : ℝ) := by
           exact (Real.rpow_neg_one t).symm
         have ht2 : t ^ (2 : ℕ) = Real.rpow t (2 : ℝ) :=
           (Real.rpow_natCast t 2).symm
-        have htpow : Real.rpow t (-2 * s.1) * t ^ 2 * t⁻¹ =
-            Real.rpow t (1 - 2 * s.1) := by
+        have htpow : Real.rpow t (-2 * s.val) * t ^ 2 * t⁻¹ =
+            Real.rpow t (1 - 2 * s.val) := by
           calc
-            Real.rpow t (-2 * s.1) * t ^ 2 * t⁻¹ =
-                (Real.rpow t (-2 * s.1) * Real.rpow t (2 : ℝ)) *
+            Real.rpow t (-2 * s.val) * t ^ 2 * t⁻¹ =
+                (Real.rpow t (-2 * s.val) * Real.rpow t (2 : ℝ)) *
                   Real.rpow t (-1 : ℝ) := by
                     rw [ht2, htinv]
-            _ = Real.rpow t (-2 * s.1 + 2) * Real.rpow t (-1 : ℝ) := by
+            _ = Real.rpow t (-2 * s.val + 2) * Real.rpow t (-1 : ℝ) := by
               exact congrArg (fun z : ℝ ↦ z * Real.rpow t (-1 : ℝ))
-                (Real.rpow_add ht.1 (-2 * s.1) 2).symm
-            _ = Real.rpow t ((-2 * s.1 + 2) + (-1 : ℝ)) := by
-              exact (Real.rpow_add ht.1 (-2 * s.1 + 2) (-1 : ℝ)).symm
-            _ = Real.rpow t (1 - 2 * s.1) := by ring_nf
-        have hreal : Real.rpow t (-2 * s.1) * (t * B) ^ 2 * t⁻¹ =
-            Real.rpow t (1 - 2 * s.1) * B ^ 2 := by
+                (Real.rpow_add ht.1 (-2 * s.val) 2).symm
+            _ = Real.rpow t ((-2 * s.val + 2) + (-1 : ℝ)) := by
+              exact (Real.rpow_add ht.1 (-2 * s.val + 2) (-1 : ℝ)).symm
+            _ = Real.rpow t (1 - 2 * s.val) := by ring_nf
+        have hreal : Real.rpow t (-2 * s.val) * (t * B) ^ 2 * t⁻¹ =
+            Real.rpow t (1 - 2 * s.val) * B ^ 2 := by
           calc
-            Real.rpow t (-2 * s.1) * (t * B) ^ 2 * t⁻¹ =
-                (Real.rpow t (-2 * s.1) * t ^ 2 * t⁻¹) * B ^ 2 := by ring
-            _ = Real.rpow t (1 - 2 * s.1) * B ^ 2 := by rw [htpow]
+            Real.rpow t (-2 * s.val) * (t * B) ^ 2 * t⁻¹ =
+                (Real.rpow t (-2 * s.val) * t ^ 2 * t⁻¹) * B ^ 2 := by ring
+            _ = Real.rpow t (1 - 2 * s.val) * B ^ 2 := by rw [htpow]
         calc
-          ENNReal.ofReal (Real.rpow t (-2 * s.1)) *
+          ENNReal.ofReal (Real.rpow t (-2 * s.val)) *
               ENNReal.ofReal ((t * B) ^ 2) * ENNReal.ofReal t⁻¹ =
             ENNReal.ofReal
-              (Real.rpow t (-2 * s.1) * (t * B) ^ 2 * t⁻¹) := by
+              (Real.rpow t (-2 * s.val) * (t * B) ^ 2 * t⁻¹) := by
                 symm
                 calc
                   ENNReal.ofReal
-                      (Real.rpow t (-2 * s.1) * (t * B) ^ 2 * t⁻¹) =
-                    ENNReal.ofReal (Real.rpow t (-2 * s.1) * (t * B) ^ 2) *
+                      (Real.rpow t (-2 * s.val) * (t * B) ^ 2 * t⁻¹) =
+                    ENNReal.ofReal (Real.rpow t (-2 * s.val) * (t * B) ^ 2) *
                       ENNReal.ofReal t⁻¹ :=
                         ENNReal.ofReal_mul (mul_nonneg
                           (Real.rpow_nonneg ht.1.le _) (sq_nonneg (t * B)))
-                  _ = (ENNReal.ofReal (Real.rpow t (-2 * s.1)) *
+                  _ = (ENNReal.ofReal (Real.rpow t (-2 * s.val)) *
                         ENNReal.ofReal ((t * B) ^ 2)) * ENNReal.ofReal t⁻¹ := by
                     exact congrArg
                       (fun z : ℝ≥0∞ ↦ z * ENNReal.ofReal t⁻¹)
                       (ENNReal.ofReal_mul (Real.rpow_nonneg ht.1.le _))
-          _ = ENNReal.ofReal (Real.rpow t (1 - 2 * s.1) * B ^ 2) := by
+          _ = ENNReal.ofReal (Real.rpow t (1 - 2 * s.val) * B ^ 2) := by
             rw [hreal]
-          _ = ENNReal.ofReal (Real.rpow t (1 - 2 * s.1)) *
+          _ = ENNReal.ofReal (Real.rpow t (1 - 2 * s.val)) *
               (ENNReal.ofReal B) ^ (2 : ℕ) := by
             calc
-              ENNReal.ofReal (Real.rpow t (1 - 2 * s.1) * B ^ 2) =
-                  ENNReal.ofReal (Real.rpow t (1 - 2 * s.1)) *
+              ENNReal.ofReal (Real.rpow t (1 - 2 * s.val) * B ^ 2) =
+                  ENNReal.ofReal (Real.rpow t (1 - 2 * s.val)) *
                     ENNReal.ofReal (B ^ 2) :=
                 ENNReal.ofReal_mul (Real.rpow_nonneg ht.1.le _)
-              _ = ENNReal.ofReal (Real.rpow t (1 - 2 * s.1)) *
+              _ = ENNReal.ofReal (Real.rpow t (1 - 2 * s.val)) *
                     (ENNReal.ofReal B) ^ (2 : ℕ) := by
                 rw [ENNReal.ofReal_pow hB]
   rw [continuousKSeminorm_eq_lintegral]
   calc
     (∫⁻ t in Set.Ioo (0 : ℝ) 1,
-        continuousKSeminormIntegrand s.1 F t) ^ (1 / 2 : ℝ) ≤
+        continuousKSeminormIntegrand s.val F t) ^ (1 / 2 : ℝ) ≤
       ((∫⁻ t in Set.Ioo (0 : ℝ) 1,
-          ENNReal.ofReal (Real.rpow t (1 - 2 * s.1)) *
+          ENNReal.ofReal (Real.rpow t (1 - 2 * s.val)) *
             (ENNReal.ofReal B) ^ (2 : ℕ))) ^ (1 / 2 : ℝ) := by
         apply ENNReal.rpow_le_rpow
         · exact setLIntegral_mono' measurableSet_Ioo hintegrand
         · norm_num
     _ = ((∫⁻ t in Set.Ioo (0 : ℝ) 1,
-          ENNReal.ofReal (Real.rpow t (1 - 2 * s.1))) *
+          ENNReal.ofReal (Real.rpow t (1 - 2 * s.val))) *
             (ENNReal.ofReal B) ^ (2 : ℕ)) ^ (1 / 2 : ℝ) := by
       rw [lintegral_mul_const']
       exact ENNReal.pow_ne_top ENNReal.ofReal_ne_top
-    _ = (ENNReal.ofReal ((2 - 2 * s.1)⁻¹) *
+    _ = (ENNReal.ofReal ((2 - 2 * s.val)⁻¹) *
           (ENNReal.ofReal B) ^ (2 : ℕ)) ^ (1 / 2 : ℝ) := by
       rw [interpolationWeight_lintegral]
-    _ = (ENNReal.ofReal ((2 - 2 * s.1)⁻¹)) ^ ((2 : ℝ)⁻¹) *
+    _ = (ENNReal.ofReal ((2 - 2 * s.val)⁻¹)) ^ ((2 : ℝ)⁻¹) *
         ENNReal.ofReal B := by
       rw [ENNReal.mul_rpow_of_nonneg _ _ (by norm_num),
         ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]

@@ -6,6 +6,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 module
 
 public import Mathlib.LinearAlgebra.SModEq.Pow
+public import Mathlib.RingTheory.Smooth.AdicCompletion
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.ClassField.Places.CyclotomicCharacter
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.PadicHodge.PeriodRings.BdRPlus
@@ -40,7 +41,7 @@ variable {p} [ThePrime p]
 
 /-- The ideal W(𝔪^♭) of A_inf: the kernel of the map from A_inf to the Witt vectors of the
 residue field of O^♭. -/
-def wittMaxIdeal := ker toWittResidue
+def wittMaxIdeal := ker toWittResidue.toRingHom
 
 lemma mem_wittMaxIdeal {a} : a ∈ wittMaxIdeal ↔ ∀ n,
   ¬IsUnit (a.coeff n) := by simp [wittMaxIdeal, toWittResidue, WittVector.ext_iff]
@@ -54,9 +55,10 @@ lemma WittCFlat.eventually_smul_sub_mem (a d : WittCFlat) m : ∀ᶠ g : Gp p in
   ∃ b ∈ wittMaxIdeal, p.cast ^ m ∣ (g • a - a) * d - b := by
   delta WittCFlat at *; let := mk' (ValuationRing.valuation OFlat CFlat)
   have A (x : OFlat) : Continuous (· • x : Gp p → CFlat) := .of_at fun g s t ↦ (mem_nhds.1 t).rec
-    fun γ h ↦ ((restrict₀_surjective _).comp (mk'_surjective OFlat⁰) γ.1).elim fun (c, e) k ↦
+    fun γ h ↦ ((restrict₀_surjective _).comp (mk'_surjective OFlat⁰) γ.val).elim fun (c, e) k ↦
     (not_forall.1 ((γ.ne_zero <| k ▸ by simp [·] : c ≠ 0) ∘ ext)).elim fun n H ↦
-    (tendsto_nhds.1 (continuousAt_id.smul_const (x.untiltRoot n).1) ‖(p : OC)‖ (by simp [ne])).mono
+    (tendsto_nhds.1 (continuousAt_id.smul_const (x.untiltRoot n).val) ‖(p : OC)‖ (by
+        simp [ne])).mono
     fun a b ↦ h (k ▸ v.restrict_lt_iff.2 (not_le.1 fun ⟨s, i⟩ ↦ H (by
     simp only [smul_algebraMap_eq_algebraMap_smul, IsFractionRing.mk'_eq_div, Function.comp_apply,
       map_div₀, id_eq, dist_eq_norm, AddSubgroupClass.coe_norm, SubringClass.coe_natCast, ←
@@ -66,19 +68,20 @@ lemma WittCFlat.eventually_smul_sub_mem (a d : WittCFlat) m : ∀ᶠ g : Gp p in
     simp [← coeff_tiltMap _ (x.mk_untiltRoot n), ← map_sub, (Quotient.eq_zero_iff_dvd ..).2,
       dvd_iff_norm_le, b.le, -map_smul])))
   let Z :=
-    (mk p (fun i ↦ (⟨(· • a.1 i), (mk'_surjective OFlat⁰ (a.1 i)).rec fun (c, e) ↦ (· ▸ by simpa
+    (mk p (fun i ↦ (⟨(· • a.coeff i), (mk'_surjective OFlat⁰ (a.coeff i)).rec fun (c, e) ↦ (· ▸ by
+        simpa
     [smul_div₀'] using! ((A c).div (A e) (by simp [smul_eq_zero_iff_eq])))⟩ : C(Gp p, _))) - a) * d
-  have E g : Z.map (ContinuousMap.evalAlgHom ℤ _ g).1 = (g • a - a) * d := by aesop
-  have coefficientNear (i : ℕ) : ∀ᶠ y in nhds ((Z.1 i) 1),
-      ∃ c : maximalIdeal OFlat, c.1 • 1 = y - (Z.1 i) 1 := by
+  have E g : Z.map (ContinuousMap.evalAlgHom ℤ _ g).toRingHom = (g • a - a) * d := by aesop
+  have coefficientNear (i : ℕ) : ∀ᶠ y in nhds ((Z.coeff i) 1),
+      ∃ c : maximalIdeal OFlat, c.val • 1 = y - (Z.coeff i) 1 := by
     apply mem_nhds.2
     refine ⟨1, fun y close ↦ ?_⟩
     obtain ⟨⟨c, eq⟩, noUnit⟩ := v.restrict_lt_one_iff.1 close
     exact ⟨⟨c, fun unit ↦ noUnit ⟨unit.unit.inv, eq ▸ by simp [smul_smul]⟩⟩, eq⟩
   filter_upwards [(Finset.range m).eventually_all.2 fun i _ ↦
-    (Z.1 i).2.tendsto 1 (coefficientNear i)] with g h
+    (Z.coeff i).continuous_toFun.tendsto 1 (coefficientNear i)] with g h
   choose! c _ using h
-  use WittVector.mk p (fun i ↦ (c i).1), mem_wittMaxIdeal.2 (fun i ↦ (c i).2)
+  use WittVector.mk p (fun i ↦ (c i).val), mem_wittMaxIdeal.2 (fun i ↦ (c i).property)
   simp_all [pow_dvd_sub_iff_coeff_eq, algebraMap_toAlgebra, WittVector.ext_iff, Algebra.cast,
     smul_def]
 
@@ -97,7 +100,7 @@ lemma Lift.pow_p_pow_sub_mem_of_xi_dvd {x y} (h : xi ∣ x - y) m :
 
 /-- For g in G_p, gμ ≡ χ(g)μ modulo μ² in A_inf, where μ = [ε] − 1 and χ is the cyclotomic
 character. -/
-lemma Lift.mu_sq_dvd_smul_mu_sub g : mu ^ 2 ∣ g • mu - (cyclotomicGp g).1 • mu :=
+lemma Lift.mu_sq_dvd_smul_mu_sub g : mu ^ 2 ∣ g • mu - (cyclotomicGp g).val • mu :=
   dvd_of_approx Ainf.prime_p.2.1 Ainf.prime_xi.2.1 (constantCoeff_mu_ne_zero ∘ by simp [map_pow,
   Witt.p_dvd_iff]) fun m ↦ let u := WittVector.teichmuller p ((frobeniusEquiv _ p).symm^[m] epsTilt)
   (sq_dvd_add_pow_sub_sub mu 1 _).imp fun _ e ↦ Eq.subst (by
@@ -105,7 +108,7 @@ lemma Lift.mu_sq_dvd_smul_mu_sub g : mu ^ 2 ∣ g • mu - (cyclotomicGp g).1 �
       map_sub, map_natCast, mu, smul_sub, smul_one, cycChar_eq_of_equivariant p (g := g) (j :=
       algebraMap ..) (smul_coe_Cp g · |>.symm), ↓← e, add_sub_cancel, one_pow, one_mul, u]
     algebra) (sub_mem (@pow_p_pow_sub_mem_of_xi_dvd
-    _ _ (g • u) (u ^ (cycCharMod ℂ_[p] (p ^ m) g).1.val) (by simpa [← theta_eq_zero_iff_xi_dvd, u,
+    _ _ (g • u) (u ^ (cycCharMod ℂ_[p] (p ^ m) g).val.val) (by simpa [← theta_eq_zero_iff_xi_dvd, u,
     Subtype.ext_iff] using! (cycCharMod_spec g (mod_cast by simp [OFlat]))) m) (Ideal.mem_of_dvd _
     ((map_dvd (algebraMap ..) ((pow_dvd_cycChar_sub_iff m).2
     zmod_eq_natCast_val)).mul_right mu) (by aesop (add 1% Ideal.pow_mem_pow))))
@@ -120,14 +123,14 @@ lemma Amax.exists_sub_mul_frobEnd_eq {p} [ThePrime p] {u : Amax} (h : ↑p ∣ u
 /-- There is t in the period ring A, equal to pμ up to a unit of A, with φ(t) = pt and g(t) =
 χ(g)t for all g in G_p, χ the cyclotomic character. -/
 lemma exists_tPeriod {p} [ThePrime p] : ∃ t, Associated (mu * p : Amax) t ∧ frobEnd t = p * t ∧ ∀ g,
-  g • t = (cyclotomicGp g).1 • t := associated_p_frobEnd_xi.rec fun u a ↦
+  g • t = (cyclotomicGp g).val • t := associated_p_frobEnd_xi.rec fun u a ↦
   tau_dvd_xi_sub_p.rec fun w k ↦ let ⟨c, _⟩ :=
-    Amax.exists_sub_mul_frobEnd_eq ⟨u.1 ^ 2, rfl⟩ (frobEnd w); let t := mu * (p + mu * c)
-    let ⟨e, h⟩ : mu * p * (u.1 + mu * u ^ 2 * frobEnd c) = t ∧ frobEnd t = p * t := by
+    Amax.exists_sub_mul_frobEnd_eq ⟨u.val ^ 2, rfl⟩ (frobEnd w); let t := mu * (p + mu * c)
+    let ⟨e, h⟩ : mu * p * (u.val + mu * u ^ 2 * frobEnd c) = t ∧ frobEnd t = p * t := by
       grind [map_natCast, frobEnd_algebraMap, frobEnd_tau, xi_mul_tau, congr(frobEnd ($k : Amax))]
     ⟨t, ⟨(isUnit_of_dvd_sub u.isUnit (π := ↑p) (by simp [← xi_mul_tau, mul_assoc])).unit, e⟩, h,
     fun g ↦ (Lift.mu_sq_dvd_smul_mu_sub g).rec fun d k ↦ eq_of_forall_pow_dvd_sub p (.trans ⟨mu ^ 2,
-      rfl⟩ <| ·.rec ⟨p * d + ((cyclotomicGp g).1 + mu * d) ^ 2 * g • c - (cyclotomicGp g).1 •
+      rfl⟩ <| ·.rec ⟨p * d + ((cyclotomicGp g).val + mu * d) ^ 2 * g • c - (cyclotomicGp g).val •
       c, by simp [t, eq_add_of_sub_eq k, smul_def]; ring!⟩ fun n ⟨z, H⟩ ↦ ⟨u ^ 2 * frobEnd z,
       mul_left_cancel₀ (ne ↑p) (by convert congr(frobEnd $H) <;> simp [← smul_frobEnd, h,
       ← congr(frobEnd $xi_mul_tau), ← a, smul_def] <;> simp [frobEnd] <;> ring)⟩)⟩
@@ -250,7 +253,7 @@ lemma Bcris.fundamental_sequence_surjective a β : ∃ y : Bcris, ∃ x : BdRPlu
   (x : BdR) = y - β := by
   obtain ⟨⟨U, V⟩, x, z, Z, E⟩ := (by simpa [-isUnit_map_iff] using isUnit_smul_of_dvd_mu 1 dvd_rfl),
     div_surjective BdRPlus β; obtain ⟨k, u, rfl⟩ := exists_associated_xi_pow (ne_zero Z)
-  obtain ⟨⟨r, R⟩, y, x₀, X⟩ := U.pow k, (x * u.2).exists_xi_pow_dvd_sub k
+  obtain ⟨⟨r, R⟩, y, x₀, X⟩ := U.pow k, (x * u.inv).exists_xi_pow_dvd_sub k
   let ⟨m, b, hb⟩ := surj (mu : BPlus) (a - frobEnd (y • ↑r⁻¹) + y • ↑r⁻¹)
   let ⟨n, e, _, ⟨w, rfl⟩, h⟩ := b.exists_Ainf_approx 0 m.succ
   obtain ⟨⟨c, rfl⟩, ⟨s, S⟩, ⟨d, rfl⟩, t, T⟩ := e.exists_frobEnd_sub_xi_pow_mul_eq m,
@@ -258,9 +261,9 @@ lemma Bcris.fundamental_sequence_surjective a β : ∃ y : Bcris, ∃ x : BdRPlu
     (by simp [ne] : IsUnit (tau ^ m * p ^ n : BdRPlus))
   use y • r⁻¹ + c • s⁻¹ - mu * d, c • t⁻¹ - mu * d - x₀, (s * U.unit ^ m).mul_right_inj.1 ?_
   · linear_combination (norm := (simp [smul_def, Ainf.prime_xi.1, *]; ring))
-      -congr($E - r.2 * $X)
+      -congr($E - r.inv * $X)
   · linear_combination (norm := (simp [smul_def, S]; ring))
-      congr(frobEnd (c • $(s.3)) - xi ^ m • c • $(s.3) - p ^ n * $hb - $h)
+      congr(frobEnd (c • $(s.val_inv)) - xi ^ m • c • $(s.val_inv) - p ^ n * $hb - $h)
 
 end
 

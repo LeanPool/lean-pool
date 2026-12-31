@@ -33,47 +33,47 @@ namespace VacuumBellSeparation
 
 theorem integrable_timeZeroSymplectic (u v : TimeZeroSource) :
     Integrable (fun x : EuclideanSpace ℝ (Fin 3) =>
-      u.1.1 x * v.2.1 x - u.2.1 x * v.1.1 x) := by
+      u.1.val x * v.2.val x - u.2.val x * v.1.val x) := by
   apply Continuous.integrable_of_hasCompactSupport
-  · exact (u.1.2.1.continuous.mul v.2.2.1.continuous).sub
-      (u.2.2.1.continuous.mul v.1.2.1.continuous)
-  · exact u.1.2.2.mul_right.sub u.2.2.2.mul_right
+  · exact (u.1.property.1.continuous.mul v.2.property.1.continuous).sub
+      (u.2.property.1.continuous.mul v.1.property.1.continuous)
+  · exact u.1.property.2.mul_right.sub u.2.property.2.mul_right
 
 /-- The literal time-zero transformation preserves the symplectic form. -/
 theorem timeZeroSymplectic_dilate {R : ℝ} (hR : 0 < R) (u v : TimeZeroSource) :
     timeZeroSymplectic (timeZeroDilate R hR.ne' u) (timeZeroDilate R hR.ne' v) =
       timeZeroSymplectic u v := by
   have hcov : (∫ x : EuclideanSpace ℝ (Fin 3),
-      u.1.1 (R • x) * v.2.1 (R • x) - u.2.1 (R • x) * v.1.1 (R • x)) =
+      u.1.val (R • x) * v.2.val (R • x) - u.2.val (R • x) * v.1.val (R • x)) =
       |(R ^ Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))⁻¹| • timeZeroSymplectic u v :=
     Measure.integral_comp_smul volume
-      (fun x => u.1.1 x * v.2.1 x - u.2.1 x * v.1.1 x) R
+      (fun x => u.1.val x * v.2.val x - u.2.val x * v.1.val x) R
   have habs : |(R ^ Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))⁻¹| = (R ^ 3)⁻¹ := by
     rw [finrank_momentum]
     exact abs_of_pos (inv_pos.mpr (pow_pos hR 3))
   change (∫ x : EuclideanSpace ℝ (Fin 3),
-      R ^ 2 * u.1.1 (R • x) * (R * v.2.1 (R • x)) -
-        R * u.2.1 (R • x) * (R ^ 2 * v.1.1 (R • x))) = _
+      R ^ 2 * u.1.val (R • x) * (R * v.2.val (R • x)) -
+        R * u.2.val (R • x) * (R ^ 2 * v.1.val (R • x))) = _
   calc
     _ = ∫ x : EuclideanSpace ℝ (Fin 3), R ^ 3 *
-        (u.1.1 (R • x) * v.2.1 (R • x) - u.2.1 (R • x) * v.1.1 (R • x)) := by
+        (u.1.val (R • x) * v.2.val (R • x) - u.2.val (R • x) * v.1.val (R • x)) := by
       apply integral_congr_ae
       exact Filter.Eventually.of_forall (fun x => by ring)
     _ = R ^ 3 * (∫ x : EuclideanSpace ℝ (Fin 3),
-        u.1.1 (R • x) * v.2.1 (R • x) - u.2.1 (R • x) * v.1.1 (R • x)) :=
+        u.1.val (R • x) * v.2.val (R • x) - u.2.val (R • x) * v.1.val (R • x)) :=
       integral_const_mul _ _
     _ = timeZeroSymplectic u v := by
       rw [hcov, habs, smul_eq_mul, ← mul_assoc, mul_inv_cancel₀ (pow_ne_zero 3 hR.ne'), one_mul]
 
 theorem integrable_spatialFourier (f : SpatialTestFunction) (p : EuclideanSpace ℝ (Fin 3)) :
     Integrable (fun x : EuclideanSpace ℝ (Fin 3) =>
-      Complex.exp (-(Complex.I * (⟪p, x⟫_ℝ : ℂ))) * (f.1 x : ℂ)) := by
+      Complex.exp (-(Complex.I * (⟪p, x⟫_ℝ : ℂ))) * (f.val x : ℂ)) := by
   apply Continuous.integrable_of_hasCompactSupport
   · exact (Complex.continuous_exp.comp
       (continuous_const.mul (Complex.continuous_ofReal.comp
         (continuous_const.inner continuous_id))).neg).mul
-      (Complex.continuous_ofReal.comp f.2.1.continuous)
-  · exact (f.2.2.comp_left Complex.ofReal_zero).mul_left
+      (Complex.continuous_ofReal.comp f.property.1.continuous)
+  · exact (f.property.2.comp_left Complex.ofReal_zero).mul_left
 
 /-- Change of variables in the exact Fourier convention of Section 2.1. -/
 theorem spatialFourier_scale (R : ℝ) (hR : R ≠ 0) (a : ℝ)
@@ -81,23 +81,23 @@ theorem spatialFourier_scale (R : ℝ) (hR : R ≠ 0) (a : ℝ)
     spatialFourier (spatialScale R hR a f) (R • p) =
       ((a * |(R ^ 3)⁻¹| : ℝ) : ℂ) * spatialFourier f p := by
   have hcov : (∫ x : EuclideanSpace ℝ (Fin 3),
-      Complex.exp (-(Complex.I * (⟪p, R • x⟫_ℝ : ℂ))) * (f.1 (R • x) : ℂ)) =
+      Complex.exp (-(Complex.I * (⟪p, R • x⟫_ℝ : ℂ))) * (f.val (R • x) : ℂ)) =
       |(R ^ Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))⁻¹| • spatialFourier f p :=
     Measure.integral_comp_smul volume
-      (fun x => Complex.exp (-(Complex.I * (⟪p, x⟫_ℝ : ℂ))) * (f.1 x : ℂ)) R
+      (fun x => Complex.exp (-(Complex.I * (⟪p, x⟫_ℝ : ℂ))) * (f.val x : ℂ)) R
   calc
     spatialFourier (spatialScale R hR a f) (R • p) =
         ∫ x : EuclideanSpace ℝ (Fin 3), (a : ℂ) *
-          (Complex.exp (-(Complex.I * (⟪p, R • x⟫_ℝ : ℂ))) * (f.1 (R • x) : ℂ)) := by
+          (Complex.exp (-(Complex.I * (⟪p, R • x⟫_ℝ : ℂ))) * (f.val (R • x) : ℂ)) := by
       apply integral_congr_ae
       refine Filter.Eventually.of_forall fun x => ?_
-      change Complex.exp (-(Complex.I * (⟪R • p, x⟫_ℝ : ℂ))) * (a * f.1 (R • x) : ℝ) =
-        (a : ℂ) * (Complex.exp (-(Complex.I * (⟪p, R • x⟫_ℝ : ℂ))) * (f.1 (R • x) : ℂ))
+      change Complex.exp (-(Complex.I * (⟪R • p, x⟫_ℝ : ℂ))) * (a * f.val (R • x) : ℝ) =
+        (a : ℂ) * (Complex.exp (-(Complex.I * (⟪p, R • x⟫_ℝ : ℂ))) * (f.val (R • x) : ℂ))
       rw [real_inner_smul_left, real_inner_smul_right]
       push_cast
       ring
     _ = (a : ℂ) * (∫ x : EuclideanSpace ℝ (Fin 3),
-        Complex.exp (-(Complex.I * (⟪p, R • x⟫_ℝ : ℂ))) * (f.1 (R • x) : ℂ)) :=
+        Complex.exp (-(Complex.I * (⟪p, R • x⟫_ℝ : ℂ))) * (f.val (R • x) : ℂ)) :=
       integral_const_mul _ _
     _ = ((a * |(R ^ 3)⁻¹| : ℝ) : ℂ) * spatialFourier f p := by
       rw [hcov, finrank_momentum, Complex.real_smul, ← mul_assoc, ← Complex.ofReal_mul]

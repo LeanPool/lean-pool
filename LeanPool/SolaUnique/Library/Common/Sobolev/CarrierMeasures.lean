@@ -70,7 +70,7 @@ theorem integrable_dirichletCarrier_of_memLp_top {n : ℕ} {Ω : TopologicalSpac
     continuousOn_iff_continuous_domRestrict.1 hφc
   refine Integrable.of_bound hcont.aestronglyMeasurable C (Eventually.of_forall fun x => ?_)
   rw [Real.norm_eq_abs]
-  exact hC x x.2
+  exact hC x x.property
 
 end
 

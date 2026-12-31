@@ -112,7 +112,8 @@ in Y(k), form a k-linearly independent family.
 
 Known result: Hodge–Tate images of point classes are non-zero and detect degrees of zero-cycles. -/
 lemma linearIndepOn_hodgeTateMap_pointClass {p k} [Field k] [EmbeddedInQpBar p k] [IsAlgClosed k]
-  {R} [Algebra R.1 k] {Y d} [hX : HasAtlas d (algPointsOf k R Y)] (hE : HasProjEmbedding Y.hom) :
+  {R} [Algebra R.carrier k] {Y d} [hX : HasAtlas d (algPointsOf k R Y)] (hE : HasProjEmbedding
+      Y.hom) :
   LinearIndepOn k (hodgeTateMap d) (.range (pointClass
   (X := algPointsOf k R Y) d)) := hE.rec @fun _ L _ hL ↦ by
   simp_rw [linearIndepOn_iff_notMem_span, ← Set.image_compl_preimage, Set.image_image,
@@ -121,75 +122,95 @@ lemma linearIndepOn_hodgeTateMap_pointClass {p k} [Field k] [EmbeddedInQpBar p k
   have := Fact.mk hL
   choose a ζ w₀ ez hw₀ using exists_chart_coords L z (toIsField _)
   obtain ⟨_, _, q, m, hζ⟩ := isReduced_of_etale a.etale, FiniteType.isNoetherianRing k a.R,
-    @exists_minimalPrimes_le _ _ (.colon ⊥ {(1 : a.R)}) _ (ker_isPrime ζ.1) (by aesop_cat)
+    @exists_minimalPrimes_le _ _ (.colon ⊥ {(1 : a.R)}) _ (ker_isPrime ζ.hom'.toRingHom)
+      (by aesop_cat)
   obtain ⟨_, γ, hψ⟩ := m.1.1, exists_eq_colon_of_mem_minimalPrimes m
-  have ⟨ψ, V⟩ : ∃ ψ, ker ψ = q := ⟨algHom k .., q.ker_algebraMap_residueField⟩
+  have ⟨ψ, V⟩ : ∃ ψ : a.R →ₐ[k] q.ResidueField, ker ψ.toRingHom = q :=
+    ⟨algHom k .., q.ker_algebraMap_residueField⟩
   simp only [univ_eq_attach, ← V, Set.mem_ofPred_eq, Ideal.ext_iff, mem_ker,
-    mem_colon_singleton, smul_eq_mul, Submodule.mem_bot] at *
+    AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, mem_colon_singleton, smul_eq_mul,
+    Submodule.mem_bot] at *
   choose n Λ e h using
     exists_isNoetherNormalization (k := k) (ne_iff.2 (hw₀.2.imp fun _ h ↦ (h.map ψ).ne_zero))
   let β := γ * evalForms Λ w₀ 0; let c := a.away β
   obtain ⟨⟨κ, ⟨⟩⟩, w, hw, w₁⟩ := (exists_toAway_comp_iff β (ofHom ψ)).2 (by
     simpa [β, comp_aeval_apply, *, ← sq] using hψ 1), (⟨_, hw₀.map_unit_smul (toAway β)
-    (isUnit_of_dvd β (dvd_mul_left ..)).unit⁻¹, by simp [Units.smul_def]; rfl⟩ : ∃ w,
+    (isUnit_of_dvd β (dvd_mul_left ..)).unit⁻¹,
+    by rw [Units.smul_def, evalForms_smul, Pi.smul_apply, ConcreteCategory.hom_ofHom,
+      evalForms_map]; simp⟩ : ∃ w,
     IsUnimodCoords L _ w ∧ evalForms Λ w 0 = 1)
-  obtain ⟨I, hg, u, E⟩ := injective_of_map_algebraMap_zero (M := .powers β) _ κ.1.1 fun r e ↦
+  obtain ⟨I, hg, u, E⟩ := injective_of_map_algebraMap_zero (M := .powers β) _ κ.hom'.toRingHom fun r
+      e ↦
     (isUnit_of_dvd β ⟨_, rfl⟩).mul_right_cancel (by simp [← map_mul, (hψ r).1 e]),
     hw.comp κ, (hw.comp κ).exists_unit_smul_eq ((hw₀.comp _).comp κ)
   obtain ⟨_, h, _, m, B⟩ := I.isDomain, eq_inv_smul_iff.2 E ▸ h _,
     hg.exists_mem_open_of_isUnit c.isOpenSub ⟨_, rfl⟩
   let y := aeval (R := k) (evalForms Λ w ∘ succ)
-  algebraize [y.1, (κ.hom.comp y).1, κ.1.1, κ.1.1.comp y.1]
+  algebraize [y.toRingHom, (κ.hom.comp y).toRingHom, κ.hom'.toRingHom,
+      κ.hom'.toRingHom.comp y.toRingHom]
   let S := MvPolynomial (Fin n) k
   let M := IntermediateField.mk (.restrictScalars k (.algebraicClosure S q.ResidueField))
     fun _ ↦ .inv
   obtain ⟨⟨_, ⟨⟨φ⟩, ⟨⟩⟩, e⟩, faithful⟩ := @B (of k M)
     (⟨_, IsIntegral.isAlgebraic <| h.2 _ (cons 1 X) _
-    .refl (funext (by simp [forall_fin_succ, y, *])) ·⟩) (.of_ker M.val 1 (by simp) .refl) (by
-    simpa [← M.val.injective.ne_iff]), (faithfulSMul_iff_algebraMap_injective
-    ..).2 (.of_ker y fun a _ ↦ by
+    .refl (funext (by simp [forall_fin_succ, y, *])) ·⟩) (.of_ker M.val 1 (by simp) .refl)
+    (by rw [isUnit_iff_ne_zero]; exact fun H ↦ m (by
+      have H' := congrArg M.val H
+      rw [map_zero, comp_aeval_apply] at H'
+      exact H')),
+    (faithfulSMul_iff_algebraMap_injective ..).2 (.of_ker y fun a _ ↦ by
     choose G c D using exists_homogenization (isHomogeneous_X _ 0) (a.rename succ) .refl
-    simpa [D, comp_def, S, bind₁_rename] using h.1.map (aeval (cons (1 : S) X)) c (by
+    simpa [D, comp_def, S, aeval_rename, aeval_X_left_apply] using
+      h.1.map (aeval (cons (1 : S) X)) c (by
       erw [evalForms_map, ← comp_aeval]; simp [aeval_rename, y, *]))
   have G := IsAlgebraic.mk fun r ↦ (isAlgebraic_algebraMap_iff I).1
-    (congr($(c.eq_comp_of_map_point_eq _ ((e.comp (ofHom M.val)).ext hg).symm) r ∈ M).mpr (φ.1 r).2)
-  have ⟨δ, hδ, et⟩ := @exists_etale_of_isEtaleAt _ _ _ _ y.1.toAlgebra
+    (congr($(c.eq_comp_of_map_point_eq _ ((e.comp (ofHom M.val)).ext hg).symm) r ∈ M).mpr
+        (φ.hom' r).property)
+  have ⟨δ, hδ, et⟩ := @exists_etale_of_isEtaleAt _ _ _ _ y.toRingHom.toAlgebra
     (.of_restrict_scalars_finitePresentation k ..) ⊥ _ (by
     let _ : IsDomain c.R := I.isDomain
     exact isEtaleAt_bot_of_algebraic faithful G)
-  let U := { c.away δ with coordinate := _, etale := congr($(comp_aeval _ (toAway δ).1).1.Etale).mp
+  let U := { c.away δ with
+      coordinate := _
+      etale := congr($(comp_aeval _ (toAway δ).hom').toRingHom.Etale).mp
                              (etale_algebraMap.2 et) }
   have e₃ := (c.mem_locus_away δ κ).2 (by simpa using! I.ne hδ)
   have o {A x v} (h : IsUnimodCoords L x v) h' ⦃T⦄ (b : T ⊆ (pointClass d ⁻¹' {pointClass d z})ᶜ) :
     x ∈ offPoints T A := fun K φ I ⟨y, m, e⟩ ↦ let := I.toField
     b m (pointClass_eq_of_functions_eq (hg.exists_function_const · |>.elim fun _ H ↦
-      ez ▸ H (hw₀.comp ζ) (.of_ker _ _ hζ (E ▸ .smul
-    (.id ..) _ .refl)) ▸ structureMap.1.injective (by simpa [e] using! H (h.comp φ) (.map _ h'))))
-  choose b _ _ B T using hg.exists_mem_open_of_isUnit U.isOpenSub e₃
-  obtain ⟨_, oU, F, q, r⟩ := e₃.choose.1.1.domain_nontrivial,
-    o hw (.of_ker κ.1 1 (by simp [← I.eq_iff]) .refl),
-    (G.1 (aeval w b)).exists_coeff_ne_zero_and_aeval_eq_zero (by simpa [← I.ne_iff])
+      ez ▸ H (hw₀.comp ζ) (.of_ker (κ.hom'.comp (toAway β).hom') ζ.hom' (fun _ h ↦ hζ h)
+        (E ▸ .smul (.id ..) _ .refl)) ▸ structureMap.hom'.injective
+        (by simpa [e] using! H (h.comp φ) (.map _ h'))))
+  choose b hb _ B T using hg.exists_mem_open_of_isUnit U.isOpenSub e₃
+  obtain ⟨_, oU, F, q, r⟩ := e₃.choose.down.hom'.domain_nontrivial,
+    o hw (.of_ker κ.hom' 1 (by simp [← I.eq_iff]) .refl),
+    (G.isAlgebraic (aeval w b)).exists_coeff_ne_zero_and_aeval_eq_zero
+      (let _ := I.isDomain; mem_nonZeroDivisors_iff_ne_zero.2 fun H ↦
+        hb (by simpa [comp_aeval_apply, comp_def] using congrArg κ.hom H))
   obtain ⟨⟨⟩, ⟨q, m⟩, _, f, D⟩ := equiv_iff_eq.1 ⟨(c.away δ).nonempty_basis_kaehler.some.indexEquiv
     U.nonempty_basis_kaehler.some⟩,
-    not_forall.1 (funext.mt q), exists_homogenization (Λ 0).2 (F.eval₂ (bind₁ (Λ ·.succ)).1 b) .refl
+    not_forall.1 (funext.mt q),
+    exists_homogenization (Λ 0).property
+      (F.eval₂ (aeval (R := k) fun i : Fin n ↦ (Λ i.succ).val).toRingHom b) .refl
   let Q := projSpace.affinePoint (A := of k k) 0 q
   let Γ : Subfunctor (algPointsOf k R Y ⊗ projSpace k d) := {
     obj := fun A => {x | ∃ v h, IsUnimodCoords L x.1 v ∧ x.2 = projSpace.mk (evalForms Λ v) h}
     map := fun φ _ ⟨v, _, a, e⟩ ↦
-      ⟨φ ∘ v, evalForms_map Λ φ.1 _ ▸ ⟨_, a.comp φ, congrArg _ e⟩⟩ }
+      ⟨φ ∘ v, evalForms_map Λ φ.hom' _ ▸ ⟨_, a.comp φ, congrArg _ e⟩⟩ }
   let π := Γ.ι ≫ fst ..
   have : Mono π := mono_of_app_injective (by
     rintro _ ⟨⟨⟩, _, _, a, ⟨⟩⟩ ⟨⟨⟩, _, _, a', ⟨⟩⟩ ⟨⟩
     congrm ⟨(_, $(mk_eq_mk_iff_exists_unit.2 ((a.exists_unit_smul_eq a').imp fun _ ↦
       (· ▸ (evalForms_smul _).symm)))), _⟩)
-  let O := (offPoints t).preimage π ⊓ fieldLocus fun K x ↦ constMap Q K x = x.1.2 →
-    x.1.1 ∈ U.locus K
+  let O := (offPoints t).preimage π ⊓ fieldLocus fun K x ↦ constMap Q K x = x.val.2 →
+    x.val.1 ∈ U.locus K
   let j := O.ι ≫ π
   have hj {A} := injective_of_mono (j A)
   let C := U.comap j ⟨⟨(_, _), _, span_eq_top_of_isUnit 0 (by simp [*]), hw.comp _, rfl⟩,
-    (offPoints _).2 _ (oU ht), fun _ _ _ _ ↦ ⟨_, rfl⟩⟩ rfl
+    (offPoints _).map _ (oU ht), fun _ _ _ _ ↦ ⟨_, rfl⟩⟩ rfl
   have P {A y} b : y ∈ C.locus A := (U.locus_comap j rfl).ge _
-    (U.isOpenSub.fieldLocus_le _ (y.2.2 · · · (map_map_structureMap _ Q ▸ (congrArg _ b).symm)))
+    (U.isOpenSub.fieldLocus_le _
+      (y.property.2 · · · (map_map_structureMap _ Q ▸ (congrArg _ b).symm)))
   obtain ⟨hV, s, hs⟩ := IsChartCovered.comap _ (h := ⟨fun K hK ↦ let := hK.toField
     by rintro ⟨⟨x⟩, _, H, ⟨a⟩⟩
        obtain ⟨c, κ, w, ⟨⟩, a'⟩ := exists_chart_coords L x hK
@@ -226,26 +247,26 @@ lemma linearIndepOn_hodgeTateMap_pointClass {p k} [Field k] [EmbeddedInQpBar p k
         let := I.toField
         (mk_eq_mk_iff_exists_unit.1 e.symm).rec fun u e ↦
           ((T ..).ext (a.map_unit_smul φ u) ▸ B (V.smul ..) (.mk0 _ fun H ↦ m (by
-            simpa [aeval_bind₁ _, *, congrFun (((evalForms_smul _).trans
+            simpa [comp_aeval_apply _, *, congrFun (((evalForms_smul _).trans
               (congrArg _ _)).trans e), ← comp_def, aeval_algebraMap_apply, F.eval₂_eq_sum_range,
               sum_range_succ'] using V.smul φ.hom u f (IsHomogSolution.refl.map _ f (by
-                simpa [*, F.aeval_def, F.eval₂_eq_sum_range, aeval_bind₁ w] using! r)))) :)⟩)
+                simpa [*, F.aeval_def, F.eval₂_eq_sum_range, comp_aeval_apply _] using! r)))) :)⟩)
   · rw [show HodgeH.map projection (pointClass d Q) = ∑ y ∈ s, pointClass d y from E Q _ _ hs,
       map_sum]
     apply sum_eq_zero
     intro y hy
     obtain ⟨ζ, a⟩ := P (hs.2.1 _ hy)
     have pointEquality : pointClass d (j.app _ y) = pointClass d z :=
-      not_ne_iff.1 (oU .rfl _ (_ ≫ ζ.1) (toIsField _) ⟨_, ·, by simp [← a]; rfl⟩)
+      not_ne_iff.1 (oU .rfl _ (_ ≫ ζ.down) (toIsField _) ⟨_, ·, by simp [← a]; rfl⟩)
     have singletonPullback :
         HodgeH.map (freeAb.map j) (pointClass d (j.app _ y)) = pointClass d y :=
       (E (j.app _ y) j {y} (coincidence_at_image j (fun _ ↦ hj) y)).trans (sum_singleton ..)
     rw [← singletonPullback, pointEquality]
     apply hodgeTateMap_eq_zero_of_span_pullback (freeAb.map j) (pointClass d z)
-      (fun i : t ↦ pointClass d i.1) n H
+      (fun i : t ↦ pointClass d i.val) n H
     intro i
-    exact (J i.1 ∅ ⟨nofun, fun K hK x e ↦
-      ((mem_offPoints_iff hK).1 x.2.1 ⟨_, i.2, e⟩).elim⟩).trans sum_empty
+    exact (J i.val ∅ ⟨nofun, fun K hK x e ↦
+      ((mem_offPoints_iff hK).1 x.property.1 ⟨_, i.property, e⟩).elim⟩).trans sum_empty
 
 open AlgebraicGeometry Polynomial Functor
 
@@ -291,7 +312,8 @@ lemma ellAdicCohom.woods_hole {p A E k d h I} [CommRing A] [Field E] [CharZero E
   (freeAb.map ((algPoints E _).map (u i : W ⟶ Y)))).baseChange) = 0) : IsNullFamily u b d h := by
   intro c S P hP
   obtain ⟨⟨φ, _⟩, ⟨δ, hδ⟩, ⟨_, a, _⟩, L, e⟩ := Module.exists_dual_forall_apply_eq_one
-    (linearIndepOn_hodgeTateMap_pointClass hE), exists_diagonal_local_terms hX, hW.2,
+    (linearIndepOn_hodgeTateMap_pointClass hE), exists_diagonal_local_terms hX,
+        hW.exists_finite_charts,
     (LinearMap.pi (@leval k
     _)).dualMap_surjective_of_injective (fun _ _ ↦ funext ∘ congrFun) (Polynomial.lcoeff k h)
   let D u : algPointsOf k _ W ⟶ restrictAlg E k ⋙ algPointsOf E _ Y := (algPoints ..).map u
@@ -299,8 +321,8 @@ lemma ellAdicCohom.woods_hole {p A E k d h I} [CommRing A] [Field E] [CharZero E
     (H.map _ (freeAb.map (scaledGraph t (D (u i)) (D c))) d).comp HodgeH.baseChange
   have T := (hP · · |>.elim (IsTangentPoly.hasJacobianRatio (c := D c) hW.isChartCovered))
   choose s _ B A using fun i : b.support ↦ exists_isCoincidenceSet (D (u i)) _ (hX :=
-    isSepFunctor_algPoints) (fun _ e ↦ (T ⟨i, _⟩ (by congrm _ ≫ $e.1)).2 _ rfl e) a (by tauto)
-  have hδ i t : Φ t i δ = _ := (hδ _ _ _ _ _ (by tauto) (T ⟨i, ·⟩ congr($(B _ _ ·).1) |>.1 t)).2
+    isSepFunctor_algPoints) (fun _ e ↦ (T ⟨i, _⟩ (by congrm _ ≫ $(e).down)).2 _ rfl e) a (by tauto)
+  have hδ i t : Φ t i δ = _ := (hδ _ _ _ _ _ (by tauto) (T ⟨i, ·⟩ congr($(B _ _ ·).down) |>.1 t)).2
   have selectCoefficient (P : k[X]) : L (fun t ↦ P.eval t) = P.coeff h :=
     LinearMap.congr_fun e P
   have productCoefficient (P : k[X]) (a : k) : L (fun t ↦ P.eval t * a) = P.coeff h * a := by
@@ -309,8 +331,9 @@ lemma ellAdicCohom.woods_hole {p A E k d h I} [CommRing A] [Field E] [CharZero E
   refine (Set.ext fun _ ↦ ULift.down_inj.trans ⟨(by simpa using A _ _ (Field.toIsField k) _ ·),
     B _ _ ∘ by simp⟩ : S = univ.sigma s) ▸ ⟨finite_toSet _, .trans (by
     simp [*, ↓finsum_mem_coe_finset, ← sum_fn, mul_sum, sum_sigma, division_def, mul_assoc,
-    AddMonoidHom.pi]) ((∑ i, b i.1 • L.toAddMonoidHom.comp
-    (.pi ((φ ∘ₗ hodgeTateMap d).toAddMonoidHom.comp <| Φ · i))).ker.1.closure_le.2 ?_ (kunneth δ))⟩
+    AddMonoidHom.pi]) ((∑ i, b i.val • L.toAddMonoidHom.comp
+    (.pi ((φ ∘ₗ hodgeTateMap d).toAddMonoidHom.comp <| Φ · i))).ker.toAddSubmonoid.closure_le.2 ?_
+    (kunneth δ))⟩
   intro δ ⟨q, _, degree, x, y, r⟩
   have F t i : Φ t i δ = .map (freeAb.map (CartesianMonoidalCategory.lift (𝟙 _) (𝟙 _)) ≫
     freeAb.prod ..) _ := (congrArg _ (((congrArg _ r).trans (HodgeH.baseChange_map ..)).trans
@@ -340,7 +363,7 @@ lemma ellAdicCohom.woods_hole {p A E k d h I} [CommRing A] [Field E] [CharZero E
     intro j _
     change probe j (t ^ j • hodgeTateMap j (first i)) = _
     exact _root_.map_smul (probe j) _ _
-  suffices (∑ i ∈ b.support.attach, b i.1 * L (fun t ↦ φ (hodgeTateMap d (Φ t i δ)))) = 0 by
+  suffices (∑ i ∈ b.support.attach, b i.val * L (fun t ↦ φ (hodgeTateMap d (Φ t i δ)))) = 0 by
     simpa [AddMonoidHom.pi] using! this
   let comparison : freeAb.obj points ⟶ restrictAlg E k ⋙ freeAb.obj (algPointsOf E _ W) :=
     freeAbMap ((algPoints k _).map (𝟙 W))
@@ -357,7 +380,7 @@ lemma ellAdicCohom.woods_hole {p A E k d h I} [CommRing A] [Field E] [CharZero E
   · have present : h ∈ Finset.range (d + 1) := Finset.mem_range.2 (Nat.lt_succ_of_le upper)
     simp only [ite_eq_left present]
     have vanishing :
-        ∑ i ∈ b.support.attach, b i.1 • hodgeTateMap h (first i) = 0 := by
+        ∑ i ∈ b.support.attach, b i.val • hodgeTateMap h (first i) = 0 := by
       refine (sum_attach b.support (fun i ↦ b i • hodgeTateMap h (first i))).trans ?_
       have zeroBefore := congrArg (PairH.map comparison) (hF upper q (by omega) x)
       simpa [transport, Finsupp.linearCombination, Finsupp.sum, _root_.map_sum, _root_.map_smul]
@@ -382,10 +405,11 @@ Known result: Galois representation cut out of cohomology by a Hecke eigensystem
 Eichler-Shimura. -/
 lemma Model.exists_galois_rep {E} [Field E] [CMBase E] {a d₀} [HasQuadSubfield _ E] {𝔑 ν R}
     (X : Model (Fin a) d₀ 𝔑 ν R) {ℓ} [NeZero a] (hN : IsNeat (Fin a) 𝔑) [ThePrime ℓ] [Algebra E Ω] M
-    (hM : ∀ w, IsSafe 𝔑 w → M ≤ w.1.primeCompl) [_root_.IsLocalization M R] [PadicIso ℓ] (θ :
+    (hM : ∀ w, IsSafe 𝔑 w → M ≤ w.asIdeal.primeCompl) [_root_.IsLocalization M R] [PadicIso ℓ] (θ :
   SafePlace 𝔑 → _) J (hJ : ∀ u ∈ J, 0 ≤ u ∧ OccursInWeight a ν θ u.toNat) : ∃ ρ : PadicRep _ ℓ,
   Continuous ρ.rep ∧ ∀ w, SphericalClause ρ.rep
-  OccursIn (if algebraMap E ℂ = · then J else 0) w.1.1 (heckePoly w.1.1.q a (ιℓ <| θ w ·)) := by
+  OccursIn (if algebraMap E ℂ = · then J else 0) w.val.val (heckePoly w.val.val.q a (ιℓ <|
+      θ w ·)) := by
   rcases X.smooth, X.proper, X.projective, X.reduction,
     IsLocalization.isNoetherianRing M R inferInstance
   have := (X.covering · |>.smoothOfRelativeDimension_baseChange X.d)
@@ -393,7 +417,7 @@ lemma Model.exists_galois_rep {E} [Field E] [CMBase E] {a d₀} [HasQuadSubfield
     and_intros <;> intros <;> exact ⟨(hasAtlas_algPoints X.d).exists_isCharting⟩
   choose hV V using fun n i ↦ transfer (X.covering i) ℓ n
   choose l p _ using fun w : SafePlace 𝔑 ↦
-    (Eventually.all (X.eventually_translate ∅ <| heckeIsogeny_mem_GUPlus w.1 ·)).exists
+    (Eventually.all (X.eventually_translate ∅ <| heckeIsogeny_mem_GUPlus w.val ·)).exists
   choose T hT' ht hW using fun n : Set.Iic (X.d + X.d) ↦ exists_commuting_tau_ops (hV n) (V n) p
   have e n w b := congr((baseChangeHom ℤ_[ℓ] Bcris .. ∘ₗ restrictScalarsₗ ..) $(ht n w b))
   simp only [LinearMap.coe_comp, Function.comp_apply, restrictScalarsₗ_apply,
@@ -409,11 +433,12 @@ lemma Model.exists_galois_rep {E} [Field E] [CMBase E] {a d₀} [HasQuadSubfield
   have hR r : algebraMap (CommRingCat.of R) Ω r ∈ A :=
     A.mem_of_valuation_le_one _ ((IsLocalization.surj M r).rec
     fun x e ↦ le_of_mul_le_of_one_le_left (by simpa using! A.valuation_le_one ⟨_, congr(algebraMap
-    R Ω $e ∈ A).mpr (algebraMap_ringOfIntegers_mem ..)⟩) (not_lt.1 (hM _ w.2 x.2.2 ∘ (hA _).1)))
+    R Ω $e ∈ A).mpr (algebraMap_ringOfIntegers_mem ..)⟩) (not_lt.1 (hM _ w.property x.2.property ∘
+    (hA _).1)))
   have hcr [PadicPlaceEmbedding E A ℓ] i := (isCrystalline_and_linearFrob_rel E hR i
     (X.m ∘ ![]) 0 1 0 (by simp [CongruenceRelation, Cancels]) nofun).1
-  obtain ⟨⟨t, f, -, hp, _, hq⟩, C⟩ := w.1.1.1.exists_prime_and_absNorm_eq_pow,
-    X.congruence _ w.2 _ (algebraMap _ Ω ⁻¹' A.nonunits) (hA · |>.2) (p w)
+  obtain ⟨⟨t, f, -, hp, _, hq⟩, C⟩ := w.val.val.asIdeal.exists_prime_and_absNorm_eq_pow,
+    X.congruence _ w.property _ (algebraMap _ Ω ⁻¹' A.nonunits) (hA · |>.2) (p w)
   rw [heckePoly, ← hA, ← @fact_iff t.Prime] at *; norm_cast at *
   refine ⟨⟨fun _ _ _ ↦ Units.ext (toLin'.injective (ext_on_range H.1 fun _ ↦ (h₃ ..).trans (by
     simp [*, galoisAction_eq_one_of_inertia hR _ hp]))), isCrystalline ⟨by tauto, H⟩ (hcr ·)⟩,
@@ -427,7 +452,7 @@ lemma Model.exists_galois_rep {E} [Field E] [CMBase E] {a d₀} [HasQuadSubfield
     refine (exists_word_kill_of_jump_eq_zero ⟨by tauto, H⟩ (hcr ·) hs (by tauto) hT' z).rec fun c
       ⟨_, n⟩ ↦ hO _ (ε.symm ∘ c) (ε.injective (by simpa [map_list_prod])) fun b ↦
       X.isNullHecke_of_isNullFamily hN ((c.support.eventually_all.2 fun L _ ↦ .all (hW · ℂ L _
-      b.2.1)).mono fun l a m ↦ woods_hole (hasAtlas_algPoints _) (hasAtlas_algPoints _)
+      b.property.1)).mono fun l a m ↦ woods_hole (hasAtlas_algPoints _) (hasAtlas_algPoints _)
       (X.projective l) fun hh q hq x ↦ (exists_hasHodgeTateWeight hR (fun r ↦ congr(ε
       ($(hu.1) r)).trans (by simp [ε])) X.d ε.symm ε.right_inv (x.map (freeAb.map
       ((algPoints ..).map (X.m m))))).rec fun v ⟨Θ, hv, K⟩ ↦ .trans ?_ ((sum_congr rfl fun L hL ↦
@@ -435,7 +460,7 @@ lemma Model.exists_galois_rep {E} [Field E] [CMBase E] {a d₀} [HasQuadSubfield
       |>.baseChange _ v) (by simp)))).trans ?_))
     · simp [← K, HodgeH.map_comp]
     simpa [Finsupp.linearCombination, Finsupp.sum, c.support.sum_comm, smul_comm (ε.symm _)]
-      using congr(cosetSum (fun g ↦ Θ (baseChange _ _ $(n ⟨_, _⟩ v hv))) b.1)
+      using congr(cosetSum (fun g ↦ Θ (baseChange _ _ $(n ⟨_, _⟩ v hv))) b.val)
   · refine toLinAlgEquiv'.injective (ext_on_range H.1 fun ⟨i, x⟩ ↦ ?_)
     simp only [reduceNegSucc, reduceNeg, ne_eq, map_mul, map_pow, _root_.map_sum,
       Polynomial.aeval_C, Polynomial.aeval_X, AlgEquiv.commutes, LinearMap.coe_sum,

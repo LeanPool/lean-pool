@@ -174,7 +174,7 @@ inverse image `Hom(P, -)`. -/
 noncomputable def coyonedaEssentialPoint :
     (isRetractOfRepresentable C).FullSubcategoryᵒᵖ ⥤ EssentialPoint.{u} (Cᵒᵖ ⥤ Type u) :=
   (isEssentialPoint.{u} _).lift ((isRetractOfRepresentable C).ι.op ⋙ coyoneda)
-    fun P => isEssentialPoint_coyoneda P.unop.2
+    fun P => isEssentialPoint_coyoneda P.unop.property
 
 /-- `coyonedaEssentialPoint` is full (Yoneda). -/
 instance : (coyonedaEssentialPoint C).Full := by
@@ -188,7 +188,7 @@ instance : (coyonedaEssentialPoint C).Faithful := by
 representable presheaf. -/
 instance : (coyonedaEssentialPoint C).EssSurj where
   mem_essImage p := by
-    obtain ⟨P, hP, ⟨e⟩⟩ := exists_isRetractOfRepresentable_of_isEssentialPoint p.2
+    obtain ⟨P, hP, ⟨e⟩⟩ := exists_isRetractOfRepresentable_of_isEssentialPoint p.property
     exact ⟨op ⟨P, hP⟩, ⟨(isEssentialPoint.{u} _).fullyFaithfulι.preimageIso e.symm⟩⟩
 
 /-- `coyonedaEssentialPoint` is an equivalence of categories. -/

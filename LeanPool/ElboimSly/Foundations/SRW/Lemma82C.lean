@@ -106,7 +106,7 @@ theorem modulus_bound_num {d : ℕ} (hd : 1 ≤ d) {n : ℕ} (hn : lem82nC d ≤
     have : (10 / 9 : ℝ) ≤ Real.exp (1 / 9) := by
       have := Real.add_one_le_exp (1 / 9 : ℝ); linarith
     calc (10 / 9 : ℝ) ^ n ≤ (Real.exp (1 / 9)) ^ n := pow_le_pow_left₀ (by norm_num) this n
-      _ = Real.exp ((n : ℝ) / 9) := by rw [← Real.exp_nat_mul]; ring_nf
+      _ = Real.exp ((n : ℝ) / 9) := by rw [← Real.exp_natCast_mul]; ring_nf
   have hdd : (4 * (d : ℝ)) * 2 ≤ Real.exp (36 * d) := by
     have := Real.add_one_le_exp (36 * (d : ℝ))
     have hd1' : (1 : ℝ) ≤ d := by exact_mod_cast hd

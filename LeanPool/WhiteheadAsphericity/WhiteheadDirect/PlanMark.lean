@@ -42,7 +42,7 @@ def renumberDisks (a : Attachment X E 2) [CompactSpace a.lower] (e : D ≃ E) :
     (a.disjoint (e i) (e j) z w hz hw h).imp_left fun he => e.injective he
   quotient := by
     refine IsQuotientMap.of_surjective_continuous ?_
-      (continuous_sum_dom.mpr ⟨continuous_subtype_val,
+      (continuous_sum_dom.mpr ⟨continuous_subtypeVal,
         continuous_sigma fun j => (a.chart (e j)).continuous⟩)
     intro x
     obtain ⟨r, rfl⟩ := a.quotient.surjective x

@@ -175,7 +175,7 @@ theorem exists_planeNorm_ae_tendsto_of_subcritical [IsProbabilityMeasure P] [IsP
     (h0 : F {0} < ENNReal.ofReal (CurvatureVariance.bondCriticalProb 1))
     (hA : ∫⁻ ω, (minEdge ω : ℝ≥0∞) ^ 2 ∂P < ∞) :
     ∃ μ : PlaneNorm, ∀ z : ℤ × ℤ, ∀ᵐ ω ∂P,
-      Tendsto (fun n : ℕ ↦ (passageTime ω 0 (n • z) : ℝ) / n) atTop (𝓝 (μ.1 (toPlane z))) := by
+      Tendsto (fun n : ℕ ↦ (passageTime ω 0 (n • z) : ℝ) / n) atTop (𝓝 (μ.val (toPlane z))) := by
   set P' := P.map Bridge.configEquiv with hP'def
   have : IsProbabilityMeasure P' :=
     (Measure.isProbabilityMeasure_map_iff Bridge.configEquiv.measurable.aemeasurable).2
@@ -203,8 +203,8 @@ theorem exists_planeNorm_ae_tendsto_of_subcritical [IsProbabilityMeasure P] [IsP
     (CurvatureVariance.Infra.FPP.latticeTimeConstant_neg hT hI)
     (CurvatureVariance.Infra.FPP.le_latticeTimeConstant hT hI ha hc (hcheap P' hP'))
     (CurvatureVariance.Infra.FPP.latticeTimeConstant_le hT hI hlin)
-  refine ⟨⟨μ'.1.comp planeToPt, fun x hx ↦ planeToPt_eq_zero (μ'.2 _ hx)⟩, fun z ↦ ?_⟩
-  have hval : (μ'.1.comp planeToPt) (toPlane z) =
+  refine ⟨⟨μ'.val.comp planeToPt, fun x hx ↦ planeToPt_eq_zero (μ'.property _ hx)⟩, fun z ↦ ?_⟩
+  have hval : (μ'.val.comp planeToPt) (toPlane z) =
       ⨅ n : ℕ, (∫ ω, (passageTime ω 0 ((n + 1) • z) : ℝ) ∂P) / (n + 1) := by
     rw [Seminorm.comp_apply, planeToPt_toPlane, hμ', latticeTimeConstant_toVertex]
   rcases eq_or_ne z 0 with rfl | hz
@@ -220,7 +220,7 @@ theorem exists_planeNorm_ae_tendsto [IsProbabilityMeasure P] [IsProbabilityMeasu
     (hP : IsIIDWeights P F) (hF : ∀ x, F {x} = 0)
     (hA : ∫⁻ ω, (minEdge ω : ℝ≥0∞) ^ 2 ∂P < ∞) :
     ∃ μ : PlaneNorm, ∀ z : ℤ × ℤ, ∀ᵐ ω ∂P,
-      Tendsto (fun n : ℕ ↦ (passageTime ω 0 (n • z) : ℝ) / n) atTop (𝓝 (μ.1 (toPlane z))) :=
+      Tendsto (fun n : ℕ ↦ (passageTime ω 0 (n • z) : ℝ) / n) atTop (𝓝 (μ.val (toPlane z))) :=
   exists_planeNorm_ae_tendsto_of_subcritical hP
     (Bridge.singleton_lt_bondCriticalProb_of_forall_eq_zero F hF) hA
 

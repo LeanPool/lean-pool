@@ -37,7 +37,7 @@ def basePart : m.graphPart F B := ⟨⟨m.pt.val,.inl (.inl rfl)⟩,.inl rfl⟩
 /-- A retained loop viewed as a path in the selected graph. -/
 def edgePart (l : B) : Path (m.basePart F B) (m.basePart F B) where
   toFun t := ⟨⟨(m.b.edge l.val t).val,.inl (.inr ⟨l,t,rfl⟩)⟩,.inr ⟨l,t,rfl⟩⟩
-  continuous_toFun := ((continuous_subtype_val.comp (m.b.edge l.val).continuous).subtype_mk
+  continuous_toFun := ((continuous_subtypeVal.comp (m.b.edge l.val).continuous).subtype_mk
     _).subtype_mk _
   source' := Subtype.ext (Subtype.ext (congrArg (fun x : a.lower => x.val) (m.b.edge l.val).source))
   target' := Subtype.ext (Subtype.ext (congrArg (fun x : a.lower => x.val) (m.b.edge l.val).target))
@@ -105,7 +105,7 @@ def attachmentPart (h : m.Supported F B) : Attachment (m.selected F B) F 2 :=
         · exact ⟨.inl ⟨x,hx⟩,rfl⟩
         · exact ⟨.inr ⟨j,z⟩,Subtype.ext eq⟩
       · exact continuous_sum_dom.mpr
-          ⟨continuous_subtype_val,continuous_sigma fun j => (m.facePart F B j).continuous⟩ }
+          ⟨continuous_subtypeVal,continuous_sigma fun j => (m.facePart F B j).continuous⟩ }
 
 omit [T2Space X] in
 /-- The selected graph is a retract, and the retraction fixes

@@ -31,7 +31,7 @@ theorem intCell_reduced_norm_lower (μ : PtNorm 1) {n q w t : ℝ} (hn : 0 < n)
     (hq : 0 < q) (hw : 0 < w) (heq : n * secondDiff μ t (w / n) = q)
     (d : Vertex 1) (hd : 0 < d.1) :
     |scCoordY t w d| - 2 * scCoordR n d ≤
-      (μ.1 (point d) - scLinear μ t (symmSecant μ t (w / n)) d) / q := by
+      (μ.val (point d) - scLinear μ t (symmSecant μ t (w / n)) d) / q := by
   let r := scCoordR n d
   let X := scCoordY t w d
   have hd' : 0 < (d.1 : ℝ) := by exact_mod_cast hd

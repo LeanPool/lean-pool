@@ -249,8 +249,7 @@ theorem sum_multiplicity_zeros_le_rpow
   exact sum_multiplicity_zeros_le_rpow_of_order_le hf_entire hf_finite hf_order_le
     zero_le_one Z h_zeros_only h_inj h_z_ne_zero
 
-theorem sum_invNorm_le_rpow_of_two_pow
-    {f : ℂ → ℂ} (hf_entire : Differentiable ℂ f)
+theorem sum_invNorm_le_rpow_of_two_pow {f : ℂ → ℂ} (hf_entire : Differentiable ℂ f)
     (hf_finite : hasFiniteOrder f) (hf_order_le : order f ≤ 1)
     (Z : ZeroSet f)
     (h_zeros_only : ∀ s : ℂ, f s = 0 ↔ ∃ ρ : Z.Zero, s = Z.z ρ)
@@ -258,9 +257,7 @@ theorem sum_invNorm_le_rpow_of_two_pow
     (h_z_ne_zero : ∀ ρ : Z.Zero, Z.z ρ ≠ 0)
     (h_simple : ∀ ρ : Z.Zero, deriv f (Z.z ρ) ≠ 0)
     (h_summable : Summable (fun ρ : Z.Zero => (1 : ℝ) / ‖Z.z ρ‖ ^ 2)) :
-    ∀ ε : ℝ, 0 < ε →
-      ∃ n₀ : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-        ∀ n : ℕ, n₀ ≤ n →
+    ∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, n₀ ≤ n →
           (∑ ρ ∈ zerosBallFinset Z h_z_ne_zero h_summable n, (1 : ℝ) / ‖Z.z ρ‖)
             ≤ C * ((2 : ℝ) ^ n) ^ ε := by
   classical
@@ -304,16 +301,14 @@ theorem sum_invNorm_le_rpow_of_two_pow
   intro n hn
   have hn_eq : n₀ + (n - n₀) = n := Nat.add_sub_of_le hn
   -- Induction on the offset `m = n - n₀`.
-  have hmain :
-      ∀ m : ℕ,
+  have hmain : ∀ m : ℕ,
         (∑ ρ ∈ zerosBallFinset Z h_z_ne_zero h_summable (n₀ + m), (1 : ℝ) / ‖Z.z ρ‖)
           ≤ C * ((2 : ℝ) ^ (n₀ + m)) ^ ε := by
     intro m
     induction m with
     | zero =>
         -- Base case: `n = n₀`.
-        have hpow_ge1 : (1 : ℝ) ≤ ((2 : ℝ) ^ n₀) ^ ε :=
-          Real.one_le_rpow hone_le (le_of_lt hε)
+        have hpow_ge1 : (1 : ℝ) ≤ ((2 : ℝ) ^ n₀) ^ ε := Real.one_le_rpow hone_le (le_of_lt hε)
         have hsmall_le_C : smallSum ≤ C := by
           have : 0 ≤ Ctail := by
             have : 0 ≤ (2 * Ccount) * q := by
@@ -344,17 +339,14 @@ theorem sum_invNorm_le_rpow_of_two_pow
             (mem_zerosBallFinset_iff Z h_z_ne_zero h_summable k ρ).1 hρ
           have hk_le : (2 : ℝ) ^ k ≤ (2 : ℝ) ^ (k + 1) :=
             pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) (Nat.le_succ k)
-          exact
-            (mem_zerosBallFinset_iff Z h_z_ne_zero h_summable (k + 1) ρ).2
+          exact (mem_zerosBallFinset_iff Z h_z_ne_zero h_summable (k + 1) ρ).2
               (le_trans hnorm hk_le)
-        have hdecomp :
-            (∑ ρ ∈ ball (k + 1), fterm ρ) =
+        have hdecomp : (∑ ρ ∈ ball (k + 1), fterm ρ) =
               (∑ ρ ∈ ball (k + 1) \ ball k, fterm ρ) + (∑ ρ ∈ ball k, fterm ρ) := by
           simpa [ball, fterm] using
             (Finset.sum_sdiff (s₁ := ball k) (s₂ := ball (k + 1)) (f := fterm) hsub).symm
         -- Bound the increment `ball (k+1) \ ball k`.
-        have hdiff :
-            (∑ ρ ∈ ball (k + 1) \ ball k, fterm ρ)
+        have hdiff : (∑ ρ ∈ ball (k + 1) \ ball k, fterm ρ)
               ≤ (2 * Ccount) * ((2 : ℝ) ^ (k + 1)) ^ ε := by
           let diff : Finset Z.Zero := ball (k + 1) \ ball k
           have hterm_le : ∀ ρ, ρ ∈ diff → fterm ρ ≤ (1 : ℝ) / (2 : ℝ) ^ k := by
@@ -384,8 +376,7 @@ theorem sum_invNorm_le_rpow_of_two_pow
             have hpow : (2 : ℝ) ^ n₀ ≤ (2 : ℝ) ^ (k + 1) :=
               pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) (Nat.le_trans hk_ge (Nat.le_succ _))
             exact le_trans hRcount_le hpow
-          have hcount_ball :
-              (({ρ : Z.Zero | ‖Z.z ρ‖ ≤ (2 : ℝ) ^ (k + 1)} : Set Z.Zero).ncard : ℝ)
+          have hcount_ball : (({ρ : Z.Zero | ‖Z.z ρ‖ ≤ (2 : ℝ) ^ (k + 1)} : Set Z.Zero).ncard : ℝ)
                 ≤ Ccount * ((2 : ℝ) ^ (k + 1)) ^ ((1 : ℝ) + ε) :=
             hN_le ((2 : ℝ) ^ (k + 1)) hRcount_le'
           have hdiff_card_le :
@@ -402,8 +393,7 @@ theorem sum_invNorm_le_rpow_of_two_pow
             have : (0 : ℝ) < (2 : ℝ) ^ k := by positivity
             exact ne_of_gt this
           have hk1_pos : 0 < (2 : ℝ) ^ (k + 1) := by positivity
-          have hrewrite :
-              Ccount * ((2 : ℝ) ^ (k + 1)) ^ ((1 : ℝ) + ε) * ((1 : ℝ) / (2 : ℝ) ^ k)
+          have hrewrite : Ccount * ((2 : ℝ) ^ (k + 1)) ^ ((1 : ℝ) + ε) * ((1 : ℝ) / (2 : ℝ) ^ k)
                 = (2 * Ccount) * ((2 : ℝ) ^ (k + 1)) ^ ε := by
             -- Expand `r^(1+ε)` and cancel `2^k`.
             calc

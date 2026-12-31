@@ -46,26 +46,26 @@ local notation "PS" => Wick.PhotonSlot (gauges 5)
 
 section L
 
-theorem inl_L (i : Fin 1) (t : FV) : cL.1.1 (.inl i) = .inr t ↔ t = fv5 4 := by
+theorem inl_L (i : Fin 1) (t : FV) : cL.val.1 (.inl i) = .inr t ↔ t = fv5 4 := by
   revert i t
   decide +kernel
 
-theorem inr_inl_L (t : FV) (i : Fin 1) : cL.1.1 (.inr t) = .inl i ↔ t = fv5 0 := by
+theorem inr_inl_L (t : FV) (i : Fin 1) : cL.val.1 (.inr t) = .inl i ↔ t = fv5 0 := by
   revert t i
   decide +kernel
 
-theorem ph_L (j : Fin 1) (a : PS) : cL.1.2 (.inl j) = .inr a ↔ a = ps5 2 := by
+theorem ph_L (j : Fin 1) (a : PS) : cL.val.2 (.inl j) = .inr a ↔ a = ps5 2 := by
   revert j a
   decide +kernel
 
 theorem tail_lineL : (lineL 0).tail = fv5 0 ∧ (lineL 1).tail = fv5 1 ∧
     (lineL 2).tail = fv5 2 ∧ (lineL 3).tail = fv5 3 := by decide +kernel
 
-theorem val_lineL : (lineL 0).1 = fv5 1 ∧ (lineL 1).1 = fv5 2 ∧ (lineL 2).1 = fv5 3 ∧
-    (lineL 3).1 = fv5 4 := ⟨rfl, rfl, rfl, rfl⟩
+theorem val_lineL : (lineL 0).val = fv5 1 ∧ (lineL 1).val = fv5 2 ∧ (lineL 2).val = fv5 3 ∧
+    (lineL 3).val = fv5 4 := ⟨rfl, rfl, rfl, rfl⟩
 
-theorem facts_photL : (photL 0).1 = ps5 0 ∧ (photL 0).head = ps5 4 ∧
-    (photL 1).1 = ps5 1 ∧ (photL 1).head = ps5 3 := by decide +kernel
+theorem facts_photL : (photL 0).val = ps5 0 ∧ (photL 0).head = ps5 4 ∧
+    (photL 1).val = ps5 1 ∧ (photL 1).head = ps5 3 := by decide +kernel
 
 /-- The fermion-line equivalence induced by reflection of the ladder graph. -/
 def fermEquivL : FermionLine cL ≃ FermionLine cL :=
@@ -106,12 +106,12 @@ theorem pull_corrL (k' : Line cL → Fin 4 → ℝ) :
       h2, h3, h4, h5, ite_true]
 
 theorem iff_indicator_L (α β : FV → Fin 4) (lor : PS → Fin 4) (αOut βIn μ : Fin 1 → Fin 4) :
-    ((∀ i t, cL.1.1 (.inl i) = .inr t → (swapC (α, β)).1 t = ccIdx (βIn i)) ∧
-        (∀ t i, cL.1.1 (.inr t) = .inl i → (swapC (α, β)).2 t = ccIdx (αOut i)) ∧
-        (∀ j a, cL.1.2 (.inl j) = .inr a → lorC lor a = μ j)) ↔
-      ((∀ i t, cL.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-        (∀ t i, cL.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-        (∀ j a, cL.1.2 (.inl j) = .inr a → lor a = μ j)) := by
+    ((∀ i t, cL.val.1 (.inl i) = .inr t → (swapC (α, β)).1 t = ccIdx (βIn i)) ∧
+        (∀ t i, cL.val.1 (.inr t) = .inl i → (swapC (α, β)).2 t = ccIdx (αOut i)) ∧
+        (∀ j a, cL.val.2 (.inl j) = .inr a → lorC lor a = μ j)) ↔
+      ((∀ i t, cL.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+        (∀ t i, cL.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+        (∀ j a, cL.val.2 (.inl j) = .inr a → lor a = μ j)) := by
   simp only [inl_L, inr_inl_L, ph_L, Fin.forall_fin_one,
     forall_eq]
   simp only [ps5, lorC_ps]
@@ -209,26 +209,26 @@ end L
 
 section X
 
-theorem inl_X (i : Fin 1) (t : FV) : cX.1.1 (.inl i) = .inr t ↔ t = fv5 4 := by
+theorem inl_X (i : Fin 1) (t : FV) : cX.val.1 (.inl i) = .inr t ↔ t = fv5 4 := by
   revert i t
   decide +kernel
 
-theorem inr_inl_X (t : FV) (i : Fin 1) : cX.1.1 (.inr t) = .inl i ↔ t = fv5 0 := by
+theorem inr_inl_X (t : FV) (i : Fin 1) : cX.val.1 (.inr t) = .inl i ↔ t = fv5 0 := by
   revert t i
   decide +kernel
 
-theorem ph_X (j : Fin 1) (a : PS) : cX.1.2 (.inl j) = .inr a ↔ a = ps5 2 := by
+theorem ph_X (j : Fin 1) (a : PS) : cX.val.2 (.inl j) = .inr a ↔ a = ps5 2 := by
   revert j a
   decide +kernel
 
 theorem tail_lineX : (lineX 0).tail = fv5 0 ∧ (lineX 1).tail = fv5 1 ∧
     (lineX 2).tail = fv5 2 ∧ (lineX 3).tail = fv5 3 := by decide +kernel
 
-theorem val_lineX : (lineX 0).1 = fv5 1 ∧ (lineX 1).1 = fv5 2 ∧ (lineX 2).1 = fv5 3 ∧
-    (lineX 3).1 = fv5 4 := ⟨rfl, rfl, rfl, rfl⟩
+theorem val_lineX : (lineX 0).val = fv5 1 ∧ (lineX 1).val = fv5 2 ∧ (lineX 2).val = fv5 3 ∧
+    (lineX 3).val = fv5 4 := ⟨rfl, rfl, rfl, rfl⟩
 
-theorem facts_photX : (photX 0).1 = ps5 0 ∧ (photX 0).head = ps5 3 ∧
-    (photX 1).1 = ps5 1 ∧ (photX 1).head = ps5 4 := by decide +kernel
+theorem facts_photX : (photX 0).val = ps5 0 ∧ (photX 0).head = ps5 3 ∧
+    (photX 1).val = ps5 1 ∧ (photX 1).head = ps5 4 := by decide +kernel
 
 /-- The fermion-line equivalence induced by reflection of the crossed graph. -/
 def fermEquivX : FermionLine cX ≃ FermionLine cX :=
@@ -269,12 +269,12 @@ theorem pull_corrX (k' : Line cX → Fin 4 → ℝ) :
       h2, h3, h4, h5, ite_true]
 
 theorem iff_indicator_X (α β : FV → Fin 4) (lor : PS → Fin 4) (αOut βIn μ : Fin 1 → Fin 4) :
-    ((∀ i t, cX.1.1 (.inl i) = .inr t → (swapC (α, β)).1 t = ccIdx (βIn i)) ∧
-        (∀ t i, cX.1.1 (.inr t) = .inl i → (swapC (α, β)).2 t = ccIdx (αOut i)) ∧
-        (∀ j a, cX.1.2 (.inl j) = .inr a → lorC lor a = μ j)) ↔
-      ((∀ i t, cX.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-        (∀ t i, cX.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-        (∀ j a, cX.1.2 (.inl j) = .inr a → lor a = μ j)) := by
+    ((∀ i t, cX.val.1 (.inl i) = .inr t → (swapC (α, β)).1 t = ccIdx (βIn i)) ∧
+        (∀ t i, cX.val.1 (.inr t) = .inl i → (swapC (α, β)).2 t = ccIdx (αOut i)) ∧
+        (∀ j a, cX.val.2 (.inl j) = .inr a → lorC lor a = μ j)) ↔
+      ((∀ i t, cX.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+        (∀ t i, cX.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+        (∀ j a, cX.val.2 (.inl j) = .inr a → lor a = μ j)) := by
   simp only [inl_X, inr_inl_X, ph_X, Fin.forall_fin_one,
     forall_eq]
   simp only [ps5, lorC_ps]
@@ -372,47 +372,47 @@ end X
 
 section S
 
-theorem inl_S (i : Fin 1) (t : FV) : cSp.1.1 (.inl i) = .inr t ↔ t = fv5 4 := by
+theorem inl_S (i : Fin 1) (t : FV) : cSp.val.1 (.inl i) = .inr t ↔ t = fv5 4 := by
   revert i t
   decide +kernel
 
-theorem inr_inl_S (t : FV) (i : Fin 1) : cSp.1.1 (.inr t) = .inl i ↔ t = fv5 0 := by
+theorem inr_inl_S (t : FV) (i : Fin 1) : cSp.val.1 (.inr t) = .inl i ↔ t = fv5 0 := by
   revert t i
   decide +kernel
 
-theorem ph_S (j : Fin 1) (a : PS) : cSp.1.2 (.inl j) = .inr a ↔ a = ps5 1 := by
+theorem ph_S (j : Fin 1) (a : PS) : cSp.val.2 (.inl j) = .inr a ↔ a = ps5 1 := by
   revert j a
   decide +kernel
 
 theorem tail_lineSp : (lineSp 0).tail = fv5 0 ∧ (lineSp 1).tail = fv5 1 ∧
     (lineSp 2).tail = fv5 2 ∧ (lineSp 3).tail = fv5 3 := by decide +kernel
 
-theorem val_lineSp : (lineSp 0).1 = fv5 1 ∧ (lineSp 1).1 = fv5 2 ∧ (lineSp 2).1 = fv5 3 ∧
-    (lineSp 3).1 = fv5 4 := ⟨rfl, rfl, rfl, rfl⟩
+theorem val_lineSp : (lineSp 0).val = fv5 1 ∧ (lineSp 1).val = fv5 2 ∧ (lineSp 2).val = fv5 3 ∧
+    (lineSp 3).val = fv5 4 := ⟨rfl, rfl, rfl, rfl⟩
 
-theorem facts_photSp : (photSp 0).1 = ps5 0 ∧ (photSp 0).head = ps5 4 ∧
-    (photSp 1).1 = ps5 2 ∧ (photSp 1).head = ps5 3 := by decide +kernel
+theorem facts_photSp : (photSp 0).val = ps5 0 ∧ (photSp 0).head = ps5 4 ∧
+    (photSp 1).val = ps5 2 ∧ (photSp 1).head = ps5 3 := by decide +kernel
 
-theorem inl_S' (i : Fin 1) (t : FV) : cSm.1.1 (.inl i) = .inr t ↔ t = fv5 4 := by
+theorem inl_S' (i : Fin 1) (t : FV) : cSm.val.1 (.inl i) = .inr t ↔ t = fv5 4 := by
   revert i t
   decide +kernel
 
-theorem inr_inl_S' (t : FV) (i : Fin 1) : cSm.1.1 (.inr t) = .inl i ↔ t = fv5 0 := by
+theorem inr_inl_S' (t : FV) (i : Fin 1) : cSm.val.1 (.inr t) = .inl i ↔ t = fv5 0 := by
   revert t i
   decide +kernel
 
-theorem ph_S' (j : Fin 1) (a : PS) : cSm.1.2 (.inl j) = .inr a ↔ a = ps5 3 := by
+theorem ph_S' (j : Fin 1) (a : PS) : cSm.val.2 (.inl j) = .inr a ↔ a = ps5 3 := by
   revert j a
   decide +kernel
 
 theorem tail_lineSm : (lineSm 0).tail = fv5 0 ∧ (lineSm 1).tail = fv5 1 ∧
     (lineSm 2).tail = fv5 2 ∧ (lineSm 3).tail = fv5 3 := by decide +kernel
 
-theorem val_lineSm : (lineSm 0).1 = fv5 1 ∧ (lineSm 1).1 = fv5 2 ∧ (lineSm 2).1 = fv5 3 ∧
-    (lineSm 3).1 = fv5 4 := ⟨rfl, rfl, rfl, rfl⟩
+theorem val_lineSm : (lineSm 0).val = fv5 1 ∧ (lineSm 1).val = fv5 2 ∧ (lineSm 2).val = fv5 3 ∧
+    (lineSm 3).val = fv5 4 := ⟨rfl, rfl, rfl, rfl⟩
 
-theorem facts_photSm : (photSm 0).1 = ps5 0 ∧ (photSm 0).head = ps5 4 ∧
-    (photSm 1).1 = ps5 1 ∧ (photSm 1).head = ps5 2 := by decide +kernel
+theorem facts_photSm : (photSm 0).val = ps5 0 ∧ (photSm 0).head = ps5 4 ∧
+    (photSm 1).val = ps5 1 ∧ (photSm 1).head = ps5 2 := by decide +kernel
 
 /-- The fermion-line equivalence induced by reflection of the self-energy graph. -/
 def fermEquivS : FermionLine cSp ≃ FermionLine cSm :=
@@ -453,12 +453,12 @@ theorem pull_corrS (k' : Line cSm → Fin 4 → ℝ) :
       h2, h3, h4, h5, ite_true]
 
 theorem iff_indicator_S (α β : FV → Fin 4) (lor : PS → Fin 4) (αOut βIn μ : Fin 1 → Fin 4) :
-    ((∀ i t, cSm.1.1 (.inl i) = .inr t → (swapC (α, β)).1 t = ccIdx (βIn i)) ∧
-        (∀ t i, cSm.1.1 (.inr t) = .inl i → (swapC (α, β)).2 t = ccIdx (αOut i)) ∧
-        (∀ j a, cSm.1.2 (.inl j) = .inr a → lorC lor a = μ j)) ↔
-      ((∀ i t, cSp.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-        (∀ t i, cSp.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-        (∀ j a, cSp.1.2 (.inl j) = .inr a → lor a = μ j)) := by
+    ((∀ i t, cSm.val.1 (.inl i) = .inr t → (swapC (α, β)).1 t = ccIdx (βIn i)) ∧
+        (∀ t i, cSm.val.1 (.inr t) = .inl i → (swapC (α, β)).2 t = ccIdx (αOut i)) ∧
+        (∀ j a, cSm.val.2 (.inl j) = .inr a → lorC lor a = μ j)) ↔
+      ((∀ i t, cSp.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+        (∀ t i, cSp.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+        (∀ j a, cSp.val.2 (.inl j) = .inr a → lor a = μ j)) := by
   simp only [inl_S, inl_S', inr_inl_S, inr_inl_S', ph_S, ph_S', Fin.forall_fin_one,
     forall_eq]
   simp only [ps5, lorC_ps]

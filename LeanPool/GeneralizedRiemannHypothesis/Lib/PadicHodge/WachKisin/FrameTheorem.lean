@@ -30,8 +30,8 @@ variable {p} [ThePrime p] [Γ : GroupOverGp p] {k : KummerChart Γ} {O} {L : Jum
 
 lemma exists_functional_extend (f : _ →ₗ[ℤ_[p]] BdR) : ∃ μ :
     L.Functional, ∀ t, μ (.mk 1 t) = f t := (exists_extend_of_notMem (p := ⊥) 0 (@NeZero.one _ _ (by
-  apply_rules [nontrivial_of_algebraMap_injective_of_isDomain, algebraMap_injective])).1 f).rec
-  fun Ψ h ↦ ⟨AlgebraTensorModule.lift ((liftBaseChangeEquiv BdR).2 Ψ), by bound⟩
+  apply_rules [nontrivial_of_algebraMap_injective_of_isDomain, algebraMap_injective])).out f).rec
+  fun Ψ h ↦ ⟨AlgebraTensorModule.lift ((liftBaseChangeEquiv BdR).invFun Ψ), by bound⟩
 
 attribute [-simp] LinearMap.map_smul_of_tower map_one map_smul
 
@@ -65,10 +65,11 @@ Known result: Kisin lattice (Breuil–Kisin module) of a crystalline lattice. -/
 lemma frame_theorem : ((∀ (f : _ →ₗ[k.S] k.S) {ι : Type} [Fintype ι] (v : ι → _) (c : ι → Ainf),
   (∀ i, v i ∈ L.valueFieldPoints fracSpan) → ∑ i, c i • v i = 0 → ∑ i, f (c i) • v i = 0) ∧ (∀ l A
   δ, 3 * k.e ≤ p ^ l → k.e * A ≤ p ^ l * δ → ∀ x ∈ L.valueFieldPoints (frobKisinAinf l), p ^ (4 * δ)
-  • x ∈ span k.S {y ∈ L.valueFieldPoints (frobKisinAinf l) | ∀ μ ∈ forms, ∀ g : Γ', toGp g.1 • μ y -
+  • x ∈ span k.S {y ∈ L.valueFieldPoints (frobKisinAinf l) | ∀ μ ∈ forms, ∀ g : Γ',
+  toGp g.val • μ y -
   μ y ∈ hodgeFil A}) ∧ L.kisinAinf = span _ L.kisinModule ∧ (∀ μ ∈ crysForms, ∀ y ∈ L.kisinModule,
-  ∃ s ∈ k.bicommutant, k.E.1 ^ L.jumpBound • μ y = algebraMap _ _ s) ∧ ∀ d, (∀ {m r}, ainfToBPlus
-  d ∣ ainfToBPlus (k.E.1 ^ m * r) → d ∣ r) → ∀ x ∈ kisinAinf, (∀ μ ∈ L.crysForms, k.E.1 ^
+  ∃ s ∈ k.bicommutant, k.E.val ^ L.jumpBound • μ y = algebraMap _ _ s) ∧ ∀ d, (∀ {m r}, ainfToBPlus
+  d ∣ ainfToBPlus (k.E.val ^ m * r) → d ∣ r) → ∀ x ∈ kisinAinf, (∀ μ ∈ L.crysForms, k.E.val ^
   (2 * L.jumpBound) • μ x ∈ BPlus ∙ algebraMap _ _ d) → x ∈ d • kisinAinf) ∧ (∀ x ∈ kisinAinf, tau ^
   L.jumpBound • x ∈ L.ainfLattice) ∧ (∀ x ∈ ainfLattice, tau ^ L.jumpBound • x ∈ L.kisinAinf) ∧
   ∀ x ∈ L.kisinModule, k.frobEUnit 0 ^ L.jumpBound • FrobGroup.φ • x ∈ kisinModule := by
@@ -95,9 +96,9 @@ lemma frame_theorem : ((∀ (f : _ →ₗ[k.S] k.S) {ι : Type} [Fintype ι] (v 
     (equivariant_iff_basisValues (M.isUnit.map
     (ψ m).mapMatrix) (by simpa [ψ, smul_smul, ↓map_mul,
     @MulAction.compHom_smul_def _ _ Bcris] using! congr((ψ m).mapMatrix $(hM g)))).trans funext_iff)
-  have G' μ m t : (k.frobE m).1 ^ a • μ (ν m t) = basisValues μ ᵥ* (ψ m).mapMatrix M ⬝ᵥ (↑) ∘
+  have G' μ m t : (k.frobE m).val ^ a • μ (ν m t) = basisValues μ ᵥ* (ψ m).mapMatrix M ⬝ᵥ (↑) ∘
     (Z.map frobEnd^[m] *ᵥ ainfToBPlus ∘ t) := by
-    have F := congr((k.frobE m).1 ^ (a + a) • μ $(hν m t) - basisValues μ ⬝ᵥ (ψ m).mapMatrix
+    have F := congr((k.frobE m).val ^ (a + a) • μ $(hν m t) - basisValues μ ⬝ᵥ (ψ m).mapMatrix
       ($(eZ).map (↑)) *ᵥ t • 1)
     rw [Matrix.map_mul, eU, map_mul, ← mulVec_mulVec, dotProduct_mulVec] at F
     apply (((isUnit_smul_of_dvd_mu 1 ⟨_, hv.symm⟩).pow a).map (ψ m)).mul_left_cancel
@@ -111,15 +112,16 @@ lemma frame_theorem : ((∀ (f : _ →ₗ[k.S] k.S) {ι : Type} [Fintype ι] (v 
     simpa [G] using! sum_mem fun ν _ ↦ mul_mem_hodgeFil (K _ hμ).1 algebraMap_mem_hodgeFil_zero)⟩
   have hP l i : FrobGroup.φ ^ l • n i ∈ valueFieldPoints (frobKisinAinf l) := ⟨by
     simp [frobKisinAinf, *], fun μ hμ ↦ by simpa using (div_mem (G μ l i ▸ sum_mem fun ν _ ↦ mul_mem
-    (K l hμ).2 (Subfield.subset_closure (.inr ⟨(⟨_, Set.MapsTo.iterate @k.frobEnd_mem_bicommutant l
-    (hZ ν i)⟩, 1), by simp⟩)) :) (phiInvToBdR_mem_valueField (k.frobE l ^ a)))⟩
+    (K l hμ).2 (IntermediateField.subset_adjoin _ _ ⟨(⟨_, Set.MapsTo.iterate
+      @k.frobEnd_mem_bicommutant l (hZ ν i)⟩, 1), by simp⟩) :) (phiInvToBdR_mem_valueField
+          (k.frobE l ^ a)))⟩
   have H m (W : Submodule BPlus _) t (H : ∀ μ ∈ L.crysForms, μ (ν m t) ∈ W) i :
     phiInvToBdR 0 (k.frobE m ^ (a + a) * t i) ∈ W := by
     choose μ hμ using (exists_functional_extend <| .comp (algHom ..).toLinearMap <| e.constr ℕ <|
-      frobEnd^[m] ∘ M.2 ·)
+      frobEnd^[m] ∘ M.inv ·)
     have R ν : basisValues (μ ν) ᵥ* (ψ m).mapMatrix M = (1 : Matrix ..) ν := funext fun l ↦ by
-      simpa [ψ, FrobGal.smul_def, *, e, Matrix.mul_apply] using! congr(ψ m ($(M.4) ν l))
-    convert sum_smul_mem W (Y.map frobEnd^[m] i) fun ν _ ↦ W.smul_of_tower_mem ((k.frobE m).1 ^ a)
+      simpa [ψ, FrobGal.smul_def, *, e, Matrix.mul_apply] using! congr(ψ m ($(M.inv_val) ν l))
+    convert sum_smul_mem W (Y.map frobEnd^[m] i) fun ν _ ↦ W.smul_of_tower_mem ((k.frobE m).val ^ a)
       (H _ ⟨by simp [I m, ↓R], _, hμ ν⟩)
     simpa [-mulVec, ↓G', ↓R, ↓map_mul, ← mulVec_mulVec, frobE_eq, algebraMap_eq_diagonal,
       FrobGroup.phi_pow_smul, ↓mulVec.eq_1 (Y.map _), smul_def'] using
@@ -168,7 +170,7 @@ lemma frame_theorem : ((∀ (f : _ →ₗ[k.S] k.S) {ι : Type} [Fintype ι] (v 
     (map_dvd _ (D ((mem_span_singleton.1 (H 0 _ ((_ : Ainf) • t) (by simpa [-map_sum] using! h)
     i)).imp fun y h ↦ algebraMap_injective _ BdR (by simpa [frobE, commutes y, smul_def'] using
     h.symm))))⟩, by simp [*], h₂, fun c ↦ ⟨B *ᵥ k.φ ∘ c, by
-    simpa [mul_comm _ v.1, mul_comm _ tau, frobGroup_phi_smul, hB, ← hv, ← hν₀, ← mulVec_mulVec,
+    simpa [mul_comm _ v.val, mul_comm _ tau, frobGroup_phi_smul, hB, ← hv, ← hν₀, ← mulVec_mulVec,
       mul_pow, ↓frobEUnit_pow_smul, Units.smul_def, smul_sum (r := FrobGroup.φ), «φ», frobE,
       ν] using (hν 1 (FrobGroup.φ • c ·)).symm⟩⟩
   · obtain ⟨V, D, hD, eV, R⟩ := radius_lemma (fixes _) (by simpa using

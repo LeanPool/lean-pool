@@ -80,7 +80,7 @@ def flat : NeighborhoodSystem ℕ :=
 theorem flat_empty_not_mem : ¬ flat.mem (∅ : Set ℕ) := by
   rintro (h | ⟨n, h⟩)
   · exact Set.empty_ne_univ h
-  · exact absurd h.symm (Set.singleton_ne_empty n)
+  · exact (Set.singleton_nonempty n).ne_empty h.symm
 
 /-- The atom `↑{n}` (a finite element). -/
 theorem flat_mem_singleton (n : ℕ) : flat.mem {n} := Or.inr ⟨n, rfl⟩
@@ -171,11 +171,9 @@ def stemMem (X : Set ℕ) : Prop := X = Set.univ ∨ X = {0, 1} ∨ ∃ n, X = {
 theorem stemNOD : NestedOrDisjoint stemMem := by
   have pair_single : ∀ m : ℕ, ({m} : Set ℕ) ⊆ {0, 1} ∨ ({0, 1} : Set ℕ) ∩ {m} = ∅ := by
     intro m
-    by_cases h : m = 0 ∨ m = 1
-    · simp_all only [Set.singleton_subset_iff, Set.mem_insert_iff, Set.mem_singleton_iff,
-      Set.inter_singleton_of_mem, Set.singleton_ne_empty, or_false]
-    · simp_all only [not_or, Set.singleton_subset_iff, Set.mem_insert_iff,
-      Set.mem_singleton_iff, or_self, not_false_eq_true, Set.inter_singleton_of_notMem, or_true]
+    by_cases h : m ∈ ({0, 1} : Set ℕ)
+    · exact Or.inl (Set.singleton_subset_iff.mpr h)
+    · exact Or.inr (Set.inter_singleton_of_notMem h)
   rintro X Y (rfl | rfl | ⟨n, rfl⟩) (rfl | rfl | ⟨m, rfl⟩)
   · exact Or.inl (subset_refl _)
   · exact Or.inr (Or.inl (Set.subset_univ _))

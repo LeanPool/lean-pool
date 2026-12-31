@@ -465,7 +465,7 @@ theorem int_support_point_connection_of_inputs
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
     (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)))
     (h : {h : ℚ // 0 < h}) (E : intEpiSpace)
     (hE : E ∈ (L h : Measure intEpiSpace).support)
@@ -473,7 +473,7 @@ theorem int_support_point_connection_of_inputs
     (ε : ℝ) (hε : 0 < ε) :
     ∃ τ : ℚ, 0 < τ ∧ ∃ p : ℝ, 0 < p ∧
       ∀ᶠ j in atTop, ∀ a i : ℤ,
-        let m := intDuration (h.1 + 2 * τ) (n j)
+        let m := intDuration (h.val + 2 * τ) (n j)
         let q := scaleR μ (n j) (t j)
         let w := q ^ 2
         let b := symmSecant μ (t j) (w / n j)
@@ -485,7 +485,7 @@ theorem int_support_point_connection_of_inputs
   have hτR : 0 < (τ : ℝ) := by exact_mod_cast hτ
   obtain ⟨n₀, hn₀, hcap⟩ := hconnect (τ : ℝ) hτR hτ₁
   let a : ℕ → ℤ := fun j => intDuration τ (n j)
-  let N : ℕ → ℕ := fun j => intDuration h.1 (n j)
+  let N : ℕ → ℕ := fun j => intDuration h.val (n j)
   let q : ℕ → ℝ := fun j => scaleR μ (n j) (t j)
   let w : ℕ → ℝ := fun j => q j ^ 2
   let b : ℕ → ℝ := fun j => symmSecant μ (t j) (w j / n j)
@@ -530,7 +530,7 @@ theorem int_support_point_connection_of_inputs
   change ENNReal.ofReal (4 * p) ≤ P.map (G j) _ at hjmid
   rw [Measure.map_apply (hG j) (intSupportJoin_hit_open _ _ _ _).measurableSet] at hjmid
   have hjoint := intSupportJoin_one_strip hP μ (t j) (b j) (q j) (w j) (hq j) (hw j)
-    (n j) h.2 hτ θ (y - x) z ε T hjlong hjwide hbudget (ENNReal.ofReal (4 * p)) hcap' hjmid
+    (n j) h.property hτ θ (y - x) z ε T hjlong hjwide hbudget (ENNReal.ofReal (4 * p)) hcap' hjmid
   have hp' : ENNReal.ofReal (1 / 2) * ENNReal.ofReal (4 * p) * ENNReal.ofReal (1 / 2) =
       ENNReal.ofReal p := by
     rw [← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 1 / 2),
@@ -538,7 +538,7 @@ theorem int_support_point_connection_of_inputs
     congr 1
     ring
   rw [hp'] at hjoint
-  let m := intDuration (h.1 + 2 * τ) (n j)
+  let m := intDuration (h.val + 2 * τ) (n j)
   let k := round ((m : ℝ) * t j + (y - x) * w j)
   have htrans := intSupportJoin_measure_cost_translate hP μ (t j) (b j) (q j) (hq j)
     0 (vtx m k) (vtx a₀ i) (z + ε)

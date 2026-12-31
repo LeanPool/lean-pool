@@ -62,7 +62,7 @@ private theorem next_pos {b : ℕ} (C : Transducer b 2)
     d.pos j =
       if j ∈ C.mask c.state then c.pos j + 1 else c.pos j := by
   unfold Transducer.next at hnext
-  cases hs : C.step c.state (fun i => x i.1 (c.pos i.1)) with
+  cases hs : C.step c.state (fun i => x i.val (c.pos i.val)) with
   | none =>
       simp [hs] at hnext
   | some r =>
@@ -114,14 +114,14 @@ private theorem mask_one_of_no_primary {b : ℕ} (C : Transducer b 2)
     (hzero : (0 : Fin 2) ∉ C.mask c.state) :
     (1 : Fin 2) ∈ C.mask c.state := by
   have hstep :
-      (C.step c.state (fun i => x i.1 (c.pos i.1))).isSome := by
-    cases hs : C.step c.state (fun i => x i.1 (c.pos i.1)) with
+      (C.step c.state (fun i => x i.val (c.pos i.val))).isSome := by
+    cases hs : C.step c.state (fun i => x i.val (c.pos i.val)) with
     | none =>
         simp [Transducer.next, hs] at hnext
     | some r =>
         simp
   obtain ⟨j, hj⟩ :=
-    C.mask_nonempty c.state (fun i => x i.1 (c.pos i.1)) hstep
+    C.mask_nonempty c.state (fun i => x i.val (c.pos i.val)) hstep
   have hjzero : j.val ≠ 0 := by
     intro hz
     apply hzero

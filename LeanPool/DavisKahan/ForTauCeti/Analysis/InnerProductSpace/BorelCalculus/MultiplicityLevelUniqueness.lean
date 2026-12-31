@@ -192,8 +192,9 @@ theorem eLpNorm_two_lt_top_iff_lintegral (ν : Measure X) (f : X → ℂ)
 theorem memLp_two_section {ν : ℕ → Measure X} {f : X × ℕ → ℂ} (hm : Measurable f)
     (hf : ∫⁻ p, ‖f p‖ₑ ^ 2 ∂(sliceSum ν) < ∞) (n : ℕ) :
     MemLp (fun z => f (z, n)) 2 (ν n) := by
-  rw [MemLp, eLpNorm_two_lt_top_iff_lintegral (ν n) (fun z => f (z, n))
-    (hm.comp (measurable_id.prodMk measurable_const)).aestronglyMeasurable]
+  rw [memLp_iff_eLpNorm_of_pos (by norm_num : (0 : ℝ≥0∞) < 2),
+    eLpNorm_two_lt_top_iff_lintegral (ν n) (fun z => f (z, n))
+      (hm.comp (measurable_id.prodMk measurable_const)).aestronglyMeasurable]
   rw [lintegral_sliceSum ν (hm.eNorm.pow_const 2)] at hf
   exact (le_tsum _ n).trans_lt hf
 
@@ -365,6 +366,13 @@ theorem spectralGeneratedLE_mulLp_datumSymbol (E : MultiplicityDatum ℂ) {S : S
   · rw [h3 hp, mul_zero]
   · rw [Set.indicator_of_notMem hp, zero_mul, map_zero, zero_mul]
 
+private theorem restrict_level_inter_eq_restrict_of_le (D : MultiplicityDatum ℂ)
+    {S : Set ℂ} {j k : ℕ} (hS : MeasurableSet (S ∩ D.level k)) (hjk : j ≤ k) :
+    (D.base.restrict (D.level j)).restrict (S ∩ D.level k) =
+      D.base.restrict (S ∩ D.level k) := by
+  have hsubset : S ∩ D.level k ⊆ D.level j := fun _ hz => D.antitone_level hjk hz.2
+  rw [Measure.restrict_restrict hS, Set.inter_eq_self_of_subset_left hsubset]
+
 /-- The measurable unit defect direction has exactly the mass of its supporting level. -/
 private theorem defect_vector_mass (D : MultiplicityDatum ℂ) {S : Set ℂ} {k : ℕ}
     (hS'm : MeasurableSet (S ∩ D.level k)) (w₀ : ℂ → Fin (k + 1) → ℂ)
@@ -376,17 +384,8 @@ private theorem defect_vector_mass (D : MultiplicityDatum ℂ) {S : Set ℂ} {k 
     (hWval' : ∀ (z : ℂ) (n : ℕ), k < n → W (z, n) = 0) :
     ∫⁻ p, ‖W p‖ₑ ^ 2 ∂D.measure = D.base (S ∩ D.level k) := by
   classical
-  have hrestr : ∀ j : Fin (k + 1),
-      (D.base.restrict (D.level (j : ℕ))).restrict (S ∩ D.level k)
-        = D.base.restrict (S ∩ D.level k) := by
-    intro j
-    rw [Measure.restrict_restrict hS'm]
-    congr 1
-    refine Set.inter_eq_self_of_subset_left fun z hz => ?_
-    have hjk : (j : ℕ) ≤ k := by
-      have := j.isLt
-      omega
-    exact D.antitone_level hjk hz.2
+  have hrestr (j : Fin (k + 1)) :=
+    restrict_level_inter_eq_restrict_of_le D hS'm (Nat.le_of_lt_succ j.isLt)
   rw [MultiplicityDatum.measure_def, lintegral_sliceSum _ (hWm.eNorm.pow_const 2)]
   have hterm : ∀ j : Fin (k + 1),
       ∫⁻ z, ‖W (z, (j : ℕ))‖ₑ ^ 2 ∂(D.base.restrict (D.level (j : ℕ)))
@@ -500,21 +499,13 @@ theorem not_spectralGeneratedLE_mulLp_datumSymbol (D : MultiplicityDatum ℂ) {S
       exact Set.indicator_of_notMem hp1 _
     · exact Set.indicator_of_notMem hmem _
   -- The squared mass of the defect vector is exactly the mass of `S ∩ level k`.
-  have hrestr : ∀ j : Fin (k + 1),
-      (D.base.restrict (D.level (j : ℕ))).restrict (S ∩ D.level k)
-        = D.base.restrict (S ∩ D.level k) := by
-    intro j
-    rw [Measure.restrict_restrict hS'm]
-    congr 1
-    refine Set.inter_eq_self_of_subset_left fun z hz => ?_
-    have hjk : (j : ℕ) ≤ k := by
-      have := j.isLt
-      omega
-    exact D.antitone_level hjk hz.2
+  have hrestr (j : Fin (k + 1)) :=
+    restrict_level_inter_eq_restrict_of_le D hS'm (Nat.le_of_lt_succ j.isLt)
   have hlint : ∫⁻ p, ‖W p‖ₑ ^ 2 ∂D.measure = D.base (S ∩ D.level k) :=
     defect_vector_mass D hS'm w₀ hw₀m hw₀unit W hWm hWval hWval'
   have hW2 : MemLp W 2 D.measure := by
-    rw [MemLp, eLpNorm_two_lt_top_iff_lintegral _ _ hWm.aestronglyMeasurable, hlint]
+    rw [memLp_iff_eLpNorm_of_pos (by norm_num : (0 : ℝ≥0∞) < 2),
+      eLpNorm_two_lt_top_iff_lintegral _ _ hWm.aestronglyMeasurable, hlint]
     exact measure_lt_top _ _
   set w : Lp ℂ 2 D.measure := hW2.toLp W with hwdef
   have hwcoe : (w : ℂ × ℕ → ℂ) =ᵐ[D.measure] W := hW2.coeFn_toLp

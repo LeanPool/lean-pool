@@ -12,6 +12,7 @@ public import Mathlib.Tactic.Common
 public import Mathlib.Tactic.ENatToNat
 public import Mathlib.Tactic.Ext
 public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.Category.Grp.Zero
 
 -- Compatibility layer for the port of Guan–Hu's Cohen–Macaulay files
 -- (github.com/Thmoas-Guan/mathlib4_fork, branch ABS-Criterion-Project-new, commit 0ff6e01f,
@@ -190,7 +191,7 @@ lemma depth_quotient_regular_sequence_add_length_eq_depth [IsLocalRing R]
   intro r hr
   simp only [mem_maximalIdeal, mem_nonunits_iff]
   by_contra isu
-  absurd reg.2
+  absurd reg.top_ne_smul
   simp [eq_top_of_isUnit_mem (ofList rs) (Ideal.subset_span hr) isu]
 
 section ring
@@ -236,7 +237,8 @@ lemma IsLocalRing.depth_eq_of_algebraMap_surjective [IsLocalRing R] [IsNoetheria
       simpa [← eq] using mem r' hr'
     have reg' : RingTheory.Sequence.IsRegular M (rs.map (algebraMap R S)) := by
       apply RingTheory.Sequence.IsRegular.of_isWeaklyRegular_of_mem_maximalIdeal M mem'
-      exact (RingTheory.Sequence.isWeaklyRegular_map_algebraMap_iff S M rs).mpr reg.1
+      exact (RingTheory.Sequence.isWeaklyRegular_map_algebraMap_iff S M rs).mpr
+          reg.toIsWeaklyRegular
     use rs.map (algebraMap R S), reg', mem'
     simpa
   · rcases List.map_surjective_iff.mpr surj rs with ⟨rs', hrs'⟩
@@ -250,7 +252,7 @@ lemma IsLocalRing.depth_eq_of_algebraMap_surjective [IsLocalRing R] [IsNoetheria
     have reg' : RingTheory.Sequence.IsRegular M rs' := by
       apply RingTheory.Sequence.IsRegular.of_isWeaklyRegular_of_mem_maximalIdeal M mem'
       exact (RingTheory.Sequence.isWeaklyRegular_map_algebraMap_iff S M rs').mp
-        (by simpa [hrs'] using reg.1)
+        (by simpa [hrs'] using reg.toIsWeaklyRegular)
     use rs', reg', mem'
     simpa [← hrs'] using len
 
@@ -426,7 +428,7 @@ lemma height_map_maximalIdeal [IsLocalRing R] :
       (Set.ncard_image_le s.finite_toSet)
   · -- PORT: `Ideal.primeHeight` is private now; go through `PrimeSpectrum.height_eq_orderHeight`
     let map' : PrimeSpectrum R → PrimeSpectrum R[X] := fun p ↦
-      ⟨p.1.map C, (have := p.2; inferInstance)⟩
+      ⟨p.asIdeal.map C, (have := p.isPrime; inferInstance)⟩
     have hmono : StrictMono map' := by
       intro p q lt
       simp only [← PrimeSpectrum.asIdeal_lt_asIdeal, map']

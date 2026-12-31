@@ -224,7 +224,7 @@ def matEntryCLM (i j : Fin d) : Mat d →L[ℝ] ℝ :=
 
 private theorem continuous_shell_entry (g : ShellField d) (i j : Fin d) :
     Continuous fun x : Vec d => g x i j :=
-  (matEntryCLM i j).continuous.comp g.1.1.continuous
+  (matEntryCLM i j).continuous.comp g.val.1.continuous
 
 private theorem integrableOn_cubeSet_shell_entry (R : TriadicCube d)
     (g : ShellField d) (i j : Fin d) :
@@ -469,12 +469,12 @@ private theorem w1Infinity_centeredShellUnitCube_le [NeZero d] (M : ABKModel d)
     (R : TriadicCube d) {lowScale highScale : ℤ} (hle : lowScale ≤ highScale)
     (omega : CutoffSample d) (hbar : Mat d) (hskew : matTranspose hbar = -hbar)
     (hbaravg : hbar =
-      cubeAverageMat R fun x => shellIncrement omega.1 lowScale highScale x) :
+      cubeAverageMat R fun x => shellIncrement omega.val lowScale highScale x) :
     (centeredShellUnitCube M R hle omega hbar hskew).w1Infinity ≤
       centeringConst d * incrementOscGauge₂ R lowScale highScale omega := by
   rw [centeredShellUnitCube, unitCubeSkewW2InfinityOfAEEq_w1Infinity]
   exact w1Infinity_cubeUnitCube_subConstShell_le R
-    (shellIncrement omega.1 lowScale highScale) hbar hskew hbaravg
+    (shellIncrement omega.val lowScale highScale) hbar hskew hbaravg
 
 /-- **The centering estimate at the manuscript's own constant `(h)_{z+cu_n}`.**
 

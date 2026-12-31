@@ -60,7 +60,7 @@ theorem realifyCoordinateMap_eq_matrix [Fintype I] (b : Basis I ℚ V)
     rw [realifyCoordinateMap_tmul, one_mul]
     rfl
   have hx := DFunLike.congr_fun h ((b.baseChange ℝ).equivFun x)
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] at hx
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply] at hx
   exact hx.trans (Matrix.mulVecLin_apply _ _)
 
 theorem realifyCoordinateMap_norm_bound [Fintype I] [Fintype J]

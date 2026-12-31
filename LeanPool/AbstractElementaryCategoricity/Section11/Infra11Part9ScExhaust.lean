@@ -54,12 +54,12 @@ theorem infra_11_9_sc_exhaust (Gd : GLSchemeData W D n L) {μ : Cardinal.{u}}
     simp only [hv, Cardinal.sum_const, Cardinal.lift_uzero]
     have hfin : Cardinal.lift.{u} #(Finset (Fin n)) < ℵ₀ := by
       rw [Cardinal.lift_lt_aleph0]
-      exact Cardinal.lt_aleph0_of_finite _
+      exact Cardinal.mk_lt_aleph0 _
     refine Cardinal.mul_eq_right hinf (hfin.le.trans hinf) ?_
     rw [Ne, Cardinal.lift_eq_zero, Cardinal.mk_eq_zero_iff, not_isEmpty_iff]
     exact ⟨∅⟩
   obtain ⟨A, hAk, -, hAc⟩ := exists_countable_set_exhaustion hX hinf hcof
-  refine ⟨fun k => ↥(A k), fun k i => i.1, hAk, fun t y => ?_⟩
+  refine ⟨fun k => ↥(A k), fun k i => i.val, hAk, fun t y => ?_⟩
   obtain ⟨k, hk⟩ := hAc ⟨t, y⟩
   exact ⟨k, ⟨_, hk⟩, rfl⟩
 

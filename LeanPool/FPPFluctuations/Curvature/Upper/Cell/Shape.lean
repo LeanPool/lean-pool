@@ -27,8 +27,8 @@ open CurvatureVariance FPPLattice
 theorem upperCell_secant_gap (μ : PtNorm 1) {n w Q t b : ℝ}
     (hn : 0 < n) (hw : 0 < w) (hQ : 0 < Q) (heq : n * secondDiff μ t (w / n) = Q)
     (hb : b = symmSecant μ t (w / n) ∨ ∀ s : ℝ, slopeCost μ t + b * (s - t) ≤ slopeCost μ s)
-    (hp : |symmSecant μ t (w / n)| + Q / w ≤ μ.1 (pt2 0 1)) :
-    |b| ≤ μ.1 (pt2 0 1) ∧ |symmSecant μ t (w / n) - b| ≤ Q / w := by
+    (hp : |symmSecant μ t (w / n)| + Q / w ≤ μ.val (pt2 0 1)) :
+    |b| ≤ μ.val (pt2 0 1) ∧ |symmSecant μ t (w / n) - b| ≤ Q / w := by
   have hratio : secondDiff μ t (w / n) / (w / n) = Q / w := by
     rw [div_div_eq_mul_div, mul_comm _ n, heq]
   have hgap : |symmSecant μ t (w / n) - b| ≤ Q / w := by
@@ -82,10 +82,10 @@ private theorem upperCell_reduced_shape (μ : PtNorm 1) {n w Q t b s y : ℝ}
 theorem upperCell_rounded_shape (μ : PtNorm 1) {n w Q t b s k y : ℝ}
     (hn : 0 < n) (hw : 0 < w) (hQ : 0 < Q) (heq : n * secondDiff μ t (w / n) = Q)
     (hs : 0 < s) (hy : |y| ≤ s / n) (hr : |k - t * s - w * y| ≤ 3)
-    (hb : |b| ≤ μ.1 (pt2 0 1)) (hgap : |symmSecant μ t (w / n) - b| ≤ Q / w) :
+    (hb : |b| ≤ μ.val (pt2 0 1)) (hgap : |symmSecant μ t (w / n) - b| ≤ Q / w) :
     s * slopeCost μ (k / s) - (s * slopeCost μ t + b * (k - t * s)) ≤
-      2 * Q * |y| + 6 * μ.1 (pt2 0 1) := by
-  let L := μ.1 (pt2 0 1)
+      2 * Q * |y| + 6 * μ.val (pt2 0 1) := by
+  let L := μ.val (pt2 0 1)
   let e := k - t * s - w * y
   have hL : 0 ≤ L := apply_nonneg _ _
   have hid : k / s - (t + w * y / s) = e / s := by dsimp only [e]; field_simp; ring

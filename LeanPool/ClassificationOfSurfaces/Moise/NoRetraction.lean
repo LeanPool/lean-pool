@@ -46,7 +46,7 @@ def circleToClosedUnitDisk (z : Circle) : ClosedUnitDisk :=
 
 theorem continuous_circleToClosedUnitDisk : Continuous circleToClosedUnitDisk := by
   apply Continuous.subtype_mk
-  exact continuous_subtype_val
+  exact continuous_subtypeVal
 
 /-- The closed disk does not retract continuously onto its boundary circle. -/
 theorem no_retraction_closedUnitDisk :
@@ -116,7 +116,7 @@ noncomputable def planeUnitSphereToCircle (x : Metric.sphere (0 : Plane) 1) : Ci
     exact show planeComplexIsometry (x : Plane) ∈ Metric.sphere (0 : ℂ) 1 from
       mem_sphere_zero_iff_norm.mpr (by
         rw [LinearIsometryEquiv.norm_map]
-        exact mem_sphere_zero_iff_norm.mp x.2)⟩
+        exact mem_sphere_zero_iff_norm.mp x.property)⟩
 
 @[simp] theorem planeUnitSphereToCircle_circleToPlaneClosedUnitBall (z : Circle) :
     planeUnitSphereToCircle
@@ -129,30 +129,30 @@ noncomputable def planeUnitSphereToCircle (x : Metric.sphere (0 : Plane) 1) : Ci
 
 theorem continuous_circleToPlaneClosedUnitBall : Continuous circleToPlaneClosedUnitBall := by
   apply Continuous.subtype_mk
-  exact planeComplexIsometry.symm.continuous.comp continuous_subtype_val
+  exact planeComplexIsometry.symm.continuous.comp continuous_subtypeVal
 
 theorem continuous_planeUnitSphereToCircle : Continuous planeUnitSphereToCircle := by
   apply Continuous.subtype_mk
-  exact planeComplexIsometry.continuous.comp continuous_subtype_val
+  exact planeComplexIsometry.continuous.comp continuous_subtypeVal
 
 /-- The linear isometry sends the complex unit disk to the plane unit ball. -/
 noncomputable def complexDiskToPlaneClosedUnitBall
     (z : ClosedUnitDisk) : Metric.closedBall (0 : Plane) 1 :=
-  ⟨planeComplexIsometry.symm z.1, by
+  ⟨planeComplexIsometry.symm z.val, by
     rw [Metric.mem_closedBall, dist_zero_right, LinearIsometryEquiv.norm_map]
-    simpa [dist_zero_right] using Metric.mem_closedBall.mp z.2⟩
+    simpa [dist_zero_right] using Metric.mem_closedBall.mp z.property⟩
 
 theorem continuous_complexDiskToPlaneClosedUnitBall :
     Continuous complexDiskToPlaneClosedUnitBall := by
   apply Continuous.subtype_mk
-  exact planeComplexIsometry.symm.continuous.comp continuous_subtype_val
+  exact planeComplexIsometry.symm.continuous.comp continuous_subtypeVal
 
 /-- The closed unit ball in the project's Euclidean plane does not retract onto its sphere. -/
 theorem no_retraction_planeClosedUnitBall :
     ¬ ∃ r : Metric.closedBall (0 : Plane) 1 → Metric.sphere (0 : Plane) 1,
       Continuous r ∧
         ∀ z : Metric.sphere (0 : Plane) 1,
-          r ⟨z.1, Metric.mem_closedBall.mpr z.2.le⟩ = z := by
+          r ⟨z.val, Metric.mem_closedBall.mpr z.property.le⟩ = z := by
   rintro ⟨r, hr, hretract⟩
   apply no_retraction_closedUnitDisk
   let r' : ClosedUnitDisk → Circle := fun z =>
@@ -164,7 +164,7 @@ theorem no_retraction_planeClosedUnitBall :
     let zp : Metric.sphere (0 : Plane) 1 :=
       ⟨planeComplexIsometry.symm z, by
         rw [mem_sphere_zero_iff_norm, LinearIsometryEquiv.norm_map, Circle.norm_coe]⟩
-    change planeUnitSphereToCircle (r ⟨zp.1, Metric.mem_closedBall.mpr zp.2.le⟩) = z
+    change planeUnitSphereToCircle (r ⟨zp.val, Metric.mem_closedBall.mpr zp.property.le⟩) = z
     rw [hretract zp]
     exact planeUnitSphereToCircle_circleToPlaneClosedUnitBall z
 
@@ -174,9 +174,9 @@ theorem no_retraction_of_homeomorph {X Y : Type*} [TopologicalSpace X] [Topologi
     {A B : Set X} {A' B' : Set Y} (e : X ≃ₜ Y)
     (hA : e '' A = A') (hB : e '' B = B') (hBA : B ⊆ A) (hB'A' : B' ⊆ A')
     (hno : ¬ ∃ r : A' → B', Continuous r ∧
-      ∀ z : B', r ⟨z.1, hB'A' z.2⟩ = z) :
+      ∀ z : B', r ⟨z.val, hB'A' z.property⟩ = z) :
     ¬ ∃ r : A → B, Continuous r ∧
-      ∀ z : B, r ⟨z.1, hBA z.2⟩ = z := by
+      ∀ z : B, r ⟨z.val, hBA z.property⟩ = z := by
   rintro ⟨r, hr, hretract⟩
   apply hno
   have hApre : A = e ⁻¹' A' := by
@@ -203,22 +203,22 @@ theorem no_retraction_of_homeomorph {X Y : Type*} [TopologicalSpace X] [Topologi
   refine ⟨r', eB.continuous.comp (hr.comp eA.symm.continuous), ?_⟩
   intro z
   apply Subtype.ext
-  have hzB : e.symm z.1 ∈ B := by
+  have hzB : e.symm z.val ∈ B := by
     rw [hBpre]
-    change e (e.symm z.1) ∈ B'
+    change e (e.symm z.val) ∈ B'
     rw [e.apply_symm_apply]
-    exact z.2
-  have hzA : e.symm z.1 ∈ A := hBA hzB
-  change e (r ⟨e.symm z.1, hzA⟩).1 = z.1
-  rw [show (r ⟨e.symm z.1, hzA⟩).1 = e.symm z.1 from
-    congrArg Subtype.val (hretract ⟨e.symm z.1, hzB⟩)]
-  exact e.apply_symm_apply z.1
+    exact z.property
+  have hzA : e.symm z.val ∈ A := hBA hzB
+  change e (r ⟨e.symm z.val, hzA⟩).val = z.val
+  rw [show (r ⟨e.symm z.val, hzA⟩).val = e.symm z.val from
+    congrArg Subtype.val (hretract ⟨e.symm z.val, hzB⟩)]
+  exact e.apply_symm_apply z.val
 
 /-- A nondegenerate closed plane triangle has no continuous retraction onto its frontier. -/
 theorem IsTriangle.no_retraction {C : Set Plane} (hC : IsTriangle C) :
     ¬ ∃ r : C → frontier C,
       Continuous r ∧ ∀ z : frontier C,
-        r ⟨z.1, hC.isCompact.isClosed.frontier_subset z.2⟩ = z := by
+        r ⟨z.val, hC.isCompact.isClosed.frontier_subset z.property⟩ = z := by
   obtain ⟨e, -, hclosure, hfrontier⟩ :=
     exists_homeomorph_image_interior_closure_frontier_eq_unitBall hC.convex
       hC.infinite_interior.nonempty hC.isCompact.isBounded
@@ -238,8 +238,8 @@ theorem exists_radial_retraction_to_frontier {C : Set Plane}
     {q : Plane} (hq : q ∈ interior C) :
     ∃ R : {x : Plane // x ≠ q} → frontier C,
       Continuous R ∧
-        ∀ x : frontier C, R ⟨x.1, fun h =>
-          Set.disjoint_left.mp disjoint_interior_frontier hq (h ▸ x.2)⟩ = x := by
+        ∀ x : frontier C, R ⟨x.val, fun h =>
+          Set.disjoint_left.mp disjoint_interior_frontier hq (h ▸ x.property)⟩ = x := by
   let S : Set Plane := -q +ᵥ C
   have hSconvex : Convex ℝ S := by
     simpa only [S] using hconvex.vadd (-q)
@@ -252,18 +252,18 @@ theorem exists_radial_retraction_to_frontier {C : Set Plane}
     NormedSpace.isVonNBounded_of_isBounded ℝ (hbounded.vadd (-q))
   have hSabsorbent : Absorbent ℝ S := absorbent_nhds_zero hSnhds
   have hgaugePos (x : {x : Plane // x ≠ q}) :
-      0 < gauge S (x.1 - q) := by
+      0 < gauge S (x.val - q) := by
     rw [gauge_pos hSabsorbent hSbounded]
-    exact sub_ne_zero.mpr x.2
+    exact sub_ne_zero.mpr x.property
   let radial (x : {x : Plane // x ≠ q}) : Plane :=
-    q + (gauge S (x.1 - q))⁻¹ • (x.1 - q)
+    q + (gauge S (x.val - q))⁻¹ • (x.val - q)
   have hradialFrontier (x : {x : Plane // x ≠ q}) : radial x ∈ frontier C := by
-    have hgauge : gauge S ((gauge S (x.1 - q))⁻¹ • (x.1 - q)) = 1 := by
+    have hgauge : gauge S ((gauge S (x.val - q))⁻¹ • (x.val - q)) = 1 := by
       rw [gauge_smul_of_nonneg (inv_nonneg.mpr (hgaugePos x).le), smul_eq_mul,
         inv_mul_cancel₀ (hgaugePos x).ne']
-    have hfrontierS : (gauge S (x.1 - q))⁻¹ • (x.1 - q) ∈ frontier S :=
+    have hfrontierS : (gauge S (x.val - q))⁻¹ • (x.val - q) ∈ frontier S :=
       (gauge_eq_one_iff_mem_frontier hSconvex hSnhds).mp hgauge
-    let w := (gauge S (x.1 - q))⁻¹ • (x.1 - q)
+    let w := (gauge S (x.val - q))⁻¹ • (x.val - q)
     have hwFrontier : w ∈ frontier (-q +ᵥ C) := hfrontierS
     rw [frontier, closure_vadd, interior_vadd] at hwFrontier
     rw [frontier]
@@ -282,28 +282,28 @@ theorem exists_radial_retraction_to_frontier {C : Set Plane}
     fun x => ⟨radial x, hradialFrontier x⟩
   refine ⟨R, ?_, ?_⟩
   · apply Continuous.subtype_mk
-    have hgauge : Continuous fun x : {x : Plane // x ≠ q} => gauge S (x.1 - q) :=
+    have hgauge : Continuous fun x : {x : Plane // x ≠ q} => gauge S (x.val - q) :=
       (continuous_gauge hSconvex hSnhds).comp
-        (continuous_subtype_val.sub continuous_const)
-    have hginv : Continuous fun x : {x : Plane // x ≠ q} => (gauge S (x.1 - q))⁻¹ :=
+        (continuous_subtypeVal.sub continuous_const)
+    have hginv : Continuous fun x : {x : Plane // x ≠ q} => (gauge S (x.val - q))⁻¹ :=
       hgauge.inv₀ fun x => (hgaugePos x).ne'
-    exact continuous_const.add (hginv.smul (continuous_subtype_val.sub continuous_const))
+    exact continuous_const.add (hginv.smul (continuous_subtypeVal.sub continuous_const))
   · intro x
     apply Subtype.ext
-    have hxS : x.1 - q ∈ frontier S := by
-      change x.1 - q ∈ frontier (-q +ᵥ C)
+    have hxS : x.val - q ∈ frontier S := by
+      change x.val - q ∈ frontier (-q +ᵥ C)
       rw [frontier, closure_vadd, interior_vadd]
       constructor
-      · exact ⟨x.1, x.2.1, by simp [vadd_eq_add, sub_eq_add_neg, add_comm]⟩
+      · exact ⟨x.val, x.property.1, by simp [vadd_eq_add, sub_eq_add_neg, add_comm]⟩
       · rintro ⟨y, hy, heq⟩
-        apply x.2.2
-        have hyx : y = x.1 := by
+        apply x.property.2
+        have hyx : y = x.val := by
           apply_fun (fun z : Plane => q + z) at heq
           simpa [vadd_eq_add, sub_eq_add_neg, add_assoc] using heq
         rwa [← hyx]
-    have hgauge : gauge S (x.1 - q) = 1 :=
+    have hgauge : gauge S (x.val - q) = 1 :=
       (gauge_eq_one_iff_mem_frontier hSconvex hSnhds).mpr hxS
-    change radial ⟨x.1, _⟩ = x.1
+    change radial ⟨x.val, _⟩ = x.val
     simp [radial, hgauge]
 
 end Moise

@@ -58,8 +58,8 @@ public lemma single_of_eval_add (p : ℕ) [Fact p.Prime] [CharP K p]
   obtain ⟨i, hi, hm⟩ := Finset.exists_ne_zero_of_sum_ne_zero hm
   rw [Polynomial.aeval_eq_sum_range, coeff_sum] at hm
   obtain ⟨n, _, hm⟩ := Finset.exists_ne_zero_of_sum_ne_zero hm
-  rw [coeff_smul, smul_eq_mul, coeff_X_pow] at hm
+  rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, coeff_X_pow] at hm
   obtain ⟨e, rfl⟩ := add i n (left_ne_zero_of_mul hm)
-  exact ⟨i, Set.mem_toFinset.mp hi, e, by symm; simpa using right_ne_zero_of_mul hm⟩
+  exact ⟨i, Set.mem_toFinset.mp hi, e, by simpa using right_ne_zero_of_mul hm⟩
 
 end OAI.NumberTheory.ABC.Polar

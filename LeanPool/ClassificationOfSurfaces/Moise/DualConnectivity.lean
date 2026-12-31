@@ -40,26 +40,26 @@ def FaceReachable (faces : Finset (Finset Vertex)) (root : Face faces)
 omit [DecidableEq Vertex] in
 theorem faceReachable_iff
     {faces : Finset (Finset Vertex)} (root f : Face faces) :
-    FaceReachable faces root f.1 ↔
+    FaceReachable faces root f.val ↔
       Relation.ReflTransGen (FaceAdjacent faces) root f := by
   constructor
   · rintro ⟨hf, hpath⟩
     simpa only [Subtype.coe_eta] using hpath
   · intro hpath
-    exact ⟨f.2, hpath⟩
+    exact ⟨f.property, hpath⟩
 
 omit [DecidableEq Vertex] in
 theorem faceReachable_root
     {faces : Finset (Finset Vertex)} (root : Face faces) :
-    FaceReachable faces root root.1 :=
+    FaceReachable faces root root.val :=
   (faceReachable_iff root root).2 Relation.ReflTransGen.refl
 
 omit [DecidableEq Vertex] in
 /-- A face outside the component of `root` cannot share an edge with a face inside it. -/
 theorem not_faceAdjacent_of_faceReachable_of_not
     {faces : Finset (Finset Vertex)} (root f g : Face faces)
-    (hf : FaceReachable faces root f.1)
-    (hg : ¬FaceReachable faces root g.1) :
+    (hf : FaceReachable faces root f.val)
+    (hg : ¬FaceReachable faces root g.val) :
     ¬FaceAdjacent faces f g := by
   intro hfg
   apply hg
@@ -106,7 +106,7 @@ theorem isDualConnected_of_support_eq_univ
       rw [hcovers]
       exact Set.mem_univ x
     obtain ⟨z, rfl⟩ := hxSupport
-    rcases z.2.2 with ⟨t, ht, hzt⟩
+    rcases z.property.2 with ⟨t, ht, hzt⟩
     by_cases hReach : Reach t
     · left
       change T.embed z ∈ (T.restrictFaces Reach).support
@@ -146,43 +146,43 @@ theorem isDualConnected_of_support_eq_univ
         Finset.inter_subset_left hcard haInter
     refine ⟨v, ?_⟩
     exact (congrArg T.embed hav.symm).trans hax
-  have hotherNotReach : ¬Reach other.1 := by
+  have hotherNotReach : ¬Reach other.val := by
     intro hReach
     apply hother
     exact (TriangleFamily.faceReachable_iff root other).1 hReach
   let rootCenter : S :=
     T.embed (T.toIntrinsic.faceCenter
-      (⟨root.1, root.2⟩ : T.toIntrinsic.Face))
+      (⟨root.val, root.property⟩ : T.toIntrinsic.Face))
   let otherCenter : S :=
     T.embed (T.toIntrinsic.faceCenter
-      (⟨other.1, other.2⟩ : T.toIntrinsic.Face))
+      (⟨other.val, other.property⟩ : T.toIntrinsic.Face))
   have hrootCenterA : rootCenter ∈ A := by
     change rootCenter ∈ (T.restrictFaces Reach).support
     rw [T.restrictFaces_support]
     refine ⟨T.toIntrinsic.faceCenter
-      (⟨root.1, root.2⟩ : T.toIntrinsic.Face), ?_, rfl⟩
-    refine ⟨root.1, root.2, ?_,
+      (⟨root.val, root.property⟩ : T.toIntrinsic.Face), ?_, rfl⟩
+    refine ⟨root.val, root.property, ?_,
       T.toIntrinsic.faceCenter_mem_faceCarrier
-        (⟨root.1, root.2⟩ : T.toIntrinsic.Face)⟩
+        (⟨root.val, root.property⟩ : T.toIntrinsic.Face)⟩
     exact TriangleFamily.faceReachable_root root
   have hotherCenterB : otherCenter ∈ B := by
     change otherCenter ∈ (T.restrictFaces fun t ↦ ¬Reach t).support
     rw [T.restrictFaces_support]
     refine ⟨T.toIntrinsic.faceCenter
-      (⟨other.1, other.2⟩ : T.toIntrinsic.Face), ?_, rfl⟩
-    exact ⟨other.1, other.2, hotherNotReach,
+      (⟨other.val, other.property⟩ : T.toIntrinsic.Face), ?_, rfl⟩
+    exact ⟨other.val, other.property, hotherNotReach,
       T.toIntrinsic.faceCenter_mem_faceCarrier
-        (⟨other.1, other.2⟩ : T.toIntrinsic.Face)⟩
+        (⟨other.val, other.property⟩ : T.toIntrinsic.Face)⟩
   have hrootCenterNotVertices : rootCenter ∈ verticesᶜ := by
     rintro ⟨v, hv⟩
     apply T.toIntrinsic.faceCenter_ne_vertexPoint
-      (⟨root.1, root.2⟩ : T.toIntrinsic.Face) v
+      (⟨root.val, root.property⟩ : T.toIntrinsic.Face) v
     apply T.isEmbedding.injective
     simpa [rootCenter] using hv.symm
   have hotherCenterNotVertices : otherCenter ∈ verticesᶜ := by
     rintro ⟨v, hv⟩
     apply T.toIntrinsic.faceCenter_ne_vertexPoint
-      (⟨other.1, other.2⟩ : T.toIntrinsic.Face) v
+      (⟨other.val, other.property⟩ : T.toIntrinsic.Face) v
     apply T.isEmbedding.injective
     simpa [otherCenter] using hv.symm
   have hrootCenterNotB : rootCenter ∈ Bᶜ := by

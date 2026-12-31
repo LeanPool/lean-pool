@@ -161,7 +161,8 @@ lemma wnorm_le_eLpNorm (hf : AEStronglyMeasurable f μ) {p : ℝ≥0∞} (hp : 0
 
 /-- Every function in `L_p`, `p > 0`, lies in weak `L_p`. -/
 lemma MemLp.memWLp (hp : 0 < p) (hf : MemLp f p μ) : MemWLp f p μ :=
-  ⟨hf.aestronglyMeasurable, wnorm_le_eLpNorm hf.aestronglyMeasurable hp |>.trans_lt hf⟩
+  ⟨hf.aestronglyMeasurable,
+    (wnorm_le_eLpNorm hf.aestronglyMeasurable hp).trans_lt hf.eLpNorm_lt_top⟩
 
 end ContinuousENorm
 
@@ -171,18 +172,20 @@ variable [ENorm ε₁] [ENorm ε₂] [TopologicalSpace ε₁] [TopologicalSpace 
 
 /-- An operator has **weak type `(p, q)`** if it is bounded as a map from `L^p` to weak `L^q`.
 `HasWeakType T p p' μ ν c` means that `T` has weak type `(p, p')` w.r.t. measures `μ`, `ν`
-and constant `c`. -/
+and constant `c`. Its input domain uses finiteness of `eLpNorm` at every exponent. -/
 def HasWeakType (T : (α → ε₁) → (α' → ε₂)) (p p' : ℝ≥0∞) (μ : Measure α) (ν : Measure α')
     (c : ℝ≥0∞) : Prop :=
-  ∀ f : α → ε₁, MemLp f p μ → AEStronglyMeasurable (T f) ν ∧ wnorm (T f) p' ν ≤ c * eLpNorm f p μ
+  ∀ f : α → ε₁, eLpNorm f p μ < ⊤ →
+    AEStronglyMeasurable (T f) ν ∧ wnorm (T f) p' ν ≤ c * eLpNorm f p μ
 
 /-- An operator has **strong type `(p, q)`** if it is bounded as an operator on `L^p → L^q`.
 `HasStrongType T p p' μ ν c` means that `T` has strong type (p, p') w.r.t. measures `μ`, `ν`
-and constant `c`. -/
+and constant `c`. Its input domain uses finiteness of `eLpNorm` at every exponent. -/
 def HasStrongType {α α' : Type*}
     {_x : MeasurableSpace α} {_x' : MeasurableSpace α'} (T : (α → ε₁) → (α' → ε₂))
     (p p' : ℝ≥0∞) (μ : Measure α) (ν : Measure α') (c : ℝ≥0∞) : Prop :=
-  ∀ f : α → ε₁, MemLp f p μ → AEStronglyMeasurable (T f) ν ∧ eLpNorm (T f) p' ν ≤ c * eLpNorm f p μ
+  ∀ f : α → ε₁, eLpNorm f p μ < ⊤ →
+    AEStronglyMeasurable (T f) ν ∧ eLpNorm (T f) p' ν ≤ c * eLpNorm f p μ
 
 end Defs
 
@@ -192,13 +195,13 @@ variable [TopologicalSpace ε₁] [ContinuousENorm ε₁] [TopologicalSpace ε�
   {T : (α → ε₁) → (α' → ε₂)} {f₁ : α → ε₁}
 
 /-- An operator of weak type `(p, q)` with a finite constant maps `L_p` into weak `L_q`. -/
-lemma HasWeakType.memWLp (h : HasWeakType T p p' μ ν c) (hf₁ : MemLp f₁ p μ)
+lemma HasWeakType.memWLp (h : HasWeakType T p p' μ ν c) (hf₁ : eLpNorm f₁ p μ < ⊤)
     (hc : c < ⊤ := by finiteness) : MemWLp (T f₁) p' ν :=
   ⟨(h f₁ hf₁).1, h f₁ hf₁ |>.2.trans_lt <| ENNReal.mul_lt_top hc hf₁⟩
 
-/-- An operator of strong type `(p, q)` with a finite constant maps `L_p` into `L_q`. -/
-lemma HasStrongType.memLp (h : HasStrongType T p p' μ ν c) (hf₁ : MemLp f₁ p μ)
-    (hc : c < ⊤ := by finiteness) : MemLp (T f₁) p' ν :=
+/-- A finite strong-type estimate gives finite `eLpNorm` at every target exponent. -/
+lemma HasStrongType.memLp (h : HasStrongType T p p' μ ν c) (hf₁ : eLpNorm f₁ p μ < ⊤)
+    (hc : c < ⊤ := by finiteness) : eLpNorm (T f₁) p' ν < ⊤ :=
   h f₁ hf₁ |>.2.trans_lt <| ENNReal.mul_lt_top hc hf₁
 
 /-- **Strong type implies weak type** with the same constant, for a target exponent `q > 0`,

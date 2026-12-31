@@ -19,16 +19,6 @@ open MeasureTheory Filter Set Function Metric Topology
 
 namespace MeasureTheory.Measure
 
-theorem _root_.MeasureTheory.nullMeasurableSet_sum {ι α : Type*} {_ : MeasurableSpace α}
-    [Countable ι] {μ : ι → Measure α} {s : Set α} :
-    NullMeasurableSet s (.sum μ) ↔ ∀ i, NullMeasurableSet s (μ i) := by
-  refine ⟨fun hs i ↦ hs.mono <| Measure.le_sum _ _, fun h ↦ ?_⟩
-  use ⋂ i, toMeasurable (μ i) s, by measurability
-  apply Measure.ae_sum_iff.mpr
-  intro i
-  refine (subset_iInter fun i ↦ subset_toMeasurable (μ i) s).eventuallySubset.antisymm ?_
-  exact (iInter_subset _ i).eventuallySubset.trans (h i).toMeasurable_ae_eq.subset
-
 instance {α β : Type*} {_ : MeasurableSpace α} {_ : MeasurableSpace β} (μ : Measure β) (f : α → β)
     [IsFiniteMeasure μ] : IsFiniteMeasure (μ.comap f) where
   measure_univ_lt_top :=
@@ -48,28 +38,20 @@ namespace FiniteSpanningSetsIn
 
 /-- The `FiniteSpanningSetsIn` of `μ.comap f` obtained by pulling back a
 `FiniteSpanningSetsIn` of `μ` through a measurable preimage map. -/
-protected def comap {α β : Type*}
+protected def comapOfMeasurableSet {α β : Type*}
     {_ : MeasurableSpace α} {_ : MeasurableSpace β} {μ : Measure β} {T : Set (Set β)}
     (sets : μ.FiniteSpanningSetsIn T) {S : Set (Set α)} {f : α → β} (hf : MapsTo (f ⁻¹' ·) T S)
     (hmeas : ∀ n, MeasurableSet (f ⁻¹' (sets.set n))) :
-    (μ.comap f).FiniteSpanningSetsIn S where
-  set n := f ⁻¹' (sets.set n)
-  set_mem n := hf <| sets.set_mem n
-  finite n := (Measure.comap_apply_le _ _ (hmeas n).nullMeasurableSet).trans_lt <|
-    (measure_mono (image_preimage_subset _ _)).trans_lt <| sets.finite n
-  spanning := by simp [← preimage_iUnion, sets.spanning]
+    (μ.comap f).FiniteSpanningSetsIn S :=
+  sets.comap hf fun n ↦ (hmeas n).nullMeasurableSet
 
 end FiniteSpanningSetsIn
 
-protected theorem _root_.MeasureTheory.SigmaFinite.comap
+/-- Pulling back a σ-finite measure along a measurable map gives a σ-finite measure. -/
+protected theorem _root_.MeasureTheory.SigmaFinite.comap_of_measurable
     {α β : Type*} {_ : MeasurableSpace α} {_ : MeasurableSpace β} (μ : Measure β) {f : α → β}
     (hf : Measurable f) [SigmaFinite μ] : SigmaFinite (μ.comap f) :=
-  ⟨⟨μ.toFiniteSpanningSetsIn.comap (mapsTo_univ _ _) fun n ↦
-    hf <| μ.toFiniteSpanningSetsIn.set_mem n⟩⟩
-
-instance {α : Type*} {_ : MeasurableSpace α} {p : α → Prop} {μ : Measure α} [SigmaFinite μ] :
-    SigmaFinite (μ.comap (↑) : Measure (Subtype p)) :=
-  .comap μ measurable_subtype_coe
+  SigmaFinite.comap μ hf.nullMeasurable
 
 instance {α β : Type*} {_ : MeasurableSpace α} {_ : MeasurableSpace β} (μ : Measure β) [SFinite μ]
     (f : α → β) : SFinite (μ.comap f) := by

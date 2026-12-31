@@ -111,7 +111,7 @@ theorem b1w_crude_pass {K : ScalarConstants} {g₁ : ℝ}
         (fun k => cellScalarCLM (b1wScale F.π F.ϖ F.ηg F.letters i)
           (cellSourceSlice (fun r z => Fl i r z k) t))))
     (hval : ∀ i, ∀ t ∈ Icc F.a F.b, cellValue (Dθ i) t =ᵐ[volume.restrict AVenhance.unitCube]
-      planeBlochC θ (fun y => momentWeight i.2.2.1.1 y *
+      planeBlochC θ (fun y => momentWeight i.2.2.1.val y *
         inner ℝ (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) (planeValue (F.u i.1 i.2.1 t) y)))
     (hmem : ∀ i, ∀ t ∈ Icc F.a F.b,
       MemLp (cellValue (Dθ i) t) 2 (volume.restrict AVenhance.unitCube))
@@ -288,7 +288,7 @@ theorem b1w_crude_data (hL : LevelZeroDataStatement.{v}) {K : ScalarConstants} {
     (F : AmplitudeIdFrame (ι := ι) (h := h) (D := D) (Nw := Nw) K g₁) (θ : Vec 2)
     (s : ℕ → ℕ) (tr : ℝ → ComplexCellL2) (Dθ : B1WIndex ι h Nw m Ks → ℝ → RawJet2 1 ℂ)
     (hval : ∀ i, ∀ t ∈ Icc F.a F.b, cellValue (Dθ i) t =ᵐ[volume.restrict AVenhance.unitCube]
-      planeBlochC θ (fun y => momentWeight i.2.2.1.1 y *
+      planeBlochC θ (fun y => momentWeight i.2.2.1.val y *
         inner ℝ (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) (planeValue (F.u i.1 i.2.1 t) y)))
     (hmem : ∀ i, ∀ t ∈ Icc F.a F.b,
       MemLp (cellValue (Dθ i) t) 2 (volume.restrict AVenhance.unitCube))
@@ -349,7 +349,7 @@ theorem b1w_fast_data (hL : LevelZeroDataStatement.{v}) {K : ScalarConstants} {g
     (F : AmplitudeIdFrame (ι := ι) (h := h) (D := D) (Nw := Nw) K g₁) (θ : Vec 2)
     (Dθ : B1WIndex ι h Nw m Ks → ℝ → RawJet2 1 ℂ)
     (hval : ∀ i, ∀ t ∈ Icc F.a F.b, cellValue (Dθ i) t =ᵐ[volume.restrict AVenhance.unitCube]
-      planeBlochC θ (fun y => momentWeight i.2.2.1.1 y *
+      planeBlochC θ (fun y => momentWeight i.2.2.1.val y *
         inner ℝ (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) (planeValue (F.u i.1 i.2.1 t) y)))
     (hmem : ∀ i, ∀ t ∈ Icc F.a F.b,
       MemLp (cellValue (Dθ i) t) 2 (volume.restrict AVenhance.unitCube))
@@ -510,9 +510,9 @@ theorem b1w_good_frame {K : ScalarConstants} {g₁ : ℝ}
     (q : ℝ → ComplexCellL2) (qs : ℝ → TorusHk 1 ℂ)
     (hlit : ∀ i, ∀ᵐ r ∂volume.restrict (Icc F.a F.b),
       src i r =ᵐ[volume.restrict AVenhance.unitCube] amplitudeIdLiteralSource F θ i.1 i.2.1
-        (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) i.2.2.1.1 r ∧
+        (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) i.2.2.1.val r ∧
       Fl i r =ᵐ[volume.restrict AVenhance.unitCube] amplitudeIdLiteralFlux F θ i.1 i.2.1
-        (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) i.2.2.1.1 r)
+        (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) i.2.2.1.val r)
     (hsl : ∀ i, ∀ᵐ r ∂volume.restrict (Icc F.a F.b),
       MemLp (src i r) 2 (volume.restrict AVenhance.unitCube) ∧
         ∀ j : Fin 2, MemLp (fun z => Fl i r z j) 2 (volume.restrict AVenhance.unitCube))
@@ -779,6 +779,35 @@ The ladder is `s₀ = d_max + 4`, and the tests are `C^{d_max+1}`. -/
 
 universe u v
 
+private theorem crude_stage_polynomial_bound {B Cs cR Ca' cq P S T CH c₁ : ℝ}
+    {Qs Qa M k : ℕ} (data : ℕ → ℝ) (hB : 0 ≤ B) (hCs : 0 ≤ Cs) (hcR : 0 ≤ cR)
+    (hCa' : 0 ≤ Ca') (hcq : 0 ≤ cq) (hP : 1 ≤ P) (hS : 0 ≤ S) (hT : 0 ≤ T)
+    (hTS : T ≤ CH * S) (hCH : 0 ≤ CH) (hc₁ : 0 ≤ c₁) (hdata : 0 ≤ data k) (hk : k ≤ M) :
+    (1 + b1wCrudeΘ B (Cs * P ^ Qs) cR * max 1 (Ca' * P ^ Qa) * M * c₁) ^ k * (1 + T) ^ k *
+        (2 * ((cq + Ca' * P ^ Qa) * data k) + Ca' * P ^ Qa * data k) ≤
+      3 * (cq + Ca') * (1 + B * (1 + Cs) ^ 2 * (1 + cR) * (1 + Ca') * M * c₁) ^ M *
+        (1 + CH) ^ M * P ^ ((2 * Qs + Qa) * M + Qa + M) *
+        (1 + S) ^ ((2 * Qs + Qa) * M + Qa + M) * data k := by
+  have hP0 : 0 ≤ P := zero_le_one.trans hP
+  have hCa : 0 ≤ Ca' * P ^ Qa := mul_nonneg hCa' (pow_nonneg hP0 _)
+  obtain ⟨-, hL1, hLle⟩ :=
+    crude_constants_le (M := M) hB hCs hcR hCa le_rfl hP hc₁ (Qs := Qs) (Ca' := Ca')
+  have hD : (cq + Ca' * P ^ Qa) * data k ≤ (cq + Ca') * P ^ Qa * data k := by
+    refine mul_le_mul_of_nonneg_right ?_ hdata
+    have : cq ≤ cq * P ^ Qa := le_mul_of_one_le_right hcq (one_le_pow₀ hP)
+    nlinarith
+  have hDp : Ca' * P ^ Qa * data k ≤ (cq + Ca') * P ^ Qa * data k := by
+    refine mul_le_mul_of_nonneg_right ?_ hdata
+    have : 0 ≤ cq * P ^ Qa := mul_nonneg hcq (pow_nonneg hP0 _)
+    nlinarith
+  have hpoly := crude_stage_poly (M := M) (fun j => (cq + Ca' * P ^ Qa) * data j)
+    (fun j => Ca' * P ^ Qa * data j) data hP hS hT hTS hCH hL1 hLle (by positivity) hdata
+    (mul_nonneg (by positivity) hdata) (mul_nonneg hCa hdata) hD hDp hk
+  refine hpoly.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hP (by omega)) ?_) ?_) hdata)
+  · positivity
+  · exact pow_nonneg (by linarith) _
+
 /-- **The objects of the crude pass for one frame.** -/
 theorem b1w_crude_objects (hR : CellDriftRegularityStatement) (hL : LevelZeroDataStatement.{v})
     (hSL : SameLevelTransformBoundStatement.{u, v})
@@ -826,7 +855,7 @@ theorem b1w_crude_objects (hR : CellDriftRegularityStatement) (hL : LevelZeroDat
             (cellDrift_neg F.piece.hv).1 (cellDrift_neg_bound hb) t (qs t) 0 0) ∧
         q F.b = cellConstantCLM 1 ∧
         (∀ i, ∀ t ∈ Icc F.a F.b, cellValue (Dθ i) t =ᵐ[volume.restrict AVenhance.unitCube]
-          planeBlochC θ (fun y => momentWeight i.2.2.1.1 y *
+          planeBlochC θ (fun y => momentWeight i.2.2.1.val y *
             inner ℝ (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) (planeValue (F.u i.1 i.2.1 t) y))) ∧
         (∀ i, ∀ t ∈ Icc F.a F.b,
           MemLp (cellValue (Dθ i) t) 2 (volume.restrict AVenhance.unitCube)) ∧
@@ -858,6 +887,12 @@ theorem b1w_crude_objects (hR : CellDriftRegularityStatement) (hL : LevelZeroDat
   have hcq0 : 0 ≤ cq := by rw [hcq]; positivity
   refine ⟨2 * Qs + (2 * Qs + Qa) * b1wM Nw m Ks + Qa + b1wM Nw m Ks + 1,
     (2 * Qs + Qa) * b1wM Nw m Ks + Qa + b1wM Nw m Ks, fun CH hCH => ?_⟩
+  have hCs0 := hCs.le
+  have hc₁ : 0 ≤ 2 + 2 / (Real.pi ^ 2 / 8 - Real.pi ^ 2 / 16) := by
+    have : 0 < Real.pi ^ 2 / 8 - Real.pi ^ 2 / 16 := by
+      have : 0 < Real.pi ^ 2 := by positivity
+      linarith
+    positivity
   refine ⟨3 * (B * (1 + Cs) ^ 2 * (1 + (|K.Cg| * ρ + 1))) * (cq + Ca') * b1wM Nw m Ks *
       (1 + B * (1 + Cs) ^ 2 * (1 + (|K.Cg| * ρ + 1)) * (1 + Ca') * b1wM Nw m Ks *
         (2 + 2 / (Real.pi ^ 2 / 8 - Real.pi ^ 2 / 16))) ^ b1wM Nw m Ks *
@@ -865,20 +900,8 @@ theorem b1w_crude_objects (hR : CellDriftRegularityStatement) (hL : LevelZeroDat
     3 * (cq + Ca') * (1 + B * (1 + Cs) ^ 2 * (1 + (|K.Cg| * ρ + 1)) * (1 + Ca') * b1wM Nw m Ks *
         (2 + 2 / (Real.pi ^ 2 / 8 - Real.pi ^ 2 / 16))) ^ b1wM Nw m Ks *
       (1 + CH) ^ b1wM Nw m Ks, ?_, hcq0, ?_, ?_⟩
-  · have hc₁ : 0 ≤ 2 + 2 / (Real.pi ^ 2 / 8 - Real.pi ^ 2 / 16) := by
-      have : 0 < Real.pi ^ 2 / 8 - Real.pi ^ 2 / 16 := by
-        have : 0 < Real.pi ^ 2 := by positivity
-        linarith
-      positivity
-    have := hCs.le
-    positivity
-  · have hc₁ : 0 ≤ 2 + 2 / (Real.pi ^ 2 / 8 - Real.pi ^ 2 / 16) := by
-      have : 0 < Real.pi ^ 2 / 8 - Real.pi ^ 2 / 16 := by
-        have : 0 < Real.pi ^ 2 := by positivity
-        linarith
-      positivity
-    have := hCs.le
-    positivity
+  · positivity
+  · positivity
   intro g₁ ι _ h _ _ _ _ _ _ F θ hlet hJF hθ hT hmom hmeas
   have hP : 1 ≤ peFactor F.η := one_le_peFactor F.η
   have hP0 : 0 ≤ peFactor F.η := zero_le_one.trans hP
@@ -942,6 +965,10 @@ theorem b1w_crude_objects (hR : CellDriftRegularityStatement) (hL : LevelZeroDat
     rw [cellConstantCLM_norm, norm_one, abs_of_pos hCg]
   rw [hcRe] at hpass
   obtain ⟨hstages, hpass⟩ := hpass
+  have hΘ0 : 0 ≤ b1wCrudeΘ B (Cs * peFactor F.η ^ Qs) (|K.Cg| * ρ + 1) := by
+    unfold b1wCrudeΘ
+    positivity
+  have hT0 : 0 ≤ F.b - F.a := sub_nonneg.2 F.ordered
   have hterm0 : ∀ k', 0 ≤ (1 + b1wCrudeΘ B (Cs * peFactor F.η ^ Qs) (|K.Cg| * ρ + 1) *
       max 1 (Ca' * peFactor F.η ^ Qa) * (b1wM Nw m Ks : ℝ) *
         (2 + 2 / (Real.pi ^ 2 / 8 - Real.pi ^ 2 / 16))) ^ k' * (1 + (F.b - F.a)) ^ k' *
@@ -949,23 +976,9 @@ theorem b1w_crude_objects (hR : CellDriftRegularityStatement) (hL : LevelZeroDat
         b1wDd Nw (b1wLevelMoments m Ks 0) F.π F.ϖ F.φ θ 1 k') +
         Ca' * peFactor F.η ^ Qa * b1wDd Nw (b1wLevelMoments m Ks 0) F.π F.ϖ F.φ θ 1 k') :=
     fun k' => by
-      have hT0 : 0 ≤ F.b - F.a := sub_nonneg.2 F.ordered
-      have hΘ0 : 0 ≤ b1wCrudeΘ B (Cs * peFactor F.η ^ Qs) (|K.Cg| * ρ + 1) := by
-        unfold b1wCrudeΘ
-        have := hCs.le
-        positivity
-      have hc₁ : 0 ≤ 2 + 2 / (Real.pi ^ 2 / 8 - Real.pi ^ 2 / 16) := by
-        have : 0 < Real.pi ^ 2 / 8 - Real.pi ^ 2 / 16 := by
-          have : 0 < Real.pi ^ 2 := by positivity
-          linarith
-        positivity
       have hm : 0 ≤ max 1 (Ca' * peFactor F.η ^ Qa) := le_max_of_le_left zero_le_one
       have := hbd0 k'
       positivity
-  have hΘ0 : 0 ≤ b1wCrudeΘ B (Cs * peFactor F.η ^ Qs) (|K.Cg| * ρ + 1) := by
-    unfold b1wCrudeΘ
-    have := hCs.le
-    positivity
   refine ⟨V, hb, Dθ, src, Fl, Good, q, qs, fun k =>
     b1wCrudeΘ B (Cs * peFactor F.η ^ Qs) (|K.Cg| * ρ + 1) * ∑ k' ∈ Finset.range k,
       (1 + b1wCrudeΘ B (Cs * peFactor F.η ^ Qs) (|K.Cg| * ρ + 1) *
@@ -987,55 +1000,12 @@ theorem b1w_crude_objects (hR : CellDriftRegularityStatement) (hL : LevelZeroDat
       hcq0 hP (zero_le_one.trans F.piece.hS) (sub_nonneg.2 F.ordered) hT hCH hbd0 hbdm hk
     unfold b1wCrudeΘ
     exact h
-  · -- the crude stage bounds, polynomial
-    intro k hk t ht
-    have hc₁ : 0 ≤ 2 + 2 / (Real.pi ^ 2 / 8 - Real.pi ^ 2 / 16) := by
-      have : 0 < Real.pi ^ 2 / 8 - Real.pi ^ 2 / 16 := by
-        have : 0 < Real.pi ^ 2 := by positivity
-        linarith
-      positivity
-    obtain ⟨-, hL1, hLle⟩ := crude_constants_le (M := b1wM Nw m Ks) hB0 hCs.le
-      (by positivity : (0 : ℝ) ≤ |K.Cg| * ρ + 1) hCa0 le_rfl hP hc₁ (Qs := Qs) (Ca' := Ca')
-    have hPa : 1 ≤ peFactor F.η ^ Qa := one_le_pow₀ hP
-    have hDle : (cq + Ca' * peFactor F.η ^ Qa) *
-        b1wDd Nw (b1wLevelMoments m Ks 0) F.π F.ϖ F.φ θ 1 k ≤
-        (cq + Ca') * peFactor F.η ^ Qa * b1wDd Nw (b1wLevelMoments m Ks 0) F.π F.ϖ F.φ θ 1 k := by
-      refine mul_le_mul_of_nonneg_right ?_ (hbd0 k)
-      have : cq ≤ cq * peFactor F.η ^ Qa := le_mul_of_one_le_right hcq0 hPa
-      nlinarith
-    have hDple : Ca' * peFactor F.η ^ Qa * b1wDd Nw (b1wLevelMoments m Ks 0) F.π F.ϖ F.φ θ 1 k ≤
-        (cq + Ca') * peFactor F.η ^ Qa * b1wDd Nw (b1wLevelMoments m Ks 0) F.π F.ϖ F.φ θ 1 k := by
-      refine mul_le_mul_of_nonneg_right ?_ (hbd0 k)
-      have : 0 ≤ cq * peFactor F.η ^ Qa := mul_nonneg hcq0 (pow_nonneg hP0 _)
-      nlinarith
-    have hpoly := crude_stage_poly (c := cq + Ca') (CH := CH) (M := b1wM Nw m Ks)
-      (fun k => (cq + Ca' * peFactor F.η ^ Qa) *
-        b1wDd Nw (b1wLevelMoments m Ks 0) F.π F.ϖ F.φ θ 1 k)
-      (fun k => Ca' * peFactor F.η ^ Qa * b1wDd Nw (b1wLevelMoments m Ks 0) F.π F.ϖ F.φ θ 1 k)
-      (b1wDd Nw (b1wLevelMoments m Ks 0) F.π F.ϖ F.φ θ 1) hP (zero_le_one.trans F.piece.hS)
-      (sub_nonneg.2 F.ordered) hT hCH hL1 hLle (by positivity) (hbd0 k)
-      (mul_nonneg (by positivity) (hbd0 k)) (mul_nonneg hCa0 (hbd0 k)) hDle hDple hk.le
-    have hfin : ∀ X : ℝ, X ≤ 3 * (cq + Ca') *
-        (1 + B * (1 + Cs) ^ 2 * (1 + (|K.Cg| * ρ + 1)) * (1 + Ca') * b1wM Nw m Ks *
-          (2 + 2 / (Real.pi ^ 2 / 8 - Real.pi ^ 2 / 16))) ^ b1wM Nw m Ks *
-        (1 + CH) ^ b1wM Nw m Ks * peFactor F.η ^ ((2 * Qs + Qa) * b1wM Nw m Ks + Qa) *
-        (1 + F.S) ^ ((2 * Qs + Qa) * b1wM Nw m Ks + Qa + b1wM Nw m Ks) *
-          b1wDd Nw (b1wLevelMoments m Ks 0) F.π F.ϖ F.φ θ 1 k →
-        X ≤ 3 * (cq + Ca') *
-          (1 + B * (1 + Cs) ^ 2 * (1 + (|K.Cg| * ρ + 1)) * (1 + Ca') * b1wM Nw m Ks *
-            (2 + 2 / (Real.pi ^ 2 / 8 - Real.pi ^ 2 / 16))) ^ b1wM Nw m Ks *
-          (1 + CH) ^ b1wM Nw m Ks *
-          peFactor F.η ^ ((2 * Qs + Qa) * b1wM Nw m Ks + Qa + b1wM Nw m Ks) *
-          (1 + F.S) ^ ((2 * Qs + Qa) * b1wM Nw m Ks + Qa + b1wM Nw m Ks) *
-            b1wDd Nw (b1wLevelMoments m Ks 0) F.π F.ϖ F.φ θ 1 k := by
-      intro X hX
-      refine hX.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
-        (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hP (by omega)) ?_) ?_) (hbd0 k))
-      · have := hCs.le
-        positivity
-      · exact pow_nonneg (by linarith [F.piece.hS]) _
+  · intro k hk t ht
     obtain ⟨hs, hf⟩ := hstages k hk t ht
-    exact ⟨hfin _ (hs.trans hpoly), hfin _ (hf.trans hpoly)⟩
+    have hpoly := crude_stage_polynomial_bound (cR := |K.Cg| * ρ + 1) (Qs := Qs) (Qa := Qa)
+      (b1wDd Nw (b1wLevelMoments m Ks 0) F.π F.ϖ F.φ θ 1) hB0 hCs0 (by positivity)
+      hCa'0 hcq0 hP (zero_le_one.trans F.piece.hS) hT0 hT hCH hc₁ (hbd0 k) hk.le
+    exact ⟨hs.trans hpoly, hf.trans hpoly⟩
 
 end AVRegularity.CycleWords.Assembly
 end

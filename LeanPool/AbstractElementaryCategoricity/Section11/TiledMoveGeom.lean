@@ -162,13 +162,13 @@ theorem tiled_move (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
       (∀ y ∈ Λ, ∃ w, ε w = y ∧ ∃ r, ∃ hr : r ⊂ t, ∃ x' : (X.vertex r).carrier,
         x' ∈ X.inP r ∧ ε' w = tiledMap pX pY e t (X.le (le_of_lt hr) x')) := by
   classical
-  choose τx hτx using fun x : ↥G => T.E.realize_surjective (pX.iso t x.1)
-  choose r hr z hz hzy using fun y : ↥Λ => hΛ y.1 y.2
+  choose τx hτx using fun x : ↥G => T.E.realize_surjective (pX.iso t x.val)
+  choose r hr z hz hzy using fun y : ↥Λ => hΛ y.val y.property
   choose τy hτy using fun y : ↥Λ => T.E.realize_surjective (pY.iso (r y) (z y))
   let P₀ : Finset d'.Pos :=
     (Finset.univ.biUnion fun x : ↥G => Finset.univ.image fun k =>
-        (e.vertexMap t ((τx x).pos k)).1) ∪
-    (Finset.univ.biUnion fun y : ↥Λ => Finset.univ.image fun k => ((τy y).pos k).1)
+        (e.vertexMap t ((τx x).pos k)).val) ∪
+    (Finset.univ.biUnion fun y : ↥Λ => Finset.univ.image fun k => ((τy y).pos k).val)
   obtain ⟨dz, eι, eφ, hits, hfix⟩ := TiledOrders.exists_zdata hd hμ e P₀
   let g1 : dz.Vertex t ↪o d'.Vertex t := eι.vertexMap t
   let g2 : dz.Vertex t ↪o d'.Vertex t := (eφ.vertexMap t).trans (e.vertexMap t)
@@ -181,10 +181,10 @@ theorem tiled_move (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
       DFunLike.congr_fun (e.vertexMap_initIncl t) j
     change e.vertexMap t (eφ.vertexMap t (dz.initIncl t j)) = d'.initIncl t j
     rw [h1, h2]
-  have memx : ∀ (x : ↥G) k, (e.vertexMap t ((τx x).pos k)).1 ∈ P₀ := fun x k =>
+  have memx : ∀ (x : ↥G) k, (e.vertexMap t ((τx x).pos k)).val ∈ P₀ := fun x k =>
     Finset.mem_union.mpr (Or.inl (Finset.mem_biUnion.mpr
       ⟨x, Finset.mem_univ _, Finset.mem_image.mpr ⟨k, Finset.mem_univ _, rfl⟩⟩))
-  have memy : ∀ (y : ↥Λ) k, ((τy y).pos k).1 ∈ P₀ := fun y k =>
+  have memy : ∀ (y : ↥Λ) k, ((τy y).pos k).val ∈ P₀ := fun y k =>
     Finset.mem_union.mpr (Or.inr (Finset.mem_biUnion.mpr
       ⟨y, Finset.mem_univ _, Finset.mem_image.mpr ⟨k, Finset.mem_univ _, rfl⟩⟩))
   have key_x : ∀ x : ↥G, ∃ τ' : SupportTerm T.E.lab T.E.arity (dz.Vertex t),
@@ -322,8 +322,8 @@ theorem tiled_transfer (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
       (∀ x ∈ G, tiledMap pX pY e t x ∈ Λ → x ∈ Λ'') := by
   classical
   obtain ⟨M, ε, ε', hiff, hG, hL⟩ := tiled_move hD hls0 hd hμ pX pY e hX hY t G Λ hΛ
-  choose wG hwG hwG' using fun x : ↥G => hG x.1 x.2
-  choose wL hwL r hr x' hx'P hx'eq using fun y : ↥Λ => hL y.1 y.2
+  choose wG hwG hwG' using fun x : ↥G => hG x.val x.property
+  choose wL hwL r hr x' hx'P hx'eq using fun y : ↥Λ => hL y.val y.property
   let f := tiledMap pX pY e t
   have hf : Function.Injective f := (tiledMap pX pY e t).injective
   let low : ↥Λ → (X.vertex t).carrier := fun y => X.le (le_of_lt (hr y)) (x' y)
@@ -333,7 +333,7 @@ theorem tiled_transfer (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
   · rintro _ ⟨y, rfl⟩
     exact ⟨r y, hr y, x' y, hx'P y, rfl⟩
   · intro S hS
-    let Sw : Set M.carrier := {w | ∃ x : ↥G, x.1 ∈ S ∧ w = wG x}
+    let Sw : Set M.carrier := {w | ∃ x : ↥G, x.val ∈ S ∧ w = wG x}
     let Lw : Set M.carrier := Set.range wL
     have h1 : ε '' (Sw ∪ Lw) = f '' S ∪ ↑Λ := by
       ext v
@@ -341,8 +341,8 @@ theorem tiled_transfer (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
         Set.mem_ofPred_eq, Finset.mem_coe]
       constructor
       · rintro (⟨w, ⟨x, hxS, rfl⟩, rfl⟩ | ⟨w, ⟨y, rfl⟩, rfl⟩)
-        · exact Or.inl ⟨x.1, hxS, (hwG x).symm⟩
-        · exact Or.inr (by rw [hwL y]; exact y.2)
+        · exact Or.inl ⟨x.val, hxS, (hwG x).symm⟩
+        · exact Or.inr (by rw [hwL y]; exact y.property)
       · rintro (⟨x, hxS, rfl⟩ | hv)
         · exact Or.inl ⟨wG ⟨x, hS hxS⟩, ⟨⟨x, hS hxS⟩, hxS, rfl⟩, hwG _⟩
         · exact Or.inr ⟨wL ⟨v, hv⟩, ⟨⟨v, hv⟩, rfl⟩, hwL _⟩
@@ -353,7 +353,7 @@ theorem tiled_transfer (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
         Set.mem_ofPred_eq]
       constructor
       · rintro (⟨w, ⟨x, hxS, rfl⟩, rfl⟩ | ⟨w, ⟨y, rfl⟩, rfl⟩)
-        · exact Or.inl ⟨x.1, hxS, (hwG' x).symm⟩
+        · exact Or.inl ⟨x.val, hxS, (hwG' x).symm⟩
         · exact Or.inr ⟨low y, ⟨y, rfl⟩, (hx'eq y).symm⟩
       · rintro (⟨x, hx, rfl⟩ | ⟨x, ⟨y, rfl⟩, rfl⟩)
         · exact Or.inl ⟨wG ⟨x, hS hx⟩, ⟨⟨x, hS hx⟩, hx, rfl⟩, hwG' _⟩

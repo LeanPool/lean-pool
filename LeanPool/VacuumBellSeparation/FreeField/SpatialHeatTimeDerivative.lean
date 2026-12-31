@@ -119,16 +119,16 @@ theorem spatialHeatFourierPairing_norm_le {t : ℝ} (ht : 0 ≤ t)
 
 theorem spatialHeatFourierPairing_zero_of_separated {d : ℝ} (hd : 0 < d)
     (f g : SpatialTestFunction)
-    (hsep : ∀ x y, f.1 x ≠ 0 → g.1 y ≠ 0 → d ≤ ‖x - y‖) :
+    (hsep : ∀ x y, f.val x ≠ 0 → g.val y ≠ 0 → d ≤ ‖x - y‖) :
     spatialHeatFourierPairing f g 0 = 0 := by
   simp only [spatialHeatFourierPairing, neg_zero, zero_mul, Real.exp_zero,
     Complex.ofReal_one, one_mul]
   rw [integral_spatialFourier_product]
-  have hfg : (fun x : EuclideanSpace ℝ (Fin 3) => (f.1 x : ℂ) * (g.1 x : ℂ)) = 0 := by
+  have hfg : (fun x : EuclideanSpace ℝ (Fin 3) => (f.val x : ℂ) * (g.val x : ℂ)) = 0 := by
     funext x
-    by_cases hf : f.1 x = 0
+    by_cases hf : f.val x = 0
     · simp [hf]
-    by_cases hg : g.1 x = 0
+    by_cases hg : g.val x = 0
     · simp [hg]
     have h := hsep x x hf hg
     simp only [sub_self, norm_zero] at h

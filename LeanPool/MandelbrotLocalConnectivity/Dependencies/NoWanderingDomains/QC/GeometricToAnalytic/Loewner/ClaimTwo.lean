@@ -93,8 +93,7 @@ Under the setup of the file docstring, for every `δ > 0` there is `i₀` such t
 
   `1 − δ ≤ chainPotential (closure (thickening (1/(i+1)) Ω)) E (moreauEnvelope Φ i)
       (1/(i+1)) w`. -/
-theorem chainPotential_limit_one
-    {Ω E F : Set ℂ} (hΩc : IsCompact Ω) (hΩconn : IsPreconnected Ω)
+theorem chainPotential_limit_one {Ω E F : Set ℂ} (hΩc : IsCompact Ω) (hΩconn : IsPreconnected Ω)
     (hE : IsClosed E) (hF : IsClosed F) (hEΩ : E ⊆ Ω) (hFΩ : F ⊆ Ω) (hEne : E.Nonempty)
     {ρ : ℂ → ℝ≥0∞}
     (hadm : ∀ γ : ℝ → ℂ, Continuous γ → AbsolutelyContinuousOnInterval γ 0 1 →
@@ -140,8 +139,7 @@ theorem chainPotential_limit_one
       ∑ i : Fin m, moreauEnvelope Φ (n k) (z i.castSucc) * dist (z i.castSucc) (z i.succ)
         < 1 - δ := by
     intro k
-    have hwD : w k ∈ closure (Metric.thickening (1 / (n k + 1 : ℝ)) Ω) :=
-      hΩD (n k) (hFΩ (hwF k))
+    have hwD : w k ∈ closure (Metric.thickening (1 / (n k + 1 : ℝ)) Ω) := hΩD (n k) (hFΩ (hwF k))
     have hED : (E ∩ closure (Metric.thickening (1 / (n k + 1 : ℝ)) Ω)).Nonempty :=
       ⟨x₀, hx₀E, hΩD (n k) (hEΩ hx₀E)⟩
     exact exists_positive_length_chain_of_potential_lt
@@ -152,8 +150,7 @@ theorem chainPotential_limit_one
   set L₀ : ℝ := (1 - δ) / ε with hL₀def
   have hlen : ∀ k, ∑ i : Fin (m k), dist (z k i.castSucc) (z k i.succ) ≤ L₀ := by
     intro k
-    have h1 : ε * ∑ i : Fin (m k), dist (z k i.castSucc) (z k i.succ)
-        ≤ ∑ i : Fin (m k),
+    have h1 : ε * ∑ i : Fin (m k), dist (z k i.castSucc) (z k i.succ) ≤ ∑ i : Fin (m k),
             moreauEnvelope Φ (n k) (z k i.castSucc) * dist (z k i.castSucc) (z k i.succ) := by
       rw [Finset.mul_sum]
       exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (hεn k _) dist_nonneg
@@ -172,15 +169,13 @@ theorem chainPotential_limit_one
       have h1 : Metric.infEDist (z k i.castSucc) Ω ≤ ENNReal.ofReal (1 / (n k + 1 : ℝ)) :=
         Metric.mem_cthickening_iff.mp
           (Metric.closure_thickening_subset_cthickening _ _ (hzD k i.castSucc))
-      have h2 : Metric.infDist (z k i.castSucc) Ω
-          ≤ (ENNReal.ofReal (1 / (n k + 1 : ℝ))).toReal :=
+      have h2 : Metric.infDist (z k i.castSucc) Ω ≤ (ENNReal.ofReal (1 / (n k + 1 : ℝ))).toReal :=
         ENNReal.toReal_mono ENNReal.ofReal_ne_top h1
       rwa [ENNReal.toReal_ofReal (hrpos (n k)).le] at h2
     have hq : dist (γ k t) (z k i.castSucc) ≤ dist (z k i.castSucc) (z k i.succ) := by
       have hsub : segment ℝ (z k i.castSucc) (z k i.succ) ⊆
           Metric.closedBall (z k i.castSucc) (dist (z k i.castSucc) (z k i.succ)) := by
-        refine (convex_closedBall _ _).segment_subset
-          (Metric.mem_closedBall_self dist_nonneg) ?_
+        refine (convex_closedBall _ _).segment_subset (Metric.mem_closedBall_self dist_nonneg) ?_
         exact Metric.mem_closedBall.mpr (dist_comm (z k i.succ) (z k i.castSucc)).le
       exact Metric.mem_closedBall.mp (hsub hseg)
     calc Metric.infDist (γ k t) Ω
@@ -205,8 +200,7 @@ theorem chainPotential_limit_one
     have h7 := dist_triangle (γ k t) ω (0 : ℂ)
     exact Metric.mem_closedBall.mpr (by linarith)
   -- Arzelà–Ascoli: extract a uniformly convergent subsequence.
-  obtain ⟨φ, γ₀, hφ, hγ₀lip, hconv⟩ :=
-    exists_subseq_tendstoUniformlyOn_of_lipschitzWith hγlip hbd
+  obtain ⟨φ, γ₀, hφ, hγ₀lip, hconv⟩ := exists_subseq_tendstoUniformlyOn_of_lipschitzWith hγlip hbd
   -- The extracted indices still escape to infinity.
   have hnφ : ∀ j : ℕ, j ≤ n (φ j) := fun j =>
     (hφ.le_apply).trans ((Nat.le_add_left (φ j) N₀).trans (hn (φ j)))
@@ -236,8 +230,7 @@ theorem chainPotential_limit_one
       simpa using hmesh.const_mul (2 : ℝ)
     have hle : Metric.infDist (γ₀ t) Ω ≤ 0 :=
       le_of_tendsto_of_tendsto' hinf h2 fun j => htrΩ (φ j) t ht
-    exact (hΩc.isClosed.mem_iff_infDist_zero hΩne).mpr
-      (le_antisymm hle Metric.infDist_nonneg)
+    exact (hΩc.isClosed.mem_iff_infDist_zero hΩne).mpr (le_antisymm hle Metric.infDist_nonneg)
   -- Cost transfer: against every fixed envelope, the limit curve has weighted length
   -- at most `1 - δ`.
   have hkey : ∀ i₀ : ℕ,
@@ -256,8 +249,7 @@ theorem chainPotential_limit_one
       have hw := hγweight (φ j) (moreauEnvelope Φ i₀) (i₀ : ℝ≥0)
         (moreauEnvelope_lipschitz Φ i₀) (moreauEnvelope_nonneg Φ i₀)
       refine hw.trans (ENNReal.ofReal_le_ofReal ?_)
-      have hsum : ∑ i : Fin (m (φ j)),
-            moreauEnvelope Φ i₀ (z (φ j) i.castSucc)
+      have hsum : ∑ i : Fin (m (φ j)), moreauEnvelope Φ i₀ (z (φ j) i.castSucc)
               * dist (z (φ j) i.castSucc) (z (φ j) i.succ)
           ≤ ∑ i : Fin (m (φ j)),
               moreauEnvelope Φ (n (φ j)) (z (φ j) i.castSucc)

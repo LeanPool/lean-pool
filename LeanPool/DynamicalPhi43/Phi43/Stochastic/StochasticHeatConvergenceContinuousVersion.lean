@@ -52,7 +52,7 @@ theorem regularisedNoise_massiveHeatKernel_continuous_measurable_version
     have he : (fun ω => Y ω z) = N.piecewise (fun _ => (0 : ℝ)) (fun ω => F ω z) := by
       funext ω
       by_cases hω : ω ∈ N
-      · simp only [Y, dite_eq_left hω, ContinuousMap.zero_apply, piecewise_eq_of_mem N _ _ hω]
+      · simp only [Y, dite_eq_left hω, zero_apply, piecewise_eq_of_mem N _ _ hω]
       · simp only [Y, dite_eq_right hω, ContinuousMap.coe_mk, piecewise_eq_of_notMem N _ _ hω]
     rw [he]
     exact (measurable_const (a := (0 : ℝ))).piecewise hNm hFm

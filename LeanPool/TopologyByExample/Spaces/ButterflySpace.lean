@@ -360,7 +360,7 @@ theorem toPlane_ofUpper (q : {q : ℝ × ℝ // 0 < q.2}) : toPlane (ofUpper q) 
 /-- The inclusion of the open upper half-plane is continuous. -/
 theorem continuous_ofUpper : Continuous ofUpper :=
   continuous_iff_continuousAt.2 fun q ↦
-    (continuousAt_ofPlane q.property).comp continuous_subtype_val.continuousAt
+    (continuousAt_ofPlane q.property).comp continuous_subtypeVal.continuousAt
 
 /-- Every point is on the `x`-axis or in the open upper half-plane. -/
 theorem range_axisPt_union_range_ofUpper : range axisPt ∪ range ofUpper = univ := by
@@ -588,7 +588,7 @@ theorem isPathConnected_insert_wings (x ε : ℝ) :
     · exact Or.inr fun h ↦ (fst_ne_of_mem_wings hp).ne' (by simp [h])
   let γ : Path (axisPt x) p :=
     { toFun := fun t ↦ arc x p.toPlane.1 p.toPlane.2 t
-      continuous_toFun := (continuous_arc p.snd_nonneg hab).comp continuous_subtype_val
+      continuous_toFun := (continuous_arc p.snd_nonneg hab).comp continuous_subtypeVal
       source' := arc_zero _ _ _
       target' := arc_one x p }
   exact ⟨γ, fun t ↦ arc_mem hp (unitInterval.nonneg t) (unitInterval.le_one t)⟩
@@ -680,7 +680,7 @@ theorem baireSpace : BaireSpace Butterfly := by
     · exact ⟨u, hu, lt_of_le_of_ne u.snd_nonneg (Ne.symm h)⟩
   have hU' : U ∈ comap toPlane (𝓝 v.toPlane) := nhds_of_pos hv ▸ hU.mem_nhds hvU
   obtain ⟨t, ht, hts⟩ := mem_comap.1 hU'
-  refine ⟨Subtype.val ⁻¹' interior t, isOpen_interior.preimage continuous_subtype_val,
+  refine ⟨Subtype.val ⁻¹' interior t, isOpen_interior.preimage continuous_subtypeVal,
     ⟨⟨v.toPlane, v.snd_nonneg⟩, mem_interior_iff_mem_nhds.2 ht⟩, fun p hp ↦ hts ?_⟩
   exact interior_subset (s := t) hp
 

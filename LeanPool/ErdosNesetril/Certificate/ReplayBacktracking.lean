@@ -217,7 +217,7 @@ theorem compactZeroKeys_backtrack {n : Fin 6} (m : ActiveMask n) :
   split
   · apply List.flatMap_congr
     intro p _
-    apply List.filterMap_congr
+    apply List.filterMap_congr rfl
     intro q _
     let test (s : CompactAction) : Bool :=
       let (c, d) := zeroMarkPair p q s

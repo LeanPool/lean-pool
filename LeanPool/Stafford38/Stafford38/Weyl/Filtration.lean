@@ -391,7 +391,6 @@ theorem presentedOrderedMonomial_mul_mem_bernsteinPiece :
         presentedNormalFormLinearEquiv_one k 0
       rw [hone] at hm
       have hm0 : m = 0 := by
-        symm
         simpa [MvPolynomial.coeff_one] using hm
       subst m
       simp [monomialWeight]
@@ -460,7 +459,6 @@ theorem presentedOrderedMonomial_mul_mem_orderPiece :
         presentedNormalFormLinearEquiv_one k 0
       rw [hone] at hm
       have hm0 : m = 0 := by
-        symm
         simpa [MvPolynomial.coeff_one] using hm
       subst m
       simp [monomialWeight]

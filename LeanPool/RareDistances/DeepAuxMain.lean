@@ -91,7 +91,7 @@ theorem exists_copies {C : ℕ}
     obtain ⟨hpD, hpy⟩ := mem_filter.1 hp
     exact ⟨hpD, congrArg Prod.fst hpy, congrArg Prod.snd hpy⟩
   have hPne : (D.filter fun p => (G p, bucket (a p)) = y).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro h0
     rw [h0, card_empty, mul_zero] at hcard
     exact (card_pos.2 ⟨p₀, hp₀⟩).ne' (Nat.le_zero.1 hcard)

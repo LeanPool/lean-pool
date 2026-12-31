@@ -265,20 +265,14 @@ theorem coarseBBlockNorm_le_maxDescendantBBlockNormAtScale_of_isEllipticFieldOn_
               (kappaCoarse (openCubeSet Q) a)) p) := by
             rw [bCoarse_sigmaCoarse_sigmaStarCoarse_kappaCoarse_cube_eq_cube
               (Q := Q) (a := a) hSQ hKQ hSigmaQ hdetQ]
-      _ ≤ (1 / 2 : ℝ) * vecDot p
-            (matVecMul
-              (descendantsAverageMat Q j
-                (fun R =>
+      _ ≤ (1 / 2 : ℝ) * vecDot p (matVecMul (descendantsAverageMat Q j (fun R =>
                   bCoarse (sigmaCoarse (openCubeSet R) a)
                     (sigmaStarCoarse (openCubeSet R) a)
                     (kappaCoarse (openCubeSet R) a))) p) := by
               exact
                 bCoarse_le_descendantAverage_in_loewnerOrder
                   j Q a hEll hSQ hKQ hSigmaQ hdetQ hDesc p
-      _ = (1 / 2 : ℝ) * vecDot p
-            (matVecMul
-              (descendantsAverageMat Q j
-                (fun R =>
+      _ = (1 / 2 : ℝ) * vecDot p (matVecMul (descendantsAverageMat Q j (fun R =>
                   bCoarse (sigmaCoarse (cubeSet R) a)
                     (sigmaStarCoarse (cubeSet R) a)
                     (kappaCoarse (cubeSet R) a))) p) := by

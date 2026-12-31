@@ -109,7 +109,7 @@ theorem rescaledMelon_topBlock_test_limit
     let x := fun (L : LineEnsemble) (i : Fin (m + 1)) => L i.val a
     let y := fun (L : LineEnsemble) (i : Fin (m + 1)) => L i.val b
     let w := fun (L : LineEnsemble) =>
-      (L (m + 1)).comp (⟨Subtype.val, continuous_subtype_val⟩ : C(Set.Icc a b, ℝ))
+      (L (m + 1)).comp (⟨Subtype.val, continuous_subtypeVal⟩ : C(Set.Icc a b, ℝ))
     let K := fun L => physicalTopBlockBridgeLaw hab (x L) (y L) (w L)
     let H := fun L => e L * f (interiorRestriction 0 m a b L)
     let J := fun L => e L * ∫ z, f z ∂K L

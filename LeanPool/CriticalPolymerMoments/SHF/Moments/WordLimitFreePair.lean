@@ -55,15 +55,15 @@ walkers in that pair; every other coordinate has unit mass. -/
 theorem sum_freeReplicaKernel_pairGap_test {h : ℕ} (α : CollisionPair h)
     (m : ℕ) (x : Fin h → Site) (F : Site → ℝ) :
     (∑ y ∈ Fintype.piFinset (fun i => endpoints (x i) m),
-      (∏ i, srwKernel m (y i - x i)) * F (y α.1.2 - y α.1.1)) =
-      ∑ a ∈ endpoints (x α.1.1) m, ∑ b ∈ endpoints (x α.1.2) m,
-        (srwKernel m (a - x α.1.1) * srwKernel m (b - x α.1.2)) * F (b - a) := by
+      (∏ i, srwKernel m (y i - x i)) * F (y α.val.2 - y α.val.1)) =
+      ∑ a ∈ endpoints (x α.val.1) m, ∑ b ∈ endpoints (x α.val.2) m,
+        (srwKernel m (a - x α.val.1) * srwKernel m (b - x α.val.2)) * F (b - a) := by
   classical
   let P : (Fin 2 → Site) → ℝ := fun p =>
     (∏ j, srwKernel m (p j - pairRestrict α x j)) * F (p 1 - p 0)
   have hpoint (y : Fin h → Site) :
-      (∏ i, srwKernel m (y i - x i)) * F (y α.1.2 - y α.1.1) =
-        P (pairRestrict α y) * ∏ i : Spectator α, srwKernel m (y i.1 - x i.1) := by
+      (∏ i, srwKernel m (y i - x i)) * F (y α.val.2 - y α.val.1) =
+        P (pairRestrict α y) * ∏ i : Spectator α, srwKernel m (y i.val - x i.val) := by
     rw [wordLimit_prod_pair_spectators α]
     dsimp only [P]
     simp only [Fin.prod_univ_two]
@@ -71,7 +71,7 @@ theorem sum_freeReplicaKernel_pairGap_test {h : ℕ} (α : CollisionPair h)
     ac_rfl
   simp_rw [hpoint]
   rw [wordLimit_sum_pair_spectator_coordinates α (fun i => endpoints (x i) m) P
-    (fun i z => srwKernel m (z - x i.1))]
+    (fun i z => srwKernel m (z - x i.val))]
   simp_rw [sum_srwKernel_endpoints]
   simp only [Finset.prod_const_one, mul_one]
   rw [sum_piFinset_fin_two]
@@ -95,7 +95,7 @@ potential has the same bound as conditioning on either walker first. -/
 theorem exists_freeReplicaKernel_pairGapPotential_bound_explicit :
     ∃ C : ℝ, 0 < C ∧ ∀ {h : ℕ} (α : CollisionPair h) (m n : ℕ) (x : Fin h → Site),
       (∑ y ∈ Fintype.piFinset (fun i => endpoints (x i) m),
-        (∏ i, srwKernel m (y i - x i)) * wordGapPotential n (y α.1.2 - y α.1.1)) ≤
+        (∏ i, srwKernel m (y i - x i)) * wordGapPotential n (y α.val.2 - y α.val.1)) ≤
         C * ((∑ k ∈ Finset.Icc 0 m, 1 / Real.sqrt ((k : ℝ) + 1)) / ((m : ℝ) + 1) +
           2 / Real.sqrt ((m : ℝ) + 1)) := by
   obtain ⟨C, hC, hbound⟩ := exists_wordGapPotential_smoothing_bound_explicit
@@ -104,15 +104,15 @@ theorem exists_freeReplicaKernel_pairGapPotential_bound_explicit :
   let B := C * ((∑ k ∈ Finset.Icc 0 m, 1 / Real.sqrt ((k : ℝ) + 1)) / ((m : ℝ) + 1) +
     2 / Real.sqrt ((m : ℝ) + 1))
   have hslice (a : Site) :
-      (∑ b ∈ endpoints (x α.1.2) m,
-        (srwKernel m (a - x α.1.1) * srwKernel m (b - x α.1.2)) *
-          wordGapPotential n (b - a)) ≤ srwKernel m (a - x α.1.1) * B := by
-    have hb := hbound m n (x α.1.2) a
+      (∑ b ∈ endpoints (x α.val.2) m,
+        (srwKernel m (a - x α.val.1) * srwKernel m (b - x α.val.2)) *
+          wordGapPotential n (b - a)) ≤ srwKernel m (a - x α.val.1) * B := by
+    have hb := hbound m n (x α.val.2) a
     rw [tsum_srwKernel_wordGapPotential, ← sum_srwKernel_wordGapPotential] at hb
-    have hh := mul_le_mul_of_nonneg_left hb (srwKernel_nonneg m (a - x α.1.1))
+    have hh := mul_le_mul_of_nonneg_left hb (srwKernel_nonneg m (a - x α.val.1))
     simpa only [Finset.mul_sum, mul_assoc, B] using hh
   calc
-    _ ≤ ∑ a ∈ endpoints (x α.1.1) m, srwKernel m (a - x α.1.1) * B :=
+    _ ≤ ∑ a ∈ endpoints (x α.val.1) m, srwKernel m (a - x α.val.1) * B :=
       Finset.sum_le_sum (fun a _ => hslice a)
     _ = B := by rw [← Finset.sum_mul, sum_srwKernel_endpoints, one_mul]
 

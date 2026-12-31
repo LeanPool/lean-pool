@@ -56,9 +56,9 @@ private theorem norm_triadicDilateVec_le (N : ℕ) (x : Vec d) :
 `3^N R`, so a locally uniformly elliptic field stays one under rescaling. -/
 theorem isAELocallyUniformlyElliptic_rescaleCoeffField (N : ℕ)
     (a : CoeffSpace d) :
-    IsAELocallyUniformlyElliptic (rescaleCoeffField N (⇑a.1)) := by
+    IsAELocallyUniformlyElliptic (rescaleCoeffField N (⇑a.val)) := by
   intro R hR
-  obtain ⟨lam, Lam, hlam, hle, hell⟩ := a.2 (((3 : ℝ) ^ N) * R) (by positivity)
+  obtain ⟨lam, Lam, hlam, hle, hell⟩ := a.property (((3 : ℝ) ^ N) * R) (by positivity)
   refine ⟨lam, Lam, hlam, hle, ?_⟩
   filter_upwards [(quasiMeasurePreserving_triadicDilateVec (d := d) N).tendsto_ae
     hell] with x hx hxb
@@ -102,9 +102,9 @@ theorem triadicDilateVec_mem_openCubeSet (N : ℕ) (Q : TriadicCube d)
 `x ↦ a(3^N x)` on the a.e.-quotient coefficient space. -/
 @[expose]
 def physicalScaleCoefficient (N : ℕ) (a : CoeffSpace d) : CoeffSpace d := by
-  let f : CoeffField d := rescaleCoeffField N (⇑a.1)
+  let f : CoeffField d := rescaleCoeffField N (⇑a.val)
   have hf : AEStronglyMeasurable f volume :=
-    a.1.aestronglyMeasurable.comp_quasiMeasurePreserving
+    a.val.aestronglyMeasurable.comp_quasiMeasurePreserving
       (quasiMeasurePreserving_triadicDilateVec N)
   exact ⟨AEEqFun.mk f hf,
     (isAELocallyUniformlyElliptic_rescaleCoeffField N a).congr
@@ -113,8 +113,8 @@ def physicalScaleCoefficient (N : ℕ) (a : CoeffSpace d) : CoeffSpace d := by
 /-- The quotient representative of the restored coefficient is the literal
 triadic rescaling of the original representative almost everywhere. -/
 theorem physical_scale_coeff_ae (N : ℕ) (a : CoeffSpace d) :
-    (⇑(physicalScaleCoefficient N a).1 : CoeffField d) =ᵐ[volume]
-      rescaleCoeffField N (⇑a.1) := by
+    (⇑(physicalScaleCoefficient N a).val : CoeffField d) =ᵐ[volume]
+      rescaleCoeffField N (⇑a.val) := by
   dsimp [physicalScaleCoefficient]
   exact AEEqFun.coeFn_mk _ _
 
@@ -125,17 +125,17 @@ private theorem coeffPairing_physical_scale_coeff (N : ℕ)
         coeffPairing e e' (fun y => phi (((3 : ℝ) ^ N)⁻¹ • y)) a := by
   rw [coeffPairing]
   calc
-    (∫ x, vecDot e' (matVecMul ((physicalScaleCoefficient N a).1 x) e) * phi x
+    (∫ x, vecDot e' (matVecMul ((physicalScaleCoefficient N a).val x) e) * phi x
         ∂volume) =
-        localTestObservable e e' phi (rescaleCoeffField N (⇑a.1)) := by
+        localTestObservable e e' phi (rescaleCoeffField N (⇑a.val)) := by
       unfold localTestObservable
       apply integral_congr_ae
       filter_upwards [physical_scale_coeff_ae N a] with x hx
       rw [hx]
     _ = (((3 : ℝ) ^ N) ^ d)⁻¹ *
         localTestObservable e e'
-          (fun y => phi (((3 : ℝ) ^ N)⁻¹ • y)) (⇑a.1) :=
-      localTestObservable_rescaleCoeffField_eq_const_mul N e e' phi (⇑a.1)
+          (fun y => phi (((3 : ℝ) ^ N)⁻¹ • y)) (⇑a.val) :=
+      localTestObservable_rescaleCoeffField_eq_const_mul N e e' phi (⇑a.val)
     _ = (((3 : ℝ) ^ N) ^ d)⁻¹ *
         coeffPairing e e' (fun y => phi (((3 : ℝ) ^ N)⁻¹ • y)) a := by
       rfl
@@ -186,7 +186,7 @@ the ellipticity constants the sample carries on the original cube. -/
 @[expose]
 public def physicalScaleCoefficientOn (N : ℕ) (a : CoeffSpace d)
     (Q : TriadicCube d) : CoeffOn (cubeDomain (dilateCube (-(N : ℤ)) Q)) where
-  toCoeffField := rescaleCoeffField N (⇑a.1)
+  toCoeffField := rescaleCoeffField N (⇑a.val)
   lam := (a.coeffOn (cubeDomain Q)).lam
   Lam := (a.coeffOn (cubeDomain Q)).Lam
   lam_pos := (a.coeffOn (cubeDomain Q)).lam_pos
@@ -194,9 +194,9 @@ public def physicalScaleCoefficientOn (N : ℕ) (a : CoeffSpace d)
   aeStronglyMeasurable := by
     intro i j
     have hbase : AEStronglyMeasurable
-        (fun x : Vec d => rescaleCoeffField N (⇑a.1) x i j) volume :=
+        (fun x : Vec d => rescaleCoeffField N (⇑a.val) x i j) volume :=
       (continuous_id.matrix_elem i j).comp_aestronglyMeasurable
-        (a.1.aestronglyMeasurable.comp_quasiMeasurePreserving
+        (a.val.aestronglyMeasurable.comp_quasiMeasurePreserving
           (quasiMeasurePreserving_triadicDilateVec N))
     refine hbase.restrict.congr ?_
     filter_upwards [ae_restrict_mem
@@ -206,7 +206,7 @@ public def physicalScaleCoefficientOn (N : ℕ) (a : CoeffSpace d)
   aeElliptic := by
     have hsrc : ∀ᵐ y ∂volume, y ∈ openCubeSet Q →
         IsEllipticMatrix (a.coeffOn (cubeDomain Q)).lam
-          (a.coeffOn (cubeDomain Q)).Lam ((⇑a.1 : CoeffField d) y) := by
+          (a.coeffOn (cubeDomain Q)).Lam ((⇑a.val : CoeffField d) y) := by
       have h := (a.coeffOn (cubeDomain Q)).aeElliptic
       rw [show volumeMeasureOn ((cubeDomain Q : Domain d) : Set (Vec d)) =
         volume.restrict (openCubeSet Q) from rfl] at h
@@ -254,8 +254,8 @@ theorem coarseBlock_standardCell_physical_scale_coeff
     · rfl
     · filter_upwards with x
       rw [CoeffSpace.coeffOn_toCoeffField]
-      change rescaleCoeffField N (⇑a.1) x =
-        dilateCoeffField (-(N : ℤ)) (⇑a.1) x
+      change rescaleCoeffField N (⇑a.val) x =
+        dilateCoeffField (-(N : ℤ)) (⇑a.val) x
       rw [Book.Ch04.rescaleCoeffField_eq_dilateCoeffField_neg_nat (d := d) N]
   have htarget : CoeffOn.AEEq
       ((physicalScaleCoefficient N a).coeffOn Utgt)

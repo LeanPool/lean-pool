@@ -49,7 +49,7 @@ theorem finsetSum {ι : Type*} (s : Finset ι) (f f' : ι → VectorField)
   have h := HasDerivWithinAt.fun_sum (u := s) (fun i hi => hG i hi t)
   change HasDerivWithinAt (fun r => (∑ i ∈ s, (G i).path) (projIcc 0 T hT r))
     ((∑ i ∈ s, (G' i).path) t) (Icc (0 : ℝ) T) t
-  simp only [ContinuousMap.sum_apply]
+  simp only [sum_apply]
   exact h
 
 theorem of_path_eq (hG : TimeDerivative hT G G')

@@ -274,7 +274,7 @@ theorem lintegral_sq_sub_le_of_bound {P : Measure Ω} [IsProbabilityMeasure P]
         refine ENNReal.coe_le_coe.mpr ?_
         rw [← NNReal.coe_le_coe]
         simpa [Real.norm_eq_abs] using hbound ω s hs
-      calc (‖u ω s - v ω s‖₊ : ℝ≥0∞) ^ 2 ≤ ENNReal.ofReal ε ^ 2 := pow_le_pow_left' h1 2
+      calc (‖u ω s - v ω s‖₊ : ℝ≥0∞) ^ 2 ≤ ENNReal.ofReal ε ^ 2 := pow_le_pow_left h1 2
         _ = ENNReal.ofReal (ε ^ 2) := (ENNReal.ofReal_pow hε0 2).symm
     calc ∫⁻ s in Set.Ioc (0 : ℝ) T, (‖u ω s - v ω s‖₊ : ℝ≥0∞) ^ 2 ∂volume
         ≤ ∫⁻ _s in Set.Ioc (0 : ℝ) T, ENNReal.ofReal (ε ^ 2) ∂volume :=

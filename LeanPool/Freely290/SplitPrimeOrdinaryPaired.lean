@@ -94,7 +94,7 @@ theorem splitPrimeOrdinary_orbit_transfer {p d L n : ℕ} [Fact p.Prime]
     by
     apply decide_eq_true
     intro k
-    simpa only [v, Matrix.toLin'_apply, Matrix.mulVec_mulVec] using hp' k
+    simpa only [v, Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec_mulVec] using hp' k
   have hboth := residueDivisibilityCheck_mul_of_coprime T v hc hp'' hj
   have hpp : 0 < p := (Fact.out : p.Prime).pos
   obtain ⟨y, hy⟩ :=

@@ -132,7 +132,7 @@ theorem avg_overlap {α : Type*} [MeasurableSpace α] {μ : Measure α} [SFinite
         = ENNReal.ofReal |f x - ⨍ y in B, f y ∂μ| ^ 2 := by
           rw [← ENNReal.ofReal_pow (abs_nonneg _), sq_abs]
       _ ≤ (∫⁻ y in B, (μ B)⁻¹ * ENNReal.ofReal |f x - f y| ∂μ) ^ 2 := by
-          rw [← h2]; exact pow_le_pow_left' (ENNReal.ofReal_le_ofReal h1) 2
+          rw [← h2]; exact pow_le_pow_left (ENNReal.ofReal_le_ofReal h1) 2
       _ ≤ ∫⁻ y in B, (μ B)⁻¹ * ENNReal.ofReal ((f x - f y) ^ 2) ∂μ := hJ
       _ = _ := lintegral_const_mul' _ _ (ENNReal.inv_ne_top.2 hB0)
   calc ∫⁻ x in B, ENNReal.ofReal ((f x - ⨍ y in B, f y ∂μ) ^ 2) ∂μ

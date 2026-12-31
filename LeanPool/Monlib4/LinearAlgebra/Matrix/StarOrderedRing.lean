@@ -8,7 +8,7 @@ module
 public import LeanPool.Monlib4.LinearAlgebra.InnerAut
 public import LeanPool.Monlib4.LinearAlgebra.Matrix.PiMat
 public import Mathlib.Analysis.Matrix.Order
-import LeanPool.Monlib4.LinearAlgebra.Matrix.PosEqLinearMapIsPositive
+public import LeanPool.Monlib4.LinearAlgebra.Matrix.PosEqLinearMapIsPositive
 import LeanPool.Monlib4.LinearAlgebra.MySpec
 import LeanPool.Monlib4.Preq.RCLikeLe
 
@@ -168,7 +168,7 @@ theorem _root_.Matrix.posSemidef_iff_of_isHermitian {𝕜 n : Type _} [RCLike �
 theorem _root_.Matrix.posSemidef_iff_isHermitian_and_nonneg_spectrum {𝕜 n : Type _}
     [RCLike 𝕜] [Fintype n] [DecidableEq n] {x : Matrix n n 𝕜} :
     x.PosSemidef ↔ x.IsHermitian ∧ spectrum 𝕜 (Matrix.toLin' x) ⊆ {x : 𝕜 | 0 ≤ x} := by
-  rw [Matrix.spectrum_toLin']
+  rw [Matrix.toLin'_apply', Matrix.spectrum_mulVecLin]
   exact Matrix.posSemidef_iff_isHermitian_and_spectrum_nonneg
 
 theorem _root_.Matrix.posDef_iff_of_isHermitian {𝕜 n : Type _} [RCLike 𝕜] [Fintype n]
@@ -179,7 +179,7 @@ theorem _root_.Matrix.posDef_iff_of_isHermitian {𝕜 n : Type _} [RCLike 𝕜] 
 theorem _root_.Matrix.posDef_iff_isHermitian_and_pos_spectrum {𝕜 n : Type _} [RCLike 𝕜]
     [Fintype n] [DecidableEq n] {x : Matrix n n 𝕜} :
     x.PosDef ↔ x.IsHermitian ∧ spectrum 𝕜 (Matrix.toLin' x) ⊆ {x : 𝕜 | 0 < x} := by
-  rw [Matrix.spectrum_toLin']
+  rw [Matrix.toLin'_apply', Matrix.spectrum_mulVecLin]
   constructor
   · intro h
     refine ⟨h.1, ?_⟩
@@ -206,10 +206,10 @@ theorem _root_.Matrix.posSemidef_iff_commute {𝕜 n : Type _} [RCLike 𝕜] [Fi
     spectrum 𝕜 (toLin' (aᴴ * a * (bᴴ * b))) =
         spectrum 𝕜 ((toLin' a) * toLin' (bᴴ * b) * toLin' aᴴ) := by
       rw [Module.End.mul_eq_comp, spectrum.comm]
-      simp_rw [Module.End.mul_eq_comp, ← toLin'_mul, mul_assoc]
+      simp_rw [toLin'_apply', Module.End.mul_eq_comp, ← mulVecLin_mul, mul_assoc]
     _ = spectrum 𝕜 (toLin' ((b * aᴴ)ᴴ * (b * aᴴ))) := by
-      simp_rw [conjTranspose_mul, conjTranspose_conjTranspose, Module.End.mul_eq_comp,
-        ← toLin'_mul, mul_assoc]
+      simp_rw [toLin'_apply', conjTranspose_mul, conjTranspose_conjTranspose,
+        Module.End.mul_eq_comp, ← mulVecLin_mul, mul_assoc]
   exact (posSemidef_iff_isHermitian_and_nonneg_spectrum.mp
     (posSemidef_conjTranspose_mul_self _)).2
 

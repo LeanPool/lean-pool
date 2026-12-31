@@ -955,7 +955,7 @@ theorem delay_chirp_depth (κ : LocalKernelClass) {G : RealDyadicGrid} {J : ℤ 
           (dyadicGridLeft G I.1 I.2 + dyadicGridLength G I.1))) :=
       memLp_mul_bounded_restrict hψbm hψb (hzb2 I hI)
     have hEc : ∀ c : ℝ, Measurable (fun t : ℝ => (Real.fourierChar (c * t) : ℂ)) := fun c =>
-      (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+      (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
         (continuous_const.mul continuous_id))).measurable
     have hS := separatedLocalForm_hasSum hrpos (hw I hI) hab q
       (Fa := fun y => 1 * Δ.D (I.1 + K₀) y) (Fb := fun y => ψb y * zb I y)
@@ -1095,10 +1095,10 @@ theorem delay_error_bound (κ : LocalKernelClass) {G : RealDyadicGrid} {J : ℤ 
     (fun t => (Real.fourierChar (lam * t ^ 2) : ℂ) - 1) a b (fun y => 1 * Δ.D (I.1 + K₀) y)
     (fun y => ψb y * zb I y) with hsep2
   have hEc : ∀ c : ℝ, Measurable (fun t : ℝ => (Real.fourierChar (c * t) : ℂ)) := fun c =>
-    (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+    (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       (continuous_const.mul continuous_id))).measurable
   have hEq : Measurable (fun t : ℝ => (Real.fourierChar (lam * t ^ 2) : ℂ)) :=
-    (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+    (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       (continuous_const.mul (continuous_pow 2)))).measurable
   have hsplit : ∀ I ∈ S, separatedLocalForm (dyadicGridLength G I.1) (w I)
       (fun t => (Real.fourierChar (lam * t ^ 2) : ℂ)) a b (Δ.D (I.1 + K₀))
@@ -1947,7 +1947,7 @@ theorem delayedPredictorReplacement (κ : LocalKernelClass) (Ψ : ColumnDepthFam
   congr 2
   have hr := dyadicGridLength_pos Ψ.D.grid I.1
   have hEq : Measurable (fun t : ℝ => (Real.fourierChar (lam * t ^ 2) : ℂ)) :=
-    (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+    (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       (continuous_const.mul (continuous_pow 2)))).measurable
   have hfm : Measurable fun y => (f : ℝ → ℂ) y * ψa y :=
     (Lp.stronglyMeasurable f).measurable.mul hψm

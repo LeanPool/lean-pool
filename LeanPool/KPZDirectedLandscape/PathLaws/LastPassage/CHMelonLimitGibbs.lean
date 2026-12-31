@@ -42,7 +42,7 @@ theorem melon_limit_topBlock_finite_tests
     ∫ L, φ (finiteExteriorEvaluation 0 m a b F L) *
       (∫ z, f z ∂physicalTopBlockBridgeLaw hab
         (fun i => L i.val a) (fun i => L i.val b)
-        ((L (m + 1)).comp ⟨Subtype.val, continuous_subtype_val⟩))
+        ((L (m + 1)).comp ⟨Subtype.val, continuous_subtypeVal⟩))
       ∂(P : Measure LineEnsemble) := by
   -- The finite Gibbs identity holds eventually for each exterior cylinder.
   have hfinite := padded_top_block_gibbs_tests Q hpad m hab F φ f
@@ -75,7 +75,7 @@ private def pinRight {m : ℕ} {a b : ℝ} (o : Obs m a b) (i : Fin (m + 1)) : �
   (o.1 (rowIndex m i)).2 ⟨b, le_rfl⟩
 
 private def wall {m : ℕ} {a b : ℝ} (o : Obs m a b) : C(Set.Icc a b, ℝ) :=
-  (o.2 (wallIndex m)).comp ⟨Subtype.val, continuous_subtype_val⟩
+  (o.2 (wallIndex m)).comp ⟨Subtype.val, continuous_subtypeVal⟩
 
 private theorem measurable_pins_wall {m : ℕ} {a b : ℝ} :
     Measurable (fun o : Obs m a b => ((pinLeft o, pinRight o), wall o)) := by
@@ -173,7 +173,7 @@ private theorem measurable_acceptance {m : ℕ} {a b : ℝ} (hab : a < b) :
   convert h using 1
   ext p
   simpa only [acceptance, Set.mem_ofPred_eq, Set.mem_preimage, W, T,
-    ContinuousMap.smul_apply, smul_eq_mul] using
+    smul_apply, smul_eq_mul] using
     (topBlock_physical_event_iff_unit hab (wall p.1) p.2)
 
 private noncomputable def literalKernel {m : ℕ} {a b : ℝ} (hab : a < b) :
@@ -220,7 +220,7 @@ private theorem observation_values {m : ℕ} {a b : ℝ} (L : LineEnsemble) :
     pinLeft (exteriorPathObservation 0 m a b L) = (fun i => L i.val a) ∧
     pinRight (exteriorPathObservation 0 m a b L) = (fun i => L i.val b) ∧
     wall (exteriorPathObservation 0 m a b L) =
-      (L (m + 1)).comp ⟨Subtype.val, continuous_subtype_val⟩ := by
+      (L (m + 1)).comp ⟨Subtype.val, continuous_subtypeVal⟩ := by
   exact ⟨rfl, rfl, rfl⟩
 
 private theorem physical_acceptance_pos {m : ℕ} {a b : ℝ} (hab : a < b)
@@ -266,7 +266,7 @@ private theorem physical_acceptance_pos {m : ℕ} {a b : ℝ} (hab : a < b)
   have hpre : (Prod.mk o ⁻¹' acceptance) = T ⁻¹' B := by
     ext z
     simpa only [acceptance, Set.mem_preimage, Set.mem_ofPred_eq, T, B, W, r,
-      ContinuousMap.smul_apply, smul_eq_mul] using topBlock_physical_event_iff_unit hab w z
+      smul_apply, smul_eq_mul] using topBlock_physical_event_iff_unit hab w z
   change 0 < freeKernel hab o (Prod.mk o ⁻¹' acceptance)
   -- The free-product transport identifies the physical and unit acceptance masses.
   rw [hpre, ← Measure.map_apply hT hB, freeKernel_apply,
@@ -310,7 +310,7 @@ theorem melon_limit_topBlock_gibbs
         (Prod.mk (exteriorPathObservation 0 m a b L) ⁻¹' acceptance) ∧
       K (exteriorPathObservation 0 m a b L) =
         physicalTopBlockBridgeLaw hab (fun i => L i.val a) (fun i => L i.val b)
-          ((L (m + 1)).comp ⟨Subtype.val, continuous_subtype_val⟩) := by
+          ((L (m + 1)).comp ⟨Subtype.val, continuous_subtypeVal⟩) := by
     filter_upwards [hstrict] with L hL
     have hp := physical_acceptance_pos (m := m) hab L hL
     refine ⟨hp, ?_⟩

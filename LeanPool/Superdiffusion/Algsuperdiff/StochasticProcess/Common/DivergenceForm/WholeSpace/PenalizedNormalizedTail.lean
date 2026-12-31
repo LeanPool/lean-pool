@@ -100,7 +100,7 @@ theorem mul_abs_analyticPenalizedCubeResolvent_le_localizedTail
   let c : ℝ := (mu : ℝ) / mass
   have hc : 0 < c := div_pos mu.property hmass
   let F : ScalarL2 (wholeSpaceCube d m) :=
-    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe)
+    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal)
       (fun y ↦ hf1 y)
   let z := A.penalizedCubeResolventH10 hV n mu hf hf1 m
   let z' : H10Function (wholeSpaceCube d m) := c • z
@@ -150,7 +150,7 @@ theorem mul_abs_analyticPenalizedCubeResolvent_le_localizedTail
         dsimp only [c]
         field_simp [hmu0, ne_of_gt hmass]
   have hFcoe := boundedMeasurableToScalarL2_coeFn hU
-    (hf.comp measurable_subtype_coe) (fun y ↦ hf1 y)
+    (hf.comp measurable_subtypeVal) (fun y ↦ hf1 y)
   have hFball := ae_restrict_of_ae_restrict_of_subset hball hFcoe
   have hFball' : ∀ᵐ y ∂volume,
       y ∈ euclideanBall x r → F y = f y := by

@@ -74,7 +74,7 @@ theorem linearIndependent_map_of_saturated {ι : Type*} [Finite ι] {N : Submodu
     exact Finset.sum_congr rfl fun j _ ↦ by
       rw [map_smul, ← hc' j, ← ResidueField.algebraMap_eq, algebraMap_smul]
   obtain ⟨w, hw⟩ := hker _ hv0
-  have hwN : w ∈ N := hsat w (by rw [← hw]; exact v.2)
+  have hwN : w ∈ N := hsat w (by rw [← hw]; exact v.property)
   have hvw : v = π • (⟨w, hwN⟩ : N) := Subtype.ext (by rw [hw]; rfl)
   have hrepr : ⇑(bb.repr v) = c' := by rw [hv]; exact bb.repr_sum_self c'
   have hci : c' i = π * bb.repr ⟨w, hwN⟩ i := by rw [← congrFun hrepr i, hvw, map_smul]; simp
@@ -276,7 +276,7 @@ theorem exists_submodule_map_residue {n : ℕ} (W : Submodule L L[X])
     · rw [map_sum_smul, ← hc]
       exact Finset.sum_congr rfl fun j _ ↦ by rw [hc']
     · rw [map_sum_smul]
-      exact Submodule.sum_mem _ fun j _ ↦ Submodule.smul_mem _ _ ((hmemN _).mp (bb j).2).2
+      exact Submodule.sum_mem _ fun j _ ↦ Submodule.smul_mem _ _ ((hmemN _).mp (bb j).property).2
 
 end Polynomial
 

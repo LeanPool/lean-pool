@@ -66,8 +66,8 @@ theorem tree_segments {ι : ℝ → ℂ} (hι : Isometry ι) (L : List (ℝ × �
       have he0 : e 0 = ι x.1 := by simp [e]
       have he1 : e 1 = ι x.2 := by simp [e]
       have hmemIcc : ∀ s : 𝕀, x.1 + (x.2 - x.1) * s ∈ Icc x.1 x.2 := fun s => by
-        have h0 : 0 ≤ (s : ℝ) := s.2.1
-        have h1 : (s : ℝ) ≤ 1 := s.2.2
+        have h0 : 0 ≤ (s : ℝ) := s.property.1
+        have h1 : (s : ℝ) ≤ 1 := s.property.2
         constructor <;> nlinarith
       have hrange : range e = ι '' Icc x.1 x.2 := by
         ext z
@@ -97,8 +97,8 @@ theorem tree_segments {ι : ℝ → ℂ} (hι : Isometry ι) (L : List (ℝ × �
         exact absurd (congrArg Subtype.val this) (by simp)
       have hinside : ∀ s, s ≠ 0 → s ≠ 1 → e s ∈ inner G := by
         intro s h0 h1
-        have h0' : (0 : ℝ) < s := lt_of_le_of_ne s.2.1 fun h => h0 (Subtype.ext h.symm)
-        have h1' : (s : ℝ) < 1 := lt_of_le_of_ne s.2.2 fun h => h1 (Subtype.ext h)
+        have h0' : (0 : ℝ) < s := lt_of_le_of_ne s.property.1 fun h => h0 (Subtype.ext h.symm)
+        have h1' : (s : ℝ) < 1 := lt_of_le_of_ne s.property.2 fun h => h1 (Subtype.ext h)
         refine hin ⟨_, ⟨?_, ?_⟩, rfl⟩ <;> nlinarith
       obtain ⟨a, b, hc⟩ := exists_isCut φ ⟨hec, hei⟩ hne h0G h1G hinside
       have hT := hc.isTheta J

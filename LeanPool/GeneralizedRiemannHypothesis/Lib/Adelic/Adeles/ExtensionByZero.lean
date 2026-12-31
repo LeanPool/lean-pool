@@ -26,7 +26,7 @@ variable {E : Type} [Field E] [NumberField E] (P : Finset (FinPlace E))
 
 /-- The ring homomorphism sending a finite adele to its components at the places of the finite
 set P. -/
-@[simps!] noncomputable def evalPlaces : 𝔸f E →+* LocProd P := .pi (evalAt ·.1)
+@[simps!] noncomputable def evalPlaces : 𝔸f E →+* LocProd P := .pi (evalAt ·.val)
 
 /-- Extension by zero: the additive and multiplicative map from the product of the E_w, w in P, to
 the finite adeles, with component 0 outside P. -/
@@ -41,10 +41,10 @@ noncomputable def adeleOfLocal :
     split <;> fun_prop))
 
 @[fun_prop] lemma continuous_evalPlaces : Continuous (evalPlaces P) :=
-  continuous_pi (continuous_evalAt ·.1)
+  continuous_pi (continuous_evalAt ·.val)
 
 @[simp] lemma evalPlaces_adeleOfLocal x : evalPlaces P (adeleOfLocal P x) = x :=
-  funext (dite_eq_left ·.2)
+  funext (dite_eq_left ·.property)
 
 lemma adeleOfLocal_evalPlaces x : adeleOfLocal P (evalPlaces P x) =
   idem P * x := by aesop (add simp idem_apply)

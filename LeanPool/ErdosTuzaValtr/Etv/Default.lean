@@ -10,7 +10,6 @@ public import LeanPool.ErdosTuzaValtr.Etv.Label
 public import LeanPool.ErdosTuzaValtr.Etv.Mirror
 public import LeanPool.ErdosTuzaValtr.Etv.AlphaBeta
 
-import Mathlib.Data.Finset.Attr
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.NormNum.Abs
 import Mathlib.Tactic.NormNum.DivMod

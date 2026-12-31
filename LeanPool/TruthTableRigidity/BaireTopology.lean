@@ -84,11 +84,11 @@ theorem remove_parameters {U : Set (Oracle × Oracle)} (hU : IsOpen U) (hne : U.
     TTReducible A X := by
   obtain ⟨E, hEh, hEG, hEd⟩ := mem_residual.mp h
   let K (Φ : {Φ : Oracle → Oracle // IsTTFunctional Φ}) : Set (Oracle × Oracle) :=
-    {p | A = Φ.1 (ojoin X (ojoin p.1 p.2))}
+    {p | A = Φ.val (ojoin X (ojoin p.1 p.2))}
   have hcont : Continuous fun p : Oracle × Oracle => ojoin X (ojoin p.1 p.2) :=
     continuous_ojoin.comp (continuous_const.prodMk continuous_ojoin)
   have hclosed : ∀ Φ, IsClosed (K Φ) := fun Φ =>
-    isClosed_eq continuous_const (Φ.2.continuous.comp hcont)
+    isClosed_eq continuous_const (Φ.property.continuous.comp hcont)
   have hcover : ∀ p ∈ E, p ∈ U → ∃ Φ, p ∈ K Φ := by
     intro p hpE hpU
     obtain ⟨Φ, hΦ, hp⟩ := hEh hpE hpU
@@ -97,9 +97,9 @@ theorem remove_parameters {U : Set (Oracle × Oracle)} (hU : IsOpen U) (hne : U.
     exists_open_subset_of_closed_cover hEG hEd hU hne hclosed hcover
   obtain ⟨γ, δ, hγδ⟩ := exists_box_subset hV hVne
   have hmem : (prep γ zzero, prep δ zzero) ∈ V := hγδ ⟨prep_mem γ zzero, prep_mem δ zzero⟩
-  have hEq : A = Φ.1 (ojoin X (ojoin (prep γ zzero) (prep δ zzero))) := hVK hmem
-  exact ⟨fun Z => Φ.1 (ojoin Z (ojoin (prep γ zzero) (prep δ zzero))),
-    Φ.2.comp (isTTFunctional_id.join (isTTFunctional_const
+  have hEq : A = Φ.val (ojoin X (ojoin (prep γ zzero) (prep δ zzero))) := hVK hmem
+  exact ⟨fun Z => Φ.val (ojoin Z (ojoin (prep γ zzero) (prep δ zzero))),
+    Φ.property.comp (isTTFunctional_id.join (isTTFunctional_const
       (ojoin_ttReducible (ttComputable_prep γ) (ttComputable_prep δ)))), hEq.symm⟩
 
 /-! ### Comeager sets and countable sets -/

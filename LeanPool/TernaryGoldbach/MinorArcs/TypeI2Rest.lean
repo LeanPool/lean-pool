@@ -584,8 +584,7 @@ theorem norm_restPartI2_le_caseB {α x δ Q M U V : ℝ} {a k : ℤ} {q : ℕ} (
     (hcop : IsCoprime a (q : ℤ)) (h2α : 2 * α = a / q + δ / x + k) (hqQ : (q : ℝ) ≤ Q)
     (hδ : |δ / x| * (q * Q) ≤ 1) (hU : 0 ≤ U) (hV : 0 ≤ V) (hD2 : 2 ≤ U * V)
     (hcx : 6 ≤ c₂ * x) (hD'Q : min (c₂ * x / q) (U * V) ≤ Q / 2)
-    (hMD' : min (c₂ * x / q) (U * V) ≤ M) :
-    ‖restPartI2 α x M U V q‖ ≤ bound451 x q U V := by
+    (hMD' : min (c₂ * x / q) (U * V) ≤ M) : ‖restPartI2 α x M U V q‖ ≤ bound451 x q U V := by
   have hq0 : (0 : ℝ) < q := by exact_mod_cast hq
   have hq1 : (1 : ℝ) ≤ q := by exact_mod_cast hq
   have hη := eta2'L1_pos
@@ -702,8 +701,7 @@ theorem norm_restPartI2_le_caseB {α x δ Q M U V : ℝ} {a k : ℤ} {q : ℕ} (
           ring
         rw [e]
         have : x / q * Real.log D * Real.log (D / R) ≤ x / q * Real.log D * logPlus (D / (c₂ * x /
-          q)) :=
-          mul_le_mul_of_nonneg_left hl1 (by positivity)
+          q)) := mul_le_mul_of_nonneg_left hl1 (by positivity)
         gcongr
       have hB : q * √3 * Real.log (3 * R) + (D * (Real.log D - 1) - R * (Real.log R - 1)) +
             2 * q * Real.log (D / R) + q / 2 * Real.log D * Real.log (D / R) ≤
@@ -722,16 +720,14 @@ theorem norm_restPartI2_le_caseB {α x δ Q M U V : ℝ} {a k : ℤ} {q : ℕ} (
       rw [e2]
       linarith only [hA, hB']
     · rw [hT3def, ite_eq_right hRD, Ioc_eq_empty (not_lt.2 (Int.floor_mono (not_lt.1 hRD))),
-      sum_empty,
-        add_zero]
+      sum_empty, add_zero]
       have : 0 ≤ √(2 * x / c₂) * (Real.log (3 * R₀) + 1) := by positivity
       have : 0 ≤ q * (√3 * Real.log (3 * D) + (2 + Real.log D / 2) * logPlus (D / (q / 2))) := by
         have := Real.log_nonneg (show (1 : ℝ) ≤ 3 * D by linarith)
         positivity
       positivity
   -- Step 4: the `D log D` terms: `(2√c₀/π) T2 + Bc T3 ≤ Bc D (log D - 1/2)`.
-  have hsqrt3 : (√3 : ℝ) ≤ 2 :=
-    (Real.sqrt_le_left (by norm_num : 0 ≤ (2 : ℝ))).2 (by norm_num)
+  have hsqrt3 : (√3 : ℝ) ≤ 2 := (Real.sqrt_le_left (by norm_num : 0 ≤ (2 : ℝ))).2 (by norm_num)
   have hDD := mul_nonneg hD0.le (sub_nonneg.mpr (half_le_log (hsqrt3.trans hD2)))
   have hT : 2 * √c₀ / π * T2 + Bc * T3 ≤ Bc * (D * (Real.log D - 1 / 2)) := by
     by_cases hRD : R < D
@@ -746,8 +742,7 @@ theorem norm_restPartI2_le_caseB {α x δ Q M U V : ℝ} {a k : ℤ} {q : ℕ} (
         have hT2 : 0 ≤ D' * (Real.log D' - 1 / 2) := mul_nonneg hD'0 (sub_nonneg.mpr hlR)
         have := mul_le_mul_of_nonneg_right hBc' hT2
         have e : Bc * (D' * (Real.log D' - 1 / 2)) + Bc * (D * (Real.log D - 1) - D' * (Real.log D'
-          - 1)) =
-            Bc * (D * (Real.log D - 1 / 2)) - Bc * ((D - D') / 2) := by ring
+          - 1)) = Bc * (D * (Real.log D - 1 / 2)) - Bc * ((D - D') / 2) := by ring
         have : 0 ≤ Bc * ((D - D') / 2) := mul_nonneg hBc (by linarith)
         linarith
       · rw [hT2def, ite_eq_right hP, mul_zero, zero_add]

@@ -59,7 +59,7 @@ theorem projectiveSHFCommonProcess_fdd_eq_of_subseqLimit (ϑ : ℝ)
   have hA : Measurable A := by
     apply measurable_pi_iff.mpr
     intro i
-    exact measurable_subtype_coe.comp (measurable_pi_apply (intoJ i))
+    exact measurable_subtypeVal.comp (measurable_pi_apply (intoJ i))
   have hstateLaw : μ.map R =
       (projectiveSHFFiniteRadonLaw ϑ J : Measure (J → SHFPairRadonMeasure)) := by
     change μ.map J.restrict = projectiveSHFFiniteRadonLaw ϑ J

@@ -466,7 +466,7 @@ theorem P71_right_of_isFlatEpi (hns : IsLeftNonsingular B) (h71 : P71.left B)
   refine Module.Projective.of_split ψ φ (LinearMap.ext fun y => ?_)
   obtain ⟨c, rfl⟩ := hφsurj y
   have : ψ (φ c) = T c := by
-    simp only [ψ, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [ψ, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [show (φ.quotKerEquivOfSurjective hφsurj).symm (φ c) = Submodule.Quotient.mk c by
       rw [LinearEquiv.symm_apply_eq, LinearMap.quotKerEquivOfSurjective_apply_mk]]
     rfl

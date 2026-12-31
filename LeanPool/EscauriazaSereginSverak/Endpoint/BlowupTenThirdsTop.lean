@@ -77,6 +77,6 @@ theorem blowup_eLpNorm_bound_to_time_zero
     have htop' : eLpNorm f (p : ℝ≥0∞) μ = ⊤ := eq_top_iff.mpr (le_of_not_gt hnot)
     rw [htop', ENNReal.top_rpow_of_pos ((NNReal.coe_pos.trans pos_iff_ne_zero).mpr hp)] at hnorm
     exact (not_le_of_gt hK) hnorm
-  exact ⟨hnormfin, hnorm⟩
+  exact ⟨(memLp_iff_eLpNorm_of_ne_zero (ENNReal.coe_ne_zero.mpr hp)).mpr hnormfin, hnorm⟩
 
 end ESS

@@ -197,7 +197,7 @@ theorem class_tree (π : Proc N Φ C) (hH : π.Hyp) {l : ℕ} {g ω : Φ}
         ⟨π.P ω, hp⟩ < 2 ^ (-(π.Cc * π.Dsc l g)) ∧
       ((Proc.treeOf hH l g).cen (π.Dsc l g)
           ((Proc.treeOf hH l g).leafLevel (π.Dsc l g) ⟨π.P ω, hp⟩ - 1)
-          ⟨π.P ω, hp⟩).1 =
+          ⟨π.P ω, hp⟩).val =
         dispCen hH l g ∧
       π.farX l (π.hist l g) (π.cOf l g) (π.vOf l g)
           ((Proc.treeOf hH l g).leafLevel (π.Dsc l g) ⟨π.P ω, hp⟩ - 1) (π.P ω) =
@@ -266,7 +266,7 @@ theorem class_point {π : Proc N Φ C} (hH : π.Hyp) {l : ℕ} {g ω : Φ}
           (dispQ hH l g (π.P ω)) < 2 ^ (-(π.Cc * π.Dsc l g)) ∧
       (Proc.treeOf hH l g).Heavy (π.Dsc l g) (dispJ hH l g (π.P ω)) (dispQ hH l g (π.P ω)) ∧
       ((Proc.treeOf hH l g).cen (π.Dsc l g) (dispJ hH l g (π.P ω))
-          (dispQ hH l g (π.P ω))).1 =
+          (dispQ hH l g (π.P ω))).val =
         dispCen hH l g ∧
       π.κ ≤ max |dispX hH l g (π.P ω)| |dispY hH l g (π.P ω)| ∧
       |dispX hH l g (π.P ω)| < 1 ∧ |dispY hH l g (π.P ω)| < π.A := by
@@ -276,7 +276,7 @@ theorem class_point {π : Proc N Φ C} (hH : π.Hyp) {l : ℕ} {g ω : Φ}
   have hq : dispQ hH l g (π.P ω) = ⟨π.P ω, hp⟩ := dispQ_of_mem hH hp
   obtain ⟨hlight, hcen, hfxω, hfyω⟩ := class_tree π hH hO hω hp
   rw [← hq] at hlight hcen hfxω hfyω
-  have hq1 : (dispQ hH l g (π.P ω)).1 = π.P ω := by rw [hq]
+  have hq1 : (dispQ hH l g (π.P ω)).val = π.P ω := by rw [hq]
   have hCD' : π.Dsc l g + 2 ≤ π.Cc * π.Dsc l g := by
     have : π.Cc * π.Dsc l g = (π.Cc - 1) * π.Dsc l g + π.Dsc l g := by ring
     linarith
@@ -297,7 +297,7 @@ theorem class_point {π : Proc N Φ C} (hH : π.Hyp) {l : ℕ} {g ω : Φ}
   obtain ⟨hHeavy, hmem, hnmem⟩ := (Proc.treeOf hH l g).center_not_mem_leaf (π.Dsc l g)
     (π.Cc * π.Dsc l g) hCD' (dispJ hH l g (π.P ω)) (dispQ hH l g (π.P ω)) hlev hlight'
   have hcen' : ((Proc.treeOf hH l g).cen (π.Dsc l g) (dispJ hH l g (π.P ω))
-      (dispQ hH l g (π.P ω))).1 =
+      (dispQ hH l g (π.P ω))).val =
         dispCen hH l g := hcen
   have hfXY : π.farX l (π.hist l g) (π.cOf l g) (π.vOf l g) (Proc.leafDepth hH l g - 1) (π.P g)
         = true ∧
@@ -315,10 +315,10 @@ theorem class_point {π : Proc N Φ C} (hH : π.Hyp) {l : ℕ} {g ω : Φ}
         (dispJ hH l g (π.P ω)) (π.P ω) := by
     calc _ = π.cellAt l (π.hist l g) (π.cOf l g) (π.vOf l g) (dispJ hH l g (π.P ω))
           ((Proc.treeOf hH l g).cen (π.Dsc l g) (dispJ hH l g (π.P ω))
-            (dispQ hH l g (π.P ω))).1 := by
+            (dispQ hH l g (π.P ω))).val := by
           rw [hcen']
       _ = π.cellAt l (π.hist l g) (π.cOf l g) (π.vOf l g) (dispJ hH l g (π.P ω))
-          (dispQ hH l g (π.P ω)).1 := Rectangles.Tree.mem_node.1 hmem
+          (dispQ hH l g (π.P ω)).val := Rectangles.Tree.mem_node.1 hmem
       _ = _ := by rw [hq1]
   have hcj1 : π.cellAt l (π.hist l g) (π.cOf l g) (π.vOf l g) (dispJ hH l g (π.P ω) + 1)
       (dispCen hH l g) ≠ π.cellAt l (π.hist l g) (π.cOf l g) (π.vOf l g)
@@ -328,9 +328,9 @@ theorem class_point {π : Proc N Φ C} (hH : π.Hyp) {l : ℕ} {g ω : Φ}
     apply Rectangles.Tree.mem_node.2
     change π.cellAt l (π.hist l g) (π.cOf l g) (π.vOf l g) (dispJ hH l g (π.P ω) + 1)
         ((Proc.treeOf hH l g).cen (π.Dsc l g) (dispJ hH l g (π.P ω))
-          (dispQ hH l g (π.P ω))).1 =
+          (dispQ hH l g (π.P ω))).val =
       π.cellAt l (π.hist l g) (π.cOf l g) (π.vOf l g) (dispJ hH l g (π.P ω) + 1)
-        (dispQ hH l g (π.P ω)).1
+        (dispQ hH l g (π.P ω)).val
     rw [hcen', hq1]
     exact h
   have hg0 := Proc.good_of_flag hH l g
@@ -579,7 +579,7 @@ theorem hypDisp_holds (π : Proc N Φ C) (hH : π.Hyp) {α γ : ℝ} (hγ : 0 < 
     · rw [mul_comm (1 + π.A)]
       exact mul_le_mul_of_nonneg_left hup hs0.le
   have hc0X : ((Proc.treeOf hH l g).cen (π.Dsc l g) (dispJ hH l g (π.P g))
-      (dispQ hH l g (π.P g))).1 =
+      (dispQ hH l g (π.P g))).val =
         dispCen hH l g :=
     (class_point hH hO hfarL rfl hD0 hCD hκ).2.2.2.2.1
   have hleaf4 : ∀ j, ((Fs.filter fun ω => dispJ hH l g (π.P ω) = j).image

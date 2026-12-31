@@ -68,7 +68,7 @@ theorem exists_relativeKZero_neighborhood (x : X)
       ∃ e : Iso (Restrict E.Fiber W) (Bundle.Trivial W (Fin r → ℂ)),
         ∀ w v, e.linearEquiv w v = (t ⟨w.val, v⟩).2 := by
     let := trivialTopology (X := W) (n := r)
-    let f : C(W, X) := ⟨Subtype.val, continuous_subtype_val⟩
+    let f : C(W, X) := ⟨Subtype.val, continuous_subtypeVal⟩
     let c (y : X) (hy : y ∈ t.baseSet) : E.Fiber y ≃ₗ[ℂ] (Fin r → ℂ) :=
       { toFun := fun v ↦ (t ⟨y, v⟩).2
         invFun := fun v ↦ cast (congrArg E.Fiber (t.proj_symm_apply' hy))
@@ -107,7 +107,7 @@ theorem exists_relativeKZero_neighborhood (x : X)
       have hcoord : Continuous (fun z : TotalSpace Unit (Bundle.Trivial W (Fin r → ℂ)) ↦
           (z.proj, z.snd)) := continuous_induced_dom
       have hback := t.toOpenPartialHomeomorph.continuousOn_symm.comp_continuous
-        (((continuous_subtype_val).comp hcoord.fst).prodMk hcoord.snd)
+        (((continuous_subtypeVal).comp hcoord.fst).prodMk hcoord.snd)
         (fun z ↦ t.mem_target.mpr (hW z.proj.property))
       exact hcoord.fst.prodMk (hback.congr (fun z ↦ hinv z.proj z.snd))
   -- Represent the original point class without replacing either bundle.
@@ -219,7 +219,7 @@ private theorem exists_nearIdentityHomotopy (x : X) (S : Set X) (hN : S ∈ 𝓝
     1 + ((z.1 : ℝ) : ℂ) • (A z.2 - 1)
   have hP : Continuous P :=
     continuous_const.add
-      ((Complex.continuous_ofReal.comp (continuous_subtype_val.comp continuous_fst)).smul
+      ((Complex.continuous_ofReal.comp (continuous_subtypeVal.comp continuous_fst)).smul
         ((hA.comp continuous_snd).sub continuous_const))
   let U : Set (I × S) := {z | (P z).IsInvertible}
   have hU : IsOpen U := ContinuousLinearMap.isOpen_setOfPred_isInvertible.preimage hP
@@ -237,7 +237,7 @@ private theorem exists_nearIdentityHomotopy (x : X) (S : Set X) (hN : S ∈ 𝓝
   have hTS : T ⊆ S := fun y hy ↦ (hTW hy).2
   let k : I × T → I × S := fun z ↦ (z.1, ⟨z.2.val, hTS z.2.property⟩)
   have hk : Continuous k :=
-    continuous_fst.prodMk ((continuous_subtype_val.comp continuous_snd).subtype_mk _)
+    continuous_fst.prodMk ((continuous_subtypeVal.comp continuous_snd).subtype_mk _)
   have hPk (z : I × T) : (P (k z)).IsInvertible :=
     hJV ⟨hJ (Set.mem_univ z.1), hWV (hTW z.2.property).1⟩
   let := trivialTopology (X := I × T) (n := n)
@@ -314,7 +314,7 @@ theorem relativeKZero_neighborhood_eventually_zero (x : X) (S : Set X) (hS : IsC
     have hb := RelativeTriple.sum_apply b₀.boundary
       (RelativeTriple.identity D.Fiber S) ⟨x, hxS⟩ v
     exact Eq.trans he hb.symm
-  let iS : C(S, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let iS : C(S, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let uS : Iso (Restrict c.source.Fiber S) (Bundle.Trivial S (Fin p.size → ℂ)) :=
     (u.restrict S).trans (pullbackTrivialIso iS p.size)
   let vS : Iso (Restrict c.target.Fiber S) (Bundle.Trivial S (Fin p.size → ℂ)) :=
@@ -341,7 +341,7 @@ theorem relativeKZero_neighborhood_eventually_zero (x : X) (S : Set X) (hS : IsC
     rw [hC, ← hgpoint, LinearEquiv.symm_apply_apply, LinearEquiv.apply_symm_apply]
   -- The normalized path is identity at x; compactness of I supplies one closed neighborhood.
   obtain ⟨T, hT, hTN, hTS, H, hH₀, hH₁⟩ := exists_nearIdentityHomotopy x S hN p.size C hCx
-  let iT : C(T, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let iT : C(T, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let tMap : C(I × T, T) := ⟨Prod.snd, continuous_snd⟩
   let uT : Iso (Restrict c.source.Fiber T) (Bundle.Trivial T (Fin p.size → ℂ)) :=
     (u.restrict T).trans (pullbackTrivialIso iT p.size)

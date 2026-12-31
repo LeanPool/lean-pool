@@ -52,14 +52,14 @@ theorem Proof.at_most_two_geodesics_in_each_direction
     · refine ⟨η, ?_⟩
       rw [(hFaceConclusions η u).1]
       simp [hRight]
-  by_cases hNorth : ξ.1.1 = 0
+  by_cases hNorth : ξ.val.1 = 0
   · -- A north-directed limit cannot belong to an interior gradient face.
-    have hNorthSecond : (ξ.1.2 : ℝ) = 1 := by
-      have hSum := ξ.2
-      change (ξ.1.1 : ℝ) + (ξ.1.2 : ℝ) = 1 at hSum
+    have hNorthSecond : (ξ.val.2 : ℝ) = 1 := by
+      have hSum := ξ.property
+      change (ξ.val.1 : ℝ) + (ξ.val.2 : ℝ) = 1 at hSum
       rw [hNorth] at hSum
       simpa using hSum
-    have hNorthPoint : quadrantInclusion ξ.1 = (0, 1) := by
+    have hNorthPoint : quadrantInclusion ξ.val = (0, 1) := by
       ext <;> simp [quadrantInclusion, hNorth, hNorthSecond]
     have hNoNorthFace (η : Direction) (π : ℕ → Lattice)
         (hπ : π ∈ faceDirectedGeodesics ω g η u)
@@ -71,22 +71,22 @@ theorem Proof.at_most_two_geodesics_in_each_direction
       have hImage := hπ.2 _ hCluster
       rcases hImage with ⟨q, hq, hqLimit⟩
       rcases hq with ⟨ζ, hζ, hζq⟩
-      have hζLimit : quadrantInclusion ζ.1 = ((0 : ℝ), 1) := by
+      have hζLimit : quadrantInclusion ζ.val = ((0 : ℝ), 1) := by
         calc
-          quadrantInclusion ζ.1 = quadrantInclusion q :=
+          quadrantInclusion ζ.val = quadrantInclusion q :=
             congrArg quadrantInclusion hζq
           _ = ((0 : ℝ), 1) := hqLimit
-      have hζFirst : ζ.1.1 = 0 := by
+      have hζFirst : ζ.val.1 = 0 := by
         have h := congrArg Prod.fst hζLimit
-        change (ζ.1.1 : ℝ) = 0 at h
+        change (ζ.val.1 : ℝ) = 0 at h
         exact_mod_cast h
-      exact (not_le_of_gt ζ.2.1) (le_of_eq hζFirst)
+      exact (not_le_of_gt ζ.property.1) (le_of_eq hζFirst)
     have hOneOrTwo :
         HasAtMostTwo (directionDirectedGeodesics ω ξ u) := by
       refine ⟨axisRay u false, axisRay u true, ?_⟩
       intro π hπ
       change π ∈ 𝒢[ω,u] ∧
-        Tendsto (normalizedRay π) atTop (𝓝 (quadrantInclusion ξ.1)) at hπ
+        Tendsto (normalizedRay π) atTop (𝓝 (quadrantInclusion ξ.val)) at hπ
       rcases hπ with ⟨hOrdinary, hLimit⟩
       rw [hNorthPoint] at hLimit
       have hOrdinaryCases := hExhaustion u
@@ -96,14 +96,14 @@ theorem Proof.at_most_two_geodesics_in_each_direction
       · obtain ⟨η, hFace⟩ := hFaceOfExtremal π hExtremal
         exact (hNoNorthFace η π hFace hLimit).elim
     exact hOneOrTwo
-  · by_cases hEast : ξ.1.2 = 0
+  · by_cases hEast : ξ.val.2 = 0
     · -- An east-directed limit cannot belong to an interior gradient face.
-      have hEastFirst : (ξ.1.1 : ℝ) = 1 := by
-        have hSum := ξ.2
-        change (ξ.1.1 : ℝ) + (ξ.1.2 : ℝ) = 1 at hSum
+      have hEastFirst : (ξ.val.1 : ℝ) = 1 := by
+        have hSum := ξ.property
+        change (ξ.val.1 : ℝ) + (ξ.val.2 : ℝ) = 1 at hSum
         rw [hEast] at hSum
         simpa using hSum
-      have hEastPoint : quadrantInclusion ξ.1 = (1, 0) := by
+      have hEastPoint : quadrantInclusion ξ.val = (1, 0) := by
         ext <;> simp [quadrantInclusion, hEast, hEastFirst]
       have hNoEastFace (η : Direction) (π : ℕ → Lattice)
           (hπ : π ∈ faceDirectedGeodesics ω g η u)
@@ -115,22 +115,22 @@ theorem Proof.at_most_two_geodesics_in_each_direction
         have hImage := hπ.2 _ hCluster
         rcases hImage with ⟨q, hq, hqLimit⟩
         rcases hq with ⟨ζ, hζ, hζq⟩
-        have hζLimit : quadrantInclusion ζ.1 = ((1 : ℝ), 0) := by
+        have hζLimit : quadrantInclusion ζ.val = ((1 : ℝ), 0) := by
           calc
-            quadrantInclusion ζ.1 = quadrantInclusion q :=
+            quadrantInclusion ζ.val = quadrantInclusion q :=
               congrArg quadrantInclusion hζq
             _ = ((1 : ℝ), 0) := hqLimit
-        have hζSecond : ζ.1.2 = 0 := by
+        have hζSecond : ζ.val.2 = 0 := by
           have h := congrArg Prod.snd hζLimit
-          change (ζ.1.2 : ℝ) = 0 at h
+          change (ζ.val.2 : ℝ) = 0 at h
           exact_mod_cast h
-        exact (not_le_of_gt ζ.2.2.1) (le_of_eq hζSecond)
+        exact (not_le_of_gt ζ.property.2.1) (le_of_eq hζSecond)
       have hOneOrTwo :
           HasAtMostTwo (directionDirectedGeodesics ω ξ u) := by
         refine ⟨axisRay u false, axisRay u true, ?_⟩
         intro π hπ
         change π ∈ 𝒢[ω,u] ∧
-          Tendsto (normalizedRay π) atTop (𝓝 (quadrantInclusion ξ.1)) at hπ
+          Tendsto (normalizedRay π) atTop (𝓝 (quadrantInclusion ξ.val)) at hπ
         rcases hπ with ⟨hOrdinary, hLimit⟩
         rw [hEastPoint] at hLimit
         have hOrdinaryCases := hExhaustion u
@@ -141,15 +141,15 @@ theorem Proof.at_most_two_geodesics_in_each_direction
           exact (hNoEastFace η π hFace hLimit).elim
       exact hOneOrTwo
     · -- An interior limit is a direction in its own gradient face.
-      have hFirstPositive : 0 < ξ.1.1 := by
+      have hFirstPositive : 0 < ξ.val.1 := by
         apply lt_of_le_of_ne zero_le
         intro hzero
         exact hNorth hzero.symm
-      have hSecondPositive : 0 < ξ.1.2 := by
+      have hSecondPositive : 0 < ξ.val.2 := by
         apply lt_of_le_of_ne zero_le
         intro hzero
         exact hEast hzero.symm
-      let ξI : Direction := ⟨ξ.1, ⟨hFirstPositive, hSecondPositive, ξ.2⟩⟩
+      let ξI : Direction := ⟨ξ.val, ⟨hFirstPositive, hSecondPositive, ξ.property⟩⟩
       have hOwnFace : ξI ∈ 𝒰[g, ξI] := by
         change shapeGradient g ξI = shapeGradient g ξI
         rfl
@@ -159,7 +159,7 @@ theorem Proof.at_most_two_geodesics_in_each_direction
           (hπ : π ∈ directionDirectedGeodesics ω ξ u) :
           π ∈ faceDirectedGeodesics ω g ξI u := by
         change π ∈ 𝒢[ω,u] ∧
-          Tendsto (normalizedRay π) atTop (𝓝 (quadrantInclusion ξ.1)) at hπ
+          Tendsto (normalizedRay π) atTop (𝓝 (quadrantInclusion ξ.val)) at hπ
         rcases hπ with ⟨hOrdinary, hLimit⟩
         refine ⟨hOrdinary, ?_⟩
         intro η hCluster
@@ -167,12 +167,12 @@ theorem Proof.at_most_two_geodesics_in_each_direction
           MapClusterPt.exists_seq_tendsto hCluster
         have hConvergesToDirection :
             Tendsto (normalizedRay π ∘ φ) atTop
-              (𝓝 (quadrantInclusion ξI.1)) := by
+              (𝓝 (quadrantInclusion ξI.val)) := by
           simpa only [ξI] using hLimit.comp hφTop
-        have hUnique : η = quadrantInclusion ξI.1 :=
+        have hUnique : η = quadrantInclusion ξI.val :=
           tendsto_nhds_unique hConverges hConvergesToDirection
         rw [hUnique]
-        exact ⟨ξI.1, ⟨ξI, hOwnFace, rfl⟩, rfl⟩
+        exact ⟨ξI.val, ⟨ξI, hOwnFace, rfl⟩, rfl⟩
       refine ⟨π₁, π₂, ?_⟩
       intro π hπ
       exact hFaceSubset (hDirectedIncluded π hπ)

@@ -40,7 +40,7 @@ private theorem separate (j k : F) (i : Fin (P.n j)) (l : Fin (P.n k)) (r s t w 
 private theorem pieces (r : I) (hr : (r : ℝ) < 1) :
     (∃ t : I, (t : ℝ) < 1 ∧ inn t = r) ∨ ∃ t : I, (t : ℝ) < 1 ∧ out t = r := by
   rcases halves r with ⟨t, rfl⟩|⟨t, rfl⟩
-  · rcases t.2.2.lt_or_eq with h|h
+  · rcases t.property.2.lt_or_eq with h|h
     · exact .inl ⟨t, h, rfl⟩
     have e : t = 1 := Subtype.ext h
     exact .inr ⟨0, zero_lt_one, by rw [e, join_radius]⟩

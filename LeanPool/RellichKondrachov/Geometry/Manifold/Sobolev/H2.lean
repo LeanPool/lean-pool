@@ -121,121 +121,121 @@ noncomputable def localizeToC2c (i : d.ι) :
     ↥(C2 (E := E) (H := H) (M := M) (I := I)) →ₗ[ℝ]
       ↥(RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.C2c (E := E)) where
   toFun f :=
-    ⟨localize (d := d) f.1 i, localize_mem_C2c (d := d) (I := I) (f := f.1) f.2 i⟩
+    ⟨localize (d := d) f.val i, localize_mem_C2c (d := d) (I := I) (f := f.val) f.property i⟩
   map_add' f g := by
     ext y
     by_cases hy : y ∈ (extChartAt I (d.center i)).target
     · have hfg :
-          localize (d := d) (f.1 + g.1) i y =
+          localize (d := d) (f.val + g.val) i y =
             d.ρ i ((extChartAt I (d.center i)).symm y) *
-              (f.1 + g.1) ((extChartAt I (d.center i)).symm y) := by
+              (f.val + g.val) ((extChartAt I (d.center i)).symm y) := by
         simpa [FiniteChartData.localize] using
           (Set.indicator_of_mem (s := (extChartAt I (d.center i)).target) (a := y)
             (f := fun y =>
               d.ρ i ((extChartAt I (d.center i)).symm y) *
-                (f.1 + g.1) ((extChartAt I (d.center i)).symm y)) hy)
+                (f.val + g.val) ((extChartAt I (d.center i)).symm y)) hy)
       have hf :
-          localize (d := d) f.1 i y =
+          localize (d := d) f.val i y =
             d.ρ i ((extChartAt I (d.center i)).symm y) *
-              f.1 ((extChartAt I (d.center i)).symm y) := by
+              f.val ((extChartAt I (d.center i)).symm y) := by
         simpa [FiniteChartData.localize] using
           (Set.indicator_of_mem
             (s := (extChartAt I (d.center i)).target) (a := y)
             (f := fun y =>
               d.ρ i ((extChartAt I (d.center i)).symm y) *
-                f.1 ((extChartAt I (d.center i)).symm y))
+                f.val ((extChartAt I (d.center i)).symm y))
             hy)
       have hg :
-          localize (d := d) g.1 i y =
+          localize (d := d) g.val i y =
             d.ρ i ((extChartAt I (d.center i)).symm y) *
-              g.1 ((extChartAt I (d.center i)).symm y) := by
+              g.val ((extChartAt I (d.center i)).symm y) := by
         simpa [FiniteChartData.localize] using
           (Set.indicator_of_mem
             (s := (extChartAt I (d.center i)).target) (a := y)
             (f := fun y =>
               d.ρ i ((extChartAt I (d.center i)).symm y) *
-                g.1 ((extChartAt I (d.center i)).symm y))
+                g.val ((extChartAt I (d.center i)).symm y))
             hy)
       simp [hfg, hf, hg, mul_add]
-    · have hfg : localize (d := d) (f.1 + g.1) i y = 0 := by
+    · have hfg : localize (d := d) (f.val + g.val) i y = 0 := by
         simpa [FiniteChartData.localize] using
           (Set.indicator_of_notMem
             (s := (extChartAt I (d.center i)).target) (a := y)
             (f := fun y =>
               d.ρ i ((extChartAt I (d.center i)).symm y) *
-                (f.1 + g.1)
+                (f.val + g.val)
                   ((extChartAt I (d.center i)).symm y))
             hy)
-      have hf : localize (d := d) f.1 i y = 0 := by
+      have hf : localize (d := d) f.val i y = 0 := by
         simpa [FiniteChartData.localize] using
           (Set.indicator_of_notMem
             (s := (extChartAt I (d.center i)).target) (a := y)
             (f := fun y =>
               d.ρ i ((extChartAt I (d.center i)).symm y) *
-                f.1 ((extChartAt I (d.center i)).symm y))
+                f.val ((extChartAt I (d.center i)).symm y))
             hy)
-      have hg : localize (d := d) g.1 i y = 0 := by
+      have hg : localize (d := d) g.val i y = 0 := by
         simpa [FiniteChartData.localize] using
           (Set.indicator_of_notMem
             (s := (extChartAt I (d.center i)).target) (a := y)
             (f := fun y =>
               d.ρ i ((extChartAt I (d.center i)).symm y) *
-                g.1 ((extChartAt I (d.center i)).symm y))
+                g.val ((extChartAt I (d.center i)).symm y))
             hy)
       simp [hfg, hf, hg]
   map_smul' c f := by
     ext y
     by_cases hy : y ∈ (extChartAt I (d.center i)).target
     · have hcf :
-          localize (d := d) (c • f.1) i y =
+          localize (d := d) (c • f.val) i y =
             d.ρ i ((extChartAt I (d.center i)).symm y) *
-              (c • f.1)
+              (c • f.val)
                 ((extChartAt I (d.center i)).symm y) := by
         simpa [FiniteChartData.localize] using
           (Set.indicator_of_mem
             (s := (extChartAt I (d.center i)).target) (a := y)
             (f := fun y =>
               d.ρ i ((extChartAt I (d.center i)).symm y) *
-                (c • f.1)
+                (c • f.val)
                   ((extChartAt I (d.center i)).symm y))
             hy)
       have hf :
-          localize (d := d) f.1 i y =
+          localize (d := d) f.val i y =
             d.ρ i ((extChartAt I (d.center i)).symm y) *
-              f.1 ((extChartAt I (d.center i)).symm y) := by
+              f.val ((extChartAt I (d.center i)).symm y) := by
         simpa [FiniteChartData.localize] using
           (Set.indicator_of_mem
             (s := (extChartAt I (d.center i)).target) (a := y)
             (f := fun y =>
               d.ρ i ((extChartAt I (d.center i)).symm y) *
-                f.1 ((extChartAt I (d.center i)).symm y))
+                f.val ((extChartAt I (d.center i)).symm y))
             hy)
       have key :
           d.ρ i ((extChartAt I (d.center i)).symm y) *
-              (c • f.1) ((extChartAt I (d.center i)).symm y) =
+              (c • f.val) ((extChartAt I (d.center i)).symm y) =
             c * (d.ρ i ((extChartAt I (d.center i)).symm y) *
-              f.1 ((extChartAt I (d.center i)).symm y)) := by
+              f.val ((extChartAt I (d.center i)).symm y)) := by
         simp only [Pi.smul_apply, smul_eq_mul]
         ring
       simp only [SetLike.val_smul, RingHom.id_apply,
         Pi.smul_apply, smul_eq_mul, hcf, hf]
       simpa only [smul_eq_mul, Pi.smul_apply] using key
-    · have hcf : localize (d := d) (c • f.1) i y = 0 := by
+    · have hcf : localize (d := d) (c • f.val) i y = 0 := by
         simpa [FiniteChartData.localize] using
           (Set.indicator_of_notMem
             (s := (extChartAt I (d.center i)).target) (a := y)
             (f := fun y =>
               d.ρ i ((extChartAt I (d.center i)).symm y) *
-                (c • f.1)
+                (c • f.val)
                   ((extChartAt I (d.center i)).symm y))
             hy)
-      have hf : localize (d := d) f.1 i y = 0 := by
+      have hf : localize (d := d) f.val i y = 0 := by
         simpa [FiniteChartData.localize] using
           (Set.indicator_of_notMem
             (s := (extChartAt I (d.center i)).target) (a := y)
             (f := fun y =>
               d.ρ i ((extChartAt I (d.center i)).symm y) *
-                f.1 ((extChartAt I (d.center i)).symm y))
+                f.val ((extChartAt I (d.center i)).symm y))
             hy)
       simp [hcf, hf]
 

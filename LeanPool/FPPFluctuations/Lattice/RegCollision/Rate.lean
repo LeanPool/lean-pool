@@ -48,7 +48,7 @@ height endpoints. The root equation and the vertical Lipschitz bound suffice. -/
 theorem regCollision_exists_height_card_le (μ : PtNorm 1) :
     ∃ B : ℝ, 0 < B ∧ ∀ {η : ℝ}, 0 ≤ η → ∀ {n : ℕ}, 1 ≤ n → ∀ t : ℝ, ∀ i : ℤ,
       ((regHeights μ η n t i).card : ℝ) ≤ B * (n : ℝ) ^ η * scaleR μ n t ^ 2 := by
-  let A := μ.1 (pt2 0 1)
+  let A := μ.val (pt2 0 1)
   let K := A + 1
   have hA : 0 ≤ A := apply_nonneg _ _
   have hK : 0 < K := by dsimp [K]; positivity

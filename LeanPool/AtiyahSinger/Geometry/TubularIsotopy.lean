@@ -78,6 +78,12 @@ theorem exists_openIsotopy (T₀ T₁ : TubularNeighborhood f hf) :
     exists_normalized_tubeTransition f hf T₀ T₁
   let m := smoothRiemannianMetric (EB := E) G V
   let : RiemannianBundle V := ⟨m.toRiemannianMetric⟩
+  let metric := m.toRiemannianMetric
+  let (x : M) : NormedAddCommGroup (V x) :=
+    (metric.toCore x).toNormedAddCommGroupOfTopology (metric.continuousAt x)
+      (metric.isVonNBounded x)
+  let (x : M) : InnerProductSpace ℝ (V x) :=
+    .ofCoreOfTopology (metric.toCore x) (metric.continuousAt x) (metric.isVonNBounded x)
   let : IsContinuousRiemannianBundle G V :=
     ⟨⟨m.inner, m.contMDiff.continuous, fun _ _ _ ↦ rfl⟩⟩
   let : IsContMDiffRiemannianBundle 𝓘(ℝ, E) ∞ G V :=
@@ -88,17 +94,14 @@ theorem exists_openIsotopy (T₀ T₁ : TubularNeighborhood f hf) :
   have hq : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ, G)) 𝓘(ℝ) ∞ q := by
     have hi : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ, G)) 𝓘(ℝ) ∞
         (fun z : NB ↦ inner ℝ z.snd z.snd) := contMDiff_id.inner_bundle contMDiff_id
-    exact hi.mul (((ε.contMDiff.comp (contMDiff_proj V)).pow 2).inv₀
-      (fun z ↦ pow_ne_zero 2 (hεpos z.proj).ne'))
+    exact hi.div₀ ((ε.contMDiff.comp (contMDiff_proj V)).pow 2)
+      (fun z ↦ pow_ne_zero 2 (hεpos z.proj).ne')
   have hqnonneg (z : NB) : 0 ≤ q z := div_nonneg real_inner_self_nonneg (sq_nonneg _)
   have hquad (a : ℝ) (z : NB) : q ⟨z.proj, a • z.snd⟩ = a ^ 2 * q z := by
     simp only [q, real_inner_smul_left, real_inner_smul_right]
     ring
-  have hqsub (z : NB) (hz : q z < 1) : z ∈ e.source := by
-    apply hεsub z.proj z.snd
-    have h := (div_lt_one (sq_pos_of_pos (hεpos z.proj))).mp hz
-    rw [real_inner_self_eq_norm_sq] at h
-    exact (sq_lt_sq₀ (norm_nonneg z.snd) (hεpos z.proj).le).mp h
+  have hqsub (z : NB) (hz : q z < 1) : z ∈ e.source :=
+    hεsub z.proj z.snd (norm_lt_radius_of_inner_div_lt_one z.snd (hεpos z.proj) hz)
   -- The common topological construction keeps the actual overlap and both tube maps.
   have hTopen (T : TubularNeighborhood f hf) : IsOpenEmbedding (T.totalMap f hf) :=
     T.target.isOpen.isOpenEmbedding_subtypeVal.comp T.diffeomorph.toHomeomorph.isOpenEmbedding

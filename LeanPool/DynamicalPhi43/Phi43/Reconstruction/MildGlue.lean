@@ -58,10 +58,10 @@ theorem mild_of_pointwise {c : ℝ} {f : SpaceTime → ℝ} (hf : IsSmoothOnSpac
   have h1 := hpot t ht x
   have h2 := hP x
   rw [hdecomp, duhamel_sub hFc hNc]
-  simp only [ContinuousMap.add_apply, ContinuousMap.sub_apply]
+  simp only [add_apply, sub_apply]
   have h3 : heatOp t ws (torusProj x) + heatOp t (u₀ - ws) (torusProj x) =
       heatOp t u₀ (torusProj x) := by
-    rw [← ContinuousMap.add_apply, ← heatOp_add]; simp
+    rw [← add_apply, ← heatOp_add]; simp
   rw [h2]
   linarith
 

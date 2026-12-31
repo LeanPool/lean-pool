@@ -143,29 +143,29 @@ theorem faceCount_add_two_mul_le_natCard_pos (hX : PolytopeSet X) {F : Set E} (h
     have := Set.ncard_le_ncard hsub hWfin
     omega
   have hseg : ∀ u : Wo, IsEdge X u (nxt u) := fun u ↦
-    (hnxt u u.2.1.1 u.2.1.2 u.2.2).1
+    (hnxt u u.property.1.1 u.property.1.2 u.property.2).1
   have hpos_seg : ∀ u : Wo, ∀ x ∈ segment ℝ (u : E) (nxt u), 0 < g x := fun u x hx ↦
-    (convex_halfSpace_gt g.isLinear 0).segment_subset (show 0 < g u from u.2.1.2)
-      (hnxt u u.2.1.1 u.2.1.2 u.2.2).2.1 hx
+    (convex_halfSpace_gt g.isLinear 0).segment_subset (show 0 < g u from u.property.1.2)
+      (hnxt u u.property.1.1 u.property.1.2 u.property.2).2.1 hx
   -- the three families of positive faces
   let f₁ : {K : Face F // (K : Set E).Nonempty} →
       {K : Face X // (K : Set E).Nonempty ∧ ∀ x ∈ (K : Set E), 0 < g x} := fun K ↦
-    ⟨Face.ofFace ⟨F, hF⟩ K.1, K.2, fun x hx ↦ hFg x (K.1.isFaceOf.isExtreme.1 hx)⟩
+    ⟨Face.ofFace ⟨F, hF⟩ K.val, K.property, fun x hx ↦ hFg x (K.val.isFaceOf.isExtreme.subset hx)⟩
   let f₂ : Wo → {K : Face X // (K : Set E).Nonempty ∧ ∀ x ∈ (K : Set E), 0 < g x} := fun u ↦
-    ⟨⟨{(u : E)}, convex_singleton _, isExtreme_singleton.2 u.2.1.1⟩, singleton_nonempty _,
-      fun x hx ↦ by rw [mem_singleton_iff.1 hx]; exact u.2.1.2⟩
+    ⟨⟨{(u : E)}, convex_singleton _, isExtreme_singleton.2 u.property.1.1⟩, singleton_nonempty _,
+      fun x hx ↦ by rw [mem_singleton_iff.1 hx]; exact u.property.1.2⟩
   let f₃ : Wo → {K : Face X // (K : Set E).Nonempty ∧ ∀ x ∈ (K : Set E), 0 < g x} := fun u ↦
     ⟨⟨segment ℝ (u : E) (nxt u), (isEdge_iff_isFaceOf_segment.1 (hseg u)).2⟩,
       ⟨u, left_mem_segment ℝ _ _⟩, hpos_seg u⟩
   have hinj : Function.Injective (Sum.elim (Sum.elim f₁ f₂) f₃) := by
     -- a face of `F` is neither the vertex nor the edge of a positive vertex outside `F`
     have hKv : ∀ (K : {K : Face F // (K : Set E).Nonempty}) (u : Wo),
-        (K.1 : Set E) = {(u : E)} → False := fun K u e ↦
-      u.2.2 (K.1.isFaceOf.isExtreme.1 (show (u : E) ∈ (K.1 : Set E) by
+        (K.val : Set E) = {(u : E)} → False := fun K u e ↦
+      u.property.2 (K.val.isFaceOf.isExtreme.subset (show (u : E) ∈ (K.val : Set E) by
         rw [e]; exact mem_singleton _))
     have hKs : ∀ (K : {K : Face F // (K : Set E).Nonempty}) (u : Wo),
-        (K.1 : Set E) = segment ℝ (u : E) (nxt u) → False := fun K u e ↦
-      u.2.2 (K.1.isFaceOf.isExtreme.1 (show (u : E) ∈ (K.1 : Set E) by
+        (K.val : Set E) = segment ℝ (u : E) (nxt u) → False := fun K u e ↦
+      u.property.2 (K.val.isFaceOf.isExtreme.subset (show (u : E) ∈ (K.val : Set E) by
         rw [e]; exact left_mem_segment ℝ _ _))
     have hne : ∀ u : Wo, (u : E) ≠ nxt u := fun u ↦ (isEdge_iff_isFaceOf_segment.1 (hseg u)).1
     -- a vertex is not an edge, since the endpoints of an edge are distinct
@@ -181,13 +181,13 @@ theorem faceCount_add_two_mul_le_natCard_pos (hX : PolytopeSet X) {F : Set E} (h
       rw [extremePoints_segment, extremePoints_segment] at h4
       rcases Set.pair_eq_pair_iff.1 h4 with ⟨h5, -⟩ | ⟨h5, h6⟩
       · exact Subtype.ext h5
-      · have a1 := (hnxt u u.2.1.1 u.2.1.2 u.2.2).2.2
-        have a2 := (hnxt u' u'.2.1.1 u'.2.1.2 u'.2.2).2.2
+      · have a1 := (hnxt u u.property.1.1 u.property.1.2 u.property.2).2.2
+        have a2 := (hnxt u' u'.property.1.1 u'.property.1.2 u'.property.2).2.2
         rw [h6, h5] at a1
         omega
     rintro ((K | u) | v) ((K' | u') | v') h <;>
-      have h' := congrArg (fun z ↦ ((z.1 : Face X) : Set E)) h
-    · have e : (K.1 : Set E) = K'.1 := h'
+      have h' := congrArg (fun z ↦ ((z.val : Face X) : Set E)) h
+    · have e : (K.val : Set E) = K'.val := h'
       rw [Subtype.ext (SetLike.coe_injective e)]
     · exact (hKv K u' h').elim
     · exact (hKs K v' h').elim
@@ -299,10 +299,10 @@ theorem exists_section_facet_bound (hP : PolytopeSet P) (hc : CentralAt 0 P)
         4 * (Set.extremePoints ℝ F).ncard ≤ faceCount P := by
   classical
   obtain ⟨x₀, hx₀⟩ := hFne
-  have hPne : P.Nonempty := ⟨x₀, hF.isExtreme.1 hx₀⟩
+  have hPne : P.Nonempty := ⟨x₀, hF.isExtreme.subset hx₀⟩
   have h0F : (0 : E) ∉ F := fun h ↦ hFP (hc.eq_of_zero_mem hF h)
   have hP0 : P ≠ {0} := fun h ↦ h0F (by
-    have : x₀ = 0 := by simpa [h] using hF.isExtreme.1 hx₀
+    have : x₀ = 0 := by simpa [h] using hF.isExtreme.subset hx₀
     exact this ▸ hx₀)
   have hV0 : (0 : E) ∉ Set.extremePoints ℝ P := hc.zero_notMem_extremePoints hP0
   have hVfin := hP.extremePoints_finite

@@ -108,7 +108,7 @@ lemma _root_.LO.Modal.Kripke.canonicalFrame.multigeachean_of_provable_geach
   : MultiGeachean G (canonicalFrame 𝓢).Rel := by
   intro t ht;
   rintro X Y Z ⟨RXY, RXZ⟩;
-  have ⟨U, hU⟩ := lindenbaum (𝓢 := 𝓢) (T := □''⁻¹^[t.m]Y.1 ∪ □''⁻¹^[t.n]Z.1) <| by
+  have ⟨U, hU⟩ := lindenbaum (𝓢 := 𝓢) (T := □''⁻¹^[t.m]Y.val ∪ □''⁻¹^[t.n]Z.val) <| by
     apply intro_union_consistent;
     rintro Γ Δ ⟨hΓ, hΔ⟩ hC;
     replace hΓ : ∀ φ ∈ Γ, □^[t.m]φ ∈ Y := fun φ hpp => hΓ φ hpp;

@@ -179,6 +179,6 @@ theorem admissibleAtTop_neBot (hc : IsCritical μ) (hne : μ 1 ≠ 1) :
 /-- Subtype-indexed form: the conditioned law at an admissible size is a probability measure. -/
 instance isProbabilityMeasure_conditioned_subtype (n : {n // Admissible μ n}) :
     IsProbabilityMeasure (conditioned μ n) :=
-  conditioned_isProbabilityMeasure n.2
+  conditioned_isProbabilityMeasure n.property
 
 end PoissonDeclumping.PlaneTree

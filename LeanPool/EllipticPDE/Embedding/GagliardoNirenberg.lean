@@ -358,6 +358,10 @@ theorem exists_eLpNorm_sobolevConj_le_compactSupport (hd : 0 < d)
     MeasureTheory.Lp.eLpNorm_le_of_ae_tendsto (Filter.Eventually.of_forall hbound)
       (fun n => (hWsmooth n).continuous.aestronglyMeasurable) hwL.aestronglyMeasurable hae
   refine ⟨?_, hwsix⟩
+  rcases eq_or_ne (p' : ℝ≥0∞) 0 with hp' | hp'
+  · rw [hp', memLp_exponent_zero hwL.aestronglyMeasurable]
+    exact (measure_mono (subset_tsupport w)).trans_lt hwcs.measure_lt_top
+  rw [memLp_iff_eLpNorm_of_ne_zero hp']
   exact lt_of_le_of_lt hwsix (ENNReal.mul_lt_top ENNReal.coe_lt_top
     (ENNReal.sum_lt_top.mpr fun k _ => (hGL k).eLpNorm_lt_top))
 
@@ -436,6 +440,7 @@ theorem exists_eLpNorm_sobolevConj_le (hd : 0 < d) (c : EuclideanSpace ℝ (Fin 
   have hwmeas : AEStronglyMeasurable w volume :=
     hηc.continuous.aestronglyMeasurable.mul hvB.aestronglyMeasurable
   have hwL2 : MemLp w p volume := by
+    rw [memLp_iff, inhmgELpNorm_eq_eLpNorm hp1]
     refine lt_of_le_of_lt (eLpNorm_mono (g := B.indicator v) hwmeas fun x => ?_)
       hvB.eLpNorm_lt_top
     rw [hwdef, norm_mul]
@@ -476,12 +481,12 @@ theorem exists_eLpNorm_sobolevConj_le (hd : 0 < d) (c : EuclideanSpace ℝ (Fin 
     exact (eLpNorm_add_le hp1).trans (add_le_add h1 h2)
   have hGLp : ∀ k, MemLp (G k) p volume := by
     intro k
+    rw [memLp_iff, inhmgELpNorm_eq_eLpNorm hp1]
     refine lt_of_le_of_lt (hGbound k) ?_
     exact ENNReal.add_lt_top.mpr ⟨(hg k).eLpNorm_lt_top, ENNReal.mul_lt_top
         ENNReal.ofReal_lt_top hv.eLpNorm_lt_top⟩
   -- The whole-space inequality, applied to the cut-off function.
-  have hwsix : eLpNorm w p' volume ≤ (Kg : ℝ≥0∞) * ∑ k, eLpNorm (G k) p volume :=
-    (hKg w G hwcs hwint hwL2 hGLp hwg').2
+  obtain ⟨hwLp, hwsix⟩ := hKg w G hwcs hwint hwL2 hGLp hwg'
   -- Bound the whole-space gradient terms by the data on the outer ball.
   have hMn1 : (1 : ℝ≥0∞) ≤ (Mn : ℝ≥0∞) := by
     rw [← ENNReal.coe_one]; exact ENNReal.coe_le_coe.mpr (le_max_left _ _)
@@ -515,20 +520,15 @@ theorem exists_eLpNorm_sobolevConj_le (hd : 0 < d) (c : EuclideanSpace ℝ (Fin 
     simp only
     rw [hηone x (Metric.ball_subset_closedBall hx),
       Set.indicator_of_mem (hBdef ▸ Metric.ball_subset_ball hrR.le hx), one_mul]
-  have hcongr : eLpNorm v p' (volume.restrict (Metric.ball c r))
-      = eLpNorm w p' (volume.restrict (Metric.ball c r)) :=
-    (eLpNorm_congr_ae ((ae_restrict_iff' measurableSet_ball).mpr
-      (Filter.Eventually.of_forall heq))).symm
+  have hae : w =ᵐ[volume.restrict (Metric.ball c r)] v :=
+    (ae_restrict_iff' measurableSet_ball).mpr (Filter.Eventually.of_forall heq)
   have hfinal : eLpNorm v p' (volume.restrict (Metric.ball c r))
       ≤ ((Kg * Mn : ℝ≥0) : ℝ≥0∞) * (eLpNorm v p (volume.restrict B)
           + ∑ k, eLpNorm (g k) p (volume.restrict B)) := by
-    rw [hcongr, ENNReal.coe_mul, mul_assoc]
+    rw [← eLpNorm_congr_ae hae, ENNReal.coe_mul, mul_assoc]
     exact (eLpNorm_mono_measure _ Measure.restrict_le_self).trans
       (hwsix.trans (mul_le_mul' le_rfl hsum))
-  refine ⟨?_, hfinal⟩
-  refine lt_of_le_of_lt hfinal (ENNReal.mul_lt_top ENNReal.coe_lt_top ?_)
-  exact ENNReal.add_lt_top.mpr ⟨hv.eLpNorm_lt_top,
-    ENNReal.sum_lt_top.mpr fun k _ => (hg k).eLpNorm_lt_top⟩
+  exact ⟨(memLp_congr_ae hae).mp (hwLp.restrict (Metric.ball c r)), hfinal⟩
 
 /-- **Bootstrap fed by a higher exponent.** The ball has finite measure, so `Lq` data with
 `p ≤ q` is `Lᵖ` data, at the price of a factor `|B|^{1/p - 1/q}` which the constant absorbs.

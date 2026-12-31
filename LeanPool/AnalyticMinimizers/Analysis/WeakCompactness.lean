@@ -112,12 +112,10 @@ theorem WeakCompactness.tendsto_evaluation
     (hu : Filter.Tendsto u l (nhds w)) (ell : StrongDual ℝ H) :
     Filter.Tendsto (fun i ↦ ell ((toWeakSpace ℝ H).symm (u i))) l
       (nhds (ell ((toWeakSpace ℝ H).symm w))) := by
-  change Filter.Tendsto
-    (((WeakBilin.eval (topDualPairing ℝ H).flip ell) :
-      WeakSpace ℝ H → ℝ) ∘ u) l
-    (nhds (WeakBilin.eval (topDualPairing ℝ H).flip ell w))
-  exact
-    (WeakBilin.eval (topDualPairing ℝ H).flip ell).continuous.continuousAt.tendsto.comp hu
+  have hcontinuous : Continuous (fun v ↦ WeakSpace.pairing ℝ H v ell) :=
+    LinearMap.IsWeak.continuous_eval (B := WeakSpace.pairing ℝ H) ell
+  simpa only [WeakSpace.pairing_apply_apply, Function.comp_def] using
+    hcontinuous.continuousAt.tendsto.comp hu
 
 /-- If `ℓᵢ → ℓ` in operator norm and `wᵢ ⇀ w` weakly with `‖wᵢ‖ ≤ R`, then
 `ℓᵢ wᵢ → ℓ w`. -/
@@ -377,7 +375,7 @@ theorem WeakCompactness.tendsto_strong_of_norm
   let y : H := (toWeakSpace ℝ H).symm w
   have hinner : Filter.Tendsto (fun i ↦ inner ℝ (x i) y) l
       (nhds (inner ℝ y y)) := by
-    simpa [x, y, real_inner_comm] using
+    simpa only [x, y, innerSL_apply_apply, real_inner_comm] using
       WeakCompactness.tendsto_evaluation hu (innerSL ℝ y)
   have hsq : Filter.Tendsto (fun i ↦ ‖x i - y‖ ^ 2) l (nhds 0) := by
     have hnormSq : Filter.Tendsto (fun i ↦ ‖x i‖ ^ 2) l (nhds (‖y‖ ^ 2)) := by

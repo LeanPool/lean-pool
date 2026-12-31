@@ -141,16 +141,15 @@ noncomputable def finiteFieldConstantExtensionIntegralClosureAlgEquiv
       integralClosure S[X] (S ⊗[C] N) :=
     (finiteFieldPolynomialIntegralClosureBaseChangeAlgEquiv C S N).toRingEquiv.trans
       (polynomialTensorCancelOverCoefficientPolynomial C S N).mapIntegralClosure.toRingEquiv
-  exact
-    { (polynomialTensorCancel C S
-        (integralClosure C[X] N)).symm.toRingEquiv.trans e with
-      commutes' := fun s => by
+  exact AlgEquiv.ofCommutes
+    ((polynomialTensorCancel C S (integralClosure C[X] N)).symm.toRingEquiv.trans e)
+      fun s => by
         apply Subtype.ext
         simp only [AlgEquiv.symm_toRingEquiv, RingEquiv.symm_mk, AlgEquiv.toEquiv_eq_coe,
           AlgEquiv.symm_toEquiv_eq_symm, finiteFieldPolynomialIntegralClosureBaseChangeAlgEquiv,
           polynomialIntegralClosureBaseChangeAlgEquiv, TensorProduct.toIntegralClosure,
-          RingEquiv.toEquiv_eq_coe, Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self,
-          RingHom.id_apply, Equiv.toFun_as_coe, EquivLike.coe_coe, RingEquiv.coe_trans,
+          Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self,
+          RingHom.id_apply, EquivLike.coe_coe, RingEquiv.coe_trans,
           RingEquiv.coe_mk, AlgEquiv.coe_ofBijective, Function.comp_apply,
           polynomialTensorCancel_symm_tmul, AlgEquiv.coe_mapIntegralClosure, AlgHom.coe_codRestrict,
           Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq, Subalgebra.coe_val,
@@ -162,7 +161,7 @@ noncomputable def finiteFieldConstantExtensionIntegralClosureAlgEquiv
         change s ⊗ₜ[C] (1 : N) =
           Polynomial.aeval
             (polynomialTensorCancelEvaluationPoint C S N) (Polynomial.C s)
-        simp }
+        simp
 
 /-- The normalization equivalence sends a pure tensor to the corresponding
 pure tensor in the extended function algebra. -/

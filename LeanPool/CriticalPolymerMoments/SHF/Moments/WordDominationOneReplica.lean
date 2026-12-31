@@ -40,7 +40,7 @@ private instance instUniqueCollisionWordOneZero : Unique (CollisionWord 1 0) whe
 private theorem tsum_one_replica_word_sum_eq_empty (ϑ : ℝ) (N : ℕ) (s t : ℝ)
     (φ : Fin 1 → C_c(Plane × Plane, ℝ)) :
     (∑' m : ℕ, ∑ w : CollisionWord 1 m,
-      testedBlockWord ϑ N s t φ (List.ofFn w.1)) =
+      testedBlockWord ϑ N s t φ (List.ofFn w.val)) =
         testedBlockWord ϑ N s t φ [] := by
   classical
   rw [tsum_eq_single 0]
@@ -173,7 +173,7 @@ theorem testedBlockWord_geometric_le_one_replica (ϑ : ℝ) {τ T : ℝ} (hτ : 
     ∃ C ρ : ℝ, 0 ≤ C ∧ 0 ≤ ρ ∧ ρ < 1 ∧
       ∀ᶠ N : ℕ in atTop, ∀ s t : ℝ, 0 ≤ s → τ ≤ t - s → t ≤ T →
         ∀ m : ℕ, ∑ w : CollisionWord 1 m,
-          |testedBlockWord ϑ N s t φ (List.ofFn w.1)| ≤ C * ρ ^ m := by
+          |testedBlockWord ϑ N s t φ (List.ofFn w.val)| ≤ C * ρ ^ m := by
   obtain ⟨A, hA, hDensity⟩ := annealed_density_le_uniform_tau ϑ τ hτ
   let ψ : C_c(Plane × Plane, ℝ) := φ 0
   let C : ℝ := A * ∫ p : Plane × Plane, |ψ p|

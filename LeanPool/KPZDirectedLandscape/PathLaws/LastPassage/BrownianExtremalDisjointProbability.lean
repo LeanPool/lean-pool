@@ -226,7 +226,7 @@ theorem brownian_extremal_disjoint_affine {Ω : Type*} [MeasurableSpace Ω]
   -- Evaluation identifies the normalized row on the affine clock.
   have hg (ω : Ω) (i : Fin (k + 1)) (t : ℝ) :
       G ω i t = F ω i (b + a * t) / Real.sqrt a - F ω i b / Real.sqrt a := by
-    simp only [G, F, brownianAffinePath, ContinuousMap.smul_apply,
+    simp only [G, F, brownianAffinePath, smul_apply,
       ContinuousMap.coe_comp, Function.comp_apply, reanchorPath, ContinuousMap.coe_mk, add_comm]
     ring
   have hevent : G ⁻¹' E = {ω | ∃ (p : Path k ℓ (affineTimeInterval b a ha xy))

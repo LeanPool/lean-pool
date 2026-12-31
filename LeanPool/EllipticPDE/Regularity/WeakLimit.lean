@@ -83,15 +83,13 @@ theorem exists_weak_limit_of_bounded_hilbert {E : Type*} [NormedAddCommGroup E]
   · rw [(InnerProductSpace.toDual ℝ E).symm.norm_map]
     simpa only [Set.mem_preimage, Metric.mem_closedBall, dist_zero_right] using hLmem
   · intro y
-    have heval := (tendsto_iff_forall_eval_tendsto_topDualPairing.mp hLtend) y
-    have hL1 : ∀ m, topDualPairing ℝ E (F (σ m)) y = ⟪x (σ m), y⟫ := by
+    have heval := (WeakDual.tendsto_iff_forall_eval_tendsto.mp hLtend) y
+    have hL1 : ∀ m, F (σ m) y = ⟪x (σ m), y⟫ := by
       intro m
-      change (F (σ m)) y = ⟪x (σ m), y⟫
       rw [show (F (σ m)) y = (InnerProductSpace.toDual ℝ E (x (σ m))) y from rfl,
         InnerProductSpace.toDual_apply_apply]
-    have hL2 : topDualPairing ℝ E L y
+    have hL2 : L y
         = ⟪(InnerProductSpace.toDual ℝ E).symm (WeakDual.toStrongDual L), y⟫ := by
-      change L y = ⟪(InnerProductSpace.toDual ℝ E).symm (WeakDual.toStrongDual L), y⟫
       rw [InnerProductSpace.toDual_symm_apply]
       exact (WeakDual.toStrongDual_apply L y).symm
     rw [hL2] at heval

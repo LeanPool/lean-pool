@@ -29,7 +29,7 @@ universe u v
 
 variable {α : Type u} [Nonempty α] {β : Type v} {S : Type} [TopologicalSpace S] [T2Space S] {G :
   Graph α β} {Seg : Set (Society α β)} {D : Society α β → Set S} {ν : α → S} {ρ : ℕ}
-  {V : ∀ m : Maj Seg, VortexCut m.1 (D m.1) ν ρ}
+  {V : ∀ m : Maj Seg, VortexCut m.val (D m.val) ν ρ}
 
 theorem IsLineWithEnds.isPreconnected {T : Type*} [TopologicalSpace T] {L : Set T} {u v : T}
   (h : IsLineWithEnds L u v) : IsPreconnected L :=
@@ -43,10 +43,11 @@ theorem p7_aux [ConnectedSpace S] (m : Maj Seg) {n₁ n₂ n₃ n₄ : ↥(Cut V
   = Subtype.val ⁻¹' discBd (V m).P)
     (h₁ : n₁ ∈ NT V ∩ Θ) (h₂ : n₂ ∈ NT V ∩ Θ) (h₃ : n₃ ∈ NT V ∩ Θ) (h₄ : n₄ ∈ NT V ∩ Θ)
       (ho : GM19.InOrderOn Θ n₁ n₂ n₃ n₄) {v : α}
-    (hv₁ : v ∈ bt V n₁.1 ∨ (n₁ ∈ NT V ∧ v = nv Seg ν n₁.1)) (hv₃ : v ∈ bt V n₃.1 ∨ (n₃ ∈ NT V ∧ v
-      = nv Seg ν n₃.1)) :
-    (v ∈ bt V n₂.1 ∨ (n₂ ∈ NT V ∧ v = nv Seg ν n₂.1)) ∨ (v ∈ bt V n₄.1 ∨ (n₄ ∈ NT V ∧ v
-      = nv Seg ν n₄.1)) := by
+    (hv₁ : v ∈ bt V n₁.val ∨ (n₁ ∈ NT V ∧ v = nv Seg ν n₁.val)) (hv₃ : v ∈ bt V n₃.val ∨
+        (n₃ ∈ NT V ∧ v
+      = nv Seg ν n₃.val)) :
+    (v ∈ bt V n₂.val ∨ (n₂ ∈ NT V ∧ v = nv Seg ν n₂.val)) ∨ (v ∈ bt V n₄.val ∨ (n₄ ∈ NT V ∧ v
+      = nv Seg ν n₄.val)) := by
   obtain ⟨-, h2, -, -, -⟩ := cut_surface (V := V) harr hS hfin
   have : T2Space ↥(Cut V) := h2.2.1
   have hLm : ∀ j, ν ((V m).t j) ∈ (V m).L j := fun j => ((V m).node_mem j j).mpr (Or.inl rfl)
@@ -58,7 +59,7 @@ theorem p7_aux [ConnectedSpace S] (m : Maj Seg) {n₁ n₂ n₃ n₄ : ↥(Cut V
     have hb' : ν w ∈ discBd (V m).P := by
       rw [he]
       exact hb
-    obtain ⟨j, rfl⟩ := exists_t_eq (V := V) (mem_bar_of_mem_disc harr m.2.1 hw ((V m).P_sub
+    obtain ⟨j, rfl⟩ := exists_t_eq (V := V) (mem_bar_of_mem_disc harr m.property.1 hw ((V m).P_sub
       (discBd_subset _ hb')))
     exact ⟨j, Subtype.ext he⟩
   obtain ⟨a, rfl⟩ := hnd _ h₁
@@ -67,10 +68,11 @@ theorem p7_aux [ConnectedSpace S] (m : Maj Seg) {n₁ n₂ n₃ n₄ : ↥(Cut V
   obtain ⟨d, rfl⟩ := hnd _ h₄
   have hinj : Function.Injective nd := fun x y he => by
     have := congrArg Subtype.val he
-    have h3 := harr.1.injOn_pts (bar_sub_verts m.2.1 (t_mem_bar m x)) (bar_sub_verts m.2.1
+    have h3 := harr.1.injOn_pts (bar_sub_verts m.property.1 (t_mem_bar m x))
+        (bar_sub_verts m.property.1
       (t_mem_bar m y)) this
     exact (V m).dec.injective_t h3
-  let I : Set (Fin (V m).k) := {j | v ∈ bt V (nd j).1 ∨ (nd j ∈ NT V ∧ v = nv Seg ν (nd j).1)}
+  let I : Set (Fin (V m).k) := {j | v ∈ bt V (nd j).val ∨ (nd j ∈ NT V ∧ v = nv Seg ν (nd j).val)}
   have hmem : ∀ j ∈ I, v ∈ V((V m).X j) := by
     rintro j (⟨m', i, j', h1, -, -, h4, -⟩ | ⟨-, h1⟩)
     · obtain ⟨rfl, hi⟩ := Sigma.mk.inj_iff.mp (node_unique harr h1)
@@ -80,15 +82,15 @@ theorem p7_aux [ConnectedSpace S] (m : Maj Seg) {n₁ n₂ n₃ n₄ : ↥(Cut V
       rw [this]
       exact (V m).dec.mem_vertexSet j
   have hI : ∀ x y z, x < y → y < z → x ∈ I → z ∈ I → y ∈ I := fun x y z hxy hyz hx hz => by
-    have h0 : x.1 < y.1 := hxy
-    let y' : Fin (V m).k := ⟨y.1 - 1, by omega⟩
+    have h0 : x.val < y.val := hxy
+    let y' : Fin (V m).k := ⟨y.val - 1, by omega⟩
     have hv' := (V m).mem_between (a := x) (b := y') (c := z)
       (Fin.le_def.mpr (by simp only [y']; omega))
-      (Fin.le_def.mpr (by have : y.1 < z.1 := hyz; simp only [y']; omega))
+      (Fin.le_def.mpr (by have : y.val < z.val := hyz; simp only [y']; omega))
       (hmem x hx) (hmem z hz)
     have hvy := (V m).mem_between (a := x) (b := y) (c := z) hxy.le hyz.le (hmem x hx) (hmem z hz)
     by_cases he : v = (V m).t y
-    · exact Or.inr ⟨pt_mem_Nd m.2.1 (t_mem_bar m y), by rw [he]; exact (nv_t harr m y).symm⟩
+    · exact Or.inr ⟨pt_mem_Nd m.property.1 (t_mem_bar m y), by rw [he]; exact (nv_t harr m y).symm⟩
     · exact Or.inl ⟨m, y, y', rfl, by simp only [y']; omega, hv', hvy, he⟩
   have hF : ∀ i, IsPreconnected (Subtype.val ⁻¹' (V m).F i : Set ↥(Cut V)) ∧ (Subtype.val ⁻¹'
     (V m).F i : Set ↥(Cut V)) ⊆ Θ ∧ nd i ∈ (Subtype.val ⁻¹' (V m).F i : Set ↥(Cut V)) ∧
@@ -99,7 +101,7 @@ theorem p7_aux [ConnectedSpace S] (m : Maj Seg) {n₁ n₂ n₃ n₄ : ↥(Cut V
       ((V m).F_line i).right_mem, fun j hj => ?_⟩
     · rw [hΘ]
       intro x hx
-      change x.1 ∈ discBd (V m).P
+      change x.val ∈ discBd (V m).P
       rw [(V m).bd_P]
       exact mem_iUnion.2 ⟨i, hx⟩
     · apply ((V m).node_mem i j).mp
@@ -135,9 +137,10 @@ theorem exists_portrayal_of_arrangement [ConnectedSpace S] (hS : IsClosedSurface
   classical
   have hsg := hseg.isSegregation
   have hfin := hsg.finite
-  have hex : ∀ m : Maj Seg, Nonempty (VortexCut m.1 (D m.1) ν ρ) := fun m
-    => exists_vortexCut hS harr m.2.1 m.2.2 (hseg.is_rho_vortex m.2.1 m.2.2)
-  let V : ∀ m : Maj Seg, VortexCut m.1 (D m.1) ν ρ := fun m => Classical.choice (hex m)
+  have hex : ∀ m : Maj Seg, Nonempty (VortexCut m.val (D m.val) ν ρ) := fun m
+    => exists_vortexCut hS harr m.property.1 m.property.2
+        (hseg.is_rho_vortex m.property.1 m.property.2)
+  let V : ∀ m : Maj Seg, VortexCut m.val (D m.val) ν ρ := fun m => Classical.choice (hex m)
   obtain ⟨hcl, hsurf, hbd, hcon, hcuffs⟩ := cut_surface (V := V) harr hS hfin
   obtain ⟨Γ, hU, hN, hC, hct⟩ := exists_cut_painting (V := V) harr hS hfin
   have : T2Space ↥(Cut V) := hsurf.2.1
@@ -159,57 +162,57 @@ theorem exists_portrayal_of_arrangement [ConnectedSpace S] (hS : IsClosedSurface
     intro m a
     obtain ⟨u, w, hne, -, -, h4, h5, f, h0, h1⟩ := lune_ends (V := V) harr hS hfin m a
     let t : unitInterval := ⟨1 / 2, by norm_num, by norm_num⟩
-    have ht0 : (f t).1 ≠ u := fun he => by
+    have ht0 : (f t).val ≠ u := fun he => by
       have h3 : f t = f 0 := Subtype.ext (he.trans h0.symm)
       have := congrArg Subtype.val (f.injective h3)
       norm_num [t] at this
-    have ht1 : (f t).1 ≠ w := fun he => by
+    have ht1 : (f t).val ≠ w := fun he => by
       have h3 : f t = f 1 := Subtype.ext (he.trans h1.symm)
       have := congrArg Subtype.val (f.injective h3)
       norm_num [t] at this
-    have hm : (f t).1 ∈ dT V (.inr ⟨m, a⟩) ∩ bd ↥(Cut V) := by
+    have hm : (f t).val ∈ dT V (.inr ⟨m, a⟩) ∩ bd ↥(Cut V) := by
       rw [h5]
-      exact (f t).2
-    refine ⟨(f t).1, ⟨hm.1, fun hn => ?_⟩, hm.2⟩
-    have : (f t).1 ∈ NT V ∩ dT V (.inr ⟨m, a⟩) := ⟨hn, hm.1⟩
+      exact (f t).property
+    refine ⟨(f t).val, ⟨hm.1, fun hn => ?_⟩, hm.2⟩
+    have : (f t).val ∈ NT V ∩ dT V (.inr ⟨m, a⟩) := ⟨hn, hm.1⟩
     rw [h4] at this
     rcases this with h | h
     · exact ht0 h
     · exact ht1 h
-  have hNmem : ∀ n : ↥(Cut V), n ∈ NT V → n.1 ∈ Nd Seg ν := fun _ h => h
+  have hNmem : ∀ n : ↥(Cut V), n ∈ NT V → n.val ∈ Nd Seg ν := fun _ h => h
   have hcuffm : ∀ Θ ∈ cuffs ↥(Cut V), ∃ m, Θ = Subtype.val ⁻¹' discBd (V m).P := fun Θ hΘ => by
     rw [hcuffs] at hΘ
     obtain ⟨m, rfl⟩ := hΘ
     exact ⟨m, rfl⟩
   have hbtV : ∀ x, bt V x ⊆ V(G) := fun x v hv => by
     obtain ⟨m, -, -, hg⟩ := bt_mem_graph hv
-    exact (hsg.le _ m.2.1).vertexSet_mono hg
+    exact (hsg.le _ m.property.1).vertexSet_mono hg
   let π : Portrayal (Hypergraph.ofGraph G hV hE) :=
     { S := ↥(Cut V)
       isSurface := hsurf
       connected := hcon
       Γ := Γ
       cellGraph := cg
-      borderSet := fun x => bt V x.1
+      borderSet := fun x => bt V x.val
       domγ := NT V
-      nodeVertex := fun x => nv Seg ν x.1
+      nodeVertex := fun x => nv Seg ν x.val
       cellGraph_le := fun c hc => by
         obtain ⟨i, rfl⟩ := hC ▸ hc
         change cg (cl i) ≤ _
         rw [hcg]
         exact gr_le hsg hV hE i
-      borderSet_subset := fun n _ => hbtV n.1
+      borderSet_subset := fun n _ => hbtV n.val
       domγ_subset := hN.ge
       nodeVertex_mem := fun n hn => by
         obtain ⟨w, hw, he⟩ := hNmem n hn
-        change nv Seg ν n.1 ∈ V(G)
+        change nv Seg ν n.val ∈ V(G)
         rw [← he, nv_eq harr hw]
         obtain ⟨s, hs, hv'⟩ : ∃ s ∈ Seg, w ∈ s.Ω.bar := by simpa [segregationVertices] using hw
         exact (hsg.le _ hs).vertexSet_mono (s.bar_subset hv')
       nodeVertex_injOn := fun x hx y hy he => by
         obtain ⟨w, hw, he₁⟩ := hNmem x hx
         obtain ⟨w', hw', he₂⟩ := hNmem y hy
-        have h' : nv Seg ν x.1 = nv Seg ν y.1 := he
+        have h' : nv Seg ν x.val = nv Seg ν y.val := he
         rw [← he₁, ← he₂, nv_eq harr hw, nv_eq harr hw'] at h'
         exact Subtype.ext (by rw [← he₁, ← he₂, h'])
       p1_vertex := fun v hv => by
@@ -226,7 +229,7 @@ theorem exists_portrayal_of_arrangement [ConnectedSpace S] (hS : IsClosedSurface
         exact gr_edge_disjoint hsg (fun h => hne (h ▸ rfl))
       p2 := fun c hc n hn => by
         obtain ⟨i, rfl⟩ := hC ▸ hc
-        change nv Seg ν n.1 ∈ (cg (cl i)).vertexSet
+        change nv Seg ν n.val ∈ (cg (cl i)).vertexSet
         rw [hcg]
         have h1 : n ∈ NT V ∩ dT V i := htl i ▸ hn.1
         exact nv_mem_gr harr i h1
@@ -235,7 +238,7 @@ theorem exists_portrayal_of_arrangement [ConnectedSpace S] (hS : IsClosedSurface
         obtain ⟨i, rfl⟩ := hC ▸ hc
         rcases i with a | ⟨m, a⟩
         · exact absurd hb (hbL a)
-        · change bt V n.1 ⊆ (cg (cl _)).vertexSet
+        · change bt V n.val ⊆ (cg (cl _)).vertexSet
           rw [hcg]
           have h1 : n ∈ NT V ∩ dT V (.inr ⟨m, a⟩) := htl _ ▸ hn
           exact bt_sub_gr harr h1
@@ -280,13 +283,13 @@ theorem exists_portrayal_of_arrangement [ConnectedSpace S] (hS : IsClosedSurface
         exact p7_aux harr hS hfin m rfl hn₁ hn₂ hn₃ hn₄ ho hv₁ hv₃ }
   refine ⟨π, ⟨Subtype.val, IsEmbedding.subtypeVal⟩, ?_, ?_, ?_⟩
   · refine Portrayal.warp_le_of_cellWarpLE π (by omega) fun c _ n₁ _ n₂ _ _ => ?_
-    have hle : ∀ n : ↥(Cut V), (bt V n.1).ncard ≤ ρ := fun n => ncard_bt_le harr n.1
+    have hle : ∀ n : ↥(Cut V), (bt V n.val).ncard ≤ ρ := fun n => ncard_bt_le harr n.val
     have hplus : ∀ n : ↥(Cut V), (π.borderPlus n).ncard ≤ ρ + 1 := fun n => by
-      have hsub : π.borderPlus n ⊆ insert (nv Seg ν n.1) (bt V n.1) := by
+      have hsub : π.borderPlus n ⊆ insert (nv Seg ν n.val) (bt V n.val) := by
         rintro v (hv | ⟨-, hv⟩)
         · exact Or.inr hv
         · exact Or.inl hv
-      have hfinb : (bt V n.1).Finite := hV.subset (hbtV n.1)
+      have hfinb : (bt V n.val).Finite := hV.subset (hbtV n.val)
       exact (Set.ncard_le_ncard hsub (hfinb.insert _)).trans ((Set.ncard_insert_le _ _).trans
         (by have := hle n; omega))
     refine ⟨(hle n₁).trans (by omega), (hle n₂).trans (by omega), fun h => ?_⟩

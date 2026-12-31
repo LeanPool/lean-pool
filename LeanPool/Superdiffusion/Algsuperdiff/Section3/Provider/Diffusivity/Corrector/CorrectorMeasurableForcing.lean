@@ -308,28 +308,28 @@ range `(n, m]`, of the single-shell classes in the direction `-sigmaInv e`. -/
 theorem freshShellForcingL2_eq_finsetSum (Q : TriadicCube d) (sigmaInv : ℝ) (n m : ℤ)
     (e : Vec d) (omega : Cutoff.ShellSeq d) :
     freshShellForcingL2 Q sigmaInv n m e omega =
-      ∑ k ∈ Finset.Ioc n m, contMatrixFieldL2 Q ((-sigmaInv) • e) ((omega k).1.1) := by
+      ∑ k ∈ Finset.Ioc n m, contMatrixFieldL2 Q ((-sigmaInv) • e) ((omega k).val.1) := by
   have : IsFiniteMeasure (volumeMeasureOn (openCubeSet Q)) :=
     isFiniteMeasure_volumeMeasureOn_openCubeSet Q
   classical
   refine toHilbertVectorL2OfVecField_finsetSum
-    (fun k : ℤ => fun x => matVecMul (((omega k).1.1) x) ((-sigmaInv) • e))
+    (fun k : ℤ => fun x => matVecMul (((omega k).val.1) x) ((-sigmaInv) • e))
     (fun k => memVectorL2_openCubeSet_of_continuous Q
-      (continuous_matVecMul_right ((omega k).1.1) ((-sigmaInv) • e)))
+      (continuous_matVecMul_right ((omega k).val.1) ((-sigmaInv) • e)))
     (Finset.Ioc n m) _ ?_
   intro x
   have hincrement : (Cutoff.finiteShellIncrement omega n m x : Mat d) =
-      ∑ k ∈ Finset.Ioc n m, ((omega k).1.1) x := by
+      ∑ k ∈ Finset.Ioc n m, ((omega k).val.1) x := by
     rw [Cutoff.finiteShellIncrement_apply]
     rfl
-  have hsum : matVecMul (∑ k ∈ Finset.Ioc n m, ((omega k).1.1) x) e =
-      ∑ k ∈ Finset.Ioc n m, matVecMul (((omega k).1.1) x) e := by
+  have hsum : matVecMul (∑ k ∈ Finset.Ioc n m, ((omega k).val.1) x) e =
+      ∑ k ∈ Finset.Ioc n m, matVecMul (((omega k).val.1) x) e := by
     funext i
     simp only [matVecMul, Matrix.sum_apply, Finset.sum_apply, Finset.sum_mul]
     exact Finset.sum_comm
   calc (fun y => -streamForcing sigmaInv omega n m e y) x
       = -(sigmaInv • matVecMul (Cutoff.finiteShellIncrement omega n m x) e) := rfl
-    _ = ∑ k ∈ Finset.Ioc n m, matVecMul (((omega k).1.1) x) ((-sigmaInv) • e) := by
+    _ = ∑ k ∈ Finset.Ioc n m, matVecMul (((omega k).val.1) x) ((-sigmaInv) • e) := by
         rw [hincrement, hsum, Finset.smul_sum, ← Finset.sum_neg_distrib]
         exact Finset.sum_congr rfl fun k _ => by
           rw [matVecMul_smul_right, neg_smul]
@@ -337,12 +337,12 @@ theorem freshShellForcingL2_eq_finsetSum (Q : TriadicCube d) (sigmaInv : ℝ) (n
 /-- Unconditional: the value of a frozen shell field, read as a continuous
 matrix field, depends continuously on the shell. -/
 theorem continuous_shellFieldToContMap :
-    Continuous fun j : ShellField d => (j.1.1 : C(Vec d, Mat d)) :=
-  continuous_fst.comp continuous_subtype_val
+    Continuous fun j : ShellField d => (j.val.1 : C(Vec d, Mat d)) :=
+  continuous_fst.comp continuous_subtypeVal
 
 /-- Unconditional: a single shell contributes a measurable `L^2` class. -/
 theorem measurable_shellFieldContMatrixFieldL2 (Q : TriadicCube d) (e : Vec d) :
-    Measurable fun j : ShellField d => contMatrixFieldL2 Q e (j.1.1) :=
+    Measurable fun j : ShellField d => contMatrixFieldL2 Q e (j.val.1) :=
   ((continuous_contMatrixFieldL2 Q e).comp continuous_shellFieldToContMap).measurable
 
 /-- Unconditional: **the forcing class is a measurable function of the sample.**
@@ -358,7 +358,7 @@ theorem measurable_freshShellForcingL2 (Q : TriadicCube d) (sigmaInv : ℝ) (n m
     isFiniteMeasure_volumeMeasureOn_openCubeSet Q
   have hEq : freshShellForcingL2 Q sigmaInv n m e =
       fun omega : Cutoff.ShellSeq d =>
-        ∑ k ∈ Finset.Ioc n m, contMatrixFieldL2 Q ((-sigmaInv) • e) ((omega k).1.1) :=
+        ∑ k ∈ Finset.Ioc n m, contMatrixFieldL2 Q ((-sigmaInv) • e) ((omega k).val.1) :=
     funext fun omega => freshShellForcingL2_eq_finsetSum Q sigmaInv n m e omega
   rw [hEq]
   exact Finset.measurable_sum (Finset.Ioc n m) fun k _ =>
@@ -378,12 +378,12 @@ theorem measurable_freshShellForcingL2_shellIndexSigma (Q : TriadicCube d) (sigm
   have hshell : ∀ k ∈ Finset.Ioc n m,
       @Measurable (Cutoff.ShellSeq d) (HilbertVectorL2 (openCubeSet Q))
         (Cutoff.shellIndexSigma (Set.Ioc n m)) inferInstance
-        (fun omega => contMatrixFieldL2 Q ((-sigmaInv) • e) ((omega k).1.1)) := fun k hk =>
+        (fun omega => contMatrixFieldL2 Q ((-sigmaInv) • e) ((omega k).val.1)) := fun k hk =>
     (measurable_shellFieldContMatrixFieldL2 Q ((-sigmaInv) • e)).comp
       (Cutoff.measurable_shellCoordinate_shellIndexSigma (by simpa using hk))
   have hEq : freshShellForcingL2 Q sigmaInv n m e =
       fun omega : Cutoff.ShellSeq d =>
-        ∑ k ∈ Finset.Ioc n m, contMatrixFieldL2 Q ((-sigmaInv) • e) ((omega k).1.1) :=
+        ∑ k ∈ Finset.Ioc n m, contMatrixFieldL2 Q ((-sigmaInv) • e) ((omega k).val.1) :=
     funext fun omega => freshShellForcingL2_eq_finsetSum Q sigmaInv n m e omega
   rw [hEq]
   exact Finset.measurable_sum (Finset.Ioc n m) hshell

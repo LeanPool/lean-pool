@@ -176,12 +176,12 @@ them. -/
 theorem LC.const {α : Type*} {f : Pt → α} {O : Set Pt} (h : LC f O) (hO : IsPreconnected O)
     (hne : O.Nonempty) : ∃ a, ∀ z ∈ O, ∀ᶠ y in Gm z, f y = a := by
   choose g hg using h
-  let G : O → α := fun z => g z.1 z.2
+  let G : O → α := fun z => g z.val z.property
   have h1 : IsLocallyConstant G := by
     rw [IsLocallyConstant.iff_eventually_eq]
     rintro ⟨z, hz⟩
     have h2 := gm_spread (hg z hz)
-    have h3 : Tendsto (Subtype.val : O → Pt) (𝓝 ⟨z, hz⟩) (𝓝 z) := continuous_subtype_val.tendsto _
+    have h3 : Tendsto (Subtype.val : O → Pt) (𝓝 ⟨z, hz⟩) (𝓝 z) := continuous_subtypeVal.tendsto _
     filter_upwards [h3.eventually h2] with ⟨w, hw⟩ h4
     exact gm_unique (hg w hw) h4
   have : PreconnectedSpace O := isPreconnected_iff_preconnectedSpace.1 hO

@@ -64,7 +64,7 @@ theorem Main.shiftChowla (h : Main) : ShiftChowla := by
       ((1 : ℕ) : ℤ) * (b j : ℤ) ≠ ((1 : ℕ) : ℤ) * (b i : ℤ) := by
     simpa using show b j ≠ b i from fun he => hne (hb he.symm)
   have hprod (n : ℕ) : (∏ i, L (n + b i)) = ∏ j ∈ s, L (n + j) := by
-    refine prod_bij (fun i _ => b i) (fun i _ => (s.equivFin.symm i).2)
+    refine prod_bij (fun i _ => b i) (fun i _ => (s.equivFin.symm i).property)
       (fun _ _ _ _ he => hb he) ?_ (fun _ _ => rfl)
     intro j hj
     exact ⟨s.equivFin ⟨j, hj⟩, mem_univ _, by simp [b]⟩

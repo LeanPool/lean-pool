@@ -122,6 +122,35 @@ private theorem core_reduction_hrv : CoreReductionHrvStatement := by
     hb y (norm_nonneg _) (by nlinarith only [sq_nonneg x, hxy])⟩
 -- the retained sizes
 
+open Classical in
+/-- A cap on the overlap sums of the squared normalized side sizes bounds every single side on the
+capped cells. -/
+private theorem core_reduction_hsv (T : fp.SideLeafM) {S₁ : Finset (ℤ × ℤ)}
+    {gs : ℤ × ℤ → Finset bf.Grp} {Tc : ℝ}
+    (hcap : ∀ x, ∑ I ∈ S₁.filter (fun I => x ∈ dyadicGridCell A.G I.1 I.2),
+      ∑ G ∈ gs I, T.s2 G I ≤ Tc) :
+    ∀ I ∈ S₁, ∀ G ∈ gs I, ∀ l,
+      ‖T.sv l G I‖ ≤ Real.sqrt Tc * Real.sqrt (dyadicGridLength A.G I.1) := by
+  intro I hI G hG l
+  have hr := dyadicGridLength_pos A.G I.1
+  have hIx := dyadicGridCell_left_mem A.G I.1 I.2
+  have h1 : T.ns l G I ^ 2 ≤ Tc := by
+    refine le_trans ?_ (hcap (dyadicGridLeft A.G I.1 I.2))
+    refine le_trans ?_ (Finset.single_le_sum (f := fun I => ∑ G ∈ gs I, T.s2 G I)
+      (fun J _ => Finset.sum_nonneg fun G _ => T.s2_nonneg G J)
+      (Finset.mem_filter.mpr ⟨hI, hIx⟩))
+    refine le_trans ?_ (Finset.single_le_sum (f := fun G => T.s2 G I)
+      (fun G _ => T.s2_nonneg G I) hG)
+    exact Finset.single_le_sum (f := fun l => T.ns l G I ^ 2) (fun l _ => sq_nonneg _)
+      (Finset.mem_univ l)
+  have h2 : T.ns l G I ≤ Real.sqrt Tc := by
+    rw [← Real.sqrt_sq (T.ns_nonneg l G I)]
+    exact Real.sqrt_le_sqrt h1
+  have h3 : ‖T.sv l G I‖ = T.ns l G I * Real.sqrt (dyadicGridLength A.G I.1) := by
+    unfold SideLeafM.ns
+    rw [div_mul_cancel₀ _ (Real.sqrt_pos.mpr hr).ne']
+  rw [h3]
+  exact mul_le_mul_of_nonneg_right h2 (Real.sqrt_nonneg _)
 
 open Classical in
 /-- Blueprint line 2461, the reduction of the core terms on the side states. Take the cut family
@@ -134,38 +163,28 @@ active minimum of the whole leaf outputs is at most `B₂`, `82` times the error
 `eq:physical-error`, the active multiplicity `M` and Cauchy-Schwarz), `82 B₃` and the weighted
 active minimum of the patterns with at least three cores. A basic `U` role remains a side. -/
 theorem core_reduction (qG : bf.Grp → ℕ) (L : ∀ l G, LiftData (bf.Lab ⊕ Fin fp.Mc) (D.Ms l G).Md)
-    (hanc : A.AncClosed) (hne : A.cells.Nonempty) (S : Finset (ℤ × ℤ)) (hS : S ⊆ A.cells)
-    (gs : ℤ × ℤ → Finset bf.Grp) (gset : Finset bf.Grp) (hgs : ∀ I ∈ S, gs I ⊆ gset) (k Bn : ℕ)
-    (hcertS : ∀ I ∈ S, ∀ G ∈ gs I, fp.Cert k G I)
-    (huse : ∀ I ∈ S, ∀ G ∈ gs I, fp.ActualUse G I) (hBn : ∀ I ∈ S, (D.toLeafQ qG).bk I < Bn)
-    (B : (D.toLeafQ qG).BallData gset) {ra rb : ℝ}
-    (hroot' : ∀ I ∈ A.cells, dyadicGridCell A.G I.1 I.2 ⊆ Set.Icc ra rb)
-    {τ' : ℝ} (hτ' : 0 < τ') (hτ1 : τ' ≤ 1)
-    (hHed : Real.exp (A.Dg * (1 + Real.log A.Hsrc + Real.log τ'⁻¹) ^ A.Dg) ≤ fp.Hed)
-    (hτN : τ' * B.N * A.colBudget ^ 2 ≤ 1) (cc : ℕ) (hc : 1 ≤ cc) {kk : ℝ} (hk : 1 ≤ kk)
-    (hDm : ∀ l, Real.log (2 * (D.mbs l).B) ≤ kk ^ cc)
-    (hDb : Real.log (2 * A.colBudget) ≤ kk ^ cc)
-    (hLs : ∀ l, ((D.Lf.layers l).length : ℝ) ≤ cc * (Real.log kk + 1)) {Vl : Fin 4 → ℝ}
-    (hlin : ∀ l, D.u ≠ some l → ∑ G ∈ gset, ∑ β ∈ Finset.range Bn, ‖(D.Ms l G).blockSide
-        (D.S.withQ0 (qG G))
-        D.hA D.SP (A.R.1 + ((D.S.K * β : ℕ) : ℤ))
-          (fp.retainedV G (A.R.1 + ((D.S.K * β : ℕ) : ℤ)) D.S.K)
-          (D.c l G (A.R.1 + ((D.S.K * β : ℕ) : ℤ)))‖ ^ 2 ≤
-        Vl l * dyadicGridLength A.G A.R.1)
-    (hrep : ∀ I ∈ S, ∀ G ∈ gs I, ∀ l, D.u ≠ some l → (D.withQ0 (qG G)).RepAt L l G I)
-    {B₀ : ℝ} (hB₀ : 0 ≤ B₀)
-    (hout : ∀ I ∈ S, ∀ G ∈ gs I, ∀ l,
-      ‖(D.toLeafQ qG).out l G I‖ ≤ B₀ * Real.sqrt (dyadicGridLength A.G I.1))
+    (hanc : A.AncClosed) (hne : A.cells.Nonempty) (S : Finset (ℤ × ℤ)) (hS : S ⊆ A.cells) (gs : ℤ
+    × ℤ → Finset bf.Grp) (gset : Finset bf.Grp) (hgs : ∀ I ∈ S, gs I ⊆ gset) (k Bn : ℕ) (hcertS :
+    ∀ I ∈ S, ∀ G ∈ gs I, fp.Cert k G I) (huse : ∀ I ∈ S, ∀ G ∈ gs I, fp.ActualUse G I) (hBn : ∀ I
+    ∈ S, (D.toLeafQ qG).bk I < Bn) (B : (D.toLeafQ qG).BallData gset) {ra rb : ℝ} (hroot' : ∀ I ∈
+    A.cells, dyadicGridCell A.G I.1 I.2 ⊆ Set.Icc ra rb) {τ' : ℝ} (hτ' : 0 < τ') (hτ1 : τ' ≤ 1)
+    (hHed : Real.exp (A.Dg * (1 + Real.log A.Hsrc + Real.log τ'⁻¹) ^ A.Dg) ≤ fp.Hed) (hτN : τ' *
+    B.N * A.colBudget ^ 2 ≤ 1) (cc : ℕ) (hc : 1 ≤ cc) {kk : ℝ} (hk : 1 ≤ kk) (hDm : ∀ l, Real.log
+    (2 * (D.mbs l).B) ≤ kk ^ cc) (hDb : Real.log (2 * A.colBudget) ≤ kk ^ cc) (hLs : ∀ l,
+    ((D.Lf.layers l).length : ℝ) ≤ cc * (Real.log kk + 1)) {Vl : Fin 4 → ℝ} (hlin : ∀ l, D.u ≠
+    some l → ∑ G ∈ gset, ∑ β ∈ Finset.range Bn, ‖(D.Ms l G).blockSide (D.S.withQ0 (qG G)) D.hA
+    D.SP (A.R.1 + ((D.S.K * β : ℕ) : ℤ)) (fp.retainedV G (A.R.1 + ((D.S.K * β : ℕ) : ℤ)) D.S.K)
+    (D.c l G (A.R.1 + ((D.S.K * β : ℕ) : ℤ)))‖ ^ 2 ≤ Vl l * dyadicGridLength A.G A.R.1) (hrep : ∀
+    I ∈ S, ∀ G ∈ gs I, ∀ l, D.u ≠ some l → (D.withQ0 (qG G)).RepAt L l G I) {B₀ : ℝ} (hB₀ : 0 ≤
+    B₀) (hout : ∀ I ∈ S, ∀ G ∈ gs I, ∀ l, ‖(D.toLeafQ qG).out l G I‖ ≤ B₀ * Real.sqrt
+    (dyadicGridLength A.G I.1))
     -- the outputs of the side estimate on its cut family `C`
     (C : Finset (ℤ × ℤ)) {η : ℝ} (hη : 0 ≤ η) {B₂ Tc : ℝ}
-    (htwo : ∑ I ∈ S.filter (fun I => ¬ ∃ e ∈ C,
-          dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2),
-        dyadicGridLength A.G I.1 * min η ‖∑ σ ∈ Finset.univ.filter
-          (fun σ : Fin 4 → Fin 3 => (∀ l, σ l ≠ 2) ∧
-            (Finset.univ.filter fun l => σ l = 0).card = 2 ∧
-            (Finset.univ.filter fun l => σ l = 1).card = 2),
-          ∑ G ∈ gs I, fp.Λc I
-            (fun l => if σ l = 0 then (D.toLeafQ qG).out l G I else (D.toLeafQ qG).sv l G I)‖ ≤ B₂)
+    (htwo : ∑ I ∈ S.filter (fun I => ¬ ∃ e ∈ C, dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G
+        e.1 e.2), dyadicGridLength A.G I.1 * min η ‖∑ σ ∈ Finset.univ.filter (fun σ : Fin 4 → Fin
+        3 => (∀ l, σ l ≠ 2) ∧ (Finset.univ.filter fun l => σ l = 0).card = 2 ∧ (Finset.univ.filter
+        fun l => σ l = 1).card = 2), ∑ G ∈ gs I, fp.Λc I (fun l => if σ l = 0 then (D.toLeafQ
+        qG).out l G I else (D.toLeafQ qG).sv l G I)‖ ≤ B₂)
     (hcap : ∀ x, ∑ I ∈ (S.filter (fun I => ¬ ∃ e ∈ C,
           dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2)).filter
           (fun I => x ∈ dyadicGridCell A.G I.1 I.2), ∑ G ∈ gs I, (D.toLeafQ qG).s2 G I ≤ Tc)
@@ -173,49 +192,40 @@ theorem core_reduction (qG : bf.Grp → ℕ) (L : ∀ l G, LiftData (bf.Lab ⊕ 
     (hthree : ∀ (core err : ℤ × ℤ → bf.Grp → Fin 4 → ColumnL2 (bf.Lab ⊕ Fin fp.Mc))
         (S' : Finset (ℤ × ℤ)), S' ⊆ S.filter (fun I => ¬ ∃ e ∈ C,
           dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2) → ∀ {Bc : ℝ}, 0 ≤ Bc →
-        (∀ I ∈ S', ∀ G ∈ gs I, ∀ l,
-          ‖core I G l‖ ≤ Bc * Real.sqrt (dyadicGridLength A.G I.1)) →
+        (∀ I ∈ S', ∀ G ∈ gs I, ∀ l, ‖core I G l‖ ≤ Bc * Real.sqrt (dyadicGridLength A.G I.1)) →
         ∑ I ∈ S', dyadicGridLength A.G I.1 * min η (∑ σ ∈ Finset.univ.filter
-          (fun σ : Fin 4 → Fin 3 => (∀ l, σ l ≠ 2) ∧ 3 ≤ patternCount σ 1),
-            ‖∑ G ∈ gs I, fp.Λc I
+          (fun σ : Fin 4 → Fin 3 => (∀ l, σ l ≠ 2) ∧ 3 ≤ patternCount σ 1), ‖∑ G ∈ gs I, fp.Λc I
               (patternPiece (core I G) (fun l => (D.toLeafQ qG).sv l G I) (err I G) σ)‖) ≤ B₃ Bc)
     -- the physical errors (`eq:physical-error`) and the active multiplicity
     {Ee M : ℝ} (hEe : ∑ I ∈ S, ∑ G ∈ gs I, ∑ l, ‖(D.withQ0 (qG G)).errAt L l G I‖ ^ 2 ≤ Ee)
     (hM : ∑ I ∈ S, dyadicGridLength A.G I.1 * (gs I).card ≤ M)
     {ρ₂ : ℝ} (hρ₂ : 0 < ρ₂) (hρ₂1 : ρ₂ < 1) :
-    ∃ C₂ : Finset (ℤ × ℤ), C₂ ⊆ S ∧ dyadicRootLength A.G C₂ ≤ ρ₂ * dyadicGridLength A.G A.R.1 ∧
-      (∀ I ∈ (S.filter (fun I => ¬ ∃ e ∈ C,
-          dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2)).filter
-          (fun I => ¬ ∃ e ∈ C₂, dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2),
-        ∀ G ∈ gs I, ∀ l,
-        ‖(D.withQ0 (qG G)).coreAt l G I‖ ≤ coreBd B₀ (D.T2 cc kk Vl ρ₂) * Real.sqrt
-            (dyadicGridLength A.G I.1) ∧
-        ‖(D.withQ0 (qG G)).errAt L l G I‖ ≤ errBd B₀ (D.T2 cc kk Vl ρ₂) * Real.sqrt
-            (dyadicGridLength A.G I.1) ∧
-        ‖(D.toLeafQ qG).sv l G I‖ ≤ Real.sqrt Tc * Real.sqrt (dyadicGridLength A.G I.1)) ∧
-      ∑ I ∈ (S.filter (fun I => ¬ ∃ e ∈ C,
-          dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2)).filter
-          (fun I => ¬ ∃ e ∈ C₂, dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2),
-        dyadicGridLength A.G I.1 * min η ‖∑ G ∈ gs I, fp.Λc I (fun l => (D.toLeafQ qG).out l G I)‖ ≤
-      B₂ + 82 * (81 * (localFormUniformConstant κ' * (coreBd B₀ (D.T2 cc kk Vl ρ₂) +
-          errBd B₀ (D.T2 cc kk Vl ρ₂) + Real.sqrt Tc) ^ 3) * (Real.sqrt (4 * M) * Real.sqrt Ee)) +
-        82 * B₃ (coreBd B₀ (D.T2 cc kk Vl ρ₂)) +
-        ∑ I ∈ (S.filter (fun I => ¬ ∃ e ∈ C,
-            dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2)).filter
-            (fun I => ¬ ∃ e ∈ C₂, dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2),
-          dyadicGridLength A.G I.1 * min η ‖∑ τ ∈ Finset.univ.filter
-            (fun τ : Fin 4 → Fin 3 => (∀ l, τ l ≠ 2) ∧ 3 ≤ patternCount τ 0),
-            ∑ G ∈ gs I, fp.Λc I (patternPiece (fun l => (D.withQ0 (qG G)).coreAt l G I)
-              (fun l => (D.toLeafQ qG).sv l G I) (fun l => (D.withQ0 (qG G)).errAt L l G I) τ)‖ :=
+    ∃ C₂ : Finset (ℤ × ℤ), C₂ ⊆ S ∧ dyadicRootLength A.G C₂ ≤ ρ₂ * dyadicGridLength A.G A.R.1 ∧ (∀
+      I ∈ (S.filter (fun I => ¬ ∃ e ∈ C, dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1
+      e.2)).filter (fun I => ¬ ∃ e ∈ C₂, dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2),
+      ∀ G ∈ gs I, ∀ l, ‖(D.withQ0 (qG G)).coreAt l G I‖ ≤ coreBd B₀ (D.T2 cc kk Vl ρ₂) * Real.sqrt
+      (dyadicGridLength A.G I.1) ∧ ‖(D.withQ0 (qG G)).errAt L l G I‖ ≤ errBd B₀ (D.T2 cc kk Vl ρ₂)
+      * Real.sqrt (dyadicGridLength A.G I.1) ∧ ‖(D.toLeafQ qG).sv l G I‖ ≤ Real.sqrt Tc *
+      Real.sqrt (dyadicGridLength A.G I.1)) ∧ ∑ I ∈ (S.filter (fun I => ¬ ∃ e ∈ C, dyadicGridCell
+      A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2)).filter (fun I => ¬ ∃ e ∈ C₂, dyadicGridCell A.G
+      I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2), dyadicGridLength A.G I.1 * min η ‖∑ G ∈ gs I, fp.Λc I
+      (fun l => (D.toLeafQ qG).out l G I)‖ ≤ B₂ + 82 * (81 * (localFormUniformConstant κ' *
+      (coreBd B₀ (D.T2 cc kk Vl ρ₂) + errBd B₀ (D.T2 cc kk Vl ρ₂) + Real.sqrt Tc) ^ 3) *
+      (Real.sqrt (4 * M) * Real.sqrt Ee)) + 82 * B₃ (coreBd B₀ (D.T2 cc kk Vl ρ₂)) + ∑ I ∈
+      (S.filter (fun I => ¬ ∃ e ∈ C, dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1
+      e.2)).filter (fun I => ¬ ∃ e ∈ C₂, dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2),
+      dyadicGridLength A.G I.1 * min η ‖∑ τ ∈ Finset.univ.filter (fun τ : Fin 4 → Fin 3 => (∀ l, τ
+      l ≠ 2) ∧ 3 ≤ patternCount τ 0), ∑ G ∈ gs I, fp.Λc I (patternPiece (fun l => (D.withQ0 (qG
+      G)).coreAt l G I) (fun l => (D.toLeafQ qG).sv l G I) (fun l => (D.withQ0 (qG G)).errAt L l G
+      I) τ)‖ :=
                   by
   set! G0 := Real.exp ((4096 * (cc + 1) * (1024 * (cc + 1) + cc + 7) + cc ^ 2 + 3) *
     (1 + Real.log (2 * kk)) ^ 2)
   -- the second cut for the rolling and linear sides
   set! a : Fin 4 → ℤ × ℤ → ℝ := fun l I => if D.u = some l then 0 else
-    ∑ G ∈ gs I, (‖columnL2Restriction (dyadicGridCell A.G I.1 I.2)
-      (dyadicGridCell_measurable A.G I.1 I.2) (D.roll l G I.1)‖ ^ 2 +
-      ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2)
-        (dyadicGridCell_measurable A.G I.1 I.2) ((D.withQ0 (qG G)).pV l G I.1)‖ ^ 2) /
+    ∑ G ∈ gs I, (‖columnL2Restriction (dyadicGridCell A.G I.1 I.2) (dyadicGridCell_measurable A.G
+      I.1 I.2) (D.roll l G I.1)‖ ^ 2 + ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2)
+      (dyadicGridCell_measurable A.G I.1 I.2) ((D.withQ0 (qG G)).pV l G I.1)‖ ^ 2) /
       dyadicGridLength A.G I.1 with ha_def
   have ha : ∀ l, ∀ I ∈ S, 0 ≤ a l I := fun l I _ => by
     simp only [ha_def]
@@ -257,37 +267,15 @@ theorem core_reduction (qG : bf.Grp → ℕ) (L : ∀ l G, LiftData (bf.Lab ⊕ 
     hρ₂ hρ₂1
   have hT2 : (∑ v, Bv v) / ρ₂ = D.T2 cc kk Vl ρ₂ := rfl
   set T₂ := D.T2 cc kk Vl ρ₂
-  set S₁ := S.filter (fun I => ¬ ∃ e ∈ C,
-    dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2)
+  set S₁ := S.filter (fun I => ¬ ∃ e ∈ C, dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2)
   set! S₂ := S₁.filter (fun I => ¬ ∃ e ∈ C₂,
     dyadicGridCell A.G I.1 I.2 ⊆ dyadicGridCell A.G e.1 e.2)
   have hS₂₁ : S₂ ⊆ S₁ := Finset.filter_subset _ _
   have hS₁ : S₁ ⊆ S := Finset.filter_subset _ _
   -- the sides on retained cells (the side cap)
   have hsv : ∀ I ∈ S₁, ∀ G ∈ gs I, ∀ l,
-      ‖(D.toLeafQ qG).sv l G I‖ ≤ Real.sqrt Tc * Real.sqrt (dyadicGridLength A.G I.1) := by
-    intro I hI G hG l
-    have hr := dyadicGridLength_pos A.G I.1
-    have hIx := dyadicGridCell_left_mem A.G I.1 I.2
-    have h1 : (D.toLeafQ qG).ns l G I ^ 2 ≤ Tc := by
-      refine le_trans ?_ (hcap (dyadicGridLeft A.G I.1 I.2))
-      refine le_trans ?_ (Finset.single_le_sum (f := fun I => ∑ G ∈ gs I, (D.toLeafQ qG).s2 G I)
-        (fun J _ => Finset.sum_nonneg fun G _ => (D.toLeafQ qG).s2_nonneg G J)
-        (Finset.mem_filter.mpr ⟨hI, hIx⟩))
-      refine le_trans ?_ (Finset.single_le_sum (f := fun G => (D.toLeafQ qG).s2 G I)
-        (fun G _ => (D.toLeafQ qG).s2_nonneg G I) hG)
-      exact Finset.single_le_sum (f := fun l => (D.toLeafQ qG).ns l G I ^ 2) (fun l _ => sq_nonneg
-          _)
-        (Finset.mem_univ l)
-    have h2 : (D.toLeafQ qG).ns l G I ≤ Real.sqrt Tc := by
-      rw [← Real.sqrt_sq ((D.toLeafQ qG).ns_nonneg l G I)]
-      exact Real.sqrt_le_sqrt h1
-    have h3 : ‖(D.toLeafQ qG).sv l G I‖ = (D.toLeafQ qG).ns l G I * Real.sqrt (dyadicGridLength A.G
-        I.1) := by
-      unfold SideLeafM.ns
-      rw [div_mul_cancel₀ _ (Real.sqrt_pos.mpr hr).ne']
-    rw [h3]
-    exact mul_le_mul_of_nonneg_right h2 (Real.sqrt_nonneg _)
+      ‖(D.toLeafQ qG).sv l G I‖ ≤ Real.sqrt Tc * Real.sqrt (dyadicGridLength A.G I.1) :=
+    core_reduction_hsv (D.toLeafQ qG) hcap
   -- the rolling and linear sides on retained cells (the second cut)
   have hrv : ∀ I ∈ S₂, ∀ G ∈ gs I, ∀ l, D.u ≠ some l →
       ‖columnL2Restriction (dyadicGridCell A.G I.1 I.2) (dyadicGridCell_measurable A.G I.1 I.2)
@@ -320,21 +308,18 @@ theorem core_reduction (qG : bf.Grp → ℕ) (L : ∀ l G, LiftData (bf.Lab ⊕ 
     (∀ l, τ l ≠ 2) ∧ 3 ≤ patternCount τ 1),
     ‖∑ G ∈ gs I, fp.Λc I (patternPiece (fun l => (D.withQ0 (qG G)).coreAt l G I)
       (fun l => (D.toLeafQ qG).sv l G I) (fun l => (D.withQ0 (qG G)).errAt L l G I) τ)‖ with hT_def
-  set! Rr : ℤ × ℤ → ℝ := fun I => ‖∑ σ ∈ Finset.univ.filter
-    (fun σ : Fin 4 → Fin 3 => (∀ l, σ l ≠ 2) ∧
-      (Finset.univ.filter fun l => σ l = 0).card = 2 ∧
-      (Finset.univ.filter fun l => σ l = 1).card = 2),
-    ∑ G ∈ gs I, fp.Λc I
-      (fun l => if σ l = 0 then (D.toLeafQ qG).out l G I else (D.toLeafQ qG).sv l G I)‖ with hR_def
+  set! Rr : ℤ × ℤ → ℝ := fun I => ‖∑ σ ∈ Finset.univ.filter (fun σ : Fin 4 → Fin 3 => (∀ l, σ l ≠
+    2) ∧ (Finset.univ.filter fun l => σ l = 0).card = 2 ∧ (Finset.univ.filter fun l => σ l =
+    1).card = 2), ∑ G ∈ gs I, fp.Λc I (fun l => if σ l = 0 then (D.toLeafQ qG).out l G I else
+    (D.toLeafQ qG).sv l G I)‖ with hR_def
   set! Cc : ℤ × ℤ → ℝ := fun I => ‖∑ τ ∈ Finset.univ.filter
     (fun τ : Fin 4 → Fin 3 => (∀ l, τ l ≠ 2) ∧ 3 ≤ patternCount τ 0),
     ∑ G ∈ gs I, fp.Λc I (patternPiece (fun l => (D.withQ0 (qG G)).coreAt l G I)
       (fun l => (D.toLeafQ qG).sv l G I) (fun l => (D.withQ0 (qG G)).errAt L l G I) τ)‖ with hC_def
-  have hcell : ∀ I ∈ S₂, dyadicGridLength A.G I.1 *
-      min η ‖∑ G ∈ gs I, fp.Λc I (fun l => (D.toLeafQ qG).out l G I)‖ ≤
-      dyadicGridLength A.G I.1 * min η (Rr I) + 82 * (dyadicGridLength A.G I.1 * E I) +
-        82 * (dyadicGridLength A.G I.1 * min η (Tt I)) +
-        dyadicGridLength A.G I.1 * min η (Cc I) := by
+  have hcell : ∀ I ∈ S₂, dyadicGridLength A.G I.1 * min η ‖∑ G ∈ gs I, fp.Λc I (fun l =>
+      (D.toLeafQ qG).out l G I)‖ ≤ dyadicGridLength A.G I.1 * min η (Rr I) + 82 *
+      (dyadicGridLength A.G I.1 * E I) + 82 * (dyadicGridLength A.G I.1 * min η (Tt I)) +
+      dyadicGridLength A.G I.1 * min η (Cc I) := by
     intro I hI
     have hIS := hS₁ (hS₂₁ hI)
     have hr := dyadicGridLength_pos A.G I.1
@@ -346,21 +331,18 @@ theorem core_reduction (qG : bf.Grp → ℕ) (L : ∀ l G, LiftData (bf.Lab ⊕ 
     have := mul_le_mul_of_nonneg_left h3 hr.le
     nlinarith only [hr, h3]
   calc _ ≤ ∑ I ∈ S₂, (dyadicGridLength A.G I.1 * min η (Rr I) +
-        82 * (dyadicGridLength A.G I.1 * E I) +
-        82 * (dyadicGridLength A.G I.1 * min η (Tt I)) +
+        82 * (dyadicGridLength A.G I.1 * E I) + 82 * (dyadicGridLength A.G I.1 * min η (Tt I)) +
         dyadicGridLength A.G I.1 * min η (Cc I)) := Finset.sum_le_sum hcell
-    _ = ∑ I ∈ S₂, dyadicGridLength A.G I.1 * min η (Rr I) +
-        82 * ∑ I ∈ S₂, dyadicGridLength A.G I.1 * E I +
-        82 * ∑ I ∈ S₂, dyadicGridLength A.G I.1 * min η (Tt I) +
-        ∑ I ∈ S₂, dyadicGridLength A.G I.1 * min η (Cc I) := by
+    _ = ∑ I ∈ S₂, dyadicGridLength A.G I.1 * min η (Rr I) + 82 * ∑ I ∈ S₂, dyadicGridLength A.G
+        I.1 * E I + 82 * ∑ I ∈ S₂, dyadicGridLength A.G I.1 * min η (Tt I) + ∑ I ∈ S₂,
+        dyadicGridLength A.G I.1 * min η (Cc I) := by
         simp only [Finset.sum_add_distrib, Finset.mul_sum]
     _ ≤ _ := by
         have hR : ∑ I ∈ S₂, dyadicGridLength A.G I.1 * min η (Rr I) ≤ B₂ := by
           refine le_trans (Finset.sum_le_sum_of_subset_of_nonneg hS₂₁ fun I _ _ =>
             mul_nonneg (dyadicGridLength_pos A.G I.1).le (le_min hη (norm_nonneg _))) htwo
         have hEr := error_patterns_le S₂ (fun I => dyadicGridLength A.G I.1)
-          (fun I _ => dyadicGridLength_pos A.G I.1) gs fp.Λc
-          (localFormUniformConstant_nonneg κ')
+          (fun I _ => dyadicGridLength_pos A.G I.1) gs fp.Λc (localFormUniformConstant_nonneg κ')
           (by unfold coreBd errBd; positivity : 0 ≤ coreBd B₀ T₂ + errBd B₀ T₂ + Real.sqrt Tc)
           (fun I _ x => fp.norm_Λc_leM I x) (fun I G l => (D.withQ0 (qG G)).coreAt l G I)
           (fun I G l => (D.toLeafQ qG).sv l G I) (fun I G l => (D.withQ0 (qG G)).errAt L l G I)
@@ -377,8 +359,7 @@ theorem core_reduction (qG : bf.Grp → ℕ) (L : ∀ l G, LiftData (bf.Lab ⊕ 
           (le_trans (Finset.sum_le_sum_of_subset_of_nonneg (hS₂₁.trans hS₁) fun I _ _ =>
             Finset.sum_nonneg fun G _ => Finset.sum_nonneg fun l _ => sq_nonneg _) hEe)
         have hTh := hthree (fun I G l => (D.withQ0 (qG G)).coreAt l G I) (fun I G l => (D.withQ0
-            (qG G)).errAt L l G I) S₂ hS₂₁
-          (by unfold coreBd; positivity : (0 : ℝ) ≤ coreBd B₀ T₂)
+          (qG G)).errAt L l G I) S₂ hS₂₁ (by unfold coreBd; positivity : (0 : ℝ) ≤ coreBd B₀ T₂)
           (fun I hI G hG l => (hsizes I hI G hG l).1)
         linarith
 
@@ -997,7 +978,7 @@ theorem selected_in_pred_of_rep (hstab : D.Stab) (G : bf.Grp) (I : ℤ × ℤ) (
     (ha : a ∈ ((D.Ms l G).blockComps D.S D.hA (A.blkStart D.S.K I.1) (D.preAt I)).E
       (h - D.SP.Δ) m)
     (x : (D.Ms l G).alive (ancAt A.G (D.preAt I) (A.blkStart D.S.K I.1 - 4 * D.S.K)))
-    (hxK : x.1 ∈ K) :
+    (hxK : x.val ∈ K) :
     x ∈ ((D.Ms l G).blockComps D.S D.hA (A.blkStart D.S.K I.1) (D.preAt I)).E (h - D.SP.Δ) a := by
   set C := (D.Ms l G).blockComps D.S D.hA (A.blkStart D.S.K I.1) (D.preAt I)
   obtain ⟨x₀, rfl, hx₀⟩ := hK
@@ -1060,7 +1041,7 @@ noncomputable def torusξ (h : ℕ) (i : Fin Ms.zc.dim) : ℝ :=
 noncomputable def torusG {U : ℤ × ℤ} (h : ℕ) (xs : ℝ) (F : Finset (Ms.alive U))
     (α : Ms.alive U → ℂ) (n : Ms.alive U → Fin Ms.zc.dim → ℤ) (u : Fin Ms.zc.dim → ℝ) : ℂ :=
   cutoffP Ms.δc Ms.ρ (fun i => (S.Q0 * ModeSchedule.Lh h) * u i + Ms.zc.θ i * xs) *
-    ∑ m ∈ F, α m * ((Real.fourierChar (Ms.phase m.1 xs) : ℂ) *
+    ∑ m ∈ F, α m * ((Real.fourierChar (Ms.phase m.val xs) : ℂ) *
       (Real.fourierChar (∑ i, (n m i : ℝ) * u i) : ℂ))
 
 /-- The periodic factor is periodic on the `ξ` torus (`L_h` is an integer). -/
@@ -1113,26 +1094,26 @@ theorem cell_torus_form {b : ℤ} {J : ℤ × ℤ} (hJ : J.1 = b - 2 * S.K) {I :
       (∀ m ∈ F, ∀ i, |(n m i : ℝ)| ≤
         Fintype.card (Ms.alive (ancAt Gd J (b - 4 * S.K))) * S.Eh h) ∧
       ∀ y ∈ dyadicGridCell Gd I.1 I.2,
-        ‖∑ m ∈ F, α m * Ms.wave m.1 y -
+        ‖∑ m ∈ F, α m * Ms.wave m.val y -
           (Real.fourierChar ((Ms.cl : ℝ) * centerPhase Ms.zc Ms.ρ y) : ℂ) *
-            (Real.fourierChar (Ms.slope a.1 xs * (y - xs)) : ℂ) *
+            (Real.fourierChar (Ms.slope a.val xs * (y - xs)) : ℂ) *
             Ms.torusG S h xs F α n (fun i => Ms.torusξ S h i * (y - xs))‖ ≤
           (S.Dstar ^ 150)⁻¹ * ∑ m ∈ F, ‖α m‖ := by
   have hK0 : (0 : ℤ) ≤ S.K := Nat.cast_nonneg _
   have hD0 : (0 : ℝ) < S.Dstar := by linarith
   have hU1 : (ancAt Gd J (b - 4 * S.K)).1 = b - 4 * S.K := rfl
   -- the curvature of the selected modes at the admission scale
-  have hlam : ∀ m ∈ F, |Ms.lamOf m.1| ≤ Ms.Λ / dyadicGridLength Gd (ancAt Gd J (b - 4 * S.K)).1 ^
+  have hlam : ∀ m ∈ F, |Ms.lamOf m.val| ≤ Ms.Λ / dyadicGridLength Gd (ancAt Gd J (b - 4 * S.K)).1 ^
       2 := by
     intro m _
-    have hmU := (Ms.mem_alive).mp m.2
+    have hmU := (Ms.mem_alive).mp m.property
     have hRU : dyadicGridLength Gd (ancAt Gd J (b - 4 * S.K)).1 ≤ dyadicGridLength Gd (Ms.cellOf
-        m.1).1 :=
+        m.val).1 :=
       dyadicGridLength_le_of_subset Gd hmU
     have hU0 := dyadicGridLength_pos Gd (ancAt Gd J (b - 4 * S.K)).1
     rw [le_div_iff₀ (pow_pos hU0 2)]
     exact le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hU0.le hRU 2) (abs_nonneg _))
-      (Ms.lam_le m.1)
+      (Ms.lam_le m.val)
   obtain ⟨n, hn, hform⟩ := Ms.group_torus_form S hA (show J.1 ≤ b + S.K by omega) a F hF α hlam
   refine ⟨n, hn, fun y hy => ?_⟩
   have hxJ : xs ∈ Set.Icc (dyadicGridLeft Gd J.1 J.2)
@@ -1142,12 +1123,12 @@ theorem cell_torus_form {b : ℤ} {J : ℤ × ℤ} (hJ : J.1 = b - 2 * S.K) {I :
     exact ⟨this.1, this.2.le⟩
   have h1 := hform xs hxJ y
   -- the main term is the claimed torus form
-  have hmain : Ms.gauge y * ((Real.fourierChar (Ms.slope a.1 xs * (y - xs)) : ℂ) *
-      ∑ m ∈ F, α m * ((Real.fourierChar (Ms.phase m.1 xs) : ℂ) *
+  have hmain : Ms.gauge y * ((Real.fourierChar (Ms.slope a.val xs * (y - xs)) : ℂ) *
+      ∑ m ∈ F, α m * ((Real.fourierChar (Ms.phase m.val xs) : ℂ) *
         (Real.fourierChar (-((-(∑ i, (n m i : ℝ) * (Ms.zc.θ i / S.Q0)) /
           ModeSchedule.Lh h) * (y - xs))) : ℂ))) =
       (Real.fourierChar ((Ms.cl : ℝ) * centerPhase Ms.zc Ms.ρ y) : ℂ) *
-        (Real.fourierChar (Ms.slope a.1 xs * (y - xs)) : ℂ) *
+        (Real.fourierChar (Ms.slope a.val xs * (y - xs)) : ℂ) *
         Ms.torusG S h xs F α n (fun i => Ms.torusξ S h i * (y - xs)) := by
     have hQL : (S.Q0 : ℝ) * ModeSchedule.Lh h ≠ 0 := by
       unfold ModeSchedule.Lh; positivity
@@ -1185,7 +1166,7 @@ theorem cell_torus_form {b : ℤ} {J : ℤ × ℤ} (hJ : J.1 = b - 2 * S.K) {I :
     dyadicGridLength_le_pow Gd (by rw [hU1]; push_cast; omega)
   have hJ0 := dyadicGridLength_pos Gd J.1
   have hU0 := dyadicGridLength_pos Gd (ancAt Gd J (b - 4 * S.K)).1
-  have hΛ0 : 0 ≤ Ms.Λ := le_trans (by positivity) (Ms.lam_le a.1)
+  have hΛ0 : 0 ≤ Ms.Λ := le_trans (by positivity) (Ms.lam_le a.val)
   set! q : ℝ := (2 : ℝ)⁻¹ ^ S.K with hq
   have hq0 : 0 ≤ q := by positivity
   have hq2 : q ^ 2 = (2 : ℝ)⁻¹ ^ (2 * S.K) := by rw [hq, ← pow_mul, mul_comm]

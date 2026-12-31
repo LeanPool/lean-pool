@@ -41,7 +41,7 @@ lemma intervalRep_hom_ext {U V : Set (WithBot I)} [U.OrdConnected] [V.OrdConnect
   intro f
   funext x
   by_cases hU : t ∈ U
-  · rw [app_apply_eq_mul φ hU f x, app_apply_eq_mul ψ hU f x, h t hU x.2]
+  · rw [app_apply_eq_mul φ hU f x, app_apply_eq_mul ψ hU f x, h t hU x.property]
   · rw [intervalRep_obj_eq_zero hU f, map_zero, map_zero]
 
 lemma oneAt_ne_zero {U : Set (WithBot I)} [U.OrdConnected] {t : WithBot I} (ht : t ∈ U) :

@@ -36,7 +36,7 @@ example {x y : Surreal} (hx : x.IsOmnificInteger) (hy : y.IsOmnificInteger)
 /-- The public normal form of the transported product computes to the Hahn product. -/
 example (x y : Surreal.OmnificInteger) :
     (x.normalFormProduct y : Surreal).toHahnSeries =
-      x.1.toHahnSeries * y.1.toHahnSeries :=
+      x.val.toHahnSeries * y.val.toHahnSeries :=
   Surreal.OmnificInteger.toHahnSeries_normalFormProduct x y
 
 /-- Transported normal-form multiplication is the ordinary omnific-integer multiplication. -/

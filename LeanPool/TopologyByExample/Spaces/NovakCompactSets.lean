@@ -43,7 +43,7 @@ theorem finite_of_closed_subset {K : Set (Ultrafilter ℕ)} (hK : IsClosed K)
 /-- Every compact subset of Novak's space is finite. -/
 theorem finite_of_isCompact {K : Set Carrier} (hK : IsCompact K) : K.Finite := by
   have hf : (Subtype.val '' K : Set (Ultrafilter ℕ)).Finite :=
-    finite_of_closed_subset (hK.image continuous_subtype_val).isClosed
+    finite_of_closed_subset (hK.image continuous_subtypeVal).isClosed
       (by rintro _ ⟨x, _, rfl⟩; exact x.property)
   exact hf.of_finite_image Subtype.val_injective.injOn
 

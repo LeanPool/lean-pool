@@ -297,11 +297,11 @@ theorem valStar_eq_zero_of_rejects {n : ℕ}
       ∃ d, rejectConstraint d ∈ V.consOf n (CL.toBits x) (CL.toBits y) aR bR) :
     V.valStar n = 0 := by
   refine quantumValue_eq_zero_of_reject _ fun x y a b => ?_
-  change decide ((V.tgame n).Accepts x y a.1 b.1) = false
+  change decide ((V.tgame n).Accepts x y a.val b.val) = false
   rw [decide_eq_false_iff_not]
   intro hacc
-  obtain ⟨d, hd⟩ := h x y (a.1.take ((V.tgame n).lenR x)) (b.1.take ((V.tgame n).lenR y))
-  exact not_satisfies_rejectConstraint d (a.1 ++ b.1) (hacc.2.2 _ hd)
+  obtain ⟨d, hd⟩ := h x y (a.val.take ((V.tgame n).lenR x)) (b.val.take ((V.tgame n).lenR y))
+  exact not_satisfies_rejectConstraint d (a.val ++ b.val) (hacc.2.2 _ hd)
 
 end TailoredVerifier
 

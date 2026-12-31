@@ -41,7 +41,7 @@ lemma Attached.isLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Nonempty 
   IsEigenform f P) (hr : Attached P r) (h : HasProductLabel f hw T d c χ t) (hA : IsPlaceOver A w) :
   IsFiniteTypeAt r A ∧ HasJumpsAt r A (jumps κ (Fintype.card n)) ∧
   IsLabelledAt A T d.factorial (fun s Q ↦ PolyKillsAt r A s Q ∧ (A.valuation
-  ℓ = 1 → (r s).1.det = Q.roots.prod)) (c * ∏ l, (X - C (charName T (χ l)).1) ^ t l) := by
+  ℓ = 1 → (r s).val.det = Q.roots.prod)) (c * ∏ l, (X - C (charName T (χ l)).val) ^ t l) := by
   suffices ∀ ⦃σ a⦄ _, _ ∧ _ ∧ _ from .imp_right (⟨·.1, (@this · · · |>.2.2)⟩)
     (this (exists_isTameExponent T hA d).1.choose_spec)
   have (x : K) a := (h.1.root_pow_eq_one (x := x) a).1
@@ -57,16 +57,16 @@ lemma Attached.isLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Nonempty 
       h₁.exists_eq_prod_of_splits T (by grind [pow_pred_eq_one_iff, card_ResField, w.one_lt_q])
     choose z hz ξ l o hξ using
       exists_sorted_of_detChar (ρ := localFormRep ..) (v_uniformizer w) isUnitary_localFormRep
-      (Fintype.equivFin n) (.of_comp (f := (charName T · |>.1)) (g := append ψ χ) (by simpa [←
+      (Fintype.equivFin n) (.of_comp (f := (charName T · |>.val)) (g := append ψ χ) (by simpa [←
       separable_prod_X_sub_C_iff])) (m := append 1 t) (by simpa) (x := ⟨f, hf⟩) (by
       simpa [-Units.ext_iff] using! h₄.1) (surjInv_eq _) (by simpa [labelChar_X_sub_C] using! h₄.2)
-    choose θ M using hr.exists_det_eq_avatar z.2 (he.of_mem_cyclicSpan hz l.1)
+    choose θ M using hr.exists_det_eq_avatar z.property (he.of_mem_cyclicSpan hz l.1)
     rw [← congr(map ιℓ.toRingHom $(hξ _ v)).trans (c := Multiset.prod _)]
     on_goal 1 =>
       simpa +contextual [M, v, hA.valuation_natCast_eq_one_iff, (θ.avatar_localArtin hA · u) ∘ .inl,
         (M.2.1 ..).1 v (.trans congr(rightRegular ℂ _ _ (atSplit hw $(by simp [reindexGL]))
         _) congr($((compactMean_eq_self _ (map_mem_levelSpace_of_commute l.2.1 fun _ ↦
-        .map (by ext; simp [mul_comm]) _)).symm.trans (l.2.2 (fun _ ↦ x) monotone_const)).1)),
+        .map (by ext; simp [mul_comm]) _)).symm.trans (l.2.2 (fun _ ↦ x) monotone_const)).val)),
         torusChar, normAbsChar, Pi.monoidHomMulEquiv] using hr.local_global_of_eigencharacter l
         (he.of_mem_cyclicSpan hz l.1) o hA ⟨_, _⟩ _ 0 (inv_mem hσ) u v
     simp [aroots, Y.pow_apply_charName T v u, Multiset.map_bind, Multiset.map_nsmul]; rfl
@@ -74,7 +74,8 @@ lemma Attached.isLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Nonempty 
     intro ⟨h₁, h₂, h₃, h₄⟩ hq σ a Y@⟨_, hg, hσ, φ, π, _, _, k, hφ, _, hz⟩
     have := Fact.mk hp
     choose μ u _ _ hd hu hb B D G using exists_step_of_local_char hw hA hp (.mk' (.ofAdd <|
-      .ofZMod p <| Valued.v ·.1 |>.log) (by simp)) (x₀ := uniformizer w) (by simp [map_eq_zero_iff])
+      .ofZMod p <| Valued.v ·.val |>.log) (by simp)) (x₀ := uniformizer w)
+          (by simp [map_eq_zero_iff])
       (by simp [← ofAdd_nsmul, ← map_nsmul]) (by simp +contextual)
     obtain ⟨⟨⟩, H⟩ := (hb u).2 rfl,
       (hA.artinAt_units_trivial_iff_unramified (symmetrise μ)).1 (by simp +contextual [G])
@@ -82,7 +83,7 @@ lemma Attached.isLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Nonempty 
     obtain ⟨a, ⟨j, hj⟩, i, e⟩ := (hA.ramification_in_tower _ B).2.1 H, exists_resField_hom w
       ((algebraMap (𝓞 (stepField μ)) (ResField u)).comp _)
         (fun _ ↦ (algebraMap_ResField_eq_zero.2 ·)),
-      exists_resField_hom u (φ.comp (algebraMap ..)) (B.centrePrime_liesOver.1 ▸ fun _ ↦ (k ·))
+      exists_resField_hom u (φ.comp (algebraMap ..)) (B.centrePrime_liesOver.over ▸ fun _ ↦ (k ·))
     have hq' : w.q ^ p =
       u.q := by simp [← hd, ← u.ncard_above_mul_ef_eq_finrank, *, absNorm_pow_inertiaDeg]
     algebraize [j, i]
@@ -100,7 +101,8 @@ lemma Attached.isLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Nonempty 
     have fieldDegree : finrank E (stepField μ) = finrank (ResField w) (ResField u) :=
       hd.trans degree.symm
     have primeDegree : (finrank (ResField w) (ResField u)).Prime := by simpa only [degree] using hp
-    choose _ n using by simpa using ((charName T).surjective <| .map j.1 <| charName T <| χ ·)
+    choose _ n using by simpa using ((charName T).surjective <| .map j.toMonoidHom <| charName T <|
+                          χ ·)
     obtain ⟨⟨f', hf', _, he', hs, hl⟩, hχ⟩ := exists_baseChange_hasLabel hw hu hb (by simp [D]) hj
       fieldDegree.symm hf (isChar_of_mem_virtualChars
         (((lift_labelChar_self T h₁).mul (prod_hom_rel .one fun _ _ _ ↦

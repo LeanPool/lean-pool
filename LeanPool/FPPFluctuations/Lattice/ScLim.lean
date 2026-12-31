@@ -156,8 +156,8 @@ theorem sc_tendsto_compact_window_in_probability {Ω : Type*} [MeasurableSpace �
   let B := Prod.fst '' R
   have hR : IsClosed R :=
     isClosed_le continuous_const
-      (((continuous_fst.eval (continuous_subtype_val.comp continuous_snd)).sub
-        (f.continuous.comp (continuous_subtype_val.comp continuous_snd))).abs)
+      (((continuous_fst.eval (continuous_subtypeVal.comp continuous_snd)).sub
+        (f.continuous.comp (continuous_subtypeVal.comp continuous_snd))).abs)
   have hB : IsClosed B := isClosedMap_fst_of_compactSpace R hR
   have hf : f ∉ B := by
     rintro ⟨⟨g, z⟩, hz, rfl⟩

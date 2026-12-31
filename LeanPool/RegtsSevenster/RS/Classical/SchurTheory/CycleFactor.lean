@@ -37,11 +37,11 @@ a permutation is the product of the power sums of its orbit
 sizes. -/
 theorem sum_fixedFun_eq_prod_orbits (x : Fin N → ℂ)
     (π : Equiv.Perm (Fin n)) :
-    (∑ f : {f : Fin n → Fin N // f ∘ π = f}, ∏ i, x (f.1 i)) =
+    (∑ f : {f : Fin n → Fin N // f ∘ π = f}, ∏ i, x (f.val i)) =
       ∏ O : OrbitSpace π, pVal x (orbCard π O) := by
   classical
   rw [Fintype.sum_equiv (fixedFunEquiv π (Fin N))
-    (fun f => ∏ i, x (f.1 i))
+    (fun f => ∏ i, x (f.val i))
     (fun g => ∏ O, x (g O) ^ orbCard π O) ?_]
   · -- the coloured-orbit sum is the product of power sums
     rw [show (∏ O : OrbitSpace π, pVal x (orbCard π O)) =
@@ -53,14 +53,14 @@ theorem sum_fixedFun_eq_prod_orbits (x : Fin N → ℂ)
     intro f
     rw [← Finset.prod_fiberwise_of_maps_to
       (g := orbitOf π) (t := (Finset.univ : Finset (OrbitSpace π)))
-      (fun i _ => Finset.mem_univ _) (fun i => x (f.1 i))]
+      (fun i _ => Finset.mem_univ _) (fun i => x (f.val i))]
     refine Finset.prod_congr rfl fun O _ => ?_
     have hfib : Finset.univ.filter (fun i => orbitOf π i = O) =
         orbFibre π O := by
       rw [orbFibre]
     rw [hfib]
     rw [Finset.prod_congr rfl (fun i hi =>
-      show x (f.1 i) = x (fixedFunEquiv π (Fin N) f O) from by
+      show x (f.val i) = x (fixedFunEquiv π (Fin N) f O) from by
         rw [← (mem_orbFibre π).mp hi]
         exact (congrArg x
           (fixedFunEquiv_apply_orbitOf π f i)).symm)]

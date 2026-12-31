@@ -47,7 +47,7 @@ theorem profileCost_K_nonneg (μ : PtNorm 1) {t l : ℝ}
 
 /-- Local two-sided tangent comparison and strict convexity give a uniform angular gap. -/
 theorem profileCost_K_far_norm_lower (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) {u c : ℝ}
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) {u c : ℝ}
     (hu : 0 < u) (hc : 0 < c)
     (hcompare : ∀ t : ℝ, |t| ≤ 5 / 4 →
       c * secondDiff μ t u ≤ regTangent μ t (deriv (slopeCost μ) t) u ∧

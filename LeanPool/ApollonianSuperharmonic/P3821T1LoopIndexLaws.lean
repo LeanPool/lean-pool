@@ -62,6 +62,59 @@ private theorem integralIndex :
   rw [hn]
   field_simp
 
+private theorem exists_translated_angular_lift (theta : C(unitInterval, ℝ)) (c : ℝ)
+    (hthetaDiff : theta 1 - theta 0 = c) :
+    ∃ Θ : C(ℝ, ℝ), (∀ (x : ℝ) (k : ℤ), Θ (x + (k : ℝ)) = Θ x + c * (k : ℝ)) ∧
+      ∀ x : unitInterval, Θ (x : ℝ) = theta x := by
+  change theta ⟨1, by norm_num⟩ - theta ⟨0, by norm_num⟩ = c at hthetaDiff
+  let clamp01 : ℝ → ℝ := fun x => min 1 (max 0 x)
+  have hmaxCont : Continuous (fun x : ℝ => max 0 x) :=
+    continuous_max.comp (continuous_const.prodMk continuous_id)
+  have hclampCont : Continuous clamp01 := by
+    exact continuous_min.comp (continuous_const.prodMk hmaxCont)
+  have hclampBounds (x : ℝ) : clamp01 x ∈ Set.Icc (0 : ℝ) 1 := by
+    constructor
+    · exact le_min (by norm_num) (le_max_left _ _)
+    · exact min_le_left _ _
+  let f : ℝ → ℝ := fun x => theta ⟨clamp01 x, hclampBounds x⟩ - c * clamp01 x
+  have hfCont : Continuous f := by
+    apply Continuous.sub
+    · exact theta.continuous.comp (Continuous.subtype_mk hclampCont hclampBounds)
+    · exact continuous_const.mul hclampCont
+  have hfEnds : f 0 = f 1 := by
+    have h0 : clamp01 0 = 0 := by simp [clamp01]
+    have h1 : clamp01 1 = 1 := by simp [clamp01]
+    simp only [f, h0, h1]
+    change theta ⟨0, by norm_num⟩ - c * 0 = theta ⟨1, by norm_num⟩ - c * 1
+    linarith [hthetaDiff]
+  let Θ : C(ℝ, ℝ) :=
+    ⟨fun x => f (Int.fract x) + c * x,
+      (ContinuousOn.comp_fract'' hfCont.continuousOn hfEnds).add
+        (continuous_const.mul continuous_id)⟩
+  have hThetaShift (x : ℝ) (k : ℤ) :
+      Θ (x + (k : ℝ)) = Θ x + c * (k : ℝ) := by
+    simp only [Θ, ContinuousMap.coe_mk, Int.fract_add_intCast]
+    ring
+  have hThetaOn (x : unitInterval) : Θ (x : ℝ) = theta x := by
+    by_cases hx : (x : ℝ) = 1
+    · rw [show x = (1 : unitInterval) from Subtype.ext hx]
+      have hfract1 : Int.fract (1 : ℝ) = 0 := by norm_num [Int.fract]
+      change f (Int.fract (1 : ℝ)) + c * 1 = theta (1 : unitInterval)
+      rw [hfract1]
+      have hclamp0 : clamp01 0 = 0 := by simp [clamp01]
+      simp only [f, hclamp0]
+      simp only [mul_zero, sub_zero, mul_one]
+      change theta ⟨0, by norm_num⟩ + c = theta ⟨1, by norm_num⟩
+      linarith [hthetaDiff]
+    have hxlt : (x : ℝ) < 1 := lt_of_le_of_ne x.property.2 hx
+    have hfract : Int.fract (x : ℝ) = (x : ℝ) :=
+      Int.fract_eq_self.2 ⟨x.property.1, hxlt⟩
+    have hclamp : clamp01 (x : ℝ) = (x : ℝ) := by
+      simp [clamp01, x.property.1, le_of_lt hxlt]
+    simp only [Θ, ContinuousMap.coe_mk, hfract, f, hclamp]
+    ring
+  exact ⟨Θ, hThetaShift, hThetaOn⟩
+
 private theorem compositionIndex :
     (∀ (g : C((↑unitInterval : Type), ℂ)), ∀ (p : ℂ), (∀ (t : (↑unitInterval : Type)), (g :
         (↑unitInterval : Type) → ℂ) t ≠ p) → ∃ (theta : C((↑unitInterval : Type), ℝ)), (∀ (t :
@@ -79,7 +132,7 @@ private theorem compositionIndex :
             ℂ), (∀ z, g z ≠ p) →
       P3821T1LoopIndex (g.comp alpha) p =
         P3821T1LoopIndex
-          ((⟨fun z : Circle => (z : ℂ), continuous_subtype_val⟩ :
+          ((⟨fun z : Circle => (z : ℂ), continuous_subtypeVal⟩ :
             C(Circle, ℂ)).comp alpha) 0 *
         P3821T1LoopIndex g p)) := by
   classical
@@ -104,54 +157,7 @@ private theorem compositionIndex :
         simpa using hthetaInd theta htheta
       _ = 2 * Real.pi * (m : ℝ) := hm
   let c : ℝ := 2 * Real.pi * (m : ℝ)
-  let clamp01 : ℝ → ℝ := fun x => min 1 (max 0 x)
-  have hmaxCont : Continuous (fun x : ℝ => max 0 x) :=
-    continuous_max.comp (continuous_const.prodMk continuous_id)
-  have hclampCont : Continuous clamp01 := by
-    exact continuous_min.comp (continuous_const.prodMk hmaxCont)
-  have hclampBounds (x : ℝ) : clamp01 x ∈ Set.Icc (0 : ℝ) 1 := by
-    constructor
-    · exact le_min (by norm_num) (le_max_left _ _)
-    · exact min_le_left _ _
-  let f : ℝ → ℝ := fun x => theta ⟨clamp01 x, hclampBounds x⟩ - c * clamp01 x
-  have hfCont : Continuous f := by
-    apply Continuous.sub
-    · exact theta.continuous.comp (Continuous.subtype_mk hclampCont hclampBounds)
-    · exact continuous_const.mul hclampCont
-  have hfEnds : f 0 = f 1 := by
-    have h0 : clamp01 0 = 0 := by simp [clamp01]
-    have h1 : clamp01 1 = 1 := by simp [clamp01]
-    simp only [f, h0, h1]
-    change theta ⟨0, by norm_num⟩ - c * 0 = theta ⟨1, by norm_num⟩ - c * 1
-    dsimp [c]
-    linarith [hthetaDiff]
-  let Θ : C(ℝ, ℝ) :=
-    ⟨fun x => f (Int.fract x) + c * x,
-      (ContinuousOn.comp_fract'' hfCont.continuousOn hfEnds).add
-        (continuous_const.mul continuous_id)⟩
-  have hThetaShift (x : ℝ) (k : ℤ) :
-      Θ (x + (k : ℝ)) = Θ x + c * (k : ℝ) := by
-    simp only [Θ, ContinuousMap.coe_mk, Int.fract_add_intCast]
-    ring
-  have hThetaOn (x : unitInterval) : Θ (x : ℝ) = theta x := by
-    by_cases hx : (x : ℝ) = 1
-    · rw [show x = (1 : unitInterval) from Subtype.ext hx]
-      have hfract1 : Int.fract (1 : ℝ) = 0 := by norm_num [Int.fract]
-      change f (Int.fract (1 : ℝ)) + c * 1 = theta (1 : unitInterval)
-      rw [hfract1]
-      have hclamp0 : clamp01 0 = 0 := by simp [clamp01]
-      simp only [f, hclamp0]
-      simp only [mul_zero, sub_zero, mul_one]
-      change theta ⟨0, by norm_num⟩ + c = theta ⟨1, by norm_num⟩
-      dsimp [c]
-      linarith [hthetaDiff]
-    have hxlt : (x : ℝ) < 1 := lt_of_le_of_ne x.2.2 hx
-    have hfract : Int.fract (x : ℝ) = (x : ℝ) :=
-      Int.fract_eq_self.2 ⟨x.2.1, hxlt⟩
-    have hclamp : clamp01 (x : ℝ) = (x : ℝ) := by
-      simp [clamp01, x.2.1, le_of_lt hxlt]
-    simp only [Θ, ContinuousMap.coe_mk, hfract, f, hclamp]
-    ring
+  obtain ⟨Θ, hThetaShift, hThetaOn⟩ := exists_translated_angular_lift theta c hthetaDiff
   let aLoop : C(unitInterval, ℂ) :=
     ⟨fun t => (alpha (q t) : ℂ), by fun_prop⟩
   have haAvoid : ∀ t, aLoop t ≠ 0 := by
@@ -174,7 +180,7 @@ private theorem compositionIndex :
     change P3821T1AngularIncrement γ p / (2 * Real.pi) = (m : ℝ)
     rw [hm]
     field_simp
-  let j : C(Circle, ℂ) := ⟨fun z => (z : ℂ), continuous_subtype_val⟩
+  let j : C(Circle, ℂ) := ⟨fun z => (z : ℂ), continuous_subtypeVal⟩
   have hidxAlpha : P3821T1LoopIndex (j.comp alpha) 0 = (d : ℝ) := by
     change P3821T1AngularIncrement aLoop 0 / (2 * Real.pi) = (d : ℝ)
     rw [hd]
@@ -590,7 +596,7 @@ theorem P3821T1LoopIndexLaws :
       (∀ z, g z ≠ p) →
       P3821T1LoopIndex (g.comp alpha) p =
         P3821T1LoopIndex
-          ((⟨fun z : Circle => (z : ℂ), continuous_subtype_val⟩ :
+          ((⟨fun z : Circle => (z : ℂ), continuous_subtypeVal⟩ :
             C(Circle, ℂ)).comp alpha) 0 *
         P3821T1LoopIndex g p) ∧
     (∀ (H : C(unitInterval × Circle, ℂ)) (p : ℂ),
@@ -610,7 +616,7 @@ theorem P3821T1LoopIndexLaws :
       (∀ z, g z ≠ p) →
       P3821T1LoopIndex (g.comp alpha) p =
         P3821T1LoopIndex
-          ((⟨fun z : Circle => (z : ℂ), continuous_subtype_val⟩ :
+          ((⟨fun z : Circle => (z : ℂ), continuous_subtypeVal⟩ :
             C(Circle, ℂ)).comp alpha) 0 *
         P3821T1LoopIndex g p) := LoopIndexProof.compositionIndex hlift
   have homotopyIndex :

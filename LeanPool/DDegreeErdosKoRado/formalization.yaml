@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/formalization.schema.json
+version: v0.4
+project:
+  name: The d-degree Erdős–Ko–Rado conjecture fails at n = 2k + 1, d = k - 2
+  description: The d-degree Erdős–Ko–Rado conjecture of Huang and Zhang fails for n = 4003, k
+    = 2001 and d = 1999. Two applications of a finite-product Lovász local lemma produce the set
+    systems used to construct an intersecting family with minimum 1999-degree at least 2004, exceeding
+    the conjectured bound of 2003.
+  authors:
+  - Linh V. H. Le
+  license: Apache-2.0
+  responsible_maintainers:
+  - Linh V. H. Le
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05D05
+  - 05C65
+sources:
+- title: The d-degree Erdős–Ko–Rado conjecture fails at n = 2k + 1, d = k - 2
+  authors:
+  - Linh V. H. Le
+  id: url:https://github.com/linh-math-proofs/huang-zhang-2407-14091-c41
+  type: original-proof
+  location: https://github.com/linh-math-proofs/huang-zhang-2407-14091-c41/blob/ed73a757816e9f6ed1973fc5c736d8ddf7e6ad11/NOTE.pdf
+  relationship: other
+  note: Accompanying self-contained mathematical note NOTE.pdf at repository root.
+  license: Apache-2.0
+- title: On a d-degree Erdős-Ko-Rado Theorem
+  authors:
+  - Hao Huang
+  - Yi Zhang
+  id: arxiv:2407.14091
+  type: paper
+  location: https://arxiv.org/abs/2407.14091v1
+  relationship: background
+  note: Conjecture 4.1 (Section 4, PDF p. 8, label main_conj) in arXiv:2407.14091v1 (J. Combin.
+    Theory Ser. A 221 (2026), 106163) conjectures that for every k > d >= 0 and n >= 2k + 1, every
+    k-uniform intersecting family F on [n] has minimum d-degree delta_d(F) <= C(n - d - 1, k -
+    d - 1). Answered in the negative at (n, k, d) = (4003, 2001, 1999).
+  license: unknown
+related_formalizations: []
+status:
+  scope: The import proves Theorem 1 of the source note and refutes the stated d-degree conjecture.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - propext
+  - Quot.sound
+  main_results:
+  - declaration: HuangZhang240714091.not_dDegreeEKRConjecture
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini (Google DeepMind)
+    - Claude (Anthropic)
+    framework: AI-assisted theorem proving and Lean 4 formalization
+    tool_setup: AI-assisted proof search, computational verification, and Lean 4 formalization
+      verified with lake build, leanchecker, and Comparator.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Linux workstation
+    prompting_notes: n/a
+  spend_usd: not tracked
+  notes: The proof search, Lean 4 formalization, and exposition were developed with assistance
+    from Google Gemini 4 (Carbon, Neon) and Anthropic Claude (Fable 5.2, Opus 5.5). The archived
+    Lean proof of ¬ DDegreeEKRConjecture was independently checked with lake build, leanchecker,
+    and Comparator (--paranoid) using only standard axioms. The tool and checker descriptions
+    refer to the upstream formalization.
+fidelity:
+  divergences: The import proves Theorem 1 of the source note and refutes the stated d-degree
+    conjecture.
+review:
+  status: self-assessed
+  reviewers:
+  - Linh V. H. Le
+  notes: Audited against the source problem statement and checked by Comparator. The review record
+    refers to the upstream formalization.
+alignment:
+  namespace: HuangZhang240714091
+  statements:
+  - source: Linh V. H. Le, NOTE.pdf at ed73a757816e9f6ed1973fc5c736d8ddf7e6ad11, Theorem 1, which
+      refutes Conjecture 4.1 of Huang and Zhang, arXiv:2407.14091v1.
+    lean: HuangZhang240714091.not_dDegreeEKRConjecture
+    module: LeanPool.DDegreeErdosKoRado.Main
+    status: proved
+acknowledgements: Built on Lean 4 and Mathlib.

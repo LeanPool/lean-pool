@@ -75,7 +75,7 @@ theorem brownianBridge_fall_le (W : ProbabilityMeasure C(ℝ≥0, ℝ))
   have hs : Measurable (brownianSegment a 0) := by
     apply ContinuousMap.measurable_iff_eval.mpr
     intro u
-    change Measurable (fun w : C(ℝ≥0, ℝ) => (0 : ℝ) + w ⟨u.1, u.2.1⟩)
+    change Measurable (fun w : C(ℝ≥0, ℝ) => (0 : ℝ) + w ⟨u.val, u.property.1⟩)
     exact measurable_const.add (ContinuousMap.measurable_eval _)
   have hright :
       (∫⁻ w, E.indicator (fun _ => (1 : ℝ≥0∞)) (brownianSegment a 0 w)
@@ -85,11 +85,11 @@ theorem brownianBridge_fall_le (W : ProbabilityMeasure C(ℝ≥0, ℝ))
       Measure.map_apply hs hE, one_mul]
     apply measure_mono
     rintro w ⟨u, hu⟩
-    change (0 : ℝ) + w ⟨u.1, u.2.1⟩ ≤ -r at hu
-    have hv : |w ⟨u.1, u.2.1⟩| ≤ pathAbsMax a w :=
-      (pathAbsMax_le_iff_provider a w _).mp le_rfl _ u.2.2
-    have hl : r ≤ |w ⟨u.1, u.2.1⟩| := by
-      have hn := neg_le_abs (w ⟨u.1, u.2.1⟩)
+    change (0 : ℝ) + w ⟨u.val, u.property.1⟩ ≤ -r at hu
+    have hv : |w ⟨u.val, u.property.1⟩| ≤ pathAbsMax a w :=
+      (pathAbsMax_le_iff_provider a w _).mp le_rfl _ u.property.2
+    have hl : r ≤ |w ⟨u.val, u.property.1⟩| := by
+      have hn := neg_le_abs (w ⟨u.val, u.property.1⟩)
       linarith only [hu, hn]
     exact hl.trans hv
   rw [hleft] at hp

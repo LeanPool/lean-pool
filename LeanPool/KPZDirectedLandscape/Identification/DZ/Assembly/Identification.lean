@@ -96,18 +96,19 @@ theorem eq_of_slab_law_eq {μ ν : FieldLaw} (hμi : incrementIndependent μ)
   classical
   refine fieldLaw_eq_of_cdf_eq (D := univ) dense_univ fun m a b => ?_
   set pts : Fin m → R4up := fun i => (a i : R4up)
-  set times : Finset ℝ := Finset.univ.image (fun i => (pts i).1.2.1) ∪
-    Finset.univ.image (fun i => (pts i).1.2.2.2)
+  set times : Finset ℝ := Finset.univ.image (fun i => (pts i).val.2.1) ∪
+    Finset.univ.image (fun i => (pts i).val.2.2.2)
   set tg : Fin times.card ↪o ℝ := times.orderEmbOfFin rfl
   have hrange : range tg = (times : Set ℝ) := Finset.range_orderEmbOfFin _ _
   have hex (v : ℝ) (hv : v ∈ times) : ∃ p, tg p = v := by
     have : v ∈ range tg := by rw [hrange]; exact hv
     exact this
-  choose p hp using fun i => hex (pts i).1.2.1 (by simp [times])
-  choose q hq using fun i => hex (pts i).1.2.2.2 (by simp [times])
-  have hpq : ∀ i, p i < q i := fun i => tg.strictMono.lt_iff_lt.mp (by rw [hp, hq]; exact (pts i).2)
+  choose p hp using fun i => hex (pts i).val.2.1 (by simp [times])
+  choose q hq using fun i => hex (pts i).val.2.2.2 (by simp [times])
+  have hpq : ∀ i, p i < q i := fun i =>
+    tg.strictMono.lt_iff_lt.mp (by rw [hp, hq]; exact (pts i).property)
   set Ψ : (Fin (times.card - 1) → C(ℝ × ℝ, ℝ)) → Fin m → ℝ := fun S i =>
-    gridComp S (p i) (q i - p i - 1) (pts i).1.1 (pts i).1.2.2.1
+    gridComp S (p i) (q i - p i - 1) (pts i).val.1 (pts i).val.2.2.1
   have hΨ : Measurable Ψ := Measurable.of_eval fun i => measurable_gridComp _ _ _ _
   have hset : MeasurableSet {S | ∀ i, Ψ S i ≤ b i} := by
     have : {S | ∀ i, Ψ S i ≤ b i} = ⋂ i, {S | Ψ S i ≤ b i} := by ext; simp
@@ -119,7 +120,7 @@ theorem eq_of_slab_law_eq {μ ν : FieldLaw} (hμi : incrementIndependent μ)
         gridSlabs tg tg.strictMono ⁻¹' {S | ∀ i, Ψ S i ≤ b i} := by
     filter_upwards [ae_fieldAt_eq_gridComp tg tg.strictMono hρ] with K hK
     have hval : ∀ i, K (pts i) = Ψ (gridSlabs tg tg.strictMono K) i := fun i => by
-      exact (fieldAt_congr (hp i).symm (hq i).symm (pts i).2 _ _ _).trans
+      exact (fieldAt_congr (hp i).symm (hq i).symm (pts i).property _ _ _).trans
         (hK (p i) (q i) (hpq i) _ _)
     change (∀ i, K (pts i) ≤ b i) ↔ ∀ i, Ψ (gridSlabs tg tg.strictMono K) i ≤ b i
     simp only [hval]

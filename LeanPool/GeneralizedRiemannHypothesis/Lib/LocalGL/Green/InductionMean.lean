@@ -29,14 +29,14 @@ lemma Hall.simClassOf_out_eq_one_iff {a : End k V} : (∀ x, (simClassOf a).out.
   (exists_equiv_simClassOf_out a).rec (by simp [·.surjective.forall, ← ·])
 
 lemma Hall.rankInner_eq_classInner_simClassOf : rankInner (finrank k V) F H =
-  @classInner (End k V)ˣ (F <| simClassOf ·.1) (H <| simClassOf ·.1) :=
-  finMean_equiv (congrLinearEquiv _).1 (by congr! <;> exact (Quot.sound ⟨_, rfl⟩).symm)
+  @classInner (End k V)ˣ (F <| simClassOf ·.val) (H <| simClassOf ·.val) :=
+  finMean_equiv (congrLinearEquiv _).toEquiv (by congr! <;> exact (Quot.sound ⟨_, rfl⟩).symm)
 
 /-- For class functions F, H on matrices over the finite field k, the average over GL_ι(k) of
 conj F(g) · H(g) is the inner product `Hall.rankInner` of F and H in rank |ι|. -/
 lemma Hall.classInner_evalGL {ι} [Fintype ι] : @classInner (GL ι k) F.evalGL H.evalGL =
   rankInner (Fintype.card ι) F H := by simp_rw [← finrank_pi k, rankInner_eq_classInner_simClassOf,
-  classInner, finMean_equiv Matrix.GeneralLinearGroup.toLin.1]; rfl
+  classInner, finMean_equiv Matrix.GeneralLinearGroup.toLin.toEquiv]; rfl
 
 /-- Frobenius reciprocity for the induction product over a finite field k: the rank n pairing
 ⟨A∗B, X⟩ equals the sum over i + j = n of the rank i pairings of A with `Hall.skew` j B
@@ -53,8 +53,8 @@ lemma Hall.rankInner_mul_eq_sum_skew (X A B : Hall k) :
   simp only [↓finsum_eq_sum_of_fintype, mul_simClassOf, map_sum, map_mul, sum_mul, sum_sigma',
     univ_sigma_univ, Nat.card_eq_fintype_card]
   let pairs : (Σ U : Submodule k (Fin n → k), stabilizer (GeneralLinearGroup k _) U) ≃
-      Σ g : GeneralLinearGroup k (Fin n → k), StableSubspace g.1 :=
-    .mk (⟨_, _, map_le_iff_le_comap.1 ·.2.2.le⟩) fun ⟨g, U, h⟩ ↦ ⟨U, g, S _ h rfl⟩
+      Σ g : GeneralLinearGroup k (Fin n → k), StableSubspace g.val :=
+    .mk (⟨_, _, map_le_iff_le_comap.1 ·.2.property.le⟩) fun ⟨g, U, h⟩ ↦ ⟨U, g, S _ h rfl⟩
   rw [← pairs.sum_comp, Fintype.sum_sigma, sum_div]
   congr with U
   have mem_orbit (Y : Submodule k (Fin n → k)) :
@@ -82,15 +82,16 @@ lemma Hall.rankInner_mul_eq_sum_skew (X A B : Hall k) :
     Fintype.card_of_subtype {Y | d Y = d U} fun Y ↦ (mem_filter_univ Y).trans (mem_orbit Y),
     Nat.cast_mul, div_mul_eq_div_div_swap, ← finMean_eq, finMean_equiv blocks fun _ ↦ rfl]
   have subClass (a : GeneralLinearGroup k U) (b : GeneralLinearGroup k Z) (x : Z →ₗ[k] U) :
-      simClassOf (pairs ⟨U, blocks (a, b, x)⟩).2.endOnSub = simClassOf a.1 := by
+      simClassOf (pairs ⟨U, blocks (a, b, x)⟩).2.endOnSub = simClassOf a.val := by
     refine congrArg simClassOf (LinearMap.ext fun u ↦ Subtype.ext ?_)
     simp [pairs, blocks, e, StableSubspace.endOnSub]
   have quotClass (a : GeneralLinearGroup k U) (b : GeneralLinearGroup k Z) (x : Z →ₗ[k] U) :
-      simClassOf (pairs ⟨U, blocks (a, b, x)⟩).2.endOnQuot = simClassOf b.1 :=
+      simClassOf (pairs ⟨U, blocks (a, b, x)⟩).2.endOnQuot = simClassOf b.val :=
     simClassOf_endOnQuot _ (by simp [pairs, blocks, e]) _
       (projectionOnto_surjective h.symm) (by simp [pairs])
   have wholeClass (a : GeneralLinearGroup k U) (b : GeneralLinearGroup k Z) (x : Z →ₗ[k] U) :
-      simClassOf (pairs ⟨U, blocks (a, b, x)⟩).1.1 = simClassOf (blockTriangularEnd a.1 b.1 x) :=
+      simClassOf (pairs ⟨U, blocks (a, b, x)⟩).1.val =
+          simClassOf (blockTriangularEnd a.val b.val x) :=
     simClassOf_eq_of_equiv e.symm (by simp [pairs, blocks, e, add_comm])
   have dim_eq : n = finrank k Z + finrank k U := by simpa using e.finrank_eq.symm
   simp only [subClass, quotClass, wholeClass, finMean_prod, dim_eq, Function.Embedding.coeFn_mk,

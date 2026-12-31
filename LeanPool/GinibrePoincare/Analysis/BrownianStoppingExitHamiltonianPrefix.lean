@@ -66,7 +66,7 @@ theorem ginibreBrownianHamiltonianPrefix_continuous {Ω : Type*} (n : ℕ) (α :
     let N := ginibreBrownianFullContinuousNoise n B α ω
     have hc := ginibreDrivenMaximalPath_hamiltonian_continuousOn n α N.val z
     have hg : Continuous (fun t : Icc (0 : ℝ≥0) T => ((t : ℝ≥0) : ℝ)) :=
-      NNReal.continuous_coe.comp continuous_subtype_val
+      NNReal.continuous_coe.comp continuous_subtypeVal
     have hm : MapsTo (fun t : Icc (0 : ℝ≥0) T => ((t : ℝ≥0) : ℝ)) univ
         (ginibreDrivenMaximalDomain n α N.val z) := by
       intro t _

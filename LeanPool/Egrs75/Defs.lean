@@ -6,7 +6,6 @@ Authors: Egor Lyfar
 module
 
 public import LeanPool.Egrs75.CentralBinomialDigits
-import Mathlib.Data.Finset.Attr
 
 /-!
 EGRS75 two-prime infinitude — strategy + defs scaffold.

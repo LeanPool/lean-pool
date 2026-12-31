@@ -86,7 +86,7 @@ theorem sq_lift {P : Set ℂ} {γ γ' : ℝ → ℂ} (hP : P ⊆ { c' }ᶜ)
     fun z hz => by
       rw [← g3 z hz, hL]
       simp only
-      rw [← exp_nat_mul, add_comm]
+      rw [← exp_natCast_mul, add_comm]
       congr 2
       push_cast; ring
   have L3 : ∀ z, L z ≠ 0 := fun z => exp_ne_zero _
@@ -324,8 +324,8 @@ theorem exists_conj (hc : c ∈ M) (hc' : c' ∈ M) (hQ : Q.Ok n l b δ₀) (hr 
 /-- **`End`** -/
 theorem end_holds : End := fun c c' n l b Q r Λ R C δ₀ hc hc' hinf hr hΛ hQ S S' hF =>
   by
-  have cM : (c : ℂ) ∈ M := c.2
-  have cM' : (c' : ℂ) ∈ M := c'.2
+  have cM : (c : ℂ) ∈ M := c.property
+  have cM' : (c' : ℂ) ∈ M := c'.property
   obtain ⟨K, E, e1, e2⟩ := exists_conj cM cM' hQ hr hΛ S S' hF
   have int := Pc.no_interior_ren Ck.out.ren hc hinf
   have ds : Dense (Prim.fill (c : ℂ))ᶜ := interior_eq_empty_iff_dense_compl.1 int

@@ -58,12 +58,12 @@ theorem node_trichotomy (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt
         pairLift facetSurplus facetSurplus_neg π = 0 ∧ pairLift toricG2 toricG2_neg π = 0) := by
   induction π using Quotient.inductionOn with
   | h G =>
-    have hG : PolytopeSet (G.1 : Set E) := G.1.isFaceOf.polytopeSet hX
-    have h4 := G.1.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.2
-    have h9 : (extremePoints ℝ (G.1 : Set E)).ncard ≤ 9 := by
-      have : 2 * (extremePoints ℝ (G.1 : Set E)).ncard ≤ (extremePoints ℝ X).ncard :=
-        two_mul_ncard_extremePoints_le_of_isFaceOf hX hc G.1.isFaceOf fun h ↦ by
-        change (G.1 : Set E) = X at h
+    have hG : PolytopeSet (G.val : Set E) := G.val.isFaceOf.polytopeSet hX
+    have h4 := G.val.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.property
+    have h9 : (extremePoints ℝ (G.val : Set E)).ncard ≤ 9 := by
+      have : 2 * (extremePoints ℝ (G.val : Set E)).ncard ≤ (extremePoints ℝ X).ncard :=
+        two_mul_ncard_extremePoints_le_of_isFaceOf hX hc G.val.isFaceOf fun h ↦ by
+        change (G.val : Set E) = X at h
         rw [h, ← direction_affineSpan, hfull, AffineSubspace.direction_top, finrank_top, h5] at h4
         omega
       omega
@@ -78,10 +78,10 @@ theorem node_trichotomy (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt
         have h2 := hG.twoFaceExcess_nonneg
         simp only [vertexSurplus] at hv
         simp only [charge] at hpos
-        have h5' : ((extremePoints ℝ (G.1 : Set E)).ncard : ℤ) = 5 := by omega
+        have h5' : ((extremePoints ℝ (G.val : Set E)).ncard : ℤ) = 5 := by omega
         rw [h5'] at h1
         omega
-    · rcases hG.reduced_palette_of_charge_eq_zero h4 h9 (hD G.1 G.2) hzero.symm with
+    · rcases hG.reduced_palette_of_charge_eq_zero h4 h9 (hD G.val G.property) hzero.symm with
         ⟨-, hv, he, hg⟩ | ⟨hA, hv, he, hg⟩
       · refine Or.inr (Or.inr ⟨hzero.symm, fun h ↦ ?_, hv, he, hg⟩)
         have := (CombEquiv.signature_typeA hG h4 (hS.1 h)).2.1
@@ -238,7 +238,7 @@ theorem incidence_stress_price [FiniteDimensional ℝ E] (hX : PolytopeSet X) (h
         rw [pairCharge_eq_pairLift, pairLift_mk] at hu
         rw [pairCharge_eq_pairLift, pairLift_mk, pairLift_mk, pairLift_mk]
         have := vertexSurplus_add_toricG2_le_two_mul_charge hX hfull hc h5 h18 h62 hred hpyr
-          G.2 hu
+          G.property hu
         omega
     · exact le_rfl
   linarith
@@ -267,7 +267,7 @@ theorem global_price [FiniteDimensional ℝ E] (hX : PolytopeSet X) (hfull : Ful
       | h G =>
         rw [pairCharge_eq_pairLift, pairLift_mk] at hu
         rw [pairCharge_eq_pairLift, pairLift_mk, pairLift_mk, pairLift_mk]
-        have := charged_facet_prices hX hfull hc h5 h18 h62 hred hpyr G.2 hu
+        have := charged_facet_prices hX hfull hc h5 h18 h62 hred hpyr G.property hu
         omega
     · exact le_rfl
   linarith
@@ -296,7 +296,7 @@ theorem facet_count_price [FiniteDimensional ℝ E] (hX : PolytopeSet X) (hfull 
       | h G =>
         rw [pairCharge_eq_pairLift, pairLift_mk] at hu
         rw [pairLift_mk, pairLift_mk]
-        have := charged_facet_prices hX hfull hc h5 h18 h62 hred hpyr G.2 hu
+        have := charged_facet_prices hX hfull hc h5 h18 h62 hred hpyr G.property hu
         omega
     · exact le_rfl
   linarith

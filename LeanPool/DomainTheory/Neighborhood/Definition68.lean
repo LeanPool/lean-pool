@@ -123,7 +123,7 @@ def ContinuousOnMaps (T : Endofunctor DomainObj) : Prop :=
   ∀ D E : DomainObj,
     ∃ Φ : ApproximableMap (strictFun D.sys E.sys) (strictFun (T.obj D).sys (T.obj E).sys),
       ∀ f : StrictMap D.sys E.sys,
-        (toStrictMap (Φ.toElementMap (toStrictFilter f))).1 = T.map (X := D) (Y := E) f.1
+        (toStrictMap (Φ.toElementMap (toStrictFilter f))).val = T.map (X := D) (Y := E) f.val
 
 /-- A functor continuous on maps **preserves strictness** (so it genuinely lives
 on Scott's category
@@ -132,10 +132,10 @@ from the witnessing
 equation, whose left-hand side is the underlying map of a `StrictMap`. -/
 theorem ContinuousOnMaps.isStrict_map {T : Endofunctor DomainObj} (h : ContinuousOnMaps T)
     {D E : DomainObj} (f : StrictMap D.sys E.sys) :
-    IsStrict (T.map (X := D) (Y := E) f.1) := by
+    IsStrict (T.map (X := D) (Y := E) f.val) := by
   obtain ⟨Φ, hΦ⟩ := h D E
   rw [← hΦ f]
-  exact (toStrictMap (Φ.toElementMap (toStrictFilter f))).2
+  exact (toStrictMap (Φ.toElementMap (toStrictFilter f))).property
 
 /-- `toStrictMap ∘ toStrictFilter = id` (the right inverse of the
 strict-function-space
@@ -151,7 +151,8 @@ satisfiable. The representing approximable map is the identity on `(D →⊥ E)`
 theorem continuousOnMaps_id : ContinuousOnMaps (idEndofunctor DomainObj) := by
   intro D E
   refine ⟨idMap (strictFun D.sys E.sys), fun f => ?_⟩
-  change (toStrictMap ((idMap (strictFun D.sys E.sys)).toElementMap (toStrictFilter f))).1 = f.1
+  change (toStrictMap ((idMap (strictFun D.sys E.sys)).toElementMap (toStrictFilter f))).val =
+    f.val
   rw [toElementMap_idMap, toStrictMap_toStrictFilter]
 
 end Domain.Neighborhood

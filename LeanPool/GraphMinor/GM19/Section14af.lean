@@ -39,7 +39,7 @@ theorem exists_subseq_const {τ : Type*} {F : Set τ} (hF : F.Finite) (h : ℕ �
   have := hF.to_subtype
   obtain ⟨c, hc⟩ := Finite.exists_infinite_fiber (fun i ↦ (⟨h i, hm i⟩ : ↥F))
   have hI : ({i | (⟨h i, hm i⟩ : ↥F) = c} : Set ℕ).Infinite := Set.infinite_coe_iff.mp hc
-  refine ⟨Nat.nth (· ∈ {i | (⟨h i, hm i⟩ : ↥F) = c}), c.1, Nat.nth_strictMono hI, fun i ↦ ?_⟩
+  refine ⟨Nat.nth (· ∈ {i | (⟨h i, hm i⟩ : ↥F) = c}), c.val, Nat.nth_strictMono hI, fun i ↦ ?_⟩
   exact congrArg Subtype.val (Nat.nth_mem_of_infinite hI i)
 
 /-- Finitely many sequences in a well-quasi-order increase together on a subsequence. -/
@@ -118,23 +118,23 @@ theorem exists_pair_slices [Infinite α] {T : Set S} {D : ℕ → TangleDatum ca
   have : Finite ↥(cuffs ↥Tᶜ) := hcf.to_subtype
   have : Finite ↥V := hV.to_subtype
   let tag : ℕ → Set ↥Tᶜ × Set ↥Tᶜ × (↥(cuffs ↥Tᶜ) → Bool) × (↥V → Option ZData) := fun i ↦
-    ((s i).markN, (s i).markZ, fun C ↦ (s i).cuffDir C.1, fun z ↦ (s i).ztag z.1)
+    ((s i).markN, (s i).markZ, fun C ↦ (s i).cuffDir C.val, fun z ↦ (s i).ztag z.val)
   have hfB := ((finite_zdataSet b).image (some : ZData → Option ZData)).insert none
   have hF := (hV.finite_subsets).prod ((hV.finite_subsets).prod ((finite_univ (α := ↥(cuffs ↥Tᶜ)
     → Bool)).prod (Set.Finite.pi' (ι := ↥V) (t := fun _ ↦ insert none
       (some '' zdataSet b)) fun _ ↦ hfB)))
   obtain ⟨g₂, ⟨N, Z, εf, tf⟩, hg₂, htag⟩ := exists_subseq_const hF tag fun i ↦ ⟨(hVm i).1,
-    (hVm i).2, mem_univ _, fun z ↦ (s i).ztag_mem (hb i) z.1⟩
+    (hVm i).2, mem_univ _, fun z ↦ (s i).ztag_mem (hb i) z.val⟩
   have hN : ∀ i, (s (g₂ i)).markN = N := fun i ↦ congrArg Prod.fst (htag i)
   have hZ : ∀ i, (s (g₂ i)).markZ = Z := fun i ↦ congrArg (fun x ↦ x.2.1) (htag i)
-  have hε₀ : ∀ i (C : ↥(cuffs ↥Tᶜ)), (s (g₂ i)).cuffDir C.1 = εf C := fun i C ↦ congrFun (congrArg
+  have hε₀ : ∀ i (C : ↥(cuffs ↥Tᶜ)), (s (g₂ i)).cuffDir C.val = εf C := fun i C ↦ congrFun (congrArg
     (fun x ↦ x.2.2.1) (htag i)) C
-  have ht₀ : ∀ i (z : ↥V), (s (g₂ i)).ztag z.1 = tf z := fun i z ↦ congrFun (congrArg
+  have ht₀ : ∀ i (z : ↥V), (s (g₂ i)).ztag z.val = tf z := fun i z ↦ congrFun (congrArg
     (fun x ↦ x.2.2.2) (htag i)) z
   have hZV : Z ⊆ V := hZ 0 ▸ (hVm _).2
   let ε : Set ↥Tᶜ → Bool := fun C ↦ if h : C ∈ cuffs ↥Tᶜ then εf ⟨C, h⟩ else false
   let t : ↥Tᶜ → Option ZData := fun z ↦ if h : z ∈ V then tf ⟨z, h⟩ else none
-  have hzp : ∀ i (z : ↥Z), z.1 ∈ (s (g₂ i)).markZ := fun i z ↦ (hZ i).symm ▸ z.2
+  have hzp : ∀ i (z : ↥Z), z.val ∈ (s (g₂ i)).markZ := fun i z ↦ (hZ i).symm ▸ z.property
   let y : ℕ → ↥Z ⊕ ↥Z → β := fun i a ↦ Sum.elim (fun z ↦ (s (g₂ i)).zsec (ξ (g₂ i)) ((s
     (g₂ i)).pick (hzp i z))) (fun z ↦ (s (g₂ i)).zhub (ξ (g₂ i)) ((s (g₂ i)).pick (hzp i z))) a
   have : Finite ↥Z := (hV.subset hZV).to_subtype

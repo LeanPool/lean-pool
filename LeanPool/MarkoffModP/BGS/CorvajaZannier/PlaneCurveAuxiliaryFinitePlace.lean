@@ -141,7 +141,7 @@ noncomputable def finiteExtensionFinitePlaceLocalizationToField
     (M := q.asIdeal.primeCompl)
     (g := algebraMap (FunctionField.ringOfIntegers K L) L) fun y =>
       IsLocalization.map_units L
-        ⟨y.1, q.asIdeal.primeCompl_le_nonZeroDivisors y.2⟩
+        ⟨y.val, q.asIdeal.primeCompl_le_nonZeroDivisors y.property⟩
 
 omit [DecidableEq K] [DecidableEq (RatFunc K)]
   [Algebra.IsSeparable (RatFunc K) L] in

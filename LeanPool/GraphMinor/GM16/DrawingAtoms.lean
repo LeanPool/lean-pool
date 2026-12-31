@@ -63,7 +63,7 @@ theorem not_open_subset_edge_closure (hS : IsClosedSurface S) {H : Drawing S}
     exact hsub (hU (c.gm hz))
   rcases H.edge_cond e he with ⟨a, b, _, _, f, _, _⟩ | ⟨a, _, hcircle⟩
   · let γ : unitInterval → S := fun t => (f t).val
-    have hγ : IsArcMap γ := ⟨continuous_subtype_val.comp f.continuous,
+    have hγ : IsArcMap γ := ⟨continuous_subtypeVal.comp f.continuous,
       Subtype.val_injective.comp f.injective⟩
     have hrange : range γ = closure e := by
       ext y

@@ -172,7 +172,7 @@ theorem finrank_FLE_le (t : ℕ) :
       (Finset.mem_univ _)
     have : t * D (β s) ≤ N := Nat.mul_le_mul_left _ this
     omega
-  let f : S β (t • D) → (σ → Fin (N + 1)) := fun m s => ⟨m.1 s, hbd m.1 m.2 s⟩
+  let f : S β (t • D) → (σ → Fin (N + 1)) := fun m s => ⟨m.val s, hbd m.val m.property s⟩
   have hf : Function.Injective f := fun m m' h => by
     apply Subtype.ext
     ext s
@@ -271,7 +271,7 @@ theorem hdim_lt_of_lt [Finite ι] (hD : ∀ i, 1 ≤ D i) {q q' : Ideal (MvPolyn
     (hq' : q' ≠ ⊤) (hlt : q < q') : (hdata β D K q').1 < (hdata β D K q).1 := by
   classical
   let : Fintype ι := Fintype.ofFinite ι
-  obtain ⟨f, hf', hf⟩ := IsConcreteLE.exists_of_lt hlt
+  obtain ⟨f, hf', hf⟩ := exists_mem_notMem_of_lt hlt
   refine hdim_section_lt β D K hD (P := f) (fun Q hQ => ?_) (sup_le hlt.le ?_) hq'
   · exact (hq.mem_or_mem hQ).resolve_left hf
   · rw [Ideal.span_le]; simpa using hf'

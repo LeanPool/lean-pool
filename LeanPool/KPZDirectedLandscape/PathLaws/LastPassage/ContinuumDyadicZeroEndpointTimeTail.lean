@@ -22,7 +22,7 @@ namespace PathLaws.DL
 
 -- The zero-seam choice gives the lower bound in DOV `E:L-to-bd`.
 private theorem zero_seam_increment_lower (f : DyadicLandscape)
-    (t r s : DyadicClock) (htr : t.1 < r.1) (hrs : r.1 < s.1)
+    (t r s : DyadicClock) (htr : t.val < r.val) (hrs : r.val < s.val)
     (hmetric : ∀ z : ℝ,
       f ⟨(t, r), htr⟩ (0, z) + f ⟨(r, s), hrs⟩ (z, 0) ≤
         f ⟨(t, s), htr.trans hrs⟩ (0, 0)) :
@@ -62,10 +62,10 @@ private theorem composition_eq_of_domain (q : C(ℝ × ℝ, ℝ) × C(ℝ × ℝ
 private theorem adjacent_sheet_product_law
     (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ)) (P : ProbabilityMeasure DyadicLandscape)
     (hP : IsDyadicLandscapeLaw σ P)
-    (t r s : DyadicClock) (htr : t.1 < r.1) (hrs : r.1 < s.1) :
+    (t r s : DyadicClock) (htr : t.val < r.val) (hrs : r.val < s.val) :
     P.toMeasure.map (fun f => (f ⟨(t, r), htr⟩, f ⟨(r, s), hrs⟩)) =
-      (σ.toMeasure.map (continuumLandscapeScaleSheet (r.1 - t.1) (sub_pos.mpr htr))).prod
-        (σ.toMeasure.map (continuumLandscapeScaleSheet (s.1 - r.1) (sub_pos.mpr hrs))) := by
+      (σ.toMeasure.map (continuumLandscapeScaleSheet (r.val - t.val) (sub_pos.mpr htr))).prod
+        (σ.toMeasure.map (continuumLandscapeScaleSheet (s.val - r.val) (sub_pos.mpr hrs))) := by
   let I : Fin 2 → DyadicInterval := ![⟨(t, r), htr⟩, ⟨(r, s), hrs⟩]
   have hi : iIndepFun (fun i f => f (I i)) P.toMeasure := by
     apply hP.2.1 2 I
@@ -80,7 +80,7 @@ private theorem adjacent_sheet_product_law
 private theorem parent_eq_composition_ae
     (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ)) (P : ProbabilityMeasure DyadicLandscape)
     (hP : IsDyadicLandscapeLaw σ P)
-    (t r s : DyadicClock) (htr : t.1 < r.1) (hrs : r.1 < s.1)
+    (t r s : DyadicClock) (htr : t.val < r.val) (hrs : r.val < s.val)
     (hdom : ∀ᵐ f ∂P.toMeasure,
       (f ⟨(t, r), htr⟩, f ⟨(r, s), hrs⟩) ∈ airySheetCompositionDomain) :
     ∀ᵐ f ∂P.toMeasure,
@@ -99,11 +99,11 @@ private theorem parent_eq_composition_ae
 private theorem adjacent_sheet_event_measure
     (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ)) (P : ProbabilityMeasure DyadicLandscape)
     (hP : IsDyadicLandscapeLaw σ P)
-    (t r s : DyadicClock) (htr : t.1 < r.1) (hrs : r.1 < s.1)
+    (t r s : DyadicClock) (htr : t.val < r.val) (hrs : r.val < s.val)
     (A : Set (C(ℝ × ℝ, ℝ) × C(ℝ × ℝ, ℝ))) (hA : MeasurableSet A) :
     P.toMeasure {f | (f ⟨(t, r), htr⟩, f ⟨(r, s), hrs⟩) ∈ A} =
-      ((σ.toMeasure.map (continuumLandscapeScaleSheet (r.1 - t.1) (sub_pos.mpr htr))).prod
-        (σ.toMeasure.map (continuumLandscapeScaleSheet (s.1 - r.1) (sub_pos.mpr hrs)))) A := by
+      ((σ.toMeasure.map (continuumLandscapeScaleSheet (r.val - t.val) (sub_pos.mpr htr))).prod
+        (σ.toMeasure.map (continuumLandscapeScaleSheet (s.val - r.val) (sub_pos.mpr hrs)))) A := by
   let F : DyadicLandscape → C(ℝ × ℝ, ℝ) × C(ℝ × ℝ, ℝ) :=
     fun f => (f ⟨(t, r), htr⟩, f ⟨(r, s), hrs⟩)
   have hF : Measurable F :=
@@ -116,10 +116,10 @@ private theorem adjacent_sheet_event_measure
 private theorem adjacent_sheet_domain_ae
     (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ)) (P : ProbabilityMeasure DyadicLandscape)
     (hP : IsDyadicLandscapeLaw σ P)
-    (t r s : DyadicClock) (htr : t.1 < r.1) (hrs : r.1 < s.1)
+    (t r s : DyadicClock) (htr : t.val < r.val) (hrs : r.val < s.val)
     (hdom : ∀ᵐ q ∂((σ.toMeasure.map
-      (continuumLandscapeScaleSheet (r.1 - t.1) (sub_pos.mpr htr))).prod
-        (σ.toMeasure.map (continuumLandscapeScaleSheet (s.1 - r.1) (sub_pos.mpr hrs)))),
+      (continuumLandscapeScaleSheet (r.val - t.val) (sub_pos.mpr htr))).prod
+        (σ.toMeasure.map (continuumLandscapeScaleSheet (s.val - r.val) (sub_pos.mpr hrs)))),
       q ∈ airySheetCompositionDomain) :
     ∀ᵐ f ∂P.toMeasure,
       (f ⟨(t, r), htr⟩, f ⟨(r, s), hrs⟩) ∈ airySheetCompositionDomain := by
@@ -130,7 +130,7 @@ private theorem adjacent_sheet_domain_ae
 -- The zero seam bounds the increment between the short height and that height
 -- plus the composition excess, for either choice of the short child.
 private theorem increment_bounds_of_composition (f : DyadicLandscape)
-    (t r s : DyadicClock) (htr : t.1 < r.1) (hrs : r.1 < s.1)
+    (t r s : DyadicClock) (htr : t.val < r.val) (hrs : r.val < s.val)
     (hmetric : ∀ z : ℝ,
       f ⟨(t, r), htr⟩ (0, z) + f ⟨(r, s), hrs⟩ (z, 0) ≤
         f ⟨(t, s), htr.trans hrs⟩ (0, 0))
@@ -171,10 +171,10 @@ private theorem zero_endpoint_height_tail
     (hunit : ∀ m : ℝ, 0 < m →
       σ.toMeasure.real {q | m < |q (0, 0)|} ≤ c * Real.exp (-d * m ^ ((3 : ℝ) / 2)))
     (I : DyadicInterval) (m : ℝ) (hm : 0 < m) :
-    P.toMeasure.real {f | m * (I.1.2.1 - I.1.1.1) ^ ((1 : ℝ) / 3) < |f I (0, 0)|} ≤
+    P.toMeasure.real {f | m * (I.val.2.val - I.val.1.val) ^ ((1 : ℝ) / 3) < |f I (0, 0)|} ≤
       c * Real.exp (-d * m ^ ((3 : ℝ) / 2)) := by
-  let a := I.1.2.1 - I.1.1.1
-  have ha : 0 < a := sub_pos.mpr I.2
+  let a := I.val.2.val - I.val.1.val
+  have ha : 0 < a := sub_pos.mpr I.property
   let S : C(ℝ × ℝ, ℝ) → C(ℝ × ℝ, ℝ) := continuumLandscapeScaleSheet a ha
   have hS : Measurable S := by
     let g : C(ℝ × ℝ, ℝ × ℝ) :=
@@ -204,13 +204,14 @@ private theorem zero_endpoint_height_tail
 private theorem adjacent_parent_excess_tail
     (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ)) (P : ProbabilityMeasure DyadicLandscape)
     (hP : IsDyadicLandscapeLaw σ P)
-    (t r s : DyadicClock) (htr : t.1 < r.1) (hrs : r.1 < s.1)
+    (t r s : DyadicClock) (htr : t.val < r.val) (hrs : r.val < s.val)
     (hcomp : ∀ᵐ f ∂P.toMeasure,
       airySheetMeasurableComposition (f ⟨(t, r), htr⟩, f ⟨(r, s), hrs⟩) (0, 0) =
         f ⟨(t, s), htr.trans hrs⟩ (0, 0))
     (u B : ℝ)
-    (htail : ((σ.toMeasure.map (continuumLandscapeScaleSheet (r.1 - t.1) (sub_pos.mpr htr))).prod
-      (σ.toMeasure.map (continuumLandscapeScaleSheet (s.1 - r.1) (sub_pos.mpr hrs)))).real
+    (htail : ((σ.toMeasure.map (continuumLandscapeScaleSheet (r.val - t.val)
+        (sub_pos.mpr htr))).prod
+      (σ.toMeasure.map (continuumLandscapeScaleSheet (s.val - r.val) (sub_pos.mpr hrs)))).real
       {q | u < airySheetMeasurableComposition q (0, 0) - (q.1 (0, 0) + q.2 (0, 0))} ≤ B) :
     P.toMeasure.real {f | u < f ⟨(t, s), htr.trans hrs⟩ (0, 0) -
       (f ⟨(t, r), htr⟩ (0, 0) + f ⟨(r, s), hrs⟩ (0, 0))} ≤ B := by
@@ -265,24 +266,24 @@ private theorem adjacent_zero_endpoint_time_tail
     (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ)) (P : ProbabilityMeasure DyadicLandscape)
     (hP : IsDyadicLandscapeLaw σ P) (c d : ℝ)
     (hheight : ∀ (I : DyadicInterval) (m : ℝ), 0 < m →
-      P.toMeasure.real {f | m * (I.1.2.1 - I.1.1.1) ^ ((1 : ℝ) / 3) < |f I (0, 0)|} ≤
+      P.toMeasure.real {f | m * (I.val.2.val - I.val.1.val) ^ ((1 : ℝ) / 3) < |f I (0, 0)|} ≤
         c * Real.exp (-d * m ^ ((3 : ℝ) / 2)))
-    (t r s : DyadicClock) (htr : t.1 < r.1) (hrs : r.1 < s.1)
+    (t r s : DyadicClock) (htr : t.val < r.val) (hrs : r.val < s.val)
     (hdom : ∀ᵐ q ∂((σ.toMeasure.map
-      (continuumLandscapeScaleSheet (r.1 - t.1) (sub_pos.mpr htr))).prod
-        (σ.toMeasure.map (continuumLandscapeScaleSheet (s.1 - r.1) (sub_pos.mpr hrs)))),
+      (continuumLandscapeScaleSheet (r.val - t.val) (sub_pos.mpr htr))).prod
+        (σ.toMeasure.map (continuumLandscapeScaleSheet (s.val - r.val) (sub_pos.mpr hrs)))),
       q ∈ airySheetCompositionDomain)
     (htail : ∀ m : ℝ, 0 < m →
-      ((σ.toMeasure.map (continuumLandscapeScaleSheet (r.1 - t.1) (sub_pos.mpr htr))).prod
-        (σ.toMeasure.map (continuumLandscapeScaleSheet (s.1 - r.1) (sub_pos.mpr hrs)))).real
-        {q | m * min ((r.1 - t.1) ^ ((1 : ℝ) / 3)) ((s.1 - r.1) ^ ((1 : ℝ) / 3)) <
+      ((σ.toMeasure.map (continuumLandscapeScaleSheet (r.val - t.val) (sub_pos.mpr htr))).prod
+        (σ.toMeasure.map (continuumLandscapeScaleSheet (s.val - r.val) (sub_pos.mpr hrs)))).real
+        {q | m * min ((r.val - t.val) ^ ((1 : ℝ) / 3)) ((s.val - r.val) ^ ((1 : ℝ) / 3)) <
           airySheetMeasurableComposition q (0, 0) - (q.1 (0, 0) + q.2 (0, 0))} ≤
         c * Real.exp (-d * m ^ ((3 : ℝ) / 2)))
     (m : ℝ) (hm : 0 < m) :
     let B := 2 * c * Real.exp (-(d / (2 : ℝ) ^ ((3 : ℝ) / 2)) * m ^ ((3 : ℝ) / 2))
-    P.toMeasure.real {f | m * (s.1 - r.1) ^ ((1 : ℝ) / 3) <
+    P.toMeasure.real {f | m * (s.val - r.val) ^ ((1 : ℝ) / 3) <
       |f ⟨(t, s), htr.trans hrs⟩ (0, 0) - f ⟨(t, r), htr⟩ (0, 0)|} ≤ B ∧
-    P.toMeasure.real {f | m * (r.1 - t.1) ^ ((1 : ℝ) / 3) <
+    P.toMeasure.real {f | m * (r.val - t.val) ^ ((1 : ℝ) / 3) <
       |f ⟨(t, s), htr.trans hrs⟩ (0, 0) - f ⟨(r, s), hrs⟩ (0, 0)|} ≤ B := by
   let I : DyadicInterval := ⟨(t, r), htr⟩
   let J : DyadicInterval := ⟨(r, s), hrs⟩
@@ -307,12 +308,12 @@ private theorem adjacent_zero_endpoint_time_tail
     exact ⟨⟨hloJ, hhiJ⟩, ⟨hloI, hhiI⟩⟩
   -- The minimum child scale is at most the scale of the changed endpoint.
   have hsplit (L : DyadicInterval) (X : DyadicLandscape → ℝ)
-      (hmin : min ((r.1 - t.1) ^ ((1 : ℝ) / 3)) ((s.1 - r.1) ^ ((1 : ℝ) / 3)) ≤
-        (L.1.2.1 - L.1.1.1) ^ ((1 : ℝ) / 3))
+      (hmin : min ((r.val - t.val) ^ ((1 : ℝ) / 3)) ((s.val - r.val) ^ ((1 : ℝ) / 3)) ≤
+        (L.val.2.val - L.val.1.val) ^ ((1 : ℝ) / 3))
       (hX : ∀ᵐ f ∂P.toMeasure, f L (0, 0) ≤ X f ∧ X f ≤ f L (0, 0) + E f) :
-      P.toMeasure.real {f | m * (L.1.2.1 - L.1.1.1) ^ ((1 : ℝ) / 3) < |X f|} ≤
+      P.toMeasure.real {f | m * (L.val.2.val - L.val.1.val) ^ ((1 : ℝ) / 3) < |X f|} ≤
         2 * c * Real.exp (-(d / (2 : ℝ) ^ ((3 : ℝ) / 2)) * m ^ ((3 : ℝ) / 2)) := by
-    let a := (L.1.2.1 - L.1.1.1) ^ ((1 : ℝ) / 3)
+    let a := (L.val.2.val - L.val.1.val) ^ ((1 : ℝ) / 3)
     have hbound := abs_increment_tail_le P X (fun f => f L (0, 0)) E (m * a) hX
     have hmul : m * a / 2 = (m / 2) * a := by ring
     rw [hmul] at hbound
@@ -360,7 +361,7 @@ theorem dyadicLandscape_zero_endpoint_time_tail
             c * Real.exp (-d * m ^ ((3 : ℝ) / 2))) :
     ∃ c d : ℝ, 0 < c ∧ 0 < d ∧ ∀ (P : ProbabilityMeasure DyadicLandscape),
       IsDyadicLandscapeLaw σ P → ∀ (I J : DyadicInterval) (m : ℝ), 0 ≤ m →
-      P.toMeasure.real {f | m * (max |I.1.1.1 - J.1.1.1| |I.1.2.1 - J.1.2.1|) ^
+      P.toMeasure.real {f | m * (max |I.val.1.val - J.val.1.val| |I.val.2.val - J.val.2.val|) ^
         ((1 : ℝ) / 3) < |f I (0, 0) - f J (0, 0)|} ≤ c * Real.exp (-d * m ^ ((3 : ℝ) / 2)) := by
   obtain ⟨c₀, d₀, hc₀, hd₀, hunit⟩ := hunit
   obtain ⟨c₁, d₁, _, hd₁, hexcess⟩ := hexcess
@@ -381,22 +382,22 @@ theorem dyadicLandscape_zero_endpoint_time_tail
       (mul_le_mul_of_nonneg_right (neg_le_neg hdᵢ) (Real.rpow_nonneg hm _))) hc.le
   -- Choose one pair of constants for the unit-height and product estimates.
   have hheight (I : DyadicInterval) (m : ℝ) (hm : 0 < m) :
-      P.toMeasure.real {f | m * (I.1.2.1 - I.1.1.1) ^ ((1 : ℝ) / 3) < |f I (0, 0)|} ≤
+      P.toMeasure.real {f | m * (I.val.2.val - I.val.1.val) ^ ((1 : ℝ) / 3) < |f I (0, 0)|} ≤
         c * Real.exp (-d * m ^ ((3 : ℝ) / 2)) :=
     (zero_endpoint_height_tail σ P hP c₀ d₀ hunit I m hm).trans
       (hwitness c₀ d₀ m (le_max_left _ _) (min_le_left _ _) hm.le)
-  have hadjacent (t r s : DyadicClock) (htr : t.1 < r.1) (hrs : r.1 < s.1)
+  have hadjacent (t r s : DyadicClock) (htr : t.val < r.val) (hrs : r.val < s.val)
       (m : ℝ) (hm : 0 < m) :=
-    let ⟨hdom, htail⟩ := hexcess (r.1 - t.1) (s.1 - r.1) (sub_pos.mpr htr) (sub_pos.mpr hrs)
+    let ⟨hdom, htail⟩ := hexcess (r.val - t.val) (s.val - r.val) (sub_pos.mpr htr) (sub_pos.mpr hrs)
     adjacent_zero_endpoint_time_tail σ P hP c d hheight t r s htr hrs hdom
       (fun n hn => (htail n hn).trans
         (hwitness c₁ d₁ n (le_max_right _ _) (min_le_right _ _) hn.le)) m hm
   rintro ⟨⟨t₁, s₁⟩, h₁⟩ ⟨⟨t₂, s₂⟩, h₂⟩ m hm
   let I : DyadicInterval := ⟨(t₁, s₁), h₁⟩
   let J : DyadicInterval := ⟨(t₂, s₂), h₂⟩
-  let δ := max |t₁.1 - t₂.1| |s₁.1 - s₂.1|
-  have htδ : |t₁.1 - t₂.1| ≤ δ := le_max_left _ _
-  have hsδ : |s₁.1 - s₂.1| ≤ δ := le_max_right _ _
+  let δ := max |t₁.val - t₂.val| |s₁.val - s₂.val|
+  have htδ : |t₁.val - t₂.val| ≤ δ := le_max_left _ _
+  have hsδ : |s₁.val - s₂.val| ≤ δ := le_max_right _ _
   -- Equal clock coordinates give an empty strict event.
   change P.toMeasure.real {f | m * δ ^ ((1 : ℝ) / 3) < |f I (0, 0) - f J (0, 0)|} ≤ _
   by_cases hδ : δ = 0
@@ -430,11 +431,11 @@ theorem dyadicLandscape_zero_endpoint_time_tail
     intro f hf
     exact (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow ha haδ (by norm_num)) hn.le).trans_lt hf
   -- The two one-endpoint estimates apply in either direction.
-  have hstart (t v w : DyadicClock) (htv : t.1 < v.1) (htw : t.1 < w.1)
-      (hvw : |v.1 - w.1| ≤ δ) :
+  have hstart (t v w : DyadicClock) (htv : t.val < v.val) (htw : t.val < w.val)
+      (hvw : |v.val - w.val| ≤ δ) :
       P.toMeasure.real {f | u < |f ⟨(t, v), htv⟩ (0, 0) - f ⟨(t, w), htw⟩ (0, 0)|} ≤ B := by
-    rcases lt_trichotomy v.1 w.1 with hlt | heq | hgt
-    · have ha : w.1 - v.1 ≤ δ := by linarith [neg_abs_le (v.1 - w.1)]
+    rcases lt_trichotomy v.val w.val with hlt | heq | hgt
+    · have ha : w.val - v.val ≤ δ := by linarith [neg_abs_le (v.val - w.val)]
       exact hwiden _ _ (sub_nonneg.mpr hlt.le) ha
         (by simpa only [abs_sub_comm] using (hadjacent t v w htv hlt n hn).1)
     · have h : v = w := Subtype.ext heq
@@ -442,21 +443,21 @@ theorem dyadicLandscape_zero_endpoint_time_tail
       simpa only [sub_self, abs_zero, not_lt.mpr hu, Set.ofPred_false, measureReal_empty] using hB
     · exact hwiden _ _ (sub_nonneg.mpr hgt.le) ((le_abs_self _).trans hvw)
         (hadjacent t w v htw hgt n hn).1
-  have hend (t v w : DyadicClock) (hvw : v.1 < t.1) (hww : w.1 < t.1)
-      (hvwδ : |v.1 - w.1| ≤ δ) :
+  have hend (t v w : DyadicClock) (hvw : v.val < t.val) (hww : w.val < t.val)
+      (hvwδ : |v.val - w.val| ≤ δ) :
       P.toMeasure.real {f | u < |f ⟨(v, t), hvw⟩ (0, 0) - f ⟨(w, t), hww⟩ (0, 0)|} ≤ B := by
-    rcases lt_trichotomy v.1 w.1 with hlt | heq | hgt
-    · have ha : w.1 - v.1 ≤ δ := by linarith [neg_abs_le (v.1 - w.1)]
+    rcases lt_trichotomy v.val w.val with hlt | heq | hgt
+    · have ha : w.val - v.val ≤ δ := by linarith [neg_abs_le (v.val - w.val)]
       exact hwiden _ _ (sub_nonneg.mpr hlt.le) ha (hadjacent v w t hlt hww n hn).2
     · have h : v = w := Subtype.ext heq
       subst w
       simpa only [sub_self, abs_zero, not_lt.mpr hu, Set.ofPred_false, measureReal_empty] using hB
     · exact hwiden _ _ (sub_nonneg.mpr hgt.le) ((le_abs_self _).trans hvwδ)
         (by simpa only [abs_sub_comm] using (hadjacent w v t hgt hvw n hn).2)
-  have hshort (L : DyadicInterval) (hL : L.1.2.1 - L.1.1.1 ≤ δ) :
+  have hshort (L : DyadicInterval) (hL : L.val.2.val - L.val.1.val ≤ δ) :
       P.toMeasure.real {f | u < |f L (0, 0)|} ≤ B := by
     have hrate : d' ≤ d := div_le_self hd.le (Real.one_le_rpow (by norm_num) (by norm_num))
-    refine hwiden _ _ (sub_nonneg.mpr L.2.le) hL ((hheight L n hn).trans ?_)
+    refine hwiden _ _ (sub_nonneg.mpr L.property.le) hL ((hheight L n hn).trans ?_)
     calc
       c * Real.exp (-d * n ^ ((3 : ℝ) / 2)) ≤ c * Real.exp (-d' * n ^ ((3 : ℝ) / 2)) :=
         mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr
@@ -472,20 +473,20 @@ theorem dyadicLandscape_zero_endpoint_time_tail
       (add_le_add hleft hright)
   have htime : P.toMeasure.real {f | m * δ ^ ((1 : ℝ) / 3) < |f I (0, 0) - f J (0, 0)|} ≤
       B + B := by
-    by_cases hover : t₁.1 < s₂.1 ∧ t₂.1 < s₁.1
+    by_cases hover : t₁.val < s₂.val ∧ t₂.val < s₁.val
     · -- Positive overlap makes the source's mixed interval valid.
       let K : DyadicInterval := ⟨(t₁, s₂), hover.1⟩
       exact htriangle (fun f => f K (0, 0)) (hstart t₁ s₁ s₂ h₁ hover.1 hsδ)
         (hend s₂ t₂ t₁ h₂ hover.1 (by rwa [abs_sub_comm]))
     · -- If the intervals touch or are disjoint, each duration is at most δ.
       push Not at hover
-      have hdurations : s₁.1 - t₁.1 ≤ δ ∧ s₂.1 - t₂.1 ≤ δ := by
-        rcases le_or_gt s₂.1 t₁.1 with hsep | hcross
-        · exact ⟨by linarith [le_abs_self (s₁.1 - s₂.1)],
-            by linarith [le_abs_self (t₁.1 - t₂.1)]⟩
+      have hdurations : s₁.val - t₁.val ≤ δ ∧ s₂.val - t₂.val ≤ δ := by
+        rcases le_or_gt s₂.val t₁.val with hsep | hcross
+        · exact ⟨by linarith [le_abs_self (s₁.val - s₂.val)],
+            by linarith [le_abs_self (t₁.val - t₂.val)]⟩
         · have hsep := hover hcross
-          exact ⟨by linarith [neg_abs_le (t₁.1 - t₂.1)],
-            by linarith [neg_abs_le (s₁.1 - s₂.1)]⟩
+          exact ⟨by linarith [neg_abs_le (t₁.val - t₂.val)],
+            by linarith [neg_abs_le (s₁.val - s₂.val)]⟩
       exact htriangle (fun _ => 0) (by simpa only [sub_zero] using hshort I hdurations.1)
         (by simpa only [sub_zero] using hshort J hdurations.2)
   -- The second half-threshold changes the rate by the same fixed factor.

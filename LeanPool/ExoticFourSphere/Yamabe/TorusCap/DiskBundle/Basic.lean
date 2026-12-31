@@ -60,7 +60,7 @@ abbrev DiskBundle := Disk × CoreTorus
 namespace DiskBundle
 
 /-- Disk coordinate defined by `w.1.1`. -/
-def diskCoordinate (w : DiskBundle) : ℂ := w.1.1
+def diskCoordinate (w : DiskBundle) : ℂ := w.1.val
 /-- First angle defined by `w.2.1`. -/
 def firstAngle (w : DiskBundle) : UnitAddCircle := w.2.1
 /-- Second angle defined by `w.2.2`. -/

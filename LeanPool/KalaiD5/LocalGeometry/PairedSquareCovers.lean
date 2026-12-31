@@ -169,7 +169,7 @@ private theorem natCard_split {α : Type*} [Finite α] (p q : α → Prop) :
 
 /-- A sum of indicators over the facets of `X` counts the facets with the property. -/
 private theorem finsum_ite_facets (hX : PolytopeSet X) (P : Face X → Prop) [DecidablePred P] :
-    ∑ᶠ R : {R : Face X // R.rank = 4}, (if P R.1 then (1 : ℤ) else 0) =
+    ∑ᶠ R : {R : Face X // R.rank = 4}, (if P R.val then (1 : ℤ) else 0) =
       Nat.card {G : Face X // G.rank = 4 ∧ P G} := by
   have := hX.finite_face
   have := Fintype.ofFinite {R : Face X // R.rank = 4}
@@ -510,7 +510,7 @@ theorem twenty_four_le_coverFacetPairs_of_shared_base (hX : PolytopeSet X)
       omega⟩⟩)
   -- Step 3: `t + 2 ζ = 8`
   have hE3 := hX.finsum_natCard_rank_three_ridges h4
-  rw [finsum_congr fun R ↦ natCard_rank_three_sub_four_facet hX hcap R.2,
+  rw [finsum_congr fun R ↦ natCard_rank_three_sub_four_facet hX hcap R.property,
     finsum_add_distrib (toFinite _) (toFinite _),
     finsum_ite_facets hX (fun G ↦ (extremePoints ℝ (G : Set E)).ncard = 5),
     finsum_ite_facets hX (fun G ↦ (extremePoints ℝ (G : Set E)).ncard = 5 ∧

@@ -114,7 +114,7 @@ theorem dvd_of_small_values_at_scale (α : ℂ) (ε : ℝ) (hε : 0 < ε) :
         (Real.log_le_log (by linarith) hbv).trans (hY u huY)
       have hlogb0 : 0 ≤ Real.log bb := Real.log_nonneg hb1
       calc bb ^ (d + δ) = Real.exp (((d + δ : ℕ) : ℝ) * Real.log bb) := by
-            rw [← Real.exp_log (by linarith : 0 < bb), ← Real.exp_nat_mul, Real.log_exp]
+            rw [← Real.exp_log (by linarith : 0 < bb), ← Real.exp_natCast_mul, Real.log_exp]
         _ ≤ Real.exp (ε / 4 * (u * v)) := by
             apply Real.exp_le_exp.mpr
             calc ((d + δ : ℕ) : ℝ) * Real.log bb ≤ ((2 + ε / 2) * v) * Real.log bb :=
@@ -123,7 +123,7 @@ theorem dvd_of_small_values_at_scale (α : ℂ) (ε : ℝ) (hε : 0 < ε) :
                   mul_le_mul_of_nonneg_left hlogb (by positivity)
               _ = ε / 4 * (u * v) := by field_simp
   have hfac2 : Real.exp u ^ δ * Real.exp (3 * u) ^ d ≤ Real.exp ((4 + ε / 2) * (u * v)) := by
-    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add]
     apply Real.exp_le_exp.mpr
     have hu0 : 0 ≤ u := by linarith
     have h1 : (δ : ℝ) * u ≤ (1 + ε / 2) * v * u := mul_le_mul_of_nonneg_right hdz hu0

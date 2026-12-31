@@ -63,7 +63,7 @@ theorem exists_inverse_add {J : ℂ → ℂ}
     have hcontract : ContractingWith (1 / 10 : ℝ≥0)
         (hmaps.restrict T (closedBall w (1 / 10)) (closedBall w (1 / 10))) := by
       refine ⟨by norm_num, LipschitzWith.of_dist_le_mul fun u v => ?_⟩
-      have h := hLip u (hsub u.2) v (hsub v.2)
+      have h := hLip u (hsub u.property) v (hsub v.property)
       change dist (T u) (T v) ≤ ((1 / 10 : ℝ≥0) : ℝ) * dist (u : ℂ) (v : ℂ)
       simp only [T, dist_eq_norm, NNReal.coe_div, NNReal.coe_one, NNReal.coe_ofNat]
       rwa [show w - J (u : ℂ) - (w - J (v : ℂ)) = -(J (u : ℂ) - J (v : ℂ)) by ring,

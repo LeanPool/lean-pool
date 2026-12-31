@@ -61,7 +61,7 @@ def bridgePushforwardHom (G : CFGraph.{u}) (H : CFGraph.{v})
     CFDiv (bridgeGraph G H x y) →+ CFDiv (vertexWedge G H x y) where
   toFun D := Sum.elim
     (fun a => D (Sum.inl a) + if a = x then D (Sum.inr y) else 0)
-    (fun b => D (Sum.inr b.1))
+    (fun b => D (Sum.inr b.val))
   map_zero' := by
     funext z
     cases z with
@@ -99,7 +99,7 @@ abbrev bridgePushforward (G : CFGraph.{u}) (H : CFGraph.{v})
 @[simp] theorem bridgePushforward_inr
     (G : CFGraph.{u}) (H : CFGraph.{v}) (x : G.V) (y : H.V)
     (D : CFDiv (bridgeGraph G H x y)) (b : { b : H.V // b ≠ y }) :
-    bridgePushforward G H x y D (Sum.inr b) = D (Sum.inr b.1) := rfl
+    bridgePushforward G H x y D (Sum.inr b) = D (Sum.inr b.val) := rfl
 
 /-- The canonical lift puts the coefficient of the common wedge vertex at
 the left bridge endpoint and puts zero at the right bridge endpoint. -/
@@ -161,7 +161,7 @@ abbrev bridgeCanonicalLift (G : CFGraph.{u}) (H : CFGraph.{v})
       by_cases ha : a = x
       · simp [ha]
       · simp [ha]
-  | inr b => simp [b.2]
+  | inr b => simp [b.property]
 /-- Bridge contraction preserves divisor degree. -/
 @[simp] theorem deg_bridgePushforward
     (G : CFGraph.{u}) (H : CFGraph.{v}) (x : G.V) (y : H.V)
@@ -201,7 +201,7 @@ theorem effective_bridgePushforward
       · subst a
         simpa using add_nonneg (hD (Sum.inl x)) (hD (Sum.inr y))
       · simpa [ha] using hD (Sum.inl a)
-  | inr b => simpa using hD (Sum.inr b.1)
+  | inr b => simpa using hD (Sum.inr b.val)
 
 /-- A wedge divisor is effective exactly when its canonical lift is. -/
 @[simp] theorem effective_bridgeCanonicalLift_iff
@@ -212,7 +212,7 @@ theorem effective_bridgePushforward
   · intro hD z
     cases z with
     | inl a => simpa using hD (Sum.inl a)
-    | inr b => simpa [b.2] using hD (Sum.inr b.1)
+    | inr b => simpa [b.property] using hD (Sum.inr b.val)
   · intro hD z
     cases z with
     | inl a => simpa using hD (Sum.inl a)
@@ -374,9 +374,9 @@ identified. -/
       · simp [ha]
   | inr b =>
       change
-        (if Sum.inr b.1 = Sum.inr y then 1 else 0) -
-          (if Sum.inr b.1 = Sum.inl x then 1 else 0) = (0 : ℤ)
-      simp [b.2]
+        (if Sum.inr b.val = Sum.inr y then 1 else 0) -
+          (if Sum.inr b.val = Sum.inl x then 1 else 0) = (0 : ℤ)
+      simp [b.property]
 /-- The two one-sided wedge lifts add to `wedgeAddDivisor`. -/
 theorem wedgeLiftLeft_add_wedgeLiftRight
     (G : CFGraph.{u}) (H : CFGraph.{v}) (x : G.V) (y : H.V)
@@ -527,7 +527,7 @@ wedge script literally. -/
   | inl a =>
       simp [contractBridgeScript, restrictLeftBridgeScript]
   | inr b =>
-      simp [contractBridgeScript, restrictRightBridgeScript, shiftScript, b.2]
+      simp [contractBridgeScript, restrictRightBridgeScript, shiftScript, b.property]
 
 /-- A canonical lift of a principal wedge divisor is principal on the bridge
 graph. -/

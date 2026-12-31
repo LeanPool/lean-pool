@@ -99,7 +99,7 @@ def shortPhysicalForwardBudget (q : ℕ) (R C C₁ CM : ℝ)
   intro t s hst x hx
   have hh := propagator_bound_of_deformation D S (fun _ => 1) (by intro r; norm_num)
     2 C (by norm_num) hC hphysical (fun r y _ => hdet r y) (fun r y _ => hf r y) t s hst x hx
-  simpa only [ContinuousMap.one_apply,mul_one,div_one,propagator,fundamental,
+  simpa only [one_apply,mul_one,div_one,propagator,fundamental,
     show 3*C^3*2=6*C^3 by ring] using hh
 
 end EulerPacketSourcePropagator

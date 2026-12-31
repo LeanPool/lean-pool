@@ -51,16 +51,16 @@ theorem eventually_nhdsGE_toNNReal {r : ℝ} {P : ℝ≥0 → Prop}
 
 /-- A foundational `CycPath` is a cyclic path (on `[0, ∞)`). -/
 theorem isCyclicPath_of_cycPath (p : CycPath d) (w : ℝ → Fin d → ℤ)
-    (hw : ∀ s : ℝ, 0 ≤ s → w s = p.1.fn s.toNNReal) (h0 : w 0 = 0) : IsCyclicPath w where
+    (hw : ∀ s : ℝ, 0 ≤ s → w s = p.val.fn s.toNNReal) (h0 : w 0 = 0) : IsCyclicPath w where
   zero := h0
   rc s hs := by
-    have := eventually_nhdsGE_toNNReal (r := s) (p.1.rc s.toNNReal)
+    have := eventually_nhdsGE_toNNReal (r := s) (p.val.rc s.toNNReal)
     filter_upwards [this, self_mem_nhdsWithin] with u hu hu0
     rw [hw u (hs.trans hu0), hw s hs]
     exact hu
   fin T := by
     have hsub : cycJumpSet w ∩ Iic T ⊆
-        (fun x : ℝ≥0 => (x : ℝ)) '' (CDisc p.1.fn ∩ Iic T.toNNReal) := by
+        (fun x : ℝ≥0 => (x : ℝ)) '' (CDisc p.val.fn ∩ Iic T.toNNReal) := by
       rintro r ⟨⟨hr0, hr⟩, hrT⟩
       refine ⟨r.toNNReal, ⟨⟨?_, ?_⟩, Real.toNNReal_le_toNNReal hrT⟩, Real.coe_toNNReal r hr0.le⟩
       · exact Real.toNNReal_pos.2 hr0
@@ -70,18 +70,18 @@ theorem isCyclicPath_of_cycPath (p : CycPath d) (w : ℝ → Fin d → ℤ)
         filter_upwards [this, Ioo_mem_nhdsLT hr0] with u hu hu0
         rw [hw u hu0.1.le, hw r hr0.le]
         exact hu
-    exact ((p.1.fin T.toNNReal).image _).subset hsub
+    exact ((p.val.fin T.toNNReal).image _).subset hsub
   jump_size r hr := by
     obtain ⟨hr0, hnev⟩ := hr
     have hr' : 0 < r.toNNReal := Real.toNNReal_pos.2 hr0
-    have hmem : r.toNNReal ∈ CDisc p.1.fn := by
+    have hmem : r.toNNReal ∈ CDisc p.val.fn := by
       refine ⟨hr', fun hev => hnev ?_⟩
       have := eventually_nhdsLT_toNNReal hr0 hev
       filter_upwards [this, Ioo_mem_nhdsLT hr0] with u hu hu0
       rw [hw u hu0.1.le, hw r hr0.le]
       exact hu
-    have hsum := p.2 _ hmem
-    have hev := eventually_nhdsLT_toNNReal hr0 (p.1.eventually_left hr')
+    have hsum := p.property _ hmem
+    have hev := eventually_nhdsLT_toNNReal hr0 (p.val.eventually_left hr')
     filter_upwards [hev, Ioo_mem_nhdsLT hr0] with u hu hu0
     rw [hw u hu0.1.le, hw r hr0.le, hu]
     rw [← hsum]

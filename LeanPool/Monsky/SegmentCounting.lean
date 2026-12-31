@@ -445,7 +445,7 @@ lemma symmFunction_reverse_sum {f : Segment → ℕ} (hf : symmFun f) {u v : ℝ
 
 
 lemma mod_two_mul {a b : ℕ} (h : a % 2 = b % 2) : (2 * a) % 4 = (2 * b) % 4 := by
-  rw [←Int.natCast_inj, Int.natCast_mod, Int.natCast_mod, ←ZMod.intCast_eq_intCast_iff',
+  rw [←Int.natCast_inj, Int.natCast_emod, Int.natCast_emod, ←ZMod.intCast_eq_intCast_iff',
       ←sub_eq_zero, ←Int.cast_sub, ZMod.intCast_zmod_eq_zero_iff_dvd] at *
   have ⟨c, hc⟩ := h
   exact ⟨c, by simp only [Nat.cast_mul, ←mul_sub, hc]; ring⟩
@@ -692,7 +692,7 @@ lemma segment_in_interior_aux {Δ : Finset Triangle} (hCover : isTriangulation �
   have dis : openHull P ∩ closedHull L = ∅ := by
     by_contra hcontra
     have nonemp' : Set.Nonempty (openHull P ∩ closedHull L) := by
-      exact Set.nonempty_iff_ne_empty.mpr hcontra
+      exact Set.ne_empty_iff_nonempty.mp hcontra
     have nonempt : ∃ z,  z ∈ openHull P ∧ z ∈ closedHull L := by
       exact nonemp'
     rcases nonempt with ⟨z, hz⟩
@@ -1305,7 +1305,7 @@ lemma triangleBoundary_decomposition {Δ : Finset Triangle} {T : Triangle} (hdet
         · apply hi
         · by_contra hcontra
           have nonemp' : Set.Nonempty (openHull T ∩ closedHull S) := by
-            exact Set.nonempty_iff_ne_empty.mpr hcontra
+            exact Set.ne_empty_iff_nonempty.mp hcontra
           have nonempt : ∃ z,  z ∈ openHull T ∧ z ∈ closedHull S := by
             exact nonemp'
           rcases nonempt with ⟨z, hz⟩
@@ -1681,7 +1681,7 @@ lemma basic_seg_non_degenerate {Δ : Finset Triangle} {S : Segment}
 
 theorem interior_purpleSum (Δ : Finset Triangle) :
     (∑ (S ∈ triangulationInteriorBasicSegments Δ), isPurple v S) % 2 = 0 % 2 := by
-  rw [←Int.natCast_inj, Int.natCast_mod, Int.natCast_mod, ←ZMod.intCast_eq_intCast_iff']
+  rw [←Int.natCast_inj, Int.natCast_emod, Int.natCast_emod, ←ZMod.intCast_eq_intCast_iff']
   simp only [Nat.cast_sum, Int.cast_sum, Int.cast_natCast, CharP.cast_eq_zero, Int.cast_zero]
   apply (Finset.sum_involution (fun x ↦ (fun y ↦ reverseSegment x)))
   · intro a ha

@@ -59,7 +59,7 @@ variable (X) in
 /-- The configurations of the region `{a}` are the basis of the site `a`. -/
 def siteEquiv (a : V) : RegionConfig X {a} ≃ X a where
   toFun σ := σ ⟨a, Finset.mem_singleton_self a⟩
-  invFun x v := (Finset.mem_singleton.mp v.2).symm ▸ x
+  invFun x v := (Finset.mem_singleton.mp v.property).symm ▸ x
   left_inv σ := by
     funext ⟨v, hv⟩
     obtain rfl := Finset.mem_singleton.mp hv
@@ -75,19 +75,13 @@ def pairEquiv {a b : V} (h : a ≠ b) : RegionConfig X ({a} ∪ {b}) ≃ X a × 
 
 variable (X) in
 theorem pairEquiv_symm_apply_left {a b : V} (h : a ≠ b) (p : X a × X b) :
-    (pairEquiv X h).symm p ⟨a, by simp⟩ = p.1 := by
-  rw [pairEquiv, Equiv.symm_trans_apply]
-  simp only [regionUnionEquiv, Equiv.coe_fn_symm_mk, Finset.mem_singleton_self, ↓reduceDIte,
-    Equiv.prodCongr_symm, Equiv.prodCongr_apply, Prod.map_fst]
-  rfl
+    (pairEquiv X h).symm p ⟨a, by simp⟩ = p.1 :=
+  congrArg Prod.fst ((pairEquiv X h).apply_symm_apply p)
 
 variable (X) in
 theorem pairEquiv_symm_apply_right {a b : V} (h : a ≠ b) (p : X a × X b) :
-    (pairEquiv X h).symm p ⟨b, by simp⟩ = p.2 := by
-  rw [pairEquiv, Equiv.symm_trans_apply]
-  simp only [regionUnionEquiv, Equiv.coe_fn_symm_mk, Finset.mem_singleton, Ne.symm h,
-    ↓reduceDIte, Equiv.prodCongr_symm, Equiv.prodCongr_apply, Prod.map_snd]
-  rfl
+    (pairEquiv X h).symm p ⟨b, by simp⟩ = p.2 :=
+  congrArg Prod.snd ((pairEquiv X h).apply_symm_apply p)
 
 variable [Fintype V] [∀ v, DecidableEq (X v)] [∀ v, Fintype (X v)]
 
@@ -141,10 +135,10 @@ theorem place_union_kronecker {X T : Finset V} (hXT : Disjoint X T)
         congr 1
         · congr 1
           funext v
-          simp [ρ, v.2]
+          simp [ρ, v.property]
         · congr 1
           funext v
-          simp [ρ, hTX v.1 v.2]
+          simp [ρ, hTX v.val v.property]
       · intro v hv
         by_cases hvX : v ∈ X
         · simp [ρ, hvX]

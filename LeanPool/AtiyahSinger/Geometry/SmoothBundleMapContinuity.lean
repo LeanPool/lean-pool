@@ -65,13 +65,13 @@ theorem IsSmoothBundleMap.continuous_total
   have hyt : z.proj ∈ t.baseSet := mem_baseSet_trivializationAt _ _ _
   -- The same finite columns assemble a continuous coordinate operator on this overlap.
   let L (y : M) : EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin q) :=
-    ∑ j : Fin r, ContinuousLinearMap.smulRightL ℂ (EuclideanSpace ℂ (Fin r))
+    ∑ j : Fin r, ContinuousLinearMap.smulRightL ℂ ℂ ℂ (EuclideanSpace ℂ (Fin r))
       (EuclideanSpace ℂ (Fin q)) (PiLp.proj 2 (fun _ : Fin r ↦ ℂ) j)
         ((t ⟨y, a y (d.symmL ℂ y (EuclideanSpace.single j 1))⟩).2)
   have hL : ContinuousOn L (d.baseSet ∩ t.baseSet) := by
     apply continuousOn_finsetSum
     intro j _
-    exact (ContinuousLinearMap.smulRightL ℂ (EuclideanSpace ℂ (Fin r))
+    exact (ContinuousLinearMap.smulRightL ℂ ℂ ℂ (EuclideanSpace ℂ (Fin r))
       (EuclideanSpace ℂ (Fin q)) (PiLp.proj 2 (fun _ : Fin r ↦ ℂ) j)).continuous
         |>.comp_continuousOn (ha d t j).continuousOn
   have hLc := (hL.continuousAt

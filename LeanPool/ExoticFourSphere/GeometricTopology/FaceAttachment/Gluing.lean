@@ -118,7 +118,7 @@ lemma face_mem_nhds {D : Set F} (d : Module.finrank ℝ F = Module.finrank ℝ E
       exact Prod.ext (u.run_inj (ball_subset_closedBall a.1) (ball_subset_closedBall b.1)
         (smul_right_injective F (ne_of_gt a.2) k)) rfl)
     (isOpen_ball.prod isOpen_Ioi)
- apply mem_of_superset ((o.preimage continuous_subtype_val).mem_nhds (x := s) ?_)
+ apply mem_of_superset ((o.preimage continuous_subtypeVal).mem_nhds (x := s) ?_)
  · rintro r ⟨y, i, k⟩
    have j : y.2 = 1 := (onf i).symm.trans ((congrArg Norm.norm (show f y
      = r.val from k)).trans (RadialCoordinates.norm_direction _))
@@ -135,7 +135,7 @@ lemma exists_heightFunction {D : Set F} (d : Module.finrank ℝ F = Module.finra
        = 1-‖x‖) := by
  classical
  have c : IsClosed {s : RadialCoordinates.Directions F|s.val ∈ D} :=
-   u.ran_compact.isClosed.preimage continuous_subtype_val
+   u.ran_compact.isClosed.preimage continuous_subtypeVal
  refine ⟨fun s => if s.val ∈ D then 1-‖u.symm.extension s.val‖ else 0,
    continuous_if ?_ ?_ continuous_const.continuousOn, ?_, by simp_all, ?_⟩
  · intro s h
@@ -145,7 +145,7 @@ lemma exists_heightFunction {D : Set F} (d : Module.finrank ℝ F = Module.finra
       (fun l => h.2 (mem_interior_iff_mem_nhds.mpr (face_mem_nhds d m u y l)))
    simpa [u.symm.extension_eq y] using sub_eq_zero.mpr v.symm
  · rw[c.closure_eq]
-   exact continuousOn_const.sub (u.symm.run_cont.comp continuous_subtype_val.continuousOn (fun _
+   exact continuousOn_const.sub (u.symm.run_cont.comp continuous_subtypeVal.continuousOn (fun _
      => id)).norm
  · intro s; dsimp only; split_ifs with l
    · have v := mem_closedBall_zero_iff.mp (u.symm.mapsTo_extension l)

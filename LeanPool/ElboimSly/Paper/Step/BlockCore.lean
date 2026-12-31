@@ -155,10 +155,10 @@ theorem lemma76_core (hd : 1 ≤ d) {cCat : ℝ} {βCat : ℕ → ℝ} (hCor : S
     Measurable.subtype_mk ((measurable_restrictIcc T').comp hWm)
   have hFm : Measurable Fm := hF1.prodMk hBp
   refine ⟨P''.map Fm, ⟨by rw [Measure.map_apply hFm MeasurableSet.univ]; simp⟩, ?_, ?_, ?_⟩
-  · have hg : Measurable fun p : WalkPath d T' × C(ℝ≥0, Fin d → ℝ) => p.1.1 :=
-      measurable_subtype_coe.comp measurable_fst
+  · have hg : Measurable fun p : WalkPath d T' × C(ℝ≥0, Fin d → ℝ) => p.1.val :=
+      measurable_subtypeVal.comp measurable_fst
     rw [Measure.map_map hg hFm]
-    have e1 : ((fun p : WalkPath d T' × C(ℝ≥0, Fin d → ℝ) => p.1.1) ∘ Fm) =
+    have e1 : ((fun p : WalkPath d T' × C(ℝ≥0, Fin d → ℝ) => p.1.val) ∘ Fm) =
         restrictIcc T' ∘ (fun ω (t : ℝ≥0) => stepReg β (X'' ω) t) := rfl
     rw [e1, ← Measure.map_map (measurable_restrictIcc T') hWm, stepReg_law hX'' hXp'' hN,
       AEMeasurable.map_map_of_aemeasurable (measurable_restrictIcc T').aemeasurable
@@ -209,7 +209,7 @@ theorem lemma76_core (hd : 1 ≤ d) {cCat : ℝ} {βCat : ℕ → ℝ} (hCor : S
       refine iSup_le fun t => ?_
       unfold failTime
       refine ENNReal.ofReal_le_ofReal (hpt t ?_).le
-      have ht' : (t : ℝ≥0) ≤ T' := t.2.2
+      have ht' : (t : ℝ≥0) ≤ T' := t.property.2
       exact ht'.trans_eq hT'eq.symm
     have htθ : 0 < tn ^ indThetaH := Real.rpow_pos_of_pos htn0 _
     have h1 : ENNReal.ofReal (tn ^ indThetaH) ≤ ENNReal.ofReal (tn ^ indThetaH / 2) :=

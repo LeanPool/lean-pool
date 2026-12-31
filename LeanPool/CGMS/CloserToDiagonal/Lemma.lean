@@ -230,8 +230,8 @@ theorem closer101_case2 {W U : Finset P.V}
       intro v hvU hvW
       rw [hUdef, Finset.mem_filter] at hvU
       exact P.Blue.irrefl (hvU.2 v hvW)
-    exact P.noBlueClique (P.extend_blue_clique hWgood.1 hKblue.1 (hUdef ▸ hKsub)
-      (hUW.mono_left hKsub) (by rw [hKblue.2]; omega))
+    exact P.noBlueClique (P.extend_blue_clique hWgood.1 hKblue.isClique (hUdef ▸ hKsub)
+      (hUW.mono_left hKsub) (by rw [hKblue.card_eq]; omega))
 
 end NoCliques
 

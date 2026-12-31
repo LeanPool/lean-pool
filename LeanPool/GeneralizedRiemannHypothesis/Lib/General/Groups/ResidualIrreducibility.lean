@@ -44,13 +44,14 @@ over O and u(φ^{−n}) is scalar. -/
 lemma IsLatticeIn.span_eq_top_of_tame_pair {G n} [Group G] [Fintype n] {γ φ q ℓ} [ThePrime ℓ] {O :
   CoeffRing ℓ} {R} {u : G →* Matrix n n O} {ζ : ↑O} (h : IsLatticeIn R u) (hφ : R γ ^ q =
   R (φ⁻¹ * γ * φ)) (hq : ∀ i < card n,
-  ∀ j < card n, i ≠ j → ‖ζ.1 ^ q ^ i - ζ ^ q ^ j‖ = 1) (hζ : (R γ).1.charpoly.IsRoot ζ) (hγ : R (γ ^
+  ∀ j < card n, i ≠ j → ‖ζ.val ^ q ^ i - ζ ^ q ^ j‖ = 1) (hζ : (R γ).val.charpoly.IsRoot ζ)
+  (hγ : R (γ ^
   q ^ card n) = R γ) : Submodule.span O (range u) = ⊤ ∧ ∃ α : ↑O, u (φ⁻¹ ^ card n) = α • 1 := by
   have U {a b} (e : _ = R b) := map_injective (by simp) (h.choose_spec a ▸ e ▸ h.choose_spec b)
   let τ : G →* End (ResidueField ↑O) (n → ResidueField ↑O) :=
     (toLinAlgEquiv'.toRingHom.comp (residue ↑O).mapMatrix).toMonoidHom.comp u
   obtain ⟨v, hv⟩ := ((hasEigenvalue_iff_isRoot_charpoly (τ γ) _).2 (by
-    erw [charpoly_toLin', charpoly_map]
+    erw [charpoly_mulVecLin, charpoly_map]
     have rootOverLattice : (u γ).charpoly.IsRoot ζ :=
       Polynomial.IsRoot.of_map (h.charpoly_eq_map γ ▸ hζ) (by simp)
     exact rootOverLattice.map (residue ↑O))).exists_hasEigenvector
@@ -79,7 +80,7 @@ lemma IsLatticeIn.span_eq_top_of_tame_pair {G n} [Group G] [Fintype n] {γ φ q 
     intro c relation p
     apply Fintype.linearIndependent_iff.1 independent c _ p
     ext a b
-    simpa [operators, e, basis, Matrix.stdBasis, Module.Basis.toMatrix_apply, Matrix.toLin'_apply,
+    simpa [operators, e, basis, Matrix.stdBasis, Module.Basis.toMatrix_apply,
       Matrix.mulVec_single_one, Matrix.col_apply] using
       congrFun relation ((equivFin n) b, (equivFin n) a)
   have determinant : IsUnit (basis.det matrices) := by

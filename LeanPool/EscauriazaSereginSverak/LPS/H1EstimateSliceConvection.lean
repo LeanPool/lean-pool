@@ -51,6 +51,7 @@ theorem lps_h1_convection_term_memLp_two
     MemLp (fun x : Vec3 => u x j * Du x k j) 2 volume := by
   have h6 := ESS.LPS.lps_regularised_h1_vector_six_bound hu2 hDu2 hH1
   have hu6 : MemLp u 6 volume := by
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     refine lt_of_le_of_lt h6 ?_
     have hG := CKN.Leray.gagliardoNirenbergSobolevConstant_ne_top
     have h1 := hDu2.eLpNorm_ne_top
@@ -70,6 +71,7 @@ theorem lps_h1_convection_term_memLp_two
       exact ((continuous_apply i).comp_aestronglyMeasurable hDu2.aestronglyMeasurable).norm
     have h3 : (2 * 6 / (6 - 2) : ℝ) = 3 := by norm_num
     rw [h3] at hgi
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     refine lt_of_le_of_lt hgi ?_
     have hG := CKN.Leray.gagliardoNirenbergSobolevConstant_ne_top
     have h1 := hDu2.eLpNorm_ne_top
@@ -149,6 +151,7 @@ theorem lps_h1_convection_test_identity
       -∫ x : Vec3, ∑ i : Fin 3, (∑ j : Fin 3, u x j * Du x i j) * ψ x i := by
   have h6 := ESS.LPS.lps_regularised_h1_vector_six_bound hu2 hDu2 hH1
   have hu6 : MemLp u 6 volume := by
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     refine lt_of_le_of_lt h6 ?_
     have hG := CKN.Leray.gagliardoNirenbergSobolevConstant_ne_top
     have h1 := hDu2.eLpNorm_ne_top

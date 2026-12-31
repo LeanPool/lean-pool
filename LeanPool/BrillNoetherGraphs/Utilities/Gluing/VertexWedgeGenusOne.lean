@@ -113,26 +113,26 @@ theorem wedgeLiftLeft_sub_right
     (D : CFDiv G) (p : {z : H.V // z ≠ y}) :
     wedgeLiftLeftDivisor G H x y D -
         oneChip (G := vertexWedge G H x y) (Sum.inr p) =
-      wedgeAddDivisor G H x y D (-oneChip p.1) := by
+      wedgeAddDivisor G H x y D (-oneChip p.val) := by
   funext z
   cases z with
   | inl q =>
       change wedgeAddDivisor G H x y D 0 (Sum.inl q) -
           oneChip (G := vertexWedge G H x y) (Sum.inr p) (Sum.inl q) =
-        wedgeAddDivisor G H x y D (-oneChip p.1) (Sum.inl q)
+        wedgeAddDivisor G H x y D (-oneChip p.val) (Sum.inl q)
       rw [wedgeAddDivisor_left, wedgeAddDivisor_left]
       change (D q + if q = x then 0 else 0) -
           (if (Sum.inl q : Sum G.V {z : H.V // z ≠ y}) = Sum.inr p then 1 else 0) =
-        D q + if q = x then -(if y = p.1 then 1 else 0) else 0
-      simp [Ne.symm p.2]
+        D q + if q = x then -(if y = p.val then 1 else 0) else 0
+      simp [Ne.symm p.property]
   | inr q =>
       change wedgeAddDivisor G H x y D 0 (Sum.inr q) -
           oneChip (G := vertexWedge G H x y) (Sum.inr p) (Sum.inr q) =
-        wedgeAddDivisor G H x y D (-oneChip p.1) (Sum.inr q)
+        wedgeAddDivisor G H x y D (-oneChip p.val) (Sum.inr q)
       rw [wedgeAddDivisor_right, wedgeAddDivisor_right]
       change 0 -
           (if (Sum.inr q : Sum G.V {z : H.V // z ≠ y}) = Sum.inr p then 1 else 0) =
-        -(if q.1 = p.1 then 1 else 0)
+        -(if q.val = p.val then 1 else 0)
       simp only [Sum.inr.injEq]
       simp [Subtype.ext_iff]
 
@@ -217,7 +217,7 @@ theorem rank_wedgeLiftLeft_ge_one_iff
     | inr p =>
         rw [wedgeLiftLeft_sub_right]
         apply (winnable_vertexWedge_iff_exists_chipShift
-          G H x y D (-oneChip p.1)).mpr
+          G H x y D (-oneChip p.val)).mpr
         refine ⟨-2, ?_, ?_⟩
         · convert hTwo using 1
           unfold chipShift

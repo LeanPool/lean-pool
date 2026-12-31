@@ -33,7 +33,7 @@ noncomputable def clamped (γ : RectifiableCurve E) (t : ℝ) : E :=
   γ.toFun (projIcc 0 1 zero_le_one t)
 
 lemma continuous_clamped (γ : RectifiableCurve E) : Continuous γ.clamped :=
-  γ.continuousOn.comp_continuous (continuous_subtype_val.comp continuous_projIcc)
+  γ.continuousOn.comp_continuous (continuous_subtypeVal.comp continuous_projIcc)
     (fun t => (projIcc 0 1 zero_le_one t).property)
 
 lemma clamped_eq (γ : RectifiableCurve E) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :

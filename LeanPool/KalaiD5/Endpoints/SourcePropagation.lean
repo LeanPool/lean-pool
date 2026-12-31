@@ -62,7 +62,7 @@ private def negFace (hc : CentralAt 0 X) (G : Face X) : Face X :=
 /-- The antipode of a facet, as a facet. -/
 private def negRk (hc : CentralAt 0 X) (G : {G : Face X // G.rank = 5}) :
     {G : Face X // G.rank = 5} :=
-  ⟨negFace hc G.1, (Face.rank_eq_of_coe_eq_neg rfl).trans G.2⟩
+  ⟨negFace hc G.val, (Face.rank_eq_of_coe_eq_neg rfl).trans G.property⟩
 
 private theorem mk_negRk (hc : CentralAt 0 X) (G : {G : Face X // G.rank = 5}) :
     (Quotient.mk (antipodalSetoid X 5) (negRk hc G)) = Quotient.mk _ G :=
@@ -71,25 +71,25 @@ private theorem mk_negRk (hc : CentralAt 0 X) (G : {G : Face X // G.rank = 5}) :
 /-- Two members of the same antipodal pair are equal or antipodal as sets. -/
 private theorem coe_eq_or_eq_neg {G H : {G : Face X // G.rank = 5}}
     (h : Quotient.mk (antipodalSetoid X 5) G = Quotient.mk _ H) :
-    (G.1 : Set E) = H.1 ∨ (G.1 : Set E) = -(H.1 : Set E) :=
+    (G.val : Set E) = H.val ∨ (G.val : Set E) = -(H.val : Set E) :=
   Quotient.exact h.symm
 
 /-- If `w, -w ∉ G`, then `w` lies in no facet of the node of `G`. -/
 private theorem notMem_of_mk_eq {G H : {G : Face X // G.rank = 5}}
     (h : Quotient.mk (antipodalSetoid X 5) H = Quotient.mk _ G) {w : E}
-    (hw : w ∉ (G.1 : Set E)) (hw' : -w ∉ (G.1 : Set E)) : w ∉ (H.1 : Set E) := by
+    (hw : w ∉ (G.val : Set E)) (hw' : -w ∉ (G.val : Set E)) : w ∉ (H.val : Set E) := by
   rcases coe_eq_or_eq_neg h with h | h <;> rw [h]
   · exact hw
   · exact fun hx ↦ hw' (Set.mem_neg.1 hx)
 
 /-- The node `π` omits `w`: `w` lies in no facet of `π`. -/
 private def Omits (w : E) (π : AntipodalPairs X 5) : Prop :=
-  ∀ H : {H : Face X // H.rank = 5}, Quotient.mk _ H = π → w ∉ (H.1 : Set E)
+  ∀ H : {H : Face X // H.rank = 5}, Quotient.mk _ H = π → w ∉ (H.val : Set E)
 
 /-- A node omitting `w` omits `-w`, since it contains the antipode of each of its facets. -/
 private theorem Omits.neg (hc : CentralAt 0 X) {w : E} {π : AntipodalPairs X 5}
     (h : Omits w π) : Omits (-w) π := fun H hH hw ↦
-  h (negRk hc H) ((mk_negRk hc H).trans hH) (show w ∈ -(H.1 : Set E) from Set.mem_neg.2 hw)
+  h (negRk hc H) ((mk_negRk hc H).trans hH) (show w ∈ -(H.val : Set E) from Set.mem_neg.2 hw)
 
 /-- **Nine pair source (a)**, node form: a source pair omits some vertex of `X`. -/
 private theorem exists_omits (hX : PolytopeSet X) (hc : CentralAt 0 X)
@@ -185,37 +185,39 @@ theorem exists_omittedPair_of_isPrismAdjacent (hX : PolytopeSet X) (hfull : Full
     (h' : IsPrismAdjacent π' π'') :
     ∃ w ∈ extremePoints ℝ X, ∀ H : {H : Face X // H.rank = 5},
       (Quotient.mk _ H = π ∨ Quotient.mk _ H = π' ∨ Quotient.mk _ H = π'') →
-        w ∉ (H.1 : Set E) := by
+        w ∉ (H.val : Set E) := by
   have hnot := not_isPrismAdjacent_of_isSourcePair hX hfull hc h5 h18 hπ' h' h
   obtain ⟨F, rfl⟩ := Quotient.exists_rep π'
   obtain ⟨R, G, hR, hRF, hR6, hRG, hGF, rfl⟩ :=
-    (isPrismAdjacent_mk_iff hX hfull hc h5 F.2 _).1 h
+    (isPrismAdjacent_mk_iff hX hfull hc h5 F.property _).1 h
   obtain ⟨R'', G'', hR'', hR''F, hR''6, hR''G'', hG''F, rfl⟩ :=
-    (isPrismAdjacent_mk_iff hX hfull hc h5 F.2 _).1 h'
+    (isPrismAdjacent_mk_iff hX hfull hc h5 F.property _).1 h'
   have hFA := (isSourcePair_mk_iff F).1 hπ'
   have hGA := (isSourcePair_mk_iff G).1 hπ
   have hG''A := (isSourcePair_mk_iff G'').1 hπ''
-  have hGG'' : G.1 ≠ G''.1 := fun e ↦ hne (congrArg (Quotient.mk _) (Subtype.ext e))
+  have hGG'' : G.val ≠ G''.val := fun e ↦ hne (congrArg (Quotient.mk _) (Subtype.ext e))
   -- the two ridges differ, since the neighbour across a ridge is unique
   have hRR'' : R ≠ R'' := by
     rintro rfl
-    exact hGG'' ((existsUnique_ridge_neighbour hX hfull (by omega) (F := F.1) (R := R)
-      (F.2.trans h5.symm) (by rw [h5]; omega) hRF).unique ⟨G.2.trans h5.symm, hRG, hGF⟩
-      ⟨G''.2.trans h5.symm, hR''G'', hG''F⟩)
+    exact hGG'' ((existsUnique_ridge_neighbour hX hfull (by omega) (F := F.val) (R := R)
+      (F.property.trans h5.symm) (by rw [h5]; omega) hRF).unique
+          ⟨G.property.trans h5.symm, hRG, hGF⟩
+      ⟨G''.property.trans h5.symm, hR''G'', hG''F⟩)
   -- the square `C = R ∩ R''` and `V(F) = V(R) ∪ V(R'')`
   obtain ⟨C, hC, hC4, hCRR, hVF⟩ :=
-    hX.exists_square_eq_inter_of_typeA F.2 hFA hR hR'' hRF hR''F hR6 hR''6 hRR''
+    hX.exists_square_eq_inter_of_typeA F.property hFA hR hR'' hRF hR''F hR6 hR''6 hRR''
   have hmemC : ∀ x ∈ (C : Set E), x ∈ (R : Set E) ∧ x ∈ (R'' : Set E) := fun x hx ↦ by
     rwa [hCRR] at hx
   -- `G'' ∩ G = C` and `G'' ∩ -G` is a square
-  obtain ⟨hI₁, C', -, hC'4, hI₂⟩ := inter_eq_square_of_not_prism hX hfull hc h5 h18 G''.2 G.2
+  obtain ⟨hI₁, C', -, hC'4,
+      hI₂⟩ := inter_eq_square_of_not_prism hX hfull hc h5 h18 G''.property G.property
     hG''A hGA hGG''
     (fun R₁ hR₁ hR₁6 ↦ ⟨fun e ↦ hnot ⟨hne.symm, G'', G, rfl, rfl, R₁, hR₁, hR₁6, e⟩,
       fun e ↦ hnot ⟨hne.symm, G'', negRk hc G, rfl, mk_negRk hc G, R₁, hR₁, hR₁6, e⟩⟩)
     hC hC4 (fun x hx ↦ hR''G'' (hmemC x hx).2) (fun x hx ↦ hRG (hmemC x hx).1)
   have hd : finrank ℝ (vectorSpan ℝ X) = 5 := by
     rw [← direction_affineSpan, hfull, AffineSubspace.direction_top, finrank_top, h5]
-  have hGX := G.1.coe_ne_of_rank_eq_finrank (G.2.trans hd.symm) (by omega)
+  have hGX := G.val.coe_ne_of_rank_eq_finrank (G.property.trans hd.symm) (by omega)
   have hcov := mem_or_neg_mem_of_squares hX hc hGX (exists_omittedPair_of_source hX hc h18 hG''A).1
     hC4 hC'4 hI₁ hI₂
   -- the omitted pair `±w` of `G` avoids `G''` and `F`
@@ -223,13 +225,13 @@ theorem exists_omittedPair_of_isPrismAdjacent (hX : PolytopeSet X) (hfull : Full
   have hnw : -w ∈ extremePoints ℝ X := by
     rw [← hc.neg_extremePoints]
     exact Set.neg_mem_neg.2 hw
-  have hwG'' : w ∉ (G''.1 : Set E) := fun hx ↦ (hcov w hw hx).elim hwG hwG'
-  have hnwG'' : -w ∉ (G''.1 : Set E) := fun hx ↦
+  have hwG'' : w ∉ (G''.val : Set E) := fun hx ↦ (hcov w hw hx).elim hwG hwG'
+  have hnwG'' : -w ∉ (G''.val : Set E) := fun hx ↦
     (hcov (-w) hnw hx).elim hwG' fun h ↦ hwG (by rwa [neg_neg] at h)
-  have hFcov : ∀ x ∈ extremePoints ℝ X, x ∈ (F.1 : Set E) →
-      x ∈ (G.1 : Set E) ∨ x ∈ (G''.1 : Set E) := fun x hx hxF ↦ by
-    have hxV : x ∈ extremePoints ℝ (F.1 : Set E) :=
-      (Set.ext_iff.1 F.1.isFaceOf.extremePoints_eq x).2 ⟨hxF, hx⟩
+  have hFcov : ∀ x ∈ extremePoints ℝ X, x ∈ (F.val : Set E) →
+      x ∈ (G.val : Set E) ∨ x ∈ (G''.val : Set E) := fun x hx hxF ↦ by
+    have hxV : x ∈ extremePoints ℝ (F.val : Set E) :=
+      (Set.ext_iff.1 F.val.isFaceOf.extremePoints_eq x).2 ⟨hxF, hx⟩
     rw [hVF] at hxV
     rcases hxV with hxV | hxV
     · exact Or.inl (hRG (extremePoints_subset hxV))
@@ -258,16 +260,16 @@ theorem exists_omittedPair_of_connected (hX : PolytopeSet X) (hfull : FullDim X)
     {K : Set (AntipodalPairs X 5)} (hK : ∀ π ∈ K, IsSourcePair π) (h3 : 3 ≤ K.ncard)
     (hconn : ((prismGraph X).induce K).Connected) :
     ∃ w ∈ extremePoints ℝ X, ∀ H : {H : Face X // H.rank = 5},
-      Quotient.mk _ H ∈ K → w ∉ (H.1 : Set E) := by
+      Quotient.mk _ H ∈ K → w ∉ (H.val : Set E) := by
   -- two prism-adjacent members of `K` omit a common pair
   have hedge : ∀ u v : K, ((prismGraph X).induce K).Adj u v →
-      ∃ w ∈ extremePoints ℝ X, Omits w u.1 ∧ Omits w v.1 := by
+      ∃ w ∈ extremePoints ℝ X, Omits w u.val ∧ Omits w v.val := by
     intro u v huv
-    have huv' : IsPrismAdjacent u.1 v.1 := huv
-    obtain ⟨ρ, hρK, hρu, hρv⟩ : ∃ ρ ∈ K, ρ ≠ u.1 ∧ ρ ≠ v.1 := by
+    have huv' : IsPrismAdjacent u.val v.val := huv
+    obtain ⟨ρ, hρK, hρu, hρv⟩ : ∃ ρ ∈ K, ρ ≠ u.val ∧ ρ ≠ v.val := by
       by_contra! hcon
-      have hsub : K ⊆ {u.1, v.1} := fun ρ hρ ↦ by
-        by_cases hρu : ρ = u.1
+      have hsub : K ⊆ {u.val, v.val} := fun ρ hρ ↦ by
+        by_cases hρu : ρ = u.val
         · exact Or.inl hρu
         · exact Or.inr (hcon ρ hρ hρu)
       have := (ncard_le_ncard hsub).trans (ncard_insert_le _ _)
@@ -277,25 +279,25 @@ theorem exists_omittedPair_of_connected (hX : PolytopeSet X) (hfull : FullDim X)
     obtain ⟨d, -, hd, hd'⟩ := p.exists_boundary_dart {u, v} (Or.inl rfl) fun hρ ↦ by
       rcases hρ with hρ | hρ
       exacts [hρu (congrArg Subtype.val hρ), hρv (congrArg Subtype.val hρ)]
-    have hadj : IsPrismAdjacent d.fst.1 d.snd.1 := d.adj
-    have hνu : d.snd.1 ≠ u.1 := fun e ↦ hd' (Or.inl (Subtype.ext e))
-    have hνv : d.snd.1 ≠ v.1 := fun e ↦ hd' (Or.inr (Subtype.ext e))
+    have hadj : IsPrismAdjacent d.fst.val d.snd.val := d.adj
+    have hνu : d.snd.val ≠ u.val := fun e ↦ hd' (Or.inl (Subtype.ext e))
+    have hνv : d.snd.val ≠ v.val := fun e ↦ hd' (Or.inr (Subtype.ext e))
     rcases hd with hd | hd
     · -- the step leaves `u`: apply (a) to `(ν, u, v)`
       rw [hd] at hadj
       obtain ⟨w, hw, hw'⟩ := exists_omittedPair_of_isPrismAdjacent hX hfull hc h5 h18
-        (hK _ d.snd.2) (hK _ u.2) (hK _ v.2) hνv hadj huv'
+        (hK _ d.snd.property) (hK _ u.property) (hK _ v.property) hνv hadj huv'
       exact ⟨w, hw, fun H hH ↦ hw' H (Or.inr (Or.inl hH)), fun H hH ↦ hw' H (Or.inr (Or.inr hH))⟩
     · -- the step leaves `v`: apply (a) to `(u, v, ν)`
       rw [hd] at hadj
       obtain ⟨w, hw, hw'⟩ := exists_omittedPair_of_isPrismAdjacent hX hfull hc h5 h18
-        (hK _ u.2) (hK _ v.2) (hK _ d.snd.2) hνu.symm huv'.symm hadj
+        (hK _ u.property) (hK _ v.property) (hK _ d.snd.property) hνu.symm huv'.symm hadj
       exact ⟨w, hw, fun H hH ↦ hw' H (Or.inl hH), fun H hH ↦ hw' H (Or.inr (Or.inl hH))⟩
   -- the omitted pair of a fixed member propagates along walks
   obtain ⟨u₀⟩ := hconn.nonempty
-  obtain ⟨w₀, hw₀, hu₀⟩ := exists_omits hX hc h18 (hK _ u₀.2)
-  have hprop : ∀ {u v : K}, ((prismGraph X).induce K).Walk u v → Omits w₀ u.1 →
-      Omits w₀ v.1 := by
+  obtain ⟨w₀, hw₀, hu₀⟩ := exists_omits hX hc h18 (hK _ u₀.property)
+  have hprop : ∀ {u v : K}, ((prismGraph X).induce K).Walk u v → Omits w₀ u.val →
+      Omits w₀ v.val := by
     intro u v p
     induction p with
     | nil => exact id
@@ -303,7 +305,7 @@ theorem exists_omittedPair_of_connected (hX : PolytopeSet X) (hfull : FullDim X)
       intro ha
       obtain ⟨w, hw, hwa, hwb⟩ := hedge a b hab
       apply ih
-      rcases Omits.eq_or_eq_neg hX hc h18 (hK _ a.2) hw₀ hw ha hwa with rfl | rfl
+      rcases Omits.eq_or_eq_neg hX hc h18 (hK _ a.property) hw₀ hw ha hwa with rfl | rfl
       · exact hwb
       · have := hwb.neg hc
         rwa [neg_neg] at this

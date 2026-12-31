@@ -43,7 +43,7 @@ theorem continuous_cellFn_all (p q : Mom d) :
     Continuous (fun v : (Mom d × Mom d) × (Mom d × Mom d) =>
       cellFn p q v.1.1 v.1.2 v.2.1 v.2.2) := by
   simp only [cellFn, pairAmp, cellAmp, Circle.smul_def, smul_eq_mul]
-  refine (continuous_subtype_val.comp (Real.continuous_fourierChar.comp ?_)).mul ?_
+  refine (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp ?_)).mul ?_
   · exact ((continuous_fst.comp continuous_snd).inner (continuous_fst.comp continuous_fst)).add
       ((continuous_snd.comp continuous_snd).inner (continuous_snd.comp continuous_fst))
   · exact (continuous_thetaC.comp ((continuous_fst.comp continuous_snd).sub continuous_const)).mul
@@ -222,7 +222,7 @@ theorem delta_slice (p q : Mom d) {ξ η : T → Mom d} (hξ : Measurable ξ) (h
     refine Integrable.mono' (hsl.norm.mul_prod hh.norm) ?_ (Eventually.of_forall fun z => ?_)
     · have h1 : Measurable (fun z : ↥(ℝ ∙ x)ᗮ × T => ((ξ z.2, η z.2), (x, (z.1 : Mom d)))) :=
         ((hξ.comp measurable_snd).prodMk (hη.comp measurable_snd)).prodMk
-          (measurable_const.prodMk (measurable_subtype_coe.comp measurable_fst))
+          (measurable_const.prodMk (measurable_subtypeVal.comp measurable_fst))
       have h2 := (continuous_cellFn_all p q).measurable.comp h1
       have h3 := (hh.1.comp_snd (μ := (volume : Measure ↥(ℝ ∙ x)ᗮ))).mul h2.aestronglyMeasurable
       exact h3

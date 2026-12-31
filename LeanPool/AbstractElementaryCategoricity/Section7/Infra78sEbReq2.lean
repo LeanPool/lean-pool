@@ -63,11 +63,11 @@ theorem infra_78s_eb_req2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
     refine ⟨PEmpty, fun l => PEmpty.elim l, by simp, by simpa using hκ0,
       fun l => PEmpty.elim l, fun Z _ => by simp⟩
   have hlt : ∀ a b : (Order.succ ρ).ord.ToType,
-      a < b ↔ (Ordinal.ToType.toOrd a).1 < (Ordinal.ToType.toOrd b).1 :=
+      a < b ↔ (Ordinal.ToType.toOrd a).val < (Ordinal.ToType.toOrd b).val :=
     fun a b => by rw [← Ordinal.ToType.mk.symm.lt_iff_lt]; rfl
   have hval : ∀ z : Set.Iio (Order.succ ρ).ord,
-      (Ordinal.ToType.toOrd (Ordinal.ToType.mk z)).1 = z.1 := fun z => by
-    change (Ordinal.ToType.mk.symm (Ordinal.ToType.mk z)).1 = z.1
+      (Ordinal.ToType.toOrd (Ordinal.ToType.mk z)).val = z.val := fun z => by
+    change (Ordinal.ToType.mk.symm (Ordinal.ToType.mk z)).val = z.val
     rw [OrderIso.symm_apply_apply]
   have hmvY : ∀ a b c (h1 : a ≤ b) (h2 : b ≤ c) y, (M.stY a c (h1.trans h2)).mapOcc y =
       (M.stY b c h2).mapOcc ((M.stY a b h1).mapOcc y) := fun a b c h1 h2 y => by
@@ -76,10 +76,10 @@ theorem infra_78s_eb_req2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
   have hlim : Order.IsSuccLimit i := by
     by_contra hnl
     rcases Order.not_isSuccLimit_iff.1 hnl with hmin | hpre
-    · have h0 : (Ordinal.ToType.toOrd i).1 = 0 := by
+    · have h0 : (Ordinal.ToType.toOrd i).val = 0 := by
         by_contra hne
-        have hpos : (0 : Ordinal) < (Ordinal.ToType.toOrd i).1 := pos_iff_ne_zero.2 hne
-        have hc : Ordinal.ToType.mk ⟨0, hpos.trans (Ordinal.ToType.toOrd i).2⟩ < i := by
+        have hpos : (0 : Ordinal) < (Ordinal.ToType.toOrd i).val := pos_iff_ne_zero.2 hne
+        have hc : Ordinal.ToType.mk ⟨0, hpos.trans (Ordinal.ToType.toOrd i).property⟩ < i := by
           rw [hlt, hval]; exact hpos
         exact hmin.not_lt hc
       have hc0 : General.stageCof78 i = 0 := by
@@ -90,14 +90,14 @@ theorem infra_78s_eb_req2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
         by_contra hne
         push Not at hne
         exact hpre (fun b hb => hne b hb)
-      have hs : (Ordinal.ToType.toOrd i).1 = Order.succ (Ordinal.ToType.toOrd i').1 := by
-        have h1 : (Ordinal.ToType.toOrd i').1 < (Ordinal.ToType.toOrd i).1 := (hlt _ _).1 hi'.lt
+      have hs : (Ordinal.ToType.toOrd i).val = Order.succ (Ordinal.ToType.toOrd i').val := by
+        have h1 : (Ordinal.ToType.toOrd i').val < (Ordinal.ToType.toOrd i).val := (hlt _ _).1 hi'.lt
         refine le_antisymm ?_ (Order.succ_le_of_lt h1)
         by_contra hne
         push Not at hne
-        have hc1 : i' < Ordinal.ToType.mk ⟨_, hne.trans (Ordinal.ToType.toOrd i).2⟩ := by
+        have hc1 : i' < Ordinal.ToType.mk ⟨_, hne.trans (Ordinal.ToType.toOrd i).property⟩ := by
           rw [hlt, hval]; exact Order.lt_succ _
-        have hc2 : Ordinal.ToType.mk ⟨_, hne.trans (Ordinal.ToType.toOrd i).2⟩ < i := by
+        have hc2 : Ordinal.ToType.mk ⟨_, hne.trans (Ordinal.ToType.toOrd i).property⟩ < i := by
           rw [hlt, hval]; exact hne
         exact hi'.2 hc1 hc2
       have hc1 : General.stageCof78 i = 1 := by

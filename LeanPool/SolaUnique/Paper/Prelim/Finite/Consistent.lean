@@ -20,12 +20,12 @@ import LeanPool.SolaUnique.Paper.Prelim.Qc.Identities
 # The consistent extended-real representative (`lem:finite#consistent`)
 
 From the paper's proof: the first clause of `lem:finite`, taken over word
-for word from `PLaplace.Paper.lem_finite` (statement on `closure Ω`). `ũ` is extended-real valued;
-its truncation `T_k(ũ)` is the clip `max (-k) (min k ũ)` in `EReal`, read back in `ℝ`.
+for word from `PLaplace.Paper.lem_finite` (statement on `closure Ω`). `u~` is extended-real valued;
+its truncation `T_k(u~)` is the clip `max (-k) (min k u~)` in `EReal`, read back in `ℝ`.
 "`T_k u ∈ W^{1,p}(Ω)`" is the existence of a class whose value is `T_k u` a.e. in `Ω`, and
-"`(T_k u)~ = T_k(ũ)` q.e. on `closure Ω`" says that `T_k(ũ)` is the quasi continuous representative
-of every such class on `closure Ω` (`IsQuasiRepOn` with the carrier `closure Ω` of
-`Problem.neumann`), for every real `k > 0`. The proof defines `ũ` as the limit along the integers
+"`(T_k u)~ = T_k(u~)` q.e. on `closure Ω`" says that `T_k(u~)` is the quasi continuous
+representative of every such class on `closure Ω` (`IsQuasiRepOn` with the carrier `closure Ω` of
+`Problem.neumann`), for every real `k > 0`. The proof defines `u~` as the limit along the integers
 outside one polar set; the statement records only what it yields.
 -/
 
@@ -82,8 +82,8 @@ private theorem finite_rep_congr {n : ℕ} {p : ℝ} [Fact (1 ≤ p)]
     · refine (hfc.mono (Set.sdiff_subset_sdiff_right Set.subset_union_right)).congr ?_
       intro x hx
       exact not_not.mp (fun h => hx.2 (Or.inl (hs ⟨hx.1, Ne.symm h⟩)))
-  · intro ŵ F hŵ hF
-    refine isPolar_mono ?_ (isPolar_union hp₁ hfg (hf.2.2 ŵ F hŵ hF))
+  · intro wHat F hwHat hF
+    refine isPolar_mono ?_ (isPolar_union hp₁ hfg (hf.2.2 wHat F hwHat hF))
     rintro x ⟨hx, hne⟩
     by_cases h : f x = g x
     · exact Or.inr ⟨hx, fun hxF => hne (h.symm.trans hxF)⟩
@@ -139,7 +139,7 @@ private theorem finite_integer_limit {s : ℕ → ℝ}
         (fun j => congrArg Real.toEReal (he j).symm)
       rwa [ht.limsup_eq]
 
-/-- `lem:finite#consistent`: an extended-real `ũ` with `(T_k u)~ = T_k(ũ)`
+/-- `lem:finite#consistent`: an extended-real `u~` with `(T_k u)~ = T_k(u~)`
 q.e. on `closure Ω` for every `k > 0`. -/
 theorem lem_finite.consistent {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) :
     letI : Fact (1 ≤ p) := ⟨le_of_lt (one_lt_two.trans hp)⟩

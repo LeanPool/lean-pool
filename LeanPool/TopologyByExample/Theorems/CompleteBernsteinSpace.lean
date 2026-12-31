@@ -127,7 +127,7 @@ theorem totallyPathDisconnectedSpace_bernstein : TotallyPathDisconnectedSpace Be
 /-- `OpenB` is totally path disconnected. -/
 theorem totallyPathDisconnectedSpace_openB : TotallyPathDisconnectedSpace OpenB := by
   let _ : TotallyPathDisconnectedSpace Bernstein := totallyPathDisconnectedSpace_bernstein
-  exact TotallyPathDisconnectedSpace.of_injective Subtype.val_injective continuous_subtype_val
+  exact TotallyPathDisconnectedSpace.of_injective Subtype.val_injective continuous_subtypeVal
 
 end CompleteBernsteinSpace
 
@@ -271,9 +271,9 @@ theorem isOpen_halfEdgeNbhd {U : Set X} {N : X → Set X} {ε : X → X → ℝ}
     rw [hset]
     exact (isOpen_const.union
       (isOpen_const.inter
-        (isOpen_lt (continuous_subtype_val.dist continuous_const) continuous_const))).union
+        (isOpen_lt (continuous_subtypeVal.dist continuous_const) continuous_const))).union
       (isOpen_const.inter
-        (isOpen_lt (continuous_subtype_val.dist continuous_const) continuous_const))
+        (isOpen_lt (continuous_subtypeVal.dist continuous_const) continuous_const))
   · exact ⟨⟨ε x y, hε x hx y hxy, fun _ hs ↦ Or.inr (Or.inl ⟨hx, hs⟩)⟩,
       ⟨ε x y, hε x hx y hxy, fun _ hs ↦ Or.inr (Or.inr ⟨hx, hs⟩)⟩⟩
   · exact ⟨N x, hN_open x hx, hN_mem x hx, hN_sub x hx,
@@ -454,8 +454,8 @@ private theorem t2Separation_vertex_edgePt [T2Space X] (x : X) (e : Edge X) (s :
     linarith
   let P : Set OpenB := { t : OpenB | r < dist t.val p₀ ∧ r < dist t.val p₁ }
   have hP : IsOpen P :=
-    (isOpen_lt continuous_const (continuous_subtype_val.dist continuous_const)).inter
-      (isOpen_lt continuous_const (continuous_subtype_val.dist continuous_const))
+    (isOpen_lt continuous_const (continuous_subtypeVal.dist continuous_const)).inter
+      (isOpen_lt continuous_const (continuous_subtypeVal.dist continuous_const))
   refine ⟨openLiftWith U r, edgePt e '' P, isOpen_openLiftWith hU hr_pos,
     (isOpenEmbedding_edgePt e).isOpenMap P hP, hxU, ⟨s, ⟨hr_lt0, hr_lt1⟩, rfl⟩, ?_⟩
   rw [disjoint_left]
@@ -631,9 +631,9 @@ private theorem exists_disjoint_open_of_separated_and_vertex_sep
         ({ s : OpenB | e.val.2 ∈ U_B } ∩ { s : OpenB | dist s.val p₁ ≤ εB e.val.2 e.val.1 })
       have hF_closed : IsClosed F :=
         (isClosed_const.inter
-          (isClosed_le (continuous_subtype_val.dist continuous_const) continuous_const)).union
+          (isClosed_le (continuous_subtypeVal.dist continuous_const) continuous_const)).union
           (isClosed_const.inter
-            (isClosed_le (continuous_subtype_val.dist continuous_const) continuous_const))
+            (isClosed_le (continuous_subtypeVal.dist continuous_const) continuous_const))
       have hsub_F : edgePt e ⁻¹' O_B ⊆ F := by
         intro s hs
         rcases hs with hboth | ⟨huB, hlt⟩ | ⟨hvB, hlt⟩
@@ -656,9 +656,9 @@ private theorem exists_disjoint_open_of_separated_and_vertex_sep
         ({ s : OpenB | e.val.2 ∈ U_A } ∩ { s : OpenB | dist s.val p₁ ≤ εA e.val.2 e.val.1 })
       have hF_closed : IsClosed F :=
         (isClosed_const.inter
-          (isClosed_le (continuous_subtype_val.dist continuous_const) continuous_const)).union
+          (isClosed_le (continuous_subtypeVal.dist continuous_const) continuous_const)).union
           (isClosed_const.inter
-            (isClosed_le (continuous_subtype_val.dist continuous_const) continuous_const))
+            (isClosed_le (continuous_subtypeVal.dist continuous_const) continuous_const))
       have hsub_F : edgePt e ⁻¹' O_A ⊆ F := by
         intro s hs
         rcases hs with hboth | ⟨huA, hlt⟩ | ⟨hvA, hlt⟩
@@ -975,7 +975,7 @@ instance locallyConnectedSpace : LocallyConnectedSpace (CompleteBernsteinSpace X
     obtain ⟨δ, hδ_pos, hδ_sub⟩ := Metric.isOpen_iff.1 hO_open s.val hsO
     let B : Set Bernstein := Metric.ball s.val δ
     let P : Set OpenB := Subtype.val ⁻¹' B
-    have hP_open : IsOpen P := Metric.isOpen_ball.preimage continuous_subtype_val
+    have hP_open : IsOpen P := Metric.isOpen_ball.preimage continuous_subtypeVal
     have hP_sub : P ⊆ edgePt e ⁻¹' W := fun t ht ↦ by
       have : t.val ∈ U := (hδ_sub ht).1
       exact hpre ▸ this
@@ -1038,8 +1038,8 @@ instance totallyPathDisconnectedSpace [TotallyPathDisconnectedSpace X] :
             rcases hmem with ⟨q, _, hq⟩
             simpa [smul_eq_mul] using hq ▸ q.property⟩
         have hseg_cont : Continuous seg :=
-          (((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-            (continuous_subtype_val.mul continuous_const)).subtype_mk _
+          (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+            (continuous_subtypeVal.mul continuous_const)).subtype_mk _
         have hseg_mem : ∀ r : unitInterval, seg r ∈ Metric.ball t δ := fun r ↦ by
           have hmem := hball_conv ⟨t, Metric.mem_ball_self hδ_pos, rfl⟩
             ⟨t', ht', rfl⟩ (sub_nonneg.2 r.property.2) r.property.1 (by ring)
@@ -1224,7 +1224,7 @@ theorem not_stronglyConnectedSpace [T1Space X] [Nontrivial X] :
   let q₁' : OpenB := ⟨q₁, hq1_ne0, hq1_ne1⟩
   let g : OpenB → ℝ := fun s ↦ max 0 (1 / 3 - dist s.val q₁)
   have hg_cont : Continuous g :=
-    continuous_const.max (continuous_const.sub (continuous_subtype_val.dist continuous_const))
+    continuous_const.max (continuous_const.sub (continuous_subtypeVal.dist continuous_const))
   let f : CompleteBernsteinSpace X → ℝ := fun z ↦
     match z with
     | Sum.inl _ => 0
@@ -1352,9 +1352,9 @@ theorem isClosed_closedHalfEdgeNbhd {K : Set X} (hK : IsClosed K) {ε : X → X 
     rw [hset]
     exact (isClosed_const.union
       (isClosed_const.inter
-        (isClosed_le (continuous_subtype_val.dist continuous_const) continuous_const))).union
+        (isClosed_le (continuous_subtypeVal.dist continuous_const) continuous_const))).union
       (isClosed_const.inter
-        (isClosed_le (continuous_subtype_val.dist continuous_const) continuous_const))
+        (isClosed_le (continuous_subtypeVal.dist continuous_const) continuous_const))
   · have hxK : x ∉ K := hx
     refine ⟨⟨d₀ / 2, half_pos d₀_pos, fun s hs hmem ↦ ?_⟩,
       ⟨d₀ / 2, half_pos d₀_pos, fun s hs hmem ↦ ?_⟩⟩
@@ -1482,11 +1482,11 @@ private theorem t25Separation_vertex_edgePt [T25Space X] (x : X) (e : Edge X) (s
   let P : Set OpenB := { t : OpenB | 2 * r < dist t.val p₀ ∧ 2 * r < dist t.val p₁ }
   let C : Set OpenB := { t : OpenB | 2 * r ≤ dist t.val p₀ ∧ 2 * r ≤ dist t.val p₁ }
   have hP_open : IsOpen P :=
-    (isOpen_lt continuous_const (continuous_subtype_val.dist continuous_const)).inter
-      (isOpen_lt continuous_const (continuous_subtype_val.dist continuous_const))
+    (isOpen_lt continuous_const (continuous_subtypeVal.dist continuous_const)).inter
+      (isOpen_lt continuous_const (continuous_subtypeVal.dist continuous_const))
   have hC_closed : IsClosed C :=
-    (isClosed_le continuous_const (continuous_subtype_val.dist continuous_const)).inter
-      (isClosed_le continuous_const (continuous_subtype_val.dist continuous_const))
+    (isClosed_le continuous_const (continuous_subtypeVal.dist continuous_const)).inter
+      (isClosed_le continuous_const (continuous_subtypeVal.dist continuous_const))
   have hcl_U : closure (openLiftWith U r) ⊆ closedHalfEdgeNbhd (closure U) (fun _ _ ↦ r) := by
     refine closure_minimal ?_ (isClosed_closedHalfEdgeNbhd isClosed_closure fun _ _ _ _ ↦ hr_le)
     intro z hz
@@ -1801,9 +1801,9 @@ theorem continuous_liftReal {g : X → ℝ} (hg : Continuous g) : Continuous (li
   intro W hW
   refine ⟨hW.preimage hg, fun e ↦ ?_, fun x hx y hxy ↦ ?_, fun x hx ↦ ?_⟩
   · have hcont : Continuous (fun s : OpenB ↦ liftReal g (edgePt e s)) :=
-      ((continuous_const.sub (continuous_edgeWeight.comp continuous_subtype_val)).mul
+      ((continuous_const.sub (continuous_edgeWeight.comp continuous_subtypeVal)).mul
         continuous_const).add
-        ((continuous_edgeWeight.comp continuous_subtype_val).mul continuous_const)
+        ((continuous_edgeWeight.comp continuous_subtypeVal).mul continuous_const)
     exact hW.preimage hcont
   · have hxW : g x ∈ W := hx
     refine ⟨⟨d₀ / 4, by linarith [d₀_pos], fun s hs ↦ ?_⟩,
@@ -1838,7 +1838,7 @@ private theorem continuous_edgeBump [T1Space X] (e : Edge X) (s : OpenB) {r : �
   classical
   let g : OpenB → ℝ := fun t ↦ max 0 (r - dist t.val s.val)
   have hg_cont : Continuous g :=
-    continuous_const.max (continuous_const.sub (continuous_subtype_val.dist continuous_const))
+    continuous_const.max (continuous_const.sub (continuous_subtypeVal.dist continuous_const))
   rw [continuous_def]
   intro U hU
   by_cases h0U : (0 : ℝ) ∈ U
@@ -1998,7 +1998,7 @@ private theorem completelyRegular_vertex [CompletelyRegularSpace X] (x : X)
     CompletelyRegularSpace.completely_regular x U₀ᶜ hU₀.isClosed_compl (fun h ↦ h hxU₀)
   let g₁ : X → ℝ := fun u ↦ min 1 (2 * (g u : ℝ))
   have hg₁_cont : Continuous g₁ :=
-    continuous_const.min (continuous_const.mul (continuous_subtype_val.comp hg_cont))
+    continuous_const.min (continuous_const.mul (continuous_subtypeVal.comp hg_cont))
   have hg₁_Icc : ∀ u, 0 ≤ g₁ u ∧ g₁ u ≤ 1 := fun u ↦
     ⟨le_min zero_le_one (by linarith [(g u).property.1]), min_le_left _ _⟩
   let K : Set X := { u : X | (g u : ℝ) ≤ 1 / 2 }
@@ -2048,15 +2048,15 @@ private theorem completelyRegular_vertex [CompletelyRegularSpace X] (x : X)
     · have hcont : Continuous (fun t : OpenB ↦ fR (edgePt e' t)) := by
         dsimp only [fR, edgePt]
         split_ifs
-        · exact ((continuous_const.sub (continuous_edgeWeight.comp continuous_subtype_val)).mul
+        · exact ((continuous_const.sub (continuous_edgeWeight.comp continuous_subtypeVal)).mul
             continuous_const).add
-            ((continuous_edgeWeight.comp continuous_subtype_val).mul continuous_const)
+            ((continuous_edgeWeight.comp continuous_subtypeVal).mul continuous_const)
         · exact ((continuous_const.sub ((continuous_collarRamp _).comp
-            (continuous_subtype_val.dist continuous_const))).mul continuous_const).add
-            ((continuous_collarRamp _).comp (continuous_subtype_val.dist continuous_const))
+            (continuous_subtypeVal.dist continuous_const))).mul continuous_const).add
+            ((continuous_collarRamp _).comp (continuous_subtypeVal.dist continuous_const))
         · exact ((continuous_const.sub ((continuous_collarRamp _).comp
-            (continuous_subtype_val.dist continuous_const))).mul continuous_const).add
-            ((continuous_collarRamp _).comp (continuous_subtype_val.dist continuous_const))
+            (continuous_subtypeVal.dist continuous_const))).mul continuous_const).add
+            ((continuous_collarRamp _).comp (continuous_subtypeVal.dist continuous_const))
         · exact continuous_const
       exact hW.preimage hcont
     · have huW : g₁ u ∈ W := hu
@@ -2133,7 +2133,7 @@ private theorem completelyRegular_vertex [CompletelyRegularSpace X] (x : X)
           exact hu1 (min_eq_left (by linarith [not_lt.1 hge]))
         let U₁ : Set X := { v : X | (g v : ℝ) < 1 / 2 }
         have hU₁_open : IsOpen U₁ :=
-          isOpen_lt (continuous_subtype_val.comp hg_cont) continuous_const
+          isOpen_lt (continuous_subtypeVal.comp hg_cont) continuous_const
         refine ⟨U₁ ∩ (g₁ ⁻¹' Metric.ball (g₁ u) δ),
           hU₁_open.inter (Metric.isOpen_ball.preimage hg₁_cont),
           ⟨hgu_lt, Metric.mem_ball_self hδ_pos⟩,

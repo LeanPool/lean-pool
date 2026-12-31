@@ -68,7 +68,7 @@ theorem gateArc_inter_target : range (gateArc K hK hne y hy) ∩ K =
 /-- Glue the old subset and its new gate arc into the original space. -/
 def gateAttachmentMap : C(ArcAttachment.Space (gatePoint K hK hne y), X) := by
   let : CompactSpace K := isCompact_iff_compactSpace.mp hK.isCompact
-  exact ArcAttachment.extend (gatePoint K hK hne y) ⟨Subtype.val, continuous_subtype_val⟩
+  exact ArcAttachment.extend (gatePoint K hK hne y) ⟨Subtype.val, continuous_subtypeVal⟩
     (gateArc K hK hne y hy).toContinuousMap (gateArc K hK hne y hy).source
 
 omit [LocallyPathConnectedSpace X] in

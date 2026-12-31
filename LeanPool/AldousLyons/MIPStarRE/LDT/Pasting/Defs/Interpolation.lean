@@ -131,23 +131,23 @@ private theorem interpolateCompletedSlicesFromSupport_degree
       (∑ idx ∈ σ.attach,
         let slicePoly :=
           MvPolynomial.rename (embedCoord params)
-            (extractSlicePoly gs idx.1 (hσsupport idx.2)).poly
+            (extractSlicePoly gs idx.val (hσsupport idx.property)).poly
         let Li : _root_.Polynomial (Scalar params) :=
-          Lagrange.basis σ (fun i => decodeScalar (xs i)) idx.1
+          Lagrange.basis σ (fun i => decodeScalar (xs i)) idx.val
         let LiMv := Li.eval₂ MvPolynomial.C (MvPolynomial.X (lastCoord params))
         LiMv * slicePoly) ≤ params.d := by
   refine (MvPolynomial.degreeOf_sum_le coord σ.attach _).trans ?_
   refine Finset.sup_le fun idx _hidx => ?_
-  let slice : Polynomial params := extractSlicePoly gs idx.1 (hσsupport idx.2)
+  let slice : Polynomial params := extractSlicePoly gs idx.val (hσsupport idx.property)
   let slicePoly : PolynomialModel params.next :=
     MvPolynomial.rename (embedCoord params) slice.poly
   let Li : _root_.Polynomial (Scalar params) :=
-    Lagrange.basis σ (fun i => decodeScalar (xs i)) idx.1
+    Lagrange.basis σ (fun i => decodeScalar (xs i)) idx.val
   let LiMv : PolynomialModel params.next :=
     Li.eval₂ MvPolynomial.C (MvPolynomial.X (lastCoord params))
   have hLi_natDegree : Li.natDegree ≤ params.d := by
     have hbasis : Li.natDegree ≤ σ.card - 1 := by
-      exact natDegree_lagrangeBasis_le_card_sub_one idx.2
+      exact natDegree_lagrangeBasis_le_card_sub_one idx.property
     simpa [Li, hσcard] using hbasis
   by_cases hcoord : coord.val < params.m
   · let oldCoord : Fin params.m := ⟨coord.val, hcoord⟩
@@ -228,9 +228,9 @@ noncomputable def interpolateCompletedSlicesFromSupport (params : Parameters)
   poly := ∑ idx ∈ σ.attach,
     let slicePoly :=
       MvPolynomial.rename (embedCoord params)
-        (extractSlicePoly gs idx.1 (hσsupport idx.2)).poly
+        (extractSlicePoly gs idx.val (hσsupport idx.property)).poly
     let Li : _root_.Polynomial (Scalar params) :=
-      Lagrange.basis σ (fun i => decodeScalar (xs i)) idx.1
+      Lagrange.basis σ (fun i => decodeScalar (xs i)) idx.val
     let LiMv :=
       Li.eval₂ MvPolynomial.C
         (MvPolynomial.X (lastCoord params))

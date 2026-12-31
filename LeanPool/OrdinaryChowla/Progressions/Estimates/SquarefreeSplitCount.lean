@@ -61,7 +61,7 @@ theorem SquarefreeIndex.ofFinset_add_complement [DecidableEq ι] (S T : Finset �
     (ofFinset S).val + (ofFinset (T \ S)).val = (ofFinset T).val := by
   classical
   ext i
-  simp only [Finsupp.add_apply, ofFinset_apply, Finset.mem_sdiff]
+  simp only [add_apply, ofFinset_apply, Finset.mem_sdiff]
   by_cases hi : i ∈ S
   · simp only [hi, hST hi, not_true_eq_false, and_false, ite_true, ite_false, add_zero]
   · by_cases hj : i ∈ T <;> simp [hi, hj]
@@ -144,7 +144,7 @@ theorem SquarefreeIndex.support_subset_of_add (a b c : SquarefreeIndex ι)
   apply Finsupp.mem_support_iff.mpr
   have ha := Finsupp.mem_support_iff.mp hi
   have hs := congrArg (fun u : ι →₀ ℕ => u i) h
-  simp only [Finsupp.add_apply] at hs
+  simp only [add_apply] at hs
   omega
 
 /-- Pairs of squarefree indices summing to the specified exponent with prescribed block
@@ -204,10 +204,10 @@ theorem SquarefreeIndex.permute_zero_iff (e : ι ≃ κ) (a : SquarefreeIndex ι
   · intro h
     ext i
     have hi := congrArg (fun c : κ →₀ ℕ => c (e i)) h
-    simpa only [permute_apply, Equiv.symm_apply_apply, Finsupp.zero_apply] using hi
+    simpa only [permute_apply, Equiv.symm_apply_apply, zero_apply] using hi
   · intro h
     ext j
-    simp only [permute_apply, h, Finsupp.zero_apply]
+    simp only [permute_apply, h, zero_apply]
 
 theorem SquarefreeIndex.permute_total [Fintype ι] [Fintype κ]
     (e : ι ≃ κ) (a : SquarefreeIndex ι) :
@@ -248,7 +248,7 @@ noncomputable def blockExponent (π : ι → σ) (a : ι →₀ ℕ) : σ →₀
 
 @[simp] theorem blockExponent_zero (π : ι → σ) : blockExponent π 0 = 0 := by
   ext i
-  simp only [blockExponent_apply, blockDegree_zero, Pi.zero_apply, Finsupp.zero_apply]
+  simp only [blockExponent_apply, blockDegree_zero, Pi.zero_apply, zero_apply]
 
 theorem blockExponent_permute (π : ι → σ) (e : Equiv.Perm ι)
     (he : ∀ i, π (e i) = π i) (a : SquarefreeIndex ι) :

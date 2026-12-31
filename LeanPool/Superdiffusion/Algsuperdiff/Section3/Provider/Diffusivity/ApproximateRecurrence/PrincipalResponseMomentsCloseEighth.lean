@@ -296,7 +296,7 @@ theorem integral_coarseEllipticityGauge_rpow_eight_le (d : ℕ) :
             (Annealed.sigmaBar M (m - 1) : ℝ) := by
     intro omega
     have hsig : (0 : ℝ) < (Annealed.sigmaBar M (m - 1) : ℝ) :=
-      (Annealed.sigmaBar M (m - 1)).2
+      (Annealed.sigmaBar M (m - 1)).property
     have h1 := Observable.cutoffUpperEllipticity_nonneg M m m M.gamma
       M.shellPrefix.gamma_pos coarseExponentOne omega
     have h2 := Observable.cutoffLowerEllipticityInv_nonneg M m L M.gamma

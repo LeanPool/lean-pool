@@ -93,17 +93,13 @@ theorem negativeBesovSeminormTwo_fluxDefect_le_two_mul_const_mul_fluxRHSBound_of
     (hmem :
       ∀ j : ℕ, ∀ S ∈ descendantsAtDepth Q j,
         MeasureTheory.MemLp g (2 : ENNReal) (normalizedCubeMeasure S))
-    (hLocalBdd :
-      ∀ n : ℕ, ∀ R ∈ descendantsAtDepth Q n,
-        BddAbove (Set.range fun N : ℕ =>
+    (hLocalBdd : ∀ n : ℕ, ∀ R ∈ descendantsAtDepth Q n, BddAbove (Set.range fun N : ℕ =>
           cubeBesovPositiveVectorPartialSeminormTwo R s N g))
     (hBU_nonneg : 0 ≤ BU)
     (hBV_nonneg : 0 ≤ BV)
     (hu_tail :
       ∀ k : ℕ, coarsePoincareRHSSn Q s v.grad k ≤ BU)
-    (hvConstructed :
-      ∀ j : ℕ, ∀ R ∈ descendantsAtDepth Q j,
-        ∀ ω : MeanZeroNeumannCorrectorData R a
+    (hvConstructed : ∀ j : ℕ, ∀ R ∈ descendantsAtDepth Q j, ∀ ω : MeanZeroNeumannCorrectorData R a
             (fun x => g x - cubeAverageVec R g),
           ∀ w0 : AHarmonicFunction a (cubeSet R),
             (∀ x ∈ cubeSet R,
@@ -144,9 +140,7 @@ theorem negativeBesovSeminormTwo_fluxDefect_le_two_mul_const_mul_fluxRHSBound_of
           (250 * (s⁻¹) ^ 2 * (lambdaSq Q (s / 2) (.finite 2) a)⁻¹ *
             cubeAverage Q (coefficientEnergyDensity a v.grad)) ≤
         BPoincareEnergy)
-    (hPoincareForce :
-      (matNorm a0) ^ 2 *
-          (15000 * (s⁻¹) ^ 4 *
+    (hPoincareForce : (matNorm a0) ^ 2 * (15000 * (s⁻¹) ^ 4 *
             ((lambdaSq Q (s / 2) (.finite 2) a)⁻¹) ^ 2 *
             ((d : ℝ) * ((3 : ℝ) ^ ((d : ℝ) + s) * Real.sqrt 2)) ^ 2 *
             (cubeBesovPositiveVectorSeminormTwo Q s g) ^ 2) ≤

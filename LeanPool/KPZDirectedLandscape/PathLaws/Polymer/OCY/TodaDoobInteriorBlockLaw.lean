@@ -116,7 +116,7 @@ local instance exteriorBlockLocallyCompact (t a b : ℝ≥0) :
 private def exteriorRow {N : ℕ} {I : Finset (Fin (N + 1))} {t a b : ℝ≥0}
     (o : InteriorBlockObservation I t a b) (v : InteriorBlockExterior t a b) : TodaState N :=
   fun i => if hi : i ∈ I then o.1 ⟨i, hi⟩ v
-    else o.2 ⟨i, hi⟩ ⟨v.1, v.1.coe_nonneg, v.2.2⟩
+    else o.2 ⟨i, hi⟩ ⟨v.val, v.val.coe_nonneg, v.property.2⟩
 
 private noncomputable def exteriorBond {N : ℕ} {I : Finset (Fin (N + 1))}
     {t a b : ℝ≥0} (o : InteriorBlockObservation I t a b)
@@ -125,16 +125,16 @@ private noncomputable def exteriorBond {N : ℕ} {I : Finset (Fin (N + 1))}
 
 private def leftTime {t a b : ℝ≥0} (hab : a < b) (hbt : b ≤ t)
     (s : Icc (0 : ℝ) (a : ℝ)) : InteriorBlockExterior t a b :=
-  ⟨⟨s.1, s.2.1⟩, Or.inl s.2.2, s.2.2.trans (hab.le.trans hbt)⟩
+  ⟨⟨s.val, s.property.1⟩, Or.inl s.property.2, s.property.2.trans (hab.le.trans hbt)⟩
 
 private def rightTime {t a b : ℝ≥0} (s : Icc (b : ℝ) (t : ℝ)) :
     InteriorBlockExterior t a b :=
-  ⟨⟨s.1, b.coe_nonneg.trans s.2.1⟩, Or.inr s.2.1, s.2.2⟩
+  ⟨⟨s.val, b.coe_nonneg.trans s.property.1⟩, Or.inr s.property.1, s.property.2⟩
 
 private instance finite_time (p q : ℝ) :
     IsFiniteMeasure (volume.comap (Subtype.val : Icc p q → ℝ)) := by
   constructor
-  rw [comap_subtype_coe_apply measurableSet_Icc, Subtype.coe_image_univ]
+  rw [comap_subtypeVal_apply measurableSet_Icc, Subtype.coe_image_univ]
   exact measure_Icc_lt_top
 
 private theorem continuous_exteriorBond {N : ℕ} (I : Finset (Fin (N + 1)))
@@ -249,7 +249,7 @@ private theorem integral_window {p q : ℝ≥0} (hpq : p ≤ q) (f : ℝ → ℝ
   -- Compact continuity supplies both integrability certificates for the conversion.
   refine ⟨?_, hf.intervalIntegrable _ _, ?_⟩
   · simpa only [integrableOn_univ, Function.comp_def] using
-      (hf.comp continuous_subtype_val).continuousOn.integrableOn_compact
+      (hf.comp continuous_subtypeVal).continuousOn.integrableOn_compact
         (μ := volume.comap (Subtype.val : Icc (p : ℝ) (q : ℝ) → ℝ)) isCompact_univ
   -- Convert the subtype integral to the oriented interval integral.
   rw [integral_subtype_comap measurableSet_Icc, integral_Icc_eq_integral_Ioc]
@@ -299,7 +299,7 @@ private theorem density_factor {N : ℕ} (I : Finset (Fin (N + 1)))
         (hV.intervalIntegrable (b : ℝ) (t : ℝ))]
     ring
   have hrow (v : InteriorBlockExterior t a b) :
-      exteriorRow (observeInteriorBlock I t a b x w) v = fun i => x i + w i v.1 := by
+      exteriorRow (observeInteriorBlock I t a b x w) v = fun i => x i + w i v.val := by
     funext i
     by_cases hi : i ∈ I
     · simp [exteriorRow, observeInteriorBlock, hi]
@@ -314,7 +314,7 @@ private theorem density_factor {N : ℕ} (I : Finset (Fin (N + 1)))
     rw [← h]
     apply integral_congr_ae
     exact ae_of_all _ fun s => by
-      simp only [exteriorBond, hrow, leftTime, V, Real.toNNReal_of_nonneg s.2.1]
+      simp only [exteriorBond, hrow, leftTime, V, Real.toNNReal_of_nonneg s.property.1]
       rfl
   have hr : (∫ s, exteriorBond (observeInteriorBlock I t a b x w) (rightTime s)
       ∂volume.comap Subtype.val) = ∫ s in (b : ℝ)..(t : ℝ), V s := by
@@ -322,12 +322,12 @@ private theorem density_factor {N : ℕ} (I : Finset (Fin (N + 1)))
     apply integral_congr_ae
     exact ae_of_all _ fun s => by
       simp only [exteriorBond, hrow, rightTime, V,
-        Real.toNNReal_of_nonneg (b.coe_nonneg.trans s.2.1)]
+        Real.toNNReal_of_nonneg (b.coe_nonneg.trans s.property.1)]
       rfl
   let p := interiorBlockWindowPaths hbt (observeInteriorBlock I t a b x w)
     (interiorBlockSegment I a b x w)
   have hp (i : Fin (N + 1)) (u : Icc (a : ℝ) (b : ℝ)) :
-      p i u = x i + w i ⟨u.1, a.coe_nonneg.trans u.2.1⟩ := by
+      p i u = x i + w i ⟨u.val, a.coe_nonneg.trans u.property.1⟩ := by
     by_cases hi : i ∈ I
     · simp [p, interiorBlockWindowPaths, interiorBlockSegment, hi]
     · simp only [p, interiorBlockWindowPaths, dite_eq_right hi, observeInteriorBlock,
@@ -347,7 +347,7 @@ private theorem density_factor {N : ℕ} (I : Finset (Fin (N + 1)))
     apply integral_congr_ae
     exact ae_of_all _ fun u => by
       change V u = ∑ i : Fin N, Real.exp (p i.succ u - p i.castSucc u)
-      simp only [hp, V, Real.toNNReal_of_nonneg (a.coe_nonneg.trans u.2.1)]
+      simp only [hp, V, Real.toNNReal_of_nonneg (a.coe_nonneg.trans u.property.1)]
       rfl
   -- Reassemble the terminal ratio and the three exponential factors.
   change Real.exp (-(∫ s in 0..(t : ℝ), V s)) * _ / _ = _
@@ -387,8 +387,8 @@ theorem exists_smooth_whittaker_doob_interior_block_bridge (N : ℕ) :
         (∀ (x : TodaState N) (t : ℝ≥0),
           (∀ w : InputPaths N,
             Integrable (fun u : Iic t => ∑ i : Fin N,
-              Real.exp ((x i.succ + w i.succ u.1) -
-                (x i.castSucc + w i.castSucc u.1))) (occupationTimeMeasure t) ∧
+              Real.exp ((x i.succ + w i.succ u.val) -
+                (x i.castSucc + w i.castSucc u.val))) (occupationTimeMeasure t) ∧
             IntervalIntegrable (fun s : ℝ => ∑ i : Fin N,
               Real.exp ((x i.succ + w i.succ s.toNNReal) -
                 (x i.castSucc + w i.castSucc s.toNNReal))) volume 0 (t : ℝ)) ∧

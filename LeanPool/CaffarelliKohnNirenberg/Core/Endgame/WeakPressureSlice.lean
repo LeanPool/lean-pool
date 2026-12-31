@@ -144,8 +144,9 @@ theorem pressure_slice_bound_of_vector_weak_extension
   have hcomp : eLpNorm (fun x => D x k) (ENNReal.ofReal (6 / 5 : ℝ)) volume ≤
       eLpNorm D (ENNReal.ofReal (6 / 5 : ℝ)) volume :=
     eLpNorm_mono_ae hmeas (Eventually.of_forall fun x => norm_le_pi_norm (D x) k)
-  have hmem : MemLp (fun x => D x k) (ENNReal.ofReal (6 / 5 : ℝ)) volume :=
-    hcomp.trans_lt hDmem.eLpNorm_lt_top
+  have hmem : MemLp (fun x => D x k) (ENNReal.ofReal (6 / 5 : ℝ)) volume := by
+    rw [memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_pos.mpr (by norm_num)).ne']
+    exact hcomp.trans_lt hDmem.eLpNorm_lt_top
   exact pressure_slice_bound_of_weak_extension hB hrep hweak hH hPloc hHloc
     ((hmem.locallyIntegrable (by norm_num)).locallyIntegrableOn B)
     hghloc (hcomp.trans hD) hgh

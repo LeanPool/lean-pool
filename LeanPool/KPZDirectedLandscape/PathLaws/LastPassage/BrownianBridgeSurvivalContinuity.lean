@@ -170,7 +170,7 @@ theorem indepFun_centered_bridge_midpoint_residual (T : ℝ≥0)
     constructor
     intro I
     exact (hasGaussianLaw_brownianBridgePath_eval hT 0 0 W
-      standardWienerPathLaw_isBrownian.toIsPreBrownianReal (fun i : I => i.1)).1
+      standardWienerPathLaw_isBrownian.toIsPreBrownianReal (fun i : I => i.val)).1
   -- Each residual evaluation is a linear combination of two bridge evaluations.
   have hG : IsGaussianProcess (Sum.elim X Y) W := by
     apply hB.of_isGaussianProcess
@@ -359,8 +359,8 @@ theorem centered_bridge_pair_drift_no_touch (T : ℝ≥0) (hT : (0 : ℝ) < T)
     have hm := (measurableSet_nonnegative_touch_path g).preimage
       (show Measurable (fun p : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) =>
         f + Real.sqrt 2 • p) by fun_prop)
-    simpa only [Set.preimage_ofPred_eq, ContinuousMap.add_apply,
-      ContinuousMap.smul_apply, smul_eq_mul, hg, and_assoc] using hm
+    simpa only [Set.preimage_ofPred_eq, add_apply,
+      smul_apply, smul_eq_mul, hg, and_assoc] using hm
   -- The single centered bridge has no contact after scaling by sqrt two.
   have hn : μ A = 0 := by
     change ((standardWienerPathLaw : Measure NonnegativePath).map
@@ -420,8 +420,8 @@ theorem brownianBridge_pair_no_interior_touch (T : ℝ≥0) (hT : (0 : ℝ) < T)
     have hm := (measurableSet_nonnegative_touch_path g).preimage
       (show Measurable (fun p : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) ×
         C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) => f + p.2 - p.1) by fun_prop)
-    simpa only [Set.preimage_ofPred_eq, ContinuousMap.sub_apply,
-      ContinuousMap.add_apply, hg, and_assoc] using hm
+    simpa only [Set.preimage_ofPred_eq, sub_apply,
+      add_apply, hg, and_assoc] using hm
   -- Pull the no-touch result for independent centered paths back to Wiener noise.
   have hn : (μ.prod μ) A = 0 := centered_bridge_pair_drift_no_touch T hT f
   have hB : Measurable B := measurable_brownianBridgePath hT 0 0
@@ -479,13 +479,14 @@ theorem brownianBridge_pair_no_touch (T : ℝ≥0) (hT : (0 : ℝ) < T)
     -- A zero at either boundary contradicts the strictly ordered endpoint data.
     have hu0 : (0 : ℝ) < u := by
       by_contra h
-      have he : u = ⟨0, le_rfl, hT.le⟩ := Subtype.ext (le_antisymm (le_of_not_gt h) u.2.1)
+      have he : u = ⟨0, le_rfl, hT.le⟩ := Subtype.ext (le_antisymm (le_of_not_gt h) u.property.1)
       rw [he, brownianBridgePath_start hT x₁ y₁ w.1 hw₁,
         brownianBridgePath_start hT x₂ y₂ w.2 hw₂] at hu
       exact hx.ne hu
     have huT : (u : ℝ) < T := by
       by_contra h
-      have he : u = ⟨T, T.2, le_rfl⟩ := Subtype.ext (le_antisymm u.2.2 (le_of_not_gt h))
+      have he : u = ⟨T, T.val_nonneg,
+          le_rfl⟩ := Subtype.ext (le_antisymm u.property.2 (le_of_not_gt h))
       rw [he, brownianBridgePath_end hT x₁ y₁ w.1,
         brownianBridgePath_end hT x₂ y₂ w.2] at hu
       exact hy.ne hu

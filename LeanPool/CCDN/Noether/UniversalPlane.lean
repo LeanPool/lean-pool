@@ -103,7 +103,7 @@ lemma commAlgEquiv_coeff_coeff {K σ τ : Type*} [CommRing K]
     | add b c hb hc => simp [hb, hc]
     | monomial b c =>
       simp [commAlgEquiv, monomial, AddMonoidAlgebra.commAlgEquiv_single_single,
-        Finsupp.single_apply, eq_comm]
+        Finsupp.single_apply]
       split_ifs <;> simp_all [AddMonoidAlgebra.coeff_single]
 
 private lemma coefficient_totalDegree_le_commAlgEquiv {K σ τ : Type*} [CommRing K]

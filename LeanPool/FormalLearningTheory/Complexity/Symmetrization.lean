@@ -595,7 +595,7 @@ theorem restriction_pattern_count {X : Type u} [Infinite X]
       _ = Nat.card (↥T.val → Bool) := Set.ncard_univ _
       _ = Fintype.card (↥T.val → Bool) := Nat.card_eq_fintype_card
       _ = 2 ^ T.val.card := by simp [Fintype.card_pi, Fintype.card_bool]
-      _ = 2 ^ n := by rw [T.2]
+      _ = 2 ^ n := by rw [T.property]
   exact hR_le_RS.trans (hR_S_eq ▸ le_csSup hbdd ⟨⟨S, hS_card⟩, rfl⟩)
 
 private theorem rademacher_markov_filter_bound {m : ℕ} (hm : 0 < m) {ε : ℝ}
@@ -725,22 +725,18 @@ theorem exchangeability_chain_bound {X : Type u} [MeasurableSpace X] [Infinite X
     (C : ConceptClass X Bool) (c : Concept X Bool)
     (_hmeas_C : ∀ h ∈ C, Measurable h) (_hc_meas : Measurable c)
     (m : ℕ) (hm : 0 < m) (ε : ℝ) (hε : 0 < ε) (_hε2 : ε ≤ 2) (_hC : C.Nonempty)
-    (hE_nullmeas : MeasureTheory.NullMeasurableSet
-      {p : (Fin m → X) × (Fin m → X) | ∃ h ∈ C,
+    (hE_nullmeas : MeasureTheory.NullMeasurableSet {p : (Fin m → X) × (Fin m → X) | ∃ h ∈ C,
         EmpiricalError X Bool h (fun i => (p.2 i, c (p.2 i))) (zeroOneLoss Bool) -
         EmpiricalError X Bool h (fun i => (p.1 i, c (p.1 i))) (zeroOneLoss Bool) ≥ ε / 2}
       ((MeasureTheory.Measure.pi (fun _ : Fin m => D)).prod
        (MeasureTheory.Measure.pi (fun _ : Fin m => D)))) :
     let μ := MeasureTheory.Measure.pi (fun _ : Fin m => D)
-    (μ.prod μ)
-      {p : (Fin m → X) × (Fin m → X) | ∃ h ∈ C,
+    (μ.prod μ) {p : (Fin m → X) × (Fin m → X) | ∃ h ∈ C,
         EmpiricalError X Bool h (fun i => (p.2 i, c (p.2 i))) (zeroOneLoss Bool) -
         EmpiricalError X Bool h (fun i => (p.1 i, c (p.1 i))) (zeroOneLoss Bool) ≥ ε / 2}
-    ≤ ENNReal.ofReal (↑(GrowthFunction X C (2 * m)) *
-        Real.exp (-(↑m * ε ^ 2 / 8))) := by
+    ≤ ENNReal.ofReal (↑(GrowthFunction X C (2 * m)) * Real.exp (-(↑m * ε ^ 2 / 8))) := by
   intro μ
-  set bound := (↑(GrowthFunction X C (2 * m)) : ℝ) * Real.exp (-(↑m * ε ^ 2 / 8))
-    with hbound_def
+  set bound := (↑(GrowthFunction X C (2 * m)) : ℝ) * Real.exp (-(↑m * ε ^ 2 / 8)) with hbound_def
   have hbound_nonneg : 0 ≤ bound := mul_nonneg (Nat.cast_nonneg' _) (Real.exp_pos _).le
   set E := {p : (Fin m → X) × (Fin m → X) | ∃ h ∈ C,
     EmpiricalError X Bool h (fun i => (p.2 i, c (p.2 i))) (zeroOneLoss Bool) -
@@ -749,8 +745,7 @@ theorem exchangeability_chain_bound {X : Type u} [MeasurableSpace X] [Infinite X
   by_cases h_triv : 1 ≤ bound
   · -- Case 1: bound ≥ 1, so probability ≤ 1 ≤ bound
     have : MeasureTheory.IsProbabilityMeasure (μ.prod μ) := inferInstance
-    calc (μ.prod μ) E
-        ≤ (μ.prod μ) Set.univ := MeasureTheory.measure_mono (Set.subset_univ _)
+    calc (μ.prod μ) E ≤ (μ.prod μ) Set.univ := MeasureTheory.measure_mono (Set.subset_univ _)
       _ = 1 := MeasureTheory.measure_univ
       _ = ENNReal.ofReal 1 := ENNReal.ofReal_one.symm
       _ ≤ ENNReal.ofReal bound := ENNReal.ofReal_le_ofReal h_triv
@@ -1087,7 +1082,7 @@ theorem double_sample_pattern_bound {X : Type u} [MeasurableSpace X] [Infinite X
           exact MeasureTheory.measurePreserving_sumPiEquivProdPi
             (fun _ : Fin m ⊕ Fin m => D)
         exact exchangeability_chain_bound D C c hmeas_C hc_meas m hm ε hε hε2
-          (Set.nonempty_iff_ne_empty.mpr hC) hE_nullmeas
+          (Set.ne_empty_iff_nonempty.mp hC) hE_nullmeas
 
 /-- Upper-tail Hoeffding: for iid Bernoulli(p) draws, the empirical average
     overshoots the mean by ≥ t with probability ≤ exp(-2mt²).
@@ -1425,11 +1420,11 @@ private lemma growth_function_le_two_pow {X : Type u}
   unfold GrowthFunction
   by_cases h_empty : (Set.range fun (S : { S : Finset X // S.card = n }) =>
     ({ f : ↥S.val → Bool | ∃ c ∈ C, ∀ x : ↥S.val, c ↑x = f x } : Set (↥S.val → Bool)).ncard) = ∅
-  · simp only [h_empty, csSup_empty]; exact Nat.zero_le _
+  · simp only [h_empty, sSup_empty]; exact Nat.zero_le _
   · -- Range is nonempty
     have h_ne : Set.Nonempty (Set.range fun (S : { S : Finset X // S.card = n }) =>
         ({ f : ↥S.val → Bool | ∃ c ∈ C, ∀ x : ↥S.val, c ↑x = f x } : Set (↥S.val → Bool)).ncard) :=
-      Set.nonempty_iff_ne_empty.mpr h_empty
+      Set.ne_empty_iff_nonempty.mp h_empty
     apply csSup_le h_ne
     rintro _ ⟨S, rfl⟩
     let T : Finset X := (↑S : Finset X)

@@ -378,7 +378,7 @@ theorem OrientedEquation.degree_partition (h : OrientedEquation a b f K o) {ι :
   rw [hc, (add t).2]
   refine (finsum_eq_sum_of_support_subset _ ?_).symm
   intro i hi
-  have hne : (s i).Nonempty := nonempty_iff_ne_empty.mpr fun h0 =>
+  have hne : (s i).Nonempty := ne_empty_iff_nonempty.mp fun h0 =>
     hi (by dsimp only; rw [h0, hempty.degree_empty])
   obtain ⟨x, hx⟩ := hne
   obtain ⟨j, hj, hx'⟩ := mem_iUnion₂.mp (ht (sub i hx))

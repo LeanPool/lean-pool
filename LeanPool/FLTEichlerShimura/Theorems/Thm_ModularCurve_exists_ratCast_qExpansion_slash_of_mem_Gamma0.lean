@@ -144,7 +144,7 @@ theorem one_mem_strictPeriods (M : ℕ) : (1 : ℝ) ∈ (Γ₁(M)).strictPeriods
 
 theorem conj_mem_Gamma1 {γ A : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M) (hA : A ∈ Gamma1 M) :
     γ * A * γ⁻¹ ∈ Gamma1 M := by
-  have hA0 : A ∈ Gamma0 M := Gamma1_in_Gamma0 M hA
+  have hA0 : A ∈ Gamma0 M := Gamma1_le_Gamma0 M hA
   set A₀ : Gamma0 M := ⟨A, hA0⟩
   set γ₀ : Gamma0 M := ⟨γ, hγ⟩
   have hA1 : A₀ ∈ Gamma1' M := by
@@ -453,7 +453,7 @@ theorem exists_E1 : ∃ E : ModularForm Γ₁(3) 1,
       (z : ℂ))
         = ((c n : ℤ) : ℂ) • Periodic.qParam 1 z ^ n := by
       intro n
-      rw [smul_eq_mul, Periodic.qParam, ← Complex.exp_nat_mul]
+      rw [smul_eq_mul, Periodic.qParam, ← Complex.exp_natCast_mul]
       congr 2
       push_cast
       ring

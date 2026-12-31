@@ -76,10 +76,10 @@ theorem connected_compl [ConnectedSpace S] {X : Set S} (hX : IsClosed X)
       · exact .inr ⟨_, h, rfl⟩
     have hAX : A' ⊆ X := by
       rintro _ ⟨x, -, rfl⟩
-      exact x.2
+      exact x.property
     have hBX : B' ⊆ X := by
       rintro _ ⟨x, -, rfl⟩
-      exact x.2
+      exact x.property
     have hone : ∀ G ∈ 𝓖, (G ∩ A').Nonempty → (G ∩ B').Nonempty → False := by
       rintro G hG ⟨x, hx1, hx2⟩ ⟨y, hy1, hy2⟩
       obtain ⟨z, -, hz1, hz2⟩ := isPreconnected_closed_iff.mp (hp G hG) A' B' hAc hBc
@@ -116,7 +116,8 @@ theorem connected_compl [ConnectedSpace S] {X : Set S} (hX : IsClosed X)
       by_contra h2
       obtain ⟨z, hz⟩ := (ne_univ_iff_exists_notMem _).mp h2
       obtain ⟨w, hw⟩ := h1
-      obtain ⟨y, -, hy1, hy2⟩ := hcon ⟨w.1, mem_univ _, .inl ⟨w, hw, rfl⟩⟩ ⟨z.1, mem_univ _, .inl
+      obtain ⟨y, -, hy1, hy2⟩ := hcon ⟨w.val, mem_univ _, .inl ⟨w, hw, rfl⟩⟩ ⟨z.val, mem_univ _,
+          .inl
         ⟨z, hz, rfl⟩⟩
       exact hdisj y hy1 hy2
     · exact .inl (not_nonempty_iff_eq_empty.mp h1)
@@ -142,8 +143,8 @@ theorem piece_surface [ConnectedSpace S'] (hS' : IsSurface S') (hb : bd S' = ∅
   have hZ : IsClosed S₂ := (isCompact_iff_compactSpace.mpr hc₂).isClosed
   have hval := hZ.isClosedEmbedding_subtypeVal
   refine ⟨hc, inferInstance, fun x => ?_⟩
-  by_cases hx : x.1 ∈ S₂
-  · have hk : x.1 ∈ Subtype.val '' bd ↥S₂ := h2 ▸ ⟨x.2, hx⟩
+  by_cases hx : x.val ∈ S₂
+  · have hk : x.val ∈ Subtype.val '' bd ↥S₂ := h2 ▸ ⟨x.property, hx⟩
     obtain ⟨k, hk, hke⟩ := hk
     obtain ⟨hcl, hfin, hO⟩ := cuff_statement.{u} ↥S₂ hS₂
     set K : Set ↥S₂ := connectedComponentIn (bd ↥S₂) k with hKd
@@ -176,11 +177,11 @@ theorem piece_surface [ConnectedSpace S'] (hS' : IsSurface S') (hb : bd S' = ∅
           hw⟩
         exact closure_mono h4 h3
       · have h3 := mem_closure_compl_bd (hS₂.2.2 z)
-        have h4 := image_closure_subset_closure_image continuous_subtype_val ⟨z, h3, rfl⟩
+        have h4 := image_closure_subset_closure_image continuous_subtypeVal ⟨z, h3, rfl⟩
         refine closure_mono ?_ h4
         rintro _ ⟨w, hw, rfl⟩
-        refine ⟨w.2, fun h5 => hw ?_⟩
-        have h6 : w.1 ∈ Subtype.val '' bd ↥S₂ := h2 ▸ ⟨h5, w.2⟩
+        refine ⟨w.property, fun h5 => hw ?_⟩
+        have h6 : w.val ∈ Subtype.val '' bd ↥S₂ := h2 ▸ ⟨h5, w.property⟩
         obtain ⟨v, hv, he⟩ := h6
         exact Subtype.ext he ▸ hv
     have hside := side_manifold hS' (T := S₁) (Z := S₂) (C := Subtype.val '' K) (D
@@ -193,12 +194,12 @@ theorem piece_surface [ConnectedSpace S'] (hS' : IsSurface S') (hb : bd S' = ∅
         exact hp))
       (fun y hy => (hclosure y (image_mono hKb hy)).1) (fun y hy => (hclosure y
         (image_mono hKb hy)).2)
-      (x := x.1) ⟨k, mem_connectedComponentIn hk, hke⟩
+      (x := x.val) ⟨k, mem_connectedComponentIn hk, hke⟩
     exact hside.1
   · have hsub : S₂ᶜ ⊆ S₁ := fun w hw => (hu ▸ mem_univ w : w ∈ S₁ ∪ S₂).resolve_right hw
     have hop : IsOpen S₂ᶜ := hZ.isOpen_compl
-    exact isManifoldPoint_of_isOpenEmbedding (isOpenEmbedding_inclusion hsub hop) (x := ⟨x.1,
-      hx⟩) (isManifoldPoint_sub hop (hS'.2.2 x.1))
+    exact isManifoldPoint_of_isOpenEmbedding (isOpenEmbedding_inclusion hsub hop) (x := ⟨x.val,
+      hx⟩) (isManifoldPoint_sub hop (hS'.2.2 x.val))
 
 theorem isOArc_bd_one {Z : Type u} [TopologicalSpace Z] {a b : ℕ} (e : SurfaceModel a b 1 ≃ₜ Z) :
   IsOArc (bd Z) := by
@@ -210,7 +211,7 @@ theorem isOArc_bd_one {Z : Type u} [TopologicalSpace Z] {a b : ℕ} (e : Surface
 theorem IsOArc.isConnected' {Y : Type u} [TopologicalSpace Y] {C : Set Y}
   (h : IsOArc C) : IsConnected C := by
   obtain ⟨φ⟩ := id h
-  exact ⟨⟨_, (φ 1).2⟩, h.isPreconnected⟩
+  exact ⟨⟨_, (φ 1).property⟩, h.isPreconnected⟩
 
 theorem isCuff_of_oArc {Y : Type u} [TopologicalSpace Y] (h : IsOArc (bd Y)) : IsCuff (bd Y) := by
   have h1 : bd Y ∈ cuffs Y := by
@@ -243,14 +244,14 @@ theorem crosscap_model [ConnectedSpace S] [ConnectedSpace S'] (hS : IsSurface S)
     have h3 : x ∈ bd S := h
     rw [hb] at h3
     exact h3
-  have hbX : ∀ x : ↥Λᶜ, x ∈ bd ↥Λᶜ ↔ x.1 ∈ closure Λ := fun x => by
+  have hbX : ∀ x : ↥Λᶜ, x ∈ bd ↥Λᶜ ↔ x.val ∈ closure Λ := fun x => by
     have := bd_subset_iff hint x
     rwa [compl_compl] at this
   have himg : Subtype.val '' bd ↥Λᶜ = closure Λ \ Λ := by
     ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
-      exact ⟨(hbX y).mp hy, y.2⟩
+      exact ⟨(hbX y).mp hy, y.property⟩
     · rintro ⟨h3, h4⟩
       exact ⟨⟨x, h4⟩, (hbX _).mpr h3, rfl⟩
   have hval := hXc.isClosedEmbedding_subtypeVal
@@ -271,7 +272,7 @@ theorem crosscap_model [ConnectedSpace S] [ConnectedSpace S'] (hS : IsSurface S)
     rw [← himg]
     rintro _ ⟨k, -, rfl⟩
     have h3 := mem_closure_compl_bd (hX.2.2 k)
-    have h4 := image_closure_subset_closure_image continuous_subtype_val ⟨k, h3, rfl⟩
+    have h4 := image_closure_subset_closure_image continuous_subtypeVal ⟨k, h3, rfl⟩
     refine closure_mono ?_ h4
     rintro _ ⟨w, hw, rfl⟩
     exact fun h5 => hw ((hbX w).mpr h5)
@@ -283,14 +284,14 @@ theorem crosscap_model [ConnectedSpace S] [ConnectedSpace S'] (hS : IsSurface S)
     by_cases hz : z ∈ Λ
     · exact .inr (subset_closure hz)
     · exact .inl hz
-  have hconn : ConnectedSpace ↥Λᶜ := connected_compl hXc ⟨_, (φ 1).2.2⟩ (finite_singleton
+  have hconn : ConnectedSpace ↥Λᶜ := connected_compl hXc ⟨_, (φ 1).property.2⟩ (finite_singleton
     (closure Λ)) (fun G hG => by
       rw [mem_singleton_iff.mp hG]
       exact isClosed_closure) (fun G hG => by
       rw [mem_singleton_iff.mp hG]
       exact hF.isPreconnected) (fun G hG => by
       rw [mem_singleton_iff.mp hG]
-      exact ⟨_, (φ 1).2⟩) (fun G hG G' hG' hne => absurd ((mem_singleton_iff.mp hG).trans
+      exact ⟨_, (φ 1).property⟩) (fun G hG G' hG' hne => absurd ((mem_singleton_iff.mp hG).trans
         (mem_singleton_iff.mp hG').symm) hne) (by
       rw [sUnion_singleton]
       exact hcov)
@@ -312,7 +313,7 @@ theorem crosscap_model [ConnectedSpace S] [ConnectedSpace S'] (hS : IsSurface S)
     rw [Subtype.range_coe]
     exact h1
   have hBb : Subtype.val ⁻¹' (Subtype.val '' bd ↥S₁) ⊆ bd ↥S₂ := fun z hz => by
-    have h3 : z.1 ∈ Subtype.val '' bd ↥S₂ := by
+    have h3 : z.val ∈ Subtype.val '' bd ↥S₂ := by
       rw [← h2, h1]
       exact hz
     obtain ⟨k, hk, he⟩ := h3

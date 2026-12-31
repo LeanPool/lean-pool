@@ -113,7 +113,7 @@ theorem exists_compact_interval_cells (a b : ℝ) (hab : a < b) :
       exact ⟨le_add_of_nonneg_right (by positivity), by linarith⟩⟩
   refine ⟨p, r, ?_, fun _ _ => rfl, ?_, ?_⟩
   · intro n
-    have hmu : Measurable (u n) := (measurable_subtype_coe.sub_const a).div_const _
+    have hmu : Measurable (u n) := (measurable_subtypeVal.sub_const a).div_const _
     let f (j : ℕ) : Fin (n + 2) := ⟨j % (n + 2), Nat.mod_lt _ (by omega)⟩
     have he : p n = f ∘ fun x => ⌊u n x⌋₊ := by
       funext x

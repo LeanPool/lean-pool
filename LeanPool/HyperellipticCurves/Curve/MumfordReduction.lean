@@ -322,7 +322,7 @@ theorem exists_mk0_mumfordIdeal_reduced (x : ClassGroup (HypRing K f)) :
       u ∣ v ^ 2 - f ∧
       x = ClassGroup.mk0 ⟨mumfordIdeal f u v, mumfordIdeal_mem_nonZeroDivisors f hm.ne_zero v⟩ := by
   obtain ⟨I, rfl⟩ := ClassGroup.mk0_surjective x
-  obtain ⟨u₀, v₀, hu₀, hdvd₀, heq₀⟩ := exists_mk0_eq_mk0_mumfordIdeal f I.1 I.2
+  obtain ⟨u₀, v₀, hu₀, hdvd₀, heq₀⟩ := exists_mk0_eq_mk0_mumfordIdeal f I.val I.property
   have hm₀ : (u₀ * C u₀.leadingCoeff⁻¹).Monic := monic_mul_leadingCoeff_inv hu₀
   have hdvdm : u₀ * C u₀.leadingCoeff⁻¹ ∣ v₀ ^ 2 - f :=
     (mul_leadingCoeff_inv_dvd_iff hu₀).mpr hdvd₀

@@ -46,8 +46,8 @@ lemma span_dense (χ : Γ → C(X, ℂ))
     rw [← star_star f, ← hi]
     refine ⟨-i, ContinuousMap.ext fun x => ?_⟩
     rw [ContinuousMap.star_apply, Complex.star_def, ← Complex.inv_eq_conj (hn i x)]
-    exact eq_inv_of_mul_eq_one_left (by rw [← ContinuousMap.mul_apply,
-      ← hadd, neg_add_cancel, h0, ContinuousMap.one_apply])
+    exact eq_inv_of_mul_eq_one_left (by rw [← mul_apply,
+      ← hadd, neg_add_cancel, h0, one_apply])
   let A := StarAlgebra.adjoin ℂ (range χ)
   have he : A.toSubalgebra.toSubmodule = Submodule.span ℂ (range χ) := by
     rw [StarAlgebra.adjoin_toSubalgebra, union_eq_self_of_subset_right hstar,
@@ -94,7 +94,7 @@ lemma series (μ : Measure X) [IsFiniteMeasure μ] [μ.IsOpenPosMeasure]
       rw [← Complex.inv_eq_conj (hn i x)]
       symm
       exact eq_inv_of_mul_eq_one_left (by
-        rw [← ContinuousMap.mul_apply, ← hadd, neg_add_cancel, h0]
+        rw [← mul_apply, ← hadd, neg_add_cancel, h0]
         rfl)
     have inner (v) : ⟪u (χ i), u v⟫_ℂ = ∫ x, v x * χ (-i) x ∂μ := by
       simpa only [hi] using ContinuousMap.inner_toLp μ (χ i) v

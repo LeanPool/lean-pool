@@ -100,22 +100,22 @@ theorem exists_irreducible_primeSum_log_bound {Q : ℤ[X]}
 theorem exists_irreducible_rootPrimePowerSum_log_bound {Q : ℤ[X]}
     (hQ : Irreducible (Q.map (Int.castRingHom ℚ))) :
     ∃ C b : ℝ, 0 ≤ C ∧ 1 < b ∧ ∀ σ : ℝ, 1 < σ → σ < b →
-      Summable (fun p : Nat.Primes => (rootCount Q p.1 : ℝ) * (p.1 : ℝ) ^ (-σ)) ∧
+      Summable (fun p : Nat.Primes => (rootCount Q p.val : ℝ) * (p.val : ℝ) ^ (-σ)) ∧
       rootPrimePowerSum Q σ ≤ C - Real.log (σ - 1) := by
   classical
   obtain ⟨C, b, hC, hb, hbound⟩ := exists_irreducible_primeSum_log_bound hQ
   refine ⟨C, b, hC, hb, fun σ hσ hσb => ?_⟩
   have H (S : Finset Nat.Primes) :
-      (∑ p ∈ S, (rootCount Q p.1 : ℝ) * (p.1 : ℝ) ^ (-σ)) ≤ C - Real.log (σ - 1) := by
+      (∑ p ∈ S, (rootCount Q p.val : ℝ) * (p.val : ℝ) ^ (-σ)) ≤ C - Real.log (σ - 1) := by
     have H := hbound σ hσ hσb (S.image Subtype.val) (by
       intro p hp
       obtain ⟨r, _, rfl⟩ := mem_image.mp hp
-      exact r.2)
+      exact r.property)
     apply le_trans _ H
     exact le_of_eq (sum_image (s := S)
       (f := fun p : ℕ => (rootCount Q p : ℝ) * (p : ℝ) ^ (-σ))
       (fun _ _ _ _ h => Subtype.val_injective h)).symm
-  have hn (p : Nat.Primes) : 0 ≤ (rootCount Q p.1 : ℝ) * (p.1 : ℝ) ^ (-σ) :=
+  have hn (p : Nat.Primes) : 0 ≤ (rootCount Q p.val : ℝ) * (p.val : ℝ) ^ (-σ) :=
     mul_nonneg (Nat.cast_nonneg _) (Real.rpow_nonneg (Nat.cast_nonneg _) _)
   exact ⟨summable_of_sum_le hn H, Real.tsum_le_of_sum_le hn H⟩
 

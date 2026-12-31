@@ -61,7 +61,7 @@ theorem dg_short (E A : Set X) (a : MeasurableSet E) (i : MeasurableSet A)
     exact pow_le_pow_left₀ k ((l x hi).trans_eq hx.symm) _
   rw [setIntegral_const,smul_eq_mul,Measure.real] at w
   apply le_of_sq_le_sq _ (by positivity)
-  rw [mul_pow,mul_pow,Real.sq_sqrt (by positivity),← Real.exp_nat_mul,
+  rw [mul_pow,mul_pow,Real.sq_sqrt (by positivity),← Real.exp_natCast_mul,
     show (↑(2:ℕ):ℝ) * (-R^2/(4*s)) = -R^2/(2*s) by push_cast; ring]
   convert mul_le_mul_of_nonneg_right (w.trans z) (μ A).toReal_nonneg using 1 <;> ring
 

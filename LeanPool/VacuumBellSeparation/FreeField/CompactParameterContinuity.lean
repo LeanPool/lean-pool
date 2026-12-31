@@ -33,10 +33,10 @@ theorem continuous_boundedContinuousFunction_of_common_compact_support
     (hz : ∀ p x, x ∉ K → f p x = 0) : Continuous f := by
   let : CompactSpace K := isCompact_iff_compactSpace.mp hK
   let fK : P → C(K, F) := fun p =>
-    ⟨fun x => f p x, (f p).continuous.comp continuous_subtype_val⟩
+    ⟨fun x => f p x, (f p).continuous.comp continuous_subtypeVal⟩
   have hfK : Continuous fK := by
     apply ContinuousMap.continuous_of_continuous_uncurry
-    exact hf.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+    exact hf.comp (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
   apply continuous_iff_continuousAt.mpr
   intro p
   rw [ContinuousAt, BoundedContinuousFunction.tendsto_iff_tendstoUniformly]

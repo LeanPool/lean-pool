@@ -142,7 +142,7 @@ abbrev removeLoops : Diagram F a b := ofLocal G.loopSrc G.loopDst G.loopWeight
 
 open scoped Classical in
 theorem removeLoops_loopless (e : G.removeLoops.E) : G.removeLoops.source e ≠ G.removeLoops.target
-    e := e.2
+    e := e.property
 
 open scoped Classical in
 theorem arity_removeLoops (v : G.V) : G.removeLoops.arity v ≤ G.arity v := by

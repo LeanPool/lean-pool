@@ -339,7 +339,8 @@ theorem retainedMap_orderedDerivative_le (hB0 : AmplitudePlancherelStatement.{v}
   have hfinL2 : eLpNorm (R F x) 2 volume < ⊤ :=
     lt_of_le_of_lt hL2 (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
       (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (lt_top_iff_ne_top.2 hfin)))
-  have hmem : MemLp (R F x) 2 volume := hfinL2
+  have hmem : MemLp (R F x) 2 volume :=
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 hfinL2
   obtain ⟨hiff, heq⟩ := hB0x.2.2 hpar
   obtain ⟨hAm, hBm⟩ := hiff.1 hmem
   have heq' := heq hmem
@@ -702,7 +703,7 @@ theorem norm_ampFun_le {r : ℝ} {A B : Vec 2 → E}
 
 /-- The continuous linear map `v ↦ (w ↦ w_k v)`. -/
 noncomputable def coordSmulRight (k : Fin 2) : E →L[ℝ] (Vec 2 →L[ℝ] E) :=
-  ContinuousLinearMap.smulRightL ℝ (Vec 2) E (ContinuousLinearMap.proj k)
+  StrongDual.smulRightL ℝ (Vec 2) E (ContinuousLinearMap.proj k)
 
 omit [CompleteSpace E] in
 theorem coordSmulRight_apply (k : Fin 2) (v : E) (w : Vec 2) :

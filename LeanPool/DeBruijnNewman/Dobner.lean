@@ -350,7 +350,7 @@ lemma one_add_abs_sq_le_exp (u : ℝ) : (1 + |u|) ^ 2 ≤ Real.exp (2 * |u|) := 
   have h0 : 0 ≤ 1 + |u| := by positivity
   calc (1 + |u|) ^ 2 ≤ Real.exp |u| ^ 2 := by
         apply pow_le_pow_left₀ h0; linarith
-    _ = Real.exp (2 * |u|) := by rw [← Real.exp_nat_mul]; norm_num
+    _ = Real.exp (2 * |u|) := by rw [← Real.exp_natCast_mul]; norm_num
 
 lemma region_one_numeric {κ D d u δ η : ℝ} (hκ : 0 < κ) (hd : |d| ≤ D) (hδ0 : 0 ≤ δ)
     (hδη : δ ≤ η) (hδκ : δ ≤ 1 / (2 * κ)) :

@@ -33,21 +33,21 @@ theorem oneSidedSupportTilt_supports_and_extreme
     (g : Quadrant → ℝ) (hShape : LPPStatements.IsShapeFunction μ g) :
     let tilt := oneSidedSupportTilt μ g hShape
     ∀ ξ : InteriorDirection,
-      SupportsAt g ξ (tilt ξ false).1 ∧
-      SupportsAt g ξ (tilt ξ true).1 ∧
-      ∀ h : SupportTilt g, SupportsAt g ξ h.1 →
-        (tilt ξ false).1.1 ≤ h.1.1 ∧ h.1.1 ≤ (tilt ξ true).1.1 := by
+      SupportsAt g ξ (tilt ξ false).val ∧
+      SupportsAt g ξ (tilt ξ true).val ∧
+      ∀ h : SupportTilt g, SupportsAt g ξ h.val →
+        (tilt ξ false).val.1 ≤ h.val.1 ∧ h.val.1 ≤ (tilt ξ true).val.1 := by
   intro tilt ξ
   -- The one-sided gradients are the coordinate extremes among supporting tilts.
   have hExtreme := coordinate_extreme_tilts_support_and_order g
     hShape.2.2.1 hShape.2.1 ξ
-  have hLeft : SupportsAt g ξ (tilt ξ false).1 := by
+  have hLeft : SupportsAt g ξ (tilt ξ false).val := by
     simpa only [tilt, oneSidedSupportTilt] using hExtreme.1
-  have hRight : SupportsAt g ξ (tilt ξ true).1 := by
+  have hRight : SupportsAt g ξ (tilt ξ true).val := by
     simpa only [tilt, oneSidedSupportTilt] using hExtreme.2.1
   refine ⟨hLeft, hRight, ?_⟩
   intro h hh
-  simpa only [tilt, oneSidedSupportTilt] using hExtreme.2.2 h.1 hh
+  simpa only [tilt, oneSidedSupportTilt] using hExtreme.2.2 h.val hh
 
 /-- At a differentiable direction the one-sided support tilts agree, since every
 support equals the negative gradient; see Section 2.1 of arXiv:1908.09040v3. -/
@@ -57,7 +57,7 @@ theorem oneSidedSupportTilt_eq_of_differentiable
     let tilt := oneSidedSupportTilt μ g hShape
     ∀ ξ : InteriorDirection,
       DifferentiableAt ℝ (quadrantExtension g)
-        (quadrantInclusion ξ.1) →
+        (quadrantInclusion ξ.val) →
       tilt ξ false = tilt ξ true := by
   intro tilt ξ hdiff
   -- Identify each supporting tilt with the same ambient negative gradient.
@@ -78,15 +78,15 @@ theorem oneSidedSupportTilt_eq_at_differentiable_face_point
     let tilt := oneSidedSupportTilt μ g hShape
     ∀ (ξ η : InteriorDirection) (sign otherSign : Bool),
       DifferentiableAt ℝ (quadrantExtension g)
-        (quadrantInclusion η.1) →
+        (quadrantInclusion η.val) →
       η ∈ supportFace g (tilt ξ sign) →
       tilt ξ sign = tilt η otherSign := by
   intro tilt ξ η sign otherSign hdiff hcontact
   -- Membership in the face makes the first tilt a support at the contact point.
-  change SupportsAt g η (tilt ξ sign).1 at hcontact
+  change SupportsAt g η (tilt ξ sign).val at hcontact
   have hcontactSupport := hcontact
   have hηsupports := oneSidedSupportTilt_supports_and_extreme μ g hShape η
-  have hotherSupport : SupportsAt g η (tilt η otherSign).1 := by
+  have hotherSupport : SupportsAt g η (tilt η otherSign).val := by
     cases otherSign
     · exact hηsupports.1
     · exact hηsupports.2.1

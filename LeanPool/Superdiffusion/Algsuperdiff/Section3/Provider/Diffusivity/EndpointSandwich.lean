@@ -84,7 +84,7 @@ theorem endpoint_sandwich_of_relative_error {M : ABKModel d} {m : ℤ} {theta : 
         ≤ 4 *
           max (Disorder.cstar M * M.gamma⁻¹ * (3 : ℝ) ^ (2 * M.gamma * (m : ℝ)))
             (M.nu ^ 2) := by
-  have hx : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+  have hx : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
   have hnu : (0 : ℝ) < M.nu ^ 2 := pow_pos M.nu_pos 2
   have hgamma : 0 < M.gamma := M.shellPrefix.gamma_pos
   have hcstar : 0 < Disorder.cstar M := (Disorder.cstar_characterization M).1

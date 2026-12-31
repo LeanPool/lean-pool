@@ -39,7 +39,7 @@ structure RuleAt (P : CycPlan ℕ (k + 2) β) (D : EscRP k) (m ℓ : ℕ) : Prop
   pos : 1 ≤ ℓ
 
 theorem entEnd_cut (δ : CycData ℕ (k + 2)) (p : CycPath (k + 2)) (r : ℝ≥0) :
-    entEnd ((δ, p.cut (r : ℝ≥0∞)) : CycEntry ℕ (k + 2)) = p.1.fn r := by
+    entEnd ((δ, p.cut (r : ℝ≥0∞)) : CycEntry ℕ (k + 2)) = p.val.fn r := by
   unfold entEnd CycEntry.path CycEntry.len CycPath.cut
   simp only [CPath.cut_len, ENNReal.toNNReal_coe, CPath.cut_fn, min_self, ENNReal.toNNReal_coe]
 
@@ -49,7 +49,7 @@ theorem tm_cut (δ : CycData ℕ (k + 2)) (p : CycPath (k + 2)) (r : ℝ≥0) :
   simp only [CPath.cut_len, ENNReal.coe_toReal]
 
 theorem cut_fn_apply (δ : CycData ℕ (k + 2)) (p : CycPath (k + 2)) (r s : ℝ≥0) :
-    (CycEntry.path ((δ, p.cut (r : ℝ≥0∞)) : CycEntry ℕ (k + 2))).fn s = p.1.fn (min s r) := by
+    (CycEntry.path ((δ, p.cut (r : ℝ≥0∞)) : CycEntry ℕ (k + 2))).fn s = p.val.fn (min s r) := by
   unfold CycEntry.path CycPath.cut
   simp only [CPath.cut_fn]
   rw [← ENNReal.coe_min, ENNReal.toNNReal_coe]
@@ -113,7 +113,7 @@ theorem escL_mono {β : ℝ} (hlog : 1 < Real.log β) {r r' : ℝ} (h : r ≤ r'
 /-- Condition (3) at a later time implies condition (3) at the last event. -/
 theorem C3_of_later (D : EscRP k) (hlog : 1 < Real.log D.β) (δ : CycData ℕ (k + 2))
     (p : CycPath (k + 2)) {ς t : ℝ≥0} (hςt : ς ≤ t)
-    (hconst : ∀ x : ℝ≥0, ς ≤ x → x ≤ t → p.1.fn x = p.1.fn ς)
+    (hconst : ∀ x : ℝ≥0, ς ≤ x → x ≤ t → p.val.fn x = p.val.fn ς)
     (h : D.C3 ((δ, p.cut (t : ℝ≥0∞)) : CycEntry ℕ (k + 2))) :
     D.C3 ((δ, p.cut (ς : ℝ≥0∞)) : CycEntry ℕ (k + 2)) := by
   by_contra hn
@@ -124,7 +124,7 @@ theorem C3_of_later (D : EscRP k) (hlog : 1 < Real.log D.β) (δ : CycData ℕ (
   have hw2 := isCyclicPath_shift (p.cut (t : ℝ≥0∞))
   have key := lt_pathTfast_of_const hw1 hw2 (ς := (ς : ℝ)) (t := (t : ℝ))
     (L₁ := Real.log (max (ς : ℝ) (Real.log D.β)) ^ 2)
-    (L₂ := Real.log (max (t : ℝ) (Real.log D.β)) ^ 2) ς.2 (by exact_mod_cast hςt)
+    (L₂ := Real.log (max (t : ℝ) (Real.log D.β)) ^ 2) ς.val_nonneg (by exact_mod_cast hςt)
     (escL_pos hlog _) (escL_mono hlog (by exact_mod_cast hςt)) ?_ ?_ hn
   · exact absurd key (not_lt.2 h)
   · intro x hx0 hxς
@@ -133,8 +133,8 @@ theorem C3_of_later (D : EscRP k) (hlog : 1 < Real.log D.β) (δ : CycData ℕ (
     have h0 : (0 : ℝ≥0) ≤ ς := zero_le
     have h0' : (0 : ℝ≥0) ≤ t := zero_le
     have hxt : x.toNNReal ≤ t := hxς'.trans hςt
-    change (CycPath.cut p (ς : ℝ≥0∞)).1.fn x.toNNReal - (CycPath.cut p (ς : ℝ≥0∞)).1.fn 0 =
-      (CycPath.cut p (t : ℝ≥0∞)).1.fn x.toNNReal - (CycPath.cut p (t : ℝ≥0∞)).1.fn 0
+    change (CycPath.cut p (ς : ℝ≥0∞)).val.fn x.toNNReal - (CycPath.cut p (ς : ℝ≥0∞)).val.fn 0 =
+      (CycPath.cut p (t : ℝ≥0∞)).val.fn x.toNNReal - (CycPath.cut p (t : ℝ≥0∞)).val.fn 0
     have e1 := cut_fn_apply δ p ς x.toNNReal
     have e2 := cut_fn_apply δ p t x.toNNReal
     have e3 := cut_fn_apply δ p ς 0
@@ -147,8 +147,8 @@ theorem C3_of_later (D : EscRP k) (hlog : 1 < Real.log D.β) (δ : CycData ℕ (
       rw [← Real.toNNReal_coe (r := ς)]; exact Real.toNNReal_le_toNNReal hxς
     have hxt' : x.toNNReal ≤ t := by
       rw [← Real.toNNReal_coe (r := t)]; exact Real.toNNReal_le_toNNReal hxt
-    change (CycPath.cut p (t : ℝ≥0∞)).1.fn x.toNNReal - (CycPath.cut p (t : ℝ≥0∞)).1.fn 0 =
-      (CycPath.cut p (t : ℝ≥0∞)).1.fn (ς : ℝ).toNNReal - (CycPath.cut p (t : ℝ≥0∞)).1.fn 0
+    change (CycPath.cut p (t : ℝ≥0∞)).val.fn x.toNNReal - (CycPath.cut p (t : ℝ≥0∞)).val.fn 0 =
+      (CycPath.cut p (t : ℝ≥0∞)).val.fn (ς : ℝ).toNNReal - (CycPath.cut p (t : ℝ≥0∞)).val.fn 0
     have e1 := cut_fn_apply δ p t x.toNNReal
     have e2 := cut_fn_apply δ p t (ς : ℝ).toNNReal
     unfold CycEntry.path at e1 e2
@@ -174,28 +174,28 @@ theorem stopLen_le_of_cond {P : CycPlan ℕ (k + 2) β} {D : EscRP k} {m ℓ : �
     (hcond : D.Cany ℓ (CycRec.snoc ρ (P.start m ρ, p.cut (t : ℝ≥0∞)))) :
     P.stopLen m ρ p ≤ t := by
   classical
-  set a := p.1.cnt t with ha
-  have hjt_le : p.1.jt a ≤ (t : ℝ≥0∞) := (p.1.jt_le_iff a t).2 le_rfl
-  have hjt_lt : (t : ℝ≥0∞) < p.1.jt (a + 1) := by
+  set a := p.val.cnt t with ha
+  have hjt_le : p.val.jt a ≤ (t : ℝ≥0∞) := (p.val.jt_le_iff a t).2 le_rfl
+  have hjt_lt : (t : ℝ≥0∞) < p.val.jt (a + 1) := by
     by_contra h
     rw [not_lt] at h
-    have := (p.1.jt_le_iff (a + 1) t).1 h
+    have := (p.val.jt_le_iff (a + 1) t).1 h
     omega
-  have hfin : p.1.jt a ≠ ⊤ := ne_top_of_le_ne_top ENNReal.coe_ne_top hjt_le
-  set ς : ℝ≥0 := (p.1.jt a).toNNReal with hς
-  have hςeq : (ς : ℝ≥0∞) = p.1.jt a := ENNReal.coe_toNNReal hfin
+  have hfin : p.val.jt a ≠ ⊤ := ne_top_of_le_ne_top ENNReal.coe_ne_top hjt_le
+  set ς : ℝ≥0 := (p.val.jt a).toNNReal with hς
+  have hςeq : (ς : ℝ≥0∞) = p.val.jt a := ENNReal.coe_toNNReal hfin
   have hςt : ς ≤ t := by
     have : (ς : ℝ≥0∞) ≤ t := hςeq ▸ hjt_le
     exact_mod_cast this
-  have hpos : p.1.fn t = p.1.fn ς := by
-    rw [CPath.fn_eq_jv p.1 t, ← ha]; rfl
-  have hconst : ∀ x : ℝ≥0, ς ≤ x → x ≤ t → p.1.fn x = p.1.fn ς := by
+  have hpos : p.val.fn t = p.val.fn ς := by
+    rw [CPath.fn_eq_jv p.val t, ← ha]; rfl
+  have hconst : ∀ x : ℝ≥0, ς ≤ x → x ≤ t → p.val.fn x = p.val.fn ς := by
     intro x hx1 hx2
-    have h1 : a ≤ p.1.cnt x := by
-      rw [← p.1.jt_le_iff a x, ← hςeq]; exact_mod_cast hx1
-    have h2 : p.1.cnt x ≤ a := p.1.cnt_mono hx2
-    have : p.1.cnt x = a := le_antisymm h2 h1
-    rw [CPath.fn_eq_jv p.1 x, this]; rfl
+    have h1 : a ≤ p.val.cnt x := by
+      rw [← p.val.jt_le_iff a x, ← hςeq]; exact_mod_cast hx1
+    have h2 : p.val.cnt x ≤ a := p.val.cnt_mono hx2
+    have : p.val.cnt x = a := le_antisymm h2 h1
+    rw [CPath.fn_eq_jv p.val x, this]; rfl
   set δ := P.start m ρ with hδ
   have hend : entEnd ((δ, p.cut (t : ℝ≥0∞)) : CycEntry ℕ (k + 2)) =
       entEnd ((δ, p.cut (ς : ℝ≥0∞)) : CycEntry ℕ (k + 2)) := by
@@ -205,10 +205,10 @@ theorem stopLen_le_of_cond {P : CycPlan ℕ (k + 2) β} {D : EscRP k} {m ℓ : �
   by_cases hA : D.Cany ℓ (CycRec.snoc ρ (δ, p.cut (ς : ℝ≥0∞)))
   · -- an event candidate (or the deadline `0` at the start)
     by_cases ha0 : a = 0
-    · have hjt0 : p.1.jt 0 ≤ 0 := by
-        have := (p.1.jt_le_iff 0 0).2 (Nat.zero_le _)
+    · have hjt0 : p.val.jt 0 ≤ 0 := by
+        have := (p.val.jt_le_iff 0 0).2 (Nat.zero_le _)
         simpa using this
-      have hjt0' : p.1.jt 0 = 0 := le_antisymm hjt0 (zero_le)
+      have hjt0' : p.val.jt 0 = 0 := le_antisymm hjt0 (zero_le)
       have hdl : P.dl m (P.hatRec m ρ p 0) = 0 := by
         rw [hR.dl]
         have : P.hatRec m ρ p 0 = CycRec.snoc ρ (δ, p.cut (ς : ℝ≥0∞)) := by
@@ -216,18 +216,18 @@ theorem stopLen_le_of_cond {P : CycPlan ℕ (k + 2) β} {D : EscRP k} {m ℓ : �
         rw [this]
         unfold EscRP.escDl
         rw [ite_eq_left_iff.2 (fun h => absurd hA h)]
-      have h1lt : (0 : ℝ≥0∞) < p.1.jt (0 + 1) := by
+      have h1lt : (0 : ℝ≥0∞) < p.val.jt (0 + 1) := by
         by_contra h
         rw [not_lt, nonpos_iff_eq_zero] at h
-        have := (p.1.jt_le_iff 1 0).1 (by simpa using h.le)
+        have := (p.val.jt_le_iff 1 0).1 (by simpa using h.le)
         rw [cnt_zero'] at this
         omega
-      refine le_trans (sInf_le (a := p.1.jt 0 + P.dl m (P.hatRec m ρ p 0)) ?_) ?_
+      refine le_trans (sInf_le (a := p.val.jt 0 + P.dl m (P.hatRec m ρ p 0)) ?_) ?_
       · refine Or.inr ⟨0, ?_, rfl, ?_⟩
         · rw [hjt0']; exact ENNReal.zero_lt_top
         · rw [hdl, hjt0', add_zero]; exact h1lt
       · rw [hdl, hjt0', add_zero]; exact zero_le
-    · refine le_trans (sInf_le (a := p.1.jt a) ?_) hjt_le
+    · refine le_trans (sInf_le (a := p.val.jt a) ?_) hjt_le
       refine Or.inl ⟨a, Nat.one_le_iff_ne_zero.2 ha0, ?_, ?_, rfl⟩
       · exact lt_of_le_of_lt hjt_le ENNReal.coe_lt_top
       · rw [hR.st, hhat]
@@ -248,7 +248,7 @@ theorem stopLen_le_of_cond {P : CycPlan ℕ (k + 2) β} {D : EscRP k} {m ℓ : �
     have hlen : CycEntry.len ((δ, p.cut (ς : ℝ≥0∞)) : CycEntry ℕ (k + 2)) = ς := by
       unfold CycEntry.len CycPath.cut
       simp only [CPath.cut_len]
-    have hdl : P.dl m (P.hatRec m ρ p a) ≤ (t : ℝ≥0∞) - p.1.jt a := by
+    have hdl : P.dl m (P.hatRec m ρ p a) ≤ (t : ℝ≥0∞) - p.val.jt a := by
       rw [hR.dl, hhat]
       unfold EscRP.escDl
       rw [ite_eq_right hA]
@@ -268,14 +268,14 @@ theorem stopLen_le_of_cond {P : CycPlan ℕ (k + 2) β} {D : EscRP k} {m ℓ : �
         have : (4 : ℝ) ^ D.n = (t : ℝ) := by
           have := h7; unfold EscRP.C7 at this; rw [tm_cut] at this; exact this.symm
         rw [this, ENNReal.ofReal_coe_nnreal, hlen]
-    have hlt : p.1.jt a + P.dl m (P.hatRec m ρ p a) < p.1.jt (a + 1) := by
+    have hlt : p.val.jt a + P.dl m (P.hatRec m ρ p a) < p.val.jt (a + 1) := by
       refine lt_of_le_of_lt ?_ hjt_lt
-      calc p.1.jt a + P.dl m (P.hatRec m ρ p a) ≤ p.1.jt a + ((t : ℝ≥0∞) - p.1.jt a) :=
+      calc p.val.jt a + P.dl m (P.hatRec m ρ p a) ≤ p.val.jt a + ((t : ℝ≥0∞) - p.val.jt a) :=
             add_le_add le_rfl hdl
         _ = t := add_tsub_cancel_of_le hjt_le
-    refine le_trans (sInf_le (a := p.1.jt a + P.dl m (P.hatRec m ρ p a))
+    refine le_trans (sInf_le (a := p.val.jt a + P.dl m (P.hatRec m ρ p a))
       (Or.inr ⟨a, lt_of_le_of_lt hjt_le ENNReal.coe_lt_top, rfl, hlt⟩)) ?_
-    calc p.1.jt a + P.dl m (P.hatRec m ρ p a) ≤ p.1.jt a + ((t : ℝ≥0∞) - p.1.jt a) :=
+    calc p.val.jt a + P.dl m (P.hatRec m ρ p a) ≤ p.val.jt a + ((t : ℝ≥0∞) - p.val.jt a) :=
           add_le_add le_rfl hdl
       _ = t := add_tsub_cancel_of_le hjt_le
 
@@ -319,11 +319,11 @@ path `p` of the walk. -/
 theorem inclusion_hyps_of_stopLen {P : CycPlan ℕ (k + 2) β} {D : EscRP k} {m ℓ : ℕ}
     (hR : RuleAt P D m ℓ) (hlog : 1 < Real.log D.β)
     (ρ : CycRecN ℕ (k + 2) m) (p : CycPath (k + 2)) (hlen : P.stopLen m ρ p = (4 : ℝ≥0∞) ^ D.n) :
-    (∀ t : ℝ, 0 ≤ t → t < 4 ^ D.n → p.1.fn t.toNNReal ≠ 0) ∧
+    (∀ t : ℝ, 0 ≤ t → t < 4 ^ D.n → p.val.fn t.toNNReal ≠ 0) ∧
     (∀ t : ℝ, 0 ≤ t → t < 4 ^ D.n → Real.log D.β ≤ t →
-      2 * Real.sqrt t / Real.log t < ‖p.1.fn t.toNNReal - D.P ℓ‖) ∧
+      2 * Real.sqrt t / Real.log t < ‖p.val.fn t.toNNReal - D.P ℓ‖) ∧
     (∀ t : ℝ, 0 ≤ t → t < 4 ^ D.n → (2 : ℝ) ^ D.j / 8 < Metric.infDist
-        (fun c => ((p.1.fn t.toNNReal c : ℤ) : ℝ)) ((fun x c => ((x c : ℤ) : ℝ)) '' D.Bm)) := by
+        (fun c => ((p.val.fn t.toNNReal c : ℤ) : ℝ)) ((fun x c => ((x c : ℤ) : ℝ)) '' D.Bm)) := by
   have key : ∀ t : ℝ, 0 ≤ t → t < 4 ^ D.n →
       ¬ D.Cany ℓ (CycRec.snoc ρ (P.start m ρ, p.cut ((t.toNNReal : ℝ≥0) : ℝ≥0∞))) := by
     intro t ht0 ht

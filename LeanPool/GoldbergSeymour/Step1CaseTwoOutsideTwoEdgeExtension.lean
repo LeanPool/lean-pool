@@ -198,78 +198,42 @@ private theorem helper_terminalTreeEq_322.{u_1, u_2} :
   rw [hi]
   exact htree
 
-lemma Step1CaseTwoOutsideTwoEdgeExtension {V E : Type*}
-    [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
-    (G : LooplessMultigraph V E) (k : ℕ) (e0 : E)
-    (input : PartialEdgeColoring E k) (T : TreeSequence G e0)
-    (phi mu : PartialEdgeColoring E k)
-    (ett : ExtendedTashkinovTree G k e0 input T phi)
-    (hMP : MaximumProperty ett)
-    (C : TreeSequence G e0)
-    (corrC : CorrespondingExtendedTashkinovTree G k e0 ett mu C)
-    (baseC : HierarchyBase corrC.replacementETT mu)
-    (KC : TashkinovHierarchy corrC.replacementETT baseC)
-    (goodC : GoodHierarchy KC)
-    (hmod : ModColoring ett mu)
-    (_ : MaximumProperty corrC.replacementETT)
-    (_ :
-      (ett.series.data.kind (Fin.last ett.rounds) =
-          some TashkinovExtensionKind.PE ∧
-          TashkinovAugmentationSequence mu
-            (ett.series.data.tree (Fin.last ett.rounds).castSucc) C) ∨
-        ((ett.series.data.kind (Fin.last ett.rounds) =
-              some TashkinovExtensionKind.SE ∨
-            ett.series.data.kind (Fin.last ett.rounds) =
-              some TashkinovExtensionKind.RE) ∧
-          ∃ (f : E) (seed : TreeSequence G e0),
-            ett.series.data.connectingEdges (Fin.last ett.rounds) = {f} ∧
-            TreeSequenceAdjoinEdge
-              (ett.series.data.tree (Fin.last ett.rounds).castSucc) f seed ∧
-            TashkinovAugmentationSequence mu seed C))
-    (hlargeC : 2 * corrC.replacementETT.rounds + 11 ≤
-      (TreeMissingColors mu
-        (corrC.replacementETT.series.data.tree
-          (Fin.last corrC.replacementETT.rounds).castSucc)).card)
-    (beta gamma : Fin k)
-    (hgammaReserved : gamma ∉ (HierarchyStoredColorsAt KC
-      (Fin.last KC.dividerCount)).biUnion
-        (goodC.gamma (Fin.last KC.dividerCount)))
-    (hbetaReserved : beta ∉ (HierarchyStoredColorsAt KC
-      (Fin.last KC.dividerCount)).biUnion
-        (goodC.gamma (Fin.last KC.dividerCount)))
-    (b₁ b₂ b₃ : V) (f₁ f₂ : E)
-    (hbetaMissing : beta ∈ MissingColors G mu b₃)
-    (hf₁ : f₁ ∈ BoundaryColorEdges G mu (TreeSequenceVertexSet C) beta)
-    (hf₂ : f₂ ∈ BoundaryColorEdges G mu (TreeSequenceVertexSet C) beta)
-    (_ : Incident G b₁ f₁) (_ : Incident G b₂ f₂)
-    (houtsideDistinct : ∀ u₁ u₂, Incident G u₁ f₁ →
-      u₁ ∉ TreeSequenceVertexSet C → Incident G u₂ f₂ →
-      u₂ ∉ TreeSequenceVertexSet C → u₁ ≠ u₂)
-    (hb₁ : b₁ ∈ TreeSequenceVertexSet C)
-    (hb₂ : b₂ ∈ TreeSequenceVertexSet C)
-    (hb₃ : b₃ ∈ TreeSequenceVertexSet C) :
-    ∃ (J₁ J : TreeSequence G e0) (corrJ :
-      CorrespondingExtendedTashkinovTree G k e0 ett mu J) (baseJ :
-      HierarchyBase corrJ.replacementETT mu) (KJ :
-      TashkinovHierarchy corrJ.replacementETT baseJ) (goodJ : GoodHierarchy KJ),
-    MaximumProperty corrJ.replacementETT ∧
-      KJ.dividerCount = KC.dividerCount ∧
-        2 * corrJ.replacementETT.rounds + 11 ≤
-            (TreeMissingColors mu
-                (corrJ.replacementETT.series.data.tree
-                  (Fin.last corrJ.replacementETT.rounds).castSucc)).card ∧
-          gamma ∉
-              (HierarchyStoredColorsAt KJ (Fin.last KJ.dividerCount)).biUnion
-                (goodJ.gamma (Fin.last KJ.dividerCount)) ∧
-            beta ∉
-                (HierarchyStoredColorsAt KJ (Fin.last KJ.dividerCount)).biUnion
-                  (goodJ.gamma (Fin.last KJ.dividerCount)) ∧
-              TreeSequenceAdjoinEdge C f₁ J₁ ∧
-                TreeSequenceAdjoinEdge J₁ f₂ J ∧
-                  (∀ v, Incident G v f₁ → v ∈ TreeSequenceVertexSet J) ∧
-                    (∀ v, Incident G v f₂ → v ∈ TreeSequenceVertexSet J) ∧
-                      b₁ ∈ TreeSequenceVertexSet J ∧
-                        b₂ ∈ TreeSequenceVertexSet J ∧ b₃ ∈ TreeSequenceVertexSet J := by
+lemma Step1CaseTwoOutsideTwoEdgeExtension {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V]
+    [DecidableEq E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E
+    k) (T : TreeSequence G e0) (phi mu : PartialEdgeColoring E k) (ett : ExtendedTashkinovTree G k
+    e0 input T phi) (hMP : MaximumProperty ett) (C : TreeSequence G e0) (corrC :
+    CorrespondingExtendedTashkinovTree G k e0 ett mu C) (baseC : HierarchyBase
+    corrC.replacementETT mu) (KC : TashkinovHierarchy corrC.replacementETT baseC) (goodC :
+    GoodHierarchy KC) (hmod : ModColoring ett mu) (_ : MaximumProperty corrC.replacementETT) (_ :
+    (ett.series.data.kind (Fin.last ett.rounds) = some TashkinovExtensionKind.PE ∧
+    TashkinovAugmentationSequence mu (ett.series.data.tree (Fin.last ett.rounds).castSucc) C) ∨
+    ((ett.series.data.kind (Fin.last ett.rounds) = some TashkinovExtensionKind.SE ∨
+    ett.series.data.kind (Fin.last ett.rounds) = some TashkinovExtensionKind.RE) ∧ ∃ (f : E) (seed
+    : TreeSequence G e0), ett.series.data.connectingEdges (Fin.last ett.rounds) = {f} ∧
+    TreeSequenceAdjoinEdge (ett.series.data.tree (Fin.last ett.rounds).castSucc) f seed ∧
+    TashkinovAugmentationSequence mu seed C)) (hlargeC : 2 * corrC.replacementETT.rounds + 11 ≤
+    (TreeMissingColors mu (corrC.replacementETT.series.data.tree (Fin.last
+    corrC.replacementETT.rounds).castSucc)).card) (beta gamma : Fin k) (hgammaReserved : gamma ∉
+    (HierarchyStoredColorsAt KC (Fin.last KC.dividerCount)).biUnion (goodC.gamma (Fin.last
+    KC.dividerCount))) (hbetaReserved : beta ∉ (HierarchyStoredColorsAt KC (Fin.last
+    KC.dividerCount)).biUnion (goodC.gamma (Fin.last KC.dividerCount))) (b₁ b₂ b₃ : V) (f₁ f₂ : E)
+    (hbetaMissing : beta ∈ MissingColors G mu b₃) (hf₁ : f₁ ∈ BoundaryColorEdges G mu
+    (TreeSequenceVertexSet C) beta) (hf₂ : f₂ ∈ BoundaryColorEdges G mu (TreeSequenceVertexSet C)
+    beta) (_ : Incident G b₁ f₁) (_ : Incident G b₂ f₂) (houtsideDistinct : ∀ u₁ u₂, Incident G u₁
+    f₁ → u₁ ∉ TreeSequenceVertexSet C → Incident G u₂ f₂ → u₂ ∉ TreeSequenceVertexSet C → u₁ ≠ u₂)
+    (hb₁ : b₁ ∈ TreeSequenceVertexSet C) (hb₂ : b₂ ∈ TreeSequenceVertexSet C) (hb₃ : b₃ ∈
+    TreeSequenceVertexSet C) : ∃ (J₁ J : TreeSequence G e0) (corrJ :
+    CorrespondingExtendedTashkinovTree G k e0 ett mu J) (baseJ : HierarchyBase
+    corrJ.replacementETT mu) (KJ : TashkinovHierarchy corrJ.replacementETT baseJ) (goodJ :
+    GoodHierarchy KJ), MaximumProperty corrJ.replacementETT ∧ KJ.dividerCount = KC.dividerCount ∧
+    2 * corrJ.replacementETT.rounds + 11 ≤ (TreeMissingColors mu
+    (corrJ.replacementETT.series.data.tree (Fin.last corrJ.replacementETT.rounds).castSucc)).card
+    ∧ gamma ∉ (HierarchyStoredColorsAt KJ (Fin.last KJ.dividerCount)).biUnion (goodJ.gamma
+    (Fin.last KJ.dividerCount)) ∧ beta ∉ (HierarchyStoredColorsAt KJ (Fin.last
+    KJ.dividerCount)).biUnion (goodJ.gamma (Fin.last KJ.dividerCount)) ∧ TreeSequenceAdjoinEdge C
+    f₁ J₁ ∧ TreeSequenceAdjoinEdge J₁ f₂ J ∧ (∀ v, Incident G v f₁ → v ∈ TreeSequenceVertexSet J)
+    ∧ (∀ v, Incident G v f₂ → v ∈ TreeSequenceVertexSet J) ∧ b₁ ∈ TreeSequenceVertexSet J ∧ b₂ ∈
+    TreeSequenceVertexSet J ∧ b₃ ∈ TreeSequenceVertexSet J := by
   classical
   have hb3missing : beta ∈ TreeMissingColors mu C := by
     simp only [TreeMissingColors, Finset.mem_biUnion]
@@ -284,16 +248,12 @@ lemma Step1CaseTwoOutsideTwoEdgeExtension {V E : Type*}
     refine ⟨x, y, hx, hy, ?_⟩
     simpa using hxy
   obtain ⟨x₁, y₁, hx₁, hy₁, hxy₁⟩ := hends₁
-  have adjoin_vertex_set (A B : TreeSequence G e0) (f : E) (x y : V)
-      (hxy : G.ends f = s(x, y))
-      (hyA : y ∉ TreeSequenceVertexSet A)
-      (hAB : TreeSequenceAdjoinEdge A f B) :
+  have adjoin_vertex_set (A B : TreeSequence G e0) (f : E) (x y : V) (hxy : G.ends f = s(x, y))
+      (hyA : y ∉ TreeSequenceVertexSet A) (hAB : TreeSequenceAdjoinEdge A f B) :
       TreeSequenceVertexSet B = insert y (TreeSequenceVertexSet A) := by
     exact @TreeSequenceAdjoinEdge.vertexSet_eq_insert (@V) (@E) inferInstance (@G) (@e0) (@A)
-        (@B) (@f) (@x)
-        (@y) (@hxy) (@hyA) (@hAB)
-  have hJ1vertices : TreeSequenceVertexSet J₁ =
-      insert y₁ (TreeSequenceVertexSet C) :=
+        (@B) (@f) (@x) (@y) (@hxy) (@hyA) (@hAB)
+  have hJ1vertices : TreeSequenceVertexSet J₁ = insert y₁ (TreeSequenceVertexSet C) :=
     adjoin_vertex_set C J₁ f₁ x₁ y₁ hxy₁ hy₁ had₁
   have hboundary₂ : f₂ ∈ BoundaryColorEdges G mu (TreeSequenceVertexSet J₁) beta := by
     simp only [BoundaryColorEdges, BoundaryEdges, Finset.mem_filter,
@@ -312,8 +272,7 @@ lemma Step1CaseTwoOutsideTwoEdgeExtension {V E : Type*}
         rw [hxy₂]
         simp) hy₂) heq.symm
     refine ⟨?_, hf₂.2⟩
-    exact ⟨x₂, (by rw [hJ1vertices]; exact Finset.mem_insert_of_mem hx₂),
-      y₂, hy₂J₁, hxy₂⟩
+    exact ⟨x₂, (by rw [hJ1vertices]; exact Finset.mem_insert_of_mem hx₂), y₂, hy₂J₁, hxy₂⟩
   have hb3missingJ₁ : beta ∈ TreeMissingColors mu J₁ := by
     simp only [TreeMissingColors, Finset.mem_biUnion]
     rw [hJ1vertices]
@@ -322,12 +281,10 @@ lemma Step1CaseTwoOutsideTwoEdgeExtension {V E : Type*}
     BoundaryMissingColorAugmentation G k e0 mu J₁ beta f₂ hboundary₂ hb3missingJ₁
   have hJU : TashkinovAugmentationSequence mu C J := by
     exact Relation.ReflTransGen.head haug₁ (Relation.ReflTransGen.single haug₂)
-  obtain ⟨corrJ, hMPCJ⟩ :=
-    RestrictedAugmentationCorrespondingEndpoint G k e0 input T phi mu ett
+  obtain ⟨corrJ, hMPCJ⟩ := RestrictedAugmentationCorrespondingEndpoint G k e0 input T phi mu ett
       hmod hMP C J corrC hJU
   obtain ⟨baseJ, hcore, hclosure, hsupport⟩ :=
-    GoodHierarchyCommonOriginalBaseTransport G k e0 input T phi mu ett C J
-      corrC baseC corrJ
+    GoodHierarchyCommonOriginalBaseTransport G k e0 input T phi mu ett C J corrC baseC corrJ
   obtain ⟨KJ, hcount, hstages, hdividers⟩ :=
     GoodHierarchySameDividerReconstruction G k e0 input T phi mu ett C J
       corrC baseC KC corrJ baseJ hcore hJU
@@ -345,8 +302,7 @@ lemma Step1CaseTwoOutsideTwoEdgeExtension {V E : Type*}
       (TreeMissingColors mu (corrJ.replacementETT.series.data.tree
         (Fin.last corrJ.replacementETT.rounds).castSucc)).card := by
     calc
-      2 * corrJ.replacementETT.rounds + 11 =
-          2 * corrC.replacementETT.rounds + 11 := by
+      2 * corrJ.replacementETT.rounds + 11 = 2 * corrC.replacementETT.rounds + 11 := by
             rw [corrJ.rungAgreement, corrC.rungAgreement]
       _ ≤ (TreeMissingColors mu (corrC.replacementETT.series.data.tree
           (Fin.last corrC.replacementETT.rounds).castSucc)).card := hlargeC
@@ -357,8 +313,7 @@ lemma Step1CaseTwoOutsideTwoEdgeExtension {V E : Type*}
       HierarchyStoredColorsAt KC (Fin.last KC.dividerCount) := by
     have h := (hstages (Fin.last KJ.dividerCount)).2.2.1
     simpa using h
-  have hgammaLast : ∀ eta : Fin k,
-      goodJ.gamma (Fin.last KJ.dividerCount) eta =
+  have hgammaLast : ∀ eta : Fin k, goodJ.gamma (Fin.last KJ.dividerCount) eta =
         goodC.gamma (Fin.last KC.dividerCount) eta := by
     intro eta
     simpa using hgamma (Fin.last KJ.dividerCount) eta
@@ -402,10 +357,8 @@ lemma Step1CaseTwoOutsideTwoEdgeExtension {V E : Type*}
       change y₂ ∈ G.ends f₂
       rw [hxy₂]
       simp) hy₂) heq.symm
-  have hJvertices : TreeSequenceVertexSet J =
-      insert y₂ (TreeSequenceVertexSet J₁) :=
-    adjoin_vertex_set J₁ J f₂ x₂ y₂ hxy₂
-      hy₂J₁ had₂
+  have hJvertices : TreeSequenceVertexSet J = insert y₂ (TreeSequenceVertexSet J₁) :=
+    adjoin_vertex_set J₁ J f₂ x₂ y₂ hxy₂ hy₂J₁ had₂
   have hf₁J : ∀ v, Incident G v f₁ → v ∈ TreeSequenceVertexSet J := by
     intro v hv
     have hv' : v ∈ G.ends f₁ := hv
@@ -423,14 +376,12 @@ lemma Step1CaseTwoOutsideTwoEdgeExtension {V E : Type*}
     rcases (by simpa only [Sym2.mem_iff] using hv') with h | h
     · subst v
       rw [hJvertices]
-      exact Finset.mem_insert_of_mem
-        (by rw [hJ1vertices]; exact Finset.mem_insert_of_mem hx₂)
+      exact Finset.mem_insert_of_mem (by rw [hJ1vertices]; exact Finset.mem_insert_of_mem hx₂)
     · rw [hJvertices]
       subst v
       simp
   exact ⟨J₁, J, corrJ, baseJ, KJ, goodJ, hMPCJ, hcount, hlargeJ,
-    hgammaJ, hbetaJ, had₁, had₂, hf₁J, hf₂J,
-    hsubsetCJ hb₁, hsubsetCJ hb₂, hsubsetCJ hb₃⟩
+    hgammaJ, hbetaJ, had₁, had₂, hf₁J, hf₂J, hsubsetCJ hb₁, hsubsetCJ hb₂, hsubsetCJ hb₃⟩
 
 end GoldbergSeymour
 

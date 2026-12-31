@@ -153,7 +153,7 @@ end MissingEdgeGeometry
 
 theorem P4456T2MissingEdge (C : BandCircle)
     (q : Fin 4 → CircleCoordinates) (hq : ProperBandQuadruple q)
-    (hqC : q 0 = C.1.1) (T : ProtoTile) (hT : BandPrototile (q 0) T)
+    (hqC : q 0 = C.val.val) (T : ProtoTile) (hT : BandPrototile (q 0) T)
     (hlarge : 1 < (q 0).1)
     (hnochord : ∀ u : TilingLattice C, ∀ x y,
       FourNeighborAdjacent x y →

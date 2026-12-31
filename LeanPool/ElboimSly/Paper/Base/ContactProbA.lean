@@ -55,7 +55,7 @@ theorem prob_single_point {D : ℕ} {N : Ω → Measure (Dir D × ℝ)}
     split_ifs <;> simp
   simp only [hv, Finset.prod_const, Finset.card_univ, Fintype.card_prod, Fintype.card_fin,
     Fintype.card_bool]
-  rw [← ENNReal.ofReal_pow (Real.exp_pos _).le, ← Real.exp_nat_mul]
+  rw [← ENNReal.ofReal_pow (Real.exp_pos _).le, ← Real.exp_natCast_mul]
   congr 2
   push_cast; ring
 

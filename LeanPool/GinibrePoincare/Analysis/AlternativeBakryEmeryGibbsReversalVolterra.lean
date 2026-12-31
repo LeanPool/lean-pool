@@ -92,7 +92,7 @@ theorem bakryEmeryGibbsOU_correctedBrownian_volterra {Ω : Type*} {n : ℕ}
       (-2*(n : ℝ))).intervalIntegrable 0 (t : ℝ)
   have hnoise := ginibreCorrectedBrownianNoise_eq n ((n : ℝ)^2) B
     (fun i r sample => bakryEmeryGibbsPotentialTilt n ((n : ℝ)^2)
-      (bakryEmeryGibbsRelativePotential W) (Y r sample) i) sample (t : ℝ) t.property
+      (bakryEmeryGibbsRelativePotential W) (Y r sample) i) sample (t : ℝ) t.val_nonneg
       (hF.intervalIntegrable 0 t)
   rw [hN0, sub_zero] at hnoise
   have hI : (∫ s in (0 : ℝ)..(t : ℝ), ginibreBrownianEmbeddingCLM n ((n : ℝ)^2)

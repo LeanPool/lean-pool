@@ -44,15 +44,15 @@ theorem exists_test_near_of_relaxation_lt {x : X} {bound : ENNReal}
   rw [P.sequentialRelaxation_apply, iInf_lt_iff] at hbound
   obtain ⟨approximation, henergy⟩ := hbound
   have hnear : ∀ᶠ k : ℕ in atTop,
-      dist (P.toAmbient (approximation.1 k)) x < ε := by
-    have htendsto := approximation.2
+      dist (P.toAmbient (approximation.val k)) x < ε := by
+    have htendsto := approximation.property
     rw [Metric.tendsto_atTop] at htendsto
     obtain ⟨N, hN⟩ := htendsto ε hε
     exact eventually_atTop.2 ⟨N, hN⟩
-  have hlow : ∃ᶠ k : ℕ in atTop, (P.energy (approximation.1 k) : ENNReal) < bound :=
+  have hlow : ∃ᶠ k : ℕ in atTop, (P.energy (approximation.val k) : ENNReal) < bound :=
     frequently_lt_of_liminf_lt (by isBoundedDefault) henergy
   obtain ⟨k, hk_energy, hk_near⟩ := (hlow.and_eventually hnear).exists
-  exact ⟨approximation.1 k, hk_near, hk_energy⟩
+  exact ⟨approximation.val k, hk_near, hk_energy⟩
 
 /-- Dense realization supplies an approximating sequence at every point, including points where
 the relaxed energy is infinite. It does not by itself give convergence of the energies. -/

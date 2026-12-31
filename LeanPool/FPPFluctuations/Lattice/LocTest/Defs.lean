@@ -55,7 +55,7 @@ least `θ` heavy edges (weight `≥ v`) per edge. -/
 def LocGood (μ : PtNorm 1) (v : ℝ≥0) (θ aS C c₁ Cs : ℝ) (N : ℤ) (p : Vertex 1) (R : ℝ)
     (ω : Config 1) : Prop :=
   (∀ x y : Vertex 1, ‖point x - point p‖ ≤ 2 * R → ‖point y - point p‖ ≤ 2 * R →
-      |(squareTime Cs p R N false ω x y).toReal - μ.1 (point y - point x)| ≤ R ^ aS) ∧
+      |(squareTime Cs p R N false ω x y).toReal - μ.val (point y - point x)| ≤ R ^ aS) ∧
   (∀ x y : Vertex 1, ‖point x - point p‖ ≤ 2 * R → ∀ γ : (latticeGraph 1).Walk x y,
       γ.IsPath → (∀ z ∈ γ.support, InTestSquare Cs p R z) → R ^ aS ≤ γ.length →
         c₁ * γ.length < walkCost ω γ) ∧
@@ -63,12 +63,12 @@ def LocGood (μ : PtNorm 1) (v : ℝ≥0) (θ aS C c₁ Cs : ℝ) (N : ℤ) (p :
       InStrip 0 N x → InStrip 0 N y →
         (squareTime Cs p R N true ω x y).toReal ≤ C * (‖point y - point x‖ + R ^ aS) ∧
         (‖point x - point p‖ ≤ R → ‖point y - point p‖ ≤ R → R ^ (0.9 : ℝ) ≤ N →
-          |(squareTime Cs p R N true ω x y).toReal - μ.1 (point y - point x)| ≤
+          |(squareTime Cs p R N true ω x y).toReal - μ.val (point y - point x)| ≤
             C * R ^ (0.85 : ℝ)) ∧
         (‖point x - point p‖ ≤ R → ‖point y - point p‖ ≤ R → R ≤ C * ‖point y - point x‖ →
           |((y.2 0 - x.2 0 : ℤ) : ℝ)| ≤ 2 * |((y.1 - x.1 : ℤ) : ℝ)| →
           (squareTime Cs p R N true ω x y).toReal ≤
-            μ.1 (point y - point x) + C * R ^ aS * Real.log R) ∧
+            μ.val (point y - point x) + C * R ^ aS * Real.log R) ∧
         squareTime Cs p R N true ω x y < ⊤) ∧
   (∀ x y : Vertex 1, ‖point x - point p‖ ≤ 2 * R → ∀ γ : (latticeGraph 1).Walk x y,
       γ.IsPath → (∀ z ∈ γ.support, InTestSquare Cs p R z) → R ^ aS ≤ γ.length →

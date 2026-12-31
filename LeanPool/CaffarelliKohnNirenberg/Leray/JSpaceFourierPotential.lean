@@ -108,7 +108,7 @@ private theorem weakDivFreeL2_l2ComplexSchwartz {a : Vec3 → Vec3}
       Integrable (fun x : L2Vec3 =>
         weakFieldFourierComponent ha.1 i x * (∂_{l2BasisVec3 i} ψ) x) volume :=
     (Lp.memLp (weakFieldFourierComponent ha.1 i)).integrable_mul
-      ((∂_{l2BasisVec3 i} ψ).memLp (2 : ℝ≥0∞) volume)
+      ((∂_{l2BasisVec3 i} ψ).memLp (2 : ℝ≥0∞) (by norm_num) volume)
   have hsum : Integrable (fun x : L2Vec3 => ∑ i : Fin 3,
       weakFieldFourierComponent ha.1 i x * (∂_{l2BasisVec3 i} ψ) x) volume := by
     exact integrable_finsetSum (s := Finset.univ) (fun i hi => hterm i)
@@ -163,7 +163,7 @@ private theorem weakDivFreeL2_distributionDivergence_zero {a : Vec3 → Vec3}
   have hpart (i : Fin 3) : Integrable (fun x : L2Vec3 =>
       weakFieldFourierComponent ha.1 i x * (∂_{l2BasisVec3 i} ψ) x) volume :=
     (Lp.memLp (weakFieldFourierComponent ha.1 i)).integrable_mul
-      ((∂_{l2BasisVec3 i} ψ).memLp (2 : ℝ≥0∞) volume)
+      ((∂_{l2BasisVec3 i} ψ).memLp (2 : ℝ≥0∞) (by norm_num) volume)
   have heval (i : Fin 3) :
       (∂_{l2BasisVec3 i}
         (weakFieldFourierComponent ha.1 i : 𝓢'(L2Vec3, ℂ))) ψ =

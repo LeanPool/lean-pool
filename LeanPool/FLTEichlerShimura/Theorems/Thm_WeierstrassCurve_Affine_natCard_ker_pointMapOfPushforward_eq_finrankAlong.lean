@@ -225,15 +225,10 @@ theorem ord_deriv_pos_of_ramificationIndex_ne_one
     by_contra hnd
     have : Algebra.IsUnramifiedAt v.toValuationSubring (fiberCenter F' v hw).asIdeal :=
       not_dvd_differentIdeal_iff.mp hnd
-    have he1 : Ideal.ramificationIdx'
-        ((fiberCenter F' v hw).asIdeal.under v.toValuationSubring)
-        (fiberCenter F' v hw).asIdeal = 1 :=
-      (Ideal.ramificationIdx'_eq_ramificationIdx _ _
-          (Ideal.under_ne_bot (A := v.toValuationSubring) (fiberCenter F' v hw).ne_bot)).trans
-        Ideal.ramificationIdx_eq_one_of_isUnramifiedAt
+    have he1 : (fiberCenter F' v hw).asIdeal.ramificationIdx v.toValuationSubring = 1 :=
+      Ideal.ramificationIdx_eq_one_of_isUnramifiedAt
     exact hram <| by
-      rw [ramificationIndex_eq_ramificationIdx_fiberCenter (v := v) hw,
-        (fiberCenter_liesOver hw).over, he1]
+      rw [ramificationIndex_eq_ramificationIdx_fiberCenter (v := v) hw, he1]
   have hmem2 : aeval c (derivative (minpoly v.toValuationSubring c))
       ∈ (fiberCenter F' v hw).asIdeal := Ideal.le_of_dvd hdvd hmem
   rw [himg]

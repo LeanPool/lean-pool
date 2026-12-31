@@ -160,7 +160,7 @@ theorem sum_range_skelVert_sub {β : Type*} [AddCommMonoid β] {q : ℕ} (d : Fi
     (f : Vertex m → β) :
     ∑ i ∈ Finset.range q, f (skelVert d (i + 1) - skelVert d i) = ∑ j, f (d j) := by
   rw [← Fin.sum_univ_eq_sum_range (fun i => f (skelVert d (i + 1) - skelVert d i))]
-  exact Finset.sum_congr rfl fun j _ => by rw [skelVert_succ_sub d j.2]
+  exact Finset.sum_congr rfl fun j _ => by rw [skelVert_succ_sub d j.isLt]
 
 theorem skelVert_self {q : ℕ} (d : Fin q → Vertex m) : skelVert d q = ∑ j, d j := by
   have h := Finset.sum_range_sub (skelVert d) q

@@ -331,6 +331,20 @@ theorem continuous_e2_Λz {X : Type*} [TopologicalSpace X] (c : LegalCode) (q : 
     Continuous fun p : X × (ℝ × ℝ) => e2 (Λz c q (f p.1) j) p.2.1 p.2.2 :=
   continuous_e2.comp ((((continuous_Λz c q j).comp hf).comp continuous_fst).prodMk continuous_snd)
 
+/-- The pair coefficients of a node in the coordinates of `frontSwap`. -/
+private theorem Mz_node_frontSwap (cFourier : ℕ → ℝ × ℝ → ℂ) (i r : LegalCode) (q : ℕ)
+    (p : ZT i × ((ℝ × ℝ) × ZT r)) :
+    Mz cFourier (.node i r) q (frontSwap p) = Mz cFourier i (q + 1) p.1 *
+      (cFourier q p.2.1 * Mz cFourier r (q + i.size + 1) p.2.2) := by
+  have hz1 : (frontSwap p : ZT (.node i r)).1 = p.2.1 := rfl
+  have hz21 : (frontSwap p : ZT (.node i r)).2.1 = p.1 := rfl
+  have hz22 : (frontSwap p : ZT (.node i r)).2.2 = p.2.2 := rfl
+  change cFourier q (frontSwap p : ZT (.node i r)).1 *
+    Mz cFourier i (q + 1) (frontSwap p : ZT (.node i r)).2.1 *
+    Mz cFourier r (q + i.size + 1) (frontSwap p : ZT (.node i r)).2.2 = _
+  rw [hz1, hz21, hz22]
+  ring
+
 /-- **DH21 L1121–L1124: fixing the frequencies of the pair coefficients.** If the pair coefficients
 are `F_j(t,s) = ∫ 𝒞_j(λ) e^{πi(λ₁t+λ₂s)} dλ` with integrable `𝒞_j`, then on `[0,1]` the chain
 integral is `∫ ∏_j 𝒞_j(λ_j) · chainT(e^{πi(λ_{j,1}t_a + λ_{j,2}t_b)}) dλ`. -/
@@ -338,8 +352,7 @@ theorem chainT_fubini (hε : ∀ j, ε j = 1 ∨ ε j = -1) {cFourier : ℕ → 
     (hC : ∀ j, Integrable (cFourier j)) (α : V → ℝ) {F : ℕ → (V → ℝ) → ℝ → ℝ → ℂ}
     (hF : ∀ j t s, F j α t s = ∫ lam, cFourier j lam * e2 lam t s) :
     ∀ (c : LegalCode) (q : ℕ), Set.InjOn σ (Set.Ico q (q + c.size)) → ∀ {g : ℝ → ℂ},
-      Continuous g → ∀ t ∈ Icc (0 : ℝ) 1,
-        chainT σ ε c q F α t g =
+      Continuous g → ∀ t ∈ Icc (0 : ℝ) 1, chainT σ ε c q F α t g =
           ∫ z : ZT c, Mz cFourier c q z * chainT σ ε c q (fun j _ => e2 (Λz c q z j)) α t g
   | .nil, q, _, g, _, t, _ => by
     rw [chainT_nil]
@@ -370,10 +383,9 @@ theorem chainT_fubini (hε : ∀ j, ε j = 1 ∨ ε j = -1) {cFourier : ℕ → 
     -- the rest of the chain with exponential coefficients
     set Tr : ZT r → ℝ → ℂ := fun zr tb => chainT σ ε r (q + i.size + 1)
       (fun j _ => e2 (Λz r (q + i.size + 1) zr j)) α tb g with hTr
-    have hTrc : Continuous fun p : ZT r × ℝ => Tr p.1 p.2 :=
-      continuous_chainT (σ := σ) (ε := ε) r (q + i.size + 1) (X := ZT r)
-        (F := fun zr j (_ : V → ℝ) => e2 (Λz r (q + i.size + 1) zr j)) α
-        (fun j => continuous_e2_Λz r _ continuous_id j) (E := fun _ => g) (hg.comp continuous_snd)
+    have hTrc : Continuous fun p : ZT r × ℝ => Tr p.1 p.2 := continuous_chainT (σ := σ) (ε := ε) r
+      (q + i.size + 1) (X := ZT r) (F := fun zr j (_ : V → ℝ) => e2 (Λz r (q + i.size + 1) zr j))
+      α (fun j => continuous_e2_Λz r _ continuous_id j) (E := fun _ => g) (hg.comp continuous_snd)
     have hTrb : ∀ zr, ∀ tb ∈ Icc (0 : ℝ) 1, ‖Tr zr tb‖ ≤ Bg := fun zr tb htb => by
       have := norm_chainT_le (σ := σ) (ε := ε) r (q + i.size + 1)
         (F := fun j (_ : V → ℝ) => e2 (Λz r (q + i.size + 1) zr j)) α zero_le_one
@@ -415,9 +427,8 @@ theorem chainT_fubini (hε : ∀ j, ε j = 1 ∨ ε j = -1) {cFourier : ℕ → 
       · rw [sub_zero, abs_of_nonneg hm.1]
         nlinarith [hm.2]
     -- Step H: the inner continuation
-    have hH : ∀ ta ∈ Icc (0 : ℝ) 1, ∀ t' ∈ Icc (0 : ℝ) 1,
-        ∫ tb in (0 : ℝ)..t', e₂ tb * F q α ta tb * chainT σ ε r (q + i.size + 1) F α tb g =
-          ∫ w, φ w * Ec ta w t' := by
+    have hH : ∀ ta ∈ Icc (0 : ℝ) 1, ∀ t' ∈ Icc (0 : ℝ) 1, ∫ tb in (0 : ℝ)..t', e₂ tb * F q α ta tb
+        * chainT σ ε r (q + i.size + 1) F α tb g = ∫ w, φ w * Ec ta w t' := by
       intro ta hta t' ht'
       rw [show Ec ta = fun w t' => E0 ta w (clamp01 t') from rfl]
       simp only [clamp01_eq ht']
@@ -517,17 +528,8 @@ theorem chainT_fubini (hε : ∀ j, ε j = 1 ∨ ε j = -1) {cFourier : ℕ → 
             chainT σ ε (.node i r) q (fun j _ => e2 (Λz (.node i r) q (frontSwap p) j)) α t g := by
           refine integral_congr_ae (Eventually.of_forall fun p => ?_)
           beta_reduce
-          have hz1 : (frontSwap p : ZT (.node i r)).1 = p.2.1 := rfl
-          have hz21 : (frontSwap p : ZT (.node i r)).2.1 = p.1 := rfl
-          have hz22 : (frontSwap p : ZT (.node i r)).2.2 = p.2.2 := rfl
           have hM : Mz cFourier (.node i r) q (frontSwap p) = Mz cFourier i (q + 1) p.1 *
-            φ p.2 := by
-            change cFourier q (frontSwap p : ZT (.node i r)).1 *
-              Mz cFourier i (q + 1) (frontSwap p : ZT (.node i r)).2.1 *
-              Mz cFourier r (q + i.size + 1) (frontSwap p : ZT (.node i r)).2.2 = _
-            rw [hz1, hz21, hz22]
-            simp only [hφ]
-            ring
+            φ p.2 := Mz_node_frontSwap cFourier i r q p
           rw [chainT_node, hM]
           congr 1
           refine intervalIntegral.integral_congr fun ta hta => ?_
@@ -549,8 +551,7 @@ theorem chainT_fubini (hε : ∀ j, ε j = 1 ∨ ε j = -1) {cFourier : ℕ → 
             (fun j hj => congrArg e2 (Λz_node_rest i r q (frontSwap p) hj))]
       _ = ∫ z : ZT (.node i r), Mz cFourier (.node i r) q z *
             chainT σ ε (.node i r) q (fun j _ => e2 (Λz (.node i r) q z j)) α t g :=
-          hfs.integral_comp frontSwap.measurableEmbedding
-            (fun z => Mz cFourier (.node i r) q z *
+          hfs.integral_comp frontSwap.measurableEmbedding (fun z => Mz cFourier (.node i r) q z *
               chainT σ ε (.node i r) q (fun j _ => e2 (Λz (.node i r) q z j)) α t g)
 
 end PairFubini

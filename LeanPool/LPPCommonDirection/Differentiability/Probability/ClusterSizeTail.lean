@@ -108,9 +108,9 @@ private theorem cluster_rhs_eq (K d0 : ℕ) (C ε p' x L : ℝ) (hx : 0 ≤ x) (
   have h1 : ((x / ε) ^ p') ^ (K + 1) = x ^ (p' * ((K : ℝ) + 1)) / ε ^ (p' * ((K : ℝ) + 1)) := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul (div_nonneg hx hε.le), Real.div_rpow hx hε.le, hc]
   have h2 : (Real.exp L ^ (-p')) ^ (K + 1) = Real.exp (((K + 1 : ℕ) : ℝ) * (L * -p')) := by
-    rw [← Real.exp_mul, Real.exp_nat_mul]
+    rw [← Real.exp_mul, Real.exp_natCast_mul]
   have h3 : Real.exp L ^ 4 = Real.exp (((4 : ℕ) : ℝ) * L) := by
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
   calc
     _ = C ^ (K + 2) * (K.factorial : ℝ) * (2 * (d0 : ℝ) + 1) ^ (2 * K) *
           ((x / ε) ^ p') ^ (K + 1) * (Real.exp L ^ 4 * (Real.exp L ^ (-p')) ^ (K + 1)) := by

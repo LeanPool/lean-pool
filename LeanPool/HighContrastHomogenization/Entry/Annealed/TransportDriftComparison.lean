@@ -90,21 +90,22 @@ theorem transport_drift_subrow {d : ℕ} (W : Set (Vec d)) (q : Mat d) (hq : IsU
     (cap r : ℤ)
     (hfin : (maximalAdaptedCellCenters W q cap r).Finite) :
     let I := {p : ℤ × (Fin d → ℤ) // IsMaximalAdaptedCellIn W q cap p.1 p.2}
-    (∑' p : {p : {p : I // p.1.1 < cap} // p.1.1.1 = r},
-      (volume (adaptedCellAtCenter q p.1.1.1.1 p.1.1.1.2)).toReal / (volume W).toReal) ≤
+    (∑' p : {p : {p : I // p.val.1 < cap} // p.val.val.1 = r},
+      (volume (adaptedCellAtCenter q p.val.val.val.1 p.val.val.val.2)).toReal / (volume W).toReal) ≤
       ∑ _z ∈ hfin.toFinset, (volume (adaptedCell q r)).toReal / (volume W).toReal := by
   classical
   intro I
-  let R := {p : I // p.1.1 = r}
-  let S := {p : {p : I // p.1.1 < cap} // p.1.1.1 = r}
-  let e : S → R := fun p => ⟨p.1.1, p.2⟩
+  let R := {p : I // p.val.1 = r}
+  let S := {p : {p : I // p.val.1 < cap} // p.val.val.1 = r}
+  let e : S → R := fun p => ⟨p.val.val, p.property⟩
   have he : Function.Injective e := by
     intro p v h
     apply Subtype.ext
     apply Subtype.ext
-    exact congrArg (fun x : R => x.1) h
+    exact congrArg (fun x : R => x.val) h
   have hm := bridge_maximal_row_mass W q hq cap r hfin (volume W).toReal
-  let w : R → ℝ := fun p => (volume (adaptedCellAtCenter q p.1.1.1 p.1.1.2)).toReal / (volume
+  let w : R → ℝ := fun p => (volume (adaptedCellAtCenter q p.val.val.1 p.val.val.2)).toReal /
+      (volume
     W).toReal
   have hw0 (p : R) : 0 ≤ w p := div_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg
   have hsum : Summable w := hm.1
@@ -178,14 +179,15 @@ theorem exists_transport_drift_partition_raw (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
       rw [he])
     (fun p _ hpb => by omega) Cw hCw.le
   have hrows : ∀ r : ℤ, r ≤ max (jStar : ℤ) (b - 1) →
-      (∑' p : {p : {p : I // p.1.1 < b} // p.1.1.1 = r},
-        (volume (adaptedCellAtCenter q p.1.1.1.1 p.1.1.1.2)).toReal / (volume W).toReal) ≤
+      (∑' p : {p : {p : I // p.val.1 < b} // p.val.val.1 = r},
+        (volume (adaptedCellAtCenter q p.val.val.val.1 p.val.val.val.2)).toReal / (volume W).toReal)
+            ≤
           Cw * (3 : ℝ) ^ ((r : ℝ) - j) := by
     intro r _hr
     by_cases hrb : r < b
     · exact (transport_drift_subrow W q hq b r (hfin r hrb.le)).trans (hrow r hrb)
-    · let : IsEmpty {p : {p : I // p.1.1 < b} // p.1.1.1 = r} := ⟨fun p => by
-        have hp := p.1.2; have he := p.2; omega⟩
+    · let : IsEmpty {p : {p : I // p.val.1 < b} // p.val.val.1 = r} := ⟨fun p => by
+        have hp := p.val.property; have he := p.property; omega⟩
       rw [tsum_empty]
       exact mul_nonneg hCw.le (Real.rpow_nonneg (by norm_num) _)
   simpa only [toFullBlockMat_blockScale, toFullBlockMat_ofFullBlockMat] using hraw hrows
@@ -440,31 +442,23 @@ private theorem transport_source_growth_bound (Cs C B R : ℝ) (J : ℕ) (n : �
 
 /-- The complete printed determinant-drift estimate. The uniform errors use the
 mass-one Abel identity; the source term retains its linear scale factor. -/
-theorem exists_two_grid_drift_comparison (d : ℕ) (hd : 2 ≤ d)
-    (K₀ : ℝ) (hK₀ : 1 ≤ K₀) (γ : ℝ) (hγ : γ ∈ Set.Ico (0 : ℝ) 1) :
-    ∃ Csrc C : ℝ, 0 < Csrc ∧ 0 < C ∧
-      ∀ (P : Measure (CoeffSpace d)) [IsProbabilityMeasure P]
-        (E : BlockMat d) (Ψ : ℝ → ℝ) (K : ℝ) (S : CoeffSpace d → ℝ),
-        IsStationaryLaw P → CoarseEllipticityDagger P γ E Ψ K S →
-        ∀ jStar : ℕ, 2 * d ≤ 3 ^ jStar → ⌈Csrc * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ) →
-        ∀ m mPlus : Mat d, m.PosDef → mPlus.PosDef →
-          gridRatio (explicitRoundedGrid jStar m) (explicitRoundedGrid jStar mPlus) ≤ K₀ →
-        ∀ n : ℤ, (jStar : ℤ) ≤ n → ∀ L : ℕ, 1 ≤ L →
-          adaptedCell (explicitRoundedGrid jStar m) (n + 2 * (L : ℤ)) ∪
-            adaptedCell (explicitRoundedGrid jStar mPlus) (n + (L : ℤ)) ⊆ centeredCube d (2 *
-              (jStar : ℤ)) →
-        ∀ δ : ℝ, δ ∈ Set.Icc (0 : ℝ) (1 / 4) →
-          BlockMatLoewnerLE (blockScale (1 - δ) (adaptedMean P (explicitRoundedGrid jStar m) (n
-            + 2 * (L : ℤ))))
-            (adaptedMean P (explicitRoundedGrid jStar mPlus) (n + (L : ℤ))) →
-          BlockMatLoewnerLE (adaptedMean P (explicitRoundedGrid jStar mPlus) (n + (L : ℤ)))
-            (blockScale (1 + δ) (adaptedMean P (explicitRoundedGrid jStar m) (n + 2 * (L : ℤ)))) →
-          determinantDrift P γ (explicitRoundedGrid jStar mPlus) jStar (n + (L : ℤ)) ≤
-            C * (δ + K₀ * (3 : ℝ) ^ (-(L : ℝ)) + (3 : ℝ) ^ ((1 - γ) / 4 * (L : ℝ)) *
-              determinantDrift P γ (explicitRoundedGrid jStar m) jStar (n + 2 * (L : ℤ))) +
-            C * (1 + aspectRatio E * (Real.sqrt (‖m‖ * ‖m⁻¹‖) + Real.sqrt (‖mPlus‖ * ‖mPlus⁻¹‖))
-              ^ 2) *
-              (1 + (n : ℝ) + L - jStar) * (3 : ℝ) ^ (-((1 - γ) / 8) * ((n : ℝ) - jStar)) := by
+theorem exists_two_grid_drift_comparison (d : ℕ) (hd : 2 ≤ d) (K₀ : ℝ) (hK₀ : 1 ≤ K₀) (γ : ℝ) (hγ
+    : γ ∈ Set.Ico (0 : ℝ) 1) : ∃ Csrc C : ℝ, 0 < Csrc ∧ 0 < C ∧ ∀ (P : Measure (CoeffSpace d))
+    [IsProbabilityMeasure P] (E : BlockMat d) (Ψ : ℝ → ℝ) (K : ℝ) (S : CoeffSpace d → ℝ),
+    IsStationaryLaw P → CoarseEllipticityDagger P γ E Ψ K S → ∀ jStar : ℕ, 2 * d ≤ 3 ^ jStar →
+    ⌈Csrc * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ) → ∀ m mPlus : Mat d, m.PosDef → mPlus.PosDef →
+    gridRatio (explicitRoundedGrid jStar m) (explicitRoundedGrid jStar mPlus) ≤ K₀ → ∀ n : ℤ,
+    (jStar : ℤ) ≤ n → ∀ L : ℕ, 1 ≤ L → adaptedCell (explicitRoundedGrid jStar m) (n + 2 * (L : ℤ))
+    ∪ adaptedCell (explicitRoundedGrid jStar mPlus) (n + (L : ℤ)) ⊆ centeredCube d (2 * (jStar :
+    ℤ)) → ∀ δ : ℝ, δ ∈ Set.Icc (0 : ℝ) (1 / 4) → BlockMatLoewnerLE (blockScale (1 - δ)
+    (adaptedMean P (explicitRoundedGrid jStar m) (n + 2 * (L : ℤ)))) (adaptedMean P
+    (explicitRoundedGrid jStar mPlus) (n + (L : ℤ))) → BlockMatLoewnerLE (adaptedMean P
+    (explicitRoundedGrid jStar mPlus) (n + (L : ℤ))) (blockScale (1 + δ) (adaptedMean P
+    (explicitRoundedGrid jStar m) (n + 2 * (L : ℤ)))) → determinantDrift P γ (explicitRoundedGrid
+    jStar mPlus) jStar (n + (L : ℤ)) ≤ C * (δ + K₀ * (3 : ℝ) ^ (-(L : ℝ)) + (3 : ℝ) ^ ((1 - γ) / 4
+    * (L : ℝ)) * determinantDrift P γ (explicitRoundedGrid jStar m) jStar (n + 2 * (L : ℤ))) + C *
+    (1 + aspectRatio E * (Real.sqrt (‖m‖ * ‖m⁻¹‖) + Real.sqrt (‖mPlus‖ * ‖mPlus⁻¹‖)) ^ 2) * (1 +
+    (n : ℝ) + L - jStar) * (3 : ℝ) ^ (-((1 - γ) / 8) * ((n : ℝ) - jStar)) := by
   classical
   let : NeZero d := ⟨by omega⟩
   obtain ⟨CwSrc, Cw, hCwSrc, hCw, hwhitney⟩ := exists_transport_whitney_drift_comparison d hd γ
@@ -513,15 +507,13 @@ theorem exists_two_grid_drift_comparison (d : ℕ) (hd : 2 ≤ d)
     P γ E Ψ K S hstat hdag jStar hj mPlus hmPlus j
   have hf (r : ℤ) (hr : r ∈ Finset.Icc (jStar : ℤ) (s - 1)) : 0 ≤ f r :=
     transport_drift_trace_nonneg d hd P γ E Ψ K S hstat hdag jStar hj m hm r s
-      (Finset.mem_Icc.mp hr).1
-      (by have := (Finset.mem_Icc.mp hr).2; omega)
+      (Finset.mem_Icc.mp hr).1 (by have := (Finset.mem_Icc.mp hr).2; omega)
   have hDold : 0 ≤ Dold := bridge_determinantDrift_nonneg d hd P γ E Ψ K S hstat hdag jStar hj m
     hm s
   have hPi : 0 ≤ aspectRatio E := (one_le_aspectRatio_of_coarseEllipticityDagger hdag).trans'
     (by norm_num)
-  obtain ⟨hB, hBcross⟩ :=
-    transport_cross_eccentricity_bound (aspectRatio E) (Real.sqrt (‖m‖ * ‖m⁻¹‖))
-      (Real.sqrt (‖mPlus‖ * ‖mPlus⁻¹‖)) hPi (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  obtain ⟨hB, hBcross⟩ := transport_cross_eccentricity_bound (aspectRatio E) (Real.sqrt (‖m‖ *
+    ‖m⁻¹‖)) (Real.sqrt (‖mPlus‖ * ‖mPlus⁻¹‖)) hPi (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
   have hIold : 0 ≤ Iold := by
     dsimp only [Iold]
     exact mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg d))
@@ -560,18 +552,16 @@ theorem exists_two_grid_drift_comparison (d : ℕ) (hd : 2 ≤ d)
       · exact zero_le_one
       · exact three_rpow_nonneg _
     have ho : blockTrace (blockSub (normalizedBlock (adaptedMean P qPlus j) F)
-      (Book.Ch02.blockIdentity d)) ≤
-        old + Yold * src + Iold := by
+      (Book.Ch02.blockIdentity d)) ≤ old + Yold * src + Iold := by
       by_cases he : j < (jStar : ℤ) + L
       · have hsrc := hsource P E Ψ K S hstat hdag jStar hj hsN m mPlus hm hmPlus s j
           (by dsimp only [s]; omega) (Finset.mem_Icc.mp hj').1 hsW' (hjW j (by
             have := (Finset.mem_Icc.mp hj').2
             omega))
         have hb := transport_normalized_trace_scalar_bound (adaptedMean P qPlus j) F (hNew
-          j).posSemidef hF
-          (Cn * aspectRatio E * Real.sqrt (‖m‖ * ‖m⁻¹‖) * Real.sqrt (‖mPlus‖ * ‖mPlus⁻¹‖))
-          (mul_nonneg (mul_nonneg (mul_nonneg hCn.le hPi) (Real.sqrt_nonneg _))
-            (Real.sqrt_nonneg _)) hsrc
+          j).posSemidef hF (Cn * aspectRatio E * Real.sqrt (‖m‖ * ‖m⁻¹‖) * Real.sqrt (‖mPlus‖ *
+          ‖mPlus⁻¹‖)) (mul_nonneg (mul_nonneg (mul_nonneg hCn.le hPi) (Real.sqrt_nonneg _))
+          (Real.sqrt_nonneg _)) hsrc
         have hbc := mul_le_mul_of_nonneg_left hBcross (mul_nonneg (two_mul_natCast_nonneg d) hCn.le)
         dsimp only [old, src]; rw [ite_eq_left he, ite_eq_left he, mul_one, zero_add]
         have hbc' : (2 * (d : ℝ)) * Cn * B ≤ Yold := by
@@ -583,17 +573,14 @@ theorem exists_two_grid_drift_comparison (d : ℕ) (hd : 2 ≤ d)
             have := (Finset.mem_Icc.mp hj').2
             omega)) hsW'
         have ht := transport_drift_trace_comparison (fun r => adaptedMean P q r) (adaptedMean P
-          qPlus j) F
-          hOld (hNew j) hF (Finset.Icc (jStar : ℤ) (j - (L : ℤ) - 1)) (j - (L : ℤ))
-          (fun r => (3 : ℝ) ^ ((r : ℝ) - j)) (fun _ => three_rpow_nonneg _)
-          (Cw * K₀) (Cw * B * (3 : ℝ) ^ (-(1 - γ) * ((j : ℝ) - jStar)))
-          (mul_nonneg hCw.le (zero_le_one.trans hK₀)) (mul_nonneg (mul_nonneg hCw.le hB)
-            (three_rpow_nonneg _)) hlate
-        change _ ≤ f (j - (L : ℤ)) + (Cw * K₀) *
-          (∑ r ∈ Finset.Icc (jStar : ℤ) (j - (L : ℤ) - 1), (3 : ℝ) ^ ((r : ℝ) - j) * f r) +
-          (2 * (d : ℝ)) * (Cw * K₀) * (∑ r ∈ Finset.Icc (jStar : ℤ) (j - (L : ℤ) - 1), (3 : ℝ) ^
-            ((r : ℝ) - j)) +
-          (2 * (d : ℝ)) * (Cw * B * (3 : ℝ) ^ (-(1 - γ) * ((j : ℝ) - jStar))) at ht
+          qPlus j) F hOld (hNew j) hF (Finset.Icc (jStar : ℤ) (j - (L : ℤ) - 1)) (j - (L : ℤ))
+          (fun r => (3 : ℝ) ^ ((r : ℝ) - j)) (fun _ => three_rpow_nonneg _) (Cw * K₀) (Cw * B * (3
+          : ℝ) ^ (-(1 - γ) * ((j : ℝ) - jStar))) (mul_nonneg hCw.le (zero_le_one.trans hK₀))
+          (mul_nonneg (mul_nonneg hCw.le hB) (three_rpow_nonneg _)) hlate
+        change _ ≤ f (j - (L : ℤ)) + (Cw * K₀) * (∑ r ∈ Finset.Icc (jStar : ℤ) (j - (L : ℤ) - 1),
+          (3 : ℝ) ^ ((r : ℝ) - j) * f r) + (2 * (d : ℝ)) * (Cw * K₀) * (∑ r ∈ Finset.Icc (jStar :
+          ℤ) (j - (L : ℤ) - 1), (3 : ℝ) ^ ((r : ℝ) - j)) + (2 * (d : ℝ)) * (Cw * B * (3 : ℝ) ^
+          (-(1 - γ) * ((j : ℝ) - jStar))) at ht
         have hi := mul_le_mul_of_nonneg_left (transport_drift_identity_row (jStar : ℤ) j L)
           (mul_nonneg (two_mul_natCast_nonneg d) (mul_nonneg hCw.le (zero_le_one.trans hK₀)))
         have hcs : (2 * (d : ℝ)) * Cw * B ≤ Yold := by
@@ -624,8 +611,7 @@ theorem exists_two_grid_drift_comparison (d : ℕ) (hd : 2 ≤ d)
   have hsumOld := transport_abel_sum_bound a ha (jStar : ℤ) s (by dsimp only [s]; omega) f hf
     Dold hAbelOld.symm
   simp only [s, Int.cast_add, Int.cast_mul, Int.cast_ofNat, Int.cast_natCast] at hsumOld
-  have hsc : determinantDrift P γ qPlus jStar t ≤
-      (4 / 3 : ℝ) * grow * (1 + (Cw * K₀) * Gb) *
+  have hsc : determinantDrift P γ qPlus jStar t ≤ (4 / 3 : ℝ) * grow * (1 + (Cw * K₀) * Gb) *
         (∑ r ∈ Finset.Icc (jStar : ℤ) (s - 1), (3 : ℝ) ^ (-a * ((n : ℝ) + 2 * L - r - 1)) * f r) +
         (Cs * B) * ((n : ℝ) + L - jStar) * R + (Cd * δ + Ci * K₀ * (3 : ℝ) ^ (-(L : ℝ))) := by
     rw [hAbel]
@@ -639,29 +625,21 @@ theorem exists_two_grid_drift_comparison (d : ℕ) (hd : 2 ≤ d)
     le_rfl) le_rfl)
   have hgrowD : 0 ≤ grow * Dold := mul_nonneg (by dsimp only [grow]; exact three_rpow_nonneg _)
     hDold
-  have hsourceGrow : (Cs * B) * ((n : ℝ) + L - jStar) * R ≤
-      C * B * (1 + (n : ℝ) + L - jStar) * R :=
+  have hsourceGrow : (Cs * B) * ((n : ℝ) + L - jStar) * R ≤ C * B * (1 + (n : ℝ) + L - jStar) * R :=
     transport_source_growth_bound Cs C B R jStar n L hn hCs hCsC hB
-      (by dsimp only [R]; exact three_rpow_nonneg _)
-  have hfinal : determinantDrift P γ qPlus jStar t ≤
-      C * (δ + K₀ * (3 : ℝ) ^ (-(L : ℝ)) + grow * Dold) +
-        C * B * (1 + (n : ℝ) + L - jStar) * R := by
-    have hpaid : determinantDrift P γ qPlus jStar t ≤
-        Co * (grow * Dold) + (Cs * B) * ((n : ℝ) + L - jStar) * R +
-          (Cd * δ + Ci * (K₀ * (3 : ℝ) ^ (-(L : ℝ)))) := by
+    (by dsimp only [R]; exact three_rpow_nonneg _)
+  have hfinal : determinantDrift P γ qPlus jStar t ≤ C * (δ + K₀ * (3 : ℝ) ^ (-(L : ℝ)) + grow *
+      Dold) + C * B * (1 + (n : ℝ) + L - jStar) * R := by
+    have hpaid : determinantDrift P γ qPlus jStar t ≤ Co * (grow * Dold) + (Cs * B) * ((n : ℝ) + L
+        - jStar) * R + (Cd * δ + Ci * (K₀ * (3 : ℝ) ^ (-(L : ℝ)))) := by
       convert hpay using 1
       change (4 / 3 : ℝ) * (1 + (Cw * K₀) * Gb) * (1 / (1 - (3 : ℝ) ^ (-a))) * (grow * Dold) +
-          (Cs * B) * ((n : ℝ) + L - jStar) * R +
-          (Cd * δ + Ci * (K₀ * (3 : ℝ) ^ (-(L : ℝ)))) = _
+          (Cs * B) * ((n : ℝ) + L - jStar) * R + (Cd * δ + Ci * (K₀ * (3 : ℝ) ^ (-(L : ℝ)))) = _
       ring
     exact transport_drift_error_absorption _ C Co Cd Ci δ _ _ _ _ hpaid hCoC hCdC hCiC
       hgrowD hδ.1 (mul_nonneg (zero_le_one.trans hK₀) (three_rpow_nonneg _)) hsourceGrow
-  have heGrow : grow = (3 : ℝ) ^ ((1 - γ) / 4 * (L : ℝ)) := by
-    dsimp only [grow, a]
-    congr 1
-    ring
-  rw [heGrow] at hfinal
-  exact hfinal
+  have heGrow : grow = (3 : ℝ) ^ ((1 - γ) / 4 * (L : ℝ)) := by dsimp only [grow, a]; congr 1; ring
+  rwa [heGrow] at hfinal
 
 
 end

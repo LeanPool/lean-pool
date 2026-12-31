@@ -299,17 +299,17 @@ theorem level_antitone (Φ : FlagDecomposition p d f) : Antitone Φ.level :=
 
 @[simp]
 theorem reduced_level (Φ : FlagDecomposition p d f) (hp : Odd p)
-    (x : (Φ.reduced hp).flag.Node) : (Φ.reduced hp).level x = Φ.level x.1 := rfl
+    (x : (Φ.reduced hp).flag.Node) : (Φ.reduced hp).level x = Φ.level x.val := rfl
 
 @[simp]
 theorem PrunedWeights.rebuilt_level {Φ : FlagDecomposition p d f} (D : PrunedWeights Φ)
     (hp : Odd p) (x : (D.rebuilt hp).flag.Node) :
-    (D.rebuilt hp).level x = Φ.level x.1 := rfl
+    (D.rebuilt hp).level x = Φ.level x.val := rfl
 
 @[simp]
 theorem PrunedWeights.cleaned_level {Φ : FlagDecomposition p d f} (D : PrunedWeights Φ)
     (hp : Odd p) (x : (D.cleaned hp).flag.Node) :
-    (D.cleaned hp).level x = Φ.level x.1.1 := rfl
+    (D.cleaned hp).level x = Φ.level x.val.val := rfl
 
 namespace Rechart
 

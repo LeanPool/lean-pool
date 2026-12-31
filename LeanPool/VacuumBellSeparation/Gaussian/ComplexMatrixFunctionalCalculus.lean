@@ -27,7 +27,7 @@ noncomputable section
 namespace VacuumBellSeparation.Gaussian
 
 open Matrix
-open scoped MatrixOrder Matrix.Norms.L2Operator
+open scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 

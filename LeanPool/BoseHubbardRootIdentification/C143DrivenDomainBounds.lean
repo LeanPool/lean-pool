@@ -184,7 +184,7 @@ theorem squareWeight_bound (G : SimpleGraph (Option V)) (J U : ℝ) (hJ : 0 ≤ 
     simp only [sectorWeight, W, n.property]
   have hw : sectorRepr w m = blockOperator m G J U (sectorRepr (ψ : Hilbert V) m) +
       (γ : ℂ) • sectorRepr (ψ : Hilbert V) m := by
-    simp only [w, map_add, map_smul, lp.coeFn_add, Pi.add_apply, lp.coeFn_smul, Pi.smul_apply,
+    simp only [w, map_add, map_smul, FunLike.coe_add, Pi.add_apply, FunLike.coe_smul, Pi.smul_apply,
       occupationHamiltonian_sector_action]
   rw [hz]
   change _ ≤ ‖((c⁻¹ : ℝ) : ℂ) • sectorRepr w m‖

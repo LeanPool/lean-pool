@@ -35,7 +35,10 @@ noncomputable def topw (L : Fin (m + 1) → ℕ) (b : ℕ → ℚ) (a : Fin (m +
 
 /-- The minimum of `top` over the ordinary classes. -/
 noncomputable def tmin (hm : 1 ≤ m) (L : Fin (m + 1) → ℕ) (b : ℕ → ℚ) : ℚ :=
-  (Finset.univ.erase (0 : Fin (m + 1))).inf' ⟨⟨1, by omega⟩, by simp [Fin.ext_iff]⟩ (topw L b)
+  (Finset.univ.erase (0 : Fin (m + 1))).inf'
+    ⟨⟨1, Nat.lt_succ_iff.mpr hm⟩,
+      Finset.mem_erase.mpr
+        ⟨(Fin.ne_iff_vne _ _).mpr Nat.one_ne_zero, Finset.mem_univ _⟩⟩ (topw L b)
 
 lemma tmin_le (hm : 1 ≤ m) (L : Fin (m + 1) → ℕ) (b : ℕ → ℚ) {c : Fin (m + 1)} (hc : c ≠ 0) :
     tmin hm L b ≤ topw L b c :=

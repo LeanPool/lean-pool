@@ -169,7 +169,7 @@ theorem continuous_proj : Continuous proj := by
 theorem not_stronglyConnectedSpace : ¬ StronglyConnectedSpace KhalimskySequenceInterval := by
   intro h
   let f : C(KhalimskySequenceInterval, ℝ) :=
-    ⟨fun x ↦ (proj x : ℝ), continuous_subtype_val.comp continuous_proj⟩
+    ⟨fun x ↦ (proj x : ℝ), continuous_subtypeVal.comp continuous_proj⟩
   have heq := h.apply_eq_apply f (top 0) (top 1)
   change ((0 : unitInterval) : ℝ) = ((1 : unitInterval) : ℝ) at heq
   norm_num at heq

@@ -20,7 +20,7 @@ open NFChoice.Foundation
 /-- Read a bounded valuation at a `Fin` index. -/
 @[expose]
 def lookup {S : Type _} {n : Nat} (xs : DVec S n) (i : Fin n) : S :=
-  xs.nth i.1 i.2
+  xs.nth i.val i.isLt
 
 @[simp]
 theorem lookup_cons_zero {S : Type _} {n : Nat} (a : S) (xs : DVec S n) :

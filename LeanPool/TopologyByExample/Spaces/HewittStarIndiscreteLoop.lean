@@ -446,7 +446,7 @@ theorem not_completelyRegularSpace : ¬CompletelyRegularSpace HewittStarIndiscre
   have hnot : of blownPt ∉ ({of anchorPt} : Set HewittStarIndiscreteLoop) := fun h ↦
     blownPt_ne_anchorPt (of_injective h)
   obtain ⟨f, hf_cont, hf0, hf1⟩ := hCR.completely_regular (of blownPt) {of anchorPt} hcl hnot
-  let g : C(HewittStarIndiscreteLoop, ℝ) := ⟨fun z ↦ (f z : ℝ), continuous_subtype_val.comp hf_cont⟩
+  let g : C(HewittStarIndiscreteLoop, ℝ) := ⟨fun z ↦ (f z : ℝ), continuous_subtypeVal.comp hf_cont⟩
   have heq := stronglyConnectedSpace.apply_eq_apply g (of blownPt) (of anchorPt)
   change (f (of blownPt) : ℝ) = (f (of anchorPt) : ℝ) at heq
   rw [hf0, hf1 rfl] at heq
@@ -510,7 +510,7 @@ theorem arcConnectedSpace : ArcConnectedSpace HewittStarIndiscreteLoop := by
     have hcont : Continuous loopFun := by
       rw [continuous_induced_rng, hproj_loop]
       exact continuous_base.comp (Circle.exp.continuous.comp
-        (continuous_const.mul continuous_subtype_val))
+        (continuous_const.mul continuous_subtypeVal))
     let p : Path (of blownPt) twin :=
       { toFun := loopFun
         continuous_toFun := hcont
@@ -843,7 +843,7 @@ private def rightSemi : Set Circle :=
   {z | 0 < (z : ℂ).re}
 
 private theorem isOpen_rightSemi : IsOpen rightSemi :=
-  isOpen_lt continuous_const (Complex.continuous_re.comp continuous_subtype_val)
+  isOpen_lt continuous_const (Complex.continuous_re.comp continuous_subtypeVal)
 
 private theorem eq_of_re_pos_of_im_eq {z w : Circle} (hz : 0 < (z : ℂ).re) (hw : 0 < (w : ℂ).re)
     (him : (z : ℂ).im = (w : ℂ).im) : z = w := by
@@ -887,11 +887,11 @@ private theorem exists_cut_point_of_cross {γH : unitInterval → BaseSpace}
   let L : Set Circle := {z ∈ rightSemi | (z : ℂ).im < s}
   let R : Set Circle := {z ∈ rightSemi | s < (z : ℂ).im}
   have hL_open : IsOpen L :=
-    isOpen_rightSemi.inter (isOpen_lt (Complex.continuous_im.comp continuous_subtype_val)
+    isOpen_rightSemi.inter (isOpen_lt (Complex.continuous_im.comp continuous_subtypeVal)
       continuous_const)
   have hR_open : IsOpen R :=
     isOpen_rightSemi.inter (isOpen_lt continuous_const
-      (Complex.continuous_im.comp continuous_subtype_val))
+      (Complex.continuous_im.comp continuous_subtypeVal))
   let O_L : Set BaseSpace := starTailGrow L
   let O_R : Set BaseSpace := starTailGrow R
   let O_C : Set BaseSpace := starTailGrow {p_s} \ {base starAttach p_s}
@@ -969,7 +969,7 @@ theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace HewittStarIndi
   have hγ0 : γ 0 = of blownPt := congrArg Subtype.val γV.source
   have hγ1 : γ 1 = twin := congrArg Subtype.val γV.target
   let γH : unitInterval → BaseSpace := proj ∘ γ
-  have hγH_cont : Continuous γH := continuous_proj.comp (continuous_subtype_val.comp γV.continuous)
+  have hγH_cont : Continuous γH := continuous_proj.comp (continuous_subtypeVal.comp γV.continuous)
   have hγH_W₀ : ∀ t, γH t ∈ W₀ := fun t ↦ hVW₀ (γV t).property
   let r : unitInterval → Circle := fun t ↦ (mem_starTailGrow_iff.mp (hγH_W₀ t)).choose
   have hr_U₀ : ∀ t, r t ∈ rightSemi := fun t ↦ (mem_starTailGrow_iff.mp (hγH_W₀ t)).choose_spec.1

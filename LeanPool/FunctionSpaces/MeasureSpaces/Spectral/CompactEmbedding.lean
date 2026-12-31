@@ -373,7 +373,7 @@ theorem finite_setOf_le_singularValue {ε : ℝ} (hε : 0 < ε) :
   rw [Function.comp_apply, Function.comp_apply, dist_eq_norm] at h1
   have hne : (e (φ (N + 1)) : J.index) ≠ e (φ N) := fun h =>
     Nat.succ_ne_self N (hφ.injective (e.injective (Subtype.ext h)))
-  exact absurd ((e (φ (N + 1))).2.trans (J.singularValue_le_norm_sub hne)) (not_le.2 h1)
+  exact absurd ((e (φ (N + 1))).property.trans (J.singularValue_le_norm_sub hne)) (not_le.2 h1)
 
 /-! ### The spectral scheme of the embedding -/
 
@@ -436,7 +436,7 @@ theorem norm_sub_truncate_le {n : ℕ} (hn : 1 ≤ n) (u : V) :
         refine lp.norm_mono (by norm_num) fun i => ?_
         have h := J.spectralScheme.repr_sub_truncate n (J.toCLM u) i
         rw [spectralScheme_basis, spectralScheme_level] at h
-        rw [h, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]
+        rw [h, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
         split_ifs with hi
         · simp only [norm_zero]; positivity
         · rw [repr_apply, norm_mul, norm_mul, Complex.norm_real, Complex.norm_real,
@@ -477,7 +477,7 @@ theorem liftBound :
   calc ‖J.singularBasis.repr u‖ ≤ ‖((n : ℝ) : ℂ) • J.eigenBasis.repr a‖ := by
         refine lp.norm_mono (by norm_num) fun i => ?_
         change ‖J.singularBasis.repr u i‖ ≤ ‖(((n : ℝ) : ℂ) • J.eigenBasis.repr a) i‖
-        rw [J.repr_singularBasis_eq hu, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul,
+        rw [J.repr_singularBasis_eq hu, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul,
           norm_mul ((n : ℝ) : ℂ), Complex.norm_real, Real.norm_eq_abs,
           abs_of_nonneg (Nat.cast_nonneg n)]
         exact hle i

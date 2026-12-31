@@ -110,12 +110,12 @@ variable {X E F : Type} [TopologicalSpace X] [Space X]
 
 /--
 Smul right sobolev defined by
-`HilbertSections.map₂ (fun _ => ContinuousLinearMap.smulRightL ℝ E F)`.
+`HilbertSections.map₂ (fun _ => ContinuousLinearMap.smulRightL ℝ ℝ ℝ E F)`.
 -/
 @[expose] def smulRightSobolev :
     (V.hom (1 : VectorBundle X ℝ)).SobolevSections m →L[ℝ] W.SobolevSections m →L[ℝ] (V.hom
       W).SobolevSections m :=
-  HilbertSections.map₂ (fun _ => ContinuousLinearMap.smulRightL ℝ E F)
+  HilbertSections.map₂ (fun _ => ContinuousLinearMap.smulRightL ℝ ℝ ℝ E F)
 
 /--
 Apply sobolev defined by

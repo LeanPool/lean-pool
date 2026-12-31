@@ -27,12 +27,12 @@ Lemma `lem:separation` (`separationGap`, `separationNbhd`), and the boundary cha
 `δ₁ := min{δ₀, 1, dist(⋃ᵢ Kⁱ, ∂Ω)}` in the Dirichlet problem. There exist finitely many sets
 `O_1, …, O_{B₀} ⊂ 𝓜` and functions `η_1, …, η_{B₀} ∈ C_c^∞(ℝⁿ)`, `η_β ≥ 0`, with the following
 properties. (a) Each `O_β` is either an interior patch, that is, an open ball such that
-`closure O_β ⊂ Ω`, or, in the Neumann problem only, a boundary patch `O_β = B ∩ Ω̄`, where `B` is an
+`closure O_β ⊂ Ω`, or, in the Neumann problem only, a boundary patch `O_β = B ∩ Ω‾`, where `B` is an
 open ball centered on `∂Ω` such that `closure B ⊂ 𝒰_a` for some boundary chart `(𝒰_a, Ψ_a)`. In
 both cases `supp η_β` is contained in the corresponding ball. (b) Each `O_β` is either contained in
 `𝒩ⁱ` for exactly one `i` (a patch of type `i`), or it is disjoint from
 `{x : dist(x, ⋃ᵢ Kⁱ) ≤ δ₁/6}` (a source-free patch). (c) In the Neumann problem `∑_β η_β = 1` on
-`Ω̄`. In the Dirichlet problem `∑_β η_β ≤ 1` on `ℝⁿ` and `∑_β η_β = 1` on
+`Ω‾`. In the Dirichlet problem `∑_β η_β ≤ 1` on `ℝⁿ` and `∑_β η_β = 1` on
 `Ω₂ := {x ∈ Ω : dist(x, ∂Ω) ≥ δ₁/2}`."
 
 * The lemma uses only the pieces `Kⁱ` (compact, pairwise disjoint, in `𝓜 = P.carrier Ω`) and the
@@ -69,7 +69,7 @@ private theorem dirichlet_piece_frontier_gap_pos {n : ℕ}
     exact hxy.elim
   · have hcont : Continuous fun z : ↥(Problem.dirichlet.carrier Ω) × (Fin n → ℝ) =>
         len ((z.1 : Fin n → ℝ) - z.2) :=
-      continuous_len.comp ((continuous_subtype_val.comp continuous_fst).sub continuous_snd)
+      continuous_len.comp ((continuous_subtypeVal.comp continuous_fst).sub continuous_snd)
     obtain ⟨z, hz, hmin⟩ := (hK.prod hF).exists_isMinOn hne hcont.continuousOn
     have hzpos : 0 < len ((z.1 : Fin n → ℝ) - z.2) := by
       refine lt_of_le_of_ne (len_nonneg _) fun hzero => ?_

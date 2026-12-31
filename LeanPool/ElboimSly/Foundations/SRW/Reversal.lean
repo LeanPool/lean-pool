@@ -102,7 +102,7 @@ theorem range_revPath_can (ν : Measure (Dir d × ℝ)) {T : ℝ≥0}
       · simp only [revPath, ite_eq_left hT0, tsub_zero, hc, sub_sub_cancel]
       · simp only [revPath, lt_irrefl, ite_false, sub_self]
         simp [can, walk_zero]
-    · obtain ⟨δ, hδ, hconst⟩ := exists_const_right (ν := ν) (s : ℝ) s.2
+    · obtain ⟨δ, hδ, hconst⟩ := exists_const_right (ν := ν) (s : ℝ) s.val_nonneg
       set r : ℝ≥0 := min (s + δ.toNNReal) T with hr
       have hsr : s < r := lt_min (lt_add_of_pos_right s (Real.toNNReal_pos.2 hδ)) hlt
       have hrT : r ≤ T := min_le_right _ _

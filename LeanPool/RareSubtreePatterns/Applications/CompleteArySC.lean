@@ -458,7 +458,7 @@ theorem pair_declumped_completeTree_le (hc : IsCritical μ) (hne : μ 1 ≠ 1) (
   have h := lem_cut_graft_real μ ℓ E (I := Unit) (fun _ => Set.univ)
     (fun _ => by rw [bienayme_univ hc hne]; exact one_pos)
     {A | A.pos = ℓ ∧ ∀ S, A.graft S ∈ E} (fun A hA => mem_cutFamily_iff.2 hA.1) (fun _ => ())
-    (fun A S _ => A.2.2 S) (fun T h1 h2 h3 => ⟨⟨cut_pos (by omega), fun S => by
+    (fun A S _ => A.property.2 S) (fun T h1 h2 h3 => ⟨⟨cut_pos (by omega), fun S => by
       rw [graft_cut_eq_replaceAt (by omega)]
       exact declumpedMark_replaceAt S h2 hℓ (by omega) fun t q ht hq heq =>
         embeds_completeTree_replaceAt k ht hq (by rw [heq]; exact h3.1) S⟩, trivial⟩)

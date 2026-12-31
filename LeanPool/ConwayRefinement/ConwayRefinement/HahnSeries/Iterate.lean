@@ -137,7 +137,7 @@ theorem cardSupp_iterateRingEquiv_lt_of_isRegular {κ : Cardinal.{u}}
     (hcoeff : ∀ g, (x.coeff g).cardSupp < κ) :
     (iterateRingEquiv x).cardSupp < κ := by
   let t : ↥x.support → Set (Λ ×ₗ Λ') := fun g ↦
-    (fun g' ↦ toLex (g.1, g')) '' (x.coeff g.1).support
+    (fun g' ↦ toLex (g.val, g')) '' (x.coeff g.val).support
   have hsupport : (iterateRingEquiv x).support = ⋃ g, t g := by
     ext p
     constructor
@@ -159,12 +159,12 @@ theorem cardSupp_iterateRingEquiv_lt_of_isRegular {κ : Cardinal.{u}}
   rw [cardSupp, hsupport]
   apply (Cardinal.card_iUnion_lt_iff_forall_of_isRegular hκ houter).mpr
   intro g
-  let f : Λ' → (Λ ×ₗ Λ') := fun g' ↦ toLex (g.1, g')
+  let f : Λ' → (Λ ×ₗ Λ') := fun g' ↦ toLex (g.val, g')
   have hf : Function.Injective f := by
     intro a b h
     exact congrArg (fun p : Λ ×ₗ Λ' ↦ (ofLex p).2) h
-  rw [show t g = f '' (x.coeff g.1).support from rfl, Cardinal.mk_image_eq hf]
-  exact hcoeff g.1
+  rw [show t g = f '' (x.coeff g.val).support from rfl, Cardinal.mk_image_eq hf]
+  exact hcoeff g.val
 
 end Cardinal
 

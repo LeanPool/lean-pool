@@ -32,25 +32,25 @@ private theorem hunit :
         ∀ (C : BandCircle), ∀ (g : IntegerLatticeFunction), (∀ v ∈ TilingLattice C, ∃ (a :
             GaussianInt), (CircleMatrix C).mulVec ![(↑v.re : ℝ), (↑v.im : ℝ)] = ![(↑a.re : ℝ),
             (↑a.im : ℝ)] ∧ ∀ (x : GaussianInt), g (x + v) = g x + x.re * a.re + x.im * a.im + g
-            v) → ((C.1.1.1 = (1 : ℤ)) → (∀ y, FourNeighborLaplacian g y = 1)) ) := by
+            v) → ((C.val.val.1 = (1 : ℤ)) → (∀ y, FourNeighborLaplacian g y = 1)) ) := by
   classical
   intro C g hcocycle hc
   obtain ⟨z, hz⟩ := CurvatureOneBandCircleClassification C hc
   have hlattice : TilingLattice C = ⊤ := by simp [TilingLattice, hc]
   have hmatrix : CircleMatrix C =
-      let c : ℝ := C.1.1.1
-      let x : ℝ := C.1.1.2.re
-      let y : ℝ := C.1.1.2.im
+      let c : ℝ := C.val.val.1
+      let x : ℝ := C.val.val.2.re
+      let y : ℝ := C.val.val.2.im
       (2 * c)⁻¹ • ![![1 + x, y], ![y, 1 - x]] := by
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [CircleMatrix, BandCircleEuclideanData]
     all_goals field_simp
   have hcoord := congrArg Prod.snd hz
-  have hcoordR : (C.1.1.2.re : ℝ) = 1 + 2 * (z.re : ℝ) := by
+  have hcoordR : (C.val.val.2.re : ℝ) = 1 + 2 * (z.re : ℝ) := by
     rw [hcoord]
     exact_mod_cast (show (1 + 2 * z).re = 1 + 2 * z.re by simp)
-  have hcoordI : (C.1.1.2.im : ℝ) = 2 * (z.im : ℝ) := by
+  have hcoordI : (C.val.val.2.im : ℝ) = 2 * (z.im : ℝ) := by
     rw [hcoord]
     exact_mod_cast (show (1 + 2 * z).im = 2 * z.im by simp)
   obtain ⟨_, _, hshift0⟩ := hcocycle 0 (by rw [hlattice]; simp)
@@ -156,7 +156,8 @@ private theorem hproper :
       classical
       exact
         ∀ (C : BandCircle), ∀ (q : Fin (4 : ℕ) → CircleCoordinates), (SemiProperQuadruple q) →
-            ((q (0 : Fin (4 : ℕ)) = C.1.1) → ((∀ (j : Fin (3 : ℕ)), (q j.succ).1 < C.1.1.1) →
+            ((q (0 : Fin (4 : ℕ)) = C.val.val) → ((∀ (j : Fin (3 : ℕ)), (q
+              j.succ).1 < C.val.val.1) →
             (ProperBandQuadruple q))) ) := by
   classical
   intro C q hsemi hqC hless
@@ -842,7 +843,7 @@ private theorem hcurvature :
     (by
       classical
       exact
-        ∀ (C : BandCircle), (¬C.1.1.1 = (1 : ℤ)) → (
+        ∀ (C : BandCircle), (¬C.val.val.1 = (1 : ℤ)) → (
         (∀
             (a0 : ↥(TilingLattice C)), ∀ (a1 : ↥(TilingLattice C)), ∀ (a2 : ↥(TilingLattice C)),
             ∀ (a3 : ↥(TilingLattice C)),
@@ -852,10 +853,10 @@ private theorem hcurvature :
         let col : Fin 4 → Fin 3 := fun i =>
           if owner i = owner m then 0 else if owner i = owner w then 1 else 2;
         ∀ (e : Fin (4 : ℕ)), (col e = (0 : Fin (3 : ℕ)) ∧ col (next e) = (1 : Fin (3 : ℕ)) ∨ col
-            e = (1 : Fin (3 : ℕ)) ∧ col (next e) = (0 : Fin (3 : ℕ))) → (1 < C.1.1.1))) ) := by
+            e = (1 : Fin (3 : ℕ)) ∧ col (next e) = (0 : Fin (3 : ℕ))) → (1 < C.val.val.1))) ) := by
   classical
   intro C hc a0 a1 a2 a3 owner m w next col e hecolor
-  have hpos : 0 < C.1.1.1 := C.2
+  have hpos : 0 < C.val.val.1 := C.property
   omega
 
 private theorem translateExtends :
@@ -1253,7 +1254,8 @@ private theorem hadjOdo :
       classical
       exact
         ∀ (C : BandCircle), ∀ (T : ProtoTile), ∀ (h : PartialOdometer), ∀ (q : Fin (4 : ℕ) →
-            CircleCoordinates), (q (0 : Fin (4 : ℕ)) = C.1.1) → ((ProperBandQuadruple q) → (∀ (a0
+            CircleCoordinates), (q (0 : Fin (4 : ℕ)) = C.val.val) → ((ProperBandQuadruple q)
+              → (∀ (a0
             : ↥(TilingLattice C)), ∀ (a1 : ↥(TilingLattice C)), ∀ (a2 : ↥(TilingLattice C)), ∀
             (a3 : ↥(TilingLattice C)),
         let owner : Fin 4 → TilingLattice C := ![a0, a1, a2, a3]
@@ -1266,7 +1268,8 @@ private theorem hadjOdo :
         ∀ (au : GaussianInt), ∀ (au' : GaussianInt),
         let huOdo : PartialOdometer := PartialOdometerAffineTranslate h u au 0
         let hu'Odo : PartialOdometer := PartialOdometerAffineTranslate h u' au' 0
-        (TileOdometer C.1.1 (TileTranslation T u) huOdo) → ((TileOdometer C.1.1 (TileTranslation
+        (TileOdometer C.val.val (TileTranslation T u) huOdo) → ((TileOdometer
+          C.val.val (TileTranslation
             T u') hu'Odo) → ((TileCentroid (TileTranslation T u') - TileCentroid (TileTranslation
             T u) = GaussianRealPoint (u' - u)) → (((u' - u = BandVectors.1 (q j.succ) (q 0)) →
             (au' - au = BandVectors.2 (q j.succ) (q 0))) → (((u' - u = -BandVectors.1 (q j.succ)
@@ -1350,7 +1353,7 @@ end WebLaplacianGeometry
 
 theorem PeriodicBoundaryWebLaplacian (C : BandCircle)
     (T : ProtoTile) (h : PartialOdometer) (g : IntegerLatticeFunction)
-    (hT : BandPrototile C.1.1 T) (hodo : TileOdometer C.1.1 T h)
+    (hT : BandPrototile C.val.val T) (hodo : TileOdometer C.val.val T h)
     (hext : GlobalOdometerExtends g h)
     (hcocycle : ∀ v, v ∈ TilingLattice C → ∃ a : GaussianInt,
       Matrix.mulVec (CircleMatrix C) ![(v.re : ℝ), (v.im : ℝ)] =
@@ -1363,7 +1366,7 @@ theorem PeriodicBoundaryWebLaplacian (C : BandCircle)
   classical
   intro x
   rintro ⟨v, hv, hx⟩
-  by_cases hc : C.1.1.1 = 1
+  by_cases hc : C.val.val.1 = 1
   · have hunit := WebLaplacianGeometry.hunit C g hcocycle hc
     exact hunit x
   · obtain ⟨q, hsemi, hqC, hless, _⟩ := Or.resolve_left (BandGenealogy C) hc
@@ -1427,7 +1430,7 @@ theorem PeriodicBoundaryWebLaplacian (C : BandCircle)
     obtain ⟨j, hsign⟩ := hdisplacement
     have slope_for := WebLaplacianGeometry.slope_for w
     have hcurvature := WebLaplacianGeometry.hcurvature C hc a0 a1 a2 a3 m w e hecolor
-    obtain ⟨p, hp⟩ := slope_for C.1.1 T h hodo hcurvature
+    obtain ⟨p, hp⟩ := slope_for C.val.val T h hodo hcurvature
     let u : GaussianInt := owner m
     let u' : GaussianInt := owner w
     have hu_mem : u ∈ TilingLattice C := (owner m).property
@@ -1436,12 +1439,12 @@ theorem PeriodicBoundaryWebLaplacian (C : BandCircle)
     obtain ⟨au', hAu', hshiftu'⟩ := hcocycle u' hu'_mem
     let huOdo : PartialOdometer := PartialOdometerAffineTranslate h u au 0
     let hu'Odo : PartialOdometer := PartialOdometerAffineTranslate h u' au' 0
-    have htransOdo : TileOdometer C.1.1 (TileTranslation T u) huOdo :=
-      TileOdometerAffineTranslation C.1.1 T h u au 0 hodo
-    have htrans'Odo : TileOdometer C.1.1 (TileTranslation T u') hu'Odo :=
-      TileOdometerAffineTranslation C.1.1 T h u' au' 0 hodo
+    have htransOdo : TileOdometer C.val.val (TileTranslation T u) huOdo :=
+      TileOdometerAffineTranslation C.val.val T h u au 0 hodo
+    have htrans'Odo : TileOdometer C.val.val (TileTranslation T u') hu'Odo :=
+      TileOdometerAffineTranslation C.val.val T h u' au' 0 hodo
     have hdom : (h.domain : Set GaussianInt) = FootprintVertices T :=
-      PositiveCurvatureTileOdometerDomain C.1.1 T h (by omega) hodo
+      PositiveCurvatureTileOdometerDomain C.val.val T h (by omega) hodo
     have hdomu : (huOdo.domain : Set GaussianInt) =
         FootprintVertices (TileTranslation T u) :=
       (PartialOdometerAffineTranslateFormulas h u au 0).2.2.2.2.1 T hdom

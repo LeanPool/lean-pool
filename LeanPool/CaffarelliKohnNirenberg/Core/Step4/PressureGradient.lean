@@ -134,7 +134,7 @@ theorem pressure_gradient_two_scale_decay
 theorem pressure_gradient_morrey_bound
     {κ : ℝ} {g : ParabolicPoint → ℝ} {C : ℝ≥0∞}
     (hcell : ∀ z : ParabolicPoint, ∀ r : {r : ℝ // 0 < r},
-      morreyCell (6 / 5 : ℝ) κ g z r.1 ≤ C) :
+      morreyCell (6 / 5 : ℝ) κ g z r.val ≤ C) :
     morreyNorm (6 / 5 : ℝ) κ g ≤ C := by
   exact morreyNorm_le_of_cell_bound hcell
 

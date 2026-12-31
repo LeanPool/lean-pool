@@ -54,7 +54,7 @@ private theorem apTight_shape_mul (c : ApertureChart) (μ : PtNorm 1) {r : ℝ} 
     congr 1
     · ring
     · linear_combination c.width μ * hmul
-  have he := map_smul_eq_mul μ.1 r (pt2 c.length (c.slope * c.length + c.width μ * (y / r)))
+  have he := map_smul_eq_mul μ.val r (pt2 c.length (c.slope * c.length + c.width μ * (y / r)))
   rw [hpt, Real.norm_eq_abs, abs_of_pos hr] at he
   rw [he, show r * (c.length * slopeCost μ c.slope + c.secant μ * c.width μ * (y / r)) =
       c.length * r * slopeCost μ c.slope + c.secant μ * c.width μ * y by
@@ -693,10 +693,10 @@ private theorem apTight_far_of_bounds (F : Measure ℝ≥0) [IsProbabilityMeasur
   obtain ⟨d, hd, hdev⟩ := sc_tight_loc_concentration_scale hC (half_pos hκ)
   let e₀ := min (κ / 4) (1 / 2)
   have he₀ : 0 < e₀ := lt_min (by positivity) (by norm_num)
-  let U := μ.1 (pt2 0 1)
+  let U := μ.val (pt2 0 1)
   have hU : 0 ≤ U := apply_nonneg _ _
   let M := slopeCost μ 0 + 4 * U + 2
-  have hM : 1 ≤ M := by dsimp only [M, slopeCost]; linarith only [apply_nonneg μ.1 (pt2 1 0 : Pt
+  have hM : 1 ≤ M := by dsimp only [M, slopeCost]; linarith only [apply_nonneg μ.val (pt2 1 0 : Pt
     1), hU]
   obtain ⟨J, hJ⟩ := exists_nat_ge (16 * (4 * M + 2 * H) + 16 * H)
   let p (m : ℕ) := 1 / (m : ℝ) ^ (2 : ℝ)
@@ -709,8 +709,7 @@ private theorem apTight_far_of_bounds (F : Measure ℝ≥0) [IsProbabilityMeasur
   let t := c.slope
   let w := c.width μ
   have hw : 0 < w := c.width_pos μ
-  have hu₀ : 0 < c.widthSlope μ :=
-    (symWidth_spec μ _ (div_pos c.Q_pos c.length_pos)).1
+  have hu₀ : 0 < c.widthSlope μ := (symWidth_spec μ _ (div_pos c.Q_pos c.length_pos)).1
   have hsec : |c.secant μ| ≤ U :=
     (hb t (c.widthSlope μ) ht hu₀ (hu.trans (min_le_right _ _))).trans (by linarith only [hκ'])
   have htCost : slopeCost μ t ≤ slopeCost μ 0 + 2 * U := by
@@ -721,8 +720,7 @@ private theorem apTight_far_of_bounds (F : Measure ℝ≥0) [IsProbabilityMeasur
   let A (x y : Vertex 1) := 0 ≤ x.1 ∧ x.1 ≤ y.1 ∧ (y.1 : ℝ) ≤ H * c.length ∧ ¬apTightNear c x y
   let bad (x y : Vertex 1) := {ω : Config 1 |
     c.reduced μ (c.secant μ) x y (passageTime ω x y : ℝ) <
-      |(c.coords μ y).2 - (c.coords μ x).2| -
-        (|(c.coords μ x).2| + |(c.coords μ y).2|) / 4 - L}
+      |(c.coords μ y).2 - (c.coords μ x).2| - (|(c.coords μ x).2| + |(c.coords μ y).2|) / 4 - L}
   have hwit {x y : Vertex 1} (hxy : A x y) {ω : Config 1} (hbad : ω ∈ bad x y) :
       let s := m x y
       let R := (J : ℝ) * (s : ℝ) ^ 2
@@ -763,17 +761,14 @@ private theorem apTight_far_of_bounds (F : Measure ℝ≥0) [IsProbabilityMeasur
       rw [mul_sub, mul_div_cancel₀ _ hw.ne', mul_div_cancel₀ _ hw.ne']
       dsimp only [a, b]
       ring
-    have hWabs : w * |Y - X| = V := by
-      rw [← abs_of_pos hw, ← abs_mul, hW]
+    have hWabs : w * |Y - X| = V := by rw [← abs_of_pos hw, ← abs_mul, hW]
     have hmul {k : ℝ} (hk : e₀ ≤ k) : c.Q * |Y - X| ≤ k * V := by
       have hh := mul_le_mul_of_nonneg_right ((div_le_iff₀ hw).mp (hqw.trans hk)) (abs_nonneg (Y -
         X))
       rwa [mul_assoc, hWabs] at hh
-    have hsmall₁ : c.Q * |Y - X| ≤ D :=
-      (hmul (min_le_right _ _)).trans (by linarith only [hVD])
-    have hsmall₂ : c.Q * |Y - X| ≤ κ / 2 * D :=
-      (hmul (min_le_left _ _)).trans (by nlinarith only [mul_le_mul_of_nonneg_left hVD (show 0 ≤
-        κ / 4 by positivity)])
+    have hsmall₁ : c.Q * |Y - X| ≤ D := (hmul (min_le_right _ _)).trans (by linarith only [hVD])
+    have hsmall₂ : c.Q * |Y - X| ≤ κ / 2 * D := (hmul (min_le_left _ _)).trans
+      (by nlinarith only [mul_le_mul_of_nonneg_left hVD (show 0 ≤ κ / 4 by positivity)])
     change (↑(passageTime ω x y) - c.linear μ (c.secant μ) x y) / c.Q <
       |Y - X| - (|X| + |Y|) / 4 - L at hbad
     have hd' := (div_lt_iff₀ c.Q_pos).mp hbad
@@ -870,8 +865,7 @@ private theorem apTight_far_of_bounds (F : Measure ℝ≥0) [IsProbabilityMeasur
         exact h ⟨u, hu, ω, he⟩
       rw [hEmpty, measure_empty]
       exact zero_le
-  refine (measure_mono hsub).trans ((measure_iUnion_le _).trans ((tsum_le_tsum
-    hsum).trans_eq ?_))
+  refine (measure_mono hsub).trans ((measure_iUnion_le _).trans ((tsum_le_tsum hsum).trans_eq ?_))
   have hC₀ : 0 ≤ K₀ / (1 + L) ^ 2 := by dsimp [K₀]; positivity
   rw [← ENNReal.ofReal_tsum_of_nonneg (fun s => mul_nonneg hC₀ (hp s)) (hps.mul_left _),
     hps.tsum_mul_left]

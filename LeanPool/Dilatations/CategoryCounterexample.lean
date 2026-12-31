@@ -8,6 +8,8 @@ module
 public import LeanPool.Dilatations.Centers
 public import Mathlib.CategoryTheory.SingleObj
 
+import all Mathlib.CategoryTheory.Localization.Construction
+
 /-!
 # A category extension that is not a dilatation
 
@@ -418,7 +420,7 @@ lemma exists_C_mor_of_good {Z : Center Obj} (hGood : GoodCenter Z) :
     ∀ {X Y : GeneratedCategory Z} (f : X ⟶ Y),
       ∃ c : (objEquiv (CenterMorphismProperty Z)).symm X ⟶
           (objEquiv (CenterMorphismProperty Z)).symm Y,
-        (GeneratedToDila Z).map f = (CatToDila Z).map c := by
+        (GeneratedToDila Z).map f = cast (by rfl) ((CatToDila Z).map c) := by
   apply GeneratedCategory_morphism_induction Z
     (P := fun {X Y} f => ∃ c : (objEquiv (CenterMorphismProperty Z)).symm X ⟶
         (objEquiv (CenterMorphismProperty Z)).symm Y,
@@ -440,8 +442,8 @@ lemma exists_C_mor_of_good {Z : Center Obj} (hGood : GoodCenter Z) :
     | fraction h =>
         obtain ⟨p, heq⟩ := h
         cases heq
-        obtain ⟨q, hq⟩ := hGood p.1 p.2.1 p.2.2.1 p.2.2.2
-        exact ⟨q, fractionInDilatation_eq_of_factors Z p.1 p.2.1 q p.2.2.1 p.2.2.2 hq⟩
+        obtain ⟨q, hq⟩ := hGood p.1 p.2.1 p.2.2.val p.2.2.property
+        exact ⟨q, fractionInDilatation_eq_of_factors Z p.1 p.2.1 q p.2.2.val p.2.2.property hq⟩
 
 /-- **Case (ii).** Under `GoodCenter Z`, `CatToDila Z` is "full onto its generators": every
 morphism `(CatToDila Z).obj P ⟶ (CatToDila Z).obj Q` is `Θ` of an actual morphism of `Obj`. -/

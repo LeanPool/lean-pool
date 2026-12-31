@@ -85,7 +85,7 @@ theorem tubes_edge_short_layer {w R : ℝ} {j : ℕ} {g : ℤ} (hL : 1 ≤ L)
     ring
   obtain ⟨e, heG⟩ := e
   induction e using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     have hu := he.2 u (Sym2.mem_mk_left _ _)
     have hv := he.2 v (Sym2.mem_mk_right _ _)
     have hlo (z : Vertex 1) (hz : z ∈ candidateBox t L i₀ y₀ ℓ K j g w R) :

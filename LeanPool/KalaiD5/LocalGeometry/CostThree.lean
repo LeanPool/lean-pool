@@ -130,14 +130,14 @@ private theorem finsum_squareCount_facets {Y : Set E} (hY : PolytopeSet Y)
     · rw [Face.rank_eq_finrank_vectorSpan_add_one _ hne]
       exact congrArg (· + 1) h4
   have h2 : ∀ C : {C : Face Y // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4},
-      Nat.card {F : Face Y // C.1 ≤ F ∧ F.rank = 4} = 2 := by
+      Nat.card {F : Face Y // C.val ≤ F ∧ F.rank = 4} = 2 := by
     intro C
-    have h2 := Face.ncard_covers_eq_two_of_rank_add_two hY C.1 (by rw [C.2.1, htop])
+    have h2 := Face.ncard_covers_eq_two_of_rank_add_two hY C.val (by rw [C.property.1, htop])
     rw [← h2, ← Nat.card_coe_set_eq]
     refine Nat.card_congr (Equiv.subtypeEquivRight fun F ↦ ?_)
-    rw [C.2.1]
+    rw [C.property.1]
     refine ⟨fun ⟨h, hr⟩ ↦ ⟨lt_of_le_of_ne h fun e ↦ ?_, hr⟩, fun ⟨h, hr⟩ ↦ ⟨h.le, hr⟩⟩
-    have := C.2.1
+    have := C.property.1
     rw [e] at this
     omega
   rw [hY.finsum_squareCount_faces 4, finsum_congr fun C ↦ by rw [h2 C]]
@@ -185,30 +185,30 @@ private theorem facetSurplus_le_three_of_charge_eq_four_aux {Y : Set E} (hY : Po
   -- the facets, with `θ(K) = f₀(K) - 4 - j(K)` and `2 f₂(K) ≥ f₀(K) + 4`
   have := Fintype.ofFinite {K : Face Y // K.rank = 4}
   have hθK := fun K : {K : Face Y // K.rank = 4} ↦
-    natCard_rank_three_sub_ncard_eq_of_twoFace_le_four hY hcap K.2
+    natCard_rank_three_sub_ncard_eq_of_twoFace_le_four hY hcap K.property
   have hmom : ∀ K : {K : Face Y // K.rank = 4},
-      0 ≤ 2 * ((Nat.card {G : Face (K.1 : Set E) // G.rank = 3} : ℤ) - 4) -
-        (((extremePoints ℝ (K.1 : Set E)).ncard : ℤ) - 4) := fun K ↦
-    (K.1.isFaceOf.polytopeSet hY).ridgeMoment_nonneg_of_finrank_eq_three
-      (K.1.finrank_vectorSpan_of_rank_eq_add_one (k := 3) K.2)
+      0 ≤ 2 * ((Nat.card {G : Face (K.val : Set E) // G.rank = 3} : ℤ) - 4) -
+        (((extremePoints ℝ (K.val : Set E)).ncard : ℤ) - 4) := fun K ↦
+    (K.val.isFaceOf.polytopeSet hY).ridgeMoment_nonneg_of_finrank_eq_three
+      (K.val.finrank_vectorSpan_of_rank_eq_add_one (k := 3) K.property)
   have h6 := fun K : {K : Face Y // K.rank = 4} ↦
-    hY.ncard_extremePoints_facet_le_six h4 h8 hnp K.2
-  have hj0 : ∀ K : {K : Face Y // K.rank = 4}, 0 ≤ squareCount (K.1 : Set E) := fun _ ↦
+    hY.ncard_extremePoints_facet_le_six h4 h8 hnp K.property
+  have hj0 : ∀ K : {K : Face Y // K.rank = 4}, 0 ≤ squareCount (K.val : Set E) := fun _ ↦
     Int.natCast_nonneg _
   -- (i) `θ(K) ≥ 0` at every facet
   have hθ0 : ∀ K : {K : Face Y // K.rank = 4},
-      0 ≤ (Nat.card {G : Face (K.1 : Set E) // G.rank = 3} : ℤ) -
-        (extremePoints ℝ (K.1 : Set E)).ncard := by
+      0 ≤ (Nat.card {G : Face (K.val : Set E) // G.rank = 3} : ℤ) -
+        (extremePoints ℝ (K.val : Set E)).ncard := by
     intro K
     have := hθK K
     have := hmom K
     have := h6 K
     have := hj0 K
-    by_cases hK : (extremePoints ℝ (K.1 : Set E)).ncard = 5 ∧
-        Nat.card {G : Face (K.1 : Set E) // G.rank = 3} = 5
+    by_cases hK : (extremePoints ℝ (K.val : Set E)).ncard = 5 ∧
+        Nat.card {G : Face (K.val : Set E) // G.rank = 3} = 5
     · obtain ⟨h5, h5'⟩ := hK
       omega
-    · have := squareCount_le_one_of_natCard_not_isQQSquare_eq_one hY h1 K.2 hK
+    · have := squareCount_le_one_of_natCard_not_isQQSquare_eq_one hY h1 K.property hK
       omega
   -- (ii) `f₀(J) = 6` and `θ(J) = 1`
   have hJ1 := one_le_squareCount_of_le hY hB3 hB4 hBJ
@@ -233,36 +233,36 @@ private theorem facetSurplus_le_three_of_charge_eq_four_aux {Y : Set E} (hY : Po
   have hg0 : toricG2 Y = 0 := by omega
   -- at `e = 4`: `θ(K) = 0` for `K ≠ J`
   have hθ0' : ∀ K : {K : Face Y // K.rank = 4}, K ≠ ⟨J, hJ⟩ →
-      (Nat.card {G : Face (K.1 : Set E) // G.rank = 3} : ℤ) -
-        (extremePoints ℝ (K.1 : Set E)).ncard = 0 := by
+      (Nat.card {G : Face (K.val : Set E) // G.rank = 3} : ℤ) -
+        (extremePoints ℝ (K.val : Set E)).ncard = 0 := by
     intro K hK
     have h0 : ∑ K ∈ (Finset.univ.erase ⟨J, hJ⟩ : Finset {K : Face Y // K.rank = 4}),
-        ((Nat.card {G : Face (K.1 : Set E) // G.rank = 3} : ℤ) -
-          (extremePoints ℝ (K.1 : Set E)).ncard) = 0 := by omega
+        ((Nat.card {G : Face (K.val : Set E) // G.rank = 3} : ℤ) -
+          (extremePoints ℝ (K.val : Set E)).ncard) = 0 := by omega
     exact (Finset.sum_eq_zero_iff_of_nonneg fun K _ ↦ hθ0 K).1 h0 K
       (Finset.mem_erase.2 ⟨hK, Finset.mem_univ K⟩)
   -- (iv) every facet `K ≠ J` is a tetrahedron or a square pyramid: `f₂(K) = f₀(K) = 4 + j(K)`
   have hKJ : ∀ K : {K : Face Y // K.rank = 4}, K ≠ ⟨J, hJ⟩ →
-      (Nat.card {G : Face (K.1 : Set E) // G.rank = 3} : ℤ) =
-        (extremePoints ℝ (K.1 : Set E)).ncard ∧
-      ((extremePoints ℝ (K.1 : Set E)).ncard : ℤ) = 4 + squareCount (K.1 : Set E) ∧
-      squareCount (K.1 : Set E) ≤ 1 := by
+      (Nat.card {G : Face (K.val : Set E) // G.rank = 3} : ℤ) =
+        (extremePoints ℝ (K.val : Set E)).ncard ∧
+      ((extremePoints ℝ (K.val : Set E)).ncard : ℤ) = 4 + squareCount (K.val : Set E) ∧
+      squareCount (K.val : Set E) ≤ 1 := by
     intro K hK
     have := hθ0' K hK
     have := hθK K
     have := hj0 K
-    by_cases hK : (extremePoints ℝ (K.1 : Set E)).ncard = 5 ∧
-        Nat.card {G : Face (K.1 : Set E) // G.rank = 3} = 5
+    by_cases hK : (extremePoints ℝ (K.val : Set E)).ncard = 5 ∧
+        Nat.card {G : Face (K.val : Set E) // G.rank = 3} = 5
     · obtain ⟨h5, h5'⟩ := hK
       omega
-    · have := squareCount_le_one_of_natCard_not_isQQSquare_eq_one hY h1 K.2 hK
+    · have := squareCount_le_one_of_natCard_not_isQQSquare_eq_one hY h1 K.property hK
       omega
   -- (v) five tetrahedra: `[f₀(K) = 4] = 1 - j(K)` at every facet, and `∑_K j(K) = 2 s = 4`
   have htet : (Finset.univ.filter fun K : {K : Face Y // K.rank = 4} ↦
-      (extremePoints ℝ (K.1 : Set E)).ncard = 4).card = 5 := by
+      (extremePoints ℝ (K.val : Set E)).ncard = 4).card = 5 := by
     have hcard : ((Finset.univ.filter fun K : {K : Face Y // K.rank = 4} ↦
-        (extremePoints ℝ (K.1 : Set E)).ncard = 4).card : ℤ) =
-        ∑ K : {K : Face Y // K.rank = 4}, (1 - squareCount (K.1 : Set E)) := by
+        (extremePoints ℝ (K.val : Set E)).ncard = 4).card : ℤ) =
+        ∑ K : {K : Face Y // K.rank = 4}, (1 - squareCount (K.val : Set E)) := by
       rw [Finset.card_filter, Nat.cast_sum]
       refine Finset.sum_congr rfl fun K _ ↦ ?_
       by_cases hK : K = ⟨J, hJ⟩
@@ -282,7 +282,7 @@ private theorem facetSurplus_le_three_of_charge_eq_four_aux {Y : Set E} (hY : Po
   -- (vi) the two pairs and the fifth tetrahedron `T₅`
   obtain ⟨A₁, A₁', A₂, A₂', hp₁, hp₂, d₁, d₂, d₃, d₄⟩ := hpairs he4
   set tet := Finset.univ.filter fun K : {K : Face Y // K.rank = 4} ↦
-      (extremePoints ℝ (K.1 : Set E)).ncard = 4 with htet_def
+      (extremePoints ℝ (K.val : Set E)).ncard = 4 with htet_def
   have hmem : ∀ (A : Face Y) (hA : A.rank = 4), (extremePoints ℝ (A : Set E)).ncard = 4 →
       (⟨A, hA⟩ : {K : Face Y // K.rank = 4}) ∈ tet := fun A hA h ↦
     Finset.mem_filter.2 ⟨Finset.mem_univ _, h⟩
@@ -293,13 +293,13 @@ private theorem facetSurplus_le_three_of_charge_eq_four_aux {Y : Set E} (hY : Po
   obtain ⟨T₅, hT₅, hT₅'⟩ := Finset.exists_mem_notMem_of_card_lt_card hsub
   simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hT₅'
   obtain ⟨t₁, t₁', t₂, t₂'⟩ := hT₅'
-  have hT₅4 : (extremePoints ℝ (T₅.1 : Set E)).ncard = 4 := (Finset.mem_filter.1 hT₅).2
+  have hT₅4 : (extremePoints ℝ (T₅.val : Set E)).ncard = 4 := (Finset.mem_filter.1 hT₅).2
   -- every vertex `z` of `T₅` lies in `J`: otherwise `T(z) = 3` is odd, against local parity
-  have hT₅J : extremePoints ℝ (T₅.1 : Set E) ⊆ (J : Set E) := by
+  have hT₅J : extremePoints ℝ (T₅.val : Set E) ⊆ (J : Set E) := by
     intro z hz
     by_contra hzJ
     have hzY : z ∈ extremePoints ℝ Y :=
-      ((Set.ext_iff.1 T₅.1.isFaceOf.extremePoints_eq z).1 hz).2
+      ((Set.ext_iff.1 T₅.val.isFaceOf.extremePoints_eq z).1 hz).2
     have hne : ∀ G : Face Y, (hG : G.rank = 4) → z ∈ (G : Set E) →
         (⟨G, hG⟩ : {K : Face Y // K.rank = 4}) ≠ ⟨J, hJ⟩ := fun G hG hzG h ↦
       hzJ (by rw [← Subtype.mk.inj h]; exact hzG)
@@ -324,14 +324,14 @@ private theorem facetSurplus_le_three_of_charge_eq_four_aux {Y : Set E} (hY : Po
       omega
     -- `T(z) = 3`
     have hT : Nat.card {G : Face Y // G.rank = 4 ∧ (extremePoints ℝ (G : Set E)).ncard = 4 ∧
-        z ∈ (G : Set E)} = (tet.filter fun K ↦ z ∈ (K.1 : Set E)).card := by
+        z ∈ (G : Set E)} = (tet.filter fun K ↦ z ∈ (K.val : Set E)).card := by
       rw [htet_def, Finset.filter_filter, ← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
       exact Nat.card_congr
-        { toFun := fun G ↦ ⟨⟨G.1, G.2.1⟩, G.2.2⟩
-          invFun := fun K ↦ ⟨K.1.1, K.1.2, K.2⟩
+        { toFun := fun G ↦ ⟨⟨G.val, G.property.1⟩, G.property.2⟩
+          invFun := fun K ↦ ⟨K.val.val, K.val.property, K.property⟩
           left_inv := fun _ ↦ rfl
           right_inv := fun _ ↦ rfl }
-    have h3 : (tet.filter fun K ↦ z ∈ (K.1 : Set E)).card = 3 := by
+    have h3 : (tet.filter fun K ↦ z ∈ (K.val : Set E)).card = 3 := by
       have hne' : ∀ {A A' : Face Y} {hA : A.rank = 4} {hA' : A'.rank = 4}, A ≠ A' →
           (⟨A, hA⟩ : {K : Face Y // K.rank = 4}) ≠ ⟨A', hA'⟩ := fun h h' ↦
         h (congrArg Subtype.val h')
@@ -343,7 +343,7 @@ private theorem facetSurplus_le_three_of_charge_eq_four_aux {Y : Set E} (hY : Po
     rw [hT, h3, hZ] at hpar
     exact absurd hpar (by decide)
   -- so `T₅ = J`, against `f₀(T₅) = 4 ≠ 6 = f₀(J)`
-  have := hY.eq_of_extremePoints_subset T₅.2 hJ hT₅J
+  have := hY.eq_of_extremePoints_subset T₅.property hJ hT₅J
   rw [this] at hT₅4
   omega
 

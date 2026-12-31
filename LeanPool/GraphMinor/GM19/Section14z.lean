@@ -62,7 +62,7 @@ theorem pullFrameV_eq : pullFrameV χ.Φ s.K (Subtype.val : ↥Tᶜ → S) = s.N
   ext x
   constructor
   · rintro (h | h)
-    · exact absurd (s.bd_sub_T (χ.Φ.V_subset h)) x.2
+    · exact absurd (s.bd_sub_T (χ.Φ.V_subset h)) x.property
     · rw [s.K_V] at h
       obtain ⟨y, hy, e⟩ := h
       exact Subtype.ext e ▸ hy
@@ -139,8 +139,8 @@ theorem paint_fits {Φ' : Frame ↥Tᶜ} {Z : Set ↥Tᶜ} {ε : Set ↥Tᶜ →
       s.two_marks hc
     have hCe : (C₁ : Set ↥Tᶜ) = C := by
       by_contra hne
-      exact disjoint_left.mp (cuffs_disjoint C₁.2 hC hne) (arcOf_subset _ _ _ (hes hx)) hxC
-    rw [flipOf_eq ε C₁.2 hc.1 (arcOf_subset _ _ _), flipOf_eq ε C₁.2 ha.1 (hes.trans
+      exact disjoint_left.mp (cuffs_disjoint C₁.property hC hne) (arcOf_subset _ _ _ (hes hx)) hxC
+    rw [flipOf_eq ε C₁.property hc.1 (arcOf_subset _ _ _), flipOf_eq ε C₁.property ha.1 (hes.trans
       (arcOf_subset _ _ _))]
     exact dirAgrees_arcs hX _ s.finite_markN s.two_marks s.finite_Nb s.two ha hc hes
   · exact s.fd.pull.isInternallyThreeConnected _ (fun _ hp ↦ (s.fd.nodup_arcMarch _

@@ -50,16 +50,16 @@ theorem isThreeConnected_of_standing
     · have : (F ∩ π.Γ.N).ncard ≤ 2 := hN
       omega
   · obtain ⟨f⟩ := hF
-    have hend : ∀ {x : F}, (∃ t, IsLineWithEnds F x.1 t) → x.1 ∈ F ∩ π.Γ.N := by
+    have hend : ∀ {x : F}, (∃ t, IsLineWithEnds F x.val t) → x.val ∈ F ∩ π.Γ.N := by
       intro x hx
-      have h₁ : x.1 ∈ F ∩ bd π.S := by
+      have h₁ : x.val ∈ F ∩ bd π.S := by
         rw [hbd]
         exact hx
-      exact ⟨x.2, hU ⟨x.2, π.Γ.bd_subset h₁.2⟩⟩
-    have h₀ := hend (x := f 0) ⟨(f 1).1, f, rfl, rfl⟩
-    have h₁ := hend (x := f 1) ⟨(f 0).1, unitInterval.symmHomeomorph.trans f,
+      exact ⟨x.property, hU ⟨x.property, π.Γ.bd_subset h₁.2⟩⟩
+    have h₀ := hend (x := f 0) ⟨(f 1).val, f, rfl, rfl⟩
+    have h₁ := hend (x := f 1) ⟨(f 0).val, unitInterval.symmHomeomorph.trans f,
       by simp, by simp⟩
-    have hne : (f 0).1 ≠ (f 1).1 := fun h ↦ zero_ne_one (f.injective (Subtype.ext h))
+    have hne : (f 0).val ≠ (f 1).val := fun h ↦ zero_ne_one (f.injective (Subtype.ext h))
     have hfin : (F ∩ π.Γ.N).Finite := π.Γ.finite_N.subset inter_subset_right
     have h₂' : 1 < (F ∩ π.Γ.N).ncard := (Set.one_lt_ncard_iff hfin).mpr ⟨_, _, h₀, h₁, hne⟩
     have hle : (F ∩ π.Γ.N).ncard ≤ 2 := hN

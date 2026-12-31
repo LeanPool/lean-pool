@@ -50,7 +50,7 @@ theorem preconnectedSpace_of_closure_inter_closure
     (h : ∀ U V : Set X, IsOpen U → IsOpen V → U.Nonempty → V.Nonempty →
       (closure U ∩ closure V).Nonempty) : PreconnectedSpace X := by
   refine preconnectedSpace_iff_clopen.2 fun u hu ↦ ?_
-  rw [or_iff_not_imp_left, ← ne_eq, (nonempty_iff_ne_empty.symm)]
+  rw [or_iff_not_imp_left, ← ne_eq, Set.ne_empty_iff_nonempty]
   intro hne
   by_contra hne'
   have hc : uᶜ.Nonempty := by

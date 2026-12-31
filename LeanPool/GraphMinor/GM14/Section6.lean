@@ -47,20 +47,20 @@ variable {S : Type u} [TopologicalSpace S]
 /-! ## Homeomorphism Pushforwards for Surface Arrangements -/
 
 /-- If `y ∈ f '' D` for a homeomorphism `f : S ≃ₜ S`, then `f.symm y ∈ D`. -/
-theorem symm_mem_of_mem_image (f : S ≃ₜ S) {D : Set S} (y : f '' D) : f.symm y.1 ∈ D := by
+theorem symm_mem_of_mem_image (f : S ≃ₜ S) {D : Set S} (y : f '' D) : f.symm y.val ∈ D := by
   rcases y with ⟨_, x, hx, rfl⟩
   simpa using hx
 
 /-- Restriction of a homeomorphism `f : S ≃ₜ S` to a subset `D : Set S` onto `f '' D`. -/
 def homeomorphImageSet (f : S ≃ₜ S) (D : Set S) : D ≃ₜ f '' D where
-  toFun x := ⟨f x.1, mem_image_of_mem f x.2⟩
-  invFun y := ⟨f.symm y.1, symm_mem_of_mem_image f y⟩
-  left_inv x := Subtype.ext (f.symm_apply_apply x.1)
-  right_inv y := Subtype.ext (f.apply_symm_apply y.1)
+  toFun x := ⟨f x.val, mem_image_of_mem f x.property⟩
+  invFun y := ⟨f.symm y.val, symm_mem_of_mem_image f y⟩
+  left_inv x := Subtype.ext (f.symm_apply_apply x.val)
+  right_inv y := Subtype.ext (f.apply_symm_apply y.val)
   continuous_toFun :=
-    (f.continuous.comp continuous_subtype_val).subtype_mk (fun x => mem_image_of_mem f x.2)
+    (f.continuous.comp continuous_subtypeVal).subtype_mk (fun x => mem_image_of_mem f x.property)
   continuous_invFun :=
-    (f.symm.continuous.comp continuous_subtype_val).subtype_mk (symm_mem_of_mem_image f)
+    (f.symm.continuous.comp continuous_subtypeVal).subtype_mk (symm_mem_of_mem_image f)
 
 /-- The image of a closed disc under a homeomorphism of `S` is a closed disc. -/
 theorem isClosedDisc_image_homeomorph {D : Set S} (hD : IsClosedDisc D)
@@ -123,9 +123,9 @@ theorem IsSurfaceArrangement.map_homeomorph {α : Type v} {β : Type w}
     · intro v₁ v₂ v₃ h123
       obtain ⟨t₁, t₂, t₃, ht12, ht23, htpi, h1, h2, h3⟩ := hcw v₁ v₂ v₃ h123
       refine ⟨t₁, t₂, t₃, ht12, ht23, htpi, ?_, ?_, ?_⟩
-      · change f (φ (Circle.exp t₁)).1 = f (α_pt v₁); rw [h1]
-      · change f (φ (Circle.exp t₂)).1 = f (α_pt v₂); rw [h2]
-      · change f (φ (Circle.exp t₃)).1 = f (α_pt v₃); rw [h3]
+      · change f (φ (Circle.exp t₁)).val = f (α_pt v₁); rw [h1]
+      · change f (φ (Circle.exp t₂)).val = f (α_pt v₂); rw [h2]
+      · change f (φ (Circle.exp t₃)).val = f (α_pt v₃); rw [h3]
 
 /-! ## Theorems (6.4) and (6.5) -/
 
@@ -142,13 +142,13 @@ theorem theorem_6_4_proof {Δ : Set S} (hΔ : IsClosedDisc Δ) (hbdΔ : subBd Δ
     (hH₁bd : H₁.U ∩ subBd Δ ⊆ H₁.V) (hH₂bd : H₂.U ∩ subBd Δ ⊆ H₂.V)
     (hbdV : H₁.V ∩ subBd Δ = H₂.V ∩ subBd Δ)
     (φ : Iso H₁.toGraph H₂.toGraph)
-    (hφ_bd : ∀ v : V(H₁.toGraph), v.1 ∈ subBd Δ → (φ.vertexEquiv v).1 = v.1)
+    (hφ_bd : ∀ v : V(H₁.toGraph), v.val ∈ subBd Δ → (φ.vertexEquiv v).val = v.val)
     (hrigid : ∀ F : Set S, F ⊆ Δ → IsOArc F → F ∩ H₁.U ⊆ H₁.V →
       (F ∩ H₁.V).ncard ≤ 2 → ∃ Δ' : Set S, Δ' ⊆ Δ ∧ IsDial H₁ F Δ') :
     ∃ ψ : S ≃ₜ S,
       ψ '' Δ = Δ ∧
-      (∀ v : V(H₁.toGraph), ψ v.1 = (φ.vertexEquiv v).1) ∧
-      (∀ e : E(H₁.toGraph), ψ '' e.1 = (φ.edgeEquiv e).1) ∧
+      (∀ v : V(H₁.toGraph), ψ v.val = (φ.vertexEquiv v).val) ∧
+      (∀ e : E(H₁.toGraph), ψ '' e.val = (φ.edgeEquiv e).val) ∧
       ψ '' H₁.V = H₂.V ∧
       ψ '' H₁.U = H₂.U ∧
       (∀ v ∈ H₁.V ∩ subBd Δ, ψ v = v) ∧
@@ -161,10 +161,10 @@ theorem theorem_6_4_proof {Δ : Set S} (hΔ : IsClosedDisc Δ) (hbdΔ : subBd Δ
     · rintro ⟨x, hx, rfl⟩
       have := hψHV ⟨x, hx⟩
       rw [this]
-      exact (φ.vertexEquiv ⟨x, hx⟩).2
+      exact (φ.vertexEquiv ⟨x, hx⟩).property
     · intro hy
       let v : V(H₁.toGraph) := φ.vertexEquiv.symm ⟨y, hy⟩
-      refine ⟨v.1, v.2, ?_⟩
+      refine ⟨v.val, v.property, ?_⟩
       rw [hψHV v, Equiv.apply_symm_apply]
   have hUH : ψ '' H₁.U = H₂.U := by
     rw [H₁.U_eq, H₂.U_eq, image_union, hVH]
@@ -174,18 +174,18 @@ theorem theorem_6_4_proof {Δ : Set S} (hΔ : IsClosedDisc Δ) (hbdΔ : subBd Δ
     constructor
     · rintro ⟨x, ⟨e, he, hxe⟩, rfl⟩
       let e' : E(H₂.toGraph) := φ.edgeEquiv ⟨e, he⟩
-      refine ⟨e'.1, e'.2, ?_⟩
+      refine ⟨e'.val, e'.property, ?_⟩
       rw [← hψHE ⟨e, he⟩, ← Homeomorph.image_closure ψ]
       exact mem_image_of_mem ψ hxe
     · rintro ⟨f, hf, hyf⟩
       let e : E(H₁.toGraph) := φ.edgeEquiv.symm ⟨f, hf⟩
-      have he_eq : ψ '' e.1 = f := by
+      have he_eq : ψ '' e.val = f := by
         simpa [e] using hψHE e
-      have hcl_eq : ψ '' closure e.1 = closure f := by
+      have hcl_eq : ψ '' closure e.val = closure f := by
         rw [Homeomorph.image_closure ψ, he_eq]
       rw [← hcl_eq] at hyf
       obtain ⟨x, hxe, rfl⟩ := hyf
-      exact ⟨x, ⟨e.1, e.2, hxe⟩, rfl⟩
+      exact ⟨x, ⟨e.val, e.property, hxe⟩, rfl⟩
   refine ⟨ψ, hψΔ, hψHV, hψHE, hVH, hUH, ?_, hψ_bd⟩
   rintro v ⟨hvV, hvbd⟩
   have h1 := hψHV ⟨v, hvV⟩
@@ -247,11 +247,11 @@ theorem theorem_6_5_proof {α : Type v} {β : Type w}
   obtain ⟨H', φ, hH'Δ, hH'bd, hbdV, h_i, h_ii⟩ :=
     Whitney.union_drawing_65 hΔ hbdΔ hHΔ hHbd hrigid η hseg hbd_in_seg harr harr_Δ hα_id hα_bd
   -- From (i), `φ(v) = v` for all `v ∈ V(H) ∩ bd(Δ)` since `α(v) = v` on `V(H) ∩ bd(Δ)`.
-  have hφ_bd : ∀ v : V(H.toGraph), v.1 ∈ subBd Δ → (φ.vertexEquiv v).1 = v.1 := by
+  have hφ_bd : ∀ v : V(H.toGraph), v.val ∈ subBd Δ → (φ.vertexEquiv v).val = v.val := by
     intro v hvbd
-    have hv_mem : v.1 ∈ H.V ∩ subBd Δ := ⟨v.2, hvbd⟩
-    have h1 := (h_i v (hbd_in_seg v.1 hv_mem)).symm
-    have h2 := hα_id v.1 hv_mem
+    have hv_mem : v.val ∈ H.V ∩ subBd Δ := ⟨v.property, hvbd⟩
+    have h1 := (h_i v (hbd_in_seg v.val hv_mem)).symm
+    have h2 := hα_id v.val hv_mem
     exact h1.trans h2
   -- By (6.4), there is a homeomorphism `ψ : Δ → Δ` extending `φ`.
   obtain ⟨ψ, hψΔ, hψV, hψE, _, hψHU, _, hψ_bd⟩ :=
@@ -286,7 +286,7 @@ theorem theorem_6_5_proof {α : Type v} {β : Type w}
         rw [hbd_S₀] at hy_in
         obtain ⟨v, rfl, hv_bar⟩ := hy_in
         rw [← hψV v, ψ.symm_apply_apply]
-        exact ⟨v.2, hv_bar⟩
+        exact ⟨v.property, hv_bar⟩
       · rintro ⟨hxV, hx_bar⟩
         refine ⟨H.V_subset_U hxV, ψ x, ?_, ψ.symm_apply_apply x⟩
         have hxH' : ψ x ∈ H'.U ∩ subBd (α_disc S₀) := by
@@ -297,7 +297,7 @@ theorem theorem_6_5_proof {α : Type v} {β : Type w}
       intro S₀ hS₀ v hvV
       obtain ⟨-, hV_S₀, -⟩ := h_ii S₀ hS₀
       have h1 := (hV_S₀ ⟨v, hvV⟩).symm
-      have h2 : ψ v = (φ.vertexEquiv ⟨v, hvV⟩).1 := hψV ⟨v, hvV⟩
+      have h2 : ψ v = (φ.vertexEquiv ⟨v, hvV⟩).val := hψV ⟨v, hvV⟩
       rw [h1, ← h2]
       exact ⟨fun ⟨y, hy, hy_eq⟩ => by rwa [← hy_eq, ψ.apply_symm_apply],
         fun h => ⟨ψ v, h, ψ.symm_apply_apply v⟩⟩
@@ -305,7 +305,7 @@ theorem theorem_6_5_proof {α : Type v} {β : Type w}
       intro S₀ hS₀ e heE
       obtain ⟨-, -, hE_S₀⟩ := h_ii S₀ hS₀
       have h1 := (hE_S₀ ⟨e, heE⟩).symm
-      have h2 : ψ '' e = (φ.edgeEquiv ⟨e, heE⟩).1 := hψE ⟨e, heE⟩
+      have h2 : ψ '' e = (φ.edgeEquiv ⟨e, heE⟩).val := hψE ⟨e, heE⟩
       rw [h1, ← h2]
       constructor
       · rintro hsub _ ⟨x, hxe, rfl⟩

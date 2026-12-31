@@ -157,7 +157,7 @@ theorem mem_dirSet_regs (r : Fin (D j)) :
   simp only [Regs.dirSet, mem_image, mem_univ, true_and]
   constructor
   · rintro ⟨i, rfl⟩
-    have := i.2
+    have := i.isLt
     change 2 ^ j ≤ 2 ^ j + (i : ℕ) ∧ 2 ^ j + (i : ℕ) < 2 * 2 ^ j
     omega
   · intro h
@@ -167,7 +167,7 @@ theorem mem_dirSet_regs (r : Fin (D j)) :
 
 theorem mem_finalSet_regs (r : Fin (D j)) : r ∈ (regs j).finalSet ↔ (r : ℕ) < 2 ^ j := by
   simp only [Regs.finalSet, mem_sdiff, mem_univ, true_and, mem_coordSet_regs, mem_dirSet_regs]
-  have := r.2
+  have := r.isLt
   simp only [D] at this
   omega
 
@@ -317,9 +317,10 @@ theorem toBits_mapOfPrefix_ldCl (τ : Ty) (lev : ℕ) (u y : Fin (D j) → Fq t 
       (ofBits _ (ldBitsV j t ht y))) =
       ldBitsV j t ht (((regs j).pres S τ).mapOfPrefix lev u y) := by
   rw [ofBits_ld, ofBits_ld, ldCl, mapOfPrefix_reindex,
-    LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe,
-    LinearEquiv.symm_apply_apply, mapOfPrefix_downsize, LinearMap.comp_apply,
-    LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+    LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+    LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply, mapOfPrefix_downsize,
+    LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+    LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
     LinearMap.restrictScalars_apply, toBits_ld]
 
 theorem indicatorBits_factorOfPrefix_ldCl (τ : Ty) (lev : ℕ) (u : Fin (D j) → Fq t ht) :
@@ -503,7 +504,7 @@ theorem pt_mem_sets (r : Fin (2 ^ j)) :
   refine ⟨?_, ?_, ?_⟩
   · rw [mem_coordSet_regs]; change (r : ℕ) ≠ 2 * 2 ^ j; omega
   · rw [mem_dirSet_regs]; change ¬ (2 ^ j ≤ (r : ℕ) ∧ _); omega
-  · rw [mem_finalSet_regs]; exact r.2
+  · rw [mem_finalSet_regs]; exact r.isLt
 
 omit [NeZero (2 ^ j)] in
 theorem dir_mem_sets (r : Fin (2 ^ j)) :

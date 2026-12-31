@@ -118,7 +118,7 @@ theorem heatCoefficient_partialZZ (C : ℝ) {h : ℝ} (hh : 0 < h)
     filter_upwards [continuousAt_fst.eventually (Iio_mem_nhds ht),
       continuousAt_snd.fst.eventually (Ioi_mem_nhds hs)] with y hyt hys
     exact heatCoefficient_partialZ C hh hyt hys
-  simp only [partialZ, he.fderiv_eq, fderiv_fun_const, Pi.zero_apply, zero_apply]
+  simp only [partialZ, he.fderiv_eq, fderiv_fun_const, zero_apply]
 
 theorem heatPressure_partialZ (C : ℝ) {h : ℝ} (hh : 0 < h) (hh1 : h < 1 / 2)
     {p : PhysicalPoint} (ht : p.1 < 1) (hs : 0 < p.2.1) :
@@ -294,11 +294,9 @@ theorem exterior_velocity_eq_leading {a : ℕ → ℕ} (ha : StrictMono a) {h C 
   have he := exterior_stream_germ (a := a) (C := C) hh hh1 hR hd hp
   have h0 := he.self_of_nhds
   have hS : AxisymmetricFields.partialS (streamFactor a h C d) p = 0 := by
-    simp only [AxisymmetricFields.partialS, he.fderiv_eq, fderiv_fun_const, Pi.zero_apply,
-        zero_apply]
+    simp only [AxisymmetricFields.partialS, he.fderiv_eq, fderiv_fun_const, zero_apply]
   have hZ : AxisymmetricFields.partialZ (streamFactor a h C d) p = 0 := by
-    simp only [AxisymmetricFields.partialZ, he.fderiv_eq, fderiv_fun_const, Pi.zero_apply,
-        zero_apply]
+    simp only [AxisymmetricFields.partialZ, he.fderiv_eq, fderiv_fun_const, zero_apply]
   have hsw := exterior_swirl_derivative (C := C) ha hh hh1 hds hd hp
   dsimp only [p] at h0 hS hZ hsw
   ext i
@@ -712,7 +710,7 @@ theorem nominal_base_residual_jets_zero {a : ℕ → ℕ} (ha : StrictMono a)
       (basePressure a F.data.h W.axis.normalization (nominalCoefficients W)) y.1 y.2) z = 0 := by
   rw [(SolenoidalDiagonal.iteratedFDeriv_eventuallyEq (nominal_base_residual_germ_zero W ha hz)
       m).self_of_nhds,
-    iteratedFDeriv_fun_zero, Pi.zero_apply]
+    iteratedFDeriv_fun_zero]
 
 end NominalExterior
 

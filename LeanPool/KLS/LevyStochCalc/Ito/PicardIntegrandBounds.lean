@@ -377,7 +377,7 @@ theorem progressivelyMeasurable_comp_state {n : ℕ}
   have hXm : Measurable fun q : Set.Iic t × Ω => (X (q.1 : ℝ) q.2 : Fin n → ℝ) :=
     Measurable.of_eval fun i => ((hX i).isStronglyProgressive t).measurable
   have hq : Measurable fun q : Set.Iic t × Ω => ((q.1 : ℝ), X (q.1 : ℝ) q.2) :=
-    (measurable_subtype_coe.comp measurable_fst).prodMk hXm
+    (measurable_subtypeVal.comp measurable_fst).prodMk hXm
   exact (hf.comp hq).stronglyMeasurable
 
 /-- Composing a jointly measurable mark-dependent coefficient with a progressively measurable
@@ -394,7 +394,7 @@ theorem markedProgressivelyMeasurable_comp_state {n : ℕ}
     Measurable.of_eval fun i => ((hX i).isStronglyProgressive t).measurable
   have hbase : Measurable fun q : (Set.Iic t × Ω) × E =>
       g (q.1.1 : ℝ) (X (q.1.1 : ℝ) q.1.2) q.2 :=
-    hg.comp (((measurable_subtype_coe.comp measurable_fst).comp measurable_fst).prodMk
+    hg.comp (((measurable_subtypeVal.comp measurable_fst).comp measurable_fst).prodMk
       ((hXm.comp measurable_fst).prodMk measurable_snd))
   have he : Measurable fun p : Ω × ℝ × E =>
       (((⟨min p.2.1 t, Set.mem_Iic.mpr (min_le_right _ _)⟩ : Set.Iic t), p.1), p.2.2) :=

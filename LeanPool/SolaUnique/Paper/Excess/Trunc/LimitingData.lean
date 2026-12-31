@@ -38,7 +38,7 @@ private noncomputable def truncSmoothTestC₀ {n : ℕ} (P : Problem)
     letI : CompactSpace (Problem.carrier .neumann Ω) :=
       isCompact_iff_compactSpace.1 hb.isCompact_closure
     ZeroAtInftyContinuousMap.ContinuousMap.liftZeroAtInfty
-      ⟨fun x => φ x, (show ContDiff ℝ ∞ φ from hφ).continuous.comp continuous_subtype_val⟩
+      ⟨fun x => φ x, (show ContDiff ℝ ∞ φ from hφ).continuous.comp continuous_subtypeVal⟩
 
 private theorem truncSmoothTestC₀_apply {n : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
@@ -213,7 +213,7 @@ theorem lem_trunc.limiting_data {n : ℕ} (P : Problem) (Ω : TopologicalSpace.O
     | smul c f _ hf =>
       obtain ⟨l, hl⟩ := hf
       exact ⟨c * l, by simpa only [map_smul, smul_eq_mul] using tendsto_const_nhds.mul hl⟩
-  choose l hl using fun f : A => hconv f f.2
+  choose l hl using fun f : A => hconv f f.property
   let T : A →ₗ[ℝ] ℝ :=
     { toFun := l
       map_add' := fun f g => tendsto_nhds_unique (hl (f + g))

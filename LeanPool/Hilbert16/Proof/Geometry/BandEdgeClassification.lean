@@ -32,6 +32,80 @@ noncomputable section
 namespace Hilbert16.SamplingData
 open ChebyshevData
 
+private theorem lower_band_keys_injective (s : ℕ) (hs : 2 ≤ s) :
+    Function.Injective (fun i : Fin (s - 1) ⊕ Fin 3 ↦
+      ((Sum.elim (fun i ↦ ⟨i.val + 1, by omega⟩)
+        ![⟨s, by omega⟩, ⟨0, by omega⟩, ⟨0, by omega⟩] i : Fin (s + 1)),
+       (Sum.elim (fun _ ↦ 1) ![2, 2, 1] i : ℕ))) := by
+  intro i j hij
+  have hr := congrArg (fun p ↦ (p.1 : Fin (s + 1)).val) hij
+  have hn := congrArg Prod.snd hij
+  cases i with
+  | inl i =>
+    cases j with
+    | inl j =>
+      congr 1
+      apply Fin.ext
+      dsimp at hr
+      omega
+    | inr j =>
+      fin_cases j <;> simp at hr hn
+  | inr i =>
+    cases j with
+    | inl j =>
+      fin_cases i <;> simp at hr hn
+    | inr j =>
+      fin_cases i <;> fin_cases j <;> first | rfl | (dsimp at hr hn; omega)
+
+private theorem openEdges_count (s : ℕ)
+    (hA : {E | IsComponentEdge s .A E}.Finite ∧ {E | IsComponentEdge s .A E}.ncard = 2 * s ^ 2)
+    (hB : {E | IsComponentEdge s .B E}.Finite ∧
+      {E | IsComponentEdge s .B E}.ncard = 2 * s ^ 2 + 1)
+    (hC : {E | IsComponentEdge s .C E}.Finite ∧ {E | IsComponentEdge s .C E}.ncard = 1) :
+    (openEdges s).Finite ∧ (openEdges s).ncard = 4 * s ^ 2 + 2 := by
+  have hdisj (F G : PerturbationFamily.Component) (hne : F ≠ G) :
+      Disjoint {E | IsComponentEdge s F E} {E | IsComponentEdge s G E} :=
+    Set.disjoint_left.mpr (fun E hF hG ↦
+      hne ((edge_unique_component s E hF.1).unique hF hG))
+  have htotal : openEdges s = {E | IsComponentEdge s .A E} ∪
+      ({E | IsComponentEdge s .B E} ∪ {E | IsComponentEdge s .C E}) := by
+    ext E
+    constructor
+    · intro he
+      obtain ⟨F, hF, _⟩ := edge_unique_component s E he
+      cases F
+      · exact Or.inl hF
+      · exact Or.inr (Or.inl hF)
+      · exact Or.inr (Or.inr hF)
+    · rintro (he | he | he) <;> exact he.1
+  rw [htotal]
+  refine ⟨hA.1.union (hB.1.union hC.1), ?_⟩
+  rw [Set.ncard_union_eq ((hdisj .A .B (by decide)).union_right
+    (hdisj .A .C (by decide))) hA.1 (hB.1.union hC.1),
+    Set.ncard_union_eq (hdisj .B .C (by decide)) hB.1 hC.1,
+    hA.2, hB.2, hC.2]
+  omega
+
+private theorem row_samples_unique {s n m : ℕ} {E : Set (ℝ × ℝ)} {y z : ℝ} (hn : 0 < n)
+    (hy : edgeSamples s E = E ∩ {p | p.2 = y} ∧ (edgeSamples s E).Finite ∧
+      (edgeSamples s E).ncard = n)
+    (hz : edgeSamples s E = E ∩ {p | p.2 = z} ∧ (edgeSamples s E).Finite ∧
+      (edgeSamples s E).ncard = m) : y = z ∧ n = m := by
+  obtain ⟨p, hp⟩ := (Set.ncard_pos hy.2.1).mp (by omega)
+  exact ⟨((hy.1 ▸ hp).2).symm.trans ((hz.1 ▸ hp).2), hy.2.2.symm.trans hz.2.2⟩
+
+private theorem bottom_edge_height_unique {s : ℕ} {E : Set (ℝ × ℝ)}
+    (hE : IsComponentEdge s .C E) :
+    ∃! y : ℝ, y ∈ Set.range (d s) ∪ Set.range (e s) ∪ {bottomLevel} ∧ ∃ p ∈ E, p.2 = y := by
+  obtain ⟨p, hp⟩ := hE.2.1
+  have hpC := hE.2.2 hp
+  change bottomLevel - p.2 = 0 at hpC
+  refine ⟨bottomLevel, ⟨Or.inr rfl, p, hp, by linarith⟩, ?_⟩
+  rintro y ⟨_, q, hq, hqy⟩
+  have hqC := hE.2.2 hq
+  change bottomLevel - q.2 = 0 at hqC
+  linarith
+
 /-- The geometric part of the band classification for the source host.
 
 Source: `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §2.3, lines 217–222;
@@ -261,40 +335,12 @@ theorem bandEdgeClassification (s : ℕ) (hs : 2 ≤ s) :
     -- c_sample_signs
     (∀ p ∈ samplesC, C p = 0 ∧ A s p < 0 ∧ B s p < 0) := by
   classical
-  dsimp only
-  let HasEndpointsAt (s : ℕ) (E : Set (ℝ × ℝ)) (a b : ℝ) : Prop :=
-    ∃ p q : ℝ × ℝ, p ≠ q ∧ p ∈ vertices s ∧ q ∈ vertices s ∧
-      closure E \ E = {p, q} ∧ p.2 = a ∧ q.2 = b
-  let aBandEdges (s : ℕ) (i : Fin s) : Set (Set (ℝ × ℝ)) :=
-    {E | IsComponentEdge s .A E ∧ ∀ p ∈ E,
-      level s ⟨2 * i.val, by omega⟩ < p.2 ∧
-        p.2 < level s ⟨2 * i.val + 1, by omega⟩}
-  let bMiddleEdges (s : ℕ) (hs : 2 ≤ s) (i : Fin (s - 1)) : Set (Set (ℝ × ℝ)) :=
-    {E | IsComponentEdge s .B E ∧ ∀ p ∈ E,
-      level s ⟨2 * i.val + 1, by omega⟩ < p.2 ∧
-        p.2 < level s ⟨2 * i.val + 2, by omega⟩}
-  let bTopEdges (s : ℕ) (hs : 2 ≤ s) : Set (Set (ℝ × ℝ)) :=
-    {E | IsComponentEdge s .B E ∧ ∀ p ∈ E,
-      level s ⟨2 * s - 1, by omega⟩ < p.2}
-  let bValleyEdges (s : ℕ) (hs : 2 ≤ s) : Set (Set (ℝ × ℝ)) :=
-    {E | IsComponentEdge s .B E ∧
-      (∀ p ∈ E, bottomLevel < p.2 ∧ p.2 < level s ⟨0, by omega⟩) ∧
-      HasEndpointsAt s E (level s ⟨0, by omega⟩) (level s ⟨0, by omega⟩)}
-  let bOuterEdges (s : ℕ) (hs : 2 ≤ s) : Set (Set (ℝ × ℝ)) :=
-    {E | IsComponentEdge s .B E ∧
-      (∀ p ∈ E, bottomLevel < p.2 ∧ p.2 < level s ⟨0, by omega⟩) ∧
-      HasEndpointsAt s E bottomLevel (level s ⟨0, by omega⟩)}
-  let samplingHeights (s : ℕ) : Set ℝ :=
-    Set.range (d s) ∪ Set.range (e s) ∪ {bottomLevel}
-  let HasRowSamples (s : ℕ) (E : Set (ℝ × ℝ)) (y : ℝ) (n : ℕ) : Prop :=
-    edgeSamples s E = E ∩ {p | p.2 = y} ∧
-      (edgeSamples s E).Finite ∧ (edgeSamples s E).ncard = n
+  intro HasEndpointsAt aBandEdges bMiddleEdges bTopEdges bValleyEdges bOuterEdges
+    samplingHeights HasRowSamples
   obtain ⟨hA, hM, hT, hV, hO, hC, hEx⟩ := bandEdgeEnumeration s hs
   have row_eq {E : Set (ℝ × ℝ)} {y z : ℝ} {n m : ℕ}
       (hn : 0 < n) (hy : HasRowSamples s E y n) (hz : HasRowSamples s E z m) :
-      y = z ∧ n = m := by
-    obtain ⟨p, hp⟩ := (Set.ncard_pos hy.2.1).mp (by omega)
-    exact ⟨((hy.1 ▸ hp).2).symm.trans ((hz.1 ▸ hp).2), hy.2.2.symm.trans hz.2.2⟩
+      y = z ∧ n = m := row_samples_unique hn hy hz
   have hlabel {E : Set (ℝ × ℝ)} {F G : PerturbationFamily.Component}
       (hF : IsComponentEdge s F E) (hG : IsComponentEdge s G E) : F = G :=
     (edge_unique_component s E hF.1).unique hF hG
@@ -338,26 +384,7 @@ theorem bandEdgeClassification (s : ℕ) (hs : 2 ≤ s) :
     cases i with
     | inl i => norm_num [numB]
     | inr i => fin_cases i <;> norm_num [numB]
-  have hBkey : Function.Injective (fun i ↦ (rowB i, numB i)) := by
-    intro i j hij
-    have hr := congrArg (fun p ↦ (p.1 : Fin (s+1)).val) hij
-    have hn := congrArg Prod.snd hij
-    cases i with
-    | inl i =>
-      cases j with
-      | inl j =>
-        congr 1
-        apply Fin.ext
-        dsimp [rowB] at hr
-        omega
-      | inr j =>
-        fin_cases j <;> simp [rowB, numB] at hr hn
-    | inr i =>
-      cases j with
-      | inl j =>
-        fin_cases i <;> simp [rowB, numB] at hr hn
-      | inr j =>
-        fin_cases i <;> fin_cases j <;> first | rfl | (dsimp [rowB, numB] at hr hn; omega)
+  have hBkey : Function.Injective (fun i ↦ (rowB i, numB i)) := lower_band_keys_injective s hs
   have hBdisj : Pairwise (fun i j ↦ Disjoint (b i) (b j)) := by
     intro i j hij
     apply Set.disjoint_left.mpr
@@ -408,28 +435,6 @@ theorem bandEdgeClassification (s : ℕ) (hs : 2 ≤ s) :
     obtain ⟨w, hw, heq, _⟩ := hC
     rw [heq]
     exact ⟨Set.finite_singleton _, Set.ncard_singleton _⟩
-  have hdisj (F G : PerturbationFamily.Component) (hne : F ≠ G) :
-      Disjoint {E | IsComponentEdge s F E} {E | IsComponentEdge s G E} :=
-    Set.disjoint_left.mpr (fun _ hF hG ↦ hne (hlabel hF hG))
-  have htotal : openEdges s = {E | IsComponentEdge s .A E} ∪
-      ({E | IsComponentEdge s .B E} ∪ {E | IsComponentEdge s .C E}) := by
-    ext E
-    constructor
-    · intro he
-      obtain ⟨F, hF, _⟩ := edge_unique_component s E he
-      cases F
-      · exact Or.inl hF
-      · exact Or.inr (Or.inl hF)
-      · exact Or.inr (Or.inr hF)
-    · rintro (he | he | he) <;> exact he.1
-  have htotalc : (openEdges s).Finite ∧ (openEdges s).ncard = 4*s^2+2 := by
-    rw [htotal]
-    refine ⟨hAc.1.union (hBc.1.union hCc.1), ?_⟩
-    rw [Set.ncard_union_eq ((hdisj .A .B (by decide)).union_right
-      (hdisj .A .C (by decide))) hAc.1 (hBc.1.union hCc.1),
-      Set.ncard_union_eq (hdisj .B .C (by decide)) hBc.1 hCc.1,
-      hAc.2, hBc.2, hCc.2]
-    omega
   have hheight : ∀ E ∈ openEdges s,
       ∃! y : ℝ, y ∈ samplingHeights s ∧ ∃ p ∈ E, p.2 = y := by
     intro E hE
@@ -444,16 +449,9 @@ theorem bandEdgeClassification (s : ℕ) (hs : 2 ≤ s) :
     · exact hrow _ 2 (Or.inl (Or.inr ⟨_, rfl⟩)) (by decide) (hT.2.2 E hi).2
     · exact hrow _ 2 (Or.inl (Or.inr ⟨_, rfl⟩)) (by decide) (hV.2.2 E hi)
     · exact hrow _ 1 (Or.inl (Or.inr ⟨_, rfl⟩)) (by decide) (hO.2.2 E hi)
-    · obtain ⟨p, hp⟩ := hi.2.1
-      have hpC := hi.2.2 hp
-      change bottomLevel - p.2 = 0 at hpC
-      refine ⟨bottomLevel, ⟨Or.inr rfl, p, hp, by linarith⟩, ?_⟩
-      rintro y ⟨_, q, hq, hqy⟩
-      have hqC := hi.2.2 hq
-      change bottomLevel - q.2 = 0 at hqC
-      linarith
+    · exact bottom_edge_height_unique hi
   exact ⟨hA, hM, hT, hV, hO, hC, hEx, edge_unique_component s,
-    edge_inactive_negative s, htotalc, hAc, hBc, hCc, samples_on_boundary s hs,
-    hheight, sampling_signs s hs⟩
+    edge_inactive_negative s, openEdges_count s hAc hBc hCc, hAc, hBc, hCc,
+    samples_on_boundary s hs, hheight, sampling_signs s hs⟩
 
 end Hilbert16.SamplingData

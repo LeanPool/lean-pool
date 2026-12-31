@@ -139,7 +139,7 @@ theorem exists_bounded_submodule_ambient_spanning (v : η → L)
     dsimp only [w]
     split_ifs with ha
     · exact hb ⟨a.val, ha⟩ i
-    · simpa only [map_zero, Finsupp.zero_apply] using rationalHeightLE_zero hH
+    · simpa only [map_zero, zero_apply] using rationalHeightLE_zero hH
 
 theorem bounded_submodule_spanning_mem_candidates (v : η → L)
     (hspan : Submodule.span ℚ (Set.range v) = K) {H : ℕ} (hH : 1 ≤ H)

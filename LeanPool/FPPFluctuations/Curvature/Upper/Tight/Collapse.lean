@@ -49,8 +49,8 @@ theorem upper_collapse_symm (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hd : Tendsto (fun j => envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) /
       upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) atTop (𝓝 d))
     (hσ : (σ = 0 ∧ (0 < d ∨ ∀ j, |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ≤
-        7 / 8 * μ.1 (pt2 0 1))) ∨
-      (d = 0 ∧ ∀ j, 7 / 8 * μ.1 (pt2 0 1) <
+        7 / 8 * μ.val (pt2 0 1))) ∨
+      (d = 0 ∧ ∀ j, 7 / 8 * μ.val (pt2 0 1) <
         |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ∧
         (σ : ℝ) = SignType.sign ((y j : ℝ) / n j)))
     (N : ℕ → ℕ) (h : ℝ) (hh : 0 < h)
@@ -140,8 +140,8 @@ theorem upper_collapse_asymm (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hd : Tendsto (fun j => envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) /
       upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) atTop (𝓝 d))
     (hσ : (σ = 0 ∧ (0 < d ∨ ∀ j, |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ≤
-        7 / 8 * μ.1 (pt2 0 1))) ∨
-      (d = 0 ∧ ∀ j, 7 / 8 * μ.1 (pt2 0 1) <
+        7 / 8 * μ.val (pt2 0 1))) ∨
+      (d = 0 ∧ ∀ j, 7 / 8 * μ.val (pt2 0 1) <
         |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ∧
         (σ : ℝ) = SignType.sign ((y j : ℝ) / n j)))
     (N : ℕ → ℕ) (h : ℝ) (hh : 0 < h)
@@ -152,21 +152,25 @@ theorem upper_collapse_asymm (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       P {ω | ∃ i k : ℤ,
           upperStripKernel μ σ ((y j : ℝ) / n j) (upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n
           j)) (envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) 0 (N j) ω i k +
-            (((scPenAsym (μ.1 (pt2 0 1)) δ lam (upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j))
+            (((scPenAsym (μ.val (pt2 0 1)) δ lam (upperSecant μ ρ (A j *
+                x j) (n j) ((y j : ℝ) / n j))
             (upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) / (envelopeB μ ρ (A j * x j) (n j)
             ((y j : ℝ) / n j))) 1) ((i : ℝ) / (upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) /
             (1 + σ * ((y j : ℝ) / n j)))) +
-              (scPenAsym (μ.1 (pt2 0 1)) δ lam (upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j))
+              (scPenAsym (μ.val (pt2 0 1)) δ lam (upperSecant μ ρ (A j *
+                  x j) (n j) ((y j : ℝ) / n j))
               (upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) / (envelopeB μ ρ (A j * x j) (n j)
               ((y j : ℝ) / n j))) (-1)) (((k : ℝ) - ((y j : ℝ) / n j) * N j / (1 + σ * ((y j : ℝ) /
               n j))) / (upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) / (1 + σ * ((y j : ℝ) / n
               j)))) : ℝ) : EReal) =
             upperPenalized μ σ ((y j : ℝ) / n j) (upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n
             j)) (envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) (upperWidth μ ρ (A j * x j) (n
-            j) ((y j : ℝ) / n j)) 0 (N j) (scPenAsym (μ.1 (pt2 0 1)) δ lam (upperSecant μ ρ (A j * x
+            j) ((y j : ℝ) / n j)) 0 (N j) (scPenAsym (μ.val (pt2 0 1)) δ lam (upperSecant μ ρ (A j *
+                x
             j) (n j) ((y j : ℝ) / n j)) (upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) /
             (envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j))) 1)
-              (scPenAsym (μ.1 (pt2 0 1)) δ lam (upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j))
+              (scPenAsym (μ.val (pt2 0 1)) δ lam (upperSecant μ ρ (A j *
+                  x j) (n j) ((y j : ℝ) / n j))
               (upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) / (envelopeB μ ρ (A j * x j) (n j)
               ((y j : ℝ) / n j))) (-1)) ω 0 0 ∧
           C * lam + C / (upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) / (1 + σ * ((y j : ℝ) /
@@ -181,7 +185,7 @@ theorem upper_collapse_asymm (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   let p (j : ℕ) := upperSecant μ ρ (A j * x j) (n j) (t j)
   let Λ (j : ℕ) := 1 + (σ : ℝ) * t j
   let W (j : ℕ) := w j / Λ j
-  let V := μ.1 (pt2 0 1)
+  let V := μ.val (pt2 0 1)
   let C := 4 * V / d + 1
   have hC : 0 < C := by dsimp [C, V]; positivity
   refine ⟨C, hC, fun ε hε => ?_⟩

@@ -9,6 +9,7 @@ module
 public import LeanPool.MandelbrotLocalConnectivity.SdD
 public import LeanPool.MandelbrotLocalConnectivity.NcR
 public import LeanPool.MandelbrotLocalConnectivity.SdB
+public import Mathlib.Topology.Order.ExtendFrom
 
 /-!
 # The word of a side class, and the disjoint realization

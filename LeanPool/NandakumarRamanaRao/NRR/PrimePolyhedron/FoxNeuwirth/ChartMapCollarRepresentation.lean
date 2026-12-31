@@ -59,7 +59,7 @@ def RepresentsAtTime
     (V : GlobalVertex hp C → Fin p → Real)
     (t : Real) : Prop :=
   ∀ s : CoverVertexSlot hp C,
-    (coverPoint hp C s).time.1 = t →
+    (coverPoint hp C s).time.val = t →
       ∃ (q : TopCell hp N) (w : StandardSimplex (p - 1)),
         (coverPoint hp C s).spatial =
             s.1 • RefinedAffineMap.chart hp N q (StandardSimplex.toDelta w) ∧
@@ -123,19 +123,19 @@ theorem seamCompatible_of_boundary
     (hD : RepresentsAtTime D K VD 0) :
     SeamCompatible C D VC VD := by
   intro a b hab
-  have hta : (coverPoint hp C a).time.1 = 1 := by
-    have h := congrArg (fun z : EquivariantPrismVertexParameters.CylinderPoint p => z.time.1) hab
-    have hb0 := (coverPoint hp D b).time.2.1
-    change (coverPoint hp C a).time.1 / 2 =
-      (1 + (coverPoint hp D b).time.1) / 2 at h
-    have hale := (coverPoint hp C a).time.2.2
+  have hta : (coverPoint hp C a).time.val = 1 := by
+    have h := congrArg (fun z : EquivariantPrismVertexParameters.CylinderPoint p => z.time.val) hab
+    have hb0 := (coverPoint hp D b).time.property.1
+    change (coverPoint hp C a).time.val / 2 =
+      (1 + (coverPoint hp D b).time.val) / 2 at h
+    have hale := (coverPoint hp C a).time.property.2
     linarith
-  have htb : (coverPoint hp D b).time.1 = 0 := by
-    have h := congrArg (fun z : EquivariantPrismVertexParameters.CylinderPoint p => z.time.1) hab
-    have ha1 := (coverPoint hp C a).time.2.2
-    change (coverPoint hp C a).time.1 / 2 =
-      (1 + (coverPoint hp D b).time.1) / 2 at h
-    have hb0 := (coverPoint hp D b).time.2.1
+  have htb : (coverPoint hp D b).time.val = 0 := by
+    have h := congrArg (fun z : EquivariantPrismVertexParameters.CylinderPoint p => z.time.val) hab
+    have ha1 := (coverPoint hp C a).time.property.2
+    change (coverPoint hp C a).time.val / 2 =
+      (1 + (coverPoint hp D b).time.val) / 2 at h
+    have hb0 := (coverPoint hp D b).time.property.1
     linarith
   obtain ⟨qa, wa, hpa, hva⟩ := hC a hta
   obtain ⟨qb, wb, hpb, hvb⟩ := hD b htb
@@ -210,13 +210,13 @@ theorem combinedAssignment_upper_represents_right
   rintro ⟨g, ⟨q, i⟩⟩ htime
   cases q with
   | inl q =>
-      have hle := (C.vertex q i).time.2.2
-      change (C.vertex q i).time.1 / 2 = 1 at htime
+      have hle := (C.vertex q i).time.property.2
+      change (C.vertex q i).time.val / 2 = 1 at htime
       exfalso
       linarith
   | inr q =>
-      have hcomponent : (D.vertex q i).time.1 = 1 := by
-        change (1 + (D.vertex q i).time.1) / 2 = 1 at htime
+      have hcomponent : (D.vertex q i).time.val = 1 := by
+        change (1 + (D.vertex q i).time.val) / 2 = 1 at htime
         linarith
       obtain ⟨r, w, hpnt, hval⟩ := hb (g, (q, i)) hcomponent
       refine ⟨r, w, ?_, ?_⟩
@@ -241,8 +241,8 @@ theorem combinedAssignment_lower_represents_left
   rintro ⟨g, ⟨q, i⟩⟩ htime
   cases q with
   | inl q =>
-      have hcomponent : (C.vertex q i).time.1 = 0 := by
-        change (C.vertex q i).time.1 / 2 = 0 at htime
+      have hcomponent : (C.vertex q i).time.val = 0 := by
+        change (C.vertex q i).time.val / 2 = 0 at htime
         linarith
       obtain ⟨r, w, hpnt, hval⟩ := ha (g, (q, i)) hcomponent
       refine ⟨r, w, ?_, ?_⟩
@@ -251,8 +251,8 @@ theorem combinedAssignment_lower_represents_left
       · change vectorValue hp C a (Quotient.mk _ (g, (q, i))) = _
         exact hval
   | inr q =>
-      have hnonneg := (D.vertex q i).time.2.1
-      change (1 + (D.vertex q i).time.1) / 2 = 0 at htime
+      have hnonneg := (D.vertex q i).time.property.1
+      change (1 + (D.vertex q i).time.val) / 2 = 0 at htime
       exfalso
       linarith
 

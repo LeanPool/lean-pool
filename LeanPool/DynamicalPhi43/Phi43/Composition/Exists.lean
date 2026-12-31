@@ -46,7 +46,7 @@ theorem norm_toHolderBesov_le_of_enorm (η : NegExponent) {w : C(Torus3, ℝ)} {
 /-- **The one-model restart composition**, with the explicit constants `compTime`,
 `compR₀`, `compK`. -/
 theorem restart_fixedPoint_exists_explicit (κ : Kappa) (η : NegExponent) (hη₁ : -2 / 3 < (η : ℝ))
-    (hκη : κ.1 < -1 / 2 - η) (N : ℕ) (hN : 3 ≤ N) (Gc : ℕ → ℝ) (hGc : ∀ L, 0 ≤ Gc L) :
+    (hκη : κ.val < -1 / 2 - η) (N : ℕ) (hN : 3 ≤ N) (Gc : ℕ → ℝ) (hGc : ∀ L, 0 ≤ Gc L) :
       ∀ L' B : ℝ, 1 ≤ L' → 1 ≤ B → ∀ {T s : ℝ} {ψ : ℝ → C(Torus3, ℝ)} {noise : CanonicalNoise}
         {Cg : ℝ} {q : ℕ}
         {hg : ∀ k : ℕ, k ≤ 4 → ∀ z : ParabolicSpace,
@@ -137,7 +137,7 @@ theorem restart_fixedPoint_exists_explicit (κ : Kappa) (η : NegExponent) (hη�
 
 /-- **The one-model restart composition**, existential form. -/
 theorem restart_fixedPoint_exists (κ : Kappa) (η : NegExponent) (hη₁ : -2 / 3 < (η : ℝ))
-    (hκη : κ.1 < -1 / 2 - η) (N : ℕ) (hN : 3 ≤ N) (Gc : ℕ → ℝ) (hGc : ∀ L, 0 ≤ Gc L) :
+    (hκη : κ.val < -1 / 2 - η) (N : ℕ) (hN : 3 ≤ N) (Gc : ℕ → ℝ) (hGc : ∀ L, 0 ≤ Gc L) :
     ∃ t₀ R₀ K : ℝ → ℝ → ℝ,
       (∀ L' B : ℝ, 1 ≤ L' → 1 ≤ B → 0 < t₀ L' B ∧ t₀ L' B ≤ 1 ∧ 0 ≤ R₀ L' B ∧ 0 ≤ K L' B) ∧
       ∀ L' B : ℝ, 1 ≤ L' → 1 ≤ B → ∀ {T s : ℝ} {ψ : ℝ → C(Torus3, ℝ)} {noise : CanonicalNoise}

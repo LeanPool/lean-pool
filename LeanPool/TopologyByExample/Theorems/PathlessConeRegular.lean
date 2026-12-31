@@ -60,7 +60,7 @@ instance [CompletelyRegularSpace X] : CompletelyRegularSpace (PathlessCone X) :=
     obtain ⟨g, hg, hg0, hg1⟩ := CompletelyRegularSpace.completely_regular
       p.2.val (Iic a) isClosed_Iic (not_le.mpr hap)
     let F : X × PathlessConeHeight → unitInterval := fun q ↦ max (f q) (g q.2.val)
-    have hF : Continuous F := hf.max (hg.comp (continuous_subtype_val.comp continuous_snd))
+    have hF : Continuous F := hf.max (hg.comp (continuous_subtypeVal.comp continuous_snd))
     have hF1 (q : X × PathlessConeHeight) (hq : q.2.val < a) : F q = 1 := by
       change max (f q) (g q.2.val) = 1
       rw [hg1 hq.le]

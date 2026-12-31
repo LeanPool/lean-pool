@@ -288,7 +288,7 @@ theorem det_exp_eq_vandermonde_mul_gtIntegral : ∀ {d : ℕ} (a b : Fin d → �
         · intro p hp
           have h1 : Fin.last d ≠ p := fun h => hp h.symm
           have h2 : (p : ℕ) ≠ (Fin.last d : ℕ) + 1 := by
-            have := p.2
+            have := p.isLt
             simp only [Fin.val_last]
             omega
           simp only [L, Matrix.of_apply, h1, h2, ↓reduceIte, zero_mul]
@@ -665,7 +665,7 @@ theorem strictAnti_shiftVec {d : ℕ} {f : ℕ → ℕ} (hf : Antitone f) :
   intro p q hpq
   have h1 := hf (Fin.le_def.1 hpq.le)
   have h2 : (p : ℕ) < q := hpq
-  have h3 := q.2
+  have h3 := q.isLt
   simp only [shiftVec]
   have h4 : ((d - 1 - q : ℕ) : ℝ) + 1 ≤ ((d - 1 - p : ℕ) : ℝ) := by
     exact_mod_cast (by omega : d - 1 - q + 1 ≤ d - 1 - p)
@@ -772,7 +772,7 @@ theorem alternantMatrix_eq_exp (μ : YoungDiagram) {d : ℕ} {x : Fin d → ℝ}
       Matrix.of fun i j => Real.exp (Real.log (x i) * shiftVec d μ.rowLen j) := by
   ext i j
   simp only [alternantMatrix, Matrix.of_apply]
-  rw [shiftVec_rowLen_eq, mul_comm, Real.exp_nat_mul, Real.exp_log (hx i)]
+  rw [shiftVec_rowLen_eq, mul_comm, Real.exp_natCast_mul, Real.exp_log (hx i)]
   rfl
 
 theorem prod_Ioi_shiftVec (μ : YoungDiagram) (d : ℕ) :
@@ -897,7 +897,7 @@ theorem schurPoly_mul_le_of_dominates {ν μ : YoungDiagram} {d : ℕ} (hcard : 
     intro ε hε
     have hzpos : ∀ i, 0 < z ε i := fun i => by
       have h1 : (0 : ℝ) < ((d - i : ℕ) : ℝ) := by
-        have := i.2
+        have := i.isLt
         exact_mod_cast (by omega : 0 < d - (i : ℕ))
       have := hx (σ i)
       simp only [hz, hy, Function.comp_apply]
@@ -906,7 +906,7 @@ theorem schurPoly_mul_le_of_dominates {ν μ : YoungDiagram} {d : ℕ} (hcard : 
       intro i j hij
       have h1 := hyA hij.le
       have h2 : ((d - j : ℕ) : ℝ) < ((d - i : ℕ) : ℝ) := by
-        have := j.2
+        have := j.isLt
         have : (i : ℕ) < j := hij
         exact_mod_cast (by omega : d - (j : ℕ) < d - i)
       simp only [hz]
@@ -975,7 +975,7 @@ theorem aeval_hsymm_eq_tupleHsymm (x : Fin d → R) (m : ℕ) :
   refine sum_bij' (fun s _ => (e s : Fin d → ℕ))
     (fun k hk => e.symm ⟨k, Finset.Nat.mem_antidiagonalTuple.1 hk⟩) (fun s _ => ?_)
     (fun _ _ => mem_univ _) (fun s _ => ?_) (fun k hk => ?_) (fun s _ => ?_)
-  · exact Finset.Nat.mem_antidiagonalTuple.2 (e s).2
+  · exact Finset.Nat.mem_antidiagonalTuple.2 (e s).property
   · simp
   · simp
   · rfl
@@ -1250,7 +1250,7 @@ theorem sum_good_eq_sum_horizStrips (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ d
       have h2 := ν.rowLen_anti (i + 1) j (Fin.lt_def.1 hij)
       have h3 := hle j
       have h4 : (i : ℕ) < j := hij
-      have h5 := j.2
+      have h5 := j.isLt
       simp only [shiftedRowLen] at hb
       omega
   · intro ν₁ h₁ ν₂ h₂ h
@@ -1309,7 +1309,7 @@ theorem sum_good_eq_sum_horizStrips (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ d
       · simp only [w, ht, ↓reduceDIte]
         exact Nat.zero_le _
     · funext j
-      simp only [hνrow, w, j.2, ↓reduceDIte, Fin.eta]
+      simp only [hνrow, w, j.isLt, ↓reduceDIte, Fin.eta]
       omega
   · intro ν hν
     have hle := YoungAux.rowLen_le_of_le (mem_horizStrips.1 hν).2.2.1

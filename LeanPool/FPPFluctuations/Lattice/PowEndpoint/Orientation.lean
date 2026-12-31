@@ -33,13 +33,13 @@ private theorem pow_endpoint_tilt_price_eq (μ : PtNorm 1) {n : ℕ} (hn : 0 < (
 /-- The integer rounding of a slope (v) has adjusted shape cost within
 twice the vertical time constant of the adjusted cost at (v). -/
 theorem pow_endpoint_round_tilt (μ : PtNorm 1) {n : ℕ} (hn : 8 ≤ n)
-    (a : ℤ) {q v : ℝ} (hq : |q| ≤ μ.1 (pt2 0 1)) (hv : |v| ≤ 7 / 4) :
+    (a : ℤ) {q v : ℝ} (hq : |q| ≤ μ.val (pt2 0 1)) (hv : |v| ≤ 7 / 4) :
     ∃ k : ℤ, |(a : ℝ) - k| ≤ 2 * n ∧
       n * slopeCost μ (((a : ℝ) - k) / n) + q * ((k : ℝ) - a) ≤
-        n * (slopeCost μ v - q * v) + 2 * μ.1 (pt2 0 1) := by
+        n * (slopeCost μ v - q * v) + 2 * μ.val (pt2 0 1) := by
   let k := a - ⌊(n : ℝ) * v⌋
   let x := ((a : ℝ) - k) / n
-  let V := μ.1 (pt2 0 1)
+  let V := μ.val (pt2 0 1)
   have hn₈ : (8 : ℝ) ≤ n := by exact_mod_cast hn
   have hn₀ : (0 : ℝ) < n := by linarith only [hn₈]
   have hV : 0 ≤ V := apply_nonneg _ _
@@ -75,7 +75,7 @@ strip upper error on a bounded slope range. The vertical gap excludes the
 complement of this range and gives a minimum in that finite range. -/
 theorem pow_endpoint_attained_on_side (μ : PtNorm 1) {κ B : ℝ} (hκ : 0 < κ) (hB : 0 ≤ B) :
     ∃ R : ℕ, 2 ≤ R ∧ ∀ {n : ℕ} (_hn : 8 ≤ n) (ω : Config 1)
-      (a j k₀ : ℤ) {q σ Δ : ℝ} (_hq : |q| ≤ μ.1 (pt2 0 1) - 3 * κ)
+      (a j k₀ : ℤ) {q σ Δ : ℝ} (_hq : |q| ≤ μ.val (pt2 0 1) - 3 * κ)
       (_hk₀ : |(a : ℝ) - k₀| ≤ 2 * n)
       (_hcut : ∀ r : ℝ, (n : ℝ) ≤ r → r ^ (4 / 5 : ℝ) ≤ κ * r)
       (_hlo : ∀ k : ℤ, n * slopeCost μ (((a : ℝ) - k) / n) -
@@ -88,7 +88,7 @@ theorem pow_endpoint_attained_on_side (μ : PtNorm 1) {κ B : ℝ} (hκ : 0 < κ
       (_hΔ : ((1 + (R : ℝ)) ^ (4 / 5 : ℝ) + B) * (n : ℝ) ^ (4 / 5 : ℝ) < Δ),
       ∃ k : ℤ, 0 < σ * ((k : ℝ) - j) ∧
         powLinearCost n q a ω = ((powEndpointTime n ω k a + q * ((k : ℝ) - a) : ℝ) : EReal) := by
-  let V := μ.1 (pt2 0 1)
+  let V := μ.val (pt2 0 1)
   let A := slopeCost μ 0
   let K := A + 4 * V + B
   let R := ⌈(K + A + κ + 1) / (2 * κ)⌉₊ + 2
@@ -129,7 +129,7 @@ theorem pow_endpoint_attained_on_side (μ : PtNorm 1) {κ B : ℝ} (hκ : 0 < κ
     have hnorm := pow_timeConstant_pt2_lower μ (n : ℝ) ((a : ℝ) - k)
     rw [abs_of_pos hn₀] at hnorm
     change V * x - A * n ≤ _ at hnorm
-    have hnorm' : μ.1 (pt2 (n : ℝ) ((a : ℝ) - k)) =
+    have hnorm' : μ.val (pt2 (n : ℝ) ((a : ℝ) - k)) =
         n * slopeCost μ (((a : ℝ) - k) / n) := by
       have he : (n : ℝ) • pt2 1 (((a : ℝ) - k) / n) = pt2 (n : ℝ) ((a : ℝ) - k) := by
         rw [apGeom_pt2_smul, mul_one, mul_div_cancel₀ _ hn₀.ne']

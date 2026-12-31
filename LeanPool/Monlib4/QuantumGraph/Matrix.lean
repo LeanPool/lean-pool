@@ -83,14 +83,14 @@ lemma Module.Dual.IsFaithfulPosMap.inner_coord_onb
   exact hφ.inner_coord _ _
 
 /-- Matrix transpose as a star-algebra equivalence to the opposite algebra. -/
-noncomputable abbrev Matrix.transposeStarAlgEquiv (ι : Type*) [Fintype ι] [DecidableEq ι] :
+noncomputable abbrev Matrix.transposeStarAlgEquiv (ι : Type*) [Fintype ι] :
   Matrix ι ι ℂ ≃⋆ₐ[ℂ] (Matrix ι ι ℂ)ᵐᵒᵖ :=
 StarAlgEquiv.ofAlgEquiv (transposeAlgEquiv ι ℂ ℂ) (fun _ => rfl)
-theorem Matrix.transposeStarAlgEquiv_apply {ι : Type*} [Fintype ι] [DecidableEq ι]
+theorem Matrix.transposeStarAlgEquiv_apply {ι : Type*} [Fintype ι]
   (x : Matrix ι ι ℂ) :
   Matrix.transposeStarAlgEquiv ι x = MulOpposite.op (xᵀ) :=
 rfl
-theorem Matrix.transposeStarAlgEquiv_symm_apply {ι : Type*} [Fintype ι] [DecidableEq ι]
+theorem Matrix.transposeStarAlgEquiv_symm_apply {ι : Type*} [Fintype ι]
   (x : (Matrix ι ι ℂ)ᵐᵒᵖ) :
   (Matrix.transposeStarAlgEquiv ι).symm x = x.unopᵀ :=
 rfl
@@ -172,7 +172,7 @@ theorem QuantumGraph.Real.matrix_isOrthogonalProjection
     LinearMap.isOrthogonalProjection_iff]
   rw [IsIdempotentElem, ← _root_.map_mul,
     ← map_mul (tensorToKronecker (R := ℂ) (m := n) (n := n)),
-    ← map_mul (StarAlgEquiv.lTensor _ _), ← Psi.schurMul, hA.1]
+    ← map_mul (StarAlgEquiv.lTensor _ _), ← Psi.schurMul, hA.isIdempotentElem]
   refine ⟨rfl, ?_⟩
   rw [isSelfAdjoint_iff, ← map_star]
   rw [(StarAlgEquiv.injective onb.toMatrix.symm).eq_iff]
@@ -467,7 +467,7 @@ theorem Matrix.traceLinearMap_comp_tensorToKronecker {n : Type*} [DecidableEq n]
 by ext; simp [TensorProduct.toKronecker_apply, trace_kronecker]
 
 theorem traceLinearMap_comp_transposeStarAlgEquiv_symm
-  {n : Type*} [DecidableEq n] [Fintype n] :
+  {n : Type*} [Fintype n] :
   traceLinearMap n ℂ ℂ ∘ₗ (transposeStarAlgEquiv n).symm.toLinearMap
     = traceLinearMap n ℂ ℂ ∘ₗ (unop ℂ).toLinearMap :=
 by rfl

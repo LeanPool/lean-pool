@@ -243,19 +243,20 @@ def Ray (f : ℝ → Y) (A : ℝ) : Prop :=
 
 theorem Ray.divides {f : ℝ → Y} {A s t : ℝ} (hf : Ray f A)
     (hs : 0 ≤ s) (ht : 0 ≤ t) (u : Fraction) : Divides u (f s) (f t) (f (mix u s t)) := by
-  have hm : 0 ≤ mix u s t := add_nonneg (mul_nonneg (sub_nonneg.mpr u.2.2) hs)
-    (mul_nonneg u.2.1 ht)
+  have hm : 0 ≤ mix u s t := add_nonneg (mul_nonneg (sub_nonneg.mpr u.property.2) hs)
+    (mul_nonneg u.property.1 ht)
   rw [Divides, hf _ _ hs hm, hf _ _ hm ht, hf _ _ hs ht]
   have eq : s - mix u s t = u.val * (s - t) := by unfold mix; simp only [smul_eq_mul]; ring
   have eq' : mix u s t - t = (1 - u.val) * (s - t) := by unfold mix; simp only [smul_eq_mul]; ring
-  rw [eq, eq', abs_mul, abs_mul, abs_of_nonneg u.2.1, abs_of_nonneg (sub_nonneg.mpr u.2.2)]
+  rw [eq, eq', abs_mul, abs_mul, abs_of_nonneg u.property.1,
+      abs_of_nonneg (sub_nonneg.mpr u.property.2)]
   exact ⟨mul_assoc _ _ _, mul_assoc _ _ _⟩
 
 private def weight (v : Coord) : ℝ := v.1 + v.2
 
 private theorem mix_pos (t : Fraction) {x y : Coord} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     0 ≤ mix t x y :=
-  add_nonneg (smul_nonneg (sub_nonneg.mpr t.2.2) hx) (smul_nonneg t.2.1 hy)
+  add_nonneg (smul_nonneg (sub_nonneg.mpr t.property.2) hx) (smul_nonneg t.property.1 hy)
 
 /-- Boundary values are preserved up to zero distance, since the
 ambient metric need not separate points. -/

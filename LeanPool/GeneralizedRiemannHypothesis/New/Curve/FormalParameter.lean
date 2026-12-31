@@ -60,7 +60,8 @@ lemma CMLattice.jet_theta_prod_integral {d} [PrimeSevenModEight d] (C : CMLattic
             simpa [*, ↓← mul_assoc, ↓← sq, ↓map_sqrt_neg_sq, smul_eq_C_mul, add_mem_cancel_right,
               taylorVia_translatedWp_mem_phiSeriesRing] using
               C.isSeriesGenerator_translatedWpDeriv.smul_mem ((valRingCp p).mul_mem
-              (C.norm_le_one_of_isogeny (C.5 (sqrt_neg_mem_quadInt _))) l.2.2.2.2.1) (one_mem _)
+              (C.norm_le_one_of_isogeny (C.mul_mem_of_quadInt (sqrt_neg_mem_quadInt _)))
+              l.2.2.2.2.1) (one_mem _)
         rcases hf with g | hf
         · use (C.isSeriesGenerator_translatedWpDeriv.norm_coeff_le_one g).1
           simp [*, C.deriv_mem_phiSeriesRing g]
@@ -89,7 +90,8 @@ lemma CMLattice.jet_theta_prod_integral {d} [PrimeSevenModEight d] (C : CMLattic
   (by apply Q.induction_on <;> simp_all [jet_mul_X, ← MvPolynomial.monomial_zero'] : ∀ F ∈ S, jet _
   _ F ∈ _) _ (prod_mem fun i _ ↦ by
     obtain ⟨f, hf, he⟩ := C.rescale_translate_eq_theta_pow_mul
-      (exists_isIsogeny_of_mul_mem_lattice (C.5 (conj_mem_quadInt u))).choose_spec h0 (w i)
+      (exists_isIsogeny_of_mul_mem_lattice (C.mul_mem_of_quadInt (conj_mem_quadInt u))).choose_spec
+      h0 (w i)
     have nonzero : ιₚ (conj δ) ≠ 0 := by simp [h0]
     have ht : substAlgHom (s i) (taylorVia ιₚ C.θ) ∈ S := l.2.2.1 ▸ m (.inr (by simp))
     have hf' : substAlgHom (s i) f ∈ S := m (.inl hf)
@@ -106,7 +108,7 @@ variable {p e Q} [h : Fact (Prime p)]
 lemma exists_norm_eq_inv_pow_bounds x t ε J k (hQ : p ^ e = Q + 1) (H : e ≠ 0 ∧ ε ≤ 1 ∧ x + 1 + Q *
   J = p * t + ε + Q * k := by omega) : ∃ a, ‖(x + 1 : ℂ_[p])‖ = (↑p)⁻¹ ^ a ∧ (1 < a → p < x + 1) ∧
   (a = 0 ∨ k ≡ ε + J [MOD p]) ∧ ∀ n ≤ p, n * (a - e) ≤ k + t := by
-  obtain ⟨h1, h2, v, _⟩ := h.1.one_lt, le_of_dvd x.succ_pos (pow_multiplicity_dvd p (x + 1)),
+  obtain ⟨h1, h2, v, _⟩ := h.out.one_lt, le_of_dvd x.succ_pos (pow_multiplicity_dvd p (x + 1)),
     dvd_pow_self p H.1
   exact ⟨multiplicity p (x + 1), by
       simpa only [padicValNat_def, Nat.cast_add, Nat.cast_one] using
@@ -190,11 +192,11 @@ lemma norm_coeff_le_of_deriv (hp : 13 ≤ p) (he : e = 1 ∨ e = 2) (hQ : p ^ e 
   have exponentNonzero : e ≠ 0 := by omega
   by_cases first : k = p + 1
   · subst k
-    have different : 1 ≠ p ^ e := _root_.ne_of_lt (_root_.one_lt_pow₀ h.1.one_lt exponentNonzero)
+    have different : 1 ≠ p ^ e := _root_.ne_of_lt (_root_.one_lt_pow₀ h.out.one_lt exponentNonzero)
     simp [PowerSeries.coeff_X_pow, different]
   by_cases second : k = p + p ^ e
   · subst k
-    simp [PowerSeries.coeff_X_pow, h.1.ne_one, exponentNonzero]
+    simp [PowerSeries.coeff_X_pow, h.out.ne_one, exponentNonzero]
   have leP : ‖μ.coeff k‖ ≤ ‖P‖ := by simpa [first, second] using coeffBound (k := k)
   simp only [PowerSeries.coeff_X_pow, first, second, ite_false, map_smul, smul_eq_mul, map_sub,
     mul_zero, sub_zero, norm_mul, _root_.norm_inv]
@@ -345,10 +347,10 @@ ny ∈ Λ.
 Normal form of theta series at non-split primes. -/
 lemma CMLattice.exists_formal_parameter {d} [PrimeSevenModEight d] (C : CMLattice d) {p : ℕ} [Fact
   p.Prime] [PadicPlace p] : ∃ e ϖ, ∃ (π : valRingCp p) (S E : (valRingCp p)⟦X⟧), (e ≠ 0 ∧ ‖ϖ‖ =
-  p ^ (-nonsplitWeight d p) ∧ (↑p)⁻¹ ≤ ‖π.1‖ ∧ ‖π.1‖ < 1 ∧ (seriesToCp S).constantCoeff = 0 ∧
+  p ^ (-nonsplitWeight d p) ∧ (↑p)⁻¹ ≤ ‖π.val‖ ∧ ‖π.val‖ < 1 ∧ (seriesToCp S).constantCoeff = 0 ∧
   S - S ^ p ^ e = X + π • E ∧ ∃ T ∈ C.phiSeriesRing, rescale ϖ T = ϖ • seriesToCp S) ∧
-  (chiK d p ≠ 1 → 13 ≤ p → ∃ u₀ u₁ u₂ : valRingCp p, ∃ R ψ, ‖π.1‖ = p ^ ((chiK d p - 1) / 2 : ℝ) ∧
-  (e = 1 ∧ p = d ∨ e = 2 ∧ u₀ = 0 ∧ ‖u₁.1‖ = 1) ∧ ψ = seriesToCp (u₀ • X ^ 2 + u₁ • S ^ (p + 1) +
+  (chiK d p ≠ 1 → 13 ≤ p → ∃ u₀ u₁ u₂ : valRingCp p, ∃ R ψ, ‖π.val‖ = p ^ ((chiK d p - 1) / 2 : ℝ) ∧
+  (e = 1 ∧ p = d ∨ e = 2 ∧ u₀ = 0 ∧ ‖u₁.val‖ = 1) ∧ ψ = seriesToCp (u₀ • X ^ 2 + u₁ • S ^ (p + 1) +
   u₂ • S ^ (p + p ^ e) + π • R) ∧ ψ.constantCoeff = 0 ∧ ∀ n, p.Coprime n → ∃ N κ : ℂ_[p],
   (‖N‖ = 1 ∧ ‖κ‖ = p ^ ((1 - chiK d p) / 2 - 1 / (p - 1) : ℝ)) ∧ ∀ y : ℂ, n * y ∈ C.Λ → ∃ V, rescale
   ϖ (taylorVia ιₚ (C.twistedTranslate 1 y C.θ)) = rescale N (expSubst (κ • ψ) * seriesToCp V)) := by
@@ -360,7 +362,7 @@ lemma CMLattice.exists_formal_parameter {d} [PrimeSevenModEight d] (C : CMLattic
     he.bot_lt p m).1 (by simp [*])).norm_natCast_eq_one ℂ_[p],
     @HasEnoughRootsOfUnity.prim ℂ_[p] _ m _
   obtain ⟨nζ, G, g : @IsSeriesGenerator p _ seriesToCp.range X, tX : @seriesToCp p _ _ X = X, l⟩ :=
-    (hζ.isOfFinOrder M.1).norm_eq_one, C.isSeriesGenerator_translatedWpDeriv, by
+    (hζ.isOfFinOrder M.out).norm_eq_one, C.isSeriesGenerator_translatedWpDeriv, by
     simp [IsSeriesGenerator, eq_comm], map_X _, hm ▸ le_self_pow he p
   have hi (i : ℤ) := hL (ζ ^ i, _) (mem_normPairClosure_of_pow_eq _ (by simp [*])
     (by simp [*, pow_succ, ← zpow_natCast, zpow_comm ζ i, hζ.zpow_eq_one]))
@@ -371,7 +373,7 @@ lemma CMLattice.exists_formal_parameter {d} [PrimeSevenModEight d] (C : CMLattic
   obtain ⟨sZ : HasSubst Z, Z1⟩ := by simpa, by simpa [*] using congr(coeff 1 $TZ)
   have equivariant (i : ℕ) : ζ ^ i • T = rescale (ζ ^ i) T := by
     ext
-    simp +contextual [T, pow_right_comm ζ i, pow_eq_pow_of_modEq (b := 1) _ hζ.1]
+    simp +contextual [T, pow_right_comm ζ i, pow_eq_pow_of_modEq (b := 1) _ hζ.pow_eq_one]
   have inverseRescale (a : ℂ_[p]) : subst (subst Z (rescale a T)) Z = a • Z := by
     have ht : HasSubst T := HasSubst.of_constantCoeff_zero' hT.1
     have hRescaled : HasSubst (rescale a T) := HasSubst.of_constantCoeff_zero' (by simp [hT.1])
@@ -408,7 +410,8 @@ lemma CMLattice.exists_formal_parameter {d} [PrimeSevenModEight d] (C : CMLattic
     (by simp [*]; ring) norm_p_lt_one k) ∘ mem_range_seriesToCp.1 ∘ hZ.1
   replace τt : coeff (m + 1) Z = -(ϖ ^ m)⁻¹ := by simp [τt]
   have cg k := (mem_range_seriesToCp.1 hg (m + 1)).eq_of_not_lt (K.elim k fun K k ↦
-    C.exists_unit_coeff_degree_le Z0 Z1 hZ.1 ⟨C.5 ha, by simp [*]⟩ K.2.1.pow hg (by simp [*])
+    C.exists_unit_coeff_degree_le Z0 Z1 hZ.1 ⟨C.mul_mem_of_quadInt ha, by simp [*]⟩ K.2.1.pow hg (by
+        simp [*])
     (inverseRescale _) fun n h ↦ (hm ▸ h).eq_or_lt.elim (· ▸ k.ne) (by simp +contextual [← cZ _ · T,
     hπ.ne, apply_ite, *]))
   have normalizedBound :
@@ -494,7 +497,8 @@ lemma CMLattice.exists_formal_parameter {d} [PrimeSevenModEight d] (C : CMLattic
     simp [ψ, *], fun n k ↦ have : n ≠ 0 := (by simp [·, t.ne'] at k)
     ⟨(n * m)⁻¹, -(n * m) ^ 2 * κ, cast (by simp [k.norm_natCast_eq_one, *]) scaleNorm, fun y hy ↦
       (C.rescale_translate_eq_theta_pow_mul
-      (δ := ↑(n * m)) ⟨C.5 (by simp [mul_mem]), by simp_rw [map_natCast]; norm_cast⟩ (by simp [*])
+      (δ := ↑(n * m)) ⟨C.mul_mem_of_quadInt (by simp [mul_mem]), by
+      simp_rw [map_natCast]; norm_cast⟩ (by simp [*])
       (by simpa [mul_assoc, mul_comm n] using nsmul_mem hy m)).elim fun _ e ↦ ⟨c (g.rescale_mem
       (by simpa [↓mem_range_seriesToCp, apply_ite] using hπ.le) (hZ.1 (mul_mem (pow_mem
       (prod_mem (t := .range m) fun i _ ↦ G.rescale_mem (hi i).1 (hi (-i)).2.1) (n * m * n)) e.1))),

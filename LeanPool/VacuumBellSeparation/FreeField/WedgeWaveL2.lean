@@ -28,12 +28,12 @@ open scoped ENNReal
 theorem continuous_wedgeWave_momentum (m : ℝ) (F : RealTestFunction) (ζ : ℂ) :
     Continuous (wedgeWave m F ζ) := by
   have hc : Continuous (fun q : EuclideanSpace ℝ (Fin 3) × Spacetime =>
-      Complex.exp (Complex.I * boostPhase m (-ζ) q.1 q.2) * (F.1 q.2 : ℂ)) :=
+      Complex.exp (Complex.I * boostPhase m (-ζ) q.1 q.2) * (F.val q.2 : ℂ)) :=
     (Complex.continuous_exp.comp (continuous_const.mul
       (continuous_boostPhase_comp m (-ζ) continuous_fst continuous_snd))).mul
       (Complex.continuous_ofReal.comp ((continuous_testFunction F).comp continuous_snd))
   apply continuousOn_univ.mp
-  exact continuousOn_integral_of_compact_support F.2.2 hc.continuousOn
+  exact continuousOn_integral_of_compact_support F.property.2 hc.continuousOn
     (fun p x _ hx => by simp only [image_eq_zero_of_notMem_tsupport hx,
       Complex.ofReal_zero, mul_zero])
 
@@ -46,11 +46,11 @@ theorem integrable_inv_dispersion_pow_four_massShell {m : ℝ} (hm : 0 < m) :
 
 theorem maxCoordDerivNorm_nonneg (F : RealTestFunction) (N : ℕ) :
     0 ≤ maxCoordDerivNorm F N :=
-  (integral_nonneg fun x => abs_nonneg (((dirDeriv (coordDir 0))^[N] F).1 x)).trans
+  (integral_nonneg fun x => abs_nonneg (((dirDeriv (coordDir 0))^[N] F).val x)).trans
     (le_maxCoordDerivNorm F N 0)
 
 theorem memLp_wedgeWave_mul_I {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
-    (hF : tsupport F.1 ⊆ leftWedge 0) {θ : ℝ} (hθ₀ : 0 ≤ θ) (hθπ : θ ≤ Real.pi) :
+    (hF : tsupport F.val ⊆ leftWedge 0) {θ : ℝ} (hθ₀ : 0 ≤ θ) (hθπ : θ ≤ Real.pi) :
     MemLp (wedgeWave m F ((θ : ℂ) * Complex.I)) 2 (oneParticleMeasure m) := by
   have hc := continuous_wedgeWave_momentum m F ((θ : ℂ) * Complex.I)
   rw [memLp_two_iff_integrable_sq_norm hc.aestronglyMeasurable]
@@ -71,7 +71,7 @@ theorem wedgeWave_eq_imaginary_boost (m : ℝ) (F : RealTestFunction) (ζ : ℂ)
     wedgeWave_add_ofReal m ζ.re F ((ζ.im : ℂ) * Complex.I) p
 
 theorem memLp_wedgeWave_closedStrip {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
-    (hF : tsupport F.1 ⊆ leftWedge 0) {ζ : ℂ} (hζ : 0 ≤ ζ.im ∧ ζ.im ≤ Real.pi) :
+    (hF : tsupport F.val ⊆ leftWedge 0) {ζ : ℂ} (hζ : 0 ≤ ζ.im ∧ ζ.im ≤ Real.pi) :
     MemLp (wedgeWave m F ζ) 2 (oneParticleMeasure m) := by
   have he : wedgeWave m F ζ =
       wedgeWave m F ((ζ.im : ℂ) * Complex.I) ∘ shellBoost m ζ.re :=
@@ -82,17 +82,17 @@ theorem memLp_wedgeWave_closedStrip {m : ℝ} (hm : 0 < m) (F : RealTestFunction
 
 /-- Wedge wave L². -/
 noncomputable def wedgeWaveL2 {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
-    (hF : tsupport F.1 ⊆ leftWedge 0) (ζ : ℂ) (hζ : 0 ≤ ζ.im ∧ ζ.im ≤ Real.pi) :
+    (hF : tsupport F.val ⊆ leftWedge 0) (ζ : ℂ) (hζ : 0 ≤ ζ.im ∧ ζ.im ≤ Real.pi) :
     Lp ℂ 2 (oneParticleMeasure m) :=
   (memLp_wedgeWave_closedStrip hm F hF hζ).toLp (wedgeWave m F ζ)
 
 theorem wedgeWaveL2_ae {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
-    (hF : tsupport F.1 ⊆ leftWedge 0) (ζ : ℂ) (hζ : 0 ≤ ζ.im ∧ ζ.im ≤ Real.pi) :
+    (hF : tsupport F.val ⊆ leftWedge 0) (ζ : ℂ) (hζ : 0 ≤ ζ.im ∧ ζ.im ≤ Real.pi) :
     wedgeWaveL2 hm F hF ζ hζ =ᵐ[oneParticleMeasure m] wedgeWave m F ζ :=
   (memLp_wedgeWave_closedStrip hm F hF hζ).coeFn_toLp
 
 theorem wedgeWaveL2_zero {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
-    (hF : tsupport F.1 ⊆ leftWedge 0) :
+    (hF : tsupport F.val ⊆ leftWedge 0) :
     wedgeWaveL2 hm F hF 0 ⟨le_rfl, Real.pi_pos.le⟩ = oneParticleL2 hm F := by
   apply Lp.ext
   filter_upwards [wedgeWaveL2_ae hm F hF 0 ⟨le_rfl, Real.pi_pos.le⟩,
@@ -102,7 +102,7 @@ theorem wedgeWaveL2_zero {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
 /-- A bounded real-rapidity slab retains one common polynomial majorant.
 This is the bound needed for local L2 continuity and holomorphy. -/
 theorem norm_wedgeWave_closedStrip_le {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
-    (hF : tsupport F.1 ⊆ leftWedge 0) {ζ : ℂ} (hζ : 0 ≤ ζ.im ∧ ζ.im ≤ Real.pi)
+    (hF : tsupport F.val ⊆ leftWedge 0) {ζ : ℂ} (hζ : 0 ≤ ζ.im ∧ ζ.im ≤ Real.pi)
     {B : ℝ} (hB : |ζ.re| ≤ B) (p : EuclideanSpace ℝ (Fin 3)) :
     ‖wedgeWave m F ζ p‖ ≤
       (2 * Real.exp B / dispersion m p) ^ 2 * maxCoordDerivNorm F 2 := by

@@ -42,11 +42,11 @@ abbrev Edge (n : Nat) := { e : Tuple 4 n // Function.Injective e }
 namespace Vertex
 
 /-- First coordinate `a` of a vertex `(a,b,c)`. -/
-def a {n : Nat} (v : Vertex n) : Sym n := v.1 ⟨0, by decide⟩
+def a {n : Nat} (v : Vertex n) : Sym n := v.val ⟨0, of_decide_eq_true rfl⟩
 /-- Second coordinate `b` of a vertex `(a,b,c)`. -/
-def b {n : Nat} (v : Vertex n) : Sym n := v.1 ⟨1, by decide⟩
+def b {n : Nat} (v : Vertex n) : Sym n := v.val ⟨1, of_decide_eq_true rfl⟩
 /-- Third coordinate `c` of a vertex `(a,b,c)`. -/
-def c {n : Nat} (v : Vertex n) : Sym n := v.1 ⟨2, by decide⟩
+def c {n : Nat} (v : Vertex n) : Sym n := v.val ⟨2, of_decide_eq_true rfl⟩
 
 end Vertex
 
@@ -54,11 +54,11 @@ namespace Edge
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def srcIndex (i : Fin 3) : Fin 4 :=
-  ⟨i.1, Nat.lt_trans i.2 (by decide)⟩
+  ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def dstIndex (i : Fin 3) : Fin 4 :=
-  ⟨i.1 + 1, Nat.succ_lt_succ i.2⟩
+  ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩
 
 @[simp] lemma srcIndex_zero : srcIndex (0 : Fin 3) = (0 : Fin 4) := by
   ext
@@ -86,20 +86,13 @@ def dstIndex (i : Fin 3) : Fin 4 :=
 
 /-- Source vertex of an edge `(a,b,c,d)`, i.e. `(a,b,c)`. -/
 def src {n : Nat} (e : Edge n) : Vertex n :=
-  ⟨fun i => e.1 (srcIndex i), by
-    intro i j hij
-    have h4 : srcIndex i = srcIndex j := e.2 hij
-    apply Fin.ext
-    simpa [srcIndex] using congrArg Fin.val h4⟩
+  ⟨fun i => e.val (srcIndex i),
+    fun _ _ hij => Fin.ext (congrArg Fin.val (e.property hij) :)⟩
 
 /-- Target vertex of an edge `(a,b,c,d)`, i.e. `(b,c,d)`. -/
 def dst {n : Nat} (e : Edge n) : Vertex n :=
-  ⟨fun i => e.1 (dstIndex i), by
-    intro i j hij
-    have h4 : dstIndex i = dstIndex j := e.2 hij
-    apply Fin.ext
-    have hval : (i.1 + 1) = (j.1 + 1) := by simpa [dstIndex] using congrArg Fin.val h4
-    exact Nat.succ.inj hval⟩
+  ⟨fun i => e.val (dstIndex i),
+    fun _ _ hij => Fin.ext (Nat.succ.inj (congrArg Fin.val (e.property hij) :))⟩
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def monochromatic {n : Nat} (f : Vertex n → Bool) (e : Edge n) : Prop :=

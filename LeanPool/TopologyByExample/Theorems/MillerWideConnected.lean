@@ -63,7 +63,7 @@ theorem widelyConnectedSpace_of_countable_composant_intersections
       exact Subtype.ext (hs (mem_image_of_mem _ hx) (mem_image_of_mem _ hy))
     have hd := dense_of_countable_composant_intersections hM
       (show (Subtype.val '' S : Set X) ⊆ M from by rintro _ ⟨x, _, rfl⟩; exact x.property)
-      (hS.image Subtype.val continuous_subtype_val.continuousOn) hnon
+      (hS.image Subtype.val continuous_subtypeVal.continuousOn) hnon
     exact fun x ↦ hd x.val
 
 /-- Removing one point from a widely connected T1 space leaves a connected set. -/

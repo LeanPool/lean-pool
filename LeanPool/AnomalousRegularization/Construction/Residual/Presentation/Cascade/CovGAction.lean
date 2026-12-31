@@ -55,7 +55,7 @@ abbrev CovGLabel (k : ℤ) :=
 abbrev CovGLb (k : ℤ) := meanLetter (fLiftData F k) (F.CcT k)
 
 /-- The glued mean letter on the frame's observation window. -/
-abbrev CovGCE (Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn F.G.comps) (fun v => hr v.1.root)) :=
+abbrev CovGCE (Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn F.G.comps) (fun v => hr v.val.root)) :=
   ceLetter (ocObsPulses D.α D.q D.Λ F.m F.tp (F.tp + fTobs F))
     (fun k => F.G.actualFamily.weight (oddSlotOf k))
     (ocEll D.q D.Λ F.m (D.κ F.m) ^ 2) (fRho F)
@@ -235,7 +235,7 @@ theorem CovGNativeCE_budget {Acl ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
       (((wKlift Dm F.depth F.N Acl ell + 1 : ℕ) : ℕ∞) : WithTop ℕ∞) := by exact_mod_cast hK
   have hbound := (Classical.choose_spec (ceLetter_means_bound.{0, 0} F.N Dm K
     (CycleComparison.Charts.chartJetConst (2 ^ 25) (2 ^ (-25 : ℤ))))).2
-      (ι := CompIn F.G.comps) (h := fun v => hr v.1.root)
+      (ι := CompIn F.G.comps) (h := fun v => hr v.val.root)
   have hb := hbound
     (ocObsPulses D.α D.q D.Λ F.m F.tp (F.tp + fTobs F))
     (fun k => F.G.actualFamily.weight (oddSlotOf k))
@@ -463,8 +463,8 @@ abbrev CovGFlow (k : ℤ) := fun s y => D.flowOf (F.m - 1) s y (D.slotAnchor F.m
 abbrev CovGInvFlow (k : ℤ) := fun s y => D.flowOf (F.m - 1) (D.slotAnchor F.m k) y s
 
 /-- One unweighted pulse of the physical menu flux. -/
-def CovGPF (r : ℕ) (a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root)
-    (k : ℤ) (t : ℝ) (z : Vec 2) (v : CompIn F.G.comps) : Fin 2 → hr v.1.root :=
+def CovGPF (r : ℕ) (a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root)
+    (k : ℤ) (t : ℝ) (z : Vec 2) (v : CompIn F.G.comps) : Fin 2 → hr v.val.root :=
   ∑ n ∈ Finset.Icc 2 (F.N + Dm), if hk : Odd k then
     pulseMeanFluxEuler (D.cellScaleSq F.m) (liftLength D F.m)
       (ocDStar D.q D.Λ F.m (D.κ F.m) (D.κ (F.m - 1)) / liftLength D F.m) n r
@@ -494,7 +494,7 @@ private theorem CovG_window_mem (hA : CovGNativeAgreement F)
 
 private theorem CovG_gluedMeanFlux_eq (hA : CovGNativeAgreement F)
     (g : CovGNativeWindow F law) (r : ℕ)
-    (a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root) {t : ℝ}
+    (a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root) {t : ℝ}
     (ht : t ∈ Set.Icc F.tp (F.tp + fTobs F)) (z : Vec 2) (v : CompIn F.G.comps) :
     gluedMeanFlux F.G F.m {r} (Finset.Icc 2 (F.N + Dm)) F.CcT a t z v =
       ∑ k ∈ ocObsPulses D.α D.q D.Λ F.m F.tp (F.tp + fTobs F),
@@ -547,7 +547,7 @@ theorem CovGNativePF_action {Acl ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
     (p : CovGNativePulse F law Acl ell CG CW Ca Sb) (hA : CovGNativeAgreement F)
     (g : CovGNativeWindow F law) (hN : 1 ≤ F.N)
     (hh : ℕ) (hhh : hh ≤ F.depth)
-    (f : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root) (t : ℝ)
+    (f : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root) (t : ℝ)
     (hf : ContDiff ℝ ((F.N + Dm : ℕ) : ℕ∞) (f t))
     (ht : t ∈ Set.Icc F.tp (F.tp + fTobs F)) (k : ℤ)
     (hk : k ∈ ocObsPulses D.α D.q D.Λ F.m F.tp (F.tp + fTobs F))
@@ -619,7 +619,7 @@ theorem CovGNativeCE_action {Acl ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
     (p : CovGNativePulse F law Acl ell CG CW Ca Sb) (hA : CovGNativeAgreement F)
     (g : CovGNativeWindow F law) (hN : 1 ≤ F.N)
     (hh : ℕ) (hhh : hh ≤ F.depth)
-    (f : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root) (t : ℝ)
+    (f : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root) (t : ℝ)
     (hf : ContDiff ℝ ((F.N + Dm : ℕ) : ℕ∞) (f t))
     (ht : t ∈ Set.Icc F.tp (F.tp + fTobs F)) (y : Vec 2) (v : CompIn F.G.comps) :
     toFluxL (menuGluedMeanFlux F.Mn F.G F.m {hh}
@@ -660,7 +660,7 @@ theorem CovGNativeGrade_action {Acl ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : �
     (p : CovGNativePulse F law Acl ell CG CW Ca Sb) (hA : CovGNativeAgreement F)
     (g : CovGNativeWindow F law) (hN : 1 ≤ F.N)
     (rs : Finset ℕ) (hrs : ∀ hh ∈ rs, hh ≤ F.depth)
-    (f : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root) (t : ℝ)
+    (f : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root) (t : ℝ)
     (hf : ContDiff ℝ ((F.N + Dm : ℕ) : ℕ∞) (f t))
     (ht : t ∈ Set.Icc F.tp (F.tp + fTobs F)) (y : Vec 2) (v : CompIn F.G.comps) :
     toFluxL (menuGluedMeanFlux F.Mn F.G F.m rs
@@ -696,11 +696,11 @@ theorem CovGNativeGrade_data {Acl ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
      (hN : 1 ≤ F.N)
     (hfamily : CovGFamily F) (hSb : 0 ≤ Sb)
     (rs : Finset ℕ) (hrs : ∀ hh ∈ rs, hh ≤ F.depth)
-    (f : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root)
+    (f : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root)
     (hf : ∀ v, ∀ t ∈ Set.Icc F.tp (F.tp + fTobs F),
       ContDiff ℝ ((K + (F.N + Dm) + 1 : ℕ) : ℕ∞) (fun y => f t y v))
     (hp : ∀ v, ∀ t ∈ Set.Icc F.tp (F.tp + fTobs F), IsZ2Periodic (fun y => f t y v)) :
-    Nonempty (CovTruncCoefficientData (h := fun v : CompIn F.G.comps => hr v.1.root)
+    Nonempty (CovTruncCoefficientData (h := fun v : CompIn F.G.comps => hr v.val.root)
       K (F.N + Dm) F.tp (F.tp + fTobs F) (fRho F)
       (covTruncGradientCoefficientConst K (F.N + Dm) *
         (D.κ (F.m - 1) * CovGNativeCEConst F.N Dm K
@@ -713,7 +713,7 @@ theorem CovGNativeGrade_data {Acl ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
   have hb := fun v u => CovGNativeGrade_budget F law p K hK g hfamily rs hrs v u
   have hSchur := CovGNativeGrade_schur F law p K g hfamily hSb rs
   apply covTruncCoefficientData_of_scalar_letters
-    (h := fun v : CompIn F.G.comps => hr v.1.root)
+    (h := fun v : CompIn F.G.comps => hr v.val.root)
     (CovGNativeGradeCoefficient F rs) g.rho_pos (F.G.mass law) _
     (CovGNativeGradePrice F law p K rs)
   · intro v u
@@ -738,7 +738,7 @@ theorem CovGNativeGrade_data {Acl ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
 theorem CovGNativePulse_cutoff {Acl ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
     (p : CovGNativePulse F law Acl ell CG CW Ca Sb) (hA : CovGNativeAgreement F)
     (g : CovGNativeWindow F law) (hN : 1 ≤ F.N)
-    (f : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root) (t : ℝ)
+    (f : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root) (t : ℝ)
     (hf : ContDiff ℝ ((F.N + Dm : ℕ) : ℕ∞) (f t))
     (ht : t ∈ Set.Icc F.tp (F.tp + fTobs F)) (k : ℤ)
     (hk : k ∈ ocObsPulses D.α D.q D.Λ F.m F.tp (F.tp + fTobs F))
@@ -791,7 +791,7 @@ theorem CovGNativePulse_cutoff {Acl ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : �
 theorem CovGNativeDiag_tail {Acl ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
     (p : CovGNativePulse F law Acl ell CG CW Ca Sb) (hA : CovGNativeAgreement F)
     (g : CovGNativeWindow F law) (hN : 1 ≤ F.N) (hDm : 1 ≤ Dm)
-    (f : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root) (t : ℝ)
+    (f : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root) (t : ℝ)
     (hf : ContDiff ℝ ((F.N + Dm : ℕ) : ℕ∞) (f t))
     (ht : t ∈ Set.Icc F.tp (F.tp + fTobs F)) (y : Vec 2) (v : CompIn F.G.comps) :
     menuGluedMeanFlux F.Mn F.G F.m {0}
@@ -819,7 +819,7 @@ theorem CovGNativeDiag_tail {Acl ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
   · by_cases hw : ocCutoff D.α D.q D.Λ F.m k t = 0
     · rw [hw, zero_smul]
     · have hz := CovGNativePulse_cutoff F law p hA g hN f t hf ht k hkobs hw n hnN hnR y v
-      exact (congrArg (fun Z : Fin 2 → hr v.1.root =>
+      exact (congrArg (fun Z : Fin 2 → hr v.val.root =>
         ocCutoff D.α D.q D.Λ F.m k t • Z) hz).trans (smul_zero _)
   · rfl
 

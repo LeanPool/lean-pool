@@ -925,7 +925,7 @@ theorem conv_weighted_sq_le [MeasurableSpace E] [BorelSpace E] {κ : Vec 2 → �
       (((measurable_const.mul hwb).pow_const _).mul hκ.norm)
   have hh : Measurable fun y => ENNReal.ofReal (wbase ϖ y ^ (-(n : ℝ) / 2) * ‖f y‖) :=
     ENNReal.measurable_ofReal.comp ((hwb.pow_const _).mul hf.norm)
-  refine le_trans (lintegral_mono fun y => pow_le_pow_left' (conv_weighted_pointwise κ f n ϖ y) 2)
+  refine le_trans (lintegral_mono fun y => pow_le_pow_left (conv_weighted_pointwise κ f n ϖ y) 2)
     ?_
   exact young2 ha hh hfin
 
@@ -977,7 +977,7 @@ theorem jet_component_le [MeasurableSpace E] [BorelSpace E]
       Real.eNorm_of_nonneg (mul_nonneg (Real.rpow_nonneg (wbase_pos ϖ z).le _) (norm_nonneg _))
     simp only [e1, e2]
     refine hsq.trans ?_
-    exact mul_le_mul' (pow_le_pow_left' (hA w) 2) le_rfl
+    exact mul_le_mul' (pow_le_pow_left (hA w) 2) le_rfl
   have hpt : ∀ z, ‖wbase ϖ z ^ (-(n : ℝ) / 2) *
         Real.sqrt (∑ w : DerivativeWord2 a, ‖orderedDerivative w (conv κ f) z‖ ^ 2)‖ ≤
       ‖(∑ w : DerivativeWord2 a, g w) z‖ := by

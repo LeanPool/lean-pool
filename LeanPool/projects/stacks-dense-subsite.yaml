@@ -1,0 +1,97 @@
+slug: stacks-dense-subsite
+title: Stacks over a dense subsite
+summary: For a small dense subsite C of S, restriction sends stacks over S to stacks over C.
+  It induces equivalences on the categories of cartesian functors between stacks. Every stack
+  over C is equivalent to the restriction of a stack over S. The adapted Lean development also
+  proves the hom-equivalence for any fibred source and a stack target along a fully faithful
+  cover-dense functor. It relates the descent definition of a stack to Mathlib's pseudofunctor
+  definition via the Grothendieck construction.
+branch: category theory
+entry_module: LeanPool.StacksDenseSubsite
+authors:
+- Michel Hua
+source:
+  title: 'J. Giraud, Cohomologie non abélienne, Grundlehren der mathematischen Wissenschaften 179'
+  authors:
+  - Jean Giraud
+  doi: 10.1007/978-3-662-62103-5
+  github_repo: Commutator-IO/GrothendieckArchivesProofs
+  commit: 6bd27fcf7995a9d286d12e47f4ac0b74448db75b
+  notes: >-
+    Giraud II.3.1.1 gives preservation under base change. Theorem II.3.3.1 compares
+    stacks when the functor of sites induces an equivalence on sheaves. Remark II.3.3.4
+    discusses the associated-topos case and points to the comparison lemma for sheaves.
+    The main theorem is the dense-subsite application. The more general hom-equivalence
+    with a fibred source and a stack target is from the pinned Lean development.
+    The adapted proofs cite Grothendieck's 1973 Buffalo topos lectures, part 1, at 7:44:33
+    for cartesian gluing and 7:45:38 for stack comparison.
+    https://www.youtube.com/watch?v=URU5jgTvjhU&t=27938s
+    The port proves the restriction, hom-equivalence and extension results in the stated
+    universes and relates its descent definition to Mathlib's stacks.
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The author reports that an AI system predominantly produced the Lean proofs. The adapted
+  Lean source credits Michel Hua.
+main_declarations:
+- LeanPool.StacksDenseSubsite.stack_restriction_dense
+- LeanPool.StacksDenseSubsite.exists_restr_isEquivOver
+- LeanPool.StacksDenseSubsite.exists_restr_isEquivOver_of_isStack
+- LeanPool.StacksDenseSubsite.Extension.isDescentStack
+- LeanPool.StacksDenseSubsite.isDescentStack_of_restr
+- LeanPool.StacksDenseSubsite.isStack_iff_isDescentStack
+- LeanPool.StacksDenseSubsite.IsDescentStack.restr
+- LeanPool.StacksDenseSubsite.restrHom_isEquivalence
+- LeanPool.StacksDenseSubsite.restrHom_isEquivalence_of_isStack
+- LeanPool.StacksDenseSubsite.IsDescentStack.gluesHom_of_covers
+- LeanPool.StacksDenseSubsite.IsDescentStack.gluesObj_of_covers
+main_results:
+- declaration: LeanPool.StacksDenseSubsite.stack_restriction_dense
+  informal: For a small dense subsite C of S, the restriction sends stacks to stacks, is an
+    equivalence on the categories of the cartesian functors between two stacks, and every stack
+    over C is equivalent to the restriction of a stack over S.
+  source_ref: Giraud, Cohomologie non abélienne, Chapter II, Proposition 3.1.1,
+    Theorem 3.3.1 and Remark 3.3.4, https://doi.org/10.1007/978-3-662-62103-5_4.
+- declaration: LeanPool.StacksDenseSubsite.exists_restr_isEquivOver
+  informal: Every stack over a dense subsite is equivalent to the restriction of a stack over the
+    site.
+- declaration: LeanPool.StacksDenseSubsite.exists_restr_isEquivOver_of_isStack
+  informal: The Grothendieck construction of a stack in the sense of Mathlib over a dense subsite
+    is equivalent to the restriction of a stack over the site.
+- declaration: LeanPool.StacksDenseSubsite.Extension.isDescentStack
+  informal: The extension to S of a stack over a dense subsite C, whose objects over E are the
+    cartesian functors from the category of the objects of C over E, is a stack.
+- declaration: LeanPool.StacksDenseSubsite.isDescentStack_of_restr
+  informal: A fibred category over S is a stack if its restriction to a dense subsite C is a stack
+    and if the arrows and the objects are glued along the objects of C over every object of S.
+- declaration: LeanPool.StacksDenseSubsite.isStack_iff_isDescentStack
+  informal: A pseudofunctor with values in categories is a stack in the sense of Mathlib if and
+    only if its Grothendieck construction is a fibred category in which the cartesian sections over
+    the covering sieves, and the arrows between them, are glued.
+- declaration: LeanPool.StacksDenseSubsite.IsDescentStack.restr
+  informal: The restriction of a stack to a dense subsite, by a fully faithful functor, is a stack.
+- declaration: LeanPool.StacksDenseSubsite.restrHom_isEquivalence
+  informal: For a fully faithful cover-dense functor from C to S, a fibred category X and a
+    stack Y over S, restriction gives an equivalence between cartesian functors from X to Y
+    and cartesian functors between their restrictions.
+  source_ref: Adapted from the pinned Lean development, GrothendieckArchivesProofs,
+    Buffalo/CategoryTheory/StackSheaves.lean, restrHom_isEquivalence.
+- declaration: LeanPool.StacksDenseSubsite.restrHom_isEquivalence_of_isStack
+  informal: The same equivalence when Y is the Grothendieck construction of a stack in the sense of
+    Mathlib.
+- declaration: LeanPool.StacksDenseSubsite.IsDescentStack.gluesHom_of_covers
+  informal: In a stack, the arrows are glued along every full diagram of objects over E which
+    covers E.
+- declaration: LeanPool.StacksDenseSubsite.IsDescentStack.gluesObj_of_covers
+  informal: In a stack, the objects are glued along every full and faithful diagram of objects over
+    E which covers E.
+tags:
+- stacks
+- fibred-categories
+- dense-subsite
+- descent
+msc:
+- 18F20
+- 18N10
+- 18D30

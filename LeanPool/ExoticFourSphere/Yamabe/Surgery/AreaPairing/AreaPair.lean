@@ -36,7 +36,7 @@ theorem pull_pair (a : Alternating E ℝ 2) (L : F →L[ℝ] E) (x y : F) :
 
 theorem prod_pair (a : Alternating E ℝ 2) (b : Alternating F ℝ 2) (x y : E × F) :
     productArea a b ![x, y] = a ![x.1, y.1] + b ![x.2, y.2] := by
-  rw [productArea, ContinuousAlternatingMap.add_apply, pull_pair, pull_pair]; rfl
+  rw [productArea, add_apply, pull_pair, pull_pair]; rfl
 
 theorem cyl_pair (u v : ℝ × ℝ) :
     Cyl.area ![u, v] = u.1 * v.2 - u.2 * v.1 := by

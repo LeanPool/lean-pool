@@ -90,7 +90,7 @@ theorem vorticityIntegral_continuous : Continuous U.vorticityIntegral :=
     (show Differentiable ℝ (realIntegral T hT U.vorticityNormPath) from
       fun t => (realIntegral_hasDerivAt T hT U.vorticityNormPath
           t).differentiableAt).continuous).comp
-        continuous_subtype_val
+        continuous_subtypeVal
 
 theorem vorticityIntegral_mono (s t : Icc (0 : ℝ) T) (hst : (s : ℝ) ≤ t) :
     U.vorticityIntegral s ≤ U.vorticityIntegral t :=

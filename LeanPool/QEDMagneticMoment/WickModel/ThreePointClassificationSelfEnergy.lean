@@ -50,14 +50,14 @@ variable {a b c : Fin 3}
 flavoring that a chain preserves is the all-electron one. -/
 theorem eq_electronFlavoring (hC : IsChain3 C a b c) {φ : Flavoring gauge3}
     (hφ : Preserves C φ) : φ = electronFlavoring gauge3 := by
-  have ha : φ.1 (Wick.fv a) = 0 := by
+  have ha : φ.val (Wick.fv a) = 0 := by
     have := hφ (.inl 0)
     rwa [hC.out] at this
-  have hb : φ.1 (Wick.fv b) = 0 := by
+  have hb : φ.val (Wick.fv b) = 0 := by
     have := hφ (.inr (Wick.fv a))
     rw [hC.ab] at this
     exact this.trans ha
-  have hc : φ.1 (Wick.fv c) = 0 := by
+  have hc : φ.val (Wick.fv c) = 0 := by
     have := hφ (.inr (Wick.fv b))
     rw [hC.bc] at this
     exact this.trans hb
@@ -70,7 +70,7 @@ theorem eq_electronFlavoring (hC : IsChain3 C a b c) {φ : Flavoring gauge3}
 
 /-- The fermion pairing of a chain is the 4-cycle `Ψ(x) → a → b → c → Ψ_bar(y)`. -/
 theorem fst_eq (hC : IsChain3 C a b c) :
-    C.1.1 = Equiv.swap (.inl 0) (.inr (Wick.fv c)) * Equiv.swap (.inl 0) (.inr (Wick.fv b)) *
+    C.val.1 = Equiv.swap (.inl 0) (.inr (Wick.fv c)) * Equiv.swap (.inl 0) (.inr (Wick.fv b)) *
       Equiv.swap (.inl 0) (.inr (Wick.fv a)) := by
   have hne : ∀ s t : Fin 3, s ≠ t → (Sum.inr (Wick.fv s) : Fin 1 ⊕ Wick.FermionVertex gauge3) ≠
       .inr (Wick.fv t) := fun s t h h' => h (fv3_injective (Sum.inr_injective h'))
@@ -226,7 +226,7 @@ theorem contractionAmplitude_eq (P : Params) (hC : IsSEin C a b c) (p' p ℓ : F
   have hprop : ∀ lor : Wick.PhotonSlot gauge3 → Fin 4,
       QED.OneLoop.photonPropagator P.mγ P.Λ P.ε
           (lineMomentum C ![p'] ![p] ![p' - p] ℓ (.inr hC.photonLine))
-          (lor hC.photonLine.1) (lor hC.photonLine.head) =
+          (lor hC.photonLine.val) (lor hC.photonLine.head) =
         QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (ℓ - p) (lor (Wick.ps b)) (lor (Wick.ps c)) :=
     fun lor => photonPropagator_of_pair (hC.lineMomentum_photonLine p' p ℓ) lor
       (hC.photon.line_spec _ _ _)
@@ -400,7 +400,7 @@ theorem contractionAmplitude_eq (P : Params) (hC : IsSEout C a b c) (p' p ℓ : 
   have hprop : ∀ lor : Wick.PhotonSlot gauge3 → Fin 4,
       QED.OneLoop.photonPropagator P.mγ P.Λ P.ε
           (lineMomentum C ![p'] ![p] ![p' - p] ℓ (.inr hC.photonLine))
-          (lor hC.photonLine.1) (lor hC.photonLine.head) =
+          (lor hC.photonLine.val) (lor hC.photonLine.head) =
         QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (ℓ - p') (lor (Wick.ps a)) (lor (Wick.ps b)) :=
     fun lor => photonPropagator_of_pair (hC.lineMomentum_photonLine p' p ℓ) lor
       (hC.photon.line_spec _ _ _)

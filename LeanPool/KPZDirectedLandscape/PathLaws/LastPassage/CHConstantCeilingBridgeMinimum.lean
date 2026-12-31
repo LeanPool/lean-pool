@@ -78,8 +78,8 @@ theorem ch_constant_ceiling_denominator_bound
 private theorem ceilingShift_map {a d c f : ℝ} (had : a < d) (hcf : c < f)
     (e b : ℝ) (ha : e + a = c) (hb : e + d = f) :
     (brownianBridgeLaw hcf 0 0 standardWienerPathLaw : Measure C(Icc c f, ℝ)).map
-      (fun (p : C(Icc c f, ℝ)) => (⟨fun t : Icc a d => p ⟨e + t.1, by constructor <;> linarith
-        [t.2.1, t.2.2]⟩ - b, by fun_prop⟩ : C(Icc a d, ℝ))) =
+      (fun (p : C(Icc c f, ℝ)) => (⟨fun t : Icc a d => p ⟨e + t.val, by constructor <;> linarith
+        [t.property.1, t.property.2]⟩ - b, by fun_prop⟩ : C(Icc a d, ℝ))) =
       brownianBridgeLaw had (-b) (-b) standardWienerPathLaw := by
   -- Align the interval endpoints with the unit affine rescaling.
   have ha' : e + (1 : ℝ≥0) * a = c := by simpa only [NNReal.coe_one, one_mul] using ha
@@ -91,7 +91,8 @@ private theorem ceilingShift_map {a d c f : ℝ} (had : a < d) (hcf : c < f)
     standardWienerPathLaw standardWienerPathLaw
     standardWienerPathLaw_isBrownian standardWienerPathLaw_isBrownian
   have hf : affineBridgeRescale (a := a) (b := d) 1 e (-b) 0 =
-      (fun p => ⟨fun t : Icc a d => p ⟨e + t.1, by constructor <;> linarith [t.2.1, t.2.2]⟩ - b,
+      (fun p => ⟨fun t : Icc a d => p ⟨e + t.val, by constructor <;> linarith [t.property.1,
+                                                       t.property.2]⟩ - b,
         by fun_prop⟩) := by
     funext p
     ext t
@@ -100,7 +101,7 @@ private theorem ceilingShift_map {a d c f : ℝ} (had : a < d) (hcf : c < f)
     congr 1
     apply congrArg p
     apply Subtype.ext
-    change e + (1 : ℝ≥0) * t.1 = e + t.1
+    change e + (1 : ℝ≥0) * t.val = e + t.val
     rw [NNReal.coe_one, one_mul]
   rw [hf] at hm
   simpa only [NNReal.coe_one, Real.sqrt_one, inv_one, one_mul, zero_mul, add_zero, zero_add] using
@@ -127,8 +128,9 @@ theorem ch_constant_ceiling_bridge_minimum_tail
   let μ : Measure C(Icc (-A) A, ℝ) := brownianBridgeLaw h (-b) (-b) standardWienerPathLaw
   let ν : Measure C(Icc (0 : ℝ) (T : ℝ), ℝ) := brownianBridgeLaw hT 0 0 standardWienerPathLaw
   let F : C(Icc (0 : ℝ) (T : ℝ), ℝ) → C(Icc (-A) A, ℝ) :=
-    fun p => ⟨fun t => p ⟨A + t.1, by change 0 ≤ A + t.1 ∧ A + t.1 ≤ 2*A; constructor <;> linarith
-      [t.2.1, t.2.2]⟩ - b, by fun_prop⟩
+    fun p => ⟨fun t => p ⟨A + t.val, by change 0 ≤ A + t.val ∧ A + t.val ≤ 2*A; constructor <;>
+                                          linarith
+      [t.property.1, t.property.2]⟩ - b, by fun_prop⟩
   let E : Set C(Icc (-A) A, ℝ) := {p | ∀ t, p t < -x}
   let C : Set C(Icc (-A) A, ℝ) := {p | ∃ t, p t < -b - u}
   let S : Set C(Icc (0 : ℝ) (T : ℝ), ℝ) := {p | ∀ t, p t < b - x}
@@ -153,29 +155,34 @@ theorem ch_constant_ceiling_bridge_minimum_tail
     simp only [Set.mem_preimage, E, S, Set.mem_ofPred_eq, F, ContinuousMap.coe_mk]
     constructor
     · intro hp t
-      let s : Icc (-A) A := ⟨t.1 - A, by have ht : t.1 ≤ 2 * A := t.2.2; constructor <;> linarith
-        [t.2.1]⟩
-      have ht : (⟨A + s.1, by change 0 ≤ A + s.1 ∧ A + s.1 ≤ 2*A; constructor <;> linarith [s.2.1,
-        s.2.2]⟩ : Icc (0 : ℝ) (T : ℝ)) = t := by ext; dsimp [s]; ring
+      let s : Icc (-A) A := ⟨t.val - A, by have ht : t.val ≤ 2 * A := t.property.2; constructor <;>
+                                             linarith
+        [t.property.1]⟩
+      have ht : (⟨A + s.val, by change 0 ≤ A + s.val ∧ A + s.val ≤ 2*A; constructor <;>
+                                  linarith [s.property.1,
+        s.property.2]⟩ : Icc (0 : ℝ) (T : ℝ)) = t := by ext; dsimp [s]; ring
       have hh := hp s
       rw [ht] at hh
       linarith
     · intro hp t
-      have hh := hp ⟨A + t.1, by change 0 ≤ A + t.1 ∧ A + t.1 ≤ 2*A; constructor <;> linarith
-        [t.2.1, t.2.2]⟩
+      have hh := hp ⟨A + t.val, by change 0 ≤ A + t.val ∧ A + t.val ≤ 2*A; constructor <;> linarith
+        [t.property.1, t.property.2]⟩
       linarith
   have hpreC : F ⁻¹' C = D := by
     ext p
     simp only [Set.mem_preimage, C, D, Set.mem_ofPred_eq, F, ContinuousMap.coe_mk]
     constructor
     · rintro ⟨t, ht⟩
-      exact ⟨⟨A + t.1, by change 0 ≤ A + t.1 ∧ A + t.1 ≤ 2*A; constructor <;> linarith [t.2.1,
-        t.2.2]⟩, by linarith⟩
+      exact ⟨⟨A + t.val, by change 0 ≤ A + t.val ∧ A + t.val ≤ 2*A; constructor <;>
+                              linarith [t.property.1,
+        t.property.2]⟩, by linarith⟩
     · rintro ⟨t, ht⟩
-      let s : Icc (-A) A := ⟨t.1 - A, by have ht : t.1 ≤ 2 * A := t.2.2; constructor <;> linarith
-        [t.2.1]⟩
-      have he : (⟨A + s.1, by change 0 ≤ A + s.1 ∧ A + s.1 ≤ 2*A; constructor <;> linarith [s.2.1,
-        s.2.2]⟩ : Icc (0 : ℝ) (T : ℝ)) = t := by ext; dsimp [s]; ring
+      let s : Icc (-A) A := ⟨t.val - A, by have ht : t.val ≤ 2 * A := t.property.2; constructor <;>
+                                             linarith
+        [t.property.1]⟩
+      have he : (⟨A + s.val, by change 0 ≤ A + s.val ∧ A + s.val ≤ 2*A; constructor <;>
+                                  linarith [s.property.1,
+        s.property.2]⟩ : Icc (0 : ℝ) (T : ℝ)) = t := by ext; dsimp [s]; ring
       refine ⟨s, ?_⟩
       rw [he]
       linarith
@@ -191,7 +198,7 @@ theorem ch_constant_ceiling_bridge_minimum_tail
   have hsurv : ν S = ENNReal.ofReal (1 - Real.exp (-(b-x)^2 / A)) := by
     rw [← hneg, Measure.map_apply (by fun_prop) hmS]
     have hs : (fun p : C(Icc (0 : ℝ) (T : ℝ), ℝ) => -p) ⁻¹' S = {p | ∀ t, -(b-x) < p t} := by
-      ext p; simp only [Set.mem_preimage, S, Set.mem_ofPred_eq, ContinuousMap.neg_apply];
+      ext p; simp only [Set.mem_preimage, S, Set.mem_ofPred_eq, neg_apply];
         constructor <;> intro hp t <;> specialize hp t <;> linarith
     rw [hs, ch_centered_bridge_strict_survival T hT (b-x) hgap0]
     apply congrArg ENNReal.ofReal
@@ -201,7 +208,7 @@ theorem ch_constant_ceiling_bridge_minimum_tail
   have hcross : ν D = ENNReal.ofReal (Real.exp (-(u^2) / A)) := by
     rw [← hneg, Measure.map_apply (by fun_prop) hmD]
     have hs : (fun p : C(Icc (0 : ℝ) (T : ℝ), ℝ) => -p) ⁻¹' D = {p | ∃ t, u < p t} := by
-      ext p; simp only [Set.mem_preimage, D, Set.mem_ofPred_eq, ContinuousMap.neg_apply];
+      ext p; simp only [Set.mem_preimage, D, Set.mem_ofPred_eq, neg_apply];
         constructor <;> rintro ⟨t, ht⟩ <;> exact ⟨t, by linarith⟩
     rw [hs, ch_centered_bridge_maximum_tail T hT u hu]
     apply congrArg ENNReal.ofReal

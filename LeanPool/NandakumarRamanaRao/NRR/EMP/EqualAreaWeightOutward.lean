@@ -91,7 +91,7 @@ lemma bodyCellSet_nonempty_of_areaVec_ne_zero
     (K : Geometry.ConvexBody Plane) (s : Fin n → Plane) (w : Fin n → Real)
     (i : Fin n) (hi : EMP.areaVec K s w i ≠ 0) :
     (PowerDiagram.bodyCellSet K s w i).Nonempty := by
-  rw [Set.nonempty_iff_ne_empty]
+  rw [← Set.ne_empty_iff_nonempty]
   intro hempty
   apply hi
   change PowerDiagram.bodyCellArea K s w i = 0

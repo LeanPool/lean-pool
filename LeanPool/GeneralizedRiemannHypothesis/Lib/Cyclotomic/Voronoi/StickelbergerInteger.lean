@@ -102,9 +102,9 @@ lemma exists_isStickelbergerBound (he : e ≠ 0) : ∃ X ≠ 0, X ≤ 2 ^ (N + e
     qify; replace hp (t : ℤ) := congr(eval ↑t $hp)
     simp_all [D, mul_add, bernoulli_eval_one_add, mul_pow]; field
   let g t := 2 * b (@val N t) + ite (t = 1) ((-1) ^ e) 0 + ite (t = -1) 1 0
-  let T := of fun s t : _ˣ ↦ g (t / s).1
-  have key O [CommRing O] (ψ : MulChar _ O) : T.map (↑) *ᵥ (ψ ·.1) = (∑ t, ψ t * g t) • (ψ ·.1) :=
-    by
+  let T := of fun s t : _ˣ ↦ g (t / s).val
+  have key O [CommRing O] (ψ : MulChar _ O) :
+      T.map (↑) *ᵥ (ψ ·.val) = (∑ t, ψ t * g t) • (ψ ·.val) := by
     ext s
     apply (Equiv.sum_comp (.mulLeft s) _).symm.trans
     simp only [Equiv.coe_mulLeft, map_apply, Units.val_mul, map_mul, Pi.smul_apply, smul_eq_mul,
@@ -123,6 +123,7 @@ lemma exists_isStickelbergerBound (he : e ≠ 0) : ∃ X ≠ 0, X ≤ 2 ^ (N + e
       sum_characters_eq, -map_units_inv, Units.val_inj] using congr(∑ χ, $(k χ) * χ a⁻¹)
   have detNonzero : (T.det : ℂ) ≠ 0 :=
     (Int.cast_det T).trans_ne (separatingLeft_iff_det_ne_zero.1 separates)
+  choose remainder expansion using fun x y : ℤ ↦ p.binom_expansion x y
   refine ⟨_, by simp_all [tsub_eq_zero_iff_le, add_assoc], ?_, fun l h ↦ (coprime_or_dvd_of_prime
     h _).elim (⟨_, add_modEq_right, ·, _, rfl⟩) (⟨1 + N + N, by simp, .of_dvd_left · (by simp),
     .mul_left ⟨T.det.natAbs, rfl⟩ _⟩), fun c h₃ O _ _ _ χ _ ↦ Dvd.elim (.trans ⟨_, by simpa
@@ -130,7 +131,7 @@ lemma exists_isStickelbergerBound (he : e ≠ 0) : ∃ X ≠ 0, X ≤ 2 ^ (N + e
     χ) 1))⟩ (by simp [← mul_assoc, ← sign_mul_self])) fun u U ↦ ⟨u * D * c ^ e * (e + 1), fun m _ hv
     ↦ (voronoi_congruence N e χ rfl hv h₃).elim fun v _ ↦
     ⟨2 * N * u * (D * v - (c ^ (e + 1) - 1) * ∑ t, χ t *
-    p.binomExpansion t.val (N * m)), congr(_ * $U - _).trans (mul_left_cancel₀ (ne ↑(N * m)) ?_)⟩⟩⟩
+    remainder t.val (N * m)), congr(_ * $U - _).trans (mul_left_cancel₀ (ne ↑(N * m)) ?_)⟩⟩⟩
   · have boundEntries (t) (ht : t ≤ N) : |b t| < M * 17 := by
       have fourierBound := (@hasSum_one_div_nat_pow_mul_fourier (e + 1) (by lia) (t / N) ·
         |>.norm_le_of_bounded (hasSum_zeta_two.mul_right 6) fun n ↦ by
@@ -138,13 +139,14 @@ lemma exists_isStickelbergerBound (he : e ≠ 0) : ∃ X ≠ 0, X ≤ 2 ^ (N + e
         cases n with
         | zero =>
           simp only [CharP.cast_eq_zero, ne_eq, Nat.add_eq_zero_iff, one_ne_zero, and_false,
-            not_false_eq_true, zero_pow, div_zero, norm_zero, fourier_apply, zero_smul,
+            not_false_eq_true, zero_pow, div_zero, norm_zero, AddCircle.fourier_apply, zero_smul,
             AddCircle.toCircle_zero, Circle.coe_one, norm_one, neg_zero, mul_one, norm_pow,
             norm_neg, one_pow, zero_mul, OfNat.ofNat_ne_zero, Std.le_refl]
         | succ n =>
           simp only [one_div, norm_inv, norm_pow, RCLike.norm_natCast, Int.natCast_add,
           Nat.cast_one,
-            fourier_apply, fourier_coe_apply', Int.cast_add, Int.cast_natCast, Int.cast_one,
+            AddCircle.fourier_apply, AddCircle.fourier_coe_apply', Int.cast_add, Int.cast_natCast,
+            Int.cast_one,
             ofReal_div, ofReal_natCast, ofReal_one, div_one, norm_exp, mul_re, re_ofNat, ofReal_re,
             im_ofNat, ofReal_im, mul_zero, sub_zero, I_re, mul_im, zero_mul, add_zero, I_im,
             mul_one,
@@ -189,11 +191,11 @@ lemma exists_isStickelbergerBound (he : e ≠ 0) : ∃ X ≠ 0, X ≤ 2 ^ (N + e
     trans
     all_goals
       try solve | apply_rules [tsub_le_self.trans, (factorial_le_pow _).trans,
-        pow_le_pow_left', mul_le_mul', Nat.lt_two_pow_self.le]
+        pow_le_pow_left, mul_le_mul', Nat.lt_two_pow_self.le]
     simp only [← pow_mul, ← pow_add]; gcongr; grw [totient_le]; lia
   · have : ∀ f [NeZero f] F, (range f).sum F = ∑ a, (F (@val f a) : O) | _ + 1, _ => sum_range
     replace U := congr(∑ t ∈ range $(add_comm N (N * m)), χ t * p.eval ↑t)
-    simp_all [add_comm (N * _), (p.binomExpansion _ (_ * _)).2, mul_add, g,
+    simp_all [add_comm (N * _), mul_add, g,
       ← mul_assoc, ← sum_mul, ↓sum_range_add, two_mul]; grind
 
 end GRH

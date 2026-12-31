@@ -374,7 +374,7 @@ private theorem SpecialPeriods.Threefold.EllipticGeometry.attaching_log_paramete
         SpecialPeriods.EllipticAttachingMeridians.clockwiseUnit t := by
   have hn : (j.order : ℂ) ≠ 0 := by exact_mod_cast j.order_pos.ne'
   simp only [CuspUniformization.exponential,
-    SpecialPeriods.EllipticAttachingMeridians.clockwiseUnit, ← Complex.exp_nat_mul,
+    SpecialPeriods.EllipticAttachingMeridians.clockwiseUnit, ← Complex.exp_natCast_mul,
     ← Complex.exp_add]
   congr 1
   field_simp
@@ -983,7 +983,7 @@ private theorem SpecialPeriods.Threefold.previousStageHom_surjective_of_overlapF
 
 private def SpecialPeriods.Threefold.stageRegularInclusion (s : Finset Puncture) :
     C(liftedPatch Option.none, partialPatch s) :=
-  ⟨fun x => ⟨x.val, regular_le_partialPatch s x.property⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun x => ⟨x.val, regular_le_partialPatch s x.property⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private theorem SpecialPeriods.Threefold.stageRegularInclusion_empty_fundamentalGroup_map_surjective
     (x : liftedPatch Option.none) :
@@ -1019,7 +1019,7 @@ private theorem SpecialPeriods.Threefold.stageRegularInclusion_fundamentalGroup_
     exact hcomp
 
 private def SpecialPeriods.Threefold.regularLiftedInclusion : C(liftedPatch Option.none, Space) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private theorem SpecialPeriods.Threefold.regularLiftedInclusion_fundamentalGroup_map_surjective
     (hF : ∀ i : Puncture, Function.Surjective (overlapFillingHom i))
@@ -1096,7 +1096,7 @@ private theorem SpecialPeriods.EllipticAttachingSurjectivity.fullCover_surjectiv
 
 private def SpecialPeriods.EllipticAttachingSurjectivity.powerDisc (m : ℕ) (r : ℝ) :
     TopologicalSpace.Opens SpecialPeriods.Disc :=
-  ⟨{z | ‖(z : ℂ)‖ ^ m < r}, isOpen_lt (continuous_subtype_val.norm.pow m) continuous_const⟩
+  ⟨{z | ‖(z : ℂ)‖ ^ m < r}, isOpen_lt (continuous_subtypeVal.norm.pow m) continuous_const⟩
 
 private def SpecialPeriods.EllipticAttachingSurjectivity.powerDiscRadius (m : ℕ) (r : ℝ) : ℝ :=
   r ^ (m : ℝ)⁻¹
@@ -1143,8 +1143,8 @@ private def SpecialPeriods.EllipticAttachingSurjectivity.powerDiscBallHomeomorph
       simpa only [Metric.mem_ball, dist_zero_right] using z.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
 
 private theorem
     SpecialPeriods.EllipticAttachingSurjectivity.powerDisc_contractibleSpace (m : ℕ) (r : ℝ)
@@ -1217,10 +1217,10 @@ private def SpecialPeriods.EllipticAttachingSurjectivity.smallCoverHomeomorph
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun :=
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).subtype_mk _
+    ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd).subtype_mk _
   continuous_invFun :=
-    ((continuous_fst.comp continuous_subtype_val).subtype_mk _).prodMk
-      (continuous_snd.comp continuous_subtype_val)
+    ((continuous_fst.comp continuous_subtypeVal).subtype_mk _).prodMk
+      (continuous_snd.comp continuous_subtypeVal)
 
 private def SpecialPeriods.EllipticAttachingSurjectivity.smallCover (P : HolomorphicPeriodMap ℂ ℍ)
     (h₁ : ∀ z : ℍ, P.point (SpecialPeriods.Triangle.generatorOneSL • z) = (P.point z).step₁)
@@ -1303,7 +1303,7 @@ private def SpecialPeriods.EllipticAttachingSurjectivity.puncturedPieceInclusion
     (h₂ : ∀ z : ℍ, P.point (SpecialPeriods.Triangle.generatorTwoSL • z) = (P.point z).step₂)
     (C : SpecialPeriods.Threefold.BaseCover) (j : Elliptic.Kind) :
     C(puncturedPiece P h₁ h₂ C j, SpecialPeriods.EllipticFilling.Piece P h₁ h₂ C j) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private theorem
   SpecialPeriods.EllipticAttachingSurjectivity.puncturedPieceInclusion_fundamentalGroup_surjective
@@ -1331,7 +1331,7 @@ attribute [local instance] SpecialPeriods.Threefold.specialEllipticPieceChartedS
     SpecialPeriods.Threefold.chartedSpace SpecialPeriods.Threefold.localPieceChartedSpace in
 private def SpecialPeriods.Threefold.ellipticPuncturedPieceInclusion (j : Elliptic.Kind) :
     C(ellipticPuncturedPiece j, SpecialEllipticPiece j) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 attribute [local instance] SpecialPeriods.Threefold.specialEllipticPieceChartedSpace
     SpecialPeriods.Threefold.chartedSpace SpecialPeriods.Threefold.localPieceChartedSpace in
@@ -1351,8 +1351,8 @@ private def SpecialPeriods.Threefold.overlapAsFillingSubsetHomeomorph (i : Punct
   invFun x := ⟨⟨x.val, x.property.2⟩, x.property.1⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
 
 attribute [local instance] SpecialPeriods.Threefold.specialEllipticPieceChartedSpace
     SpecialPeriods.Threefold.chartedSpace SpecialPeriods.Threefold.localPieceChartedSpace in
@@ -1535,7 +1535,7 @@ attribute [local instance] SpecialPeriods.triangleCompactifiedChartedSpace in
 private theorem SpecialPeriods.Threefold.CuspAttaching.overlapCoordinate_continuous :
     Continuous overlapCoordinate :=
   (SpecialPeriods.Threefold.specialBaseCover.fillingChart Option.none).continuous.comp
-    ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _)
+    ((continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _)
 
 attribute [local instance] SpecialPeriods.triangleCompactifiedChartedSpace in
 private theorem SpecialPeriods.Threefold.CuspAttaching.overlapCoordinate_ne_zero (b : OverlapBase) :
@@ -1788,7 +1788,7 @@ attribute [local instance] SpecialPeriods.triangleCompactifiedChartedSpace
     SpecialPeriods.Threefold.specialCuspPieceChartedSpace in
 private theorem SpecialPeriods.Threefold.CuspAttaching.attachedRegularSection_continuous :
     Continuous attachedRegularSection :=
-  regularSection_continuous.comp continuous_subtype_val
+  regularSection_continuous.comp continuous_subtypeVal
 
 attribute [local instance] SpecialPeriods.triangleCompactifiedChartedSpace
     SpecialPeriods.triangleRegularQuotientChartedSpace
@@ -1929,8 +1929,8 @@ private def SpecialPeriods.Threefold.CuspAttaching.fibreToOverlap (s : ℂ) :
     x :=
     ⟨fillingHomeomorph x.val, nonzeroFibre_mem_regular s x, (fillingHomeomorph x.val).property⟩
   continuous_toFun :=
-    (continuous_subtype_val.comp
-          (fillingHomeomorph.continuous.comp continuous_subtype_val)).subtype_mk
+    (continuous_subtypeVal.comp
+          (fillingHomeomorph.continuous.comp continuous_subtypeVal)).subtype_mk
       _
 
 attribute [local instance] SpecialPeriods.Threefold.localPieceChartedSpace
@@ -1941,7 +1941,7 @@ private theorem
     FundamentalGroup.map (SpecialPeriods.Threefold.overlapFillingInclusion Option.none)
         (fibreToOverlap s x) (FundamentalGroup.map (fibreToOverlap s) x γ) =
       homeomorphFundamentalGroupEquiv fillingHomeomorph x.val
-        (FundamentalGroup.map ⟨Subtype.val, continuous_subtype_val⟩ x γ) := by
+        (FundamentalGroup.map ⟨Subtype.val, continuous_subtypeVal⟩ x γ) := by
   obtain ⟨⟨p⟩⟩ := γ
   apply CategoryTheory.End.ext
   apply congrArg Path.Homotopic.Quotient.mk
@@ -1961,7 +1961,7 @@ private theorem SpecialPeriods.Threefold.CuspAttaching.exists_surjective_overlap
   have hlog := Real.log_neg hpos (hs.trans data.radius_lt_one)
   have hRp := data.smallDrift _ hpos hs
   let x : NonzeroFibre s := CuspUniformization.fibreBasePoint data.correction radius s hs hlog hRp
-  have hf : Function.Surjective (FundamentalGroup.map ⟨Subtype.val, continuous_subtype_val⟩ x) :=
+  have hf : Function.Surjective (FundamentalGroup.map ⟨Subtype.val, continuous_subtypeVal⟩ x) :=
     CuspUniformization.fibreInclusionFundamentalGroupMap_surjective data.correction radius s hs
       hlog hRp data.radius_pos data.radius_lt_one data.holomorphic data.smallDrift
   refine ⟨fibreToOverlap s x, ?_⟩

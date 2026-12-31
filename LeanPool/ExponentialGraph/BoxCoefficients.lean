@@ -33,7 +33,8 @@ theorem fromBox_coeff {n k : ℕ} {P : MvPolynomial (Vars n) ℚ} (hP : P ∈ bo
   ext d
   change (∑ e : BoxExponents n k, P.coeff (boxExponent e) • monomial (boxExponent e)
     (1 : ℚ)).coeff d = _
-  simp only [coeff_sum, coeff_smul, coeff_monomial, smul_eq_mul, mul_ite, mul_one, mul_zero]
+  simp only [coeff_sum, AddMonoidAlgebra.coeff_smul_apply, coeff_monomial, smul_eq_mul, mul_ite,
+    mul_one, mul_zero]
   by_cases hd : P.coeff d = 0
   · rw [hd]
     exact Finset.sum_eq_zero fun e _ ↦ by split_ifs with h <;> simp_all
@@ -48,7 +49,7 @@ theorem fromBox_coeff {n k : ℕ} {P : MvPolynomial (Vars n) ℚ} (hP : P ∈ bo
         funext j
         apply Fin.ext
         exact (boxExponent_apply f j).symm.trans (congrArg (· j) h.symm)
-      simp [Ne.symm hne]
+      simp [hne]
     · simp
 
 /-- Evaluation becomes a linear combination of the box monomial values. -/

@@ -431,7 +431,7 @@ theorem div_totient_lt (hPlatt : PlattGRH)
     have h3 : (210 : ℝ) ≤ ∏ i ∈ range k, (Nat.nth Nat.Prime i : ℝ) := by exact_mod_cast h1
     rw [Real.le_log_iff_exp_le hprodpos]
     have := Real.exp_one_lt_d9
-    calc Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_nat_mul]; norm_num
+    calc Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_natCast_mul]; norm_num
       _ ≤ (2.7182818286 : ℝ) ^ 4 := pow_le_pow_left₀ (Real.exp_pos 1).le this.le 4
       _ ≤ 210 := by norm_num
       _ ≤ _ := h3

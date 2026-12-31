@@ -203,7 +203,7 @@ theorem thm_2_1a_proof :
   have hG_edge : ∀ a b : P, G_hat.Adj a b → 0 < dist a b ∧ dist a b ≤ C * r :=
     fun _ _ h => ⟨dist_pos.mpr h.1, h.2.1⟩
   have hG_card : Nat.card G_hat.edgeSet ≤ Nat.card H.edgeSet := by
-    have hex : ∀ e' : G_hat.edgeSet, ∃ e : H.edgeSet, Sym2.map π e.1 = e'.1 := by
+    have hex : ∀ e' : G_hat.edgeSet, ∃ e : H.edgeSet, Sym2.map π e.val = e'.val := by
       rintro ⟨s', hs'⟩
       revert hs'
       refine Sym2.ind (fun a b hs' => ?_) s'
@@ -212,7 +212,7 @@ theorem thm_2_1a_proof :
       refine ⟨⟨s(u, v), H.mem_edgeSet.mpr huv⟩, ?_⟩
       simpa only [Sym2.map_mk] using hs
     let f : G_hat.edgeSet → H.edgeSet := fun e' => Classical.choose (hex e')
-    have hf_spec : ∀ e' : G_hat.edgeSet, Sym2.map π (f e').1 = e'.1 :=
+    have hf_spec : ∀ e' : G_hat.edgeSet, Sym2.map π (f e').val = e'.val :=
       fun e' => Classical.choose_spec (hex e')
     have hf_inj : Function.Injective f := by
       intro e₁ e₂ heq
@@ -345,31 +345,21 @@ lemma oneHotEmbed_injective {N q : ℕ} : Function.Injective (@oneHotEmbed N q) 
   · norm_num at hk
 
 /-- **Theorem 2.1(b) (Boolean-Hypercube Reduction Across `ℓ_p`, Module 1)** -/
-theorem thm_2_1b_proof :
-    ∀ (N q L rStar C₁ : ℕ), 2 ≤ N → 2 ≤ q → 1 ≤ rStar → N = 2 ^ L * rStar →
-      ∀ (p C : ℝ), 1 ≤ p → 1 ≤ C → ⌈C ^ p⌉₊ ≤ C₁ →
-        (∀ x y : Fin N → Fin q,
-          lpDist p (oneHotEmbed x) (oneHotEmbed y) = (2 * (hammingDist x y : ℝ)) ^ (1 / p)) ∧
-        (∀ (X : Finset (Fin N → Fin q)),
-          2 ≤ X.card →
-          (∀ x ∈ X, ∀ y ∈ X, x ≠ y → (rStar : ℝ) / 2 ≤ (hammingDist x y : ℝ)) →
-          ∀ (e : Fin X.card ≃ ↥X),
+theorem thm_2_1b_proof : ∀ (N q L rStar C₁ : ℕ), 2 ≤ N → 2 ≤ q → 1 ≤ rStar → N = 2 ^ L * rStar → ∀
+    (p C : ℝ), 1 ≤ p → 1 ≤ C → ⌈C ^ p⌉₊ ≤ C₁ → (∀ x y : Fin N → Fin q, lpDist p (oneHotEmbed x)
+    (oneHotEmbed y) = (2 * (hammingDist x y : ℝ)) ^ (1 / p)) ∧ (∀ (X : Finset (Fin N → Fin q)), 2
+    ≤ X.card → (∀ x ∈ X, ∀ y ∈ X, x ≠ y → (rStar : ℝ) / 2 ≤ (hammingDist x y : ℝ)) → ∀ (e : Fin
+    X.card ≃ ↥X),
             let P : Fin X.card → (Fin (N * q) → ℝ) := fun i => oneHotEmbed (e i).val
             (∀ i : Fin X.card, ∀ k : Fin (N * q), P i k = 0 ∨ P i k = 1) ∧
             Function.Injective P ∧
             aspectRatio p P ≤ (2 : ℝ) ^ (L + 1) ∧
-            ∀ (S : Type) [Fintype S]
-              (H : SimpleGraph (Fin X.card ⊕ S))
-              (w : Sym2 (Fin X.card ⊕ S) → ℝ),
-              IsNonMetricSteinerSpanner p P C H w →
-              ∃ G_hat : SimpleGraph ↥X,
-                Nat.card G_hat.edgeSet ≤ Nat.card H.edgeSet ∧
-                (∀ a b : ↥X, G_hat.Adj a b →
-                  0 < hammingDist a.val b.val ∧ hammingDist a.val b.val ≤ C₁ * rStar) ∧
-                (∀ x y : ↥X, hammingDist x.val y.val = rStar →
-                  ∃ q_walk : G_hat.Walk x y,
-                    q_walk.IsPath ∧
-                    ∀ z ∈ q_walk.support, hammingDist x.val z.val ≤ C₁ * rStar)) := by
+            ∀ (S : Type) [Fintype S] (H : SimpleGraph (Fin X.card ⊕ S)) (w : Sym2 (Fin X.card ⊕ S)
+              → ℝ), IsNonMetricSteinerSpanner p P C H w → ∃ G_hat : SimpleGraph ↥X, Nat.card
+              G_hat.edgeSet ≤ Nat.card H.edgeSet ∧ (∀ a b : ↥X, G_hat.Adj a b → 0 < hammingDist
+              a.val b.val ∧ hammingDist a.val b.val ≤ C₁ * rStar) ∧ (∀ x y : ↥X, hammingDist x.val
+              y.val = rStar → ∃ q_walk : G_hat.Walk x y, q_walk.IsPath ∧ ∀ z ∈ q_walk.support,
+              hammingDist x.val z.val ≤ C₁ * rStar)) := by
   intro N q L rStar C₁ _ _ hrStar hN_eq p C hp hC hC₁
   have hp_pos : 0 < p := lt_of_lt_of_le zero_lt_one hp
   have hp_ne : p ≠ 0 := ne_of_gt hp_pos
@@ -385,8 +375,7 @@ theorem thm_2_1b_proof :
     · exact Or.inr rfl
     · exact Or.inl rfl
   have h_onehot_inj := @oneHotEmbed_injective N q
-  have hP_inj : Function.Injective P :=
-    h_onehot_inj.comp (Subtype.val_injective.comp e.injective)
+  have hP_inj : Function.Injective P := h_onehot_inj.comp (Subtype.val_injective.comp e.injective)
   have hP_ar : aspectRatio p P ≤ (2 : ℝ) ^ (L + 1) := by
     have hlp_le : ∀ i j : Fin X.card,
         lpDist p (P i) (P j) ≤ (2 : ℝ) ^ (L + 1) * (rStar : ℝ) ^ (1 / p) := by
@@ -397,16 +386,13 @@ theorem thm_2_1b_proof :
           Finset.card_le_univ (Finset.univ.filter (fun v : Fin N => (e i).val v ≠ (e j).val v))
       have hd_cast : (hammingDist (e i).val (e j).val : ℝ) ≤ (2 ^ L : ℝ) * (rStar : ℝ) := by
         exact_mod_cast hd_nat
-      have h2d : 2 * (hammingDist (e i).val (e j).val : ℝ) ≤
-          (2 : ℝ) ^ (L + 1) * (rStar : ℝ) := by
+      have h2d : 2 * (hammingDist (e i).val (e j).val : ℝ) ≤ (2 : ℝ) ^ (L + 1) * (rStar : ℝ) := by
         rw [pow_succ]
         linarith
-      have hrpow1 : (2 * (hammingDist (e i).val (e j).val : ℝ)) ^ (1 / p) ≤
-          ((2 : ℝ) ^ (L + 1) * (rStar : ℝ)) ^ (1 / p) :=
-        Real.rpow_le_rpow (by positivity) h2d hinv_nn
-      have hrpow2 : ((2 : ℝ) ^ (L + 1) * (rStar : ℝ)) ^ (1 / p) =
-          ((2 : ℝ) ^ (L + 1)) ^ (1 / p) * (rStar : ℝ) ^ (1 / p) :=
-        Real.mul_rpow (by positivity) (by positivity)
+      have hrpow1 : (2 * (hammingDist (e i).val (e j).val : ℝ)) ^ (1 / p) ≤ ((2 : ℝ) ^ (L + 1) *
+        (rStar : ℝ)) ^ (1 / p) := Real.rpow_le_rpow (by positivity) h2d hinv_nn
+      have hrpow2 : ((2 : ℝ) ^ (L + 1) * (rStar : ℝ)) ^ (1 / p) = ((2 : ℝ) ^ (L + 1)) ^ (1 / p) *
+        (rStar : ℝ) ^ (1 / p) := Real.mul_rpow (by positivity) (by positivity)
       have h2L1_ge1 : (1 : ℝ) ≤ (2 : ℝ) ^ (L + 1) := one_le_pow₀ (by norm_num)
       have hrpow3 : ((2 : ℝ) ^ (L + 1)) ^ (1 / p) ≤ (2 : ℝ) ^ (L + 1) := by
         calc
@@ -422,8 +408,7 @@ theorem thm_2_1b_proof :
           mul_le_mul_of_nonneg_right hrpow3 (by positivity)
     have hlp_ge : ∀ i j : Fin X.card, i ≠ j → (rStar : ℝ) ^ (1 / p) ≤ lpDist p (P i) (P j) := by
       intro i j hij
-      have hval_ne : (e i).val ≠ (e j).val :=
-        fun h => hij (e.injective (Subtype.ext h))
+      have hval_ne : (e i).val ≠ (e j).val := fun h => hij (e.injective (Subtype.ext h))
       have hmin_ij : (rStar : ℝ) / 2 ≤ (hammingDist (e i).val (e j).val : ℝ) :=
         hX_min (e i).val (e i).prop (e j).val (e j).prop hval_ne
       have hmin2 : (rStar : ℝ) ≤ 2 * (hammingDist (e i).val (e j).val : ℝ) := by linarith
@@ -487,15 +472,13 @@ theorem thm_2_1b_proof :
     calc
       C ^ p ≤ (⌈C ^ p⌉₊ : ℝ) := Nat.le_ceil (C ^ p)
       _ ≤ (C₁ : ℝ) := by exact_mod_cast hC₁
-  have h_ham_le : ∀ i j : Fin X.card,
-      @dist (Fin X.card) msFin.toDist i j ≤ C * r →
+  have h_ham_le : ∀ i j : Fin X.card, @dist (Fin X.card) msFin.toDist i j ≤ C * r →
       hammingDist (e i).val (e j).val ≤ C₁ * rStar := by
     intro i j hd_le
     rw [hdist_eq i j] at hd_le
     dsimp only [P] at hd_le
     rw [h_onehot_lp] at hd_le
-    have hpow_le :
-        ((2 * (hammingDist (e i).val (e j).val : ℝ)) ^ (1 / p)) ^ p ≤ (C * r) ^ p :=
+    have hpow_le : ((2 * (hammingDist (e i).val (e j).val : ℝ)) ^ (1 / p)) ^ p ≤ (C * r) ^ p :=
       Real.rpow_le_rpow (by positivity) hd_le (le_of_lt hp_pos)
     have hlhs : ((2 * (hammingDist (e i).val (e j).val : ℝ)) ^ (1 / p)) ^ p =
         2 * (hammingDist (e i).val (e j).val : ℝ) := by
@@ -511,13 +494,13 @@ theorem thm_2_1b_proof :
       push_cast
       linarith
     exact_mod_cast h2
-  let G_hat : SimpleGraph ↥X :=
-    { Adj := fun a b => G_fin.Adj (e.symm a) (e.symm b)
+  let G_hat : SimpleGraph ↥X := {
+      Adj := fun a b => G_fin.Adj (e.symm a) (e.symm b)
       symm := ⟨fun _ _ h => G_fin.adj_symm h⟩
       loopless := ⟨fun a h => G_fin.irrefl h⟩ }
   have hGhat_card : Nat.card G_hat.edgeSet ≤ Nat.card H.edgeSet := by
     let f_edge : G_hat.edgeSet → G_fin.edgeSet := fun s =>
-      ⟨Sym2.map e.symm s.1, by
+      ⟨Sym2.map e.symm s.val, by
         rcases s with ⟨s, hs⟩
         revert hs
         refine Sym2.ind (fun a b hs => ?_) s
@@ -537,10 +520,8 @@ theorem thm_2_1b_proof :
     have h_ub := h_ham_le (e.symm a) (e.symm b) hd_le
     rw [e.apply_symm_apply, e.apply_symm_apply] at h_ub
     exact ⟨hammingDist_pos.mpr hab_ne, h_ub⟩
-  have hGhat_path : ∀ x y : ↥X, hammingDist x.val y.val = rStar →
-      ∃ q_walk : G_hat.Walk x y,
-        q_walk.IsPath ∧
-        ∀ z ∈ q_walk.support, hammingDist x.val z.val ≤ C₁ * rStar := by
+  have hGhat_path : ∀ x y : ↥X, hammingDist x.val y.val = rStar → ∃ q_walk : G_hat.Walk x y,
+        q_walk.IsPath ∧ ∀ z ∈ q_walk.support, hammingDist x.val z.val ≤ C₁ * rStar := by
     intro x y hxy_ham
     have hdist_xy : @dist (Fin X.card) msFin.toDist (e.symm x) (e.symm y) = r := by
       rw [hdist_eq]
@@ -548,13 +529,12 @@ theorem thm_2_1b_proof :
       rw [h_onehot_lp, e.apply_symm_apply, e.apply_symm_apply, hxy_ham]
     obtain ⟨q_fin, _, hq_supp⟩ :=
       hG_path (e.symm x) (e.symm y) (by rw [hdist_xy]; exact hr_pos) (by rw [hdist_xy])
-    let φ : G_fin →g G_hat :=
-      { toFun := e
+    let φ : G_fin →g G_hat := {
+        toFun := e
         map_rel' := fun {u v} h => by
           dsimp [G_hat]
           rwa [e.symm_apply_apply, e.symm_apply_apply] }
-    let q_raw : G_hat.Walk x y :=
-      (q_fin.map φ).copy (e.apply_symm_apply x) (e.apply_symm_apply y)
+    let q_raw : G_hat.Walk x y := (q_fin.map φ).copy (e.apply_symm_apply x) (e.apply_symm_apply y)
     refine ⟨q_raw.bypass, q_raw.bypass_isPath, ?_⟩
     intro z hz
     have hz_raw : z ∈ q_raw.support := q_raw.support_bypass_subset_support hz

@@ -1113,7 +1113,7 @@ theorem la7_findFace_reverse (L : fgraph ℕ) (hgood : GoodList L) (p1 p2 : ℕ)
   rw [List.find?_map]
   have hfc : L.find? ((fun l => decide ((p1, p2) ∈ listPairs l)) ∘ List.reverse) =
       L.find? (fun l => decide ((p2, p1) ∈ listPairs l)) :=
-    List.find?_congr fun l _ =>
+    List.find?_congr rfl fun l _ =>
       Bool.decide_congr (la7_mem_listPairs_reverse (l := l) (d := (p1, p2)))
   rw [hfc]
   cases hf : L.find? (fun l => decide ((p2, p1) ∈ listPairs l)) with

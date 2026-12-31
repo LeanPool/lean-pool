@@ -426,7 +426,7 @@ noncomputable def tgtEquiv : (Fin s ⊕ Ext M e) ≃ Fin M :=
 
 @[simp] theorem tgtEquiv_inl (i : Fin s) : tgtEquiv e (Sum.inl i) = e i := rfl
 
-@[simp] theorem tgtEquiv_inr (v : Ext M e) : tgtEquiv e (Sum.inr v) = v.1 := rfl
+@[simp] theorem tgtEquiv_inr (v : Ext M e) : tgtEquiv e (Sum.inr v) = v.val := rfl
 
 theorem tgtEquiv_symm_e (j : Fin s) : (tgtEquiv e).symm (e j) = Sum.inl j := by
   rw [Equiv.symm_apply_eq]; rfl
@@ -452,13 +452,13 @@ theorem locOf_eq_inl_iff (x : Fin s × Fin 3) (i : Fin s) (k : Fin 3) :
     exact h ⟨i, by rw [h']⟩
 
 theorem locOf_eq_inr_iff (x : Fin s × Fin 3) (v : Ext M e) (k : Fin 3) :
-    locOf e σ x = Sum.inr (v, k) ↔ σ (e x.1, x.2) = (v.1, k) := by
+    locOf e σ x = Sum.inr (v, k) ↔ σ (e x.1, x.2) = (v.val, k) := by
   unfold locOf
   split_ifs with h
   · simp only [false_iff]
     intro h'
     rw [h'] at h
-    exact v.2 h
+    exact v.property h
   · simp only [Sum.inr.injEq, Prod.mk.injEq, Subtype.ext_iff]
     constructor
     · rintro ⟨h1, h2⟩; exact Prod.ext h1 h2
@@ -482,7 +482,7 @@ theorem cT_locOf_inl {σ : Equiv.Perm (Fin M × Fin 3)} (hσ : IsPairing σ) (i 
   rw [← tgtEquiv_inl e i]; exact cT_locOf e hσ (Sum.inl i) j
 
 theorem cT_locOf_inr {σ : Equiv.Perm (Fin M × Fin 3)} (hσ : IsPairing σ) (v : Ext M e)
-    (j : Fin s) : cT (locOf e σ) (Sum.inr v) j = pairAdj σ v.1 (e j) := by
+    (j : Fin s) : cT (locOf e σ) (Sum.inr v) j = pairAdj σ v.val (e j) := by
   rw [← tgtEquiv_inr e v]; exact cT_locOf e hσ (Sum.inr v) j
 
 theorem rowCnt_locOf {σ : Equiv.Perm (Fin M × Fin 3)} (hσ : IsPairing σ)
@@ -498,7 +498,7 @@ theorem rowCnt_locOf_inl {σ : Equiv.Perm (Fin M × Fin 3)} (hσ : IsPairing σ)
   rw [← tgtEquiv_inl e i]; exact rowCnt_locOf e hσ (Sum.inl i)
 
 theorem rowCnt_locOf_inr {σ : Equiv.Perm (Fin M × Fin 3)} (hσ : IsPairing σ) (v : Ext M e) :
-    rowCnt (pairMat σ) (univ.map e) v.1 = (rowL (locOf e σ) (Sum.inr v) : ℤ) := by
+    rowCnt (pairMat σ) (univ.map e) v.val = (rowL (locOf e σ) (Sum.inr v) : ℤ) := by
   rw [← tgtEquiv_inr e v]; exact rowCnt_locOf e hσ (Sum.inr v)
 
 theorem hCnt_locOf {σ : Equiv.Perm (Fin M × Fin 3)} (hσ : IsPairing σ) (j : Fin s) :
@@ -553,7 +553,7 @@ theorem mulVec_locOf {σ : Equiv.Perm (Fin M × Fin 3)} (hσ : IsPairing σ) (�
   simp only [Matrix.mulVec, dotProduct, Matrix.map_apply]
   rw [← (tgtEquiv e).sum_comp, Fintype.sum_sum_type]
   rw [sum_eq_zero (s := (univ : Finset (Ext M e))) fun v _ => by
-    rw [tgtEquiv_inr, hx v.1 v.2, mul_zero], add_zero]
+    rw [tgtEquiv_inr, hx v.val v.property, mul_zero], add_zero]
   refine sum_congr rfl fun j _ => ?_
   rw [tgtEquiv_inl, cT_locOf e hσ]
   simp [pairMat]
@@ -602,7 +602,7 @@ theorem kerOn_locOf {σ : Equiv.Perm (Fin M × Fin 3)} (hσ : IsPairing σ) (Z :
     rw [Equiv.symm_apply_apply]
     rcases t with j | v
     · rfl
-    · exact (hsupp x hx.1 v.1 v.2).symm
+    · exact (hsupp x hx.1 v.val v.property).symm
   · intro y _
     funext j
     dsimp only

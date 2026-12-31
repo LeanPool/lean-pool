@@ -67,7 +67,7 @@ theorem range_childPort : range childPort =
 /-- The child ports are closed. -/
 theorem isClosed_childPorts : IsClosed (range childPort) := by
   rw [range_childPort]
-  exact (data.compact_band 0).isClosed.preimage continuous_subtype_val
+  exact (data.compact_band 0).isClosed.preimage continuous_subtypeVal
 
 /-- The child ports form a discrete subset. -/
 theorem isDiscrete_childPorts : IsDiscrete (range childPort) := by
@@ -79,7 +79,7 @@ theorem isDiscrete_childPorts : IsDiscrete (range childPort) := by
     · rintro ⟨n, hn⟩
       exact ⟨n, Subtype.ext hn⟩
   rw [he]
-  exact (data.isDiscrete_ports 0).preimage continuous_subtype_val.continuousOn Subtype.val_injective
+  exact (data.isDiscrete_ports 0).preimage continuous_subtypeVal.continuousOn Subtype.val_injective
 
 /-- Every nonempty clopen subset contains a child port. -/
 theorem clopen_meets_childPorts {U : Set Space} (hU : IsClopen U) (hne : U.Nonempty) :
@@ -240,7 +240,7 @@ theorem punctured_binary_factor (f : Punctured → Bool) (hf : Continuous f) (x 
       (hf.comp (continuous_thinInclusion.subtype_mk _)) a b hz.2.2 rfl
   exact he.closure hf
     (hf.comp (continuous_puncturedSectionMap.comp
-      (continuous_projection.comp continuous_subtype_val))) (dense_generic_punctured x)
+      (continuous_projection.comp continuous_subtypeVal))) (dense_generic_punctured x)
 
 /-- Every nonempty clopen of the punctured seed still contains a child port. -/
 theorem punctured_clopen_meets_childPorts {U : Set Punctured} (hU : IsClopen U)

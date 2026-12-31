@@ -48,7 +48,8 @@ theorem WU2_memLp_flux_of_memLp {n : ℕ} {Q : TopologicalSpace.Opens (Fin n →
     PLaplace.aestronglyMeasurable_flux_of_aeContinuous (fun z => (hbm z).mono_measure hμ)
         (ae_mono hμ hbc)
       hGL.aestronglyMeasurable
-  have hg := hGL.norm_rpow_div (ENNReal.ofReal (p - 1))
+  have hg := hGL.norm_rpow_div (q := ENNReal.ofReal (p - 1))
+    (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
   rw [hq, ENNReal.toReal_ofReal (by linarith)] at hg
   refine (hg.const_mul (Λ * Real.sqrt n ^ (p - 1))).mono' hBm ?_
   filter_upwards [ae_mono hμ hbs] with x hx
@@ -642,7 +643,7 @@ theorem WU2_extend {n : ℕ} {U : TopologicalSpace.Opens (Fin n → ℝ)} {p : �
   have hGWL : MemLp (fun x => (EuclideanSpace.equiv (Fin n) ℝ) (s.grad x)) (ENNReal.ofReal p)
       volume := (PLaplace.memLp_gradField s).mono_measure e.symm.le
   have h1 : HasWeakGradient (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) (⇑s.value)
-      (fun x i => s.grad x i) := s.2
+      (fun x i => s.grad x i) := s.property
   refine ⟨fun x => min (s.value x) 0, fun x => (EuclideanSpace.equiv (Fin n) ℝ) (s.grad x),
     (Lp.stronglyMeasurable s.value).measurable.min measurable_const,
     fun x => min_le_right _ _, ((Lp.memLp s.value).mono_measure e.symm.le).ae_eq hWe.symm, hGWL,
@@ -896,7 +897,7 @@ theorem WU2_mass {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ
     linarith)
   have : IsLocallyFiniteMeasure m := hm.2.2.1
   have hS'm : MeasurableSet ((Subtype.val : D → Fin n → ℝ) ⁻¹' S) :=
-    measurable_subtype_coe hSm
+    measurable_subtypeVal hSm
   have hS'f : m ((Subtype.val : D → Fin n → ℝ) ⁻¹' S) ≠ ⊤ :=
     (PLaplace.isCompact_preimage D x (2 * ρ) hSD).measure_lt_top.ne
   have hle : ∫ y : D, χ y ∂m ≤ ∫ y : D, ((Subtype.val : D → Fin n → ℝ) ⁻¹' S).indicator 1 y ∂m := by
@@ -908,7 +909,7 @@ theorem WU2_mass {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ
       have : 2 * ρ < len ((y : Fin n → ℝ) - x) := lt_of_not_ge hy
       rw [image_eq_zero_of_notMem_tsupport (hout _ (by linarith))]
   rw [integral_indicator_one hS'm] at hle
-  rw [Measure.map_apply measurable_subtype_coe hSm]
+  rw [Measure.map_apply measurable_subtypeVal hSm]
   calc ∫ y in (Q : Set (Fin n → ℝ)), dot (b y (Gv y)) (Ψ y)
       ≤ ∫ y in (Q : Set (Fin n → ℝ)), dot (b y (Gv y)) (Dχ y) := s1
     _ = ∫ y : D, χ y ∂m := by rw [e2, ← e3]; exact e4

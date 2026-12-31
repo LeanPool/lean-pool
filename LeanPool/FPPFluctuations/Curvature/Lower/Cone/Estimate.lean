@@ -51,10 +51,10 @@ private theorem cone_ne_zero_of_mem_unit_closedBall {e x : Pt 1} (he : ‖e‖ =
 private theorem cone_norm_fderiv_sub_le_on_closedBall (μ : PtNorm 1) {α K : ℝ} (hα : 0 ≤ α)
     (hK : 0 ≤ K)
     (hH : ∀ x y : Pt 1, ‖x‖ = 1 → ‖y‖ = 1 →
-      ‖fderiv ℝ (fun z => μ.1 z) x - fderiv ℝ (fun z => μ.1 z) y‖ ≤ K * ‖x - y‖ ^ α)
+      ‖fderiv ℝ (fun z => μ.val z) x - fderiv ℝ (fun z => μ.val z) y‖ ≤ K * ‖x - y‖ ^ α)
     {e : Pt 1} (he : ‖e‖ = 1) {s : ℝ} (hs : s ≤ 1 / 2)
     {x : Pt 1} (hx : x ∈ Metric.closedBall e s) :
-    ‖fderiv ℝ (fun z => μ.1 z) x - fderiv ℝ (fun z => μ.1 z) e‖ ≤ K * (2 * s) ^ α := by
+    ‖fderiv ℝ (fun z => μ.val z) x - fderiv ℝ (fun z => μ.val z) e‖ ≤ K * (2 * s) ^ α := by
   have hdist : ‖x - e‖ ≤ s := mem_closedBall_iff_norm.mp hx
   have hx₀ := cone_ne_zero_of_mem_unit_closedBall he hs hx
   rw [← fderiv_smul_eq μ (inv_pos.mpr (norm_pos_iff.mpr hx₀))]
@@ -67,15 +67,15 @@ private theorem cone_norm_fderiv_sub_le_on_closedBall (μ : PtNorm 1) {α K : �
 -- Bound the error after subtracting the first-order term throughout a small ball.
 private theorem cone_norm_taylor_sub_le (μ : PtNorm 1) {α K : ℝ} (hα : 0 ≤ α)
     (hK : 0 ≤ K)
-    (hd : ∀ x : Pt 1, x ≠ 0 → DifferentiableAt ℝ (fun y => μ.1 y) x)
+    (hd : ∀ x : Pt 1, x ≠ 0 → DifferentiableAt ℝ (fun y => μ.val y) x)
     (hH : ∀ x y : Pt 1, ‖x‖ = 1 → ‖y‖ = 1 →
-      ‖fderiv ℝ (fun z => μ.1 z) x - fderiv ℝ (fun z => μ.1 z) y‖ ≤ K * ‖x - y‖ ^ α)
+      ‖fderiv ℝ (fun z => μ.val z) x - fderiv ℝ (fun z => μ.val z) y‖ ≤ K * ‖x - y‖ ^ α)
     {e : Pt 1} (he : ‖e‖ = 1) {s : ℝ} (hs₀ : 0 ≤ s) (hs : s ≤ 1 / 2)
     {z : Pt 1} (hz : z ∈ Metric.closedBall e s) :
-    ‖μ.1 z - μ.1 e - fderiv ℝ (fun y => μ.1 y) e (z - e)‖ ≤ K * (2 * s) ^ α * ‖z - e‖ := by
-  let D := fderiv ℝ (fun y => μ.1 y) e
+    ‖μ.val z - μ.val e - fderiv ℝ (fun y => μ.val y) e (z - e)‖ ≤ K * (2 * s) ^ α * ‖z - e‖ := by
+  let D := fderiv ℝ (fun y => μ.val y) e
   have h := Convex.norm_image_sub_le_of_norm_hasFDerivWithin_le
-    (f := fun x => μ.1 x - D x) (f' := fun x => fderiv ℝ (fun y => μ.1 y) x - D)
+    (f := fun x => μ.val x - D x) (f' := fun x => fderiv ℝ (fun y => μ.val y) x - D)
     (s := Metric.closedBall e s)
     (fun x hx =>
       ((hd x (cone_ne_zero_of_mem_unit_closedBall he hs hx)).hasFDerivAt.sub
@@ -83,15 +83,15 @@ private theorem cone_norm_taylor_sub_le (μ : PtNorm 1) {α K : ℝ} (hα : 0 �
     (fun _ hx => cone_norm_fderiv_sub_le_on_closedBall μ hα hK hH he hs hx)
     (convex_closedBall e s) (Metric.mem_closedBall_self hs₀) hz
   rw [map_sub]
-  rw [show μ.1 z - μ.1 e - (D z - D e) = (μ.1 z - D z) - (μ.1 e - D e) by ring]
+  rw [show μ.val z - μ.val e - (D z - D e) = (μ.val z - D z) - (μ.val e - D e) by ring]
   exact h
 
 /-- A small gap at a displacement of length at least `S/4` controls its derivative. -/
 theorem cone_exists_deriv_close (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1 / 4))
     {ε : ℝ} (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ {S : ℝ} {v w : Pt 1}, 0 < S → S / 4 ≤ ‖v‖ → w ≠ 0 →
-      μ.1 v - fderiv ℝ (fun x => μ.1 x) w v ≤ δ * S →
-      ‖fderiv ℝ (fun x => μ.1 x) v - fderiv ℝ (fun x => μ.1 x) w‖ ≤ ε := by
+      μ.val v - fderiv ℝ (fun x => μ.val x) w v ≤ δ * S →
+      ‖fderiv ℝ (fun x => μ.val x) v - fderiv ℝ (fun x => μ.val x) w‖ ≤ ε := by
   obtain ⟨C, hC, hdual⟩ := exists_norm_fderiv_sub_le_rpow μ (by norm_num : (0 : ℝ) < 1 / 4)
     (by norm_num) hC1
   let δ := (ε / C) ^ (5 : ℕ) / 4
@@ -100,22 +100,22 @@ theorem cone_exists_deriv_close (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1 
   intro S v w hS hv hw hgap
   have hvp : 0 < ‖v‖ := (by positivity : 0 < S / 4).trans_le hv
   have hv₀ := norm_pos_iff.mp hvp
-  let D := fderiv ℝ (fun x => μ.1 x) w
+  let D := fderiv ℝ (fun x => μ.val x) w
   have h := hdual (‖v‖⁻¹ • v) (‖w‖⁻¹ • w)
     (norm_smul_inv_norm (𝕜 := ℝ) hv₀) (norm_smul_inv_norm (𝕜 := ℝ) hw)
   rw [fderiv_smul_eq μ (inv_pos.mpr hvp), fderiv_smul_eq μ (inv_pos.mpr (norm_pos_iff.mpr hw))] at h
-  have hscale : μ.1 (‖v‖⁻¹ • v) - D (‖v‖⁻¹ • v) = (μ.1 v - D v) / ‖v‖ := by
+  have hscale : μ.val (‖v‖⁻¹ • v) - D (‖v‖⁻¹ • v) = (μ.val v - D v) / ‖v‖ := by
     rw [map_smul_eq_mul, Real.norm_of_nonneg (inv_nonneg.mpr hvp.le),
       map_smul, smul_eq_mul, ← mul_sub, div_eq_inv_mul]
-  change _ ≤ C * (μ.1 (‖v‖⁻¹ • v) - D (‖v‖⁻¹ • v)) ^ _ at h
+  change _ ≤ C * (μ.val (‖v‖⁻¹ • v) - D (‖v‖⁻¹ • v)) ^ _ at h
   rw [hscale, show (1 / 4 : ℝ) / (1 + 1 / 4) = 1 / 5 by norm_num] at h
-  have hr : (μ.1 v - D v) / ‖v‖ ≤ (ε / C) ^ (5 : ℕ) := by
+  have hr : (μ.val v - D v) / ‖v‖ ≤ (ε / C) ^ (5 : ℕ) := by
     apply (div_le_iff₀ hvp).mpr
     exact hgap.trans (by
       have hh := mul_le_mul_of_nonneg_left hv (by positivity : 0 ≤ (ε / C) ^ (5 : ℕ))
       dsimp [δ]
       linarith only [hh])
-  have hg : 0 ≤ (μ.1 v - D v) / ‖v‖ :=
+  have hg : 0 ≤ (μ.val v - D v) / ‖v‖ :=
     div_nonneg (sub_nonneg.mpr (fderiv_apply_le_norm μ hw (hC1.1 _ hw) v)) hvp.le
   refine h.trans ((mul_le_mul_of_nonneg_left (Real.rpow_le_rpow hg hr (by norm_num))
     hC.le).trans_eq ?_)
@@ -127,8 +127,8 @@ theorem cone_exists_deriv_close (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1 
 theorem cone_exists_gap_of_triangle (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1 / 4))
     {B ε : ℝ} (hB : 0 < B) (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ {S : ℝ} {u v : Pt 1}, 0 < S → ‖u‖ ≤ B * S →
-      S / 4 ≤ ‖v‖ → μ.1 u + μ.1 v - μ.1 (u + v) ≤ δ * S →
-      μ.1 u - fderiv ℝ (fun x => μ.1 x) v u ≤ ε * S := by
+      S / 4 ≤ ‖v‖ → μ.val u + μ.val v - μ.val (u + v) ≤ δ * S →
+      μ.val u - fderiv ℝ (fun x => μ.val x) v u ≤ ε * S := by
   obtain ⟨lo, _, hlo, _, hμ⟩ := CurvatureVariance.Infra.FPP.PtNorm.exists_bounds μ
   obtain ⟨d, hd, hclose⟩ := cone_exists_deriv_close μ hC1 (show 0 < ε / (2 * B) by positivity)
   let δ := min (lo / 8) (min d (ε / 2))
@@ -141,14 +141,14 @@ theorem cone_exists_gap_of_triangle (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ
     intro hz
     rw [hz, map_zero, sub_zero] at htri
     have hh := mul_le_mul_of_nonneg_right (min_le_left (lo / 8) (min d (ε / 2))) hS.le
-    linarith only [htri, hh, hvpos, (hμ v).1, apply_nonneg μ.1 u, mul_pos hlo hS]
-  let F := fderiv ℝ (fun x => μ.1 x) (u + v)
-  let D := fderiv ℝ (fun x => μ.1 x) v
+    linarith only [htri, hh, hvpos, (hμ v).1, apply_nonneg μ.val u, mul_pos hlo hS]
+  let F := fderiv ℝ (fun x => μ.val x) (u + v)
+  let D := fderiv ℝ (fun x => μ.val x) v
   have hF := fderiv_apply_le_norm μ huv (hC1.1 _ huv)
   have he := fderiv_apply_self μ huv (hC1.1 _ huv)
   change F (u + v) = _ at he
   rw [map_add] at he
-  have hvg : μ.1 v - F v ≤ d * S := by
+  have hvg : μ.val v - F v ≤ d * S := by
     linarith only [he, htri, hF u, mul_le_mul_of_nonneg_right hδd hS.le]
   have hc : ‖D - F‖ ≤ ε / (2 * B) := hclose hS hv huv hvg
   have hb : (F - D) u ≤ (ε / (2 * B)) * (B * S) := by
@@ -158,13 +158,13 @@ theorem cone_exists_gap_of_triangle (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ
   rw [sub_apply] at hb
   have hh : (ε / (2 * B)) * (B * S) = ε / 2 * S := by field_simp
   rw [hh] at hb
-  change μ.1 u - D u ≤ _
+  change μ.val u - D u ≤ _
   linarith only [hb, he, htri, hF v, mul_le_mul_of_nonneg_right hδε hS.le]
 
 /-- The Hölder estimate on the circle yields a Taylor bound at the scale of the base point. -/
 theorem cone_exists_taylor_bound (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1 / 4)) :
     ∃ C : ℝ, 0 < C ∧ ∀ {v h : Pt 1}, v ≠ 0 →
-      μ.1 (v + h) - μ.1 v - fderiv ℝ (fun x => μ.1 x) v h ≤
+      μ.val (v + h) - μ.val v - fderiv ℝ (fun x => μ.val x) v h ≤
         C * (2 * ‖h‖ / ‖v‖) ^ (1 / 4 : ℝ) * ‖h‖ := by
   obtain ⟨_, L, _, hL, hμ⟩ := CurvatureVariance.Infra.FPP.PtNorm.exists_bounds μ
   obtain ⟨hd, K, hH⟩ := hC1
@@ -178,7 +178,7 @@ theorem cone_exists_taylor_bound (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1
   let e := ‖v‖⁻¹ • v
   let w := ‖v‖⁻¹ • (v + h)
   let s := ‖h‖ / ‖v‖
-  let D := fderiv ℝ (fun x => μ.1 x) v
+  let D := fderiv ℝ (fun x => μ.val x) v
   have he : ‖e‖ = 1 := norm_smul_inv_norm (𝕜 := ℝ) hv
   have hwe : w - e = ‖v‖⁻¹ • h := by rw [← smul_sub, add_sub_cancel_left]
   have hs : ‖w - e‖ = s := by
@@ -186,21 +186,21 @@ theorem cone_exists_taylor_bound (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1
     exact (div_eq_inv_mul _ _).symm
   have hratio : 2 * ‖h‖ / ‖v‖ = 2 * s := by dsimp [s]; ring
   rw [hratio]
-  change μ.1 (v + h) - μ.1 v - D h ≤ _
+  change μ.val (v + h) - μ.val v - D h ≤ _
   by_cases hsmall : s ≤ 1 / 2
   · have hb := (le_abs_self _).trans (cone_norm_taylor_sub_le μ
       (by norm_num : (0 : ℝ) ≤ 1 / 4) hC.le hd hH' he
       (div_nonneg (norm_nonneg _) hvp.le) hsmall (mem_closedBall_iff_norm.mpr hs.le))
-    rw [hs, hwe, show fderiv ℝ (fun x => μ.1 x) e = D from fderiv_smul_eq μ (inv_pos.mpr hvp),
+    rw [hs, hwe, show fderiv ℝ (fun x => μ.val x) e = D from fderiv_smul_eq μ (inv_pos.mpr hvp),
       D.map_smul, smul_eq_mul] at hb
-    have hμscale (u : Pt 1) : μ.1 (‖v‖⁻¹ • u) = ‖v‖⁻¹ * μ.1 u := by
+    have hμscale (u : Pt 1) : μ.val (‖v‖⁻¹ • u) = ‖v‖⁻¹ * μ.val u := by
       rw [map_smul_eq_mul, Real.norm_of_nonneg (inv_nonneg.mpr hvp.le)]
-    change μ.1 (‖v‖⁻¹ • (v + h)) - μ.1 (‖v‖⁻¹ • v) - ‖v‖⁻¹ * D h ≤ _ at hb
+    change μ.val (‖v‖⁻¹ • (v + h)) - μ.val (‖v‖⁻¹ • v) - ‖v‖⁻¹ * D h ≤ _ at hb
     rw [hμscale, hμscale] at hb
     have hs' : ‖v‖ * s = ‖h‖ := by dsimp only [s]; field_simp
     have hh := mul_le_mul_of_nonneg_left hb hvp.le
-    rw [show ‖v‖ * (‖v‖⁻¹ * μ.1 (v + h) - ‖v‖⁻¹ * μ.1 v - ‖v‖⁻¹ * D h) =
-      μ.1 (v + h) - μ.1 v - D h by field_simp] at hh
+    rw [show ‖v‖ * (‖v‖⁻¹ * μ.val (v + h) - ‖v‖⁻¹ * μ.val v - ‖v‖⁻¹ * D h) =
+      μ.val (v + h) - μ.val v - D h by field_simp] at hh
     calc
       _ ≤ ‖v‖ * (C * (2 * s) ^ (1 / 4 : ℝ) * s) := hh
       _ = _ := by rw [← hs']; ring
@@ -208,8 +208,8 @@ theorem cone_exists_taylor_bound (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1
       Real.one_le_rpow (by linarith only [le_of_not_ge hsmall]) (by norm_num)
     have hD := fderiv_apply_le_norm μ hv (hd _ hv) (-h)
     rw [map_neg, map_neg_eq_map] at hD
-    have hb : μ.1 (v + h) - μ.1 v - D h ≤ 2 * L * ‖h‖ := by
-      linarith only [map_add_le_add μ.1 v h, (hμ h).2, hD]
+    have hb : μ.val (v + h) - μ.val v - D h ≤ 2 * L * ‖h‖ := by
+      linarith only [map_add_le_add μ.val v h, (hμ h).2, hD]
     exact hb.trans (mul_le_mul_of_nonneg_right
       ((le_max_right K (2 * L)).trans (le_mul_of_one_le_right hC.le hs')) (norm_nonneg _))
 

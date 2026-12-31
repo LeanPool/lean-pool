@@ -27,7 +27,7 @@ open CurvatureVariance CurvatureVariance.Infra.FPP
 
 theorem powLocalTest_of_bounds {μ : PtNorm 1} {n K r : ℕ} {p : Vertex 1} {ω : Config 1}
     {a Cs D A B L δ : ℝ} (ha : 0 < a) (hD : 1 ≤ D) (hB : 0 ≤ B)
-    (hμ : ∀ w : Pt 1, μ.1 w ≤ B * ‖w‖)
+    (hμ : ∀ w : Pt 1, μ.val w ≤ B * ‖w‖)
     (hL : 1 ≤ L) (hLB : B ≤ a * L) (hLs : 1 ≤ a * L)
     (hA₂ : 2 ≤ A) (hAD : D ≤ A) (hAB : 4 * B + 1 ≤ A)
     (hAm : 6 * D + 4 * B + (B + 1) * (64 * L + 1) ≤ A)
@@ -38,7 +38,7 @@ theorem powLocalTest_of_bounds {μ : PtNorm 1} {n K r : ℕ} {p : Vertex 1} {ω 
     (hgeo : ∀ u v : Vertex 1, ∃ γ : (latticeGraph 1).Walk u v,
       γ.IsPath ∧ walkCost ω γ = passageTime ω u v)
     (hfree : ∀ u v : Vertex 1, ‖point u - point p‖ ≤ 4 * r → ‖point v - point p‖ ≤ 4 * r →
-      |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤ δ ^ 2 * r)
+      |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤ δ ^ 2 * r)
     (hcheap : ∀ u : Vertex 1, ‖point u - point p‖ ≤ 4 * r →
       ∀ (v : Vertex 1) (γ : (latticeGraph 1).Walk u v),
         γ.IsPath → δ ^ 2 * r ≤ γ.length → a * γ.length < (walkCost ω γ : ℝ))
@@ -68,10 +68,11 @@ theorem powLocalTest_of_bounds {μ : PtNorm 1} {n K r : ℕ} {p : Vertex 1} {ω 
     simpa only [InTestSquare, one_mul, Nat.cast_add, Nat.cast_mul, Nat.cast_one, ← hCsR] using hz
   have hm (u v : Vertex 1) (hu : ‖point u - point p‖ ≤ 4 * r) (hv : ‖point v - point p‖ ≤ 4 * r) :
       ∃ γ : (latticeGraph 1).Walk u v, (γ.length : ℝ) ≤ L * (‖point v - point u‖ + s) ∧
-        walkCost ω γ = passageTime ω u v ∧ (passageTime ω u v : ℝ) ≤ μ.1 (point v - point u) + s :=
+        walkCost ω γ = passageTime ω u v ∧ (passageTime ω u v : ℝ) ≤ μ.val (point v - point u) +
+            s :=
           by
     obtain ⟨γ, hp, hc⟩ := hgeo u v
-    have ht : (passageTime ω u v : ℝ) ≤ μ.1 (point v - point u) + s := by
+    have ht : (passageTime ω u v : ℝ) ≤ μ.val (point v - point u) + s := by
       linarith only [(abs_le.mp (hfree u v hu hv)).2]
     exact ⟨γ, pow_geodesic_length_le ha hL hLB hLs hs₀ (hμ _) ht (hcheap u hu) γ hp hc, hc, ht⟩
   have hc (u v : Vertex 1) (hu : ‖point u - point p‖ ≤ 4 * r) (hv : ‖point v - point p‖ ≤ 4 * r)

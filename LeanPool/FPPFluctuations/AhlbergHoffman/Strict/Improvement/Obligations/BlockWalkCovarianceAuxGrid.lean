@@ -144,12 +144,13 @@ noncomputable def cvAbs (okA : ℤ → Prop) (okB : ℤ → ℤ → Prop) : Opti
 theorem crossingVertex_eq_cvAbs {Λ : Type} (π : RoadPair P g n) (cA cB : RoadCopy Λ) (o : Plane)
     (x : World π.U Λ) :
     crossingVertex π cA cB o x =
-      cvAbs (fun kA : ℤ => |(copyWalk π cA x).1.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) /
+      cvAbs (fun kA : ℤ => |(copyWalk π cA x).val.2 kA - copyParameterAt g n cA o| ≤ 6 *
+          ((g.s : ℝ) /
       1000) ∧
-          ∃ kB : ℤ, (copyWalk π cB x).1.1 kB = (copyWalk π cA x).1.1 kA ∧
-            |(copyWalk π cB x).1.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000))
-        (fun kA kB : ℤ => (copyWalk π cB x).1.1 kB = (copyWalk π cA x).1.1 kA ∧
-          |(copyWalk π cB x).1.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000)) := rfl
+          ∃ kB : ℤ, (copyWalk π cB x).val.1 kB = (copyWalk π cA x).val.1 kA ∧
+            |(copyWalk π cB x).val.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000))
+        (fun kA kB : ℤ => (copyWalk π cB x).val.1 kB = (copyWalk π cA x).val.1 kA ∧
+          |(copyWalk π cB x).val.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000)) := rfl
 
 /-- The least element of a shifted set of integers. -/
 theorem sInf_shift_int {S S' : Set ℤ} (c : ℤ) (hS : BddBelow S) (hne : S.Nonempty)
@@ -188,11 +189,11 @@ theorem cvAbs_shift {okA okA' : ℤ → Prop} {okB okB' : ℤ → ℤ → Prop} 
 
 /-- The clock window of a parametrized walk is bounded below. -/
 theorem bddBelow_clock_window (p : ParametrizedWalk) (a b : ℝ) :
-    BddBelow {k : ℤ | a ≤ p.1.2 k ∧ p.1.2 k ≤ b} := by
-  refine ((p.2.2.2.2.2.1 a b).subset ?_).bddBelow
+    BddBelow {k : ℤ | a ≤ p.val.2 k ∧ p.val.2 k ≤ b} := by
+  refine ((p.property.2.2.2.2.1 a b).subset ?_).bddBelow
   intro k hk
   obtain ⟨h1, h2⟩ := hk
-  refine ⟨h2, h1.trans (p.2.2.1 (by linarith))⟩
+  refine ⟨h2, h1.trans (p.property.2.1 (by linarith))⟩
 
 /-- The canonical intersection of corresponding pairs of roads. -/
 theorem crossingVertex_corr {Λ Λ' : Type} (π : RoadPair P g n) (cA cB : RoadCopy Λ) (cA' cB' :
@@ -207,14 +208,14 @@ RoadCopy Λ')
   rw [crossingVertex_eq_cvAbs, crossingVertex_eq_cvAbs]
   set r : ℝ := (g.s : ℝ) / 1000
   have hclk : ∀ (p q : ParametrizedWalk) (k i : ℤ) (z : ℤ × ℤ), Corr p q k i z → ∀ a : ℤ,
-      p.1.2 ((a + k : ℤ) : ℝ) = q.1.2 (a : ℝ) + i := fun p q k i z h a => by
+      p.val.2 ((a + k : ℤ) : ℝ) = q.val.2 (a : ℝ) + i := fun p q k i z h a => by
     have := h.2 (a : ℝ)
     push_cast
     exact this
-  have hokB : ∀ a b : ℤ, ((copyWalk π cB x).1.1 (b + kB) = (copyWalk π cA x).1.1 (a + kA) ∧
-      |(copyWalk π cB x).1.2 ((b + kB : ℤ) : ℝ) - copyParameterAt g n cB o| ≤ 6 * r) ↔
-      ((copyWalk π cB' y).1.1 b = (copyWalk π cA' y).1.1 a ∧
-        |(copyWalk π cB' y).1.2 (b : ℝ) - copyParameterAt g n cB' o'| ≤ 6 * r) := by
+  have hokB : ∀ a b : ℤ, ((copyWalk π cB x).val.1 (b + kB) = (copyWalk π cA x).val.1 (a + kA) ∧
+      |(copyWalk π cB x).val.2 ((b + kB : ℤ) : ℝ) - copyParameterAt g n cB o| ≤ 6 * r) ↔
+      ((copyWalk π cB' y).val.1 b = (copyWalk π cA' y).val.1 a ∧
+        |(copyWalk π cB' y).val.2 (b : ℝ) - copyParameterAt g n cB' o'| ≤ 6 * r) := by
     intro a b
     rw [hB.1 b, hA.1 a, hclk _ _ _ _ _ hB, htB]
     constructor

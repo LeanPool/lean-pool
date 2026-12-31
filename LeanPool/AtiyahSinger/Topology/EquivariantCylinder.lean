@@ -78,6 +78,21 @@ private def equivariantCylinderPullbackComparison [IsFiniteRank F] (p f : C(P, Q
 
 end BaseComparison
 
+private theorem dist_clipped_time_step (a : ℝ) (ha : 0 ≤ a) (n : ℕ) :
+    |min 1 ((n : ℝ) * a) - min 1 (((n + 1 : ℕ) : ℝ) * a)| ≤ a := by
+  have hn : (n : ℝ) * a ≤ ((n + 1 : ℕ) : ℝ) * a :=
+    mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.le_succ n) ha
+  rw [abs_of_nonpos (sub_nonpos.mpr (min_le_min_left 1 hn))]
+  rw [Nat.cast_add, Nat.cast_one]
+  by_cases hsmall : (n : ℝ) * a ≤ 1
+  · rw [min_eq_right hsmall]
+    have hle := min_le_right (1 : ℝ) (((n : ℝ) + 1) * a)
+    nlinarith
+  · rw [min_eq_left (le_of_not_ge hsmall), min_eq_left (by
+      push_cast at hn
+      linarith)]
+    linarith [ha]
+
 -- Local stabilization uses the same original pullback topologies and moving-fiber maps.
 /-- An equivariant bundle on a paracompact cylinder has equivariantly isomorphic endpoints. -/
 theorem EquivariantStructure.exists_equivariant_endpoint_iso
@@ -128,22 +143,8 @@ theorem EquivariantStructure.exists_equivariant_endpoint_iso
   have hmono (x : X) : Monotone (fun n ↦ time n x) := by
     intro n m hnm
     exact min_le_min_left 1 (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hnm) (hε x).le)
-  have hstep (n : ℕ) (x : X) : dist (time n x) (time (n + 1) x) ≤ ε x := by
-    change |min 1 ((n : ℝ) * ε x) - min 1 (((n + 1 : ℕ) : ℝ) * ε x)| ≤ ε x
-    have hreal : (time n x : ℝ) ≤ (time (n + 1) x : ℝ) := hmono x (Nat.le_succ n)
-    rw [abs_of_nonpos (sub_nonpos.mpr hreal)]
-    have hn : (n : ℝ) * ε x ≤ ((n + 1 : ℕ) : ℝ) * ε x :=
-      mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.le_succ n) (hε x).le
-    dsimp only [time]
-    rw [Nat.cast_add, Nat.cast_one]
-    by_cases hsmall : (n : ℝ) * ε x ≤ 1
-    · rw [min_eq_right hsmall]
-      have hle := min_le_right (1 : ℝ) (((n : ℝ) + 1) * ε x)
-      nlinarith
-    · rw [min_eq_left (le_of_not_ge hsmall), min_eq_left (by
-        push_cast at hn
-        linarith)]
-      linarith [hε x]
+  have hstep (n : ℕ) (x : X) : dist (time n x) (time (n + 1) x) ≤ ε x :=
+    dist_clipped_time_step (ε x) (hε x).le n
   let f (n : ℕ) : C(X, B) := ⟨fun x ↦ (x, time n x), continuous_id.prodMk (htime n)⟩
   let p₀ : C(X, B) := ⟨fun x ↦ (x, 0), continuous_id.prodMk continuous_const⟩
   let p₁ : C(X, B) := ⟨fun x ↦ (x, 1), continuous_id.prodMk continuous_const⟩

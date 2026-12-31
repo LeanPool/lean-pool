@@ -71,8 +71,8 @@ theorem renormalisedExtensionPi_positive_at_base (N : ℕ) (κ : Kappa) (noise :
   let D := hairerCanonicalData (κ := κ) N noise
   have hz (σ : Symbol) (hσ : 0 < homogeneity κ σ) : D.localPiBasis x σ x = 0 := by
     simpa only [CanonicalData.canonicalPi_basis] using canonicalPi_positive_at_base N κ noise σ hσ x
-  have hk : κ.1 < (1 / 16 : ℝ) := κ.2.2
-  have hk0 : 0 < κ.1 := κ.2.1
+  have hk : κ.val < (1 / 16 : ℝ) := κ.property.2
+  have hk0 : 0 < κ.val := κ.property.1
   have hi : D.localIPsi x x = 0 := hz .iPsi (by simp only [homogeneity]; linarith)
   have hc : D.localIPsiCube x x = 0 := hz .iPsiCube (by simp only [homogeneity]; linarith)
   rw [renormalisedExtensionPi_basis_form]

@@ -82,7 +82,7 @@ theorem isStoppingTime_stepThit' {β : ℝ} (hβ : 1 < β) (f : Filtration ℝ�
   have hfint : ∀ ω, StepEventsFinite (stepExt fun s => w (min s M) ω)
       (fun r => ((α (min r.toNNReal M) ω : ℝ≥0) : ℝ)) := by
     intro ω
-    have := (hfin ω).trunc (M : ℝ) M.2
+    have := (hfin ω).trunc (M : ℝ) M.val_nonneg
     have e1 : (fun s : ℝ => stepExt (fun s => w s ω) (min s (M : ℝ))) =
         stepExt fun s => w (min s M) ω := by
       funext s; simp only [stepExt]; rw [toNNReal_min_coe]
@@ -104,7 +104,7 @@ theorem isStoppingTime_stepThit' {β : ℝ} (hβ : 1 < β) (f : Filtration ℝ�
         rw [ENNReal.ofReal_coe_nnreal]
       rw [e, e]
       simp only [stepThitStop, hRt, ite_false]
-      have ht0 : (0 : ℝ) ≤ t := t.2
+      have ht0 : (0 : ℝ) ≤ t := t.val_nonneg
       have hmin : ∀ s : ℝ, s ≤ (t : ℝ) + 1 → min s.toNNReal M = s.toNNReal := by
         intro s hs
         refine min_eq_left ?_

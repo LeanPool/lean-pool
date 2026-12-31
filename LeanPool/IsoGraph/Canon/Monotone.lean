@@ -284,7 +284,7 @@ theorem dfsNode_mono (n : Nat) (f : Nat → Nat → Bool) :
     exact (ih1 hwf'' (by omega)).trans (BestMono.of_best_eq (unwind_best _ _))
   case refine_10 =>
     intro fuel path invPath p processed orb st v vs habort orb1 hmark p' s hind inW p'' tr href
-      childInv' st1 st2 habort2 orb2 ih1 _ih1' ih2 hp hverts hnc hfuel
+      childInv' st1 st2 habort2 orb2 ih1 ih2 hp hverts hnc hfuel
     have hchild : child (Graph.ofOracle n f) p v = (p'', tr) := by rw [child, hind]; exact href
     have hwf'' : Part.WF n p'' := by
       have h2 : p'' = (child (Graph.ofOracle n f) p v).1 := by rw [hchild]

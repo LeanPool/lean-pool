@@ -31,9 +31,9 @@ theorem martingale_withDensity_of_density_smul_provider {Ω E : Type*} {mΩ : Me
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
     E] {P : Measure Ω} [IsProbabilityMeasure P] (ℱ : Filtration ℝ≥0 mΩ) (T : ℝ≥0) (ρ : Ω → ℝ) (hρint
       : Integrable ρ P) (hρpos : ∀ᵐ ω ∂P, 0 < ρ ω)
-    (hρone : (∫ ω, ρ ω ∂P) = 1) (L : Iic T → Ω → ℝ) (hLcond : ∀ u : Iic T, P[ρ | ℱ u.1] =ᵐ[P] L u)
+    (hρone : (∫ ω, ρ ω ∂P) = 1) (L : Iic T → Ω → ℝ) (hLcond : ∀ u : Iic T, P[ρ | ℱ u.val] =ᵐ[P] L u)
       (X : Iic T → Ω → E) (hXmeas : ∀ u,
-    StronglyMeasurable[ℱ u.1] (X u)) (hLX : Martingale (fun u ω => L u ω • X u ω)
+    StronglyMeasurable[ℱ u.val] (X u)) (hLX : Martingale (fun u ω => L u ω • X u ω)
       (finiteHorizonFiltration ℱ T) P) : Martingale X
     (finiteHorizonFiltration ℱ T) (P.withDensity (fun ω => ENNReal.ofReal (ρ ω))) ∧ ∀ u : Iic T,
       Integrable (X u) (P.withDensity (fun ω =>
@@ -42,25 +42,27 @@ theorem martingale_withDensity_of_density_smul_provider {Ω E : Type*} {mΩ : Me
   have hQ : IsProbabilityMeasure Q := (probability_and_equivalence_of_density hρint hρpos hρone).1
   -- The time-u weighted integrability transfers to the terminal density law.
   have hint (u : Iic T) : Integrable (X u) Q := by
-    apply integrable_density_of_integrable_condExp_smul (ℱ.le u.1) hρint hρpos (hXmeas u)
+    apply integrable_density_of_integrable_condExp_smul (ℱ.le u.val) hρint hρpos (hXmeas u)
     exact (hLX.integrable u).congr ((hLcond u).symm.smul EventuallyEq.rfl)
   refine ⟨⟨hXmeas, ?_⟩, hint⟩
   intro s t hst
   -- Bayes reduces the Q-conditional expectation to a weighted P-expectation.
-  have hbayes := (condExp_withDensity_bayes_provider (ℱ s.1) (ℱ.le s.1) ρ hρint hρpos hρone (X t)
+  have hbayes := (condExp_withDensity_bayes_provider (ℱ s.val) (ℱ.le s.val) ρ hρint hρpos hρone
+      (X t)
     (hint t)).2
   have hρXt := (integrable_positive_density_iff hρint hρpos (X t)).mp (hint t)
-  have hpull : P[(fun ω => ρ ω • X t ω) | ℱ t.1] =ᵐ[P] fun ω => L t ω • X t ω
+  have hpull : P[(fun ω => ρ ω • X t ω) | ℱ t.val] =ᵐ[P] fun ω => L t ω • X t ω
     := (condExp_smul_of_aestronglyMeasurable_right hρint hρXt
       (hXmeas t).aestronglyMeasurable).trans ((hLcond t).smul EventuallyEq.rfl)
   -- The tower property and the reference martingale identify the numerator.
-  have hnum : P[(fun ω => ρ ω • X t ω) | ℱ s.1] =ᵐ[P] fun ω => L s ω • X s ω
-    := (condExp_condExp_of_le (ℱ.mono hst) (ℱ.le t.1)).symm.trans
+  have hnum : P[(fun ω => ρ ω • X t ω) | ℱ s.val] =ᵐ[P] fun ω => L s ω • X s ω
+    := (condExp_condExp_of_le (ℱ.mono hst) (ℱ.le t.val)).symm.trans
       ((condExp_congr_ae hpull).trans (hLX.condExp_ae_eq hst))
   apply (withDensity_absolutelyContinuous P _).ae_eq
-  filter_upwards [hbayes, hnum, hLcond s, condExp_pos_of_ae_pos (ℱ.le s.1) hρint hρpos] with ω hb hn
+  filter_upwards [hbayes, hnum, hLcond s,
+      condExp_pos_of_ae_pos (ℱ.le s.val) hρint hρpos] with ω hb hn
     hl hp
-  change Q[X t | ℱ s.1] ω = X s ω
+  change Q[X t | ℱ s.val] ω = X s ω
   rw [hb, hn, ← hl, smul_smul, inv_mul_cancel₀ (ne_of_gt hp), one_smul]
 
 
@@ -78,11 +80,12 @@ theorem driftCorrectedProcess_time_integrable_provider {Ω E : Type*} [NormedAdd
 is bounded on the finite time interval; [BI-4.5]. -/
 theorem compensatedBrownianExponential_norm_provider {Ω ι : Type*} [Fintype ι] {T : ℝ≥0} (X : Iic T
   → Ω → EuclideanSpace ℝ ι) (θ : EuclideanSpace ℝ ι)
-    (u : Iic T) (ω : Ω) : ‖compensatedBrownianExponential X θ u ω‖ = Real.exp (‖θ‖ ^ 2 * (u.1 : ℝ) /
+    (u : Iic T) (ω : Ω) : ‖compensatedBrownianExponential X θ u ω‖ = Real.exp (‖θ‖ ^ 2 *
+        (u.val : ℝ) /
       2) ∧ ‖compensatedBrownianExponential X θ u ω‖ ≤
     Real.exp (‖θ‖ ^ 2 * (T : ℝ) / 2) := by
   -- The imaginary inner product has zero real part.
-  have hn : ‖compensatedBrownianExponential X θ u ω‖ = Real.exp (‖θ‖ ^ 2 * (u.1 : ℝ) / 2) := by
+  have hn : ‖compensatedBrownianExponential X θ u ω‖ = Real.exp (‖θ‖ ^ 2 * (u.val : ℝ) / 2) := by
     rw [compensatedBrownianExponential, Complex.norm_exp]
     simp only [Complex.add_re, Complex.mul_re, Complex.I_re, Complex.ofReal_re,
       Complex.I_im, Complex.ofReal_im, zero_mul, mul_zero, sub_zero, zero_add]
@@ -90,7 +93,8 @@ theorem compensatedBrownianExponential_norm_provider {Ω ι : Type*} [Fintype ι
   -- The squared norm is nonnegative, so the modulus increases with time.
   rw [hn]
   apply Real.exp_le_exp.mpr
-  exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (NNReal.coe_le_coe.mpr u.2) (sq_nonneg
+  exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (NNReal.coe_le_coe.mpr u.property)
+      (sq_nonneg
     ‖θ‖)) (by norm_num)
 
 /-- Continuous adapted drift paths give an adapted corrected process in the original filtration, as
@@ -98,9 +102,9 @@ required in [BI-4.5]. -/
 theorem driftCorrectedProcess_measurable {Ω E : Type*} {mΩ : MeasurableSpace Ω} [NormedAddCommGroup
   E] [NormedSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0}
-      (B : Iic T → Ω → E) (hB : ∀ u, Measurable[ℱ u.1]
-    (B u)) (U : Ω → C(Iic T, E)) (hU : ∀ u, Measurable[ℱ u.1] (fun ω => U ω u)) (u : Iic T) :
-      Measurable[ℱ u.1] (driftCorrectedProcess B U u) := by
+      (B : Iic T → Ω → E) (hB : ∀ u, Measurable[ℱ u.val]
+    (B u)) (U : Ω → C(Iic T, E)) (hU : ∀ u, Measurable[ℱ u.val] (fun ω => U ω u)) (u : Iic T) :
+      Measurable[ℱ u.val] (driftCorrectedProcess B U u) := by
   exact (hB u).sub (measurable_time_integral_of_continuous_adapted U hU u)
 
 /-- The ordinary integrated drift has continuous paths, so subtracting it preserves almost sure
@@ -116,10 +120,10 @@ theorem driftCorrectedProcess_continuous {Ω E : Type*} {mΩ : MeasurableSpace �
 permitted state correction in Itô's formula; [BI-4.5]. -/
 theorem integratedDrift_finiteVariation {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype ι] {ℱ :
   Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω} (U : Ω →
-    C(Iic T, EuclideanSpace ℝ ι)) (hU : ∀ u, Measurable[ℱ u.1] (fun ω => U ω u)) :
+    C(Iic T, EuclideanSpace ℝ ι)) (hU : ∀ u, Measurable[ℱ u.val] (fun ω => U ω u)) :
       IsContinuousFiniteVariationProcess (fun u ω => -(∫ v in Iic u, U ω
     v ∂occupationTimeMeasure T)) P := by
-  refine ⟨fun u => ((measurable_time_integral_of_continuous_adapted U hU u).neg).mono (ℱ.le u.1)
+  refine ⟨fun u => ((measurable_time_integral_of_continuous_adapted U hU u).neg).mono (ℱ.le u.val)
     le_rfl, ?_, ?_⟩
   · exact Eventually.of_forall (fun ω =>
       (continuous_time_cumulative (U ω) (U ω).continuous).2.neg)
@@ -133,14 +137,16 @@ theorem integratedDrift_finiteVariation {Ω ι : Type*} {mΩ : MeasurableSpace �
 correction preserves a zero starting point; [BI-4.5]. -/
 theorem driftCorrectedProcess_zero {Ω E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [CompleteSpace E] {T : ℝ≥0} (B : Iic T → Ω → E) (U : Ω →
-    C(Iic T, E)) (ω : Ω) : driftCorrectedProcess B U ⟨0, T.2⟩ ω = B ⟨0, T.2⟩ ω := by
-  have hs : (Iic (⟨0, T.2⟩ : Iic T)) = {⟨0, T.2⟩} := by
+    C(Iic T, E)) (ω : Ω) : driftCorrectedProcess B U ⟨0, T.val_nonneg⟩ ω = B
+        ⟨0, T.val_nonneg⟩ ω := by
+  have hs : (Iic (⟨0, T.val_nonneg⟩ : Iic T)) = {⟨0, T.val_nonneg⟩} := by
     ext v
-    exact ⟨fun hv => Subtype.ext (le_antisymm hv (bot_le : 0 ≤ v.1)), fun hv => by
-        have hv' : v = ⟨0, T.2⟩ := Set.mem_singleton_iff.mp hv
+    exact ⟨fun hv => Subtype.ext (le_antisymm hv (bot_le : 0 ≤ v.val)), fun hv => by
+        have hv' : v = ⟨0, T.val_nonneg⟩ := Set.mem_singleton_iff.mp hv
         subst v
         exact le_rfl⟩
-  change B ⟨0, T.2⟩ ω - ∫ v in Iic (⟨0, T.2⟩ : Iic T), U ω v ∂occupationTimeMeasure T = B ⟨0, T.2⟩ ω
+  change B ⟨0, T.val_nonneg⟩ ω - ∫ v in Iic (⟨0,
+      T.val_nonneg⟩ : Iic T), U ω v ∂occupationTimeMeasure T = B ⟨0, T.val_nonneg⟩ ω
   rw [hs, integral_singleton, measureReal_def, measure_singleton, ENNReal.toReal_zero, zero_smul,
     sub_zero]
 
@@ -148,16 +154,16 @@ theorem driftCorrectedProcess_zero {Ω E : Type*} [NormedAddCommGroup E] [Normed
 of each increment; [BI-4.5]. -/
 theorem conditional_charFun_of_compensated_martingale {Ω ι : Type*} {mΩ : MeasurableSpace Ω}
   [Fintype ι] {P : Measure Ω} {ℱ :
-    Filtration ℝ≥0 mΩ} {T : ℝ≥0} (X : Iic T → Ω → EuclideanSpace ℝ ι) (hX : ∀ u, Measurable[ℱ u.1]
+    Filtration ℝ≥0 mΩ} {T : ℝ≥0} (X : Iic T → Ω → EuclideanSpace ℝ ι) (hX : ∀ u, Measurable[ℱ u.val]
       (X u)) (θ : EuclideanSpace ℝ ι) (hM : Martingale
     (compensatedBrownianExponential X θ) (finiteHorizonFiltration ℱ T) P) (s t : Iic T) (hst : s
       ≤ t) : Integrable (fun ω => Complex.exp (Complex.I *
     (inner ℝ θ (X t ω - X s ω) : ℂ))) P ∧ P[(fun ω => Complex.exp (Complex.I * (inner ℝ θ (X t ω - X
-      s ω) : ℂ))) | ℱ s.1] =ᵐ[P] fun _ => (Real.exp
-    (-(((t.1 : ℝ) - (s.1 : ℝ)) * ‖θ‖ ^ 2) / 2) : ℂ) := by
-  let c := fun u : Iic T => ‖θ‖ ^ 2 * (u.1 : ℝ) / 2
+      s ω) : ℂ))) | ℱ s.val] =ᵐ[P] fun _ => (Real.exp
+    (-(((t.val : ℝ) - (s.val : ℝ)) * ‖θ‖ ^ 2) / 2) : ℂ) := by
+  let c := fun u : Iic T => ‖θ‖ ^ 2 * (u.val : ℝ) / 2
   let q := fun ω => Complex.exp (-Complex.I * (inner ℝ θ (X s ω) : ℂ) - (c t : ℂ))
-  have hq : StronglyMeasurable[ℱ s.1] q := by
+  have hq : StronglyMeasurable[ℱ s.val] q := by
     apply Measurable.stronglyMeasurable
     exact Complex.continuous_exp.measurable.comp ((measurable_const.mul ((continuous_const.inner
       continuous_id).measurable.comp
@@ -169,7 +175,8 @@ theorem conditional_charFun_of_compensated_martingale {Ω ι : Type*} {mΩ : Mea
       Complex.neg_im, Complex.I_im, Complex.ofReal_im,
       neg_zero, zero_mul, mul_zero, sub_zero, zero_sub]
   have hprod : Integrable (fun ω => q ω * compensatedBrownianExponential X θ t ω) P :=
-    (hM.integrable t).bdd_mul (hq.mono (ℱ.le s.1)).aestronglyMeasurable (Eventually.of_forall (fun ω
+    (hM.integrable t).bdd_mul (hq.mono (ℱ.le s.val)).aestronglyMeasurable (Eventually.of_forall
+        (fun ω
       => (hqn ω).le))
   -- Multiplying by the past factor removes the compensation at the right endpoint.
   have heq (ω : Ω) : q ω * compensatedBrownianExponential X θ t ω = Complex.exp (Complex.I * (inner
@@ -185,9 +192,11 @@ theorem conditional_charFun_of_compensated_martingale {Ω ι : Type*} {mΩ : Mea
   -- Pull the past factor outside the martingale conditional expectation.
   have hpull := condExp_bilin_of_stronglyMeasurable_left (ContinuousLinearMap.mul ℝ ℂ) hq hprod
     (hM.integrable t)
-  have hm : P[compensatedBrownianExponential X θ t | ℱ s.1] =ᵐ[P] compensatedBrownianExponential X θ
+  have hm : P[compensatedBrownianExponential X θ t | ℱ s.val] =ᵐ[P] compensatedBrownianExponential X
+      θ
     s := hM.condExp_ae_eq hst
-  have hpast (ω : Ω) : q ω * compensatedBrownianExponential X θ s ω = (Real.exp (-(((t.1 : ℝ) - (s.1
+  have hpast (ω : Ω) : q ω * compensatedBrownianExponential X θ s ω =
+      (Real.exp (-(((t.val : ℝ) - (s.val
     : ℝ)) * ‖θ‖ ^ 2) / 2) : ℂ) := by
     rw [compensatedBrownianExponential, ← Complex.exp_add, Complex.ofReal_exp]
     congr 1
@@ -196,9 +205,9 @@ theorem conditional_charFun_of_compensated_martingale {Ω ι : Type*} {mΩ : Mea
     ring
   refine (condExp_congr_ae (Eventually.of_forall heq)).symm.trans ?_
   filter_upwards [hpull, hm] with ω hp hmω
-  change P[(fun ω => q ω * compensatedBrownianExponential X θ t ω) | ℱ s.1] ω = _
-  change P[(fun ω => q ω * compensatedBrownianExponential X θ t ω) | ℱ s.1] ω = q ω *
-    P[compensatedBrownianExponential X θ t | ℱ s.1] ω at hp
+  change P[(fun ω => q ω * compensatedBrownianExponential X θ t ω) | ℱ s.val] ω = _
+  change P[(fun ω => q ω * compensatedBrownianExponential X θ t ω) | ℱ s.val] ω = q ω *
+    P[compensatedBrownianExponential X θ t | ℱ s.val] ω at hp
   rw [hp, hmω, hpast]
 
 /-- Deterministic conditional characteristic functions identify a vector law and its independence of
@@ -241,21 +250,23 @@ compensated exponential is a martingale; [BI-4.5]. -/
 theorem isBrownianVectorOn_of_compensated_martingale {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype
   ι] [DecidableEq ι] {P : Measure Ω}
     [IsProbabilityMeasure P] {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} (X : Iic T → Ω → EuclideanSpace ℝ ι)
-      (hzero : ∀ᵐ ω ∂P, X ⟨0, T.2⟩ ω = 0) (hmeas : ∀ u,
-    Measurable[ℱ u.1] (X u)) (hcont : ∀ᵐ ω ∂P, Continuous (fun u => X u ω)) (hM : ∀ θ,
+      (hzero : ∀ᵐ ω ∂P, X ⟨0, T.val_nonneg⟩ ω = 0) (hmeas : ∀ u,
+    Measurable[ℱ u.val] (X u)) (hcont : ∀ᵐ ω ∂P, Continuous (fun u => X u ω)) (hM : ∀ θ,
       Martingale (compensatedBrownianExponential X θ)
     (finiteHorizonFiltration ℱ T) P) : IsBrownianVectorOn ℱ (1 : Matrix ι ι ℝ) T X P := by
   -- The conditional characteristic functions identify each increment law
   -- and its independence of the original specified past.
   have hinc (s t : Iic T) (hst : s ≤ t) := by
-    let ν := multivariateGaussian (0 : EuclideanSpace ℝ ι) (((t.1 : ℝ) - (s.1 : ℝ)) • (1 : Matrix ι
+    let ν := multivariateGaussian (0 : EuclideanSpace ℝ ι) (((t.val : ℝ) - (s.val : ℝ)) •
+        (1 : Matrix ι
       ι ℝ))
-    have hpos : (((t.1 : ℝ) - (s.1 : ℝ)) • (1 : Matrix ι ι ℝ)).PosSemidef :=
+    have hpos : (((t.val : ℝ) - (s.val : ℝ)) • (1 : Matrix ι ι ℝ)).PosSemidef :=
       Matrix.PosSemidef.one.smul (sub_nonneg.mpr (NNReal.coe_le_coe.mpr hst))
-    have hgauss (θ : EuclideanSpace ℝ ι) : charFun ν θ = (Real.exp (-(((t.1 : ℝ) - (s.1 : ℝ)) * ‖θ‖
+    have hgauss (θ : EuclideanSpace ℝ ι) : charFun ν θ = (Real.exp (-(((t.val : ℝ) - (s.val : ℝ)) *
+        ‖θ‖
       ^ 2) / 2) : ℂ) := by
-      have hquad : dotProduct θ (Matrix.mulVec (((t.1 : ℝ) - (s.1 : ℝ)) • (1 : Matrix ι ι ℝ)) θ)
-        = ((t.1 : ℝ) - (s.1 : ℝ)) * ‖θ‖ ^ 2 := by
+      have hquad : dotProduct θ (Matrix.mulVec (((t.val : ℝ) - (s.val : ℝ)) • (1 : Matrix ι ι ℝ)) θ)
+        = ((t.val : ℝ) - (s.val : ℝ)) * ‖θ‖ ^ 2 := by
         rw [EuclideanSpace.real_norm_sq_eq]
         simp only [Matrix.smul_mulVec, Matrix.one_mulVec, dotProduct, Pi.smul_apply, smul_eq_mul,
           Finset.mul_sum]
@@ -270,8 +281,8 @@ theorem isBrownianVectorOn_of_compensated_martingale {Ω ι : Type*} {mΩ : Meas
       Complex.I)) =
         (fun ω => Complex.exp (Complex.I * (inner ℝ θ (X t ω - X s ω) : ℂ))) := by
       funext ω; rw [real_inner_comm, mul_comm]
-    exact hasLaw_and_indep_of_conditional_charFun (ℱ.le s.1) (fun ω => X t ω - X s ω)
-      (((hmeas t).mono (ℱ.le t.1) le_rfl).sub ((hmeas s).mono (ℱ.le s.1) le_rfl)) ν
+    exact hasLaw_and_indep_of_conditional_charFun (ℱ.le s.val) (fun ω => X t ω - X s ω)
+      (((hmeas t).mono (ℱ.le t.val) le_rfl).sub ((hmeas s).mono (ℱ.le s.val) le_rfl)) ν
       (fun θ => by
         rw [htest θ]; exact ⟨(hchar θ).1, (hchar θ).2.trans (Eventually.of_forall (fun _ => (hgauss
           θ).symm))⟩)
@@ -295,7 +306,7 @@ theorem complexExpLinearC12_brownian_generator {ι : Type*} [Fintype ι] [Decida
   simp only [Matrix.one_apply, apply_ite Complex.ofReal, Complex.ofReal_one, Complex.ofReal_zero,
     ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
     Finset.mem_univ, ite_true, hl]
-  let z := Complex.exp (((‖θ‖ ^ 2 / 2 * (u.1 : ℝ) : ℝ) : ℂ) + l x)
+  let z := Complex.exp (((‖θ‖ ^ 2 / 2 * (u.val : ℝ) : ℝ) : ℂ) + l x)
   have hterm (i : ι) : z * (Complex.I * (θ i : ℂ)) * (Complex.I * (θ i : ℂ)) = -z * ((θ i : ℂ) ^ 2)
     := by
     ring_nf
@@ -316,7 +327,7 @@ theorem exists_compensated_exponential_local_integrals {Ω ι : Type*} {mΩ : Me
     {B : Iic T → Ω → EuclideanSpace ℝ ι}
     (hB : IsBrownianVectorOn ℱ (1 : Matrix ι ι ℝ) T B P)
     (U : Ω → C(Iic T, EuclideanSpace ℝ ι))
-    (hU : ∀ u, Measurable[ℱ u.1] (fun ω => U ω u))
+    (hU : ∀ u, Measurable[ℱ u.val] (fun ω => U ω u))
     (θ : EuclideanSpace ℝ ι) :
     let A := fun u ω => -(∫ v in Iic u, U ω v ∂occupationTimeMeasure T)
     let E := compensatedBrownianExponential (driftCorrectedProcess B U) θ
@@ -335,7 +346,8 @@ theorem exists_compensated_exponential_local_integrals {Ω ι : Type*} {mΩ : Me
   let l := Complex.I • (Complex.ofRealCLM.comp (innerSL ℝ θ))
   let F := complexExpLinearC12 T (‖θ‖ ^ 2 / 2) l
   have hA := integratedDrift_finiteVariation U hU (P := P)
-  have hAa (u : Iic T) : Measurable[ℱ u.1] (A u) := (measurable_time_integral_of_continuous_adapted
+  have hAa (u : Iic T) : Measurable[ℱ u.val] (A u) :=
+      (measurable_time_integral_of_continuous_adapted
     U hU u).neg
   have hstate (u : Iic T) (ω : Ω) : B u ω + A u ω = driftCorrectedProcess B U u ω := by
     rw [driftCorrectedProcess, sub_eq_add_neg]; rfl
@@ -382,7 +394,7 @@ theorem compensated_exponential_ordinary_integrals {Ω ι : Type*} {mΩ : Measur
     {B : Iic T → Ω → EuclideanSpace ℝ ι}
     (hB : IsBrownianVectorOn ℱ (1 : Matrix ι ι ℝ) T B P)
     (U : Ω → C(Iic T, EuclideanSpace ℝ ι))
-    (hU : ∀ u, Measurable[ℱ u.1] (fun ω => U ω u)) (θ : EuclideanSpace ℝ ι) :
+    (hU : ∀ u, Measurable[ℱ u.val] (fun ω => U ω u)) (θ : EuclideanSpace ℝ ι) :
     let E := compensatedBrownianExponential (driftCorrectedProcess B U) θ
     let l := Complex.I • (Complex.ofRealCLM.comp (innerSL ℝ θ))
     ∃ J K : ι → Iic T → Ω → ℝ, (∀ i, IsLocalBrownianIntegral hB i (fun u ω => (E u ω * l
@@ -414,7 +426,7 @@ theorem compensated_exponential_ordinary_integrals {Ω ι : Type*} {mΩ : Measur
     hv⟩ := Subtype.ext hpath
   have hvec : hv'.vectorMeasure = hv.vectorMeasure := congrArg (fun p : {H : Iic T → EuclideanSpace
     ℝ ι // BoundedVariationOn H univ} =>
-      p.2.vectorMeasure) hp
+      p.property.vectorMeasure) hp
   have hLc : Continuous (fun v => E v ω • l) := hc.smul continuous_const
   refine ⟨(hc.neg.mul (l.continuous.comp (U ω).continuous)).integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _), ?_⟩
@@ -434,12 +446,12 @@ theorem martingale_density_component {Ω ι : Type*} {mΩ : MeasurableSpace Ω} 
     Ω} {B : Iic T → Ω → EuclideanSpace ℝ ι} (hB : IsBrownianVectorOn ℱ (1 : Matrix ι ι ℝ) T B P) (L
       : Iic T → Ω → ℝ) (hLm : Martingale L
     (finiteHorizonFiltration ℱ T) P) (U : Ω → C(Iic T, EuclideanSpace ℝ ι)) (hU : ∀ u, Measurable[ℱ
-      u.1] (fun ω
+      u.val] (fun ω
     => U ω u)) (f : ι → elementaryIntegralDomain ℱ T P) (hf : ∀ i, ∀ᵐ z ∂timeProbabilityMeasure T P,
-      ∀ hz : z.1 ≤ T, (f i).1 z = L ⟨z.1, hz⟩ z.2 * U
+      ∀ hz : z.1 ≤ T, (f i).val z = L ⟨z.1, hz⟩ z.2 * U
     z.2 ⟨z.1, hz⟩ i) (I : ι → Iic T → Ω → ℝ) (hI : ∀ i, IsContinuousBrownianIntegral hB i (f i) (I
       i)) (hLrep : ∀ᵐ ω ∂P, ∀ u : Iic T, L u ω = 1 + ∑ i, I i u ω) (E : Iic T → Ω → ℂ) (hEm : ∀ u,
-      Measurable[ℱ u.1] (E u)) (hEc : ∀ᵐ ω ∂P, Continuous (fun u => E u ω)) (M : ℝ) (hM : 0
+      Measurable[ℱ u.val] (E u)) (hEc : ∀ᵐ ω ∂P, Continuous (fun u => E u ω)) (M : ℝ) (hM : 0
       ≤ M) (hEb
     : ∀ u ω, ‖E u ω‖ ≤ M) (l : EuclideanSpace ℝ ι →L[ℝ] ℂ) (r : ℂ →L[ℝ] ℝ) (J : ι → Iic T → Ω
       → ℝ) (hJlocal : ∀ i, IsLocalBrownianIntegral hB i (fun u
@@ -454,7 +466,7 @@ theorem martingale_density_component {Ω ι : Type*} {mΩ : MeasurableSpace Ω} 
   let H := fun i u ω => L u ω * U ω u i
   let K := fun i u ω => r (E u ω * l (EuclideanSpace.single i 1))
   let D := fun u ω => r (-E u ω * l (U ω u))
-  have hLa u : Measurable[ℱ u.1] (L u) := (hLm.stronglyMeasurable u).measurable
+  have hLa u : Measurable[ℱ u.val] (L u) := (hLm.stronglyMeasurable u).measurable
   have hLc : ∀ᵐ ω ∂P, Continuous (fun u => L u ω) := by
     filter_upwards [hLrep, ae_all_iff.mpr (fun i => (hI i).2.1)] with ω he hc
     have hh : (fun u => L u ω) = fun u => 1 + ∑ i, I i u ω := funext he
@@ -465,18 +477,18 @@ theorem martingale_density_component {Ω ι : Type*} {mΩ : MeasurableSpace Ω} 
   have hL2 : MemLp (L ⟨T, le_rfl⟩) 2 P := ((memLp_const (1 : ℝ)).add
     (memLp_finsetSum Finset.univ (fun i _ => (hI i).memLp_and_zero_provider.1 ⟨T, le_rfl⟩))).ae_eq
       htop.symm
-  have hYa u : Measurable[ℱ u.1] (Y u) := r.continuous.measurable.comp (hEm u)
+  have hYa u : Measurable[ℱ u.val] (Y u) := r.continuous.measurable.comp (hEm u)
   have hYc : ∀ᵐ ω ∂P, Continuous (fun u => Y u ω) := hEc.mono (fun _ hc => r.continuous.comp hc)
   have hYb : ∀ᵐ ω ∂P, ∀ u, |Y u ω| ≤ ‖r‖ * M := Eventually.of_forall (fun ω u => by
     calc
       _ = ‖r (E u ω)‖ := (Real.norm_eq_abs _).symm
       _ ≤ ‖r‖ * ‖E u ω‖ := r.le_opNorm _
       _ ≤ _ := mul_le_mul_of_nonneg_left (hEb u ω) (norm_nonneg _))
-  have hHa i u : Measurable[ℱ u.1] (H i u) := (hLa u).mul
+  have hHa i u : Measurable[ℱ u.val] (H i u) := (hLa u).mul
     ((EuclideanSpace.proj (𝕜 := ℝ) i).continuous.measurable.comp (hU u))
   have hHc i : ∀ᵐ ω ∂P, Continuous (fun u => H i u ω) := hLc.mono (fun ω hc =>
     hc.mul ((EuclideanSpace.proj (𝕜 := ℝ) i).continuous.comp (U ω).continuous))
-  have hKa i u : Measurable[ℱ u.1] (K i u) := r.continuous.measurable.comp ((hEm u).mul_const _)
+  have hKa i u : Measurable[ℱ u.val] (K i u) := r.continuous.measurable.comp ((hEm u).mul_const _)
   have hKc i : ∀ᵐ ω ∂P, Continuous (fun u => K i u ω) :=
     hEc.mono (fun _ hc => r.continuous.comp (hc.mul continuous_const))
   let C := fun i => ‖r‖ * (M * ‖l (EuclideanSpace.single i 1)‖)
@@ -503,15 +515,15 @@ theorem martingale_density_component {Ω ι : Type*} {mΩ : MeasurableSpace Ω} 
     exact Eventually.of_forall (fun z => by dsimp only [LG]; split <;> simp only [zero_pow (by
       decide : 2 ≠ 0)])
   let fL := hLG.toLp LG
-  have hPa i u : Measurable[ℱ u.1] (fun ω => Y u ω * H i u ω) := (hYa u).mul (hHa i u)
+  have hPa i u : Measurable[ℱ u.val] (fun ω => Y u ω * H i u ω) := (hYa u).mul (hHa i u)
   have hPc i : ∀ᵐ ω ∂P, Continuous (fun u => Y u ω * H i u ω) :=
     hYc.and (hHc i) |>.mono (fun _ h => h.1.mul h.2)
-  have hQa j u : Measurable[ℱ u.1] (fun ω => L u ω * K j u ω) := (hLa u).mul (hKa j u)
+  have hQa j u : Measurable[ℱ u.val] (fun ω => L u ω * K j u ω) := (hLa u).mul (hKa j u)
   have hQc j : ∀ᵐ ω ∂P, Continuous (fun u => L u ω * K j u ω) :=
     hLc.and (hKc j) |>.mono (fun _ h => h.1.mul h.2)
   -- The two product coefficients are dominated respectively by f_i and the density L.
   have hPsq i := integrable_sq_of_continuous_adapted_dominated (fun u ω => Y u ω * H i u ω)
-    (hPa i) (hPc i) (f i).1 (‖r‖ * M) (mul_nonneg (norm_nonneg _) hM) (by
+    (hPa i) (hPc i) (f i).val (‖r‖ * M) (mul_nonneg (norm_nonneg _) hM) (by
       filter_upwards [hf i, Measure.quasiMeasurePreserving_snd.tendsto_ae hYb] with z hfz hb hz
       rw [abs_mul, hfz hz]
       exact mul_le_mul_of_nonneg_right (hb ⟨z.1, hz⟩) (abs_nonneg _))
@@ -575,16 +587,18 @@ theorem martingale_density_component {Ω ι : Type*} {mΩ : MeasurableSpace Ω} 
     | @insert i S hi hs =>
       simpa only [Finset.sum_insert hi, Pi.add_def] using ((hP i).martingale_provider.1.add (hQ
         i).martingale_provider.1).add hs
-  have hinit : Integrable (fun ω => L ⟨0, T.2⟩ ω * Y ⟨0, T.2⟩ ω) P :=
+  have hinit : Integrable (fun ω => L ⟨0, T.val_nonneg⟩ ω * Y ⟨0, T.val_nonneg⟩ ω) P :=
     (hLm.integrable _).mul_bdd (((hYa _).mono (ℱ.le _) le_rfl).aestronglyMeasurable)
-      (hYb.mono (fun ω hb => by simpa only [Real.norm_eq_abs] using hb ⟨0, T.2⟩))
+      (hYb.mono (fun ω hb => by simpa only [Real.norm_eq_abs] using hb ⟨0, T.val_nonneg⟩))
   have hi := martingale_const_fun (finiteHorizonFiltration ℱ T) P
-    ((hLa ⟨0, T.2⟩).stronglyMeasurable.mul (hYa ⟨0, T.2⟩).stronglyMeasurable) hinit
+    ((hLa ⟨0, T.val_nonneg⟩).stronglyMeasurable.mul (hYa ⟨0,
+        T.val_nonneg⟩).stronglyMeasurable) hinit
   apply (hi.add (hsum Finset.univ)).congr
     (fun u => ((hLa u).mul (hYa u)).stronglyMeasurable)
   intro u
   filter_upwards [hrep u] with ω hω
-  change L ⟨0, T.2⟩ ω * Y ⟨0, T.2⟩ ω + (∑ i, (JP i u ω + JQ i u ω)) = L u ω * Y u ω
+  change L ⟨0, T.val_nonneg⟩ ω * Y ⟨0, T.val_nonneg⟩ ω + (∑ i, (JP i u ω + JQ i u ω)) = L u ω *
+      Y u ω
   rw [Finset.sum_add_distrib]
   linarith only [hω]
 
@@ -594,10 +608,10 @@ theorem explicitDensity_exponential_martingale_provider {Ω ι : Type*} {mΩ : M
   [Fintype ι] [DecidableEq ι] {ℱ : Filtration ℝ≥0 mΩ} {T
     : ℝ≥0} {P : Measure Ω} {B : Iic T → Ω → EuclideanSpace ℝ ι} (hB : IsBrownianVectorOn ℱ (1 :
       Matrix ι ι ℝ) T B P) (L : Iic T → Ω → ℝ) (hLmeas : ∀
-    u, Measurable[ℱ u.1] (L u)) (hLpos : ∀ᵐ ω ∂P, ∀ u : Iic T, 0 < L u ω) (U : Ω → C(Iic T,
-      EuclideanSpace ℝ ι)) (hU : ∀ u : Iic T, Measurable[ℱ u.1]
+    u, Measurable[ℱ u.val] (L u)) (hLpos : ∀ᵐ ω ∂P, ∀ u : Iic T, 0 < L u ω) (U : Ω → C(Iic T,
+      EuclideanSpace ℝ ι)) (hU : ∀ u : Iic T, Measurable[ℱ u.val]
     (fun ω => U ω u)) (f : ι → elementaryIntegralDomain ℱ T P) (hf : ∀ i, ∀ᵐ z
-      ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, (f i).1 z = L ⟨z.1, hz⟩
+      ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, (f i).val z = L ⟨z.1, hz⟩
     z.2 * U z.2 ⟨z.1, hz⟩ i) (I : ι → Iic T → Ω → ℝ) (hI : ∀ i, IsContinuousBrownianIntegral hB i (f
       i) (I i)) (hLint : ∀ᵐ ω ∂P, ∀ u : Iic T, L u ω =
     1 + ∑ i, I i u ω) (θ : EuclideanSpace ℝ ι) : Martingale (fun u ω => (L u ω : ℂ) *
@@ -610,7 +624,7 @@ theorem explicitDensity_exponential_martingale_provider {Ω ι : Type*} {mΩ : M
   let l := Complex.I • (Complex.ofRealCLM.comp (innerSL ℝ θ))
   -- The explicit density is a true mean-one martingale.
   have hL := explicitDensity_true_martingale_provider hB L hLmeas hLpos f I hI hLint
-  have hEm (u : Iic T) : Measurable[ℱ u.1] (E u) := Complex.continuous_exp.measurable.comp
+  have hEm (u : Iic T) : Measurable[ℱ u.val] (E u) := Complex.continuous_exp.measurable.comp
     ((measurable_const.mul
       (Complex.continuous_ofReal.measurable.comp ((innerSL ℝ θ).continuous.measurable.comp
         (driftCorrectedProcess_measurable B hB.adapted U hU u)))).add measurable_const)
@@ -669,21 +683,22 @@ theorem explicitDensity_conditional_charFun_provider {Ω ι : Type*} {mΩ : Meas
   ι] [DecidableEq ι] {ℱ : Filtration ℝ≥0 mΩ} {T :
     ℝ≥0} {P : Measure Ω} {B : Iic T → Ω → EuclideanSpace ℝ ι} (hB : IsBrownianVectorOn ℱ (1 : Matrix
       ι ι ℝ) T B P) (L : Iic T → Ω → ℝ) (hLmeas : ∀ u,
-    Measurable[ℱ u.1] (L u)) (hLpos : ∀ᵐ ω ∂P, ∀ u : Iic T, 0 < L u ω) (U : Ω → C(Iic T,
-      EuclideanSpace ℝ ι)) (hU : ∀ u : Iic T, Measurable[ℱ u.1]
+    Measurable[ℱ u.val] (L u)) (hLpos : ∀ᵐ ω ∂P, ∀ u : Iic T, 0 < L u ω) (U : Ω → C(Iic T,
+      EuclideanSpace ℝ ι)) (hU : ∀ u : Iic T, Measurable[ℱ u.val]
     (fun ω => U ω u)) (f : ι → elementaryIntegralDomain ℱ T P) (hf : ∀ i, ∀ᵐ z
-      ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, (f i).1 z = L ⟨z.1, hz⟩
+      ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, (f i).val z = L ⟨z.1, hz⟩
     z.2 * U z.2 ⟨z.1, hz⟩ i) (I : ι → Iic T → Ω → ℝ) (hI : ∀ i, IsContinuousBrownianIntegral hB i (f
       i) (I i)) (hLint : ∀ᵐ ω ∂P, ∀ u : Iic T, L u ω =
     1 + ∑ i, I i u ω) (s t : Iic T) (hst : s ≤ t) (θ : EuclideanSpace ℝ ι) : Integrable (fun ω
       => Complex.exp (Complex.I * (inner ℝ θ
     (driftCorrectedProcess B U t ω - driftCorrectedProcess B U s ω) : ℂ))) (P.withDensity (fun ω
       => ENNReal.ofReal (L ⟨T, le_rfl⟩ ω))) ∧
-    MeasureTheory.condExp (ℱ s.1) (P.withDensity (fun ω => ENNReal.ofReal (L ⟨T, le_rfl⟩ ω))) (fun ω
+    MeasureTheory.condExp (ℱ s.val) (P.withDensity (fun ω => ENNReal.ofReal (L ⟨T,
+        le_rfl⟩ ω))) (fun ω
       => Complex.exp (Complex.I * (inner ℝ θ
     (driftCorrectedProcess B U t ω - driftCorrectedProcess B U s ω) : ℂ))) =ᵐ[P.withDensity (fun ω
       => ENNReal.ofReal (L ⟨T, le_rfl⟩ ω))] fun _ =>
-    (Real.exp (-(((t.1 : ℝ) - (s.1 : ℝ)) * ‖θ‖ ^ 2) / 2) : ℂ) := by
+    (Real.exp (-(((t.val : ℝ) - (s.val : ℝ)) * ‖θ‖ ^ 2) / 2) : ℂ) := by
   have : IsProbabilityMeasure P := hB.probability
   have hL := explicitDensity_true_martingale_provider hB L hLmeas hLpos f I hI hLint
   let Q := P.withDensity (fun ω => ENNReal.ofReal (L ⟨T, le_rfl⟩ ω))
@@ -698,10 +713,10 @@ theorem isBrownianVectorOn_of_explicitDensity_provider {Ω ι : Type*} {mΩ : Me
   [Fintype ι] [DecidableEq ι] {ℱ : Filtration ℝ≥0 mΩ} {T :
     ℝ≥0} {P : Measure Ω} {B : Iic T → Ω → EuclideanSpace ℝ ι} (hB : IsBrownianVectorOn ℱ (1 : Matrix
       ι ι ℝ) T B P) (L : Iic T → Ω → ℝ) (hLmeas : ∀ u,
-    Measurable[ℱ u.1] (L u)) (hLpos : ∀ᵐ ω ∂P, ∀ u : Iic T, 0 < L u ω) (U : Ω → C(Iic T,
-      EuclideanSpace ℝ ι)) (hU : ∀ u : Iic T, Measurable[ℱ u.1]
+    Measurable[ℱ u.val] (L u)) (hLpos : ∀ᵐ ω ∂P, ∀ u : Iic T, 0 < L u ω) (U : Ω → C(Iic T,
+      EuclideanSpace ℝ ι)) (hU : ∀ u : Iic T, Measurable[ℱ u.val]
     (fun ω => U ω u)) (f : ι → elementaryIntegralDomain ℱ T P) (hf : ∀ i, ∀ᵐ z
-      ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, (f i).1 z = L ⟨z.1, hz⟩
+      ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, (f i).val z = L ⟨z.1, hz⟩
     z.2 * U z.2 ⟨z.1, hz⟩ i) (I : ι → Iic T → Ω → ℝ) (hI : ∀ i, IsContinuousBrownianIntegral hB i (f
       i) (I i)) (hLint : ∀ᵐ ω ∂P, ∀ u : Iic T, L u ω =
     1 + ∑ i, I i u ω) : IsBrownianVectorOn ℱ (1 : Matrix ι ι ℝ) T (driftCorrectedProcess B U)

@@ -130,34 +130,23 @@ theorem homogenizationErrorOnOriginCube_le_of_minimalScaleUnitJ_and_unitElliptic
     (hUpper : hΓ.params.sUpper < τ / 2)
     (hLower : hΓ.params.sLower < τ / 2)
     (hX : 0 < X)
-    (hJ : ∀ e : FullBlockVec d, dotProduct e e ≤ 1 →
-      ∀ {n : ℕ},
-        X ≤ (3 : ℝ) ^ m →
-        n < m →
+    (hJ : ∀ e : FullBlockVec d, dotProduct e e ≤ 1 → ∀ {n : ℕ}, X ≤ (3 : ℝ) ^ m → n < m →
         Real.rpow (3 : ℝ) (-τ * ((m - n : ℕ) : ℝ)) *
             localizedLimitNormalizedJMax hP hStruct m n e a ≤
           ((3 : ℝ) ^ m / X) ^ (-α))
-    (hUnit :
-      localizedLimitWeightedUnitEllipticitySup hP hStruct hΓ.params m a ≤
-        (Real.rpow (3 : ℝ) ((τ / 2) * (m : ℝ)) *
-          Real.sqrt (((3 : ℝ) ^ m / X) ^ (-α))) ^ (2 : ℕ))
+    (hUnit : localizedLimitWeightedUnitEllipticitySup hP hStruct hΓ.params m a ≤
+        (Real.rpow (3 : ℝ) ((τ / 2) * (m : ℝ)) * Real.sqrt (((3 : ℝ) ^ m / X) ^ (-α))) ^ (2 : ℕ))
     (hScale : X ≤ (3 : ℝ) ^ m) :
-    let Cresp : ℝ :=
-      Real.sqrt
-        (4 * (Fintype.card (BlockCoord d) : ℝ) *
+    let Cresp : ℝ := Real.sqrt (4 * (Fintype.card (BlockCoord d) : ℝ) *
           (Fintype.card (NormalizedProbeIndex d) : ℝ));
-    let Cneg : ℝ :=
-      (Ch02.geometricDiscount (τ / 2) 1)⁻¹ *
+    let Cneg : ℝ := (Ch02.geometricDiscount (τ / 2) 1)⁻¹ *
         (2 * Real.sqrt ((Fintype.card (BlockCoord d) : ℝ) ^ (2 : ℕ)));
     let A : ℝ := max Cresp Cneg * Real.rpow (3 : ℝ) (τ / 2);
     Ch02.HomogenizationErrorOnCube (originCube d ((m : ℕ) : ℤ)) r
         Ch02.MultiscaleExponent.infinity (.finite q)
         (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha)
         (scalarMatrix (d := d) (barSigmaLimit hP hStruct)) ≤
-      Real.rpow
-          (Ch02.geometricDiscount r q *
-            (Ch02.geometricDiscount δ q)⁻¹)
-          (1 / q) *
+      Real.rpow (Ch02.geometricDiscount r q * (Ch02.geometricDiscount δ q)⁻¹) (1 / q) *
         A * Real.sqrt (((3 : ℝ) ^ m / X) ^ (-α)) := by
   classical
   intro Cresp Cneg A
@@ -168,10 +157,8 @@ theorem homogenizationErrorOnOriginCube_le_of_minimalScaleUnitJ_and_unitElliptic
   have hτ2_pos : 0 < τ / 2 := by positivity
   have hσbar_pos : 0 < σbar := by
     simpa [σbar] using hΓ.barSigmaLimit_pos
-  have hbase_pos : 0 < (3 : ℝ) ^ m / X :=
-    div_pos (by positivity) hX
-  have hD_nonneg : 0 ≤ ((3 : ℝ) ^ m / X) ^ (-α) :=
-    (Real.rpow_pos_of_pos hbase_pos (-α)).le
+  have hbase_pos : 0 < (3 : ℝ) ^ m / X := div_pos (by positivity) hX
+  have hD_nonneg : 0 ≤ ((3 : ℝ) ^ m / X) ^ (-α) := (Real.rpow_pos_of_pos hbase_pos (-α)).le
   have hR_nonneg : 0 ≤ R := by
     dsimp [R]
     positivity
@@ -180,20 +167,17 @@ theorem homogenizationErrorOnOriginCube_le_of_minimalScaleUnitJ_and_unitElliptic
     positivity
   have hdiscτ_pos : 0 < Ch02.geometricDiscount (τ / 2) 1 := by
     simpa [Ch02.geometricDiscount_eq_old] using
-      HCPolySupport.geometricDiscount_pos (s := τ / 2) (q := 1)
-        (by simpa using hτ2_pos)
+      HCPolySupport.geometricDiscount_pos (s := τ / 2) (q := 1) (by simpa using hτ2_pos)
   have hCneg_nonneg : 0 ≤ Cneg := by
     dsimp [Cneg]
     positivity
   obtain ⟨hA_nonneg, hA_ge_resp, hA_ge_neg, hA_ge_resp_step, hA_ge_neg_step⟩ :=
     maximumResponseEnvelopeBounds hCresp_nonneg hCneg_nonneg hτ2_pos.le
-  have hell :=
-    scaleZero_ellipticity_sup_bounds_of_localizedLimitWeightedUnitEllipticitySup_le
+  have hell := scaleZero_ellipticity_sup_bounds_of_localizedLimitWeightedUnitEllipticitySup_le
       hP hStruct hΓ ha (m := m) (t := τ / 2)
       (M := Real.rpow (3 : ℝ) ((τ / 2) * (m : ℝ)) * R)
       hUpper hLower (by simpa [R] using hUnit)
-  have hscale : ∀ l : ℕ,
-      Ch02.scaleResponseAtScale (originCube d ((m : ℕ) : ℤ))
+  have hscale : ∀ l : ℕ, Ch02.scaleResponseAtScale (originCube d ((m : ℕ) : ℤ))
           (((m : ℕ) : ℤ) - (l : ℤ))
           Ch02.MultiscaleExponent.infinity F (scalarMatrix (d := d) σbar) ≤
         A * Real.rpow (3 : ℝ) ((τ / 2) * (l : ℝ)) * R := by
@@ -202,8 +186,7 @@ theorem homogenizationErrorOnOriginCube_le_of_minimalScaleUnitJ_and_unitElliptic
     · subst l
       by_cases hm0 : m = 0
       · subst m
-        have hself :
-            Ch02.scaleResponseAtScale (originCube d (0 : ℤ)) (0 : ℤ)
+        have hself : Ch02.scaleResponseAtScale (originCube d (0 : ℤ)) (0 : ℤ)
                 Ch02.MultiscaleExponent.infinity F (scalarMatrix (d := d) σbar) ≤
             Ch02.scaleResponseAtScale (originCube d (0 : ℤ)) (-(1 : ℤ))
                 Ch02.MultiscaleExponent.infinity F (scalarMatrix (d := d) σbar) := by
@@ -241,9 +224,7 @@ theorem homogenizationErrorOnOriginCube_le_of_minimalScaleUnitJ_and_unitElliptic
               Ch02.scaleResponseAtScale (originCube d ((m : ℕ) : ℤ))
                 (((m : ℕ) : ℤ) - (1 : ℤ))
                 Ch02.MultiscaleExponent.infinity F (scalarMatrix (d := d) σbar) := by
-          exact
-            Ch02.scaleResponseAtScale_infinity_self_le
-              (Q := originCube d ((m : ℕ) : ℤ))
+          exact Ch02.scaleResponseAtScale_infinity_self_le (Q := originCube d ((m : ℕ) : ℤ))
               (k := ((m : ℕ) : ℤ) - (1 : ℤ))
               (by simp [originCube]) F (scalarMatrix (d := d) σbar)
         have hresp :=
@@ -393,9 +374,7 @@ theorem homogenizationErrorOnOriginCube_le_of_positiveScaleResponses_and_unitEll
     (hUpper : hΓ.params.sUpper < τ / 2)
     (hLower : hΓ.params.sLower < τ / 2)
     (hX : 0 < X)
-    (hPos :
-      ∀ {l : ℕ}, 1 ≤ l → l ≤ m →
-        Ch02.scaleResponseAtScale (originCube d ((m : ℕ) : ℤ))
+    (hPos : ∀ {l : ℕ}, 1 ≤ l → l ≤ m → Ch02.scaleResponseAtScale (originCube d ((m : ℕ) : ℤ))
             (((m : ℕ) : ℤ) - (l : ℤ))
             Ch02.MultiscaleExponent.infinity
             (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha)
@@ -421,10 +400,7 @@ theorem homogenizationErrorOnOriginCube_le_of_positiveScaleResponses_and_unitEll
         Ch02.MultiscaleExponent.infinity (.finite q)
         (Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha)
         (scalarMatrix (d := d) (barSigmaLimit hP hStruct)) ≤
-      Real.rpow
-          (Ch02.geometricDiscount r q *
-            (Ch02.geometricDiscount δ q)⁻¹)
-          (1 / q) *
+      Real.rpow (Ch02.geometricDiscount r q * (Ch02.geometricDiscount δ q)⁻¹) (1 / q) *
         A * Real.sqrt (((3 : ℝ) ^ m / X) ^ (-α)) := by
   classical
   intro Cresp Cneg A

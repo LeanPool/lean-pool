@@ -103,7 +103,7 @@ theorem wgt_updateFinset (θ : ℝ) (ζ : V → ℤ) (Z S : Finset V) (α₀ : V
   unfold wgt
   rw [← Finset.prod_coe_sort]
   refine Finset.prod_congr rfl fun i _ => ?_
-  simp [updateFinset, i.2]
+  simp [updateFinset, i.property]
 
 theorem dependsOn_wgt (θ : ℝ) (ζ : V → ℤ) (Z S : Finset V) : DependsOn (wgt θ ζ Z S) ↑S := by
   intro α α' h

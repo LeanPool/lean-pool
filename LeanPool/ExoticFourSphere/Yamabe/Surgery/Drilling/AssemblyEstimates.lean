@@ -171,7 +171,9 @@ private theorem gradientCost (M : ℝ) (hM : 0 ≤ M) :
     · have e : bump =ᶠ[𝓝 w.1] (fun _ => (1:ℝ)) := by
         filter_upwards [continuous_norm.continuousAt.eventually (gt_mem_nhds small)]
           with z hz using bump_one (le_of_lt hz)
-      rw [e.fderiv_eq, fderiv_fun_const, Pi.zero_apply, zero_apply, abs_zero]
+      rw [e.fderiv_eq, fderiv_fun_const]
+      beta_reduce
+      rw [zero_apply, abs_zero]
       exact mul_nonneg (mul_nonneg hL hM) (norm_nonneg _)
   · have e : k.sigma t =ᶠ[𝓝 x] (fun _ => (1:ℝ)) :=
       hx.mono fun _ => k.sigma_out t

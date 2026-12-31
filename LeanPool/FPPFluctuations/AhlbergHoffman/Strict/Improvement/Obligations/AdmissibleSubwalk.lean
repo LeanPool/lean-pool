@@ -52,8 +52,8 @@ theorem admissibleSubwalk
     (μ : PlaneNorm) (f : FlatFace μ) (g : RoadGeometry f) (n : ℕ+) (π : RoadPair P g n)
     (x : World π.U (Bool × ℤ)) (kk j₀ : ℤ) (a a' : ℤ) {s₁ : ℤ × ℤ} (γ : grid.Walk 0 s₁) (i i' : ℕ)
     (hii : i ≤ i') (hi' : i' < γ.support.length)
-    (ha : (copyWalk π (gridRoad g n 0 (true, j₀)) x).1.1 a = γ.support.getD i 0)
-    (ha' : (copyWalk π (gridRoad g n 0 (true, j₀ + 1)) x).1.1 a' = γ.support.getD i' 0)
+    (ha : (copyWalk π (gridRoad g n 0 (true, j₀)) x).val.1 a = γ.support.getD i 0)
+    (ha' : (copyWalk π (gridRoad g n 0 (true, j₀ + 1)) x).val.1 a' = γ.support.getD i' 0)
     (hband : ∀ k, i ≤ k → k ≤ i' →
       |uyCoord g ((1 / (n : ℝ)) • toPlane (γ.support.getD k 0)) 1 - rowHeight g kk| ≤ bandWidth g ∧
       (j₀ : ℝ) * (1 - (g.s : ℝ) ^ 2) - backAllowance g ≤ uyCoord g ((1 / (n : ℝ)) • toPlane
@@ -63,8 +63,8 @@ theorem admissibleSubwalk
     (hdraw : ∀ k k', i ≤ k → k ≤ k' → k' ≤ i' →
       uyCoord g ((1 / (n : ℝ)) • toPlane (γ.support.getD k 0)) 0 - backAllowance g ≤
         uyCoord g ((1 / (n : ℝ)) • toPlane (γ.support.getD k' 0)) 0) :
-    (∃ γ' : grid.Walk ((copyWalk π (gridRoad g n 0 (true, j₀)) x).1.1 a)
-        ((copyWalk π (gridRoad g n 0 (true, j₀ + 1)) x).1.1 a'),
+    (∃ γ' : grid.Walk ((copyWalk π (gridRoad g n 0 (true, j₀)) x).val.1 a)
+        ((copyWalk π (gridRoad g n 0 (true, j₀ + 1)) x).val.1 a'),
       γ'.support = (γ.support.drop i).take (i' - i + 1) ∧ IsAdmissibleCrossing g n 0 j₀ kk γ' ∧
         walkExcess f.h n x.1 γ' = segmentExcess f.h n x.1 γ i i') ∧
     (∀ i'', i' ≤ i'' → i'' < γ.support.length →

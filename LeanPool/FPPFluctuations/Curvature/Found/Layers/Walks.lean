@@ -40,7 +40,7 @@ theorem inLayer_iff_mem_stripEdgeSet {L : ℕ} (hL : 1 ≤ L) (i : ℤ) (e : Edg
     InLayer L i e ↔ e ∈ stripEdgeSet (i * L) ((i + 1) * L) := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     have hadj : (latticeGraph 1).Adj u v := he
     have hc := found_adj_column_bounds hadj
     change (¬ (u.1 = v.1 ∧ (L : ℤ) ∣ min u.1 v.1) ∧ min u.1 v.1 / (L : ℤ) = i) ↔

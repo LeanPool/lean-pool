@@ -249,7 +249,7 @@ theorem ae_initial_pieces (run : ExplRun (cycScheme P sc U) Pr) (hK : 0 < P.K) :
   filter_upwards [ae_inv run hK] with ω ⟨hgood, hinv⟩ j
   obtain ⟨k, r, hrec, hall, hlt, hle⟩ := (hinv j).rec_form
   refine ⟨k, r, ?_, ?_, hall, hlt, ?_⟩
-  · change (r : ℝ≥0∞) ≤ ((pth P (run.N ω) k).1.cut (sInf (cand P (run.N ω) k))).len
+  · change (r : ℝ≥0∞) ≤ ((pth P (run.N ω) k).val.cut (sInf (cand P (run.N ω) k))).len
     rw [CPath.cut_len]; exact hle
   · rw [hrec, E_cut_eq k hle]
   · rw [CycScheme.Z_eq_region P sc (cycScheme P sc U) (fun _ _ => rfl) (fun _ _ => rfl) j]

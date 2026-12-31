@@ -19,7 +19,7 @@ module
 
 public import Mathlib.NumberTheory.ModularForms.Basic
 public import LeanPool.FLTEichlerShimura.Definitions.Def_HeckeEis_EichlerIntegral
-
+import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Algebra.Ring.IsFormallyReal
 import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Algebra.Order.Star.Int
@@ -96,10 +96,10 @@ theorem coeff_conjP (Q : MvPolynomial (Fin 2) ℂ) (d : Fin 2 →₀ ℕ) :
 
 theorem conjP_binarySubst (M : Matrix (Fin 2) (Fin 2) ℤ) (Q : MvPolynomial (Fin 2) ℂ) :
     conjP (binarySubst ℂ M Q) = binarySubst ℂ M (conjP Q) := by
-  rw [binarySubst, aeval_eq_bind₁]
-  change (MvPolynomial.map (starRingEnd ℂ)) ((bind₁ _) Q) = (bind₁ _) ((MvPolynomial.map
+  rw [binarySubst]
+  change (MvPolynomial.map (starRingEnd ℂ)) ((aeval _) Q) = (aeval _) ((MvPolynomial.map
     (starRingEnd ℂ)) Q)
-  rw [map_bind₁]
+  rw [map_aeval_eq_aeval_map_map]
   have h : (fun j : Fin 2 => (MvPolynomial.map (starRingEnd ℂ)) (∑ i : Fin 2, C (((M i j : ℤ)) : ℂ)
     * X i))
       = fun j : Fin 2 => ∑ i : Fin 2, C (((M i j : ℤ)) : ℂ) * X i := by
@@ -124,8 +124,8 @@ theorem ev_sub (z : ℂ) (P Q : MvPolynomial (Fin 2) ℂ) :
 
 theorem eval_bind₁' (x : Fin 2 → ℂ) (h : Fin 2 → MvPolynomial (Fin 2) ℂ)
     (Q : MvPolynomial (Fin 2) ℂ) :
-    eval x (bind₁ h Q) = eval (fun i => eval x (h i)) Q := by
-  rw [MvPolynomial.eval, eval₂Hom_bind₁]
+    eval x (aeval h Q) = eval (fun i => eval x (h i)) Q := by
+  rw [MvPolynomial.eval, map_aeval, MvPolynomial.algebraMap_eq, eval₂Hom_comp_C]
   rfl
 
 theorem jFactor_pow_mul_ev_smul {n : ℕ} (γ : SL(2, ℤ)) (τ : ℍ) {Q : MvPolynomial (Fin 2) ℂ}
@@ -134,8 +134,8 @@ theorem jFactor_pow_mul_ev_smul {n : ℕ} (γ : SL(2, ℤ)) (τ : ℍ) {Q : MvPo
       := by
   have hj := jFactor_ne_zero γ τ
   rw [mem_homogeneousSubmodule] at hQ
-  rw [ev, ev, binarySubst, aeval_eq_bind₁]
-  change jFactor γ τ ^ n * eval ![(1 : ℂ), -((γ • τ : ℍ) : ℂ)] ((bind₁ _) Q) = _
+  rw [ev, ev, binarySubst]
+  change jFactor γ τ ^ n * eval ![(1 : ℂ), -((γ • τ : ℍ) : ℂ)] ((aeval _) Q) = _
   rw [eval_bind₁']
   have hsm := coe_smul_mul_jFactor γ τ
   have hdet : ((γ : Matrix (Fin 2) (Fin 2) ℤ) 0 0 : ℂ) * ((γ : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ℂ)
@@ -168,14 +168,14 @@ theorem jFactor_pow_mul_ev_rep {n : ℕ} (γ : SL(2, ℤ)) (τ : ℍ) (Q : ↥(B
       MvPolynomial (Fin 2) ℂ)
       = ev τ (Q : MvPolynomial (Fin 2) ℂ) := by
   rw [binaryFormRepSL_apply_coe]
-  exact jFactor_pow_mul_ev_smul γ τ Q.2
+  exact jFactor_pow_mul_ev_smul γ τ Q.property
 
 theorem jFactor_pow_mul_ev_conjP_rep {n : ℕ} (γ : SL(2, ℤ)) (τ : ℍ) (Q : ↥(BinaryForm ℂ n)) :
     jFactor γ τ ^ n * ev ((γ • τ : ℍ) : ℂ) (conjP ((binaryFormRepSL ℂ n γ Q : ↥(BinaryForm ℂ n)) :
       MvPolynomial (Fin 2) ℂ))
       = ev τ (conjP (Q : MvPolynomial (Fin 2) ℂ)) := by
   rw [binaryFormRepSL_apply_coe, conjP_binarySubst]
-  exact jFactor_pow_mul_ev_smul γ τ (conjP_mem Q.2)
+  exact jFactor_pow_mul_ev_smul γ τ (conjP_mem Q.property)
 
 theorem ev_conjP_linePow (n : ℕ) (z : ℂ) :
     ev z (conjP ((linePow n z : ↥(BinaryForm ℂ n)) : MvPolynomial (Fin 2) ℂ)) = (conj z - z) ^ n
@@ -457,7 +457,7 @@ theorem ell_eq {i : ℕ} (hi : i ≤ n) (z : ℂ) : ell n i z = (n.choose (n - i
       intro heq
       apply h
       have := congrArg (fun d => d 0) heq
-      simpa [expo] using this
+      simpa [expo] using this.symm
   rw [Finset.sum_congr rfl hterm, Finset.sum_ite_eq' (Finset.range (n + 1)) (n - i)]
   rw [ite_eq_left (Finset.mem_range.mpr (by omega))]
 
@@ -491,8 +491,9 @@ def EC (z : ℂ) : ℂ := ∑ i ∈ Finset.range (n + 1), eC A B c i z * (-z) ^ 
 def TC (z : ℂ) : ℂ := fC φ z * EC A B c z
 
 theorem Edat_ofComplex {z : ℂ} (hz : 0 < z.im) : Edat A B c (ofComplex z) = EC A B c z := by
-  rw [Edat, coe_ofComplex hz, ev_eq_sum z (conjP_mem (A _).2), ev_eq_sum z (B _).2, ev_eq_sum z
-    (conjP_mem c.2), EC,
+  rw [Edat, coe_ofComplex hz, ev_eq_sum z (conjP_mem (A _).property), ev_eq_sum z (B _).property,
+      ev_eq_sum z
+    (conjP_mem c.property), EC,
     ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [eC, aC, aC, cc, coeff_conjP, coeff_conjP]
@@ -614,7 +615,7 @@ theorem TD_apply (z w : ℂ) :
 
 theorem sum_termK (φ : ℍ → ℂ) (z : ℂ) :
     ∑ i ∈ Finset.range (n + 1), termK n φ i z = conj (fC φ z) * (conj z - z) ^ n := by
-  have h := ev_eq_sum z (conjP_mem (linePow n z).2)
+  have h := ev_eq_sum z (conjP_mem (linePow n z).property)
   rw [ev_conjP_linePow] at h
   rw [h, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -1319,7 +1320,7 @@ theorem sum_tiles_eq_zero :
     intro γ
     have :=
       SlashInvariantForm.slash_action_eqn f ((γ : SL(2, ℤ)) : GL (Fin 2) ℝ) (Subgroup.mem_map.mpr
-        ⟨γ, γ.2, rfl⟩)
+        ⟨γ, γ.property, rfl⟩)
     rw [ModularForm.SL_slash]
     exact this
   have hP : ∀ γ ∈ CongruenceSubgroup.Gamma0 N, ∀ τ : ℍ,
@@ -1402,9 +1403,7 @@ omit [NeZero N] in
 theorem rep_one_mem :
     rep (QuotientGroup.mk 1 : SL(2, ℤ) ⧸ CongruenceSubgroup.Gamma0 N) ∈ CongruenceSubgroup.Gamma0 N
       := by
-  have h := (QuotientGroup.mk (1 : SL(2, ℤ)) : SL(2, ℤ) ⧸ CongruenceSubgroup.Gamma0 N).out_eq
-  rw [QuotientGroup.eq] at h
-  simpa [rep] using h
+  simp [rep]
 
 def fdInt : Set ℂ := {z : ℂ | |z.re| < 1 / 2 ∧ 1 < ‖z‖ ∧ 0 < z.im}
 
@@ -1451,7 +1450,7 @@ theorem f_eq_zero : f = 0 := by
         ≤ (C₁ * Real.exp (-c₁ * z.im)) ^ 2 * (2 + z.im) ^ (2 * n) :=
           mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) h1 2) him (by positivity) (by positivity)
       _ = C₁ ^ 2 * ((2 + z.im) ^ (2 * n) * Real.exp (-(2 * c₁) * z.im)) := by
-          rw [mul_pow, ← Real.exp_nat_mul]; push_cast; ring_nf
+          rw [mul_pow, ← Real.exp_natCast_mul]; push_cast; ring_nf
       _ ≤ C₁ ^ 2 * (K * Real.exp (-(2 * c₁ / 2) * z.im)) :=
           mul_le_mul_of_nonneg_left (hK z.im hz0.le) (by positivity)
       _ = _ := by ring

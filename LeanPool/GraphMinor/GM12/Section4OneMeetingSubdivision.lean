@@ -45,7 +45,7 @@ theorem exists_one_meeting_arc_subdivision {E X : Set ℂ} {a b : ℂ}
   obtain ⟨k, hk, φ, hφ0, hφ1, t, ht, ht01, hXrange⟩ :=
     exists_ordered_arc_meeting_parameters hE hX hXne hXE haX hbX
   let g : unitInterval → ℂ := fun u => (φ u).val
-  have hg : IsArcMap g := ⟨continuous_subtype_val.comp φ.continuous,
+  have hg : IsArcMap g := ⟨continuous_subtypeVal.comp φ.continuous,
     Subtype.val_injective.comp φ.injective⟩
   have hgrange : range g = E := by
     apply Subset.antisymm

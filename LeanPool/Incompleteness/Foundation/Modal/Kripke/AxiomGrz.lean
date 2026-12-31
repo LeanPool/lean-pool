@@ -53,7 +53,7 @@ lemma validate_Grz_of_refl_trans_wcwf
   suffices ∀ x ∈ X ∪ Y, ∃ y ∈ X ∪ Y, (IrreflGen F.Rel) x y by
     have : (X ∪ Y) = ∅ := by
       by_contra hC;
-      replace hC := Set.nonempty_iff_ne_empty.mpr hC;
+      replace hC := Set.ne_empty_iff_nonempty.mp hC;
       obtain ⟨z, z_sub, hz⟩ := hWCWF.has_min (X ∪ Y) hC;
       obtain ⟨x, x_sub, hx⟩ := this z z_sub;
       exact hz x x_sub hx;

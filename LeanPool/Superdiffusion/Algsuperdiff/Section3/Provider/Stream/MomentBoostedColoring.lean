@@ -85,7 +85,7 @@ theorem isBigOWith_gammaSigma_finset_sum_momentBoosted_colored
     (hs : s.Nonempty)
     (h_indep : ∀ b ∈ s.image color,
       iIndepFun
-        (fun i : {i // i ∈ s.filter (fun j => color j = b)} => X i.1) mu)
+        (fun i : {i // i ∈ s.filter (fun j => color j = b)} => X i.val) mu)
     (h_meas : ∀ i, Measurable (X i))
     (h_int : ∀ i ∈ s, Integrable (X i) mu)
     (h_sq : ∀ i ∈ s, Integrable (fun omega => |X i omega| ^ (2 : ℕ)) mu)
@@ -136,28 +136,28 @@ theorem isBigOWith_gammaSigma_finset_sum_momentBoosted_colored
       rcases Finset.mem_image.mp (by simpa [colors] using hb) with ⟨i, hi, hcolor⟩
       refine ⟨i, ?_⟩
       simp [sb, hi, hcolor]
-    let Y : {i // i ∈ sb} → Omega → ℝ := fun i => X i.1
+    let Y : {i // i ∈ sb} → Omega → ℝ := fun i => X i.val
     have hY_indep : iIndepFun Y mu := by
       simpa [Y, sb] using h_indep b (by simpa [colors] using hb)
-    have hY_meas : ∀ i, Measurable (Y i) := fun i => h_meas i.1
+    have hY_meas : ∀ i, Measurable (Y i) := fun i => h_meas i.val
     have hY_int : ∀ i ∈ sb.attach, Integrable (Y i) mu := by
       intro i _
-      exact h_int i.1 (Finset.mem_of_mem_filter i.1 i.2)
+      exact h_int i.val (Finset.mem_of_mem_filter i.val i.property)
     have hY_sq : ∀ i ∈ sb.attach,
         Integrable (fun omega => |Y i omega| ^ (2 : ℕ)) mu := by
       intro i _
-      exact h_sq i.1 (Finset.mem_of_mem_filter i.1 i.2)
+      exact h_sq i.val (Finset.mem_of_mem_filter i.val i.property)
     have hY_tail : ∀ i ∈ sb.attach,
         IsBigOWith mu (momentBoostedGammaSigma sigma) (Y i) 1 := by
       intro i _
-      exact hX i.1 (Finset.mem_of_mem_filter i.1 i.2)
+      exact hX i.val (Finset.mem_of_mem_filter i.val i.property)
     have hY_mean : ∀ i ∈ sb.attach, ∫ omega, Y i omega ∂mu = 0 := by
       intro i _
-      exact hmean i.1 (Finset.mem_of_mem_filter i.1 i.2)
+      exact hmean i.val (Finset.mem_of_mem_filter i.val i.property)
     have hY_second : ∀ i ∈ sb.attach,
         ∫ omega, |Y i omega| ^ (2 : ℕ) ∂mu ≤ 1 := by
       intro i _
-      exact hsecond i.1 (Finset.mem_of_mem_filter i.1 i.2)
+      exact hsecond i.val (Finset.mem_of_mem_filter i.val i.property)
     have hendpoint := isBigOWith_gammaSigma_finset_sum_momentBoosted_independent
       (mu := mu) (X := Y) (s := sb.attach) (sigma := sigma)
       (by simpa using hsb) hY_indep hY_meas hY_int hY_sq hsigma hsigma_one

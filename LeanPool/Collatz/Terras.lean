@@ -140,7 +140,7 @@ mod `2^k`. -/
 theorem parity_bijective (k : ℕ) :
     Function.Bijective (fun r : Fin (2 ^ k) => fun i : Fin k => decide (kstepT^[i] r % 2 = 1)) := by
   rw [Fintype.bijective_iff_injective_and_card]
-  refine ⟨fun r r' h => Fin.ext (parity_inj r.2 r'.2 (fun i hi => ?_)), by simp⟩
+  refine ⟨fun r r' h => Fin.ext (parity_inj r.isLt r'.isLt (fun i hi => ?_)), by simp⟩
   have := congrFun h ⟨i, hi⟩
   simp only [decide_eq_decide] at this
   have := Nat.mod_two_eq_zero_or_one (kstepT^[i] r)

@@ -77,7 +77,8 @@ omit [LocallyPathConnectedSpace E] in
 lemma deck_ext {g h : deck P} {z : E} (e : (g : E ≃ₜ E) z = (h : E ≃ₜ E) z) : g = h :=
   Subtype.ext
     (Homeomorph.ext
-      (congrFun (hP.eq_of_comp_eq g.1.continuous h.1.continuous (g.2.trans h.2.symm) z e)))
+      (congrFun (hP.eq_of_comp_eq g.val.continuous h.val.continuous
+          (g.property.trans h.property.symm) z e)))
 
 lemma exists_deck {z w : E} (e : P z = P w) : ∃ g : deck P, (g : E ≃ₜ E) z = w :=
   by
@@ -114,30 +115,32 @@ lemma exists_loops (z : E) :
     have h1 : ∀ e : P ⁻¹' {P z}, ((g • e : P ⁻¹' {P z}) : E) = hP.monodromy (.mk γ) e :=
       fun e => by rw [hγ]; rfl
     rw [h1, h1, hP.coe_monodromy_mk]
-    have hs : ∀ e : P ⁻¹' {P z}, γ 0 = P e := fun e => γ.source.trans e.2.symm
-    have h2 := hP.liftPath_lifts γ e (hs e)
-    have h3 := hP.liftPath_zero γ e (hs e)
+    have hs : ∀ e : P ⁻¹' {P z}, γ 0 = P e := fun e => γ.source.trans e.property.symm
+    have h2 := hP.liftPath_lifts γ.toContinuousMap e (hs e)
+    have h3 := hP.liftPath_zero γ.toContinuousMap e (hs e)
     exact
       (hP.monodromy_eq_apply_one (Γ :=
-          (⟨(d : E ≃ₜ E), d.1.continuous⟩ : C(E, E)).comp (hP.liftPath γ e (hs e)))
+          (⟨(d : E ≃ₜ E), d.val.continuous⟩ : C(E, E)).comp (hP.liftPath γ.toContinuousMap e
+              (hs e)))
           (by
-            change P ∘ (d : E ≃ₜ E) ∘ (hP.liftPath γ e (hs e)) = γ
-            rw [← comp_assoc, d.2]; exact h2)
+            change P ∘ (d : E ≃ₜ E) ∘ (hP.liftPath γ.toContinuousMap e (hs e)) = γ
+            rw [← comp_assoc, d.property]; exact h2)
           (by
-            change (d : E ≃ₜ E) (hP.liftPath γ e (hs e) 0) = e'
+            change (d : E ≃ₜ E) (hP.liftPath γ.toContinuousMap e (hs e) 0) = e'
             rw [h3, he])).symm
   have hm :
     ∀ g : FundamentalGroup X (P z), ∃ d : deck P, (d : E ≃ₜ E) z = (g • z₀ : P ⁻¹' {P z}) :=
-    fun g => exists_deck hP (g • z₀ : P ⁻¹' {P z}).2.symm
+    fun g => exists_deck hP (g • z₀ : P ⁻¹' {P z}).property.symm
   choose m hm using hm
   refine ⟨m, fun d => ?_, fun g h => deck_ext hP (z := z) ?_⟩
   · obtain ⟨c⟩ : Nonempty (Path z ((d : E ≃ₜ E) z)) := ⟨PathConnectedSpace.somePath _ _⟩
-    have hd : P ((d : E ≃ₜ E) z) = P z := congrFun d.2 z
+    have hd : P ((d : E ≃ₜ E) z) = P z := congrFun d.property z
     let γ : Path (P z) (P z) := (c.map hP.continuous).cast rfl hd.symm
     refine ⟨.fromPath (.mk γ), deck_ext hP (z := z) ?_⟩
     rw [hm]
     exact
-      hP.monodromy_eq_apply_one (γ := γ) (e := z₀) (Γ := c) rfl c.source |>.trans c.target
+      hP.monodromy_eq_apply_one (γ := γ) (e := z₀) (Γ :=
+          c.toContinuousMap) rfl c.source |>.trans c.target
   · change _ = (m h : E ≃ₜ E) ((m g : E ≃ₜ E) z)
     rw [hm, hm, key (m h) g z₀ (h • z₀) (hm h), mul_smul]
 
@@ -249,7 +252,7 @@ noncomputable def dk {U : Type} (P : ball (0 : ℂ) 1 → U) (g : deck P)
 
 lemma dk_eq {U : Type} (P : ball (0 : ℂ) 1 → U) (g : deck P)
     (z : ball (0 : ℂ) 1) : dk P g z = (g : ball (0 : ℂ) 1 ≃ₜ ball (0 : ℂ) 1) z := by
-  classical exact dite_eq_left z.2
+  classical exact dite_eq_left z.property
 
 /-- **The deck group acts by automorphisms of the disk.** -/
 lemma act_deck {U : Type} [TopologicalSpace U] [T2Space U] {P : ball (0 : ℂ) 1 → U}
@@ -265,8 +268,8 @@ lemma act_deck {U : Type} [TopologicalSpace U] [T2Space U] {P : ball (0 : ℂ) 1
       fun p hp z hz h => ?_⟩
   · refine hol_lift isOpen_ball isOpen_ball hf hf' ?_ (hm g) hf fun z hz => ?_
     · rw [continuousOn_iff_continuous_domRestrict]
-      exact (continuous_subtype_val.comp g.1.continuous).congr fun z => (dk_eq P g z).symm
-    · rw [dk_eq P g ⟨z, hz⟩]; exact hfP _ ⟨z, hz⟩ (congrFun g.2 _)
+      exact (continuous_subtypeVal.comp g.val.continuous).congr fun z => (dk_eq P g z).symm
+    · rw [dk_eq P g ⟨z, hz⟩]; exact hfP _ ⟨z, hz⟩ (congrFun g.property _)
   · rw [dk_eq P h ⟨z, hz⟩, dk_eq P g, dk_eq P _ ⟨z, hz⟩]; rfl
   · rw [dk_eq P g ⟨z, hz⟩] at e
     exact deck_ext hP (z := ⟨z, hz⟩) (Subtype.ext e)
@@ -275,14 +278,14 @@ lemma act_deck {U : Type} [TopologicalSpace U] [T2Space U] {P : ball (0 : ℂ) 1
       obtain ⟨g, hg⟩ := exists_deck hP e.symm
       exact h g (by rw [dk_eq P g ⟨p, hp⟩, hg])
     have h2 : IsOpen (Subtype.val '' (P ⁻¹' {P ⟨p, hp⟩}ᶜ)) :=
-      isOpen_ball.isOpenMap_subtype_val _ (isOpen_compl_singleton.preimage hP.continuous)
+      isOpen_ball.isOpenMap_subtypeVal _ (isOpen_compl_singleton.preimage hP.continuous)
     obtain ⟨r, hr, hr'⟩ := Metric.isOpen_iff.1 h2 z ⟨⟨z, hz⟩, h1, rfl⟩
     refine ⟨r, hr, fun w hw => ?_, fun g hg => ?_⟩
-    · obtain ⟨x, -, rfl⟩ := hr' hw; exact x.2
+    · obtain ⟨x, -, rfl⟩ := hr' hw; exact x.property
     · obtain ⟨x, hx, hx'⟩ := hr' hg
       rw [dk_eq P g ⟨p, hp⟩] at hx'
       refine hx ?_
-      rw [Subtype.ext hx']; exact congrFun g.2 _
+      rw [Subtype.ext hx']; exact congrFun g.property _
 
 /-- **No homomorphisms to `ℚ` ⟹ simply connected.** -/
 theorem simply {U : Type} [TopologicalSpace U] [T2Space U] {P : ball (0 : ℂ) 1 → U}
@@ -296,7 +299,7 @@ theorem simply {U : Type} [TopologicalSpace U] [T2Space U] {P : ball (0 : ℂ) 1
   have hD : IsPreconnected (ball (0 : ℂ) 1) := (convex_ball _ _).isPreconnected
   have A := act_deck hP hf hf' hfP
   have hPd : ∀ (g : deck P) (z : ball (0 : ℂ) 1), P ((g : ball (0 : ℂ) 1 ≃ₜ ball (0 : ℂ) 1) z) =
-      P z := fun g z => congrFun g.2 z
+      P z := fun g z => congrFun g.property z
   obtain ⟨_, hN'⟩ := finite_ab hP hG ⟨0, h0D⟩ (hN _)
   have : Countable (deck P) := by
     have h1 : DiscreteTopology (P ⁻¹' {P ⟨0, h0D⟩}) := (hP _).discreteTopology_fiber
@@ -329,17 +332,18 @@ theorem simply {U : Type} [TopologicalSpace U] [T2Space U] {P : ball (0 : ℂ) 1
   have h5 : ∀ z w : ball (0 : ℂ) 1, B z = B w ↔ P z = P w := fun z w => by
     constructor
     · intro e
-      obtain ⟨g, hg⟩ := A.inj hne hp h1 h2 h3 h4 (mem_ball_zero_iff.1 w.2) (mem_ball_zero_iff.1
-          z.2) e
+      obtain ⟨g, hg⟩ := A.inj hne hp h1 h2 h3 h4 (mem_ball_zero_iff.1 w.property)
+          (mem_ball_zero_iff.1
+          z.property) e
       rw [dk_eq P g w] at hg
       rw [← hPd g w, Subtype.ext hg]
     · intro e
       obtain ⟨g, hg⟩ := exists_deck hP e
-      rw [← hg, ← dk_eq P g z, h4 g z z.2]
+      rw [← hg, ← dk_eq P g z, h4 g z z.property]
   have hBd : ∀ z ∈ ball (0 : ℂ) 1, deriv B z ≠ 0 := fun z hz => by
     obtain ⟨e, he, hee⟩ := hP.isLocalHomeomorph ⟨z, hz⟩
-    have k1 : IsOpen (Subtype.val '' e.source) := isOpen_ball.isOpenMap_subtype_val _ e.open_source
-    refine TauCeti.deriv_ne_zero_of_injOn (h1.mono (by rintro _ ⟨x, -, rfl⟩; exact x.2))
+    have k1 : IsOpen (Subtype.val '' e.source) := isOpen_ball.isOpenMap_subtypeVal _ e.open_source
+    refine TauCeti.deriv_ne_zero_of_injOn (h1.mono (by rintro _ ⟨x, -, rfl⟩; exact x.property))
         k1 ?_ ⟨⟨z, hz⟩, he, rfl⟩
     rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ hxy
     exact congrArg Subtype.val (e.injOn hx hy (by rw [← hee]; exact (h5 x y).1 hxy))
@@ -367,7 +371,7 @@ theorem simply {U : Type} [TopologicalSpace U] [T2Space U] {P : ball (0 : ℂ) 1
         exact ⟨z, ⟨z, hu, rfl⟩, (hF z).symm⟩
       · rintro ⟨_, ⟨z, hz, rfl⟩, rfl⟩; exact ⟨P z, hz, hF z⟩
     rw [k]
-    exact hopB _ (by rintro _ ⟨z, -, rfl⟩; exact z.2) (isOpen_ball.isOpenMap_subtype_val _
+    exact hopB _ (by rintro _ ⟨z, -, rfl⟩; exact z.property) (isOpen_ball.isOpenMap_subtypeVal _
         (hV.preimage hP.continuous))
   have hFe : IsOpenEmbedding F := .of_continuous_injective_isOpenMap hFc hFi hFo
   have hr : range F = B '' ball 0 1 := by
@@ -451,7 +455,7 @@ theorem simply {U : Type} [TopologicalSpace U] [T2Space U] {P : ball (0 : ℂ) 1
     rw [hr] at hx
     obtain ⟨z, hz, rfl⟩ := hx
     change exp (l (B z) / 2) ^ 2 = g (B z)
-    rw [hl' z hz, ← hL' z hz, ← exp_nat_mul]; congr 1; push_cast; ring⟩
+    rw [hl' z hz, ← hL' z hz, ← exp_natCast_mul]; congr 1; push_cast; ring⟩
   have hsc := hsq.isSimplyConnected hFe.isOpen_range ⟨range_nonempty_iff_nonempty.2 ⟨P ⟨0, h0D⟩⟩,
       by rw [hr]; exact hD.image _ h1.continuousOn⟩
   have : SimplyConnectedSpace (range F) := hsc

@@ -73,7 +73,7 @@ private theorem quotient (d : F → C(Disk 2, P.shape.Space))
   let : T2Space P.shape.Space :=
     T2Space.of_injective_continuous (fun _ _ h => Simplices.Space.ext h) P.shape.continuous_val
   apply isQuotientMap_iff_isClosed.mpr
-  refine ⟨?_, fun A => ⟨fun hA => hA.preimage (continuous_subtype_val.sumElim
+  refine ⟨?_, fun A => ⟨fun hA => hA.preimage (continuous_subtypeVal.sumElim
     (continuous_sigma fun j => (d j).continuous)), ?_⟩⟩
   · intro y
     obtain ⟨⟨l|⟨⟨j, i⟩, s⟩, z⟩, rfl⟩ := P.shape.quotient.surjective y
@@ -88,7 +88,7 @@ private theorem quotient (d : F → C(Disk 2, P.shape.Space))
   · have hc := (P.base.closedEmbedding P.base_full).isClosed_range
     exact closed_tile (Subtype.val : range P.base.map → P.shape.Space)
       (P.shape.chart (.inl l)) (P.shape.continuous_chart _) (fun z => ⟨⟨_, P.old_chart l z⟩, rfl⟩)
-      A (hc.isClosedMap_subtype_val _ hA.1)
+      A (hc.isClosedMap_subtypeVal _ hA.1)
   · have hc : IsClosed (d j ⁻¹' A) := hA.2 j
     exact closed_tile (d j) (P.shape.chart (.inr (⟨j, i⟩, s))) (P.shape.continuous_chart _)
       (cover j i s) A (hc.isCompact.image (d j).continuous).isClosed

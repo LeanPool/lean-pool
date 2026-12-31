@@ -78,8 +78,8 @@ theorem singularValues_unitary_comp (U : F ≃ₗᵢ[𝕜] F) (A : E →ₗ[𝕜
   refine singularValues_eq_of_gram_eq ?_
   rw [LinearMap.adjoint_comp, U.adjoint_toLinearMap_eq_symm]
   ext x
-  simp only [LinearMap.comp_apply, LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_coe,
-    LinearIsometryEquiv.symm_apply_apply]
+  simp only [LinearMap.comp_apply, LinearIsometryEquiv.coe_toLinearEquiv,
+    LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.symm_apply_apply]
 
 /-- Pre-composing with a unitary does not change the singular values. -/
 theorem singularValues_comp_unitary (A : E →ₗ[𝕜] F) (U : E ≃ₗᵢ[𝕜] E) :
@@ -88,7 +88,8 @@ theorem singularValues_comp_unitary (A : E →ₗ[𝕜] F) (U : E ≃ₗᵢ[𝕜
       = U.symm.toLinearMap ∘ₗ (A.adjoint ∘ₗ A) ∘ₗ U.symm.symm.toLinearMap := by
     rw [LinearMap.adjoint_comp, U.adjoint_toLinearMap_eq_symm, LinearIsometryEquiv.symm_symm]
     ext x
-    simp only [LinearMap.comp_apply, LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_coe]
+    simp only [LinearMap.comp_apply, LinearIsometryEquiv.coe_toLinearEquiv,
+      LinearEquiv.coe_toLinearMap]
   ext i
   rcases lt_or_ge i (finrank 𝕜 E) with hi | hi
   · rw [(A ∘ₗ U.toLinearMap).singularValues_of_lt rfl hi, A.singularValues_of_lt rfl hi]

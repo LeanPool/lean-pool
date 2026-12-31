@@ -51,10 +51,10 @@ lemma simply_of (hRM : Ident.RiemannMapping) {U : Set ℂ} (hO : IsOpen U)
       (convex_ball (0 : ℂ) 1).contractibleSpace ⟨0, mem_ball_self one_pos⟩
     exact (inferInstance : SimplyConnectedSpace (ball (0 : ℂ) 1))
   have e2 : ball (0 : ℂ) 1 ≃ₜ U :=
-    { toFun := fun z => ⟨ψ z, h2 z.2⟩
-      invFun := fun z => ⟨χ z, h4 z.2⟩
-      left_inv := fun z => Subtype.ext (h5 z z.2)
-      right_inv := fun z => Subtype.ext (h6 z z.2)
+    { toFun := fun z => ⟨ψ z, h2 z.property⟩
+      invFun := fun z => ⟨χ z, h4 z.property⟩
+      left_inv := fun z => Subtype.ext (h5 z z.property)
+      right_inv := fun z => Subtype.ext (h6 z z.property)
       continuous_toFun := (h1.continuousOn.domRestrict).subtype_mk _
       continuous_invFun := (h3.continuousOn.domRestrict).subtype_mk _ }
   exact (e2.toHomotopyEquiv.simplyConnectedSpace_iff).1 e1

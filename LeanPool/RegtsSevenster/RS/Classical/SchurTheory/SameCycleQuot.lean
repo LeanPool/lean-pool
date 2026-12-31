@@ -125,10 +125,10 @@ theorem fixed_comp_zpow {C : Type*} {f : Fin n → C}
 on the orbit space. -/
 noncomputable def fixedFunEquiv (C : Type*) :
     {f : Fin n → C // f ∘ π = f} ≃ (OrbitSpace π → C) where
-  toFun f := Quotient.lift f.1 (by
+  toFun f := Quotient.lift f.val (by
     intro a b hab
     obtain ⟨k, hk⟩ := hab
-    have := congrFun (fixed_comp_zpow π f.2 k) a
+    have := congrFun (fixed_comp_zpow π f.property k) a
     simp only [Function.comp_apply] at this
     rw [← hk]
     exact this.symm ▸ this.symm ▸ this)
@@ -146,6 +146,6 @@ noncomputable def fixedFunEquiv (C : Type*) :
 of the orbit. -/
 @[simp] theorem fixedFunEquiv_apply_orbitOf {C : Type*}
     (f : {f : Fin n → C // f ∘ π = f}) (i : Fin n) :
-    fixedFunEquiv π C f (orbitOf π i) = f.1 i := rfl
+    fixedFunEquiv π C f (orbitOf π i) = f.val i := rfl
 
 end RS

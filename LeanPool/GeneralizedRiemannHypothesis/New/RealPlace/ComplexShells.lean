@@ -19,6 +19,8 @@ This file: Summing the local theorem over shells at C; explicit band bound for f
 
 namespace GRH
 
+open scoped WithCStarModule
+
 noncomputable section
 
 open InnerProductSpace MeasureTheory Size Fintype Real Level Shape ENNReal Finset Gauge
@@ -40,12 +42,12 @@ def formConst := volU 𝔰.k / volU 𝔰.r / (hF.haarRatio.toReal * card I) ^ 2
 
 lemma isCut_complexLevel : hF.complexLevel.IsCut F := by
   have h := hF.isBesselFunction .cut
-  refine ⟨⟨h.1, ?_⟩,
+  refine ⟨⟨h.toIsBoundedMeasurable, ?_⟩,
     (_root_.GRH.exists_norm_le_of_besselSize_le <| hF.rho_eq ▸ hF.inCut_of_ne_zero _ ·)⟩
   intro u hu x
   rw [hF.complexLevel_g, inv_one, Units.val_one, one_mul]
   change F (u * x) = wave (simpleRootSum u) • F x
-  exact h.2 u hu x
+  exact h.map_U u hu x
 
 lemma volumeExponent_eq : hF.complexLevel.volumeExponent =
   s := by simp [Level.volumeExponent, hF.k_eq]
@@ -54,11 +56,11 @@ lemma volumeExponent_eq : hF.complexLevel.volumeExponent =
 L, and L^K ≤ R^{(K+6)(2j+1)}·𝐡(p)𝐡(q), 𝐡 = `headWeight` K j, for every R ≥ ρ bounding all
 |p₁⋯p_l|, |q₁⋯q_l|, l ≤ j. -/
 lemma exists_gauge_isHead j p q K : ∃ L, ∃ h : ρ ≤ L, (hF.gauge h).IsHead j p ∧ (hF.gauge h).IsHead
-  j q ∧ ∀ R ≥ ρ, (∀ l ≤ j, ‖(∏ a ∈ range l, p a).1‖ ≤ R ∧ ‖(∏ a ∈ range l, q a).1‖ ≤ R) →
+  j q ∧ ∀ R ≥ ρ, (∀ l ≤ j, ‖(∏ a ∈ range l, p a).val‖ ≤ R ∧ ‖(∏ a ∈ range l, q a).val‖ ≤ R) →
   L ^ K ≤ R ^ ((K + 6) * (2 * j + 1)) * (headWeight K j p * headWeight K j q) := by
-  have n {L B R} {x : ℂˣ} (c : L ^ K ≤ B) (h : ‖x.1‖ ≤ R) (hL : 1 ≤ L)
-      (hR : 1 ≤ R) : max L ‖x.1‖⁻¹ ^ K ≤ B * (R ^ (K + 6) * dampedPower K ‖x.1‖⁻¹) := by
-    let v := ‖x.1‖⁻¹
+  have n {L B R} {x : ℂˣ} (c : L ^ K ≤ B) (h : ‖x.val‖ ≤ R) (hL : 1 ≤ L)
+      (hR : 1 ≤ R) : max L ‖x.val‖⁻¹ ^ K ≤ B * (R ^ (K + 6) * dampedPower K ‖x.val‖⁻¹) := by
+    let v := ‖x.val‖⁻¹
     have vNonneg : 0 ≤ v := by dsimp [v]; positivity
     have large : max L v ≤ L * max 1 v :=
       max_le (le_mul_of_one_le_right (by positivity) (le_max_left 1 v))
@@ -70,9 +72,9 @@ lemma exists_gauge_isHead j p q K : ∃ L, ∃ h : ρ ≤ L, (hF.gauge h).IsHead
       · have hv' : v ≤ 1 := le_of_not_ge hv
         rw [max_eq_left hv', one_pow, dampedPower, min_eq_right hv',
           ← pow_add]
-        change 1 ≤ R ^ (K + 6) * ‖x.1‖⁻¹ ^ (K + 6)
+        change 1 ≤ R ^ (K + 6) * ‖x.val‖⁻¹ ^ (K + 6)
         rw [← mul_pow, ← one_pow (K + 6)]
-        have pos : 0 < ‖x.1‖ := norm_pos_iff.2 x.ne_zero
+        have pos : 0 < ‖x.val‖ := norm_pos_iff.2 x.ne_zero
         exact pow_le_pow_left₀ zero_le_one ((le_mul_inv_iff₀ pos).2 (by simpa using h)) _
     exact (pow_le_pow_left₀ (by positivity) large K).trans
       (by
@@ -80,7 +82,7 @@ lemma exists_gauge_isHead j p q K : ∃ L, ∃ h : ρ ≤ L, (hF.gauge h).IsHead
         exact mul_le_mul c factor (pow_nonneg (zero_le_one.trans (le_max_left _ _)) _)
           ((pow_nonneg (by linarith) _).trans c))
   have head (L : ℝ) (hL : ρ ≤ L) (v : ℕ → ℂˣ) (j : ℕ) :
-      (hF.gauge hL).IsHead j v ↔ ∀ l ≤ j, ‖(∏ a ∈ range l, v a).1‖⁻¹ ≤ L := by
+      (hF.gauge hL).IsHead j v ↔ ∀ l ≤ j, ‖(∏ a ∈ range l, v a).val‖⁻¹ ≤ L := by
     simp only [IsHead, RealPlaceSizes.gauge, Set.mem_ofPred_eq, Units.val_inv_eq_inv_val,
       norm_inv, pow_one]
   have oneLe : 1 ≤ ρ := by linarith [hF.ten_le]
@@ -97,14 +99,14 @@ lemma exists_gauge_isHead j p q K : ∃ L, ∃ h : ρ ≤ L, (hF.gauge h).IsHead
     obtain ⟨L, hL, hp, hq, bound⟩ := ih
     let x : ℂˣ := ∏ a ∈ range (j + 1), p a
     let y : ℂˣ := ∏ a ∈ range (j + 1), q a
-    let enlarged := max (max L ‖x.1‖⁻¹) ‖y.1‖⁻¹
+    let enlarged := max (max L ‖x.val‖⁻¹) ‖y.val‖⁻¹
     have grow : L ≤ enlarged := le_max_of_le_left (le_max_left ..)
-    have headP : ∀ l ≤ j + 1, ‖(∏ a ∈ range l, p a).1‖⁻¹ ≤ enlarged := by
+    have headP : ∀ l ≤ j + 1, ‖(∏ a ∈ range l, p a).val‖⁻¹ ≤ enlarged := by
       intro l hl
       rcases lt_or_eq_of_le hl with earlier | rfl
       · exact (hp l (Nat.le_of_lt_succ earlier)).trans grow
       · exact le_max_of_le_left (le_max_right ..)
-    have headQ : ∀ l ≤ j + 1, ‖(∏ a ∈ range l, q a).1‖⁻¹ ≤ enlarged := by
+    have headQ : ∀ l ≤ j + 1, ‖(∏ a ∈ range l, q a).val‖⁻¹ ≤ enlarged := by
       intro l hl
       rcases lt_or_eq_of_le hl with earlier | rfl
       · exact (hq l (Nat.le_of_lt_succ earlier)).trans grow
@@ -127,12 +129,12 @@ private lemma pairing_norm_product_le (hW : Place.IsBessel W 1)
       (hv : Place.IsBessel v 1) : besselU.FixesLeft (fun y ↦ ‖v y‖ₑ ^ 2) := by
     intro u hu x
     change ‖v (u * x)‖ₑ ^ 2 = ‖v x‖ₑ ^ 2
-    rw [hv.2 u hu x, eNorm_smul, Units.val_one, one_mul]
+    rw [hv.law u hu x, eNorm_smul, Units.val_one, one_mul]
     change (‖wave (simpleRootSum u)‖ₑ * ‖v x‖ₑ) ^ 2 = ‖v x‖ₑ ^ 2
     simp [← ofReal_norm]
   have measurableF := c.stronglyMeasurable.eNorm.pow_const 2
   have besselF : Place.IsBessel F 1 := by
-    simpa only [hF.complexLevel_g, inv_one] using c.1
+    simpa only [hF.complexLevel_g, inv_one] using c.toIsBessel
   have product {v : (𝔰.middleGram (1 : ℂ)).G → EuclideanSpace ℂ I}
       (hv : Measurable fun y ↦ ‖v y‖ₑ ^ 2) :
       (∫⁻ x, ∫⁻ y, ENNReal.ofReal (‖F x‖ * ‖v y‖) ^ 2 ∂hF.complexLevel.upperMeasure 0
@@ -166,7 +168,7 @@ private lemma pairing_norm_product_le (hW : Place.IsBessel W 1)
     intro y
     change ‖⟪F x, v y⟫_ℂ‖ₑ ^ 2 ≤ ENNReal.ofReal (‖F x‖ * ‖v y‖) ^ 2
     rw [← ofReal_norm]
-    exact pow_le_pow_left' (ENNReal.ofReal_le_ofReal (norm_inner_le_norm _ _)) 2
+    exact pow_le_pow_left (ENNReal.ofReal_le_ofReal (norm_inner_le_norm _ _)) 2
   grw [pairingBound besselF, pairingBound hW, hε, hF.lintegral_sq_cut_le]
   ring_nf
   rfl
@@ -180,26 +182,26 @@ private lemma exists_floorValues_volume_le {R : ℝ} {hL : ρ ≤ L}
     (nonzero : ⟪F y, F (y * x)⟫_ℂ ≠ 0)
     (np : hF.complexLevel.IsNear j ((weylElem j p)⁻¹ * y))
     (nq : hF.complexLevel.IsNear j ((weylElem j q)⁻¹ * (y * x))) :
-    ∃ a : Fin 𝔰.ϱ, j ≤ a.1 ∧
+    ∃ a : Fin 𝔰.ϱ, j ≤ a.val ∧
       volume (hF.complexLevel.floorValues a y x) ≤ volume (Metric.ball (0 : ℂ) R⁻¹) := by
   by_contra! noFloor
   have pos : 0 < R := by linarith [hF.ten_le]
   have firstNonzero : F y ≠ 0 := fun hz ↦ nonzero (by simp [hz])
   have secondNonzero : F (y * x) ≠ 0 := fun hz ↦ nonzero (by simp [hz])
   have c := hF.isCut_complexLevel
-  obtain ⟨u, hu, boxU⟩ := c.2 firstNonzero
-  obtain ⟨v, hv, boxV⟩ := c.2 secondNonzero
+  obtain ⟨u, hu, boxU⟩ := c.exists_mul_mem_box firstNonzero
+  obtain ⟨v, hv, boxV⟩ := c.exists_mul_mem_box secondNonzero
   have sizeBox := ((hF.gauge hR).hasMatSize_box boxV).sub ((hF.gauge hR).hasMatSize_box boxU)
   have shiftedBox : (hF.gauge hR).HasMatSize 2
-      (hF.complexLevel.g⁻¹.1 • ((v * (y * x)).1.1 - (u * y).1.1)) := by
+      (hF.complexLevel.g⁻¹.val • ((v * (y * x)).val.val - (u * y).val.val)) := by
     simpa only [hF.complexLevel_g, inv_one, Units.val_one, one_smul] using sizeBox
   have wider (_ : j ≠ 0) (w : ℂ) (hw : w ∈ (hF.gauge hL).ofSize (10 * 𝔰.n)) :
       hF.complexLevel.g⁻¹ * w ∈ (hF.gauge hR).ofSize 1 := by
     rw [hF.complexLevel_g, inv_one, Units.val_one, one_mul]
     change ‖w‖ ≤ R ^ 1
     exact (show ‖w‖ ≤ L ^ (10 * 𝔰.n) from hw).trans (by simpa using wide)
-  have small a (ha : j ≤ a.1) : ∃ w : ℂˣ, w.1 ∈ hF.complexLevel.floorValues a y x ∧
-      w⁻¹.1 ∈ (hF.gauge hR).ofSize 1 := by
+  have small a (ha : j ≤ a.val) : ∃ w : ℂˣ, w.val ∈ hF.complexLevel.floorValues a y x ∧
+      w⁻¹.val ∈ (hF.gauge hR).ofSize 1 := by
     obtain ⟨w, hw, notIn⟩ := Set.not_subset.1 fun contained ↦
       (noFloor a ha).not_ge (measure_mono contained)
     have bound : R⁻¹ ≤ ‖w‖ := by
@@ -285,7 +287,8 @@ lemma formConst_mul_lintegral_le [Nonempty I] (hW : Place.IsBessel W 1)
 of the level. -/
 lemma lintegral_formMajorant_ne_top [Nonempty I] : ∫⁻ x, hF.complexLevel.formMajorant j p q F F x
   ∂hF.complexLevel.groupMeasure ≠ ∞ := (hF.exists_gauge_isHead j p q 0).elim fun _ ⟨_, a, b, _⟩ z ↦
-  (z ▸ hF.formConst_mul_lintegral_le hj hF.isCut_complexLevel.1 (by simp [hF.lintegral_sq_cut_le])
+  (z ▸ hF.formConst_mul_lintegral_le hj hF.isCut_complexLevel.toIsBessel (by
+      simp [hF.lintegral_sq_cut_le])
   zero_le_one a b hF.isCut_complexLevel.isNear_of_ne_zero le_rfl le_rfl (by simp)).not_gt
   (by simp [headDensity, formConst, prod_eq_zero_iff, toReal_ne_zero, ne_of_gt, haarRatio_spec])
 
@@ -340,11 +343,11 @@ private lemma shell_damped_bound {r H : ℝ} (radius : 0 < r) (large : 1 ≤ L)
 
 omit hj in
 include hF in
-private lemma floor_gain (y : ℂˣ) (large : 1 ≤ ρ ^ 24 * ‖y.1‖) :
+private lemma floor_gain (y : ℂˣ) (large : 1 ≤ ρ ^ 24 * ‖y.val‖) :
     (complexPlace.c / complexPlace.md y) ^ card {i // i ≠ 𝔰.k₀} ≤
-      ENNReal.ofReal ((π * ρ ^ 24) ^ 𝔰.k / (ρ ^ 24 * ‖y.1‖) ^ s) ^ 2 := by
+      ENNReal.ofReal ((π * ρ ^ 24) ^ 𝔰.k / (ρ ^ 24 * ‖y.val‖) ^ s) ^ 2 := by
   let m := card {i // i ≠ 𝔰.k₀}
-  let r := ‖y.1‖
+  let r := ‖y.val‖
   have rPositive : 0 < r := y.norm_pos
   have oneRho : 1 ≤ ρ := by linarith [hF.ten_le]
   have kBound : m ≤ 𝔰.k := by simp [m, Shape.k]
@@ -358,7 +361,7 @@ private lemma floor_gain (y : ℂˣ) (large : 1 ≤ ρ ^ 24 * ‖y.1‖) :
       rw [← div_pow, ← div_pow, ← ratio, pow_right_comm]
     _ ≤ _ := by gcongr
   rw [complexPlace_c, complexPlace_md_apply]
-  change (ENNReal.ofReal (π ^ 2) / ‖y.1‖ₑ ^ 2) ^ m ≤ _
+  change (ENNReal.ofReal (π ^ 2) / ‖y.val‖ₑ ^ 2) ^ m ≤ _
   rw [← ofReal_norm, ← ofReal_pow rPositive.le,
     ← ofReal_div_of_pos (pow_pos rPositive _), ← ofReal_pow (by positivity)]
   rw [← ofReal_pow (by positivity)]
@@ -372,7 +375,8 @@ lemma norm_floorForm_le [Nonempty I]
   Γ.IsHead j p → ∀ {x}, hF.complexLevel.formModulus j p q F x ω ^ 2 ≤
   (complexPlace.c / complexPlace.md y) ^ card {i // i ≠ 𝔰.k₀} * Γ.selfNormProduct j p q F F x) :
   ‖hF.formConst * hF.complexLevel.floorForm j p q F ω‖ ≤ 𝔰.bandConst * b ^ (2000 * 𝔰.n ^ 9) *
-  dampedPower (𝔰.k - 𝔰.n ^ 7) ‖y.1‖⁻¹ * (headWeight (𝔰.n ^ 6) j p * headWeight (𝔰.n ^ 6) j q) := by
+  dampedPower (𝔰.k - 𝔰.n ^ 7) ‖y.val‖⁻¹ * (headWeight (𝔰.n ^ 6) j p *
+      headWeight (𝔰.n ^ 6) j q) := by
   obtain ⟨L, hL, hp, hq, Z⟩ := hF.exists_gauge_isHead j p q (𝔰.n ^ 6)
   have c := hF.isCut_complexLevel
   have bandNonneg : 0 ≤ 𝔰.bandConst := by unfold bandConst volU; positivity
@@ -392,7 +396,7 @@ lemma norm_floorForm_le [Nonempty I]
       simp only [Shape.n]
       omega))
   obtain z | Z := not_or_of_imp (Z _ rhoPow)
-  · have := (formMajorant_sq_le _ c c.1 hj hp (x := ·) ⟨⟩ (σ := 0) (by tauto) le_top
+  · have := (formMajorant_sq_le _ c c.toIsBessel hj hp (x := ·) ⟨⟩ (σ := 0) (by tauto) le_top
       c.isNear_of_ne_zero fun _ _ _ u v ↦ z.elim fun l m ↦
         ⟨minors_mem_ofSize hF.gauge.hasMatSize_box hj u
           (c.isNear_of_ne_zero (by aesop)).choose_spec l m,
@@ -400,17 +404,17 @@ lemma norm_floorForm_le [Nonempty I]
           (c.isNear_of_ne_zero (by aesop)).choose_spec l m⟩)
     simp_all [hF.volumeExponent_eq, hF.mul_cube_lt_s.ne_zero,
       (c.formModulus_le_formMajorant _).antisymm]
-  let t := max 1 (ρ ^ 24 * ‖y.1‖)
+  let t := max 1 (ρ ^ 24 * ‖y.val‖)
   have oneT : 1 ≤ t := le_max_left _ _
   have shellEstimate := hF.shell_damped_bound hj y.norm_pos (by linarith [hF.ten_le, hL])
     (mul_nonneg (headNonneg p) (headNonneg q)) Z
-  refine (hF.formConst_mul_lintegral_le (ε := 1) (t := t) hj c.1
+  refine (hF.formConst_mul_lintegral_le (ε := 1) (t := t) hj c.toIsBessel
     (by simp [hF.lintegral_sq_cut_le]) zero_le_one hp hq c.isNear_of_ne_zero oneT
     (fun _ ↦ c.formModulus_le_formMajorant hω) fun m ↦ ?_).trans ?_
-  · have scaled : 1 ≤ ρ ^ 24 * ‖y.1‖ := by
-      change 1 < max 1 (ρ ^ 24 * ‖y.1‖) at m
+  · have scaled : 1 ≤ ρ ^ 24 * ‖y.val‖ := by
+      change 1 < max 1 (ρ ^ 24 * ‖y.val‖) at m
       exact ((lt_max_iff.1 m).resolve_left (lt_irrefl _)).le
-    rw [show t = ρ ^ 24 * ‖y.1‖ from max_eq_right scaled]
+    rw [show t = ρ ^ 24 * ‖y.val‖ from max_eq_right scaled]
     exact (h _ hp).trans (mul_le_mul' (hF.floor_gain y scaled) le_rfl)
   · simpa only [mul_one, t] using (ofReal_le_ofReal shellEstimate)
 

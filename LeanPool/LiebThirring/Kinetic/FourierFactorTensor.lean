@@ -39,10 +39,12 @@ theorem inner_insertParticle {N : ℕ} (i : Fin N) (x ξ : Position)
   congr 1
   · apply Finset.sum_congr rfl
     intro a _
-    simp [insertionIndexEquiv, insertParticle]
+    have h : (insertionIndexEquiv i).symm (Sum.inl a) = (i, a) := rfl
+    simp [h, insertParticle]
   · apply Finset.sum_congr rfl
     rintro ⟨j, a⟩ _
-    simp [insertionIndexEquiv, insertParticle, j.property]
+    have h : (insertionIndexEquiv i).symm (Sum.inr (j, a)) = (j.val, a) := rfl
+    simp [h, insertParticle, j.property]
 
 /-- The literal full-state representative of a separated particle tensor. -/
 @[expose] noncomputable def particleTensorFunction {N q : ℕ} (i : Fin N)
@@ -156,8 +158,8 @@ theorem oneParticleInsertion_toLp_ae {N q : ℕ} (i : Fin N)
   have hnested : ∀ᵐ x : Position, ∀ᵐ y : OtherConfiguration i,
       ψ (insertParticle i x y) = particleTensorFunction i f v (insertParticle i x y) := by
     filter_upwards [oneParticleInsertion_ae i (f.toLp 2 volume) (v.toLp 2 volume),
-      f.coeFn_toLp 2 volume] with x hx hf
-    filter_upwards [ae_all_iff.mpr hx, v.coeFn_toLp 2 volume] with y hy hv
+      f.coeFn_toLp (p := 2) two_ne_zero volume] with x hx hf
+    filter_upwards [ae_all_iff.mpr hx, v.coeFn_toLp (p := 2) two_ne_zero volume] with y hy hv
     apply (spinCurryingLinearIsometryEquiv i).injective
     ext s t
     rw [spinCurryingLinearIsometryEquiv_apply, spinCurryingLinearIsometryEquiv_apply,

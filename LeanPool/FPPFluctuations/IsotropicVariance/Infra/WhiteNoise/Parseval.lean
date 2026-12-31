@@ -58,14 +58,14 @@ theorem measurable_periodize (a : d → ℝ) {G : (d → ℝ) → ℝ} (hG : Mea
       (fun t : UnitAddTorus d => fun i => (AddCircle.equivIoc 1 (a i) (t i) : ℝ)) := rfl
   rw [h]
   refine (Complex.measurable_ofReal.comp hG).comp ?_
-  exact measurable_pi_iff.2 fun i => measurable_subtype_coe.comp
+  exact measurable_pi_iff.2 fun i => measurable_subtypeVal.comp
     ((AddCircle.measurableEquivIoc 1 (a i)).measurable.comp (measurable_pi_apply i))
 
 theorem mFourier_neg_coe (k : d → ℤ) (y : d → ℝ) :
     UnitAddTorus.mFourier (-k) (fun i => (y i : UnitAddCircle)) =
       Complex.exp (∑ i, 2 * Real.pi * Complex.I * (-(k i : ℂ)) * y i) := by
   simp only [UnitAddTorus.mFourier, ContinuousMap.coe_mk, Pi.neg_apply, Int.cast_neg,
-    fourier_coe_apply]
+    AddCircle.fourier_coe_apply]
   rw [Complex.exp_sum]
   simp
 

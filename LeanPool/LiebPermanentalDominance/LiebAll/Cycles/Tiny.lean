@@ -46,7 +46,7 @@ private theorem moment_tiny (μ : Nat.Partition n) (hkn : 3 * l ≤ n)
   have hm := moment_mesh μ hkn (show 0 < 1 by decide) hA hcap hu (fun _ => 13/10) hg
   simp only [pow_one, prod_range_one, pow_mul] at hm
   apply hm.trans
-  rw [← mul_one (l:ℝ), exp_nat_mul]
+  rw [← mul_one (l:ℝ), exp_natCast_mul]
   apply pow_le_pow_left₀ (by positivity)
   have hexp := Real.sum_le_exp_of_nonneg (show (0 : ℝ) ≤ 1 by norm_num) 3
   norm_num [Finset.sum_range_succ, Nat.factorial] at hexp

@@ -201,51 +201,54 @@ theorem exists_image_drawing {J : Drawing S} {G : Drawing S'} {φ : S' → S}
     ∃ P : Drawing S, P.U = φ '' G.U ∧ P.V = φ '' G.V ∧ P.E = (φ '' ·) '' G.E := by
   classical
   have hc := hJ.quotientMap.continuous
-  have hch : ∀ e : G.E, ∃ p q, G.toGraph.IsLink e.1 p q ∧ p ≠ q ∧ IsLineWithEnds (closure e.1) p q
-    := fun e => exists_link_of_forest hF e.2
+  have hch : ∀ e : G.E, ∃ p q, G.toGraph.IsLink e.val p q ∧ p ≠ q ∧
+      IsLineWithEnds (closure e.val) p q
+    := fun e => exists_link_of_forest hF e.property
   choose p q hl hpq hline using hch
   have hfin : (univ : Set G.E).Finite := by
     have : Finite G.E := (show G.E.Finite from G.finite_edges).to_subtype
     exact toFinite _
-  have hL : ∀ i : G.E, IsLineWithEnds (φ '' closure i.1) (φ (p i)) (φ (q i)) := fun i => by
+  have hL : ∀ i : G.E, IsLineWithEnds (φ '' closure i.val) (φ (p i)) (φ (q i)) := fun i => by
     obtain ⟨f, h0, h1⟩ := hline i
     have hinj := push_injOn hJ hprop (hl i) (hne _ _ _ (hl i))
-    have ha : IsArcMap fun t => φ (f t).1 := ⟨by fun_prop, fun x y hxy => f.injective (Subtype.ext
-      (hinj (f x).2 (f y).2 hxy))⟩
+    have ha : IsArcMap fun t => φ (f t).val := ⟨by fun_prop, fun x y hxy => f.injective (Subtype.ext
+      (hinj (f x).property (f y).property hxy))⟩
     have hr := isLineWithEnds_range_of_arc ha
-    have hrange : range (fun t => φ (f t).1) = φ '' closure i.1 := by
+    have hrange : range (fun t => φ (f t).val) = φ '' closure i.val := by
       ext z
       constructor
       · rintro ⟨t, rfl⟩
-        exact mem_image_of_mem φ (f t).2
+        exact mem_image_of_mem φ (f t).property
       · rintro ⟨a, ha, rfl⟩
         exact ⟨f.symm ⟨a, ha⟩, by simp⟩
     rw [hrange] at hr
     simpa [h0, h1] using hr
   obtain ⟨P, hU, hV, hE⟩ := GM12.exists_drawing_of_finite_lines (G.finite_V.image φ) hfin
-    (fun i : G.E => φ '' closure i.1) (fun i => φ (p i)) (fun i => φ (q i)) (fun i _ => hL i)
+    (fun i : G.E => φ '' closure i.val) (fun i => φ (p i)) (fun i => φ (q i)) (fun i _ => hL i)
       (fun i _ => hne _ _ _ (hl i))
-    (fun i _ => push_ends hJ hprop (hl i)) (fun i _ j _ hij => push_meet hJ hprop i.2 j.2 fun h
+    (fun i _ => push_ends hJ hprop (hl i)) (fun i _ j _ hij => push_meet hJ hprop i.property
+        j.property fun h
       => hij (Subtype.ext h))
   refine ⟨P, ?_, hV, ?_⟩
   · rw [hU, G.U_eq, image_union, image_iUnion₂]
     congr 1
     ext z
     simp
-  · have key : ∀ i : G.E, φ '' closure i.1 \ {φ (p i), φ (q i)} = φ '' i.1 := fun i => by
+  · have key : ∀ i : G.E, φ '' closure i.val \ {φ (p i), φ (q i)} = φ '' i.val := fun i => by
       ext w
       constructor
       · rintro ⟨⟨a, ha, rfl⟩, hw⟩
         refine ⟨a, ?_, rfl⟩
-        rw [← G.closure_diff_V i.2]
+        rw [← G.closure_diff_V i.property]
         refine ⟨ha, fun haV => hw ?_⟩
-        have : φ a ∈ φ '' closure i.1 ∩ φ '' G.V := ⟨mem_image_of_mem φ ha, mem_image_of_mem φ haV⟩
+        have : φ a ∈ φ '' closure i.val ∩ φ '' G.V := ⟨mem_image_of_mem φ ha,
+            mem_image_of_mem φ haV⟩
         rwa [push_ends hJ hprop (hl i)] at this
       · rintro ⟨a, ha, rfl⟩
-        have ha' : a ∈ closure i.1 \ G.V := by rw [G.closure_diff_V i.2]; exact ha
+        have ha' : a ∈ closure i.val \ G.V := by rw [G.closure_diff_V i.property]; exact ha
         have hinj := push_injOn hJ hprop (hl i) (hne _ _ _ (hl i))
-        have hp : p i ∈ closure i.1 ∩ G.V := by rw [(hl i).2.2.2]; exact .inl rfl
-        have hq : q i ∈ closure i.1 ∩ G.V := by rw [(hl i).2.2.2]; exact .inr rfl
+        have hp : p i ∈ closure i.val ∩ G.V := by rw [(hl i).2.2.2]; exact .inl rfl
+        have hq : q i ∈ closure i.val ∩ G.V := by rw [(hl i).2.2.2]; exact .inr rfl
         refine ⟨mem_image_of_mem φ ha'.1, ?_⟩
         rintro (h | h)
         · exact ha'.2 (hinj ha'.1 hp.1 h ▸ hp.2)
@@ -254,7 +257,7 @@ theorem exists_image_drawing {J : Drawing S} {G : Drawing S'} {φ : S' → S}
     ext z
     constructor
     · rintro ⟨i, -, rfl⟩
-      exact ⟨i.1, i.2, (key i).symm⟩
+      exact ⟨i.val, i.property, (key i).symm⟩
     · rintro ⟨e, he, rfl⟩
       exact ⟨⟨e, he⟩, mem_univ _, key ⟨e, he⟩⟩
 

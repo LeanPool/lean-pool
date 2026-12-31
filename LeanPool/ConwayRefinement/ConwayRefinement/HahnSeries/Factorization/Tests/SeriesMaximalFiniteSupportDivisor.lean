@@ -125,7 +125,7 @@ theorem seriesMaximalExampleRVDivisor_degree :
       exact Subtype.ext (Subtype.ext hzero),
     (HahnSeries.Nonpositive.mem_finiteSupportSubring_iff
       (seriesMaximalExampleRVDivisor : Berarducci.Series ℚ)).mp
-        seriesMaximalExampleRVDivisor.2⟩
+        seriesMaximalExampleRVDivisor.property⟩
 
 /-- The full-series divisor has Hahn-series degree zero. -/
 theorem seriesMaximalExampleDivisor_degree :
@@ -137,7 +137,7 @@ theorem seriesMaximalExampleDivisor_degree :
       exact Subtype.ext (Subtype.ext hzero),
     (HahnSeries.Nonpositive.mem_finiteSupportSubring_iff
       (seriesMaximalExampleDivisor : Berarducci.Series ℚ)).mp
-        seriesMaximalExampleDivisor.2⟩
+        seriesMaximalExampleDivisor.property⟩
 
 /-- The leading term `(1 - t⁻²)a` has degree one. -/
 theorem seriesMaximalExample_leading_degree :

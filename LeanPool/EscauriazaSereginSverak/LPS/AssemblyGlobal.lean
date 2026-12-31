@@ -146,34 +146,28 @@ private theorem lps_slab_covered_by_later_intervals
 
 /-- Patch compatible smooth representatives from later-than-zero intervals into
 one representative on the whole positive-time slab (`thm:lps`). -/
-theorem lps_patch_smooth_representatives
-    {T : ℝ} {u : ParabolicPoint → Vec3}
+theorem lps_patch_smooth_representatives {T : ℝ} {u : ParabolicPoint → Vec3}
     (t : ℕ → ℝ) (htPos : ∀ n, 0 < t n)
     (htBase : t 0 < T / 2)
     (hCover : ∀ s, 0 < s → s < T / 2 → ∃ n, t n < s)
     (v : ℕ → ParabolicPoint → Vec3)
     (hvEq : ∀ n, v n =ᵐ[volume.restrict (lpsAssemblySlab (t n) T)] u)
     (top : ℕ → ℝ) (hTop : ∀ n, T < top n)
-    (hvSmooth : ∀ n, ContDiffOn ℝ (⊤ : ℕ∞)
-      (fun z : Vec3 × ℝ => v n (parabolicHomeomorph.symm z))
+    (hvSmooth : ∀ n, ContDiffOn ℝ (⊤ : ℕ∞) (fun z : Vec3 × ℝ => v n (parabolicHomeomorph.symm z))
       ((Set.univ : Set Vec3) ×ˢ Ioc (t n) (top n))) :
-    ∃ uSmooth : ParabolicPoint → Vec3,
-      uSmooth =ᵐ[volume.restrict (lpsAssemblySlab 0 T)] u ∧
-      ContDiffOn ℝ (⊤ : ℕ∞)
-        (fun z : Vec3 × ℝ => uSmooth (parabolicHomeomorph.symm z))
+    ∃ uSmooth : ParabolicPoint → Vec3, uSmooth =ᵐ[volume.restrict (lpsAssemblySlab 0 T)] u ∧
+      ContDiffOn ℝ (⊤ : ℕ∞) (fun z : Vec3 × ℝ => uSmooth (parabolicHomeomorph.symm z))
         ((Set.univ : Set Vec3) ×ˢ Ioc (0 : ℝ) T) := by
   let hsel : ∀ s, 0 < s → s < T / 2 → ℕ := fun s hs hsT =>
     Classical.choose (hCover s hs hsT)
-  have hsel_lt : ∀ s (hs : 0 < s) (hsT : s < T / 2),
-      t (hsel s hs hsT) < s :=
+  have hsel_lt : ∀ s (hs : 0 < s) (hsT : s < T / 2), t (hsel s hs hsT) < s :=
     fun s hs hsT => Classical.choose_spec (hCover s hs hsT)
   let uSmooth : ParabolicPoint → Vec3 := fun z =>
     if hz : z.2 ∈ Ioc (0 : ℝ) T then
       if hhalf : T / 2 ≤ z.2 then v 0 z
       else v (hsel z.2 hz.1 (lt_of_not_ge hhalf)) z
     else u z
-  have hpatch : ∀ n z, z ∈ lpsAssemblySlab (t n) T →
-      uSmooth z = v n z := by
+  have hpatch : ∀ n z, z ∈ lpsAssemblySlab (t n) T → uSmooth z = v n z := by
     intro n z hz
     rcases hz with ⟨-, hzt⟩
     have hztPos : 0 < z.2 := lt_trans (htPos n) hzt.1
@@ -184,8 +178,7 @@ theorem lps_patch_smooth_representatives
       have hagree := lps_smooth_representatives_agree_on_overlap
         (hTop 0) (hTop n) (hvEq 0) (hvEq n) (hvSmooth 0) (hvSmooth n)
       have hmax : max (t 0) (t n) < z.2 := max_lt_iff.mpr ⟨h0, hzt.1⟩
-      have hzOverlap : z ∈ lpsAssemblySlab (max (t 0) (t n)) T :=
-        ⟨by simp, ⟨hmax, hzt.2⟩⟩
+      have hzOverlap : z ∈ lpsAssemblySlab (max (t 0) (t n)) T := ⟨by simp, ⟨hmax, hzt.2⟩⟩
       dsimp [uSmooth]
       rw [dite_eq_left hzmem, dite_eq_left hhalf]
       exact hagree z hzOverlap
@@ -195,19 +188,16 @@ theorem lps_patch_smooth_representatives
       have hagree := lps_smooth_representatives_agree_on_overlap
         (hTop m) (hTop n) (hvEq m) (hvEq n) (hvSmooth m) (hvSmooth n)
       have hmax : max (t m) (t n) < z.2 := max_lt_iff.mpr ⟨hmlt, hzt.1⟩
-      have hzOverlap : z ∈ lpsAssemblySlab (max (t m) (t n)) T :=
-        ⟨by simp, ⟨hmax, hzt.2⟩⟩
+      have hzOverlap : z ∈ lpsAssemblySlab (max (t m) (t n)) T := ⟨by simp, ⟨hmax, hzt.2⟩⟩
       dsimp [uSmooth]
       rw [dite_eq_left hzmem, dite_eq_right hhalf]
       simpa [m] using hagree z hzOverlap
-  have hpatchAe : ∀ n,
-      uSmooth =ᵐ[volume.restrict (lpsAssemblySlab (t n) T)] u := by
+  have hpatchAe : ∀ n, uSmooth =ᵐ[volume.restrict (lpsAssemblySlab (t n) T)] u := by
     intro n
     filter_upwards [ae_restrict_mem (MeasurableSet.univ.prod measurableSet_Ioo), hvEq n]
       with z hz heq
     exact (hpatch n z hz).trans heq
-  have hAll : ∀ᵐ z ∂volume,
-      ∀ n, z ∈ lpsAssemblySlab (t n) T → uSmooth z = u z :=
+  have hAll : ∀ᵐ z ∂volume, ∀ n, z ∈ lpsAssemblySlab (t n) T → uSmooth z = u z :=
     ae_all_iff.2 (fun n => ae_imp_of_ae_restrict (hpatchAe n))
   have hCoverSlab := lps_slab_covered_by_later_intervals t htBase hCover
   have hGlobal : uSmooth =ᵐ[volume.restrict (lpsAssemblySlab 0 T)] u := by
@@ -249,18 +239,14 @@ theorem lps_patch_smooth_representatives
           have hagree := lps_smooth_representatives_agree_on_overlap
             (hTop m) (hTop 0) (hvEq m) (hvEq 0) (hvSmooth m) (hvSmooth 0)
           have hmax : max (t m) (t 0) < y.2 := max_lt_iff.mpr ⟨hmt, hy0⟩
-          have hyOverlap : y ∈ lpsAssemblySlab (max (t m) (t 0)) T :=
-            ⟨by simp, ⟨hmax, hylt⟩⟩
+          have hyOverlap : y ∈ lpsAssemblySlab (max (t m) (t 0)) T := ⟨by simp, ⟨hmax, hylt⟩⟩
           dsimp [uSmooth]
           rw [dite_eq_left hyTime, dite_eq_right hyhalf]
           simpa [m] using hagree y hyOverlap
-      have hOpenProd : IsOpen
-          (parabolicHomeomorph.symm ⁻¹' {y : ParabolicPoint | t 0 < y.2}) :=
+      have hOpenProd : IsOpen (parabolicHomeomorph.symm ⁻¹' {y : ParabolicPoint | t 0 < y.2}) :=
         hOpen.preimage parabolicHomeomorph.symm.continuous
-      have hxOpen : x ∈ parabolicHomeomorph.symm ⁻¹'
-          {y : ParabolicPoint | t 0 < y.2} := hzOpen
-      have hEqOpen := lps_eventuallyEq_of_eqOn_open_intersection hOpenProd hxOpen
-        (by
+      have hxOpen : x ∈ parabolicHomeomorph.symm ⁻¹' {y : ParabolicPoint | t 0 < y.2} := hzOpen
+      have hEqOpen := lps_eventuallyEq_of_eqOn_open_intersection hOpenProd hxOpen (by
           intro y hy
           have hyPar : parabolicHomeomorph.symm y ∈ lpsAssemblyTopSlab 0 T := by
             have hyProd : y ∈ (Set.univ : Set Vec3) ×ˢ Ioc (0 : ℝ) T := hy.2
@@ -298,8 +284,7 @@ theorem lps_patch_smooth_representatives
       have hnt : t n < z.2 := hsel_lt z.2 hxTime.1 hsmall
       have hOpen : IsOpen {y : ParabolicPoint | t n < y.2 ∧ y.2 < T / 2} :=
         (isOpen_Ioo).preimage continuous_snd_parabolicPoint
-      have hzOpen : z ∈ {y : ParabolicPoint | t n < y.2 ∧ y.2 < T / 2} :=
-        ⟨hnt, hsmall⟩
+      have hzOpen : z ∈ {y : ParabolicPoint | t n < y.2 ∧ y.2 < T / 2} := ⟨hnt, hsmall⟩
       have hEqOn : ∀ y, y ∈ {y : ParabolicPoint | t n < y.2 ∧ y.2 < T / 2} ∩
           lpsAssemblyTopSlab 0 T → uSmooth y = v n y := by
         intro y hy
@@ -309,8 +294,7 @@ theorem lps_patch_smooth_representatives
         have hmt : t m < y.2 := hsel_lt y.2 hyTime.1 hyO.2
         have hagree := lps_smooth_representatives_agree_on_overlap
           (hTop m) (hTop n) (hvEq m) (hvEq n) (hvSmooth m) (hvSmooth n)
-        have hmax : max (t m) (t n) < y.2 :=
-          max_lt_iff.mpr ⟨hmt, hyO.1⟩
+        have hmax : max (t m) (t n) < y.2 := max_lt_iff.mpr ⟨hmt, hyO.1⟩
         have hyOverlap : y ∈ lpsAssemblySlab (max (t m) (t n)) T := by
           have hTpos : 0 < T := by linarith only [htPos 0, htBase]
           have hhalfT : T / 2 < T := by linarith only [hTpos]
@@ -318,14 +302,12 @@ theorem lps_patch_smooth_representatives
         dsimp [uSmooth]
         rw [dite_eq_left hyTime, dite_eq_right (not_le_of_gt hyO.2)]
         simpa [m] using hagree y hyOverlap
-      have hOpenProd : IsOpen
-          (parabolicHomeomorph.symm ⁻¹'
+      have hOpenProd : IsOpen (parabolicHomeomorph.symm ⁻¹'
             {y : ParabolicPoint | t n < y.2 ∧ y.2 < T / 2}) :=
         hOpen.preimage parabolicHomeomorph.symm.continuous
       have hxOpen : x ∈ parabolicHomeomorph.symm ⁻¹'
           {y : ParabolicPoint | t n < y.2 ∧ y.2 < T / 2} := hzOpen
-      have hEqOpen := lps_eventuallyEq_of_eqOn_open_intersection hOpenProd hxOpen
-        (by
+      have hEqOpen := lps_eventuallyEq_of_eqOn_open_intersection hOpenProd hxOpen (by
           intro y hy
           have hyPar : parabolicHomeomorph.symm y ∈ lpsAssemblyTopSlab 0 T := by
             have hyProd : y ∈ (Set.univ : Set Vec3) ×ˢ Ioc (0 : ℝ) T := hy.2
@@ -335,8 +317,7 @@ theorem lps_patch_smooth_representatives
       have hxBase : x ∈ (Set.univ : Set Vec3) ×ˢ Ioc (t n) (top n) := by
         exact ⟨by simp, ⟨hnt, le_trans hx.2.2 (le_of_lt (hTop n))⟩⟩
       have hOpenEvent : ∀ᶠ y in 𝓝[((Set.univ : Set Vec3) ×ˢ Ioc (0 : ℝ) T)] x,
-          y ∈ parabolicHomeomorph.symm ⁻¹'
-            {y : ParabolicPoint | t n < y.2 ∧ y.2 < T / 2} :=
+          y ∈ parabolicHomeomorph.symm ⁻¹' {y : ParabolicPoint | t n < y.2 ∧ y.2 < T / 2} :=
         Filter.Eventually.filter_mono nhdsWithin_le_nhds (hOpenProd.mem_nhds hxOpen)
       have hOpenAndDomain : ∀ᶠ y in 𝓝[((Set.univ : Set Vec3) ×ˢ Ioc (0 : ℝ) T)] x,
           y ∈ parabolicHomeomorph.symm ⁻¹'

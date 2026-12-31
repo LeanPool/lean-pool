@@ -227,9 +227,9 @@ theorem sInf_pred_shift {okA okA' : ℤ → Prop} (c : ℤ) (h : ∀ j, okA (j +
 -/
 def okA {Λ : Type} (π : RoadPair P g n) (cA cB : RoadCopy Λ) (o : Plane) (x : World π.U Λ)
     (kA : ℤ) : Prop :=
-  |(copyWalk π cA x).1.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) / 1000) ∧
-    ∃ kB : ℤ, (copyWalk π cB x).1.1 kB = (copyWalk π cA x).1.1 kA ∧
-      |(copyWalk π cB x).1.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000)
+  |(copyWalk π cA x).val.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) / 1000) ∧
+    ∃ kB : ℤ, (copyWalk π cB x).val.1 kB = (copyWalk π cA x).val.1 kA ∧
+      |(copyWalk π cB x).val.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000)
 
 open Classical in
 /-- The `A`-copy index of the canonical vertex is the least index satisfying `okA`. -/
@@ -238,10 +238,10 @@ theorem crossingVertex_map_fst {Λ : Type} (π : RoadPair P g n) (cA cB : RoadCo
     (crossingVertex π cA cB o x).map Prod.fst =
       if ∃ k, okA π cA cB o x k then some (sInf {k | okA π cA cB o x k}) else none := by
   unfold crossingVertex okA
-  by_cases h : ∃ kA : ℤ, |(copyWalk π cA x).1.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) /
+  by_cases h : ∃ kA : ℤ, |(copyWalk π cA x).val.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) /
     1000) ∧
-    ∃ kB : ℤ, (copyWalk π cB x).1.1 kB = (copyWalk π cA x).1.1 kA ∧
-      |(copyWalk π cB x).1.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000)
+    ∃ kB : ℤ, (copyWalk π cB x).val.1 kB = (copyWalk π cA x).val.1 kA ∧
+      |(copyWalk π cB x).val.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000)
   · simp only []
     rw [ite_eq_left h, ite_eq_left h]
     rfl
@@ -251,20 +251,21 @@ theorem crossingVertex_map_fst {Λ : Type} (π : RoadPair P g n) (cA cB : RoadCo
 
 theorem okA_shift {Λ : Type} (π : RoadPair P g n) (cA cB cA' cB' : RoadCopy Λ)
     (o o' : Plane) (x x' : World π.U Λ) (z : ℤ × ℤ) (kA kB mA mB : ℤ)
-    (hAv : ∀ j : ℤ, (copyWalk π cA x).1.1 (j + kA) = (copyWalk π cA' x').1.1 j + z)
-    (hAt : ∀ t : ℝ, (copyWalk π cA x).1.2 (t + kA) = (copyWalk π cA' x').1.2 t + mA)
-    (hBv : ∀ j : ℤ, (copyWalk π cB x).1.1 (j + kB) = (copyWalk π cB' x').1.1 j + z)
-    (hBt : ∀ t : ℝ, (copyWalk π cB x).1.2 (t + kB) = (copyWalk π cB' x').1.2 t + mB)
+    (hAv : ∀ j : ℤ, (copyWalk π cA x).val.1 (j + kA) = (copyWalk π cA' x').val.1 j + z)
+    (hAt : ∀ t : ℝ, (copyWalk π cA x).val.2 (t + kA) = (copyWalk π cA' x').val.2 t + mA)
+    (hBv : ∀ j : ℤ, (copyWalk π cB x).val.1 (j + kB) = (copyWalk π cB' x').val.1 j + z)
+    (hBt : ∀ t : ℝ, (copyWalk π cB x).val.2 (t + kB) = (copyWalk π cB' x').val.2 t + mB)
     (htA : copyParameterAt g n cA o = copyParameterAt g n cA' o' + mA)
     (htB : copyParameterAt g n cB o = copyParameterAt g n cB' o' + mB) (j : ℤ) :
     okA π cA cB o x (j + kA) ↔ okA π cA' cB' o' x' j := by
   unfold okA
-  have h1 : (copyWalk π cA x).1.2 ((j + kA : ℤ) : ℝ) = (copyWalk π cA' x').1.2 (j : ℝ) + mA := by
+  have h1 : (copyWalk π cA x).val.2 ((j + kA : ℤ) : ℝ) = (copyWalk π cA' x').val.2 (j : ℝ) +
+      mA := by
     rw [Int.cast_add]
     exact hAt _
   rw [h1, htA, hAv]
-  have h2 : |(copyWalk π cA' x').1.2 (j : ℝ) + mA - (copyParameterAt g n cA' o' + mA)| =
-      |(copyWalk π cA' x').1.2 (j : ℝ) - copyParameterAt g n cA' o'| := by
+  have h2 : |(copyWalk π cA' x').val.2 (j : ℝ) + mA - (copyParameterAt g n cA' o' + mA)| =
+      |(copyWalk π cA' x').val.2 (j : ℝ) - copyParameterAt g n cA' o'| := by
     congr 1
     ring
   rw [h2]
@@ -279,9 +280,10 @@ theorem okA_shift {Λ : Type} (π : RoadPair P g n) (cA cB cA' cB' : RoadCopy Λ
     · have := hBt ((l - kB : ℤ) : ℝ)
       rw [← Int.cast_add, sub_add_cancel] at this
       rw [this, htB] at hl2
-      have h3 : (copyWalk π cB' x').1.2 ((l - kB : ℤ) : ℝ) + mB - (copyParameterAt g n cB' o' + mB)
+      have h3 : (copyWalk π cB' x').val.2 ((l - kB : ℤ) : ℝ) + mB - (copyParameterAt g n cB' o' +
+          mB)
         =
-          (copyWalk π cB' x').1.2 ((l - kB : ℤ) : ℝ) - copyParameterAt g n cB' o' := by ring
+          (copyWalk π cB' x').val.2 ((l - kB : ℤ) : ℝ) - copyParameterAt g n cB' o' := by ring
       rwa [h3] at hl2
   · rintro ⟨l, hl1, hl2⟩
     refine ⟨l + kB, ?_, ?_⟩
@@ -289,8 +291,8 @@ theorem okA_shift {Λ : Type} (π : RoadPair P g n) (cA cB cA' cB' : RoadCopy Λ
     · have := hBt (l : ℝ)
       rw [← Int.cast_add] at this
       rw [this, htB]
-      have h3 : (copyWalk π cB' x').1.2 (l : ℝ) + mB - (copyParameterAt g n cB' o' + mB) =
-          (copyWalk π cB' x').1.2 (l : ℝ) - copyParameterAt g n cB' o' := by ring
+      have h3 : (copyWalk π cB' x').val.2 (l : ℝ) + mB - (copyParameterAt g n cB' o' + mB) =
+          (copyWalk π cB' x').val.2 (l : ℝ) - copyParameterAt g n cB' o' := by ring
       rwa [h3]
 
 open Classical in
@@ -299,19 +301,19 @@ translation `z`.
 -/
 theorem crossing_vertex_transfer {Λ : Type} (π : RoadPair P g n) (cA cB cA' cB' : RoadCopy Λ)
     (o o' : Plane) (x x' : World π.U Λ) (z : ℤ × ℤ) (kA kB mA mB : ℤ)
-    (hAv : ∀ j : ℤ, (copyWalk π cA x).1.1 (j + kA) = (copyWalk π cA' x').1.1 j + z)
-    (hAt : ∀ t : ℝ, (copyWalk π cA x).1.2 (t + kA) = (copyWalk π cA' x').1.2 t + mA)
-    (hBv : ∀ j : ℤ, (copyWalk π cB x).1.1 (j + kB) = (copyWalk π cB' x').1.1 j + z)
-    (hBt : ∀ t : ℝ, (copyWalk π cB x).1.2 (t + kB) = (copyWalk π cB' x').1.2 t + mB)
+    (hAv : ∀ j : ℤ, (copyWalk π cA x).val.1 (j + kA) = (copyWalk π cA' x').val.1 j + z)
+    (hAt : ∀ t : ℝ, (copyWalk π cA x).val.2 (t + kA) = (copyWalk π cA' x').val.2 t + mA)
+    (hBv : ∀ j : ℤ, (copyWalk π cB x).val.1 (j + kB) = (copyWalk π cB' x').val.1 j + z)
+    (hBt : ∀ t : ℝ, (copyWalk π cB x).val.2 (t + kB) = (copyWalk π cB' x').val.2 t + mB)
     (htA : copyParameterAt g n cA o = copyParameterAt g n cA' o' + mA)
     (htB : copyParameterAt g n cB o = copyParameterAt g n cB' o' + mB) :
-    (crossingVertex π cA cB o x).map (fun k => (copyWalk π cA x).1.1 k.1) =
-      ((crossingVertex π cA' cB' o' x').map (fun k => (copyWalk π cA' x').1.1 k.1)).map
+    (crossingVertex π cA cB o x).map (fun k => (copyWalk π cA x).val.1 k.1) =
+      ((crossingVertex π cA' cB' o' x').map (fun k => (copyWalk π cA' x').val.1 k.1)).map
         (· + z) := by
   have hA := okA_shift π cA cB cA' cB' o o' x x' z kA kB mA mB hAv hAt hBv hBt htA htB
   have e1 : ∀ (v w : RoadCopy Λ) (o : Plane) (x : World π.U Λ),
-      (crossingVertex π v w o x).map (fun k => (copyWalk π v x).1.1 k.1) =
-        ((crossingVertex π v w o x).map Prod.fst).map (fun k => (copyWalk π v x).1.1 k) := by
+      (crossingVertex π v w o x).map (fun k => (copyWalk π v x).val.1 k.1) =
+        ((crossingVertex π v w o x).map Prod.fst).map (fun k => (copyWalk π v x).val.1 k) := by
     intro v w o x
     rw [Option.map_map]
     rfl

@@ -31,10 +31,10 @@ private theorem powRate_thin_real_le (F : Measure ℝ≥0) [IsProbabilityMeasure
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (A : Finset (Edge 1)) (α : Icc (0 : ℝ≥0) 1) (E : Set (Config 1)) (hE : MeasurableSet E) :
     (corThinLaw F A α).real E ≤
-      Real.exp ((A.card : ℝ) * (α.1 : ℝ) ^ 2 / 2) * Real.sqrt (P.real E) := by
+      Real.exp ((A.card : ℝ) * (α.val : ℝ) ^ 2 / 2) * Real.sqrt (P.real E) := by
   classical
   let Q := corThinLaw F A α
-  let C := Real.exp ((A.card : ℝ) * (α.1 : ℝ) ^ 2 / 2)
+  let C := Real.exp ((A.card : ℝ) * (α.val : ℝ) ^ 2 / 2)
   let cylinders := measurableCylinders (fun _ : Edge 1 => ℝ≥0)
   have hcyl : IsSetRing cylinders :=
     ⟨empty_mem_measurableCylinders _, fun _ _ => union_mem_measurableCylinders,
@@ -64,9 +64,9 @@ private theorem powRate_thin_real_le (F : Measure ℝ≥0) [IsProbabilityMeasure
         Q) hTm.nullMeasurableSet hE.nullMeasurableSet)).1
       linarith only [hh, hsum, measureReal_nonneg (μ := P) (s := T ∆ E)]
     obtain ⟨I, U, hU, rfl⟩ := (mem_measurableCylinders T).mp hT
-    have hcomp := pow_measure_cylinder_le_of_minMix F α.1 α.2.2 A I U hU
+    have hcomp := pow_measure_cylinder_le_of_minMix F α.val α.property.2 A I U hU
     have hcoord :
-        (Measure.infinitePi (fun i : Edge 1 => if i ∈ A then powMinMix F α.1 else F)) = Q := by
+        (Measure.infinitePi (fun i : Edge 1 => if i ∈ A then powMinMix F α.val else F)) = Q := by
       simp only [Q, corThinLaw, powMinMix, corMinLaw]
     rw [hcoord, ← IsIIDWeights.eq_infinitePi hP] at hcomp
     have hreal := ENNReal.toReal_mono (by finiteness) hcomp
@@ -74,7 +74,7 @@ private theorem powRate_thin_real_le (F : Measure ℝ≥0) [IsProbabilityMeasure
       ENNReal.toReal_ofReal (Real.sqrt_nonneg _), ← measureReal_def] at hreal
     have hcard : ((I.filter fun i => i ∈ A).card : ℝ) ≤ A.card := by
       exact_mod_cast Finset.card_le_card (fun i hi => (Finset.mem_filter.mp hi).2)
-    have hexp : Real.exp (((I.filter fun i => i ∈ A).card : ℝ) * (α.1 : ℝ) ^ 2 / 2) ≤ C := by
+    have hexp : Real.exp (((I.filter fun i => i ∈ A).card : ℝ) * (α.val : ℝ) ^ 2 / 2) ≤ C := by
       apply Real.exp_le_exp.mpr
       exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hcard (sq_nonneg _)) (by
         norm_num)
@@ -91,8 +91,8 @@ theorem powRate_undo_min_thinning (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (A : Finset (Edge 1)) (α : Icc (0 : ℝ≥0) 1) (E : Set (Config 1)) (hE : MeasurableSet E)
     {B : ℝ} (h : ENNReal.ofReal (Real.exp (-B)) ≤ corThinLaw F A α E) :
-    ENNReal.ofReal (Real.exp (-(2 * B + A.card * (α.1 : ℝ) ^ 2))) ≤ P E := by
-  let V := (A.card : ℝ) * (α.1 : ℝ) ^ 2
+    ENNReal.ofReal (Real.exp (-(2 * B + A.card * (α.val : ℝ) ^ 2))) ≤ P E := by
+  let V := (A.card : ℝ) * (α.val : ℝ) ^ 2
   have hh := ENNReal.toReal_mono (measure_ne_top (corThinLaw F A α) _) h
   rw [ENNReal.toReal_ofReal (Real.exp_nonneg _), ← measureReal_def] at hh
   have hcmp := hh.trans (powRate_thin_real_le F P hP A α E hE)
@@ -102,7 +102,7 @@ theorem powRate_undo_min_thinning (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       exact hcmp)
   rw [← Real.exp_sub] at hsqrt
   have hsq := pow_le_pow_left₀ (Real.exp_nonneg _) hsqrt 2
-  rw [Real.sq_sqrt measureReal_nonneg, ← Real.exp_nat_mul] at hsq
+  rw [Real.sq_sqrt measureReal_nonneg, ← Real.exp_natCast_mul] at hsq
   have he : (2 : ℝ) * (-B - V / 2) = -(2 * B + V) := by ring
   norm_num only [Nat.cast_ofNat] at hsq
   rw [he] at hsq

@@ -90,7 +90,7 @@ theorem horizontal_continuous_ae {β : PositiveReal} {n : ℕ+}
       (fun u => (M.property u k).2.ne')).const_mul _
   intro k
   have hs : Continuous (fun s : horizontalInterval x k => (s.val : ℝ)) :=
-    NNReal.continuous_coe.comp continuous_subtype_val
+    NNReal.continuous_coe.comp continuous_subtypeVal
   unfold horizontal horizontalAlong
   split
   · exact ((hf _).comp (continuous_const.add hs)).sub continuous_const
@@ -254,7 +254,7 @@ theorem brownian_restrict {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
   · intro m t ht
     exact hX.2.2.1 m (fun j => ⟨(t j).val, hJI (t j).property⟩) ht
   · filter_upwards [hX.2.2.2] with ω hω
-    exact hω.comp (continuous_subtype_val.subtype_mk (fun t => hJI t.property))
+    exact hω.comp (continuous_subtypeVal.subtype_mk (fun t => hJI t.property))
 
 /-- Brownian finite-dimensional laws and the continuous-path event pull
 back along the upper-model projection; Z, `cor:Burke`. -/

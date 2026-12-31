@@ -64,7 +64,7 @@ theorem exists_associatedSupportTwistedProduct_eq_externalProduct_of_gauge
   obtain ⟨q, hq, hqmk, hqclass⟩ :=
     exists_associatedSupportKZero_eq_pullback_of_gauge (Y := Y) hP θ hθ
   let θQ : C(PrincipalBundlePullback f projection, G) :=
-    ⟨fun p ↦ θ p.val.2, θ.continuous.comp (continuous_snd.comp continuous_subtype_val)⟩
+    ⟨fun p ↦ θ p.val.2, θ.continuous.comp (continuous_snd.comp continuous_subtypeVal)⟩
   have hθQ (p : PrincipalBundlePullback f projection) (g : G) :
       θQ (MulOpposite.op g • p) = θQ p * g := hθ p.val.2 g
   obtain ⟨e, he⟩ := exists_associatedBundle_productHomeomorph_of_gauge (Y := Y) hQ θQ hθQ

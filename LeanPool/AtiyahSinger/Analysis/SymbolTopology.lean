@@ -220,7 +220,7 @@ theorem symbolSeminormValue_smul (J : SymbolSeminormIndex U)
     t = ‖symbolDerivative (c • f) J.spatialOrder J.frequencyOrder x ξ‖ /
       (1 + ‖ξ‖) ^ (m - (J.frequencyOrder : ℝ))} = ‖c‖ * sSup S
   rw [himage]
-  exact ((isLUB_csSup hS hbound).mul_left (norm_nonneg c)).csSup_eq (hS.image _)
+  exact ((isLUB_csSup hS hbound).mul_left (norm_nonneg c)).sSup_eq
 
 /-- The standard complex seminorm associated with a compact set and two derivative orders. -/
 def symbolSeminorm (J : SymbolSeminormIndex U) : Seminorm ℂ (symbolSpace U hU m r q) :=

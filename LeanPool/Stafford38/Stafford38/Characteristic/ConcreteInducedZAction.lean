@@ -343,7 +343,7 @@ theorem localizedDoubledPowerModuleSpecialization_action
   let : Module (A₀ ⧸ localizedDoubledPower S q)
       (LocalizedModule S G) :=
     localizedDoubledPowerQuotientModule S q hpow
-  induction a using Quotient.inductionOn' with
+  induction a using Quotient.inductionOn with
   | _ z =>
     change localizedSpecialization D S (z • w) =
       Ideal.Quotient.mk (localizedDoubledPower S q)

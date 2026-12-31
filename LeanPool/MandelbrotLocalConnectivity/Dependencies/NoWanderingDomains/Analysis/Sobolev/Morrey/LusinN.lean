@@ -226,7 +226,7 @@ private lemma indicator_tsum_le : ∀ (t : Set ℂ), t.Countable → ∀ (g : �
       intro i
       rw [Set.indicator_apply, Set.indicator_apply]
       have hiff : (y ∈ ball (i : ℂ) (2 * g i)) ↔ (i : ℂ) ∈ J := by
-        rw [mem_ball, hJdef]; simp only [mem_ofPred_eq, i.2, true_and]; rw [dist_comm]
+        rw [mem_ball, hJdef]; simp only [mem_ofPred_eq, i.property, true_and]; rw [dist_comm]
       by_cases h : (i : ℂ) ∈ J
       · rw [ite_eq_left (hiff.mpr h), ite_eq_left h]
       · rw [ite_eq_right (fun hy => h (hiff.mp hy)), ite_eq_right h]
@@ -266,7 +266,7 @@ private lemma indicator_tsum_le : ∀ (t : Set ℂ), t.Countable → ∀ (g : �
       intro i
       rw [Set.indicator_apply]
       split_ifs with hy
-      · exact absurd (hW i i.2 hy) hyW
+      · exact absurd (hW i i.property hy) hyW
       · rfl
     simp only [hz, tsum_zero]; exact zero_le
 
@@ -365,7 +365,7 @@ private lemma exists_boundedOverlap_ball_cover {S U : Set ℂ} (hSnull : volume 
             intro x
             apply measure_mono
             apply closedBall_subset_ball
-            have := hgpost x.1 x.2; linarith
+            have := hgpost x.val x.property; linarith
         _ = ∑' x : t, ∫⁻ z in ball (x : ℂ) (2 * g x), (1 : ℝ≥0∞) := by
             congr 1; ext x; rw [setLIntegral_one]
         _ = ∫⁻ z, ∑' x : t, (ball (x : ℂ) (2 * g x)).indicator (fun _ => (1 : ℝ≥0∞)) z := by
@@ -618,11 +618,11 @@ theorem lusinN_image_null_of_weakGradient {p : ℝ} (hp : 2 < p) {f gx gy : ℂ 
         volume (f '' (closedBall (x : ℂ) (r (x : ℂ))))
           ≤ K * (a x) ^ (1 - 2 / p) * (e x) ^ (2 / p) := by
       intro x
-      have hrx : 0 < r (x : ℂ) := hr_pos x x.2
+      have hrx : 0 < r (x : ℂ) := hr_pos x x.property
       -- `g` is integrable on the doubled ball (inside `closedBall 0 (R+1)`).
       have hgInt : IntegrableOn g (ball (x : ℂ) (2 * r (x : ℂ))) volume := by
         apply hgInt_cb.mono_set
-        exact (hball_in_U x x.2).trans hball_cb
+        exact (hball_in_U x x.property).trans hball_cb
       have hbound := morrey_ball_image_bound hp0 hC0 hrx hg_nonneg hgInt
         (hMor x (r x) hrx)
       rw [← hGdef] at hbound

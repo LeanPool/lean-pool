@@ -208,6 +208,22 @@ theorem getElem_rowPolys (ch : Array (Array ℤ)) {i : ℕ} (hi : i < (rowPolys 
   simp only [rowPolys, List.getElem_map, Array.getElem_toList]
   rw [getElem!_pos ch i (by simpa using hi)]
 
+private theorem forall₂_posAssoc_sturmSeq_of_getElem_local {L : List ℚ[X]} (hlen : 2 ≤ L.length)
+    (h0 : ∀ p ∈ L, p ≠ 0)
+    (hrem : ∀ k (hk : k + 2 < L.length), PosAssoc (-L[k] % L[k + 1]) L[k + 2])
+    (hu : IsUnit (L.getLast (List.ne_nil_of_length_pos (by lia)))) :
+    List.Forall₂ PosAssoc L (sturmSeq (L[0]'(by lia)) (L[1]'(by lia))) := by
+  obtain ⟨a, b, rest, rfl⟩ : ∃ a b rest, L = a :: b :: rest := by
+    match L, hlen with
+    | a :: b :: rest, _ => exact ⟨a, b, rest, rfl⟩
+  induction rest generalizing a b with
+  | nil =>
+    exact forall₂_posAssoc_sturmSeq_pair (h0 a (by simp)) (h0 b (by simp)) (by simpa using hu)
+  | cons e rest ih =>
+    exact forall₂_posAssoc_sturmSeq_cons (h0 a (by simp)) (hrem 0 (by simp))
+      (ih b e (by simp) (fun p hp ↦ h0 p (by simp_all))
+        (fun k hk ↦ hrem (k + 1) (by simpa using hk)) (by simpa using hu))
+
 /-- The rows of a chain whose last row is constant are entrywise positive multiples of the entries
 of the Sturm sequence of `f` and `f'`, over `ℚ`. -/
 theorem IsChain.forall₂_posAssoc_sturmSeq {c : List ℤ} {d : ℕ} {ch : Array (Array ℤ)}
@@ -217,11 +233,13 @@ theorem IsChain.forall₂_posAssoc_sturmSeq {c : List ℤ} {d : ℕ} {ch : Array
   have h2 := h.two_le_size
   rw [← h.poly_toList_getElem!_zero, ← h.poly_toList_getElem!_one,
     ← getElem_rowPolys ch (i := 0) (by simp; lia), ← getElem_rowPolys ch (i := 1) (by simp; lia)]
-  refine forall₂_posAssoc_sturmSeq_of_getElem (by simpa using h2) (fun p hp ↦ ?_)
+  refine forall₂_posAssoc_sturmSeq_of_getElem_local (by simpa using h2) (fun p hp ↦ ?_)
     (fun k hk ↦ ?_) ?_
   · obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hp
     exact getElem_rowPolys ch hi ▸ h.poly_toList_ne_zero (by simpa using hi)
-  · simpa only [getElem_rowPolys] using h.posAssoc_neg_mod (by simpa using hk)
+  · have hrem := h.posAssoc_neg_mod (by simpa using hk)
+    rw [getElem_rowPolys, getElem_rowPolys, getElem_rowPolys]
+    exact hrem
   · rw [List.getLast_eq_getElem, getElem_rowPolys, List.length_map, Array.length_toList,
       ← Array.back!_eq_getElem!]
     have hb := h.back!_ne_zero (ch.size - 1) (by lia)

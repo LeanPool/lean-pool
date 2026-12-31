@@ -66,29 +66,29 @@ abbrev cM : Contraction 1 1 (gauges 5) := Class5.Fm.rep
 
 /-! ### Finite facts about the two representatives -/
 
-theorem cP_inl (i : Fin 1) (t : FV) : cP.1.1 (.inl i) = .inr t ↔ t = fv5 1 := by
+theorem cP_inl (i : Fin 1) (t : FV) : cP.val.1 (.inl i) = .inr t ↔ t = fv5 1 := by
   revert i t
   decide +kernel
 
-theorem cM_inl (i : Fin 1) (t : FV) : cM.1.1 (.inl i) = .inr t ↔ t = fv5 1 := by
+theorem cM_inl (i : Fin 1) (t : FV) : cM.val.1 (.inl i) = .inr t ↔ t = fv5 1 := by
   revert i t
   decide +kernel
 
-theorem cP_inr_inl (t : FV) (i : Fin 1) : cP.1.1 (.inr t) = .inl i ↔ t = fv5 0 := by
+theorem cP_inr_inl (t : FV) (i : Fin 1) : cP.val.1 (.inr t) = .inl i ↔ t = fv5 0 := by
   revert t i
   decide +kernel
 
-theorem cM_inr_inl (t : FV) (i : Fin 1) : cM.1.1 (.inr t) = .inl i ↔ t = fv5 0 := by
+theorem cM_inr_inl (t : FV) (i : Fin 1) : cM.val.1 (.inr t) = .inl i ↔ t = fv5 0 := by
   revert t i
   decide +kernel
 
-theorem cP_three : cP.1.1 (.inr (fv5 3)) = .inr (fv5 2) := by decide +kernel
+theorem cP_three : cP.val.1 (.inr (fv5 3)) = .inr (fv5 2) := by decide +kernel
 
-theorem cP_four : cP.1.1 (.inr (fv5 4)) = .inr (fv5 3) := by decide +kernel
+theorem cP_four : cP.val.1 (.inr (fv5 4)) = .inr (fv5 3) := by decide +kernel
 
-theorem cP_pow_three : cP.1.1 ^ 3 = 1 := by decide +kernel
+theorem cP_pow_three : cP.val.1 ^ 3 = 1 := by decide +kernel
 
-theorem cM_pow_three : cM.1.1 ^ 3 = 1 := by decide +kernel
+theorem cM_pow_three : cM.val.1 ^ 3 = 1 := by decide +kernel
 
 /-! ### The fermion lines -/
 
@@ -138,12 +138,12 @@ def photEquiv : PhotonLine cP ≃ PhotonLine cM :=
 
 /-- The reversed lines: the fermion lines of the loop. -/
 def furryRev : Line cP → Bool
-  | .inl f => decide (2 ≤ f.1.1)
+  | .inl f => decide (2 ≤ f.val.val)
   | .inr _ => false
 
 theorem fermEquiv_ends : ∀ f : FermionLine cP,
-    ((fermEquiv f).tail.1, (fermEquiv f).1.1) =
-      if decide (2 ≤ f.1.1) then (f.1.1, f.tail.1) else (f.tail.1, f.1.1) := by
+    ((fermEquiv f).tail.val, (fermEquiv f).val.val) =
+      if decide (2 ≤ f.val.val) then (f.val.val, f.tail.val) else (f.tail.val, f.val.val) := by
   decide +kernel
 
 /-- **The line correspondence of the two orientations**: same vertices, same photon lines, the
@@ -197,32 +197,32 @@ variable {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind}
 /-- A flavoring is preserved exactly when it is constant on the fermion cycles. -/
 theorem preserves_iff_sameCycle (C : Contraction nf nA κ) (φ : Flavoring κ) :
     Preserves C φ ↔
-      ∀ x y, Equiv.Perm.SameCycle C.1.1 x y → fermionFlavor φ x = fermionFlavor φ y := by
+      ∀ x y, Equiv.Perm.SameCycle C.val.1 x y → fermionFlavor φ x = fermionFlavor φ y := by
   refine ⟨fun h x y hxy => fermionFlavor_eq_of_sameCycle h hxy, fun h x => (h _ _ ⟨1, ?_⟩).symm⟩
   simp
 
 /-- Contractions with the same fermion cycles preserve the same flavorings. -/
 theorem preserves_iff_of_sameCycle {C C' : Contraction nf nA κ}
-    (h : ∀ x y, Equiv.Perm.SameCycle C.1.1 x y ↔ Equiv.Perm.SameCycle C'.1.1 x y)
+    (h : ∀ x y, Equiv.Perm.SameCycle C.val.1 x y ↔ Equiv.Perm.SameCycle C'.val.1 x y)
     (φ : Flavoring κ) : Preserves C φ ↔ Preserves C' φ := by
   simp only [preserves_iff_sameCycle, h]
 
 /-- The fermion cycles of contractions with the same fermion cycles. -/
 def cycleEquivOfSameCycle {C C' : Contraction nf nA κ}
-    (h : ∀ x y, Equiv.Perm.SameCycle C.1.1 x y ↔ Equiv.Perm.SameCycle C'.1.1 x y) :
-    Quotient (Equiv.Perm.SameCycle.setoid C.1.1) ≃
-      Quotient (Equiv.Perm.SameCycle.setoid C'.1.1) :=
+    (h : ∀ x y, Equiv.Perm.SameCycle C.val.1 x y ↔ Equiv.Perm.SameCycle C'.val.1 x y) :
+    Quotient (Equiv.Perm.SameCycle.setoid C.val.1) ≃
+      Quotient (Equiv.Perm.SameCycle.setoid C'.val.1) :=
   Quotient.congr (Equiv.refl _) h
 
 theorem cycleEquivOfSameCycle_mk {C C' : Contraction nf nA κ}
-    (h : ∀ x y, Equiv.Perm.SameCycle C.1.1 x y ↔ Equiv.Perm.SameCycle C'.1.1 x y)
+    (h : ∀ x y, Equiv.Perm.SameCycle C.val.1 x y ↔ Equiv.Perm.SameCycle C'.val.1 x y)
     (x : Fin nf ⊕ Wick.FermionVertex κ) :
     cycleEquivOfSameCycle h (Quotient.mk _ x) = Quotient.mk _ x :=
   rfl
 
 /-- The closed loops of contractions with the same fermion cycles. -/
 def closedLoopEquivOfSameCycle {C C' : Contraction nf nA κ}
-    (h : ∀ x y, Equiv.Perm.SameCycle C.1.1 x y ↔ Equiv.Perm.SameCycle C'.1.1 x y) :
+    (h : ∀ x y, Equiv.Perm.SameCycle C.val.1 x y ↔ Equiv.Perm.SameCycle C'.val.1 x y) :
     ClosedLoop C ≃ ClosedLoop C' :=
   Equiv.subtypeEquiv (cycleEquivOfSameCycle h) fun q => by
     refine forall_congr' fun i => not_congr ?_
@@ -232,25 +232,25 @@ open scoped Classical in
 /-- Contractions with the same fermion cycles have the same regulator weights (X₇) on preserved
 flavorings. -/
 theorem loopWeight_eq_of_sameCycle (P : Params) {C C' : Contraction nf nA κ}
-    (h : ∀ x y, Equiv.Perm.SameCycle C.1.1 x y ↔ Equiv.Perm.SameCycle C'.1.1 x y)
+    (h : ∀ x y, Equiv.Perm.SameCycle C.val.1 x y ↔ Equiv.Perm.SameCycle C'.val.1 x y)
     {φ : Flavoring κ} (hφ : Preserves C' φ) : loopWeight P C φ = loopWeight P C' φ := by
   unfold loopWeight
   apply Fintype.prod_equiv (closedLoopEquivOfSameCycle h)
   intro q
-  have hmk : (closedLoopEquivOfSameCycle h q).1 = Quotient.mk _ q.1.out := by
-    change cycleEquivOfSameCycle h q.1 = _
-    conv_lhs => rw [← Quotient.out_eq q.1]
+  have hmk : (closedLoopEquivOfSameCycle h q).val = Quotient.mk _ q.val.out := by
+    change cycleEquivOfSameCycle h q.val = _
+    conv_lhs => rw [← Quotient.out_eq q.val]
     rfl
-  have hsc : Equiv.Perm.SameCycle C'.1.1 (closedLoopEquivOfSameCycle h q).1.out q.1.out := by
-    have h' : (Quotient.mk _ (closedLoopEquivOfSameCycle h q).1.out :
-        Quotient (Equiv.Perm.SameCycle.setoid C'.1.1)) = Quotient.mk _ q.1.out := by
+  have hsc : Equiv.Perm.SameCycle C'.val.1 (closedLoopEquivOfSameCycle h q).val.out q.val.out := by
+    have h' : (Quotient.mk _ (closedLoopEquivOfSameCycle h q).val.out :
+        Quotient (Equiv.Perm.SameCycle.setoid C'.val.1)) = Quotient.mk _ q.val.out := by
       rw [Quotient.out_eq, hmk]
     exact Quotient.exact h'
   rw [fermionFlavor_eq_of_sameCycle hφ hsc]
 
 /-- `F₊` and `F₋` have the same fermion cycles: the loop is reversed, not changed. -/
 theorem sameCycle_cP_iff (x y : Fin 1 ⊕ FV) :
-    Equiv.Perm.SameCycle cP.1.1 x y ↔ Equiv.Perm.SameCycle cM.1.1 x y := by
+    Equiv.Perm.SameCycle cP.val.1 x y ↔ Equiv.Perm.SameCycle cM.val.1 x y := by
   rw [sameCycle_iff_of_pow_three cP_pow_three, sameCycle_iff_of_pow_three cM_pow_three]
   revert x y
   decide +kernel
@@ -260,12 +260,12 @@ theorem sameCycle_cP_iff (x y : Fin 1 ⊕ FV) :
 /-- The reindexing of the spinor indices: on the loop vertices `2, 3, 4`,
 `(α, β) ↦ (p ∘ β, p ∘ α)` with the charge-conjugation involution `p`; elsewhere unchanged. -/
 def swapIdx (x : (FV → Fin 4) × (FV → Fin 4)) : (FV → Fin 4) × (FV → Fin 4) :=
-  (fun t => if 2 ≤ t.1 then ccIdx (x.2 t) else x.1 t,
-    fun t => if 2 ≤ t.1 then ccIdx (x.1 t) else x.2 t)
+  (fun t => if 2 ≤ t.val then ccIdx (x.2 t) else x.1 t,
+    fun t => if 2 ≤ t.val then ccIdx (x.1 t) else x.2 t)
 
 theorem swapIdx_involutive : Function.Involutive swapIdx := by
   intro x
-  ext t <;> by_cases h : 2 ≤ t.1 <;> simp [swapIdx, h]
+  ext t <;> by_cases h : 2 ≤ t.val <;> simp [swapIdx, h]
 
 /-- The reindexing as a permutation. -/
 def swapEquiv : Equiv.Perm ((FV → Fin 4) × (FV → Fin 4)) :=
@@ -296,12 +296,12 @@ theorem furry_algebra (c g0 g1 g2 g3 g4 d S0 S1 S2 S3 Ph a2 b2 a3 b3 a4 b4 : ℂ
     (-(c * g0 * (c * g1) * (c * g2) * (c * g3) * (c * g4) *
       (d * S0 * (d * S1) * (d * S2) * (d * S3)) * Ph)) * hQ
 
-theorem val_lineM : (lineM 0).1 = fv5 1 ∧ (lineM 1).1 = fv5 2 ∧ (lineM 2).1 = fv5 3 ∧
-    (lineM 3).1 = fv5 4 :=
+theorem val_lineM : (lineM 0).val = fv5 1 ∧ (lineM 1).val = fv5 2 ∧ (lineM 2).val = fv5 3 ∧
+    (lineM 3).val = fv5 4 :=
   ⟨rfl, rfl, rfl, rfl⟩
 
-theorem val_lineP : (lineP 0).1 = fv5 1 ∧ (lineP 1).1 = fv5 2 ∧ (lineP 2).1 = fv5 3 ∧
-    (lineP 3).1 = fv5 4 :=
+theorem val_lineP : (lineP 0).val = fv5 1 ∧ (lineP 1).val = fv5 2 ∧ (lineP 2).val = fv5 3 ∧
+    (lineP 3).val = fv5 4 :=
   ⟨rfl, rfl, rfl, rfl⟩
 
 open scoped Classical in
@@ -312,11 +312,11 @@ theorem contractionAmplitude₂_Fm (P : Params) (φ : Flavoring (gauges 5)) (hφ
     (αOut βIn : Fin 1 → Fin 4) (μ : Fin 1 → Fin 4) :
     contractionAmplitude₂ P cM φ pIn kIn k' αOut βIn μ =
       -contractionAmplitude₂ P cP φ pIn kIn (furryCorr.pull k') αOut βIn μ := by
-  have h32 : φ.1 (fv5 3) = φ.1 (fv5 2) := by
+  have h32 : φ.val (fv5 3) = φ.val (fv5 2) := by
     have := hφ (.inr (fv5 3))
     rw [cP_three] at this
     exact this.symm
-  have h42 : φ.1 (fv5 4) = φ.1 (fv5 2) := by
+  have h42 : φ.val (fv5 4) = φ.val (fv5 2) := by
     have := hφ (.inr (fv5 4))
     rw [cP_four] at this
     exact this.symm.trans h32
@@ -338,9 +338,9 @@ theorem contractionAmplitude₂_Fm (P : Params) (φ : Flavoring (gauges 5)) (hφ
       forall_eq, nonpos_iff_eq_zero, Fin.reduceEq, and_congr_right_iff]
     exact fun _ _ => Iff.rfl
   have hph : (∏ g : PhotonLine cM, (1 / I) *
-      QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (k' (.inr g)) (lor g.1) (lor g.head)) =
+      QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (k' (.inr g)) (lor g.val) (lor g.head)) =
       ∏ g : PhotonLine cP, (1 / I) * QED.OneLoop.photonPropagator P.mγ P.Λ P.ε
-        (furryCorr.pull k' (.inr g)) (lor g.1) (lor g.head) :=
+        (furryCorr.pull k' (.inr g)) (lor g.val) (lor g.head) :=
     (Fintype.prod_equiv photEquiv _ _ fun _ => rfl).symm
   rw [hph]
   simp only [vertexFactor_gauges, Fin.prod_univ_five, prod_lineP, prod_lineM, tP0, tP1, tP2, tP3,

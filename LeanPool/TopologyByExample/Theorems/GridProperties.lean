@@ -216,7 +216,7 @@ theorem functionallyHausdorffSpace_iff_real :
     FunctionallyHausdorffSpace X ↔ ∀ x y : X, x ≠ y → ∃ f : C(X, ℝ), f x ≠ f y := by
   refine ⟨fun ⟨h⟩ x y hxy ↦ ?_, fun h ↦ ⟨fun x y hxy ↦ ?_⟩⟩
   · obtain ⟨f, hx, hy⟩ := h x y hxy
-    refine ⟨⟨fun z ↦ (f z : ℝ), continuous_subtype_val.comp f.continuous⟩, ?_⟩
+    refine ⟨⟨fun z ↦ (f z : ℝ), continuous_subtypeVal.comp f.continuous⟩, ?_⟩
     simp [hx, hy]
   · obtain ⟨f, hf⟩ := h x y hxy
     have hne : f y - f x ≠ 0 := sub_ne_zero.2 (Ne.symm hf)

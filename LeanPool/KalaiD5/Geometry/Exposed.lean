@@ -123,10 +123,10 @@ theorem IsFaceOf.mem_of_mem_affineSpan (hF : IsFaceOf F P) {x : E} (hxP : x ∈ 
     linarith
   -- The barycentre `c` of the points, and the reflected point `y`.
   have hc : ∑ i ∈ s, k⁻¹ • (i : E) ∈ F := by
-    refine hF.convex.sum_mem (fun _ _ ↦ inv_nonneg.2 hk.le) ?_ fun i _ ↦ i.2
+    refine hF.convex.sum_mem (fun _ _ ↦ inv_nonneg.2 hk.le) ?_ fun i _ ↦ i.property
     rw [Finset.sum_const, nsmul_eq_mul, ← hk_def, mul_inv_cancel₀ hk.ne']
   have hy : ∑ i ∈ s, ((1 + ε) * k⁻¹ - ε * w i) • (i : E) ∈ F := by
-    refine hF.convex.sum_mem (fun i hi ↦ ?_) ?_ fun i _ ↦ i.2
+    refine hF.convex.sum_mem (fun i hi ↦ ?_) ?_ fun i _ ↦ i.property
     · have h₁ : ε * w i ≤ ε * M :=
         mul_le_mul_of_nonneg_left ((le_abs_self _).trans
           (Finset.single_le_sum (fun j _ ↦ abs_nonneg (w j)) hi)) hε.le

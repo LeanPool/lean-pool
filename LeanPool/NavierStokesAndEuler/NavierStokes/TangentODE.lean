@@ -92,16 +92,16 @@ theorem hasDerivAt_integralCurve (f : C(Icc v.left v.right, E)) (t : ℝ) :
 def next (f : C(Icc v.left v.right, E)) : C(Icc v.left v.right, E) :=
   ⟨fun t => v.integralCurve f t,
     (continuous_iff_continuousAt.mpr (fun t =>
-      (v.hasDerivAt_integralCurve f t).continuousAt)).comp continuous_subtype_val⟩
+      (v.hasDerivAt_integralCurve f t).continuousAt)).comp continuous_subtypeVal⟩
 
 theorem next_apply (f : C(Icc v.left v.right, E)) (t : Icc v.left v.right) :
     v.next f t = v.initial + ∫ s in v.left..t, v.composeField f s := rfl
 
 theorem dist_next_apply_le_of_le {f g : C(Icc v.left v.right, E)} {n : ℕ} {d : ℝ}
-    (h : ∀ t, dist (f t) (g t) ≤ (v.lip * |t.1 - v.left|) ^ n / n ! * d)
+    (h : ∀ t, dist (f t) (g t) ≤ (v.lip * |t.val - v.left|) ^ n / n ! * d)
     (t : Icc v.left v.right) :
     dist (v.next f t) (v.next g t) ≤
-      (v.lip * |t.1 - v.left|) ^ (n + 1) / (n + 1)! * d := by
+      (v.lip * |t.val - v.left|) ^ (n + 1) / (n + 1)! * d := by
   simp only [dist_eq_norm, next_apply, add_sub_add_left_eq_sub,
     ← intervalIntegral.integral_sub (v.integrable_composeField f _ _)
       (v.integrable_composeField g _ _),
@@ -112,12 +112,12 @@ theorem dist_next_apply_le_of_le {f g : C(Icc v.left v.right, E)} {n : ℕ} {d :
       refine norm_integral_le_of_norm_le (Continuous.integrableOn_uIoc (by fun_prop)) ?_
       refine (ae_restrict_mem measurableSet_Ioc).mono fun s hs => ?_
       have hs' : s ∈ Icc v.left v.right :=
-        uIcc_subset_Icc ⟨le_rfl, v.ordered⟩ t.2 (Ioc_subset_Icc_self hs)
+        uIcc_subset_Icc ⟨le_rfl, v.ordered⟩ t.property (Ioc_subset_Icc_self hs)
       have hh := h (v.proj s)
       rw [v.proj_of_mem hs'] at hh
-      exact ((v.lipschitz (v.proj s) (v.proj s).2).norm_sub_le _ _).trans
-        (mul_le_mul_of_nonneg_left hh v.lip.2)
-    _ = (v.lip * |t.1 - v.left|) ^ (n + 1) / (n + 1)! * d := by
+      exact ((v.lipschitz (v.proj s) (v.proj s).property).norm_sub_le _ _).trans
+        (mul_le_mul_of_nonneg_left hh v.lip.val_nonneg)
+    _ = (v.lip * |t.val - v.left|) ^ (n + 1) / (n + 1)! * d := by
       simp_rw [mul_pow, div_eq_mul_inv, mul_assoc, MeasureTheory.integral_const_mul,
         MeasureTheory.integral_mul_const, integral_pow_abs_sub_uIoc, div_eq_mul_inv,
         pow_succ' (v.lip : ℝ), Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ,
@@ -126,7 +126,7 @@ theorem dist_next_apply_le_of_le {f g : C(Icc v.left v.right, E)} {n : ℕ} {d :
 theorem dist_iterate_next_apply_le (f g : C(Icc v.left v.right, E))
     (n : ℕ) (t : Icc v.left v.right) :
     dist (v.next^[n] f t) (v.next^[n] g t) ≤
-      (v.lip * |t.1 - v.left|) ^ n / n ! * dist f g := by
+      (v.lip * |t.val - v.left|) ^ n / n ! * dist f g := by
   induction n generalizing t with
   | zero =>
     rw [pow_zero, Nat.factorial_zero, Nat.cast_one, div_one, one_mul]
@@ -141,9 +141,9 @@ theorem dist_iterate_next_le (f g : C(Icc v.left v.right, E)) (n : ℕ) :
   have : Nonempty (Icc v.left v.right) := ⟨⟨v.left, le_rfl, v.ordered⟩⟩
   refine ContinuousMap.dist_le_iff_of_nonempty.mpr fun t =>
     (v.dist_iterate_next_apply_le f g n t).trans ?_
-  have ht : |t.1 - v.left| ≤ v.right - v.left := by
-    rw [abs_of_nonneg (sub_nonneg.mpr t.2.1)]
-    exact sub_le_sub_right t.2.2 _
+  have ht : |t.val - v.left| ≤ v.right - v.left := by
+    rw [abs_of_nonneg (sub_nonneg.mpr t.property.1)]
+    exact sub_le_sub_right t.property.2 _
   gcongr
 
 theorem exists_contracting_iterate :
@@ -151,7 +151,7 @@ theorem exists_contracting_iterate :
   obtain ⟨N, hN⟩ := ((FloorSemiring.tendsto_pow_div_factorial_atTop
     (v.lip * (v.right - v.left))).eventually (gt_mem_nhds zero_lt_one)).exists
   have hnonneg : 0 ≤ (v.lip * (v.right - v.left)) ^ N / N ! :=
-    div_nonneg (pow_nonneg (mul_nonneg v.lip.2 (sub_nonneg.mpr v.ordered)) _)
+    div_nonneg (pow_nonneg (mul_nonneg v.lip.val_nonneg (sub_nonneg.mpr v.ordered)) _)
       (Nat.cast_nonneg _)
   exact ⟨N, ⟨_, hnonneg⟩, hN, LipschitzWith.of_dist_le_mul fun f g =>
     v.dist_iterate_next_le f g N⟩

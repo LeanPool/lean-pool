@@ -40,10 +40,10 @@ theorem torusCurveTorsionIntersection_card_le_orders
   let : Fintype (rootsOfUnity secondOrder K) := Fintype.ofFinite _
   let toRoots : {z // z ∈ S} →
       rootsOfUnity firstOrder K × rootsOfUnity secondOrder K := fun z ↦
-    (⟨z.1.1, (mem_rootsOfUnity firstOrder z.1.1).2
-      (mem_torusCurveTorsionIntersection_iff.1 z.2).2.1⟩,
-     ⟨z.1.2, (mem_rootsOfUnity secondOrder z.1.2).2
-      (mem_torusCurveTorsionIntersection_iff.1 z.2).2.2⟩)
+    (⟨z.val.1, (mem_rootsOfUnity firstOrder z.val.1).2
+      (mem_torusCurveTorsionIntersection_iff.1 z.property).2.1⟩,
+     ⟨z.val.2, (mem_rootsOfUnity secondOrder z.val.2).2
+      (mem_torusCurveTorsionIntersection_iff.1 z.property).2.2⟩)
   have hInjective : Function.Injective toRoots := by
     intro z w hzw
     apply Subtype.ext

@@ -60,7 +60,7 @@ private theorem CentralAt.le_faceCount_and_hanner_of_ncard_eq_twelve (hX : Polyt
     have h251 := hv.two_hundred_fifty_one_le_faceCount hX hfull h5 hJ
     exact ⟨by omega, fun h ↦ by omega⟩
   · -- a zero coordinate: `s(X) = 3 s(R)` for the slice `R`, a centred cs `4`-polytope
-    obtain ⟨i, hi⟩ := nonempty_iff_ne_empty.2 hJ
+    obtain ⟨i, hi⟩ := ne_empty_iff_nonempty.1 hJ
     obtain ⟨φ, hφ⟩ := CubeSection.mem_coordSet_iff_exists_dual.1 hi
     have hp : φ (v i) = 1 := by simpa using hφ i
     have hR := hv.polytopeSet_preimage_ker hX hφ
@@ -98,7 +98,7 @@ private theorem CentralAt.le_faceCount_and_hanner_of_natCard_facets_eq_twelve
     have h251 := hφ.two_hundred_fifty_one_le_faceCount hQ hQfull hQ5 hJ
     exact ⟨by omega, fun h ↦ by omega⟩
   · -- a zero coordinate of the polar: prism splitting
-    obtain ⟨i, hi⟩ := nonempty_iff_ne_empty.2 hJ
+    obtain ⟨i, hi⟩ := ne_empty_iff_nonempty.1 hJ
     have hR := hc.polytopeSet_preimage_ker_of_mem_coordSet_polar hX hfull hφ hi
     have hRc : CentralAt 0 ((LinearMap.ker (φ i)).subtype ⁻¹' X) :=
       IsAntipodalReps.centralAt_preimage_ker hc

@@ -64,9 +64,9 @@ theorem walk_shift_ae (hN : IsPoissonPointProcess N (clockIntensity (Dir d)) P) 
 
 theorem theta_canonical_ae (hN : IsPoissonPointProcess N (clockIntensity (Dir d)) P) (a : ℝ≥0) :
     ∀ᵐ ω ∂P, theta a (canonical d N ω) = canonical d (fun ω => shiftMeasure d a (N ω)) ω := by
-  filter_upwards [walk_shift_ae hN a.2] with ω hω
+  filter_upwards [walk_shift_ae hN a.val_nonneg] with ω hω
   funext s
-  have := hω s s.2
+  have := hω s s.val_nonneg
   simp only [theta, canonical, NNReal.coe_add]
   exact this.symm
 
@@ -76,7 +76,7 @@ canonical walk. -/
 theorem map_theta_canonical (hN : IsPoissonPointProcess N (clockIntensity (Dir d)) P) (a : ℝ≥0) :
     P.map (fun ω => theta a (canonical d N ω)) = P.map (canonical d N) := by
   have hm1 : Measurable (canonical d N) := measurable_canonical hN.measurable
-  have hS := shift_ppp hN a.2
+  have hS := shift_ppp hN a.val_nonneg
   have hm2 : Measurable (canonical d fun ω => shiftMeasure d a (N ω)) :=
     measurable_canonical hS.measurable
   have h1 : P.map (fun ω => theta a (canonical d N ω)) =

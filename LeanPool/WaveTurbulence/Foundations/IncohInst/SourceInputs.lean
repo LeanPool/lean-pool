@@ -43,13 +43,13 @@ open scoped Classical in
 /-- Couple input factors, in precisely the finite order consumed by the analytic carrier. -/
 @[expose] def coupleInputFunctions {d : ℕ} (LG : LayeredGarden 2)
     (F : ℕ → Mom d → ℝ) : Fin (Fintype.card (PlusLeaf LG.garden)) → Mom d → ℂ :=
-  fun a k => F (LG.layer ((coupleInputEquiv LG.garden).symm a).1.toNode) k
+  fun a k => F (LG.layer ((coupleInputEquiv LG.garden).symm a).val.toNode) k
 
 open scoped Classical in
 /-- Paired-tree input factors omit the lone leaf, exactly as in B2's literal kernel. -/
 @[expose] def treeInputFunctions {d : ℕ} (LG : LayeredGarden 1)
     (F : ℕ → Mom d → ℝ) : Fin (Fintype.card (TPlus LG.garden)) → Mom d → ℂ :=
-  fun a k => F (LG.layer ((treeInputEquiv LG.garden).symm a).1.toNode) k
+  fun a k => F (LG.layer ((treeInputEquiv LG.garden).symm a).val.toNode) k
 
 open scoped Classical in
 /-- Source input norm control transfers directly to the actual couple input enumeration. -/

@@ -420,7 +420,7 @@ private theorem SpecialPeriods.triangleRegularToOrbit_holomorphic :
   apply CoveringQuotient.contMDiff_of_comp triangleRegularProject_covering 𝓘(ℂ) ω
   have hf :=
     triangleOrbitProjection_holomorphic.comp
-      (contMDiff_subtype_val (U := triangleRegularDomain) (I := 𝓘(ℂ)) (n := ω))
+      (contMDiff_subtypeVal (U := triangleRegularDomain) (I := 𝓘(ℂ)) (n := ω))
   convert hf using 1
   funext z
   exact triangleRegularToOrbit_project z

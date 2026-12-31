@@ -102,7 +102,9 @@ theorem cellLpSeries_memLp_bound {J E X : Type*} [MeasurableSpace X] [Countable 
     MemLp (fun x => ∑' j, f j x) 2 μ ∧
       eLpNorm (fun x => ∑' j, f j x) 2 μ ≤ ∑' j, eLpNorm (f j) 2 μ ∧
       ∀ᵐ x ∂μ, Summable (fun j => ‖f j x‖) := by
-  have hf (j : J) : MemLp (f j) 2 μ := (le_tsum (fun i => eLpNorm (f i) 2 μ) j).trans_lt hs
+  have hf (j : J) : MemLp (f j) 2 μ :=
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2
+      ((le_tsum (fun i => eLpNorm (f i) 2 μ) j).trans_lt hs)
   let u := fun j => (hf j).toLp (f j)
   have hu : (∑' j, ‖u j‖ₑ) < ⊤ := by
     simpa only [u, Lp.eNorm_toLp] using hs
@@ -289,8 +291,7 @@ theorem cellSource_memLp_product (I : Set ℝ) (f : ℝ → Vec 2 → E)
     (h2 : ∫⁻ t in I, cellL2Norm (f t) ^ 2 < ⊤) :
     MemLp (Function.uncurry f) 2
       ((volume.restrict I).prod (volume.restrict AVenhance.unitCube)) := by
-  change eLpNorm (Function.uncurry f) 2 _ < ⊤
-  rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by simp)
+  rw [memLp_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by simp)
     hf.aestronglyMeasurable]
   simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two]
   rw [lintegral_prod _ (hf.eNorm.pow_const 2).aemeasurable]
@@ -552,10 +553,9 @@ theorem cellProduct_cellNormSq_finite {E : Type*} [NormedAddCommGroup E]
       ((volume.restrict I).prod (volume.restrict AVenhance.unitCube))) :
     (∫⁻ t in I, cellL2Norm (f t) ^ 2) < ⊤ := by
   rw [cellProduct_cellNormSq_lintegral I f hf]
-  have he : eLpNorm (Function.uncurry f) 2
-      ((volume.restrict I).prod (volume.restrict AVenhance.unitCube)) < ⊤ := hf
-  rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by simp)
-    hf.aestronglyMeasurable] at he
+  have he := (memLp_iff_lintegral_rpow_eNorm_lt_top
+    (by norm_num : (2 : ENNReal) ≠ 0) (by simp : (2 : ENNReal) ≠ ⊤)
+    hf.aestronglyMeasurable).1 hf
   simpa only [Function.uncurry_def, ENNReal.toReal_ofNat, ENNReal.rpow_two] using he
 
 end AVRegularity.CycleEvolution
@@ -609,7 +609,7 @@ theorem cellSource_product_energy_lt_top (I : Set ℝ) (f : ℝ → Vec 2 → E)
     (∫⁻ t in I, cellL2Norm (f t) ^ 2) < ⊤ := by
   have hi : (∫⁻ p : ℝ × Vec 2, ‖f p.1 p.2‖ₑ ^ 2
       ∂((volume.restrict I).prod (volume.restrict AVenhance.unitCube))) < ⊤ := by
-    have h := (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
+    have h := (memLp_iff_lintegral_rpow_eNorm_lt_top
       (by norm_num : (2 : ENNReal) ≠ 0) (by simp : (2 : ENNReal) ≠ ⊤)
       hm.aestronglyMeasurable).mp hf
     simpa only [ENNReal.toReal_ofNat, ENNReal.rpow_two, Function.uncurry_def] using h
@@ -940,8 +940,7 @@ theorem cellJoint_memLp_of_cellNorm {E : Type*} [NormedAddCommGroup E]
     (h2 : ∫⁻ t in I, cellL2Norm (f t) ^ 2 < ⊤) :
     MemLp (Function.uncurry f) 2
       ((volume.restrict I).prod (volume.restrict AVenhance.unitCube)) := by
-  change eLpNorm (Function.uncurry f) 2 _ < ⊤
-  rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by simp) hm]
+  rw [memLp_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by simp) hm]
   simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two]
   rw [lintegral_prod _ (hm.eNorm.pow_const 2)]
   apply lt_of_eq_of_lt _ h2

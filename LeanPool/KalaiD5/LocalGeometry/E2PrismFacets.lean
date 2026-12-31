@@ -88,7 +88,7 @@ private theorem isFaceOf_inter_biInter_faces {P : Set E} (hP : Convex ℝ P) (s 
   refine ⟨hP.inter (convex_iInter₂ fun K _ ↦ K.isFaceOf.convex), inter_subset_left,
     fun x₁ hx₁ x₂ hx₂ z hz hzs ↦ ?_⟩
   exact mem_inter hx₁ (mem_iInter₂.2 fun K hK ↦
-    K.isFaceOf.isExtreme.2 hx₁ hx₂ (mem_iInter₂.1 hz.2 K hK) hzs)
+    K.isFaceOf.isExtreme.left_mem_of_mem_openSegment hx₁ hx₂ (mem_iInter₂.1 hz.2 K hK) hzs)
 
 /-- **The edge criterion.** Two distinct vertices `a, b` of a polytope `P` of dimension `4` span
 an edge iff every vertex lying in all facets through `a` and `b` is `a` or `b`. An edge is the
@@ -139,7 +139,7 @@ section Labels
 
 variable {α β : Type*} {P : Set E} (hP : PolytopeSet P) (h4 : finrank ℝ (vectorSpan ℝ P) = 4)
   (ev : α ≃ extremePoints ℝ P) (ef : β ≃ {K : Face P // K.rank = 4}) {I : α → β → Prop}
-  (hinc : ∀ u k, (ev u : E) ∈ ((ef k).1 : Set E) ↔ I u k)
+  (hinc : ∀ u k, (ev u : E) ∈ ((ef k).val : Set E) ↔ I u k)
 
 include hP h4 hinc in
 /-- The edge criterion in labels: if `ev` labels the vertices and `ef` the facets of `P`, with
@@ -151,12 +151,12 @@ private theorem isEdge_iff_labels (u u' : α) :
   · subst huu
     exact iff_of_false (fun h ↦ (isEdge_iff_isFaceOf_segment.1 h).1 rfl) fun h ↦ h.1 rfl
   have hne : (ev u : E) ≠ ev u' := fun h ↦ huu (ev.injective (Subtype.ext h))
-  rw [isEdge_iff_forall_facets hP h4 (ev u).2 (ev u').2 hne, and_iff_right huu]
+  rw [isEdge_iff_forall_facets hP h4 (ev u).property (ev u').property hne, and_iff_right huu]
   constructor
   · intro h r hr
-    rcases h (ev r) (ev r).2 fun K hK hu hu' ↦ by
+    rcases h (ev r) (ev r).property fun K hK hu hu' ↦ by
         obtain ⟨k, hk⟩ := ef.surjective ⟨K, hK⟩
-        have hK' : (K : Set E) = ((ef k).1 : Set E) := by rw [hk]
+        have hK' : (K : Set E) = ((ef k).val : Set E) := by rw [hk]
         rw [hK'] at hu hu' ⊢
         exact (hinc r k).2 (hr k ((hinc u k).1 hu) ((hinc u' k).1 hu')) with h | h
     exacts [Or.inl (ev.injective (Subtype.ext h)), Or.inr (ev.injective (Subtype.ext h))]
@@ -164,7 +164,7 @@ private theorem isEdge_iff_labels (u u' : α) :
     obtain ⟨ρ, hρ⟩ := ev.surjective ⟨r, hr⟩
     obtain rfl : r = ev ρ := (congrArg Subtype.val hρ).symm
     rcases h ρ fun k hu hu' ↦
-        (hinc ρ k).1 (hrK _ (ef k).2 ((hinc u k).2 hu) ((hinc u' k).2 hu')) with rfl | rfl
+        (hinc ρ k).1 (hrK _ (ef k).property ((hinc u k).2 hu) ((hinc u' k).2 hu')) with rfl | rfl
     exacts [Or.inl rfl, Or.inr rfl]
 
 include hP h4 hinc in
@@ -173,14 +173,15 @@ criterion `isEdge_iff_labels`. -/
 private theorem natCard_edges_mem_labels (u : α) :
     Nat.card {K : Face P // K.rank = 2 ∧ (ev u : E) ∈ (K : Set E)} =
       Nat.card {u' : α // u ≠ u' ∧ ∀ r, (∀ k, I u k → I u' k → I r k) → r = u ∨ r = u'} := by
-  rw [hP.natCard_edges_mem_eq_ncard_isEdge (ev u).2, ← Nat.card_coe_set_eq]
-  refine (Nat.card_congr (Equiv.ofBijective (fun u' ↦ ⟨ev u'.1,
-    (isEdge_iff_labels hP h4 ev ef hinc u u'.1).2 u'.2⟩) ⟨fun a b hab ↦ ?_, fun w ↦ ?_⟩)).symm
+  rw [hP.natCard_edges_mem_eq_ncard_isEdge (ev u).property, ← Nat.card_coe_set_eq]
+  refine (Nat.card_congr (Equiv.ofBijective (fun u' ↦ ⟨ev u'.val,
+    (isEdge_iff_labels hP h4 ev ef hinc u u'.val).2 u'.property⟩)
+        ⟨fun a b hab ↦ ?_, fun w ↦ ?_⟩)).symm
   · have h := Subtype.ext_iff.1 hab
     exact Subtype.ext (ev.injective (Subtype.ext h))
-  · obtain ⟨u', hu'⟩ := ev.surjective ⟨w, w.2.mem_extremePoints_right⟩
+  · obtain ⟨u', hu'⟩ := ev.surjective ⟨w, w.property.mem_extremePoints_right⟩
     have h : (ev u' : E) = w := by rw [hu']
-    have hw : IsEdge P (ev u) (ev u') := by rw [h]; exact w.2
+    have hw : IsEdge P (ev u) (ev u') := by rw [h]; exact w.property
     exact ⟨⟨u', (isEdge_iff_labels hP h4 ev ef hinc u u').1 hw⟩, Subtype.ext h⟩
 
 include hinc in
@@ -240,8 +241,8 @@ theorem natCard_prism_facets_of_E2 {X : Set E} (hX : PolytopeSet X)
   set D := polarFaceEquiv hH h0
   -- the vertex `q` of `H` as a face, and the facet `K q` of `X` attached to it
   let sF : extremePoints ℝ H → Face H := fun q ↦
-    ⟨{(q : Module.Dual ℝ (vectorSpan ℝ X))}, convex_singleton _, isExtreme_singleton.2 q.2⟩
-  have hsF : ∀ q, (sF q).rank = 1 := fun q ↦ (Face.rank_eq_one_iff hH _).2 ⟨q, q.2, rfl⟩
+    ⟨{(q : Module.Dual ℝ (vectorSpan ℝ X))}, convex_singleton _, isExtreme_singleton.2 q.property⟩
+  have hsF : ∀ q, (sF q).rank = 1 := fun q ↦ (Face.rank_eq_one_iff hH _).2 ⟨q, q.property, rfl⟩
   let K : extremePoints ℝ H → Face X := fun q ↦ e.symm (OrderDual.ofDual (D (sF q)))
   have heK : ∀ q, e (K q) = OrderDual.ofDual (D (sF q)) := fun q ↦ e.apply_symm_apply _
   have hrank : ∀ q, (K q).rank = 4 := fun q ↦ by
@@ -295,10 +296,11 @@ theorem natCard_prism_facets_of_E2 {X : Set E} (hX : PolytopeSet X)
             (M : Set (Module.Dual ℝ (vectorSpan ℝ X)))} = 6 ∧
           Nat.card {M : Face H // M.rank = 2 ∧ (q : Module.Dual ℝ (vectorSpan ℝ X)) ∈
             (M : Set (Module.Dual ℝ (vectorSpan ℝ X)))} = 5} := by
-        refine (Nat.card_congr (Equiv.ofBijective (fun q ↦ ⟨K q.1, hrank q.1, (hPr q.1).2 q.2⟩)
+        refine (Nat.card_congr (Equiv.ofBijective (fun q ↦ ⟨K q.val, hrank q.val,
+            (hPr q.val).2 q.property⟩)
           ⟨fun q q' h ↦ Subtype.ext (hinj (congrArg Subtype.val h)), fun L ↦ ?_⟩)).symm
-        obtain ⟨q, hq⟩ := hsurj L.1 L.2.1
-        exact ⟨⟨q, (hPr q).1 (hq ▸ L.2.2)⟩, Subtype.ext hq⟩
+        obtain ⟨q, hq⟩ := hsurj L.val L.property.1
+        exact ⟨⟨q, (hPr q).1 (hq ▸ L.property.2)⟩, Subtype.ext hq⟩
     _ = Nat.card {u : Option (Fin 4 ⊕ Fin (1 + 1)) //
           Nat.card {k : Option (Bool × Fin 4) // stackedPrismInc 1 u k} = 6 ∧
           Nat.card {u' // tableAdj u u'} = 5} := by

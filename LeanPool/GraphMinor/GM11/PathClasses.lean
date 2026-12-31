@@ -141,7 +141,7 @@ theorem IsSimplyConnectedSet.flat {A : Set T} (hA : IsSimplyConnectedSet A) : Fl
   intro a b p q hp hq
   have ha : a ∈ A := by simpa using hp 0
   have hb : b ∈ A := by simpa using hp 1
-  let f : C(A, T) := ⟨Subtype.val, continuous_subtype_val⟩
+  let f : C(A, T) := ⟨Subtype.val, continuous_subtypeVal⟩
   let p' : Path (⟨a, ha⟩ : A) ⟨b, hb⟩ :=
     ⟨⟨fun u => ⟨p u, hp u⟩, by fun_prop⟩, by simp, by simp⟩
   let q' : Path (⟨a, ha⟩ : A) ⟨b, hb⟩ :=
@@ -186,11 +186,11 @@ theorem cl_induction {𝒞 : Set (Set T)} (h𝒞 : ∀ O ∈ 𝒞, IsOpen O) {a 
       Q d (f.trans (Cl.mk r))) : Q b (Cl.mk γ) := by
   rcases γ with ⟨f, rfl, rfl⟩
   let γ : Path (f 0) (f 1) := ⟨f, rfl, rfl⟩
-  have hcover : (univ : Set I) ⊆ ⋃ O : {O // O ∈ 𝒞}, (γ ⁻¹' O.1) := fun u _ => by
+  have hcover : (univ : Set I) ⊆ ⋃ O : {O // O ∈ 𝒞}, (γ ⁻¹' O.val) := fun u _ => by
     obtain ⟨O, h₁, h₂⟩ := hcov u
     exact mem_iUnion.mpr ⟨⟨O, h₁⟩, h₂⟩
   obtain ⟨t, ht0, htmono, ⟨n₀, hn₀⟩, htO⟩ := exists_monotone_Icc_subset_open_cover_unitInterval
-    (fun O : {O // O ∈ 𝒞} => (h𝒞 O.1 O.2).preimage γ.continuous) hcover
+    (fun O : {O // O ∈ 𝒞} => (h𝒞 O.val O.property).preimage γ.continuous) hcover
   have key : ∀ n, Q (γ (t n)) (Cl.mk (γ.subpath 0 (t n))) := by
     intro n
     induction n with
@@ -200,7 +200,7 @@ theorem cl_induction {𝒞 : Set (Set T)} (h𝒞 : ∀ O ∈ 𝒞, IsOpen O) {a 
     | succ n ih =>
       obtain ⟨O, hsub⟩ := htO n
       have hle : t n ≤ t (n + 1) := htmono (Nat.le_succ n)
-      have hpiece : ∀ u, (γ.subpath (t n) (t (n + 1))) u ∈ O.1 := by
+      have hpiece : ∀ u, (γ.subpath (t n) (t (n + 1))) u ∈ O.val := by
         intro u
         have : (γ.subpath (t n) (t (n + 1))) u ∈ γ '' uIcc (t n) (t (n + 1)) := by
           rw [← Path.range_subpath]
@@ -209,7 +209,7 @@ theorem cl_induction {𝒞 : Set (Set T)} (h𝒞 : ∀ O ∈ 𝒞, IsOpen O) {a 
         rw [uIcc_of_le hle] at hv
         rw [← hv']
         exact hsub hv
-      have h := step _ _ _ _ O.1 O.2 hpiece ih
+      have h := step _ _ _ _ O.val O.property hpiece ih
       have e : (Cl.mk (γ.subpath 0 (t n))).trans (Cl.mk (γ.subpath (t n) (t (n + 1)))) =
           Cl.mk (γ.subpath 0 (t (n + 1))) := by
         rw [← Path.Homotopic.Quotient.mk_trans]

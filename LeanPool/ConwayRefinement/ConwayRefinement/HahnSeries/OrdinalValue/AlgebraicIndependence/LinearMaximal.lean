@@ -147,7 +147,7 @@ theorem degreeOf_eq_one_of_forall_termDegree_lt [CharZero K] {F : MvPolynomial �
   obtain ⟨ε, hε, h2⟩ := σ.exists_forall_componentsGE_pol_translatedTruncation_aeval_pderiv_mem hx
     hinj hσ hF hvars hα₁ hα₁α hε₁ hG hwin B₀ hτα''
   have hempty : IsEmpty {j : ι // j ∈ F.vars ∧ wt B₀ < wt j} :=
-    ⟨fun j ↦ absurd j.2.2 (not_lt.mpr (hmax j.1 j.2.1))⟩
+    ⟨fun j ↦ absurd j.property.2 (not_lt.mpr (hmax j.val j.property.1))⟩
   have hzero : ∀ γ : ℝ, -ε < γ → γ < 0 → componentsGE wt τ (σ.pol hx α
       (translatedTruncation ((aeval σ.lift Θ : Series K) : K⟦ℝ⟧) γ)) = 0 := by
     intro γ hγε hγ0

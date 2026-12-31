@@ -76,7 +76,7 @@ end TangleDatum
 omit [T2Space S] in
 /-- A border edge lies along its side in the direction of the side. -/
 theorem exists_march_of_side {P : ColouredPainting χ} {s e : Set S} (hs : s ∈ χ.Φ.sides) {u w : S}
-  (hγ : χ.Φ.γ s = [u, w]) (σ : 𝕀 ≃ₜ closure s) (h0 : (σ 0).1 = u) (h1 : (σ 1).1 = w)
+  (hγ : χ.Φ.γ s = [u, w]) (σ : 𝕀 ≃ₜ closure s) (h0 : (σ 0).val = u) (h1 : (σ 1).val = w)
     (he : e ∈ P.Γ.E) (hes : e ⊆ s)
     (hbd : s ⊆ bd S) : ∃ a a', P.Γ.γ e = [a, a'] ∧ lineCoord σ a < lineCoord σ a' := by
   have hb : Painting.IsBorder e := by
@@ -100,7 +100,7 @@ omit [T2Space S] in
 theorem lineCoord_le_of_borders {Γ : Painting S} {s c : Set S} {m : ℕ} {f : Fin m
   → Set S} {u₀ u₁ : S} (h : TangleDatum.BordersInOrder χ Γ s c f u₀ u₁) (hs : s ∈ χ.Φ.sides)
     (hc : IsClosed c) (hsc : s ⊆ c) {u w : S}
-    (hγ : χ.Φ.γ s = [u, w]) (σ : 𝕀 ≃ₜ closure s) (h0 : (σ 0).1 = u) (h1 : (σ 1).1
+    (hγ : χ.Φ.γ s = [u, w]) (σ : 𝕀 ≃ₜ closure s) (h0 : (σ 0).val = u) (h1 : (σ 1).val
       = w) {i j : Fin m} (hij : i < j) {x y : S} (hx : x ∈ closure (f i)) (hy : y ∈ closure
         (f j)) : lineCoord σ x ≤ lineCoord σ y := by
   obtain ⟨h₁, h₂, -, h₄, h₅⟩ := h
@@ -150,8 +150,8 @@ with the
 direction of each edge. On a short side the end and its vertex are the same point. -/
 theorem IsMatchSetting.lineCoord_endVertex_le (hM : D.IsMatchSetting P₀ n b)
   (hS : IsSurface S) {s : Set S} (hs : s ∈ χ.Φ.sides) {u w : S} (hγ : χ.Φ.γ s = [u, w])
-    (σ : 𝕀 ≃ₜ closure s) (h0 : (σ 0).1 = u)
-    (h1 : (σ 1).1 = w) {Θ : Set S} (hΘ : Θ ∈ cuffs S) (hsΘ : s ⊆ Θ) {e e' : Set S}
+    (σ : 𝕀 ≃ₜ closure s) (h0 : (σ 0).val = u)
+    (h1 : (σ 1).val = w) {Θ : Set S} (hΘ : Θ ∈ cuffs S) (hsΘ : s ⊆ Θ) {e e' : Set S}
       (he : e ∈ P₀.Γ.E) (he' : e' ∈ P₀.Γ.E) (hes : e ⊆ s) (hes' : e' ⊆ s) (hbs : b e ⊆ s)
         (hbs' : b e' ⊆ s)
     (hsh : s ∉ χ.Φ.longSides → b e = s) (hsh' : s ∉ χ.Φ.longSides → b e' = s) {y y' : S}

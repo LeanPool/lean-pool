@@ -370,7 +370,7 @@ theorem isIrreducibleMap_of_hasSpectralProperties
             rw [hE_eq]
             rfl
       _ = ((↑r : ℂ)⁻¹ • similarityMap (D := D) S⁻¹ E) X := by
-            simp [similarityMap, hS_inv_inv, hS_inv_herm, Matrix.mul_assoc]
+            simp [similarityMap_apply,hS_inv_inv, hS_inv_herm, Matrix.mul_assoc]
   set E' : Matrix (Fin D) (Fin D) ℂ →ₗ[ℂ] Matrix (Fin D) (Fin D) ℂ :=
     (↑r : ℂ)⁻¹ • similarityMap (D := D) S⁻¹ E with hE'_def
   have hE'_channel : IsChannel E' := by
@@ -386,7 +386,7 @@ theorem isIrreducibleMap_of_hasSpectralProperties
     calc
       E' (S * ρ * S)
           = (↑r : ℂ)⁻¹ • (S * E (((S⁻¹ * S) * ρ) * (S * S⁻¹)) * S) := by
-              simp [hE'_def, similarityMap, hS_inv_inv, hS_inv_herm, Matrix.mul_assoc]
+              simp [hE'_def, similarityMap_apply,hS_inv_inv, hS_inv_herm, Matrix.mul_assoc]
       _ = (↑r : ℂ)⁻¹ • (S * E ρ * S) := by
             rw [hS_inv_mul, one_mul, hS_mul_inv, mul_one]
       _ = (↑r : ℂ)⁻¹ • (S * ((↑r : ℂ) • ρ) * S) := by rw [hρ_eig]
@@ -403,7 +403,7 @@ theorem isIrreducibleMap_of_hasSpectralProperties
       calc
         S⁻¹ * E' τ * S⁻¹
             = S⁻¹ * (((↑r : ℂ)⁻¹) • (S * E (S⁻¹ * τ * S⁻¹) * S)) * S⁻¹ := by
-                simp [hE'_def, similarityMap, hS_inv_inv, hS_inv_herm, Matrix.mul_assoc]
+                simp [hE'_def, similarityMap_apply,hS_inv_inv, hS_inv_herm, Matrix.mul_assoc]
         _ = (↑r : ℂ)⁻¹ • ((S⁻¹ * S) * E (S⁻¹ * τ * S⁻¹) * (S * S⁻¹)) := by
               simp [Matrix.mul_assoc]
         _ = (↑r : ℂ)⁻¹ • E (S⁻¹ * τ * S⁻¹) := by
@@ -435,10 +435,10 @@ theorem isIrreducibleMap_of_hasSpectralProperties
     calc
       similarityMap (D := D) S E' X
           = S⁻¹ * E' (S * X * S) * S⁻¹ := by
-              simp [similarityMap, hS_herm]
+              simp [similarityMap_apply,hS_herm]
       _ = S⁻¹ * (((↑r : ℂ)⁻¹) • (S * E (S⁻¹ * (S * X * S) * S⁻¹) * S)) * S⁻¹ := by
             rw [hE'_def]
-            simp [similarityMap, hS_inv_inv, hS_inv_herm, Matrix.mul_assoc]
+            simp [similarityMap_apply,hS_inv_inv, hS_inv_herm, Matrix.mul_assoc]
       _ = S⁻¹ * (((↑r : ℂ)⁻¹) • (S * E X * S)) * S⁻¹ := by rw [hinner]
       _ = (↑r : ℂ)⁻¹ • E X := by
             calc

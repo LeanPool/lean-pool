@@ -199,7 +199,7 @@ theorem card_affinePlaneCurveZeros_eq_card_of_degreeOf_zero
       Polynomial.roots_degree_eq_one hqdegree]
     simp [r]
   let e : {z // z ∈ BGS.External.affinePlaneCurveZeros K f} ≃ K :=
-    { toFun := fun z => z.1.1
+    { toFun := fun z => z.val.1
       invFun := fun x => ⟨(x, r), by
         rw [BGS.External.mem_affinePlaneCurveZeros_iff,
           eval_eq_secondPolynomialOfFirstDegreeZero hdegree]
@@ -209,9 +209,9 @@ theorem card_affinePlaneCurveZeros_eq_card_of_degreeOf_zero
         apply Subtype.ext
         apply Prod.ext
         · rfl
-        · have hz := BGS.External.mem_affinePlaneCurveZeros_iff.mp z.2
+        · have hz := BGS.External.mem_affinePlaneCurveZeros_iff.mp z.property
           rw [eval_eq_secondPolynomialOfFirstDegreeZero hdegree] at hz
-          exact ((hzero z.1.2).1 hz).symm
+          exact ((hzero z.val.2).1 hz).symm
       right_inv := by intro x; rfl }
   calc
     (BGS.External.affinePlaneCurveZeros K f).card =

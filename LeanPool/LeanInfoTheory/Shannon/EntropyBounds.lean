@@ -136,16 +136,16 @@ theorem entropy_le_log_card {alpha : Type u} [Fintype alpha] [Nonempty alpha]
 private def supportPMF {alpha : Type u} [Fintype alpha]
     (p : PMF alpha) : PMF p.supportFinset := by
   classical
-  apply PMF.ofFintype (fun a : p.supportFinset => p a.1)
+  apply PMF.ofFintype (fun a : p.supportFinset => p a.val)
   have hsupportSum :
-      (∑ a : p.supportFinset, p a.1) =
+      (∑ a : p.supportFinset, p a.val) =
         ∑ a ∈ p.supportFinset, p a := by
     rw [Finset.univ_eq_attach]
     exact Finset.sum_attach p.supportFinset (fun a => p a)
   have hsum_all : (∑ a : alpha, p a) = 1 := by
     simpa using p.tsum_coe
   calc
-    (∑ a : p.supportFinset, p a.1) =
+    (∑ a : p.supportFinset, p a.val) =
         ∑ a ∈ p.supportFinset, p a := hsupportSum
     _ = ∑ a : alpha, p a := by
       apply Finset.sum_subset
@@ -163,7 +163,7 @@ private theorem entropy_supportPMF {alpha : Type u} [Fintype alpha]
   classical
   rw [entropy_eq_sum, entropy_eq_sum]
   have hsupportSum :
-      (∑ a : p.supportFinset, Real.negMulLog (p a.1).toReal) =
+      (∑ a : p.supportFinset, Real.negMulLog (p a.val).toReal) =
       ∑ a ∈ p.supportFinset, Real.negMulLog (p a).toReal := by
     rw [Finset.univ_eq_attach]
     exact
@@ -172,7 +172,7 @@ private theorem entropy_supportPMF {alpha : Type u} [Fintype alpha]
   calc
     (∑ a : p.supportFinset,
         Real.negMulLog (supportPMF p a).toReal) =
-        ∑ a : p.supportFinset, Real.negMulLog (p a.1).toReal := by
+        ∑ a : p.supportFinset, Real.negMulLog (p a.val).toReal := by
       rfl
     _ = ∑ a ∈ p.supportFinset,
           Real.negMulLog (p a).toReal := hsupportSum

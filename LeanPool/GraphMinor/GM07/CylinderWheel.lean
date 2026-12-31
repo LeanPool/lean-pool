@@ -48,12 +48,12 @@ theorem exists_wheel {D : Set T} (hD : IsClosedDisc D) {A : Set T} (hAD : A ⊆ 
   have hgh : ∀ x ∈ A, g (h x) = x := fun x hx => c.gh (hxD x hx)
   let ray : T → I → ℂ := fun x t => ((1 - (t : ℝ) / 2 : ℝ) : ℂ) * h x
   have hnorm : ∀ x ∈ A, ∀ t : I, ‖ray x t‖ = 1 - (t : ℝ) / 2 := fun x hx t => by
-    have h1 : (0 : ℝ) ≤ 1 - (t : ℝ) / 2 := by linarith [t.2.2]
+    have h1 : (0 : ℝ) ≤ 1 - (t : ℝ) / 2 := by linarith [t.property.2]
     simp only [ray, norm_mul, hunit x hx, mul_one, Complex.norm_real, Real.norm_eq_abs,
       abs_of_nonneg h1]
   have hball : ∀ x ∈ A, ∀ t, ray x t ∈ closedBall (0 : ℂ) 1 := fun x hx t => by
     simp only [mem_closedBall, dist_zero_right, hnorm x hx]
-    linarith [t.2.1]
+    linarith [t.property.1]
   have hcont : ∀ x, Continuous (ray x) := fun x => by
     simp only [ray]
     fun_prop
@@ -65,7 +65,7 @@ theorem exists_wheel {D : Set T} (hD : IsClosedDisc D) {A : Set T} (hAD : A ⊆ 
     have htt : t = t' := Subtype.ext (by linarith)
     subst htt
     have h3 : ((1 - (t : ℝ) / 2 : ℝ) : ℂ) ≠ 0 := by
-      have : (1 - (t : ℝ) / 2 : ℝ) ≠ 0 := by linarith [t.2.2]
+      have : (1 - (t : ℝ) / 2 : ℝ) ≠ 0 := by linarith [t.property.2]
       exact_mod_cast this
     have h4 : h x = h y := mul_left_cancel₀ h3 h1
     refine ⟨?_, rfl⟩
@@ -123,7 +123,7 @@ theorem exists_wheel {D : Set T} (hD : IsClosedDisc D) {A : Set T} (hAD : A ⊆ 
       rw [hnorm x hx] at h2
       have h3 : t = 1 := Subtype.ext (by
         have : (1 : ℝ) ≤ (t : ℝ) := by linarith
-        have h4 : (t : ℝ) ≤ 1 := t.2.2
+        have h4 : (t : ℝ) ≤ 1 := t.property.2
         simpa using le_antisymm h4 this)
       rw [h3]
       rfl

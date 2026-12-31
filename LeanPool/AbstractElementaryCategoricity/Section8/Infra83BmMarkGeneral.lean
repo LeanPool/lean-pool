@@ -58,7 +58,7 @@ theorem infra_83_bm_mark_general {K : AbstractElementaryClass.{u}} {S : SystemSh
   rw [h2]
   change E.occ _ = @Language.Structure.funMap SL.L _ B.str 0 (SL.markC (e k)) _
   rw [show (fun i : Fin 0 => (Fin.elim0 i : SL.L.Term ({a // a ∈ s} × Fin SL.r)).realize
-      (fun p => B.base (B.φ p.1.1) p.2)) = ![] from funext fun i => i.elim0, E.markC (e k)]
+      (fun p => B.base (B.φ p.1.val) p.2)) = ![] from funext fun i => i.elim0, E.markC (e k)]
   rfl
 
 end

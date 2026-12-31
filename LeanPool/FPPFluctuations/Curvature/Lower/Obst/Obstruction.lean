@@ -291,11 +291,10 @@ private theorem obst_four_failure_masses :
   congr 1
   norm_num
 
-/-- The obstruction for both schedules (pl:1661–1679), conditional on the pinned small-ball
-estimate, common endpoints with confinement, and the two-chord first moment bound. -/
-theorem obstruction_of_contactBound_of_inputs
-    (h_pin_small_of_contactBound :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+/-- The statement assumed as `h_pin_small_of_contactBound` in
+`obstruction_of_contactBound_of_inputs`. -/
+private abbrev PinSmallOfContactBoundInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
         (c₀ C₀ κ : ℝ) (_hc₀ : 0 < c₀) (_hC₀ : 0 < C₀) (_hκ : 0 < κ),
@@ -305,23 +304,26 @@ theorem obstruction_of_contactBound_of_inputs
         ∃ c : ℝ, 0 < c ∧ ∃ H₀ ε : ℝ, 0 < H₀ ∧ 0 < ε ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
         ∀ (l : ℝ) (a₀ : ℤ) (p b₀ H : ℝ),
           (n : ℝ) ^ c₀ ≤ l → l ≤ C₀ * n → |(a₀ : ℝ)| ≤ C₀ * n →
-          |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+          |p| ≤ μ.val (pt2 0 1) - 2 * κ →
           (∀ y : ℝ, |y - a₀| ≤ 3 * l →
             |deriv (slopeCost μ) (y / n) - p| ≤ (Real.log n ^ 40)⁻¹) →
           H₀ ≤ H → H ≤ ε * l →
           (∀ i a : ℤ, |(i : ℝ)| ≤ l → |(a : ℝ) - a₀| ≤ l →
             (19 / 20 : ℝ≥0∞) ≤ P {ω | pinCost n p b₀ i a ω ∈
               Set.Icc (((-(H / 4)) : ℝ) : EReal) ((H / 4 : ℝ) : EReal)}) →
-          c * l / (planarMovement movementParameter n : ℝ) ≤ H ^ 2)
-    (h_common_endpoint_of_useful :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+          c * l / (planarMovement movementParameter n : ℝ) ≤ H ^ 2
+
+/-- The statement assumed as `h_common_endpoint_of_useful` in
+`obstruction_of_contactBound_of_inputs`. -/
+private abbrev CommonEndpointOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
         (c₀ C₀ κ : ℝ) (_hc₀ : 0 < c₀) (_hC₀ : 0 < C₀) (_hκ : 0 < κ),
         ∀ θ : ℝ, 0 < θ → ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
         ∀ (l : ℝ) (a₀ : ℤ) (p b₀ : ℝ),
           (n : ℝ) ^ c₀ ≤ l → l ≤ C₀ * n → |(a₀ : ℝ)| ≤ C₀ * n →
-          |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+          |p| ≤ μ.val (pt2 0 1) - 2 * κ →
           (∀ y : ℝ, |y - a₀| ≤ 3 * l →
             |deriv (slopeCost μ) (y / n) - p| ≤ (Real.log n ^ 40)⁻¹) →
           ∀ i j a : ℤ, -l ≤ i → i < j → j ≤ l → |(a : ℝ) - a₀| ≤ l →
@@ -334,34 +336,118 @@ theorem obstruction_of_contactBound_of_inputs
                   pinCost n p b₀ j a ω + 1} ≤ ENNReal.ofReal θ ∧
             P {ω | ∃ y : ℤ, (⌈Real.log n ^ 16⌉₊ : ℝ) < |(y : ℝ) - a| ∧
                 (stripTime 0 n ω (vtx 0 i) (vtx n y) : EReal) + ↑(price i y) =
-                  pinCost n p b₀ i a ω} ≤ ENNReal.ofReal θ)
-    (h_integral_abs_stripTime_sub_tangent_le :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+                  pinCost n p b₀ i a ω} ≤ ENNReal.ofReal θ
+
+/-- The statement assumed as `h_integral_abs_stripTime_sub_tangent_le` in
+`obstruction_of_contactBound_of_inputs`. -/
+private abbrev IntegralAbsStripTimeSubTangentLeInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
         (c₀ C₀ κ T : ℝ) (_hc₀ : 0 < c₀) (_hC₀ : 0 < C₀) (_hκ : 0 < κ) (_hT : 0 < T),
         ∃ C : ℝ, 0 < C ∧ ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n → ∀ t w : ℝ,
         |t| ≤ T → (n : ℝ) ^ c₀ ≤ w → w ≤ C₀ * n →
-        |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - 2 * κ →
+        |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - 2 * κ →
         |deriv (slopeCost μ) (t - w / (2 * n)) - deriv (slopeCost μ) t| ≤ (Real.log n ^ 40)⁻¹ →
         |deriv (slopeCost μ) (t + w / (2 * n)) - deriv (slopeCost μ) t| ≤ (Real.log n ^ 40)⁻¹ →
         ∀ i a : ℤ, |(i : ℝ)| ≤ w / 8 → |(a : ℝ) - n * t| ≤ w / 8 →
           let X := fun ω : Config 1 => (stripTime 0 n ω (vtx 0 i) (vtx n a)).toReal -
             (n * slopeCost μ t + deriv (slopeCost μ) t * ((a : ℝ) - i - n * t))
-          Integrable X P ∧ (∫ ω, |X ω| ∂P) ≤ C * powErrorScale μ n t w)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (c₀ C₀ κ T : ℝ) (hc₀ : 0 < c₀) (hC₀ : 0 < C₀) (hκ : 0 < κ) (hT : 0 < T) :
+          Integrable X P ∧ (∫ ω, |X ω| ∂P) ≤ C * powErrorScale μ n t w
+
+/-- The conclusion of `obstruction_of_contactBound_of_inputs`. -/
+private abbrev ObstructionOfContactBoundOfInputsConclusion (P : Measure (Config 1))
+    (μ : PtNorm 1) (c₀ C₀ κ T : ℝ) : Prop :=
     ∃ m₀ : ℕ, 1 ≤ m₀ ∧ ∀ (a : ℝ) (movementParameter : Option ℕ),
       (match movementParameter with | none => 0 < a | some m => a = 200 ∧ m₀ ≤ m) →
       ContactBound P μ a →
       ∃ c : ℝ, 0 < c ∧ ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n → ∀ t w : ℝ,
         |t| ≤ T → (n : ℝ) ^ c₀ ≤ w → w ≤ C₀ * n →
-        |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - 2 * κ →
+        |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - 2 * κ →
         |deriv (slopeCost μ) (t - w / (2 * n)) - deriv (slopeCost μ) t| ≤ (Real.log n ^ 40)⁻¹ →
         |deriv (slopeCost μ) (t + w / (2 * n)) - deriv (slopeCost μ) t| ≤ (Real.log n ^ 40)⁻¹ →
-        c * w / (planarMovement movementParameter n : ℝ) ≤ powErrorScale μ n t w ^ 2 := by
+        c * w / (planarMovement movementParameter n : ℝ) ≤ powErrorScale μ n t w ^ 2
+
+private theorem obstruction_of_contactBound_of_inputs_core_part1 (μ : PtNorm (1 : ℕ)) (κ : ℝ)
+    (hκ : (0 : ℝ) < κ) (Nsame : ℕ) (C : ℝ) (hC : (0 : ℝ) < C) (Ntwo : ℕ) (A : ℝ)
+    (hA : (0 : ℝ) < A) (d : ℝ) (_hd₀ : (0 : ℝ) < d) :
+    let K : ℝ := (800 : ℝ) * C + (8 : ℝ)
+    let D : ℝ := A + ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 : ℝ))
+    let L : ℕ → ℕ := fun (n : ℕ) ↦ ⌈Real.log (↑n : ℝ) ^ (16 : ℕ)⌉₊
+    ∀ (Npin : ℕ) (N : ℕ),
+    let n₀ : ℕ := max (2 : ℕ) (max N (max Npin (max Nsame Ntwo)))
+    ∀ (n : ℕ) (_hn : n₀ ≤ n) (t : ℝ) (w : ℝ)
+      (_hp : |deriv (slopeCost μ) t| ≤ ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 :
+          ℝ) (1 : ℝ)) - (2 : ℝ) * κ) (_hn₂ : (2 : ℕ) ≤ n)
+      (_hpoly : D * (↑((fun (n : ℕ) ↦ ⌈Real.log (↑n : ℝ) ^ (16 : ℕ)⌉₊) n) : ℝ) ≤ d * (↑n : ℝ) ^ (1
+          / 10 : ℝ)) (_hnlog : (1 : ℝ) ≤ (Real.log ∘ Nat.cast) n),
+    let Q : ℝ := powErrorScale μ n t w
+    ∀ (_hQ : d * (↑n : ℝ) ^ (1 / 10 : ℝ) ≤ Q) (_hQpos : (0 : ℝ) < Q),
+    let H : ℝ := K * Q
+    let p : ℝ := deriv (slopeCost μ) t
+    let b : ℝ := (↑n : ℝ) * (slopeCost μ t - p * t)
+    ∀ (i : ℤ) (j : ℤ),
+    let X : Config (1 : ℕ) → ℝ := fun (ω : Config (1 : ℕ)) ↦ (stripTime (0 : ℤ) (↑n : ℤ) ω (vtx (0
+        : ℤ) i) (vtx (↑n : ℤ) j)).toReal - ((↑n : ℝ) * slopeCost μ t + p * ((↑j : ℝ) - (↑i : ℝ) -
+        (↑n : ℝ) * t))
+    let price : ℤ → ℤ → ℝ := fun (k y : ℤ) ↦ -(p * ((↑y : ℝ) - (↑k : ℝ))) + (Real.log (↑n : ℝ) ^
+        (3 : ℕ))⁻¹ * |(↑y : ℝ) - (↑j : ℝ)| - b
+    let B₁ : Set (Config (1 : ℕ)) := {ω : Config (1 : ℕ) | ¬∃ (y : ℤ), (↑(stripTime (0 : ℤ) (↑n :
+        ℤ) ω (vtx (0 : ℤ) i) (vtx (↑n : ℤ) y)) : EReal) + (↑(price i y) : EReal) = pinCost n p b i
+        j ω ∧ (↑(stripTime (0 : ℤ) (↑n : ℤ) ω (vtx (0 : ℤ) (i + (1 : ℤ))) (vtx (↑n : ℤ) y)) :
+        EReal) + (↑(price (i + (1 : ℤ)) y) : EReal) ≤ pinCost n p b (i + (1 : ℤ)) j ω + (1 :
+        EReal)}
+    let B₂ : Set (Config (1 : ℕ)) := {ω : Config (1 : ℕ) | ∃ (y : ℤ), (↑(L n) : ℝ) < |(↑y : ℝ) -
+        (↑j : ℝ)| ∧ (↑(stripTime (0 : ℤ) (↑n : ℤ) ω (vtx (0 : ℤ) i) (vtx (↑n : ℤ) y)) : EReal) +
+        (↑(price i y) : EReal) = pinCost n p b i j ω}
+    let B₃ : Set (Config (1 : ℕ)) := {ω : Config (1 : ℕ) | ∃ (y : ℤ), |(↑y : ℝ) - (↑j : ℝ)| ≤ (↑(L
+        n) : ℝ) ∧ ENNReal.ofReal (A * (↑(L n) : ℝ)) < stripTime (0 : ℤ) (↑n : ℤ) ω (vtx (↑n : ℤ)
+        j) (vtx (↑n : ℤ) y)}
+    let B₄ : Set (Config (1 : ℕ)) := {ω : Config (1 : ℕ) | H / (8 : ℝ) < |X ω|}
+    ∀ (ω : Config (1 : ℕ))
+      (_hω : ω ∈ {ω : Config (1 : ℕ) | pinCost n p b i j ω ∈ Icc (↑(-(H / (4 : ℝ))) : EReal) (↑(H
+          / (4 : ℝ)) : EReal)}ᶜ),
+    ω ∈ B₁ ∪ B₂ ∪ (B₃ ∪ B₄) := by
+  intro K D L Npin N n₀ n hn t w hp hn₂ hpoly hnlog Q hQ hQpos H p b i j X price B₁ B₂ B₃ B₄ ω hω
+  by_contra hb
+  have hn₁ : ω ∉ B₁ := fun he => hb (Or.inl (Or.inl he))
+  have hnfar : ω ∉ B₂ := fun he => hb (Or.inl (Or.inr he))
+  have hn₃ : ω ∉ B₃ := fun he => hb (Or.inr (Or.inl he))
+  have hn₄ : ω ∉ B₄ := fun he => hb (Or.inr (Or.inr he))
+  obtain ⟨y, hy, _⟩ := not_not.mp (show ¬ ¬ ∃ y : ℤ,
+    (stripTime 0 n ω (vtx 0 i) (vtx n y) : EReal) + ↑(price i y) = pinCost n p b i j ω ∧
+    (stripTime 0 n ω (vtx 0 (i + 1)) (vtx n y) : EReal) + ↑(price (i + 1) y) ≤
+      pinCost n p b (i + 1) j ω + 1 from hn₁)
+  have hdist : |(y : ℝ) - j| ≤ L n := le_of_not_gt fun h => hnfar ⟨y, h, hy⟩
+  have hback : stripTime 0 n ω (vtx n j) (vtx n y) ≤ ENNReal.ofReal (A * L n) :=
+    le_of_not_gt fun h => hn₃ ⟨y, hdist, h⟩
+  have hx : |X ω| ≤ H / 8 := le_of_not_gt (show ¬ H / 8 < |X ω| from hn₄)
+  have heq : n * slopeCost μ t + p * ((j : ℝ) - i - n * t) = b + p * ((j : ℝ) - i) := by
+    dsimp only [b]
+    ring
+  dsimp only [X] at hx
+  rw [heq] at hx
+  apply hω
+  apply obst_pin_in_interval hn₂ ω p b i j y (Nat.cast_nonneg _) hA.le (inv_nonneg.mpr
+  (pow_nonneg (zero_le_one.trans hnlog) _)) hy hdist hback hx
+  have hp' : |p| ≤ μ.val (pt2 0 1) := by linarith only [hp, hκ]
+  calc
+    (A + |p|) * (L n : ℝ) ≤ D * (L n : ℝ) :=
+      mul_le_mul_of_nonneg_right (add_le_add_right hp' A) (Nat.cast_nonneg _)
+    _ ≤ Q := hpoly.trans hQ
+    _ ≤ H / 8 := by dsimp [H, K]; nlinarith only [mul_nonneg hC.le hQpos.le]
+
+/-- The proof of `obstruction_of_contactBound_of_inputs`, stated with names for its long
+hypotheses and its conclusion. -/
+private theorem obstruction_of_contactBound_of_inputs_core
+    (h_pin_small_of_contactBound : PinSmallOfContactBoundInput)
+    (h_common_endpoint_of_useful : CommonEndpointOfUsefulInput)
+    (h_integral_abs_stripTime_sub_tangent_le : IntegralAbsStripTimeSubTangentLeInput)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1))
+    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (c₀ C₀ κ T : ℝ) (hc₀ : 0 < c₀) (hC₀ : 0 < C₀) (hκ : 0 < κ) (hT : 0 < T) :
+    ObstructionOfContactBoundOfInputsConclusion P μ c₀ C₀ κ T := by
+  unfold ObstructionOfContactBoundOfInputsConclusion
   obtain ⟨_, _, hd, _⟩ :=
     secondDiff_le_rpow_and_isC1HolderOnCircle F hU P hP μ hμ (1 / 4) (by norm_num) (by norm_num)
   have hmono : Monotone (deriv (slopeCost μ)) :=
@@ -380,7 +466,7 @@ theorem obstruction_of_contactBound_of_inputs
   obtain ⟨A, hA, hconn⟩ := obst_connections F hU P hP
   obtain ⟨d, hd₀, hscale⟩ := obst_error_scale_lower μ T C₀
   let K := 800 * C + 8
-  let D := A + μ.1 (pt2 0 1)
+  let D := A + μ.val (pt2 0 1)
   have hK : 0 < K := by dsimp [K]; positivity
   have hD : 0 < D := add_pos_of_pos_of_nonneg hA (apply_nonneg _ _)
   let L (n : ℕ) : ℕ := ⌈Real.log n ^ 16⌉₊
@@ -512,33 +598,8 @@ theorem obstruction_of_contactBound_of_inputs
     refine obst_mass P (obst_pin_measurable n p b i j measurableSet_Icc)
       (B := (B₁ ∪ B₂) ∪ (B₃ ∪ B₄)) ?_ ?_
     · intro ω hω
-      by_contra hb
-      have hn₁ : ω ∉ B₁ := fun he => hb (Or.inl (Or.inl he))
-      have hnfar : ω ∉ B₂ := fun he => hb (Or.inl (Or.inr he))
-      have hn₃ : ω ∉ B₃ := fun he => hb (Or.inr (Or.inl he))
-      have hn₄ : ω ∉ B₄ := fun he => hb (Or.inr (Or.inr he))
-      obtain ⟨y, hy, _⟩ := not_not.mp (show ¬ ¬ ∃ y : ℤ,
-        (stripTime 0 n ω (vtx 0 i) (vtx n y) : EReal) + ↑(price i y) = pinCost n p b i j ω ∧
-        (stripTime 0 n ω (vtx 0 (i + 1)) (vtx n y) : EReal) + ↑(price (i + 1) y) ≤
-          pinCost n p b (i + 1) j ω + 1 from hn₁)
-      have hdist : |(y : ℝ) - j| ≤ L n := le_of_not_gt fun h => hnfar ⟨y, h, hy⟩
-      have hback : stripTime 0 n ω (vtx n j) (vtx n y) ≤ ENNReal.ofReal (A * L n) :=
-        le_of_not_gt fun h => hn₃ ⟨y, hdist, h⟩
-      have hx : |X ω| ≤ H / 8 := le_of_not_gt (show ¬ H / 8 < |X ω| from hn₄)
-      have heq : n * slopeCost μ t + p * ((j : ℝ) - i - n * t) = b + p * ((j : ℝ) - i) := by
-        dsimp only [b]
-        ring
-      dsimp only [X] at hx
-      rw [heq] at hx
-      apply hω
-      apply obst_pin_in_interval hn₂ ω p b i j y (Nat.cast_nonneg _) hA.le (inv_nonneg.mpr
-      (pow_nonneg (zero_le_one.trans hnlog) _)) hy hdist hback hx
-      have hp' : |p| ≤ μ.1 (pt2 0 1) := by linarith only [hp, hκ]
-      calc
-        (A + |p|) * (L n : ℝ) ≤ D * (L n : ℝ) :=
-          mul_le_mul_of_nonneg_right (add_le_add_right hp' A) (Nat.cast_nonneg _)
-        _ ≤ Q := hpoly.trans hQ
-        _ ≤ H / 8 := by dsimp [H, K]; nlinarith only [mul_nonneg hC.le hQpos.le]
+      exact obstruction_of_contactBound_of_inputs_core_part1 μ κ hκ Nsame C hC Ntwo A hA d hd₀
+        Npin N n hn t w hp hn₂ hpoly hnlog hQ hQpos i j ω hω
     · refine (measure_union_le _ _).trans ((add_le_add (measure_union_le _ _) (measure_union_le _
     _)).trans ?_)
       refine (add_le_add (add_le_add hno hfar) (add_le_add (hconn j) hmark)).trans_eq ?_
@@ -557,5 +618,80 @@ theorem obstruction_of_contactBound_of_inputs
     _ ≤ cp * l := mul_le_mul_of_nonneg_right hcc (by dsimp [l]; positivity)
     _ ≤ K ^ 2 * Q ^ 2 * (planarMovement movementParameter n : ℝ) := hsmall'
     _ = _ := mul_assoc _ _ _
+
+/-- The obstruction for both schedules (pl:1661–1679), conditional on the pinned small-ball
+estimate, common endpoints with confinement, and the two-chord first moment bound. -/
+theorem obstruction_of_contactBound_of_inputs
+    (h_pin_small_of_contactBound :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+        (c₀ C₀ κ : ℝ) (_hc₀ : 0 < c₀) (_hC₀ : 0 < C₀) (_hκ : 0 < κ),
+        ∃ m₀ : ℕ, 1 ≤ m₀ ∧ ∀ (a : ℝ) (movementParameter : Option ℕ),
+        (match movementParameter with | none => 0 < a | some m => a = 200 ∧ m₀ ≤ m) →
+        ContactBound P μ a →
+        ∃ c : ℝ, 0 < c ∧ ∃ H₀ ε : ℝ, 0 < H₀ ∧ 0 < ε ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
+        ∀ (l : ℝ) (a₀ : ℤ) (p b₀ H : ℝ),
+          (n : ℝ) ^ c₀ ≤ l → l ≤ C₀ * n → |(a₀ : ℝ)| ≤ C₀ * n →
+          |p| ≤ μ.val (pt2 0 1) - 2 * κ →
+          (∀ y : ℝ, |y - a₀| ≤ 3 * l →
+            |deriv (slopeCost μ) (y / n) - p| ≤ (Real.log n ^ 40)⁻¹) →
+          H₀ ≤ H → H ≤ ε * l →
+          (∀ i a : ℤ, |(i : ℝ)| ≤ l → |(a : ℝ) - a₀| ≤ l →
+            (19 / 20 : ℝ≥0∞) ≤ P {ω | pinCost n p b₀ i a ω ∈
+              Set.Icc (((-(H / 4)) : ℝ) : EReal) ((H / 4 : ℝ) : EReal)}) →
+          c * l / (planarMovement movementParameter n : ℝ) ≤ H ^ 2)
+    (h_common_endpoint_of_useful :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+        (c₀ C₀ κ : ℝ) (_hc₀ : 0 < c₀) (_hC₀ : 0 < C₀) (_hκ : 0 < κ),
+        ∀ θ : ℝ, 0 < θ → ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
+        ∀ (l : ℝ) (a₀ : ℤ) (p b₀ : ℝ),
+          (n : ℝ) ^ c₀ ≤ l → l ≤ C₀ * n → |(a₀ : ℝ)| ≤ C₀ * n →
+          |p| ≤ μ.val (pt2 0 1) - 2 * κ →
+          (∀ y : ℝ, |y - a₀| ≤ 3 * l →
+            |deriv (slopeCost μ) (y / n) - p| ≤ (Real.log n ^ 40)⁻¹) →
+          ∀ i j a : ℤ, -l ≤ i → i < j → j ≤ l → |(a : ℝ) - a₀| ≤ l →
+            let price : ℤ → ℤ → ℝ := fun k y =>
+              -(p * ((y : ℝ) - k)) + (Real.log n ^ 3)⁻¹ * |(y : ℝ) - a| - b₀
+            P {ω | ¬ ∃ y : ℤ,
+                (stripTime 0 n ω (vtx 0 i) (vtx n y) : EReal) + ↑(price i y) =
+                  pinCost n p b₀ i a ω ∧
+                (stripTime 0 n ω (vtx 0 j) (vtx n y) : EReal) + ↑(price j y) ≤
+                  pinCost n p b₀ j a ω + 1} ≤ ENNReal.ofReal θ ∧
+            P {ω | ∃ y : ℤ, (⌈Real.log n ^ 16⌉₊ : ℝ) < |(y : ℝ) - a| ∧
+                (stripTime 0 n ω (vtx 0 i) (vtx n y) : EReal) + ↑(price i y) =
+                  pinCost n p b₀ i a ω} ≤ ENNReal.ofReal θ)
+    (h_integral_abs_stripTime_sub_tangent_le :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+        (c₀ C₀ κ T : ℝ) (_hc₀ : 0 < c₀) (_hC₀ : 0 < C₀) (_hκ : 0 < κ) (_hT : 0 < T),
+        ∃ C : ℝ, 0 < C ∧ ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n → ∀ t w : ℝ,
+        |t| ≤ T → (n : ℝ) ^ c₀ ≤ w → w ≤ C₀ * n →
+        |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - 2 * κ →
+        |deriv (slopeCost μ) (t - w / (2 * n)) - deriv (slopeCost μ) t| ≤ (Real.log n ^ 40)⁻¹ →
+        |deriv (slopeCost μ) (t + w / (2 * n)) - deriv (slopeCost μ) t| ≤ (Real.log n ^ 40)⁻¹ →
+        ∀ i a : ℤ, |(i : ℝ)| ≤ w / 8 → |(a : ℝ) - n * t| ≤ w / 8 →
+          let X := fun ω : Config 1 => (stripTime 0 n ω (vtx 0 i) (vtx n a)).toReal -
+            (n * slopeCost μ t + deriv (slopeCost μ) t * ((a : ℝ) - i - n * t))
+          Integrable X P ∧ (∫ ω, |X ω| ∂P) ≤ C * powErrorScale μ n t w)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (c₀ C₀ κ T : ℝ) (hc₀ : 0 < c₀) (hC₀ : 0 < C₀) (hκ : 0 < κ) (hT : 0 < T) :
+    ∃ m₀ : ℕ, 1 ≤ m₀ ∧ ∀ (a : ℝ) (movementParameter : Option ℕ),
+      (match movementParameter with | none => 0 < a | some m => a = 200 ∧ m₀ ≤ m) →
+      ContactBound P μ a →
+      ∃ c : ℝ, 0 < c ∧ ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n → ∀ t w : ℝ,
+        |t| ≤ T → (n : ℝ) ^ c₀ ≤ w → w ≤ C₀ * n →
+        |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - 2 * κ →
+        |deriv (slopeCost μ) (t - w / (2 * n)) - deriv (slopeCost μ) t| ≤ (Real.log n ^ 40)⁻¹ →
+        |deriv (slopeCost μ) (t + w / (2 * n)) - deriv (slopeCost μ) t| ≤ (Real.log n ^ 40)⁻¹ →
+        c * w / (planarMovement movementParameter n : ℝ) ≤ powErrorScale μ n t w ^ 2 :=
+  obstruction_of_contactBound_of_inputs_core h_pin_small_of_contactBound
+    h_common_endpoint_of_useful h_integral_abs_stripTime_sub_tangent_le F hU P hP μ hμ c₀ C₀ κ T
+    hc₀ hC₀ hκ hT
 
 end FPPCurvature

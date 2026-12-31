@@ -188,16 +188,17 @@ theorem isLineWithEnds_image {X : Type*} [TopologicalSpace X] {Z : Set X} {a b :
   (hl : IsLineWithEnds Z a b) {g : X → T} (hc : ContinuousOn g Z) (hi : InjOn g Z) : IsLineWithEnds
     (g '' Z) (g a) (g b) := by
   obtain ⟨f, h0, h1⟩ := hl
-  let e : unitInterval → T := fun t => g (f t).1
-  have hec : Continuous e := hc.comp_continuous (continuous_subtype_val.comp f.continuous) fun t =>
-    (f t).2
-  have hei : Injective e := fun s t he => f.injective (Subtype.ext (hi (f s).2 (f t).2 he))
+  let e : unitInterval → T := fun t => g (f t).val
+  have hec : Continuous e := hc.comp_continuous (continuous_subtypeVal.comp f.continuous) fun t =>
+    (f t).property
+  have hei : Injective e :=
+      fun s t he => f.injective (Subtype.ext (hi (f s).property (f t).property he))
   have hemb := hec.isClosedEmbedding hei
   have hr : range e = g '' Z := by
     ext y
     constructor
     · rintro ⟨t, rfl⟩
-      exact mem_image_of_mem g (f t).2
+      exact mem_image_of_mem g (f t).property
     · rintro ⟨z, hz, rfl⟩
       exact ⟨f.symm ⟨z, hz⟩, by simp [e]⟩
   refine ⟨hemb.isEmbedding.toHomeomorph.trans (Homeomorph.setCongr hr), ?_, ?_⟩
@@ -787,6 +788,36 @@ private theorem inserted_line_meets_boundary_route_only_at_ends
     · exact ⟨(hq j).line.left_mem, .inl (.inl h3)⟩
     · exact ⟨(hq j).line.right_mem, .inr h4⟩
 
+omit [T2Space T] in
+private theorem insert_aux (s : Set ι) (F : Set (CellRec T ι)) (h : IsCellFamily D E q x t s F)
+    (j : ι) (c₀ : CellRec T ι) (a₁ a₂ b₁ b₂ E₁ E₂ : Set T)
+    (hin' : ∀ {w : T}, w ∈ E₁ → w ∈ E₂ → w ∈ q j)
+    (hc₁ : ∀ c ∈ F, c ≠ c₀ → ∀ w ∈ E₁, w ∈ c.R → ∃ k, (k = c₀.i ∨ k = j) ∧ (k = c.i ∨ k = c.i') ∧ w
+      ∈ q k)
+    (hc₂ : ∀ c ∈ F, c ≠ c₀ → ∀ w ∈ E₂, w ∈ c.R → ∃ k, (k = j ∨ k = c₀.i') ∧ (k = c.i ∨ k = c.i') ∧ w
+      ∈ q k) :
+    let c₁ : CellRec T ι := { R := E₁, a := a₁, b := b₁, i := c₀.i, i' := j }
+    let c₂ : CellRec T ι := { R := E₂, a := a₂, b := b₂, i := j, i' := c₀.i' }
+    ∀ c ∈ Insert.insert c₁ (Insert.insert c₂ (F \ {c₀})), ∀ c' ∈ Insert.insert c₁ (Insert.insert c₂
+      (F \ {c₀})), c ≠ c' → ∀ w ∈ c.R, w ∈ c'.R → ∃ k, (k = c.i ∨ k = c.i') ∧ (k = c'.i ∨ k = c'.i')
+      ∧ w ∈ q k := by
+  classical
+  intro c₁ c₂
+  rintro c (rfl | rfl | hc) c' (rfl | rfl | hc') hne w h3 h4
+  · exact absurd rfl hne
+  · exact ⟨j, .inr rfl, .inl rfl, hin' h3 h4⟩
+  · obtain ⟨k, h5, h6, h7⟩ := hc₁ c' hc'.1 hc'.2 w h3 h4
+    exact ⟨k, h5, h6, h7⟩
+  · exact ⟨j, .inl rfl, .inr rfl, hin' h4 h3⟩
+  · exact absurd rfl hne
+  · obtain ⟨k, h5, h6, h7⟩ := hc₂ c' hc'.1 hc'.2 w h3 h4
+    exact ⟨k, h5, h6, h7⟩
+  · obtain ⟨k, h5, h6, h7⟩ := hc₁ c hc.1 hc.2 w h4 h3
+    exact ⟨k, h6, h5, h7⟩
+  · obtain ⟨k, h5, h6, h7⟩ := hc₂ c hc.1 hc.2 w h4 h3
+    exact ⟨k, h6, h5, h7⟩
+  · exact h.meet c hc.1 c' hc'.1 hne w h3 h4
+
 /-- A further line across the annulus lies in one cell, and it cuts that cell into two. -/
 theorem IsCellFamily.insert (hman : ∀ x : T, IsManifoldPoint x) {s : Set ι} {F : Set (CellRec T ι)}
   (h : IsCellFamily D E q x t s F) (hDE : Disjoint D (discBd E)) (hq : ∀ k, IsCrossLine D E (q k)
@@ -937,20 +968,7 @@ theorem IsCellFamily.insert (hman : ∀ x : T, IsManifoldPoint x) {s : Set ι} {
     · exact hcell₁
     · exact hcell₂
     · exact h.cell c hc.1
-  · rintro c (rfl | rfl | hc) c' (rfl | rfl | hc') hne w h3 h4
-    · exact absurd rfl hne
-    · exact ⟨j, .inr rfl, .inl rfl, hin' h3 h4⟩
-    · obtain ⟨k, h5, h6, h7⟩ := hc₁ c' hc'.1 hc'.2 w h3 h4
-      exact ⟨k, h5, h6, h7⟩
-    · exact ⟨j, .inl rfl, .inr rfl, hin' h4 h3⟩
-    · exact absurd rfl hne
-    · obtain ⟨k, h5, h6, h7⟩ := hc₂ c' hc'.1 hc'.2 w h3 h4
-      exact ⟨k, h5, h6, h7⟩
-    · obtain ⟨k, h5, h6, h7⟩ := hc₁ c hc.1 hc.2 w h4 h3
-      exact ⟨k, h6, h5, h7⟩
-    · obtain ⟨k, h5, h6, h7⟩ := hc₂ c hc.1 hc.2 w h4 h3
-      exact ⟨k, h6, h5, h7⟩
-    · exact h.meet c hc.1 c' hc'.1 hne w h3 h4
+  · exact insert_aux s F h j c₀ a₁ a₂ b₁ b₂ E₁ E₂ hin' hc₁ hc₂
   · intro w hw
     rcases h.cover w hw with h3 | ⟨c, hc, h3⟩
     · exact .inl h3

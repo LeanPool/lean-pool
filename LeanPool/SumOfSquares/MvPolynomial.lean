@@ -15,16 +15,16 @@ public import LeanPool.SumOfSquares.SumsOfSquares
 public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Algebra.MvPolynomial.Monad
 public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.Data.Fintype.Option
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
 public import TauCeti.Algebra.MvPolynomial.Degrees
-public import TauCeti.Algebra.MvPolynomial.Monad
 public import TauCeti.Algebra.MvPolynomial.PDeriv
 public import TauCeti.Data.Finsupp.Multiset
-public import TauCeti.RingTheory.MvPolynomial.Homogeneous
+public import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 
 /-!
 # Multivariate polynomials
@@ -164,13 +164,14 @@ theorem exists_add_eq_of_degree_le_add {m n : ℕ} {β : σ →₀ ℕ} (hβ : �
 /-- The exponent `∑_{j ∈ S} eⱼ` of `∏_{j ∈ S} xⱼ` is the indicator of `S`. -/
 theorem finset_sum_single_one_apply [DecidableEq σ] (S : Finset σ) (i : σ) :
     (∑ j ∈ S, single j 1 : σ →₀ ℕ) i = if i ∈ S then 1 else 0 := by
-  simp only [Finset.sum_apply', single_apply, Finset.sum_ite_eq']
+  simp only [sum_apply, single_apply, Finset.sum_ite_eq]
 
 /-- The indicator exponent of `S` has support `S`. -/
 theorem support_sum_single_one (S : Finset σ) : (∑ j ∈ S, single j 1 : σ →₀ ℕ).support = S := by
   classical
   ext j
-  simp [mem_support_iff, finset_sum_single_one_apply]
+  rw [mem_support_iff, finset_sum_single_one_apply]
+  simp
 
 /-- The indicator exponent of `S` has degree `|S|`. -/
 theorem degree_sum_single_one (S : Finset σ) :
@@ -208,24 +209,6 @@ theorem totalDegree_list_sum_le {R : Type*} [CommSemiring R] {l : List (MvPolyno
     rw [List.sum_cons]
     exact (totalDegree_add _ _).trans (max_le (h p List.mem_cons_self)
       (ih fun q hq ↦ h q (List.mem_cons_of_mem _ hq)))
-
-/-- Substitution by polynomials of degree at most `D` increases total degree by a factor
-of at most `D`. -/
-theorem totalDegree_aeval_le {τ R : Type*} [CommSemiring R] {f : σ → MvPolynomial τ R}
-    {D : ℕ} (p : MvPolynomial σ R) (hf : ∀ i, (f i).totalDegree ≤ D) :
-    (aeval f p).totalDegree ≤ p.totalDegree * D := by
-  rw [aeval_eq_bind₁]
-  exact totalDegree_bind₁_le hf p
-
-/-- A finite set is determined by the exponent vector of its square-free monomial. -/
-theorem _root_.Finsupp.sum_single_one_injective {ι : Type*} :
-    Function.Injective (fun S : Finset ι ↦ ∑ i ∈ S, (Finsupp.single i 1 : ι →₀ ℕ)) := by
-  classical
-  intro S T h
-  ext i
-  have hEq := congrArg (fun m : ι →₀ ℕ ↦ m i) h
-  simp only [Finsupp.finset_sum_single_one_apply] at hEq
-  by_cases hS : i ∈ S <;> by_cases hT : i ∈ T <;> simp_all
 
 /-- Renaming the variables injectively preserves the degree. -/
 theorem totalDegree_rename_of_injective {τ R : Type*} [CommSemiring R] {e : σ → τ}
@@ -419,8 +402,7 @@ theorem totalDegree_sum_X_sq_sub_one [Fintype σ] [Nonempty σ] {R : Type*} [Com
   obtain ⟨i₀⟩ := ‹Nonempty σ›
   refine totalDegree_sum_X_sq_sub_one_le.antisymm ?_
   have hmem : Finsupp.single i₀ 2 ∈ (∑ i, X i ^ 2 - 1 : MvPolynomial σ R).support := by
-    simp [X_pow_eq_monomial, coeff_monomial, coeff_one, Finsupp.single_left_inj,
-      (Finsupp.single_ne_zero.2 two_ne_zero).symm]
+    simp [X_pow_eq_monomial, coeff_monomial, coeff_one, Finsupp.single_left_inj]
   simpa using le_totalDegree hmem
 
 /-- A polynomial in `n` variables of degree `d` has at most `(n + 1)^d` monomials. -/
@@ -486,7 +468,7 @@ theorem weightedHomogeneousComponent_mul_self {R : Type*} [CommSemiring R] {w : 
 of squares vanishes at every point. -/
 instance {R : Type*} [CommRing R] [IsDomain R] [IsFormallyReal R] :
     IsFormallyReal (MvPolynomial σ R) :=
-  IsFormallyReal.of_eq_zero_of_eq_zero_of_mul_self_add fun {s a} hs h ↦ by
+  IsFormallyReal.of_eq_zero_of_mul_self_add fun {s a} hs h ↦ by
     have : CharZero R := IsFormallyReal.charZero R
     have : Infinite R := Infinite.of_injective _ Nat.cast_injective
     refine MvPolynomial.funext fun x ↦ ?_
@@ -567,7 +549,7 @@ private theorem coeff_pderiv_of_le_one (hp : ∀ m ∈ p.support, m e ≤ 1) (γ
   · rw [h, Nat.cast_zero, zero_add, mul_one]
   · rw [notMem_support_iff.1 fun hm ↦ h ?_, zero_mul]
     have := hp _ hm
-    rw [Finsupp.add_apply, Finsupp.single_eq_same] at this
+    rw [add_apply, Finsupp.single_eq_same] at this
     omega
 
 /-- For `p` of degree at most `1` in `xₑ`, `p - xₑ ∂ₑ p` is `p` at `xₑ = 0`: its coefficients are
@@ -575,7 +557,7 @@ those of `p` on the monomials without `xₑ`, and `0` on the others. -/
 private theorem coeff_sub_X_mul_pderiv (hp : ∀ m ∈ p.support, m e ≤ 1) (γ : σ →₀ ℕ) :
     (p - X e * pderiv e p).coeff γ = if γ e = 0 then p.coeff γ else 0 := by
   classical
-  rw [MvPolynomial.coeff_sub, coeff_X_mul']
+  rw [← lcoeff_apply, map_sub, lcoeff_apply, lcoeff_apply, coeff_X_mul']
   by_cases h : γ e = 0
   · rw [ite_eq_right (by simpa using h), ite_eq_left h, sub_zero]
   rw [ite_eq_left (Finsupp.mem_support_iff.2 h), ite_eq_right h, coeff_pderiv_of_le_one hp]
@@ -621,7 +603,7 @@ theorem le_one_of_mem_support_sub_X_mul_pderiv (hp : ∀ m ∈ p.support, ∀ i,
 /-- `∂ₑ p` is multilinear for multilinear `p`. -/
 theorem le_one_of_mem_support_pderiv (hp : ∀ m ∈ p.support, ∀ i, m i ≤ 1) (e : σ) :
     ∀ γ ∈ (pderiv e p).support, ∀ i, γ i ≤ 1 := fun _ hγ i ↦
-  (le_self_add.trans_eq (Finsupp.add_apply _ _ i).symm).trans
+  (le_self_add.trans_eq (add_apply _ _ i).symm).trans
     (hp _ (mem_support_pderiv (fun m hm ↦ hp m hm e) hγ).2 i)
 
 /-- `p - xₑ ∂ₑ p` has degree at most that of `p`, for `p` of degree at most `1` in `xₑ`. -/

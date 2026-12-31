@@ -65,7 +65,7 @@ private theorem summable_exp_neg_of_linear_growth {A c : ℝ} {T : ℕ → ℝ}
       Real.exp_le_exp.mpr (neg_le_neg (hcA j))
     have heq : Real.exp (-(A + (j : ℝ) * c)) =
         Real.exp (-A) * Real.exp (-c) ^ j := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]
       congr 1
       ring
     exact hmono.trans heq.le
@@ -95,7 +95,7 @@ private theorem tsum_exp_neg_le_two_mul {A c : ℝ} {T : ℕ → ℝ}
       Real.exp_le_exp.mpr (neg_le_neg (hcA j))
     have heq : Real.exp (-(A + (j : ℝ) * c)) =
         Real.exp (-A) * Real.exp (-c) ^ j := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]
       congr 1
       ring
     exact hmono.trans heq.le

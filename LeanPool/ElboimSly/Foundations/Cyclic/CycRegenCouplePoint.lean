@@ -130,7 +130,7 @@ theorem regen_agree_M (hlf : tildeEnv ν ν' (regRegion ν t) ∈ lfSet (cycInte
         ElboimSly.cycWalk (slices ν k) 0 0 (u : ℝ) := by
       intro u
       have h1 := cycWalk_map_hitPhi hgk'
-        (ElboimSly.regenWalk (slices ν) (t : ℝ)) (regLast ν t : ℝ) (s := (u : ℝ)) u.2
+        (ElboimSly.regenWalk (slices ν) (t : ℝ)) (regLast ν t : ℝ) (s := (u : ℝ)) u.val_nonneg
       refine h1.trans ?_
       rw [hz, hL0]
       show ElboimSly.cycWalk (cycSlice k ν) 0 0 (u : ℝ) - 0 = _

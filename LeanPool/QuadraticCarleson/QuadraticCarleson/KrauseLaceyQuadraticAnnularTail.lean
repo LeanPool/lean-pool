@@ -269,7 +269,7 @@ private theorem ennreal_add_sq_le_four_sum_sq (a b : ℝ≥0∞) :
     · rw [max_eq_left (le_of_not_ge h)]
       exact le_add_right le_rfl
   calc
-    (a + b) ^ 2 ≤ (2 * max a b) ^ 2 := pow_le_pow_left' hab 2
+    (a + b) ^ 2 ≤ (2 * max a b) ^ 2 := pow_le_pow_left hab 2
     _ = 4 * (max a b) ^ 2 := by ring
     _ ≤ 4 * (a ^ 2 + b ^ 2) := mul_le_mul' le_rfl hmax
 
@@ -290,7 +290,7 @@ theorem finitePieceTailMax_sq_lintegral_le
   have hpoint (x : ℝ) :
       finitePieceTailMax N u x ^ 2 ≤
         4 * (F x ^ 2 + (A * M x) ^ 2) := by
-    exact (pow_le_pow_left' (finitePieceTailMax_le_total_add_maximal hprefix x) 2).trans
+    exact (pow_le_pow_left (finitePieceTailMax_le_total_add_maximal hprefix x) 2).trans
       (ennreal_add_sq_le_four_sum_sq (F x) (A * M x))
   calc
     (∫⁻ x, finitePieceTailMax N u x ^ 2) ≤
@@ -325,7 +325,7 @@ theorem finitePieceTailMax_sq_lintegral_le_ae
       finitePieceTailMax N u x ^ 2 ≤
         4 * (F x ^ 2 + (A * M x) ^ 2) := by
     filter_upwards [finitePieceTailMax_le_total_add_maximal_ae hprefix] with x hx
-    exact (pow_le_pow_left' hx 2).trans
+    exact (pow_le_pow_left hx 2).trans
       (ennreal_add_sq_le_four_sum_sq (F x) (A * M x))
   calc
     (∫⁻ x, finitePieceTailMax N u x ^ 2) ≤

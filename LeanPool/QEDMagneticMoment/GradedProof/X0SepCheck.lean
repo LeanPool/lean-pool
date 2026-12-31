@@ -51,14 +51,14 @@ theorem jointEnergyFirstIntegrable_std_sep (P : Params) (Φ : Lepton.Flavors F)
     (hPV₁ : ∀ b, rep b = b → ∑ f ∈ Finset.univ.filter (fun f => rep f = b), Φ.coeff f = 0)
     (hPV₂ : ∀ b, rep b = b →
       ∑ f ∈ Finset.univ.filter (fun f => rep f = b), Φ.coeff f * Φ.mass f ^ 2 = 0)
-    (C : Contraction 1 1 (gauges 5)) (hstd : C.1.1 ∈ stdList) (hA : ExternalsAttached C)
-    (hV : VerticesConnected C) (hcyc : ¬ ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0))
+    (C : Contraction 1 1 (gauges 5)) (hstd : C.val.1 ∈ stdList) (hA : ExternalsAttached C)
+    (hV : VerticesConnected C) (hcyc : ¬ ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0))
     (hF : SepLines C) (pOut pIn kIn : Fin 1 → Fin 4 → ℝ) (αOut βIn μ : Fin 1 → Fin 4) :
     QED.TwoLoop.jointEnergyFirstIntegrable (loopCount C)
       (integrand P Φ D C 0 pOut pIn kIn αOut βIn μ) :=
   jointEnergyFirstIntegrable_of_sepClosedCrit P Φ D rep hrep hPV₁ hPV₂ hε gauges5 C
     (loopCount_gauges_five hA hV) hF
-    (sepCheck_std C.1.1 hstd (hA.1 0 0) hcyc C (mem_withSigma C) (hA.2 0 0)
+    (sepCheck_std C.val.1 hstd (hA.1 0 0) hcyc C (mem_withSigma C) (hA.2 0 0)
       ((verticesConnected_iff C).mp hV) hF) pOut pIn kIn αOut βIn μ
 
 end QED.GradedProof.X0

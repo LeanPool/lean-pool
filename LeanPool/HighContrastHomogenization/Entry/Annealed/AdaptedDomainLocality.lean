@@ -85,13 +85,13 @@ theorem exists_elliptic_representative_adapted
     (a : CoeffSpace d) :
     ∃ (lam Lam : ℝ) (f : CoeffField d), 0 < lam ∧ lam ≤ Lam ∧
       IsEllipticFieldOn lam Lam (HighContrast.adaptedCellTranslate q j y) f ∧
-        (⇑a.1 : CoeffField d) =ᵐ[volume] f := by
+        (⇑a.val : CoeffField d) =ᵐ[volume] f := by
   classical
   have hdomain : IsOpenBoundedConvexDomain (HighContrast.adaptedCellTranslate q j y) := by
     rw [adaptedCellTranslate_eq_cg_affine]
     exact isOpenBoundedConvexDomain_affine_openCube q hq j y
   obtain ⟨lam, Lam, f, hlam, hle, hfm, hfp, hfa⟩ :=
-    exists_pointwise_elliptic_representative a.2 hdomain.isBoundedDomain.isBounded
+    exists_pointwise_elliptic_representative a.property hdomain.isBoundedDomain.isBounded
   refine ⟨lam, Lam, f, hlam, hle, ⟨?_, hfp⟩, hfa⟩
   exact Measurable.of_eval fun i => Measurable.of_eval fun k =>
     ((measurable_pi_apply k).comp ((measurable_pi_apply i).comp hfm)).ite
@@ -112,7 +112,7 @@ theorem blockPosDef_coarseBlock_adapted
 theorem responseJ_eq_coarseBlock_adapted
     {d : ℕ} [NeZero d] (q : Mat d) (hq : IsUnit q) (j : ℤ) (y : Vec d)
     (a : CoeffSpace d) (p r : Vec d) :
-    ResponseJ (HighContrast.adaptedCellTranslate q j y) p r (⇑a.1) =
+    ResponseJ (HighContrast.adaptedCellTranslate q j y) p r (⇑a.val) =
       (1 / 2 : ℝ) * blockVecDot (-p, r)
         (blockMatVecMul (coarseBlock (HighContrast.adaptedCellTranslate q j y) a) (-p, r))
         - vecDot p r := by

@@ -1150,7 +1150,7 @@ private theorem slope_mem_intermediateField {K : IntermediateField F W.FunctionF
     {x₁ x₂ y₁ y₂ : W.FunctionField}
     (hx₁ : x₁ ∈ K) (hx₂ : x₂ ∈ K) (hy₁ : y₁ ∈ K) (hy₂ : y₂ ∈ K) :
     (W.map ι).slope x₁ x₂ y₁ y₂ ∈ K := by
-  have hF : ∀ c : F, ι c ∈ K := fun c => (algebraMap F K c).2
+  have hF : ∀ c : F, ι c ∈ K := fun c => (algebraMap F K c).property
   have hN : ∀ n : ℕ, (n : W.FunctionField) ∈ K := fun n => natCast_mem K n
   unfold Affine.slope
   split
@@ -1172,7 +1172,7 @@ theorem polyToFunctionField_X_mem_adjoin_addFun :
   rw [← addFun_neg_cancel_X hΔ hA]
   have hX' : W.addXFun a b ∈ K := IntermediateField.subset_adjoin F _ (Or.inl rfl)
   have hY' : W.addYFun a b ∈ K := IntermediateField.subset_adjoin F _ (Or.inr rfl)
-  have hF : ∀ c : F, ι c ∈ K := fun c => (algebraMap F K c).2
+  have hF : ∀ c : F, ι c ∈ K := fun c => (algebraMap F K c).property
   have hslope := slope_mem_intermediateField (W := W) hX' (hF a) hY' (hF (W.negY a b))
   change (W.map ι).addX (W.addXFun a b) (ι a) _ ∈ K
   rw [Affine.addX]
@@ -1188,7 +1188,7 @@ theorem yGen_mem_adjoin_addFun :
   rw [← addFun_neg_cancel_Y hΔ hA]
   have hX' : W.addXFun a b ∈ K := IntermediateField.subset_adjoin F _ (Or.inl rfl)
   have hY' : W.addYFun a b ∈ K := IntermediateField.subset_adjoin F _ (Or.inr rfl)
-  have hF : ∀ c : F, ι c ∈ K := fun c => (algebraMap F K c).2
+  have hF : ∀ c : F, ι c ∈ K := fun c => (algebraMap F K c).property
   have hslope := slope_mem_intermediateField (W := W) hX' (hF a) hY' (hF (W.negY a b))
   have haddX : (W.map ι).addX (W.addXFun a b) (ι a)
       ((W.map ι).slope (W.addXFun a b) (ι a) (W.addYFun a b) (ι (W.negY a b))) ∈ K := by
@@ -1217,7 +1217,7 @@ theorem adjoin_addFun_eq_top :
     | add g h hg hh => rw [map_add]; exact add_mem hg hh
     | monomial n c =>
         rw [← C_mul_X_pow_eq_monomial, map_mul, map_pow, polyToFunctionField_C]
-        exact mul_mem (algebraMap F K c).2 (pow_mem hX n)
+        exact mul_mem (algebraMap F K c).property (pow_mem hX n)
   have hcr : ∀ r : W.CoordinateRing,
       algebraMap W.CoordinateRing W.FunctionField r ∈ K := by
     intro r

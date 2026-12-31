@@ -33,7 +33,7 @@ open scoped Classical in
 open scoped Classical in
 /-- Integer rows agree with the chosen positive representative of each source pair. -/
 theorem treeNodeRow_positive (hX : X.DecodesTree G) (a : GLeaf G.tree) (hp : G.pair a ≠ a) :
-    treeNodeRow hX (treePositiveLeaf a hp).1.toNode = treeNodeRow hX a.toNode := by
+    treeNodeRow hX (treePositiveLeaf a hp).val.toNode = treeNodeRow hX a.toNode := by
   unfold treePositiveLeaf
   split_ifs
   · rfl
@@ -50,8 +50,8 @@ theorem treeNodeRow_lone (hX : X.DecodesTree G) (a : GLeaf G.tree) (hp : G.pair 
     apply Subtype.ext
     exact Prod.ext (Subsingleton.elim _ _) ((tree_pair_eq_iff hX a).1 hp)
   rw [ha, ← tree_root_eq_lone hX (treeDecOfParams hX (u none)
-    (fun j => (u (some (j, 0)), u (some (j, 1))))).2.1]
-  exact (treeDecOfParams hX (u none) (fun j => (u (some (j, 0)), u (some (j, 1))))).2.2
+    (fun j => (u (some (j, 0)), u (some (j, 1))))).property.1]
+  exact (treeDecOfParams hX (u none) (fun j => (u (some (j, 0)), u (some (j, 1))))).property.2
 
 open scoped Classical in
 /-- Enumerate exactly the paired positive source leaves, omitting the lone leaf. -/
@@ -69,7 +69,7 @@ open scoped Classical in
 theorem treeNodeRow_leaf (hX : X.DecodesTree G) (a : GLeaf G.tree) :
     treeNodeRow hX a.toNode = match treeLeafInput G a with
       | none => momentumUnitRow none
-      | some i => treeNodeRow hX ((treeInputEquiv G).symm i).1.toNode := by
+      | some i => treeNodeRow hX ((treeInputEquiv G).symm i).val.toNode := by
   unfold treeLeafInput
   split_ifs with hp
   · exact treeNodeRow_lone hX a hp

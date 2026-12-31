@@ -37,7 +37,7 @@ private theorem relative_le_whole {n : ℕ} (Ω : Opens (Fin n → ℝ))
   obtain ⟨G, hGo, hEG, hwG⟩ := hw
   obtain ⟨v, hval, hnorm⟩ := DT1_restrict (V := Ω) (by simp) w
   let O : Set (closure (Ω : Set (Fin n → ℝ))) := Subtype.val ⁻¹' G
-  have hO : IsOpen O := hGo.preimage continuous_subtype_val
+  have hO : IsOpen O := hGo.preimage continuous_subtypeVal
   have himage : Subtype.val '' O = G ∩ closure (Ω : Set (Fin n → ℝ)) := by
     exact image_preimage_eq_inter_range.trans (congrArg (G ∩ ·) Subtype.range_coe)
   have hOΩ : Subtype.val '' O ∩ (Ω : Set (Fin n → ℝ)) ⊆ Ω := inter_subset_right

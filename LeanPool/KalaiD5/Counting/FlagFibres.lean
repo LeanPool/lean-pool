@@ -106,7 +106,7 @@ private theorem rank_self_of_finrank_eq (hX : PolytopeSet X) {k : ℕ}
     (hd : Module.finrank ℝ (vectorSpan ℝ X) = k + 2) :
     (⟨X, IsFaceOf.self hX.convex⟩ : Face X).rank = k + 3 := by
   have hne : X.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     rw [vectorSpan_empty, finrank_bot] at hd
     omega
@@ -125,14 +125,15 @@ theorem natCard_flag_pair_eq_finsum (hX : PolytopeSet X) (i j : ℕ) :
   have := hX.finite_face
   -- the counting map
   let f : {p : Face X × Face X // p.1.rank = i + 1 ∧ p.2.rank = j + 1 ∧ p.1 ≤ p.2} →
-      {G : Face X // G.rank = j + 1} := fun p ↦ ⟨p.1.2, p.2.2.1⟩
+      {G : Face X // G.rank = j + 1} := fun p ↦ ⟨p.val.2, p.property.2.1⟩
   rw [natCard_eq_finsum_fiber f]
   refine finsum_congr fun G ↦ ?_
   -- its fibre over `G`
   rw [Face.natCard_rank_eq]
   refine Nat.card_congr
-    { toFun := fun p ↦ ⟨p.1.1.1, p.1.2.2.2.trans_eq (congrArg Subtype.val p.2), p.1.2.1⟩
-      invFun := fun H ↦ ⟨⟨(H.1, G.1), H.2.2, G.2, H.2.1⟩, rfl⟩
+    { toFun := fun p ↦ ⟨p.val.val.1, p.val.property.2.2.trans_eq (congrArg Subtype.val p.property),
+        p.val.property.1⟩
+      invFun := fun H ↦ ⟨⟨(H.val, G.val), H.property.2, G.property, H.property.1⟩, rfl⟩
       left_inv := fun ⟨⟨⟨H, G'⟩, hp⟩, hG⟩ ↦ by subst hG; rfl
       right_inv := fun _ ↦ rfl }
 
@@ -184,13 +185,14 @@ theorem natCard_flag_ridge_facet (hX : PolytopeSet X) {k : ℕ}
   have := hX.finite_face
   -- the counting map
   let f : {p : Face X × Face X // p.1.rank = k + 1 ∧ p.2.rank = k + 2 ∧ p.1 ≤ p.2} →
-      {R : Face X // R.rank = k + 1} := fun p ↦ ⟨p.1.1, p.2.1⟩
+      {R : Face X // R.rank = k + 1} := fun p ↦ ⟨p.val.1, p.property.1⟩
   refine natCard_eq_mul_of_fiber f 2 fun R ↦ ?_
   -- its fibre over `R`: the facets containing `R`
-  refine (Nat.card_congr ?_).trans (natCard_facets_ge_ridge hX hd R.1 R.2)
+  refine (Nat.card_congr ?_).trans (natCard_facets_ge_ridge hX hd R.val R.property)
   exact
-    { toFun := fun p ↦ ⟨p.1.1.2, (congrArg Subtype.val p.2).symm.trans_le p.1.2.2.2, p.1.2.2.1⟩
-      invFun := fun F ↦ ⟨⟨(R.1, F.1), R.2, F.2.2, F.2.1⟩, rfl⟩
+    { toFun := fun p ↦ ⟨p.val.val.2,
+        (congrArg Subtype.val p.property).symm.trans_le p.val.property.2.2, p.val.property.2.1⟩
+      invFun := fun F ↦ ⟨⟨(R.val, F.val), R.property, F.property.2, F.property.1⟩, rfl⟩
       left_inv := fun ⟨⟨⟨R', F⟩, hp⟩, hR⟩ ↦ by subst hR; rfl
       right_inv := fun _ ↦ rfl }
 
@@ -204,13 +206,14 @@ theorem natCard_flag_vertex_edge (hX : PolytopeSet X) :
   have := hX.finite_face
   -- the counting map
   let f : {p : Face X × Face X // p.1.rank = 1 ∧ p.2.rank = 2 ∧ p.1 ≤ p.2} →
-      {e : Face X // e.rank = 2} := fun p ↦ ⟨p.1.2, p.2.2.1⟩
+      {e : Face X // e.rank = 2} := fun p ↦ ⟨p.val.2, p.property.2.1⟩
   refine natCard_eq_mul_of_fiber f 2 fun e ↦ ?_
   -- its fibre over `e`: the vertices of `e`
-  refine (Nat.card_congr ?_).trans (Face.natCard_vertices_le_edge hX e.2)
+  refine (Nat.card_congr ?_).trans (Face.natCard_vertices_le_edge hX e.property)
   exact
-    { toFun := fun p ↦ ⟨p.1.1.1, p.1.2.2.2.trans_eq (congrArg Subtype.val p.2), p.1.2.1⟩
-      invFun := fun v ↦ ⟨⟨(v.1, e.1), v.2.2, e.2, v.2.1⟩, rfl⟩
+    { toFun := fun p ↦ ⟨p.val.val.1, p.val.property.2.2.trans_eq (congrArg Subtype.val p.property),
+        p.val.property.1⟩
+      invFun := fun v ↦ ⟨⟨(v.val, e.val), v.property.2, e.property, v.property.1⟩, rfl⟩
       left_inv := fun ⟨⟨⟨v, e'⟩, hp⟩, he⟩ ↦ by subst he; rfl
       right_inv := fun _ ↦ rfl }
 
@@ -229,14 +232,15 @@ theorem natCard_flag_vertex_edge_face (hX : PolytopeSet X) (n : ℕ) :
   let f : {t : Face X × Face X × Face X // t.1.rank = 1 ∧ t.2.1.rank = 2 ∧ t.2.2.rank = n ∧
         t.1 ≤ t.2.1 ∧ t.2.1 ≤ t.2.2} →
       {p : Face X × Face X // p.1.rank = 2 ∧ p.2.rank = n ∧ p.1 ≤ p.2} :=
-    fun t ↦ ⟨t.1.2, t.2.2.1, t.2.2.2.1, t.2.2.2.2.2⟩
+    fun t ↦ ⟨t.val.2, t.property.2.1, t.property.2.2.1, t.property.2.2.2.2⟩
   refine natCard_eq_mul_of_fiber f 2 fun p ↦ ?_
   -- its fibre over `(e, F)`: the vertices of `e`
-  refine (Nat.card_congr ?_).trans (Face.natCard_vertices_le_edge hX p.2.1)
+  refine (Nat.card_congr ?_).trans (Face.natCard_vertices_le_edge hX p.property.1)
   exact
-    { toFun := fun t ↦ ⟨t.1.1.1,
-        t.1.2.2.2.2.1.trans_eq (congrArg (fun q ↦ q.1.1) t.2), t.1.2.1⟩
-      invFun := fun v ↦ ⟨⟨(v.1, p.1), v.2.2, p.2.1, p.2.2.1, v.2.1, p.2.2.2⟩, rfl⟩
+    { toFun := fun t ↦ ⟨t.val.val.1,
+        t.val.property.2.2.2.1.trans_eq (congrArg (fun q ↦ q.val.1) t.property), t.val.property.1⟩
+      invFun := fun v ↦ ⟨⟨(v.val, p.val), v.property.2, p.property.1, p.property.2.1, v.property.1,
+          p.property.2.2⟩, rfl⟩
       left_inv := fun ⟨⟨⟨v, p'⟩, ht⟩, hp⟩ ↦ by subst hp; rfl
       right_inv := fun _ ↦ rfl }
 
@@ -254,14 +258,16 @@ theorem natCard_flag_vertex_ridge_facet (hX : PolytopeSet X) {k : ℕ}
   let f : {t : Face X × Face X × Face X // t.1.rank = 1 ∧ t.2.1.rank = k + 1 ∧
         t.2.2.rank = k + 2 ∧ t.1 ≤ t.2.1 ∧ t.2.1 ≤ t.2.2} →
       {p : Face X × Face X // p.1.rank = 1 ∧ p.2.rank = k + 1 ∧ p.1 ≤ p.2} :=
-    fun t ↦ ⟨(t.1.1, t.1.2.1), t.2.1, t.2.2.1, t.2.2.2.2.1⟩
+    fun t ↦ ⟨(t.val.1, t.val.2.1), t.property.1, t.property.2.1, t.property.2.2.2.1⟩
   refine natCard_eq_mul_of_fiber f 2 fun p ↦ ?_
   -- its fibre over `(v, R)`: the facets containing `R`
-  refine (Nat.card_congr ?_).trans (natCard_facets_ge_ridge hX hd p.1.2 p.2.2.1)
+  refine (Nat.card_congr ?_).trans (natCard_facets_ge_ridge hX hd p.val.2 p.property.2.1)
   exact
-    { toFun := fun t ↦ ⟨t.1.1.2.2,
-        (congrArg (fun q ↦ q.1.2) t.2).symm.trans_le t.1.2.2.2.2.2, t.1.2.2.2.1⟩
-      invFun := fun F ↦ ⟨⟨(p.1.1, p.1.2, F.1), p.2.1, p.2.2.1, F.2.2, p.2.2.2, F.2.1⟩, rfl⟩
+    { toFun := fun t ↦ ⟨t.val.val.2.2,
+        (congrArg (fun q ↦ q.val.2) t.property).symm.trans_le t.val.property.2.2.2.2,
+            t.val.property.2.2.1⟩
+      invFun := fun F ↦ ⟨⟨(p.val.1, p.val.2, F.val), p.property.1, p.property.2.1, F.property.2,
+          p.property.2.2, F.property.1⟩, rfl⟩
       left_inv := fun ⟨⟨⟨v, R, F⟩, ht⟩, hp⟩ ↦ by subst hp; rfl
       right_inv := fun _ ↦ rfl }
 

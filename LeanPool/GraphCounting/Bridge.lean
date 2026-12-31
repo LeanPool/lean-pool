@@ -48,13 +48,13 @@ variable {α : Type*} [Fintype α] [DecidableEq α]
 abbrev Edge (α : Type*) := {e : Sym2 α // ¬ e.IsDiag}
 
 instance : MulAction (Perm α) (Edge α) where
-  smul σ e := ⟨e.1.map σ, by rw [Sym2.isDiag_map σ.injective]; exact e.2⟩
-  one_smul e := Subtype.ext (show e.1.map ⇑(1 : Perm α) = e.1 by simp)
-  mul_smul σ τ e := Subtype.ext (show e.1.map ⇑(σ * τ) = (e.1.map τ).map σ by
+  smul σ e := ⟨e.val.map σ, by rw [Sym2.isDiag_map σ.injective]; exact e.property⟩
+  one_smul e := Subtype.ext (show e.val.map ⇑(1 : Perm α) = e.val by simp)
+  mul_smul σ τ e := Subtype.ext (show e.val.map ⇑(σ * τ) = (e.val.map τ).map σ by
     rw [Sym2.map_map]; rfl)
 
 omit [Fintype α] [DecidableEq α] in
-theorem edge_smul_val (σ : Perm α) (e : Edge α) : (σ • e).1 = e.1.map σ := rfl
+theorem edge_smul_val (σ : Perm α) (e : Edge α) : (σ • e).val = e.val.map σ := rfl
 
 /-! ### Counting fixed edges -/
 
@@ -97,7 +97,7 @@ theorem two_mul_card_fixed_edges (τ : Perm α) :
       (univ.filter (fun u : α => τ u ≠ u ∧ τ (τ u) = u)).card := by
   have h1 : Fintype.card {e : Edge α // τ • e = e} =
       Fintype.card {e : Sym2 α // ¬ e.IsDiag ∧ e.map τ = e} :=
-    Fintype.card_congr ((Equiv.subtypeEquivRight (q := fun e : Edge α => e.1.map τ = e.1)
+    Fintype.card_congr ((Equiv.subtypeEquivRight (q := fun e : Edge α => e.val.map τ = e.val)
       (fun e => Subtype.ext_iff)).trans (Equiv.subtypeSubtypeEquivSubtypeInter
         (fun e : Sym2 α => ¬ e.IsDiag) (fun e => e.map τ = e)))
   rw [h1, Fintype.card_subtype, two_mul_card_offDiag_filter (fun e => e.map τ = e)]
@@ -228,7 +228,7 @@ theorem sum_zpowers_eq [Finite α] {M : Type*} [AddCommMonoid M] (σ : Perm α)
     have h' : σ ^ i = σ ^ j := congrArg Subtype.val h
     rwa [pow_inj_mod, Nat.mod_eq_of_lt (mem_range.mp hi), Nat.mod_eq_of_lt (mem_range.mp hj)] at h'
   · intro g _
-    obtain ⟨i, hi, hg⟩ := mem_image.mp ((mem_zpowers_iff_mem_range_orderOf).mp g.2)
+    obtain ⟨i, hi, hg⟩ := mem_image.mp ((mem_zpowers_iff_mem_range_orderOf).mp g.property)
     exact ⟨i, hi, Subtype.ext hg⟩
 
 /-- Burnside's lemma for `⟨σ⟩` on edges, with fixed edges counted by ordered pairs. -/
@@ -335,7 +335,7 @@ theorem dvd_ptsOn (σ : Perm α) (j : ℕ) : j ∣ ptsOn σ j := by
       per σ y = Fintype.card (MulAction.orbit (Subgroup.zpowers σ) ω.out) := by
     intro y
     rw [per_eq_card_orbit]
-    exact Fintype.card_congr (Set.equivOfEq (MulAction.orbit_eq_iff.mpr y.2))
+    exact Fintype.card_congr (Set.equivOfEq (MulAction.orbit_eq_iff.mpr y.property))
   simp only [hc, sum_const, card_univ, smul_eq_mul]
   split_ifs with h
   · rw [h]

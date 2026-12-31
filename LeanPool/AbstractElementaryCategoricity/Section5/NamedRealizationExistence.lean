@@ -67,7 +67,7 @@ theorem exists_named_realization_of_arrow (W : WorkingScheme K S)
           (fun i => ⟨(c i).1, arr.onVertex (c i).1 (c i).2⟩) := by
   classical
   have hμ0ne : μ0 ≠ 0 := (bot_le (a := #ι)).trans_lt hι |>.ne'
-  have hμne : μ ≠ 0 := fun h => hμ0ne (le_zero_iff.mp (hle.trans_eq h))
+  have hμne : μ ≠ 0 := fun h => hμ0ne (nonpos_iff_eq_zero.mp (hle.trans_eq h))
   let I := cardWellOrder μ0
   let J := cardWellOrder μ
   let _ : Nonempty I := nonempty_cardWellOrder hμ0ne

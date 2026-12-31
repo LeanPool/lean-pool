@@ -146,36 +146,28 @@ private theorem scalar_weight_inequalities (D ρ θ κ : ℝ) (k : ℕ)
 /-- The level transfer: from the weighted bounds `A j` at orders `j ≤ k` and a provisional
 bound `Y` at order `k + 1`, all at every depth, the order-`k + 1` weighted bound at every depth is
 at most `X + ε Y` with `ε = C θ (2 + 6 A₀ + 36 A₁) / (k + 1)`. -/
-theorem kahane_level_transfer :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ (u : ParabolicPoint → Vec3) (p : ParabolicPoint → ℝ)
-    (f : ParabolicPoint → Vec3) (Ω : Set Vec3) (I : Set ℝ) (R' d s₁ s₂ θ Y : ℝ) (k : ℕ)
-    (A F : ℕ → ℝ), IsOpen Ω → IsOpen I → IsClassicalSolutionOn u p f (spaceTimeSet Ω I) →
-    0 < d → d ≤ 1 → 0 < θ → θ ≤ 1 / 4 → 1 ≤ k → 0 ≤ Y → (∀ j, 0 ≤ A j) →
-    (∀ x : Vec3, ∀ t : ℝ, vec3EuclideanNorm x ≤ R' + d → s₁ - d ^ 2 ≤ t → t ≤ s₂ →
-      x ∈ Ω ∧ t ∈ I) →
-    (∀ x : Vec3, ∀ t : ℝ, vec3EuclideanNorm x ≤ R' + d → s₁ - d ^ 2 ≤ t → t ≤ s₂ →
-      ∀ γ : Fin 3 → ℕ, ∀ i : Fin 3,
+theorem kahane_level_transfer : ∃ C : ℝ, 1 ≤ C ∧ ∀ (u : ParabolicPoint → Vec3) (p : ParabolicPoint
+    → ℝ) (f : ParabolicPoint → Vec3) (Ω : Set Vec3) (I : Set ℝ) (R' d s₁ s₂ θ Y : ℝ) (k : ℕ) (A F
+    : ℕ → ℝ), IsOpen Ω → IsOpen I → IsClassicalSolutionOn u p f (spaceTimeSet Ω I) → 0 < d → d ≤ 1
+    → 0 < θ → θ ≤ 1 / 4 → 1 ≤ k → 0 ≤ Y → (∀ j, 0 ≤ A j) → (∀ x : Vec3, ∀ t : ℝ, vec3EuclideanNorm
+    x ≤ R' + d → s₁ - d ^ 2 ≤ t → t ≤ s₂ → x ∈ Ω ∧ t ∈ I) → (∀ x : Vec3, ∀ t : ℝ,
+    vec3EuclideanNorm x ≤ R' + d → s₁ - d ^ 2 ≤ t → t ≤ s₂ → ∀ γ : Fin 3 → ℕ, ∀ i : Fin 3,
         |multiPartial (fun w => f w i) γ (x, t)| ≤ F (γ 0 + γ 1 + γ 2)) →
-    (∀ j ≤ k, ∀ τ : ℝ, 0 < τ → τ ≤ 1 → ∀ x : Vec3, ∀ t : ℝ,
-      vec3EuclideanNorm x < R' + (1 - τ) * d → s₁ - (1 - τ) * d ^ 2 ≤ t → t ≤ s₂ →
-      ∀ γ : Fin 3 → ℕ, γ 0 + γ 1 + γ 2 = j →
-        (∀ i : Fin 3, (τ * d) ^ j * |multiPartial (fun w => u w i) γ (x, t)| ≤ A j) ∧
-          (τ * d) ^ j * |multiPartial p γ (x, t)| ≤ A j) →
-    (∀ τ : ℝ, 0 < τ → τ ≤ 1 → ∀ x : Vec3, ∀ t : ℝ,
-      vec3EuclideanNorm x < R' + (1 - τ) * d → s₁ - (1 - τ) * d ^ 2 ≤ t → t ≤ s₂ →
-      ∀ γ : Fin 3 → ℕ, γ 0 + γ 1 + γ 2 = k + 1 →
-        (∀ i : Fin 3, (τ * d) ^ (k + 1) * |multiPartial (fun w => u w i) γ (x, t)| ≤ Y) ∧
-          (τ * d) ^ (k + 1) * |multiPartial p γ (x, t)| ≤ Y) →
-    ∀ τ : ℝ, 0 < τ → τ ≤ 1 → ∀ x : Vec3, ∀ t : ℝ,
-      vec3EuclideanNorm x < R' + (1 - τ) * d → s₁ - (1 - τ) * d ^ 2 ≤ t → t ≤ s₂ →
-      ∀ γ : Fin 3 → ℕ, γ 0 + γ 1 + γ 2 = k + 1 →
-        let X := C * (θ / (k + 1) * (F k + 3 * F (k + 1) +
-            6 * ∑ m ∈ Finset.Icc 1 k, (k.choose m : ℝ) * (A m * A (k + 1 - m)) +
-            18 * ∑ m ∈ Finset.Icc 1 (k - 1), (k.choose m : ℝ) * (A (m + 1) * A (k + 1 - m))) +
-          2 * (k + 1) * A k / θ)
+    (∀ j ≤ k, ∀ τ : ℝ, 0 < τ → τ ≤ 1 → ∀ x : Vec3, ∀ t : ℝ, vec3EuclideanNorm x < R' + (1 - τ) * d
+      → s₁ - (1 - τ) * d ^ 2 ≤ t → t ≤ s₂ → ∀ γ : Fin 3 → ℕ, γ 0 + γ 1 + γ 2 = j → (∀ i : Fin 3,
+      (τ * d) ^ j * |multiPartial (fun w => u w i) γ (x, t)| ≤ A j) ∧ (τ * d) ^ j * |multiPartial
+      p γ (x, t)| ≤ A j) →
+    (∀ τ : ℝ, 0 < τ → τ ≤ 1 → ∀ x : Vec3, ∀ t : ℝ, vec3EuclideanNorm x < R' + (1 - τ) * d → s₁ -
+      (1 - τ) * d ^ 2 ≤ t → t ≤ s₂ → ∀ γ : Fin 3 → ℕ, γ 0 + γ 1 + γ 2 = k + 1 → (∀ i : Fin 3, (τ *
+      d) ^ (k + 1) * |multiPartial (fun w => u w i) γ (x, t)| ≤ Y) ∧ (τ * d) ^ (k + 1) *
+      |multiPartial p γ (x, t)| ≤ Y) →
+    ∀ τ : ℝ, 0 < τ → τ ≤ 1 → ∀ x : Vec3, ∀ t : ℝ, vec3EuclideanNorm x < R' + (1 - τ) * d → s₁ - (1
+      - τ) * d ^ 2 ≤ t → t ≤ s₂ → ∀ γ : Fin 3 → ℕ, γ 0 + γ 1 + γ 2 = k + 1 →
+        let X := C * (θ / (k + 1) * (F k + 3 * F (k + 1) + 6 * ∑ m ∈ Finset.Icc 1 k, (k.choose m :
+          ℝ) * (A m * A (k + 1 - m)) + 18 * ∑ m ∈ Finset.Icc 1 (k - 1), (k.choose m : ℝ) * (A (m +
+          1) * A (k + 1 - m))) + 2 * (k + 1) * A k / θ)
         let ε := C * θ * (2 + 6 * A 0 + 36 * A 1) / (k + 1)
-        (∀ i : Fin 3, (τ * d) ^ (k + 1) * |multiPartial (fun w => u w i) γ (x, t)| ≤
-            X + ε * Y) ∧
+        (∀ i : Fin 3, (τ * d) ^ (k + 1) * |multiPartial (fun w => u w i) γ (x, t)| ≤ X + ε * Y) ∧
           (τ * d) ^ (k + 1) * |multiPartial p γ (x, t)| ≤ X + ε * Y := by
   obtain ⟨C, hC, hvel, hpres⟩ := kahane_velocity_pressure_step
   refine ⟨C, hC, ?_⟩

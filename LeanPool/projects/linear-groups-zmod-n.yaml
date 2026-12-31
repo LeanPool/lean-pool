@@ -1,32 +1,36 @@
 slug: linear-groups-zmod-n
-title: The orders of GL(n, Z/N) and SL(n, Z/N) and strong approximation for SL(n, Z)
-summary: For each positive modulus N, this project computes the orders of GL(n, Z/N) and,
-  for positive n, SL(n, Z/N). The formulas are N^(n^2) prod_{p | N} prod_{i=1}^n
-  (1 - p^-i) and N^(n^2 - 1) prod_{p | N} prod_{i=2}^n (1 - p^-i), respectively.
-  The proof uses finite-ring counts along surjections that reflect units, prime-power reduction,
-  and the Chinese remainder theorem. Reduction of SL from Z to Z/N is surjective for every
-  finite index type and every natural modulus. For positive rank and modulus the kernel's
-  index equals the order of SL(n, Z/N), giving the classical N^3 prod_{p | N} (1 - p^-2)
-  formula for Mathlib's Gamma(N). For positive N, Jordan's totient counts the unimodular
-  vectors. With at least two coordinates, each such vector lifts to a column of an integral
-  special linear matrix. These results are classical.
+title: The orders of GL(n) and SL(n) over finite commutative rings and strong approximation for SL(n, Z)
+summary: For a finite commutative ring R, with q_m the order of R/m for a maximal ideal m, this
+  project proves that GL(n, R) has order |R|^(n^2) prod_m prod_{i=1}^n (1 - q_m^-i), that for
+  positive n SL(n, R) has order |R|^(n^2 - 1) prod_m prod_{i=2}^n (1 - q_m^-i), and that R^n has
+  |R|^n prod_m (1 - q_m^-n) unimodular vectors, with products over all maximal ideals.
+  The finite-ring counts extend the finite-field formulas in Mathlib and the modular-integer counts
+  in the existing LinearGroupsZModN project. They also give the kernel index of reduction to a
+  finite quotient in positive rank. The project provides special-linear and column lifting over
+  semilocal targets as supporting results. Diamond and Shurman, Section 1.2, Exercises 1.2.2(b)
+  and 1.2.3(b), give background for rank-two integer reduction and its congruence index.
+  For positive modulus N, the project also computes the orders of GL(n, Z/N) and, for positive n,
+  SL(n, Z/N). The rank-two kernel index is N^3 prod_{p | N} (1 - p^-2), and Jordan's totient counts
+  the unimodular vectors of (Z/N)^n.
 branch: group theory
 entry_module: LeanPool.LinearGroupsZModN
 authors:
 - Michel Hua
 source:
-  title: F. Diamond and J. Shurman, A first course in modular forms, Graduate Texts in
-    Mathematics 228, Section 1.2
+  title: LinearGroupsZModN Lean formalization
   authors:
-  - Fred Diamond
-  - Jerry Shurman
-  doi: 10.1007/978-0-387-27226-9
+  - Michel Hua
+  url: https://github.com/mycaule/lean-pool/tree/f78082ba099dbf7406c7359baecf06fb01c6d655/LeanPool/LinearGroupsZModN
   github_repo: mycaule/lean-pool
-  commit: 39ac58f9de89bcc16444abb395224049c80934bb
+  commit: f78082ba099dbf7406c7359baecf06fb01c6d655
 license: Apache-2.0
 status: verified
 provenance: AI
 main_declarations:
+- LeanPool.LinearGroupsZModN.card_GL_finite
+- LeanPool.LinearGroupsZModN.card_SL_finite
+- LeanPool.LinearGroupsZModN.card_isUnimodular_finite
+- LeanPool.LinearGroupsZModN.index_ker_map_eq
 - LeanPool.LinearGroupsZModN.card_GL_of_isLocalHom
 - LeanPool.LinearGroupsZModN.card_SL_mul_of_isLocalHom
 - LeanPool.LinearGroupsZModN.card_GL_zmod_prime_pow
@@ -40,6 +44,19 @@ main_declarations:
 - LeanPool.LinearGroupsZModN.card_isUnimodular_zmod
 - LeanPool.LinearGroupsZModN.exists_col_eq_of_isUnimodular
 main_results:
+- declaration: LeanPool.LinearGroupsZModN.card_GL_finite
+  informal: For a finite commutative ring R and every n, |GL_n(R)| = |R|^(n^2) prod over the maximal ideals m
+    of R of prod_{i=1}^n (1 - |R/m|^-i).
+- declaration: LeanPool.LinearGroupsZModN.card_SL_finite
+  informal: For a finite commutative ring R and every n >= 1, |SL_n(R)| = |R|^(n^2 - 1) prod over the maximal
+    ideals m of R of prod_{i=2}^n (1 - |R/m|^-i).
+- declaration: LeanPool.LinearGroupsZModN.card_isUnimodular_finite
+  informal: For a finite commutative ring R and every n, the number of vectors of R^n whose coordinates
+    generate the unit ideal is |R|^n prod over the maximal ideals m of R of (1 - |R/m|^-n).
+- declaration: LeanPool.LinearGroupsZModN.index_ker_map_eq
+  informal: For a surjective homomorphism A -> R of commutative rings, R finite, and n >= 1, the kernel of
+    SL_n(A) -> SL_n(R) has index |R|^(n^2 - 1) prod over the maximal ideals m of R of
+    prod_{i=2}^n (1 - |R/m|^-i).
 - declaration: LeanPool.LinearGroupsZModN.card_GL_of_isLocalHom
   informal: If R is a finite commutative ring and R -> S is a surjective ring homomorphism that
     reflects units, with kernel K, then |GL_n(R)| = |K|^(n^2) |GL_n(S)|.

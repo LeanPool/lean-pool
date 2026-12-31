@@ -203,7 +203,7 @@ theorem le_approximationNumber_of_linearIndependent
     exact Nat.lt_succ_self n
   refine le_approximationNumber_of_finrank_lt T n V hVdim ?_
   intro x hx
-  exact hV (x : E₁) x.2 hx
+  exact hV (x : E₁) x.property hx
 
 /-! ### The orthogonal-tail upper bound
 
@@ -316,7 +316,7 @@ theorem rank_orthogonal_ker_le_of_rank_le (R : E₁ →L[𝕜] F₁) {n : ℕ}
     rw [← LinearMap.ker_eq_bot]
     refine Submodule.eq_bot_iff _ |>.mpr fun x hx => ?_
     have hxK : (x : E₁) ∈ K := LinearMap.mem_ker.mp hx
-    have hxKperp : (x : E₁) ∈ Kᗮ := x.2
+    have hxKperp : (x : E₁) ∈ Kᗮ := x.property
     have := (Submodule.orthogonal_disjoint K).le_bot ⟨hxK, hxKperp⟩
     exact Subtype.ext (by simpa using this)
   have hRKrank : LinearMap.rank RK.toLinearMap ≤ (n : Cardinal) :=
@@ -469,7 +469,7 @@ theorem norm_comp_starProjection_orthogonal_eq_norm_comp_subtypeL
           exact Vᗮ.norm_starProjection_apply_le x
   · refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) fun y => ?_
     have hfix : Vᗮ.starProjection (y : E₁) = (y : E₁) :=
-      Vᗮ.starProjection_eq_self_iff.mpr y.2
+      Vᗮ.starProjection_eq_self_iff.mpr y.property
     have hval : (T ∘L Vᗮ.subtypeL) y = (T ∘L Vᗮ.starProjection) (y : E₁) := by
       simp [ContinuousLinearMap.comp_apply, hfix]
     rw [hval]
@@ -517,7 +517,7 @@ theorem approximationNumber_le_of_spectral_band
     IsStarProjection.one_sub ⟨hidem, hsa⟩
   have hcontr : ∀ x : E₁, ‖x - P x‖ ≤ ‖x‖ := by
     intro x
-    have hle : ‖(1 - P : E₁ →L[𝕜] E₁)‖ ≤ 1 := IsStarProjection.norm_le _ hproj
+    have hle : ‖(1 - P : E₁ →L[𝕜] E₁)‖ ≤ 1 := hproj.norm_le
     calc ‖x - P x‖ = ‖(1 - P : E₁ →L[𝕜] E₁) x‖ := by simp
       _ ≤ ‖(1 - P : E₁ →L[𝕜] E₁)‖ * ‖x‖ := (1 - P : E₁ →L[𝕜] E₁).le_opNorm x
       _ ≤ 1 * ‖x‖ := by gcongr

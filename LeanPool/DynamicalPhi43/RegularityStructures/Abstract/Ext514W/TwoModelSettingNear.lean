@@ -67,11 +67,11 @@ theorem extSettingW_modelSum_near (hh : ShellProfile h N)
   basis_mem a ha s hs := TwoModel.sectorSum_basis P hVb ha s hs
   deg_gtV s hs hlt := by
     rcases s with j | j
-    · exact hdeg j.1 ((TwoModel.single_mem_sectorSum_iff P _).1 hs) hlt
+    · exact hdeg j.val ((TwoModel.single_mem_sectorSum_iff P _).1 hs) hlt
     · exact hdeg j ((TwoModel.single_mem_sectorSum_iff P _).1 hs) hlt
   deg_gt4 s hlt := by
     rcases s with j | j
-    · exact hdeg4 j.1 hlt
+    · exact hdeg4 j.val hlt
     · exact hdeg4 j hlt
   piBound := TwoModel.piBoundOn_modelSum hreal₁.poly hreal₂.poly hlam hPi₂ hdPi
   gammaBound := TwoModel.gammaBoundOn_modelSum_near hreal₁.poly hreal₂.poly hlam h0 hGam₁ hGam₂
@@ -80,7 +80,7 @@ theorem extSettingW_modelSum_near (hh : ShellProfile h N)
   growth := TwoModel.exists_growthModel_modelSum hreal₁.poly hreal₂.poly hlam g₁ g₂
   poly_largeV s hs hlt k hk := by
     rcases s with j | j
-    · exact hN' j.1 ((TwoModel.single_mem_sectorSum_iff P _).1 hs) hlt k hk
+    · exact hN' j.val ((TwoModel.single_mem_sectorSum_iff P _).1 hs) hlt k hk
     · exact hN' j ((TwoModel.single_mem_sectorSum_iff P _).1 hs) hlt k hk
   integration_poly a ha kk := TwoModel.intSum_apply_emb P hIp ha kk
   poly_le := hNN

@@ -280,40 +280,30 @@ the additive multiple `1 + C` of the annealed block at generation `l` — on the
 event that the source has burnt in at `m` — with probability at most
 `Ψ_fr(T)⁻¹`, as soon as `C` dominates the deviation the concentration estimate
 produces at the shifted parameter `T + renormShift d`. -/
-theorem measureReal_renormCell_le_of_family [NeZero d]
-    {P : Measure (CoeffSpace d)} [IsProbabilityMeasure P] {g : ℝ} {E : BlockMat d}
-    {Psi : ℝ → ℝ} {Kg : ℝ} {S : CoeffSpace d → ℝ}
-    (hstat : HCPoly.Frozen.IsStationaryLaw P) (hunit : HCPoly.Frozen.IsUnitRangeLaw P)
-    (hdag : HCPoly.Frozen.CoarseEllipticityDagger P g E Psi Kg S)
-    {l m k : ℤ} (hl : 0 ≤ l) (hlm : l ≤ m + 1)
-    (hhalf : (Psi ((3 : ℝ) ^ l))⁻¹ ≤ 1 / 2)
-    {Zi : Finset (Fin d → ℤ)} (hZi : Zi.Nonempty)
-    (hZmem : ∀ u ∈ Zi, standardCellCenter l u ∈ centeredCube d (m + 1))
-    (w : Fin d → ℤ)
-    (hsubadd : ∀ a : CoeffSpace d,
-      BlockMatLoewnerLE (coarseBlock (standardCell d k w) a)
-        (avgBlockOf Zi fun u => coarseBlock (standardCell d l u) a))
-    {T C : ℝ} (hT : 1 ≤ T)
-    (hC : 32 * (d : ℝ) ^ 2 * (3 : ℝ) ^ (g * (((m + 1 : ℤ) : ℝ) - (l : ℝ))) * frThreshold d *
-        (T + renormShift d) * (Real.sqrt (Zi.card : ℝ))⁻¹ * kappaRef E ≤ C) :
-    P.real {a : CoeffSpace d | S a ≤ (3 : ℝ) ^ m ∧
-        ¬ BlockMatLoewnerLE (coarseBlock (standardCell d k w) a)
-          (blockScale (1 + C) (annealedBlock P (centeredCube d l)))}
-      ≤ (frGauge d T)⁻¹ := by
+theorem measureReal_renormCell_le_of_family [NeZero d] {P : Measure (CoeffSpace d)}
+    [IsProbabilityMeasure P] {g : ℝ} {E : BlockMat d} {Psi : ℝ → ℝ} {Kg : ℝ} {S : CoeffSpace d →
+    ℝ} (hstat : HCPoly.Frozen.IsStationaryLaw P) (hunit : HCPoly.Frozen.IsUnitRangeLaw P) (hdag :
+    HCPoly.Frozen.CoarseEllipticityDagger P g E Psi Kg S) {l m k : ℤ} (hl : 0 ≤ l) (hlm : l ≤ m +
+    1) (hhalf : (Psi ((3 : ℝ) ^ l))⁻¹ ≤ 1 / 2) {Zi : Finset (Fin d → ℤ)} (hZi : Zi.Nonempty)
+    (hZmem : ∀ u ∈ Zi, standardCellCenter l u ∈ centeredCube d (m + 1)) (w : Fin d → ℤ) (hsubadd :
+    ∀ a : CoeffSpace d, BlockMatLoewnerLE (coarseBlock (standardCell d k w) a) (avgBlockOf Zi fun
+    u => coarseBlock (standardCell d l u) a)) {T C : ℝ} (hT : 1 ≤ T) (hC : 32 * (d : ℝ) ^ 2 * (3 :
+    ℝ) ^ (g * (((m + 1 : ℤ) : ℝ) - (l : ℝ))) * frThreshold d * (T + renormShift d) * (Real.sqrt
+    (Zi.card : ℝ))⁻¹ * kappaRef E ≤ C) : P.real {a : CoeffSpace d | S a ≤ (3 : ℝ) ^ m ∧ ¬
+    BlockMatLoewnerLE (coarseBlock (standardCell d k w) a) (blockScale (1 + C) (annealedBlock P
+    (centeredCube d l)))} ≤ (frGauge d T)⁻¹ := by
   classical
   have hEsymm : IsSymmetricBlockMat E := hdag.refBlock_isSymm
   have hEpd : Book.Ch02.BlockPosDef E := hdag.refBlock_posDef
   have hdpos : (0 : ℝ) < (d : ℝ) := by
     have hd : 0 < d := Nat.pos_of_ne_zero (NeZero.ne d)
     exact_mod_cast hd
-  have hkappa1 : (1 : ℝ) ≤ kappaRef E :=
-    Initialization.one_le_kappaRef hEsymm hEpd
+  have hkappa1 : (1 : ℝ) ≤ kappaRef E := Initialization.one_le_kappaRef hEsymm hEpd
       (Initialization.blockMatLoewnerLE_blockSharp_reference hdag)
   have hintcube : HasIntegrableCoarseBlock P (centeredCube d l) :=
     hasIntegrableCoarseBlock_of_coarseEllipticityDagger hdag l
-  have href : BlockMatLoewnerLE E
-      (blockScale (2 * kappaRef E) (annealedBlock P (centeredCube d l))) :=
-    blockMatLoewnerLE_blockScale_annealedBlock_reference hdag l hintcube hhalf
+  have href : BlockMatLoewnerLE E (blockScale (2 * kappaRef E) (annealedBlock P (centeredCube d
+    l))) := blockMatLoewnerLE_blockScale_annealedBlock_reference hdag l hintcube hhalf
   -- the cutoff level, read one generation above the parent
   set Bcut : ℝ := 4 * (d : ℝ) * (3 : ℝ) ^ (g * (((m + 1 : ℤ) : ℝ) - (l : ℝ))) with hBdef
   have hBpos : (0 : ℝ) < Bcut := by
@@ -331,9 +321,8 @@ theorem measureReal_renormCell_le_of_family [NeZero d]
     change 0 < (volume (openCubeSet (translateCube u (originCube d l)))).toReal
     rw [volume_openCubeSet_toReal]
     exact cubeVolume_pos _
-  have hAsymm : ∀ (u : Fin d → ℤ) (a : CoeffSpace d),
-      IsSymmetricBlockMat (coarseBlock (standardCell d l u) a) :=
-    fun u a => isSymmetricBlockMat_coarseBlock _ a
+  have hAsymm : ∀ (u : Fin d → ℤ) (a : CoeffSpace d), IsSymmetricBlockMat (coarseBlock
+    (standardCell d l u) a) := fun u a => isSymmetricBlockMat_coarseBlock _ a
   have hApd : ∀ (u : Fin d → ℤ) (a : CoeffSpace d),
       Book.Ch02.BlockPosDef (coarseBlock (standardCell d l u) a) :=
     fun u a => Sharp.blockPosDef_coarseBlock_of_volume_pos (hcellDom u) (hcellVol u) a
@@ -356,8 +345,7 @@ theorem measureReal_renormCell_le_of_family [NeZero d]
         (fun a => blockMatEntry (Ncut u a) α β) := by
     intro α β u
     simp only [hNcutdef]
-    exact measurable_blockMatEntry_blockCutoff_of_local Bcut
-      (fun alpha beta =>
+    exact measurable_blockMatEntry_blockCutoff_of_local Bcut (fun alpha beta =>
         measurable_blockMatEntry_normalizedBlock_coarseBlock_standardCell E l u alpha beta) α β
   have hmeasN : ∀ (α β : BlockCoord d) (u : Fin d → ℤ),
       Measurable fun a => blockMatEntry (Ncut u a) α β :=
@@ -391,8 +379,7 @@ theorem measureReal_renormCell_le_of_family [NeZero d]
     simp
   -- the block-valued observable
   set Hobs : CoeffSpace d → BlockMat d := fun a =>
-    blockScale (2 * Bcut)⁻¹
-      (blockSub (avgBlockOf Zi fun u => Ncut u a)
+    blockScale (2 * Bcut)⁻¹ (blockSub (avgBlockOf Zi fun u => Ncut u a)
         (avgBlockOf Zi fun u => meanBlock P fun b => Ncut u b)) with hHdef
   have hHentry : ∀ (a : CoeffSpace d) (α β : BlockCoord d),
       blockMatEntry (Hobs a) α β = (Zi.card : ℝ)⁻¹ * ∑ u ∈ Zi, Xobs α β u a := by
@@ -401,8 +388,7 @@ theorem measureReal_renormCell_le_of_family [NeZero d]
       blockMatEntry_avgBlockOf]
     rw [← Finset.sum_div, Finset.sum_sub_distrib]
     ring
-  have hFid : ∀ Y : BlockVec d,
-      ∑ α : BlockCoord d, toFullBlockVec Y α * toFullBlockVec Y α ≤
+  have hFid : ∀ Y : BlockVec d, ∑ α : BlockCoord d, toFullBlockVec Y α * toFullBlockVec Y α ≤
         blockVecDot Y (blockMatVecMul (scaledBlockIdentity d 1) Y) := by
     intro Y
     rw [blockVecDot_scaledBlockIdentity, one_mul]
@@ -447,12 +433,10 @@ theorem measureReal_renormCell_le_of_family [NeZero d]
     have h1 : (3 : ℝ) ^ m ≤ (3 : ℝ) ^ (m + 1) := zpow_le_zpow_right₀ (by norm_num) (by omega)
     have h2 := hmem.1
     linarith only [h1, h2]
-  have hcutoff : ∀ u ∈ Zi, Ncut u a
-      = normalizedBlock (coarseBlock (standardCell d l u) a) E := by
+  have hcutoff : ∀ u ∈ Zi, Ncut u a = normalizedBlock (coarseBlock (standardCell d l u) a) E := by
     intro u hu
     have hdagcell := hcoarse (m + 1) hsrc' l hlm u (hZmem u hu)
-    have hnormle : BlockMatLoewnerLE
-        (normalizedBlock (coarseBlock (standardCell d l u) a) E)
+    have hnormle : BlockMatLoewnerLE (normalizedBlock (coarseBlock (standardCell d l u) a) E)
         (scaledBlockIdentity d ((3 : ℝ) ^ (g * (((m + 1 : ℤ) : ℝ) - (l : ℝ))))) :=
       blockMatLoewnerLE_scaledBlockIdentity_of_blockScale (hAsymm u a) hEsymm hEpd hdagcell
     simp only [hNcutdef]
@@ -471,8 +455,7 @@ theorem measureReal_renormCell_le_of_family [NeZero d]
   have hD2 : BlockMatLoewnerLE
       (blockSub (avgBlockOf Zi fun u => coarseBlock (standardCell d l u) a)
         (annealedBlock P (centeredCube d l))) (blockScale kappa E) :=
-    blockMatLoewnerLE_blockScale_of_normalizedBlock
-      (isSymmetricBlockMat_blockSub
+    blockMatLoewnerLE_blockScale_of_normalizedBlock (isSymmetricBlockMat_blockSub
         (isSymmetricBlockMat_avgBlockOf Zi fun u => isSymmetricBlockMat_coarseBlock _ a)
         (isSymmetricBlockMat_annealedBlock P _)) hEsymm hEpd hD1
   -- the closing chain of quadratic forms

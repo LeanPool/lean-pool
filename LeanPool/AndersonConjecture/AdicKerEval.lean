@@ -36,7 +36,7 @@ lemma smul_eq_zero_of_quotient (I : Ideal R) (n : ℕ)
     x = 0 := by
   refine Submodule.smul_induction_on hx ?_ ?_
   · intro r hr y _
-    induction y using Quotient.inductionOn' with
+    induction y using Quotient.inductionOn with
     | h a =>
       change Submodule.Quotient.mk (r • a) = 0
       rw [Submodule.Quotient.mk_eq_zero]

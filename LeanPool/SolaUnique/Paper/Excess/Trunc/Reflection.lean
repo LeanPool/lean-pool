@@ -163,7 +163,7 @@ theorem lem_trunc.reflection {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Open
         ∫ x in (Ω : Set (Fin n → ℝ)),
             dot (conjugateField a x (-G x)) (fun i => fderiv ℝ φ x (Pi.single i 1)) =
           ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(-μ)) ∧
-    -- (ts5): the representative `-ū̃`, `-m_*` and `β_k^∓`
+    -- (ts5): the representative `-ū~`, `-m_*` and `β_k^∓`
     (∀ ut : (Fin n → ℝ) → ℝ, Measurable ut →
       (∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
         w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →

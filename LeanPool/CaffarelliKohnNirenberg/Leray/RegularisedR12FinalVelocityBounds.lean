@@ -47,7 +47,7 @@ variable (T : ℝ) (hT : 0 ≤ T)
     BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * 2 : ℕ) : ℝ) 2))
   (hv : ∀ t : RegularizedMildTimeInterval T,
     regularisedBesselSobolevToL2CLM ((2 * 2 : ℕ) : ℝ) regR12_besselOrder_nonneg (v t) =
-      complexifyVectorL2 (regR12Curve ρ ε hε a ha t.1))
+      complexifyVectorL2 (regR12Curve ρ ε hε a ha t.val))
 
 /-- The common strip bound of the velocity and its spatial derivatives. -/
 @[expose]
@@ -87,7 +87,7 @@ variable (hPath : ∀ T : ℝ, 0 ≤ T → ∃ v : C(RegularizedMildTimeInterval
     BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * 2 : ℕ) : ℝ) 2),
   ∀ t : RegularizedMildTimeInterval T,
     regularisedBesselSobolevToL2CLM ((2 * 2 : ℕ) : ℝ) regR12_besselOrder_nonneg (v t) =
-      complexifyVectorL2 (regR12Curve ρ ε hε a ha t.1))
+      complexifyVectorL2 (regR12Curve ρ ε hε a ha t.val))
 
 theorem regR12_mult_const_le_one : (1 : ℝ) ≤ (2 * π) ^ 2 + 2 * π + 1 := by
   have : 0 ≤ 2 * π := by positivity

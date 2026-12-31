@@ -142,7 +142,7 @@ private theorem mem_of_ord_nonneg_localResidueAux {f : F} (hf : f ≠ 0) (h : 0 
   obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
   rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
     zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
+  exact mul_mem (u : v.toValuationSubring).property (pow_mem (π : v.toValuationSubring).property _)
 
 /-- The local residue functional supplied by the chosen canonical residue data. -/
 noncomputable def localResidue [HasCanonicalLocalResidueKStar K F] :
@@ -310,7 +310,7 @@ theorem kaehlerResidueTermKFam_support_subset
     Function.support (kaehlerResidueTermKFam Rfam ω α)
       ⊆ ↑(D - canonicalDivisorOf hω).support := by
   intro v hv
-  rw [Finset.mem_coe, Finsupp.mem_support_iff, Finsupp.sub_apply, ne_eq, sub_eq_zero]
+  rw [Finset.mem_coe, Finsupp.mem_support_iff, sub_apply, ne_eq, sub_eq_zero]
   intro hDω
   apply hv
   refine kaehlerResidueTermKFam_eq_zero_of_ord_nonneg Rfam ?_
@@ -346,8 +346,8 @@ def weilOfKaehlerK (Rfam : ∀ v : Place K F, v.CanonicalLocalResidueDataK)
     {ω : Ω[F⁄K]} (hω : ω ≠ 0) : Module.Dual K (adeleSpace K F) where
   toFun α := ∑ᶠ v, kaehlerResidueTermKFam Rfam ω (α : Place K F → F) v
   map_add' α β := by
-    have hsupα := kaehlerResidueTermKFam_support_finite_of_adeleSpace Rfam hω α.2
-    have hsupβ := kaehlerResidueTermKFam_support_finite_of_adeleSpace Rfam hω β.2
+    have hsupα := kaehlerResidueTermKFam_support_finite_of_adeleSpace Rfam hω α.property
+    have hsupβ := kaehlerResidueTermKFam_support_finite_of_adeleSpace Rfam hω β.property
     rw [← finsum_add_distrib hsupα hsupβ]
     refine finsum_congr fun v => ?_
     simp only [kaehlerResidueTermKFam_apply]

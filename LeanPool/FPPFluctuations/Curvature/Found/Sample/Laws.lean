@@ -147,7 +147,7 @@ private theorem found_inLayer_vertical_shift (L : ℕ) (i : ℤ) (d : ℕ) (e : 
     InLayer L i (edgeShift (vtx 0 d) e) ↔ InLayer L i e := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     change (¬ ((x + vtx 0 d).1 = (y + vtx 0 d).1 ∧
         (L : ℤ) ∣ min (x + vtx 0 d).1 (y + vtx 0 d).1) ∧
         min (x + vtx 0 d).1 (y + vtx 0 d).1 / (L : ℤ) = i) ↔

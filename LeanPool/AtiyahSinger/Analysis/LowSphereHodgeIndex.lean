@@ -54,7 +54,7 @@ instance isTopologicalGroup_specialOrthogonalGroup (r : ℕ) :
 def specialOrthogonalGroupInclusion (r : ℕ) :
     Matrix.specialOrthogonalGroup (Fin r) ℝ →ₜ* Matrix.orthogonalGroup (Fin r) ℝ where
   toMonoidHom := Submonoid.inclusion (fun _ hA ↦ hA.1)
-  continuous_toFun := continuous_subtype_val.subtype_mk (fun A ↦ A.prop.1)
+  continuous_toFun := continuous_subtypeVal.subtype_mk (fun A ↦ A.prop.1)
 
 attribute [local instance] orthogonalSphereEvenFormsAddCommGroup
   orthogonalSphereOddFormsAddCommGroup

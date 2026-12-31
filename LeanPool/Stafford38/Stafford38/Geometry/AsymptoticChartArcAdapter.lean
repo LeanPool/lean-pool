@@ -67,7 +67,7 @@ def completedChartAffineArc
     {m : ℕ} (hm : 0 < m) (I : Ideal (MvPolynomial (Fin m) k))
     (W : CompletedProjectiveBoundaryChart k m hm I) :
     Fin m → PowerSeries k :=
-  fun i ↦ W.q ((chartAffineCoordinateEquiv W.chart i).1)
+  fun i ↦ W.q ((chartAffineCoordinateEquiv W.chart i).val)
 
 /-- The first coefficient of every projective power-series coordinate. -/
 def projectiveFirstJet {ι : Type v} (q : ι → PowerSeries k) : ι → k :=

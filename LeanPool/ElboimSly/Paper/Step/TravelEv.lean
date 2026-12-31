@@ -25,10 +25,10 @@ namespace ElboimSly.Paper.Step
 
 /-- `2^n` and `4^n` as exponentials. -/
 theorem two_pow_eq_exp (n : ℕ) : (2 : ℝ) ^ n = Real.exp (Real.log 2 * n) := by
-  rw [mul_comm, Real.exp_nat_mul, Real.exp_log (by norm_num)]
+  rw [mul_comm, Real.exp_natCast_mul, Real.exp_log (by norm_num)]
 
 theorem four_pow_eq_exp (n : ℕ) : (4 : ℝ) ^ n = Real.exp (Real.log 4 * n) := by
-  rw [mul_comm, Real.exp_nat_mul, Real.exp_log (by norm_num)]
+  rw [mul_comm, Real.exp_natCast_mul, Real.exp_log (by norm_num)]
 
 /-- All the largeness conditions on `n` of Lemmas 7.3 and 7.4. -/
 theorem travel_eventually (d : ℕ) {c : ℝ} (hc : 0 < c) :

@@ -103,7 +103,7 @@ theorem chernoff_clock {ℓ : ℕ} (hℓ : 1 ≤ ℓ) {M : ℝ} (hM : 1 ≤ M) {
     have hpow : Real.exp (11500 * u ^ 2 * M ^ 4) ^ F.card ≤
         Real.exp (11500 * u ^ 2 * M ^ 4) ^ ℓ := pow_le_pow_right₀ hexp1 hcard
     have e1 : Real.exp (11500 * u ^ 2 * M ^ 4) ^ ℓ = Real.exp γ := by
-      rw [← Real.exp_nat_mul, ← hc]; congr 1; ring
+      rw [← Real.exp_natCast_mul, ← hc]; congr 1; ring
     obtain ⟨hint1, hmgf1⟩ := tail_partial_sum hM hm hind hnn hmean hexp hu_le F
     have hu_le' : |-u| ≤ 1 / (72 * M ^ 2) := by rwa [abs_neg]
     obtain ⟨hint2, hmgf2⟩ := tail_partial_sum hM hm hind hnn hmean hexp hu_le' F

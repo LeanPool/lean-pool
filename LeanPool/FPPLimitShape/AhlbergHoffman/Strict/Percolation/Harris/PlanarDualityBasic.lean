@@ -191,7 +191,7 @@ theorem exists_walk_of_mem_openConnIn {ω : BondConfig V} (hω : ω ⊆ G.edgeSe
   · intro z hz
     rw [Walk.support_transfer, hsupp] at hz
     obtain ⟨w, -, rfl⟩ := List.mem_map.1 hz
-    exact w.2
+    exact w.property
   · intro e he
     rw [Walk.edges_transfer] at he
     exact edgeSet_openGraph_subset ω (Walk.edges_subset_edgeSet _ he)
@@ -247,12 +247,12 @@ theorem PlanarDuality.determinedBy_openConnIn (S : Finset V) (x y : V) :
   have key : (openGraph ω).induce (↑S : Set V) = (openGraph ω').induce ↑S := by
     ext u v
     simp only [SimpleGraph.comap_adj, Function.Embedding.coe_subtype, openGraph_adj]
-    have hmem : s(u.1, v.1) ∈ (↑S.sym2 : Set (Sym2 V)) :=
+    have hmem : s(u.val, v.val) ∈ (↑S.sym2 : Set (Sym2 V)) :=
       Finset.mem_coe.2 (Finset.mem_sym2_iff.2 fun a ha => by
         rcases Sym2.mem_iff.1 ha with rfl | rfl
-        · exact u.2
-        · exact v.2)
-    have hiff : s(u.1, v.1) ∈ ω ↔ s(u.1, v.1) ∈ ω' :=
+        · exact u.property
+        · exact v.property)
+    have hiff : s(u.val, v.val) ∈ ω ↔ s(u.val, v.val) ∈ ω' :=
       ⟨fun h1 => ((Set.ext_iff.1 h _).1 ⟨h1, hmem⟩).1, fun h1 => ((Set.ext_iff.1 h _).2 ⟨h1,
         hmem⟩).1⟩
     rw [hiff]

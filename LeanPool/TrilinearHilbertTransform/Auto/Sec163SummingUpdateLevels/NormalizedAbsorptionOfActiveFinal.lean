@@ -499,7 +499,7 @@ theorem normalizedAbsorption_of_activeFinal (κ : LocalKernelClass) (hAF : Activ
   · unfold finiteDepthNumerator
     rw [hDe, Finset.sum_empty]
     exact mul_nonneg (by nlinarith only [hc, hA0, hCN1]) hroot0
-  obtain ⟨I₀, hI₀⟩ := Finset.nonempty_iff_ne_empty.mpr hDe
+  obtain ⟨I₀, hI₀⟩ := Finset.ne_empty_iff_nonempty.mp hDe
   -- the finite tree below the root containing the used cells
   expose_names
   exact @normalizedAbsorption_of_activeFinal_stage_1 κ c₂ Cc Aa θ₀ c' Cb hAa q cs Cfin hCfin K hK
@@ -648,7 +648,7 @@ theorem inactive_error_small (Cb C : ℕ) (Cr : ℝ) (hCr : 0 ≤ Cr) :
         exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hpow hCr) (by positivity)
     _ ≤ 9 * E ^ 8 * (Real.exp (-x ^ (Cb + 2)) * Real.exp x) := by gcongr
     _ = Real.exp (Real.log 9 + 8 * x ^ Cb - x ^ (Cb + 2) + x) := by
-        rw [hE, ← Real.exp_nat_mul, Real.exp_add, Real.exp_sub, Real.exp_add,
+        rw [hE, ← Real.exp_natCast_mul, Real.exp_add, Real.exp_sub, Real.exp_add,
           Real.exp_log hpos9, Real.exp_neg]
         push_cast; ring
     _ ≤ Real.exp (-x) := Real.exp_le_exp.mpr (by linarith only [hexpo])
@@ -926,7 +926,7 @@ theorem active_mult_bound (κ : LocalKernelClass) (c₀ : ℕ) (hc : 1 ≤ c₀)
   -- the label factor
   have! hL3 : (Fintype.card B.L : ℝ) ^ 3 ≤ Real.exp (3 * (k : ℝ) ^ Cb) := by
     have! this := pow_le_pow_left₀ (Nat.cast_nonneg _) hLk 3
-    rwa [← Real.exp_nat_mul] at this
+    rwa [← Real.exp_natCast_mul] at this
   have! hpow : (C : ℝ) * X ^ C ≤ Real.exp ((C : ℝ) + (C : ℝ) * c1 * (k : ℝ) ^ m) := by
     rw [Real.exp_add]
     refine mul_le_mul (by linarith only [Real.add_one_le_exp (C : ℝ)])

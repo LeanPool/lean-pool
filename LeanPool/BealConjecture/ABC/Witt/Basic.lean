@@ -93,7 +93,7 @@ end
 /-! ## Disjoint addition -/
 
 private theorem ofFull_full (x : W p s R) :
-    ofFull (s := s) (mathEquiv x).out = x := by
+    ofFull (s := s) (truncatedEquiv x).out = x := by
   ext; rw [slot_ofFull, TruncatedWittVector.coeff_out]; rfl
 
 theorem slot_add_of_disjoint (x y : W p s R)
@@ -220,7 +220,7 @@ private theorem iff_v : Starts n x ↔
     ∃ z, x = ofFull (verschiebung^[n] z) := by
   constructor
   · intro h
-    refine ⟨WittVector.mk p (fun k => (mathEquiv x).out.coeff (k + n)), ?_⟩
+    refine ⟨WittVector.mk p (fun k => (truncatedEquiv x).out.coeff (k + n)), ?_⟩
     ext ⟨j, hj⟩
     rw [slot_ofFull]
     by_cases hj' : j < n
@@ -228,7 +228,7 @@ private theorem iff_v : Starts n x ↔
       exact h _ hj'
     obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' (Nat.le_of_not_gt hj')
     rw [Fin.val_mk, iterate_verschiebung_coeff]
-    exact ((mathEquiv x).coeff_out ⟨_,hj⟩).symm
+    exact ((truncatedEquiv x).coeff_out ⟨_,hj⟩).symm
   · rintro ⟨z,rfl⟩ i hi
     rw [slot_ofFull, iterate_verschiebung_coeff_eq_zero _ hi]
 

@@ -260,7 +260,7 @@ theorem meshCellBackgroundPotentialEnergy_eq (M : ABKModel d) (n : ℤ) (h : ℕ
       ((Annealed.sigmaBar M n : ℝ))⁻¹ *
         Ch02.average (cubeDomain R)
           (fun x => vecNormSq (e' + (wD omega.val).toH1Function.grad x)) := by
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hpt : (fun x =>
       vecNormSq ((meshCellBackground M n h Kc e e' wD wN R omega).potential x)) =
       fun x => ((Annealed.sigmaBar M n : ℝ))⁻¹ *
@@ -286,7 +286,7 @@ theorem meshCellBackgroundFluxEnergy_eq (M : ABKModel d) (n : ℤ) (h : ℕ) (Kc
         Ch02.average (cubeDomain R)
           (fun x => vecNormSq (e + neumannFluxField (Annealed.sigmaBar M n) omega.val n
             (n + (h : ℤ)) e' (wN omega.val) x)) := by
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hpt : (fun x =>
       vecNormSq ((meshCellBackground M n h Kc e e' wD wN R omega).flux x)) =
       fun x => ((Annealed.sigmaBar M n : ℝ)) *

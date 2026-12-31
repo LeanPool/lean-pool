@@ -108,7 +108,8 @@ private theorem reciprocalTensorSymbol_conjugate_apply
   intro u w
   have h := LinearMap.congr_fun (reciprocalTensorSymbol_congr i₀ i₁ j₀ j₁ p (-p') q (-q'))
     (u.symm v)
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.comp_neg, LinearMap.neg_comp] at h
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.comp_neg,
+    LinearMap.neg_comp] at h
   refine h.trans ?_
   exact congrArg _ (u.apply_symm_apply v)
 

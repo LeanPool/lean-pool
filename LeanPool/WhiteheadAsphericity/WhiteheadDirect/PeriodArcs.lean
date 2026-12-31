@@ -27,19 +27,23 @@ open TwoSphere
 /-- The boundary sphere of the two-dimensional coordinate disk. -/
 abbrev S := Metric.sphere (0 : Fin 2 → ℝ) 1
 
+theorem high_mem (t : I) : min 1 (2 * (t : ℝ)) ∈ I :=
+  ⟨le_min zero_le_one (by linarith [t.property.1]),min_le_left _ _⟩
+
+theorem low_mem (t : I) : max 0 (2 * (t : ℝ) - 1) ∈ I :=
+  ⟨le_max_left _ _,max_le zero_le_one (by linarith [t.property.2])⟩
+
 /-- Advance from zero to one on the first half of the interval and hold at one thereafter. -/
-def high (t : I) : I :=
-  ⟨min 1 (2 * (t : ℝ)),le_min zero_le_one (by linarith [t.2.1]),min_le_left _ _⟩
+def high (t : I) : I := ⟨min 1 (2 * (t : ℝ)),high_mem t⟩
 
 /-- Hold at zero on the first half of the interval and advance to one thereafter. -/
-def low (t : I) : I :=
-  ⟨max 0 (2 * (t : ℝ) - 1),le_max_left _ _,max_le zero_le_one (by linarith [t.2.2])⟩
+def low (t : I) : I := ⟨max 0 (2 * (t : ℝ) - 1),low_mem t⟩
 
 theorem continuous_high : Continuous high :=
-  (continuous_const.min (continuous_const.mul continuous_subtype_val)).subtype_mk _
+  (continuous_const.min (continuous_const.mul continuous_subtypeVal)).subtype_mk _
 
 theorem continuous_low : Continuous low :=
-  (continuous_const.max ((continuous_const.mul continuous_subtype_val).sub
+  (continuous_const.max ((continuous_const.mul continuous_subtypeVal).sub
     continuous_const)).subtype_mk _
 
 theorem extreme (t : I) : high t = 1 ∨ low t = 0 := by
@@ -57,19 +61,19 @@ theorem sum_coords (t : I) : (high t : ℝ) + (low t : ℝ) = 2 * t := by
 
 theorem param (u v : I) (h : u = 1 ∨ v = 0) : ∃ t : I, high t = u ∧ low t = v := by
   let t : I := ⟨((u : ℝ) + v) / 2, by
-    exact ⟨by linarith [u.2.1,v.2.1], by linarith [u.2.2,v.2.2]⟩⟩
+    exact ⟨by linarith [u.property.1,v.property.1], by linarith [u.property.2,v.property.2]⟩⟩
   have he : 2 * (t : ℝ) = (u : ℝ) + v := by dsimp [t]; ring
   refine ⟨t,Subtype.ext ?_,Subtype.ext ?_⟩
   · change min 1 (2 * (t : ℝ)) = _
     rw [he]
     rcases h with rfl | rfl
-    · exact min_eq_left (by simp [v.2.1])
-    · simpa only [Set.Icc.coe_zero,add_zero] using min_eq_right u.2.2
+    · exact min_eq_left (by simp [v.property.1])
+    · simpa only [Set.Icc.coe_zero,add_zero] using min_eq_right u.property.2
   · change max 0 (2 * (t : ℝ) - 1) = _
     rw [he]
     rcases h with rfl | rfl
-    · rw [Set.Icc.coe_one,add_sub_cancel_left,max_eq_right v.2.1]
-    · rw [Set.Icc.coe_zero,add_zero,max_eq_left (sub_nonpos.mpr u.2.2)]
+    · rw [Set.Icc.coe_one,add_sub_cancel_left,max_eq_right v.property.1]
+    · rw [Set.Icc.coe_zero,add_zero,max_eq_left (sub_nonpos.mpr u.property.2)]
 
 /-- Package two unit-interval coordinates as a square point. -/
 def pair (u v : I) : Square 2 := fun i => if i = 0 then u else v
@@ -95,7 +99,7 @@ def first : C(I,S) where
     · exact ⟨1,Or.inl h⟩⟩
   continuous_toFun := by
     apply continuous_induced_rng.mpr
-    have h := continuous_subtype_val.comp
+    have h := continuous_subtypeVal.comp
       (pack.continuous.comp (pair_continuous continuous_high continuous_low))
     exact h
 
@@ -108,7 +112,7 @@ def second : C(I,S) where
     · exact ⟨0,Or.inl h⟩⟩
   continuous_toFun := by
     apply continuous_induced_rng.mpr
-    have h := continuous_subtype_val.comp
+    have h := continuous_subtypeVal.comp
       (pack.continuous.comp (pair_continuous continuous_low continuous_high))
     exact h
 

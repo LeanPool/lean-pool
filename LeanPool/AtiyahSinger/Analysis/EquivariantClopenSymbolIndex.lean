@@ -78,10 +78,10 @@ theorem EquivariantEllipticSymbolData.exists_clopen_decomposition :
   let f (i : Fin k) : C(U i, M) := ContinuousMap.subtypeVal (U i : Set M)
   let : ∀ i, IsSmoothComplexBundle (n := n) (r := E.rank)
       ((f i : U i → M) *ᵖ a.source.Fiber) := fun i ↦
-    isSmoothComplexBundle_pullback a.source.Fiber (f i) contMDiff_subtype_val
+    isSmoothComplexBundle_pullback a.source.Fiber (f i) contMDiff_subtypeVal
   let : ∀ i, IsSmoothComplexBundle (n := n) (r := F.rank)
       ((f i : U i → M) *ᵖ a.target.Fiber) := fun i ↦
-    isSmoothComplexBundle_pullback a.target.Fiber (f i) contMDiff_subtype_val
+    isSmoothComplexBundle_pullback a.target.Fiber (f i) contMDiff_subtypeVal
   let EU (i : Fin k) := E.restrictOpen (U i)
   let FU (i : Fin k) := F.restrictOpen (U i)
   let τE (i : Fin k) : letI := modelTopology (EuclideanSpace ℂ (Fin E.rank)) (EU i).Fiber
@@ -92,10 +92,10 @@ theorem EquivariantEllipticSymbolData.exists_clopen_decomposition :
     a.targetAction.modelPullback (f i) (heq i)
   have hτE (i : Fin k) : (τE i).IsSmooth (n := n) (r := E.rank) IG :=
     a.sourceAction.modelPullback_isSmooth IG a.source_smooth (f i) (heq i)
-      contMDiff_subtype_val
+      contMDiff_subtypeVal
   have hτF (i : Fin k) : (τF i).IsSmooth (n := n) (r := F.rank) IG :=
     a.targetAction.modelPullback_isSmooth IG a.target_smooth (f i) (heq i)
-      contMDiff_subtype_val
+      contMDiff_subtypeVal
   -- Realize precisely the supplied homogeneous symbol with its specified bundle actions.
   obtain ⟨μ, hμ, _⟩ := exists_invariant_smoothPositiveMeasure G IG (n := n) (M := M)
   let := hμ
@@ -133,14 +133,14 @@ theorem EquivariantEllipticSymbolData.exists_clopen_decomposition :
       (τE i).smoothSectionRepresentation IG (hτE i) g
         (smoothSectionRestriction E.Fiber (U i) u) :=
     a.sourceAction.smoothSectionPullback_intertwines
-      IG a.source_smooth (f i) (heq i) contMDiff_subtype_val g u
+      IG a.source_smooth (f i) (heq i) contMDiff_subtypeVal g u
   have hresF (i : Fin k) (g : G) (v : smoothSections (n := n) (r := F.rank) F.Fiber) :
       smoothSectionRestriction F.Fiber (U i)
         (a.targetAction.smoothSectionRepresentation IG a.target_smooth g v) =
       (τF i).smoothSectionRepresentation IG (hτF i) g
         (smoothSectionRestriction F.Fiber (U i) v) :=
     a.targetAction.smoothSectionPullback_intertwines
-      IG a.target_smooth (f i) (heq i) contMDiff_subtype_val g v
+      IG a.target_smooth (f i) (heq i) contMDiff_subtypeVal g v
   have hZ (i : Fin k) (g : G) (u : smoothSections (n := n) (r := E.rank)
       (E.restrictOpen (U i)).Fiber) :
       Z i ((τE i).smoothSectionRepresentation IG (hτE i) g u) =

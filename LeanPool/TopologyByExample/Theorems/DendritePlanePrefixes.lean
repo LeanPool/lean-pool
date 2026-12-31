@@ -81,7 +81,7 @@ theorem exists_next_planePrefix (n : ℕ) (E : PlanePrefixEmbedding a d n)
   by_cases hn : d n ∈ prefixCarrier a d n
   · have heq := prefixCarrier_succ_eq hX a d n hn
     let r : C(PrefixStage a d (n + 1), PrefixStage a d n) :=
-      (prefixCoordinate hX a d n).comp ⟨Subtype.val, continuous_subtype_val⟩
+      (prefixCoordinate hX a d n).comp ⟨Subtype.val, continuous_subtypeVal⟩
     have hr (z : PrefixStage a d (n + 1)) : (r z).val = z.val := by
       exact congrArg Subtype.val (prefixCoordinate_apply hX a d n
         ⟨z.val, by

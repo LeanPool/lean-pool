@@ -412,7 +412,7 @@ theorem lemma9_integral_factor_ge_one {s : ℝ} (hs : 4 ≤ s) :
   have hel : exp l = (s - 1) * L * exp 3 := by
     rw [hl, exp_add, exp_add, hL, exp_log (by linarith), exp_log (by linarith)]
   have he3 : 20 ≤ exp 3 := by
-    have : exp 3 = exp 1 ^ 3 := by rw [← exp_nat_mul]; norm_num
+    have : exp 3 = exp 1 ^ 3 := by rw [← exp_natCast_mul]; norm_num
     rw [this]
     have h := pow_le_pow_left₀ (by norm_num) exp_one_gt_d9.le 3
     norm_num at h

@@ -462,7 +462,7 @@ def IsWeakStage (law : BirthLaw) (P : ProvParams) (φ₀ : Vec 2 → ℝ) (hφ�
     (M Mnat Jw dW DW : ℕ) (nW : ℕ+) (kW : InvConsts) (a T₀ σw CL Cχ χw : ℝ)
     (Gw : GenStage D ScalarH Dm b j₀) (aM : ℝ) : Prop :=
   a ≤ aM ∧ aM ≤ a + 6 * Jw * ocTauPP D.α D.q D.Λ (M + 1) ∧
-    Gw.level = M ∧ Gw.fam.HasDepthAtMost dW ∧ (∀ v : CompIn Gw.comps, v.1.births = []) ∧
+    Gw.level = M ∧ Gw.fam.HasDepthAtMost dW ∧ (∀ v : CompIn Gw.comps, v.val.births = []) ∧
     ((∀ v u (γ : Gw.fam.Γ v u), ∃ k tag, Gw.prov v u γ = .seed k tag) ∧
       Gw.HasCertifiedExports M ∧ IsSeedPointwiseMolecular law kW Gw aM (a + T₀)) ∧
     (∀ v u (γ : Gw.fam.Γ v u), (Gw.fam.identity v u γ).maxOrder ≤ DW ∧
@@ -483,10 +483,10 @@ and its bound on `U_M - UTilde_M` gives the second). -/
 def IsWeakPaired (P : ProvParams) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (law : BirthLaw)
     (M Kw L : ℕ) (nW : ℕ+) (a T₀ σw χw cK CK : ℝ) (f : Vec 2 → ℝ)
     (Gw : GenStage D ScalarH Dm b j₀) (aM : ℝ)
-    (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root))
-    (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-    (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
-    (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + Dm - 1) (ScalarH u.1.root)) : Prop :=
+    (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root))
+    (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+    (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
+    (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + Dm - 1) (ScalarH u.val.root)) : Prop :=
   ∫ z, φ₀ z = 1 ∧
     Gw.IsRegSolution P (fun _ => isoPairedKernel 0 nW) (fun _ => isoPairedKernel 0 nW) φ₀ hφ₀
       (D.κ M) (streamVel (D.Φ M)) Kw aM (a + T₀) U₀ (fun _ _ => 0) (fun _ _ => 0) U Uw Uk ∧
@@ -512,13 +512,13 @@ more `L²` orders in two dimensions. -/
 def IsWeakReadout (law : BirthLaw) (M Jw Lw Kw : ℕ) (κ a τ T₀ s Pw cK Cread Cid : ℝ)
     (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ) (Gw : GenStage D ScalarH Dm b j₀)
     (Ww : ℝ → (CompIn Gw.comps → Vec 2 → ℝ) → Vec 2 → ℝ)
-    (V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root)) : Prop :=
+    (V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root)) : Prop :=
   IsWeakSolutionOn (streamVel (D.Φ (M + Jw))) κ a (a + T₀) f θ ∧
     (∀ t (z₁ z₂ : CompIn Gw.comps → Vec 2 → ℝ) (c : ℝ),
       (∀ v, ContDiff ℝ ((Lw + 3 : ℕ) : ℕ∞) (z₁ v)) →
       (∀ v, ContDiff ℝ ((Lw + 3 : ℕ) : ℕ∞) (z₂ v)) →
       Ww t (fun v => z₁ v + c • z₂ v) = Ww t z₁ + c • Ww t z₂) ∧
-    (∀ t (z : ∀ v : CompIn Gw.comps, TorusHk (Lw + 5) (ScalarH v.1.root)) (az : CompIn Gw.comps →
+    (∀ t (z : ∀ v : CompIn Gw.comps, TorusHk (Lw + 5) (ScalarH v.val.root)) (az : CompIn Gw.comps →
       Vec 2 → ℝ),
       (∀ v, IsClassicalRep (z v) (az v) (Lw + 3)) →
       CsNormLe s (Ww t az)
@@ -601,10 +601,10 @@ normalization, and the slow quiet margin of half-width `τ'_M` around the endpoi
 (Proposition 14.10(a) of the paper; the endpoint is the midpoint of an actual slow quiet margin of
 level `M`, which the initial discrepancy uses). -/
 def IsTerminalPrepMap (M Kw Kout : ℕ) (c C : ℝ) (Gw : GenStage D ScalarH Dm b j₀) (aM tp : ℝ)
-    (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn Gw.comps, TorusHk Kout (ScalarH v.1.root))) : Prop :=
+    (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn Gw.comps, TorusHk Kout (ScalarH v.val.root))) : Prop :=
   tp ∈ ocQuietTimes D.α D.q D.Λ D.ζ M ∧ aM + c * D.termH M ≤ tp ∧ tp ≤ aM + C * D.termH M ∧
-    (∀ (cv : CompIn Gw.comps → ℝ) (X : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)),
+    (∀ (cv : CompIn Gw.comps → ℝ) (X : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)),
       (∀ v, (X v).toFunction.jet (valueIndex2 Kw) =ᵐ[volume.restrict AVenhance.unitCube]
         fun _ => cv v) →
       ∀ v, (Pterm X v).toFunction.jet (valueIndex2 Kout) =ᵐ[volume.restrict AVenhance.unitCube]
@@ -615,9 +615,9 @@ def IsTerminalPrepMap (M Kw Kout : ℕ) (c C : ℝ) (Gw : GenStage D ScalarH Dm 
 /-- The model bounds of the capped preparation for one datum (Proposition 14.10(a) of the paper). -/
 def IsTerminalPrepBounds (law : BirthLaw) (M Kw Kout k₀ : ℕ) (hk₀w : k₀ ≤ Kw) (hk₀o : k₀ ≤ Kout)
     (cr cK C QT : ℝ) (f : Vec 2 → ℝ) (Gw : GenStage D ScalarH Dm b j₀) (aM tp : ℝ)
-    (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn Gw.comps, TorusHk Kout (ScalarH v.1.root)))
-    (V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root)) : Prop :=
+    (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn Gw.comps, TorusHk Kout (ScalarH v.val.root)))
+    (V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root)) : Prop :=
   weightedNorm (D.termRho cr M) (Gw.mass law) (fun _ => 1) (Pterm fun v => V v aM) ≤
       C * Real.sqrt (l2NormSq f) ∧
     weightedNorm 1 (Gw.mass law) (fun _ => 1)
@@ -631,16 +631,16 @@ def IsTerminalPrepBounds (law : BirthLaw) (M Kw Kout k₀ : ℕ) (hk₀w : k₀ 
 
 /-- The trace of the first coarse family: `g` on the empty words, zero on new words. -/
 def IsTerminalTrace (Gw Gt : GenStage D ScalarH Dm b j₀) {K : ℕ}
-    (g : ∀ v : CompIn Gw.comps, TorusHk K (ScalarH v.1.root))
-    (Z₀ : ∀ v' : CompIn Gt.comps, TorusHk K (ScalarH v'.1.root)) : Prop :=
-  (∀ v' (hv : v'.1 ∈ Gw.comps), Z₀ v' = g ⟨v'.1, hv⟩) ∧ ∀ v', v'.1 ∉ Gw.comps → Z₀ v' = 0
+    (g : ∀ v : CompIn Gw.comps, TorusHk K (ScalarH v.val.root))
+    (Z₀ : ∀ v' : CompIn Gt.comps, TorusHk K (ScalarH v'.val.root)) : Prop :=
+  (∀ v' (hv : v'.val ∈ Gw.comps), Z₀ v' = g ⟨v'.val, hv⟩) ∧ ∀ v', v'.val ∉ Gw.comps → Z₀ v' = 0
 
 /-- `T g` for a classical field `g` on the weak components: the glued Eulerian lift at the terminal
 slow length `ρ = c_r√(κ_{M-1}τ_M'')`. -/
 def termLiftedRep (Gw : GenStage D ScalarH Dm b j₀) (M N depth : ℕ) (cr : ℝ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
-    (g : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root) :
-    ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
+    (g : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root) :
+    ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root :=
   fun t x => gluedLift (ocObsPulses D.α D.q D.Λ M t t) (fun k => ocCutoff D.α D.q D.Λ M k)
     (D.cellScaleSq M) (cr * liftLength D M) (D.eps M)
     (ocDStar D.q D.Λ M (D.κ M) (D.κ (M - 1)) / (cr * liftLength D M)) N depth CcT
@@ -650,11 +650,11 @@ def termLiftedRep (Gw : GenStage D ScalarH Dm b j₀) (M N depth : ℕ) (cr : �
 /-- The lifted field `T_MPR_TZ` of the terminal passage (covariance anchored at `t_p`, slow length
 `ρ = c_r√(Bh)`). -/
 def IsTerminalLiftedField (Gw Gt : GenStage D ScalarH Dm b j₀) (M p Kout N depth sX sZ : ℕ)
-    (η₀ tp tf cr : ℝ) (Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk Kout (ScalarH v.1.root)) {K : ℕ}
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
-    (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kout - 2 * p) (ScalarH v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root)
-    (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk K (ScalarH v.1.root)) : Prop :=
+    (η₀ tp tf cr : ℝ) (Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk Kout (ScalarH v.val.root)) {K : ℕ}
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
+    (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kout - 2 * p) (ScalarH v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root)
+    (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk K (ScalarH v.val.root)) : Prop :=
   (∀ (k : ℤ) (hk : Odd k),
     IsLiftSequence (familyLiftData D M k (nativeChain M k) (cr * liftLength D M)
         (Gw.fam.fiber ⟨k, hk⟩ (Gw.actual ⟨k, hk⟩)))
@@ -717,9 +717,9 @@ def IsSeedEncoding {Dt Ds : ℕ} (Pt : ProvParams) (lawT : BirthLaw) (rootM root
     (seedKt freshKt seedKc : ℕ → KernelSpec)
     (Gt : GenStage D ScalarH Dt b j₀) (seed : GenStage D ScalarH Ds b j₀)
     (ι : CompIn Gt.comps ≃ CompIn seed.comps) : Prop :=
-  seed.level = Gt.level ∧ (∀ v, (ι v).1.births = []) ∧
-    (∀ v, rootM (ι v).1.root = Gt.mass lawT v ∧ rootR (ι v).1.root = Gt.readoutWeight lawT v) ∧
-    (∀ p, (seed.actual p).1 = (Gt.actual p).1) ∧ (∀ p, seed.fam.piece p = Gt.fam.piece p) ∧
+  seed.level = Gt.level ∧ (∀ v, (ι v).val.births = []) ∧
+    (∀ v, rootM (ι v).val.root = Gt.mass lawT v ∧ rootR (ι v).val.root = Gt.readoutWeight lawT v) ∧
+    (∀ p, (seed.actual p).val = (Gt.actual p).val) ∧ (∀ p, seed.fam.piece p = Gt.fam.piece p) ∧
     (∀ p t, seed.fam.weight p t = Gt.fam.weight p t) ∧
     ∃ (e : ∀ v u, Gt.fam.Γ v u ≃ seed.fam.Γ (ι v) (ι u)) (idx : ∀ v u, Gt.fam.Γ v u → ℕ),
       (∀ v u (γ : Gt.fam.Γ v u) v' u' (γ' : Gt.fam.Γ v' u'),
@@ -731,7 +731,7 @@ def IsSeedEncoding {Dt Ds : ℕ} (Pt : ProvParams) (lawT : BirthLaw) (rootM root
         (seed.fam.identity (ι v) (ι u) (e v u γ)).record = (Gt.fam.identity v u γ).record ∧
         (seed.fam.identity (ι v) (ι u) (e v u γ)).maxOrder = (Gt.fam.identity v u γ).maxOrder ∧
         ∀ (p : OddSlot) (c : StageCtx D b j₀ seed.level p) (c' : StageCtx D b j₀ Gt.level p),
-          c.1 = c'.1 → ∀ (d : ℕ) (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2),
+          c.val = c'.val → ∀ (d : ℕ) (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2),
           seed.fam.flux p c (ι v) (ι u) (e v u γ) d I t X z = Gt.fam.flux p c' v u γ d I t X z
 end
 
@@ -780,36 +780,36 @@ def TerminalFamilyClauses (Pt : ProvParams) (seedKt freshKt : ℕ → KernelSpec
     (f : Vec 2 → ℝ) (Gw Gt : GenStage D ScalarH Dm b j₀) {Ds : ℕ} (seed : GenStage D ScalarH Ds b
       j₀)
     (ι : CompIn Gt.comps ≃ CompIn seed.comps)
-    (g : ∀ v : CompIn Gw.comps, TorusHk Kout (ScalarH v.1.root))
-    (Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk Kout (ScalarH v.1.root)) : Prop :=
-  ∃ (Z₀ : ∀ v : CompIn Gt.comps, TorusHk Kout (ScalarH v.1.root))
-    (Zw : ∀ v : CompIn Gt.comps, ℝ → TorusHk (Kout + 1) (ScalarH v.1.root))
-    (Zk : ∀ v u (_ : Gt.fam.Γ v u), ℝ → TorusHk (Kout + Dm - 1) (ScalarH u.1.root)),
+    (g : ∀ v : CompIn Gw.comps, TorusHk Kout (ScalarH v.val.root))
+    (Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk Kout (ScalarH v.val.root)) : Prop :=
+  ∃ (Z₀ : ∀ v : CompIn Gt.comps, TorusHk Kout (ScalarH v.val.root))
+    (Zw : ∀ v : CompIn Gt.comps, ℝ → TorusHk (Kout + 1) (ScalarH v.val.root))
+    (Zk : ∀ v u (_ : Gt.fam.Γ v u), ℝ → TorusHk (Kout + Dm - 1) (ScalarH u.val.root)),
     IsTerminalTrace Gw Gt g Z₀ ∧
     Gt.IsRegSolution Pt seedKt freshKt φ₀ hφ₀ (D.termB M) (streamVel (D.Φ (M - 1))) Kout tp tf Z₀
       (fun _ _ => 0) (fun _ _ => 0) Z Zw Zk ∧
     ENNReal.ofReal (weightedNorm (D.termRho cr M) (Gw.mass lawW) (fun _ => 1) g) +
         strongEnergy (D.termRho cr M) (D.termB M) (Gt.mass lawT) tp tf Z Zw ≤
       ENNReal.ofReal (C * Real.sqrt (l2NormSq f)) ∧
-    ∃ fn : ∀ v : CompIn seed.comps, TorusHk 0 (ScalarH v.1.root),
+    ∃ fn : ∀ v : CompIn seed.comps, TorusHk 0 (ScalarH v.val.root),
       (∀ v, fn (ι v) = truncateTorusHk (Nat.zero_le Kout) (Z v sn)) ∧
-      weightedNorm 1 (fun v => rootM v.1.root) (fun _ => 1) fn ≤ Centry * Real.sqrt (l2NormSq f)
+      weightedNorm 1 (fun v => rootM v.val.root) (fun _ => 1) fn ≤ Centry * Real.sqrt (l2NormSq f)
 
 /-- The terminal identity and the total scalar error. -/
 def EntryIdentityClauses (Gw Gt : GenStage D ScalarH Dm b j₀) (M pT Kout Kw Lw NT depth sX sZ : ℕ)
     (η₀ tp a τ T₀ s Pw PT C cr : ℝ) (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ)
     (Ww : ℝ → (CompIn Gw.comps → Vec 2 → ℝ) → Vec 2 → ℝ)
-    (V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-    (Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk Kout (ScalarH v.1.root)) : Prop :=
-  (∃ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
-      (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kout - 2 * pT) (ScalarH v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root)
-      (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk 0 (ScalarH v.1.root)),
+    (V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+    (Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk Kout (ScalarH v.val.root)) : Prop :=
+  (∃ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
+      (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kout - 2 * pT) (ScalarH v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root)
+      (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk 0 (ScalarH v.val.root)),
     IsTerminalLiftedField Gw Gt M pT Kout NT depth sX sZ η₀ tp (a + T₀) cr Z CcT PZ aRep û) ∧
-  ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
-    (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kout - 2 * pT) (ScalarH v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root)
-    (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk 0 (ScalarH v.1.root)),
+  ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
+    (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kout - 2 * pT) (ScalarH v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root)
+    (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk 0 (ScalarH v.val.root)),
     IsTerminalLiftedField Gw Gt M pT Kout NT depth sX sZ η₀ tp (a + T₀) cr Z CcT PZ aRep û →
     ∀ t ∈ Set.Icc tp (a + T₀), ∀ aV : CompIn Gw.comps → Vec 2 → ℝ,
       (∀ v, IsClassicalRep (V v t) (aV v) (Lw + 3)) →
@@ -860,20 +860,20 @@ def TerminalRetainedClauses (lawT : BirthLaw) (Pt : ProvParams) (seedKt freshKt 
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (cker : ℕ → ℝ) (M K : ℕ) (cr tp tf : ℝ)
     (Gt : GenStage D ScalarH Dm b j₀) : Prop :=
   (∀ kk ≤ K, SchurBound (1 / 8) (kernelSchurMatrix (ι := CompIn Gt.comps)
-      (h := fun v => ScalarH v.1.root) (Γ := Gt.fam.Γ) (G := fun _ u _ => ScalarH u.1.root)
+      (h := fun v => ScalarH v.val.root) (Γ := Gt.fam.Γ) (G := fun _ u _ => ScalarH u.val.root)
       (D.κ (M - 1)) (D.termRho cr M) (fun v => Gt.mass lawT v) kk Dm tp tf cker
       (fun v u γ => (Gt.kernelOf Pt seedKt freshKt v u γ).width)
-      (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
-      (fun v u γ d => Gt.physCoeff v u γ d.1))) ∧
+      (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
+      (fun v u γ d => Gt.physCoeff v u γ d.val))) ∧
   (∀ v u (γ : Gt.fam.Γ v u), ∀ ϱ : ℝ, 0 < ϱ → ∀ kk ≤ K,
     IsSpatialRegularizerTorus ϱ kk Dm tp tf cker
       (Gt.kernelOf Pt seedKt freshKt v u γ).width
       (Gt.sysS Pt seedKt freshKt φ₀ hφ₀ v u γ)) ∧
   ∀ v u (γ : Gt.fam.Γ v u) (d : ↥(Finset.Icc 2 Dm)),
-    (Measurable fun p : Set.Icc tp tf × Vec 2 => Gt.physCoeff v u γ d.1 p.1 p.2) ∧
-    (∀ t ∈ Set.Icc tp tf, ContDiff ℝ (K : ℕ) (Gt.physCoeff v u γ d.1 t)) ∧
-    (∀ t ∈ Set.Icc tp tf, AVenhance.IsZ2Periodic (Gt.physCoeff v u γ d.1 t)) ∧
-    coefficientSeminorm (D.termRho cr M) K tp tf (Gt.physCoeff v u γ d.1) ≠ ⊤
+    (Measurable fun p : Set.Icc tp tf × Vec 2 => Gt.physCoeff v u γ d.val p.1 p.2) ∧
+    (∀ t ∈ Set.Icc tp tf, ContDiff ℝ (K : ℕ) (Gt.physCoeff v u γ d.val t)) ∧
+    (∀ t ∈ Set.Icc tp tf, AVenhance.IsZ2Periodic (Gt.physCoeff v u γ d.val t)) ∧
+    coefficientSeminorm (D.termRho cr M) K tp tf (Gt.physCoeff v u γ d.val) ≠ ⊤
 
 /-- The seed side of the terminal route for the retained family `Gt`: a re-rooting onto a seed at
 the order index `Ds`, its seed clauses, and the certificates of `Gt`. -/
@@ -906,13 +906,13 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 def TerminalResidualClauses (PW : ProvParams) (seedK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (hφ₀ : Integrable φ₀) (lawW : BirthLaw) (M Kw k₀ : ℕ) (hk : k₀ ≤ Kw) (cK C bill tp tf : ℝ)
     (f : Vec 2 → ℝ) (Gw : GenStage D ScalarH Dm b j₀)
-    (V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-    (Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
-    (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk k₀ (ScalarH v.1.root))
-    (wHat : ∀ v : CompIn Gw.comps, ℝ → TorusHk (k₀ + 1) (ScalarH v.1.root)) : Prop :=
-  ∃ (Rres : ∀ v : CompIn Gw.comps, ℝ → TorusHk k₀ (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
-    (qres : ∀ v : CompIn Gw.comps, ℝ → TorusHk k₀ (ScalarH v.1.root))
-    (ek : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (k₀ + Dm - 1) (ScalarH u.1.root)),
+    (V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+    (Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
+    (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk k₀ (ScalarH v.val.root))
+    (wHat : ∀ v : CompIn Gw.comps, ℝ → TorusHk (k₀ + 1) (ScalarH v.val.root)) : Prop :=
+  ∃ (Rres : ∀ v : CompIn Gw.comps, ℝ → TorusHk k₀ (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
+    (qres : ∀ v : CompIn Gw.comps, ℝ → TorusHk k₀ (ScalarH v.val.root))
+    (ek : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (k₀ + Dm - 1) (ScalarH u.val.root)),
     Gw.IsRegSolution PW seedK seedK φ₀ hφ₀ (D.κ M) (streamVel (D.Φ M)) k₀ tp tf
       (fun v => truncateTorusHk hk (V v tp) - û v tp) Rres qres
       (fun v t => truncateTorusHk hk (V v t) - û v t)

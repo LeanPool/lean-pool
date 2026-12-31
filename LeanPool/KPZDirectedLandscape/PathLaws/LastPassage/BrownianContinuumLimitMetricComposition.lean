@@ -239,7 +239,7 @@ theorem brownian_limit_slab_independence_and_metric_composition
       (∀ (ι : Type) (Y : ι → Type) [∀ i, TopologicalSpace (Y i)]
         [∀ i, SecondCountableTopology (Y i)] [∀ i, LocallyCompactSpace (Y i)]
         (c : ∀ i, C(Y i, X)) (a b : ι → ℝ),
-        (∀ i y, a i ≤ (c i y).1 2) → (∀ i y, (c i y).1 3 ≤ b i) →
+        (∀ i y, a i ≤ (c i y).val 2) → (∀ i y, (c i y).val 3 ≤ b i) →
         (∀ i j, i ≠ j → b i ≤ a j ∨ b j ≤ a i) →
         ProbabilityTheory.iIndepFun (fun i (g : C(X, ℝ)) => g.comp (c i)) P.toMeasure) ∧
       (∀ᵐ g ∂P.toMeasure, ∀ (x y t r s : ℝ) (htr : t < r) (hrs : r < s),

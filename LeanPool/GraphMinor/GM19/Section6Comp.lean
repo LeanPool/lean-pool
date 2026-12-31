@@ -33,19 +33,20 @@ theorem preconnected_iff_connIn (D : Drawing S) (X : Set S) : (D.adj.induce X).P
   · intro h Y hY ⟨a, ha⟩ hc
     refine Subset.antisymm hY fun b hb => ?_
     obtain ⟨w⟩ := h ⟨a, hY ha⟩ ⟨b, hb⟩
-    have key : ∀ {p q : X}, (D.adj.induce X).Walk p q → p.1 ∈ Y → q.1 ∈ Y := fun w => by
+    have key : ∀ {p q : X}, (D.adj.induce X).Walk p q → p.val ∈ Y → q.val ∈ Y := fun w => by
       induction w with
       | nil => exact id
       | cons hadj _ ih => exact fun hp => ih (hc _ hp _ (Subtype.coe_prop _) hadj)
     exact key w ha
   · intro h a b
     let Y : Set S := {y | ∃ hy : y ∈ X, (D.adj.induce X).Reachable a ⟨y, hy⟩}
-    have hY : Y = X := h Y (fun y hy => hy.1) ⟨a.1, a.2, .refl _⟩ (fun p ⟨hpX, hr⟩ q hq hadj =>
+    have hY : Y = X := h Y (fun y hy => hy.1) ⟨a.val, a.property, .refl _⟩ (fun p ⟨hpX,
+        hr⟩ q hq hadj =>
       ⟨hq, hr.trans (SimpleGraph.Adj.reachable (G := D.adj.induce X) (u := ⟨p, hpX⟩) (v
         := ⟨q, hq⟩) hadj)⟩)
-    have hb : b.1 ∈ Y := by
+    have hb : b.val ∈ Y := by
       rw [hY]
-      exact b.2
+      exact b.property
     obtain ⟨_, hr⟩ := hb
     exact hr
 

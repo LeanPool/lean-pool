@@ -212,7 +212,7 @@ theorem RunsWithin.m0Prog (hO : MeetsContractOn DV rebaseOps X.O)
           ↥(GensData.denote (n + (Luks.maxBlocks N gs w.1).length) (m0Model X.O n N gs w).1.2.1),
         ∀ (g : ↥(GensData.denote N gs)) (j : ℕ) (hj : j < n),
           ((θ g : Perm (Fin (n + (Luks.maxBlocks N gs w.1).length))) ⟨j, by omega⟩).val =
-            (g.1 ⟨j, by omega⟩).val := by
+            (g.val ⟨j, by omega⟩).val := by
   set G := GensData.denote N gs with hGdef
   set bs := Luks.maxBlocks N gs w.1 with hbsdef
   -- transitivity in the form of `maxBlocks_spec`
@@ -284,7 +284,7 @@ theorem RunsWithin.m0Prog (hO : MeetsContractOn DV rebaseOps X.O)
     exact ⟨g, rfl⟩
   have hval' : GensData.AllValid (n + k) G'.2.1 := hval.1
   have hpAt_lt : ∀ (g : ↥G) {i : ℕ} (hi : i < n),
-      pAt (rebaseHom hn hstr hw hbs hGb g) i = (g.1 ⟨i, by omega⟩).val := by
+      pAt (rebaseHom hn hstr hw hbs hGb g) i = (g.val ⟨i, by omega⟩).val := by
     intro g i hi
     rw [pAt_of_lt _ (by omega), rebaseHom_lt hn hstr hw hbs hGb g (show i < n from hi)]
   have hpAt_ge : ∀ (g : ↥G) {t : ℕ} (ht : t < k),
@@ -314,11 +314,11 @@ theorem RunsWithin.m0Prog (hO : MeetsContractOn DV rebaseOps X.O)
       obtain ⟨g, rfl⟩ := hmemR π hπ
       have hin := hwin i hi
       rw [hpAt_lt g hin]
-      have hgi : (g.1 ⟨i, hw.lt i hi⟩).val ∈ w.1 := hinv g.1 g.2 ⟨i, hw.lt i hi⟩ hi
+      have hgi : (g.val ⟨i, hw.lt i hi⟩).val ∈ w.1 := hinv g.val g.property ⟨i, hw.lt i hi⟩ hi
       rw [getD_labM0D (hwin _ hgi), getD_labM0D hin]
       obtain ⟨t, ht, hit, hbt⟩ := mf_block_of_mem hw hbs hi
       rw [hbt, List.map_singleton, hpAt_ge g ht,
-        blockMap_eq hw hbs hGb g.2 ht (u := ⟨i, hw.lt i hi⟩) hit]
+        blockMap_eq hw hbs hGb g.property ht (u := ⟨i, hw.lt i hi⟩) hit]
     · obtain ⟨b0, hb0, rfl⟩ : ∃ b0 ∈ bs, b0 = bs[0] := ⟨_, List.getElem_mem (by omega), rfl⟩
       obtain ⟨v0, hv0⟩ := List.exists_mem_of_ne_nil _ (hbs.2 _ hb0)
       obtain ⟨v1, hv1⟩ := List.exists_mem_of_ne_nil _ (hbs.2 _ (List.getElem_mem
@@ -340,7 +340,7 @@ theorem RunsWithin.m0Prog (hO : MeetsContractOn DV rebaseOps X.O)
     change (rebaseHom hn hstr hw hbs hGb g x).val ∈ (WinData.ofPoints (n + k) w.1).1
     simp only [WinData.ofPoints_fst]
     rw [rebaseHom_lt hn hstr hw hbs hGb g (show x.val < n from hwin _ hx)]
-    exact hinv g.1 g.2 ⟨x.val, hw.lt _ hx⟩ hx
+    exact hinv g.val g.property ⟨x.val, hw.lt _ hx⟩ hx
   · -- transitivity on the window
     intro x hx y hy
     change x.val ∈ (WinData.ofPoints (n + k) w.1).1 at hx
@@ -396,7 +396,7 @@ variable {N n : ℕ} {w : WinData} {bs : List (List ℕ)} {G : Subgroup (Perm (F
 
 theorem pAt_rebaseHom_lt (hn : n ≤ N) (hG : IsInvariant G (strSet n N)) (hw : w.Valid N)
     (hbs : IsBlockList w bs) (hGb : PermutesBlocks G bs) (g : ↥G) {i : ℕ} (hi : i < n) :
-    pAt (rebaseHom hn hG hw hbs hGb g) i = (g.1 ⟨i, by omega⟩).val := by
+    pAt (rebaseHom hn hG hw hbs hGb g) i = (g.val ⟨i, by omega⟩).val := by
   rw [pAt_of_lt _ (by omega), rebaseHom_lt hn hG hw hbs hGb g (show i < n from hi)]
 
 theorem pAt_rebaseHom_ge (hn : n ≤ N) (hG : IsInvariant G (strSet n N)) (hw : w.Valid N)
@@ -425,7 +425,7 @@ theorem mf_lab_mem_iff {gs : GensData} {L : LabelData} (hL : HintValid n N gs w 
       rw [← he]; exact hmem
     obtain ⟨x, hx, hxj⟩ := Finset.mem_smul_finset.1 hmem'
     have hb := baseHom_apply (hG := hL.base_inv) ⟨g, hg⟩ x
-    refine ⟨x.val, mem_labOf.1 hx, by have := x.2; omega, ?_⟩
+    refine ⟨x.val, mem_labOf.1 hx, by have := x.isLt; omega, ?_⟩
     have := congrArg Fin.val hb
     rw [show baseHom (GensData.denote N gs) n hL.base_inv ⟨g, hg⟩ x = ⟨j, hjm⟩ from hxj] at this
     exact this.symm
@@ -433,7 +433,7 @@ theorem mf_lab_mem_iff {gs : GensData} {L : LabelData} (hL : HintValid n N gs w 
     have hj'm : j' < N - n := by omega
     have hx : (⟨j', hj'm⟩ : Fin (N - n)) ∈ labOf n N L ⟨i, hw.lt i hi⟩ := mem_labOf.2 hj'
     have hb := congrArg Fin.val (baseHom_apply (hG := hL.base_inv) ⟨g, hg⟩ ⟨j', hj'm⟩)
-    have hjm : j < N - n := by have := (g ⟨n + j', hlt⟩).2; omega
+    have hjm : j < N - n := by have := (g ⟨n + j', hlt⟩).isLt; omega
     have hval : (baseHom (GensData.denote N gs) n hL.base_inv ⟨g, hg⟩ ⟨j', hj'm⟩) =
         ⟨j, hjm⟩ := by
       apply Fin.ext
@@ -817,7 +817,7 @@ theorem mf_sing_permutes {G : Subgroup (Perm (Fin N))} {O : List ℕ}
   obtain ⟨p, hp, rfl⟩ := hb
   obtain ⟨hpN, -, -⟩ := (horb p hp p).1 hp
   have hgp : (g ⟨p, hpN⟩).val ∈ O :=
-    (horb p hp _).2 ⟨hpN, (g ⟨p, hpN⟩).2, g, hg, rfl⟩
+    (horb p hp _).2 ⟨hpN, (g ⟨p, hpN⟩).isLt, g, hg, rfl⟩
   refine ⟨[(g ⟨p, hpN⟩).val], List.mem_map.2 ⟨_, hgp, rfl⟩, fun u hu => ?_⟩
   rw [List.mem_singleton] at hu ⊢
   rw [show u = ⟨p, hpN⟩ from Fin.ext hu]
@@ -925,54 +925,71 @@ private theorem m1_run {n N Borb Bgen : ℕ} {gs : GensData} {d : D.denote} {w :
       rebaseCost n N (N - n) (N - n) gs.length Bgen at hrc
     omega
 
+/-- When the labels are not constant on `O`, neither are the labels of the re-based group. -/
+private theorem labM1D_not_constant {n N : ℕ} {w : WinData} {L : LabelData}
+    (hwin : ∀ i ∈ w.1, i < n) {O : List ℕ} (hOnc : ncD n (N - n) L w.1 O = true) (k : ℕ)
+    (hOget : ∀ {t : ℕ} (ht : t < O.length), O.getD t 0 = O[t])
+    (hmw : ∀ i ∈ w.1, getB w.2 i = true) :
+    ∃ i ∈ (WinData.ofPoints (n + k) w.1).1,
+      ∃ j ∈ (WinData.ofPoints (n + k) w.1).1,
+        (Array.getD (labM1D n O L w.2) i []).toFinset ≠
+          (Array.getD (labM1D n O L w.2) j []).toFinset := by
+  obtain ⟨i, hi, j, hj, hne⟩ : ∃ i ∈ w.1, ∃ j ∈ w.1, SoJTree.setEqD (N - n)
+      (interO n O (L.getD i [])) (interO n O (L.getD j [])) = false := by
+    simp only [ncD, List.any_eq_true, Bool.not_eq_true'] at hOnc
+    exact hOnc
+  obtain ⟨x, hxm, hx⟩ : ∃ x < N - n,
+      ¬(x ∈ interO n O (L.getD i []) ↔ x ∈ interO n O (L.getD j [])) := by
+    by_contra hcon
+    push Not at hcon
+    rw [← Bool.not_eq_true] at hne
+    apply hne
+    rw [SoJTree.setEqD, List.all_eq_true]
+    intro y hy
+    simpa using hcon y (List.mem_range.1 hy)
+  have hxO : n + x ∈ O := by
+    simp only [mem_interO] at hx
+    tauto
+  obtain ⟨s, hs, hsO⟩ := List.getElem_of_mem hxO
+  have hsx : O.getD s 0 - n = x := by rw [hOget hs, hsO]; omega
+  refine ⟨i, by simpa using hi, j, by simpa using hj, fun heq => hx ?_⟩
+  have := congrArg (s ∈ ·) heq
+  simp only [List.mem_toFinset, eq_iff_iff] at this
+  rw [mem_labM1D (hwin i hi) (hmw i hi), mem_labM1D (hwin j hj) (hmw j hj), hsx] at this
+  simp only [mem_interO, hxO, and_true]
+  exact ⟨fun h => (this.1 ⟨hs, h⟩).2, fun h => (this.2 ⟨hs, h⟩).2⟩
+
 /-- **M1**: for valid hint data, re-base onto an orbit `O` of the base action on which the
 labels are not constant, with labels `lab ∩ O`. The new base has `k = |O| ≤ N − n` points, and
 `k < N − n` when the base action is not transitive. -/
-theorem RunsWithin.m1Prog (hO : MeetsContractOn DV m1Ops X.O)
-    (hPre : ∀ op x, m1Ops op → GroupPre DV op x → X.Pre op x) {n N : ℕ} {gs : GensData}
-    {d : D.denote} {w : WinData} {L : LabelData} (hGv : GroupValid DV N gs d) (hw : w.Valid N)
-    (hinv : IsInvariant (GensData.denote N gs) (w.denote N))
-    (hfaith : ∀ g ∈ GensData.denote N gs, (∀ j : Fin N, j.val < n → g j = j) → g = 1)
-    (htr : IsTransOn (GensData.denote N gs) (w.denote N)) (hL : HintValid n N gs w L)
-    {Borb Bgen : ℕ}
-    (hBo : X.B.call GroupOp.orbits ((N, gs, d), baseWin n N)
-      (X.O.run GroupOp.orbits ((N, gs, d), baseWin n N)) ≤ Borb)
-    (hB : X.B.call GroupOp.generate (n + (singD (m1O X.O n N (N, gs, d) w L)).length,
-        rebaseGens n N (singD (m1O X.O n N (N, gs, d) w L)) gs)
-      (rebaseModel X.O n N (singD (m1O X.O n N (N, gs, d) w L)) gs) ≤ Bgen) :
-    RunsWithin X body (Main.m1Prog n N (N, gs, d) w L) (m1Model X.O n N (N, gs, d) w L)
-        (m1Cost n N w.1.length gs.length Borb Bgen) ∧
-      (m1Model X.O n N (N, gs, d) w L).1.1 = n + (singD (m1O X.O n N (N, gs, d) w L)).length ∧
-      GroupValid DV (n + (singD (m1O X.O n N (N, gs, d) w L)).length)
-        (m1Model X.O n N (N, gs, d) w L).1.2.1 (m1Model X.O n N (N, gs, d) w L).1.2.2 ∧
-      HintValid n (n + (singD (m1O X.O n N (N, gs, d) w L)).length)
-        (m1Model X.O n N (N, gs, d) w L).1.2.1 (m1Model X.O n N (N, gs, d) w L).2.1
-        (m1Model X.O n N (N, gs, d) w L).2.2 ∧
-      (∀ g ∈ GensData.denote (n + (singD (m1O X.O n N (N, gs, d) w L)).length)
-          (m1Model X.O n N (N, gs, d) w L).1.2.1,
-        (∀ j : Fin (n + (singD (m1O X.O n N (N, gs, d) w L)).length), j.val < n → g j = j) →
-          g = 1) ∧
-      (m1Model X.O n N (N, gs, d) w L).2.1.Valid
-        (n + (singD (m1O X.O n N (N, gs, d) w L)).length) ∧
-      IsInvariant
-        (GensData.denote (n + (singD (m1O X.O n N (N, gs, d) w L)).length)
-          (m1Model X.O n N (N, gs, d) w L).1.2.1)
-        ((m1Model X.O n N (N, gs, d) w L).2.1.denote
-          (n + (singD (m1O X.O n N (N, gs, d) w L)).length)) ∧
-      IsTransOn
-        (GensData.denote (n + (singD (m1O X.O n N (N, gs, d) w L)).length)
-          (m1Model X.O n N (N, gs, d) w L).1.2.1)
-        ((m1Model X.O n N (N, gs, d) w L).2.1.denote
-          (n + (singD (m1O X.O n N (N, gs, d) w L)).length)) ∧
-      (singD (m1O X.O n N (N, gs, d) w L)).length ≤ N - n ∧
-      (¬ IsTransOn (GensData.denote N gs) (baseSet n N) →
-        (singD (m1O X.O n N (N, gs, d) w L)).length < N - n) ∧
-      ∃ θ : ↥(GensData.denote N gs) ≃*
-          ↥(GensData.denote (n + (singD (m1O X.O n N (N, gs, d) w L)).length)
-            (m1Model X.O n N (N, gs, d) w L).1.2.1),
-        ∀ (g : ↥(GensData.denote N gs)) (j : ℕ) (hj : j < n),
-          ((θ g : Perm (Fin (n + (singD (m1O X.O n N (N, gs, d) w L)).length)))
-            ⟨j, by omega⟩).val = (g.1 ⟨j, by have := hL.le; omega⟩).val := by
+theorem RunsWithin.m1Prog (hO : MeetsContractOn DV m1Ops X.O) (hPre : ∀ op x, m1Ops op → GroupPre
+    DV op x → X.Pre op x) {n N : ℕ} {gs : GensData} {d : D.denote} {w : WinData} {L : LabelData}
+    (hGv : GroupValid DV N gs d) (hw : w.Valid N) (hinv : IsInvariant (GensData.denote N gs)
+    (w.denote N)) (hfaith : ∀ g ∈ GensData.denote N gs, (∀ j : Fin N, j.val < n → g j = j) → g =
+    1) (htr : IsTransOn (GensData.denote N gs) (w.denote N)) (hL : HintValid n N gs w L) {Borb
+    Bgen : ℕ} (hBo : X.B.call GroupOp.orbits ((N, gs, d), baseWin n N) (X.O.run GroupOp.orbits
+    ((N, gs, d), baseWin n N)) ≤ Borb) (hB : X.B.call GroupOp.generate (n + (singD (m1O X.O n N
+    (N, gs, d) w L)).length, rebaseGens n N (singD (m1O X.O n N (N, gs, d) w L)) gs) (rebaseModel
+    X.O n N (singD (m1O X.O n N (N, gs, d) w L)) gs) ≤ Bgen) : RunsWithin X body (Main.m1Prog n N
+    (N, gs, d) w L) (m1Model X.O n N (N, gs, d) w L) (m1Cost n N w.1.length gs.length Borb Bgen) ∧
+    (m1Model X.O n N (N, gs, d) w L).1.1 = n + (singD (m1O X.O n N (N, gs, d) w L)).length ∧
+    GroupValid DV (n + (singD (m1O X.O n N (N, gs, d) w L)).length) (m1Model X.O n N (N, gs, d) w
+    L).1.2.1 (m1Model X.O n N (N, gs, d) w L).1.2.2 ∧ HintValid n (n + (singD (m1O X.O n N (N, gs,
+    d) w L)).length) (m1Model X.O n N (N, gs, d) w L).1.2.1 (m1Model X.O n N (N, gs, d) w L).2.1
+    (m1Model X.O n N (N, gs, d) w L).2.2 ∧ (∀ g ∈ GensData.denote (n + (singD (m1O X.O n N (N, gs,
+    d) w L)).length) (m1Model X.O n N (N, gs, d) w L).1.2.1, (∀ j : Fin (n + (singD (m1O X.O n N
+    (N, gs, d) w L)).length), j.val < n → g j = j) → g = 1) ∧ (m1Model X.O n N (N, gs, d) w
+    L).2.1.Valid (n + (singD (m1O X.O n N (N, gs, d) w L)).length) ∧ IsInvariant (GensData.denote
+    (n + (singD (m1O X.O n N (N, gs, d) w L)).length) (m1Model X.O n N (N, gs, d) w L).1.2.1)
+    ((m1Model X.O n N (N, gs, d) w L).2.1.denote (n + (singD (m1O X.O n N (N, gs, d) w
+    L)).length)) ∧ IsTransOn (GensData.denote (n + (singD (m1O X.O n N (N, gs, d) w L)).length)
+    (m1Model X.O n N (N, gs, d) w L).1.2.1) ((m1Model X.O n N (N, gs, d) w L).2.1.denote (n +
+    (singD (m1O X.O n N (N, gs, d) w L)).length)) ∧ (singD (m1O X.O n N (N, gs, d) w L)).length ≤
+    N - n ∧ (¬ IsTransOn (GensData.denote N gs) (baseSet n N) → (singD (m1O X.O n N (N, gs, d) w
+    L)).length < N - n) ∧ ∃ θ : ↥(GensData.denote N gs) ≃* ↥(GensData.denote (n + (singD (m1O X.O
+    n N (N, gs, d) w L)).length) (m1Model X.O n N (N, gs, d) w L).1.2.1), ∀ (g : ↥(GensData.denote
+    N gs)) (j : ℕ) (hj : j < n), ((θ g : Perm (Fin (n + (singD (m1O X.O n N (N, gs, d) w
+    L)).length))) ⟨j, by omega⟩).val = (g.val ⟨j, by have := hL.le; omega⟩).val := by
   have hn := hL.le
   have hbase := hL.base_inv
   have hwin := hL.win_lt
@@ -1021,12 +1038,10 @@ theorem RunsWithin.m1Prog (hO : MeetsContractOn DV m1Ops X.O)
     obtain ⟨g, rfl⟩ := hπ
     exact ⟨g, rfl⟩
   have hval' : GensData.AllValid (n + k) G'.2.1 := hval.1
-  have hpAt_lt : ∀ (g : ↥G) {i : ℕ} (hi : i < n),
-      pAt (rebaseHom hn hstr hwO hbs hGb g) i = (g.1 ⟨i, by omega⟩).val :=
-    fun g _ hi => pAt_rebaseHom_lt hn hstr hwO hbs hGb g hi
-  have hpAt_ge : ∀ (g : ↥G) {t : ℕ} (ht : t < k),
-      pAt (rebaseHom hn hstr hwO hbs hGb g) (n + t) - n = blockMap N (singD O) g t :=
-    fun g _ ht => pAt_rebaseHom_ge hn hstr hwO hbs hGb g ht
+  have hpAt_lt : ∀ (g : ↥G) {i : ℕ} (hi : i < n), pAt (rebaseHom hn hstr hwO hbs hGb g) i = (g.val
+    ⟨i, by omega⟩).val := fun g _ hi => pAt_rebaseHom_lt hn hstr hwO hbs hGb g hi
+  have hpAt_ge : ∀ (g : ↥G) {t : ℕ} (ht : t < k), pAt (rebaseHom hn hstr hwO hbs hGb g) (n + t) -
+    n = blockMap N (singD O) g t := fun g _ ht => pAt_rebaseHom_ge hn hstr hwO hbs hGb g ht
   have hbinv : IsInvariant (GensData.denote (n + k) G'.2.1) (baseSet n (n + k)) := by
     rw [hden]; exact (rebase_invariant hn hstr hwO hbs hGb).1
   have hwv : (WinData.ofPoints (n + k) w.1).Valid (n + k) :=
@@ -1051,23 +1066,22 @@ theorem RunsWithin.m1Prog (hO : MeetsContractOn DV m1Ops X.O)
       have hin := hwin i hi
       rw [hpAt_lt g hin]
       have hiN := hw.lt i hi
-      have hgi : (g.1 ⟨i, hiN⟩).val ∈ w.1 := hinv g.1 g.2 ⟨i, hiN⟩ hi
+      have hgi : (g.val ⟨i, hiN⟩).val ∈ w.1 := hinv g.val g.property ⟨i, hiN⟩ hi
       ext t
       simp only [List.mem_toFinset, List.mem_map]
       rw [mem_labM1D (hwin _ hgi) (hmw _ hgi)]
       constructor
       · rintro ⟨ht, htl⟩
         rw [hOget ht] at htl
-        obtain ⟨j', hj', hlt, hgj⟩ := (mf_lab_mem_iff hL hGv.1 hw hinv g.2 hi).1 htl
+        obtain ⟨j', hj', hlt, hgj⟩ := (mf_lab_mem_iff hL hGv.1 hw hinv g.property hi).1 htl
         have hOt := hObase _ (List.getElem_mem ht)
-        have hgj' : g.1 ⟨n + j', hlt⟩ = ⟨O[t], hOt.2⟩ := Fin.ext (by
-          rw [hgj]; dsimp only; omega)
+        have hgj' : g.val ⟨n + j', hlt⟩ = ⟨O[t], hOt.2⟩ := Fin.ext (by rw [hgj]; dsimp only; omega)
         have hnj : n + j' ∈ O := by
-          refine (horb _ (List.getElem_mem ht) _).2 ⟨hOt.2, hlt, g.1⁻¹, G.inv_mem g.2, ?_⟩
+          refine (horb _ (List.getElem_mem ht) _).2 ⟨hOt.2, hlt, g.val⁻¹, G.inv_mem g.property, ?_⟩
           rw [← hgj']
           simp
         obtain ⟨s, hs, hsO⟩ := List.getElem_of_mem hnj
-        obtain ⟨hbm, hbmeq⟩ := mf_blockMap_sing hwO hGb g.2 hs
+        obtain ⟨hbm, hbmeq⟩ := mf_blockMap_sing hwO hGb g.property hs
         refine ⟨s, (mem_labM1D hin (hmw i hi)).2 ⟨hs, ?_⟩, ?_⟩
         · rw [hOget hs, hsO]
           simpa using hj'
@@ -1081,42 +1095,19 @@ theorem RunsWithin.m1Prog (hO : MeetsContractOn DV m1Ops X.O)
         rw [mem_labM1D hin (hmw i hi)] at hs
         obtain ⟨hsl, hsL⟩ := hs
         rw [hOget hsl] at hsL
-        obtain ⟨hbm, hbmeq⟩ := mf_blockMap_sing hwO hGb g.2 hsl
+        obtain ⟨hbm, hbmeq⟩ := mf_blockMap_sing hwO hGb g.property hsl
         rw [hpAt_ge g (by omega : s < k)]
         refine ⟨hbm, ?_⟩
         rw [hOget hbm]
         have hOs := hObase _ (List.getElem_mem hsl)
-        refine (mf_lab_mem_iff hL hGv.1 hw hinv g.2 hi).2 ⟨O[s] - n, hsL, by omega, ?_⟩
+        refine (mf_lab_mem_iff hL hGv.1 hw hinv g.property hi).2 ⟨O[s] - n, hsL, by omega, ?_⟩
         have hfin : (⟨n + (O[s] - n), by omega⟩ : Fin N) =
             ⟨O[s], hwO.lt _ (List.getElem_mem hsl)⟩ := Fin.ext (by dsimp only; omega)
         rw [hfin, hbmeq]
         have := hObase _ (List.getElem_mem hbm)
         omega
     · -- the labels are not constant
-      obtain ⟨i, hi, j, hj, hne⟩ : ∃ i ∈ w.1, ∃ j ∈ w.1, SoJTree.setEqD (N - n)
-          (interO n O (L.getD i [])) (interO n O (L.getD j [])) = false := by
-        simp only [ncD, List.any_eq_true, Bool.not_eq_true'] at hOnc
-        exact hOnc
-      obtain ⟨x, hxm, hx⟩ : ∃ x < N - n,
-          ¬(x ∈ interO n O (L.getD i []) ↔ x ∈ interO n O (L.getD j [])) := by
-        by_contra hcon
-        push Not at hcon
-        rw [← Bool.not_eq_true] at hne
-        apply hne
-        rw [SoJTree.setEqD, List.all_eq_true]
-        intro y hy
-        simpa using hcon y (List.mem_range.1 hy)
-      have hxO : n + x ∈ O := by
-        simp only [mem_interO] at hx
-        tauto
-      obtain ⟨s, hs, hsO⟩ := List.getElem_of_mem hxO
-      have hsx : O.getD s 0 - n = x := by rw [hOget hs, hsO]; omega
-      refine ⟨i, by simpa using hi, j, by simpa using hj, fun heq => hx ?_⟩
-      have := congrArg (s ∈ ·) heq
-      simp only [List.mem_toFinset, eq_iff_iff] at this
-      rw [mem_labM1D (hwin i hi) (hmw i hi), mem_labM1D (hwin j hj) (hmw j hj), hsx] at this
-      simp only [mem_interO, hxO, and_true]
-      exact ⟨fun h => (this.1 ⟨hs, h⟩).2, fun h => (this.2 ⟨hs, h⟩).2⟩
+      exact labM1D_not_constant hwin hOnc k hOget hmw
   · -- faithfulness
     rw [hden]
     exact rebase_faithful hn hstr hwO hbs hGb hfaith
@@ -1128,7 +1119,7 @@ theorem RunsWithin.m1Prog (hO : MeetsContractOn DV m1Ops X.O)
     change (rebaseHom hn hstr hwO hbs hGb g x).val ∈ (WinData.ofPoints (n + k) w.1).1
     simp only [WinData.ofPoints_fst]
     rw [rebaseHom_lt hn hstr hwO hbs hGb g (show x.val < n from hwin _ hx)]
-    exact hinv g.1 g.2 ⟨x.val, hw.lt _ hx⟩ hx
+    exact hinv g.val g.property ⟨x.val, hw.lt _ hx⟩ hx
   · -- transitivity on the window
     intro x hx y hy
     change x.val ∈ (WinData.ofPoints (n + k) w.1).1 at hx
@@ -1150,7 +1141,7 @@ theorem RunsWithin.m1Prog (hO : MeetsContractOn DV m1Ops X.O)
         length_basePts]
       omega)
     have hall : ∀ u : Fin N, n ≤ u.val → u.val ∈ O := fun u hu => by
-      have : u.val ∈ (basePts n N).toFinset := List.mem_toFinset.2 (mem_basePts.2 ⟨hu, u.2⟩)
+      have : u.val ∈ (basePts n N).toFinset := List.mem_toFinset.2 (mem_basePts.2 ⟨hu, u.isLt⟩)
       rw [← heq] at this
       exact List.mem_toFinset.1 this
     intro u hu v hv
@@ -1353,7 +1344,7 @@ theorem mf_blockSet_eq {t : ℕ} (ht : t < bs.length) :
   have hw := baseWin_valid n N
   ext x
   simp only [blockSet, Finset.mem_filter, Finset.mem_univ, true_and, mem_baseBlockSet]
-  rw [mf_get_m2aIdx x.2]
+  rw [mf_get_m2aIdx x.isLt]
   constructor
   · intro h
     obtain ⟨b, hb, hxb⟩ := exists_baseBlock hbs x
@@ -1397,18 +1388,18 @@ theorem mf_smul_blockSet (hbs : IsBlockList (WinData.ofPoints N (basePts n N)) b
     {G : Subgroup (Perm (Fin N))} (hbase : IsInvariant G (baseSet n N))
     (hGb : PermutesBlocks G bs) (hΨ : IsBlockSys (baseHom G n hbase) (blockFam n N bs))
     (g : ↥G) {t : ℕ} (ht : t < bs.length) :
-    blockMap N bs g.1 t < bs.length ∧
+    blockMap N bs g.val t < bs.length ∧
       baseHom G n hbase g • blockSet (N - n) (m2aIdx n N bs) t =
-        blockSet (N - n) (m2aIdx n N bs) (blockMap N bs g.1 t) := by
-  obtain ⟨ht', himg⟩ := blockMap_spec (baseWin_valid n N) hbs hGb g.2 ht
+        blockSet (N - n) (m2aIdx n N bs) (blockMap N bs g.val t) := by
+  obtain ⟨ht', himg⟩ := blockMap_spec (baseWin_valid n N) hbs hGb g.property ht
   refine ⟨ht', ?_⟩
   rw [mf_blockSet_eq hbs ht, mf_blockSet_eq hbs ht']
   have hX : baseHom G n hbase g • baseBlockSet n N bs[t] ∈ blockFam n N bs :=
     hΨ.inv g _ (List.mem_toFinset.2 (List.mem_map.2 ⟨_, List.getElem_mem ht, rfl⟩))
-  have hY : baseBlockSet n N bs[blockMap N bs g.1 t] ∈ blockFam n N bs :=
+  have hY : baseBlockSet n N bs[blockMap N bs g.val t] ∈ blockFam n N bs :=
     List.mem_toFinset.2 (List.mem_map.2 ⟨_, List.getElem_mem ht', rfl⟩)
   have hsub : baseHom G n hbase g • baseBlockSet n N bs[t] ⊆
-      baseBlockSet n N bs[blockMap N bs g.1 t] := by
+      baseBlockSet n N bs[blockMap N bs g.val t] := by
     intro x hx
     obtain ⟨y, hy, rfl⟩ := Finset.mem_smul_finset.1 hx
     rw [mem_baseBlockSet] at hy ⊢
@@ -1435,11 +1426,11 @@ theorem mf_blockLab_equivar (hL : HintValid n N gs w L) (hgs : GensData.AllValid
     (hGb : PermutesBlocks (GensData.denote N gs) bs)
     (hΨ : IsBlockSys (baseHom (GensData.denote N gs) n hL.base_inv) (blockFam n N bs))
     (g : ↥(GensData.denote N gs)) {u : ℕ} (hu : u ∈ w.1) {t' : ℕ} :
-    t' ∈ blockLab bs.length (m2aIdx n N bs) (L.getD (g.1 ⟨u, hw.lt u hu⟩).val []) ↔
-      ∃ t ∈ blockLab bs.length (m2aIdx n N bs) (L.getD u []), blockMap N bs g.1 t = t' := by
+    t' ∈ blockLab bs.length (m2aIdx n N bs) (L.getD (g.val ⟨u, hw.lt u hu⟩).val []) ↔
+      ∃ t ∈ blockLab bs.length (m2aIdx n N bs) (L.getD u []), blockMap N bs g.val t = t' := by
   have hh := hL.isHint hgs hw hinv
-  have hgu : (g.1 ⟨u, hw.lt u hu⟩).val ∈ w.1 := hinv g.1 g.2 _ hu
-  have hBL : blockLabel (blockFam n N bs) (labOf n N L (g.1 ⟨u, hw.lt u hu⟩)) =
+  have hgu : (g.val ⟨u, hw.lt u hu⟩).val ∈ w.1 := hinv g.val g.property _ hu
+  have hBL : blockLabel (blockFam n N bs) (labOf n N L (g.val ⟨u, hw.lt u hu⟩)) =
       baseHom (GensData.denote N gs) n hL.base_inv g •
         blockLabel (blockFam n N bs) (labOf n N L ⟨u, hw.lt u hu⟩) := by
     rw [← blockLabel_smul (hΨ.smul_mem_iff g)]
@@ -1484,7 +1475,7 @@ theorem mf_blockLab_nonconst (hL : HintValid n N gs w L) (hgs : GensData.AllVali
       (hL.lab_lt _ hu₀), he₀]
     simp
   have hWinv : Invariant ↥(GensData.denote N gs) (winFinset N w) := fun g u hu =>
-    mem_winFinset.2 (hinv g.1 g.2 u (mem_winFinset.1 hu))
+    mem_winFinset.2 (hinv g.val g.property u (mem_winFinset.1 hu))
   obtain ⟨u, hu, v, hv, huv⟩ := (hint_blockLabel hΨ htrB hWinv hh
     (u₀ := ⟨u₀, hw.lt u₀ hu₀⟩) (mem_winFinset.2 hu₀) hne').nonconst
   rw [mem_winFinset] at hu hv
@@ -1620,7 +1611,7 @@ theorem RunsWithin.m2aProg (hO : MeetsContractOn DV rebaseOps X.O)
           ↥(GensData.denote (n + bs.length) (m2aModel X.O n N gs w L bs).1.2.1),
         ∀ (g : ↥(GensData.denote N gs)) (j : ℕ) (hj : j < n),
           ((θ g : Perm (Fin (n + bs.length))) ⟨j, by omega⟩).val =
-            (g.1 ⟨j, by have := hL.le; omega⟩).val := by
+            (g.val ⟨j, by have := hL.le; omega⟩).val := by
   have hn := hL.le
   have hbase := hL.base_inv
   have hwin := hL.win_lt
@@ -1683,7 +1674,7 @@ theorem RunsWithin.m2aProg (hO : MeetsContractOn DV rebaseOps X.O)
     exact ⟨g, rfl⟩
   have hval' : GensData.AllValid (n + k) G'.2.1 := hval.1
   have hpAt_lt : ∀ (g : ↥G) {i : ℕ} (hi : i < n),
-      pAt (rebaseHom hn hstr hwb hbs hGb g) i = (g.1 ⟨i, by omega⟩).val :=
+      pAt (rebaseHom hn hstr hwb hbs hGb g) i = (g.val ⟨i, by omega⟩).val :=
     fun g _ hi => pAt_rebaseHom_lt hn hstr hwb hbs hGb g hi
   have hpAt_ge : ∀ (g : ↥G) {t : ℕ} (ht : t < k),
       pAt (rebaseHom hn hstr hwb hbs hGb g) (n + t) - n = blockMap N bs g t :=
@@ -1711,7 +1702,7 @@ theorem RunsWithin.m2aProg (hO : MeetsContractOn DV rebaseOps X.O)
       obtain ⟨g, rfl⟩ := hmemR π hπ
       have hin := hwin i hi
       rw [hpAt_lt g hin]
-      have hgi : (g.1 ⟨i, hw.lt i hi⟩).val ∈ w.1 := hinv g.1 g.2 ⟨i, hw.lt i hi⟩ hi
+      have hgi : (g.val ⟨i, hw.lt i hi⟩).val ∈ w.1 := hinv g.val g.property ⟨i, hw.lt i hi⟩ hi
       rw [hlab _ hgi, hlab i hi]
       ext t'
       simp only [List.mem_toFinset, List.mem_map]
@@ -1736,7 +1727,7 @@ theorem RunsWithin.m2aProg (hO : MeetsContractOn DV rebaseOps X.O)
     change (rebaseHom hn hstr hwb hbs hGb g x).val ∈ (WinData.ofPoints (n + k) w.1).1
     simp only [WinData.ofPoints_fst]
     rw [rebaseHom_lt hn hstr hwb hbs hGb g (show x.val < n from hwin _ hx)]
-    exact hinv g.1 g.2 ⟨x.val, hw.lt _ hx⟩ hx
+    exact hinv g.val g.property ⟨x.val, hw.lt _ hx⟩ hx
   · -- transitivity on the window
     intro x hx y hy
     change x.val ∈ (WinData.ofPoints (n + k) w.1).1 at hx

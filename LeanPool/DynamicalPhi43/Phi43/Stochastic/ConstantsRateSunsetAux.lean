@@ -48,8 +48,9 @@ theorem constantsRate_memLp_three_of_bounded {f : SpaceTime → ℝ}
       ENNReal.ofReal_ne_top)]
     exact ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg (by norm_num)
       ENNReal.ofReal_ne_top) hfin.lt_top
-  rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
-    (ENNReal.ofReal_pos.mpr (by norm_num)).ne' ENNReal.ofReal_ne_top hf.aestronglyMeasurable]
+  have hp : 0 < ENNReal.ofReal 3 := by norm_num
+  rw [memLp_iff_eLpNorm_of_pos hp, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
+    hp.ne' ENNReal.ofReal_ne_top hf.aestronglyMeasurable]
   simpa [ENNReal.toReal_ofReal (by norm_num : (0 : ℝ) ≤ 3)] using hint.lt_top
 
 /-- Hölder `3 + 3/2 = 1`. -/

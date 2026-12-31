@@ -64,7 +64,7 @@ def bakryEmeryGibbsCompactSurvival (n : ℕ) (T : ℝ≥0) (R : ℝ) :
 theorem bakryEmeryGibbsCompactSurvival_mem (n : ℕ) (T : ℝ≥0) (R : ℝ)
     (x : C(Icc (0 : ℝ) (T : ℝ), Configuration n)) :
     x ∈ bakryEmeryGibbsCompactSurvival n T R ↔ ∀ t, ‖x t‖ < R := by
-  let : Nonempty (Icc (0 : ℝ) (T : ℝ)) := ⟨⟨0, ⟨le_rfl, T.property⟩⟩⟩
+  let : Nonempty (Icc (0 : ℝ) (T : ℝ)) := ⟨⟨0, ⟨le_rfl, T.val_nonneg⟩⟩⟩
   exact x.norm_lt_iff_of_nonempty
 
 theorem bakryEmeryGibbsCompactSurvival_measurableSet (n : ℕ) (T : ℝ≥0) (R : ℝ) :
@@ -80,14 +80,15 @@ theorem bakryEmeryGibbsCompactSurvival_exhaustion (n : ℕ) (T : ℝ≥0) :
 
 theorem bakryEmeryGibbsCompactSurvival_reverse (n : ℕ) (T : ℝ≥0) (R : ℝ)
     (x : C(Icc (0 : ℝ) (T : ℝ), Configuration n)) :
-    x.comp (ginibreHamiltonianCompactReverseTime T T.property) ∈ bakryEmeryGibbsCompactSurvival n T
+    x.comp (ginibreHamiltonianCompactReverseTime T T.val_nonneg) ∈
+      bakryEmeryGibbsCompactSurvival n T
         R ↔
       x ∈ bakryEmeryGibbsCompactSurvival n T R := by
   rw [bakryEmeryGibbsCompactSurvival_mem, bakryEmeryGibbsCompactSurvival_mem]
   constructor
   · intro h t
-    let s := ginibreHamiltonianCompactReverseTime T T.property t
-    have he : ginibreHamiltonianCompactReverseTime T T.property s = t := by
+    let s := ginibreHamiltonianCompactReverseTime T T.val_nonneg t
+    have he : ginibreHamiltonianCompactReverseTime T T.val_nonneg s = t := by
       apply Subtype.ext
       change (T : ℝ)-((T : ℝ)-t.val) = t.val
       ring
@@ -99,24 +100,25 @@ theorem bakryEmeryGibbsCompactSurvival_reverse (n : ℕ) (T : ℝ≥0) (R : ℝ)
 set `bakryEmeryGibbsCompactSurvival n T R`. -/
 def bakryEmeryGibbsKilledOUAction {n : ℕ} (W : Configuration n → ℝ)
     (T : ℝ≥0) (R : ℝ) : C(Icc (0 : ℝ) (T : ℝ), Configuration n) → ℝ≥0∞ :=
-  (bakryEmeryGibbsCompactSurvival n T R).indicator (bakryEmeryGibbsOUAction W T T.property)
+  (bakryEmeryGibbsCompactSurvival n T R).indicator (bakryEmeryGibbsOUAction W T T.val_nonneg)
 
 theorem bakryEmeryGibbsKilledOUAction_measurable {n : ℕ} (W : Configuration n → ℝ)
     (hW : ContDiff ℝ 2 W) (T : ℝ≥0) (R : ℝ) :
     Measurable (bakryEmeryGibbsKilledOUAction W T R) :=
-  (bakryEmeryGibbsOUAction_measurable hW T T.property).indicator
+  (bakryEmeryGibbsOUAction_measurable hW T T.val_nonneg).indicator
     (bakryEmeryGibbsCompactSurvival_measurableSet n T R)
 
 theorem bakryEmeryGibbsKilledOUAction_reverse {n : ℕ} (W : Configuration n → ℝ)
     (T : ℝ≥0) (R : ℝ) (x : C(Icc (0 : ℝ) (T : ℝ), Configuration n)) :
-    bakryEmeryGibbsKilledOUAction W T R (x.comp (ginibreHamiltonianCompactReverseTime T T.property))
+    bakryEmeryGibbsKilledOUAction W T R
+      (x.comp (ginibreHamiltonianCompactReverseTime T T.val_nonneg))
         =
       bakryEmeryGibbsKilledOUAction W T R x := by
   unfold bakryEmeryGibbsKilledOUAction
   by_cases h : x ∈ bakryEmeryGibbsCompactSurvival n T R
   · rw [indicator_of_mem h, indicator_of_mem ((bakryEmeryGibbsCompactSurvival_reverse n T R x).mpr
       h)]
-    exact bakryEmeryGibbsOUAction_reverse W T T.property x
+    exact bakryEmeryGibbsOUAction_reverse W T T.val_nonneg x
   · rw [indicator_of_notMem h, indicator_of_notMem (by
       intro hh; exact h ((bakryEmeryGibbsCompactSurvival_reverse n T R x).mp hh))]
 
@@ -124,17 +126,17 @@ theorem bakryEmeryGibbsKilledOUAction_reverse {n : ℕ} (W : Configuration n →
 hit at the terminal time. -/
 theorem bakryEmeryGibbs_closed_exit_survival {E : Type*} [NormedAddCommGroup E]
     (U X : ℝ≥0 → E) (hU : Continuous U) (z : E) (r : ℝ) (T : ℝ≥0)
-    (hEq : ∀ t ≤ hittingBtwn (fun s (_ : Unit) => U s - z) {v | r ≤ ‖v‖} 0 T (), X t = U t) :
+    (hEq : ∀ t ≤ Function.hittingBtwn (fun s => U s - z) {v | r ≤ ‖v‖} 0 T, X t = U t) :
     (∀ t ≤ T, ‖X t-z‖ < r) ↔ (∀ t ≤ T, ‖U t-z‖ < r) := by
   let V : ℝ≥0 → Unit → E := fun t _ => U t-z
-  let θ := hittingBtwn V {v | r ≤ ‖v‖} 0 T ()
-  have hθ : θ ≤ T := hittingBtwn_le ()
+  let θ := Function.hittingBtwn (V · ()) {v | r ≤ ‖v‖} 0 T
+  have hθ : θ ≤ T := Function.hittingBtwn_le _ _ _ _
   have hNoHit (h : ∀ t ≤ T, ‖U t-z‖ < r) :
       ¬ ∃ t ∈ Icc 0 T, V t () ∈ {v | r ≤ ‖v‖} := by
     rintro ⟨t, ht, hmem⟩
     exact (not_le_of_gt (h t ht.2)) hmem
   have hEnd (h : ∀ t ≤ T, ‖U t-z‖ < r) : θ = T := by
-    unfold θ hittingBtwn
+    unfold θ Function.hittingBtwn
     rw [ite_eq_right (hNoHit h)]
   constructor
   · intro hX
@@ -156,12 +158,12 @@ ball centered at zero, independent of the sampled initial state. -/
 theorem bakryEmeryGibbs_closed_exit_domain_survival {E : Type*} [NormedAddCommGroup E]
     (U X : ℝ≥0 → E) (hU : Continuous U) (z : E) (r : ℝ) (T : ℝ≥0)
     (G : Set E) (hG : ∀ v ∈ G, ‖v - z‖ < r)
-    (hEq : ∀ t ≤ hittingBtwn (fun s (_ : Unit) => U s - z) {v | r ≤ ‖v‖} 0 T (), X t = U t) :
+    (hEq : ∀ t ≤ Function.hittingBtwn (fun s => U s - z) {v | r ≤ ‖v‖} 0 T, X t = U t) :
     (∀ t ≤ T, X t ∈ G) ↔ (∀ t ≤ T, U t ∈ G) := by
   have hiff := bakryEmeryGibbs_closed_exit_survival U X hU z r T hEq
   have hEnd (h : ∀ t ≤ T, ‖U t-z‖ < r) :
-      hittingBtwn (fun s (_ : Unit) => U s-z) {v | r ≤ ‖v‖} 0 T () = T := by
-    unfold hittingBtwn
+      Function.hittingBtwn (fun s => U s-z) {v | r ≤ ‖v‖} 0 T = T := by
+    unfold Function.hittingBtwn
     rw [ite_eq_right]
     rintro ⟨t, ht, hh⟩
     exact (not_le_of_gt (h t ht.2)) hh

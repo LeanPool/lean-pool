@@ -40,7 +40,7 @@ noncomputable def LevelPlaces.twistLift (S : LevelPlaces E) (A : TwistGL S n) :=
 /-- The indicator function of matrices y over O_E/MQ that reduce to the inclusion matrix of ι at
 places of M and whose ι-rows reduce to the identity at places of Q. -/
 noncomputable def AuxPair.levelIndicator
-  y := let X i := map y (levelResidueAt (S := O.1) (c := 1) i)
+  y := let X i := map y (levelResidueAt (S := O.toLevelPlaces) (c := 1) i)
   (ite ((∀ i, X (.inl i) = inclMatrix _ O.incl) ∧ ∀ i,
     (X (.inr i)).submatrix O.incl id = 1) 1 0 : ℂ)
 
@@ -50,7 +50,8 @@ attribute [-simp] Sum.elim_inl Sum.elim_inr
 of the datum `modDatum` of `AuxPair.levelIndicator` with Gaussian real part, moved by the point
 `LevelPlaces.twistLift` A of U(W), a lift of A⁻¹. -/
 lemma AuxPair.upsilon_eq_sum : ↑O.auxDatum = ∑ A,
-  O.pairThetaKernel.ω ((1, (O.twistLift A).1), 1) (modDatum _ _ _ O.levelIndicator vacVector) := by
+  O.pairThetaKernel.ω ((1, (O.twistLift A).val),
+      1) (modDatum _ _ _ O.levelIndicator vacVector) := by
   simp_rw [← Prod.mk_one_one, ← (Kf ..).coe_one, auxDatum,
     liftFn_eq_residueDatum places_levelModulus, ← liftFn_eq_residueDatum
     (places_levelModulus (c := 1)), pairWeil_modDatum_Kf, modDatum_vacVector, places_levelModulus,
@@ -58,7 +59,7 @@ lemma AuxPair.upsilon_eq_sum : ↑O.auxDatum = ∑ A,
   simp only [resDetDatum, Function.comp_apply, SubmonoidClass.coe_pow, detFin,
     OneMemClass.coe_one, Prod.mk_one_one, map_one,
     LevelPlaces.twistLift, one_mul, Circle.coe_inv,
-    O.hasWeight.hasWeight_rankTwist.apply_det_eq_prod O.apart.1 O.tame_eq_one, (congrFun
+    O.hasWeight.hasWeight_rankTwist.apply_det_eq_prod O.apart.injective O.tame_eq_one, (congrFun
     (reduceFamily_liftResidue ..) : ∀ _, Kf.reduceAt _ _ = _), prod_sum_type, Pi.one_apply,
     Units.val_one, one_classical, det_one, prod_const_one, Pi.inv_apply, coe_units_inv,
     det_nonsing_inv, Ring.inverse_eq_inv', ← inv_apply', levelIndicator, inv_one,
@@ -75,48 +76,51 @@ lemma AuxPair.upsilon_eq_sum : ↑O.auxDatum = ∑ A,
 `auxLevel` (first block 1 at M). Then (k, k') multiplies Υ by ∏_M ψ_w(det k)⁻¹ ∏_Q ψ_w(det
 j₀₀)⁻¹. -/
 lemma AuxPair.pairWeil_upsilon k k' j (h : reduceFamily _ k' = firstBlockHom _ O.incl
-  (reduceFamily O.chosenPlace k) * j.1) : O.pairThetaKernel.ω (k, k') O.auxDatum.1 =
-  ((∏ i, O.ψ _ (reduceFamily O.chosenPlace k i).1.det)⁻¹ * O.auxLevelChar j) • O.auxDatum := by
+  (reduceFamily O.chosenPlace k) * j.val) : O.pairThetaKernel.ω (k, k') O.auxDatum.val =
+  ((∏ i, O.ψ _ (reduceFamily O.chosenPlace k i).val.det)⁻¹ * O.auxLevelChar j) • O.auxDatum := by
   simp_rw [auxDatum, ← modDatum_vacVector, pairWeil_modDatum_Kf, modDatum_vacVector, ← map_inv _ k',
     ← _root_.smul_apply, ← map_smul]
   erw [map_inv _ j⁻¹]; congr 3 with
-  simp only [SubmonoidClass.coe_pow, detFin, ContinuousMonoidHom.pow_apply, SetLike.coe_mem,
+  simp only [SubmonoidClass.coe_pow, detFin, _root_.pow_apply, SetLike.coe_mem,
     upsilonU1_det_of_mem_Kf, one_pow, one_mul, Circle.coe_inv,
-    O.hasWeight.hasWeight_rankTwist.apply_det_eq_prod O.apart.1 O.tame_eq_one, prod_sum_type,
+    O.hasWeight.hasWeight_rankTwist.apply_det_eq_prod O.apart.injective O.tame_eq_one,
+    prod_sum_type,
     _root_.mul_inv_rev, resDetDatum, ↓Matrix.map_mul, ↓reductionK₀_map_modulusResidue, map_inv,
     by simpa [reduceFamily, funext_iff] using h, firstBlockHom, MonoidHom.pi_apply,
     Units.val_mul, Matrix.mul_assoc, MonoidHom.one_apply, submatrix_mul_of_mem_rangeParabolic _
-    (inv_mem (j.2 (.inr _) ⟨⟩)), Multiset.bijective_iff_map_univ_eq_univ, id_eq,
+    (inv_mem (j.property (.inr _) ⟨⟩)), Multiset.bijective_iff_map_univ_eq_univ, id_eq,
     Multiset.map_id', submatrix_mul (e₂ := id), submatrix_id_id, det_mul, map_mul,
     prod_mul_distrib, Pi.smul_apply, Function.comp_apply, smul_eq_mul, mul_ite, mul_zero,
     auxLevelChar, Pi.inv_apply, inv_apply_eq_inv', prod_inv_distrib, MonoidHom.coe_mk,
     OneHom.coe_mk, inv_inv]
   congr! 1
-  · simp only [coe_units_inv, inv_mul_eq_iff_eq_mul_of_invertible, mem_stabilizer_col_iff.1 (j.2
+  · simp only [coe_units_inv, inv_mul_eq_iff_eq_mul_of_invertible,
+      mem_stabilizer_col_iff.1 (j.property
     (.inl _) ⟨⟩)]
     congr! 1
     erw [extendGL_mul_inclMatrix, Matrix.mul_left_inj_of_invertible]
   · have blockDetInverse (i : O.TwistIndex) :
-        ((j.1 (.inr i))⁻¹.1.submatrix O.incl O.incl).det =
-          ((j.1 (.inr i)).1.submatrix O.incl O.incl).det⁻¹ := by
-      let M := j.1 (.inr i)
-      have parabolic : M ∈ rangeParabolic O.incl := j.2 (.inr i) ⟨⟩
-      have product := submatrix_mul_of_mem_rangeParabolic (T := M.1) (f := O.incl)
+        ((j.val (.inr i))⁻¹.val.submatrix O.incl O.incl).det =
+          ((j.val (.inr i)).val.submatrix O.incl O.incl).det⁻¹ := by
+      let M := j.val (.inr i)
+      have parabolic : M ∈ rangeParabolic O.incl := j.property (.inr i) ⟨⟩
+      have product := submatrix_mul_of_mem_rangeParabolic (T := M.val) (f := O.incl)
         O.incl (inv_mem parabolic)
-      have determinant : (M⁻¹.1.submatrix O.incl O.incl).det *
-          (M.1.submatrix O.incl O.incl).det = 1 := by
+      have determinant : (M⁻¹.val.submatrix O.incl O.incl).det *
+          (M.val.submatrix O.incl O.incl).det = 1 := by
         rw [← det_mul, ← product, ← Units.val_mul, inv_mul_cancel, Units.val_one,
           submatrix_one_embedding, det_one]
       exact (mul_eq_one_iff_eq_inv₀ (right_ne_zero_of_mul_eq_one determinant)).mp determinant
     simp only [Sum.elim_inr, Sum.elim_inl, reduceFamily, MonoidHom.pi_apply, fieldEq]
-    erw [show (∏ i, O.ψ (O.twistPlace i) ((j.1 (.inr i))⁻¹.1.submatrix O.incl O.incl).det) =
-        (∏ i, O.ψ (O.twistPlace i) ((j.1 (.inr i)).1.submatrix O.incl O.incl).det)⁻¹ by
+    erw [show (∏ i, O.ψ (O.twistPlace i) ((j.val (.inr i))⁻¹.val.submatrix O.incl O.incl).det) =
+        (∏ i, O.ψ (O.twistPlace i) ((j.val (.inr i)).val.submatrix O.incl O.incl).det)⁻¹ by
       rw [← prod_inv_distrib]
       refine prod_congr rfl fun i _ ↦ ?_
       rw [blockDetInverse]
       exact (MulChar.inv_apply' (O.ψ (O.twistPlace i)) _).symm.trans
         (MulChar.inv_apply_eq_inv' (O.ψ (O.twistPlace i)) _)]
-    have twistNonzero : (∏ i, O.ψ (O.twistPlace i) (Kf.reduceAt (O.twistPlace i) k).1.det) ≠ 0 := by
+    have twistNonzero : (∏ i, O.ψ (O.twistPlace i) (Kf.reduceAt (O.twistPlace i) k).val.det) ≠
+        0 := by
       simp [prod_ne_zero_iff, apply_eq_zero_iff]
     have cancel (a b c d : ℂ) (ha : a ≠ 0) :
         (a * d⁻¹ * c) / (a * b) = c / (b * d) := calc
@@ -156,16 +160,16 @@ on the Fock vector of `fockLetters` of F for sign c by substituting yᵀ (c = 1)
 −1) in F. -/
 lemma realPairWeil_fockLetters (s : r → _) ord γ' (y : GInf E 1) c F :
     realPairWeil (n' := n) (s := s) (fun _ ↦ negCount s) γ' (1, y) (fockLetters s ord c F) =
-  fockLetters s ord c (rowSubst (fun τ ↦ ite (c = 1) (y τ).1.1ᵀ (y τ)⁻¹.1.1) F) := by
-  simp only [negCount, fockLetters, MvPolynomial.aeval_eq_bind₁, Pi.one_apply,
+  fockLetters s ord c (rowSubst (fun τ ↦ ite (c = 1) (y τ).val.valᵀ (y τ)⁻¹.val.val) F) := by
+  simp only [negCount, fockLetters, Pi.one_apply,
     OneMemClass.coe_one, Units.val_one, one_classical, one_mem, implies_true,
     mem_blockDiagAlg_one, realPairWeil_polyVector, Nat.card_eq_fintype_card, principalMinor_one,
     _root_.one_zpow, mul_one, mem_singleton, units_ne_neg_self, not_false_eq_true, prod_insert,
     principalMinor_of_forall, sub_self, zpow_ofNat, pow_zero, prod_singleton,
     principalMinor_of_forall_not, neg_neg, prod_const_one, inv_one, Matrix.one_apply, mul_ite,
     mul_zero, InvMemClass.coe_inv, coe_units_inv, ite_smul, zero_smul, sum_ite_irrel,
-    Finset.sum_ite_eq, mem_univ, ↓reduceIte, Finset.sum_ite_eq', MvPolynomial.bind₁_bind₁,
-    map_sum, MvPolynomial.bind₁_X_right, one_smul, rowSubst, map_smul, smul_sum]
+    Finset.sum_ite_eq, mem_univ, ↓reduceIte, Finset.sum_ite_eq', MvPolynomial.comp_aeval_apply,
+    map_sum, MvPolynomial.aeval_X, one_smul, rowSubst, map_smul, smul_sum]
   congr!; convert sum_comm; aesop
 
 /-- In the real Weil representation of the auxiliary pair with weights r₋ and any γ', a real
@@ -201,9 +205,11 @@ lemma AuxPair.FitsParams.exists_isJointHarmonic {l} (h : O.FitsParams l) : ∃ �
     simp [letterPoly, weylKernel, highestPoly, permArray, Matrix.map, tableauPoly, minor,
       AlgHom.map_det, rowSubst, ite_and, fockLetters, apply_ite, sum_filter], J⟩) fun w a ↦
     (p w).exists_isJointHarmonic.elim fun _ J ↦ by
-    rw [← @Int.cast_inj ℂ, ← smul_left_inj J.2.1, ← J.2.2.1.1, (J.unique J.2.isPreJointHarmonic
+    rw [← @Int.cast_inj ℂ, ← smul_left_inj J.isJointHighest.1, ← J.isJointHighest.2.1.1,
+        (J.unique J.isJointHighest.isPreJointHarmonic
       (S w).isPreJointHarmonic).choose_spec, map_smul, (S w).2.1.1, smul_comm]) fun w ↦
-    staircase_harmonic_highest (p w).2.1 (t w).1 (o w) _ (by fin_cases · <;> tauto) (by grind
+    staircase_harmonic_highest (p w).gap'.injective (t w).1 (o w) _ (by fin_cases · <;> tauto) (by
+        grind
     [O.rank_lt, negCount, neg_units_ne_self, by simpa using card_congr (.sigmaFiberEquiv O.signs)])
     (by simp [subtype_card, Int.units_ne_iff_eq_neg, vacuumWeight, detExp, sum_Ico_reflect,
     diagramWeight_apply, ← Ico_succ_left_eq_Ioo, t.lowestKType_eq]; grind [sum_Ico_eq_sub])
@@ -221,14 +227,15 @@ lemma AuxPair.FitsParams.isEdge [Nonempty r] {l} (h : O.FitsParams l) :
 /-- For x in the real group of V and k in the level of the auxiliary pair, ω(1, (x, k)) sends
 J(ξ) to χ(k) J(ρ(x)ξ), where J(ξ) is the datum `AuxPair.fockDatum` at the conjugate vector ξBar, ρ =
 `conjWeylRep`, χ = `AuxPair.levelChar`. -/
-lemma AuxPair.pairWeil_fockDatum x k ξ : O.pairThetaKernel.ω (1, x, k.1) (O.fockDatum (star ξ)) =
+lemma AuxPair.pairWeil_fockDatum x k ξ : O.pairThetaKernel.ω (1, x, k.val) (O.fockDatum (star ξ)) =
   O.levelChar k • O.fockDatum (star (conjWeylRep _ O.detExp x ξ)) := by erw
   [pairWeil_integrated_all, realPairWeil_harmonicPoly, O.pairWeil_upsilon 1 ⟨k, _⟩] <;> aesop
 
 /-- For γ in U(I_n)(E), x in G_f and k in the level subgroup, the kernel `AuxPair.conjKernel` at (g,
 γxk) applied to χ(k)ρ(γ)v equals the kernel at (g, x) applied to v, where χ = `AuxPair.levelChar`
 and ρ = `Space.weightRep`. -/
-lemma AuxPair.conjKernel_equivariant γ k v g x : O.conjKernel g (stdEmbFin γ * x * k.1) (O.levelChar
+lemma AuxPair.conjKernel_equivariant γ k v g x : O.conjKernel g (stdEmbFin γ * x *
+    k.val) (O.levelChar
   k • (stdSpace ..).weightRep _ O.detExp γ v) = O.conjKernel g x v := congrArg star (.trans (by
   simpa [← pairTheta_mul, ↓Complex.inv_eq_conj (LevelPlaces.isOfFinOrder_level_char k).norm_eq_one,
     map_inv, Prod.mul_def] using! congr(pairTheta _ _ O.a O.b $(O.pairWeil_fockDatum _ k⁻¹ _) (_, 1,
@@ -239,16 +246,17 @@ of the descent of conj(F_Ξ) with datum P_{v⁺} ⊗ Υ, where F_Ξ and v⁺ are
 parameter `AuxPair.paramV`. -/
 lemma AuxPair.theta_eq_smul_star_lift_swap Ξ : O.θ Ξ = (card (WeylIndex n O.κ) * stdLevelIndex
   O.levelGroup : ℂ) • star (Space.lift O.pairThetaKernel.swap
-  (O.fockDatum (highestVector _ O.paramV)) (star (ofAlgForm O.paramV 1 Ξ.1))) := by
+  (O.fockDatum (highestVector _ O.paramV)) (star (ofAlgForm O.paramV 1 Ξ.val))) := by
   ext y; simp only [fockDatum, Pi.smul_apply, Pi.star_apply, Space.lift,
     MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_comp, MonoidHom.coe_ofClass,
     MulEquiv.coe_prodComm, Function.comp_apply, Prod.swap_prod_mk, Space.θ_apply,
     RCLike.star_def, ← integral_conj, map_mul, RingHomCompTriple.comp_apply, RingHom.id_apply,
     smul_eq_mul]
-  have H k g := levelSpace_smoothFormRep_apply Ξ.2 1 g k ▸ O.conjKernel_equivariant _ _ _ y g
+  have H k g := levelSpace_smoothFormRep_apply Ξ.property 1 g k ▸ O.conjKernel_equivariant _ _ _ y g
   erw [← star_highestVector, Space.integral_mul_eq_classIntegral O.isHCParam_paramV O.levelGroup
     ((O.pairThetaKernel.swap.isAutomorphic _ (by erw [pairWeil_integrated_fin O.W,
-    (exists_level_pairWeil _ _ O.auxDatum.2).choose_spec.choose_spec _ (one_mem _) · ·]) y).conj)
+    (exists_level_pairWeil _ _ O.auxDatum.property).choose_spec.choose_spec _ (one_mem _) · ·])
+    y).conj)
     (O.conjKernel y) (by simpa [← pairTheta_mul]
     using! congr(star <| pairTheta _ _ O.a O.b $(O.pairWeil_fockDatum · 1 _) ⟨_, 1, ·⟩)),
     classIntegral_eq_classSum (by simpa using! H)]; simp [field, θ, -Fintype.card_pi]

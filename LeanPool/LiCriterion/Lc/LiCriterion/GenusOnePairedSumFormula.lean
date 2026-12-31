@@ -1124,7 +1124,7 @@ lemma unit_circle_polar_form (w : ℂ) (hw : ‖w‖ = 1) :
     This is Euler's formula: (e^(iθ))^n = e^(inθ) = cos(nθ) + i·sin(nθ). -/
 lemma real_part_of_unit_circle_power (θ : ℝ) (n : ℕ) :
     (Complex.exp (θ * Complex.I) ^ n).re = Real.cos (n * θ) := by
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   -- Simplify: n * (θ * I) = (n * θ) * I
   have h_exp : Complex.exp (↑n * (θ * Complex.I)) = Complex.exp ((n * θ) * Complex.I) := by
     congr 1; ring
@@ -1183,7 +1183,7 @@ theorem forward_direction_key_geometric_fact :
   use θ
   constructor
   · -- Show (1 - 1/ρ)^n = e^(inθ)
-    rw [h_polar, ← Complex.exp_nat_mul]
+    rw [h_polar, ← Complex.exp_natCast_mul]
     congr 1
     ring
   · -- Show 0 ≤ 1 - Re((1 - 1/ρ)^n)

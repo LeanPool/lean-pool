@@ -24,13 +24,13 @@ public import LeanPool.SolaUnique.Library.Geometry.LipschitzDomain.AmbientDensit
 Clause (fo5) of Lemma `foldlem`: a set
 `E ⊂ O` is polar if and only if `Ψ⁻¹(E) ∪ R(Ψ⁻¹(E))` is polar; `α_Ψ` does not charge polar sets if
 `α ⌞ O` does not, and is carried by a polar set if `α ⌞ O` is; for `w ∈ W^{1,p}(Ω) ∩ L^∞(Ω)` the
-quasi continuous representative of `w_Ψ` is `(w̃)_Ψ` quasi everywhere in `O_Ψ`.
+quasi continuous representative of `w_Ψ` is `(w~)_Ψ` quasi everywhere in `O_Ψ`.
 
 The clause (fo5) of `foldlem`, word for word, with the hypotheses it uses: the bounded Lipschitz
-domain `Ω`, the boundary chart `(𝒰, Ψ)` and the relatively open `O ⊂ 𝒰 ∩ Ω̄` (`IsFoldPatch`), and
+domain `Ω`, the boundary chart `(𝒰, Ψ)` and the relatively open `O ⊂ 𝒰 ∩ Ω‾` (`IsFoldPatch`), and
 the folded patch `O_Ψ` as an `Opens` `OΨ`. As there, the two measure statements are read with total
 variations, and the last one holds for every quasi continuous representative of `w_Ψ` on `O_Ψ` and
-the fold of every quasi continuous representative of `w` on `Ω̄` (`IsQuasiRepOn`).
+the fold of every quasi continuous representative of `w` on `Ω‾` (`IsQuasiRepOn`).
 -/
 
 @[expose] public section
@@ -113,17 +113,17 @@ private theorem measurable_inverseOn_patch {k : ℕ}
   classical
   intro D
   let A : Set D := Subtype.val ⁻¹' O
-  have hm : MeasurableSet A := measurable_subtype_coe (patch_measurable hO)
+  have hm : MeasurableSet A := measurable_subtypeVal (patch_measurable hO)
   apply measurable_of_restrict_of_restrict_compl hm
-  · have hc : Continuous fun x : A => Ψ.symm (x.1 : Fin (k + 1) → ℝ) :=
-      Ψ.continuousOn_symm.comp_continuous (continuous_subtype_val.comp continuous_subtype_val)
-        fun x => (hO.2.1 x.2).1
+  · have hc : Continuous fun x : A => Ψ.symm (x.val : Fin (k + 1) → ℝ) :=
+      Ψ.continuousOn_symm.comp_continuous (continuous_subtypeVal.comp continuous_subtypeVal)
+        fun x => (hO.2.1 x.property).1
     convert hc.measurable using 1
     funext x
-    exact ite_eq_left x.2
+    exact ite_eq_left x.property
   · convert (measurable_const : Measurable fun _ : (Aᶜ : Set D) => (0 : Fin (k + 1) → ℝ)) using 1
     funext x
-    exact ite_eq_right x.2
+    exact ite_eq_right x.property
 
 private theorem fold_null_of_preimages {k : ℕ}
     {Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ)}
@@ -140,7 +140,7 @@ private theorem fold_null_of_preimages {k : ℕ}
     fun x => if (x : Fin (k + 1) → ℝ) ∈ O then Ψ.symm x else 0
   let μ := α.restrict A
   let β := μ.map g
-  have hA : MeasurableSet A := measurable_subtype_coe (patch_measurable hO)
+  have hA : MeasurableSet A := measurable_subtypeVal (patch_measurable hO)
   have hg : Measurable g := measurable_inverseOn_patch hO
   have hR : Measurable (reflectLast : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ)) :=
     X4_continuous_reflectLast.measurable
@@ -255,8 +255,8 @@ private theorem approximation_bound {n : ℕ} {Ω D : TopologicalSpace.Opens (Fi
     change (fun x => WithLp.ofLp ((u.grad - w.grad) x)) =ᵐ[_] _
     filter_upwards [Lp.coeFn_sub u.grad w.grad, hG] with x hx hx'
     simp only [Pi.sub_apply, hx, WithLp.ofLp_sub, hx']
-  have h1 : ‖(u - w).value‖ ≤ ‖u - w‖ := WithLp.norm_fst_le (x := (u - w).1)
-  have h2 : ‖(u - w).grad‖ ≤ ‖u - w‖ := WithLp.norm_snd_le (x := (u - w).1)
+  have h1 : ‖(u - w).value‖ ≤ ‖u - w‖ := WithLp.norm_fst_le (x := (u - w).val)
+  have h2 : ‖(u - w).grad‖ ≤ ‖u - w‖ := WithLp.norm_snd_le (x := (u - w).val)
   have h3 := eLpNorm_le_mul_eLpNorm_of_ae_le_mul
     (f := fun x => WithLp.ofLp ((u - w).grad x)) (g := ⇑(u - w).grad) (c := (1 : ℝ))
     ((memSobolev_of_sobolevSpace (u - w)).2.1.aestronglyMeasurable)
@@ -456,7 +456,7 @@ theorem foldlem.capacity {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) →
   let A : Set D := Subtype.val ⁻¹' O
   let g : D → (Fin (k + 1) → ℝ) :=
     fun x => if (x : Fin (k + 1) → ℝ) ∈ O then Ψ.symm x else 0
-  have hA : MeasurableSet A := measurable_subtype_coe (patch_measurable hO)
+  have hA : MeasurableSet A := measurable_subtypeVal (patch_measurable hO)
   have hg : Measurable g := measurable_inverseOn_patch hO
   have hR : Measurable (reflectLast : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ)) :=
     X4_continuous_reflectLast.measurable
@@ -502,7 +502,7 @@ theorem foldlem.capacity {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) →
     let F := Ψ.symm '' K ∪ reflectLast '' (Ψ.symm '' K)
     have hKO : K ⊆ O := by rintro x ⟨z, hz, rfl⟩; exact hz.2
     have hK : MeasurableSet K :=
-      (MeasurableEmbedding.subtype_coe isClosed_closure.measurableSet).measurableSet_image.mpr
+      (MeasurableEmbedding.subtypeVal isClosed_closure.measurableSet).measurableSet_image.mpr
           (hE.inter hA)
     have hKi : MeasurableSet (Ψ.symm '' K) := by
       rw [Ψ.symm_image_eq_source_inter_preimage (fun x hx => (hO.2.1 (hKO hx)).1)]

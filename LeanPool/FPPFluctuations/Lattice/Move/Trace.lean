@@ -46,7 +46,7 @@ theorem exists_strip_predictable_readTrace (F : Measure ℝ≥0) [IsProbabilityM
         (OfferNoTies a b ω SA oA SB oB → ∀ j : ℕ,
           label j (FPPFluctuations.Explore.readPrefix R (stripRestrict a b ω) j) =
             edgeLabel a b ω SA oA SB oB (FPPFluctuations.Explore.readIndex R (stripRestrict a b ω)
-            j).1) := by
+            j).val) := by
   let S : Bool → Finset (Vertex 1) := fun l => if l then SA else SB
   let o : Bool → Vertex 1 → ℝ := fun l => if l then oA else oB
   have hNonempty (l : Bool) : (S l).Nonempty := by
@@ -80,7 +80,7 @@ theorem pow_source_readTrace_of_atom_lt_half
               label j (FPPFluctuations.Explore.readPrefix R (stripRestrict 0 n ω) j) =
                 edgeLabel 0 n ω (I₁.image (vtx 0)) (fun x => g₁ (x.2 0))
                   (I₂.image (vtx 0)) (fun x => g₂ (x.2 0) + lag)
-                  (FPPFluctuations.Explore.readIndex R (stripRestrict 0 n ω) j).1) := by
+                  (FPPFluctuations.Explore.readIndex R (stripRestrict 0 n ω) j).val) := by
   intro n hn I₁ I₂ hI₁ hI₂ g₁ g₂
   classical
   have hab : (0 : ℤ) + 2 ≤ n := by exact_mod_cast hn

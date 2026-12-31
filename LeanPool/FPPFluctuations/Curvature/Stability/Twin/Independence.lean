@@ -38,10 +38,10 @@ private theorem twin_pair_law {ι : Type*} (ν : ι → Measure ℝ≥0)
   let f (e : ι) : Subtype p := ⟨(false, e), rfl⟩
   let g (e : ι) : {c // ¬ p c} := ⟨(true, e), Bool.noConfusion⟩
   let _ := inst
-  exact ((twin_select_coordinates (fun c : Subtype p => ν c.1.2)
-      (f := f) (fun _ _ h => congrArg (fun c : Subtype p => c.1.2) h)).prod
-    (twin_select_coordinates (fun c : {c // ¬ p c} => ν c.1.2)
-      (f := g) (fun _ _ h => congrArg (fun c : {c // ¬ p c} => c.1.2) h))).comp
+  exact ((twin_select_coordinates (fun c : Subtype p => ν c.val.2)
+      (f := f) (fun _ _ h => congrArg (fun c : Subtype p => c.val.2) h)).prod
+    (twin_select_coordinates (fun c : {c // ¬ p c} => ν c.val.2)
+      (f := g) (fun _ _ h => congrArg (fun c : {c // ¬ p c} => c.val.2) h))).comp
       (measurePreserving_piEquivPiSubtypeProd_infinitePi (fun c => ν c.2) p)
 
 open Classical in
@@ -58,7 +58,7 @@ theorem twin_iIndepFun_of_disjoint_coordinates {ι J : Type*} (ν : ι → Measu
     (fun e => x (false, e), fun e => x (true, e))
   have hpair : MeasurePreserving pair Q P := twin_pair_law ν
   let E (j : J) := {e : Bool × ι // e.2 ∈ S j}
-  let coord : (j : J) × E j → Bool × ι := fun e => e.2.1
+  let coord : (j : J) × E j → Bool × ι := fun e => e.2.val
   have hinj : Function.Injective coord := by
     rintro ⟨i, e⟩ ⟨j, f⟩ h
     have hef : e.val = f.val := h
@@ -78,7 +78,7 @@ theorem twin_iIndepFun_of_disjoint_coordinates {ι J : Type*} (ν : ι → Measu
       (MeasurableEquiv.piCurry (fun (j : J) (_ : E j) => ℝ≥0))) hflat]
     rw [show Q.map (fun x e => x (coord e)) = _ from
       (twin_select_coordinates (fun c : Bool × ι => ν c.2) hinj).map_eq,
-      Measure.infinitePi_map_piCurry (fun (j : J) (e : E j) => ν e.1.2)]
+      Measure.infinitePi_map_piCurry (fun (j : J) (e : E j) => ν e.val.2)]
     congr 1
     funext j
     exact (twin_select_coordinates (fun c : Bool × ι => ν c.2)

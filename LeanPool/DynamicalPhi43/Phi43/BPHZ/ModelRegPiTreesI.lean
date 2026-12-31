@@ -34,7 +34,7 @@ open RegularityStructures RegularityStructures.Phi43
 /-- **`q`-th moment of the regularised `I(Ψ³)Ψ`-coordinate of the random models.**  Uniform in
 `ε ∈ (0, 1]`, `t ∈ (0, 1]`, the base point `x`, the noise and the models. -/
 theorem regPi_iPsiCubePsi_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκbar : κbar ≤ κ.1 / 2) {q : ℕ} (hq : 1 ≤ q) :
+    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκbar : κbar ≤ κ.val / 2) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
       (Z : Ω → Model (phi43RegularityStructure κ) parabolicSemigroup),
@@ -46,7 +46,7 @@ theorem regPi_iPsiCubePsi_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 �
         ∫⁻ ω, ‖(Z ω).regPi x (Pi.single Symbol.iPsiCubePsi 1) t x‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C * t ^ (((phi43RegularityStructure κ).deg Symbol.iPsiCubePsi + κbar) /
             parabolicSemigroup.order)) ^ q := by
-  obtain ⟨C₀, hC₀, h2⟩ := hairerI3PsiField_semigroupPeriodised_second_moment_le N hρ κ.2.1
+  obtain ⟨C₀, hC₀, h2⟩ := hairerI3PsiField_semigroupPeriodised_second_moment_le N hρ κ.property.1
   obtain ⟨A, hA, hAm⟩ := hairerI3PsiField_semigroupPeriodised_integrable_pow_le.{u} q hq
   refine ⟨max 1 (Real.sqrt A) * Real.sqrt C₀, by positivity, ?_⟩
   intro Ω _ P W ε ξ Z hW hε hξ hZ t ht x
@@ -57,16 +57,16 @@ theorem regPi_iPsiCubePsi_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 �
   obtain ⟨hint, hmom⟩ := hAm N hρ hW hε.1 hξ ht0 (spaceTimeProj x) x
   refine regPi_lintegral_enorm_pow_le_core (F := (fun ω => hairerI3PsiField N ρ ε ξ (spaceTimeProj
     x) ω)) (measurable_hairerI3PsiField_uncurry N hξ (spaceTimeProj x)) ht0 ht1 x hae hq hA hC₀
-    (e := (2 * (-4 * κ.1) + κ.1)) ?_ hint hmom (h2 hW hε hξ ht0 ht1 x)
+    (e := (2 * (-4 * κ.val) + κ.val)) ?_ hint hmom (h2 hW hε hξ ht0 ht1 x)
   have h : parabolicSemigroup.order = 4 := rfl
   rw [h, phi43RegularityStructure_deg]
   simp only [homogeneity]
-  linarith [hκbar, κ.2.1]
+  linarith [hκbar, κ.property.1]
 
 /-- **`q`-th moment of the regularised `I(Ψ²)Ψ²`-coordinate of the random models.**  Uniform in
 `ε ∈ (0, 1]`, `t ∈ (0, 1]`, the base point `x`, the noise and the models. -/
 theorem regPi_iPsiSqPsiSq_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκbar : κbar ≤ κ.1 / 2) {q : ℕ} (hq : 1 ≤ q) :
+    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκbar : κbar ≤ κ.val / 2) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
       (Z : Ω → Model (phi43RegularityStructure κ) parabolicSemigroup),
@@ -78,7 +78,7 @@ theorem regPi_iPsiSqPsiSq_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 �
         ∫⁻ ω, ‖(Z ω).regPi x (Pi.single Symbol.iPsiSqPsiSq 1) t x‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C * t ^ (((phi43RegularityStructure κ).deg Symbol.iPsiSqPsiSq + κbar) /
             parabolicSemigroup.order)) ^ q := by
-  obtain ⟨C₀, hC₀, h2⟩ := hairerI2Psi2Field_semigroupPeriodised_second_moment_le N hρ κ.2.1
+  obtain ⟨C₀, hC₀, h2⟩ := hairerI2Psi2Field_semigroupPeriodised_second_moment_le N hρ κ.property.1
   obtain ⟨A, hA, hAm⟩ := hairerI2Psi2Field_semigroupPeriodised_integrable_pow_le.{u} q hq
   refine ⟨max 1 (Real.sqrt A) * Real.sqrt C₀, by positivity, ?_⟩
   intro Ω _ P W ε ξ Z hW hε hξ hZ t ht x
@@ -89,16 +89,16 @@ theorem regPi_iPsiSqPsiSq_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 �
   obtain ⟨hint, hmom⟩ := hAm N hρ hW hε.1 hξ ht0 (spaceTimeProj x) x
   refine regPi_lintegral_enorm_pow_le_core (F := (fun ω => hairerI2Psi2Field N ρ ε ξ (spaceTimeProj
     x) ω)) (measurable_hairerI2Psi2Field_uncurry N hξ (spaceTimeProj x)) ht0 ht1 x hae hq hA hC₀
-    (e := (2 * (-4 * κ.1) + κ.1)) ?_ hint hmom (h2 hW hε hξ ht0 ht1 x)
+    (e := (2 * (-4 * κ.val) + κ.val)) ?_ hint hmom (h2 hW hε hξ ht0 ht1 x)
   have h : parabolicSemigroup.order = 4 := rfl
   rw [h, phi43RegularityStructure_deg]
   simp only [homogeneity]
-  linarith [hκbar, κ.2.1]
+  linarith [hκbar, κ.property.1]
 
 /-- **`q`-th moment of the regularised `I(Ψ³)Ψ²`-coordinate of the random models.**  Uniform in
 `ε ∈ (0, 1]`, `t ∈ (0, 1]`, the base point `x`, the noise and the models. -/
 theorem regPi_iPsiCubePsiSq_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκbar : κbar ≤ κ.1 / 2) {q : ℕ} (hq : 1 ≤ q) :
+    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκbar : κbar ≤ κ.val / 2) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
       (Z : Ω → Model (phi43RegularityStructure κ) parabolicSemigroup),
@@ -110,7 +110,7 @@ theorem regPi_iPsiCubePsiSq_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3
         ∫⁻ ω, ‖(Z ω).regPi x (Pi.single Symbol.iPsiCubePsiSq 1) t x‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C * t ^ (((phi43RegularityStructure κ).deg Symbol.iPsiCubePsiSq + κbar) /
             parabolicSemigroup.order)) ^ q := by
-  obtain ⟨C₀, hC₀, h2⟩ := hairerI3Psi2Field_semigroupPeriodised_second_moment_le N hρ κ.2.1
+  obtain ⟨C₀, hC₀, h2⟩ := hairerI3Psi2Field_semigroupPeriodised_second_moment_le N hρ κ.property.1
   obtain ⟨A, hA, hAm⟩ := hairerI3Psi2Field_semigroupPeriodised_integrable_pow_le.{u} q hq
   refine ⟨max 1 (Real.sqrt A) * Real.sqrt C₀, by positivity, ?_⟩
   intro Ω _ P W ε ξ Z hW hε hξ hZ t ht x
@@ -121,11 +121,11 @@ theorem regPi_iPsiCubePsiSq_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3
   obtain ⟨hint, hmom⟩ := hAm N hρ hW hε.1 hξ ht0 (spaceTimeProj x) x
   refine regPi_lintegral_enorm_pow_le_core (F := (fun ω => hairerI3Psi2Field N ρ ε ξ (spaceTimeProj
     x) ω)) (measurable_hairerI3Psi2Field_uncurry N hξ (spaceTimeProj x)) ht0 ht1 x hae hq hA hC₀
-    (e := (-1 - 9 * κ.1)) ?_ hint hmom (h2 hW hε hξ ht0 ht1 x)
+    (e := (-1 - 9 * κ.val)) ?_ hint hmom (h2 hW hε hξ ht0 ht1 x)
   have h : parabolicSemigroup.order = 4 := rfl
   rw [h, phi43RegularityStructure_deg]
   simp only [homogeneity]
-  linarith [hκbar, κ.2.1]
+  linarith [hκbar, κ.property.1]
 
 end RegularityStructures.Phi43
 

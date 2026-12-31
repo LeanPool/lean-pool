@@ -29,25 +29,25 @@ open scoped NNReal ENNReal Topology
 
 private theorem sc_upper_vertical_reduced_left (c : ScStripFrame) (μ : PtNorm 1)
     (ω : Config 1) (i : ℤ) (e : ℝ) (hw : 0 < c.width μ)
-    (hcost : (passageTime ω 0 (vtx 0 i) : ℝ) ≤ μ.1 (pt2 0 1) * |(i : ℝ)| + e * c.Q) :
+    (hcost : (passageTime ω 0 (vtx 0 i) : ℝ) ≤ μ.val (pt2 0 1) * |(i : ℝ)| + e * c.Q) :
     c.reduced μ 0 (vtx 0 i) (passageTime ω 0 (vtx 0 i) : ℝ) ≤
-      c.width μ / c.Q * (μ.1 (pt2 0 1) * |c.startHeight μ i| -
+      c.width μ / c.Q * (μ.val (pt2 0 1) * |c.startHeight μ i| -
         c.secant μ * c.startHeight μ i) + e := by
   have hc : scLinear μ c.t (c.secant μ) (vtx 0 i) = c.secant μ * (i : ℝ) := by
     simp [scLinear, vtx]
   rw [ScStripFrame.reduced, sub_zero, hc, div_le_iff₀ c.hQ, ScStripFrame.startHeight,
     abs_div, abs_of_pos hw]
   calc
-    _ ≤ μ.1 (pt2 0 1) * |(i : ℝ)| + e * c.Q - c.secant μ * (i : ℝ) :=
+    _ ≤ μ.val (pt2 0 1) * |(i : ℝ)| + e * c.Q - c.secant μ * (i : ℝ) :=
       sub_le_sub_right hcost _
     _ = _ := by field_simp [hw.ne', c.hQ.ne']; ring
 
 private theorem sc_upper_vertical_reduced_right (c : ScStripFrame) (μ : PtNorm 1)
     (ω : Config 1) (y k : ℤ) (ht : c.t = (y : ℝ) / c.n) (e : ℝ) (hw : 0 < c.width μ)
     (hcost : (passageTime ω (vtx c.n k) (vtx c.n y) : ℝ) ≤
-      μ.1 (pt2 0 1) * |((k - y : ℤ) : ℝ)| + e * c.Q) :
+      μ.val (pt2 0 1) * |((k - y : ℤ) : ℝ)| + e * c.Q) :
     c.reduced μ (vtx c.n k) (vtx c.n y) (passageTime ω (vtx c.n k) (vtx c.n y) : ℝ) ≤
-      c.width μ / c.Q * (μ.1 (pt2 0 1) * |c.endHeight μ c.n k| +
+      c.width μ / c.Q * (μ.val (pt2 0 1) * |c.endHeight μ c.n k| +
         c.secant μ * c.endHeight μ c.n k) + e := by
   have hn : (c.n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (ne_of_gt (zero_lt_one.trans_le c.hn))
   have hy : c.t * (c.n : ℝ) = y := by rw [ht, div_mul_cancel₀ _ hn]
@@ -59,7 +59,7 @@ private theorem sc_upper_vertical_reduced_right (c : ScStripFrame) (μ : PtNorm 
   rw [ScStripFrame.reduced, hc, div_le_iff₀ c.hQ, ScStripFrame.endHeight, hy,
     abs_div, abs_of_pos hw, ← Int.cast_sub]
   calc
-    _ ≤ μ.1 (pt2 0 1) * |((k - y : ℤ) : ℝ)| + e * c.Q - -(c.secant μ * ((k - y : ℤ) : ℝ)) :=
+    _ ≤ μ.val (pt2 0 1) * |((k - y : ℤ) : ℝ)| + e * c.Q - -(c.secant μ * ((k - y : ℤ) : ℝ)) :=
       sub_le_sub_right hcost _
     _ = _ := by field_simp [hw.ne', c.hQ.ne']; ring
 
@@ -78,11 +78,11 @@ theorem sc_upper_asymm_tendsto
     (hw : Tendsto (fun j => (c j).width μ / (c j).n) atTop (𝓝 0))
     (hwTop : Tendsto (fun j => (c j).width μ) atTop atTop)
     (hQTop : Tendsto (fun j => (c j).Q) atTop atTop)
-    (d : ℝ) (hd₀ : 0 < d) (hdmv : d ≤ μ.1 (pt2 0 1))
+    (d : ℝ) (hd₀ : 0 < d) (hdmv : d ≤ μ.val (pt2 0 1))
     (hd : Tendsto (fun j => (c j).Q / (c j).width μ) atTop (𝓝 d))
     (hcentral : ∀ δ lam : ℝ, 0 < δ → 4 * δ < d → 0 < lam → lam ≤ 1 →
       ∀ e : ℝ, 0 < e → Tendsto (fun j => P {ω |
-        ((2 * ((μ.1 (pt2 0 1) - δ) * lam / d) + e : ℝ) : EReal) <
+        ((2 * ((μ.val (pt2 0 1) - δ) * lam / d) + e : ℝ) : EReal) <
           (c j).penalized μ 0 (c j).n ((c j).penalty μ (.asymm δ) lam) ω 0}) atTop (𝓝 0))
     (η : ℝ) (hη : 0 < η) :
     Tendsto (fun j => P {ω | η * (c j).Q <
@@ -99,7 +99,7 @@ theorem sc_upper_asymm_tendsto
   obtain ⟨Z, hZ, hwindow⟩ := hcollapse (ε / 4) (by positivity)
   let B := 4 * (2 * C + Z)
   have hB : 0 < B := by dsimp [B]; positivity
-  let mv := μ.1 (pt2 0 1)
+  let mv := μ.val (pt2 0 1)
   have hmv : 0 < mv := hd₀.trans_le hdmv
   let δ := min (d / 8) (η * d / (32 * B))
   have hδ : 0 < δ := lt_min (by positivity) (by positivity)

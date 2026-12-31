@@ -561,31 +561,31 @@ private theorem parabolicRieszPotential_adams_finite
   refine iSup_le fun z ↦ iSup_le fun r ↦ ?_
   have hcell := morreyCell_toReal_le_lintegral_rpow
     (p := s) (q := τ / lam) (by positivity) (G := I)
-      (z := z) (r := r.1)
-  have hIntegral := hIint (z := z) (r := r.1) r.2
+      (z := z) (r := r.val)
+  have hIntegral := hIint (z := z) (r := r.val) r.property
   have hratio : s / (τ / lam) = P / τ := by
     dsimp [s]
     field_simp [hτ0.ne', hlam.ne']
   have hexp : 5 * (1 - s / (τ / lam)) = 5 * (1 - P / τ) := by
     rw [hratio]
   have hcell' : morreyCell s (τ / lam)
-      (fun w ↦ (I w).toReal) z r.1 ≤
-      (ENNReal.ofReal r.1) ^
+      (fun w ↦ (I w).toReal) z r.val ≤
+      (ENNReal.ofReal r.val) ^
           (-(5 * (1 - P / τ) / s)) *
         ((C₀ ^ s * parabolicAdamsMaximalConstant P τ) *
-          ENNReal.ofReal r.1 ^ (5 * (1 - P / τ)) * N ^ s) ^ (1 / s) := by
+          ENNReal.ofReal r.val ^ (5 * (1 - P / τ)) * N ^ s) ^ (1 / s) := by
     rw [hexp] at hcell
     exact hcell.trans (by
       simpa [mul_comm] using (mul_le_mul_left
         (ENNReal.rpow_le_rpow hIntegral (one_div_nonneg.mpr hs.le))
-        (ENNReal.ofReal r.1 ^ (-(5 * (1 - P / τ) / s)))))
-  have hR0 : ENNReal.ofReal r.1 ≠ 0 := (ENNReal.ofReal_pos.mpr r.2).ne'
-  have hRtop : ENNReal.ofReal r.1 ≠ ∞ := ENNReal.ofReal_ne_top
+        (ENNReal.ofReal r.val ^ (-(5 * (1 - P / τ) / s)))))
+  have hR0 : ENNReal.ofReal r.val ≠ 0 := (ENNReal.ofReal_pos.mpr r.property).ne'
+  have hRtop : ENNReal.ofReal r.val ≠ ∞ := ENNReal.ofReal_ne_top
   have hroot :
       ((C₀ ^ s * parabolicAdamsMaximalConstant P τ) *
-        ENNReal.ofReal r.1 ^ (5 * (1 - P / τ)) * N ^ s) ^ (1 / s) =
+        ENNReal.ofReal r.val ^ (5 * (1 - P / τ)) * N ^ s) ^ (1 / s) =
         (C₀ ^ s * parabolicAdamsMaximalConstant P τ) ^ (1 / s) *
-          ENNReal.ofReal r.1 ^ (5 * (1 - P / τ) / s) * N := by
+          ENNReal.ofReal r.val ^ (5 * (1 - P / τ) / s) * N := by
     rw [ENNReal.mul_rpow_of_nonneg _ _ hst,
       ENNReal.mul_rpow_of_nonneg _ _ hst,
       ← ENNReal.rpow_mul, ← ENNReal.rpow_mul]
@@ -594,29 +594,29 @@ private theorem parabolicRieszPotential_adams_finite
     congr 2
     field_simp [hs.ne']
   have hcellfinal : morreyCell s (τ / lam)
-      (fun w ↦ (I w).toReal) z r.1 ≤
+      (fun w ↦ (I w).toReal) z r.val ≤
       parabolicAdamsPotentialConstant β P τ * N := by
-    have hcancel : ENNReal.ofReal r.1 ^
+    have hcancel : ENNReal.ofReal r.val ^
         (-(5 * (1 - P / τ) / s)) *
-        ENNReal.ofReal r.1 ^ (5 * (1 - P / τ) / s) = 1 := by
+        ENNReal.ofReal r.val ^ (5 * (1 - P / τ) / s) = 1 := by
       rw [← ENNReal.rpow_add _ _ hR0 hRtop]
       simp
     calc
       morreyCell s (τ / lam)
-          (fun w ↦ (I w).toReal) z r.1 ≤
-          ENNReal.ofReal r.1 ^
+          (fun w ↦ (I w).toReal) z r.val ≤
+          ENNReal.ofReal r.val ^
             (-(5 * (1 - P / τ) / s)) *
             (C₀ ^ s * parabolicAdamsMaximalConstant P τ *
-              ENNReal.ofReal r.1 ^ (5 * (1 - P / τ)) * N ^ s) ^ (1 / s) := hcell'
-      _ = ENNReal.ofReal r.1 ^
+              ENNReal.ofReal r.val ^ (5 * (1 - P / τ)) * N ^ s) ^ (1 / s) := hcell'
+      _ = ENNReal.ofReal r.val ^
             (-(5 * (1 - P / τ) / s)) *
             ((C₀ ^ s * parabolicAdamsMaximalConstant P τ) ^ (1 / s) *
-              ENNReal.ofReal r.1 ^ (5 * (1 - P / τ) / s) * N) := by
+              ENNReal.ofReal r.val ^ (5 * (1 - P / τ) / s) * N) := by
         rw [hroot]
       _ = (C₀ ^ s * parabolicAdamsMaximalConstant P τ) ^ (1 / s) *
-          (ENNReal.ofReal r.1 ^
+          (ENNReal.ofReal r.val ^
             (-(5 * (1 - P / τ) / s)) *
-            ENNReal.ofReal r.1 ^ (5 * (1 - P / τ) / s)) * N := by ac_rfl
+            ENNReal.ofReal r.val ^ (5 * (1 - P / τ) / s)) * N := by ac_rfl
       _ = (C₀ ^ s * parabolicAdamsMaximalConstant P τ) ^ (1 / s) * N := by
         rw [hcancel, mul_one]
       _ = parabolicAdamsPotentialConstant β P τ * N := by
@@ -630,12 +630,12 @@ private theorem morreyNorm_eq_zero_of_ae_eq_zero
   · unfold morreyNorm
     refine iSup_le fun z ↦ iSup_le fun r ↦ ?_
     unfold morreyCell cylinderPowerIntegral
-    have hintegral : (∫⁻ w in parabolicCylinder z.1 z.2 r.1,
+    have hintegral : (∫⁻ w in parabolicCylinder z.1 z.2 r.val,
         (ENNReal.ofReal |g w|) ^ p) = 0 := by
       apply lintegral_eq_zero_of_ae_eq_zero
       apply (ae_restrict_iff' (by
         rw [parabolicCylinder]
-        exact (vec3Ball_measurable z.1 r.1).prod measurableSet_Ioc)).2
+        exact (vec3Ball_measurable z.1 r.val).prod measurableSet_Ioc)).2
       filter_upwards [hzero] with w hw
       intro _
       simp only [hw, Pi.zero_apply, abs_zero, ENNReal.ofReal_zero]

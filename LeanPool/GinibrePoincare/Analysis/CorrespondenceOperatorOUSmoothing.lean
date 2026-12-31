@@ -155,7 +155,7 @@ theorem correspondenceOperator_OU_configuration_hasLaw {Ω : Type*} [MeasurableS
     ⟨hF.aemeasurable, rfl⟩
   have hf := HasLaw.comp hmap hl
   apply hf.congr
-  have ha := ginibreHamiltonianOUReferenceProcess_scalar_assembly hn α α.property B P hB (fun _ =>
+  have ha := ginibreHamiltonianOUReferenceProcess_scalar_assembly hn α α.val_nonneg B P hB (fun _ =>
       Z)
   filter_upwards [ha] with ω hω
   have hh := hω t
@@ -215,7 +215,7 @@ theorem correspondenceOperator_original_endpoint_absolutelyContinuous_volume {Ω
     P.map (ginibreBrownianMaximalProcess n α z B t) ≪ volume := by
   have hc := correspondenceOperator_endpoint_absolutelyContinuous_OU hn B P hB hind α z hz t ht
   have hOU : (fun ω => ginibreHamiltonianOUReferenceHorizon n α z B t ω
-      ⟨t, ⟨t.property, le_rfl⟩⟩) = ginibreHamiltonianOUReferenceProcess n α z B t := by
+      ⟨t, ⟨t.val_nonneg, le_rfl⟩⟩) = ginibreHamiltonianOUReferenceProcess n α z B t := by
     funext ω
     change ginibreHamiltonianOUValue n α z ((t : ℝ).toNNReal)
       (ginibreBrownianFullContinuousNoise n B α ω) = _
@@ -223,12 +223,12 @@ theorem correspondenceOperator_original_endpoint_absolutelyContinuous_volume {Ω
     rfl
   rw [hOU] at hc
   have ha : (fun ω => ginibreCanonicalJointHorizonPath α t
-      (⟨z, hz⟩, ginibreBrownianFullContinuousNoise n B α ω) ⟨t, ⟨t.property, le_rfl⟩⟩) =ᵐ[P]
+      (⟨z, hz⟩, ginibreBrownianFullContinuousNoise n B α ω) ⟨t, ⟨t.val_nonneg, le_rfl⟩⟩) =ᵐ[P]
       ginibreBrownianMaximalProcess n α z B t := by
     filter_upwards [ginibreBrownianMaximalLifetime_top_ae hn α z hz B P hB hind] with ω hω
     simpa only [Real.toNNReal_coe, ginibreBrownianMaximalProcess] using
       ginibreCanonicalJointHorizonPath_apply_of_global α t
-        (⟨z, hz⟩, ginibreBrownianFullContinuousNoise n B α ω) hω ⟨t, ⟨t.property, le_rfl⟩⟩
+        (⟨z, hz⟩, ginibreBrownianFullContinuousNoise n B α ω) hω ⟨t, ⟨t.val_nonneg, le_rfl⟩⟩
   rw [Measure.map_congr ha] at hc
   exact hc.trans
     (correspondenceOperator_OU_endpoint_absolutelyContinuous_volume hn α hα B P hB hind z t ht)

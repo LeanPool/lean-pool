@@ -66,7 +66,7 @@ theorem morreyNorm_zero {p q : ℝ} (hp : 0 < p) :
   unfold morreyNorm
   apply le_antisymm
   · refine iSup_le fun z => iSup_le fun r => ?_
-    rw [morreyCell_zero hp z r.1]
+    rw [morreyCell_zero hp z r.val]
   · simp
 
 /-- The Morrey ball norm of the zero function vanishes identically. -/
@@ -75,7 +75,7 @@ theorem morreyBallNorm_zero {p q : ℝ} (hp : 0 < p) :
   unfold morreyBallNorm
   apply le_antisymm
   · refine iSup_le fun z => iSup_le fun r => ?_
-    rw [morreyBallCell_zero hp z r.1]
+    rw [morreyBallCell_zero hp z r.val]
   · simp
 
 end CKN.Foundation.Parabolic.Morrey

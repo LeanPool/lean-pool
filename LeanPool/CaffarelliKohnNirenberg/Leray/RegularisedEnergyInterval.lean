@@ -86,7 +86,7 @@ theorem regularised_R5_on_interval_of_mild
       MemLp (fun x : Vec3 => u (x, t)) 2 volume)
     (hL2Continuous : Continuous (fun t : Set.Icc (0 : ℝ) T =>
       realVectorL2OfCoordinateFunction
-        (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)))
+        (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)))
     (hDivFree : ∀ t : ℝ, t ∈ Set.Icc 0 T →
       CKN.IsWeakDivFreeL2 (fun x : Vec3 => u (x, t)))
     (hDcontinuous : ∀ i j, ContinuousOn
@@ -105,10 +105,10 @@ theorem regularised_R5_on_interval_of_mild
         (regularizedMildTensorTrajectory ρ ε hε
           (fun s => realVectorL2OfCoordinateFunction
             (fun x : Vec3 =>
-              u (x, (regularizedMildTimeClamp T hT.le s : Set.Icc 0 T).1))
+              u (x, (regularizedMildTimeClamp T hT.le s : Set.Icc 0 T).val))
             (hSlice
-              (regularizedMildTimeClamp T hT.le s : Set.Icc 0 T).1
-              (regularizedMildTimeClamp T hT.le s : Set.Icc 0 T).2))) t) :
+              (regularizedMildTimeClamp T hT.le s : Set.Icc 0 T).val
+              (regularizedMildTimeClamp T hT.le s : Set.Icc 0 T).property))) t) :
     ∀ t : ℝ, t ∈ Set.Icc 0 T →
       eLpNorm (regUniformVelocitySlice u t) 2 volume ^ (2 : ℕ) +
         2 * regUniformDissipation u
@@ -119,8 +119,8 @@ theorem regularised_R5_on_interval_of_mild
   intro t ht
   -- the continuous trajectory, the datum and the clamped tensor path
   set U' : C(Set.Icc (0 : ℝ) T, RealVectorL2) :=
-    ⟨fun s => realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, s.1))
-      (hSlice s.1 s.2), hL2Continuous⟩ with hU'def
+    ⟨fun s => realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, s.val))
+      (hSlice s.val s.property), hL2Continuous⟩ with hU'def
   set b : RealVectorL2 := realVectorL2OfCoordinateFunction
     (regUniformMollifiedInitial ρ ε hε a) (regMollifiedInitial_isInJ ρ ε hε ha).1 with hbdef
   set F : ℝ → RealTensorL2 :=
@@ -278,7 +278,7 @@ theorem regularised_R5_on_interval
       MemLp (fun x : Vec3 => u (x, t)) 2 volume)
     (hL2Continuous : Continuous (fun t : Set.Icc (0 : ℝ) T =>
       realVectorL2OfCoordinateFunction
-        (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2))
+        (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property))
     )
     (hDivFree : ∀ t : ℝ, t ∈ Set.Icc 0 T →
       CKN.IsWeakDivFreeL2 (fun x : Vec3 => u (x, t)))
@@ -298,10 +298,10 @@ theorem regularised_R5_on_interval
         (regularizedMildTensorTrajectory ρ ε hε
           (fun s => realVectorL2OfCoordinateFunction
             (fun x : Vec3 =>
-              u (x, (regularizedMildTimeClamp T hT.le s : Set.Icc 0 T).1))
+              u (x, (regularizedMildTimeClamp T hT.le s : Set.Icc 0 T).val))
             (hSlice
-              (regularizedMildTimeClamp T hT.le s : Set.Icc 0 T).1
-              (regularizedMildTimeClamp T hT.le s : Set.Icc 0 T).2))) t) :
+              (regularizedMildTimeClamp T hT.le s : Set.Icc 0 T).val
+              (regularizedMildTimeClamp T hT.le s : Set.Icc 0 T).property))) t) :
     ∀ t : ℝ, t ∈ Set.Icc 0 T →
       eLpNorm (regUniformVelocitySlice u t) 2 volume ^ (2 : ℕ) +
         2 * regUniformDissipation u

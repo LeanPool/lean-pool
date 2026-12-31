@@ -45,12 +45,12 @@ theorem powPatch_exists_exitHeight_bound (μ : PtNorm 1) (A a k : ℝ)
       {f : ℤ → ℝ} {i y : ℤ} {q : (latticeGraph 1).Walk (vtx 0 i) (vtx n y)} {r : ℕ},
       InStrip 0 n z → PowRegularFrom μ n z K A a l ω → M ≤ S → l ≤ S →
       (n : ℝ) - z.1 ≤ 10 * S → ‖point (q.getVert r) - point z‖ ≤ 5 * S →
-      (∀ a b : ℤ, |f a - f b| ≤ (μ.1 (pt2 0 1) - k) * |(a : ℝ) - b|) →
+      (∀ a b : ℤ, |f a - f b| ≤ (μ.val (pt2 0 1) - k) * |(a : ℝ) - b|) →
       PowNearTerminal n ω f i y q 3 → |(y : ℝ) - (q.getVert r).2 0| ≤ B * S := by
   let d := k / (2 * A)
   have hd : 0 < d := by positivity
-  let μx := μ.1 (pt2 1 0)
-  have hμx : 0 ≤ μx := apply_nonneg μ.1 _
+  let μx := μ.val (pt2 1 0)
+  have hμx : 0 ≤ μx := apply_nonneg μ.val _
   let B := (15 * (A + μx) + 40 * A * d + 3) / (k / 2)
   have hB : 0 < B := by positivity
   obtain ⟨M, hM, hlocal⟩ := powPatch_local_estimates A a d hA ha hd
@@ -102,14 +102,14 @@ theorem powPatch_exists_exitHeight_bound (μ : PtNorm 1) (A a k : ℝ)
   have he := powPatch_vtx_sub_point x (n : ℤ) y
   rw [Int.cast_natCast] at he
   rw [← show point (vtx n y) - point x = pt2 D ((y : ℝ) - x.2 0) from he] at ht
-  change μ.1 (pt2 0 1) * Y - μx * D ≤ _ at ht
+  change μ.val (pt2 0 1) * Y - μx * D ≤ _ at ht
   have hpass : (passageTime ω x (vtx n y) : ℝ) ≤ C :=
     NNReal.coe_le_coe.mpr (passageTime_le_walkCost ω (q.drop r))
   have hDm := mul_le_mul_of_nonneg_left hD hμx
   have hd' : A * d = k / 2 := by dsimp [d]; field_simp
   have hDy : k / 2 * Y ≤ (15 * (A + μx) + 40 * A * d + 3) * S := by
     change C + f y ≤ (walkCost ω p : ℝ) + f y₀ + 3 at hcmp
-    change f y₀ - f y ≤ (μ.1 (pt2 0 1) - k) * Y at hpen'
+    change f y₀ - f y ≤ (μ.val (pt2 0 1) - k) * Y at hpen'
     change -(A * d * (20 * S + Y)) ≤ _ at hf
     rw [mul_add, hd'] at hf
     nlinarith only [hcmp, hpen', hcost, hf, ht, hpass, hDm, hS,

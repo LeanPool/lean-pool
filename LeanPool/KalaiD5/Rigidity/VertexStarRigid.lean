@@ -171,7 +171,7 @@ theorem PolytopeSet.eqLoads_vertexStar_le_rowspace {R : Set E} (hR : PolytopeSet
       have hwv := (isEdge_iff_isFaceOf_segment.1 (show IsEdge R v w from hw)).1.symm
       exact ⟨w, ⟨(hmem w hwV hwv).1 (hK'e _ hz), hwV⟩, hslid w hw⟩
     induction e using Sym2.ind with
-    | h x y =>
+    | mk x y =>
       obtain ⟨w, hw, hxw⟩ := hlift x (Sym2.mem_mk_left x y)
       obtain ⟨w', hw', hyw'⟩ := hlift y (Sym2.mem_mk_right x y)
       rw [Sym2.map_mk, hxw, hyw']

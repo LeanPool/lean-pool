@@ -38,9 +38,9 @@ noncomputable def eSeq (t : ℕ → ℂ) : ℕ → ℂ
     ((k : ℂ) + 1)⁻¹ * (-1) ^ (k + 2) *
       ∑ a ∈ ((antidiagonal (k + 1)).filter
           (fun a => a.1 < k + 1)).attach,
-        (-1) ^ a.1.1 * eSeq t a.1.1 * t a.1.2
+        (-1) ^ a.val.1 * eSeq t a.val.1 * t a.val.2
   decreasing_by
-    exact (Finset.mem_filter.mp a.2).2
+    exact (Finset.mem_filter.mp a.property).2
 
 /-- The defining relation of `eSeq`, unattached and cleared of the
 inverse. -/
@@ -121,7 +121,7 @@ theorem ePoly_coeff {t : ℕ → ℂ} {n k : ℕ} (hk : k ≤ n) :
   rw [ePoly, Polynomial.finsetSum_coeff]
   rw [Finset.sum_congr rfl (fun j hj => Polynomial.coeff_monomial_apply)]
   rw [Finset.sum_congr rfl (fun j hj => show
-      (if n - j = n - k then ((-1 : ℂ)) ^ j * eSeq t j else 0) =
+      (if n - k = n - j then ((-1 : ℂ)) ^ j * eSeq t j else 0) =
       (if j = k then ((-1 : ℂ)) ^ j * eSeq t j else 0) from
     if_congr (by
       have := Finset.mem_range.mp hj

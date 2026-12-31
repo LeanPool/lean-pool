@@ -340,9 +340,9 @@ theorem CentralAt.two_mul_finrank_le_natCard_facets [FiniteDimensional ℝ E]
       Nat.card {H : Face (polar P) // H.rank = 1} := by
     rw [← Nat.card_coe_set_eq]
     refine Nat.card_le_card_of_injective
-      (fun v ↦ ⟨⟨{(v : Module.Dual ℝ E)}, convex_singleton _, isExtreme_singleton.2 v.2⟩,
-        (Face.rank_eq_one_iff hQ _).2 ⟨v, v.2, rfl⟩⟩) fun v w h ↦ ?_
-    have := congrArg (fun H : {H : Face (polar P) // H.rank = 1} ↦ ((H.1 : Face (polar P)) : Set
+      (fun v ↦ ⟨⟨{(v : Module.Dual ℝ E)}, convex_singleton _, isExtreme_singleton.2 v.property⟩,
+        (Face.rank_eq_one_iff hQ _).2 ⟨v, v.property, rfl⟩⟩) fun v w h ↦ ?_
+    have := congrArg (fun H : {H : Face (polar P) // H.rank = 1} ↦ ((H.val : Face (polar P)) : Set
       (Module.Dual ℝ E))) h
     exact Subtype.ext (Set.singleton_eq_singleton_iff.1 this)
   have h3 := natCard_rank_polar hP h0 (j := finrank ℝ E) (k := 1) rfl

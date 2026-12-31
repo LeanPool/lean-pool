@@ -40,12 +40,12 @@ def IsDisplayedExponent (i : Surreal) : Prop :=
 /-- The named omnific integer is exactly the normal form displayed above: its coefficients are
 one at zero and at the exponents `1/(n+1)`, and zero everywhere else. -/
 def HasDisplayedCoefficients : Prop :=
-  (∀ i : Surreal, IsDisplayedExponent i → oneRowOz.1.coeff i = 1) ∧
-    ∀ i : Surreal, ¬ IsDisplayedExponent i → oneRowOz.1.coeff i = 0
+  (∀ i : Surreal, IsDisplayedExponent i → oneRowOz.val.coeff i = 1) ∧
+    ∀ i : Surreal, ¬ IsDisplayedExponent i → oneRowOz.val.coeff i = 0
 
 /-- The displayed normal form has exact support order type `ω + 1`. -/
 def HasExactSupportOrderType : Prop :=
-  oneRowOz.1.length = omega0 + 1
+  oneRowOz.val.length = omega0 + 1
 
 /-- Conway's displayed one-row omnific integer is prime. -/
 def IsPrime : Prop :=

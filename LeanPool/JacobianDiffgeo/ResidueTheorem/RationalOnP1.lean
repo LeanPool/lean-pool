@@ -13,6 +13,7 @@ import LeanPool.JacobianDiffgeo.ResidueCalculus.IntegralBridge
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Combinatorics.Matroid.Init
 import Mathlib.MeasureTheory.Covering.Besicovitch
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 /-!
 # residue-theorem: the `ℙ¹` base case — atoms (file 1/1, PARTIAL DELIVERY)

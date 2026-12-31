@@ -76,10 +76,10 @@ ParametrizedWalk)
     (he : ∀ m, e (m + 1) = e m + (W m).length)
     (hT : ∀ m, (T m : ℝ) + g.s ≤ T (m + 1))
     (hclock : ∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ (W m).length →
-      Γ.1.2 ((e m : ℝ) + y) = walkClock g n (T m : ℝ) (T (m + 1) : ℝ) (W m) y / D)
+      Γ.val.2 ((e m : ℝ) + y) = walkClock g n (T m : ℝ) (T (m + 1) : ℝ) (W m) y / D)
     (m : ℤ) : cutParameter Γ ((T m : ℝ) / D) = e m := by
   have hs : (0 : ℝ) < g.s := by exact_mod_cast g.s_pos
-  have hstart : ∀ m, Γ.1.2 (e m : ℝ) = (T m : ℝ) / D := by
+  have hstart : ∀ m, Γ.val.2 (e m : ℝ) = (T m : ℝ) / D := by
     intro m
     have := hclock m 0 le_rfl (Nat.cast_nonneg _)
     rwa [add_zero, walkClock_zero] at this
@@ -107,8 +107,8 @@ ParametrizedWalk)
       rw [sub_add_cancel] at hlt'
       have := div_lt_div_of_pos_right hlt' hD
       linarith only [hck, this]
-    · have hle : Γ.1.2 (cutParameter Γ ((T m : ℝ) / D)) ≤ Γ.1.2 (e (m - 1) : ℝ) :=
-        Γ.2.2.1 (le_of_not_ge hge)
+    · have hle : Γ.val.2 (cutParameter Γ ((T m : ℝ) / D)) ≤ Γ.val.2 (e (m - 1) : ℝ) :=
+        Γ.property.2.1 (le_of_not_ge hge)
       rw [hc, hstart] at hle
       linarith only [hle, hprev]
 
@@ -116,17 +116,19 @@ ParametrizedWalk)
 occurrence `a`
 is the excess of `w`. -/
 theorem forwardExcess_of_walk (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config) (p : ParametrizedWalk)
-    (w : AnyWalk) (a : ℤ) (hv : ∀ i : ℕ, i ≤ w.length → p.1.1 (a + (i : ℤ)) = w.2.2.getVert i) :
+    (w : AnyWalk) (a : ℤ) (hv : ∀ i : ℕ, i ≤ w.length → p.val.1 (a + (i : ℤ)) = w.2.2.getVert i) :
     forwardExcess h n ω p (a : ℝ) ((a + (w.length : ℤ) : ℤ) : ℝ) = AnyWalk.excess h n ω w := by
   have hcost : fractionalOccurrenceCost ω p (a : ℝ) ((a + (w.length : ℤ) : ℤ) : ℝ) =
       (walkCost ω w.2.2 : ℝ) := by
     have h1 := Roads.sum_overlap_int
-      (fun k => (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ)) (a := a) (b := a + w.length)
+      (fun k => (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)) (a := a) (b := a +
+          w.length)
       (by omega)
     unfold fractionalOccurrenceCost
     rw [Int.floor_intCast, Int.ceil_intCast]
     change (∑ k ∈ Finset.Icc a (a + (w.length : ℤ)), Roads.occurrenceOverlap (a : ℝ)
-      ((a + (w.length : ℤ) : ℤ) : ℝ) k * (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ)) = _
+      ((a + (w.length : ℤ) : ℤ) : ℝ) k * (ω ⟨s(p.val.1 k, p.val.1 (k + 1)),
+          p.property.1 k⟩ : ℝ)) = _
     rw [h1, Roads.walkCost_eq_sum_getVert]
     have himg : Finset.Ico a (a + (w.length : ℤ)) =
         (Finset.range w.length).image (fun i : ℕ => a + (i : ℤ)) := by
@@ -138,12 +140,13 @@ theorem forwardExcess_of_walk (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config)
       · rintro ⟨i, hi, rfl⟩
         omega
     rw [himg, Finset.sum_image (fun i _ j _ hij => by simpa using hij),
-      ← Fin.sum_univ_eq_sum_range (fun i : ℕ => (ω ⟨s(p.1.1 (a + (i : ℤ)), p.1.1 (a + (i : ℤ) + 1)),
-        p.2.1 (a + (i : ℤ))⟩ : ℝ))]
+      ← Fin.sum_univ_eq_sum_range (fun i : ℕ => (ω ⟨s(p.val.1 (a + (i : ℤ)), p.val.1 (a + (i : ℤ) +
+          1)),
+        p.property.1 (a + (i : ℤ))⟩ : ℝ))]
     refine Finset.sum_congr rfl fun j _ => ?_
     have hj : (j : ℕ) < w.length := j.isLt
     have e0 := hv j hj.le
-    have e1 : p.1.1 (a + (j : ℤ) + 1) = w.2.2.getVert (j + 1) := by
+    have e1 : p.val.1 (a + (j : ℤ) + 1) = w.2.2.getVert (j + 1) := by
       have := hv ((j : ℕ) + 1) (by omega)
       rw [← this]
       rw [show a + (j : ℤ) + 1 = a + (((j : ℕ) + 1 : ℕ) : ℤ) by push_cast; ring]

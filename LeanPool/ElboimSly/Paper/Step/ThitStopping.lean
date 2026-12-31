@@ -75,7 +75,7 @@ theorem measurableSet_stepThitEvent {β : ℝ} (hβ : 0 < β) (f : Filtration �
     · have : {ω | (u : ℝ) < stopReal R ω + j * β} = univ := by
         ext ω
         simp only [mem_ofPred_eq, mem_univ, iff_true]
-        have := (stopReal R ω).2
+        have := (stopReal R ω).val_nonneg
         linarith
       rw [this, univ_inter]
       exact hR u
@@ -177,7 +177,7 @@ theorem isStoppingTime_stepThit {β : ℝ} (hβ : 1 < β) (f : Filtration ℝ≥
             (stopReal R ω : ℝ) := by simp [stepThitStop, hRt]
       rw [h1]
       have h2 := stepThit_le_iff_rat (A := fun r : ℝ => ((α r.toNNReal ω : ℝ≥0) : ℝ)) hβ0
-        (hV ω) (stopReal R ω).2 t
+        (hV ω) (stopReal R ω).val_nonneg t
       rw [ENNReal.ofReal_coe_nnreal] at h2
       refine h2.trans ?_
       refine exists_congr fun j => and_congr_right fun _ => ?_

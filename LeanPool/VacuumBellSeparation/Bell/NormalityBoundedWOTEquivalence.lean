@@ -37,16 +37,16 @@ theorem isNormalFunctional_of_continuous_boundedWOT
   let : Nonempty s := hs.to_subtype
   let : IsDirectedOrder s := hd.isDirectedOrder
   let T : s → vnaWOTBall M ‖X‖ := fun i =>
-    ⟨ContinuousLinearMapWOT.ofCLM (i.1 : H →L[ℂ] H), i.1.2,
-      CStarAlgebra.norm_le_norm_of_le_of_nonneg (hX.1 i.2) (hp i.1 i.2)⟩
+    ⟨ContinuousLinearMapWOT.ofCLM (i.val : H →L[ℂ] H), i.val.property,
+      CStarAlgebra.norm_le_norm_of_le_of_nonneg (hX.1 i.property) (hp i.val i.property)⟩
   let L : vnaWOTBall M ‖X‖ :=
-    ⟨ContinuousLinearMapWOT.ofCLM (X : H →L[ℂ] H), X.2, le_rfl⟩
+    ⟨ContinuousLinearMapWOT.ofCLM (X : H →L[ℂ] H), X.property, le_rfl⟩
   have ht : Tendsto T atTop (𝓝 L) := by
     apply tendsto_subtype_rng.mpr
     apply ContinuousLinearMapWOT.tendsto_iff_forall_inner_apply_tendsto.mpr
     intro x y
     exact tendsto_const_nhds.inner (strong_tendsto_of_isLUB_positive M hs hd hp hX x)
-  have he : Tendsto (fun i : s => (φ i.1).re) atTop (𝓝 (φ X).re) :=
+  have he : Tendsto (fun i : s => (φ i.val).re) atTop (𝓝 (φ X).re) :=
     Complex.continuous_re.continuousAt.tendsto.comp
       ((hc ‖X‖ (norm_nonneg X)).continuousAt.tendsto.comp ht)
   constructor
@@ -54,7 +54,7 @@ theorem isNormalFunctional_of_continuous_boundedWOT
     exact (Complex.le_def.mp (φ.monotone' (hX.1 hY))).1
   · intro r hr
     apply le_of_tendsto he
-    exact Filter.Eventually.of_forall fun i : s => hr ⟨i.1, i.2, rfl⟩
+    exact Filter.Eventually.of_forall fun i : s => hr ⟨i.val, i.property, rfl⟩
 
 theorem isNormalFunctional_iff_continuous_boundedWOT
     (M : VonNeumannAlgebra H) (φ : M.toStarSubalgebra →ₚ[ℂ] ℂ) :

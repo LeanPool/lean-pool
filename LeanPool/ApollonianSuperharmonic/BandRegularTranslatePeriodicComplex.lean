@@ -382,7 +382,7 @@ end RegularPeriodicGeometry
 
 theorem BandRegularTranslatePeriodicComplex (C : BandCircle)
     (q : Fin 4 → CircleCoordinates) (hq : ProperBandQuadruple q)
-    (hqC : q 0 = C.1.1) (T : ProtoTile) (hT : BandPrototile (q 0) T) :
+    (hqC : q 0 = C.val.val) (T : ProtoTile) (hT : BandPrototile (q 0) T) :
     ∃ P : PeriodicTileComplex (TilingLattice C),
       P.lattice = TilingLattice C ∧
       (∀ u, P.tile u = TileTranslation T (u : GaussianInt)) ∧

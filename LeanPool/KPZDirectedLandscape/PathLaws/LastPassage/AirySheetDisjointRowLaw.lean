@@ -159,7 +159,7 @@ private theorem brownianAffinePath_apply (t L : ℝ) (hL : 0 < L)
     (v : C(ℝ, ℝ)) (u : ℝ) :
     brownianAffinePath t L hL v u = v (t + L * u) / Real.sqrt L -
       v t / Real.sqrt L := by
-  simp only [brownianAffinePath, ContinuousMap.smul_apply, smul_eq_mul,
+  simp only [brownianAffinePath, smul_apply, smul_eq_mul,
     ContinuousMap.comp_apply, reanchorPath, ContinuousMap.coe_mk]
   rw [add_comm (L * u) t]
   simp only [div_eq_mul_inv]
@@ -205,7 +205,7 @@ theorem disjoint_row_pair_affine_fields {a b : ℕ}
     (fun i => adjacentRowSuffix (a := a) (b := b) f i
       ((a + 1 : ℝ) / (a + b + 2)) / Real.sqrt ((b + 1 : ℝ) / (a + b + 2)))
     (by simpa only [zero_add] using hg) hh hleft hright
-  simpa only [scaleField, ContinuousMap.smul_apply, smul_eq_mul,
+  simpa only [scaleField, smul_apply, smul_eq_mul,
     ContinuousMap.comp_apply, ContinuousMap.coe_mk] using h
 
 end PathLaws.DL

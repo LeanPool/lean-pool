@@ -92,7 +92,7 @@ theorem finiteExtensionRiemannSpace_natPlace_increment
         by_cases hv : v = P
         · subst v
           dsimp only [E]
-          simp only [Finsupp.add_apply, Finsupp.single_eq_same]
+          simp only [add_apply, Finsupp.single_eq_same]
           exact add_nonneg (hD P) (by positivity)
         · simpa [E, Finsupp.single_eq_of_ne hv] using hD v
       let : Module.Finite K (finiteExtensionRiemannSpace K L E) := ih.1
@@ -103,10 +103,10 @@ theorem finiteExtensionRiemannSpace_natPlace_increment
         ext v
         by_cases hv : v = P
         · subst v
-          simp only [E, Finsupp.add_apply, Finsupp.single_eq_same]
+          simp only [E, add_apply, Finsupp.single_eq_same]
           push_cast
           ring
-        · simp only [E, Finsupp.add_apply,
+        · simp only [E, add_apply,
             Finsupp.single_eq_of_ne hv]
           ring
       constructor

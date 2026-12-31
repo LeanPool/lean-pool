@@ -45,7 +45,7 @@ theorem mk_le_continuum (hS : IsSurface S) : #S ≤ 𝔠 := by
   let f : S → t × ℂ := fun z => (⟨i z, hi z⟩, j (i z) z)
   have hf : Function.Injective f := by
     intro z z' he
-    have h1 : i z = i z' := congrArg (fun p => (p.1 : S)) (congrArg Prod.fst he)
+    have h1 : i z = i z' := congrArg (fun p => (p.val : S)) (congrArg Prod.fst he)
     have h2 : j (i z) z = j (i z') z' := congrArg Prod.snd he
     rw [← h1] at h2
     have h3 := hl (i z) (hi' z)
@@ -65,12 +65,12 @@ theorem exists_inj_line (hS : IsSurface S) {K : Set Y} {u v : Y}
     rw [mk_Ioo_real zero_lt_one]
     exact mk_le_continuum hS
   obtain ⟨e⟩ := Cardinal.le_def _ _ |>.mp h1
-  have hmem : ∀ x, (e x : ℝ) ∈ Icc (0 : ℝ) 1 := fun x => ⟨(e x).2.1.le, (e x).2.2.le⟩
+  have hmem : ∀ x, (e x : ℝ) ∈ Icc (0 : ℝ) 1 := fun x => ⟨(e x).property.1.le, (e x).property.2.le⟩
   refine ⟨fun x => a ⟨e x, hmem x⟩, fun x x' h => ?_, fun x => ⟨mem_range_self _, fun h => ?_,
     fun h => ?_⟩⟩
   · exact e.injective (Subtype.ext (congrArg (fun t : unitInterval => (t : ℝ)) (ha.2 h)))
-  · exact (e x).2.1.ne (congrArg Subtype.val (ha.2 h)).symm
-  · exact (e x).2.2.ne (congrArg Subtype.val (ha.2 h))
+  · exact (e x).property.1.ne (congrArg Subtype.val (ha.2 h)).symm
+  · exact (e x).property.2.ne (congrArg Subtype.val (ha.2 h))
 
 theorem isPreconnected_line {L : Set S} {u v : S} (hL : IsLineWithEnds L u v) : IsPreconnected L
   := by
@@ -94,8 +94,8 @@ theorem exists_cell_node [T2Space S] (hS : IsSurface S) {Γ : Painting S} {n : S
   have h1 : ∃ m ∈ connectedComponentIn (bd S) n, m ≠ n := by
     by_contra hcon
     push Not at hcon
-    have h2 := hcon _ (φ 1).2
-    have h3 := hcon _ (φ (Circle.exp Real.pi)).2
+    have h2 := hcon _ (φ 1).property
+    have h3 := hcon _ (φ (Circle.exp Real.pi)).property
     have h4 : φ 1 = φ (Circle.exp Real.pi) := Subtype.ext (h2.trans h3.symm)
     have h5 := congrArg (fun z : Circle => (z : ℂ)) (φ.injective h4)
     norm_num at h5
@@ -285,6 +285,27 @@ private theorem preconnected_set_respects_cut_range
   · obtain ⟨z, hz, hz'⟩ := hne
     exact absurd hz'.1 (h1 hz)
 
+private theorem cutSide_hlift (ψ : Y → S) (F : Set S) [T2Space Y] (σ : S → Y)
+    (hσc : ContinuousOn σ (range ψ \ F)) (hσ₁ : ∀ x ∈ range ψ \ F, ψ (σ x) = x) :
+    let R : Set S := range ψ \ F
+    (∀ x ∈ R, σ x ∈ bd Y ↔ x ∈ bd S) →
+    (∀ {L : Set S}, IsPreconnected L → Disjoint L F → (L ∩ R).Nonempty → L ⊆ R) →
+    ∀ {L : Set S} {u v : S}, IsLineWithEnds L u v → L ⊆ bd S → Disjoint L F → u ∈ R → L ⊆ R ∧
+      IsLineWithEnds (σ '' L) (σ u) (σ v) ∧ σ '' L ⊆ bd Y := by
+  classical
+  intro R hbdR hconnR L u v hL hLb hd hu
+  have hLR := hconnR (isPreconnected_line hL) hd ⟨u, hL.left_mem, hu⟩
+  refine ⟨hLR, ?_, ?_⟩
+  · obtain ⟨a, ha, hr, rfl, rfl⟩ := hL.exists_arc
+    have hmem : ∀ t, a t ∈ R := fun t => hLR (hr ▸ mem_range_self t)
+    have harc : IsArcMap (σ ∘ a) := ⟨hσc.comp_continuous ha.1 hmem, fun s t he => ha.2 (by
+      have := congrArg ψ he
+      simpa only [Function.comp, hσ₁ _ (hmem _)] using this)⟩
+    have hline := harc.isLineWithEnds
+    rwa [range_comp, hr] at hline
+  · rintro _ ⟨x, hx, rfl⟩
+    exact (hbdR x (hLR hx)).mpr (hLb hx)
+
 /-- One part of the cut surface carries a cut-side painting for the cells in it. -/
 theorem CutSetup.cutSide {Γ : Painting S} {ψ : Y → S} {F : Set S} {n₁ n₂ : S} {Ks : Set
   (Set Y)} {e₁ e₂ : Set Y → Y} (h : CutSetup Γ ψ F n₁ n₂ Ks e₁ e₂)
@@ -347,19 +368,8 @@ theorem CutSetup.cutSide {Γ : Painting S} {ψ : Y → S} {F : Set S} {n₁ n₂
     exact preconnected_set_respects_cut_range (Y := Y) (S := S) (Γ := Γ) (ψ := ψ) (F := F) (n₁ :=
       n₁) (n₂ := n₂) (Ks := Ks) (e₁ := e₁) (e₂ := e₂) h hrc (L := L) hL hd hne
   have hlift : ∀ {L : Set S} {u v : S}, IsLineWithEnds L u v → L ⊆ bd S → Disjoint L F → u ∈ R
-    → L ⊆ R ∧ IsLineWithEnds (σ '' L) (σ u) (σ v) ∧ σ '' L ⊆ bd Y := by
-    intro L u v hL hLb hd hu
-    have hLR := hconnR (isPreconnected_line hL) hd ⟨u, hL.left_mem, hu⟩
-    refine ⟨hLR, ?_, ?_⟩
-    · obtain ⟨a, ha, hr, rfl, rfl⟩ := hL.exists_arc
-      have hmem : ∀ t, a t ∈ R := fun t => hLR (hr ▸ mem_range_self t)
-      have harc : IsArcMap (σ ∘ a) := ⟨hσc.comp_continuous ha.1 hmem, fun s t he => ha.2 (by
-        have := congrArg ψ he
-        simpa only [Function.comp, hσ₁ _ (hmem _)] using this)⟩
-      have hline := harc.isLineWithEnds
-      rwa [range_comp, hr] at hline
-    · rintro _ ⟨x, hx, rfl⟩
-      exact (hbdR x (hLR hx)).mpr (hLb hx)
+    → L ⊆ R ∧ IsLineWithEnds (σ '' L) (σ u) (σ v) ∧ σ '' L ⊆ bd Y :=
+    cutSide_hlift ψ F σ hσc hσ₁ hbdR hconnR
   have hcuffb : ∀ {Θ : Set S}, Θ ∈ cuffs S → Θ ⊆ bd S := fun {Θ} hΘ => by
     obtain ⟨x, -, rfl⟩ := hΘ
     exact connectedComponentIn_subset _ _

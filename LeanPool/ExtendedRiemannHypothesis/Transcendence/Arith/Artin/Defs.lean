@@ -77,7 +77,7 @@ def comp (f : H →* G) (hf : Continuous f) : Artin k H where
 /-- Restrict the representation to a subgroup. -/
 @[implicit_reducible]
 def restrict (S : Subgroup G) : Artin k S :=
-  A.comp S.subtype continuous_subtype_val
+  A.comp S.subtype continuous_subtypeVal
 
 @[simp] theorem character_restrict (S : Subgroup G) (g : S) :
     (A.restrict S).character g = A.character g := rfl

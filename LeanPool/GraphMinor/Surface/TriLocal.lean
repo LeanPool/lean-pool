@@ -83,11 +83,11 @@ theorem not_nhds_of_mem_discBd {Φ W : Set X} {x : X} (hi : IsInteriorPoint x) (
   obtain ⟨⟨y, hxΦ⟩, hb, rfl⟩ := hx
   apply hb
   obtain ⟨U, hU, hyU, hsub, ⟨f⟩⟩ := hi.exists_subset hW hxW
-  refine ⟨Subtype.val ⁻¹' U, hU.preimage continuous_subtype_val, hyU, ⟨?_⟩⟩
+  refine ⟨Subtype.val ⁻¹' U, hU.preimage continuous_subtypeVal, hyU, ⟨?_⟩⟩
   refine Homeomorph.trans ?_ f
   exact
-    { toFun := fun z => ⟨z.1.1, z.2⟩
-      invFun := fun z => ⟨⟨z.1, hWΦ (hsub z.2)⟩, z.2⟩
+    { toFun := fun z => ⟨z.val.val, z.property⟩
+      invFun := fun z => ⟨⟨z.val, hWΦ (hsub z.property)⟩, z.property⟩
       left_inv := fun z => rfl
       right_inv := fun z => rfl
       continuous_toFun := by fun_prop
@@ -392,7 +392,7 @@ theorem graph_conn (h : IsTriang V E 𝓕) [ConnectedSpace X] {S : Set X}
     exact hB⟩
   obtain ⟨v₀, hv₀, hv₀V⟩ := hne
   obtain ⟨Φ₀, hΦ₀, hv₀Φ⟩ := hcov v₀
-  have hall : ⋃₀ 𝓐 = univ := (isClopen_iff.mp hclopen).resolve_left (nonempty_iff_ne_empty.mp
+  have hall : ⋃₀ 𝓐 = univ := (isClopen_iff.mp hclopen).resolve_left (ne_empty_iff_nonempty.mpr
     ⟨v₀, Φ₀, ⟨hΦ₀, v₀, ⟨hv₀Φ, hv₀V⟩, hv₀⟩, hv₀Φ⟩)
   intro v hv
   obtain ⟨Φ, hΦ, hvΦ⟩ : v ∈ ⋃₀ 𝓐 := hall ▸ mem_univ v

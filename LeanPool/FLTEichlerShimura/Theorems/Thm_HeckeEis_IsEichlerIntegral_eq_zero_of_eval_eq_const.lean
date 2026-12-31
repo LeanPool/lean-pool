@@ -79,7 +79,7 @@ def rung (G : ℍ → ↥(BinaryForm ℂ n)) (j : ℕ) (τ : ℍ) : ℂ :=
 
 theorem rung_succ_n (G : ℍ → ↥(BinaryForm ℂ n)) (τ : ℍ) : rung G (n + 1) τ = 0 := by
   rw [rung, MvPolynomial.IsHomogeneous.iterate_pderiv_eq_zero_of_lt ((mem_homogeneousSubmodule n
-    _).mp (G τ).2) 1
+    _).mp (G τ).property) 1
     (Nat.lt_succ_self n), map_zero]
 
 theorem hasDerivAt_rung (hG : IsEichlerIntegral n g G) {j : ℕ} (hj : j ≤ n) (τ : ℍ) :
@@ -87,7 +87,7 @@ theorem hasDerivAt_rung (hG : IsEichlerIntegral n g G) {j : ℕ} (hj : j ≤ n) 
       ((if j = n then ((n.factorial : ℕ) : ℂ) * g τ else 0) - rung G (j + 1) τ) (τ : ℂ) := by
   have h := hG.hasDerivAt_eval_iterate_pderiv hj τ
   refine h.congr_of_eventuallyEq ?_
-  filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds τ.2] with z hz
+  filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds τ.coe_im_pos] with z hz
   simp only [Function.comp_apply, rung]
   rw [ofComplex_apply_of_im_pos hz]
 
@@ -100,7 +100,7 @@ theorem eq_zero_of_rung_zero_const (hG : IsEichlerIntegral n g G) {c : ℂ}
     have h1 := hasDerivAt_rung hG hj τ
     have h2 : HasDerivAt (rung G j ∘ ofComplex) 0 (τ : ℂ) := by
       refine (hasDerivAt_const (τ : ℂ) c').congr_of_eventuallyEq ?_
-      filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds τ.2] with z hz
+      filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds τ.coe_im_pos] with z hz
       simp only [Function.comp_apply]
       exact hc' _
     exact h1.unique h2

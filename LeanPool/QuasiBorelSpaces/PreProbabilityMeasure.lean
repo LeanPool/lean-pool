@@ -347,7 +347,7 @@ noncomputable def cases
       apply Measurable.subtype_mk
       apply Measure.measurable_map'
       · fun_prop
-      · apply Measurable.subtype_val
+      · apply Measurable.subtypeVal
         fun_prop
 
 lemma apply_cases
@@ -448,7 +448,7 @@ lemma isHom_lintegral
   let κ : ProbabilityTheory.Kernel ℝ ℝ := {
     toFun x := ↑(subbase (fun x ↦ f (φ x)) x)
     measurable' := by
-      apply Measurable.subtype_val
+      apply Measurable.subtypeVal
       fun_prop
   }
   have : ProbabilityTheory.IsFiniteKernel κ := by
@@ -650,7 +650,7 @@ noncomputable def str {φ : ℝ → A} (hφ : IsHom φ) (ψ : Var B) : Var (A ×
     apply Measurable.subtype_mk
     apply Measure.measurable_map'
     · fun_prop
-    · exact ψ.measurable_base.subtype_val
+    · exact ψ.measurable_base.subtypeVal
 
 lemma apply_str
     {φ : ℝ → A} (hφ : IsHom φ) (ψ : Var B) (r : ℝ)

@@ -82,15 +82,17 @@ private theorem generator_mem :
       classical
       exact
         ∀ (C : BandCircle), ∀ (q : Fin (4 : ℕ) → CircleCoordinates), (q (0 : Fin (4 : ℕ)) =
-            C.1.1) → ((∀ (q' : Fin (4 : ℕ) → CircleCoordinates), SemiProperQuadruple q' → q' (0 :
-            Fin (4 : ℕ)) = C.1.1 → (∀ (j : Fin (3 : ℕ)), (q' j.succ).1 < C.1.1.1) → ∀ (D :
+            C.val.val) → ((∀ (q' : Fin (4 : ℕ) → CircleCoordinates), SemiProperQuadruple q'
+              → q' (0 :
+            Fin (4 : ℕ)) = C.val.val → (∀ (j : Fin (3 : ℕ)), (q' j.succ).1 < C.val.val.1) → ∀ (D :
             CircleCoordinates), (∃ (j : Fin (3 : ℕ)), q j.succ = D) ↔ ∃ (j : Fin (3 : ℕ)), q'
             j.succ = D) → (
         let a : GaussianInt := BandVectors.1 (q 3) (q 0)
         let b : GaussianInt := BandVectors.1 (q 2) (q 0)
         let K : AddSubgroup GaussianInt := AddSubgroup.closure ({a, b} : Set GaussianInt)
         (BandVectors.1 (q 1) (q 0) ∈ K) → (∀ u : GaussianInt, (∃ q' : Fin 4 → CircleCoordinates,
-            SemiProperQuadruple q' ∧ q' 0 = C.1.1 ∧ (∀ j : Fin 3, (q' j.succ).1 < C.1.1.1) ∧ ∃ j
+            SemiProperQuadruple q' ∧ q' 0 = C.val.val ∧ (∀ j : Fin 3, (q' j.succ).1 < C.val.val.1)
+              ∧ ∃ j
             : Fin 3, u = BandVectors.1 (q' j.succ) (q' 0)) → u ∈ K))) ) := by
   classical
   intro C q hC huniq a b K first_mem u hu
@@ -106,12 +108,13 @@ private theorem lattice_le :
     (by
       classical
       exact
-        ∀ (C : BandCircle), (¬C.1.1.1 = (1 : ℤ)) → (∀ (q : Fin (4 : ℕ) → CircleCoordinates),
+        ∀ (C : BandCircle), (¬C.val.val.1 = (1 : ℤ)) → (∀ (q : Fin (4 : ℕ) → CircleCoordinates),
         let a : GaussianInt := BandVectors.1 (q 3) (q 0)
         let b : GaussianInt := BandVectors.1 (q 2) (q 0)
         let K : AddSubgroup GaussianInt := AddSubgroup.closure ({a, b} : Set GaussianInt)
         (∀ u : GaussianInt, (∃ q' : Fin 4 → CircleCoordinates, SemiProperQuadruple q' ∧ q' 0 =
-            C.1.1 ∧ (∀ j : Fin 3, (q' j.succ).1 < C.1.1.1) ∧ ∃ j : Fin 3, u = BandVectors.1 (q'
+            C.val.val ∧ (∀ j : Fin 3, (q' j.succ).1 < C.val.val.1)
+              ∧ ∃ j : Fin 3, u = BandVectors.1 (q'
             j.succ) (q' 0)) → u ∈ K) → (TilingLattice C ≤ K)) ) := by
   classical
   intro C hunit q a b K generator_mem
@@ -124,9 +127,9 @@ private theorem a_mem :
     (by
       classical
       exact
-        ∀ (C : BandCircle), (¬C.1.1.1 = (1 : ℤ)) → (∀ (q : Fin (4 : ℕ) → CircleCoordinates),
-            (SemiProperQuadruple q) → ((q (0 : Fin (4 : ℕ)) = C.1.1) → ((∀ (j : Fin (3 : ℕ)), (q
-            j.succ).1 < C.1.1.1) → (
+        ∀ (C : BandCircle), (¬C.val.val.1 = (1 : ℤ)) → (∀ (q : Fin (4 : ℕ) → CircleCoordinates),
+            (SemiProperQuadruple q) → ((q (0 : Fin (4 : ℕ)) = C.val.val) → ((∀ (j : Fin (3 : ℕ)), (q
+            j.succ).1 < C.val.val.1) → (
         let a : GaussianInt := BandVectors.1 (q 3) (q 0)
         a ∈ TilingLattice C)))) ) := by
   classical
@@ -140,9 +143,9 @@ private theorem b_mem :
     (by
       classical
       exact
-        ∀ (C : BandCircle), (¬C.1.1.1 = (1 : ℤ)) → (∀ (q : Fin (4 : ℕ) → CircleCoordinates),
-            (SemiProperQuadruple q) → ((q (0 : Fin (4 : ℕ)) = C.1.1) → ((∀ (j : Fin (3 : ℕ)), (q
-            j.succ).1 < C.1.1.1) → (
+        ∀ (C : BandCircle), (¬C.val.val.1 = (1 : ℤ)) → (∀ (q : Fin (4 : ℕ) → CircleCoordinates),
+            (SemiProperQuadruple q) → ((q (0 : Fin (4 : ℕ)) = C.val.val) → ((∀ (j : Fin (3 : ℕ)), (q
+            j.succ).1 < C.val.val.1) → (
         let b : GaussianInt := BandVectors.1 (q 2) (q 0)
         b ∈ TilingLattice C)))) ) := by
   classical
@@ -178,7 +181,7 @@ private theorem successor_positive :
       classical
       exact
         ∀ (C : BandCircle), ∀ (q : Fin (4 : ℕ) → CircleCoordinates), (q (0 : Fin (4 : ℕ)) =
-            C.1.1) → (
+            C.val.val) → (
         let successor : Fin 4 → CircleCoordinates :=
           ![(2 * (q 0).1 + 2 * (q 2).1 + 2 * (q 3).1 - (q 1).1,
               2 * (q 0).2 + 2 * (q 2).2 + 2 * (q 3).2 - (q 1).2),
@@ -187,14 +190,14 @@ private theorem successor_positive :
   classical
   intro C q hC successor successor_parent
   rw [successor_parent, hC]
-  exact C.2
+  exact C.property
 
 private theorem determinant_value :
     (by
       classical
       exact
         ∀ (C : BandCircle), ∀ (q : Fin (4 : ℕ) → CircleCoordinates), (q (0 : Fin (4 : ℕ)) =
-            C.1.1) → (
+            C.val.val) → (
         let a : GaussianInt := BandVectors.1 (q 3) (q 0)
         let b : GaussianInt := BandVectors.1 (q 2) (q 0)
         let successor : Fin 4 → CircleCoordinates :=
@@ -202,7 +205,7 @@ private theorem determinant_value :
               2 * (q 0).2 + 2 * (q 2).2 + 2 * (q 3).2 - (q 1).2),
             q 0, q 2, q 3]
         (SemiProperQuadruple successor) → ((0 < (successor 1).1) → (Int.natAbs (a.re * b.im -
-            a.im * b.re) = C.1.1.1.natAbs))) ) := by
+            a.im * b.re) = C.val.val.1.natAbs))) ) := by
   classical
   intro C q hC a b successor successor_semi successor_positive
   have determinant :=
@@ -216,12 +219,12 @@ private theorem determinant_positive :
         ∀ (C : BandCircle), ∀ (q : Fin (4 : ℕ) → CircleCoordinates),
         let a : GaussianInt := BandVectors.1 (q 3) (q 0)
         let b : GaussianInt := BandVectors.1 (q 2) (q 0)
-        (Int.natAbs (a.re * b.im - a.im * b.re) = C.1.1.1.natAbs) → (0 < Int.natAbs (a.re * b.im
+        (Int.natAbs (a.re * b.im - a.im * b.re) = C.val.val.1.natAbs) → (0 < Int.natAbs (a.re * b.im
             - a.im * b.re)) ) := by
   classical
   intro C q a b determinant_value
   rw [determinant_value, Int.natAbs_pos]
-  exact C.2.ne'
+  exact C.property.ne'
 
 private theorem f_injective :
     (by
@@ -380,11 +383,11 @@ private theorem quotient_positive :
         let a : GaussianInt := BandVectors.1 (q 3) (q 0)
         let b : GaussianInt := BandVectors.1 (q 2) (q 0)
         let K : AddSubgroup GaussianInt := AddSubgroup.closure ({a, b} : Set GaussianInt)
-        (Nat.card (GaussianInt ⧸ K) = C.1.1.1.natAbs) → (0 < Nat.card (GaussianInt ⧸ K)) ) := by
+        (Nat.card (GaussianInt ⧸ K) = C.val.val.1.natAbs) → (0 < Nat.card (GaussianInt ⧸ K)) ) := by
   classical
   intro C q a b K quotient_card
   rw [quotient_card, Int.natAbs_pos]
-  exact C.2.ne'
+  exact C.property.ne'
 
 private theorem hzAt323 :
     (by
@@ -416,10 +419,10 @@ end TilingIndexProof
 
 theorem TilingLatticeIndex (C : BandCircle) :
     ∃ R : Finset GaussianInt,
-      LatticeFundamentalSet (TilingLattice C) R ∧ R.card = C.1.1.1.natAbs := by
+      LatticeFundamentalSet (TilingLattice C) R ∧ R.card = C.val.val.1.natAbs := by
 -- BODY
   classical
-  by_cases hunit : C.1.1.1 = 1
+  by_cases hunit : C.val.val.1 = 1
   · refine ⟨{0}, ?_, by simp [hunit]⟩
     simp [LatticeFundamentalSet, TilingLattice, hunit]
   rcases BandGenealogy C with unit | ⟨q, hq, hC, hless, huniq⟩
@@ -443,13 +446,14 @@ theorem TilingLatticeIndex (C : BandCircle) :
   have successor_parent : successor 1 = q 0 := by simp [successor]
   have successor_positive := TilingIndexProof.successor_positive C q hC successor_parent
   have determinant_value : Int.natAbs (a.re * b.im - a.im * b.re) =
-      C.1.1.1.natAbs := TilingIndexProof.determinant_value C q hC successor_semi successor_positive
+      C.val.val.1.natAbs :=
+        TilingIndexProof.determinant_value C q hC successor_semi successor_positive
   have determinant_positive := TilingIndexProof.determinant_positive C q determinant_value
   have f_injective := TilingIndexProof.f_injective q determinant_positive
   have f_surjective := TilingIndexProof.f_surjective q
   have index_value : K.index = Int.natAbs (a.re * b.im - a.im * b.re) :=
       TilingIndexProof.index_value q f_injective f_surjective
-  have quotient_card : Nat.card (GaussianInt ⧸ K) = C.1.1.1.natAbs := by
+  have quotient_card : Nat.card (GaussianInt ⧸ K) = C.val.val.1.natAbs := by
     rw [← K.index_eq_card, index_value, determinant_value]
   have quotient_positive := TilingIndexProof.quotient_positive C q quotient_card
   have : Finite (GaussianInt ⧸ K) := (Nat.card_pos_iff.mp quotient_positive).2
@@ -485,7 +489,7 @@ theorem TilingLatticeIndex (C : BandCircle) :
   · calc
       R.card = Fintype.card (GaussianInt ⧸ K) := by simp [R]
       _ = Nat.card (GaussianInt ⧸ K) := Nat.card_eq_fintype_card.symm
-      _ = C.1.1.1.natAbs := quotient_card
+      _ = C.val.val.1.natAbs := quotient_card
 
 end ApollonianSuperharmonic
 

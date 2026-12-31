@@ -79,7 +79,7 @@ theorem isPairedTree_of_decodesTree {G : Garden 1} {X : RegChain} (hX : X.Decode
       ext ℓ
       simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton, hm ℓ]
     rw [this, Finset.card_singleton]
-  · have hp : ℓ.1.2 = X.lonePath := by rw [(hm ℓ).1 h]; rfl
+  · have hp : ℓ.val.2 = X.lonePath := by rw [(hm ℓ).1 h]; rfl
     unfold Garden.IsLone
     rw [hX.2.1 ℓ]
     simp [hp]
@@ -176,12 +176,12 @@ theorem KTstar_shift (L γ δ : ℝ) (F : Mom d → ℝ) (LG : LayeredGarden 1) 
   congr 1
   refine tsum_congr fun κ => ?_
   congr 2
-  have hpair : ∀ ℓ : GLeaf LG.garden.tree, cosetDecoration LG.garden L k κ.1 ℓ.toNode =
-      cosetDecoration LG.garden L k κ.1 (LG.garden.pair ℓ).toNode := fun ℓ => by
-    simp only [cosetDecoration, κ.2.1.2 ℓ]
-  have hlone : cosetDecoration LG.garden L k κ.1 (Links.loneLeaf hX).toNode =
-      cosetDecoration LG.garden L k κ.1 (GNode.root LG.garden.tree 0) := by
-    simp only [cosetDecoration, Links.tree_root_eq_lone hX κ.2.1]
+  have hpair : ∀ ℓ : GLeaf LG.garden.tree, cosetDecoration LG.garden L k κ.val ℓ.toNode =
+      cosetDecoration LG.garden L k κ.val (LG.garden.pair ℓ).toNode := fun ℓ => by
+    simp only [cosetDecoration, κ.property.1.2 ℓ]
+  have hlone : cosetDecoration LG.garden L k κ.val (Links.loneLeaf hX).toNode =
+      cosetDecoration LG.garden L k κ.val (GNode.root LG.garden.tree 0) := by
+    simp only [cosetDecoration, Links.tree_root_eq_lone hX κ.property.1]
   exact phaseIntegral_shift' L γ δ LG hT r hr _ s _ (sum_sign_omega_tree hX _ hpair hlone)
 
 /-! ### Relayering and independence of `s` (B2 audit probes Q1, Q3, reproduced) -/

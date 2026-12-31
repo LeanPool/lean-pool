@@ -93,11 +93,11 @@ theorem Neighborhood.IsRural.exists_clean {N : Neighborhood α β} (h : N.IsRura
     constructor
     · intro hs
       rw [graphDrawingVertexSet_eq_singleton Γ' hv, singleton_subset_iff] at hs
-      have hq : (Γ'.iso.vertexEquiv ⟨v, hv⟩).1 ∈ graphDrawingVertexSet Γ' v := by
+      have hq : (Γ'.iso.vertexEquiv ⟨v, hv⟩).val ∈ graphDrawingVertexSet Γ' v := by
         rw [graphDrawingVertexSet_eq_singleton Γ' hv]
         rfl
-      have hqU : (Γ'.iso.vertexEquiv ⟨v, hv⟩).1 ∈ Γ'.drawing.U :=
-        Γ'.drawing.V_subset_U (Γ'.iso.vertexEquiv ⟨v, hv⟩).2
+      have hqU : (Γ'.iso.vertexEquiv ⟨v, hv⟩).val ∈ Γ'.drawing.U :=
+        Γ'.drawing.V_subset_U (Γ'.iso.vertexEquiv ⟨v, hv⟩).property
       obtain ⟨u, hu, hxu⟩ := mem_iUnion₂.mp (hUbd ⟨hqU, hs⟩)
       exact (graphDrawingVertexSet_inj Γ' hq hxu) ▸ hu
     · intro hvb x hx
@@ -124,7 +124,7 @@ theorem Neighborhood.IsRural.exists_clean {N : Neighborhood α β} (h : N.IsRura
 noncomputable def vertexPt {G : Graph α β} (Γ : GraphDrawing G EuclideanPlane) (v : α) :
     EuclideanPlane := by
   classical
-  exact if h : v ∈ V(G) then (Γ.iso.vertexEquiv ⟨v, h⟩).1 else 0
+  exact if h : v ∈ V(G) then (Γ.iso.vertexEquiv ⟨v, h⟩).val else 0
 
 theorem vertexSet_eq_vertexPt {G : Graph α β} (Γ : GraphDrawing G EuclideanPlane) {v : α}
     (h : v ∈ V(G)) : graphDrawingVertexSet Γ v = {vertexPt Γ v} := by
@@ -132,8 +132,8 @@ theorem vertexSet_eq_vertexPt {G : Graph α β} (Γ : GraphDrawing G EuclideanPl
   simp only [vertexPt, h, ↓reduceDIte]
 
 theorem vertexEquiv_eq_vertexPt {G : Graph α β} (Γ : GraphDrawing G EuclideanPlane) (v : V(G)) :
-    (Γ.iso.vertexEquiv v).1 = vertexPt Γ v.1 := by
-  simp only [vertexPt, v.2, ↓reduceDIte]
+    (Γ.iso.vertexEquiv v).val = vertexPt Γ v.val := by
+  simp only [vertexPt, v.property, ↓reduceDIte]
 
 theorem vertexPt_injOn {G : Graph α β} (Γ : GraphDrawing G EuclideanPlane) :
     InjOn (vertexPt Γ) V(G) := by
@@ -147,17 +147,17 @@ theorem vertexPt_injOn {G : Graph α β} (Γ : GraphDrawing G EuclideanPlane) :
 theorem vertexPt_mem_U {G : Graph α β} (Γ : GraphDrawing G EuclideanPlane) {v : α}
     (h : v ∈ V(G)) : vertexPt Γ v ∈ Γ.drawing.U := by
   rw [← vertexEquiv_eq_vertexPt Γ ⟨v, h⟩]
-  exact Γ.drawing.V_subset_U (Γ.iso.vertexEquiv ⟨v, h⟩).2
+  exact Γ.drawing.V_subset_U (Γ.iso.vertexEquiv ⟨v, h⟩).property
 
 /-- Angles that increase along an orbit list of `Ω` show that a drawing agrees with `Ω`. -/
 theorem drawingAgrees_of_angles {S : Type*} [TopologicalSpace S] {G : Graph α β}
     {Γ : GraphDrawing G S} {Ω : CyclicPerm α} {L : List α} (hL : Ω.IsOrbitList L) {θ : α → ℝ}
     (hθ : IsValidAngle L θ) {C : Set S} (φ : Circle ≃ₜ C)
     (hC : ∀ v ∈ Ω.bar, graphDrawingVertexSet Γ v ⊆ C)
-    (h : ∀ v ∈ Ω.bar, (φ (Circle.exp (θ v))).1 ∈ graphDrawingVertexSet Γ v) :
+    (h : ∀ v ∈ Ω.bar, (φ (Circle.exp (θ v))).val ∈ graphDrawingVertexSet Γ v) :
     DrawingAgreesWithOArcHomeo Γ Ω C φ :=
   ⟨hC, fun _ _ _ hcw => exists_angles_of_isClockwise3 hL hθ (T := graphDrawingVertexSet Γ)
-    (f := fun t => (φ (Circle.exp t)).1) (fun t => by simp only [circle_exp_add_two_pi]) h hcw⟩
+    (f := fun t => (φ (Circle.exp t)).val) (fun t => by simp only [circle_exp_add_two_pi]) h hcw⟩
 
 /-- The set of vertices of an edgeless drawing of `ΩBar` on the boundary of the unit disc. -/
 theorem exists_edgeless_presentation (Ω : CyclicPerm α) {G : Graph α β} (hV : V(G) = Ω.bar)
@@ -180,7 +180,7 @@ theorem exists_edgeless_presentation (Ω : CyclicPerm α) {G : Graph α β} (hV 
     exact (he ▸ hv : v₁ ∈ (∅ : Set α)).elim
   obtain ⟨L, hL⟩ := Ω.exists_isOrbitList_of_mem hw
   obtain ⟨θ, hθ⟩ := hL.exists_isValidAngle
-  let ν : α → EuclideanPlane := fun v => (φ (Circle.exp (θ v))).1
+  let ν : α → EuclideanPlane := fun v => (φ (Circle.exp (θ v))).val
   have hinj : InjOn ν V(G) := by
     rw [hV]
     intro u hu v hv huv
@@ -192,10 +192,10 @@ theorem exists_edgeless_presentation (Ω : CyclicPerm α) {G : Graph α β} (hV 
   refine ⟨Γ, φ, isClockwiseDiscHomeo_closedUnitDisc, ?_, drawingAgrees_of_angles hL hθ φ ?_ ?_⟩
   · rw [hU]
     rintro _ ⟨v, -, rfl⟩
-    exact (φ _).2
+    exact (φ _).property
   · intro v hv
     rw [hset v hv, singleton_subset_iff]
-    exact (φ _).2
+    exact (φ _).property
   · intro v hv
     rw [hset v hv]
     rfl
@@ -230,7 +230,7 @@ theorem hasSophisticationLE_of_forall_le {k : ℕ}
     refine ⟨fun _ => hV ▸ hv, fun _ x hx => hU ?_⟩
     rw [graphDrawingVertexSet_eq_singleton Γ hv] at hx
     rw [hx]
-    exact Γ.drawing.V_subset_U (Γ.iso.vertexEquiv ⟨v, hv⟩).2
+    exact Γ.drawing.V_subset_U (Γ.iso.vertexEquiv ⟨v, hv⟩).property
   refine ⟨Γ, ClosedUnitDisc, ClosedUnitDisc, hdisc, Subset.rfl, ?_, hiff, hiff, ⟨φ, hφ_cw, hag⟩,
     Or.inr ⟨hdisc, φ, hφ_cw, hag⟩⟩
   intro x hx

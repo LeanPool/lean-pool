@@ -299,8 +299,8 @@ theorem locallyNondegenerate_of_isL1PshOn {u : ComplexModel (m + 1) → EReal} (
   intro x V hV hxV
   obtain ⟨V', hV', rfl⟩ := isOpen_induced_iff.mp hV
   have hmem : V' ∩ U ∈ 𝓝 (x : ComplexModel (m + 1)) :=
-    inter_mem (hV'.mem_nhds hxV) (U.isOpen.mem_nhds x.2)
-  obtain ⟨y, hy, hyV, hyU⟩ := ((hu.frequently_ne_bot x x.2).and_eventually hmem).exists
+    inter_mem (hV'.mem_nhds hxV) (U.isOpen.mem_nhds x.property)
+  obtain ⟨y, hy, hyV, hyU⟩ := ((hu.frequently_ne_bot x x.property).and_eventually hmem).exists
   exact ⟨⟨y, hyU⟩, hyV, hy⟩
 
 /-- **`prop:npp1` (2), local form.**  If `φᵢ, ψᵢ` are psh and locally integrable on `U ⊆ ℂ^{m+1}`

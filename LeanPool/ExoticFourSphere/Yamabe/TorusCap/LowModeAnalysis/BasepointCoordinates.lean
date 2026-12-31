@@ -34,13 +34,13 @@ theorem fixed_load (d : ModeCoordinates t) : TangentialFiber.uniformAct
   apply TangentialFiber.ext
   · intro i
     rw [TangentialFiber.a_uniformAct, load, TangentialFiber.a_mk, ← mem_axialSpace_iff]
-    obtain ⟨h₁,h₂⟩ := mem_transverseSpace_iff_re_im.mp d.2.1.2
+    obtain ⟨h₁,h₂⟩ := mem_transverseSpace_iff_re_im.mp d.2.1.property
     fin_cases i
-    · exact d.1.2
+    · exact d.1.property
     · exact h₁
     · exact h₂
   · rw [TangentialFiber.v_uniformAct, load, TangentialFiber.v_mk, ← mem_spinorSpace_iff]
-    exact d.2.2.2
+    exact d.2.2.property
 
 def valAtZero : TangentialTrace →L[ℝ] TangentialFiber := eval 0 ∘L projection t .low
 

@@ -33,7 +33,7 @@ theorem blockMonomial_coefficient (π : ι → σ) (a : σ → ℕ)
     squarefreePolynomialEquiv (blockMonomial π a x) c =
       if blockDegree π c.val = a then x else 0 := by
   classical
-  simp only [blockMonomial, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [blockMonomial, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply, LinearMap.pi_apply]
   split_ifs <;> rfl
 

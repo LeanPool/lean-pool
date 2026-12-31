@@ -51,8 +51,8 @@ theorem chart_endpoint_of_ne_zero (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     ∃ (n : ℕ) (y : ℤ), 1 ≤ n ∧ |(y : ℝ)| ≤ n ∧
       (n : ℝ) ≤ ‖point z‖ ∧ ‖point z‖ ≤ Real.sqrt 2 * n ∧
       |(y : ℝ) / n| ≤ 1 ∧ round ((n : ℝ) * ((y : ℝ) / n)) = y ∧
-      μ.1 (point z) = μ.1 (point (vtx n y)) ∧
-      μ.1 (point z) = n * slopeCost μ ((y : ℝ) / n) ∧
+      μ.val (point z) = μ.val (point (vtx n y)) ∧
+      μ.val (point z) = n * slopeCost μ ((y : ℝ) / n) ∧
       IdentDistrib (fun ω => (passageTime ω 0 z : ℝ))
         (fun ω => (passageTime ω 0 (vtx n y) : ℝ)) P P := by
   classical
@@ -155,9 +155,9 @@ theorem chart_endpoint_of_ne_zero (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       funext j
       rw [show j = 0 from Subsingleton.elim _ _]
       rfl
-  have hmu : μ.1 (point z) = μ.1 (point (vtx n y)) := by
+  have hmu : μ.val (point z) = μ.val (point (vtx n y)) := by
     rw [hpoint z, hpoint (vtx n y)]
-    change μ.1 (pt2 (a : ℝ) (b : ℝ)) = μ.1 (pt2 (((n : ℕ) : ℤ) : ℝ) (y : ℝ))
+    change μ.val (pt2 (a : ℝ) (b : ℝ)) = μ.val (pt2 (((n : ℕ) : ℤ) : ℝ) (y : ℝ))
     rw [Int.cast_natCast, timeConstant_pt2_abs F P hP μ hμ a b,
       timeConstant_pt2_abs F P hP μ hμ n y,
       show |(n : ℝ)| = (n : ℝ) from abs_of_nonneg (Nat.cast_nonneg n), hcast x]

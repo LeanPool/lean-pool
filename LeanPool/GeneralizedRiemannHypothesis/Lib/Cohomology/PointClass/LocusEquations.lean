@@ -32,7 +32,7 @@ variable (k) [Field k] (d) {A : CommAlg k} {v w : Fin (d + 1) → A} {h : span (
 A^{d+1} modulo units of A. -/
 def projSpace : CommAlg k ⥤ Type 1 := by
   refine ⟨fun A ↦ Quot ((MulAction.orbitRel Aˣ _).comap
-    (·.1.1 : @unimodular k _ (d + 1) A → _)), fun f ↦ ?_, ?_, ?_⟩
+    (·.val.down : @unimodular k _ (d + 1) A → _)), fun f ↦ ?_, ?_, ?_⟩
   · exact ↾Quot.map (unimodular.toFunctor.map f) fun _ _ ⟨u, h⟩ ↦
       ⟨u.map f.hom.toRingHom, by simpa using! congr(f ∘ $h)⟩
   all_goals intros; ext ⟨⟩; rfl
@@ -84,13 +84,13 @@ variable (k d)
 /-- For 0 ≤ i ≤ d, the standard chart of projective d-space where the i-th coordinate is
 invertible, on the polynomial ring in d variables. -/
 noncomputable def projSpace.stdChart (i : Fin (d + 1)) : EtaleChart d (projSpace k d) :=
-  ⟨_, _, X, by simpa using .containsIdentities _,
+  ⟨_, _, X, by simpa [aeval_X_left] using RingHom.Etale.containsIdentities _,
   fun _ _ _ h ↦ by ext; simpa using mk_eq_mk_iff_cross_mul.1 h (i.succAbove _) i,
-  fun _ ↦ Quot.ind (⟨span {·.1.1 i}, fun _ _ ↦ (mk_mem_stdChart_iff i).trans (by simp)⟩)⟩
+  fun _ ↦ Quot.ind (⟨span {·.val.down i}, fun _ _ ↦ (mk_mem_stdChart_iff i).trans (by simp)⟩)⟩
 
 instance projSpace.hasAtlas : HasAtlas d (projSpace k d) :=
   {exists_finite_charts := ⟨_, stdChart k d, fun _ h ↦ let := h.toField
-  Quot.ind (exists_isUnit_of_span_eq_top ·.2 |>.imp (mk_mem_stdChart_iff · |>.2))⟩,
+  Quot.ind (exists_isUnit_of_span_eq_top ·.property |>.imp (mk_mem_stdChart_iff · |>.2))⟩,
    exists_ideal := by rintro _ ⟨⟨⟨v⟩⟩⟩ ⟨⟨⟨w⟩⟩⟩; exact ⟨⨆
      (a) (b), span {v a * w b - w a * v b}, fun _ _ ↦ mk_eq_mk_iff_cross_mul.trans (by simp)⟩}
 
@@ -106,13 +106,14 @@ def projSpace.lineProductMap : projSpace k d ⊗ projSpace k 1 ⟶ projSpace k d
 
 variable {k : _} [Field k] {X} {d : _} {R K : CommAlg k} {g : Fin d → R} {x P s}
 
-lemma eq_comp_structureMap_of_ker_le {ζ : R ⟶ _} {φ : R ⟶ K} (h : ker ζ.hom ≤ ker φ.hom) : φ =
-  ζ ≫ structureMap := by ext r; simpa using @h (r - algebraMap _ _ (ζ r))
+lemma eq_comp_structureMap_of_ker_le {ζ : R ⟶ _} {φ : R ⟶ K}
+  (h : ker ζ.hom.toRingHom ≤ ker φ.hom.toRingHom) : φ = ζ ≫ structureMap := by
+      ext r; simpa using @h (r - algebraMap _ _ (ζ r))
 
 /-- The elements f_i of R cut out the locus P at x in X(R): a map of k-algebras α: R → C kills
 all f_i exactly when α(x) satisfies P. -/
 def CutsOutLocus (X : CommAlg k ⥤ Type 1) (P : ∀ _, _ → _) x (f : Fin d → R) :=
-  ∀ C α, span (range f) ≤ ker α.hom ↔ P C (@X.map R C α x)
+  ∀ C α, span (range f) ≤ ker α.hom.toRingHom ↔ P C (@X.map R C α x)
 
 lemma mem_offPoints_iff [IsSepFunctor X] (l : IsField K) : x ∈ offPoints s K ↔
   ¬@ComesFromPoints _ _ X s K x := ⟨(X.map_id_apply _ x ▸ · _ _ l), fun H _ φ m ⟨z, e, q⟩ ↦

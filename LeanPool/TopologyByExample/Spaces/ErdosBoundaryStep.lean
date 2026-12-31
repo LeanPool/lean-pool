@@ -28,9 +28,9 @@ def insertReciprocal (x : CompleteErdos) (i : ℕ) (hi : x.val i = 0)
     intro j
     by_cases hj : i = j
     · subst j
-      simpa only [lp.coeFn_add, Pi.add_apply, lp.single_apply, Pi.single_eq_same, hi, zero_add]
+      simpa only [FunLike.coe_add, Pi.add_apply, lp.single_apply, Pi.single_eq_same, hi, zero_add]
         using (show (1 / ((n : ℝ) + 1)) ∈ coordinates from Or.inr ⟨n, rfl⟩)
-    · simpa only [lp.coeFn_add, Pi.add_apply, lp.single_apply, Pi.single_eq_of_ne (Ne.symm hj),
+    · simpa only [FunLike.coe_add, Pi.add_apply, lp.single_apply, Pi.single_eq_of_ne (Ne.symm hj),
         add_zero] using x.property j⟩
 
 /-- The inserted coordinate has its prescribed value. -/

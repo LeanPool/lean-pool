@@ -40,7 +40,7 @@ theorem exists_geodesic_busemann_sandwich
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     ∃ E : Set WeightEnvironment,
       MeasurableSet E ∧ weightLaw μ E = 1 ∧
@@ -93,10 +93,10 @@ theorem exists_geodesic_busemann_sandwich
   obtain ⟨iRight, hRightSide, hRightTendsto⟩ :=
     GeodesicGeometry.exists_dense_directions_from_right q hDense (faceRight' ξ)
   have hLeftWithin : Tendsto (fun n => q (iLeft n)) atTop
-      (𝓝[{ζ : Direction | ζ.1.1 < (faceLeft' ξ).1.1}] (faceLeft' ξ)) :=
+      (𝓝[{ζ : Direction | ζ.val.1 < (faceLeft' ξ).val.1}] (faceLeft' ξ)) :=
     tendsto_nhdsWithin_iff.mpr ⟨hLeftTendsto, .of_forall hLeftSide⟩
   have hRightWithin : Tendsto (fun n => q (iRight n)) atTop
-      (𝓝[{ζ : Direction | (faceRight' ξ).1.1 < ζ.1.1}] (faceRight' ξ)) :=
+      (𝓝[{ζ : Direction | (faceRight' ξ).val.1 < ζ.val.1}] (faceRight' ξ)) :=
     tendsto_nhdsWithin_iff.mpr ⟨hRightTendsto, .of_forall hRightSide⟩
   have hLowerBarrier (n : ℕ) : cocycleSoutheastLE
       (P.plus (q (iLeft n)) ω) (geodesicBusemannVersion ω π) := by
@@ -150,7 +150,7 @@ theorem exists_geodesic_busemann_sandwich_and_calibration
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     let hAbs : HasAbsoluteMomentAbove μ 2 :=
       has_absolute_moment_above_two_of_part_moments μ hneg hpos

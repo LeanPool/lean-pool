@@ -34,8 +34,8 @@ variable {T : TubeSetup}
 theorem tubes_tangent_unit_bound (μ : PtNorm 1) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ t : ℝ, |t| ≤ 1 → ∀ {u v : Vertex 1}, (latticeGraph 1).Adj u v →
       tangentLine μ t (deriv (slopeCost μ) t) (v - u) ≤ B := by
-  let c := μ.1 (pt2 0 1)
-  have hc : 0 ≤ c := apply_nonneg μ.1 _
+  let c := μ.val (pt2 0 1)
+  have hc : 0 ≤ c := apply_nonneg μ.val _
   have hd (t : ℝ) : |deriv (slopeCost μ) t| ≤ c := by
     rw [← Real.norm_eq_abs]
     exact norm_deriv_le_of_lip' hc (Eventually.of_forall fun x => by

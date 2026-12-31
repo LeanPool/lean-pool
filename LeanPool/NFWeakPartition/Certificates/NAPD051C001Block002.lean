@@ -533,204 +533,49 @@ noncomputable def nb051SplitAlpha0003 (x : Var) (y : Var) (z : Var) (A : Class)
           (synCphi (Class.cv (nb051AlphaDummy006 x y z)))) (Wff.neg
           (Wff.classMem (Class.cv (nb051AlphaDummy038 x y z))
             (synCphi (Class.cv (nb051AlphaDummy006 x y z)))))) :=
-  (TAlphaWff.imp (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab
-        (TAlphaWff.ex (TAlphaWff.conj
-            (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cv
-                (TAlphaVar.there
-                  (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0020 x y A B C) 0))
-                  (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0021 x y z) 0))
-                  (TAlphaVar.there
-                    (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0020 x y A B C) 1))
-                    (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0021 x y z) 1))
-                    (TAlphaVar.there (Nat.ne_of_lt
-                        (mem_lt_freshVar (nb051_support_mem_0050 x y A B C) 0))
-                      (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0051 x y z) 0))
-                      (TAlphaVar.there (Nat.ne_of_lt
-                          (mem_lt_freshVar (nb051_support_mem_0048 x y A B C) 0))
-                        (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0049 x y z) 0))
-                        (TAlphaVar.here _ _ _))))))) (TAlphaWff.classEq (TAlphaClass.cv
-                (TAlphaVar.there
-                  (freshVar_injective (((Class.cv (nb051AlphaDummy004 x y A B C))).fv)
-                    (by decide))
-                  (freshVar_injective (((Class.cv (nb051AlphaDummy006 x y z))).fv)
-                    (by decide)) (TAlphaVar.here _ _ _))) (TAlphaClass.cab (TAlphaWff.imp
-                  (TAlphaWff.neg (TAlphaWff.conj
-                      (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                        (TAlphaClass.cab (TAlphaWff.ex (TAlphaWff.conj
-                              (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                                (TAlphaClass.cv (TAlphaVar.there (Nat.ne_of_lt
-                                      (mem_lt_freshVar (nb051_support_mem_0024 x y A B C) 1))
-                                    (Nat.ne_of_lt
-                                      (mem_lt_freshVar (nb051_support_mem_0025 x y z) 1))
-                                    (TAlphaVar.there (Nat.ne_of_lt (mem_lt_freshVar
-        (nb051_support_mem_0024 x y A B C) 0)) (Nat.ne_of_lt
-                                        (mem_lt_freshVar (nb051_support_mem_0025 x y z) 0))
-                                      (TAlphaVar.there (Nat.ne_of_lt (mem_lt_freshVar
-        (nb051_support_mem_0022 x y A B C) 0)) (Nat.ne_of_lt
-        (mem_lt_freshVar (nb051_support_mem_0023 x y z) 0)) (TAlphaVar.here _ _ _))))))
-                              (TAlphaWff.ex (TAlphaWff.conj (TAlphaWff.classMem
-                                    (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                                    (TAlphaClass.reflOfClosed
-                                      [((nb051AlphaDummy019 x y A B C),
-        (nb051AlphaDummy022 x y z)), ((nb051AlphaDummy018 x y A B C),
-        (nb051AlphaDummy021 x y z)), ((nb051AlphaDummy017 x y A B C),
-        (nb051AlphaDummy020 x y z)), ((nb051AlphaDummy015 x y A B C),
-        (nb051AlphaDummy016 x y z)), ((nb051AlphaDummy011 x y A B C),
-        (nb051AlphaDummy013 x y z)), ((nb051AlphaDummy012 x y A B C),
-        (nb051AlphaDummy014 x y z)), ((nb051AlphaDummy037 x y A B C),
-        (nb051AlphaDummy038 x y z)), ((nb051AlphaDummy035 x y A B C),
-        (nb051AlphaDummy036 x y z)), ((nb051AlphaDummy004 x y A B C),
-        (nb051AlphaDummy006 x y z)), ((nb051AlphaDummy003 x y A B C),
-        (nb051AlphaDummy005 x y z)), ((nb051AlphaDummy033 x y A B C),
-        (nb051AlphaDummy034 x y z)), ((nb051AlphaDummy007 x y A B C),
-        (nb051AlphaDummy008 x y z)), ((nb051AlphaDummy000 x y A B C), z), (y, y), (x, x),
-                                        ((nb051AlphaDummy001 x y A B C),
-        (nb051AlphaDummy002 x y z A B C))] (synC1c) (by simp only [fv_syn_c1c])))
-                                  (TAlphaWff.neg (nb051SplitAlpha0002 x y z A B C))))))))
-                      (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.there (Nat.ne_of_lt
-                              (mem_lt_freshVar (nb051_support_mem_0022 x y A B C) 0))
-                            (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0023 x y z) 0))
-                            (TAlphaVar.here _ _ _))) (TAlphaClass.reflOfClosed
-                          [((nb051AlphaDummy015 x y A B C), (nb051AlphaDummy016 x y z)),
-                            ((nb051AlphaDummy011 x y A B C), (nb051AlphaDummy013 x y z)),
-                            ((nb051AlphaDummy012 x y A B C), (nb051AlphaDummy014 x y z)),
-                            ((nb051AlphaDummy037 x y A B C), (nb051AlphaDummy038 x y z)),
-                            ((nb051AlphaDummy035 x y A B C), (nb051AlphaDummy036 x y z)),
-                            ((nb051AlphaDummy004 x y A B C), (nb051AlphaDummy006 x y z)),
-                            ((nb051AlphaDummy003 x y A B C), (nb051AlphaDummy005 x y z)),
-                            ((nb051AlphaDummy033 x y A B C), (nb051AlphaDummy034 x y z)),
-                            ((nb051AlphaDummy007 x y A B C), (nb051AlphaDummy008 x y z)),
-                            ((nb051AlphaDummy000 x y A B C), z), (y, y), (x, x),
-                            ((nb051AlphaDummy001 x y A B C),
-                              (nb051AlphaDummy002 x y z A B C))]
-                          (synCnnc) (by simp only [fv_syn_cnnc]))))) (TAlphaWff.conj
-                    (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cv
-                        (TAlphaVar.there (Nat.ne_of_lt
-                            (mem_lt_freshVar (nb051_support_mem_0022 x y A B C) 0))
-                          (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0023 x y z) 0))
-                          (TAlphaVar.here _ _ _)))) (TAlphaWff.neg (TAlphaWff.classMem
-                        (TAlphaClass.cv (TAlphaVar.there (Nat.ne_of_lt
-                              (mem_lt_freshVar (nb051_support_mem_0022 x y A B C) 0))
-                            (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0023 x y z) 0))
-                            (TAlphaVar.here _ _ _))) (TAlphaClass.reflOfClosed
-                          [((nb051AlphaDummy015 x y A B C), (nb051AlphaDummy016 x y z)),
-                            ((nb051AlphaDummy011 x y A B C), (nb051AlphaDummy013 x y z)),
-                            ((nb051AlphaDummy012 x y A B C), (nb051AlphaDummy014 x y z)),
-                            ((nb051AlphaDummy037 x y A B C), (nb051AlphaDummy038 x y z)),
-                            ((nb051AlphaDummy035 x y A B C), (nb051AlphaDummy036 x y z)),
-                            ((nb051AlphaDummy004 x y A B C), (nb051AlphaDummy006 x y z)),
-                            ((nb051AlphaDummy003 x y A B C), (nb051AlphaDummy005 x y z)),
-                            ((nb051AlphaDummy033 x y A B C), (nb051AlphaDummy034 x y z)),
-                            ((nb051AlphaDummy007 x y A B C), (nb051AlphaDummy008 x y z)),
-                            ((nb051AlphaDummy000 x y A B C), z), (y, y), (x, x),
-                            ((nb051AlphaDummy001 x y A B C),
-                              (nb051AlphaDummy002 x y z A B C))]
-                          (synCnnc) (by simp only [fv_syn_cnnc])))))))))))) (TAlphaWff.neg
-      (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cab (TAlphaWff.ex
-            (TAlphaWff.conj (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                (TAlphaClass.cv (TAlphaVar.there
-                    (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0020 x y A B C) 0))
-                    (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0021 x y z) 0))
-                    (TAlphaVar.there (Nat.ne_of_lt
-                        (mem_lt_freshVar (nb051_support_mem_0020 x y A B C) 1))
-                      (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0021 x y z) 1))
-                      (TAlphaVar.there (Nat.ne_of_lt
-                          (mem_lt_freshVar (nb051_support_mem_0050 x y A B C) 0))
-                        (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0051 x y z) 0))
-                        (TAlphaVar.there (Nat.ne_of_lt
-                            (mem_lt_freshVar (nb051_support_mem_0048 x y A B C) 0))
-                          (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0049 x y z) 0))
-                          (TAlphaVar.here _ _ _))))))) (TAlphaWff.classEq (TAlphaClass.cv
-                  (TAlphaVar.there (freshVar_injective
-                      (((Class.cv (nb051AlphaDummy004 x y A B C))).fv) (by decide))
-                    (freshVar_injective (((Class.cv (nb051AlphaDummy006 x y z))).fv)
-                      (by decide)) (TAlphaVar.here _ _ _))) (TAlphaClass.cab (TAlphaWff.imp
-                    (TAlphaWff.neg (TAlphaWff.conj
-                        (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                          (TAlphaClass.cab (TAlphaWff.ex (TAlphaWff.conj (TAlphaWff.classMem
-                                  (TAlphaClass.cv (TAlphaVar.here _ _ _)) (TAlphaClass.cv
-                                    (TAlphaVar.there (Nat.ne_of_lt (mem_lt_freshVar
-        (nb051_support_mem_0024 x y A B C) 1)) (Nat.ne_of_lt
-                                        (mem_lt_freshVar (nb051_support_mem_0025 x y z) 1))
-                                      (TAlphaVar.there (Nat.ne_of_lt (mem_lt_freshVar
-        (nb051_support_mem_0024 x y A B C) 0)) (Nat.ne_of_lt
-        (mem_lt_freshVar (nb051_support_mem_0025 x y z) 0)) (TAlphaVar.there (Nat.ne_of_lt
-        (mem_lt_freshVar (nb051_support_mem_0022 x y A B C) 0)) (Nat.ne_of_lt (mem_lt_freshVar
-        (nb051_support_mem_0023 x y z) 0)) (TAlphaVar.here _ _ _)))))) (TAlphaWff.ex
-                                  (TAlphaWff.conj (TAlphaWff.classMem
-                                      (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                                      (TAlphaClass.reflOfClosed
-                                        [((nb051AlphaDummy019 x y A B C),
-        (nb051AlphaDummy022 x y z)), ((nb051AlphaDummy018 x y A B C),
-        (nb051AlphaDummy021 x y z)), ((nb051AlphaDummy017 x y A B C),
-        (nb051AlphaDummy020 x y z)), ((nb051AlphaDummy015 x y A B C),
-        (nb051AlphaDummy016 x y z)), ((nb051AlphaDummy011 x y A B C),
-        (nb051AlphaDummy013 x y z)), ((nb051AlphaDummy012 x y A B C),
-        (nb051AlphaDummy014 x y z)), ((nb051AlphaDummy037 x y A B C),
-        (nb051AlphaDummy038 x y z)), ((nb051AlphaDummy035 x y A B C),
-        (nb051AlphaDummy036 x y z)), ((nb051AlphaDummy004 x y A B C),
-        (nb051AlphaDummy006 x y z)), ((nb051AlphaDummy003 x y A B C),
-        (nb051AlphaDummy005 x y z)), ((nb051AlphaDummy033 x y A B C),
-        (nb051AlphaDummy034 x y z)), ((nb051AlphaDummy007 x y A B C),
-        (nb051AlphaDummy008 x y z)), ((nb051AlphaDummy000 x y A B C), z), (y, y), (x, x),
-        ((nb051AlphaDummy001 x y A B C), (nb051AlphaDummy002 x y z A B C))]
-                                        (synC1c) (by simp only [fv_syn_c1c]))) (TAlphaWff.neg
-                                      (nb051SplitAlpha0002 x y z A B C))))))))
-                        (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.there (Nat.ne_of_lt
-                                (mem_lt_freshVar (nb051_support_mem_0022 x y A B C) 0))
-                              (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0023 x y z) 0))
-                              (TAlphaVar.here _ _ _))) (TAlphaClass.reflOfClosed
-                            [((nb051AlphaDummy015 x y A B C), (nb051AlphaDummy016 x y z)),
-                              ((nb051AlphaDummy011 x y A B C),
-                                (nb051AlphaDummy013 x y z)),
-                              ((nb051AlphaDummy012 x y A B C),
-                                (nb051AlphaDummy014 x y z)),
-                              ((nb051AlphaDummy037 x y A B C),
-                                (nb051AlphaDummy038 x y z)),
-                              ((nb051AlphaDummy035 x y A B C),
-                                (nb051AlphaDummy036 x y z)),
-                              ((nb051AlphaDummy004 x y A B C),
-                                (nb051AlphaDummy006 x y z)),
-                              ((nb051AlphaDummy003 x y A B C),
-                                (nb051AlphaDummy005 x y z)),
-                              ((nb051AlphaDummy033 x y A B C),
-                                (nb051AlphaDummy034 x y z)),
-                              ((nb051AlphaDummy007 x y A B C),
-                                (nb051AlphaDummy008 x y z)),
-                              ((nb051AlphaDummy000 x y A B C), z), (y, y), (x, x),
-                              ((nb051AlphaDummy001 x y A B C),
-                                (nb051AlphaDummy002 x y z A B C))]
-                            (synCnnc) (by simp only [fv_syn_cnnc]))))) (TAlphaWff.conj
-                      (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _))
-                        (TAlphaClass.cv (TAlphaVar.there (Nat.ne_of_lt
-                              (mem_lt_freshVar (nb051_support_mem_0022 x y A B C) 0))
-                            (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0023 x y z) 0))
-                            (TAlphaVar.here _ _ _)))) (TAlphaWff.neg (TAlphaWff.classMem
-                          (TAlphaClass.cv (TAlphaVar.there (Nat.ne_of_lt
-                                (mem_lt_freshVar (nb051_support_mem_0022 x y A B C) 0))
-                              (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0023 x y z) 0))
-                              (TAlphaVar.here _ _ _))) (TAlphaClass.reflOfClosed
-                            [((nb051AlphaDummy015 x y A B C), (nb051AlphaDummy016 x y z)),
-                              ((nb051AlphaDummy011 x y A B C),
-                                (nb051AlphaDummy013 x y z)),
-                              ((nb051AlphaDummy012 x y A B C),
-                                (nb051AlphaDummy014 x y z)),
-                              ((nb051AlphaDummy037 x y A B C),
-                                (nb051AlphaDummy038 x y z)),
-                              ((nb051AlphaDummy035 x y A B C),
-                                (nb051AlphaDummy036 x y z)),
-                              ((nb051AlphaDummy004 x y A B C),
-                                (nb051AlphaDummy006 x y z)),
-                              ((nb051AlphaDummy003 x y A B C),
-                                (nb051AlphaDummy005 x y z)),
-                              ((nb051AlphaDummy033 x y A B C),
-                                (nb051AlphaDummy034 x y z)),
-                              ((nb051AlphaDummy007 x y A B C),
-                                (nb051AlphaDummy008 x y z)),
-                              ((nb051AlphaDummy000 x y A B C), z), (y, y), (x, x),
-                              ((nb051AlphaDummy001 x y A B C),
-                                (nb051AlphaDummy002 x y z A B C))]
-                            (synCnnc) (by simp only [fv_syn_cnnc]))))))))))))))
+  TAlphaWff.impNegSelf <| TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <|
+  TAlphaClass.cab <| TAlphaWff.ex <| TAlphaWff.conj
+    (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cv <| TAlphaVar.there
+        (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0020 x y A B C) 0))
+        (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0021 x y z) 0)) <| TAlphaVar.there
+        (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0020 x y A B C) 1))
+        (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0021 x y z) 1)) <| TAlphaVar.there
+        (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0050 x y A B C) 0))
+        (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0051 x y z) 0)) <| TAlphaVar.there
+        (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0048 x y A B C) 0))
+        (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0049 x y z) 0)) <|
+      TAlphaVar.here _ _ _) <| TAlphaWff.classEq
+    (TAlphaClass.cv <| TAlphaVar.there
+        (freshVar_injective (((Class.cv (nb051AlphaDummy004 x y A B C))).fv) (by decide))
+        (freshVar_injective (((Class.cv (nb051AlphaDummy006 x y z))).fv) (by decide)) <|
+      TAlphaVar.here _ _ _) <| TAlphaClass.cab <| TAlphaWff.imp
+    (TAlphaWff.neg <| TAlphaWff.conj
+        (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cab <|
+          TAlphaWff.ex <| TAlphaWff.conj
+            (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cv <|
+              TAlphaVar.there (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0024 x y A B C) 1))
+                (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0025 x y z) 1)) <| TAlphaVar.there
+                (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0024 x y A B C) 0))
+                (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0025 x y z) 0)) <| TAlphaVar.there
+                (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0022 x y A B C) 0))
+                (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0023 x y z) 0)) <|
+              TAlphaVar.here _ _ _) <| TAlphaWff.ex <| TAlphaWff.conj
+            (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <|
+              TAlphaClass.reflOfClosed _ (synC1c) (by simp only [fv_syn_c1c])) <|
+          TAlphaWff.neg (nb051SplitAlpha0002 x y z A B C)) <| TAlphaWff.classMem
+        (TAlphaClass.cv <| TAlphaVar.there
+            (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0022 x y A B C) 0))
+            (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0023 x y z) 0)) <|
+          TAlphaVar.here _ _ _) <|
+      TAlphaClass.reflOfClosed _ (synCnnc) (by simp only [fv_syn_cnnc])) <| TAlphaWff.conj
+    (TAlphaWff.classMem (TAlphaClass.cv (TAlphaVar.here _ _ _)) <| TAlphaClass.cv <| TAlphaVar.there
+        (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0022 x y A B C) 0))
+        (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0023 x y z) 0)) <|
+      TAlphaVar.here _ _ _) <| TAlphaWff.neg <| TAlphaWff.classMem
+    (TAlphaClass.cv <| TAlphaVar.there
+        (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0022 x y A B C) 0))
+        (Nat.ne_of_lt (mem_lt_freshVar (nb051_support_mem_0023 x y z) 0)) <|
+      TAlphaVar.here _ _ _) <| TAlphaClass.reflOfClosed _ (synCnnc) (by simp only [fv_syn_cnnc])
 
 end NFChoice.DirectNominalPrf.NominalAlphaWrappersRepaired
 

@@ -190,7 +190,7 @@ noncomputable def controlledAdaptiveOpenCover (hU : IsOpen U)
     isOpen := fun x ↦ hU.isOpenEmbedding_subtypeVal.isOpenMap _ (N x).isOpen
     subset := by
       rintro x _ ⟨y, -, rfl⟩
-      exact y.2
+      exact y.property
     covers := by
       intro p hp
       let x : U := ⟨p, hp⟩
@@ -208,11 +208,11 @@ private noncomputable def N (x : U) : ControlledNeighborhood f phi x := by
 /-- Every selected cover set retains its quantitative scale and image-diameter bounds. -/
 theorem cover_set_control (x : U) :
     ∃ eps : ℝ, 0 < eps ∧ eps ≤ 1 ∧
-      (∀ y : U, y.1 ∈ (K.controlledAdaptiveOpenCover U hU f hf phi hphi).set x →
+      (∀ y : U, y.val ∈ (K.controlledAdaptiveOpenCover U hU f hf phi hphi).set x →
         eps ≤ phi y) ∧
       ∀ y z : U,
-        y.1 ∈ (K.controlledAdaptiveOpenCover U hU f hf phi hphi).set x →
-        z.1 ∈ (K.controlledAdaptiveOpenCover U hU f hf phi hphi).set x →
+        y.val ∈ (K.controlledAdaptiveOpenCover U hU f hf phi hphi).set x →
+        z.val ∈ (K.controlledAdaptiveOpenCover U hU f hf phi hphi).set x →
         dist (f y) (f z) ≤ eps / 4 := by
   let : LocallyCompactSpace U := hU.locallyCompactSpace
   let M := N K U hU f hf phi hphi x
@@ -277,8 +277,8 @@ theorem exists_face_scale (t : (L K U hU f hf phi hphi).Face) :
 polygonal replacement to satisfy the original strongly-positive pointwise control. -/
 theorem edgeImagesControlled
     (G : (L K U hU f hf phi hphi).PlaneGraphRealization)
-    (hmap : ∀ p, G.map p = f p.1) :
-    G.EdgeImagesControlled (fun p ↦ phi p.1) := by
+    (hmap : ∀ p, G.map p = f p.val) :
+    G.EdgeImagesControlled (fun p ↦ phi p.val) := by
   intro e p hp
   let t := (L K U hU f hf phi hphi).edgeFace e
   obtain ⟨eps, heps, -, hepsPhi, hepsDist⟩ :=
@@ -288,15 +288,15 @@ theorem edgeImagesControlled
     intro y hy z hz
     obtain ⟨py, hpy, rfl⟩ := hy
     obtain ⟨pz, hpz, rfl⟩ := hz
-    have hpyFace : py.1 ∈ (L K U hU f hf phi hphi).faceCarrier t := by
+    have hpyFace : py.val ∈ (L K U hU f hf phi hphi).faceCarrier t := by
       apply (L K U hU f hf phi hphi).edgeCarrier_subset_faceCarrier e
       exact hpy
-    have hpzFace : pz.1 ∈ (L K U hU f hf phi hphi).faceCarrier t := by
+    have hpzFace : pz.val ∈ (L K U hU f hf phi hphi).faceCarrier t := by
       apply (L K U hU f hf phi hphi).edgeCarrier_subset_faceCarrier e
       exact hpz
     rw [hmap py, hmap pz]
-    exact hepsDist py.1 pz.1 hpyFace hpzFace
-  have hpFace : p.1 ∈ (L K U hU f hf phi hphi).faceCarrier t := by
+    exact hepsDist py.val pz.val hpyFace hpzFace
+  have hpFace : p.val ∈ (L K U hU f hf phi hphi).faceCarrier t := by
     apply (L K U hU f hf phi hphi).edgeCarrier_subset_faceCarrier e
     have hp' : p ∈ Subtype.val ⁻¹'
         (L K U hU f hf phi hphi).edgeCarrier e := by
@@ -307,18 +307,18 @@ theorem edgeImagesControlled
   calc
     2 * Metric.diam (G.edgeImage e) ≤ 2 * (eps / 4) := by gcongr
     _ < eps := by linarith
-    _ ≤ phi p.1 := hepsPhi p.1 hpFace
+    _ ≤ phi p.val := hepsPhi p.val hpFace
 
 /-- The canonical replacement graph on the controlled adaptive mesh is a pointwise
 `phi`-approximation of the original realization. -/
 theorem isPhiApproximation_graphReplacementMap
     (G : (L K U hU f hf phi hphi).PlaneGraphRealization)
-    (hmap : ∀ p, G.map p = f p.1) :
+    (hmap : ∀ p, G.map p = f p.val) :
     ∀ p : LocallyFiniteTriangleComplex.PlaneGraphRealization.oneSkeletonInSupport
         (K := L K U hU f hf phi hphi),
-      dist (G.graphReplacementMap p) (f p.1.1) < phi p.1.1 := by
+      dist (G.graphReplacementMap p) (f p.val.val) < phi p.val.val := by
   intro p
-  rw [← hmap p.1]
+  rw [← hmap p.val]
   exact G.isPhiApproximation_graphReplacementMap
     (edgeImagesControlled K U hU f hf phi hphi G hmap) p
 
@@ -326,10 +326,10 @@ theorem isPhiApproximation_graphReplacementMap
 face's selected scale. -/
 theorem edgeImage_diam_le_face_scale
     (G : (L K U hU f hf phi hphi).PlaneGraphRealization)
-    (hmap : ∀ p, G.map p = f p.1)
+    (hmap : ∀ p, G.map p = f p.val)
     (t : (L K U hU f hf phi hphi).Face)
     (e : (L K U hU f hf phi hphi).Edge)
-    (het : e.1 ⊆ (L K U hU f hf phi hphi).faceVertices t)
+    (het : e.val ⊆ (L K U hU f hf phi hphi).faceVertices t)
     {eps : ℝ}
     (heps : 0 < eps)
     (hepsDist : ∀ p q : U,
@@ -342,26 +342,26 @@ theorem edgeImage_diam_le_face_scale
   · intro y hy z hz
     obtain ⟨py, hpy, rfl⟩ := hy
     obtain ⟨pz, hpz, rfl⟩ := hz
-    have hpyCarrier : py.1 ∈ (L K U hU f hf phi hphi).edgeCarrier e := hpy
-    have hpzCarrier : pz.1 ∈ (L K U hU f hf phi hphi).edgeCarrier e := hpz
+    have hpyCarrier : py.val ∈ (L K U hU f hf phi hphi).edgeCarrier e := hpy
+    have hpzCarrier : pz.val ∈ (L K U hU f hf phi hphi).edgeCarrier e := hpz
     have hedgeFace : (L K U hU f hf phi hphi).edgeCarrier e ⊆
         (L K U hU f hf phi hphi).faceCarrier t := by
       rintro _ ⟨x, rfl⟩
-      refine ⟨stdSimplex.map (fun v : {v // v ∈ e.1} ↦
-        (⟨v.1, het v.2⟩ : {w // w ∈ (L K U hU f hf phi hphi).faceVertices t})) x, ?_⟩
+      refine ⟨stdSimplex.map (fun v : {v // v ∈ e.val} ↦
+        (⟨v.val, het v.property⟩ : {w // w ∈ (L K U hU f hf phi hphi).faceVertices t})) x, ?_⟩
       exact ((L K U hU f hf phi hphi).edgeMap_eq_faceMap e t het x).symm
-    have hpyFace : py.1 ∈ (L K U hU f hf phi hphi).faceCarrier t :=
+    have hpyFace : py.val ∈ (L K U hU f hf phi hphi).faceCarrier t :=
       hedgeFace hpyCarrier
-    have hpzFace : pz.1 ∈ (L K U hU f hf phi hphi).faceCarrier t :=
+    have hpzFace : pz.val ∈ (L K U hU f hf phi hphi).faceCarrier t :=
       hedgeFace hpzCarrier
     rw [hmap py, hmap pz]
-    exact hepsDist py.1 pz.1 hpyFace hpzFace
+    exact hepsDist py.val pz.val hpyFace hpzFace
 
 /-- The boundary error on one adaptive face is bounded by a positive scale which is at most
 both the prescribed pointwise tolerance and one. -/
 theorem exists_faceBoundary_control
     (G : (L K U hU f hf phi hphi).PlaneGraphRealization)
-    (hmap : ∀ p, G.map p = f p.1)
+    (hmap : ∀ p, G.map p = f p.val)
     (t : (L K U hU f hf phi hphi).Face)
     (p : (L K U hU f hf phi hphi).support)
     (hp : p ∈ LocallyFiniteTriangleComplex.PlaneGraphRealization.faceInSupport t)
@@ -370,59 +370,59 @@ theorem exists_faceBoundary_control
       dist
           (G.graphReplacementMap
             ((L K U hU f hf phi hphi).faceBoundaryLift t q))
-          (G.map ((L K U hU f hf phi hphi).faceBoundaryLift t q).1) +
-        dist (G.map ((L K U hU f hf phi hphi).faceBoundaryLift t q).1)
+          (G.map ((L K U hU f hf phi hphi).faceBoundaryLift t q).val) +
+        dist (G.map ((L K U hU f hf phi hphi).faceBoundaryLift t q).val)
           (G.map p) ≤ eps ∧
-      eps ≤ phi p.1 := by
+      eps ≤ phi p.val := by
   obtain ⟨eps, heps, hepsOne, hepsPhi, hepsDist⟩ :=
     exists_face_scale K U hU f hf phi hphi t
   let b := (L K U hU f hf phi hphi).faceBoundaryLift t q
-  have hpCarrier : p.1 ∈ (L K U hU f hf phi hphi).faceCarrier t := by
+  have hpCarrier : p.val ∈ (L K U hU f hf phi hphi).faceCarrier t := by
     obtain ⟨x, rfl⟩ := hp
     exact Set.mem_range_self x
-  have hqCarrier : b.1.1 ∈
+  have hqCarrier : b.val.val ∈
       (L K U hU f hf phi hphi).faceCarrier t := by
     change (L K U hU f hf phi hphi).faceMap t _ ∈
       Set.range ((L K U hU f hf phi hphi).faceMap t)
     exact Set.mem_range_self _
-  have hqSide : q.1 ∈ standardTriangleCircle.carrier := by
+  have hqSide : q.val ∈ standardTriangleCircle.carrier := by
     rw [standardTriangleCircle_carrier]
-    simpa only [standardFaceRegion, standardTrianglePlaneComplex_support] using q.2
+    simpa only [standardFaceRegion, standardTrianglePlaneComplex_support] using q.property
   obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hqSide
   let e := (L K U hU f hf phi hphi).faceEdge t i
-  have hqe : b.1 ∈
+  have hqe : b.val ∈
       LocallyFiniteTriangleComplex.PlaneGraphRealization.edgeInSupport e :=
     (L K U hU f hf phi hphi).faceBoundarySupportPoint_mem_edge t i q hi
   have hdiam : Metric.diam (G.edgeImage e) ≤ eps / 4 :=
     edgeImage_diam_le_face_scale K U hU f hf phi hphi G hmap t e
       ((L K U hU f hf phi hphi).faceEdge_subset_faceVertices t i) heps hepsDist
   have hgraph : dist
-      (G.graphReplacementMap b) (G.map b.1) < eps / 2 := by
+      (G.graphReplacementMap b) (G.map b.val) < eps / 2 := by
     rw [G.graphReplacementMap_eq e _ hqe]
     exact (G.replacementEdgeMap_dist_lt_two_mul_edgeImage_diam e
-      ⟨b.1, hqe⟩).trans_le (by
+      ⟨b.val, hqe⟩).trans_le (by
         linarith)
   have hosc : dist
-      (G.map b.1) (G.map p) ≤ eps / 4 := by
+      (G.map b.val) (G.map p) ≤ eps / 4 := by
     rw [hmap, hmap]
     exact hepsDist _ _ hqCarrier hpCarrier
   have hlt :
-      dist (G.graphReplacementMap b) (G.map b.1) +
-          dist (G.map b.1) (G.map p) < eps := by
+      dist (G.graphReplacementMap b) (G.map b.val) +
+          dist (G.map b.val) (G.map p) < eps := by
     calc
       dist
-          (G.graphReplacementMap b) (G.map b.1) +
-          dist (G.map b.1) (G.map p) < eps / 2 + eps / 4 :=
+          (G.graphReplacementMap b) (G.map b.val) +
+          dist (G.map b.val) (G.map p) < eps / 2 + eps / 4 :=
         add_lt_add_of_lt_of_le hgraph hosc
       _ < eps := by linarith
-  exact ⟨eps, heps, hepsOne, hlt.le, hepsPhi p.1 hpCarrier⟩
+  exact ⟨eps, heps, hepsOne, hlt.le, hepsPhi p.val hpCarrier⟩
 
 /-- The adaptive mesh discharges the exact face-boundary estimate consumed by the cellwise
 Schoenflies extension. -/
 theorem faceBoundariesControlled
     (G : (L K U hU f hf phi hphi).PlaneGraphRealization)
-    (hmap : ∀ p, G.map p = f p.1) :
-    LocallyFiniteTriangleComplex.FaceBoundariesControlled G (fun p ↦ phi p.1) := by
+    (hmap : ∀ p, G.map p = f p.val) :
+    LocallyFiniteTriangleComplex.FaceBoundariesControlled G (fun p ↦ phi p.val) := by
   intro t p hp q
   obtain ⟨eps, -, -, hcontrol, hepsPhi⟩ :=
     exists_faceBoundary_control K U hU f hf phi hphi G hmap t p hp q
@@ -432,7 +432,7 @@ theorem faceBoundariesControlled
 simultaneous polygonal replacement graph. -/
 theorem range_graphReplacementMap_subset_halfPlane
     (G : (L K U hU f hf phi hphi).PlaneGraphRealization)
-    (hmap : ∀ p, G.map p = f p.1)
+    (hmap : ∀ p, G.map p = f p.val)
     (hfHalf : Set.range f ⊆ HalfPlaneSet) :
     Set.range G.graphReplacementMap ⊆ HalfPlaneSet := by
   rw [G.range_graphReplacementMap]
@@ -442,7 +442,7 @@ theorem range_graphReplacementMap_subset_halfPlane
   · exact (G.replacementArc e).completeCarrier_subset_edgeConvexHull hye
   · rintro z ⟨p, -, rfl⟩
     rw [hmap p]
-    exact hfHalf (Set.mem_range_self p.1)
+    exact hfHalf (Set.mem_range_self p.val)
 
 end ControlledAdaptiveComplex
 
@@ -459,9 +459,9 @@ noncomputable abbrev R : LocallyFiniteTriangleComplex U :=
 /-- The adaptive face-boundary estimate for the frontier-reduced tolerance. -/
 theorem faceBoundariesControlled
     (G : (R K U hU V hV f hf hmem phi hphi).PlaneGraphRealization)
-    (hmap : ∀ p, G.map p = f p.1) :
+    (hmap : ∀ p, G.map p = f p.val) :
     LocallyFiniteTriangleComplex.FaceBoundariesControlled G
-      (fun p ↦ regionSafeControl V f phi p.1) :=
+      (fun p ↦ regionSafeControl V f phi p.val) :=
   ControlledAdaptiveComplex.faceBoundariesControlled K U hU f hf
     (regionSafeControl V f phi)
     (stronglyPositiveOn_regionSafeControl hV hf hmem hphi) G hmap
@@ -469,17 +469,17 @@ theorem faceBoundariesControlled
 /-- The tolerance consumed by the filling is uniformly bounded and frontier-relative. -/
 theorem uniformFrontierControl
     (G : (R K U hU V hV f hf hmem phi hphi).PlaneGraphRealization)
-    (hmap : ∀ p, G.map p = f p.1) (hregion : G.region = V) :
+    (hmap : ∀ p, G.map p = f p.val) (hregion : G.region = V) :
     G.UniformFrontierControl
-      (fun p ↦ regionSafeControl V f phi p.1) := by
+      (fun p ↦ regionSafeControl V f phi p.val) := by
   constructor
   · intro p
-    exact regionSafeControl_le_one V f phi p.1
+    exact regionSafeControl_le_one V f phi p.val
   · intro hcomp p
     have hcompV : Vᶜ.Nonempty := by rwa [← hregion]
     calc
-      regionSafeControl V f phi p.1 ≤ frontierDistance V (f p.1) / 4 :=
-        regionSafeControl_le_frontier hcompV f phi p.1
+      regionSafeControl V f phi p.val ≤ frontierDistance V (f p.val) / 4 :=
+        regionSafeControl_le_frontier hcompV f phi p.val
       _ = Metric.infDist (G.map p) G.regionᶜ / 4 := by
         rw [hmap p, hregion]
         rfl
@@ -487,7 +487,7 @@ theorem uniformFrontierControl
 /-- The frontier-reduced adaptive fillings lie in the open target region. -/
 theorem closedRegions_mem_region
     (G : (R K U hU V hV f hf hmem phi hphi).PlaneGraphRealization)
-    (hmap : ∀ p, G.map p = f p.1) (hregion : G.region = V) :
+    (hmap : ∀ p, G.map p = f p.val) (hregion : G.region = V) :
     ∀ t : (R K U hU V hV f hf hmem phi hphi).Face,
       ((R K U hU V hV f hf hmem phi hphi).facePolygonalCircle
         (G := G) t).closedRegion ⊆ G.region := by
@@ -498,9 +498,9 @@ theorem closedRegions_mem_region
 /-- The frontier-reduced adaptive fillings form a locally finite family in the open target. -/
 theorem locallyFinite_closedRegions
     (G : (R K U hU V hV f hf hmem phi hphi).PlaneGraphRealization)
-    (hmap : ∀ p, G.map p = f p.1) (hregion : G.region = V) :
+    (hmap : ∀ p, G.map p = f p.val) (hregion : G.region = V) :
     LocallyFinite fun t : (R K U hU V hV f hf hmem phi hphi).Face ↦
-      {q : G.region | q.1 ∈
+      {q : G.region | q.val ∈
         ((R K U hU V hV f hf hmem phi hphi).facePolygonalCircle
           (G := G) t).closedRegion} := by
   exact LocallyFiniteTriangleComplex.locallyFinite_closedRegions_of_uniformFrontierControl
@@ -519,16 +519,16 @@ theorem faceVertices_injective :
 is supplied.  Region containment and local finiteness are now consequences, not hypotheses. -/
 theorem exists_polygonalReplacement
     (G : (R K U hU V hV f hf hmem phi hphi).PlaneGraphRealization)
-    (hmap : ∀ p, G.map p = f p.1) (hregion : G.region = V)
+    (hmap : ∀ p, G.map p = f p.val) (hregion : G.region = V)
     (hfaces : Function.Injective
       (R K U hU V hV f hf hmem phi hphi).faceVertices)
     (hsep : LocallyFiniteTriangleComplex.SeparatesVerticesFromFaces G
-      (fun p ↦ regionSafeControl V f phi p.1)) :
+      (fun p ↦ regionSafeControl V f phi p.val)) :
     ∃ H : (R K U hU V hV f hf hmem phi hphi).CellwiseCompatibility G,
       ∀ p : (R K U hU V hV f hf hmem phi hphi).support,
         dist
-          ((R K U hU V hV f hf hmem phi hphi).polygonalReplacementHomeomorph H p).1.1
-          (G.map p) ≤ phi p.1 := by
+          ((R K U hU V hV f hf hmem phi hphi).polygonalReplacementHomeomorph H p).val.val
+          (G.map p) ≤ phi p.val := by
   have hcontrol := faceBoundariesControlled K U hU V hV f hf hmem phi hphi G hmap
   obtain ⟨H, hH⟩ :=
     LocallyFiniteTriangleComplex.exists_controlled_polygonalReplacement G hfaces
@@ -536,7 +536,7 @@ theorem exists_polygonalReplacement
       (closedRegions_mem_region K U hU V hV f hf hmem phi hphi G hmap hregion)
       (locallyFinite_closedRegions K U hU V hV f hf hmem phi hphi G hmap hregion)
   refine ⟨H, fun p ↦ (hH p).trans ?_⟩
-  exact regionSafeControl_le_left V f phi p.1
+  exact regionSafeControl_le_left V f phi p.val
 
 /-- **Complete locally finite cellwise replacement with no residual side hypothesis.**  The
 separation entry of `exists_polygonalReplacement` is discharged by the facewise comparison
@@ -544,7 +544,7 @@ map after shrinking the arc approximation controls; the shrunken realization kee
 the region, and the frontier-reduced tolerance, so all adaptive control theorems reapply. -/
 theorem exists_polygonalReplacement_of_comparison
     (G : (R K U hU V hV f hf hmem phi hphi).PlaneGraphRealization)
-    (hmap : ∀ p, G.map p = f p.1) (hregion : G.region = V) :
+    (hmap : ∀ p, G.map p = f p.val) (hregion : G.region = V) :
     ∃ (vc : (R K U hU V hV f hf hmem phi hphi).Vertex → ℝ)
       (hvc : ∀ v, 0 < vc v)
       (ec : (R K U hU V hV f hf hmem phi hphi).Edge → ℝ)
@@ -553,13 +553,13 @@ theorem exists_polygonalReplacement_of_comparison
         (G.withApproximationControls vc hvc ec hec)),
       ∀ p : (R K U hU V hV f hf hmem phi hphi).support,
         dist
-          ((R K U hU V hV f hf hmem phi hphi).polygonalReplacementHomeomorph H p).1.1
-          (G.map p) ≤ phi p.1 := by
+          ((R K U hU V hV f hf hmem phi hphi).polygonalReplacementHomeomorph H p).val.val
+          (G.map p) ≤ phi p.val := by
   obtain ⟨vc, hvc, ec, hec, hpack⟩ :=
     LocallyFiniteTriangleComplex.exists_controls_cellwiseCompatibility G
       (faceVertices_injective K U hU V hV f hf hmem phi hphi)
   set G' := G.withApproximationControls vc hvc ec hec with hG'
-  have hmap' : ∀ p, G'.map p = f p.1 := hmap
+  have hmap' : ∀ p, G'.map p = f p.val := hmap
   have hregion' : G'.region = V := hregion
   obtain ⟨H⟩ := hpack
     (closedRegions_mem_region K U hU V hV f hf hmem phi hphi G' hmap' hregion')
@@ -572,7 +572,7 @@ theorem exists_polygonalReplacement_of_comparison
     LocallyFiniteTriangleComplex.polygonalReplacementMap_dist_le H hcontrol p
   have hmapeq : G'.map p = G.map p := rfl
   rw [hmapeq] at hdist
-  exact hdist.trans (regionSafeControl_le_left V f phi p.1)
+  exact hdist.trans (regionSafeControl_le_left V f phi p.val)
 
 end RegionControlledAdaptiveComplex
 

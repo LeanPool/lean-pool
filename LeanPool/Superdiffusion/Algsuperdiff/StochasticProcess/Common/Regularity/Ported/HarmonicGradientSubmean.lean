@@ -261,7 +261,7 @@ theorem integral_metricBall_eq_sphereMeasure_mul_radialSphereAverage [NeZero d]
           s • (ω : 𝔼) ∈ Metric.ball 0 r := by
         intro ω
         rw [Metric.mem_ball, dist_zero_right, norm_smul, Real.norm_eq_abs,
-          abs_of_pos hs, mem_sphere_zero_iff_norm.mp ω.2, mul_one]
+          abs_of_pos hs, mem_sphere_zero_iff_norm.mp ω.property, mul_one]
         exact hsr
       have hfun : (fun ω : Metric.sphere (0 : 𝔼) 1 ↦ G (s • (ω : 𝔼))) =
           fun ω : Metric.sphere (0 : 𝔼) 1 ↦ u (x + s • (ω : 𝔼)) := by
@@ -274,7 +274,7 @@ theorem integral_metricBall_eq_sphereMeasure_mul_radialSphereAverage [NeZero d]
           s • (ω : 𝔼) ∉ Metric.ball 0 r := by
         intro ω hmem
         rw [Metric.mem_ball, dist_zero_right, norm_smul, Real.norm_eq_abs,
-          abs_of_pos hs, mem_sphere_zero_iff_norm.mp ω.2, mul_one] at hmem
+          abs_of_pos hs, mem_sphere_zero_iff_norm.mp ω.property, mul_one] at hmem
         exact hsr hmem
       simp only [hG, Set.indicator_of_notMem (hnotmem _), integral_zero]
   rw [setIntegral_congr_fun measurableSet_Ioi (fun s hs ↦ by rw [hinner s hs])] at hpolar

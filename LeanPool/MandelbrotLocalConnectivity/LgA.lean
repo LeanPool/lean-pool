@@ -308,7 +308,7 @@ lemma cubic {ρ : ℝ} (hU : IsOpen U) (hρ : 0 < ρ) (hρU : ball 0 ρ ⊆ U) (
   by
   have h00 : (0 : ℂ) ∈ U := hρU (mem_ball_self hρ)
   have hv : ∀ w ∈ U, ‖fn h w - w ^ 2‖ ≤ ‖h‖ := fun w hw => by
-    rw [fn_of h (subset_closure hw), add_sub_cancel_right]; exact h.1.norm_coe_le_norm _
+    rw [fn_of h (subset_closure hw), add_sub_cancel_right]; exact h.val.norm_coe_le_norm _
   have hd : DifferentiableOn ℂ (fun w => fn h w - w ^ 2) (ball 0 ρ) :=
     ((fn_diff h).1.mono hρU).sub (by fun_prop)
   have h7 : (fun w => (fn h w - w ^ 2) - (fn h 0 - 0 ^ 2)) =O[𝓝 0] fun w : ℂ => w ^ 3 :=
@@ -359,10 +359,10 @@ theorem complete (hU : IsOpen U) (h0 : (0 : ℂ) ∈ U) : CompleteSpace (Tan U) 
     have hFc : ContinuousOn F (closure U) :=
       by
       rw [continuousOn_iff_continuous_domRestrict]
-      exact (map_continuous k).congr fun z => (hF z z.2).symm
+      exact (map_continuous k).congr fun z => (hF z z.property).symm
     obtain ⟨B, hB⟩ := (Metric.isBounded_range_of_tendsto h hk).exists_norm_le
     refine
-      ⟨F, ⟨hFd, hFc⟩, fun z => (hF z z.2).symm,
+      ⟨F, ⟨hFd, hFc⟩, fun z => (hF z z.property).symm,
         Asymptotics.IsBigO.of_bound (2 * B / ρ ^ 3) ?_⟩
     filter_upwards [ball_mem_nhds (0 : ℂ) hρ] with z hz
     have h1 :=

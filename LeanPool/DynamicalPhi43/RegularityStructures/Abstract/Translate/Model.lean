@@ -34,7 +34,7 @@ instance instIsAddRightInvariantVolumeParabolicSpace :
 def translateDistr (a : ParabolicSpace) :
     parabolicSemigroup.distributions →ₗ[ℝ] parabolicSemigroup.distributions where
   toFun Λ := ⟨fun t z => (Λ : ℝ → ParabolicSpace → ℝ) t (z + a), by
-    obtain ⟨h0, h⟩ := Λ.2
+    obtain ⟨h0, h⟩ := Λ.property
     refine ⟨fun t ht => by funext z; simp [h0 ht], fun s t hs ht x => ?_⟩
     obtain ⟨hi, he⟩ := h hs ht (x + a)
     have hk : ∀ y : ParabolicSpace, parabolicSemigroup.kernel s (x + a) (y + a) =

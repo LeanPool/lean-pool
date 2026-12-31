@@ -227,7 +227,7 @@ theorem upper_half_prime_not_powerful {k n : ℕ} (hk : 2 ≤ k) (hn : 1 ≤ n) 
   have hfac : (F k n).factorization p = ∑ i ∈ Finset.range k, (n + i).factorization p := by
     unfold F
     rw [Nat.factorization_prod (by intro i _; omega)]
-    rw [Finset.sum_apply']
+    rw [sum_apply]
   -- Every summand with i ≠ i₀ vanishes:  p ∤ (n+i), since 0 < n+i ≤ N < 2p forces n+i = p.
   have hsingle : (∑ i ∈ Finset.range k, (n + i).factorization p)
       = (n + i₀).factorization p := by

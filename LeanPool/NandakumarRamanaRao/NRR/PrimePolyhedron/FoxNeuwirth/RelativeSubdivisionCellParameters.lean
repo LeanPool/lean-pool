@@ -198,10 +198,10 @@ def IsAffineCylinderSimplex
         ∑ i : Fin (n + 1), w i *
           (singularSimplexAsContinuousMap (RelativeCylinder p) n σ
             (SphereOddDegree.FiniteSimplex.vertex i)).1 c) ∧
-    (singularSimplexAsContinuousMap (RelativeCylinder p) n σ w).2.1 =
+    (singularSimplexAsContinuousMap (RelativeCylinder p) n σ w).2.val =
       ∑ i : Fin (n + 1), w i *
         (singularSimplexAsContinuousMap (RelativeCylinder p) n σ
-          (SphereOddDegree.FiniteSimplex.vertex i)).2.1
+          (SphereOddDegree.FiniteSimplex.vertex i)).2.val
 
 variable (p : Nat) {n : Nat}
 variable (B : RelativeSubdivisionBoundary (ZMod p) (RelativeCylinder p) n)
@@ -331,7 +331,7 @@ noncomputable instance parameterDecidableEq : DecidableEq (Parameter p B) := Cla
 
 /-- A cylinder point lies on one of the two fixed horizontal boundaries. -/
 def IsHorizontalPoint {p : Nat} (z : CylinderPoint p) : Prop :=
-  z.time.1 = 0 ∨ z.time.1 = 1
+  z.time.val = 0 ∨ z.time.val = 1
 
 @[simp] theorem isHorizontalPoint_smul
     (g : PrimeSymmetry p) (z : CylinderPoint p) :
@@ -388,8 +388,8 @@ theorem replaceMovable_eq_base
 theorem replaceMovable_eq_move
     (base : Assignment p B) (move : MovableParameter p B → Real)
     (q : MovableParameter p B) :
-    replaceMovable p B base move q.1 = move q := by
-  simp [replaceMovable, q.2]
+    replaceMovable p B base move q.val = move q := by
+  simp [replaceMovable, q.property]
 
 /-- Full polynomial ring before imposing the fixed-horizontal-boundary condition. -/
 abbrev FullPolynomialRing := MvPolynomial (Parameter p B) Real

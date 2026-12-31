@@ -381,7 +381,7 @@ theorem exists_regular_approximation {n : ℕ} (μ : ProbabilityMeasure (Euclide
         ∀ v : Fin d → E,
           Tendsto (fun j => ∫ x, ∏ i, ⟪v i, x⟫ ∂(ρ j)) atTop (𝓝 (∫ x, ∏ i, ⟪v i, x⟫ ∂σ)))
     (m : Σ d : Fin 5, Fin d → Fin n) : Tendsto (fun j => mom m (ρ j)) atTop (𝓝 (mom m σ)) := by
-    have := h m.1 (Nat.lt_succ_iff.1 m.1.2) (fun i => EuclideanSpace.single (m.2 i) (1 : ℝ))
+    have := h m.1 (Nat.lt_succ_iff.1 m.1.isLt) (fun i => EuclideanSpace.single (m.2 i) (1 : ℝ))
     simpa only [mom, ← Probability.prod_coord_eq_prod_inner_single] using this
   obtain ⟨J, hJ⟩ :=
     exists_diagonal (fun k j m => mom m (ζ k j : Measure E))
@@ -449,7 +449,7 @@ theorem exists_regular_approximation_eps {n : ℕ}
           ε := by
     refine eventually_all.2 fun m => ?_
     have h :=
-      hmom m.1 (Nat.lt_succ_iff.1 m.1.2) (fun i => EuclideanSpace.single (m.2 i) (1 : ℝ))
+      hmom m.1 (Nat.lt_succ_iff.1 m.1.isLt) (fun i => EuclideanSpace.single (m.2 i) (1 : ℝ))
     simp only [← Probability.prod_coord_eq_prod_inner_single] at h
     have h0 := (h.sub_const (∫ x, ∏ i, x (m.2 i) ∂(μ : Measure (EuclideanSpace ℝ (Fin n))))).abs
     rw [sub_self, abs_zero] at h0

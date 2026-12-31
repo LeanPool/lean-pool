@@ -356,7 +356,7 @@ theorem homogeneousSymbolSeminormValue_smul
         (globalSymbolInChart E F (z • a.val) J.chart J.inputFrame J.outputFrame)
         J.localIndex.spatialOrder J.localIndex.frequencyOrder x ξ‖} = ‖z‖ * sSup S
   rw [globalSymbolInChart_smul, himage]
-  exact ((isLUB_csSup hS hbound).mul_left (norm_nonneg z)).csSup_eq (hS.image _)
+  exact ((isLUB_csSup hS hbound).mul_left (norm_nonneg z)).sSup_eq
 
 /-- The standard C-infinity seminorm on a compact punctured coordinate product. -/
 def homogeneousSymbolSeminorm

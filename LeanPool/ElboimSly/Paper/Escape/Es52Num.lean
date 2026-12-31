@@ -43,10 +43,10 @@ theorem pow_one_sub_le {cl : ℝ} (hcl : 0 < cl) {n I : ℕ} (hI : (n : ℝ) ^ 3
     rw [← this]
     exact ENNReal.ofReal_le_ofReal (by linarith [Real.add_one_le_exp (-(cl / 2))])
   calc (1 - ENNReal.ofReal (cl / 2)) ^ I ≤ ENNReal.ofReal (Real.exp (-(cl / 2))) ^ I :=
-        pow_le_pow_left' h1 _
+        pow_le_pow_left h1 _
     _ = ENNReal.ofReal (Real.exp (-(cl / 2)) ^ I) := (ENNReal.ofReal_pow (Real.exp_pos _).le _).symm
     _ = ENNReal.ofReal (Real.exp (-(cl / 2) * I)) := by
-        rw [← Real.exp_nat_mul]; congr 2; ring
+        rw [← Real.exp_natCast_mul]; congr 2; ring
     _ ≤ ENNReal.ofReal (Real.exp (-(cl / 4 * (n : ℝ) ^ 3))) := by
         refine ENNReal.ofReal_le_ofReal (Real.exp_le_exp.2 ?_)
         nlinarith
@@ -66,7 +66,7 @@ theorem num_main {cl : ℝ} (hcl : 0 < cl) {β : ℝ} (hβ0 : 0 < β) {n I : ℕ
         rw [show 2 * n + 5 = 2 * (n + 1) + 3 by ring, pow_add, pow_mul]; norm_num; ring
       rw [this]; nlinarith
     have h6 : (2 : ℝ) ^ (2 * n + 5) = Real.exp (((2 * n + 5 : ℕ) : ℝ) * Real.log 2) := by
-      rw [Real.exp_nat_mul, Real.exp_log (by norm_num)]
+      rw [Real.exp_natCast_mul, Real.exp_log (by norm_num)]
     have hl2 : Real.log 2 ≤ 1 := by
       have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 2 by norm_num); linarith
     have hl0 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)

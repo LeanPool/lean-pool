@@ -67,7 +67,7 @@ theorem lerayLimit_subcritical_of_strongL2_and_tenThirds
   let F : ℕ → α → E := fun k => U (k + N) - u
   have hFsub (k : ℕ) : F k - 0 = U (k + N) - u := sub_zero (F k)
   have hFlow (k : ℕ) : MemLp (F k) (ENNReal.ofReal 2) μ :=
-    memLp_iff.mpr
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr
       (lt_trans (hN (k + N) (Nat.le_add_left N k)) ENNReal.one_lt_top)
   have hFbound : ∃ C : ℝ≥0∞, C < ⊤ ∧
       ∀ k, eLpNorm (F k) (ENNReal.ofReal (10 / 3 : ℝ)) μ ≤ C := by
@@ -115,7 +115,7 @@ theorem lerayLimit_regularised_subcritical
     (∃ hSlice : ∀ t : ℝ, 0 ≤ t → MemLp (fun x : Vec3 => u (x, t)) 2 volume,
       Continuous (fun t : Set.Ici (0 : ℝ) =>
         realVectorL2OfCoordinateFunction
-          (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)) ∧
+          (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)) ∧
       (fun x : Vec3 => u (x, 0)) =ᵐ[volume]
         regUniformMollifiedInitial ρ ε hε a ∧
       ∀ t : ℝ, 0 ≤ t → CKN.IsWeakDivFreeL2 (fun x => u (x, t))) ∧

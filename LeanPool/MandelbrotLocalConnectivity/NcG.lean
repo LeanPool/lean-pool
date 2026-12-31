@@ -113,7 +113,7 @@ include H
 
 lemma maps (e : E) : G e ∈ X := H.cov.1 e
 lemma cont : Continuous G := by
-  obtain ⟨hm, h⟩ := H.cov; exact continuous_subtype_val.comp h.continuous
+  obtain ⟨hm, h⟩ := H.cov; exact continuous_subtypeVal.comp h.continuous
 
 lemma loc (e : E) : ∃ N ∈ 𝓝 e, InjOn G N := by
   obtain ⟨hm, h⟩ := H.cov
@@ -158,8 +158,8 @@ lemma sect [Nonempty E] {D : Set ℂ} (hD : IsOpen D) (hDX : D ⊆ X)
     have h2 := (hD.connectedComponentIn (x := z)).locallyPathConnectedSpace
     obtain ⟨e, he⟩ := H.surj z (hDX hz)
     obtain ⟨F, f1, -, f3⟩ :=
-      H.lift (φ := fun w : connectedComponentIn D z => (w : ℂ)) continuous_subtype_val
-        (fun w => hDX (connectedComponentIn_subset _ _ w.2)) (a₀ :=
+      H.lift (φ := fun w : connectedComponentIn D z => (w : ℂ)) continuous_subtypeVal
+        (fun w => hDX (connectedComponentIn_subset _ _ w.property)) (a₀ :=
         ⟨z, mem_connectedComponentIn hz⟩) he
     refine
       ⟨fun w => if h : w ∈ connectedComponentIn D z then F ⟨w, h⟩ else e, fun _ =>
@@ -337,8 +337,8 @@ theorem NestP.word_inj {E : Type*} [TopologicalSpace E] [SimplyConnectedSpace E]
     have := hAc.locallyPathConnectedSpace
     obtain ⟨e₀, he⟩ := H.surj _ (hray 0 1 one_pos)
     obtain ⟨F, f1, -, f3⟩ :=
-      H.lift (A := A) (φ := fun q => r q.1.1 q.1.2)
-        (continuousOn_iff_continuous_domRestrict.1 N.ex.cont) (fun q => hray _ _ q.2.2)
+      H.lift (A := A) (φ := fun q => r q.val.1 q.val.2)
+        (continuousOn_iff_continuous_domRestrict.1 N.ex.cont) (fun q => hray _ _ q.property.2)
         (a₀ := ⟨(0, 1), mem_univ _, mem_Ioi.2 one_pos⟩) he
     refine ⟨fun q => if h : q ∈ A then F ⟨q, h⟩ else e₀, ?_, fun q hq => ?_⟩
     · rw [continuousOn_iff_continuous_domRestrict]

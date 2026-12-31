@@ -1057,115 +1057,83 @@ on the full-measure set where the nonnegative deep-tail Whitney series are
 summable. -/
 theorem exists_tunedDeepBandTail_good_finite_trace_split
     (M : ABKModel d) {m : ℤ} {k : ℕ} {R : TriadicCube d}
-    (hR : R ∈ descendantsAtScale (originCube d m) (m - 1 - (k : ℤ)))
-    {E : {E : ℝ // 1 ≤ E}}
+    (hR : R ∈ descendantsAtScale (originCube d m) (m - 1 - (k : ℤ))) {E : {E : ℝ // 1 ≤ E}}
     (hS : Algsuperdiff.Frozen.Section3.inductionState M (m - 1) E)
     {sigma Cup : ℝ} (hsigma0 : 0 < sigma) (hsigma : sigma ≤ 1 / 2)
-    (hmax : max (Real.exp (Cup / sigma))
-      (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ ≤ (E : ℝ))
+    (hmax : max (Real.exp (Cup / sigma)) (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ ≤ (E : ℝ))
     (hEgamma : (E : ℝ) ≤ M.gamma ^ (-(1 / 5 : ℝ)))
-    (houtput : max (profileAuxiliaryConst d)
-      (probeSharpDeepBandTailTunedOutputConst d) ≤ Cup) :
-    ∃ ordinary rare : CutoffSample d → ℝ,
-      ∃ ordinaryScale rareScale : ℝ,
-        (∀ omega, 0 ≤ ordinary omega) ∧
-        Measurable ordinary ∧
-        (∀ omega, 0 ≤ rare omega) ∧
-        Measurable rare ∧
-        (∀ᵐ omega ∂(cutoffSampleLaw M).toMeasure,
-          (∑ j : Fin d, ∑' n : ℕ,
+    (houtput : max (profileAuxiliaryConst d) (probeSharpDeepBandTailTunedOutputConst d) ≤ Cup) :
+    ∃ ordinary rare : CutoffSample d → ℝ, ∃ ordinaryScale rareScale : ℝ,
+        (∀ omega, 0 ≤ ordinary omega) ∧ Measurable ordinary ∧ (∀ omega, 0 ≤ rare omega) ∧
+        Measurable rare ∧ (∀ᵐ omega ∂(cutoffSampleLaw M).toMeasure, (∑ j : Fin d, ∑' n : ℕ,
             probeSharpFramedGoodWavePart M R.scale (E : ℝ) bfaProfileB
               (collarBandMeanDepth M (E : ℝ)) n (m - 1) (basisVec j)
-              (fun eta => probeDeepBandGaugedTail M
-                (originCube d R.scale)
-                (probeSharpLayerAnchor R.scale bfaProfileB
-                  (collarBandMeanDepth M (E : ℝ)) n)
-                (collarBandMeanDepth M (E : ℝ))
-                (collarBandMeanDepth M (E : ℝ)) eta ^ 2)
+              (fun eta => probeDeepBandGaugedTail M (originCube d R.scale)
+                (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (E : ℝ)) n)
+                (collarBandMeanDepth M (E : ℝ)) (collarBandMeanDepth M (E : ℝ)) eta ^ 2)
               (translateCutoffSample (triadicCubeShift R) omega)) ≤
             ordinary omega + rare omega) ∧
-        (∀ᵐ omega ∂(cutoffSampleLaw M).toMeasure,
-          (∑ j : Fin d, ∑' n : ℕ, ENNReal.ofReal
+        (∀ᵐ omega ∂(cutoffSampleLaw M).toMeasure, (∑ j : Fin d, ∑' n : ℕ, ENNReal.ofReal
             (probeSharpFramedGoodWavePart M R.scale (E : ℝ) bfaProfileB
               (collarBandMeanDepth M (E : ℝ)) n (m - 1) (basisVec j)
               (fun eta => probeDeepBandGaugedTail M (originCube d R.scale)
-                (probeSharpLayerAnchor R.scale bfaProfileB
-                  (collarBandMeanDepth M (E : ℝ)) n)
-                (collarBandMeanDepth M (E : ℝ))
-                (collarBandMeanDepth M (E : ℝ)) eta ^ 2)
+                (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (E : ℝ)) n)
+                (collarBandMeanDepth M (E : ℝ)) (collarBandMeanDepth M (E : ℝ)) eta ^ 2)
               (translateCutoffSample (triadicCubeShift R) omega))) =
             ENNReal.ofReal (∑ j : Fin d, ∑' n : ℕ,
               probeSharpFramedGoodWavePart M R.scale (E : ℝ) bfaProfileB
                 (collarBandMeanDepth M (E : ℝ)) n (m - 1) (basisVec j)
                 (fun eta => probeDeepBandGaugedTail M (originCube d R.scale)
-                  (probeSharpLayerAnchor R.scale bfaProfileB
-                    (collarBandMeanDepth M (E : ℝ)) n)
-                  (collarBandMeanDepth M (E : ℝ))
-                  (collarBandMeanDepth M (E : ℝ)) eta ^ 2)
+                  (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (E : ℝ)) n)
+                  (collarBandMeanDepth M (E : ℝ)) (collarBandMeanDepth M (E : ℝ)) eta ^ 2)
                 (translateCutoffSample (triadicCubeShift R) omega))) ∧
-        (∀ᵐ omega ∂(cutoffSampleLaw M).toMeasure,
-          (∑ j : Fin d, ∑' n : ℕ, ENNReal.ofReal
+        (∀ᵐ omega ∂(cutoffSampleLaw M).toMeasure, (∑ j : Fin d, ∑' n : ℕ, ENNReal.ofReal
             (probeSharpFramedGoodWavePart M R.scale (E : ℝ) bfaProfileB
               (collarBandMeanDepth M (E : ℝ)) n (m - 1) (basisVec j)
               (fun eta => probeDeepBandGaugedTail M (originCube d R.scale)
-                (probeSharpLayerAnchor R.scale bfaProfileB
-                  (collarBandMeanDepth M (E : ℝ)) n)
-                (collarBandMeanDepth M (E : ℝ))
-                (collarBandMeanDepth M (E : ℝ)) eta ^ 2)
+                (probeSharpLayerAnchor R.scale bfaProfileB (collarBandMeanDepth M (E : ℝ)) n)
+                (collarBandMeanDepth M (E : ℝ)) (collarBandMeanDepth M (E : ℝ)) eta ^ 2)
               (translateCutoffSample (triadicCubeShift R) omega))) ≤
             ENNReal.ofReal (ordinary omega) + ENNReal.ofReal (rare omega)) ∧
-        IsBigOWith (cutoffSampleLaw M).toMeasure (gammaSigma 1)
-          ordinary ordinaryScale ∧
-        0 ≤ ordinaryScale ∧
-        ordinaryScale ≤ upperSaturatedPerCubeAmplitude Cup
+        IsBigOWith (cutoffSampleLaw M).toMeasure (gammaSigma 1) ordinary ordinaryScale ∧
+        0 ≤ ordinaryScale ∧ ordinaryScale ≤ upperSaturatedPerCubeAmplitude Cup
           (Algsuperdiff.Section3.Disorder.cstar M) M.gamma k ∧
-        IsBigOWith (cutoffSampleLaw M).toMeasure
-          (gammaSigma ((1 - sigma) / 3)) rare rareScale ∧
-        0 ≤ rareScale ∧
-        rareScale ≤
-          (Real.exp (-(Cup⁻¹ *
-            ((E : ℝ)⁻¹ ^ 2 * M.gamma⁻¹))) ^ 8) := by
+        IsBigOWith (cutoffSampleLaw M).toMeasure (gammaSigma ((1 - sigma) / 3)) rare rareScale ∧
+        0 ≤ rareScale ∧ rareScale ≤ (Real.exp (-(Cup⁻¹ * ((E : ℝ)⁻¹ ^ 2 * M.gamma⁻¹))) ^ 8) := by
   have hd : 2 ≤ d := M.shellPrefix.dimension
   let k₀ := collarBandMeanDepth M (E : ℝ)
   let shift : Vec d := triadicCubeShift R
   let j₀ : Fin d := ⟨0, lt_of_lt_of_le Nat.zero_lt_two hd⟩
   let B : ℕ → CutoffSample d → ℝ := fun n eta =>
     probeSharpDeepBandTailTunedBaseTerm M R.scale k₀ k n eta
-  let Q : CutoffSample d → ℝ :=
-    probeSharpAfterBandHsepResidual M R.scale (E : ℝ)
-  let O : ℕ → CutoffSample d → ℝ := fun n omega => 2 * B n
-    (translateCutoffSample shift omega)
+  let Q : CutoffSample d → ℝ := probeSharpAfterBandHsepResidual M R.scale (E : ℝ)
+  let O : ℕ → CutoffSample d → ℝ := fun n omega => 2 * B n (translateCutoffSample shift omega)
   let V : ℕ → CutoffSample d → ℝ := fun n omega =>
-    Q (translateCutoffSample shift omega) *
-      B n (translateCutoffSample shift omega)
+    Q (translateCutoffSample shift omega) * B n (translateCutoffSample shift omega)
   let C : ℝ := probeMeanGoodWaveConst M * vecNormSq (basisVec j₀)
   let ordinary : CutoffSample d → ℝ := fun omega =>
     (d : ℝ) * (C * ∑' n : ℕ, O n omega)
   let rare : CutoffSample d → ℝ := fun omega =>
     (d : ℝ) * (C * ∑' n : ℕ, V n omega)
   let X : Fin d → ℕ → CutoffSample d → ℝ := fun j n omega =>
-    probeSharpFramedGoodWavePart M R.scale (E : ℝ) bfaProfileB
-      k₀ n (m - 1) (basisVec j)
+    probeSharpFramedGoodWavePart M R.scale (E : ℝ) bfaProfileB k₀ n (m - 1) (basisVec j)
       (fun eta => probeDeepBandGaugedTail M (originCube d R.scale)
         (probeSharpLayerAnchor R.scale bfaProfileB k₀ n) k₀ k₀ eta ^ 2)
       (translateCutoffSample shift omega)
   let AO : ℝ := gammaTriangleConst 1 *
     (probeSharpDeepBandTailOrdinaryAnalyticSumConst d * M.gamma)
-  let Z : ℝ := Real.exp (-(upperHsepResidualRate *
-    ((E : ℝ)⁻¹ ^ 2 * M.gamma⁻¹)))
+  let Z : ℝ := Real.exp (-(upperHsepResidualRate * ((E : ℝ)⁻¹ ^ 2 * M.gamma⁻¹)))
   let AV : ℝ := gammaTriangleConst (upperProfileTargetSigma sigma) *
     (probeSharpDeepBandTailRareSumConst d * M.gamma * Z)
   let ordinaryScale : ℝ := (d : ℝ) * (C * AO)
   let rareScale : ℝ := (d : ℝ) * (C * AV)
-  have hout : probeSharpDeepBandTailTunedOutputConst d ≤ Cup :=
-    (le_max_right _ _).trans houtput
+  have hout : probeSharpDeepBandTailTunedOutputConst d ≤ Cup := (le_max_right _ _).trans houtput
   have haux : profileAuxiliaryConst d ≤ Cup := (le_max_left _ _).trans houtput
   have hCup0 : 0 < Cup := (probeSharpDeepBandTailTunedOutputConst_pos d).trans_le hout
   have hmaxAux : max (Real.exp (profileAuxiliaryConst d / sigma))
       (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ ≤ (E : ℝ) := by
     refine max_le ?_ ((le_max_right _ _).trans hmax)
-    exact (Real.exp_le_exp.mpr
-      ((div_le_div_iff_of_pos_right hsigma0).2 haux)).trans
+    exact (Real.exp_le_exp.mpr ((div_le_div_iff_of_pos_right hsigma0).2 haux)).trans
         ((le_max_left _ _).trans hmax)
   obtain ⟨hX, hO0, hV0, hOmeas, hVmeas, hVterm, hObig, hVbig, hOsumAE⟩ :=
     (show (Cup ≤ (E : ℝ)⁻¹ ^ 2 * M.gamma⁻¹) ∧ (∀ n omega, 0 ≤ O n omega) ∧ (∀ n omega, 0 ≤ V n
@@ -1180,26 +1148,20 @@ theorem exists_tunedDeepBandTail_good_finite_trace_split
       Summable fun n => O n omega) from
       @upperDeepBandTailOrdinaryLane_momentBounds1 (d) (M) (m) (k) (R) (hR) (E) (hS) (sigma) (Cup)
         (hsigma0) (hsigma) (hmax) (hEgamma) (hout) (hCup0) (hmaxAux))
-  have hVsumAE : ∀ᵐ omega ∂(cutoffSampleLaw M).toMeasure,
-      Summable fun n => V n omega :=
+  have hVsumAE : ∀ᵐ omega ∂(cutoffSampleLaw M).toMeasure, Summable fun n => V n omega :=
     Algsuperdiff.Section3.Provider.Orlicz.ae_summable_of_isBigOWith_gammaSigma
-      (upperProfileTargetSigma_pos hsigma0 hsigma) hV0
-      (fun n => (hVmeas n).aemeasurable)
+      (upperProfileTargetSigma_pos hsigma0 hsigma) hV0 (fun n => (hVmeas n).aemeasurable)
       (probeSharpDeepBandTailRareGoodMassLayerBound_pos M (E : ℝ))
       (summable_probeSharpDeepBandTailRareGoodMassLayerBound M (E : ℝ)) hVterm
   have hC0 : 0 ≤ C := by
     dsimp only [C]
-    exact mul_nonneg
-      (probeMeanGoodWaveConst_nonneg hd M)
-      (vecNormSq_nonneg (basisVec j₀))
+    exact mul_nonneg (probeMeanGoodWaveConst_nonneg hd M) (vecNormSq_nonneg (basisVec j₀))
   have hordinary0 : ∀ omega, 0 ≤ ordinary omega := by
     intro omega
-    exact mul_nonneg (Nat.cast_nonneg d)
-      (mul_nonneg hC0 (tsum_nonneg fun n => hO0 n omega))
+    exact mul_nonneg (Nat.cast_nonneg d) (mul_nonneg hC0 (tsum_nonneg fun n => hO0 n omega))
   have hrare0 : ∀ omega, 0 ≤ rare omega := by
     intro omega
-    exact mul_nonneg (Nat.cast_nonneg d)
-      (mul_nonneg hC0 (tsum_nonneg fun n => hV0 n omega))
+    exact mul_nonneg (Nat.cast_nonneg d) (mul_nonneg hC0 (tsum_nonneg fun n => hV0 n omega))
   have hOsumMeas : Measurable (fun omega => ∑' n, O n omega) := by
     have hnn := (Measurable.tsum (L := SummationFilter.unconditional ℕ) fun n =>
       (hOmeas n).real_toNNReal).coe_nnreal_real
@@ -1218,12 +1180,9 @@ theorem exists_tunedDeepBandTail_good_finite_trace_split
     exact tsum_congr fun n => by
       rw [Real.toNNReal_of_nonneg (hV0 n omega)]
       rfl
-  have hordinaryMeas : Measurable ordinary :=
-    (hOsumMeas.const_mul C).const_mul d
-  have hrareMeas : Measurable rare :=
-    (hVsumMeas.const_mul C).const_mul d
-  obtain ⟨hsepPoint, _⟩ :=
-    probeSharpAfterBandHsep_split_of_profileAuxiliaryMaxGate
+  have hordinaryMeas : Measurable ordinary := (hOsumMeas.const_mul C).const_mul d
+  have hrareMeas : Measurable rare := (hVsumMeas.const_mul C).const_mul d
+  obtain ⟨hsepPoint, _⟩ := probeSharpAfterBandHsep_split_of_profileAuxiliaryMaxGate
       M hR hS hsigma0 hsigma hmaxAux hEgamma
   have hpointEq := @deepBandTailTrace_seriesIdentity (d) (M) (m) (k) (R) (hR) (E) (hd) (j₀)
     (hOsumAE) (hVsumAE) (hsepPoint)
@@ -1238,8 +1197,7 @@ theorem exists_tunedDeepBandTail_good_finite_trace_split
       (gammaSigma 1) ordinary ordinaryScale) ∧ (IsBigOWith (cutoffSampleLaw M).toMeasure
       (gammaSigma ((1 - sigma) / 3)) rare rareScale) ∧ (0 ≤ ordinaryScale) ∧ (0 ≤ rareScale) ∧ (0 ≤
       (Algsuperdiff.Section3.Disorder.cstar M)⁻¹) ∧ (ordinaryScale ≤
-      upperSaturatedPerCubeAmplitude Cup
-        (Algsuperdiff.Section3.Disorder.cstar M) M.gamma k) from
+      upperSaturatedPerCubeAmplitude Cup (Algsuperdiff.Section3.Disorder.cstar M) M.gamma k) from
       @upperDeepBandTailOrdinaryLane_momentBounds2 (d) (M) (m) (k) (R) (E) (sigma) (Cup) (hsigma0)
         (hsigma) (hEgamma) (hd) (hout) (hCup0) (hObig) (hVbig) (hC0) (hordinary0) (hrare0)
           (hpoint) (hENNRealEq))
@@ -1249,57 +1207,45 @@ theorem exists_tunedDeepBandTail_good_finite_trace_split
     gammaTriangleConst_upperProfileTarget_le hsigma0 hsigma
   have hcstarE : (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ ≤
       (E : ℝ) := (le_max_right _ _).trans hmax
-  have hcstarGamma :
-      (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ * M.gamma ≤ 1 :=
+  have hcstarGamma : (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ * M.gamma ≤ 1 :=
     (mul_le_mul_of_nonneg_right hcstarE M.shellPrefix.gamma_pos.le).trans
-      (mul_gamma_le_one_of_le_rpow_neg_fifth E.property
-        M.shellPrefix.gamma_pos hEgamma)
+      (mul_gamma_le_one_of_le_rpow_neg_fifth E.property M.shellPrefix.gamma_pos hEgamma)
   have hK0 : 0 ≤ K := by
     dsimp only [K]
     exact probeSharpDeepBandTailTunedRareTracePrefactor_nonneg hd
   have hrareRaw : rareScale ≤ K * Z := by
     dsimp only [rareScale, C, AV, K]
-    rw [vecNormSq_basisVec, mul_one,
-      probeMeanGoodWaveConst_eq_dimension_mul_cstarInv,
+    rw [vecNormSq_basisVec, mul_one, probeMeanGoodWaveConst_eq_dimension_mul_cstarInv,
       probeSharpDeepBandTailTunedRareTracePrefactor]
-    have hT0 : 0 ≤ gammaTriangleConst (upperProfileTargetSigma sigma) :=
-      gammaTriangleConst_pos.le
+    have hT0 : 0 ≤ gammaTriangleConst (upperProfileTargetSigma sigma) := gammaTriangleConst_pos.le
     have hW0 : 0 ≤ probeMeanGoodWaveDimensionConst d := by
       rw [probeMeanGoodWaveDimensionConst]
-      exact mul_nonneg
-        (mul_nonneg (by norm_num)
+      exact mul_nonneg (mul_nonneg (by norm_num)
           (simplexCrudeConst_nonneg d (s := (1 / 4 : ℝ)) (by norm_num)))
         (probeSimplexMeanSensitivityConst_nonneg hd)
     have hR0 : 0 ≤ probeSharpDeepBandTailRareSumConst d :=
       (probeSharpDeepBandTailRareSumConst_pos d).le
     have hZ0 : 0 ≤ Z := by dsimp only [Z]; exact (Real.exp_pos _).le
-    have hcstarGamma0 : 0 ≤
-        (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ * M.gamma :=
+    have hcstarGamma0 : 0 ≤ (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ * M.gamma :=
       mul_nonneg hcstar0 M.shellPrefix.gamma_pos.le
     calc
-      (d : ℝ) *
-          (probeMeanGoodWaveDimensionConst d *
-            (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ *
+      (d : ℝ) * (probeMeanGoodWaveDimensionConst d * (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ *
             (gammaTriangleConst (upperProfileTargetSigma sigma) *
               (probeSharpDeepBandTailRareSumConst d * M.gamma * Z))) =
         ((d : ℝ) * gammaTriangleConst (upperProfileTargetSigma sigma) *
           probeMeanGoodWaveDimensionConst d *
           probeSharpDeepBandTailRareSumConst d) *
           ((Algsuperdiff.Section3.Disorder.cstar M)⁻¹ * M.gamma) * Z := by ring
-      _ ≤ ((d : ℝ) * upperAfterBandRareTriangleConst *
-          probeMeanGoodWaveDimensionConst d *
+      _ ≤ ((d : ℝ) * upperAfterBandRareTriangleConst * probeMeanGoodWaveDimensionConst d *
           probeSharpDeepBandTailRareSumConst d) * 1 * Z := by
         gcongr
       _ = _ := by ring
   have hchoice : K + 8 ≤ upperHsepResidualRate * Cup := by
     simpa only [K] using probeSharpDeepBandTailTuned_output_choice hout
-  have hrareScale : rareScale ≤
-      (Real.exp (-(Cup⁻¹ *
-        ((E : ℝ)⁻¹ ^ 2 * M.gamma⁻¹))) ^ 8) := by
+  have hrareScale : rareScale ≤ (Real.exp (-(Cup⁻¹ * ((E : ℝ)⁻¹ ^ 2 * M.gamma⁻¹))) ^ 8) := by
     refine hrareRaw.trans ?_
     exact prefactor_mul_exp_le_frozenRare_pow hK0 hCup0 hX hchoice
-  exact ⟨ordinary, rare, ordinaryScale, rareScale,
-    hordinary0, hordinaryMeas, hrare0, hrareMeas,
+  exact ⟨ordinary, rare, ordinaryScale, rareScale, hordinary0, hordinaryMeas, hrare0, hrareMeas,
     by simpa only [X, k₀, shift] using hpoint,
     by simpa only [X, k₀, shift] using hENNRealEq,
     by simpa only [X, k₀, shift] using hENNRealDom,
