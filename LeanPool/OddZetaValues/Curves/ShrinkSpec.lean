@@ -159,9 +159,12 @@ lemma Shrinking.rational (shrinking : Shrinking) [CharZero k] [SmoothCurve k A]
   have := shrinking
   classical
   let m (x : Sol (RingHom.id k) A) : MaximalSpectrum A :=
-    ⟨RingHom.ker x, RingHom.ker_isMaximal_of_surjective x fun a => ⟨_, x.commutes a⟩⟩
+    ⟨RingHom.ker x.toRingHom, by
+      exact RingHom.ker_isMaximal_of_surjective x.toRingHom (fun a => ⟨_, x.commutes a⟩)⟩
   obtain ⟨P,h⟩ := Shrinking.projection k A (S.image m)
-  exact ⟨P,fun x hx => h (m x) (Finset.mem_image_of_mem m hx)⟩
+  refine ⟨P, fun x hx => ?_⟩
+  change P.t ∈ RingHom.ker x.toRingHom
+  exact h (m x) (Finset.mem_image_of_mem m hx)
 
 open Analytic Topology
 
