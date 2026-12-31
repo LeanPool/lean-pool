@@ -70,10 +70,10 @@ theorem cubic_shell_card_le (n : ℕ) : (cubicShell n).card ≤ 26 * (n + 1) ^ 2
     rw [show (2 * (n + 1) + 1) ^ 3 = (2 * n + 1) ^ 3 + (24 * (n + 1) ^ 2 + 2) by ring,
       Nat.add_sub_cancel_left]
     have one : 1 ≤ (n + 1) ^ 2 := by
-      simpa using pow_le_pow_left' (show 1 ≤ n + 1 by omega) 2
+      simpa using pow_le_pow_left (show 1 ≤ n + 1 by omega) 2
     calc
       _ ≤ 26 * (n + 1) ^ 2 := by omega
-      _ ≤ _ := Nat.mul_le_mul_left _ (pow_le_pow_left' (Nat.le_succ _) 2)
+      _ ≤ _ := Nat.mul_le_mul_left _ (pow_le_pow_left (Nat.le_succ _) 2)
 
 /-- Domination by a summable cubic-shell majorant controls all finite
 subsets and hence the entire infinite-lattice sum. -/
