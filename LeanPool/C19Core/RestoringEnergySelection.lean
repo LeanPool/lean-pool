@@ -52,8 +52,10 @@ open scoped BigOperators
 namespace SixthOrder
 noncomputable section
 
+/-- Ratio of successive dyadic shell contributions for power q in three dimensions. -/
 def shellRatio (q : ℕ) : ℝ := 8 * (1 / 2 : ℝ)^q
 
+/-- Geometric shell contribution at index n with initial amplitude a. -/
 def shellMass (a : ℝ) (q n : ℕ) : ℝ := a * shellRatio q ^ n
 
 lemma half_pow_le_one (n : ℕ) : (1 / 2 : ℝ)^n ≤ 1 := by
@@ -136,6 +138,7 @@ lemma minimum_even_power (p : ℕ) (hp : 2 ≤ p) (he : Even p)
   have hp4 : p ≤ 4 := by obtain ⟨k, hk⟩ := he; omega
   exact lower_power_no_bounded_shells a ha (p - 1) (by omega) mass h hbounded
 
+/-- Sum over a cube of side R translated by R in its first coordinate. -/
 def blockSum (R : ℕ) (f : ℕ → ℕ → ℕ → ℝ) : ℝ :=
   ∑ i ∈ Finset.range R, ∑ j ∈ Finset.range R, ∑ k ∈ Finset.range R, f (R + i) j k
 
@@ -159,8 +162,10 @@ lemma cubical_block_lower (R : ℕ) (f : ℕ → ℕ → ℕ → ℝ) (v : ℝ)
   rw [hcount] at hs
   exact hs
 
+/-- Squared-density deficit of a scalar amplitude 19 minus u from vacuum density 361. -/
 def deficit (u : ℝ) : ℝ := 361 - (19 - u)^2
 
+/-- Radial restoring expression for a member of the normalized power-well family. -/
 def restoring (p : ℕ) (u : ℝ) : ℝ :=
   ((p : ℝ) * 361 / 2) * (deficit u / 361)^(p - 1) * (19 - u)
 
@@ -232,6 +237,7 @@ open scoped BigOperators
 namespace SixthOrderCutoff
 noncomputable section
 
+/-- Forward average of a sequence over R consecutive indices. -/
 def avg (R : ℕ) (f : ℕ → ℝ) (n : ℕ) : ℝ :=
   (∑ i ∈ Finset.range R, f (n + i)) / (R : ℝ)
 
@@ -295,6 +301,7 @@ namespace SixthOrderCutoff
 noncomputable section
 variable {G : Type*} [AddCommGroup G]
 
+/-- Forward average along R multiples of a direction in an additive group. -/
 def avgG (R : ℕ) (e : G) (f : G → ℝ) (x : G) : ℝ :=
   (∑ i ∈ Finset.range R, f (x + i • e)) / (R : ℝ)
 
@@ -384,6 +391,7 @@ namespace SixthOrderCutoff
 noncomputable section
 variable {G : Type*} [AddCommGroup G]
 
+/-- Repeated directional averaging over the supplied finite list of directions. -/
 def smooth (R : ℕ) (ds : List G) (f : G → ℝ) : G → ℝ :=
   match ds with
   | [] => f
@@ -454,6 +462,7 @@ lemma sum_transport (e : X ≃ X) (h u : X → ℝ) :
   classical
   simpa [mul_comm] using (Equiv.sum_comp e (fun x => u x * h (e.symm x)))
 
+/-- Centered symmetric second difference with the positive Laplacian sign convention. -/
 def pairLap (e : X ≃ X) (u : X → ℝ) (x : X) : ℝ :=
     2 * u x - u (e x) - u (e.symm x)
 
@@ -469,6 +478,7 @@ lemma pair_adjoint (e : X ≃ X) (h u : X → ℝ) :
   simp only [Equiv.symm_symm]
   ring
 
+/-- Weighted sum of centered symmetric second differences over a finite direction family. -/
 def lap (e : K → X ≃ X) (w : K → ℝ) (u : X → ℝ) (x : X) : ℝ :=
     ∑ k, w k * pairLap (e k) u x
 
@@ -540,6 +550,7 @@ end SixthOrderFlux
 namespace SixthOrder
 noncomputable section
 
+/-- Explicit common lower-bound coefficient used for the block restoring estimates. -/
 def commonBlockBound (c : ℝ) : ℝ :=
   361 * 18 * (37 * c / 361)^3
 
@@ -602,6 +613,7 @@ end SixthOrder
 
 namespace SixthOrder
 open scoped BigOperators
+/-- Injective translation by R in the first coordinate of a natural-number triple. -/
 def blockEmbedding (R : ℕ) : (ℕ × ℕ × ℕ) ↪ (ℕ × ℕ × ℕ) where
   toFun p := (R + p.1, p.2)
   inj' := by
@@ -610,9 +622,11 @@ def blockEmbedding (R : ℕ) : (ℕ × ℕ × ℕ) ↪ (ℕ × ℕ × ℕ) where
     have hs := Prod.mk.inj h
     exact Prod.ext (Nat.add_left_cancel hs.1) hs.2
 
+/-- Finite cube of side R translated by R in its first coordinate. -/
 def blockSet (R : ℕ) : Finset (ℕ × ℕ × ℕ) :=
   (Finset.range R ×ˢ (Finset.range R ×ˢ Finset.range R)).map (blockEmbedding R)
 
+/-- Maximum of the three nonnegative coordinates, used as a discrete radial index. -/
 def maxRad (x : ℕ × ℕ × ℕ) : ℕ := max x.1 (max x.2.1 x.2.2)
 
 lemma blockSet_card (R : ℕ) : (blockSet R).card = R^3 := by
@@ -659,7 +673,9 @@ open scoped BigOperators
 namespace SixthOrderCritical
 noncomputable section
 
+/-- Gradient-energy scaling expression for the selected three-dimensional rescaling. -/
 def springScale (m : ℝ) : ℝ := m^6 * (1 / m^3)^2
+/-- Power-well scaling expression under volume factor m⁶ and amplitude factor 1/m. -/
 def wellScale (p : ℕ) (m : ℝ) : ℝ := m^6 * (1 / m)^p
 
 lemma springScale_one (m : ℝ) (hm : m ≠ 0) : springScale m = 1 := by
@@ -695,9 +711,11 @@ lemma sum_squares_six (R : ℕ) :
     ring_nf at ih ⊢
     linarith
 
+/-- Closed finite-sum expression for the squared values of a one-dimensional tent. -/
 def tentSquareSum (R : ℕ) : ℝ :=
     1 + 2 * (∑ j ∈ Finset.range R, (j : ℝ)^2) / (R : ℝ)^2
 
+/-- Sum of squared consecutive differences on the two sides of a tent. -/
 def tentDiffSquares (R : ℕ) : ℝ :=
     ∑ _j ∈ Finset.range (2 * R), (1 / (R : ℝ))^2
 
@@ -718,9 +736,11 @@ lemma tentDiff_closed (R : ℕ) (hR : 0 < R) :
   simp
   field_simp
 
+/-- Adjacent-value cross moment expressed using the square and difference sums. -/
 def tentCrossSum (R : ℕ) : ℝ :=
     tentSquareSum R - tentDiffSquares R / 2
 
+/-- Weighted three-dimensional product-tent spring-energy expression. -/
 def tentSpring (R : ℕ) : ℝ :=
     6 / (R : ℝ) * (tentDiffSquares R * (tentSquareSum R)^2 +
       2 * tentSquareSum R * ((tentSquareSum R)^2 - (tentCrossSum R)^2))
@@ -744,6 +764,7 @@ namespace SixthOrderSeparable
 noncomputable section
 variable {A : Type*} [Fintype A]
 
+/-- Iterated sum of a real function over three copies of a finite site type. -/
 def sum3 (F : A → A → A → ℝ) : ℝ :=
   ∑ x, ∑ y, ∑ z, F x y z
 
@@ -784,8 +805,11 @@ lemma bond_sep_identity (f g h F G H : A → ℝ) :
     ring
   rw [heq, sum3_sub, sum3_add, sum3_mul, sum3_sep, sum3_sep, sum3_sep]
 
+/-- Square moment of a finite scalar profile. -/
 def S (f : A → ℝ) : ℝ := ∑ x, f x^2
+/-- Cross moment of a finite scalar profile and its permuted profile. -/
 def C (e : A ≃ A) (f : A → ℝ) : ℝ := ∑ x, f x * f (e x)
+/-- Squared difference moment between a profile and its permuted profile. -/
 def D (e : A ≃ A) (f : A → ℝ) : ℝ := ∑ x, (f x - f (e x))^2
 
 lemma perm_square_sum (e : A ≃ A) (f : A → ℝ) :
@@ -834,6 +858,7 @@ namespace SixthOrderCritical
 open scoped BigOperators
 noncomputable section
 
+/-- Normalized finite tent moment for the indicated power and radius. -/
 def tentMomentRatio (p R : ℕ) : ℝ :=
     (1 + 2 * (∑ j ∈ Finset.range R, (j : ℝ)^p) / (R : ℝ)^p) / (R : ℝ)
 
@@ -934,17 +959,22 @@ namespace SixthOrderCritical
 open scoped BigOperators
 noncomputable section
 
+/-- Piecewise-linear tent value with peak one at index R for positive radius. -/
 def tentValue (R i : ℕ) : ℝ :=
   if i ≤ R then (i : ℝ) / (R : ℝ) else ((2 * R - i : ℕ) : ℝ) / (R : ℝ)
 
+/-- Tent value restricted to the finite cyclic index type of length 2R+1. -/
 def tentProfile (R : ℕ) (i : Fin (2 * R + 1)) : ℝ := tentValue R i.val
 
+/-- Forward cyclic step on tent indices, wrapping from the last index to zero. -/
 def nextTent (R : ℕ) (i : Fin (2 * R + 1)) : Fin (2 * R + 1) :=
   if h : i.val < 2 * R then ⟨i.val + 1, by omega⟩ else ⟨0, by omega⟩
 
+/-- Backward cyclic step on tent indices, wrapping zero to the last index. -/
 def prevTent (R : ℕ) (i : Fin (2 * R + 1)) : Fin (2 * R + 1) :=
   if i.val = 0 then ⟨2 * R, by omega⟩ else ⟨i.val - 1, by have := i.isLt; omega⟩
 
+/-- Cyclic permutation of tent indices given by the forward and backward steps. -/
 def tentShift (R : ℕ) : Fin (2 * R + 1) ≃ Fin (2 * R + 1) where
   toFun := nextTent R
   invFun := prevTent R
@@ -1102,6 +1132,7 @@ lemma shifted_bond_three (e₁ e₂ e₃ : A ≃ A) (f : A → ℝ) :
 lemma C_refl (f : A → ℝ) : C (Equiv.refl A) f = S f := by
   simp [C, S, pow_two]
 
+/-- Shift, inverse shift, or identity selected by integer offset 1, -1, or otherwise. -/
 def signedShift (e : A ≃ A) (d : ℤ) : A ≃ A :=
   if d = 1 then e else if d = -1 then e.symm else Equiv.refl A
 
@@ -1122,6 +1153,7 @@ open scoped BigOperators
 namespace SixthOrderNative
 noncomputable section
 
+/-- Zero matter field with one real substrate component of amplitude 19 minus u. -/
 def alignedState {X : Type} (u : X → ℝ) : LeanDirac.State X where
   psi := fun _ => 0
   chi := fun x a => if a = 0 then ((19 - u x : ℝ) : ℂ) else 0
@@ -1144,6 +1176,7 @@ lemma aligned_native_well {X : Type} (u : X → ℝ) (x : X) :
   ring
 
 -- Directly enumerate all actual C19 positive/negative axis counts and weights.
+/-- Number of nonzero coordinate components of a native neighbor offset. -/
 def offsetCount (n : LeanDirac.C19Neighbor) : ℕ :=
   (Finset.univ.filter (fun a : Fin 3 => LeanDirac.c19Coord a n ≠ 0)).card
 
@@ -1170,6 +1203,7 @@ open scoped BigOperators
 noncomputable section
 variable {A : Type*} [Fintype A]
 
+/-- Sum of squared differences of separable product values for one native offset. -/
 def nativeBondSum (e : A ≃ A) (f : A → ℝ) (n : LeanDirac.C19Neighbor) : ℝ :=
     sum3 (fun x y z => (f x * f y * f z -
       f ((signedShift e (LeanDirac.c19Coord 0 n)) x) *
@@ -1199,6 +1233,7 @@ open SixthOrderCritical SixthOrderSeparable
 open scoped BigOperators
 noncomputable section
 
+/-- Normalized radial power-well family anchored at vacuum density 361. -/
 def wellFamily (p : ℕ) (ρ : ℝ) : ℝ :=
   (19 : ℝ)^4 / 4 * ((ρ - 361) / 361)^p
 
@@ -1287,6 +1322,7 @@ lemma tentC_eq (R : ℕ) (hR : 0 < R) :
   unfold tentCrossSum
   linarith
 
+/-- Native weighted spring expression of a product tent with amplitude a. -/
 def scaledProductSpring (R : ℕ) (a : ℝ) : ℝ :=
   a^2 * (∑ n : LeanDirac.C19Neighbor, LeanDirac.c19Weight n / 2 *
     nativeBondSum (tentShift R) (tentProfile R) n)
@@ -1309,6 +1345,7 @@ open SixthOrderCritical SixthOrderSeparable
 open scoped BigOperators
 noncomputable section
 
+/-- Native neighbor geometry formed by signed cyclic shifts on three coordinates. -/
 def productGeometry {A : Type} (e : A ≃ A) : LeanDirac.C19Lattice (A × A × A) where
   neighbor := fun x n =>
     (signedShift e (LeanDirac.c19Coord 0 n) x.1,
@@ -1319,6 +1356,7 @@ def productGeometry {A : Type} (e : A ≃ A) : LeanDirac.C19Lattice (A × A × A
     rcases site with ⟨x, y, z⟩
     fin_cases n <;> simp [signedShift, LeanDirac.c19Coord, LeanDirac.c19Reverse]
 
+/-- Scalar product profile of three one-dimensional factors scaled by amplitude a. -/
 def productProfile {A : Type} (f : A → ℝ) (a : ℝ) (x : A × A × A) : ℝ :=
   a * (f x.1 * f x.2.1 * f x.2.2)
 
@@ -1343,10 +1381,13 @@ lemma product_spring_sum {A : Type} [Fintype A] (e : A ≃ A) (f : A → ℝ) (a
   simp [LeanDirac.c19Bond, productGeometry, productProfile]
   ring
 
+/-- Three-dimensional finite cyclic site type for radius-R tent profiles. -/
 abbrev TentSite (R : ℕ) := Fin (2 * R + 1) × Fin (2 * R + 1) × Fin (2 * R + 1)
 
+/-- Native neighbor geometry on the finite product-tent site type. -/
 def tentGeometry (R : ℕ) : LeanDirac.C19Lattice (TentSite R) :=
   productGeometry (tentShift R)
+/-- Separable three-dimensional tent perturbation at radius R and amplitude a. -/
 def tentPerturbation (R : ℕ) (a : ℝ) : TentSite R → ℝ :=
   productProfile (tentProfile R) a
 
@@ -1395,6 +1436,7 @@ lemma tent_fourth_lower (R : ℕ) (hR : 0 < R) :
     nlinarith [mul_nonneg (show 0 ≤ (R : ℝ) - 1 by linarith) (sq_nonneg (R : ℝ))]
   linarith
 
+/-- Sum of fourth powers of the product-tent perturbation over its sites. -/
 def productFourth (R : ℕ) (a : ℝ) : ℝ :=
   ∑ x : TentSite R, (tentPerturbation R a x)^4
 
@@ -1433,7 +1475,9 @@ open SixthOrderCritical SixthOrderSeparable
 open scoped BigOperators
 noncomputable section
 
+/-- Radius m⁸ in the explicit sequence of finite counterprofiles. -/
 def scaleRadius (m : ℕ) : ℕ := m^8
+/-- Amplitude 1/m⁵ in the explicit sequence of finite counterprofiles. -/
 def scaleAmplitude (m : ℕ) : ℝ := 1 / (m : ℝ)^5
 
 lemma scaleRadius_pos (m : ℕ) (hm : 0 < m) : 0 < scaleRadius m := by
@@ -1587,6 +1631,7 @@ lemma sqrt_cross_bound (a b : I → ℝ) (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, 0 
   rw [← hR] at hcs
   exact (sq_le_sq₀ hL0 hR0).mp hcs
 
+/-- Sum of products of square roots of three coordinate-plane functions. -/
 def LWmass (a : B → C → ℝ) (b : A → C → ℝ) (c : A → B → ℝ) : ℝ :=
     ∑ x, ∑ y, ∑ z, Real.sqrt (a y z) * Real.sqrt (b x z) * Real.sqrt (c x y)
 
@@ -1756,12 +1801,15 @@ namespace SixthOrderSobolev
 open scoped BigOperators
 noncomputable section
 
+/-- Forward cyclic successor on a finite cycle of length N+1. -/
 def cycleNext (N : ℕ) (i : Fin (N + 1)) : Fin (N + 1) :=
   if h : i.val < N then ⟨i.val + 1, by omega⟩ else ⟨0, by omega⟩
 
+/-- Backward cyclic predecessor on a finite cycle of length N+1. -/
 def cyclePrev (N : ℕ) (i : Fin (N + 1)) : Fin (N + 1) :=
   if i.val = 0 then ⟨N, by omega⟩ else ⟨i.val - 1, by have := i.isLt; omega⟩
 
+/-- Finite cyclic permutation built from the successor and predecessor maps. -/
 def cycleShift (N : ℕ) : Fin (N + 1) ≃ Fin (N + 1) where
   toFun := cycleNext N
   invFun := cyclePrev N
@@ -1805,19 +1853,26 @@ lemma line_bound_cycle (N : ℕ) (f : Fin (N + 1) → ℝ) (hf : f 0 = 0)
   rw [hsum, Finset.sum_range_succ]
   linarith [abs_nonneg (g (N + 1) - g N)]
 
+/-- Product of three cycles of length N+1, used as the finite cubic site type. -/
 abbrev Cube (N : ℕ) := Fin (N + 1) × Fin (N + 1) × Fin (N + 1)
 
+/-- Cyclic shift in the first cube coordinate, leaving the others unchanged. -/
 def shiftX (N : ℕ) : Cube N ≃ Cube N :=
   (cycleShift N).prodCongr (Equiv.refl _)
+/-- Cyclic shift in the second cube coordinate, leaving the others unchanged. -/
 def shiftY (N : ℕ) : Cube N ≃ Cube N :=
   (Equiv.refl _).prodCongr ((cycleShift N).prodCongr (Equiv.refl _))
+/-- Cyclic shift in the third cube coordinate, leaving the others unchanged. -/
 def shiftZ (N : ℕ) : Cube N ≃ Cube N :=
   (Equiv.refl _).prodCongr ((Equiv.refl _).prodCongr (cycleShift N))
 
+/-- Quartic total variation along a cyclic line parallel to the first coordinate. -/
 def lineX {N : ℕ} (u : Cube N → ℝ) (y z : Fin (N + 1)) : ℝ :=
   ∑ x, abs (|u (cycleShift N x, y, z)|^4 - |u (x, y, z)|^4)
+/-- Quartic total variation along a cyclic line parallel to the second coordinate. -/
 def lineY {N : ℕ} (u : Cube N → ℝ) (x z : Fin (N + 1)) : ℝ :=
   ∑ y, abs (|u (x, cycleShift N y, z)|^4 - |u (x, y, z)|^4)
+/-- Quartic total variation along a cyclic line parallel to the third coordinate. -/
 def lineZ {N : ℕ} (u : Cube N → ℝ) (x y : Fin (N + 1)) : ℝ :=
   ∑ z, abs (|u (x, y, cycleShift N z)|^4 - |u (x, y, z)|^4)
 
@@ -1841,10 +1896,13 @@ lemma axis_line_bounds {N : ℕ} (u : Cube N → ℝ)
   · have h := line_bound_cycle N (fun j => |u (x, y, j)|^4) (by simp [hz]) z
     simpa [lineZ, abs_pow] using h
 
+/-- Total variation of the fourth absolute power over all sites in a given direction. -/
 def tv {N : ℕ} (u : Cube N → ℝ) (e : Cube N ≃ Cube N) : ℝ :=
   ∑ i, abs (|u (e i)|^4 - |u i|^4)
+/-- Squared scalar forward-difference sum over all sites in one direction. -/
 def grad {N : ℕ} (u : Cube N → ℝ) (e : Cube N ≃ Cube N) : ℝ :=
   ∑ i, (u (e i) - u i)^2
+/-- Sum of sixth absolute powers of the scalar field over the finite cube. -/
 def mass6 {N : ℕ} (u : Cube N → ℝ) : ℝ := ∑ i, |u i|^6
 
 lemma tvX_eq {N : ℕ} (u : Cube N → ℝ) :
@@ -1902,6 +1960,7 @@ open SixthOrderSobolev SixthOrderSeparable
 open scoped BigOperators
 noncomputable section
 
+/-- Weighted scalar spring-energy sum for one native directed neighbor offset. -/
 def dirSpring (N : ℕ) (u : Cube N → ℝ) (n : LeanDirac.C19Neighbor) : ℝ :=
   ∑ s, LeanDirac.c19Weight n / 2 *
     (u s - u ((productGeometry (cycleShift N)).neighbor s n))^2
@@ -1964,6 +2023,7 @@ lemma dir5_grad (N : ℕ) (u : Cube N → ℝ) : dirSpring N u 5 = grad u (shift
   rcases s with ⟨x, y, z⟩
   simp [LeanDirac.c19Weight, productGeometry, LeanDirac.c19Coord, signedShift, shiftZ]
 
+/-- Total native substrate spring energy of the aligned scalar cube state. -/
 def cubeNativeSpring (N : ℕ) (u : Cube N → ℝ) : ℝ :=
   ∑ edge : LeanDirac.C19Edge (Cube N),
     LeanDirac.substrateChiSpringBond (alignedState u)
