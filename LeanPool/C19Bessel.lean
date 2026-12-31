@@ -34,7 +34,7 @@ public import LeanPool.C19Bessel.PreparedJ0Profile
 /-!
 # Finite-width Bessel profile from a cubic-lattice wave packet
 
-Source: url:https://github.com/gpartin/LeanBesselDerivation/tree/deb00482a19b94d6de27d4c5ed59d5cee9ef1925
+Source: url:https://github.com/gpartin/LeanBesselDerivation/tree/a77e4f92eca3e7e9e5972b2df236b1b31beca8f3
 Authors: G. D. Partin
 Status: verified
 Main declarations: `C19Bessel.prepared_native_ring_J0_profile`, `C19Bessel.prepared_radial_mass_pos`
@@ -45,7 +45,7 @@ MSC: 81Q05, 33C10
 
 /-! # Finite-width Bessel profile from a cubic-lattice wave packet
 
-Source: url:https://github.com/gpartin/LeanBesselDerivation/tree/deb00482a19b94d6de27d4c5ed59d5cee9ef1925
+Source: url:https://github.com/gpartin/LeanBesselDerivation/tree/a77e4f92eca3e7e9e5972b2df236b1b31beca8f3
 Authors: G. D. Partin
 Main results: `C19Bessel.prepared_native_ring_J0_profile`, `C19Bessel.prepared_radial_mass_pos`.
 

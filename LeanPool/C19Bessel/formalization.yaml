@@ -16,12 +16,12 @@ sources:
   relationship: other
   note: Classical angular representation for J0.
 - title: LeanBesselDerivation
-  id: https://github.com/gpartin/LeanBesselDerivation/tree/deb00482a19b94d6de27d4c5ed59d5cee9ef1925
+  id: https://github.com/gpartin/LeanBesselDerivation/tree/a77e4f92eca3e7e9e5972b2df236b1b31beca8f3
   relationship: other
   note: Exact source revision of this Lean Pool port; includes third-party notices.
 related_formalizations:
 - name: gpartin/LeanBesselDerivation
-  id: https://github.com/gpartin/LeanBesselDerivation/tree/deb00482a19b94d6de27d4c5ed59d5cee9ef1925
+  id: https://github.com/gpartin/LeanBesselDerivation/tree/a77e4f92eca3e7e9e5972b2df236b1b31beca8f3
   relationship: adapts
   note: Imports accepted cubic-lattice Airy and Ehrenfest projects.
 status:
