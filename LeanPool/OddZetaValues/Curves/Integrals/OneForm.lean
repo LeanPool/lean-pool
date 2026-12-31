@@ -67,11 +67,11 @@ deriving AddCommGroup, Module ℂ
 namespace OneForm
 
 /-- Evaluation on a holomorphic plot at a point (off the holomorphic locus we return 0). -/
-def eval (ω : OneForm C) : (ℂ → C) → ℂ → ℂ := ω.1
+def eval (ω : OneForm C) : (ℂ → C) → ℂ → ℂ := ω.val
 
 variable (ω η : OneForm C)
 
-theorem laws : FormLaws ω.eval := ω.2.1
+theorem laws : FormLaws ω.eval := ω.property.1
 
 theorem analytic (hp : HolAt p z) : AnalyticAt ℂ (ω.eval p) z :=
   ω.laws.analytic hp
@@ -83,7 +83,7 @@ theorem comp {f : ℂ → ℂ} (hp : HolAt p (f z)) (hf : AnalyticAt ℂ f z) :
     ω.eval (p ∘ f) z = ω.eval p (f z) * deriv f z :=
   ω.laws.comp hp hf
 
-theorem eval_zero_of_not (hp : ¬ HolAt p z) : ω.eval p z = 0 := ω.2.2 hp
+theorem eval_zero_of_not (hp : ¬ HolAt p z) : ω.eval p z = 0 := ω.property.2 hp
 
 @[ext] theorem ext (h : ∀ p z, HolAt p z → ω.eval p z = η.eval p z) : ω = η := by
   apply Subtype.ext

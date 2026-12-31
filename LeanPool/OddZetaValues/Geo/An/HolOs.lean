@@ -70,9 +70,9 @@ theorem holGerm_of_holAt (h : HolAt f x) :
     holGerm x f = (holFamily x).germ ⟨f, h⟩ := dite_eq_left h
 
 /-- A representative, chosen noncanonically. -/
-def HolOs.rep (a : HolOs x) : X → ℂ := ((holFamily x).repr a).1
+def HolOs.rep (a : HolOs x) : X → ℂ := ((holFamily x).repr a).val
 
-theorem HolOs.holAt_rep (a : HolOs x) : HolAt a.rep x := ((holFamily x).repr a).2
+theorem HolOs.holAt_rep (a : HolOs x) : HolAt a.rep x := ((holFamily x).repr a).property
 
 @[simp]
 theorem HolOs.holGerm_rep (a : HolOs x) : holGerm x a.rep = a := by
@@ -162,12 +162,12 @@ theorem rep_op (v : ι → HolOs x) (p : (ι → ℂ) → ℂ)
   simpa [Function.comp_def] using op_holGerm h₁ p h
 
 /--
-The `HolOs` construction `preAux` with data `⟨g.1 ∘ s, (show HolAt g.1 (s x) from g.2).comp hs⟩
+The `HolOs` construction `preAux` uses the representative and its holomorphicity proof.
 map_add' _ _ := rfl map_mul' _ _ := rfl map_zero' := …`.
 -/
 def preAux {s : X → Y} (hs : HolAt s x) :
     (holFamily (s x)).allowed →ₐ[ℂ] (holFamily x).allowed where
-  toFun g := ⟨g.1 ∘ s, (show HolAt g.1 (s x) from g.2).comp hs⟩
+  toFun g := ⟨g.val ∘ s, (show HolAt g.val (s x) from g.property).comp hs⟩
   map_add' _ _ := rfl
   map_mul' _ _ := rfl
   map_zero' := rfl
@@ -275,11 +275,11 @@ theorem op_rep_holGerm {f : (ι → ℂ) → ℂ} (hf : AnalyticAt ℂ f c) :
 
 /-- The `HolOs` map `evalAux` of type `(holFamily c).allowed →ₐ[ℂ] A`. -/
 def evalAux : (holFamily c).allowed →ₐ[ℂ] A := by
-  have hf (a : (holFamily c).allowed) : AnalyticAt ℂ a.1 (value ∘ v) := by
+  have hf (a : (holFamily c).allowed) : AnalyticAt ℂ a.val (value ∘ v) := by
     rw [h]
-    exact holAt_iff.mp a.2
+    exact holAt_iff.mp a.property
   exact
-    { toFun := fun a => op a.1 v
+    { toFun := fun a => op a.val v
       map_one' := (op_const 1 v).trans (map_one _)
       map_zero' := (op_const 0 v).trans (map_zero _)
       map_mul' := fun a b => op_mul (hf a) (hf b)
@@ -291,21 +291,21 @@ def eval : Hom (HolOs c) A :=
   (holFamily c).liftHom (evalAux v h)
     (by
       intro a e
-      change op a.1 v = 0
+      change op a.val v = 0
       refine (op_congr (g := fun _ => 0) (by rw [h]; exact e)).trans ?_
       rw [op_const, map_zero])
     (by
       intro a
-      change value (op a.1 v) = a.1 c
+      change value (op a.val v) = a.val c
       rw [value_op, h]
       rw [h]
-      exact holAt_iff.mp a.2)
+      exact holAt_iff.mp a.property)
     (by
       intro κ _ f u hf
-      let g : (ι → ℂ) → κ → ℂ := fun t i => (u i).1 t
+      let g : (ι → ℂ) → κ → ℂ := fun t i => (u i).val t
       have hg : AnalyticAt ℂ g (value ∘ v) := by
         rw [h]
-        exact AnalyticAt.pi fun i => holAt_iff.mp (u i).2
+        exact AnalyticAt.pi fun i => holAt_iff.mp (u i).property
       have hf' : AnalyticAt ℂ f (g (value ∘ v)) := by rw [h]; exact hf
       refine Eq.trans (op_congr ?_) (op_comp hf' hg)
       filter_upwards [hg.continuousAt.tendsto.eventually hf'.eventually_analyticAt] with _ ht

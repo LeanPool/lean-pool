@@ -95,7 +95,7 @@ theorem matrixAlg_le_iff_mem_range :
   refine ⟨fun h => ⟨_, map_overAlg h⟩, ?_⟩
   rintro ⟨q,rfl⟩
   rw [matrixAlg_le_iff, ← map_inv]
-  exact ⟨fun i j => (q i j).2, fun i j => ((q⁻¹) i j).2⟩
+  exact ⟨fun i j => (q i j).property, fun i j => ((q⁻¹) i j).property⟩
 
 theorem matrixAlg_mul_le {q : GL n Ω} (hp : matrixAlg K p ≤ A) (hq : matrixAlg K q ≤ A) :
     matrixAlg K (p * q) ≤ A := by
@@ -378,7 +378,7 @@ theorem TensorClosed.capture_periodField
     ∃ (n : FI) (X : RSys K I n), p X ∧ ∀ i, x i ∈ matrixField K X.P := by
   classical
   let J := Σ n : FI, {X : RSys K I n // p X}
-  let f (j : J) := matrixField K j.2.1.P
+  let f (j : J) := matrixField K j.2.val.P
   have : Nonempty J := ⟨⟨.of Unit, _, hp.unit⟩⟩
   have d : Directed (· ≤ ·) f := by
     rintro ⟨a,X,hX⟩ ⟨b,Y,hY⟩
@@ -390,7 +390,7 @@ theorem TensorClosed.capture_periodField
   simp only [IntermediateField.coe_iSup_of_directed d, Set.mem_iUnion] at mem
   choose g hg using mem
   obtain ⟨j,hj⟩ := d.finset_le (Set.finite_range g).toFinset
-  exact ⟨j.1,j.2.1,j.2.2,fun i => hj (g i) (by simp) (hg i)⟩
+  exact ⟨j.fst,j.2.val,j.2.property,fun i => hj (g i) (by simp) (hg i)⟩
 
 theorem TensorClosed.capture_periodRing
     (hp : TensorClosed p) {ι : Type*} [Finite ι] (x : ι → ℂ)
@@ -398,7 +398,7 @@ theorem TensorClosed.capture_periodRing
     ∃ (n : FI) (X : RSys K I n), p X ∧ ∀ i, x i ∈ matrixAlg K X.P := by
   classical
   let J := Σ n : FI, {X : RSys K I n // p X}
-  let f (j : J) := matrixAlg K j.2.1.P
+  let f (j : J) := matrixAlg K j.2.val.P
   have : Nonempty J := ⟨⟨.of Unit, _, hp.unit⟩⟩
   have d : Directed (· ≤ ·) f := by
     rintro ⟨a,X,hX⟩ ⟨b,Y,hY⟩
@@ -410,7 +410,7 @@ theorem TensorClosed.capture_periodRing
   simp only [Subalgebra.coe_iSup_of_directed d, Set.mem_iUnion] at mem
   choose g hg using mem
   obtain ⟨j,hj⟩ := d.finset_le (Set.finite_range g).toFinset
-  exact ⟨j.1,j.2.1,j.2.2,fun i => hj (g i) (by simp) (hg i)⟩
+  exact ⟨j.fst,j.2.val,j.2.property,fun i => hj (g i) (by simp) (hg i)⟩
 
 end Pred
 end RSys

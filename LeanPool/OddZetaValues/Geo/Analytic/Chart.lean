@@ -258,7 +258,7 @@ end
 
 lemma regAt_restrict {s : Set X} {x : s} (hs : s ∈ 𝓝 (x : X)) {f : X → Y} :
     RegAt k (s.domRestrict f) x ↔ RegAt k f (x : X) :=
-  (Chart.subtype s ⟨_,x.2⟩).regAt_comp_iff (g := f) (x := x) (Reg.le_hol k)
+  (Chart.subtype s ⟨_,x.property⟩).regAt_comp_iff (g := f) (x := x) (Reg.le_hol k)
     (mem_interior_iff_mem_nhds.mpr hs)
 
 /-! ## Building plots and charts using an atlas -/
@@ -311,10 +311,17 @@ lemma leftInverse_fderiv (hx : x ∈ e.source)
 /-- Chart differential (given differentiability on both sides). -/
 def fderivEquivOf (hx : x ∈ e.source)
     (hf : DifferentiableAt 𝕜 e x) (hg : DifferentiableAt 𝕜 e.symm (e x)) : E ≃L[𝕜] F :=
-  .equivOfInverse (fderiv 𝕜 e x) (fderiv 𝕜 e.symm (e x))
-    (e.leftInverse_fderiv hx hf hg)
-    (by simpa only [Function.RightInverse, symm_symm, e.left_inv hx] using
-      e.symm.leftInverse_fderiv (e.map_source hx) hg (by simpa [e.left_inv hx] using hf))
+  .ofContinuousLinearMap (fderiv 𝕜 e x) (fderiv 𝕜 e.symm (e x))
+    (by
+      ext v
+      simpa only [symm_symm, e.left_inv hx, ContinuousLinearMap.comp_apply,
+        ContinuousLinearMap.id_apply] using
+        (e.symm.leftInverse_fderiv (e.map_source hx) hg
+          (by simpa [e.left_inv hx] using hf) v))
+    (by
+      ext v
+      simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] using
+        (e.leftInverse_fderiv hx hf hg v))
 
 end
 
@@ -466,13 +473,13 @@ lemma cdim_prod [CManifold X] [CManifold Y] (z : X × Y) :
 
 lemma hasDim_subtype {s : Set X} {x : s} (hs : s ∈ 𝓝 (x : X)) :
     HasDim x n ↔ HasDim (x : X) n :=
-  ((Chart.subtype s ⟨_,x.2⟩).hasDim_iff (x := x) (mem_interior_iff_mem_nhds.mpr hs)).symm
+  ((Chart.subtype s ⟨_,x.property⟩).hasDim_iff (x := x) (mem_interior_iff_mem_nhds.mpr hs)).symm
 
 lemma PureDim.subtype (h : PureDim X n) {s : Set X} (hs : IsOpen s) : PureDim s n :=
-  fun x => (hasDim_subtype (hs.mem_nhds x.2)).mpr (h x)
+  fun x => (hasDim_subtype (hs.mem_nhds x.property)).mpr (h x)
 
 lemma cManifold_subtype [CManifold X] {s : Set X} (hs : IsOpen s) : CManifold s :=
-  ⟨fun x => ⟨_, (hasDim_subtype (hs.mem_nhds x.2)).mpr (hasDim_cdim _)⟩⟩
+  ⟨fun x => ⟨_, (hasDim_subtype (hs.mem_nhds x.property)).mpr (hasDim_cdim _)⟩⟩
 
 instance [CManifold X] (s : TopologicalSpace.Opens X) : CManifold s :=
   cManifold_subtype s.isOpen

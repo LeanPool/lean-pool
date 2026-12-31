@@ -155,9 +155,9 @@ variable {l : ℕ} {M : ℝ}
 theorem short_abv {f : A} :
     ShortJet (abv ι) c l f M ↔
       ∀ p : A.Fiber ι (ι c), ∀ i, i < l →
-        ‖PowerSeries.coeff i (A.taylor p.1 f)‖ ≤ M := by
+        ‖PowerSeries.coeff i (A.taylor p.val f)‖ ≤ M := by
   change _ ↔ ∀ p : A.Fiber (ι.comp (.id k)) (ι c), ∀ i, i < l →
-    ‖PowerSeries.coeff i (A.taylor p.1 f)‖ ≤ M
+    ‖PowerSeries.coeff i (A.taylor p.val f)‖ ≤ M
   rw [← (A.mapFiber ι).forall_congr_right]
   simp only [mapFiber_val, taylor_map, PowerSeries.coeff_map]
   rfl
@@ -229,7 +229,7 @@ theorem liftKit (spectralKit : SpectralKit) (framed : ∀ {k : Type} [Field k] [
       (by unfold cw D; omega) le_rfl (fun i => y i.1) zero_le_one (fun i => hy _)
     simp only [Nat.cast_one] at hx
     refine ⟨x, hx, fun p => ?_, ?_⟩
-    · exact (A.coeff_zero_taylor p.1 x).symm.trans (congrFun he (p,0))
+    · exact (A.coeff_zero_taylor p.val x).symm.trans (congrFun he (p,0))
     · have hx' : x ∈ A.W (D L) := by simpa [D]
       have hn : D L < cw L := by unfold D cw; omega
       have hp := h.pos

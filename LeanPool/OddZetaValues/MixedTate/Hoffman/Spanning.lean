@@ -374,22 +374,22 @@ theorem IsKZ.space (ha : IsKZ A) (n : ℕ) :
 /-! ## The generators -/
 
 /-- Length grading on the symbol side is weight on the digit side. -/
-def degLy (l : Ly) : ℕ := weight l.1
+def degLy (l : Ly) : ℕ := weight l.val
 
-theorem degLy_ge (l : Ly) : 2 ≤ degLy l := weight_ge_two l.2.1
+theorem degLy_ge (l : Ly) : 2 ≤ degLy l := weight_ge_two l.property.1
 
-/-- The condition `2 ≤ l.1.count false` in the `Hoffman` construction. -/
-def Several (l : Ly) : Prop := 2 ≤ l.1.count false
+/-- The condition `2 ≤ l.val.count false` in the `Hoffman` construction. -/
+def Several (l : Ly) : Prop := 2 ≤ l.val.count false
 
 open scoped Classical in
 /-- The modified family of symbols, using ordinary zeta for the Lyndon
 words with fewer than two 3's. -/
 def modified (l : Ly) : List Bool :=
-  if Several l then symbol l.1 else code [degLy l]
+  if Several l then symbol l.val else code [degLy l]
 
 theorem modified_single {l : Ly} (h : ¬Several l) : modified l = code [degLy l] := ite_eq_right h
 
-theorem modified_several {l : Ly} (h : Several l) : modified l = symbol l.1 := ite_eq_left h
+theorem modified_several {l : Ly} (h : Several l) : modified l = symbol l.val := ite_eq_left h
 
 theorem modified_length (l : Ly) : (modified l).length = degLy l := by
   have := degLy_ge l
@@ -433,8 +433,8 @@ theorem IsKZ.generator_eq (ha : IsKZ A) (i : Option (ℕ ⊕ Multi)) :
     push_cast
     simp
   | some (.inr w) =>
-    have hs : Several w.ly := w.2.2
-    refine ⟨(-1)^w.1.length, by simp, ?_⟩
+    have hs : Several w.ly := w.property.2
+    refine ⟨(-1)^w.val.length, by simp, ?_⟩
     rw [generators,genS,generatorLy,modified_several hs,ha.symbol_value,
       zsmul_eq_mul,Multi.ly]
     push_cast
